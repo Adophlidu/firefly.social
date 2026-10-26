@@ -1,9 +1,6 @@
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import type { HTMLProps } from 'react';
-
-function SkeletonLine({ className }: { className: string }) {
-    return <div className={cn('animate-pulse rounded bg-lightBg', className)} />;
-}
 
 /**
  * Mirrors the predictions page header (PortfolioCard) while it loads: label row
@@ -14,14 +11,14 @@ export function HeaderLoading({ className }: HTMLProps<'div'>) {
     return (
         <div className={cn('mx-4 mt-2 space-y-4 rounded-2xl bg-primaryBottom p-3', className)}>
             <div className="flex items-center justify-between gap-2">
-                <SkeletonLine className="h-5 w-20" />
-                <SkeletonLine className="h-5 w-28" />
+                <Skeleton className="h-5 w-20" />
+                <Skeleton className="h-5 w-28" />
             </div>
-            <SkeletonLine className="h-10 w-36 rounded-lg" />
-            <SkeletonLine className="h-5 w-40" />
+            <Skeleton className="h-10 w-36 rounded-lg" />
+            <Skeleton className="h-5 w-40" />
             <div className="flex gap-3">
-                <SkeletonLine className="h-10 flex-1 rounded-full" />
-                <SkeletonLine className="h-10 flex-1 rounded-full" />
+                <Skeleton className="h-10 flex-1 rounded-full" />
+                <Skeleton className="h-10 flex-1 rounded-full" />
             </div>
         </div>
     );

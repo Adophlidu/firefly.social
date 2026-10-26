@@ -1,6 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { skipToken, useQuery } from '@tanstack/react-query';
 
@@ -35,21 +36,21 @@ export function PredictionProfilesCard({ address }: PredictionProfilesCardProps)
             }}
         >
             {isLoading ? (
-                <div className="flex animate-pulse justify-evenly gap-3 rounded-xl bg-primaryBottom p-3">
+                <div className="flex justify-evenly gap-3 rounded-xl bg-primaryBottom p-3">
                     <div className="flex flex-1 items-center gap-2 text-main">
-                        <div className="size-8 shrink-0 rounded-full bg-third" />
+                        <Skeleton className="size-8 shrink-0 rounded-full" />
                         <div className="flex h-9 flex-1 flex-col justify-between">
-                            <div className="h-4 w-full max-w-[96px] shrink-0 rounded bg-third" />
-                            <div className="flex h-4 w-1/2 max-w-[64px] items-center rounded bg-third" />
+                            <Skeleton className="h-4 w-full max-w-[96px] shrink-0 rounded" />
+                            <Skeleton className="h-4 w-1/2 max-w-[64px] rounded" />
                         </div>
                     </div>
                     <div className="flex h-9 flex-1 flex-col items-end justify-between">
-                        <div className="h-4 w-1/2 max-w-[64px] shrink-0 rounded bg-third" />
-                        <div className="ml-auto flex h-4 w-full max-w-[128px] items-center rounded bg-third" />
+                        <Skeleton className="h-4 w-1/2 max-w-[64px] shrink-0 rounded" />
+                        <Skeleton className="ml-auto h-4 w-full max-w-[128px] rounded" />
                     </div>
                     <div className="flex h-9 flex-1 flex-col items-end justify-between">
-                        <div className="h-4 w-1/2 max-w-[64px] shrink-0 rounded bg-third text-sm font-semibold" />
-                        <div className="ml-auto flex h-4 w-full max-w-[128px] items-center rounded bg-third" />
+                        <Skeleton className="h-4 w-1/2 max-w-[64px] shrink-0 rounded" />
+                        <Skeleton className="ml-auto h-4 w-full max-w-[128px] rounded" />
                     </div>
                 </div>
             ) : (

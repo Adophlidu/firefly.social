@@ -1,4 +1,5 @@
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { t } from '@lingui/core/macro';
@@ -44,8 +45,8 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
                     {isLoading ? (
                         // Skeleton mirrors the loaded layout: value, 24h PnL row, sparkline.
                         <>
-                            <div className="mb-2 h-10 w-32 animate-pulse rounded-lg bg-ui-v2-surface-elevated" />
-                            <div className="h-5 w-28 animate-pulse rounded bg-ui-v2-surface-elevated" />
+                            <Skeleton className="mb-2 h-10 w-32 rounded-lg" />
+                            <Skeleton className="h-5 w-28 rounded" />
                         </>
                     ) : (
                         <>
@@ -78,7 +79,7 @@ export const TotalAssetsCard = memo(function TotalAssetsCard() {
                     expanding the chart must not shift the page below. */}
                 <div className="mt-4 h-16 w-[88px] shrink-0">
                     {isLoading ? (
-                        <div className="size-full animate-pulse rounded-lg bg-ui-v2-surface-elevated" />
+                        <Skeleton className="size-full rounded-lg" />
                     ) : chartExpanded ? null : (
                         <PortfolioChart
                             address={portfolioAddress}

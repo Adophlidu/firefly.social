@@ -1,4 +1,5 @@
 import { TransferVerticalIcon } from '@dimensiondev/icons/TransferVerticalIcon';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
@@ -39,7 +40,7 @@ function TokenPill({
     onClick: () => void;
 }) {
     if (isLoading || !token) {
-        return <span className="h-10 w-28 animate-pulse rounded-full bg-ui-v2-surface-elevated" />;
+        return <Skeleton className="h-10 w-28 rounded-full" />;
     }
     const content = (
         <>

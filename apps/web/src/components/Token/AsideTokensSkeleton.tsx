@@ -1,5 +1,6 @@
 'use client';
 
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { memo } from 'react';
 
 import { useIsLogin } from '#/hooks/useIsLogin.js';
@@ -12,5 +13,5 @@ export const AsideTokensSkeleton = memo<Props>(function AsideTokensSkeleton({ lo
     const isLogin = useIsLogin();
     if (!isLogin && loginRequired) return null;
 
-    return <div className="flex h-[386.5px] animate-pulse flex-col gap-2 rounded-xl bg-bg" />;
+    return <Skeleton className="h-[386.5px] flex-col gap-2 rounded-xl" />;
 });

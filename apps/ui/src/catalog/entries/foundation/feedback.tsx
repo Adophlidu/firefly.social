@@ -312,7 +312,7 @@ import { Trans } from '@lingui/react/macro';
                     slug: 'skeleton',
                     title: 'Skeleton',
                     description:
-                        'Live @dimensiondev/ui/Skeleton — one pulsing block on the skeleton fill (#ececef light, 14% white dark), visible on both primaryBottom and bg surfaces. Compose placeholders from it, or use bg-skeleton animate-pulse directly. Pass isLoading to swap in the real content when it arrives.',
+                        'Live @dimensiondev/ui/Skeleton — one pulsing block on the skeleton fill (#ececef light, 14% white dark), visible on both primaryBottom and bg surfaces. Compose placeholders from it, or use bg-skeleton animate-pulse directly. Pass isLoading to swap in the real content when it arrives. Rules: /ui/guidelines/skeleton.',
                     examples: [
                         {
                             render: (

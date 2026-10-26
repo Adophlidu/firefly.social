@@ -1,6 +1,7 @@
 'use client';
 
 import type { SocialSource } from '@dimensiondev/enums';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
@@ -15,10 +16,10 @@ export interface ThreadBodyWithQuery extends Omit<ThreadBodyProps, 'post'> {
 
 function ThreadBodyLoading({ isLast = false }: { isLast?: boolean }) {
     return (
-        <div className="flex w-full animate-pulse flex-col">
+        <div className="flex w-full flex-col">
             <div className="flex w-full flex-row items-start">
-                <div className="size-10 rounded-full bg-gray-200 dark:border-gray-700" />
-                <div className="ml-4 mt-2 h-3 w-[120px] rounded bg-gray-200 dark:border-gray-700" />
+                <Skeleton className="size-10 rounded-full" />
+                <Skeleton className="ml-4 mt-2 h-3 w-[120px] rounded" />
             </div>
             <div className="flex w-full">
                 <div
@@ -28,8 +29,8 @@ function ThreadBodyLoading({ isLast = false }: { isLast?: boolean }) {
                     })}
                 />
                 <div className="flex w-full flex-col space-y-3 pb-5">
-                    <div className="h-2 w-full rounded bg-gray-200 dark:border-gray-700" />
-                    <div className="h-2 w-2/3 rounded bg-gray-200 dark:border-gray-700" />
+                    <Skeleton className="h-2 w-full rounded" />
+                    <Skeleton className="h-2 w-2/3 rounded" />
                 </div>
             </div>
         </div>

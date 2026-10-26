@@ -1,5 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Trans } from '@lingui/react/macro';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
@@ -88,7 +89,7 @@ export const PredictionsTab = memo(function PredictionsTab() {
     if (isLoading) {
         return (
             <div className="w-full px-4 py-3">
-                <div className="h-28 animate-pulse rounded-xl bg-ui-v2-surface-elevated" />
+                <Skeleton className="h-28 rounded-xl" />
             </div>
         );
     }

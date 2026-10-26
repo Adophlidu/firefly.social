@@ -1,4 +1,5 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { memo, useCallback, useMemo } from 'react';
 
 import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
@@ -59,7 +60,7 @@ export const StocksTab = memo(function StocksTab() {
     if (isLoading) {
         return (
             <div className="w-full px-4 py-3">
-                <div className="h-16 animate-pulse rounded-xl bg-ui-v2-surface-elevated" />
+                <Skeleton className="h-16 rounded-xl" />
             </div>
         );
     }

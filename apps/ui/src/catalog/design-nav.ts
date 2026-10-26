@@ -46,6 +46,13 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
                 description: 'ActionButton for every committing text button: variants, sizes by surface, width.',
             },
             {
+                slug: 'guideline-skeleton',
+                title: 'Skeleton',
+                href: '/guidelines/skeleton',
+                description:
+                    'Building placeholders: one Skeleton per block, the shared fill, mirroring the real layout.',
+            },
+            {
                 slug: 'guideline-icon-button',
                 title: 'Icon button',
                 href: '/guidelines/icon-button',

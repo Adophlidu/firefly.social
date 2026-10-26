@@ -1,4 +1,5 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
@@ -26,12 +27,12 @@ export function DepositPayTokenRow({
     if (isLoading || !token) {
         return (
             <div className={cn('flex h-[60px] w-full items-center gap-3', className)}>
-                <div className="size-9 rounded-full bg-lightBg" />
+                <Skeleton className="size-9 rounded-full" />
                 <div className="flex-1">
-                    <div className="h-5 w-[50px] bg-lightBg" />
-                    <div className="mt-1 h-3 w-[100px] bg-lightBg" />
+                    <Skeleton className="h-5 w-[50px]" />
+                    <Skeleton className="mt-1 h-3 w-[100px]" />
                 </div>
-                <div className="h-5 w-7 bg-lightBg" />
+                <Skeleton className="h-5 w-7" />
             </div>
         );
     }
@@ -59,7 +60,7 @@ export function DepositPayTokenRow({
                     {onSelect ? <ChevronDownIcon width={16} height={16} /> : null}
                 </div>
                 {isBalanceLoading ? (
-                    <div className="h-[14px] w-8 animate-pulse bg-lightBg" />
+                    <Skeleton className="h-[14px] w-8" />
                 ) : (
                     <span className="text-xs font-medium text-second">
                         <Trans>
@@ -69,7 +70,7 @@ export function DepositPayTokenRow({
                 )}
             </div>
             {isBalanceLoading ? (
-                <div className="h-5 w-7 animate-pulse bg-lightBg" />
+                <Skeleton className="h-5 w-7" />
             ) : (
                 <span className="shrink-0 text-sm font-semibold text-main">
                     {token.balance ? formatTokenUSD(multipliedBy(token.balance, token.price ?? 0).toString()) : '$0'}

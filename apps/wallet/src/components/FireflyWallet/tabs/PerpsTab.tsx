@@ -2,6 +2,7 @@ import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { sortPerpsOrdersNewestFirst } from '@dimensiondev/perps/perpsAccountOrdering';
 import { pickRawAssetCtxForCoin, resolveCoinStatic } from '@dimensiondev/perps-core';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import {
     perpsAccountQueryOptions,
     type PerpsAddress,
@@ -91,7 +92,7 @@ export const PerpsTab = memo(function PerpsTab() {
     if (isLoading) {
         return (
             <div className="w-full px-4 py-3">
-                <div className="h-16 animate-pulse rounded-xl bg-ui-v2-surface-elevated" />
+                <Skeleton className="h-16 rounded-xl" />
             </div>
         );
     }

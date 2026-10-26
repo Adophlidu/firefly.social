@@ -205,7 +205,7 @@ function WithdrawClient() {
                             className={cn(
                                 'ml-auto min-h-5 max-w-[50%] shrink-0 break-all rounded text-sm font-semibold',
                                 {
-                                    'inline-block min-w-12 animate-pulse bg-lightBg text-transparent':
+                                    'inline-block min-w-12 animate-pulse bg-skeleton text-transparent motion-reduce:animate-none':
                                         isLoadingWithdrawPreview,
                                 },
                             )}

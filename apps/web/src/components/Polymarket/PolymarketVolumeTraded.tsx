@@ -1,3 +1,4 @@
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
@@ -20,7 +21,7 @@ export const PolymarketVolumeTraded = memo<PolymarketVolumeTradedProps>(function
         queryFn: () => getVolumeTraded(proxyAddress || address),
     });
 
-    if (isLoading) return <span className="inline-block h-3 w-16 animate-pulse rounded-sm bg-third" />;
+    if (isLoading) return <Skeleton className="inline-block h-3 w-16 rounded-sm" />;
     if (!data) return '0';
     return formatPolymarketNumber(data, { symbol: '' });
 });

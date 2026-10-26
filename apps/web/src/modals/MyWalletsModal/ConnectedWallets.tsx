@@ -5,6 +5,7 @@ import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
@@ -39,7 +40,7 @@ const FireflyWalletPanel = memo<Props>(function FireflyWalletPanel({ onOpenWalle
         onOpenWallets?.();
     }, [onOpenWallets, updateFireflyWalletIsOpen]);
 
-    if (isLoadingAllConnections) return <div className="mb-2 h-[122px] w-full animate-pulse rounded-lg bg-bg" />;
+    if (isLoadingAllConnections) return <Skeleton className="mb-2 h-[122px] w-full rounded-lg" />;
     if (!isCreatedPrivyWallet) return null;
 
     return (

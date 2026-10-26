@@ -1,3 +1,4 @@
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
@@ -50,7 +51,7 @@ export function DepositReceiveRow({
                 <div className="w-full text-xs font-medium leading-3 text-second">{subtitle}</div>
             </div>
             {isAmountLoading ? (
-                <div className="ml-auto h-5 w-10 animate-pulse bg-lightBg" />
+                <Skeleton className="ml-auto h-5 w-10" />
             ) : (
                 <div className="ml-auto text-sm font-semibold">{amountText || '-'}</div>
             )}

@@ -4,6 +4,7 @@ import type { UserMetadata } from '@dimensiondev/orb-chat';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
@@ -429,9 +430,9 @@ export const MessageThread = memo(function MessageThread({
 
                         {messagesQuery.isPending ? (
                             <div className="space-y-4">
-                                <div className="h-12 w-2/3 animate-pulse rounded-xl bg-lightBg" />
-                                <div className="ml-auto h-12 w-1/2 animate-pulse rounded-xl bg-lightBg" />
-                                <div className="h-16 w-3/4 animate-pulse rounded-xl bg-lightBg" />
+                                <Skeleton className="h-12 w-2/3 rounded-xl" />
+                                <Skeleton className="ml-auto h-12 w-1/2 rounded-xl" />
+                                <Skeleton className="h-16 w-3/4 rounded-xl" />
                             </div>
                         ) : messagesQuery.error ? (
                             <div className="py-8 text-center">

@@ -167,7 +167,7 @@ export function WalletMixInfo({ profiles = EMPTY_LIST, hasFireflyAccount = false
             </div>
             <div
                 className={cn('h-6 text-2xl font-bold', {
-                    'w-[120px] animate-pulse bg-main/25': isLoading,
+                    'w-[120px] animate-pulse rounded bg-skeleton motion-reduce:animate-none': isLoading,
                 })}
             >
                 {isLoading ? null : `$ ${formatPrice(totalBalance ?? 0)}`}

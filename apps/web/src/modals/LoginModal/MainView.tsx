@@ -9,6 +9,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { ScanIcon } from '@dimensiondev/icons/ScanIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { Trans } from '@lingui/react/macro';
@@ -35,11 +36,11 @@ import { startThirdPartyAuth } from '#/services/startThirdPartyAuth.js';
 
 function FireflyAccountLoadingSkeleton() {
     return (
-        <div className="flex h-[76px] animate-pulse items-center gap-2 rounded-lg px-2">
-            <div className="size-[60px] shrink-0 rounded-full bg-bg" />
+        <div className="flex h-[76px] items-center gap-2 rounded-lg px-2">
+            <Skeleton className="size-[60px] shrink-0 rounded-full" />
             <div className="flex h-[60px] flex-col items-start justify-center">
-                <div className="mb-2 h-3 w-[80px] rounded-lg bg-bg" />
-                <div className="h-3 w-[120px] rounded-lg bg-bg" />
+                <Skeleton className="mb-2 h-3 w-[80px] rounded-lg" />
+                <Skeleton className="h-3 w-[120px] rounded-lg" />
             </div>
         </div>
     );

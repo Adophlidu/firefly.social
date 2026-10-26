@@ -9,6 +9,7 @@ import { NetworkType, RelatedWalletSource } from '@dimensiondev/enums';
 import type { VerifiedSource, WalletProfile } from '@dimensiondev/types/firefly';
 import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -110,7 +111,7 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
     }, [networkType, profile.ens, profile.baseEth, profile.sns, profile.seekerId]);
 
     if (isLoading) {
-        return <div className="ml-1 mr-auto h-6 w-[120px] animate-pulse bg-bg" />;
+        return <Skeleton className="ml-1 mr-auto h-6 w-[120px]" />;
     }
 
     const dynamicTagsCount =

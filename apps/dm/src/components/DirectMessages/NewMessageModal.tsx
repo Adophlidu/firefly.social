@@ -8,6 +8,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Popover } from '@dimensiondev/ui/Popover';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
 import { t } from '@lingui/core/macro';
@@ -215,7 +216,7 @@ export const NewMessageModal = memo(function NewMessageModal({
                 {isSearchingProfiles ? (
                     <div className="max-h-[360px] space-y-2 overflow-y-auto p-4">
                         {Array.from({ length: 4 }, (_, index) => (
-                            <div key={index} className="h-16 animate-pulse rounded-lg bg-lightBg" />
+                            <Skeleton key={index} className="h-16 rounded-lg" />
                         ))}
                     </div>
                 ) : hasProfileSearchError ? (

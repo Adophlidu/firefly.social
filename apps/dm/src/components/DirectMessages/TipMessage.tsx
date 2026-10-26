@@ -1,5 +1,6 @@
 import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
 import type { PendingDmTip } from '@dimensiondev/orb-chat';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -59,21 +60,21 @@ export const TipMessage = memo(function TipMessage({
     return (
         <div className="flex h-[286px] w-[min(72vw,320px)] flex-col overflow-hidden rounded-xl border border-line bg-lightBg p-5 text-main">
             {detailQuery.isLoading && !pendingTip ? (
-                <div className="flex h-full animate-pulse flex-col" aria-label={t`Loading payment request`}>
+                <div className="flex h-full flex-col" aria-label={t`Loading payment request`}>
                     <div className="flex items-start justify-between">
                         <div>
-                            <div className="h-4 w-20 rounded bg-line" />
-                            <div className="mt-2 h-3 w-16 rounded bg-line" />
+                            <Skeleton className="h-4 w-20 rounded" />
+                            <Skeleton className="mt-2 h-3 w-16 rounded" />
                         </div>
-                        <div className="size-10 rounded-lg bg-line" />
+                        <Skeleton className="size-10 rounded-lg" />
                     </div>
                     <div className="flex flex-1 flex-col items-center justify-center gap-3">
-                        <div className="h-12 w-28 rounded-lg bg-line" />
-                        <div className="h-4 w-20 rounded bg-line" />
+                        <Skeleton className="h-12 w-28 rounded-lg" />
+                        <Skeleton className="h-4 w-20 rounded" />
                     </div>
                     <div className="border-t border-line pt-4">
-                        <div className="h-3 w-12 rounded bg-line" />
-                        <div className="mt-2 h-4 w-20 rounded bg-line" />
+                        <Skeleton className="h-3 w-12 rounded" />
+                        <Skeleton className="mt-2 h-4 w-20 rounded" />
                     </div>
                 </div>
             ) : detail || pendingTip ? (

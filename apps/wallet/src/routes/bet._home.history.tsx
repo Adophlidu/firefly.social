@@ -1,3 +1,4 @@
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect } from 'react';
@@ -6,29 +7,25 @@ import { z } from 'zod';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 
-function SkeletonLine({ className }: { className: string }) {
-    return <div className={`animate-pulse rounded bg-lightBg ${className}`} />;
-}
-
 function HistorySkeleton() {
     return (
         <div className="mb-8 w-full px-4 pt-4">
             <div className="w-full space-y-4 rounded-2xl bg-ui-v2-surface-base p-3">
                 <div className="grid grid-cols-[44px_1fr] gap-2">
-                    <SkeletonLine className="size-11 rounded-xl" />
+                    <Skeleton className="size-11 rounded-xl" />
                     <div className="space-y-2 pt-1">
-                        <SkeletonLine className="h-4 w-4/5" />
-                        <SkeletonLine className="h-4 w-2/3" />
+                        <Skeleton className="h-4 w-4/5" />
+                        <Skeleton className="h-4 w-2/3" />
                     </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-6">
-                    <SkeletonLine className="h-5 w-20" />
-                    <SkeletonLine className="h-5 w-24" />
+                    <Skeleton className="h-5 w-20" />
+                    <Skeleton className="h-5 w-24" />
                 </div>
                 <div className="flex items-center justify-between gap-6">
-                    <SkeletonLine className="h-[14px] w-16" />
-                    <SkeletonLine className="h-[14px] w-20" />
+                    <Skeleton className="h-[14px] w-16" />
+                    <Skeleton className="h-[14px] w-20" />
                 </div>
             </div>
         </div>

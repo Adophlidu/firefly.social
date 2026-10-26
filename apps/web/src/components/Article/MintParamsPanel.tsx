@@ -90,7 +90,12 @@ export const MintParamsPanel = memo<MintParamsPanelProps>(function MintParamsPan
                 <span>
                     <Trans>Network cost</Trans>
                 </span>
-                <span className={cn('text-secondary', isLoading ? 'h-6 w-24 animate-pulse bg-third' : '')}>
+                <span
+                    className={cn(
+                        'text-secondary',
+                        isLoading ? 'h-6 w-24 animate-pulse rounded bg-skeleton motion-reduce:animate-none' : '',
+                    )}
+                >
                     {isLoading ? '' : renderPrice(gasFee, decimals, symbol)}
                 </span>
             </li>
@@ -102,7 +107,7 @@ export const MintParamsPanel = memo<MintParamsPanelProps>(function MintParamsPan
                     <span
                         className={cn('text-secondary', {
                             'line-through': isFree,
-                            'h-6 w-24 animate-pulse bg-third': isLoading,
+                            'h-6 w-24 animate-pulse rounded bg-skeleton motion-reduce:animate-none': isLoading,
                         })}
                     >
                         {isLoading ? '' : renderPrice(totalCost, decimals, symbol)}

@@ -1,4 +1,5 @@
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -67,7 +68,7 @@ export const PortfolioCard = memo(function PortfolioCard({
                         onClick={() => setMasked((prev) => !prev)}
                     >
                         {isLoading ? (
-                            <div className="mb-2 h-10 w-32 animate-pulse rounded-lg bg-ui-v2-surface-elevated" />
+                            <Skeleton className="mb-2 h-10 w-32 rounded-lg" />
                         ) : (
                             <MaskedValue className="text-5xl font-semibold leading-none text-main">
                                 <div

@@ -1,6 +1,7 @@
 'use client';
 
 import { useBodyLock } from '@dimensiondev/hooks/useBodyLock';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { useLayoutEffect } from 'react';
 
 import { PostDetailChannel } from '#/components/Posts/PostDetailChannel.js';
@@ -25,19 +26,19 @@ export default function LoadingPage() {
     }
 
     return (
-        <div className="max-h-svh animate-pulse overflow-y-hidden border-b-0 px-3 py-2 md:px-4 md:py-3">
+        <div className="max-h-svh overflow-y-hidden border-b-0 px-3 py-2 md:px-4 md:py-3">
             <div className="grid grid-cols-[40px_1fr] gap-3">
-                <div className="size-10 rounded-full bg-bg" />
+                <Skeleton className="size-10 rounded-full" />
                 <div>
-                    <div className="mt-1 h-3 w-full max-w-28 rounded bg-bg" />
-                    <div className="mt-2 h-3 w-full max-w-20 rounded bg-bg" />
+                    <Skeleton className="mt-1 h-3 w-full max-w-28 rounded" />
+                    <Skeleton className="mt-2 h-3 w-full max-w-20 rounded" />
                 </div>
             </div>
             <div className="mt-4 space-y-4">
-                <div className="h-3 w-full rounded bg-bg" />
-                <div className="h-3 w-full rounded bg-bg" />
-                <div className="h-3 w-3/4 rounded bg-bg" />
-                <div className="aspect-square w-full rounded-lg bg-bg" />
+                <Skeleton className="h-3 w-full rounded" />
+                <Skeleton className="h-3 w-full rounded" />
+                <Skeleton className="h-3 w-3/4 rounded" />
+                <Skeleton className="aspect-square w-full rounded-lg" />
             </div>
         </div>
     );

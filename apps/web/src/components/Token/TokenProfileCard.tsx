@@ -3,6 +3,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
@@ -36,37 +37,37 @@ export function TokenProfileCardSkeleton(props: HTMLProps<HTMLDivElement>) {
             {...props}
             className={cn('cursor-default rounded-2xl border border-line bg-primaryBottom p-3', props.className)}
         >
-            <div className="flex animate-pulse flex-col gap-3">
+            <div className="flex flex-col gap-3">
                 <div className="flex items-center">
-                    <div className="size-8 rounded-full bg-bg" />
+                    <Skeleton className="size-8 rounded-full" />
                     <div className="ml-3 flex flex-col gap-1">
                         <div className="flex items-center gap-1">
-                            <div className="h-3 w-10 rounded bg-bg py-0.5" />
-                            <span className="size-3 rounded-full bg-bg" />
+                            <Skeleton className="h-3 w-10 rounded" />
+                            <Skeleton className="size-3 rounded-full" />
                         </div>
                         <div className="flex items-center gap-1 leading-4">
-                            <span className="h-3 w-20 bg-bg py-0.5" />
+                            <Skeleton className="h-3 w-20" />
                         </div>
                     </div>
                     <div className="ml-auto flex items-center justify-end gap-1 self-start">
-                        <div className="h-[18px] w-[130px] rounded bg-bg text-main" />
+                        <Skeleton className="h-[18px] w-[130px] rounded" />
                     </div>
                 </div>
                 <div className="flex h-10 items-center">
                     <div className="flex items-center gap-1 leading-[22px]">
-                        <strong className="h-[22px] w-20 rounded bg-bg" />
-                        <span className="h-4 w-6 bg-bg text-medium text-secondary" title={t`Market Cap`} />
-                        <span className="inline-flex h-[14px] w-12 items-center text-nowrap rounded bg-bg px-1 py-0.5" />
+                        <Skeleton className="h-[22px] w-20 rounded" />
+                        <Skeleton className="h-4 w-6" />
+                        <Skeleton className="h-[14px] w-12 rounded" />
                     </div>
-                    <div className="ml-auto h-8 w-[170px] overflow-auto rounded bg-bg" />
+                    <Skeleton className="ml-auto h-8 w-[170px] overflow-auto rounded" />
                 </div>
                 <div className="flex items-center">
                     <div className="flex h-8 items-center gap-1 text-medium leading-[22px]">
-                        <span className="h-3 w-10 rounded bg-bg py-0.5" />
-                        <span className="h-3 w-20 rounded bg-bg py-0.5" />
-                        <span className="h-3 w-10 rounded bg-bg py-0.5" />
+                        <Skeleton className="h-3 w-10 rounded" />
+                        <Skeleton className="h-3 w-20 rounded" />
+                        <Skeleton className="h-3 w-10 rounded" />
                     </div>
-                    <div className="row-start-3 ml-auto flex h-8 w-[80px] items-center justify-end rounded-full bg-bg" />
+                    <Skeleton className="row-start-3 ml-auto h-8 w-[80px] rounded-full" />
                 </div>
             </div>
         </div>
@@ -233,7 +234,7 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                 <div
                     className={cn(
                         'ml-auto h-10 min-w-[150px] max-w-[170px] shrink-0 grow overflow-auto',
-                        isPending ? 'animate-pulse rounded-lg bg-gray-100 dark:bg-gray-800' : null,
+                        isPending ? 'animate-pulse rounded-lg bg-skeleton motion-reduce:animate-none' : null,
                     )}
                 >
                     <SimplePriceChart records={priceStats} className="size-full" />

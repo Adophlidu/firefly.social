@@ -5,6 +5,7 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
@@ -75,7 +76,7 @@ export const ProfileAction = memo(function ProfileAction({
     }, [isEditableProfile, isMedium, isRelatedProfile, profile]);
 
     if (isRefreshing) {
-        return <div aria-hidden className="h-8 w-28 animate-pulse rounded-lg bg-line max-md:w-[50px]" />;
+        return <Skeleton className="h-8 w-28 rounded-lg max-md:w-[50px]" />;
     }
 
     return (

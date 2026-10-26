@@ -1,6 +1,7 @@
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
@@ -33,16 +34,16 @@ function CopyButton({ address }: { address: string }) {
 
 function LoadingSkeleton() {
     return (
-        <div className="w-full animate-pulse space-y-2">
-            <div className="h-16 w-full rounded-2xl bg-lightBg" />
-            <div className="h-16 w-full rounded-2xl bg-lightBg" />
-            <div className="h-16 w-full rounded-2xl bg-lightBg" />
-            <div className="h-16 w-full rounded-2xl bg-lightBg" />
-            <div className="h-16 w-full rounded-2xl bg-lightBg" />
-            <div className="h-16 w-full rounded-2xl bg-lightBg" />
-            <div className="h-16 w-full rounded-2xl bg-lightBg" />
-            <div className="h-16 w-full rounded-2xl bg-lightBg" />
-            <div className="h-16 w-full rounded-2xl bg-lightBg" />
+        <div className="w-full space-y-2">
+            <Skeleton className="h-16 w-full rounded-2xl" />
+            <Skeleton className="h-16 w-full rounded-2xl" />
+            <Skeleton className="h-16 w-full rounded-2xl" />
+            <Skeleton className="h-16 w-full rounded-2xl" />
+            <Skeleton className="h-16 w-full rounded-2xl" />
+            <Skeleton className="h-16 w-full rounded-2xl" />
+            <Skeleton className="h-16 w-full rounded-2xl" />
+            <Skeleton className="h-16 w-full rounded-2xl" />
+            <Skeleton className="h-16 w-full rounded-2xl" />
         </div>
     );
 }

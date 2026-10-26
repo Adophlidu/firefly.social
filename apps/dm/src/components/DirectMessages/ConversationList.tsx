@@ -6,6 +6,7 @@ import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatDmUnreadCount } from '@dimensiondev/utils/formatDmUnreadCount';
 import { t } from '@lingui/core/macro';
@@ -150,7 +151,7 @@ export const ConversationList = memo(function ConversationList({
                 {isLoading ? (
                     <div className="space-y-2 px-3 py-2">
                         {Array.from({ length: 5 }, (_, index) => (
-                            <div key={index} className="h-[72px] animate-pulse rounded-lg bg-lightBg" />
+                            <Skeleton key={index} className="h-[72px] rounded-lg" />
                         ))}
                     </div>
                 ) : error ? (

@@ -47,7 +47,7 @@ const RULES: readonly GuidelineRule[] = [
             <>
                 <code>Skeleton</code> or <code>bg-skeleton animate-pulse motion-reduce:animate-none</code>: #ececef in
                 light, 14% white in dark, visible on both primaryBottom and bg. Not <code>bg-bg</code>, which is nearly
-                invisible on white. Match the real heights, radii and gaps.
+                invisible on white. How to build one: /ui/guidelines/skeleton.
             </>
         ),
     },

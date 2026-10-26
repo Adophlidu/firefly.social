@@ -4,6 +4,7 @@ import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { LightbulbIcon } from '@dimensiondev/icons/LightbulbIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
@@ -119,18 +120,18 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
 
 const StarterPromptsSkeleton = memo(function StarterPromptsSkeleton({ className }: { className?: string }) {
     return (
-        <div aria-hidden className={cn('flex w-full min-w-0 animate-pulse select-none flex-col gap-2', className)}>
+        <div aria-hidden className={cn('flex w-full min-w-0 select-none flex-col gap-2', className)}>
             <div className="flex h-6 items-center ps-1">
-                <span className="h-3.5 w-40 rounded-full bg-lightBg" />
+                <Skeleton className="h-3.5 w-40 rounded-full" />
             </div>
             <div className="flex gap-2 overflow-hidden px-1 py-0.5">
                 {[0, 1, 2].map((index) => (
                     <div key={index} className={cardClassName}>
-                        <span className="flex flex-col gap-1.5 py-0.5">
-                            <span className="h-3.5 w-3/5 rounded-full bg-lightBg" />
-                            <span className="h-3 w-full rounded-full bg-lightBg" />
-                            <span className="h-3 w-4/5 rounded-full bg-lightBg" />
-                        </span>
+                        <div className="flex flex-col gap-1.5 py-0.5">
+                            <Skeleton className="h-3.5 w-3/5 rounded-full" />
+                            <Skeleton className="h-3 w-full rounded-full" />
+                            <Skeleton className="h-3 w-4/5 rounded-full" />
+                        </div>
                     </div>
                 ))}
             </div>

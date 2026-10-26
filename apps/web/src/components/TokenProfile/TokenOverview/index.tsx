@@ -3,6 +3,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
@@ -142,7 +143,7 @@ export const TokenOverview = memo<TokenOverviewProps>(function TokenOverview({
                 </div>
                 <div className="flex gap-3">
                     {isTreasuryHoldingsLoading ? (
-                        <div className="h-[74px] w-full animate-pulse rounded-xl bg-lightBg" />
+                        <Skeleton className="h-[74px] w-full rounded-xl" />
                     ) : (
                         <>
                             <InfoCard

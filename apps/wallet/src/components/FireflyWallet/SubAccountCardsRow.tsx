@@ -2,6 +2,7 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/wallet';
 import { AddCircleIcon } from '@dimensiondev/icons/AddCircleIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
@@ -41,7 +42,7 @@ const SubAccountCard = memo(function SubAccountCard({ label, value, onClick }: S
             {value === null ? (
                 <AddCircleIcon variant="filled" className="size-4 text-main" />
             ) : value === undefined ? (
-                <span className="block h-4 w-14 animate-pulse rounded bg-ui-v2-surface-elevated" />
+                <Skeleton className="h-4 w-14 rounded" />
             ) : (
                 <MaskedValue className="truncate text-medium font-semibold leading-4 text-main">{value}</MaskedValue>
             )}
