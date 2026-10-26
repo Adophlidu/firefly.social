@@ -861,6 +861,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         onAskSelection={isReadOnly ? undefined : handleAskSelection}
                         onPreviewFile={embedded ? requestHostOpenFilePreview : undefined}
                         readOnly={isTelegram}
+                        // Match shared snapshots: no tool/reasoning chrome, day labels even for today.
+                        hideActivityChrome={isArchived}
+                        showTodayTimeSeparators={isArchived}
                         className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                     />
                 ) : null}
