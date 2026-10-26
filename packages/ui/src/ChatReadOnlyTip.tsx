@@ -4,28 +4,28 @@ import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode } from 'react';
 
 export interface ChatReadOnlyTipProps {
-    /** Leading glyph, typically a 20px icon with `className="text-second"`. */
-    icon: ReactNode;
+    /** Leading glyph, typically a 16–20px icon with `className="text-second"`. */
+    icon?: ReactNode;
     /** Tip copy — the host owns i18n (`<Trans>` / string). */
     children: ReactNode;
     className?: string;
 }
 
 /**
- * Composer-slot tip for read-only chat surfaces (archived threads, Telegram
- * imports, shared snapshots). Presentational only — the host supplies the
- * icon and message.
+ * One-line tip under a read-only chat thread (archived, Telegram, shared
+ * snapshots). Presentational only — the host supplies the copy (and optional
+ * icon). Not a card / well.
  */
 export const ChatReadOnlyTip = memo(function ChatReadOnlyTip({ icon, children, className }: ChatReadOnlyTipProps) {
     return (
         <div
             className={cn(
-                'border-secondaryLine bg-lightBg flex w-full max-w-2xl flex-col items-center gap-2 rounded-3xl border px-5 py-6 text-center',
+                'text-second text-caption flex max-w-2xl items-center justify-center gap-1.5 text-center',
                 className,
             )}
         >
-            {icon}
-            <p className="text-second text-sm">{children}</p>
+            {icon ? <span className="inline-flex shrink-0">{icon}</span> : null}
+            <p>{children}</p>
         </div>
     );
 });

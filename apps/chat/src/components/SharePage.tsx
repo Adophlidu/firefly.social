@@ -148,7 +148,7 @@ function ShareSession({ title, events }: { title: string | null; events: readonl
                 className="min-h-0 flex-1 px-4 pb-4 md:px-6"
             />
             <div className="flex w-full flex-col items-center px-4 pb-4 md:px-6">
-                <ChatReadOnlyTip icon={<ShareIcon width={20} height={20} className="text-second" />}>
+                <ChatReadOnlyTip icon={<ShareIcon width={16} height={16} className="text-second" />}>
                     <Trans>This is a shared copy. You can view it, but you can’t reply.</Trans>
                 </ChatReadOnlyTip>
             </div>

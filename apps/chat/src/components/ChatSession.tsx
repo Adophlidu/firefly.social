@@ -894,11 +894,12 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     ) : null}
                     {hasMessages && isReadOnly ? (
                         <ChatReadOnlyTip
+                            className="mt-1"
                             icon={
                                 isArchived ? (
-                                    <ArchiveIcon width={20} height={20} className="text-second" />
+                                    <ArchiveIcon width={16} height={16} className="text-second" />
                                 ) : (
-                                    <SendIcon width={20} height={20} className="text-second" />
+                                    <SendIcon width={16} height={16} className="text-second" />
                                 )
                             }
                         >

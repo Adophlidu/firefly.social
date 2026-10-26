@@ -48,8 +48,8 @@ export interface AssistantMessageProps {
     /** Leftover sandbox card after the first text when the agent omitted a client-tool comment. */
     renderPreviewCard?: (parts: Iterable<ChatMessagePart>) => ReactNode;
     /**
-     * Drop Worked / Think activity chrome (shared snapshots). Tool cards still
-     * render without the Explore / Worked wrappers; reasoning is omitted.
+     * Shared snapshots: drop every reasoning part and the Worked / Think
+     * activity chrome. Tool result cards still render without those wrappers.
      */
     hideActivityChrome?: boolean;
 }
@@ -129,22 +129,29 @@ export const AssistantMessage = memo(function AssistantMessage({
 }: AssistantMessageProps) {
     const { t } = useLingui();
     const isStreaming = message.metadata?.status === 'streaming';
-    const citationTurns = useMemo(() => citationTurnsFromParts(message.parts), [message.parts]);
+    // Shared views must not surface model reasoning at all — strip it before
+    // the timeline so Think / Worked rows never form around it.
+    const displayMessage = useMemo((): ChatMessage => {
+        if (!hideActivityChrome) return message;
+        const parts = message.parts.filter((part) => part.type !== 'reasoning');
+        return parts.length === message.parts.length ? message : { ...message, parts };
+    }, [hideActivityChrome, message]);
+    const citationTurns = useMemo(() => citationTurnsFromParts(displayMessage.parts), [displayMessage.parts]);
     const copyText = stripFireflyUiComments(
         rewriteSearchCitations(
-            message.parts
+            displayMessage.parts
                 .filter((part) => part.type === 'text')
                 .map((part) => part.text)
                 .join('\n\n'),
             citationTurns,
         ).text,
     );
-    const hasQuestion = message.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
-    const timeline = useMemo(() => buildTurnTimeline(message, { events }), [message, events]);
-    const fileThread = thread ?? [message];
-    const previewCard = partsHaveClientTool(message.parts, '@firefly/sandbox-preview')
+    const hasQuestion = displayMessage.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
+    const timeline = useMemo(() => buildTurnTimeline(displayMessage, { events }), [displayMessage, events]);
+    const fileThread = thread ?? [displayMessage];
+    const previewCard = partsHaveClientTool(displayMessage.parts, '@firefly/sandbox-preview')
         ? undefined
-        : renderPreviewCard?.(message.parts);
+        : renderPreviewCard?.(displayMessage.parts);
     let previewCardPlaced = false;
 
     const priorFileContent = (part: ChatMessagePart, index: number) => {

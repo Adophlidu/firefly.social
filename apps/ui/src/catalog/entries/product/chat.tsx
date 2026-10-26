@@ -1130,7 +1130,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
             slug: 'chat-history-drawer',
             title: 'Chat History Drawer',
             description:
-                'Live @dimensiondev/ui/ChatHistoryDrawer — right-side history panel used by apps/web and apps/chat. Click Open history; rows group by pin/recency. Data fetching stays in each app.',
+                'Live @dimensiondev/ui/ChatHistoryDrawer — right-side history panel used by apps/web and apps/chat. Click Open history; rows group by pin/recency. ArchiveIcon in the header appears only when archivedSessions is non-empty. Data fetching stays in each app.',
             examples: [
                 {
                     render: <ChatHistoryDrawerDemo />,
@@ -1341,14 +1341,14 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
             slug: 'chat-read-only-tip',
             title: 'Chat Read-Only Tip',
             description:
-                'Live @dimensiondev/ui/ChatReadOnlyTip — composer-slot banner for read-only chat surfaces (archived threads, Telegram imports, shared snapshots). The host supplies the icon and copy.',
+                'Live @dimensiondev/ui/ChatReadOnlyTip — one-line tip under a read-only chat thread (archived, Telegram, shared snapshots). Not a card; the host supplies the copy and optional icon.',
             examples: [
                 {
                     render: <ChatReadOnlyTipDemo />,
                     usage: `import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 
-<ChatReadOnlyTip icon={<ArchiveIcon width={20} height={20} className="text-second" />}>
+<ChatReadOnlyTip icon={<ArchiveIcon width={16} height={16} className="text-second" />}>
   This conversation is archived.
 </ChatReadOnlyTip>`,
                 },
