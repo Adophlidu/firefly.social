@@ -42,32 +42,36 @@ export const ChainFilterSection = memo(function ChainFilterSection({
                 <Trans>Chain filter</Trans>
             </div>
             <div
-                className="flex h-[30px] cursor-pointer items-center rounded-lg bg-bg px-3 py-[7px]"
+                className="flex h-10 cursor-pointer items-center rounded-lg bg-bg px-3"
                 onClick={() => {
                     if (disableChainChange) return;
                     setExpanded(!expanded);
                 }}
             >
                 {selectedChainId ? (
-                    <div className="flex items-center gap-2 text-sm font-normal text-main">
-                        <ChainIcon chainId={selectedChainId} size={15} />
+                    <div className="flex items-center gap-2 text-sm font-medium text-main">
+                        <ChainIcon chainId={selectedChainId} size={20} />
                         {chains.find(({ id }) => id === selectedChainId)?.name}
                     </div>
                 ) : (
-                    <div className="flex items-center gap-2 text-sm font-normal text-main">
-                        <EvmChainsIcon className="size-[18px]" />
+                    <div className="flex items-center gap-2 text-sm font-medium text-main">
+                        <EvmChainsIcon className="size-5" />
                         <Trans>All Chains</Trans>
                     </div>
                 )}
 
                 {!disableChainChange ? (
-                    <ChevronDownIcon className={cn('ml-auto size-4', expanded ? 'rotate-180' : '')} />
+                    <ChevronDownIcon
+                        className={cn('ml-auto size-4 shrink-0 text-secondary transition-transform', {
+                            'rotate-180': expanded,
+                        })}
+                    />
                 ) : null}
             </div>
             {expanded ? (
                 <div className="flex flex-col gap-0.5">
                     <div
-                        className="flex w-full cursor-pointer flex-row items-center gap-2 rounded-lg bg-clip-padding p-2 hover:bg-bg"
+                        className="flex h-10 w-full cursor-pointer flex-row items-center gap-4 rounded-lg bg-clip-padding px-3 hover:bg-bg"
                         onClick={() => {
                             if (disableChainChange) return;
                             onChainChange(null);
@@ -75,20 +79,20 @@ export const ChainFilterSection = memo(function ChainFilterSection({
                             captureChainFilterTabEvent(pageSource);
                         }}
                     >
-                        <div className="flex h-[20px] items-center gap-2 text-sm font-normal text-main">
-                            <EvmChainsIcon className="size-[18px]" />
+                        <div className="flex items-center gap-2 text-sm font-medium text-main">
+                            <EvmChainsIcon className="size-5" />
                             <span>
                                 <Trans>All Chains</Trans>
                             </span>
                         </div>
                         <div className="ml-auto">
-                            {!selectedChainId ? <CheckIcon width={15} height={15} className="text-highlight" /> : null}
+                            {!selectedChainId ? <CheckIcon className="size-4 shrink-0 text-highlight" /> : null}
                         </div>
                     </div>
                     {chains.map(({ id, name }) => (
                         <div
                             key={id}
-                            className="flex w-full cursor-pointer flex-row items-center gap-2 rounded-lg bg-clip-padding p-2 hover:bg-bg"
+                            className="flex h-10 w-full cursor-pointer flex-row items-center gap-4 rounded-lg bg-clip-padding px-3 hover:bg-bg"
                             onClick={() => {
                                 if (disableChainChange) return;
                                 onChainChange(id);
@@ -96,13 +100,13 @@ export const ChainFilterSection = memo(function ChainFilterSection({
                                 captureChainFilterTabEvent(pageSource, `${id}`, name);
                             }}
                         >
-                            <div className="flex h-[20px] items-center gap-2 text-sm font-normal text-main">
-                                <ChainIcon chainId={id} size={15} />
+                            <div className="flex items-center gap-2 text-sm font-medium text-main">
+                                <ChainIcon chainId={id} size={20} />
                                 <span>{name}</span>
                             </div>
                             <div className="ml-auto">
                                 {selectedChainId === id ? (
-                                    <CheckIcon width={15} height={15} className="text-highlight" />
+                                    <CheckIcon className="size-4 shrink-0 text-highlight" />
                                 ) : null}
                             </div>
                         </div>
