@@ -77,6 +77,7 @@ export function FilterPopover<F>({
         >
             <MenuGroup
                 anchor="bottom start"
+                dense
                 className={cn(
                     'no-scrollbar mt-1 max-h-[275px] min-w-48 overflow-y-auto md:max-h-[370px]',
                     popoverClassName,
