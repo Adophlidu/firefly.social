@@ -64,7 +64,7 @@ export function sharePostAfterClaimed({ post, ...rest }: ShareOptions) {
         ),
         resetSize: true,
         contentStyle: { justifyContent: 'space-between' },
-        modalStyle: { width: 420, height: 420, maxWidth: '80%', maxHeight: '80%' },
+        modalClass: 'h-[420px] max-h-[80%] w-[420px] max-w-[80%]',
         enableConfirmButton: true,
         variant: 'normal',
         confirmButtonText: <Trans>Share</Trans>,

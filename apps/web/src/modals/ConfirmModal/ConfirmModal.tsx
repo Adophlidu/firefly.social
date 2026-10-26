@@ -1,12 +1,10 @@
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useState } from 'react';
 
-import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { ConfirmModalOpenProps, ConfirmModalRefType } from '#/modals/ConfirmModal/refs.js';
 
@@ -35,93 +33,74 @@ export function ConfirmModal({ ref }: Props) {
 
     if (!props) return null;
 
+    const onCancel = () => {
+        props.onCancel?.();
+        dispatch?.close(null);
+    };
+
     return (
         <Modal
             disableBackdropClose={props.disableBackdropClose}
             open={open}
-            onClose={() => {
-                props.onCancel?.();
-                dispatch?.close(null);
-            }}
+            onClose={onCancel}
+            title={
+                props.textOverflowTooltip && props.title ? (
+                    <TextOverflowTooltip content={props.title}>
+                        <div className="truncate">{props.title}</div>
+                    </TextOverflowTooltip>
+                ) : (
+                    props.title || <Trans>Confirmation</Trans>
+                )
+            }
+            enableClose={props.enableCloseButton}
+            className={cn(
+                'bg-bgModal dark:bg-bgModal',
+                props.resetSize ? '' : 'w-[320px] max-w-[clamp(386px,90vw,95vw)] md:w-[355px]',
+                props.modalClass,
+            )}
+            panelClassName="contents"
         >
-            <div
-                className={cn(
-                    'relative flex flex-col rounded-xl bg-bgModal shadow-popover transition-all dark:text-gray-950',
-                    props.resetSize ? '' : 'w-[320px] max-w-[clamp(386px,90vw,95vw)] md:w-[355px]',
-                    props.modalClass,
-                )}
-                style={props.modalStyle}
-                onClick={stopPropagation}
-            >
-                <div className="inline-flex h-auto w-full items-center justify-center gap-4 rounded-t-xl p-4">
-                    {props.enableCloseButton ? (
-                        <CloseButton
-                            onClick={() => {
-                                props.onCancel?.();
-                                dispatch?.close(null);
-                            }}
-                        />
-                    ) : null}
-                    {props.textOverflowTooltip && props.title ? (
-                        <TextOverflowTooltip content={props.title}>
-                            <div className="shrink grow basis-0 truncate text-center text-lg font-bold leading-snug text-main">
-                                {props.title}
-                            </div>
-                        </TextOverflowTooltip>
-                    ) : (
-                        <div className="shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">
-                            {props.title || <Trans>Confirmation</Trans>}
-                        </div>
-                    )}
-
-                    {props.enableCloseButton ? <div className="relative size-6" /> : null}
-                </div>
-
-                <div
-                    style={props.contentStyle}
-                    className={cn('flex flex-1 flex-col gap-6 p-6 pt-0', props.contentClass)}
-                >
-                    {props.content}
-                    {props.enableCancelButton || props.enableConfirmButton ? (
-                        <div className="flex flex-col gap-2">
-                            <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
-                                {props.enableCancelButton ? (
-                                    <ClickableButton
-                                        className="flex flex-1 items-center justify-center rounded-full border border-lightMain py-2 font-bold text-fourMain"
-                                        onClick={() => {
-                                            props.onCancel?.();
-                                            dispatch?.close(false);
-                                        }}
-                                    >
-                                        {props.cancelButtonText || <Trans>Cancel</Trans>}
-                                    </ClickableButton>
-                                ) : null}
-                                {props.enableConfirmButton ? (
-                                    <ClickableButton
-                                        className={cn(
-                                            'flex flex-1 items-center justify-center rounded-full py-2 font-bold',
-                                            {
-                                                'bg-main text-primaryBottom': props.variant === 'normal',
-                                                'bg-commonDanger text-white': props.variant === 'danger',
-                                                'border border-main bg-bottom text-main': props.variant === 'secondary',
-                                            },
-                                            props.confirmButtonClass,
-                                        )}
-                                        onClick={() => {
-                                            props.onConfirm?.();
-                                            dispatch?.close(true);
-                                        }}
-                                    >
-                                        {props.confirmButtonText || <Trans>Confirm</Trans>}
-                                    </ClickableButton>
-                                ) : null}
-                            </div>
-                            {props.errorMessage ? (
-                                <p className="text-center text-sm text-danger">{props.errorMessage}</p>
+            <div style={props.contentStyle} className={cn('flex flex-1 flex-col gap-6 p-6 pt-0', props.contentClass)}>
+                {props.content}
+                {props.enableCancelButton || props.enableConfirmButton ? (
+                    <div className="flex flex-col gap-2">
+                        <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
+                            {props.enableCancelButton ? (
+                                <ClickableButton
+                                    className="flex flex-1 items-center justify-center rounded-full border border-lightMain py-2 font-bold text-fourMain"
+                                    onClick={() => {
+                                        props.onCancel?.();
+                                        dispatch?.close(false);
+                                    }}
+                                >
+                                    {props.cancelButtonText || <Trans>Cancel</Trans>}
+                                </ClickableButton>
+                            ) : null}
+                            {props.enableConfirmButton ? (
+                                <ClickableButton
+                                    className={cn(
+                                        'flex flex-1 items-center justify-center rounded-full py-2 font-bold',
+                                        {
+                                            'bg-main text-primaryBottom': props.variant === 'normal',
+                                            'bg-commonDanger text-white': props.variant === 'danger',
+                                            'border border-main bg-bottom text-main': props.variant === 'secondary',
+                                        },
+                                        props.confirmButtonClass,
+                                    )}
+                                    onClick={() => {
+                                        props.onConfirm?.();
+                                        dispatch?.close(true);
+                                    }}
+                                >
+                                    {props.confirmButtonText || <Trans>Confirm</Trans>}
+                                </ClickableButton>
                             ) : null}
                         </div>
-                    ) : null}
-                </div>
+                        {props.errorMessage ? (
+                            <p className="text-center text-sm text-danger">{props.errorMessage}</p>
+                        ) : null}
+                    </div>
+                ) : null}
             </div>
         </Modal>
     );

@@ -56,7 +56,9 @@ export const ModalTitle = memo(function ModalTitle({
                 />
             ) : null}
             <div className="text-main h-6 shrink grow basis-0 text-center text-lg font-bold leading-snug">{title}</div>
-            <div className="flex size-8 items-center justify-end">{actions}</div>
+            {actions || enableClose || enableBack ? (
+                <div className="flex size-8 items-center justify-end">{actions}</div>
+            ) : null}
         </DialogTitle>
     );
 });

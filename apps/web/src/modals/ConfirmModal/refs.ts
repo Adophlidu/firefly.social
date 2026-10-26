@@ -8,7 +8,6 @@ export interface ConfirmModalOpenProps {
     contentClass?: string;
     contentStyle?: CSSProperties;
     modalClass?: string;
-    modalStyle?: CSSProperties;
     confirmButtonClass?: string;
     confirmButtonText?: ReactNode;
     cancelButtonText?: ReactNode;
