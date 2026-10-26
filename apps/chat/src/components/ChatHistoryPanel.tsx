@@ -111,23 +111,14 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
     };
 
     const handlePin = (sessionId: string, isPinned: boolean) => {
-        const mapPin = (current: ChatSessionRow[] | null) => {
+        setSessions((current) => {
             const next =
                 current?.map((s) =>
                     s.sessionId === sessionId
                         ? { ...s, isPinned, pinnedAt: isPinned ? new Date().toISOString() : null }
                         : s,
                 ) ?? current;
-            return next;
-        };
-        setSessions((current) => {
-            const next = mapPin(current);
             cachedSessions = next;
-            return next;
-        });
-        setArchivedSessions((current) => {
-            const next = mapPin(current);
-            cachedArchivedSessions = next;
             return next;
         });
         void updateSession(sessionId, { isPinned }).catch(() => {});

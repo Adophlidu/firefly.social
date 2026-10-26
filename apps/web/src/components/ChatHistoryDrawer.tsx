@@ -69,14 +69,13 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     };
 
     const handlePin = (sessionId: string, isPinned: boolean) => {
-        const patch = (current: ChatSessionRow[] | undefined) =>
+        queryClient.setQueryData<ChatSessionRow[]>(CHAT_SESSIONS_QUERY_KEY, (current) =>
             current?.map((s) =>
                 s.sessionId === sessionId
                     ? { ...s, isPinned, pinnedAt: isPinned ? new Date().toISOString() : null }
                     : s,
-            );
-        queryClient.setQueryData<ChatSessionRow[]>(CHAT_SESSIONS_QUERY_KEY, patch);
-        queryClient.setQueryData<ChatSessionRow[]>(CHAT_ARCHIVED_SESSIONS_QUERY_KEY, patch);
+            ),
+        );
         void updateChatSession(sessionId, { isPinned }).catch(() => {
             // best-effort: a stale pin state reappearing on next open is an acceptable failure mode
         });

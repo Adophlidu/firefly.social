@@ -31,7 +31,8 @@ export interface ChatHistorySessionRowProps {
     isStreaming?: boolean;
     onSelect: (sessionId: string) => void;
     onRename: (sessionId: string, title: string) => void;
-    onPin: (sessionId: string, isPinned: boolean) => void;
+    /** Omit to hide Pin / Unpin (e.g. the archived-history list). */
+    onPin?: (sessionId: string, isPinned: boolean) => void;
     /** Omit to hide Archive in the row menu (e.g. the archived-history list). */
     onArchive?: (sessionId: string) => void;
     onDelete: (sessionId: string) => void;
@@ -162,20 +163,22 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                                 !isActive && !menuOpen,
                         })}
                     >
-                        <Tooltip content={session.isPinned ? t`Unpin` : t`Pin`} placement="top">
-                            <IconButton
-                                icon={session.isPinned ? UnpinIcon : PinIcon}
-                                label={session.isPinned ? t`Unpin` : t`Pin`}
-                                size="sm"
-                                shape="circle"
-                                iconProps={{ className: 'text-second' }}
-                                className="hover:bg-line active:bg-line"
-                                onClick={() => {
-                                    setMenuOpen(false);
-                                    onPin(session.sessionId, !session.isPinned);
-                                }}
-                            />
-                        </Tooltip>
+                        {onPin ? (
+                            <Tooltip content={session.isPinned ? t`Unpin` : t`Pin`} placement="top">
+                                <IconButton
+                                    icon={session.isPinned ? UnpinIcon : PinIcon}
+                                    label={session.isPinned ? t`Unpin` : t`Pin`}
+                                    size="sm"
+                                    shape="circle"
+                                    iconProps={{ className: 'text-second' }}
+                                    className="hover:bg-line active:bg-line"
+                                    onClick={() => {
+                                        setMenuOpen(false);
+                                        onPin(session.sessionId, !session.isPinned);
+                                    }}
+                                />
+                            </Tooltip>
+                        ) : null}
                         <IconButton
                             ref={menuButtonRef}
                             icon={MoreIcon}

@@ -107,13 +107,6 @@ export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
                                 : row,
                         ),
                     );
-                    setArchivedSessions((current) =>
-                        current.map((row) =>
-                            row.sessionId === sessionId
-                                ? { ...row, isPinned, pinnedAt: isPinned ? new Date().toISOString() : null }
-                                : row,
-                        ),
-                    );
                 }}
                 onArchive={(sessionId) => {
                     const row = sessions.find((session) => session.sessionId === sessionId);

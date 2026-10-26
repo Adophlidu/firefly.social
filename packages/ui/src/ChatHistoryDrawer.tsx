@@ -221,7 +221,17 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                     </div>
                                 ) : (
                                     <ul className="flex flex-col p-2">
-                                        {groupChatSessions(listSessions).map((group) => (
+                                        {groupChatSessions(
+                                            // Archived is recency-only — ignore leftover pin flags so a
+                                            // "Pinned" section never appears next to History's pin groups.
+                                            showingArchived
+                                                ? listSessions.map((session) => ({
+                                                      ...session,
+                                                      isPinned: false,
+                                                      pinnedAt: null,
+                                                  }))
+                                                : listSessions,
+                                        ).map((group) => (
                                             <li key={group.key} className="flex flex-col gap-0.5 pt-3 first:pt-0">
                                                 <div className="text-second px-3 py-1 text-xs font-medium tracking-wide">
                                                     <ChatHistoryGroupLabel group={group.key} />
@@ -235,7 +245,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                                             isStreaming={session.sessionId === streamingSessionId}
                                                             onSelect={onSelect}
                                                             onRename={onRename}
-                                                            onPin={onPin}
+                                                            onPin={showingArchived ? undefined : onPin}
                                                             onArchive={showingArchived ? undefined : onArchive}
                                                             onDelete={onDelete}
                                                         />
