@@ -61,13 +61,13 @@ export function TokenSelectorModal({ ref }: Props) {
                     <span className="flex size-full items-center justify-center text-lg font-bold text-main">
                         <Trans>Select Token</Trans>
                     </span>
-                    {[NetworkType.Ethereum].includes(props.networkType) ? (
+                    {props.networkType === NetworkType.Ethereum ? (
                         <IconButton
                             icon={AddCircleIcon}
                             label={t`Add custom token`}
                             size="lg"
-                            iconProps={{ variant: 'filled', className: 'text-highlight' }}
-                            className="absolute right-0 top-1/2 -translate-y-1/2"
+                            iconProps={{ variant: 'filled' }}
+                            className="absolute right-0 top-1/2 -translate-y-1/2 text-main"
                             onClick={() => {
                                 openAddCustomERC20Modal({
                                     validChainIds: props.validChainIds,

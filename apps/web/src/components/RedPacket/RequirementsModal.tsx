@@ -88,7 +88,7 @@ export function RequirementsModal({
         <Modal open={open} onClose={onClose}>
             <div
                 className={cn(
-                    'group flex min-h-[344px] transform-gpu flex-col bg-primaryBottom transition-all max-md:h-screen max-md:w-screen md:min-w-[476px] md:rounded-xl',
+                    'group flex min-h-[344px] transform-gpu flex-col bg-lightBottom transition-all dark:bg-darkBottom max-md:h-screen max-md:w-screen md:min-w-[476px] md:rounded-xl',
                     {
                         unclaimed: showResults,
                     },
@@ -106,7 +106,7 @@ export function RequirementsModal({
                     </div>
                     <div className="relative size-6" />
                 </div>
-                <div className="flex flex-1 flex-col gap-2 rounded-b-xl bg-primaryBottom px-6 pb-4 pt-6">
+                <div className="flex flex-1 flex-col gap-2 rounded-b-xl bg-lightBottom px-6 pb-4 pt-6 dark:bg-darkBottom">
                     {requirements.flatMap((status) => {
                         const platform = resolveRedPacketPlatformType(post.source);
                         if (status.type === StrategyType.profileFollow) {

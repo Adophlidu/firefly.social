@@ -61,7 +61,7 @@ export function ShareImageModal({ ref }: Props) {
             <Modal open={open} onClose={onClose}>
                 <div
                     className={cn(
-                        'relative max-w-[90vw] rounded-2xl bg-primaryBottom shadow-popover transition-all',
+                        'relative max-w-[90vw] rounded-2xl bg-lightBottom shadow-popover transition-all dark:bg-darkBottom',
                         isPortraitRatio(props.aspectRatio) ? 'w-[300px]' : 'w-[480px]',
                     )}
                 >

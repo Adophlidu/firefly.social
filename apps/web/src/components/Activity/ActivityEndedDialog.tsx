@@ -23,7 +23,7 @@ export function ActivityEndedDialog({ buttonText, data, open = true, ...rest }: 
 
     return (
         <Modal open={!!open && data.status === ActivityStatus.Ended} onClose={onClose}>
-            <div className="relative w-[359px] rounded-xl bg-primaryBottom transition-all">
+            <div className="relative w-[359px] rounded-xl bg-lightBottom transition-all dark:bg-darkBottom">
                 <div className="relative inline-flex h-12 w-full items-center justify-center gap-2 rounded-t-xl pt-6 text-center">
                     <div className="text-lg font-bold leading-6 text-main">
                         <Trans>Event Ended!</Trans>

@@ -66,7 +66,7 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
             <section
                 aria-label={t`Conversation with ${panelTitle}`}
                 className={cn(
-                    'pointer-events-auto absolute right-4 flex w-[385px] origin-bottom-right flex-col overflow-hidden rounded-xl border border-line bg-primaryBottom text-main shadow-lg transition-[height,bottom] duration-300 lg:right-0',
+                    'pointer-events-auto absolute right-4 flex w-[385px] origin-bottom-right flex-col overflow-hidden rounded-xl border border-line bg-lightBottom text-main shadow-lg transition-[height,bottom] duration-300 dark:bg-darkBottom lg:right-0',
                     {
                         hidden: isHidden,
                         'bottom-16 h-[60px]': isMinimized,
@@ -101,7 +101,7 @@ export const DirectMessagePanel = memo(function DirectMessagePanel({
                     </div>
                 ) : (
                     // Mirrors the Firefly Wallet drawer header: app title on the left, collapse arrow on the right.
-                    <div className="flex h-14 shrink-0 items-center justify-between whitespace-nowrap border-b border-line bg-primaryBottom px-5 dark:bg-[#14171A]">
+                    <div className="flex h-14 shrink-0 items-center justify-between whitespace-nowrap border-b border-line bg-lightBottom px-5 dark:bg-darkBottom">
                         <div className="flex items-center text-medium font-medium">
                             <MailIcon width={20} height={20} className="mr-2" />
                             <Trans>Firefly Message</Trans>

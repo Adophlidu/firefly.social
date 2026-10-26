@@ -219,7 +219,7 @@ export default function FrameViewerModalContent({ open, props }: Props) {
                     </a>
                 </div>
             ) : machine.is('timeout') ? (
-                <div className="absolute inset-0 top-[60px] flex items-center justify-center bg-primaryBottom">
+                <div className="absolute inset-0 top-[60px] flex items-center justify-center bg-lightBottom dark:bg-darkBottom">
                     <p className="text-sm">
                         <Trans>Something went wrong. Please try again later.</Trans>
                     </p>

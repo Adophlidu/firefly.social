@@ -395,7 +395,7 @@ export function FireflyWallet() {
                     aria-hidden={isMobile ? !isOpen : undefined}
                     onTransitionEnd={handleDrawerTransitionEnd}
                     className={cn(
-                        'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-primaryBottom bg-bottom pt-14 text-main shadow-lg duration-300 dark:bg-[#14171A] max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-16 lg:right-0',
+                        'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-lightBottom bg-bottom pt-14 text-main shadow-lg duration-300 dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-16 lg:right-0',
                         {
                             'pointer-events-none scale-0 opacity-0 max-md:translate-y-full max-md:scale-100':
                                 !isOpen && isFabOnlyPath,
@@ -405,7 +405,7 @@ export function FireflyWallet() {
                     )}
                 >
                     <div
-                        className="absolute left-0 top-0 flex h-14 w-full touch-none items-center justify-between whitespace-nowrap border-b border-b-line bg-primaryBottom px-5 dark:bg-[#14171A] max-md:h-16 max-md:pt-2"
+                        className="absolute left-0 top-0 flex h-14 w-full touch-none items-center justify-between whitespace-nowrap border-b border-b-line bg-lightBottom px-5 dark:bg-darkBottom max-md:h-16 max-md:pt-2"
                         onPointerDown={handleDrawerPointerDown}
                         onPointerMove={handleDrawerPointerMove}
                         onPointerUp={handleDrawerPointerUp}

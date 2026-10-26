@@ -56,7 +56,7 @@ export function EditCrossAtModal({ ref }: Props) {
 
     return (
         <Modal onClose={() => dispatch?.close()} open={open}>
-            <div className="relative z-10 mx-auto w-[300px] min-w-[300px] max-w-[95vw] rounded-2xl bg-primaryBottom shadow-popover transition-all">
+            <div className="relative z-10 mx-auto w-[300px] min-w-[300px] max-w-[95vw] rounded-2xl bg-lightBottom shadow-popover transition-all dark:bg-darkBottom">
                 <div className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-t-xl px-4 pt-4">
                     <CloseButton
                         onClick={() => {
@@ -113,7 +113,7 @@ export function EditCrossAtModal({ ref }: Props) {
                                                         leaveFrom="opacity-100"
                                                         leaveTo="opacity-0 translate-y-1"
                                                     >
-                                                        <PopoverPanel className="no-scrollbar absolute -left-[222px] right-0 top-[110%] z-10 max-h-60 w-full min-w-[238px] overflow-y-auto rounded-2xl bg-primaryBottom py-2 shadow-popover">
+                                                        <PopoverPanel className="no-scrollbar absolute -left-[222px] right-0 top-[110%] z-10 max-h-60 w-full min-w-[238px] overflow-y-auto rounded-2xl bg-lightBottom py-2 shadow-popover dark:bg-darkBottom">
                                                             {profile.related_profiles?.map((item) => (
                                                                 <div
                                                                     key={item.platform_id}
