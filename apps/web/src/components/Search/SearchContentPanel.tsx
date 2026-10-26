@@ -1,16 +1,20 @@
 'use client';
 
-import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { cn } from '@dimensiondev/utils/cn';
-import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
+import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
-import { Fragment, type PropsWithChildren, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type PropsWithChildren, type ReactNode, useEffect, useRef, useState } from 'react';
 
 interface FilterPopoverProps<F> {
-    placeholder?: string;
+    placeholder?: ReactNode;
     data: F[];
     selected?: F;
     popoverClassName?: string;
@@ -51,59 +55,51 @@ export function FilterPopover<F>({
         }
     }, [selected, data, isSelected, onSelected]);
 
-    const optionRenderer = (item: F, index: number, onClose: () => void) => {
-        const option = index === -1 ? placeholder : itemRenderer(item);
-        if (!option) return null;
-        return (
-            <div
-                key={index}
-                onClick={() => {
-                    onSelected(index === -1 ? undefined : item);
-                    onClose();
-                }}
-                className={cn('cursor-pointer px-3 py-1 text-left text-xs text-main hover:bg-lightBg', {
-                    'opacity-50': selected ? (isSelected?.(item, selected) ?? false) : index === -1,
-                })}
-            >
-                {option}
-            </div>
-        );
-    };
+    const options = [
+        { key: 'all', item: undefined, label: placeholder, checked: !selected },
+        ...data.map((item, index) => ({
+            key: index,
+            item,
+            label: itemRenderer(item),
+            checked: selected !== undefined && (isSelected?.(item, selected) ?? false),
+        })),
+    ];
 
     return (
-        <Popover as="div" className="relative">
-            {({ open, close }) => (
-                <>
-                    <PopoverButton className="flex h-10 cursor-pointer items-center gap-1 rounded-lg border border-lightLineSecond px-2 text-xs text-main focus:outline-none disabled:cursor-default">
-                        {selected ? itemRenderer?.(selected, true) : placeholder}
-                        <ChevronUpIcon
-                            className={cn('size-3 transition-all duration-200 ease-in-out', {
-                                'rotate-180': !open,
-                            })}
-                        />
-                    </PopoverButton>
-                    <Transition
-                        as={Fragment}
-                        enter="transition ease-out duration-200"
-                        enterFrom="opacity-0 translate-y-1"
-                        enterTo="opacity-100"
-                        leave="transition ease-in duration-150"
-                        leaveFrom="opacity-100"
-                        leaveTo="opacity-0 translate-y-1"
-                    >
-                        <PopoverPanel
-                            className={cn(
-                                'no-scrollbar absolute left-0 top-10 z-10 flex max-h-[275px] flex-col gap-2 overflow-y-auto rounded-lg bg-lightBottom py-3 text-medium shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none md:max-h-[370px]',
-                                popoverClassName,
-                            )}
-                        >
-                            {optionRenderer(data[0], -1, close)}
-                            {data.map((item, i) => optionRenderer(item, i, close))}
-                        </PopoverPanel>
-                    </Transition>
-                </>
-            )}
-        </Popover>
+        <MoreActionMenu
+            className="shrink-0"
+            menuButton={
+                <HeadlessMenuButton className="group flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-lightLineSecond px-3 text-sm font-medium text-main outline-none transition-colors hover:bg-bg data-[open]:bg-bg">
+                    {selected !== undefined ? itemRenderer(selected, true) : placeholder}
+                    <ChevronDownIcon className="size-4 shrink-0 text-secondary transition-transform group-data-[open]:rotate-180" />
+                </HeadlessMenuButton>
+            }
+        >
+            <MenuGroup
+                anchor="bottom start"
+                className={cn(
+                    'no-scrollbar mt-1 max-h-[275px] min-w-48 gap-0 overflow-y-auto py-1 md:max-h-[370px]',
+                    popoverClassName,
+                )}
+            >
+                {options.map(({ key, item, label, checked }) => (
+                    <MenuItem key={key}>
+                        {({ close }) => (
+                            <MenuButton
+                                className="h-10 w-full shrink-0 justify-between gap-4 space-x-0 text-sm font-medium text-main"
+                                onClick={() => {
+                                    close();
+                                    if (!checked) onSelected(item);
+                                }}
+                            >
+                                {label}
+                                {checked ? <CheckIcon className="size-4 shrink-0 text-highlight" /> : null}
+                            </MenuButton>
+                        )}
+                    </MenuItem>
+                ))}
+            </MenuGroup>
+        </MoreActionMenu>
     );
 }
 

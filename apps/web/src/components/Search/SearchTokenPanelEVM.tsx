@@ -60,7 +60,7 @@ export const SearchTokenPanelEVM = memo<SearchTokenPanelProps>(function SearchTo
                 <div className="flex items-center gap-2">
                     {chain ? (
                         <>
-                            <ChainIcon chainId={chainId} size={15} />
+                            <ChainIcon chainId={chainId} size={20} />
                             {isMedium && isTag ? null : <span>{chain.name}</span>}
                         </>
                     ) : (
@@ -70,6 +70,21 @@ export const SearchTokenPanelEVM = memo<SearchTokenPanelProps>(function SearchTo
             );
         },
         [isMedium],
+    );
+
+    const allChainsLabel = (
+        <div className="flex items-center gap-2">
+            {chainIds.length ? (
+                <div className="flex -space-x-1.5">
+                    {chainIds.slice(0, 3).map((id) => (
+                        <ChainIcon key={id} chainId={id} size={20} className="ring-2 ring-primaryBottom" />
+                    ))}
+                </div>
+            ) : null}
+            <span>
+                <Trans>All chains</Trans>
+            </span>
+        </div>
     );
 
     const [chainId, setChainId] = useState<number>();
@@ -105,9 +120,8 @@ export const SearchTokenPanelEVM = memo<SearchTokenPanelProps>(function SearchTo
             isLoading={isLoading}
             placeholder={t`Search token`}
             filterProps={{
-                placeholder: t`All chains`,
+                placeholder: allChainsLabel,
                 data: chainIds,
-                popoverClassName: 'w-[150px]',
                 itemRenderer: (chainId, isTag) => getChainItem(chainId, isTag),
                 isSelected: (item, current) => item === current,
                 selected: chainId,
