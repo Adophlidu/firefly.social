@@ -1,10 +1,8 @@
-import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
 import { SchedulePostSettings } from '#/components/Compose/SchedulePostSettings.js';
-import { stopEvent } from '#/helpers/stopEvent.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { SchedulePostModalRefType } from '#/modals/SchedulePostModal/refs.js';
 import type { ScheduleTask } from '#/providers/types/Firefly.js';
@@ -29,21 +27,15 @@ export function SchedulePostModal({ ref }: Props) {
     if (!open) return;
 
     return (
-        <Modal open={open} onClose={() => dispatch?.close()}>
-            <div
-                className="relative w-[355px] max-w-[90vw] rounded-xl bg-lightBottom shadow-popover transition-all dark:bg-darkBottom dark:text-gray-950"
-                onClick={stopEvent}
-            >
-                <div className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-t-xl p-4">
-                    <CloseButton onClick={() => dispatch?.close()} />
-                    <div className="shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">
-                        <Trans>Schedule Post</Trans>
-                    </div>
-                    <div className="relative size-6" />
-                </div>
-
-                <SchedulePostSettings task={task} action={action} onClose={() => dispatch?.close()} />
-            </div>
+        <Modal
+            open={open}
+            onClose={() => dispatch?.close()}
+            title={<Trans>Schedule Post</Trans>}
+            enableClose
+            className="w-[355px] max-w-[90vw]"
+            panelClassName="p-0"
+        >
+            <SchedulePostSettings task={task} action={action} onClose={() => dispatch?.close()} />
         </Modal>
     );
 }
