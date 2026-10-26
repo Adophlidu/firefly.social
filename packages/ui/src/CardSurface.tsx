@@ -10,6 +10,8 @@ export interface CardSurfaceProps extends HTMLAttributes<HTMLElement> {
     interactive?: boolean;
     /** Pulses the card while its content loads. */
     pending?: boolean;
+    /** Stretch to the parent width. Default is the chat card max width (`max-w-md`). */
+    fullWidth?: boolean;
 }
 
 /** Bordered, rounded surface shared by the chat entity cards. Spacing is left to the caller. */
@@ -17,12 +19,14 @@ export const CardSurface = memo(function CardSurface({
     href,
     interactive = Boolean(href),
     pending,
+    fullWidth = false,
     className,
     children,
     ...rest
 }: CardSurfaceProps) {
     const classes = cn(
-        'border-line bg-lightBg block w-full min-w-0 overflow-hidden rounded-2xl border',
+        'border-line bg-lightBg block min-w-0 overflow-hidden rounded-2xl border',
+        fullWidth ? 'w-full' : 'max-w-md',
         {
             'hover:border-secondaryLine transition-[border-color,box-shadow] duration-200 hover:shadow-[0_4px_16px_rgb(0_0_0/0.06)]':
                 interactive,

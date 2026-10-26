@@ -226,7 +226,7 @@ export const PriceChartCard = memo(function PriceChartCard({
             {...rest}
             className={cn(
                 bordered
-                    ? 'border-line bg-lightBg my-4 w-full min-w-0 overflow-hidden rounded-2xl border p-3'
+                    ? 'border-line bg-lightBg my-4 min-w-0 max-w-md overflow-hidden rounded-2xl border p-3'
                     : 'flex w-full min-w-0 flex-col',
                 className,
             )}

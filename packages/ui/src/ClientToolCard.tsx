@@ -139,7 +139,7 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload, comp
     }
 
     return (
-        <div className="border-line bg-lightBg my-4 w-full min-w-0 overflow-hidden rounded-2xl border">
+        <div className="border-line bg-lightBg my-4 min-w-0 max-w-md overflow-hidden rounded-2xl border">
             <div className="border-line text-main truncate border-b px-3 py-2 font-mono text-xs font-medium">
                 {name}
             </div>

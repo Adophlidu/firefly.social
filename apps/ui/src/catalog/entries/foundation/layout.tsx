@@ -17,7 +17,7 @@ export const layoutCategory: CatalogCategory = {
             slug: 'card-surface',
             title: 'Card Surface',
             description:
-                'Live @dimensiondev/ui/CardSurface — the bordered, rounded surface behind every chat entity card. Owns the border, background and hover lift; callers pass spacing through className.',
+                'Live @dimensiondev/ui/CardSurface — the bordered, rounded surface behind every chat entity card. Owns the border, background, hover lift and default chat max width (`max-w-md`); pass `fullWidth` to stretch, and spacing through className.',
             examples: [
                 {
                     description: 'Default: a plain div with no hover state.',
