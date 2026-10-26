@@ -41,7 +41,7 @@ export const overlaysCategory: CatalogCategory = {
             slug: 'modal',
             title: 'Modal',
             description:
-                'Live @dimensiondev/ui/Modal — centered dialog with a ModalTitle header and scrollable body. Click to open, since Modal renders a real headlessui Dialog.',
+                'Live @dimensiondev/ui/Modal — centered dialog with a ModalTitle header and scrollable body. Click to open, since Modal renders a real headlessui Dialog. Rules: /ui/guidelines/modal.',
             examples: [
                 {
                     render: <ModalDemo />,

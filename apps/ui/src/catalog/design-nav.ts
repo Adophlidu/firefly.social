@@ -45,6 +45,12 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
                 href: '/guidelines/icon-button',
                 description: 'Sizes, Firefly icons, required tooltips, hover backgrounds and shapes.',
             },
+            {
+                slug: 'guideline-modal',
+                title: 'Modal',
+                href: '/guidelines/modal',
+                description: 'The Modal shell, its styling slots, the title bar buttons and what stays custom.',
+            },
         ],
     },
     {
