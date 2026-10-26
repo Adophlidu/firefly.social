@@ -19,6 +19,7 @@ import {
     TokenHoverDemo,
 } from '#/components/catalog/foundation/overlays/EntityHoverDemo.js';
 import { InteractiveTippyDemo } from '#/components/catalog/foundation/overlays/InteractiveTippyDemo.js';
+import { MenuListItemDemo } from '#/components/catalog/foundation/overlays/MenuListItemDemo.js';
 import { ModalDemo } from '#/components/catalog/foundation/overlays/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/foundation/overlays/ModalTitleDemo.js';
 import { MoreActionMenuDemo } from '#/components/catalog/foundation/overlays/MoreActionMenuDemo.js';
@@ -410,6 +411,33 @@ import { Menu, MenuItem } from '@headlessui/react';
     </MenuItem>
   </MenuGroup>
 </Menu>`,
+                },
+            ],
+        },
+        {
+            slug: 'menu-list-item',
+            title: 'Menu List Item',
+            description:
+                'Live @dimensiondev/ui/MenuListItem — a MenuGroup row with an icon, a bold title, an optional secondary line and a trailing action. Pair it with <MenuGroup dense> for a gapless, compact list.',
+            examples: [
+                {
+                    render: <MenuListItemDemo />,
+                    usage: `import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
+import { MenuItem } from '@headlessui/react';
+
+<MenuGroup dense>
+  <MenuItem>
+    <MenuListItem
+      icon={<ChainIcon chainId={1} size={16} />}
+      title="Ethereum"
+      description="0x4f2b...ed87"
+      trailing={<CopyTextButton text={address} onClick={(e) => e.stopPropagation()} />}
+      onClick={onSelect}
+    />
+  </MenuItem>
+</MenuGroup>`,
                 },
             ],
         },

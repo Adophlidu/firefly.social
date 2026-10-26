@@ -4,13 +4,13 @@ import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { cn } from '@dimensiondev/utils/cn';
+import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 import { getChainInfo } from '@dimensiondev/web3/chains/getChainInfo';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { MenuItem, type MenuItemsProps } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { type CSSProperties, type HTMLProps, memo, type PropsWithChildren } from 'react';
+import { type CSSProperties, memo, type PropsWithChildren } from 'react';
 
 import { Image } from '#/components/Image.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
@@ -38,58 +38,58 @@ export const ContractList = memo<Props>(function ContractList({
         >
             <MenuGroup
                 style={{ '--anchor-max-height': '225px' } as CSSProperties}
-                className="max-h-[225px] gap-0 overflow-y-auto py-1.5"
+                dense
+                className="max-h-[225px] overflow-y-auto"
                 data-hide-scrollbar
                 anchor={menuAnchor}
             >
-                {contracts.map((contract) => (
-                    <MenuItem key={contract.address}>
-                        {({ close }) => (
-                            <ContractItem
-                                className="cursor-pointer px-3 py-1 hover:bg-bg"
-                                contract={contract}
-                                onClick={() => {
-                                    onSelect?.(contract);
-                                    close();
-                                }}
-                            />
-                        )}
-                    </MenuItem>
-                ))}
+                {contracts.map((contract) => {
+                    const chain = getChainInfo(contract.runtime, contract.chainId);
+                    const name = contract.chainName || contract.runtime || chain?.name;
+                    const icon = contract.icon_url || chain?.icon;
+
+                    return (
+                        <MenuItem key={contract.address}>
+                            {({ close }) => (
+                                <MenuListItem
+                                    icon={
+                                        icon ? (
+                                            <Image
+                                                src={icon}
+                                                className="shrink-0"
+                                                alt={name || ''}
+                                                width={16}
+                                                height={16}
+                                            />
+                                        ) : (
+                                            <QuestionCircleIcon className="ml-1 text-second" width={16} height={16} />
+                                        )
+                                    }
+                                    title={<span className="capitalize">{name}</span>}
+                                    description={
+                                        <span data-address={contract.address}>
+                                            {formatAddress(contract.address, 4)}
+                                        </span>
+                                    }
+                                    trailing={
+                                        <CopyTextButton
+                                            text={contract.address}
+                                            onCopied={() => enqueueSuccessMessage(t`Copied`)}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                            }}
+                                        />
+                                    }
+                                    onClick={() => {
+                                        onSelect?.(contract);
+                                        close();
+                                    }}
+                                />
+                            )}
+                        </MenuItem>
+                    );
+                })}
             </MenuGroup>
         </MoreActionMenu>
     );
 });
-
-interface ContractItemProps extends HTMLProps<HTMLDivElement> {
-    contract: Contract;
-}
-
-function ContractItem({ contract, ...rest }: ContractItemProps) {
-    const chain = getChainInfo(contract.runtime, contract.chainId);
-    const name = contract.chainName || contract.runtime || chain?.name;
-    const icon = contract.icon_url || chain?.icon;
-
-    return (
-        <div {...rest} className={cn('flex items-center gap-2', rest.className)}>
-            {icon ? (
-                <Image src={icon} className="shrink-0" alt={name || ''} width={16} height={16} />
-            ) : (
-                <QuestionCircleIcon className="ml-1 cursor-pointer text-second" width={16} height={16} />
-            )}
-            <div className="min-w-[100px] grow">
-                <div className="text-[13px] font-bold capitalize leading-[18px] text-main">{name}</div>
-                <div className="max-w-[160px] truncate text-xs leading-4 text-second" data-address={contract.address}>
-                    {formatAddress(contract.address, 4)}
-                </div>
-            </div>
-            <CopyTextButton
-                text={contract.address}
-                onCopied={() => enqueueSuccessMessage(t`Copied`)}
-                onClick={(e) => {
-                    e.stopPropagation();
-                }}
-            />
-        </div>
-    );
-}
