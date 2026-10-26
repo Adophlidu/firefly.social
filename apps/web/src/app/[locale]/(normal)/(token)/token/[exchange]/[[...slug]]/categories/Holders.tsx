@@ -4,7 +4,6 @@ import { useRouter } from '@bprogress/next';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
-import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, type ReactNode, useMemo, useState, useTransition } from 'react';
@@ -91,19 +90,16 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
 
     const { onClickCapture } = useTokenDetailProfileClickCapture();
 
-    const summary = useMemo(() => {
-        if (!data) return null;
-        const percentage = readDistribution(data, isSolana, DISTRIBUTION_FIELDS[activeRange.value]);
-        if (!percentage) return null;
-        const bucket = activeRange.value === '1-10' ? '10' : activeRange.value;
-        const numeric = Number(percentage);
-        return {
-            label: t`Top ${bucket} holders' share of supply`,
-            value: formatTopHoldingPercentage(percentage),
-            // bar fill, clamped so a malformed percentage can't overflow the track
-            fill: Number.isFinite(numeric) ? Math.min(100, Math.max(numeric, 0)) : 0,
-        };
-    }, [activeRange, data, isSolana]);
+    // share of supply per range, shown after each tab label
+    const percentages = useMemo(() => {
+        if (!data) return {};
+        return Object.fromEntries(
+            ranges.map((x) => {
+                const percentage = readDistribution(data, isSolana, DISTRIBUTION_FIELDS[x.value]);
+                return [x.value, percentage ? formatTopHoldingPercentage(percentage) : undefined];
+            }),
+        ) as Partial<Record<HolderRange['value'], string>>;
+    }, [data, isSolana, ranges]);
 
     const rows = useMemo(() => {
         if (!data) return [];
@@ -112,7 +108,7 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
 
     return (
         <div {...props} onClickCapture={onClickCapture} className={cn('flex grow flex-col gap-2', props.className)}>
-            <div className="flex shrink-0 gap-2">
+            <div className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto">
                 {ranges.map((x) => {
                     const selected = x.value === active;
                     return (
@@ -131,6 +127,7 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
                             aria-current={selected ? 'page' : undefined}
                         >
                             {x.label}
+                            {percentages[x.value] ? <span className="opacity-70">{percentages[x.value]}</span> : null}
                         </Link>
                     );
                 })}
@@ -146,20 +143,6 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
                 </div>
             ) : (
                 <>
-                    {summary ? (
-                        <div className="flex flex-col gap-1.5">
-                            <div className="flex items-baseline justify-between gap-2 text-small leading-[17px]">
-                                <span className="text-second">{summary.label}</span>
-                                <span className="font-bold text-lightMain">{summary.value}</span>
-                            </div>
-                            <div className="h-[5px] w-full overflow-hidden rounded-md bg-lightBg">
-                                <div
-                                    className="h-full rounded-l-md bg-lightMain"
-                                    style={{ width: `${summary.fill}%` }}
-                                />
-                            </div>
-                        </div>
-                    ) : null}
                     {rows.length ? (
                         rows.map((item) => <TokenHolderRow key={`${item.rank}-${item.address}`} item={item} />)
                     ) : (

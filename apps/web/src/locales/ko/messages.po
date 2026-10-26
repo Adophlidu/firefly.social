@@ -6605,9 +6605,6 @@ msgstr "게임"
 msgid "Failed to add #{0} on {sourceName}"
 msgstr "{sourceName}에서 #{0} 추가에 실패했습니다"
 
-msgid "Top {bucket} holders' share of supply"
-msgstr "상위 {bucket} 보유자의 공급량 비중"
-
 msgid "Language"
 msgstr "언어"
 

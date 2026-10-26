@@ -6643,9 +6643,6 @@ msgstr "Games"
 msgid "Failed to add #{0} on {sourceName}"
 msgstr "Failed to add #{0} on {sourceName}"
 
-msgid "Top {bucket} holders' share of supply"
-msgstr "Top {bucket} holders' share of supply"
-
 msgid "Language"
 msgstr "Language"
 

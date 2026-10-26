@@ -6605,9 +6605,6 @@ msgstr "比赛"
 msgid "Failed to add #{0} on {sourceName}"
 msgstr "在 {sourceName} 添加 #{0} 失败"
 
-msgid "Top {bucket} holders' share of supply"
-msgstr "前 {bucket} 名持有者占总供应量"
-
 msgid "Language"
 msgstr "语言"
 
