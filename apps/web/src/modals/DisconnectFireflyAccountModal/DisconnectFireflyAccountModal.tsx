@@ -4,7 +4,6 @@ import { SORTED_THIRD_PARTY_SOURCES } from '@dimensiondev/constants/computed';
 import type { ThirdPartySource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { cn } from '@dimensiondev/utils/cn';
@@ -16,7 +15,6 @@ import { ProfileInList } from '#/components/Login/ProfileInList.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { enqueueErrorMessage, enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { resolveConnectionPlatform } from '#/helpers/resolveConnectionPlatform.js';
-import { stopEvent } from '#/helpers/stopEvent.js';
 import { useFireflyAccountAvatar } from '#/hooks/useFireflyAccountAvatar.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type {
@@ -75,59 +73,51 @@ export function DisconnectFireflyAccountModal({ ref }: Props) {
         !!account?.profile && SORTED_THIRD_PARTY_SOURCES.includes(account.profile.profileSource as ThirdPartySource);
 
     return (
-        <Modal open={open} onClose={() => dispatch?.close()}>
-            <div
-                className="relative w-[320px] max-w-[clamp(386px,90vw,95vw)] rounded-xl bg-bgModal shadow-popover transition-all dark:text-gray-950 md:w-[355px]"
-                onClick={stopEvent}
-            >
-                <div className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-t-xl p-4">
-                    <CloseButton onClick={() => dispatch?.close()} />
-                    <div className="shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">
-                        <Trans>Disconnect</Trans>
-                    </div>
-                    <div className="relative size-6" />
+        <Modal
+            open={open}
+            onClose={() => dispatch?.close()}
+            title={<Trans>Disconnect</Trans>}
+            enableClose
+            className="w-[320px] max-w-[clamp(386px,90vw,95vw)] bg-bgModal dark:bg-bgModal md:w-[355px]"
+            panelClassName="flex flex-col gap-2 px-0 pb-6 pt-0"
+        >
+            <div className="flex flex-col gap-2">
+                <div className="px-6 text-medium font-medium leading-normal text-lightMain">
+                    {isThirdPartyAccount ? (
+                        <Trans>Confirm to disconnect this account from Firefly’s social graph?</Trans>
+                    ) : (
+                        <Trans>
+                            Confirm to disconnect this account and related wallets from Firefly’s social graph?
+                        </Trans>
+                    )}
                 </div>
-
-                <div className="flex flex-col gap-2 px-0 !pt-0 pb-6">
-                    <div className="flex flex-col gap-2">
-                        <div className="px-6 text-medium font-medium leading-normal text-lightMain">
-                            {isThirdPartyAccount ? (
-                                <Trans>Confirm to disconnect this account from Firefly’s social graph?</Trans>
-                            ) : (
-                                <Trans>
-                                    Confirm to disconnect this account and related wallets from Firefly’s social graph?
-                                </Trans>
-                            )}
+                <menu className="flex flex-col gap-3 px-6 pb-3 pt-2">
+                    {account ? (
+                        <div className="rounded-lg border border-line px-3 py-2">
+                            <ProfileInList
+                                key={account.profile.profileId}
+                                selected
+                                selectable={false}
+                                profile={account.profile}
+                                profileAvatarProps={{
+                                    enableSourceIcon: !isThirdPartyAccount,
+                                    enableDefaultAvatar: true,
+                                    fallbackUrl: avatar,
+                                }}
+                            />
                         </div>
-                        <menu className="flex flex-col gap-3 px-6 pb-3 pt-2">
-                            {account ? (
-                                <div className="rounded-lg border border-line px-3 py-2">
-                                    <ProfileInList
-                                        key={account.profile.profileId}
-                                        selected
-                                        selectable={false}
-                                        profile={account.profile}
-                                        profileAvatarProps={{
-                                            enableSourceIcon: !isThirdPartyAccount,
-                                            enableDefaultAvatar: true,
-                                            fallbackUrl: avatar,
-                                        }}
-                                    />
-                                </div>
-                            ) : null}
-                        </menu>
-                    </div>
-                    <ClickableButton
-                        className={cn(
-                            'mx-6 flex h-10 min-h-10 flex-1 items-center justify-center rounded-full bg-commonDanger py-2 font-bold text-white',
-                        )}
-                        disabled={loading}
-                        onClick={() => confirm()}
-                    >
-                        {loading ? <LoadingIcon size="md" /> : <Trans>Confirm</Trans>}
-                    </ClickableButton>
-                </div>
+                    ) : null}
+                </menu>
             </div>
+            <ClickableButton
+                className={cn(
+                    'mx-6 flex h-10 min-h-10 flex-1 items-center justify-center rounded-full bg-commonDanger py-2 font-bold text-white',
+                )}
+                disabled={loading}
+                onClick={() => confirm()}
+            >
+                {loading ? <LoadingIcon size="md" /> : <Trans>Confirm</Trans>}
+            </ClickableButton>
         </Modal>
     );
 }
