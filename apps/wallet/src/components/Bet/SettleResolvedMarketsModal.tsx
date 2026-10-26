@@ -18,7 +18,7 @@ import { DialogOrDrawerContent, DialogOrDrawerHeader, DialogOrDrawerTitle } from
 import { Image } from '#/components/Image.js';
 import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
-import { computeClaimAmount } from '#/helpers/polymarketClaim.js';
+import { toPolymarketClaimItem } from '#/helpers/polymarketClaim.js';
 import { getPositionsQueryKeys } from '#/helpers/polymarketPositionsCache.js';
 import { getWinningsShareImagePayload } from '#/helpers/polymarketShareImage.js';
 import { usePolymarketShareIdentity } from '#/hooks/usePolymarketShareIdentity.js';
@@ -58,7 +58,7 @@ export function SettleResolvedMarketsModal({
 
     // Build claim items for batch API (only winning items)
     const claimItems = useMemo(() => {
-        return winningItems.map(toClaimItem).filter((item): item is PolymarketClaimV2Item => Boolean(item));
+        return winningItems.map(toPolymarketClaimItem).filter((item): item is PolymarketClaimV2Item => Boolean(item));
     }, [winningItems]);
 
     const { mutate, isPending } = useMutation({
@@ -219,25 +219,6 @@ export function SettleResolvedMarketsModal({
             </div>
         </DialogOrDrawerContent>
     );
-}
-
-function toClaimItem(position: PolymarketPosition): PolymarketClaimV2Item | null {
-    if (!position.conditionId) return null;
-
-    const negRisk = Boolean(position.negRisk);
-    const amount = computeClaimAmount({
-        negRisk,
-        isWin: Boolean(position.isWin),
-        shares: Number(position.shares),
-        cur_price: Number(position.cur_price),
-        offset: Number(position.offset ?? 0),
-    });
-
-    return {
-        condition_id: position.conditionId,
-        negative_risk: negRisk,
-        ...(amount ? { amount } : {}),
-    };
 }
 
 function formatPnlPercent(rate: number): string {

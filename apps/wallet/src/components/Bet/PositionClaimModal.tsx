@@ -22,7 +22,7 @@ import {
 } from '#/components/DialogOrDrawer.js';
 import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
-import { computeClaimAmount } from '#/helpers/polymarketClaim.js';
+import { toPolymarketClaimItem } from '#/helpers/polymarketClaim.js';
 import { getPositionsQueryKeys, optimisticRemovePosition } from '#/helpers/polymarketPositionsCache.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useSignMessageWithPrivy } from '#/hooks/useSignMessageWithPrivy.js';
@@ -70,13 +70,7 @@ export function PositionClaimModal({ position, children, open: controlledOpen, o
     const displayAmount = isWin ? position.shares - cost : cost;
     const displayAmountText = formatPnlUSD(Math.abs(Number(displayAmount) || 0));
 
-    const claimAmount = computeClaimAmount({
-        negRisk: Boolean(position.negRisk),
-        isWin: Boolean(position.isWin),
-        shares: Number(position.shares),
-        cur_price: Number(position.cur_price),
-        offset: Number(position.offset ?? 0),
-    });
+    const claimItem = toPolymarketClaimItem(position);
 
     const proxy = account.proxyAddress.toLowerCase();
     const positionsQueryKeys = getPositionsQueryKeys(account.proxyAddress);
@@ -87,13 +81,7 @@ export function PositionClaimModal({ position, children, open: controlledOpen, o
             store.set(showEmbeddedWalletUIAtom, false);
             const signature = await signMessage(POLYMARKET_CLAIM_ORIGINAL_MESSAGE);
             const data = await getFireflyEndpoint().polymarketBatchClaimV2({
-                items: [
-                    {
-                        condition_id: position.conditionId,
-                        negative_risk: Boolean(position.negRisk),
-                        ...(claimAmount ? { amount: claimAmount } : {}),
-                    },
-                ],
+                items: claimItem ? [claimItem] : [],
                 original_message: POLYMARKET_CLAIM_ORIGINAL_MESSAGE,
                 signature_message: signature,
             });

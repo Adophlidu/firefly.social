@@ -50,7 +50,7 @@ import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { formatDate } from '#/helpers/formatDate.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { useLocale } from '#/helpers/getCookies.js';
-import { computeClaimAmount } from '#/helpers/polymarketClaim.js';
+import { toPolymarketClaimItem } from '#/helpers/polymarketClaim.js';
 import {
     CONFIRMING_POSITION_POLL_INTERVAL_MS,
     getPositionsQueryKeys,
@@ -64,7 +64,6 @@ import {
     mapPolymarketV2ToLegacy,
     type PolymarketActivityItem,
     type PolymarketActivityMarketAction,
-    type PolymarketClaimV2Item,
     type PolymarketPosition,
     type PolymarketRewardType,
 } from '#/providers/types/Firefly.js';
@@ -485,7 +484,7 @@ function CloseLossesDialog({
     const queryClient = useQueryClient();
     const signMessage = useSignMessageWithPrivy();
     const proxy = proxyAddress.toLowerCase();
-    const claimItems = useMemo(() => compact(positions.map(toClaimItem)), [positions]);
+    const claimItems = useMemo(() => compact(positions.map(toPolymarketClaimItem)), [positions]);
 
     const { mutate, isPending } = useMutation({
         mutationKey: ['polymarket-close-losses', proxy],
@@ -983,23 +982,4 @@ function getPositionLoss(position: PolymarketPosition) {
     const pnlLoss = Math.abs(Number(position.pnl) || 0);
     if (pnlLoss > 0) return pnlLoss;
     return Math.abs(Number(position.shares) * Number(position.avg_price)) || 0;
-}
-
-function toClaimItem(position: PolymarketPosition): PolymarketClaimV2Item | null {
-    if (!position.conditionId) return null;
-
-    const negRisk = Boolean(position.negRisk);
-    const amount = computeClaimAmount({
-        negRisk,
-        isWin: Boolean(position.isWin),
-        shares: Number(position.shares),
-        cur_price: Number(position.cur_price),
-        offset: Number(position.offset ?? 0),
-    });
-
-    return {
-        condition_id: position.conditionId,
-        negative_risk: negRisk,
-        ...(amount ? { amount } : {}),
-    };
 }

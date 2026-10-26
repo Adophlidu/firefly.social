@@ -347,10 +347,13 @@ export interface PolymarketClaimResult {
     hash: string;
 }
 
-type PolymarketClaimAmount = [string, string];
+/** Share balance in 6-decimal base units at the outcome index; JSON numbers, not strings. */
+type PolymarketClaimAmount = [number, number];
 
 export interface PolymarketClaimV2Item {
     condition_id: string;
+    /** Required for protocol v2 positions, which redeem through the Router. */
+    token_id?: string;
     negative_risk: boolean;
     amount?: PolymarketClaimAmount;
 }
