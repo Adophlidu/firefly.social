@@ -3,9 +3,9 @@ import { NetworkType } from '@dimensiondev/enums';
 import { useAsync } from '@dimensiondev/hooks/useAsync';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useSelectFiles } from '@dimensiondev/hooks/useSelectFiles';
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { ChevronCircleLeftIcon } from '@dimensiondev/icons/ChevronCircleLeftIcon';
 import { ChevronCircleRightIcon } from '@dimensiondev/icons/ChevronCircleRightIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
@@ -304,7 +304,7 @@ export default memo(function ConfirmView() {
                                         ? (shareFromEnsName ?? formatAddress(shareFrom, 4))
                                         : `@${shareFrom}`}
                                 </span>
-                                <CaretDownIcon width={24} height={24} className="text-secondary" />
+                                <ChevronDownIcon width={24} height={24} className="text-secondary" />
                             </div>
                         </ShareAccountsPopover>
                     </div>

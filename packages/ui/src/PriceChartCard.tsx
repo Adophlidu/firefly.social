@@ -1,7 +1,7 @@
 'use client';
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
-import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
+import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { cn } from '@dimensiondev/utils/cn';
@@ -253,7 +253,7 @@ export const PriceChartCard = memo(function PriceChartCard({
                 <div className="flex min-h-[22.5px] items-center">
                     {isUp === undefined ? null : (
                         <>
-                            <CaretUpIcon
+                            <ChevronUpIcon
                                 width={20}
                                 height={20}
                                 className={isUp ? 'text-success' : 'text-fail rotate-180'}

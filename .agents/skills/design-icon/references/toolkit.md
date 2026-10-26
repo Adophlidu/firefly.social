@@ -55,7 +55,7 @@ Then check it in the catalog next to its neighbours (step 5 of the skill).
 
 ## Gotchas
 
-- `mark` and `shape` paths with a join sharper than ~84° get `stroke-miterlimit="1.5"` (a bevel), and the filled style clips the same corners. `solid` paths are not touched: draw their acute corners as a square step yourself (see `caret-down`).
+- `mark` and `shape` paths with a join sharper than ~84° get `stroke-miterlimit="1.5"` (a bevel), and the filled style clips the same corners. `solid` paths are not touched: draw their acute corners as a square step yourself (see `bookmark`).
 - A `mark` that crosses a `shape` boundary is split: the inside part is knocked out, the outside part stays a stroke. Check calendars/clips/handles in the filled preview.
 - Keep holes in `solid` paths as separate subpaths; they are written with `fill-rule="evenodd"`.
 - The derived filled path samples curves to polygons; that is expected. Don't hand-edit the generated SVG; change the parts.

@@ -1,6 +1,6 @@
 'use client';
 
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
@@ -53,7 +53,7 @@ function OrderBookSelectInner<T extends string | number>({ label, options, value
                         className="flex h-6 w-full items-center justify-between rounded bg-lightBg px-2 text-xs font-medium text-main outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                     >
                         <span>{selected?.label ?? '--'}</span>
-                        <CaretDownIcon className={cn('size-4 transition-transform', { 'rotate-180': open })} />
+                        <ChevronDownIcon className={cn('size-4 transition-transform', { 'rotate-180': open })} />
                     </PopoverButton>
                     <PopoverPanel
                         role="listbox"

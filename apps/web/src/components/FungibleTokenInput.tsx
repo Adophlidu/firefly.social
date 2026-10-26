@@ -1,7 +1,7 @@
 'use client';
 
 import { NetworkType } from '@dimensiondev/enums';
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Input } from '@dimensiondev/ui/Input';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
@@ -150,7 +150,7 @@ export const FungibleTokenInput = memo<FungibleTokenInputProps>(function Fungibl
                     >
                         <TokenIcon key={token.id} chainId={token.chainId} name={token.name} icon={token.logoURL} />
                         <span className="text-sm font-bold leading-[18px]">{token.symbol}</span>
-                        <CaretDownIcon className="size-5 shrink-0" />
+                        <ChevronDownIcon className="size-5 shrink-0" />
                     </ClickableButton>
                 ) : null}
             </div>

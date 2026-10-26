@@ -1,7 +1,6 @@
 'use client';
 
 import { TokenPlatformType } from '@dimensiondev/enums';
-import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { cn } from '@dimensiondev/utils/cn';
@@ -118,7 +117,7 @@ export const TokenSwitcher = memo<Props>(function TokenSwitcher({
                                 </div>
                                 {isNumber(market_data?.price_change_percentage_24h) ? (
                                     <div className="flex items-center text-small font-bold uppercase leading-4 text-secondary">
-                                        <CaretUpIcon
+                                        <ChevronUpIcon
                                             width={16}
                                             height={16}
                                             className={isUp ? 'shrink-0 text-success' : 'shrink-0 rotate-180 text-fail'}

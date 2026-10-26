@@ -84,16 +84,6 @@
         "category": "arrows",
         "keywords": ["toggle", "random"]
     },
-    "caret-down": {
-        "source": "firefly",
-        "category": "arrows",
-        "keywords": ["dropdown", "triangle"]
-    },
-    "caret-up": {
-        "source": "firefly",
-        "category": "arrows",
-        "keywords": ["triangle"]
-    },
     "link": {
         "source": "firefly",
         "category": "actions",

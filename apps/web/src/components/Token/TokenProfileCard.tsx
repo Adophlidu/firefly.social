@@ -1,7 +1,6 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
@@ -244,7 +243,7 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                 <div className="flex h-8 items-center gap-1 text-medium leading-[22px]">
                     {typeof changePercent === 'number' ? (
                         <>
-                            <CaretUpIcon
+                            <ChevronUpIcon
                                 width={16}
                                 height={16}
                                 className={isUp ? 'shrink-0 text-success' : 'shrink-0 rotate-180 text-fail'}

@@ -25,8 +25,6 @@ import { CalendarIcon } from '#/CalendarIcon.js';
 import { CameraIcon } from '#/CameraIcon.js';
 import { CandlestickIcon } from '#/CandlestickIcon.js';
 import { CardIcon } from '#/CardIcon.js';
-import { CaretDownIcon } from '#/CaretDownIcon.js';
-import { CaretUpIcon } from '#/CaretUpIcon.js';
 import { CartIcon } from '#/CartIcon.js';
 import { CashInIcon } from '#/CashInIcon.js';
 import { CashOutIcon } from '#/CashOutIcon.js';
@@ -331,14 +329,6 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         keywords: ['k-line', 'kline', 'chart'],
     },
     { name: 'card', component: CardIcon, source: 'figma', figma: 'icon/card', category: 'commerce', keywords: [] },
-    {
-        name: 'caret-down',
-        component: CaretDownIcon,
-        source: 'firefly',
-        category: 'arrows',
-        keywords: ['dropdown', 'triangle'],
-    },
-    { name: 'caret-up', component: CaretUpIcon, source: 'firefly', category: 'arrows', keywords: ['triangle'] },
     { name: 'cart', component: CartIcon, source: 'firefly', category: 'commerce', keywords: ['bought', 'buy', 'shop'] },
     {
         name: 'cash-in',

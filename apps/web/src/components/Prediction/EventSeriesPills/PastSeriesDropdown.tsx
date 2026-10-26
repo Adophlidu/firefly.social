@@ -1,6 +1,5 @@
 'use client';
 
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
@@ -139,7 +138,7 @@ function PastOutcomeIcon({ outcome, className }: { outcome: PastOutcome; classNa
                 className,
             )}
         >
-            <CaretDownIcon width={15} height={15} className={cn(isUp ? 'rotate-180' : '')} />
+            <ChevronDownIcon width={15} height={15} className={cn(isUp ? 'rotate-180' : '')} />
         </span>
     );
 }

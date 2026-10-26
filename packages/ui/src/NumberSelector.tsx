@@ -1,4 +1,4 @@
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Popover, Transition } from '@headlessui/react';
@@ -48,7 +48,7 @@ export function NumberSelector({ value, label, numbers, onChange, className, dis
                             <div className="text-second text-small text-left">{label}</div>
                             <div className="mt-1 flex items-center justify-between">
                                 <span className="text-lightMain text-base font-bold md:text-lg">{value}</span>
-                                <CaretDownIcon
+                                <ChevronDownIcon
                                     width={24}
                                     height={24}
                                     className={cn('text-second', open ? 'rotate-180' : '')}

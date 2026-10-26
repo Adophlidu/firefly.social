@@ -3,8 +3,8 @@
 import '@dimensiondev/ui/Tooltip.css';
 
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import {
     decodePerpsFavoriteChanged,
@@ -351,7 +351,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                                 <span className="truncate">
                                                     {selectedMoreCategory?.label ?? t`More`}
                                                 </span>
-                                                <CaretDownIcon className="size-3 shrink-0" />
+                                                <ChevronDownIcon className="size-3 shrink-0" />
                                             </HeadlessMenuButton>
                                         }
                                     >
@@ -578,7 +578,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                     >
                                         {leverage ?? '--'}
                                     </span>
-                                    <CaretDownIcon
+                                    <ChevronDownIcon
                                         className={cn(
                                             styles.marketArrow,
                                             'size-4 shrink-0 text-main transition-transform',

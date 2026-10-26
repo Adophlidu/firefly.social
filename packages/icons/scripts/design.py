@@ -143,17 +143,6 @@ def _():
     ]
 
 
-# The base corners step down one unit so the 45° sides never meet the base at an acute angle.
-@icon('caret-down', 'arrows', ['dropdown', 'triangle'])
-def _():
-    return [solid('M4.2 7.5H19.8V8.7L12 16.5L4.2 8.7Z')]
-
-
-@icon('caret-up', 'arrows', ['triangle'])
-def _():
-    return [solid('M4.2 16.5H19.8V15.3L12 7.5L4.2 15.3Z')]
-
-
 # ------------------------------------------------------------ actions
 
 

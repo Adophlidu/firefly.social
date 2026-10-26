@@ -1,7 +1,7 @@
 'use client';
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
-import { CaretUpIcon } from '@dimensiondev/icons/CaretUpIcon';
+import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
@@ -173,7 +173,7 @@ export const PerpsCard = memo(function PerpsCard({
                 </span>
                 {isUp === undefined ? null : (
                     <span className={cn('flex items-center text-sm font-medium', isUp ? 'text-success' : 'text-fail')}>
-                        <CaretUpIcon width={16} height={16} className={isUp ? undefined : 'rotate-180'} />
+                        <ChevronUpIcon width={16} height={16} className={isUp ? undefined : 'rotate-180'} />
                         {Math.abs(data.changePercent24h ?? 0).toFixed(2)}%
                     </span>
                 )}

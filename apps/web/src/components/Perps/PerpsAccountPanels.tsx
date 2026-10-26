@@ -1,6 +1,6 @@
 'use client';
 
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import type { PerpsIntent, PerpsModifyOrderIntent, PerpsOrderEditField } from '@dimensiondev/iframe-bridge';
@@ -330,7 +330,7 @@ const MobileAccountCard = memo(function MobileAccountCard({
                     {primary}
                     {details ? (
                         <IconButton
-                            icon={CaretDownIcon}
+                            icon={ChevronDownIcon}
                             label={isExpanded ? t`Hide details` : t`Show details`}
                             size="sm"
                             aria-expanded={isExpanded}

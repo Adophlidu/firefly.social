@@ -1,4 +1,4 @@
-import { CaretDownIcon } from '@dimensiondev/icons/CaretDownIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { first } from 'lodash-es';
 
@@ -26,7 +26,7 @@ export function EventResult({ event, className }: EventResultProps) {
                 className,
             )}
         >
-            <CaretDownIcon width={15} height={15} className={cn(isUp ? 'rotate-180' : '')} />
+            <ChevronDownIcon width={15} height={15} className={cn(isUp ? 'rotate-180' : '')} />
         </div>
     );
 }
