@@ -6,6 +6,7 @@ import { createPageable, type Pageable, type PageIndicator } from '@dimensiondev
 
 import { TweetUnavailableError } from '#/constants/error.js';
 import { createDummyPost } from '#/helpers/createDummyPost.js';
+import { hasTweetUnavailableError } from '#/helpers/hasTweetUnavailableError.js';
 import { isSamePost } from '#/helpers/isSamePost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { getPostById } from '#/services/getPostById.js';
@@ -24,7 +25,7 @@ export function getPostDetailQuery(source: SocialSource, postId: string) {
                     return null;
                 }
 
-                if (error instanceof TweetUnavailableError) {
+                if (hasTweetUnavailableError(error)) {
                     const dummyPost = createDummyPost(Source.Twitter, TweetUnavailableError.message);
                     return dummyPost as Post;
                 }

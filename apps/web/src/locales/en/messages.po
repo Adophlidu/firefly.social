@@ -7024,6 +7024,9 @@ msgstr "Text"
 msgid "Reauthorize connected account"
 msgstr "Reauthorize connected account"
 
+msgid "You're unable to view this Post because this account owner limits who can view their Posts."
+msgstr "You're unable to view this Post because this account owner limits who can view their Posts."
+
 msgid "Continue"
 msgstr "Continue"
 

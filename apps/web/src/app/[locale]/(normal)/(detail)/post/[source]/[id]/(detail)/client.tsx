@@ -130,7 +130,11 @@ export function PageDetail({ id: postId, source, initialPost }: Props) {
     if (isUnavailableTweet) {
         return (
             <NotFound
-                text={<Trans>Post could not be found.</Trans>}
+                text={
+                    <Trans>
+                        You're unable to view this Post because this account owner limits who can view their Posts.
+                    </Trans>
+                }
                 search={{ text: <Trans>Search post</Trans>, searchText: '', searchType: SearchType.Posts }}
             />
         );

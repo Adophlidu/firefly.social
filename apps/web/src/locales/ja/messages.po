@@ -6985,6 +6985,9 @@ msgstr "テキスト"
 msgid "Reauthorize connected account"
 msgstr "接続済みアカウントを再認証"
 
+msgid "You're unable to view this Post because this account owner limits who can view their Posts."
+msgstr "このアカウントの所有者が投稿を表示できるユーザーを制限しているため、この投稿を表示できません。"
+
 msgid "Continue"
 msgstr "続ける"
 

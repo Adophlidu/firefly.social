@@ -6985,6 +6985,9 @@ msgstr "文本"
 msgid "Reauthorize connected account"
 msgstr "重新授权已链接账号"
 
+msgid "You're unable to view this Post because this account owner limits who can view their Posts."
+msgstr "该账号的所有者限制了可查看其帖子的用户，因此你无法查看此帖子。"
+
 msgid "Continue"
 msgstr "继续"
 

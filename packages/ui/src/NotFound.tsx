@@ -31,7 +31,7 @@ export function NotFound({ text, header, search, LinkComponent }: NotFoundProps)
             ) : null}
             <div className="text-secondary flex grow flex-col items-center justify-center py-12">
                 <GhostHoleIcon width={200} height={143} className="text-third" />
-                <div className="mt-3 break-all text-center font-bold">
+                <div className="mt-3 max-w-sm break-words px-4 text-center font-bold">
                     {text ? <div className="mt-10 text-sm">{text}</div> : null}
                     {search ? (
                         <LinkComponent
