@@ -1468,6 +1468,9 @@ msgstr "Línea anterior"
 msgid "Wallet request"
 msgstr "Solicitud de la billetera"
 
+msgid "<0>Farcaster OG badge</0> detected. Continue to connect your Lens account to upgrade your OG badge."
+msgstr "Se detectó la <0>insignia Farcaster OG</0>. Conecta tu cuenta de Lens para mejorar tu insignia OG."
+
 msgid "Scroll tabs left"
 msgstr "Desplazar pestañas a la izquierda"
 
@@ -5442,6 +5445,9 @@ msgstr "Tu publicación fue enviada a {0}"
 msgid "News"
 msgstr "Noticias"
 
+msgid "<0>Farcaster OG badge</0> detected. Continue to connect your Farcaster account to upgrade your OG badge."
+msgstr "Se detectó la <0>insignia Farcaster OG</0>. Conecta tu cuenta de Farcaster para mejorar tu insignia OG."
+
 msgid "Truth Social"
 msgstr "Truth Social"
 
@@ -7205,6 +7211,9 @@ msgstr "Creador:"
 #. placeholder {0}: channel.name
 msgid "Failed to leave #{0} on {sourceName}"
 msgstr "No se pudo salir de #{0} en {sourceName}"
+
+msgid "<0>Farcaster OG Badge</0> - Awarded to users who verified their Farcaster accounts on Lens."
+msgstr "<0>Insignia Farcaster OG</0>: otorgada a los usuarios que verificaron sus cuentas de Farcaster en Lens."
 
 msgid "Couldn’t load this wallet"
 msgstr "No se pudo cargar esta billetera"

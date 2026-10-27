@@ -35,5 +35,6 @@ export interface ProfileBadgeDefinition<T> {
     enabled?(): boolean;
     /** Returns null when the badge never applies to this target, so no request is made. */
     query(target: ProfileBadgeTarget): ProfileBadgeQuery<T> | null;
-    render(data: T, className?: string): ReactNode;
+    /** `target` is the profile or wallet the badge belongs to, e.g. to tell the viewer's own profiles apart. */
+    render(data: T, className: string | undefined, target: ProfileBadgeTarget): ReactNode;
 }

@@ -1458,6 +1458,9 @@ msgstr "上一条盘口"
 msgid "Wallet request"
 msgstr "钱包请求"
 
+msgid "<0>Farcaster OG badge</0> detected. Continue to connect your Lens account to upgrade your OG badge."
+msgstr "已检测到 <0>Farcaster OG 徽章</0>。继续连接你的 Lens 账号，即可升级你的 OG 徽章。"
+
 msgid "Scroll tabs left"
 msgstr "向左滚动标签"
 
@@ -5406,6 +5409,9 @@ msgstr "你的帖文已发布至{0}"
 msgid "News"
 msgstr "新闻"
 
+msgid "<0>Farcaster OG badge</0> detected. Continue to connect your Farcaster account to upgrade your OG badge."
+msgstr "已检测到 <0>Farcaster OG 徽章</0>。继续连接你的 Farcaster 账号，即可升级你的 OG 徽章。"
+
 msgid "Truth Social"
 msgstr "Truth Social"
 
@@ -7165,6 +7171,9 @@ msgstr "创建者："
 #. placeholder {0}: channel.name
 msgid "Failed to leave #{0} on {sourceName}"
 msgstr "退出 {sourceName} 的 #{0} 失败"
+
+msgid "<0>Farcaster OG Badge</0> - Awarded to users who verified their Farcaster accounts on Lens."
+msgstr "<0>Farcaster OG 徽章</0> - 授予在 Lens 上验证了 Farcaster 账号的用户。"
 
 msgid "Couldn’t load this wallet"
 msgstr "无法加载此钱包"

@@ -1467,6 +1467,9 @@ msgstr "Previous line"
 msgid "Wallet request"
 msgstr "Wallet request"
 
+msgid "<0>Farcaster OG badge</0> detected. Continue to connect your Lens account to upgrade your OG badge."
+msgstr "<0>Farcaster OG badge</0> detected. Continue to connect your Lens account to upgrade your OG badge."
+
 msgid "Scroll tabs left"
 msgstr "Scroll tabs left"
 
@@ -5441,6 +5444,9 @@ msgstr "Your post was sent to {0}"
 msgid "News"
 msgstr "News"
 
+msgid "<0>Farcaster OG badge</0> detected. Continue to connect your Farcaster account to upgrade your OG badge."
+msgstr "<0>Farcaster OG badge</0> detected. Continue to connect your Farcaster account to upgrade your OG badge."
+
 msgid "Truth Social"
 msgstr "Truth Social"
 
@@ -7204,6 +7210,9 @@ msgstr "Creator:"
 #. placeholder {0}: channel.name
 msgid "Failed to leave #{0} on {sourceName}"
 msgstr "Failed to leave #{0} on {sourceName}"
+
+msgid "<0>Farcaster OG Badge</0> - Awarded to users who verified their Farcaster accounts on Lens."
+msgstr "<0>Farcaster OG Badge</0> - Awarded to users who verified their Farcaster accounts on Lens."
 
 msgid "Couldn’t load this wallet"
 msgstr "Couldn’t load this wallet"

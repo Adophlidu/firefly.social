@@ -32,6 +32,6 @@ export const ProfileBadges = memo(function ProfileBadges({ surface, target, clas
 
     return entries.map(({ definition }, i) => {
         const data = results[i]?.data;
-        return data ? <Fragment key={definition.key}>{definition.render(data, className)}</Fragment> : null;
+        return data ? <Fragment key={definition.key}>{definition.render(data, className, target)}</Fragment> : null;
     });
 });
