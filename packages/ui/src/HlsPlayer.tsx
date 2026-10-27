@@ -425,11 +425,16 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     };
 
     const toggleFullscreen = () => {
-        if (!document.fullscreenElement) {
-            containerRef.current?.requestFullscreen();
-        } else {
+        if (document.fullscreenElement) {
             document.exitFullscreen();
+            return;
         }
+        // iPhone Safari has no element fullscreen API — use the native video fullscreen instead.
+        if (!containerRef.current?.requestFullscreen) {
+            videoRef.current?.webkitEnterFullscreen?.();
+            return;
+        }
+        containerRef.current.requestFullscreen();
     };
 
     const handleMouseMove = () => {

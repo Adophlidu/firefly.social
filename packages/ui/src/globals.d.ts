@@ -4,3 +4,8 @@ declare module '*.svg' {
 }
 
 declare module '*.css';
+
+// iPhone Safari exposes no element fullscreen API; the native video fullscreen is the fallback.
+interface HTMLVideoElement {
+    webkitEnterFullscreen?(): void;
+}
