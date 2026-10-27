@@ -31,7 +31,7 @@ import {
 import type { Address } from 'viem';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
+import { FIREFLY_WALLET_IFRAME_ID, FIREFLY_WALLET_IFRAME_SRC } from '#/constants/fireflyWallet.js';
 import {
     getContextualWalletPathForPathname,
     getRegisteredContextualWalletPath,
@@ -94,9 +94,10 @@ export function FireflyWallet() {
 
     const handleRefresh = useCallback(() => {
         const iframe = document.getElementById(FIREFLY_WALLET_IFRAME_ID) as HTMLIFrameElement | null;
-        if (iframe) {
-            iframe.contentWindow?.location.reload();
-        }
+        // In production the wallet frame is cross-origin (it ends up on its own deployment
+        // domain), so contentWindow.location.reload() throws a SecurityError there. Reassigning
+        // src reloads the frame without touching its window.
+        if (iframe) iframe.src = FIREFLY_WALLET_IFRAME_SRC;
         hasWalletErrorRef.current = false;
         lastReloadAtRef.current = Date.now();
     }, []);
@@ -525,7 +526,7 @@ export function FireflyWallet() {
                         id={FIREFLY_WALLET_IFRAME_ID}
                         title="Firefly Wallet"
                         tabIndex={isOpen ? 0 : -1}
-                        src={'/wallet-iframe'}
+                        src={FIREFLY_WALLET_IFRAME_SRC}
                         className={cn('size-full duration-100', {
                             'opacity-0': !isOpen,
                         })}
