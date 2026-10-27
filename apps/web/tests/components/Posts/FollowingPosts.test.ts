@@ -7,6 +7,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { NullComponent } from '@tests/fixtures/components.js';
 
+import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
+
 const { discoverPostsById, fallbacks, state, stores, useMultiInfiniteQueryPageable } = vi.hoisted(() => {
     const store = (key: string, source: string) => ({
         key,
@@ -117,12 +119,30 @@ describe('FollowingPosts', () => {
         >;
         const [queryKey, queries] = calls[0]!;
         expect(queries).toHaveLength(1);
-        expect(queries[0]).toMatchObject({ key: Source.Lens, timeout: 3_000 });
+        expect(queries[0]).toMatchObject({ key: Source.Lens, timeout: HOME_PERSONALIZED_FEED_TIMEOUT_MS });
         expect(JSON.stringify(queryKey)).not.toContain('lens-profile');
 
         const signal = new AbortController().signal;
         await queries[0]!.queryFn({ signal });
         expect(discoverPostsById).toHaveBeenCalledWith('lens-profile', undefined, signal);
+    });
+
+    test('keeps the short Lens drop deadline only when another source can fill the feed', async () => {
+        state.requestedSources = [Source.Lens, Source.Bsky];
+        state.hydration.bsky = true;
+        state.profiles[Source.Bsky] = { profileId: 'bsky-profile' };
+        state.sessions[Source.Bsky] = { profileId: 'bsky-profile' };
+        render(createElement(FollowingPosts));
+
+        const calls = useMultiInfiniteQueryPageable.mock.calls as unknown as Array<
+            [unknown[], Array<{ key: string; timeout: number }>]
+        >;
+        const queries = calls[0]![1]!;
+        expect(queries).toHaveLength(2);
+        expect(queries.find((query) => query.key === Source.Lens)).toMatchObject({ timeout: 3_000 });
+        expect(queries.find((query) => query.key === Source.Bsky)).toMatchObject({
+            timeout: HOME_PERSONALIZED_FEED_TIMEOUT_MS,
+        });
     });
 
     test('does not mount the query subtree when the selected account has no session', () => {

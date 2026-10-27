@@ -16,6 +16,32 @@ export interface MultiInfiniteQuery<T> {
     timeout?: number;
 }
 
+export interface PageableQueryFailure {
+    /** The failing query's `key` (e.g. the source it fetches). */
+    key: string;
+    /** The provider's rejection, or a TimeoutError when its deadline won the race. */
+    error: Error;
+}
+
+/**
+ * Thrown when every active provider fails or times out on the initial page. The message
+ * keeps the stable prefix plus one `key: ErrorName` pair per failure, so reports group by
+ * cause instead of one fingerprint per incident; `failures` carries the underlying errors.
+ */
+export class AllPageableQueriesFailedError extends Error {
+    readonly failures: readonly PageableQueryFailure[];
+
+    constructor(failures: readonly PageableQueryFailure[]) {
+        super(
+            failures.length > 0
+                ? `All pageable queries failed. (${failures.map((failure) => `${failure.key}: ${failure.error.name}`).join(', ')})`
+                : 'All pageable queries failed.',
+        );
+        this.name = 'AllPageableQueriesFailedError';
+        this.failures = failures;
+    }
+}
+
 interface RetryablePageIndicator extends PageIndicator {
     failureCount?: number;
 }
@@ -101,7 +127,26 @@ export function getMultiInfiniteQueryPageableFetchOptions<D, T extends Pageable<
                 (indicator) => indicator.id === INITIAL_PAGEABLE_PARAM,
             );
             if (options?.throwOnAllFailed && isInitialRequest && activeQueryCount > 0 && results.length === 0) {
-                throw new Error('All pageable queries failed.');
+                const failures = queries.flatMap((query, index) => {
+                    const outcome = settled[index];
+                    if (!outcome) return [];
+                    if (outcome.status === 'rejected') {
+                        const reason = outcome.reason;
+                        return [
+                            { key: query.key, error: reason instanceof Error ? reason : new Error(String(reason)) },
+                        ];
+                    }
+                    // A null outcome means the deadline won the race: the provider itself never settled.
+                    return outcome.value === null
+                        ? [
+                              {
+                                  key: query.key,
+                                  error: new DOMException('The provider request timed out.', 'TimeoutError'),
+                              },
+                          ]
+                        : [];
+                });
+                throw new AllPageableQueriesFailedError(failures);
             }
             // A provider can fail independently from the rest of the aggregate. Retain its
             // cursor for one recovery attempt, then remove it so an in-view infinite-list

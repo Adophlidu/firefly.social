@@ -17,14 +17,18 @@ import type { Post } from '#/providers/types/SocialMedia.js';
 export async function discoverLensPostsById(
     profileId: string,
     indicator?: PageIndicator,
+    signal?: AbortSignal,
 ): Promise<Pageable<Post, PageIndicator>> {
-    const result = await fetchLensTimeline({
-        cursor: ensureCursor(indicator),
-        filter: {
-            eventType: [TimelineEventItemType.Post, TimelineEventItemType.Quote, TimelineEventItemType.Repost],
+    const result = await fetchLensTimeline(
+        {
+            cursor: ensureCursor(indicator),
+            filter: {
+                eventType: [TimelineEventItemType.Post, TimelineEventItemType.Quote, TimelineEventItemType.Repost],
+            },
+            account: safeEvmAddress(profileId),
         },
-        account: safeEvmAddress(profileId),
-    });
+        signal,
+    );
 
     const posts = compact(result.items.map(formatLensPostByFeedV3)).filter(
         (post) => !post.author.viewerContext?.muting && !post.hasReported,

@@ -9,6 +9,7 @@ const { useSuspenseInfiniteQuery } = vi.hoisted(() => ({
 vi.mock('@tanstack/react-query', () => ({ useSuspenseInfiniteQuery }));
 
 import {
+    AllPageableQueriesFailedError,
     getMultiInfiniteQueryPageableFetchOptions,
     useMultiInfiniteQueryPageable,
 } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
@@ -111,9 +112,21 @@ describe('getMultiInfiniteQueryPageableFetchOptions', () => {
             { throwOnAllFailed: true },
         );
 
-        await expect(options.queryFn({ pageParam: options.initialPageParam })).rejects.toThrow(
-            'All pageable queries failed.',
-        );
+        const error: AllPageableQueriesFailedError = await options
+            .queryFn({ pageParam: options.initialPageParam })
+            .then(
+                () => {
+                    throw new Error('expected a rejection');
+                },
+                (e) => e,
+            );
+
+        expect(error).toBeInstanceOf(AllPageableQueriesFailedError);
+        expect(error.message).toBe('All pageable queries failed. (failed: Error, timed-out: TimeoutError)');
+        expect(error.failures).toEqual([
+            { key: 'failed', error: new Error('failed') },
+            { key: 'timed-out', error: expect.objectContaining({ name: 'TimeoutError' }) },
+        ]);
     });
 
     test('clears a provider deadline when the provider settles early', async () => {

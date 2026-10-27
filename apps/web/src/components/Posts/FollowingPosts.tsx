@@ -51,8 +51,10 @@ const FollowingPostsTimeline = memo(function FollowingPostsTimeline({
         followingQueryKeys.posts(scope, sources),
         sources.map((source) => ({
             key: source,
-            // Lens has been flaky/slow lately; drop it after 3s instead of stalling the whole feed.
-            timeout: source === Source.Lens ? 3 * 1000 : HOME_PERSONALIZED_FEED_TIMEOUT_MS,
+            // Lens has been flaky/slow lately; drop it after 3s when another source can
+            // fill the feed. Solo, the only alternatives are a crash or a fake-empty
+            // feed, so give it the full budget instead.
+            timeout: source === Source.Lens && sources.length > 1 ? 3 * 1000 : HOME_PERSONALIZED_FEED_TIMEOUT_MS,
             async queryFn({ pageParam, signal }) {
                 const indicator = createIndicator(undefined, pageParam);
                 const profile = profiles[source];

@@ -266,8 +266,12 @@ class LensSocialMedia implements Provider {
         return discoverLensPosts(indicator, options);
     }
 
-    async discoverPostsById(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        return discoverLensPostsById(profileId, indicator);
+    async discoverPostsById(
+        profileId: string,
+        indicator?: PageIndicator,
+        signal?: AbortSignal,
+    ): Promise<Pageable<Post, PageIndicator>> {
+        return discoverLensPostsById(profileId, indicator, signal);
     }
 
     async getCollectedPostsByProfileId(
