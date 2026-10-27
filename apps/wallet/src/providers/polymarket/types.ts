@@ -222,6 +222,9 @@ export interface PolymarketGammaMarket {
     gameStartTime?: string | null;
     secondsDelay?: number | null;
     clobTokenIds?: string | null;
+    /** Protocol v2 position ids; read outcome ids through `getPolymarketOutcomeIds`. */
+    positionIds?: string[] | null;
+    version?: string | null;
     disqusThread?: string | null;
     shortOutcomes?: string | null;
     teamAID?: string | null;

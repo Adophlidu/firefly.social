@@ -1,11 +1,11 @@
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
+import { getPolymarketOutcomeIds } from '@dimensiondev/polymarket/outcomeIds';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
-import { parseJson } from '@dimensiondev/utils/parseJson';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -42,18 +42,16 @@ export function PositionCard({ position, showAction = true }: { position: Polyma
         queryFn: async () => {
             if (marketSlug) {
                 const result = await polymarketGammaEndpoint.getMarketBySlug(marketSlug);
-                if (result.ok && result.data?.clobTokenIds) {
-                    return parseJson<string[]>(result.data.clobTokenIds) ?? [];
-                }
+                const tokenIds = result.ok ? getPolymarketOutcomeIds(result.data) : [];
+                if (tokenIds.length) return tokenIds;
             }
             if (eventSlug && position.conditionId) {
                 const result = await polymarketGammaEndpoint.getEventBySlug(eventSlug);
                 if (result.ok) {
                     const markets = result.data?.markets ?? [];
                     const matched = markets.find((m) => m?.conditionId === position.conditionId);
-                    if (matched?.clobTokenIds) {
-                        return parseJson<string[]>(matched.clobTokenIds) ?? [];
-                    }
+                    const tokenIds = getPolymarketOutcomeIds(matched);
+                    if (tokenIds.length) return tokenIds;
                 }
             }
             return [];

@@ -188,3 +188,35 @@ describe('applySportsMarketPriceOverrides', () => {
         expect(updated.awayTeam.priceCents).toBe('45¢');
     });
 });
+
+describe('collectSportsEventMarketAssetIds by protocol version', () => {
+    it('subscribes to clobTokenIds on a v1 market that also carries positionIds', () => {
+        const event = baseEvent({
+            markets: [
+                {
+                    sportsMarketType: 'moneyline',
+                    version: 'v1',
+                    clobTokenIds: '["token-a","token-b"]',
+                    positionIds: ['reserved-a', 'reserved-b'],
+                } as unknown as PolymarketSportsMarketData,
+            ],
+        });
+
+        expect(collectSportsEventMarketAssetIds(event)).toEqual(['token-a', 'token-b']);
+    });
+
+    it('subscribes to positionIds on a v2 market', () => {
+        const event = baseEvent({
+            markets: [
+                {
+                    sportsMarketType: 'moneyline',
+                    version: 'v2',
+                    clobTokenIds: '["token-a","token-b"]',
+                    positionIds: ['position-a', 'position-b'],
+                } as unknown as PolymarketSportsMarketData,
+            ],
+        });
+
+        expect(collectSportsEventMarketAssetIds(event)).toEqual(['position-a', 'position-b']);
+    });
+});

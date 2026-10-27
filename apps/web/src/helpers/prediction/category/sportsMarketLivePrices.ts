@@ -1,8 +1,8 @@
 import type { MarketPriceChangeData } from '@dimensiondev/polymarket/MarketsWebSocketProvider';
+import { getPolymarketOutcomeIds } from '@dimensiondev/polymarket/outcomeIds';
 
 import {
     formatPriceCents,
-    parsePolymarketStringArray,
     type PredictionSportsCellViewModel,
 } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import type { PolymarketSportsEvent, PolymarketSportsMarketData } from '#/providers/types/Firefly.js';
@@ -26,8 +26,7 @@ function getMoneylineMarkets(event: PolymarketSportsEvent): PolymarketSportsMark
 }
 
 function getMarketYesAssetId(market: PolymarketSportsMarketData | undefined): string | undefined {
-    if (!market) return undefined;
-    return parsePolymarketStringArray(market.clobTokenIds)[0];
+    return getPolymarketOutcomeIds(market)[0];
 }
 
 /** Buy buttons show the ask side, matching PredictionMarketBuyButtons / BetEventClient. */
@@ -103,7 +102,7 @@ export function collectSportsEventMarketAssetIds(event: PolymarketSportsEvent): 
     const moneyline = findMoneylineMarket(event);
     if (!moneyline) return [];
 
-    return parsePolymarketStringArray(moneyline.clobTokenIds);
+    return getPolymarketOutcomeIds(moneyline);
 }
 
 export function collectLiveSportsMarketAssetIds(events: PolymarketSportsEvent[]): string[] {

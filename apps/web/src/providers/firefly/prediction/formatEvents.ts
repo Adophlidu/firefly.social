@@ -1,4 +1,5 @@
 import { BetsMarketResolveStatus, PredictionPlatform } from '@dimensiondev/enums';
+import { getPolymarketOutcomeIds } from '@dimensiondev/polymarket/outcomeIds';
 import type {
     PolymarketEvent,
     PolymarketSportDetail,
@@ -277,7 +278,7 @@ export function formatPolymarketEvent(detail: PolymarketEvent): BetsEventDataFor
     const sportData = resolveSportData(detail);
     let markets: BetsMarketDataForUI[] = filterAndSortPolymarketMarkets(detail).map((market) => {
         const outcomeLabels = parseJson<string[]>(market.outcomes);
-        const outcomeIds = parseJson<string[]>(market.clobTokenIds);
+        const outcomeIds = getPolymarketOutcomeIds(market);
         const prices = parseJson<string[]>(market.outcomePrices);
         const isResolved = market.umaResolutionStatus === BetsMarketResolveStatus.Resolved;
         // The Buy buttons show each token's live order-book ask, not the mid price
@@ -296,7 +297,7 @@ export function formatPolymarketEvent(detail: PolymarketEvent): BetsEventDataFor
                   ]
                 : undefined;
         const outcomes = (outcomeLabels || []).map((x, i) => ({
-            id: outcomeIds?.[i] || '',
+            id: outcomeIds[i] || '',
             label: x,
             price: prices?.[i] || '0',
             bestAsk: yesNoBestAsks?.[i],
@@ -435,9 +436,7 @@ function formatSportGroupedMarketItem(
 ): BetsMarketDataForUI {
     // These fields may be JSON strings at runtime despite being typed as string[]
     const rawOutcomeLabels = Array.isArray(item.outcomes) ? item.outcomes : parseJson<string[]>(item.outcomes) || [];
-    const outcomeIds = Array.isArray(item.clobTokenIds)
-        ? item.clobTokenIds
-        : parseJson<string[]>(item.clobTokenIds) || [];
+    const outcomeIds = getPolymarketOutcomeIds(item);
     const prices = Array.isArray(item.outcomePrices)
         ? item.outcomePrices
         : parseJson<string[]>(item.outcomePrices) || [];

@@ -359,6 +359,7 @@ export type SearchCastsResponse = Response<
 export type NotificationResponse = Response<{ notifications: Notification[]; cursor: string }>;
 
 type S3ConnectionConfig = MediaToken;
+
 export type UploadMediaTokenResponse = Response<S3ConnectionConfig>;
 
 export type FriendshipResponse = Response<{
@@ -2334,6 +2335,7 @@ interface FifaBracketRoundDto {
     id: 'r32' | 'r16' | 'qf' | 'sf' | 'final' | 'third';
     matches: FifaBracketMatchDto[];
 }
+
 export interface FifaBracketDataDto {
     rounds: FifaBracketRoundDto[];
     updated_at: string | null;
@@ -2745,6 +2747,9 @@ export interface PolymarketMarketData {
     volume1mo: number;
     volume1yr: number;
     clobTokenIds: string;
+    /** Protocol v2 position ids; read outcome ids through `getPolymarketOutcomeIds`. */
+    positionIds?: string[];
+    version?: string;
     umaBond: string;
     umaReward: string;
     volume24hrClob: number;

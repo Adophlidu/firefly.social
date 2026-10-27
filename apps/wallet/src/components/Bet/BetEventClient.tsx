@@ -12,6 +12,7 @@ import {
     type MarketPriceChangeData,
     MarketsWebSocketProvider,
 } from '@dimensiondev/polymarket/MarketsWebSocketProvider';
+import { getPolymarketOutcomeIds } from '@dimensiondev/polymarket/outcomeIds';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { cn } from '@dimensiondev/utils/cn';
 import { parseJson } from '@dimensiondev/utils/parseJson';
@@ -224,7 +225,7 @@ export default function BetEventClient({ id }: { id: string }) {
             const market = result.data;
             if (!market) return market;
             const outcomes = parseJson<string[]>(market.outcomes) ?? [];
-            const tokenIds = parseJson<string[]>(market.clobTokenIds) ?? [];
+            const tokenIds = getPolymarketOutcomeIds(market);
             const outcomePrices = parseJson<Array<string | number>>(market.outcomePrices) ?? [];
             const outcomeOptions = outcomes.map((outcome, index) => {
                 const raw = outcomePrices[index];

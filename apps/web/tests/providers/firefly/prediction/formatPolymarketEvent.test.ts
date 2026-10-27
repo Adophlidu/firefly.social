@@ -188,3 +188,17 @@ describe('formatPolymarketEvent — long-period crypto series (FW-8147)', () => 
         expect(result.cryptoData).toBeUndefined();
     });
 });
+
+describe('formatPolymarketEvent — outcome ids by protocol version', () => {
+    it('uses clobTokenIds for a v1 market even when Gamma also sends positionIds', () => {
+        const market = { ...buildMarket('v1-market', 'V1.'), version: 'v1', positionIds: ['reserved-0', 'reserved-1'] };
+        const result = formatPolymarketEvent(buildEvent([market]));
+        expect(result.markets[0]?.outcomes.map((outcome) => outcome.id)).toEqual(['yes', 'no']);
+    });
+
+    it('uses positionIds for a v2 market', () => {
+        const market = { ...buildMarket('v2-market', 'V2.'), version: 'v2', positionIds: ['position-0', 'position-1'] };
+        const result = formatPolymarketEvent(buildEvent([market]));
+        expect(result.markets[0]?.outcomes.map((outcome) => outcome.id)).toEqual(['position-0', 'position-1']);
+    });
+});

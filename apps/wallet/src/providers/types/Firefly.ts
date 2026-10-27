@@ -711,6 +711,9 @@ interface MarketRawData {
     bestBid?: number;
     clearBookOnStart: boolean;
     clobTokenIds: string; // JSON string
+    /** Protocol v2 position ids; read outcome ids through `getPolymarketOutcomeIds`. */
+    positionIds?: string[];
+    version?: string;
     closed: boolean;
     closedTime?: string;
     conditionId: string;

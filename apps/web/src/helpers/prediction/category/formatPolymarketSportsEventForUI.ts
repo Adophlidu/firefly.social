@@ -1,3 +1,4 @@
+import { getPolymarketOutcomeIds } from '@dimensiondev/polymarket/outcomeIds';
 import type { PenaltyShootout } from '@dimensiondev/polymarket/types';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { parseJson } from '@dimensiondev/utils/parseJson';
@@ -215,8 +216,7 @@ function resolveGamePhase(event: PolymarketSportsEvent): PredictionSportsGamePha
 }
 
 function getMarketYesAssetId(market: PolymarketSportsMarketData | undefined): string | undefined {
-    if (!market) return undefined;
-    return parsePolymarketStringArray(market.clobTokenIds)[0];
+    return getPolymarketOutcomeIds(market)[0];
 }
 
 function normalizeTeam(
@@ -484,7 +484,7 @@ function getTeamsFromMarket(
 ): PredictionSportsTeamForUI[] {
     const labels = parsePolymarketStringArray(market.outcomes);
     const prices = parsePolymarketStringArray(market.outcomePrices);
-    const tokenIds = parsePolymarketStringArray(market.clobTokenIds);
+    const tokenIds = getPolymarketOutcomeIds(market);
     const winnerIndex = resolveBinaryWinnerIndex(winResult, scores);
 
     return labels.map((name, index) => {

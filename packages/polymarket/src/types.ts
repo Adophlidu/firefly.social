@@ -68,6 +68,9 @@ export interface PolymarketMarket {
     groupItemTitle: string;
     groupItemThreshold: string;
     clobTokenIds: string;
+    /** Protocol v2 position ids; read outcome ids through `getPolymarketOutcomeIds`. */
+    positionIds?: string[];
+    version?: string;
     oneDayPriceChange: string;
     oneWeekPriceChange: string;
     events: PolymarketEvent[];
@@ -177,6 +180,8 @@ export interface PolymarketSportGroupedMarketItem {
     volumeClob?: number;
     slug?: string;
     clobTokenIds?: string[];
+    positionIds?: string[];
+    version?: string;
     conditionId?: string;
     resolvedResult?: number;
     umaResolutionStatus?: string;
