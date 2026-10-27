@@ -7,11 +7,13 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
 import { ChatInviteCodeModal } from '#/components/ChatInviteCodeModal.js';
+import { FetchError } from '#/constants/error.js';
 
-const { api, toasts, setQueryData } = vi.hoisted(() => ({
-    api: { redeemChatInviteCode: vi.fn(), joinChatWaitlist: vi.fn() },
+const { api, waitlist, toasts, invalidateAiQuota } = vi.hoisted(() => ({
+    api: { redeemAiCode: vi.fn() },
+    waitlist: { joinChatWaitlist: vi.fn() },
     toasts: { enqueueErrorMessage: vi.fn(), enqueueSuccessMessage: vi.fn(), enqueueWarningMessage: vi.fn() },
-    setQueryData: vi.fn(),
+    invalidateAiQuota: vi.fn(),
 }));
 
 vi.mock('@lingui/react/macro', () => ({
@@ -19,12 +21,19 @@ vi.mock('@lingui/react/macro', () => ({
     useLingui: () => ({ t: (strings: TemplateStringsArray, ...values: unknown[]) => String.raw(strings, ...values) }),
 }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
-vi.mock('#/libs/ChatAccessApi.js', () => api);
+vi.mock('#/providers/firefly/agent/AiQuotaApi.js', () => api);
+vi.mock('#/libs/ChatWaitlistApi.js', () => waitlist);
 vi.mock('#/helpers/enqueueMessage.js', () => toasts);
-vi.mock('#/configs/queryClient.js', () => ({ queryClient: { setQueryData } }));
+vi.mock('#/hooks/useChatAccess.js', () => ({ invalidateAiQuota }));
+
+const REDEEMED = { credits: 100, expiresAt: '', redeemedAt: '', alreadyRedeemed: false };
+
+function fetchError(status: number, code: number) {
+    return new FetchError('failed', '/v1/ai/redeem-code', status, '', JSON.stringify({ code, error: ['x'] }));
+}
 
 function renderModal() {
-    render(createElement(ChatInviteCodeModal, { fireflyUID: '42' }));
+    render(createElement(ChatInviteCodeModal));
     return {
         input: screen.getByLabelText('Invite code') as HTMLInputElement,
         submit: screen.getByRole('button', { name: /Unlock Access|Verifying/ }) as HTMLButtonElement,
@@ -37,68 +46,60 @@ afterEach(() => {
 });
 
 describe('ChatInviteCodeModal', () => {
-    test('keeps Unlock Access disabled until the trimmed code is non-empty', () => {
+    test('enables Unlock Access only for six letters or digits', () => {
         const { input, submit } = renderModal();
         expect(submit.disabled).toBe(true);
 
-        fireEvent.change(input, { target: { value: '   ' } });
+        fireEvent.change(input, { target: { value: 'a1b2c' } });
         expect(submit.disabled).toBe(true);
 
-        fireEvent.change(input, { target: { value: ' code ' } });
+        fireEvent.change(input, { target: { value: 'a1b2c3' } });
+        expect(input.value).toBe('A1B2C3');
         expect(submit.disabled).toBe(false);
     });
 
-    test('submits the trimmed code on Enter, shows Verifying and ignores repeat submits', async () => {
-        let resolve!: (value: { redeemed: boolean }) => void;
-        api.redeemChatInviteCode.mockReturnValue(new Promise((r) => (resolve = r)));
+    test('submits the upper-cased code once, then refetches the quota', async () => {
+        let resolve!: (value: typeof REDEEMED) => void;
+        api.redeemAiCode.mockReturnValue(new Promise((r) => (resolve = r)));
         const { input } = renderModal();
 
-        fireEvent.change(input, { target: { value: ' FIREFLY-AI-ALPHA ' } });
+        fireEvent.change(input, { target: { value: 'a1b2c3' } });
         await act(async () => fireEvent.submit(input.form!));
         await act(async () => fireEvent.submit(input.form!));
 
-        expect(api.redeemChatInviteCode).toHaveBeenCalledTimes(1);
-        expect(api.redeemChatInviteCode).toHaveBeenCalledWith('FIREFLY-AI-ALPHA');
+        expect(api.redeemAiCode).toHaveBeenCalledTimes(1);
+        expect(api.redeemAiCode).toHaveBeenCalledWith('A1B2C3');
         expect(screen.getByText('Verifying...')).toBeTruthy();
 
-        await act(async () => resolve({ redeemed: true }));
+        await act(async () => resolve(REDEEMED));
+        expect(invalidateAiQuota).toHaveBeenCalled();
         expect(toasts.enqueueSuccessMessage).toHaveBeenCalledWith('🎉 Access unlocked!');
-        expect(setQueryData).toHaveBeenCalledWith(['chat-access', '42'], true);
     });
 
-    test('clears the input and shows an error toast for an invalid code', async () => {
-        api.redeemChatInviteCode.mockResolvedValue({ redeemed: false });
+    test.each([
+        [400, 2710, 'Invalid or expired invite code. Please try again.'],
+        [429, 2712, 'Too many attempts. Please wait a minute and try again.'],
+        [408, 2711, 'The request timed out. Please try again with the same code.'],
+        [500, 1000, 'Failed to verify the invite code.'],
+    ])('maps HTTP %i / code %i to its message', async (status, code, message) => {
+        api.redeemAiCode.mockRejectedValue(fetchError(status, code));
         const { input } = renderModal();
 
-        fireEvent.change(input, { target: { value: 'nope' } });
+        fireEvent.change(input, { target: { value: 'A1B2C3' } });
         await act(async () => fireEvent.submit(input.form!));
 
-        expect(input.value).toBe('');
-        expect(toasts.enqueueErrorMessage).toHaveBeenCalledWith(
-            'Invalid or expired invite code. Please try again.',
-            expect.anything(),
-        );
-        expect(setQueryData).not.toHaveBeenCalled();
+        expect(toasts.enqueueErrorMessage).toHaveBeenCalledWith(message, expect.anything());
+        expect(invalidateAiQuota).not.toHaveBeenCalled();
+        expect(input.value).toBe('A1B2C3');
     });
 
-    test('keeps the input when the request fails', async () => {
-        api.redeemChatInviteCode.mockRejectedValue(new Error('network'));
-        const { input } = renderModal();
-
-        fireEvent.change(input, { target: { value: 'code' } });
-        await act(async () => fireEvent.submit(input.form!));
-
-        expect(input.value).toBe('code');
-        expect(toasts.enqueueErrorMessage).toHaveBeenCalledWith('Failed to verify the invite code.', expect.anything());
-    });
-
-    test('pastes the trimmed clipboard text', async () => {
-        Object.assign(navigator, { clipboard: { readText: vi.fn().mockResolvedValue('  PASTED \n') } });
+    test('pastes the normalized clipboard text', async () => {
+        Object.assign(navigator, { clipboard: { readText: vi.fn().mockResolvedValue('  a1b2c3 \n') } });
         const { input } = renderModal();
 
         await act(async () => fireEvent.click(screen.getByRole('button', { name: 'PASTE' })));
 
-        expect(input.value).toBe('PASTED');
+        expect(input.value).toBe('A1B2C3');
     });
 
     test('ignores a denied clipboard', async () => {
@@ -111,7 +112,7 @@ describe('ChatInviteCodeModal', () => {
     });
 
     test('shows a success toast on the first waitlist join and a warning on repeats', async () => {
-        api.joinChatWaitlist.mockResolvedValueOnce({ joined: true }).mockResolvedValueOnce({ joined: false });
+        waitlist.joinChatWaitlist.mockResolvedValueOnce({ joined: true }).mockResolvedValueOnce({ joined: false });
         renderModal();
         const link = screen.getByRole('button', { name: /Join the waitlist/ });
 

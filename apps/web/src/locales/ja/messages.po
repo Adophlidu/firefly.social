@@ -1630,6 +1630,9 @@ msgstr "{handleOrEnsOrAddress} の全ての動向があなたから非表示に�
 msgid "Open Google Form"
 msgstr "Google フォームを開く"
 
+msgid "Used"
+msgstr "使用済み"
+
 msgid "Received time:"
 msgstr "受信時刻:"
 
@@ -1976,6 +1979,9 @@ msgstr "このアカウントを所有するウォレット{0}を接続し、署
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "Lens マネージャーのバインドに失敗しました。後でもう一度お試しください。"
+
+msgid "Invite code redeemed."
+msgstr "招待コードを引き換えました。"
 
 msgid "or"
 msgstr "または"
@@ -2491,6 +2497,9 @@ msgstr "この機能はサポートされていないようです！"
 msgid "Lucky drop for {0} is coming soon."
 msgstr "{0} のラッキードロップは近日公開予定です。"
 
+msgid "Redeem invite code"
+msgstr "招待コードを引き換える"
+
 msgid "Order canceled: {reason}"
 msgstr "注文キャンセル：{reason}"
 
@@ -2514,6 +2523,9 @@ msgstr "あなたの Firefly アカウントが接続されました"
 
 msgid "Legacy Firefly wallet"
 msgstr "レガシー Firefly ウォレット"
+
+msgid "The request timed out. Please try again with the same code."
+msgstr "リクエストがタイムアウトしました。同じコードでもう一度お試しください。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
@@ -3419,6 +3431,9 @@ msgstr "カスタムトークン金額"
 msgid "Owner can change balance"
 msgstr "オーナーは残高を変更できます"
 
+msgid "Over quota by {remainingText}"
+msgstr "上限を {remainingText} 超過しています"
+
 msgid "Firefly User"
 msgstr "Firefly ユーザー"
 
@@ -3460,6 +3475,9 @@ msgstr "ツールを 1 件使用しました"
 
 msgid "Sign in with recovery phrase"
 msgstr "リカバリーフレーズでログイン"
+
+msgid "AI usage"
+msgstr "AI 使用量"
 
 msgid "Recipient"
 msgstr "受取人"
@@ -4554,6 +4572,9 @@ msgstr "マネーロンダリングは関与していません。"
 msgid "Sign in with Orb App"
 msgstr "Orb アプリでログイン"
 
+msgid "You have already redeemed this invite code."
+msgstr "この招待コードはすでに引き換え済みです。"
+
 msgid "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
 msgstr "複数プラットフォームにクロスポスト、友達の取引を追跡、ソーシャル投稿からアルファを発見"
 
@@ -5039,6 +5060,9 @@ msgstr "31〜50 位"
 msgid "Create a Post"
 msgstr "投稿を作成"
 
+msgid "Manage connected API keys"
+msgstr "接続済みの API キーを管理"
+
 msgid "Platform filter"
 msgstr "プラットフォームフィルター"
 
@@ -5122,6 +5146,9 @@ msgstr "当選者数"
 
 msgid "Loading contract overview"
 msgstr "コントラクト概要を読み込み中"
+
+msgid "Too many attempts. Please wait a minute and try again."
+msgstr "試行回数が多すぎます。1 分ほど待ってから再度お試しください。"
 
 msgid "5 minutes"
 msgstr "5 分"
@@ -6440,6 +6467,9 @@ msgstr "コメント"
 msgid "Unsupported Chain"
 msgstr "サポートされていないチェーン"
 
+msgid "Redeem"
+msgstr "引き換える"
+
 msgid "Token unhidden."
 msgstr "トークンの非表示を解除しました。"
 
@@ -6454,6 +6484,9 @@ msgstr "プロフィール"
 
 msgid "Failed to create red packet"
 msgstr "お年玉の作成に失敗しました"
+
+msgid "Failed to load AI usage."
+msgstr "AI 使用量を読み込めませんでした。"
 
 msgid "Check out my LuckyDrop 🧧💰✨ on Firefly mobile app or desktop!"
 msgstr "Firefly モバイルアプリまたはデスクトップで私のラッキードロップ 🧧💰✨ をチェック！"
@@ -6696,6 +6729,9 @@ msgstr "フィードを取得"
 
 msgid "Connecting Wallets"
 msgstr "ウォレット連携"
+
+msgid "{remainingText} remaining"
+msgstr "残り {remainingText}"
 
 msgid "Claim Now"
 msgstr "今すぐ受け取る"

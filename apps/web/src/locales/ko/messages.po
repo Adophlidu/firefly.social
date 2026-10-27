@@ -1630,6 +1630,9 @@ msgstr "{handleOrEnsOrAddress}의 모든 활동이 숨겨집니다"
 msgid "Open Google Form"
 msgstr "Google Form 열기"
 
+msgid "Used"
+msgstr "사용량"
+
 msgid "Received time:"
 msgstr "수신 시간:"
 
@@ -1976,6 +1979,9 @@ msgstr "이 계정을 소유한 지갑{0}을 연결하고 서명하여 자동 �
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "Lens 매니저 연결에 실패했습니다. 나중에 다시 시도해 주세요."
+
+msgid "Invite code redeemed."
+msgstr "초대 코드를 사용했습니다."
 
 msgid "or"
 msgstr "또는"
@@ -2491,6 +2497,9 @@ msgstr "이 기능은 아직 지원되지 않는 것 같습니다!"
 msgid "Lucky drop for {0} is coming soon."
 msgstr "{0}용 럭키 드롭이 곧 제공됩니다."
 
+msgid "Redeem invite code"
+msgstr "초대 코드 사용"
+
 msgid "Order canceled: {reason}"
 msgstr "주문 취소: {reason}"
 
@@ -2514,6 +2523,9 @@ msgstr "Firefly 계정이 연결되었습니다"
 
 msgid "Legacy Firefly wallet"
 msgstr "레거시 Firefly 지갑"
+
+msgid "The request timed out. Please try again with the same code."
+msgstr "요청 시간이 초과되었습니다. 같은 코드로 다시 시도해 주세요."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
@@ -3419,6 +3431,9 @@ msgstr "사용자 지정 토큰 금액"
 msgid "Owner can change balance"
 msgstr "소유자가 잔액을 변경할 수 있음"
 
+msgid "Over quota by {remainingText}"
+msgstr "한도를 {remainingText} 초과했습니다"
+
 msgid "Firefly User"
 msgstr "Firefly 사용자"
 
@@ -3460,6 +3475,9 @@ msgstr "도구 1개를 사용함"
 
 msgid "Sign in with recovery phrase"
 msgstr "복구 구문으로 로그인"
+
+msgid "AI usage"
+msgstr "AI 사용량"
 
 msgid "Recipient"
 msgstr "받는 사람"
@@ -4554,6 +4572,9 @@ msgstr "자금 세탁이 관련되어 있지 않습니다."
 msgid "Sign in with Orb App"
 msgstr "Orb 앱으로 로그인"
 
+msgid "You have already redeemed this invite code."
+msgstr "이미 사용한 초대 코드입니다."
+
 msgid "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
 msgstr "여러 플랫폼에 교차 게시하고, 친구 거래를 추적하며, 소셜 게시물에서 알파를 찾아보세요"
 
@@ -5039,6 +5060,9 @@ msgstr "31-50위"
 msgid "Create a Post"
 msgstr "게시물 작성"
 
+msgid "Manage connected API keys"
+msgstr "연결된 API 키 관리"
+
 msgid "Platform filter"
 msgstr "플랫폼 필터"
 
@@ -5122,6 +5146,9 @@ msgstr "수령자 수"
 
 msgid "Loading contract overview"
 msgstr "계약 개요 불러오는 중"
+
+msgid "Too many attempts. Please wait a minute and try again."
+msgstr "시도 횟수가 너무 많습니다. 1분 후 다시 시도해 주세요."
 
 msgid "5 minutes"
 msgstr "5분"
@@ -6440,6 +6467,9 @@ msgstr "댓글"
 msgid "Unsupported Chain"
 msgstr "지원하지 않는 체인"
 
+msgid "Redeem"
+msgstr "사용"
+
 msgid "Token unhidden."
 msgstr "토큰 숨김이 해제되었습니다."
 
@@ -6454,6 +6484,9 @@ msgstr "프로필"
 
 msgid "Failed to create red packet"
 msgstr "럭키 드롭 생성에 실패했습니다"
+
+msgid "Failed to load AI usage."
+msgstr "AI 사용량을 불러오지 못했습니다."
 
 msgid "Check out my LuckyDrop 🧧💰✨ on Firefly mobile app or desktop!"
 msgstr "Firefly 모바일 앱 또는 데스크톱에서 내 LuckyDrop 🧧💰✨을(를) 확인하세요!"
@@ -6696,6 +6729,9 @@ msgstr "피드 가져오기"
 
 msgid "Connecting Wallets"
 msgstr "지갑 연결하기"
+
+msgid "{remainingText} remaining"
+msgstr "{remainingText} 남음"
 
 msgid "Claim Now"
 msgstr "지금 받기"

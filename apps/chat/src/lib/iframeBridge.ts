@@ -148,6 +148,12 @@ export function requestHostOpenHistory() {
     window.parent.postMessage({ source: 'firefly-chat', type: 'open-history' }, window.location.origin);
 }
 
+/** Ask the host wrapper to open its chat settings modal (AI usage, connected keys). */
+export function requestHostOpenSettings() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'open-settings' }, window.location.origin);
+}
+
 /**
  * Ask the host wrapper to open ITS OWN credential manager modal, rendered
  * outside the iframe so its `fixed inset-0` backdrop covers the real browser

@@ -1327,6 +1327,9 @@ msgstr "공유된 복사본입니다. 볼 수만 있고 답장할 수 없습니�
 msgid "Best ETH staking pools"
 msgstr "최고의 ETH 스테이킹 풀"
 
+msgid "Settings"
+msgstr "설정"
+
 msgid "The 5 largest hacks of the year by amount stolen."
 msgstr "탈취 금액 기준 올해 최대 해킹 사건 5건."
 

@@ -12,7 +12,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { useIsChatWhitelisted } from '#/hooks/useIsChatWhitelisted.js';
+import { useHasChatAccess } from '#/hooks/useChatAccess.js';
 import { captureChatEntryClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 
@@ -49,7 +49,7 @@ export const AskChatButton = memo(function AskChatButton({
 }: AskChatButtonProps) {
     const { t } = useLingui();
     const router = useRouter();
-    const isChatEnabled = useIsChatWhitelisted();
+    const isChatEnabled = useHasChatAccess();
     const setHandoff = useChatHandoffStore.use.set();
 
     if (!isChatEnabled) return null;

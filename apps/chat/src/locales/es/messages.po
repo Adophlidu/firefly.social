@@ -1341,6 +1341,9 @@ msgstr "Esta es una copia compartida. Puedes verla, pero no puedes responder."
 msgid "Best ETH staking pools"
 msgstr "Los mejores pools de staking de ETH"
 
+msgid "Settings"
+msgstr "Configuración"
+
 msgid "The 5 largest hacks of the year by amount stolen."
 msgstr "Los 5 mayores hackeos del año por monto robado."
 

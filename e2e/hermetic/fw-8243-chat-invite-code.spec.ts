@@ -3,23 +3,29 @@ import { test as base } from '@playwright/test';
 import { expect, test } from './fixtures';
 
 /**
- * FW-8243: /chat is gated by an invite code. The seeded session carries no payload UID, so the
- * gate asks `/api/chat/access`, which every test stubs. The chat itself is never loaded.
+ * FW-8243: /chat is gated on the AI quota (`/v1/ai/quota`): any issued quota unlocks it, and an
+ * invite code (`/v1/ai/redeem-code`) grants quota. Every test stubs both. The chat itself is never loaded.
  */
 
 type Json = Record<string, unknown>;
 
+function quota(totalCredits: string) {
+    return { code: 0, data: { totalCredits, remainingCredits: totalCredits, usedCredits: '0' } };
+}
+
 async function stubChatApi(
     page: import('@playwright/test').Page,
-    { whitelisted, redeem = [], waitlist = [] }: { whitelisted: boolean; redeem?: Json[]; waitlist?: Json[] },
+    { totalCredits, redeem = [], waitlist = [] }: { totalCredits: string; redeem?: Json[]; waitlist?: Json[] },
 ) {
     const redeemBodies: unknown[] = [];
-    await page.route('**/api/chat/access', (route) =>
-        route.fulfill({ json: { success: true, data: { whitelisted } } }),
-    );
-    await page.route('**/api/chat/invite-codes/redeem', (route) => {
+    let credits = totalCredits;
+    await page.route('**/v1/ai/quota', (route) => route.fulfill({ json: quota(credits) }));
+    await page.route('**/v1/ai/redeem-code', (route) => {
         redeemBodies.push(route.request().postDataJSON());
-        return route.fulfill({ json: { success: true, data: redeem.shift() ?? { redeemed: false } } });
+        const next = redeem.shift();
+        if (!next) return route.fulfill({ status: 400, json: { code: 2710, error: ['Invitation code is invalid'] } });
+        credits = '100';
+        return route.fulfill({ json: { code: 0, data: next } });
     });
     await page.route('**/api/chat/waitlist', (route) =>
         route.fulfill({ json: { success: true, data: waitlist.shift() ?? { joined: false } } }),
@@ -27,12 +33,14 @@ async function stubChatApi(
     return redeemBodies;
 }
 
+const REDEEMED = { credits: 100, expiresAt: '2027-01-01T00:00:00.000Z', redeemedAt: '', alreadyRedeemed: false };
+
 const SHOTS = '.ff-task/FW-8243/verification';
 
-test('a non-whitelisted account sees the invite modal; a wrong code clears, a valid one unlocks', async ({ page }) => {
+test('an account without quota sees the invite modal; a wrong code errors, a valid one unlocks', async ({ page }) => {
     const redeemBodies = await stubChatApi(page, {
-        whitelisted: false,
-        redeem: [{ redeemed: false }, { redeemed: true }],
+        totalCredits: '0',
+        redeem: [REDEEMED],
     });
     await page.goto('/chat');
 
@@ -49,23 +57,25 @@ test('a non-whitelisted account sees the invite modal; a wrong code clears, a va
     await expect(unlock).toBeDisabled();
     await page.screenshot({ path: `${SHOTS}/01-gated-empty.png` });
 
-    await input.fill('  wrong-code ');
+    await input.fill('abc12');
+    await expect(unlock).toBeDisabled();
+    await input.fill('wrong1');
+    await expect(input).toHaveValue('WRONG1');
     await expect(unlock).toBeEnabled();
     await page.screenshot({ path: `${SHOTS}/02-gated-filled.png` });
     await input.press('Enter');
     await expect(page.getByText('Invalid or expired invite code. Please try again.')).toBeVisible();
-    await expect(input).toHaveValue('');
     await expect(dialog).toBeVisible();
 
-    await input.fill('FIREFLY-AI-ALPHA');
+    await input.fill('a1b2c3');
     await unlock.click();
     await expect(page.getByText('🎉 Access unlocked!')).toBeVisible();
     await expect(dialog).toBeHidden();
-    expect(redeemBodies).toEqual([{ code: 'wrong-code' }, { code: 'FIREFLY-AI-ALPHA' }]);
+    expect(redeemBodies).toEqual([{ code: 'WRONG1' }, { code: 'A1B2C3' }]);
 });
 
 test('joining the waitlist keeps the modal open and warns on repeats', async ({ page }) => {
-    await stubChatApi(page, { whitelisted: false, waitlist: [{ joined: true }, { joined: false }] });
+    await stubChatApi(page, { totalCredits: '0', waitlist: [{ joined: true }, { joined: false }] });
     await page.goto('/chat');
 
     const dialog = page.getByRole('dialog', { name: 'Firefly AI Early Access' });
@@ -78,8 +88,8 @@ test('joining the waitlist keeps the modal open and warns on repeats', async ({ 
     await expect(dialog.getByLabel('Invite code')).toBeEditable();
 });
 
-test('a whitelisted account gets the chat without the gate', async ({ page }) => {
-    await stubChatApi(page, { whitelisted: true });
+test('an account with quota gets the chat without the gate', async ({ page }) => {
+    await stubChatApi(page, { totalCredits: '100' });
     await page.goto('/chat');
 
     await expect(page.locator('iframe').first()).toBeAttached();
@@ -88,7 +98,7 @@ test('a whitelisted account gets the chat without the gate', async ({ page }) =>
 
 test('the modal fits a phone-width viewport', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await stubChatApi(page, { whitelisted: false });
+    await stubChatApi(page, { totalCredits: '0' });
     await page.goto('/chat');
 
     const dialog = page.getByRole('dialog', { name: 'Firefly AI Early Access' });

@@ -1,6 +1,6 @@
 /// @vitest-environment jsdom
 
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
@@ -8,17 +8,16 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
-import { CHAT_WHITELIST_UID_SET } from '#/constants/chatWhitelist.js';
+import { getAiQuota } from '#/providers/firefly/agent/AiQuotaApi.js';
 
 const { state } = vi.hoisted(() => ({
     state: {
         isProduction: true,
         chat: 'enabled',
-        fireflyUID: undefined as string | undefined,
+        isLogin: false,
+        totalCredits: '0',
     },
 }));
-
-const WHITELISTED_UID = CHAT_WHITELIST_UID_SET.values().next().value as string;
 
 vi.mock('@lingui/react/macro', () => ({
     ...createLinguiMacroMock(),
@@ -45,7 +44,11 @@ vi.mock('@dimensiondev/envs/web', () => ({
 vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 vi.mock('#/hooks/useCurrentFireflyAccountUID.js', () => ({
-    useCurrentFireflyAccountUID: () => state.fireflyUID,
+    useCurrentFireflyAccountUID: () => (state.isLogin ? '42' : undefined),
+}));
+
+vi.mock('#/hooks/useIsLoginFirefly.js', () => ({
+    useIsLoginFirefly: () => state.isLogin,
 }));
 
 vi.mock('#/components/MoreActionMenu.js', () => ({
@@ -55,8 +58,12 @@ vi.mock('#/components/MoreActionMenu.js', () => ({
 
 vi.mock('#/providers/telemetry/captureClickEvent.js', () => ({ captureChatEntryClickEvent: vi.fn() }));
 
-vi.mock('#/libs/ChatAccessApi.js', () => ({
-    getChatAccess: vi.fn(async () => ({ whitelisted: false })),
+vi.mock('#/providers/firefly/agent/AiQuotaApi.js', () => ({
+    getAiQuota: vi.fn(async () => ({
+        totalCredits: state.totalCredits,
+        remainingCredits: state.totalCredits,
+        usedCredits: '0',
+    })),
 }));
 
 function renderButton() {
@@ -71,40 +78,42 @@ function renderButton() {
 
 afterEach(() => {
     cleanup();
+    vi.clearAllMocks();
     state.isProduction = true;
     state.chat = 'enabled';
-    state.fireflyUID = undefined;
+    state.isLogin = false;
+    state.totalCredits = '0';
 });
 
 describe('AskChatButton visibility', () => {
-    test('hides for a non-whitelisted account outside production too (staging)', () => {
+    test('shows once the account has been granted AI quota', async () => {
+        state.isLogin = true;
+        state.totalCredits = '100';
+        renderButton();
+        expect(await screen.findByTestId('ask-chat')).not.toBeNull();
+    });
+
+    test('hides for an account without quota, outside production too', async () => {
         state.isProduction = false;
-        state.fireflyUID = 'not-whitelisted-uid';
+        state.isLogin = true;
         renderButton();
+        await waitFor(() => expect(getAiQuota).toHaveBeenCalled());
         expect(screen.queryByTestId('ask-chat')).toBeNull();
     });
 
-    test('shows for a whitelisted account on production', () => {
-        state.fireflyUID = WHITELISTED_UID;
-        renderButton();
-        expect(screen.queryByTestId('ask-chat')).not.toBeNull();
-    });
-
-    test('hides for a non-whitelisted or signed-out account on production', () => {
-        state.fireflyUID = 'not-whitelisted-uid';
+    test('hides for a signed-out account without asking for the quota', () => {
+        state.totalCredits = '100';
         renderButton();
         expect(screen.queryByTestId('ask-chat')).toBeNull();
-        cleanup();
-
-        state.fireflyUID = undefined;
-        renderButton();
-        expect(screen.queryByTestId('ask-chat')).toBeNull();
+        expect(getAiQuota).not.toHaveBeenCalled();
     });
 
     test('hides when chat is disabled for the deployment', () => {
-        state.fireflyUID = WHITELISTED_UID;
+        state.isLogin = true;
+        state.totalCredits = '100';
         state.chat = 'disabled';
         renderButton();
         expect(screen.queryByTestId('ask-chat')).toBeNull();
+        expect(getAiQuota).not.toHaveBeenCalled();
     });
 });

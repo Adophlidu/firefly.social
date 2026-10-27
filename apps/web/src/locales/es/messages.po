@@ -1640,6 +1640,9 @@ msgstr "Todas las actividades de {handleOrEnsOrAddress} se ocultarán para ti"
 msgid "Open Google Form"
 msgstr "Abrir Formulario de Google"
 
+msgid "Used"
+msgstr "Usado"
+
 msgid "Received time:"
 msgstr "Hora de recepción:"
 
@@ -1988,6 +1991,9 @@ msgstr "Conecte la billetera{0} que posee esta cuenta y firme para habilitar el 
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "No se pudo vincular el administrador de Lens. Vuelva a intentarlo más tarde."
+
+msgid "Invite code redeemed."
+msgstr "Código de invitación canjeado."
 
 msgid "or"
 msgstr "o"
@@ -2505,6 +2511,9 @@ msgstr "¡Parece que esta función no es compatible!"
 msgid "Lucky drop for {0} is coming soon."
 msgstr "El drop de suerte para {0} llegará pronto."
 
+msgid "Redeem invite code"
+msgstr "Canjear código de invitación"
+
 msgid "Order canceled: {reason}"
 msgstr "Orden cancelada: {reason}"
 
@@ -2528,6 +2537,9 @@ msgstr "Tu cuenta de Firefly ahora está conectada"
 
 msgid "Legacy Firefly wallet"
 msgstr "Cartera Firefly heredada"
+
+msgid "The request timed out. Please try again with the same code."
+msgstr "La solicitud ha caducado. Vuelve a intentarlo con el mismo código."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
@@ -3441,6 +3453,9 @@ msgstr "Cantidad personalizada de tokens"
 msgid "Owner can change balance"
 msgstr "El propietario puede cambiar el saldo"
 
+msgid "Over quota by {remainingText}"
+msgstr "Has superado la cuota en {remainingText}"
+
 msgid "Firefly User"
 msgstr "Usuario de Firefly"
 
@@ -3482,6 +3497,9 @@ msgstr "Usó 1 herramienta"
 
 msgid "Sign in with recovery phrase"
 msgstr "Iniciar sesión con frase de recuperación"
+
+msgid "AI usage"
+msgstr "Uso de IA"
 
 msgid "Recipient"
 msgstr "Destinatario"
@@ -4584,6 +4602,9 @@ msgstr "No hay lavado de dinero involucrado."
 msgid "Sign in with Orb App"
 msgstr "Iniciar sesión con Orb App"
 
+msgid "You have already redeemed this invite code."
+msgstr "Ya has canjeado este código de invitación."
+
 msgid "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
 msgstr "Publicar en múltiples plataformas, rastrear las operaciones de amigos, descubrir alpha en publicaciones en redes sociales"
 
@@ -5072,6 +5093,9 @@ msgstr "Top 31-50"
 msgid "Create a Post"
 msgstr "Crear una publicación"
 
+msgid "Manage connected API keys"
+msgstr "Gestionar claves API conectadas"
+
 msgid "Platform filter"
 msgstr "Filtro de plataforma"
 
@@ -5155,6 +5179,9 @@ msgstr "Número de ganadores"
 
 msgid "Loading contract overview"
 msgstr "Cargando descripción del contrato"
+
+msgid "Too many attempts. Please wait a minute and try again."
+msgstr "Demasiados intentos. Espera un minuto y vuelve a intentarlo."
 
 msgid "5 minutes"
 msgstr "5 minutos"
@@ -6478,6 +6505,9 @@ msgstr "Comentarios"
 msgid "Unsupported Chain"
 msgstr "Cadena no compatible"
 
+msgid "Redeem"
+msgstr "Canjear"
+
 msgid "Token unhidden."
 msgstr "Token visible de nuevo."
 
@@ -6492,6 +6522,9 @@ msgstr "Perfil"
 
 msgid "Failed to create red packet"
 msgstr "Error al crear el sobre rojo"
+
+msgid "Failed to load AI usage."
+msgstr "No se pudo cargar el uso de IA."
 
 msgid "Check out my LuckyDrop 🧧💰✨ on Firefly mobile app or desktop!"
 msgstr "¡Mira mi LuckyDrop 🧧💰✨ en la app móvil o de escritorio de Firefly!"
@@ -6735,6 +6768,9 @@ msgstr "Obtener feed"
 
 msgid "Connecting Wallets"
 msgstr "Conexión de billeteras"
+
+msgid "{remainingText} remaining"
+msgstr "Quedan {remainingText}"
 
 msgid "Claim Now"
 msgstr "Reclamar Ahora"

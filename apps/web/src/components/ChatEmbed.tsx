@@ -9,8 +9,10 @@ import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
+import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
+import { invalidateAiQuota } from '#/hooks/useChatAccess.js';
 import { invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
@@ -25,7 +27,7 @@ function replaceChatUrl(path: string) {
 // requestHostSessionSync / requestHostNewChat / requestHostOpenHistory /
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
-// requestHostCloseMediaViewer / requestHostOpenCredentials /
+// requestHostCloseMediaViewer / requestHostOpenCredentials / requestHostOpenSettings /
 // requestHostComposeReady / the layout's inline `painted` script /
 // inbound focus-composer / inbound session-archived
 // / inbound compose / outbound reset-chat). Not part of
@@ -39,6 +41,7 @@ interface ChatBridgeMessage {
         | 'new-chat'
         | 'open-history'
         | 'open-credentials'
+        | 'open-settings'
         | 'compose-ready'
         | 'painted'
         | 'streaming'
@@ -124,6 +127,7 @@ interface ChatEmbedProps {
 export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmbedProps) {
     const router = useRouter();
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+    const [isSettingsOpen, setIsSettingsOpen] = useState(false);
     const [credentialsModal, setCredentialsModal] = useState<{
         open: boolean;
         provider?: string;
@@ -229,6 +233,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 setIsHistoryOpen(true);
                 return;
             }
+            if (event.data.type === 'open-settings') {
+                setIsSettingsOpen(true);
+                return;
+            }
             if (event.data.type === 'open-credentials') {
                 setCredentialsModal({
                     open: true,
@@ -241,6 +249,8 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 const nextId = event.data.sessionId;
                 const streaming = event.data.streaming === true;
                 setStreamingSessionId((current) => (streaming ? nextId : current === nextId ? null : current));
+                // A finished turn has been billed; refresh the usage.
+                if (!streaming) void invalidateAiQuota();
                 return;
             }
             if (event.data.type === 'open-media-viewer' && event.data.url) {
@@ -397,6 +407,15 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                     }}
                 />
             )}
+
+            <ChatSettingsModal
+                open={isSettingsOpen}
+                onClose={() => setIsSettingsOpen(false)}
+                onOpenCredentials={() => {
+                    setIsSettingsOpen(false);
+                    setCredentialsModal({ open: true });
+                }}
+            />
 
             <ChatCredentialsModal
                 open={credentialsModal.open}

@@ -1327,6 +1327,9 @@ msgstr "これは共有されたコピーです。閲覧のみで、返信はで
 msgid "Best ETH staking pools"
 msgstr "おすすめの ETH ステーキングプール"
 
+msgid "Settings"
+msgstr "設定"
+
 msgid "The 5 largest hacks of the year by amount stolen."
 msgstr "被害額が大きい今年のハッキング事件トップ 5。"
 

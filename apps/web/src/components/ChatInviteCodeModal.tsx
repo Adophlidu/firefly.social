@@ -10,36 +10,23 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type FormEvent, memo, useId, useState } from 'react';
 
-import { queryClient } from '#/configs/queryClient.js';
-import { CHAT_INVITE_CODE_MAX_LENGTH, normalizeChatInviteCode } from '#/helpers/chatAccess.js';
+import { AI_REDEEM_CODE_LENGTH, isValidAiRedeemCode, normalizeAiRedeemCode } from '#/helpers/aiQuota.js';
 import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
-import { CHAT_ACCESS_QUERY_KEY } from '#/hooks/useIsChatWhitelisted.js';
-import { joinChatWaitlist, redeemChatInviteCode } from '#/libs/ChatAccessApi.js';
+import { useRedeemAiCode } from '#/hooks/useRedeemAiCode.js';
+import { joinChatWaitlist } from '#/libs/ChatWaitlistApi.js';
 
-interface ChatInviteCodeModalProps {
-    fireflyUID: string | undefined;
-}
-
-export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUID }: ChatInviteCodeModalProps) {
+export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
     const { t } = useLingui();
     const titleId = useId();
     const [code, setCode] = useState('');
-    const normalizedCode = normalizeChatInviteCode(code);
+    const normalizedCode = normalizeAiRedeemCode(code);
+    const [{ loading: verifying }, redeemCode] = useRedeemAiCode();
 
-    const [{ loading: verifying }, redeem] = useAsyncFn(async () => {
-        try {
-            const { redeemed } = await redeemChatInviteCode(normalizedCode);
-            if (!redeemed) {
-                setCode('');
-                enqueueErrorMessage(t`Invalid or expired invite code. Please try again.`, { noReport: true });
-                return;
-            }
-            enqueueSuccessMessage(t`🎉 Access unlocked!`);
-            queryClient.setQueryData([CHAT_ACCESS_QUERY_KEY, fireflyUID], true);
-        } catch (error) {
-            enqueueErrorMessage(t`Failed to verify the invite code.`, { error });
-        }
-    }, [normalizedCode, fireflyUID, t]);
+    const redeem = async () => {
+        const result = await redeemCode(normalizedCode);
+        // The refetched quota opens the gate.
+        if (result) enqueueSuccessMessage(t`🎉 Access unlocked!`);
+    };
 
     const [{ loading: joining }, join] = useAsyncFn(async () => {
         try {
@@ -51,7 +38,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
         }
     }, [t]);
 
-    const disabled = !normalizedCode || verifying;
+    const disabled = !isValidAiRedeemCode(normalizedCode) || verifying;
 
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -62,7 +49,8 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
     const handlePaste = async () => {
         try {
             const text = await navigator.clipboard.readText();
-            if (text.trim()) setCode(text.trim().slice(0, CHAT_INVITE_CODE_MAX_LENGTH));
+            const pasted = normalizeAiRedeemCode(text);
+            if (pasted) setCode(pasted.slice(0, AI_REDEEM_CODE_LENGTH));
         } catch {
             // Clipboard access denied; the user can still type the code.
         }
@@ -97,14 +85,14 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
                     <input
                         autoFocus
                         value={code}
-                        maxLength={CHAT_INVITE_CODE_MAX_LENGTH}
+                        maxLength={AI_REDEEM_CODE_LENGTH}
                         autoComplete="off"
                         autoCapitalize="off"
                         spellCheck={false}
                         aria-label={t`Invite code`}
                         placeholder={t`Enter invite code here`}
                         className="min-w-0 flex-1 border-none bg-transparent px-3 py-[11px] text-sm tracking-[0.7px] text-main outline-none placeholder:text-third focus:ring-0"
-                        onChange={(event) => setCode(event.target.value)}
+                        onChange={(event) => setCode(event.target.value.toUpperCase())}
                     />
                     <button
                         type="button"
@@ -119,7 +107,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({ fireflyUI
                     disabled={disabled}
                     className={cn(
                         'flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium leading-5 text-white',
-                        normalizedCode
+                        isValidAiRedeemCode(normalizedCode)
                             ? 'bg-[linear-gradient(90deg,#9333ea,#4f46e5)] shadow-[0_4px_6px_-1px_rgba(168,85,247,0.25),0_2px_4px_-2px_rgba(168,85,247,0.25)]'
                             : 'cursor-not-allowed bg-[#b0b7bf] dark:bg-third',
                     )}

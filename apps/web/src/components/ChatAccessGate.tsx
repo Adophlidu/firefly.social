@@ -11,17 +11,17 @@ import { AmbientBackground } from '#/components/AmbientBackground.js';
 import { ChatAccessPlaceholder } from '#/components/ChatAccessPlaceholder.js';
 import { ChatInviteCodeModal } from '#/components/ChatInviteCodeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import { useChatAccess } from '#/hooks/useIsChatWhitelisted.js';
+import { useChatAccess } from '#/hooks/useChatAccess.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 export const ChatAccessGate = memo(function ChatAccessGate({ children }: { children: ReactNode }) {
     const pathname = stripLocalePathname(usePathname());
-    // Public share snapshots are readable without a whitelist (the share id is
+    // Public share snapshots are readable without access (the share id is
     // the credential); still paint the ambient layer behind the iframe.
     const isPublicShare = pathname.startsWith('/chat/share/');
     const hydrated = usePersistHydrated(useFireflyProfileStore);
-    const { isLogin, fireflyUID, isWhitelisted, isLoading } = useChatAccess();
+    const { isLogin, hasAccess, isLoading } = useChatAccess();
     const signedOut = hydrated && !isLogin && !isPublicShare;
 
     useEffect(() => {
@@ -37,7 +37,7 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
         );
     }
 
-    // The UID lives in the persisted store; wait for it so whitelisted users never see the gate flash.
+    // The UID lives in the persisted store; wait for it so users with access never see the gate flash.
     if (!hydrated || isLoading) {
         return (
             <div role="status" aria-busy className="flex h-dvh w-full items-center justify-center">
@@ -48,7 +48,7 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
 
     // Rendered here, under the persistent chat layout, so `/chat` <-> `/chat/[sessionId]`
     // navigations can fade the ambient layer out; gated users get a still background.
-    if (isWhitelisted) {
+    if (hasAccess) {
         return (
             <>
                 <AmbientBackground />
@@ -62,7 +62,7 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
             <ChatAccessPlaceholder />
             <div className="absolute inset-0 flex items-center justify-center overflow-y-auto bg-primaryBottom/30 px-4 py-6">
                 {isLogin ? (
-                    <ChatInviteCodeModal fireflyUID={fireflyUID} />
+                    <ChatInviteCodeModal />
                 ) : (
                     <ActionButton className="w-auto flex-none px-6" onClick={() => openLoginModalWithGuard()}>
                         <Trans>Log in to use Firefly AI</Trans>

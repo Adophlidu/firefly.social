@@ -1327,6 +1327,9 @@ msgstr "這是一則分享內容的拷貝，只能檢視，無法回覆。"
 msgid "Best ETH staking pools"
 msgstr "最佳 ETH 質押池"
 
+msgid "Settings"
+msgstr "設定"
+
 msgid "The 5 largest hacks of the year by amount stolen."
 msgstr "今年被盜金額最大的 5 起駭客事件。"
 

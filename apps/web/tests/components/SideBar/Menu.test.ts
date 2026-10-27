@@ -35,8 +35,8 @@ function sessionOnlyAttributes() {
 
 vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 
-vi.mock('#/libs/ChatAccessApi.js', () => ({
-    getChatAccess: vi.fn(async () => ({ whitelisted: false })),
+vi.mock('#/providers/firefly/agent/AiQuotaApi.js', () => ({
+    getAiQuota: vi.fn(async () => ({ totalCredits: '0', remainingCredits: '0', usedCredits: '0' })),
 }));
 
 vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({

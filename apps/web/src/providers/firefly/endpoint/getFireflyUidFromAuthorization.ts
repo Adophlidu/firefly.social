@@ -26,7 +26,3 @@ export async function getFireflyAccountFromAuthorization(
     if (!uid) throw new UnauthorizedError('Invalid Firefly token.');
     return { uid, connections: response?.data };
 }
-
-export async function getFireflyUidFromAuthorization(authorization: string | null) {
-    return (await getFireflyAccountFromAuthorization(authorization)).uid;
-}

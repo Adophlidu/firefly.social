@@ -4,12 +4,20 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-const { push, openMediaViewer } = vi.hoisted(() => ({ push: vi.fn(), openMediaViewer: vi.fn() }));
+const { push, openMediaViewer, invalidateAiQuota } = vi.hoisted(() => ({
+    push: vi.fn(),
+    openMediaViewer: vi.fn(),
+    invalidateAiQuota: vi.fn(),
+}));
 vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push }) }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/hooks/useChatSessions.js', () => ({ invalidateChatSessions: vi.fn() }));
 vi.mock('#/components/ChatHistoryDrawer.js', () => ({ ChatHistoryDrawer: () => null }));
 vi.mock('#/components/ChatCredentialsModal.js', () => ({ ChatCredentialsModal: () => null }));
+vi.mock('#/components/ChatSettingsModal.js', () => ({
+    ChatSettingsModal: ({ open }: { open: boolean }) => (open ? 'settings-open' : null),
+}));
+vi.mock('#/hooks/useChatAccess.js', () => ({ invalidateAiQuota }));
 vi.mock('#/components/MediaViewerPanel.js', () => ({ MediaViewerPanel: () => null }));
 vi.mock('#/store/useMediaViewerStore.js', () => {
     const noop = () => {};
@@ -39,6 +47,7 @@ afterEach(() => {
     cleanup();
     push.mockClear();
     openMediaViewer.mockClear();
+    invalidateAiQuota.mockClear();
 });
 
 // apps/chat is a separate deployment behind the /chat-iframe proxy, so the
@@ -148,5 +157,37 @@ describe('ChatEmbed file preview', () => {
             );
         });
         expect(openMediaViewer).not.toHaveBeenCalled();
+    });
+});
+
+describe('ChatEmbed settings and usage', () => {
+    function post(frame: HTMLIFrameElement, data: Record<string, unknown>) {
+        act(() => {
+            window.dispatchEvent(
+                new MessageEvent('message', {
+                    data: { source: 'firefly-chat', ...data },
+                    origin: window.location.origin,
+                    source: frame.contentWindow,
+                }),
+            );
+        });
+    }
+
+    test('opens the settings modal on request', () => {
+        const { frame } = renderEmbed();
+        expect(screen.queryByText('settings-open')).toBeNull();
+
+        post(frame, { type: 'open-settings' });
+        expect(screen.getByText('settings-open')).toBeTruthy();
+    });
+
+    test('refetches the AI quota once a turn stops streaming', () => {
+        const { frame } = renderEmbed();
+
+        post(frame, { type: 'streaming', sessionId: 's1', streaming: true });
+        expect(invalidateAiQuota).not.toHaveBeenCalled();
+
+        post(frame, { type: 'streaming', sessionId: 's1', streaming: false });
+        expect(invalidateAiQuota).toHaveBeenCalledTimes(1);
     });
 });

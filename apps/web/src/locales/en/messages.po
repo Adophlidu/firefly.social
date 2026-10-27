@@ -1639,6 +1639,9 @@ msgstr "All activities from {handleOrEnsOrAddress} will be hidden from you"
 msgid "Open Google Form"
 msgstr "Open Google Form"
 
+msgid "Used"
+msgstr "Used"
+
 msgid "Received time:"
 msgstr "Received time:"
 
@@ -1987,6 +1990,9 @@ msgstr "Connect the wallet{0} that owns this account and sign to enable auto log
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "Failed to bind Lens manager, please try again later."
+
+msgid "Invite code redeemed."
+msgstr "Invite code redeemed."
 
 msgid "or"
 msgstr "or"
@@ -2504,6 +2510,9 @@ msgstr "Seems like this feature is not supported!"
 msgid "Lucky drop for {0} is coming soon."
 msgstr "Lucky drop for {0} is coming soon."
 
+msgid "Redeem invite code"
+msgstr "Redeem invite code"
+
 msgid "Order canceled: {reason}"
 msgstr "Order canceled: {reason}"
 
@@ -2527,6 +2536,9 @@ msgstr "Your Firefly Account is now connected"
 
 msgid "Legacy Firefly wallet"
 msgstr "Legacy Firefly wallet"
+
+msgid "The request timed out. Please try again with the same code."
+msgstr "The request timed out. Please try again with the same code."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
@@ -3440,6 +3452,9 @@ msgstr "Custom token amount"
 msgid "Owner can change balance"
 msgstr "Owner can change balance"
 
+msgid "Over quota by {remainingText}"
+msgstr "Over quota by {remainingText}"
+
 msgid "Firefly User"
 msgstr "Firefly User"
 
@@ -3481,6 +3496,9 @@ msgstr "Used 1 tool"
 
 msgid "Sign in with recovery phrase"
 msgstr "Sign in with recovery phrase"
+
+msgid "AI usage"
+msgstr "AI usage"
 
 msgid "Recipient"
 msgstr "Recipient"
@@ -4583,6 +4601,9 @@ msgstr "No money laundering involved."
 msgid "Sign in with Orb App"
 msgstr "Sign in with Orb App"
 
+msgid "You have already redeemed this invite code."
+msgstr "You have already redeemed this invite code."
+
 msgid "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
 msgstr "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
 
@@ -5071,6 +5092,9 @@ msgstr "Top 31-50"
 msgid "Create a Post"
 msgstr "Create a Post"
 
+msgid "Manage connected API keys"
+msgstr "Manage connected API keys"
+
 msgid "Platform filter"
 msgstr "Platform filter"
 
@@ -5154,6 +5178,9 @@ msgstr "Number of winners"
 
 msgid "Loading contract overview"
 msgstr "Loading contract overview"
+
+msgid "Too many attempts. Please wait a minute and try again."
+msgstr "Too many attempts. Please wait a minute and try again."
 
 msgid "5 minutes"
 msgstr "5 minutes"
@@ -6477,6 +6504,9 @@ msgstr "Comments"
 msgid "Unsupported Chain"
 msgstr "Unsupported Chain"
 
+msgid "Redeem"
+msgstr "Redeem"
+
 msgid "Token unhidden."
 msgstr "Token unhidden."
 
@@ -6491,6 +6521,9 @@ msgstr "Profile"
 
 msgid "Failed to create red packet"
 msgstr "Failed to create red packet"
+
+msgid "Failed to load AI usage."
+msgstr "Failed to load AI usage."
 
 msgid "Check out my LuckyDrop 🧧💰✨ on Firefly mobile app or desktop!"
 msgstr "Check out my LuckyDrop 🧧💰✨ on Firefly mobile app or desktop!"
@@ -6734,6 +6767,9 @@ msgstr "Get Feed"
 
 msgid "Connecting Wallets"
 msgstr "Connecting Wallets"
+
+msgid "{remainingText} remaining"
+msgstr "{remainingText} remaining"
 
 msgid "Claim Now"
 msgstr "Claim Now"

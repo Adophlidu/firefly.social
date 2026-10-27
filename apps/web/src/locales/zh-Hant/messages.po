@@ -1630,6 +1630,9 @@ msgstr "將隱藏 {handleOrEnsOrAddress} 的所有動態"
 msgid "Open Google Form"
 msgstr "打開 Google Form"
 
+msgid "Used"
+msgstr "已用"
+
 msgid "Received time:"
 msgstr "領取時間："
 
@@ -1976,6 +1979,9 @@ msgstr "連接擁有此帳戶的錢包{0}並簽名以啟用自動登入。"
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "無法綁定 Lens 管理器，請稍後再試。"
+
+msgid "Invite code redeemed."
+msgstr "邀請碼已兌換。"
 
 msgid "or"
 msgstr "或"
@@ -2491,6 +2497,9 @@ msgstr "此功能未獲支援！"
 msgid "Lucky drop for {0} is coming soon."
 msgstr "{0} 的紅包功能即將推出。"
 
+msgid "Redeem invite code"
+msgstr "兌換邀請碼"
+
 msgid "Order canceled: {reason}"
 msgstr "訂單已取消：{reason}"
 
@@ -2514,6 +2523,9 @@ msgstr "你的 Firefly 帳戶已連接"
 
 msgid "Legacy Firefly wallet"
 msgstr "舊版 Firefly 錢包"
+
+msgid "The request timed out. Please try again with the same code."
+msgstr "請求逾時，請使用同一邀請碼重試。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
@@ -3419,6 +3431,9 @@ msgstr "自訂代幣數額"
 msgid "Owner can change balance"
 msgstr "持有者可變更餘額"
 
+msgid "Over quota by {remainingText}"
+msgstr "已超出額度 {remainingText}"
+
 msgid "Firefly User"
 msgstr "Firefly 用戶"
 
@@ -3460,6 +3475,9 @@ msgstr "已使用 1 個工具"
 
 msgid "Sign in with recovery phrase"
 msgstr "透過助記詞登入"
+
+msgid "AI usage"
+msgstr "AI 用量"
 
 msgid "Recipient"
 msgstr "收款人"
@@ -4554,6 +4572,9 @@ msgstr "未涉及洗錢行為。"
 msgid "Sign in with Orb App"
 msgstr "透過 Orb 登入"
 
+msgid "You have already redeemed this invite code."
+msgstr "你已兌換過此邀請碼。"
+
 msgid "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
 msgstr "支援跨平台一鍵發文，聚合好友交易動態，挖掘社交數據中的交易機會"
 
@@ -5039,6 +5060,9 @@ msgstr "前 31-50"
 msgid "Create a Post"
 msgstr "創建貼文"
 
+msgid "Manage connected API keys"
+msgstr "管理已連接的 API 金鑰"
+
 msgid "Platform filter"
 msgstr "平台篩選"
 
@@ -5122,6 +5146,9 @@ msgstr "獲獎人數"
 
 msgid "Loading contract overview"
 msgstr "正在載入合約介紹"
+
+msgid "Too many attempts. Please wait a minute and try again."
+msgstr "嘗試次數過多，請等待一分鐘後重試。"
 
 msgid "5 minutes"
 msgstr "5 分鐘"
@@ -6440,6 +6467,9 @@ msgstr "評論"
 msgid "Unsupported Chain"
 msgstr "不支援的鏈"
 
+msgid "Redeem"
+msgstr "兌換"
+
 msgid "Token unhidden."
 msgstr "已取消隱藏代幣。"
 
@@ -6454,6 +6484,9 @@ msgstr "個人檔案"
 
 msgid "Failed to create red packet"
 msgstr "創建紅包失敗"
+
+msgid "Failed to load AI usage."
+msgstr "AI 用量載入失敗。"
 
 msgid "Check out my LuckyDrop 🧧💰✨ on Firefly mobile app or desktop!"
 msgstr "快來 Firefly 行動版或網頁版領取我的紅包 🧧💰✨！"
@@ -6696,6 +6729,9 @@ msgstr "取得動態"
 
 msgid "Connecting Wallets"
 msgstr "錢包連接"
+
+msgid "{remainingText} remaining"
+msgstr "剩餘 {remainingText}"
 
 msgid "Claim Now"
 msgstr "立即領取"

@@ -6,6 +6,7 @@ import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
@@ -65,6 +66,7 @@ import {
     requestHostOpenCredentials,
     requestHostOpenFilePreview,
     requestHostOpenHistory,
+    requestHostOpenSettings,
     requestHostRefreshMediaViewer,
     requestHostSessionSync,
     requestHostStreamingStatus,
@@ -805,6 +807,15 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 })}
             >
                 <div className="flex items-center justify-end gap-3 p-4 md:px-6">
+                    {/* Settings live host-side; a standalone load has no host to open them. */}
+                    {embedded ? (
+                        <IconButton
+                            icon={SettingsIcon}
+                            label={t`Settings`}
+                            className="text-main"
+                            onClick={requestHostOpenSettings}
+                        />
+                    ) : null}
                     {hasMessages ? (
                         <div className="flex items-center gap-3">
                             {isReadOnly ? null : (

@@ -1,40 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-    isHardcodedChatWhitelisted,
-    normalizeChatInviteCode,
-    resolveChatWaitlistSocials,
-    resolveFireflyAccountUid,
-} from '#/helpers/chatAccess.js';
-import { isValidChatInviteCode } from '#/helpers/chatInviteCode.js';
+import { resolveChatWaitlistSocials, resolveFireflyAccountUid } from '#/helpers/chatAccess.js';
 import type { FireflyConnection, GetAllConnectionsResponse } from '#/providers/types/Firefly.js';
-
-describe('isHardcodedChatWhitelisted', () => {
-    it('accepts uids on the hard-coded whitelist', () => {
-        expect(isHardcodedChatWhitelisted('2296550846')).toBe(true);
-    });
-
-    it('rejects unknown or missing uids', () => {
-        expect(isHardcodedChatWhitelisted('1')).toBe(false);
-        expect(isHardcodedChatWhitelisted(undefined)).toBe(false);
-        expect(isHardcodedChatWhitelisted('')).toBe(false);
-    });
-});
-
-describe('normalizeChatInviteCode', () => {
-    it('trims surrounding whitespace and keeps the case', () => {
-        expect(normalizeChatInviteCode('  Firefly-AI \n')).toBe('Firefly-AI');
-        expect(normalizeChatInviteCode('   ')).toBe('');
-    });
-});
-
-describe('isValidChatInviteCode', () => {
-    it('matches the fixed code case-sensitively', () => {
-        expect(isValidChatInviteCode('FIREFLY-AI-ALPHA')).toBe(true);
-        expect(isValidChatInviteCode('firefly-ai-alpha')).toBe(false);
-        expect(isValidChatInviteCode('')).toBe(false);
-    });
-});
 
 describe('resolveFireflyAccountUid', () => {
     const account = (patch: Partial<FireflyConnection>): FireflyConnection => ({
