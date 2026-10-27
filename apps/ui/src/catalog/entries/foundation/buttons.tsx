@@ -7,6 +7,8 @@ import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Menu, MenuItem } from '@headlessui/react';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ClickableAreaDemo } from '#/components/catalog/foundation/buttons/ClickableAreaDemo.js';
@@ -309,47 +311,72 @@ import { ClearButton } from '@dimensiondev/ui/ClearButton';
             examples: [
                 {
                     render: (
-                        <div className="w-56 rounded-lg border border-secondaryLine">
-                            <MenuButton className="w-full gap-2">
-                                <FlagIcon className="size-4" />
-                                <span>Report @alice</span>
-                            </MenuButton>
-                            <MenuButton className="w-full gap-2">
-                                <VolumeOffIcon className="size-4" />
-                                <span>Mute @alice</span>
-                            </MenuButton>
-                            <MenuButton className="w-full gap-2">
-                                <LinkIcon className="size-4" />
-                                <span>Copy link</span>
-                            </MenuButton>
-                            <MenuButton className="w-full gap-2 text-danger">
-                                <DeleteIcon className="size-4" />
-                                <span>Delete post</span>
-                            </MenuButton>
-                            <MenuButton className="w-full gap-2" disabled>
-                                <FlagIcon className="size-4" />
-                                <span>Report (disabled)</span>
-                            </MenuButton>
-                        </div>
+                        <Menu>
+                            {/* Use false, not undefined — RSC strips undefined, so MenuGroup's default anchor would portal outside the preview. */}
+                            <MenuGroup static anchor={false} portal={false} className="w-56">
+                                <MenuItem>
+                                    <MenuButton className="w-full gap-2">
+                                        <FlagIcon className="size-4" />
+                                        <span>Report @alice</span>
+                                    </MenuButton>
+                                </MenuItem>
+                                <MenuItem>
+                                    <MenuButton className="w-full gap-2">
+                                        <VolumeOffIcon className="size-4" />
+                                        <span>Mute @alice</span>
+                                    </MenuButton>
+                                </MenuItem>
+                                <MenuItem>
+                                    <MenuButton className="w-full gap-2">
+                                        <LinkIcon className="size-4" />
+                                        <span>Copy link</span>
+                                    </MenuButton>
+                                </MenuItem>
+                                <MenuItem>
+                                    <MenuButton className="w-full gap-2 text-danger">
+                                        <DeleteIcon className="size-4" />
+                                        <span>Delete post</span>
+                                    </MenuButton>
+                                </MenuItem>
+                                <MenuItem disabled>
+                                    <MenuButton className="w-full gap-2" disabled>
+                                        <FlagIcon className="size-4" />
+                                        <span>Report (disabled)</span>
+                                    </MenuButton>
+                                </MenuItem>
+                            </MenuGroup>
+                        </Menu>
                     ),
                     usage: `import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Menu, MenuItem } from '@headlessui/react';
 
-<MenuButton onClick={onReport}>
-  <FlagIcon className="size-4" />
-  <span>Report @alice</span>
-</MenuButton>
-<MenuButton onClick={onMute}>
-  <MuteIcon className="size-4" />
-  <span>Mute @alice</span>
-</MenuButton>
-<MenuButton onClick={onCopyLink}>
-  <LinkIcon className="size-4" />
-  <span>Copy link</span>
-</MenuButton>
-<MenuButton onClick={onDelete} className="text-danger">
-  <DeleteIcon className="size-4" />
-  <span>Delete post</span>
-</MenuButton>`,
+<MenuGroup>
+  <MenuItem>
+    <MenuButton onClick={onReport}>
+      <FlagIcon className="size-4" />
+      <span>Report @alice</span>
+    </MenuButton>
+  </MenuItem>
+  <MenuItem>
+    <MenuButton onClick={onMute}>
+      <MuteIcon className="size-4" />
+      <span>Mute @alice</span>
+    </MenuButton>
+  </MenuItem>
+  <MenuItem>
+    <MenuButton onClick={onCopyLink}>
+      <LinkIcon className="size-4" />
+      <span>Copy link</span>
+    </MenuButton>
+  </MenuItem>
+  <MenuItem>
+    <MenuButton onClick={onDelete} className="text-danger">
+      <DeleteIcon className="size-4" />
+      <span>Delete post</span>
+    </MenuButton>
+  </MenuItem>
+</MenuGroup>`,
                 },
             ],
         },
