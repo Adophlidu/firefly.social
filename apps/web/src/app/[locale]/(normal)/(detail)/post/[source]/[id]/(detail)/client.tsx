@@ -11,6 +11,7 @@ import { Section } from '@dimensiondev/ui/Section';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { noSSR } from 'foxact/no-ssr';
 import { last } from 'lodash-es';
 import { notFound, useSearchParams } from 'next/navigation.js';
 import { memo, Suspense, useEffect, useRef, useState } from 'react';
@@ -48,6 +49,8 @@ interface Props {
     id: string;
     source: SocialSource;
     initialPost: Post | null;
+    /** Skip the server render and let the `loading` boundary resolve the post on the client. */
+    clientOnly?: boolean;
 }
 
 interface PostDetailScrollRestorationProps {
@@ -71,8 +74,9 @@ const PostDetailScrollRestoration = memo(function PostDetailScrollRestoration({
     return null;
 });
 
-export function PageDetail({ id: postId, source, initialPost }: Props) {
+export function PageDetail({ id: postId, source, initialPost, clientOnly }: Props) {
     if (!postId) notFound();
+    if (clientOnly) noSSR('post detail needs the viewer session');
 
     const detailQuery = getPostDetailQuery(source, postId);
     const { data: post } = useSuspenseQuery({

@@ -3,6 +3,8 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { NotFoundError } from '@dimensiondev/utils/error';
 import { createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { isServer } from '@tanstack/react-query';
+import { noSSRError } from 'foxact/no-ssr';
 
 import { TweetUnavailableError } from '#/constants/error.js';
 import { createDummyPost } from '#/helpers/createDummyPost.js';
@@ -26,6 +28,11 @@ export function getPostDetailQuery(source: SocialSource, postId: string) {
                 }
 
                 if (hasTweetUnavailableError(error)) {
+                    // The server has no viewer session. Bail out so the boundary renders on the client,
+                    // where a viewer who follows a protected author can load the post with theirs;
+                    // a placeholder resolved here would be streamed into the browser cache instead.
+                    // A bailout digest keeps Next from logging it as an SSR error.
+                    if (isServer) throw noSSRError('tweet unavailable without a viewer session');
                     const dummyPost = createDummyPost(Source.Twitter, TweetUnavailableError.message);
                     return dummyPost as Post;
                 }

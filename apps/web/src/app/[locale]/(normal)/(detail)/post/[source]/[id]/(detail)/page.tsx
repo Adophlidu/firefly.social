@@ -26,7 +26,7 @@ export default async function Page(props: Props) {
         notFound();
     }
 
-    const { post, unauthorized } = await getPostDetailPageData(source, params.id);
+    const { post, unauthorized, tweetUnavailable } = await getPostDetailPageData(source, params.id);
 
     if (!post && !unauthorized) {
         if (isRequestedLoginSource(source)) {
@@ -45,5 +45,5 @@ export default async function Page(props: Props) {
         notFound();
     }
 
-    return <PageDetail id={params.id} source={source} initialPost={post ?? null} />;
+    return <PageDetail id={params.id} source={source} initialPost={post ?? null} clientOnly={tweetUnavailable} />;
 }
