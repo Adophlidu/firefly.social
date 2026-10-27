@@ -11,6 +11,7 @@ const cryptoPatterns: Record<PredictionCrypto, RegExp[]> = {
     [PredictionCrypto.Dogecoin]: [/^dogecoin-/, /-dogecoin-/, /^doge-/, /-doge-/],
     [PredictionCrypto.Hype]: [/^hype-/, /-hype-/],
     [PredictionCrypto.BNB]: [/^bnb-/, /-bnb-/],
+    [PredictionCrypto.Zcash]: [/^zcash-/, /-zcash-/, /^zec-/, /-zec-/],
 };
 
 export function resolveCryptoFromPolymarketEvent(detail: PolymarketEvent): PredictionCrypto | undefined {

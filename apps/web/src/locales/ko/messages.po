@@ -3830,7 +3830,7 @@ msgstr "모바일에서 로그인"
 msgid "Limit close"
 msgstr "지정가 청산"
 
-#. placeholder {0}: toFixedTrimmed(holder.shares, 1)
+#. placeholder {0}: formatHolderShares(holder.shares)
 msgid "{0} Shares"
 msgstr "{0}지분"
 

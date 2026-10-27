@@ -12,6 +12,7 @@ export const resolveCryptoPriceDecimal = createLookupTableResolver<PredictionCry
         [PredictionCrypto.Dogecoin]: 6,
         [PredictionCrypto.Hype]: 4,
         [PredictionCrypto.BNB]: 4,
+        [PredictionCrypto.Zcash]: 2,
     },
     (crypto) => {
         safeUnreachable(crypto as never);

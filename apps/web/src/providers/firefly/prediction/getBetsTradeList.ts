@@ -21,8 +21,8 @@ interface Options {
     locale?: Locale;
 }
 
-export async function getBetsTradeList({ indicator, size = 20, locale, ...rest }: Options) {
-    const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/timeline/bets/market');
+export async function getBetsTradeList({ indicator, size = 20, locale, isFollowing, ...rest }: Options) {
+    const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/feed/bets/trades');
     const response = await fireflySessionHolder.fetch<
         Response<{
             result: BetsActivity[];
@@ -32,6 +32,7 @@ export async function getBetsTradeList({ indicator, size = 20, locale, ...rest }
         method: 'POST',
         body: JSON.stringify({
             ...rest,
+            scope: isFollowing ? 'following' : 'global',
             size,
             cursor: indicator?.id,
             ...(locale ? { locale: resolvePolymarketLocale(locale) } : {}),

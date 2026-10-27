@@ -8,7 +8,7 @@ import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
 
 import { Link } from '#/esm/Link.js';
-import { toFixedTrimmed } from '#/helpers/polymarket.js';
+import { formatHolderShares } from '#/helpers/polymarket.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import type { BetsTopHolderForUI } from '#/types/prediction.js';
 
@@ -48,7 +48,7 @@ export function PredictionTopHoldersUI({
                             {holder.name || formatAddressEthereum(holder.wallet, 4)}
                         </div>
                         <div className={cn('text-sm font-semibold', isYes ? 'text-success' : 'text-danger')}>
-                            <Trans>{toFixedTrimmed(holder.shares, 1)} Shares</Trans>
+                            <Trans>{formatHolderShares(holder.shares)} Shares</Trans>
                         </div>
                     </div>
                 </Link>

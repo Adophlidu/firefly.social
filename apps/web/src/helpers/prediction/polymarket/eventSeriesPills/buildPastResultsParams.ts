@@ -16,6 +16,8 @@ const ASSET_ABBREVIATIONS: Record<string, string> = {
     xrp: 'xrp',
     bnb: 'bnb',
     hype: 'hype',
+    zcash: 'zec',
+    zec: 'zec',
 };
 
 interface PastResultsSymbolParams {

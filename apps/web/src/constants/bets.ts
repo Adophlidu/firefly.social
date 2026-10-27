@@ -15,6 +15,7 @@ export enum PredictionCrypto {
     Dogecoin = 'dogecoin',
     Hype = 'hype',
     BNB = 'bnb',
+    Zcash = 'zcash',
 }
 
 export enum PredictionChartType {

@@ -3830,7 +3830,7 @@ msgstr "登入行動應用程式"
 msgid "Limit close"
 msgstr "限價平倉"
 
-#. placeholder {0}: toFixedTrimmed(holder.shares, 1)
+#. placeholder {0}: formatHolderShares(holder.shares)
 msgid "{0} Shares"
 msgstr "{0} 份"
 

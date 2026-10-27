@@ -37,6 +37,15 @@ export function toFixedTrimmed(num: number, fixed: number) {
     return fixedNum.replace(tailZero, '$1');
 }
 
+/**
+ * Format a top holder's share count to one decimal. A dust balance (0 < shares < 0.1) would
+ * round to "0", so show "<0.1" instead.
+ */
+export function formatHolderShares(shares: number) {
+    if (shares > 0 && shares < 0.1) return '<0.1';
+    return toFixedTrimmed(shares, 1);
+}
+
 export function computeVolume(activity: BetsActivity, index: number) {
     const ratio = runInSafe(
         () => {

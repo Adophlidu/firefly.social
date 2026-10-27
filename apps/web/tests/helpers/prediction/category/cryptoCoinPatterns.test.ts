@@ -54,11 +54,21 @@ describe('resolveCryptoCoinFromEventListData', () => {
         expect(resolveCryptoCoinFromEventListData({ slug: 'sol-rally' })).toBe(PredictionCrypto.Solana);
     });
 
-    it('detects the remaining coins (XRP / Dogecoin / Hype / BNB)', () => {
+    it('detects the remaining coins (XRP / Dogecoin / Hype / BNB / Zcash)', () => {
         expect(resolveCryptoCoinFromEventListData({ slug: 'xrp-etf' })).toBe(PredictionCrypto.XRP);
         expect(resolveCryptoCoinFromEventListData({ slug: 'doge-to-moon' })).toBe(PredictionCrypto.Dogecoin);
         expect(resolveCryptoCoinFromEventListData({ slug: 'hype-rally' })).toBe(PredictionCrypto.Hype);
         expect(resolveCryptoCoinFromEventListData({ slug: 'bnb-2024' })).toBe(PredictionCrypto.BNB);
+        expect(resolveCryptoCoinFromEventListData({ slug: 'zec-updown-5m-1793086800' })).toBe(PredictionCrypto.Zcash);
+    });
+
+    it('detects a v2 pilot event (polyv2 prefix) through its series slug', () => {
+        expect(
+            resolveCryptoCoinFromEventListData({
+                slug: 'polyv2zec-updown-5m-1793138100',
+                series: [series('zec-up-or-down-5m')],
+            }),
+        ).toBe(PredictionCrypto.Zcash);
     });
 
     it('returns undefined for non-crypto events', () => {
@@ -85,6 +95,7 @@ describe('CRYPTO_DISPLAY_NAME', () => {
         expect(CRYPTO_DISPLAY_NAME[PredictionCrypto.Dogecoin]).toBe('Dogecoin');
         expect(CRYPTO_DISPLAY_NAME[PredictionCrypto.Hype]).toBe('Hype');
         expect(CRYPTO_DISPLAY_NAME[PredictionCrypto.BNB]).toBe('BNB');
+        expect(CRYPTO_DISPLAY_NAME[PredictionCrypto.Zcash]).toBe('Zcash');
     });
 });
 

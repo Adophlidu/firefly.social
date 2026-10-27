@@ -3854,7 +3854,7 @@ msgstr "Sign in on mobile"
 msgid "Limit close"
 msgstr "Limit close"
 
-#. placeholder {0}: toFixedTrimmed(holder.shares, 1)
+#. placeholder {0}: formatHolderShares(holder.shares)
 msgid "{0} Shares"
 msgstr "{0} Shares"
 

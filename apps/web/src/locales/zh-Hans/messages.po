@@ -3830,7 +3830,7 @@ msgstr "在手机端登录"
 msgid "Limit close"
 msgstr "限价平仓"
 
-#. placeholder {0}: toFixedTrimmed(holder.shares, 1)
+#. placeholder {0}: formatHolderShares(holder.shares)
 msgid "{0} Shares"
 msgstr "{0} 份"
 

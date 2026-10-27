@@ -5,6 +5,7 @@ import EthIcon from '@dimensiondev/assets/tokens/eth.svg';
 import HypeIcon from '@dimensiondev/assets/tokens/hype.svg';
 import SolIcon from '@dimensiondev/assets/tokens/sol.svg';
 import XrpIcon from '@dimensiondev/assets/tokens/xrp.svg';
+import ZecIcon from '@dimensiondev/assets/tokens/zec.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { unreachable } from '@dimensiondev/utils/unreachable';
@@ -38,6 +39,8 @@ export function CryptoIcon({ crypto, ...rest }: CryptoIconProps) {
             return <HypeIcon {...rest} />;
         case PredictionCrypto.BNB:
             return <BnbIcon {...rest} />;
+        case PredictionCrypto.Zcash:
+            return <ZecIcon {...rest} />;
         default:
             unreachable(crypto);
     }

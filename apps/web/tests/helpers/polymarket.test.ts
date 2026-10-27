@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatBuyButtonAsk } from '#/helpers/polymarket.js';
+import { formatBuyButtonAsk, formatHolderShares } from '#/helpers/polymarket.js';
 
 describe('formatBuyButtonAsk', () => {
     it('formats a genuine ask (0 < ask < 1) as cents', () => {
@@ -21,5 +21,19 @@ describe('formatBuyButtonAsk', () => {
         expect(formatBuyButtonAsk(1.2)).toBe('--');
         expect(formatBuyButtonAsk(-0.1)).toBe('--');
         expect(formatBuyButtonAsk(Number.NaN)).toBe('--');
+    });
+});
+
+describe('formatHolderShares', () => {
+    it('shows a dust balance as <0.1 instead of rounding it to 0', () => {
+        expect(formatHolderShares(0.039215)).toBe('<0.1');
+        expect(formatHolderShares(0.099)).toBe('<0.1');
+    });
+
+    it('formats other balances to one decimal', () => {
+        expect(formatHolderShares(0)).toBe('0');
+        expect(formatHolderShares(0.1)).toBe('0.1');
+        expect(formatHolderShares(12.34)).toBe('12.3');
+        expect(formatHolderShares(1500)).toBe('1500');
     });
 });

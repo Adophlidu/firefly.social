@@ -22,6 +22,10 @@ export const HOURLY_UP_OR_DOWN_PREFIXES = [
     'hype-updown',
     'bnb-up-or-down',
     'bnb-updown',
+    'zcash-up-or-down',
+    'zcash-updown',
+    'zec-up-or-down',
+    'zec-updown',
 ] as const;
 
 /** Polymarket `ALLOWED_PREFIXES` — prefixes eligible for live pill indicator. */

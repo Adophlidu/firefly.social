@@ -12,6 +12,7 @@ export const resolveChainLinkCrypto = createLookupTableResolver<PredictionCrypto
         [PredictionCrypto.Dogecoin]: 'doge',
         [PredictionCrypto.Hype]: 'hype',
         [PredictionCrypto.BNB]: 'bnb',
+        [PredictionCrypto.Zcash]: 'zec',
     },
     (crypto) => {
         throw new UnreachableError('crypto', crypto);
@@ -27,6 +28,7 @@ export const resolveBinanceCrypto = createLookupTableResolver<PredictionCrypto, 
         [PredictionCrypto.Dogecoin]: 'DOGE',
         [PredictionCrypto.Hype]: 'HYPE',
         [PredictionCrypto.BNB]: 'BNB',
+        [PredictionCrypto.Zcash]: 'ZEC',
     },
     (crypto) => {
         throw new UnreachableError('crypto', crypto);

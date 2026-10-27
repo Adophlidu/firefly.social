@@ -12,6 +12,7 @@ export const resolveCryptoColor = createLookupTableResolver<PredictionCrypto, st
         [PredictionCrypto.Dogecoin]: '#C2A633',
         [PredictionCrypto.Hype]: '#00C2A8',
         [PredictionCrypto.BNB]: '#F3BA2F',
+        [PredictionCrypto.Zcash]: '#F4B728',
     },
     (crypto) => {
         safeUnreachable(crypto as never);

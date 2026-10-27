@@ -4,14 +4,14 @@ import { PredictionCrypto } from '#/constants/bets.js';
 import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 /**
- * Slug → coin regex map for all 7 supported crypto coins.
+ * Slug → coin regex map for all 8 supported crypto coins.
  *
  * Consolidated here so the Quick Buy filter ({@link filterCryptoQuickBuyEvents}) and the crypto
  * list-cell formatter ({@link formatPolymarketCryptoCellForUI}) share one source of truth. The
  * provider-layer `resolveCryptoFromPolymarketEvent` mirrors these patterns but operates on the
  * detail type `PolymarketEvent` (a different layer/type), so it is left untouched.
  *
- * Match order is preserved across consumers: BTC → ETH → SOL → XRP → DOGE → HYPE → BNB.
+ * Match order is preserved across consumers: BTC → ETH → SOL → XRP → DOGE → HYPE → BNB → ZEC.
  */
 const CRYPTO_SLUG_PATTERNS: Record<PredictionCrypto, RegExp[]> = {
     [PredictionCrypto.Bitcoin]: [/^bitcoin-/, /-bitcoin-/, /^btc-/, /-btc-/],
@@ -21,6 +21,7 @@ const CRYPTO_SLUG_PATTERNS: Record<PredictionCrypto, RegExp[]> = {
     [PredictionCrypto.Dogecoin]: [/^dogecoin-/, /-dogecoin-/, /^doge-/, /-doge-/],
     [PredictionCrypto.Hype]: [/^hype-/, /-hype-/],
     [PredictionCrypto.BNB]: [/^bnb-/, /-bnb-/],
+    [PredictionCrypto.Zcash]: [/^zcash-/, /-zcash-/, /^zec-/, /-zec-/],
 };
 
 /**
@@ -34,6 +35,7 @@ export const CRYPTO_DISPLAY_NAME: Record<PredictionCrypto, string> = {
     [PredictionCrypto.Dogecoin]: 'Dogecoin',
     [PredictionCrypto.Hype]: 'Hype',
     [PredictionCrypto.BNB]: 'BNB',
+    [PredictionCrypto.Zcash]: 'Zcash',
 };
 
 /**
@@ -48,6 +50,7 @@ const CRYPTO_TICKER: Record<PredictionCrypto, string> = {
     [PredictionCrypto.Dogecoin]: 'DOGE',
     [PredictionCrypto.Hype]: 'HYPE',
     [PredictionCrypto.BNB]: 'BNB',
+    [PredictionCrypto.Zcash]: 'ZEC',
 };
 
 /**
