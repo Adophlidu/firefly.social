@@ -9,7 +9,7 @@ import {
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
 
-import { getPositionsV3 } from '#/providers/firefly/prediction/getPositionsV3.js';
+import { getPositionsV3, getPositionsV3Cursor } from '#/providers/firefly/prediction/getPositionsV3.js';
 import type { PolymarketPositionV2Data } from '#/providers/types/Firefly.js';
 
 export async function getClosedPositions({
@@ -29,7 +29,7 @@ export async function getClosedPositions({
     sortBy?: PolymarketV2PositionSortBy;
     sortDirection?: PolymarketV2PositionSortDirection;
 }): Promise<Pageable<PolymarketPositionV2Data, PageIndicator>> {
-    const cursor = indicator?.index ? indicator.id : undefined;
+    const cursor = getPositionsV3Cursor(indicator);
 
     const { positions, nextCursor } = await getPositionsV3({
         address,

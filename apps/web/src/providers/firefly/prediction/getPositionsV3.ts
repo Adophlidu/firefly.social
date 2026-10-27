@@ -8,6 +8,7 @@ import {
     type PolymarketPositionsV3Page,
 } from '@dimensiondev/polymarket/positionsV3';
 import type { PolymarketV2PositionSortDirection, Response } from '@dimensiondev/types/firefly';
+import type { PageIndicator } from '@dimensiondev/utils/pageable';
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
@@ -15,6 +16,16 @@ import { resolvePolymarketLocale } from '#/helpers/prediction/resolvePolymarketL
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { PolymarketPositionV2Data } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
+
+/**
+ * The v3 cursor a page indicator carries. Infinite queries rebuild the indicator from its id alone
+ * (`createIndicator(undefined, pageParam)`, index 0), so read the id, not the index; the first page
+ * has no cursor (`''`, or `'0'` from a default indicator).
+ */
+export function getPositionsV3Cursor(indicator: PageIndicator | undefined): string | undefined {
+    const id = indicator?.id;
+    return id && id !== '0' ? id : undefined;
+}
 
 export async function getPositionsV3({
     address,

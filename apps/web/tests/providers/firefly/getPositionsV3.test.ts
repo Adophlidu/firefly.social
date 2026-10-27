@@ -1,3 +1,4 @@
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { getClosedPositions } from '#/providers/firefly/prediction/getClosedPositions.js';
@@ -52,7 +53,8 @@ describe('getClosedPositions', () => {
         expect(first.data[0]).toMatchObject({ conditionId: '0x1', realizedPnl: null, timestamp: 1_780_000_000 });
         expect(first.nextIndicator?.id).toBe('cursor-2');
 
-        await getClosedPositions({ address: '0xabc', indicator: first.nextIndicator });
+        // Infinite queries rebuild the indicator from `getNextPageParam`'s id alone (index 0).
+        await getClosedPositions({ address: '0xabc', indicator: createIndicator(undefined, first.nextIndicator?.id) });
         expect(requestedUrl(1).searchParams.get('cursor')).toBe('cursor-2');
     });
 
@@ -63,6 +65,18 @@ describe('getClosedPositions', () => {
 });
 
 describe('getCurrentPositions', () => {
+    test('follows the cursor from an indicator rebuilt by an infinite query', async () => {
+        await getCurrentPositions({ address: '0xabc', indicator: createIndicator(undefined, 'cursor-2') });
+
+        expect(requestedUrl().searchParams.get('cursor')).toBe('cursor-2');
+    });
+
+    test.each(['', '0'])('starts from the first page for indicator id %j', async (id) => {
+        await getCurrentPositions({ address: '0xabc', indicator: createIndicator(undefined, id) });
+
+        expect(requestedUrl().searchParams.has('cursor')).toBe(false);
+    });
+
     test('asks for OPEN rows above the dust threshold', async () => {
         await getCurrentPositions({ address: '0xabc' });
 

@@ -7,7 +7,7 @@ import {
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
 
-import { getPositionsV3 } from '#/providers/firefly/prediction/getPositionsV3.js';
+import { getPositionsV3, getPositionsV3Cursor } from '#/providers/firefly/prediction/getPositionsV3.js';
 import type { PolymarketPositionV2Data } from '#/providers/types/Firefly.js';
 
 /** Open positions that are not redeemable yet; redeemable rows come from getRedeemablePositions. */
@@ -24,7 +24,7 @@ export async function getCurrentPositions({
     eventId?: string;
     locale?: Locale;
 }): Promise<Pageable<PolymarketPositionV2Data, PageIndicator>> {
-    const cursor = indicator?.index ? indicator.id : undefined;
+    const cursor = getPositionsV3Cursor(indicator);
 
     const { positions, nextCursor } = await getPositionsV3({
         address,
