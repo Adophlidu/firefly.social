@@ -12,13 +12,15 @@ export function getAvailableSharesByConditionIdQueryOptions(
     return queryOptions({
         queryKey: ['polymarket-positions-info', proxyAddress.toLowerCase(), conditionId, tokenId],
         async queryFn() {
-            return getFireflyEndpoint().getPolymarketV2CurrentPositions(proxyAddress, {
+            const { positions } = await getFireflyEndpoint().getPolymarketPositions(proxyAddress, {
+                status: 'OPEN',
                 limit: 200,
+                excludeRedeemable: true,
             });
+            return positions;
         },
         select(positions) {
-            const list = positions ?? [];
-            const position = list.find((x) => x?.conditionId === conditionId && x?.asset === tokenId);
+            const position = positions.find((x) => x?.conditionId === conditionId && x?.asset === tokenId);
             const n = BigNumber(position?.size ?? 0);
             return n.isFinite() ? n.toFixed() : '0';
         },

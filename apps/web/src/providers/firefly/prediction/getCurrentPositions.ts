@@ -1,5 +1,4 @@
 import type { Locale } from '@dimensiondev/enums';
-import type { Response } from '@dimensiondev/types/firefly';
 import {
     createIndicator,
     createNextIndicator,
@@ -7,14 +6,11 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
-import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
-import urlcat from 'urlcat';
 
-import { resolvePolymarketLocale } from '#/helpers/prediction/resolvePolymarketLocale.js';
-import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { getPositionsV3 } from '#/providers/firefly/prediction/getPositionsV3.js';
 import type { PolymarketPositionV2Data } from '#/providers/types/Firefly.js';
-import { settings } from '#/settings/index.js';
 
+/** Open positions that are not redeemable yet; redeemable rows come from getRedeemablePositions. */
 export async function getCurrentPositions({
     address,
     indicator,
@@ -28,26 +24,23 @@ export async function getCurrentPositions({
     eventId?: string;
     locale?: Locale;
 }): Promise<Pageable<PolymarketPositionV2Data, PageIndicator>> {
-    const offset = indicator?.id ? +indicator.id : 0;
+    const cursor = indicator?.index ? indicator.id : undefined;
 
-    const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/polymarket/current/positions', {
-        user: address,
-        redeemable: false,
-        offset,
+    const { positions, nextCursor } = await getPositionsV3({
+        address,
+        status: 'OPEN',
+        cursor,
         limit,
-        sortBy: 'CURRENT',
+        eventId,
+        sortBy: 'CURRENT_VALUE',
         sortDirection: 'DESC',
-        locale: resolvePolymarketLocale(locale),
-        ...(eventId ? { eventId } : {}),
+        locale,
+        excludeRedeemable: true,
     });
 
-    const response = await fireflySessionHolder.fetch<Response<PolymarketPositionV2Data[]>>(url);
-    const positions = resolveFireflyResponseData(response);
-
-    const hasNextPage = positions.length >= limit;
     return createPageable(
         positions,
-        createIndicator(indicator, String(offset)),
-        hasNextPage ? createNextIndicator(indicator, String(offset + positions.length)) : undefined,
+        createIndicator(indicator),
+        nextCursor ? createNextIndicator(indicator, nextCursor) : undefined,
     );
 }

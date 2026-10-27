@@ -13,16 +13,16 @@ export function getPolymarketClaimableProceedsQueryOptions(proxyAddress: Address
     return queryOptions({
         queryKey: ['polymarket-claimable-proceeds', proxyAddress.toLowerCase()],
         async queryFn() {
-            return getFireflyEndpoint().getPolymarketV2CurrentPositions(proxyAddress, {
-                redeemable: true,
-                offset: 0,
+            const { positions } = await getFireflyEndpoint().getPolymarketPositions(proxyAddress, {
+                status: 'REDEEMABLE',
                 limit: 200,
                 locale,
             });
+            return positions;
         },
         enabled: Boolean(proxyAddress),
         select(positions): { totalWon: number; items: ClaimableProceedsItem[] } {
-            const claimables = (positions || [])
+            const claimables = positions
                 .map((p) => mapPolymarketV2ToLegacy(p, false))
                 // For winning outcome, claimable proceeds ~= shares (1 share = $1).
                 .filter((x) => (x.pnl_rate ?? 0) > 0)

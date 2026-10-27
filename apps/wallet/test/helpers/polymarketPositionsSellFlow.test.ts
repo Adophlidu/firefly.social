@@ -70,9 +70,9 @@ describe('FW-8150 wallet positions sell flow', () => {
         // Positions.tsx shape: ['polymarket-positions', proxy, 'current'], infinite.
         await queryClient.prefetchInfiniteQuery({
             queryKey: getPositionsQueryKey(PROXY as `0x${string}`),
-            queryFn: () => ({ data: [row], nextOffset: undefined }) satisfies PositionsPage,
-            initialPageParam: 0,
-            getNextPageParam: (lastPage: PositionsPage) => lastPage.nextOffset,
+            queryFn: () => ({ data: [row], nextCursor: undefined }) satisfies PositionsPage,
+            initialPageParam: null as string | null,
+            getNextPageParam: (lastPage: PositionsPage) => lastPage.nextCursor,
         });
     }
 

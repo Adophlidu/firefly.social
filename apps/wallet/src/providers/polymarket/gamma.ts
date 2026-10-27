@@ -26,7 +26,13 @@ class PolymarketGammaEndpoint extends Fetch {
 
     async getMarketByConditionId(conditionId: string) {
         const url = urlcat('/markets/keyset', { condition_ids: conditionId });
-        const result = await this.get<{ markets?: PolymarketGammaMarket[] }>(url);
+        let result = await this.get<{ markets?: PolymarketGammaMarket[] }>(url);
+        // Gamma only returns protocol v2 markets from a condition id lookup when asked with `version=v2`.
+        if (result.ok && !result.data?.markets?.length) {
+            result = await this.get<{ markets?: PolymarketGammaMarket[] }>(
+                urlcat('/markets/keyset', { condition_ids: conditionId, version: 'v2' }),
+            );
+        }
         if (result.ok && result.data?.markets?.length) {
             return { ok: true as const, status: result.status, data: result.data.markets[0], raw: result.raw };
         }

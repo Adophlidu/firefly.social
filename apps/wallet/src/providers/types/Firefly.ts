@@ -494,8 +494,6 @@ export function mapPolymarketV2ToLegacy(pos: PolymarketPositionV2, isClosed: boo
     };
 }
 
-export type GetPolymarketV2PositionsResponse = Response<PolymarketPositionV2[]>;
-
 enum PolymarketOrderSide {
     BUY = 'BUY',
     SELL = 'SELL',

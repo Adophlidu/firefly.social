@@ -11,6 +11,7 @@ import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { toPolymarketPositionSortBy } from '@dimensiondev/polymarket/positionsV3';
 import type { PolymarketV2PositionSortBy } from '@dimensiondev/types/firefly';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { cn } from '@dimensiondev/utils/cn';
@@ -123,14 +124,12 @@ function ClosedPositionsHistory() {
     const { data: redeemablePositions = EMPTY_LIST } = useSuspenseQuery({
         queryKey: ['polymarket-history-redeemable', proxy, sortBy],
         async queryFn() {
-            const positions = await getFireflyEndpoint().getPolymarketV2CurrentPositions(proxyAddress, {
-                redeemable: true,
-                offset: 0,
+            const { positions } = await getFireflyEndpoint().getPolymarketPositions(proxyAddress, {
+                status: 'REDEEMABLE',
                 limit: 200,
                 locale,
-                sortBy: sortBy === 'TIMESTAMP' ? 'CURRENT' : undefined,
+                sortBy: sortBy === 'TIMESTAMP' ? 'CURRENT_VALUE' : undefined,
             });
-            if (!positions) return EMPTY_LIST;
             return positions.map((p) => mapPolymarketV2ToLegacy(p, false)).filter((x) => x.shares > 0);
         },
         staleTime: 30_000,
@@ -143,34 +142,33 @@ function ClosedPositionsHistory() {
 
     const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['polymarket-history-closed-positions', proxy, sortBy],
-        initialPageParam: 0,
+        initialPageParam: null as string | null,
         async queryFn({ pageParam }) {
-            const offset = pageParam as number;
-            const closedPositions = await getFireflyEndpoint().getPolymarketV2ClosedPositions(proxyAddress, {
-                offset,
+            const { positions, nextCursor } = await getFireflyEndpoint().getPolymarketPositions(proxyAddress, {
+                status: 'CLOSED',
+                cursor: pageParam,
                 limit: PAGE_SIZE,
-                sortBy,
+                sortBy: toPolymarketPositionSortBy(sortBy),
                 sortDirection: 'DESC',
                 locale,
             });
             return {
-                data: (closedPositions ?? []).map((p) => mapPolymarketV2ToLegacy(p, true)).filter((x) => x.shares > 0),
-                nextOffset:
-                    (closedPositions?.length ?? 0) >= PAGE_SIZE ? offset + (closedPositions?.length ?? 0) : undefined,
+                data: positions.map((p) => mapPolymarketV2ToLegacy(p, true)).filter((x) => x.shares > 0),
+                nextCursor,
             };
         },
-        getNextPageParam: (lastPage) => lastPage.nextOffset,
+        getNextPageParam: (lastPage) => lastPage.nextCursor,
         // Poll until every settlement (realizedPnl) is computed, then stop.
         refetchInterval: (query) =>
             hasConfirmingPosition(query.state.data) ? CONFIRMING_POSITION_POLL_INTERVAL_MS : false,
         select: (data) => data.pages.flatMap((p) => p.data || []),
     });
 
-    const positions = useMemo(() => {
-        if (!redeemablePositions.length) return queryResult.data;
-        if (!queryResult.data?.length) return redeemablePositions;
-        return sortClosedPositions(dedupePositions([...redeemablePositions, ...(queryResult.data || [])]), sortBy);
-    }, [redeemablePositions, queryResult.data, sortBy]);
+    // Always sorted client-side: v3 has no AVGPRICE/TITLE sort, and redeemable rows interleave.
+    const positions = useMemo(
+        () => sortClosedPositions(dedupePositions([...redeemablePositions, ...(queryResult.data || [])]), sortBy),
+        [redeemablePositions, queryResult.data, sortBy],
+    );
     const closeableLosses = useMemo(
         () =>
             sortClosedPositions(

@@ -7,7 +7,7 @@ import type { PolymarketPosition } from '#/providers/types/Firefly.js';
 
 export interface PositionsPage {
     data?: PolymarketPosition[];
-    nextOffset?: number;
+    nextCursor?: string | null;
 }
 export type PositionsInfiniteData = InfiniteData<PositionsPage>;
 export type PositionsQueryScope = 'current' | 'closed';
@@ -210,7 +210,7 @@ export function optimisticAddPosition(
         // If no existing data, create a new InfiniteData structure
         if (!old) {
             return {
-                pages: [{ data: [newPosition], nextOffset: undefined }],
+                pages: [{ data: [newPosition], nextCursor: undefined }],
                 pageParams: [undefined],
             };
         }
@@ -218,7 +218,7 @@ export function optimisticAddPosition(
         // Add to the beginning of the first page
         const updatedPages = [...old.pages];
         if (updatedPages.length === 0) {
-            updatedPages.push({ data: [newPosition], nextOffset: undefined });
+            updatedPages.push({ data: [newPosition], nextCursor: undefined });
         } else {
             const firstPage = updatedPages[0];
             updatedPages[0] = {

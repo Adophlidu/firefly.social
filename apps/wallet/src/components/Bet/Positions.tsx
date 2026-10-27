@@ -35,24 +35,20 @@ export function Positions() {
 
     const activeQueryResult = useSuspenseInfiniteQuery({
         queryKey: positionsQueryKeys.current,
-        initialPageParam: 0,
+        initialPageParam: null as string | null,
         async queryFn({ pageParam }) {
-            const positions = await getFireflyEndpoint().getPolymarketV2CurrentPositions(proxyAddress, {
-                offset: pageParam as number,
+            const { positions, nextCursor } = await getFireflyEndpoint().getPolymarketPositions(proxyAddress, {
+                status: 'OPEN',
+                cursor: pageParam,
                 limit: PAGE_SIZE,
-                sortBy: 'CURRENT',
+                sortBy: 'CURRENT_VALUE',
                 sortDirection: 'DESC',
                 locale,
+                excludeRedeemable: true,
             });
-            return {
-                data: (positions ?? []).map((p) => mapPolymarketV2ToLegacy(p, false)),
-                nextOffset:
-                    (positions?.length ?? 0) >= PAGE_SIZE
-                        ? (pageParam as number) + (positions?.length ?? 0)
-                        : undefined,
-            };
+            return { data: positions.map((p) => mapPolymarketV2ToLegacy(p, false)), nextCursor };
         },
-        getNextPageParam: (lastPage) => lastPage.nextOffset,
+        getNextPageParam: (lastPage) => lastPage.nextCursor,
         // poll until every position's avg price settles, then stop automatically.
         refetchInterval: (query) => (hasUnsettledPosition(query.state.data) ? POSITION_POLL_INTERVAL_MS : false),
         refetchIntervalInBackground: false,

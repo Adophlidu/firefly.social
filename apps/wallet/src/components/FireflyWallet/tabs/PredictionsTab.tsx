@@ -61,25 +61,21 @@ export const PredictionsTab = memo(function PredictionsTab() {
 
     const positionsQuery = useInfiniteQuery({
         queryKey: getPositionsQueryKeys(queryProxyAddress).current,
-        initialPageParam: 0,
+        initialPageParam: null as string | null,
         enabled: Boolean(proxyAddress),
         async queryFn({ pageParam }) {
-            const positions = await getFireflyEndpoint().getPolymarketV2CurrentPositions(queryProxyAddress, {
-                offset: pageParam as number,
+            const { positions, nextCursor } = await getFireflyEndpoint().getPolymarketPositions(queryProxyAddress, {
+                status: 'OPEN',
+                cursor: pageParam,
                 limit: PAGE_SIZE,
-                sortBy: 'CURRENT',
+                sortBy: 'CURRENT_VALUE',
                 sortDirection: 'DESC',
                 locale,
+                excludeRedeemable: true,
             });
-            return {
-                data: (positions ?? []).map((p) => mapPolymarketV2ToLegacy(p, false)),
-                nextOffset:
-                    (positions?.length ?? 0) >= PAGE_SIZE
-                        ? (pageParam as number) + (positions?.length ?? 0)
-                        : undefined,
-            };
+            return { data: positions.map((p) => mapPolymarketV2ToLegacy(p, false)), nextCursor };
         },
-        getNextPageParam: (lastPage) => lastPage.nextOffset,
+        getNextPageParam: (lastPage) => lastPage.nextCursor,
         select: (data) => data.pages.flatMap((p) => p.data || []).filter((x) => x.shares > 0),
     });
 

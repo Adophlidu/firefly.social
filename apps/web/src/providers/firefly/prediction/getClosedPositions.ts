@@ -1,9 +1,6 @@
 import type { Locale } from '@dimensiondev/enums';
-import type {
-    PolymarketV2PositionSortBy,
-    PolymarketV2PositionSortDirection,
-    Response,
-} from '@dimensiondev/types/firefly';
+import { toPolymarketPositionSortBy } from '@dimensiondev/polymarket/positionsV3';
+import type { PolymarketV2PositionSortBy, PolymarketV2PositionSortDirection } from '@dimensiondev/types/firefly';
 import {
     createIndicator,
     createNextIndicator,
@@ -11,17 +8,9 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
-import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
-import urlcat from 'urlcat';
 
-import { resolvePolymarketLocale } from '#/helpers/prediction/resolvePolymarketLocale.js';
-import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { getPositionsV3 } from '#/providers/firefly/prediction/getPositionsV3.js';
 import type { PolymarketPositionV2Data } from '#/providers/types/Firefly.js';
-import { settings } from '#/settings/index.js';
-
-// Polymarket API does not support these sortBy values; they are handled by client-side sorting.
-// (TIMESTAMP is server-supported and sent through — verified against data-api.)
-const CLIENT_SIDE_ONLY_SORT_BY: readonly string[] = ['REALIZEDPNL'];
 
 export async function getClosedPositions({
     address,
@@ -40,29 +29,22 @@ export async function getClosedPositions({
     sortBy?: PolymarketV2PositionSortBy;
     sortDirection?: PolymarketV2PositionSortDirection;
 }): Promise<Pageable<PolymarketPositionV2Data, PageIndicator>> {
-    const offset = indicator?.id ? +indicator.id : 0;
+    const cursor = indicator?.index ? indicator.id : undefined;
 
-    const apiSortBy = sortBy && !CLIENT_SIDE_ONLY_SORT_BY.includes(sortBy) ? sortBy : undefined;
-
-    const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/polymarket/closed/positions', {
-        user: address,
-        offset,
+    const { positions, nextCursor } = await getPositionsV3({
+        address,
+        status: 'CLOSED',
+        cursor,
         limit,
-        locale: resolvePolymarketLocale(locale),
-        ...(apiSortBy ? { sortBy: apiSortBy } : {}),
+        eventId,
+        sortBy: toPolymarketPositionSortBy(sortBy),
         sortDirection: sortDirection ?? 'DESC',
-        ...(eventId ? { eventId } : {}),
+        locale,
     });
 
-    const response = await fireflySessionHolder.fetch<Response<PolymarketPositionV2Data[]>>(url, {
-        method: 'GET',
-    });
-    const positions = resolveFireflyResponseData(response);
-
-    const hasNextPage = positions.length >= limit;
     return createPageable(
         positions,
-        createIndicator(indicator, String(offset)),
-        hasNextPage ? createNextIndicator(indicator, String(offset + positions.length)) : undefined,
+        createIndicator(indicator),
+        nextCursor ? createNextIndicator(indicator, nextCursor) : undefined,
     );
 }

@@ -49,14 +49,13 @@ function PositionContent() {
         queryKey: ['polymarket-position-by-id', proxyAddress.toLowerCase(), conditionId, tokenId],
         enabled: Boolean(conditionId),
         async queryFn() {
-            const positions = await getFireflyEndpoint().getPolymarketV2CurrentPositions(proxyAddress, {
-                redeemable: true,
-                offset: 0,
+            const { positions } = await getFireflyEndpoint().getPolymarketPositions(proxyAddress, {
+                status: 'REDEEMABLE',
                 limit: 200,
                 locale,
             });
             return (
-                (positions ?? [])
+                positions
                     .map((p) => mapPolymarketV2ToLegacy(p, false))
                     .find((p) => p.conditionId === conditionId && (!tokenId || p.tokenId === tokenId)) ?? null
             );

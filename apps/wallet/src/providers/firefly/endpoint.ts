@@ -1,10 +1,17 @@
+import { POLYMARKET_POSITION_DUST_THRESHOLD } from '@dimensiondev/constants/static';
 import { Locale, type PredictionPlatform, type SocialSource } from '@dimensiondev/enums';
+import {
+    collectPolymarketPositionsV3,
+    createPolymarketPositionsV3Query,
+    type PolymarketPositionSortBy,
+    type PolymarketPositionStatus,
+    type PolymarketPositionsV3Page,
+} from '@dimensiondev/polymarket/positionsV3';
 import type { PolymarketEvent } from '@dimensiondev/polymarket/types';
 import type {
     PlatformIdentityKey,
     PolymarketOrderBookData,
     PolymarketProfileBalance,
-    PolymarketV2PositionSortBy,
     PolymarketV2PositionSortDirection,
     Response,
     SearchProfileResponse,
@@ -36,7 +43,6 @@ import {
     type GetPolymarketAccountOpenOrdersResponse,
     type GetPolymarketHistoryResponse,
     type GetPolymarketToWinAmountResponse,
-    type GetPolymarketV2PositionsResponse,
     type PerpsConfigResponse,
     type PerpsWithdrawExecuteResponse,
     type PerpsWithdrawQuoteResponse,
@@ -47,6 +53,7 @@ import {
     type PolymarketBatchClaimV2Body,
     type PolymarketClaimV2Response,
     type PolymarketDepositAddressesResponse,
+    type PolymarketPositionV2,
     type PolymarketProfileListResponse,
     type PolymarketProfilePnLResponse,
     type PolymarketProfileResponse,
@@ -335,54 +342,42 @@ export class FireflyEndpoint extends Fetch {
         return resolveFireflyResponseData(result.data);
     }
 
-    async getPolymarketV2CurrentPositions(
+    /** One cursor page of regular (non-combo) positions from `/v3/polymarket/current/positions`. */
+    async getPolymarketPositions(
         wallet: Address,
-        options?: {
-            redeemable?: boolean;
-            offset?: number;
+        options: {
+            status: PolymarketPositionStatus;
+            cursor?: string | null;
             limit?: number;
             eventId?: string;
             locale?: Locale;
-            sortBy?: PolymarketV2PositionSortBy;
+            sortBy?: PolymarketPositionSortBy;
             sortDirection?: PolymarketV2PositionSortDirection;
+            /** OPEN also returns resolved rows that are not redeemed yet; drop them and refill the page. */
+            excludeRedeemable?: boolean;
         },
-    ) {
-        const url = urlcat('/v2/polymarket/current/positions', {
-            user: wallet,
-            redeemable: options?.redeemable ?? false,
-            offset: options?.offset ?? 0,
-            limit: options?.limit ?? 20,
-            locale: resolvePolymarketLocale(options?.locale),
-            ...(options?.eventId ? { eventId: options.eventId } : {}),
-            ...(options?.sortBy ? { sortBy: options.sortBy } : {}),
-            ...(options?.sortDirection ? { sortDirection: options.sortDirection } : {}),
-        });
-        const result = await this.get<GetPolymarketV2PositionsResponse>(url);
-        return resolveFireflyResponseData(result.data);
-    }
-
-    async getPolymarketV2ClosedPositions(
-        wallet: Address,
-        options?: {
-            offset?: number;
-            limit?: number;
-            eventId?: string;
-            locale?: Locale;
-            sortBy?: PolymarketV2PositionSortBy;
-            sortDirection?: PolymarketV2PositionSortDirection;
-        },
-    ) {
-        const url = urlcat('/v2/polymarket/closed/positions', {
-            user: wallet,
-            offset: options?.offset ?? 0,
-            limit: options?.limit ?? 20,
-            locale: resolvePolymarketLocale(options?.locale),
-            ...(options?.eventId ? { eventId: options.eventId } : {}),
-            ...(options?.sortBy ? { sortBy: options.sortBy } : {}),
-            ...(options?.sortDirection ? { sortDirection: options.sortDirection } : {}),
-        });
-        const result = await this.get<GetPolymarketV2PositionsResponse>(url);
-        return resolveFireflyResponseData(result.data);
+    ): Promise<{ positions: PolymarketPositionV2[]; nextCursor: string | null }> {
+        return collectPolymarketPositionsV3(
+            async (page) => {
+                const url = urlcat(
+                    '/v3/polymarket/current/positions',
+                    createPolymarketPositionsV3Query({
+                        user: wallet,
+                        status: options.status,
+                        cursor: page.cursor,
+                        limit: page.limit,
+                        eventId: options.eventId,
+                        sortBy: options.sortBy,
+                        sortDirection: options.sortDirection,
+                        locale: resolvePolymarketLocale(options.locale),
+                        dustThreshold: POLYMARKET_POSITION_DUST_THRESHOLD,
+                    }),
+                );
+                const result = await this.get<Response<PolymarketPositionsV3Page>>(url);
+                return resolveFireflyResponseData(result.data);
+            },
+            { cursor: options.cursor, limit: options.limit ?? 20, excludeRedeemable: options.excludeRedeemable },
+        );
     }
 
     async getPolymarketOpenOrdersList(options?: { cursor?: string; locale?: Locale }) {
