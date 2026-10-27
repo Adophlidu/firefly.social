@@ -2,7 +2,7 @@
 
 import { PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { Liveline } from 'liveline';
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import {
     CRYPTO_PRICE_CHART_LABEL_INSET,
@@ -42,18 +42,6 @@ function recurrenceToSeconds(recurrence: PredictionRecurrence): number {
     }
 }
 
-function getWindowSlots(recurrence: PredictionRecurrence, count = 5): number[] {
-    const intervalSecs = recurrenceToSeconds(recurrence);
-    const nowMs = Date.now();
-    const latestSlotMs = Math.floor(nowMs / (intervalSecs * 1000)) * (intervalSecs * 1000);
-    const slots: number[] = [];
-    for (let i = count - 1; i >= 0; i -= 1) {
-        slots.push(latestSlotMs - i * intervalSecs * 1000);
-    }
-
-    return slots;
-}
-
 export const LivePriceChart = memo<LivePriceChartProps>(function LivePriceChart({
     crypto,
     recurrence,
@@ -62,8 +50,6 @@ export const LivePriceChart = memo<LivePriceChartProps>(function LivePriceChart(
 }) {
     const containerRef = useRef<HTMLDivElement>(null);
     const [containerWidth, setContainerWidth] = useState(0);
-    const [selectedSlot, setSelectedSlot] = useState<number | null>(null);
-    const slots = useMemo(() => getWindowSlots(recurrence, 5), [recurrence]);
     const isDark = useIsDarkMode();
 
     const { points, latestPrice } = useCryptoLivePrices(crypto, {
@@ -86,43 +72,32 @@ export const LivePriceChart = memo<LivePriceChartProps>(function LivePriceChart(
         };
     }, []);
 
-    useEffect(() => {
-        if (slots.length > 0 && selectedSlot === null) {
-            setSelectedSlot(slots[slots.length - 2] ?? slots[0]);
-        }
-    }, [slots, selectedSlot]);
-
+    // Draw every received point (the PolyBolt snapshot plus live ticks, capped in useCryptoLivePrices).
+    // Clipping to a window picked at mount froze the line at the next window boundary.
     const windowSecs = recurrenceToSeconds(recurrence);
-    const displayedPoints = useMemo(() => {
-        if (!points.length || selectedSlot === null) return points;
-        const slotStart = selectedSlot / 1000;
-        const slotEnd = slotStart + windowSecs;
-        const filtered = points.filter((p) => p.time >= slotStart && p.time <= slotEnd);
-        return filtered.length > 0 ? filtered : points;
-    }, [points, selectedSlot, windowSecs]);
     const liveWindow = useMemo(() => {
-        if (!displayedPoints.length) return windowSecs;
+        if (!points.length) return windowSecs;
         const nowSec = Date.now() / 1000;
-        return Math.ceil(nowSec - displayedPoints[0].time);
-    }, [displayedPoints, windowSecs]);
+        return Math.ceil(nowSec - points[0].time);
+    }, [points, windowSecs]);
 
     const formatValue = useCallback((price: number) => formatCryptoPrice(crypto, price), [crypto]);
 
     const plotHeight = getCryptoPricePlotHeight();
     const values = useMemo(() => {
-        const seriesValues = displayedPoints.map((point) => point.value);
+        const seriesValues = points.map((point) => point.value);
         if (priceToBeat !== undefined && Number.isFinite(priceToBeat)) {
             return [...seriesValues, priceToBeat];
         }
         return seriesValues;
-    }, [displayedPoints, priceToBeat]);
+    }, [points, priceToBeat]);
     const { ticks } = useMemo(() => computeCryptoPriceYTicks({ values }), [values]);
     const yRange = useMemo(
         () =>
-            computeChartYRange(displayedPoints, latestPrice ?? 0, {
+            computeChartYRange(points, latestPrice ?? 0, {
                 extraValues: priceToBeat !== undefined && Number.isFinite(priceToBeat) ? [priceToBeat] : undefined,
             }),
-        [displayedPoints, latestPrice, priceToBeat],
+        [points, latestPrice, priceToBeat],
     );
     const yScale = useCallback(
         (value: number) => priceToChartY(value, yRange, CRYPTO_PRICE_CHART_MARGIN.top, plotHeight),
@@ -137,7 +112,7 @@ export const LivePriceChart = memo<LivePriceChartProps>(function LivePriceChart(
     return (
         <div ref={containerRef} className="relative overflow-visible" style={{ height: CRYPTO_PRICE_CHART_HEIGHT }}>
             <Liveline
-                data={displayedPoints}
+                data={points}
                 value={latestPrice ?? 0}
                 window={liveWindow}
                 color={resolveCryptoColor(crypto)}
