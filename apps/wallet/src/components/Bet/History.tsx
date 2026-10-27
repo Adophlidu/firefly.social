@@ -32,7 +32,7 @@ import { type Address, formatUnits, type Hash, parseUnits } from 'viem';
 import { polygon } from 'viem/chains';
 import { useConfig } from 'wagmi';
 
-import { BetEmptyState } from '#/components/Bet/BetEmptyState.js';
+import { BetExploreMarketsButton } from '#/components/Bet/BetExploreMarketsButton.js';
 import { PositionShareSheet } from '#/components/Bet/PositionShare.js';
 import { PositionShareEntrance } from '#/components/Bet/PositionShareEntrance.js';
 import { Button } from '#/components/Button.js';
@@ -224,7 +224,8 @@ function ClosedPositionsHistory() {
                 NoResultsFallbackProps={{
                     className: 'px-4',
                     icon: <BetHistoryEmptyIcon className="h-[128px] w-[160px] text-third" />,
-                    message: <BetEmptyState message={<Trans>No positions found</Trans>} proxyAddress={proxyAddress} />,
+                    message: <Trans>No positions found</Trans>,
+                    action: <BetExploreMarketsButton proxyAddress={proxyAddress} />,
                 }}
             />
         </div>
@@ -269,9 +270,8 @@ function TradingActivitiesHistory() {
             NoResultsFallbackProps={{
                 className: 'px-4',
                 icon: <BetHistoryEmptyIcon className="h-16 w-20 text-third" />,
-                message: (
-                    <BetEmptyState message={<Trans>No activities found</Trans>} proxyAddress={account.proxyAddress} />
-                ),
+                message: <Trans>No activities found</Trans>,
+                action: <BetExploreMarketsButton proxyAddress={account.proxyAddress} />,
             }}
         />
     );

@@ -1,12 +1,13 @@
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useMemo } from 'react';
 
+import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { DepositTokenList } from '#/components/Deposit/DepositTokenList.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { PERPS_DEPOSIT_TRANSFER_SEARCH } from '#/helpers/deposit/depositEntry.js';
 import { depositSearchSchema } from '#/helpers/deposit/depositSearch.js';
 import { aggregateDepositTokens } from '#/helpers/deposit/depositSupportedTokens.js';
@@ -56,7 +57,11 @@ function DepositTokenPage() {
                         }
                     />
                 ) : (
-                    <NoResultsFallback className="mt-8" message={<Trans>No tokens available</Trans>} />
+                    <NoResultsFallback
+                        icon={<NoDataIllustration className="size-[88px]" />}
+                        className="mt-8"
+                        message={<Trans>No tokens available</Trans>}
+                    />
                 )}
             </div>
         </>

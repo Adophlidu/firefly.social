@@ -7,6 +7,7 @@ import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
@@ -18,9 +19,9 @@ import { createFileRoute, useLocation, useNavigate, useSearch } from '@tanstack/
 import { useAtomValue, useSetAtom } from 'jotai';
 import { type CSSProperties, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
+import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import {
     NetworkFilterBar,
     resolveStockSelectorBlockingError,
@@ -729,6 +730,7 @@ export function SelectTokenPage() {
                     <StockTokenLoadError onRetry={() => void refetchStockTokens()} />
                 ) : hasNoResults ? (
                     <NoResultsFallback
+                        icon={<NoDataIllustration className="size-[88px]" />}
                         className="mt-8 text-ui-v2-text-tertiary [&_svg]:text-ui-v2-text-tertiary"
                         message={
                             isSearchMode

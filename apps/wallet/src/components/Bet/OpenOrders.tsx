@@ -20,7 +20,7 @@ import { useNavigate, useSearch } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
 
-import { BetEmptyState } from '#/components/Bet/BetEmptyState.js';
+import { BetExploreMarketsButton } from '#/components/Bet/BetExploreMarketsButton.js';
 import { OpenOrdersSkeleton } from '#/components/Bet/OpenOrdersSkeleton.js';
 import { Button } from '#/components/Button.js';
 import {
@@ -129,9 +129,8 @@ export function OpenOrders() {
                 NoResultsFallbackProps={{
                     className: 'px-4',
                     icon: <BetHistoryEmptyIcon className="h-[128px] w-[160px] text-third" />,
-                    message: (
-                        <BetEmptyState message={<Trans>No open orders</Trans>} proxyAddress={account.proxyAddress} />
-                    ),
+                    message: <Trans>No open orders</Trans>,
+                    action: <BetExploreMarketsButton proxyAddress={account.proxyAddress} />,
                 }}
             />
             {deeplinkedOrder ? (

@@ -53,7 +53,7 @@ export function NoResultsFallback({
             ) : (
                 <div
                     className={cn(
-                        'text-medium break-all text-center font-bold',
+                        'text-medium break-words text-center font-bold',
                         icon === false ? null : 'mt-3',
                         messageClassName,
                     )}

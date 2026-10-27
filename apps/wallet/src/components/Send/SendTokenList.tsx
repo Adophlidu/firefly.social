@@ -1,12 +1,13 @@
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { Badge } from '@dimensiondev/ui/Badge';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import type { AggregatedSendToken } from '#/helpers/send/aggregateSendTokens.js';
 
@@ -96,7 +97,11 @@ export const SendTokenList = memo(function SendTokenList({
                         </button>
                     ))
                 ) : (
-                    <NoResultsFallback className="mt-8" message={<Trans>No tokens found</Trans>} />
+                    <NoResultsFallback
+                        icon={<NoDataIllustration className="size-[88px]" />}
+                        className="mt-8"
+                        message={<Trans>No tokens found</Trans>}
+                    />
                 )}
             </div>
         </div>

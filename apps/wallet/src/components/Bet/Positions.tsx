@@ -3,7 +3,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useSuspenseInfiniteQuery, useSuspenseQuery } from '@tanstack/react-query';
 
-import { BetEmptyState } from '#/components/Bet/BetEmptyState.js';
+import { BetExploreMarketsButton } from '#/components/Bet/BetExploreMarketsButton.js';
 import { PositionCard } from '#/components/Bet/PositionCard.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { useLocale } from '#/helpers/getCookies.js';
@@ -76,12 +76,8 @@ export function Positions() {
                 NoResultsFallbackProps={{
                     className: 'px-4',
                     icon: <BetHistoryEmptyIcon className="h-[128px] w-[160px] text-third" />,
-                    message: (
-                        <BetEmptyState
-                            message={<Trans>No positions found</Trans>}
-                            proxyAddress={account.proxyAddress}
-                        />
-                    ),
+                    message: <Trans>No positions found</Trans>,
+                    action: <BetExploreMarketsButton proxyAddress={account.proxyAddress} />,
                 }}
             />
         </div>

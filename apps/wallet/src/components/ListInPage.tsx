@@ -1,11 +1,13 @@
 import { useWindowSize } from '@dimensiondev/hooks/useWindowSize';
+import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
 import { VirtualList, type VirtualListProps } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
+import { Trans } from '@lingui/react/macro';
 import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Components, VirtuosoHandle } from 'react-virtuoso';
 
-import { NoResultsFallback, type NoResultsFallbackProps } from '#/components/NoResultsFallback.js';
+import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
 
 export interface ListInPageProps<T = unknown, C = unknown> {
@@ -14,7 +16,8 @@ export interface ListInPageProps<T = unknown, C = unknown> {
     VirtualListProps?: Omit<VirtualListProps<T, C>, 'context'> & {
         context?: Omit<C, 'hasNextPage' | 'fetchNextPage' | 'isFetching' | 'itemsRendered' | 'footerText'>;
     };
-    NoResultsFallbackProps?: NoResultsFallbackProps;
+    /** Defaults to the wallet no-data illustration and a generic message. */
+    NoResultsFallbackProps?: Partial<NoResultsFallbackProps>;
     className?: string;
 }
 
@@ -89,7 +92,18 @@ export function ListInPage<T = unknown, C = unknown>({
 
     // NOTE: Keep this return **after** all hooks above to avoid "Rendered fewer hooks than expected"
     // when the list transitions from non-empty -> empty.
-    if (showNoResults) return <NoResultsFallback {...NoResultsFallbackProps} />;
+    if (showNoResults)
+        return (
+            <NoResultsFallback
+                icon={<NoDataIllustration className="size-[88px]" />}
+                message={
+                    <div className="mt-10">
+                        <Trans>There is no data available for display.</Trans>
+                    </div>
+                }
+                {...NoResultsFallbackProps}
+            />
+        );
 
     return (
         <List

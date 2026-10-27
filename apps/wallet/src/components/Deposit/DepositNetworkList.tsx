@@ -1,10 +1,11 @@
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
+import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { ChainIcon } from '#/components/ChainIcon.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 
 export interface DepositNetworkOption {
     chainId: number;
@@ -59,7 +60,11 @@ export const DepositNetworkList = memo(function DepositNetworkList({
                         </button>
                     ))
                 ) : (
-                    <NoResultsFallback className="mt-8" message={<Trans>No networks found</Trans>} />
+                    <NoResultsFallback
+                        icon={<NoDataIllustration className="size-[88px]" />}
+                        className="mt-8"
+                        message={<Trans>No networks found</Trans>}
+                    />
                 )}
             </div>
         </div>

@@ -1,12 +1,13 @@
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
+import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { ChainIcon } from '#/components/ChainIcon.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { sendChainName } from '#/helpers/send/sendChainName.js';
 import type { Token } from '#/providers/types/Transfer.js';
 
@@ -71,7 +72,11 @@ export const SendNetworkList = memo(function SendNetworkList({
                         </button>
                     ))
                 ) : (
-                    <NoResultsFallback className="mt-8" message={<Trans>No networks found</Trans>} />
+                    <NoResultsFallback
+                        icon={<NoDataIllustration className="size-[88px]" />}
+                        className="mt-8"
+                        message={<Trans>No networks found</Trans>}
+                    />
                 )}
             </div>
         </div>

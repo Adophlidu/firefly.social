@@ -1,13 +1,14 @@
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useNavigate, useRouter } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { z } from 'zod';
 
+import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { FlowStepper } from '#/components/FlowStepper.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { buildSendFlowSteps } from '#/components/Send/SendFlowSteps.js';
 import { SendTokenList } from '#/components/Send/SendTokenList.js';
 import {
@@ -86,7 +87,11 @@ function SelectTokenPage() {
                         <LoadingIcon />
                     </div>
                 ) : !data.length ? (
-                    <NoResultsFallback className="mt-8" message={<Trans>No tokens available</Trans>} />
+                    <NoResultsFallback
+                        icon={<NoDataIllustration className="size-[88px]" />}
+                        className="mt-8"
+                        message={<Trans>No tokens available</Trans>}
+                    />
                 ) : (
                     <SendTokenList
                         tokens={tokens}
