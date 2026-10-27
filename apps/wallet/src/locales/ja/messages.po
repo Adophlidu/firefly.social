@@ -435,6 +435,9 @@ msgstr "価格"
 msgid "Take profit"
 msgstr "テイクプロフィット"
 
+msgid "Withdrawing and sending..."
+msgstr "出金して送信しています..."
+
 msgid "Mark Price(USDC)"
 msgstr "マーク価格(USDC)"
 
@@ -458,9 +461,6 @@ msgstr "予測ウォレット支払い"
 
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "次の東部時間午前 0 時に期限切れになります({dayEtDateText})。"
-
-msgid "Coming soon"
-msgstr "近日公開"
 
 msgid "Insufficient Margin"
 msgstr "証拠金不足"
@@ -942,6 +942,9 @@ msgstr "ブリッジ"
 
 msgid "Failed to switch wallet."
 msgstr "ウォレットの切り替えに失敗しました。"
+
+msgid "Select Withdraw Account"
+msgstr "出金アカウントを選択"
 
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "この操作を行うにはPINコードが必要です。セキュリティ設定で有効にしてください。"
@@ -1834,6 +1837,7 @@ msgid "Your tokens"
 msgstr "保有トークン"
 
 #. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
+#. placeholder {0}: formatPortfolioUSD(quote.availableUsd ?? 0)
 msgid "Available: {0}"
 msgstr "利用可能：{0}"
 

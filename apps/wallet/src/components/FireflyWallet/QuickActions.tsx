@@ -7,7 +7,6 @@ import { memo, useCallback, useState } from 'react';
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { type AccountPickerOption, AccountPickerSheet } from '#/components/FireflyWallet/AccountPickerSheet.js';
 import { QuickActionIcon, type QuickActionName } from '#/components/FireflyWallet/QuickActionIcon.js';
-import { isAccountSendSupported } from '#/components/SendTransactionModal/types.js';
 import { iconPlayingHandlers } from '#/helpers/iconPlayingHandlers.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useAccountActions } from '#/hooks/useAccountActions.js';
@@ -61,13 +60,13 @@ export const QuickActions = memo(function QuickActions({ className }: { classNam
         { account: 'predictions', label: <Trans>Predictions Account</Trans> },
         { account: 'perps', label: <Trans>Perps Account</Trans> },
     ];
-    // Accounts whose Send can't reach a recipient yet are hidden from the picker.
-    const sendOptions = accountOptions.filter(({ account }) => isAccountSendSupported(account));
     // Jira: the Send picker defaults to the highest-USD account — order rows by
     // value descending. Deposit keeps the fixed Tokens/Predictions/Perps order.
     const options =
         pickerAction === 'send'
-            ? sendOptions.sort((a, b) => Number(perAccount[b.account] ?? 0) - Number(perAccount[a.account] ?? 0))
+            ? [...accountOptions].sort(
+                  (a, b) => Number(perAccount[b.account] ?? 0) - Number(perAccount[a.account] ?? 0),
+              )
             : accountOptions;
 
     const startSend = useCallback(
@@ -107,9 +106,7 @@ export const QuickActions = memo(function QuickActions({ className }: { classNam
                     label={label}
                     name={id}
                     onClick={() => {
-                        // A single sendable account needs no picker.
-                        if (id === 'send' && sendOptions.length === 1) startSend(sendOptions[0].account);
-                        else if (id === 'deposit' || id === 'send') setPickerAction(id);
+                        if (id === 'deposit' || id === 'send') setPickerAction(id);
                         else if (id === 'transfer') openTransfer();
                         else handleSwap();
                     }}
@@ -119,7 +116,13 @@ export const QuickActions = memo(function QuickActions({ className }: { classNam
                 open={pickerAction !== null}
                 onClose={() => setPickerAction(null)}
                 title={
-                    pickerAction === 'deposit' ? <Trans>Select Deposit Account</Trans> : <Trans>Select Account</Trans>
+                    pickerAction === 'deposit' ? (
+                        <Trans>Select Deposit Account</Trans>
+                    ) : pickerAction === 'send' ? (
+                        <Trans>Select Withdraw Account</Trans>
+                    ) : (
+                        <Trans>Select Account</Trans>
+                    )
                 }
                 options={options}
                 onSelect={handleSelect}

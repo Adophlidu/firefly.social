@@ -435,6 +435,9 @@ msgstr "가격"
 msgid "Take profit"
 msgstr "테이크 프로핏"
 
+msgid "Withdrawing and sending..."
+msgstr "출금 후 전송 중..."
+
 msgid "Mark Price(USDC)"
 msgstr "마크 가격(USDC)"
 
@@ -458,9 +461,6 @@ msgstr "예측 지갑 결제"
 
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "다음 동부시간 오전 12시에 만료됩니다({dayEtDateText})."
-
-msgid "Coming soon"
-msgstr "곧 출시 예정"
 
 msgid "Insufficient Margin"
 msgstr "마진 부족"
@@ -942,6 +942,9 @@ msgstr "브릿지"
 
 msgid "Failed to switch wallet."
 msgstr "지갑 전환에 실패했습니다."
+
+msgid "Select Withdraw Account"
+msgstr "출금 계정 선택"
 
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "이 작업을 수행하려면 PIN 코드가 필요합니다. 보안 설정에서 활성화해 주세요."
@@ -1834,6 +1837,7 @@ msgid "Your tokens"
 msgstr "내 토큰"
 
 #. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
+#. placeholder {0}: formatPortfolioUSD(quote.availableUsd ?? 0)
 msgid "Available: {0}"
 msgstr "사용 가능: {0}"
 

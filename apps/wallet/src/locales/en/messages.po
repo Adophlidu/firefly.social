@@ -435,6 +435,9 @@ msgstr "Price"
 msgid "Take profit"
 msgstr "Take profit"
 
+msgid "Withdrawing and sending..."
+msgstr "Withdrawing and sending..."
+
 msgid "Mark Price(USDC)"
 msgstr "Mark Price(USDC)"
 
@@ -458,9 +461,6 @@ msgstr "Predict Wallet Pay"
 
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
-
-msgid "Coming soon"
-msgstr "Coming soon"
 
 msgid "Insufficient Margin"
 msgstr "Insufficient Margin"
@@ -943,6 +943,9 @@ msgstr "Bridge"
 
 msgid "Failed to switch wallet."
 msgstr "Failed to switch wallet."
+
+msgid "Select Withdraw Account"
+msgstr "Select Withdraw Account"
 
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "A pin code is required to perform this action. Please enable it in your security settings."
@@ -1835,6 +1838,7 @@ msgid "Your tokens"
 msgstr "Your tokens"
 
 #. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
+#. placeholder {0}: formatPortfolioUSD(quote.availableUsd ?? 0)
 msgid "Available: {0}"
 msgstr "Available: {0}"
 

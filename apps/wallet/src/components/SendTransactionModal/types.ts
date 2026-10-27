@@ -60,11 +60,3 @@ export function useSendStepSearch(): SendSearch {
     const { account } = useSendToken();
     return account && account !== 'tokens' ? { account } : {};
 }
-
-/**
- * Sending to an arbitrary recipient is only wired for the tokens account
- * (FW-8185 backend gaps 2 and 3 cover Predictions/Perps destinations).
- */
-export function isAccountSendSupported(account: PortfolioAccount | undefined): boolean {
-    return account === undefined || account === 'tokens';
-}

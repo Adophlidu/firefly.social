@@ -33,6 +33,9 @@ export function SuccessView() {
     }
 
     const { token, recipient, amount, to, hash } = stateRef.current;
+    // Whitelist rows (Predictions/Perps sends) carry no price — the USD line
+    // would render $0.00 or NaN for them, so it only renders with a real one.
+    const hasPrice = Number(token.price ?? 0) > 0;
     return (
         <div className="flex w-full flex-1 flex-col overflow-y-auto">
             <NavigationBar onBack={() => navigate({ to: '/' })}>
@@ -67,9 +70,11 @@ export function SuccessView() {
                             <div className="h-[18px] w-full truncate text-right text-lg font-semibold leading-[18px]">
                                 {formatTokenItemAmount(amount)}
                             </div>
-                            <div className="w-full truncate text-right text-sm text-second">
-                                {formatTokenUSD(multipliedBy(token.price, amount).toString())}
-                            </div>
+                            {hasPrice ? (
+                                <div className="w-full truncate text-right text-sm text-second">
+                                    {formatTokenUSD(multipliedBy(token.price, amount).toString())}
+                                </div>
+                            ) : null}
                         </div>
                     </div>
                     <div className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl border-2 border-primaryBottom bg-bg dark:bg-[#222]">

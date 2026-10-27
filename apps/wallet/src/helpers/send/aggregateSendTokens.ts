@@ -22,6 +22,8 @@ export interface SendDraftToken {
     name: string;
     logoUrl: string;
     networkType: NetworkType;
+    /** Chain variants of the picked row; carried so rows outside `useSendAccountTokens` (perps search results) survive the network step. */
+    variants?: Token[];
 }
 
 /**

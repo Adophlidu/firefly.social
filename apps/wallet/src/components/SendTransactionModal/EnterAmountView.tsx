@@ -1,23 +1,14 @@
-import { web3 } from '@coral-xyz/anchor';
-import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
 import { TransferVerticalIcon } from '@dimensiondev/icons/TransferVerticalIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { safeUnreachable, unreachable } from '@dimensiondev/utils/unreachable';
-import { resolveWagmiChain } from '@dimensiondev/web3/chains/resolveWagmiChain';
-import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { ETH_ZERO_ADDRESS, SOL_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { isGreaterThanOrEqualTo, multipliedBy, plus, toFixed } from '@dimensiondev/web3/numbers';
-import { formatLamportsToSol } from '@dimensiondev/web3/utils/formatLamportsToSol';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { isNativeTokenDebank } from '@dimensiondev/web3/utils/isNativeTokenDebank';
 import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
@@ -25,54 +16,47 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HistoryState, Navigate, useNavigate, useRouter } from '@tanstack/react-router';
-import { type ReactNode, useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { type Address, formatEther } from 'viem';
-import { useConnections } from 'wagmi';
 
 import { FlowStepper } from '#/components/FlowStepper.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { buildSendFlowSteps } from '#/components/Send/SendFlowSteps.js';
+import { CompositeAmountForm } from '#/components/Send/CompositeAmountForm.js';
+import { SendFeeLine, SendNetworkFeeLine } from '#/components/Send/SendFeeLine.js';
+import { SendQuickAmounts } from '#/components/Send/SendQuickAmounts.js';
 import {
     type FormValues,
-    isAccountSendSupported,
     RoutePath,
     useSendStepSearch,
     useSendToken,
 } from '#/components/SendTransactionModal/types.js';
-import { queryClient } from '#/configs/queryClient.js';
-import { config } from '#/configs/wagmiClient.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
-import { sendChainName } from '#/helpers/send/sendChainName.js';
 import { resolveSendQuickAmount } from '#/helpers/send/sendQuickAmount.js';
-import { resolveSwapEvmSigningWallet } from '#/helpers/swap/resolveSwapSigningWallet.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { captureSendCall, captureSendSuccess } from '#/helpers/send/sendTelemetry.js';
 import { convertDepositUsdToTokenAmount } from '#/hooks/deposit/useDepositAmountConversion.js';
+import { useSendAmountStepClick, useSendFormSteps } from '#/hooks/send/useSendAmountSteps.js';
+import { useSendNetworkFeeQuery } from '#/hooks/send/useSendNetworkFeeQuery.js';
+import { useSendOnChainTransfer } from '#/hooks/send/useSendOnChainTransfer.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { recordRecentRecipient } from '#/hooks/useRecentRecipients.js';
-import { coinGeckoEndpoint } from '#/providers/coingecko/index.js';
-import { getDefaultGas } from '#/providers/ethereum/getDefaultGas.js';
 import { EthereumTransfer } from '#/providers/ethereum/Transfer.js';
 import { SolanaTransfer } from '#/providers/solana/Transfer.js';
 import type { Token, TransferProvider } from '#/providers/types/Transfer.js';
 
-/** 25/50/75/Max quick-amount buttons of the amount page (Figma FW-8185). */
-const QUICK_AMOUNT_RATES = [0.25, 0.5, 0.75, 1] as const;
-
-/** Label-left / value-right fee line of the amount page (Figma 2976:2893). */
-function FeeLine({ label, children }: { label: ReactNode; children: ReactNode }) {
-    return (
-        <div className="flex items-center justify-between gap-2 text-sm">
-            <span className="text-ui-v2-text-tertiary">{label}</span>
-            <span className="font-medium text-ui-v2-text-secondary">{children}</span>
-        </div>
-    );
+function resolveTransferProvider(networkType: NetworkType, solanaTransfer: SolanaTransfer): TransferProvider {
+    switch (networkType) {
+        case NetworkType.Ethereum:
+            return EthereumTransfer as TransferProvider;
+        case NetworkType.Solana:
+            return solanaTransfer;
+        default:
+            unreachable(networkType);
+    }
 }
 
 export function EnterAmountView() {
-    const { token } = useSendToken();
+    const { token, account } = useSendToken();
     const sendSearch = useSendStepSearch();
     const navigate = useNavigate();
     const { control } = useFormContext<FormValues>();
@@ -96,31 +80,11 @@ export function EnterAmountView() {
                 <Trans>Enter Amount</Trans>
             </NavigationBar>
             <div className="flex min-h-0 w-full flex-1 flex-col gap-3 overflow-hidden px-4 pb-2 pt-3">
-                <AmountForm />
+                {/* The tokens account sends its own holdings; the other accounts run the
+                    withdraw + on-chain composite (FW-8185 §4). */}
+                {account === 'predictions' || account === 'perps' ? <CompositeAmountForm /> : <AmountForm />}
             </div>
         </div>
-    );
-}
-
-/** The four wizard nodes (Figma 2977:3087); completed nodes carry their chosen mark. */
-function useFormSteps({
-    token,
-    hasRecipient,
-    recipientAddress,
-}: {
-    token: Token;
-    hasRecipient: boolean;
-    recipientAddress?: string;
-}) {
-    return useMemo(
-        () =>
-            buildSendFlowSteps({
-                token,
-                chainId: token.chainId,
-                chainName: sendChainName(token.chainId),
-                recipientAddress: hasRecipient ? recipientAddress : undefined,
-            }),
-        [hasRecipient, recipientAddress, token],
     );
 }
 
@@ -130,9 +94,7 @@ function AmountForm() {
     const { account: sendAccount } = useSendToken();
     const sendSearch = useSendStepSearch();
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();
-    const connections = useConnections();
 
-    const evmTransfer = EthereumTransfer;
     const solanaTransfer = useMemo(() => new SolanaTransfer(privySolanaProvider), []);
 
     const watching = useWatch({ control });
@@ -141,20 +103,18 @@ function AmountForm() {
     const networkType = token?.networkType;
 
     const hasRecipient = Boolean(to && isValidAddress(to));
-    const formSteps = useFormSteps({ token, hasRecipient, recipientAddress: to });
-    // Predictions/Perps sends to arbitrary recipients wait on backend gaps 2/3.
-    const sendSupported = isAccountSendSupported(sendAccount);
-
-    const toQueryKey = networkType === NetworkType.Ethereum ? (to?.toLowerCase() ?? '') : (to ?? '');
-    const tokenQueryKey = token ? { id: token.id, chainId: token.chainId, decimals: token.decimals } : null;
+    const formSteps = useSendFormSteps({ token, hasRecipient, recipientAddress: to });
+    const onStepClick = useSendAmountStepClick(to ?? '');
 
     const account = networkType === NetworkType.Solana ? solanaAddress : evmAddress!;
+    const tokenQueryKey = token ? { id: token.id, chainId: token.chainId, decimals: token.decimals } : null;
+    const toQueryKey = networkType === NetworkType.Ethereum ? (to?.toLowerCase() ?? '') : (to ?? '');
     const { data: availableBalance, isLoading: isLoadingAvailableBalance } = useQuery({
         queryKey: ['token-available-balance', networkType, tokenQueryKey, account],
         enabled: !!token && !!networkType,
         async queryFn() {
             if (!token || !networkType || !account) return null;
-            const transfer = resolveTransferProvider(networkType);
+            const transfer = resolveTransferProvider(networkType, solanaTransfer);
             return transfer.getAvailableBalance({
                 to: networkType === NetworkType.Solana ? SOL_ZERO_ADDRESS : ETH_ZERO_ADDRESS,
                 token,
@@ -164,75 +124,8 @@ function AmountForm() {
         },
     });
 
-    const {
-        data: estimatedGas,
-        isFetching: isEstimatingGas,
-        error: estimateGasError,
-        refetch: refetchEstimateGas,
-    } = useQuery({
-        queryKey: ['estimateGas', tokenQueryKey, networkType, toQueryKey, amount],
-        async queryFn() {
-            if (!to || !amount || !token || !networkType) return null;
-
-            switch (networkType) {
-                case NetworkType.Ethereum: {
-                    if (!isValidAddressEthereum(to)) return null;
-                    const { gas } = await getDefaultGas(config, {
-                        token: token as Token<number, Address>,
-                        to,
-                        amount,
-                    });
-                    const chain = resolveWagmiChain(token.chainId);
-                    if (!chain) return null;
-                    const price = await queryClient.ensureQueryData({
-                        queryKey: ['fungible', 'token-price', chain.id, ETH_ZERO_ADDRESS],
-                        queryFn: () => coinGeckoEndpoint.getFungibleTokenPrice(chain.id, ETH_ZERO_ADDRESS),
-                    });
-                    const rawGas = gas.toFixed(0);
-                    const formatAmount = formatEther(BigInt(rawGas));
-                    const usd = multipliedBy(price ?? 0, formatAmount).toString();
-
-                    return {
-                        amount: formatAmount,
-                        usd,
-                        symbol: chain.nativeCurrency.symbol,
-                        rawGas,
-                    };
-                }
-                case NetworkType.Solana: {
-                    if (!solanaAddress) return null;
-                    const transaction = await solanaTransfer.getTransferTransaction({
-                        amount,
-                        to: to ?? SOL_ZERO_ADDRESS,
-                        token,
-                    });
-                    const latestBlockhash = await solanaTransfer.connection.getLatestBlockhash();
-                    transaction.recentBlockhash = latestBlockhash.blockhash;
-                    transaction.feePayer = new web3.PublicKey(solanaAddress);
-                    const fee = await transaction.getEstimatedFee(solanaTransfer.connection);
-                    if (!fee) return null;
-                    const price = await coinGeckoEndpoint.getFungibleTokenPrice(
-                        solanaMainnetChain.id,
-                        SOL_ZERO_ADDRESS,
-                    );
-                    const formatAmount = removeTrailingZeros(formatLamportsToSol(fee));
-                    const usd = multipliedBy(price ?? 0, formatAmount).toString();
-
-                    return {
-                        amount: formatAmount,
-                        usd,
-                        symbol: 'SOL',
-                        rawGas: fee.toString(),
-                    };
-                }
-                default:
-                    safeUnreachable(networkType);
-                    return;
-            }
-        },
-        enabled: !!token && !!to && !!amount,
-        retry: 1,
-    });
+    const networkFee = useSendNetworkFeeQuery({ token, to: to ?? '', amount: amount ?? '' });
+    const estimatedGas = networkFee.data;
 
     const { data: validatedResult, isLoading: isValidating } = useQuery({
         queryKey: ['validate-transfer', toQueryKey, amount, tokenQueryKey, availableBalance, estimatedGas?.rawGas],
@@ -318,85 +211,20 @@ function AmountForm() {
         setInputValue(isUsd ? tokenToUsdText(tokenAmount) : tokenAmount);
     };
 
-    const resolveTransferProvider = useCallback(
-        (networkType: NetworkType) => {
-            switch (networkType) {
-                case NetworkType.Ethereum:
-                    return evmTransfer as TransferProvider;
-                case NetworkType.Solana:
-                    return solanaTransfer;
-                default:
-                    unreachable(networkType);
-            }
-        },
-        [evmTransfer, solanaTransfer],
-    );
+    const transferOnChain = useSendOnChainTransfer();
     const [{ loading: isSending }, onSubmit] = useAsyncFn(
         async (values: FormValues) => {
             try {
-                if (!evmAddress || !solanaAddress) {
-                    throw new Error('Wallet not connected');
-                }
-
+                const networkType = values.token.networkType;
                 const to = values.to;
                 const walletAddress = networkType === NetworkType.Ethereum ? evmAddress : solanaAddress;
                 const walletType = networkType === NetworkType.Ethereum ? ('evm' as const) : ('sol' as const);
-                const recipientType = values.recipient?.source
-                    ? ('social_user' as const)
-                    : ('onchain_address' as const);
 
-                captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_TRANSACTION_CALL, {
-                    txn_type: 'transfer',
-                    firefly_wallet_address: walletAddress,
-                    firefly_wallet_type: walletType,
-                    use_firefly_transfer: true,
-                    recipient_type: recipientType,
-                    recipient_social_handle: values.recipient?.handle ?? undefined,
-                });
+                captureSendCall({ values, walletAddress, walletType });
 
-                const transfer = resolveTransferProvider(networkType);
-                let connector: Awaited<ReturnType<typeof resolveEvmConnector>> = null;
-                let signingWallet: ReturnType<typeof resolveSwapEvmSigningWallet> = null;
-                if (networkType === NetworkType.Ethereum) {
-                    signingWallet = resolveSwapEvmSigningWallet(connections, evmAddress, {
-                        preferEmbedded: true,
-                    });
-                    if (signingWallet) connector = await resolveEvmConnector(evmAddress, PRIVY_CONNECTOR_ID);
-                    if (signingWallet && connector) {
-                        await switchEvmConnectorChain(connector, values.token.chainId);
-                    }
-                }
-                const hash = await transfer.transfer({
-                    token: values.token,
-                    to,
-                    amount: values.amount,
-                    connector: connector ?? undefined,
-                });
+                const hash = await transferOnChain({ token: values.token, to, amount: values.amount });
 
-                const chainId = values.token.chainId;
-
-                captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_TRANSACTION_SUBMIT_SUCCESS, {
-                    txn_type: 'transfer',
-                    txn_hash: hash,
-                    firefly_wallet_address: walletAddress,
-                    firefly_wallet_type: walletType,
-                    chain_id: chainId,
-                    target_wallet_address: to,
-                    use_firefly_transfer: true,
-                    recipient_type: recipientType,
-                    recipient_social_handle: values.recipient?.handle ?? undefined,
-                    token_symbol: values.token.symbol,
-                    token_amount: Number(values.amount),
-                });
-
-                captureWalletTelemetryEvent(WalletTelemetryEventId.WALLET_SEND_SUCCESS, {
-                    wallet_address: walletAddress,
-                    target_wallet_address: to,
-                    target_firefly_account_id: values.recipient?.fireflyId ?? undefined,
-                    amount: Number(values.amount),
-                    currency: values.token.symbol,
-                    chain_id: chainId,
-                });
+                captureSendSuccess({ values, walletAddress, walletType, amount: values.amount, hash });
 
                 recordRecentRecipient(sendAccount ?? 'tokens', {
                     address: to,
@@ -418,7 +246,7 @@ function AmountForm() {
                 });
             }
         },
-        [evmAddress, solanaAddress, connections, router, networkType, resolveTransferProvider, sendAccount, sendSearch],
+        [evmAddress, solanaAddress, router, transferOnChain, sendAccount, sendSearch],
     );
 
     // Confirm submits directly (FW-8247): no review page, and a validation that
@@ -441,31 +269,7 @@ function AmountForm() {
     return (
         <form className="flex min-h-0 w-full flex-1 flex-col" onSubmit={onConfirm}>
             <div className="-mx-4 shrink-0 px-4 py-1">
-                <FlowStepper
-                    steps={formSteps}
-                    currentIndex={3}
-                    onStepClick={(index) => {
-                        switch (index) {
-                            case 0:
-                                router.navigate({ to: RoutePath.SelectToken, search: sendSearch });
-                                return;
-                            case 1:
-                                router.navigate({ to: RoutePath.SelectNetwork, search: sendSearch });
-                                return;
-                            case 2:
-                                router.navigate({
-                                    to: RoutePath.SearchRecipients,
-                                    search: isValidAddress(to)
-                                        ? sendSearch
-                                        : {
-                                              ...sendSearch,
-                                              keyword: to || '',
-                                          },
-                                });
-                                return;
-                        }
-                    }}
-                />
+                <FlowStepper steps={formSteps} currentIndex={3} onStepClick={onStepClick} />
             </div>
             <div className="no-scrollbar -mx-px flex min-h-0 w-full grow flex-col gap-3 overflow-y-auto px-px">
                 <div className="flex w-full flex-col gap-1.5 rounded-2xl bg-ui-v2-surface-base px-4 pb-4 pt-3">
@@ -515,31 +319,11 @@ function AmountForm() {
                     </div>
                 </div>
                 <div className="flex w-full flex-col gap-2.5 px-1 pb-1">
-                    <FeeLine label={<Trans>Network Fee</Trans>}>
-                        {isEstimatingGas ? (
-                            <LoadingIcon size="sm" />
-                        ) : estimatedGas ? (
-                            <>
-                                {renderShrankPrice(formatPrice(estimatedGas.amount) ?? '-')} ${estimatedGas.symbol} ≈ $
-                                {renderShrankPrice(formatPrice(estimatedGas.usd) ?? '-')}
-                            </>
-                        ) : estimateGasError ? (
-                            <ClickableButton
-                                className="flex items-center gap-1"
-                                onClick={() => refetchEstimateGas()}
-                                type="button"
-                            >
-                                -
-                                <RefreshIcon width={14} height={14} />
-                            </ClickableButton>
-                        ) : (
-                            '-'
-                        )}
-                    </FeeLine>
-                    <FeeLine label={<Trans>Service Fee</Trans>}>
+                    <SendNetworkFeeLine fee={networkFee} />
+                    <SendFeeLine label={<Trans>Service Fee</Trans>}>
                         <Trans>Free</Trans>
-                    </FeeLine>
-                    <FeeLine label={<Trans>Est. Receive</Trans>}>
+                    </SendFeeLine>
+                    <SendFeeLine label={<Trans>Est. Receive</Trans>}>
                         {amount ? (
                             receiveUsd ? (
                                 <Trans>
@@ -553,33 +337,19 @@ function AmountForm() {
                         ) : (
                             '-'
                         )}
-                    </FeeLine>
+                    </SendFeeLine>
                 </div>
             </div>
             <div className="flex w-full shrink-0 flex-col gap-3 pt-3">
-                {/* 4 equal pills under the fee rows (Figma 2976:2893), mirroring the Transfer footer. */}
-                <div className="flex items-center justify-between gap-3">
-                    {QUICK_AMOUNT_RATES.map((rate) => (
-                        <ClickableButton
-                            key={rate}
-                            onClick={() => pickQuickAmount(rate)}
-                            loading={isLoadingAvailableBalance}
-                            onlyLoading
-                            type="button"
-                            className="h-11 flex-1 rounded-full bg-ui-v2-surface-elevated text-medium font-semibold text-ui-v2-text-primary duration-75 active:scale-95"
-                        >
-                            {rate === 1 ? <Trans>Max</Trans> : `${rate * 100}%`}
-                        </ClickableButton>
-                    ))}
-                </div>
+                <SendQuickAmounts isLoading={isLoadingAvailableBalance} onPick={pickQuickAmount} />
                 <ActionButton
-                    className="h-10 w-full rounded-lg"
+                    className="h-10 w-full flex-none rounded-lg"
                     type="submit"
                     loading={isSending}
-                    disabled={!sendSupported || !to || !amount || !token || isValidating}
+                    disabled={!to || !amount || !token || isValidating}
                 >
                     <span className="text-medium">
-                        {!sendSupported ? <Trans>Coming soon</Trans> : <Trans>Confirm</Trans>}
+                        <Trans>Confirm</Trans>
                     </span>
                 </ActionButton>
             </div>

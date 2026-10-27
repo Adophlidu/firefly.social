@@ -435,6 +435,9 @@ msgstr "Precio"
 msgid "Take profit"
 msgstr "take profit"
 
+msgid "Withdrawing and sending..."
+msgstr "Retirando y enviando..."
+
 msgid "Mark Price(USDC)"
 msgstr "Precio de Marca(USDC)"
 
@@ -458,9 +461,6 @@ msgstr "Pago con billetera de predicciones"
 
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "La orden caduca a la próxima medianoche ET ({dayEtDateText} ET)."
-
-msgid "Coming soon"
-msgstr "Próximamente"
 
 msgid "Insufficient Margin"
 msgstr "Margen insuficiente"
@@ -943,6 +943,9 @@ msgstr "Puente"
 
 msgid "Failed to switch wallet."
 msgstr "No se pudo cambiar de billetera."
+
+msgid "Select Withdraw Account"
+msgstr "Selecciona la cuenta de retiro"
 
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "Se requiere un código PIN para realizar esta acción. Actívalo en tu configuración de seguridad."
@@ -1835,6 +1838,7 @@ msgid "Your tokens"
 msgstr "Sus tokens"
 
 #. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
+#. placeholder {0}: formatPortfolioUSD(quote.availableUsd ?? 0)
 msgid "Available: {0}"
 msgstr "Disponible: {0}"
 

@@ -9,7 +9,7 @@ import { FundsNotArrivedError } from '#/constants/error.js';
 const BALANCE_READ_ATTEMPTS = 3;
 const BALANCE_READ_RETRY_MS = 4_000;
 
-interface TokenBalanceArgs {
+export interface TokenBalanceArgs {
     walletAddress: string;
     tokenAddress: string;
     chainId: number;
@@ -21,6 +21,10 @@ interface ClampAmountToDeliveredArgs extends TokenBalanceArgs {
     amount: string;
     /** The balance before leg A ran; without it the whole balance counts as delivered. */
     baseline?: bigint;
+    /** Spend the whole delivered delta instead of capping at `amount` — for sends with no client-side amount-out. */
+    uncapped?: boolean;
+    /** Balance reader override; the default is the EVM ERC-20 read, sends also deliver Solana tokens. */
+    readBalance?: (args: TokenBalanceArgs) => Promise<bigint>;
 }
 
 /** The EOA's raw balance of an ERC-20 token, read from the chain's public RPC. */
@@ -47,6 +51,8 @@ export async function clampAmountToDelivered({
     decimals,
     amount,
     baseline = 0n,
+    uncapped = false,
+    readBalance = readTokenBalance,
 }: ClampAmountToDeliveredArgs): Promise<string> {
     const parsed = parseUnits(amount, decimals);
 
@@ -54,8 +60,11 @@ export async function clampAmountToDelivered({
     let lastError: unknown;
     for (let attempt = 1; attempt <= BALANCE_READ_ATTEMPTS; attempt += 1) {
         try {
-            const delivered = (await readTokenBalance({ walletAddress, tokenAddress, chainId })) - baseline;
-            if (delivered > 0n) return formatUnits(delivered < parsed ? delivered : parsed, decimals);
+            const delivered = (await readBalance({ walletAddress, tokenAddress, chainId })) - baseline;
+            if (delivered > 0n) {
+                if (uncapped) return formatUnits(delivered, decimals);
+                return formatUnits(delivered < parsed ? delivered : parsed, decimals);
+            }
             sawNothingDelivered = true;
         } catch (error) {
             lastError = error;

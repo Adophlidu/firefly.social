@@ -21,13 +21,20 @@ export const SendTokenList = memo(function SendTokenList({
     tokens,
     showBalances,
     onSelect,
+    keyword: controlledKeyword,
+    onKeywordChange,
 }: {
     tokens: AggregatedSendToken[];
     /** The tokens account shows holdings; the whitelisted accounts show plain rows. */
     showBalances?: boolean;
     onSelect: (token: AggregatedSendToken) => void;
+    /** Controlled keyword; a page that merges remote search results owns it. */
+    keyword?: string;
+    onKeywordChange?: (keyword: string) => void;
 }) {
-    const [keyword, setKeyword] = useState('');
+    const [internalKeyword, setInternalKeyword] = useState('');
+    const keyword = controlledKeyword ?? internalKeyword;
+    const setKeyword = onKeywordChange ?? setInternalKeyword;
 
     const keywordLower = keyword.trim().toLowerCase();
     const filtered = keywordLower

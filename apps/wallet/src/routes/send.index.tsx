@@ -1,9 +1,11 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 
-import { RoutePath } from '#/components/SendTransactionModal/types.js';
+import { RoutePath, sendSearchSchema } from '#/components/SendTransactionModal/types.js';
 
 export const Route = createFileRoute('/send/')({
-    beforeLoad: () => {
-        throw redirect({ to: RoutePath.SelectToken, replace: true });
+    validateSearch: sendSearchSchema,
+    // `/send` is only an entry point; carry the account deep link through.
+    beforeLoad: ({ search }) => {
+        throw redirect({ to: RoutePath.SelectToken, search, replace: true });
     },
 });

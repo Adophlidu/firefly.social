@@ -435,6 +435,9 @@ msgstr "价格"
 msgid "Take profit"
 msgstr "止盈"
 
+msgid "Withdrawing and sending..."
+msgstr "正在提现并发送..."
+
 msgid "Mark Price(USDC)"
 msgstr "标记价格(USDC)"
 
@@ -458,9 +461,6 @@ msgstr "预测钱包支付"
 
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "订单将在下一个美东时间午夜 12 点到期({dayEtDateText})。"
-
-msgid "Coming soon"
-msgstr "即将推出"
 
 msgid "Insufficient Margin"
 msgstr "保证金不足"
@@ -942,6 +942,9 @@ msgstr "跨链桥"
 
 msgid "Failed to switch wallet."
 msgstr "切换钱包失败。"
+
+msgid "Select Withdraw Account"
+msgstr "选择出金账户"
 
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "执行此操作需要 PIN 码。请在安全设置中将其启用。"
@@ -1834,6 +1837,7 @@ msgid "Your tokens"
 msgstr "您的代币资产"
 
 #. placeholder {0}: formatPortfolioUSD(flow.availableUsd ?? 0)
+#. placeholder {0}: formatPortfolioUSD(quote.availableUsd ?? 0)
 msgid "Available: {0}"
 msgstr "可用：{0}"
 

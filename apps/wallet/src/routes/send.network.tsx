@@ -38,9 +38,16 @@ function SelectNetworkPage() {
     const { data, isLoading } = useSendAccountTokens(account);
 
     // The draft carries the symbol picked on Select Token; match its variants by
-    // the grouping key so EVM and Solana variants of a symbol never mix.
+    // the grouping key so EVM and Solana variants of a symbol never mix. Rows
+    // picked outside `useSendAccountTokens` (perps search results) carry their
+    // variants on the draft instead.
     const variants = useMemo(
-        () => (draft ? data.filter((token) => multichainTokenKey(token) === multichainTokenKey(draft)) : []),
+        () =>
+            draft
+                ? draft.variants?.length
+                    ? draft.variants
+                    : data.filter((token) => multichainTokenKey(token) === multichainTokenKey(draft))
+                : [],
         [data, draft],
     );
     const steps = useMemo(() => buildSendFlowSteps({ token: draft }), [draft]);
