@@ -405,7 +405,8 @@
     padding-inline: 0.5rem;
 }
 
-.accountTab {
+/* Nested so it outranks the shared underline tab padding. */
+.accountTabs .accountTab {
     min-width: 0;
     padding-inline: 0.25rem;
     font-size: 0.8125rem;
@@ -804,7 +805,7 @@
         padding-inline: 1rem;
     }
 
-    .accountTab {
+    .accountTabs .accountTab {
         flex: 0 0 auto;
         padding-inline: 0;
         font-size: 1rem;

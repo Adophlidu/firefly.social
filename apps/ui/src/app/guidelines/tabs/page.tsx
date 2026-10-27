@@ -1,5 +1,10 @@
 import { type GuidelineRule, RuleList, Specimen } from '#/app/guidelines/RuleList.js';
-import { SegmentedSpecimen, UnderlineSpecimen } from '#/app/guidelines/tabs/TabsSpecimens.js';
+import {
+    FilterChipSpecimen,
+    HandRolledUnderlineSpecimen,
+    SegmentedSpecimen,
+    UnderlineSpecimen,
+} from '#/app/guidelines/tabs/TabsSpecimens.js';
 import { PageHeading } from '#/components/chrome/PageHeading.js';
 import { Section } from '#/components/chrome/Section.js';
 
@@ -43,6 +48,28 @@ const RULES: readonly GuidelineRule[] = [
             </>
         ),
     },
+    {
+        title: 'A tab bar with ARIA tab semantics is TabBar',
+        detail: (
+            <>
+                When the strip needs <code>role=&quot;tab&quot;</code> and arrow-key focus, as the Perps account tabs
+                do, build it from <code>TabBar</code> and give each <code>TabBarItem</code>{' '}
+                <code>getUnderlineTabClassName(&#123; active: &apos;data-state&apos; &#125;)</code>.
+            </>
+        ),
+    },
+    {
+        title: 'What is not a tab strip',
+        detail: (
+            <>
+                Two looks stay outside these components. Filter chips, filled with the highlight color when selected,
+                narrow the content below: the search prediction status and the bracket rounds. They are toggle buttons
+                with <code>aria-pressed</code>, not navigation. An icon switch, two icon-only squares that pick an
+                alternative inside a form, follows its Figma frame: the signup QR app picker. Anything else that
+                switches views is one of the three looks above.
+            </>
+        ),
+    },
 ];
 
 export default function TabsGuidelinePage() {
@@ -65,6 +92,14 @@ export default function TabsGuidelinePage() {
                 </Specimen>
                 <Specimen verdict="do" caption='Tabs variant="subtle": a pill switcher.'>
                     <SegmentedSpecimen variant="subtle" />
+                </Specimen>
+            </Section>
+            <Section title="What is not a tab strip" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
+                <Specimen verdict="do" caption="Filter chips: toggle buttons that narrow the list below.">
+                    <FilterChipSpecimen />
+                </Specimen>
+                <Specimen verdict="dont" caption="A hand-rolled underline row: use UnderlineTabs.">
+                    <HandRolledUnderlineSpecimen />
                 </Specimen>
             </Section>
         </main>

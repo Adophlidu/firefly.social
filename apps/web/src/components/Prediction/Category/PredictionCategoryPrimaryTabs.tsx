@@ -2,14 +2,13 @@
 
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { PredictionCategoryVerticalDivider } from '@dimensiondev/ui/PredictionCategoryVerticalDivider';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { PredictionCategoryHorizontalScroll } from '#/components/Prediction/Category/PredictionCategoryHorizontalScroll.js';
 import { buildPredictionCategoryHrefForPrimary } from '#/helpers/prediction/category/buildPredictionCategoryHref.js';
-import { PREDICTION_CATEGORY_SCROLL_KEY_ATTR } from '#/helpers/prediction/category/getCategoryScrollKey.js';
 import { partitionPrimaryCategorySlugs } from '#/helpers/prediction/category/partitionCategorySlugs.js';
 import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
 import { resolvePredictionCategoryLabel } from '#/helpers/prediction/category/resolvePredictionCategoryLabel.js';
@@ -28,18 +27,15 @@ interface Props {
 function PrimaryTab({ item, isActive }: { item: PolymarketEventSlugListData; isActive: boolean }) {
     const locale = useLocale();
     return (
-        <Link
+        <UnderlineTab
+            component={Link}
             replace
+            active={isActive}
             href={buildPredictionCategoryHrefForPrimary(item)}
             onClick={() => capturePolymarketHomeCategoryClick(item.slug, item.label, 1)}
-            {...{ [PREDICTION_CATEGORY_SCROLL_KEY_ATTR]: item.slug }}
-            className={cn(
-                'flex h-12 shrink-0 items-center border-b-4 text-base font-bold transition-colors',
-                isActive ? 'border-highlight text-highlight' : 'border-transparent text-third hover:text-main',
-            )}
         >
             {resolvePredictionCategoryLabel(locale, item.label)}
-        </Link>
+        </UnderlineTab>
     );
 }
 
@@ -50,18 +46,15 @@ export const PredictionCategoryPrimaryTabs = memo<Props>(function PredictionCate
     const isBookmarkActive = context.primaryItem.slug === BOOKMARK_SLUG;
 
     return (
-        <PredictionCategoryHorizontalScroll
-            scrollActiveKey={context.primaryItem.slug}
-            className="no-scrollbar flex w-full items-center gap-5 overflow-x-auto border-b border-line px-4"
-        >
+        <UnderlineTabs size="md" sticky={false}>
             {isLogin ? (
                 <Link
                     replace
                     href={buildPredictionCategoryHrefForPrimary({ slug: BOOKMARK_SLUG } as PolymarketEventSlugListData)}
                     aria-label={t`Bookmarks`}
-                    {...{ [PREDICTION_CATEGORY_SCROLL_KEY_ATTR]: BOOKMARK_SLUG }}
+                    aria-current={isBookmarkActive ? 'page' : undefined}
                     className={cn(
-                        'flex h-12 shrink-0 items-center transition-colors',
+                        'flex h-12 shrink-0 items-center px-3 transition-colors',
                         isBookmarkActive ? 'text-warn' : 'text-third hover:text-main',
                     )}
                 >
@@ -75,10 +68,14 @@ export const PredictionCategoryPrimaryTabs = memo<Props>(function PredictionCate
             {leading.map((item) => (
                 <PrimaryTab key={item.slug} item={item} isActive={context.primaryItem.slug === item.slug} />
             ))}
-            {showDivider ? <PredictionCategoryVerticalDivider /> : null}
+            {showDivider ? (
+                <span className="flex items-center">
+                    <PredictionCategoryVerticalDivider />
+                </span>
+            ) : null}
             {main.map((item) => (
                 <PrimaryTab key={item.slug} item={item} isActive={context.primaryItem.slug === item.slug} />
             ))}
-        </PredictionCategoryHorizontalScroll>
+        </UnderlineTabs>
     );
 });

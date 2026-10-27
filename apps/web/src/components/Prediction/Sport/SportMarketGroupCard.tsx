@@ -5,6 +5,7 @@ import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { t } from '@lingui/core/macro';
@@ -346,19 +347,9 @@ function SportMarketDetailsTabsContent({
 
     return (
         <div>
-            <div className="flex h-10 items-center gap-4 border-b border-[#f5f5f5]">
+            <UnderlineTabs size="md" sticky={false} className="px-0">
                 {availableTabs.map((item) => (
-                    <button
-                        key={item}
-                        type="button"
-                        className={cn(
-                            'h-10 border-b-4 text-sm font-bold leading-6 transition-colors',
-                            activeTab === item
-                                ? 'border-highlight text-highlight'
-                                : 'border-transparent text-third hover:text-main',
-                        )}
-                        onClick={() => void setTab(item)}
-                    >
+                    <UnderlineTab key={item} active={activeTab === item} onClick={() => void setTab(item)}>
                         {item === 'order-book' ? (
                             <Trans>Order Book</Trans>
                         ) : item === 'resolution' ? (
@@ -366,9 +357,9 @@ function SportMarketDetailsTabsContent({
                         ) : (
                             <Trans>Graph</Trans>
                         )}
-                    </button>
+                    </UnderlineTab>
                 ))}
-            </div>
+            </UnderlineTabs>
             {activeTab === 'order-book' ? (
                 <div className="pt-3">
                     <PredictionMarketOrderBook market={market} platform={platform} />

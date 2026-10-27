@@ -29,7 +29,9 @@ import {
 } from '@dimensiondev/perps-react';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { getUnderlineTabClassName } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -188,28 +190,27 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
         { id: 'history' as const, label: <Trans>Trading History</Trans> },
     ];
     return (
-        <div
-            role="tablist"
-            aria-label={t`Perpetuals account`}
-            className={cn(styles.accountTabs, 'h-12 items-start border-b border-line')}
-        >
-            {tabs.map((item) => (
-                <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={tab === item.id}
-                    className={cn(
-                        styles.accountTab,
-                        'h-12 border-b-2 border-transparent font-bold leading-6 text-third outline-none focus-visible:ring-2 focus-visible:ring-highlight aria-selected:border-main aria-selected:text-main',
-                    )}
-                    onClick={() => onChange(item.id)}
-                >
-                    {item.label}
-                    {item.id === 'history' ? '' : `(${counts[item.id]})`}
-                </button>
-            ))}
-        </div>
+        <TabBar value={tab} onValueChange={(value) => onChange(value as PerpsAccountTab)}>
+            <TabBarList
+                aria-label={t`Perpetuals account`}
+                className={cn(styles.accountTabs, 'h-12 items-start border-b border-line')}
+            >
+                {tabs.map((item) => (
+                    <TabBarItem
+                        key={item.id}
+                        value={item.id}
+                        className={cn(
+                            getUnderlineTabClassName({ active: 'data-state', branded: false, size: 'md' }),
+                            styles.accountTab,
+                            'outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+                        )}
+                    >
+                        {item.label}
+                        {item.id === 'history' ? '' : `(${counts[item.id]})`}
+                    </TabBarItem>
+                ))}
+            </TabBarList>
+        </TabBar>
     );
 }
 

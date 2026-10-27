@@ -2,7 +2,7 @@
 
 import { SORTED_SEARCH_TYPE, SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { type ClubType, SearchType, type SocialSource, Source } from '@dimensiondev/enums';
-import { cn } from '@dimensiondev/utils/cn';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
@@ -77,24 +77,18 @@ export const SearchTabs = memo(function SearchTabs() {
     }, [source, searchKeyword, clubType, predictionEventsStatus]);
 
     return (
-        <nav className="no-scrollbar flex w-full gap-x-4 overflow-x-auto border-b border-line bg-primaryBottom px-4">
-            {tabs.map((tab) => {
-                const isActive = isRoutePathname(pathname, tab.link.split('?')[0] as `/${string}`);
-
-                return (
-                    <Link
-                        key={tab.link}
-                        className={cn('h-[45px] whitespace-nowrap border-b-4 font-bold leading-[45px] transition-all', {
-                            'border-transparent text-third': !isActive,
-                            'border-highlight text-highlight': isActive,
-                        })}
-                        href={tab.link}
-                        onClick={tab.onClick}
-                    >
-                        <span className="px-2 md:px-4">{tab.label}</span>
-                    </Link>
-                );
-            })}
-        </nav>
+        <UnderlineTabs size="md" sticky={false}>
+            {tabs.map((tab) => (
+                <UnderlineTab
+                    key={tab.link}
+                    component={Link}
+                    active={isRoutePathname(pathname, tab.link.split('?')[0] as `/${string}`)}
+                    href={tab.link}
+                    onClick={tab.onClick}
+                >
+                    {tab.label}
+                </UnderlineTab>
+            ))}
+        </UnderlineTabs>
     );
 });

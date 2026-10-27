@@ -14,7 +14,7 @@ import {
     Source,
     WalletProfileCategory,
 } from '@dimensiondev/enums';
-import { cn } from '@dimensiondev/utils/cn';
+import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
@@ -174,12 +174,13 @@ export function ProfileCategoryTabs({
 
     return (
         <div className="sticky top-0 z-20 mt-[-60px] flex h-[110px] items-center border-b border-lightLineSecond bg-primaryBottom px-3 pt-[60px] dark:border-line">
-            <nav className="scrollable-tab flex min-w-0 flex-1 gap-1.5">
+            <UnderlineTabs size="md" sticky={false} className="min-w-0 flex-1 border-b-0 bg-transparent px-0">
                 {categories.map(({ type, title }) => {
                     const profileUrl = getProfileUrl({ source, profileId: id, handle: id }, type, isCurrentProfile);
 
                     return type === SocialProfileCategory.TruthSocial ? (
                         <ToggleEnableButton
+                            key={type}
                             replaceUrl={getProfileUrl(
                                 { source, profileId: id, handle: id },
                                 SocialProfileCategory.Feed,
@@ -190,23 +191,19 @@ export function ProfileCategoryTabs({
                             isActive={category === type}
                         />
                     ) : (
-                        <div key={type} className="flex flex-col">
-                            <Link
-                                href={profileUrl}
-                                replace
-                                className={cn(
-                                    'flex h-[45px] items-center whitespace-nowrap px-3 font-extrabold transition-all hover:text-highlight',
-                                    category === type ? 'text-highlight' : 'text-third',
-                                )}
-                                onClick={() => handleTabClick(type)}
-                            >
-                                {title}
-                            </Link>
-                            {category === type ? <span className="h-1 w-full bg-highlight transition-all" /> : null}
-                        </div>
+                        <UnderlineTab
+                            key={type}
+                            component={Link}
+                            replace
+                            active={category === type}
+                            href={profileUrl}
+                            onClick={() => handleTabClick(type)}
+                        >
+                            {title}
+                        </UnderlineTab>
                     );
                 })}
-            </nav>
+            </UnderlineTabs>
             {category === WalletProfileCategory.Activities ? (
                 <ActivitiesFilter namespace={ActivitiesFilterNamespace.Profile} hasLimo={hasLimo} />
             ) : null}
