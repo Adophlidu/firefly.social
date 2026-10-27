@@ -1,3 +1,4 @@
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
@@ -12,9 +13,12 @@ interface Props {
 /** Shared empty state for the wallets-home tabs (Figma 2872:25105). */
 export const TabEmptyState = memo(function TabEmptyState({ message, className }: Props) {
     return (
-        <div className={cn('flex w-full flex-col items-center gap-2 px-4 pb-16 pt-20', className)}>
-            <NoDataIllustration className="size-[88px]" />
-            <p className="text-small uppercase leading-5 text-second">{message ?? <Trans>No data</Trans>}</p>
-        </div>
+        <NoResultsFallback
+            size="sm"
+            icon={<NoDataIllustration className="size-[88px]" />}
+            message={message ?? <Trans>No data</Trans>}
+            messageClassName="mt-0 text-small uppercase leading-5"
+            className={cn('w-full gap-2 px-4 pb-16 pt-20', className)}
+        />
     );
 });

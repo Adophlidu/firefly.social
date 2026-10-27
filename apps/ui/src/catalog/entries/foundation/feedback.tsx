@@ -1,5 +1,6 @@
 import '@dimensiondev/ui/FootballLoading.css';
 
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
 import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
@@ -170,13 +171,43 @@ import { Link } from '#/components/Link.js';
                 {
                     slug: 'no-results-fallback',
                     title: 'No Results Fallback',
-                    description: 'Live @dimensiondev/ui/NoResultsFallback component.',
+                    description:
+                        'Live @dimensiondev/ui/NoResultsFallback — the one empty state for a list or panel: illustration, message, optional description and action. The rules are on /ui/guidelines/empty-state.',
                     examples: [
                         {
+                            label: 'Default',
                             render: <NoResultsFallback message="There is no data available for display." />,
                             usage: `import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 
 <NoResultsFallback message="There is no data available for display." />`,
+                        },
+                        {
+                            label: 'Text only',
+                            description: 'icon={false} drops the illustration, for small cards and inline panels.',
+                            render: (
+                                <NoResultsFallback icon={false} message="No closed positions found in this wallet" />
+                            ),
+                            usage: `<NoResultsFallback icon={false} message="No closed positions found in this wallet" />`,
+                        },
+                        {
+                            label: 'With description and action',
+                            description: 'description adds a secondary line; action takes one ActionButton.',
+                            render: (
+                                <NoResultsFallback
+                                    size="sm"
+                                    message="No open orders"
+                                    description="Orders you place show up here."
+                                    action={<ActionButton size="sm">Explore markets</ActionButton>}
+                                />
+                            ),
+                            usage: `import { ActionButton } from '@dimensiondev/ui/ActionButton';
+
+<NoResultsFallback
+  size="sm"
+  message="No open orders"
+  description="Orders you place show up here."
+  action={<ActionButton size="sm">Explore markets</ActionButton>}
+/>`,
                         },
                     ],
                 },

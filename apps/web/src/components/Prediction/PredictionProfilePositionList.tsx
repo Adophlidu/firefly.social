@@ -3,6 +3,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
@@ -75,9 +76,12 @@ const getPositionItem = ({
 
 function PositionEmptyState({ message }: { message: ReactNode }) {
     return (
-        <div className="flex h-40 items-center justify-center rounded-xl bg-primaryBottom p-4">
-            <div className="max-w-[303px] text-center text-base font-semibold text-second">{message}</div>
-        </div>
+        <NoResultsFallback
+            icon={false}
+            message={message}
+            messageClassName="max-w-[303px]"
+            className="h-40 justify-center rounded-xl bg-primaryBottom p-4"
+        />
     );
 }
 

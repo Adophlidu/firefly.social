@@ -59,6 +59,13 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
                 description: 'Small non-interactive labels and unread counts: tones, soft or solid, two sizes.',
             },
             {
+                slug: 'guideline-empty-state',
+                title: 'Empty state',
+                href: '/guidelines/empty-state',
+                description:
+                    'NoResultsFallback for empty lists and panels: illustration or none, one message, one action.',
+            },
+            {
                 slug: 'guideline-icon-button',
                 title: 'Icon button',
                 href: '/guidelines/icon-button',
