@@ -3624,6 +3624,10 @@ msgstr "共有画像の準備に失敗しました。"
 msgid "Voted"
 msgstr "投票済み"
 
+#. placeholder {0}: formatRelativeTime(updatedAt, { locale: i18n.locale, now })
+msgid "Last updated: {0}"
+msgstr "最終更新：{0}"
+
 msgid "Bad response"
 msgstr "良くない回答"
 
@@ -7031,6 +7035,9 @@ msgstr "支出者"
 
 msgid "Export recovery phrase"
 msgstr "リカバリーフレーズをエクスポート"
+
+msgid "Last updated: just now"
+msgstr "最終更新：たった今"
 
 msgid "Pick a way to sign in"
 msgstr "サインイン方法を選択"

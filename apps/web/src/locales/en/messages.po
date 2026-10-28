@@ -3646,6 +3646,10 @@ msgstr "Failed to prepare the share image."
 msgid "Voted"
 msgstr "Voted"
 
+#. placeholder {0}: formatRelativeTime(updatedAt, { locale: i18n.locale, now })
+msgid "Last updated: {0}"
+msgstr "Last updated: {0}"
+
 msgid "Bad response"
 msgstr "Bad response"
 
@@ -7070,6 +7074,9 @@ msgstr "Spender"
 
 msgid "Export recovery phrase"
 msgstr "Export recovery phrase"
+
+msgid "Last updated: just now"
+msgstr "Last updated: just now"
 
 msgid "Pick a way to sign in"
 msgstr "Pick a way to sign in"

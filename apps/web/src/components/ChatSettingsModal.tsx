@@ -3,6 +3,7 @@
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { Locale, type ThemeMode } from '@dimensiondev/enums';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
+import { useInterval } from '@dimensiondev/hooks/useInterval';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { BrainIcon } from '@dimensiondev/icons/BrainIcon';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
@@ -10,6 +11,7 @@ import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { GaugeIcon } from '@dimensiondev/icons/GaugeIcon';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
+import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
@@ -22,6 +24,7 @@ import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { type ChatDefaultModel, writeChatPreferences } from '@dimensiondev/utils/chatPreferences';
 import { cn } from '@dimensiondev/utils/cn';
+import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
 import { MenuButton, MenuItem } from '@headlessui/react';
@@ -351,6 +354,44 @@ const MonthlyUsage = memo(function MonthlyUsage({ enabled }: { enabled: boolean 
     );
 });
 
+/** Refetches the quota and token usage together and shows when they last came back. */
+const UsageLastUpdated = memo(function UsageLastUpdated({ enabled }: { enabled: boolean }) {
+    const { i18n, t } = useLingui();
+    const quota = useAiQuota();
+    const usage = useChatMonthlyUsage(enabled);
+    const [now, setNow] = useState(Date.now);
+    useInterval(() => setNow(Date.now()), 30_000);
+
+    const updatedAt = Math.max(quota.dataUpdatedAt, usage.dataUpdatedAt);
+    const elapsed = Math.max(now, updatedAt) - updatedAt;
+    const isFetching = quota.isFetching || usage.isFetching;
+
+    return (
+        <div className="mt-auto flex items-center gap-1 pt-5 text-sm text-second">
+            {updatedAt ? (
+                <span>
+                    {elapsed < 60_000 ? (
+                        <Trans>Last updated: just now</Trans>
+                    ) : (
+                        <Trans>Last updated: {formatRelativeTime(updatedAt, { locale: i18n.locale, now })}</Trans>
+                    )}
+                </span>
+            ) : null}
+            <IconButton
+                icon={RefreshIcon}
+                label={t`Refresh`}
+                size="sm"
+                loading={isFetching}
+                disabled={isFetching}
+                onClick={() => {
+                    setNow(Date.now());
+                    void Promise.all([quota.refetch(), usage.refetch()]);
+                }}
+            />
+        </div>
+    );
+});
+
 interface PrivacySettingsProps {
     enabled: boolean;
     activeSessionId: string | null;
@@ -527,7 +568,7 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                             <ChatConnectionsSettings />
                         </section>
                     ) : (
-                        <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                        <section className="flex min-w-0 flex-1 flex-col overflow-y-auto px-6 py-5">
                             <h3 className="text-base font-bold text-main">
                                 <Trans>Usage</Trans>
                             </h3>
@@ -560,6 +601,7 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                             <div className="flex flex-col divide-y divide-line">
                                 <MonthlyUsage enabled={open} />
                             </div>
+                            <UsageLastUpdated enabled={open} />
                         </section>
                     )}
                 </div>

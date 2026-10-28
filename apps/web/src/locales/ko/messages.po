@@ -3624,6 +3624,10 @@ msgstr "공유 이미지 준비에 실패했습니다."
 msgid "Voted"
 msgstr "투표함"
 
+#. placeholder {0}: formatRelativeTime(updatedAt, { locale: i18n.locale, now })
+msgid "Last updated: {0}"
+msgstr "마지막 업데이트: {0}"
+
 msgid "Bad response"
 msgstr "좋지 않은 응답"
 
@@ -7031,6 +7035,9 @@ msgstr "지출자"
 
 msgid "Export recovery phrase"
 msgstr "복구 문구보내기"
+
+msgid "Last updated: just now"
+msgstr "마지막 업데이트: 방금 전"
 
 msgid "Pick a way to sign in"
 msgstr "로그인 방법 선택"

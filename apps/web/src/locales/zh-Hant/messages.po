@@ -3624,6 +3624,10 @@ msgstr "分享圖片準備失敗。"
 msgid "Voted"
 msgstr "已投票"
 
+#. placeholder {0}: formatRelativeTime(updatedAt, { locale: i18n.locale, now })
+msgid "Last updated: {0}"
+msgstr "上次更新：{0}"
+
 msgid "Bad response"
 msgstr "回答不佳"
 
@@ -7031,6 +7035,9 @@ msgstr "授權對象"
 
 msgid "Export recovery phrase"
 msgstr "匯出助記詞"
+
+msgid "Last updated: just now"
+msgstr "上次更新：剛剛"
 
 msgid "Pick a way to sign in"
 msgstr "選擇登入方式"
