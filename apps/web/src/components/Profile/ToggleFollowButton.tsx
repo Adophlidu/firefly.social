@@ -17,7 +17,6 @@ interface ToggleFollowButtonProps extends Omit<ClickableButtonProps, 'children'>
 }
 
 export const ToggleFollowButton = memo(function ToggleFollowButton({
-    ref,
     profile,
     watching,
     onClick,

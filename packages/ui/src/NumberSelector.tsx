@@ -1,8 +1,8 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
-import { Popover, Transition } from '@headlessui/react';
-import { Fragment, useMemo, useRef } from 'react';
+import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
+import { useMemo, useRef } from 'react';
 
 interface NumberSelectorProps {
     value: number;
@@ -37,7 +37,7 @@ export function NumberSelector({ value, label, numbers, onChange, className, dis
                 }
                 return (
                     <>
-                        <Popover.Button
+                        <PopoverButton
                             disabled={disabled}
                             className={cn(
                                 'bg-lightBg w-full rounded-md border border-transparent px-2 py-1.5 md:rounded-2xl md:px-3 md:py-2.5',
@@ -54,38 +54,29 @@ export function NumberSelector({ value, label, numbers, onChange, className, dis
                                     className={cn('text-second', open ? 'rotate-180' : '')}
                                 />
                             </div>
-                        </Popover.Button>
-                        <Transition
-                            as={Fragment}
-                            enter="transition ease-out duration-200"
-                            enterFrom="opacity-0 translate-y-1"
-                            enterTo="opacity-100"
-                            leave="transition ease-in duration-150"
-                            leaveFrom="opacity-100"
-                            leaveTo="opacity-0 translate-y-1"
+                        </PopoverButton>
+                        <PopoverPanel
+                            className="bg-lightBottom text-medium shadow-popover dark:border-line dark:bg-darkBottom absolute bottom-full right-0 flex max-h-[200px] w-full -translate-y-2 flex-col gap-2 overflow-y-auto rounded-lg py-3 transition duration-200 ease-out data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[closed]:duration-150 data-[closed]:ease-in md:max-h-[300px] dark:border dark:shadow-none"
+                            transition
+                            ref={panelRef}
                         >
-                            <Popover.Panel
-                                className="bg-lightBottom text-medium shadow-popover dark:border-line dark:bg-darkBottom absolute bottom-full right-0 flex max-h-[200px] w-full -translate-y-2 flex-col gap-2 overflow-y-auto rounded-lg py-3 md:max-h-[300px] dark:border dark:shadow-none"
-                                ref={panelRef}
-                            >
-                                {options.map((option) => (
-                                    <ClickableButton
-                                        key={option}
-                                        className={cn(
-                                            'text-lightMain h-6 cursor-pointer text-center text-base font-bold leading-6',
-                                            value === option ? 'bg-lightBg' : '',
-                                        )}
-                                        onClick={() => {
-                                            onChange(option);
-                                            close();
-                                        }}
-                                        aria-label={`Select ${label} ${option}`}
-                                    >
-                                        {option}
-                                    </ClickableButton>
-                                ))}
-                            </Popover.Panel>
-                        </Transition>
+                            {options.map((option) => (
+                                <ClickableButton
+                                    key={option}
+                                    className={cn(
+                                        'text-lightMain h-6 cursor-pointer text-center text-base font-bold leading-6',
+                                        value === option ? 'bg-lightBg' : '',
+                                    )}
+                                    onClick={() => {
+                                        onChange(option);
+                                        close();
+                                    }}
+                                    aria-label={`Select ${label} ${option}`}
+                                >
+                                    {option}
+                                </ClickableButton>
+                            ))}
+                        </PopoverPanel>
                     </>
                 );
             }}

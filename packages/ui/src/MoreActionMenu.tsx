@@ -2,9 +2,9 @@
 
 import { Tooltip, type TooltipProps } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
-import { Menu, MenuButton, type MenuButtonProps, type MenuProps, Transition } from '@headlessui/react';
+import { Menu, MenuButton, type MenuButtonProps, type MenuProps } from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
-import { type ElementType, Fragment, type MouseEvent, type ReactNode, useEffect } from 'react';
+import { cloneElement, type ElementType, isValidElement, type MouseEvent, type ReactNode, useEffect } from 'react';
 
 export interface MoreActionMenuRenderContext {
     open: boolean;
@@ -26,8 +26,9 @@ export interface MoreActionMenuProps extends Omit<MenuProps<'div' | 'span'>, 'ch
     menuOnClick?: (event: MouseEvent) => void;
     disabled?: boolean;
     /**
-     * When `true` (default), the panel is wrapped in the standard `Transition`.
-     * Set to `false` if the panel uses `MenuItems transition` or supplies its own `Transition`.
+     * When `true` (default), the panel child gets the `MenuItems` `transition` prop
+     * plus the standard fade/scale classes. Set to `false` if the panel supplies
+     * its own transition.
      */
     useTransition?: boolean;
     /** @deprecated use buttonProps.className */
@@ -79,6 +80,15 @@ function renderPanelChildren(children: MoreActionMenuProps['children'], ctx: Mor
     }
     return children;
 }
+
+interface TransitionPanelProps {
+    className?: string;
+    transition?: boolean;
+}
+
+/** `data-[closed]` is the enter-from/leave-to state; the base classes are the resting state. */
+const PANEL_TRANSITION_CLASS =
+    'transform-gpu transition ease-out duration-100 data-[closed]:ease-in data-[closed]:duration-75 data-[closed]:scale-95 data-[closed]:opacity-0';
 
 export function MoreActionMenu({
     disabled,
@@ -138,21 +148,17 @@ export function MoreActionMenu({
         <Menu as={menuAs} className={cn('relative', className, menuClassName)} onClick={menuOnClick}>
             {({ open, close }) => {
                 const ctx: MoreActionMenuRenderContext = { open, close };
-                const panel = useTransition ? (
-                    <Transition
-                        as={Fragment}
-                        enter="transition ease-out duration-100"
-                        enterFrom="transform-gpu opacity-0 scale-95"
-                        enterTo="transform-gpu opacity-100 scale-100"
-                        leave="transition ease-in duration-75"
-                        leaveFrom="transform-gpu opacity-100 scale-100"
-                        leaveTo="transform-gpu opacity-0 scale-95"
-                    >
-                        {renderPanelChildren(children, ctx)}
-                    </Transition>
-                ) : (
-                    renderPanelChildren(children, ctx)
-                );
+                const panelChildren = renderPanelChildren(children, ctx);
+                // The `transition` prop on `MenuItems` animates via data attributes
+                // instead of the legacy `Transition` wrapper, whose ref guard throws
+                // when the panel child happens to render null on the open commit.
+                const panel =
+                    useTransition && isValidElement<TransitionPanelProps>(panelChildren)
+                        ? cloneElement(panelChildren, {
+                              transition: true,
+                              className: cn(PANEL_TRANSITION_CLASS, panelChildren.props.className),
+                          })
+                        : panelChildren;
 
                 const trigger = (
                     <MenuButton
