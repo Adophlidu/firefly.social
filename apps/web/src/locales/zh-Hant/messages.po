@@ -404,9 +404,6 @@ msgstr "{0} 位正在收聽"
 msgid "No trades found"
 msgstr "未找到交易紀錄"
 
-msgid "Failed to load the connection."
-msgstr "無法載入連接狀態。"
-
 msgid "Expand"
 msgstr "展開"
 
@@ -992,6 +989,10 @@ msgstr "保證金不足。"
 
 msgid "I understand"
 msgstr "我明白了"
+
+#. placeholder {0}: info.label
+msgid "Connect {0}"
+msgstr "連接 {0}"
 
 msgid "Overview"
 msgstr "總覽"
@@ -2076,6 +2077,9 @@ msgstr "抱歉，需透過Orb授予編輯權限方可繼續。"
 msgid "Info"
 msgstr "資訊"
 
+msgid "Manage the chats you archived or shared, and the data Firefly AI keeps for you."
+msgstr "管理你封存或分享的對話，以及 Firefly AI 為你保存的資料。"
+
 msgid "View match"
 msgstr "查看比賽"
 
@@ -2287,6 +2291,9 @@ msgstr "日"
 
 msgid "Non-sanctioned address found."
 msgstr "非黑名單地址。"
+
+msgid "Connect Telegram"
+msgstr "連接 Telegram"
 
 msgid "Anonymous"
 msgstr "匿名"
@@ -5503,6 +5510,9 @@ msgstr "全部取消"
 msgid "Verified by Farcaster"
 msgstr "由 Farcaster 驗證"
 
+msgid "Export data"
+msgstr "匯出資料"
+
 msgid "Trade unliked."
 msgstr "已取消按讚交易動態。"
 
@@ -5812,9 +5822,6 @@ msgstr "在 {3} 上回覆 <0>@{0}</0>、<1>@{1}</1> 及 <2>其他{2}人</2>"
 
 msgid "What is driving its price lately?"
 msgstr "最近是什麼在推動它的價格？"
-
-msgid "Not connected"
-msgstr "未連接"
 
 msgid "Follow Back"
 msgstr "回追"
@@ -6659,6 +6666,9 @@ msgstr "只有被提及的帳號才能回覆此貼文。"
 
 msgid "Tue"
 msgstr "二"
+
+msgid "Exporting data is still in the works. Stay tuned."
+msgstr "匯出資料功能仍在開發中，敬請期待。"
 
 msgid "Oracle Price"
 msgstr "預言機價格"

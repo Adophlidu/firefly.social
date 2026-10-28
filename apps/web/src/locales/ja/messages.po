@@ -404,9 +404,6 @@ msgstr "{0} 人が聴いています"
 msgid "No trades found"
 msgstr "取引が見つかりません"
 
-msgid "Failed to load the connection."
-msgstr "接続情報を読み込めませんでした。"
-
 msgid "Expand"
 msgstr "展開"
 
@@ -992,6 +989,10 @@ msgstr "証拠金が不足しています。"
 
 msgid "I understand"
 msgstr "了解しました"
+
+#. placeholder {0}: info.label
+msgid "Connect {0}"
+msgstr "{0} を接続"
 
 msgid "Overview"
 msgstr "概要"
@@ -2076,6 +2077,9 @@ msgstr "申し訳ありません。続行するには Orb からの編集権限�
 msgid "Info"
 msgstr "情報"
 
+msgid "Manage the chats you archived or shared, and the data Firefly AI keeps for you."
+msgstr "アーカイブ・共有したチャットと、Firefly AI が保存しているデータを管理します。"
+
 msgid "View match"
 msgstr "試合を表示"
 
@@ -2287,6 +2291,9 @@ msgstr "日"
 
 msgid "Non-sanctioned address found."
 msgstr "制裁対象外のアドレスが検出されました。"
+
+msgid "Connect Telegram"
+msgstr "Telegram を接続"
 
 msgid "Anonymous"
 msgstr "匿名"
@@ -5503,6 +5510,9 @@ msgstr "すべてキャンセル"
 msgid "Verified by Farcaster"
 msgstr "Farcaster による認証済み"
 
+msgid "Export data"
+msgstr "データをエクスポート"
+
 msgid "Trade unliked."
 msgstr "取引のいいねを取り消しました。"
 
@@ -5812,9 +5822,6 @@ msgstr "{3} で <0>@{0}</0>、<1>@{1}</1>、<2>@{2}</2> に返信中"
 
 msgid "What is driving its price lately?"
 msgstr "最近の価格の動きの要因は？"
-
-msgid "Not connected"
-msgstr "未連携"
 
 msgid "Follow Back"
 msgstr "フォローバック"
@@ -6659,6 +6666,9 @@ msgstr "メンションされたプロフィールのみがこの投稿にコメ
 
 msgid "Tue"
 msgstr "火"
+
+msgid "Exporting data is still in the works. Stay tuned."
+msgstr "データのエクスポートは現在準備中です。もうしばらくお待ちください。"
 
 msgid "Oracle Price"
 msgstr "オラクル価格"

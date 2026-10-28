@@ -408,9 +408,6 @@ msgstr "{0} oyentes"
 msgid "No trades found"
 msgstr "No se encontraron operaciones"
 
-msgid "Failed to load the connection."
-msgstr "No se pudo cargar la conexión."
-
 msgid "Expand"
 msgstr "Expandir"
 
@@ -999,6 +996,10 @@ msgstr "Margen insuficiente."
 
 msgid "I understand"
 msgstr "Entiendo"
+
+#. placeholder {0}: info.label
+msgid "Connect {0}"
+msgstr "Conectar {0}"
 
 msgid "Overview"
 msgstr "Resumen"
@@ -2088,6 +2089,9 @@ msgstr "Lo sentimos, es necesario otorgar permiso de edición desde Orb para con
 msgid "Info"
 msgstr "Información"
 
+msgid "Manage the chats you archived or shared, and the data Firefly AI keeps for you."
+msgstr "Administra los chats que archivaste o compartiste y los datos que Firefly AI guarda sobre ti."
+
 msgid "View match"
 msgstr "Ver partido"
 
@@ -2300,6 +2304,9 @@ msgstr "Dom"
 
 msgid "Non-sanctioned address found."
 msgstr "Dirección no sancionada encontrada."
+
+msgid "Connect Telegram"
+msgstr "Conectar Telegram"
 
 msgid "Anonymous"
 msgstr "Anónimo"
@@ -5539,6 +5546,9 @@ msgstr "Cancelar todo"
 msgid "Verified by Farcaster"
 msgstr "Verificado por Farcaster"
 
+msgid "Export data"
+msgstr "Exportar datos"
+
 msgid "Trade unliked."
 msgstr "Ya no me gusta la operación."
 
@@ -5849,9 +5859,6 @@ msgstr "Respondiendo a <0>@{0}</0>, <1>@{1}</1> y <2>@{2}</2> en {3}"
 
 msgid "What is driving its price lately?"
 msgstr "¿Qué está impulsando su precio últimamente?"
-
-msgid "Not connected"
-msgstr "No conectado"
 
 msgid "Follow Back"
 msgstr "Seguir de vuelta"
@@ -6697,6 +6704,9 @@ msgstr "Solo los perfiles mencionados pueden comentar esta publicación."
 
 msgid "Tue"
 msgstr "Mar"
+
+msgid "Exporting data is still in the works. Stay tuned."
+msgstr "La exportación de datos aún está en desarrollo. Estate atento."
 
 msgid "Oracle Price"
 msgstr "Precio del oráculo"

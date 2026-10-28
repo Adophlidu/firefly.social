@@ -19,6 +19,7 @@ import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeModal } from '#/components/ChatRedeemCodeModal.js';
 import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
 import { type AiQuota, resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
+import { enqueueInfoMessage } from '#/helpers/enqueueMessage.js';
 import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 
 interface ChatSettingsModalProps {
@@ -133,6 +134,9 @@ const PrivacySettings = memo(function PrivacySettings({
             <h3 className="text-base font-bold text-main">
                 <Trans>Privacy</Trans>
             </h3>
+            <p className="pt-1 text-sm text-second">
+                <Trans>Manage the chats you archived or shared, and the data Firefly AI keeps for you.</Trans>
+            </p>
             <div className="flex flex-col divide-y divide-line">
                 <SettingsRow label={<Trans>Archived chats</Trans>}>
                     <ActionButton
@@ -152,6 +156,15 @@ const PrivacySettings = memo(function PrivacySettings({
                         onClick={() => setList('shared')}
                     >
                         <Trans>Manage</Trans>
+                    </ActionButton>
+                </SettingsRow>
+                <SettingsRow label={<Trans>Export data</Trans>}>
+                    <ActionButton
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => enqueueInfoMessage(t`Exporting data is still in the works. Stay tuned.`)}
+                    >
+                        <Trans>Export data</Trans>
                     </ActionButton>
                 </SettingsRow>
             </div>

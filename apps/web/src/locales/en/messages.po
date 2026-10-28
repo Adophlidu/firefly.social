@@ -407,9 +407,6 @@ msgstr "{0} listening"
 msgid "No trades found"
 msgstr "No trades found"
 
-msgid "Failed to load the connection."
-msgstr "Failed to load the connection."
-
 msgid "Expand"
 msgstr "Expand"
 
@@ -998,6 +995,10 @@ msgstr "Insufficient margin."
 
 msgid "I understand"
 msgstr "I understand"
+
+#. placeholder {0}: info.label
+msgid "Connect {0}"
+msgstr "Connect {0}"
 
 msgid "Overview"
 msgstr "Overview"
@@ -2087,6 +2088,9 @@ msgstr "Sorry, give edit permission from Orb is necessary to continue."
 msgid "Info"
 msgstr "Info"
 
+msgid "Manage the chats you archived or shared, and the data Firefly AI keeps for you."
+msgstr "Manage the chats you archived or shared, and the data Firefly AI keeps for you."
+
 msgid "View match"
 msgstr "View match"
 
@@ -2299,6 +2303,9 @@ msgstr "Sun"
 
 msgid "Non-sanctioned address found."
 msgstr "Non-sanctioned address found."
+
+msgid "Connect Telegram"
+msgstr "Connect Telegram"
 
 msgid "Anonymous"
 msgstr "Anonymous"
@@ -5538,6 +5545,9 @@ msgstr "Cancel all"
 msgid "Verified by Farcaster"
 msgstr "Verified by Farcaster"
 
+msgid "Export data"
+msgstr "Export data"
+
 msgid "Trade unliked."
 msgstr "Trade unliked."
 
@@ -5848,9 +5858,6 @@ msgstr "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>@{2}</2> on {3}"
 
 msgid "What is driving its price lately?"
 msgstr "What is driving its price lately?"
-
-msgid "Not connected"
-msgstr "Not connected"
 
 msgid "Follow Back"
 msgstr "Follow Back"
@@ -6696,6 +6703,9 @@ msgstr "Only mentioned profiles can comment on this post."
 
 msgid "Tue"
 msgstr "Tue"
+
+msgid "Exporting data is still in the works. Stay tuned."
+msgstr "Exporting data is still in the works. Stay tuned."
 
 msgid "Oracle Price"
 msgstr "Oracle Price"

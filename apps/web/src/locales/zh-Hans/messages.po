@@ -404,9 +404,6 @@ msgstr "{0} 位正在收听"
 msgid "No trades found"
 msgstr "暂无成交"
 
-msgid "Failed to load the connection."
-msgstr "无法加载连接状态。"
-
 msgid "Expand"
 msgstr "展开"
 
@@ -992,6 +989,10 @@ msgstr "保证金不足。"
 
 msgid "I understand"
 msgstr "我已知悉"
+
+#. placeholder {0}: info.label
+msgid "Connect {0}"
+msgstr "连接 {0}"
 
 msgid "Overview"
 msgstr "概览"
@@ -2076,6 +2077,9 @@ msgstr "抱歉，需通过Orb授予编辑权限方可继续。"
 msgid "Info"
 msgstr "信息"
 
+msgid "Manage the chats you archived or shared, and the data Firefly AI keeps for you."
+msgstr "管理你归档或分享的对话，以及 Firefly AI 为你保存的数据。"
+
 msgid "View match"
 msgstr "查看比赛"
 
@@ -2287,6 +2291,9 @@ msgstr "日"
 
 msgid "Non-sanctioned address found."
 msgstr "非黑名单地址。"
+
+msgid "Connect Telegram"
+msgstr "连接 Telegram"
 
 msgid "Anonymous"
 msgstr "匿名"
@@ -5503,6 +5510,9 @@ msgstr "全部取消"
 msgid "Verified by Farcaster"
 msgstr "由 Farcaster 验证"
 
+msgid "Export data"
+msgstr "导出数据"
+
 msgid "Trade unliked."
 msgstr "已取消点赞交易动态。"
 
@@ -5812,9 +5822,6 @@ msgstr "在{3}上回复 <0>@{0}</0>，<1>@{1}</1> 和 <2>@{2} </2>"
 
 msgid "What is driving its price lately?"
 msgstr "最近是什么在推动它的价格？"
-
-msgid "Not connected"
-msgstr "未连接"
 
 msgid "Follow Back"
 msgstr "回关"
@@ -6659,6 +6666,9 @@ msgstr "只有被提及的账号才能评论此帖子。"
 
 msgid "Tue"
 msgstr "二"
+
+msgid "Exporting data is still in the works. Stay tuned."
+msgstr "导出数据功能还在开发中，敬请期待。"
 
 msgid "Oracle Price"
 msgstr "预言机价格"

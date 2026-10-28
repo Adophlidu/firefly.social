@@ -8,9 +8,10 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
 import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
 
-const { quota, invalidateAiQuota } = vi.hoisted(() => ({
+const { quota, invalidateAiQuota, enqueueInfoMessage } = vi.hoisted(() => ({
     quota: { data: undefined as unknown, error: null as unknown, isLoading: false, refetch: vi.fn() },
     invalidateAiQuota: vi.fn(),
+    enqueueInfoMessage: vi.fn(),
 }));
 
 vi.mock('@lingui/react/macro', () => ({
@@ -29,6 +30,7 @@ vi.mock('#/components/ChatConnectionsSettings.js', () => ({
     ChatConnectionsSettings: () => 'connections-section',
 }));
 vi.mock('#/components/ChatSharedLinks.js', () => ({ ChatSharedLinks: () => 'shared-section' }));
+vi.mock('#/helpers/enqueueMessage.js', () => ({ enqueueInfoMessage }));
 vi.mock('#/hooks/useChatAccess.js', () => ({ useAiQuota: () => quota, invalidateAiQuota }));
 vi.mock('#/components/ChatArchivedSessions.js', () => ({
     ChatArchivedSessions: ({
@@ -138,5 +140,13 @@ describe('ChatSettingsModal', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Back' }));
         expect(screen.queryByText('shared-section')).toBeNull();
         expect(screen.getByRole('button', { name: 'Manage archived chats' })).toBeTruthy();
+    });
+
+    test('says exporting data is not ready yet', () => {
+        renderModal();
+        fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Export data' }));
+        expect(enqueueInfoMessage).toHaveBeenCalledWith(expect.stringMatching(/still in the works/));
     });
 });

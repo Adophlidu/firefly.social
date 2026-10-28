@@ -404,9 +404,6 @@ msgstr "{0}명이 듣는 중"
 msgid "No trades found"
 msgstr "거래 내역 없음"
 
-msgid "Failed to load the connection."
-msgstr "연결 정보를 불러오지 못했습니다."
-
 msgid "Expand"
 msgstr "펼치기"
 
@@ -992,6 +989,10 @@ msgstr "마진이 부족합니다."
 
 msgid "I understand"
 msgstr "이해했습니다"
+
+#. placeholder {0}: info.label
+msgid "Connect {0}"
+msgstr "{0} 연결"
 
 msgid "Overview"
 msgstr "개요"
@@ -2076,6 +2077,9 @@ msgstr "죄송합니다. 계속하려면 Orb에서 편집 권한을 부여해야
 msgid "Info"
 msgstr "정보"
 
+msgid "Manage the chats you archived or shared, and the data Firefly AI keeps for you."
+msgstr "보관하거나 공유한 채팅과 Firefly AI가 보관 중인 데이터를 관리하세요."
+
 msgid "View match"
 msgstr "경기 보기"
 
@@ -2287,6 +2291,9 @@ msgstr "일"
 
 msgid "Non-sanctioned address found."
 msgstr "제재 대상이 아닌 주소가 발견되었습니다."
+
+msgid "Connect Telegram"
+msgstr "Telegram 연결"
 
 msgid "Anonymous"
 msgstr "익명"
@@ -5503,6 +5510,9 @@ msgstr "모두 취소"
 msgid "Verified by Farcaster"
 msgstr "Farcaster 인증"
 
+msgid "Export data"
+msgstr "데이터 내보내기"
+
 msgid "Trade unliked."
 msgstr "거래 좋아요가 취소되었습니다."
 
@@ -5812,9 +5822,6 @@ msgstr "{3}에서 <0>@{0}</0>, <1>@{1}</1> 및 <2>@{2}</2>에게 답글 중"
 
 msgid "What is driving its price lately?"
 msgstr "최근 가격 변동의 원인은 무엇인가요?"
-
-msgid "Not connected"
-msgstr "연결되지 않음"
 
 msgid "Follow Back"
 msgstr "맞팔로우"
@@ -6659,6 +6666,9 @@ msgstr "멘션된 프로필만 이 게시물에 댓글을 달 수 있습니다."
 
 msgid "Tue"
 msgstr "화"
+
+msgid "Exporting data is still in the works. Stay tuned."
+msgstr "데이터 내보내기는 아직 준비 중입니다. 조금만 기다려 주세요."
 
 msgid "Oracle Price"
 msgstr "오라클 가격"

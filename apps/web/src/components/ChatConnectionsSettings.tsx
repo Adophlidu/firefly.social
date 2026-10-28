@@ -3,8 +3,11 @@
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
+import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
+import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -13,40 +16,30 @@ import { useQuery } from '@tanstack/react-query';
 import { memo, type ReactNode, useState } from 'react';
 
 import { CredentialDetail } from '#/components/ChatCredentialsPanel.js';
-import { openAndWaitForCloseDisconnectFireflyAccountModal } from '#/controllers/openDisconnectFireflyAccountModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { formatAccountFromConnections } from '#/helpers/formatAccountFromConnections.js';
 import { invalidateChatCredentials, useChatCredentials } from '#/hooks/useChatCredentials.js';
-import {
-    type CredentialProviderInfo,
-    deleteChatCredential,
-    type StoredCredential,
-} from '#/providers/firefly/agent/ChatCredentialsApi.js';
+import { type CredentialProviderInfo } from '#/providers/firefly/agent/ChatCredentialsApi.js';
 import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
-import { formatThirdPartyProfileName } from '#/providers/lens/formatThirdPartyProfileName.js';
 import { startThirdPartyAuth } from '#/services/startThirdPartyAuth.js';
 
-/** One connection: icon, name and status on the left, the action on the right. */
-function ConnectionCard({
-    icon,
-    title,
-    status,
-    action,
-}: {
-    icon: ReactNode;
-    title: ReactNode;
-    status: ReactNode;
-    action: ReactNode;
-}) {
+/** One connection row, styled like a memory: icon, name, then a check once connected or the action. */
+function ConnectionRow({ icon, title, action }: { icon: ReactNode; title: ReactNode; action: ReactNode }) {
     return (
-        <div className="flex items-center gap-3 rounded-lg border border-line px-3 py-2">
+        <li className="-mx-3 flex min-h-12 items-center gap-3 rounded-xl px-3 py-1.5 hover:bg-lightBg">
             {icon}
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-medium font-bold text-main">{title}</span>
-                {status}
-            </div>
-            {action}
-        </div>
+            <span className="min-w-0 flex-1 truncate text-medium text-main">{title}</span>
+            <div className="flex shrink-0 items-center">{action}</div>
+        </li>
+    );
+}
+
+function ConnectedMark() {
+    const { t } = useLingui();
+    return (
+        <span className="flex size-8 items-center justify-center text-success" role="img" aria-label={t`Connected`}>
+            <CheckIcon width={20} height={20} aria-hidden />
+        </span>
     );
 }
 
@@ -56,6 +49,7 @@ function ConnectionCard({
  * the same memory and usage.
  */
 const TelegramConnection = memo(function TelegramConnection() {
+    const { t } = useLingui();
     const { data, error, isLoading, refetch } = useQuery({
         queryKey: ['chat-telegram-connection'],
         queryFn: ({ signal }) => getAllConnections(signal),
@@ -72,94 +66,66 @@ const TelegramConnection = memo(function TelegramConnection() {
         }
     }, []);
 
-    const [{ loading: disconnecting }, disconnect] = useAsyncFn(async () => {
-        if (!account) return;
-        await openAndWaitForCloseDisconnectFireflyAccountModal({ account });
-        await refetch();
-    }, [account, refetch]);
-
     return (
-        <ConnectionCard
-            icon={<TelegramIcon width={40} height={40} className="shrink-0" />}
+        <ConnectionRow
+            icon={<TelegramIcon width={28} height={28} className="shrink-0" />}
             title={<Trans>Telegram</Trans>}
-            status={
-                isLoading ? null : account ? (
-                    <span className="truncate text-sm text-second">{formatThirdPartyProfileName(account.profile)}</span>
-                ) : error ? (
-                    <span className="text-sm text-danger">
-                        <Trans>Failed to load the connection.</Trans>
-                    </span>
-                ) : (
-                    <span className="text-sm text-second">
-                        <Trans>Not connected</Trans>
-                    </span>
-                )
-            }
             action={
                 isLoading ? (
                     <LoadingIcon className="text-second" />
                 ) : error ? (
-                    <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
-                        <Trans>Retry</Trans>
-                    </ActionButton>
+                    <IconButton
+                        icon={RefreshIcon}
+                        label={t`Retry`}
+                        className="text-second"
+                        onClick={() => void refetch()}
+                    />
                 ) : account ? (
-                    <ActionButton size="sm" variant="secondary" loading={disconnecting} onClick={disconnect}>
-                        <Trans>Disconnect</Trans>
-                    </ActionButton>
+                    <ConnectedMark />
                 ) : (
-                    <ActionButton size="sm" loading={connecting} onClick={connect}>
-                        <Trans>Connect</Trans>
-                    </ActionButton>
+                    <IconButton
+                        icon={LinkIcon}
+                        label={t`Connect Telegram`}
+                        className="text-second"
+                        loading={connecting}
+                        onClick={connect}
+                    />
                 )
             }
         />
     );
 });
 
-/** An API key provider (e.g. OKX): connecting opens its key form, disconnecting revokes the key right away. */
+/** An API key provider (e.g. OKX): connecting opens its key form. */
 const CredentialConnection = memo(function CredentialConnection({
     info,
-    existing,
+    connected,
     onConnect,
 }: {
     info: CredentialProviderInfo;
-    existing: StoredCredential | null;
+    connected: boolean;
     onConnect: () => void;
 }) {
-    const [{ loading: disconnecting }, disconnect] = useAsyncFn(async () => {
-        try {
-            await deleteChatCredential(info.provider);
-            invalidateChatCredentials();
-        } catch (error) {
-            enqueueMessageFromError(error, <Trans>Could not disconnect. Try again.</Trans>);
-        }
-    }, [info.provider]);
-
-    // Stored fields come back masked, so the first one is safe to show.
-    const maskedKey = existing ? Object.values(existing.fields)[0] : undefined;
+    const { t } = useLingui();
 
     return (
-        <ConnectionCard
+        <ConnectionRow
             icon={
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-lightBg text-main">
-                    <KeyIcon width={20} height={20} aria-hidden />
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-lightBg text-main">
+                    <KeyIcon width={16} height={16} aria-hidden />
                 </span>
             }
             title={info.label}
-            status={
-                <span className="truncate text-sm text-second">
-                    {existing ? (maskedKey ?? <Trans>Connected</Trans>) : <Trans>Not connected</Trans>}
-                </span>
-            }
             action={
-                existing ? (
-                    <ActionButton size="sm" variant="secondary" loading={disconnecting} onClick={disconnect}>
-                        <Trans>Disconnect</Trans>
-                    </ActionButton>
+                connected ? (
+                    <ConnectedMark />
                 ) : (
-                    <ActionButton size="sm" onClick={onConnect}>
-                        <Trans>Connect</Trans>
-                    </ActionButton>
+                    <IconButton
+                        icon={LinkIcon}
+                        label={t`Connect ${info.label}`}
+                        className="text-second"
+                        onClick={onConnect}
+                    />
                 )
             }
         />
@@ -215,32 +181,32 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
                 </Trans>
             </p>
 
-            <div className="mt-4 flex flex-col gap-3">
+            <ul className="flex flex-col gap-0.5 pt-2">
                 <TelegramConnection />
                 {isLoading ? (
-                    <div className="flex items-center justify-center py-4">
+                    <li className="flex items-center justify-center py-4">
                         <LoadingIcon className="text-second" />
-                    </div>
+                    </li>
                 ) : error ? (
-                    <div className="flex items-center justify-between gap-3 py-2">
+                    <li className="flex items-center justify-between gap-3 py-2">
                         <span className="text-sm text-danger">
                             <Trans>Failed to load API keys.</Trans>
                         </span>
                         <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
                             <Trans>Retry</Trans>
                         </ActionButton>
-                    </div>
+                    </li>
                 ) : (
                     providers.map((info) => (
                         <CredentialConnection
                             key={info.provider}
                             info={info}
-                            existing={credentials.find((entry) => entry.provider === info.provider) ?? null}
+                            connected={credentials.some((entry) => entry.provider === info.provider)}
                             onConnect={() => setFormProvider(info.provider)}
                         />
                     ))
                 )}
-            </div>
+            </ul>
         </div>
     );
 });
