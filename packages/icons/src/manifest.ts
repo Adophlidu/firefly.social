@@ -19,6 +19,7 @@ import { AttachmentIcon } from '#/AttachmentIcon.js';
 import { BanknoteIcon } from '#/BanknoteIcon.js';
 import { BlockIcon } from '#/BlockIcon.js';
 import { BookmarkIcon } from '#/BookmarkIcon.js';
+import { BrainIcon } from '#/BrainIcon.js';
 import { BrowseIcon } from '#/BrowseIcon.js';
 import { BuybackIcon } from '#/BuybackIcon.js';
 import { CalendarIcon } from '#/CalendarIcon.js';
@@ -86,6 +87,7 @@ import { FireflyAiIcon } from '#/FireflyAiIcon.js';
 import { FireIcon } from '#/FireIcon.js';
 import { FlagIcon } from '#/FlagIcon.js';
 import { GachaIcon } from '#/GachaIcon.js';
+import { GaugeIcon } from '#/GaugeIcon.js';
 import { GifIcon } from '#/GifIcon.js';
 import { GiftIcon } from '#/GiftIcon.js';
 import { GlobeIcon } from '#/GlobeIcon.js';
@@ -296,6 +298,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
     },
     { name: 'block', component: BlockIcon, source: 'firefly', category: 'status', keywords: ['ban', 'forbidden'] },
     { name: 'bookmark', component: BookmarkIcon, source: 'firefly', category: 'navigation', keywords: [] },
+    {
+        name: 'brain',
+        component: BrainIcon,
+        source: 'firefly',
+        category: 'system',
+        keywords: ['memory', 'mind', 'think', 'ai'],
+    },
     {
         name: 'browse',
         component: BrowseIcon,
@@ -714,6 +723,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         figma: 'icon/Gacha',
         category: 'commerce',
         keywords: ['blind box'],
+    },
+    {
+        name: 'gauge',
+        component: GaugeIcon,
+        source: 'firefly',
+        category: 'system',
+        keywords: ['speedometer', 'usage', 'quota', 'dashboard', 'meter'],
     },
     { name: 'gif', component: GifIcon, source: 'figma', figma: 'icon/gif', category: 'social', keywords: [] },
     {

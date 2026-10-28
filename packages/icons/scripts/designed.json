@@ -309,6 +309,16 @@
         "category": "system",
         "keywords": ["idea", "tip", "insight"]
     },
+    "brain": {
+        "source": "firefly",
+        "category": "system",
+        "keywords": ["memory", "mind", "think", "ai"]
+    },
+    "gauge": {
+        "source": "firefly",
+        "category": "system",
+        "keywords": ["speedometer", "usage", "quota", "dashboard", "meter"]
+    },
     "cloud": {
         "source": "firefly",
         "category": "system",

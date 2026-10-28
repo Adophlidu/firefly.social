@@ -1,8 +1,8 @@
 'use client';
 
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
-import { ChartBarIcon } from '@dimensiondev/icons/ChartBarIcon';
-import { LightbulbIcon } from '@dimensiondev/icons/LightbulbIcon';
+import { BrainIcon } from '@dimensiondev/icons/BrainIcon';
+import { GaugeIcon } from '@dimensiondev/icons/GaugeIcon';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
@@ -181,8 +181,8 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
     }, [open]);
 
     const navItems = [
-        { id: 'usage', icon: ChartBarIcon, label: <Trans>Usage</Trans> },
-        { id: 'memory', icon: LightbulbIcon, label: <Trans>Memory</Trans> },
+        { id: 'usage', icon: GaugeIcon, label: <Trans>Usage</Trans> },
+        { id: 'memory', icon: BrainIcon, label: <Trans>Memory</Trans> },
         { id: 'connections', icon: LinkIcon, label: <Trans>Connections</Trans> },
         { id: 'privacy', icon: LockIcon, label: <Trans>Privacy</Trans> },
     ] as const;

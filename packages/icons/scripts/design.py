@@ -440,6 +440,31 @@ def _():
     ]
 
 
+@icon('brain', 'system', ['memory', 'mind', 'think', 'ai'])
+def _():
+    # Four lobes per hemisphere; a seam and one fold per side cut through in filled.
+    return [
+        shape(
+            'M12 4.5A3.25 3.25 0 0 0 6.5 6.25A3.25 3.25 0 0 0 4.25 11.5A3.25 3.25 0 0 0 6.5 17.25'
+            'A3.25 3.25 0 0 0 12 19.5A3.25 3.25 0 0 0 17.5 17.25A3.25 3.25 0 0 0 19.75 11.5'
+            'A3.25 3.25 0 0 0 17.5 6.25A3.25 3.25 0 0 0 12 4.5Z'
+        ),
+        mark('M12 4.5V19.5'),
+        mark('M4.5 11.5H8.25M19.5 11.5H15.75'),
+    ]
+
+
+@icon('gauge', 'system', ['speedometer', 'usage', 'quota', 'dashboard', 'meter'])
+def _():
+    # Open-bottom dial (r=9 container) with pixel-dot ticks.
+    return [
+        shape('M5.636 19.364A9 9 0 1 1 18.364 19.364'),
+        mark('M12 13L16.25 8.75'),
+        dot(7.5, 13),
+        dot(12, 8.25),
+    ]
+
+
 @icon('cloud', 'system', ['weather'])
 def _():
     return [shape('M7 19.5A4.5 4.5 0 0 1 6.2 10.57A6 6 0 0 1 17.8 10.57A4.5 4.5 0 0 1 17 19.5Z')]
