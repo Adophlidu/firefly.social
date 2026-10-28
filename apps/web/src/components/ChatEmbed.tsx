@@ -431,14 +431,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 />
             )}
 
-            <ChatSettingsModal
-                open={isSettingsOpen}
-                onClose={() => setIsSettingsOpen(false)}
-                onOpenCredentials={() => {
-                    setIsSettingsOpen(false);
-                    setCredentialsModal({ open: true });
-                }}
-            />
+            <ChatSettingsModal open={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
 
             <ChatCredentialsModal
                 open={credentialsModal.open}

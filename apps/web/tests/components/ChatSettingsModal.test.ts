@@ -13,7 +13,10 @@ const { quota, invalidateAiQuota } = vi.hoisted(() => ({
     invalidateAiQuota: vi.fn(),
 }));
 
-vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
+vi.mock('@lingui/react/macro', () => ({
+    ...createLinguiMacroMock(),
+    useLingui: () => ({ t: (strings: TemplateStringsArray, ...values: unknown[]) => String.raw(strings, ...values) }),
+}));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('@dimensiondev/ui/Modal', () => ({
     Modal: ({ open, children }: { open: boolean; children: ReactNode }) => (open ? children : null),
@@ -22,10 +25,10 @@ vi.mock('#/components/ChatRedeemCodeModal.js', () => ({
     ChatRedeemCodeModal: ({ open }: { open: boolean }) => (open ? 'redeem-open' : null),
 }));
 vi.mock('#/hooks/useChatAccess.js', () => ({ useAiQuota: () => quota, invalidateAiQuota }));
+vi.mock('#/components/ChatCredentialsPanel.js', () => ({ ChatCredentialsPanel: () => 'credentials-panel' }));
 
-function renderModal(onOpenCredentials = vi.fn()) {
-    render(createElement(ChatSettingsModal, { open: true, onClose: vi.fn(), onOpenCredentials }));
-    return onOpenCredentials;
+function renderModal() {
+    render(createElement(ChatSettingsModal, { open: true, onClose: vi.fn() }));
 }
 
 afterEach(() => {
@@ -61,9 +64,15 @@ describe('ChatSettingsModal', () => {
         expect(screen.getByText('redeem-open')).toBeTruthy();
     });
 
-    test('opens the API key manager', () => {
-        const onOpenCredentials = renderModal();
+    test('lists the API keys in the right pane instead of another modal', () => {
+        renderModal();
+        expect(screen.queryByText('credentials-panel')).toBeNull();
+
         fireEvent.click(screen.getByRole('button', { name: /API keys/ }));
-        expect(onOpenCredentials).toHaveBeenCalled();
+        expect(screen.getByText('credentials-panel')).toBeTruthy();
+        expect(screen.queryByText('Invite code')).toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Usage' }));
+        expect(screen.queryByText('credentials-panel')).toBeNull();
     });
 });
