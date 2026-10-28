@@ -16,6 +16,7 @@ const { menuState } = vi.hoisted(() => ({
         mounted: true,
         profilesReady: true,
         fireflyUID: undefined as string | undefined,
+        pathname: '/',
     },
 }));
 
@@ -52,7 +53,7 @@ vi.mock('@dimensiondev/ui/BaseMenuItem', () => ({
 }));
 
 vi.mock('next/navigation.js', () => ({
-    usePathname: () => '/',
+    usePathname: () => menuState.pathname,
 }));
 
 vi.mock('#/components/Link.js', () => ({
@@ -73,7 +74,8 @@ vi.mock('#/components/SideBar/BookmarkMenu.js', () => ({
 }));
 
 vi.mock('#/components/SideBar/ChatMenu.js', () => ({
-    ChatMenu: () => createElement('span', null, 'Chat'),
+    ChatMenu: ({ isSelected }: { isSelected: boolean }) =>
+        createElement('span', { 'data-selected': String(isSelected) }, 'Chat'),
 }));
 
 vi.mock('#/components/SideBar/ExclusiveEvents.js', () => ({
@@ -155,6 +157,7 @@ afterEach(() => {
     menuState.mounted = true;
     menuState.profilesReady = true;
     menuState.fireflyUID = undefined;
+    menuState.pathname = '/';
 });
 
 describe('Menu', () => {
@@ -224,5 +227,14 @@ describe('Menu', () => {
             expect(item?.className.split(' ')).not.toContain('pointer-events-none');
             expect(item?.hasAttribute('aria-disabled')).toBe(false);
         }
+    });
+
+    test('selects chat on the locale-prefixed pathname a prerendered page reads on the server', () => {
+        menuState.isLogin = true;
+        menuState.pathname = '/en/chat';
+
+        renderMenu();
+
+        expect(screen.getByText('Chat').getAttribute('data-selected')).toBe('true');
     });
 });

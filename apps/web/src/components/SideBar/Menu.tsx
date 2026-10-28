@@ -10,6 +10,7 @@ import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
+import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { usePathname } from 'next/navigation.js';
@@ -47,7 +48,9 @@ interface MenuProps {
 }
 
 export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
-    const pathname = usePathname();
+    // Prerendered pages read the proxy's `/{locale}/...` rewrite on the server but the bare URL on
+    // the client; strip the locale so the selected item matches during hydration.
+    const pathname = stripLocalePathname(usePathname());
     const isDesktop = useIsLarge();
     const mounted = useMounted();
     const isLogin = useIsLogin();
