@@ -1,5 +1,6 @@
 'use client';
 
+import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { ChartBarIcon } from '@dimensiondev/icons/ChartBarIcon';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
@@ -13,6 +14,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
+import { ChatArchivedSessions } from '#/components/ChatArchivedSessions.js';
 import { ChatCredentialsPanel } from '#/components/ChatCredentialsPanel.js';
 import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeModal } from '#/components/ChatRedeemCodeModal.js';
@@ -23,9 +25,12 @@ import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 interface ChatSettingsModalProps {
     open: boolean;
     onClose: () => void;
+    activeSessionId: string | null;
+    onOpenSession: (sessionId: string) => void;
+    onDeleteSession: (sessionId: string) => void;
 }
 
-type SettingsSection = 'usage' | 'memory' | 'telegram' | 'api-keys';
+type SettingsSection = 'usage' | 'memory' | 'telegram' | 'api-keys' | 'archived';
 
 const navItemClassName =
     'flex h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-left text-medium font-medium text-main hover:bg-lightBg';
@@ -86,7 +91,13 @@ const UsageRemaining = memo(function UsageRemaining({ quota }: { quota: AiQuota 
  * Host-side chat settings, rendered next to the chat iframe like ChatCredentialsModal:
  * a section nav on the left and that section's rows on the right.
  */
-export const ChatSettingsModal = memo(function ChatSettingsModal({ open, onClose }: ChatSettingsModalProps) {
+export const ChatSettingsModal = memo(function ChatSettingsModal({
+    open,
+    onClose,
+    activeSessionId,
+    onOpenSession,
+    onDeleteSession,
+}: ChatSettingsModalProps) {
     const { t } = useLingui();
     const { data, error, isLoading, refetch } = useAiQuota();
     const [isRedeemOpen, setIsRedeemOpen] = useState(false);
@@ -103,6 +114,7 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({ open, onClose
         { id: 'memory', icon: LightbulbIcon, label: <Trans>Memory</Trans> },
         { id: 'telegram', icon: SendIcon, label: <Trans>Telegram</Trans> },
         { id: 'api-keys', icon: KeyIcon, label: <Trans>API keys</Trans> },
+        { id: 'archived', icon: ArchiveIcon, label: <Trans>Archived chats</Trans> },
     ] as const;
 
     return (
@@ -134,7 +146,19 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({ open, onClose
                         ))}
                     </nav>
 
-                    {section === 'memory' ? (
+                    {section === 'archived' ? (
+                        <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                            <h3 className="text-base font-bold text-main">
+                                <Trans>Archived chats</Trans>
+                            </h3>
+                            <ChatArchivedSessions
+                                enabled={open}
+                                activeSessionId={activeSessionId}
+                                onSelect={onOpenSession}
+                                onDelete={onDeleteSession}
+                            />
+                        </section>
+                    ) : section === 'memory' ? (
                         <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
                             <ChatMemorySettings />
                         </section>

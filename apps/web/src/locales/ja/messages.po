@@ -5764,6 +5764,9 @@ msgstr "別のウォレットに<0>切り替え</0>てください。"
 msgid "What do funding and open interest say?"
 msgstr "資金調達率と建玉から何が読み取れますか？"
 
+msgid "Archived chats"
+msgstr "アーカイブされたチャット"
+
 msgid "Claim Requirements"
 msgstr "受け取り条件"
 
@@ -6072,9 +6075,6 @@ msgstr "ウェブサイトは {maxWebsiteSize} 文字以内にしてください
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "Firefly アプリで QR コードをスキャンしてアカウントにアクセス"
-
-msgid "Archived"
-msgstr "アーカイブ済み"
 
 msgctxt "GIF category"
 msgid "Sad"

@@ -28,9 +28,37 @@ vi.mock('#/components/ChatMemorySettings.js', () => ({ ChatMemorySettings: () =>
 vi.mock('#/components/ChatTelegramSettings.js', () => ({ ChatTelegramSettings: () => 'telegram-section' }));
 vi.mock('#/hooks/useChatAccess.js', () => ({ useAiQuota: () => quota, invalidateAiQuota }));
 vi.mock('#/components/ChatCredentialsPanel.js', () => ({ ChatCredentialsPanel: () => 'credentials-panel' }));
+vi.mock('#/components/ChatArchivedSessions.js', () => ({
+    ChatArchivedSessions: ({
+        activeSessionId,
+        onSelect,
+        onDelete,
+    }: {
+        activeSessionId: string | null;
+        onSelect: (id: string) => void;
+        onDelete: (id: string) => void;
+    }) =>
+        createElement(
+            'div',
+            { 'data-testid': 'archived', 'data-active': activeSessionId },
+            createElement('button', { type: 'button', onClick: () => onSelect('s1') }, 'open-s1'),
+            createElement('button', { type: 'button', onClick: () => onDelete('s1') }, 'delete-s1'),
+        ),
+}));
 
 function renderModal() {
-    render(createElement(ChatSettingsModal, { open: true, onClose: vi.fn() }));
+    const onOpenSession = vi.fn();
+    const onDeleteSession = vi.fn();
+    render(
+        createElement(ChatSettingsModal, {
+            open: true,
+            onClose: vi.fn(),
+            activeSessionId: 'current',
+            onOpenSession,
+            onDeleteSession,
+        }),
+    );
+    return { onOpenSession, onDeleteSession };
 }
 
 afterEach(() => {
@@ -92,5 +120,19 @@ describe('ChatSettingsModal', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Usage' }));
         expect(screen.getByRole('button', { name: 'Redeem' })).toBeTruthy();
+    });
+
+    test('switches to the archived chats section and forwards its actions', () => {
+        const { onOpenSession, onDeleteSession } = renderModal();
+        expect(screen.queryByTestId('archived')).toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Archived chats' }));
+        expect(screen.getByTestId('archived').getAttribute('data-active')).toBe('current');
+        expect(screen.queryByRole('button', { name: 'Redeem' })).toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: 'open-s1' }));
+        expect(onOpenSession).toHaveBeenCalledWith('s1');
+        fireEvent.click(screen.getByRole('button', { name: 'delete-s1' }));
+        expect(onDeleteSession).toHaveBeenCalledWith('s1');
     });
 });

@@ -5764,6 +5764,9 @@ msgstr "请 <0>切换</0> 其他钱包。"
 msgid "What do funding and open interest say?"
 msgstr "资金费率和未平仓权益说明了什么？"
 
+msgid "Archived chats"
+msgstr "已归档的聊天"
+
 msgid "Claim Requirements"
 msgstr "领取条件"
 
@@ -6072,9 +6075,6 @@ msgstr "网站不可以超过 {maxWebsiteSize} 个字符"
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "使用 Firefly App 扫码登录账户"
-
-msgid "Archived"
-msgstr "已归档"
 
 msgctxt "GIF category"
 msgid "Sad"

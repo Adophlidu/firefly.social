@@ -43,28 +43,9 @@ const INITIAL_SESSIONS: ChatHistorySession[] = [
     },
 ];
 
-const INITIAL_ARCHIVED: ChatHistorySession[] = [
-    {
-        sessionId: 'archived-1',
-        title: 'Old portfolio review',
-        isPinned: false,
-        pinnedAt: null,
-        updatedAt: daysAgo(40),
-    },
-    {
-        sessionId: 'archived-2',
-        title: 'Telegram bridge notes',
-        channel: 'telegram',
-        isPinned: false,
-        pinnedAt: null,
-        updatedAt: daysAgo(60),
-    },
-];
-
 export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
     const [open, setOpen] = useState(false);
     const [sessions, setSessions] = useState(INITIAL_SESSIONS);
-    const [archivedSessions, setArchivedSessions] = useState(INITIAL_ARCHIVED);
     const [activeId, setActiveId] = useState<string | null>('today');
 
     return (
@@ -84,7 +65,6 @@ export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
                     setOpen(false);
                 }}
                 sessions={sessions}
-                archivedSessions={archivedSessions}
                 activeSessionId={activeId}
                 streamingSessionId="yesterday"
                 onSelect={(sessionId) => {
@@ -93,9 +73,6 @@ export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
                 }}
                 onRename={(sessionId, title) => {
                     setSessions((current) =>
-                        current.map((row) => (row.sessionId === sessionId ? { ...row, title } : row)),
-                    );
-                    setArchivedSessions((current) =>
                         current.map((row) => (row.sessionId === sessionId ? { ...row, title } : row)),
                     );
                 }}
@@ -109,18 +86,10 @@ export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
                     );
                 }}
                 onArchive={(sessionId) => {
-                    const row = sessions.find((session) => session.sessionId === sessionId);
                     setSessions((current) => current.filter((session) => session.sessionId !== sessionId));
-                    if (row) {
-                        setArchivedSessions((current) => [
-                            { ...row, isPinned: false, pinnedAt: null },
-                            ...current.filter((session) => session.sessionId !== sessionId),
-                        ]);
-                    }
                 }}
                 onDelete={(sessionId) => {
                     setSessions((current) => current.filter((row) => row.sessionId !== sessionId));
-                    setArchivedSessions((current) => current.filter((row) => row.sessionId !== sessionId));
                     if (sessionId === activeId) setActiveId(null);
                 }}
             />

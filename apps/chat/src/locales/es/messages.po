@@ -543,9 +543,6 @@ msgstr "Compactar el historial de conversación anterior"
 msgid "User Name should not exceed {extra} characters"
 msgstr "El nombre de usuario no debe exceder {extra} caracteres"
 
-msgid "No archived chats."
-msgstr "No hay chats archivados."
-
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "Aprobar que {who} gaste una cantidad ILIMITADA de {0}"
@@ -612,9 +609,6 @@ msgstr "Requiere tu aprobación"
 
 msgid "Thought"
 msgstr "Pensamiento"
-
-msgid "Failed to load archived chats."
-msgstr "No se pudieron cargar los chats archivados."
 
 msgid "Protocols on BSC that were exploited recently."
 msgstr "Protocolos en BSC que sufrieron exploits recientemente."
@@ -1313,9 +1307,6 @@ msgstr "Buscar mercados"
 
 msgid "Load Skill"
 msgstr "Cargar habilidad"
-
-msgid "Archived"
-msgstr "Archivados"
 
 msgid "Could not attach that file."
 msgstr "No se pudo adjuntar ese archivo."

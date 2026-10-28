@@ -1130,7 +1130,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
             slug: 'chat-history-drawer',
             title: 'Chat History Drawer',
             description:
-                'Live @dimensiondev/ui/ChatHistoryDrawer — right-side history panel used by apps/web and apps/chat. Click Open history; rows group by pin/recency. ArchiveIcon in the header appears only when archivedSessions is non-empty. Data fetching stays in each app.',
+                'Live @dimensiondev/ui/ChatHistoryDrawer — right-side history panel used by apps/web and apps/chat. Click Open history; rows group by pin/recency. Archived threads are listed in the chat Settings modal instead. Data fetching stays in each app.',
             examples: [
                 {
                     render: <ChatHistoryDrawerDemo />,
@@ -1141,7 +1141,6 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
   onClose={onClose}
   onNewChat={onNewChat}
   sessions={sessions}
-  archivedSessions={archivedSessions}
   activeSessionId={activeId}
   onSelect={onSelect}
   onRename={onRename}

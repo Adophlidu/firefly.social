@@ -5800,6 +5800,9 @@ msgstr "please <0>change</0> to another wallet."
 msgid "What do funding and open interest say?"
 msgstr "What do funding and open interest say?"
 
+msgid "Archived chats"
+msgstr "Archived chats"
+
 msgid "Claim Requirements"
 msgstr "Claim Requirements"
 
@@ -6108,9 +6111,6 @@ msgstr "Website should not exceed {maxWebsiteSize} characters"
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "Scan QR code by Firefly app to access your account"
-
-msgid "Archived"
-msgstr "Archived"
 
 msgctxt "GIF category"
 msgid "Sad"

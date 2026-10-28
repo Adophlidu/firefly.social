@@ -434,9 +434,6 @@ msgstr "Live site"
 msgid "User Name should not exceed {extra} characters"
 msgstr "User Name should not exceed {extra} characters"
 
-msgid "No archived chats."
-msgstr "No archived chats."
-
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "Approve {who} to spend UNLIMITED {0}"
@@ -494,9 +491,6 @@ msgstr "Needs your approval"
 
 msgid "Thought"
 msgstr "Thought"
-
-msgid "Failed to load archived chats."
-msgstr "Failed to load archived chats."
 
 msgid "Preview sticker"
 msgstr "Preview sticker"
@@ -1027,9 +1021,6 @@ msgstr "Search Markets"
 
 msgid "Load Skill"
 msgstr "Load Skill"
-
-msgid "Archived"
-msgstr "Archived"
 
 msgid "Polymarket"
 msgstr "Polymarket"

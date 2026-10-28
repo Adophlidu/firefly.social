@@ -431,7 +431,21 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 />
             )}
 
-            <ChatSettingsModal open={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
+            <ChatSettingsModal
+                open={isSettingsOpen}
+                onClose={() => setIsSettingsOpen(false)}
+                activeSessionId={sessionId ?? lastSyncedSessionId.current ?? null}
+                onOpenSession={(id) => {
+                    setIsSettingsOpen(false);
+                    lastSyncedSessionId.current = id;
+                    router.push(`/chat/${id}`);
+                }}
+                onDeleteSession={(id) => {
+                    if (id !== (sessionId ?? lastSyncedSessionId.current)) return;
+                    setIsSettingsOpen(false);
+                    resetToNewChat();
+                }}
+            />
 
             <ChatCredentialsModal
                 open={credentialsModal.open}

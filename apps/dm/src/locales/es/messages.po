@@ -530,9 +530,6 @@ msgstr "Las conversaciones que ocultes aparecerán aquí."
 msgid "User Name should not exceed {extra} characters"
 msgstr "El nombre de usuario no debe exceder {extra} caracteres"
 
-msgid "No archived chats."
-msgstr "No hay chats archivados."
-
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "Aprobar que {who} gaste una cantidad ILIMITADA de {0}"
@@ -599,9 +596,6 @@ msgstr "Requiere tu aprobación"
 
 msgid "Thought"
 msgstr "Pensamiento"
-
-msgid "Failed to load archived chats."
-msgstr "No se pudieron cargar los chats archivados."
 
 msgid "Show conversations"
 msgstr "Mostrar conversaciones"
@@ -1249,9 +1243,6 @@ msgstr "Cargar habilidad"
 
 msgid "Sign in to view messages"
 msgstr "Inicia sesión para ver los mensajes"
-
-msgid "Archived"
-msgstr "Archivados"
 
 msgid "Media attachment"
 msgstr "Archivo multimedia adjunto"

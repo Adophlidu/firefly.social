@@ -26,7 +26,7 @@ export function useChatSessions(enabled: boolean) {
     });
 }
 
-/** Archived threads for the history drawer archive view. */
+/** Archived threads for the chat Settings modal. */
 export function useArchivedChatSessions(enabled: boolean) {
     return useQuery({
         queryKey: CHAT_ARCHIVED_SESSIONS_QUERY_KEY,

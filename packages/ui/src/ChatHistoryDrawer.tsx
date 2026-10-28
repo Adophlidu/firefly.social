@@ -2,7 +2,6 @@
 
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
@@ -13,7 +12,7 @@ import { type ChatHistoryTimeGroup, groupChatSessions } from '@dimensiondev/ui/s
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Dialog, Transition } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Fragment, memo, useEffect, useState } from 'react';
+import { Fragment, memo } from 'react';
 
 import { IconButton } from '#/IconButton.js';
 
@@ -41,17 +40,9 @@ export interface ChatHistoryDrawerProps {
     onNewChat: () => void;
     /** `undefined` while the first load is in flight. */
     sessions: readonly ChatHistorySession[] | undefined;
-    /**
-     * Archived threads. `undefined` while loading; the archive header control
-     * only shows when this is a non-empty array.
-     */
-    archivedSessions?: readonly ChatHistorySession[] | undefined;
     /** The first load failed; shows the load-failed placeholder instead of the list. */
     error?: boolean;
-    /** Load failure for the archived list (only while viewing archived). */
-    archivedError?: boolean;
     onRetry?: () => void;
-    onRetryArchived?: () => void;
     activeSessionId: string | null;
     streamingSessionId?: string | null;
     onSelect: (sessionId: string) => void;
@@ -67,11 +58,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onExited,
     onNewChat,
     sessions,
-    archivedSessions,
     error = false,
-    archivedError = false,
     onRetry,
-    onRetryArchived,
     activeSessionId,
     streamingSessionId = null,
     onSelect,
@@ -82,23 +70,6 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
 }: ChatHistoryDrawerProps) {
     const { t } = useLingui();
     const { setRef } = useDisableScrollPassive();
-    const [view, setView] = useState<'active' | 'archived'>('active');
-    const showingArchived = view === 'archived';
-    const hasArchived = (archivedSessions?.length ?? 0) > 0;
-    const listSessions = showingArchived ? archivedSessions : sessions;
-    const listError = showingArchived ? archivedError : error;
-    const listRetry = showingArchived ? onRetryArchived : onRetry;
-
-    useEffect(() => {
-        if (!open) setView('active');
-    }, [open]);
-
-    // Last archived row deleted while viewing — fall back to the active list.
-    useEffect(() => {
-        if (showingArchived && archivedSessions !== undefined && archivedSessions.length === 0) {
-            setView('active');
-        }
-    }, [showingArchived, archivedSessions]);
 
     return (
         <Transition.Root show={open} as={Fragment} afterLeave={onExited}>
@@ -143,26 +114,9 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                     />
                                 </Tooltip>
                                 <Dialog.Title className="text-main text-lg font-bold">
-                                    {showingArchived ? <Trans>Archived</Trans> : <Trans>History</Trans>}
+                                    <Trans>History</Trans>
                                 </Dialog.Title>
                                 <div className="ml-auto flex items-center gap-1">
-                                    {hasArchived || showingArchived ? (
-                                        <Tooltip
-                                            content={showingArchived ? t`History` : t`Archived`}
-                                            placement="bottom"
-                                        >
-                                            <IconButton
-                                                icon={showingArchived ? ClockIcon : ArchiveIcon}
-                                                label={showingArchived ? t`History` : t`Archived`}
-                                                className="text-main"
-                                                onClick={() =>
-                                                    setView((current) =>
-                                                        current === 'archived' ? 'active' : 'archived',
-                                                    )
-                                                }
-                                            />
-                                        </Tooltip>
-                                    ) : null}
                                     <Tooltip content={t`New chat`} placement="bottom">
                                         <IconButton
                                             icon={EditSquareIcon}
@@ -178,60 +132,36 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                             </div>
 
                             <div className="flex flex-1 flex-col overflow-y-auto">
-                                {listSessions === undefined && listError ? (
+                                {sessions === undefined && error ? (
                                     <div className="flex flex-1 flex-col items-center justify-center gap-4">
                                         <AlertCircleIcon width={40} height={40} className="text-third" />
                                         <p className="text-third text-sm font-semibold">
-                                            {showingArchived ? (
-                                                <Trans>Failed to load archived chats.</Trans>
-                                            ) : (
-                                                <Trans>Failed to load history.</Trans>
-                                            )}
+                                            <Trans>Failed to load history.</Trans>
                                         </p>
-                                        {listRetry ? (
+                                        {onRetry ? (
                                             <button
                                                 type="button"
                                                 className="bg-lightBg text-main rounded-full px-5 py-1 text-sm font-bold"
-                                                onClick={listRetry}
+                                                onClick={onRetry}
                                             >
                                                 <Trans>Retry</Trans>
                                             </button>
                                         ) : null}
                                     </div>
-                                ) : listSessions === undefined ? (
+                                ) : sessions === undefined ? (
                                     <div className="flex flex-1 items-center justify-center">
                                         <LoadingIcon size="lg" className="text-second" />
                                     </div>
-                                ) : listSessions.length === 0 ? (
+                                ) : sessions.length === 0 ? (
                                     <div className="flex flex-1 items-center justify-center">
                                         <NoResultsFallback
-                                            icon={
-                                                showingArchived ? (
-                                                    <ArchiveIcon width={40} height={40} className="text-third" />
-                                                ) : (
-                                                    <ClockIcon width={40} height={40} className="text-third" />
-                                                )
-                                            }
-                                            message={
-                                                showingArchived
-                                                    ? t`No archived chats.`
-                                                    : t`There is no data available for display.`
-                                            }
+                                            icon={<ClockIcon width={40} height={40} className="text-third" />}
+                                            message={t`There is no data available for display.`}
                                         />
                                     </div>
                                 ) : (
                                     <ul className="flex flex-col p-2">
-                                        {groupChatSessions(
-                                            // Archived is recency-only — ignore leftover pin flags so a
-                                            // "Pinned" section never appears next to History's pin groups.
-                                            showingArchived
-                                                ? listSessions.map((session) => ({
-                                                      ...session,
-                                                      isPinned: false,
-                                                      pinnedAt: null,
-                                                  }))
-                                                : listSessions,
-                                        ).map((group) => (
+                                        {groupChatSessions(sessions).map((group) => (
                                             <li key={group.key} className="flex flex-col gap-0.5 pt-3 first:pt-0">
                                                 <div className="text-second px-3 py-1 text-xs font-medium tracking-wide">
                                                     <ChatHistoryGroupLabel group={group.key} />
@@ -245,8 +175,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                                             isStreaming={session.sessionId === streamingSessionId}
                                                             onSelect={onSelect}
                                                             onRename={onRename}
-                                                            onPin={showingArchived ? undefined : onPin}
-                                                            onArchive={showingArchived ? undefined : onArchive}
+                                                            onPin={onPin}
+                                                            onArchive={onArchive}
                                                             onDelete={onDelete}
                                                         />
                                                     ))}

@@ -5764,6 +5764,9 @@ msgstr "다른 지갑으로 <0>전환</0>해 주세요."
 msgid "What do funding and open interest say?"
 msgstr "펀딩 비율과 미결제약정은 무엇을 말해 주나요?"
 
+msgid "Archived chats"
+msgstr "보관된 채팅"
+
 msgid "Claim Requirements"
 msgstr "수령 조건"
 
@@ -6072,9 +6075,6 @@ msgstr "웹사이트는 {maxWebsiteSize}자를 초과할 수 없습니다"
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "Firefly 앱으로 QR 코드를 스캔하여 계정에 접속하세요"
-
-msgid "Archived"
-msgstr "보관됨"
 
 msgctxt "GIF category"
 msgid "Sad"

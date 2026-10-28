@@ -538,9 +538,6 @@ msgstr "壓縮較早的對話歷史記錄"
 msgid "User Name should not exceed {extra} characters"
 msgstr "用戶名稱不應超過 {extra} 個字元"
 
-msgid "No archived chats."
-msgstr "沒有已封存的聊天。"
-
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
 msgstr "核准 {who} 無限量支出 {0}"
@@ -606,9 +603,6 @@ msgstr "需要你的批准"
 
 msgid "Thought"
 msgstr "思考過程"
-
-msgid "Failed to load archived chats."
-msgstr "無法載入已封存的聊天。"
 
 msgid "Protocols on BSC that were exploited recently."
 msgstr "BSC 上最近被攻擊的協議。"
@@ -1299,9 +1293,6 @@ msgstr "搜尋市場"
 
 msgid "Load Skill"
 msgstr "載入技能"
-
-msgid "Archived"
-msgstr "已封存"
 
 msgid "Could not attach that file."
 msgstr "無法新增該檔案。"
