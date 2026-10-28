@@ -808,6 +808,9 @@ msgstr "{marketDisplayName} 즐겨찾기 추가"
 msgid "View similar symbols"
 msgstr "유사한 심볼 보기"
 
+msgid "Failed to load token usage."
+msgstr "토큰 사용량을 불러오지 못했습니다."
+
 msgid "DAOs"
 msgstr "DAOs"
 
@@ -1242,6 +1245,9 @@ msgstr "확인"
 
 msgid "Failed to load."
 msgstr "불러오기에 실패했습니다."
+
+msgid "Token usage"
+msgstr "토큰 사용량"
 
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
@@ -2609,8 +2615,14 @@ msgstr[0] "조회"
 msgid "🎭 Replied on {0}."
 msgstr "🎭 {0}에 답글을 남겼습니다."
 
+msgid "No tokens used this month yet."
+msgstr "이번 달에는 아직 토큰을 사용하지 않았습니다."
+
 msgid "Failed to reconnect X"
 msgstr "X 재연결에 실패했습니다"
+
+msgid "Tokens this month"
+msgstr "이번 달 토큰"
 
 msgid "Unknown"
 msgstr "알 수 없음"
@@ -4079,6 +4091,9 @@ msgstr "팔로워 가져오기"
 
 msgid "Deposit"
 msgstr "입금"
+
+msgid "Balanced"
+msgstr "균형"
 
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "{sourceName}에서 {displayName}님을 팔로우하지 못했습니다."
@@ -6302,6 +6317,9 @@ msgstr "원래 수량"
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "Firefly 럭키 드롭으로 팔로워와 참여를 늘려 보세요!"
 
+msgid "Flash"
+msgstr "빠름"
+
 msgid "Watch Stream"
 msgstr "스트림 보기"
 
@@ -6395,6 +6413,9 @@ msgstr "총 게임"
 
 msgid "Successfully bound Lens manager."
 msgstr "Lens 매니저가 연결되었습니다."
+
+msgid "Input {input} · Output {output} · Cached {cached}"
+msgstr "입력 {input} · 출력 {output} · 캐시 {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "다중 기기 로그인이 꺼졌으며 이전 세션이 모두 삭제되었습니다."
@@ -7561,6 +7582,9 @@ msgstr "그룹"
 
 msgid "Would you like to restore it?"
 msgstr "복원하시겠습니까?"
+
+msgid "Smart"
+msgstr "스마트"
 
 msgid "Collect Price"
 msgstr "수집 가격"

@@ -808,6 +808,9 @@ msgstr "将{marketDisplayName}加入收藏"
 msgid "View similar symbols"
 msgstr "查看名称相似的代币"
 
+msgid "Failed to load token usage."
+msgstr "无法加载 Token 用量。"
+
 msgid "DAOs"
 msgstr "DAOs"
 
@@ -1242,6 +1245,9 @@ msgstr "确认"
 
 msgid "Failed to load."
 msgstr "加载失败。"
+
+msgid "Token usage"
+msgstr "Token 用量"
 
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
@@ -2609,8 +2615,14 @@ msgstr[0] "次浏览"
 msgid "🎭 Replied on {0}."
 msgstr "🎭 已在 {0} 评论。"
 
+msgid "No tokens used this month yet."
+msgstr "本月尚未使用 Token。"
+
 msgid "Failed to reconnect X"
 msgstr "重新连接 X 失败"
+
+msgid "Tokens this month"
+msgstr "本月 Token"
 
 msgid "Unknown"
 msgstr "未知"
@@ -4079,6 +4091,9 @@ msgstr "获取关注者"
 
 msgid "Deposit"
 msgstr "充值"
+
+msgid "Balanced"
+msgstr "均衡"
 
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上关注 {displayName} 失败。"
@@ -6302,6 +6317,9 @@ msgstr "原始数量"
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "使用 Firefly 的红包功能，提升你的粉丝数与互动率！"
 
+msgid "Flash"
+msgstr "极速"
+
 msgid "Watch Stream"
 msgstr "观看直播"
 
@@ -6395,6 +6413,9 @@ msgstr "总局数"
 
 msgid "Successfully bound Lens manager."
 msgstr "成功设置Lens 管理员。"
+
+msgid "Input {input} · Output {output} · Cached {cached}"
+msgstr "输入 {input} · 输出 {output} · 缓存 {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "多设备登录功能已关闭，将清除所有已加密的登录授权。"
@@ -7561,6 +7582,9 @@ msgstr "小组赛"
 
 msgid "Would you like to restore it?"
 msgstr "是否恢复？"
+
+msgid "Smart"
+msgstr "智能"
 
 msgid "Collect Price"
 msgstr "铸造收集费"

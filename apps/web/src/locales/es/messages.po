@@ -815,6 +815,9 @@ msgstr "Añadir {marketDisplayName} a favoritos"
 msgid "View similar symbols"
 msgstr "Ver símbolos similares"
 
+msgid "Failed to load token usage."
+msgstr "No se pudo cargar el uso de tokens."
+
 msgid "DAOs"
 msgstr "DAOs"
 
@@ -1252,6 +1255,9 @@ msgstr "Confirmar"
 
 msgid "Failed to load."
 msgstr "Error al cargar."
+
+msgid "Token usage"
+msgstr "Uso de tokens"
 
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
@@ -2625,8 +2631,14 @@ msgstr[1] "vistas"
 msgid "🎭 Replied on {0}."
 msgstr "🎭 Respondió en {0}."
 
+msgid "No tokens used this month yet."
+msgstr "Aún no has usado tokens este mes."
+
 msgid "Failed to reconnect X"
 msgstr "No se pudo reconectar X"
+
+msgid "Tokens this month"
+msgstr "Tokens este mes"
 
 msgid "Unknown"
 msgstr "Desconocido"
@@ -4106,6 +4118,9 @@ msgstr "Obtener seguidores"
 
 msgid "Deposit"
 msgstr "Depositar"
+
+msgid "Balanced"
+msgstr "Equilibrado"
 
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "No se pudo seguir a {displayName} en {sourceName}."
@@ -6340,6 +6355,9 @@ msgstr "Tamaño original"
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "Aumenta tus seguidores y tu engagement con Lucky Drop en Firefly!"
 
+msgid "Flash"
+msgstr "Rápido"
+
 msgid "Watch Stream"
 msgstr "Ver transmisión"
 
@@ -6433,6 +6451,9 @@ msgstr "Juegos totales"
 
 msgid "Successfully bound Lens manager."
 msgstr "Administrador de Lens vinculado correctamente."
+
+msgid "Input {input} · Output {output} · Cached {cached}"
+msgstr "Entrada {input} · Salida {output} · En caché {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "El inicio de sesión multidispositivo ahora está desactivado y todas las sesiones anteriores se han borrado."
@@ -7602,6 +7623,9 @@ msgstr "Grupos"
 
 msgid "Would you like to restore it?"
 msgstr "¿Desea restaurarlo?"
+
+msgid "Smart"
+msgstr "Inteligente"
 
 msgid "Collect Price"
 msgstr "Precio de coleccionar"

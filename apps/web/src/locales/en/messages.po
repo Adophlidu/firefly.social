@@ -814,6 +814,9 @@ msgstr "Add {marketDisplayName} favorite"
 msgid "View similar symbols"
 msgstr "View similar symbols"
 
+msgid "Failed to load token usage."
+msgstr "Failed to load token usage."
+
 msgid "DAOs"
 msgstr "DAOs"
 
@@ -1251,6 +1254,9 @@ msgstr "Confirm"
 
 msgid "Failed to load."
 msgstr "Failed to load."
+
+msgid "Token usage"
+msgstr "Token usage"
 
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
@@ -2624,8 +2630,14 @@ msgstr[1] "views"
 msgid "🎭 Replied on {0}."
 msgstr "🎭 Replied on {0}."
 
+msgid "No tokens used this month yet."
+msgstr "No tokens used this month yet."
+
 msgid "Failed to reconnect X"
 msgstr "Failed to reconnect X"
+
+msgid "Tokens this month"
+msgstr "Tokens this month"
 
 msgid "Unknown"
 msgstr "Unknown"
@@ -4105,6 +4117,9 @@ msgstr "Get Followers"
 
 msgid "Deposit"
 msgstr "Deposit"
+
+msgid "Balanced"
+msgstr "Balanced"
 
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "Failed to follow {displayName} on {sourceName}."
@@ -6339,6 +6354,9 @@ msgstr "Original Size"
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "Grow your followers and engagement with Lucky Drop on Firefly!"
 
+msgid "Flash"
+msgstr "Flash"
+
 msgid "Watch Stream"
 msgstr "Watch Stream"
 
@@ -6432,6 +6450,9 @@ msgstr "Total Games"
 
 msgid "Successfully bound Lens manager."
 msgstr "Successfully bound Lens manager."
+
+msgid "Input {input} · Output {output} · Cached {cached}"
+msgstr "Input {input} · Output {output} · Cached {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "Multi-device login is now turned off and all previously sessions are cleared."
@@ -7601,6 +7622,9 @@ msgstr "Groups"
 
 msgid "Would you like to restore it?"
 msgstr "Would you like to restore it?"
+
+msgid "Smart"
+msgstr "Smart"
 
 msgid "Collect Price"
 msgstr "Collect Price"

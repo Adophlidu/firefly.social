@@ -10,6 +10,7 @@ import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { cn } from '@dimensiondev/utils/cn';
+import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
@@ -19,8 +20,15 @@ import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeModal } from '#/components/ChatRedeemCodeModal.js';
 import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
 import { type AiQuota, resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
+import {
+    ChatModelFamily,
+    getChatUsageTotalTokens,
+    resolveChatModelFamily,
+    summarizeChatUsage,
+} from '#/helpers/chatUsage.js';
 import { enqueueInfoMessage } from '#/helpers/enqueueMessage.js';
 import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
+import { useChatMonthlyUsage } from '#/hooks/useChatMonthlyUsage.js';
 
 interface ChatSettingsModalProps {
     open: boolean;
@@ -86,6 +94,81 @@ const UsageRemaining = memo(function UsageRemaining({ quota }: { quota: AiQuota 
                 </span>
             </div>
         </SettingsRow>
+    );
+});
+
+function ChatModelName({ modelId }: { modelId: string | null }) {
+    switch (resolveChatModelFamily(modelId)) {
+        case ChatModelFamily.Smart:
+            return <Trans>Smart</Trans>;
+        case ChatModelFamily.Balanced:
+            return <Trans>Balanced</Trans>;
+        case ChatModelFamily.Flash:
+            return <Trans>Flash</Trans>;
+        default:
+            return modelId ? <span className="break-all">{modelId}</span> : <Trans>Other</Trans>;
+    }
+}
+
+/** This month's token spend from the agent, in total and per model. */
+const MonthlyUsage = memo(function MonthlyUsage({ enabled }: { enabled: boolean }) {
+    const { i18n } = useLingui();
+    const { data, error, isLoading, refetch } = useChatMonthlyUsage(enabled);
+
+    if (isLoading) {
+        return (
+            <div className="flex items-center justify-center py-6">
+                <LoadingIcon size="lg" className="text-second" />
+            </div>
+        );
+    }
+
+    if (error || !data) {
+        return (
+            <SettingsRow label={<Trans>Failed to load token usage.</Trans>}>
+                <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
+                    <Trans>Retry</Trans>
+                </ActionButton>
+            </SettingsRow>
+        );
+    }
+
+    const { totalTokens, rows } = summarizeChatUsage(data.usage);
+    const dateFormat = new Intl.DateTimeFormat(i18n.locale, { month: 'short', day: 'numeric' });
+    // `end` is exclusive, so the last day shown is the one before it.
+    const start = dateFormat.format(new Date(data.period.start));
+    const end = dateFormat.format(new Date(new Date(data.period.end).getTime() - 1));
+
+    return (
+        <>
+            <SettingsRow label={<Trans>Tokens this month</Trans>} description={`${start} – ${end}`}>
+                <span className="text-medium font-bold text-main">{humanize(totalTokens)}</span>
+            </SettingsRow>
+            {rows.length ? (
+                rows.map((row) => {
+                    const input = nFormatter(row.inputTokens);
+                    const output = nFormatter(row.outputTokens);
+                    const cached = nFormatter(row.cacheReadTokens);
+                    return (
+                        <SettingsRow
+                            key={row.modelId ?? ''}
+                            label={<ChatModelName modelId={row.modelId} />}
+                            description={
+                                <Trans>
+                                    Input {input} · Output {output} · Cached {cached}
+                                </Trans>
+                            }
+                        >
+                            <span className="text-medium text-second">{nFormatter(getChatUsageTotalTokens(row))}</span>
+                        </SettingsRow>
+                    );
+                })
+            ) : (
+                <p className="py-4 text-sm text-second">
+                    <Trans>No tokens used this month yet.</Trans>
+                </p>
+            )}
+        </>
     );
 });
 
@@ -273,6 +356,12 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                                         <Trans>Redeem</Trans>
                                     </ActionButton>
                                 </SettingsRow>
+                            </div>
+                            <h3 className="pt-5 text-base font-bold text-main">
+                                <Trans>Token usage</Trans>
+                            </h3>
+                            <div className="flex flex-col divide-y divide-line">
+                                <MonthlyUsage enabled={open} />
                             </div>
                         </section>
                     )}

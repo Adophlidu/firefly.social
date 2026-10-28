@@ -808,6 +808,9 @@ msgstr "{marketDisplayName}をお気に入りに追加"
 msgid "View similar symbols"
 msgstr "類似した名前のトークンを見る"
 
+msgid "Failed to load token usage."
+msgstr "トークン使用量を読み込めませんでした。"
+
 msgid "DAOs"
 msgstr "DAO"
 
@@ -1242,6 +1245,9 @@ msgstr "確認"
 
 msgid "Failed to load."
 msgstr "読み込みに失敗しました。"
+
+msgid "Token usage"
+msgstr "トークン使用量"
 
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
@@ -2609,8 +2615,14 @@ msgstr[0] "ビュー"
 msgid "🎭 Replied on {0}."
 msgstr "🎭 {0} で返信しました。"
 
+msgid "No tokens used this month yet."
+msgstr "今月はまだトークンを使用していません。"
+
 msgid "Failed to reconnect X"
 msgstr "X の再接続に失敗しました"
+
+msgid "Tokens this month"
+msgstr "今月のトークン"
 
 msgid "Unknown"
 msgstr "不明"
@@ -4079,6 +4091,9 @@ msgstr "フォロワーを取得"
 
 msgid "Deposit"
 msgstr "入金"
+
+msgid "Balanced"
+msgstr "バランス"
 
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "{sourceName} で {displayName} をフォローできませんでした。"
@@ -6302,6 +6317,9 @@ msgstr "元の数量"
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "Firefly のラッキードロップでフォロワーとエンゲージメントを増やしましょう！"
 
+msgid "Flash"
+msgstr "高速"
+
 msgid "Watch Stream"
 msgstr "配信を見る"
 
@@ -6395,6 +6413,9 @@ msgstr "合計ゲーム"
 
 msgid "Successfully bound Lens manager."
 msgstr "Lens マネージャーのバインドに成功しました。"
+
+msgid "Input {input} · Output {output} · Cached {cached}"
+msgstr "入力 {input} · 出力 {output} · キャッシュ {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "マルチデバイスログインがオフになり、以前のセッションはすべてクリアされました。"
@@ -7561,6 +7582,9 @@ msgstr "グループ"
 
 msgid "Would you like to restore it?"
 msgstr "復元しますか？"
+
+msgid "Smart"
+msgstr "スマート"
 
 msgid "Collect Price"
 msgstr "収集価格"
