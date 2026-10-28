@@ -26,13 +26,14 @@ import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
 import { MenuButton, MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { memo, type ReactNode, useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 
 import { changeCookies } from '#/actions/changeCookies.js';
 import { ChatArchivedSessions } from '#/components/ChatArchivedSessions.js';
 import { ChatConnectionsSettings } from '#/components/ChatConnectionsSettings.js';
 import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeModal } from '#/components/ChatRedeemCodeModal.js';
+import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
 import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { type AiQuota, resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
@@ -64,32 +65,11 @@ type PrivacyList = 'archived' | 'shared';
 const navItemClassName =
     'flex h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-left text-medium font-medium text-main hover:bg-lightBg';
 
-/** A settings line: label (and optional description) on the left, value or control on the right. */
-function SettingsRow({
-    label,
-    description,
-    children,
-}: {
-    label: ReactNode;
-    description?: ReactNode;
-    children: ReactNode;
-}) {
-    return (
-        <div className="flex items-center justify-between gap-4 py-4">
-            <div className="flex min-w-0 flex-col gap-1">
-                <span className="text-medium text-main">{label}</span>
-                {description ? <span className="text-sm text-second">{description}</span> : null}
-            </div>
-            <div className="flex shrink-0 items-center">{children}</div>
-        </div>
-    );
-}
-
 const UsageRemaining = memo(function UsageRemaining({ quota }: { quota: AiQuota }) {
     const { remainingPercent, limitReached } = resolveAiQuotaRemaining(quota);
 
     return (
-        <SettingsRow
+        <ChatSettingsRow
             label={<Trans>Usage remaining</Trans>}
             description={
                 limitReached ? <Trans>Usage limit reached. Redeem an invite code to keep chatting.</Trans> : null
@@ -112,7 +92,7 @@ const UsageRemaining = memo(function UsageRemaining({ quota }: { quota: AiQuota 
                     {remainingPercent}%
                 </span>
             </div>
-        </SettingsRow>
+        </ChatSettingsRow>
     );
 });
 
@@ -324,11 +304,11 @@ const MonthlyUsage = memo(function MonthlyUsage({ enabled }: { enabled: boolean 
 
     if (error || !data) {
         return (
-            <SettingsRow label={<Trans>Failed to load token usage.</Trans>}>
+            <ChatSettingsRow label={<Trans>Failed to load token usage.</Trans>}>
                 <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
                     <Trans>Retry</Trans>
                 </ActionButton>
-            </SettingsRow>
+            </ChatSettingsRow>
         );
     }
 
@@ -340,16 +320,16 @@ const MonthlyUsage = memo(function MonthlyUsage({ enabled }: { enabled: boolean 
 
     return (
         <>
-            <SettingsRow label={<Trans>Tokens this month</Trans>} description={`${start} – ${end}`}>
+            <ChatSettingsRow label={<Trans>Tokens this month</Trans>} description={`${start} – ${end}`}>
                 <span className="text-medium font-bold text-main">{humanize(totalTokens)}</span>
-            </SettingsRow>
+            </ChatSettingsRow>
             {rows.length ? (
                 rows.map((row) => {
                     const input = nFormatter(row.inputTokens);
                     const output = nFormatter(row.outputTokens);
                     const cached = nFormatter(row.cacheReadTokens);
                     return (
-                        <SettingsRow
+                        <ChatSettingsRow
                             key={row.modelId ?? ''}
                             label={<ChatModelName modelId={row.modelId} />}
                             description={
@@ -359,7 +339,7 @@ const MonthlyUsage = memo(function MonthlyUsage({ enabled }: { enabled: boolean 
                             }
                         >
                             <span className="text-medium text-second">{nFormatter(getChatUsageTotalTokens(row))}</span>
-                        </SettingsRow>
+                        </ChatSettingsRow>
                     );
                 })
             ) : (
@@ -420,7 +400,7 @@ const PrivacySettings = memo(function PrivacySettings({
                 <Trans>Manage the chats you archived or shared, and the data Firefly AI keeps for you.</Trans>
             </p>
             <div className="flex flex-col divide-y divide-line">
-                <SettingsRow label={<Trans>Archived chats</Trans>}>
+                <ChatSettingsRow label={<Trans>Archived chats</Trans>}>
                     <ActionButton
                         size="sm"
                         variant="secondary"
@@ -429,8 +409,8 @@ const PrivacySettings = memo(function PrivacySettings({
                     >
                         <Trans>Manage</Trans>
                     </ActionButton>
-                </SettingsRow>
-                <SettingsRow label={<Trans>Shared chats</Trans>}>
+                </ChatSettingsRow>
+                <ChatSettingsRow label={<Trans>Shared chats</Trans>}>
                     <ActionButton
                         size="sm"
                         variant="secondary"
@@ -439,8 +419,8 @@ const PrivacySettings = memo(function PrivacySettings({
                     >
                         <Trans>Manage</Trans>
                     </ActionButton>
-                </SettingsRow>
-                <SettingsRow label={<Trans>Export data</Trans>}>
+                </ChatSettingsRow>
+                <ChatSettingsRow label={<Trans>Export data</Trans>}>
                     <ActionButton
                         size="sm"
                         variant="secondary"
@@ -448,7 +428,7 @@ const PrivacySettings = memo(function PrivacySettings({
                     >
                         <Trans>Export data</Trans>
                     </ActionButton>
-                </SettingsRow>
+                </ChatSettingsRow>
             </div>
         </>
     );
@@ -559,20 +539,20 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                                         <LoadingIcon size="lg" className="text-second" />
                                     </div>
                                 ) : error ? (
-                                    <SettingsRow label={<Trans>Failed to load AI usage.</Trans>}>
+                                    <ChatSettingsRow label={<Trans>Failed to load AI usage.</Trans>}>
                                         <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
                                             <Trans>Retry</Trans>
                                         </ActionButton>
-                                    </SettingsRow>
+                                    </ChatSettingsRow>
                                 ) : null}
-                                <SettingsRow
+                                <ChatSettingsRow
                                     label={<Trans>Invite code</Trans>}
                                     description={<Trans>Redeem an invite code to add more AI usage.</Trans>}
                                 >
                                     <ActionButton size="sm" variant="secondary" onClick={() => setIsRedeemOpen(true)}>
                                         <Trans>Redeem</Trans>
                                     </ActionButton>
-                                </SettingsRow>
+                                </ChatSettingsRow>
                             </div>
                             <h3 className="pt-5 text-base font-bold text-main">
                                 <Trans>Token usage</Trans>

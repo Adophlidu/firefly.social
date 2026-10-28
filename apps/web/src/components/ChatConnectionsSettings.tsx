@@ -4,10 +4,8 @@ import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
-import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
-import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -16,6 +14,7 @@ import { useQuery } from '@tanstack/react-query';
 import { memo, type ReactNode, useState } from 'react';
 
 import { CredentialDetail } from '#/components/ChatCredentialsPanel.js';
+import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { formatAccountFromConnections } from '#/helpers/formatAccountFromConnections.js';
 import { invalidateChatCredentials, useChatCredentials } from '#/hooks/useChatCredentials.js';
@@ -23,22 +22,27 @@ import { type CredentialProviderInfo } from '#/providers/firefly/agent/ChatCrede
 import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
 import { startThirdPartyAuth } from '#/services/startThirdPartyAuth.js';
 
-/** One connection row, styled like a memory: icon, name, then a check once connected or the action. */
+/** One connection, laid out like the Privacy rows: icon and name, then the status or a Connect button. */
 function ConnectionRow({ icon, title, action }: { icon: ReactNode; title: ReactNode; action: ReactNode }) {
     return (
-        <li className="-mx-3 flex min-h-12 items-center gap-3 rounded-xl px-3 py-1.5 hover:bg-lightBg">
-            {icon}
-            <span className="min-w-0 flex-1 truncate text-medium text-main">{title}</span>
-            <div className="flex shrink-0 items-center">{action}</div>
-        </li>
+        <ChatSettingsRow
+            label={
+                <span className="flex min-w-0 items-center gap-3">
+                    {icon}
+                    <span className="truncate">{title}</span>
+                </span>
+            }
+        >
+            {action}
+        </ChatSettingsRow>
     );
 }
 
 function ConnectedMark() {
-    const { t } = useLingui();
     return (
-        <span className="flex size-8 items-center justify-center text-success" role="img" aria-label={t`Connected`}>
-            <CheckIcon width={20} height={20} aria-hidden />
+        <span className="flex items-center gap-1 text-medium text-success">
+            <CheckIcon width={18} height={18} aria-hidden />
+            <Trans>Connected</Trans>
         </span>
     );
 }
@@ -74,22 +78,21 @@ const TelegramConnection = memo(function TelegramConnection() {
                 isLoading ? (
                     <LoadingIcon className="text-second" />
                 ) : error ? (
-                    <IconButton
-                        icon={RefreshIcon}
-                        label={t`Retry`}
-                        className="text-second"
-                        onClick={() => void refetch()}
-                    />
+                    <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
+                        <Trans>Retry</Trans>
+                    </ActionButton>
                 ) : account ? (
                     <ConnectedMark />
                 ) : (
-                    <IconButton
-                        icon={LinkIcon}
-                        label={t`Connect Telegram`}
-                        className="text-second"
+                    <ActionButton
+                        size="sm"
+                        variant="secondary"
+                        aria-label={t`Connect Telegram`}
                         loading={connecting}
                         onClick={connect}
-                    />
+                    >
+                        <Trans>Connect</Trans>
+                    </ActionButton>
                 )
             }
         />
@@ -120,12 +123,14 @@ const CredentialConnection = memo(function CredentialConnection({
                 connected ? (
                     <ConnectedMark />
                 ) : (
-                    <IconButton
-                        icon={LinkIcon}
-                        label={t`Connect ${info.label}`}
-                        className="text-second"
+                    <ActionButton
+                        size="sm"
+                        variant="secondary"
+                        aria-label={t`Connect ${info.label}`}
                         onClick={onConnect}
-                    />
+                    >
+                        <Trans>Connect</Trans>
+                    </ActionButton>
                 )
             }
         />
@@ -146,13 +151,8 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
     if (formProvider) {
         return (
             <div className="flex flex-col">
-                <div className="flex items-center gap-2">
-                    <IconButton
-                        icon={ChevronLeftIcon}
-                        label={t`Back`}
-                        className="-ml-1.5 text-main"
-                        onClick={() => setFormProvider(null)}
-                    />
+                <div className="-ml-2 flex items-center gap-1">
+                    <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={() => setFormProvider(null)} />
                     <h3 className="text-base font-bold text-main">{formInfo?.label}</h3>
                 </div>
                 <div className="mt-3 flex flex-col">
@@ -181,21 +181,18 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
                 </Trans>
             </p>
 
-            <ul className="flex flex-col gap-0.5 pt-2">
+            <div className="flex flex-col divide-y divide-line">
                 <TelegramConnection />
                 {isLoading ? (
-                    <li className="flex items-center justify-center py-4">
+                    <div className="flex items-center justify-center py-4">
                         <LoadingIcon className="text-second" />
-                    </li>
+                    </div>
                 ) : error ? (
-                    <li className="flex items-center justify-between gap-3 py-2">
-                        <span className="text-sm text-danger">
-                            <Trans>Failed to load API keys.</Trans>
-                        </span>
+                    <ChatSettingsRow label={<Trans>Failed to load API keys.</Trans>}>
                         <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
                             <Trans>Retry</Trans>
                         </ActionButton>
-                    </li>
+                    </ChatSettingsRow>
                 ) : (
                     providers.map((info) => (
                         <CredentialConnection
@@ -206,7 +203,7 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
                         />
                     ))
                 )}
-            </ul>
+            </div>
         </div>
     );
 });
