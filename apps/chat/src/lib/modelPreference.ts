@@ -13,13 +13,17 @@ function resolveStorage(storage?: Storage): Storage | null {
     }
 }
 
-/** Reads the model previously picked for `sessionId`, or the app default if none was stored. */
-export function getStoredModelId(sessionId: string, storage?: Storage): ChatModelId {
+/** Reads the model previously picked for `sessionId`, or `fallback` if none was stored. */
+export function getStoredModelId(
+    sessionId: string,
+    storage?: Storage,
+    fallback: ChatModelId = DEFAULT_CHAT_MODEL_ID,
+): ChatModelId {
     const store = resolveStorage(storage);
     const key = `${STORAGE_KEY_PREFIX}${sessionId}`;
     const raw = store?.getItem(key);
     const parsed = raw ? parseChatModelId(raw) : null;
-    if (!parsed) return DEFAULT_CHAT_MODEL_ID;
+    if (!parsed) return fallback;
     if (store && raw !== parsed) store.setItem(key, parsed);
     return parsed;
 }

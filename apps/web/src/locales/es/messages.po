@@ -466,6 +466,9 @@ msgstr "Este token abusa del gas."
 msgid "{0} and {1}"
 msgstr "{0} y {1}"
 
+msgid "Light"
+msgstr "Claro"
+
 msgid "Previous 7 Days"
 msgstr "Últimos 7 días"
 
@@ -1201,6 +1204,9 @@ msgstr "Gestionar chats archivados"
 msgid "Failed to report @{0}"
 msgstr "No se pudo denunciar a @{0}"
 
+msgid "Send with Enter"
+msgstr "Enviar con Enter"
+
 msgid "Only people who follow you"
 msgstr "Solo las personas que te siguen"
 
@@ -1788,6 +1794,9 @@ msgstr "Pregunta lo que quieras"
 msgid "Transaction"
 msgstr "Transacción"
 
+msgid "Speed and quality"
+msgstr "Velocidad y calidad"
+
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "No se pudo dejar de silenciar a {displayName} en {sourceName}."
 
@@ -2269,6 +2278,9 @@ msgstr "Todas las publicaciones de /{0} se ocultarán para ti"
 
 msgid "Created"
 msgstr "Creado"
+
+msgid "System"
+msgstr "Sistema"
 
 msgid "The content of this account is currently unavailable"
 msgstr "El contenido de esta cuenta no está disponible actualmente"
@@ -2872,6 +2884,9 @@ msgstr "No se pudo abrir la miniapp"
 msgid "Failed to load archived chats."
 msgstr "No se pudieron cargar los chats archivados."
 
+msgid "Theme"
+msgstr "Tema"
+
 msgid "Past"
 msgstr "Pasado"
 
@@ -2907,6 +2922,9 @@ msgstr "Método"
 
 msgid "Volume Traded(shares)"
 msgstr "Volumen Negociado(acciones)"
+
+msgid "Notify you when a reply finishes while you are away."
+msgstr "Te avisa cuando termina una respuesta mientras no estás."
 
 msgid "Non-contract address."
 msgstr "Dirección no contractual."
@@ -3215,6 +3233,9 @@ msgstr "Ganadores"
 msgid "Cancel Repost"
 msgstr "Cancelar republicación"
 
+msgid "⌘/Ctrl+Enter sends, Enter adds a new line."
+msgstr "⌘/Ctrl+Enter envía y Enter añade una nueva línea."
+
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
 msgstr "No se pudo verificar la dirección: {0}"
@@ -3304,6 +3325,9 @@ msgstr "No se encontró ningún conector para {0}"
 #. placeholder {0}: channel.id
 msgid "Unmute /{0}"
 msgstr "Dejar de silenciar /{0}"
+
+msgid "Reply notifications"
+msgstr "Notificaciones de respuesta"
 
 msgid "Collapse"
 msgstr "Contraer"
@@ -3898,6 +3922,9 @@ msgstr "Te has unido al club."
 msgid "Failed to load API keys."
 msgstr "No se pudieron cargar las claves API."
 
+msgid "Most capable"
+msgstr "El más capaz"
+
 msgid "The user canceled the operation."
 msgstr "El usuario canceló la operación."
 
@@ -4311,6 +4338,9 @@ msgstr "Estadísticas en vivo"
 msgid "Time"
 msgstr "Hora"
 
+msgid "Fastest responses"
+msgstr "Respuestas más rápidas"
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -4476,6 +4506,9 @@ msgstr "Sin función de acuñación"
 
 msgid "Couldn’t load price data for this token"
 msgstr "No se pudieron cargar los datos de precio de este token"
+
+msgid "Follow-up suggestions"
+msgstr "Sugerencias de seguimiento"
 
 msgid "Stop Loss"
 msgstr "Límite de pérdidas"
@@ -5151,6 +5184,9 @@ msgstr "Long"
 msgid "Failed to report @{0}."
 msgstr "No se pudo denunciar a @{0}."
 
+msgid "Default model"
+msgstr "Modelo predeterminado"
+
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "Podrías perder tus activos si apruebas el sitio web de este token."
 
@@ -5408,6 +5444,9 @@ msgstr "Interés Abierto"
 msgid "Ends in Daytime"
 msgstr "Termina de día"
 
+msgid "Dark"
+msgstr "Oscuro"
+
 msgid "Making 1 trade lookup"
 msgstr "Consultando 1 dato de trading"
 
@@ -5507,6 +5546,9 @@ msgstr "Fondo de portada"
 
 msgid "Handle a {method} request"
 msgstr "Atender una solicitud {method}"
+
+msgid "Enter sends, Shift+Enter adds a new line."
+msgstr "Enter envía y Shift+Enter añade una nueva línea."
 
 msgid "PENALTY"
 msgstr "PENAL"
@@ -5855,6 +5897,9 @@ msgstr "¿Qué indican la financiación y el interés abierto?"
 
 msgid "Archived chats"
 msgstr "Chats archivados"
+
+msgid "Suggest what to ask next under each reply."
+msgstr "Sugiere qué preguntar a continuación debajo de cada respuesta."
 
 msgid "Claim Requirements"
 msgstr "Requisitos de reclamación"
@@ -7451,6 +7496,9 @@ msgstr "Ninguna billetera conectada."
 msgid "Failed to create schedule post."
 msgstr "No se pudo crear la publicación programada."
 
+msgid "The model new chats start with."
+msgstr "El modelo con el que empiezan los chats nuevos."
+
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Asigna tu Firefly Wallet como administrador de tu cuenta de Lens para autorizar a Firefly el inicio de sesión automático."
 
@@ -7638,6 +7686,9 @@ msgstr "Restante"
 
 msgid "Cancel recast successfully"
 msgstr "Recast cancelado correctamente"
+
+msgid "Chat preferences are saved on this device."
+msgstr "Las preferencias del chat se guardan en este dispositivo."
 
 #. placeholder {0}: post.stats.reactions
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Blike%7D+other+%7Blikes%7D%7D&pluralize_on=0

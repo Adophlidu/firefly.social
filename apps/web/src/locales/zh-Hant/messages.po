@@ -462,6 +462,9 @@ msgstr "此代幣存在 Gas 濫用問題。"
 msgid "{0} and {1}"
 msgstr "{0} 和 {1}"
 
+msgid "Light"
+msgstr "淺色"
+
 msgid "Previous 7 Days"
 msgstr "過去 7 天"
 
@@ -1192,6 +1195,9 @@ msgstr "管理已封存的聊天"
 msgid "Failed to report @{0}"
 msgstr "檢舉 @{0} 失敗"
 
+msgid "Send with Enter"
+msgstr "按 Enter 傳送"
+
 msgid "Only people who follow you"
 msgstr "僅限追蹤您的人"
 
@@ -1777,6 +1783,9 @@ msgstr "問點什麼"
 msgid "Transaction"
 msgstr "交易"
 
+msgid "Speed and quality"
+msgstr "速度與品質兼顧"
+
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上取消隱藏 {displayName} 失敗。"
 
@@ -2256,6 +2265,9 @@ msgstr "您將不會看到來自 /{0} 的所有貼文"
 
 msgid "Created"
 msgstr "已建立"
+
+msgid "System"
+msgstr "跟隨系統"
 
 msgid "The content of this account is currently unavailable"
 msgstr "此帳戶內容目前無法顯示"
@@ -2856,6 +2868,9 @@ msgstr "打開 miniapp 失敗"
 msgid "Failed to load archived chats."
 msgstr "無法載入已封存的聊天。"
 
+msgid "Theme"
+msgstr "主題"
+
 msgid "Past"
 msgstr "過去"
 
@@ -2891,6 +2906,9 @@ msgstr "方法"
 
 msgid "Volume Traded(shares)"
 msgstr "成交量 (份)"
+
+msgid "Notify you when a reply finishes while you are away."
+msgstr "離開期間回覆完成時通知你。"
 
 msgid "Non-contract address."
 msgstr "非合約地址。"
@@ -3197,6 +3215,9 @@ msgstr "獲獎者"
 msgid "Cancel Repost"
 msgstr "取消轉發"
 
+msgid "⌘/Ctrl+Enter sends, Enter adds a new line."
+msgstr "⌘/Ctrl+Enter 傳送，Enter 換行。"
+
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
 msgstr "無法移除地址：{0}"
@@ -3284,6 +3305,9 @@ msgstr "未找到 {0} 的連接器"
 #. placeholder {0}: channel.id
 msgid "Unmute /{0}"
 msgstr "取消隱藏 /{0}"
+
+msgid "Reply notifications"
+msgstr "回覆通知"
 
 msgid "Collapse"
 msgstr "收合"
@@ -3873,6 +3897,9 @@ msgstr "您已加入群組。"
 msgid "Failed to load API keys."
 msgstr "API 金鑰載入失敗。"
 
+msgid "Most capable"
+msgstr "能力最強"
+
 msgid "The user canceled the operation."
 msgstr "用戶已取消操作。"
 
@@ -4283,6 +4310,9 @@ msgstr "即時數據"
 msgid "Time"
 msgstr "時間"
 
+msgid "Fastest responses"
+msgstr "回應最快"
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -4448,6 +4478,9 @@ msgstr "無鑄造功能"
 
 msgid "Couldn’t load price data for this token"
 msgstr "無法載入此代幣的價格資料"
+
+msgid "Follow-up suggestions"
+msgstr "追問建議"
 
 msgid "Stop Loss"
 msgstr "止損"
@@ -5118,6 +5151,9 @@ msgstr "做多"
 msgid "Failed to report @{0}."
 msgstr "檢舉 @{0} 失敗。"
 
+msgid "Default model"
+msgstr "預設模型"
+
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "授權此代幣給此網站，可能導致資產損失。"
 
@@ -5373,6 +5409,9 @@ msgstr "未平倉總量"
 msgid "Ends in Daytime"
 msgstr "在白天結束"
 
+msgid "Dark"
+msgstr "深色"
+
 msgid "Making 1 trade lookup"
 msgstr "正在查詢 1 次交易資料"
 
@@ -5471,6 +5510,9 @@ msgstr "封面背景"
 
 msgid "Handle a {method} request"
 msgstr "處理 {method} 請求"
+
+msgid "Enter sends, Shift+Enter adds a new line."
+msgstr "Enter 傳送，Shift+Enter 換行。"
 
 msgid "PENALTY"
 msgstr "PK"
@@ -5818,6 +5860,9 @@ msgstr "資金費率和未平倉總量說明了什麼？"
 
 msgid "Archived chats"
 msgstr "已封存的聊天"
+
+msgid "Suggest what to ask next under each reply."
+msgstr "在每則回覆下方建議接下來可以問什麼。"
 
 msgid "Claim Requirements"
 msgstr "領取條件"
@@ -7411,6 +7456,9 @@ msgstr "未連接任意錢包。"
 msgid "Failed to create schedule post."
 msgstr "創建預約貼文失敗。"
 
+msgid "The model new chats start with."
+msgstr "新對話預設使用的模型。"
+
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "將您的 Firefly 錢包設定為您的 Lens 帳戶管理器，以授權 Firefly 進行自動登錄。"
 
@@ -7597,6 +7645,9 @@ msgstr "剩餘"
 
 msgid "Cancel recast successfully"
 msgstr "取消轉發成功"
+
+msgid "Chat preferences are saved on this device."
+msgstr "對話偏好儲存在此裝置上。"
 
 #. placeholder {0}: post.stats.reactions
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Blike%7D+other+%7Blikes%7D%7D&pluralize_on=0

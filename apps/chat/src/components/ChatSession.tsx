@@ -1,6 +1,7 @@
 'use client';
 
 import { IS_PRODUCTION } from '@dimensiondev/constants';
+import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
@@ -21,6 +22,7 @@ import {
     splitUserMessageText,
     toUserClientToolInvocation,
 } from '@dimensiondev/ui/userClientTools';
+import { readChatPreferences } from '@dimensiondev/utils/chatPreferences';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ClientError, type EveMessage, parseInputResponses } from 'eve/client';
@@ -81,6 +83,7 @@ import {
     getChatModelOption,
     getChatModelOptions,
     parseChatModelId,
+    resolveChatModelIdForTier,
 } from '#/lib/models.js';
 import { isAlreadyBlankChat } from '#/lib/newChat.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
@@ -149,9 +152,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const [isFollowingBottom, setIsFollowingBottom] = useState(true);
     // `'all'` = header share; a turn id = that assistant message's share.
     const [shareBusy, setShareBusy] = useState<'all' | string | null>(null);
-    const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() =>
-        !IS_PRODUCTION && sessionId ? getStoredModelId(sessionId) : DEFAULT_CHAT_MODEL_ID,
-    );
+    const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() => {
+        if (IS_PRODUCTION) return DEFAULT_CHAT_MODEL_ID;
+        const preferred = resolveChatModelIdForTier(readChatPreferences().defaultModel);
+        return sessionId ? getStoredModelId(sessionId, undefined, preferred) : preferred;
+    });
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const messageListRef = useRef<MessageListHandle>(null);
     const attachmentsRef = useRef(attachments);
@@ -161,6 +166,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // after the client store went idle, so the composer does not stay locked.
     const [releasedStreamingMessageId, setReleasedStreamingMessageId] = useState<string | null>(null);
     const { pending, pendingRef, enqueue, dropFirst, clear: clearSendQueue } = useSendQueue();
+    const { enterToSend } = useChatPreferences();
     const outgoingRef = useRef(false);
     const selectedModelIdRef = useRef(selectedModelId);
     selectedModelIdRef.current = selectedModelId;
@@ -805,6 +811,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             attachDisabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
             isBusy={isBusy}
             onSend={handleSend}
+            sendShortcut={enterToSend ? 'enter' : 'mod-enter'}
             onStop={handleStop}
             commands={availableCommands}
             onSelectCommand={handleSelectCommand}

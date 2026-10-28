@@ -462,6 +462,9 @@ msgstr "このトークンはガスを悪用しています。"
 msgid "{0} and {1}"
 msgstr "{0} と {1}"
 
+msgid "Light"
+msgstr "ライト"
+
 msgid "Previous 7 Days"
 msgstr "過去7日間"
 
@@ -1192,6 +1195,9 @@ msgstr "アーカイブされたチャットを管理"
 msgid "Failed to report @{0}"
 msgstr "@{0} の報告に失敗しました"
 
+msgid "Send with Enter"
+msgstr "Enter で送信"
+
 msgid "Only people who follow you"
 msgstr "あなたをフォローしている人のみ"
 
@@ -1777,6 +1783,9 @@ msgstr "何でも聞いてください"
 msgid "Transaction"
 msgstr "取引"
 
+msgid "Speed and quality"
+msgstr "速度と品質のバランス"
+
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "{sourceName} で {displayName} のミュートを解除できませんでした。"
 
@@ -2256,6 +2265,9 @@ msgstr "/{0} からの全ての投稿があなたから非表示になります"
 
 msgid "Created"
 msgstr "作成済み"
+
+msgid "System"
+msgstr "システム"
 
 msgid "The content of this account is currently unavailable"
 msgstr "このアカウントのコンテンツは現在利用できません"
@@ -2856,6 +2868,9 @@ msgstr "ミニアプリを開けませんでした"
 msgid "Failed to load archived chats."
 msgstr "アーカイブされたチャットの読み込みに失敗しました。"
 
+msgid "Theme"
+msgstr "テーマ"
+
 msgid "Past"
 msgstr "過去"
 
@@ -2891,6 +2906,9 @@ msgstr "メソッド"
 
 msgid "Volume Traded(shares)"
 msgstr "取引量（シェア）"
+
+msgid "Notify you when a reply finishes while you are away."
+msgstr "離れている間に返信が完了したら通知します。"
 
 msgid "Non-contract address."
 msgstr "非コントラクトアドレスです。"
@@ -3197,6 +3215,9 @@ msgstr "当選者"
 msgid "Cancel Repost"
 msgstr "リポストをキャンセル"
 
+msgid "⌘/Ctrl+Enter sends, Enter adds a new line."
+msgstr "⌘/Ctrl+Enter で送信、Enter で改行します。"
+
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
 msgstr "アドレスの検証に失敗しました: {0}"
@@ -3284,6 +3305,9 @@ msgstr "{0} のコネクターが見つかりません"
 #. placeholder {0}: channel.id
 msgid "Unmute /{0}"
 msgstr "/{0} のミュートを解除"
+
+msgid "Reply notifications"
+msgstr "返信の通知"
 
 msgid "Collapse"
 msgstr "折りたたむ"
@@ -3873,6 +3897,9 @@ msgstr "クラブに参加しました。"
 msgid "Failed to load API keys."
 msgstr "APIキーを読み込めませんでした。"
 
+msgid "Most capable"
+msgstr "最も高性能"
+
 msgid "The user canceled the operation."
 msgstr "ユーザーが操作をキャンセルしました。"
 
@@ -4283,6 +4310,9 @@ msgstr "ライブ統計"
 msgid "Time"
 msgstr "時間"
 
+msgid "Fastest responses"
+msgstr "最速の応答"
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -4448,6 +4478,9 @@ msgstr "ミント機能なし"
 
 msgid "Couldn’t load price data for this token"
 msgstr "このトークンの価格データを読み込めませんでした"
+
+msgid "Follow-up suggestions"
+msgstr "フォローアップの提案"
 
 msgid "Stop Loss"
 msgstr "損切り"
@@ -5118,6 +5151,9 @@ msgstr "ロング"
 msgid "Failed to report @{0}."
 msgstr "@{0} の報告に失敗しました。"
 
+msgid "Default model"
+msgstr "デフォルトのモデル"
+
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "このトークンのウェブサイトに承認を与えると、資産を失う可能性があります。"
 
@@ -5373,6 +5409,9 @@ msgstr "建玉"
 msgid "Ends in Daytime"
 msgstr "昼に終了"
 
+msgid "Dark"
+msgstr "ダーク"
+
 msgid "Making 1 trade lookup"
 msgstr "取引照会を 1 件実行中"
 
@@ -5471,6 +5510,9 @@ msgstr "カバー背景"
 
 msgid "Handle a {method} request"
 msgstr "{method} リクエストを処理"
+
+msgid "Enter sends, Shift+Enter adds a new line."
+msgstr "Enter で送信、Shift+Enter で改行します。"
 
 msgid "PENALTY"
 msgstr "PK"
@@ -5818,6 +5860,9 @@ msgstr "資金調達率と建玉から何が読み取れますか？"
 
 msgid "Archived chats"
 msgstr "アーカイブされたチャット"
+
+msgid "Suggest what to ask next under each reply."
+msgstr "各返信の下に次に聞くことを提案します。"
 
 msgid "Claim Requirements"
 msgstr "受け取り条件"
@@ -7411,6 +7456,9 @@ msgstr "接続されたウォレットがありません。"
 msgid "Failed to create schedule post."
 msgstr "予約投稿の作成に失敗しました。"
 
+msgid "The model new chats start with."
+msgstr "新しいチャットで最初に使うモデルです。"
+
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Firefly ウォレットを Lens アカウントマネージャーに設定し、Firefly の自動ログインを許可します。"
 
@@ -7597,6 +7645,9 @@ msgstr "残り"
 
 msgid "Cancel recast successfully"
 msgstr "リキャストを正常にキャンセルしました"
+
+msgid "Chat preferences are saved on this device."
+msgstr "チャットの設定はこのデバイスに保存されます。"
 
 #. placeholder {0}: post.stats.reactions
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Blike%7D+other+%7Blikes%7D%7D&pluralize_on=0

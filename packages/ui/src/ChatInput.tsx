@@ -66,6 +66,8 @@ export interface ChatInputProps {
 
     isBusy?: boolean;
     onSend: () => void;
+    /** `'enter'`: Enter sends, Shift+Enter breaks a line. `'mod-enter'`: ⌘/Ctrl+Enter sends, Enter breaks a line. */
+    sendShortcut?: 'enter' | 'mod-enter';
     onStop?: () => void;
 
     commands?: readonly ChatCommand[];
@@ -106,6 +108,7 @@ export const ChatInput = memo(function ChatInput({
     attachDisabled = false,
     isBusy = false,
     onSend,
+    sendShortcut = 'enter',
     onStop,
     commands = [],
     onSelectCommand,
@@ -320,6 +323,7 @@ export const ChatInput = memo(function ChatInput({
                             }
 
                             if (event.key !== 'Enter' || event.shiftKey) return;
+                            if (sendShortcut === 'mod-enter' && !event.metaKey && !event.ctrlKey) return;
                             if (isComposingRef.current || event.nativeEvent.isComposing) return;
                             event.preventDefault();
                             handleSend();

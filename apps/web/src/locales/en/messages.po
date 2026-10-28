@@ -465,6 +465,9 @@ msgstr "This token is a gas abuser."
 msgid "{0} and {1}"
 msgstr "{0} and {1}"
 
+msgid "Light"
+msgstr "Light"
+
 msgid "Previous 7 Days"
 msgstr "Previous 7 Days"
 
@@ -1200,6 +1203,9 @@ msgstr "Manage archived chats"
 msgid "Failed to report @{0}"
 msgstr "Failed to report @{0}"
 
+msgid "Send with Enter"
+msgstr "Send with Enter"
+
 msgid "Only people who follow you"
 msgstr "Only people who follow you"
 
@@ -1787,6 +1793,9 @@ msgstr "Ask anything"
 msgid "Transaction"
 msgstr "Transaction"
 
+msgid "Speed and quality"
+msgstr "Speed and quality"
+
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "Failed to unmute {displayName} on {sourceName}."
 
@@ -2268,6 +2277,9 @@ msgstr "All posts from /{0} will be hidden from you"
 
 msgid "Created"
 msgstr "Created"
+
+msgid "System"
+msgstr "System"
 
 msgid "The content of this account is currently unavailable"
 msgstr "The content of this account is currently unavailable"
@@ -2871,6 +2883,9 @@ msgstr "Failed to open miniapp"
 msgid "Failed to load archived chats."
 msgstr "Failed to load archived chats."
 
+msgid "Theme"
+msgstr "Theme"
+
 msgid "Past"
 msgstr "Past"
 
@@ -2906,6 +2921,9 @@ msgstr "Method"
 
 msgid "Volume Traded(shares)"
 msgstr "Volume Traded(shares)"
+
+msgid "Notify you when a reply finishes while you are away."
+msgstr "Notify you when a reply finishes while you are away."
 
 msgid "Non-contract address."
 msgstr "Non-contract address."
@@ -3214,6 +3232,9 @@ msgstr "Winners"
 msgid "Cancel Repost"
 msgstr "Cancel Repost"
 
+msgid "⌘/Ctrl+Enter sends, Enter adds a new line."
+msgstr "⌘/Ctrl+Enter sends, Enter adds a new line."
+
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
 msgstr "Failed to verify address: {0}"
@@ -3303,6 +3324,9 @@ msgstr "No connector found for {0}"
 #. placeholder {0}: channel.id
 msgid "Unmute /{0}"
 msgstr "Unmute /{0}"
+
+msgid "Reply notifications"
+msgstr "Reply notifications"
 
 msgid "Collapse"
 msgstr "Collapse"
@@ -3897,6 +3921,9 @@ msgstr "You have joined the club."
 msgid "Failed to load API keys."
 msgstr "Failed to load API keys."
 
+msgid "Most capable"
+msgstr "Most capable"
+
 msgid "The user canceled the operation."
 msgstr "The user canceled the operation."
 
@@ -4310,6 +4337,9 @@ msgstr "Live Stats"
 msgid "Time"
 msgstr "Time"
 
+msgid "Fastest responses"
+msgstr "Fastest responses"
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -4475,6 +4505,9 @@ msgstr "No mint function"
 
 msgid "Couldn’t load price data for this token"
 msgstr "Couldn’t load price data for this token"
+
+msgid "Follow-up suggestions"
+msgstr "Follow-up suggestions"
 
 msgid "Stop Loss"
 msgstr "Stop Loss"
@@ -5150,6 +5183,9 @@ msgstr "Long"
 msgid "Failed to report @{0}."
 msgstr "Failed to report @{0}."
 
+msgid "Default model"
+msgstr "Default model"
+
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "You may lose your assets if giving approval to the website of this token."
 
@@ -5407,6 +5443,9 @@ msgstr "Open Interest"
 msgid "Ends in Daytime"
 msgstr "Ends in Daytime"
 
+msgid "Dark"
+msgstr "Dark"
+
 msgid "Making 1 trade lookup"
 msgstr "Making 1 trade lookup"
 
@@ -5506,6 +5545,9 @@ msgstr "Cover background"
 
 msgid "Handle a {method} request"
 msgstr "Handle a {method} request"
+
+msgid "Enter sends, Shift+Enter adds a new line."
+msgstr "Enter sends, Shift+Enter adds a new line."
 
 msgid "PENALTY"
 msgstr "PENALTY"
@@ -5854,6 +5896,9 @@ msgstr "What do funding and open interest say?"
 
 msgid "Archived chats"
 msgstr "Archived chats"
+
+msgid "Suggest what to ask next under each reply."
+msgstr "Suggest what to ask next under each reply."
 
 msgid "Claim Requirements"
 msgstr "Claim Requirements"
@@ -7450,6 +7495,9 @@ msgstr "No connected wallet."
 msgid "Failed to create schedule post."
 msgstr "Failed to create schedule post."
 
+msgid "The model new chats start with."
+msgstr "The model new chats start with."
+
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 
@@ -7637,6 +7685,9 @@ msgstr "Remaining"
 
 msgid "Cancel recast successfully"
 msgstr "Cancel recast successfully"
+
+msgid "Chat preferences are saved on this device."
+msgstr "Chat preferences are saved on this device."
 
 #. placeholder {0}: post.stats.reactions
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Blike%7D+other+%7Blikes%7D%7D&pluralize_on=0

@@ -6,6 +6,8 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
+import { CHAT_PREFERENCES_STORAGE_KEY, readChatPreferences } from '@dimensiondev/utils/chatPreferences';
+
 import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
 
 const { quota, invalidateAiQuota, enqueueInfoMessage } = vi.hoisted(() => ({
@@ -32,6 +34,12 @@ vi.mock('#/components/ChatConnectionsSettings.js', () => ({
 vi.mock('#/components/ChatSharedLinks.js', () => ({ ChatSharedLinks: () => 'shared-section' }));
 vi.mock('#/helpers/enqueueMessage.js', () => ({ enqueueInfoMessage }));
 vi.mock('#/hooks/useChatAccess.js', () => ({ useAiQuota: () => quota, invalidateAiQuota }));
+vi.mock('#/hooks/useChatMonthlyUsage.js', () => ({
+    useChatMonthlyUsage: () => ({ data: undefined, error: null, isLoading: false, refetch: vi.fn() }),
+}));
+vi.mock('#/actions/changeCookies.js', () => ({ changeCookies: vi.fn() }));
+vi.mock('#/hooks/useLocale.js', () => ({ useLocale: () => 'en' }));
+vi.mock('#/components/MoreActionMenu.js', () => ({ MoreActionMenu: () => null }));
 vi.mock('#/components/ChatArchivedSessions.js', () => ({
     ChatArchivedSessions: ({
         activeSessionId,
@@ -69,12 +77,36 @@ afterEach(() => {
     cleanup();
     vi.clearAllMocks();
     quota.data = undefined;
+    localStorage.clear();
 });
 
+function openUsage() {
+    fireEvent.click(screen.getByRole('button', { name: 'Usage' }));
+}
+
 describe('ChatSettingsModal', () => {
+    test('opens on General and stores chat preferences on this device', () => {
+        renderModal();
+        expect(screen.getByRole('button', { name: 'General' }).getAttribute('aria-current')).toBe('page');
+
+        const notifications = screen.getByRole('switch', { name: 'Reply notifications' });
+        expect(notifications.getAttribute('aria-checked')).toBe('true');
+        fireEvent.click(notifications);
+        expect(readChatPreferences().replyNotifications).toBe(false);
+        expect(screen.getByRole('switch', { name: 'Reply notifications' }).getAttribute('aria-checked')).toBe('false');
+
+        fireEvent.click(screen.getByRole('switch', { name: 'Send with Enter' }));
+        expect(screen.getByText('⌘/Ctrl+Enter sends, Enter adds a new line.')).toBeTruthy();
+        expect(JSON.parse(localStorage.getItem(CHAT_PREFERENCES_STORAGE_KEY) ?? '')).toMatchObject({
+            enterToSend: false,
+            replyNotifications: false,
+        });
+    });
+
     test('refetches the quota when opened and shows the remaining share', () => {
         quota.data = { totalCredits: '200', usedCredits: '50', remainingCredits: '150' };
         renderModal();
+        openUsage();
 
         expect(invalidateAiQuota).toHaveBeenCalled();
         expect(screen.getByText('75%')).toBeTruthy();
@@ -85,6 +117,7 @@ describe('ChatSettingsModal', () => {
     test('explains the limit once the quota is used up', () => {
         quota.data = { totalCredits: '100', usedCredits: '120', remainingCredits: '-20' };
         renderModal();
+        openUsage();
 
         expect(screen.getByText('0%')).toBeTruthy();
         expect(screen.getByText(/Usage limit reached/)).toBeTruthy();
@@ -92,6 +125,7 @@ describe('ChatSettingsModal', () => {
 
     test('opens the redeem code modal', () => {
         renderModal();
+        openUsage();
         expect(screen.queryByText('redeem-open')).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Redeem' }));

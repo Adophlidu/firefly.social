@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { CHAT_MODEL_IDS, DEFAULT_CHAT_MODEL_ID, isChatModelId, parseChatModelId } from '#/lib/models.js';
+import {
+    CHAT_MODEL_IDS,
+    DEFAULT_CHAT_MODEL_ID,
+    isChatModelId,
+    parseChatModelId,
+    resolveChatModelIdForTier,
+} from '#/lib/models.js';
 
 describe('models', () => {
     it('uses the backend allowlist keys as ids', () => {
@@ -29,5 +35,11 @@ describe('models', () => {
     it('maps the retired GPT-5.6 keys onto their GPT-6 replacements', () => {
         expect(parseChatModelId('openrouter-openai/gpt-5.6-terra')).toBe(CHAT_MODEL_IDS.sol);
         expect(parseChatModelId('openrouter-openai/gpt-5.6-luna')).toBe(CHAT_MODEL_IDS.luna);
+    });
+
+    it('maps each default-model tier from the settings onto a model', () => {
+        expect(resolveChatModelIdForTier('smart')).toBe(CHAT_MODEL_IDS.sol);
+        expect(resolveChatModelIdForTier('balanced')).toBe(CHAT_MODEL_IDS.luna);
+        expect(resolveChatModelIdForTier('flash')).toBe(CHAT_MODEL_IDS.deepseekFlash);
     });
 });

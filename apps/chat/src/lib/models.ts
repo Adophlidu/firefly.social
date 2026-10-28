@@ -1,3 +1,4 @@
+import type { ChatDefaultModel } from '@dimensiondev/utils/chatPreferences';
 import { t } from '@lingui/core/macro';
 
 /**
@@ -20,6 +21,17 @@ export interface ChatModelOption {
 }
 
 export const DEFAULT_CHAT_MODEL_ID: ChatModelId = CHAT_MODEL_IDS.sol;
+
+/** The model behind each tier the host settings store as the default for new chats. */
+const CHAT_MODEL_ID_BY_TIER: Readonly<Record<ChatDefaultModel, ChatModelId>> = {
+    smart: CHAT_MODEL_IDS.sol,
+    balanced: CHAT_MODEL_IDS.luna,
+    flash: CHAT_MODEL_IDS.deepseekFlash,
+};
+
+export function resolveChatModelIdForTier(tier: ChatDefaultModel): ChatModelId {
+    return CHAT_MODEL_ID_BY_TIER[tier];
+}
 
 const CHAT_MODEL_ID_LIST: readonly ChatModelId[] = [
     CHAT_MODEL_IDS.sol,

@@ -462,6 +462,9 @@ msgstr "이 토큰은 가스를 남용합니다."
 msgid "{0} and {1}"
 msgstr "{0} 및 {1}"
 
+msgid "Light"
+msgstr "라이트"
+
 msgid "Previous 7 Days"
 msgstr "지난 7일"
 
@@ -1192,6 +1195,9 @@ msgstr "보관된 채팅 관리"
 msgid "Failed to report @{0}"
 msgstr "@{0} 신고에 실패했습니다"
 
+msgid "Send with Enter"
+msgstr "Enter로 전송"
+
 msgid "Only people who follow you"
 msgstr "나를 팔로우하는 사람만"
 
@@ -1777,6 +1783,9 @@ msgstr "무엇이든 물어보세요"
 msgid "Transaction"
 msgstr "거래"
 
+msgid "Speed and quality"
+msgstr "속도와 품질의 균형"
+
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "{sourceName}에서 {displayName}님 숨김을 해제하지 못했습니다."
 
@@ -2256,6 +2265,9 @@ msgstr "/{0}의 모든 게시물이 숨겨집니다"
 
 msgid "Created"
 msgstr "생성됨"
+
+msgid "System"
+msgstr "시스템"
 
 msgid "The content of this account is currently unavailable"
 msgstr "이 계정의 콘텐츠를 현재 이용할 수 없습니다"
@@ -2856,6 +2868,9 @@ msgstr "미니앱을 열지 못했습니다"
 msgid "Failed to load archived chats."
 msgstr "보관된 채팅을 불러오지 못했습니다."
 
+msgid "Theme"
+msgstr "테마"
+
 msgid "Past"
 msgstr "과거"
 
@@ -2891,6 +2906,9 @@ msgstr "메서드"
 
 msgid "Volume Traded(shares)"
 msgstr "거래량(지분)"
+
+msgid "Notify you when a reply finishes while you are away."
+msgstr "자리를 비운 사이 답변이 완료되면 알려 드립니다."
 
 msgid "Non-contract address."
 msgstr "비컨트랙트 주소입니다."
@@ -3197,6 +3215,9 @@ msgstr "수령자"
 msgid "Cancel Repost"
 msgstr "리포스트 취소"
 
+msgid "⌘/Ctrl+Enter sends, Enter adds a new line."
+msgstr "⌘/Ctrl+Enter로 전송하고 Enter로 줄을 바꿉니다."
+
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
 msgstr "주소 인증에 실패했습니다: {0}"
@@ -3284,6 +3305,9 @@ msgstr "{0}용 커넥터를 찾을 수 없습니다"
 #. placeholder {0}: channel.id
 msgid "Unmute /{0}"
 msgstr "/{0} 숨김 해제"
+
+msgid "Reply notifications"
+msgstr "답변 알림"
 
 msgid "Collapse"
 msgstr "접기"
@@ -3873,6 +3897,9 @@ msgstr "클럽에 참여했습니다."
 msgid "Failed to load API keys."
 msgstr "API 키를 불러오지 못했습니다."
 
+msgid "Most capable"
+msgstr "가장 강력함"
+
 msgid "The user canceled the operation."
 msgstr "사용자가 작업을 취소했습니다."
 
@@ -4283,6 +4310,9 @@ msgstr "실시간 통계"
 msgid "Time"
 msgstr "시간"
 
+msgid "Fastest responses"
+msgstr "가장 빠른 응답"
+
 msgid "Firefly"
 msgstr "Firefly"
 
@@ -4448,6 +4478,9 @@ msgstr "민팅 기능 없음"
 
 msgid "Couldn’t load price data for this token"
 msgstr "이 토큰의 가격 데이터를 불러오지 못했습니다"
+
+msgid "Follow-up suggestions"
+msgstr "후속 질문 제안"
 
 msgid "Stop Loss"
 msgstr "손절"
@@ -5118,6 +5151,9 @@ msgstr "롱"
 msgid "Failed to report @{0}."
 msgstr "@{0} 신고에 실패했습니다."
 
+msgid "Default model"
+msgstr "기본 모델"
+
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "이 토큰 웹사이트에 승인을 부여하면 자산을 잃을 수 있습니다."
 
@@ -5373,6 +5409,9 @@ msgstr "미결제약정"
 msgid "Ends in Daytime"
 msgstr "낮에 종료"
 
+msgid "Dark"
+msgstr "다크"
+
 msgid "Making 1 trade lookup"
 msgstr "거래 조회 1회 진행 중"
 
@@ -5471,6 +5510,9 @@ msgstr "커버 배경"
 
 msgid "Handle a {method} request"
 msgstr "{method} 요청 처리"
+
+msgid "Enter sends, Shift+Enter adds a new line."
+msgstr "Enter로 전송하고 Shift+Enter로 줄을 바꿉니다."
 
 msgid "PENALTY"
 msgstr "승부차기"
@@ -5818,6 +5860,9 @@ msgstr "펀딩 비율과 미결제약정은 무엇을 말해 주나요?"
 
 msgid "Archived chats"
 msgstr "보관된 채팅"
+
+msgid "Suggest what to ask next under each reply."
+msgstr "각 답변 아래에 다음에 물어볼 내용을 제안합니다."
 
 msgid "Claim Requirements"
 msgstr "수령 조건"
@@ -7411,6 +7456,9 @@ msgstr "연결된 지갑이 없습니다."
 msgid "Failed to create schedule post."
 msgstr "예약 게시물 생성에 실패했습니다."
 
+msgid "The model new chats start with."
+msgstr "새 채팅을 시작할 때 사용할 모델입니다."
+
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Firefly 지갑을 Lens 계정 관리자로 지정하여 Firefly 자동 로그인을 승인하세요."
 
@@ -7597,6 +7645,9 @@ msgstr "남음"
 
 msgid "Cancel recast successfully"
 msgstr "리캐스트가 성공적으로 취소되었습니다"
+
+msgid "Chat preferences are saved on this device."
+msgstr "채팅 설정은 이 기기에 저장됩니다."
 
 #. placeholder {0}: post.stats.reactions
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Blike%7D+other+%7Blikes%7D%7D&pluralize_on=0

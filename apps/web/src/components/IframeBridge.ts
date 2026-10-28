@@ -13,6 +13,7 @@ import {
     isSameOriginPath,
     type RequestSender,
 } from '@dimensiondev/iframe-bridge';
+import { readChatPreferences } from '@dimensiondev/utils/chatPreferences';
 import { NotImplementedError } from '@dimensiondev/utils/error';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
@@ -221,6 +222,7 @@ function showChatTurnNotification(params: IframeBridgeRequestArguments[IframeBri
  */
 function handleChatNotification(params: IframeBridgeRequestArguments[IframeBridgeMethod.CHAT_NOTIFICATION]) {
     if (!params.sessionId || !params.summary) return;
+    if (!readChatPreferences().replyNotifications) return;
 
     if (document.visibilityState === 'visible') {
         if (document.hasFocus()) return;

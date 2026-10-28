@@ -1,5 +1,6 @@
 'use client';
 
+import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { AssistantMessage as UiAssistantMessage } from '@dimensiondev/ui/AssistantMessage';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensiondev/ui/chatToolTypes';
 import { parseSandboxPreviewPayload } from '@dimensiondev/ui/sandboxPreview';
@@ -76,10 +77,11 @@ export const AssistantMessage = memo(function AssistantMessage({
     hideActivityChrome = false,
 }: AssistantMessageProps) {
     const isStreaming = message.metadata?.status === 'streaming';
+    const { followupSuggestions: showFollowups } = useChatPreferences();
     const followupSuggestions = useFollowupSuggestions(
         sessionId,
         message.id,
-        interactive && !isStreaming && !!onSendFollowup,
+        showFollowups && interactive && !isStreaming && !!onSendFollowup,
     );
 
     const renderPreviewCard = useCallback(

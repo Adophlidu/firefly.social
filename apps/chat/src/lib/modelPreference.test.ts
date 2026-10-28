@@ -56,6 +56,10 @@ describe('modelPreference', () => {
         expect(getStoredModelId('session-a', storage)).toBe(CHAT_MODEL_IDS.sol);
     });
 
+    it('falls back to the given model when nothing was stored for the session', () => {
+        expect(getStoredModelId('session-a', new FakeStorage(), CHAT_MODEL_IDS.luna)).toBe(CHAT_MODEL_IDS.luna);
+    });
+
     it('migrates legacy display names to backend allowlist keys', () => {
         const storage = new FakeStorage();
         storage.setItem('firefly-chat:model:session-a', 'Luna');

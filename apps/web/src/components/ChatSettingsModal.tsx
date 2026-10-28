@@ -1,26 +1,40 @@
 'use client';
 
+import { IS_PRODUCTION } from '@dimensiondev/constants';
+import { Locale, type ThemeMode } from '@dimensiondev/enums';
+import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { BrainIcon } from '@dimensiondev/icons/BrainIcon';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { GaugeIcon } from '@dimensiondev/icons/GaugeIcon';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
+import { Switch } from '@dimensiondev/ui/Switch';
+import { type ChatDefaultModel, writeChatPreferences } from '@dimensiondev/utils/chatPreferences';
 import { cn } from '@dimensiondev/utils/cn';
+import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
+import { MenuButton, MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
+import { changeCookies } from '#/actions/changeCookies.js';
 import { ChatArchivedSessions } from '#/components/ChatArchivedSessions.js';
 import { ChatConnectionsSettings } from '#/components/ChatConnectionsSettings.js';
 import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeModal } from '#/components/ChatRedeemCodeModal.js';
 import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { type AiQuota, resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
 import {
     ChatModelFamily,
@@ -31,6 +45,9 @@ import {
 import { enqueueInfoMessage } from '#/helpers/enqueueMessage.js';
 import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 import { useChatMonthlyUsage } from '#/hooks/useChatMonthlyUsage.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { supportedLocales } from '#/i18n/core.js';
+import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 
 interface ChatSettingsModalProps {
     open: boolean;
@@ -40,7 +57,7 @@ interface ChatSettingsModalProps {
     onDeleteSession: (sessionId: string) => void;
 }
 
-type SettingsSection = 'usage' | 'memory' | 'connections' | 'privacy';
+type SettingsSection = 'general' | 'usage' | 'memory' | 'connections' | 'privacy';
 
 type PrivacyList = 'archived' | 'shared';
 
@@ -96,6 +113,186 @@ const UsageRemaining = memo(function UsageRemaining({ quota }: { quota: AiQuota 
                 </span>
             </div>
         </SettingsRow>
+    );
+});
+
+interface SettingsSelectOption<T extends string> {
+    value: T;
+    label: ReactNode;
+    description?: ReactNode;
+}
+
+/** A compact single-select dropdown for the control side of a SettingsRow. */
+function SettingsSelect<T extends string>({
+    label,
+    value,
+    options,
+    onChange,
+}: {
+    label: string;
+    value: T;
+    options: ReadonlyArray<SettingsSelectOption<T>>;
+    onChange: (value: T) => void;
+}) {
+    const selected = options.find((option) => option.value === value);
+
+    return (
+        <MoreActionMenu
+            loginRequired={false}
+            menuButton={
+                <MenuButton
+                    aria-label={label}
+                    className="flex h-8 items-center gap-1 rounded-lg border border-line px-3 text-medium text-main hover:bg-lightBg"
+                >
+                    {selected?.label}
+                    <ChevronDownIcon width={14} height={14} className="text-second" aria-hidden />
+                </MenuButton>
+            }
+        >
+            {({ close }) => (
+                <MenuGroup dense className="min-w-[180px]">
+                    {options.map((option) => (
+                        <MenuItem key={option.value}>
+                            <button
+                                type="button"
+                                className="block w-full text-left data-[focus]:bg-bg"
+                                onClick={() => {
+                                    close();
+                                    if (option.value !== value) onChange(option.value);
+                                }}
+                            >
+                                <MenuListItem
+                                    title={option.label}
+                                    description={option.description}
+                                    trailing={
+                                        option.value === value ? (
+                                            <CheckIcon className="size-4 shrink-0 text-highlight" />
+                                        ) : undefined
+                                    }
+                                />
+                            </button>
+                        </MenuItem>
+                    ))}
+                </MenuGroup>
+            )}
+        </MoreActionMenu>
+    );
+}
+
+/** General: theme and language shared with the whole site, plus chat behavior kept on this device. */
+const GeneralSettings = memo(function GeneralSettings() {
+    const { t } = useLingui();
+    const themeMode = useThemeModeStore.use.themeMode();
+    const setThemeMode = useThemeModeStore.use.setThemeMode();
+    const locale = useLocale();
+    const preferences = useChatPreferences();
+
+    return (
+        <>
+            <h3 className="text-base font-bold text-main">
+                <Trans>General</Trans>
+            </h3>
+            <div className="flex flex-col divide-y divide-line">
+                <SettingsRow label={<Trans>Theme</Trans>}>
+                    <SettingsSelect<ThemeMode>
+                        label={t`Theme`}
+                        value={themeMode}
+                        options={[
+                            { value: 'default', label: <Trans>System</Trans> },
+                            { value: 'light', label: <Trans>Light</Trans> },
+                            { value: 'dark', label: <Trans>Dark</Trans> },
+                        ]}
+                        onChange={setThemeMode}
+                    />
+                </SettingsRow>
+                <SettingsRow label={<Trans>Language</Trans>}>
+                    <SettingsSelect<Locale>
+                        label={t`Language`}
+                        value={locale}
+                        options={getEnumAsArray(Locale).map((option) => ({
+                            value: option.value,
+                            label: supportedLocales[option.value],
+                        }))}
+                        onChange={async (next) => {
+                            const data = new FormData();
+                            data.append('locale', next);
+                            await changeCookies(data);
+                            // The chat iframe reads the locale cookie only when it loads.
+                            window.location.reload();
+                        }}
+                    />
+                </SettingsRow>
+                {/* The composer offers a model picker only outside production. */}
+                {IS_PRODUCTION ? null : (
+                    <SettingsRow
+                        label={<Trans>Default model</Trans>}
+                        description={<Trans>The model new chats start with.</Trans>}
+                    >
+                        <SettingsSelect<ChatDefaultModel>
+                            label={t`Default model`}
+                            value={preferences.defaultModel}
+                            options={[
+                                {
+                                    value: 'smart',
+                                    label: <Trans>Smart</Trans>,
+                                    description: <Trans>Most capable</Trans>,
+                                },
+                                {
+                                    value: 'balanced',
+                                    label: <Trans>Balanced</Trans>,
+                                    description: <Trans>Speed and quality</Trans>,
+                                },
+                                {
+                                    value: 'flash',
+                                    label: <Trans>Flash</Trans>,
+                                    description: <Trans>Fastest responses</Trans>,
+                                },
+                            ]}
+                            onChange={(defaultModel) => writeChatPreferences({ defaultModel })}
+                        />
+                    </SettingsRow>
+                )}
+                <SettingsRow
+                    label={<Trans>Follow-up suggestions</Trans>}
+                    description={<Trans>Suggest what to ask next under each reply.</Trans>}
+                >
+                    <Switch
+                        aria-label={t`Follow-up suggestions`}
+                        checked={preferences.followupSuggestions}
+                        onChange={(followupSuggestions) => writeChatPreferences({ followupSuggestions })}
+                    />
+                </SettingsRow>
+                <SettingsRow
+                    label={<Trans>Send with Enter</Trans>}
+                    description={
+                        preferences.enterToSend ? (
+                            <Trans>Enter sends, Shift+Enter adds a new line.</Trans>
+                        ) : (
+                            <Trans>⌘/Ctrl+Enter sends, Enter adds a new line.</Trans>
+                        )
+                    }
+                >
+                    <Switch
+                        aria-label={t`Send with Enter`}
+                        checked={preferences.enterToSend}
+                        onChange={(enterToSend) => writeChatPreferences({ enterToSend })}
+                    />
+                </SettingsRow>
+                <SettingsRow
+                    label={<Trans>Reply notifications</Trans>}
+                    description={<Trans>Notify you when a reply finishes while you are away.</Trans>}
+                >
+                    <Switch
+                        aria-label={t`Reply notifications`}
+                        checked={preferences.replyNotifications}
+                        onChange={(replyNotifications) => writeChatPreferences({ replyNotifications })}
+                    />
+                </SettingsRow>
+            </div>
+            <p className="pt-2 text-sm text-second">
+                <Trans>Chat preferences are saved on this device.</Trans>
+            </p>
+        </>
     );
 });
 
@@ -271,17 +468,18 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
     const { t } = useLingui();
     const { data, error, isLoading, refetch } = useAiQuota();
     const [isRedeemOpen, setIsRedeemOpen] = useState(false);
-    const [section, setSection] = useState<SettingsSection>('usage');
+    const [section, setSection] = useState<SettingsSection>('general');
     const [query, setQuery] = useState('');
 
     useEffect(() => {
         if (!open) return;
-        setSection('usage');
+        setSection('general');
         setQuery('');
         void invalidateAiQuota();
     }, [open]);
 
     const navItems = [
+        { id: 'general', icon: SettingsIcon, label: t`General` },
         { id: 'usage', icon: GaugeIcon, label: t`Usage` },
         { id: 'memory', icon: BrainIcon, label: t`Memory` },
         { id: 'connections', icon: LinkIcon, label: t`Connections` },
@@ -327,7 +525,11 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                         ))}
                     </nav>
 
-                    {section === 'privacy' ? (
+                    {section === 'general' ? (
+                        <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                            <GeneralSettings />
+                        </section>
+                    ) : section === 'privacy' ? (
                         <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
                             <PrivacySettings
                                 enabled={open}
