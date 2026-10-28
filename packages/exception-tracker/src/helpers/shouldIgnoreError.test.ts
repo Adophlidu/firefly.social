@@ -18,6 +18,13 @@ describe('shouldIgnoreError', () => {
         expect(shouldIgnoreError('approve in Frame to continue')).toBe(false);
     });
 
+    it('ignores the X in-app browser injected CONFIG script error', () => {
+        expect(shouldIgnoreError("Can't find variable: CONFIG")).toBe(true);
+        expect(shouldIgnoreError("Uncaught ReferenceError: Can't find variable: CONFIG")).toBe(true);
+        // Chrome's wording for a genuinely missing global still reports.
+        expect(shouldIgnoreError('CONFIG is not defined')).toBe(false);
+    });
+
     it('reports unknown errors', () => {
         expect(shouldIgnoreError('Minified React error #418')).toBe(false);
     });

@@ -25,6 +25,9 @@ const DEFAULT_IGNORED_PATTERNS: IgnoredErrorPattern[] = [
     'moz-extension://',
     'safari-extension://',
     '__firefox__', // Brave/Firefox iOS browser-internal errors
+    // X's in-app browser injects a gap-filler script that reads an undefined
+    // CONFIG global on iPhone UAs; the ReferenceError is theirs, not ours.
+    "Can't find variable: CONFIG",
 
     // User-cancelled operations
     'AbortError',
