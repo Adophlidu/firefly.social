@@ -91,6 +91,8 @@ import { isTelegramSession } from '#/lib/sessionChannel.js';
 import { buildPublicShareUrl } from '#/lib/shareUrl.js';
 import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
 
+// Matches `basePath` in next.config.ts.
+const CHAT_BASE_PATH = '/chat-iframe';
 const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
 const chatReducer = createChatReducer();
 
@@ -270,8 +272,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         if (!liveSessionId || liveSessionId === effectiveSessionId) return;
         setEffectiveSessionId(liveSessionId);
         setStoredModelId(liveSessionId, selectedModelId);
-        const path = window.location.pathname.replace(/\/$/, '');
-        window.history.replaceState(null, '', `${path}/${liveSessionId}`);
+        // Built from the basePath, not the current pathname: New chat leaves a
+        // mirrored id in the address bar, and appending to it stacks ids.
+        window.history.replaceState(null, '', `${CHAT_BASE_PATH}/${liveSessionId}`);
     }, [sessionId, agent.session?.sessionId, effectiveSessionId, selectedModelId]);
 
     // Same reasoning as the effect above, but for the HOST's own top-level URL:
@@ -704,6 +707,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         // this the `/` route — push('/') is a no-op and would keep the live
         // agent. Bump ChatPage's key instead so this remounts empty.
         if (sessionId === null) {
+            window.history.replaceState(null, '', CHAT_BASE_PATH);
             onResetBlankChat();
             return;
         }
