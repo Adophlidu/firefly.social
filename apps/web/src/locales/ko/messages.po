@@ -160,6 +160,9 @@ msgstr "{sourceName}에서 @{0}을(를) 팔로우했습니다"
 msgid "Communities"
 msgstr "커뮤니티"
 
+msgid "Discover"
+msgstr "둘러보기"
+
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "북마크 삭제에 실패했습니다. {0}"
@@ -438,6 +441,9 @@ msgstr "{walletHandle} 숨기기"
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "합계({0})"
+
+msgid "Draft posts in your voice and adapt them to each network's length and format."
+msgstr "내 말투로 게시물 초안을 작성하고 각 네트워크의 길이와 형식에 맞게 조정합니다."
 
 msgid "1H Moneyline"
 msgstr "전반 머니라인"
@@ -1380,6 +1386,9 @@ msgstr "선택된 항목이 없습니다."
 msgid "Honeypot related address."
 msgstr "허니팟 관련 주소."
 
+msgid "No skills found."
+msgstr "스킬을 찾을 수 없습니다."
+
 msgid "Custom"
 msgstr "커스텀"
 
@@ -1939,6 +1948,9 @@ msgstr "비밀번호는 연속되거나 반복된 숫자일 수 없습니다. �
 msgid "Manage shared chats"
 msgstr "공유된 채팅 관리"
 
+msgid "Search skills"
+msgstr "스킬 검색"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 완료"
 
@@ -2118,6 +2130,9 @@ msgstr "토너먼트"
 
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
+
+msgid "from Firefly"
+msgstr "Firefly 제공"
 
 msgid "Cross"
 msgstr "교차"
@@ -2358,6 +2373,9 @@ msgstr "취소"
 msgid "Live"
 msgstr "라이브"
 
+msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
+msgstr "Farcaster, Lens, Bluesky, X에서 관심 있는 게시물을 하나의 다이제스트로 모읍니다."
+
 msgid "Send on schedule"
 msgstr "예약 발송"
 
@@ -2495,6 +2513,9 @@ msgstr "이 주문을 수정하려면 로그인하세요"
 
 msgid "Market close"
 msgstr "시장가 청산"
+
+msgid "Skills are still in the works. Stay tuned."
+msgstr "스킬은 아직 준비 중입니다. 기대해 주세요."
 
 msgid "Failed to add to favorites"
 msgstr "북마크에 추가하지 못했습니다"
@@ -2891,6 +2912,9 @@ msgstr "소유자가 잔액을 변경할 수 없음"
 
 msgid "Search predictions"
 msgstr "예측 검색"
+
+msgid "Skills teach Firefly AI how you work. Add them from Discover, or create your own."
+msgstr "스킬은 Firefly AI에게 내가 일하는 방식을 알려줍니다. 둘러보기에서 추가하거나 직접 만들어 보세요."
 
 msgid "Post Restriction"
 msgstr "게시 제한"
@@ -4041,6 +4065,9 @@ msgstr "최근 체결가"
 msgid "Collect Post"
 msgstr "게시물 수집"
 
+msgid "Read a wallet's balances, recent transfers and PnL before answering questions about it."
+msgstr "지갑에 대한 질문에 답하기 전에 잔액, 최근 전송, 손익을 확인합니다."
+
 msgid "No tokens found"
 msgstr "토큰을 찾을 수 없습니다"
 
@@ -4488,6 +4515,9 @@ msgstr "후속 질문 제안"
 
 msgid "Stop Loss"
 msgstr "손절"
+
+msgid "Add your first skills"
+msgstr "첫 스킬 추가하기"
 
 msgid "Add"
 msgstr "추가"
@@ -4956,6 +4986,9 @@ msgstr "Firefly 둘러보기"
 msgid "Muted wallets"
 msgstr "숨긴 지갑"
 
+msgid "Summarize the market moves, top movers and news for the tokens you hold."
+msgstr "보유한 토큰의 시장 동향, 상위 변동 종목, 뉴스를 요약합니다."
+
 msgid "Create time:"
 msgstr "생성 시간:"
 
@@ -5251,6 +5284,9 @@ msgstr "소개는 {maxBioSize}자를 초과할 수 없습니다"
 msgid "Snapshot liked."
 msgstr "스냅샷에 좋아요를 눌렀습니다."
 
+msgid "Skills"
+msgstr "스킬"
+
 msgid "Circulating Supply"
 msgstr "유통 공급량"
 
@@ -5482,6 +5518,9 @@ msgstr "{formattedVol} 거래량"
 msgid "Custom amount is required for this token"
 msgstr "이 토큰에는 사용자 지정 금액이 필요합니다"
 
+msgid "Yours"
+msgstr "내 스킬"
+
 msgid "Market added to your favorites"
 msgstr "마켓이 북마크에 추가되었습니다"
 
@@ -5492,6 +5531,9 @@ msgstr "{0}에게 금액이 0인 트랜잭션 보내기"
 #. placeholder {0}: nFormatter(data.followingCount)
 msgid "{0} following"
 msgstr "팔로잉 {0}"
+
+msgid "Preferences"
+msgstr "환경설정"
 
 msgid "Previous 30 Days"
 msgstr "지난 30일"
@@ -5670,6 +5712,9 @@ msgstr "소액 잔액 토큰 숨기기"
 
 msgid "Welcome back to Firefly!"
 msgstr "Firefly에 다시 오신 것을 환영합니다!"
+
+msgid "Check which airdrops your wallets qualify for and what is left to claim."
+msgstr "지갑이 받을 수 있는 에어드롭과 아직 청구하지 않은 항목을 확인합니다."
 
 msgid "Scan QR code by Orb app to access your account"
 msgstr "Orb 앱으로 QR 코드를 스캔하여 계정에 접속하세요"
@@ -5859,6 +5904,9 @@ msgstr "모든 요구 사항 지우기"
 msgid "please <0>change</0> to another wallet."
 msgstr "다른 지갑으로 <0>전환</0>해 주세요."
 
+msgid "Discover skills"
+msgstr "스킬 둘러보기"
+
 msgid "What do funding and open interest say?"
 msgstr "펀딩 비율과 미결제약정은 무엇을 말해 주나요?"
 
@@ -6016,6 +6064,9 @@ msgstr "익스플로러에서 보기"
 
 msgid "Contract Overview"
 msgstr "계약 개요"
+
+msgid "Customize"
+msgstr "맞춤 설정"
 
 msgid "Halftime"
 msgstr "하프타임"
@@ -7109,6 +7160,12 @@ msgstr "채널 검색"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "이 작업은 취소할 수 없으며 초안이 사라집니다."
+
+msgid "From Firefly"
+msgstr "Firefly 제공"
+
+msgid "Research a token across on-chain data, holders, social mentions and audits."
+msgstr "온체인 데이터, 보유자, 소셜 언급, 감사 보고서로 토큰을 조사합니다."
 
 msgid "Margin added."
 msgstr "마진이 추가되었습니다."

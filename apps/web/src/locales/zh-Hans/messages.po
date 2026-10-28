@@ -160,6 +160,9 @@ msgstr "已在 {sourceName} 上关注 @{0}"
 msgid "Communities"
 msgstr "社区"
 
+msgid "Discover"
+msgstr "发现"
+
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "删除收藏失败 {0}"
@@ -438,6 +441,9 @@ msgstr "隐藏 {walletHandle}"
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "总计({0})"
+
+msgid "Draft posts in your voice and adapt them to each network's length and format."
+msgstr "以你的风格起草帖子，并适配各网络的长度和格式。"
 
 msgid "1H Moneyline"
 msgstr "1H 独赢"
@@ -1380,6 +1386,9 @@ msgstr "未选择选项。"
 msgid "Honeypot related address."
 msgstr "诈骗相关地址。"
 
+msgid "No skills found."
+msgstr "未找到技能。"
+
 msgid "Custom"
 msgstr "自定义"
 
@@ -1939,6 +1948,9 @@ msgstr "密码不能是连续或重复的数字。请重试。"
 msgid "Manage shared chats"
 msgstr "管理已分享的聊天"
 
+msgid "Search skills"
+msgstr "搜索技能"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 已完成"
 
@@ -2118,6 +2130,9 @@ msgstr "淘汰赛"
 
 msgid "Making 1 wallet lookup"
 msgstr "正在查询 1 个钱包"
+
+msgid "from Firefly"
+msgstr "来自 Firefly"
 
 msgid "Cross"
 msgstr "全仓"
@@ -2358,6 +2373,9 @@ msgstr "取消"
 msgid "Live"
 msgstr "进行中"
 
+msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
+msgstr "把 Farcaster、Lens、Bluesky 和 X 上你关心的帖子汇总成一份摘要。"
+
 msgid "Send on schedule"
 msgstr "按计划发布"
 
@@ -2495,6 +2513,9 @@ msgstr "登录以修改此订单"
 
 msgid "Market close"
 msgstr "市价平仓"
+
+msgid "Skills are still in the works. Stay tuned."
+msgstr "技能功能仍在开发中，敬请期待。"
 
 msgid "Failed to add to favorites"
 msgstr "添加到收藏夹失败"
@@ -2891,6 +2912,9 @@ msgstr "所有者不能更改余额"
 
 msgid "Search predictions"
 msgstr "搜索预测"
+
+msgid "Skills teach Firefly AI how you work. Add them from Discover, or create your own."
+msgstr "技能让 Firefly AI 了解你的工作方式。可从“发现”中添加，或自己创建。"
 
 msgid "Post Restriction"
 msgstr "发帖限制"
@@ -4041,6 +4065,9 @@ msgstr "最新价格"
 msgid "Collect Post"
 msgstr "铸造收集帖子"
 
+msgid "Read a wallet's balances, recent transfers and PnL before answering questions about it."
+msgstr "在回答有关钱包的问题前，先读取其余额、近期转账和盈亏。"
+
 msgid "No tokens found"
 msgstr "未找到代币"
 
@@ -4488,6 +4515,9 @@ msgstr "追问建议"
 
 msgid "Stop Loss"
 msgstr "止损"
+
+msgid "Add your first skills"
+msgstr "添加你的第一个技能"
 
 msgid "Add"
 msgstr "添加"
@@ -4956,6 +4986,9 @@ msgstr "浏览 Firefly"
 msgid "Muted wallets"
 msgstr "已隐藏钱包"
 
+msgid "Summarize the market moves, top movers and news for the tokens you hold."
+msgstr "总结你持有代币的市场动态、涨跌榜和新闻。"
+
 msgid "Create time:"
 msgstr "创建时间："
 
@@ -5251,6 +5284,9 @@ msgstr "个人介绍不可以超过 {maxBioSize} 个字符"
 msgid "Snapshot liked."
 msgstr "已点赞。"
 
+msgid "Skills"
+msgstr "技能"
+
 msgid "Circulating Supply"
 msgstr "流通供应量"
 
@@ -5482,6 +5518,9 @@ msgstr "{formattedVol} 交易量"
 msgid "Custom amount is required for this token"
 msgstr "此代币需要自定义数额"
 
+msgid "Yours"
+msgstr "我的"
+
 msgid "Market added to your favorites"
 msgstr "已将市场添加到收藏夹"
 
@@ -5492,6 +5531,9 @@ msgstr "向 {0} 发送一笔金额为零的交易"
 #. placeholder {0}: nFormatter(data.followingCount)
 msgid "{0} following"
 msgstr "{0} 关注"
+
+msgid "Preferences"
+msgstr "偏好设置"
 
 msgid "Previous 30 Days"
 msgstr "过去 30 天"
@@ -5670,6 +5712,9 @@ msgstr "隐藏小额代币"
 
 msgid "Welcome back to Firefly!"
 msgstr "欢迎回到 Firefly！"
+
+msgid "Check which airdrops your wallets qualify for and what is left to claim."
+msgstr "检查你的钱包符合哪些空投资格，以及还有哪些未领取。"
 
 msgid "Scan QR code by Orb app to access your account"
 msgstr "使用 Orb App 扫码登录账户"
@@ -5859,6 +5904,9 @@ msgstr "清除所有任务"
 msgid "please <0>change</0> to another wallet."
 msgstr "请 <0>切换</0> 其他钱包。"
 
+msgid "Discover skills"
+msgstr "发现技能"
+
 msgid "What do funding and open interest say?"
 msgstr "资金费率和未平仓权益说明了什么？"
 
@@ -6016,6 +6064,9 @@ msgstr "在区块链浏览器查看"
 
 msgid "Contract Overview"
 msgstr "合约介绍"
+
+msgid "Customize"
+msgstr "自定义"
 
 msgid "Halftime"
 msgstr "中场"
@@ -7109,6 +7160,12 @@ msgstr "搜索圈子"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "此操作无法撤销，您将丢失您的草稿。"
+
+msgid "From Firefly"
+msgstr "来自 Firefly"
+
+msgid "Research a token across on-chain data, holders, social mentions and audits."
+msgstr "从链上数据、持有者、社交提及和审计报告多方面研究一个代币。"
 
 msgid "Margin added."
 msgstr "保证金已添加。"

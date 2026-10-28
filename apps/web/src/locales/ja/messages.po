@@ -160,6 +160,9 @@ msgstr "{sourceName} で @{0} をフォローしました"
 msgid "Communities"
 msgstr "コミュニティ"
 
+msgid "Discover"
+msgstr "見つける"
+
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "ブックマークの削除に失敗しました。{0}"
@@ -438,6 +441,9 @@ msgstr "{walletHandle} をミュート"
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "合計({0})"
+
+msgid "Draft posts in your voice and adapt them to each network's length and format."
+msgstr "あなたの文体で投稿を下書きし、各ネットワークの長さと形式に合わせます。"
 
 msgid "1H Moneyline"
 msgstr "前半マネーライン"
@@ -1380,6 +1386,9 @@ msgstr "選択肢が選ばれていません。"
 msgid "Honeypot related address."
 msgstr "ハニーポット関連のアドレス。"
 
+msgid "No skills found."
+msgstr "スキルが見つかりません。"
+
 msgid "Custom"
 msgstr "カスタム"
 
@@ -1939,6 +1948,9 @@ msgstr "パスワードは連続または繰り返しの数字にできません
 msgid "Manage shared chats"
 msgstr "共有されたチャットを管理"
 
+msgid "Search skills"
+msgstr "スキルを検索"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 完了"
 
@@ -2118,6 +2130,9 @@ msgstr "トーナメント"
 
 msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
+
+msgid "from Firefly"
+msgstr "Firefly 提供"
 
 msgid "Cross"
 msgstr "クロス"
@@ -2358,6 +2373,9 @@ msgstr "キャンセル"
 msgid "Live"
 msgstr "ライブ"
 
+msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
+msgstr "Farcaster、Lens、Bluesky、X から気になる投稿を 1 つのダイジェストにまとめます。"
+
 msgid "Send on schedule"
 msgstr "予約送信"
 
@@ -2495,6 +2513,9 @@ msgstr "この注文を変更するにはログインしてください"
 
 msgid "Market close"
 msgstr "成行決済"
+
+msgid "Skills are still in the works. Stay tuned."
+msgstr "スキルは現在開発中です。お楽しみに。"
 
 msgid "Failed to add to favorites"
 msgstr "ブックマークに追加できませんでした"
@@ -2891,6 +2912,9 @@ msgstr "オーナーは残高を変更できません"
 
 msgid "Search predictions"
 msgstr "予測を検索"
+
+msgid "Skills teach Firefly AI how you work. Add them from Discover, or create your own."
+msgstr "スキルは Firefly AI にあなたの仕事の進め方を教えます。「見つける」から追加するか、自分で作成しましょう。"
 
 msgid "Post Restriction"
 msgstr "投稿制限"
@@ -4041,6 +4065,9 @@ msgstr "最終価格"
 msgid "Collect Post"
 msgstr "投稿をコレクト"
 
+msgid "Read a wallet's balances, recent transfers and PnL before answering questions about it."
+msgstr "ウォレットについて答える前に、残高、最近の送金、損益を読み取ります。"
+
 msgid "No tokens found"
 msgstr "トークンが見つかりません"
 
@@ -4488,6 +4515,9 @@ msgstr "フォローアップの提案"
 
 msgid "Stop Loss"
 msgstr "損切り"
+
+msgid "Add your first skills"
+msgstr "最初のスキルを追加"
 
 msgid "Add"
 msgstr "追加"
@@ -4956,6 +4986,9 @@ msgstr "Fireflyを見る"
 msgid "Muted wallets"
 msgstr "ミュートしたウォレット"
 
+msgid "Summarize the market moves, top movers and news for the tokens you hold."
+msgstr "保有トークンの相場の動き、値動きの大きい銘柄、ニュースをまとめます。"
+
 msgid "Create time:"
 msgstr "作成時刻:"
 
@@ -5251,6 +5284,9 @@ msgstr "自己紹介は {maxBioSize} 文字以内にしてください"
 msgid "Snapshot liked."
 msgstr "いいねしました。"
 
+msgid "Skills"
+msgstr "スキル"
+
 msgid "Circulating Supply"
 msgstr "流通供給量"
 
@@ -5482,6 +5518,9 @@ msgstr "{formattedVol} 取引量"
 msgid "Custom amount is required for this token"
 msgstr "このトークンにはカスタム金額が必要です"
 
+msgid "Yours"
+msgstr "あなたのスキル"
+
 msgid "Market added to your favorites"
 msgstr "マーケットをブックマークに追加しました"
 
@@ -5492,6 +5531,9 @@ msgstr "{0} に金額 0 のトランザクションを送信"
 #. placeholder {0}: nFormatter(data.followingCount)
 msgid "{0} following"
 msgstr "{0} フォロー中"
+
+msgid "Preferences"
+msgstr "環境設定"
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
@@ -5670,6 +5712,9 @@ msgstr "少額残高のトークンを非表示"
 
 msgid "Welcome back to Firefly!"
 msgstr "Firefly へようこそ！"
+
+msgid "Check which airdrops your wallets qualify for and what is left to claim."
+msgstr "ウォレットが対象となるエアドロップと、未請求の分を確認します。"
 
 msgid "Scan QR code by Orb app to access your account"
 msgstr "Orb アプリで QR コードをスキャンしてアカウントにアクセス"
@@ -5859,6 +5904,9 @@ msgstr "すべての条件をクリア"
 msgid "please <0>change</0> to another wallet."
 msgstr "別のウォレットに<0>切り替え</0>てください。"
 
+msgid "Discover skills"
+msgstr "スキルを見つける"
+
 msgid "What do funding and open interest say?"
 msgstr "資金調達率と建玉から何が読み取れますか？"
 
@@ -6016,6 +6064,9 @@ msgstr "エクスプローラーで表示"
 
 msgid "Contract Overview"
 msgstr "コントラクト概要"
+
+msgid "Customize"
+msgstr "カスタマイズ"
 
 msgid "Halftime"
 msgstr "ハーフタイム"
@@ -7109,6 +7160,12 @@ msgstr "チャンネルを検索"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "この操作は元に戻せず、下書きが失われます。"
+
+msgid "From Firefly"
+msgstr "Firefly 提供"
+
+msgid "Research a token across on-chain data, holders, social mentions and audits."
+msgstr "オンチェーンデータ、保有者、SNS での言及、監査からトークンを調査します。"
 
 msgid "Margin added."
 msgstr "証拠金を追加しました。"

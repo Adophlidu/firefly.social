@@ -162,6 +162,9 @@ msgstr "Followed @{0} on {sourceName}"
 msgid "Communities"
 msgstr "Communities"
 
+msgid "Discover"
+msgstr "Discover"
+
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "Failed to remove from Bookmarks. {0}"
@@ -441,6 +444,9 @@ msgstr "Mute {walletHandle}"
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "Total ({0})"
+
+msgid "Draft posts in your voice and adapt them to each network's length and format."
+msgstr "Draft posts in your voice and adapt them to each network's length and format."
 
 msgid "1H Moneyline"
 msgstr "1H Moneyline"
@@ -1389,6 +1395,9 @@ msgstr "No selected choice."
 msgid "Honeypot related address."
 msgstr "Honeypot related address."
 
+msgid "No skills found."
+msgstr "No skills found."
+
 msgid "Custom"
 msgstr "Custom"
 
@@ -1949,6 +1958,9 @@ msgstr "Password cannot be a sequence or repeated digits. Please try again."
 msgid "Manage shared chats"
 msgstr "Manage shared chats"
 
+msgid "Search skills"
+msgstr "Search skills"
+
 msgid "{completed} of {total} done"
 msgstr "{completed} of {total} done"
 
@@ -2129,6 +2141,9 @@ msgstr "Bracket"
 
 msgid "Making 1 wallet lookup"
 msgstr "Making 1 wallet lookup"
+
+msgid "from Firefly"
+msgstr "from Firefly"
 
 msgid "Cross"
 msgstr "Cross"
@@ -2370,6 +2385,9 @@ msgstr "Cancel"
 msgid "Live"
 msgstr "Live"
 
+msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
+msgstr "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
+
 msgid "Send on schedule"
 msgstr "Send on schedule"
 
@@ -2507,6 +2525,9 @@ msgstr "Sign in to modify this order"
 
 msgid "Market close"
 msgstr "Market close"
+
+msgid "Skills are still in the works. Stay tuned."
+msgstr "Skills are still in the works. Stay tuned."
 
 msgid "Failed to add to favorites"
 msgstr "Failed to add to favorites"
@@ -2906,6 +2927,9 @@ msgstr "Owner can't change balance"
 
 msgid "Search predictions"
 msgstr "Search predictions"
+
+msgid "Skills teach Firefly AI how you work. Add them from Discover, or create your own."
+msgstr "Skills teach Firefly AI how you work. Add them from Discover, or create your own."
 
 msgid "Post Restriction"
 msgstr "Post Restriction"
@@ -4065,6 +4089,9 @@ msgstr "Last Price"
 msgid "Collect Post"
 msgstr "Collect Post"
 
+msgid "Read a wallet's balances, recent transfers and PnL before answering questions about it."
+msgstr "Read a wallet's balances, recent transfers and PnL before answering questions about it."
+
 msgid "No tokens found"
 msgstr "No tokens found"
 
@@ -4515,6 +4542,9 @@ msgstr "Follow-up suggestions"
 
 msgid "Stop Loss"
 msgstr "Stop Loss"
+
+msgid "Add your first skills"
+msgstr "Add your first skills"
 
 msgid "Add"
 msgstr "Add"
@@ -4985,6 +5015,9 @@ msgstr "Browse Firefly"
 msgid "Muted wallets"
 msgstr "Muted wallets"
 
+msgid "Summarize the market moves, top movers and news for the tokens you hold."
+msgstr "Summarize the market moves, top movers and news for the tokens you hold."
+
 msgid "Create time:"
 msgstr "Create time:"
 
@@ -5283,6 +5316,9 @@ msgstr "Bio should not exceed {maxBioSize} characters"
 msgid "Snapshot liked."
 msgstr "Snapshot liked."
 
+msgid "Skills"
+msgstr "Skills"
+
 msgid "Circulating Supply"
 msgstr "Circulating Supply"
 
@@ -5517,6 +5553,9 @@ msgstr "{formattedVol} Vol."
 msgid "Custom amount is required for this token"
 msgstr "Custom amount is required for this token"
 
+msgid "Yours"
+msgstr "Yours"
+
 msgid "Market added to your favorites"
 msgstr "Market added to your favorites"
 
@@ -5527,6 +5566,9 @@ msgstr "Send a zero-value transaction to {0}"
 #. placeholder {0}: nFormatter(data.followingCount)
 msgid "{0} following"
 msgstr "{0} following"
+
+msgid "Preferences"
+msgstr "Preferences"
 
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
@@ -5705,6 +5747,9 @@ msgstr "Hide tokens with small balances"
 
 msgid "Welcome back to Firefly!"
 msgstr "Welcome back to Firefly!"
+
+msgid "Check which airdrops your wallets qualify for and what is left to claim."
+msgstr "Check which airdrops your wallets qualify for and what is left to claim."
 
 msgid "Scan QR code by Orb app to access your account"
 msgstr "Scan QR code by Orb app to access your account"
@@ -5895,6 +5940,9 @@ msgstr "Clear all requirements"
 msgid "please <0>change</0> to another wallet."
 msgstr "please <0>change</0> to another wallet."
 
+msgid "Discover skills"
+msgstr "Discover skills"
+
 msgid "What do funding and open interest say?"
 msgstr "What do funding and open interest say?"
 
@@ -6052,6 +6100,9 @@ msgstr "View on explorer"
 
 msgid "Contract Overview"
 msgstr "Contract Overview"
+
+msgid "Customize"
+msgstr "Customize"
 
 msgid "Halftime"
 msgstr "Halftime"
@@ -7148,6 +7199,12 @@ msgstr "Search channel"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "This can’t be undone and you’ll lose your draft."
+
+msgid "From Firefly"
+msgstr "From Firefly"
+
+msgid "Research a token across on-chain data, holders, social mentions and audits."
+msgstr "Research a token across on-chain data, holders, social mentions and audits."
 
 msgid "Margin added."
 msgstr "Margin added."

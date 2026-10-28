@@ -163,6 +163,9 @@ msgstr "Seguiste a @{0} en {sourceName}"
 msgid "Communities"
 msgstr "Comunidades"
 
+msgid "Discover"
+msgstr "Descubrir"
+
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "No se pudo eliminar de marcadores. {0}"
@@ -442,6 +445,9 @@ msgstr "Silenciar {walletHandle}"
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "Total ({0})"
+
+msgid "Draft posts in your voice and adapt them to each network's length and format."
+msgstr "Redacta publicaciones con tu estilo y adáptalas a la longitud y el formato de cada red."
 
 msgid "1H Moneyline"
 msgstr "1H Apuesta al ganador"
@@ -1390,6 +1396,9 @@ msgstr "Ninguna opción seleccionada."
 msgid "Honeypot related address."
 msgstr "Dirección relacionada con honeypot."
 
+msgid "No skills found."
+msgstr "No se encontraron habilidades."
+
 msgid "Custom"
 msgstr "Personalizado"
 
@@ -1950,6 +1959,9 @@ msgstr "La contraseña no puede ser una secuencia o dígitos repetidos. Por favo
 msgid "Manage shared chats"
 msgstr "Gestionar chats compartidos"
 
+msgid "Search skills"
+msgstr "Buscar habilidades"
+
 msgid "{completed} of {total} done"
 msgstr "{completed} de {total} hechas"
 
@@ -2130,6 +2142,9 @@ msgstr "Cuadro"
 
 msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
+
+msgid "from Firefly"
+msgstr "de Firefly"
 
 msgid "Cross"
 msgstr "Cruzado"
@@ -2371,6 +2386,9 @@ msgstr "Cancelar"
 msgid "Live"
 msgstr "En vivo"
 
+msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
+msgstr "Reúne en un resumen las publicaciones de Farcaster, Lens, Bluesky y X que te importan."
+
 msgid "Send on schedule"
 msgstr "Enviar según lo programado"
 
@@ -2508,6 +2526,9 @@ msgstr "Inicia sesión para modificar esta orden"
 
 msgid "Market close"
 msgstr "Cierre de mercado"
+
+msgid "Skills are still in the works. Stay tuned."
+msgstr "Las habilidades aún están en desarrollo. Mantente atento."
 
 msgid "Failed to add to favorites"
 msgstr "No se pudo añadir a tus marcadores"
@@ -2907,6 +2928,9 @@ msgstr "El propietario no puede cambiar el saldo"
 
 msgid "Search predictions"
 msgstr "Sugerencias de búsqueda"
+
+msgid "Skills teach Firefly AI how you work. Add them from Discover, or create your own."
+msgstr "Las habilidades enseñan a Firefly AI cómo trabajas. Añádelas desde Descubrir o crea las tuyas."
 
 msgid "Post Restriction"
 msgstr "Restricción de publicación"
@@ -4066,6 +4090,9 @@ msgstr "Último precio"
 msgid "Collect Post"
 msgstr "Coleccionar publicación"
 
+msgid "Read a wallet's balances, recent transfers and PnL before answering questions about it."
+msgstr "Lee los saldos, las transferencias recientes y el PnL de una cartera antes de responder preguntas sobre ella."
+
 msgid "No tokens found"
 msgstr "No se encontraron tokens"
 
@@ -4516,6 +4543,9 @@ msgstr "Sugerencias de seguimiento"
 
 msgid "Stop Loss"
 msgstr "Límite de pérdidas"
+
+msgid "Add your first skills"
+msgstr "Añade tus primeras habilidades"
 
 msgid "Add"
 msgstr "Añadir"
@@ -4986,6 +5016,9 @@ msgstr "Explorar Firefly"
 msgid "Muted wallets"
 msgstr "Billeteras silenciadas"
 
+msgid "Summarize the market moves, top movers and news for the tokens you hold."
+msgstr "Resume los movimientos del mercado, los mayores cambios y las noticias de los tokens que tienes."
+
 msgid "Create time:"
 msgstr "Hora de creación:"
 
@@ -5284,6 +5317,9 @@ msgstr "La biografía no debe exceder {maxBioSize} caracteres"
 msgid "Snapshot liked."
 msgstr "Instantánea marcada con Me gusta."
 
+msgid "Skills"
+msgstr "Habilidades"
+
 msgid "Circulating Supply"
 msgstr "Suministro en circulación"
 
@@ -5518,6 +5554,9 @@ msgstr "{formattedVol} vol."
 msgid "Custom amount is required for this token"
 msgstr "Se requiere una cantidad personalizada para este token"
 
+msgid "Yours"
+msgstr "Tuyas"
+
 msgid "Market added to your favorites"
 msgstr "Mercado añadido a tus marcadores"
 
@@ -5528,6 +5567,9 @@ msgstr "Enviar una transacción de valor cero a {0}"
 #. placeholder {0}: nFormatter(data.followingCount)
 msgid "{0} following"
 msgstr "{0} siguiendo"
+
+msgid "Preferences"
+msgstr "Preferencias"
 
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
@@ -5706,6 +5748,9 @@ msgstr "Ocultar tokens con saldos pequeños"
 
 msgid "Welcome back to Firefly!"
 msgstr "¡Bienvenido de nuevo a Firefly!"
+
+msgid "Check which airdrops your wallets qualify for and what is left to claim."
+msgstr "Comprueba para qué airdrops califican tus carteras y qué queda por reclamar."
 
 msgid "Scan QR code by Orb app to access your account"
 msgstr "Escanea el código QR con la app Orb para acceder a tu cuenta"
@@ -5896,6 +5941,9 @@ msgstr "Borrar todos los requisitos"
 msgid "please <0>change</0> to another wallet."
 msgstr "por favor <0>cambie</0> a otra billetera."
 
+msgid "Discover skills"
+msgstr "Descubrir habilidades"
+
 msgid "What do funding and open interest say?"
 msgstr "¿Qué indican la financiación y el interés abierto?"
 
@@ -6053,6 +6101,9 @@ msgstr "Ver en el explorador"
 
 msgid "Contract Overview"
 msgstr "Descripción del contrato"
+
+msgid "Customize"
+msgstr "Personalizar"
 
 msgid "Halftime"
 msgstr "Descanso"
@@ -7149,6 +7200,12 @@ msgstr "Buscar canal"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "Esto no se puede deshacer y perderás tu borrador."
+
+msgid "From Firefly"
+msgstr "De Firefly"
+
+msgid "Research a token across on-chain data, holders, social mentions and audits."
+msgstr "Investiga un token con datos on-chain, holders, menciones sociales y auditorías."
 
 msgid "Margin added."
 msgstr "Margen añadido."

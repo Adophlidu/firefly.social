@@ -8,6 +8,7 @@ import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { BrainIcon } from '@dimensiondev/icons/BrainIcon';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
 import { GaugeIcon } from '@dimensiondev/icons/GaugeIcon';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
@@ -29,7 +30,7 @@ import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
 import { MenuButton, MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { memo, useEffect, useState } from 'react';
+import { memo, type ReactNode, useEffect, useState } from 'react';
 
 import { changeCookies } from '#/actions/changeCookies.js';
 import { ChatArchivedSessions } from '#/components/ChatArchivedSessions.js';
@@ -38,6 +39,7 @@ import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeModal } from '#/components/ChatRedeemCodeModal.js';
 import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
 import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
+import { ChatSkillsSettings } from '#/components/ChatSkillsSettings.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { type AiQuota, resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
 import {
@@ -61,7 +63,7 @@ interface ChatSettingsModalProps {
     onDeleteSession: (sessionId: string) => void;
 }
 
-type SettingsSection = 'general' | 'usage' | 'memory' | 'connections' | 'privacy';
+type SettingsSection = 'general' | 'usage' | 'memory' | 'privacy' | 'skills' | 'connections';
 
 type PrivacyList = 'archived' | 'shared';
 
@@ -105,7 +107,7 @@ interface SettingsSelectOption<T extends string> {
     description?: ReactNode;
 }
 
-/** A compact single-select dropdown for the control side of a SettingsRow. */
+/** A compact single-select dropdown for the control side of a ChatSettingsRow. */
 function SettingsSelect<T extends string>({
     label,
     value,
@@ -176,7 +178,7 @@ const GeneralSettings = memo(function GeneralSettings() {
                 <Trans>General</Trans>
             </h3>
             <div className="flex flex-col divide-y divide-line">
-                <SettingsRow label={<Trans>Theme</Trans>}>
+                <ChatSettingsRow label={<Trans>Theme</Trans>}>
                     <SettingsSelect<ThemeMode>
                         label={t`Theme`}
                         value={themeMode}
@@ -187,8 +189,8 @@ const GeneralSettings = memo(function GeneralSettings() {
                         ]}
                         onChange={setThemeMode}
                     />
-                </SettingsRow>
-                <SettingsRow label={<Trans>Language</Trans>}>
+                </ChatSettingsRow>
+                <ChatSettingsRow label={<Trans>Language</Trans>}>
                     <SettingsSelect<Locale>
                         label={t`Language`}
                         value={locale}
@@ -204,10 +206,10 @@ const GeneralSettings = memo(function GeneralSettings() {
                             window.location.reload();
                         }}
                     />
-                </SettingsRow>
+                </ChatSettingsRow>
                 {/* The composer offers a model picker only outside production. */}
                 {IS_PRODUCTION ? null : (
-                    <SettingsRow
+                    <ChatSettingsRow
                         label={<Trans>Default model</Trans>}
                         description={<Trans>The model new chats start with.</Trans>}
                     >
@@ -233,9 +235,9 @@ const GeneralSettings = memo(function GeneralSettings() {
                             ]}
                             onChange={(defaultModel) => writeChatPreferences({ defaultModel })}
                         />
-                    </SettingsRow>
+                    </ChatSettingsRow>
                 )}
-                <SettingsRow
+                <ChatSettingsRow
                     label={<Trans>Follow-up suggestions</Trans>}
                     description={<Trans>Suggest what to ask next under each reply.</Trans>}
                 >
@@ -244,8 +246,8 @@ const GeneralSettings = memo(function GeneralSettings() {
                         checked={preferences.followupSuggestions}
                         onChange={(followupSuggestions) => writeChatPreferences({ followupSuggestions })}
                     />
-                </SettingsRow>
-                <SettingsRow
+                </ChatSettingsRow>
+                <ChatSettingsRow
                     label={<Trans>Send with Enter</Trans>}
                     description={
                         preferences.enterToSend ? (
@@ -260,8 +262,8 @@ const GeneralSettings = memo(function GeneralSettings() {
                         checked={preferences.enterToSend}
                         onChange={(enterToSend) => writeChatPreferences({ enterToSend })}
                     />
-                </SettingsRow>
-                <SettingsRow
+                </ChatSettingsRow>
+                <ChatSettingsRow
                     label={<Trans>Reply notifications</Trans>}
                     description={<Trans>Notify you when a reply finishes while you are away.</Trans>}
                 >
@@ -270,7 +272,7 @@ const GeneralSettings = memo(function GeneralSettings() {
                         checked={preferences.replyNotifications}
                         onChange={(replyNotifications) => writeChatPreferences({ replyNotifications })}
                     />
-                </SettingsRow>
+                </ChatSettingsRow>
             </div>
             <p className="pt-2 text-sm text-second">
                 <Trans>Chat preferences are saved on this device.</Trans>
@@ -499,15 +501,33 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
         void invalidateAiQuota();
     }, [open]);
 
-    const navItems = [
-        { id: 'general', icon: SettingsIcon, label: t`General` },
-        { id: 'usage', icon: GaugeIcon, label: t`Usage` },
-        { id: 'memory', icon: BrainIcon, label: t`Memory` },
-        { id: 'connections', icon: LinkIcon, label: t`Connections` },
-        { id: 'privacy', icon: LockIcon, label: t`Privacy` },
+    const navGroups = [
+        {
+            id: 'preferences',
+            label: t`Preferences`,
+            items: [
+                { id: 'general', icon: SettingsIcon, label: t`General` },
+                { id: 'usage', icon: GaugeIcon, label: t`Usage` },
+                { id: 'memory', icon: BrainIcon, label: t`Memory` },
+                { id: 'privacy', icon: LockIcon, label: t`Privacy` },
+            ],
+        },
+        {
+            id: 'customize',
+            label: t`Customize`,
+            items: [
+                { id: 'skills', icon: DocumentTextIcon, label: t`Skills` },
+                { id: 'connections', icon: LinkIcon, label: t`Connections` },
+            ],
+        },
     ] as const;
     const keyword = query.trim().toLowerCase();
-    const visibleNavItems = keyword ? navItems.filter(({ label }) => label.toLowerCase().includes(keyword)) : navItems;
+    const visibleNavGroups = navGroups
+        .map((group) => ({
+            ...group,
+            items: keyword ? group.items.filter(({ label }) => label.toLowerCase().includes(keyword)) : group.items,
+        }))
+        .filter(({ items }) => items.length);
 
     return (
         <>
@@ -532,17 +552,22 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                                 onClear={() => setQuery('')}
                             />
                         </div>
-                        {visibleNavItems.map(({ id, icon: Icon, label }) => (
-                            <button
-                                key={id}
-                                type="button"
-                                aria-current={section === id ? 'page' : undefined}
-                                className={cn(navItemClassName, { 'bg-lightBg': section === id })}
-                                onClick={() => setSection(id)}
-                            >
-                                <Icon width={18} height={18} aria-hidden />
-                                {label}
-                            </button>
+                        {visibleNavGroups.map((group) => (
+                            <div key={group.id} className="contents md:mt-3 md:flex md:flex-col md:gap-1">
+                                <span className="hidden px-3 pb-1 text-sm text-second md:block">{group.label}</span>
+                                {group.items.map(({ id, icon: Icon, label }) => (
+                                    <button
+                                        key={id}
+                                        type="button"
+                                        aria-current={section === id ? 'page' : undefined}
+                                        className={cn(navItemClassName, { 'bg-lightBg': section === id })}
+                                        onClick={() => setSection(id)}
+                                    >
+                                        <Icon width={18} height={18} aria-hidden />
+                                        {label}
+                                    </button>
+                                ))}
+                            </div>
                         ))}
                     </nav>
 
@@ -562,6 +587,10 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                     ) : section === 'memory' ? (
                         <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
                             <ChatMemorySettings />
+                        </section>
+                    ) : section === 'skills' ? (
+                        <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                            <ChatSkillsSettings />
                         </section>
                     ) : section === 'connections' ? (
                         <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">

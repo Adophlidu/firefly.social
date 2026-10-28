@@ -18,7 +18,7 @@ import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { formatAccountFromConnections } from '#/helpers/formatAccountFromConnections.js';
 import { invalidateChatCredentials, useChatCredentials } from '#/hooks/useChatCredentials.js';
-import { type CredentialProviderInfo } from '#/providers/firefly/agent/ChatCredentialsApi.js';
+import type { CredentialProviderInfo } from '#/providers/firefly/agent/ChatCredentialsApi.js';
 import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
 import { startThirdPartyAuth } from '#/services/startThirdPartyAuth.js';
 
