@@ -11,8 +11,9 @@ import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
 import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
+import { resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
-import { invalidateAiQuota } from '#/hooks/useChatAccess.js';
+import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 import { invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
@@ -28,9 +29,9 @@ function replaceChatUrl(path: string) {
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
 // requestHostCloseMediaViewer / requestHostOpenCredentials / requestHostOpenSettings /
-// requestHostComposeReady / the layout's inline `painted` script /
+// requestHostAiQuota / requestHostComposeReady / the layout's inline `painted` script /
 // inbound focus-composer / inbound session-archived
-// / inbound compose / outbound reset-chat). Not part of
+// / inbound compose / outbound reset-chat / outbound ai-quota). Not part of
 // @dimensiondev/iframe-bridge: that package's request/response RPC is shared
 // by every iframe host, including the wallet, which has no stake in this —
 // these are fire-and-forget signals specific to this one wrapper.
@@ -42,6 +43,7 @@ interface ChatBridgeMessage {
         | 'open-history'
         | 'open-credentials'
         | 'open-settings'
+        | 'request-ai-quota'
         | 'compose-ready'
         | 'painted'
         | 'streaming'
@@ -157,6 +159,23 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     const iframeKeyRef = useRef(iframeKey);
     iframeKeyRef.current = iframeKey;
 
+    // The iframe locks its composer once the quota fetched here is used up.
+    const { data: aiQuota } = useAiQuota();
+    const limitReached = aiQuota ? resolveAiQuotaRemaining(aiQuota).limitReached : undefined;
+    const postAiQuota = () => {
+        if (limitReached === undefined) return;
+        iframeRef.current?.contentWindow?.postMessage(
+            { source: 'firefly-web', type: 'ai-quota', limitReached },
+            window.location.origin,
+        );
+    };
+    const postAiQuotaRef = useRef(postAiQuota);
+    postAiQuotaRef.current = postAiQuota;
+
+    useEffect(() => {
+        postAiQuotaRef.current();
+    }, [limitReached]);
+
     // pendingComposerFocus is deliberately NOT set here: it exists only to
     // survive the history drawer's close transition (see onExited below), and
     // the 'firefly-chat-reset' listener below fires with the drawer already
@@ -235,6 +254,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
             }
             if (event.data.type === 'open-settings') {
                 setIsSettingsOpen(true);
+                return;
+            }
+            if (event.data.type === 'request-ai-quota') {
+                postAiQuotaRef.current();
                 return;
             }
             if (event.data.type === 'open-credentials') {

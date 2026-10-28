@@ -148,10 +148,30 @@ export function requestHostOpenHistory() {
     window.parent.postMessage({ source: 'firefly-chat', type: 'open-history' }, window.location.origin);
 }
 
-/** Ask the host wrapper to open its chat settings modal (AI usage, connected keys). */
+/** Ask the host wrapper to open its chat settings modal (AI usage, invite codes, connected keys). */
 export function requestHostOpenSettings() {
     if (!isEmbedded()) return;
     window.parent.postMessage({ source: 'firefly-chat', type: 'open-settings' }, window.location.origin);
+}
+
+/** Ask the host for the current `ai-quota`; it also pushes one whenever the quota changes. */
+export function requestHostAiQuota() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'request-ai-quota' }, window.location.origin);
+}
+
+export interface HostAiQuotaMessage {
+    source: 'firefly-web';
+    type: 'ai-quota';
+    /** Locks the composer until more quota is redeemed. */
+    limitReached: boolean;
+}
+
+/** Host → iframe: whether the AI quota is used up. Standalone loads never get one and stay unlocked. */
+export function isHostAiQuotaMessage(data: unknown): data is HostAiQuotaMessage {
+    if (typeof data !== 'object' || data === null) return false;
+    const message = data as Partial<Record<keyof HostAiQuotaMessage, unknown>>;
+    return message.source === 'firefly-web' && message.type === 'ai-quota' && typeof message.limitReached === 'boolean';
 }
 
 /**

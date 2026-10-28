@@ -1159,6 +1159,9 @@ msgstr "您已隱藏此作者。"
 msgid "Give me an overview of this market"
 msgstr "介紹一下這個市場"
 
+msgid "Usage"
+msgstr "用量"
+
 msgid "Bookmarks"
 msgstr "書籤"
 
@@ -1632,9 +1635,6 @@ msgstr "將隱藏 {handleOrEnsOrAddress} 的所有動態"
 
 msgid "Open Google Form"
 msgstr "打開 Google Form"
-
-msgid "Used"
-msgstr "已用"
 
 msgid "Received time:"
 msgstr "領取時間："
@@ -2340,6 +2340,9 @@ msgstr "取消收藏投票失敗。"
 msgid "Whitelist function"
 msgstr "白名單功能"
 
+msgid "Enter an invite code to add more AI usage."
+msgstr "輸入邀請碼以增加 AI 用量。"
+
 msgid "Traded"
 msgstr "交易次數"
 
@@ -2390,6 +2393,9 @@ msgstr "按讚貼文失敗。"
 
 msgid "Failed to remove draft. Please try again."
 msgstr "刪除草稿失敗。請重試。"
+
+msgid "Usage remaining"
+msgstr "剩餘用量"
 
 msgid "Profile details"
 msgstr "個人檔案詳情"
@@ -2499,9 +2505,6 @@ msgstr "此功能未獲支援！"
 #. placeholder {0}: resolveSourcesName(invalidSources)
 msgid "Lucky drop for {0} is coming soon."
 msgstr "{0} 的紅包功能即將推出。"
-
-msgid "Redeem invite code"
-msgstr "兌換邀請碼"
 
 msgid "Order canceled: {reason}"
 msgstr "訂單已取消：{reason}"
@@ -3434,9 +3437,6 @@ msgstr "自訂代幣數額"
 msgid "Owner can change balance"
 msgstr "持有者可變更餘額"
 
-msgid "Over quota by {remainingText}"
-msgstr "已超出額度 {remainingText}"
-
 msgid "Firefly User"
 msgstr "Firefly 用戶"
 
@@ -3478,9 +3478,6 @@ msgstr "已使用 1 個工具"
 
 msgid "Sign in with recovery phrase"
 msgstr "透過助記詞登入"
-
-msgid "AI usage"
-msgstr "AI 用量"
 
 msgid "Recipient"
 msgstr "收款人"
@@ -3544,6 +3541,9 @@ msgstr "通知"
 
 msgid "Failed to change password."
 msgstr "變更密碼失敗。"
+
+msgid "Firefly AI"
+msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "分享圖片準備失敗。"
@@ -4108,6 +4108,9 @@ msgstr "市場"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 授權額度"
+
+msgid "Usage limit reached. Redeem an invite code to keep chatting."
+msgstr "已達到用量上限。兌換邀請碼即可繼續聊天。"
 
 msgid "Executed"
 msgstr "已執行"
@@ -5063,9 +5066,6 @@ msgstr "前 31-50"
 msgid "Create a Post"
 msgstr "創建貼文"
 
-msgid "Manage connected API keys"
-msgstr "管理已連接的 API 金鑰"
-
 msgid "Platform filter"
 msgstr "平台篩選"
 
@@ -5668,6 +5668,9 @@ msgstr "待辦"
 msgid "Failed to hide token."
 msgstr "隱藏代幣失敗。"
 
+msgid "Redeem an invite code to add more AI usage."
+msgstr "兌換邀請碼以增加 AI 用量。"
+
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "合約持有者未設反巨鯨機制。"
 
@@ -5806,6 +5809,9 @@ msgstr "主題"
 
 msgid "Deposit submitted."
 msgstr "充值已提交。"
+
+msgid "Redeem Code"
+msgstr "兌換邀請碼"
 
 msgid "Enter your password to verify your identity."
 msgstr "請輸入密碼以驗證您的身份。"
@@ -6735,9 +6741,6 @@ msgstr "取得動態"
 
 msgid "Connecting Wallets"
 msgstr "錢包連接"
-
-msgid "{remainingText} remaining"
-msgstr "剩餘 {remainingText}"
 
 msgid "Claim Now"
 msgstr "立即領取"

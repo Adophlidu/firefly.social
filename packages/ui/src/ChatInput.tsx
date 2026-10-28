@@ -49,6 +49,8 @@ export interface ChatInputProps {
     value: string;
     onChange: (value: string) => void;
     placeholder?: string;
+    /** Locks the whole composer (e.g. usage limit reached); pair it with a `placeholder` saying why. */
+    disabled?: boolean;
     textareaRef?: Ref<HTMLTextAreaElement>;
     autoFocus?: boolean;
     className?: string;
@@ -92,6 +94,7 @@ export const ChatInput = memo(function ChatInput({
     value,
     onChange,
     placeholder,
+    disabled = false,
     textareaRef,
     autoFocus = false,
     className,
@@ -173,13 +176,17 @@ export const ChatInput = memo(function ChatInput({
     };
 
     const handleSend = () => {
+        if (disabled) return;
         setIsCommandMenuOpen(false);
         setIsModelMenuOpen(false);
         onSend();
     };
 
     return (
-        <div className={cn('w-full', className)}>
+        <div
+            aria-disabled={disabled || undefined}
+            className={cn('w-full', { 'pointer-events-none select-none opacity-60': disabled }, className)}
+        >
             <div
                 className={cn(
                     'relative isolate flex w-full flex-col gap-3 border bg-white/[0.58] px-4 shadow-[0_4px_20px_-2px_rgba(180,160,200,0.08),0_2px_6px_-1px_rgba(0,0,0,0.02)] backdrop-blur-[8px] dark:bg-white/5',
@@ -263,6 +270,7 @@ export const ChatInput = memo(function ChatInput({
                     <textarea
                         ref={setTextareaNode}
                         autoFocus={autoFocus}
+                        disabled={disabled}
                         rows={1}
                         className={cn(
                             'text-main placeholder:text-second max-h-[200px] min-h-6 min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-base leading-6 outline-none focus:border-0 focus:outline-none focus:ring-0',
@@ -398,7 +406,7 @@ export const ChatInput = memo(function ChatInput({
                             <Tooltip content={t`Send`} placement="top">
                                 <button
                                     type="button"
-                                    disabled={!canSend}
+                                    disabled={!canSend || disabled}
                                     aria-label={t`Send`}
                                     className="bg-main text-primaryBottom flex size-10 shrink-0 items-center justify-center rounded-full disabled:opacity-40"
                                     onClick={handleSend}

@@ -1159,6 +1159,9 @@ msgstr "この投稿者をミュートしています。"
 msgid "Give me an overview of this market"
 msgstr "このマーケットの概要を教えて"
 
+msgid "Usage"
+msgstr "使用量"
+
 msgid "Bookmarks"
 msgstr "ブックマーク"
 
@@ -1632,9 +1635,6 @@ msgstr "{handleOrEnsOrAddress} の全ての動向があなたから非表示に�
 
 msgid "Open Google Form"
 msgstr "Google フォームを開く"
-
-msgid "Used"
-msgstr "使用済み"
 
 msgid "Received time:"
 msgstr "受信時刻:"
@@ -2340,6 +2340,9 @@ msgstr "Snapshot のブックマーク解除に失敗しました。"
 msgid "Whitelist function"
 msgstr "ホワイトリスト機能"
 
+msgid "Enter an invite code to add more AI usage."
+msgstr "招待コードを入力して AI の使用量を追加します。"
+
 msgid "Traded"
 msgstr "取引数"
 
@@ -2390,6 +2393,9 @@ msgstr "投稿へのいいねに失敗しました。"
 
 msgid "Failed to remove draft. Please try again."
 msgstr "下書きの削除に失敗しました。もう一度お試しください。"
+
+msgid "Usage remaining"
+msgstr "残りの使用量"
 
 msgid "Profile details"
 msgstr "プロフィール詳細"
@@ -2499,9 +2505,6 @@ msgstr "この機能はサポートされていないようです！"
 #. placeholder {0}: resolveSourcesName(invalidSources)
 msgid "Lucky drop for {0} is coming soon."
 msgstr "{0} のラッキードロップは近日公開予定です。"
-
-msgid "Redeem invite code"
-msgstr "招待コードを引き換える"
 
 msgid "Order canceled: {reason}"
 msgstr "注文キャンセル：{reason}"
@@ -3434,9 +3437,6 @@ msgstr "カスタムトークン金額"
 msgid "Owner can change balance"
 msgstr "オーナーは残高を変更できます"
 
-msgid "Over quota by {remainingText}"
-msgstr "上限を {remainingText} 超過しています"
-
 msgid "Firefly User"
 msgstr "Firefly ユーザー"
 
@@ -3478,9 +3478,6 @@ msgstr "ツールを 1 件使用しました"
 
 msgid "Sign in with recovery phrase"
 msgstr "リカバリーフレーズでログイン"
-
-msgid "AI usage"
-msgstr "AI 使用量"
 
 msgid "Recipient"
 msgstr "受取人"
@@ -3544,6 +3541,9 @@ msgstr "通知"
 
 msgid "Failed to change password."
 msgstr "パスワードの変更に失敗しました。"
+
+msgid "Firefly AI"
+msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "共有画像の準備に失敗しました。"
@@ -4108,6 +4108,9 @@ msgstr "マーケット"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 許可額"
+
+msgid "Usage limit reached. Redeem an invite code to keep chatting."
+msgstr "使用上限に達しました。チャットを続けるには招待コードを引き換えてください。"
 
 msgid "Executed"
 msgstr "実行済み"
@@ -5063,9 +5066,6 @@ msgstr "31〜50 位"
 msgid "Create a Post"
 msgstr "投稿を作成"
 
-msgid "Manage connected API keys"
-msgstr "接続済みの API キーを管理"
-
 msgid "Platform filter"
 msgstr "プラットフォームフィルター"
 
@@ -5668,6 +5668,9 @@ msgstr "To-do"
 msgid "Failed to hide token."
 msgstr "トークンを非表示にできませんでした。"
 
+msgid "Redeem an invite code to add more AI usage."
+msgstr "招待コードを引き換えて AI の使用量を追加します。"
+
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "コントラクトオーナーは反クジラに制限を設けていません。"
 
@@ -5806,6 +5809,9 @@ msgstr "トピック"
 
 msgid "Deposit submitted."
 msgstr "入金を送信しました。"
+
+msgid "Redeem Code"
+msgstr "コードを引き換え"
 
 msgid "Enter your password to verify your identity."
 msgstr "本人確認のためパスワードを入力してください。"
@@ -6735,9 +6741,6 @@ msgstr "フィードを取得"
 
 msgid "Connecting Wallets"
 msgstr "ウォレット連携"
-
-msgid "{remainingText} remaining"
-msgstr "残り {remainingText}"
 
 msgid "Claim Now"
 msgstr "今すぐ受け取る"

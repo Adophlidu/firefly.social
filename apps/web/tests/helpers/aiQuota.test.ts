@@ -7,7 +7,7 @@ import {
     isValidAiRedeemCode,
     normalizeAiRedeemCode,
     resolveAiQuotaErrorCode,
-    resolveAiQuotaUsage,
+    resolveAiQuotaRemaining,
 } from '#/helpers/aiQuota.js';
 
 const quota = (totalCredits: string, usedCredits: string, remainingCredits: string) => ({
@@ -45,25 +45,29 @@ describe('hasAiAccess', () => {
     });
 });
 
-describe('resolveAiQuotaUsage', () => {
-    it('computes the used percentage', () => {
-        expect(resolveAiQuotaUsage(quota('200', '50', '150'))).toEqual({
-            total: 200n,
-            used: 50n,
-            remaining: 150n,
-            usedPercent: 25,
-            overdrawn: false,
+describe('resolveAiQuotaRemaining', () => {
+    it('computes the remaining percentage, rounded down', () => {
+        expect(resolveAiQuotaRemaining(quota('200', '50', '150'))).toEqual({
+            remainingPercent: 75,
+            limitReached: false,
+        });
+        expect(resolveAiQuotaRemaining(quota('3', '1', '2'))).toEqual({ remainingPercent: 66, limitReached: false });
+    });
+
+    it('keeps a sliver of quota above 0%', () => {
+        expect(resolveAiQuotaRemaining(quota('1000', '999', '1')).remainingPercent).toBe(1);
+    });
+
+    it('reaches the limit when spent or overdrawn', () => {
+        expect(resolveAiQuotaRemaining(quota('100', '100', '0'))).toEqual({ remainingPercent: 0, limitReached: true });
+        expect(resolveAiQuotaRemaining(quota('100', '120', '-20'))).toEqual({
+            remainingPercent: 0,
+            limitReached: true,
         });
     });
 
-    it('caps the percentage and flags debt when overdrawn', () => {
-        const usage = resolveAiQuotaUsage(quota('100', '120', '-20'));
-        expect(usage.usedPercent).toBe(100);
-        expect(usage.overdrawn).toBe(true);
-    });
-
-    it('reports zero usage without quota', () => {
-        expect(resolveAiQuotaUsage(quota('0', '0', '0')).usedPercent).toBe(0);
+    it('caps at 100% when more is left than was granted', () => {
+        expect(resolveAiQuotaRemaining(quota('100', '0', '150')).remainingPercent).toBe(100);
     });
 });
 

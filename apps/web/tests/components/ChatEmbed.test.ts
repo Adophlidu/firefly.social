@@ -4,10 +4,11 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-const { push, openMediaViewer, invalidateAiQuota } = vi.hoisted(() => ({
+const { push, openMediaViewer, invalidateAiQuota, aiQuota } = vi.hoisted(() => ({
     push: vi.fn(),
     openMediaViewer: vi.fn(),
     invalidateAiQuota: vi.fn(),
+    aiQuota: { data: undefined as unknown },
 }));
 vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push }) }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
@@ -17,7 +18,7 @@ vi.mock('#/components/ChatCredentialsModal.js', () => ({ ChatCredentialsModal: (
 vi.mock('#/components/ChatSettingsModal.js', () => ({
     ChatSettingsModal: ({ open }: { open: boolean }) => (open ? 'settings-open' : null),
 }));
-vi.mock('#/hooks/useChatAccess.js', () => ({ invalidateAiQuota }));
+vi.mock('#/hooks/useChatAccess.js', () => ({ invalidateAiQuota, useAiQuota: () => aiQuota }));
 vi.mock('#/components/MediaViewerPanel.js', () => ({ MediaViewerPanel: () => null }));
 vi.mock('#/store/useMediaViewerStore.js', () => {
     const noop = () => {};
@@ -48,6 +49,7 @@ afterEach(() => {
     push.mockClear();
     openMediaViewer.mockClear();
     invalidateAiQuota.mockClear();
+    aiQuota.data = undefined;
 });
 
 // apps/chat is a separate deployment behind the /chat-iframe proxy, so the
@@ -179,6 +181,18 @@ describe('ChatEmbed settings and usage', () => {
 
         post(frame, { type: 'open-settings' });
         expect(screen.getByText('settings-open')).toBeTruthy();
+    });
+
+    test('tells the iframe when the quota is used up', () => {
+        aiQuota.data = { totalCredits: '200', usedCredits: '200', remainingCredits: '0' };
+        const { frame } = renderEmbed();
+        const postMessage = vi.spyOn(frame.contentWindow!, 'postMessage');
+
+        post(frame, { type: 'request-ai-quota' });
+        expect(postMessage).toHaveBeenCalledWith(
+            { source: 'firefly-web', type: 'ai-quota', limitReached: true },
+            window.location.origin,
+        );
     });
 
     test('refetches the AI quota once a turn stops streaming', () => {

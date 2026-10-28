@@ -92,6 +92,9 @@ msgstr "Wed"
 msgid "{0} members"
 msgstr "{0} members"
 
+msgid "Usage limit reached"
+msgstr "Usage limit reached"
+
 msgid "Expand"
 msgstr "Expand"
 

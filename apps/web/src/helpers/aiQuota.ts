@@ -47,12 +47,15 @@ export function hasAiAccess(quota: AiQuota | undefined) {
     return !!quota && toBigInt(quota.totalCredits) > 0n;
 }
 
-export function resolveAiQuotaUsage(quota: AiQuota) {
+/** Share of the granted quota still left, as shown in chat settings, and whether chat is out of it. */
+export function resolveAiQuotaRemaining(quota: AiQuota) {
     const total = toBigInt(quota.totalCredits);
-    const used = toBigInt(quota.usedCredits);
     const remaining = toBigInt(quota.remainingCredits);
-    const usedPercent = total > 0n ? Number(((used > total ? total : used) * 100n) / total) : 0;
-    return { total, used, remaining, usedPercent, overdrawn: remaining < 0n };
+    const limitReached = remaining <= 0n;
+    if (limitReached || total <= 0n) return { remainingPercent: 0, limitReached };
+    const percent = Number(((remaining > total ? total : remaining) * 100n) / total);
+    // Never show 0% while some quota is still usable.
+    return { remainingPercent: Math.max(percent, 1), limitReached };
 }
 
 /** The backend business code of a failed AI quota request, if the error carries one. */

@@ -3,6 +3,7 @@ import { IframeBridgeMethod } from '@dimensiondev/iframe-bridge';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+    isHostAiQuotaMessage,
     isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostResetChatMessage,
@@ -119,5 +120,17 @@ describe('isHostComposeMessage', () => {
         expect(isHostComposeMessage({ source: 'firefly-chat', type: 'compose', tool: {} })).toBe(false);
         expect(isHostComposeMessage({ source: 'firefly-web', type: 'compose', prompt: 1 })).toBe(false);
         expect(isHostComposeMessage({ source: 'firefly-web', type: 'compose', autoSend: 'yes' })).toBe(false);
+    });
+});
+
+describe('isHostAiQuotaMessage', () => {
+    it('accepts the host quota payload', () => {
+        expect(isHostAiQuotaMessage({ source: 'firefly-web', type: 'ai-quota', limitReached: true })).toBe(true);
+    });
+
+    it('rejects unrelated or malformed messages', () => {
+        expect(isHostAiQuotaMessage(null)).toBe(false);
+        expect(isHostAiQuotaMessage({ source: 'firefly-chat', type: 'ai-quota', limitReached: true })).toBe(false);
+        expect(isHostAiQuotaMessage({ source: 'firefly-web', type: 'ai-quota' })).toBe(false);
     });
 });

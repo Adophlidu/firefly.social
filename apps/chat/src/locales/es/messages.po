@@ -93,6 +93,9 @@ msgstr "Mié"
 msgid "{0} members"
 msgstr "{0} miembros"
 
+msgid "Usage limit reached"
+msgstr "Límite de uso alcanzado"
+
 msgid "Expand"
 msgstr "Expandir"
 

@@ -1159,6 +1159,9 @@ msgstr "이 작성자를 숨겼습니다."
 msgid "Give me an overview of this market"
 msgstr "이 마켓의 개요를 알려 주세요"
 
+msgid "Usage"
+msgstr "사용량"
+
 msgid "Bookmarks"
 msgstr "북마크"
 
@@ -1632,9 +1635,6 @@ msgstr "{handleOrEnsOrAddress}의 모든 활동이 숨겨집니다"
 
 msgid "Open Google Form"
 msgstr "Google Form 열기"
-
-msgid "Used"
-msgstr "사용량"
 
 msgid "Received time:"
 msgstr "수신 시간:"
@@ -2340,6 +2340,9 @@ msgstr "스냅샷 북마크 해제에 실패했습니다."
 msgid "Whitelist function"
 msgstr "화이트리스트 기능"
 
+msgid "Enter an invite code to add more AI usage."
+msgstr "초대 코드를 입력해 AI 사용량을 늘리세요."
+
 msgid "Traded"
 msgstr "거래 횟수"
 
@@ -2390,6 +2393,9 @@ msgstr "게시물 좋아요에 실패했습니다."
 
 msgid "Failed to remove draft. Please try again."
 msgstr "임시 저장 삭제에 실패했습니다. 다시 시도해 주세요."
+
+msgid "Usage remaining"
+msgstr "남은 사용량"
 
 msgid "Profile details"
 msgstr "프로필 상세"
@@ -2499,9 +2505,6 @@ msgstr "이 기능은 아직 지원되지 않는 것 같습니다!"
 #. placeholder {0}: resolveSourcesName(invalidSources)
 msgid "Lucky drop for {0} is coming soon."
 msgstr "{0}용 럭키 드롭이 곧 제공됩니다."
-
-msgid "Redeem invite code"
-msgstr "초대 코드 사용"
 
 msgid "Order canceled: {reason}"
 msgstr "주문 취소: {reason}"
@@ -3434,9 +3437,6 @@ msgstr "사용자 지정 토큰 금액"
 msgid "Owner can change balance"
 msgstr "소유자가 잔액을 변경할 수 있음"
 
-msgid "Over quota by {remainingText}"
-msgstr "한도를 {remainingText} 초과했습니다"
-
 msgid "Firefly User"
 msgstr "Firefly 사용자"
 
@@ -3478,9 +3478,6 @@ msgstr "도구 1개를 사용함"
 
 msgid "Sign in with recovery phrase"
 msgstr "복구 구문으로 로그인"
-
-msgid "AI usage"
-msgstr "AI 사용량"
 
 msgid "Recipient"
 msgstr "받는 사람"
@@ -3544,6 +3541,9 @@ msgstr "알림"
 
 msgid "Failed to change password."
 msgstr "비밀번호 변경에 실패했습니다."
+
+msgid "Firefly AI"
+msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "공유 이미지 준비에 실패했습니다."
@@ -4108,6 +4108,9 @@ msgstr "마켓"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 허용량"
+
+msgid "Usage limit reached. Redeem an invite code to keep chatting."
+msgstr "사용 한도에 도달했습니다. 계속 채팅하려면 초대 코드를 사용하세요."
 
 msgid "Executed"
 msgstr "실행됨"
@@ -5063,9 +5066,6 @@ msgstr "31-50위"
 msgid "Create a Post"
 msgstr "게시물 작성"
 
-msgid "Manage connected API keys"
-msgstr "연결된 API 키 관리"
-
 msgid "Platform filter"
 msgstr "플랫폼 필터"
 
@@ -5668,6 +5668,9 @@ msgstr "할 일"
 msgid "Failed to hide token."
 msgstr "토큰을 숨기지 못했습니다."
 
+msgid "Redeem an invite code to add more AI usage."
+msgstr "초대 코드를 사용해 AI 사용량을 늘리세요."
+
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "컨트랙트 소유자에게 반고래 제한이 없습니다."
 
@@ -5806,6 +5809,9 @@ msgstr "토픽"
 
 msgid "Deposit submitted."
 msgstr "입금이 제출되었습니다."
+
+msgid "Redeem Code"
+msgstr "코드 사용"
 
 msgid "Enter your password to verify your identity."
 msgstr "신원 확인을 위해 비밀번호를 입력하세요."
@@ -6735,9 +6741,6 @@ msgstr "피드 가져오기"
 
 msgid "Connecting Wallets"
 msgstr "지갑 연결하기"
-
-msgid "{remainingText} remaining"
-msgstr "{remainingText} 남음"
 
 msgid "Claim Now"
 msgstr "지금 받기"

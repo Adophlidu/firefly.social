@@ -1,22 +1,18 @@
 'use client';
 
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import { ArrowUpRightIcon } from '@dimensiondev/icons/ArrowUpRightIcon';
+import { ChartBarIcon } from '@dimensiondev/icons/ChartBarIcon';
+import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans, useLingui } from '@lingui/react/macro';
-import { type FormEvent, memo, type ReactNode, useEffect, useState } from 'react';
+import { Trans } from '@lingui/react/macro';
+import { memo, type ReactNode, useEffect, useState } from 'react';
 
-import {
-    AI_REDEEM_CODE_LENGTH,
-    type AiQuota,
-    isValidAiRedeemCode,
-    normalizeAiRedeemCode,
-    resolveAiQuotaUsage,
-} from '#/helpers/aiQuota.js';
-import { enqueueInfoMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { ChatRedeemCodeModal } from '#/components/ChatRedeemCodeModal.js';
+import { type AiQuota, resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
 import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
-import { useRedeemAiCode } from '#/hooks/useRedeemAiCode.js';
 
 interface ChatSettingsModalProps {
     open: boolean;
@@ -24,98 +20,64 @@ interface ChatSettingsModalProps {
     onOpenCredentials: () => void;
 }
 
-function Section({ title, children }: { title: ReactNode; children: ReactNode }) {
+const navItemClassName =
+    'flex h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-left text-medium font-medium text-main hover:bg-lightBg';
+
+/** A settings line: label (and optional description) on the left, value or control on the right. */
+function SettingsRow({
+    label,
+    description,
+    children,
+}: {
+    label: ReactNode;
+    description?: ReactNode;
+    children: ReactNode;
+}) {
     return (
-        <section className="flex flex-col gap-3">
-            <h3 className="text-sm font-bold text-main">{title}</h3>
-            {children}
-        </section>
+        <div className="flex items-center justify-between gap-4 py-4">
+            <div className="flex min-w-0 flex-col gap-1">
+                <span className="text-medium text-main">{label}</span>
+                {description ? <span className="text-sm text-second">{description}</span> : null}
+            </div>
+            <div className="flex shrink-0 items-center">{children}</div>
+        </div>
     );
 }
 
-const AiUsage = memo(function AiUsage({ quota }: { quota: AiQuota }) {
-    const { used, total, remaining, usedPercent, overdrawn } = resolveAiQuotaUsage(quota);
-    const usedText = used.toLocaleString();
-    const totalText = total.toLocaleString();
-    const remainingText = (overdrawn ? -remaining : remaining).toLocaleString();
+const UsageRemaining = memo(function UsageRemaining({ quota }: { quota: AiQuota }) {
+    const { remainingPercent, limitReached } = resolveAiQuotaRemaining(quota);
 
     return (
-        <div className="flex flex-col gap-2 rounded-xl bg-lightBg p-4">
-            <div className="flex items-baseline justify-between gap-2 text-sm">
-                <span className="font-medium text-second">
-                    <Trans>Used</Trans>
-                </span>
-                <span className="font-bold text-main">
-                    {usedText} / {totalText}
-                </span>
-            </div>
-            <div
-                role="progressbar"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={usedPercent}
-                className="h-2 w-full overflow-hidden rounded-full bg-line"
-            >
+        <SettingsRow
+            label={<Trans>Usage remaining</Trans>}
+            description={
+                limitReached ? <Trans>Usage limit reached. Redeem an invite code to keep chatting.</Trans> : null
+            }
+        >
+            <div className="flex items-center gap-3">
                 <div
-                    className={cn(
-                        'h-full rounded-full',
-                        overdrawn ? 'bg-danger' : 'bg-[linear-gradient(90deg,#9333ea,#4f46e5)]',
-                    )}
-                    style={{ width: `${usedPercent}%` }}
-                />
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={remainingPercent}
+                    className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-line sm:block"
+                >
+                    <div
+                        className={cn('h-full rounded-full', limitReached ? 'bg-danger' : 'bg-main')}
+                        style={{ width: `${remainingPercent}%` }}
+                    />
+                </div>
+                <span className={cn('w-10 text-right text-medium', limitReached ? 'text-danger' : 'text-second')}>
+                    {remainingPercent}%
+                </span>
             </div>
-            <p className={cn('text-xs font-medium', overdrawn ? 'text-danger' : 'text-second')}>
-                {overdrawn ? <Trans>Over quota by {remainingText}</Trans> : <Trans>{remainingText} remaining</Trans>}
-            </p>
-        </div>
-    );
-});
-
-const RedeemCodeForm = memo(function RedeemCodeForm() {
-    const { t } = useLingui();
-    const [code, setCode] = useState('');
-    const normalizedCode = normalizeAiRedeemCode(code);
-    const [{ loading }, redeem] = useRedeemAiCode();
-    const disabled = !isValidAiRedeemCode(normalizedCode) || loading;
-
-    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        if (disabled) return;
-        const result = await redeem(normalizedCode);
-        if (!result) return;
-        setCode('');
-        if (result.alreadyRedeemed) enqueueInfoMessage(t`You have already redeemed this invite code.`);
-        else enqueueSuccessMessage(t`Invite code redeemed.`);
-    };
-
-    return (
-        <form className="flex items-center gap-2" onSubmit={(event) => void handleSubmit(event)}>
-            <input
-                value={code}
-                maxLength={AI_REDEEM_CODE_LENGTH}
-                autoComplete="off"
-                autoCapitalize="off"
-                spellCheck={false}
-                aria-label={t`Invite code`}
-                placeholder={t`Enter invite code here`}
-                className="h-10 min-w-0 flex-1 rounded-xl border border-line bg-transparent px-3 text-sm tracking-[0.7px] text-main outline-none placeholder:text-third focus:border-[#a855f7] focus:ring-0"
-                onChange={(event) => setCode(event.target.value.toUpperCase())}
-            />
-            <button
-                type="submit"
-                disabled={disabled}
-                className="flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-main px-4 text-sm font-bold text-primaryBottom disabled:cursor-not-allowed disabled:opacity-50"
-            >
-                {loading ? <LoadingIcon size="sm" /> : null}
-                <Trans>Redeem</Trans>
-            </button>
-        </form>
+        </SettingsRow>
     );
 });
 
 /**
- * Host-side chat settings: AI usage, invite code redemption and the entry to the
- * API key manager. Rendered next to the chat iframe, like ChatCredentialsModal.
+ * Host-side chat settings, rendered next to the chat iframe like ChatCredentialsModal:
+ * a section nav on the left and that section's rows on the right.
  */
 export const ChatSettingsModal = memo(function ChatSettingsModal({
     open,
@@ -123,55 +85,71 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
     onOpenCredentials,
 }: ChatSettingsModalProps) {
     const { data, error, isLoading, refetch } = useAiQuota();
+    const [isRedeemOpen, setIsRedeemOpen] = useState(false);
 
     useEffect(() => {
         if (open) void invalidateAiQuota();
     }, [open]);
 
     return (
-        <Modal
-            open={open}
-            onClose={onClose}
-            title={<Trans>Settings</Trans>}
-            enableClose
-            size="sm"
-            className="max-w-[calc(100vw-32px)]"
-        >
-            <div className="flex flex-col gap-6">
-                <Section title={<Trans>AI usage</Trans>}>
-                    {data ? (
-                        <AiUsage quota={data} />
-                    ) : isLoading ? (
-                        <div className="flex items-center justify-center py-6">
-                            <LoadingIcon size="lg" className="text-second" />
-                        </div>
-                    ) : error ? (
-                        <div className="flex items-center justify-between gap-2 text-sm">
-                            <span className="text-danger">
-                                <Trans>Failed to load AI usage.</Trans>
+        <>
+            <Modal
+                open={open}
+                onClose={onClose}
+                title={<Trans>Settings</Trans>}
+                enableClose
+                className="w-[720px] max-w-[calc(100vw-32px)]"
+                panelClassName="p-0"
+            >
+                <div className="flex flex-col border-t border-line text-left md:h-[440px] md:flex-row">
+                    <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-line p-3 md:w-52 md:flex-col md:border-b-0 md:border-r">
+                        <span className="hidden px-3 pb-1 pt-2 text-sm text-second md:block">
+                            <Trans>Firefly AI</Trans>
+                        </span>
+                        <button type="button" aria-current="page" className={cn(navItemClassName, 'bg-lightBg')}>
+                            <ChartBarIcon width={18} height={18} aria-hidden />
+                            <Trans>Usage</Trans>
+                        </button>
+                        <button type="button" className={navItemClassName} onClick={onOpenCredentials}>
+                            <KeyIcon width={18} height={18} aria-hidden />
+                            <span className="flex-1">
+                                <Trans>API keys</Trans>
                             </span>
-                            <button type="button" className="font-bold text-main" onClick={() => void refetch()}>
-                                <Trans>Retry</Trans>
-                            </button>
+                            <ArrowUpRightIcon width={16} height={16} className="text-second" aria-hidden />
+                        </button>
+                    </nav>
+
+                    <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                        <h3 className="text-base font-bold text-main">
+                            <Trans>Usage</Trans>
+                        </h3>
+                        <div className="flex flex-col divide-y divide-line">
+                            {data ? (
+                                <UsageRemaining quota={data} />
+                            ) : isLoading ? (
+                                <div className="flex items-center justify-center py-6">
+                                    <LoadingIcon size="lg" className="text-second" />
+                                </div>
+                            ) : error ? (
+                                <SettingsRow label={<Trans>Failed to load AI usage.</Trans>}>
+                                    <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
+                                        <Trans>Retry</Trans>
+                                    </ActionButton>
+                                </SettingsRow>
+                            ) : null}
+                            <SettingsRow
+                                label={<Trans>Invite code</Trans>}
+                                description={<Trans>Redeem an invite code to add more AI usage.</Trans>}
+                            >
+                                <ActionButton size="sm" variant="secondary" onClick={() => setIsRedeemOpen(true)}>
+                                    <Trans>Redeem</Trans>
+                                </ActionButton>
+                            </SettingsRow>
                         </div>
-                    ) : null}
-                </Section>
-
-                <Section title={<Trans>Redeem invite code</Trans>}>
-                    <RedeemCodeForm />
-                </Section>
-
-                <Section title={<Trans>API keys</Trans>}>
-                    <button
-                        type="button"
-                        className="flex items-center justify-between gap-2 rounded-xl bg-lightBg px-4 py-3 text-sm font-medium text-main"
-                        onClick={onOpenCredentials}
-                    >
-                        <Trans>Manage connected API keys</Trans>
-                        <ChevronRightIcon width={16} height={16} className="text-second" aria-hidden />
-                    </button>
-                </Section>
-            </div>
-        </Modal>
+                    </section>
+                </div>
+            </Modal>
+            <ChatRedeemCodeModal open={isRedeemOpen} onClose={() => setIsRedeemOpen(false)} />
+        </>
     );
 });

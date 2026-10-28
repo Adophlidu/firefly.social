@@ -55,10 +55,12 @@ import {
 } from '#/lib/compactCommand.js';
 import {
     isEmbedded,
+    isHostAiQuotaMessage,
     isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostResetChatMessage,
     isHostSessionArchivedMessage,
+    requestHostAiQuota,
     requestHostCloseMediaViewer,
     requestHostComposeReady,
     requestHostLogin,
@@ -113,6 +115,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         { name: 'clear', description: t`Clear conversation history` },
     ];
     const [embedded, setEmbedded] = useState(false);
+    // Host-reported AI usage; standalone loads never get one and are not limited here.
+    const [isUsageLimitReached, setIsUsageLimitReached] = useState(false);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [value, setValue] = useState('');
     const [attachments, setAttachments] = useState<ChatAttachmentDraft[]>([]);
@@ -162,6 +166,17 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     useEffect(() => {
         setEmbedded(isEmbedded());
+    }, []);
+
+    useEffect(() => {
+        const listener = (event: MessageEvent) => {
+            if (event.origin !== window.location.origin || event.source !== window.parent) return;
+            if (!isHostAiQuotaMessage(event.data)) return;
+            setIsUsageLimitReached(event.data.limitReached);
+        };
+        window.addEventListener('message', listener);
+        requestHostAiQuota();
+        return () => window.removeEventListener('message', listener);
     }, []);
 
     useEffect(
@@ -758,6 +773,16 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         textareaRef.current?.focus();
     };
 
+    const headerTextButtonClassName =
+        'flex items-center gap-2 rounded-full px-3 py-1.5 text-medium font-bold leading-[22px] text-main hover:bg-lightBg';
+    // Settings live host-side; a standalone load has no host to open them.
+    const settingsButton = embedded ? (
+        <button type="button" className={headerTextButtonClassName} onClick={requestHostOpenSettings}>
+            <SettingsIcon width={20} height={20} />
+            <Trans>Settings</Trans>
+        </button>
+    ) : null;
+
     const composer = (
         <ChatInput
             className="max-w-2xl"
@@ -766,6 +791,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             filled={hasMessages}
             value={value}
             onChange={setValue}
+            disabled={isUsageLimitReached}
+            placeholder={isUsageLimitReached ? t`Usage limit reached` : undefined}
             attachments={attachments}
             onRemoveAttachment={handleRemoveAttachment}
             onAddFiles={handleAddFiles}
@@ -807,15 +834,14 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 })}
             >
                 <div className="flex items-center justify-end gap-3 p-4 md:px-6">
-                    {/* Settings live host-side; a standalone load has no host to open them. */}
-                    {embedded ? (
-                        <IconButton
-                            icon={SettingsIcon}
-                            label={t`Settings`}
-                            className="text-main"
-                            onClick={requestHostOpenSettings}
-                        />
-                    ) : null}
+                    {hasMessages ? (
+                        <IconButton icon={ClockIcon} label={t`History`} className="text-main" onClick={openHistory} />
+                    ) : (
+                        <button type="button" className={headerTextButtonClassName} onClick={openHistory}>
+                            <ClockIcon width={20} height={20} />
+                            <Trans>History</Trans>
+                        </button>
+                    )}
                     {hasMessages ? (
                         <div className="flex items-center gap-3">
                             {isReadOnly ? null : (
@@ -828,12 +854,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                     onClick={handleShare}
                                 />
                             )}
-                            <IconButton
-                                icon={ClockIcon}
-                                label={t`History`}
-                                className="text-main"
-                                onClick={openHistory}
-                            />
+                            {settingsButton}
                             <IconButton
                                 icon={EditSquareIcon}
                                 label={t`New chat`}
@@ -842,14 +863,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                             />
                         </div>
                     ) : (
-                        <button
-                            type="button"
-                            className="flex items-center gap-2 rounded-full px-3 py-1.5 text-medium font-bold leading-[22px] text-main hover:bg-lightBg"
-                            onClick={openHistory}
-                        >
-                            <ClockIcon width={20} height={20} />
-                            <Trans>History</Trans>
-                        </button>
+                        settingsButton
                     )}
                 </div>
 

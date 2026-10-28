@@ -90,6 +90,9 @@ msgstr "수"
 msgid "{0} members"
 msgstr "멤버 {0}명"
 
+msgid "Usage limit reached"
+msgstr "사용 한도에 도달했습니다"
+
 msgid "Expand"
 msgstr "펼치기"
 

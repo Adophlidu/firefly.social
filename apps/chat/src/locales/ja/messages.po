@@ -90,6 +90,9 @@ msgstr "水"
 msgid "{0} members"
 msgstr "{0} メンバー"
 
+msgid "Usage limit reached"
+msgstr "使用上限に達しました"
+
 msgid "Expand"
 msgstr "展開"
 

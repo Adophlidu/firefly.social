@@ -1168,6 +1168,9 @@ msgstr "El autor está silenciado por ti."
 msgid "Give me an overview of this market"
 msgstr "Dame un resumen de este mercado"
 
+msgid "Usage"
+msgstr "Uso"
+
 msgid "Bookmarks"
 msgstr "Marcadores"
 
@@ -1642,9 +1645,6 @@ msgstr "Todas las actividades de {handleOrEnsOrAddress} se ocultarán para ti"
 
 msgid "Open Google Form"
 msgstr "Abrir Formulario de Google"
-
-msgid "Used"
-msgstr "Usado"
 
 msgid "Received time:"
 msgstr "Hora de recepción:"
@@ -2353,6 +2353,9 @@ msgstr "No se pudo desmarcar la instantánea como favorita."
 msgid "Whitelist function"
 msgstr "Función de lista blanca"
 
+msgid "Enter an invite code to add more AI usage."
+msgstr "Introduce un código de invitación para añadir más uso de IA."
+
 msgid "Traded"
 msgstr "Operaciones"
 
@@ -2403,6 +2406,9 @@ msgstr "No se pudo dar Me gusta a la publicación."
 
 msgid "Failed to remove draft. Please try again."
 msgstr "No se pudo eliminar el borrador. Vuelva a intentarlo."
+
+msgid "Usage remaining"
+msgstr "Uso restante"
 
 msgid "Profile details"
 msgstr "Detalles del perfil"
@@ -2513,9 +2519,6 @@ msgstr "¡Parece que esta función no es compatible!"
 #. placeholder {0}: resolveSourcesName(invalidSources)
 msgid "Lucky drop for {0} is coming soon."
 msgstr "El drop de suerte para {0} llegará pronto."
-
-msgid "Redeem invite code"
-msgstr "Canjear código de invitación"
 
 msgid "Order canceled: {reason}"
 msgstr "Orden cancelada: {reason}"
@@ -3456,9 +3459,6 @@ msgstr "Cantidad personalizada de tokens"
 msgid "Owner can change balance"
 msgstr "El propietario puede cambiar el saldo"
 
-msgid "Over quota by {remainingText}"
-msgstr "Has superado la cuota en {remainingText}"
-
 msgid "Firefly User"
 msgstr "Usuario de Firefly"
 
@@ -3500,9 +3500,6 @@ msgstr "Usó 1 herramienta"
 
 msgid "Sign in with recovery phrase"
 msgstr "Iniciar sesión con frase de recuperación"
-
-msgid "AI usage"
-msgstr "Uso de IA"
 
 msgid "Recipient"
 msgstr "Destinatario"
@@ -3567,6 +3564,9 @@ msgstr "Notificaciones"
 
 msgid "Failed to change password."
 msgstr "No se pudo cambiar la contraseña."
+
+msgid "Firefly AI"
+msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "No se pudo preparar la imagen para compartir."
@@ -4135,6 +4135,9 @@ msgstr "Mercado"
 
 msgid "ERC-20 Allowance"
 msgstr "Allowance ERC-20"
+
+msgid "Usage limit reached. Redeem an invite code to keep chatting."
+msgstr "Has alcanzado el límite de uso. Canjea un código de invitación para seguir chateando."
 
 msgid "Executed"
 msgstr "Ejecutado"
@@ -5096,9 +5099,6 @@ msgstr "Top 31-50"
 msgid "Create a Post"
 msgstr "Crear una publicación"
 
-msgid "Manage connected API keys"
-msgstr "Gestionar claves API conectadas"
-
 msgid "Platform filter"
 msgstr "Filtro de plataforma"
 
@@ -5705,6 +5705,9 @@ msgstr "Tareas"
 msgid "Failed to hide token."
 msgstr "No se pudo ocultar el token."
 
+msgid "Redeem an invite code to add more AI usage."
+msgstr "Canjea un código de invitación para añadir más uso de IA."
+
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "El propietario del contrato no tiene restricciones sobre medidas anti-ballena."
 
@@ -5843,6 +5846,9 @@ msgstr "Temas"
 
 msgid "Deposit submitted."
 msgstr "Depósito enviado."
+
+msgid "Redeem Code"
+msgstr "Canjear código"
 
 msgid "Enter your password to verify your identity."
 msgstr "Introduzca su contraseña para verificar su identidad."
@@ -6774,9 +6780,6 @@ msgstr "Obtener feed"
 
 msgid "Connecting Wallets"
 msgstr "Conexión de billeteras"
-
-msgid "{remainingText} remaining"
-msgstr "Quedan {remainingText}"
 
 msgid "Claim Now"
 msgstr "Reclamar Ahora"

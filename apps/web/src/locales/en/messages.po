@@ -1167,6 +1167,9 @@ msgstr "The author is muted by you."
 msgid "Give me an overview of this market"
 msgstr "Give me an overview of this market"
 
+msgid "Usage"
+msgstr "Usage"
+
 msgid "Bookmarks"
 msgstr "Bookmarks"
 
@@ -1641,9 +1644,6 @@ msgstr "All activities from {handleOrEnsOrAddress} will be hidden from you"
 
 msgid "Open Google Form"
 msgstr "Open Google Form"
-
-msgid "Used"
-msgstr "Used"
 
 msgid "Received time:"
 msgstr "Received time:"
@@ -2352,6 +2352,9 @@ msgstr "Failed to un-bookmark snapshot."
 msgid "Whitelist function"
 msgstr "Whitelist function"
 
+msgid "Enter an invite code to add more AI usage."
+msgstr "Enter an invite code to add more AI usage."
+
 msgid "Traded"
 msgstr "Traded"
 
@@ -2402,6 +2405,9 @@ msgstr "Failed to like the post."
 
 msgid "Failed to remove draft. Please try again."
 msgstr "Failed to remove draft. Please try again."
+
+msgid "Usage remaining"
+msgstr "Usage remaining"
 
 msgid "Profile details"
 msgstr "Profile details"
@@ -2512,9 +2518,6 @@ msgstr "Seems like this feature is not supported!"
 #. placeholder {0}: resolveSourcesName(invalidSources)
 msgid "Lucky drop for {0} is coming soon."
 msgstr "Lucky drop for {0} is coming soon."
-
-msgid "Redeem invite code"
-msgstr "Redeem invite code"
 
 msgid "Order canceled: {reason}"
 msgstr "Order canceled: {reason}"
@@ -3455,9 +3458,6 @@ msgstr "Custom token amount"
 msgid "Owner can change balance"
 msgstr "Owner can change balance"
 
-msgid "Over quota by {remainingText}"
-msgstr "Over quota by {remainingText}"
-
 msgid "Firefly User"
 msgstr "Firefly User"
 
@@ -3499,9 +3499,6 @@ msgstr "Used 1 tool"
 
 msgid "Sign in with recovery phrase"
 msgstr "Sign in with recovery phrase"
-
-msgid "AI usage"
-msgstr "AI usage"
 
 msgid "Recipient"
 msgstr "Recipient"
@@ -3566,6 +3563,9 @@ msgstr "Notifications"
 
 msgid "Failed to change password."
 msgstr "Failed to change password."
+
+msgid "Firefly AI"
+msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "Failed to prepare the share image."
@@ -4134,6 +4134,9 @@ msgstr "Market"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 Allowance"
+
+msgid "Usage limit reached. Redeem an invite code to keep chatting."
+msgstr "Usage limit reached. Redeem an invite code to keep chatting."
 
 msgid "Executed"
 msgstr "Executed"
@@ -5095,9 +5098,6 @@ msgstr "Top 31-50"
 msgid "Create a Post"
 msgstr "Create a Post"
 
-msgid "Manage connected API keys"
-msgstr "Manage connected API keys"
-
 msgid "Platform filter"
 msgstr "Platform filter"
 
@@ -5704,6 +5704,9 @@ msgstr "Todo"
 msgid "Failed to hide token."
 msgstr "Failed to hide token."
 
+msgid "Redeem an invite code to add more AI usage."
+msgstr "Redeem an invite code to add more AI usage."
+
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "The contract owner has no restrictions on anti whale."
 
@@ -5842,6 +5845,9 @@ msgstr "Topics"
 
 msgid "Deposit submitted."
 msgstr "Deposit submitted."
+
+msgid "Redeem Code"
+msgstr "Redeem Code"
 
 msgid "Enter your password to verify your identity."
 msgstr "Enter your password to verify your identity."
@@ -6773,9 +6779,6 @@ msgstr "Get Feed"
 
 msgid "Connecting Wallets"
 msgstr "Connecting Wallets"
-
-msgid "{remainingText} remaining"
-msgstr "{remainingText} remaining"
 
 msgid "Claim Now"
 msgstr "Claim Now"

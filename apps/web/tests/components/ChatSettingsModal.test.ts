@@ -1,6 +1,6 @@
 /// @vitest-environment jsdom
 
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
@@ -8,24 +8,20 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
 import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
 
-const { quota, redeemCode, toasts, invalidateAiQuota } = vi.hoisted(() => ({
+const { quota, invalidateAiQuota } = vi.hoisted(() => ({
     quota: { data: undefined as unknown, error: null as unknown, isLoading: false, refetch: vi.fn() },
-    redeemCode: vi.fn(),
-    toasts: { enqueueInfoMessage: vi.fn(), enqueueSuccessMessage: vi.fn() },
     invalidateAiQuota: vi.fn(),
 }));
 
-vi.mock('@lingui/react/macro', () => ({
-    ...createLinguiMacroMock(),
-    useLingui: () => ({ t: (strings: TemplateStringsArray, ...values: unknown[]) => String.raw(strings, ...values) }),
-}));
+vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('@dimensiondev/ui/Modal', () => ({
     Modal: ({ open, children }: { open: boolean; children: ReactNode }) => (open ? children : null),
 }));
-vi.mock('#/helpers/enqueueMessage.js', () => toasts);
+vi.mock('#/components/ChatRedeemCodeModal.js', () => ({
+    ChatRedeemCodeModal: ({ open }: { open: boolean }) => (open ? 'redeem-open' : null),
+}));
 vi.mock('#/hooks/useChatAccess.js', () => ({ useAiQuota: () => quota, invalidateAiQuota }));
-vi.mock('#/hooks/useRedeemAiCode.js', () => ({ useRedeemAiCode: () => [{ loading: false }, redeemCode] }));
 
 function renderModal(onOpenCredentials = vi.fn()) {
     render(createElement(ChatSettingsModal, { open: true, onClose: vi.fn(), onOpenCredentials }));
@@ -39,43 +35,35 @@ afterEach(() => {
 });
 
 describe('ChatSettingsModal', () => {
-    test('refetches the quota when opened and shows the usage', () => {
+    test('refetches the quota when opened and shows the remaining share', () => {
         quota.data = { totalCredits: '200', usedCredits: '50', remainingCredits: '150' };
         renderModal();
 
         expect(invalidateAiQuota).toHaveBeenCalled();
-        expect(screen.getByText('50 / 200')).toBeTruthy();
-        expect(screen.getByText('150 remaining')).toBeTruthy();
-        expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('25');
+        expect(screen.getByText('75%')).toBeTruthy();
+        expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('75');
+        expect(screen.queryByText(/Usage limit reached/)).toBeNull();
     });
 
-    test('shows the debt when the quota is overdrawn', () => {
+    test('explains the limit once the quota is used up', () => {
         quota.data = { totalCredits: '100', usedCredits: '120', remainingCredits: '-20' };
         renderModal();
 
-        expect(screen.getByText('Over quota by 20')).toBeTruthy();
-        expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('100');
+        expect(screen.getByText('0%')).toBeTruthy();
+        expect(screen.getByText(/Usage limit reached/)).toBeTruthy();
     });
 
-    test('redeems a code and tells a repeat redemption apart', async () => {
-        redeemCode.mockResolvedValueOnce({ alreadyRedeemed: false }).mockResolvedValueOnce({ alreadyRedeemed: true });
+    test('opens the redeem code modal', () => {
         renderModal();
-        const input = screen.getByLabelText('Invite code') as HTMLInputElement;
+        expect(screen.queryByText('redeem-open')).toBeNull();
 
-        fireEvent.change(input, { target: { value: 'a1b2c3' } });
-        await act(async () => fireEvent.submit(input.form!));
-        expect(redeemCode).toHaveBeenCalledWith('A1B2C3');
-        expect(toasts.enqueueSuccessMessage).toHaveBeenCalledWith('Invite code redeemed.');
-        expect(input.value).toBe('');
-
-        fireEvent.change(input, { target: { value: 'a1b2c3' } });
-        await act(async () => fireEvent.submit(input.form!));
-        expect(toasts.enqueueInfoMessage).toHaveBeenCalledWith('You have already redeemed this invite code.');
+        fireEvent.click(screen.getByRole('button', { name: 'Redeem' }));
+        expect(screen.getByText('redeem-open')).toBeTruthy();
     });
 
     test('opens the API key manager', () => {
         const onOpenCredentials = renderModal();
-        fireEvent.click(screen.getByRole('button', { name: /Manage connected API keys/ }));
+        fireEvent.click(screen.getByRole('button', { name: /API keys/ }));
         expect(onOpenCredentials).toHaveBeenCalled();
     });
 });

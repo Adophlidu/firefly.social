@@ -1,33 +1,19 @@
 'use client';
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { ArrowRightIcon } from '@dimensiondev/icons/ArrowRightIcon';
-import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { type FormEvent, memo, useId, useState } from 'react';
+import { memo, useId } from 'react';
 
-import { AI_REDEEM_CODE_LENGTH, isValidAiRedeemCode, normalizeAiRedeemCode } from '#/helpers/aiQuota.js';
+import { ChatInviteCodeForm } from '#/components/ChatInviteCodeForm.js';
 import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
-import { useRedeemAiCode } from '#/hooks/useRedeemAiCode.js';
 import { joinChatWaitlist } from '#/libs/ChatWaitlistApi.js';
 
 export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
     const { t } = useLingui();
     const titleId = useId();
-    const [code, setCode] = useState('');
-    const normalizedCode = normalizeAiRedeemCode(code);
-    const [{ loading: verifying }, redeemCode] = useRedeemAiCode();
-
-    const redeem = async () => {
-        const result = await redeemCode(normalizedCode);
-        // The refetched quota opens the gate.
-        if (result) enqueueSuccessMessage(t`🎉 Access unlocked!`);
-    };
-
     const [{ loading: joining }, join] = useAsyncFn(async () => {
         try {
             const { joined } = await joinChatWaitlist();
@@ -37,24 +23,6 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
             enqueueErrorMessage(t`Failed to join the waitlist.`, { error });
         }
     }, [t]);
-
-    const disabled = !isValidAiRedeemCode(normalizedCode) || verifying;
-
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        if (disabled) return;
-        void redeem();
-    };
-
-    const handlePaste = async () => {
-        try {
-            const text = await navigator.clipboard.readText();
-            const pasted = normalizeAiRedeemCode(text);
-            if (pasted) setCode(pasted.slice(0, AI_REDEEM_CODE_LENGTH));
-        } catch {
-            // Clipboard access denied; the user can still type the code.
-        }
-    };
 
     return (
         <div
@@ -77,54 +45,12 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
                     Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics.
                 </Trans>
             </p>
-            <form className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit}>
-                <div className="flex items-center rounded-2xl border border-[rgba(233,213,255,0.8)] bg-primaryBottom px-[15px] py-[7px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] focus-within:border-[#a855f7]">
-                    <span className="shrink-0 pr-2">
-                        <KeyIcon width={20} height={20} className="text-[#868f97]" aria-hidden />
-                    </span>
-                    <input
-                        autoFocus
-                        value={code}
-                        maxLength={AI_REDEEM_CODE_LENGTH}
-                        autoComplete="off"
-                        autoCapitalize="off"
-                        spellCheck={false}
-                        aria-label={t`Invite code`}
-                        placeholder={t`Enter invite code here`}
-                        className="min-w-0 flex-1 border-none bg-transparent px-3 py-[11px] text-sm tracking-[0.7px] text-main outline-none placeholder:text-third focus:ring-0"
-                        onChange={(event) => setCode(event.target.value.toUpperCase())}
-                    />
-                    <button
-                        type="button"
-                        className="shrink-0 rounded-md px-2 py-1 text-xs font-medium leading-4 text-[#9333ea] hover:bg-[rgba(147,51,234,0.08)]"
-                        onClick={() => void handlePaste()}
-                    >
-                        <Trans>PASTE</Trans>
-                    </button>
-                </div>
-                <button
-                    type="submit"
-                    disabled={disabled}
-                    className={cn(
-                        'flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium leading-5 text-white',
-                        isValidAiRedeemCode(normalizedCode)
-                            ? 'bg-[linear-gradient(90deg,#9333ea,#4f46e5)] shadow-[0_4px_6px_-1px_rgba(168,85,247,0.25),0_2px_4px_-2px_rgba(168,85,247,0.25)]'
-                            : 'cursor-not-allowed bg-[#b0b7bf] dark:bg-third',
-                    )}
-                >
-                    {verifying ? (
-                        <>
-                            <LoadingIcon size="sm" className="text-white" />
-                            <Trans>Verifying...</Trans>
-                        </>
-                    ) : (
-                        <>
-                            <Trans>Unlock Access</Trans>
-                            <ArrowRightIcon variant="filled" width={14} height={14} aria-hidden />
-                        </>
-                    )}
-                </button>
-            </form>
+            <ChatInviteCodeForm
+                className="mt-6"
+                submitLabel={<Trans>Unlock Access</Trans>}
+                // The refetched quota opens the gate.
+                onRedeemed={() => enqueueSuccessMessage(t`🎉 Access unlocked!`)}
+            />
             <div className="mt-6 flex flex-col items-center gap-2 border-t border-line pt-4">
                 <button
                     type="button"
