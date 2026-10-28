@@ -4730,7 +4730,7 @@ msgstr "第 {setNum} 盘总局数"
 
 #. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
 msgid "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
-msgstr "<0>发起了一项预测</0><1>价值 ${0} 于 <2/></1>"
+msgstr "<0>已买入</0><1>价值 ${0} 的预测份额（经由 <2/>）</1>"
 
 msgid "If order B is filled, cancel order C"
 msgstr "如果订单 B 成交，取消订单 C"
@@ -6113,7 +6113,7 @@ msgstr "确认断开此钱包及相关账户与 Firefly 社交图谱的绑定吗
 
 #. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
 msgid "<0>Sold a position</0><1>worth ${0} at <2/></1>"
-msgstr "<0>卖出了一个仓位</0><1>价值 ${0} 于 <2/></1>"
+msgstr "<0>已卖出</0><1>价值 ${0} 的预测仓位（经由 <2/>）</1>"
 
 msgid "Token"
 msgstr "代币"
