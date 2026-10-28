@@ -1178,6 +1178,9 @@ msgstr "×{0} 지분"
 msgid "Search Identity"
 msgstr "신원 검색"
 
+msgid "Manage archived chats"
+msgstr "보관된 채팅 관리"
+
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}"
 msgstr "@{0} 신고에 실패했습니다"
@@ -1441,6 +1444,9 @@ msgstr "{sourceName}의 게시물 복호화에 실패했습니다."
 
 msgid "What is this token?"
 msgstr "이 토큰은 무엇인가요?"
+
+msgid "Failed to load shared chats."
+msgstr "공유된 채팅을 불러오지 못했습니다."
 
 msgid "No predictions found"
 msgstr "예측 결과 없음"
@@ -1911,6 +1917,9 @@ msgstr "{sourceName}에서 {displayName}님 팔로우를 취소하지 못했습�
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "비밀번호는 연속되거나 반복된 숫자일 수 없습니다. 다시 시도해 주세요."
 
+msgid "Manage shared chats"
+msgstr "공유된 채팅 관리"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 완료"
 
@@ -2254,6 +2263,9 @@ msgstr "지갑 조회 {count}회 진행 중"
 
 msgid "Port {port}"
 msgstr "포트 {port}"
+
+msgid "No shared chats."
+msgstr "공유된 채팅이 없습니다."
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "모바일 QR 로그인이 중단되었습니다. 다시 시도해 주세요."
@@ -2714,6 +2726,9 @@ msgstr "Lens 인증"
 
 msgid "Limo article"
 msgstr "Limo 아티클"
+
+msgid "Delete link"
+msgstr "링크 삭제"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Quoted on {0}."
@@ -5677,6 +5692,9 @@ msgstr "잘못된 가격 단위입니다."
 msgid "Reposts"
 msgstr "리포스트"
 
+msgid "Privacy"
+msgstr "개인정보"
+
 msgid "Firefly AI hasn't remembered anything about you yet."
 msgstr "Firefly AI가 아직 기억한 내용이 없습니다."
 
@@ -5939,6 +5957,9 @@ msgstr "Telegram 계정이 연결되었습니다"
 
 msgid "Retry sign in"
 msgstr "로그인 다시 시도"
+
+msgid "Shared chats"
+msgstr "공유된 채팅"
 
 msgid "Invalid take-profit or stop-loss price."
 msgstr "익절 또는 손절 가격이 잘못되었습니다."
@@ -6792,6 +6813,9 @@ msgstr "피드 가져오기"
 
 msgid "Connecting Wallets"
 msgstr "지갑 연결하기"
+
+msgid "Manage"
+msgstr "관리"
 
 msgid "Claim Now"
 msgstr "지금 받기"

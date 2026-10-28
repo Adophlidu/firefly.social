@@ -1186,6 +1186,9 @@ msgstr "×{0} shares"
 msgid "Search Identity"
 msgstr "Search Identity"
 
+msgid "Manage archived chats"
+msgstr "Manage archived chats"
+
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}"
 msgstr "Failed to report @{0}"
@@ -1450,6 +1453,9 @@ msgstr "Failed to decrypt post on {sourceName}."
 
 msgid "What is this token?"
 msgstr "What is this token?"
+
+msgid "Failed to load shared chats."
+msgstr "Failed to load shared chats."
 
 msgid "No predictions found"
 msgstr "No predictions found"
@@ -1921,6 +1927,9 @@ msgstr "Failed to unfollow {displayName} on {sourceName}."
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "Password cannot be a sequence or repeated digits. Please try again."
 
+msgid "Manage shared chats"
+msgstr "Manage shared chats"
+
 msgid "{completed} of {total} done"
 msgstr "{completed} of {total} done"
 
@@ -2266,6 +2275,9 @@ msgstr "Making {count} wallet lookups"
 
 msgid "Port {port}"
 msgstr "Port {port}"
+
+msgid "No shared chats."
+msgstr "No shared chats."
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "Mobile QR login is interrupted. Please try again."
@@ -2729,6 +2741,9 @@ msgstr "Verified by Lens"
 
 msgid "Limo article"
 msgstr "Limo article"
+
+msgid "Delete link"
+msgstr "Delete link"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Quoted on {0}."
@@ -5713,6 +5728,9 @@ msgstr "Invalid price increment."
 msgid "Reposts"
 msgstr "Reposts"
 
+msgid "Privacy"
+msgstr "Privacy"
+
 msgid "Firefly AI hasn't remembered anything about you yet."
 msgstr "Firefly AI hasn't remembered anything about you yet."
 
@@ -5975,6 +5993,9 @@ msgstr "Your Telegram account is now connected"
 
 msgid "Retry sign in"
 msgstr "Retry sign in"
+
+msgid "Shared chats"
+msgstr "Shared chats"
 
 msgid "Invalid take-profit or stop-loss price."
 msgstr "Invalid take-profit or stop-loss price."
@@ -6830,6 +6851,9 @@ msgstr "Get Feed"
 
 msgid "Connecting Wallets"
 msgstr "Connecting Wallets"
+
+msgid "Manage"
+msgstr "Manage"
 
 msgid "Claim Now"
 msgstr "Claim Now"

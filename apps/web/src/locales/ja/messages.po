@@ -1178,6 +1178,9 @@ msgstr "×{0} 口"
 msgid "Search Identity"
 msgstr "アイデンティティ検索"
 
+msgid "Manage archived chats"
+msgstr "アーカイブされたチャットを管理"
+
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}"
 msgstr "@{0} の報告に失敗しました"
@@ -1441,6 +1444,9 @@ msgstr "{sourceName} の投稿の復号化に失敗しました。"
 
 msgid "What is this token?"
 msgstr "このトークンは何ですか？"
+
+msgid "Failed to load shared chats."
+msgstr "共有されたチャットを読み込めませんでした。"
 
 msgid "No predictions found"
 msgstr "予測が見つかりません"
@@ -1911,6 +1917,9 @@ msgstr "{sourceName} で {displayName} のフォローを解除できません�
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "パスワードは連続または繰り返しの数字にできません。もう一度お試しください。"
 
+msgid "Manage shared chats"
+msgstr "共有されたチャットを管理"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 完了"
 
@@ -2254,6 +2263,9 @@ msgstr "ウォレット照会を {count} 件実行中"
 
 msgid "Port {port}"
 msgstr "ポート {port}"
+
+msgid "No shared chats."
+msgstr "共有されたチャットはありません。"
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "モバイル QR ログインが中断されました。もう一度お試しください。"
@@ -2714,6 +2726,9 @@ msgstr "Lens による認証済み"
 
 msgid "Limo article"
 msgstr "Limo 記事"
+
+msgid "Delete link"
+msgstr "リンクを削除"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Quoted on {0}."
@@ -5677,6 +5692,9 @@ msgstr "価格の刻み幅が無効です。"
 msgid "Reposts"
 msgstr "リポスト"
 
+msgid "Privacy"
+msgstr "プライバシー"
+
 msgid "Firefly AI hasn't remembered anything about you yet."
 msgstr "Firefly AI はまだあなたについて何も覚えていません。"
 
@@ -5939,6 +5957,9 @@ msgstr "あなたの Telegram アカウントが接続されました"
 
 msgid "Retry sign in"
 msgstr "サインインを再試行"
+
+msgid "Shared chats"
+msgstr "共有されたチャット"
 
 msgid "Invalid take-profit or stop-loss price."
 msgstr "利確または損切り価格が無効です。"
@@ -6792,6 +6813,9 @@ msgstr "フィードを取得"
 
 msgid "Connecting Wallets"
 msgstr "ウォレット連携"
+
+msgid "Manage"
+msgstr "管理"
 
 msgid "Claim Now"
 msgstr "今すぐ受け取る"

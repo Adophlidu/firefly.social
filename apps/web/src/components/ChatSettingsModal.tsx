@@ -1,20 +1,23 @@
 'use client';
 
-import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { ChartBarIcon } from '@dimensiondev/icons/ChartBarIcon';
 import { LightbulbIcon } from '@dimensiondev/icons/LightbulbIcon';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
+import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
 import { ChatArchivedSessions } from '#/components/ChatArchivedSessions.js';
 import { ChatConnectionsSettings } from '#/components/ChatConnectionsSettings.js';
 import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeModal } from '#/components/ChatRedeemCodeModal.js';
+import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
 import { type AiQuota, resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
 import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 
@@ -26,7 +29,9 @@ interface ChatSettingsModalProps {
     onDeleteSession: (sessionId: string) => void;
 }
 
-type SettingsSection = 'usage' | 'memory' | 'connections' | 'archived';
+type SettingsSection = 'usage' | 'memory' | 'connections' | 'privacy';
+
+type PrivacyList = 'archived' | 'shared';
 
 const navItemClassName =
     'flex h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-left text-medium font-medium text-main hover:bg-lightBg';
@@ -83,6 +88,77 @@ const UsageRemaining = memo(function UsageRemaining({ quota }: { quota: AiQuota 
     );
 });
 
+interface PrivacySettingsProps {
+    enabled: boolean;
+    activeSessionId: string | null;
+    onOpenSession: (sessionId: string) => void;
+    onDeleteSession: (sessionId: string) => void;
+}
+
+/** Privacy: one row per list of chats, each opening that list one level deeper with a back button. */
+const PrivacySettings = memo(function PrivacySettings({
+    enabled,
+    activeSessionId,
+    onOpenSession,
+    onDeleteSession,
+}: PrivacySettingsProps) {
+    const { t } = useLingui();
+    const [list, setList] = useState<PrivacyList | null>(null);
+
+    if (list) {
+        return (
+            <>
+                <div className="-ml-2 flex items-center gap-1">
+                    <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={() => setList(null)} />
+                    <h3 className="text-base font-bold text-main">
+                        {list === 'archived' ? <Trans>Archived chats</Trans> : <Trans>Shared chats</Trans>}
+                    </h3>
+                </div>
+                {list === 'archived' ? (
+                    <ChatArchivedSessions
+                        enabled={enabled}
+                        activeSessionId={activeSessionId}
+                        onSelect={onOpenSession}
+                        onDelete={onDeleteSession}
+                    />
+                ) : (
+                    <ChatSharedLinks enabled={enabled} />
+                )}
+            </>
+        );
+    }
+
+    return (
+        <>
+            <h3 className="text-base font-bold text-main">
+                <Trans>Privacy</Trans>
+            </h3>
+            <div className="flex flex-col divide-y divide-line">
+                <SettingsRow label={<Trans>Archived chats</Trans>}>
+                    <ActionButton
+                        size="sm"
+                        variant="secondary"
+                        aria-label={t`Manage archived chats`}
+                        onClick={() => setList('archived')}
+                    >
+                        <Trans>Manage</Trans>
+                    </ActionButton>
+                </SettingsRow>
+                <SettingsRow label={<Trans>Shared chats</Trans>}>
+                    <ActionButton
+                        size="sm"
+                        variant="secondary"
+                        aria-label={t`Manage shared chats`}
+                        onClick={() => setList('shared')}
+                    >
+                        <Trans>Manage</Trans>
+                    </ActionButton>
+                </SettingsRow>
+            </div>
+        </>
+    );
+});
+
 /**
  * Host-side chat settings, rendered next to the chat iframe like ChatCredentialsModal:
  * a section nav on the left and that section's rows on the right.
@@ -108,7 +184,7 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
         { id: 'usage', icon: ChartBarIcon, label: <Trans>Usage</Trans> },
         { id: 'memory', icon: LightbulbIcon, label: <Trans>Memory</Trans> },
         { id: 'connections', icon: LinkIcon, label: <Trans>Connections</Trans> },
-        { id: 'archived', icon: ArchiveIcon, label: <Trans>Archived chats</Trans> },
+        { id: 'privacy', icon: LockIcon, label: <Trans>Privacy</Trans> },
     ] as const;
 
     return (
@@ -118,10 +194,10 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                 onClose={onClose}
                 title={<Trans>Settings</Trans>}
                 enableClose
-                className="w-[720px] max-w-[calc(100vw-32px)]"
+                className="w-[880px] max-w-[calc(100vw-32px)]"
                 panelClassName="p-0"
             >
-                <div className="relative flex flex-col border-t border-line text-left md:h-[440px] md:flex-row">
+                <div className="relative flex flex-col border-t border-line text-left md:h-[560px] md:flex-row">
                     <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-line p-3 md:w-52 md:flex-col md:border-b-0 md:border-r">
                         <span className="hidden px-3 pb-1 pt-2 text-sm text-second md:block">
                             <Trans>Firefly AI</Trans>
@@ -140,16 +216,13 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                         ))}
                     </nav>
 
-                    {section === 'archived' ? (
+                    {section === 'privacy' ? (
                         <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
-                            <h3 className="text-base font-bold text-main">
-                                <Trans>Archived chats</Trans>
-                            </h3>
-                            <ChatArchivedSessions
+                            <PrivacySettings
                                 enabled={open}
                                 activeSessionId={activeSessionId}
-                                onSelect={onOpenSession}
-                                onDelete={onDeleteSession}
+                                onOpenSession={onOpenSession}
+                                onDeleteSession={onDeleteSession}
                             />
                         </section>
                     ) : section === 'memory' ? (

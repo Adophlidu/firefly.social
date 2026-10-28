@@ -121,13 +121,17 @@ const MemoryRow = memo(function MemoryRow({ memory, onEdit }: { memory: ChatMemo
     const { busy, error, run } = useMemoryMutation();
 
     return (
-        <li className="flex items-start gap-3 py-3">
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="font-mono text-xs text-second">{memory.key}</span>
-                <span className="whitespace-pre-wrap break-words text-medium text-main">{memory.value}</span>
-                {error ? <span className="text-xs text-danger">{error}</span> : null}
+        <li className="-mx-3 flex min-h-12 items-center gap-3 rounded-xl px-3 py-1.5 hover:bg-lightBg">
+            <span className="w-32 shrink-0 truncate font-mono text-xs text-second" title={memory.key}>
+                {memory.key}
+            </span>
+            <div className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate text-sm text-main" title={memory.value}>
+                    {memory.value}
+                </span>
+                {error ? <span className="truncate text-xs text-danger">{error}</span> : null}
             </div>
-            <div className="flex shrink-0 items-center gap-1">
+            <div className="flex shrink-0 items-center">
                 <IconButton icon={EditIcon} label={t`Edit`} className="text-second" disabled={busy} onClick={onEdit} />
                 <IconButton
                     icon={DeleteIcon}
@@ -184,7 +188,7 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                 </div>
             ) : (
                 <>
-                    <ul className="flex flex-col divide-y divide-line">
+                    <ul className="flex flex-col gap-0.5 pt-2">
                         {memories.map((memory) =>
                             editing === memory.key ? (
                                 <li key={memory.key}>

@@ -28,6 +28,7 @@ vi.mock('#/components/ChatMemorySettings.js', () => ({ ChatMemorySettings: () =>
 vi.mock('#/components/ChatConnectionsSettings.js', () => ({
     ChatConnectionsSettings: () => 'connections-section',
 }));
+vi.mock('#/components/ChatSharedLinks.js', () => ({ ChatSharedLinks: () => 'shared-section' }));
 vi.mock('#/hooks/useChatAccess.js', () => ({ useAiQuota: () => quota, invalidateAiQuota }));
 vi.mock('#/components/ChatArchivedSessions.js', () => ({
     ChatArchivedSessions: ({
@@ -111,11 +112,13 @@ describe('ChatSettingsModal', () => {
         expect(screen.getByRole('button', { name: 'Redeem' })).toBeTruthy();
     });
 
-    test('switches to the archived chats section and forwards its actions', () => {
+    test('opens archived chats from Privacy and forwards its actions', () => {
         const { onOpenSession, onDeleteSession } = renderModal();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
         expect(screen.queryByTestId('archived')).toBeNull();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Archived chats' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Manage archived chats' }));
         expect(screen.getByTestId('archived').getAttribute('data-active')).toBe('current');
         expect(screen.queryByRole('button', { name: 'Redeem' })).toBeNull();
 
@@ -123,5 +126,17 @@ describe('ChatSettingsModal', () => {
         expect(onOpenSession).toHaveBeenCalledWith('s1');
         fireEvent.click(screen.getByRole('button', { name: 'delete-s1' }));
         expect(onDeleteSession).toHaveBeenCalledWith('s1');
+    });
+
+    test('opens shared chats from Privacy and goes back to the Privacy list', () => {
+        renderModal();
+        fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Manage shared chats' }));
+        expect(screen.getByText('shared-section')).toBeTruthy();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+        expect(screen.queryByText('shared-section')).toBeNull();
+        expect(screen.getByRole('button', { name: 'Manage archived chats' })).toBeTruthy();
     });
 });

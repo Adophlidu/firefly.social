@@ -1187,6 +1187,9 @@ msgstr "×{0} acciones"
 msgid "Search Identity"
 msgstr "Buscar identidad"
 
+msgid "Manage archived chats"
+msgstr "Gestionar chats archivados"
+
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}"
 msgstr "No se pudo denunciar a @{0}"
@@ -1451,6 +1454,9 @@ msgstr "No se pudo descifrar la publicación en {sourceName}."
 
 msgid "What is this token?"
 msgstr "¿Qué es este token?"
+
+msgid "Failed to load shared chats."
+msgstr "No se pudieron cargar los chats compartidos."
 
 msgid "No predictions found"
 msgstr "No se encontraron predicciones"
@@ -1922,6 +1928,9 @@ msgstr "No se pudo dejar de seguir a {displayName} en {sourceName}."
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "La contraseña no puede ser una secuencia o dígitos repetidos. Por favor, inténtelo de nuevo."
 
+msgid "Manage shared chats"
+msgstr "Gestionar chats compartidos"
+
 msgid "{completed} of {total} done"
 msgstr "{completed} de {total} hechas"
 
@@ -2267,6 +2276,9 @@ msgstr "Consultando {count} wallets"
 
 msgid "Port {port}"
 msgstr "Puerto {port}"
+
+msgid "No shared chats."
+msgstr "No hay chats compartidos."
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "El inicio de sesión con QR móvil se ha interrumpido. Por favor inténtelo de nuevo."
@@ -2730,6 +2742,9 @@ msgstr "Verificado por Lens"
 
 msgid "Limo article"
 msgstr "Artículo sobre limusina"
+
+msgid "Delete link"
+msgstr "Eliminar enlace"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Quoted on {0}."
@@ -5714,6 +5729,9 @@ msgstr "Incremento de precio no válido."
 msgid "Reposts"
 msgstr "Republicaciones"
 
+msgid "Privacy"
+msgstr "Privacidad"
+
 msgid "Firefly AI hasn't remembered anything about you yet."
 msgstr "Firefly AI todavía no recuerda nada sobre ti."
 
@@ -5976,6 +5994,9 @@ msgstr "Tu cuenta de Telegram ahora está conectada"
 
 msgid "Retry sign in"
 msgstr "Reintentar inicio de sesión"
+
+msgid "Shared chats"
+msgstr "Chats compartidos"
 
 msgid "Invalid take-profit or stop-loss price."
 msgstr "Precio de toma de ganancias o límite de pérdidas no válido."
@@ -6831,6 +6852,9 @@ msgstr "Obtener feed"
 
 msgid "Connecting Wallets"
 msgstr "Conexión de billeteras"
+
+msgid "Manage"
+msgstr "Gestionar"
 
 msgid "Claim Now"
 msgstr "Reclamar Ahora"

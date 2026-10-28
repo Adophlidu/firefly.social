@@ -1178,6 +1178,9 @@ msgstr "×{0} 份"
 msgid "Search Identity"
 msgstr "搜尋身分"
 
+msgid "Manage archived chats"
+msgstr "管理已封存的聊天"
+
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}"
 msgstr "檢舉 @{0} 失敗"
@@ -1441,6 +1444,9 @@ msgstr "無法解密 {sourceName} 的貼文。"
 
 msgid "What is this token?"
 msgstr "這是什麼代幣？"
+
+msgid "Failed to load shared chats."
+msgstr "無法載入已分享的聊天。"
 
 msgid "No predictions found"
 msgstr "未發現任何預測"
@@ -1911,6 +1917,9 @@ msgstr "在 {sourceName} 上取消追蹤 {displayName} 失敗。"
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "密碼不能是連續或重複的數字。請重試。"
 
+msgid "Manage shared chats"
+msgstr "管理已分享的聊天"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 已完成"
 
@@ -2254,6 +2263,9 @@ msgstr "正在查詢 {count} 個錢包"
 
 msgid "Port {port}"
 msgstr "連接埠 {port}"
+
+msgid "No shared chats."
+msgstr "沒有已分享的聊天。"
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "行動版二維碼登入已中斷。請重試。"
@@ -2714,6 +2726,9 @@ msgstr "由 Lens 驗證"
 
 msgid "Limo article"
 msgstr "Limo 文章"
+
+msgid "Delete link"
+msgstr "刪除連結"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Quoted on {0}."
@@ -5677,6 +5692,9 @@ msgstr "價格精度無效。"
 msgid "Reposts"
 msgstr "轉發"
 
+msgid "Privacy"
+msgstr "隱私"
+
 msgid "Firefly AI hasn't remembered anything about you yet."
 msgstr "Firefly AI 還沒有記住關於你的任何內容。"
 
@@ -5939,6 +5957,9 @@ msgstr "您的 Telegram 帳戶已綁定"
 
 msgid "Retry sign in"
 msgstr "重試登入"
+
+msgid "Shared chats"
+msgstr "已分享的聊天"
 
 msgid "Invalid take-profit or stop-loss price."
 msgstr "止盈或止損價格無效。"
@@ -6792,6 +6813,9 @@ msgstr "取得動態"
 
 msgid "Connecting Wallets"
 msgstr "錢包連接"
+
+msgid "Manage"
+msgstr "管理"
 
 msgid "Claim Now"
 msgstr "立即領取"

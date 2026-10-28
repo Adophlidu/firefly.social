@@ -59,3 +59,19 @@ export function updateChatSession(
 export function deleteChatSession(sessionId: string): Promise<Record<string, never>> {
     return apiFetch(`/sessions/${sessionId}`, { method: 'DELETE' });
 }
+
+/** A live public share link the user published from one of their threads. */
+export interface ChatShareRow {
+    readonly shareId: string;
+    readonly sessionId: string;
+    readonly title: string | null;
+    readonly createdAt: string;
+}
+
+export function listChatShares(): Promise<{ shares: ChatShareRow[] }> {
+    return apiFetch('/shares');
+}
+
+export function revokeChatShare(shareId: string): Promise<Record<string, never>> {
+    return apiFetch(`/shares/${shareId}`, { method: 'DELETE' });
+}
