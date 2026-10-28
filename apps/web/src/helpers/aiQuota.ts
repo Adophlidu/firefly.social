@@ -16,6 +16,19 @@ export interface AiRedeemResult {
     alreadyRedeemed: boolean;
 }
 
+export enum AiWhitelistStatus {
+    Pending = 'pending',
+    Approved = 'approved',
+    Rejected = 'rejected',
+}
+
+export interface AiWhitelist {
+    account_id: string;
+    /** `null` until the account applies. */
+    status: AiWhitelistStatus | null;
+    comment: string | null;
+}
+
 export enum AiQuotaErrorCode {
     BadRequest = 1001,
     InvalidCode = 2710,

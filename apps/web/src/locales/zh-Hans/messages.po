@@ -1397,6 +1397,9 @@ msgstr "已查询 1 个钱包"
 msgid "Closed Alpha · Invite-Only"
 msgstr "封闭内测 · 仅限邀请"
 
+msgid "Your waitlist application has been approved."
+msgstr "你的候补名单申请已通过。"
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[图片]} Video {[视频]} Audio {[音频]} Poll {[投票]} other {}}"
@@ -4260,6 +4263,9 @@ msgstr "持有者可以出售所有代币。"
 
 msgid "Select Network"
 msgstr "选择网络"
+
+msgid "Your waitlist application was not approved."
+msgstr "你的候补名单申请未通过。"
 
 msgid "Margin"
 msgstr "保证金"

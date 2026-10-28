@@ -9,9 +9,8 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { ChatInviteCodeModal } from '#/components/ChatInviteCodeModal.js';
 import { FetchError } from '#/constants/error.js';
 
-const { api, waitlist, toasts, invalidateAiQuota } = vi.hoisted(() => ({
-    api: { redeemAiCode: vi.fn() },
-    waitlist: { joinChatWaitlist: vi.fn() },
+const { api, toasts, invalidateAiQuota } = vi.hoisted(() => ({
+    api: { redeemAiCode: vi.fn(), getAiWhitelistStatus: vi.fn(), joinAiWhitelist: vi.fn() },
     toasts: { enqueueErrorMessage: vi.fn(), enqueueSuccessMessage: vi.fn(), enqueueWarningMessage: vi.fn() },
     invalidateAiQuota: vi.fn(),
 }));
@@ -22,7 +21,6 @@ vi.mock('@lingui/react/macro', () => ({
 }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/providers/firefly/agent/AiQuotaApi.js', () => api);
-vi.mock('#/libs/ChatWaitlistApi.js', () => waitlist);
 vi.mock('#/helpers/enqueueMessage.js', () => toasts);
 vi.mock('#/hooks/useChatAccess.js', () => ({ invalidateAiQuota }));
 
@@ -111,16 +109,49 @@ describe('ChatInviteCodeModal', () => {
         expect(input.value).toBe('');
     });
 
-    test('shows a success toast on the first waitlist join and a warning on repeats', async () => {
-        waitlist.joinChatWaitlist.mockResolvedValueOnce({ joined: true }).mockResolvedValueOnce({ joined: false });
+    test('joins the waitlist only when the account has not applied yet', async () => {
+        api.getAiWhitelistStatus.mockResolvedValueOnce({ status: null }).mockResolvedValueOnce({ status: 'pending' });
+        api.joinAiWhitelist.mockResolvedValue({ status: 'pending' });
         renderModal();
         const link = screen.getByRole('button', { name: /Join the waitlist/ });
 
         await act(async () => fireEvent.click(link));
+        expect(api.joinAiWhitelist).toHaveBeenCalledTimes(1);
         expect(toasts.enqueueSuccessMessage).toHaveBeenCalledWith("You're on the waitlist!");
 
         await act(async () => fireEvent.click(link));
+        expect(api.joinAiWhitelist).toHaveBeenCalledTimes(1);
         expect(toasts.enqueueWarningMessage).toHaveBeenCalledWith('You are on the waitlist.');
         expect(screen.getByLabelText('Invite code')).toBeTruthy();
+    });
+
+    test('refetches the quota for an approved application', async () => {
+        api.getAiWhitelistStatus.mockResolvedValue({ status: 'approved' });
+        renderModal();
+
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: /Join the waitlist/ })));
+
+        expect(api.joinAiWhitelist).not.toHaveBeenCalled();
+        expect(invalidateAiQuota).toHaveBeenCalled();
+        expect(toasts.enqueueSuccessMessage).toHaveBeenCalledWith('Your waitlist application has been approved.');
+    });
+
+    test('tells a rejected applicant without applying again', async () => {
+        api.getAiWhitelistStatus.mockResolvedValue({ status: 'rejected' });
+        renderModal();
+
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: /Join the waitlist/ })));
+
+        expect(api.joinAiWhitelist).not.toHaveBeenCalled();
+        expect(toasts.enqueueWarningMessage).toHaveBeenCalledWith('Your waitlist application was not approved.');
+    });
+
+    test('shows an error toast when the waitlist request fails', async () => {
+        api.getAiWhitelistStatus.mockRejectedValue(new Error('down'));
+        renderModal();
+
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: /Join the waitlist/ })));
+
+        expect(toasts.enqueueErrorMessage).toHaveBeenCalledWith('Failed to join the waitlist.', expect.anything());
     });
 });

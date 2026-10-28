@@ -1407,6 +1407,9 @@ msgstr "Consultó 1 wallet"
 msgid "Closed Alpha · Invite-Only"
 msgstr "Alfa cerrada · Solo con invitación"
 
+msgid "Your waitlist application has been approved."
+msgstr "Tu solicitud a la lista de espera ha sido aprobada."
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[Imagen]} Video {[Vídeo]} Audio {[Audio]} Poll {[Encuesta]} other {}}"
@@ -4288,6 +4291,9 @@ msgstr "Los tenedores pueden vender todo el token."
 
 msgid "Select Network"
 msgstr "Seleccionar Red"
+
+msgid "Your waitlist application was not approved."
+msgstr "Tu solicitud a la lista de espera no fue aprobada."
 
 msgid "Margin"
 msgstr "Margen"

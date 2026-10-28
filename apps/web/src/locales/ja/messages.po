@@ -1397,6 +1397,9 @@ msgstr "ウォレット照会を 1 件実行しました"
 msgid "Closed Alpha · Invite-Only"
 msgstr "クローズドアルファ · 招待制"
 
+msgid "Your waitlist application has been approved."
+msgstr "ウェイトリストへの申請が承認されました。"
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[画像]} Video {[動画]} Audio {[音声]} Poll {[アンケート]} other {}}"
@@ -4260,6 +4263,9 @@ msgstr "ホルダーは全てのトークンを売却できます。"
 
 msgid "Select Network"
 msgstr "ネットワークを選択"
+
+msgid "Your waitlist application was not approved."
+msgstr "ウェイトリストへの申請は承認されませんでした。"
 
 msgid "Margin"
 msgstr "証拠金"

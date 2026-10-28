@@ -1406,6 +1406,9 @@ msgstr "Made 1 wallet lookup"
 msgid "Closed Alpha · Invite-Only"
 msgstr "Closed Alpha · Invite-Only"
 
+msgid "Your waitlist application has been approved."
+msgstr "Your waitlist application has been approved."
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
@@ -4287,6 +4290,9 @@ msgstr "Holders can sell all of the token."
 
 msgid "Select Network"
 msgstr "Select Network"
+
+msgid "Your waitlist application was not approved."
+msgstr "Your waitlist application was not approved."
 
 msgid "Margin"
 msgstr "Margin"

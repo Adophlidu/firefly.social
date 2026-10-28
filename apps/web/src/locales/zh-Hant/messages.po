@@ -1397,6 +1397,9 @@ msgstr "已查詢 1 個錢包"
 msgid "Closed Alpha · Invite-Only"
 msgstr "封閉內測 · 僅限邀請"
 
+msgid "Your waitlist application has been approved."
+msgstr "你的候補名單申請已通過。"
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[圖片]} Video {[影片]} Audio {[音頻]} Poll {[投票]} other {}}"
@@ -4260,6 +4263,9 @@ msgstr "持有者可出售全部代幣。"
 
 msgid "Select Network"
 msgstr "選擇網路"
+
+msgid "Your waitlist application was not approved."
+msgstr "你的候補名單申請未通過。"
 
 msgid "Margin"
 msgstr "保證金"

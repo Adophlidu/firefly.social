@@ -8,17 +8,35 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useId } from 'react';
 
 import { ChatInviteCodeForm } from '#/components/ChatInviteCodeForm.js';
+import { AiWhitelistStatus } from '#/helpers/aiQuota.js';
 import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
-import { joinChatWaitlist } from '#/libs/ChatWaitlistApi.js';
+import { invalidateAiQuota } from '#/hooks/useChatAccess.js';
+import { getAiWhitelistStatus, joinAiWhitelist } from '#/providers/firefly/agent/AiQuotaApi.js';
 
 export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
     const { t } = useLingui();
     const titleId = useId();
     const [{ loading: joining }, join] = useAsyncFn(async () => {
         try {
-            const { joined } = await joinChatWaitlist();
-            if (joined) enqueueSuccessMessage(t`You're on the waitlist!`);
-            else enqueueWarningMessage(t`You are on the waitlist.`);
+            // Join answers the same for a new and a repeat application, so read the status first.
+            const { status } = await getAiWhitelistStatus();
+            switch (status) {
+                case null:
+                    await joinAiWhitelist();
+                    enqueueSuccessMessage(t`You're on the waitlist!`);
+                    break;
+                case AiWhitelistStatus.Pending:
+                    enqueueWarningMessage(t`You are on the waitlist.`);
+                    break;
+                case AiWhitelistStatus.Approved:
+                    // The refetched quota opens the gate.
+                    await invalidateAiQuota();
+                    enqueueSuccessMessage(t`Your waitlist application has been approved.`);
+                    break;
+                case AiWhitelistStatus.Rejected:
+                    enqueueWarningMessage(t`Your waitlist application was not approved.`);
+                    break;
+            }
         } catch (error) {
             enqueueErrorMessage(t`Failed to join the waitlist.`, { error });
         }

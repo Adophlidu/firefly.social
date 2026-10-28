@@ -1397,6 +1397,9 @@ msgstr "지갑 조회 1회를 완료함"
 msgid "Closed Alpha · Invite-Only"
 msgstr "비공개 알파 · 초대 전용"
 
+msgid "Your waitlist application has been approved."
+msgstr "대기자 명단 신청이 승인되었습니다."
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[이미지]} Video {[동영상]} Audio {[오디오]} Poll {[투표]} other {}}"
@@ -4260,6 +4263,9 @@ msgstr "보유자가 모든 토큰을 판매할 수 있습니다."
 
 msgid "Select Network"
 msgstr "네트워크 선택"
+
+msgid "Your waitlist application was not approved."
+msgstr "대기자 명단 신청이 승인되지 않았습니다."
 
 msgid "Margin"
 msgstr "마진"

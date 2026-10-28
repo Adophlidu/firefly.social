@@ -4,7 +4,7 @@ import { expect, test } from './fixtures';
 
 /**
  * FW-8243: /chat is gated on the AI quota (`/v1/ai/quota`): any issued quota unlocks it, and an
- * invite code (`/v1/ai/redeem-code`) grants quota. Every test stubs both. The chat itself is never loaded.
+ * invite code (`/v1/ai/redeem-code`) grants quota. Every test stubs both, plus the waitlist (`/v1/ai/whitelist/*`). The chat itself is never loaded.
  */
 
 type Json = Record<string, unknown>;
@@ -15,10 +15,11 @@ function quota(totalCredits: string) {
 
 async function stubChatApi(
     page: import('@playwright/test').Page,
-    { totalCredits, redeem = [], waitlist = [] }: { totalCredits: string; redeem?: Json[]; waitlist?: Json[] },
+    { totalCredits, redeem = [] }: { totalCredits: string; redeem?: Json[] },
 ) {
     const redeemBodies: unknown[] = [];
     let credits = totalCredits;
+    let whitelistStatus: string | null = null;
     await page.route('**/v1/ai/quota', (route) => route.fulfill({ json: quota(credits) }));
     await page.route('**/v1/ai/redeem-code', (route) => {
         redeemBodies.push(route.request().postDataJSON());
@@ -27,9 +28,12 @@ async function stubChatApi(
         credits = '100';
         return route.fulfill({ json: { code: 0, data: next } });
     });
-    await page.route('**/api/chat/waitlist', (route) =>
-        route.fulfill({ json: { success: true, data: waitlist.shift() ?? { joined: false } } }),
-    );
+    const whitelist = () => ({ code: 0, data: { account_id: 'a', status: whitelistStatus, comment: null } });
+    await page.route('**/v1/ai/whitelist/status', (route) => route.fulfill({ json: whitelist() }));
+    await page.route('**/v1/ai/whitelist/join', (route) => {
+        whitelistStatus ??= 'pending';
+        return route.fulfill({ json: whitelist() });
+    });
     return redeemBodies;
 }
 
@@ -75,7 +79,7 @@ test('an account without quota sees the invite modal; a wrong code errors, a val
 });
 
 test('joining the waitlist keeps the modal open and warns on repeats', async ({ page }) => {
-    await stubChatApi(page, { totalCredits: '0', waitlist: [{ joined: true }, { joined: false }] });
+    await stubChatApi(page, { totalCredits: '0' });
     await page.goto('/chat');
 
     const dialog = page.getByRole('dialog', { name: 'Firefly AI Early Access' });
