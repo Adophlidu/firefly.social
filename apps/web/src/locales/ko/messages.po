@@ -422,6 +422,9 @@ msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입
 msgid "Couldn’t load this trader"
 msgstr "이 트레이더를 불러올 수 없습니다"
 
+msgid "Search settings"
+msgstr "설정 검색"
+
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
 msgstr "순위 #{0}"
@@ -3590,9 +3593,6 @@ msgstr "알림"
 
 msgid "Failed to change password."
 msgstr "비밀번호 변경에 실패했습니다."
-
-msgid "Firefly AI"
-msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "공유 이미지 준비에 실패했습니다."

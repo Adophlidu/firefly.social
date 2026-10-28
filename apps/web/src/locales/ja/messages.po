@@ -422,6 +422,9 @@ msgstr "これは読み取り可能なテキストではなく、生の 32 バ�
 msgid "Couldn’t load this trader"
 msgstr "このトレーダーを読み込めませんでした"
 
+msgid "Search settings"
+msgstr "設定を検索"
+
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
 msgstr "ランキング #{0}"
@@ -3590,9 +3593,6 @@ msgstr "通知"
 
 msgid "Failed to change password."
 msgstr "パスワードの変更に失敗しました。"
-
-msgid "Firefly AI"
-msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "共有画像の準備に失敗しました。"

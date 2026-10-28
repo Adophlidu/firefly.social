@@ -5,10 +5,12 @@ import { BrainIcon } from '@dimensiondev/icons/BrainIcon';
 import { GaugeIcon } from '@dimensiondev/icons/GaugeIcon';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
+import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { cn } from '@dimensiondev/utils/cn';
 import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -266,22 +268,27 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
     onOpenSession,
     onDeleteSession,
 }: ChatSettingsModalProps) {
+    const { t } = useLingui();
     const { data, error, isLoading, refetch } = useAiQuota();
     const [isRedeemOpen, setIsRedeemOpen] = useState(false);
     const [section, setSection] = useState<SettingsSection>('usage');
+    const [query, setQuery] = useState('');
 
     useEffect(() => {
         if (!open) return;
         setSection('usage');
+        setQuery('');
         void invalidateAiQuota();
     }, [open]);
 
     const navItems = [
-        { id: 'usage', icon: GaugeIcon, label: <Trans>Usage</Trans> },
-        { id: 'memory', icon: BrainIcon, label: <Trans>Memory</Trans> },
-        { id: 'connections', icon: LinkIcon, label: <Trans>Connections</Trans> },
-        { id: 'privacy', icon: LockIcon, label: <Trans>Privacy</Trans> },
+        { id: 'usage', icon: GaugeIcon, label: t`Usage` },
+        { id: 'memory', icon: BrainIcon, label: t`Memory` },
+        { id: 'connections', icon: LinkIcon, label: t`Connections` },
+        { id: 'privacy', icon: LockIcon, label: t`Privacy` },
     ] as const;
+    const keyword = query.trim().toLowerCase();
+    const visibleNavItems = keyword ? navItems.filter(({ label }) => label.toLowerCase().includes(keyword)) : navItems;
 
     return (
         <>
@@ -295,10 +302,18 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
             >
                 <div className="relative flex flex-col border-t border-line text-left md:h-[560px] md:flex-row">
                     <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-line p-3 md:w-52 md:flex-col md:border-b-0 md:border-r">
-                        <span className="hidden px-3 pb-1 pt-2 text-sm text-second md:block">
-                            <Trans>Firefly AI</Trans>
-                        </span>
-                        {navItems.map(({ id, icon: Icon, label }) => (
+                        <div className="mb-1 hidden h-10 shrink-0 items-center rounded-xl bg-lightBg px-3 text-main md:flex">
+                            <SearchIcon width={18} height={18} className="shrink-0" />
+                            <SearchInput
+                                className="h-8"
+                                aria-label={t`Search settings`}
+                                placeholder={t`Search`}
+                                value={query}
+                                onChange={(ev) => setQuery(ev.currentTarget.value)}
+                                onClear={() => setQuery('')}
+                            />
+                        </div>
+                        {visibleNavItems.map(({ id, icon: Icon, label }) => (
                             <button
                                 key={id}
                                 type="button"

@@ -422,6 +422,9 @@ msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无�
 msgid "Couldn’t load this trader"
 msgstr "无法加载此交易者"
 
+msgid "Search settings"
+msgstr "搜索设置"
+
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
 msgstr "排名 #{0}"
@@ -3590,9 +3593,6 @@ msgstr "通知"
 
 msgid "Failed to change password."
 msgstr "修改密码失败。"
-
-msgid "Firefly AI"
-msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "分享图片准备失败。"

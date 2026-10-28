@@ -425,6 +425,9 @@ msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it 
 msgid "Couldn’t load this trader"
 msgstr "Couldn’t load this trader"
 
+msgid "Search settings"
+msgstr "Search settings"
+
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
 msgstr "Rank #{0}"
@@ -3612,9 +3615,6 @@ msgstr "Notifications"
 
 msgid "Failed to change password."
 msgstr "Failed to change password."
-
-msgid "Firefly AI"
-msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "Failed to prepare the share image."

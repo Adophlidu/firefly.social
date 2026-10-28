@@ -422,6 +422,9 @@ msgstr "這是一個無法閱讀的 32 位元組雜湊，不是可讀文字。�
 msgid "Couldn’t load this trader"
 msgstr "無法載入此交易者"
 
+msgid "Search settings"
+msgstr "搜尋設定"
+
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
 msgstr "排名 #{0}"
@@ -3590,9 +3593,6 @@ msgstr "通知"
 
 msgid "Failed to change password."
 msgstr "變更密碼失敗。"
-
-msgid "Firefly AI"
-msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "分享圖片準備失敗。"
