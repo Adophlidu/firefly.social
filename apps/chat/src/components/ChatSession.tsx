@@ -779,7 +779,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const headerTextButtonClassName =
         'flex items-center gap-2 rounded-full px-3 py-1.5 text-medium font-bold leading-[22px] text-main hover:bg-lightBg';
-    // Settings live host-side; a standalone load has no host to open them.
+    // Settings live host-side; a standalone load has no host to open them. Shown on the blank chat only.
     const settingsButton = embedded ? (
         <button type="button" className={headerTextButtonClassName} onClick={requestHostOpenSettings}>
             <SettingsIcon width={20} height={20} />
@@ -858,7 +858,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                     onClick={handleShare}
                                 />
                             )}
-                            {settingsButton}
                             <IconButton
                                 icon={EditSquareIcon}
                                 label={t`New chat`}
