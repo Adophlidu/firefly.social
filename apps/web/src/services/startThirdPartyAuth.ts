@@ -8,7 +8,7 @@ import { queryClient } from '#/configs/queryClient.js';
 import { openAndWaitForCloseLoginModal } from '#/controllers/openLoginModal.js';
 import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
 import { getTelegramLoginUrl } from '#/providers/firefly/auth/getTelegramLoginUrl.js';
-import { rememberSignupReturnStep } from '#/services/resolveSignupReturnPath.js';
+import { rememberAuthReturnPath, rememberSignupReturnStep } from '#/services/resolveSignupReturnPath.js';
 
 interface StartThirdPartyAuthOptions {
     /**
@@ -16,6 +16,8 @@ interface StartThirdPartyAuthOptions {
      * (Telegram). Google and Apple return to the current URL on their own.
      */
     returnStep?: SignupStep;
+    /** Any other page to come back to after a Telegram login; wins over `returnStep`. */
+    returnPath?: string;
     /** hide the back button of the email login modal */
     noBackButton?: boolean;
 }
@@ -29,7 +31,8 @@ export async function startThirdPartyAuth(source: ThirdPartySource, options?: St
         case Source.Telegram: {
             const url = await getTelegramLoginUrl();
             if (!url) return;
-            rememberSignupReturnStep(options?.returnStep);
+            if (options?.returnPath) rememberAuthReturnPath(options.returnPath);
+            else rememberSignupReturnStep(options?.returnStep);
             location.href = url;
             return;
         }

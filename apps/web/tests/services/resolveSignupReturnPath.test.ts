@@ -3,7 +3,11 @@
 import { PageRoute, SignupStep } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, test } from 'vitest';
 
-import { rememberSignupReturnStep, resolveSignupReturnPath } from '#/services/resolveSignupReturnPath.js';
+import {
+    rememberAuthReturnPath,
+    rememberSignupReturnStep,
+    resolveSignupReturnPath,
+} from '#/services/resolveSignupReturnPath.js';
 import { useSignupFlowStore } from '#/store/useSignupFlowStore.js';
 
 describe('resolveSignupReturnPath', () => {
@@ -33,6 +37,13 @@ describe('resolveSignupReturnPath', () => {
         rememberSignupReturnStep(SignupStep.ConnectAccounts);
 
         expect(resolveSignupReturnPath()).toBe('/signup?step=connect_accounts&next=%2Fposts%3Ftab%3Dnfts');
+    });
+
+    test('returns once to a page outside /signup', () => {
+        rememberAuthReturnPath('/chat/wrun_01?x=1');
+
+        expect(resolveSignupReturnPath()).toBe('/chat/wrun_01?x=1');
+        expect(resolveSignupReturnPath()).toBe(PageRoute.Home);
     });
 
     test('forgets a remembered step when the next login has none', () => {

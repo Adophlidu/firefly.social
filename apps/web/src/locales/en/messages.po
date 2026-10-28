@@ -407,6 +407,9 @@ msgstr "{0} listening"
 msgid "No trades found"
 msgstr "No trades found"
 
+msgid "Failed to load the connection."
+msgstr "Failed to load the connection."
+
 msgid "Expand"
 msgstr "Expand"
 
@@ -1220,6 +1223,9 @@ msgstr "Ensure the pair code matches"
 msgid "Report submitted"
 msgstr "Report submitted"
 
+msgid "Key"
+msgstr "Key"
+
 msgid "Username"
 msgstr "Username"
 
@@ -1425,6 +1431,9 @@ msgstr "Retry Stream"
 
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "This event has ended. Stay tuned for what's next!"
+
+msgid "Use lowercase letters, numbers, dots, dashes or underscores."
+msgstr "Use lowercase letters, numbers, dots, dashes or underscores."
 
 msgid "Top 11-20"
 msgstr "Top 11-20"
@@ -2682,6 +2691,9 @@ msgstr "Using {count} tools"
 msgid "Making 1 on-chain lookup"
 msgstr "Making 1 on-chain lookup"
 
+msgid "Edit"
+msgstr "Edit"
+
 msgid "View More"
 msgstr "View More"
 
@@ -3585,6 +3597,9 @@ msgstr "Select Market"
 msgid "Thought briefly"
 msgstr "Thought briefly"
 
+msgid "What Firefly AI should remember"
+msgstr "What Firefly AI should remember"
+
 msgid "Attach"
 msgstr "Attach"
 
@@ -4025,6 +4040,9 @@ msgstr "Sign Decoded"
 msgid "Write File"
 msgstr "Write File"
 
+msgid "Connect Telegram to chat with Firefly AI there. Telegram and web share your memory and usage, but keep separate conversations."
+msgstr "Connect Telegram to chat with Firefly AI there. Telegram and web share your memory and usage, but keep separate conversations."
+
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -4046,6 +4064,9 @@ msgstr "Order C"
 
 msgid "Order B"
 msgstr "Order B"
+
+msgid "Failed to connect Telegram"
+msgstr "Failed to connect Telegram"
 
 #. placeholder {0}: Math.floor(span / YEAR_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+year%7D+other+%7B%23+years%7D%7D&pluralize_on=0
@@ -4738,6 +4759,9 @@ msgstr "Connect the required social profile to select."
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 
+msgid "Add memory"
+msgstr "Add memory"
+
 msgid "Hide token"
 msgstr "Hide token"
 
@@ -5059,6 +5083,9 @@ msgstr "Just now"
 #. placeholder {0}: m[1]
 msgid "Game {0}"
 msgstr "Game {0}"
+
+msgid "Failed to load memories."
+msgstr "Failed to load memories."
 
 msgid "Firefly Rewards"
 msgstr "Firefly Rewards"
@@ -5677,6 +5704,9 @@ msgstr "Invalid price increment."
 msgid "Reposts"
 msgstr "Reposts"
 
+msgid "Firefly AI hasn't remembered anything about you yet."
+msgstr "Firefly AI hasn't remembered anything about you yet."
+
 msgid "Edit 1 file"
 msgstr "Edit 1 file"
 
@@ -5789,6 +5819,9 @@ msgstr "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>@{2}</2> on {3}"
 msgid "What is driving its price lately?"
 msgstr "What is driving its price lately?"
 
+msgid "Not connected"
+msgstr "Not connected"
+
 msgid "Follow Back"
 msgstr "Follow Back"
 
@@ -5815,6 +5848,9 @@ msgstr "Failed to read avatar file, please try again."
 
 msgid "My Accounts"
 msgstr "My Accounts"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "Champion"
 msgstr "Champion"
@@ -6300,6 +6336,9 @@ msgstr "Status"
 msgid "Pending"
 msgstr "Pending"
 
+msgid "What Firefly AI remembers about you across conversations. Changes apply from your next message."
+msgstr "What Firefly AI remembers about you across conversations. Changes apply from your next message."
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "Only people followed by the author can comment on this post."
 
@@ -6488,6 +6527,9 @@ msgstr "Total amount"
 
 msgid "Invalid signer key"
 msgstr "Invalid signer key"
+
+msgid "Memory"
+msgstr "Memory"
 
 msgid "Unmuted {walletHandle}."
 msgstr "Unmuted {walletHandle}."
@@ -6907,6 +6949,9 @@ msgstr "Map Winner"
 #. placeholder {0}: channel.name
 msgid "Left #{0} on {sourceName}"
 msgstr "Left #{0} on {sourceName}"
+
+msgid "Memory is full. Delete one to add another."
+msgstr "Memory is full. Delete one to add another."
 
 msgid "Translating..."
 msgstr "Translating..."

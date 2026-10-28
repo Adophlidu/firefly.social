@@ -1,0 +1,32 @@
+import { FireflyAuthClient } from '@dimensiondev/auth';
+
+// Called straight against the eve backend from the browser (same as apps/chat's
+// src/lib/api.ts), not through an apps/web proxy route: the eve `/api/*` channel
+// allows this origin in EVE_ALLOWED_ORIGINS and echoes CORS for GET/PUT/DELETE
+// with authorization + content-type, so a direct call needs no server hop.
+const EVE_HOST = process.env.NEXT_PUBLIC_EVE_HOST ?? 'https://dev-agent.firefly.land';
+
+// A separate client instance from apps/chat's own (and from apps/web's SessionHolder),
+// same pattern already used in ChatSessionsApi: `mode: 'web'` reads the shared
+// `firefly-state` localStorage session used across every firefly.social/* sub-site.
+const fireflyAuthClient = new FireflyAuthClient({ mode: 'web' });
+
+async function getAuthHeaders(): Promise<Record<string, string>> {
+    const token = await fireflyAuthClient.getAccessToken();
+    return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+type ApiResult<T> = { ok: true } & T;
+
+/** Fetches an eve `/api/*` route as the signed-in Firefly user; `{ ok: false }` throws its `error`. */
+export async function eveApiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+    const headers = await getAuthHeaders();
+    const response = await fetch(`${EVE_HOST}${path}`, {
+        ...init,
+        headers: { ...headers, ...init?.headers, ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },
+    });
+
+    const body = (await response.json()) as ApiResult<T> | { ok: false; error: string };
+    if (!body.ok) throw new Error(body.error);
+    return body as ApiResult<T>;
+}

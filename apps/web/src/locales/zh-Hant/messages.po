@@ -404,6 +404,9 @@ msgstr "{0} 位正在收聽"
 msgid "No trades found"
 msgstr "未找到交易紀錄"
 
+msgid "Failed to load the connection."
+msgstr "無法載入連接狀態。"
+
 msgid "Expand"
 msgstr "展開"
 
@@ -1212,6 +1215,9 @@ msgstr "請確保配對碼一致"
 msgid "Report submitted"
 msgstr "已檢舉"
 
+msgid "Key"
+msgstr "鍵"
+
 msgid "Username"
 msgstr "用戶名"
 
@@ -1416,6 +1422,9 @@ msgstr "重試"
 
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "此活動已結束。敬請期待後續動向！"
+
+msgid "Use lowercase letters, numbers, dots, dashes or underscores."
+msgstr "只能使用小寫字母、數字、點、連字號或底線。"
 
 msgid "Top 11-20"
 msgstr "前 11-20"
@@ -2667,6 +2676,9 @@ msgstr "正在使用 {count} 個工具"
 msgid "Making 1 on-chain lookup"
 msgstr "正在查詢 1 次鏈上資料"
 
+msgid "Edit"
+msgstr "編輯"
+
 msgid "View More"
 msgstr "查看更多"
 
@@ -3563,6 +3575,9 @@ msgstr "選擇市場"
 msgid "Thought briefly"
 msgstr "短暫思考"
 
+msgid "What Firefly AI should remember"
+msgstr "希望 Firefly AI 記住的內容"
+
 msgid "Attach"
 msgstr "新增附件"
 
@@ -4001,6 +4016,9 @@ msgstr "卦象解讀"
 msgid "Write File"
 msgstr "寫入檔案"
 
+msgid "Connect Telegram to chat with Firefly AI there. Telegram and web share your memory and usage, but keep separate conversations."
+msgstr "連接 Telegram 後即可在 Telegram 中與 Firefly AI 對話。Telegram 與網頁共享記憶和用量，但對話彼此獨立。"
+
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -4021,6 +4039,9 @@ msgstr "訂單 C"
 
 msgid "Order B"
 msgstr "訂單 B"
+
+msgid "Failed to connect Telegram"
+msgstr "連接 Telegram 失敗"
 
 #. placeholder {0}: Math.floor(span / YEAR_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+year%7D+other+%7B%23+years%7D%7D&pluralize_on=0
@@ -4709,6 +4730,9 @@ msgstr "連接所需的社交帳號以進行選擇"
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "創建紅包 24 小時後可撤回未領取數額。"
 
+msgid "Add memory"
+msgstr "新增記憶"
+
 msgid "Hide token"
 msgstr "隱藏代幣"
 
@@ -5027,6 +5051,9 @@ msgstr "剛剛"
 #. placeholder {0}: m[1]
 msgid "Game {0}"
 msgstr "第 {0} 局"
+
+msgid "Failed to load memories."
+msgstr "無法載入記憶。"
 
 msgid "Firefly Rewards"
 msgstr "Firefly 獎勵"
@@ -5641,6 +5668,9 @@ msgstr "價格精度無效。"
 msgid "Reposts"
 msgstr "轉發"
 
+msgid "Firefly AI hasn't remembered anything about you yet."
+msgstr "Firefly AI 還沒有記住關於你的任何內容。"
+
 msgid "Edit 1 file"
 msgstr "編輯了 1 個檔案"
 
@@ -5753,6 +5783,9 @@ msgstr "在 {3} 上回覆 <0>@{0}</0>、<1>@{1}</1> 及 <2>其他{2}人</2>"
 msgid "What is driving its price lately?"
 msgstr "最近是什麼在推動它的價格？"
 
+msgid "Not connected"
+msgstr "未連接"
+
 msgid "Follow Back"
 msgstr "回追"
 
@@ -5779,6 +5812,9 @@ msgstr "頭像讀取失敗，請重試"
 
 msgid "My Accounts"
 msgstr "我的帳戶"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "Champion"
 msgstr "冠軍"
@@ -6263,6 +6299,9 @@ msgstr "狀態"
 msgid "Pending"
 msgstr "待定中"
 
+msgid "What Firefly AI remembers about you across conversations. Changes apply from your next message."
+msgstr "Firefly AI 在各個對話中記住的關於你的資訊。修改會從你的下一則訊息開始生效。"
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "只有作者追蹤的人才能回覆此貼文。"
 
@@ -6451,6 +6490,9 @@ msgstr "總數額"
 
 msgid "Invalid signer key"
 msgstr "簽名金鑰無效"
+
+msgid "Memory"
+msgstr "記憶"
 
 msgid "Unmuted {walletHandle}."
 msgstr "已取消隱藏 @{walletHandle} 。"
@@ -6868,6 +6910,9 @@ msgstr "地圖勝者"
 #. placeholder {0}: channel.name
 msgid "Left #{0} on {sourceName}"
 msgstr "在 {sourceName} 退出了 #{0}"
+
+msgid "Memory is full. Delete one to add another."
+msgstr "記憶已滿。請先刪除一則再新增。"
 
 msgid "Translating..."
 msgstr "正在翻譯..."

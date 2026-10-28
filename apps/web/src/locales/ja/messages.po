@@ -404,6 +404,9 @@ msgstr "{0} 人が聴いています"
 msgid "No trades found"
 msgstr "取引が見つかりません"
 
+msgid "Failed to load the connection."
+msgstr "接続情報を読み込めませんでした。"
+
 msgid "Expand"
 msgstr "展開"
 
@@ -1212,6 +1215,9 @@ msgstr "ペアコードが一致していることを確認してください"
 msgid "Report submitted"
 msgstr "報告を送信しました"
 
+msgid "Key"
+msgstr "キー"
+
 msgid "Username"
 msgstr "ユーザー名"
 
@@ -1416,6 +1422,9 @@ msgstr "ストリームを再試行"
 
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "このイベントは終了しました。次のイベントをお楽しみに！"
+
+msgid "Use lowercase letters, numbers, dots, dashes or underscores."
+msgstr "小文字、数字、ドット、ハイフン、アンダースコアのみ使用できます。"
 
 msgid "Top 11-20"
 msgstr "11〜20 位"
@@ -2667,6 +2676,9 @@ msgstr "ツールを {count} 件使用中"
 msgid "Making 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行中"
 
+msgid "Edit"
+msgstr "編集"
+
 msgid "View More"
 msgstr "もっと見る"
 
@@ -3563,6 +3575,9 @@ msgstr "市場を選択"
 msgid "Thought briefly"
 msgstr "短く思考"
 
+msgid "What Firefly AI should remember"
+msgstr "Firefly AI に覚えてほしいこと"
+
 msgid "Attach"
 msgstr "添付"
 
@@ -4001,6 +4016,9 @@ msgstr "サイン解読"
 msgid "Write File"
 msgstr "ファイルを書き込み"
 
+msgid "Connect Telegram to chat with Firefly AI there. Telegram and web share your memory and usage, but keep separate conversations."
+msgstr "Telegram を連携すると、Telegram でも Firefly AI とチャットできます。Telegram とウェブでメモリと使用量は共有されますが、会話は別々です。"
+
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -4021,6 +4039,9 @@ msgstr "注文 C"
 
 msgid "Order B"
 msgstr "注文 B"
+
+msgid "Failed to connect Telegram"
+msgstr "Telegram を連携できませんでした"
 
 #. placeholder {0}: Math.floor(span / YEAR_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+year%7D+other+%7B%23+years%7D%7D&pluralize_on=0
@@ -4709,6 +4730,9 @@ msgstr "選択するには必要なソーシャルプロフィールを接続し
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "このラッキードロップを作成して 24 時間後、未受け取りの金額を引き出せます。"
 
+msgid "Add memory"
+msgstr "メモリを追加"
+
 msgid "Hide token"
 msgstr "トークンを非表示"
 
@@ -5027,6 +5051,9 @@ msgstr "たった今"
 #. placeholder {0}: m[1]
 msgid "Game {0}"
 msgstr "ゲーム {0}"
+
+msgid "Failed to load memories."
+msgstr "メモリを読み込めませんでした。"
 
 msgid "Firefly Rewards"
 msgstr "Firefly リワード"
@@ -5641,6 +5668,9 @@ msgstr "価格の刻み幅が無効です。"
 msgid "Reposts"
 msgstr "リポスト"
 
+msgid "Firefly AI hasn't remembered anything about you yet."
+msgstr "Firefly AI はまだあなたについて何も覚えていません。"
+
 msgid "Edit 1 file"
 msgstr "1 件のファイルを編集"
 
@@ -5753,6 +5783,9 @@ msgstr "{3} で <0>@{0}</0>、<1>@{1}</1>、<2>@{2}</2> に返信中"
 msgid "What is driving its price lately?"
 msgstr "最近の価格の動きの要因は？"
 
+msgid "Not connected"
+msgstr "未連携"
+
 msgid "Follow Back"
 msgstr "フォローバック"
 
@@ -5779,6 +5812,9 @@ msgstr "アバターファイルの読み込みに失敗しました。もう一
 
 msgid "My Accounts"
 msgstr "マイアカウント"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "Champion"
 msgstr "優勝"
@@ -6263,6 +6299,9 @@ msgstr "ステータス"
 msgid "Pending"
 msgstr "保留中"
 
+msgid "What Firefly AI remembers about you across conversations. Changes apply from your next message."
+msgstr "Firefly AI が会話をまたいで覚えているあなたの情報です。変更は次のメッセージから反映されます。"
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "作者がフォローしている人のみがこの投稿にコメントできます。"
 
@@ -6451,6 +6490,9 @@ msgstr "総額"
 
 msgid "Invalid signer key"
 msgstr "無効な署名キー"
+
+msgid "Memory"
+msgstr "メモリ"
 
 msgid "Unmuted {walletHandle}."
 msgstr "{walletHandle} のミュートを解除しました。"
@@ -6868,6 +6910,9 @@ msgstr "マップの勝者"
 #. placeholder {0}: channel.name
 msgid "Left #{0} on {sourceName}"
 msgstr "{sourceName} で #{0} を退出しました"
+
+msgid "Memory is full. Delete one to add another."
+msgstr "メモリがいっぱいです。追加するには 1 件削除してください。"
 
 msgid "Translating..."
 msgstr "翻訳中..."

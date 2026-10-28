@@ -408,6 +408,9 @@ msgstr "{0} oyentes"
 msgid "No trades found"
 msgstr "No se encontraron operaciones"
 
+msgid "Failed to load the connection."
+msgstr "No se pudo cargar la conexión."
+
 msgid "Expand"
 msgstr "Expandir"
 
@@ -1221,6 +1224,9 @@ msgstr "Asegúrese de que el código de emparejamiento coincida"
 msgid "Report submitted"
 msgstr "Informe enviado"
 
+msgid "Key"
+msgstr "Clave"
+
 msgid "Username"
 msgstr "Nombre de usuario"
 
@@ -1426,6 +1432,9 @@ msgstr "Reintentar Transmisión"
 
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "Este evento ha terminado. ¡Mantente atento a lo que sigue!"
+
+msgid "Use lowercase letters, numbers, dots, dashes or underscores."
+msgstr "Usa letras minúsculas, números, puntos, guiones o guiones bajos."
 
 msgid "Top 11-20"
 msgstr "Top 11-20"
@@ -2683,6 +2692,9 @@ msgstr "Usando {count} herramientas"
 msgid "Making 1 on-chain lookup"
 msgstr "Consultando 1 dato on-chain"
 
+msgid "Edit"
+msgstr "Editar"
+
 msgid "View More"
 msgstr "Ver Más"
 
@@ -3586,6 +3598,9 @@ msgstr "Seleccionar mercado"
 msgid "Thought briefly"
 msgstr "Pensó brevemente"
 
+msgid "What Firefly AI should remember"
+msgstr "Lo que Firefly AI debe recordar"
+
 msgid "Attach"
 msgstr "Adjuntar"
 
@@ -4026,6 +4041,9 @@ msgstr "Signo revelado"
 msgid "Write File"
 msgstr "Escribir archivo"
 
+msgid "Connect Telegram to chat with Firefly AI there. Telegram and web share your memory and usage, but keep separate conversations."
+msgstr "Conecta Telegram para chatear allí con Firefly AI. Telegram y la web comparten tu memoria y tu uso, pero las conversaciones son independientes."
+
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -4047,6 +4065,9 @@ msgstr "Orden C"
 
 msgid "Order B"
 msgstr "Orden B"
+
+msgid "Failed to connect Telegram"
+msgstr "No se pudo conectar Telegram"
 
 #. placeholder {0}: Math.floor(span / YEAR_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+year%7D+other+%7B%23+years%7D%7D&pluralize_on=0
@@ -4739,6 +4760,9 @@ msgstr "Conecta el perfil social requerido para seleccionar."
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "Puedes retirar cualquier importe no reclamado 24 horas después de crear este lucky drop."
 
+msgid "Add memory"
+msgstr "Añadir recuerdo"
+
 msgid "Hide token"
 msgstr "Ocultar token"
 
@@ -5060,6 +5084,9 @@ msgstr "Ahora mismo"
 #. placeholder {0}: m[1]
 msgid "Game {0}"
 msgstr "Juego {0}"
+
+msgid "Failed to load memories."
+msgstr "No se pudieron cargar los recuerdos."
 
 msgid "Firefly Rewards"
 msgstr "Recompensas de Firefly"
@@ -5678,6 +5705,9 @@ msgstr "Incremento de precio no válido."
 msgid "Reposts"
 msgstr "Republicaciones"
 
+msgid "Firefly AI hasn't remembered anything about you yet."
+msgstr "Firefly AI todavía no recuerda nada sobre ti."
+
 msgid "Edit 1 file"
 msgstr "Editar 1 archivo"
 
@@ -5790,6 +5820,9 @@ msgstr "Respondiendo a <0>@{0}</0>, <1>@{1}</1> y <2>@{2}</2> en {3}"
 msgid "What is driving its price lately?"
 msgstr "¿Qué está impulsando su precio últimamente?"
 
+msgid "Not connected"
+msgstr "No conectado"
+
 msgid "Follow Back"
 msgstr "Seguir de vuelta"
 
@@ -5816,6 +5849,9 @@ msgstr "No se pudo leer el archivo del avatar. Vuelva a intentarlo."
 
 msgid "My Accounts"
 msgstr "Mis Cuentas"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "Champion"
 msgstr "Campeón"
@@ -6301,6 +6337,9 @@ msgstr "Estado"
 msgid "Pending"
 msgstr "Pendiente"
 
+msgid "What Firefly AI remembers about you across conversations. Changes apply from your next message."
+msgstr "Lo que Firefly AI recuerda de ti entre conversaciones. Los cambios se aplican desde tu próximo mensaje."
+
 msgid "Only people followed by the author can comment on this post."
 msgstr "Solo las personas a las que sigue el autor pueden comentar esta publicación."
 
@@ -6489,6 +6528,9 @@ msgstr "Monto total"
 
 msgid "Invalid signer key"
 msgstr "Clave del firmante inválida"
+
+msgid "Memory"
+msgstr "Memoria"
 
 msgid "Unmuted {walletHandle}."
 msgstr "Se quitó el silencio a {walletHandle}."
@@ -6908,6 +6950,9 @@ msgstr "Ganador del mapa"
 #. placeholder {0}: channel.name
 msgid "Left #{0} on {sourceName}"
 msgstr "Saliste de #{0} en {sourceName}"
+
+msgid "Memory is full. Delete one to add another."
+msgstr "La memoria está llena. Elimina un recuerdo para añadir otro."
 
 msgid "Translating..."
 msgstr "Traduciendo..."

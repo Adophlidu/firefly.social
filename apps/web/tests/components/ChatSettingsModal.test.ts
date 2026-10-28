@@ -24,6 +24,8 @@ vi.mock('@dimensiondev/ui/Modal', () => ({
 vi.mock('#/components/ChatRedeemCodeModal.js', () => ({
     ChatRedeemCodeModal: ({ open }: { open: boolean }) => (open ? 'redeem-open' : null),
 }));
+vi.mock('#/components/ChatMemorySettings.js', () => ({ ChatMemorySettings: () => 'memory-section' }));
+vi.mock('#/components/ChatTelegramSettings.js', () => ({ ChatTelegramSettings: () => 'telegram-section' }));
 vi.mock('#/hooks/useChatAccess.js', () => ({ useAiQuota: () => quota, invalidateAiQuota }));
 vi.mock('#/components/ChatCredentialsPanel.js', () => ({ ChatCredentialsPanel: () => 'credentials-panel' }));
 
@@ -74,5 +76,21 @@ describe('ChatSettingsModal', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Usage' }));
         expect(screen.queryByText('credentials-panel')).toBeNull();
+    });
+
+    test('switches between the usage, memory and Telegram sections', () => {
+        renderModal();
+        expect(screen.queryByText('memory-section')).toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Memory' }));
+        expect(screen.getByText('memory-section')).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Memory' }).getAttribute('aria-current')).toBe('page');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Telegram' }));
+        expect(screen.getByText('telegram-section')).toBeTruthy();
+        expect(screen.queryByText('memory-section')).toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Usage' }));
+        expect(screen.getByRole('button', { name: 'Redeem' })).toBeTruthy();
     });
 });

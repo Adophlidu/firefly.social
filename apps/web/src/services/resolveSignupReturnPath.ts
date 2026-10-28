@@ -19,6 +19,11 @@ export function rememberSignupReturnStep(step: SignupStep | undefined) {
     useSignupFlowStore.getState().setReturnPath(`${PageRoute.Signup}?${params.toString()}`);
 }
 
+/** Remember any same-site page (e.g. /chat) for a redirect-based login to come back to. */
+export function rememberAuthReturnPath(path: string) {
+    useSignupFlowStore.getState().setReturnPath(path);
+}
+
 /**
  * Where such a login lands afterwards: back into the /signup step it left, or
  * `fallback` (home by default). Consumes the stored path so a later unrelated

@@ -3,6 +3,8 @@
 import { ChartBarIcon } from '@dimensiondev/icons/ChartBarIcon';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
+import { LightbulbIcon } from '@dimensiondev/icons/LightbulbIcon';
+import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -12,7 +14,9 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
 import { ChatCredentialsPanel } from '#/components/ChatCredentialsPanel.js';
+import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeModal } from '#/components/ChatRedeemCodeModal.js';
+import { ChatTelegramSettings } from '#/components/ChatTelegramSettings.js';
 import { type AiQuota, resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
 import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 
@@ -21,7 +25,7 @@ interface ChatSettingsModalProps {
     onClose: () => void;
 }
 
-type SettingsSection = 'usage' | 'api-keys';
+type SettingsSection = 'usage' | 'memory' | 'telegram' | 'api-keys';
 
 const navItemClassName =
     'flex h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-left text-medium font-medium text-main hover:bg-lightBg';
@@ -94,6 +98,13 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({ open, onClose
         void invalidateAiQuota();
     }, [open]);
 
+    const navItems = [
+        { id: 'usage', icon: ChartBarIcon, label: <Trans>Usage</Trans> },
+        { id: 'memory', icon: LightbulbIcon, label: <Trans>Memory</Trans> },
+        { id: 'telegram', icon: SendIcon, label: <Trans>Telegram</Trans> },
+        { id: 'api-keys', icon: KeyIcon, label: <Trans>API keys</Trans> },
+    ] as const;
+
     return (
         <>
             <Modal
@@ -109,27 +120,29 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({ open, onClose
                         <span className="hidden px-3 pb-1 pt-2 text-sm text-second md:block">
                             <Trans>Firefly AI</Trans>
                         </span>
-                        <button
-                            type="button"
-                            aria-current={section === 'usage' ? 'page' : undefined}
-                            className={cn(navItemClassName, section === 'usage' ? 'bg-lightBg' : null)}
-                            onClick={() => setSection('usage')}
-                        >
-                            <ChartBarIcon width={18} height={18} aria-hidden />
-                            <Trans>Usage</Trans>
-                        </button>
-                        <button
-                            type="button"
-                            aria-current={section === 'api-keys' ? 'page' : undefined}
-                            className={cn(navItemClassName, section === 'api-keys' ? 'bg-lightBg' : null)}
-                            onClick={() => setSection('api-keys')}
-                        >
-                            <KeyIcon width={18} height={18} aria-hidden />
-                            <Trans>API keys</Trans>
-                        </button>
+                        {navItems.map(({ id, icon: Icon, label }) => (
+                            <button
+                                key={id}
+                                type="button"
+                                aria-current={section === id ? 'page' : undefined}
+                                className={cn(navItemClassName, { 'bg-lightBg': section === id })}
+                                onClick={() => setSection(id)}
+                            >
+                                <Icon width={18} height={18} aria-hidden />
+                                {label}
+                            </button>
+                        ))}
                     </nav>
 
-                    {section === 'api-keys' ? (
+                    {section === 'memory' ? (
+                        <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                            <ChatMemorySettings />
+                        </section>
+                    ) : section === 'telegram' ? (
+                        <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                            <ChatTelegramSettings />
+                        </section>
+                    ) : section === 'api-keys' ? (
                         <section className="flex min-w-0 flex-1 flex-col overflow-y-auto px-6 py-5">
                             <ChatCredentialsPanel
                                 active={open}
