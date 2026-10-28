@@ -2,23 +2,19 @@
 
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { ChartBarIcon } from '@dimensiondev/icons/ChartBarIcon';
-import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
-import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
 import { LightbulbIcon } from '@dimensiondev/icons/LightbulbIcon';
-import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
 import { ChatArchivedSessions } from '#/components/ChatArchivedSessions.js';
-import { ChatCredentialsPanel } from '#/components/ChatCredentialsPanel.js';
+import { ChatConnectionsSettings } from '#/components/ChatConnectionsSettings.js';
 import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeModal } from '#/components/ChatRedeemCodeModal.js';
-import { ChatTelegramSettings } from '#/components/ChatTelegramSettings.js';
 import { type AiQuota, resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
 import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 
@@ -30,7 +26,7 @@ interface ChatSettingsModalProps {
     onDeleteSession: (sessionId: string) => void;
 }
 
-type SettingsSection = 'usage' | 'memory' | 'telegram' | 'api-keys' | 'archived';
+type SettingsSection = 'usage' | 'memory' | 'connections' | 'archived';
 
 const navItemClassName =
     'flex h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-left text-medium font-medium text-main hover:bg-lightBg';
@@ -98,7 +94,6 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
     onOpenSession,
     onDeleteSession,
 }: ChatSettingsModalProps) {
-    const { t } = useLingui();
     const { data, error, isLoading, refetch } = useAiQuota();
     const [isRedeemOpen, setIsRedeemOpen] = useState(false);
     const [section, setSection] = useState<SettingsSection>('usage');
@@ -112,8 +107,7 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
     const navItems = [
         { id: 'usage', icon: ChartBarIcon, label: <Trans>Usage</Trans> },
         { id: 'memory', icon: LightbulbIcon, label: <Trans>Memory</Trans> },
-        { id: 'telegram', icon: SendIcon, label: <Trans>Telegram</Trans> },
-        { id: 'api-keys', icon: KeyIcon, label: <Trans>API keys</Trans> },
+        { id: 'connections', icon: LinkIcon, label: <Trans>Connections</Trans> },
         { id: 'archived', icon: ArchiveIcon, label: <Trans>Archived chats</Trans> },
     ] as const;
 
@@ -127,7 +121,7 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                 className="w-[720px] max-w-[calc(100vw-32px)]"
                 panelClassName="p-0"
             >
-                <div className="flex flex-col border-t border-line text-left md:h-[440px] md:flex-row">
+                <div className="relative flex flex-col border-t border-line text-left md:h-[440px] md:flex-row">
                     <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-line p-3 md:w-52 md:flex-col md:border-b-0 md:border-r">
                         <span className="hidden px-3 pb-1 pt-2 text-sm text-second md:block">
                             <Trans>Firefly AI</Trans>
@@ -162,29 +156,9 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                         <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
                             <ChatMemorySettings />
                         </section>
-                    ) : section === 'telegram' ? (
+                    ) : section === 'connections' ? (
                         <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
-                            <ChatTelegramSettings />
-                        </section>
-                    ) : section === 'api-keys' ? (
-                        <section className="flex min-w-0 flex-1 flex-col overflow-y-auto px-6 py-5">
-                            <ChatCredentialsPanel
-                                active={open}
-                                bodyClassName="mt-3 flex flex-col"
-                                renderHeader={({ title, onBack }) => (
-                                    <div className="flex items-center gap-2">
-                                        {onBack ? (
-                                            <IconButton
-                                                icon={ChevronLeftIcon}
-                                                label={t`Back`}
-                                                className="-ml-1.5 text-main"
-                                                onClick={onBack}
-                                            />
-                                        ) : null}
-                                        <h3 className="text-base font-bold text-main">{title}</h3>
-                                    </div>
-                                )}
-                            />
+                            <ChatConnectionsSettings />
                         </section>
                     ) : (
                         <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">

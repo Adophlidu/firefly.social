@@ -1,5 +1,6 @@
 'use client';
 
+import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
@@ -142,6 +143,7 @@ const MemoryRow = memo(function MemoryRow({ memory, onEdit }: { memory: ChatMemo
 
 /** The facts the agent keeps about the user, editable without asking the model. */
 export const ChatMemorySettings = memo(function ChatMemorySettings() {
+    const { t } = useLingui();
     const { data, error, isLoading, refetch } = useChatMemories(true);
     // `null` is browsing, `''` is adding, a key is editing that memory.
     const [editing, setEditing] = useState<string | null>(null);
@@ -150,7 +152,7 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
     const isFull = !!data && data.count >= data.limit;
 
     return (
-        <div className="flex flex-col">
+        <div className="flex flex-col pb-12">
             <div className="flex items-center justify-between gap-4">
                 <h3 className="text-base font-bold text-main">
                     <Trans>Memory</Trans>
@@ -198,25 +200,24 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                             <Trans>Firefly AI hasn&apos;t remembered anything about you yet.</Trans>
                         </p>
                     ) : null}
-                    {editing === '' ? (
-                        <MemoryForm onDone={() => setEditing(null)} />
-                    ) : (
-                        <div className="flex flex-col items-start gap-2 pt-3">
-                            <ActionButton
-                                size="sm"
-                                variant="secondary"
-                                disabled={isFull}
-                                onClick={() => setEditing('')}
-                            >
-                                <Trans>Add memory</Trans>
-                            </ActionButton>
-                            {isFull ? (
-                                <span className="text-xs text-second">
-                                    <Trans>Memory is full. Delete one to add another.</Trans>
-                                </span>
-                            ) : null}
-                        </div>
-                    )}
+                    {editing === '' ? <MemoryForm onDone={() => setEditing(null)} /> : null}
+                    {isFull ? (
+                        <span className="pt-3 text-xs text-second">
+                            <Trans>Memory is full. Delete one to add another.</Trans>
+                        </span>
+                    ) : null}
+                    {editing !== '' ? (
+                        // Positioned against ChatSettingsModal's content pane, so it stays put while the list scrolls.
+                        <IconButton
+                            icon={AddIcon}
+                            label={t`Add memory`}
+                            size="lg"
+                            shape="circle"
+                            className="absolute bottom-5 right-6 bg-main text-primaryBottom shadow-lg hover:bg-main/90 active:bg-main/90 disabled:opacity-50"
+                            disabled={isFull}
+                            onClick={() => setEditing('')}
+                        />
+                    ) : null}
                 </>
             )}
         </div>

@@ -3857,6 +3857,9 @@ msgstr "<0>You</0> liked"
 msgid "You have joined the club."
 msgstr "You have joined the club."
 
+msgid "Failed to load API keys."
+msgstr "Failed to load API keys."
+
 msgid "The user canceled the operation."
 msgstr "The user canceled the operation."
 
@@ -4039,9 +4042,6 @@ msgstr "Sign Decoded"
 
 msgid "Write File"
 msgstr "Write File"
-
-msgid "Connect Telegram to chat with Firefly AI there. Telegram and web share your memory and usage, but keep separate conversations."
-msgstr "Connect Telegram to chat with Firefly AI there. Telegram and web share your memory and usage, but keep separate conversations."
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
@@ -4843,6 +4843,9 @@ msgstr "Perps"
 
 msgid "Passed"
 msgstr "Passed"
+
+msgid "Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here shares your memory and usage."
+msgstr "Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here shares your memory and usage."
 
 msgid "Only people you follow"
 msgstr "Only people you follow"
@@ -7487,6 +7490,9 @@ msgstr "Loading..."
 
 msgid "Your session has expired. Please sign in again."
 msgstr "Your session has expired. Please sign in again."
+
+msgid "Connections"
+msgstr "Connections"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "Donated {formattedAmount} {symbol} to DeFiUnited"

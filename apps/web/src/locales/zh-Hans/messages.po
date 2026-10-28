@@ -3833,6 +3833,9 @@ msgstr "<0>你</0> 点赞了"
 msgid "You have joined the club."
 msgstr "你已加入圈子。"
 
+msgid "Failed to load API keys."
+msgstr "API 密钥加载失败。"
+
 msgid "The user canceled the operation."
 msgstr "用户已取消操作。"
 
@@ -4015,9 +4018,6 @@ msgstr "卦象解读"
 
 msgid "Write File"
 msgstr "写入文件"
-
-msgid "Connect Telegram to chat with Firefly AI there. Telegram and web share your memory and usage, but keep separate conversations."
-msgstr "连接 Telegram 后即可在 Telegram 中与 Firefly AI 对话。Telegram 与网页共享记忆和用量，但对话彼此独立。"
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
@@ -4814,6 +4814,9 @@ msgstr "永续"
 
 msgid "Passed"
 msgstr "已通过"
+
+msgid "Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here shares your memory and usage."
+msgstr "在 Telegram 上与 Firefly AI 对话，或连接 API 密钥让它替你操作。这里的所有连接共享你的记忆和用量。"
 
 msgid "Only people you follow"
 msgstr "只有你关注的人"
@@ -7447,6 +7450,9 @@ msgstr "加载中..."
 
 msgid "Your session has expired. Please sign in again."
 msgstr "您的会话已过期。请重新登录。"
+
+msgid "Connections"
+msgstr "连接"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "向 DeFiUnited 捐赠了 {formattedAmount} {symbol}"

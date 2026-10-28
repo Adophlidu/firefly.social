@@ -3833,6 +3833,9 @@ msgstr "<0>회원님</0>이 좋아요함"
 msgid "You have joined the club."
 msgstr "클럽에 참여했습니다."
 
+msgid "Failed to load API keys."
+msgstr "API 키를 불러오지 못했습니다."
+
 msgid "The user canceled the operation."
 msgstr "사용자가 작업을 취소했습니다."
 
@@ -4015,9 +4018,6 @@ msgstr "사인 해독"
 
 msgid "Write File"
 msgstr "파일 쓰기"
-
-msgid "Connect Telegram to chat with Firefly AI there. Telegram and web share your memory and usage, but keep separate conversations."
-msgstr "Telegram을 연결하면 Telegram에서도 Firefly AI와 대화할 수 있습니다. Telegram과 웹은 메모리와 사용량을 공유하지만 대화는 따로 관리됩니다."
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
@@ -4814,6 +4814,9 @@ msgstr "퍼프"
 
 msgid "Passed"
 msgstr "통과"
+
+msgid "Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here shares your memory and usage."
+msgstr "Telegram에서 Firefly AI와 채팅하거나 API 키를 연결해 대신 작업하게 하세요. 여기 있는 모든 항목은 메모리와 사용량을 공유합니다."
 
 msgid "Only people you follow"
 msgstr "팔로우한 사람만"
@@ -7447,6 +7450,9 @@ msgstr "로딩 중..."
 
 msgid "Your session has expired. Please sign in again."
 msgstr "세션이 만료되었습니다. 다시 로그인해 주세요."
+
+msgid "Connections"
+msgstr "연결"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "DeFiUnited에 {formattedAmount} {symbol} 기부함"

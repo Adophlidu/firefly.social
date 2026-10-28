@@ -37,7 +37,7 @@ function fieldLabel(name: string): string {
     return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
-/** The API key list and per-provider connect/disconnect view, shared by ChatCredentialsModal and ChatSettingsModal. */
+/** The API key list and per-provider connect/disconnect view of ChatCredentialsModal. */
 export const ChatCredentialsPanel = memo(function ChatCredentialsPanel({
     active,
     provider,
@@ -134,7 +134,7 @@ interface CredentialDetailProps {
     onDone: () => void;
 }
 
-const CredentialDetail = memo(function CredentialDetail({
+export const CredentialDetail = memo(function CredentialDetail({
     info,
     existing,
     resumeCallback,

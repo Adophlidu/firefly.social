@@ -26,7 +26,7 @@ interface ChatCredentialsModalProps {
  * backdrop covers the real browser viewport — an iframe's own `fixed`
  * positioning can only ever fill its own box. The in-chat credential tool just
  * asks the host to open this (apps/chat's requestHostOpenCredentials); the
- * settings modal renders the same ChatCredentialsPanel inline.
+ * settings modal lists the same providers under Connections.
  */
 export const ChatCredentialsModal = memo(function ChatCredentialsModal({
     open,

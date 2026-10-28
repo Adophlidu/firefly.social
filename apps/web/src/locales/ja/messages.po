@@ -3833,6 +3833,9 @@ msgstr "<0>あなた</0> がいいねしました"
 msgid "You have joined the club."
 msgstr "クラブに参加しました。"
 
+msgid "Failed to load API keys."
+msgstr "APIキーを読み込めませんでした。"
+
 msgid "The user canceled the operation."
 msgstr "ユーザーが操作をキャンセルしました。"
 
@@ -4015,9 +4018,6 @@ msgstr "サイン解読"
 
 msgid "Write File"
 msgstr "ファイルを書き込み"
-
-msgid "Connect Telegram to chat with Firefly AI there. Telegram and web share your memory and usage, but keep separate conversations."
-msgstr "Telegram を連携すると、Telegram でも Firefly AI とチャットできます。Telegram とウェブでメモリと使用量は共有されますが、会話は別々です。"
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
@@ -4814,6 +4814,9 @@ msgstr "パープス"
 
 msgid "Passed"
 msgstr "可決"
+
+msgid "Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here shares your memory and usage."
+msgstr "Telegram で Firefly AI とチャットしたり、API キーを接続して代わりに操作させたりできます。ここにあるものはすべてメモリと使用量を共有します。"
 
 msgid "Only people you follow"
 msgstr "フォローしている人のみ"
@@ -7447,6 +7450,9 @@ msgstr "読み込み中..."
 
 msgid "Your session has expired. Please sign in again."
 msgstr "セッションの有効期限が切れました。もう一度サインインしてください。"
+
+msgid "Connections"
+msgstr "接続"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "DeFiUnitedに{formattedAmount} {symbol}を寄付しました"

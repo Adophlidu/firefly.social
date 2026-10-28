@@ -25,9 +25,10 @@ vi.mock('#/components/ChatRedeemCodeModal.js', () => ({
     ChatRedeemCodeModal: ({ open }: { open: boolean }) => (open ? 'redeem-open' : null),
 }));
 vi.mock('#/components/ChatMemorySettings.js', () => ({ ChatMemorySettings: () => 'memory-section' }));
-vi.mock('#/components/ChatTelegramSettings.js', () => ({ ChatTelegramSettings: () => 'telegram-section' }));
+vi.mock('#/components/ChatConnectionsSettings.js', () => ({
+    ChatConnectionsSettings: () => 'connections-section',
+}));
 vi.mock('#/hooks/useChatAccess.js', () => ({ useAiQuota: () => quota, invalidateAiQuota }));
-vi.mock('#/components/ChatCredentialsPanel.js', () => ({ ChatCredentialsPanel: () => 'credentials-panel' }));
 vi.mock('#/components/ChatArchivedSessions.js', () => ({
     ChatArchivedSessions: ({
         activeSessionId,
@@ -94,19 +95,7 @@ describe('ChatSettingsModal', () => {
         expect(screen.getByText('redeem-open')).toBeTruthy();
     });
 
-    test('lists the API keys in the right pane instead of another modal', () => {
-        renderModal();
-        expect(screen.queryByText('credentials-panel')).toBeNull();
-
-        fireEvent.click(screen.getByRole('button', { name: /API keys/ }));
-        expect(screen.getByText('credentials-panel')).toBeTruthy();
-        expect(screen.queryByText('Invite code')).toBeNull();
-
-        fireEvent.click(screen.getByRole('button', { name: 'Usage' }));
-        expect(screen.queryByText('credentials-panel')).toBeNull();
-    });
-
-    test('switches between the usage, memory and Telegram sections', () => {
+    test('switches between the usage, memory and connections sections', () => {
         renderModal();
         expect(screen.queryByText('memory-section')).toBeNull();
 
@@ -114,8 +103,8 @@ describe('ChatSettingsModal', () => {
         expect(screen.getByText('memory-section')).toBeTruthy();
         expect(screen.getByRole('button', { name: 'Memory' }).getAttribute('aria-current')).toBe('page');
 
-        fireEvent.click(screen.getByRole('button', { name: 'Telegram' }));
-        expect(screen.getByText('telegram-section')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Connections' }));
+        expect(screen.getByText('connections-section')).toBeTruthy();
         expect(screen.queryByText('memory-section')).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Usage' }));
