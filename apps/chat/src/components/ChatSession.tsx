@@ -808,16 +808,20 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         </button>
     ) : null;
 
-    const composer = quotaBlock ? (
+    const quotaNotice = quotaBlock ? (
         <ChatQuotaNotice
             className="max-w-2xl"
             block={quotaBlock}
+            // A blank chat keeps its locked composer with a tip under it; a thread swaps the composer for a card.
+            variant={hasMessages ? 'card' : 'inline'}
             onRedeem={embedded ? () => requestHostOpenSettings('redeem') : undefined}
             onRetry={() => {
                 if (displayError) setDismissedQuotaError(displayError);
             }}
         />
-    ) : (
+    ) : null;
+
+    const composer = (hasMessages ? quotaNotice : null) ?? (
         <ChatInput
             className="max-w-2xl"
             textareaRef={textareaRef}
@@ -825,6 +829,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             filled={hasMessages}
             value={value}
             onChange={setValue}
+            disabled={quotaBlock !== null}
             attachments={attachments}
             onRemoveAttachment={handleRemoveAttachment}
             onAddFiles={handleAddFiles}
@@ -975,7 +980,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     ) : (
                         composer
                     )}
-                    {hasMessages ? null : <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />}
+                    {hasMessages
+                        ? null
+                        : (quotaNotice ?? <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />)}
                 </div>
             </div>
 

@@ -851,6 +851,9 @@ msgstr "Queried {networks} social networks"
 msgid "How USDC supply is distributed across chains."
 msgstr "How USDC supply is distributed across chains."
 
+msgid "You're out of AI credits. <0>Redeem an invite code</0> to keep chatting."
+msgstr "You're out of AI credits. <0>Redeem an invite code</0> to keep chatting."
+
 msgid "Add API key"
 msgstr "Add API key"
 
@@ -1394,9 +1397,6 @@ msgstr "Bio should be at least {extra} characters"
 
 msgid "Fear and Greed"
 msgstr "Fear and Greed"
-
-msgid "Redeem"
-msgstr "Redeem"
 
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "Rank perpetual futures DEXs by open interest (OI)."

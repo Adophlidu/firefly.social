@@ -852,6 +852,9 @@ msgstr "Consultó {networks} redes sociales"
 msgid "How USDC supply is distributed across chains."
 msgstr "Cómo se distribuye el suministro de USDC entre cadenas."
 
+msgid "You're out of AI credits. <0>Redeem an invite code</0> to keep chatting."
+msgstr "Te quedaste sin créditos de IA. <0>Canjea un código de invitación</0> para seguir chateando."
+
 msgid "Add API key"
 msgstr "Añadir clave de API"
 
@@ -865,7 +868,7 @@ msgid "Nonce"
 msgstr "Nonce"
 
 msgid "Try again"
-msgstr "{'zh-Hans': '重试', 'zh-Hant': '重試', 'ja': '再試行', 'ko': '다시 시도', 'es': 'Reintentar'}"
+msgstr "Reintentar"
 
 msgid "Write File"
 msgstr "Escribir archivo"
@@ -889,7 +892,7 @@ msgid "Pinned"
 msgstr "Fijados"
 
 msgid "This account is unavailable."
-msgstr "{'zh-Hans': '当前账号不可用。', 'zh-Hant': '目前帳號無法使用。', 'ja': 'このアカウントは利用できません。', 'ko': '이 계정은 사용할 수 없습니다.', 'es': 'Esta cuenta no está disponible.'}"
+msgstr "Esta cuenta no está disponible."
 
 msgid "OKX Request"
 msgstr "Solicitud de OKX"
@@ -1173,7 +1176,7 @@ msgid "How total stablecoin market cap changed over the past month."
 msgstr "Cómo cambió la capitalización total de stablecoins en el último mes."
 
 msgid "We couldn't check your AI credits right now. Please try again later."
-msgstr "{'zh-Hans': '暂时无法查询 AI 积分，请稍后重试。', 'zh-Hant': '暫時無法查詢 AI 積分，請稍後重試。', 'ja': '現在 AI クレジットを確認できません。しばらくしてから再度お試しください。', 'ko': '지금은 AI 크레딧을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.', 'es': 'No pudimos comprobar tus créditos de IA. Inténtalo de nuevo más tarde.'}"
+msgstr "No pudimos comprobar tus créditos de IA. Inténtalo de nuevo más tarde."
 
 msgid "Today's fastest-growing protocols"
 msgstr "Los protocolos que más crecen hoy"
@@ -1263,7 +1266,7 @@ msgid "Sources"
 msgstr "Fuentes"
 
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
-msgstr "{'zh-Hans': '当前账号暂无 AI 使用资格，请联系管理员申请加入白名单。', 'zh-Hant': '目前帳號暫無 AI 使用資格，請聯絡管理員申請加入白名單。', 'ja': 'このアカウントにはまだ Firefly AI の利用資格がありません。ホワイトリストへの追加は管理者にお問い合わせください。', 'ko': '이 계정은 아직 Firefly AI를 사용할 수 없습니다. 화이트리스트 추가는 관리자에게 문의하세요.', 'es': 'Esta cuenta aún no puede usar Firefly AI. Contacta con un administrador para unirte a la lista blanca.'}"
+msgstr "Esta cuenta aún no puede usar Firefly AI. Contacta con un administrador para unirte a la lista blanca."
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "Protocolos cuyo TVL más subió hoy."
@@ -1395,9 +1398,6 @@ msgstr "La biografía debe tener al menos {extra} caracteres"
 
 msgid "Fear and Greed"
 msgstr "Miedo y avaricia"
-
-msgid "Redeem"
-msgstr "{'zh-Hans': '兑换', 'zh-Hant': '兌換', 'ja': '引き換え', 'ko': '사용하기', 'es': 'Canjear'}"
 
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "Ordena los DEX de futuros perpetuos por interés abierto (OI)."
@@ -1629,7 +1629,7 @@ msgid "Show results"
 msgstr "Ver resultados"
 
 msgid "You're out of AI credits. Redeem an invite code to keep chatting."
-msgstr "{'zh-Hans': 'AI 积分不足，请兑换邀请码后继续聊天。', 'zh-Hant': 'AI 積分不足，請兌換邀請碼後繼續聊天。', 'ja': 'AI クレジットが不足しています。招待コードを引き換えてチャットを続けてください。', 'ko': 'AI 크레딧이 부족합니다. 초대 코드를 사용해 대화를 계속하세요.', 'es': 'Te quedaste sin créditos de IA. Canjea un código de invitación para seguir chateando.'}"
+msgstr "Te quedaste sin créditos de IA. Canjea un código de invitación para seguir chateando."
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
@@ -1648,7 +1648,7 @@ msgid "Highest-earning protocols"
 msgstr "Protocolos con más ingresos"
 
 msgid "Try again ({retryIn}s)"
-msgstr "{'zh-Hans': '重试（{retryIn} 秒）', 'zh-Hant': '重試（{retryIn} 秒）', 'ja': '再試行（{retryIn} 秒）', 'ko': '다시 시도 ({retryIn}초)', 'es': 'Reintentar ({retryIn} s)'}"
+msgstr "Reintentar ({retryIn} s)"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"
