@@ -9,7 +9,6 @@ import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
-import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useState } from 'react';
 
@@ -101,34 +100,22 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
 
     return (
         <>
-            <div className="flex flex-wrap items-center gap-3">
-                <h3 className="text-base font-bold text-main">
+            <div className="flex items-center gap-3">
+                <h3 className="shrink-0 text-base font-bold text-main">
                     <Trans>Skills</Trans>
                 </h3>
-                <Tabs<SkillsTab> value={tab} onChange={setTab} variant="solid">
-                    <Tab value="yours">
-                        <Trans>Yours</Trans>
-                    </Tab>
-                    <Tab value="discover">
-                        <Trans>Discover</Trans>
-                    </Tab>
-                </Tabs>
-                <ActionButton size="sm" className="ml-auto gap-1" onClick={() => enqueueInfoMessage(comingSoon)}>
-                    <AddIcon width={16} height={16} aria-hidden />
-                    <Trans>Add</Trans>
-                </ActionButton>
-            </div>
-
-            <div className="mt-4 flex h-10 items-center rounded-xl bg-lightBg px-3 text-main">
-                <SearchIcon width={18} height={18} className="shrink-0" />
-                <SearchInput
-                    className="h-8"
-                    aria-label={t`Search skills`}
-                    placeholder={t`Search`}
-                    value={query}
-                    onChange={(ev) => setQuery(ev.currentTarget.value)}
-                    onClear={() => setQuery('')}
-                />
+                <div className="flex h-9 min-w-0 flex-1 items-center rounded-xl bg-lightBg px-3 text-main">
+                    <SearchIcon width={18} height={18} className="shrink-0" />
+                    <SearchInput
+                        className="h-8"
+                        aria-label={t`Search skills`}
+                        placeholder={t`Search`}
+                        value={query}
+                        onChange={(ev) => setQuery(ev.currentTarget.value)}
+                        onClear={() => setQuery('')}
+                    />
+                </div>
+                <IconButton icon={AddIcon} label={t`Add`} onClick={() => enqueueInfoMessage(comingSoon)} />
             </div>
 
             {tab === 'yours' && !keyword ? (
