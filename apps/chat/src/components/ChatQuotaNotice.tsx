@@ -1,7 +1,6 @@
 'use client';
 
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
@@ -13,8 +12,6 @@ const RETRY_DELAY_SECONDS = 5;
 
 interface ChatQuotaNoticeProps {
     block: QuotaBlock;
-    /** `card` takes the composer's place in a thread; `inline` is a one-line tip under a locked blank-chat composer. */
-    variant?: 'card' | 'inline';
     /** Opens the host's Redeem sub-page; omitted outside the host. */
     onRedeem?: () => void;
     onRetry: () => void;
@@ -44,10 +41,9 @@ const QuotaMessage = memo(function QuotaMessage({ block, onRedeem }: { block: Qu
     return <Trans>This account is unavailable.</Trans>;
 });
 
-/** Explains why the AI quota blocks sending. */
+/** A one-line tip explaining why the AI quota locks the composer. */
 export const ChatQuotaNotice = memo(function ChatQuotaNotice({
     block,
-    variant = 'card',
     onRedeem,
     onRetry,
     className,
@@ -66,40 +62,31 @@ export const ChatQuotaNotice = memo(function ChatQuotaNotice({
         return () => window.clearInterval(timer);
     }, [block]);
 
-    if (variant === 'inline') {
-        return (
-            <div
-                role="alert"
-                className={cn(
-                    'flex w-full items-center justify-center gap-1.5 text-center text-caption text-second',
-                    className,
-                )}
-            >
-                <AlertCircleIcon width={16} height={16} className="shrink-0" aria-hidden />
-                <p>
-                    <QuotaMessage block={block} onRedeem={onRedeem} />
-                </p>
-            </div>
-        );
-    }
-
     return (
         <div
             role="alert"
             className={cn(
-                'flex w-full flex-col items-center gap-3 rounded-3xl bg-lightBg px-6 py-5 text-center',
+                'flex w-full items-center justify-center gap-1.5 text-center text-caption text-second',
                 className,
             )}
         >
-            <AlertCircleIcon width={24} height={24} className="text-second" aria-hidden />
-            <p className="text-medium text-main">
+            <AlertCircleIcon width={16} height={16} className="shrink-0" aria-hidden />
+            <p>
                 <QuotaMessage block={block} onRedeem={onRedeem} />
+                {block === QuotaBlock.Unavailable ? (
+                    <>
+                        {' '}
+                        <button
+                            type="button"
+                            className="text-highlight enabled:hover:underline disabled:opacity-50"
+                            disabled={retryIn > 0}
+                            onClick={onRetry}
+                        >
+                            {retryIn > 0 ? <Trans>Try again ({retryIn}s)</Trans> : <Trans>Try again</Trans>}
+                        </button>
+                    </>
+                ) : null}
             </p>
-            {block === QuotaBlock.Unavailable ? (
-                <ActionButton size="sm" variant="secondary" disabled={retryIn > 0} onClick={onRetry}>
-                    {retryIn > 0 ? <Trans>Try again ({retryIn}s)</Trans> : <Trans>Try again</Trans>}
-                </ActionButton>
-            ) : null}
         </div>
     );
 });

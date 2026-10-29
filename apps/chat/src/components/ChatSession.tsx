@@ -848,9 +848,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const quotaNotice = quotaBlock ? (
         <ChatQuotaNotice
             className="max-w-2xl"
+            // The composer stays locked; the tip sits above it in a thread and under it in a blank chat.
             block={quotaBlock}
-            // A blank chat keeps its locked composer with a tip under it; a thread swaps the composer for a card.
-            variant={hasMessages ? 'card' : 'inline'}
             onRedeem={embedded ? () => requestHostOpenSettings('redeem') : undefined}
             onRetry={() => {
                 if (displayError) setDismissedQuotaError(displayError);
@@ -860,7 +859,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const showUsageWarning = usageWarningPercent !== null && !quotaBlock;
 
-    const composer = (hasMessages ? quotaNotice : null) ?? (
+    const composer = (
         <ChatInput
             className="max-w-2xl"
             textareaRef={textareaRef}
@@ -959,7 +958,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         shareDisabled={shareBusy !== null}
                         onReload={handleReloadMessage}
                         sessionId={effectiveSessionId}
-                        onSendFollowup={isReadOnly ? undefined : handleSendFollowup}
+                        onSendFollowup={isReadOnly || quotaBlock ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}
                         onFollowingChange={setIsFollowingBottom}
                         onAskSelection={isReadOnly ? undefined : handleAskSelection}
@@ -994,7 +993,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                             <Trans>Web3, answered.</Trans>
                         </h1>
                     )}
-                    {hasMessages ? (
+                    {hasMessages && quotaNotice && !isReadOnly ? (
+                        <div className="mb-2 flex w-full justify-center">{quotaNotice}</div>
+                    ) : hasMessages ? (
                         <p
                             className={cn(
                                 'mb-2 max-w-2xl text-center text-caption transition-colors',
