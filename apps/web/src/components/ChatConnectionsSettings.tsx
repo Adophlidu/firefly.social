@@ -1,5 +1,6 @@
 'use client';
 
+import OkxIcon from '@dimensiondev/assets/brands/okx.svg';
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
@@ -114,9 +115,13 @@ const CredentialConnection = memo(function CredentialConnection({
     return (
         <ConnectionRow
             icon={
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-lightBg text-main">
-                    <KeyIcon width={16} height={16} aria-hidden />
-                </span>
+                info.provider === 'okx_cex' ? (
+                    <OkxIcon width={28} height={28} className="shrink-0" aria-hidden />
+                ) : (
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-lightBg text-main">
+                        <KeyIcon width={16} height={16} aria-hidden />
+                    </span>
+                )
             }
             title={info.label}
             action={
