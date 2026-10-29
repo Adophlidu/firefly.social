@@ -1682,6 +1682,9 @@ msgstr "All activities from {handleOrEnsOrAddress} will be hidden from you"
 msgid "Open Google Form"
 msgstr "Open Google Form"
 
+msgid "Used"
+msgstr "Used"
+
 msgid "Received time:"
 msgstr "Received time:"
 
@@ -2469,9 +2472,6 @@ msgstr "Failed to like the post."
 
 msgid "Failed to remove draft. Please try again."
 msgstr "Failed to remove draft. Please try again."
-
-msgid "Usage remaining"
-msgstr "Usage remaining"
 
 msgid "Profile details"
 msgstr "Profile details"

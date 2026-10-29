@@ -1683,6 +1683,9 @@ msgstr "Todas las actividades de {handleOrEnsOrAddress} se ocultarán para ti"
 msgid "Open Google Form"
 msgstr "Abrir Formulario de Google"
 
+msgid "Used"
+msgstr "Usado"
+
 msgid "Received time:"
 msgstr "Hora de recepción:"
 
@@ -2470,9 +2473,6 @@ msgstr "No se pudo dar Me gusta a la publicación."
 
 msgid "Failed to remove draft. Please try again."
 msgstr "No se pudo eliminar el borrador. Vuelva a intentarlo."
-
-msgid "Usage remaining"
-msgstr "Uso restante"
 
 msgid "Profile details"
 msgstr "Detalles del perfil"

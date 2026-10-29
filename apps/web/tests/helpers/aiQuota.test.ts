@@ -7,7 +7,7 @@ import {
     isValidAiRedeemCode,
     normalizeAiRedeemCode,
     resolveAiQuotaErrorCode,
-    resolveAiQuotaRemaining,
+    resolveAiQuotaUsage,
 } from '#/helpers/aiQuota.js';
 
 const quota = (totalCredits: string, usedCredits: string, remainingCredits: string) => ({
@@ -45,29 +45,28 @@ describe('hasAiAccess', () => {
     });
 });
 
-describe('resolveAiQuotaRemaining', () => {
-    it('computes the remaining percentage, rounded down', () => {
-        expect(resolveAiQuotaRemaining(quota('200', '50', '150'))).toEqual({
-            remainingPercent: 75,
-            limitReached: false,
-        });
-        expect(resolveAiQuotaRemaining(quota('3', '1', '2'))).toEqual({ remainingPercent: 66, limitReached: false });
+describe('resolveAiQuotaUsage', () => {
+    it('computes the used percentage, rounded up', () => {
+        expect(resolveAiQuotaUsage(quota('200', '150', '50'))).toEqual({ usedPercent: 75, limitReached: false });
+        expect(resolveAiQuotaUsage(quota('3', '2', '1'))).toEqual({ usedPercent: 67, limitReached: false });
+        expect(resolveAiQuotaUsage(quota('1000', '1', '999')).usedPercent).toBe(1);
     });
 
-    it('keeps a sliver of quota above 0%', () => {
-        expect(resolveAiQuotaRemaining(quota('1000', '999', '1')).remainingPercent).toBe(1);
+    it('shows 0% when nothing is used', () => {
+        expect(resolveAiQuotaUsage(quota('100', '0', '100'))).toEqual({ usedPercent: 0, limitReached: false });
     });
 
-    it('reaches the limit when spent or overdrawn', () => {
-        expect(resolveAiQuotaRemaining(quota('100', '100', '0'))).toEqual({ remainingPercent: 0, limitReached: true });
-        expect(resolveAiQuotaRemaining(quota('100', '120', '-20'))).toEqual({
-            remainingPercent: 0,
-            limitReached: true,
-        });
+    it('stays below 100% while a sliver of quota is left', () => {
+        expect(resolveAiQuotaUsage(quota('1000', '999', '1')).usedPercent).toBe(99);
     });
 
-    it('caps at 100% when more is left than was granted', () => {
-        expect(resolveAiQuotaRemaining(quota('100', '0', '150')).remainingPercent).toBe(100);
+    it('reaches 100% when spent or overdrawn', () => {
+        expect(resolveAiQuotaUsage(quota('100', '100', '0'))).toEqual({ usedPercent: 100, limitReached: true });
+        expect(resolveAiQuotaUsage(quota('100', '120', '-20'))).toEqual({ usedPercent: 100, limitReached: true });
+    });
+
+    it('shows 0% when more is left than was granted', () => {
+        expect(resolveAiQuotaUsage(quota('100', '0', '150')).usedPercent).toBe(0);
     });
 });
 

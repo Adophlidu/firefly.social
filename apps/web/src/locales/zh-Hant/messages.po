@@ -1673,6 +1673,9 @@ msgstr "將隱藏 {handleOrEnsOrAddress} 的所有動態"
 msgid "Open Google Form"
 msgstr "打開 Google Form"
 
+msgid "Used"
+msgstr "已用"
+
 msgid "Received time:"
 msgstr "領取時間："
 
@@ -2457,9 +2460,6 @@ msgstr "按讚貼文失敗。"
 
 msgid "Failed to remove draft. Please try again."
 msgstr "刪除草稿失敗。請重試。"
-
-msgid "Usage remaining"
-msgstr "剩餘用量"
 
 msgid "Profile details"
 msgstr "個人檔案詳情"

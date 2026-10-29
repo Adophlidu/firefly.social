@@ -11,7 +11,7 @@ import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
 import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
-import { resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
+import { resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 import { invalidateChatSessions } from '#/hooks/useChatSessions.js';
@@ -168,7 +168,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     useEffect(() => {
         void invalidateAiQuota();
     }, []);
-    const limitReached = aiQuota ? resolveAiQuotaRemaining(aiQuota).limitReached : undefined;
+    const limitReached = aiQuota ? resolveAiQuotaUsage(aiQuota).limitReached : undefined;
     const postAiQuota = () => {
         if (limitReached === undefined) return;
         iframeRef.current?.contentWindow?.postMessage(

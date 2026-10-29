@@ -41,7 +41,7 @@ import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
 import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
 import { ChatSkillsSettings } from '#/components/ChatSkillsSettings.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { type AiQuota, resolveAiQuotaRemaining } from '#/helpers/aiQuota.js';
+import { type AiQuota, resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import {
     ChatModelFamily,
     getChatUsageTotalTokens,
@@ -72,12 +72,12 @@ type PrivacyList = 'archived' | 'shared';
 const navItemClassName =
     'flex h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-left text-medium font-medium text-main hover:bg-lightBg';
 
-const UsageRemaining = memo(function UsageRemaining({ quota }: { quota: AiQuota }) {
-    const { remainingPercent, limitReached } = resolveAiQuotaRemaining(quota);
+const QuotaUsage = memo(function QuotaUsage({ quota }: { quota: AiQuota }) {
+    const { usedPercent, limitReached } = resolveAiQuotaUsage(quota);
 
     return (
         <ChatSettingsRow
-            label={<Trans>Usage remaining</Trans>}
+            label={<Trans>Used</Trans>}
             description={
                 limitReached ? <Trans>Usage limit reached. Redeem an invite code to keep chatting.</Trans> : null
             }
@@ -87,16 +87,16 @@ const UsageRemaining = memo(function UsageRemaining({ quota }: { quota: AiQuota 
                     role="progressbar"
                     aria-valuemin={0}
                     aria-valuemax={100}
-                    aria-valuenow={remainingPercent}
+                    aria-valuenow={usedPercent}
                     className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-line sm:block"
                 >
                     <div
                         className={cn('h-full rounded-full', limitReached ? 'bg-danger' : 'bg-main')}
-                        style={{ width: `${remainingPercent}%` }}
+                        style={{ width: `${usedPercent}%` }}
                     />
                 </div>
                 <span className={cn('w-10 text-right text-medium', limitReached ? 'text-danger' : 'text-second')}>
-                    {remainingPercent}%
+                    {usedPercent}%
                 </span>
             </div>
         </ChatSettingsRow>
@@ -396,7 +396,7 @@ const UsageLastUpdated = memo(function UsageLastUpdated({ enabled }: { enabled: 
     );
 });
 
-/** Usage: remaining quota and token spend, with Redeem opening the invite code form one level deeper. */
+/** Usage: used quota and token spend, with Redeem opening the invite code form one level deeper. */
 const UsageSettings = memo(function UsageSettings({
     enabled,
     initialRedeeming = false,
@@ -417,7 +417,7 @@ const UsageSettings = memo(function UsageSettings({
             </h3>
             <div className="flex flex-col divide-y divide-line">
                 {data ? (
-                    <UsageRemaining quota={data} />
+                    <QuotaUsage quota={data} />
                 ) : isLoading ? (
                     <div className="flex items-center justify-center py-6">
                         <LoadingIcon size="lg" className="text-second" />

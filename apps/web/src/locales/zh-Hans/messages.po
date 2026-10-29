@@ -1673,6 +1673,9 @@ msgstr "将隐藏 {handleOrEnsOrAddress} 的所有动态"
 msgid "Open Google Form"
 msgstr "打开 Google 表格"
 
+msgid "Used"
+msgstr "已用"
+
 msgid "Received time:"
 msgstr "接收时间："
 
@@ -2457,9 +2460,6 @@ msgstr "点赞失败。"
 
 msgid "Failed to remove draft. Please try again."
 msgstr "删除草稿失败。请重试。"
-
-msgid "Usage remaining"
-msgstr "剩余用量"
 
 msgid "Profile details"
 msgstr "个人资料详情"

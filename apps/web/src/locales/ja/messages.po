@@ -1673,6 +1673,9 @@ msgstr "{handleOrEnsOrAddress} の全ての動向があなたから非表示に�
 msgid "Open Google Form"
 msgstr "Google フォームを開く"
 
+msgid "Used"
+msgstr "使用済み"
+
 msgid "Received time:"
 msgstr "受信時刻:"
 
@@ -2457,9 +2460,6 @@ msgstr "投稿へのいいねに失敗しました。"
 
 msgid "Failed to remove draft. Please try again."
 msgstr "下書きの削除に失敗しました。もう一度お試しください。"
-
-msgid "Usage remaining"
-msgstr "残りの使用量"
 
 msgid "Profile details"
 msgstr "プロフィール詳細"
