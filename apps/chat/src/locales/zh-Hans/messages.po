@@ -835,6 +835,9 @@ msgstr "链 {0}"
 msgid "Linked"
 msgstr "已关联"
 
+msgid "Open AI usage"
+msgstr "打开 AI 用量"
+
 msgid "Queried {networks} social networks"
 msgstr "已查询 {networks} 个社交网络"
 
@@ -1576,6 +1579,9 @@ msgstr "已加载 1 个技能"
 
 msgid "Search..."
 msgstr "搜索…"
+
+msgid "Open settings"
+msgstr "打开设置"
 
 msgid "Loading"
 msgstr "正在加载"

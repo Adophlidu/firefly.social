@@ -55,10 +55,12 @@ import { useLocale } from '#/hooks/useLocale.js';
 import { supportedLocales } from '#/i18n/core.js';
 import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 
+/** `usage` opens on Usage; `redeem` opens on Usage with its Redeem sub-page showing. */
+export type ChatSettingsSection = 'usage' | 'redeem';
+
 interface ChatSettingsModalProps {
     open: boolean;
-    /** `redeem` opens on Usage with its Redeem sub-page showing. */
-    initialSection?: 'redeem';
+    initialSection?: ChatSettingsSection;
     onClose: () => void;
     activeSessionId: string | null;
     onOpenSession: (sessionId: string) => void;
@@ -550,7 +552,7 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
 
     useEffect(() => {
         if (!open) return;
-        setSection(initialSection === 'redeem' ? 'usage' : 'general');
+        setSection(initialSection ? 'usage' : 'general');
         setQuery('');
         void invalidateAiQuota();
     }, [open, initialSection]);

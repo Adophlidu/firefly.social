@@ -9,7 +9,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
-import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
+import { ChatSettingsModal, type ChatSettingsSection } from '#/components/ChatSettingsModal.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
 import { resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
@@ -62,7 +62,7 @@ interface ChatBridgeMessage {
     /** open-credentials: the bind card's provider id and one-time resume callback. */
     provider?: string;
     resumeCallback?: string;
-    /** open-settings: `redeem` opens Usage on its Redeem sub-page. */
+    /** open-settings: `usage` opens Usage; `redeem` opens Usage on its Redeem sub-page. */
     section?: unknown;
 }
 
@@ -132,7 +132,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     const router = useRouter();
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-    const [settingsInitialSection, setSettingsInitialSection] = useState<'redeem' | undefined>();
+    const [settingsInitialSection, setSettingsInitialSection] = useState<ChatSettingsSection | undefined>();
     const [credentialsModal, setCredentialsModal] = useState<{
         open: boolean;
         provider?: string;
@@ -260,7 +260,8 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 return;
             }
             if (event.data.type === 'open-settings') {
-                setSettingsInitialSection(event.data.section === 'redeem' ? 'redeem' : undefined);
+                const { section } = event.data;
+                setSettingsInitialSection(section === 'usage' || section === 'redeem' ? section : undefined);
                 setIsSettingsOpen(true);
                 return;
             }

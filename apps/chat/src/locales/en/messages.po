@@ -845,6 +845,9 @@ msgstr "chain {0}"
 msgid "Linked"
 msgstr "Linked"
 
+msgid "Open AI usage"
+msgstr "Open AI usage"
+
 msgid "Queried {networks} social networks"
 msgstr "Queried {networks} social networks"
 
@@ -1590,6 +1593,9 @@ msgstr "Loaded 1 skill"
 
 msgid "Search..."
 msgstr "Search..."
+
+msgid "Open settings"
+msgstr "Open settings"
 
 msgid "Loading"
 msgstr "Loading"

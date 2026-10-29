@@ -846,6 +846,9 @@ msgstr "cadena {0}"
 msgid "Linked"
 msgstr "Vinculado"
 
+msgid "Open AI usage"
+msgstr "Abrir uso de IA"
+
 msgid "Queried {networks} social networks"
 msgstr "Consultó {networks} redes sociales"
 
@@ -1591,6 +1594,9 @@ msgstr "Cargó 1 habilidad"
 
 msgid "Search..."
 msgstr "Buscar..."
+
+msgid "Open settings"
+msgstr "Abrir configuración"
 
 msgid "Loading"
 msgstr "Cargando"

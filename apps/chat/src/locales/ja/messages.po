@@ -835,6 +835,9 @@ msgstr "チェーン {0}"
 msgid "Linked"
 msgstr "連携済み"
 
+msgid "Open AI usage"
+msgstr "AI 使用量を開く"
+
 msgid "Queried {networks} social networks"
 msgstr "ソーシャルネットワークを {networks} 件照会しました"
 
@@ -1576,6 +1579,9 @@ msgstr "スキルを 1 件読み込みました"
 
 msgid "Search..."
 msgstr "検索..."
+
+msgid "Open settings"
+msgstr "設定を開く"
 
 msgid "Loading"
 msgstr "読み込み中"

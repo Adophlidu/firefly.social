@@ -835,6 +835,9 @@ msgstr "체인 {0}"
 msgid "Linked"
 msgstr "연결됨"
 
+msgid "Open AI usage"
+msgstr "AI 사용량 열기"
+
 msgid "Queried {networks} social networks"
 msgstr "소셜 네트워크 {networks}개를 조회함"
 
@@ -1576,6 +1579,9 @@ msgstr "스킬 1개를 불러옴"
 
 msgid "Search..."
 msgstr "검색..."
+
+msgid "Open settings"
+msgstr "설정 열기"
 
 msgid "Loading"
 msgstr "불러오는 중"

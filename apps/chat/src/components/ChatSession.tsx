@@ -117,9 +117,14 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const { t } = useLingui();
     const enqueueSnackbar = useEnqueueSnackbar();
     const router = useRouter();
-    const COMMANDS: ChatCommand[] = [
+    const SESSION_COMMANDS: ChatCommand[] = [
         { name: 'compact', description: t`Compact older conversation history` },
         { name: 'clear', description: t`Clear conversation history` },
+    ];
+    // Settings live host-side, so these only exist when embedded.
+    const SETTINGS_COMMANDS: ChatCommand[] = [
+        { name: 'settings', description: t`Open settings` },
+        { name: 'usage', description: t`Open AI usage` },
     ];
     const [embedded, setEmbedded] = useState(false);
     // Host-reported AI usage; standalone loads never get one and are not limited here.
@@ -437,7 +442,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         },
         [],
     );
-    const availableCommands = hasMessages ? COMMANDS : [];
+    const availableCommands = [...(hasMessages ? SESSION_COMMANDS : []), ...(embedded ? SETTINGS_COMMANDS : [])];
     const selectedModelOption = getChatModelOption(selectedModelId);
     const modelMenuOptions = getChatModelOptions().map((option) => ({
         id: option.id,
@@ -791,6 +796,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const handleSelectCommand = (name: string) => {
         setValue('');
+        // The host modal takes focus, so leave the composer alone.
+        if (name === 'settings') return requestHostOpenSettings();
+        if (name === 'usage') return requestHostOpenSettings('usage');
         if (name === 'clear') void handleClear();
         else if (name === 'compact') void handleCompact();
         textareaRef.current?.focus();
