@@ -58,7 +58,7 @@ export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
 
     return (
         <form
-            className={cn(inline ? 'flex items-stretch gap-2' : 'flex flex-col gap-4', className)}
+            className={cn(inline ? 'flex items-center gap-2' : 'flex flex-col gap-4', className)}
             onSubmit={(event) => void handleSubmit(event)}
         >
             <div
@@ -95,7 +95,7 @@ export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
                 disabled={!isValid || verifying}
                 className={cn(
                     'flex items-center justify-center gap-2 px-4 text-sm font-medium leading-5 text-white',
-                    inline ? 'shrink-0 rounded-2xl' : 'h-11 w-full rounded-xl',
+                    inline ? 'h-10 shrink-0 rounded-xl' : 'h-11 w-full rounded-xl',
                     isValid
                         ? 'bg-[linear-gradient(90deg,#9333ea,#4f46e5)] shadow-[0_4px_6px_-1px_rgba(168,85,247,0.25),0_2px_4px_-2px_rgba(168,85,247,0.25)]'
                         : 'cursor-not-allowed bg-[#b0b7bf] dark:bg-third',
