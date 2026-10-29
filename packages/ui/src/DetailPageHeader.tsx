@@ -1,0 +1,48 @@
+'use client';
+
+import { BackButton } from '@dimensiondev/ui/BackButton';
+import { cn } from '@dimensiondev/utils/cn';
+import { memo, type ReactNode } from 'react';
+
+export interface DetailPageHeaderProps {
+    title?: ReactNode;
+    /** Called by the back arrow; the app supplies its own navigation. Omit to hide the arrow. */
+    onBack?: () => void;
+    /** Right-side controls, normally `IconButton`s; they inherit `text-main`. */
+    actions?: ReactNode;
+    /** Bottom border, on by default. Turn it off when tabs or a cover right below draw their own edge (profile, post engagements). */
+    bordered?: boolean;
+    /** Pinned to the top, on by default. Turn it off when a parent container is the sticky element. */
+    sticky?: boolean;
+    className?: string;
+}
+
+/** The sticky 60px header of a detail page: back arrow and title on the left, icon actions on the right. */
+export const DetailPageHeader = memo(function DetailPageHeader({
+    title,
+    onBack,
+    actions,
+    bordered = true,
+    sticky = true,
+    className,
+}: DetailPageHeaderProps) {
+    return (
+        <header
+            className={cn(
+                'bg-primaryBottom z-40 flex h-[60px] shrink-0 items-center gap-2 px-4',
+                {
+                    'border-line border-b': bordered,
+                    'sticky top-0': sticky,
+                },
+                className,
+            )}
+        >
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+                {/* Pull the 36px box in so the glyph lines up with the page gutter. */}
+                {onBack ? <BackButton className="-ml-1.5" onClick={onBack} /> : null}
+                {title ? <h2 className="text-main min-w-0 truncate text-xl font-black leading-6">{title}</h2> : null}
+            </div>
+            {actions ? <div className="text-main -mr-1 flex shrink-0 items-center gap-1">{actions}</div> : null}
+        </header>
+    );
+});

@@ -5,6 +5,7 @@ import { AddressLinkDemo } from '#/components/catalog/foundation/navigation/Addr
 import { BaseMenuItemDemo } from '#/components/catalog/foundation/navigation/BaseMenuItemDemo.js';
 import { ChannelTabsDemo } from '#/components/catalog/foundation/navigation/ChannelTabsDemo.js';
 import { ConditionalLinkDemo } from '#/components/catalog/foundation/navigation/ConditionalLinkDemo.js';
+import { DetailPageHeaderDemo } from '#/components/catalog/foundation/navigation/DetailPageHeaderDemo.js';
 import { ExternalLinkDemo } from '#/components/catalog/foundation/navigation/ExternalLinkDemo.js';
 import { FootnoteLinkDemo } from '#/components/catalog/foundation/navigation/FootnoteLinkDemo.js';
 import { MentionLinkDemo } from '#/components/catalog/foundation/navigation/MentionLinkDemo.js';
@@ -19,8 +20,56 @@ export const navigationCategory: CatalogCategory = {
     slug: 'navigation',
     section: 'foundation',
     label: 'Navigation',
-    description: 'Tabs and inline links.',
+    description: 'Page headers, tabs and inline links.',
     entries: [
+        {
+            slug: 'detail-page-header',
+            title: 'Detail Page Header',
+            description:
+                'Live @dimensiondev/ui/DetailPageHeader — the sticky 60px header of every detail page (post, article, token, prediction event, profile, transaction). Back arrow and title on the left, icon actions on the right. The back arrow is BackButton (lg); actions are IconButton (md), text-main with no background until hover or press, when bg-lightBg appears. The app passes its own navigation through onBack, so the component stays router-free. bordered (default true) and sticky (default true) cover the variants: the profile header has no border and sits inside a sticky parent.',
+            examples: [
+                {
+                    label: 'With actions',
+                    description: 'Hover an action to see its background. Bookmark toggles its filled state.',
+                    render: <DetailPageHeaderDemo title="Event detail" />,
+                    usage: `import { DetailPageHeader } from '@dimensiondev/ui/DetailPageHeader';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+
+const comeback = useComeBack();
+
+<DetailPageHeader
+  title={<Trans>Event detail</Trans>}
+  onBack={comeback}
+  actions={
+    <>
+      <IconButton icon={BookmarkIcon} label={t\`Bookmark\`} onClick={toggleBookmark} />
+      <IconButton icon={ShareIcon} label={t\`Share\`} onClick={share} />
+    </>
+  }
+/>`,
+                },
+                {
+                    label: 'Title only',
+                    render: <DetailPageHeaderDemo title="Details" withActions={false} />,
+                    usage: `<DetailPageHeader title={<Trans>Details</Trans>} onBack={comeback} />`,
+                },
+                {
+                    label: 'No border',
+                    description:
+                        'For headers sitting directly on tabs or a cover that draws its own edge, such as profile and post engagements.',
+                    render: <DetailPageHeaderDemo title="Firefly" bordered={false} />,
+                    usage: `<DetailPageHeader title={displayName} onBack={comeback} bordered={false} actions={actions} />`,
+                },
+                {
+                    label: 'Long title',
+                    description: 'The title truncates; the actions never shrink.',
+                    render: (
+                        <DetailPageHeaderDemo title="Will the Federal Reserve cut interest rates by 50 basis points at its December 2026 meeting?" />
+                    ),
+                    usage: `<DetailPageHeader title={event.title} onBack={comeback} actions={actions} />`,
+                },
+            ],
+        },
         {
             slug: 'tabs',
             title: 'Tabs',

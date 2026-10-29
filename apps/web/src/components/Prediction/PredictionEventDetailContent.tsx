@@ -80,6 +80,7 @@ export async function PredictionEventDetailContent({
                                 eventSlug={eventSlug}
                                 bookmarked={event.has_bookmarked}
                                 queryStatus
+                                className="text-lightMain"
                             />
                         ) : null}
                         <PredictionEventAskChatButton platform={platform} eventId={eventSlug} isMulti={isMutil} />

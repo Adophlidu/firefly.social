@@ -10,7 +10,7 @@ export const TokenAskChatButton = memo(function TokenAskChatButton(props: ChatTo
         <AskChatButton
             kind="token"
             getTool={() => tokenToChatClientTool(props)}
-            buttonClassName="bg-primaryBottom dark:bg-white dark:bg-opacity-[0.08]"
+            buttonClassName="text-lightMain transition-colors hover:bg-lightBg hover:text-main active:scale-100 active:bg-lightBg"
         />
     );
 });

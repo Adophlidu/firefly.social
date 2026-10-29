@@ -30,7 +30,7 @@ export const PredictionEventShareButton = memo(function PredictionEventShareButt
             link={longUrl}
             register={register}
             // Same box as the Bookmark IconButton next to it.
-            buttonClassName="size-8 rounded-lg hover:bg-lightBg hover:text-main"
+            buttonClassName="size-8 rounded-lg text-lightMain hover:bg-lightBg hover:text-main"
         />
     );
 });
