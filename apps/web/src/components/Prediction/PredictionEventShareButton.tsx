@@ -4,6 +4,7 @@ import type { PredictionPlatform } from '@dimensiondev/enums';
 import { memo } from 'react';
 
 import { ShareAction } from '#/components/Actions/ShareAction.js';
+import { DETAIL_HEADER_ACTION_CLASS_NAME } from '#/components/DetailHeader.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
@@ -29,8 +30,7 @@ export const PredictionEventShareButton = memo(function PredictionEventShareButt
             cellType="Prediction"
             link={longUrl}
             register={register}
-            // Same box as the Bookmark IconButton next to it.
-            buttonClassName="size-8 rounded-lg text-lightMain hover:bg-lightBg hover:text-main"
+            buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
         />
     );
 });

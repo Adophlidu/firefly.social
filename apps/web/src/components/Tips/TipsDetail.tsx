@@ -17,7 +17,7 @@ import type { Address } from 'viem';
 import { ChainInfo } from '#/app/[locale]/(normal)/(tabs)/tx/[chain_id]/[hash]/components/ChainInfo.js';
 import { TransactionDate } from '#/app/[locale]/(normal)/(tabs)/tx/[chain_id]/[hash]/components/TransactionDate.js';
 import { TxLink } from '#/app/[locale]/(normal)/(tabs)/tx/[chain_id]/[hash]/components/TxLink.js';
-import { Comeback } from '#/components/Comeback.js';
+import { DETAIL_HEADER_ACTION_CLASS_NAME, DetailHeader } from '#/components/DetailHeader.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
@@ -54,21 +54,20 @@ export const TipsDetail = memo<TipsDetailProps>(function TipsDetail({ tipsData, 
 
     return (
         <div>
-            <div className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-line bg-primaryBottom px-4">
-                <div className="flex min-w-0 items-center gap-7">
-                    <Comeback className="cursor-pointer text-lightMain" />
-                    <span className="min-w-0 truncate text-xl font-bold text-lightMain">
-                        <Trans>Transaction</Trans>
-                    </span>
-                </div>
-                <NoSSR>
-                    <WalletBaseMoreAction
-                        icon={<MoreCircleIcon width={24} height={24} className="text-main" />}
-                        autoQueryEns
-                        address={maintainAccountInfo.address as Address}
-                    />
-                </NoSSR>
-            </div>
+            <DetailHeader
+                className="z-30"
+                title={<Trans>Transaction</Trans>}
+                actions={
+                    <NoSSR>
+                        <WalletBaseMoreAction
+                            icon={<MoreCircleIcon width={20} height={20} />}
+                            buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
+                            autoQueryEns
+                            address={maintainAccountInfo.address as Address}
+                        />
+                    </NoSSR>
+                }
+            />
             <div className="p-4">
                 <div className="flex gap-3">
                     <Link href={maintainAccountInfo.link} className="shrink-0">

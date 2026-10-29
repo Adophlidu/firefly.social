@@ -19,6 +19,7 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useContext, useEffect, useMemo } from 'react';
 
+import { DetailHeader } from '#/components/DetailHeader.js';
 import { Link } from '#/components/Link.js';
 import { ComeBackButton } from '#/components/Profile/ComeBackButton.js';
 import { FireflyAccountInfoUI } from '#/components/Profile/FireflyAccountInfoUI.js';
@@ -27,7 +28,6 @@ import { ProfileAction } from '#/components/Profile/ProfileAction.js';
 import { ShareButton } from '#/components/Profile/ShareButton.js';
 import { PROFILE_ACTION_ID } from '#/components/Profile/SocialProfileInfo.js';
 import { TipsButton } from '#/components/Profile/TipsButton.js';
-import { Title } from '#/components/Profile/Title.js';
 import { WalletActions } from '#/components/Profile/WalletActions.js';
 import { WALLET_PROFILE_ACTION_ID } from '#/components/Profile/WalletInfo.js';
 import { STALE_TIMES } from '#/constants/query.js';
@@ -280,20 +280,25 @@ function NavigationBar({
     }, [profileActionRef]);
     const showProfileAction = profileActionEntry && !profileActionEntry.isIntersecting;
     return (
-        <Title title={title} className="gap-3">
-            <div
-                className={cn('flex shrink-0 transform-gpu gap-2 duration-200', {
-                    'pointer-events-none opacity-0': !showProfileAction,
-                })}
-            >
-                {identity?.source === Source.Wallet && walletProfile ? (
-                    getAddressType(identity.id) === NetworkType.Ethereum ? (
-                        <WalletActions profile={walletProfile} />
-                    ) : null
-                ) : socialProfile ? (
-                    <ProfileAction profile={socialProfile} />
-                ) : null}
-            </div>
-        </Title>
+        <DetailHeader
+            title={title ?? '-'}
+            sticky={false}
+            bordered={false}
+            actions={
+                <div
+                    className={cn('flex shrink-0 transform-gpu gap-2 duration-200', {
+                        'pointer-events-none opacity-0': !showProfileAction,
+                    })}
+                >
+                    {identity?.source === Source.Wallet && walletProfile ? (
+                        getAddressType(identity.id) === NetworkType.Ethereum ? (
+                            <WalletActions profile={walletProfile} />
+                        ) : null
+                    ) : socialProfile ? (
+                        <ProfileAction profile={socialProfile} />
+                    ) : null}
+                </div>
+            }
+        />
     );
 }

@@ -5,7 +5,7 @@ import { Trans } from '@lingui/react/macro';
 import { notFound } from 'next/navigation.js';
 
 import { PageDetail } from '#/app/[locale]/(normal)/(detail)/post/[source]/[id]/(detail)/client.js';
-import { Comeback } from '#/components/Comeback.js';
+import { DetailHeader } from '#/components/DetailHeader.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { isSocialSourceInUrl } from '#/helpers/isSource.js';
@@ -32,12 +32,7 @@ export default async function Page(props: Props) {
         if (isRequestedLoginSource(source)) {
             return (
                 <article className="min-h-screen">
-                    <header className="sticky top-0 z-40 flex items-center bg-primaryBottom px-4 py-[18px]">
-                        <Comeback className="mr-8" />
-                        <h2 className="text-xl font-black leading-6">
-                            <Trans>Sign in to unlock</Trans>
-                        </h2>
-                    </header>
+                    <DetailHeader title={<Trans>Sign in to unlock</Trans>} bordered={false} />
                     <NotLoginFallback source={source} />
                 </article>
             );

@@ -29,6 +29,7 @@ interface Props {
     showTips?: boolean;
     autoQueryEns?: boolean;
     icon?: React.ReactElement;
+    buttonClassName?: string;
 }
 
 export function WalletBaseMoreAction({
@@ -37,6 +38,7 @@ export function WalletBaseMoreAction({
     showTips = true,
     autoQueryEns = false,
     icon,
+    buttonClassName,
 }: Props) {
     const { data: isMuted } = useIsWalletMuted(address);
     const profiles = useCurrentFireflyProfilesAll();
@@ -64,6 +66,7 @@ export function WalletBaseMoreAction({
             <MoreActionMenu
                 tooltip={<Trans>More</Trans>}
                 button={icon ?? <MoreIcon width={24} height={24} className="text-secondary" />}
+                buttonClassName={buttonClassName}
             >
                 <MenuGroup>
                     {!isMyProfile ? (

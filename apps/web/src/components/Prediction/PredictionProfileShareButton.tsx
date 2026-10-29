@@ -6,6 +6,7 @@ import { memo } from 'react';
 import urlcat from 'urlcat';
 
 import { ShareAction } from '#/components/Actions/ShareAction.js';
+import { DETAIL_HEADER_ACTION_CLASS_NAME } from '#/components/DetailHeader.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
@@ -23,5 +24,12 @@ export const PredictionProfileShareButton = memo(function PredictionProfileShare
     const shareLongUrl = useShareUrl(shareBaseUrl);
     const { register } = useShortShareUrl(shareLongUrl);
 
-    return <ShareAction cellType="Prediction" link={shareLongUrl} register={register} />;
+    return (
+        <ShareAction
+            cellType="Prediction"
+            link={shareLongUrl}
+            register={register}
+            buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
+        />
+    );
 });

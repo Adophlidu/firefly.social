@@ -5,6 +5,7 @@ import { Trans } from '@lingui/react/macro';
 import { notFound } from 'next/navigation.js';
 
 import { ActivityCampaignEntry } from '#/components/Activity/ActivityCampaignEntry.js';
+import { DetailHeader } from '#/components/DetailHeader.js';
 import { EventSeriesPills } from '#/components/Prediction/EventSeriesPills/index.js';
 import { PolymarketEventTracker } from '#/components/Prediction/PolymarketEventTracker.js';
 import { PredictionBaseInfoTabContent } from '#/components/Prediction/PredictionBaseInfoTabContent.js';
@@ -13,7 +14,6 @@ import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBook
 import { PredictionContextProvider } from '#/components/Prediction/PredictionContext.js';
 import { PredictionEventAskChatButton } from '#/components/Prediction/PredictionEventAskChatButton.js';
 import { PredictionEventOverview } from '#/components/Prediction/PredictionEventOverview.js';
-import { PredictionEventPageHeader } from '#/components/Prediction/PredictionEventPageHeader.js';
 import { PredictionEventShareButton } from '#/components/Prediction/PredictionEventShareButton.js';
 import { PredictionEventWalletContextSetter } from '#/components/Prediction/PredictionEventWalletContextSetter.js';
 import { PredictionMarketsAccountTab } from '#/components/Prediction/PredictionMarketsAccountTab/index.js';
@@ -67,10 +67,10 @@ export async function PredictionEventDetailContent({
     return (
         <div className="pb-20">
             <PolymarketEventTracker platform={platform} eventSlug={id} tags={event.tags} />
-            <PredictionEventPageHeader
-                pageTitle={sportPageTitle || <Trans>Event detail</Trans>}
-                action={
-                    <div className="flex items-center gap-3">
+            <DetailHeader
+                title={sportPageTitle || <Trans>Event detail</Trans>}
+                actions={
+                    <>
                         {shouldShowSuperfortuneEntry(event) ? (
                             <SuperfortuneEntry matchKey={eventSlug} locale={resolvedLocale} />
                         ) : null}
@@ -80,12 +80,12 @@ export async function PredictionEventDetailContent({
                                 eventSlug={eventSlug}
                                 bookmarked={event.has_bookmarked}
                                 queryStatus
-                                className="text-lightMain"
+                                className="text-main"
                             />
                         ) : null}
                         <PredictionEventAskChatButton platform={platform} eventId={eventSlug} isMulti={isMutil} />
                         <PredictionEventShareButton platform={platform} eventId={eventSlug} isMulti={isMutil} />
-                    </div>
+                    </>
                 }
             />
             {activityIframeSrc ? <ActivityCampaignEntry src={activityIframeSrc} /> : null}

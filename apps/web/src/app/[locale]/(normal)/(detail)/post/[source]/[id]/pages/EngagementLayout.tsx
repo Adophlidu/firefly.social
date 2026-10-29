@@ -7,7 +7,7 @@ import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { Trans } from '@lingui/react/macro';
 import { type PropsWithChildren, useMemo } from 'react';
 
-import { Comeback } from '#/components/Comeback.js';
+import { DetailHeader } from '#/components/DetailHeader.js';
 import { Link } from '#/components/Link.js';
 import { resolveEngagementUrl } from '#/helpers/resolveEngagementUrl.js';
 
@@ -49,12 +49,7 @@ export function EngagementLayout({
     );
     return (
         <>
-            <div className="sticky top-0 z-40 flex items-center bg-primaryBottom px-4 py-[18px]">
-                <Comeback className="mr-[30px]" />
-                <h2 className="text-xl font-black leading-6">
-                    <Trans>Post engagements</Trans>
-                </h2>
-            </div>
+            <DetailHeader title={<Trans>Post engagements</Trans>} bordered={false} />
             <UnderlineTabs sticky={false} size="md">
                 {tabs.map((tab) => (
                     <UnderlineTab

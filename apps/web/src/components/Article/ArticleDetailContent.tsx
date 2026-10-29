@@ -13,7 +13,7 @@ import { useCallback } from 'react';
 
 import { ArticleHeader } from '#/components/Article/ArticleHeader.js';
 import { AskChatButton } from '#/components/AskChatButton.js';
-import { Comeback } from '#/components/Comeback.js';
+import { DETAIL_HEADER_ACTION_CLASS_NAME, DetailHeader } from '#/components/DetailHeader.js';
 import { SanitizerDiv } from '#/components/DomPurify.js';
 import { Link } from '#/components/Link.js';
 import { ArticleMarkup } from '#/components/Markup/ArticleMarkup.js';
@@ -50,20 +50,19 @@ export function ArticleDetailContent({ article, cover }: ArticleDetailContentPro
 
     return (
         <div className="min-h-screen">
-            <div className="sticky top-0 z-40 flex items-center bg-primaryBottom px-4 py-[18px]">
-                <Comeback className="mr-8" />
-                <h2 className="text-xl font-black leading-6">
-                    <Trans>Details</Trans>
-                </h2>
-                {!isMuted ? (
-                    <AskChatButton
-                        kind="article"
-                        getTool={() => articleToChatClientTool(article.id)}
-                        className="ml-auto"
-                        buttonClassName="size-auto"
-                    />
-                ) : null}
-            </div>
+            <DetailHeader
+                title={<Trans>Details</Trans>}
+                bordered={false}
+                actions={
+                    !isMuted ? (
+                        <AskChatButton
+                            kind="article"
+                            getTool={() => articleToChatClientTool(article.id)}
+                            buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
+                        />
+                    ) : null
+                }
+            />
 
             <div className="px-4">
                 {cover && !isMuted ? (

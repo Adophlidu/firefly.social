@@ -10,7 +10,7 @@ import { MobileSwapButton } from '#/app/[locale]/(normal)/(token)/token/[exchang
 import { resolveTokenDetailQueryOptions } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/resolveTokenDetailQueryOptions.js';
 import { TokenAskChatButton } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/TokenAskChatButton.js';
 import { WrapTokenMarketData } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/WrapTokenMarketData.js';
-import { Comeback } from '#/components/Comeback.js';
+import { DetailHeader } from '#/components/DetailHeader.js';
 import { TokenContextProvider } from '#/contexts/TokenContext.js';
 import { getTokenDetailPageData } from '#/providers/firefly/metadata/getTokenDetailPageData.js';
 import { getTokenDetailPageMetadata } from '#/providers/firefly/metadata/getTokenDetailPageMetadata.js';
@@ -119,23 +119,24 @@ async function TokenPageLayoutContent(props: PropsWithChildren<Props>) {
 
     return (
         <TokenContextProvider token={token} tokenQueryOptions={tokenQueryOptions} initialTrending={initialTrending}>
-            <div className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-line bg-primaryBottom px-4">
-                <div className="flex min-w-0 items-center gap-7">
-                    <Comeback className="cursor-pointer text-lightMain" />
-                    <span className="min-w-0 truncate text-xl font-black uppercase text-lightMain">
-                        {token?.symbol || (isNewRoute ? slug : legacySymbol)}
-                    </span>
-                </div>
-                <div className="ml-auto flex shrink-0 items-center gap-2">
-                    <MobileSwapButton className="flex !gap-2 whitespace-nowrap !px-4 font-bold" token={token} />
-                    <TokenAskChatButton
-                        coingeckoId={query.coingecko_id}
-                        chainId={query.chain_id}
-                        address={query.address}
-                        symbol={token.symbol}
-                    />
-                </div>
-            </div>
+            <DetailHeader
+                className="z-30"
+                title={<span className="uppercase">{token?.symbol || (isNewRoute ? slug : legacySymbol)}</span>}
+                actions={
+                    <>
+                        <MobileSwapButton
+                            className="mr-1 flex !gap-2 whitespace-nowrap !px-4 font-bold"
+                            token={token}
+                        />
+                        <TokenAskChatButton
+                            coingeckoId={query.coingecko_id}
+                            chainId={query.chain_id}
+                            address={query.address}
+                            symbol={token.symbol}
+                        />
+                    </>
+                }
+            />
             <WrapTokenMarketData className="sticky" token={token} />
             <CategoryTabs token={token} className="sticky top-[54px] !z-30 md:top-[60px]" />
             <div className="flex grow flex-col p-3">{props.children}</div>

@@ -21,7 +21,7 @@ import { memo, useRef } from 'react';
 import type { Address } from 'viem';
 
 import { AddressLink, TxLink } from '#/app/[locale]/(normal)/(tabs)/tx/[chain_id]/[hash]/components/TxLink.js';
-import { Comeback } from '#/components/Comeback.js';
+import { DETAIL_HEADER_ACTION_CLASS_NAME, DetailHeader } from '#/components/DetailHeader.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
@@ -141,14 +141,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
     if (isLoading || shouldKeepSwapDetailPending({ activity, polling, isIntent, elapsedMs })) {
         return (
             <div className="flex flex-col">
-                <div className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-line bg-primaryBottom px-4">
-                    <div className="flex min-w-0 items-center gap-7">
-                        <Comeback className="cursor-pointer text-lightMain" />
-                        <span className="min-w-0 truncate text-xl font-bold text-lightMain">
-                            <Trans>Transaction</Trans>
-                        </span>
-                    </div>
-                </div>
+                <DetailHeader className="z-30" title={<Trans>Transaction</Trans>} />
                 <div className="p-4">
                     <Loading />
                 </div>
@@ -184,19 +177,18 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
     const avatar = <Avatar alt={activity.owner} className="size-10 shrink-0 rounded-full" src={avatarUrl} size={40} />;
     return (
         <div className="flex flex-col">
-            <div className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-line bg-primaryBottom px-4">
-                <div className="flex min-w-0 items-center gap-7">
-                    <Comeback className="cursor-pointer text-lightMain" />
-                    <span className="min-w-0 truncate text-xl font-bold text-lightMain">
-                        <Trans>Transaction</Trans>
-                    </span>
-                </div>
-                <WalletBaseMoreAction
-                    icon={<MoreCircleIcon width={24} height={24} className="text-main" />}
-                    address={activity.owner as Address}
-                    ens={ensHandle}
-                />
-            </div>
+            <DetailHeader
+                className="z-30"
+                title={<Trans>Transaction</Trans>}
+                actions={
+                    <WalletBaseMoreAction
+                        icon={<MoreCircleIcon width={20} height={20} />}
+                        buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
+                        address={activity.owner as Address}
+                        ens={ensHandle}
+                    />
+                }
+            />
             <div className="flex items-center justify-between px-4 py-3">
                 <div className="flex min-w-0 items-center gap-3">
                     {profileUrl ? <Link href={profileUrl}>{avatar}</Link> : avatar}

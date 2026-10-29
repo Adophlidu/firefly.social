@@ -7,7 +7,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { useEffect } from 'react';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
-import { Comeback } from '#/components/Comeback.js';
+import { DETAIL_HEADER_ACTION_CLASS_NAME, DetailHeader } from '#/components/DetailHeader.js';
 import { PredictionProfileFollowButton } from '#/components/Prediction/PredictionProfileFollowButton.js';
 import { PredictionProfileShareButton } from '#/components/Prediction/PredictionProfileShareButton.js';
 import { predictionTraderToChatClientTool } from '#/helpers/toChatClientTool.js';
@@ -45,24 +45,21 @@ export function PredictionProfilePageHeader({
     const showFollowButton = !!followButtonEntry && !followButtonEntry.isIntersecting;
 
     return (
-        <div className="sticky top-0 z-40 flex h-[60px] items-center justify-between border-b border-line bg-primaryBottom px-4">
-            <div className="flex min-w-0 items-center gap-2">
-                <Comeback className="cursor-pointer text-lightMain" />
-                {name && showFollowButton ? (
-                    <span className="min-w-0 truncate text-xl font-black text-main">{name}</span>
-                ) : null}
-            </div>
-            <div className="flex shrink-0 items-center gap-3">
-                <div className={cn(!showFollowButton ? 'pointer-events-none opacity-0' : '')}>
-                    <PredictionProfileFollowButton address={address} platform={platform} />
-                </div>
-                <AskChatButton
-                    kind="predictionTrader"
-                    getTool={() => predictionTraderToChatClientTool(platform, address)}
-                    buttonClassName="size-auto"
-                />
-                <PredictionProfileShareButton address={address} platform={platform} />
-            </div>
-        </div>
+        <DetailHeader
+            title={name && showFollowButton ? name : null}
+            actions={
+                <>
+                    <div className={cn('mr-2', !showFollowButton ? 'pointer-events-none opacity-0' : '')}>
+                        <PredictionProfileFollowButton address={address} platform={platform} />
+                    </div>
+                    <AskChatButton
+                        kind="predictionTrader"
+                        getTool={() => predictionTraderToChatClientTool(platform, address)}
+                        buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
+                    />
+                    <PredictionProfileShareButton address={address} platform={platform} />
+                </>
+            }
+        />
     );
 }

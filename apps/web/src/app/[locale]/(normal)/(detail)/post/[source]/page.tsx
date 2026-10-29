@@ -8,7 +8,7 @@ import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation.js';
 import { Suspense } from 'react';
 
-import { Comeback } from '#/components/Comeback.js';
+import { DetailHeader } from '#/components/DetailHeader.js';
 import { ArticleMarkup } from '#/components/Markup/ArticleMarkup.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isSocialSourceInUrl } from '#/helpers/isSource.js';
@@ -79,12 +79,7 @@ async function PostEntryContent(props: Props) {
         } else {
             return (
                 <>
-                    <header className="sticky top-0 z-40 flex items-center border-b border-line bg-primaryBottom px-4 py-[18px]">
-                        <Comeback className="mr-8" />
-                        <h2 className="text-xl font-black leading-6">
-                            <Trans>Details</Trans>
-                        </h2>
-                    </header>
+                    <DetailHeader title={<Trans>Details</Trans>} />
                     <article>
                         <ArticleMarkup>{article.content}</ArticleMarkup>
                     </article>

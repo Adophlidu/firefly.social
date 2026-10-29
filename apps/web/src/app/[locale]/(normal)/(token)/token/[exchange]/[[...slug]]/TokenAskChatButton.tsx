@@ -3,6 +3,7 @@
 import { memo } from 'react';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
+import { DETAIL_HEADER_ACTION_CLASS_NAME } from '#/components/DetailHeader.js';
 import { type ChatTokenTarget, tokenToChatClientTool } from '#/helpers/toChatClientTool.js';
 
 export const TokenAskChatButton = memo(function TokenAskChatButton(props: ChatTokenTarget) {
@@ -10,7 +11,7 @@ export const TokenAskChatButton = memo(function TokenAskChatButton(props: ChatTo
         <AskChatButton
             kind="token"
             getTool={() => tokenToChatClientTool(props)}
-            buttonClassName="text-lightMain transition-colors hover:bg-lightBg hover:text-main active:scale-100 active:bg-lightBg"
+            buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
         />
     );
 });

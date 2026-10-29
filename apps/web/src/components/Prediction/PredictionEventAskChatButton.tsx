@@ -4,6 +4,7 @@ import type { PredictionPlatform } from '@dimensiondev/enums';
 import { memo } from 'react';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
+import { DETAIL_HEADER_ACTION_CLASS_NAME } from '#/components/DetailHeader.js';
 import { predictionEventToChatClientTool } from '#/helpers/toChatClientTool.js';
 
 interface PredictionEventAskChatButtonProps {
@@ -21,8 +22,7 @@ export const PredictionEventAskChatButton = memo(function PredictionEventAskChat
         <AskChatButton
             kind="predictionEvent"
             getTool={() => predictionEventToChatClientTool(platform, eventId, isMulti)}
-            // Same box as the Bookmark IconButton next to it.
-            buttonClassName="text-lightMain transition-colors hover:bg-lightBg hover:text-main active:scale-100 active:bg-lightBg"
+            buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
         />
     );
 });

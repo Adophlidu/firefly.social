@@ -10,9 +10,9 @@ import { type PropsWithChildren, Suspense } from 'react';
 
 import { FollowPageLayout } from '#/app/[locale]/(normal)/(detail)/profile/pages/FollowPageLayout.js';
 import { ProfileRelationContextProvider } from '#/app/[locale]/(normal)/(detail)/profile/pages/ProfileRelationContextProvider.js';
+import { DetailHeader } from '#/components/DetailHeader.js';
 import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { NoSSR } from '#/components/NoSSR.js';
-import { Title } from '#/components/Profile/Title.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
@@ -62,7 +62,7 @@ async function RelationLayoutChrome({
 
     return (
         <>
-            <Title title={displayName} className="sticky top-0 border-b border-line" />
+            <DetailHeader title={displayName} />
             <FollowPageLayout profile={profile} category={category}>
                 <LoginRequiredGuard
                     className="lg:!pt-0"
