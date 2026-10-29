@@ -160,6 +160,9 @@ msgstr "查看訂單"
 msgid "Followed @{0} on {sourceName}"
 msgstr "已在 {sourceName} 上追蹤 @{0}"
 
+msgid "Unpin {marketDisplayName}"
+msgstr "取消釘選 {marketDisplayName}"
+
 msgid "Communities"
 msgstr "群組"
 
@@ -814,9 +817,6 @@ msgstr "<0>{userName}</0> 引用了你的<1>交易</1>"
 msgid "Commands"
 msgstr "命令"
 
-msgid "Add {marketDisplayName} favorite"
-msgstr "將{marketDisplayName}加入收藏"
-
 msgid "View similar symbols"
 msgstr "查看名稱相似的代幣"
 
@@ -825,9 +825,6 @@ msgstr "無法載入 Token 用量。"
 
 msgid "DAOs"
 msgstr "DAOs"
-
-msgid "Add {selectedMarketDisplayName} favorite"
-msgstr "將{selectedMarketDisplayName}加入收藏"
 
 msgid "Scheduled"
 msgstr "已預約"
@@ -1779,6 +1776,9 @@ msgstr "編輯保證金"
 
 msgid "No activity yet"
 msgstr "这里空空如也"
+
+msgid "Failed to pin market"
+msgstr "釘選市場失敗"
 
 msgid "User Name is not available"
 msgstr "此使用者名稱已被佔用"
@@ -3056,6 +3056,9 @@ msgstr "交易正在進行中。"
 msgid "{teamName} 1H Totals"
 msgstr "{teamName} 上半場總分"
 
+msgid "Unpin {selectedMarketDisplayName}"
+msgstr "取消釘選 {selectedMarketDisplayName}"
+
 msgid "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 msgstr "合約未包含代理機制。代理合約允許持有者修改代幣功能並可能影響價格。"
 
@@ -3441,9 +3444,6 @@ msgstr "新委託數量"
 
 msgid "PASTE"
 msgstr "貼上"
-
-msgid "Failed to add favorite"
-msgstr "加入收藏失敗"
 
 msgid "Search connected accounts"
 msgstr "搜尋已連接的帳號"
@@ -3896,9 +3896,6 @@ msgstr "未發現已驗證地址"
 
 msgid "Market Cap is sourced from CoinGecko and includes token issued on other blockchain."
 msgstr "市值數據來自 CoinGecko，包含該代幣在其他區塊鏈上的發行量。"
-
-msgid "Remove {marketDisplayName} favorite"
-msgstr "取消收藏{marketDisplayName}"
 
 msgid "Etherscan Request"
 msgstr "Etherscan 請求"
@@ -4937,6 +4934,9 @@ msgstr "Dex 代幣"
 msgid "Add another option"
 msgstr "新增選項"
 
+msgid "Pin {selectedMarketDisplayName}"
+msgstr "釘選 {selectedMarketDisplayName}"
+
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
 msgstr "{0} 人參與"
@@ -4999,9 +4999,6 @@ msgstr "您的助記詞"
 #. placeholder {0}: channel.name
 msgid "Added #{0} on {sourceName}"
 msgstr "在 {sourceName} 新增了 #{0}"
-
-msgid "Remove {selectedMarketDisplayName} favorite"
-msgstr "取消收藏{selectedMarketDisplayName}"
 
 msgid "Failed to switch chain"
 msgstr "切換鏈失敗"
@@ -6188,6 +6185,9 @@ msgstr "刪除聊天失敗。"
 msgid "Each invite code can only be redeemed once."
 msgstr "每個邀請碼僅可使用一次。"
 
+msgid "Pin {marketDisplayName}"
+msgstr "釘選 {marketDisplayName}"
+
 msgid "Closed PNL"
 msgstr "已實現盈虧"
 
@@ -6277,9 +6277,6 @@ msgstr "儲存"
 
 msgid "Halftime Result"
 msgstr "中場結果"
-
-msgid "Failed to remove favorite"
-msgstr "取消收藏失敗"
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -7363,6 +7360,9 @@ msgstr "核准 {who} 無限量支出位於 {0} 的代幣"
 msgid "No results for \"{keyword}\""
 msgstr "未找到與 \"{keyword}\" 相關的結果"
 
+msgid "Ask AI"
+msgstr "問問 AI"
+
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "如果該功能存在，項目方即使放棄所有權後仍可能重新取得控制權"
 
@@ -7715,6 +7715,9 @@ msgstr "如果訂單 C 成交，取消訂單 B"
 
 msgid "Tip liked."
 msgstr "按赞成功。"
+
+msgid "Failed to unpin market"
+msgstr "取消釘選市場失敗"
 
 msgid "Trades"
 msgstr "交易記錄"

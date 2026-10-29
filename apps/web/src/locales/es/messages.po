@@ -163,6 +163,9 @@ msgstr "Ver órdenes"
 msgid "Followed @{0} on {sourceName}"
 msgstr "Seguiste a @{0} en {sourceName}"
 
+msgid "Unpin {marketDisplayName}"
+msgstr "Desanclar {marketDisplayName}"
+
 msgid "Communities"
 msgstr "Comunidades"
 
@@ -821,9 +824,6 @@ msgstr "<0>{userName}</0> citó tu <1>transacción</1>"
 msgid "Commands"
 msgstr "Comandos"
 
-msgid "Add {marketDisplayName} favorite"
-msgstr "Añadir {marketDisplayName} a favoritos"
-
 msgid "View similar symbols"
 msgstr "Ver símbolos similares"
 
@@ -832,9 +832,6 @@ msgstr "No se pudo cargar el uso de tokens."
 
 msgid "DAOs"
 msgstr "DAOs"
-
-msgid "Add {selectedMarketDisplayName} favorite"
-msgstr "Añadir {selectedMarketDisplayName} a favoritos"
 
 msgid "Scheduled"
 msgstr "Programado"
@@ -1790,6 +1787,9 @@ msgstr "Editar margen"
 
 msgid "No activity yet"
 msgstr "Sin actividad aún"
+
+msgid "Failed to pin market"
+msgstr "No se pudo anclar el mercado"
 
 msgid "User Name is not available"
 msgstr "Nombre de Usuario no está disponible"
@@ -3073,6 +3073,9 @@ msgstr "La transacción está en curso."
 msgid "{teamName} 1H Totals"
 msgstr "Totales 1H de {teamName}"
 
+msgid "Unpin {selectedMarketDisplayName}"
+msgstr "Desanclar {selectedMarketDisplayName}"
+
 msgid "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 msgstr "No hay proxy en el contrato. El contrato proxy significa que el propietario del contrato puede modificar la función del token y posiblemente afectar el precio."
 
@@ -3462,9 +3465,6 @@ msgstr "Nuevo tamaño de la orden"
 
 msgid "PASTE"
 msgstr "PEGAR"
-
-msgid "Failed to add favorite"
-msgstr "Error al añadir a favoritos"
 
 msgid "Search connected accounts"
 msgstr "Buscar cuentas conectadas"
@@ -3921,9 +3921,6 @@ msgstr "No se encontraron direcciones verificadas"
 
 msgid "Market Cap is sourced from CoinGecko and includes token issued on other blockchain."
 msgstr "La capitalización de mercado proviene de CoinGecko e incluye token emitido en otra blockchain."
-
-msgid "Remove {marketDisplayName} favorite"
-msgstr "Quitar {marketDisplayName} de favoritos"
 
 msgid "Etherscan Request"
 msgstr "Solicitud de Etherscan"
@@ -4968,6 +4965,9 @@ msgstr "Dex"
 msgid "Add another option"
 msgstr "Agregar otra opción"
 
+msgid "Pin {selectedMarketDisplayName}"
+msgstr "Anclar {selectedMarketDisplayName}"
+
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
 msgstr "{0} entregados"
@@ -5030,9 +5030,6 @@ msgstr "Tu Frase de Recuperación"
 #. placeholder {0}: channel.name
 msgid "Added #{0} on {sourceName}"
 msgstr "Agregaste #{0} en {sourceName}"
-
-msgid "Remove {selectedMarketDisplayName} favorite"
-msgstr "Quitar {selectedMarketDisplayName} de favoritos"
 
 msgid "Failed to switch chain"
 msgstr "Error al cambiar de cadena"
@@ -6227,6 +6224,9 @@ msgstr "No se pudieron eliminar los chats."
 msgid "Each invite code can only be redeemed once."
 msgstr "Cada código de invitación solo se puede canjear una vez."
 
+msgid "Pin {marketDisplayName}"
+msgstr "Anclar {marketDisplayName}"
+
 msgid "Closed PNL"
 msgstr "PNL realizado"
 
@@ -6316,9 +6316,6 @@ msgstr "Guardar"
 
 msgid "Halftime Result"
 msgstr "Resultado al descanso"
-
-msgid "Failed to remove favorite"
-msgstr "Error al eliminar de favoritos"
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -7405,6 +7402,9 @@ msgstr "Aprobar que {who} gaste una cantidad ILIMITADA del token en {0}"
 msgid "No results for \"{keyword}\""
 msgstr "No hay resultados para \"{keyword}\""
 
+msgid "Ask AI"
+msgstr "Preguntar a la IA"
+
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "Si esta función existe, es posible que el propietario del proyecto recupere la propiedad incluso después de haberla cedido"
 
@@ -7758,6 +7758,9 @@ msgstr "Si se ejecuta la orden C, cancelar la orden B"
 
 msgid "Tip liked."
 msgstr "Consejo marcado como me gusta."
+
+msgid "Failed to unpin market"
+msgstr "No se pudo desanclar el mercado"
 
 msgid "Trades"
 msgstr "Operaciones"

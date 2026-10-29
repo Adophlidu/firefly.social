@@ -386,12 +386,6 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                     <h1 className={cn(styles.pageTitle, 'font-bold')}>
                         <Trans>Perpetuals</Trans>
                     </h1>
-                    <AskChatButton
-                        kind="perps"
-                        getTool={() => perpsToChatClientTool(toRawPerpsMarketName(selectedCoin))}
-                        className="mr-auto"
-                        buttonClassName="size-auto"
-                    />
                     <PerpsAccountHeader
                         address={accountAddress}
                         onIntent={(intent) => void handleWalletIntent(intent)}
@@ -406,6 +400,19 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             description={annotationQuery.data?.description}
                             onSelect={handleSelectMarket}
                             onSelectedFavoriteChange={setSelectedFavorite}
+                            action={
+                                <AskChatButton
+                                    kind="perps"
+                                    getTool={() => perpsToChatClientTool(toRawPerpsMarketName(selectedCoin))}
+                                    className={styles.marketAskAi}
+                                    buttonClassName={cn(styles.marketAskAiButton, 'text-main')}
+                                    label={
+                                        <span className={styles.marketAskAiLabel}>
+                                            <Trans>Ask AI</Trans>
+                                        </span>
+                                    }
+                                />
+                            }
                         />
                         <div className={styles.mobileMarketSummary}>
                             <div className={styles.mobilePriceSummary}>

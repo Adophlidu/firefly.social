@@ -26,7 +26,7 @@ import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
-import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
+import { PerpsPinButton } from '@dimensiondev/ui/PerpsPinButton';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
@@ -43,7 +43,17 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
-import { Fragment, type KeyboardEvent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+    Fragment,
+    type KeyboardEvent,
+    memo,
+    type ReactNode,
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
 
 import {
     filterAndOrderPerpsMarkets,
@@ -87,6 +97,8 @@ interface Props {
     description?: string;
     onSelect: (coin: string) => void;
     onSelectedFavoriteChange?: (favorite: boolean) => void;
+    /** Rendered right after the market trigger, for actions scoped to the selected market. */
+    action?: ReactNode;
 }
 
 function formatChange(value: string | undefined, ratio: number | undefined, szDecimals: number | undefined) {
@@ -151,9 +163,9 @@ const MarketRow = memo(function MarketRow({
             onKeyDown={handleKeyDown}
         >
             <span className="flex min-w-0 items-center gap-1.5">
-                <PerpsFavoriteButton
-                    favorite={favorite}
-                    label={favorite ? t`Remove ${marketDisplayName} favorite` : t`Add ${marketDisplayName} favorite`}
+                <PerpsPinButton
+                    pinned={favorite}
+                    label={favorite ? t`Unpin ${marketDisplayName}` : t`Pin ${marketDisplayName}`}
                     className="size-[18px]"
                     disabled={favoriteDisabled}
                     onClick={(event) => {
@@ -197,6 +209,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     description,
     onSelect,
     onSelectedFavoriteChange,
+    action,
 }: Props) {
     const queryClient = useQueryClient();
     const locale = useLocale();
@@ -295,7 +308,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
         },
         onError: (error, { favorite }, context) => {
             queryClient.setQueryData(favoritesQueryKey, context?.previous);
-            enqueueMessageFromError(error, favorite ? t`Failed to remove favorite` : t`Failed to add favorite`);
+            enqueueMessageFromError(error, favorite ? t`Failed to unpin market` : t`Failed to pin market`);
         },
         onSuccess: (_data, { favorite, name }) => {
             const data = {
@@ -604,12 +617,12 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                 return (
                     <>
                         <div className={cn(styles.marketSelectorRow, 'flex min-w-0 items-center gap-2')}>
-                            <PerpsFavoriteButton
-                                favorite={selectedFavorite}
+                            <PerpsPinButton
+                                pinned={selectedFavorite}
                                 label={
                                     selectedFavorite
-                                        ? t`Remove ${selectedMarketDisplayName} favorite`
-                                        : t`Add ${selectedMarketDisplayName} favorite`
+                                        ? t`Unpin ${selectedMarketDisplayName}`
+                                        : t`Pin ${selectedMarketDisplayName}`
                                 }
                                 className={cn(styles.marketFavorite, 'size-5')}
                                 disabled={favoriteMutation.isPending}
@@ -640,6 +653,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                     />
                                 </span>
                             </PopoverButton>
+                            {action}
                         </div>
 
                         {isMobile ? (

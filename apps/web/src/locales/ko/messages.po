@@ -160,6 +160,9 @@ msgstr "주문 보기"
 msgid "Followed @{0} on {sourceName}"
 msgstr "{sourceName}에서 @{0}을(를) 팔로우했습니다"
 
+msgid "Unpin {marketDisplayName}"
+msgstr "{marketDisplayName} 고정 해제"
+
 msgid "Communities"
 msgstr "커뮤니티"
 
@@ -814,9 +817,6 @@ msgstr "<0>{userName}</0>님이 회원님의 <1>거래</1>를 인용했습니다
 msgid "Commands"
 msgstr "명령어"
 
-msgid "Add {marketDisplayName} favorite"
-msgstr "{marketDisplayName} 즐겨찾기 추가"
-
 msgid "View similar symbols"
 msgstr "유사한 심볼 보기"
 
@@ -825,9 +825,6 @@ msgstr "토큰 사용량을 불러오지 못했습니다."
 
 msgid "DAOs"
 msgstr "DAOs"
-
-msgid "Add {selectedMarketDisplayName} favorite"
-msgstr "{selectedMarketDisplayName} 즐겨찾기 추가"
 
 msgid "Scheduled"
 msgstr "예약됨"
@@ -1779,6 +1776,9 @@ msgstr "마진 수정"
 
 msgid "No activity yet"
 msgstr "아직 활동이 없습니다"
+
+msgid "Failed to pin market"
+msgstr "마켓 고정에 실패했습니다"
 
 msgid "User Name is not available"
 msgstr "사용자 이름을 사용할 수 없습니다"
@@ -3056,6 +3056,9 @@ msgstr "거래가 진행 중입니다."
 msgid "{teamName} 1H Totals"
 msgstr "{teamName} 전반 합계"
 
+msgid "Unpin {selectedMarketDisplayName}"
+msgstr "{selectedMarketDisplayName} 고정 해제"
+
 msgid "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 msgstr "컨트랙트에 프록시가 없습니다. 프록시 컨트랙트는 컨트랙트 소유자가 토큰 기능을 수정하여 가격에 영향을 줄 수 있음을 의미합니다."
 
@@ -3441,9 +3444,6 @@ msgstr "새 주문 수량"
 
 msgid "PASTE"
 msgstr "붙여넣기"
-
-msgid "Failed to add favorite"
-msgstr "즐겨찾기 추가 실패"
 
 msgid "Search connected accounts"
 msgstr "연결된 계정 검색"
@@ -3896,9 +3896,6 @@ msgstr "인증된 주소를 찾을 수 없습니다"
 
 msgid "Market Cap is sourced from CoinGecko and includes token issued on other blockchain."
 msgstr "시가총액은 CoinGecko에서 제공하며 다른 블록체인에 발행된 토큰을 포함합니다."
-
-msgid "Remove {marketDisplayName} favorite"
-msgstr "{marketDisplayName} 즐겨찾기 삭제"
 
 msgid "Etherscan Request"
 msgstr "Etherscan 요청"
@@ -4937,6 +4934,9 @@ msgstr "Dex"
 msgid "Add another option"
 msgstr "옵션 추가"
 
+msgid "Pin {selectedMarketDisplayName}"
+msgstr "{selectedMarketDisplayName} 고정"
+
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
 msgstr "{0} 제출함"
@@ -4999,9 +4999,6 @@ msgstr "복구 구문"
 #. placeholder {0}: channel.name
 msgid "Added #{0} on {sourceName}"
 msgstr "{sourceName}에서 #{0} 추가함"
-
-msgid "Remove {selectedMarketDisplayName} favorite"
-msgstr "{selectedMarketDisplayName} 즐겨찾기 삭제"
 
 msgid "Failed to switch chain"
 msgstr "체인 전환에 실패했습니다"
@@ -6188,6 +6185,9 @@ msgstr "채팅을 삭제하지 못했습니다."
 msgid "Each invite code can only be redeemed once."
 msgstr "각 초대 코드는 한 번만 사용할 수 있습니다."
 
+msgid "Pin {marketDisplayName}"
+msgstr "{marketDisplayName} 고정"
+
 msgid "Closed PNL"
 msgstr "실현 손익"
 
@@ -6277,9 +6277,6 @@ msgstr "저장"
 
 msgid "Halftime Result"
 msgstr "하프타임 결과"
-
-msgid "Failed to remove favorite"
-msgstr "즐겨찾기 삭제 실패"
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -7363,6 +7360,9 @@ msgstr "{who}이(가) {0} 주소의 토큰을 무제한으로 사용하도록 �
 msgid "No results for \"{keyword}\""
 msgstr "\"{keyword}\"에 대한 결과가 없습니다"
 
+msgid "Ask AI"
+msgstr "AI에게 묻기"
+
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "이 기능이 존재하면 프로젝트 소유자가 소유권을 포기한 후에도 다시 획득할 수 있습니다"
 
@@ -7715,6 +7715,9 @@ msgstr "주문 C가 체결되면 주문 B 취소"
 
 msgid "Tip liked."
 msgstr "팁에 좋아요를 눌렀습니다."
+
+msgid "Failed to unpin market"
+msgstr "마켓 고정 해제에 실패했습니다"
 
 msgid "Trades"
 msgstr "거래"

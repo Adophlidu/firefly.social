@@ -9,7 +9,7 @@ import type { ClientToolInvocation } from '@dimensiondev/ui/userClientTools';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { useHasChatAccess } from '#/hooks/useChatAccess.js';
@@ -33,6 +33,8 @@ interface AskChatButtonProps {
     getTool: () => ClientToolInvocation;
     className?: string;
     buttonClassName?: string;
+    /** Visible text next to the sparkle; icon-only when omitted. */
+    label?: ReactNode;
 }
 
 /**
@@ -46,6 +48,7 @@ export const AskChatButton = memo(function AskChatButton({
     getTool,
     className,
     buttonClassName,
+    label,
 }: AskChatButtonProps) {
     const { t } = useLingui();
     const router = useRouter();
@@ -90,7 +93,12 @@ export const AskChatButton = memo(function AskChatButton({
             loginRequired={false}
             className={className}
             tooltip={t`Ask Firefly AI`}
-            button={<FireflyAiIcon width={20} height={20} className="shrink-0" aria-label={t`Ask Firefly AI`} />}
+            button={
+                <>
+                    <FireflyAiIcon width={20} height={20} className="shrink-0" aria-label={t`Ask Firefly AI`} />
+                    {label}
+                </>
+            }
             buttonClassName={cn('size-8 justify-center rounded-lg text-main', buttonClassName)}
         >
             <MenuGroup>

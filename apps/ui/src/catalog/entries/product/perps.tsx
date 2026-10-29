@@ -1,6 +1,6 @@
 import '@dimensiondev/ui/Tooltip.css';
 
-import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
+import { PerpsPinButton } from '@dimensiondev/ui/PerpsPinButton';
 import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
 
 import type { CatalogCategory } from '#/catalog/types.js';
@@ -42,25 +42,25 @@ export const perpsCategory: CatalogCategory = {
             ],
         },
         {
-            slug: 'perps-favorite-button',
-            title: 'Perps Favorite Button',
+            slug: 'perps-pin-button',
+            title: 'Perps Pin Button',
             description:
-                'Live @dimensiondev/ui/PerpsFavoriteButton — a star toggle used to favorite a perps market. label is a required aria-label prop.',
+                'Live @dimensiondev/ui/PerpsPinButton — a pin toggle that pins a perps market to the top of the market list. Pinned markets show a filled pin that previews unpin on hover. label is a required aria-label prop.',
             examples: [
                 {
                     render: (
                         <>
-                            <Swatch label="favorited">
-                                <PerpsFavoriteButton favorite label="Remove from favorites" className="size-5" />
+                            <Swatch label="pinned">
+                                <PerpsPinButton pinned label="Unpin market" className="size-5" />
                             </Swatch>
-                            <Swatch label="not favorited">
-                                <PerpsFavoriteButton favorite={false} label="Add to favorites" className="size-5" />
+                            <Swatch label="not pinned">
+                                <PerpsPinButton pinned={false} label="Pin market" className="size-5" />
                             </Swatch>
                         </>
                     ),
-                    usage: `import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
+                    usage: `import { PerpsPinButton } from '@dimensiondev/ui/PerpsPinButton';
 
-<PerpsFavoriteButton favorite={isFavorite} label="Toggle favorite" onClick={toggle} />`,
+<PerpsPinButton pinned={isPinned} label={isPinned ? 'Unpin market' : 'Pin market'} onClick={toggle} />`,
                 },
             ],
         },

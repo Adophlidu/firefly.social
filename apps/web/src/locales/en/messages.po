@@ -162,6 +162,9 @@ msgstr "View orders"
 msgid "Followed @{0} on {sourceName}"
 msgstr "Followed @{0} on {sourceName}"
 
+msgid "Unpin {marketDisplayName}"
+msgstr "Unpin {marketDisplayName}"
+
 msgid "Communities"
 msgstr "Communities"
 
@@ -820,9 +823,6 @@ msgstr "<0>{userName}</0> quoted your <1>transaction</1>"
 msgid "Commands"
 msgstr "Commands"
 
-msgid "Add {marketDisplayName} favorite"
-msgstr "Add {marketDisplayName} favorite"
-
 msgid "View similar symbols"
 msgstr "View similar symbols"
 
@@ -831,9 +831,6 @@ msgstr "Failed to load token usage."
 
 msgid "DAOs"
 msgstr "DAOs"
-
-msgid "Add {selectedMarketDisplayName} favorite"
-msgstr "Add {selectedMarketDisplayName} favorite"
 
 msgid "Scheduled"
 msgstr "Scheduled"
@@ -1789,6 +1786,9 @@ msgstr "Edit margin"
 
 msgid "No activity yet"
 msgstr "No activity yet"
+
+msgid "Failed to pin market"
+msgstr "Failed to pin market"
 
 msgid "User Name is not available"
 msgstr "User Name is not available"
@@ -3072,6 +3072,9 @@ msgstr "The transaction is in progress."
 msgid "{teamName} 1H Totals"
 msgstr "{teamName} 1H Totals"
 
+msgid "Unpin {selectedMarketDisplayName}"
+msgstr "Unpin {selectedMarketDisplayName}"
+
 msgid "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 msgstr "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 
@@ -3461,9 +3464,6 @@ msgstr "New order size"
 
 msgid "PASTE"
 msgstr "PASTE"
-
-msgid "Failed to add favorite"
-msgstr "Failed to add favorite"
 
 msgid "Search connected accounts"
 msgstr "Search connected accounts"
@@ -3920,9 +3920,6 @@ msgstr "No verified addresses found"
 
 msgid "Market Cap is sourced from CoinGecko and includes token issued on other blockchain."
 msgstr "Market Cap is sourced from CoinGecko and includes token issued on other blockchain."
-
-msgid "Remove {marketDisplayName} favorite"
-msgstr "Remove {marketDisplayName} favorite"
 
 msgid "Etherscan Request"
 msgstr "Etherscan Request"
@@ -4967,6 +4964,9 @@ msgstr "Dex"
 msgid "Add another option"
 msgstr "Add another option"
 
+msgid "Pin {selectedMarketDisplayName}"
+msgstr "Pin {selectedMarketDisplayName}"
+
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
 msgstr "{0} turned in"
@@ -5029,9 +5029,6 @@ msgstr "Your Recovery Phrase"
 #. placeholder {0}: channel.name
 msgid "Added #{0} on {sourceName}"
 msgstr "Added #{0} on {sourceName}"
-
-msgid "Remove {selectedMarketDisplayName} favorite"
-msgstr "Remove {selectedMarketDisplayName} favorite"
 
 msgid "Failed to switch chain"
 msgstr "Failed to switch chain"
@@ -6226,6 +6223,9 @@ msgstr "Failed to delete chats."
 msgid "Each invite code can only be redeemed once."
 msgstr "Each invite code can only be redeemed once."
 
+msgid "Pin {marketDisplayName}"
+msgstr "Pin {marketDisplayName}"
+
 msgid "Closed PNL"
 msgstr "Closed PNL"
 
@@ -6315,9 +6315,6 @@ msgstr "Save"
 
 msgid "Halftime Result"
 msgstr "Halftime Result"
-
-msgid "Failed to remove favorite"
-msgstr "Failed to remove favorite"
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -7404,6 +7401,9 @@ msgstr "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 msgid "No results for \"{keyword}\""
 msgstr "No results for \"{keyword}\""
 
+msgid "Ask AI"
+msgstr "Ask AI"
+
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 
@@ -7757,6 +7757,9 @@ msgstr "If order C is filled, cancel order B"
 
 msgid "Tip liked."
 msgstr "Tip liked."
+
+msgid "Failed to unpin market"
+msgstr "Failed to unpin market"
 
 msgid "Trades"
 msgstr "Trades"

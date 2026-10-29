@@ -160,6 +160,9 @@ msgstr "注文を表示"
 msgid "Followed @{0} on {sourceName}"
 msgstr "{sourceName} で @{0} をフォローしました"
 
+msgid "Unpin {marketDisplayName}"
+msgstr "{marketDisplayName} のピン留めを解除"
+
 msgid "Communities"
 msgstr "コミュニティ"
 
@@ -814,9 +817,6 @@ msgstr "<0>{userName}</0> があなたの<1>取引</1>を引用しました"
 msgid "Commands"
 msgstr "コマンド"
 
-msgid "Add {marketDisplayName} favorite"
-msgstr "{marketDisplayName}をお気に入りに追加"
-
 msgid "View similar symbols"
 msgstr "類似した名前のトークンを見る"
 
@@ -825,9 +825,6 @@ msgstr "トークン使用量を読み込めませんでした。"
 
 msgid "DAOs"
 msgstr "DAO"
-
-msgid "Add {selectedMarketDisplayName} favorite"
-msgstr "{selectedMarketDisplayName}をお気に入りに追加"
 
 msgid "Scheduled"
 msgstr "予約済み"
@@ -1779,6 +1776,9 @@ msgstr "証拠金を編集"
 
 msgid "No activity yet"
 msgstr "まだアクティビティがありません"
+
+msgid "Failed to pin market"
+msgstr "マーケットのピン留めに失敗しました"
 
 msgid "User Name is not available"
 msgstr "ユーザー名は使用できません"
@@ -3056,6 +3056,9 @@ msgstr "取引が進行中です。"
 msgid "{teamName} 1H Totals"
 msgstr "{teamName} 前半合計"
 
+msgid "Unpin {selectedMarketDisplayName}"
+msgstr "{selectedMarketDisplayName} のピン留めを解除"
+
 msgid "There is no proxy in the contract. The proxy contract means contract owner can modify the function of the token and possibly effect the price."
 msgstr "コントラクトにプロキシはありません。プロキシコントラクトは、コントラクトオーナーがトークンの機能を変更し、価格に影響を与える可能性があることを意味します。"
 
@@ -3441,9 +3444,6 @@ msgstr "新しい注文数量"
 
 msgid "PASTE"
 msgstr "貼り付け"
-
-msgid "Failed to add favorite"
-msgstr "お気に入りの追加に失敗しました"
 
 msgid "Search connected accounts"
 msgstr "接続済みアカウントを検索"
@@ -3896,9 +3896,6 @@ msgstr "認証済みアドレスが見つかりません"
 
 msgid "Market Cap is sourced from CoinGecko and includes token issued on other blockchain."
 msgstr "時価総額は CoinGecko から取得され、他のブロックチェーンで発行されたトークンも含まれます。"
-
-msgid "Remove {marketDisplayName} favorite"
-msgstr "{marketDisplayName}をお気に入りから削除"
 
 msgid "Etherscan Request"
 msgstr "Etherscan リクエスト"
@@ -4937,6 +4934,9 @@ msgstr "Dex"
 msgid "Add another option"
 msgstr "別のオプションを追加"
 
+msgid "Pin {selectedMarketDisplayName}"
+msgstr "{selectedMarketDisplayName} をピン留め"
+
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
 msgstr "{0} が提出しました"
@@ -4999,9 +4999,6 @@ msgstr "リカバリーフレーズ"
 #. placeholder {0}: channel.name
 msgid "Added #{0} on {sourceName}"
 msgstr "{sourceName} で #{0} を追加しました"
-
-msgid "Remove {selectedMarketDisplayName} favorite"
-msgstr "{selectedMarketDisplayName}をお気に入りから削除"
 
 msgid "Failed to switch chain"
 msgstr "チェーンの切り替えに失敗しました"
@@ -6188,6 +6185,9 @@ msgstr "チャットを削除できませんでした。"
 msgid "Each invite code can only be redeemed once."
 msgstr "各招待コードは一度しか使用できません。"
 
+msgid "Pin {marketDisplayName}"
+msgstr "{marketDisplayName} をピン留め"
+
 msgid "Closed PNL"
 msgstr "確定損益"
 
@@ -6277,9 +6277,6 @@ msgstr "保存"
 
 msgid "Halftime Result"
 msgstr "ハーフタイムの結果"
-
-msgid "Failed to remove favorite"
-msgstr "お気に入りの削除に失敗しました"
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -7363,6 +7360,9 @@ msgstr "{who} が {0} のトークンを無制限に使用することを承認"
 msgid "No results for \"{keyword}\""
 msgstr "\"{keyword}\" の検索結果がありません"
 
+msgid "Ask AI"
+msgstr "AI に聞く"
+
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "この機能が存在する場合、プロジェクトオーナーは所有権を放棄した後でも所有権を取り戻す可能性があります"
 
@@ -7715,6 +7715,9 @@ msgstr "注文 C が約定した場合、注文 B をキャンセル"
 
 msgid "Tip liked."
 msgstr "チップにいいねしました。"
+
+msgid "Failed to unpin market"
+msgstr "マーケットのピン留め解除に失敗しました"
 
 msgid "Trades"
 msgstr "取引"
