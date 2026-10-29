@@ -198,7 +198,7 @@ describe('ChatEmbed settings and usage', () => {
 
         post(frame, { type: 'request-ai-quota' });
         expect(postMessage).toHaveBeenCalledWith(
-            { source: 'firefly-web', type: 'ai-quota', limitReached: true },
+            { source: 'firefly-web', type: 'ai-quota', limitReached: true, usedPercent: 100 },
             window.location.origin,
         );
     });

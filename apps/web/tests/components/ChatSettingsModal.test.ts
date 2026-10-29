@@ -104,14 +104,14 @@ describe('ChatSettingsModal', () => {
         });
     });
 
-    test('refetches the quota when opened and shows the remaining share', () => {
+    test('refetches the quota when opened and shows the used share', () => {
         quota.data = { totalCredits: '200', usedCredits: '50', remainingCredits: '150' };
         renderModal();
         openUsage();
 
         expect(invalidateAiQuota).toHaveBeenCalled();
-        expect(screen.getByText('75%')).toBeTruthy();
-        expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('75');
+        expect(screen.getByText('25%')).toBeTruthy();
+        expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('25');
         expect(screen.queryByText(/Usage limit reached/)).toBeNull();
     });
 
@@ -120,7 +120,7 @@ describe('ChatSettingsModal', () => {
         renderModal();
         openUsage();
 
-        expect(screen.getByText('0%')).toBeTruthy();
+        expect(screen.getByText('100%')).toBeTruthy();
         expect(screen.getByText(/Usage limit reached/)).toBeTruthy();
     });
 
