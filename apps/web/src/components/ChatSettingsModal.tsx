@@ -290,7 +290,7 @@ function ChatModelName({ modelId }: { modelId: string | null }) {
         case ChatModelFamily.Flash:
             return <Trans>Flash</Trans>;
         default:
-            return modelId ? <span className="break-all">{modelId}</span> : <Trans>Other</Trans>;
+            return <Trans>Smart</Trans>;
     }
 }
 

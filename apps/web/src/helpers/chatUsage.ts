@@ -6,17 +6,11 @@ export enum ChatModelFamily {
     Flash = 'flash',
 }
 
-/**
- * Usage rows name the provider model that served the step (e.g. `openai/gpt-6.1-sol:online`),
- * not the picker's allowlist key, so match on the family instead of the exact id.
- */
-export function resolveChatModelFamily(modelId: string | null): ChatModelFamily | null {
-    if (!modelId) return null;
-    const segments = modelId.toLowerCase().split(/[-/:]/);
-    if (segments.includes('deepseek')) return ChatModelFamily.Flash;
-    if (segments.includes('luna')) return ChatModelFamily.Balanced;
-    if (segments.includes('sol') || segments.includes('terra')) return ChatModelFamily.Smart;
-    return null;
+/** The Agent returns stable tiers; unrecognized historical rows use Smart. */
+export function resolveChatModelFamily(modelId: string | null): ChatModelFamily {
+    if (modelId === ChatModelFamily.Balanced) return ChatModelFamily.Balanced;
+    if (modelId === ChatModelFamily.Flash) return ChatModelFamily.Flash;
+    return ChatModelFamily.Smart;
 }
 
 /** `inputTokens` already counts cache reads, so the total is input plus output. */

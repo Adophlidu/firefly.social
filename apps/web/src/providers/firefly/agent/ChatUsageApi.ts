@@ -1,6 +1,6 @@
 import { eveApiFetch } from '#/providers/firefly/agent/EveApi.js';
 
-/** Token spend of one model over the period; `modelId` is the provider model id, or `null` for old sessions. */
+/** Token spend of one model over the period; `modelId` is smart, balanced or flash. */
 export interface ChatModelUsage {
     readonly modelId: string | null;
     readonly inputTokens: number;

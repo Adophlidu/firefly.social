@@ -23,7 +23,11 @@ export function getStoredModelId(
     const key = `${STORAGE_KEY_PREFIX}${sessionId}`;
     const raw = store?.getItem(key);
     const parsed = raw ? parseChatModelId(raw) : null;
-    if (!parsed) return fallback;
+    if (!raw) return fallback;
+    if (!parsed) {
+        store?.setItem(key, DEFAULT_CHAT_MODEL_ID);
+        return DEFAULT_CHAT_MODEL_ID;
+    }
     if (store && raw !== parsed) store.setItem(key, parsed);
     return parsed;
 }

@@ -11,17 +11,16 @@ const row = (modelId: string | null, inputTokens: number, outputTokens: number) 
 });
 
 describe('resolveChatModelFamily', () => {
-    it('maps provider model ids to the picker families', () => {
-        expect(resolveChatModelFamily('openai/gpt-6.1-sol:online')).toBe(ChatModelFamily.Smart);
-        expect(resolveChatModelFamily('openai/gpt-5.6-terra')).toBe(ChatModelFamily.Smart);
-        expect(resolveChatModelFamily('openrouter-openai/gpt-6-luna')).toBe(ChatModelFamily.Balanced);
-        expect(resolveChatModelFamily('deepseek/deepseek-v4-flash-0731:online')).toBe(ChatModelFamily.Flash);
+    it('maps stable tiers to the picker families', () => {
+        expect(resolveChatModelFamily('smart')).toBe(ChatModelFamily.Smart);
+        expect(resolveChatModelFamily('balanced')).toBe(ChatModelFamily.Balanced);
+        expect(resolveChatModelFamily('flash')).toBe(ChatModelFamily.Flash);
     });
 
-    it('returns null for unknown or missing ids', () => {
-        expect(resolveChatModelFamily('anthropic/some-model')).toBeNull();
-        expect(resolveChatModelFamily('acme/solar-1')).toBeNull();
-        expect(resolveChatModelFamily(null)).toBeNull();
+    it('uses Smart for default, unknown or missing ids', () => {
+        for (const id of ['default', 'unknown', null]) {
+            expect(resolveChatModelFamily(id)).toBe(ChatModelFamily.Smart);
+        }
     });
 });
 

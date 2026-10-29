@@ -8,9 +8,9 @@ import { memo } from 'react';
 import { CHAT_MODEL_IDS, type ChatModelId } from '#/lib/models.js';
 
 const MODEL_ICONS = {
-    [CHAT_MODEL_IDS.sol]: LightbulbIcon,
-    [CHAT_MODEL_IDS.luna]: ScaleIcon,
-    [CHAT_MODEL_IDS.deepseekFlash]: LightningIcon,
+    [CHAT_MODEL_IDS.smart]: LightbulbIcon,
+    [CHAT_MODEL_IDS.balanced]: ScaleIcon,
+    [CHAT_MODEL_IDS.flash]: LightningIcon,
 } as const satisfies Record<ChatModelId, typeof LightbulbIcon>;
 
 interface ChatModelIconProps {
