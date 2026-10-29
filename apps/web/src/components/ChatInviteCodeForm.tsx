@@ -19,6 +19,8 @@ interface ChatInviteCodeFormProps {
     submitLabel: ReactNode;
     /** Runs after a successful (first or repeat) redemption; the quota is already refetched. */
     onRedeemed: (result: AiRedeemResult) => void;
+    /** Puts the submit button on the same row as the input. */
+    inline?: boolean;
     className?: string;
 }
 
@@ -26,6 +28,7 @@ interface ChatInviteCodeFormProps {
 export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
     submitLabel,
     onRedeemed,
+    inline = false,
     className,
 }: ChatInviteCodeFormProps) {
     const { t } = useLingui();
@@ -54,8 +57,16 @@ export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
     };
 
     return (
-        <form className={cn('flex flex-col gap-4', className)} onSubmit={(event) => void handleSubmit(event)}>
-            <div className="flex items-center rounded-2xl border border-[rgba(233,213,255,0.8)] bg-primaryBottom px-[15px] py-[7px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] focus-within:border-[#a855f7]">
+        <form
+            className={cn(inline ? 'flex items-stretch gap-2' : 'flex flex-col gap-4', className)}
+            onSubmit={(event) => void handleSubmit(event)}
+        >
+            <div
+                className={cn(
+                    'flex items-center rounded-2xl border border-[rgba(233,213,255,0.8)] bg-primaryBottom px-[15px] py-[7px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] focus-within:border-[#a855f7]',
+                    inline ? 'min-w-0 flex-1' : null,
+                )}
+            >
                 <span className="shrink-0 pr-2">
                     <KeyIcon width={20} height={20} className="text-[#868f97]" aria-hidden />
                 </span>
@@ -83,7 +94,8 @@ export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
                 type="submit"
                 disabled={!isValid || verifying}
                 className={cn(
-                    'flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium leading-5 text-white',
+                    'flex items-center justify-center gap-2 px-4 text-sm font-medium leading-5 text-white',
+                    inline ? 'shrink-0 rounded-2xl' : 'h-11 w-full rounded-xl',
                     isValid
                         ? 'bg-[linear-gradient(90deg,#9333ea,#4f46e5)] shadow-[0_4px_6px_-1px_rgba(168,85,247,0.25),0_2px_4px_-2px_rgba(168,85,247,0.25)]'
                         : 'cursor-not-allowed bg-[#b0b7bf] dark:bg-third',
