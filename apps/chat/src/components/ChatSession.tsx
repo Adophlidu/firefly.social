@@ -118,6 +118,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const enqueueSnackbar = useEnqueueSnackbar();
     const router = useRouter();
     const SESSION_COMMANDS: ChatCommand[] = [
+        { name: 'new', description: t`Start a new chat` },
         { name: 'compact', description: t`Compact older conversation history` },
         { name: 'clear', description: t`Clear conversation history` },
     ];
@@ -799,7 +800,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         // The host modal takes focus, so leave the composer alone.
         if (name === 'settings') return requestHostOpenSettings();
         if (name === 'usage') return requestHostOpenSettings('usage');
-        if (name === 'clear') void handleClear();
+        if (name === 'new') handleNewSession();
+        else if (name === 'clear') void handleClear();
         else if (name === 'compact') void handleCompact();
         textareaRef.current?.focus();
     };
