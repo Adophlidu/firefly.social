@@ -28,6 +28,7 @@ import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
+import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
 import {
     Dialog,
@@ -42,7 +43,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
-import { Fragment, memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, type KeyboardEvent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
     filterAndOrderPerpsMarkets,
@@ -93,6 +94,101 @@ function formatChange(value: string | undefined, ratio: number | undefined, szDe
     if (!change.isFinite() || ratio === undefined || szDecimals === undefined) return '--';
     return `${change.gte(0) ? '+' : '-'}${formatPerpsPrice(change.abs(), szDecimals)} / ${formatPerpsPercent(ratio, { signed: true })}`;
 }
+
+const MARKET_ROW_HEIGHT = 46;
+const MARKET_LIST_MAX_HEIGHT = 294;
+
+function getMarketKey(_: number, market: PerpsMarketItem) {
+    return market.coin;
+}
+
+interface MarketRowProps extends PerpsMarketItem {
+    favorite: boolean;
+    selected: boolean;
+    favoriteDisabled: boolean;
+    onSelect: (coin: string) => void;
+    onToggleFavorite: (coin: string) => void;
+}
+
+// Props are primitives so memo skips rows whose values did not change on a market stream update.
+const MarketRow = memo(function MarketRow({
+    coin,
+    maxLeverage,
+    szDecimals,
+    lastPrice,
+    priceChange,
+    priceChangeRatio,
+    fundingRate,
+    volume,
+    openInterest,
+    favorite,
+    selected,
+    favoriteDisabled,
+    onSelect,
+    onToggleFavorite,
+}: MarketRowProps) {
+    const marketDisplayName = toPerpsMarketDisplayName(coin);
+    const handleKeyDown = useCallback(
+        (event: KeyboardEvent<HTMLDivElement>) => {
+            if (event.target !== event.currentTarget) return;
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            onSelect(coin);
+        },
+        [coin, onSelect],
+    );
+
+    return (
+        <div
+            role="option"
+            tabIndex={0}
+            aria-selected={selected}
+            className={cn(
+                styles.marketGrid,
+                'grid h-[46px] cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-sm font-medium leading-[18px] outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight',
+            )}
+            onClick={() => onSelect(coin)}
+            onKeyDown={handleKeyDown}
+        >
+            <span className="flex min-w-0 items-center gap-1.5">
+                <PerpsFavoriteButton
+                    favorite={favorite}
+                    label={favorite ? t`Remove ${marketDisplayName} favorite` : t`Add ${marketDisplayName} favorite`}
+                    className="size-[18px]"
+                    disabled={favoriteDisabled}
+                    onClick={(event) => {
+                        event.stopPropagation();
+                        onToggleFavorite(coin);
+                    }}
+                />
+                <span className="truncate text-main">{marketDisplayName}</span>
+                <Badge tone="success">{maxLeverage ? `${maxLeverage}x` : '--'}</Badge>
+            </span>
+            <span className="tabular-nums text-main">
+                {szDecimals === undefined ? '--' : formatPerpsPrice(lastPrice, szDecimals)}
+            </span>
+            <span
+                className={cn(
+                    'tabular-nums',
+                    priceChangeRatio === undefined
+                        ? 'text-second'
+                        : priceChangeRatio >= 0
+                          ? 'text-success'
+                          : 'text-fail',
+                )}
+            >
+                {formatChange(priceChange, priceChangeRatio, szDecimals)}
+            </span>
+            <span className="tabular-nums text-main">{formatPerpsFunding(fundingRate)}</span>
+            <span className="tabular-nums text-main">
+                {formatPerpsUsd(volume, { decimalPlaces: 0, minimumDecimalPlaces: 0 })}
+            </span>
+            <span className="tabular-nums text-main">
+                {formatPerpsUsd(openInterest, { decimalPlaces: 0, minimumDecimalPlaces: 0 })}
+            </span>
+        </div>
+    );
+});
 
 export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     markets,
@@ -215,6 +311,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
         },
         onSettled: () => queryClient.invalidateQueries({ queryKey: favoritesQueryKey }),
     });
+    const { mutate: mutateFavorite } = favoriteMutation;
     const toggleFavorite = useCallback(
         (coin: string) => {
             if (!profileId) {
@@ -222,9 +319,19 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                 return;
             }
             const name = toRawPerpsMarketName(coin);
-            favoriteMutation.mutate({ name, favorite: favorites.has(name.toLowerCase()) });
+            mutateFavorite({ name, favorite: favorites.has(name.toLowerCase()) });
         },
-        [favoriteMutation, favorites, profileId],
+        [mutateFavorite, favorites, profileId],
+    );
+    // Set from the Popover render prop so the memoized rows get a stable select handler.
+    const closeRef = useRef<() => void>(undefined);
+    const selectMarket = useCallback(
+        (coin: string) => {
+            onSelect(coin);
+            setQuery('');
+            closeRef.current?.();
+        },
+        [onSelect],
     );
 
     const orderedMarkets = useMemo(
@@ -245,6 +352,28 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
             ),
         [category, favorites, markets, query, tokenCategories],
     );
+    const isFavoritePending = favoriteMutation.isPending;
+    const renderMarketRow = useCallback(
+        (_: number, market: (typeof orderedMarkets)[number]) => (
+            <MarketRow
+                coin={market.coin}
+                maxLeverage={market.maxLeverage}
+                szDecimals={market.szDecimals}
+                lastPrice={market.lastPrice}
+                priceChange={market.priceChange}
+                priceChangeRatio={market.priceChangeRatio}
+                fundingRate={market.fundingRate}
+                volume={market.volume}
+                openInterest={market.openInterest}
+                favorite={market.favorite}
+                selected={market.coin === selectedCoin}
+                favoriteDisabled={isFavoritePending}
+                onSelect={selectMarket}
+                onToggleFavorite={toggleFavorite}
+            />
+        ),
+        [isFavoritePending, selectMarket, selectedCoin, toggleFavorite],
+    );
     const mobilePrimaryCategories = useMemo(() => {
         const preferredValues = new Set(['all', 'crypto', 'stocks']);
         const preferredCategories = categories.filter(({ value }) => preferredValues.has(value.toLowerCase()));
@@ -262,6 +391,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     return (
         <Popover className={cn(styles.marketSelector, 'relative min-w-0')}>
             {({ open, close }) => {
+                closeRef.current = close;
                 const marketIcon = (
                     <TokenIcon
                         aria-hidden
@@ -441,102 +571,31 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                     </span>
                                 </div>
 
-                                <div
-                                    role="listbox"
-                                    className={cn(
-                                        'no-scrollbar overflow-y-auto pr-2',
-                                        isMobile ? styles.mobileMarketList : 'max-h-[294px]',
-                                    )}
-                                >
-                                    {orderedMarkets.length ? (
-                                        orderedMarkets.map((market) => {
-                                            const change = market.priceChangeRatio;
-                                            const marketDisplayName = toPerpsMarketDisplayName(market.coin);
-                                            return (
-                                                <div
-                                                    key={market.coin}
-                                                    role="option"
-                                                    tabIndex={0}
-                                                    aria-selected={market.coin === selectedCoin}
-                                                    className={cn(
-                                                        styles.marketGrid,
-                                                        'grid h-[46px] cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-sm font-medium leading-[18px] outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight',
-                                                    )}
-                                                    onClick={() => {
-                                                        onSelect(market.coin);
-                                                        setQuery('');
-                                                        close();
-                                                    }}
-                                                    onKeyDown={(event) => {
-                                                        if (event.target !== event.currentTarget) return;
-                                                        if (event.key !== 'Enter' && event.key !== ' ') return;
-                                                        event.preventDefault();
-                                                        onSelect(market.coin);
-                                                        setQuery('');
-                                                        close();
-                                                    }}
-                                                >
-                                                    <span className="flex min-w-0 items-center gap-1.5">
-                                                        <PerpsFavoriteButton
-                                                            favorite={market.favorite}
-                                                            label={
-                                                                market.favorite
-                                                                    ? t`Remove ${marketDisplayName} favorite`
-                                                                    : t`Add ${marketDisplayName} favorite`
-                                                            }
-                                                            className="size-[18px]"
-                                                            disabled={favoriteMutation.isPending}
-                                                            onClick={(event) => {
-                                                                event.stopPropagation();
-                                                                toggleFavorite(market.coin);
-                                                            }}
-                                                        />
-                                                        <span className="truncate text-main">{marketDisplayName}</span>
-                                                        <Badge tone="success">
-                                                            {market.maxLeverage ? `${market.maxLeverage}x` : '--'}
-                                                        </Badge>
-                                                    </span>
-                                                    <span className="tabular-nums text-main">
-                                                        {market.szDecimals === undefined
-                                                            ? '--'
-                                                            : formatPerpsPrice(market.lastPrice, market.szDecimals)}
-                                                    </span>
-                                                    <span
-                                                        className={cn(
-                                                            'tabular-nums',
-                                                            change === undefined
-                                                                ? 'text-second'
-                                                                : change >= 0
-                                                                  ? 'text-success'
-                                                                  : 'text-fail',
-                                                        )}
-                                                    >
-                                                        {formatChange(market.priceChange, change, market.szDecimals)}
-                                                    </span>
-                                                    <span className="tabular-nums text-main">
-                                                        {formatPerpsFunding(market.fundingRate)}
-                                                    </span>
-                                                    <span className="tabular-nums text-main">
-                                                        {formatPerpsUsd(market.volume, {
-                                                            decimalPlaces: 0,
-                                                            minimumDecimalPlaces: 0,
-                                                        })}
-                                                    </span>
-                                                    <span className="tabular-nums text-main">
-                                                        {formatPerpsUsd(market.openInterest, {
-                                                            decimalPlaces: 0,
-                                                            minimumDecimalPlaces: 0,
-                                                        })}
-                                                    </span>
-                                                </div>
-                                            );
-                                        })
-                                    ) : (
-                                        <div className="flex h-28 items-center justify-center text-sm text-second">
-                                            <Trans>No markets found</Trans>
-                                        </div>
-                                    )}
-                                </div>
+                                {orderedMarkets.length ? (
+                                    <VirtualList
+                                        role="listbox"
+                                        className={cn('no-scrollbar pr-2', { [styles.mobileMarketList]: isMobile })}
+                                        style={
+                                            isMobile
+                                                ? undefined
+                                                : {
+                                                      height: Math.min(
+                                                          orderedMarkets.length * MARKET_ROW_HEIGHT,
+                                                          MARKET_LIST_MAX_HEIGHT,
+                                                      ),
+                                                  }
+                                        }
+                                        data={orderedMarkets}
+                                        fixedItemHeight={MARKET_ROW_HEIGHT}
+                                        increaseViewportBy={MARKET_ROW_HEIGHT * 4}
+                                        computeItemKey={getMarketKey}
+                                        itemContent={renderMarketRow}
+                                    />
+                                ) : (
+                                    <div className="flex h-28 items-center justify-center text-sm text-second">
+                                        <Trans>No markets found</Trans>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>
