@@ -52,14 +52,16 @@ function ConnectedMark() {
  * bound, the backend bot forwards the user's messages to the same agent, under
  * the same memory and usage.
  */
-const TelegramConnection = memo(function TelegramConnection() {
+const TelegramConnection = memo(function TelegramConnection({
+    connected,
+    failed,
+    onRetry,
+}: {
+    connected: boolean;
+    failed: boolean;
+    onRetry: () => void;
+}) {
     const { t } = useLingui();
-    const { data, error, isLoading, refetch } = useQuery({
-        queryKey: ['chat-telegram-connection'],
-        queryFn: ({ signal }) => getAllConnections(signal),
-        meta: { viewerScoped: true },
-    });
-    const account = formatAccountFromConnections(SourceInURL.Telegram, data);
 
     const [{ loading: connecting }, connect] = useAsyncFn(async () => {
         try {
@@ -75,13 +77,11 @@ const TelegramConnection = memo(function TelegramConnection() {
             icon={<TelegramIcon width={28} height={28} className="shrink-0" />}
             title={<Trans>Telegram</Trans>}
             action={
-                isLoading ? (
-                    <LoadingIcon className="text-second" />
-                ) : error ? (
-                    <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
+                failed ? (
+                    <ActionButton size="sm" variant="secondary" onClick={onRetry}>
                         <Trans>Retry</Trans>
                     </ActionButton>
-                ) : account ? (
+                ) : connected ? (
                     <ConnectedMark />
                 ) : (
                     <ActionButton
@@ -141,6 +141,11 @@ const CredentialConnection = memo(function CredentialConnection({
 export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
     const { t } = useLingui();
     const { data, error, isLoading, refetch } = useChatCredentials(true);
+    const telegram = useQuery({
+        queryKey: ['chat-telegram-connection'],
+        queryFn: ({ signal }) => getAllConnections(signal),
+        meta: { viewerScoped: true },
+    });
     // `null` is the card list; a provider id is that provider's key form.
     const [formProvider, setFormProvider] = useState<string | null>(null);
 
@@ -181,29 +186,36 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
                 </Trans>
             </p>
 
-            <div className="flex flex-col divide-y divide-line">
-                <TelegramConnection />
-                {isLoading ? (
-                    <div className="flex items-center justify-center py-4">
-                        <LoadingIcon className="text-second" />
-                    </div>
-                ) : error ? (
-                    <ChatSettingsRow label={<Trans>Failed to load API keys.</Trans>}>
-                        <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
-                            <Trans>Retry</Trans>
-                        </ActionButton>
-                    </ChatSettingsRow>
-                ) : (
-                    providers.map((info) => (
-                        <CredentialConnection
-                            key={info.provider}
-                            info={info}
-                            connected={credentials.some((entry) => entry.provider === info.provider)}
-                            onConnect={() => setFormProvider(info.provider)}
-                        />
-                    ))
-                )}
-            </div>
+            {/* One loader for both sources, so the list appears in one piece. */}
+            {isLoading || telegram.isLoading ? (
+                <div className="flex items-center justify-center py-4">
+                    <LoadingIcon className="text-second" />
+                </div>
+            ) : (
+                <div className="flex flex-col divide-y divide-line">
+                    <TelegramConnection
+                        connected={!!formatAccountFromConnections(SourceInURL.Telegram, telegram.data)}
+                        failed={!!telegram.error}
+                        onRetry={() => void telegram.refetch()}
+                    />
+                    {error ? (
+                        <ChatSettingsRow label={<Trans>Failed to load API keys.</Trans>}>
+                            <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
+                                <Trans>Retry</Trans>
+                            </ActionButton>
+                        </ChatSettingsRow>
+                    ) : (
+                        providers.map((info) => (
+                            <CredentialConnection
+                                key={info.provider}
+                                info={info}
+                                connected={credentials.some((entry) => entry.provider === info.provider)}
+                                onConnect={() => setFormProvider(info.provider)}
+                            />
+                        ))
+                    )}
+                </div>
+            )}
         </div>
     );
 });
