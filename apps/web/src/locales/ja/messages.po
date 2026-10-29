@@ -160,9 +160,6 @@ msgstr "{sourceName} で @{0} をフォローしました"
 msgid "Communities"
 msgstr "コミュニティ"
 
-msgid "Discover"
-msgstr "見つける"
-
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "ブックマークの削除に失敗しました。{0}"
@@ -5517,9 +5514,6 @@ msgstr "{formattedVol} 取引量"
 
 msgid "Custom amount is required for this token"
 msgstr "このトークンにはカスタム金額が必要です"
-
-msgid "Yours"
-msgstr "あなたのスキル"
 
 msgid "Market added to your favorites"
 msgstr "マーケットをブックマークに追加しました"

@@ -163,9 +163,6 @@ msgstr "Seguiste a @{0} en {sourceName}"
 msgid "Communities"
 msgstr "Comunidades"
 
-msgid "Discover"
-msgstr "Descubrir"
-
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "No se pudo eliminar de marcadores. {0}"
@@ -5553,9 +5550,6 @@ msgstr "{formattedVol} vol."
 
 msgid "Custom amount is required for this token"
 msgstr "Se requiere una cantidad personalizada para este token"
-
-msgid "Yours"
-msgstr "Tuyas"
 
 msgid "Market added to your favorites"
 msgstr "Mercado añadido a tus marcadores"

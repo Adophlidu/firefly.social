@@ -160,9 +160,6 @@ msgstr "{sourceName}에서 @{0}을(를) 팔로우했습니다"
 msgid "Communities"
 msgstr "커뮤니티"
 
-msgid "Discover"
-msgstr "둘러보기"
-
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "북마크 삭제에 실패했습니다. {0}"
@@ -5517,9 +5514,6 @@ msgstr "{formattedVol} 거래량"
 
 msgid "Custom amount is required for this token"
 msgstr "이 토큰에는 사용자 지정 금액이 필요합니다"
-
-msgid "Yours"
-msgstr "내 스킬"
 
 msgid "Market added to your favorites"
 msgstr "마켓이 북마크에 추가되었습니다"

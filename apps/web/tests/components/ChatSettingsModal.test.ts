@@ -24,8 +24,9 @@ vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('@dimensiondev/ui/Modal', () => ({
     Modal: ({ open, children }: { open: boolean; children: ReactNode }) => (open ? children : null),
 }));
-vi.mock('#/components/ChatRedeemCodeModal.js', () => ({
-    ChatRedeemCodeModal: ({ open }: { open: boolean }) => (open ? 'redeem-open' : null),
+vi.mock('#/components/ChatRedeemCodeSettings.js', () => ({
+    ChatRedeemCodeSettings: ({ onBack }: { onBack: () => void }) =>
+        createElement('button', { type: 'button', onClick: onBack }, 'redeem-back'),
 }));
 vi.mock('#/components/ChatMemorySettings.js', () => ({ ChatMemorySettings: () => 'memory-section' }));
 vi.mock('#/components/ChatConnectionsSettings.js', () => ({
@@ -123,13 +124,17 @@ describe('ChatSettingsModal', () => {
         expect(screen.getByText(/Usage limit reached/)).toBeTruthy();
     });
 
-    test('opens the redeem code modal', () => {
+    test('opens the redeem code sub-page and goes back to usage', () => {
         renderModal();
         openUsage();
-        expect(screen.queryByText('redeem-open')).toBeNull();
+        expect(screen.queryByText('redeem-back')).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Redeem' }));
-        expect(screen.getByText('redeem-open')).toBeTruthy();
+        expect(screen.getByText('redeem-back')).toBeTruthy();
+        expect(screen.queryByText('Token usage')).toBeNull();
+
+        fireEvent.click(screen.getByText('redeem-back'));
+        expect(screen.getByText('Token usage')).toBeTruthy();
     });
 
     test('switches between the usage, memory and connections sections', () => {

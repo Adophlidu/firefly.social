@@ -160,9 +160,6 @@ msgstr "已在 {sourceName} 上追蹤 @{0}"
 msgid "Communities"
 msgstr "群組"
 
-msgid "Discover"
-msgstr "探索"
-
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "無法從書籤移除。{0}"
@@ -5517,9 +5514,6 @@ msgstr "{formattedVol} 交易量"
 
 msgid "Custom amount is required for this token"
 msgstr "此代幣需要自訂數額"
-
-msgid "Yours"
-msgstr "我的"
 
 msgid "Market added to your favorites"
 msgstr "已將市場加入書籤"

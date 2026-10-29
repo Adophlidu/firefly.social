@@ -162,9 +162,6 @@ msgstr "Followed @{0} on {sourceName}"
 msgid "Communities"
 msgstr "Communities"
 
-msgid "Discover"
-msgstr "Discover"
-
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "Failed to remove from Bookmarks. {0}"
@@ -5552,9 +5549,6 @@ msgstr "{formattedVol} Vol."
 
 msgid "Custom amount is required for this token"
 msgstr "Custom amount is required for this token"
-
-msgid "Yours"
-msgstr "Yours"
 
 msgid "Market added to your favorites"
 msgstr "Market added to your favorites"

@@ -36,7 +36,7 @@ import { changeCookies } from '#/actions/changeCookies.js';
 import { ChatArchivedSessions } from '#/components/ChatArchivedSessions.js';
 import { ChatConnectionsSettings } from '#/components/ChatConnectionsSettings.js';
 import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
-import { ChatRedeemCodeModal } from '#/components/ChatRedeemCodeModal.js';
+import { ChatRedeemCodeSettings } from '#/components/ChatRedeemCodeSettings.js';
 import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
 import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
 import { ChatSkillsSettings } from '#/components/ChatSkillsSettings.js';
@@ -394,6 +394,53 @@ const UsageLastUpdated = memo(function UsageLastUpdated({ enabled }: { enabled: 
     );
 });
 
+/** Usage: remaining quota and token spend, with Redeem opening the invite code form one level deeper. */
+const UsageSettings = memo(function UsageSettings({ enabled }: { enabled: boolean }) {
+    const { t } = useLingui();
+    const { data, error, isLoading, refetch } = useAiQuota();
+    const [redeeming, setRedeeming] = useState(false);
+
+    if (redeeming) return <ChatRedeemCodeSettings onBack={() => setRedeeming(false)} />;
+
+    return (
+        <>
+            <h3 className="text-base font-bold text-main">
+                <Trans>Usage</Trans>
+            </h3>
+            <div className="flex flex-col divide-y divide-line">
+                {data ? (
+                    <UsageRemaining quota={data} />
+                ) : isLoading ? (
+                    <div className="flex items-center justify-center py-6">
+                        <LoadingIcon size="lg" className="text-second" />
+                    </div>
+                ) : error ? (
+                    <ChatSettingsRow label={<Trans>Failed to load AI usage.</Trans>}>
+                        <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
+                            <Trans>Retry</Trans>
+                        </ActionButton>
+                    </ChatSettingsRow>
+                ) : null}
+                <ChatSettingsRow
+                    label={<Trans>Invite code</Trans>}
+                    description={<Trans>Redeem an invite code to add more AI usage.</Trans>}
+                >
+                    <ActionButton size="sm" variant="secondary" onClick={() => setRedeeming(true)}>
+                        <Trans>Redeem</Trans>
+                    </ActionButton>
+                </ChatSettingsRow>
+            </div>
+            <h3 className="pt-5 text-base font-bold text-main">
+                <Trans>Token usage</Trans>
+            </h3>
+            <div className="flex flex-col divide-y divide-line">
+                <MonthlyUsage enabled={enabled} />
+            </div>
+            <UsageLastUpdated enabled={enabled} />
+        </>
+    );
+});
+
 interface PrivacySettingsProps {
     enabled: boolean;
     activeSessionId: string | null;
@@ -489,8 +536,6 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
     onDeleteSession,
 }: ChatSettingsModalProps) {
     const { t } = useLingui();
-    const { data, error, isLoading, refetch } = useAiQuota();
-    const [isRedeemOpen, setIsRedeemOpen] = useState(false);
     const [section, setSection] = useState<SettingsSection>('general');
     const [query, setQuery] = useState('');
 
@@ -530,112 +575,77 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
         .filter(({ items }) => items.length);
 
     return (
-        <>
-            <Modal
-                open={open}
-                onClose={onClose}
-                title={<Trans>Settings</Trans>}
-                enableClose
-                className="w-[880px] max-w-[calc(100vw-32px)]"
-                panelClassName="p-0"
-            >
-                <div className="relative flex flex-col border-t border-line text-left md:h-[560px] md:flex-row">
-                    <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-line p-3 md:w-52 md:flex-col md:border-b-0 md:border-r">
-                        <div className="mb-1 hidden h-10 shrink-0 items-center rounded-xl bg-lightBg px-3 text-main md:flex">
-                            <SearchIcon width={18} height={18} className="shrink-0" />
-                            <SearchInput
-                                className="h-8"
-                                aria-label={t`Search settings`}
-                                placeholder={t`Search`}
-                                value={query}
-                                onChange={(ev) => setQuery(ev.currentTarget.value)}
-                                onClear={() => setQuery('')}
-                            />
-                        </div>
-                        {visibleNavGroups.map((group) => (
-                            <div key={group.id} className="contents md:mt-3 md:flex md:flex-col md:gap-1">
-                                <span className="hidden px-3 pb-1 text-sm text-second md:block">{group.label}</span>
-                                {group.items.map(({ id, icon: Icon, label }) => (
-                                    <button
-                                        key={id}
-                                        type="button"
-                                        aria-current={section === id ? 'page' : undefined}
-                                        className={cn(navItemClassName, { 'bg-lightBg': section === id })}
-                                        onClick={() => setSection(id)}
-                                    >
-                                        <Icon width={18} height={18} aria-hidden />
-                                        {label}
-                                    </button>
-                                ))}
-                            </div>
-                        ))}
-                    </nav>
-
-                    {section === 'general' ? (
-                        <section className="flex min-w-0 flex-1 flex-col overflow-y-auto px-6 py-5">
-                            <GeneralSettings />
-                        </section>
-                    ) : section === 'privacy' ? (
-                        <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
-                            <PrivacySettings
-                                enabled={open}
-                                activeSessionId={activeSessionId}
-                                onOpenSession={onOpenSession}
-                                onDeleteSession={onDeleteSession}
-                            />
-                        </section>
-                    ) : section === 'memory' ? (
-                        <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
-                            <ChatMemorySettings />
-                        </section>
-                    ) : section === 'skills' ? (
-                        <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
-                            <ChatSkillsSettings />
-                        </section>
-                    ) : section === 'connections' ? (
-                        <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
-                            <ChatConnectionsSettings />
-                        </section>
-                    ) : (
-                        <section className="flex min-w-0 flex-1 flex-col overflow-y-auto px-6 py-5">
-                            <h3 className="text-base font-bold text-main">
-                                <Trans>Usage</Trans>
-                            </h3>
-                            <div className="flex flex-col divide-y divide-line">
-                                {data ? (
-                                    <UsageRemaining quota={data} />
-                                ) : isLoading ? (
-                                    <div className="flex items-center justify-center py-6">
-                                        <LoadingIcon size="lg" className="text-second" />
-                                    </div>
-                                ) : error ? (
-                                    <ChatSettingsRow label={<Trans>Failed to load AI usage.</Trans>}>
-                                        <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
-                                            <Trans>Retry</Trans>
-                                        </ActionButton>
-                                    </ChatSettingsRow>
-                                ) : null}
-                                <ChatSettingsRow
-                                    label={<Trans>Invite code</Trans>}
-                                    description={<Trans>Redeem an invite code to add more AI usage.</Trans>}
+        <Modal
+            open={open}
+            onClose={onClose}
+            title={<Trans>Settings</Trans>}
+            enableClose
+            className="w-[880px] max-w-[calc(100vw-32px)]"
+            panelClassName="p-0"
+        >
+            <div className="relative flex flex-col border-t border-line text-left md:h-[560px] md:flex-row">
+                <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-line p-3 md:w-52 md:flex-col md:border-b-0 md:border-r">
+                    <div className="mb-1 hidden h-10 shrink-0 items-center rounded-xl bg-lightBg px-3 text-main md:flex">
+                        <SearchIcon width={18} height={18} className="shrink-0" />
+                        <SearchInput
+                            className="h-8"
+                            aria-label={t`Search settings`}
+                            placeholder={t`Search`}
+                            value={query}
+                            onChange={(ev) => setQuery(ev.currentTarget.value)}
+                            onClear={() => setQuery('')}
+                        />
+                    </div>
+                    {visibleNavGroups.map((group) => (
+                        <div key={group.id} className="contents md:mt-3 md:flex md:flex-col md:gap-1">
+                            <span className="hidden px-3 pb-1 text-sm text-second md:block">{group.label}</span>
+                            {group.items.map(({ id, icon: Icon, label }) => (
+                                <button
+                                    key={id}
+                                    type="button"
+                                    aria-current={section === id ? 'page' : undefined}
+                                    className={cn(navItemClassName, { 'bg-lightBg': section === id })}
+                                    onClick={() => setSection(id)}
                                 >
-                                    <ActionButton size="sm" variant="secondary" onClick={() => setIsRedeemOpen(true)}>
-                                        <Trans>Redeem</Trans>
-                                    </ActionButton>
-                                </ChatSettingsRow>
-                            </div>
-                            <h3 className="pt-5 text-base font-bold text-main">
-                                <Trans>Token usage</Trans>
-                            </h3>
-                            <div className="flex flex-col divide-y divide-line">
-                                <MonthlyUsage enabled={open} />
-                            </div>
-                            <UsageLastUpdated enabled={open} />
-                        </section>
-                    )}
-                </div>
-            </Modal>
-            <ChatRedeemCodeModal open={isRedeemOpen} onClose={() => setIsRedeemOpen(false)} />
-        </>
+                                    <Icon width={18} height={18} aria-hidden />
+                                    {label}
+                                </button>
+                            ))}
+                        </div>
+                    ))}
+                </nav>
+
+                {section === 'general' ? (
+                    <section className="flex min-w-0 flex-1 flex-col overflow-y-auto px-6 py-5">
+                        <GeneralSettings />
+                    </section>
+                ) : section === 'privacy' ? (
+                    <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                        <PrivacySettings
+                            enabled={open}
+                            activeSessionId={activeSessionId}
+                            onOpenSession={onOpenSession}
+                            onDeleteSession={onDeleteSession}
+                        />
+                    </section>
+                ) : section === 'memory' ? (
+                    <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                        <ChatMemorySettings />
+                    </section>
+                ) : section === 'skills' ? (
+                    <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                        <ChatSkillsSettings />
+                    </section>
+                ) : section === 'connections' ? (
+                    <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                        <ChatConnectionsSettings />
+                    </section>
+                ) : (
+                    <section className="flex min-w-0 flex-1 flex-col overflow-y-auto px-6 py-5">
+                        <UsageSettings enabled={open} />
+                    </section>
+                )}
+            </div>
+        </Modal>
     );
 });

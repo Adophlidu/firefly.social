@@ -22,7 +22,7 @@ interface ChatInviteCodeFormProps {
     className?: string;
 }
 
-/** Invite code input with PASTE and the submit button, shared by the access gate and the redeem modal. */
+/** Invite code input with PASTE and the submit button, shared by the access gate and the settings redeem page. */
 export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
     submitLabel,
     onRedeemed,
