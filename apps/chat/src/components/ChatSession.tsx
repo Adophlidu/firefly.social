@@ -33,6 +33,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
+import { ChatUsageWarning } from '#/components/ChatUsageWarning.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
@@ -89,6 +90,7 @@ import {
 import { isAlreadyBlankChat } from '#/lib/newChat.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
 import { QuotaBlock, resolveQuotaBlock } from '#/lib/quotaBlock.js';
+import { resolveUsageWarningThreshold, takeUsageWarning } from '#/lib/usageWarning.js';
 import { getRegenerateTurn } from '#/lib/regenerate.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
@@ -130,6 +132,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const [embedded, setEmbedded] = useState(false);
     // Host-reported AI usage; standalone loads never get one and are not limited here.
     const [isUsageLimitReached, setIsUsageLimitReached] = useState(false);
+    // The used percent to warn about while the quota runs low; `null` hides the warning.
+    const [usageWarningPercent, setUsageWarningPercent] = useState<number | null>(null);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [value, setValue] = useState('');
     const [attachments, setAttachments] = useState<ChatAttachmentDraft[]>([]);
@@ -192,7 +196,17 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         const listener = (event: MessageEvent) => {
             if (event.origin !== window.location.origin || event.source !== window.parent) return;
             if (!isHostAiQuotaMessage(event.data)) return;
-            setIsUsageLimitReached(event.data.limitReached);
+            const { limitReached, usedPercent } = event.data;
+            setIsUsageLimitReached(limitReached);
+            if (limitReached || usedPercent === undefined) {
+                setUsageWarningPercent(null);
+            } else {
+                // The host reports after every finished turn; only a newly crossed threshold pops the warning,
+                // while one already shown keeps its figure current.
+                const crossed = takeUsageWarning(usedPercent);
+                const stillLow = resolveUsageWarningThreshold(usedPercent) !== null;
+                setUsageWarningPercent((current) => (crossed || (current !== null && stillLow) ? usedPercent : null));
+            }
             // Fresh credits (a redeem) lift an earlier 402 too.
             if (!event.data.limitReached && quotaErrorRef.current) setDismissedQuotaError(quotaErrorRef.current);
         };
@@ -831,6 +845,16 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         />
     ) : null;
 
+    const usageWarning =
+        usageWarningPercent !== null && !quotaBlock ? (
+            <ChatUsageWarning
+                className="pointer-events-auto"
+                usedPercent={usageWarningPercent}
+                onViewUsage={embedded ? () => requestHostOpenSettings('usage') : undefined}
+                onDismiss={() => setUsageWarningPercent(null)}
+            />
+        ) : null;
+
     const composer = (hasMessages ? quotaNotice : null) ?? (
         <ChatInput
             className="max-w-2xl"
@@ -951,15 +975,21 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     })}
                 >
                     {hasMessages ? (
-                        !isReadOnly && !isFollowingBottom ? (
-                            <IconButton
-                                icon={ArrowDownIcon}
-                                label={t`Scroll to bottom`}
-                                shape="circle"
-                                className="absolute bottom-full left-1/2 z-10 mb-3 -translate-x-1/2 border border-line bg-primaryBottom text-main shadow-popover"
-                                onClick={() => messageListRef.current?.scrollToBottom()}
-                            />
-                        ) : null
+                        isReadOnly ? null : (
+                            // Floats over the bottom of the message list; the warning stacks under the scroll button.
+                            <div className="pointer-events-none absolute inset-x-4 bottom-full z-10 mb-3 flex flex-col items-center gap-2 md:inset-x-6">
+                                {isFollowingBottom ? null : (
+                                    <IconButton
+                                        icon={ArrowDownIcon}
+                                        label={t`Scroll to bottom`}
+                                        shape="circle"
+                                        className="pointer-events-auto border border-line bg-primaryBottom text-main shadow-popover"
+                                        onClick={() => messageListRef.current?.scrollToBottom()}
+                                    />
+                                )}
+                                {usageWarning}
+                            </div>
+                        )
                     ) : (
                         <h1 className="mb-5 text-center font-inter text-[32px] font-bold leading-tight -tracking-wide text-main md:text-[44px]">
                             <Trans>Web3, answered.</Trans>
@@ -987,8 +1017,18 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                 <Trans>This conversation is from Telegram. Continue it in Telegram.</Trans>
                             )}
                         </ChatReadOnlyTip>
-                    ) : (
+                    ) : hasMessages ? (
                         composer
+                    ) : (
+                        // Always wrapped, so the warning coming and going never remounts the composer.
+                        <div className="relative w-full max-w-2xl">
+                            {usageWarning ? (
+                                <div className="pointer-events-none absolute inset-x-0 bottom-full mb-3 flex justify-center">
+                                    {usageWarning}
+                                </div>
+                            ) : null}
+                            {composer}
+                        </div>
                     )}
                     {hasMessages
                         ? null

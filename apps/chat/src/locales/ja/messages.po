@@ -105,6 +105,9 @@ msgstr "過去7日間"
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "この会話は Telegram からのものです。Telegram で続けてください。"
 
+msgid "Dismiss"
+msgstr "閉じる"
+
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "今日の Web3 と暗号資産のトップニュースは何ですか？なぜ重要なのですか？"
 
@@ -1135,6 +1138,9 @@ msgstr "ガス上限"
 msgid "Deploy a new contract"
 msgstr "新しいコントラクトをデプロイ"
 
+msgid "You've used {usedPercent}% of your AI usage."
+msgstr "AI 使用量の {usedPercent}% を使用しました。"
+
 msgid "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
 msgstr "過去 24 時間の取引高で DEX をランキングしてください。BSC ではどうですか？"
 
@@ -1624,6 +1630,9 @@ msgstr "AI クレジットが不足しています。招待コードを引き換
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} 返信"
+
+msgid "View usage"
+msgstr "使用量を見る"
 
 msgid "Smart"
 msgstr "スマート"

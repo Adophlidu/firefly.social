@@ -168,11 +168,11 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     useEffect(() => {
         void invalidateAiQuota();
     }, []);
-    const limitReached = aiQuota ? resolveAiQuotaUsage(aiQuota).limitReached : undefined;
+    const { limitReached, usedPercent } = aiQuota ? resolveAiQuotaUsage(aiQuota) : {};
     const postAiQuota = () => {
         if (limitReached === undefined) return;
         iframeRef.current?.contentWindow?.postMessage(
-            { source: 'firefly-web', type: 'ai-quota', limitReached },
+            { source: 'firefly-web', type: 'ai-quota', limitReached, usedPercent },
             window.location.origin,
         );
     };
@@ -181,7 +181,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
 
     useEffect(() => {
         postAiQuotaRef.current();
-    }, [limitReached]);
+    }, [limitReached, usedPercent]);
 
     // pendingComposerFocus is deliberately NOT set here: it exists only to
     // survive the history drawer's close transition (see onExited below), and

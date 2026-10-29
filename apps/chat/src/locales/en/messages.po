@@ -107,6 +107,9 @@ msgstr "Previous 7 Days"
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "This conversation is from Telegram. Continue it in Telegram."
 
+msgid "Dismiss"
+msgstr "Dismiss"
+
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "What are today's top Web3 and crypto news stories, and why do they matter?"
 
@@ -1148,6 +1151,9 @@ msgstr "Gas at most"
 msgid "Deploy a new contract"
 msgstr "Deploy a new contract"
 
+msgid "You've used {usedPercent}% of your AI usage."
+msgstr "You've used {usedPercent}% of your AI usage."
+
 msgid "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
 msgstr "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
 
@@ -1639,6 +1645,9 @@ msgstr "You're out of AI credits. Redeem an invite code to keep chatting."
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} replies"
+
+msgid "View usage"
+msgstr "View usage"
 
 msgid "Smart"
 msgstr "Smart"

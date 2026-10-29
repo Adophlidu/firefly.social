@@ -108,6 +108,9 @@ msgstr "Últimos 7 días"
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "Esta conversación viene de Telegram. Continúala en Telegram."
 
+msgid "Dismiss"
+msgstr "Descartar"
+
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "¿Cuáles son las noticias más importantes de hoy sobre Web3 y cripto, y por qué importan?"
 
@@ -1149,6 +1152,9 @@ msgstr "Gas máximo"
 msgid "Deploy a new contract"
 msgstr "Implementar un contrato nuevo"
 
+msgid "You've used {usedPercent}% of your AI usage."
+msgstr "Has usado el {usedPercent}% de tu uso de IA."
+
 msgid "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
 msgstr "Ordena los DEX por volumen de trading de las últimas 24 horas. ¿Y en BSC?"
 
@@ -1640,6 +1646,9 @@ msgstr "Te quedaste sin créditos de IA. Canjea un código de invitación para s
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} respuestas"
+
+msgid "View usage"
+msgstr "Ver uso"
 
 msgid "Smart"
 msgstr "Inteligente"

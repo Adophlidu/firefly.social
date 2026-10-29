@@ -126,11 +126,17 @@ describe('isHostComposeMessage', () => {
 describe('isHostAiQuotaMessage', () => {
     it('accepts the host quota payload', () => {
         expect(isHostAiQuotaMessage({ source: 'firefly-web', type: 'ai-quota', limitReached: true })).toBe(true);
+        expect(
+            isHostAiQuotaMessage({ source: 'firefly-web', type: 'ai-quota', limitReached: false, usedPercent: 80 }),
+        ).toBe(true);
     });
 
     it('rejects unrelated or malformed messages', () => {
         expect(isHostAiQuotaMessage(null)).toBe(false);
         expect(isHostAiQuotaMessage({ source: 'firefly-chat', type: 'ai-quota', limitReached: true })).toBe(false);
         expect(isHostAiQuotaMessage({ source: 'firefly-web', type: 'ai-quota' })).toBe(false);
+        expect(
+            isHostAiQuotaMessage({ source: 'firefly-web', type: 'ai-quota', limitReached: false, usedPercent: '80' }),
+        ).toBe(false);
     });
 });

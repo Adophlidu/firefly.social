@@ -105,6 +105,9 @@ msgstr "過去 7 天"
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "此對話來自 Telegram，請在 Telegram 中繼續。"
 
+msgid "Dismiss"
+msgstr "關閉"
+
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "今天有哪些重要的 Web3 和加密新聞？它們為什麼重要？"
 
@@ -1135,6 +1138,9 @@ msgstr "最高 Gas"
 msgid "Deploy a new contract"
 msgstr "部署新合約"
 
+msgid "You've used {usedPercent}% of your AI usage."
+msgstr "你已使用 {usedPercent}% 的 AI 用量。"
+
 msgid "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
 msgstr "過去 24 小時 DEX 交易量排名，BSC 上呢？"
 
@@ -1624,6 +1630,9 @@ msgstr "AI 積分不足，請兌換邀請碼後繼續聊天。"
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} 回覆"
+
+msgid "View usage"
+msgstr "查看用量"
 
 msgid "Smart"
 msgstr "智慧"

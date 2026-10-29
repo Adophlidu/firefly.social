@@ -165,13 +165,20 @@ export interface HostAiQuotaMessage {
     type: 'ai-quota';
     /** Locks the composer until more quota is redeemed. */
     limitReached: boolean;
+    /** Share of the granted quota already spent, 0–100; drives the usage warning. */
+    usedPercent?: number;
 }
 
 /** Host → iframe: whether the AI quota is used up. Standalone loads never get one and stay unlocked. */
 export function isHostAiQuotaMessage(data: unknown): data is HostAiQuotaMessage {
     if (typeof data !== 'object' || data === null) return false;
     const message = data as Partial<Record<keyof HostAiQuotaMessage, unknown>>;
-    return message.source === 'firefly-web' && message.type === 'ai-quota' && typeof message.limitReached === 'boolean';
+    return (
+        message.source === 'firefly-web' &&
+        message.type === 'ai-quota' &&
+        typeof message.limitReached === 'boolean' &&
+        (message.usedPercent === undefined || typeof message.usedPercent === 'number')
+    );
 }
 
 /**

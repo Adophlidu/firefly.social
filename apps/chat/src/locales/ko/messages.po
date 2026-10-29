@@ -105,6 +105,9 @@ msgstr "지난 7일"
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "이 대화는 Telegram에서 시작되었습니다. Telegram에서 계속하세요."
 
+msgid "Dismiss"
+msgstr "닫기"
+
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "오늘의 주요 Web3 및 암호화폐 뉴스는 무엇이며, 왜 중요한가요?"
 
@@ -1135,6 +1138,9 @@ msgstr "최대 가스"
 msgid "Deploy a new contract"
 msgstr "새 컨트랙트 배포"
 
+msgid "You've used {usedPercent}% of your AI usage."
+msgstr "AI 사용량의 {usedPercent}%를 사용했습니다."
+
 msgid "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
 msgstr "최근 24시간 거래량 기준으로 DEX 순위를 알려주세요. BSC에서는요?"
 
@@ -1624,6 +1630,9 @@ msgstr "AI 크레딧이 부족합니다. 초대 코드를 사용해 대화를 �
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "답글 {0}"
+
+msgid "View usage"
+msgstr "사용량 보기"
 
 msgid "Smart"
 msgstr "스마트"
