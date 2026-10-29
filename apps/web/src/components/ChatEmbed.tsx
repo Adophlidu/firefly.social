@@ -62,6 +62,8 @@ interface ChatBridgeMessage {
     /** open-credentials: the bind card's provider id and one-time resume callback. */
     provider?: string;
     resumeCallback?: string;
+    /** open-settings: `redeem` opens Usage on its Redeem sub-page. */
+    section?: unknown;
 }
 
 function isChatBridgeMessage(data: unknown): data is ChatBridgeMessage {
@@ -130,6 +132,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     const router = useRouter();
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+    const [settingsInitialSection, setSettingsInitialSection] = useState<'redeem' | undefined>();
     const [credentialsModal, setCredentialsModal] = useState<{
         open: boolean;
         provider?: string;
@@ -161,6 +164,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
 
     // The iframe locks its composer once the quota fetched here is used up.
     const { data: aiQuota } = useAiQuota();
+    // Re-check on every entry; the cached quota may be up to a minute old.
+    useEffect(() => {
+        void invalidateAiQuota();
+    }, []);
     const limitReached = aiQuota ? resolveAiQuotaRemaining(aiQuota).limitReached : undefined;
     const postAiQuota = () => {
         if (limitReached === undefined) return;
@@ -253,6 +260,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 return;
             }
             if (event.data.type === 'open-settings') {
+                setSettingsInitialSection(event.data.section === 'redeem' ? 'redeem' : undefined);
                 setIsSettingsOpen(true);
                 return;
             }
@@ -433,6 +441,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
 
             <ChatSettingsModal
                 open={isSettingsOpen}
+                initialSection={settingsInitialSection}
                 onClose={() => setIsSettingsOpen(false)}
                 activeSessionId={sessionId ?? lastSyncedSessionId.current ?? null}
                 onOpenSession={(id) => {

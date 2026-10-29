@@ -57,6 +57,8 @@ import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 
 interface ChatSettingsModalProps {
     open: boolean;
+    /** `redeem` opens on Usage with its Redeem sub-page showing. */
+    initialSection?: 'redeem';
     onClose: () => void;
     activeSessionId: string | null;
     onOpenSession: (sessionId: string) => void;
@@ -395,10 +397,16 @@ const UsageLastUpdated = memo(function UsageLastUpdated({ enabled }: { enabled: 
 });
 
 /** Usage: remaining quota and token spend, with Redeem opening the invite code form one level deeper. */
-const UsageSettings = memo(function UsageSettings({ enabled }: { enabled: boolean }) {
+const UsageSettings = memo(function UsageSettings({
+    enabled,
+    initialRedeeming = false,
+}: {
+    enabled: boolean;
+    initialRedeeming?: boolean;
+}) {
     const { t } = useLingui();
     const { data, error, isLoading, refetch } = useAiQuota();
-    const [redeeming, setRedeeming] = useState(false);
+    const [redeeming, setRedeeming] = useState(initialRedeeming);
 
     if (redeeming) return <ChatRedeemCodeSettings onBack={() => setRedeeming(false)} />;
 
@@ -530,6 +538,7 @@ const PrivacySettings = memo(function PrivacySettings({
  */
 export const ChatSettingsModal = memo(function ChatSettingsModal({
     open,
+    initialSection,
     onClose,
     activeSessionId,
     onOpenSession,
@@ -541,10 +550,10 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
 
     useEffect(() => {
         if (!open) return;
-        setSection('general');
+        setSection(initialSection === 'redeem' ? 'usage' : 'general');
         setQuery('');
         void invalidateAiQuota();
-    }, [open]);
+    }, [open, initialSection]);
 
     const navGroups = [
         {
@@ -642,7 +651,12 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                     </section>
                 ) : (
                     <section className="flex min-w-0 flex-1 flex-col overflow-y-auto px-6 py-5">
-                        <UsageSettings enabled={open} />
+                        <UsageSettings
+                            // Each opening starts from its own sub-page.
+                            key={`${open}-${initialSection}`}
+                            enabled={open}
+                            initialRedeeming={initialSection === 'redeem'}
+                        />
                     </section>
                 )}
             </div>

@@ -92,9 +92,6 @@ msgstr "Wed"
 msgid "{0} members"
 msgstr "{0} members"
 
-msgid "Usage limit reached"
-msgstr "Usage limit reached"
-
 msgid "Expand"
 msgstr "Expand"
 
@@ -866,6 +863,9 @@ msgstr "Exchange Info"
 msgid "Nonce"
 msgstr "Nonce"
 
+msgid "Try again"
+msgstr "Try again"
+
 msgid "Write File"
 msgstr "Write File"
 
@@ -886,6 +886,9 @@ msgstr "Clear failed."
 
 msgid "Pinned"
 msgstr "Pinned"
+
+msgid "This account is unavailable."
+msgstr "This account is unavailable."
 
 msgid "OKX Request"
 msgstr "OKX Request"
@@ -1168,6 +1171,9 @@ msgstr "Previous 30 Days"
 msgid "How total stablecoin market cap changed over the past month."
 msgstr "How total stablecoin market cap changed over the past month."
 
+msgid "We couldn't check your AI credits right now. Please try again later."
+msgstr "We couldn't check your AI credits right now. Please try again later."
+
 msgid "Today's fastest-growing protocols"
 msgstr "Today's fastest-growing protocols"
 
@@ -1254,6 +1260,9 @@ msgstr "Wallet"
 
 msgid "Sources"
 msgstr "Sources"
+
+msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
+msgstr "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "Protocols whose TVL climbed the most today."
@@ -1385,6 +1394,9 @@ msgstr "Bio should be at least {extra} characters"
 
 msgid "Fear and Greed"
 msgstr "Fear and Greed"
+
+msgid "Redeem"
+msgstr "Redeem"
 
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "Rank perpetual futures DEXs by open interest (OI)."
@@ -1615,6 +1627,9 @@ msgstr "Share"
 msgid "Show results"
 msgstr "Show results"
 
+msgid "You're out of AI credits. Redeem an invite code to keep chatting."
+msgstr "You're out of AI credits. Redeem an invite code to keep chatting."
+
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} replies"
@@ -1630,6 +1645,9 @@ msgstr "That file is empty."
 
 msgid "Highest-earning protocols"
 msgstr "Highest-earning protocols"
+
+msgid "Try again ({retryIn}s)"
+msgstr "Try again ({retryIn}s)"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

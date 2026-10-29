@@ -148,10 +148,10 @@ export function requestHostOpenHistory() {
     window.parent.postMessage({ source: 'firefly-chat', type: 'open-history' }, window.location.origin);
 }
 
-/** Ask the host wrapper to open its chat settings modal (AI usage, invite codes, connected keys). */
-export function requestHostOpenSettings() {
+/** Ask the host wrapper to open its chat settings modal (AI usage, invite codes, connected keys), optionally on Usage › Redeem. */
+export function requestHostOpenSettings(section?: 'redeem') {
     if (!isEmbedded()) return;
-    window.parent.postMessage({ source: 'firefly-chat', type: 'open-settings' }, window.location.origin);
+    window.parent.postMessage({ source: 'firefly-chat', type: 'open-settings', section }, window.location.origin);
 }
 
 /** Ask the host for the current `ai-quota`; it also pushes one whenever the quota changes. */

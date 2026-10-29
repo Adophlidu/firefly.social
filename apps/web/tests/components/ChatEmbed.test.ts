@@ -16,7 +16,8 @@ vi.mock('#/hooks/useChatSessions.js', () => ({ invalidateChatSessions: vi.fn() }
 vi.mock('#/components/ChatHistoryDrawer.js', () => ({ ChatHistoryDrawer: () => null }));
 vi.mock('#/components/ChatCredentialsModal.js', () => ({ ChatCredentialsModal: () => null }));
 vi.mock('#/components/ChatSettingsModal.js', () => ({
-    ChatSettingsModal: ({ open }: { open: boolean }) => (open ? 'settings-open' : null),
+    ChatSettingsModal: ({ open, initialSection }: { open: boolean; initialSection?: string }) =>
+        open ? `settings-open${initialSection ? `:${initialSection}` : ''}` : null,
 }));
 vi.mock('#/hooks/useChatAccess.js', () => ({ invalidateAiQuota, useAiQuota: () => aiQuota }));
 vi.mock('#/components/MediaViewerPanel.js', () => ({ MediaViewerPanel: () => null }));
@@ -183,6 +184,13 @@ describe('ChatEmbed settings and usage', () => {
         expect(screen.getByText('settings-open')).toBeTruthy();
     });
 
+    test('opens the settings modal on Redeem when the iframe asks for it', () => {
+        const { frame } = renderEmbed();
+
+        post(frame, { type: 'open-settings', section: 'redeem' });
+        expect(screen.getByText('settings-open:redeem')).toBeTruthy();
+    });
+
     test('tells the iframe when the quota is used up', () => {
         aiQuota.data = { totalCredits: '200', usedCredits: '200', remainingCredits: '0' };
         const { frame } = renderEmbed();
@@ -195,13 +203,14 @@ describe('ChatEmbed settings and usage', () => {
         );
     });
 
-    test('refetches the AI quota once a turn stops streaming', () => {
+    test('refetches the AI quota on entry and once a turn stops streaming', () => {
         const { frame } = renderEmbed();
+        expect(invalidateAiQuota).toHaveBeenCalledTimes(1);
 
         post(frame, { type: 'streaming', sessionId: 's1', streaming: true });
-        expect(invalidateAiQuota).not.toHaveBeenCalled();
+        expect(invalidateAiQuota).toHaveBeenCalledTimes(1);
 
         post(frame, { type: 'streaming', sessionId: 's1', streaming: false });
-        expect(invalidateAiQuota).toHaveBeenCalledTimes(1);
+        expect(invalidateAiQuota).toHaveBeenCalledTimes(2);
     });
 });

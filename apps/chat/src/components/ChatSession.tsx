@@ -32,6 +32,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
+import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
@@ -87,6 +88,7 @@ import {
 } from '#/lib/models.js';
 import { isAlreadyBlankChat } from '#/lib/newChat.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
+import { QuotaBlock, resolveQuotaBlock } from '#/lib/quotaBlock.js';
 import { getRegenerateTurn } from '#/lib/regenerate.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
@@ -134,6 +136,10 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // The last transport failure, kept apart from `agent.error` so a stale
     // one can be cleared by the next send without touching the hook's state.
     const [streamError, setStreamError] = useState<Error | null>(null);
+    // A quota failure the person has moved past (retried, or redeemed more credits);
+    // the hook keeps `agent.error` until the next turn, so it is hidden instead.
+    const [dismissedQuotaError, setDismissedQuotaError] = useState<Error | null>(null);
+    const quotaErrorRef = useRef<Error | undefined>(undefined);
     // Mirrors the `sessionId` prop until a brand-new chat's id becomes known
     // (see the effect below); used for the history panel's active-thread
     // highlight so it doesn't wait for the URL-driven prop it deliberately
@@ -181,6 +187,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             if (event.origin !== window.location.origin || event.source !== window.parent) return;
             if (!isHostAiQuotaMessage(event.data)) return;
             setIsUsageLimitReached(event.data.limitReached);
+            // Fresh credits (a redeem) lift an earlier 402 too.
+            if (!event.data.limitReached && quotaErrorRef.current) setDismissedQuotaError(quotaErrorRef.current);
         };
         window.addEventListener('message', listener);
         requestHostAiQuota();
@@ -352,6 +360,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const turnFailure = useMemo(() => findTrailingTurnFailure(streamEvents), [streamEvents]);
     const displayError = (agent.status === 'error' ? agent.error : undefined) ?? streamError ?? turnFailure;
+    const quotaErrorBlock = resolveQuotaBlock(displayError);
+    quotaErrorRef.current = quotaErrorBlock ? displayError : undefined;
+    const quotaBlock =
+        (quotaErrorBlock && displayError !== dismissedQuotaError ? quotaErrorBlock : null) ??
+        (isUsageLimitReached ? QuotaBlock.InsufficientCredits : null);
     const visibleMessages = useMemo(() => {
         let next = messages;
         if (localClear) {
@@ -787,7 +800,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         'flex items-center gap-2 rounded-full p-1.5 text-medium font-bold leading-[22px] text-main hover:bg-lightBg md:px-3';
     // Settings live host-side; a standalone load has no host to open them. Shown on the blank chat only.
     const settingsButton = embedded ? (
-        <button type="button" className={headerTextButtonClassName} onClick={requestHostOpenSettings}>
+        <button type="button" className={headerTextButtonClassName} onClick={() => requestHostOpenSettings()}>
             <SettingsIcon width={20} height={20} />
             <span className="max-md:sr-only">
                 <Trans>Settings</Trans>
@@ -795,7 +808,16 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         </button>
     ) : null;
 
-    const composer = (
+    const composer = quotaBlock ? (
+        <ChatQuotaNotice
+            className="max-w-2xl"
+            block={quotaBlock}
+            onRedeem={embedded ? () => requestHostOpenSettings('redeem') : undefined}
+            onRetry={() => {
+                if (displayError) setDismissedQuotaError(displayError);
+            }}
+        />
+    ) : (
         <ChatInput
             className="max-w-2xl"
             textareaRef={textareaRef}
@@ -803,8 +825,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             filled={hasMessages}
             value={value}
             onChange={setValue}
-            disabled={isUsageLimitReached}
-            placeholder={isUsageLimitReached ? t`Usage limit reached` : undefined}
             attachments={attachments}
             onRemoveAttachment={handleRemoveAttachment}
             onAddFiles={handleAddFiles}
@@ -887,7 +907,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         messages={displayMessages}
                         events={displayThread.events}
                         status={status}
-                        error={displayError}
+                        // Quota failures are explained by the notice in the composer's place.
+                        error={quotaErrorBlock ? undefined : displayError}
                         onRespond={handleRespond}
                         onShare={isReadOnly ? undefined : handleShareMessage}
                         sharingTurnId={shareBusy !== null && shareBusy !== 'all' ? shareBusy : null}
