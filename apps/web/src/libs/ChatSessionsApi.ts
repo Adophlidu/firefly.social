@@ -60,6 +60,16 @@ export function deleteChatSession(sessionId: string): Promise<Record<string, nev
     return apiFetch(`/sessions/${sessionId}`, { method: 'DELETE' });
 }
 
+/** Archives every unarchived thread, pinned ones included. */
+export function archiveAllChatSessions(): Promise<{ count: number }> {
+    return apiFetch('/sessions', { method: 'PATCH', body: JSON.stringify({ isArchived: true }) });
+}
+
+/** Deletes every thread, archived ones included; their share links go with them. */
+export function deleteAllChatSessions(): Promise<{ count: number }> {
+    return apiFetch('/sessions', { method: 'DELETE' });
+}
+
 /** A live public share link the user published from one of their threads. */
 export interface ChatShareRow {
     readonly shareId: string;

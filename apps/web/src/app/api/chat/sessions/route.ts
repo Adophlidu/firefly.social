@@ -15,3 +15,29 @@ export async function GET(request: NextRequest) {
         headers: { 'Content-Type': response.headers.get('content-type') ?? 'application/json' },
     });
 }
+
+/** Settings' "Archive all" (`{ isArchived: true }`) and "Delete all"; the agent answers `{ count }`. */
+async function proxyAll(request: NextRequest, method: 'PATCH' | 'DELETE') {
+    const response = await fetch(`${EVE_HOST}/api/sessions`, {
+        method,
+        headers: {
+            ...getEveProxyHeaders(request),
+            ...(method === 'PATCH' ? { 'Content-Type': 'application/json' } : {}),
+        },
+        body: method === 'PATCH' ? await request.text() : undefined,
+        cache: 'no-store',
+    });
+
+    return new Response(await response.arrayBuffer(), {
+        status: response.status,
+        headers: { 'Content-Type': response.headers.get('content-type') ?? 'application/json' },
+    });
+}
+
+export async function PATCH(request: NextRequest) {
+    return proxyAll(request, 'PATCH');
+}
+
+export async function DELETE(request: NextRequest) {
+    return proxyAll(request, 'DELETE');
+}

@@ -1,6 +1,6 @@
 /// @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
@@ -10,12 +10,35 @@ import { CHAT_PREFERENCES_STORAGE_KEY, readChatPreferences } from '@dimensiondev
 
 import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
 
-const { quota, invalidateAiQuota, enqueueInfoMessage } = vi.hoisted(() => ({
+const {
+    quota,
+    invalidateAiQuota,
+    enqueueInfoMessage,
+    enqueueSuccessMessage,
+    enqueueMessageFromError,
+    openAndWaitForCloseConfirmModal,
+    archiveAllChatSessions,
+    deleteAllChatSessions,
+    invalidateChatSessions,
+    invalidateQueries,
+} = vi.hoisted(() => ({
     quota: { data: undefined as unknown, error: null as unknown, isLoading: false, refetch: vi.fn() },
     invalidateAiQuota: vi.fn(),
     enqueueInfoMessage: vi.fn(),
+    enqueueSuccessMessage: vi.fn(),
+    enqueueMessageFromError: vi.fn(),
+    openAndWaitForCloseConfirmModal: vi.fn(),
+    archiveAllChatSessions: vi.fn(),
+    deleteAllChatSessions: vi.fn(),
+    invalidateChatSessions: vi.fn(),
+    invalidateQueries: vi.fn(),
 }));
 
+vi.mock('@lingui/core/macro', () => ({
+    plural: (count: number, forms: { one: string; other: string }) =>
+        (count === 1 ? forms.one : forms.other).split('#').join(String(count)),
+}));
+vi.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({ invalidateQueries }) }));
 vi.mock('@lingui/react/macro', () => ({
     ...createLinguiMacroMock(),
     useLingui: () => ({ t: (strings: TemplateStringsArray, ...values: unknown[]) => String.raw(strings, ...values) }),
@@ -33,7 +56,10 @@ vi.mock('#/components/ChatConnectionsSettings.js', () => ({
     ChatConnectionsSettings: () => 'connections-section',
 }));
 vi.mock('#/components/ChatSharedLinks.js', () => ({ ChatSharedLinks: () => 'shared-section' }));
-vi.mock('#/helpers/enqueueMessage.js', () => ({ enqueueInfoMessage }));
+vi.mock('#/helpers/enqueueMessage.js', () => ({ enqueueInfoMessage, enqueueSuccessMessage, enqueueMessageFromError }));
+vi.mock('#/controllers/openConfirmModal.js', () => ({ openAndWaitForCloseConfirmModal }));
+vi.mock('#/libs/ChatSessionsApi.js', () => ({ archiveAllChatSessions, deleteAllChatSessions }));
+vi.mock('#/hooks/useChatSessions.js', () => ({ CHAT_SHARES_QUERY_KEY: ['chat-shares'], invalidateChatSessions }));
 vi.mock('#/hooks/useChatAccess.js', () => ({ useAiQuota: () => quota, invalidateAiQuota }));
 vi.mock('#/hooks/useChatMonthlyUsage.js', () => ({
     useChatMonthlyUsage: () => ({ data: undefined, error: null, isLoading: false, refetch: vi.fn() }),
@@ -62,6 +88,8 @@ vi.mock('#/components/ChatArchivedSessions.js', () => ({
 function renderModal() {
     const onOpenSession = vi.fn();
     const onDeleteSession = vi.fn();
+    const onArchiveAllSessions = vi.fn();
+    const onDeleteAllSessions = vi.fn();
     render(
         createElement(ChatSettingsModal, {
             open: true,
@@ -69,9 +97,11 @@ function renderModal() {
             activeSessionId: 'current',
             onOpenSession,
             onDeleteSession,
+            onArchiveAllSessions,
+            onDeleteAllSessions,
         }),
     );
-    return { onOpenSession, onDeleteSession };
+    return { onOpenSession, onDeleteSession, onArchiveAllSessions, onDeleteAllSessions };
 }
 
 afterEach(() => {
@@ -187,5 +217,55 @@ describe('ChatSettingsModal', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Export data' }));
         expect(enqueueInfoMessage).toHaveBeenCalledWith(expect.stringMatching(/still in the works/));
+    });
+
+    test('archives every chat only after the user confirms', async () => {
+        const { onArchiveAllSessions } = renderModal();
+        fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
+
+        openAndWaitForCloseConfirmModal.mockResolvedValueOnce(false);
+        fireEvent.click(screen.getByRole('button', { name: 'Archive all' }));
+        await waitFor(() => expect(openAndWaitForCloseConfirmModal).toHaveBeenCalledTimes(1));
+        expect(archiveAllChatSessions).not.toHaveBeenCalled();
+
+        openAndWaitForCloseConfirmModal.mockResolvedValueOnce(true);
+        archiveAllChatSessions.mockResolvedValueOnce({ count: 3 });
+        fireEvent.click(screen.getByRole('button', { name: 'Archive all' }));
+        await waitFor(() => expect(onArchiveAllSessions).toHaveBeenCalled());
+        expect(openAndWaitForCloseConfirmModal).toHaveBeenLastCalledWith(
+            expect.objectContaining({ variant: 'normal', enableCancelButton: true }),
+        );
+        expect(enqueueSuccessMessage).toHaveBeenCalledWith('3 chats archived');
+        expect(invalidateChatSessions).toHaveBeenCalled();
+        expect(deleteAllChatSessions).not.toHaveBeenCalled();
+    });
+
+    test('deletes every chat after a danger confirmation and drops the cached share links', async () => {
+        const { onDeleteAllSessions } = renderModal();
+        fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
+
+        openAndWaitForCloseConfirmModal.mockResolvedValueOnce(true);
+        deleteAllChatSessions.mockResolvedValueOnce({ count: 1 });
+        fireEvent.click(screen.getByRole('button', { name: 'Delete all' }));
+
+        await waitFor(() => expect(onDeleteAllSessions).toHaveBeenCalled());
+        expect(openAndWaitForCloseConfirmModal).toHaveBeenCalledWith(expect.objectContaining({ variant: 'danger' }));
+        expect(enqueueSuccessMessage).toHaveBeenCalledWith('1 chat deleted');
+        expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ['chat-shares'] });
+        expect(invalidateChatSessions).toHaveBeenCalled();
+    });
+
+    test('reports a failed delete and still refetches the lists', async () => {
+        const { onDeleteAllSessions } = renderModal();
+        fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
+
+        const error = new Error('boom');
+        openAndWaitForCloseConfirmModal.mockResolvedValueOnce(true);
+        deleteAllChatSessions.mockRejectedValueOnce(error);
+        fireEvent.click(screen.getByRole('button', { name: 'Delete all' }));
+
+        await waitFor(() => expect(enqueueMessageFromError).toHaveBeenCalledWith(error, 'Failed to delete chats.'));
+        expect(onDeleteAllSessions).not.toHaveBeenCalled();
+        expect(invalidateChatSessions).toHaveBeenCalled();
     });
 });

@@ -45,6 +45,9 @@ msgstr "Consultando 1 mercado"
 msgid "Source {0}"
 msgstr "Fuente {0}"
 
+msgid "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
+msgstr "Se eliminarán todos tus chats, incluidos los archivados, y sus enlaces compartidos dejarán de funcionar. Esta acción no se puede deshacer."
+
 msgid "Refunded"
 msgstr "Reembolsado"
 
@@ -1647,6 +1650,9 @@ msgstr "Citar"
 msgid "action-unlike"
 msgstr "Quitar Me gusta"
 
+msgid "Archive all chats?"
+msgstr "¿Archivar todos los chats?"
+
 msgid "Get Profile"
 msgstr "Obtener perfil"
 
@@ -1879,6 +1885,9 @@ msgstr "No se pudo actualizar el perfil."
 msgid "Today at {0}"
 msgstr "Hoy a las {0}"
 
+msgid "Archive all"
+msgstr "Archivar todo"
+
 msgid "FINAL"
 msgstr "FINAL"
 
@@ -2088,6 +2097,9 @@ msgstr "Jugados"
 
 msgid "Anti whale can not be modified."
 msgstr "El Anti whale no se puede modificar."
+
+msgid "Permanently delete every chat, archived ones included."
+msgstr "Elimina permanentemente todos los chats, incluidos los archivados."
 
 msgid "6h"
 msgstr "6h"
@@ -2425,6 +2437,9 @@ msgstr "Introduce un código de invitación para añadir más uso de IA."
 
 msgid "Traded"
 msgstr "Operaciones"
+
+msgid "Move every chat to Archived chats."
+msgstr "Mueve todos los chats a Chats archivados."
 
 msgid "Sign in via Firefly App"
 msgstr "Iniciar sesión vía Firefly App"
@@ -2950,6 +2965,12 @@ msgstr "Dirección no contractual."
 msgid "Over"
 msgstr "Más"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+archived%7D+other+%7B%23+chats+archived%7D%7D&pluralize_on=count
+msgid "# chat archived"
+msgid_plural "# chats archived"
+msgstr[0] "# chat archivado"
+msgstr[1] "# chats archivados"
+
 msgid "Darkweb transactions."
 msgstr "Transacciones Darkweb."
 
@@ -3190,6 +3211,9 @@ msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "# archivo para {pattern}"
 msgstr[1] "# archivos para {pattern}"
+
+msgid "All your chats, pinned ones included, move to Archived chats. You can still open them there."
+msgstr "Todos tus chats, incluidos los fijados, se moverán a Chats archivados. Podrás seguir abriéndolos allí."
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "La nueva contraseña no puede ser igual a la anterior. Por favor, inténtelo de nuevo."
@@ -3630,6 +3654,9 @@ msgstr "El precio de marca se utiliza para estimar las pérdidas y ganancias no 
 
 msgid "No money laundering found."
 msgstr "No se encontró lavado de dinero."
+
+msgid "Delete all chats?"
+msgstr "¿Eliminar todos los chats?"
 
 msgid "Top 40 Projects powered by Rootdata"
 msgstr "Top 40 proyectos impulsados por Rootdata"
@@ -4782,6 +4809,9 @@ msgstr "Programar Publicación"
 msgid "Download"
 msgstr "Descargar"
 
+msgid "Delete all"
+msgstr "Eliminar todo"
+
 msgid "Searching tokens"
 msgstr "Buscando tokens"
 
@@ -5128,6 +5158,9 @@ msgstr "Diferencial: {0}"
 msgid "Let's go!"
 msgstr "¡Vamos!"
 
+msgid "Archive all chats"
+msgstr "Archivar todos los chats"
+
 msgid "Trending Clubs"
 msgstr "Clubes Populares"
 
@@ -5272,6 +5305,12 @@ msgstr "Puedes establecer una o varias reglas para ser elegible para ganar un Lu
 
 msgid "No positions found."
 msgstr "No se encontraron posiciones."
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
+msgid "# chat deleted"
+msgid_plural "# chats deleted"
+msgstr[0] "# chat eliminado"
+msgstr[1] "# chats eliminados"
 
 msgid "NEW"
 msgstr "NUEVO"
@@ -6182,6 +6221,9 @@ msgstr "Cambio 24h"
 msgid "Failed to reconnect. Please scan another QR code to establish a new connection."
 msgstr "No se pudo reconectar. Por favor, escanee otro código QR para establecer una nueva conexión."
 
+msgid "Failed to delete chats."
+msgstr "No se pudieron eliminar los chats."
+
 msgid "Each invite code can only be redeemed once."
 msgstr "Cada código de invitación solo se puede canjear una vez."
 
@@ -6327,6 +6369,9 @@ msgstr "Límite de duración del video alcanzado"
 
 msgid "Account Connection"
 msgstr "Conexión de cuenta"
+
+msgid "Delete all chats"
+msgstr "Eliminar todos los chats"
 
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "¿Confirmar la desconexión de este monedero y su cuenta asociada de Firefly?"
@@ -6947,6 +6992,9 @@ msgstr "Paso inesperado para establecer la contraseña: {step}."
 
 msgid "Both Teams To Score - 2nd Half"
 msgstr "Ambos equipos marcan - 2.ª parte"
+
+msgid "Failed to archive chats."
+msgstr "No se pudieron archivar los chats."
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "Orden ejecutada: {side} {amount} {coin} @ ${averagePrice}"

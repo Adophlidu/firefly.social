@@ -459,6 +459,20 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                     setIsSettingsOpen(false);
                     resetToNewChat();
                 }}
+                onArchiveAllSessions={() => {
+                    const currentId = sessionId ?? lastSyncedSessionId.current;
+                    if (!currentId) return;
+                    // Same as archiving the open thread from the drawer: it stays open, marked archived.
+                    iframeRef.current?.contentWindow?.postMessage(
+                        { source: 'firefly-web', type: 'session-archived', sessionId: currentId },
+                        window.location.origin,
+                    );
+                }}
+                onDeleteAllSessions={() => {
+                    if (!(sessionId ?? lastSyncedSessionId.current)) return;
+                    setIsSettingsOpen(false);
+                    resetToNewChat();
+                }}
             />
 
             <ChatCredentialsModal

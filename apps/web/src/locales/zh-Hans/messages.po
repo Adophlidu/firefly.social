@@ -43,6 +43,9 @@ msgstr "正在查看 1 个市场"
 msgid "Source {0}"
 msgstr "来源 {0}"
 
+msgid "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
+msgstr "所有聊天（包括已归档的）都将被删除，分享链接也会失效。此操作无法撤销。"
+
 msgid "Refunded"
 msgstr "已退款"
 
@@ -1637,6 +1640,9 @@ msgstr "引用"
 msgid "action-unlike"
 msgstr "取消点赞"
 
+msgid "Archive all chats?"
+msgstr "归档全部聊天？"
+
 msgid "Get Profile"
 msgstr "获取资料"
 
@@ -1868,6 +1874,9 @@ msgstr "更新个人资料失败。"
 msgid "Today at {0}"
 msgstr "今天 {0}"
 
+msgid "Archive all"
+msgstr "全部归档"
+
 msgid "FINAL"
 msgstr "已结束"
 
@@ -2076,6 +2085,9 @@ msgstr "场次"
 
 msgid "Anti whale can not be modified."
 msgstr "反鲸鱼机制无法被修改。"
+
+msgid "Permanently delete every chat, archived ones included."
+msgstr "永久删除所有聊天，包括已归档的。"
 
 msgid "6h"
 msgstr "6 小时"
@@ -2412,6 +2424,9 @@ msgstr "输入邀请码以增加 AI 用量。"
 
 msgid "Traded"
 msgstr "交易次数"
+
+msgid "Move every chat to Archived chats."
+msgstr "将所有聊天移至已归档的聊天。"
 
 msgid "Sign in via Firefly App"
 msgstr "通过 Firefly App 登录"
@@ -2934,6 +2949,11 @@ msgstr "非合约地址。"
 msgid "Over"
 msgstr "大"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+archived%7D+other+%7B%23+chats+archived%7D%7D&pluralize_on=count
+msgid "# chat archived"
+msgid_plural "# chats archived"
+msgstr[0] "已归档 # 个聊天"
+
 msgid "Darkweb transactions."
 msgstr "暗网交易。"
 
@@ -3172,6 +3192,9 @@ msgstr "此活动页面请求使用你已登录的账号关注 {handles}。"
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "# 个文件匹配 {pattern}"
+
+msgid "All your chats, pinned ones included, move to Archived chats. You can still open them there."
+msgstr "所有聊天（包括置顶的）都将移至已归档的聊天，你仍可以在那里打开它们。"
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "新密码不能与旧密码相同。请重试。"
@@ -3608,6 +3631,9 @@ msgstr "标记价格用于估算未实现盈亏。已实现盈亏仅使用成交
 
 msgid "No money laundering found."
 msgstr "不涉及洗钱。"
+
+msgid "Delete all chats?"
+msgstr "删除全部聊天？"
 
 msgid "Top 40 Projects powered by Rootdata"
 msgstr "权威 Top 40 榜单｜数据来源：Rootdata"
@@ -4752,6 +4778,9 @@ msgstr "定时帖"
 msgid "Download"
 msgstr "下载"
 
+msgid "Delete all"
+msgstr "全部删除"
+
 msgid "Searching tokens"
 msgstr "搜索代币中"
 
@@ -5096,6 +5125,9 @@ msgstr "价差： {0}"
 msgid "Let's go!"
 msgstr "出发！"
 
+msgid "Archive all chats"
+msgstr "归档全部聊天"
+
 msgid "Trending Clubs"
 msgstr "热门频道"
 
@@ -5239,6 +5271,11 @@ msgstr "你可以设置一个或多个规则，作为领取红包的条件。"
 
 msgid "No positions found."
 msgstr "未发现持仓"
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
+msgid "# chat deleted"
+msgid_plural "# chats deleted"
+msgstr[0] "已删除 # 个聊天"
 
 msgid "NEW"
 msgstr "新"
@@ -6145,6 +6182,9 @@ msgstr "24小时涨跌幅"
 msgid "Failed to reconnect. Please scan another QR code to establish a new connection."
 msgstr "重连失败，请重新扫描二维码建立连接。"
 
+msgid "Failed to delete chats."
+msgstr "删除聊天失败。"
+
 msgid "Each invite code can only be redeemed once."
 msgstr "每个邀请码仅可使用一次。"
 
@@ -6289,6 +6329,9 @@ msgstr "达到视频时长上限"
 
 msgid "Account Connection"
 msgstr "账户连接"
+
+msgid "Delete all chats"
+msgstr "删除全部聊天"
 
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "确认断开此钱包及相关账户与 Firefly 社交图谱的绑定吗？"
@@ -6908,6 +6951,9 @@ msgstr "验证密码时出现意外步骤：{step}。"
 
 msgid "Both Teams To Score - 2nd Half"
 msgstr "双方球队均得分 - 下半场"
+
+msgid "Failed to archive chats."
+msgstr "归档聊天失败。"
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "订单已成交：{side} {amount} {coin}，均价 ${averagePrice}"

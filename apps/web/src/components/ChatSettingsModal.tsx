@@ -29,7 +29,9 @@ import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
 import { MenuButton, MenuItem } from '@headlessui/react';
+import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
+import { useQueryClient } from '@tanstack/react-query';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
 import { changeCookies } from '#/actions/changeCookies.js';
@@ -41,6 +43,7 @@ import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
 import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
 import { ChatSkillsSettings } from '#/components/ChatSkillsSettings.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { type AiQuota, resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import {
     ChatModelFamily,
@@ -48,11 +51,13 @@ import {
     resolveChatModelFamily,
     summarizeChatUsage,
 } from '#/helpers/chatUsage.js';
-import { enqueueInfoMessage } from '#/helpers/enqueueMessage.js';
+import { enqueueInfoMessage, enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 import { useChatMonthlyUsage } from '#/hooks/useChatMonthlyUsage.js';
+import { CHAT_SHARES_QUERY_KEY, invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { supportedLocales } from '#/i18n/core.js';
+import { archiveAllChatSessions, deleteAllChatSessions } from '#/libs/ChatSessionsApi.js';
 import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 
 /** `usage` opens on Usage; `redeem` opens on Usage with its Redeem sub-page showing. */
@@ -65,11 +70,15 @@ interface ChatSettingsModalProps {
     activeSessionId: string | null;
     onOpenSession: (sessionId: string) => void;
     onDeleteSession: (sessionId: string) => void;
+    onArchiveAllSessions: () => void;
+    onDeleteAllSessions: () => void;
 }
 
 type SettingsSection = 'general' | 'usage' | 'memory' | 'privacy' | 'skills' | 'connections';
 
 type PrivacyList = 'archived' | 'shared';
+
+type ClearChatsAction = 'archive' | 'delete';
 
 const navItemClassName =
     'flex h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-left text-medium font-medium text-main hover:bg-lightBg';
@@ -456,6 +465,8 @@ interface PrivacySettingsProps {
     activeSessionId: string | null;
     onOpenSession: (sessionId: string) => void;
     onDeleteSession: (sessionId: string) => void;
+    onArchiveAllSessions: () => void;
+    onDeleteAllSessions: () => void;
 }
 
 /** Privacy: one row per list of chats, each opening that list one level deeper with a back button. */
@@ -464,9 +475,71 @@ const PrivacySettings = memo(function PrivacySettings({
     activeSessionId,
     onOpenSession,
     onDeleteSession,
+    onArchiveAllSessions,
+    onDeleteAllSessions,
 }: PrivacySettingsProps) {
     const { t } = useLingui();
+    const queryClient = useQueryClient();
     const [list, setList] = useState<PrivacyList | null>(null);
+    const [clearing, setClearing] = useState<ClearChatsAction | null>(null);
+
+    const handleClearChats = async (action: ClearChatsAction) => {
+        const confirmed = await openAndWaitForCloseConfirmModal(
+            action === 'archive'
+                ? {
+                      title: <Trans>Archive all chats?</Trans>,
+                      content: (
+                          <p className="text-medium text-main">
+                              <Trans>
+                                  All your chats, pinned ones included, move to Archived chats. You can still open them
+                                  there.
+                              </Trans>
+                          </p>
+                      ),
+                      variant: 'normal',
+                      enableCancelButton: true,
+                      confirmButtonText: <Trans>Archive all</Trans>,
+                  }
+                : {
+                      title: <Trans>Delete all chats?</Trans>,
+                      content: (
+                          <p className="text-medium text-main">
+                              <Trans>
+                                  All your chats, archived ones included, will be deleted and their shared links will
+                                  stop working. This can&apos;t be undone.
+                              </Trans>
+                          </p>
+                      ),
+                      variant: 'danger',
+                      enableCancelButton: true,
+                      confirmButtonText: <Trans>Delete all</Trans>,
+                  },
+        );
+        if (!confirmed) return;
+
+        setClearing(action);
+        try {
+            if (action === 'archive') {
+                const { count } = await archiveAllChatSessions();
+                enqueueSuccessMessage(plural(count, { one: '# chat archived', other: '# chats archived' }));
+                onArchiveAllSessions();
+            } else {
+                const { count } = await deleteAllChatSessions();
+                enqueueSuccessMessage(plural(count, { one: '# chat deleted', other: '# chats deleted' }));
+                void queryClient.invalidateQueries({ queryKey: CHAT_SHARES_QUERY_KEY });
+                onDeleteAllSessions();
+            }
+        } catch (error) {
+            enqueueMessageFromError(
+                error,
+                action === 'archive' ? t`Failed to archive chats.` : t`Failed to delete chats.`,
+            );
+        } finally {
+            // Refetch even on failure: the backend may have finished before the response was lost.
+            invalidateChatSessions();
+            setClearing(null);
+        }
+    };
 
     if (list) {
         return (
@@ -529,6 +602,34 @@ const PrivacySettings = memo(function PrivacySettings({
                         <Trans>Export data</Trans>
                     </ActionButton>
                 </ChatSettingsRow>
+                <ChatSettingsRow
+                    label={<Trans>Archive all chats</Trans>}
+                    description={<Trans>Move every chat to Archived chats.</Trans>}
+                >
+                    <ActionButton
+                        size="sm"
+                        variant="secondary"
+                        loading={clearing === 'archive'}
+                        disabled={clearing !== null}
+                        onClick={() => void handleClearChats('archive')}
+                    >
+                        <Trans>Archive all</Trans>
+                    </ActionButton>
+                </ChatSettingsRow>
+                <ChatSettingsRow
+                    label={<Trans>Delete all chats</Trans>}
+                    description={<Trans>Permanently delete every chat, archived ones included.</Trans>}
+                >
+                    <ActionButton
+                        size="sm"
+                        variant="danger"
+                        loading={clearing === 'delete'}
+                        disabled={clearing !== null}
+                        onClick={() => void handleClearChats('delete')}
+                    >
+                        <Trans>Delete all</Trans>
+                    </ActionButton>
+                </ChatSettingsRow>
             </div>
         </>
     );
@@ -545,6 +646,8 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
     activeSessionId,
     onOpenSession,
     onDeleteSession,
+    onArchiveAllSessions,
+    onDeleteAllSessions,
 }: ChatSettingsModalProps) {
     const { t } = useLingui();
     const [section, setSection] = useState<SettingsSection>('general');
@@ -637,6 +740,8 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                             activeSessionId={activeSessionId}
                             onOpenSession={onOpenSession}
                             onDeleteSession={onDeleteSession}
+                            onArchiveAllSessions={onArchiveAllSessions}
+                            onDeleteAllSessions={onDeleteAllSessions}
                         />
                     </section>
                 ) : section === 'memory' ? (

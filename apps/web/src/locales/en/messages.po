@@ -44,6 +44,9 @@ msgstr "Checking 1 market"
 msgid "Source {0}"
 msgstr "Source {0}"
 
+msgid "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
+msgstr "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
+
 msgid "Refunded"
 msgstr "Refunded"
 
@@ -1646,6 +1649,9 @@ msgstr "Quote"
 msgid "action-unlike"
 msgstr "Unlike"
 
+msgid "Archive all chats?"
+msgstr "Archive all chats?"
+
 msgid "Get Profile"
 msgstr "Get Profile"
 
@@ -1878,6 +1884,9 @@ msgstr "Failed to update profile."
 msgid "Today at {0}"
 msgstr "Today at {0}"
 
+msgid "Archive all"
+msgstr "Archive all"
+
 msgid "FINAL"
 msgstr "FINAL"
 
@@ -2087,6 +2096,9 @@ msgstr "Played"
 
 msgid "Anti whale can not be modified."
 msgstr "Anti whale can not be modified."
+
+msgid "Permanently delete every chat, archived ones included."
+msgstr "Permanently delete every chat, archived ones included."
 
 msgid "6h"
 msgstr "6h"
@@ -2424,6 +2436,9 @@ msgstr "Enter an invite code to add more AI usage."
 
 msgid "Traded"
 msgstr "Traded"
+
+msgid "Move every chat to Archived chats."
+msgstr "Move every chat to Archived chats."
 
 msgid "Sign in via Firefly App"
 msgstr "Sign in via Firefly App"
@@ -2949,6 +2964,12 @@ msgstr "Non-contract address."
 msgid "Over"
 msgstr "Over"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+archived%7D+other+%7B%23+chats+archived%7D%7D&pluralize_on=count
+msgid "# chat archived"
+msgid_plural "# chats archived"
+msgstr[0] "# chat archived"
+msgstr[1] "# chats archived"
+
 msgid "Darkweb transactions."
 msgstr "Darkweb transactions."
 
@@ -3189,6 +3210,9 @@ msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "# file for {pattern}"
 msgstr[1] "# files for {pattern}"
+
+msgid "All your chats, pinned ones included, move to Archived chats. You can still open them there."
+msgstr "All your chats, pinned ones included, move to Archived chats. You can still open them there."
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "New password cannot be the same as the old one. Please try again."
@@ -3629,6 +3653,9 @@ msgstr "Mark price is used to estimate unrealized PNL. Only trade prices are use
 
 msgid "No money laundering found."
 msgstr "No money laundering found."
+
+msgid "Delete all chats?"
+msgstr "Delete all chats?"
 
 msgid "Top 40 Projects powered by Rootdata"
 msgstr "Top 40 Projects powered by Rootdata"
@@ -4781,6 +4808,9 @@ msgstr "Schedule Post"
 msgid "Download"
 msgstr "Download"
 
+msgid "Delete all"
+msgstr "Delete all"
+
 msgid "Searching tokens"
 msgstr "Searching tokens"
 
@@ -5127,6 +5157,9 @@ msgstr "Spread: {0}"
 msgid "Let's go!"
 msgstr "Let's go!"
 
+msgid "Archive all chats"
+msgstr "Archive all chats"
+
 msgid "Trending Clubs"
 msgstr "Trending Clubs"
 
@@ -5271,6 +5304,12 @@ msgstr "You can set one or multiple rules to be eligible to win a Lucky Drop."
 
 msgid "No positions found."
 msgstr "No positions found."
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
+msgid "# chat deleted"
+msgid_plural "# chats deleted"
+msgstr[0] "# chat deleted"
+msgstr[1] "# chats deleted"
 
 msgid "NEW"
 msgstr "NEW"
@@ -6181,6 +6220,9 @@ msgstr "24h Change"
 msgid "Failed to reconnect. Please scan another QR code to establish a new connection."
 msgstr "Failed to reconnect. Please scan another QR code to establish a new connection."
 
+msgid "Failed to delete chats."
+msgstr "Failed to delete chats."
+
 msgid "Each invite code can only be redeemed once."
 msgstr "Each invite code can only be redeemed once."
 
@@ -6326,6 +6368,9 @@ msgstr "Video duration limit reached"
 
 msgid "Account Connection"
 msgstr "Account Connection"
+
+msgid "Delete all chats"
+msgstr "Delete all chats"
 
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "Confirm to disconnect this wallet and its associated account from Firefly?"
@@ -6946,6 +6991,9 @@ msgstr "Unexpected step for setting password: {step}."
 
 msgid "Both Teams To Score - 2nd Half"
 msgstr "Both Teams To Score - 2nd Half"
+
+msgid "Failed to archive chats."
+msgstr "Failed to archive chats."
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "Order Filled: {side} {amount} {coin} @ ${averagePrice}"

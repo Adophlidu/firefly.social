@@ -43,6 +43,9 @@ msgstr "마켓 1개 확인 중"
 msgid "Source {0}"
 msgstr "소스 {0}"
 
+msgid "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
+msgstr "보관된 채팅을 포함한 모든 채팅이 삭제되고 공유 링크도 더 이상 작동하지 않습니다. 이 작업은 되돌릴 수 없습니다."
+
 msgid "Refunded"
 msgstr "환불됨"
 
@@ -1637,6 +1640,9 @@ msgstr "인용"
 msgid "action-unlike"
 msgstr "좋아요 취소"
 
+msgid "Archive all chats?"
+msgstr "모든 채팅을 보관할까요?"
+
 msgid "Get Profile"
 msgstr "프로필 가져오기"
 
@@ -1868,6 +1874,9 @@ msgstr "프로필 업데이트에 실패했습니다."
 msgid "Today at {0}"
 msgstr "오늘 {0}"
 
+msgid "Archive all"
+msgstr "모두 보관"
+
 msgid "FINAL"
 msgstr "FINAL"
 
@@ -2076,6 +2085,9 @@ msgstr "경기"
 
 msgid "Anti whale can not be modified."
 msgstr "반고래 메커니즘을 수정할 수 없습니다."
+
+msgid "Permanently delete every chat, archived ones included."
+msgstr "보관된 채팅을 포함한 모든 채팅을 영구적으로 삭제합니다."
 
 msgid "6h"
 msgstr "6시간"
@@ -2412,6 +2424,9 @@ msgstr "초대 코드를 입력해 AI 사용량을 늘리세요."
 
 msgid "Traded"
 msgstr "거래 횟수"
+
+msgid "Move every chat to Archived chats."
+msgstr "모든 채팅을 보관된 채팅으로 이동합니다."
 
 msgid "Sign in via Firefly App"
 msgstr "Firefly 앱으로 로그인"
@@ -2934,6 +2949,11 @@ msgstr "비컨트랙트 주소입니다."
 msgid "Over"
 msgstr "오버"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+archived%7D+other+%7B%23+chats+archived%7D%7D&pluralize_on=count
+msgid "# chat archived"
+msgid_plural "# chats archived"
+msgstr[0] "채팅 #개를 보관했습니다"
+
 msgid "Darkweb transactions."
 msgstr "다크웹 거래."
 
@@ -3172,6 +3192,9 @@ msgstr "이 캠페인 페이지가 로그인된 계정으로 {handles} 팔로우
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "{pattern}에 파일 #개"
+
+msgid "All your chats, pinned ones included, move to Archived chats. You can still open them there."
+msgstr "고정된 채팅을 포함한 모든 채팅이 보관된 채팅으로 이동합니다. 그곳에서 계속 열 수 있습니다."
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "새 비밀번호는 이전 비밀번호와 같을 수 없습니다. 다시 시도해 주세요."
@@ -3608,6 +3631,9 @@ msgstr "미실현 손익은 표시 가격을 기준으로 추정합니다. 실�
 
 msgid "No money laundering found."
 msgstr "자금 세탁이 발견되지 않았습니다."
+
+msgid "Delete all chats?"
+msgstr "모든 채팅을 삭제할까요?"
 
 msgid "Top 40 Projects powered by Rootdata"
 msgstr "Rootdata 제공 Top 40 프로젝트"
@@ -4752,6 +4778,9 @@ msgstr "게시물 예약"
 msgid "Download"
 msgstr "다운로드"
 
+msgid "Delete all"
+msgstr "모두 삭제"
+
 msgid "Searching tokens"
 msgstr "토큰 검색 중"
 
@@ -5096,6 +5125,9 @@ msgstr "스프레드: {0}"
 msgid "Let's go!"
 msgstr "시작해요!"
 
+msgid "Archive all chats"
+msgstr "모든 채팅 보관"
+
 msgid "Trending Clubs"
 msgstr "인기 클럽"
 
@@ -5239,6 +5271,11 @@ msgstr "럭키 드롭 수령 자격을 위해 하나 이상의 규칙을 설정�
 
 msgid "No positions found."
 msgstr "포지션을 찾을 수 없습니다."
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
+msgid "# chat deleted"
+msgid_plural "# chats deleted"
+msgstr[0] "채팅 #개를 삭제했습니다"
 
 msgid "NEW"
 msgstr "NEW"
@@ -6145,6 +6182,9 @@ msgstr "24시간 변동"
 msgid "Failed to reconnect. Please scan another QR code to establish a new connection."
 msgstr "다시 연결하지 못했습니다. 새 QR 코드를 스캔하여 연결을 설정하세요."
 
+msgid "Failed to delete chats."
+msgstr "채팅을 삭제하지 못했습니다."
+
 msgid "Each invite code can only be redeemed once."
 msgstr "각 초대 코드는 한 번만 사용할 수 있습니다."
 
@@ -6289,6 +6329,9 @@ msgstr "동영상 길이 한도에 도달했습니다"
 
 msgid "Account Connection"
 msgstr "계정 연결"
+
+msgid "Delete all chats"
+msgstr "모든 채팅 삭제"
 
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "이 지갑 및 연결된 계정을 Firefly에서 연결 해제하시겠습니까?"
@@ -6908,6 +6951,9 @@ msgstr "비밀번호 설정 중 예기치 않은 단계: {step}."
 
 msgid "Both Teams To Score - 2nd Half"
 msgstr "양 팀 득점 - 후반"
+
+msgid "Failed to archive chats."
+msgstr "채팅을 보관하지 못했습니다."
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "주문 체결: {side} {amount} {coin} @ ${averagePrice}"

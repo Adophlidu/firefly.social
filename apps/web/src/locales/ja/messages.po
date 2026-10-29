@@ -43,6 +43,9 @@ msgstr "1 件のマーケットを確認中"
 msgid "Source {0}"
 msgstr "ソース {0}"
 
+msgid "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
+msgstr "アーカイブ済みを含むすべてのチャットが削除され、共有リンクも使えなくなります。この操作は元に戻せません。"
+
 msgid "Refunded"
 msgstr "返金済み"
 
@@ -1637,6 +1640,9 @@ msgstr "引用"
 msgid "action-unlike"
 msgstr "いいね取り消し"
 
+msgid "Archive all chats?"
+msgstr "すべてのチャットをアーカイブしますか？"
+
 msgid "Get Profile"
 msgstr "プロフィールを取得"
 
@@ -1868,6 +1874,9 @@ msgstr "プロフィールの更新に失敗しました。"
 msgid "Today at {0}"
 msgstr "今日 {0}"
 
+msgid "Archive all"
+msgstr "すべてアーカイブ"
+
 msgid "FINAL"
 msgstr "FINAL"
 
@@ -2076,6 +2085,9 @@ msgstr "試合数"
 
 msgid "Anti whale can not be modified."
 msgstr "反クジラ機能は変更できません。"
+
+msgid "Permanently delete every chat, archived ones included."
+msgstr "アーカイブ済みを含むすべてのチャットを完全に削除します。"
 
 msgid "6h"
 msgstr "6時間"
@@ -2412,6 +2424,9 @@ msgstr "招待コードを入力して AI の使用量を追加します。"
 
 msgid "Traded"
 msgstr "取引数"
+
+msgid "Move every chat to Archived chats."
+msgstr "すべてのチャットをアーカイブされたチャットに移動します。"
 
 msgid "Sign in via Firefly App"
 msgstr "Firefly アプリでログイン"
@@ -2934,6 +2949,11 @@ msgstr "非コントラクトアドレスです。"
 msgid "Over"
 msgstr "オーバー"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+archived%7D+other+%7B%23+chats+archived%7D%7D&pluralize_on=count
+msgid "# chat archived"
+msgid_plural "# chats archived"
+msgstr[0] "# 件のチャットをアーカイブしました"
+
 msgid "Darkweb transactions."
 msgstr "ダークウェブ取引。"
 
@@ -3172,6 +3192,9 @@ msgstr "このキャンペーンページは、ログイン中のアカウント
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
 msgstr[0] "{pattern} に # 件のファイル"
+
+msgid "All your chats, pinned ones included, move to Archived chats. You can still open them there."
+msgstr "ピン留めを含むすべてのチャットがアーカイブされたチャットに移動します。そこから引き続き開けます。"
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "新しいパスワードは古いパスワードと同じにできません。もう一度お試しください。"
@@ -3608,6 +3631,9 @@ msgstr "マーク価格は未実現損益の推定に使用されます。実現
 
 msgid "No money laundering found."
 msgstr "マネーロンダリングは検出されませんでした。"
+
+msgid "Delete all chats?"
+msgstr "すべてのチャットを削除しますか？"
 
 msgid "Top 40 Projects powered by Rootdata"
 msgstr "Rootdata 提供の Top 40 プロジェクト"
@@ -4752,6 +4778,9 @@ msgstr "投稿を予約"
 msgid "Download"
 msgstr "ダウンロード"
 
+msgid "Delete all"
+msgstr "すべて削除"
+
 msgid "Searching tokens"
 msgstr "トークンを検索中"
 
@@ -5096,6 +5125,9 @@ msgstr "スプレッド: {0}"
 msgid "Let's go!"
 msgstr "さあ、始めましょう！"
 
+msgid "Archive all chats"
+msgstr "すべてのチャットをアーカイブ"
+
 msgid "Trending Clubs"
 msgstr "トレンドクラブ"
 
@@ -5239,6 +5271,11 @@ msgstr "ラッキードロップの受け取り資格となるルールを 1 つ
 
 msgid "No positions found."
 msgstr "ポジションが見つかりません。"
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
+msgid "# chat deleted"
+msgid_plural "# chats deleted"
+msgstr[0] "# 件のチャットを削除しました"
 
 msgid "NEW"
 msgstr "新着"
@@ -6145,6 +6182,9 @@ msgstr "24時間変動率"
 msgid "Failed to reconnect. Please scan another QR code to establish a new connection."
 msgstr "再接続に失敗しました。新しい接続を確立するには別の QR コードをスキャンしてください。"
 
+msgid "Failed to delete chats."
+msgstr "チャットを削除できませんでした。"
+
 msgid "Each invite code can only be redeemed once."
 msgstr "各招待コードは一度しか使用できません。"
 
@@ -6289,6 +6329,9 @@ msgstr "動画の長さ上限に達しました"
 
 msgid "Account Connection"
 msgstr "アカウント接続"
+
+msgid "Delete all chats"
+msgstr "すべてのチャットを削除"
 
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "このウォレットと関連アカウントを Firefly から切断しますか？"
@@ -6908,6 +6951,9 @@ msgstr "パスワード設定の予期しないステップ: {step}。"
 
 msgid "Both Teams To Score - 2nd Half"
 msgstr "両チーム得点 - 後半"
+
+msgid "Failed to archive chats."
+msgstr "チャットをアーカイブできませんでした。"
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "注文約定：{side} {amount} {coin} @ ${averagePrice}"
