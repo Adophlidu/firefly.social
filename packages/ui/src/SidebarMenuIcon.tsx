@@ -115,13 +115,8 @@ export const SidebarMenuIcon = memo(function SidebarMenuIcon({ name, size = 20, 
         case 'chat':
             return (
                 <svg {...svgProps}>
-                    <g className="smi-bubble">
-                        <path d="M12 21C10.32 21 8.75 20.54 7.4 19.74L3.26 20.86L4.37 16.78C3.5 15.4 3 13.76 3 12A9 9 0 1 1 12 21Z" />
-                        <path
-                            fill="currentColor"
-                            stroke="none"
-                            d="M7.375 11.125H9.125V12.875H7.375ZM11.125 11.125H12.875V12.875H11.125ZM14.875 11.125H16.625V12.875H14.875Z"
-                        />
+                    <g className="smi-spark">
+                        <path d="M12.875 12H11.125M12 3C12 7.97056 7.97056 12 3 12C7.97056 12 12 16.0294 12 21C12 16.0294 16.0294 12 21 12C16.0294 12 12 7.97056 12 3Z" />
                     </g>
                 </svg>
             );

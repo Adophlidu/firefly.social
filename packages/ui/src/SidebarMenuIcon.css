@@ -1,8 +1,8 @@
 /**
  * SidebarMenuIcon — one-shot hover motion for the sidebar glyphs.
  *
- * Every glyph has its own move (the bell rings, the gear turns a notch, the chat bubble pops from
- * its tail), but they all run on the same clock: one duration, one spring, one ease-out. The row
+ * Every glyph has its own move (the bell rings, the gear turns a notch, the AI spark spins a
+ * quarter turn), but they all run on the same clock: one duration, one spring, one ease-out. The row
  * link (`.sidebar-nav-link`, see BaseMenuItem) gets `data-icon-playing` on pointer enter and drops
  * it when the animation-end event bubbles up, so the motion always finishes even when the pointer
  * leaves early. All parts of a glyph share the full duration and stagger through keyframe
@@ -61,9 +61,9 @@
     transform-origin: 12px 8.6px;
 }
 
-/* chat: the bubble pops from its tail. */
-.smi-chat .smi-bubble {
-    transform-origin: 3.26px 20.86px;
+/* chat: the spark spins a quarter turn; its four-fold symmetry hides the reset. */
+.smi-chat .smi-spark {
+    transform-origin: 12px 12px;
 }
 
 /* settings: the nut turns one facet. */
@@ -116,8 +116,8 @@
         animation: smi-flip var(--smi-duration) var(--smi-spring) both;
     }
 
-    .sidebar-nav-link[data-icon-playing] .smi-chat .smi-bubble {
-        animation: smi-pop var(--smi-duration) var(--smi-spring) both;
+    .sidebar-nav-link[data-icon-playing] .smi-chat .smi-spark {
+        animation: smi-spin var(--smi-duration) var(--smi-spring) both;
     }
 
     .sidebar-nav-link[data-icon-playing] .smi-profile .smi-head {
@@ -268,19 +268,15 @@
     }
 }
 
-@keyframes smi-pop {
-    0%,
+@keyframes smi-spin {
+    0% {
+        transform: rotate(0) scale(1);
+    }
+    40% {
+        transform: rotate(45deg) scale(0.82);
+    }
     100% {
-        transform: scale(1);
-    }
-    25% {
-        transform: scale(0.86);
-    }
-    60% {
-        transform: scale(1.12);
-    }
-    82% {
-        transform: scale(0.97);
+        transform: rotate(90deg) scale(1);
     }
 }
 
