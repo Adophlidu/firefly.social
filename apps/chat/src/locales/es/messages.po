@@ -105,11 +105,11 @@ msgstr "No se pudo cargar este trader"
 msgid "Previous 7 Days"
 msgstr "Últimos 7 días"
 
+msgid "You've used {usageWarningPercent}% of your usage limit. Redeem a code to claim more."
+msgstr "Has usado el {usageWarningPercent}% de tu límite de uso. Canjea un código para obtener más."
+
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "Esta conversación viene de Telegram. Continúala en Telegram."
-
-msgid "Dismiss"
-msgstr "Descartar"
 
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "¿Cuáles son las noticias más importantes de hoy sobre Web3 y cripto, y por qué importan?"
@@ -318,6 +318,9 @@ msgstr "Escribe algo aquí..."
 
 msgid "Made 1 Etherscan request"
 msgstr "Hizo 1 solicitud a Etherscan"
+
+msgid "You've used {usageWarningPercent}% of your usage limit. <0>Redeem a code</0> to claim more."
+msgstr "Has usado el {usageWarningPercent}% de tu límite de uso. <0>Canjea un código</0> para obtener más."
 
 msgid "Making {count} on-chain lookups"
 msgstr "Consultando {count} datos on-chain"
@@ -1152,9 +1155,6 @@ msgstr "Gas máximo"
 msgid "Deploy a new contract"
 msgstr "Implementar un contrato nuevo"
 
-msgid "You've used {usedPercent}% of your AI usage."
-msgstr "Has usado el {usedPercent}% de tu uso de IA."
-
 msgid "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
 msgstr "Ordena los DEX por volumen de trading de las últimas 24 horas. ¿Y en BSC?"
 
@@ -1646,9 +1646,6 @@ msgstr "Te quedaste sin créditos de IA. Canjea un código de invitación para s
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} respuestas"
-
-msgid "View usage"
-msgstr "Ver uso"
 
 msgid "Smart"
 msgstr "Inteligente"

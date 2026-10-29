@@ -104,11 +104,11 @@ msgstr "Couldn’t load this trader"
 msgid "Previous 7 Days"
 msgstr "Previous 7 Days"
 
+msgid "You've used {usageWarningPercent}% of your usage limit. Redeem a code to claim more."
+msgstr "You've used {usageWarningPercent}% of your usage limit. Redeem a code to claim more."
+
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "This conversation is from Telegram. Continue it in Telegram."
-
-msgid "Dismiss"
-msgstr "Dismiss"
 
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "What are today's top Web3 and crypto news stories, and why do they matter?"
@@ -317,6 +317,9 @@ msgstr "Type something here..."
 
 msgid "Made 1 Etherscan request"
 msgstr "Made 1 Etherscan request"
+
+msgid "You've used {usageWarningPercent}% of your usage limit. <0>Redeem a code</0> to claim more."
+msgstr "You've used {usageWarningPercent}% of your usage limit. <0>Redeem a code</0> to claim more."
 
 msgid "Making {count} on-chain lookups"
 msgstr "Making {count} on-chain lookups"
@@ -1151,9 +1154,6 @@ msgstr "Gas at most"
 msgid "Deploy a new contract"
 msgstr "Deploy a new contract"
 
-msgid "You've used {usedPercent}% of your AI usage."
-msgstr "You've used {usedPercent}% of your AI usage."
-
 msgid "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
 msgstr "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
 
@@ -1645,9 +1645,6 @@ msgstr "You're out of AI credits. Redeem an invite code to keep chatting."
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} replies"
-
-msgid "View usage"
-msgstr "View usage"
 
 msgid "Smart"
 msgstr "Smart"
