@@ -274,7 +274,7 @@ const GeneralSettings = memo(function GeneralSettings() {
                     />
                 </ChatSettingsRow>
             </div>
-            <p className="pt-2 text-sm text-second">
+            <p className="mt-auto pt-5 text-xs text-second">
                 <Trans>Chat preferences are saved on this device.</Trans>
             </p>
         </>
@@ -369,7 +369,7 @@ const UsageLastUpdated = memo(function UsageLastUpdated({ enabled }: { enabled: 
     const isFetching = quota.isFetching || usage.isFetching;
 
     return (
-        <div className="mt-auto flex items-center gap-1 pt-5 text-sm text-second">
+        <div className="mt-auto flex items-center gap-1 pt-5 text-xs text-second">
             {updatedAt ? (
                 <span>
                     {elapsed < 60_000 ? (
@@ -572,7 +572,7 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                     </nav>
 
                     {section === 'general' ? (
-                        <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                        <section className="flex min-w-0 flex-1 flex-col overflow-y-auto px-6 py-5">
                             <GeneralSettings />
                         </section>
                     ) : section === 'privacy' ? (
