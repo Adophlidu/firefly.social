@@ -16,9 +16,13 @@ export async function GET(request: NextRequest) {
     });
 }
 
-/** Settings' "Archive all" (`{ isArchived: true }`) and "Delete all"; the agent answers `{ count }`. */
+/**
+ * Settings' "Archive all" (`{ isArchived: true }`) and "Delete all"; the agent answers `{ count }`.
+ * The query is forwarded as-is: the agent refuses both without `?all=true`, so a single-thread
+ * call that lost its id (`/api/chat/sessions/`) cannot reach every thread.
+ */
 async function proxyAll(request: NextRequest, method: 'PATCH' | 'DELETE') {
-    const response = await fetch(`${EVE_HOST}/api/sessions`, {
+    const response = await fetch(`${EVE_HOST}/api/sessions${request.nextUrl.search}`, {
         method,
         headers: {
             ...getEveProxyHeaders(request),
