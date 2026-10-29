@@ -1,5 +1,5 @@
 import { VERCEL_ENV } from '@dimensiondev/enums';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 const ExternalEnvSchema = z.object({
     // Raw values only; the app (src/constants) derives the API base from VERCEL_ENV.

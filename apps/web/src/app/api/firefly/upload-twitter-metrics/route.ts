@@ -3,7 +3,7 @@ import { envs } from '@dimensiondev/envs/web';
 import { compose } from '@dimensiondev/utils/compose';
 import { createErrorResponseJson, createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { NextRequest } from 'next/server.js';
-import z from 'zod';
+import z from 'zod/v3';
 
 import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

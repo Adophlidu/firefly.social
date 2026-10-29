@@ -2,7 +2,7 @@ import { ORB_API_URL } from '@dimensiondev/constants/static';
 import { compose } from '@dimensiondev/utils/compose';
 import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { createResponseJsonFromOrb } from '#/helpers/createResponseJsonFromOrb.js';
 import { fetchOrbJson } from '#/helpers/fetchOrbJson.js';

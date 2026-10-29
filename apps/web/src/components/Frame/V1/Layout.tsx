@@ -12,7 +12,7 @@ import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useState } from 'react';
 import { encodePacked, type Hex, type SignTypedDataParameters } from 'viem';
 import { getAccount } from 'wagmi/actions';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { Card } from '#/components/Frame/V1/Card.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';

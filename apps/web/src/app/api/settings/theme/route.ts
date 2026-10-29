@@ -3,7 +3,7 @@ import { compose } from '@dimensiondev/utils/compose';
 import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { normalizeRootClass } from '@dimensiondev/utils/resolveIsDarkMode';
 import { type NextRequest, NextResponse } from 'next/server.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

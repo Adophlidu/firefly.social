@@ -1,6 +1,6 @@
 import type { NODE_ENV } from '@dimensiondev/enums';
 import { STATUS, VERCEL_ENV } from '@dimensiondev/enums';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 // Dynamic process.env[key] omitted: vite-plugin-node-polyfills injects a shim that can't resolve from packages/envs during wallet SSR builds.
 function getEnvValue(key: string): string | undefined {

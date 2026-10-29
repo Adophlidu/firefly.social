@@ -1,6 +1,6 @@
 import { compose } from '@dimensiondev/utils/compose';
 import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

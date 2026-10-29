@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import { compose } from '@dimensiondev/utils/compose';
 import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import {
     MAX_PROFILE_BIO_SIZE,

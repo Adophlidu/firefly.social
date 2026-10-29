@@ -1,5 +1,5 @@
 import { MetadataAttributeType } from '@dimensiondev/enums';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 function nonEmptySchema(schema: z.ZodString): z.ZodType<string, z.ZodTypeDef, unknown> {
     return z.preprocess((val, ctx) => {

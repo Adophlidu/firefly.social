@@ -1,5 +1,5 @@
 import { STATUS } from '@dimensiondev/enums';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 const ExternalEnvSchema = z.object({
     // Mirrors apps/web's flag of the same name: enabled points the app at the dev backend. Any other

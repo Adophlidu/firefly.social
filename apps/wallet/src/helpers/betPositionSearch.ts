@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 // TanStack Router JSON-parses every search value. Links that go through the bridge
 // NAVIGATE handler are safe: the router stringifies the raw string and quotes an

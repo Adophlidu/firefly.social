@@ -1,6 +1,6 @@
 import type { NODE_ENV, RequestedLoginSource, SocialSource } from '@dimensiondev/enums';
 import { NODE_ENV as NodeEnv, Source, STATUS, VERCEL_ENV } from '@dimensiondev/enums';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 const InternalEnvSchema = z.object({
     TWITTER_CLIENT_ID: z.string(),

@@ -76,6 +76,10 @@ overrides:
     undici: '>=7.28.0 <8'
     use-sync-external-store: 1.5.0
     valibot: '>=1.4.2 <2.0.0'
+    # GHSA-mrhx-c7xc-m3w5 / CVE-2023-54404: zod 4.x through 4.6.5 OOMs on
+    # oversized constrained arrays. Floor the 4.x line at the patched release.
+    # Apps still on the v3 API import from 'zod/v3' under the same package.
+    zod@4: '>=4.6.6 <5.0.0'
     ws@8: '>=8.21.3'
     wrangler: '>=4.59.1'
 

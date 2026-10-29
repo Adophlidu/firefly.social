@@ -2,7 +2,7 @@ import { getAccessTokenExpiresAt } from '@dimensiondev/auth';
 import { SessionType } from '@dimensiondev/enums';
 import { encodeAsciiPayload, encodeNoAsciiPayload } from '@dimensiondev/utils/encodeSessionPayload';
 import { NotAllowedError, NotImplementedError } from '@dimensiondev/utils/error';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { BaseSession } from '#/providers/base/Session.js';
 import type { Session } from '#/providers/types/Session.js';

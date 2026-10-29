@@ -2,7 +2,7 @@ import type { NextRequestContext } from '@dimensiondev/types';
 import { compose } from '@dimensiondev/utils/compose';
 import { NotFoundError } from '@dimensiondev/utils/error';
 import type { NextRequest } from 'next/server.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { createRedirectResponse } from '#/helpers/createRedirectResponse.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';

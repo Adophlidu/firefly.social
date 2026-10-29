@@ -1,4 +1,4 @@
-import type { z } from 'zod';
+import type { z } from 'zod/v3';
 
 import { SignatureSchema } from '#/providers/lens/metadata/Base.js';
 import type { metadataDetailsWith } from '#/providers/lens/metadata/post/metadataDetailsWith.js';

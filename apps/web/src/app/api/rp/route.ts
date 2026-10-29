@@ -4,7 +4,7 @@ import { Locale } from '@dimensiondev/enums';
 import { compose } from '@dimensiondev/utils/compose';
 import { toArray } from 'lodash-es';
 import type { NextRequest } from 'next/server.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { createRedPacketImage } from '#/components/RedPacket/createRedPacketImage.js';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';

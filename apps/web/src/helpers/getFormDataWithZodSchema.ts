@@ -1,5 +1,5 @@
 import type { NextRequest } from 'next/server.js';
-import type { ZodObject, ZodRawShape } from 'zod';
+import type { ZodObject, ZodRawShape } from 'zod/v3';
 
 export async function getFormDataWithZodSchema<T extends ZodRawShape>(request: NextRequest, schema: ZodObject<T>) {
     const formData = await request.formData();

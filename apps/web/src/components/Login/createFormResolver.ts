@@ -1,5 +1,5 @@
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 export const loginBskySchema = z.object({
     account: z.string().min(1),

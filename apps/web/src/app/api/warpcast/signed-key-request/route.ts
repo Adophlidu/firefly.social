@@ -4,7 +4,7 @@ import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJso
 import dayjs from 'dayjs';
 import type { NextRequest } from 'next/server.js';
 import { mnemonicToAccount } from 'viem/accounts';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import type { RecipientItemProps } from '#/components/SendTransactionModal/RecipientItem.js';

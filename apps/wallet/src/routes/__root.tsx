@@ -20,7 +20,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { NuqsAdapter } from 'nuqs/adapters/react';
 import type { ReactNode } from 'react';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { ClientProviders } from '#/components/ClientProviders.js';
 import { ErrorBoundary } from '#/components/ErrorBoundary.js';

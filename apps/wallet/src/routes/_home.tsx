@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { FireflyWalletHomePage } from '#/components/FireflyWallet/FireflyWalletHomePage.js';
 import { WALLET_HOME_TABS } from '#/components/FireflyWallet/walletHomeTab.js';

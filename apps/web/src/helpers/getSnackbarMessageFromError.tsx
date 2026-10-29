@@ -6,7 +6,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { EstimateGasExecutionError } from 'viem';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import {
     DecryptionError,

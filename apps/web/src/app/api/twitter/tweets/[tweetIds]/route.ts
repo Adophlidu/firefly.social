@@ -1,6 +1,6 @@
 import { compose } from '@dimensiondev/utils/compose';
 import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { TWITTER_TIMELINE_OPTIONS } from '#/constants/twitter.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';

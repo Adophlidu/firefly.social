@@ -9,7 +9,7 @@ import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import { isPerpsActivityLong } from '#/components/Perps/perpsDirectionPresentation.js';

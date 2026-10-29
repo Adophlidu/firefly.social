@@ -1,5 +1,5 @@
 import { STATUS, VERCEL_ENV } from '@dimensiondev/enums';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 // apps/dm is a browser-only Vite bundle with no server runtime, so `process.env` does not
 // exist at module scope the way it does for the Next-based web entry. Read from

@@ -1,5 +1,5 @@
 import type { Hex } from 'viem';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 export const HexString = z
     .string()

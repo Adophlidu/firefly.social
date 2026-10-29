@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { MetadataAttributeSchema } from '#/providers/lens/metadata/Base.js';
 import {

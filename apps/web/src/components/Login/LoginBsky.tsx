@@ -18,7 +18,7 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import type { z } from 'zod';
+import type { z } from 'zod/v3';
 
 import { createLoginBskyFormResolver, type loginBskySchema } from '#/components/Login/createFormResolver.js';
 import { formatBskyLoginIdentifier } from '#/components/Login/formatBskyLoginIdentifier.js';

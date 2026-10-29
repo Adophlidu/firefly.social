@@ -1,7 +1,7 @@
 import { compose } from '@dimensiondev/utils/compose';
 import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { EUploadMimeType } from 'twitter-api-v2';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { getFormDataWithZodSchema } from '#/helpers/getFormDataWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

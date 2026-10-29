@@ -5,7 +5,7 @@ import { createErrorResponseJson } from '@dimensiondev/utils/createResponseJson'
 import { NotFoundError, UnauthorizedError } from '@dimensiondev/utils/error';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import type { NextRequest } from 'next/server.js';
-import { ZodError } from 'zod';
+import { ZodError } from 'zod/v3';
 
 import { AccountSuspendedError, MalformedRequestError } from '#/constants/error.js';
 import { configureErrorCapture } from '#/providers/errorCapture/configure.js';

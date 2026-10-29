@@ -4,7 +4,7 @@ import { UnreachableError } from '@dimensiondev/utils/error';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { logger } from '#/libs/Logger.js';
 import { BskySession } from '#/providers/bsky/Session.js';

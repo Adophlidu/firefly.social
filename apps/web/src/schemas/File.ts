@@ -1,5 +1,5 @@
 import { ALLOWED_MEDIA_MIMES } from '@dimensiondev/constants/computed';
-import { z, ZodError, ZodIssueCode } from 'zod';
+import { z, ZodError, ZodIssueCode } from 'zod/v3';
 
 import { isMediaFileType } from '#/helpers/isMediaFileType.js';
 

@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect } from 'react';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { OpenOrdersSkeleton } from '#/components/Bet/OpenOrdersSkeleton.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';

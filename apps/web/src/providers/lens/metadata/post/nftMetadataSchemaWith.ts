@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { NonEmptyStringSchema, URISchema } from '#/providers/lens/metadata/Base.js';
 import { Nft721MetadataAttributeSchema } from '#/providers/lens/metadata/post/Base.js';

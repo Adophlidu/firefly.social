@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { V2UpgradeCheck } from '#/components/Bet/V2UpgradeCheck.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';

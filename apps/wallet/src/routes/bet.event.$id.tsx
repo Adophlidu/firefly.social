@@ -1,7 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { BetError } from '#/components/Bet/BetError.js';
 import { BetEventLoading } from '#/components/Bet/BetEventLoading.js';

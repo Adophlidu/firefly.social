@@ -1,7 +1,7 @@
 import { AsyncStatus } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { parseJson } from '@dimensiondev/utils/parseJson';
-import type { z } from 'zod';
+import type { z } from 'zod/v3';
 import type { PersistStorage, StorageValue } from 'zustand/middleware';
 
 import { logger } from '#/libs/Logger.js';

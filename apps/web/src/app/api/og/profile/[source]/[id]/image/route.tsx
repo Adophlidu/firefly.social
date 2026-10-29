@@ -12,7 +12,7 @@ import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { compact, first } from 'lodash-es';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
 import { fetchImageAsBase64 } from '#/helpers/fetchAvatarAsBase64.js';

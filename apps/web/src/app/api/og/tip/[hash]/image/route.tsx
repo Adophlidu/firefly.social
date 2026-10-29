@@ -7,7 +7,7 @@ import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
 import { fetchImageAsBase64, fetchImageAsBase64FromUrls } from '#/helpers/fetchAvatarAsBase64.js';

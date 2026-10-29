@@ -5,7 +5,7 @@ import { decryptAes256Edge } from '@dimensiondev/utils/edgeCrypto';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';

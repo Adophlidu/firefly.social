@@ -5,7 +5,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { portfolioAccountLabel } from '#/components/AccountSelectorCard.js';
 import { AccountPickerSheet } from '#/components/FireflyWallet/AccountPickerSheet.js';

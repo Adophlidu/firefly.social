@@ -2,7 +2,7 @@ import type { ProfileSource } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { bom } from '@dimensiondev/utils/bom';
 import { parseJson } from '@dimensiondev/utils/parseJson';
-import type { z } from 'zod';
+import type { z } from 'zod/v3';
 
 import { setSessionStateToStorage } from '#/helpers/createSessionStorage.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';

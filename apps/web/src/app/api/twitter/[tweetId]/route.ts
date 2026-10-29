@@ -5,7 +5,7 @@ import { createErrorResponseJson, createSuccessResponseJson } from '@dimensionde
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { pick } from 'lodash-es';
 import type { NextRequest } from 'next/server.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { TWITTER_TIMELINE_OPTIONS } from '#/constants/twitter.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';

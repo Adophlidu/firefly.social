@@ -1,7 +1,7 @@
 import { compose } from '@dimensiondev/utils/compose';
 import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { SendTweetV2Params } from 'twitter-api-v2';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { POLL_PEER_OPTION_MAX_CHARS } from '#/constants/poll.js';
 import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';

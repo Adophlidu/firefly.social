@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 // One path segment: handles, fids, addresses, DIDs and percent-encoded handles; never `.` or `..`.
 const PATH_SEGMENT = String.raw`[\w%:-]+(?:\.[\w%:-]+)*`;

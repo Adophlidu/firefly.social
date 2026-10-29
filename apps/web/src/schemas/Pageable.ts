@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 export const Pageable = z.object({
     // Twitter API doesn't tolerate empty string

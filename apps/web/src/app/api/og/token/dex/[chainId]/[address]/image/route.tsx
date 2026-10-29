@@ -1,7 +1,7 @@
 import type { NextRequestContext } from '@dimensiondev/types';
 import { compose } from '@dimensiondev/utils/compose';
 import type { NextRequest } from 'next/server.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
 import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';

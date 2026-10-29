@@ -7,7 +7,7 @@ import { ensureHexPrefix } from '@dimensiondev/web3/utils/ensureHexPrefix';
 import { first } from 'lodash-es';
 import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { fetchJson } from '#/helpers/fetchJson.js';

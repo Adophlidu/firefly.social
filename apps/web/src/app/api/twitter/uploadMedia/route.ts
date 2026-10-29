@@ -1,7 +1,7 @@
 import { compose } from '@dimensiondev/utils/compose';
 import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { parseJson } from '@dimensiondev/utils/parseJson';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { getFormDataWithZodSchema } from '#/helpers/getFormDataWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

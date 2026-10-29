@@ -3,7 +3,7 @@ import { compose } from '@dimensiondev/utils/compose';
 import { createErrorResponseJson, createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import urlcat from 'urlcat';
 import { mnemonicToAccount } from 'viem/accounts';
-import z from 'zod';
+import z from 'zod/v3';
 
 import { fetch } from '#/helpers/fetch.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

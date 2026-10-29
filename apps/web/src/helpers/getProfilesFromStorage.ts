@@ -2,7 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { ProfileSource } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
 import { parseJson } from '@dimensiondev/utils/parseJson';
-import type { z } from 'zod';
+import type { z } from 'zod/v3';
 
 import { resolveProfileStorageKey } from '#/helpers/resolveProfileStorageKey.js';
 import { logger } from '#/libs/Logger.js';

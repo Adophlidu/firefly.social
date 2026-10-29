@@ -4,7 +4,7 @@ import { solana } from '@dimensiondev/web3/chains/sol';
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { useAtomValue } from 'jotai';
 import { lazy, Suspense, useCallback, useState } from 'react';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { ActivitySettingsPanel } from '#/components/FireflyWallet/ActivitySettingsPanel.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';

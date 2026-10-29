@@ -2,7 +2,7 @@ import { TWITTER_UPLOAD_MEDIA_URL } from '@dimensiondev/constants/static';
 import { compose } from '@dimensiondev/utils/compose';
 import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import urlcat from 'urlcat';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { getFormDataWithZodSchema } from '#/helpers/getFormDataWithZodSchema.js';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { NonEmptyStringSchema } from '#/providers/lens/metadata/Base.js';
 import { evaluate } from '#/providers/lens/metadata/evaluate.js';

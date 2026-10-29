@@ -4,7 +4,7 @@ import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useNavigate, useRouter } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { FlowStepper } from '#/components/FlowStepper.js';

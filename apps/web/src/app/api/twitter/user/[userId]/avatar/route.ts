@@ -2,7 +2,7 @@ import { KeyType } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
 import { compose } from '@dimensiondev/utils/compose';
 import type { NextRequest } from 'next/server.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { MalformedRequestError } from '#/constants/error.js';
 import { createRedirectResponse } from '#/helpers/createRedirectResponse.js';

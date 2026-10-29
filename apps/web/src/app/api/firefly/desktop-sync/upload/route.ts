@@ -3,7 +3,7 @@ import { createErrorResponseJson, createSuccessResponseJson } from '@dimensionde
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { decrypt, encrypt } from '#/helpers/encodec.js';
 import { fetchJson } from '#/helpers/fetchJson.js';

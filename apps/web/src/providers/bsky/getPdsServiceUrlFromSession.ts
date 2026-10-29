@@ -1,5 +1,5 @@
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
-import z from 'zod';
+import z from 'zod/v3';
 
 import { DEFAULT_DID_SERVICE_URL } from '#/constants/bsky.js';
 import type { BskySession } from '#/providers/bsky/Session.js';

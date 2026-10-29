@@ -3,7 +3,7 @@ import { compose } from '@dimensiondev/utils/compose';
 import { createErrorResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { qAny } from '@dimensiondev/utils/q';
 import type { NextRequest } from 'next/server.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';

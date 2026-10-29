@@ -4,7 +4,7 @@ import { SessionType, Source } from '@dimensiondev/enums';
 import { MiniAppCard } from '@dimensiondev/ui/post-links/MiniAppCard';
 import type { Context, SetPrimaryButton } from '@farcaster/miniapp-host';
 import { memo, useMemo, useState } from 'react';
-import type { z } from 'zod';
+import type { z } from 'zod/v3';
 
 import { frameComposeCast } from '#/components/Frame/V2/frameComposeCast.js';
 import { frameSwapToken } from '#/components/Frame/V2/frameSwapToken.js';

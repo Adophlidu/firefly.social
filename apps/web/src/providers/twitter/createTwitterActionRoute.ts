@@ -1,7 +1,7 @@
 import { compose } from '@dimensiondev/utils/compose';
 import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { InlineErrorV2 } from 'twitter-api-v2';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
