@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 /** A ChatSettingsModal line: label (and optional description) on the left, value or control on the right. */
 export function ChatSettingsRow({

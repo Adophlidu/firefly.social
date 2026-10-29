@@ -3,8 +3,8 @@
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
