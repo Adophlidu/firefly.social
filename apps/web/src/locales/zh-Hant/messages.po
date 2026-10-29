@@ -1661,9 +1661,6 @@ msgstr "{0} 已隱藏用戶"
 msgid "This token is not a gas abuser."
 msgstr "此代幣無 Gas 濫用問題。"
 
-msgid "Chat"
-msgstr "聊天"
-
 msgid "Host"
 msgstr "主持人"
 
@@ -3638,6 +3635,9 @@ msgstr "通知"
 
 msgid "Failed to change password."
 msgstr "變更密碼失敗。"
+
+msgid "Firefly AI"
+msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "分享圖片準備失敗。"

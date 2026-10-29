@@ -1671,9 +1671,6 @@ msgstr "{0} usuarios silenciados"
 msgid "This token is not a gas abuser."
 msgstr "Este token no abusa del gas."
 
-msgid "Chat"
-msgstr "Chat"
-
 msgid "Host"
 msgstr "Anfitrión"
 
@@ -3661,6 +3658,9 @@ msgstr "Notificaciones"
 
 msgid "Failed to change password."
 msgstr "No se pudo cambiar la contraseña."
+
+msgid "Firefly AI"
+msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "No se pudo preparar la imagen para compartir."

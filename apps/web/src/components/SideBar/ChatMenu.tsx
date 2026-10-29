@@ -31,7 +31,7 @@ export const ChatMenu = memo<ChatMenuProps>(function ChatMenu({ isSelected, coll
             href={PageRoute.Chat}
             isSelected={isSelected}
             collapsed={collapsed}
-            menuName={<Trans>Chat</Trans>}
+            menuName={<Trans>Firefly AI</Trans>}
             icon={<MenuIcon name="chat" SelectedIcon={ChatIcon} isSelected={isSelected} size={size} />}
             LinkComponent={Link}
             onClick={(event) => {

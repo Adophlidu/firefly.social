@@ -1661,9 +1661,6 @@ msgstr "{0} のユーザーをミュートしました"
 msgid "This token is not a gas abuser."
 msgstr "このトークンにはガス悪用の問題はありません。"
 
-msgid "Chat"
-msgstr "チャット"
-
 msgid "Host"
 msgstr "ホスト"
 
@@ -3638,6 +3635,9 @@ msgstr "通知"
 
 msgid "Failed to change password."
 msgstr "パスワードの変更に失敗しました。"
+
+msgid "Firefly AI"
+msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "共有画像の準備に失敗しました。"

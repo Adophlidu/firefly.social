@@ -1670,9 +1670,6 @@ msgstr "{0} muted users"
 msgid "This token is not a gas abuser."
 msgstr "This token is not a gas abuser."
 
-msgid "Chat"
-msgstr "Chat"
-
 msgid "Host"
 msgstr "Host"
 
@@ -3660,6 +3657,9 @@ msgstr "Notifications"
 
 msgid "Failed to change password."
 msgstr "Failed to change password."
+
+msgid "Firefly AI"
+msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "Failed to prepare the share image."

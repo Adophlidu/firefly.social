@@ -120,7 +120,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                             showAccountMenus && isChatEnabled
                                 ? {
                                       href: PageRoute.Chat,
-                                      name: <Trans>Chat</Trans>,
+                                      name: <Trans>Firefly AI</Trans>,
                                       match: () => isRoutePathname(pathname, PageRoute.Chat),
                                       signedInOnly: true,
                                   }

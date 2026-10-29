@@ -1661,9 +1661,6 @@ msgstr "{0} 숨겨진 사용자"
 msgid "This token is not a gas abuser."
 msgstr "이 토큰은 가스를 남용하지 않습니다."
 
-msgid "Chat"
-msgstr "채팅"
-
 msgid "Host"
 msgstr "호스트"
 
@@ -3638,6 +3635,9 @@ msgstr "알림"
 
 msgid "Failed to change password."
 msgstr "비밀번호 변경에 실패했습니다."
+
+msgid "Firefly AI"
+msgstr "Firefly AI"
 
 msgid "Failed to prepare the share image."
 msgstr "공유 이미지 준비에 실패했습니다."
