@@ -13,7 +13,7 @@ import { ChatSettingsModal, type ChatSettingsSection } from '#/components/ChatSe
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
 import { resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
-import { invalidateAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
+import { refreshAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 import { invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
@@ -64,6 +64,8 @@ interface ChatBridgeMessage {
     resumeCallback?: string;
     /** open-settings: `usage` opens Usage; `redeem` opens Usage on its Redeem sub-page. */
     section?: unknown;
+    /** request-ai-quota: also refetch the quota (throttled) instead of only replaying the cached one. */
+    refresh?: boolean;
 }
 
 function isChatBridgeMessage(data: unknown): data is ChatBridgeMessage {
@@ -166,7 +168,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     const { data: aiQuota } = useAiQuota();
     // Re-check on every entry; the cached quota may be up to a minute old.
     useEffect(() => {
-        void invalidateAiQuota();
+        refreshAiQuota();
     }, []);
     const { limitReached, usedPercent } = aiQuota ? resolveAiQuotaUsage(aiQuota) : {};
     const postAiQuota = () => {
@@ -266,6 +268,8 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 return;
             }
             if (event.data.type === 'request-ai-quota') {
+                // The refetched value is pushed by the effect above once it lands.
+                if (event.data.refresh === true) refreshAiQuota();
                 postAiQuotaRef.current();
                 return;
             }
@@ -282,7 +286,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 const streaming = event.data.streaming === true;
                 setStreamingSessionId((current) => (streaming ? nextId : current === nextId ? null : current));
                 // A finished turn has been billed; refresh the usage.
-                if (!streaming) void invalidateAiQuota();
+                if (!streaming) refreshAiQuota();
                 return;
             }
             if (event.data.type === 'open-media-viewer' && event.data.url) {

@@ -4,10 +4,10 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-const { push, openMediaViewer, invalidateAiQuota, aiQuota } = vi.hoisted(() => ({
+const { push, openMediaViewer, refreshAiQuota, aiQuota } = vi.hoisted(() => ({
     push: vi.fn(),
     openMediaViewer: vi.fn(),
-    invalidateAiQuota: vi.fn(),
+    refreshAiQuota: vi.fn(),
     aiQuota: { data: undefined as unknown },
 }));
 vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push }) }));
@@ -19,7 +19,7 @@ vi.mock('#/components/ChatSettingsModal.js', () => ({
     ChatSettingsModal: ({ open, initialSection }: { open: boolean; initialSection?: string }) =>
         open ? `settings-open${initialSection ? `:${initialSection}` : ''}` : null,
 }));
-vi.mock('#/hooks/useChatAccess.js', () => ({ invalidateAiQuota, useAiQuota: () => aiQuota }));
+vi.mock('#/hooks/useChatAccess.js', () => ({ refreshAiQuota, useAiQuota: () => aiQuota }));
 vi.mock('#/components/MediaViewerPanel.js', () => ({ MediaViewerPanel: () => null }));
 vi.mock('#/store/useMediaViewerStore.js', () => {
     const noop = () => {};
@@ -49,7 +49,7 @@ afterEach(() => {
     cleanup();
     push.mockClear();
     openMediaViewer.mockClear();
-    invalidateAiQuota.mockClear();
+    refreshAiQuota.mockClear();
     aiQuota.data = undefined;
 });
 
@@ -205,12 +205,23 @@ describe('ChatEmbed settings and usage', () => {
 
     test('refetches the AI quota on entry and once a turn stops streaming', () => {
         const { frame } = renderEmbed();
-        expect(invalidateAiQuota).toHaveBeenCalledTimes(1);
+        expect(refreshAiQuota).toHaveBeenCalledTimes(1);
 
         post(frame, { type: 'streaming', sessionId: 's1', streaming: true });
-        expect(invalidateAiQuota).toHaveBeenCalledTimes(1);
+        expect(refreshAiQuota).toHaveBeenCalledTimes(1);
 
         post(frame, { type: 'streaming', sessionId: 's1', streaming: false });
-        expect(invalidateAiQuota).toHaveBeenCalledTimes(2);
+        expect(refreshAiQuota).toHaveBeenCalledTimes(2);
+    });
+
+    test('refetches the AI quota only when the iframe asks for a refresh', () => {
+        const { frame } = renderEmbed();
+        expect(refreshAiQuota).toHaveBeenCalledTimes(1);
+
+        post(frame, { type: 'request-ai-quota' });
+        expect(refreshAiQuota).toHaveBeenCalledTimes(1);
+
+        post(frame, { type: 'request-ai-quota', refresh: true });
+        expect(refreshAiQuota).toHaveBeenCalledTimes(2);
     });
 });

@@ -136,7 +136,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // A used percent to warn about briefly in place of the disclaimer line; `null` shows the disclaimer.
     const [usageWarningPercent, setUsageWarningPercent] = useState<number | null>(null);
     const hasMessagesRef = useRef(false);
-    // Latest host-reported used percent; read on submit, so warnings cost no extra quota fetch.
+    // Latest host-reported used percent; every check re-reads it before asking the host to refetch.
     const usedPercentRef = useRef<number | null>(null);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [value, setValue] = useState('');
@@ -196,6 +196,14 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         setEmbedded(isEmbedded());
     }, []);
 
+    // Warn once per newly crossed threshold. A blank chat has no disclaimer line to warn in,
+    // so it leaves the threshold for the first check that can show it.
+    const warnUsage = useCallback(() => {
+        const usedPercent = usedPercentRef.current;
+        if (!hasMessagesRef.current || usedPercent === null) return;
+        if (takeUsageWarning(usedPercent)) setUsageWarningPercent(usedPercent);
+    }, []);
+
     useEffect(() => {
         const listener = (event: MessageEvent) => {
             if (event.origin !== window.location.origin || event.source !== window.parent) return;
@@ -205,11 +213,13 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             usedPercentRef.current = limitReached ? null : (usedPercent ?? null);
             // Fresh credits (a redeem) lift an earlier 402 too.
             if (!event.data.limitReached && quotaErrorRef.current) setDismissedQuotaError(quotaErrorRef.current);
+            warnUsage();
         };
         window.addEventListener('message', listener);
-        requestHostAiQuota();
+        // Opening a thread is a usage check; the host also refetches after every finished turn.
+        requestHostAiQuota({ refresh: true });
         return () => window.removeEventListener('message', listener);
-    }, []);
+    }, [warnUsage]);
 
     useEffect(() => {
         if (usageWarningPercent === null) return;
@@ -574,13 +584,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         attachmentsRef.current = [];
     };
 
-    // Warn on a user's submit in an open thread, once per newly crossed threshold. The host refreshes
-    // the quota after every finished turn, so the percent read here is at most one turn old.
-    const warnUsageOnSubmit = useCallback(() => {
-        const usedPercent = usedPercentRef.current;
-        if (!hasMessagesRef.current || usedPercent === null) return;
-        if (takeUsageWarning(usedPercent)) setUsageWarningPercent(usedPercent);
-    }, []);
+    // A send is a usage check: warn from the known percent now, and again if the refetch crosses a threshold.
+    const checkUsageOnSubmit = useCallback(() => {
+        warnUsage();
+        requestHostAiQuota({ refresh: true });
+    }, [warnUsage]);
 
     const handleSend = () => {
         const answer = pendingQuestionRef.current && answerFromComposer(pendingQuestionRef.current, value.trim());
@@ -595,7 +603,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         const files = attachmentsRef.current;
         if (!hasDraftContent(message, files)) return;
         clearComposerDraft();
-        warnUsageOnSubmit();
+        checkUsageOnSubmit();
         if (isBusyRef.current) {
             enqueue(message, files);
             return;
@@ -711,14 +719,14 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const handleSendFollowup = useCallback(
         (text: string) => {
-            warnUsageOnSubmit();
+            checkUsageOnSubmit();
             if (isBusyRef.current) {
                 enqueue(text, []);
                 return;
             }
             dispatchSend(text, []);
         },
-        [dispatchSend, enqueue, warnUsageOnSubmit],
+        [dispatchSend, enqueue, checkUsageOnSubmit],
     );
 
     // The host renders the credential manager outside this iframe so its

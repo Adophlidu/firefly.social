@@ -154,10 +154,13 @@ export function requestHostOpenSettings(section?: 'usage' | 'redeem') {
     window.parent.postMessage({ source: 'firefly-chat', type: 'open-settings', section }, window.location.origin);
 }
 
-/** Ask the host for the current `ai-quota`; it also pushes one whenever the quota changes. */
-export function requestHostAiQuota() {
+/**
+ * Ask the host for the current `ai-quota`; it also pushes one whenever the quota changes.
+ * `refresh` also asks it to refetch, which the host throttles to once a minute.
+ */
+export function requestHostAiQuota({ refresh = false }: { refresh?: boolean } = {}) {
     if (!isEmbedded()) return;
-    window.parent.postMessage({ source: 'firefly-chat', type: 'request-ai-quota' }, window.location.origin);
+    window.parent.postMessage({ source: 'firefly-chat', type: 'request-ai-quota', refresh }, window.location.origin);
 }
 
 export interface HostAiQuotaMessage {
