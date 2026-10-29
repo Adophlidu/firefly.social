@@ -344,7 +344,8 @@ export type CancelPolymarketOrderResponse = Response<{}>;
 
 export interface PolymarketClaimResult {
     status: string;
-    hash: string;
+    hash: Hex | '';
+    error_message?: string;
 }
 
 /** Share balance in 6-decimal base units at the outcome index; JSON numbers, not strings. */

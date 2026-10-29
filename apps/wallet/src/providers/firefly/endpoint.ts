@@ -441,7 +441,12 @@ export class FireflyEndpoint extends Fetch {
 
     async polymarketBatchClaimV2(body: PolymarketBatchClaimV2Body) {
         const result = await this.post<PolymarketClaimV2Response>('/polymarket/v2/polymarket/claim', body);
-        return resolveFireflyResponseData(result.data);
+        const resolvedData = resolveFireflyResponseData(result.data);
+        // A relayer failure comes back as code 0 with status 'failed' and an empty hash.
+        if (resolvedData.status === 'failed' || !resolvedData.hash) {
+            throw new Error(resolvedData.error_message || 'Failed to claim');
+        }
+        return { ...resolvedData, hash: resolvedData.hash };
     }
 
     async getPolymarketToWinAmount(
