@@ -6,7 +6,7 @@
 
 ## Context
 
-`rules/eslint-package-layer-boundaries.mjs` enforced layers for 15 of the 22 workspace packages. `auth`, `design`, `enums`, `md5`, `miniapps`, `short-link` and `web3` had no layer, so ESLint did not constrain what they import or who imports them, and `docs/architecture.md` listed them as "not yet assigned". Layer 0 also had explicit configs only for `utils` and `types`; `assets`, `client-tools` and `perps` were listed but not linted.
+`rules/eslint-package-layer-boundaries.mjs` enforced layers for 15 of the 22 workspace packages. `auth`, `design`, `enums`, `md5`, `miniapps`, `short-link` and `web3` had no layer, so ESLint did not constrain what they import or who imports them, and `docs/architecture.md` listed them as "not yet assigned". Layer 0 also had explicit configs only for `utils` and `types`; `assets`, `ai-client-tools` and `perps` were listed but not linted.
 
 Their actual import graph:
 

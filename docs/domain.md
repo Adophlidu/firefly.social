@@ -58,7 +58,7 @@ The rewrites that map those paths to the deployed apps per tier are in `apps/web
 ## 6. Direct messages and chat
 
 - DM identity is the **Lens** profile's wallet address; messages go through Orb's Cloud Functions via the host proxy `/api/orb/chat`, realtime via Supabase. The DM app never touches `window.parent`: every host call is in `apps/dm/src/bridge/host.ts`, and Lens session refresh is delegated to the host (`DM_REFRESH_LENS_SESSION`). Feature switch: `NEXT_PUBLIC_DM` (off in production by default).
-- AI chat (`apps/chat`) streams from the `eve` agent; model per turn via `x-firefly-model`; client-side tool schemas in `packages/client-tools`. Feature switch: `NEXT_PUBLIC_CHAT`.
+- AI chat (`apps/chat`) streams from the `eve` agent; model per turn via `x-firefly-model`; client-side tool schemas in `packages/ai-client-tools`. Feature switch: `NEXT_PUBLIC_CHAT`.
 
 ## 7. The Firefly backend and the request path
 

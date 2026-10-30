@@ -1,9 +1,9 @@
 ---
-name: firefly-client-tools
+name: firefly-ai-client-tools
 description: >
     Use Firefly chat client-tool JSON schemas and emit markdown so the
     frontend can mount UI (price charts, sandbox previews). Apply when
-    showing inline widgets in a reply, injecting @dimensiondev/client-tools
+    showing inline widgets in a reply, injecting @dimensiondev/ai-client-tools
     into an agent, adding a new client-tool JSON file, or writing
     @firefly/price-chart / @firefly/sandbox-preview comments.
 ---
@@ -16,7 +16,7 @@ Closed catalog. Unknown `@firefly/…` names are ignored. Do not invent names.
 
 ## Load the schemas
 
-After `@dimensiondev/client-tools` is installed, each public tool is one JSON file in `schemas/`, named after the tool id without the `@firefly/` prefix:
+After `@dimensiondev/ai-client-tools` is installed, each public tool is one JSON file in `schemas/`, named after the tool id without the `@firefly/` prefix:
 
 | File                             | `name`                       | Call this server tool first |
 | -------------------------------- | ---------------------------- | --------------------------- |
@@ -34,18 +34,18 @@ After `@dimensiondev/client-tools` is installed, each public tool is one JSON fi
 | `schemas/perps-card.json`        | `@firefly/perps-card`        | `perps_markets_lookup`      |
 
 ```ts
-import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json';
-import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.json';
-import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json';
-import predictionEvent from '@dimensiondev/client-tools/schemas/prediction-event.json';
-import predictionTrader from '@dimensiondev/client-tools/schemas/prediction-trader.json';
-import articleCard from '@dimensiondev/client-tools/schemas/article-card.json';
-import walletCard from '@dimensiondev/client-tools/schemas/wallet-card.json';
-import transactionCard from '@dimensiondev/client-tools/schemas/transaction-card.json';
-import socialPost from '@dimensiondev/client-tools/schemas/social-post.json';
-import socialProfile from '@dimensiondev/client-tools/schemas/social-profile.json';
-import socialChannel from '@dimensiondev/client-tools/schemas/social-channel.json';
-import perpsCard from '@dimensiondev/client-tools/schemas/perps-card.json';
+import priceChart from '@dimensiondev/ai-client-tools/schemas/price-chart.json';
+import sandboxPreview from '@dimensiondev/ai-client-tools/schemas/sandbox-preview.json';
+import tokenCard from '@dimensiondev/ai-client-tools/schemas/token-card.json';
+import predictionEvent from '@dimensiondev/ai-client-tools/schemas/prediction-event.json';
+import predictionTrader from '@dimensiondev/ai-client-tools/schemas/prediction-trader.json';
+import articleCard from '@dimensiondev/ai-client-tools/schemas/article-card.json';
+import walletCard from '@dimensiondev/ai-client-tools/schemas/wallet-card.json';
+import transactionCard from '@dimensiondev/ai-client-tools/schemas/transaction-card.json';
+import socialPost from '@dimensiondev/ai-client-tools/schemas/social-post.json';
+import socialProfile from '@dimensiondev/ai-client-tools/schemas/social-profile.json';
+import socialChannel from '@dimensiondev/ai-client-tools/schemas/social-channel.json';
+import perpsCard from '@dimensiondev/ai-client-tools/schemas/perps-card.json';
 ```
 
 Envelope format: `schemas/meta.schema.json`. When listing tools, skip `package.json` and `meta.schema.json`.

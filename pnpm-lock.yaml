@@ -1721,6 +1721,8 @@ importers:
         specifier: ^4.1.12
         version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(supports-color@10.2.2))(vite@7.3.7(@types/node@22.19.21)(jiti@1.21.7)(lightningcss@1.33.0)(terser@5.48.0)(yaml@2.9.0))
 
+  packages/ai-client-tools: {}
+
   packages/ai-quota:
     dependencies:
       '@dimensiondev/utils':
@@ -1757,8 +1759,6 @@ importers:
       vitest:
         specifier: ^4.1.12
         version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(supports-color@10.2.2))(vite@7.3.7(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.48.0)(yaml@2.9.0))
-
-  packages/client-tools: {}
 
   packages/config: {}
 
@@ -2040,12 +2040,12 @@ importers:
 
   packages/ui:
     dependencies:
+      '@dimensiondev/ai-client-tools':
+        specifier: workspace:^
+        version: link:../ai-client-tools
       '@dimensiondev/assets':
         specifier: workspace:^
         version: link:../assets
-      '@dimensiondev/client-tools':
-        specifier: workspace:^
-        version: link:../client-tools
       '@dimensiondev/constants':
         specifier: workspace:^
         version: link:../constants

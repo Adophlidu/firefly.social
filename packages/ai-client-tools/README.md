@@ -1,4 +1,4 @@
-# @dimensiondev/client-tools
+# @dimensiondev/ai-client-tools
 
 JSON schemas for Firefly chat **client tools**. No runtime, no UI. One file per tool under `schemas/`, named after the public tool name (`schemas/price-chart.json` → `@firefly/price-chart`). The agent backend installs this package and reads those files.
 
@@ -7,18 +7,18 @@ Design: [DimensionDev/firefly-social#10177](https://github.com/DimensionDev/fire
 File format: [`schemas/meta.schema.json`](./schemas/meta.schema.json). Agent instructions: [`SKILL.md`](./SKILL.md).
 
 ```ts
-import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json';
-import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.json';
-import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json';
-import predictionEvent from '@dimensiondev/client-tools/schemas/prediction-event.json';
-import predictionTrader from '@dimensiondev/client-tools/schemas/prediction-trader.json';
-import articleCard from '@dimensiondev/client-tools/schemas/article-card.json';
-import walletCard from '@dimensiondev/client-tools/schemas/wallet-card.json';
-import transactionCard from '@dimensiondev/client-tools/schemas/transaction-card.json';
-import socialPost from '@dimensiondev/client-tools/schemas/social-post.json';
-import socialProfile from '@dimensiondev/client-tools/schemas/social-profile.json';
-import socialChannel from '@dimensiondev/client-tools/schemas/social-channel.json';
-import perpsCard from '@dimensiondev/client-tools/schemas/perps-card.json';
+import priceChart from '@dimensiondev/ai-client-tools/schemas/price-chart.json';
+import sandboxPreview from '@dimensiondev/ai-client-tools/schemas/sandbox-preview.json';
+import tokenCard from '@dimensiondev/ai-client-tools/schemas/token-card.json';
+import predictionEvent from '@dimensiondev/ai-client-tools/schemas/prediction-event.json';
+import predictionTrader from '@dimensiondev/ai-client-tools/schemas/prediction-trader.json';
+import articleCard from '@dimensiondev/ai-client-tools/schemas/article-card.json';
+import walletCard from '@dimensiondev/ai-client-tools/schemas/wallet-card.json';
+import transactionCard from '@dimensiondev/ai-client-tools/schemas/transaction-card.json';
+import socialPost from '@dimensiondev/ai-client-tools/schemas/social-post.json';
+import socialProfile from '@dimensiondev/ai-client-tools/schemas/social-profile.json';
+import socialChannel from '@dimensiondev/ai-client-tools/schemas/social-channel.json';
+import perpsCard from '@dimensiondev/ai-client-tools/schemas/perps-card.json';
 ```
 
 `execution` is always `"client"` — do not dispatch these as server functions. `schema` is the model-facing payload (`additionalProperties: false`). Copy identity fields from the `hydrateFrom` server-tool output (`url` + `kind` on sandbox-preview; `ticker` + CoinGecko `id` on price-chart; `coingecko_id` or `chain_id` + `address` on token-card; `platform` + `id` on prediction-event; `platform` + `address` on prediction-trader; `id` on article-card; `address` on wallet-card; `chain_id` + `hash` on transaction-card; `coin` on perps-card). The card self-hydrates the rest.

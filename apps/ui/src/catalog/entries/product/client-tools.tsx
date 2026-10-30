@@ -67,13 +67,13 @@ export const clientToolsCategory: CatalogCategory = {
     slug: 'client-tools',
     section: 'product',
     label: 'Client Tools',
-    description: 'Entity cards the agent embeds in replies, validated against @dimensiondev/client-tools.',
+    description: 'Entity cards the agent embeds in replies, validated against @dimensiondev/ai-client-tools.',
     entries: [
         {
             slug: 'client-tools',
             title: 'Overview',
             description:
-                'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/client-tools, and mounts a card in place of the comment. @firefly/price-chart loads Firefly market-chart data from ticker + CoinGecko id + range, and the CoinGecko logo from /v2/token/single_token. @firefly/token-card loads a compact token stat card from coingecko_id (CEX) or chain_id + address (DEX). @firefly/sandbox-preview mounts SandboxPreviewCard from an allowlisted https URL. Unknown names, extra keys, and invalid JSON render nothing.',
+                'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/ai-client-tools, and mounts a card in place of the comment. @firefly/price-chart loads Firefly market-chart data from ticker + CoinGecko id + range, and the CoinGecko logo from /v2/token/single_token. @firefly/token-card loads a compact token stat card from coingecko_id (CEX) or chain_id + address (DEX). @firefly/sandbox-preview mounts SandboxPreviewCard from an allowlisted https URL. Unknown names, extra keys, and invalid JSON render nothing.',
             examples: [
                 {
                     description:

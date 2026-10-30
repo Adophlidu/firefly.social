@@ -1,5 +1,5 @@
 {
-    "name": "@dimensiondev/client-tools",
+    "name": "@dimensiondev/ai-client-tools",
     "version": "0.1.0",
     "description": "Firefly chat client-tool schemas for agent injection",
     "type": "module",
@@ -28,7 +28,7 @@
     "repository": {
         "type": "git",
         "url": "https://github.com/DimensionDev/firefly.mask.social",
-        "directory": "packages/client-tools"
+        "directory": "packages/ai-client-tools"
     },
     "publishConfig": {
         "registry": "https://npm.pkg.github.com",

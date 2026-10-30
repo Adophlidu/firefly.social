@@ -32,7 +32,7 @@ fi
 
 # Layer map, mirrored from rules/eslint-package-layer-boundaries.mjs.
 LAYER_BASE="enums"
-LAYER_0="utils types assets client-tools design md5 perps short-link"
+LAYER_0="utils types assets ai-client-tools design md5 perps short-link"
 LAYER_1="constants envs exception-tracker hooks iframe-bridge markup native-bridge orb-chat singleton-modal"
 LAYER_1_5="auth miniapps ui web3"
 

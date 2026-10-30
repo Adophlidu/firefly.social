@@ -1,15 +1,15 @@
-import articleCard from '@dimensiondev/client-tools/schemas/article-card.json' with { type: 'json' };
-import perpsCard from '@dimensiondev/client-tools/schemas/perps-card.json' with { type: 'json' };
-import predictionEvent from '@dimensiondev/client-tools/schemas/prediction-event.json' with { type: 'json' };
-import predictionTrader from '@dimensiondev/client-tools/schemas/prediction-trader.json' with { type: 'json' };
-import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json' with { type: 'json' };
-import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.json' with { type: 'json' };
-import socialChannel from '@dimensiondev/client-tools/schemas/social-channel.json' with { type: 'json' };
-import socialPost from '@dimensiondev/client-tools/schemas/social-post.json' with { type: 'json' };
-import socialProfile from '@dimensiondev/client-tools/schemas/social-profile.json' with { type: 'json' };
-import tokenCard from '@dimensiondev/client-tools/schemas/token-card.json' with { type: 'json' };
-import transactionCard from '@dimensiondev/client-tools/schemas/transaction-card.json' with { type: 'json' };
-import walletCard from '@dimensiondev/client-tools/schemas/wallet-card.json' with { type: 'json' };
+import articleCard from '@dimensiondev/ai-client-tools/schemas/article-card.json' with { type: 'json' };
+import perpsCard from '@dimensiondev/ai-client-tools/schemas/perps-card.json' with { type: 'json' };
+import predictionEvent from '@dimensiondev/ai-client-tools/schemas/prediction-event.json' with { type: 'json' };
+import predictionTrader from '@dimensiondev/ai-client-tools/schemas/prediction-trader.json' with { type: 'json' };
+import priceChart from '@dimensiondev/ai-client-tools/schemas/price-chart.json' with { type: 'json' };
+import sandboxPreview from '@dimensiondev/ai-client-tools/schemas/sandbox-preview.json' with { type: 'json' };
+import socialChannel from '@dimensiondev/ai-client-tools/schemas/social-channel.json' with { type: 'json' };
+import socialPost from '@dimensiondev/ai-client-tools/schemas/social-post.json' with { type: 'json' };
+import socialProfile from '@dimensiondev/ai-client-tools/schemas/social-profile.json' with { type: 'json' };
+import tokenCard from '@dimensiondev/ai-client-tools/schemas/token-card.json' with { type: 'json' };
+import transactionCard from '@dimensiondev/ai-client-tools/schemas/transaction-card.json' with { type: 'json' };
+import walletCard from '@dimensiondev/ai-client-tools/schemas/wallet-card.json' with { type: 'json' };
 
 /** Agent instruction: at most four client-tool comments per turn. */
 export const MAX_CLIENT_TOOLS_PER_TURN = 4;

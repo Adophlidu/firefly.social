@@ -188,7 +188,7 @@
     "license": "MIT",
     "dependencies": {
         "@dimensiondev/assets": "workspace:^",
-        "@dimensiondev/client-tools": "workspace:^",
+        "@dimensiondev/ai-client-tools": "workspace:^",
         "@dimensiondev/constants": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/icons": "workspace:^",
