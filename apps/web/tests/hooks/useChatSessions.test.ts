@@ -8,14 +8,19 @@ import { createQueryClientWrapper, createTestQueryClient } from '@tests/fixtures
 import {
     CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
     CHAT_SESSIONS_QUERY_KEY,
+    type ChatSessionsInfiniteData,
     useArchivedChatSessions,
     useChatSessions,
 } from '#/hooks/useChatSessions.js';
-import { listChatSessions, type ChatSessionRow } from '#/libs/ChatSessionsApi.js';
+import { CHAT_SESSIONS_PAGE_SIZE, listChatSessions, type ChatSessionRow } from '#/libs/ChatSessionsApi.js';
 
-vi.mock('#/libs/ChatSessionsApi.js', () => ({
-    listChatSessions: vi.fn(),
-}));
+vi.mock('#/libs/ChatSessionsApi.js', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('#/libs/ChatSessionsApi.js')>();
+    return {
+        ...actual,
+        listChatSessions: vi.fn(),
+    };
+});
 
 const fetchSessions = vi.mocked(listChatSessions);
 
@@ -30,6 +35,13 @@ function session(over: Partial<ChatSessionRow> & { sessionId: string }): ChatSes
         createdAt: '2026-01-01T00:00:00.000Z',
         updatedAt: '2026-01-01T00:00:00.000Z',
         ...over,
+    };
+}
+
+function pages(rows: ChatSessionRow[], nextCursor?: string): ChatSessionsInfiniteData {
+    return {
+        pages: [{ sessions: rows, ...(nextCursor !== undefined ? { nextCursor } : {}) }],
+        pageParams: [undefined],
     };
 }
 
@@ -49,6 +61,7 @@ describe('useChatSessions', () => {
 
         await waitFor(() => expect(result.current.data).toEqual(rows));
         expect(fetchSessions).toHaveBeenCalledTimes(1);
+        expect(fetchSessions).toHaveBeenCalledWith({ archived: false, cursor: undefined });
 
         rerender({ open: false });
         rerender({ open: true });
@@ -62,13 +75,35 @@ describe('useChatSessions', () => {
         const rows = [session({ sessionId: 's1' })];
         fetchSessions.mockResolvedValue({ sessions: rows });
         const queryClient = createTestQueryClient();
-        queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, rows);
+        queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, pages(rows));
 
         const { result } = renderHook(() => useChatSessions(true), { wrapper: createQueryClientWrapper(queryClient) });
 
         expect(result.current.data).toEqual(rows);
         expect(result.current.isLoading).toBe(false);
         expect(fetchSessions).not.toHaveBeenCalled();
+    });
+
+    it('loads the next page when fetchNextPage is called', async () => {
+        fetchSessions
+            .mockResolvedValueOnce({ sessions: [session({ sessionId: 's1' })], nextCursor: '40' })
+            .mockResolvedValueOnce({ sessions: [session({ sessionId: 's2' })] });
+
+        const { result } = renderHook(() => useChatSessions(true), {
+            wrapper: createQueryClientWrapper(),
+        });
+
+        await waitFor(() => expect(result.current.data).toEqual([session({ sessionId: 's1' })]));
+        expect(result.current.hasNextPage).toBe(true);
+
+        await result.current.fetchNextPage();
+
+        await waitFor(() =>
+            expect(result.current.data).toEqual([session({ sessionId: 's1' }), session({ sessionId: 's2' })]),
+        );
+        expect(fetchSessions).toHaveBeenNthCalledWith(2, { archived: false, cursor: '40' });
+        expect(result.current.hasNextPage).toBe(false);
+        expect(CHAT_SESSIONS_PAGE_SIZE).toBe(40);
     });
 });
 
@@ -82,7 +117,7 @@ describe('useArchivedChatSessions', () => {
         });
 
         await waitFor(() => expect(result.current.data).toEqual(rows));
-        expect(fetchSessions).toHaveBeenCalledWith({ archived: true });
+        expect(fetchSessions).toHaveBeenCalledWith({ archived: true, cursor: undefined });
         expect(fetchSessions).toHaveBeenCalledTimes(1);
     });
 
@@ -90,7 +125,7 @@ describe('useArchivedChatSessions', () => {
         const rows = [session({ sessionId: 'a1', isArchived: true })];
         fetchSessions.mockResolvedValue({ sessions: rows });
         const queryClient = createTestQueryClient();
-        queryClient.setQueryData(CHAT_ARCHIVED_SESSIONS_QUERY_KEY, rows);
+        queryClient.setQueryData(CHAT_ARCHIVED_SESSIONS_QUERY_KEY, pages(rows));
 
         const { result } = renderHook(() => useArchivedChatSessions(true), {
             wrapper: createQueryClientWrapper(queryClient),

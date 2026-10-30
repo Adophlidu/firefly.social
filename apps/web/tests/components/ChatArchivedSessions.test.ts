@@ -8,7 +8,11 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { createQueryClientWrapper, createTestQueryClient } from '@tests/fixtures/queryClient.js';
 
 import { ChatArchivedSessions } from '#/components/ChatArchivedSessions.js';
-import { CHAT_ARCHIVED_SESSIONS_QUERY_KEY } from '#/hooks/useChatSessions.js';
+import {
+    CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
+    type ChatSessionsInfiniteData,
+    flattenChatSessionsPages,
+} from '#/hooks/useChatSessions.js';
 import type { ChatSessionRow } from '#/libs/ChatSessionsApi.js';
 
 const { listChatSessions, deleteChatSession, updateChatSession } = vi.hoisted(() => ({
@@ -74,7 +78,7 @@ describe('ChatArchivedSessions', () => {
         const { onSelect } = renderSessions();
 
         fireEvent.click(await screen.findByRole('button', { name: 'Old thread' }));
-        expect(listChatSessions).toHaveBeenCalledWith({ archived: true });
+        expect(listChatSessions).toHaveBeenCalledWith({ archived: true, cursor: undefined });
         expect(onSelect).toHaveBeenCalledWith('a');
     });
 
@@ -90,7 +94,9 @@ describe('ChatArchivedSessions', () => {
         expect(onDelete).toHaveBeenCalledWith('a');
         await waitFor(() => expect(screen.queryByRole('button', { name: 'Old thread' })).toBeNull());
         expect(
-            client.getQueryData<ChatSessionRow[]>(CHAT_ARCHIVED_SESSIONS_QUERY_KEY)?.map((s) => s.sessionId),
+            flattenChatSessionsPages(
+                client.getQueryData<ChatSessionsInfiniteData>(CHAT_ARCHIVED_SESSIONS_QUERY_KEY),
+            )?.map((s) => s.sessionId),
         ).toEqual(['b']);
     });
 

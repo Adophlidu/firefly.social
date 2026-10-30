@@ -9,6 +9,7 @@ import { type ChatSessionRow, deleteSession, listSessions, updateSession } from 
 // Survives ChatSession remounts (keyed by session id) so reopening History
 // doesn't flash a spinner.
 let cachedSessions: ChatSessionRow[] | null = null;
+let cachedNextCursor: string | undefined;
 
 interface ChatHistoryPanelProps {
     open: boolean;
@@ -31,7 +32,9 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
 }: ChatHistoryPanelProps) {
     const router = useRouter();
     const [sessions, setSessions] = useState<ChatSessionRow[] | null>(cachedSessions);
+    const [nextCursor, setNextCursor] = useState<string | undefined>(cachedNextCursor);
     const [error, setError] = useState(false);
+    const [isLoadingMore, setIsLoadingMore] = useState(false);
     // Bumped by Retry to re-run the load effect.
     const [attempt, setAttempt] = useState(0);
 
@@ -39,10 +42,12 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
         if (!open) return;
         let cancelled = false;
         listSessions()
-            .then(({ sessions: next }) => {
+            .then(({ sessions: next, nextCursor: cursor }) => {
                 if (cancelled) return;
                 cachedSessions = next;
+                cachedNextCursor = cursor;
                 setSessions(next);
+                setNextCursor(cursor);
                 setError(false);
             })
             .catch(() => {
@@ -56,6 +61,25 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
     const handleRetry = () => {
         setError(false);
         setAttempt((n) => n + 1);
+    };
+
+    const handleLoadMore = () => {
+        if (!nextCursor || isLoadingMore) return;
+        setIsLoadingMore(true);
+        void listSessions({ cursor: nextCursor })
+            .then(({ sessions: more, nextCursor: cursor }) => {
+                setSessions((current) => {
+                    const merged = [...(current ?? []), ...more];
+                    cachedSessions = merged;
+                    return merged;
+                });
+                cachedNextCursor = cursor;
+                setNextCursor(cursor);
+            })
+            .catch(() => {
+                // Keep the rows already on screen; the user can scroll again to retry.
+            })
+            .finally(() => setIsLoadingMore(false));
     };
 
     const openSession = (sessionId: string) => {
@@ -119,6 +143,9 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
             sessions={sessions ?? undefined}
             error={error}
             onRetry={handleRetry}
+            hasMore={nextCursor !== undefined}
+            isLoadingMore={isLoadingMore}
+            onLoadMore={handleLoadMore}
             activeSessionId={activeSessionId}
             streamingSessionId={streamingSessionId}
             onSelect={openSession}

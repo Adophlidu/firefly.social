@@ -1,43 +1,84 @@
-import { useQuery } from '@tanstack/react-query';
+import { type InfiniteData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { STALE_TIMES } from '#/constants/query.js';
-import { listChatSessions, listChatShares } from '#/libs/ChatSessionsApi.js';
+import {
+    type ChatSessionRow,
+    type ChatSessionsPage,
+    listChatSessions,
+    listChatShares,
+} from '#/libs/ChatSessionsApi.js';
 
 export const CHAT_SESSIONS_QUERY_KEY = ['chat-sessions'] as const;
 export const CHAT_ARCHIVED_SESSIONS_QUERY_KEY = ['chat-archived-sessions'] as const;
 export const CHAT_SHARES_QUERY_KEY = ['chat-shares'] as const;
+
+export type ChatSessionsInfiniteData = InfiniteData<ChatSessionsPage, string | undefined>;
 
 export function invalidateChatSessions() {
     void queryClient.invalidateQueries({ queryKey: CHAT_SESSIONS_QUERY_KEY });
     void queryClient.invalidateQueries({ queryKey: CHAT_ARCHIVED_SESSIONS_QUERY_KEY });
 }
 
-export function useChatSessions(enabled: boolean) {
-    return useQuery({
-        queryKey: CHAT_SESSIONS_QUERY_KEY,
-        queryFn: async () => {
-            const { sessions } = await listChatSessions();
-            return sessions;
-        },
+/** Flatten every loaded page into one list (order preserved). */
+export function flattenChatSessionsPages(data: ChatSessionsInfiniteData | undefined): ChatSessionRow[] | undefined {
+    if (!data) return undefined;
+    return data.pages.flatMap((page) => page.sessions);
+}
+
+/**
+ * Map or drop rows across every cached page. Used for optimistic rename / pin /
+ * archive / delete so the infinite-query shape stays intact.
+ */
+export function mapChatSessionsPages(
+    current: ChatSessionsInfiniteData | undefined,
+    mapSession: (session: ChatSessionRow) => ChatSessionRow | null,
+): ChatSessionsInfiniteData | undefined {
+    if (!current) return current;
+    return {
+        ...current,
+        pages: current.pages.map((page) => ({
+            ...page,
+            sessions: page.sessions.flatMap((session) => {
+                const next = mapSession(session);
+                return next ? [next] : [];
+            }),
+        })),
+    };
+}
+
+function useChatSessionsInfinite(queryKey: readonly string[], archived: boolean, enabled: boolean) {
+    return useInfiniteQuery({
+        queryKey,
+        queryFn: async ({ pageParam }) => listChatSessions({ archived, cursor: pageParam }),
+        initialPageParam: undefined as string | undefined,
+        getNextPageParam: (last) => last.nextCursor,
         enabled,
         // Survives close/reopen (and ChatEmbed remounting across /chat ↔ /chat/:id).
         // Freshness is restored by invalidateChatSessions() when a thread is created.
         staleTime: STALE_TIMES.INFINITY,
+        select: (data) => ({
+            sessions: flattenChatSessionsPages(data) ?? [],
+        }),
     });
+}
+
+export function useChatSessions(enabled: boolean) {
+    const query = useChatSessionsInfinite(CHAT_SESSIONS_QUERY_KEY, false, enabled);
+    return {
+        ...query,
+        // `undefined` until the first page resolves — matches the drawer's loading state.
+        data: query.isPending && !query.data ? undefined : query.data?.sessions,
+    };
 }
 
 /** Archived threads for the chat Settings modal. */
 export function useArchivedChatSessions(enabled: boolean) {
-    return useQuery({
-        queryKey: CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
-        queryFn: async () => {
-            const { sessions } = await listChatSessions({ archived: true });
-            return sessions;
-        },
-        enabled,
-        staleTime: STALE_TIMES.INFINITY,
-    });
+    const query = useChatSessionsInfinite(CHAT_ARCHIVED_SESSIONS_QUERY_KEY, true, enabled);
+    return {
+        ...query,
+        data: query.isPending && !query.data ? undefined : query.data?.sessions,
+    };
 }
 
 /** Live share links for the chat Settings modal; refetched on each open since links are minted inside the iframe. */

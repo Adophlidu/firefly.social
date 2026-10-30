@@ -55,9 +55,8 @@ import type { PolymarketShareImageParams } from '#/helpers/polymarketShareImage.
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { transformComposeTextToChars } from '#/helpers/transformComposeTextToChars.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
-import { CHAT_SESSIONS_QUERY_KEY } from '#/hooks/useChatSessions.js';
+import { CHAT_SESSIONS_QUERY_KEY, flattenChatSessionsPages } from '#/hooks/useChatSessions.js';
 import { useWalletTelemetrySubscriber } from '#/hooks/useWalletTelemetrySubscriber.js';
-import type { ChatSessionRow } from '#/libs/ChatSessionsApi.js';
 import { logger } from '#/libs/Logger.js';
 import { mergeMetrics } from '#/services/metrics.js';
 import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
@@ -203,7 +202,7 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 const deferredChatSessions = new Set<string>();
 
 function resolveChatSessionTitle(sessionId: string): string {
-    const sessions = queryClient.getQueryData<ChatSessionRow[]>(CHAT_SESSIONS_QUERY_KEY);
+    const sessions = flattenChatSessionsPages(queryClient.getQueryData(CHAT_SESSIONS_QUERY_KEY));
     return sessions?.find((session) => session.sessionId === sessionId)?.title?.trim() || t`New chat`;
 }
 

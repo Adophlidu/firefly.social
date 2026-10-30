@@ -4,14 +4,20 @@ import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
+import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { CHAT_ARCHIVED_SESSIONS_QUERY_KEY, useArchivedChatSessions } from '#/hooks/useChatSessions.js';
-import { type ChatSessionRow, deleteChatSession, updateChatSession } from '#/libs/ChatSessionsApi.js';
+import {
+    CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
+    type ChatSessionsInfiniteData,
+    mapChatSessionsPages,
+    useArchivedChatSessions,
+} from '#/hooks/useChatSessions.js';
+import { deleteChatSession, updateChatSession } from '#/libs/ChatSessionsApi.js';
 
 interface ChatArchivedSessionsProps {
     enabled: boolean;
@@ -29,11 +35,19 @@ export const ChatArchivedSessions = memo(function ChatArchivedSessions({
 }: ChatArchivedSessionsProps) {
     const { t } = useLingui();
     const queryClient = useQueryClient();
-    const { data: sessions, isError, isFetching, refetch } = useArchivedChatSessions(enabled);
+    const {
+        data: sessions,
+        isError,
+        isFetching,
+        isFetchingNextPage,
+        hasNextPage,
+        fetchNextPage,
+        refetch,
+    } = useArchivedChatSessions(enabled);
 
     const handleRename = (sessionId: string, title: string) => {
-        queryClient.setQueryData<ChatSessionRow[]>(CHAT_ARCHIVED_SESSIONS_QUERY_KEY, (current) =>
-            current?.map((s) => (s.sessionId === sessionId ? { ...s, title } : s)),
+        queryClient.setQueryData(CHAT_ARCHIVED_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
+            mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? { ...s, title } : s)),
         );
         void updateChatSession(sessionId, { title }).catch(() => {
             // best-effort: a stale title reappearing on next open is an acceptable failure mode
@@ -41,8 +55,8 @@ export const ChatArchivedSessions = memo(function ChatArchivedSessions({
     };
 
     const handleDelete = (sessionId: string) => {
-        queryClient.setQueryData<ChatSessionRow[]>(CHAT_ARCHIVED_SESSIONS_QUERY_KEY, (current) =>
-            current?.filter((session) => session.sessionId !== sessionId),
+        queryClient.setQueryData(CHAT_ARCHIVED_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
+            mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? null : s)),
         );
         void deleteChatSession(sessionId).catch(() => {
             // best-effort: the row already left the list; a stale entry reappearing on next open is fine
@@ -96,6 +110,18 @@ export const ChatArchivedSessions = memo(function ChatArchivedSessions({
                     onDelete={handleDelete}
                 />
             ))}
+            {hasNextPage ? (
+                <li>
+                    <ElementAnchor
+                        className="h-8"
+                        callback={() => {
+                            if (!isFetchingNextPage) void fetchNextPage();
+                        }}
+                    >
+                        {isFetchingNextPage ? <LoadingIcon size="sm" className="text-second" /> : null}
+                    </ElementAnchor>
+                </li>
+            ) : null}
         </ul>
     );
 });

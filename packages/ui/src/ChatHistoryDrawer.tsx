@@ -6,6 +6,7 @@ import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { type ChatHistorySession, ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
+import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { type ChatHistoryTimeGroup, groupChatSessions } from '@dimensiondev/ui/sortChatSessions';
@@ -43,6 +44,11 @@ export interface ChatHistoryDrawerProps {
     /** The first load failed; shows the load-failed placeholder instead of the list. */
     error?: boolean;
     onRetry?: () => void;
+    /** Another page is available; the list footer asks for it when scrolled into view. */
+    hasMore?: boolean;
+    /** True while a subsequent page is in flight. */
+    isLoadingMore?: boolean;
+    onLoadMore?: () => void;
     activeSessionId: string | null;
     streamingSessionId?: string | null;
     onSelect: (sessionId: string) => void;
@@ -60,6 +66,9 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     sessions,
     error = false,
     onRetry,
+    hasMore = false,
+    isLoadingMore = false,
+    onLoadMore,
     activeSessionId,
     streamingSessionId = null,
     onSelect,
@@ -183,6 +192,20 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                                 </ul>
                                             </li>
                                         ))}
+                                        {hasMore && onLoadMore ? (
+                                            <li>
+                                                <ElementAnchor
+                                                    className="h-8"
+                                                    callback={() => {
+                                                        if (!isLoadingMore) onLoadMore();
+                                                    }}
+                                                >
+                                                    {isLoadingMore ? (
+                                                        <LoadingIcon size="sm" className="text-second" />
+                                                    ) : null}
+                                                </ElementAnchor>
+                                            </li>
+                                        ) : null}
                                     </ul>
                                 )}
                             </div>

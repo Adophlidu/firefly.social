@@ -4,8 +4,14 @@ import { ChatHistoryDrawer as GenericChatHistoryDrawer } from '@dimensiondev/ui/
 import { useQueryClient } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { CHAT_ARCHIVED_SESSIONS_QUERY_KEY, CHAT_SESSIONS_QUERY_KEY, useChatSessions } from '#/hooks/useChatSessions.js';
-import { type ChatSessionRow, deleteChatSession, updateChatSession } from '#/libs/ChatSessionsApi.js';
+import {
+    CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
+    CHAT_SESSIONS_QUERY_KEY,
+    type ChatSessionsInfiniteData,
+    mapChatSessionsPages,
+    useChatSessions,
+} from '#/hooks/useChatSessions.js';
+import { deleteChatSession, updateChatSession } from '#/libs/ChatSessionsApi.js';
 
 interface ChatHistoryDrawerProps {
     open: boolean;
@@ -36,7 +42,15 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onArchive,
 }: ChatHistoryDrawerProps) {
     const queryClient = useQueryClient();
-    const { data: sessions, isError, isFetching, refetch } = useChatSessions(open);
+    const {
+        data: sessions,
+        isError,
+        isFetching,
+        isFetchingNextPage,
+        hasNextPage,
+        fetchNextPage,
+        refetch,
+    } = useChatSessions(open);
 
     const handleSelect = (sessionId: string) => {
         onClose();
@@ -44,8 +58,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     };
 
     const handleRename = (sessionId: string, title: string) => {
-        queryClient.setQueryData<ChatSessionRow[]>(CHAT_SESSIONS_QUERY_KEY, (current) =>
-            current?.map((s) => (s.sessionId === sessionId ? { ...s, title } : s)),
+        queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
+            mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? { ...s, title } : s)),
         );
         void updateChatSession(sessionId, { title }).catch(() => {
             // best-effort: a stale title reappearing on next open is an acceptable failure mode
@@ -53,8 +67,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     };
 
     const handlePin = (sessionId: string, isPinned: boolean) => {
-        queryClient.setQueryData<ChatSessionRow[]>(CHAT_SESSIONS_QUERY_KEY, (current) =>
-            current?.map((s) =>
+        queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
+            mapChatSessionsPages(current, (s) =>
                 s.sessionId === sessionId
                     ? { ...s, isPinned, pinnedAt: isPinned ? new Date().toISOString() : null }
                     : s,
@@ -66,8 +80,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     };
 
     const handleArchive = (sessionId: string) => {
-        queryClient.setQueryData<ChatSessionRow[]>(CHAT_SESSIONS_QUERY_KEY, (current) =>
-            current?.filter((session) => session.sessionId !== sessionId),
+        queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
+            mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? null : s)),
         );
         // Refetch the Settings archived list once the PATCH lands.
         void updateChatSession(sessionId, { isArchived: true })
@@ -79,8 +93,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     };
 
     const handleDelete = (sessionId: string) => {
-        queryClient.setQueryData<ChatSessionRow[]>(CHAT_SESSIONS_QUERY_KEY, (current) =>
-            current?.filter((session) => session.sessionId !== sessionId),
+        queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
+            mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? null : s)),
         );
         void deleteChatSession(sessionId).catch(() => {
             // best-effort: the row already left the list; a stale entry reappearing on next open is fine
@@ -95,8 +109,13 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             onExited={onExited}
             onNewChat={onNewChat}
             sessions={sessions}
-            error={isError ? !isFetching : false}
+            error={Boolean(isError && sessions === undefined && !isFetching)}
             onRetry={() => void refetch()}
+            hasMore={Boolean(hasNextPage)}
+            isLoadingMore={isFetchingNextPage}
+            onLoadMore={() => {
+                if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
+            }}
             activeSessionId={activeSessionId}
             streamingSessionId={streamingSessionId}
             onSelect={handleSelect}

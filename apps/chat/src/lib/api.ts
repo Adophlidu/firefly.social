@@ -45,9 +45,26 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     return result;
 }
 
-export function listSessions(options?: { archived?: boolean }): Promise<{ sessions: ChatSessionRow[] }> {
-    const query = options?.archived ? '?archived=true' : '';
-    return apiFetch(`/api/sessions${query}`);
+/** Matches the agent's default page size for `GET /api/sessions`. */
+export const CHAT_SESSIONS_PAGE_SIZE = 40;
+
+export interface ChatSessionsPage {
+    readonly sessions: ChatSessionRow[];
+    /** Present when another page exists; pass it back as `cursor`. */
+    readonly nextCursor?: string;
+}
+
+export function listSessions(options?: {
+    archived?: boolean;
+    limit?: number;
+    cursor?: string;
+}): Promise<ChatSessionsPage> {
+    const params = new URLSearchParams();
+    if (options?.archived) params.set('archived', 'true');
+    params.set('limit', String(options?.limit ?? CHAT_SESSIONS_PAGE_SIZE));
+    if (options?.cursor) params.set('cursor', options.cursor);
+    const query = params.toString();
+    return apiFetch(`/api/sessions${query ? `?${query}` : ''}`);
 }
 
 export function getSessionHistory(sessionId: string): Promise<ChatSessionHistory> {
