@@ -125,29 +125,33 @@ export const ChatRedeemCodeSettings = memo(function ChatRedeemCodeSettings({ onB
     const { t } = useLingui();
 
     return (
-        <>
-            <div className="-ml-2 flex items-center gap-1">
-                <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={onBack} />
-                <h3 className="text-base font-bold text-main">
-                    <Trans>Redeem Code</Trans>
-                </h3>
+        <div className="flex min-h-0 flex-1 flex-col">
+            <div className="shrink-0">
+                <div className="-ml-2 flex items-center gap-1">
+                    <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={onBack} />
+                    <h3 className="text-base font-bold text-main">
+                        <Trans>Redeem Code</Trans>
+                    </h3>
+                </div>
+                <p className="pb-4 pt-1 text-sm text-second">
+                    <Trans>Enter an invite code to add more AI usage.</Trans>
+                </p>
+                <ChatInviteCodeForm
+                    inline
+                    submitLabel={<Trans>Redeem</Trans>}
+                    onRedeemed={(result) => {
+                        if (result.alreadyRedeemed) enqueueInfoMessage(t`You have already redeemed this invite code.`);
+                        else enqueueSuccessMessage(t`Invite code redeemed.`);
+                        onBack();
+                    }}
+                />
+                <h4 className="pt-6 text-sm font-bold text-main">
+                    <Trans>Redemption history</Trans>
+                </h4>
             </div>
-            <p className="pb-4 pt-1 text-sm text-second">
-                <Trans>Enter an invite code to add more AI usage.</Trans>
-            </p>
-            <ChatInviteCodeForm
-                inline
-                submitLabel={<Trans>Redeem</Trans>}
-                onRedeemed={(result) => {
-                    if (result.alreadyRedeemed) enqueueInfoMessage(t`You have already redeemed this invite code.`);
-                    else enqueueSuccessMessage(t`Invite code redeemed.`);
-                    onBack();
-                }}
-            />
-            <h4 className="pt-6 text-sm font-bold text-main">
-                <Trans>Redemption history</Trans>
-            </h4>
-            <RedemptionHistory />
-        </>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+                <RedemptionHistory />
+            </div>
+        </div>
     );
 });

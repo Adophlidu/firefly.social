@@ -422,7 +422,7 @@ const UsageSettings = memo(function UsageSettings({
     if (redeeming) return <ChatRedeemCodeSettings onBack={() => setRedeeming(false)} />;
 
     return (
-        <>
+        <div className="min-h-0 flex-1 overflow-y-auto">
             <h3 className="text-base font-bold text-main">
                 <Trans>Usage</Trans>
             </h3>
@@ -456,7 +456,7 @@ const UsageSettings = memo(function UsageSettings({
                 <MonthlyUsage enabled={enabled} />
             </div>
             <UsageLastUpdated enabled={enabled} />
-        </>
+        </div>
     );
 });
 
@@ -757,7 +757,7 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                         <ChatConnectionsSettings />
                     </section>
                 ) : (
-                    <section className="flex min-w-0 flex-1 flex-col overflow-y-auto px-6 py-5">
+                    <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-6 py-5">
                         <UsageSettings
                             // Each opening starts from its own sub-page.
                             key={`${open}-${initialSection}`}
