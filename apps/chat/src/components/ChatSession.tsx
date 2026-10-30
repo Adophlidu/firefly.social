@@ -987,6 +987,19 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     )}
                 </div>
 
+                {isArchived && hasMessages ? (
+                    <div className="flex flex-col items-center gap-1 px-4 pb-2 md:px-6">
+                        {initialData?.session.title ? (
+                            <h1 className="min-w-0 max-w-full truncate text-center text-medium font-bold leading-[22px] text-main">
+                                {initialData.session.title}
+                            </h1>
+                        ) : null}
+                        <p className="max-w-2xl text-center text-caption text-second">
+                            <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
+                        </p>
+                    </div>
+                ) : null}
+
                 {hasMessages ? (
                     <MessageList
                         ref={messageListRef}
@@ -1039,7 +1052,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     )}
                     {hasMessages && quotaNotice && !isReadOnly ? (
                         <div className="mb-2 flex w-full justify-center">{quotaNotice}</div>
-                    ) : hasMessages ? (
+                    ) : hasMessages && !isArchived ? (
                         <p
                             className={cn(
                                 'mb-2 max-w-2xl text-center text-caption transition-colors',

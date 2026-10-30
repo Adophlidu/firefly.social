@@ -130,15 +130,16 @@ function ShareSession({ title, events }: { title: string | null; events: readonl
 
     return (
         <div className="flex size-full min-h-0 flex-col overflow-hidden">
-            {title ? (
-                <div className="flex items-center justify-center p-4 md:px-6">
-                    <h1 className="min-w-0 truncate text-center text-medium font-bold leading-[22px] text-main">
+            <div className="flex flex-col items-center gap-1 px-4 pb-2 pt-4 md:px-6">
+                {title ? (
+                    <h1 className="min-w-0 max-w-full truncate text-center text-medium font-bold leading-[22px] text-main">
                         {title}
                     </h1>
-                </div>
-            ) : (
-                <div className="h-4" />
-            )}
+                ) : null}
+                <p className="max-w-2xl text-center text-caption text-second">
+                    <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
+                </p>
+            </div>
             <MessageList
                 messages={agent.data.messages}
                 events={agent.events}
@@ -151,10 +152,7 @@ function ShareSession({ title, events }: { title: string | null; events: readonl
                 className="min-h-0 flex-1 px-4 pb-4 md:px-6"
             />
             <div className="flex w-full flex-col items-center px-4 pb-4 md:px-6">
-                <p className="mb-2 max-w-2xl text-center text-caption text-second">
-                    <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
-                </p>
-                <ChatReadOnlyTip className="mt-1" icon={<ShareIcon width={16} height={16} className="text-second" />}>
+                <ChatReadOnlyTip icon={<ShareIcon width={16} height={16} className="text-second" />}>
                     <Trans>This is a shared copy. You can view it, but you can’t reply.</Trans>
                 </ChatReadOnlyTip>
             </div>
