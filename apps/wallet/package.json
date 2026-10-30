@@ -82,7 +82,7 @@
         "urlcat": "^3.1.0",
         "vaul": "^1.1.2",
         "viem": "^2.56.9",
-        "wagmi": "^3.7.7",
+        "wagmi": "^3.7.9",
         "zod": "^4.6.7"
     },
     "devDependencies": {
