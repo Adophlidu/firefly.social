@@ -39,7 +39,7 @@
         "@headlessui/react": "^2.2.10",
         "@supabase/realtime-js": "^2.110.9",
         "@tanstack/react-query": "5.85.9",
-        "@tanstack/react-router": "^1.170.44",
+        "@tanstack/react-router": "^1.170.46",
         "dayjs": "^1.11.23",
         "jwt-decode": "^4.0.0",
         "lodash-es": "^4.17.23",

@@ -57,7 +57,7 @@
         "@solana/wallet-adapter-phantom": "^0.9.30",
         "@solana/web3.js": "1.98.4",
         "@tanstack/react-query": "5.85.9",
-        "@tanstack/react-router": "1.170.42",
+        "@tanstack/react-router": "1.170.46",
         "@tanstack/react-start": "^1.168.61",
         "@vercel/analytics": "^2",
         "@vercel/speed-insights": "^2",
