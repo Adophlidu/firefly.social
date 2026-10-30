@@ -72,7 +72,7 @@ interface MessageListProps {
     onAskSelection?: (text: string) => void;
     /** Previews a file the user attached; omit to leave attachments inert (e.g. not embedded). */
     onPreviewFile?: ComponentProps<typeof UserMessage>['onPreviewFile'];
-    /** Hides regenerate and pending question/approval controls (e.g. a Telegram thread). */
+    /** Hides regenerate and pending question/approval controls (e.g. a Telegram thread, or over quota). */
     readOnly?: boolean;
     /** Shared snapshots: hide Worked / Think chrome on assistant turns. */
     hideActivityChrome?: boolean;

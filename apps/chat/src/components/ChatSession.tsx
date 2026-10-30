@@ -397,6 +397,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const quotaBlock =
         (quotaErrorBlock && displayError !== dismissedQuotaError ? quotaErrorBlock : null) ??
         (isUsageLimitReached ? QuotaBlock.InsufficientCredits : null);
+    // Every path that starts a stream checks this, not just the locked composer.
+    const quotaBlockRef = useRef(quotaBlock);
+    quotaBlockRef.current = quotaBlock;
     const visibleMessages = useMemo(() => {
         let next = messages;
         if (localClear) {
@@ -521,6 +524,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const dispatchSend = useCallback(
         (text: string, files: readonly ChatAttachmentDraft[]) => {
+            if (quotaBlockRef.current) return;
             outgoingRef.current = true;
             isBusyRef.current = true;
             setStreamError(null);
@@ -560,7 +564,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     );
 
     const flushNextQueued = useCallback(() => {
-        if (isBusyRef.current || outgoingRef.current) return;
+        if (isBusyRef.current || outgoingRef.current || quotaBlockRef.current) return;
 
         const next = pendingRef.current[0];
         if (!next) return;
@@ -568,13 +572,14 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         dispatchSend(next.text, next.attachments);
     }, [dispatchSend, dropFirst, pendingRef]);
 
+    // A queued message waits out a quota block and goes once it lifts.
     useEffect(() => {
         if (isBusy) {
             outgoingRef.current = false;
             return;
         }
         flushNextQueued();
-    }, [flushNextQueued, isBusy, pending]);
+    }, [flushNextQueued, isBusy, pending, quotaBlock]);
 
     const clearComposerDraft = () => {
         setValue('');
@@ -615,7 +620,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // preset prompt goes out right away, "ask anything" just attaches it.
     const handleHostCompose = useCallback(
         (card: ClientToolInvocation, prompt: string, autoSend: boolean) => {
-            if (autoSend && prompt && !isBusyRef.current) {
+            if (autoSend && prompt && !isBusyRef.current && !quotaBlockRef.current) {
                 dispatchSend(composeUserMessageText(card, prompt), []);
                 return;
             }
@@ -647,6 +652,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const handleRespond = useCallback(
         (response: { requestId: string; optionId?: string; text?: string }) => {
+            // Answering resumes the turn, which streams.
+            if (quotaBlockRef.current) return;
             setStreamError(null);
             rememberInputResponse(response);
             void respond(parseInputResponses([response]));
@@ -692,7 +699,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // Only the latest reply offers this, so it resends the user turn behind it
     // as a new turn; the earlier answer stays in the thread.
     const handleReloadMessage = useCallback(() => {
-        if (isBusyRef.current || outgoingRef.current || isWaitingOnInputRef.current) return;
+        if (isBusyRef.current || outgoingRef.current || isWaitingOnInputRef.current || quotaBlockRef.current) return;
         const turn = getRegenerateTurn(visibleMessagesRef.current);
         if (!turn) return;
         outgoingRef.current = true;
@@ -971,7 +978,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         onFollowingChange={setIsFollowingBottom}
                         onAskSelection={isReadOnly ? undefined : handleAskSelection}
                         onPreviewFile={embedded ? requestHostOpenFilePreview : undefined}
-                        readOnly={isTelegram}
+                        // Over quota, regenerate and question/approval answers would start a stream.
+                        readOnly={isTelegram || quotaBlock !== null}
                         // Match shared snapshots: no tool/reasoning chrome, day labels even for today.
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}
