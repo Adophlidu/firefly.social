@@ -112,7 +112,7 @@ const RedemptionHistory = memo(function RedemptionHistory() {
     }
 
     return (
-        <ul className="-mx-3 flex flex-col gap-0.5 pt-1">
+        <ul className="flex flex-col gap-0.5 pt-1">
             {data.map((item) => (
                 <RedemptionRow key={`${item.source}-${item.code ?? 'admin'}-${item.redeemedAt}`} item={item} />
             ))}
@@ -148,7 +148,7 @@ export const ChatRedeemCodeSettings = memo(function ChatRedeemCodeSettings({ onB
                     <Trans>Redemption history</Trans>
                 </h4>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto">
+            <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
                 <RedemptionHistory />
             </div>
         </div>
