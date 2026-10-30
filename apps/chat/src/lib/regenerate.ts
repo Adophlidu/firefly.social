@@ -4,10 +4,18 @@ import type { OptimisticUserFilePart } from '#/lib/chatReducer.js';
 
 type UserContent = Exclude<SendTurnInput['message'], string | undefined>;
 
+/** Rides along with the resend only; eve never persists client context. */
+export const REGENERATE_CLIENT_CONTEXT =
+    'The user asked to regenerate the previous reply. Answer their latest message again from scratch, without repeating or referring to your earlier answer to it.';
+
 export interface RegenerateTurn {
     readonly text: string;
     readonly files: readonly OptimisticUserFilePart[];
     readonly message: string | UserContent;
+    /** The turn being replaced, retired on the backend once the resend is accepted. */
+    readonly turnId: string | undefined;
+    /** The replaced user message and every message after it, hidden while the new reply streams. */
+    readonly hiddenIds: ReadonlySet<string>;
 }
 
 /**
@@ -15,7 +23,8 @@ export interface RegenerateTurn {
  * already carries any quote or context card, so it goes out verbatim.
  */
 export function getRegenerateTurn(messages: readonly EveMessage[]): RegenerateTurn | null {
-    const lastUser = messages.findLast((message) => message.role === 'user');
+    const lastUserIndex = messages.findLastIndex((message) => message.role === 'user');
+    const lastUser = messages[lastUserIndex];
     if (!lastUser) return null;
 
     const text = lastUser.parts
@@ -28,7 +37,11 @@ export function getRegenerateTurn(messages: readonly EveMessage[]): RegenerateTu
             : [],
     );
     if (!text && files.length === 0) return null;
-    if (files.length === 0) return { text, files, message: text };
+
+    const replaced = messages.slice(lastUserIndex);
+    const turnId = replaced.find((message) => message.metadata?.turnId)?.metadata?.turnId;
+    const hiddenIds = new Set(replaced.map((message) => message.id));
+    if (files.length === 0) return { text, files, message: text, turnId, hiddenIds };
 
     const content: UserContent = [];
     if (text) content.push({ type: 'text', text });
@@ -40,5 +53,5 @@ export function getRegenerateTurn(messages: readonly EveMessage[]): RegenerateTu
             ...(file.filename ? { filename: file.filename } : {}),
         });
     }
-    return { text, files, message: content };
+    return { text, files, message: content, turnId, hiddenIds };
 }

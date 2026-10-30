@@ -90,6 +90,16 @@ export interface FollowupSuggestionsResult {
     readonly source: 'generated' | 'cache' | 'pending';
 }
 
+/**
+ * Hides a turn a regenerate replaced from `/history`, shares and search. eve
+ * keeps it in durable history, so this is called once the resend is accepted.
+ */
+export function supersedeTurn(sessionId: string, turnId: string): Promise<{ turnId: string }> {
+    return apiFetch(`/api/sessions/${encodeURIComponent(sessionId)}/turns/${encodeURIComponent(turnId)}/supersede`, {
+        method: 'POST',
+    });
+}
+
 /** Up to three things the user could say next, for the chips under the last reply. */
 export function fetchFollowupSuggestions(sessionId: string): Promise<FollowupSuggestionsResult> {
     return apiFetch(`/api/sessions/${sessionId}/suggestions`, { method: 'POST' });

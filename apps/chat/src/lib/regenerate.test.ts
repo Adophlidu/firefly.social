@@ -3,12 +3,17 @@ import { describe, expect, it } from 'vitest';
 
 import { getRegenerateTurn } from '#/lib/regenerate.js';
 
-function user(id: string, parts: EveMessage['parts']): EveMessage {
-    return { id, role: 'user', parts };
+function user(id: string, parts: EveMessage['parts'], turnId?: string): EveMessage {
+    return { id, role: 'user', parts, ...(turnId ? { metadata: { turnId } } : {}) };
 }
 
-function assistant(id: string, text: string): EveMessage {
-    return { id, role: 'assistant', parts: [{ type: 'text', text, state: 'done' }] };
+function assistant(id: string, text: string, turnId?: string): EveMessage {
+    return {
+        id,
+        role: 'assistant',
+        parts: [{ type: 'text', text, state: 'done' }],
+        ...(turnId ? { metadata: { turnId } } : {}),
+    };
 }
 
 describe('getRegenerateTurn', () => {
@@ -20,7 +25,21 @@ describe('getRegenerateTurn', () => {
             assistant('a2', 'two'),
         ];
 
-        expect(getRegenerateTurn(messages)).toEqual({ text: 'second', files: [], message: 'second' });
+        expect(getRegenerateTurn(messages)).toMatchObject({ text: 'second', files: [], message: 'second' });
+    });
+
+    it('names the replaced turn and hides it, leaving earlier turns alone', () => {
+        const messages = [
+            user('u1', [{ type: 'text', text: 'first' }], 't1'),
+            assistant('a1', 'one', 't1'),
+            user('u2', [{ type: 'text', text: 'second' }]),
+            assistant('a2', 'two', 't2'),
+            assistant('a3', 'more', 't2'),
+        ];
+
+        const turn = getRegenerateTurn(messages);
+        expect(turn?.turnId).toBe('t2');
+        expect(turn?.hiddenIds).toEqual(new Set(['u2', 'a2', 'a3']));
     });
 
     it('carries image parts as file content', () => {

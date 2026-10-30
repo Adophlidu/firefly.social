@@ -42,7 +42,7 @@ import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
-import { type ChatSessionHistory, clearSession, compactSession, createShare } from '#/lib/api.js';
+import { type ChatSessionHistory, clearSession, compactSession, createShare, supersedeTurn } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import {
     buildAttachmentUserContent,
@@ -91,7 +91,7 @@ import {
 import { isAlreadyBlankChat } from '#/lib/newChat.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
 import { QuotaBlock, resolveQuotaBlock } from '#/lib/quotaBlock.js';
-import { getRegenerateTurn } from '#/lib/regenerate.js';
+import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
@@ -167,6 +167,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // A `/clear` whose `context.cleared` has not reached the store yet: hide
     // the turns it dropped and show the command in their place.
     const [localClear, setLocalClear] = useState<{ hiddenIds: ReadonlySet<string>; message: EveMessage } | null>(null);
+    // Turns a regenerate replaced; `/history` already leaves them out on reopen.
+    const [regeneratedIds, setRegeneratedIds] = useState<ReadonlySet<string>>(() => new Set());
     // A `/compact` whose `compaction.completed` has not reached the store yet.
     const [localCompact, setLocalCompact] = useState<{ knownIds: ReadonlySet<string>; message: EveMessage } | null>(
         null,
@@ -403,9 +405,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const quotaBlockRef = useRef(quotaBlock);
     quotaBlockRef.current = quotaBlock;
     const visibleMessages = useMemo(() => {
-        let next = messages;
+        let next = regeneratedIds.size ? messages.filter((message) => !regeneratedIds.has(message.id)) : messages;
         if (localClear) {
-            const kept = messages.filter((message) => !localClear.hiddenIds.has(message.id));
+            const kept = next.filter((message) => !localClear.hiddenIds.has(message.id));
             // Once the reducer has projected the clear itself, drop the stand-in.
             next = kept.some(isClearCommandMessage) ? kept : [localClear.message, ...kept];
         }
@@ -416,7 +418,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             (message) => isCompactCommandMessage(message) && !localCompact.knownIds.has(message.id),
         );
         return projected ? next : [...next, localCompact.message];
-    }, [localClear, localCompact, messages]);
+    }, [localClear, localCompact, messages, regeneratedIds]);
     const visibleMessagesRef = useRef(visibleMessages);
     visibleMessagesRef.current = visibleMessages;
     const pendingOutgoing = useMemo(() => pending.map(draftToPendingUserMessage), [pending]);
@@ -726,22 +728,33 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         [copyShareLink, effectiveSessionId, enqueueSnackbar, shareBusy, t],
     );
 
-    // Only the latest reply offers this, so it resends the user turn behind it
-    // as a new turn; the earlier answer stays in the thread.
+    // Only the latest reply offers this. eve cannot replace a turn, so the user
+    // message is resent as a new turn and the old one is hidden here and, once
+    // the resend is accepted, retired on the backend.
     const handleReloadMessage = useCallback(() => {
         if (isBusyRef.current || outgoingRef.current || isWaitingOnInputRef.current || quotaBlockRef.current) return;
+        const session = effectiveSessionId;
         const turn = getRegenerateTurn(visibleMessagesRef.current);
         if (!turn) return;
         outgoingRef.current = true;
         isBusyRef.current = true;
         setStreamError(null);
         setPendingOptimisticUserTurn(turn.files.length ? { text: turn.text, files: turn.files } : null);
-        void send(turn.message, { turnPolicy: 'queue' }).catch(() => {
-            outgoingRef.current = false;
-            isBusyRef.current = false;
-            setPendingOptimisticUserTurn(null);
-        });
-    }, [send]);
+        setRegeneratedIds((previous) => new Set([...previous, ...turn.hiddenIds]));
+        void send(turn.message, { turnPolicy: 'queue', clientContext: REGENERATE_CLIENT_CONTEXT }).then(
+            () => {
+                if (!session || !turn.turnId) return;
+                // Best effort: on failure the old turn only reappears after a reload.
+                void supersedeTurn(session, turn.turnId).catch(() => {});
+            },
+            () => {
+                outgoingRef.current = false;
+                isBusyRef.current = false;
+                setPendingOptimisticUserTurn(null);
+                setRegeneratedIds((previous) => new Set([...previous].filter((id) => !turn.hiddenIds.has(id))));
+            },
+        );
+    }, [effectiveSessionId, send]);
 
     const handleAskSelection = useCallback((text: string) => {
         setQuote(text);
