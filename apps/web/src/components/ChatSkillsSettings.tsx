@@ -1,6 +1,7 @@
 'use client';
 
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
@@ -9,6 +10,7 @@ import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useState } from 'react';
 
@@ -101,9 +103,14 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
     return (
         <>
             <div className="flex items-center gap-3">
-                <h3 className="shrink-0 text-base font-bold text-main">
-                    <Trans>Skills</Trans>
-                </h3>
+                <div className={cn('flex shrink-0 items-center', { '-ml-2 gap-1': tab === 'discover' })}>
+                    {tab === 'discover' ? (
+                        <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={() => setTab('yours')} />
+                    ) : null}
+                    <h3 className="text-base font-bold text-main">
+                        {tab === 'discover' ? <Trans>Discover skills</Trans> : <Trans>Skills</Trans>}
+                    </h3>
+                </div>
                 <div className="flex h-9 min-w-0 flex-1 items-center rounded-xl bg-lightBg px-3 text-main">
                     <SearchIcon width={18} height={18} className="shrink-0" />
                     <SearchInput
