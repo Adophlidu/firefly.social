@@ -180,7 +180,7 @@
         "core-js-compat": "^3.42.0",
         "dotenv": "^16.6.1",
         "esbuild": "^0.28.2",
-        "eslint-config-next": "16.4.2",
+        "eslint-config-next": "16.4.3",
         "jsdom": "^27.4.0",
         "mipd": "0.0.7",
         "postcss": "^8.5.30",
