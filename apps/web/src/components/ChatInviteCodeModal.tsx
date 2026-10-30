@@ -2,7 +2,6 @@
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
-import { QuestionCircleIcon } from '@dimensiondev/icons/QuestionCircleIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useId } from 'react';
@@ -84,21 +83,12 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
                             </span>
                         </>
                     ) : (
-                        <>
-                            <QuestionCircleIcon
-                                variant="filled"
-                                width={14}
-                                height={14}
-                                className="shrink-0 text-[#868f97]"
-                                aria-hidden
-                            />
-                            <span>
-                                <Trans>
-                                    Don&apos;t have an invite code?{' '}
-                                    <span className="text-[#9333ea]">Join the waitlist</span>
-                                </Trans>
-                            </span>
-                        </>
+                        <span>
+                            <Trans>
+                                Don&apos;t have an invite code?{' '}
+                                <span className="text-[#9333ea]">Join the waitlist</span>
+                            </Trans>
+                        </span>
                     )}
                 </button>
                 <p className="text-caption font-medium leading-[16.5px] text-second">
