@@ -142,7 +142,6 @@ export const ChatRedeemCodeSettings = memo(function ChatRedeemCodeSettings({ onB
                     onRedeemed={(result) => {
                         if (result.alreadyRedeemed) enqueueInfoMessage(t`You have already redeemed this invite code.`);
                         else enqueueSuccessMessage(t`Invite code redeemed.`);
-                        onBack();
                     }}
                 />
                 <h4 className="pt-6 text-sm font-bold text-main">

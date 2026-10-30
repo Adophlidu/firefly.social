@@ -37,7 +37,7 @@ describe('ChatRedeemCodeSettings', () => {
         return input;
     }
 
-    test('redeems a code, then goes back', async () => {
+    test('redeems a code and stays on the page', async () => {
         redeemCode.mockResolvedValueOnce({ alreadyRedeemed: false });
         const onBack = vi.fn();
         render(createElement(ChatRedeemCodeSettings, { onBack }));
@@ -46,23 +46,26 @@ describe('ChatRedeemCodeSettings', () => {
         expect(redeemCode).toHaveBeenCalledWith('A1B2C3');
         expect(toasts.enqueueSuccessMessage).toHaveBeenCalledWith('Invite code redeemed.');
         expect(input.value).toBe('');
-        expect(onBack).toHaveBeenCalled();
+        expect(onBack).not.toHaveBeenCalled();
     });
 
-    test('tells a repeat redemption apart', async () => {
+    test('tells a repeat redemption apart without leaving', async () => {
         redeemCode.mockResolvedValueOnce({ alreadyRedeemed: true });
-        render(createElement(ChatRedeemCodeSettings, { onBack: vi.fn() }));
-
-        await submit('a1b2c3');
-        expect(toasts.enqueueInfoMessage).toHaveBeenCalledWith('You have already redeemed this invite code.');
-    });
-
-    test('stays on the page when the redemption fails', async () => {
-        redeemCode.mockResolvedValueOnce(null);
         const onBack = vi.fn();
         render(createElement(ChatRedeemCodeSettings, { onBack }));
 
         await submit('a1b2c3');
+        expect(toasts.enqueueInfoMessage).toHaveBeenCalledWith('You have already redeemed this invite code.');
+        expect(onBack).not.toHaveBeenCalled();
+    });
+
+    test('keeps the input and stays on the page when the redemption fails', async () => {
+        redeemCode.mockResolvedValueOnce(null);
+        const onBack = vi.fn();
+        render(createElement(ChatRedeemCodeSettings, { onBack }));
+
+        const input = await submit('a1b2c3');
+        expect(input.value).toBe('A1B2C3');
         expect(onBack).not.toHaveBeenCalled();
     });
 });
