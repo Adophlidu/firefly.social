@@ -5,7 +5,6 @@ import { resolveUsageCheck, type UsageCheckTrigger } from '@dimensiondev/ai-quot
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
-import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
@@ -35,7 +34,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
-import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
+import { MessageList } from '#/components/MessageList.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
 import { EVE_HOST } from '#/constants.js';
@@ -178,7 +177,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const [localCompact, setLocalCompact] = useState<{ knownIds: ReadonlySet<string>; message: EveMessage } | null>(
         null,
     );
-    const [isFollowingBottom, setIsFollowingBottom] = useState(true);
     // `'all'` = header share; a turn id = that assistant message's share.
     const [shareBusy, setShareBusy] = useState<'all' | string | null>(null);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() => {
@@ -187,7 +185,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         return sessionId ? getStoredModelId(sessionId, undefined, preferred) : preferred;
     });
     const textareaRef = useRef<HTMLTextAreaElement>(null);
-    const messageListRef = useRef<MessageListHandle>(null);
     const attachmentsRef = useRef(attachments);
     attachmentsRef.current = attachments;
     const createdUrlsRef = useRef(new Set<string>());
@@ -1087,7 +1084,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
                 {hasMessages ? (
                     <MessageList
-                        ref={messageListRef}
                         messages={displayMessages}
                         events={displayThread.events}
                         status={status}
@@ -1101,7 +1097,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         sessionId={effectiveSessionId}
                         onSendFollowup={isReadOnly || quotaBlock ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}
-                        onFollowingChange={setIsFollowingBottom}
                         onAskSelection={isReadOnly ? undefined : handleAskSelection}
                         onPreviewFile={embedded ? requestHostOpenFilePreview : undefined}
                         // Over quota, regenerate and question/approval answers would start a stream.
@@ -1109,6 +1104,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         // Match shared snapshots: no tool/reasoning chrome, day labels even for today.
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}
+                        enableScrollToBottom={!isReadOnly}
                         className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                     />
                 ) : null}
@@ -1120,17 +1116,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         'flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-24': !hasMessages,
                     })}
                 >
-                    {hasMessages ? (
-                        !isReadOnly && !isFollowingBottom ? (
-                            <IconButton
-                                icon={ArrowDownIcon}
-                                label={t`Scroll to bottom`}
-                                shape="circle"
-                                className="absolute bottom-full left-1/2 z-10 mb-3 -translate-x-1/2 border border-line bg-primaryBottom text-main shadow-popover"
-                                onClick={() => messageListRef.current?.scrollToBottom()}
-                            />
-                        ) : null
-                    ) : (
+                    {hasMessages ? null : (
                         <h1 className="mb-5 text-center font-inter text-[32px] font-bold leading-tight -tracking-wide text-main md:text-[44px]">
                             <Trans>Web3, answered.</Trans>
                         </h1>

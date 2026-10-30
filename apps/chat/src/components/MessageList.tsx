@@ -3,22 +3,23 @@
 import '@dimensiondev/ui/ThinkingIndicator.css';
 
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
+import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { MessageQuickNav } from '@dimensiondev/ui/MessageQuickNav';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { cn } from '@dimensiondev/utils/cn';
+import { useLingui } from '@lingui/react/macro';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import type { UseEveAgentStatus } from 'eve/react';
 import {
     type ComponentProps,
     Fragment,
     memo,
-    type Ref,
     useCallback,
     useEffect,
-    useImperativeHandle,
     useLayoutEffect,
     useMemo,
     useRef,
@@ -43,10 +44,6 @@ import {
 const FOLLOW_THRESHOLD_PX = 80;
 const ACTIVE_TURN_MARKER_PX = 96;
 
-export interface MessageListHandle {
-    scrollToBottom: () => void;
-}
-
 interface MessageListProps {
     messages: readonly EveMessage[];
     events?: readonly MessageStreamEvent[];
@@ -67,7 +64,6 @@ interface MessageListProps {
     onSendFollowup?: (text: string) => void;
     /** Opens the credential form from a bind card. */
     onBindCredential?: (name: string, resumeCallback: string | undefined) => void;
-    onFollowingChange?: (following: boolean) => void;
     /** Quotes text selected in an assistant reply into the composer; omit to turn it off (e.g. an archived thread). */
     onAskSelection?: (text: string) => void;
     /** Previews a file the user attached; omit to leave attachments inert (e.g. not embedded). */
@@ -81,8 +77,12 @@ interface MessageListProps {
      * Later days still get a separator when the calendar day changes (same as live chat).
      */
     showTodayTimeSeparators?: boolean;
+    /**
+     * Shows a jump-to-tail control when the user scrolls away from the bottom.
+     * Lives as a MessageList overlay so scrolling message content cannot paint through it.
+     */
+    enableScrollToBottom?: boolean;
     className?: string;
-    ref?: Ref<MessageListHandle>;
 }
 
 export const MessageList = memo(function MessageList({
@@ -98,15 +98,15 @@ export const MessageList = memo(function MessageList({
     sessionId = null,
     onSendFollowup,
     onBindCredential,
-    onFollowingChange,
     onAskSelection,
     onPreviewFile,
     readOnly = false,
     hideActivityChrome = false,
     showTodayTimeSeparators = false,
+    enableScrollToBottom = false,
     className,
-    ref,
 }: MessageListProps) {
+    const { t } = useLingui();
     const containerRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
     const lastUserMessageRef = useRef<HTMLDivElement>(null);
@@ -114,14 +114,13 @@ export const MessageList = memo(function MessageList({
     const followingRef = useRef(true);
     const programmaticScrollRef = useRef(false);
     const userScrollingRef = useRef(false);
-    const onFollowingChangeRef = useRef(onFollowingChange);
-    onFollowingChangeRef.current = onFollowingChange;
     const userTurns = useMemo(() => getUserTurns(messages), [messages]);
     const userMessageCount = userTurns.length;
     const prevUserMessageCount = useRef(userMessageCount);
     const [threadSize, setThreadSize] = useState({ contentHeight: 0, viewportHeight: 0 });
     const showQuickNav = shouldShowQuickNav(userMessageCount, threadSize.contentHeight, threadSize.viewportHeight);
     const [activeTurnIndex, setActiveTurnIndex] = useState(0);
+    const [isFollowingBottom, setIsFollowingBottom] = useState(true);
     const jumpingRef = useRef(false);
     // Expand/collapse (Worked, tool rows) grows content in place. Skip the
     // follow-pin for that resize so the row opens downward instead of the tail
@@ -135,7 +134,7 @@ export const MessageList = memo(function MessageList({
     const syncFollowing = useCallback((next: boolean) => {
         if (followingRef.current === next) return;
         followingRef.current = next;
-        onFollowingChangeRef.current?.(next);
+        setIsFollowingBottom(next);
     }, []);
 
     const lastMessage = messages.at(-1);
@@ -160,8 +159,6 @@ export const MessageList = memo(function MessageList({
         programmaticScrollRef.current = true;
         container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
     }, [syncFollowing]);
-
-    useImperativeHandle(ref, () => ({ scrollToBottom }), [scrollToBottom]);
 
     const syncActiveTurn = useThrottledCallback(() => {
         if (jumpingRef.current) return;
@@ -229,10 +226,6 @@ export const MessageList = memo(function MessageList({
         },
         [syncFollowing],
     );
-
-    useEffect(() => {
-        onFollowingChangeRef.current?.(followingRef.current);
-    }, []);
 
     useEffect(() => {
         const container = containerRef.current;
@@ -456,6 +449,15 @@ export const MessageList = memo(function MessageList({
             {onAskSelection ? <SelectionAskButton containerRef={containerRef} onAsk={onAskSelection} /> : null}
             {showQuickNav ? (
                 <MessageQuickNav turns={userTurns} activeIndex={clampedActiveIndex} onJump={handleJumpToTurn} />
+            ) : null}
+            {enableScrollToBottom && !isFollowingBottom ? (
+                <IconButton
+                    icon={ArrowDownIcon}
+                    label={t`Scroll to bottom`}
+                    shape="circle"
+                    className="absolute bottom-3 left-1/2 z-20 -translate-x-1/2 border border-line bg-primaryBottom text-main shadow-popover"
+                    onClick={scrollToBottom}
+                />
             ) : null}
         </div>
     );
