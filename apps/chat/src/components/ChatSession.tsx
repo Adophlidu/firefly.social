@@ -95,6 +95,7 @@ import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.j
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
+import { hasFinishedShareableTurn } from '#/lib/shareableTurns.js';
 import { buildPublicShareUrl } from '#/lib/shareUrl.js';
 import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
 import { takeUsageWarning } from '#/lib/usageWarning.js';
@@ -395,6 +396,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     }, [embedded, effectiveSessionId, isBusy]);
 
     const turnFailure = useMemo(() => findTrailingTurnFailure(streamEvents), [streamEvents]);
+    // Share snapshots only finished turns; sessionId alone arrives mid-stream.
+    const canShare = useMemo(
+        () => Boolean(effectiveSessionId) && hasFinishedShareableTurn(streamEvents),
+        [effectiveSessionId, streamEvents],
+    );
     const displayError = (agent.status === 'error' ? agent.error : undefined) ?? streamError ?? turnFailure;
     const quotaErrorBlock = resolveQuotaBlock(displayError);
     quotaErrorRef.current = quotaErrorBlock ? displayError : undefined;
@@ -794,7 +800,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const handleShare = () => {
         const session = effectiveSessionId;
-        if (!session || shareBusy !== null) return;
+        if (!session || !canShare || shareBusy !== null) return;
         setShareBusy('all');
         void copyShareLink(session)
             .catch(() => {
@@ -986,7 +992,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                     label={t`Share`}
                                     className="text-main"
                                     loading={shareBusy === 'all'}
-                                    disabled={!effectiveSessionId || shareBusy !== null}
+                                    disabled={!canShare || shareBusy !== null}
                                     onClick={handleShare}
                                 />
                             )}
