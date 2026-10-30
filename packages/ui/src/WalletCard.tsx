@@ -6,10 +6,10 @@ import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { cn } from '@dimensiondev/utils/cn';
-import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLAttributes, memo, useEffect, useState } from 'react';
 
+import { LocalPrice } from '#/LocalPrice.js';
 import type { WalletCardData, WalletCardTarget, WalletConnectionPlatform } from '#/walletCardData.js';
 import { fetchWalletCard } from '#/walletCardFetch.js';
 
@@ -143,7 +143,7 @@ export const WalletCard = memo(function WalletCard({
                             <Trans>Net worth</Trans>
                         </span>
                         <span className="text-main text-sm font-medium tabular-nums leading-5">
-                            {formatMarketCap(data.netWorthUsd, 1, '$')}
+                            <LocalPrice usd={data.netWorthUsd} compact digits={1} />
                         </span>
                     </div>
                 ) : null}

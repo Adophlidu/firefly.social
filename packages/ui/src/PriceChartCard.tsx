@@ -5,11 +5,11 @@ import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { cn } from '@dimensiondev/utils/cn';
-import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLAttributes, lazy, memo, type ReactNode, Suspense, useCallback, useEffect, useState } from 'react';
 
+import { LocalPrice } from '#/LocalPrice.js';
 import { fetchPriceChartSeries, fetchPriceChartTokenLogo } from '#/priceChartFetch.js';
 import {
     isPriceChartRange,
@@ -202,8 +202,8 @@ export const PriceChartCard = memo(function PriceChartCard({
         hoverRecord && records.some((record) => record.date === hoverRecord.date) ? hoverRecord : undefined;
     const isUp = isPriceSeriesUp(records, activeHover);
     const resolvedChange = priceSeriesChangePercent(records, activeHover) ?? changePercent;
-    const resolvedPrice = price ?? (records.length ? (formatPrice(records[records.length - 1]?.value) ?? '-') : '-');
-    const displayPrice = activeHover ? (formatPrice(activeHover.value) ?? resolvedPrice) : resolvedPrice;
+    // A caller-formatted `price` is shown as given; amounts known as numbers follow the reader's currency.
+    const displayUsd = activeHover?.value ?? (price === undefined ? records[records.length - 1]?.value : undefined);
     const error = errorProp ?? (shouldFetch && fetched.error);
     const empty = emptyProp ?? (!pending && !error && records.length === 0);
     const showRanges = ranges.length > 0 && (shouldFetch || rangeProp !== undefined || rangesProp !== undefined);
@@ -248,7 +248,13 @@ export const PriceChartCard = memo(function PriceChartCard({
                         priceTrend === 'up' ? 'text-success' : priceTrend === 'down' ? 'text-fail' : null,
                     )}
                 >
-                    $<ShrankPrice shrank={displayPrice} />
+                    {displayUsd !== undefined ? (
+                        <LocalPrice usd={displayUsd} />
+                    ) : (
+                        <>
+                            $<ShrankPrice shrank={price ?? '-'} />
+                        </>
+                    )}
                 </div>
                 <div className="flex min-h-[22.5px] items-center">
                     {isUp === undefined ? null : (

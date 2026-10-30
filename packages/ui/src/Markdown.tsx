@@ -27,11 +27,13 @@ import { parseFireflyLinkUrl } from '#/fireflyLinkData.js';
 import { isolateFireflyUiComments, splitMarkdownWithClientTools } from '#/fireflyUi.js';
 import { IncrementalMarkdownParser } from '#/incrementalMarkdown.js';
 import { rewriteInlineFootnotes } from '#/inlineFootnotes.js';
+import { MarkdownPrice } from '#/LocalPrice.js';
 import { LocalTime } from '#/LocalTime.js';
 import css from '#/Markdown.module.css';
 import { handleMarkdownFragmentClick } from '#/markdownFragmentScroll.js';
 import { MarkdownLink, type MarkdownLinkProps } from '#/MarkdownLink.js';
 import { inlineCodeHttpUrl, remoteImageUrl, sanitizeUrl } from '#/markdownSafeUrl.js';
+import { remarkPriceTags } from '#/priceTags.js';
 import { rewriteSearchCitations, type SearchCitationSource } from '#/searchCitations.js';
 import { SocialEntityHoverContext } from '#/SocialEntityHoverContext.js';
 import { EMPTY_SOCIAL_ENTITY_HOVER_INDEX, indexSocialEntityCards } from '#/socialEntityHoverIndex.js';
@@ -57,7 +59,7 @@ export interface MarkdownProps {
     fireflyLinks?: boolean;
 }
 
-const REMARK_PLUGINS = [remarkGfm, remarkCjkFriendlyStrong, remarkTimeTags];
+const REMARK_PLUGINS = [remarkGfm, remarkCjkFriendlyStrong, remarkTimeTags, remarkPriceTags];
 const REHYPE_HIGHLIGHT = [rehypeHighlight];
 
 const LinkComponentContext = createContext<ComponentType<MarkdownLinkProps>>(MarkdownLink);
@@ -221,7 +223,7 @@ function SettledPre(props: MarkdownElement<'pre'>) {
 }
 
 function createComponents(pre: NonNullable<Components['pre']>): Components {
-    return { table: Table, a: Anchor, img: Image, code: Code, pre, time: LocalTime };
+    return { table: Table, a: Anchor, img: Image, code: Code, pre, time: LocalTime, data: MarkdownPrice };
 }
 
 const STREAMING_COMPONENTS = createComponents(StreamingPre);

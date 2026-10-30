@@ -4,13 +4,11 @@ import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { cn } from '@dimensiondev/utils/cn';
-import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
-import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLAttributes, memo, type ReactNode, useEffect, useState } from 'react';
 
+import { LocalPrice } from '#/LocalPrice.js';
 import type { TokenCardData, TokenCardTarget } from '#/tokenCardData.js';
 import { fetchTokenCard } from '#/tokenCardFetch.js';
 
@@ -60,7 +58,7 @@ function TokenLogo({ src, symbol }: { src?: string; symbol: string }) {
     );
 }
 
-function Stat({ label, value }: { label: ReactNode; value: string }) {
+function Stat({ label, value }: { label: ReactNode; value: ReactNode }) {
     return (
         <div className="flex min-w-0 flex-col gap-0.5">
             <span className="text-second truncate text-xs leading-4">{label}</span>
@@ -153,7 +151,6 @@ export const TokenCard = memo(function TokenCard({
     }
 
     const isUp = data.changePercent24h !== undefined ? data.changePercent24h >= 0 : undefined;
-    const price = data.priceUsd !== undefined ? (formatPrice(data.priceUsd) ?? '-') : '-';
 
     return (
         <CardSurface {...rest} href={data.href} className={shellClass}>
@@ -174,7 +171,7 @@ export const TokenCard = memo(function TokenCard({
 
             <div className="mt-3 flex items-center gap-2">
                 <span className="text-main text-2xl font-bold leading-7">
-                    $<ShrankPrice shrank={price} />
+                    {data.priceUsd !== undefined ? <LocalPrice usd={data.priceUsd} /> : '$-'}
                 </span>
                 {isUp === undefined ? null : (
                     <span className={cn('flex items-center text-sm font-medium', isUp ? 'text-success' : 'text-fail')}>
@@ -187,12 +184,15 @@ export const TokenCard = memo(function TokenCard({
             {data.marketCapUsd !== undefined || data.volume24hUsd !== undefined || data.fdvUsd !== undefined ? (
                 <div className="mt-3 flex gap-6">
                     {data.marketCapUsd !== undefined ? (
-                        <Stat label={<Trans>Market Cap</Trans>} value={formatMarketCap(data.marketCapUsd, 2, '$')} />
+                        <Stat
+                            label={<Trans>Market Cap</Trans>}
+                            value={<LocalPrice usd={data.marketCapUsd} compact />}
+                        />
                     ) : data.fdvUsd !== undefined ? (
-                        <Stat label={<Trans>FDV</Trans>} value={formatMarketCap(data.fdvUsd, 2, '$')} />
+                        <Stat label={<Trans>FDV</Trans>} value={<LocalPrice usd={data.fdvUsd} compact />} />
                     ) : null}
                     {data.volume24hUsd !== undefined ? (
-                        <Stat label={<Trans>24h Vol</Trans>} value={formatMarketCap(data.volume24hUsd, 2, '$')} />
+                        <Stat label={<Trans>24h Vol</Trans>} value={<LocalPrice usd={data.volume24hUsd} compact />} />
                     ) : null}
                 </div>
             ) : null}
