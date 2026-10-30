@@ -1,5 +1,6 @@
 import {
     isAllowedSandboxPreviewUrl,
+    isDirectoryListingHtml,
     isSandboxPreviewGone,
     sandboxPreviewContentType,
     sandboxPreviewFileName,
@@ -7,6 +8,8 @@ import {
 } from '#/lib/sandboxPreview.js';
 
 const MAX_REDIRECTS = 5;
+/** A listing's `<title>` sits in the first few hundred bytes; never read a whole page. */
+const LISTING_SNIFF_BYTES = 4096;
 
 /** Browsers only reach this from our own pages; a cross-site caller is a hotlink or a lure. */
 function isCrossSiteRequest(request: Request): boolean {
@@ -24,6 +27,7 @@ export async function GET(request: Request) {
     }
 
     if (params.get('download') === '1') return proxy(url, 'attachment');
+    if (params.get('listing') === '1') return Response.json({ listing: await sniffDirectoryListing(url) });
     if (params.get('inline') === '1') {
         // Inline responses render on our origin, so only PDFs (forced type, no scripts) qualify.
         if (sandboxPreviewKind(url) !== 'pdf') return Response.json({ expired: false }, { status: 400 });
@@ -66,6 +70,30 @@ async function proxy(url: string, disposition: 'attachment' | 'inline') {
         });
     } catch {
         return Response.json({ expired: false }, { status: 502 });
+    }
+}
+
+async function sniffDirectoryListing(url: string): Promise<boolean> {
+    try {
+        const response = await fetchFollowingAllowedRedirects(url, AbortSignal.timeout(8000));
+        if (!response?.ok || !response.body) {
+            await response?.body?.cancel();
+            return false;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let head = '';
+        while (head.length < LISTING_SNIFF_BYTES) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            head += decoder.decode(value, { stream: true });
+        }
+
+        await reader.cancel();
+        return isDirectoryListingHtml(head);
+    } catch {
+        return false;
     }
 }
 

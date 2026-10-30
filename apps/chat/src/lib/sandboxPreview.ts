@@ -119,6 +119,23 @@ export function sandboxPreviewContentType(url: string, fromResponse?: string | n
 
 const FILE_EXT = /\.[a-z0-9]+$/i;
 
+/** Titles of the file lists that `python -m http.server`, `serve`, nginx and Apache generate for a folder. */
+const DIRECTORY_LISTING_TITLE = /<title>\s*(?:Directory listing for|Index of|Files within)\s/i;
+
+export function isDirectoryListingHtml(html: string): boolean {
+    return DIRECTORY_LISTING_TITLE.test(html);
+}
+
+/** True when the URL names a folder (the root included), which the server may answer with a file list. */
+export function sandboxPreviewMayBeDirectory(url: string): boolean {
+    try {
+        const segment = new URL(url).pathname.replace(/\/+$/, '').split('/').pop() ?? '';
+        return !segment.includes('.');
+    } catch {
+        return false;
+    }
+}
+
 /** Safe download filename. Roots become `index.html` unless a display title is given. */
 export function sandboxPreviewFileName(url: string, title = 'index.html'): string {
     const fromPath = sandboxPreviewPageName(url);

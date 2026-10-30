@@ -9,11 +9,12 @@ import { requestHostOpenMediaViewer } from '#/lib/iframeBridge.js';
 import {
     type SandboxPreview,
     sandboxPreviewKind,
+    sandboxPreviewMayBeDirectory,
     sandboxPreviewOpensInPane,
     sandboxPreviewPageName,
 } from '#/lib/sandboxPreview.js';
 import { downloadSandboxPreview } from '#/lib/sandboxPreviewDownload.js';
-import { fetchSandboxPreviewLiveness } from '#/lib/sandboxPreviewLiveness.js';
+import { fetchSandboxPreviewIsDirectoryListing, fetchSandboxPreviewLiveness } from '#/lib/sandboxPreviewLiveness.js';
 
 const autoOpenedUrls = new Set<string>();
 
@@ -40,7 +41,15 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
         if (!sandboxPreviewOpensInPane(kind)) return;
         autoOpenedRef.current = true;
         autoOpenedUrls.add(url);
-        requestHostOpenMediaViewer(url, pageName);
+        if (kind !== 'html' || !sandboxPreviewMayBeDirectory(url)) {
+            requestHostOpenMediaViewer(url, pageName);
+            return;
+        }
+        // A folder URL (often the bare sandbox root) may only serve the server's file list, e.g. an empty
+        // "Directory listing for /" before the agent has written anything; leave that one to a click.
+        void fetchSandboxPreviewIsDirectoryListing(url).then((listing) => {
+            if (!listing) requestHostOpenMediaViewer(url, pageName);
+        });
     }, [autoOpen, kind, pageName, previewExpired, url]);
 
     const openPreview = () => {

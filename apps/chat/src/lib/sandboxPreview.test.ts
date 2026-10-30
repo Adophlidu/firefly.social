@@ -5,17 +5,23 @@ import {
     collectSandboxPreviews,
     extractSandboxPreview,
     isAllowedSandboxPreviewUrl,
+    isDirectoryListingHtml,
     isSandboxPreviewExpired,
     isSandboxPreviewGone,
     latestSandboxPreview,
     sandboxPreviewContentType,
     sandboxPreviewFileName,
     sandboxPreviewKind,
+    sandboxPreviewMayBeDirectory,
     sandboxPreviewOpensInPane,
     sandboxPreviewPageName,
 } from '#/lib/sandboxPreview.js';
 import { downloadSandboxPreview } from '#/lib/sandboxPreviewDownload.js';
-import { fetchSandboxPreviewLiveness, resetSandboxPreviewLivenessCache } from '#/lib/sandboxPreviewLiveness.js';
+import {
+    fetchSandboxPreviewIsDirectoryListing,
+    fetchSandboxPreviewLiveness,
+    resetSandboxPreviewLivenessCache,
+} from '#/lib/sandboxPreviewLiveness.js';
 
 describe('extractSandboxPreview url parsing', () => {
     it('reads a bare URL string output', () => {
@@ -302,6 +308,60 @@ describe('fetchSandboxPreviewLiveness', () => {
         expect(await fetchSandboxPreviewLiveness(url)).toBe('live');
         expect(await fetchSandboxPreviewLiveness(url)).toBe('expired');
         expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+});
+
+describe('sandboxPreviewMayBeDirectory', () => {
+    it('treats the root and extensionless paths as folders', () => {
+        expect(sandboxPreviewMayBeDirectory('https://sb-1.vercel.run')).toBe(true);
+        expect(sandboxPreviewMayBeDirectory('https://sb-1.vercel.run/')).toBe(true);
+        expect(sandboxPreviewMayBeDirectory('https://sb-1.vercel.run/reports/')).toBe(true);
+    });
+
+    it('treats paths with a file extension as files', () => {
+        expect(sandboxPreviewMayBeDirectory('https://sb-1.vercel.run/index.html')).toBe(false);
+        expect(sandboxPreviewMayBeDirectory('https://sb-1.vercel.run/report.pdf')).toBe(false);
+    });
+});
+
+describe('isDirectoryListingHtml', () => {
+    it('recognizes generated file lists', () => {
+        expect(isDirectoryListingHtml('<html><head><title>Directory listing for /</title></head>')).toBe(true);
+        expect(isDirectoryListingHtml('<title>Index of /</title>')).toBe(true);
+        expect(isDirectoryListingHtml('<title>Files within /</title>')).toBe(true);
+    });
+
+    it('does not match an ordinary page', () => {
+        expect(isDirectoryListingHtml('<title>Hyperliquid whales</title><h1>Index of tokens</h1>')).toBe(false);
+    });
+});
+
+describe('fetchSandboxPreviewIsDirectoryListing', () => {
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    it('reads the listing flag from the API', async () => {
+        const fetchMock = vi.fn(async () => ({ ok: true, json: async () => ({ listing: true }) }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        expect(await fetchSandboxPreviewIsDirectoryListing('https://sb-1.vercel.run')).toBe(true);
+        expect(fetchMock).toHaveBeenCalledWith(
+            `/chat-iframe/api/sandbox-preview?${new URLSearchParams({ url: 'https://sb-1.vercel.run', listing: '1' })}`,
+        );
+    });
+
+    it('counts failures and foreign hosts as a page', async () => {
+        const fetchMock = vi
+            .fn()
+            .mockResolvedValueOnce({ ok: false, json: async () => ({ listing: true }) })
+            .mockRejectedValueOnce(new Error('offline'));
+        vi.stubGlobal('fetch', fetchMock);
+
+        expect(await fetchSandboxPreviewIsDirectoryListing('https://sb-1.vercel.run')).toBe(false);
+        expect(await fetchSandboxPreviewIsDirectoryListing('https://sb-1.vercel.run')).toBe(false);
+        expect(await fetchSandboxPreviewIsDirectoryListing('https://example.com')).toBe(false);
+        expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 });
 

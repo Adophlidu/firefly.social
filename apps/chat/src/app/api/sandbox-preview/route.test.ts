@@ -99,6 +99,35 @@ describe('sandbox-preview route', () => {
         expect(response.status).toBe(400);
     });
 
+    it('flags a generated directory listing', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi
+                .fn()
+                .mockResolvedValueOnce(new Response('<title>Directory listing for /</title><hr><ul></ul><hr>'))
+                .mockResolvedValueOnce(new Response('<title>Whales</title>')),
+        );
+        const listing = await GET(request({ url: 'https://sb-1.vercel.run/', listing: '1' }));
+        expect(await listing.json()).toEqual({ listing: true });
+        const page = await GET(request({ url: 'https://sb-1.vercel.run/', listing: '1' }));
+        expect(await page.json()).toEqual({ listing: false });
+    });
+
+    it('does not flag a missing or off-allowlist preview as a listing', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi
+                .fn()
+                .mockResolvedValueOnce(new Response('<title>Index of /</title>', { status: 404 }))
+                .mockResolvedValueOnce(redirect('https://evil.example/')),
+        );
+
+        for (let i = 0; i < 2; i += 1) {
+            const response = await GET(request({ url: 'https://sb-1.vercel.run/', listing: '1' }));
+            expect(await response.json()).toEqual({ listing: false });
+        }
+    });
+
     it('sandboxes downloads', async () => {
         mockUpstream('text/html');
         const response = await GET(request({ url: 'https://sb-1.vercel.run/', download: '1' }));

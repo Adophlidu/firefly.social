@@ -53,3 +53,21 @@ export function fetchSandboxPreviewLiveness(url: string): Promise<SandboxPreview
     inflight.set(url, request);
     return request;
 }
+
+/**
+ * Whether a folder-style preview URL serves the sandbox server's generated
+ * file list instead of a page. Failed lookups count as a page.
+ */
+export async function fetchSandboxPreviewIsDirectoryListing(url: string): Promise<boolean> {
+    if (!isAllowedSandboxPreviewUrl(url)) return false;
+
+    try {
+        const endpoint = `/chat-iframe/api/sandbox-preview?${new URLSearchParams({ url, listing: '1' })}`;
+        const response = await fetch(endpoint);
+        if (!response.ok) return false;
+        const json: unknown = await response.json();
+        return typeof json === 'object' && json !== null && (json as { listing?: unknown }).listing === true;
+    } catch {
+        return false;
+    }
+}
