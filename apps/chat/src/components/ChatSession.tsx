@@ -37,6 +37,7 @@ import { MessageList, type MessageListHandle } from '#/components/MessageList.js
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
 import { EVE_HOST } from '#/constants.js';
+import { useComposerDraft } from '#/hooks/useComposerDraft.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSendQueue } from '#/hooks/useSendQueue.js';
@@ -56,6 +57,7 @@ import {
     isCompactCommandMessage,
     localCompactCommandMessageId,
 } from '#/lib/compactCommand.js';
+import { getComposerDraftKey } from '#/lib/composerDraft.js';
 import {
     isEmbedded,
     isHostAiQuotaMessage,
@@ -486,6 +488,32 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // requestHostOpenHistory's doc comment). A standalone (non-embedded) load
     // has no host to ask, so it keeps this app's own ChatHistoryPanel.
     const openHistory = embedded ? requestHostOpenHistory : () => setIsHistoryOpen(true);
+
+    useComposerDraft({
+        draftKey: getComposerDraftKey(sessionId),
+        enabled: !isReadOnly,
+        textDraft: { text: value, quote, contextCard },
+        attachments,
+        // Something typed or handed over by the host before the restore wins.
+        onRestoreText: (draft) => {
+            if (value || quote || contextCard) return;
+            setValue(draft.text);
+            setQuote(draft.quote);
+            setContextCard(draft.contextCard);
+        },
+        onRestoreAttachments: (files) => {
+            if (attachmentsRef.current.length) {
+                for (const file of files) URL.revokeObjectURL(file.previewUrl);
+
+                return;
+            }
+
+            for (const file of files) createdUrlsRef.current.add(file.previewUrl);
+
+            attachmentsRef.current = files;
+            setAttachments(files);
+        },
+    });
 
     const handleAddFiles = useCallback(
         async (incoming: readonly File[]) => {
