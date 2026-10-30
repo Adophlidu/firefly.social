@@ -4,11 +4,12 @@ import { envs } from '@dimensiondev/envs/web';
 
 import { settings } from '#/settings/index.js';
 
-// Routed through apps/web's own /api/chat/sessions/* proxy (apps/web/src/app/api/chat/sessions/)
-// rather than fetching the eve backend directly: a direct browser->EVE_HOST call from this
-// app's origin hits the same CORS wall apps/chat already has, and unlike apps/chat this app
-// isn't reverse-proxied same-origin with the backend anywhere. The proxy route re-forwards
-// this same Authorization header server-side, where CORS doesn't apply.
+// Same browser→eve path as EveApi / apps/chat (CORS allows this origin). The old
+// `/api/chat/*` server proxy re-forged Origin and often arrived at eve without a
+// usable Authorization header, which made archived/shared lists 401 while
+// usage/memories (direct) still worked.
+
+const EVE_HOST = process.env.NEXT_PUBLIC_EVE_HOST ?? 'https://dev-agent.firefly.land';
 
 // A separate client instance from apps/chat's own (and from apps/web's SessionHolder),
 // same pattern already used there: `mode: 'web'` reads the shared `firefly-state`
@@ -43,7 +44,7 @@ type ApiResult<T> = { ok: true } & T;
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     const headers = await getChatAuthHeaders();
-    const response = await fetch(`/api/chat${path}`, {
+    const response = await fetch(`${EVE_HOST}/api${path}`, {
         ...init,
         headers: { ...headers, ...init?.headers, ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },
     });
