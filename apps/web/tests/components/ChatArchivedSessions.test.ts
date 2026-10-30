@@ -44,6 +44,9 @@ vi.mock('@dimensiondev/ui/ChatHistorySessionRow', () => ({
         ),
 }));
 vi.mock('#/libs/ChatSessionsApi.js', () => ({ listChatSessions, deleteChatSession, updateChatSession }));
+vi.mock('#/controllers/openConfirmModal.js', () => ({
+    openAndWaitForCloseConfirmModal: vi.fn(async () => true),
+}));
 
 function row(sessionId: string, title: string): ChatSessionRow {
     return {
@@ -90,7 +93,7 @@ describe('ChatArchivedSessions', () => {
         await screen.findByRole('button', { name: 'Old thread' });
         fireEvent.click(screen.getAllByRole('button', { name: 'Delete' })[0]!);
 
-        expect(deleteChatSession).toHaveBeenCalledWith('a');
+        await waitFor(() => expect(deleteChatSession).toHaveBeenCalledWith('a'));
         expect(onDelete).toHaveBeenCalledWith('a');
         await waitFor(() => expect(screen.queryByRole('button', { name: 'Old thread' })).toBeNull());
         expect(

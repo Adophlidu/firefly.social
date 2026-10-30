@@ -8,16 +8,59 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
-import { getAiQuota } from '#/providers/firefly/agent/AiQuotaApi.js';
 
-const { state } = vi.hoisted(() => ({
-    state: {
+const { state, getQuota, listeners, getSnapshot, resetSnapshot } = vi.hoisted(() => {
+    const state = {
         isProduction: true,
         chat: 'enabled',
         isLogin: false,
         totalCredits: '0',
-    },
-}));
+    };
+    const listeners = new Set<() => void>();
+    type Snapshot = {
+        quota: { totalCredits: string; remainingCredits: string; usedCredits: string } | null;
+        redemptions: null;
+        error: null;
+        isLoading: boolean;
+        quotaUpdatedAt: number | null;
+        redemptionsUpdatedAt: null;
+    };
+    let snapshot: Snapshot = {
+        quota: null,
+        redemptions: null,
+        error: null,
+        isLoading: false,
+        quotaUpdatedAt: null,
+        redemptionsUpdatedAt: null,
+    };
+    const getSnapshot = () => snapshot;
+    const resetSnapshot = () => {
+        snapshot = {
+            quota: null,
+            redemptions: null,
+            error: null,
+            isLoading: false,
+            quotaUpdatedAt: null,
+            redemptionsUpdatedAt: null,
+        };
+    };
+    const getQuota = vi.fn(async () => {
+        const quota = {
+            totalCredits: state.totalCredits,
+            remainingCredits: state.totalCredits,
+            usedCredits: '0',
+        };
+        // New object so useSyncExternalStore sees a changed snapshot.
+        snapshot = {
+            ...snapshot,
+            quota,
+            quotaUpdatedAt: Date.now(),
+        };
+        for (const listener of listeners) listener();
+        return quota;
+    });
+    return { state, getQuota, listeners, getSnapshot, resetSnapshot };
+});
 
 vi.mock('@lingui/react/macro', () => ({
     ...createLinguiMacroMock(),
@@ -58,12 +101,19 @@ vi.mock('#/components/MoreActionMenu.js', () => ({
 
 vi.mock('#/providers/telemetry/captureClickEvent.js', () => ({ captureChatEntryClickEvent: vi.fn() }));
 
-vi.mock('#/providers/firefly/agent/AiQuotaApi.js', () => ({
-    getAiQuota: vi.fn(async () => ({
-        totalCredits: state.totalCredits,
-        remainingCredits: state.totalCredits,
-        usedCredits: '0',
-    })),
+vi.mock('#/providers/firefly/agent/aiQuotaClient.js', () => ({
+    aiQuotaClient: {
+        getQuota,
+        getRedemptions: vi.fn(),
+        peekQuota: () => getSnapshot().quota,
+        getSnapshot,
+        subscribe: (listener: () => void) => {
+            listeners.add(listener);
+            return () => {
+                listeners.delete(listener);
+            };
+        },
+    },
 }));
 
 function renderButton() {
@@ -79,6 +129,8 @@ function renderButton() {
 afterEach(() => {
     cleanup();
     vi.clearAllMocks();
+    listeners.clear();
+    resetSnapshot();
     state.isProduction = true;
     state.chat = 'enabled';
     state.isLogin = false;
@@ -97,7 +149,7 @@ describe('AskChatButton visibility', () => {
         state.isProduction = false;
         state.isLogin = true;
         renderButton();
-        await waitFor(() => expect(getAiQuota).toHaveBeenCalled());
+        await waitFor(() => expect(getQuota).toHaveBeenCalled());
         expect(screen.queryByTestId('ask-chat')).toBeNull();
     });
 
@@ -105,7 +157,7 @@ describe('AskChatButton visibility', () => {
         state.totalCredits = '100';
         renderButton();
         expect(screen.queryByTestId('ask-chat')).toBeNull();
-        expect(getAiQuota).not.toHaveBeenCalled();
+        expect(getQuota).not.toHaveBeenCalled();
     });
 
     test('hides when chat is disabled for the deployment', () => {
@@ -114,6 +166,6 @@ describe('AskChatButton visibility', () => {
         state.chat = 'disabled';
         renderButton();
         expect(screen.queryByTestId('ask-chat')).toBeNull();
-        expect(getAiQuota).not.toHaveBeenCalled();
+        expect(getQuota).not.toHaveBeenCalled();
     });
 });

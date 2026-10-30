@@ -39,6 +39,7 @@
     ],
     "exclude": ["node_modules", "src/service-workers"],
     "references": [
+        { "path": "../../packages/ai-quota" },
         { "path": "../../packages/auth" },
         { "path": "../../packages/constants" },
         { "path": "../../packages/enums" },

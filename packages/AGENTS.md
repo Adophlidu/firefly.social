@@ -1,6 +1,6 @@
 # packages/
 
-26 `@dimensiondev/*` workspace packages in a layer hierarchy enforced by ESLint. `docs/architecture.md` has the layer map, the rule and the steps for adding a package; the root `AGENTS.md` rules apply.
+27 `@dimensiondev/*` workspace packages in a layer hierarchy enforced by ESLint. `docs/architecture.md` has the layer map, the rule and the steps for adding a package; the root `AGENTS.md` rules apply.
 
 - Build: `tsdown` per package (`pnpm --filter @dimensiondev/<name> build`), all at once with `pnpm packages:build`; each `tsdown.config.ts` spreads the shared options in `packages/tsdown.base.ts` and sets only its `entry` and `deps`; `assets`, `client-tools`, `design` and `i18n` ship source and have no build step. Package `exports` point at `dist/`, so workers and anything outside Vite/Next need the built output.
 - Tests: `packages/<name>/test/` with a local `vitest.config.ts` (exception-tracker, i18n, markup, orb-chat, polymarket, singleton-modal, ui, utils, web3 today; `auth` keeps its test next to the source); `pnpm --filter @dimensiondev/<name> test`.

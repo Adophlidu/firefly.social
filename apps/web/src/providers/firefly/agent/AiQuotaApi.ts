@@ -1,46 +1,23 @@
-import { type FireflyResponse, resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
-import urlcat from 'urlcat';
+import { aiQuotaClient } from '#/providers/firefly/agent/aiQuotaClient.js';
 
-import type { AiQuota, AiRedeemResult, AiRedemption, AiWhitelist } from '#/helpers/aiQuota.js';
-import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
-import { settings } from '#/settings/index.js';
-
-// The server resolves the account from the Firefly token; no account id is sent.
-
-export async function getAiQuota() {
-    const response = await fireflySessionHolder.fetchWithSession<FireflyResponse<AiQuota>>(
-        urlcat(settings.FIREFLY_ROOT_URL, '/v1/ai/quota'),
-    );
-    return resolveFireflyResponseData(response);
+/** Always hits the network (force). Prefer `aiQuotaClient.getQuota()` for soft cached reads. */
+export function getAiQuota() {
+    return aiQuotaClient.getQuota({ force: true });
 }
 
-export async function getAiRedemptions() {
-    const response = await fireflySessionHolder.fetchWithSession<FireflyResponse<{ items: AiRedemption[] }>>(
-        urlcat(settings.FIREFLY_ROOT_URL, '/v1/ai/redemptions'),
-    );
-    return resolveFireflyResponseData(response);
+export function getAiRedemptions() {
+    return aiQuotaClient.getRedemptions({ force: true }).then((items) => ({ items }));
 }
 
-export async function redeemAiCode(code: string) {
-    const response = await fireflySessionHolder.fetchWithSession<FireflyResponse<AiRedeemResult>>(
-        urlcat(settings.FIREFLY_ROOT_URL, '/v1/ai/redeem-code'),
-        { method: 'POST', body: JSON.stringify({ code }) },
-    );
-    return resolveFireflyResponseData(response);
+export function redeemAiCode(code: string) {
+    return aiQuotaClient.redeemCode(code);
 }
 
-export async function getAiWhitelistStatus() {
-    const response = await fireflySessionHolder.fetchWithSession<FireflyResponse<AiWhitelist>>(
-        urlcat(settings.FIREFLY_ROOT_URL, '/v1/ai/whitelist/status'),
-    );
-    return resolveFireflyResponseData(response);
+export function getAiWhitelistStatus() {
+    return aiQuotaClient.getWhitelistStatus();
 }
 
 /** Idempotent: a repeat application keeps the current decision. */
-export async function joinAiWhitelist() {
-    const response = await fireflySessionHolder.fetchWithSession<FireflyResponse<AiWhitelist>>(
-        urlcat(settings.FIREFLY_ROOT_URL, '/v1/ai/whitelist/join'),
-        { method: 'POST', body: JSON.stringify({}) },
-    );
-    return resolveFireflyResponseData(response);
+export function joinAiWhitelist() {
+    return aiQuotaClient.joinWhitelist();
 }

@@ -155,9 +155,8 @@ export function requestHostOpenSettings(section?: 'usage' | 'redeem') {
 }
 
 /**
- * Ask the host for the current `ai-quota`; it also pushes one whenever the quota changes.
- * `refresh: true` asks a soft refetch (host throttles to once a minute);
- * `refresh: 'force'` bypasses that throttle after a billed turn.
+ * Ask the host for a cached `ai-quota` snapshot (instant lock). Chat fetches its own
+ * quota through `@dimensiondev/ai-quota`; this is only a host mirror when embedded.
  */
 export function requestHostAiQuota({ refresh = false }: { refresh?: boolean | 'force' } = {}) {
     if (!isEmbedded()) return;
@@ -173,7 +172,7 @@ export interface HostAiQuotaMessage {
     usedPercent?: number;
 }
 
-/** Host → iframe: whether the AI quota is used up. Standalone loads never get one and stay unlocked. */
+/** Host → iframe: whether the AI quota is used up. */
 export function isHostAiQuotaMessage(data: unknown): data is HostAiQuotaMessage {
     if (typeof data !== 'object' || data === null) return false;
     const message = data as Partial<Record<keyof HostAiQuotaMessage, unknown>>;
@@ -182,6 +181,21 @@ export function isHostAiQuotaMessage(data: unknown): data is HostAiQuotaMessage 
         message.type === 'ai-quota' &&
         typeof message.limitReached === 'boolean' &&
         (message.usedPercent === undefined || typeof message.usedPercent === 'number')
+    );
+}
+
+export interface HostAiQuotaInvalidateMessage {
+    source: 'firefly-web';
+    type: 'ai-quota-invalidate';
+}
+
+/** Host → iframe: drop the soft TTL and refetch (after redeem / billed turn). */
+export function isHostAiQuotaInvalidateMessage(data: unknown): data is HostAiQuotaInvalidateMessage {
+    return (
+        typeof data === 'object' &&
+        data !== null &&
+        (data as { source?: unknown }).source === 'firefly-web' &&
+        (data as { type?: unknown }).type === 'ai-quota-invalidate'
     );
 }
 

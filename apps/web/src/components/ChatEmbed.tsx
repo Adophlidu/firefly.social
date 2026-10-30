@@ -13,7 +13,7 @@ import { ChatSettingsModal, type ChatSettingsSection } from '#/components/ChatSe
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
 import { resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
-import { refreshAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
+import { AI_QUOTA_INVALIDATE_EVENT, refreshAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 import { invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
@@ -64,7 +64,7 @@ interface ChatBridgeMessage {
     resumeCallback?: string;
     /** open-settings: `usage` opens Usage; `redeem` opens Usage on its Redeem sub-page. */
     section?: unknown;
-    /** request-ai-quota: `true` soft-refetch (throttled); `'force'` bypasses the throttle. */
+    /** request-ai-quota: `true` soft-refetch; `'force'` bypasses the client TTL. */
     refresh?: boolean | 'force';
 }
 
@@ -164,8 +164,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     const iframeKeyRef = useRef(iframeKey);
     iframeKeyRef.current = iframeKey;
 
-    // The iframe locks its composer once the quota fetched here is used up.
-    // Entry uses the cached query; soft/force refetches come from usage-check triggers.
+    // Host mirrors quota into the iframe (instant lock) and can ask it to force-refresh its own client.
     const { data: aiQuota } = useAiQuota();
     const { limitReached, usedPercent } = aiQuota ? resolveAiQuotaUsage(aiQuota) : {};
     const postAiQuota = () => {
@@ -175,12 +174,26 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
             window.location.origin,
         );
     };
+    const postAiQuotaInvalidate = () => {
+        iframeRef.current?.contentWindow?.postMessage(
+            { source: 'firefly-web', type: 'ai-quota-invalidate' },
+            window.location.origin,
+        );
+    };
     const postAiQuotaRef = useRef(postAiQuota);
     postAiQuotaRef.current = postAiQuota;
+    const postAiQuotaInvalidateRef = useRef(postAiQuotaInvalidate);
+    postAiQuotaInvalidateRef.current = postAiQuotaInvalidate;
 
     useEffect(() => {
         postAiQuotaRef.current();
     }, [limitReached, usedPercent]);
+
+    useEffect(() => {
+        const listener = () => postAiQuotaInvalidateRef.current();
+        window.addEventListener(AI_QUOTA_INVALIDATE_EVENT, listener);
+        return () => window.removeEventListener(AI_QUOTA_INVALIDATE_EVENT, listener);
+    }, []);
 
     // pendingComposerFocus is deliberately NOT set here: it exists only to
     // survive the history drawer's close transition (see onExited below), and
@@ -283,8 +296,11 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 const nextId = event.data.sessionId;
                 const streaming = event.data.streaming === true;
                 setStreamingSessionId((current) => (streaming ? nextId : current === nextId ? null : current));
-                // agent_turn_complete in apps/chat usageCheckPolicy: force-refresh after billing.
-                if (!streaming) refreshAiQuota({ force: true });
+                // agent_turn_complete: force-refresh host cache and tell the iframe to do the same.
+                if (!streaming) {
+                    refreshAiQuota({ force: true });
+                    postAiQuotaInvalidateRef.current();
+                }
                 return;
             }
             if (event.data.type === 'open-media-viewer' && event.data.url) {

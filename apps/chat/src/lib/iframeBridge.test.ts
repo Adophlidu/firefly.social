@@ -3,6 +3,7 @@ import { IframeBridgeMethod } from '@dimensiondev/iframe-bridge';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+    isHostAiQuotaInvalidateMessage,
     isHostAiQuotaMessage,
     isHostComposeMessage,
     isHostFocusComposerMessage,
@@ -138,5 +139,13 @@ describe('isHostAiQuotaMessage', () => {
         expect(
             isHostAiQuotaMessage({ source: 'firefly-web', type: 'ai-quota', limitReached: false, usedPercent: '80' }),
         ).toBe(false);
+    });
+});
+
+describe('isHostAiQuotaInvalidateMessage', () => {
+    it('accepts the host invalidate ping', () => {
+        expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-web', type: 'ai-quota-invalidate' })).toBe(true);
+        expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-chat', type: 'ai-quota-invalidate' })).toBe(false);
+        expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-web', type: 'ai-quota' })).toBe(false);
     });
 });

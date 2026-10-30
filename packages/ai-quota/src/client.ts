@@ -1,0 +1,202 @@
+import { type FireflyResponse, resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
+
+import type { AiQuota, AiRedeemResult, AiRedemption, AiWhitelist } from '#/types.js';
+
+const DEFAULT_CACHE_TTL_MS = 60_000;
+
+export interface CreateAiQuotaClientOptions {
+    /** Firefly API origin, or a getter when the app switches between prod/dev hosts. */
+    baseUrl: string | (() => string);
+    getAccessToken: () => Promise<string | null>;
+    /** Soft `getQuota` / `getRedemptions` reuse a result younger than this. Default 60s. */
+    cacheTtlMs?: number;
+    /** Override `fetch` in tests. */
+    fetch?: typeof globalThis.fetch;
+}
+
+export interface AiQuotaClientSnapshot {
+    quota: AiQuota | null;
+    redemptions: AiRedemption[] | null;
+    error: Error | null;
+    isLoading: boolean;
+    quotaUpdatedAt: number | null;
+    redemptionsUpdatedAt: number | null;
+}
+
+export interface AiQuotaClient {
+    getQuota(options?: { force?: boolean }): Promise<AiQuota>;
+    getRedemptions(options?: { force?: boolean }): Promise<AiRedemption[]>;
+    redeemCode(code: string): Promise<AiRedeemResult>;
+    getWhitelistStatus(): Promise<AiWhitelist>;
+    joinWhitelist(): Promise<AiWhitelist>;
+    peekQuota(): AiQuota | null;
+    getSnapshot(): AiQuotaClientSnapshot;
+    subscribe(listener: () => void): () => void;
+}
+
+function resolveBaseUrl(baseUrl: string | (() => string)) {
+    return typeof baseUrl === 'function' ? baseUrl() : baseUrl;
+}
+
+function joinUrl(baseUrl: string, path: string) {
+    return `${baseUrl.replace(/\/$/, '')}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuotaClient {
+    const cacheTtlMs = options.cacheTtlMs ?? DEFAULT_CACHE_TTL_MS;
+    const fetchImpl = options.fetch ?? globalThis.fetch.bind(globalThis);
+
+    let quota: AiQuota | null = null;
+    let redemptions: AiRedemption[] | null = null;
+    let error: Error | null = null;
+    let isLoading = false;
+    let quotaUpdatedAt: number | null = null;
+    let redemptionsUpdatedAt: number | null = null;
+
+    let quotaInFlight: Promise<AiQuota> | null = null;
+    let redemptionsInFlight: Promise<AiRedemption[]> | null = null;
+
+    // Stable reference for useSyncExternalStore; recreating each call loops React.
+    let snapshot: AiQuotaClientSnapshot = {
+        quota: null,
+        redemptions: null,
+        error: null,
+        isLoading: false,
+        quotaUpdatedAt: null,
+        redemptionsUpdatedAt: null,
+    };
+
+    const listeners = new Set<() => void>();
+
+    const publish = () => {
+        snapshot = {
+            quota,
+            redemptions,
+            error,
+            isLoading,
+            quotaUpdatedAt,
+            redemptionsUpdatedAt,
+        };
+        for (const listener of listeners) listener();
+    };
+
+    const getSnapshot = (): AiQuotaClientSnapshot => snapshot;
+
+    const setLoading = (next: boolean) => {
+        if (isLoading === next) return;
+        isLoading = next;
+        publish();
+    };
+
+    async function request<T>(path: string, init?: RequestInit): Promise<T> {
+        const token = await options.getAccessToken();
+        const headers = new Headers(init?.headers);
+        headers.set('Accept', 'application/json');
+        if (token) headers.set('Authorization', `Bearer ${token}`);
+        if (init?.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+
+        const response = await fetchImpl(joinUrl(resolveBaseUrl(options.baseUrl), path), {
+            ...init,
+            headers,
+        });
+        const body = (await response.json()) as FireflyResponse<T>;
+        return resolveFireflyResponseData(body);
+    }
+
+    async function fetchQuota(): Promise<AiQuota> {
+        setLoading(true);
+        try {
+            const next = await request<AiQuota>('/v1/ai/quota');
+            quota = next;
+            quotaUpdatedAt = Date.now();
+            error = null;
+            publish();
+            return next;
+        } catch (cause) {
+            error = cause instanceof Error ? cause : new Error(String(cause));
+            publish();
+            throw error;
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    async function getQuota({ force = false }: { force?: boolean } = {}): Promise<AiQuota> {
+        const now = Date.now();
+        if (!force && quota && quotaUpdatedAt !== null && now - quotaUpdatedAt < cacheTtlMs) {
+            return quota;
+        }
+        if (quotaInFlight) return quotaInFlight;
+
+        quotaInFlight = fetchQuota().finally(() => {
+            quotaInFlight = null;
+        });
+        return quotaInFlight;
+    }
+
+    async function fetchRedemptions(): Promise<AiRedemption[]> {
+        setLoading(true);
+        try {
+            const next = (await request<{ items: AiRedemption[] }>('/v1/ai/redemptions')).items;
+            redemptions = next;
+            redemptionsUpdatedAt = Date.now();
+            error = null;
+            publish();
+            return next;
+        } catch (cause) {
+            error = cause instanceof Error ? cause : new Error(String(cause));
+            publish();
+            throw error;
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    async function getRedemptions({ force = false }: { force?: boolean } = {}): Promise<AiRedemption[]> {
+        const now = Date.now();
+        if (!force && redemptions && redemptionsUpdatedAt !== null && now - redemptionsUpdatedAt < cacheTtlMs) {
+            return redemptions;
+        }
+        if (redemptionsInFlight) return redemptionsInFlight;
+
+        redemptionsInFlight = fetchRedemptions().finally(() => {
+            redemptionsInFlight = null;
+        });
+        return redemptionsInFlight;
+    }
+
+    return {
+        getQuota,
+        getRedemptions,
+        async redeemCode(code: string) {
+            const result = await request<AiRedeemResult>('/v1/ai/redeem-code', {
+                method: 'POST',
+                body: JSON.stringify({ code }),
+            });
+            // A redeem changes both balances and history; drop soft caches.
+            quotaUpdatedAt = null;
+            redemptionsUpdatedAt = null;
+            publish();
+            return result;
+        },
+        getWhitelistStatus() {
+            return request<AiWhitelist>('/v1/ai/whitelist/status');
+        },
+        joinWhitelist() {
+            return request<AiWhitelist>('/v1/ai/whitelist/join', {
+                method: 'POST',
+                body: JSON.stringify({}),
+            });
+        },
+        peekQuota() {
+            return quota;
+        },
+        getSnapshot,
+        subscribe(listener) {
+            listeners.add(listener);
+            return () => {
+                listeners.delete(listener);
+            };
+        },
+    };
+}

@@ -1,47 +1,44 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const { invalidateQueries } = vi.hoisted(() => ({ invalidateQueries: vi.fn() }));
-vi.mock('#/configs/queryClient.js', () => ({ queryClient: { invalidateQueries } }));
-vi.mock('#/providers/firefly/agent/AiQuotaApi.js', () => ({ getAiQuota: vi.fn() }));
+const { getQuota } = vi.hoisted(() => ({
+    getQuota: vi.fn(async () => ({ totalCredits: '1', usedCredits: '0', remainingCredits: '1' })),
+}));
+
+vi.mock('#/providers/firefly/agent/aiQuotaClient.js', () => ({
+    aiQuotaClient: {
+        getQuota,
+        getRedemptions: vi.fn(),
+        subscribe: () => () => {},
+        getSnapshot: () => ({
+            quota: null,
+            redemptions: null,
+            error: null,
+            isLoading: false,
+            quotaUpdatedAt: null,
+            redemptionsUpdatedAt: null,
+        }),
+        peekQuota: () => null,
+    },
+}));
 
 afterEach(() => {
-    vi.useRealTimers();
+    getQuota.mockClear();
 });
 
 describe('refreshAiQuota', () => {
-    it('refetches at most once a minute and defers the last call instead of dropping it', async () => {
-        vi.useFakeTimers();
+    it('soft-refreshes by default and force-refreshes when asked', async () => {
         const { refreshAiQuota } = await import('#/hooks/useChatAccess.js');
 
         refreshAiQuota();
-        expect(invalidateQueries).toHaveBeenCalledTimes(1);
+        expect(getQuota).toHaveBeenCalledWith({ force: false });
 
-        refreshAiQuota();
-        refreshAiQuota();
-        vi.advanceTimersByTime(59_999);
-        expect(invalidateQueries).toHaveBeenCalledTimes(1);
-
-        vi.advanceTimersByTime(1);
-        expect(invalidateQueries).toHaveBeenCalledTimes(2);
-
-        vi.advanceTimersByTime(60_000);
-        expect(invalidateQueries).toHaveBeenCalledTimes(2);
+        refreshAiQuota({ force: true });
+        expect(getQuota).toHaveBeenCalledWith({ force: true });
     });
 
-    it('bypasses the throttle when force is set', async () => {
-        vi.resetModules();
-        invalidateQueries.mockClear();
-        vi.useFakeTimers();
-        const { refreshAiQuota } = await import('#/hooks/useChatAccess.js');
-
-        refreshAiQuota();
-        refreshAiQuota();
-        expect(invalidateQueries).toHaveBeenCalledTimes(1);
-
-        refreshAiQuota({ force: true });
-        expect(invalidateQueries).toHaveBeenCalledTimes(2);
-
-        refreshAiQuota({ force: true });
-        expect(invalidateQueries).toHaveBeenCalledTimes(3);
+    it('force-refetches through invalidateAiQuota', async () => {
+        const { invalidateAiQuota } = await import('#/hooks/useChatAccess.js');
+        await invalidateAiQuota();
+        expect(getQuota).toHaveBeenCalledWith({ force: true });
     });
 });

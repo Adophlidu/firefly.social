@@ -19,7 +19,11 @@ vi.mock('#/components/ChatSettingsModal.js', () => ({
     ChatSettingsModal: ({ open, initialSection }: { open: boolean; initialSection?: string }) =>
         open ? `settings-open${initialSection ? `:${initialSection}` : ''}` : null,
 }));
-vi.mock('#/hooks/useChatAccess.js', () => ({ refreshAiQuota, useAiQuota: () => aiQuota }));
+vi.mock('#/hooks/useChatAccess.js', () => ({
+    AI_QUOTA_INVALIDATE_EVENT: 'firefly-ai-quota-invalidate',
+    refreshAiQuota,
+    useAiQuota: () => aiQuota,
+}));
 vi.mock('#/components/MediaViewerPanel.js', () => ({ MediaViewerPanel: () => null }));
 vi.mock('#/store/useMediaViewerStore.js', () => {
     const noop = () => {};
@@ -205,6 +209,7 @@ describe('ChatEmbed settings and usage', () => {
 
     test('force-refetches the AI quota once a turn stops streaming', () => {
         const { frame } = renderEmbed();
+        const postMessage = vi.spyOn(frame.contentWindow!, 'postMessage');
         expect(refreshAiQuota).not.toHaveBeenCalled();
 
         post(frame, { type: 'streaming', sessionId: 's1', streaming: true });
@@ -213,6 +218,10 @@ describe('ChatEmbed settings and usage', () => {
         post(frame, { type: 'streaming', sessionId: 's1', streaming: false });
         expect(refreshAiQuota).toHaveBeenCalledTimes(1);
         expect(refreshAiQuota).toHaveBeenCalledWith({ force: true });
+        expect(postMessage).toHaveBeenCalledWith(
+            { source: 'firefly-web', type: 'ai-quota-invalidate' },
+            window.location.origin,
+        );
     });
 
     test('refetches the AI quota only when the iframe asks for a refresh', () => {

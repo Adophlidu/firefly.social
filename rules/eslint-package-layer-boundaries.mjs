@@ -4,7 +4,7 @@
  *   Base – @dimensiondev/enums: plain enums, imports nothing from the workspace,
  *     importable from every layer (utils and constants need it).
  *   Layer 0 – Foundation (base only): utils, types, assets, icons, client-tools, design, md5, perps, short-link.
- *   Layer 1 – Core packages (base + Layer 0): constants, envs, exception-tracker, hooks,
+ *   Layer 1 – Core packages (base + Layer 0): ai-quota, constants, envs, exception-tracker, hooks,
  *     i18n, iframe-bridge, markup, native-bridge, orb-chat, polymarket, singleton-modal.
  *   Layer 1.5 – Composite packages (base + Layer 0 + Layer 1): ui, auth, miniapps, web3.
  *     Only apps/* and other Layer 1.5 packages may depend on them. ui additionally is limited to
@@ -28,6 +28,7 @@ export const LAYER_0_PACKAGES = [
     '@dimensiondev/short-link',
 ];
 export const LAYER_1_PACKAGES = [
+    '@dimensiondev/ai-quota',
     '@dimensiondev/constants',
     '@dimensiondev/envs',
     '@dimensiondev/exception-tracker',

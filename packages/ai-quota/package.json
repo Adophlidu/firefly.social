@@ -1,0 +1,46 @@
+{
+    "name": "@dimensiondev/ai-quota",
+    "imports": {
+        "#/*": "./src/*"
+    },
+    "version": "0.1.41",
+    "description": "Firefly AI quota types, usage helpers, and a cached HTTP client shared by web and chat",
+    "type": "module",
+    "exports": {
+        "./*": {
+            "types": "./dist/*.d.ts",
+            "import": "./dist/*.js",
+            "require": "./dist/*.cjs"
+        }
+    },
+    "files": [
+        "dist",
+        "src",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "tsdown",
+        "dev": "tsdown --watch",
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
+        "test": "vitest run",
+        "clean": "rm -rf dist"
+    },
+    "author": "Firefly Team",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/DimensionDev/firefly.mask.social",
+        "directory": "packages/ai-quota"
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com",
+        "access": "restricted"
+    },
+    "dependencies": {
+        "@dimensiondev/utils": "workspace:^"
+    },
+    "devDependencies": {
+        "tsdown": "^0.21.10",
+        "vitest": "^4.1.12"
+    }
+}

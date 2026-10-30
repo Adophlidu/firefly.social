@@ -22,6 +22,7 @@
     "include": ["next-env.d.ts", ".next/types/**/*.ts", "src/**/*.ts", "src/**/*.tsx"],
     "exclude": ["node_modules"],
     "references": [
+        { "path": "../../packages/ai-quota" },
         { "path": "../../packages/auth" },
         { "path": "../../packages/constants" },
         { "path": "../../packages/enums" },

@@ -1,65 +1,94 @@
+'use client';
+
+import { hasAiAccess } from '@dimensiondev/ai-quota/helpers';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { useQuery } from '@tanstack/react-query';
-import { throttle } from 'lodash-es';
+import { useEffect, useSyncExternalStore } from 'react';
 
-import { queryClient } from '#/configs/queryClient.js';
-import { hasAiAccess } from '#/helpers/aiQuota.js';
 import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import { getAiQuota, getAiRedemptions } from '#/providers/firefly/agent/AiQuotaApi.js';
+import { aiQuotaClient } from '#/providers/firefly/agent/aiQuotaClient.js';
 
-const AI_QUOTA_QUERY_KEY = 'ai-quota';
-const AI_REDEMPTIONS_QUERY_KEY = 'ai-redemptions';
+/** Host → ChatEmbed: tell the iframe to drop its soft TTL after a redeem / force refresh. */
+export const AI_QUOTA_INVALIDATE_EVENT = 'firefly-ai-quota-invalidate';
 
-/** Refetch after login, a redeem, or a finished AI turn; never patch the balance locally. */
+/** Force-refetch after login, a redeem, or a finished AI turn; never patch the balance locally. */
 export function invalidateAiQuota() {
-    return queryClient.invalidateQueries({ queryKey: [AI_QUOTA_QUERY_KEY] });
+    return aiQuotaClient.getQuota({ force: true }).then(() => {
+        if (typeof window !== 'undefined') {
+            window.dispatchEvent(new Event(AI_QUOTA_INVALIDATE_EVENT));
+        }
+    });
 }
 
-/** Refetch after a successful redeem so Usage › Redeem shows the new row. */
+/** Force-refetch redemption history after a successful redeem. */
 export function invalidateAiRedemptions() {
-    return queryClient.invalidateQueries({ queryKey: [AI_REDEMPTIONS_QUERY_KEY] });
+    return aiQuotaClient.getRedemptions({ force: true }).then(() => undefined);
 }
-
-const throttledInvalidateAiQuota = throttle(() => void invalidateAiQuota(), 60_000);
 
 /**
- * Soft usage checks (new-chat first send): at most one refetch a minute, trailing call deferred.
- * `force` bypasses the throttle after a billed turn so limit-reached can land immediately.
+ * Soft usage checks reuse the client's TTL cache.
+ * `force` bypasses that TTL after a billed turn or redeem.
  */
 export function refreshAiQuota(options?: { force?: boolean }) {
-    if (options?.force) {
-        void invalidateAiQuota();
-        return;
-    }
-    throttledInvalidateAiQuota();
+    void aiQuotaClient.getQuota({ force: options?.force === true });
 }
 
 export function useAiQuota() {
     const isLogin = useIsLoginFirefly();
     const fireflyUID = useCurrentFireflyAccountUID();
     const isChatEnabled = envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled;
+    const enabled = isChatEnabled && isLogin;
 
-    const query = useQuery({
-        queryKey: [AI_QUOTA_QUERY_KEY, fireflyUID],
-        queryFn: getAiQuota,
-        enabled: isChatEnabled && isLogin,
-    });
+    const snapshot = useSyncExternalStore(
+        aiQuotaClient.subscribe,
+        aiQuotaClient.getSnapshot,
+        aiQuotaClient.getSnapshot,
+    );
 
-    return { ...query, isLogin };
+    useEffect(() => {
+        if (!enabled) return;
+        void aiQuotaClient.getQuota();
+    }, [enabled, fireflyUID]);
+
+    return {
+        data: snapshot.quota ?? undefined,
+        error: snapshot.error ?? undefined,
+        isLoading: enabled && snapshot.quota === null && (snapshot.isLoading || snapshot.quotaUpdatedAt === null),
+        isFetching: snapshot.isLoading,
+        dataUpdatedAt: snapshot.quotaUpdatedAt ?? 0,
+        refetch: () => aiQuotaClient.getQuota({ force: true }),
+        isLogin,
+    };
 }
 
 export function useAiRedemptions() {
     const isLogin = useIsLoginFirefly();
     const fireflyUID = useCurrentFireflyAccountUID();
     const isChatEnabled = envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled;
+    const enabled = isChatEnabled && isLogin;
 
-    return useQuery({
-        queryKey: [AI_REDEMPTIONS_QUERY_KEY, fireflyUID],
-        queryFn: async () => (await getAiRedemptions()).items,
-        enabled: isChatEnabled && isLogin,
-    });
+    const snapshot = useSyncExternalStore(
+        aiQuotaClient.subscribe,
+        aiQuotaClient.getSnapshot,
+        aiQuotaClient.getSnapshot,
+    );
+
+    useEffect(() => {
+        if (!enabled) return;
+        void aiQuotaClient.getRedemptions();
+    }, [enabled, fireflyUID]);
+
+    return {
+        data: snapshot.redemptions ?? undefined,
+        error: snapshot.error ?? undefined,
+        isLoading:
+            enabled && snapshot.redemptions === null && (snapshot.isLoading || snapshot.redemptionsUpdatedAt === null),
+        isFetching: snapshot.isLoading,
+        dataUpdatedAt: snapshot.redemptionsUpdatedAt ?? 0,
+        refetch: () => aiQuotaClient.getRedemptions({ force: true }),
+        isLogin,
+    };
 }
 
 export function useChatAccess() {

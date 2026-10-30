@@ -1,5 +1,7 @@
 'use client';
 
+import { resolveAiQuotaUsage } from '@dimensiondev/ai-quota/helpers';
+import { resolveUsageCheck, type UsageCheckTrigger } from '@dimensiondev/ai-quota/usageCheckPolicy';
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
@@ -42,6 +44,7 @@ import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
+import { aiQuotaClient } from '#/lib/aiQuotaClient.js';
 import { type ChatSessionHistory, clearSession, compactSession, createShare, supersedeTurn } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import {
@@ -60,6 +63,7 @@ import {
 import { getComposerDraftKey } from '#/lib/composerDraft.js';
 import {
     isEmbedded,
+    isHostAiQuotaInvalidateMessage,
     isHostAiQuotaMessage,
     isHostComposeMessage,
     isHostFocusComposerMessage,
@@ -98,7 +102,6 @@ import { isTelegramSession } from '#/lib/sessionChannel.js';
 import { hasFinishedShareableTurn } from '#/lib/shareableTurns.js';
 import { buildPublicShareUrl } from '#/lib/shareUrl.js';
 import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
-import { resolveUsageCheck, type UsageCheckTrigger } from '#/lib/usageCheckPolicy.js';
 import { takeUsageWarning } from '#/lib/usageWarning.js';
 
 // Matches `basePath` in next.config.ts.
@@ -202,9 +205,15 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         setEmbedded(isEmbedded());
     }, []);
 
-    // Set when a check asks to evaluateWarning; the next host quota push may show the reminder
+    // Set when a check asks to evaluateWarning; the next quota update may show the reminder
     // once messages exist (a blank chat has no disclaimer line yet).
     const pendingEvaluateWarningRef = useRef(false);
+
+    const applyUsageSnapshot = useCallback((limitReached: boolean, usedPercent: number | null | undefined) => {
+        setIsUsageLimitReached(limitReached);
+        usedPercentRef.current = limitReached ? null : (usedPercent ?? null);
+        if (!limitReached && quotaErrorRef.current) setDismissedQuotaError(quotaErrorRef.current);
+    }, []);
 
     // Warn once per newly crossed threshold.
     const warnUsage = useCallback(() => {
@@ -220,23 +229,57 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 pendingEvaluateWarningRef.current = true;
                 warnUsage();
             }
-            if (actions.refresh === 'force') requestHostAiQuota({ refresh: 'force' });
-            else if (actions.refresh === 'throttled') requestHostAiQuota({ refresh: true });
-            else if (actions.applyLimit) requestHostAiQuota();
+            const applyFromClient = (force: boolean) => {
+                void aiQuotaClient
+                    .getQuota({ force })
+                    .then((quota) => {
+                        if (!actions.applyLimit) return;
+                        const usage = resolveAiQuotaUsage(quota);
+                        applyUsageSnapshot(usage.limitReached, usage.usedPercent);
+                        if (actions.evaluateWarning || pendingEvaluateWarningRef.current) {
+                            pendingEvaluateWarningRef.current = false;
+                            warnUsage();
+                        }
+                    })
+                    .catch(() => {
+                        // Keep the last known limit; a turn failure still surfaces 402s.
+                    });
+            };
+
+            if (actions.refresh === 'force') applyFromClient(true);
+            else if (actions.refresh === 'throttled') applyFromClient(false);
+            else if (actions.applyLimit) {
+                const peeked = aiQuotaClient.peekQuota();
+                if (peeked) {
+                    const usage = resolveAiQuotaUsage(peeked);
+                    applyUsageSnapshot(usage.limitReached, usage.usedPercent);
+                } else {
+                    applyFromClient(false);
+                }
+                // Embedded: also accept a host snapshot for an instant lock while the fetch lands.
+                requestHostAiQuota();
+            }
         },
-        [warnUsage],
+        [applyUsageSnapshot, warnUsage],
     );
 
     useEffect(() => {
         const listener = (event: MessageEvent) => {
             if (event.origin !== window.location.origin || event.source !== window.parent) return;
+            if (isHostAiQuotaInvalidateMessage(event.data)) {
+                void aiQuotaClient
+                    .getQuota({ force: true })
+                    .then((quota) => {
+                        const usage = resolveAiQuotaUsage(quota);
+                        applyUsageSnapshot(usage.limitReached, usage.usedPercent);
+                    })
+                    .catch(() => {});
+                return;
+            }
             if (!isHostAiQuotaMessage(event.data)) return;
-            const { limitReached, usedPercent } = event.data;
             const actions = resolveUsageCheck('quota_push');
-            if (actions.applyLimit) setIsUsageLimitReached(limitReached);
-            usedPercentRef.current = limitReached ? null : (usedPercent ?? null);
-            // Fresh credits (a redeem) lift an earlier 402 too.
-            if (!event.data.limitReached && quotaErrorRef.current) setDismissedQuotaError(quotaErrorRef.current);
+            const { limitReached, usedPercent } = event.data;
+            if (actions.applyLimit) applyUsageSnapshot(limitReached, usedPercent);
             if (actions.evaluateWarning || pendingEvaluateWarningRef.current) {
                 pendingEvaluateWarningRef.current = false;
                 warnUsage();
@@ -245,7 +288,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         window.addEventListener('message', listener);
         runUsageCheck('session_open');
         return () => window.removeEventListener('message', listener);
-    }, [runUsageCheck, warnUsage]);
+    }, [applyUsageSnapshot, runUsageCheck, warnUsage]);
 
     useEffect(() => {
         if (usageWarningPercent === null) return;

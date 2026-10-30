@@ -21,13 +21,14 @@
         "lingui": "pnpm run lingui:extract && pnpm run lingui:compile"
     },
     "dependencies": {
+        "@dimensiondev/ai-quota": "workspace:^",
         "@dimensiondev/auth": "workspace:^",
         "@dimensiondev/constants": "workspace:^",
         "@dimensiondev/design": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
-        "@dimensiondev/icons": "workspace:^",
         "@dimensiondev/hooks": "workspace:^",
         "@dimensiondev/i18n": "workspace:^",
+        "@dimensiondev/icons": "workspace:^",
         "@dimensiondev/iframe-bridge": "workspace:^",
         "@dimensiondev/ui": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
