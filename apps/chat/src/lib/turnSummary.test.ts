@@ -17,6 +17,17 @@ describe('extractAssistantSummary', () => {
         expect(extractAssistantSummary(message)).toBe('Hello there. How can I help?');
     });
 
+    it('strips markdown so toast previews stay plain text', () => {
+        const message = assistant([
+            {
+                type: 'text',
+                text: '**mask 图片** is a *bold* [link](https://example.com) with `code`.',
+            },
+        ]);
+
+        expect(extractAssistantSummary(message)).toBe('mask 图片 is a bold link with code.');
+    });
+
     it('ignores non-text parts', () => {
         const message = assistant([
             { type: 'step-start' },
