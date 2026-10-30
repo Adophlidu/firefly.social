@@ -86,7 +86,7 @@ options to the constructor:
 ```ts
 const auth = new FireflyAuthClient({
     mode: 'native', // 'auto' | 'web' | 'native'; default: 'auto' (detect the host)
-    fireflyRootUrl: 'https://api-dev.firefly.land', // default: https://api.firefly.land
+    fireflyRootUrl: 'https://api-dev.firefly.land', // or a function read on every rotation; default: https://api.firefly.land
     accessTokenTtlMs: 15 * 60 * 1000, // default: 15m
     proactiveRefreshThresholdMs: 10 * 60 * 1000, // default: 10m
     storageKey: 'firefly-state', // default
@@ -142,4 +142,24 @@ themselves and need to stamp the same expiry the package reads back:
 import { getAccessTokenExpiresAt } from '@dimensiondev/auth';
 
 const expiresAt = getAccessTokenExpiresAt(accessToken); // defaults to the 15m TTL
+```
+
+`publishFireflyApiRoot(url)` and `resolveFireflyApiRoot(fallback)` keep embedded
+sub-apps on the same Firefly API as apps/web. apps/web publishes the API root it
+was built against to the same-origin `firefly-api-root` key on startup; a
+sub-app reads it per request and uses its own `fallback` until something has
+been published (or on the server). Only `https://api.firefly.land` and
+`https://api-dev.firefly.land` are accepted:
+
+```ts
+import {
+    FireflyAuthClient,
+    resolveFireflyApiRoot,
+} from '@dimensiondev/auth';
+
+const getFireflyRootUrl = () =>
+    resolveFireflyApiRoot('https://api.firefly.land');
+const auth = new FireflyAuthClient({
+    fireflyRootUrl: getFireflyRootUrl,
+});
 ```

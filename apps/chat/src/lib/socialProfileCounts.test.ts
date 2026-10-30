@@ -40,9 +40,10 @@ describe('parseFarcasterProfileCounts', () => {
 });
 
 describe('fetchFarcasterProfileCounts', () => {
-    it('asks the hub for follower counts', async () => {
+    it('asks the hub for follower counts on the API apps/web published', async () => {
         const fetchMock = vi.fn(async () => Response.json({ code: 0, data: { followers: 5, following: 1 } }));
         vi.stubGlobal('fetch', fetchMock);
+        vi.stubGlobal('localStorage', { getItem: () => 'https://api.firefly.land', setItem: vi.fn() });
 
         await expect(fetchFarcasterProfileCounts({ handle: 'suji' })).resolves.toEqual({
             followerCount: 5,
@@ -50,6 +51,20 @@ describe('fetchFarcasterProfileCounts', () => {
         });
         expect(fetchMock).toHaveBeenCalledWith(
             new URL('https://api.firefly.land/v2/farcaster-hub/user/profile?handle=suji&needFollowingCount=true'),
+            expect.anything(),
+        );
+
+        vi.unstubAllGlobals();
+    });
+
+    it('falls back to the build environment before apps/web has published', async () => {
+        const fetchMock = vi.fn(async () => Response.json({ code: 0, data: {} }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        await fetchFarcasterProfileCounts({ fid: '966' });
+        // Tests run without NEXT_PUBLIC_VERCEL_ENV, i.e. as a non-production build.
+        expect(fetchMock).toHaveBeenCalledWith(
+            new URL('https://api-dev.firefly.land/v2/farcaster-hub/user/profile?fid=966&needFollowingCount=true'),
             expect.anything(),
         );
 

@@ -1,4 +1,8 @@
 import { FireflyAuthClient } from '@dimensiondev/auth';
+import { STATUS } from '@dimensiondev/enums';
+import { envs } from '@dimensiondev/envs/web';
+
+import { settings } from '#/settings/index.js';
 
 // Called straight against the eve backend from the browser (same as apps/chat's
 // src/lib/api.ts), not through an apps/web proxy route: the eve `/api/*` channel
@@ -9,7 +13,12 @@ const EVE_HOST = process.env.NEXT_PUBLIC_EVE_HOST ?? 'https://dev-agent.firefly.
 // A separate client instance from apps/chat's own (and from apps/web's SessionHolder),
 // same pattern already used in ChatSessionsApi: `mode: 'web'` reads the shared
 // `firefly-state` localStorage session used across every firefly.social/* sub-site.
-const fireflyAuthClient = new FireflyAuthClient({ mode: 'web' });
+// Rotates against the same API and policy as SessionHolder.
+const fireflyAuthClient = new FireflyAuthClient({
+    mode: 'web',
+    fireflyRootUrl: settings.FIREFLY_ROOT_URL,
+    policy: envs.external.NEXT_PUBLIC_FIREFLY_JWT_V3 === STATUS.Enabled ? 'auto' : 'legacy',
+});
 
 /** Eve host the browser talks to; shared by `/api/*` and `/eve/v1/*` clients. */
 export function eveHost(): string {

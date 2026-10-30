@@ -27,8 +27,11 @@ export interface FireflyAuthClientOptions {
      * otherwise); `'web'` / `'native'` force a strategy and skip detection.
      */
     mode?: FireflyAuthMode;
-    /** Firefly API root URL (no trailing slash required). Default: production. */
-    fireflyRootUrl?: string;
+    /**
+     * Firefly API root URL (no trailing slash required), or a function read on
+     * every rotation. Default: production.
+     */
+    fireflyRootUrl?: string | (() => string);
     /** Access-token TTL used to derive expiry from `issued_at_ms`. Default: 15m. */
     accessTokenTtlMs?: number;
     /** How long before expiry a proactive refresh kicks in. Default: 10m. */
@@ -66,7 +69,8 @@ export interface FireflyAuthClientOptions {
 /** Fully-resolved configuration with every default applied. */
 export interface ResolvedConfig {
     mode: FireflyAuthMode;
-    fireflyRootUrl: string;
+    /** Resolved on every rotation request. */
+    fireflyRootUrl: () => string;
     accessTokenTtlMs: number;
     proactiveRefreshThresholdMs: number;
     storageKey: string;
@@ -93,9 +97,10 @@ function resolveDefaultStorage(): StorageAdapter | null {
 
 /** Apply defaults to user options to produce the effective configuration. */
 export function resolveConfig(options: FireflyAuthClientOptions = {}): ResolvedConfig {
+    const rootUrl = options.fireflyRootUrl;
     return {
         mode: options.mode ?? 'auto',
-        fireflyRootUrl: options.fireflyRootUrl ?? DEFAULT_FIREFLY_ROOT_URL,
+        fireflyRootUrl: typeof rootUrl === 'function' ? rootUrl : () => rootUrl ?? DEFAULT_FIREFLY_ROOT_URL,
         accessTokenTtlMs: options.accessTokenTtlMs ?? DEFAULT_ACCESS_TOKEN_TTL_MS,
         proactiveRefreshThresholdMs: options.proactiveRefreshThresholdMs ?? DEFAULT_PROACTIVE_REFRESH_THRESHOLD_MS,
         storageKey: options.storageKey ?? DEFAULT_STORAGE_KEY,

@@ -1,4 +1,4 @@
-import { FIREFLY_ROOT_URL } from '@dimensiondev/constants/static';
+import { getFireflyRootUrl } from '#/lib/fireflyApiRoot.js';
 
 export interface SocialProfileCounts {
     followerCount?: number;
@@ -50,7 +50,7 @@ export async function fetchFarcasterProfileCounts(
     query: FarcasterCountsQuery,
     signal?: AbortSignal,
 ): Promise<SocialProfileCounts | null> {
-    const url = new URL('/v2/farcaster-hub/user/profile', FIREFLY_ROOT_URL);
+    const url = new URL('/v2/farcaster-hub/user/profile', getFireflyRootUrl());
     if (query.fid) url.searchParams.set('fid', query.fid);
     if (query.handle) url.searchParams.set('handle', query.handle);
     url.searchParams.set('needFollowingCount', 'true');

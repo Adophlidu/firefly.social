@@ -3,6 +3,7 @@ import { envs } from '@dimensiondev/envs/wallet';
 import { configureExceptionTracker } from '@dimensiondev/exception-tracker';
 import { bom } from '@dimensiondev/utils/bom';
 
+import { getFireflyRootUrl } from '#/helpers/getFireflyRootUrl.js';
 import { evmWalletAddressAtom, solanaWalletAddressAtom } from '#/store/embeddedWallets.js';
 import { store } from '#/store/index.js';
 
@@ -37,7 +38,7 @@ export function initExceptionTracker(): void {
                 window: bom.window as (Window & Record<string, unknown>) | null,
             }),
             getUrls: () => ({
-                rootUrl: envs.external.NEXT_PUBLIC_FIREFLY_ROOT_URL,
+                rootUrl: getFireflyRootUrl(),
                 siteUrl: envs.external.NEXT_PUBLIC_SITE_URL,
             }),
         }),

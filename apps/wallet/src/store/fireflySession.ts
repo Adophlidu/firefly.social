@@ -3,6 +3,7 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/wallet';
 import { atom } from 'jotai';
 
+import { getFireflyRootUrl } from '#/helpers/getFireflyRootUrl.js';
 import { logger } from '#/lib/Logger.js';
 import { store } from '#/store/index.js';
 
@@ -13,7 +14,7 @@ import { store } from '#/store/index.js';
  * `auto` (upgrade + v3) when enabled, `legacy` (serve the legacy token) otherwise.
  */
 const fireflyAuthClient = new FireflyAuthClient({
-    fireflyRootUrl: envs.external.NEXT_PUBLIC_FIREFLY_ROOT_URL,
+    fireflyRootUrl: getFireflyRootUrl,
     policy: envs.external.NEXT_PUBLIC_FIREFLY_JWT_V3 === STATUS.Enabled ? 'auto' : 'legacy',
     // `globalThis.process` guards the Vite client bundle (no `process` there); resolves the
     // secret only server-side, and the package drops the header when it is undefined.

@@ -1,11 +1,12 @@
 import { SUFFIX_NAMES } from '@dimensiondev/constants/computed';
-import { FIREFLY_ROOT_URL, FIREFLY_WORKER_HOST } from '@dimensiondev/constants/static';
+import { FIREFLY_WORKER_HOST } from '@dimensiondev/constants/static';
 import { blobToBase64 } from '@dimensiondev/utils/blobToBase64';
 import { memoizePromiseWithTime } from '@dimensiondev/utils/memoizePromise';
 import { s3Worker } from '@dimensiondev/workers-client';
 import type { MediaToken } from '@dimensiondev/workers-s3';
 
 import { getFireflyAuthHeaders } from '#/lib/auth.js';
+import { getFireflyRootUrl } from '#/lib/fireflyApiRoot.js';
 
 /**
  * Uploads DM attachments to S3 through the Firefly S3 worker. A native re-implementation of
@@ -30,7 +31,7 @@ interface UploadMediaTokenResponse {
 }
 
 async function requestMediaToken(): Promise<MediaToken> {
-    const response = await fetch(`${FIREFLY_ROOT_URL}/v3/farcaster-hub/uploadMediaToken`, {
+    const response = await fetch(`${getFireflyRootUrl()}/v3/farcaster-hub/uploadMediaToken`, {
         headers: await getFireflyAuthHeaders(),
     });
     if (!response.ok) throw new Error(`Failed to request a media upload token (status ${response.status}).`);

@@ -67,7 +67,7 @@ function buildHeaders(config: ResolvedConfig, base: Record<string, string>): Rec
  * the response carries the next one.
  */
 export async function refreshFireflyToken(refreshToken: string, config: ResolvedConfig): Promise<FireflyTokenData> {
-    const url = joinUrl(config.fireflyRootUrl, '/v3/auth/refreshJWT');
+    const url = joinUrl(config.fireflyRootUrl(), '/v3/auth/refreshJWT');
     const res = await fetch(url, {
         method: 'POST',
         headers: buildHeaders(config, { 'content-type': 'application/json' }),
@@ -87,7 +87,7 @@ export async function exchangeLegacyFireflyToken(
     legacyToken: string,
     config: ResolvedConfig,
 ): Promise<FireflyTokenData> {
-    const url = joinUrl(config.fireflyRootUrl, '/v3/auth/exchangeLegacyJWT');
+    const url = joinUrl(config.fireflyRootUrl(), '/v3/auth/exchangeLegacyJWT');
     const res = await fetch(url, {
         method: 'POST',
         headers: buildHeaders(config, { Authorization: `Bearer ${legacyToken}` }),

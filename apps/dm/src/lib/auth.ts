@@ -1,11 +1,13 @@
 import { FireflyAuthClient } from '@dimensiondev/auth';
 
+import { getFireflyRootUrl } from '#/lib/fireflyApiRoot.js';
+
 /**
  * Reads the shared `firefly-state` localStorage session used across every firefly.social/* sub-site
- * on the same origin — the same session apps/web signs media-upload tokens with. No config needed:
- * defaults to production Firefly and web-mode token maintenance.
+ * on the same origin — the same session apps/web signs media-upload tokens with — with web-mode
+ * token maintenance. Tokens rotate against the API apps/web signed in with.
  */
-const fireflyAuthClient = new FireflyAuthClient({ mode: 'web' });
+const fireflyAuthClient = new FireflyAuthClient({ mode: 'web', fireflyRootUrl: getFireflyRootUrl });
 
 /**
  * The current bearer header, or `{}` when signed out. Never gates the caller — an unauthenticated

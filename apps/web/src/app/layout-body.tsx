@@ -1,5 +1,6 @@
 'use client';
 
+import { publishFireflyApiRoot } from '@dimensiondev/auth';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { installFireflyDevKeyFetch } from '@dimensiondev/utils/fireflyDevKey';
@@ -14,6 +15,7 @@ import { Providers } from '#/components/Providers.js';
 import { RouteProgressBar } from '#/components/RouteProgressBar.js';
 import { SessionUnauthorizedBoundaryTrigger } from '#/components/SessionUnauthorizedBoundaryTrigger.js';
 import { dynamic } from '#/esm/dynamic.js';
+import { settings } from '#/settings/index.js';
 
 const Modals = dynamic(() => import('#/modals/index.js').then((m) => m.Modals), { ssr: false });
 
@@ -24,6 +26,10 @@ const BeforeUnload = dynamic(() => import('#/components/Compose/BeforeUnload.js'
 // At module scope, before any query runs: Firefly API requests that bypass helpers/fetch
 // (shared packages, perps) also carry the test-backend key. No-op on the server.
 if (envs.external.NEXT_PUBLIC_FIREFLY_DEV_KEY_GATE === STATUS.Enabled) installFireflyDevKeyFetch();
+
+// Embedded sub-apps (chat, dm, wallet) share this origin's storage and read this, so they call the
+// same Firefly API as this deployment. No-op on the server.
+if (typeof window !== 'undefined') publishFireflyApiRoot(settings.FIREFLY_ROOT_URL);
 
 interface LayoutBodyProps {
     locale?: string;

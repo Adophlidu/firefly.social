@@ -1,4 +1,8 @@
 import { FireflyAuthClient } from '@dimensiondev/auth';
+import { STATUS } from '@dimensiondev/enums';
+import { envs } from '@dimensiondev/envs/web';
+
+import { settings } from '#/settings/index.js';
 
 // Routed through apps/web's own /api/chat/sessions/* proxy (apps/web/src/app/api/chat/sessions/)
 // rather than fetching the eve backend directly: a direct browser->EVE_HOST call from this
@@ -9,7 +13,12 @@ import { FireflyAuthClient } from '@dimensiondev/auth';
 // A separate client instance from apps/chat's own (and from apps/web's SessionHolder),
 // same pattern already used there: `mode: 'web'` reads the shared `firefly-state`
 // localStorage session used across every firefly.social/* sub-site on this origin.
-const fireflyAuthClient = new FireflyAuthClient({ mode: 'web' });
+// Rotates against the same API and policy as SessionHolder.
+const fireflyAuthClient = new FireflyAuthClient({
+    mode: 'web',
+    fireflyRootUrl: settings.FIREFLY_ROOT_URL,
+    policy: envs.external.NEXT_PUBLIC_FIREFLY_JWT_V3 === STATUS.Enabled ? 'auto' : 'legacy',
+});
 
 export async function getChatAuthHeaders(): Promise<Record<string, string>> {
     const token = await fireflyAuthClient.getAccessToken();

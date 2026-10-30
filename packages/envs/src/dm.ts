@@ -24,7 +24,8 @@ export const envs = {
     shared: {},
     internal: {} as Record<never, never>,
     external: ExternalEnvSchema.parse({
-        NEXT_PUBLIC_VERCEL_ENV: getEnvValue('NEXT_PUBLIC_VERCEL_ENV'),
+        // Vercel exposes its system env to Vite builds only under the VITE_ prefix.
+        NEXT_PUBLIC_VERCEL_ENV: getEnvValue('NEXT_PUBLIC_VERCEL_ENV') ?? getEnvValue('VITE_VERCEL_ENV'),
         NEXT_PUBLIC_BASE_PATH: getEnvValue('NEXT_PUBLIC_BASE_PATH') ?? '/dm-iframe',
         NEXT_PUBLIC_SITE_URL: getEnvValue('NEXT_PUBLIC_SITE_URL'),
         NEXT_PUBLIC_TIPS: getEnvValue('NEXT_PUBLIC_TIPS'),
