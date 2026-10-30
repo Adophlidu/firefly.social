@@ -39,6 +39,7 @@ import { ChatArchivedSessions } from '#/components/ChatArchivedSessions.js';
 import { ChatConnectionsSettings } from '#/components/ChatConnectionsSettings.js';
 import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeSettings } from '#/components/ChatRedeemCodeSettings.js';
+import { ChatSettingsPanel } from '#/components/ChatSettingsPanel.js';
 import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
 import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
 import { ChatSkillsSettings } from '#/components/ChatSkillsSettings.js';
@@ -186,7 +187,7 @@ const GeneralSettings = memo(function GeneralSettings() {
     const preferences = useChatPreferences();
 
     return (
-        <>
+        <ChatSettingsPanel footer={<Trans>Chat preferences are saved on this device.</Trans>}>
             <h3 className="text-base font-bold text-main">
                 <Trans>General</Trans>
             </h3>
@@ -299,10 +300,7 @@ const GeneralSettings = memo(function GeneralSettings() {
                     />
                 </ChatSettingsRow>
             </div>
-            <p className="mt-auto pt-5 text-xs text-second">
-                <Trans>Chat preferences are saved on this device.</Trans>
-            </p>
-        </>
+        </ChatSettingsPanel>
     );
 });
 
@@ -394,7 +392,7 @@ const UsageLastUpdated = memo(function UsageLastUpdated({ enabled }: { enabled: 
     const isFetching = quota.isFetching || usage.isFetching;
 
     return (
-        <div className="mt-auto flex items-center gap-1 pt-5 text-xs text-second">
+        <>
             {updatedAt ? (
                 <span>
                     {elapsed < 60_000 ? (
@@ -415,7 +413,7 @@ const UsageLastUpdated = memo(function UsageLastUpdated({ enabled }: { enabled: 
                     void Promise.all([quota.refetch(), usage.refetch()]);
                 }}
             />
-        </div>
+        </>
     );
 });
 
@@ -427,14 +425,19 @@ const UsageSettings = memo(function UsageSettings({
     enabled: boolean;
     initialRedeeming?: boolean;
 }) {
-    const { t } = useLingui();
     const { data, error, isLoading, refetch } = useAiQuota();
     const [redeeming, setRedeeming] = useState(initialRedeeming);
 
-    if (redeeming) return <ChatRedeemCodeSettings onBack={() => setRedeeming(false)} />;
+    if (redeeming) {
+        return (
+            <ChatSettingsPanel>
+                <ChatRedeemCodeSettings onBack={() => setRedeeming(false)} />
+            </ChatSettingsPanel>
+        );
+    }
 
     return (
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <ChatSettingsPanel footer={<UsageLastUpdated enabled={enabled} />}>
             <h3 className="text-base font-bold text-main">
                 <Trans>Usage</Trans>
             </h3>
@@ -467,8 +470,7 @@ const UsageSettings = memo(function UsageSettings({
             <div className="flex flex-col divide-y divide-line">
                 <MonthlyUsage enabled={enabled} />
             </div>
-            <UsageLastUpdated enabled={enabled} />
-        </div>
+        </ChatSettingsPanel>
     );
 });
 
@@ -742,11 +744,9 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                 </nav>
 
                 {section === 'general' ? (
-                    <section className="flex min-w-0 flex-1 flex-col overflow-y-auto px-6 py-5">
-                        <GeneralSettings />
-                    </section>
+                    <GeneralSettings />
                 ) : section === 'privacy' ? (
-                    <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                    <ChatSettingsPanel>
                         <PrivacySettings
                             enabled={open}
                             activeSessionId={activeSessionId}
@@ -755,28 +755,26 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                             onArchiveAllSessions={onArchiveAllSessions}
                             onDeleteAllSessions={onDeleteAllSessions}
                         />
-                    </section>
+                    </ChatSettingsPanel>
                 ) : section === 'memory' ? (
-                    <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-6 py-5">
+                    <ChatSettingsPanel>
                         <ChatMemorySettings />
-                    </section>
+                    </ChatSettingsPanel>
                 ) : section === 'skills' ? (
-                    <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                    <ChatSettingsPanel>
                         <ChatSkillsSettings />
-                    </section>
+                    </ChatSettingsPanel>
                 ) : section === 'connections' ? (
-                    <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                    <ChatSettingsPanel>
                         <ChatConnectionsSettings />
-                    </section>
+                    </ChatSettingsPanel>
                 ) : (
-                    <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-6 py-5">
-                        <UsageSettings
-                            // Each opening starts from its own sub-page.
-                            key={`${open}-${initialSection}`}
-                            enabled={open}
-                            initialRedeeming={initialSection === 'redeem'}
-                        />
-                    </section>
+                    <UsageSettings
+                        // Each opening starts from its own sub-page.
+                        key={`${open}-${initialSection}`}
+                        enabled={open}
+                        initialRedeeming={initialSection === 'redeem'}
+                    />
                 )}
             </div>
         </Modal>
