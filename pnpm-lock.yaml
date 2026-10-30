@@ -430,11 +430,11 @@ importers:
         specifier: workspace:^
         version: link:../../packages/utils
       eve:
-        specifier: ^0.80.0
-        version: 0.80.0(@opentelemetry/api@1.9.1)(ai@7.0.137(zod@4.6.7))
+        specifier: ^0.80.1
+        version: 0.80.1(@opentelemetry/api@1.9.1)(ai@7.0.137(zod@4.6.7))
       next:
-        specifier: 16.4.3
-        version: 16.4.3(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+        specifier: 16.4.2
+        version: 16.4.2(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       react:
         specifier: 19.2.9
         version: 19.2.9
@@ -11218,8 +11218,8 @@ packages:
     resolution: {integrity: sha512-kVscqXk4OCp68SZ0dkgEKVi6/8ij300KBWTJq32P/dYeWTSwK41WyTxalN1eRmA5Z9UU/LX9D7FWSmV9SAYx6g==}
     engines: {node: '>=0.10.0'}
 
-  eve@0.80.0:
-    resolution: {integrity: sha512-ocFBHm5swGuTyW/JXW72Ze6wge8yI8Le6FoDuQG6me3QNyPckYKakxAjqlw53jasrIRfxvNxvjBVLQXGuEyB8g==}
+  eve@0.80.1:
+    resolution: {integrity: sha512-s890vy5W9Cqovq2ceIb+oe7zLVclPPidceso9ln17ljNwRLGE+92uGz1K7tayvhcXVK/z5bjx0szLNeLR2ItPA==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -18822,8 +18822,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.4
     optional: true
 
-  '@next/env@16.4.2':
-    optional: true
+  '@next/env@16.4.2': {}
 
   '@next/env@16.4.3': {}
 
@@ -27041,7 +27040,7 @@ snapshots:
 
   esutils@2.0.3: {}
 
-  eve@0.80.0(@opentelemetry/api@1.9.1)(ai@7.0.137(zod@4.6.7)):
+  eve@0.80.1(@opentelemetry/api@1.9.1)(ai@7.0.137(zod@4.6.7)):
     dependencies:
       ai: 7.0.137(zod@4.6.7)
       nitro: 3.0.260903-beta
@@ -28910,7 +28909,6 @@ snapshots:
       - '@babel/core'
       - '@types/node'
       - babel-plugin-macros
-    optional: true
 
   next@16.4.3(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9):
     dependencies:
@@ -32264,7 +32262,7 @@ time:
   eslint-plugin-unicorn@62.0.0: '2025-10-26T06:56:45.475Z'
   eslint-plugin-unused-imports@4.4.1: '2026-02-09T09:00:08.682Z'
   eslint@9.39.5: '2026-07-10T20:41:47.507Z'
-  eve@0.80.0: '2026-10-15T20:52:44.758Z'
+  eve@0.80.1: '2026-10-16T14:34:17.995Z'
   fflate@0.7.5: '2026-07-20T16:20:32.994Z'
   firebase@11.10.0: '2025-06-30T16:49:30.491Z'
   foxact@0.2.55: '2026-03-13T09:08:42.556Z'
@@ -32296,6 +32294,7 @@ time:
   motion@12.40.0: '2026-05-21T12:00:11.274Z'
   next-auth@4.24.15: '2026-07-20T23:19:38.021Z'
   next-intl@4.12.0: '2026-05-13T10:23:37.100Z'
+  next@16.4.2: '2026-10-15T20:57:24.007Z'
   next@16.4.3: '2026-10-23T13:40:24.922Z'
   nitro@3.0.1-alpha.2: '2026-01-21T18:46:06.916Z'
   nuqs@2.8.9: '2026-02-27T15:51:04.508Z'

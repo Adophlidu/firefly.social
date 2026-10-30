@@ -32,8 +32,8 @@
         "@dimensiondev/iframe-bridge": "workspace:^",
         "@dimensiondev/ui": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
-        "eve": "^0.80.0",
-        "next": "16.4.3",
+        "eve": "^0.80.1",
+        "next": "16.4.2",
         "react": "19.2.9",
         "react-dom": "19.2.9"
     },
