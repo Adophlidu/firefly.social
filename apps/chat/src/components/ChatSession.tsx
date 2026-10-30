@@ -475,7 +475,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         },
         [],
     );
-    const availableCommands = [...(hasMessages ? SESSION_COMMANDS : []), ...(embedded ? SETTINGS_COMMANDS : [])];
+    // Blank (empty) chats hide the command button entirely; usage/settings are
+    // reachable from the host chrome, so they only join the menu once a thread exists.
+    const availableCommands = hasMessages ? [...SESSION_COMMANDS, ...(embedded ? SETTINGS_COMMANDS : [])] : [];
     const selectedModelOption = getChatModelOption(selectedModelId);
     const modelMenuOptions = getChatModelOptions().map((option) => ({
         id: option.id,
