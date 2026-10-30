@@ -131,8 +131,10 @@ function ShareSession({ title, events }: { title: string | null; events: readonl
     return (
         <div className="flex size-full min-h-0 flex-col overflow-hidden">
             {title ? (
-                <div className="flex items-center p-4 md:px-6">
-                    <h1 className="truncate text-medium font-bold leading-[22px] text-main">{title}</h1>
+                <div className="flex items-center justify-center p-4 md:px-6">
+                    <h1 className="min-w-0 truncate text-center text-medium font-bold leading-[22px] text-main">
+                        {title}
+                    </h1>
                 </div>
             ) : (
                 <div className="h-4" />

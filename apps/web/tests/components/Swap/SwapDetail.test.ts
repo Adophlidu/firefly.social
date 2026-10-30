@@ -54,7 +54,11 @@ vi.mock('@dimensiondev/ui/ChainIcon', () => ({
     ChainIcon: ({ chainId }: { chainId?: number }) =>
         createElement('span', { 'data-testid': 'chain-icon', 'data-chain-id': String(chainId) }),
 }));
-vi.mock('#/components/Comeback.js', () => ({ Comeback: () => null }));
+vi.mock('#/components/DetailHeader.js', () => ({
+    DETAIL_HEADER_ACTION_CLASS_NAME: '',
+    DetailHeader: ({ title, actions }: { title?: ReactNode; actions?: ReactNode }) =>
+        createElement('div', { 'data-testid': 'detail-header' }, title, actions),
+}));
 vi.mock('#/components/Image.js', () => ({ Image: () => null }));
 vi.mock('#/components/Link.js', () => ({
     Link: ({ children, href }: { children?: ReactNode; href: string }) => createElement('a', { href }, children),
