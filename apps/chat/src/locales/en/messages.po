@@ -101,6 +101,9 @@ msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it 
 msgid "Couldn’t load this trader"
 msgstr "Couldn’t load this trader"
 
+msgid "Archive chat?"
+msgstr "Archive chat?"
+
 msgid "Previous 7 Days"
 msgstr "Previous 7 Days"
 
@@ -461,6 +464,9 @@ msgstr "Which ETH staking pools have the highest and most stable 30-day average 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Making {etherscanCount} Etherscan requests"
 
+msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
+msgstr "This chat will be deleted and its shared links will stop working. This can't be undone."
+
 msgid "Context cleared"
 msgstr "Context cleared"
 
@@ -526,6 +532,9 @@ msgstr "Feed"
 
 msgid "Research a token"
 msgstr "Research a token"
+
+msgid "Cancel"
+msgstr "Cancel"
 
 msgid "User Name should not be blank"
 msgstr "User Name should not be blank"
@@ -768,6 +777,9 @@ msgstr "Bad response"
 msgid "Thought briefly"
 msgstr "Thought briefly"
 
+msgid "Delete chat?"
+msgstr "Delete chat?"
+
 msgid "Attach"
 msgstr "Attach"
 
@@ -898,6 +910,9 @@ msgstr "Clear failed."
 
 msgid "Pinned"
 msgstr "Pinned"
+
+msgid "This chat will move to Archived chats. You can still open it there."
+msgstr "This chat will move to Archived chats. You can still open it there."
 
 msgid "This account is unavailable."
 msgstr "This account is unavailable."

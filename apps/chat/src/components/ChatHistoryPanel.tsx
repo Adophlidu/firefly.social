@@ -1,6 +1,9 @@
 'use client';
 
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ChatHistoryDrawer } from '@dimensiondev/ui/ChatHistoryDrawer';
+import { Modal } from '@dimensiondev/ui/Modal';
+import { Trans } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation.js';
 import { memo, useEffect, useState } from 'react';
 
@@ -21,6 +24,8 @@ interface ChatHistoryPanelProps {
     onArchive?: (sessionId: string) => void;
 }
 
+type PendingAction = { type: 'archive' | 'delete'; sessionId: string };
+
 export const ChatHistoryPanel = memo(function ChatHistoryPanel({
     open,
     onClose,
@@ -37,6 +42,11 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
     const [isLoadingMore, setIsLoadingMore] = useState(false);
     // Bumped by Retry to re-run the load effect.
     const [attempt, setAttempt] = useState(0);
+    // Keep `action` after close so the exit transition doesn't flash the wrong title.
+    const [confirm, setConfirm] = useState<{ open: boolean; action: PendingAction | null }>({
+        open: false,
+        action: null,
+    });
 
     useEffect(() => {
         if (!open) return;
@@ -110,49 +120,90 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
         void updateSession(sessionId, { isPinned }).catch(() => {});
     };
 
-    const handleArchive = (sessionId: string) => {
+    const removeSessionLocally = (sessionId: string) => {
         setSessions((current) => {
             const next = current?.filter((session) => session.sessionId !== sessionId) ?? current;
             cachedSessions = next;
             return next;
         });
-        void updateSession(sessionId, { isArchived: true }).catch(() => {
-            // best-effort: the row already left the list; a stale entry reappearing on next open is fine
-        });
-        onArchive?.(sessionId);
     };
 
-    const handleDelete = (sessionId: string) => {
-        setSessions((current) => {
-            const next = current?.filter((session) => session.sessionId !== sessionId) ?? current;
-            cachedSessions = next;
-            return next;
-        });
+    const closeConfirm = () => setConfirm((current) => ({ ...current, open: false }));
+
+    const confirmPending = () => {
+        const action = confirm.action;
+        closeConfirm();
+        if (!action) return;
+
+        const { type, sessionId } = action;
+        removeSessionLocally(sessionId);
+
+        if (type === 'archive') {
+            void updateSession(sessionId, { isArchived: true }).catch(() => {
+                // best-effort: the row already left the list; a stale entry reappearing on next open is fine
+            });
+            onArchive?.(sessionId);
+            return;
+        }
+
         void deleteSession(sessionId).catch(() => {
             // best-effort: the row already left the list; a stale entry reappearing on next open is fine
         });
         if (sessionId === activeSessionId) onNewChat();
     };
 
+    const isArchiveConfirm = confirm.action?.type === 'archive';
+
     return (
-        <ChatHistoryDrawer
-            open={open}
-            onClose={onClose}
-            onExited={onExited}
-            onNewChat={onNewChat}
-            sessions={sessions ?? undefined}
-            error={error}
-            onRetry={handleRetry}
-            hasMore={nextCursor !== undefined}
-            isLoadingMore={isLoadingMore}
-            onLoadMore={handleLoadMore}
-            activeSessionId={activeSessionId}
-            streamingSessionId={streamingSessionId}
-            onSelect={openSession}
-            onRename={handleRename}
-            onPin={handlePin}
-            onArchive={handleArchive}
-            onDelete={handleDelete}
-        />
+        <>
+            <ChatHistoryDrawer
+                open={open}
+                onClose={onClose}
+                onExited={onExited}
+                onNewChat={onNewChat}
+                sessions={sessions ?? undefined}
+                error={error}
+                onRetry={handleRetry}
+                hasMore={nextCursor !== undefined}
+                isLoadingMore={isLoadingMore}
+                onLoadMore={handleLoadMore}
+                activeSessionId={activeSessionId}
+                streamingSessionId={streamingSessionId}
+                onSelect={openSession}
+                onRename={handleRename}
+                onPin={handlePin}
+                onArchive={(sessionId) => setConfirm({ open: true, action: { type: 'archive', sessionId } })}
+                onDelete={(sessionId) => setConfirm({ open: true, action: { type: 'delete', sessionId } })}
+            />
+            <Modal
+                open={confirm.open}
+                onClose={closeConfirm}
+                title={isArchiveConfirm ? <Trans>Archive chat?</Trans> : <Trans>Delete chat?</Trans>}
+                enableClose
+                className="w-[320px] max-w-[clamp(386px,90vw,95vw)] bg-bgModal md:w-[355px]"
+                panelClassName="contents"
+            >
+                <div className="flex flex-1 flex-col gap-6 p-6 pt-0">
+                    <p className="text-medium text-main">
+                        {isArchiveConfirm ? (
+                            <Trans>This chat will move to Archived chats. You can still open it there.</Trans>
+                        ) : (
+                            <Trans>
+                                This chat will be deleted and its shared links will stop working. This can&apos;t be
+                                undone.
+                            </Trans>
+                        )}
+                    </p>
+                    <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
+                        <ActionButton variant="secondary" onClick={closeConfirm}>
+                            <Trans>Cancel</Trans>
+                        </ActionButton>
+                        <ActionButton variant={isArchiveConfirm ? 'primary' : 'danger'} onClick={confirmPending}>
+                            {isArchiveConfirm ? <Trans>Archive</Trans> : <Trans>Delete</Trans>}
+                        </ActionButton>
+                    </div>
+                </div>
+            </Modal>
+        </>
     );
 });

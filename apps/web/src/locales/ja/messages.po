@@ -451,6 +451,9 @@ msgstr "あなたの文体で投稿を下書きし、各ネットワークの長
 msgid "1H Moneyline"
 msgstr "前半マネーライン"
 
+msgid "Archive chat?"
+msgstr "チャットをアーカイブしますか？"
+
 msgid "Claimed successfully."
 msgstr "受け取りに成功しました。"
 
@@ -2092,6 +2095,9 @@ msgstr "反クジラ機能は変更できません。"
 msgid "Permanently delete every chat, archived ones included."
 msgstr "アーカイブ済みを含むすべてのチャットを完全に削除します。"
 
+msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
+msgstr "このチャットは削除され、共有リンクも使えなくなります。この操作は元に戻せません。"
+
 msgid "6h"
 msgstr "6時間"
 
@@ -3697,6 +3703,9 @@ msgstr "市場を選択"
 msgid "Thought briefly"
 msgstr "短く思考"
 
+msgid "Delete chat?"
+msgstr "チャットを削除しますか？"
+
 msgid "What Firefly AI should remember"
 msgstr "Firefly AI に覚えてほしいこと"
 
@@ -4197,6 +4206,9 @@ msgstr "純資産"
 
 msgid "Pinned"
 msgstr "ピン留め済み"
+
+msgid "This chat will move to Archived chats. You can still open it there."
+msgstr "このチャットはアーカイブされたチャットに移動します。そこから引き続き開けます。"
 
 msgid "Loading order book…"
 msgstr "板情報を読み込み中…"

@@ -1,9 +1,11 @@
 'use client';
 
 import { ChatHistoryDrawer as GenericChatHistoryDrawer } from '@dimensiondev/ui/ChatHistoryDrawer';
+import { Trans } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import { memo } from 'react';
 
+import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import {
     CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
     CHAT_SESSIONS_QUERY_KEY,
@@ -80,26 +82,58 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     };
 
     const handleArchive = (sessionId: string) => {
-        queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
-            mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? null : s)),
-        );
-        // Refetch the Settings archived list once the PATCH lands.
-        void updateChatSession(sessionId, { isArchived: true })
-            .catch(() => {
-                // best-effort: the row already left the list; a stale entry reappearing on next open is fine
-            })
-            .finally(() => void queryClient.invalidateQueries({ queryKey: CHAT_ARCHIVED_SESSIONS_QUERY_KEY }));
-        onArchive?.(sessionId);
+        void (async () => {
+            const confirmed = await openAndWaitForCloseConfirmModal({
+                title: <Trans>Archive chat?</Trans>,
+                content: (
+                    <p className="text-medium text-main">
+                        <Trans>This chat will move to Archived chats. You can still open it there.</Trans>
+                    </p>
+                ),
+                variant: 'normal',
+                enableCancelButton: true,
+                confirmButtonText: <Trans>Archive</Trans>,
+            });
+            if (!confirmed) return;
+
+            queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
+                mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? null : s)),
+            );
+            // Refetch the Settings archived list once the PATCH lands.
+            void updateChatSession(sessionId, { isArchived: true })
+                .catch(() => {
+                    // best-effort: the row already left the list; a stale entry reappearing on next open is fine
+                })
+                .finally(() => void queryClient.invalidateQueries({ queryKey: CHAT_ARCHIVED_SESSIONS_QUERY_KEY }));
+            onArchive?.(sessionId);
+        })();
     };
 
     const handleDelete = (sessionId: string) => {
-        queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
-            mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? null : s)),
-        );
-        void deleteChatSession(sessionId).catch(() => {
-            // best-effort: the row already left the list; a stale entry reappearing on next open is fine
-        });
-        if (sessionId === activeSessionId) onNewChat();
+        void (async () => {
+            const confirmed = await openAndWaitForCloseConfirmModal({
+                title: <Trans>Delete chat?</Trans>,
+                content: (
+                    <p className="text-medium text-main">
+                        <Trans>
+                            This chat will be deleted and its shared links will stop working. This can&apos;t be undone.
+                        </Trans>
+                    </p>
+                ),
+                variant: 'danger',
+                enableCancelButton: true,
+                confirmButtonText: <Trans>Delete</Trans>,
+            });
+            if (!confirmed) return;
+
+            queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
+                mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? null : s)),
+            );
+            void deleteChatSession(sessionId).catch(() => {
+                // best-effort: the row already left the list; a stale entry reappearing on next open is fine
+            });
+            if (sessionId === activeSessionId) onNewChat();
+        })();
     };
 
     return (

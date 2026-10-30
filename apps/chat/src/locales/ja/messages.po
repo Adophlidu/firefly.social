@@ -99,6 +99,9 @@ msgstr "これは読み取り可能なテキストではなく、生の 32 バ�
 msgid "Couldn’t load this trader"
 msgstr "このトレーダーを読み込めませんでした"
 
+msgid "Archive chat?"
+msgstr "チャットをアーカイブしますか？"
+
 msgid "Previous 7 Days"
 msgstr "過去7日間"
 
@@ -457,6 +460,9 @@ msgstr "30 日平均 APY が最も高く安定している ETH ステーキン�
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
 
+msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
+msgstr "このチャットは削除され、共有リンクも使えなくなります。この操作は元に戻せません。"
+
 msgid "Context cleared"
 msgstr "コンテキストをクリアしました"
 
@@ -522,6 +528,9 @@ msgstr "フィード"
 
 msgid "Research a token"
 msgstr "トークンをリサーチ"
+
+msgid "Cancel"
+msgstr "キャンセル"
 
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
@@ -759,6 +768,9 @@ msgstr "悪い回答"
 msgid "Thought briefly"
 msgstr "短く思考"
 
+msgid "Delete chat?"
+msgstr "チャットを削除しますか？"
+
 msgid "Attach"
 msgstr "添付"
 
@@ -888,6 +900,9 @@ msgstr "消去に失敗しました。"
 
 msgid "Pinned"
 msgstr "ピン留め"
+
+msgid "This chat will move to Archived chats. You can still open it there."
+msgstr "このチャットはアーカイブされたチャットに移動します。そこから引き続き開けます。"
 
 msgid "This account is unavailable."
 msgstr "このアカウントは利用できません。"

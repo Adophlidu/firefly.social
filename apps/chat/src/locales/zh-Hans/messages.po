@@ -99,6 +99,9 @@ msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无�
 msgid "Couldn’t load this trader"
 msgstr "无法加载此交易者"
 
+msgid "Archive chat?"
+msgstr "归档此聊天？"
+
 msgid "Previous 7 Days"
 msgstr "过去 7 天"
 
@@ -457,6 +460,9 @@ msgstr "30 天平均 APY 最稳定、最高的 ETH 质押池子是哪些？"
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "正在发起 {etherscanCount} 次 Etherscan 请求"
 
+msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
+msgstr "此聊天将被删除，分享链接也会失效。此操作无法撤销。"
+
 msgid "Context cleared"
 msgstr "上下文已清除"
 
@@ -522,6 +528,9 @@ msgstr "帖子"
 
 msgid "Research a token"
 msgstr "研究一个代币"
+
+msgid "Cancel"
+msgstr "取消"
 
 msgid "User Name should not be blank"
 msgstr "名称不可以为空"
@@ -759,6 +768,9 @@ msgstr "不好的回答"
 msgid "Thought briefly"
 msgstr "短暂思考"
 
+msgid "Delete chat?"
+msgstr "删除此聊天？"
+
 msgid "Attach"
 msgstr "添加附件"
 
@@ -888,6 +900,9 @@ msgstr "清除失败。"
 
 msgid "Pinned"
 msgstr "已置顶"
+
+msgid "This chat will move to Archived chats. You can still open it there."
+msgstr "此聊天将移至已归档的聊天，你仍可以在那里打开它。"
 
 msgid "This account is unavailable."
 msgstr "当前账号不可用。"

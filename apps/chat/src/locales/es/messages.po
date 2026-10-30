@@ -102,6 +102,9 @@ msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede s
 msgid "Couldn’t load this trader"
 msgstr "No se pudo cargar este trader"
 
+msgid "Archive chat?"
+msgstr "¿Archivar chat?"
+
 msgid "Previous 7 Days"
 msgstr "Últimos 7 días"
 
@@ -462,6 +465,9 @@ msgstr "¿Qué pools de staking de ETH tienen el APY medio a 30 días más alto 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Haciendo {etherscanCount} solicitudes a Etherscan"
 
+msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
+msgstr "Este chat se eliminará y sus enlaces compartidos dejarán de funcionar. Esta acción no se puede deshacer."
+
 msgid "Context cleared"
 msgstr "Contexto borrado"
 
@@ -527,6 +533,9 @@ msgstr "Noticias"
 
 msgid "Research a token"
 msgstr "Investigar un token"
+
+msgid "Cancel"
+msgstr "Cancelar"
 
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
@@ -769,6 +778,9 @@ msgstr "Mala respuesta"
 msgid "Thought briefly"
 msgstr "Pensó brevemente"
 
+msgid "Delete chat?"
+msgstr "¿Eliminar chat?"
+
 msgid "Attach"
 msgstr "Adjuntar"
 
@@ -899,6 +911,9 @@ msgstr "Error al borrar."
 
 msgid "Pinned"
 msgstr "Fijados"
+
+msgid "This chat will move to Archived chats. You can still open it there."
+msgstr "Este chat se moverá a Chats archivados. Podrás seguir abriéndolo allí."
 
 msgid "This account is unavailable."
 msgstr "Esta cuenta no está disponible."

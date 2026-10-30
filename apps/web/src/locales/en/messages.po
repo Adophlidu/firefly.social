@@ -454,6 +454,9 @@ msgstr "Draft posts in your voice and adapt them to each network's length and fo
 msgid "1H Moneyline"
 msgstr "1H Moneyline"
 
+msgid "Archive chat?"
+msgstr "Archive chat?"
+
 msgid "Claimed successfully."
 msgstr "Claimed successfully."
 
@@ -2103,6 +2106,9 @@ msgstr "Anti whale can not be modified."
 msgid "Permanently delete every chat, archived ones included."
 msgstr "Permanently delete every chat, archived ones included."
 
+msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
+msgstr "This chat will be deleted and its shared links will stop working. This can't be undone."
+
 msgid "6h"
 msgstr "6h"
 
@@ -3720,6 +3726,9 @@ msgstr "Select Market"
 msgid "Thought briefly"
 msgstr "Thought briefly"
 
+msgid "Delete chat?"
+msgstr "Delete chat?"
+
 msgid "What Firefly AI should remember"
 msgstr "What Firefly AI should remember"
 
@@ -4224,6 +4233,9 @@ msgstr "Net Worth"
 
 msgid "Pinned"
 msgstr "Pinned"
+
+msgid "This chat will move to Archived chats. You can still open it there."
+msgstr "This chat will move to Archived chats. You can still open it there."
 
 msgid "Loading order book…"
 msgstr "Loading order book…"

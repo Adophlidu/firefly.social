@@ -451,6 +451,9 @@ msgstr "내 말투로 게시물 초안을 작성하고 각 네트워크의 길�
 msgid "1H Moneyline"
 msgstr "전반 머니라인"
 
+msgid "Archive chat?"
+msgstr "채팅을 보관할까요?"
+
 msgid "Claimed successfully."
 msgstr "클레임에 성공했습니다."
 
@@ -2092,6 +2095,9 @@ msgstr "반고래 메커니즘을 수정할 수 없습니다."
 msgid "Permanently delete every chat, archived ones included."
 msgstr "보관된 채팅을 포함한 모든 채팅을 영구적으로 삭제합니다."
 
+msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
+msgstr "이 채팅이 삭제되고 공유 링크도 더 이상 작동하지 않습니다. 이 작업은 되돌릴 수 없습니다."
+
 msgid "6h"
 msgstr "6시간"
 
@@ -3697,6 +3703,9 @@ msgstr "마켓 선택"
 msgid "Thought briefly"
 msgstr "짧게 생각함"
 
+msgid "Delete chat?"
+msgstr "채팅을 삭제할까요?"
+
 msgid "What Firefly AI should remember"
 msgstr "Firefly AI가 기억할 내용"
 
@@ -4197,6 +4206,9 @@ msgstr "순자산"
 
 msgid "Pinned"
 msgstr "고정됨"
+
+msgid "This chat will move to Archived chats. You can still open it there."
+msgstr "이 채팅은 보관된 채팅으로 이동합니다. 그곳에서 계속 열 수 있습니다."
 
 msgid "Loading order book…"
 msgstr "호가창을 불러오는 중…"

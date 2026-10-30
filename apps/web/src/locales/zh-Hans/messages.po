@@ -451,6 +451,9 @@ msgstr "以你的风格起草帖子，并适配各网络的长度和格式。"
 msgid "1H Moneyline"
 msgstr "1H 独赢"
 
+msgid "Archive chat?"
+msgstr "归档此聊天？"
+
 msgid "Claimed successfully."
 msgstr "领取成功。"
 
@@ -2092,6 +2095,9 @@ msgstr "反鲸鱼机制无法被修改。"
 msgid "Permanently delete every chat, archived ones included."
 msgstr "永久删除所有聊天，包括已归档的。"
 
+msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
+msgstr "此聊天将被删除，分享链接也会失效。此操作无法撤销。"
+
 msgid "6h"
 msgstr "6 小时"
 
@@ -3697,6 +3703,9 @@ msgstr "选择市场"
 msgid "Thought briefly"
 msgstr "短暂思考"
 
+msgid "Delete chat?"
+msgstr "删除此聊天？"
+
 msgid "What Firefly AI should remember"
 msgstr "希望 Firefly AI 记住的内容"
 
@@ -4197,6 +4206,9 @@ msgstr "净资产"
 
 msgid "Pinned"
 msgstr "已置顶"
+
+msgid "This chat will move to Archived chats. You can still open it there."
+msgstr "此聊天将移至已归档的聊天，你仍可以在那里打开它。"
 
 msgid "Loading order book…"
 msgstr "正在加载订单簿…"

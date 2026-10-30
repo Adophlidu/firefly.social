@@ -455,6 +455,9 @@ msgstr "Redacta publicaciones con tu estilo y adáptalas a la longitud y el form
 msgid "1H Moneyline"
 msgstr "1H Apuesta al ganador"
 
+msgid "Archive chat?"
+msgstr "¿Archivar chat?"
+
 msgid "Claimed successfully."
 msgstr "Reclamado con éxito."
 
@@ -2104,6 +2107,9 @@ msgstr "El Anti whale no se puede modificar."
 msgid "Permanently delete every chat, archived ones included."
 msgstr "Elimina permanentemente todos los chats, incluidos los archivados."
 
+msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
+msgstr "Este chat se eliminará y sus enlaces compartidos dejarán de funcionar. Esta acción no se puede deshacer."
+
 msgid "6h"
 msgstr "6h"
 
@@ -3721,6 +3727,9 @@ msgstr "Seleccionar mercado"
 msgid "Thought briefly"
 msgstr "Pensó brevemente"
 
+msgid "Delete chat?"
+msgstr "¿Eliminar chat?"
+
 msgid "What Firefly AI should remember"
 msgstr "Lo que Firefly AI debe recordar"
 
@@ -4225,6 +4234,9 @@ msgstr "Patrimonio neto"
 
 msgid "Pinned"
 msgstr "Anclado"
+
+msgid "This chat will move to Archived chats. You can still open it there."
+msgstr "Este chat se moverá a Chats archivados. Podrás seguir abriéndolo allí."
 
 msgid "Loading order book…"
 msgstr "Cargando libro de órdenes…"

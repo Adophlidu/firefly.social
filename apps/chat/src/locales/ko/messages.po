@@ -99,6 +99,9 @@ msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입
 msgid "Couldn’t load this trader"
 msgstr "이 트레이더를 불러올 수 없습니다"
 
+msgid "Archive chat?"
+msgstr "채팅을 보관할까요?"
+
 msgid "Previous 7 Days"
 msgstr "지난 7일"
 
@@ -457,6 +460,9 @@ msgstr "30일 평균 APY가 가장 높고 안정적인 ETH 스테이킹 풀은 �
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회 진행 중"
 
+msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
+msgstr "이 채팅이 삭제되고 공유 링크도 더 이상 작동하지 않습니다. 이 작업은 되돌릴 수 없습니다."
+
 msgid "Context cleared"
 msgstr "컨텍스트를 지웠습니다"
 
@@ -522,6 +528,9 @@ msgstr "피드"
 
 msgid "Research a token"
 msgstr "토큰 리서치"
+
+msgid "Cancel"
+msgstr "취소"
 
 msgid "User Name should not be blank"
 msgstr "사용자 이름은 비워 둘 수 없습니다"
@@ -759,6 +768,9 @@ msgstr "나쁜 응답"
 msgid "Thought briefly"
 msgstr "짧게 생각함"
 
+msgid "Delete chat?"
+msgstr "채팅을 삭제할까요?"
+
 msgid "Attach"
 msgstr "첨부"
 
@@ -888,6 +900,9 @@ msgstr "지우기에 실패했습니다."
 
 msgid "Pinned"
 msgstr "고정됨"
+
+msgid "This chat will move to Archived chats. You can still open it there."
+msgstr "이 채팅은 보관된 채팅으로 이동합니다. 그곳에서 계속 열 수 있습니다."
 
 msgid "This account is unavailable."
 msgstr "이 계정은 사용할 수 없습니다."

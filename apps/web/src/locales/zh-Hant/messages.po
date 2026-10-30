@@ -451,6 +451,9 @@ msgstr "以你的風格起草貼文，並配合各網路的長度與格式。"
 msgid "1H Moneyline"
 msgstr "上半場獨贏"
 
+msgid "Archive chat?"
+msgstr "封存此聊天？"
+
 msgid "Claimed successfully."
 msgstr "領取成功。"
 
@@ -2092,6 +2095,9 @@ msgstr "反巨鯨機制無法修改。"
 msgid "Permanently delete every chat, archived ones included."
 msgstr "永久刪除所有聊天，包括已封存的。"
 
+msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
+msgstr "此聊天將被刪除，分享連結也會失效。此操作無法復原。"
+
 msgid "6h"
 msgstr "6小時"
 
@@ -3697,6 +3703,9 @@ msgstr "選擇市場"
 msgid "Thought briefly"
 msgstr "短暫思考"
 
+msgid "Delete chat?"
+msgstr "刪除此聊天？"
+
 msgid "What Firefly AI should remember"
 msgstr "希望 Firefly AI 記住的內容"
 
@@ -4197,6 +4206,9 @@ msgstr "淨值"
 
 msgid "Pinned"
 msgstr "已釘選"
+
+msgid "This chat will move to Archived chats. You can still open it there."
+msgstr "此聊天將移至已封存的聊天，你仍可以在那裡開啟它。"
 
 msgid "Loading order book…"
 msgstr "正在載入訂單簿…"
