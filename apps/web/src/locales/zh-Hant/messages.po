@@ -156,6 +156,9 @@ msgstr "請輸入您的電子郵件地址，我們將發送一次性驗證碼進
 msgid "View orders"
 msgstr "查看訂單"
 
+msgid "Tell Firefly what to remember"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
 msgstr "已在 {sourceName} 上追蹤 @{0}"
@@ -1054,6 +1057,9 @@ msgstr "重試"
 msgid "Following on"
 msgstr "關注於"
 
+msgid "Tell Firefly what to change"
+msgstr ""
+
 msgid "Get Post"
 msgstr "取得貼文"
 
@@ -1236,9 +1242,6 @@ msgstr "請確保配對碼一致"
 
 msgid "Report submitted"
 msgstr "已檢舉"
-
-msgid "Key"
-msgstr "鍵"
 
 msgid "Username"
 msgstr "用戶名"
@@ -1453,9 +1456,6 @@ msgstr "重試"
 
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "此活動已結束。敬請期待後續動向！"
-
-msgid "Use lowercase letters, numbers, dots, dashes or underscores."
-msgstr "只能使用小寫字母、數字、點、連字號或底線。"
 
 msgid "Top 11-20"
 msgstr "前 11-20"
@@ -2080,6 +2080,9 @@ msgstr "暫無持倉"
 msgid "Available Balance"
 msgstr "可用餘額"
 
+msgid "Last updated"
+msgstr ""
+
 msgid "Follow @thefireflyapp on X"
 msgstr "在 X 追蹤 @thefireflyapp"
 
@@ -2103,6 +2106,9 @@ msgstr "6小時"
 
 msgid "Multi-device login is required for schedule post. Set a 6-digit password to verify your identity."
 msgstr "定時發佈需啟用多裝置登入。請設定 6 位數字密碼以驗證身份。"
+
+msgid "Memory is full. Delete one before adding another."
+msgstr ""
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited 支持者"
@@ -3706,9 +3712,6 @@ msgstr "短暫思考"
 msgid "Delete chat?"
 msgstr "刪除此聊天？"
 
-msgid "What Firefly AI should remember"
-msgstr "希望 Firefly AI 記住的內容"
-
 msgid "Attach"
 msgstr "新增附件"
 
@@ -4319,6 +4322,9 @@ msgstr "收起結果"
 msgid "Failed to connect on {source}"
 msgstr "在 {source} 上連接失敗"
 
+msgid "Could not update memory. Try again."
+msgstr ""
+
 msgid "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 msgstr "自訂你的紅包發送者名稱：可選擇社交帳號或錢包地址。"
 
@@ -4887,9 +4893,6 @@ msgstr "連接所需的社交帳號以進行選擇"
 
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "創建紅包 24 小時後可撤回未領取數額。"
-
-msgid "Add memory"
-msgstr "新增記憶"
 
 msgid "Hide token"
 msgstr "隱藏代幣"
@@ -5894,6 +5897,9 @@ msgstr "最終結果：{outcomeLabel}"
 msgid "Mute {displayName}"
 msgstr "隱藏 {displayName}"
 
+msgid "What Firefly AI remembers about you across conversations. Tell it what to remember below — changes apply from your next message."
+msgstr ""
+
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} 位元組"
 
@@ -6361,6 +6367,9 @@ msgstr "達到影片時長上限"
 msgid "Account Connection"
 msgstr "帳戶連線"
 
+msgid "Updating memory"
+msgstr ""
+
 msgid "Delete all chats"
 msgstr "刪除全部聊天"
 
@@ -6521,9 +6530,6 @@ msgstr "狀態"
 
 msgid "Pending"
 msgstr "待定中"
-
-msgid "What Firefly AI remembers about you across conversations. Changes apply from your next message."
-msgstr "Firefly AI 在各個對話中記住的關於你的資訊。修改會從你的下一則訊息開始生效。"
 
 msgid "Only people followed by the author can comment on this post."
 msgstr "只有作者追蹤的人才能回覆此貼文。"
@@ -7146,9 +7152,6 @@ msgstr "地圖勝者"
 msgid "Left #{0} on {sourceName}"
 msgstr "在 {sourceName} 退出了 #{0}"
 
-msgid "Memory is full. Delete one to add another."
-msgstr "記憶已滿。請先刪除一則再新增。"
-
 msgid "Translating..."
 msgstr "正在翻譯..."
 
@@ -7568,6 +7571,9 @@ msgstr "搜尋中..."
 
 msgid "Feedback"
 msgstr "反饋"
+
+msgid "Updating memory…"
+msgstr ""
 
 msgctxt "GIF category"
 msgid "Yes"

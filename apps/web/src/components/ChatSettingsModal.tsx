@@ -745,7 +745,7 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                         />
                     </section>
                 ) : section === 'memory' ? (
-                    <section className="min-w-0 flex-1 overflow-y-auto px-6 py-5">
+                    <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-6 py-5">
                         <ChatMemorySettings />
                     </section>
                 ) : section === 'skills' ? (

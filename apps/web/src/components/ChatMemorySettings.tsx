@@ -1,25 +1,21 @@
 'use client';
 
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { cn } from '@dimensiondev/utils/cn';
+import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { memo, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 
+import { invalidateAiQuota } from '#/hooks/useChatAccess.js';
 import { invalidateChatMemories, useChatMemories } from '#/hooks/useChatMemories.js';
-import {
-    type ChatMemory,
-    deleteChatMemory,
-    MEMORY_KEY_PATTERN,
-    MEMORY_VALUE_MAX_LENGTH,
-    putChatMemory,
-} from '#/providers/firefly/agent/ChatMemoriesApi.js';
-
-const fieldClassName =
-    'w-full rounded-lg border border-line bg-primaryBottom px-3 py-2 text-sm text-main outline-none focus:border-main';
+import { type ChatMemory, deleteChatMemory } from '#/providers/firefly/agent/ChatMemoriesApi.js';
+import { instructChatMemory } from '#/providers/firefly/agent/ChatMemoryInstructApi.js';
 
 function useMemoryMutation() {
     const { t } = useLingui();
@@ -29,6 +25,7 @@ function useMemoryMutation() {
     const run = async (action: () => Promise<unknown>) => {
         setBusy(true);
         setError(null);
+
         try {
             await action();
             await invalidateChatMemories();
@@ -44,75 +41,100 @@ function useMemoryMutation() {
     return { busy, error, run };
 }
 
-interface MemoryFormProps {
-    /** Editing an existing memory locks its key; adding asks for one. */
-    memory?: ChatMemory;
-    onDone: () => void;
-}
-
-const MemoryForm = memo(function MemoryForm({ memory, onDone }: MemoryFormProps) {
+/**
+ * Bottom composer for Memory settings. Sends a hidden `channel: "memory"`
+ * agent turn (consumes quota); the assistant reply is never shown — the list
+ * or detail refreshes when the turn settles.
+ */
+const MemoryAgentInput = memo(function MemoryAgentInput({
+    placeholder,
+    memoryKey,
+    disabled,
+    onSettled,
+}: {
+    placeholder: string;
+    /** When set, the prompt asks the agent to overwrite only this key. */
+    memoryKey?: string;
+    disabled?: boolean;
+    onSettled: () => void | Promise<void>;
+}) {
     const { t } = useLingui();
-    const [key, setKey] = useState(memory?.key ?? '');
-    const [value, setValue] = useState(memory?.value ?? '');
-    const { busy, error, run } = useMemoryMutation();
+    const [value, setValue] = useState('');
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const abortRef = useRef<AbortController | null>(null);
+    const busyRef = useRef(false);
 
-    const trimmedKey = key.trim();
-    const trimmedValue = value.trim();
-    const keyInvalid = !memory && trimmedKey.length > 0 && !MEMORY_KEY_PATTERN.test(trimmedKey);
-    const canSave =
-        !busy && MEMORY_KEY_PATTERN.test(trimmedKey) && trimmedValue.length > 0 && trimmedValue !== memory?.value;
+    useEffect(() => {
+        return () => abortRef.current?.abort();
+    }, []);
+
+    const trimmed = value.trim();
+    const canSend = !busy && !disabled && trimmed.length > 0;
+
+    const send = async () => {
+        if (busyRef.current || disabled || !trimmed) return;
+        busyRef.current = true;
+        abortRef.current?.abort();
+        const controller = new AbortController();
+        abortRef.current = controller;
+        setBusy(true);
+        setError(null);
+
+        try {
+            await instructChatMemory(trimmed, { key: memoryKey, signal: controller.signal });
+            setValue('');
+            await onSettled();
+            void invalidateAiQuota();
+        } catch (cause: unknown) {
+            if (controller.signal.aborted) return;
+            setError(cause instanceof Error ? cause.message : t`Could not update memory. Try again.`);
+        } finally {
+            if (abortRef.current === controller) abortRef.current = null;
+            busyRef.current = false;
+            setBusy(false);
+        }
+    };
 
     return (
-        <form
-            className="flex flex-col gap-2 py-3"
-            onSubmit={async (event) => {
-                event.preventDefault();
-                if (!canSave) return;
-                if (await run(() => putChatMemory(trimmedKey, trimmedValue))) onDone();
-            }}
-        >
-            {memory ? (
-                <span className="font-mono text-xs text-second">{memory.key}</span>
-            ) : (
-                <label className="flex flex-col gap-1">
-                    <span className="text-xs text-second">
-                        <Trans>Key</Trans>
-                    </span>
-                    <input
-                        autoComplete="off"
-                        spellCheck={false}
-                        maxLength={80}
-                        placeholder="main_chain"
-                        value={key}
-                        onChange={(event) => setKey(event.target.value.toLowerCase())}
-                        className={fieldClassName}
-                    />
-                    {keyInvalid ? (
-                        <span className="text-xs text-danger">
-                            <Trans>Use lowercase letters, numbers, dots, dashes or underscores.</Trans>
-                        </span>
-                    ) : null}
-                </label>
-            )}
-            <textarea
-                aria-label={t`Value`}
-                rows={3}
-                maxLength={MEMORY_VALUE_MAX_LENGTH}
-                placeholder={memory ? undefined : t`What Firefly AI should remember`}
-                value={value}
-                onChange={(event) => setValue(event.target.value)}
-                className={fieldClassName}
-            />
-            {error ? <p className="text-xs text-danger">{error}</p> : null}
-            <div className="flex justify-end gap-2">
-                <ActionButton size="sm" variant="secondary" type="button" disabled={busy} onClick={onDone}>
-                    <Trans>Cancel</Trans>
-                </ActionButton>
-                <ActionButton size="sm" type="submit" disabled={!canSave} loading={busy}>
-                    <Trans>Save</Trans>
-                </ActionButton>
+        <div className="shrink-0 border-t border-line bg-primaryBottom pt-3">
+            <div
+                className={cn('flex items-end gap-2 rounded-2xl border border-line bg-lightBg px-3 py-2', {
+                    'opacity-80': busy,
+                })}
+            >
+                <textarea
+                    rows={1}
+                    value={value}
+                    disabled={busy || disabled}
+                    placeholder={placeholder}
+                    aria-label={placeholder}
+                    onChange={(event) => setValue(event.target.value)}
+                    onKeyDown={(event) => {
+                        if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
+                        event.preventDefault();
+                        void send();
+                    }}
+                    className="max-h-28 min-h-6 flex-1 resize-none bg-transparent py-1.5 text-sm text-main outline-none placeholder:text-third disabled:cursor-not-allowed"
+                />
+                <IconButton
+                    icon={ArrowUpIcon}
+                    label={busy ? t`Updating memory` : t`Send`}
+                    size="md"
+                    shape="circle"
+                    loading={busy}
+                    disabled={!canSend}
+                    className="shrink-0 bg-main text-primaryBottom hover:bg-main/90 active:bg-main/90 disabled:opacity-40"
+                    onClick={() => void send()}
+                />
             </div>
-        </form>
+            {error ? <p className="pt-2 text-xs text-danger">{error}</p> : null}
+            {busy ? (
+                <p className="pt-2 text-xs text-second">
+                    <Trans>Updating memory…</Trans>
+                </p>
+            ) : null}
+        </div>
     );
 });
 
@@ -121,16 +143,18 @@ const MemoryRow = memo(function MemoryRow({ memory, onEdit }: { memory: ChatMemo
     const { busy, error, run } = useMemoryMutation();
 
     return (
-        <li className="-mx-3 flex min-h-12 items-center gap-3 rounded-xl px-3 py-1.5 hover:bg-lightBg">
-            <span className="w-32 shrink-0 truncate font-mono text-xs text-second" title={memory.key}>
-                {memory.key}
-            </span>
-            <div className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-sm text-main" title={memory.value}>
+        <li className="-mx-3 flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 hover:bg-lightBg">
+            <button type="button" className="flex min-w-0 flex-1 items-center gap-3 text-left" onClick={onEdit}>
+                <span className="w-28 shrink-0 truncate text-sm font-medium text-main" title={memory.key}>
+                    {memory.key}
+                </span>
+                <span className="min-w-0 flex-1 truncate text-sm text-second" title={memory.value}>
                     {memory.value}
                 </span>
-                {error ? <span className="truncate text-xs text-danger">{error}</span> : null}
-            </div>
+                <span className="hidden shrink-0 text-xs text-third sm:inline">
+                    {formatRelativeTime(memory.updatedAt)}
+                </span>
+            </button>
             <div className="flex shrink-0 items-center">
                 <IconButton icon={EditIcon} label={t`Edit`} className="text-second" disabled={busy} onClick={onEdit} />
                 <IconButton
@@ -141,44 +165,102 @@ const MemoryRow = memo(function MemoryRow({ memory, onEdit }: { memory: ChatMemo
                     onClick={() => void run(() => deleteChatMemory(memory.key))}
                 />
             </div>
+            {error ? (
+                <span className="sr-only" role="alert">
+                    {error}
+                </span>
+            ) : null}
         </li>
     );
 });
 
-/** The facts the agent keeps about the user, editable without asking the model. */
+const MemoryDetail = memo(function MemoryDetail({ memory, onBack }: { memory: ChatMemory; onBack: () => void }) {
+    const { t } = useLingui();
+    const { busy, error, run } = useMemoryMutation();
+    const { refetch } = useChatMemories(true);
+
+    return (
+        <div className="flex min-h-0 flex-1 flex-col">
+            <div className="flex shrink-0 items-center justify-between gap-3">
+                <div className="-ml-2 flex min-w-0 items-center gap-1">
+                    <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={onBack} />
+                    <h3 className="truncate text-base font-bold text-main">{memory.key}</h3>
+                </div>
+                <ActionButton
+                    size="sm"
+                    variant="secondary"
+                    loading={busy}
+                    disabled={busy}
+                    onClick={async () => {
+                        if (await run(() => deleteChatMemory(memory.key))) onBack();
+                    }}
+                >
+                    <Trans>Delete</Trans>
+                </ActionButton>
+            </div>
+            <p className="shrink-0 pt-1 text-sm text-second">
+                <Trans>Last updated</Trans> {formatRelativeTime(memory.updatedAt) || memory.updatedAt}
+            </p>
+            {error ? <p className="shrink-0 pt-2 text-xs text-danger">{error}</p> : null}
+            <div className="min-h-0 flex-1 overflow-y-auto py-4">
+                <p className="whitespace-pre-wrap break-words text-sm text-main">{memory.value}</p>
+            </div>
+            <MemoryAgentInput
+                memoryKey={memory.key}
+                placeholder={t`Tell Firefly what to change`}
+                onSettled={async () => {
+                    await refetch();
+                }}
+            />
+        </div>
+    );
+});
+
+/** Facts the agent keeps about the user. Creates and edits go through the agent. */
 export const ChatMemorySettings = memo(function ChatMemorySettings() {
     const { t } = useLingui();
     const { data, error, isLoading, refetch } = useChatMemories(true);
-    // `null` is browsing, `''` is adding, a key is editing that memory.
-    const [editing, setEditing] = useState<string | null>(null);
+    const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
     const memories = data?.memories ?? [];
-    const isFull = !!data && data.count >= data.limit;
+    const selected = selectedKey ? memories.find((memory) => memory.key === selectedKey) : undefined;
+
+    // The selected key was deleted (here or elsewhere) — drop back to the list.
+    useEffect(() => {
+        if (selectedKey && !isLoading && data && !selected) setSelectedKey(null);
+    }, [selectedKey, selected, isLoading, data]);
+
+    if (selected) {
+        return <MemoryDetail memory={selected} onBack={() => setSelectedKey(null)} />;
+    }
 
     return (
-        <div className="flex flex-col pb-12">
-            <div className="flex items-center justify-between gap-4">
-                <h3 className="text-base font-bold text-main">
-                    <Trans>Memory</Trans>
-                </h3>
-                {data ? (
-                    <span className="text-sm text-second">
-                        {data.count} / {data.limit}
-                    </span>
-                ) : null}
+        <div className="flex min-h-0 flex-1 flex-col">
+            <div className="shrink-0">
+                <div className="flex items-center justify-between gap-4">
+                    <h3 className="text-base font-bold text-main">
+                        <Trans>Memory</Trans>
+                    </h3>
+                    {data ? (
+                        <span className="text-sm text-second">
+                            {data.count} / {data.limit}
+                        </span>
+                    ) : null}
+                </div>
+                <p className="pt-1 text-sm text-second">
+                    <Trans>
+                        What Firefly AI remembers about you across conversations. Tell it what to remember below —
+                        changes apply from your next message.
+                    </Trans>
+                </p>
             </div>
-            <p className="pt-1 text-sm text-second">
-                <Trans>
-                    What Firefly AI remembers about you across conversations. Changes apply from your next message.
-                </Trans>
-            </p>
 
             {isLoading ? (
-                <div className="flex items-center justify-center py-6">
+                <div className="flex flex-1 items-center justify-center py-6">
                     <LoadingIcon size="lg" className="text-second" />
                 </div>
             ) : error ? (
-                <div className="flex items-center justify-between gap-4 py-4">
+                <div className="flex flex-1 items-center justify-between gap-4 py-4">
                     <span className="text-medium text-main">
                         <Trans>Failed to load memories.</Trans>
                     </span>
@@ -188,40 +270,34 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                 </div>
             ) : (
                 <>
-                    <ul className="flex flex-col gap-0.5 pt-2">
-                        {memories.map((memory) =>
-                            editing === memory.key ? (
-                                <li key={memory.key}>
-                                    <MemoryForm memory={memory} onDone={() => setEditing(null)} />
-                                </li>
-                            ) : (
-                                <MemoryRow key={memory.key} memory={memory} onEdit={() => setEditing(memory.key)} />
-                            ),
+                    <div className="min-h-0 flex-1 overflow-y-auto pt-2">
+                        {memories.length === 0 ? (
+                            <p className="py-6 text-center text-sm text-second">
+                                <Trans>Firefly AI hasn&apos;t remembered anything about you yet.</Trans>
+                            </p>
+                        ) : (
+                            <ul className="flex flex-col gap-0.5">
+                                {memories.map((memory) => (
+                                    <MemoryRow
+                                        key={memory.key}
+                                        memory={memory}
+                                        onEdit={() => setSelectedKey(memory.key)}
+                                    />
+                                ))}
+                            </ul>
                         )}
-                    </ul>
-                    {memories.length === 0 && editing !== '' ? (
-                        <p className="py-6 text-center text-sm text-second">
-                            <Trans>Firefly AI hasn&apos;t remembered anything about you yet.</Trans>
-                        </p>
-                    ) : null}
-                    {editing === '' ? <MemoryForm onDone={() => setEditing(null)} /> : null}
-                    {isFull ? (
-                        <span className="pt-3 text-xs text-second">
-                            <Trans>Memory is full. Delete one to add another.</Trans>
-                        </span>
-                    ) : null}
-                    {editing !== '' ? (
-                        // Positioned against ChatSettingsModal's content pane, so it stays put while the list scrolls.
-                        <IconButton
-                            icon={AddIcon}
-                            label={t`Add memory`}
-                            size="lg"
-                            shape="circle"
-                            className="absolute bottom-5 right-6 bg-main text-primaryBottom shadow-lg hover:bg-main/90 active:bg-main/90 disabled:opacity-50"
-                            disabled={isFull}
-                            onClick={() => setEditing('')}
-                        />
-                    ) : null}
+                        {data && data.count >= data.limit ? (
+                            <span className="block pt-3 text-xs text-second">
+                                <Trans>Memory is full. Delete one before adding another.</Trans>
+                            </span>
+                        ) : null}
+                    </div>
+                    <MemoryAgentInput
+                        placeholder={t`Tell Firefly what to remember`}
+                        onSettled={async () => {
+                            await refetch();
+                        }}
+                    />
                 </>
             )}
         </div>

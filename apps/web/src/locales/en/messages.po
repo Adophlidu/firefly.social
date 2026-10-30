@@ -158,6 +158,9 @@ msgstr "Enter your email address below, and we’ll send a one-time passcode to 
 msgid "View orders"
 msgstr "View orders"
 
+msgid "Tell Firefly what to remember"
+msgstr "Tell Firefly what to remember"
+
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
 msgstr "Followed @{0} on {sourceName}"
@@ -1060,6 +1063,9 @@ msgstr "Retry"
 msgid "Following on"
 msgstr "Following on"
 
+msgid "Tell Firefly what to change"
+msgstr "Tell Firefly what to change"
+
 msgid "Get Post"
 msgstr "Get Post"
 
@@ -1244,9 +1250,6 @@ msgstr "Ensure the pair code matches"
 
 msgid "Report submitted"
 msgstr "Report submitted"
-
-msgid "Key"
-msgstr "Key"
 
 msgid "Username"
 msgstr "Username"
@@ -1462,9 +1465,6 @@ msgstr "Retry Stream"
 
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "This event has ended. Stay tuned for what's next!"
-
-msgid "Use lowercase letters, numbers, dots, dashes or underscores."
-msgstr "Use lowercase letters, numbers, dots, dashes or underscores."
 
 msgid "Top 11-20"
 msgstr "Top 11-20"
@@ -2091,6 +2091,9 @@ msgstr "No open positions"
 msgid "Available Balance"
 msgstr "Available Balance"
 
+msgid "Last updated"
+msgstr "Last updated"
+
 msgid "Follow @thefireflyapp on X"
 msgstr "Follow @thefireflyapp on X"
 
@@ -2114,6 +2117,9 @@ msgstr "6h"
 
 msgid "Multi-device login is required for schedule post. Set a 6-digit password to verify your identity."
 msgstr "Multi-device login is required for schedule post. Set a 6-digit password to verify your identity."
+
+msgid "Memory is full. Delete one before adding another."
+msgstr "Memory is full. Delete one before adding another."
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited Supporter"
@@ -3729,9 +3735,6 @@ msgstr "Thought briefly"
 msgid "Delete chat?"
 msgstr "Delete chat?"
 
-msgid "What Firefly AI should remember"
-msgstr "What Firefly AI should remember"
-
 msgid "Attach"
 msgstr "Attach"
 
@@ -4347,6 +4350,9 @@ msgstr "Hide results"
 msgid "Failed to connect on {source}"
 msgstr "Failed to connect on {source}"
 
+msgid "Could not update memory. Try again."
+msgstr "Could not update memory. Try again."
+
 msgid "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 msgstr "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 
@@ -4917,9 +4923,6 @@ msgstr "Connect the required social profile to select."
 
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
-
-msgid "Add memory"
-msgstr "Add memory"
 
 msgid "Hide token"
 msgstr "Hide token"
@@ -5932,6 +5935,9 @@ msgstr "Final outcome: {outcomeLabel}"
 msgid "Mute {displayName}"
 msgstr "Mute {displayName}"
 
+msgid "What Firefly AI remembers about you across conversations. Tell it what to remember below — changes apply from your next message."
+msgstr "What Firefly AI remembers about you across conversations. Tell it what to remember below — changes apply from your next message."
+
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} bytes"
 
@@ -6400,6 +6406,9 @@ msgstr "Video duration limit reached"
 msgid "Account Connection"
 msgstr "Account Connection"
 
+msgid "Updating memory"
+msgstr "Updating memory"
+
 msgid "Delete all chats"
 msgstr "Delete all chats"
 
@@ -6560,9 +6569,6 @@ msgstr "Status"
 
 msgid "Pending"
 msgstr "Pending"
-
-msgid "What Firefly AI remembers about you across conversations. Changes apply from your next message."
-msgstr "What Firefly AI remembers about you across conversations. Changes apply from your next message."
 
 msgid "Only people followed by the author can comment on this post."
 msgstr "Only people followed by the author can comment on this post."
@@ -7187,9 +7193,6 @@ msgstr "Map Winner"
 msgid "Left #{0} on {sourceName}"
 msgstr "Left #{0} on {sourceName}"
 
-msgid "Memory is full. Delete one to add another."
-msgstr "Memory is full. Delete one to add another."
-
 msgid "Translating..."
 msgstr "Translating..."
 
@@ -7609,6 +7612,9 @@ msgstr "Search..."
 
 msgid "Feedback"
 msgstr "Feedback"
+
+msgid "Updating memory…"
+msgstr "Updating memory…"
 
 msgctxt "GIF category"
 msgid "Yes"

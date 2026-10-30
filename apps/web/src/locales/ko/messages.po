@@ -156,6 +156,9 @@ msgstr "이메일 주소를 입력하시면 이메일 확인을 위해 일회성
 msgid "View orders"
 msgstr "주문 보기"
 
+msgid "Tell Firefly what to remember"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
 msgstr "{sourceName}에서 @{0}을(를) 팔로우했습니다"
@@ -1054,6 +1057,9 @@ msgstr "다시 시도"
 msgid "Following on"
 msgstr "팔로우 중"
 
+msgid "Tell Firefly what to change"
+msgstr ""
+
 msgid "Get Post"
 msgstr "게시물 가져오기"
 
@@ -1236,9 +1242,6 @@ msgstr "페어 코드가 일치하는지 확인하세요"
 
 msgid "Report submitted"
 msgstr "신고 제출됨"
-
-msgid "Key"
-msgstr "키"
 
 msgid "Username"
 msgstr "사용자 이름"
@@ -1453,9 +1456,6 @@ msgstr "스트림 재시도"
 
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "이 이벤트가 종료되었습니다. 다음 이벤트를 기대해 주세요!"
-
-msgid "Use lowercase letters, numbers, dots, dashes or underscores."
-msgstr "소문자, 숫자, 점, 하이픈, 밑줄만 사용할 수 있습니다."
 
 msgid "Top 11-20"
 msgstr "11-20위"
@@ -2080,6 +2080,9 @@ msgstr "보유 중인 포지션이 없습니다"
 msgid "Available Balance"
 msgstr "사용 가능 잔액"
 
+msgid "Last updated"
+msgstr ""
+
 msgid "Follow @thefireflyapp on X"
 msgstr "X에서 @thefireflyapp 팔로우"
 
@@ -2103,6 +2106,9 @@ msgstr "6시간"
 
 msgid "Multi-device login is required for schedule post. Set a 6-digit password to verify your identity."
 msgstr "예약 게시에는 다중 기기 로그인이 필요합니다. 신원 확인을 위해 6자리 비밀번호를 설정하세요."
+
+msgid "Memory is full. Delete one before adding another."
+msgstr ""
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited 서포터"
@@ -3706,9 +3712,6 @@ msgstr "짧게 생각함"
 msgid "Delete chat?"
 msgstr "채팅을 삭제할까요?"
 
-msgid "What Firefly AI should remember"
-msgstr "Firefly AI가 기억할 내용"
-
 msgid "Attach"
 msgstr "첨부"
 
@@ -4319,6 +4322,9 @@ msgstr "결과 숨기기"
 msgid "Failed to connect on {source}"
 msgstr "{source}에서 연결에 실패했습니다"
 
+msgid "Could not update memory. Try again."
+msgstr ""
+
 msgid "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 msgstr "럭키 드롭 발신자를 사용자 지정하세요: 소셜 계정 핸들 또는 지갑 중에서 선택하세요."
 
@@ -4887,9 +4893,6 @@ msgstr "선택하려면 필요한 소셜 프로필을 연결하세요."
 
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "럭키 드롭 생성 24시간 후 미수령 금액을 출금할 수 있습니다."
-
-msgid "Add memory"
-msgstr "메모리 추가"
 
 msgid "Hide token"
 msgstr "토큰 숨기기"
@@ -5894,6 +5897,9 @@ msgstr "최종 결과: {outcomeLabel}"
 msgid "Mute {displayName}"
 msgstr "{displayName}님 숨기기"
 
+msgid "What Firefly AI remembers about you across conversations. Tell it what to remember below — changes apply from your next message."
+msgstr ""
+
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes}바이트"
 
@@ -6361,6 +6367,9 @@ msgstr "동영상 길이 한도에 도달했습니다"
 msgid "Account Connection"
 msgstr "계정 연결"
 
+msgid "Updating memory"
+msgstr ""
+
 msgid "Delete all chats"
 msgstr "모든 채팅 삭제"
 
@@ -6521,9 +6530,6 @@ msgstr "상태"
 
 msgid "Pending"
 msgstr "대기 중"
-
-msgid "What Firefly AI remembers about you across conversations. Changes apply from your next message."
-msgstr "Firefly AI가 대화 전반에 걸쳐 기억하는 내용입니다. 변경 사항은 다음 메시지부터 적용됩니다."
 
 msgid "Only people followed by the author can comment on this post."
 msgstr "작성자가 팔로우한 사람만 이 게시물에 댓글을 달 수 있습니다."
@@ -7146,9 +7152,6 @@ msgstr "맵 승자"
 msgid "Left #{0} on {sourceName}"
 msgstr "{sourceName}에서 #{0}을(를) 나감"
 
-msgid "Memory is full. Delete one to add another."
-msgstr "메모리가 가득 찼습니다. 추가하려면 하나를 삭제하세요."
-
 msgid "Translating..."
 msgstr "번역 중..."
 
@@ -7568,6 +7571,9 @@ msgstr "검색..."
 
 msgid "Feedback"
 msgstr "피드백"
+
+msgid "Updating memory…"
+msgstr ""
 
 msgctxt "GIF category"
 msgid "Yes"

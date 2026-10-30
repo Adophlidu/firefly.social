@@ -11,7 +11,13 @@ const EVE_HOST = process.env.NEXT_PUBLIC_EVE_HOST ?? 'https://dev-agent.firefly.
 // `firefly-state` localStorage session used across every firefly.social/* sub-site.
 const fireflyAuthClient = new FireflyAuthClient({ mode: 'web' });
 
-async function getAuthHeaders(): Promise<Record<string, string>> {
+/** Eve host the browser talks to; shared by `/api/*` and `/eve/v1/*` clients. */
+export function eveHost(): string {
+    return EVE_HOST;
+}
+
+/** Bearer header for the signed-in Firefly user, or `{}` when signed out. */
+export async function eveAuthHeaders(): Promise<Record<string, string>> {
     const token = await fireflyAuthClient.getAccessToken();
     return token ? { Authorization: `Bearer ${token}` } : {};
 }
@@ -20,7 +26,7 @@ type ApiResult<T> = { ok: true } & T;
 
 /** Fetches an eve `/api/*` route as the signed-in Firefly user; `{ ok: false }` throws its `error`. */
 export async function eveApiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-    const headers = await getAuthHeaders();
+    const headers = await eveAuthHeaders();
     const response = await fetch(`${EVE_HOST}${path}`, {
         ...init,
         headers: { ...headers, ...init?.headers, ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },

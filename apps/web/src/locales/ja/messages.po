@@ -156,6 +156,9 @@ msgstr "メール アドレスを入力してください。メールを確認�
 msgid "View orders"
 msgstr "注文を表示"
 
+msgid "Tell Firefly what to remember"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
 msgstr "{sourceName} で @{0} をフォローしました"
@@ -1054,6 +1057,9 @@ msgstr "再試行"
 msgid "Following on"
 msgstr "フォロー元"
 
+msgid "Tell Firefly what to change"
+msgstr ""
+
 msgid "Get Post"
 msgstr "投稿を取得"
 
@@ -1236,9 +1242,6 @@ msgstr "ペアコードが一致していることを確認してください"
 
 msgid "Report submitted"
 msgstr "報告を送信しました"
-
-msgid "Key"
-msgstr "キー"
 
 msgid "Username"
 msgstr "ユーザー名"
@@ -1453,9 +1456,6 @@ msgstr "ストリームを再試行"
 
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "このイベントは終了しました。次のイベントをお楽しみに！"
-
-msgid "Use lowercase letters, numbers, dots, dashes or underscores."
-msgstr "小文字、数字、ドット、ハイフン、アンダースコアのみ使用できます。"
 
 msgid "Top 11-20"
 msgstr "11〜20 位"
@@ -2080,6 +2080,9 @@ msgstr "保有ポジションはありません"
 msgid "Available Balance"
 msgstr "利用可能残高"
 
+msgid "Last updated"
+msgstr ""
+
 msgid "Follow @thefireflyapp on X"
 msgstr "X で @thefireflyapp をフォロー"
 
@@ -2103,6 +2106,9 @@ msgstr "6時間"
 
 msgid "Multi-device login is required for schedule post. Set a 6-digit password to verify your identity."
 msgstr "予約投稿にはマルチデバイスログインが必要です。本人確認のため 6 桁のパスワードを設定してください。"
+
+msgid "Memory is full. Delete one before adding another."
+msgstr ""
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited サポーター"
@@ -3706,9 +3712,6 @@ msgstr "短く思考"
 msgid "Delete chat?"
 msgstr "チャットを削除しますか？"
 
-msgid "What Firefly AI should remember"
-msgstr "Firefly AI に覚えてほしいこと"
-
 msgid "Attach"
 msgstr "添付"
 
@@ -4319,6 +4322,9 @@ msgstr "結果を隠す"
 msgid "Failed to connect on {source}"
 msgstr "{source} での接続に失敗しました。"
 
+msgid "Could not update memory. Try again."
+msgstr ""
+
 msgid "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 msgstr "ラッキードロップの送信者をカスタマイズ: ソーシャルアカウントのハンドルまたはウォレットから選択してください。"
 
@@ -4887,9 +4893,6 @@ msgstr "選択するには必要なソーシャルプロフィールを接続し
 
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "このラッキードロップを作成して 24 時間後、未受け取りの金額を引き出せます。"
-
-msgid "Add memory"
-msgstr "メモリを追加"
 
 msgid "Hide token"
 msgstr "トークンを非表示"
@@ -5894,6 +5897,9 @@ msgstr "最終結果: {outcomeLabel}"
 msgid "Mute {displayName}"
 msgstr "{displayName} をミュート"
 
+msgid "What Firefly AI remembers about you across conversations. Tell it what to remember below — changes apply from your next message."
+msgstr ""
+
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} バイト"
 
@@ -6361,6 +6367,9 @@ msgstr "動画の長さ上限に達しました"
 msgid "Account Connection"
 msgstr "アカウント接続"
 
+msgid "Updating memory"
+msgstr ""
+
 msgid "Delete all chats"
 msgstr "すべてのチャットを削除"
 
@@ -6521,9 +6530,6 @@ msgstr "ステータス"
 
 msgid "Pending"
 msgstr "保留中"
-
-msgid "What Firefly AI remembers about you across conversations. Changes apply from your next message."
-msgstr "Firefly AI が会話をまたいで覚えているあなたの情報です。変更は次のメッセージから反映されます。"
 
 msgid "Only people followed by the author can comment on this post."
 msgstr "作者がフォローしている人のみがこの投稿にコメントできます。"
@@ -7146,9 +7152,6 @@ msgstr "マップの勝者"
 msgid "Left #{0} on {sourceName}"
 msgstr "{sourceName} で #{0} を退出しました"
 
-msgid "Memory is full. Delete one to add another."
-msgstr "メモリがいっぱいです。追加するには 1 件削除してください。"
-
 msgid "Translating..."
 msgstr "翻訳中..."
 
@@ -7568,6 +7571,9 @@ msgstr "検索..."
 
 msgid "Feedback"
 msgstr "フィードバック"
+
+msgid "Updating memory…"
+msgstr ""
 
 msgctxt "GIF category"
 msgid "Yes"
