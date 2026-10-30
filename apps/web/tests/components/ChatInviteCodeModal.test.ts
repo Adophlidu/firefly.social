@@ -9,10 +9,11 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { ChatInviteCodeModal } from '#/components/ChatInviteCodeModal.js';
 import { FetchError } from '#/constants/error.js';
 
-const { api, toasts, invalidateAiQuota } = vi.hoisted(() => ({
+const { api, toasts, invalidateAiQuota, invalidateAiRedemptions } = vi.hoisted(() => ({
     api: { redeemAiCode: vi.fn(), getAiWhitelistStatus: vi.fn(), joinAiWhitelist: vi.fn() },
     toasts: { enqueueErrorMessage: vi.fn(), enqueueSuccessMessage: vi.fn(), enqueueWarningMessage: vi.fn() },
     invalidateAiQuota: vi.fn(),
+    invalidateAiRedemptions: vi.fn(),
 }));
 
 vi.mock('@lingui/react/macro', () => ({
@@ -22,7 +23,7 @@ vi.mock('@lingui/react/macro', () => ({
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/providers/firefly/agent/AiQuotaApi.js', () => api);
 vi.mock('#/helpers/enqueueMessage.js', () => toasts);
-vi.mock('#/hooks/useChatAccess.js', () => ({ invalidateAiQuota }));
+vi.mock('#/hooks/useChatAccess.js', () => ({ invalidateAiQuota, invalidateAiRedemptions }));
 
 const REDEEMED = { credits: 100, expiresAt: '', redeemedAt: '', alreadyRedeemed: false };
 

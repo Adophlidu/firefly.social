@@ -1580,6 +1580,9 @@ msgstr "出金を送信しました。"
 msgid "Current Positions"
 msgstr "現在のポジション"
 
+msgid "No redeemed codes yet."
+msgstr "まだ引き換え済みのコードはありません。"
+
 msgid "Choose how Firefly looks to you."
 msgstr "Fireflyの表示方法を選択します。"
 
@@ -3038,6 +3041,10 @@ msgstr "時間制限"
 msgid "Post removed from your Bookmarks"
 msgstr "投稿がブックマークから削除されました"
 
+#. placeholder {0}: formatRelativeTime(item.redeemedAt, { locale: i18n.locale })
+msgid "Redeemed {0}"
+msgstr "{0}に引き換え"
+
 msgid "My Trades"
 msgstr "自分の取引"
 
@@ -3219,6 +3226,9 @@ msgstr "リカバリーフレーズを知っている人は誰でもあなたの
 
 msgid "Upload photo"
 msgstr "写真をアップロード"
+
+msgid "Loading redemption history"
+msgstr "引き換え履歴を読み込み中"
 
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "このトークンコントラクトには売却できない旨のコードがあります。ハニーポットの可能性があります。"
@@ -4045,6 +4055,9 @@ msgstr "クラブが見つかりませんでした。"
 
 msgid "Hide small transactions(<$100)"
 msgstr "少額取引（<$100）を非表示"
+
+msgid "No expiry"
+msgstr "有効期限なし"
 
 msgid "No fake KYC found."
 msgstr "偽の KYC は検出されませんでした。"
@@ -5229,6 +5242,9 @@ msgstr "あなたの Firefly ID が有効になりました。"
 msgid "Full screen"
 msgstr "全画面表示"
 
+msgid "Failed to load redemption history."
+msgstr "引き換え履歴の読み込みに失敗しました。"
+
 msgid "Map Handicap"
 msgstr "マップハンディキャップ"
 
@@ -5549,6 +5565,9 @@ msgstr "{formattedVol} 取引量"
 msgid "Custom amount is required for this token"
 msgstr "このトークンにはカスタム金額が必要です"
 
+msgid "Expired {expiresLabel}"
+msgstr "{expiresLabel}に期限切れ"
+
 msgid "Market added to your favorites"
 msgstr "マーケットをブックマークに追加しました"
 
@@ -5603,6 +5622,9 @@ msgstr "<0>Farcaster OG バッジ</0>を検出しました。Farcaster アカウ
 
 msgid "Truth Social"
 msgstr "Truth Social"
+
+msgid "Expires {expiresLabel}"
+msgstr "有効期限 {expiresLabel}"
 
 msgid "Associated wallets"
 msgstr "関連ウォレット"
@@ -7445,6 +7467,9 @@ msgstr "問題が発生しました。もう一度お試しください。"
 msgid "This Telegram account is already linked"
 msgstr "この Telegram アカウントは既にリンクされています"
 
+msgid "Redemption history"
+msgstr "引き換え履歴"
+
 msgid "Following"
 msgstr "フォロー中"
 
@@ -7654,6 +7679,9 @@ msgstr "{count} 件のコマンドを実行中"
 
 msgid "Login"
 msgstr "ログイン"
+
+msgid "Granted by Firefly"
+msgstr "Firefly による付与"
 
 msgid "Security & Privacy"
 msgstr "セキュリティとプライバシー"

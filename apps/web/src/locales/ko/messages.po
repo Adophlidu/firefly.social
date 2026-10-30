@@ -1580,6 +1580,9 @@ msgstr "출금이 제출되었습니다."
 msgid "Current Positions"
 msgstr "현재 포지션"
 
+msgid "No redeemed codes yet."
+msgstr "아직 사용한 코드가 없습니다."
+
 msgid "Choose how Firefly looks to you."
 msgstr "Firefly의 화면 모드를 선택하세요."
 
@@ -3038,6 +3041,10 @@ msgstr "시간 제한"
 msgid "Post removed from your Bookmarks"
 msgstr "게시물이 북마크에서 제거되었습니다"
 
+#. placeholder {0}: formatRelativeTime(item.redeemedAt, { locale: i18n.locale })
+msgid "Redeemed {0}"
+msgstr "{0}에 사용함"
+
 msgid "My Trades"
 msgstr "내 거래"
 
@@ -3219,6 +3226,9 @@ msgstr "복구 문구를 가진 사람은 누구나 Farcaster 계정을 탈취�
 
 msgid "Upload photo"
 msgstr "사진 업로드"
+
+msgid "Loading redemption history"
+msgstr "사용 기록 불러오는 중"
 
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "이 토큰 컨트랙트에는 판매할 수 없다는 코드가 있습니다. 허니팟일 수 있습니다."
@@ -4045,6 +4055,9 @@ msgstr "클럽을 찾을 수 없습니다."
 
 msgid "Hide small transactions(<$100)"
 msgstr "소액 거래(<$100) 숨기기"
+
+msgid "No expiry"
+msgstr "만료 없음"
 
 msgid "No fake KYC found."
 msgstr "가짜 KYC가 발견되지 않았습니다."
@@ -5229,6 +5242,9 @@ msgstr "Firefly ID가 활성화되었습니다."
 msgid "Full screen"
 msgstr "전체 화면"
 
+msgid "Failed to load redemption history."
+msgstr "사용 기록을 불러오지 못했습니다."
+
 msgid "Map Handicap"
 msgstr "맵 핸디캡"
 
@@ -5549,6 +5565,9 @@ msgstr "{formattedVol} 거래량"
 msgid "Custom amount is required for this token"
 msgstr "이 토큰에는 사용자 지정 금액이 필요합니다"
 
+msgid "Expired {expiresLabel}"
+msgstr "{expiresLabel}에 만료됨"
+
 msgid "Market added to your favorites"
 msgstr "마켓이 북마크에 추가되었습니다"
 
@@ -5603,6 +5622,9 @@ msgstr "<0>Farcaster OG 배지</0>가 감지되었습니다. Farcaster 계정을
 
 msgid "Truth Social"
 msgstr "Truth Social"
+
+msgid "Expires {expiresLabel}"
+msgstr "{expiresLabel}에 만료"
 
 msgid "Associated wallets"
 msgstr "연결된 지갑"
@@ -7445,6 +7467,9 @@ msgstr "문제가 발생했습니다. 다시 시도해 주세요."
 msgid "This Telegram account is already linked"
 msgstr "이 Telegram 계정은 이미 연결되어 있습니다"
 
+msgid "Redemption history"
+msgstr "사용 기록"
+
 msgid "Following"
 msgstr "팔로잉"
 
@@ -7654,6 +7679,9 @@ msgstr "명령 {count}개 실행 중"
 
 msgid "Login"
 msgstr "로그인"
+
+msgid "Granted by Firefly"
+msgstr "Firefly에서 지급"
 
 msgid "Security & Privacy"
 msgstr "보안 및 개인정보"

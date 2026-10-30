@@ -1590,6 +1590,9 @@ msgstr "Retiro enviado."
 msgid "Current Positions"
 msgstr "Posiciones Actuales"
 
+msgid "No redeemed codes yet."
+msgstr "Aún no hay códigos canjeados."
+
 msgid "Choose how Firefly looks to you."
 msgstr "Elige cómo se ve Firefly."
 
@@ -3055,6 +3058,10 @@ msgstr "Límite de Tiempo"
 msgid "Post removed from your Bookmarks"
 msgstr "Publicación eliminada de tus Marcadores"
 
+#. placeholder {0}: formatRelativeTime(item.redeemedAt, { locale: i18n.locale })
+msgid "Redeemed {0}"
+msgstr "Canjeado {0}"
+
 msgid "My Trades"
 msgstr "Mis operaciones"
 
@@ -3238,6 +3245,9 @@ msgstr "Cualquiera que tenga tu frase de recuperación puede tomar el control de
 
 msgid "Upload photo"
 msgstr "Subir foto"
+
+msgid "Loading redemption history"
+msgstr "Cargando historial de canjes"
 
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "Este contrato de token tiene un código que indica que no se puede vender. Podría ser un honeypot."
@@ -4071,6 +4081,9 @@ msgstr "Club no encontrado."
 
 msgid "Hide small transactions(<$100)"
 msgstr "Ocultar transacciones pequeñas(<$100)"
+
+msgid "No expiry"
+msgstr "Sin caducidad"
 
 msgid "No fake KYC found."
 msgstr "No se encontró KYC falso."
@@ -5263,6 +5276,9 @@ msgstr "Tu identidad de Firefly ahora está activa."
 msgid "Full screen"
 msgstr "Pantalla completa"
 
+msgid "Failed to load redemption history."
+msgstr "No se pudo cargar el historial de canjes."
+
 msgid "Map Handicap"
 msgstr "Hándicap de mapas"
 
@@ -5587,6 +5603,9 @@ msgstr "{formattedVol} vol."
 msgid "Custom amount is required for this token"
 msgstr "Se requiere una cantidad personalizada para este token"
 
+msgid "Expired {expiresLabel}"
+msgstr "Caducó el {expiresLabel}"
+
 msgid "Market added to your favorites"
 msgstr "Mercado añadido a tus marcadores"
 
@@ -5641,6 +5660,9 @@ msgstr "Se detectó la <0>insignia Farcaster OG</0>. Conecta tu cuenta de Farcas
 
 msgid "Truth Social"
 msgstr "Truth Social"
+
+msgid "Expires {expiresLabel}"
+msgstr "Caduca el {expiresLabel}"
 
 msgid "Associated wallets"
 msgstr "Carteras asociadas"
@@ -7487,6 +7509,9 @@ msgstr "Algo salió mal, por favor inténtalo de nuevo."
 msgid "This Telegram account is already linked"
 msgstr "Esta cuenta de Telegram ya está vinculada"
 
+msgid "Redemption history"
+msgstr "Historial de canjes"
+
 msgid "Following"
 msgstr "Siguiendo"
 
@@ -7697,6 +7722,9 @@ msgstr "Ejecutando {count} comandos"
 
 msgid "Login"
 msgstr "Iniciar sesión"
+
+msgid "Granted by Firefly"
+msgstr "Otorgado por Firefly"
 
 msgid "Security & Privacy"
 msgstr "Seguridad & Privacidad"

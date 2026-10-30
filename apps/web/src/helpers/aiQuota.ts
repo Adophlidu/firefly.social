@@ -16,6 +16,20 @@ export interface AiRedeemResult {
     alreadyRedeemed: boolean;
 }
 
+export type AiRedemptionSource = 'invitation' | 'admin';
+
+/** One invitation redeem or admin grant from GET /v1/ai/redemptions. */
+export interface AiRedemption {
+    /** Invitation code; null for admin grants. */
+    code: string | null;
+    source: AiRedemptionSource;
+    /** Decimal integer string, same style as AiQuota amounts. */
+    credits: string;
+    redeemedAt: string;
+    /** Null only for non-expiring admin grants. */
+    expiresAt: string | null;
+}
+
 export enum AiWhitelistStatus {
     Pending = 'pending',
     Approved = 'approved',

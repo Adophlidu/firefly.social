@@ -1589,6 +1589,9 @@ msgstr "Withdrawal submitted."
 msgid "Current Positions"
 msgstr "Current Positions"
 
+msgid "No redeemed codes yet."
+msgstr "No redeemed codes yet."
+
 msgid "Choose how Firefly looks to you."
 msgstr "Choose how Firefly looks to you."
 
@@ -3054,6 +3057,10 @@ msgstr "Time Limit"
 msgid "Post removed from your Bookmarks"
 msgstr "Post removed from your Bookmarks"
 
+#. placeholder {0}: formatRelativeTime(item.redeemedAt, { locale: i18n.locale })
+msgid "Redeemed {0}"
+msgstr "Redeemed {0}"
+
 msgid "My Trades"
 msgstr "My Trades"
 
@@ -3237,6 +3244,9 @@ msgstr "Anyone with your recovery phrase can take over your Farcaster account."
 
 msgid "Upload photo"
 msgstr "Upload photo"
+
+msgid "Loading redemption history"
+msgstr "Loading redemption history"
 
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
@@ -4070,6 +4080,9 @@ msgstr "Club could not be found."
 
 msgid "Hide small transactions(<$100)"
 msgstr "Hide small transactions(<$100)"
+
+msgid "No expiry"
+msgstr "No expiry"
 
 msgid "No fake KYC found."
 msgstr "No fake KYC found."
@@ -5262,6 +5275,9 @@ msgstr "Your Firefly Identity is now active."
 msgid "Full screen"
 msgstr "Full screen"
 
+msgid "Failed to load redemption history."
+msgstr "Failed to load redemption history."
+
 msgid "Map Handicap"
 msgstr "Map Handicap"
 
@@ -5586,6 +5602,9 @@ msgstr "{formattedVol} Vol."
 msgid "Custom amount is required for this token"
 msgstr "Custom amount is required for this token"
 
+msgid "Expired {expiresLabel}"
+msgstr "Expired {expiresLabel}"
+
 msgid "Market added to your favorites"
 msgstr "Market added to your favorites"
 
@@ -5640,6 +5659,9 @@ msgstr "<0>Farcaster OG badge</0> detected. Continue to connect your Farcaster a
 
 msgid "Truth Social"
 msgstr "Truth Social"
+
+msgid "Expires {expiresLabel}"
+msgstr "Expires {expiresLabel}"
 
 msgid "Associated wallets"
 msgstr "Associated wallets"
@@ -7486,6 +7508,9 @@ msgstr "Something went wrong, please try again."
 msgid "This Telegram account is already linked"
 msgstr "This Telegram account is already linked"
 
+msgid "Redemption history"
+msgstr "Redemption history"
+
 msgid "Following"
 msgstr "Following"
 
@@ -7696,6 +7721,9 @@ msgstr "Running {count} commands"
 
 msgid "Login"
 msgstr "Login"
+
+msgid "Granted by Firefly"
+msgstr "Granted by Firefly"
 
 msgid "Security & Privacy"
 msgstr "Security & Privacy"

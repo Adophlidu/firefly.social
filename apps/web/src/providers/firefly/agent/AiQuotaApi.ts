@@ -1,7 +1,7 @@
 import { type FireflyResponse, resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
-import type { AiQuota, AiRedeemResult, AiWhitelist } from '#/helpers/aiQuota.js';
+import type { AiQuota, AiRedeemResult, AiRedemption, AiWhitelist } from '#/helpers/aiQuota.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { settings } from '#/settings/index.js';
 
@@ -10,6 +10,13 @@ import { settings } from '#/settings/index.js';
 export async function getAiQuota() {
     const response = await fireflySessionHolder.fetchWithSession<FireflyResponse<AiQuota>>(
         urlcat(settings.FIREFLY_ROOT_URL, '/v1/ai/quota'),
+    );
+    return resolveFireflyResponseData(response);
+}
+
+export async function getAiRedemptions() {
+    const response = await fireflySessionHolder.fetchWithSession<FireflyResponse<{ items: AiRedemption[] }>>(
+        urlcat(settings.FIREFLY_ROOT_URL, '/v1/ai/redemptions'),
     );
     return resolveFireflyResponseData(response);
 }

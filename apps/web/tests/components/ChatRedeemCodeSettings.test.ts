@@ -20,6 +20,9 @@ vi.mock('@lingui/react/macro', () => ({
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/helpers/enqueueMessage.js', () => toasts);
 vi.mock('#/hooks/useRedeemAiCode.js', () => ({ useRedeemAiCode: () => [{ loading: false }, redeemCode] }));
+vi.mock('#/hooks/useChatAccess.js', () => ({
+    useAiRedemptions: () => ({ data: [], error: null, isLoading: false, refetch: vi.fn() }),
+}));
 
 afterEach(() => {
     cleanup();

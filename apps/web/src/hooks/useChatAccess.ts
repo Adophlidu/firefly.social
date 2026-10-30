@@ -7,13 +7,19 @@ import { queryClient } from '#/configs/queryClient.js';
 import { hasAiAccess } from '#/helpers/aiQuota.js';
 import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import { getAiQuota } from '#/providers/firefly/agent/AiQuotaApi.js';
+import { getAiQuota, getAiRedemptions } from '#/providers/firefly/agent/AiQuotaApi.js';
 
 const AI_QUOTA_QUERY_KEY = 'ai-quota';
+const AI_REDEMPTIONS_QUERY_KEY = 'ai-redemptions';
 
 /** Refetch after login, a redeem, or a finished AI turn; never patch the balance locally. */
 export function invalidateAiQuota() {
     return queryClient.invalidateQueries({ queryKey: [AI_QUOTA_QUERY_KEY] });
+}
+
+/** Refetch after a successful redeem so Usage › Redeem shows the new row. */
+export function invalidateAiRedemptions() {
+    return queryClient.invalidateQueries({ queryKey: [AI_REDEMPTIONS_QUERY_KEY] });
 }
 
 const throttledInvalidateAiQuota = throttle(() => void invalidateAiQuota(), 60_000);
@@ -35,6 +41,18 @@ export function useAiQuota() {
     });
 
     return { ...query, isLogin };
+}
+
+export function useAiRedemptions() {
+    const isLogin = useIsLoginFirefly();
+    const fireflyUID = useCurrentFireflyAccountUID();
+    const isChatEnabled = envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled;
+
+    return useQuery({
+        queryKey: [AI_REDEMPTIONS_QUERY_KEY, fireflyUID],
+        queryFn: async () => (await getAiRedemptions()).items,
+        enabled: isChatEnabled && isLogin,
+    });
 }
 
 export function useChatAccess() {

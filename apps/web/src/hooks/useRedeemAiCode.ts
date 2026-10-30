@@ -3,7 +3,7 @@ import { useLingui } from '@lingui/react/macro';
 
 import { AiQuotaErrorCode, resolveAiQuotaErrorCode } from '#/helpers/aiQuota.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import { invalidateAiQuota } from '#/hooks/useChatAccess.js';
+import { invalidateAiQuota, invalidateAiRedemptions } from '#/hooks/useChatAccess.js';
 import { redeemAiCode } from '#/providers/firefly/agent/AiQuotaApi.js';
 
 /**
@@ -17,7 +17,7 @@ export function useRedeemAiCode() {
         async (code: string) => {
             try {
                 const result = await redeemAiCode(code);
-                await invalidateAiQuota();
+                await Promise.all([invalidateAiQuota(), invalidateAiRedemptions()]);
                 return result;
             } catch (error) {
                 switch (resolveAiQuotaErrorCode(error)) {

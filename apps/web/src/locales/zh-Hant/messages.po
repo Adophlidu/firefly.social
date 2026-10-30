@@ -1580,6 +1580,9 @@ msgstr "提現已提交。"
 msgid "Current Positions"
 msgstr "目前倉位"
 
+msgid "No redeemed codes yet."
+msgstr "尚無已兌換的邀請碼。"
+
 msgid "Choose how Firefly looks to you."
 msgstr "選擇 Firefly 的顯示外觀。"
 
@@ -3038,6 +3041,10 @@ msgstr "時間限制"
 msgid "Post removed from your Bookmarks"
 msgstr "貼文已從書籤移除"
 
+#. placeholder {0}: formatRelativeTime(item.redeemedAt, { locale: i18n.locale })
+msgid "Redeemed {0}"
+msgstr "兌換於 {0}"
+
 msgid "My Trades"
 msgstr "我的交易"
 
@@ -3219,6 +3226,9 @@ msgstr "任何取得你助記詞的人都可以接管你的 Farcaster 帳戶。"
 
 msgid "Upload photo"
 msgstr "上傳照片"
+
+msgid "Loading redemption history"
+msgstr "正在載入兌換紀錄"
 
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "此代幣合約包含不可出售條款，可能是有詐騙風險。"
@@ -4045,6 +4055,9 @@ msgstr "未找到群組。"
 
 msgid "Hide small transactions(<$100)"
 msgstr "隱藏小額交易（<$100）"
+
+msgid "No expiry"
+msgstr "永不過期"
 
 msgid "No fake KYC found."
 msgstr "未發現虛假 KYC"
@@ -5229,6 +5242,9 @@ msgstr "你的 Firefly 身份已啟用"
 msgid "Full screen"
 msgstr "全螢幕"
 
+msgid "Failed to load redemption history."
+msgstr "載入兌換紀錄失敗。"
+
 msgid "Map Handicap"
 msgstr "地圖讓分"
 
@@ -5549,6 +5565,9 @@ msgstr "{formattedVol} 交易量"
 msgid "Custom amount is required for this token"
 msgstr "此代幣需要自訂數額"
 
+msgid "Expired {expiresLabel}"
+msgstr "已於 {expiresLabel} 過期"
+
 msgid "Market added to your favorites"
 msgstr "已將市場加入書籤"
 
@@ -5603,6 +5622,9 @@ msgstr "已偵測到 <0>Farcaster OG 徽章</0>。繼續連結你的 Farcaster �
 
 msgid "Truth Social"
 msgstr "Truth Social"
+
+msgid "Expires {expiresLabel}"
+msgstr "將於 {expiresLabel} 過期"
 
 msgid "Associated wallets"
 msgstr "關聯錢包"
@@ -7445,6 +7467,9 @@ msgstr "哎呀... 發生錯誤，請重試。"
 msgid "This Telegram account is already linked"
 msgstr "此 Telegram 帳號已綁定"
 
+msgid "Redemption history"
+msgstr "兌換紀錄"
+
 msgid "Following"
 msgstr "正在追蹤"
 
@@ -7654,6 +7679,9 @@ msgstr "正在執行 {count} 條命令"
 
 msgid "Login"
 msgstr "登入"
+
+msgid "Granted by Firefly"
+msgstr "由 Firefly 發放"
 
 msgid "Security & Privacy"
 msgstr "安全與隱私"
