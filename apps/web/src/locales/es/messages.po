@@ -3929,6 +3929,9 @@ msgstr "Todas las publicaciones de @{0} se ocultarán para ti"
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "¿No tienes cuenta de Farcaster? <0>Regístrate</0> en Firefly"
 
+msgid "Show the model picker under the message box."
+msgstr "Mostrar el selector de modelo bajo el cuadro de mensaje."
+
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>Recibiste una propina</2></0><3>de</3>{targetAccount}"
 
@@ -4350,6 +4353,9 @@ msgstr "Ocultar resultados"
 
 msgid "Failed to connect on {source}"
 msgstr "No se pudo conectar en {source}"
+
+msgid "Model selector"
+msgstr "Selector de modelo"
 
 msgid "Could not update memory. Try again."
 msgstr ""

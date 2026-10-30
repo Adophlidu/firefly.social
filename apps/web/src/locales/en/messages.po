@@ -3928,6 +3928,9 @@ msgstr "All posts from @{0} will be hidden from you"
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "No Farcaster account? <0>Sign up</0> on Firefly"
 
+msgid "Show the model picker under the message box."
+msgstr "Show the model picker under the message box."
+
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 
@@ -4349,6 +4352,9 @@ msgstr "Hide results"
 
 msgid "Failed to connect on {source}"
 msgstr "Failed to connect on {source}"
+
+msgid "Model selector"
+msgstr "Model selector"
 
 msgid "Could not update memory. Try again."
 msgstr "Could not update memory. Try again."

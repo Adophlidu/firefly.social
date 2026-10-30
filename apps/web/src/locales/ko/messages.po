@@ -3904,6 +3904,9 @@ msgstr "@{0}의 모든 게시물이 숨겨집니다"
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "Farcaster 계정이 없으신가요? Firefly에서 <0>가입</0>"
 
+msgid "Show the model picker under the message box."
+msgstr "메시지 입력창 아래에 모델 선택기를 표시합니다."
+
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>팁을 받았습니다</2></0><3>보낸 사람:</3>{targetAccount}"
 
@@ -4321,6 +4324,9 @@ msgstr "결과 숨기기"
 
 msgid "Failed to connect on {source}"
 msgstr "{source}에서 연결에 실패했습니다"
+
+msgid "Model selector"
+msgstr "모델 선택기"
 
 msgid "Could not update memory. Try again."
 msgstr ""

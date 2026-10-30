@@ -36,6 +36,7 @@ describe('parseChatPreferences', () => {
 
         expect(parsed).toEqual({
             defaultModel: 'flash',
+            showModelSelector: false,
             enterToSend: false,
             followupSuggestions: true,
             replyNotifications: true,

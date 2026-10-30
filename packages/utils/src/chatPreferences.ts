@@ -9,6 +9,8 @@ export type ChatDefaultModel = 'smart' | 'balanced' | 'flash';
 
 export interface ChatPreferences {
     defaultModel: ChatDefaultModel;
+    /** Composer model picker; off by default even outside production. */
+    showModelSelector: boolean;
     /** Suggested follow-up chips under a settled reply. */
     followupSuggestions: boolean;
     /** Enter sends and Shift+Enter breaks a line; off flips it to ⌘/Ctrl+Enter to send. */
@@ -24,6 +26,7 @@ export const CHAT_PREFERENCES_CHANGE_EVENT = 'firefly-chat-preferences';
 
 export const DEFAULT_CHAT_PREFERENCES: Readonly<ChatPreferences> = Object.freeze({
     defaultModel: 'smart',
+    showModelSelector: false,
     followupSuggestions: true,
     enterToSend: true,
     replyNotifications: true,
@@ -54,13 +57,14 @@ export function parseChatPreferences(raw: string | null | undefined): ChatPrefer
     if (typeof value !== 'object' || value === null) return { ...DEFAULT_CHAT_PREFERENCES };
 
     const record = value as Record<string, unknown>;
-    const pickBoolean = (key: 'followupSuggestions' | 'enterToSend' | 'replyNotifications') =>
+    const pickBoolean = (key: 'showModelSelector' | 'followupSuggestions' | 'enterToSend' | 'replyNotifications') =>
         typeof record[key] === 'boolean' ? record[key] : DEFAULT_CHAT_PREFERENCES[key];
 
     return {
         defaultModel: CHAT_DEFAULT_MODELS.includes(record.defaultModel as ChatDefaultModel)
             ? (record.defaultModel as ChatDefaultModel)
             : DEFAULT_CHAT_PREFERENCES.defaultModel,
+        showModelSelector: pickBoolean('showModelSelector'),
         followupSuggestions: pickBoolean('followupSuggestions'),
         enterToSend: pickBoolean('enterToSend'),
         replyNotifications: pickBoolean('replyNotifications'),

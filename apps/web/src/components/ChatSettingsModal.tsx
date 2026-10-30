@@ -220,35 +220,47 @@ const GeneralSettings = memo(function GeneralSettings() {
                         }}
                     />
                 </ChatSettingsRow>
-                {/* The composer offers a model picker only outside production. */}
+                {/* The composer model picker stays off in production; elsewhere a preference gates it. */}
                 {IS_PRODUCTION ? null : (
-                    <ChatSettingsRow
-                        label={<Trans>Default model</Trans>}
-                        description={<Trans>The model new chats start with.</Trans>}
-                    >
-                        <SettingsSelect<ChatDefaultModel>
-                            label={t`Default model`}
-                            value={preferences.defaultModel}
-                            options={[
-                                {
-                                    value: 'smart',
-                                    label: <Trans>Smart</Trans>,
-                                    description: <Trans>Most capable</Trans>,
-                                },
-                                {
-                                    value: 'balanced',
-                                    label: <Trans>Balanced</Trans>,
-                                    description: <Trans>Speed and quality</Trans>,
-                                },
-                                {
-                                    value: 'flash',
-                                    label: <Trans>Flash</Trans>,
-                                    description: <Trans>Fastest responses</Trans>,
-                                },
-                            ]}
-                            onChange={(defaultModel) => writeChatPreferences({ defaultModel })}
-                        />
-                    </ChatSettingsRow>
+                    <>
+                        <ChatSettingsRow
+                            label={<Trans>Model selector</Trans>}
+                            description={<Trans>Show the model picker under the message box.</Trans>}
+                        >
+                            <Switch
+                                aria-label={t`Model selector`}
+                                checked={preferences.showModelSelector}
+                                onChange={(showModelSelector) => writeChatPreferences({ showModelSelector })}
+                            />
+                        </ChatSettingsRow>
+                        <ChatSettingsRow
+                            label={<Trans>Default model</Trans>}
+                            description={<Trans>The model new chats start with.</Trans>}
+                        >
+                            <SettingsSelect<ChatDefaultModel>
+                                label={t`Default model`}
+                                value={preferences.defaultModel}
+                                options={[
+                                    {
+                                        value: 'smart',
+                                        label: <Trans>Smart</Trans>,
+                                        description: <Trans>Most capable</Trans>,
+                                    },
+                                    {
+                                        value: 'balanced',
+                                        label: <Trans>Balanced</Trans>,
+                                        description: <Trans>Speed and quality</Trans>,
+                                    },
+                                    {
+                                        value: 'flash',
+                                        label: <Trans>Flash</Trans>,
+                                        description: <Trans>Fastest responses</Trans>,
+                                    },
+                                ]}
+                                onChange={(defaultModel) => writeChatPreferences({ defaultModel })}
+                            />
+                        </ChatSettingsRow>
+                    </>
                 )}
                 <ChatSettingsRow
                     label={<Trans>Follow-up suggestions</Trans>}

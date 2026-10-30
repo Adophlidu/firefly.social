@@ -3904,6 +3904,9 @@ msgstr "來自 @{0} 的所有貼文將對你隱藏"
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "沒有 Farcaster 帳戶？在 Firefly <0>註冊</0>"
 
+msgid "Show the model picker under the message box."
+msgstr "在輸入框下方顯示模型選擇器。"
+
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>收到</2></0><3>來自</3>{targetAccount}的打賞"
 
@@ -4321,6 +4324,9 @@ msgstr "收起結果"
 
 msgid "Failed to connect on {source}"
 msgstr "在 {source} 上連接失敗"
+
+msgid "Model selector"
+msgstr "模型選擇器"
 
 msgid "Could not update memory. Try again."
 msgstr ""

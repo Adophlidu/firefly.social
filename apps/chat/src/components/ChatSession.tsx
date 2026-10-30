@@ -195,7 +195,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // after the client store went idle, so the composer does not stay locked.
     const [releasedStreamingMessageId, setReleasedStreamingMessageId] = useState<string | null>(null);
     const { pending, pendingRef, enqueue, dropFirst, clear: clearSendQueue } = useSendQueue();
-    const { enterToSend } = useChatPreferences();
+    const { enterToSend, showModelSelector } = useChatPreferences();
     const outgoingRef = useRef(false);
     const selectedModelIdRef = useRef(selectedModelId);
     selectedModelIdRef.current = selectedModelId;
@@ -1007,7 +1007,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             commands={availableCommands}
             onSelectCommand={handleSelectCommand}
             modelSelector={
-                !IS_PRODUCTION
+                !IS_PRODUCTION && showModelSelector
                     ? {
                           options: modelMenuOptions,
                           selectedId: selectedModelId,

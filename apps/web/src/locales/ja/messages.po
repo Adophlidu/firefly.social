@@ -3904,6 +3904,9 @@ msgstr "@{0} からの全ての投稿があなたから非表示になります"
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "Farcaster アカウントがありませんか？ Firefly で<0>登録</0>"
 
+msgid "Show the model picker under the message box."
+msgstr "メッセージ欄の下にモデル選択を表示します。"
+
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>チップを受け取りました</2></0><3>送信者</3>{targetAccount}"
 
@@ -4321,6 +4324,9 @@ msgstr "結果を隠す"
 
 msgid "Failed to connect on {source}"
 msgstr "{source} での接続に失敗しました。"
+
+msgid "Model selector"
+msgstr "モデル選択"
 
 msgid "Could not update memory. Try again."
 msgstr ""
