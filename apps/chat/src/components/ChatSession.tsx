@@ -98,6 +98,7 @@ import { isTelegramSession } from '#/lib/sessionChannel.js';
 import { hasFinishedShareableTurn } from '#/lib/shareableTurns.js';
 import { buildPublicShareUrl } from '#/lib/shareUrl.js';
 import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
+import { resolveUsageCheck, type UsageCheckTrigger } from '#/lib/usageCheckPolicy.js';
 import { takeUsageWarning } from '#/lib/usageWarning.js';
 
 // Matches `basePath` in next.config.ts.
@@ -201,30 +202,50 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         setEmbedded(isEmbedded());
     }, []);
 
-    // Warn once per newly crossed threshold. A blank chat has no disclaimer line to warn in,
-    // so it leaves the threshold for the first check that can show it.
+    // Set when a check asks to evaluateWarning; the next host quota push may show the reminder
+    // once messages exist (a blank chat has no disclaimer line yet).
+    const pendingEvaluateWarningRef = useRef(false);
+
+    // Warn once per newly crossed threshold.
     const warnUsage = useCallback(() => {
         const usedPercent = usedPercentRef.current;
         if (!hasMessagesRef.current || usedPercent === null) return;
         if (takeUsageWarning(usedPercent)) setUsageWarningPercent(usedPercent);
     }, []);
 
+    const runUsageCheck = useCallback(
+        (trigger: UsageCheckTrigger) => {
+            const actions = resolveUsageCheck(trigger);
+            if (actions.evaluateWarning) {
+                pendingEvaluateWarningRef.current = true;
+                warnUsage();
+            }
+            if (actions.refresh === 'force') requestHostAiQuota({ refresh: 'force' });
+            else if (actions.refresh === 'throttled') requestHostAiQuota({ refresh: true });
+            else if (actions.applyLimit) requestHostAiQuota();
+        },
+        [warnUsage],
+    );
+
     useEffect(() => {
         const listener = (event: MessageEvent) => {
             if (event.origin !== window.location.origin || event.source !== window.parent) return;
             if (!isHostAiQuotaMessage(event.data)) return;
             const { limitReached, usedPercent } = event.data;
-            setIsUsageLimitReached(limitReached);
+            const actions = resolveUsageCheck('quota_push');
+            if (actions.applyLimit) setIsUsageLimitReached(limitReached);
             usedPercentRef.current = limitReached ? null : (usedPercent ?? null);
             // Fresh credits (a redeem) lift an earlier 402 too.
             if (!event.data.limitReached && quotaErrorRef.current) setDismissedQuotaError(quotaErrorRef.current);
-            warnUsage();
+            if (actions.evaluateWarning || pendingEvaluateWarningRef.current) {
+                pendingEvaluateWarningRef.current = false;
+                warnUsage();
+            }
         };
         window.addEventListener('message', listener);
-        // Opening a thread is a usage check; the host also refetches after every finished turn.
-        requestHostAiQuota({ refresh: true });
+        runUsageCheck('session_open');
         return () => window.removeEventListener('message', listener);
-    }, [warnUsage]);
+    }, [runUsageCheck, warnUsage]);
 
     useEffect(() => {
         if (usageWarningPercent === null) return;
@@ -627,11 +648,10 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         attachmentsRef.current = [];
     };
 
-    // A send is a usage check: warn from the known percent now, and again if the refetch crosses a threshold.
+    // First message on a blank chat: warn + soft refresh. Later sends skip the check.
     const checkUsageOnSubmit = useCallback(() => {
-        warnUsage();
-        requestHostAiQuota({ refresh: true });
-    }, [warnUsage]);
+        runUsageCheck(hasMessagesRef.current ? 'later_send' : 'new_chat_first_send');
+    }, [runUsageCheck]);
 
     const handleSend = () => {
         const answer = pendingQuestionRef.current && answerFromComposer(pendingQuestionRef.current, value.trim());
@@ -659,6 +679,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const handleHostCompose = useCallback(
         (card: ClientToolInvocation, prompt: string, autoSend: boolean) => {
             if (autoSend && prompt && !isBusyRef.current && !quotaBlockRef.current) {
+                runUsageCheck(hasMessagesRef.current ? 'later_send' : 'new_chat_first_send');
                 dispatchSend(composeUserMessageText(card, prompt), []);
                 return;
             }
@@ -666,7 +687,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
             if (prompt) setValue(prompt);
             textareaRef.current?.focus();
         },
-        [dispatchSend],
+        [dispatchSend, runUsageCheck],
     );
     const handleHostComposeRef = useRef(handleHostCompose);
     handleHostComposeRef.current = handleHostCompose;

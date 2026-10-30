@@ -203,25 +203,31 @@ describe('ChatEmbed settings and usage', () => {
         );
     });
 
-    test('refetches the AI quota on entry and once a turn stops streaming', () => {
+    test('force-refetches the AI quota once a turn stops streaming', () => {
         const { frame } = renderEmbed();
-        expect(refreshAiQuota).toHaveBeenCalledTimes(1);
+        expect(refreshAiQuota).not.toHaveBeenCalled();
 
         post(frame, { type: 'streaming', sessionId: 's1', streaming: true });
-        expect(refreshAiQuota).toHaveBeenCalledTimes(1);
+        expect(refreshAiQuota).not.toHaveBeenCalled();
 
         post(frame, { type: 'streaming', sessionId: 's1', streaming: false });
-        expect(refreshAiQuota).toHaveBeenCalledTimes(2);
+        expect(refreshAiQuota).toHaveBeenCalledTimes(1);
+        expect(refreshAiQuota).toHaveBeenCalledWith({ force: true });
     });
 
     test('refetches the AI quota only when the iframe asks for a refresh', () => {
         const { frame } = renderEmbed();
-        expect(refreshAiQuota).toHaveBeenCalledTimes(1);
+        expect(refreshAiQuota).not.toHaveBeenCalled();
 
         post(frame, { type: 'request-ai-quota' });
-        expect(refreshAiQuota).toHaveBeenCalledTimes(1);
+        expect(refreshAiQuota).not.toHaveBeenCalled();
 
         post(frame, { type: 'request-ai-quota', refresh: true });
+        expect(refreshAiQuota).toHaveBeenCalledTimes(1);
+        expect(refreshAiQuota).toHaveBeenCalledWith();
+
+        post(frame, { type: 'request-ai-quota', refresh: 'force' });
         expect(refreshAiQuota).toHaveBeenCalledTimes(2);
+        expect(refreshAiQuota).toHaveBeenLastCalledWith({ force: true });
     });
 });

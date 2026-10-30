@@ -24,8 +24,15 @@ export function invalidateAiRedemptions() {
 
 const throttledInvalidateAiQuota = throttle(() => void invalidateAiQuota(), 60_000);
 
-/** Chat's usage checks (entry, send, finished turn): at most one refetch a minute, the last one deferred, not dropped. */
-export function refreshAiQuota() {
+/**
+ * Soft usage checks (new-chat first send): at most one refetch a minute, trailing call deferred.
+ * `force` bypasses the throttle after a billed turn so limit-reached can land immediately.
+ */
+export function refreshAiQuota(options?: { force?: boolean }) {
+    if (options?.force) {
+        void invalidateAiQuota();
+        return;
+    }
     throttledInvalidateAiQuota();
 }
 

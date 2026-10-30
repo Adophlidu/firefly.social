@@ -27,4 +27,21 @@ describe('refreshAiQuota', () => {
         vi.advanceTimersByTime(60_000);
         expect(invalidateQueries).toHaveBeenCalledTimes(2);
     });
+
+    it('bypasses the throttle when force is set', async () => {
+        vi.resetModules();
+        invalidateQueries.mockClear();
+        vi.useFakeTimers();
+        const { refreshAiQuota } = await import('#/hooks/useChatAccess.js');
+
+        refreshAiQuota();
+        refreshAiQuota();
+        expect(invalidateQueries).toHaveBeenCalledTimes(1);
+
+        refreshAiQuota({ force: true });
+        expect(invalidateQueries).toHaveBeenCalledTimes(2);
+
+        refreshAiQuota({ force: true });
+        expect(invalidateQueries).toHaveBeenCalledTimes(3);
+    });
 });

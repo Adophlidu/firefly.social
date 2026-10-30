@@ -64,8 +64,8 @@ interface ChatBridgeMessage {
     resumeCallback?: string;
     /** open-settings: `usage` opens Usage; `redeem` opens Usage on its Redeem sub-page. */
     section?: unknown;
-    /** request-ai-quota: also refetch the quota (throttled) instead of only replaying the cached one. */
-    refresh?: boolean;
+    /** request-ai-quota: `true` soft-refetch (throttled); `'force'` bypasses the throttle. */
+    refresh?: boolean | 'force';
 }
 
 function isChatBridgeMessage(data: unknown): data is ChatBridgeMessage {
@@ -165,11 +165,8 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     iframeKeyRef.current = iframeKey;
 
     // The iframe locks its composer once the quota fetched here is used up.
+    // Entry uses the cached query; soft/force refetches come from usage-check triggers.
     const { data: aiQuota } = useAiQuota();
-    // Re-check on every entry; the cached quota may be up to a minute old.
-    useEffect(() => {
-        refreshAiQuota();
-    }, []);
     const { limitReached, usedPercent } = aiQuota ? resolveAiQuotaUsage(aiQuota) : {};
     const postAiQuota = () => {
         if (limitReached === undefined) return;
@@ -269,7 +266,8 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
             }
             if (event.data.type === 'request-ai-quota') {
                 // The refetched value is pushed by the effect above once it lands.
-                if (event.data.refresh === true) refreshAiQuota();
+                if (event.data.refresh === 'force') refreshAiQuota({ force: true });
+                else if (event.data.refresh === true) refreshAiQuota();
                 postAiQuotaRef.current();
                 return;
             }
@@ -285,8 +283,8 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 const nextId = event.data.sessionId;
                 const streaming = event.data.streaming === true;
                 setStreamingSessionId((current) => (streaming ? nextId : current === nextId ? null : current));
-                // A finished turn has been billed; refresh the usage.
-                if (!streaming) refreshAiQuota();
+                // agent_turn_complete in apps/chat usageCheckPolicy: force-refresh after billing.
+                if (!streaming) refreshAiQuota({ force: true });
                 return;
             }
             if (event.data.type === 'open-media-viewer' && event.data.url) {

@@ -156,9 +156,10 @@ export function requestHostOpenSettings(section?: 'usage' | 'redeem') {
 
 /**
  * Ask the host for the current `ai-quota`; it also pushes one whenever the quota changes.
- * `refresh` also asks it to refetch, which the host throttles to once a minute.
+ * `refresh: true` asks a soft refetch (host throttles to once a minute);
+ * `refresh: 'force'` bypasses that throttle after a billed turn.
  */
-export function requestHostAiQuota({ refresh = false }: { refresh?: boolean } = {}) {
+export function requestHostAiQuota({ refresh = false }: { refresh?: boolean | 'force' } = {}) {
     if (!isEmbedded()) return;
     window.parent.postMessage({ source: 'firefly-chat', type: 'request-ai-quota', refresh }, window.location.origin);
 }
