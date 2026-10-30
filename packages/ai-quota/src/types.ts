@@ -44,6 +44,8 @@ export enum AiQuotaErrorCode {
     InvalidCode = 2710,
     Timeout = 2711,
     RateLimited = 2712,
+    /** Invitation code has expired (POST /v1/ai/redeem-code). */
+    ExpiredCode = 2717,
 }
 
 export const AI_REDEEM_CODE_LENGTH = 6;

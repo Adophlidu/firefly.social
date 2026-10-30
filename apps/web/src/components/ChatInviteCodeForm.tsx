@@ -40,10 +40,14 @@ export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (!isValid || verifying) return;
-        const result = await redeemCode(normalizedCode);
-        if (!result) return;
+        const outcome = await redeemCode(normalizedCode);
+        if (!outcome.ok) {
+            // Invalid/expired codes clear so the user can retry; other failures keep the value.
+            if (outcome.clearInput) setCode('');
+            return;
+        }
         setCode('');
-        onRedeemed(result);
+        onRedeemed(outcome.result);
     };
 
     const handlePaste = async () => {

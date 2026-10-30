@@ -76,11 +76,12 @@ describe('ChatInviteCodeModal', () => {
     });
 
     test.each([
-        [400, 2710, 'Invalid or expired invite code. Please try again.'],
-        [429, 2712, 'Too many attempts. Please wait a minute and try again.'],
-        [408, 2711, 'The request timed out. Please try again with the same code.'],
-        [500, 1000, 'Failed to verify the invite code.'],
-    ])('maps HTTP %i / code %i to its message', async (status, code, message) => {
+        [400, 2710, 'Invalid or expired invite code. Please try again.', true],
+        [400, 2717, 'Invalid or expired invite code. Please try again.', true],
+        [429, 2712, 'Too many attempts. Please wait a minute and try again.', false],
+        [408, 2711, 'The request timed out. Please try again with the same code.', false],
+        [500, 1000, 'Failed to verify the invite code.', false],
+    ])('maps HTTP %i / code %i to its message', async (status, code, message, clearInput) => {
         api.redeemAiCode.mockRejectedValue(fetchError(status, code));
         const { input } = renderModal();
 
@@ -89,7 +90,7 @@ describe('ChatInviteCodeModal', () => {
 
         expect(toasts.enqueueErrorMessage).toHaveBeenCalledWith(message, expect.anything());
         expect(invalidateAiQuota).not.toHaveBeenCalled();
-        expect(input.value).toBe('A1B2C3');
+        expect(input.value).toBe(clearInput ? '' : 'A1B2C3');
     });
 
     test('pastes the normalized clipboard text', async () => {

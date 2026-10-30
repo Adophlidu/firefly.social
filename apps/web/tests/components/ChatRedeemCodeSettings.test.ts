@@ -38,7 +38,7 @@ describe('ChatRedeemCodeSettings', () => {
     }
 
     test('redeems a code and stays on the page', async () => {
-        redeemCode.mockResolvedValueOnce({ alreadyRedeemed: false });
+        redeemCode.mockResolvedValueOnce({ ok: true, result: { alreadyRedeemed: false } });
         const onBack = vi.fn();
         render(createElement(ChatRedeemCodeSettings, { onBack }));
 
@@ -50,7 +50,7 @@ describe('ChatRedeemCodeSettings', () => {
     });
 
     test('tells a repeat redemption apart without leaving', async () => {
-        redeemCode.mockResolvedValueOnce({ alreadyRedeemed: true });
+        redeemCode.mockResolvedValueOnce({ ok: true, result: { alreadyRedeemed: true } });
         const onBack = vi.fn();
         render(createElement(ChatRedeemCodeSettings, { onBack }));
 
@@ -59,8 +59,18 @@ describe('ChatRedeemCodeSettings', () => {
         expect(onBack).not.toHaveBeenCalled();
     });
 
-    test('keeps the input and stays on the page when the redemption fails', async () => {
-        redeemCode.mockResolvedValueOnce(null);
+    test('clears the input on an invalid code and stays on the page', async () => {
+        redeemCode.mockResolvedValueOnce({ ok: false, clearInput: true });
+        const onBack = vi.fn();
+        render(createElement(ChatRedeemCodeSettings, { onBack }));
+
+        const input = await submit('a1b2c3');
+        expect(input.value).toBe('');
+        expect(onBack).not.toHaveBeenCalled();
+    });
+
+    test('keeps the input when a non-invalid failure should retain the code', async () => {
+        redeemCode.mockResolvedValueOnce({ ok: false, clearInput: false });
         const onBack = vi.fn();
         render(createElement(ChatRedeemCodeSettings, { onBack }));
 

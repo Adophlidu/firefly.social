@@ -70,6 +70,7 @@ test('an account without quota sees the invite modal; a wrong code errors, a val
     await input.press('Enter');
     await expect(page.getByText('Invalid or expired invite code. Please try again.')).toBeVisible();
     await expect(dialog).toBeVisible();
+    await expect(input).toHaveValue('');
 
     await input.fill('a1b2c3');
     await unlock.click();
