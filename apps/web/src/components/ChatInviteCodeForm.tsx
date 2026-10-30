@@ -87,7 +87,7 @@ export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
                         'min-w-0 flex-1 border-none bg-transparent px-3 text-sm tracking-[0.7px] text-main outline-none placeholder:text-third focus:ring-0',
                         inline ? 'py-0' : 'py-[11px]',
                     )}
-                    onChange={(event) => setCode(event.target.value.toUpperCase())}
+                    onChange={(event) => setCode(event.target.value)}
                 />
                 <button
                     type="button"

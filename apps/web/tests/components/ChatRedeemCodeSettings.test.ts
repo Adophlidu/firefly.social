@@ -42,8 +42,8 @@ describe('ChatRedeemCodeSettings', () => {
         const onBack = vi.fn();
         render(createElement(ChatRedeemCodeSettings, { onBack }));
 
-        const input = await submit('a1b2c3');
-        expect(redeemCode).toHaveBeenCalledWith('A1B2C3');
+        const input = await submit('a1B2c3');
+        expect(redeemCode).toHaveBeenCalledWith('a1B2c3');
         expect(toasts.enqueueSuccessMessage).toHaveBeenCalledWith('Invite code redeemed.');
         expect(input.value).toBe('');
         expect(onBack).not.toHaveBeenCalled();
@@ -74,8 +74,8 @@ describe('ChatRedeemCodeSettings', () => {
         const onBack = vi.fn();
         render(createElement(ChatRedeemCodeSettings, { onBack }));
 
-        const input = await submit('a1b2c3');
-        expect(input.value).toBe('A1B2C3');
+        const input = await submit('a1B2c3');
+        expect(input.value).toBe('a1B2c3');
         expect(onBack).not.toHaveBeenCalled();
     });
 });

@@ -2,13 +2,13 @@ import { FireflyApiError } from '@dimensiondev/utils/error';
 
 import type { AiQuota } from '#/types.js';
 
-/** Same normalization the server applies: trim, then upper-case. */
+/** Trim leading/trailing whitespace; invite codes are case-sensitive. */
 export function normalizeAiRedeemCode(code: string) {
-    return code.trim().toUpperCase();
+    return code.trim();
 }
 
 export function isValidAiRedeemCode(code: string) {
-    return /^[A-Z0-9]{6}$/.test(code);
+    return /^[A-Za-z0-9]{6}$/.test(code);
 }
 
 function toBigInt(value: string) {

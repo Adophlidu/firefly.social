@@ -53,21 +53,25 @@ describe('ChatInviteCodeModal', () => {
         expect(submit.disabled).toBe(true);
 
         fireEvent.change(input, { target: { value: 'a1b2c3' } });
-        expect(input.value).toBe('A1B2C3');
+        expect(input.value).toBe('a1b2c3');
+        expect(submit.disabled).toBe(false);
+
+        fireEvent.change(input, { target: { value: 'a1B2c3' } });
+        expect(input.value).toBe('a1B2c3');
         expect(submit.disabled).toBe(false);
     });
 
-    test('submits the upper-cased code once, then refetches the quota', async () => {
+    test('submits the typed code as-is once, then refetches the quota', async () => {
         let resolve!: (value: typeof REDEEMED) => void;
         api.redeemAiCode.mockReturnValue(new Promise((r) => (resolve = r)));
         const { input } = renderModal();
 
-        fireEvent.change(input, { target: { value: 'a1b2c3' } });
+        fireEvent.change(input, { target: { value: 'a1B2c3' } });
         await act(async () => fireEvent.submit(input.form!));
         await act(async () => fireEvent.submit(input.form!));
 
         expect(api.redeemAiCode).toHaveBeenCalledTimes(1);
-        expect(api.redeemAiCode).toHaveBeenCalledWith('A1B2C3');
+        expect(api.redeemAiCode).toHaveBeenCalledWith('a1B2c3');
         expect(screen.getByText('Verifying...')).toBeTruthy();
 
         await act(async () => resolve(REDEEMED));
@@ -99,7 +103,7 @@ describe('ChatInviteCodeModal', () => {
 
         await act(async () => fireEvent.click(screen.getByRole('button', { name: 'PASTE' })));
 
-        expect(input.value).toBe('A1B2C3');
+        expect(input.value).toBe('a1b2c3');
     });
 
     test('ignores a denied clipboard', async () => {

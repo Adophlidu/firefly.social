@@ -16,12 +16,14 @@ const quota = (totalCredits: string, usedCredits: string, remainingCredits: stri
 });
 
 describe('normalizeAiRedeemCode / isValidAiRedeemCode', () => {
-    it('trims and upper-cases like the server', () => {
-        expect(normalizeAiRedeemCode(' a1b2c3 ')).toBe('A1B2C3');
+    it('trims whitespace and preserves case', () => {
+        expect(normalizeAiRedeemCode(' a1B2c3 ')).toBe('a1B2c3');
     });
 
-    it('accepts exactly six ASCII letters or digits', () => {
+    it('accepts exactly six ASCII letters or digits, case-sensitive', () => {
         expect(isValidAiRedeemCode('A1B2C3')).toBe(true);
+        expect(isValidAiRedeemCode('a1b2c3')).toBe(true);
+        expect(isValidAiRedeemCode('a1B2c3')).toBe(true);
         expect(isValidAiRedeemCode('A1B2C')).toBe(false);
         expect(isValidAiRedeemCode('A1B2C34')).toBe(false);
         expect(isValidAiRedeemCode('A1 2C3')).toBe(false);
