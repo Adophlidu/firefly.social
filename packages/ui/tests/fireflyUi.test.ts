@@ -299,7 +299,8 @@ describe('isolateFireflyUiComments', () => {
         expect(isolateFireflyUiComments('just prose, no markup')).toBe('just prose, no markup');
     });
 
-    it('keeps every streamed prefix free of firefly-ui markup once markdown-parsed', async () => {
+    // Character-by-character stream replay; allow headroom under parallel CI load.
+    it('keeps every streamed prefix free of firefly-ui markup once markdown-parsed', { timeout: 15_000 }, async () => {
         const { IncrementalMarkdownParser } = await import('#/incrementalMarkdown.js');
         const source = `ETH is about $3,421.${PRICE_CHART}\n\nThe move is mostly ETF flow.\n\nMore context.\n\nStill more.`;
         const parser = new IncrementalMarkdownParser();
