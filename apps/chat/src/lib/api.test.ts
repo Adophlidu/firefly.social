@@ -84,6 +84,15 @@ describe('fetchFollowupSuggestions', () => {
 
         await expect(fetchFollowupSuggestions('wrun_missing')).rejects.toThrow('No such session.');
     });
+
+    it('throws a status error when the body is not the agent envelope', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => ({ status: 502, json: async () => '<html>bad gateway</html>' })),
+        );
+
+        await expect(fetchFollowupSuggestions('wrun_abc')).rejects.toThrow('Request failed (502)');
+    });
 });
 
 describe('getCredentials', () => {

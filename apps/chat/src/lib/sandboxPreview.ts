@@ -30,7 +30,9 @@ export interface SandboxPreview {
 function asPreviewUrl(value: unknown): string | null {
     if (typeof value !== 'string') return null;
     const trimmed = value.trim();
-    return URL_PATTERN.test(trimmed) ? trimmed : null;
+    // Agent output is untrusted; only sandbox hosts may become a preview card / open target.
+    if (!URL_PATTERN.test(trimmed) || !isAllowedSandboxPreviewUrl(trimmed)) return null;
+    return trimmed;
 }
 
 function parseExpiresAt(value: unknown): number | null {

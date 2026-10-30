@@ -1,7 +1,7 @@
 import '@dimensiondev/ui/Tooltip.css';
 
-import { PerpsPinButton } from '@dimensiondev/ui/PerpsPinButton';
 import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
+import { PerpsPinButton } from '@dimensiondev/ui/PerpsPinButton';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';

@@ -7,6 +7,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { useSandboxPreviewExpired } from '#/hooks/useSandboxPreviewExpired.js';
 import { requestHostOpenMediaViewer } from '#/lib/iframeBridge.js';
 import {
+    isAllowedSandboxPreviewUrl,
     type SandboxPreview,
     sandboxPreviewKind,
     sandboxPreviewMayBeDirectory,
@@ -65,6 +66,8 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
                     requestHostOpenMediaViewer(url, pageName);
                     return;
                 }
+                // External kinds open a tab; never navigate to a non-sandbox URL.
+                if (!isAllowedSandboxPreviewUrl(url)) return;
                 window.open(url, '_blank', 'noopener,noreferrer');
             })
             .catch(() => undefined)

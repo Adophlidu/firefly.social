@@ -4,7 +4,8 @@ import { GET } from '#/app/api/sandbox-preview/route.js';
 
 function request(params: Record<string, string>, headers?: HeadersInit) {
     return new Request(`https://firefly.social/chat-iframe/api/sandbox-preview?${new URLSearchParams(params)}`, {
-        headers,
+        // Same-origin is what our own pages send; tests that omit Sec-Fetch-Site must set it explicitly.
+        headers: { 'sec-fetch-site': 'same-origin', ...headers },
     });
 }
 
@@ -37,6 +38,7 @@ describe('sandbox-preview route', () => {
             const response = await GET(request({ url, inline: '1' }));
             expect(response.status).toBe(400);
         }
+
         expect(fetchMock).not.toHaveBeenCalled();
     });
 
@@ -49,14 +51,22 @@ describe('sandbox-preview route', () => {
         expect(response.headers.get('x-content-type-options')).toBe('nosniff');
     });
 
-    it('rejects cross-site callers before fetching', async () => {
+    it('rejects cross-site, same-site, and headerless callers before fetching', async () => {
         const fetchMock = mockUpstream('application/pdf');
-        for (const site of ['cross-site', 'same-site']) {
+        for (const site of ['cross-site', 'same-site', 'none']) {
             const response = await GET(
                 request({ url: 'https://sb-1.vercel.run/doc.pdf', inline: '1' }, { 'sec-fetch-site': site }),
             );
             expect(response.status).toBe(403);
         }
+
+        // A bare Request with no Sec-Fetch-Site (curl / scripts) must not proxy either.
+        const headerless = await GET(
+            new Request(
+                'https://firefly.social/chat-iframe/api/sandbox-preview?url=https%3A%2F%2Fsb-1.vercel.run%2Fdoc.pdf&inline=1',
+            ),
+        );
+        expect(headerless.status).toBe(403);
         expect(fetchMock).not.toHaveBeenCalled();
 
         const sameOrigin = await GET(

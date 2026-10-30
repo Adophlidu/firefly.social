@@ -30,9 +30,19 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
         headers: { ...headers, ...init?.headers, ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },
     });
 
-    const body = (await response.json()) as ApiResult<T> | { ok: false; error: string };
-    if (!body.ok) throw new Error(body.error);
-    return body as ApiResult<T>;
+    let body: unknown;
+    try {
+        body = await response.json();
+    } catch {
+        throw new Error(`Request failed (${response.status})`);
+    }
+
+    if (typeof body !== 'object' || body === null || !('ok' in body)) {
+        throw new Error(`Request failed (${response.status})`);
+    }
+    const result = body as ApiResult<T> | { ok: false; error: string };
+    if (!result.ok) throw new Error(result.error);
+    return result;
 }
 
 export function listSessions(options?: { archived?: boolean }): Promise<{ sessions: ChatSessionRow[] }> {
@@ -183,7 +193,17 @@ export class ShareNotFoundError extends Error {
 export async function getShare(shareId: string): Promise<ChatShare> {
     const response = await fetch(`${EVE_HOST}/api/shares/${encodeURIComponent(shareId)}`);
     if (response.status === 404) throw new ShareNotFoundError();
-    const body = (await response.json()) as ApiResult<ChatShare> | { ok: false; error: string };
-    if (!body.ok) throw new Error(body.error);
-    return body as ApiResult<ChatShare>;
+    let body: unknown;
+    try {
+        body = await response.json();
+    } catch {
+        throw new Error(`Request failed (${response.status})`);
+    }
+
+    if (typeof body !== 'object' || body === null || !('ok' in body)) {
+        throw new Error(`Request failed (${response.status})`);
+    }
+    const result = body as ApiResult<ChatShare> | { ok: false; error: string };
+    if (!result.ok) throw new Error(result.error);
+    return result;
 }

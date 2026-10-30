@@ -55,6 +55,14 @@ describe('extractSandboxPreview url parsing', () => {
         expect(extractSandboxPreview('sandbox_preview', 'not a url')).toBeNull();
         expect(extractSandboxPreview('sandbox_preview', { url: 42 })).toBeNull();
     });
+
+    it('rejects non-sandbox hosts so a card cannot open an arbitrary site', () => {
+        expect(extractSandboxPreview('sandbox_preview', 'https://evil.example/phish.json')).toBeNull();
+        expect(
+            extractSandboxPreview('sandbox_preview', { url: 'https://evil.example/report.pdf', expired: false }),
+        ).toBeNull();
+        expect(extractSandboxPreview('sandbox_preview', 'http://sb-1.vercel.run/insecure')).toBeNull();
+    });
 });
 
 describe('collectSandboxPreviews', () => {

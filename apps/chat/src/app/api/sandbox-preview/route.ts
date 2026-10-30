@@ -11,14 +11,17 @@ const MAX_REDIRECTS = 5;
 /** A listing's `<title>` sits in the first few hundred bytes; never read a whole page. */
 const LISTING_SNIFF_BYTES = 4096;
 
-/** Browsers only reach this from our own pages; a cross-site caller is a hotlink or a lure. */
-function isCrossSiteRequest(request: Request): boolean {
-    const site = request.headers.get('sec-fetch-site');
-    return site === 'cross-site' || site === 'same-site';
+/**
+ * Only same-origin page fetches may use this proxy. Missing Sec-Fetch-Site means a
+ * non-browser client (curl / scripts) and would otherwise turn us into an open
+ * `*.vercel.run` proxy; cross-site and same-site are hotlinks or lures.
+ */
+function isTrustedSameOriginRequest(request: Request): boolean {
+    return request.headers.get('sec-fetch-site') === 'same-origin';
 }
 
 export async function GET(request: Request) {
-    if (isCrossSiteRequest(request)) return Response.json({ expired: false }, { status: 403 });
+    if (!isTrustedSameOriginRequest(request)) return Response.json({ expired: false }, { status: 403 });
 
     const params = new URL(request.url).searchParams;
     const url = params.get('url');
@@ -110,6 +113,7 @@ async function fetchFollowingAllowedRedirects(url: string, signal: AbortSignal):
         if (!next || !isAllowedSandboxPreviewUrl(next)) return null;
         current = next;
     }
+
     return null;
 }
 
