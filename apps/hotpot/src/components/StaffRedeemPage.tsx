@@ -32,11 +32,14 @@ function shopLabel(shop: HotpotShop | null | undefined) {
     return SHOP_DETAILS[shop]?.name ?? shop;
 }
 
+// Giveaway and in-store voucher redemption window has closed.
+const REDEEM_CLOSED = true;
+
 export const StaffRedeemPage = memo(function StaffRedeemPage({ initialCode }: { initialCode?: string }) {
-    const [code, setCode] = useState(() => (initialCode ? parseRedeemCode(initialCode) : null));
+    const [code, setCode] = useState(() => (REDEEM_CLOSED ? null : initialCode ? parseRedeemCode(initialCode) : null));
     const [scanning, setScanning] = useState(false);
     const [lookup, setLookup] = useState<RedeemLookup | null>(null);
-    const [loading, setLoading] = useState(Boolean(initialCode));
+    const [loading, setLoading] = useState(() => !REDEEM_CLOSED && Boolean(initialCode));
     const [shop, setShop] = useState<HotpotShop | ''>('');
     const [pending, setPending] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -153,19 +156,41 @@ export const StaffRedeemPage = memo(function StaffRedeemPage({ initialCode }: { 
                     </p>
                 ) : (
                     <p className="font-fredoka text-sm font-semibold text-[#fff8eb]/80">
-                        <Trans>Scan the customer&apos;s voucher QR to redeem</Trans>
+                        {REDEEM_CLOSED ? (
+                            <Trans>This giveaway has ended</Trans>
+                        ) : (
+                            <Trans>Scan the customer&apos;s voucher QR to redeem</Trans>
+                        )}
                     </p>
                 )}
             </div>
 
             <div className="bg-brand-cream comic-border-thick shadow-comic-lg space-y-5 rounded-3xl p-6">
-                {scanning ? <RedeemQrScanner onCancel={() => setScanning(false)} onDetect={onScanDetect} /> : null}
+                {REDEEM_CLOSED ? (
+                    <div className="rounded-2xl border-2 border-amber-700 bg-amber-50 px-4 py-4 text-center">
+                        <p className="font-chango text-sm text-amber-900">
+                            <Trans>This giveaway has ended</Trans>
+                        </p>
+                        <p className="font-fredoka mt-2 text-xs font-semibold text-amber-800">
+                            <Trans>Voucher redemption is no longer available.</Trans>
+                        </p>
+                    </div>
+                ) : null}
+
+                {!REDEEM_CLOSED && scanning ? (
+                    <RedeemQrScanner onCancel={() => setScanning(false)} onDetect={onScanDetect} />
+                ) : null}
 
                 {!scanning && !code ? (
                     <>
                         <button
-                            className="font-bungee comic-border-thick shadow-comic bg-brand-red w-full rounded-2xl px-4 py-4 text-sm text-white hover:brightness-105"
+                            className={cn(
+                                'font-bungee comic-border-thick shadow-comic w-full rounded-2xl px-4 py-4 text-sm text-white',
+                                REDEEM_CLOSED ? 'cursor-not-allowed bg-gray-400' : 'bg-brand-red hover:brightness-105',
+                            )}
+                            disabled={REDEEM_CLOSED}
                             onClick={() => {
+                                if (REDEEM_CLOSED) return;
                                 setScanHint(null);
                                 setScanning(true);
                             }}

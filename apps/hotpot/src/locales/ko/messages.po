@@ -84,6 +84,9 @@ msgstr "Firefly 계정마다 SG${prizeAmount} 바우처 추첨 기회가 한 번
 msgid "Redeemed at"
 msgstr "교환 시각"
 
+msgid "This giveaway has ended"
+msgstr "본 이벤트가 종료되었습니다"
+
 msgid "Cancel"
 msgstr "취소"
 
@@ -100,6 +103,9 @@ msgstr "{0} {1} 당첨자"
 
 msgid "Complete social quests and verify eligibility"
 msgstr "소셜 퀘스트 완료 및 자격 확인"
+
+msgid "Voucher redemption is no longer available."
+msgstr "바우처 교환은 더 이상 이용할 수 없습니다."
 
 msgid "Register"
 msgstr "등록하기"

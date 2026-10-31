@@ -84,6 +84,9 @@ msgstr "Cada cuenta de Firefly obtiene una participación para un vale de SG${pr
 msgid "Redeemed at"
 msgstr "Canjeado el"
 
+msgid "This giveaway has ended"
+msgstr "Este sorteo ha terminado"
+
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -100,6 +103,9 @@ msgstr "Ganador de {0} {1}"
 
 msgid "Complete social quests and verify eligibility"
 msgstr "Completa las misiones sociales y verifica tu elegibilidad"
+
+msgid "Voucher redemption is no longer available."
+msgstr "El canje de vales ya no está disponible."
 
 msgid "Register"
 msgstr "Registrarse"

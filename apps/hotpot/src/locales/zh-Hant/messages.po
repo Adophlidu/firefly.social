@@ -84,6 +84,9 @@ msgstr "每個 Firefly 帳戶可獲得一次 SG${prizeAmount} 代金券抽獎資
 msgid "Redeemed at"
 msgstr "核銷時間"
 
+msgid "This giveaway has ended"
+msgstr "本活動已結束"
+
 msgid "Cancel"
 msgstr "取消"
 
@@ -100,6 +103,9 @@ msgstr "{0} {1} 中獎者"
 
 msgid "Complete social quests and verify eligibility"
 msgstr "完成社媒任務並核驗資格"
+
+msgid "Voucher redemption is no longer available."
+msgstr "代金券兌換已不可用。"
 
 msgid "Register"
 msgstr "報名"

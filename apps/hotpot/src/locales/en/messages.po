@@ -84,6 +84,9 @@ msgstr "Each Firefly account gets one SG${prizeAmount} voucher draw entry. Dupli
 msgid "Redeemed at"
 msgstr "Redeemed at"
 
+msgid "This giveaway has ended"
+msgstr "This giveaway has ended"
+
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -100,6 +103,9 @@ msgstr "{0} {1} winner"
 
 msgid "Complete social quests and verify eligibility"
 msgstr "Complete social quests and verify eligibility"
+
+msgid "Voucher redemption is no longer available."
+msgstr "Voucher redemption is no longer available."
 
 msgid "Register"
 msgstr "Register"

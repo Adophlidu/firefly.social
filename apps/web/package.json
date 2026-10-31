@@ -109,7 +109,7 @@
         "franc-min": "^6.2.0",
         "immer": "^10.2.0",
         "lexical": "^0.18.0",
-        "linkedom": "^0.18.14",
+        "linkedom": "0.18.13",
         "liveline": "^0.0.7",
         "localforage": "^1.10.0",
         "lodash-es": "^4.17.23",

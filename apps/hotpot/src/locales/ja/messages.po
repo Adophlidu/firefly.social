@@ -84,6 +84,9 @@ msgstr "Firefly アカウントごとに SG${prizeAmount} バウチャー抽選�
 msgid "Redeemed at"
 msgstr "引き換え日時"
 
+msgid "This giveaway has ended"
+msgstr "このキャンペーンは終了しました"
+
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -100,6 +103,9 @@ msgstr "{0} {1} 当選者"
 
 msgid "Complete social quests and verify eligibility"
 msgstr "ソーシャルクエストを完了して資格を確認"
+
+msgid "Voucher redemption is no longer available."
+msgstr "バウチャーの引き換えはご利用いただけません。"
 
 msgid "Register"
 msgstr "登録する"
