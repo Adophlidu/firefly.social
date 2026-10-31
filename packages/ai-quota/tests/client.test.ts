@@ -91,4 +91,49 @@ describe('createAiQuotaClient', () => {
         const headers = (fetch.mock.calls[0]?.[1] as RequestInit).headers as Headers;
         expect(headers.get('Authorization')).toBe('Bearer abc');
     });
+
+    it('cools down soft gets after a failure and lets force bypass', async () => {
+        vi.useFakeTimers();
+        const fetch = vi
+            .fn()
+            .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+            .mockResolvedValue(jsonResponse(quotaPayload));
+        const client = createAiQuotaClient({
+            baseUrl: 'https://api.example',
+            getAccessToken: async () => 'tok',
+            errorCooldownMs: 15_000,
+            fetch,
+        });
+
+        await expect(client.getQuota()).rejects.toThrow('Failed to fetch');
+        expect(fetch).toHaveBeenCalledTimes(1);
+
+        await expect(client.getQuota()).rejects.toThrow('Failed to fetch');
+        expect(fetch).toHaveBeenCalledTimes(1);
+
+        await expect(client.getQuota({ force: true })).resolves.toEqual(quotaPayload.data);
+        expect(fetch).toHaveBeenCalledTimes(2);
+    });
+
+    it('uses the live global fetch so wrappers installed later still apply', async () => {
+        const wrapped = vi.fn(() => Promise.resolve(jsonResponse(quotaPayload)));
+        const original = globalThis.fetch;
+        globalThis.fetch = wrapped as typeof globalThis.fetch;
+
+        try {
+            const client = createAiQuotaClient({
+                baseUrl: 'https://api.example',
+                getAccessToken: async () => 'tok',
+            });
+            // Install a second wrapper after the client exists — the live lookup must see it.
+            const after = vi.fn((input: RequestInfo | URL, init?: RequestInit) => wrapped(input, init));
+            globalThis.fetch = after as typeof globalThis.fetch;
+
+            await client.getQuota();
+            expect(after).toHaveBeenCalledTimes(1);
+            expect(wrapped).toHaveBeenCalledTimes(1);
+        } finally {
+            globalThis.fetch = original;
+        }
+    });
 });

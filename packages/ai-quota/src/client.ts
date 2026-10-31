@@ -3,6 +3,8 @@ import { type FireflyResponse, resolveFireflyResponseData } from '@dimensiondev/
 import type { AiQuota, AiRedeemResult, AiRedemption, AiWhitelist } from '#/types.js';
 
 const DEFAULT_CACHE_TTL_MS = 60_000;
+/** Soft gets skip the network this long after a failure so a dead API is not hammered. */
+const DEFAULT_ERROR_COOLDOWN_MS = 15_000;
 
 export interface CreateAiQuotaClientOptions {
     /** Firefly API origin, or a getter when the app switches between prod/dev hosts. */
@@ -10,6 +12,8 @@ export interface CreateAiQuotaClientOptions {
     getAccessToken: () => Promise<string | null>;
     /** Soft `getQuota` / `getRedemptions` reuse a result younger than this. Default 60s. */
     cacheTtlMs?: number;
+    /** Soft gets reuse a failed result younger than this. Default 15s. `force` bypasses it. */
+    errorCooldownMs?: number;
     /** Override `fetch` in tests. */
     fetch?: typeof globalThis.fetch;
 }
@@ -42,9 +46,17 @@ function joinUrl(baseUrl: string, path: string) {
     return `${baseUrl.replace(/\/$/, '')}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
+function defaultFetch(input: RequestInfo | URL, init?: RequestInit) {
+    // Resolve `globalThis.fetch` per call so app-level wrappers installed after
+    // this module loads (e.g. `installFireflyDevKeyFetch`) still apply. Binding
+    // at create time freezes the pre-wrapper fetch.
+    return globalThis.fetch(input, init);
+}
+
 export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuotaClient {
     const cacheTtlMs = options.cacheTtlMs ?? DEFAULT_CACHE_TTL_MS;
-    const fetchImpl = options.fetch ?? globalThis.fetch.bind(globalThis);
+    const errorCooldownMs = options.errorCooldownMs ?? DEFAULT_ERROR_COOLDOWN_MS;
+    const fetchImpl = options.fetch ?? defaultFetch;
 
     let quota: AiQuota | null = null;
     let redemptions: AiRedemption[] | null = null;
@@ -52,6 +64,8 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
     let isLoading = false;
     let quotaUpdatedAt: number | null = null;
     let redemptionsUpdatedAt: number | null = null;
+    let quotaErrorUntil = 0;
+    let redemptionsErrorUntil = 0;
 
     let quotaInFlight: Promise<AiQuota> | null = null;
     let redemptionsInFlight: Promise<AiRedemption[]> | null = null;
@@ -109,11 +123,13 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
             const next = await request<AiQuota>('/v1/ai/quota');
             quota = next;
             quotaUpdatedAt = Date.now();
+            quotaErrorUntil = 0;
             error = null;
             publish();
             return next;
         } catch (cause) {
             error = cause instanceof Error ? cause : new Error(String(cause));
+            quotaErrorUntil = Date.now() + errorCooldownMs;
             publish();
             throw error;
         } finally {
@@ -125,6 +141,9 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
         const now = Date.now();
         if (!force && quota && quotaUpdatedAt !== null && now - quotaUpdatedAt < cacheTtlMs) {
             return quota;
+        }
+        if (!force && error && now < quotaErrorUntil) {
+            throw error;
         }
         if (quotaInFlight) return quotaInFlight;
 
@@ -140,11 +159,13 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
             const next = (await request<{ items: AiRedemption[] }>('/v1/ai/redemptions')).items;
             redemptions = next;
             redemptionsUpdatedAt = Date.now();
+            redemptionsErrorUntil = 0;
             error = null;
             publish();
             return next;
         } catch (cause) {
             error = cause instanceof Error ? cause : new Error(String(cause));
+            redemptionsErrorUntil = Date.now() + errorCooldownMs;
             publish();
             throw error;
         } finally {
@@ -156,6 +177,9 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
         const now = Date.now();
         if (!force && redemptions && redemptionsUpdatedAt !== null && now - redemptionsUpdatedAt < cacheTtlMs) {
             return redemptions;
+        }
+        if (!force && error && now < redemptionsErrorUntil) {
+            throw error;
         }
         if (redemptionsInFlight) return redemptionsInFlight;
 
