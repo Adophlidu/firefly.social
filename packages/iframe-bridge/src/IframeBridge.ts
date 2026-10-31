@@ -1,6 +1,5 @@
 import { bom } from '@dimensiondev/utils/bom';
 import { timeout } from '@dimensiondev/utils/timeout';
-import { uniqueId } from 'lodash-es';
 
 import { resolveRegisteredFrameKind } from '#/frameRegistry.js';
 import { getTargetWindow } from '#/getTargetWindow.js';
@@ -41,6 +40,11 @@ const REQUEST_ONLY_METHODS = [
 interface Payload {
     result?: unknown;
     error?: string;
+}
+
+interface PendingRequest {
+    targetWindow: Window;
+    settle: (payload: Payload) => void;
 }
 
 export interface IframeBridgeRequestHandlerOptions {
@@ -92,7 +96,7 @@ async function sendMessage<T extends IframeBridgeMethod>(
 }
 
 export class IframeBridgeProvider {
-    private callbacks = new Map<string, (payload: Payload) => void>();
+    private callbacks = new Map<string, PendingRequest>();
     private messageListener?: (event: MessageEvent) => void;
 
     private installMessageListener() {
@@ -104,14 +108,14 @@ export class IframeBridgeProvider {
 
             const message = event.data as IframeBridgeMessage;
             if (message?.type !== 'iframe-bridge-response') return;
-            // Request ids are sequential, so a stray same-origin window could answer a pending
-            // request (a signature, say) before the real peer does.
             if (!isBridgePeer(event.source)) return;
 
             const { id, payload } = message;
-            if (this.callbacks.has(id) && payload) {
-                this.callbacks.get(id)?.(payload);
-            }
+            const pending = this.callbacks.get(id);
+            // Bind the answer to the window the request was posted to, so another registered
+            // frame cannot forge a signature or tx hash for a request aimed at the wallet.
+            if (!pending || event.source !== pending.targetWindow || !payload) return;
+            pending.settle(payload);
         };
 
         bom.window.addEventListener('message', this.messageListener);
@@ -143,26 +147,41 @@ export class IframeBridgeProvider {
         params: IframeBridgeRequestArguments[T],
         options?: IframeBridgeRequestOptions,
     ) {
-        const requestId = uniqueId('iframe-bridge');
+        const requestId = crypto.randomUUID();
 
         if (REQUEST_ONLY_METHODS.includes(method) && !options?.awaitResponse) {
             await sendMessage(method, requestId, params, options);
             return Promise.resolve() as unknown as Promise<IframeBridgeResponseResult[T]>;
         }
 
+        this.installMessageListener();
+
+        const targetWindow = await getTargetWindow(
+            options?.targetIframeId ? { iframeId: options.targetIframeId } : undefined,
+        );
+        if (!targetWindow) {
+            throw new Error(`[iframe-bridge] Target window is not available for method: ${method}`);
+        }
+
         return timeout(
             new Promise<IframeBridgeResponseResult[T]>((resolve, reject) => {
-                this.callbacks.set(requestId, (payload: Payload) => {
-                    const { error, result } = payload;
-                    if (error) reject(new Error(error));
-                    else resolve(result as IframeBridgeResponseResult[T]);
+                // Register before posting so a fast reply cannot arrive unbound.
+                this.callbacks.set(requestId, {
+                    targetWindow,
+                    settle: (payload: Payload) => {
+                        const { error, result } = payload;
+                        if (error) reject(new Error(error));
+                        else resolve(result as IframeBridgeResponseResult[T]);
+                    },
                 });
 
-                // install the message listener
-                this.installMessageListener();
-
-                // dispatch the request
-                sendMessage(method, requestId, params as IframeBridgeRequestArguments[T], options).catch(reject);
+                const message: IframeBridgeMessage = {
+                    type: 'iframe-bridge-request',
+                    method,
+                    id: requestId,
+                    params,
+                };
+                targetWindow.postMessage(message, { targetOrigin: bom.window?.location.origin ?? '/' });
             }),
             options?.timeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS,
             `[iframe-bridge] request ${method} timeout.`,

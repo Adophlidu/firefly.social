@@ -1242,6 +1242,9 @@ msgstr "Followed by {0} , {1}, and {2} others you follow"
 msgid "Net funding payments since the position was opened."
 msgstr "Net funding payments since the position was opened."
 
+msgid "This page asks to follow @{handle} on X with your signed-in account."
+msgstr "This page asks to follow @{handle} on X with your signed-in account."
+
 msgid "{platform} post"
 msgstr "{platform} post"
 
@@ -1413,6 +1416,9 @@ msgstr "Explore"
 msgid "Show"
 msgstr "Show"
 
+msgid "Repost on X"
+msgstr "Repost on X"
+
 msgid "Show Less"
 msgstr "Show Less"
 
@@ -1542,6 +1548,9 @@ msgstr "Failed to reset password."
 
 msgid "Unhide token"
 msgstr "Unhide token"
+
+msgid "This page asks to repost a post on X with your signed-in account."
+msgstr "This page asks to repost a post on X with your signed-in account."
 
 msgid "TOTAL"
 msgstr "TOTAL"
@@ -5004,6 +5013,9 @@ msgstr "Pin {selectedMarketDisplayName}"
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
 msgstr "{0} turned in"
+
+msgid "Follow on X"
+msgstr "Follow on X"
 
 #. placeholder {0}: resolveSourceName(x)
 msgid "Your posts have published successfully on {0}."

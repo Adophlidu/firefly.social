@@ -1234,6 +1234,9 @@ msgstr "あなたがフォローしている {0}、{1}、他 {2} 人にフォロ
 msgid "Net funding payments since the position was opened."
 msgstr "ポジションを建ててからの資金調達料の純支払額です。"
 
+msgid "This page asks to follow @{handle} on X with your signed-in account."
+msgstr "このページは、ログイン中のアカウントで X の @{handle} をフォローするよう求めています。"
+
 msgid "{platform} post"
 msgstr "{platform} の投稿"
 
@@ -1404,6 +1407,9 @@ msgstr "探索"
 msgid "Show"
 msgstr "表示"
 
+msgid "Repost on X"
+msgstr "Xでリポスト"
+
 msgid "Show Less"
 msgstr "表示を減らす"
 
@@ -1533,6 +1539,9 @@ msgstr "パスワードのリセットに失敗しました。"
 
 msgid "Unhide token"
 msgstr "トークンの非表示を解除"
+
+msgid "This page asks to repost a post on X with your signed-in account."
+msgstr "このページは、ログイン中のアカウントで X の投稿をリポストするよう求めています。"
 
 msgid "TOTAL"
 msgstr "合計"
@@ -4974,6 +4983,9 @@ msgstr "{selectedMarketDisplayName} をピン留め"
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
 msgstr "{0} が提出しました"
+
+msgid "Follow on X"
+msgstr "Xでフォロー"
 
 #. placeholder {0}: resolveSourceName(x)
 msgid "Your posts have published successfully on {0}."

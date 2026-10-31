@@ -109,6 +109,12 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
 
     useEffect(() => {
         if (!isRunningInIframe()) return;
+        // Campaign pages are same-origin and can embed /wallet-iframe themselves. Without this
+        // check their parent window is trusted as PARENT_SENDER_KIND and bypasses the host policy.
+        if (window.parent !== window.top) {
+            logger.warn('[FireflyWalletIframeBridge] Refusing bridge: wallet iframe is nested under a non-top parent.');
+            return;
+        }
 
         function ensureHomePage() {
             const currentPath = pathnameRef.current;

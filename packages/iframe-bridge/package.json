@@ -39,11 +39,9 @@
         "access": "restricted"
     },
     "dependencies": {
-        "@dimensiondev/utils": "workspace:^",
-        "lodash-es": "^4.17.23"
+        "@dimensiondev/utils": "workspace:^"
     },
     "devDependencies": {
-        "@types/lodash-es": "^4.17.12",
         "tsdown": "^0.21.10",
         "vitest": "^4.1.12"
     }

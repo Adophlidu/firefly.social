@@ -306,6 +306,15 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                 throw new Error('Missing Twitter handle');
             }
 
+            // Same confirmation gate as FOLLOW_ACCOUNTS: campaign pages must not silently follow.
+            const confirmed = await openAndWaitForCloseConfirmModal({
+                title: t`Follow on X`,
+                variant: 'normal',
+                content: t`This page asks to follow @${handle} on X with your signed-in account.`,
+                contentClass: 'text-main',
+            });
+            if (!confirmed) return null;
+
             try {
                 const provider = resolveSocialMediaProvider(Source.Twitter);
                 const profile = await provider.getProfileByHandle(handle);

@@ -1234,6 +1234,9 @@ msgstr "회원님이 팔로우하는 {0}, {1} 및 {2}명이 팔로우합니다"
 msgid "Net funding payments since the position was opened."
 msgstr "포지션을 개설한 이후의 순 펀딩 지급액입니다."
 
+msgid "This page asks to follow @{handle} on X with your signed-in account."
+msgstr "이 페이지가 로그인된 계정으로 X의 @{handle} 팔로우를 요청합니다."
+
 msgid "{platform} post"
 msgstr "{platform} 게시물"
 
@@ -1404,6 +1407,9 @@ msgstr "탐색"
 msgid "Show"
 msgstr "표시"
 
+msgid "Repost on X"
+msgstr "X에서 리포스트"
+
 msgid "Show Less"
 msgstr "접기"
 
@@ -1533,6 +1539,9 @@ msgstr "비밀번호 재설정에 실패했습니다."
 
 msgid "Unhide token"
 msgstr "토큰 숨김 해제"
+
+msgid "This page asks to repost a post on X with your signed-in account."
+msgstr "이 페이지가 로그인된 계정으로 X 게시물 리포스트를 요청합니다."
 
 msgid "TOTAL"
 msgstr "합계"
@@ -4974,6 +4983,9 @@ msgstr "{selectedMarketDisplayName} 고정"
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
 msgstr "{0} 제출함"
+
+msgid "Follow on X"
+msgstr "X에서 팔로우"
 
 #. placeholder {0}: resolveSourceName(x)
 msgid "Your posts have published successfully on {0}."

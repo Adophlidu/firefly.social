@@ -5,7 +5,9 @@ import type {
     IframeBridgeResponseResult,
 } from '@dimensiondev/iframe-bridge';
 import { bom } from '@dimensiondev/utils/bom';
+import { t } from '@lingui/core/macro';
 
+import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
 import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
@@ -70,6 +72,15 @@ export async function handleRepostTwitter({
         openLoginModalWithGuard({ source: Source.Twitter });
         return null;
     }
+
+    // Same confirmation gate as FOLLOW_ACCOUNTS: campaign pages must not silently act on the X session.
+    const confirmed = await openAndWaitForCloseConfirmModal({
+        title: t`Repost on X`,
+        variant: 'normal',
+        content: t`This page asks to repost a post on X with your signed-in account.`,
+        contentClass: 'text-main',
+    });
+    if (!confirmed) return null;
 
     await twitterSocialMediaProxy.mirrorPost(tweetId);
     return { reposted: true };

@@ -1243,6 +1243,9 @@ msgstr "Seguido por {0}, {1} y {2} más que sigues"
 msgid "Net funding payments since the position was opened."
 msgstr "Pagos netos de financiación desde que se abrió la posición."
 
+msgid "This page asks to follow @{handle} on X with your signed-in account."
+msgstr "Esta página pide seguir a @{handle} en X con tu cuenta conectada."
+
 msgid "{platform} post"
 msgstr "Publicación de {platform}"
 
@@ -1414,6 +1417,9 @@ msgstr "Explorar"
 msgid "Show"
 msgstr "Mostrar"
 
+msgid "Repost on X"
+msgstr "Republicar en X"
+
 msgid "Show Less"
 msgstr "Mostrar Menos"
 
@@ -1543,6 +1549,9 @@ msgstr "No se pudo restablecer la contraseña."
 
 msgid "Unhide token"
 msgstr "Mostrar token"
+
+msgid "This page asks to repost a post on X with your signed-in account."
+msgstr "Esta página pide republicar una publicación en X con tu cuenta conectada."
 
 msgid "TOTAL"
 msgstr "TOTAL"
@@ -5005,6 +5014,9 @@ msgstr "Anclar {selectedMarketDisplayName}"
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
 msgstr "{0} entregados"
+
+msgid "Follow on X"
+msgstr "Seguir en X"
 
 #. placeholder {0}: resolveSourceName(x)
 msgid "Your posts have published successfully on {0}."

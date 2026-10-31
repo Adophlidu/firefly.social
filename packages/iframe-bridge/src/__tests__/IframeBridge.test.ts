@@ -1,8 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { registerBridgeFrame } from '#/frameRegistry.js';
+import { getTargetWindow } from '#/getTargetWindow.js';
 import { IframeBridgeProvider } from '#/IframeBridge.js';
 import { type IframeBridgeMessage, IframeBridgeMethod } from '#/types.js';
+
+vi.mock('#/getTargetWindow.js', () => ({
+    getTargetWindow: vi.fn(),
+}));
 
 const ORIGIN = 'https://firefly.social';
 
@@ -149,5 +154,65 @@ describe('IframeBridgeProvider.onRequest', () => {
             expect.objectContaining({ payload: { result: 'signed' } }),
             expect.anything(),
         );
+    });
+});
+
+describe('IframeBridgeProvider.request response binding', () => {
+    const cleanups: Array<() => void> = [];
+
+    afterEach(() => {
+        cleanups.splice(0).forEach((cleanup) => cleanup());
+        vi.unstubAllGlobals();
+        vi.mocked(getTargetWindow).mockReset();
+    });
+
+    it('accepts a response only from the window the request was posted to', async () => {
+        const { win, dispatch } = createWindow();
+        const wallet = createPeer();
+        const dm = createPeer();
+
+        vi.stubGlobal('window', win);
+        vi.mocked(getTargetWindow).mockResolvedValue(wallet.contentWindow);
+        cleanups.push(registerBridgeFrame('wallet', wallet.frame));
+        cleanups.push(registerBridgeFrame('dm', dm.frame));
+
+        const provider = new IframeBridgeProvider();
+        cleanups.push(() => provider.destroy());
+
+        const pending = provider.request(
+            IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE,
+            { message: 'hi', address: '0x1', chainId: '0x1' },
+            { targetIframeId: 'wallet', timeoutMs: 200 },
+        );
+
+        await vi.waitFor(() => expect(wallet.postMessage).toHaveBeenCalled());
+        const posted = wallet.postMessage.mock.calls[0]?.[0] as IframeBridgeMessage;
+        expect(posted.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+
+        // A registered but wrong peer answers first with a forged signature.
+        dispatch({
+            origin: ORIGIN,
+            source: dm.contentWindow,
+            data: {
+                type: 'iframe-bridge-response',
+                method: IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE,
+                id: posted.id,
+                payload: { result: '0xforged' },
+            },
+        });
+
+        // The real wallet answers second.
+        dispatch({
+            origin: ORIGIN,
+            source: wallet.contentWindow,
+            data: {
+                type: 'iframe-bridge-response',
+                method: IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE,
+                id: posted.id,
+                payload: { result: '0xreal' },
+            },
+        });
+
+        await expect(pending).resolves.toBe('0xreal');
     });
 });

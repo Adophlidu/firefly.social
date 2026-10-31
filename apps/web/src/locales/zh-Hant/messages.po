@@ -1234,6 +1234,9 @@ msgstr "被您追蹤的 {0}、{1} 及其他 {2} 人追蹤著"
 msgid "Net funding payments since the position was opened."
 msgstr "自倉位開立以來的淨資金費支付。"
 
+msgid "This page asks to follow @{handle} on X with your signed-in account."
+msgstr "此頁面請求使用你已登入的帳號在 X 上關注 @{handle}。"
+
 msgid "{platform} post"
 msgstr "{platform} 貼文"
 
@@ -1404,6 +1407,9 @@ msgstr "探索"
 msgid "Show"
 msgstr "顯示"
 
+msgid "Repost on X"
+msgstr "在 X 上轉發"
+
 msgid "Show Less"
 msgstr "折疊"
 
@@ -1533,6 +1539,9 @@ msgstr "密碼重設失敗。"
 
 msgid "Unhide token"
 msgstr "取消隱藏代幣"
+
+msgid "This page asks to repost a post on X with your signed-in account."
+msgstr "此頁面請求使用你已登入的帳號在 X 上轉發一篇貼文。"
 
 msgid "TOTAL"
 msgstr "總計"
@@ -4974,6 +4983,9 @@ msgstr "釘選 {selectedMarketDisplayName}"
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
 msgstr "{0} 人參與"
+
+msgid "Follow on X"
+msgstr "在 X 上關注"
 
 #. placeholder {0}: resolveSourceName(x)
 msgid "Your posts have published successfully on {0}."

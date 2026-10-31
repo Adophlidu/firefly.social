@@ -1234,6 +1234,9 @@ msgstr "被您关注的 {0}、{1} 和其他 {2} 人关注着"
 msgid "Net funding payments since the position was opened."
 msgstr "自仓位开立以来的净资金费支付。"
 
+msgid "This page asks to follow @{handle} on X with your signed-in account."
+msgstr "此页面请求使用你已登录的账号在 X 上关注 @{handle}。"
+
 msgid "{platform} post"
 msgstr "{platform} 帖子"
 
@@ -1404,6 +1407,9 @@ msgstr "探索"
 msgid "Show"
 msgstr "显示"
 
+msgid "Repost on X"
+msgstr "在 X 上转发"
+
 msgid "Show Less"
 msgstr "收起"
 
@@ -1533,6 +1539,9 @@ msgstr "密码重置失败。"
 
 msgid "Unhide token"
 msgstr "取消隐藏代币"
+
+msgid "This page asks to repost a post on X with your signed-in account."
+msgstr "此页面请求使用你已登录的账号在 X 上转发一条帖子。"
 
 msgid "TOTAL"
 msgstr "总额"
@@ -4974,6 +4983,9 @@ msgstr "置顶 {selectedMarketDisplayName}"
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} turned in"
 msgstr "{0} 提交了"
+
+msgid "Follow on X"
+msgstr "在 X 上关注"
 
 #. placeholder {0}: resolveSourceName(x)
 msgid "Your posts have published successfully on {0}."

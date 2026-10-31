@@ -6,6 +6,7 @@ import { handleIsTwitterLoggedIn, handleRepostTwitter } from '#/components/hotpo
 const mocks = vi.hoisted(() => ({
     getProfileState: vi.fn(),
     openLoginModalWithGuard: vi.fn(),
+    openAndWaitForCloseConfirmModal: vi.fn(),
     mirrorPost: vi.fn(),
     twitterStore: {
         hydrated: true,
@@ -16,6 +17,9 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('#/helpers/getProfileState.js', () => ({ getProfileState: mocks.getProfileState }));
 vi.mock('#/controllers/openLoginModal.js', () => ({ openLoginModalWithGuard: mocks.openLoginModalWithGuard }));
+vi.mock('#/controllers/openConfirmModal.js', () => ({
+    openAndWaitForCloseConfirmModal: mocks.openAndWaitForCloseConfirmModal,
+}));
 vi.mock('#/store/useProfileStore/useTwitterProfileStore.js', () => ({
     useTwitterProfileStore: {
         persist: { hasHydrated: () => mocks.twitterStore.hydrated },
@@ -34,12 +38,14 @@ describe('hotpot repost bridge', () => {
     beforeEach(() => {
         vi.resetAllMocks();
         mocks.getProfileState.mockReturnValue({ currentProfile: { profileId: 'viewer' } });
+        mocks.openAndWaitForCloseConfirmModal.mockResolvedValue(true);
         mocks.mirrorPost.mockResolvedValue(tweetId);
     });
 
     it('reposts exactly the requested post with the current X account', async () => {
         await expect(handleRepostTwitter({ tweetId })).resolves.toEqual({ reposted: true });
         expect(mocks.getProfileState).toHaveBeenCalledWith(Source.Twitter);
+        expect(mocks.openAndWaitForCloseConfirmModal).toHaveBeenCalledTimes(1);
         expect(mocks.mirrorPost).toHaveBeenCalledExactlyOnceWith(tweetId);
     });
 
@@ -47,6 +53,13 @@ describe('hotpot repost bridge', () => {
         mocks.getProfileState.mockReturnValue({ currentProfile: null });
         await expect(handleRepostTwitter({ tweetId })).resolves.toBeNull();
         expect(mocks.openLoginModalWithGuard).toHaveBeenCalledWith({ source: Source.Twitter });
+        expect(mocks.openAndWaitForCloseConfirmModal).not.toHaveBeenCalled();
+        expect(mocks.mirrorPost).not.toHaveBeenCalled();
+    });
+
+    it('does not repost when the user declines confirmation', async () => {
+        mocks.openAndWaitForCloseConfirmModal.mockResolvedValue(false);
+        await expect(handleRepostTwitter({ tweetId })).resolves.toBeNull();
         expect(mocks.mirrorPost).not.toHaveBeenCalled();
     });
 
