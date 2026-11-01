@@ -4,7 +4,7 @@ Package Analysis
 Application: apps/wallet
 
 Total packages: 2236
-Packages with multiple versions: 237
+Packages with multiple versions: 248
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -55,7 +55,16 @@ Packages with Multiple Versions
  @internationalized/number@3.5.3,3.6.7
  @jridgewell/trace-mapping@0.3.31,0.3.9
  @napi-rs/wasm-runtime@1.0.7,1.2.3
-*@next/eslint-plugin-next@16.2.12,16.4.2
+ @next/env@16.4.2,16.4.3
+*@next/eslint-plugin-next@16.2.12,16.4.3
+ @next/swc-darwin-arm64@16.4.2,16.4.3
+ @next/swc-darwin-x64@16.4.2,16.4.3
+ @next/swc-linux-arm64-gnu@16.4.2,16.4.3
+ @next/swc-linux-arm64-musl@16.4.2,16.4.3
+ @next/swc-linux-x64-gnu@16.4.2,16.4.3
+ @next/swc-linux-x64-musl@16.4.2,16.4.3
+ @next/swc-win32-arm64-msvc@16.4.2,16.4.3
+ @next/swc-win32-x64-msvc@16.4.2,16.4.3
  @noble/hashes@1.4.0,1.7.0,1.8.0,2.2.0
  @oxc-project/types@0.127.0,0.147.0,0.150.0
  @radix-ui/react-arrow@1.1.15,1.1.16
@@ -98,14 +107,15 @@ Packages with Multiple Versions
  @solana/options@2.0.0-rc.1,5.5.1
 *@solana/spl-token@0.4.14,0.4.15
  @standard-schema/spec@1.0.0,1.1.0
-*@tanstack/react-router@1.170.42,1.170.44
- @tanstack/router-core@1.171.35,1.171.37,1.171.39
+*@tanstack/react-router@1.170.42,1.170.46
+ @tanstack/router-core@1.171.35,1.171.39
  @tanstack/router-generator@1.167.41,1.167.46
  @tanstack/router-plugin@1.168.43,1.168.48
  @tanstack/router-utils@1.162.3,1.162.4
  @types/unist@2.0.11,3.0.3
  @types/ws@7.4.7,8.18.1
  @upstash/redis@1.25.1,1.38.4
+ @wagmi/connectors@8.2.0,8.2.2
  @wallet-standard/base@1.1.0,1.1.1
  @wallet-standard/features@1.1.0,1.1.1
  @walletconnect/types@2.23.7,2.23.9
@@ -152,7 +162,7 @@ Packages with Multiple Versions
  entities@4.5.0,7.0.1,8.0.0
  esbuild@0.25.12,0.27.3,0.28.2
  escape-string-regexp@1.0.5,4.0.0,5.0.0
-*eslint-config-next@16.2.12,16.4.2
+*eslint-config-next@16.2.12,16.4.3
 *eslint-plugin-react-hooks@5.2.0,7.1.1
  eslint-scope@5.1.1,8.4.0
  eslint-visitor-keys@3.4.3,4.2.1,5.0.1
@@ -193,6 +203,7 @@ Packages with Multiple Versions
  mime-db@1.52.0,1.54.0
  minimatch@10.2.6,3.1.5,5.1.9
  neverthrow@6.2.2,8.2.0
+ next@16.4.2,16.4.3
 *nitro@3.0.1-alpha.2,3.0.260903-beta
  nth-check@2.1.1,3.0.1
  object-hash@2.2.0,3.0.0
@@ -203,7 +214,7 @@ Packages with Multiple Versions
  package-manager-detector@1.6.0,1.8.0
  pako@0.2.9,1.0.11,2.1.0
  picomatch@4.0.4,4.0.7
-*postcss@8.5.26,8.5.30
+*postcss@8.5.26,8.5.29,8.5.30
  postcss-nested@6.2.0,7.0.2
  postcss-selector-parser@6.1.4,7.1.1
 *prettier@3.2.5,3.8.5,3.9.7
@@ -248,7 +259,7 @@ Packages with Multiple Versions
  yargs-parser@18.1.3,21.1.1
  yocto-queue@0.1.0,1.2.2
 *zod@3.22.4,3.25.76,4.6.6,4.6.7
- zustand@5.0.0,5.0.15,5.0.3
+ zustand@5.0.0,5.0.15,5.0.16,5.0.3
 
 Packages with Single Version
 ----------------------------
@@ -647,16 +658,7 @@ Packages with Single Version
  @napi-rs/magic-string-win32-arm64-msvc@0.3.4
  @napi-rs/magic-string-win32-ia32-msvc@0.3.4
  @napi-rs/magic-string-win32-x64-msvc@0.3.4
- @next/env@16.4.2
- @next/swc-darwin-arm64@16.4.2
- @next/swc-darwin-x64@16.4.2
- @next/swc-linux-arm64-gnu@16.4.2
- @next/swc-linux-arm64-musl@16.4.2
- @next/swc-linux-x64-gnu@16.4.2
- @next/swc-linux-x64-musl@16.4.2
- @next/swc-win32-arm64-msvc@16.4.2
- @next/swc-win32-x64-msvc@16.4.2
- @next/third-parties@16.4.2
+ @next/third-parties@16.4.3
 *@nktkas/hyperliquid@0.32.2
  @nktkas/rews@2.1.2
  @noble/ciphers@1.3.0
@@ -1205,8 +1207,7 @@ Packages with Single Version
  @vue/compiler-sfc@3.5.25
  @vue/compiler-ssr@3.5.25
  @vue/shared@3.5.25
- @wagmi/connectors@8.2.0
-*@wagmi/core@3.6.5
+*@wagmi/core@3.6.7
  @wallet-standard/app@1.1.0
  @wallet-standard/wallet@1.1.0
  @walletconnect/core@2.23.9
@@ -1857,7 +1858,6 @@ Packages with Single Version
  natural-compare@1.4.0
  negotiator@1.1.0
  neo-async@2.6.2
- next@16.4.2
  next-auth@4.24.15
  next-intl@4.12.0
  next-intl-swc-plugin-extractor@4.14.9
@@ -2217,7 +2217,7 @@ Packages with Single Version
 *vitest@4.1.12
  vm-browserify@1.1.2
  w3c-xmlserializer@5.0.0
-*wagmi@3.7.7
+*wagmi@3.7.9
  walk-up-path@4.0.0
  watchpack@2.5.2
  web-vitals@4.2.4

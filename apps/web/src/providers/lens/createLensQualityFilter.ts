@@ -1,13 +1,14 @@
 import type { LensPostsFilter } from '#/providers/lens/lensPostQueryApi.js';
 
 /**
- * Minimum Lens account score for posts shown on public discovery surfaces
- * (discover feed, search). Aligned with the iOS discover feed; it filters
- * out low-quality/spam content from accounts with a low reputation score.
+ * Minimum Lens account score for posts shown on discovery and profile feeds.
+ * Aligned with the iOS discover feed; it filters out low-quality/spam content
+ * from accounts with a low reputation score (Lens ML Account Score, 1–10000).
  *
- * Apply it only to surfaces the user did not explicitly navigate to. Profile
- * pages, comments, bookmarks, mentions and the following timeline stay
- * unfiltered, since hiding posts there would look like missing content.
+ * Used on discover, post search, and Lens profile timelines (posts / media /
+ * replies): the profile header still loads, but the timeline is empty below
+ * this threshold. Comments under a visible post, bookmarks, mentions and the
+ * following timeline stay unfiltered so intentional navigation is not blanked.
  */
 export const LENS_MIN_ACCOUNT_SCORE = 9000;
 
