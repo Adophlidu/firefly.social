@@ -1,8 +1,8 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { cacheLife } from 'next/cache.js';
 
-import { AccountSuspendedError } from '#/constants/error.js';
 import { compactProfileForPageTransfer } from '#/helpers/compactProfileForPageTransfer.js';
+import { hasAccountSuspendedError } from '#/helpers/hasAccountSuspendedError.js';
 import { hasNotFoundError } from '#/helpers/hasNotFoundError.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { PROFILE_PAGE_DATA_DEADLINE_MS, withServerDeadline } from '#/helpers/withDeadline.js';
@@ -25,14 +25,15 @@ async function fetchSocialProfileResultForPage(source: SocialSource, handle: str
         cacheLife({ revalidate: 300 });
         return compacted ? { kind: 'active', profile: compacted } : { kind: 'absent' };
     } catch (error) {
-        if (error instanceof AccountSuspendedError) {
+        // Returned as data: an error thrown out of 'use cache' loses its class in production
+        // builds, so the layout could no longer tell it apart. Unwrap AggregateError too —
+        // X's attemptUntil wraps suspended/missing with Unauthorized from the other provider.
+        if (hasAccountSuspendedError(error)) {
             // Suspended states must not stick around for the full 5 minutes.
             cacheLife({ revalidate: 60 });
             return { kind: 'suspended' };
         }
         if (hasNotFoundError(error)) {
-            // Returned as data: an error thrown out of 'use cache' loses its class in production
-            // builds, so the layout could no longer tell it apart. Short-lived, like suspended.
             cacheLife({ revalidate: 60 });
             return { kind: 'not-found' };
         }

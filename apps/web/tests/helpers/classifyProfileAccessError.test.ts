@@ -22,4 +22,26 @@ describe('classifyProfileAccessError', () => {
         expect(classifyProfileAccessError(new NotFoundError('Profile not found'))).toBe('not-found');
         expect(classifyProfileAccessError(new Error('upstream timeout'))).toBe('unknown');
     });
+
+    it('prefers suspended over Unauthorized inside an AggregateError from attemptUntil', () => {
+        expect(
+            classifyProfileAccessError(
+                new AggregateError(
+                    [new AccountSuspendedError('alice', Source.Twitter), new AuthenticationError('Unauthorized')],
+                    'At least one of the attempts fails',
+                ),
+            ),
+        ).toBe('suspended');
+    });
+
+    it('prefers not-found over Unauthorized inside an AggregateError from attemptUntil', () => {
+        expect(
+            classifyProfileAccessError(
+                new AggregateError(
+                    [new NotFoundError('The twitter profile not found with handle: alice'), new AuthenticationError()],
+                    'At least one of the attempts fails',
+                ),
+            ),
+        ).toBe('not-found');
+    });
 });

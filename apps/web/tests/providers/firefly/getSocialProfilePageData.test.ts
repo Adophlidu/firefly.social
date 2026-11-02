@@ -64,11 +64,39 @@ describe('getSocialProfilePageData', () => {
         expect(cacheLife).toHaveBeenCalledWith({ revalidate: 60 });
     });
 
+    it('encodes a suspended X account wrapped in AggregateError as data', async () => {
+        const { AccountSuspendedError } = await import('#/constants/error.js');
+        const { AuthenticationError } = await import('@dimensiondev/utils/error');
+        getProfileByHandle.mockRejectedValue(
+            new AggregateError(
+                [new AccountSuspendedError('alice', Source.Twitter), new AuthenticationError('Unauthorized')],
+                'At least one of the attempts fails',
+            ),
+        );
+
+        const result = await getSocialProfileResultByHandle(Source.Twitter, 'alice');
+
+        expect(result).toEqual({ kind: 'suspended' });
+        expect(cacheLife).toHaveBeenCalledWith({ revalidate: 60 });
+    });
+
     it('encodes a missing account as data with a shorter lifetime', async () => {
         const { NotFoundError } = await import('@dimensiondev/utils/error');
         getProfileByHandle.mockRejectedValue(new NotFoundError('Account not found'));
 
         const result = await getSocialProfileResultByHandle(Source.Lens, 'missing');
+
+        expect(result).toEqual({ kind: 'not-found' });
+        expect(cacheLife).toHaveBeenCalledWith({ revalidate: 60 });
+    });
+
+    it('encodes a Firefly hub HTTP 404 as not-found data', async () => {
+        const { FetchError } = await import('#/constants/error.js');
+        getProfileByHandle.mockRejectedValue(
+            new FetchError('missing', 'https://api.firefly.land/v3/farcaster-hub/user/profile', 404, 'Not Found', ''),
+        );
+
+        const result = await getSocialProfileResultByHandle(Source.Farcaster, 'gone');
 
         expect(result).toEqual({ kind: 'not-found' });
         expect(cacheLife).toHaveBeenCalledWith({ revalidate: 60 });
