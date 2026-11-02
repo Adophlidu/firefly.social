@@ -111,8 +111,11 @@ function FallbackIcon({ target }: { target: FireflyLinkTarget }) {
     }
 }
 
-/** Small mark on top of an entity image saying where it lives; null when the image already says it. */
-function Badge({ target }: { target: FireflyLinkTarget }) {
+/**
+ * Small mark on top of an entity image saying where it lives; null when the image already says it.
+ * A function, not a component: `<Badge />` is always truthy and left an empty circle.
+ */
+function badgeFor(target: FireflyLinkTarget): ReactNode {
     switch (target.kind) {
         case 'post':
         case 'profile':
@@ -133,7 +136,7 @@ function LinkIconBox({ target, image }: { target: FireflyLinkTarget; image?: str
     const showImage = !!resource.src && !resource.failed;
     const loaded = showImage && !resource.loading;
     const round = isRoundIcon(target);
-    const badge = loaded && image && resource.src === image ? <Badge target={target} /> : null;
+    const badge = loaded && image && resource.src === image ? badgeFor(target) : null;
     const imageRef = useRef<HTMLImageElement>(null);
     const { onLoad } = resource;
     const waiting = showImage && resource.loading;
