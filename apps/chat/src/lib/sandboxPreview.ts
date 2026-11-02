@@ -1,9 +1,9 @@
 import {
     isAllowedSandboxPreviewUrl,
+    sandboxPreviewFileName,
     type SandboxPreviewKind,
     sandboxPreviewKind,
     sandboxPreviewOpensInPane,
-    sandboxPreviewFileName,
     sandboxPreviewPageName,
 } from '@dimensiondev/ui/sandboxPreview';
 

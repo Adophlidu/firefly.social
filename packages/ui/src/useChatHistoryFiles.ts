@@ -15,8 +15,8 @@ import {
     subscribeSandboxFiles,
 } from '#/sandboxFiles.js';
 import {
-    type SandboxPreviewKind,
     sandboxPreviewFileName,
+    type SandboxPreviewKind,
     sandboxPreviewOpensInPane,
     sandboxPreviewPageName,
 } from '#/sandboxPreview.js';
@@ -116,6 +116,7 @@ export function useChatHistoryFiles({
                 if (gone && !cancelled) setExpired(new Set(expiredUrls));
             });
         }
+
         setExpired(new Set(expiredUrls));
         return () => {
             cancelled = true;

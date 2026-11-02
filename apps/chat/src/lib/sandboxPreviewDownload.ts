@@ -1,4 +1,4 @@
-import { readSandboxFileContent, saveBlobAs, sandboxPreviewProxyUrl } from '@dimensiondev/ui/sandboxFiles';
+import { readSandboxFileContent, sandboxPreviewProxyUrl, saveBlobAs } from '@dimensiondev/ui/sandboxFiles';
 
 import { sandboxPreviewFileName } from '#/lib/sandboxPreview.js';
 
