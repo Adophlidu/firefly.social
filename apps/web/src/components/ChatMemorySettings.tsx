@@ -97,7 +97,7 @@ const MemoryAgentInput = memo(function MemoryAgentInput({
     };
 
     return (
-        <div className="shrink-0 border-t border-line bg-primaryBottom pt-3">
+        <div className="shrink-0 bg-primaryBottom pt-3">
             <div
                 className={cn('flex items-end gap-2 rounded-2xl bg-lightBg px-3 py-2', {
                     'opacity-80': busy,
@@ -115,7 +115,7 @@ const MemoryAgentInput = memo(function MemoryAgentInput({
                         event.preventDefault();
                         void send();
                     }}
-                    className="max-h-28 min-h-6 flex-1 resize-none bg-transparent py-1.5 text-sm text-main outline-none placeholder:text-third disabled:cursor-not-allowed"
+                    className="max-h-28 min-h-6 flex-1 resize-none border-0 bg-transparent px-0 py-1.5 text-sm text-main outline-none placeholder:text-third focus:ring-0 disabled:cursor-not-allowed"
                 />
                 <IconButton
                     icon={ArrowUpIcon}
