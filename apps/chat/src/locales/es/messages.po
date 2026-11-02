@@ -258,6 +258,9 @@ msgstr "Analiza la wallet vitalik.eth: ¿qué tiene y qué ha hecho onchain reci
 msgid "Remove quote"
 msgstr "Quitar cita"
 
+msgid "DefiLlama Request"
+msgstr "Solicitud de DefiLlama"
+
 msgid "The connection closed before the agent finished."
 msgstr "La conexión se cerró antes de que el agente terminara."
 

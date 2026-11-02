@@ -69,6 +69,19 @@ describe('toolRowModel', () => {
         expect(model.variant).toBe('trade');
     });
 
+    it('titles defillama_request as DefiLlama Request', () => {
+        const model = toolRowModel(
+            'defillama_request',
+            { operation: 'protocol', params: { protocol: 'Aave' } },
+            {},
+            undefined,
+        );
+        expect(model.title).toBe('DefiLlama Request');
+        expect(model.variant).toBe('market');
+        expect(model.summary).toBe('defillama.com/protocol/aave');
+        expect(model.summaryHref).toBe('https://defillama.com/protocol/aave');
+    });
+
     it('classifies farcaster_ prefixed tools as social', () => {
         const model = toolRowModel('farcaster_get_profile', undefined, undefined, undefined);
         expect(model.variant).toBe('social');

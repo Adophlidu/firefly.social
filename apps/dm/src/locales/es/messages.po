@@ -242,6 +242,9 @@ msgstr "Quitar cita"
 msgid "Hide conversations"
 msgstr "Ocultar conversaciones"
 
+msgid "DefiLlama Request"
+msgstr "Solicitud de DefiLlama"
+
 msgid "The connection closed before the agent finished."
 msgstr "La conexión se cerró antes de que el agente terminara."
 

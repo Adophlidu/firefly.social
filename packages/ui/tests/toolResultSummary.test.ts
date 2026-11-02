@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { etherscanExplorerHref, summarizeToolResult } from '#/toolResultSummary.js';
+import { defillamaHref, etherscanExplorerHref, summarizeToolResult } from '#/toolResultSummary.js';
 
 describe('summarizeToolResult', () => {
     it('uses the bash command as the one-liner', () => {
@@ -210,6 +210,34 @@ describe('summarizeToolResult', () => {
         expect(
             summarizeToolResult('okx_request', { operation: 'dex_market_price', query: { chainIndex: '1' } }, {}),
         ).toBe('dex_market_price');
+    });
+
+    it('summarizes defillama_request with the public page or operation · detail', () => {
+        expect(
+            summarizeToolResult('defillama_request', { operation: 'protocol', params: { protocol: 'Aave' } }, {}),
+        ).toBe('defillama.com/protocol/aave');
+        expect(defillamaHref({ operation: 'protocol', params: { protocol: 'Aave' } })).toBe(
+            'https://defillama.com/protocol/aave',
+        );
+        expect(
+            summarizeToolResult(
+                'defillama_request',
+                { operation: 'yield_pools', params: { chain: 'Base', limit: '10' } },
+                {},
+            ),
+        ).toBe('yield_pools · Base');
+        expect(
+            summarizeToolResult(
+                'defillama_request',
+                { operation: 'token_prices', params: { coins: 'coingecko:ethereum, ethereum:0xdead' } },
+                {},
+            ),
+        ).toBe('token_prices · coingecko:ethereum +1');
+        expect(summarizeToolResult('defillama_request', { operation: 'chains' }, {})).toBe('chains');
+        expect(
+            summarizeToolResult('defillama_request', { operation: 'chain_tvl_history', params: { chain: 'Base' } }, {}),
+        ).toBe('defillama.com/chain/Base');
+        expect(defillamaHref({ operation: 'yield_pools', params: { chain: 'Base' } })).toBeNull();
     });
 
     it('does not stringify unknown objects as JSON', () => {

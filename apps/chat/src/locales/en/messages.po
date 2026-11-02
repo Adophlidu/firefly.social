@@ -257,6 +257,9 @@ msgstr "Analyze the wallet vitalik.eth: what does it hold, and what has it done 
 msgid "Remove quote"
 msgstr "Remove quote"
 
+msgid "DefiLlama Request"
+msgstr "DefiLlama Request"
+
 msgid "The connection closed before the agent finished."
 msgstr "The connection closed before the agent finished."
 

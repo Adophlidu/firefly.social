@@ -238,6 +238,9 @@ msgstr "인용 삭제"
 msgid "Hide conversations"
 msgstr "대화 숨기기"
 
+msgid "DefiLlama Request"
+msgstr "DefiLlama 요청"
+
 msgid "The connection closed before the agent finished."
 msgstr "에이전트가 완료되기 전에 연결이 끊어졌습니다."
 

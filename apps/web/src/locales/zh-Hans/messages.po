@@ -1122,6 +1122,9 @@ msgstr "取消转发"
 msgid "Prediction"
 msgstr "预测"
 
+msgid "DefiLlama Request"
+msgstr "DefiLlama 请求"
+
 msgid "Tokens"
 msgstr "代币"
 

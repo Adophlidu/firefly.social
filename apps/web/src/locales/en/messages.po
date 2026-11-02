@@ -1129,6 +1129,9 @@ msgstr "Undo repost"
 msgid "Prediction"
 msgstr "Prediction"
 
+msgid "DefiLlama Request"
+msgstr "DefiLlama Request"
+
 msgid "Tokens"
 msgstr "Tokens"
 

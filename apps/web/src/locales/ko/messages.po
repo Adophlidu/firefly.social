@@ -1122,6 +1122,9 @@ msgstr "리포스트 취소"
 msgid "Prediction"
 msgstr "예측"
 
+msgid "DefiLlama Request"
+msgstr "DefiLlama 요청"
+
 msgid "Tokens"
 msgstr "토큰"
 

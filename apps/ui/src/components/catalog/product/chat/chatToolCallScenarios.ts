@@ -152,6 +152,20 @@ export function createChatToolCallDeck(): ChatToolCallScenario[] {
             output: { ok: true },
         },
         {
+            toolName: 'defillama_request',
+            durationMs: NETWORK,
+            outcome: 'success',
+            input: { operation: 'protocol', params: { protocol: 'Aave' } },
+            output: { ok: true },
+        },
+        {
+            toolName: 'defillama_request',
+            durationMs: NETWORK,
+            outcome: 'success',
+            input: { operation: 'yield_pools', params: { chain: 'Base', limit: '10' } },
+            output: { pools: Array.from({ length: 10 }) },
+        },
+        {
             toolName: 'okx_swap',
             durationMs: NETWORK_SLOW,
             outcome: 'success',

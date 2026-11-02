@@ -1130,6 +1130,9 @@ msgstr "Deshacer republicación"
 msgid "Prediction"
 msgstr "Predicción"
 
+msgid "DefiLlama Request"
+msgstr "Solicitud de DefiLlama"
+
 msgid "Tokens"
 msgstr "Tokens"
 

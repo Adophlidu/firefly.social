@@ -253,6 +253,9 @@ msgstr "ウォレット vitalik.eth を分析してください：何を保有�
 msgid "Remove quote"
 msgstr "引用を削除"
 
+msgid "DefiLlama Request"
+msgstr "DefiLlama リクエスト"
+
 msgid "The connection closed before the agent finished."
 msgstr "エージェントが完了する前に接続が切断されました。"
 

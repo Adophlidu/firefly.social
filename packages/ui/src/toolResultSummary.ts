@@ -588,8 +588,9 @@ export function etherscanExplorerHref(input: unknown): string | null {
 }
 
 export function toolResultHref(toolName: string, input: unknown): string | null {
-    if (toolName !== 'etherscan_request') return null;
-    return etherscanExplorerHref(input);
+    if (toolName === 'etherscan_request') return etherscanExplorerHref(input);
+    if (toolName === 'defillama_request') return defillamaHref(input);
+    return null;
 }
 
 function summarizeEtherscan(input: unknown, output: unknown): string | null {
@@ -608,6 +609,95 @@ function summarizeOkx(input: unknown, output: unknown): string | null {
         pickString(recordOf(output), ['instId', 'inst_id', 'symbol']) ??
         summarizeGeneric(input, output)
     );
+}
+
+/** Params that name the DefiLlama query for the collapsed row. */
+const DEFILLAMA_DETAIL_KEYS = [
+    'protocol',
+    'stablecoin',
+    'pool',
+    'coins',
+    'chain',
+    'symbol',
+    'project',
+    'category',
+    'search',
+    'data_type',
+] as const;
+
+const DEFILLAMA_PROTOCOL_PAGES = new Set([
+    'protocol',
+    'protocol_history',
+    'protocol_dex_volume',
+    'protocol_fees',
+    'protocol_options_volume',
+]);
+
+function defillamaSlug(value: string): string {
+    return value.trim().toLowerCase().replace(/\s+/g, '-');
+}
+
+function defillamaDetail(params: Record<string, string>): string | null {
+    for (const key of DEFILLAMA_DETAIL_KEYS) {
+        const value = params[key];
+        if (!value) continue;
+
+        if (key === 'coins') {
+            const coins = value
+                .split(',')
+                .map((coin) => coin.trim())
+                .filter((coin) => coin.length > 0);
+            const first = coins[0];
+            if (!first) continue;
+            if (coins.length === 1) return compactLabel(first);
+            return `${compactLabel(first)} +${coins.length - 1}`;
+        }
+
+        return compactLabel(value);
+    }
+
+    return null;
+}
+
+/** Public DefiLlama page for a `defillama_request` call, or null if none can be built. */
+export function defillamaHref(input: unknown): string | null {
+    const record = recordOf(input);
+    if (!record) return null;
+
+    const operation = pickString(record, ['operation']);
+    const params = stringParams(record);
+
+    const protocol = params.protocol;
+    if (protocol && operation && DEFILLAMA_PROTOCOL_PAGES.has(operation)) {
+        return `https://defillama.com/protocol/${encodeURIComponent(defillamaSlug(protocol))}`;
+    }
+
+    const stablecoin = params.stablecoin;
+    if (stablecoin && operation === 'stablecoin') {
+        return `https://defillama.com/stablecoin/${encodeURIComponent(defillamaSlug(stablecoin))}`;
+    }
+
+    // Only the dedicated chain-history call maps cleanly to a chain page. Filtered
+    // list ops (protocols, yields, …) keep operation · chain as the summary.
+    const chain = params.chain;
+    if (chain && operation === 'chain_tvl_history') {
+        return `https://defillama.com/chain/${encodeURIComponent(chain.trim())}`;
+    }
+
+    return null;
+}
+
+function summarizeDefillama(input: unknown, output: unknown): string | null {
+    const href = defillamaHref(input);
+    if (href) return displayExplorerUrl(href);
+
+    const record = recordOf(input);
+    const operation = pickString(record, ['operation']);
+    const detail = defillamaDetail(stringParams(record));
+    if (operation && detail) return `${operation} · ${detail}`;
+    if (operation) return operation;
+    if (detail) return detail;
+    return summarizeGeneric(input, output);
 }
 
 function summarizeGeneric(input: unknown, output: unknown): string | null {
@@ -646,6 +736,7 @@ const SUMMARIZERS: Record<string, (input: unknown, output: unknown) => string | 
     sandbox_preview: summarizeSandboxPreview,
     search_identity: summarizeSearchIdentity,
     etherscan_request: summarizeEtherscan,
+    defillama_request: summarizeDefillama,
     firefly_wallet_list: summarizeWalletList,
     firefly_wallet_transactions: summarizeWalletTransactions,
 };

@@ -253,6 +253,9 @@ msgstr "지갑 vitalik.eth를 분석해 주세요: 무엇을 보유하고 있고
 msgid "Remove quote"
 msgstr "인용 삭제"
 
+msgid "DefiLlama Request"
+msgstr "DefiLlama 요청"
+
 msgid "The connection closed before the agent finished."
 msgstr "에이전트가 완료되기 전에 연결이 끊어졌습니다."
 

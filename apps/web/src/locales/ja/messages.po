@@ -1122,6 +1122,9 @@ msgstr "リポストを取り消す"
 msgid "Prediction"
 msgstr "予測"
 
+msgid "DefiLlama Request"
+msgstr "DefiLlama リクエスト"
+
 msgid "Tokens"
 msgstr "トークン"
 

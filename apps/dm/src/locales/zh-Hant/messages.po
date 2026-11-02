@@ -238,6 +238,9 @@ msgstr "移除引用"
 msgid "Hide conversations"
 msgstr "隱藏對話列表"
 
+msgid "DefiLlama Request"
+msgstr "DefiLlama 請求"
+
 msgid "The connection closed before the agent finished."
 msgstr "連線在助手完成之前已中斷。"
 
