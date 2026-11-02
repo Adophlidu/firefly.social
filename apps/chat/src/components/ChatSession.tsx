@@ -17,6 +17,7 @@ import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
 import { ClientToolCard, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
+import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
 import {
     type ClientToolInvocation,
@@ -48,8 +49,10 @@ import { aiQuotaClient } from '#/lib/aiQuotaClient.js';
 import {
     type ChatSessionHistory,
     clearSession,
+    clearTurnFeedback,
     compactSession,
     createShare,
+    setTurnFeedback,
     supersedeTurn,
     updateSession,
 } from '#/lib/api.js';
@@ -201,6 +204,11 @@ export function ChatSession({
     // `'all'` = header share; a turn id = that assistant message's share.
     const [shareBusy, setShareBusy] = useState<'all' | string | null>(null);
     const [isBookmarked, setIsBookmarked] = useState(initialData?.session.isBookmarked ?? false);
+    const [feedbackByTurn, setFeedbackByTurn] = useState<Readonly<Record<string, MessageFeedback>>>(
+        () => initialData?.feedback ?? {},
+    );
+    const feedbackByTurnRef = useRef(feedbackByTurn);
+    feedbackByTurnRef.current = feedbackByTurn;
     const [bookmarkBusy, setBookmarkBusy] = useState(false);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() => {
         if (IS_PRODUCTION) return DEFAULT_CHAT_MODEL_ID;
@@ -831,6 +839,29 @@ export function ChatSession({
         [copyShareLink, effectiveSessionId, enqueueSnackbar, shareBusy, t],
     );
 
+    const handleFeedback = useCallback(
+        (turnId: string, next: MessageFeedback | null) => {
+            const session = effectiveSessionId;
+            if (!session) return;
+            const previous = feedbackByTurnRef.current[turnId] ?? null;
+            const apply = (value: MessageFeedback | null) =>
+                setFeedbackByTurn((current) => {
+                    const updated: Record<string, MessageFeedback> = { ...current };
+                    if (value) updated[turnId] = value;
+                    else delete updated[turnId];
+                    return updated;
+                });
+            apply(next);
+            const request = next ? setTurnFeedback(session, turnId, next) : clearTurnFeedback(session, turnId);
+            request.catch(() => {
+                // Roll back only if no later click has changed this turn since.
+                if ((feedbackByTurnRef.current[turnId] ?? null) === next) apply(previous);
+                enqueueSnackbar(t`Could not save your feedback.`, { variant: 'error' });
+            });
+        },
+        [effectiveSessionId, enqueueSnackbar, t],
+    );
+
     // Only the latest reply offers this. eve cannot replace a turn, so the user
     // message is resent as a new turn and the old one is hidden here and, once
     // the resend is accepted, retired on the backend.
@@ -1159,6 +1190,8 @@ export function ChatSession({
                         sharingTurnId={shareBusy !== null && shareBusy !== 'all' ? shareBusy : null}
                         shareDisabled={shareBusy !== null}
                         onReload={handleReloadMessage}
+                        feedbackByTurn={feedbackByTurn}
+                        onFeedback={effectiveSessionId ? handleFeedback : undefined}
                         sessionId={effectiveSessionId}
                         onSendFollowup={isReadOnly || quotaBlock ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}

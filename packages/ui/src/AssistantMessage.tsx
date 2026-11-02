@@ -10,7 +10,7 @@ import { hasVisibleText } from '#/chatToolTypes.js';
 import { partsHaveClientTool, stripFireflyUiComments } from '#/fireflyUi.js';
 import { FollowupSuggestions } from '#/FollowupSuggestions.js';
 import { Markdown, type MarkdownProps } from '#/Markdown.js';
-import { MessageActions } from '#/MessageActions.js';
+import { MessageActions, type MessageFeedback } from '#/MessageActions.js';
 import { previousFileContent, writeTargetPath } from '#/parseFileWrite.js';
 import { ReasoningMarkdown } from '#/ReasoningMarkdown.js';
 import { isQuestionInputPart } from '#/resolveInputAnswer.js';
@@ -42,6 +42,10 @@ export interface AssistantMessageProps {
     shareDisabled?: boolean;
     /** Reload is only wired on the latest thread message. */
     onReload?: () => void;
+    /** This reply's rating. */
+    feedback?: MessageFeedback | null;
+    /** Rates the reply; the like/dislike buttons show only when this is given. */
+    onFeedback?: (feedback: MessageFeedback | null) => void;
     /** Sends a follow-up chip as the next user message. Only wired on the latest thread message. */
     onSendFollowup?: (text: string) => void;
     /** Opens the app's credential form from a bind card. See {@link AuthorizationCard}. */
@@ -87,6 +91,8 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.shareLoading !== next.shareLoading ||
         prev.shareDisabled !== next.shareDisabled ||
         prev.onReload !== next.onReload ||
+        prev.feedback !== next.feedback ||
+        prev.onFeedback !== next.onFeedback ||
         prev.onSendFollowup !== next.onSendFollowup ||
         prev.onBindCredential !== next.onBindCredential ||
         prev.followupSuggestions !== next.followupSuggestions ||
@@ -129,6 +135,8 @@ export const AssistantMessage = memo(function AssistantMessage({
     shareLoading = false,
     shareDisabled = false,
     onReload,
+    feedback,
+    onFeedback,
     onSendFollowup,
     onBindCredential,
     followupSuggestions = [],
@@ -358,10 +366,12 @@ export const AssistantMessage = memo(function AssistantMessage({
                     shareLoading={shareLoading}
                     shareDisabled={shareDisabled}
                     reloadLabel={onReload ? t`Reload` : undefined}
-                    likeLabel={t`Good response`}
-                    dislikeLabel={t`Bad response`}
+                    likeLabel={onFeedback ? t`Good response` : undefined}
+                    dislikeLabel={onFeedback ? t`Bad response` : undefined}
                     onShare={hasQuestion ? undefined : onShare}
                     onReload={onReload}
+                    feedback={feedback}
+                    onFeedback={onFeedback}
                     className="-ml-1.5 mt-4"
                 />
             ) : null}

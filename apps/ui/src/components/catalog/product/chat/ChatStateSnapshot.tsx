@@ -171,6 +171,7 @@ export const ChatStateSnapshotDemo = memo(function ChatStateSnapshotDemo({
                                     onRespond={noop}
                                     onShare={noop}
                                     onReload={isLatest ? noop : undefined}
+                                    onFeedback={noop}
                                     onSendFollowup={isLatest && snapshot.showFollowups ? noop : undefined}
                                     followupSuggestions={snapshot.showFollowups ? FOLLOWUPS : []}
                                 />

@@ -1,3 +1,4 @@
+import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import type { MessageStreamEvent } from 'eve/client';
 
 import { EVE_HOST } from '#/constants.js';
@@ -22,6 +23,8 @@ export interface ChatSessionRow {
 export interface ChatSessionHistory {
     readonly session: ChatSessionRow;
     readonly events: readonly MessageStreamEvent[];
+    /** Rating per assistant turn id. Optional until every agent deploy serves it. */
+    readonly feedback?: Readonly<Record<string, MessageFeedback>>;
 }
 
 type ApiResult<T> = { ok: true } & T;
@@ -101,6 +104,24 @@ export function supersedeTurn(sessionId: string, turnId: string): Promise<{ turn
     return apiFetch(`/api/sessions/${encodeURIComponent(sessionId)}/turns/${encodeURIComponent(turnId)}/supersede`, {
         method: 'POST',
     });
+}
+
+function turnFeedbackPath(sessionId: string, turnId: string): string {
+    return `/api/sessions/${encodeURIComponent(sessionId)}/turns/${encodeURIComponent(turnId)}/feedback`;
+}
+
+/** Rates one assistant reply, replacing any earlier rating of it. */
+export function setTurnFeedback(
+    sessionId: string,
+    turnId: string,
+    rating: MessageFeedback,
+): Promise<{ turnId: string; rating: MessageFeedback }> {
+    return apiFetch(turnFeedbackPath(sessionId, turnId), { method: 'PUT', body: JSON.stringify({ rating }) });
+}
+
+/** Withdraws a reply's rating. Idempotent. */
+export function clearTurnFeedback(sessionId: string, turnId: string): Promise<Record<string, never>> {
+    return apiFetch(turnFeedbackPath(sessionId, turnId), { method: 'DELETE' });
 }
 
 /** Up to three things the user could say next, for the chips under the last reply. */

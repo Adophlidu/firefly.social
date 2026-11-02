@@ -5,6 +5,7 @@ import '@dimensiondev/ui/ThinkingIndicator.css';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { MessageQuickNav } from '@dimensiondev/ui/MessageQuickNav';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
@@ -59,6 +60,10 @@ interface MessageListProps {
     /** True while any share (header or per-message) is in flight. */
     shareDisabled?: boolean;
     onReload: () => void;
+    /** Ratings by turn id. */
+    feedbackByTurn?: Readonly<Record<string, MessageFeedback>>;
+    /** Rates the reply of a turn, or clears it with null; omit to hide the like/dislike buttons. */
+    onFeedback?: (turnId: string, feedback: MessageFeedback | null) => void;
     /** eve's session id, threaded down for follow-up suggestions. Null before the first reply names it. */
     sessionId?: string | null;
     /** Sends a follow-up chip as the next user message; omit to hide suggestions entirely (e.g. an archived thread). */
@@ -99,6 +104,8 @@ export const MessageList = memo(function MessageList({
     sharingTurnId = null,
     shareDisabled = false,
     onReload,
+    feedbackByTurn,
+    onFeedback,
     sessionId = null,
     onSendFollowup,
     onBindCredential,
@@ -455,6 +462,8 @@ export const MessageList = memo(function MessageList({
                                         shareLoading={turnId !== undefined && turnId === sharingTurnId}
                                         shareDisabled={shareDisabled ? turnId !== sharingTurnId : false}
                                         onReload={interactive ? onReload : undefined}
+                                        feedback={turnId ? (feedbackByTurn?.[turnId] ?? null) : null}
+                                        onFeedback={onFeedback}
                                         sessionId={sessionId}
                                         onSendFollowup={isLatest ? onSendFollowup : undefined}
                                         onBindCredential={onBindCredential}

@@ -682,6 +682,9 @@ msgstr "用 USDC 赚收益"
 msgid "Failed to load history."
 msgstr "加载历史记录失败。"
 
+msgid "Could not save your feedback."
+msgstr "无法保存你的反馈。"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"

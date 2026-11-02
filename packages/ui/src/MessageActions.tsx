@@ -29,6 +29,8 @@ export interface MessageActionsProps {
     dislikeLabel?: string;
     onShare?: () => void;
     onReload?: () => void;
+    /** Controlled selection. Omit to let the buttons keep their own state. */
+    feedback?: MessageFeedback | null;
     /** Called with the new selection, or null when it is cleared. */
     onFeedback?: (feedback: MessageFeedback | null) => void;
     className?: string;
@@ -79,11 +81,13 @@ export const MessageActions = memo(function MessageActions({
     dislikeLabel,
     onShare,
     onReload,
+    feedback: controlledFeedback,
     onFeedback,
     className,
 }: MessageActionsProps) {
     const [copied, setCopied] = useState(false);
-    const [feedback, setFeedback] = useState<MessageFeedback | null>(null);
+    const [localFeedback, setLocalFeedback] = useState<MessageFeedback | null>(null);
+    const feedback = controlledFeedback === undefined ? localFeedback : controlledFeedback;
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(
@@ -103,7 +107,7 @@ export const MessageActions = memo(function MessageActions({
 
     const toggleFeedback = (value: MessageFeedback) => {
         const next = feedback === value ? null : value;
-        setFeedback(next);
+        setLocalFeedback(next);
         onFeedback?.(next);
     };
 

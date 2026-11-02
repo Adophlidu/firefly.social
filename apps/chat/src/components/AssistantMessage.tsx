@@ -3,9 +3,10 @@
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { AssistantMessage as UiAssistantMessage } from '@dimensiondev/ui/AssistantMessage';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensiondev/ui/chatToolTypes';
+import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { parseSandboxPreviewPayload } from '@dimensiondev/ui/sandboxPreview';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
-import { memo, type ReactNode, useCallback } from 'react';
+import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
 import { MarkdownLink } from '#/components/MarkdownLink.js';
 import { SandboxPreviewCard } from '#/components/SandboxPreviewCard.js';
@@ -28,6 +29,10 @@ interface AssistantMessageProps {
     shareDisabled?: boolean;
     /** Reload is only wired on the latest thread message. */
     onReload?: () => void;
+    /** This reply's rating. */
+    feedback?: MessageFeedback | null;
+    /** Rates the reply of a turn; omit to hide the like/dislike buttons. */
+    onFeedback?: (turnId: string, feedback: MessageFeedback | null) => void;
     /** eve's session id, for fetching follow-up suggestions. Null before the first reply names it. */
     sessionId?: string | null;
     /** Sends a follow-up chip as the next user message. Only wired on the latest thread message. */
@@ -48,6 +53,8 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.shareLoading !== next.shareLoading ||
         prev.shareDisabled !== next.shareDisabled ||
         prev.onReload !== next.onReload ||
+        prev.feedback !== next.feedback ||
+        prev.onFeedback !== next.onFeedback ||
         prev.onSendFollowup !== next.onSendFollowup ||
         prev.onBindCredential !== next.onBindCredential ||
         prev.hideActivityChrome !== next.hideActivityChrome
@@ -71,6 +78,8 @@ export const AssistantMessage = memo(function AssistantMessage({
     shareLoading = false,
     shareDisabled = false,
     onReload,
+    feedback = null,
+    onFeedback,
     sessionId = null,
     onSendFollowup,
     onBindCredential,
@@ -82,6 +91,12 @@ export const AssistantMessage = memo(function AssistantMessage({
         sessionId,
         message.id,
         showFollowups && interactive && !isStreaming && !!onSendFollowup,
+    );
+
+    const turnId = message.metadata?.turnId;
+    const handleFeedback = useMemo(
+        () => (onFeedback && turnId ? (next: MessageFeedback | null) => onFeedback(turnId, next) : undefined),
+        [onFeedback, turnId],
     );
 
     const renderPreviewCard = useCallback(
@@ -129,6 +144,8 @@ export const AssistantMessage = memo(function AssistantMessage({
             shareLoading={shareLoading}
             shareDisabled={shareDisabled}
             onReload={onReload}
+            feedback={feedback}
+            onFeedback={handleFeedback}
             onSendFollowup={onSendFollowup}
             onBindCredential={onBindCredential}
             followupSuggestions={followupSuggestions}
