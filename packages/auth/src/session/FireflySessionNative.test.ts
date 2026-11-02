@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest';
 
 const bridge = vi.hoisted(() => ({ request: vi.fn(), on: vi.fn() }));
 
@@ -16,6 +16,11 @@ async function createClient() {
 }
 
 const NEVER = new Promise<never>(() => {});
+
+// Pay the cold transform once here, not inside the first test's 5s timeout (flaky on busy CI).
+beforeAll(async () => {
+    await import('#/FireflyAuthClient.js');
+});
 
 beforeEach(() => {
     vi.useFakeTimers();
