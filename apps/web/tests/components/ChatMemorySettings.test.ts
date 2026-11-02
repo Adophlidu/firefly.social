@@ -8,12 +8,13 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
 import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 
-const { memories, api, instruct, invalidateChatMemories, invalidateAiQuota } = vi.hoisted(() => ({
+const { memories, api, instruct, invalidateChatMemories, invalidateAiQuota, confirm } = vi.hoisted(() => ({
     memories: { data: undefined as unknown, error: null as unknown, isLoading: false, refetch: vi.fn() },
     api: { deleteChatMemory: vi.fn() },
     instruct: { instructChatMemory: vi.fn() },
     invalidateChatMemories: vi.fn(),
     invalidateAiQuota: vi.fn(),
+    confirm: { openAndWaitForCloseConfirmModal: vi.fn() },
 }));
 
 vi.mock('@lingui/react/macro', () => ({
@@ -32,6 +33,7 @@ vi.mock('#/providers/firefly/agent/ChatMemoriesApi.js', async (importOriginal) =
     ...api,
 }));
 vi.mock('#/providers/firefly/agent/ChatMemoryInstructApi.js', () => instruct);
+vi.mock('#/controllers/openConfirmModal.js', () => confirm);
 
 const categories = ['profile', 'preferences', 'trading', 'interests', 'other'] as const;
 
@@ -159,6 +161,7 @@ describe('ChatMemorySettings', () => {
     });
 
     test('deletes an untagged memory from the list', async () => {
+        confirm.openAndWaitForCloseConfirmModal.mockResolvedValue(true);
         api.deleteChatMemory.mockResolvedValue({ key: 'nickname', deleted: true });
         renderSettings({
             memories: [orphan],
@@ -169,11 +172,13 @@ describe('ChatMemorySettings', () => {
 
         await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Delete' })));
 
+        expect(confirm.openAndWaitForCloseConfirmModal).toHaveBeenCalledTimes(1);
         expect(api.deleteChatMemory).toHaveBeenCalledWith('nickname');
         expect(invalidateChatMemories).toHaveBeenCalled();
     });
 
     test('deletes every memory in a tag group', async () => {
+        confirm.openAndWaitForCloseConfirmModal.mockResolvedValue(true);
         api.deleteChatMemory.mockResolvedValue({ key: 'x', deleted: true });
         renderSettings({
             memories: [airport, route],
@@ -187,6 +192,22 @@ describe('ChatMemorySettings', () => {
         expect(api.deleteChatMemory).toHaveBeenCalledWith('home_airport');
         expect(api.deleteChatMemory).toHaveBeenCalledWith('frequent_route');
         expect(invalidateChatMemories).toHaveBeenCalled();
+    });
+
+    test('keeps the memory when the delete confirmation is dismissed', async () => {
+        confirm.openAndWaitForCloseConfirmModal.mockResolvedValue(false);
+        renderSettings({
+            memories: [orphan],
+            count: 1,
+            limit: 100,
+            categories: [...categories],
+        });
+
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Delete' })));
+
+        expect(confirm.openAndWaitForCloseConfirmModal).toHaveBeenCalledTimes(1);
+        expect(api.deleteChatMemory).not.toHaveBeenCalled();
+        expect(invalidateChatMemories).not.toHaveBeenCalled();
     });
 
     test('shows the full-cap tip without blocking the agent input', () => {
