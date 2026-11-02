@@ -37,6 +37,8 @@
 
 .chipLabel {
     min-width: 0;
+    /* Taller than the chip's line-height: 1 so overflow: hidden doesn't clip descenders. */
+    line-height: 16px;
     overflow: hidden;
     text-overflow: ellipsis;
 }
