@@ -117,6 +117,9 @@ msgstr "利用上限の {usageWarningPercent}% を使用しました。コード
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "この会話は Telegram からのものです。Telegram で続けてください。"
 
+msgid "Being lazy"
+msgstr "手を抜いている"
+
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "今日の Web3 と暗号資産のトップニュースは何ですか？なぜ重要なのですか？"
 
@@ -219,6 +222,9 @@ msgstr "ステッカー"
 
 msgid "Sign in"
 msgstr "ログイン"
+
+msgid "Tell us more"
+msgstr "詳しく教えてください"
 
 msgid "Market Cap"
 msgstr "時価総額"
@@ -556,6 +562,9 @@ msgstr "取引数"
 msgid "Live site"
 msgstr "公開サイト"
 
+msgid "Don't like the style"
+msgstr "スタイルが気に入らない"
+
 msgid "Compact older conversation history"
 msgstr "過去の会話履歴を圧縮"
 
@@ -724,6 +733,9 @@ msgstr "折りたたむ"
 
 msgid "Ran command"
 msgstr "コマンドを実行しました"
+
+msgid "Didn't follow instructions"
+msgstr "指示に従っていない"
 
 msgid "Copy"
 msgstr "コピー"
@@ -1097,6 +1109,9 @@ msgstr "Solana 上にあるステーブルコインとそれぞれの量。"
 msgid "Only people you follow"
 msgstr "フォローしている人のみ"
 
+msgid "Refused when it shouldn't have"
+msgstr "拒否すべきでないのに拒否した"
+
 msgid "Unpin"
 msgstr "ピン留め解除"
 
@@ -1118,6 +1133,9 @@ msgstr "損益"
 
 msgid "Image Context"
 msgstr "画像コンテキスト"
+
+msgid "Not factually correct"
+msgstr "事実と異なる"
 
 msgid "How is USDC distributed across chains?"
 msgstr "USDC は各チェーンにどのように分布していますか？"

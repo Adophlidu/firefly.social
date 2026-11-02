@@ -1277,7 +1277,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
             slug: 'message-actions',
             title: 'Message Actions',
             description:
-                'Live @dimensiondev/ui/MessageActions — icon-button row under a settled chat message; copy toggles to a check icon for 1s. copyLabel and copiedLabel are required. Reload (when provided) is first, then copy, then share, then like and dislike: picking one hides the other and fills its icon; clicking it again clears the choice.',
+                'Live @dimensiondev/ui/MessageActions — icon-button row under a settled chat message; copy toggles to a check icon for 1s. copyLabel and copiedLabel are required. Reload (when provided) is first, then copy, then share, then like and dislike: picking one hides the other and fills its icon; clicking it again clears the choice. With onFeedbackComment and dislikeReasons, 👎 opens a dense reason menu (presets plus a free-text row); confirming a reason or submitting the box fires onFeedbackComment once for PUT { rating: "dislike", comment }. Closing the menu without a reason sends no rating.',
             examples: [
                 {
                     render: (
@@ -1295,9 +1295,12 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
     reloadLabel="Reload"
     likeLabel="Good response"
     dislikeLabel="Bad response"
+    dislikeReasons={dislikeReasons}
+    dislikeCommentPlaceholder="Tell us more"
     onReload={onReload}
     onShare={onShare}
     onFeedback={onFeedback}
+    onFeedbackComment={onFeedbackComment}
 />`,
                 },
             ],

@@ -102,6 +102,9 @@ msgstr "无法加载此交易者"
 msgid "Previous 7 Days"
 msgstr "过去 7 天"
 
+msgid "Being lazy"
+msgstr "敷衍了事"
+
 msgid "Previous month"
 msgstr "上个月"
 
@@ -198,6 +201,9 @@ msgstr "贴纸"
 
 msgid "Sign in"
 msgstr "登录"
+
+msgid "Tell us more"
+msgstr "告诉我们更多"
 
 msgid "Market Cap"
 msgstr "市值"
@@ -526,6 +532,9 @@ msgstr "交易次数"
 msgid "Live site"
 msgstr "线上站点"
 
+msgid "Don't like the style"
+msgstr "不喜欢这种风格"
+
 msgid "Preview video"
 msgstr "预览视频"
 
@@ -688,6 +697,9 @@ msgstr "收起"
 
 msgid "Ran command"
 msgstr "已运行命令"
+
+msgid "Didn't follow instructions"
+msgstr "未按说明执行"
 
 msgid "Message requests from new people will show up here."
 msgstr "新朋友的消息请求会显示在这里。"
@@ -1034,6 +1046,9 @@ msgstr "已通过"
 msgid "Only people you follow"
 msgstr "只有你关注的人"
 
+msgid "Refused when it shouldn't have"
+msgstr "不该拒绝时却拒绝了"
+
 msgid "Unpin"
 msgstr "取消置顶"
 
@@ -1052,6 +1067,9 @@ msgstr "盈亏"
 
 msgid "Image Context"
 msgstr "图像上下文"
+
+msgid "Not factually correct"
+msgstr "事实不正确"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"

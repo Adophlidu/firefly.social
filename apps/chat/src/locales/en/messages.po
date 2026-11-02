@@ -119,6 +119,9 @@ msgstr "You've used {usageWarningPercent}% of your usage limit. Redeem a code to
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "This conversation is from Telegram. Continue it in Telegram."
 
+msgid "Being lazy"
+msgstr "Being lazy"
+
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "What are today's top Web3 and crypto news stories, and why do they matter?"
 
@@ -223,6 +226,9 @@ msgstr "Sticker"
 
 msgid "Sign in"
 msgstr "Sign in"
+
+msgid "Tell us more"
+msgstr "Tell us more"
 
 msgid "Market Cap"
 msgstr "Market Cap"
@@ -560,6 +566,9 @@ msgstr "Traded"
 msgid "Live site"
 msgstr "Live site"
 
+msgid "Don't like the style"
+msgstr "Don't like the style"
+
 msgid "Compact older conversation history"
 msgstr "Compact older conversation history"
 
@@ -731,6 +740,9 @@ msgstr "Collapse"
 
 msgid "Ran command"
 msgstr "Ran command"
+
+msgid "Didn't follow instructions"
+msgstr "Didn't follow instructions"
 
 msgid "Copy"
 msgstr "Copy"
@@ -1108,6 +1120,9 @@ msgstr "Which stablecoins are on Solana and how much of each."
 msgid "Only people you follow"
 msgstr "Only people you follow"
 
+msgid "Refused when it shouldn't have"
+msgstr "Refused when it shouldn't have"
+
 msgid "Unpin"
 msgstr "Unpin"
 
@@ -1129,6 +1144,9 @@ msgstr "PnL"
 
 msgid "Image Context"
 msgstr "Image Context"
+
+msgid "Not factually correct"
+msgstr "Not factually correct"
 
 msgid "How is USDC distributed across chains?"
 msgstr "How is USDC distributed across chains?"

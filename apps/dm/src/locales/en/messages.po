@@ -104,6 +104,9 @@ msgstr "Couldn’t load this trader"
 msgid "Previous 7 Days"
 msgstr "Previous 7 Days"
 
+msgid "Being lazy"
+msgstr "Being lazy"
+
 msgid "Previous month"
 msgstr "Previous month"
 
@@ -202,6 +205,9 @@ msgstr "Sticker"
 
 msgid "Sign in"
 msgstr "Sign in"
+
+msgid "Tell us more"
+msgstr "Tell us more"
 
 msgid "Market Cap"
 msgstr "Market Cap"
@@ -530,6 +536,9 @@ msgstr "Traded"
 msgid "Live site"
 msgstr "Live site"
 
+msgid "Don't like the style"
+msgstr "Don't like the style"
+
 msgid "Preview video"
 msgstr "Preview video"
 
@@ -695,6 +704,9 @@ msgstr "Collapse"
 
 msgid "Ran command"
 msgstr "Ran command"
+
+msgid "Didn't follow instructions"
+msgstr "Didn't follow instructions"
 
 msgid "Message requests from new people will show up here."
 msgstr "Message requests from new people will show up here."
@@ -1045,6 +1057,9 @@ msgstr "Passed"
 msgid "Only people you follow"
 msgstr "Only people you follow"
 
+msgid "Refused when it shouldn't have"
+msgstr "Refused when it shouldn't have"
+
 msgid "Unpin"
 msgstr "Unpin"
 
@@ -1063,6 +1078,9 @@ msgstr "PnL"
 
 msgid "Image Context"
 msgstr "Image Context"
+
+msgid "Not factually correct"
+msgstr "Not factually correct"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"

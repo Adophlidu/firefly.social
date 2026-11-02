@@ -1,18 +1,35 @@
 'use client';
 
+import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { ThumbDownIcon } from '@dimensiondev/icons/ThumbDownIcon';
 import { ThumbUpIcon } from '@dimensiondev/icons/ThumbUpIcon';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
-import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
+import { MenuItem } from '@headlessui/react';
+import {
+    type FormEvent,
+    type KeyboardEvent,
+    memo,
+    type MouseEvent,
+    type ReactNode,
+    useEffect,
+    useRef,
+    useState,
+} from 'react';
 
 import { LoadingIcon } from '#/LoadingIcon.js';
+import { MenuGroup } from '#/MenuGroup.js';
+import { MenuListItem } from '#/MenuListItem.js';
+import { MoreActionMenu } from '#/MoreActionMenu.js';
+import { Tooltip } from '#/Tooltip.js';
 
 export type MessageFeedback = 'like' | 'dislike';
+
+/** Matches firefly_agent's FEEDBACK_COMMENT_MAX_LENGTH. */
+export const FEEDBACK_COMMENT_MAX_LENGTH = 2000;
 
 export interface MessageActionsProps {
     text: string;
@@ -27,12 +44,21 @@ export interface MessageActionsProps {
     /** Like and dislike show only when both labels are given. */
     likeLabel?: string;
     dislikeLabel?: string;
+    /** Preset dislike reasons. With `onFeedbackComment`, 👎 opens a menu instead of rating at once. */
+    dislikeReasons?: readonly string[];
+    /** Placeholder for the free-text row under the presets. */
+    dislikeCommentPlaceholder?: string;
     onShare?: () => void;
     onReload?: () => void;
     /** Controlled selection. Omit to let the buttons keep their own state. */
     feedback?: MessageFeedback | null;
     /** Called with the new selection, or null when it is cleared. */
     onFeedback?: (feedback: MessageFeedback | null) => void;
+    /**
+     * Confirmed dislike reason (preset or free text). The host should PUT
+     * `{ rating: "dislike", comment }` once; opening the menu alone does not rate.
+     */
+    onFeedbackComment?: (comment: string) => void;
     className?: string;
 }
 
@@ -69,6 +95,12 @@ function ActionIconButton({
     );
 }
 
+const iconButtonClass = (pressed: boolean) =>
+    cn(
+        'hover:bg-lightBg hover:text-main rounded p-1.5 disabled:cursor-not-allowed disabled:opacity-50',
+        pressed ? 'text-main' : 'text-second',
+    );
+
 export const MessageActions = memo(function MessageActions({
     text,
     copyLabel,
@@ -79,16 +111,23 @@ export const MessageActions = memo(function MessageActions({
     reloadLabel,
     likeLabel,
     dislikeLabel,
+    dislikeReasons = [],
+    dislikeCommentPlaceholder,
     onShare,
     onReload,
     feedback: controlledFeedback,
     onFeedback,
+    onFeedbackComment,
     className,
 }: MessageActionsProps) {
     const [copied, setCopied] = useState(false);
     const [localFeedback, setLocalFeedback] = useState<MessageFeedback | null>(null);
     const feedback = controlledFeedback === undefined ? localFeedback : controlledFeedback;
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    // Keep the reason menu mounted while it is open even after the thumb flips to filled,
+    // so the panel is not torn down on confirm.
+    const [reasonMenuHeld, setReasonMenuHeld] = useState(false);
+    const [commentDraft, setCommentDraft] = useState('');
 
     useEffect(
         () => () => {
@@ -111,14 +150,43 @@ export const MessageActions = memo(function MessageActions({
         onFeedback?.(next);
     };
 
+    const confirmDislike = (raw: string, close: () => void) => {
+        const comment = raw.trim().slice(0, FEEDBACK_COMMENT_MAX_LENGTH);
+        if (!comment) return;
+        setLocalFeedback('dislike');
+        onFeedbackComment?.(comment);
+        setCommentDraft('');
+        close();
+    };
+
+    const handleCommentSubmit = (event: FormEvent<HTMLFormElement>, close: () => void) => {
+        event.preventDefault();
+        event.stopPropagation();
+        confirmDislike(commentDraft, close);
+    };
+
+    const stopMenuKeys = (event: KeyboardEvent) => {
+        event.stopPropagation();
+    };
+
     const showCopy = Boolean(text);
     const showShare = Boolean(onShare && shareLabel);
     const showReload = Boolean(onReload && reloadLabel);
     const showFeedback = Boolean(likeLabel && dislikeLabel);
+    const showDislikeReasons = Boolean(onFeedbackComment) && dislikeReasons.length > 0 && Boolean(dislikeLabel);
+    // Reason menu while not yet disliked, or while the open panel is still held after confirm.
+    const useDislikeMenu = showDislikeReasons && (feedback !== 'dislike' || reasonMenuHeld);
+    const dislikePressed = feedback === 'dislike' || reasonMenuHeld;
 
     if (!showCopy && !showShare && !showReload && !showFeedback) return null;
 
     const copyButtonLabel = copied ? copiedLabel : copyLabel;
+
+    const dislikeIcon = dislikePressed ? (
+        <ThumbDownIcon variant="filled" width={16} height={16} />
+    ) : (
+        <ThumbDownIcon width={16} height={16} />
+    );
 
     return (
         <div className={cn('flex items-center gap-1', className)}>
@@ -151,17 +219,70 @@ export const MessageActions = memo(function MessageActions({
                 </ActionIconButton>
             ) : null}
             {likeLabel && dislikeLabel && feedback !== 'like' ? (
-                <ActionIconButton
-                    label={dislikeLabel}
-                    pressed={feedback === 'dislike'}
-                    onClick={() => toggleFeedback('dislike')}
-                >
-                    {feedback === 'dislike' ? (
-                        <ThumbDownIcon variant="filled" width={16} height={16} />
-                    ) : (
-                        <ThumbDownIcon width={16} height={16} />
-                    )}
-                </ActionIconButton>
+                useDislikeMenu ? (
+                    <MoreActionMenu
+                        menuAs="span"
+                        tooltip={dislikeLabel}
+                        tooltipProps={{ placement: 'bottom' }}
+                        button={dislikeIcon}
+                        buttonProps={{
+                            'aria-label': dislikeLabel,
+                            'aria-pressed': dislikePressed,
+                            className: iconButtonClass(dislikePressed),
+                        }}
+                        onMenuOpenChange={(open) => {
+                            setReasonMenuHeld(open);
+                            if (!open) setCommentDraft('');
+                        }}
+                    >
+                        {({ close }) => (
+                            <MenuGroup dense anchor="bottom start" className="mt-1 min-w-56">
+                                {dislikeReasons.map((reason) => (
+                                    <MenuItem key={reason}>
+                                        {({ close: closeItem }) => (
+                                            <MenuListItem
+                                                title={reason}
+                                                onClick={() => confirmDislike(reason, closeItem)}
+                                            />
+                                        )}
+                                    </MenuItem>
+                                ))}
+                                <form
+                                    className="border-line flex items-center gap-1 border-t px-2 py-1.5"
+                                    onSubmit={(event) => handleCommentSubmit(event, close)}
+                                    onClick={(event: MouseEvent) => event.stopPropagation()}
+                                >
+                                    <input
+                                        type="text"
+                                        value={commentDraft}
+                                        maxLength={FEEDBACK_COMMENT_MAX_LENGTH}
+                                        placeholder={dislikeCommentPlaceholder}
+                                        aria-label={dislikeCommentPlaceholder}
+                                        className="text-main placeholder:text-second min-w-0 grow bg-transparent px-1 text-[13px] leading-[18px] outline-none"
+                                        onChange={(event) => setCommentDraft(event.target.value)}
+                                        onKeyDown={stopMenuKeys}
+                                    />
+                                    <button
+                                        type="submit"
+                                        aria-label={dislikeCommentPlaceholder}
+                                        disabled={!commentDraft.trim()}
+                                        className="text-second hover:text-main disabled:text-third rounded p-1 disabled:cursor-not-allowed"
+                                    >
+                                        <ArrowUpIcon width={14} height={14} />
+                                    </button>
+                                </form>
+                            </MenuGroup>
+                        )}
+                    </MoreActionMenu>
+                ) : (
+                    <ActionIconButton
+                        label={dislikeLabel}
+                        pressed={feedback === 'dislike'}
+                        onClick={() => toggleFeedback('dislike')}
+                    >
+                        {dislikeIcon}
+                    </ActionIconButton>
+                )
             ) : null}
         </div>
     );

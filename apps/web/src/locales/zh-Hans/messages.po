@@ -492,6 +492,9 @@ msgstr "过去 7 天"
 msgid "Malicious mining activities found."
 msgstr "发现恶意挖矿行为。"
 
+msgid "Being lazy"
+msgstr "敷衍了事"
+
 msgid "Collecting"
 msgstr "收集中"
 
@@ -978,6 +981,9 @@ msgstr "点赞失败。"
 
 msgid "Sign in"
 msgstr "登录"
+
+msgid "Tell us more"
+msgstr "告诉我们更多"
 
 msgid "Market Cap"
 msgstr "市值"
@@ -2524,6 +2530,9 @@ msgstr "删除草稿失败。请重试。"
 msgid "Profile details"
 msgstr "个人资料详情"
 
+msgid "Don't like the style"
+msgstr "不喜欢这种风格"
+
 msgid "Enter the amount that each winner can claim"
 msgstr "输入每个获奖者可以领取的金额"
 
@@ -3434,6 +3443,9 @@ msgstr "已运行命令"
 
 msgid "Month"
 msgstr "月"
+
+msgid "Didn't follow instructions"
+msgstr "未按说明执行"
 
 msgid "Failed to un-bookmark post."
 msgstr "取消收藏帖子失败。"
@@ -5069,6 +5081,9 @@ msgstr "Signer key 未被授权。请重试。"
 msgid "Order submitted."
 msgstr "订单已提交。"
 
+msgid "Refused when it shouldn't have"
+msgstr "不该拒绝时却拒绝了"
+
 msgid "Round Handicap"
 msgstr "回合让分"
 
@@ -5186,6 +5201,9 @@ msgstr "隐藏更多评论"
 
 msgid "No blacklist"
 msgstr "无黑名单"
+
+msgid "Not factually correct"
+msgstr "事实不正确"
 
 msgid "Address removed on Farcaster"
 msgstr "已移除地址"

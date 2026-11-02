@@ -496,6 +496,9 @@ msgstr "Últimos 7 días"
 msgid "Malicious mining activities found."
 msgstr "Se detectaron actividades de minería maliciosas."
 
+msgid "Being lazy"
+msgstr "Es perezosa"
+
 msgid "Collecting"
 msgstr "Coleccionando"
 
@@ -985,6 +988,9 @@ msgstr "No se pudo dar Me gusta al comentario."
 
 msgid "Sign in"
 msgstr "Iniciar sesión"
+
+msgid "Tell us more"
+msgstr "Cuéntanos más"
 
 msgid "Market Cap"
 msgstr "Capitalización de mercado"
@@ -2537,6 +2543,9 @@ msgstr "No se pudo eliminar el borrador. Vuelva a intentarlo."
 msgid "Profile details"
 msgstr "Detalles del perfil"
 
+msgid "Don't like the style"
+msgstr "No me gusta el estilo"
+
 msgid "Enter the amount that each winner can claim"
 msgstr "Ingrese la cantidad que cada ganador puede reclamar"
 
@@ -3455,6 +3464,9 @@ msgstr "Ejecutó un comando"
 
 msgid "Month"
 msgstr "Mes"
+
+msgid "Didn't follow instructions"
+msgstr "No siguió las instrucciones"
 
 msgid "Failed to un-bookmark post."
 msgstr "No se pudo desmarcar la publicación como favorita."
@@ -5100,6 +5112,9 @@ msgstr "El firmante no está autorizado para realizar la operación solicitada. 
 msgid "Order submitted."
 msgstr "Orden enviada."
 
+msgid "Refused when it shouldn't have"
+msgstr "Se negó cuando no debía"
+
 msgid "Round Handicap"
 msgstr "Hándicap de rondas"
 
@@ -5219,6 +5234,9 @@ msgstr "Ocultar más comentarios"
 
 msgid "No blacklist"
 msgstr "Sin lista negra"
+
+msgid "Not factually correct"
+msgstr "No es factualmente correcto"
 
 msgid "Address removed on Farcaster"
 msgstr "Dirección eliminada en Farcaster"

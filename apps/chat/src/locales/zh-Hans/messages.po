@@ -117,6 +117,9 @@ msgstr "你已使用 {usageWarningPercent}% 的用量额度。兑换码可领取
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "此对话来自 Telegram，请在 Telegram 中继续。"
 
+msgid "Being lazy"
+msgstr "敷衍了事"
+
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "今天有哪些重要的 Web3 和加密新闻？它们为什么重要？"
 
@@ -219,6 +222,9 @@ msgstr "贴纸"
 
 msgid "Sign in"
 msgstr "登录"
+
+msgid "Tell us more"
+msgstr "告诉我们更多"
 
 msgid "Market Cap"
 msgstr "市值"
@@ -556,6 +562,9 @@ msgstr "交易次数"
 msgid "Live site"
 msgstr "线上站点"
 
+msgid "Don't like the style"
+msgstr "不喜欢这种风格"
+
 msgid "Compact older conversation history"
 msgstr "压缩较早的对话历史记录"
 
@@ -724,6 +733,9 @@ msgstr "收起"
 
 msgid "Ran command"
 msgstr "已运行命令"
+
+msgid "Didn't follow instructions"
+msgstr "未按说明执行"
 
 msgid "Copy"
 msgstr "复制"
@@ -1097,6 +1109,9 @@ msgstr "Solana 上有哪些稳定币，各有多少。"
 msgid "Only people you follow"
 msgstr "只有你关注的人"
 
+msgid "Refused when it shouldn't have"
+msgstr "不该拒绝时却拒绝了"
+
 msgid "Unpin"
 msgstr "取消置顶"
 
@@ -1118,6 +1133,9 @@ msgstr "盈亏"
 
 msgid "Image Context"
 msgstr "图像上下文"
+
+msgid "Not factually correct"
+msgstr "事实不正确"
 
 msgid "How is USDC distributed across chains?"
 msgstr "USDC 在各条链上是怎么分布的？"

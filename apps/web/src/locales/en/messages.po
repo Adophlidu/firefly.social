@@ -495,6 +495,9 @@ msgstr "Previous 7 Days"
 msgid "Malicious mining activities found."
 msgstr "Malicious mining activities found."
 
+msgid "Being lazy"
+msgstr "Being lazy"
+
 msgid "Collecting"
 msgstr "Collecting"
 
@@ -984,6 +987,9 @@ msgstr "Failed to like the comment."
 
 msgid "Sign in"
 msgstr "Sign in"
+
+msgid "Tell us more"
+msgstr "Tell us more"
 
 msgid "Market Cap"
 msgstr "Market Cap"
@@ -2536,6 +2542,9 @@ msgstr "Failed to remove draft. Please try again."
 msgid "Profile details"
 msgstr "Profile details"
 
+msgid "Don't like the style"
+msgstr "Don't like the style"
+
 msgid "Enter the amount that each winner can claim"
 msgstr "Enter the amount that each winner can claim"
 
@@ -3454,6 +3463,9 @@ msgstr "Ran command"
 
 msgid "Month"
 msgstr "Month"
+
+msgid "Didn't follow instructions"
+msgstr "Didn't follow instructions"
 
 msgid "Failed to un-bookmark post."
 msgstr "Failed to un-bookmark post."
@@ -5099,6 +5111,9 @@ msgstr "The signer is not authorized to perform the requested operation. Please 
 msgid "Order submitted."
 msgstr "Order submitted."
 
+msgid "Refused when it shouldn't have"
+msgstr "Refused when it shouldn't have"
+
 msgid "Round Handicap"
 msgstr "Round Handicap"
 
@@ -5218,6 +5233,9 @@ msgstr "Hide more comments"
 
 msgid "No blacklist"
 msgstr "No blacklist"
+
+msgid "Not factually correct"
+msgstr "Not factually correct"
 
 msgid "Address removed on Farcaster"
 msgstr "Address removed on Farcaster"

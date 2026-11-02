@@ -492,6 +492,9 @@ msgstr "過去7日間"
 msgid "Malicious mining activities found."
 msgstr "悪意のあるマイニング行為が検出されました。"
 
+msgid "Being lazy"
+msgstr "手を抜いている"
+
 msgid "Collecting"
 msgstr "収集中"
 
@@ -978,6 +981,9 @@ msgstr "コメントへのいいねに失敗しました。"
 
 msgid "Sign in"
 msgstr "ログイン"
+
+msgid "Tell us more"
+msgstr "詳しく教えてください"
 
 msgid "Market Cap"
 msgstr "時価総額"
@@ -2524,6 +2530,9 @@ msgstr "下書きの削除に失敗しました。もう一度お試しくださ
 msgid "Profile details"
 msgstr "プロフィール詳細"
 
+msgid "Don't like the style"
+msgstr "スタイルが気に入らない"
+
 msgid "Enter the amount that each winner can claim"
 msgstr "各当選者が受け取れる金額を入力"
 
@@ -3434,6 +3443,9 @@ msgstr "コマンドを実行しました"
 
 msgid "Month"
 msgstr "月"
+
+msgid "Didn't follow instructions"
+msgstr "指示に従っていない"
 
 msgid "Failed to un-bookmark post."
 msgstr "投稿のブックマーク解除に失敗しました。"
@@ -5069,6 +5081,9 @@ msgstr "署名者は要求された操作を実行する権限がありません
 msgid "Order submitted."
 msgstr "注文を送信しました。"
 
+msgid "Refused when it shouldn't have"
+msgstr "拒否すべきでないのに拒否した"
+
 msgid "Round Handicap"
 msgstr "ラウンドハンディキャップ"
 
@@ -5186,6 +5201,9 @@ msgstr "コメントを折りたたむ"
 
 msgid "No blacklist"
 msgstr "ブラックリストなし"
+
+msgid "Not factually correct"
+msgstr "事実と異なる"
 
 msgid "Address removed on Farcaster"
 msgstr "Farcaster でアドレスが削除されました"

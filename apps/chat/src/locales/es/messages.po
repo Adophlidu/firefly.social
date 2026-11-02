@@ -120,6 +120,9 @@ msgstr "Has usado el {usageWarningPercent}% de tu límite de uso. Canjea un cód
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "Esta conversación viene de Telegram. Continúala en Telegram."
 
+msgid "Being lazy"
+msgstr "Es perezosa"
+
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "¿Cuáles son las noticias más importantes de hoy sobre Web3 y cripto, y por qué importan?"
 
@@ -224,6 +227,9 @@ msgstr "Pegatina"
 
 msgid "Sign in"
 msgstr "Iniciar sesión"
+
+msgid "Tell us more"
+msgstr "Cuéntanos más"
 
 msgid "Market Cap"
 msgstr "Capitalización de mercado"
@@ -561,6 +567,9 @@ msgstr "Operaciones"
 msgid "Live site"
 msgstr "Sitio en vivo"
 
+msgid "Don't like the style"
+msgstr "No me gusta el estilo"
+
 msgid "Compact older conversation history"
 msgstr "Compactar el historial de conversación anterior"
 
@@ -732,6 +741,9 @@ msgstr "Contraer"
 
 msgid "Ran command"
 msgstr "Ejecutó un comando"
+
+msgid "Didn't follow instructions"
+msgstr "No siguió las instrucciones"
 
 msgid "Copy"
 msgstr "Copiar"
@@ -1109,6 +1121,9 @@ msgstr "Qué stablecoins hay en Solana y cuánto de cada una."
 msgid "Only people you follow"
 msgstr "Solo las personas que sigues"
 
+msgid "Refused when it shouldn't have"
+msgstr "Se negó cuando no debía"
+
 msgid "Unpin"
 msgstr "Desfijar"
 
@@ -1130,6 +1145,9 @@ msgstr "PyG"
 
 msgid "Image Context"
 msgstr "Contexto de imagen"
+
+msgid "Not factually correct"
+msgstr "No es factualmente correcto"
 
 msgid "How is USDC distributed across chains?"
 msgstr "¿Cómo está distribuido USDC entre las cadenas?"

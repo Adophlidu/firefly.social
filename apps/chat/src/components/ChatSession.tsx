@@ -862,6 +862,30 @@ export function ChatSession({
         [effectiveSessionId, enqueueSnackbar, t],
     );
 
+    const handleFeedbackComment = useCallback(
+        (turnId: string, comment: string) => {
+            const session = effectiveSessionId;
+            if (!session) return;
+            const trimmed = comment.trim();
+            if (!trimmed) return;
+            const previous = feedbackByTurnRef.current[turnId] ?? null;
+            const apply = (value: MessageFeedback | null) =>
+                setFeedbackByTurn((current) => {
+                    const updated: Record<string, MessageFeedback> = { ...current };
+                    if (value) updated[turnId] = value;
+                    else delete updated[turnId];
+                    return updated;
+                });
+            // One PUT after the user confirms a reason — opening the menu alone does not rate.
+            apply('dislike');
+            void setTurnFeedback(session, turnId, 'dislike', trimmed).catch(() => {
+                if ((feedbackByTurnRef.current[turnId] ?? null) === 'dislike') apply(previous);
+                enqueueSnackbar(t`Could not save your feedback.`, { variant: 'error' });
+            });
+        },
+        [effectiveSessionId, enqueueSnackbar, t],
+    );
+
     // Only the latest reply offers this. eve cannot replace a turn, so the user
     // message is resent as a new turn and the old one is hidden here and, once
     // the resend is accepted, retired on the backend.
@@ -1192,6 +1216,7 @@ export function ChatSession({
                         onReload={handleReloadMessage}
                         feedbackByTurn={feedbackByTurn}
                         onFeedback={effectiveSessionId ? handleFeedback : undefined}
+                        onFeedbackComment={effectiveSessionId ? handleFeedbackComment : undefined}
                         sessionId={effectiveSessionId}
                         onSendFollowup={isReadOnly || quotaBlock ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}

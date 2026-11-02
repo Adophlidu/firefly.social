@@ -33,6 +33,8 @@ interface AssistantMessageProps {
     feedback?: MessageFeedback | null;
     /** Rates the reply of a turn; omit to hide the like/dislike buttons. */
     onFeedback?: (turnId: string, feedback: MessageFeedback | null) => void;
+    /** Confirmed dislike reason; host PUTs dislike + comment once. Opening the menu alone does not rate. */
+    onFeedbackComment?: (turnId: string, comment: string) => void;
     /** eve's session id, for fetching follow-up suggestions. Null before the first reply names it. */
     sessionId?: string | null;
     /** Sends a follow-up chip as the next user message. Only wired on the latest thread message. */
@@ -55,6 +57,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.onReload !== next.onReload ||
         prev.feedback !== next.feedback ||
         prev.onFeedback !== next.onFeedback ||
+        prev.onFeedbackComment !== next.onFeedbackComment ||
         prev.onSendFollowup !== next.onSendFollowup ||
         prev.onBindCredential !== next.onBindCredential ||
         prev.hideActivityChrome !== next.hideActivityChrome
@@ -80,6 +83,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     onReload,
     feedback = null,
     onFeedback,
+    onFeedbackComment,
     sessionId = null,
     onSendFollowup,
     onBindCredential,
@@ -97,6 +101,10 @@ export const AssistantMessage = memo(function AssistantMessage({
     const handleFeedback = useMemo(
         () => (onFeedback && turnId ? (next: MessageFeedback | null) => onFeedback(turnId, next) : undefined),
         [onFeedback, turnId],
+    );
+    const handleFeedbackComment = useMemo(
+        () => (onFeedbackComment && turnId ? (comment: string) => onFeedbackComment(turnId, comment) : undefined),
+        [onFeedbackComment, turnId],
     );
 
     const renderPreviewCard = useCallback(
@@ -146,6 +154,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             onReload={onReload}
             feedback={feedback}
             onFeedback={handleFeedback}
+            onFeedbackComment={handleFeedbackComment}
             onSendFollowup={onSendFollowup}
             onBindCredential={onBindCredential}
             followupSuggestions={followupSuggestions}

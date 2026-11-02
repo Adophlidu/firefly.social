@@ -46,6 +46,8 @@ export interface AssistantMessageProps {
     feedback?: MessageFeedback | null;
     /** Rates the reply; the like/dislike buttons show only when this is given. */
     onFeedback?: (feedback: MessageFeedback | null) => void;
+    /** Confirmed dislike reason; host PUTs dislike + comment once. Opening the menu alone does not rate. */
+    onFeedbackComment?: (comment: string) => void;
     /** Sends a follow-up chip as the next user message. Only wired on the latest thread message. */
     onSendFollowup?: (text: string) => void;
     /** Opens the app's credential form from a bind card. See {@link AuthorizationCard}. */
@@ -93,6 +95,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.onReload !== next.onReload ||
         prev.feedback !== next.feedback ||
         prev.onFeedback !== next.onFeedback ||
+        prev.onFeedbackComment !== next.onFeedbackComment ||
         prev.onSendFollowup !== next.onSendFollowup ||
         prev.onBindCredential !== next.onBindCredential ||
         prev.followupSuggestions !== next.followupSuggestions ||
@@ -137,6 +140,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     onReload,
     feedback,
     onFeedback,
+    onFeedbackComment,
     onSendFollowup,
     onBindCredential,
     followupSuggestions = [],
@@ -368,10 +372,23 @@ export const AssistantMessage = memo(function AssistantMessage({
                     reloadLabel={onReload ? t`Reload` : undefined}
                     likeLabel={onFeedback ? t`Good response` : undefined}
                     dislikeLabel={onFeedback ? t`Bad response` : undefined}
+                    dislikeReasons={
+                        onFeedbackComment
+                            ? [
+                                  t`Not factually correct`,
+                                  t`Didn't follow instructions`,
+                                  t`Refused when it shouldn't have`,
+                                  t`Being lazy`,
+                                  t`Don't like the style`,
+                              ]
+                            : undefined
+                    }
+                    dislikeCommentPlaceholder={onFeedbackComment ? t`Tell us more` : undefined}
                     onShare={hasQuestion ? undefined : onShare}
                     onReload={onReload}
                     feedback={feedback}
                     onFeedback={onFeedback}
+                    onFeedbackComment={onFeedbackComment}
                     className="-ml-1.5 mt-4"
                 />
             ) : null}

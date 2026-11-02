@@ -492,6 +492,9 @@ msgstr "지난 7일"
 msgid "Malicious mining activities found."
 msgstr "악성 채굴 행위가 발견되었습니다."
 
+msgid "Being lazy"
+msgstr "성의 없음"
+
 msgid "Collecting"
 msgstr "수집 중"
 
@@ -978,6 +981,9 @@ msgstr "댓글 좋아요에 실패했습니다."
 
 msgid "Sign in"
 msgstr "로그인"
+
+msgid "Tell us more"
+msgstr "자세히 알려주세요"
 
 msgid "Market Cap"
 msgstr "시가총액"
@@ -2524,6 +2530,9 @@ msgstr "임시 저장 삭제에 실패했습니다. 다시 시도해 주세요."
 msgid "Profile details"
 msgstr "프로필 상세"
 
+msgid "Don't like the style"
+msgstr "스타일이 마음에 들지 않음"
+
 msgid "Enter the amount that each winner can claim"
 msgstr "각 수령자가 받을 수 있는 금액을 입력하세요"
 
@@ -3434,6 +3443,9 @@ msgstr "명령을 실행함"
 
 msgid "Month"
 msgstr "월"
+
+msgid "Didn't follow instructions"
+msgstr "지시를 따르지 않음"
 
 msgid "Failed to un-bookmark post."
 msgstr "게시물 북마크 해제에 실패했습니다."
@@ -5069,6 +5081,9 @@ msgstr "서명자가 요청한 작업을 수행할 권한이 없습니다. 다�
 msgid "Order submitted."
 msgstr "주문이 제출되었습니다."
 
+msgid "Refused when it shouldn't have"
+msgstr "거부하면 안 되는데도 거부함"
+
 msgid "Round Handicap"
 msgstr "라운드 핸디캡"
 
@@ -5186,6 +5201,9 @@ msgstr "댓글 더 접기"
 
 msgid "No blacklist"
 msgstr "블랙리스트 없음"
+
+msgid "Not factually correct"
+msgstr "사실과 다름"
 
 msgid "Address removed on Farcaster"
 msgstr "Farcaster에서 주소가 제거됨"

@@ -104,6 +104,9 @@ msgstr "No se pudo cargar este trader"
 msgid "Previous 7 Days"
 msgstr "Últimos 7 días"
 
+msgid "Being lazy"
+msgstr "Es perezosa"
+
 msgid "Previous month"
 msgstr "Mes anterior"
 
@@ -202,6 +205,9 @@ msgstr "Pegatina"
 
 msgid "Sign in"
 msgstr "Iniciar sesión"
+
+msgid "Tell us more"
+msgstr "Cuéntanos más"
 
 msgid "Market Cap"
 msgstr "Capitalización de mercado"
@@ -530,6 +536,9 @@ msgstr "Operaciones"
 msgid "Live site"
 msgstr "Sitio en vivo"
 
+msgid "Don't like the style"
+msgstr "No me gusta el estilo"
+
 msgid "Preview video"
 msgstr "Vista previa del vídeo"
 
@@ -695,6 +704,9 @@ msgstr "Contraer"
 
 msgid "Ran command"
 msgstr "Ejecutó un comando"
+
+msgid "Didn't follow instructions"
+msgstr "No siguió las instrucciones"
 
 msgid "Message requests from new people will show up here."
 msgstr "Las solicitudes de mensajes de personas nuevas aparecerán aquí."
@@ -1045,6 +1057,9 @@ msgstr "Aprobado"
 msgid "Only people you follow"
 msgstr "Solo las personas que sigues"
 
+msgid "Refused when it shouldn't have"
+msgstr "Se negó cuando no debía"
+
 msgid "Unpin"
 msgstr "Desfijar"
 
@@ -1063,6 +1078,9 @@ msgstr "PyG"
 
 msgid "Image Context"
 msgstr "Contexto de imagen"
+
+msgid "Not factually correct"
+msgstr "No es factualmente correcto"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"

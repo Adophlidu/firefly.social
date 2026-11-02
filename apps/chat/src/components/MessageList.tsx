@@ -64,6 +64,8 @@ interface MessageListProps {
     feedbackByTurn?: Readonly<Record<string, MessageFeedback>>;
     /** Rates the reply of a turn, or clears it with null; omit to hide the like/dislike buttons. */
     onFeedback?: (turnId: string, feedback: MessageFeedback | null) => void;
+    /** Confirmed dislike reason; host PUTs dislike + comment once. Opening the menu alone does not rate. */
+    onFeedbackComment?: (turnId: string, comment: string) => void;
     /** eve's session id, threaded down for follow-up suggestions. Null before the first reply names it. */
     sessionId?: string | null;
     /** Sends a follow-up chip as the next user message; omit to hide suggestions entirely (e.g. an archived thread). */
@@ -106,6 +108,7 @@ export const MessageList = memo(function MessageList({
     onReload,
     feedbackByTurn,
     onFeedback,
+    onFeedbackComment,
     sessionId = null,
     onSendFollowup,
     onBindCredential,
@@ -464,6 +467,7 @@ export const MessageList = memo(function MessageList({
                                         onReload={interactive ? onReload : undefined}
                                         feedback={turnId ? (feedbackByTurn?.[turnId] ?? null) : null}
                                         onFeedback={onFeedback}
+                                        onFeedbackComment={onFeedbackComment}
                                         sessionId={sessionId}
                                         onSendFollowup={isLatest ? onSendFollowup : undefined}
                                         onBindCredential={onBindCredential}

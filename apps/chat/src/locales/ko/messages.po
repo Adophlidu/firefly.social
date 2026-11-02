@@ -117,6 +117,9 @@ msgstr "사용 한도의 {usageWarningPercent}%를 사용했습니다. 코드를
 msgid "This conversation is from Telegram. Continue it in Telegram."
 msgstr "이 대화는 Telegram에서 시작되었습니다. Telegram에서 계속하세요."
 
+msgid "Being lazy"
+msgstr "성의 없음"
+
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "오늘의 주요 Web3 및 암호화폐 뉴스는 무엇이며, 왜 중요한가요?"
 
@@ -219,6 +222,9 @@ msgstr "스티커"
 
 msgid "Sign in"
 msgstr "로그인"
+
+msgid "Tell us more"
+msgstr "자세히 알려주세요"
 
 msgid "Market Cap"
 msgstr "시가총액"
@@ -556,6 +562,9 @@ msgstr "거래 횟수"
 msgid "Live site"
 msgstr "라이브 사이트"
 
+msgid "Don't like the style"
+msgstr "스타일이 마음에 들지 않음"
+
 msgid "Compact older conversation history"
 msgstr "이전 대화 기록 압축"
 
@@ -724,6 +733,9 @@ msgstr "접기"
 
 msgid "Ran command"
 msgstr "명령을 실행함"
+
+msgid "Didn't follow instructions"
+msgstr "지시를 따르지 않음"
 
 msgid "Copy"
 msgstr "복사"
@@ -1097,6 +1109,9 @@ msgstr "Solana에 있는 스테이블코인과 각각의 규모."
 msgid "Only people you follow"
 msgstr "팔로우한 사람만"
 
+msgid "Refused when it shouldn't have"
+msgstr "거부하면 안 되는데도 거부함"
+
 msgid "Unpin"
 msgstr "고정 해제"
 
@@ -1118,6 +1133,9 @@ msgstr "손익"
 
 msgid "Image Context"
 msgstr "이미지 컨텍스트"
+
+msgid "Not factually correct"
+msgstr "사실과 다름"
 
 msgid "How is USDC distributed across chains?"
 msgstr "USDC는 체인별로 어떻게 분포되어 있나요?"

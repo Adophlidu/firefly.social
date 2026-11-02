@@ -25,6 +25,8 @@ export interface ChatSessionHistory {
     readonly events: readonly MessageStreamEvent[];
     /** Rating per assistant turn id. Optional until every agent deploy serves it. */
     readonly feedback?: Readonly<Record<string, MessageFeedback>>;
+    /** Dislike comments keyed by turn id. Only turns that have one. */
+    readonly feedbackComments?: Readonly<Record<string, string>>;
 }
 
 type ApiResult<T> = { ok: true } & T;
@@ -110,13 +112,19 @@ function turnFeedbackPath(sessionId: string, turnId: string): string {
     return `/api/sessions/${encodeURIComponent(sessionId)}/turns/${encodeURIComponent(turnId)}/feedback`;
 }
 
-/** Rates one assistant reply, replacing any earlier rating of it. */
+/** Sanity bound matching firefly_agent's FEEDBACK_COMMENT_MAX_LENGTH. */
+export const FEEDBACK_COMMENT_MAX_LENGTH = 2000;
+
+/** Rates one assistant reply, replacing any earlier rating of it. A dislike may carry a comment. */
 export function setTurnFeedback(
     sessionId: string,
     turnId: string,
     rating: MessageFeedback,
-): Promise<{ turnId: string; rating: MessageFeedback }> {
-    return apiFetch(turnFeedbackPath(sessionId, turnId), { method: 'PUT', body: JSON.stringify({ rating }) });
+    comment?: string,
+): Promise<{ turnId: string; rating: MessageFeedback; comment: string | null }> {
+    const body: { rating: MessageFeedback; comment?: string } = { rating };
+    if (comment !== undefined) body.comment = comment;
+    return apiFetch(turnFeedbackPath(sessionId, turnId), { method: 'PUT', body: JSON.stringify(body) });
 }
 
 /** Withdraws a reply's rating. Idempotent. */

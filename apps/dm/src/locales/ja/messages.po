@@ -102,6 +102,9 @@ msgstr "このトレーダーを読み込めませんでした"
 msgid "Previous 7 Days"
 msgstr "過去7日間"
 
+msgid "Being lazy"
+msgstr "手を抜いている"
+
 msgid "Previous month"
 msgstr "前の月"
 
@@ -198,6 +201,9 @@ msgstr "ステッカー"
 
 msgid "Sign in"
 msgstr "ログイン"
+
+msgid "Tell us more"
+msgstr "詳しく教えてください"
 
 msgid "Market Cap"
 msgstr "時価総額"
@@ -526,6 +532,9 @@ msgstr "取引数"
 msgid "Live site"
 msgstr "公開サイト"
 
+msgid "Don't like the style"
+msgstr "スタイルが気に入らない"
+
 msgid "Preview video"
 msgstr "動画をプレビュー"
 
@@ -688,6 +697,9 @@ msgstr "折りたたむ"
 
 msgid "Ran command"
 msgstr "コマンドを実行しました"
+
+msgid "Didn't follow instructions"
+msgstr "指示に従っていない"
 
 msgid "Message requests from new people will show up here."
 msgstr "新しい相手からのメッセージリクエストがここに表示されます。"
@@ -1034,6 +1046,9 @@ msgstr "可決"
 msgid "Only people you follow"
 msgstr "フォローしている人のみ"
 
+msgid "Refused when it shouldn't have"
+msgstr "拒否すべきでないのに拒否した"
+
 msgid "Unpin"
 msgstr "ピン留め解除"
 
@@ -1052,6 +1067,9 @@ msgstr "損益"
 
 msgid "Image Context"
 msgstr "画像コンテキスト"
+
+msgid "Not factually correct"
+msgstr "事実と異なる"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
