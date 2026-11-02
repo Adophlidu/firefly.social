@@ -23,6 +23,8 @@ export interface MediaViewerEntry {
     title: string;
     /** Set for a file the user attached in chat; absent for sandbox previews. */
     fileKind?: ChatFilePreviewKind;
+    /** Render the sandbox file's copy saved in this browser; the sandbox itself has stopped. */
+    offline?: boolean;
 }
 
 interface MediaViewerState {
@@ -30,6 +32,7 @@ interface MediaViewerState {
     url: string;
     title: string;
     fileKind: ChatFilePreviewKind | undefined;
+    offline: boolean;
     entries: MediaViewerEntry[];
     width: number;
     refreshKey: number;
@@ -37,6 +40,7 @@ interface MediaViewerState {
         url: string;
         title?: string;
         fileKind?: ChatFilePreviewKind;
+        offline?: boolean;
         entries?: readonly MediaViewerEntry[];
     }) => void;
     select: (url: string) => void;
@@ -74,19 +78,21 @@ const useStateStore = create<MediaViewerState, [['zustand/persist', unknown]]>(
             url: '',
             title: '',
             fileKind: undefined,
+            offline: false,
             entries: [],
             width: DEFAULT_WIDTH_PERCENT,
             refreshKey: 0,
 
-            open: ({ url, title, fileKind, entries }) =>
+            open: ({ url, title, fileKind, offline = false, entries }) =>
                 set((state) => {
                     const nextTitle = title ?? url;
-                    const current = { url, title: nextTitle, fileKind };
+                    const current = { url, title: nextTitle, fileKind, ...(offline ? { offline } : {}) };
                     return {
                         isOpen: true,
                         url,
                         title: nextTitle,
                         fileKind,
+                        offline,
                         entries: mergeMediaViewerEntries(entries ?? state.entries, [current]),
                     };
                 }),
@@ -95,12 +101,22 @@ const useStateStore = create<MediaViewerState, [['zustand/persist', unknown]]>(
                 set((state) => {
                     const entry = state.entries.find((item) => item.url === url);
                     if (!entry || entry.url === state.url) return state;
-                    return { url: entry.url, title: entry.title, fileKind: entry.fileKind };
+                    return {
+                        url: entry.url,
+                        title: entry.title,
+                        fileKind: entry.fileKind,
+                        offline: entry.offline ?? false,
+                    };
                 }),
 
             setEntries: (entries) =>
                 set((state) => ({
-                    entries: [...entries],
+                    // The chat's sync carries no offline flag; keep the one an entry was opened with.
+                    entries: entries.map((entry) =>
+                        state.entries.some((item) => item.url === entry.url && item.offline)
+                            ? { ...entry, offline: true }
+                            : entry,
+                    ),
                     ...(entries.length === 0 && state.isOpen ? { isOpen: false } : {}),
                 })),
 
@@ -110,9 +126,11 @@ const useStateStore = create<MediaViewerState, [['zustand/persist', unknown]]>(
 
             // Skip if a new open raced the leave animation.
             clear: () =>
-                set((state) => (state.isOpen ? state : { url: '', title: '', fileKind: undefined, entries: [] })),
+                set((state) =>
+                    state.isOpen ? state : { url: '', title: '', fileKind: undefined, offline: false, entries: [] },
+                ),
 
-            reset: () => set({ isOpen: false, url: '', title: '', fileKind: undefined, entries: [] }),
+            reset: () => set({ isOpen: false, url: '', title: '', fileKind: undefined, offline: false, entries: [] }),
 
             setWidth: (width) => set({ width: clampMediaViewerWidth(width) }),
 

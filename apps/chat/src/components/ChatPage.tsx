@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { ChatSession } from '#/components/ChatSession.js';
 import { type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
+import { requestSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 
 // next/link has no `exports` map entry for this subpath, so nodenext-style
 // resolution needs the explicit `.js` — which then resolves to the CJS
@@ -35,7 +36,7 @@ interface LoadedSession {
  * brand-new chat's id mirror both use the raw History API (no server round
  * trip), which Next syncs into `usePathname` but not into route params.
  */
-export function ChatPage({ embedded }: { embedded: boolean }) {
+export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile?: string }) {
     const sessionId = sessionIdFromPathname(usePathname());
     const [loaded, setLoaded] = useState<LoadedSession | null>(sessionId ? null : { sessionId: null, history: null });
     const [notFound, setNotFound] = useState(false);
@@ -43,6 +44,12 @@ export function ChatPage({ embedded }: { embedded: boolean }) {
     // Id a blank chat got from its first stream; the URL mirrors it, but that
     // live ChatSession is already showing the thread and must not remount.
     const adoptedSessionIdRef = useRef<string | null>(null);
+
+    // History Files' "go to chat" opens the thread with the file to scroll to.
+    const initialSessionIdRef = useRef(sessionId);
+    useEffect(() => {
+        if (focusFile && initialSessionIdRef.current) requestSandboxFileFocus(initialSessionIdRef.current, focusFile);
+    }, [focusFile]);
 
     useEffect(() => {
         if (!sessionId) {

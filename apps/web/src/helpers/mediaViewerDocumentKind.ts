@@ -1,4 +1,9 @@
+import { sandboxPreviewProxyUrl } from '@dimensiondev/ui/sandboxFiles';
+
 export type MediaViewerDocumentKind = 'html' | 'pdf' | 'markdown' | 'external';
+
+// No `allow-same-origin`: a framed sandbox page stays in an opaque origin, so it can never reach the host document.
+export const MEDIA_VIEWER_FRAME_SANDBOX = 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms';
 
 /**
  * Classify a preview URL by pathname so the pane can pick a renderer. Anything that is not a
@@ -24,7 +29,5 @@ export function mediaViewerDocumentKind(url: string): MediaViewerDocumentKind {
 }
 
 export function mediaViewerProxyUrl(url: string, mode: 'download' | 'inline'): string {
-    const params = new URLSearchParams({ url });
-    params.set(mode, '1');
-    return `/chat-iframe/api/sandbox-preview?${params}`;
+    return sandboxPreviewProxyUrl(url, mode);
 }

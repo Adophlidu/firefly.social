@@ -45,6 +45,9 @@ msgstr "Consultando 1 mercado"
 msgid "Source {0}"
 msgstr "Fuente {0}"
 
+msgid "Files the AI creates in a sandbox will appear here."
+msgstr "Los archivos que la IA cree en un sandbox aparecerán aquí."
+
 msgid "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
 msgstr "Se eliminarán todos tus chats, incluidos los archivados, y sus enlaces compartidos dejarán de funcionar. Esta acción no se puede deshacer."
 
@@ -1389,6 +1392,9 @@ msgstr "Hizo 1 solicitud a Etherscan"
 
 msgid "Save Post?"
 msgstr "¿Guardar publicación?"
+
+msgid "Chats"
+msgstr "Chats"
 
 msgid "Close Position"
 msgstr "Cerrar posición"
@@ -4992,6 +4998,9 @@ msgstr "Saldo de wallet"
 msgid "Saved on {0}"
 msgstr "Guardado el {0}"
 
+msgid "Go to chat"
+msgstr "Ir al chat"
+
 msgid "Choose the language used across Firefly."
 msgstr "Elige el idioma de Firefly."
 
@@ -6098,6 +6107,9 @@ msgstr "Token Marcado Como Favorito"
 
 msgid "Confirm to disconnect this account and related wallets from Firefly’s social graph?"
 msgstr "¿Confirmar la desconexión de esta cuenta y de los monederos relacionados del grafo social de Firefly?"
+
+msgid "Files"
+msgstr "Archivos"
 
 msgid "Unfollowed {handleOrEnsOrAddress} on Firefly"
 msgstr "Dejaste de seguir a {handleOrEnsOrAddress} en Firefly"

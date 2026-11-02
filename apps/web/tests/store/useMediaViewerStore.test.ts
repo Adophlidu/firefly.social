@@ -47,6 +47,19 @@ describe('useMediaViewerStore', () => {
         ]);
     });
 
+    it('opens a saved offline copy and restores the flag when it is selected again', () => {
+        useMediaViewerStore.getState().open({ url: 'https://sb-1.vercel.run/a.html', offline: true });
+        expect(useMediaViewerStore.getState().offline).toBe(true);
+        useMediaViewerStore.getState().open({ url: 'https://sb-2.vercel.run' });
+        expect(useMediaViewerStore.getState().offline).toBe(false);
+        useMediaViewerStore.getState().setEntries([
+            { url: 'https://sb-1.vercel.run/a.html', title: 'a.html' },
+            { url: 'https://sb-2.vercel.run', title: 'b' },
+        ]);
+        useMediaViewerStore.getState().select('https://sb-1.vercel.run/a.html');
+        expect(useMediaViewerStore.getState().offline).toBe(true);
+    });
+
     it('keeps url, title, and entries on close so the panel can animate out', () => {
         useMediaViewerStore.getState().open({ url: 'https://sb-1uw01wtihd93.vercel.run' });
         useMediaViewerStore.getState().close();

@@ -3,11 +3,14 @@
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ChatHistoryDrawer } from '@dimensiondev/ui/ChatHistoryDrawer';
 import { Modal } from '@dimensiondev/ui/Modal';
+import { deleteSandboxFilesForSession } from '@dimensiondev/ui/sandboxFiles';
+import { useChatHistoryFiles } from '@dimensiondev/ui/useChatHistoryFiles';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation.js';
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 
 import { type ChatSessionRow, deleteSession, listSessions, updateSession } from '#/lib/api.js';
+import { requestSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 
 // Survives ChatSession remounts (keyed by session id) so reopening History
 // doesn't flash a spinner.
@@ -92,6 +95,21 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
             .finally(() => setIsLoadingMore(false));
     };
 
+    const sessionTitles = useMemo(
+        () => new Map(sessions?.map((session) => [session.sessionId, session.title])),
+        [sessions],
+    );
+    // No media viewer outside the host, so previews open in a new tab or download.
+    const files = useChatHistoryFiles({
+        open,
+        sessionTitles,
+        onLocate: (file) => {
+            requestSandboxFileFocus(file.sessionId, file.url);
+            onClose();
+            if (file.sessionId !== activeSessionId) router.push(`/${file.sessionId}`);
+        },
+    });
+
     const openSession = (sessionId: string) => {
         onClose();
         router.push(`/${sessionId}`);
@@ -146,6 +164,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
             return;
         }
 
+        void deleteSandboxFilesForSession(sessionId).catch(() => undefined);
         void deleteSession(sessionId).catch(() => {
             // best-effort: the row already left the list; a stale entry reappearing on next open is fine
         });
@@ -174,6 +193,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                 onPin={handlePin}
                 onArchive={(sessionId) => setConfirm({ open: true, action: { type: 'archive', sessionId } })}
                 onDelete={(sessionId) => setConfirm({ open: true, action: { type: 'delete', sessionId } })}
+                files={files}
             />
             <Modal
                 open={confirm.open}

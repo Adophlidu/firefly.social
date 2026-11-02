@@ -43,6 +43,9 @@ msgstr "마켓 1개 확인 중"
 msgid "Source {0}"
 msgstr "소스 {0}"
 
+msgid "Files the AI creates in a sandbox will appear here."
+msgstr "AI가 샌드박스에서 만든 파일이 여기에 표시됩니다."
+
 msgid "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
 msgstr "보관된 채팅을 포함한 모든 채팅이 삭제되고 공유 링크도 더 이상 작동하지 않습니다. 이 작업은 되돌릴 수 없습니다."
 
@@ -1379,6 +1382,9 @@ msgstr "Etherscan 요청 1회를 완료함"
 
 msgid "Save Post?"
 msgstr "게시물을 저장할까요?"
+
+msgid "Chats"
+msgstr "채팅"
 
 msgid "Close Position"
 msgstr "포지션 종료"
@@ -4961,6 +4967,9 @@ msgstr "지갑 잔액"
 msgid "Saved on {0}"
 msgstr "{0}에 저장됨"
 
+msgid "Go to chat"
+msgstr "채팅으로 이동"
+
 msgid "Choose the language used across Firefly."
 msgstr "Firefly에서 사용할 언어를 선택하세요."
 
@@ -6059,6 +6068,9 @@ msgstr "북마크한 토큰"
 
 msgid "Confirm to disconnect this account and related wallets from Firefly’s social graph?"
 msgstr "이 계정 및 관련 지갑을 Firefly 소셜 그래프에서 연결 해제하시겠습니까?"
+
+msgid "Files"
+msgstr "파일"
 
 msgid "Unfollowed {handleOrEnsOrAddress} on Firefly"
 msgstr "Firefly에서 {handleOrEnsOrAddress} 팔로우를 취소했습니다"

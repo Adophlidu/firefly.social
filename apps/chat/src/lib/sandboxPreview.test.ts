@@ -4,6 +4,7 @@ import {
     collectFileWriteSignature,
     collectSandboxPreviews,
     extractSandboxPreview,
+    findSandboxPreviewMessageId,
     isAllowedSandboxPreviewUrl,
     isDirectoryListingHtml,
     isSandboxPreviewExpired,
@@ -418,5 +419,27 @@ describe('downloadSandboxPreview', () => {
     it('returns expired when the proxy responds 410', async () => {
         setupDownload({ ok: false, status: 410, statusText: 'Gone' });
         expect(await downloadSandboxPreview('https://sb-1uw01wtihd93.vercel.run', 'Index')).toBe('expired');
+    });
+});
+
+describe('findSandboxPreviewMessageId', () => {
+    const part = (url: string) => ({
+        type: 'dynamic-tool',
+        state: 'output-available',
+        toolName: 'sandbox_preview',
+        output: { url },
+    });
+
+    it('finds the first message that produced the preview', () => {
+        const messages = [
+            { id: 'a', parts: [{ type: 'text' }] },
+            { id: 'b', parts: [part('https://sb-1.vercel.run/report.html')] },
+            { id: 'c', parts: [part('https://sb-1.vercel.run/report.html')] },
+        ];
+        expect(findSandboxPreviewMessageId(messages, 'https://sb-1.vercel.run/report.html')).toBe('b');
+    });
+
+    it('returns null when no message has it', () => {
+        expect(findSandboxPreviewMessageId([{ id: 'a', parts: [] }], 'https://sb-1.vercel.run/x')).toBeNull();
     });
 });

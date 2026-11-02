@@ -8,6 +8,7 @@ import {
     isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostResetChatMessage,
+    isHostFocusFileMessage,
     isHostSessionArchivedMessage,
     requestHostEnqueueMessage,
 } from '#/lib/iframeBridge.js';
@@ -147,5 +148,18 @@ describe('isHostAiQuotaInvalidateMessage', () => {
         expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-web', type: 'ai-quota-invalidate' })).toBe(true);
         expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-chat', type: 'ai-quota-invalidate' })).toBe(false);
         expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-web', type: 'ai-quota' })).toBe(false);
+    });
+});
+
+describe('isHostFocusFileMessage', () => {
+    it('accepts a host focus-file ping with a url', () => {
+        expect(
+            isHostFocusFileMessage({ source: 'firefly-web', type: 'focus-file', url: 'https://sb-1.vercel.run/a' }),
+        ).toBe(true);
+    });
+
+    it('rejects other messages', () => {
+        expect(isHostFocusFileMessage({ source: 'firefly-web', type: 'focus-file' })).toBe(false);
+        expect(isHostFocusFileMessage({ source: 'firefly-chat', type: 'focus-file', url: 'x' })).toBe(false);
     });
 });

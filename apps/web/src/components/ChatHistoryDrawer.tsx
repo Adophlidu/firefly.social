@@ -1,9 +1,11 @@
 'use client';
 
 import { ChatHistoryDrawer as GenericChatHistoryDrawer } from '@dimensiondev/ui/ChatHistoryDrawer';
+import { deleteSandboxFilesForSession } from '@dimensiondev/ui/sandboxFiles';
+import { useChatHistoryFiles } from '@dimensiondev/ui/useChatHistoryFiles';
 import { Trans } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import {
@@ -14,6 +16,7 @@ import {
     useChatSessions,
 } from '#/hooks/useChatSessions.js';
 import { deleteChatSession, updateChatSession } from '#/libs/ChatSessionsApi.js';
+import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
 
 interface ChatHistoryDrawerProps {
     open: boolean;
@@ -24,6 +27,8 @@ interface ChatHistoryDrawerProps {
     onSelect: (sessionId: string) => void;
     onNewChat: () => void;
     onArchive?: (sessionId: string) => void;
+    /** Opens the thread that produced a sandbox file and scrolls to it. */
+    onLocateFile: (sessionId: string, url: string) => void;
 }
 
 /**
@@ -42,8 +47,10 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onSelect,
     onNewChat,
     onArchive,
+    onLocateFile,
 }: ChatHistoryDrawerProps) {
     const queryClient = useQueryClient();
+    const openMediaViewer = useMediaViewerStore.use.open();
     const {
         data: sessions,
         isError,
@@ -53,6 +60,23 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
         fetchNextPage,
         refetch,
     } = useChatSessions(open);
+
+    const sessionTitles = useMemo(
+        () => new Map(sessions?.map((session) => [session.sessionId, session.title])),
+        [sessions],
+    );
+    const files = useChatHistoryFiles({
+        open,
+        sessionTitles,
+        onLocate: (file) => {
+            onClose();
+            onLocateFile(file.sessionId, file.url);
+        },
+        onOpenPreview: ({ url, title, offline }) => {
+            onClose();
+            openMediaViewer({ url, title, offline });
+        },
+    });
 
     const handleSelect = (sessionId: string) => {
         onClose();
@@ -129,6 +153,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
                 mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? null : s)),
             );
+            void deleteSandboxFilesForSession(sessionId).catch(() => undefined);
             void deleteChatSession(sessionId).catch(() => {
                 // best-effort: the row already left the list; a stale entry reappearing on next open is fine
             });
@@ -157,6 +182,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             onPin={handlePin}
             onArchive={handleArchive}
             onDelete={handleDelete}
+            files={files}
         />
     );
 });

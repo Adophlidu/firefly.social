@@ -43,6 +43,9 @@ msgstr "1 件のマーケットを確認中"
 msgid "Source {0}"
 msgstr "ソース {0}"
 
+msgid "Files the AI creates in a sandbox will appear here."
+msgstr "AI がサンドボックスで作成したファイルがここに表示されます。"
+
 msgid "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
 msgstr "アーカイブ済みを含むすべてのチャットが削除され、共有リンクも使えなくなります。この操作は元に戻せません。"
 
@@ -1379,6 +1382,9 @@ msgstr "Etherscan リクエストを 1 件実行しました"
 
 msgid "Save Post?"
 msgstr "下書きを保存しますか？"
+
+msgid "Chats"
+msgstr "チャット"
 
 msgid "Close Position"
 msgstr "ポジションを決済"
@@ -4961,6 +4967,9 @@ msgstr "ウォレット残高"
 msgid "Saved on {0}"
 msgstr "{0} に保存"
 
+msgid "Go to chat"
+msgstr "チャットへ移動"
+
 msgid "Choose the language used across Firefly."
 msgstr "Fireflyで使用する言語を選択します。"
 
@@ -6059,6 +6068,9 @@ msgstr "ブックマークしたトークン"
 
 msgid "Confirm to disconnect this account and related wallets from Firefly’s social graph?"
 msgstr "このアカウントと関連ウォレットを Firefly のソーシャルグラフから切断しますか？"
+
+msgid "Files"
+msgstr "ファイル"
 
 msgid "Unfollowed {handleOrEnsOrAddress} on Firefly"
 msgstr "Firefly で {handleOrEnsOrAddress} のフォローを解除しました"

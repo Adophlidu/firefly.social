@@ -1,3 +1,5 @@
+import { probeSandboxPreview, sandboxPreviewProxyUrl } from '@dimensiondev/ui/sandboxFiles';
+
 import { isAllowedSandboxPreviewUrl } from '#/lib/sandboxPreview.js';
 
 export type SandboxPreviewLiveness = 'live' | 'expired';
@@ -14,21 +16,6 @@ export function resetSandboxPreviewLivenessCache() {
     inflight.clear();
 }
 
-function parseLivenessResponse(json: unknown): SandboxPreviewLiveness | null {
-    if (typeof json !== 'object' || json === null) return null;
-    const expired = (json as { expired?: unknown }).expired;
-    if (expired === true) return 'expired';
-    if (expired === false) return 'live';
-    return null;
-}
-
-async function loadLiveness(url: string): Promise<SandboxPreviewLiveness> {
-    const endpoint = `/chat-iframe/api/sandbox-preview?${new URLSearchParams({ url })}`;
-    const response = await fetch(endpoint);
-    if (!response.ok) return 'live';
-    return parseLivenessResponse(await response.json()) ?? 'live';
-}
-
 /**
  * Head-check a sandbox preview URL via this app's own API (browser fetch to
  * `*.vercel.run` is opaque / CORS-blocked). Failed lookups are treated as
@@ -41,7 +28,7 @@ export function fetchSandboxPreviewLiveness(url: string): Promise<SandboxPreview
     const pending = inflight.get(url);
     if (pending) return pending;
 
-    const request = loadLiveness(url)
+    const request = probeSandboxPreview(url)
         .catch((): SandboxPreviewLiveness => 'live')
         .then((status) => {
             if (status === 'expired') expiredCache.add(url);
@@ -62,8 +49,7 @@ export async function fetchSandboxPreviewIsDirectoryListing(url: string): Promis
     if (!isAllowedSandboxPreviewUrl(url)) return false;
 
     try {
-        const endpoint = `/chat-iframe/api/sandbox-preview?${new URLSearchParams({ url, listing: '1' })}`;
-        const response = await fetch(endpoint);
+        const response = await fetch(sandboxPreviewProxyUrl(url, 'listing'));
         if (!response.ok) return false;
         const json: unknown = await response.json();
         return typeof json === 'object' && json !== null && (json as { listing?: unknown }).listing === true;

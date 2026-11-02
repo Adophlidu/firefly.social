@@ -29,6 +29,7 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
     const url = useMediaViewerStore.use.url();
     const title = useMediaViewerStore.use.title();
     const fileKind = useMediaViewerStore.use.fileKind();
+    const offline = useMediaViewerStore.use.offline();
     const width = useMediaViewerStore.use.width();
     const refreshKey = useMediaViewerStore.use.refreshKey();
     const close = useMediaViewerStore.use.close();
@@ -134,7 +135,13 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                     </div>
                     <div className="min-h-0 flex-1 bg-white">
                         {url ? (
-                            <MediaViewerFrame url={url} title={title} fileKind={fileKind} refreshKey={refreshKey} />
+                            <MediaViewerFrame
+                                url={url}
+                                title={title}
+                                fileKind={fileKind}
+                                offline={offline}
+                                refreshKey={refreshKey}
+                            />
                         ) : null}
                     </div>
                 </div>

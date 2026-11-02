@@ -32,6 +32,7 @@ import { SessionCommandMessage } from '#/components/SessionCommandMessage.js';
 import { TimeSeparator } from '#/components/TimeSeparator.js';
 import { isSessionCommandMessage, resolveThinkingPlacementAfterClear } from '#/lib/clearCommand.js';
 import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
+import { findSandboxPreviewMessageId } from '#/lib/sandboxPreview.js';
 import { collectUserMessageTimes, resolveTimeSeparators } from '#/lib/timeSeparators.js';
 import {
     getUserTurns,
@@ -82,6 +83,9 @@ interface MessageListProps {
      * Lives as a MessageList overlay so scrolling message content cannot paint through it.
      */
     enableScrollToBottom?: boolean;
+    /** A sandbox file to scroll to and highlight once its message is in the thread. */
+    focusPreviewUrl?: { url: string; nonce: number } | null;
+    onFocusPreviewHandled?: (nonce: number) => void;
     className?: string;
 }
 
@@ -104,6 +108,8 @@ export const MessageList = memo(function MessageList({
     hideActivityChrome = false,
     showTodayTimeSeparators = false,
     enableScrollToBottom = false,
+    focusPreviewUrl = null,
+    onFocusPreviewHandled,
     className,
 }: MessageListProps) {
     const { t } = useLingui();
@@ -128,6 +134,8 @@ export const MessageList = memo(function MessageList({
     const skipPinRef = useRef(false);
     // Line boxes of a clicked quote's source, painted over the reply until the flash ends.
     const [quoteFlash, setQuoteFlash] = useState<{ id: number; rects: HighlightRect[] } | null>(null);
+    // Assistant message flashed after History Files' "go to chat".
+    const [flashMessage, setFlashMessage] = useState<{ id: string; nonce: number } | null>(null);
     const userTurnsRef = useRef(userTurns);
     userTurnsRef.current = userTurns;
 
@@ -226,6 +234,30 @@ export const MessageList = memo(function MessageList({
         },
         [syncFollowing],
     );
+
+    useEffect(() => {
+        if (!focusPreviewUrl) return;
+        if (messages.length === 0) return;
+        const messageId = findSandboxPreviewMessageId(messages, focusPreviewUrl.url);
+        const container = containerRef.current;
+        // Not in the loaded thread: drop the request rather than jump later at a random moment.
+        if (!messageId) {
+            onFocusPreviewHandled?.(focusPreviewUrl.nonce);
+            return;
+        }
+        if (!container) return;
+        const target = container.querySelector<HTMLElement>(`[data-message-id="${CSS.escape(messageId)}"]`);
+        if (!target) return;
+
+        syncFollowing(false);
+        const offset = Math.max(0, (container.clientHeight - target.offsetHeight) / 2);
+        const nextTop =
+            container.scrollTop + (target.getBoundingClientRect().top - container.getBoundingClientRect().top) - offset;
+        programmaticScrollRef.current = true;
+        container.scrollTo({ top: Math.max(0, nextTop), behavior: 'smooth' });
+        setFlashMessage({ id: messageId, nonce: focusPreviewUrl.nonce });
+        onFocusPreviewHandled?.(focusPreviewUrl.nonce);
+    }, [focusPreviewUrl, messages, onFocusPreviewHandled, syncFollowing]);
 
     useEffect(() => {
         const container = containerRef.current;
@@ -390,7 +422,19 @@ export const MessageList = memo(function MessageList({
                         const turnId = message.metadata?.turnId;
                         return (
                             <Fragment key={message.id}>
-                                <div data-assistant-message="" className="min-w-0">
+                                <div
+                                    data-assistant-message=""
+                                    data-message-id={message.id}
+                                    className="relative min-w-0"
+                                >
+                                    {flashMessage?.id === message.id ? (
+                                        <div
+                                            key={flashMessage.nonce}
+                                            aria-hidden
+                                            className="pointer-events-none absolute -inset-2 animate-[quote-source-flash_2s_ease-out_forwards] rounded-2xl bg-[rgb(255_221_0/0.2)]"
+                                            onAnimationEnd={() => setFlashMessage(null)}
+                                        />
+                                    ) : null}
                                     <AssistantMessage
                                         message={message}
                                         events={events}

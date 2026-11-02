@@ -39,6 +39,16 @@ export function sandboxPreviewPageName(url: string): string | null {
     }
 }
 
+const FILE_EXT = /\.[a-z0-9]+$/i;
+
+/** Safe download filename. Roots become `index.html` unless a display title is given. */
+export function sandboxPreviewFileName(url: string, title = 'index.html'): string {
+    const fromPath = sandboxPreviewPageName(url);
+    const base = fromPath ?? title;
+    const withExt = FILE_EXT.test(base) ? base : `${base}.html`;
+    return withExt.replace(/["\\\r\n]/g, '_') || 'index.html';
+}
+
 /** Classify a sandbox URL by pathname so the host pane can pick a renderer. */
 export function sandboxPreviewKind(url: string): SandboxPreviewKind {
     try {

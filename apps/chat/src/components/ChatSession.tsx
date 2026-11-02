@@ -40,6 +40,7 @@ import { EVE_HOST } from '#/constants.js';
 import { useComposerDraft } from '#/hooks/useComposerDraft.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
+import { useSandboxFileCapture } from '#/hooks/useSandboxFileCapture.js';
 import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
 import { aiQuotaClient } from '#/lib/aiQuotaClient.js';
@@ -66,6 +67,7 @@ import {
     isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostResetChatMessage,
+    isHostFocusFileMessage,
     isHostSessionArchivedMessage,
     requestHostAiQuota,
     requestHostCloseMediaViewer,
@@ -94,6 +96,7 @@ import { isAlreadyBlankChat } from '#/lib/newChat.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
 import { QuotaBlock, resolveQuotaBlock } from '#/lib/quotaBlock.js';
 import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.js';
+import { clearSandboxFileFocus, requestSandboxFileFocus, useSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
@@ -347,6 +350,17 @@ export function ChatSession({
         return () => window.removeEventListener('message', listener);
     }, [effectiveSessionId]);
 
+    useEffect(() => {
+        const listener = (event: MessageEvent) => {
+            if (event.origin !== window.location.origin || event.source !== window.parent) return;
+            if (!isHostFocusFileMessage(event.data) || !effectiveSessionId) return;
+            requestSandboxFileFocus(effectiveSessionId, event.data.url);
+        };
+        window.addEventListener('message', listener);
+        return () => window.removeEventListener('message', listener);
+    }, [effectiveSessionId]);
+    const sandboxFileFocus = useSandboxFileFocus(effectiveSessionId);
+
     const handleAgentError = useCallback(
         (error: Error) => {
             setStreamError(error);
@@ -457,6 +471,7 @@ export function ChatSession({
         sessionId: effectiveSessionId,
         embedded,
     });
+    useSandboxFileCapture(effectiveSessionId, messages, isBusy);
 
     useEffect(() => {
         if (!embedded || !effectiveSessionId) return;
@@ -1116,6 +1131,8 @@ export function ChatSession({
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}
                         enableScrollToBottom={!isReadOnly}
+                        focusPreviewUrl={sandboxFileFocus}
+                        onFocusPreviewHandled={clearSandboxFileFocus}
                         className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                     />
                 ) : null}

@@ -1,11 +1,13 @@
 'use client';
 
+import { getSandboxFile } from '@dimensiondev/ui/sandboxFiles';
 import { SandboxPreviewCard as UiSandboxPreviewCard } from '@dimensiondev/ui/SandboxPreviewCard';
 import { useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
+import { useSandboxFileSaved } from '#/hooks/useSandboxFileSaved.js';
 import { useSandboxPreviewExpired } from '#/hooks/useSandboxPreviewExpired.js';
-import { requestHostOpenMediaViewer } from '#/lib/iframeBridge.js';
+import { isEmbedded, requestHostOpenMediaViewer } from '#/lib/iframeBridge.js';
 import {
     isAllowedSandboxPreviewUrl,
     type SandboxPreview,
@@ -33,6 +35,9 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
     const probedExpired = useSandboxPreviewExpired(preview, !autoOpen);
     const previewExpired = clickedExpired || probedExpired;
     const url = preview.url;
+    // A stopped sandbox still opens from the copy this browser kept.
+    const savedOffline = useSandboxFileSaved(url, previewExpired);
+    const unavailable = previewExpired && !savedOffline;
     const pageName = preview.title ?? sandboxPreviewPageName(url) ?? t`Index`;
     const kind = preview.kind ?? sandboxPreviewKind(url);
     const autoOpenedRef = useRef(autoOpenedUrls.has(url));
@@ -53,13 +58,23 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
         });
     }, [autoOpen, kind, pageName, previewExpired, url]);
 
+    const openOffline = async () => {
+        if (isEmbedded() && sandboxPreviewOpensInPane(kind)) {
+            requestHostOpenMediaViewer(url, pageName, true);
+            return;
+        }
+        await downloadSandboxPreview(url, pageName);
+    };
+
     const openPreview = () => {
-        if (isOpeningPreview || isDownloading || previewExpired) return;
+        if (isOpeningPreview || isDownloading || unavailable) return;
         setIsOpeningPreview(true);
         void fetchSandboxPreviewLiveness(url)
-            .then((status) => {
+            .then(async (status) => {
                 if (status === 'expired') {
                     setClickedExpired(true);
+                    const record = await getSandboxFile(url).catch(() => null);
+                    if (record?.size !== null && record?.size !== undefined) await openOffline();
                     return;
                 }
                 if (sandboxPreviewOpensInPane(kind)) {
@@ -77,7 +92,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
     };
 
     const downloadPreview = () => {
-        if (isOpeningPreview || isDownloading || previewExpired) return;
+        if (isOpeningPreview || isDownloading || unavailable) return;
         setIsDownloading(true);
         void downloadSandboxPreview(url, pageName)
             .then((status) => {
@@ -93,7 +108,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
         <UiSandboxPreviewCard
             title={pageName}
             kind={kind}
-            expired={previewExpired}
+            expired={unavailable}
             busy={isOpeningPreview}
             downloading={isDownloading}
             onClick={openPreview}

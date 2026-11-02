@@ -21,6 +21,9 @@ msgstr[0] "# 표"
 msgid "Checking 1 market"
 msgstr "마켓 1개 확인 중"
 
+msgid "Files the AI creates in a sandbox will appear here."
+msgstr "AI가 샌드박스에서 만든 파일이 여기에 표시됩니다."
+
 msgid "Volume"
 msgstr "거래량"
 
@@ -316,6 +319,9 @@ msgstr "여기에 입력하세요..."
 
 msgid "Made 1 Etherscan request"
 msgstr "Etherscan 요청 1회를 완료함"
+
+msgid "Chats"
+msgstr "채팅"
 
 msgid "You've used {usageWarningPercent}% of your usage limit. <0>Redeem a code</0> to claim more."
 msgstr "사용 한도의 {usageWarningPercent}%를 사용했습니다. <0>코드를 사용해</0> 더 받으세요."
@@ -982,6 +988,9 @@ msgstr "Firefly AI에게 묻기"
 msgid "Couldn’t load price data for this token"
 msgstr "이 토큰의 가격 데이터를 불러오지 못했습니다"
 
+msgid "Expired"
+msgstr "만료됨"
+
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
 msgstr "팔로워 {0}"
@@ -1060,6 +1069,9 @@ msgstr "사이트 미리보기 1개를 염"
 
 msgid "Wallet Balance"
 msgstr "지갑 잔액"
+
+msgid "Go to chat"
+msgstr "채팅으로 이동"
 
 msgid "File is too large. The limit is 10 MB."
 msgstr "파일이 너무 큽니다. 최대 10MB까지 가능합니다."
@@ -1280,6 +1292,9 @@ msgstr "이 계정은 아직 Firefly AI를 사용할 수 없습니다. 화이트
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "오늘 TVL이 가장 많이 오른 프로토콜."
+
+msgid "Files"
+msgstr "파일"
 
 msgid "Glob"
 msgstr "Glob"

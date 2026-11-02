@@ -3,10 +3,17 @@ import {
     type SandboxPreviewKind,
     sandboxPreviewKind,
     sandboxPreviewOpensInPane,
+    sandboxPreviewFileName,
     sandboxPreviewPageName,
 } from '@dimensiondev/ui/sandboxPreview';
 
-export { isAllowedSandboxPreviewUrl, sandboxPreviewKind, sandboxPreviewOpensInPane, sandboxPreviewPageName };
+export {
+    isAllowedSandboxPreviewUrl,
+    sandboxPreviewFileName,
+    sandboxPreviewKind,
+    sandboxPreviewOpensInPane,
+    sandboxPreviewPageName,
+};
 
 interface PreviewPart {
     readonly type: string;
@@ -108,6 +115,18 @@ export function collectSandboxPreviews<T extends PreviewPart>(
     return found;
 }
 
+/** Id of the first message whose sandbox previews include `url`. */
+export function findSandboxPreviewMessageId<T extends PreviewPart>(
+    messages: Iterable<{ readonly id: string; readonly parts: Iterable<T> }>,
+    url: string,
+): string | null {
+    for (const message of messages) {
+        if (collectSandboxPreviews([message]).some((preview) => preview.url === url)) return message.id;
+    }
+
+    return null;
+}
+
 export function sandboxPreviewContentType(url: string, fromResponse?: string | null): string {
     switch (sandboxPreviewKind(url)) {
         case 'pdf':
@@ -118,8 +137,6 @@ export function sandboxPreviewContentType(url: string, fromResponse?: string | n
             return fromResponse || 'text/html; charset=utf-8';
     }
 }
-
-const FILE_EXT = /\.[a-z0-9]+$/i;
 
 /** Titles of the file lists that `python -m http.server`, `serve`, nginx and Apache generate for a folder. */
 const DIRECTORY_LISTING_TITLE = /<title>\s*(?:Directory listing for|Index of|Files within)\s/i;
@@ -136,14 +153,6 @@ export function sandboxPreviewMayBeDirectory(url: string): boolean {
     } catch {
         return false;
     }
-}
-
-/** Safe download filename. Roots become `index.html` unless a display title is given. */
-export function sandboxPreviewFileName(url: string, title = 'index.html'): string {
-    const fromPath = sandboxPreviewPageName(url);
-    const base = fromPath ?? title;
-    const withExt = FILE_EXT.test(base) ? base : `${base}.html`;
-    return withExt.replace(/["\\\r\n]/g, '_') || 'index.html';
 }
 
 /** Settled `write_file` call ids in thread order — changes when the agent saves a file. */

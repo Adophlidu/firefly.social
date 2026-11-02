@@ -138,6 +138,22 @@ export function isHostSessionArchivedMessage(
 }
 
 /**
+ * Host → iframe: the History Files tab's "go to chat" picked a file from the
+ * thread already open here; scroll to the message that produced it.
+ */
+export function isHostFocusFileMessage(
+    data: unknown,
+): data is { source: 'firefly-web'; type: 'focus-file'; url: string } {
+    return (
+        typeof data === 'object' &&
+        data !== null &&
+        (data as { source?: unknown }).source === 'firefly-web' &&
+        (data as { type?: unknown }).type === 'focus-file' &&
+        typeof (data as { url?: unknown }).url === 'string'
+    );
+}
+
+/**
  * Ask the host wrapper to open ITS OWN history drawer, rendered outside the
  * iframe so its `fixed inset-0` covers the real browser viewport instead of
  * being clipped to the iframe's box. A standalone (non-embedded) load has no
@@ -239,12 +255,13 @@ export interface MediaViewerEntryPayload {
  * Ask the host wrapper to open its Media Viewer panel next to the chat,
  * previewing a URL the agent produced (e.g. a sandbox-hosted page). Rendered
  * host-side, not inside this iframe, so it can sit beside — not on top of —
- * the conversation. No-op outside an embedded load.
+ * the conversation. `offline` renders the copy saved in this browser instead
+ * of the (stopped) sandbox page. No-op outside an embedded load.
  */
-export function requestHostOpenMediaViewer(url: string, title?: string) {
+export function requestHostOpenMediaViewer(url: string, title?: string, offline = false) {
     if (!isEmbedded()) return;
     window.parent.postMessage(
-        { source: 'firefly-chat', type: 'open-media-viewer', url, title },
+        { source: 'firefly-chat', type: 'open-media-viewer', url, title, offline },
         window.location.origin,
     );
 }

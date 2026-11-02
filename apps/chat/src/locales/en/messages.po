@@ -22,6 +22,9 @@ msgstr[1] "# votes"
 msgid "Checking 1 market"
 msgstr "Checking 1 market"
 
+msgid "Files the AI creates in a sandbox will appear here."
+msgstr "Files the AI creates in a sandbox will appear here."
+
 msgid "Volume"
 msgstr "Volume"
 
@@ -320,6 +323,9 @@ msgstr "Type something here..."
 
 msgid "Made 1 Etherscan request"
 msgstr "Made 1 Etherscan request"
+
+msgid "Chats"
+msgstr "Chats"
 
 msgid "You've used {usageWarningPercent}% of your usage limit. <0>Redeem a code</0> to claim more."
 msgstr "You've used {usageWarningPercent}% of your usage limit. <0>Redeem a code</0> to claim more."
@@ -992,6 +998,9 @@ msgstr "Ask Firefly AI"
 msgid "Couldn’t load price data for this token"
 msgstr "Couldn’t load price data for this token"
 
+msgid "Expired"
+msgstr "Expired"
+
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
 msgstr "{0} followers"
@@ -1071,6 +1080,9 @@ msgstr "Opened 1 site preview"
 
 msgid "Wallet Balance"
 msgstr "Wallet Balance"
+
+msgid "Go to chat"
+msgstr "Go to chat"
 
 msgid "File is too large. The limit is 10 MB."
 msgstr "File is too large. The limit is 10 MB."
@@ -1293,6 +1305,9 @@ msgstr "This account isn't eligible for Firefly AI yet. Contact an admin to join
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "Protocols whose TVL climbed the most today."
+
+msgid "Files"
+msgstr "Files"
 
 msgid "Glob"
 msgstr "Glob"

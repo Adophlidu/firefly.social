@@ -21,6 +21,9 @@ msgstr[0] "# 票"
 msgid "Checking 1 market"
 msgstr "正在查看 1 個市場"
 
+msgid "Files the AI creates in a sandbox will appear here."
+msgstr "AI 在沙盒中產生的檔案會顯示在這裡。"
+
 msgid "Volume"
 msgstr "交易量"
 
@@ -316,6 +319,9 @@ msgstr "在此輸入內容..."
 
 msgid "Made 1 Etherscan request"
 msgstr "已發起 1 次 Etherscan 請求"
+
+msgid "Chats"
+msgstr "對話"
 
 msgid "You've used {usageWarningPercent}% of your usage limit. <0>Redeem a code</0> to claim more."
 msgstr "你已使用 {usageWarningPercent}% 的用量額度。<0>兌換碼</0>可領取更多用量。"
@@ -982,6 +988,9 @@ msgstr "問問 Firefly AI"
 msgid "Couldn’t load price data for this token"
 msgstr "無法載入此代幣的價格資料"
 
+msgid "Expired"
+msgstr "已過期"
+
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
 msgstr "{0} 粉絲"
@@ -1060,6 +1069,9 @@ msgstr "已開啟 1 個網站預覽"
 
 msgid "Wallet Balance"
 msgstr "錢包餘額"
+
+msgid "Go to chat"
+msgstr "定位到對話"
 
 msgid "File is too large. The limit is 10 MB."
 msgstr "檔案過大，上限為 10 MB。"
@@ -1280,6 +1292,9 @@ msgstr "目前帳號暫無 AI 使用資格，請聯絡管理員申請加入白�
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "今天 TVL 漲幅最大的協議。"
+
+msgid "Files"
+msgstr "檔案"
 
 msgid "Glob"
 msgstr "Glob"

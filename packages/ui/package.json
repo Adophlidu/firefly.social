@@ -44,6 +44,10 @@
             "types": "./src/gifPickerTypes.ts",
             "import": "./src/gifPickerTypes.ts"
         },
+        "./useChatHistoryFiles": {
+            "types": "./src/useChatHistoryFiles.ts",
+            "import": "./src/useChatHistoryFiles.ts"
+        },
         "./useGifPickerQuery": {
             "types": "./src/useGifPickerQuery.ts",
             "import": "./src/useGifPickerQuery.ts"
@@ -127,6 +131,10 @@
         "./sandboxPreview": {
             "types": "./src/sandboxPreview.ts",
             "import": "./src/sandboxPreview.ts"
+        },
+        "./sandboxFiles": {
+            "types": "./src/sandboxFiles.ts",
+            "import": "./src/sandboxFiles.ts"
         },
         "./searchCitations": {
             "types": "./src/searchCitations.ts",
