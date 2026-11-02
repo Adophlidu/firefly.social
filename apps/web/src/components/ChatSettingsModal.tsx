@@ -1,6 +1,5 @@
 'use client';
 
-import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { Locale, type ThemeMode } from '@dimensiondev/enums';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { useInterval } from '@dimensiondev/hooks/useInterval';
@@ -23,11 +22,7 @@ import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Switch } from '@dimensiondev/ui/Switch';
-import {
-    type ChatDefaultModel,
-    type ChatToolCallDisplay,
-    writeChatPreferences,
-} from '@dimensiondev/utils/chatPreferences';
+import { type ChatToolCallDisplay, writeChatPreferences } from '@dimensiondev/utils/chatPreferences';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
@@ -225,48 +220,6 @@ const GeneralSettings = memo(function GeneralSettings() {
                         }}
                     />
                 </ChatSettingsRow>
-                {/* The composer model picker stays off in production; elsewhere a preference gates it. */}
-                {IS_PRODUCTION ? null : (
-                    <>
-                        <ChatSettingsRow
-                            label={<Trans>Model selector</Trans>}
-                            description={<Trans>Show the model picker under the message box.</Trans>}
-                        >
-                            <Switch
-                                aria-label={t`Model selector`}
-                                checked={preferences.showModelSelector}
-                                onChange={(showModelSelector) => writeChatPreferences({ showModelSelector })}
-                            />
-                        </ChatSettingsRow>
-                        <ChatSettingsRow
-                            label={<Trans>Default model</Trans>}
-                            description={<Trans>The model new chats start with.</Trans>}
-                        >
-                            <SettingsSelect<ChatDefaultModel>
-                                label={t`Default model`}
-                                value={preferences.defaultModel}
-                                options={[
-                                    {
-                                        value: 'smart',
-                                        label: <Trans>Smart</Trans>,
-                                        description: <Trans>Most capable</Trans>,
-                                    },
-                                    {
-                                        value: 'balanced',
-                                        label: <Trans>Balanced</Trans>,
-                                        description: <Trans>Speed and quality</Trans>,
-                                    },
-                                    {
-                                        value: 'flash',
-                                        label: <Trans>Flash</Trans>,
-                                        description: <Trans>Fastest responses</Trans>,
-                                    },
-                                ]}
-                                onChange={(defaultModel) => writeChatPreferences({ defaultModel })}
-                            />
-                        </ChatSettingsRow>
-                    </>
-                )}
                 <ChatSettingsRow
                     label={<Trans>Follow-up suggestions</Trans>}
                     description={<Trans>Suggest what to ask next under each reply.</Trans>}

@@ -99,7 +99,7 @@ const MemoryAgentInput = memo(function MemoryAgentInput({
     return (
         <div className="shrink-0 border-t border-line bg-primaryBottom pt-3">
             <div
-                className={cn('flex items-end gap-2 rounded-2xl border border-line bg-lightBg px-3 py-2', {
+                className={cn('flex items-end gap-2 rounded-2xl bg-lightBg px-3 py-2', {
                     'opacity-80': busy,
                 })}
             >
@@ -180,7 +180,7 @@ const MemoryDetail = memo(function MemoryDetail({ memory, onBack }: { memory: Ch
     const { refetch } = useChatMemories(true);
 
     return (
-        <div className="flex min-h-0 flex-1 flex-col">
+        <div className="flex h-full min-h-0 flex-col">
             <div className="flex shrink-0 items-center justify-between gap-3">
                 <div className="-ml-2 flex min-w-0 items-center gap-1">
                     <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={onBack} />
@@ -235,7 +235,7 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
     }
 
     return (
-        <div className="flex min-h-0 flex-1 flex-col">
+        <div className="flex h-full min-h-0 flex-col">
             <div className="shrink-0">
                 <div className="flex items-center justify-between gap-4">
                     <h3 className="text-base font-bold text-main">

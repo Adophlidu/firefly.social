@@ -129,16 +129,12 @@ describe('ChatSettingsModal', () => {
         fireEvent.click(screen.getByRole('switch', { name: 'Send with Enter' }));
         expect(screen.getByText('⌘/Ctrl+Enter sends, Enter adds a new line.')).toBeTruthy();
 
-        // Outside production the model picker preference is present and off by default.
-        const modelSelector = screen.getByRole('switch', { name: 'Model selector' });
-        expect(modelSelector.getAttribute('aria-checked')).toBe('false');
-        fireEvent.click(modelSelector);
-        expect(readChatPreferences().showModelSelector).toBe(true);
+        expect(screen.queryByText('Model selector')).toBeNull();
+        expect(screen.queryByText('Default model')).toBeNull();
 
         expect(JSON.parse(localStorage.getItem(CHAT_PREFERENCES_STORAGE_KEY) ?? '')).toMatchObject({
             enterToSend: false,
             replyNotifications: false,
-            showModelSelector: true,
         });
     });
 
