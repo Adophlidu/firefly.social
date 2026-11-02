@@ -1524,8 +1524,8 @@ msgstr "清空"
 msgid "Running command"
 msgstr "正在运行命令"
 
-msgid "You can attach up to 4 files."
-msgstr "最多可添加 4 个文件。"
+msgid "You can attach up to 10 files."
+msgstr "最多可添加 10 个文件。"
 
 msgid "Continue"
 msgstr "继续"

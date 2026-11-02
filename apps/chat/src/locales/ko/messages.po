@@ -1524,8 +1524,8 @@ msgstr "지우기"
 msgid "Running command"
 msgstr "명령 실행 중"
 
-msgid "You can attach up to 4 files."
-msgstr "파일은 최대 4개까지 첨부할 수 있습니다."
+msgid "You can attach up to 10 files."
+msgstr "파일은 최대 10개까지 첨부할 수 있습니다."
 
 msgid "Continue"
 msgstr "계속"

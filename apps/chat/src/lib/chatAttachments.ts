@@ -1,7 +1,7 @@
 import { compressImage } from '@dimensiondev/utils/compressImage';
 import { createDataUrlFilePart, type SendTurnInput } from 'eve/client';
 
-export const MAX_CHAT_ATTACHMENTS = 4;
+export const MAX_CHAT_ATTACHMENTS = 10;
 // Applies to the picked file; non-image files go out as-is, base64 in the turn request.
 const MAX_CHAT_ATTACHMENT_BYTES = 10 * 1024 * 1024;
 const MAX_CHAT_IMAGE_ENCODED_BYTES = 4 * 1024 * 1024;

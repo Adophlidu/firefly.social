@@ -1538,8 +1538,8 @@ msgstr "Clear"
 msgid "Running command"
 msgstr "Running command"
 
-msgid "You can attach up to 4 files."
-msgstr "You can attach up to 4 files."
+msgid "You can attach up to 10 files."
+msgstr "You can attach up to 10 files."
 
 msgid "Continue"
 msgstr "Continue"

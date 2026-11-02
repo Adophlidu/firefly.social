@@ -86,7 +86,7 @@ describe('buildAttachmentUserContent', () => {
 });
 
 describe('limits', () => {
-    it('caps a turn at four attachments', () => {
-        expect(MAX_CHAT_ATTACHMENTS).toBe(4);
+    it('caps a turn at ten attachments', () => {
+        expect(MAX_CHAT_ATTACHMENTS).toBe(10);
     });
 });

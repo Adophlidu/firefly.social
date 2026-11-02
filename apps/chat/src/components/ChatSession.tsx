@@ -615,7 +615,7 @@ export function ChatSession({
         async (incoming: readonly File[]) => {
             for (const file of incoming) {
                 if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) {
-                    enqueueSnackbar(t`You can attach up to 4 files.`, { variant: 'info' });
+                    enqueueSnackbar(t`You can attach up to 10 files.`, { variant: 'info' });
                     break;
                 }
                 const result = await prepareChatAttachment(file);

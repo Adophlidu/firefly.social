@@ -1524,8 +1524,8 @@ msgstr "清除"
 msgid "Running command"
 msgstr "正在執行命令"
 
-msgid "You can attach up to 4 files."
-msgstr "最多可新增 4 個檔案。"
+msgid "You can attach up to 10 files."
+msgstr "最多可新增 10 個檔案。"
 
 msgid "Continue"
 msgstr "繼續"

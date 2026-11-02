@@ -1524,8 +1524,8 @@ msgstr "クリア"
 msgid "Running command"
 msgstr "コマンドを実行中"
 
-msgid "You can attach up to 4 files."
-msgstr "添付できるファイルは最大 4 個です。"
+msgid "You can attach up to 10 files."
+msgstr "添付できるファイルは最大 10 個です。"
 
 msgid "Continue"
 msgstr "続ける"

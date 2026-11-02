@@ -1539,8 +1539,8 @@ msgstr "Borrar"
 msgid "Running command"
 msgstr "Ejecutando comando"
 
-msgid "You can attach up to 4 files."
-msgstr "Puedes adjuntar hasta 4 archivos."
+msgid "You can attach up to 10 files."
+msgstr "Puedes adjuntar hasta 10 archivos."
 
 msgid "Continue"
 msgstr "Continuar"
