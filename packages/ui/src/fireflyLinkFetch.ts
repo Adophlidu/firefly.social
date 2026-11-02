@@ -1,4 +1,4 @@
-import { FIREFLY_ROOT_URL, SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
+import { FIREFLY_NITTER_URL, FIREFLY_ROOT_URL, IPFS_GATEWAY, SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 
 import { fetchArticleCard } from '#/articleCardFetch.js';
 import { fireflyLinkKey, type FireflyLinkTarget, shortAddress } from '#/fireflyLinkData.js';
@@ -9,6 +9,8 @@ import { fetchTransactionCard } from '#/transactionCardFetch.js';
 import { parseWalletProfileInfo } from '#/walletCardData.js';
 
 const BSKY_APPVIEW_URL = 'https://public.api.bsky.app';
+const LENS_API_URL = 'https://api.lens.xyz/graphql';
+const GROVE_STORAGE_URL = 'https://api.grove.storage';
 const EXCERPT_LENGTH = 80;
 
 /** Display data for a link chip, fetched from Firefly for the entity the URL names. */
@@ -71,6 +73,125 @@ async function fetchBskyProfile(handle: string, signal?: AbortSignal): Promise<F
     if (!isPlainObject(data)) return null;
     const name = str(data.handle) ?? handle;
     return { primary: str(data.displayName) ?? name, secondary: `@${name}`, image: httpsUrl(data.avatar) };
+}
+
+/** Nitter's `/pic/` proxy, as apps/web uses it: pbs.twimg.com blocks hotlinking from some origins. */
+function nitterPicUrl(value: unknown): string | undefined {
+    const pic = str(value)
+        ?.replace(/^https:\/\//, '')
+        .replace(/^pbs\.twimg\.com\//, '');
+    return pic ? `${FIREFLY_NITTER_URL}/pic/${encodeURIComponent(pic)}` : undefined;
+}
+
+function xUserDisplay(user: Record<string, unknown>, fallbackHandle?: string) {
+    const username = str(user.username) ?? fallbackHandle;
+    const name = str(user.fullname) ?? username;
+    return name ? { name, username, image: nitterPicUrl(user.userPic) } : null;
+}
+
+async function fetchXProfile(handle: string, signal?: AbortSignal): Promise<FireflyLinkDisplay | null> {
+    const url = new URL(`/api/${encodeURIComponent(handle.toLowerCase())}/profile`, FIREFLY_NITTER_URL);
+    const data = fireflyData(await getJson(url, signal));
+    const user = data && isPlainObject(data.user) ? xUserDisplay(data.user, handle) : null;
+    if (!user) return null;
+    return { primary: user.name, secondary: `@${user.username}`, image: user.image };
+}
+
+async function fetchXPost(id: string, signal?: AbortSignal): Promise<FireflyLinkDisplay | null> {
+    // Nitter ignores the screen name segment of a status route.
+    const url = new URL(`/api/web/status/${encodeURIComponent(id)}`, FIREFLY_NITTER_URL);
+    const data = fireflyData(await getJson(url, signal));
+    const tweet = data && isPlainObject(data.tweet) ? data.tweet : null;
+    if (!tweet || tweet.available === false) return null;
+    const user = isPlainObject(tweet.user) ? xUserDisplay(tweet.user) : null;
+    if (!user) return null;
+    return { primary: user.name, secondary: excerpt(tweet.text), image: user.image };
+}
+
+/** Lens metadata URIs (`lens://`, `ipfs://`) → https. */
+function lensImageUrl(value: unknown): string | undefined {
+    const uri = str(value);
+    if (!uri) return undefined;
+    if (uri.startsWith('lens://')) return `${GROVE_STORAGE_URL}/${uri.slice('lens://'.length)}`;
+    if (uri.startsWith('ipfs://')) return `${IPFS_GATEWAY}${uri.replace(/^ipfs:\/\/(ipfs\/)?/, '')}`;
+    return httpsUrl(uri);
+}
+
+async function lensQuery(
+    query: string,
+    variables: Record<string, unknown>,
+    signal?: AbortSignal,
+): Promise<Record<string, unknown> | null> {
+    const response = await fetch(LENS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, variables }),
+        signal,
+    });
+    if (!response.ok) throw new Error(`Link request failed (${response.status})`);
+    return fireflyData(await response.json());
+}
+
+const LENS_ACCOUNT_FIELDS = 'address username { localName } metadata { name picture }';
+
+function lensAccountDisplay(account: Record<string, unknown>) {
+    const username = isPlainObject(account.username) ? str(account.username.localName) : undefined;
+    const metadata = isPlainObject(account.metadata) ? account.metadata : {};
+    const address = str(account.address);
+    const name = str(metadata.name) ?? username ?? (address ? shortAddress(address) : undefined);
+    return name ? { name, username, image: lensImageUrl(metadata.picture) } : null;
+}
+
+async function fetchLensProfile(handle: string, signal?: AbortSignal): Promise<FireflyLinkDisplay | null> {
+    const request = /^0x[\da-f]{40}$/i.test(handle) ? { address: handle } : { username: { localName: handle } };
+    const data = await lensQuery(
+        `query FireflyLinkLensAccount($request: AccountRequest!) { account(request: $request) { ${LENS_ACCOUNT_FIELDS} } }`,
+        { request },
+        signal,
+    );
+    const account = data && isPlainObject(data.account) ? lensAccountDisplay(data.account) : null;
+    if (!account) return null;
+    return {
+        primary: account.name,
+        secondary: account.username ? `@${account.username}` : undefined,
+        image: account.image,
+    };
+}
+
+const LENS_CONTENT_TYPES = [
+    'TextOnlyMetadata',
+    'ArticleMetadata',
+    'ImageMetadata',
+    'VideoMetadata',
+    'AudioMetadata',
+    'LinkMetadata',
+];
+
+async function fetchLensPost(id: string, signal?: AbortSignal): Promise<FireflyLinkDisplay | null> {
+    const content = LENS_CONTENT_TYPES.map((type) => `... on ${type} { content }`).join(' ');
+    const data = await lensQuery(
+        `query FireflyLinkLensPost($request: PostRequest!) { post(request: $request) { ... on Post { author { ${LENS_ACCOUNT_FIELDS} } metadata { ${content} } } } }`,
+        { request: { post: id } },
+        signal,
+    );
+    const post = data && isPlainObject(data.post) ? data.post : null;
+    const author = post && isPlainObject(post.author) ? lensAccountDisplay(post.author) : null;
+    if (!post || !author) return null;
+    const metadata = isPlainObject(post.metadata) ? post.metadata : {};
+    return { primary: author.name, secondary: excerpt(metadata.content), image: author.image };
+}
+
+async function fetchLensGroup(address: string, signal?: AbortSignal): Promise<FireflyLinkDisplay | null> {
+    const data = await lensQuery(
+        'query FireflyLinkLensGroup($request: GroupRequest!) { group(request: $request) { metadata { name icon } } }',
+        { request: { group: address } },
+        signal,
+    );
+    const group = data && isPlainObject(data.group) ? data.group : null;
+    const metadata = group && isPlainObject(group.metadata) ? group.metadata : null;
+    const name = metadata ? str(metadata.name) : undefined;
+    if (!metadata || !name) return null;
+    return { primary: name, image: lensImageUrl(metadata.icon) };
 }
 
 async function fetchFarcasterPost(hash: string, signal?: AbortSignal): Promise<FireflyLinkDisplay | null> {
@@ -145,15 +266,19 @@ async function fetchFireflyLinkDisplay(
         case 'profile':
             if (target.source === 'farcaster') return fetchFarcasterProfile(target.handle, signal);
             if (target.source === 'bsky') return fetchBskyProfile(target.handle, signal);
-            // Lens and X have no anonymous Firefly lookup yet.
+            if (target.source === 'x') return fetchXProfile(target.handle, signal);
+            if (target.source === 'lens') return fetchLensProfile(target.handle, signal);
             return null;
         case 'post':
             if (target.source === 'farcaster') return fetchFarcasterPost(target.id, signal);
             if (target.source === 'bsky') return fetchBskyPost(target.id, signal);
+            if (target.source === 'x') return fetchXPost(target.id, signal);
+            if (target.source === 'lens') return fetchLensPost(target.id, signal);
             return null;
         case 'club':
             if (target.source === 'farcaster') return fetchFarcasterChannel(target.id, signal);
             if (target.source === 'bsky') return fetchBskyFeed(target.id, signal);
+            if (target.source === 'lens') return fetchLensGroup(target.id, signal);
             return null;
         case 'wallet':
             return fetchWallet(target.address, target.chain, signal);
