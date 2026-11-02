@@ -28,7 +28,6 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ClientError, type EveMessage, parseInputResponses } from 'eve/client';
 import { openConversationInputs, useEveAgent } from 'eve/react';
-import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
@@ -115,6 +114,8 @@ interface ChatSessionProps {
     initialData: ChatSessionHistory | null;
     /** Remount this blank chat when Next still thinks we are on `/`. */
     onResetBlankChat: () => void;
+    /** A blank chat got its id from the first stream; called before the URL mirrors it. */
+    onSessionAssigned: (sessionId: string) => void;
 }
 
 /**
@@ -122,10 +123,9 @@ interface ChatSessionProps {
  * `resume`: eve replays the stream from the saved cursor, follows a turn that
  * is still running, and settles straight to `ready` when the tail is idle.
  */
-export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSessionProps) {
+export function ChatSession({ sessionId, initialData, onResetBlankChat, onSessionAssigned }: ChatSessionProps) {
     const { t } = useLingui();
     const enqueueSnackbar = useEnqueueSnackbar();
-    const router = useRouter();
     const SESSION_COMMANDS: ChatCommand[] = [
         { name: 'new', description: t`Start a new chat` },
         { name: 'compact', description: t`Compact older conversation history` },
@@ -384,10 +384,11 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         if (!liveSessionId || liveSessionId === effectiveSessionId) return;
         setEffectiveSessionId(liveSessionId);
         setStoredModelId(liveSessionId, selectedModelId);
+        onSessionAssigned(liveSessionId);
         // Built from the basePath, not the current pathname: New chat leaves a
         // mirrored id in the address bar, and appending to it stacks ids.
         window.history.replaceState(null, '', `${CHAT_BASE_PATH}/${liveSessionId}`);
-    }, [sessionId, agent.session?.sessionId, effectiveSessionId, selectedModelId]);
+    }, [sessionId, agent.session?.sessionId, effectiveSessionId, selectedModelId, onSessionAssigned]);
 
     // Same reasoning as the effect above, but for the HOST's own top-level URL:
     // when embedded, that's the address bar the user actually refreshes, and
@@ -880,15 +881,16 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         if (isAlreadyBlankChat(sessionId, effectiveSessionId, hasMessages || displayError !== undefined)) return;
         requestHostCloseMediaViewer();
         requestHostNewChat();
-        // Session id was mirrored with replaceState, so Next still considers
-        // this the `/` route — push('/') is a no-op and would keep the live
-        // agent. Bump ChatPage's key instead so this remounts empty.
+        // Already a blank chat (its id at most mirrored into the URL): bump
+        // ChatPage's key so this remounts empty.
         if (sessionId === null) {
             window.history.replaceState(null, '', CHAT_BASE_PATH);
             onResetBlankChat();
             return;
         }
-        router.push('/');
+        // Not router.push('/'): the root layout is dynamic, so that waits on a
+        // server render. ChatPage follows the pathname and swaps in a blank chat.
+        window.history.pushState(null, '', CHAT_BASE_PATH);
     };
     handleNewSessionRef.current = handleNewSession;
 

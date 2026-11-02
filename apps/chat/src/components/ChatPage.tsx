@@ -4,7 +4,8 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NotFound } from '@dimensiondev/ui/NotFound';
 import { t } from '@lingui/core/macro';
 import NextLink from 'next/link.js';
-import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation.js';
+import { useEffect, useRef, useState } from 'react';
 
 import { ChatSession } from '#/components/ChatSession.js';
 import { type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
@@ -14,10 +15,6 @@ import { type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
 // interop shape, not the plain default export. Same pattern as apps/web's
 // src/esm/Link.ts.
 const Link = NextLink as unknown as typeof NextLink.default;
-
-interface ChatPageProps {
-    sessionId: string | null;
-}
 
 interface LoadedSession {
     sessionId: string | null;
@@ -33,18 +30,29 @@ interface LoadedSession {
  * switch threads), but `loaded` only swaps to the new pair once its fetch
  * resolves — so the previous conversation keeps rendering right up to the
  * atomic swap instead of the whole page dropping to a bare spinner.
+ *
+ * The thread comes from the pathname, not the route param: New chat and a
+ * brand-new chat's id mirror both use the raw History API (no server round
+ * trip), which Next syncs into `usePathname` but not into route params.
  */
-export function ChatPage({ sessionId }: ChatPageProps) {
+export function ChatPage() {
+    const sessionId = sessionIdFromPathname(usePathname());
     const [loaded, setLoaded] = useState<LoadedSession | null>(sessionId ? null : { sessionId: null, history: null });
     const [notFound, setNotFound] = useState(false);
     const [blankChatNonce, setBlankChatNonce] = useState(0);
+    // Id a blank chat got from its first stream; the URL mirrors it, but that
+    // live ChatSession is already showing the thread and must not remount.
+    const adoptedSessionIdRef = useRef<string | null>(null);
 
     useEffect(() => {
         if (!sessionId) {
-            setLoaded({ sessionId: null, history: null });
+            adoptedSessionIdRef.current = null;
+            setLoaded((prev) => (prev && prev.sessionId === null ? prev : { sessionId: null, history: null }));
             setNotFound(false);
             return;
         }
+        if (sessionId === adoptedSessionIdRef.current) return;
+        adoptedSessionIdRef.current = null;
         let cancelled = false;
         setNotFound(false);
         getSessionHistory(sessionId)
@@ -79,6 +87,9 @@ export function ChatPage({ sessionId }: ChatPageProps) {
                     sessionId={loaded.sessionId}
                     initialData={loaded.history}
                     onResetBlankChat={() => setBlankChatNonce((n) => n + 1)}
+                    onSessionAssigned={(id) => {
+                        adoptedSessionIdRef.current = id;
+                    }}
                 />
             ) : (
                 <div className="flex size-full items-center justify-center">
@@ -87,4 +98,9 @@ export function ChatPage({ sessionId }: ChatPageProps) {
             )}
         </div>
     );
+}
+
+/** `usePathname` omits the basePath: `/` is a blank chat, `/<id>` a thread. */
+function sessionIdFromPathname(pathname: string): string | null {
+    return pathname.split('/')[1] || null;
 }
