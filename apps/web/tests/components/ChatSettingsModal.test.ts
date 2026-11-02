@@ -127,7 +127,9 @@ describe('ChatSettingsModal', () => {
         expect(screen.getByRole('switch', { name: 'Reply notifications' }).getAttribute('aria-checked')).toBe('false');
 
         fireEvent.click(screen.getByRole('switch', { name: 'Send with Enter' }));
-        expect(screen.getByText('⌘/Ctrl+Enter sends, Enter adds a new line.')).toBeTruthy();
+        expect(screen.getByText('⌘/Ctrl+Enter').parentElement?.textContent).toBe(
+            '⌘/Ctrl+Enter sends, Enter adds a new line.',
+        );
 
         expect(screen.queryByText('Model selector')).toBeNull();
         expect(screen.queryByText('Default model')).toBeNull();
