@@ -1,7 +1,7 @@
 'use client';
 
+import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
-import { FeatherIcon } from '@dimensiondev/icons/FeatherIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -134,7 +134,7 @@ const MemoryAgentInput = memo(function MemoryAgentInput({
                     className="max-h-28 min-h-6 flex-1 resize-none border-0 bg-transparent px-0 py-1.5 text-sm text-main outline-none placeholder:text-third focus:ring-0 disabled:cursor-not-allowed"
                 />
                 <IconButton
-                    icon={FeatherIcon}
+                    icon={ArrowUpIcon}
                     label={busy ? t`Updating memory` : t`Send`}
                     size="md"
                     shape="circle"

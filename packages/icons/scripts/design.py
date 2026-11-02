@@ -172,20 +172,6 @@ def _():
     ]
 
 
-@icon('feather', 'actions', ['quill', 'pen', 'write', 'compose', 'ink'])
-def _():
-    # Quill: curved leaf vane with one barb split, spine running past the vane into
-    # a bare shaft. Drawn upright, then rotated 45° so the nib points bottom-left.
-    vane = (
-        'M12 1C15.9 3.4 17 7.9 15.8 11.6L13.3 12.2L15.2 13.7C14.6 15.6 13.5 16.8 12 17.6'
-        'C10.2 16.2 9.4 13.6 9.4 10.6L11.1 9.3L9.6 7.9C9.9 5.1 10.8 2.8 12 1Z'
-    )
-    return [
-        shape(rotate_path(vane, 45)),
-        mark(rotate_path('M12 4.5V23', 45)),
-    ]
-
-
 @icon('loader', 'status', ['loading', 'spinner'])
 def _():
     return [mark('M12 3A9 9 0 1 1 3 12')]

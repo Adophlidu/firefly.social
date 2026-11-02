@@ -99,11 +99,6 @@
         "category": "actions",
         "keywords": ["compose", "write", "pencil"]
     },
-    "feather": {
-        "source": "firefly",
-        "category": "actions",
-        "keywords": ["quill", "pen", "write", "compose", "ink"]
-    },
     "loader": {
         "source": "firefly",
         "category": "status",
