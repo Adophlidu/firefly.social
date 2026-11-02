@@ -12,6 +12,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
+import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { downloadChatMemoriesZip } from '#/helpers/exportChatMemories.js';
 import { type ChatMemoryTagGroup, groupChatMemories, summarizeMemoryTagValues } from '#/helpers/groupChatMemories.js';
 import { memoryCategoryLabel, memoryTagLabel } from '#/helpers/memoryLabels.js';
@@ -164,8 +165,23 @@ const MemoryListRow = memo(function MemoryListRow({
     const { busy, error, run } = useMemoryMutation();
     const relative = formatRelativeTime(updatedAt) || updatedAt;
 
+    const confirmDelete = async () => {
+        const confirmed = await openAndWaitForCloseConfirmModal({
+            title: <Trans>Delete memory “{title}”?</Trans>,
+            content: (
+                <p className="text-medium text-main">
+                    <Trans>Firefly AI will forget this memory. This can&apos;t be undone.</Trans>
+                </p>
+            ),
+            variant: 'danger',
+            enableCancelButton: true,
+            confirmButtonText: <Trans>Delete</Trans>,
+        });
+        if (confirmed) await run(onDelete);
+    };
+
     return (
-        <li className="-mx-3 flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 hover:bg-lightBg">
+        <li className="flex min-h-12 items-center gap-3 py-2">
             <div className="flex min-w-0 flex-1 items-center gap-3">
                 <span className="w-36 shrink-0 truncate text-sm font-medium text-main" title={title}>
                     {title}
@@ -182,7 +198,7 @@ const MemoryListRow = memo(function MemoryListRow({
                 label={t`Delete`}
                 className="shrink-0 text-second"
                 loading={busy}
-                onClick={() => void run(onDelete)}
+                onClick={() => void confirmDelete()}
             />
             {error ? (
                 <span className="sr-only" role="alert">
@@ -262,7 +278,7 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
             ) : (
                 <>
                     <div className="min-h-0 flex-1 overflow-y-auto">
-                        <div className="border-t border-line">
+                        <div className="mt-4 border-t border-line">
                             <ChatSettingsRow
                                 label={<Trans>Export memory</Trans>}
                                 description={<Trans>Download your memory as a .zip of Markdown files.</Trans>}

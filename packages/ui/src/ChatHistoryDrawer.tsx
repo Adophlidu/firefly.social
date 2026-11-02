@@ -199,7 +199,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                         leaveTo="translate-x-full"
                     >
                         <Dialog.Panel className="border-line bg-primaryBottom flex h-full w-[420px] flex-col border-l md:min-w-[420px]">
-                            <div className="border-line flex items-center gap-4 border-b p-4 md:px-6">
+                            <div className="flex items-center gap-4 p-4 md:px-6">
                                 <Tooltip content={t`Close`} placement="bottom">
                                     <IconButton
                                         icon={CloseIcon}

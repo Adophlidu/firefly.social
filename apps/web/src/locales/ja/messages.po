@@ -1286,6 +1286,9 @@ msgstr "{0} のチャンネルをミュートしました"
 msgid "Search Tweets"
 msgstr "ツイートを検索"
 
+msgid "Delete memory “{title}”?"
+msgstr "メモリ「{title}」を削除しますか？"
+
 msgid "[Video]"
 msgstr "[動画]"
 
@@ -7121,6 +7124,9 @@ msgstr "ラウンド合計"
 
 msgid "Show more tokens"
 msgstr "もっとトークンを表示"
+
+msgid "Firefly AI will forget this memory. This can't be undone."
+msgstr "Firefly AI はこのメモリを忘れます。この操作は元に戻せません。"
 
 msgid "<0>You</0> recasted"
 msgstr "<0>あなた</0>がリキャストしました"

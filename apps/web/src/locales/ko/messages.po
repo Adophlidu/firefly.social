@@ -1286,6 +1286,9 @@ msgstr "{0} 숨겨진 채널"
 msgid "Search Tweets"
 msgstr "트윗 검색"
 
+msgid "Delete memory “{title}”?"
+msgstr "메모리 “{title}”을(를) 삭제할까요?"
+
 msgid "[Video]"
 msgstr "[동영상]"
 
@@ -7121,6 +7124,9 @@ msgstr "라운드 합계"
 
 msgid "Show more tokens"
 msgstr "더 많은 토큰 표시"
+
+msgid "Firefly AI will forget this memory. This can't be undone."
+msgstr "Firefly AI가 이 메모리를 잊게 됩니다. 이 작업은 되돌릴 수 없습니다."
 
 msgid "<0>You</0> recasted"
 msgstr "<0>회원님</0>이 리캐스트함"

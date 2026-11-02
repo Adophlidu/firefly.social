@@ -1,6 +1,6 @@
 'use client';
 
-import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
+import { ArrowUpRightIcon } from '@dimensiondev/icons/ArrowUpRightIcon';
 import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
 import { EyeIcon } from '@dimensiondev/icons/EyeIcon';
 import { cn } from '@dimensiondev/utils/cn';
@@ -70,7 +70,7 @@ export const ChatHistoryFileRow = memo(function ChatHistoryFileRow({
             </span>
             <span className="flex shrink-0 items-center">
                 <IconButton
-                    icon={ChatIcon}
+                    icon={ArrowUpRightIcon}
                     label={t`Go to chat`}
                     size="sm"
                     shape="circle"

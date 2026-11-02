@@ -1286,6 +1286,9 @@ msgstr "{0} 已隐藏圈子"
 msgid "Search Tweets"
 msgstr "搜索推文"
 
+msgid "Delete memory “{title}”?"
+msgstr "删除记忆“{title}”？"
+
 msgid "[Video]"
 msgstr "[视频]"
 
@@ -7121,6 +7124,9 @@ msgstr "回合总数"
 
 msgid "Show more tokens"
 msgstr "展示更多代币"
+
+msgid "Firefly AI will forget this memory. This can't be undone."
+msgstr "Firefly AI 将忘记这条记忆。此操作无法撤销。"
 
 msgid "<0>You</0> recasted"
 msgstr "<0>你</0> 转发了"

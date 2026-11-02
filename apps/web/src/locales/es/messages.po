@@ -1296,6 +1296,9 @@ msgstr "{0} canales silenciados"
 msgid "Search Tweets"
 msgstr "Buscar tweets"
 
+msgid "Delete memory “{title}”?"
+msgstr "¿Eliminar la memoria “{title}”?"
+
 msgid "[Video]"
 msgstr "[Vídeo]"
 
@@ -7162,6 +7165,9 @@ msgstr "Total de rondas"
 
 msgid "Show more tokens"
 msgstr "Mostrar más tokens"
+
+msgid "Firefly AI will forget this memory. This can't be undone."
+msgstr "Firefly AI olvidará esta memoria. Esta acción no se puede deshacer."
 
 msgid "<0>You</0> recasted"
 msgstr "<0>Tú</0> recompartiste"

@@ -1295,6 +1295,9 @@ msgstr "{0} muted channels"
 msgid "Search Tweets"
 msgstr "Search Tweets"
 
+msgid "Delete memory “{title}”?"
+msgstr "Delete memory “{title}”?"
+
 msgid "[Video]"
 msgstr "[Video]"
 
@@ -7161,6 +7164,9 @@ msgstr "Round Total"
 
 msgid "Show more tokens"
 msgstr "Show more tokens"
+
+msgid "Firefly AI will forget this memory. This can't be undone."
+msgstr "Firefly AI will forget this memory. This can't be undone."
 
 msgid "<0>You</0> recasted"
 msgstr "<0>You</0> recasted"
