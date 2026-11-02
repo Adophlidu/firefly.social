@@ -77,7 +77,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     hideActivityChrome = false,
 }: AssistantMessageProps) {
     const isStreaming = message.metadata?.status === 'streaming';
-    const { followupSuggestions: showFollowups } = useChatPreferences();
+    const { followupSuggestions: showFollowups, toolCallDisplay } = useChatPreferences();
     const followupSuggestions = useFollowupSuggestions(
         sessionId,
         message.id,
@@ -136,6 +136,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             renderClientTool={renderClientTool}
             renderPreviewCard={renderPreviewCard}
             hideActivityChrome={hideActivityChrome}
+            toolCallDisplay={toolCallDisplay}
         />
     );
 }, assistantMessagePropsAreEqual);

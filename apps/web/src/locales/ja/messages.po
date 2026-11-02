@@ -169,6 +169,9 @@ msgstr "{marketDisplayName} のピン留めを解除"
 msgid "Communities"
 msgstr "コミュニティ"
 
+msgid "How tool calls show while a reply is working."
+msgstr "返信の作成中にツール呼び出しをどう表示するか。"
+
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "ブックマークの削除に失敗しました。{0}"
@@ -1618,6 +1621,9 @@ msgstr "価格・変動率（24時間）"
 msgid "GIF source not supported. Supported sources: {0}"
 msgstr "この GIF ソースはサポートされていません。サポートされているソース: {0}"
 
+msgid "Roll the latest tool call in one line"
+msgstr "最新のツール呼び出しを1行でスクロール表示"
+
 msgid "Game Lines"
 msgstr "ゲームライン"
 
@@ -3059,6 +3065,9 @@ msgstr "トークン取引の回数に制限があります。詐欺トークン
 msgid "Time Limit"
 msgstr "時間制限"
 
+msgid "Show every tool call inline"
+msgstr "すべてのツール呼び出しを並べて表示"
+
 msgid "Post removed from your Bookmarks"
 msgstr "投稿がブックマークから削除されました"
 
@@ -4494,6 +4503,9 @@ msgstr "価格が{0}を上回る"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "ロングとショートのポジション間で支払われる現在の1時間あたりのファンディングレートです。"
 
+msgid "Feedback window"
+msgstr "フィードバックウィンドウ"
+
 msgid "Vote"
 msgstr "投票"
 
@@ -4661,6 +4673,9 @@ msgstr "パスワードの検証に失敗しました。"
 
 msgid "Any Player Rampage"
 msgstr "いずれかの選手がランページ"
+
+msgid "Tool call display"
+msgstr "ツール呼び出しの表示"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -5528,6 +5543,9 @@ msgstr "建玉"
 
 msgid "Ends in Daytime"
 msgstr "昼に終了"
+
+msgid "Expanded"
+msgstr "展開"
 
 msgid "Dark"
 msgstr "ダーク"

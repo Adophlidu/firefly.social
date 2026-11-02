@@ -1,5 +1,6 @@
 'use client';
 
+import type { ChatToolCallDisplay } from '@dimensiondev/utils/chatPreferences';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useMemo } from 'react';
 
@@ -15,8 +16,16 @@ import { ReasoningMarkdown } from '#/ReasoningMarkdown.js';
 import { isQuestionInputPart } from '#/resolveInputAnswer.js';
 import { citationTurnsFromParts, rewriteSearchCitations } from '#/searchCitations.js';
 import { ToolCallCard } from '#/ToolCallCard.js';
+import { ToolFeedbackWindow } from '#/ToolFeedbackWindow.js';
 import { TurnActivityGroupRow, TurnActivityRow } from '#/TurnActivityGroup.js';
-import { type ActivityGroup, buildTurnTimeline, isToolSubgroup, type WorkedItem } from '#/turnTimeline.js';
+import {
+    type ActivityGroup,
+    buildTurnTimeline,
+    featuredToolPart,
+    isToolSubgroup,
+    type TimelineNode,
+    type WorkedItem,
+} from '#/turnTimeline.js';
 
 export interface AssistantMessageProps {
     message: ChatMessage;
@@ -52,6 +61,8 @@ export interface AssistantMessageProps {
      * reply text (and any embedded client-tool cards in markdown) remain.
      */
     hideActivityChrome?: boolean;
+    /** `window` rolls a live tool-call run through a one-line window until it folds into Worked. */
+    toolCallDisplay?: ChatToolCallDisplay;
 }
 
 function workedParts(items: readonly WorkedItem[]): ChatMessagePart[] {
@@ -84,7 +95,8 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.renderPreviewButton !== next.renderPreviewButton ||
         prev.renderPreviewTrailing !== next.renderPreviewTrailing ||
         prev.renderPreviewCard !== next.renderPreviewCard ||
-        prev.hideActivityChrome !== next.hideActivityChrome
+        prev.hideActivityChrome !== next.hideActivityChrome ||
+        prev.toolCallDisplay !== next.toolCallDisplay
     ) {
         return false;
     }
@@ -126,6 +138,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     renderPreviewTrailing,
     renderPreviewCard,
     hideActivityChrome = false,
+    toolCallDisplay = 'expanded',
 }: AssistantMessageProps) {
     const { t } = useLingui();
     const isStreaming = message.metadata?.status === 'streaming';
@@ -249,51 +262,91 @@ export const AssistantMessage = memo(function AssistantMessage({
         });
     };
 
+    const renderNode = (node: TimelineNode, nodeIndex: number): ReactNode => {
+        switch (node.type) {
+            case 'standalone':
+                if (node.part.type === 'text' && previewCard && !previewCardPlaced) {
+                    previewCardPlaced = true;
+                    return (
+                        <div key={node.index} className="flex flex-col gap-4">
+                            {renderStandalone(node.part, node.index)}
+                            {previewCard}
+                        </div>
+                    );
+                }
+                return renderStandalone(node.part, node.index);
+            case 'group':
+                if (hideActivityChrome) return null;
+                return renderGrouped(node.group, `group:${nodeIndex}`, {
+                    defaultExpanded: node.group.kind === 'think' ? isStreaming : undefined,
+                    trailing: renderPreviewTrailing?.(node.group.parts.map(({ part }) => part)),
+                });
+            case 'worked':
+                if (hideActivityChrome) return null;
+                return (
+                    <TurnActivityRow
+                        key={`worked:${nodeIndex}`}
+                        kind="worked"
+                        running={node.running}
+                        count={workedCount(node.items)}
+                        fileCount={0}
+                        thinkEffort={null}
+                        durationMs={node.durationMs}
+                        startMs={node.startMs}
+                        trailing={renderPreviewTrailing?.(workedParts(node.items))}
+                    >
+                        {node.items.map((item, itemIndex) => renderWorkedItem(item, itemIndex))}
+                    </TurnActivityRow>
+                );
+            default: {
+                const _exhaustive: never = node;
+                return _exhaustive;
+            }
+        }
+    };
+
+    // Window mode: a still-open run shows only its newest call until it folds into Worked.
+    const renderTimeline = (): ReactNode[] => {
+        const rendered: ReactNode[] = [];
+        let liveNodes: Array<[TimelineNode, number]> = [];
+        const flushLive = () => {
+            if (liveNodes.length === 0) return;
+            const parts = liveNodes.flatMap(([node]) =>
+                node.type === 'group' ? node.group.parts : node.type === 'standalone' ? [node] : [],
+            );
+            const featured = featuredToolPart(parts);
+            if (featured && !hideActivityChrome) {
+                rendered.push(
+                    <ToolFeedbackWindow
+                        key={`tool-window:${liveNodes[0]![1]}`}
+                        part={featured.part}
+                        interactive={interactive}
+                        isStreaming={isStreaming}
+                        previousFileContent={priorFileContent(featured.part, featured.index)}
+                        onRespond={onRespond}
+                    />,
+                );
+            } else {
+                for (const [node, nodeIndex] of liveNodes) rendered.push(renderNode(node, nodeIndex));
+            }
+            liveNodes = [];
+        };
+        for (const [nodeIndex, node] of timeline.entries()) {
+            if (toolCallDisplay === 'window' && node.type !== 'worked' && node.live) {
+                liveNodes.push([node, nodeIndex]);
+                continue;
+            }
+            flushLive();
+            rendered.push(renderNode(node, nodeIndex));
+        }
+        flushLive();
+        return rendered;
+    };
+
     return (
         <div className="text-main flex w-full min-w-0 flex-col text-base leading-7">
             <div className="flex flex-col gap-4">
-                {timeline.map((node, nodeIndex) => {
-                    switch (node.type) {
-                        case 'standalone':
-                            if (node.part.type === 'text' && previewCard && !previewCardPlaced) {
-                                previewCardPlaced = true;
-                                return (
-                                    <div key={node.index} className="flex flex-col gap-4">
-                                        {renderStandalone(node.part, node.index)}
-                                        {previewCard}
-                                    </div>
-                                );
-                            }
-                            return renderStandalone(node.part, node.index);
-                        case 'group':
-                            if (hideActivityChrome) return null;
-                            return renderGrouped(node.group, `group:${nodeIndex}`, {
-                                defaultExpanded: node.group.kind === 'think' ? isStreaming : undefined,
-                                trailing: renderPreviewTrailing?.(node.group.parts.map(({ part }) => part)),
-                            });
-                        case 'worked':
-                            if (hideActivityChrome) return null;
-                            return (
-                                <TurnActivityRow
-                                    key={`worked:${nodeIndex}`}
-                                    kind="worked"
-                                    running={node.running}
-                                    count={workedCount(node.items)}
-                                    fileCount={0}
-                                    thinkEffort={null}
-                                    durationMs={node.durationMs}
-                                    startMs={node.startMs}
-                                    trailing={renderPreviewTrailing?.(workedParts(node.items))}
-                                >
-                                    {node.items.map((item, itemIndex) => renderWorkedItem(item, itemIndex))}
-                                </TurnActivityRow>
-                            );
-                        default: {
-                            const _exhaustive: never = node;
-                            return _exhaustive;
-                        }
-                    }
-                })}
+                {renderTimeline()}
                 {!previewCardPlaced ? previewCard : null}
             </div>
             {!isStreaming ? (

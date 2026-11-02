@@ -40,11 +40,17 @@ describe('parseChatPreferences', () => {
             enterToSend: false,
             followupSuggestions: true,
             replyNotifications: true,
+            toolCallDisplay: 'expanded',
         });
     });
 
     it('rejects an unknown model tier', () => {
         expect(parseChatPreferences(JSON.stringify({ defaultModel: 'gpt-6' })).defaultModel).toBe('smart');
+    });
+
+    it('keeps a known tool call display and rejects an unknown one', () => {
+        expect(parseChatPreferences(JSON.stringify({ toolCallDisplay: 'window' })).toolCallDisplay).toBe('window');
+        expect(parseChatPreferences(JSON.stringify({ toolCallDisplay: 'grid' })).toolCallDisplay).toBe('expanded');
     });
 });
 

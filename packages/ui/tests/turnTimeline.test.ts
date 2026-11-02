@@ -587,6 +587,32 @@ describe('buildTurnTimeline', () => {
         expect(isToolSubgroup(nodes[0].group)).toBe(false);
     });
 
+    it('marks an open run live and drops the mark once it closes', () => {
+        const open = buildTurnTimeline(
+            assistant([
+                { type: 'reasoning', state: 'done', text: 'Look it up.' },
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                tool('bash', 'input-available', { toolCallId: 'b1' }),
+            ]),
+        );
+        expect(open.length).toBeGreaterThan(0);
+        expect(open.every((node) => node.type !== 'worked' && node.live)).toBe(true);
+
+        const closed = buildTurnTimeline(
+            assistant(
+                [
+                    { type: 'reasoning', state: 'done', text: 'Look it up.' },
+                    tool('grep', 'output-available', { toolCallId: 'g1' }),
+                    tool('bash', 'output-available', { toolCallId: 'b1' }),
+                    { type: 'text', state: 'done', text: 'Done.' },
+                ],
+                'complete',
+            ),
+        );
+        expect(closed.map((node) => node.type)).toEqual(['worked', 'standalone']);
+        expect(closed.some((node) => node.type !== 'worked' && node.live)).toBe(false);
+    });
+
     it('treats consecutive same-tool calls as a subgroup', () => {
         const nodes = buildTurnTimeline(
             assistant([

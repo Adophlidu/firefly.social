@@ -172,6 +172,9 @@ msgstr "Desanclar {marketDisplayName}"
 msgid "Communities"
 msgstr "Comunidades"
 
+msgid "How tool calls show while a reply is working."
+msgstr "Cómo se muestran las llamadas a herramientas mientras se genera una respuesta."
+
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "No se pudo eliminar de marcadores. {0}"
@@ -1628,6 +1631,9 @@ msgstr "Precio · Cambio(24h)"
 msgid "GIF source not supported. Supported sources: {0}"
 msgstr "Origen de GIF no compatible. Orígenes compatibles: {0}"
 
+msgid "Roll the latest tool call in one line"
+msgstr "Mostrar la última llamada a herramienta en una sola línea"
+
 msgid "Game Lines"
 msgstr "Líneas de Apuestas"
 
@@ -3076,6 +3082,9 @@ msgstr "El número de transacciones de tokens está limitado. El número de tran
 msgid "Time Limit"
 msgstr "Límite de Tiempo"
 
+msgid "Show every tool call inline"
+msgstr "Mostrar cada llamada a herramienta en línea"
+
 msgid "Post removed from your Bookmarks"
 msgstr "Publicación eliminada de tus Marcadores"
 
@@ -4523,6 +4532,9 @@ msgstr "Precio superior a {0}"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "La tasa de financiación horaria actual pagada entre las posiciones long y short."
 
+msgid "Feedback window"
+msgstr "Ventana de progreso"
+
 msgid "Vote"
 msgstr "Votar"
 
@@ -4692,6 +4704,9 @@ msgstr "No se pudo verificar la contraseña."
 
 msgid "Any Player Rampage"
 msgstr "Cualquier jugador hace Rampage"
+
+msgid "Tool call display"
+msgstr "Visualización de llamadas a herramientas"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -5565,6 +5580,9 @@ msgstr "Interés Abierto"
 
 msgid "Ends in Daytime"
 msgstr "Termina de día"
+
+msgid "Expanded"
+msgstr "Expandido"
 
 msgid "Dark"
 msgstr "Oscuro"

@@ -62,8 +62,8 @@ export type TimelineNode =
           readonly durationMs: number | undefined;
           readonly startMs: number | undefined;
       }
-    | { readonly type: 'group'; readonly group: ActivityGroup }
-    | { readonly type: 'standalone'; readonly index: number; readonly part: ChatMessagePart };
+    | { readonly type: 'group'; readonly group: ActivityGroup; readonly live?: true }
+    | { readonly type: 'standalone'; readonly index: number; readonly part: ChatMessagePart; readonly live?: true };
 
 const EXPLORE_TOOLS = new Set(['grep', 'glob', 'web_search', 'web_fetch', 'read_file', 'image_context']);
 
@@ -188,7 +188,10 @@ export function buildTurnTimeline(
         if (closed && shouldWrapAsWorked(groups)) {
             nodes.push(toWorkedNode(groups.slice(), times, nowMs, turnId, turnSettled));
         } else {
-            for (const group of groups) nodes.push(...toGroupOrParts(group));
+            // An unclosed run may still wrap as Worked; `live` lets a host frame it until then.
+            for (const group of groups) {
+                for (const node of toGroupOrParts(group)) nodes.push(closed ? node : { ...node, live: true });
+            }
         }
         groups.length = 0;
     };

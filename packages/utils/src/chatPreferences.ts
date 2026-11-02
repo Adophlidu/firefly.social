@@ -7,6 +7,9 @@
 /** Model tier a new chat starts on; apps/chat maps it to its current backend model id. */
 export type ChatDefaultModel = 'smart' | 'balanced' | 'flash';
 
+/** How live tool calls show until the run folds into Worked: all inline, or the newest one in a one-line window. */
+export type ChatToolCallDisplay = 'expanded' | 'window';
+
 export interface ChatPreferences {
     defaultModel: ChatDefaultModel;
     /** Composer model picker; off by default even outside production. */
@@ -17,6 +20,7 @@ export interface ChatPreferences {
     enterToSend: boolean;
     /** In-app card when a reply settles while the user is elsewhere. */
     replyNotifications: boolean;
+    toolCallDisplay: ChatToolCallDisplay;
 }
 
 export const CHAT_PREFERENCES_STORAGE_KEY = 'firefly-chat:preferences';
@@ -30,9 +34,11 @@ export const DEFAULT_CHAT_PREFERENCES: Readonly<ChatPreferences> = Object.freeze
     followupSuggestions: true,
     enterToSend: true,
     replyNotifications: true,
+    toolCallDisplay: 'expanded',
 });
 
 const CHAT_DEFAULT_MODELS: readonly ChatDefaultModel[] = ['smart', 'balanced', 'flash'];
+const CHAT_TOOL_CALL_DISPLAYS: readonly ChatToolCallDisplay[] = ['expanded', 'window'];
 
 function resolveStorage(storage?: Storage): Storage | null {
     if (storage) return storage;
@@ -68,6 +74,9 @@ export function parseChatPreferences(raw: string | null | undefined): ChatPrefer
         followupSuggestions: pickBoolean('followupSuggestions'),
         enterToSend: pickBoolean('enterToSend'),
         replyNotifications: pickBoolean('replyNotifications'),
+        toolCallDisplay: CHAT_TOOL_CALL_DISPLAYS.includes(record.toolCallDisplay as ChatToolCallDisplay)
+            ? (record.toolCallDisplay as ChatToolCallDisplay)
+            : DEFAULT_CHAT_PREFERENCES.toolCallDisplay,
     };
 }
 

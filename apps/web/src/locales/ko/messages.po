@@ -169,6 +169,9 @@ msgstr "{marketDisplayName} 고정 해제"
 msgid "Communities"
 msgstr "커뮤니티"
 
+msgid "How tool calls show while a reply is working."
+msgstr "답변을 작성하는 동안 도구 호출을 표시하는 방식입니다."
+
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "북마크 삭제에 실패했습니다. {0}"
@@ -1618,6 +1621,9 @@ msgstr "가격 · 변동(24h)"
 msgid "GIF source not supported. Supported sources: {0}"
 msgstr "GIF 출처가 지원되지 않습니다. 지원되는 출처: {0}"
 
+msgid "Roll the latest tool call in one line"
+msgstr "최신 도구 호출을 한 줄로 순환 표시"
+
 msgid "Game Lines"
 msgstr "게임 라인"
 
@@ -3059,6 +3065,9 @@ msgstr "토큰 거래 횟수가 제한되어 있습니다. 사기 토큰의 거�
 msgid "Time Limit"
 msgstr "시간 제한"
 
+msgid "Show every tool call inline"
+msgstr "모든 도구 호출을 펼쳐서 표시"
+
 msgid "Post removed from your Bookmarks"
 msgstr "게시물이 북마크에서 제거되었습니다"
 
@@ -4494,6 +4503,9 @@ msgstr "가격이 {0} 초과"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "롱과 숏 포지션 간에 지급되는 현재 시간당 펀딩비율입니다."
 
+msgid "Feedback window"
+msgstr "피드백 창"
+
 msgid "Vote"
 msgstr "투표"
 
@@ -4661,6 +4673,9 @@ msgstr "비밀번호 확인에 실패했습니다."
 
 msgid "Any Player Rampage"
 msgstr "임의 선수 램페이지"
+
+msgid "Tool call display"
+msgstr "도구 호출 표시"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -5528,6 +5543,9 @@ msgstr "미결제약정"
 
 msgid "Ends in Daytime"
 msgstr "낮에 종료"
+
+msgid "Expanded"
+msgstr "펼치기"
 
 msgid "Dark"
 msgstr "다크"

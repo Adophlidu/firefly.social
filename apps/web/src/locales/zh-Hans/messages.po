@@ -169,6 +169,9 @@ msgstr "取消置顶 {marketDisplayName}"
 msgid "Communities"
 msgstr "社区"
 
+msgid "How tool calls show while a reply is working."
+msgstr "回复生成过程中工具调用的展示方式。"
+
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "删除收藏失败 {0}"
@@ -1618,6 +1621,9 @@ msgstr "价格 · 涨跌幅(24h)"
 msgid "GIF source not supported. Supported sources: {0}"
 msgstr "不支持GIF来源。支持来源：{0}"
 
+msgid "Roll the latest tool call in one line"
+msgstr "在一行内滚动展示最新的工具调用"
+
 msgid "Game Lines"
 msgstr "单局盘口"
 
@@ -3059,6 +3065,9 @@ msgstr "代表的交易次数受限。可疑代币的交易次数可能会被限
 msgid "Time Limit"
 msgstr "时间限制"
 
+msgid "Show every tool call inline"
+msgstr "平铺展示每一次工具调用"
+
 msgid "Post removed from your Bookmarks"
 msgstr "帖子已从收藏夹移除"
 
@@ -4494,6 +4503,9 @@ msgstr "价格高于 {0}"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "多空双方之间当前支付的每小时资金费率。"
 
+msgid "Feedback window"
+msgstr "反馈窗口"
+
 msgid "Vote"
 msgstr "投票"
 
@@ -4661,6 +4673,9 @@ msgstr "密码验证失败。"
 
 msgid "Any Player Rampage"
 msgstr "任意玩家狂暴"
+
+msgid "Tool call display"
+msgstr "工具调用展示方式"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -5528,6 +5543,9 @@ msgstr "未平仓权益"
 
 msgid "Ends in Daytime"
 msgstr "在白天结束"
+
+msgid "Expanded"
+msgstr "平铺展示"
 
 msgid "Dark"
 msgstr "深色"

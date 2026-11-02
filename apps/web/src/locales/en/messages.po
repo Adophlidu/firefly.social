@@ -171,6 +171,9 @@ msgstr "Unpin {marketDisplayName}"
 msgid "Communities"
 msgstr "Communities"
 
+msgid "How tool calls show while a reply is working."
+msgstr "How tool calls show while a reply is working."
+
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "Failed to remove from Bookmarks. {0}"
@@ -1627,6 +1630,9 @@ msgstr "Price · Change(24h)"
 msgid "GIF source not supported. Supported sources: {0}"
 msgstr "GIF source not supported. Supported sources: {0}"
 
+msgid "Roll the latest tool call in one line"
+msgstr "Roll the latest tool call in one line"
+
 msgid "Game Lines"
 msgstr "Game Lines"
 
@@ -3075,6 +3081,9 @@ msgstr "The number of token transactions is limited. The number of scam token tr
 msgid "Time Limit"
 msgstr "Time Limit"
 
+msgid "Show every tool call inline"
+msgstr "Show every tool call inline"
+
 msgid "Post removed from your Bookmarks"
 msgstr "Post removed from your Bookmarks"
 
@@ -4522,6 +4531,9 @@ msgstr "Price above {0}"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "The current hourly funding rate paid between long and short positions."
 
+msgid "Feedback window"
+msgstr "Feedback window"
+
 msgid "Vote"
 msgstr "Vote"
 
@@ -4691,6 +4703,9 @@ msgstr "Failed to verify password."
 
 msgid "Any Player Rampage"
 msgstr "Any Player Rampage"
+
+msgid "Tool call display"
+msgstr "Tool call display"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -5564,6 +5579,9 @@ msgstr "Open Interest"
 
 msgid "Ends in Daytime"
 msgstr "Ends in Daytime"
+
+msgid "Expanded"
+msgstr "Expanded"
 
 msgid "Dark"
 msgstr "Dark"
