@@ -157,7 +157,7 @@ msgid "View orders"
 msgstr "주문 보기"
 
 msgid "Tell Firefly what to remember"
-msgstr ""
+msgstr "Firefly에게 기억할 내용을 알려 주세요"
 
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
@@ -1033,6 +1033,9 @@ msgstr "TP/SL 수정"
 msgid "Sorry, the email you entered is invalid"
 msgstr "죄송합니다. 입력하신 이메일이 유효하지 않습니다"
 
+msgid "Interests"
+msgstr "관심사"
+
 msgid "No malicious mining activities found."
 msgstr "악성 채굴 활동이 발견되지 않았습니다."
 
@@ -1061,7 +1064,7 @@ msgid "Following on"
 msgstr "팔로우 중"
 
 msgid "Tell Firefly what to change"
-msgstr ""
+msgstr "Firefly에게 변경할 내용을 알려 주세요"
 
 msgid "Get Post"
 msgstr "게시물 가져오기"
@@ -2093,7 +2096,7 @@ msgid "Available Balance"
 msgstr "사용 가능 잔액"
 
 msgid "Last updated"
-msgstr ""
+msgstr "최근 업데이트"
 
 msgid "Follow @thefireflyapp on X"
 msgstr "X에서 @thefireflyapp 팔로우"
@@ -2120,7 +2123,7 @@ msgid "Multi-device login is required for schedule post. Set a 6-digit password 
 msgstr "예약 게시에는 다중 기기 로그인이 필요합니다. 신원 확인을 위해 6자리 비밀번호를 설정하세요."
 
 msgid "Memory is full. Delete one before adding another."
-msgstr ""
+msgstr "메모리가 가득 찼습니다. 추가하기 전에 하나를 삭제하세요."
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited 서포터"
@@ -2888,6 +2891,10 @@ msgstr "종료 주문이 제출되었습니다."
 
 msgid "Remove from Bookmarks"
 msgstr "북마크에서 제거"
+
+#. placeholder {0}: memory.tag
+msgid "{categoryLabel} · {0}"
+msgstr "{categoryLabel} · {0}"
 
 msgid "Article"
 msgstr "아티클"
@@ -4335,7 +4342,7 @@ msgid "Failed to connect on {source}"
 msgstr "{source}에서 연결에 실패했습니다"
 
 msgid "Could not update memory. Try again."
-msgstr ""
+msgstr "메모리를 업데이트할 수 없습니다. 다시 시도하세요."
 
 msgid "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 msgstr "럭키 드롭 발신자를 사용자 지정하세요: 소셜 계정 핸들 또는 지갑 중에서 선택하세요."
@@ -5916,7 +5923,7 @@ msgid "Mute {displayName}"
 msgstr "{displayName}님 숨기기"
 
 msgid "What Firefly AI remembers about you across conversations. Tell it what to remember below — changes apply from your next message."
-msgstr ""
+msgstr "Firefly AI가 대화를 넘어 당신에 대해 기억하는 내용입니다. 아래에 기억할 내용을 알려 주세요. 변경 사항은 다음 메시지부터 적용됩니다."
 
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes}바이트"
@@ -6386,7 +6393,7 @@ msgid "Account Connection"
 msgstr "계정 연결"
 
 msgid "Updating memory"
-msgstr ""
+msgstr "메모리 업데이트 중"
 
 msgid "Delete all chats"
 msgstr "모든 채팅 삭제"
@@ -7283,6 +7290,13 @@ msgstr "6시간"
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "이 지갑을 Firefly에서 연결 해제하시겠습니까?"
 
+#. placeholder {0}: group.memories.length
+#. placeholder {0}: memories.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+memory%7D+other+%7B%23+memories%7D%7D&pluralize_on=0
+msgid "# memory"
+msgid_plural "# memories"
+msgstr[0] "메모리 #개"
+
 msgid "Message"
 msgstr "메시지"
 
@@ -7591,7 +7605,7 @@ msgid "Feedback"
 msgstr "피드백"
 
 msgid "Updating memory…"
-msgstr ""
+msgstr "메모리 업데이트 중…"
 
 msgctxt "GIF category"
 msgid "Yes"

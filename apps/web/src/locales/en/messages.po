@@ -1039,6 +1039,9 @@ msgstr "Edit TP/SL"
 msgid "Sorry, the email you entered is invalid"
 msgstr "Sorry, the email you entered is invalid"
 
+msgid "Interests"
+msgstr "Interests"
+
 msgid "No malicious mining activities found."
 msgstr "No malicious mining activities found."
 
@@ -2903,6 +2906,10 @@ msgstr "Close orders submitted."
 
 msgid "Remove from Bookmarks"
 msgstr "Remove from Bookmarks"
+
+#. placeholder {0}: memory.tag
+msgid "{categoryLabel} · {0}"
+msgstr "{categoryLabel} · {0}"
 
 msgid "Article"
 msgstr "Article"
@@ -7323,6 +7330,14 @@ msgstr "6 hours"
 
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "Confirm to disconnect this wallet from Firefly?"
+
+#. placeholder {0}: group.memories.length
+#. placeholder {0}: memories.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+memory%7D+other+%7B%23+memories%7D%7D&pluralize_on=0
+msgid "# memory"
+msgid_plural "# memories"
+msgstr[0] "# memory"
+msgstr[1] "# memories"
 
 msgid "Message"
 msgstr "Message"

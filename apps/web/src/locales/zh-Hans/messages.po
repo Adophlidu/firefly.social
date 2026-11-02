@@ -157,7 +157,7 @@ msgid "View orders"
 msgstr "查看订单"
 
 msgid "Tell Firefly what to remember"
-msgstr ""
+msgstr "告诉 Firefly 要记住什么"
 
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
@@ -1033,6 +1033,9 @@ msgstr "编辑 TP/SL"
 msgid "Sorry, the email you entered is invalid"
 msgstr "抱歉，你输入的邮箱无效"
 
+msgid "Interests"
+msgstr "关注"
+
 msgid "No malicious mining activities found."
 msgstr "未发现恶意挖矿活动。"
 
@@ -1061,7 +1064,7 @@ msgid "Following on"
 msgstr "关注于"
 
 msgid "Tell Firefly what to change"
-msgstr ""
+msgstr "告诉 Firefly 要改什么"
 
 msgid "Get Post"
 msgstr "获取帖子"
@@ -2093,7 +2096,7 @@ msgid "Available Balance"
 msgstr "可用余额"
 
 msgid "Last updated"
-msgstr ""
+msgstr "最近更新"
 
 msgid "Follow @thefireflyapp on X"
 msgstr "在 X 上关注 @thefireflyapp"
@@ -2120,7 +2123,7 @@ msgid "Multi-device login is required for schedule post. Set a 6-digit password 
 msgstr "定时发布需启用多设备登录。请设置 6 位数字密码以验证身份。"
 
 msgid "Memory is full. Delete one before adding another."
-msgstr ""
+msgstr "记忆已满。请先删除一条再添加。"
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited 支持者"
@@ -2888,6 +2891,10 @@ msgstr "平仓订单已提交。"
 
 msgid "Remove from Bookmarks"
 msgstr "取消收藏"
+
+#. placeholder {0}: memory.tag
+msgid "{categoryLabel} · {0}"
+msgstr "{categoryLabel} · {0}"
 
 msgid "Article"
 msgstr "文章"
@@ -4335,7 +4342,7 @@ msgid "Failed to connect on {source}"
 msgstr "在 {source} 上连接失败。"
 
 msgid "Could not update memory. Try again."
-msgstr ""
+msgstr "无法更新记忆，请重试。"
 
 msgid "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 msgstr "自定义你的红包发送者名称：可选择你的社交账号或钱包地址。"
@@ -5916,7 +5923,7 @@ msgid "Mute {displayName}"
 msgstr "隐藏 {displayName}"
 
 msgid "What Firefly AI remembers about you across conversations. Tell it what to remember below — changes apply from your next message."
-msgstr ""
+msgstr "Firefly AI 在各次对话中对你的记忆。在下方告诉它要记住什么——更改将从你的下一条消息起生效。"
 
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} 字节"
@@ -6386,7 +6393,7 @@ msgid "Account Connection"
 msgstr "账户连接"
 
 msgid "Updating memory"
-msgstr ""
+msgstr "正在更新记忆"
 
 msgid "Delete all chats"
 msgstr "删除全部聊天"
@@ -7283,6 +7290,13 @@ msgstr "6 小时"
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "确认断开此钱包与 Firefly 社交图谱的绑定吗？"
 
+#. placeholder {0}: group.memories.length
+#. placeholder {0}: memories.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+memory%7D+other+%7B%23+memories%7D%7D&pluralize_on=0
+msgid "# memory"
+msgid_plural "# memories"
+msgstr[0] "# 条记忆"
+
 msgid "Message"
 msgstr "信息"
 
@@ -7591,7 +7605,7 @@ msgid "Feedback"
 msgstr "反馈"
 
 msgid "Updating memory…"
-msgstr ""
+msgstr "正在更新记忆…"
 
 msgctxt "GIF category"
 msgid "Yes"

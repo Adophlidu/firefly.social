@@ -160,7 +160,7 @@ msgid "View orders"
 msgstr "Ver órdenes"
 
 msgid "Tell Firefly what to remember"
-msgstr ""
+msgstr "Dile a Firefly qué recordar"
 
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
@@ -1040,6 +1040,9 @@ msgstr "Editar TP/SL"
 msgid "Sorry, the email you entered is invalid"
 msgstr "Lo sentimos, el correo electrónico que ingresaste no es válido"
 
+msgid "Interests"
+msgstr "Intereses"
+
 msgid "No malicious mining activities found."
 msgstr "No se detectaron actividades de minería maliciosas."
 
@@ -1068,7 +1071,7 @@ msgid "Following on"
 msgstr "Siguiendo en"
 
 msgid "Tell Firefly what to change"
-msgstr ""
+msgstr "Dile a Firefly qué cambiar"
 
 msgid "Get Post"
 msgstr "Obtener publicación"
@@ -2105,7 +2108,7 @@ msgid "Available Balance"
 msgstr "Saldo Disponible"
 
 msgid "Last updated"
-msgstr ""
+msgstr "Última actualización"
 
 msgid "Follow @thefireflyapp on X"
 msgstr "Sigue a @thefireflyapp en X"
@@ -2132,7 +2135,7 @@ msgid "Multi-device login is required for schedule post. Set a 6-digit password 
 msgstr "Se requiere inicio de sesión en varios dispositivos para programar la publicación. Establece una contraseña de 6 dígitos para verificar tu identidad."
 
 msgid "Memory is full. Delete one before adding another."
-msgstr ""
+msgstr "La memoria está llena. Elimina una antes de añadir otra."
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited Colaborador"
@@ -2904,6 +2907,10 @@ msgstr "Órdenes de cierre enviadas."
 
 msgid "Remove from Bookmarks"
 msgstr "Eliminar de Marcadores"
+
+#. placeholder {0}: memory.tag
+msgid "{categoryLabel} · {0}"
+msgstr "{categoryLabel} · {0}"
 
 msgid "Article"
 msgstr "Artículo"
@@ -4364,7 +4371,7 @@ msgid "Failed to connect on {source}"
 msgstr "No se pudo conectar en {source}"
 
 msgid "Could not update memory. Try again."
-msgstr ""
+msgstr "No se pudo actualizar la memoria. Inténtalo de nuevo."
 
 msgid "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 msgstr "Personaliza el remitente de tu Lucky Drop: Elige entre los nombres de usuario de tus cuentas sociales o billeteras."
@@ -5955,7 +5962,7 @@ msgid "Mute {displayName}"
 msgstr "Silenciar a {displayName}"
 
 msgid "What Firefly AI remembers about you across conversations. Tell it what to remember below — changes apply from your next message."
-msgstr ""
+msgstr "Lo que Firefly AI recuerda sobre ti entre conversaciones. Dile abajo qué recordar: los cambios se aplican desde tu próximo mensaje."
 
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} bytes"
@@ -6426,7 +6433,7 @@ msgid "Account Connection"
 msgstr "Conexión de cuenta"
 
 msgid "Updating memory"
-msgstr ""
+msgstr "Actualizando memoria"
 
 msgid "Delete all chats"
 msgstr "Eliminar todos los chats"
@@ -7325,6 +7332,14 @@ msgstr "6 horas"
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "¿Confirmar la desconexión de este monedero de Firefly?"
 
+#. placeholder {0}: group.memories.length
+#. placeholder {0}: memories.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+memory%7D+other+%7B%23+memories%7D%7D&pluralize_on=0
+msgid "# memory"
+msgid_plural "# memories"
+msgstr[0] "# memoria"
+msgstr[1] "# memorias"
+
 msgid "Message"
 msgstr "Mensaje"
 
@@ -7633,7 +7648,7 @@ msgid "Feedback"
 msgstr "Comentarios"
 
 msgid "Updating memory…"
-msgstr ""
+msgstr "Actualizando memoria…"
 
 msgctxt "GIF category"
 msgid "Yes"

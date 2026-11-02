@@ -2,6 +2,7 @@
 
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
@@ -9,13 +10,26 @@ import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
+import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
+import {
+    type ChatMemoryCategoryGroup,
+    type ChatMemoryTagGroup,
+    groupChatMemories,
+} from '#/helpers/groupChatMemories.js';
 import { invalidateAiQuota } from '#/hooks/useChatAccess.js';
 import { invalidateChatMemories, useChatMemories } from '#/hooks/useChatMemories.js';
-import { type ChatMemory, deleteChatMemory } from '#/providers/firefly/agent/ChatMemoriesApi.js';
+import { type ChatMemory, deleteChatMemory, type MemoryCategory } from '#/providers/firefly/agent/ChatMemoriesApi.js';
 import { instructChatMemory } from '#/providers/firefly/agent/ChatMemoryInstructApi.js';
+
+type TagRef = { readonly category: MemoryCategory; readonly tag: string };
+
+type MemoryView =
+    | { readonly kind: 'list' }
+    | { readonly kind: 'tag'; readonly category: MemoryCategory; readonly tag: string }
+    | { readonly kind: 'memory'; readonly key: string; readonly fromTag?: TagRef };
 
 function useMemoryMutation() {
     const { t } = useLingui();
@@ -39,6 +53,25 @@ function useMemoryMutation() {
     };
 
     return { busy, error, run };
+}
+
+function useMemoryCategoryLabel() {
+    const { t } = useLingui();
+
+    return (category: MemoryCategory): string => {
+        switch (category) {
+            case 'profile':
+                return t`Profile`;
+            case 'preferences':
+                return t`Preferences`;
+            case 'trading':
+                return t`Trading`;
+            case 'interests':
+                return t`Interests`;
+            case 'other':
+                return t`Other`;
+        }
+    };
 }
 
 /**
@@ -174,7 +207,41 @@ const MemoryRow = memo(function MemoryRow({ memory, onEdit }: { memory: ChatMemo
     );
 });
 
-const MemoryDetail = memo(function MemoryDetail({ memory, onBack }: { memory: ChatMemory; onBack: () => void }) {
+const MemoryTagRow = memo(function MemoryTagRow({ group, onOpen }: { group: ChatMemoryTagGroup; onOpen: () => void }) {
+    const countLabel = plural(group.memories.length, {
+        one: '# memory',
+        other: '# memories',
+    });
+
+    return (
+        <li className="-mx-3">
+            <button
+                type="button"
+                className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-lightBg"
+                onClick={onOpen}
+            >
+                <span className="min-w-0 flex-1 truncate text-sm font-medium text-main" title={group.tag}>
+                    {group.tag}
+                </span>
+                <span className="shrink-0 text-xs text-second">{countLabel}</span>
+                <span className="hidden shrink-0 text-xs text-third sm:inline">
+                    {formatRelativeTime(group.updatedAt)}
+                </span>
+                <ChevronRightIcon width={16} height={16} className="shrink-0 text-third" />
+            </button>
+        </li>
+    );
+});
+
+const MemoryDetail = memo(function MemoryDetail({
+    memory,
+    categoryLabel,
+    onBack,
+}: {
+    memory: ChatMemory;
+    categoryLabel: string;
+    onBack: () => void;
+}) {
     const { t } = useLingui();
     const { busy, error, run } = useMemoryMutation();
     const { refetch } = useChatMemories(true);
@@ -199,6 +266,14 @@ const MemoryDetail = memo(function MemoryDetail({ memory, onBack }: { memory: Ch
                 </ActionButton>
             </div>
             <p className="shrink-0 pt-1 text-sm text-second">
+                {memory.tag ? (
+                    <Trans>
+                        {categoryLabel} · {memory.tag}
+                    </Trans>
+                ) : (
+                    categoryLabel
+                )}
+                {' · '}
                 <Trans>Last updated</Trans> {formatRelativeTime(memory.updatedAt) || memory.updatedAt}
             </p>
             {error ? <p className="shrink-0 pt-2 text-xs text-danger">{error}</p> : null}
@@ -216,22 +291,107 @@ const MemoryDetail = memo(function MemoryDetail({ memory, onBack }: { memory: Ch
     );
 });
 
+const MemoryTagView = memo(function MemoryTagView({
+    tag,
+    memories,
+    onBack,
+    onOpenMemory,
+}: {
+    tag: string;
+    memories: readonly ChatMemory[];
+    onBack: () => void;
+    onOpenMemory: (key: string) => void;
+}) {
+    const { t } = useLingui();
+
+    return (
+        <div className="flex h-full min-h-0 flex-col">
+            <div className="shrink-0">
+                <div className="-ml-2 flex min-w-0 items-center gap-1">
+                    <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={onBack} />
+                    <h3 className="truncate text-base font-bold text-main">{tag}</h3>
+                </div>
+                <p className="pt-1 text-sm text-second">
+                    {plural(memories.length, {
+                        one: '# memory',
+                        other: '# memories',
+                    })}
+                </p>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto pt-2">
+                <ul className="flex flex-col gap-0.5">
+                    {memories.map((memory) => (
+                        <MemoryRow key={memory.key} memory={memory} onEdit={() => onOpenMemory(memory.key)} />
+                    ))}
+                </ul>
+            </div>
+            <MemoryAgentInput
+                placeholder={t`Tell Firefly what to remember`}
+                onSettled={async () => {
+                    await invalidateChatMemories();
+                }}
+            />
+        </div>
+    );
+});
+
+function findTagGroup(
+    groups: readonly ChatMemoryCategoryGroup[],
+    category: MemoryCategory,
+    tag: string,
+): ChatMemoryTagGroup | undefined {
+    const categoryGroup = groups.find((group) => group.category === category);
+    return categoryGroup?.tags.find((group) => group.tag === tag);
+}
+
 /** Facts the agent keeps about the user. Creates and edits go through the agent. */
 export const ChatMemorySettings = memo(function ChatMemorySettings() {
     const { t } = useLingui();
+    const categoryLabel = useMemoryCategoryLabel();
     const { data, error, isLoading, refetch } = useChatMemories(true);
-    const [selectedKey, setSelectedKey] = useState<string | null>(null);
+    const [view, setView] = useState<MemoryView>({ kind: 'list' });
 
     const memories = data?.memories ?? [];
-    const selected = selectedKey ? memories.find((memory) => memory.key === selectedKey) : undefined;
+    const groups = groupChatMemories(memories, data?.categories ?? []);
 
-    // The selected key was deleted (here or elsewhere) — drop back to the list.
+    const selectedMemory = view.kind === 'memory' ? memories.find((memory) => memory.key === view.key) : undefined;
+    const selectedTag = view.kind === 'tag' ? findTagGroup(groups, view.category, view.tag) : undefined;
+
+    // The selected key or tag was deleted (here or elsewhere) — drop back.
     useEffect(() => {
-        if (selectedKey && !isLoading && data && !selected) setSelectedKey(null);
-    }, [selectedKey, selected, isLoading, data]);
+        if (isLoading || !data) return;
+        if (view.kind === 'memory' && !selectedMemory) {
+            setView(view.fromTag ? { kind: 'tag', ...view.fromTag } : { kind: 'list' });
+        } else if (view.kind === 'tag' && !selectedTag) {
+            setView({ kind: 'list' });
+        }
+    }, [view, selectedMemory, selectedTag, isLoading, data]);
 
-    if (selected) {
-        return <MemoryDetail memory={selected} onBack={() => setSelectedKey(null)} />;
+    if (view.kind === 'memory' && selectedMemory) {
+        return (
+            <MemoryDetail
+                memory={selectedMemory}
+                categoryLabel={categoryLabel(selectedMemory.category)}
+                onBack={() => setView(view.fromTag ? { kind: 'tag', ...view.fromTag } : { kind: 'list' })}
+            />
+        );
+    }
+
+    if (view.kind === 'tag' && selectedTag) {
+        return (
+            <MemoryTagView
+                tag={selectedTag.tag}
+                memories={selectedTag.memories}
+                onBack={() => setView({ kind: 'list' })}
+                onOpenMemory={(key) =>
+                    setView({
+                        kind: 'memory',
+                        key,
+                        fromTag: { category: view.category, tag: view.tag },
+                    })
+                }
+            />
+        );
     }
 
     return (
@@ -276,15 +436,37 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                                 <Trans>Firefly AI hasn&apos;t remembered anything about you yet.</Trans>
                             </p>
                         ) : (
-                            <ul className="flex flex-col gap-0.5">
-                                {memories.map((memory) => (
-                                    <MemoryRow
-                                        key={memory.key}
-                                        memory={memory}
-                                        onEdit={() => setSelectedKey(memory.key)}
-                                    />
+                            <div className="flex flex-col gap-4">
+                                {groups.map((group) => (
+                                    <section key={group.category}>
+                                        <h4 className="pb-1 text-sm font-semibold text-second">
+                                            {categoryLabel(group.category)}
+                                        </h4>
+                                        <ul className="flex flex-col gap-0.5">
+                                            {group.tags.map((tagGroup) => (
+                                                <MemoryTagRow
+                                                    key={tagGroup.tag}
+                                                    group={tagGroup}
+                                                    onOpen={() =>
+                                                        setView({
+                                                            kind: 'tag',
+                                                            category: group.category,
+                                                            tag: tagGroup.tag,
+                                                        })
+                                                    }
+                                                />
+                                            ))}
+                                            {group.untagged.map((memory) => (
+                                                <MemoryRow
+                                                    key={memory.key}
+                                                    memory={memory}
+                                                    onEdit={() => setView({ kind: 'memory', key: memory.key })}
+                                                />
+                                            ))}
+                                        </ul>
+                                    </section>
                                 ))}
-                            </ul>
+                            </div>
                         )}
                         {data && data.count >= data.limit ? (
                             <span className="block pt-3 text-xs text-second">

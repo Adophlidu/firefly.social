@@ -20,6 +20,10 @@ vi.mock('@lingui/react/macro', () => ({
     ...createLinguiMacroMock(),
     useLingui: () => ({ t: (strings: TemplateStringsArray, ...values: unknown[]) => String.raw(strings, ...values) }),
 }));
+vi.mock('@lingui/core/macro', () => ({
+    plural: (count: number, forms: { one: string; other: string }) =>
+        (count === 1 ? forms.one : forms.other).replace('#', String(count)),
+}));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('@dimensiondev/utils/formatRelativeTime', () => ({
     formatRelativeTime: () => 'yesterday',
@@ -32,7 +36,39 @@ vi.mock('#/providers/firefly/agent/ChatMemoriesApi.js', async (importOriginal) =
 }));
 vi.mock('#/providers/firefly/agent/ChatMemoryInstructApi.js', () => instruct);
 
-const chain = { key: 'main_chain', value: 'Base', updatedAt: '2026-10-12T00:00:00.000Z' };
+const categories = ['profile', 'preferences', 'trading', 'interests', 'other'] as const;
+
+const chain = {
+    key: 'main_chain',
+    value: 'Base',
+    category: 'trading' as const,
+    tag: 'chains',
+    updatedAt: '2026-10-12T00:00:00.000Z',
+};
+
+const airport = {
+    key: 'home_airport',
+    value: 'PVG',
+    category: 'profile' as const,
+    tag: 'travel',
+    updatedAt: '2026-10-13T00:00:00.000Z',
+};
+
+const route = {
+    key: 'frequent_route',
+    value: 'PVG-NRT',
+    category: 'profile' as const,
+    tag: 'travel',
+    updatedAt: '2026-10-11T00:00:00.000Z',
+};
+
+const orphan = {
+    key: 'nickname',
+    value: 'Ace',
+    category: 'profile' as const,
+    tag: null,
+    updatedAt: '2026-10-10T00:00:00.000Z',
+};
 
 afterEach(() => {
     cleanup();
@@ -48,36 +84,85 @@ function renderSettings(data: unknown) {
 }
 
 describe('ChatMemorySettings', () => {
-    test('lists memories with the usage against the cap', () => {
-        renderSettings({ memories: [chain], count: 1, limit: 100 });
+    test('lists memories grouped by category and tag with the usage against the cap', () => {
+        renderSettings({
+            memories: [airport, chain, route, orphan],
+            count: 4,
+            limit: 100,
+            categories: [...categories],
+        });
 
-        expect(screen.getByText('main_chain')).toBeTruthy();
-        expect(screen.getByText('Base')).toBeTruthy();
-        expect(screen.getByText('1 / 100')).toBeTruthy();
-        expect(screen.getByText('yesterday')).toBeTruthy();
+        expect(screen.getByText('Profile')).toBeTruthy();
+        expect(screen.getByText('Trading')).toBeTruthy();
+        expect(screen.queryByText('Preferences')).toBeNull();
+        expect(screen.getByText('travel')).toBeTruthy();
+        expect(screen.getByText('2 memories')).toBeTruthy();
+        expect(screen.getByText('chains')).toBeTruthy();
+        expect(screen.getByText('1 memory')).toBeTruthy();
+        expect(screen.getByText('nickname')).toBeTruthy();
+        expect(screen.getByText('Ace')).toBeTruthy();
+        expect(screen.queryByText('home_airport')).toBeNull();
+        expect(screen.getByText('4 / 100')).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Add memory' })).toBeNull();
     });
 
+    test('opens a tag group and lists its memories', () => {
+        renderSettings({
+            memories: [airport, route],
+            count: 2,
+            limit: 100,
+            categories: [...categories],
+        });
+
+        fireEvent.click(screen.getByRole('button', { name: /travel/ }));
+
+        expect(screen.getByRole('heading', { name: 'travel' })).toBeTruthy();
+        expect(screen.getByText('home_airport')).toBeTruthy();
+        expect(screen.getByText('frequent_route')).toBeTruthy();
+    });
+
     test('shows the empty state and the agent input', () => {
-        renderSettings({ memories: [], count: 0, limit: 100 });
+        renderSettings({ memories: [], count: 0, limit: 100, categories: [...categories] });
         expect(screen.getByText(/hasn't remembered anything/)).toBeTruthy();
         expect(screen.getByPlaceholderText('Tell Firefly what to remember')).toBeTruthy();
     });
 
-    test('opens the detail page from Edit and shows a read-only value', () => {
-        renderSettings({ memories: [chain], count: 1, limit: 100 });
+    test('opens the detail page from an untagged row and shows category metadata', () => {
+        renderSettings({
+            memories: [orphan],
+            count: 1,
+            limit: 100,
+            categories: [...categories],
+        });
 
         fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
 
-        expect(screen.getByRole('heading', { name: 'main_chain' })).toBeTruthy();
-        expect(screen.getByText('Base')).toBeTruthy();
+        expect(screen.getByRole('heading', { name: 'nickname' })).toBeTruthy();
+        expect(screen.getByText('Ace')).toBeTruthy();
+        expect(screen.getByText(/Profile/)).toBeTruthy();
         expect(screen.queryByLabelText('Value')).toBeNull();
         expect(screen.getByPlaceholderText('Tell Firefly what to change')).toBeTruthy();
     });
 
+    test('opens a memory from a tag group and returns to the tag on back', () => {
+        renderSettings({
+            memories: [airport, route],
+            count: 2,
+            limit: 100,
+            categories: [...categories],
+        });
+
+        fireEvent.click(screen.getByRole('button', { name: /travel/ }));
+        fireEvent.click(screen.getAllByRole('button', { name: 'Edit' })[0]);
+
+        expect(screen.getByRole('heading', { name: 'home_airport' })).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+        expect(screen.getByRole('heading', { name: 'travel' })).toBeTruthy();
+    });
+
     test('sends an instruct turn from the list and refreshes memories', async () => {
         instruct.instructChatMemory.mockResolvedValue(undefined);
-        renderSettings({ memories: [], count: 0, limit: 100 });
+        renderSettings({ memories: [], count: 0, limit: 100, categories: [...categories] });
 
         const input = screen.getByPlaceholderText('Tell Firefly what to remember');
         fireEvent.change(input, { target: { value: ' I prefer Base ' } });
@@ -96,16 +181,21 @@ describe('ChatMemorySettings', () => {
 
     test('sends an instruct turn scoped to the open key from the detail page', async () => {
         instruct.instructChatMemory.mockResolvedValue(undefined);
-        renderSettings({ memories: [chain], count: 1, limit: 100 });
+        renderSettings({
+            memories: [orphan],
+            count: 1,
+            limit: 100,
+            categories: [...categories],
+        });
 
         fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
         const input = screen.getByPlaceholderText('Tell Firefly what to change');
-        fireEvent.change(input, { target: { value: 'Use Arbitrum instead' } });
+        fireEvent.change(input, { target: { value: 'Use Ace instead' } });
         await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Send' })));
 
         await waitFor(() => {
-            expect(instruct.instructChatMemory).toHaveBeenCalledWith('Use Arbitrum instead', {
-                key: 'main_chain',
+            expect(instruct.instructChatMemory).toHaveBeenCalledWith('Use Ace instead', {
+                key: 'nickname',
                 signal: expect.any(AbortSignal),
             });
         });
@@ -114,7 +204,7 @@ describe('ChatMemorySettings', () => {
 
     test('surfaces an instruct error without clearing the draft', async () => {
         instruct.instructChatMemory.mockRejectedValue(new Error('usage limit reached'));
-        renderSettings({ memories: [], count: 0, limit: 100 });
+        renderSettings({ memories: [], count: 0, limit: 100, categories: [...categories] });
 
         const input = screen.getByPlaceholderText('Tell Firefly what to remember');
         fireEvent.change(input, { target: { value: 'Remember Base' } });
@@ -125,29 +215,44 @@ describe('ChatMemorySettings', () => {
         expect(memories.refetch).not.toHaveBeenCalled();
     });
 
-    test('deletes a memory from the list', async () => {
-        api.deleteChatMemory.mockResolvedValue({ key: 'main_chain', deleted: true });
-        renderSettings({ memories: [chain], count: 1, limit: 100 });
+    test('deletes a memory from the untagged list', async () => {
+        api.deleteChatMemory.mockResolvedValue({ key: 'nickname', deleted: true });
+        renderSettings({
+            memories: [orphan],
+            count: 1,
+            limit: 100,
+            categories: [...categories],
+        });
 
         await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Delete' })));
 
-        expect(api.deleteChatMemory).toHaveBeenCalledWith('main_chain');
+        expect(api.deleteChatMemory).toHaveBeenCalledWith('nickname');
         expect(invalidateChatMemories).toHaveBeenCalled();
     });
 
     test('deletes from the detail page and returns to the list', async () => {
-        api.deleteChatMemory.mockResolvedValue({ key: 'main_chain', deleted: true });
-        renderSettings({ memories: [chain], count: 1, limit: 100 });
+        api.deleteChatMemory.mockResolvedValue({ key: 'nickname', deleted: true });
+        renderSettings({
+            memories: [orphan],
+            count: 1,
+            limit: 100,
+            categories: [...categories],
+        });
 
         fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
         await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Delete' })));
 
-        expect(api.deleteChatMemory).toHaveBeenCalledWith('main_chain');
+        expect(api.deleteChatMemory).toHaveBeenCalledWith('nickname');
         expect(screen.getByPlaceholderText('Tell Firefly what to remember')).toBeTruthy();
     });
 
     test('shows the full-cap tip without blocking the agent input', () => {
-        renderSettings({ memories: [chain], count: 100, limit: 100 });
+        renderSettings({
+            memories: [orphan],
+            count: 100,
+            limit: 100,
+            categories: [...categories],
+        });
 
         expect(screen.getByText(/Memory is full/)).toBeTruthy();
         expect((screen.getByPlaceholderText('Tell Firefly what to remember') as HTMLTextAreaElement).disabled).toBe(
