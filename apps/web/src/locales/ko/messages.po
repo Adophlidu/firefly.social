@@ -1063,9 +1063,6 @@ msgstr "다시 시도"
 msgid "Following on"
 msgstr "팔로우 중"
 
-msgid "Tell Firefly what to change"
-msgstr "Firefly에게 변경할 내용을 알려 주세요"
-
 msgid "Get Post"
 msgstr "게시물 가져오기"
 
@@ -2095,9 +2092,6 @@ msgstr "보유 중인 포지션이 없습니다"
 msgid "Available Balance"
 msgstr "사용 가능 잔액"
 
-msgid "Last updated"
-msgstr "최근 업데이트"
-
 msgid "Follow @thefireflyapp on X"
 msgstr "X에서 @thefireflyapp 팔로우"
 
@@ -2788,9 +2782,6 @@ msgstr "도구 {count}개 사용 중"
 msgid "Making 1 on-chain lookup"
 msgstr "온체인 조회 1회 진행 중"
 
-msgid "Edit"
-msgstr "편집"
-
 msgid "View More"
 msgstr "더 보기"
 
@@ -2891,10 +2882,6 @@ msgstr "종료 주문이 제출되었습니다."
 
 msgid "Remove from Bookmarks"
 msgstr "북마크에서 제거"
-
-#. placeholder {0}: memory.tag
-msgid "{categoryLabel} · {0}"
-msgstr "{categoryLabel} · {0}"
 
 msgid "Article"
 msgstr "아티클"
@@ -6751,6 +6738,9 @@ msgstr "유효하지 않은 서명 키"
 msgid "Memory"
 msgstr "메모리"
 
+msgid "Updated {relative}"
+msgstr "{relative}에 업데이트됨"
+
 msgid "Unmuted {walletHandle}."
 msgstr "{walletHandle} 숨김을 해제했습니다."
 
@@ -7289,13 +7279,6 @@ msgstr "6시간"
 
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "이 지갑을 Firefly에서 연결 해제하시겠습니까?"
-
-#. placeholder {0}: group.memories.length
-#. placeholder {0}: memories.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+memory%7D+other+%7B%23+memories%7D%7D&pluralize_on=0
-msgid "# memory"
-msgid_plural "# memories"
-msgstr[0] "메모리 #개"
 
 msgid "Message"
 msgstr "메시지"

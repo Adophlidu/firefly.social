@@ -3,6 +3,20 @@ import type { ChatMemory, MemoryCategory } from '#/providers/firefly/agent/ChatM
 /** Fallback when the server sends an id this build does not know. */
 const FALLBACK_CATEGORY: MemoryCategory = 'other';
 
+/** `risk_profile` / `main-chain` → `Risk Profile` / `Main Chain` for list row titles. */
+export function formatMemoryTagTitle(tag: string): string {
+    return tag
+        .split(/[_-]+/)
+        .filter(Boolean)
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(' ');
+}
+
+/** Join memory values for the CC-style tag row summary. */
+export function summarizeMemoryTagValues(memories: readonly ChatMemory[]): string {
+    return memories.map((memory) => memory.value).join(' · ');
+}
+
 const KNOWN_CATEGORIES = new Set<string>(['profile', 'preferences', 'trading', 'interests', 'other']);
 
 export interface ChatMemoryTagGroup {

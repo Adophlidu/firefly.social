@@ -172,6 +172,34 @@ def _():
     ]
 
 
+@icon('feather', 'actions', ['quill', 'pen', 'write', 'compose', 'ink'])
+def _():
+    # Quill: leaf vane with Firefly-stepped trailing edge, centre spine, square nib.
+    # Drawn upright (tip up), then rotated -45° so the nib writes toward bottom-right.
+    # Tip comes to a single point; the right edge steps in 1.75-ish notches; the nib
+    # is a 1.75 square so it stays legible at 16 px next to other action icons.
+    vane = poly(
+        [
+            (12, 3),
+            (16.75, 7.75),
+            (15, 9.5),
+            (16.75, 11.25),
+            (15, 13),
+            (16.75, 14.75),
+            (12.875, 18),
+            (12.875, 20.75),
+            (11.125, 20.75),
+            (11.125, 18),
+            (9, 14.75),
+            (9, 7.75),
+        ]
+    )
+    return [
+        shape(rotate_path(vane, -45)),
+        mark(rotate_path('M12 5V17.25', -45)),
+    ]
+
+
 @icon('loader', 'status', ['loading', 'spinner'])
 def _():
     return [mark('M12 3A9 9 0 1 1 3 12')]

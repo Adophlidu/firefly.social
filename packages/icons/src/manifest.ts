@@ -82,6 +82,7 @@ import { EyeIcon } from '#/EyeIcon.js';
 import { EyeOffIcon } from '#/EyeOffIcon.js';
 import { FaceFrownIcon } from '#/FaceFrownIcon.js';
 import { FaceSmileIcon } from '#/FaceSmileIcon.js';
+import { FeatherIcon } from '#/FeatherIcon.js';
 import { FilterIcon } from '#/FilterIcon.js';
 import { FireflyAiIcon } from '#/FireflyAiIcon.js';
 import { FireIcon } from '#/FireIcon.js';
@@ -698,6 +699,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         source: 'firefly',
         category: 'media',
         keywords: ['emoji', 'happy'],
+    },
+    {
+        name: 'feather',
+        component: FeatherIcon,
+        source: 'firefly',
+        category: 'actions',
+        keywords: ['quill', 'pen', 'write', 'compose', 'ink'],
     },
     { name: 'filter', component: FilterIcon, source: 'figma', figma: 'icon/filter', category: 'actions', keywords: [] },
     {

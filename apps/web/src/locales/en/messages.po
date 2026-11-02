@@ -1069,9 +1069,6 @@ msgstr "Retry"
 msgid "Following on"
 msgstr "Following on"
 
-msgid "Tell Firefly what to change"
-msgstr "Tell Firefly what to change"
-
 msgid "Get Post"
 msgstr "Get Post"
 
@@ -2106,9 +2103,6 @@ msgstr "No open positions"
 msgid "Available Balance"
 msgstr "Available Balance"
 
-msgid "Last updated"
-msgstr "Last updated"
-
 msgid "Follow @thefireflyapp on X"
 msgstr "Follow @thefireflyapp on X"
 
@@ -2803,9 +2797,6 @@ msgstr "Using {count} tools"
 msgid "Making 1 on-chain lookup"
 msgstr "Making 1 on-chain lookup"
 
-msgid "Edit"
-msgstr "Edit"
-
 msgid "View More"
 msgstr "View More"
 
@@ -2906,10 +2897,6 @@ msgstr "Close orders submitted."
 
 msgid "Remove from Bookmarks"
 msgstr "Remove from Bookmarks"
-
-#. placeholder {0}: memory.tag
-msgid "{categoryLabel} · {0}"
-msgstr "{categoryLabel} · {0}"
 
 msgid "Article"
 msgstr "Article"
@@ -6790,6 +6777,9 @@ msgstr "Invalid signer key"
 msgid "Memory"
 msgstr "Memory"
 
+msgid "Updated {relative}"
+msgstr "Updated {relative}"
+
 msgid "Unmuted {walletHandle}."
 msgstr "Unmuted {walletHandle}."
 
@@ -7330,14 +7320,6 @@ msgstr "6 hours"
 
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "Confirm to disconnect this wallet from Firefly?"
-
-#. placeholder {0}: group.memories.length
-#. placeholder {0}: memories.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+memory%7D+other+%7B%23+memories%7D%7D&pluralize_on=0
-msgid "# memory"
-msgid_plural "# memories"
-msgstr[0] "# memory"
-msgstr[1] "# memories"
 
 msgid "Message"
 msgstr "Message"

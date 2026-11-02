@@ -1,35 +1,26 @@
 'use client';
 
-import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
-import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
-import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
-import { EditIcon } from '@dimensiondev/icons/EditIcon';
+import { FeatherIcon } from '@dimensiondev/icons/FeatherIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
-import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
+import { AnimatePresence, motion } from 'framer-motion';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import {
-    type ChatMemoryCategoryGroup,
     type ChatMemoryTagGroup,
+    formatMemoryTagTitle,
     groupChatMemories,
+    summarizeMemoryTagValues,
 } from '#/helpers/groupChatMemories.js';
 import { invalidateAiQuota } from '#/hooks/useChatAccess.js';
 import { invalidateChatMemories, useChatMemories } from '#/hooks/useChatMemories.js';
 import { type ChatMemory, deleteChatMemory, type MemoryCategory } from '#/providers/firefly/agent/ChatMemoriesApi.js';
 import { instructChatMemory } from '#/providers/firefly/agent/ChatMemoryInstructApi.js';
-
-type TagRef = { readonly category: MemoryCategory; readonly tag: string };
-
-type MemoryView =
-    | { readonly kind: 'list' }
-    | { readonly kind: 'tag'; readonly category: MemoryCategory; readonly tag: string }
-    | { readonly kind: 'memory'; readonly key: string; readonly fromTag?: TagRef };
 
 function useMemoryMutation() {
     const { t } = useLingui();
@@ -55,6 +46,7 @@ function useMemoryMutation() {
     return { busy, error, run };
 }
 
+/** Fixed category ids → display names; always sentence-cased for the list headers. */
 function useMemoryCategoryLabel() {
     const { t } = useLingui();
 
@@ -77,17 +69,14 @@ function useMemoryCategoryLabel() {
 /**
  * Bottom composer for Memory settings. Sends a hidden `channel: "memory"`
  * agent turn (consumes quota); the assistant reply is never shown — the list
- * or detail refreshes when the turn settles.
+ * refreshes when the turn settles.
  */
 const MemoryAgentInput = memo(function MemoryAgentInput({
     placeholder,
-    memoryKey,
     disabled,
     onSettled,
 }: {
     placeholder: string;
-    /** When set, the prompt asks the agent to overwrite only this key. */
-    memoryKey?: string;
     disabled?: boolean;
     onSettled: () => void | Promise<void>;
 }) {
@@ -115,7 +104,7 @@ const MemoryAgentInput = memo(function MemoryAgentInput({
         setError(null);
 
         try {
-            await instructChatMemory(trimmed, { key: memoryKey, signal: controller.signal });
+            await instructChatMemory(trimmed, { signal: controller.signal });
             setValue('');
             await onSettled();
             void invalidateAiQuota();
@@ -130,7 +119,22 @@ const MemoryAgentInput = memo(function MemoryAgentInput({
     };
 
     return (
-        <div className="shrink-0 bg-primaryBottom pt-3">
+        <div className="relative shrink-0 bg-primaryBottom pt-3">
+            {/* Floated above the composer so show/hide never shifts the list layout. */}
+            <AnimatePresence>
+                {busy ? (
+                    <motion.p
+                        key="updating-memory"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.18, ease: 'easeOut' }}
+                        className="pointer-events-none absolute inset-x-0 bottom-full mb-1 text-xs text-second"
+                    >
+                        <Trans>Updating memory…</Trans>
+                    </motion.p>
+                ) : null}
+            </AnimatePresence>
             <div
                 className={cn('flex items-end gap-2 rounded-2xl bg-lightBg px-3 py-2', {
                     'opacity-80': busy,
@@ -151,7 +155,7 @@ const MemoryAgentInput = memo(function MemoryAgentInput({
                     className="max-h-28 min-h-6 flex-1 resize-none border-0 bg-transparent px-0 py-1.5 text-sm text-main outline-none placeholder:text-third focus:ring-0 disabled:cursor-not-allowed"
                 />
                 <IconButton
-                    icon={ArrowUpIcon}
+                    icon={FeatherIcon}
                     label={busy ? t`Updating memory` : t`Send`}
                     size="md"
                     shape="circle"
@@ -162,42 +166,46 @@ const MemoryAgentInput = memo(function MemoryAgentInput({
                 />
             </div>
             {error ? <p className="pt-2 text-xs text-danger">{error}</p> : null}
-            {busy ? (
-                <p className="pt-2 text-xs text-second">
-                    <Trans>Updating memory…</Trans>
-                </p>
-            ) : null}
         </div>
     );
 });
 
-const MemoryRow = memo(function MemoryRow({ memory, onEdit }: { memory: ChatMemory; onEdit: () => void }) {
+/** One list row: title · summary · Updated …, with delete. No navigation. */
+const MemoryListRow = memo(function MemoryListRow({
+    title,
+    summary,
+    updatedAt,
+    onDelete,
+}: {
+    title: string;
+    summary: string;
+    updatedAt: string;
+    onDelete: () => Promise<unknown>;
+}) {
     const { t } = useLingui();
     const { busy, error, run } = useMemoryMutation();
+    const relative = formatRelativeTime(updatedAt) || updatedAt;
 
     return (
         <li className="-mx-3 flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 hover:bg-lightBg">
-            <button type="button" className="flex min-w-0 flex-1 items-center gap-3 text-left" onClick={onEdit}>
-                <span className="w-28 shrink-0 truncate text-sm font-medium text-main" title={memory.key}>
-                    {memory.key}
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+                <span className="w-36 shrink-0 truncate text-sm font-medium text-main" title={title}>
+                    {title}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-sm text-second" title={memory.value}>
-                    {memory.value}
+                <span className="min-w-0 flex-1 truncate text-sm text-second" title={summary}>
+                    {summary}
                 </span>
                 <span className="hidden shrink-0 text-xs text-third sm:inline">
-                    {formatRelativeTime(memory.updatedAt)}
+                    <Trans>Updated {relative}</Trans>
                 </span>
-            </button>
-            <div className="flex shrink-0 items-center">
-                <IconButton icon={EditIcon} label={t`Edit`} className="text-second" disabled={busy} onClick={onEdit} />
-                <IconButton
-                    icon={DeleteIcon}
-                    label={t`Delete`}
-                    className="text-second"
-                    loading={busy}
-                    onClick={() => void run(() => deleteChatMemory(memory.key))}
-                />
             </div>
+            <IconButton
+                icon={DeleteIcon}
+                label={t`Delete`}
+                className="shrink-0 text-second"
+                loading={busy}
+                onClick={() => void run(onDelete)}
+            />
             {error ? (
                 <span className="sr-only" role="alert">
                     {error}
@@ -207,192 +215,38 @@ const MemoryRow = memo(function MemoryRow({ memory, onEdit }: { memory: ChatMemo
     );
 });
 
-const MemoryTagRow = memo(function MemoryTagRow({ group, onOpen }: { group: ChatMemoryTagGroup; onOpen: () => void }) {
-    const countLabel = plural(group.memories.length, {
-        one: '# memory',
-        other: '# memories',
-    });
-
+const MemoryTagListRow = memo(function MemoryTagListRow({ group }: { group: ChatMemoryTagGroup }) {
     return (
-        <li className="-mx-3">
-            <button
-                type="button"
-                className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-lightBg"
-                onClick={onOpen}
-            >
-                <span className="min-w-0 flex-1 truncate text-sm font-medium text-main" title={group.tag}>
-                    {group.tag}
-                </span>
-                <span className="shrink-0 text-xs text-second">{countLabel}</span>
-                <span className="hidden shrink-0 text-xs text-third sm:inline">
-                    {formatRelativeTime(group.updatedAt)}
-                </span>
-                <ChevronRightIcon width={16} height={16} className="shrink-0 text-third" />
-            </button>
-        </li>
+        <MemoryListRow
+            title={formatMemoryTagTitle(group.tag)}
+            summary={summarizeMemoryTagValues(group.memories)}
+            updatedAt={group.updatedAt}
+            onDelete={async () => {
+                await Promise.all(group.memories.map((memory) => deleteChatMemory(memory.key)));
+            }}
+        />
     );
 });
 
-const MemoryDetail = memo(function MemoryDetail({
-    memory,
-    categoryLabel,
-    onBack,
-}: {
-    memory: ChatMemory;
-    categoryLabel: string;
-    onBack: () => void;
-}) {
-    const { t } = useLingui();
-    const { busy, error, run } = useMemoryMutation();
-    const { refetch } = useChatMemories(true);
-
+const MemoryKeyListRow = memo(function MemoryKeyListRow({ memory }: { memory: ChatMemory }) {
     return (
-        <div className="flex h-full min-h-0 flex-col">
-            <div className="flex shrink-0 items-center justify-between gap-3">
-                <div className="-ml-2 flex min-w-0 items-center gap-1">
-                    <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={onBack} />
-                    <h3 className="truncate text-base font-bold text-main">{memory.key}</h3>
-                </div>
-                <ActionButton
-                    size="sm"
-                    variant="secondary"
-                    loading={busy}
-                    disabled={busy}
-                    onClick={async () => {
-                        if (await run(() => deleteChatMemory(memory.key))) onBack();
-                    }}
-                >
-                    <Trans>Delete</Trans>
-                </ActionButton>
-            </div>
-            <p className="shrink-0 pt-1 text-sm text-second">
-                {memory.tag ? (
-                    <Trans>
-                        {categoryLabel} · {memory.tag}
-                    </Trans>
-                ) : (
-                    categoryLabel
-                )}
-                {' · '}
-                <Trans>Last updated</Trans> {formatRelativeTime(memory.updatedAt) || memory.updatedAt}
-            </p>
-            {error ? <p className="shrink-0 pt-2 text-xs text-danger">{error}</p> : null}
-            <div className="min-h-0 flex-1 overflow-y-auto py-4">
-                <p className="whitespace-pre-wrap break-words text-sm text-main">{memory.value}</p>
-            </div>
-            <MemoryAgentInput
-                memoryKey={memory.key}
-                placeholder={t`Tell Firefly what to change`}
-                onSettled={async () => {
-                    await refetch();
-                }}
-            />
-        </div>
+        <MemoryListRow
+            title={memory.key}
+            summary={memory.value}
+            updatedAt={memory.updatedAt}
+            onDelete={() => deleteChatMemory(memory.key)}
+        />
     );
 });
-
-const MemoryTagView = memo(function MemoryTagView({
-    tag,
-    memories,
-    onBack,
-    onOpenMemory,
-}: {
-    tag: string;
-    memories: readonly ChatMemory[];
-    onBack: () => void;
-    onOpenMemory: (key: string) => void;
-}) {
-    const { t } = useLingui();
-
-    return (
-        <div className="flex h-full min-h-0 flex-col">
-            <div className="shrink-0">
-                <div className="-ml-2 flex min-w-0 items-center gap-1">
-                    <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={onBack} />
-                    <h3 className="truncate text-base font-bold text-main">{tag}</h3>
-                </div>
-                <p className="pt-1 text-sm text-second">
-                    {plural(memories.length, {
-                        one: '# memory',
-                        other: '# memories',
-                    })}
-                </p>
-            </div>
-            <div className="min-h-0 flex-1 overflow-y-auto pt-2">
-                <ul className="flex flex-col gap-0.5">
-                    {memories.map((memory) => (
-                        <MemoryRow key={memory.key} memory={memory} onEdit={() => onOpenMemory(memory.key)} />
-                    ))}
-                </ul>
-            </div>
-            <MemoryAgentInput
-                placeholder={t`Tell Firefly what to remember`}
-                onSettled={async () => {
-                    await invalidateChatMemories();
-                }}
-            />
-        </div>
-    );
-});
-
-function findTagGroup(
-    groups: readonly ChatMemoryCategoryGroup[],
-    category: MemoryCategory,
-    tag: string,
-): ChatMemoryTagGroup | undefined {
-    const categoryGroup = groups.find((group) => group.category === category);
-    return categoryGroup?.tags.find((group) => group.tag === tag);
-}
 
 /** Facts the agent keeps about the user. Creates and edits go through the agent. */
 export const ChatMemorySettings = memo(function ChatMemorySettings() {
     const { t } = useLingui();
     const categoryLabel = useMemoryCategoryLabel();
     const { data, error, isLoading, refetch } = useChatMemories(true);
-    const [view, setView] = useState<MemoryView>({ kind: 'list' });
 
     const memories = data?.memories ?? [];
     const groups = groupChatMemories(memories, data?.categories ?? []);
-
-    const selectedMemory = view.kind === 'memory' ? memories.find((memory) => memory.key === view.key) : undefined;
-    const selectedTag = view.kind === 'tag' ? findTagGroup(groups, view.category, view.tag) : undefined;
-
-    // The selected key or tag was deleted (here or elsewhere) — drop back.
-    useEffect(() => {
-        if (isLoading || !data) return;
-        if (view.kind === 'memory' && !selectedMemory) {
-            setView(view.fromTag ? { kind: 'tag', ...view.fromTag } : { kind: 'list' });
-        } else if (view.kind === 'tag' && !selectedTag) {
-            setView({ kind: 'list' });
-        }
-    }, [view, selectedMemory, selectedTag, isLoading, data]);
-
-    if (view.kind === 'memory' && selectedMemory) {
-        return (
-            <MemoryDetail
-                memory={selectedMemory}
-                categoryLabel={categoryLabel(selectedMemory.category)}
-                onBack={() => setView(view.fromTag ? { kind: 'tag', ...view.fromTag } : { kind: 'list' })}
-            />
-        );
-    }
-
-    if (view.kind === 'tag' && selectedTag) {
-        return (
-            <MemoryTagView
-                tag={selectedTag.tag}
-                memories={selectedTag.memories}
-                onBack={() => setView({ kind: 'list' })}
-                onOpenMemory={(key) =>
-                    setView({
-                        kind: 'memory',
-                        key,
-                        fromTag: { category: view.category, tag: view.tag },
-                    })
-                }
-            />
-        );
-    }
 
     return (
         <div className="flex h-full min-h-0 flex-col">
@@ -436,32 +290,24 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                                 <Trans>Firefly AI hasn&apos;t remembered anything about you yet.</Trans>
                             </p>
                         ) : (
-                            <div className="flex flex-col gap-4">
-                                {groups.map((group) => (
-                                    <section key={group.category}>
-                                        <h4 className="pb-1 text-sm font-semibold text-second">
+                            <div className="flex flex-col">
+                                {groups.map((group, index) => (
+                                    <section
+                                        key={group.category}
+                                        className={cn({
+                                            'border-t border-line pt-4': index > 0,
+                                            'pt-2': index === 0,
+                                        })}
+                                    >
+                                        <h4 className="pb-1 text-sm font-semibold text-main">
                                             {categoryLabel(group.category)}
                                         </h4>
                                         <ul className="flex flex-col gap-0.5">
                                             {group.tags.map((tagGroup) => (
-                                                <MemoryTagRow
-                                                    key={tagGroup.tag}
-                                                    group={tagGroup}
-                                                    onOpen={() =>
-                                                        setView({
-                                                            kind: 'tag',
-                                                            category: group.category,
-                                                            tag: tagGroup.tag,
-                                                        })
-                                                    }
-                                                />
+                                                <MemoryTagListRow key={tagGroup.tag} group={tagGroup} />
                                             ))}
                                             {group.untagged.map((memory) => (
-                                                <MemoryRow
-                                                    key={memory.key}
-                                                    memory={memory}
-                                                    onEdit={() => setView({ kind: 'memory', key: memory.key })}
-                                                />
+                                                <MemoryKeyListRow key={memory.key} memory={memory} />
                                             ))}
                                         </ul>
                                     </section>

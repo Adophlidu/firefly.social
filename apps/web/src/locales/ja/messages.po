@@ -1063,9 +1063,6 @@ msgstr "再試行"
 msgid "Following on"
 msgstr "フォロー元"
 
-msgid "Tell Firefly what to change"
-msgstr "Firefly に変更してほしいことを伝える"
-
 msgid "Get Post"
 msgstr "投稿を取得"
 
@@ -2095,9 +2092,6 @@ msgstr "保有ポジションはありません"
 msgid "Available Balance"
 msgstr "利用可能残高"
 
-msgid "Last updated"
-msgstr "最終更新"
-
 msgid "Follow @thefireflyapp on X"
 msgstr "X で @thefireflyapp をフォロー"
 
@@ -2788,9 +2782,6 @@ msgstr "ツールを {count} 件使用中"
 msgid "Making 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行中"
 
-msgid "Edit"
-msgstr "編集"
-
 msgid "View More"
 msgstr "もっと見る"
 
@@ -2891,10 +2882,6 @@ msgstr "決済注文を送信しました。"
 
 msgid "Remove from Bookmarks"
 msgstr "ブックマークから削除"
-
-#. placeholder {0}: memory.tag
-msgid "{categoryLabel} · {0}"
-msgstr "{categoryLabel} · {0}"
 
 msgid "Article"
 msgstr "記事"
@@ -6751,6 +6738,9 @@ msgstr "無効な署名キー"
 msgid "Memory"
 msgstr "メモリ"
 
+msgid "Updated {relative}"
+msgstr "{relative}に更新"
+
 msgid "Unmuted {walletHandle}."
 msgstr "{walletHandle} のミュートを解除しました。"
 
@@ -7289,13 +7279,6 @@ msgstr "6時間"
 
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "このウォレットを Firefly から切断しますか？"
-
-#. placeholder {0}: group.memories.length
-#. placeholder {0}: memories.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+memory%7D+other+%7B%23+memories%7D%7D&pluralize_on=0
-msgid "# memory"
-msgid_plural "# memories"
-msgstr[0] "メモリ # 件"
 
 msgid "Message"
 msgstr "メッセージ"

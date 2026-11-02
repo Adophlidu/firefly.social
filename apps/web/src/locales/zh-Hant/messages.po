@@ -1063,9 +1063,6 @@ msgstr "重試"
 msgid "Following on"
 msgstr "關注於"
 
-msgid "Tell Firefly what to change"
-msgstr "告訴 Firefly 要改什麼"
-
 msgid "Get Post"
 msgstr "取得貼文"
 
@@ -2095,9 +2092,6 @@ msgstr "暫無持倉"
 msgid "Available Balance"
 msgstr "可用餘額"
 
-msgid "Last updated"
-msgstr "最近更新"
-
 msgid "Follow @thefireflyapp on X"
 msgstr "在 X 追蹤 @thefireflyapp"
 
@@ -2788,9 +2782,6 @@ msgstr "正在使用 {count} 個工具"
 msgid "Making 1 on-chain lookup"
 msgstr "正在查詢 1 次鏈上資料"
 
-msgid "Edit"
-msgstr "編輯"
-
 msgid "View More"
 msgstr "查看更多"
 
@@ -2891,10 +2882,6 @@ msgstr "平倉訂單已提交。"
 
 msgid "Remove from Bookmarks"
 msgstr "從書籤移除"
-
-#. placeholder {0}: memory.tag
-msgid "{categoryLabel} · {0}"
-msgstr "{categoryLabel} · {0}"
 
 msgid "Article"
 msgstr "文章"
@@ -6751,6 +6738,9 @@ msgstr "簽名金鑰無效"
 msgid "Memory"
 msgstr "記憶"
 
+msgid "Updated {relative}"
+msgstr "更新於 {relative}"
+
 msgid "Unmuted {walletHandle}."
 msgstr "已取消隱藏 @{walletHandle} 。"
 
@@ -7289,13 +7279,6 @@ msgstr "6 小時"
 
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "確認要斷開該錢包與 Firefly 社交圖譜的綁定嗎？"
-
-#. placeholder {0}: group.memories.length
-#. placeholder {0}: memories.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+memory%7D+other+%7B%23+memories%7D%7D&pluralize_on=0
-msgid "# memory"
-msgid_plural "# memories"
-msgstr[0] "# 筆記憶"
 
 msgid "Message"
 msgstr "訊息"
