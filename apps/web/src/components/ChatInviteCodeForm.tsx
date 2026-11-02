@@ -72,7 +72,7 @@ export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
                 )}
             >
                 <span className="shrink-0 pr-2">
-                    <KeyIcon width={20} height={20} className="text-[#868f97]" aria-hidden />
+                    <KeyIcon width={20} height={20} className="text-main" aria-hidden />
                 </span>
                 <input
                     autoFocus
