@@ -140,7 +140,7 @@ function SettingsSelect<T extends string>({
             menuButton={
                 <MenuButton
                     aria-label={label}
-                    className="flex h-8 items-center gap-1 rounded-lg border border-line px-3 text-medium text-main hover:bg-lightBg"
+                    className="flex h-8 items-center gap-1 rounded-lg border border-main border-opacity-40 px-3 text-medium text-main hover:bg-lightBg"
                 >
                     {selected?.label}
                     <ChevronDownIcon width={14} height={14} className="text-second" aria-hidden />
