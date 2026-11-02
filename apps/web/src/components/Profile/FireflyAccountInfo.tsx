@@ -11,10 +11,12 @@ import type {
     WalletProfiles,
 } from '@dimensiondev/types/firefly';
 import { EnsName } from '@dimensiondev/ui/EnsName';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useContext, useEffect, useMemo } from 'react';
@@ -218,12 +220,15 @@ function FireflyAccountInfoHeader({
             <div className="ml-auto flex space-x-2">
                 {isCurrentProfile ? (
                     <>
-                        <Link
-                            href={PageRoute.SettingConnected}
-                            className="inline-flex size-8 items-center justify-center rounded-lg bg-bg text-second active:opacity-50 md:hover:opacity-60"
-                        >
-                            <SettingsIcon width={20} height={20} />
-                        </Link>
+                        <Tooltip content={t`Connected accounts`} placement="top">
+                            <Link
+                                href={PageRoute.SettingConnected}
+                                aria-label={t`Connected accounts`}
+                                className="inline-flex size-8 items-center justify-center rounded-lg bg-bg text-second active:opacity-50 md:hover:opacity-60"
+                            >
+                                <SettingsIcon width={20} height={20} />
+                            </Link>
+                        </Tooltip>
                         {socialProfile ? <ShareButton profile={socialProfile} /> : null}
                     </>
                 ) : null}
