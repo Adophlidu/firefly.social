@@ -1816,9 +1816,6 @@ msgstr "무엇이든 물어보세요"
 msgid "Transaction"
 msgstr "거래"
 
-msgid "Speed and quality"
-msgstr "속도와 품질의 균형"
-
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "{sourceName}에서 {displayName}님 숨김을 해제하지 못했습니다."
 
@@ -3922,9 +3919,6 @@ msgstr "@{0}의 모든 게시물이 숨겨집니다"
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "Farcaster 계정이 없으신가요? Firefly에서 <0>가입</0>"
 
-msgid "Show the model picker under the message box."
-msgstr "메시지 입력창 아래에 모델 선택기를 표시합니다."
-
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>팁을 받았습니다</2></0><3>보낸 사람:</3>{targetAccount}"
 
@@ -3987,9 +3981,6 @@ msgstr "클럽에 참여했습니다."
 
 msgid "Failed to load API keys."
 msgstr "API 키를 불러오지 못했습니다."
-
-msgid "Most capable"
-msgstr "가장 강력함"
 
 msgid "The user canceled the operation."
 msgstr "사용자가 작업을 취소했습니다."
@@ -4343,9 +4334,6 @@ msgstr "결과 숨기기"
 msgid "Failed to connect on {source}"
 msgstr "{source}에서 연결에 실패했습니다"
 
-msgid "Model selector"
-msgstr "모델 선택기"
-
 msgid "Could not update memory. Try again."
 msgstr ""
 
@@ -4415,9 +4403,6 @@ msgstr "실시간 통계"
 
 msgid "Time"
 msgstr "시간"
-
-msgid "Fastest responses"
-msgstr "가장 빠른 응답"
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -5274,9 +5259,6 @@ msgstr "롱"
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}."
 msgstr "@{0} 신고에 실패했습니다."
-
-msgid "Default model"
-msgstr "기본 모델"
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "이 토큰 웹사이트에 승인을 부여하면 자산을 잃을 수 있습니다."
@@ -7638,9 +7620,6 @@ msgstr "연결된 지갑이 없습니다."
 
 msgid "Failed to create schedule post."
 msgstr "예약 게시물 생성에 실패했습니다."
-
-msgid "The model new chats start with."
-msgstr "새 채팅을 시작할 때 사용할 모델입니다."
 
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Firefly 지갑을 Lens 계정 관리자로 지정하여 Firefly 자동 로그인을 승인하세요."

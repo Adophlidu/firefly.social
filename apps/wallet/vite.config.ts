@@ -79,9 +79,9 @@ export default defineConfig({
         // virtual store paths; dedupe so the same Config instance works across both.
         dedupe: ['wagmi', '@wagmi/core'],
         alias: {
-            'react-native-webview': resolve(__dirname, 'src/shims/react-native-webview.ts'),
-            pino: resolve(__dirname, 'src/shims/pino.ts'),
-            '@react-native-async-storage/async-storage': resolve(__dirname, 'src/shims/async-storage.ts'),
+            'react-native-webview': resolve(import.meta.dirname, 'src/shims/react-native-webview.ts'),
+            pino: resolve(import.meta.dirname, 'src/shims/pino.ts'),
+            '@react-native-async-storage/async-storage': resolve(import.meta.dirname, 'src/shims/async-storage.ts'),
             // vite-plugin-node-polyfills injects these shim imports as a dev banner
             // into every module — including the Nitro SSR environment, whose
             // module-runner can't resolve the bare subpaths (ERR_MODULE_NOT_FOUND),

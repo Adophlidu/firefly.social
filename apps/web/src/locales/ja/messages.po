@@ -1816,9 +1816,6 @@ msgstr "何でも聞いてください"
 msgid "Transaction"
 msgstr "取引"
 
-msgid "Speed and quality"
-msgstr "速度と品質のバランス"
-
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "{sourceName} で {displayName} のミュートを解除できませんでした。"
 
@@ -3922,9 +3919,6 @@ msgstr "@{0} からの全ての投稿があなたから非表示になります"
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "Farcaster アカウントがありませんか？ Firefly で<0>登録</0>"
 
-msgid "Show the model picker under the message box."
-msgstr "メッセージ欄の下にモデル選択を表示します。"
-
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>チップを受け取りました</2></0><3>送信者</3>{targetAccount}"
 
@@ -3987,9 +3981,6 @@ msgstr "クラブに参加しました。"
 
 msgid "Failed to load API keys."
 msgstr "APIキーを読み込めませんでした。"
-
-msgid "Most capable"
-msgstr "最も高性能"
 
 msgid "The user canceled the operation."
 msgstr "ユーザーが操作をキャンセルしました。"
@@ -4343,9 +4334,6 @@ msgstr "結果を隠す"
 msgid "Failed to connect on {source}"
 msgstr "{source} での接続に失敗しました。"
 
-msgid "Model selector"
-msgstr "モデル選択"
-
 msgid "Could not update memory. Try again."
 msgstr ""
 
@@ -4415,9 +4403,6 @@ msgstr "ライブ統計"
 
 msgid "Time"
 msgstr "時間"
-
-msgid "Fastest responses"
-msgstr "最速の応答"
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -5274,9 +5259,6 @@ msgstr "ロング"
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}."
 msgstr "@{0} の報告に失敗しました。"
-
-msgid "Default model"
-msgstr "デフォルトのモデル"
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "このトークンのウェブサイトに承認を与えると、資産を失う可能性があります。"
@@ -7638,9 +7620,6 @@ msgstr "接続されたウォレットがありません。"
 
 msgid "Failed to create schedule post."
 msgstr "予約投稿の作成に失敗しました。"
-
-msgid "The model new chats start with."
-msgstr "新しいチャットで最初に使うモデルです。"
 
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Firefly ウォレットを Lens アカウントマネージャーに設定し、Firefly の自動ログインを許可します。"

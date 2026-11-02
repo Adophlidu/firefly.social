@@ -1816,9 +1816,6 @@ msgstr "問點什麼"
 msgid "Transaction"
 msgstr "交易"
 
-msgid "Speed and quality"
-msgstr "速度與品質兼顧"
-
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上取消隱藏 {displayName} 失敗。"
 
@@ -3922,9 +3919,6 @@ msgstr "來自 @{0} 的所有貼文將對你隱藏"
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "沒有 Farcaster 帳戶？在 Firefly <0>註冊</0>"
 
-msgid "Show the model picker under the message box."
-msgstr "在輸入框下方顯示模型選擇器。"
-
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>收到</2></0><3>來自</3>{targetAccount}的打賞"
 
@@ -3987,9 +3981,6 @@ msgstr "您已加入群組。"
 
 msgid "Failed to load API keys."
 msgstr "API 金鑰載入失敗。"
-
-msgid "Most capable"
-msgstr "能力最強"
 
 msgid "The user canceled the operation."
 msgstr "用戶已取消操作。"
@@ -4343,9 +4334,6 @@ msgstr "收起結果"
 msgid "Failed to connect on {source}"
 msgstr "在 {source} 上連接失敗"
 
-msgid "Model selector"
-msgstr "模型選擇器"
-
 msgid "Could not update memory. Try again."
 msgstr ""
 
@@ -4415,9 +4403,6 @@ msgstr "即時數據"
 
 msgid "Time"
 msgstr "時間"
-
-msgid "Fastest responses"
-msgstr "回應最快"
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -5274,9 +5259,6 @@ msgstr "做多"
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}."
 msgstr "檢舉 @{0} 失敗。"
-
-msgid "Default model"
-msgstr "預設模型"
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "授權此代幣給此網站，可能導致資產損失。"
@@ -7638,9 +7620,6 @@ msgstr "未連接任意錢包。"
 
 msgid "Failed to create schedule post."
 msgstr "創建預約貼文失敗。"
-
-msgid "The model new chats start with."
-msgstr "新對話預設使用的模型。"
 
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "將您的 Firefly 錢包設定為您的 Lens 帳戶管理器，以授權 Firefly 進行自動登錄。"

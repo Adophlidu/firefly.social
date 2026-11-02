@@ -1827,9 +1827,6 @@ msgstr "Pregunta lo que quieras"
 msgid "Transaction"
 msgstr "Transacción"
 
-msgid "Speed and quality"
-msgstr "Velocidad y calidad"
-
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "No se pudo dejar de silenciar a {displayName} en {sourceName}."
 
@@ -3947,9 +3944,6 @@ msgstr "Todas las publicaciones de @{0} se ocultarán para ti"
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "¿No tienes cuenta de Farcaster? <0>Regístrate</0> en Firefly"
 
-msgid "Show the model picker under the message box."
-msgstr "Mostrar el selector de modelo bajo el cuadro de mensaje."
-
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>Recibiste una propina</2></0><3>de</3>{targetAccount}"
 
@@ -4013,9 +4007,6 @@ msgstr "Te has unido al club."
 
 msgid "Failed to load API keys."
 msgstr "No se pudieron cargar las claves API."
-
-msgid "Most capable"
-msgstr "El más capaz"
 
 msgid "The user canceled the operation."
 msgstr "El usuario canceló la operación."
@@ -4372,9 +4363,6 @@ msgstr "Ocultar resultados"
 msgid "Failed to connect on {source}"
 msgstr "No se pudo conectar en {source}"
 
-msgid "Model selector"
-msgstr "Selector de modelo"
-
 msgid "Could not update memory. Try again."
 msgstr ""
 
@@ -4444,9 +4432,6 @@ msgstr "Estadísticas en vivo"
 
 msgid "Time"
 msgstr "Hora"
-
-msgid "Fastest responses"
-msgstr "Respuestas más rápidas"
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -5308,9 +5293,6 @@ msgstr "Long"
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}."
 msgstr "No se pudo denunciar a @{0}."
-
-msgid "Default model"
-msgstr "Modelo predeterminado"
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "Podrías perder tus activos si apruebas el sitio web de este token."
@@ -7680,9 +7662,6 @@ msgstr "Ninguna billetera conectada."
 
 msgid "Failed to create schedule post."
 msgstr "No se pudo crear la publicación programada."
-
-msgid "The model new chats start with."
-msgstr "El modelo con el que empiezan los chats nuevos."
 
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Asigna tu Firefly Wallet como administrador de tu cuenta de Lens para autorizar a Firefly el inicio de sesión automático."

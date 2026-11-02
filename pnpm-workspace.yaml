@@ -87,6 +87,8 @@ peerDependencyRules:
     ignoreMissing: []
     allowedVersions:
         react: 19.2.9
+        # 0.28 leaks its `process` shim into the Nitro SSR runner (process.pid undefined); 0.25 works on vite 8.
+        vite-plugin-node-polyfills>vite: '8'
 
 packageExtensions:
     '@reown/appkit-utils@1.8.24':

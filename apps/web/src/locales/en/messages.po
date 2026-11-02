@@ -1826,9 +1826,6 @@ msgstr "Ask anything"
 msgid "Transaction"
 msgstr "Transaction"
 
-msgid "Speed and quality"
-msgstr "Speed and quality"
-
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "Failed to unmute {displayName} on {sourceName}."
 
@@ -3946,9 +3943,6 @@ msgstr "All posts from @{0} will be hidden from you"
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "No Farcaster account? <0>Sign up</0> on Firefly"
 
-msgid "Show the model picker under the message box."
-msgstr "Show the model picker under the message box."
-
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 
@@ -4012,9 +4006,6 @@ msgstr "You have joined the club."
 
 msgid "Failed to load API keys."
 msgstr "Failed to load API keys."
-
-msgid "Most capable"
-msgstr "Most capable"
 
 msgid "The user canceled the operation."
 msgstr "The user canceled the operation."
@@ -4371,9 +4362,6 @@ msgstr "Hide results"
 msgid "Failed to connect on {source}"
 msgstr "Failed to connect on {source}"
 
-msgid "Model selector"
-msgstr "Model selector"
-
 msgid "Could not update memory. Try again."
 msgstr "Could not update memory. Try again."
 
@@ -4443,9 +4431,6 @@ msgstr "Live Stats"
 
 msgid "Time"
 msgstr "Time"
-
-msgid "Fastest responses"
-msgstr "Fastest responses"
 
 msgid "Firefly"
 msgstr "Firefly"
@@ -5307,9 +5292,6 @@ msgstr "Long"
 #. placeholder {0}: getProfileDisplayHandle(profile)
 msgid "Failed to report @{0}."
 msgstr "Failed to report @{0}."
-
-msgid "Default model"
-msgstr "Default model"
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "You may lose your assets if giving approval to the website of this token."
@@ -7679,9 +7661,6 @@ msgstr "No connected wallet."
 
 msgid "Failed to create schedule post."
 msgstr "Failed to create schedule post."
-
-msgid "The model new chats start with."
-msgstr "The model new chats start with."
 
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
