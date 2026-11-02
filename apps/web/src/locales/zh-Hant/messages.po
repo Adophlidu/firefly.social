@@ -2293,6 +2293,9 @@ msgstr "只做掛單委託會立即成交。"
 msgid "Replying to <0>@{0}</0> and <1>@{1}</1> on {2}"
 msgstr "在{2}回覆 <0>@{0}</0> 和 <1>@{1}</1>"
 
+msgid "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
+msgstr "<0>Enter</0> 傳送，<1>Shift+Enter</1> 換行。"
+
 msgid "Funding/Countdown"
 msgstr "資金費/倒數"
 
@@ -3295,9 +3298,6 @@ msgstr "獲獎者"
 
 msgid "Cancel Repost"
 msgstr "取消轉發"
-
-msgid "⌘/Ctrl+Enter sends, Enter adds a new line."
-msgstr "⌘/Ctrl+Enter 傳送，Enter 換行。"
 
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
@@ -4744,6 +4744,9 @@ msgstr "投資組合"
 msgid "Download Wallet"
 msgstr "下載錢包"
 
+msgid "<0>⌘/Ctrl+Enter</0> sends, <1>Enter</1> adds a new line."
+msgstr "<0>⌘/Ctrl+Enter</0> 傳送，<1>Enter</1> 換行。"
+
 msgid "Direction"
 msgstr "方向"
 
@@ -5636,9 +5639,6 @@ msgstr "封面背景"
 
 msgid "Handle a {method} request"
 msgstr "處理 {method} 請求"
-
-msgid "Enter sends, Shift+Enter adds a new line."
-msgstr "Enter 傳送，Shift+Enter 換行。"
 
 msgid "PENALTY"
 msgstr "PK"

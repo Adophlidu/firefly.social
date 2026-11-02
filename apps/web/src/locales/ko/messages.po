@@ -2293,6 +2293,9 @@ msgstr "포스트온리 주문이 즉시 체결됩니다."
 msgid "Replying to <0>@{0}</0> and <1>@{1}</1> on {2}"
 msgstr "{2}에서 <0>@{0}</0> 및 <1>@{1}</1>에게 답글 중"
 
+msgid "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
+msgstr "<0>Enter</0>로 전송하고 <1>Shift+Enter</1>로 줄을 바꿉니다."
+
 msgid "Funding/Countdown"
 msgstr "펀딩비/카운트다운"
 
@@ -3295,9 +3298,6 @@ msgstr "수령자"
 
 msgid "Cancel Repost"
 msgstr "리포스트 취소"
-
-msgid "⌘/Ctrl+Enter sends, Enter adds a new line."
-msgstr "⌘/Ctrl+Enter로 전송하고 Enter로 줄을 바꿉니다."
 
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
@@ -4744,6 +4744,9 @@ msgstr "포트폴리오"
 msgid "Download Wallet"
 msgstr "지갑 다운로드"
 
+msgid "<0>⌘/Ctrl+Enter</0> sends, <1>Enter</1> adds a new line."
+msgstr "<0>⌘/Ctrl+Enter</0>로 전송하고 <1>Enter</1>로 줄을 바꿉니다."
+
 msgid "Direction"
 msgstr "방향"
 
@@ -5636,9 +5639,6 @@ msgstr "커버 배경"
 
 msgid "Handle a {method} request"
 msgstr "{method} 요청 처리"
-
-msgid "Enter sends, Shift+Enter adds a new line."
-msgstr "Enter로 전송하고 Shift+Enter로 줄을 바꿉니다."
 
 msgid "PENALTY"
 msgstr "승부차기"

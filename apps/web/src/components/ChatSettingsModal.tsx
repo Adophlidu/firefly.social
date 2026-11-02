@@ -221,16 +221,6 @@ const GeneralSettings = memo(function GeneralSettings() {
                     />
                 </ChatSettingsRow>
                 <ChatSettingsRow
-                    label={<Trans>Follow-up suggestions</Trans>}
-                    description={<Trans>Suggest what to ask next under each reply.</Trans>}
-                >
-                    <Switch
-                        aria-label={t`Follow-up suggestions`}
-                        checked={preferences.followupSuggestions}
-                        onChange={(followupSuggestions) => writeChatPreferences({ followupSuggestions })}
-                    />
-                </ChatSettingsRow>
-                <ChatSettingsRow
                     label={<Trans>Tool call display</Trans>}
                     description={<Trans>How tool calls show while a reply is working.</Trans>}
                 >
@@ -253,12 +243,30 @@ const GeneralSettings = memo(function GeneralSettings() {
                     />
                 </ChatSettingsRow>
                 <ChatSettingsRow
+                    label={<Trans>Follow-up suggestions</Trans>}
+                    description={<Trans>Suggest what to ask next under each reply.</Trans>}
+                >
+                    <Switch
+                        aria-label={t`Follow-up suggestions`}
+                        checked={preferences.followupSuggestions}
+                        onChange={(followupSuggestions) => writeChatPreferences({ followupSuggestions })}
+                    />
+                </ChatSettingsRow>
+                <ChatSettingsRow
                     label={<Trans>Send with Enter</Trans>}
                     description={
                         preferences.enterToSend ? (
-                            <Trans>Enter sends, Shift+Enter adds a new line.</Trans>
+                            <Trans>
+                                <code className="rounded bg-lightBg px-1 font-mono text-main">Enter</code> sends,{' '}
+                                <code className="rounded bg-lightBg px-1 font-mono text-main">Shift+Enter</code> adds a
+                                new line.
+                            </Trans>
                         ) : (
-                            <Trans>⌘/Ctrl+Enter sends, Enter adds a new line.</Trans>
+                            <Trans>
+                                <code className="rounded bg-lightBg px-1 font-mono text-main">⌘/Ctrl+Enter</code> sends,{' '}
+                                <code className="rounded bg-lightBg px-1 font-mono text-main">Enter</code> adds a new
+                                line.
+                            </Trans>
                         )
                     }
                 >

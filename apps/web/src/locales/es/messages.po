@@ -2305,6 +2305,9 @@ msgstr "La orden solo de publicación se ejecutaría de inmediato."
 msgid "Replying to <0>@{0}</0> and <1>@{1}</1> on {2}"
 msgstr "Respondiendo a <0>@{0}</0> y <1>@{1}</1> en {2}"
 
+msgid "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
+msgstr "<0>Enter</0> envía y <1>Shift+Enter</1> añade una nueva línea."
+
 msgid "Funding/Countdown"
 msgstr "Financiación/Cuenta atrás"
 
@@ -3314,9 +3317,6 @@ msgstr "Ganadores"
 
 msgid "Cancel Repost"
 msgstr "Cancelar republicación"
-
-msgid "⌘/Ctrl+Enter sends, Enter adds a new line."
-msgstr "⌘/Ctrl+Enter envía y Enter añade una nueva línea."
 
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
@@ -4775,6 +4775,9 @@ msgstr "Portafolio"
 msgid "Download Wallet"
 msgstr "Descargar cartera"
 
+msgid "<0>⌘/Ctrl+Enter</0> sends, <1>Enter</1> adds a new line."
+msgstr "<0>⌘/Ctrl+Enter</0> envía y <1>Enter</1> añade una nueva línea."
+
 msgid "Direction"
 msgstr "Dirección"
 
@@ -5674,9 +5677,6 @@ msgstr "Fondo de portada"
 
 msgid "Handle a {method} request"
 msgstr "Atender una solicitud {method}"
-
-msgid "Enter sends, Shift+Enter adds a new line."
-msgstr "Enter envía y Shift+Enter añade una nueva línea."
 
 msgid "PENALTY"
 msgstr "PENAL"

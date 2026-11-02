@@ -2293,6 +2293,9 @@ msgstr "ポストオンリー注文が即座に約定してしまいます。"
 msgid "Replying to <0>@{0}</0> and <1>@{1}</1> on {2}"
 msgstr "{2} で <0>@{0}</0> と <1>@{1}</1> に返信中"
 
+msgid "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
+msgstr "<0>Enter</0> で送信、<1>Shift+Enter</1> で改行します。"
+
 msgid "Funding/Countdown"
 msgstr "ファンディング/カウントダウン"
 
@@ -3295,9 +3298,6 @@ msgstr "当選者"
 
 msgid "Cancel Repost"
 msgstr "リポストをキャンセル"
-
-msgid "⌘/Ctrl+Enter sends, Enter adds a new line."
-msgstr "⌘/Ctrl+Enter で送信、Enter で改行します。"
 
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
@@ -4744,6 +4744,9 @@ msgstr "ポートフォリオ"
 msgid "Download Wallet"
 msgstr "ウォレットをダウンロード"
 
+msgid "<0>⌘/Ctrl+Enter</0> sends, <1>Enter</1> adds a new line."
+msgstr "<0>⌘/Ctrl+Enter</0> で送信、<1>Enter</1> で改行します。"
+
 msgid "Direction"
 msgstr "方向"
 
@@ -5636,9 +5639,6 @@ msgstr "カバー背景"
 
 msgid "Handle a {method} request"
 msgstr "{method} リクエストを処理"
-
-msgid "Enter sends, Shift+Enter adds a new line."
-msgstr "Enter で送信、Shift+Enter で改行します。"
 
 msgid "PENALTY"
 msgstr "PK"

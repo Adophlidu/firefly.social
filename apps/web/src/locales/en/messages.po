@@ -2304,6 +2304,9 @@ msgstr "The post-only order would execute immediately."
 msgid "Replying to <0>@{0}</0> and <1>@{1}</1> on {2}"
 msgstr "Replying to <0>@{0}</0> and <1>@{1}</1> on {2}"
 
+msgid "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
+msgstr "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
+
 msgid "Funding/Countdown"
 msgstr "Funding/Countdown"
 
@@ -3313,9 +3316,6 @@ msgstr "Winners"
 
 msgid "Cancel Repost"
 msgstr "Cancel Repost"
-
-msgid "⌘/Ctrl+Enter sends, Enter adds a new line."
-msgstr "⌘/Ctrl+Enter sends, Enter adds a new line."
 
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
@@ -4774,6 +4774,9 @@ msgstr "Portfolio"
 msgid "Download Wallet"
 msgstr "Download Wallet"
 
+msgid "<0>⌘/Ctrl+Enter</0> sends, <1>Enter</1> adds a new line."
+msgstr "<0>⌘/Ctrl+Enter</0> sends, <1>Enter</1> adds a new line."
+
 msgid "Direction"
 msgstr "Direction"
 
@@ -5673,9 +5676,6 @@ msgstr "Cover background"
 
 msgid "Handle a {method} request"
 msgstr "Handle a {method} request"
-
-msgid "Enter sends, Shift+Enter adds a new line."
-msgstr "Enter sends, Shift+Enter adds a new line."
 
 msgid "PENALTY"
 msgstr "PENALTY"
