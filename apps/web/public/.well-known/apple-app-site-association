@@ -22,6 +22,7 @@
                     "/tips/*",
                     "/posted/*",
                     "/tx/*",
+                    "/chat/*",
                     "/*"
                 ],
                 "components": [
@@ -94,6 +95,10 @@
                     {
                         "/": "/opinion/*",
                         "comment": "Matches any URL with a path that starts with /opinion/."
+                    },
+                    {
+                        "/": "/chat/*",
+                        "comment": "Matches any URL with a path that starts with /chat/."
                     }
                 ]
             }
