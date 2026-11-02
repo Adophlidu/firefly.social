@@ -1,11 +1,13 @@
 'use client';
 
+import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { cn } from '@dimensiondev/utils/cn';
 import { useSelectedLayoutSegments } from 'next/navigation.js';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { useAgent } from '#/components/AgentProvider.js';
 import { SideBar } from '#/components/SideBar/index.js';
+import { ASIDE_HIDDEN_HINT_MEDIA_QUERY } from '#/helpers/asideHiddenHint.js';
 import { type AppShellSidebar, resolveAppShellMode } from '#/helpers/resolveAppShellMode.js';
 
 /**
@@ -84,10 +86,20 @@ interface AppShellProps {
  * Chat's media viewer is a descendant of the frame; when it mounts, the frame
  * grows to the viewport so the preview can sit on the right edge instead of
  * eating the message list while the side margins stay empty.
+ *
+ * The fold: below the aside's 1024px breakpoint (`asideHiddenHint`; iPad portrait, narrow
+ * windows) the route's `expanded` mode renders as `compact` — there is no right column next to
+ * the shell there, so the rail folds like perps'. The route's own mode still drives the motion
+ * hooks below: the fold tracks the viewport, so crossing the breakpoint snaps like the rest of
+ * the layout instead of playing the route-change choreography.
  */
 export const AppShell = memo(function AppShell({ children }: AppShellProps) {
     const agent = useAgent();
     const mode = resolveAppShellMode(useSelectedLayoutSegments(), agent);
+    // The fold (see the docblock above). It applies to the presentation only — the hooks
+    // below keep the route's mode so a viewport crossing snaps instead of animating.
+    const asideHidden = useMediaQuery(ASIDE_HIDDEN_HINT_MEDIA_QUERY);
+    const sidebar = asideHidden && mode.sidebar === 'expanded' ? 'compact' : mode.sidebar;
     const moving = useSidebarMotion(mode.sidebar);
     const column = useContentFade(mode.sidebar);
 
@@ -95,17 +107,17 @@ export const AppShell = memo(function AppShell({ children }: AppShellProps) {
 
     return (
         <div
-            data-app-shell={mode.sidebar}
+            data-app-shell={sidebar}
             data-sidebar-motion={moving ? '' : undefined}
             className={cn(
                 'm-auto flex w-full [--sidebar-width:0px] md:min-h-screen md:[--sidebar-expanded-width:235px] lg:w-[1265px] lg:transition-[width] lg:duration-300 lg:ease-in-out lg:[--sidebar-expanded-width:289px] lg:[&:has([data-media-viewer])]:w-full',
-                SIDEBAR_WIDTH[mode.sidebar],
+                SIDEBAR_WIDTH[sidebar],
             )}
         >
             <div ref={column} data-app-shell-column className="flex w-full min-w-0 pl-[var(--sidebar-width)]">
                 {children}
             </div>
-            {mode.sidebar !== 'none' ? <SideBar compact={mode.sidebar === 'compact'} /> : null}
+            {sidebar !== 'none' ? <SideBar compact={sidebar === 'compact'} /> : null}
         </div>
     );
 });

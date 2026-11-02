@@ -12,6 +12,7 @@ import type { ReactNode } from 'react';
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { Script } from '#/esm/Script.js';
 import { inter } from '#/fonts/inter.js';
+import { ASIDE_HIDDEN_HINT_INIT_SCRIPT } from '#/helpers/asideHiddenHint.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { HOME_SESSION_HINT_INIT_SCRIPT } from '#/helpers/homeSessionHint.js';
 
@@ -57,6 +58,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     remain the source of truth. The matching CSS lives in globals.css.
                     Update cspHandler.ts script-src if you edit this. */}
                 <script dangerouslySetInnerHTML={{ __html: HOME_SESSION_HINT_INIT_SCRIPT }} />
+                {/* Pre-paint: in the band below the aside's 1024px breakpoint (iPad portrait,
+                    narrow windows), mark <html data-aside-hidden> so the CSS in globals.css holds
+                    the shell's expanded sidebar in its compact shape until hydration makes the
+                    same fold in AppShell. The viewport is only known on the client, so this stays
+                    client-side; AppShell remains the source of truth.
+                    Update cspHandler.ts script-src if you edit this. */}
+                <script dangerouslySetInnerHTML={{ __html: ASIDE_HIDDEN_HINT_INIT_SCRIPT }} />
                 {/* eslint-enable react/no-danger */}
                 <Script src="/js/polyfills/base.js" strategy="beforeInteractive" />
                 {IS_PRODUCTION || envs.external.NEXT_PUBLIC_TELEMETRY === STATUS.Enabled ? (

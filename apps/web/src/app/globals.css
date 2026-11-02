@@ -24,6 +24,30 @@ html:not([data-session='1']) [data-session-only] {
     display: none;
 }
 
+/* Anti-flash: the inline head script sets <html data-aside-hidden> before first paint when the
+   viewport is below the aside's 1024px breakpoint but wide enough for the navigation rail (the
+   md..1024px band: iPad portrait, narrow windows), where AppShell folds the route's expanded
+   sidebar into the compact rail. The server cannot know the viewport, so the shell is served
+   expanded; until hydration switches AppShell to compact, hold the rail at the compact width
+   (93px, SIDEBAR_WIDTH in AppShell.tsx) and keep the expanded-only labels and the collapsible
+   tracks out of it. The band negates the aside's own breakpoint as a Level 4 media condition
+   (the same string as ASIDE_HIDDEN_HINT_MEDIA_QUERY), so the override drops together with the
+   responsive classes the moment the aside joins. The compact-only decorations still wait for
+   hydration, which alone carries data-sidebar-mode. */
+@media (min-width: 619px) and (not (min-width: 1024px)) {
+    html[data-aside-hidden] [data-app-shell='expanded'] {
+        --sidebar-width: 93px;
+    }
+
+    html[data-aside-hidden] [data-app-shell='expanded'] [data-sidebar] .sidebar-expanded-only {
+        display: none;
+    }
+
+    html[data-aside-hidden] [data-app-shell='expanded'] [data-sidebar] .sidebar-collapsible {
+        grid-template-columns: 0fr;
+    }
+}
+
 /* The navigation sidebar's rail and the content column's left padding animate together, and only
    while the app shell switches sidebar modes (AppShell sets data-sidebar-motion for the duration):
    a resize across a breakpoint snaps like the rest of the layout. The choreography inside the

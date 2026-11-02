@@ -31,7 +31,7 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
         <footer
             data-sidebar-mode={collapsed ? 'compact' : 'expanded'}
             className={cn(
-                'absolute inset-x-0 bottom-20 transition-[padding-left] duration-300 ease-in-out pb-safe-or-10 motion-reduce:transition-none',
+                'absolute inset-x-0 bottom-0 transition-[padding-left] duration-300 ease-in-out pb-safe-or-10 motion-reduce:transition-none',
                 collapsed ? 'pl-2 md:pl-[14px]' : 'pl-2 md:pl-6',
             )}
         >

@@ -1,6 +1,7 @@
 import { IS_DEVELOPMENT } from '@dimensiondev/constants';
 import { type NextRequest, NextResponse } from 'next/server.js';
 
+import { ASIDE_HIDDEN_HINT_INIT_SCRIPT_CSP_HASH } from '#/helpers/asideHiddenHint.js';
 import { HOME_SESSION_HINT_INIT_SCRIPT_CSP_HASH } from '#/helpers/homeSessionHint.js';
 
 const EXTRA_SOURCES = IS_DEVELOPMENT
@@ -119,6 +120,10 @@ function buildCSP(): string {
         // Pre-paint session hint script (HOME_SESSION_HINT_INIT_SCRIPT in apps/web/src/app/layout.tsx);
         // the hash lives next to the script so a test can recompute it from the source string
         IS_DEVELOPMENT ? null : HOME_SESSION_HINT_INIT_SCRIPT_CSP_HASH,
+        // Pre-paint aside-hidden sidebar fold script (ASIDE_HIDDEN_HINT_INIT_SCRIPT in
+        // apps/web/src/app/layout.tsx); the hash lives next to the script so a test can
+        // recompute it from the source string
+        IS_DEVELOPMENT ? null : ASIDE_HIDDEN_HINT_INIT_SCRIPT_CSP_HASH,
         IS_DEVELOPMENT ? "'unsafe-eval' 'unsafe-inline'" : null,
         'www.googletagmanager.com',
         'static.cloudflareinsights.com',
