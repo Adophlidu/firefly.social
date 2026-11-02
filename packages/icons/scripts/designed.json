@@ -2,18 +2,12 @@
     "arrow-left": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "back",
-            "previous"
-        ]
+        "keywords": ["back", "previous"]
     },
     "arrow-up": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "send",
-            "submit"
-        ]
+        "keywords": ["send", "submit"]
     },
     "arrow-down": {
         "source": "firefly",
@@ -23,9 +17,7 @@
     "arrow-down-left": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "receive"
-        ]
+        "keywords": ["receive"]
     },
     "chevron-double-left": {
         "source": "firefly",
@@ -40,182 +32,112 @@
     "corner-down-left": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "enter",
-            "return"
-        ]
+        "keywords": ["enter", "return"]
     },
     "corner-down-right": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "reply",
-            "thread"
-        ]
+        "keywords": ["reply", "thread"]
     },
     "undo": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "revoke",
-            "back"
-        ]
+        "keywords": ["revoke", "back"]
     },
     "trending-up": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "price up",
-            "gain"
-        ]
+        "keywords": ["price up", "gain"]
     },
     "trending-down": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "price down",
-            "loss"
-        ]
+        "keywords": ["price down", "loss"]
     },
     "maximize": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "expand",
-            "fullscreen"
-        ]
+        "keywords": ["expand", "fullscreen"]
     },
     "minimize": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "collapse",
-            "exit fullscreen"
-        ]
+        "keywords": ["collapse", "exit fullscreen"]
     },
     "download": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "save",
-            "acquired"
-        ]
+        "keywords": ["save", "acquired"]
     },
     "log-out": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "sign out",
-            "logout"
-        ]
+        "keywords": ["sign out", "logout"]
     },
     "sort": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "ascending",
-            "order"
-        ]
+        "keywords": ["ascending", "order"]
     },
     "shuffle": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "toggle",
-            "random"
-        ]
+        "keywords": ["toggle", "random"]
     },
     "link": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "url",
-            "chain"
-        ]
+        "keywords": ["url", "chain"]
     },
     "unlink": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "disconnect"
-        ]
+        "keywords": ["disconnect"]
     },
     "edit-square": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "compose",
-            "write",
-            "pencil"
-        ]
+        "keywords": ["compose", "write", "pencil"]
     },
     "feather": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "quill",
-            "pen",
-            "write",
-            "compose",
-            "ink"
-        ]
+        "keywords": ["quill", "pen", "write", "compose", "ink"]
     },
     "loader": {
         "source": "firefly",
         "category": "status",
-        "keywords": [
-            "loading",
-            "spinner"
-        ]
+        "keywords": ["loading", "spinner"]
     },
     "more-circle": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "ellipsis",
-            "options"
-        ]
+        "keywords": ["ellipsis", "options"]
     },
     "adjustments": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "settings",
-            "sliders",
-            "controls"
-        ]
+        "keywords": ["settings", "sliders", "controls"]
     },
     "add-square": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "plus",
-            "new"
-        ]
+        "keywords": ["plus", "new"]
     },
     "subtract-square": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "minus",
-            "remove"
-        ]
+        "keywords": ["minus", "remove"]
     },
     "check-square": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "checkbox",
-            "vote",
-            "tick"
-        ]
+        "keywords": ["checkbox", "vote", "tick"]
     },
     "close-square": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "dismiss"
-        ]
+        "keywords": ["dismiss"]
     },
     "bookmark": {
         "source": "firefly",
@@ -225,330 +147,202 @@
     "archive": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "box",
-            "storage"
-        ]
+        "keywords": ["box", "storage"]
     },
     "flag": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "report"
-        ]
+        "keywords": ["report"]
     },
     "block": {
         "source": "firefly",
         "category": "status",
-        "keywords": [
-            "ban",
-            "forbidden"
-        ]
+        "keywords": ["ban", "forbidden"]
     },
     "thumb-up": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "like",
-            "agree"
-        ]
+        "keywords": ["like", "agree"]
     },
     "thumb-down": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "dislike",
-            "disagree"
-        ]
+        "keywords": ["dislike", "disagree"]
     },
     "close-circle": {
         "source": "firefly",
         "category": "status",
-        "keywords": [
-            "error",
-            "failed",
-            "x"
-        ]
+        "keywords": ["error", "failed", "x"]
     },
     "info-circle": {
         "source": "firefly",
         "category": "status",
-        "keywords": [
-            "information",
-            "about"
-        ]
+        "keywords": ["information", "about"]
     },
     "question-circle": {
         "source": "firefly",
         "category": "status",
-        "keywords": [
-            "help"
-        ]
+        "keywords": ["help"]
     },
     "warning-triangle": {
         "source": "firefly",
         "category": "status",
-        "keywords": [
-            "alert",
-            "caution"
-        ]
+        "keywords": ["alert", "caution"]
     },
     "lock": {
         "source": "firefly",
         "category": "security",
-        "keywords": [
-            "private",
-            "protected"
-        ]
+        "keywords": ["private", "protected"]
     },
     "unlock": {
         "source": "firefly",
         "category": "security",
-        "keywords": [
-            "unlocked",
-            "public"
-        ]
+        "keywords": ["unlocked", "public"]
     },
     "key": {
         "source": "firefly",
         "category": "security",
-        "keywords": [
-            "password",
-            "private key"
-        ]
+        "keywords": ["password", "private key"]
     },
     "shield": {
         "source": "firefly",
         "category": "security",
-        "keywords": [
-            "security",
-            "protection"
-        ]
+        "keywords": ["security", "protection"]
     },
     "shield-check": {
         "source": "firefly",
         "category": "security",
-        "keywords": [
-            "secure",
-            "trusted",
-            "verified"
-        ]
+        "keywords": ["secure", "trusted", "verified"]
     },
     "verified": {
         "source": "firefly",
         "category": "security",
-        "keywords": [
-            "badge",
-            "certified",
-            "verify"
-        ]
+        "keywords": ["badge", "certified", "verify"]
     },
     "clock": {
         "source": "firefly",
         "category": "time",
-        "keywords": [
-            "time",
-            "pending"
-        ]
+        "keywords": ["time", "pending"]
     },
     "timer": {
         "source": "firefly",
         "category": "time",
-        "keywords": [
-            "stopwatch",
-            "countdown"
-        ]
+        "keywords": ["stopwatch", "countdown"]
     },
     "hourglass": {
         "source": "firefly",
         "category": "time",
-        "keywords": [
-            "waiting"
-        ]
+        "keywords": ["waiting"]
     },
     "calendar": {
         "source": "firefly",
         "category": "time",
-        "keywords": [
-            "date",
-            "schedule",
-            "event"
-        ]
+        "keywords": ["date", "schedule", "event"]
     },
     "clipboard": {
         "source": "firefly",
         "category": "files",
-        "keywords": [
-            "paste",
-            "notes"
-        ]
+        "keywords": ["paste", "notes"]
     },
     "clipboard-check": {
         "source": "firefly",
         "category": "files",
-        "keywords": [
-            "copied",
-            "done"
-        ]
+        "keywords": ["copied", "done"]
     },
     "document": {
         "source": "firefly",
         "category": "files",
-        "keywords": [
-            "file",
-            "page",
-            "draft"
-        ]
+        "keywords": ["file", "page", "draft"]
     },
     "document-text": {
         "source": "firefly",
         "category": "files",
-        "keywords": [
-            "file",
-            "article"
-        ]
+        "keywords": ["file", "article"]
     },
     "document-add": {
         "source": "firefly",
         "category": "files",
-        "keywords": [
-            "new file",
-            "posted"
-        ]
+        "keywords": ["new file", "posted"]
     },
     "wrap-text": {
         "source": "firefly",
         "category": "files",
-        "keywords": [
-            "line wrap",
-            "soft wrap"
-        ]
+        "keywords": ["line wrap", "soft wrap"]
     },
     "code": {
         "source": "firefly",
         "category": "files",
-        "keywords": [
-            "developer",
-            "embed"
-        ]
+        "keywords": ["developer", "embed"]
     },
     "terminal": {
         "source": "firefly",
         "category": "files",
-        "keywords": [
-            "command line",
-            "console"
-        ]
+        "keywords": ["command line", "console"]
     },
     "table": {
         "source": "firefly",
         "category": "files",
-        "keywords": [
-            "grid",
-            "spreadsheet"
-        ]
+        "keywords": ["grid", "spreadsheet"]
     },
     "cube": {
         "source": "firefly",
         "category": "files",
-        "keywords": [
-            "3d",
-            "object",
-            "nft"
-        ]
+        "keywords": ["3d", "object", "nft"]
     },
     "desktop": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "computer",
-            "monitor"
-        ]
+        "keywords": ["computer", "monitor"]
     },
     "mobile": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "phone",
-            "device"
-        ]
+        "keywords": ["phone", "device"]
     },
     "sun": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "light mode",
-            "day"
-        ]
+        "keywords": ["light mode", "day"]
     },
     "moon": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "dark mode",
-            "night"
-        ]
+        "keywords": ["dark mode", "night"]
     },
     "lightbulb": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "idea",
-            "tip",
-            "insight"
-        ]
+        "keywords": ["idea", "tip", "insight"]
     },
     "brain": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "memory",
-            "mind",
-            "think",
-            "ai"
-        ]
+        "keywords": ["memory", "mind", "think", "ai"]
     },
     "gauge": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "speedometer",
-            "usage",
-            "quota",
-            "dashboard",
-            "meter"
-        ]
+        "keywords": ["speedometer", "usage", "quota", "dashboard", "meter"]
     },
     "cloud": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "weather"
-        ]
+        "keywords": ["weather"]
     },
     "location": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "pin",
-            "place",
-            "map"
-        ]
+        "keywords": ["pin", "place", "map"]
     },
     "scan": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "scanner",
-            "camera scan"
-        ]
+        "keywords": ["scanner", "camera scan"]
     },
     "play": {
         "source": "firefly",
         "category": "media",
-        "keywords": [
-            "start"
-        ]
+        "keywords": ["start"]
     },
     "pause": {
         "source": "firefly",
@@ -563,314 +357,186 @@
     "music": {
         "source": "firefly",
         "category": "media",
-        "keywords": [
-            "audio",
-            "song"
-        ]
+        "keywords": ["audio", "song"]
     },
     "music-off": {
         "source": "firefly",
         "category": "media",
-        "keywords": [
-            "audio off"
-        ]
+        "keywords": ["audio off"]
     },
     "microphone": {
         "source": "firefly",
         "category": "media",
-        "keywords": [
-            "voice",
-            "record"
-        ]
+        "keywords": ["voice", "record"]
     },
     "camera": {
         "source": "firefly",
         "category": "media",
-        "keywords": [
-            "photo"
-        ]
+        "keywords": ["photo"]
     },
     "live": {
         "source": "firefly",
         "category": "media",
-        "keywords": [
-            "broadcast",
-            "tv",
-            "stream"
-        ]
+        "keywords": ["broadcast", "tv", "stream"]
     },
     "attachment": {
         "source": "firefly",
         "category": "media",
-        "keywords": [
-            "paperclip",
-            "attach"
-        ]
+        "keywords": ["paperclip", "attach"]
     },
     "face-smile": {
         "source": "firefly",
         "category": "media",
-        "keywords": [
-            "emoji",
-            "happy"
-        ]
+        "keywords": ["emoji", "happy"]
     },
     "face-frown": {
         "source": "firefly",
         "category": "media",
-        "keywords": [
-            "sad"
-        ]
+        "keywords": ["sad"]
     },
     "send": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "post",
-            "paper plane",
-            "publish"
-        ]
+        "keywords": ["post", "paper plane", "publish"]
     },
     "send-up-right": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "share",
-            "post",
-            "paper plane",
-            "publish"
-        ]
+        "keywords": ["share", "post", "paper plane", "publish"]
     },
     "at": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "mention",
-            "email"
-        ]
+        "keywords": ["mention", "email"]
     },
     "chat": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "messages",
-            "conversation",
-            "dm"
-        ]
+        "keywords": ["messages", "conversation", "dm"]
     },
     "quote": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "quote post",
-            "citation"
-        ]
+        "keywords": ["quote post", "citation"]
     },
     "repost": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "retweet",
-            "mirror",
-            "share again"
-        ]
+        "keywords": ["retweet", "mirror", "share again"]
     },
     "poll": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "vote",
-            "survey"
-        ]
+        "keywords": ["vote", "survey"]
     },
     "users": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "people",
-            "group",
-            "mutual"
-        ]
+        "keywords": ["people", "group", "mutual"]
     },
     "dice": {
         "source": "firefly",
         "category": "commerce",
-        "keywords": [
-            "bet",
-            "random",
-            "place bet"
-        ]
+        "keywords": ["bet", "random", "place bet"]
     },
     "tag": {
         "source": "firefly",
         "category": "commerce",
-        "keywords": [
-            "sold",
-            "price",
-            "label"
-        ]
+        "keywords": ["sold", "price", "label"]
     },
     "cart": {
         "source": "firefly",
         "category": "commerce",
-        "keywords": [
-            "bought",
-            "buy",
-            "shop"
-        ]
+        "keywords": ["bought", "buy", "shop"]
     },
     "banknote": {
         "source": "firefly",
         "category": "commerce",
-        "keywords": [
-            "cash",
-            "money",
-            "bills"
-        ]
+        "keywords": ["cash", "money", "bills"]
     },
     "dollar-circle": {
         "source": "firefly",
         "category": "commerce",
-        "keywords": [
-            "usd",
-            "currency",
-            "price"
-        ]
+        "keywords": ["usd", "currency", "price"]
     },
     "chart-line": {
         "source": "firefly",
         "category": "commerce",
-        "keywords": [
-            "market",
-            "stats",
-            "graph"
-        ]
+        "keywords": ["market", "stats", "graph"]
     },
     "chart-bar": {
         "source": "firefly",
         "category": "commerce",
-        "keywords": [
-            "stats",
-            "engagement",
-            "analytics"
-        ]
+        "keywords": ["stats", "engagement", "analytics"]
     },
     "trophy": {
         "source": "firefly",
         "category": "commerce",
-        "keywords": [
-            "winner",
-            "cup",
-            "ranking"
-        ]
+        "keywords": ["winner", "cup", "ranking"]
     },
     "circle": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "radio",
-            "unchecked",
-            "empty"
-        ]
+        "keywords": ["radio", "unchecked", "empty"]
     },
     "chevron-circle-left": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "previous"
-        ]
+        "keywords": ["previous"]
     },
     "chevron-circle-right": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "next"
-        ]
+        "keywords": ["next"]
     },
     "chevron-circle-down": {
         "source": "firefly",
         "category": "arrows",
-        "keywords": [
-            "scroll down",
-            "more"
-        ]
+        "keywords": ["scroll down", "more"]
     },
     "layers": {
         "source": "firefly",
         "category": "files",
-        "keywords": [
-            "collect",
-            "collection",
-            "stack"
-        ]
+        "keywords": ["collect", "collection", "stack"]
     },
     "puzzle": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "activity",
-            "campaign",
-            "mission"
-        ]
+        "keywords": ["activity", "campaign", "mission"]
     },
     "align-middle": {
         "source": "firefly",
         "category": "actions",
-        "keywords": [
-            "center",
-            "scroll to center"
-        ]
+        "keywords": ["center", "scroll to center"]
     },
     "user-check": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "followed",
-            "following"
-        ]
+        "keywords": ["followed", "following"]
     },
     "user-remove": {
         "source": "firefly",
         "category": "social",
-        "keywords": [
-            "unfollow",
-            "remove user"
-        ]
+        "keywords": ["unfollow", "remove user"]
     },
     "scale": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "balance",
-            "balanced",
-            "compare"
-        ]
+        "keywords": ["balance", "balanced", "compare"]
     },
     "target": {
         "source": "firefly",
         "category": "system",
-        "keywords": [
-            "aim",
-            "recipient",
-            "goal"
-        ]
+        "keywords": ["aim", "recipient", "goal"]
     },
     "fire": {
         "source": "firefly",
         "category": "commerce",
-        "keywords": [
-            "hot",
-            "trending",
-            "burn"
-        ]
+        "keywords": ["hot", "trending", "burn"]
     },
     "wallet-check": {
         "source": "firefly",
         "category": "commerce",
-        "keywords": [
-            "verified",
-            "trusted",
-            "certified"
-        ]
+        "keywords": ["verified", "trusted", "certified"]
     }
 }

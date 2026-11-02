@@ -11,15 +11,13 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'framer-motion';
 import { memo, useEffect, useRef, useState } from 'react';
 
-import {
-    type ChatMemoryTagGroup,
-    formatMemoryTagTitle,
-    groupChatMemories,
-    summarizeMemoryTagValues,
-} from '#/helpers/groupChatMemories.js';
+import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
+import { downloadChatMemoriesZip } from '#/helpers/exportChatMemories.js';
+import { type ChatMemoryTagGroup, groupChatMemories, summarizeMemoryTagValues } from '#/helpers/groupChatMemories.js';
+import { memoryCategoryLabel, memoryTagLabel } from '#/helpers/memoryLabels.js';
 import { invalidateAiQuota } from '#/hooks/useChatAccess.js';
 import { invalidateChatMemories, useChatMemories } from '#/hooks/useChatMemories.js';
-import { type ChatMemory, deleteChatMemory, type MemoryCategory } from '#/providers/firefly/agent/ChatMemoriesApi.js';
+import { type ChatMemory, deleteChatMemory } from '#/providers/firefly/agent/ChatMemoriesApi.js';
 import { instructChatMemory } from '#/providers/firefly/agent/ChatMemoryInstructApi.js';
 
 function useMemoryMutation() {
@@ -44,26 +42,6 @@ function useMemoryMutation() {
     };
 
     return { busy, error, run };
-}
-
-/** Fixed category ids → display names; always sentence-cased for the list headers. */
-function useMemoryCategoryLabel() {
-    const { t } = useLingui();
-
-    return (category: MemoryCategory): string => {
-        switch (category) {
-            case 'profile':
-                return t`Profile`;
-            case 'preferences':
-                return t`Preferences`;
-            case 'trading':
-                return t`Trading`;
-            case 'interests':
-                return t`Interests`;
-            case 'other':
-                return t`Other`;
-        }
-    };
 }
 
 /**
@@ -218,7 +196,7 @@ const MemoryListRow = memo(function MemoryListRow({
 const MemoryTagListRow = memo(function MemoryTagListRow({ group }: { group: ChatMemoryTagGroup }) {
     return (
         <MemoryListRow
-            title={formatMemoryTagTitle(group.tag)}
+            title={memoryTagLabel(group.tag)}
             summary={summarizeMemoryTagValues(group.memories)}
             updatedAt={group.updatedAt}
             onDelete={async () => {
@@ -242,7 +220,6 @@ const MemoryKeyListRow = memo(function MemoryKeyListRow({ memory }: { memory: Ch
 /** Facts the agent keeps about the user. Creates and edits go through the agent. */
 export const ChatMemorySettings = memo(function ChatMemorySettings() {
     const { t } = useLingui();
-    const categoryLabel = useMemoryCategoryLabel();
     const { data, error, isLoading, refetch } = useChatMemories(true);
 
     const memories = data?.memories ?? [];
@@ -284,13 +261,29 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                 </div>
             ) : (
                 <>
-                    <div className="min-h-0 flex-1 overflow-y-auto pt-2">
+                    <div className="min-h-0 flex-1 overflow-y-auto">
+                        <div className="border-t border-line">
+                            <ChatSettingsRow
+                                label={<Trans>Export memory</Trans>}
+                                description={<Trans>Download your memory as a .zip of Markdown files.</Trans>}
+                            >
+                                <ActionButton
+                                    size="sm"
+                                    variant="secondary"
+                                    disabled={memories.length === 0}
+                                    aria-label={t`Export memory`}
+                                    onClick={() => downloadChatMemoriesZip(memories)}
+                                >
+                                    <Trans>Export</Trans>
+                                </ActionButton>
+                            </ChatSettingsRow>
+                        </div>
                         {memories.length === 0 ? (
                             <p className="py-6 text-center text-sm text-second">
                                 <Trans>Firefly AI hasn&apos;t remembered anything about you yet.</Trans>
                             </p>
                         ) : (
-                            <div className="flex flex-col">
+                            <div className="flex flex-col pt-2">
                                 {groups.map((group, index) => (
                                     <section
                                         key={group.category}
@@ -300,7 +293,7 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                                         })}
                                     >
                                         <h4 className="pb-1 text-sm font-semibold text-main">
-                                            {categoryLabel(group.category)}
+                                            {memoryCategoryLabel(group.category)}
                                         </h4>
                                         <ul className="flex flex-col gap-0.5">
                                             {group.tags.map((tagGroup) => (

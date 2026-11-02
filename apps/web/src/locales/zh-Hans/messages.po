@@ -513,6 +513,9 @@ msgstr "取消点赞交易动态失败。"
 msgid "No"
 msgstr "否"
 
+msgid "People"
+msgstr "人物"
+
 #. placeholder {0}: summary.calls
 msgid "Send {0} calls in one batch"
 msgstr "批量发送 {0} 个调用"
@@ -1037,7 +1040,7 @@ msgid "Sorry, the email you entered is invalid"
 msgstr "抱歉，你输入的邮箱无效"
 
 msgid "Interests"
-msgstr "关注"
+msgstr "兴趣"
 
 msgid "No malicious mining activities found."
 msgstr "未发现恶意挖矿活动。"
@@ -2015,6 +2018,9 @@ msgstr "连接 EVM 兼容钱包"
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {添加评论} reply {发布你的评论} other {{1}}}"
 
+msgid "Accounts"
+msgstr "账户"
+
 msgid "{addressName} is already connected."
 msgstr "{addressName} 已经绑定了。"
 
@@ -2274,6 +2280,9 @@ msgstr "赛事状态"
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "在{3}回复 <0>@{0}</0>，<1>@{1}</1> 和 <2>其他{2} 人</2>"
+
+msgid "Download your memory as a .zip of Markdown files."
+msgstr "将你的记忆下载为 Markdown 文件的 .zip 压缩包。"
 
 msgid "Connect Wallet"
 msgstr "连接钱包"
@@ -2788,6 +2797,9 @@ msgstr "正在使用 {count} 个工具"
 msgid "Making 1 on-chain lookup"
 msgstr "正在查询 1 次链上数据"
 
+msgid "Identity"
+msgstr "身份"
+
 msgid "View More"
 msgstr "查看更多"
 
@@ -3173,6 +3185,9 @@ msgstr "已完成工作"
 msgid "1st Set Winner"
 msgstr "首盘胜者"
 
+msgid "Vault"
+msgstr "金库"
+
 msgid "Edit price"
 msgstr "编辑价格"
 
@@ -3197,8 +3212,14 @@ msgstr "未发现疑似恶意行为。"
 msgid "Failed to load history."
 msgstr "加载历史记录失败。"
 
+msgid "Chains"
+msgstr "链"
+
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "您的浏览器不支持 Firefly Bridge。"
+
+msgid "Strategy"
+msgstr "策略"
 
 msgid "Canceled"
 msgstr "已取消"
@@ -3244,6 +3265,9 @@ msgstr "隐藏代币失败。{message}"
 
 msgid "Schedule"
 msgstr "定时发布"
+
+msgid "Holdings"
+msgstr "持仓"
 
 msgid "In some cases, you can also find a more detailed breakdown of holders in the explorer page."
 msgstr "您也可以在区块链浏览器页面找到更详细的持币者分析。"
@@ -3298,6 +3322,9 @@ msgstr "获奖者"
 
 msgid "Cancel Repost"
 msgstr "取消转发"
+
+msgid "Export"
+msgstr "导出"
 
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
@@ -3434,6 +3461,9 @@ msgstr "firefly.eth 点赞了你的交易"
 
 msgid "The fair price used for margin and liquidation calculations."
 msgstr "用于保证金和强平计算的公允价格。"
+
+msgid "Export memory"
+msgstr "导出记忆"
 
 msgid "Failed to get live market URL. Please try again later."
 msgstr "无法获取实时市场链接。请稍后再试。"
@@ -4195,6 +4225,9 @@ msgstr "订单 B"
 msgid "Failed to connect Telegram"
 msgstr "连接 Telegram 失败"
 
+msgid "Format"
+msgstr "格式"
+
 #. placeholder {0}: Math.floor(span / YEAR_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+year%7D+other+%7B%23+years%7D%7D&pluralize_on=0
 msgid "# year"
@@ -4412,6 +4445,9 @@ msgstr "没有投票权"
 
 msgid "Firefly AI Early Access"
 msgstr "Firefly AI 抢先体验"
+
+msgid "Travel"
+msgstr "旅行"
 
 msgid "Invalid website format"
 msgstr "无效的网站格式"
@@ -5752,12 +5788,18 @@ msgstr "正在加载 1 个技能"
 msgid "Completed"
 msgstr "已完成"
 
+msgid "Work"
+msgstr "工作"
+
 msgid "Failed to unlike prediction."
 msgstr "取消点赞失败。"
 
 #. placeholder {0}: first(post.reactions)?.displayName
 msgid "<0>{0}</0> liked"
 msgstr "<0>{0}</0> 点赞"
+
+msgid "Family"
+msgstr "家庭"
 
 msgid "Phishing activities."
 msgstr "钓鱼活动。"
@@ -6552,6 +6594,9 @@ msgstr "晋级"
 msgid "Status"
 msgstr "状态"
 
+msgid "Tone"
+msgstr "语气"
+
 msgid "Pending"
 msgstr "确认中"
 
@@ -6900,6 +6945,9 @@ msgstr "收集"
 
 msgid "Account disabled due to potential risk. Contact us on <0>Telegram</0> to restore access."
 msgstr "账户因潜在风险已被禁用。请通过 <0>Telegram</0> 联系我们以恢复访问权限。"
+
+msgid "Risk Profile"
+msgstr "风险偏好"
 
 #. placeholder {0}: remainingFailedAt.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+two+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+and+%7BsecondPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+other+%7BYour+posts+failed+to+publish+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D%7D&pluralize_on=0
@@ -7429,6 +7477,9 @@ msgstr "问问 AI"
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "如果该功能存在，项目方即使放弃所有权后仍可能重新获得控制权"
+
+msgid "Risk"
+msgstr "风险"
 
 #. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
 msgid "<0/>{0}<1>today</1><2>${price}</2>"

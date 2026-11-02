@@ -513,6 +513,9 @@ msgstr "거래 좋아요 취소에 실패했습니다."
 msgid "No"
 msgstr "아니요"
 
+msgid "People"
+msgstr "사람"
+
 #. placeholder {0}: summary.calls
 msgid "Send {0} calls in one batch"
 msgstr "{0}개의 호출을 한 번에 전송"
@@ -2015,6 +2018,9 @@ msgstr "이더리움 지갑 연결"
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {댓글 추가} reply {답글 게시} other {{1}}}"
 
+msgid "Accounts"
+msgstr "계정"
+
 msgid "{addressName} is already connected."
 msgstr "{addressName}이(가) 이미 연결되어 있습니다."
 
@@ -2274,6 +2280,9 @@ msgstr "이벤트 상태"
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "{3}에서 <0>@{0}</0>, <1>@{1}</1> 및 <2>외 {2}명</2>에게 답글 중"
+
+msgid "Download your memory as a .zip of Markdown files."
+msgstr "메모리를 Markdown 파일 .zip으로 다운로드합니다."
 
 msgid "Connect Wallet"
 msgstr "지갑 연결"
@@ -2788,6 +2797,9 @@ msgstr "도구 {count}개 사용 중"
 msgid "Making 1 on-chain lookup"
 msgstr "온체인 조회 1회 진행 중"
 
+msgid "Identity"
+msgstr "신원"
+
 msgid "View More"
 msgstr "더 보기"
 
@@ -3173,6 +3185,9 @@ msgstr "작업함"
 msgid "1st Set Winner"
 msgstr "1세트 승자"
 
+msgid "Vault"
+msgstr "볼트"
+
 msgid "Edit price"
 msgstr "가격 수정"
 
@@ -3197,8 +3212,14 @@ msgstr "악성 행위가 의심되지 않습니다."
 msgid "Failed to load history."
 msgstr "기록을 불러오지 못했습니다."
 
+msgid "Chains"
+msgstr "체인"
+
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "브라우저가 Firefly Bridge를 지원하지 않습니다."
+
+msgid "Strategy"
+msgstr "전략"
 
 msgid "Canceled"
 msgstr "취소됨"
@@ -3244,6 +3265,9 @@ msgstr "토큰을 숨기지 못했습니다. {message}"
 
 msgid "Schedule"
 msgstr "예약"
+
+msgid "Holdings"
+msgstr "보유 자산"
 
 msgid "In some cases, you can also find a more detailed breakdown of holders in the explorer page."
 msgstr "경우에 따라 익스플로러 페이지에서 보유자에 대한 더 자세한 분석을 확인할 수 있습니다."
@@ -3298,6 +3322,9 @@ msgstr "수령자"
 
 msgid "Cancel Repost"
 msgstr "리포스트 취소"
+
+msgid "Export"
+msgstr "내보내기"
 
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
@@ -3434,6 +3461,9 @@ msgstr "firefly.eth가 회원님의 거래에 좋아요를 눌렀습니다"
 
 msgid "The fair price used for margin and liquidation calculations."
 msgstr "마진 및 청산 계산에 사용되는 공정 가격입니다."
+
+msgid "Export memory"
+msgstr "메모리 내보내기"
 
 msgid "Failed to get live market URL. Please try again later."
 msgstr "라이브 마켓 URL을 가져오지 못했습니다. 나중에 다시 시도해 주세요."
@@ -4195,6 +4225,9 @@ msgstr "주문 B"
 msgid "Failed to connect Telegram"
 msgstr "Telegram을 연결하지 못했습니다"
 
+msgid "Format"
+msgstr "형식"
+
 #. placeholder {0}: Math.floor(span / YEAR_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+year%7D+other+%7B%23+years%7D%7D&pluralize_on=0
 msgid "# year"
@@ -4412,6 +4445,9 @@ msgstr "투표권 없음"
 
 msgid "Firefly AI Early Access"
 msgstr "Firefly AI 얼리 액세스"
+
+msgid "Travel"
+msgstr "여행"
 
 msgid "Invalid website format"
 msgstr "유효하지 않은 웹사이트 형식"
@@ -5752,12 +5788,18 @@ msgstr "스킬 1개 불러오는 중"
 msgid "Completed"
 msgstr "완료됨"
 
+msgid "Work"
+msgstr "업무"
+
 msgid "Failed to unlike prediction."
 msgstr "예측 좋아요 취소에 실패했습니다."
 
 #. placeholder {0}: first(post.reactions)?.displayName
 msgid "<0>{0}</0> liked"
 msgstr "<0>{0}</0>님이 좋아요함"
+
+msgid "Family"
+msgstr "가족"
 
 msgid "Phishing activities."
 msgstr "피싱 활동."
@@ -6552,6 +6594,9 @@ msgstr "진출"
 msgid "Status"
 msgstr "상태"
 
+msgid "Tone"
+msgstr "어조"
+
 msgid "Pending"
 msgstr "대기 중"
 
@@ -6900,6 +6945,9 @@ msgstr "수집"
 
 msgid "Account disabled due to potential risk. Contact us on <0>Telegram</0> to restore access."
 msgstr "잠재적 위험으로 계정이 비활성화되었습니다. <0>Telegram</0>으로 문의하여 액세스를 복구하세요."
+
+msgid "Risk Profile"
+msgstr "위험 성향"
 
 #. placeholder {0}: remainingFailedAt.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+two+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+and+%7BsecondPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+other+%7BYour+posts+failed+to+publish+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D%7D&pluralize_on=0
@@ -7429,6 +7477,9 @@ msgstr "AI에게 묻기"
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "이 기능이 존재하면 프로젝트 소유자가 소유권을 포기한 후에도 다시 획득할 수 있습니다"
+
+msgid "Risk"
+msgstr "위험"
 
 #. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
 msgid "<0/>{0}<1>today</1><2>${price}</2>"

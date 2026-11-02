@@ -517,6 +517,9 @@ msgstr "No se pudo quitar el me gusta de la operación."
 msgid "No"
 msgstr "No"
 
+msgid "People"
+msgstr "Personas"
+
 #. placeholder {0}: summary.calls
 msgid "Send {0} calls in one batch"
 msgstr "Enviar {0} llamadas en un solo lote"
@@ -2027,6 +2030,9 @@ msgstr "Conectar cartera de Ethereum"
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {Añadir un comentario} reply {Publicar tu respuesta} other {{1}}}"
 
+msgid "Accounts"
+msgstr "Cuentas"
+
 msgid "{addressName} is already connected."
 msgstr "{addressName} ya está conectado."
 
@@ -2286,6 +2292,9 @@ msgstr "Estado del evento"
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "Respondiendo a <0>@{0}</0>, <1>@{1}</1> y <2>{2} más</2> en {3}"
+
+msgid "Download your memory as a .zip of Markdown files."
+msgstr "Descarga tu memoria como un .zip de archivos Markdown."
 
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
@@ -2804,6 +2813,9 @@ msgstr "Usando {count} herramientas"
 msgid "Making 1 on-chain lookup"
 msgstr "Consultando 1 dato on-chain"
 
+msgid "Identity"
+msgstr "Identidad"
+
 msgid "View More"
 msgstr "Ver Más"
 
@@ -3191,6 +3203,9 @@ msgstr "Trabajó"
 msgid "1st Set Winner"
 msgstr "Ganador del 1.er set"
 
+msgid "Vault"
+msgstr "Bóveda"
+
 msgid "Edit price"
 msgstr "Editar precio"
 
@@ -3215,8 +3230,14 @@ msgstr "No se ha detectado comportamiento posiblemente malicioso."
 msgid "Failed to load history."
 msgstr "No se pudo cargar el historial."
 
+msgid "Chains"
+msgstr "Cadenas"
+
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "Su navegador no es compatible con Firefly Bridge."
+
+msgid "Strategy"
+msgstr "Estrategia"
 
 msgid "Canceled"
 msgstr "Cancelado"
@@ -3263,6 +3284,9 @@ msgstr "No se pudo ocultar el token. {message}"
 
 msgid "Schedule"
 msgstr "Programar"
+
+msgid "Holdings"
+msgstr "Tenencias"
 
 msgid "In some cases, you can also find a more detailed breakdown of holders in the explorer page."
 msgstr "En algunos casos, también puedes encontrar un desglose más detallado de los titulares en la página del explorador."
@@ -3317,6 +3341,9 @@ msgstr "Ganadores"
 
 msgid "Cancel Repost"
 msgstr "Cancelar republicación"
+
+msgid "Export"
+msgstr "Exportar"
 
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
@@ -3455,6 +3482,9 @@ msgstr "firefly.eth le gustó tu transacción"
 
 msgid "The fair price used for margin and liquidation calculations."
 msgstr "El precio justo utilizado para los cálculos de margen y liquidación."
+
+msgid "Export memory"
+msgstr "Exportar memoria"
 
 msgid "Failed to get live market URL. Please try again later."
 msgstr "No se pudo obtener la URL del mercado en vivo. Vuelva a intentarlo más tarde."
@@ -4222,6 +4252,9 @@ msgstr "Orden B"
 msgid "Failed to connect Telegram"
 msgstr "No se pudo conectar Telegram"
 
+msgid "Format"
+msgstr "Formato"
+
 #. placeholder {0}: Math.floor(span / YEAR_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+year%7D+other+%7B%23+years%7D%7D&pluralize_on=0
 msgid "# year"
@@ -4441,6 +4474,9 @@ msgstr "Sin poder de voto"
 
 msgid "Firefly AI Early Access"
 msgstr "Acceso anticipado a Firefly AI"
+
+msgid "Travel"
+msgstr "Viajes"
 
 msgid "Invalid website format"
 msgstr "Formato De Sitio Web No Válido"
@@ -5790,12 +5826,18 @@ msgstr "Cargando 1 habilidad"
 msgid "Completed"
 msgstr "Completado"
 
+msgid "Work"
+msgstr "Trabajo"
+
 msgid "Failed to unlike prediction."
 msgstr "No se pudo quitar Me gusta de la predicción."
 
 #. placeholder {0}: first(post.reactions)?.displayName
 msgid "<0>{0}</0> liked"
 msgstr "A <0>{0}</0> le gustó"
+
+msgid "Family"
+msgstr "Familia"
 
 msgid "Phishing activities."
 msgstr "Actividades de phishing."
@@ -6592,6 +6634,9 @@ msgstr "Avanza"
 msgid "Status"
 msgstr "Estado"
 
+msgid "Tone"
+msgstr "Tono"
+
 msgid "Pending"
 msgstr "Pendiente"
 
@@ -6940,6 +6985,9 @@ msgstr "Coleccionar"
 
 msgid "Account disabled due to potential risk. Contact us on <0>Telegram</0> to restore access."
 msgstr "Cuenta deshabilitada por riesgo potencial. Contáctanos en <0>Telegram</0> para restaurar el acceso."
+
+msgid "Risk Profile"
+msgstr "Perfil de riesgo"
 
 #. placeholder {0}: remainingFailedAt.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+two+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+and+%7BsecondPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+other+%7BYour+posts+failed+to+publish+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D%7D&pluralize_on=0
@@ -7471,6 +7519,9 @@ msgstr "Preguntar a la IA"
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "Si esta función existe, es posible que el propietario del proyecto recupere la propiedad incluso después de haberla cedido"
+
+msgid "Risk"
+msgstr "Riesgo"
 
 #. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
 msgid "<0/>{0}<1>today</1><2>${price}</2>"

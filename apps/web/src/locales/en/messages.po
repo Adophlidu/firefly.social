@@ -516,6 +516,9 @@ msgstr "Failed to unlike trade."
 msgid "No"
 msgstr "No"
 
+msgid "People"
+msgstr "People"
+
 #. placeholder {0}: summary.calls
 msgid "Send {0} calls in one batch"
 msgstr "Send {0} calls in one batch"
@@ -2026,6 +2029,9 @@ msgstr "Connect Ethereum Wallet"
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 
+msgid "Accounts"
+msgstr "Accounts"
+
 msgid "{addressName} is already connected."
 msgstr "{addressName} is already connected."
 
@@ -2285,6 +2291,9 @@ msgstr "Event Status"
 #. placeholder {3}: resolveSourceName(post.source)
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
+
+msgid "Download your memory as a .zip of Markdown files."
+msgstr "Download your memory as a .zip of Markdown files."
 
 msgid "Connect Wallet"
 msgstr "Connect Wallet"
@@ -2803,6 +2812,9 @@ msgstr "Using {count} tools"
 msgid "Making 1 on-chain lookup"
 msgstr "Making 1 on-chain lookup"
 
+msgid "Identity"
+msgstr "Identity"
+
 msgid "View More"
 msgstr "View More"
 
@@ -3190,6 +3202,9 @@ msgstr "Worked"
 msgid "1st Set Winner"
 msgstr "1st Set Winner"
 
+msgid "Vault"
+msgstr "Vault"
+
 msgid "Edit price"
 msgstr "Edit price"
 
@@ -3214,8 +3229,14 @@ msgstr "No suspected malicious behavior found."
 msgid "Failed to load history."
 msgstr "Failed to load history."
 
+msgid "Chains"
+msgstr "Chains"
+
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "Your browser does not support the Firefly Bridge."
+
+msgid "Strategy"
+msgstr "Strategy"
 
 msgid "Canceled"
 msgstr "Canceled"
@@ -3262,6 +3283,9 @@ msgstr "Failed to hide token. {message}"
 
 msgid "Schedule"
 msgstr "Schedule"
+
+msgid "Holdings"
+msgstr "Holdings"
 
 msgid "In some cases, you can also find a more detailed breakdown of holders in the explorer page."
 msgstr "In some cases, you can also find a more detailed breakdown of holders in the explorer page."
@@ -3316,6 +3340,9 @@ msgstr "Winners"
 
 msgid "Cancel Repost"
 msgstr "Cancel Repost"
+
+msgid "Export"
+msgstr "Export"
 
 #. placeholder {0}: error.message
 msgid "Failed to verify address: {0}"
@@ -3454,6 +3481,9 @@ msgstr "firefly.eth liked your transaction"
 
 msgid "The fair price used for margin and liquidation calculations."
 msgstr "The fair price used for margin and liquidation calculations."
+
+msgid "Export memory"
+msgstr "Export memory"
 
 msgid "Failed to get live market URL. Please try again later."
 msgstr "Failed to get live market URL. Please try again later."
@@ -4221,6 +4251,9 @@ msgstr "Order B"
 msgid "Failed to connect Telegram"
 msgstr "Failed to connect Telegram"
 
+msgid "Format"
+msgstr "Format"
+
 #. placeholder {0}: Math.floor(span / YEAR_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+year%7D+other+%7B%23+years%7D%7D&pluralize_on=0
 msgid "# year"
@@ -4440,6 +4473,9 @@ msgstr "No voting power"
 
 msgid "Firefly AI Early Access"
 msgstr "Firefly AI Early Access"
+
+msgid "Travel"
+msgstr "Travel"
 
 msgid "Invalid website format"
 msgstr "Invalid website format"
@@ -5789,12 +5825,18 @@ msgstr "Loading 1 skill"
 msgid "Completed"
 msgstr "Completed"
 
+msgid "Work"
+msgstr "Work"
+
 msgid "Failed to unlike prediction."
 msgstr "Failed to unlike prediction."
 
 #. placeholder {0}: first(post.reactions)?.displayName
 msgid "<0>{0}</0> liked"
 msgstr "<0>{0}</0> liked"
+
+msgid "Family"
+msgstr "Family"
 
 msgid "Phishing activities."
 msgstr "Phishing activities."
@@ -6591,6 +6633,9 @@ msgstr "Advances"
 msgid "Status"
 msgstr "Status"
 
+msgid "Tone"
+msgstr "Tone"
+
 msgid "Pending"
 msgstr "Pending"
 
@@ -6939,6 +6984,9 @@ msgstr "Collect"
 
 msgid "Account disabled due to potential risk. Contact us on <0>Telegram</0> to restore access."
 msgstr "Account disabled due to potential risk. Contact us on <0>Telegram</0> to restore access."
+
+msgid "Risk Profile"
+msgstr "Risk Profile"
 
 #. placeholder {0}: remainingFailedAt.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+two+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+and+%7BsecondPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+other+%7BYour+posts+failed+to+publish+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D%7D&pluralize_on=0
@@ -7470,6 +7518,9 @@ msgstr "Ask AI"
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
+
+msgid "Risk"
+msgstr "Risk"
 
 #. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
 msgid "<0/>{0}<1>today</1><2>${price}</2>"

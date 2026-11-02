@@ -26,6 +26,7 @@ vi.mock('@dimensiondev/utils/formatRelativeTime', () => ({
 }));
 vi.mock('#/hooks/useChatMemories.js', () => ({ useChatMemories: () => memories, invalidateChatMemories }));
 vi.mock('#/hooks/useChatAccess.js', () => ({ invalidateAiQuota }));
+vi.mock('#/helpers/exportChatMemories.js', () => ({ downloadChatMemoriesZip: vi.fn() }));
 vi.mock('#/providers/firefly/agent/ChatMemoriesApi.js', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     ...api,
@@ -108,6 +109,22 @@ describe('ChatMemorySettings', () => {
         renderSettings({ memories: [], count: 0, limit: 100, categories: [...categories] });
         expect(screen.getByText(/hasn't remembered anything/)).toBeTruthy();
         expect(screen.getByPlaceholderText('Tell Firefly what to remember')).toBeTruthy();
+        expect((screen.getByRole('button', { name: 'Export memory' }) as HTMLButtonElement).disabled).toBe(true);
+    });
+
+    test('exports memories from the row above the list', async () => {
+        const { downloadChatMemoriesZip } = await import('#/helpers/exportChatMemories.js');
+        renderSettings({
+            memories: [airport, orphan],
+            count: 2,
+            limit: 100,
+            categories: [...categories],
+        });
+
+        const button = screen.getByRole('button', { name: 'Export memory' }) as HTMLButtonElement;
+        expect(button.disabled).toBe(false);
+        fireEvent.click(button);
+        expect(downloadChatMemoriesZip).toHaveBeenCalledWith([airport, orphan]);
     });
 
     test('sends an instruct turn from the list and refreshes memories', async () => {
