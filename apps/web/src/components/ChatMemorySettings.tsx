@@ -277,7 +277,8 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                 </div>
             ) : (
                 <>
-                    <div className="min-h-0 flex-1 overflow-y-auto">
+                    {/* Vertical scroll only: a row wider than the list must never add a horizontal scrollbar. */}
+                    <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
                         <div className="mt-4 border-t border-line">
                             <ChatSettingsRow
                                 label={<Trans>Export memory</Trans>}
