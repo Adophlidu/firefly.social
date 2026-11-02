@@ -155,11 +155,12 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     const setMediaViewerEntries = useMediaViewerStore.use.setEntries();
     const isMediaViewerOpen = useMediaViewerStore.use.isOpen();
     const iframeKey = shareId ? `share-${shareId}` : (sessionId ?? `new-${blankChatNonce}`);
+    // `?embedded=1` lets the chat SSR its embedded-only chrome (Settings) instead of popping it in after hydration.
     const iframeSrc = shareId
         ? `/chat-iframe/share/${shareId}`
         : sessionId
-          ? `/chat-iframe/${sessionId}`
-          : '/chat-iframe';
+          ? `/chat-iframe/${sessionId}?embedded=1`
+          : '/chat-iframe?embedded=1';
     const isIframeLoaded = loadedIframeKey === iframeKey;
     const iframeKeyRef = useRef(iframeKey);
     iframeKeyRef.current = iframeKey;

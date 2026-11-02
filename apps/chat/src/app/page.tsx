@@ -1,5 +1,10 @@
 import { ChatPage } from '#/components/ChatPage.js';
 
-export default function Page() {
-    return <ChatPage />;
+interface PageProps {
+    searchParams: Promise<{ embedded?: string | string[] }>;
+}
+
+export default async function Page({ searchParams }: PageProps) {
+    const { embedded } = await searchParams;
+    return <ChatPage embedded={embedded === '1'} />;
 }

@@ -92,7 +92,7 @@ describe('ChatEmbed loading state', () => {
         rerender(createElement(ChatEmbed, { sessionId: 'session-b' }));
         const nextFrame = screen.getByTitle('Firefly Chat');
         expect(nextFrame).not.toBe(frame);
-        expect(nextFrame.getAttribute('src')).toBe('/chat-iframe/session-b');
+        expect(nextFrame.getAttribute('src')).toBe('/chat-iframe/session-b?embedded=1');
         expect(screen.getByRole('status')).toBeTruthy();
 
         fireEvent.load(nextFrame);
@@ -115,7 +115,7 @@ describe('ChatEmbed new chat', () => {
         window.dispatchEvent(new Event('firefly-chat-reset'));
 
         expect(postMessage).toHaveBeenCalledWith({ source: 'firefly-web', type: 'reset-chat' }, window.location.origin);
-        expect(frame.getAttribute('src')).toBe('/chat-iframe');
+        expect(frame.getAttribute('src')).toBe('/chat-iframe?embedded=1');
         expect(push).not.toHaveBeenCalled();
     });
 });

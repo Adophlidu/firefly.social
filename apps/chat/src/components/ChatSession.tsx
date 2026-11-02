@@ -112,6 +112,8 @@ const chatReducer = createChatReducer();
 interface ChatSessionProps {
     sessionId: string | null;
     initialData: ChatSessionHistory | null;
+    /** The host's `?embedded=1` hint, so SSR already renders the embedded-only chrome. */
+    initialEmbedded: boolean;
     /** Remount this blank chat when Next still thinks we are on `/`. */
     onResetBlankChat: () => void;
     /** A blank chat got its id from the first stream; called before the URL mirrors it. */
@@ -123,7 +125,13 @@ interface ChatSessionProps {
  * `resume`: eve replays the stream from the saved cursor, follows a turn that
  * is still running, and settles straight to `ready` when the tail is idle.
  */
-export function ChatSession({ sessionId, initialData, onResetBlankChat, onSessionAssigned }: ChatSessionProps) {
+export function ChatSession({
+    sessionId,
+    initialData,
+    initialEmbedded,
+    onResetBlankChat,
+    onSessionAssigned,
+}: ChatSessionProps) {
     const { t } = useLingui();
     const enqueueSnackbar = useEnqueueSnackbar();
     const SESSION_COMMANDS: ChatCommand[] = [
@@ -136,7 +144,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat, onSessio
         { name: 'settings', description: t`Open settings` },
         { name: 'usage', description: t`Open AI usage` },
     ];
-    const [embedded, setEmbedded] = useState(false);
+    // Seeded from the host's hint for SSR; the mount effect still checks the real frame.
+    const [embedded, setEmbedded] = useState(initialEmbedded);
     // Host-reported AI usage; standalone loads never get one and are not limited here.
     const [isUsageLimitReached, setIsUsageLimitReached] = useState(false);
     // A used percent to warn about briefly in place of the disclaimer line; `null` shows the disclaimer.

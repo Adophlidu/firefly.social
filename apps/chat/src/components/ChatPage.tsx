@@ -35,7 +35,7 @@ interface LoadedSession {
  * brand-new chat's id mirror both use the raw History API (no server round
  * trip), which Next syncs into `usePathname` but not into route params.
  */
-export function ChatPage() {
+export function ChatPage({ embedded }: { embedded: boolean }) {
     const sessionId = sessionIdFromPathname(usePathname());
     const [loaded, setLoaded] = useState<LoadedSession | null>(sessionId ? null : { sessionId: null, history: null });
     const [notFound, setNotFound] = useState(false);
@@ -86,6 +86,7 @@ export function ChatPage() {
                     key={loaded.sessionId ?? `new-${blankChatNonce}`}
                     sessionId={loaded.sessionId}
                     initialData={loaded.history}
+                    initialEmbedded={embedded}
                     onResetBlankChat={() => setBlankChatNonce((n) => n + 1)}
                     onSessionAssigned={(id) => {
                         adoptedSessionIdRef.current = id;
