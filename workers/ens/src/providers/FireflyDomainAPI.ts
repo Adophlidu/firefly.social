@@ -1,12 +1,11 @@
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
+import { FIREFLY_ROOT_URL } from '@dimensiondev/workers-shared/constants/metadata.js';
 import { fetchJson } from '@dimensiondev/workers-shared/helpers/fetchJson.js';
 import { first } from '@dimensiondev/workers-shared/helpers/first.js';
 import type { FireflyResponse } from '@dimensiondev/workers-shared/types/firefly.js';
 
 import type { ChainId } from '#/enums.js';
 import type { Context, Provider } from '#/types.js';
-
-const FIREFLY_API_URL = 'https://api-dev.firefly.land';
 
 interface AddressByNameResponse {
     registrant: string;
@@ -23,7 +22,7 @@ type DomainsByAddressResponse = Array<{
 }>;
 
 async function fetchFromFirefly<T>(pathname: string, options: RequestInit, c: Context): Promise<T | undefined> {
-    const response = await fetchJson<FireflyResponse<T>>(`${FIREFLY_API_URL}${pathname}`, {
+    const response = await fetchJson<FireflyResponse<T>>(`${FIREFLY_ROOT_URL}${pathname}`, {
         ...options,
         headers: {
             accept: 'application/json',
