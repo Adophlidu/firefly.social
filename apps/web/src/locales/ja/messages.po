@@ -7768,6 +7768,9 @@ msgstr "<0>{0}</0>がリキャストしました"
 msgid "Close"
 msgstr "閉じる"
 
+msgid "Chats you bookmark will appear here."
+msgstr "ブックマークしたチャットがここに表示されます。"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"

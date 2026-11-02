@@ -7768,6 +7768,9 @@ msgstr "<0>{0}</0> 轉發了"
 msgid "Close"
 msgstr "關閉"
 
+msgid "Chats you bookmark will appear here."
+msgstr "你加入書籤的對話會顯示在這裡。"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"

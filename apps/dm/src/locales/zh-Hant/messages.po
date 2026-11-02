@@ -271,6 +271,9 @@ msgstr "這些貼文受到保護"
 msgid "The author is muted by you."
 msgstr "您已隱藏此作者。"
 
+msgid "Bookmarks"
+msgstr "書籤"
+
 msgid "Search Identity"
 msgstr "搜尋身分"
 
@@ -1485,6 +1488,9 @@ msgstr "已請求"
 
 msgid "Close"
 msgstr "關閉"
+
+msgid "Chats you bookmark will appear here."
+msgstr "你加入書籤的對話會顯示在這裡。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"

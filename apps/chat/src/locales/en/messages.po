@@ -95,6 +95,9 @@ msgstr "Wed"
 msgid "{0} members"
 msgstr "{0} members"
 
+msgid "Could not remove the bookmark."
+msgstr "Could not remove the bookmark."
+
 msgid "Expand"
 msgstr "Expand"
 
@@ -283,6 +286,9 @@ msgstr "These posts are protected"
 
 msgid "The author is muted by you."
 msgstr "The author is muted by you."
+
+msgid "Bookmarks"
+msgstr "Bookmarks"
 
 msgid "Search Identity"
 msgstr "Search Identity"
@@ -926,6 +932,9 @@ msgstr "This account is unavailable."
 msgid "OKX Request"
 msgstr "OKX Request"
 
+msgid "You can attach up to 10 files."
+msgstr "You can attach up to 10 files."
+
 msgid "Contract"
 msgstr "Contract"
 
@@ -1187,6 +1196,9 @@ msgstr "Rank DEXs by trading volume over the last 24 hours. What about on BSC?"
 msgid "How has the APY of the Lido stETH pool changed over the past month?"
 msgstr "How has the APY of the Lido stETH pool changed over the past month?"
 
+msgid "Bookmark"
+msgstr "Bookmark"
+
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
 
@@ -1245,6 +1257,9 @@ msgstr "Checking {count} markets"
 
 msgid "Preview"
 msgstr "Preview"
+
+msgid "Remove bookmark"
+msgstr "Remove bookmark"
 
 msgid "Edit 1 file"
 msgstr "Edit 1 file"
@@ -1538,9 +1553,6 @@ msgstr "Clear"
 msgid "Running command"
 msgstr "Running command"
 
-msgid "You can attach up to 10 files."
-msgstr "You can attach up to 10 files."
-
 msgid "Continue"
 msgstr "Continue"
 
@@ -1651,6 +1663,9 @@ msgstr "Could not create the share link."
 msgid "Close"
 msgstr "Close"
 
+msgid "Chats you bookmark will appear here."
+msgstr "Chats you bookmark will appear here."
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"
@@ -1687,6 +1702,9 @@ msgstr "That file is empty."
 
 msgid "Highest-earning protocols"
 msgstr "Highest-earning protocols"
+
+msgid "Could not bookmark this chat."
+msgstr "Could not bookmark this chat."
 
 msgid "Try again ({retryIn}s)"
 msgstr "Try again ({retryIn}s)"

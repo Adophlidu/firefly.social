@@ -275,6 +275,9 @@ msgstr "These posts are protected"
 msgid "The author is muted by you."
 msgstr "The author is muted by you."
 
+msgid "Bookmarks"
+msgstr "Bookmarks"
+
 msgid "Search Identity"
 msgstr "Search Identity"
 
@@ -1500,6 +1503,9 @@ msgstr "Requested"
 
 msgid "Close"
 msgstr "Close"
+
+msgid "Chats you bookmark will appear here."
+msgstr "Chats you bookmark will appear here."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"

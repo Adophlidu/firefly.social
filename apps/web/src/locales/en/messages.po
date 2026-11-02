@@ -7809,6 +7809,9 @@ msgstr "<0>{0}</0> recasted"
 msgid "Close"
 msgstr "Close"
 
+msgid "Chats you bookmark will appear here."
+msgstr "Chats you bookmark will appear here."
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"

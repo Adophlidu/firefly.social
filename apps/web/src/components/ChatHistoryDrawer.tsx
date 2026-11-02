@@ -10,12 +10,14 @@ import { memo, useMemo } from 'react';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import {
     CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
+    CHAT_BOOKMARKED_SESSIONS_QUERY_KEY,
     CHAT_SESSIONS_QUERY_KEY,
     type ChatSessionsInfiniteData,
     mapChatSessionsPages,
+    useBookmarkedChatSessions,
     useChatSessions,
 } from '#/hooks/useChatSessions.js';
-import { deleteChatSession, updateChatSession } from '#/libs/ChatSessionsApi.js';
+import { type ChatSessionRow, deleteChatSession, updateChatSession } from '#/libs/ChatSessionsApi.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
 
 interface ChatHistoryDrawerProps {
@@ -60,6 +62,16 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
         fetchNextPage,
         refetch,
     } = useChatSessions(open);
+    const bookmarked = useBookmarkedChatSessions(open);
+
+    // A row can sit in both Chats and Bookmarks; every row action edits both caches.
+    const patchSessions = (mapSession: (session: ChatSessionRow) => ChatSessionRow | null) => {
+        for (const queryKey of [CHAT_SESSIONS_QUERY_KEY, CHAT_BOOKMARKED_SESSIONS_QUERY_KEY]) {
+            queryClient.setQueryData(queryKey, (current: ChatSessionsInfiniteData | undefined) =>
+                mapChatSessionsPages(current, mapSession),
+            );
+        }
+    };
 
     const sessionTitles = useMemo(
         () => new Map(sessions?.map((session) => [session.sessionId, session.title])),
@@ -84,21 +96,15 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     };
 
     const handleRename = (sessionId: string, title: string) => {
-        queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
-            mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? { ...s, title } : s)),
-        );
+        patchSessions((s) => (s.sessionId === sessionId ? { ...s, title } : s));
         void updateChatSession(sessionId, { title }).catch(() => {
             // best-effort: a stale title reappearing on next open is an acceptable failure mode
         });
     };
 
     const handlePin = (sessionId: string, isPinned: boolean) => {
-        queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
-            mapChatSessionsPages(current, (s) =>
-                s.sessionId === sessionId
-                    ? { ...s, isPinned, pinnedAt: isPinned ? new Date().toISOString() : null }
-                    : s,
-            ),
+        patchSessions((s) =>
+            s.sessionId === sessionId ? { ...s, isPinned, pinnedAt: isPinned ? new Date().toISOString() : null } : s,
         );
         void updateChatSession(sessionId, { isPinned }).catch(() => {
             // best-effort: a stale pin state reappearing on next open is an acceptable failure mode
@@ -120,9 +126,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             });
             if (!confirmed) return;
 
-            queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
-                mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? null : s)),
-            );
+            patchSessions((s) => (s.sessionId === sessionId ? null : s));
             // Refetch the Settings archived list once the PATCH lands.
             void updateChatSession(sessionId, { isArchived: true })
                 .catch(() => {
@@ -150,9 +154,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             });
             if (!confirmed) return;
 
-            queryClient.setQueryData(CHAT_SESSIONS_QUERY_KEY, (current: ChatSessionsInfiniteData | undefined) =>
-                mapChatSessionsPages(current, (s) => (s.sessionId === sessionId ? null : s)),
-            );
+            patchSessions((s) => (s.sessionId === sessionId ? null : s));
             void deleteSandboxFilesForSession(sessionId).catch(() => undefined);
             void deleteChatSession(sessionId).catch(() => {
                 // best-effort: the row already left the list; a stale entry reappearing on next open is fine
@@ -182,6 +184,16 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             onPin={handlePin}
             onArchive={handleArchive}
             onDelete={handleDelete}
+            bookmarks={{
+                sessions: bookmarked.data,
+                error: Boolean(bookmarked.isError && bookmarked.data === undefined && !bookmarked.isFetching),
+                onRetry: () => void bookmarked.refetch(),
+                hasMore: Boolean(bookmarked.hasNextPage),
+                isLoadingMore: bookmarked.isFetchingNextPage,
+                onLoadMore: () => {
+                    if (bookmarked.hasNextPage && !bookmarked.isFetchingNextPage) void bookmarked.fetchNextPage();
+                },
+            }}
             files={files}
         />
     );

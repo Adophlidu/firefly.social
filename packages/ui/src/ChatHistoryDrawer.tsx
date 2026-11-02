@@ -2,6 +2,7 @@
 
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { DocumentIcon } from '@dimensiondev/icons/DocumentIcon';
@@ -20,7 +21,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { Dialog, Transition } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Fragment, memo, useMemo, useState } from 'react';
+import { Fragment, memo, type ReactNode, useMemo, useState } from 'react';
 
 import { IconButton } from '#/IconButton.js';
 
@@ -51,7 +52,7 @@ export interface ChatHistoryFilesProps {
     onDownload: (file: ChatHistoryFile) => void;
 }
 
-type ChatHistoryTab = 'chats' | 'files';
+type ChatHistoryTab = 'chats' | 'bookmarks' | 'files';
 
 const ChatHistoryFileList = memo(function ChatHistoryFileList({
     items,
@@ -115,11 +116,8 @@ const ChatHistoryFileList = memo(function ChatHistoryFileList({
     );
 });
 
-export interface ChatHistoryDrawerProps {
-    open: boolean;
-    onClose: () => void;
-    onExited?: () => void;
-    onNewChat: () => void;
+/** One paged thread list: the Chats tab, or the Bookmarks tab. */
+export interface ChatHistorySessionsProps {
     /** `undefined` while the first load is in flight. */
     sessions: readonly ChatHistorySession[] | undefined;
     /** The first load failed; shows the load-failed placeholder instead of the list. */
@@ -130,6 +128,100 @@ export interface ChatHistoryDrawerProps {
     /** True while a subsequent page is in flight. */
     isLoadingMore?: boolean;
     onLoadMore?: () => void;
+}
+
+interface ChatHistoryRowHandlers {
+    activeSessionId: string | null;
+    streamingSessionId: string | null;
+    onSelect: (sessionId: string) => void;
+    onRename: (sessionId: string, title: string) => void;
+    onPin: (sessionId: string, isPinned: boolean) => void;
+    onArchive: (sessionId: string) => void;
+    onDelete: (sessionId: string) => void;
+}
+
+const ChatHistorySessionList = memo(function ChatHistorySessionList({
+    sessions,
+    error = false,
+    onRetry,
+    hasMore = false,
+    isLoadingMore = false,
+    onLoadMore,
+    empty,
+    ...rowHandlers
+}: ChatHistorySessionsProps & ChatHistoryRowHandlers & { empty: ReactNode }) {
+    if (sessions === undefined && error) {
+        return (
+            <div className="flex flex-1 flex-col items-center justify-center gap-4">
+                <AlertCircleIcon width={40} height={40} className="text-third" />
+                <p className="text-third text-sm font-semibold">
+                    <Trans>Failed to load history.</Trans>
+                </p>
+                {onRetry ? (
+                    <button
+                        type="button"
+                        className="bg-lightBg text-main rounded-full px-5 py-1 text-sm font-bold"
+                        onClick={onRetry}
+                    >
+                        <Trans>Retry</Trans>
+                    </button>
+                ) : null}
+            </div>
+        );
+    }
+
+    if (sessions === undefined) {
+        return (
+            <div className="flex flex-1 items-center justify-center">
+                <LoadingIcon size="lg" className="text-second" />
+            </div>
+        );
+    }
+
+    if (sessions.length === 0) return <div className="flex flex-1 items-center justify-center">{empty}</div>;
+
+    const { activeSessionId, streamingSessionId, ...handlers } = rowHandlers;
+    return (
+        <ul className="flex flex-col p-2">
+            {groupChatSessions(sessions).map((group) => (
+                <li key={group.key} className="flex flex-col gap-0.5 pt-3 first:pt-0">
+                    <div className="text-second px-3 py-1 text-xs font-medium tracking-wide">
+                        <ChatHistoryGroupLabel group={group.key} />
+                    </div>
+                    <ul className="flex flex-col gap-0.5">
+                        {group.sessions.map((session) => (
+                            <ChatHistorySessionRow
+                                key={session.sessionId}
+                                session={session}
+                                isActive={session.sessionId === activeSessionId}
+                                isStreaming={session.sessionId === streamingSessionId}
+                                {...handlers}
+                            />
+                        ))}
+                    </ul>
+                </li>
+            ))}
+            {hasMore && onLoadMore ? (
+                <li>
+                    <ElementAnchor
+                        className="h-8"
+                        callback={() => {
+                            if (!isLoadingMore) onLoadMore();
+                        }}
+                    >
+                        {isLoadingMore ? <LoadingIcon size="sm" className="text-second" /> : null}
+                    </ElementAnchor>
+                </li>
+            ) : null}
+        </ul>
+    );
+});
+
+export interface ChatHistoryDrawerProps extends ChatHistorySessionsProps {
+    open: boolean;
+    onClose: () => void;
+    onExited?: () => void;
+    onNewChat: () => void;
     activeSessionId: string | null;
     streamingSessionId?: string | null;
     onSelect: (sessionId: string) => void;
@@ -137,6 +229,8 @@ export interface ChatHistoryDrawerProps {
     onPin: (sessionId: string, isPinned: boolean) => void;
     onArchive: (sessionId: string) => void;
     onDelete: (sessionId: string) => void;
+    /** Adds a Bookmarks tab: the bookmarked threads, grouped and paged like Chats. */
+    bookmarks?: ChatHistorySessionsProps;
     /** Adds a Files tab listing the sandbox files kept in this browser. */
     files?: ChatHistoryFilesProps;
 }
@@ -159,12 +253,21 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onPin,
     onArchive,
     onDelete,
+    bookmarks,
     files,
 }: ChatHistoryDrawerProps) {
     const { t } = useLingui();
     const { setRef } = useDisableScrollPassive();
     const [tab, setTab] = useState<ChatHistoryTab>('chats');
-    const showFiles = files !== undefined && tab === 'files';
+    const rowHandlers: ChatHistoryRowHandlers = {
+        activeSessionId,
+        streamingSessionId,
+        onSelect,
+        onRename,
+        onPin,
+        onArchive,
+        onDelete,
+    };
 
     return (
         <Transition.Root show={open} as={Fragment} afterLeave={onExited}>
@@ -226,86 +329,54 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                 </div>
                             </div>
 
-                            {files ? (
+                            {files || bookmarks ? (
                                 <UnderlineTabs sticky={false} size="md">
                                     <UnderlineTab active={tab === 'chats'} onClick={() => setTab('chats')}>
                                         <Trans>Chats</Trans>
                                     </UnderlineTab>
-                                    <UnderlineTab active={tab === 'files'} onClick={() => setTab('files')}>
-                                        <Trans>Files</Trans>
-                                    </UnderlineTab>
+                                    {bookmarks ? (
+                                        <UnderlineTab active={tab === 'bookmarks'} onClick={() => setTab('bookmarks')}>
+                                            <Trans>Bookmarks</Trans>
+                                        </UnderlineTab>
+                                    ) : null}
+                                    {files ? (
+                                        <UnderlineTab active={tab === 'files'} onClick={() => setTab('files')}>
+                                            <Trans>Files</Trans>
+                                        </UnderlineTab>
+                                    ) : null}
                                 </UnderlineTabs>
                             ) : null}
 
                             <div className="flex flex-1 flex-col overflow-y-auto">
-                                {showFiles ? (
+                                {tab === 'files' && files ? (
                                     <ChatHistoryFileList {...files} />
-                                ) : sessions === undefined && error ? (
-                                    <div className="flex flex-1 flex-col items-center justify-center gap-4">
-                                        <AlertCircleIcon width={40} height={40} className="text-third" />
-                                        <p className="text-third text-sm font-semibold">
-                                            <Trans>Failed to load history.</Trans>
-                                        </p>
-                                        {onRetry ? (
-                                            <button
-                                                type="button"
-                                                className="bg-lightBg text-main rounded-full px-5 py-1 text-sm font-bold"
-                                                onClick={onRetry}
-                                            >
-                                                <Trans>Retry</Trans>
-                                            </button>
-                                        ) : null}
-                                    </div>
-                                ) : sessions === undefined ? (
-                                    <div className="flex flex-1 items-center justify-center">
-                                        <LoadingIcon size="lg" className="text-second" />
-                                    </div>
-                                ) : sessions.length === 0 ? (
-                                    <div className="flex flex-1 items-center justify-center">
-                                        <NoResultsFallback
-                                            icon={<ClockIcon width={40} height={40} className="text-third" />}
-                                            message={t`There is no data available for display.`}
-                                        />
-                                    </div>
+                                ) : tab === 'bookmarks' && bookmarks ? (
+                                    <ChatHistorySessionList
+                                        {...bookmarks}
+                                        {...rowHandlers}
+                                        empty={
+                                            <NoResultsFallback
+                                                icon={<BookmarkIcon width={40} height={40} className="text-third" />}
+                                                message={t`Chats you bookmark will appear here.`}
+                                            />
+                                        }
+                                    />
                                 ) : (
-                                    <ul className="flex flex-col p-2">
-                                        {groupChatSessions(sessions).map((group) => (
-                                            <li key={group.key} className="flex flex-col gap-0.5 pt-3 first:pt-0">
-                                                <div className="text-second px-3 py-1 text-xs font-medium tracking-wide">
-                                                    <ChatHistoryGroupLabel group={group.key} />
-                                                </div>
-                                                <ul className="flex flex-col gap-0.5">
-                                                    {group.sessions.map((session) => (
-                                                        <ChatHistorySessionRow
-                                                            key={session.sessionId}
-                                                            session={session}
-                                                            isActive={session.sessionId === activeSessionId}
-                                                            isStreaming={session.sessionId === streamingSessionId}
-                                                            onSelect={onSelect}
-                                                            onRename={onRename}
-                                                            onPin={onPin}
-                                                            onArchive={onArchive}
-                                                            onDelete={onDelete}
-                                                        />
-                                                    ))}
-                                                </ul>
-                                            </li>
-                                        ))}
-                                        {hasMore && onLoadMore ? (
-                                            <li>
-                                                <ElementAnchor
-                                                    className="h-8"
-                                                    callback={() => {
-                                                        if (!isLoadingMore) onLoadMore();
-                                                    }}
-                                                >
-                                                    {isLoadingMore ? (
-                                                        <LoadingIcon size="sm" className="text-second" />
-                                                    ) : null}
-                                                </ElementAnchor>
-                                            </li>
-                                        ) : null}
-                                    </ul>
+                                    <ChatHistorySessionList
+                                        sessions={sessions}
+                                        error={error}
+                                        onRetry={onRetry}
+                                        hasMore={hasMore}
+                                        isLoadingMore={isLoadingMore}
+                                        onLoadMore={onLoadMore}
+                                        {...rowHandlers}
+                                        empty={
+                                            <NoResultsFallback
+                                                icon={<ClockIcon width={40} height={40} className="text-third" />}
+                                                message={t`There is no data available for display.`}
+                                            />
+                                        }
+                                    />
                                 )}
                             </div>
                         </Dialog.Panel>

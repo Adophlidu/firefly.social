@@ -7810,6 +7810,9 @@ msgstr "<0>{0}</0> recompartió"
 msgid "Close"
 msgstr "Cerrar"
 
+msgid "Chats you bookmark will appear here."
+msgstr "Los chats que guardes en marcadores aparecerán aquí."
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"

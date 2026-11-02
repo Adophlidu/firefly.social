@@ -271,6 +271,9 @@ msgstr "이 게시물은 보호되어 있습니다"
 msgid "The author is muted by you."
 msgstr "이 작성자를 숨겼습니다."
 
+msgid "Bookmarks"
+msgstr "북마크"
+
 msgid "Search Identity"
 msgstr "신원 검색"
 
@@ -1485,6 +1488,9 @@ msgstr "요청됨"
 
 msgid "Close"
 msgstr "닫기"
+
+msgid "Chats you bookmark will appear here."
+msgstr "북마크한 채팅이 여기에 표시됩니다."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"

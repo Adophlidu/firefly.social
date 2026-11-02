@@ -96,6 +96,9 @@ msgstr "Mié"
 msgid "{0} members"
 msgstr "{0} miembros"
 
+msgid "Could not remove the bookmark."
+msgstr "No se pudo quitar el marcador."
+
 msgid "Expand"
 msgstr "Expandir"
 
@@ -284,6 +287,9 @@ msgstr "Estas publicaciones están protegidas"
 
 msgid "The author is muted by you."
 msgstr "El autor está silenciado por ti."
+
+msgid "Bookmarks"
+msgstr "Marcadores"
 
 msgid "Search Identity"
 msgstr "Buscar identidad"
@@ -927,6 +933,9 @@ msgstr "Esta cuenta no está disponible."
 msgid "OKX Request"
 msgstr "Solicitud de OKX"
 
+msgid "You can attach up to 10 files."
+msgstr "Puedes adjuntar hasta 10 archivos."
+
 msgid "Contract"
 msgstr "Contrato"
 
@@ -1188,6 +1197,9 @@ msgstr "Ordena los DEX por volumen de trading de las últimas 24 horas. ¿Y en B
 msgid "How has the APY of the Lido stETH pool changed over the past month?"
 msgstr "¿Cómo ha cambiado el APY del pool de Lido stETH en el último mes?"
 
+msgid "Bookmark"
+msgstr "Añadir a marcadores"
+
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} vol."
 
@@ -1246,6 +1258,9 @@ msgstr "Consultando {count} mercados"
 
 msgid "Preview"
 msgstr "Vista previa"
+
+msgid "Remove bookmark"
+msgstr "Quitar de marcadores"
 
 msgid "Edit 1 file"
 msgstr "Editar 1 archivo"
@@ -1539,9 +1554,6 @@ msgstr "Borrar"
 msgid "Running command"
 msgstr "Ejecutando comando"
 
-msgid "You can attach up to 10 files."
-msgstr "Puedes adjuntar hasta 10 archivos."
-
 msgid "Continue"
 msgstr "Continuar"
 
@@ -1652,6 +1664,9 @@ msgstr "No se pudo crear el enlace para compartir."
 msgid "Close"
 msgstr "Cerrar"
 
+msgid "Chats you bookmark will appear here."
+msgstr "Los chats que guardes en marcadores aparecerán aquí."
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"
@@ -1688,6 +1703,9 @@ msgstr "Ese archivo está vacío."
 
 msgid "Highest-earning protocols"
 msgstr "Protocolos con más ingresos"
+
+msgid "Could not bookmark this chat."
+msgstr "No se pudo añadir este chat a marcadores."
 
 msgid "Try again ({retryIn}s)"
 msgstr "Reintentar ({retryIn} s)"

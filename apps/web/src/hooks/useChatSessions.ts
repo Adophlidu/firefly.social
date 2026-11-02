@@ -11,6 +11,7 @@ import {
 
 export const CHAT_SESSIONS_QUERY_KEY = ['chat-sessions'] as const;
 export const CHAT_ARCHIVED_SESSIONS_QUERY_KEY = ['chat-archived-sessions'] as const;
+export const CHAT_BOOKMARKED_SESSIONS_QUERY_KEY = ['chat-bookmarked-sessions'] as const;
 export const CHAT_SHARES_QUERY_KEY = ['chat-shares'] as const;
 
 export type ChatSessionsInfiniteData = InfiniteData<ChatSessionsPage, string | undefined>;
@@ -18,6 +19,12 @@ export type ChatSessionsInfiniteData = InfiniteData<ChatSessionsPage, string | u
 export function invalidateChatSessions() {
     void queryClient.invalidateQueries({ queryKey: CHAT_SESSIONS_QUERY_KEY });
     void queryClient.invalidateQueries({ queryKey: CHAT_ARCHIVED_SESSIONS_QUERY_KEY });
+    void queryClient.invalidateQueries({ queryKey: CHAT_BOOKMARKED_SESSIONS_QUERY_KEY });
+}
+
+/** The chat iframe toggled a bookmark; the Chats list does not change. */
+export function invalidateBookmarkedChatSessions() {
+    void queryClient.invalidateQueries({ queryKey: CHAT_BOOKMARKED_SESSIONS_QUERY_KEY });
 }
 
 /** Flatten every loaded page into one list (order preserved). */
@@ -47,10 +54,14 @@ export function mapChatSessionsPages(
     };
 }
 
-function useChatSessionsInfinite(queryKey: readonly string[], archived: boolean, enabled: boolean) {
+function useChatSessionsInfinite(
+    queryKey: readonly string[],
+    filter: { archived?: boolean; bookmarked?: boolean },
+    enabled: boolean,
+) {
     return useInfiniteQuery({
         queryKey,
-        queryFn: async ({ pageParam }) => listChatSessions({ archived, cursor: pageParam }),
+        queryFn: async ({ pageParam }) => listChatSessions({ ...filter, cursor: pageParam }),
         initialPageParam: undefined as string | undefined,
         getNextPageParam: (last) => last.nextCursor,
         enabled,
@@ -64,7 +75,7 @@ function useChatSessionsInfinite(queryKey: readonly string[], archived: boolean,
 }
 
 export function useChatSessions(enabled: boolean) {
-    const query = useChatSessionsInfinite(CHAT_SESSIONS_QUERY_KEY, false, enabled);
+    const query = useChatSessionsInfinite(CHAT_SESSIONS_QUERY_KEY, { archived: false }, enabled);
     return {
         ...query,
         // `undefined` until the first page resolves — matches the drawer's loading state.
@@ -74,7 +85,16 @@ export function useChatSessions(enabled: boolean) {
 
 /** Archived threads for the chat Settings modal. */
 export function useArchivedChatSessions(enabled: boolean) {
-    const query = useChatSessionsInfinite(CHAT_ARCHIVED_SESSIONS_QUERY_KEY, true, enabled);
+    const query = useChatSessionsInfinite(CHAT_ARCHIVED_SESSIONS_QUERY_KEY, { archived: true }, enabled);
+    return {
+        ...query,
+        data: query.isPending && !query.data ? undefined : query.data?.sessions,
+    };
+}
+
+/** Bookmarked threads for the history drawer's Bookmarks tab. */
+export function useBookmarkedChatSessions(enabled: boolean) {
+    const query = useChatSessionsInfinite(CHAT_BOOKMARKED_SESSIONS_QUERY_KEY, { bookmarked: true }, enabled);
     return {
         ...query,
         data: query.isPending && !query.data ? undefined : query.data?.sessions,

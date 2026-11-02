@@ -7,9 +7,11 @@ import { createQueryClientWrapper, createTestQueryClient } from '@tests/fixtures
 
 import {
     CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
+    CHAT_BOOKMARKED_SESSIONS_QUERY_KEY,
     CHAT_SESSIONS_QUERY_KEY,
     type ChatSessionsInfiniteData,
     useArchivedChatSessions,
+    useBookmarkedChatSessions,
     useChatSessions,
 } from '#/hooks/useChatSessions.js';
 import { CHAT_SESSIONS_PAGE_SIZE, listChatSessions, type ChatSessionRow } from '#/libs/ChatSessionsApi.js';
@@ -134,5 +136,30 @@ describe('useArchivedChatSessions', () => {
         expect(result.current.data).toEqual(rows);
         expect(result.current.isLoading).toBe(false);
         expect(fetchSessions).not.toHaveBeenCalled();
+    });
+});
+
+describe('useBookmarkedChatSessions', () => {
+    it('fetches with bookmarked=true, pages, and keeps a separate cache key', async () => {
+        const first = session({ sessionId: 'b1', isBookmarked: true });
+        const second = session({ sessionId: 'b2', isBookmarked: true });
+        fetchSessions
+            .mockResolvedValueOnce({ sessions: [first], nextCursor: '40' })
+            .mockResolvedValueOnce({ sessions: [second] });
+        const queryClient = createTestQueryClient();
+
+        const { result } = renderHook(() => useBookmarkedChatSessions(true), {
+            wrapper: createQueryClientWrapper(queryClient),
+        });
+
+        await waitFor(() => expect(result.current.data).toEqual([first]));
+        expect(fetchSessions).toHaveBeenCalledWith({ bookmarked: true, cursor: undefined });
+
+        await result.current.fetchNextPage();
+
+        await waitFor(() => expect(result.current.data).toEqual([first, second]));
+        expect(fetchSessions).toHaveBeenNthCalledWith(2, { bookmarked: true, cursor: '40' });
+        expect(queryClient.getQueryData(CHAT_SESSIONS_QUERY_KEY)).toBeUndefined();
+        expect(queryClient.getQueryData(CHAT_BOOKMARKED_SESSIONS_QUERY_KEY)).toBeDefined();
     });
 });

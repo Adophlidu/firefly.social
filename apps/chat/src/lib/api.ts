@@ -11,6 +11,9 @@ export interface ChatSessionRow {
     readonly pinnedAt: string | null;
     readonly isArchived: boolean;
     readonly archivedAt: string | null;
+    /** Optional until every agent deploy serves it. */
+    readonly isBookmarked?: boolean;
+    readonly bookmarkedAt?: string | null;
     readonly createdAt: string;
     readonly updatedAt: string;
     readonly modelId?: string | null;
@@ -73,7 +76,7 @@ export function getSessionHistory(sessionId: string): Promise<ChatSessionHistory
 
 export function updateSession(
     sessionId: string,
-    patch: { title?: string; isPinned?: boolean; isArchived?: boolean },
+    patch: { title?: string; isPinned?: boolean; isArchived?: boolean; isBookmarked?: boolean },
 ): Promise<{ session: ChatSessionRow }> {
     return apiFetch(`/api/sessions/${sessionId}`, { method: 'PATCH', body: JSON.stringify(patch) });
 }

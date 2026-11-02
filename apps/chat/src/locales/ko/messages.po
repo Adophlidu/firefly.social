@@ -93,6 +93,9 @@ msgstr "수"
 msgid "{0} members"
 msgstr "멤버 {0}명"
 
+msgid "Could not remove the bookmark."
+msgstr "북마크를 해제하지 못했습니다."
+
 msgid "Expand"
 msgstr "펼치기"
 
@@ -279,6 +282,9 @@ msgstr "이 게시물은 보호되어 있습니다"
 
 msgid "The author is muted by you."
 msgstr "이 작성자를 숨겼습니다."
+
+msgid "Bookmarks"
+msgstr "북마크"
 
 msgid "Search Identity"
 msgstr "신원 검색"
@@ -916,6 +922,9 @@ msgstr "이 계정은 사용할 수 없습니다."
 msgid "OKX Request"
 msgstr "OKX 요청"
 
+msgid "You can attach up to 10 files."
+msgstr "파일은 최대 10개까지 첨부할 수 있습니다."
+
 msgid "Contract"
 msgstr "컨트랙트"
 
@@ -1174,6 +1183,9 @@ msgstr "최근 24시간 거래량 기준으로 DEX 순위를 알려주세요. BS
 msgid "How has the APY of the Lido stETH pool changed over the past month?"
 msgstr "지난 한 달간 Lido stETH 풀의 APY는 어떻게 변했나요?"
 
+msgid "Bookmark"
+msgstr "북마크"
+
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 거래량"
 
@@ -1232,6 +1244,9 @@ msgstr "마켓 {count}개 확인 중"
 
 msgid "Preview"
 msgstr "미리보기"
+
+msgid "Remove bookmark"
+msgstr "북마크 해제"
 
 msgid "Edit 1 file"
 msgstr "파일 1개 편집"
@@ -1524,9 +1539,6 @@ msgstr "지우기"
 msgid "Running command"
 msgstr "명령 실행 중"
 
-msgid "You can attach up to 10 files."
-msgstr "파일은 최대 10개까지 첨부할 수 있습니다."
-
 msgid "Continue"
 msgstr "계속"
 
@@ -1637,6 +1649,9 @@ msgstr "공유 링크를 만들 수 없습니다."
 msgid "Close"
 msgstr "닫기"
 
+msgid "Chats you bookmark will appear here."
+msgstr "북마크한 채팅이 여기에 표시됩니다."
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"
@@ -1672,6 +1687,9 @@ msgstr "빈 파일입니다."
 
 msgid "Highest-earning protocols"
 msgstr "수익 상위 프로토콜"
+
+msgid "Could not bookmark this chat."
+msgstr "이 채팅을 북마크하지 못했습니다."
 
 msgid "Try again ({retryIn}s)"
 msgstr "다시 시도 ({retryIn}초)"

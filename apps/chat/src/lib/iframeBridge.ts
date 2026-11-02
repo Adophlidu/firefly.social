@@ -82,6 +82,15 @@ export function requestHostSessionSync(sessionId: string) {
     window.parent.postMessage({ source: 'firefly-chat', type: 'session', sessionId }, window.location.origin);
 }
 
+/** Tell the host a thread was bookmarked or unbookmarked so its Bookmarks tab refetches. */
+export function requestHostBookmarkSync(sessionId: string) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage(
+        { source: 'firefly-chat', type: 'session-bookmarked', sessionId },
+        window.location.origin,
+    );
+}
+
 /** Ask the host wrapper to drop back to the plain `/chat` URL (no session id). */
 export function requestHostNewChat() {
     if (!isEmbedded()) return;

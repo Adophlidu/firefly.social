@@ -34,6 +34,9 @@ export interface ChatSessionRow {
     readonly pinnedAt: string | null;
     readonly isArchived: boolean;
     readonly archivedAt: string | null;
+    /** Optional until every agent deploy serves it. */
+    readonly isBookmarked?: boolean;
+    readonly bookmarkedAt?: string | null;
     readonly createdAt: string;
     readonly updatedAt: string;
     readonly continuationToken?: string;
@@ -65,11 +68,13 @@ export interface ChatSessionsPage {
 
 export function listChatSessions(options?: {
     archived?: boolean;
+    bookmarked?: boolean;
     limit?: number;
     cursor?: string;
 }): Promise<ChatSessionsPage> {
     const params = new URLSearchParams();
     if (options?.archived) params.set('archived', 'true');
+    if (options?.bookmarked) params.set('bookmarked', 'true');
     params.set('limit', String(options?.limit ?? CHAT_SESSIONS_PAGE_SIZE));
     if (options?.cursor) params.set('cursor', options.cursor);
     const query = params.toString();
@@ -78,7 +83,7 @@ export function listChatSessions(options?: {
 
 export function updateChatSession(
     sessionId: string,
-    patch: { title?: string; isPinned?: boolean; isArchived?: boolean },
+    patch: { title?: string; isPinned?: boolean; isArchived?: boolean; isBookmarked?: boolean },
 ): Promise<{ session: ChatSessionRow }> {
     return apiFetch(`/sessions/${sessionId}`, { method: 'PATCH', body: JSON.stringify(patch) });
 }

@@ -5,6 +5,7 @@ import { resolveUsageCheck, type UsageCheckTrigger } from '@dimensiondev/ai-quot
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
+import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
@@ -44,7 +45,14 @@ import { useSandboxFileCapture } from '#/hooks/useSandboxFileCapture.js';
 import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
 import { aiQuotaClient } from '#/lib/aiQuotaClient.js';
-import { type ChatSessionHistory, clearSession, compactSession, createShare, supersedeTurn } from '#/lib/api.js';
+import {
+    type ChatSessionHistory,
+    clearSession,
+    compactSession,
+    createShare,
+    supersedeTurn,
+    updateSession,
+} from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import {
     buildAttachmentUserContent,
@@ -70,6 +78,7 @@ import {
     isHostResetChatMessage,
     isHostSessionArchivedMessage,
     requestHostAiQuota,
+    requestHostBookmarkSync,
     requestHostCloseMediaViewer,
     requestHostComposeReady,
     requestHostLogin,
@@ -191,6 +200,8 @@ export function ChatSession({
     );
     // `'all'` = header share; a turn id = that assistant message's share.
     const [shareBusy, setShareBusy] = useState<'all' | string | null>(null);
+    const [isBookmarked, setIsBookmarked] = useState(initialData?.session.isBookmarked ?? false);
+    const [bookmarkBusy, setBookmarkBusy] = useState(false);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() => {
         if (IS_PRODUCTION) return DEFAULT_CHAT_MODEL_ID;
         const preferred = resolveChatModelIdForTier(readChatPreferences().defaultModel);
@@ -897,6 +908,23 @@ export function ChatSession({
             });
     };
 
+    const handleBookmark = () => {
+        const session = effectiveSessionId;
+        if (!session || !canShare || bookmarkBusy) return;
+        const next = !isBookmarked;
+        setIsBookmarked(next);
+        setBookmarkBusy(true);
+        void updateSession(session, { isBookmarked: next })
+            .then(() => requestHostBookmarkSync(session))
+            .catch(() => {
+                setIsBookmarked(!next);
+                enqueueSnackbar(next ? t`Could not bookmark this chat.` : t`Could not remove the bookmark.`, {
+                    variant: 'error',
+                });
+            })
+            .finally(() => setBookmarkBusy(false));
+    };
+
     const handleNewSession = () => {
         // A truly empty composer stays put — remounting just flashes the page
         // and wipes a draft. A failed first send is not that: the user turn
@@ -1073,6 +1101,17 @@ export function ChatSession({
                     )}
                     {hasMessages ? (
                         <div className="flex items-center gap-3">
+                            {isReadOnly ? null : (
+                                <IconButton
+                                    icon={BookmarkIcon}
+                                    label={isBookmarked ? t`Remove bookmark` : t`Bookmark`}
+                                    className="text-main"
+                                    iconProps={isBookmarked ? { variant: 'filled' } : undefined}
+                                    aria-pressed={isBookmarked}
+                                    disabled={!canShare || bookmarkBusy}
+                                    onClick={handleBookmark}
+                                />
+                            )}
                             {isReadOnly ? null : (
                                 <IconButton
                                     icon={ShareIcon}

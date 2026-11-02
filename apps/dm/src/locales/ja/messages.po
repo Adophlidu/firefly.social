@@ -271,6 +271,9 @@ msgstr "これらの投稿は保護されています"
 msgid "The author is muted by you."
 msgstr "この投稿者をミュートしています。"
 
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
 msgid "Search Identity"
 msgstr "アイデンティティ検索"
 
@@ -1485,6 +1488,9 @@ msgstr "リクエスト済み"
 
 msgid "Close"
 msgstr "閉じる"
+
+msgid "Chats you bookmark will appear here."
+msgstr "ブックマークしたチャットがここに表示されます。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"

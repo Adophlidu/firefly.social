@@ -7768,6 +7768,9 @@ msgstr "<0>{0}</0>이(가) 리캐스트함"
 msgid "Close"
 msgstr "닫기"
 
+msgid "Chats you bookmark will appear here."
+msgstr "북마크한 채팅이 여기에 표시됩니다."
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"

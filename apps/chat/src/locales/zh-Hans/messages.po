@@ -93,6 +93,9 @@ msgstr "三"
 msgid "{0} members"
 msgstr "{0} 位成员"
 
+msgid "Could not remove the bookmark."
+msgstr "无法取消收藏。"
+
 msgid "Expand"
 msgstr "展开"
 
@@ -279,6 +282,9 @@ msgstr "这些帖子受保护"
 
 msgid "The author is muted by you."
 msgstr "您已隐藏此作者。"
+
+msgid "Bookmarks"
+msgstr "收藏"
 
 msgid "Search Identity"
 msgstr "搜索身份"
@@ -916,6 +922,9 @@ msgstr "当前账号不可用。"
 msgid "OKX Request"
 msgstr "OKX 请求"
 
+msgid "You can attach up to 10 files."
+msgstr "最多可添加 10 个文件。"
+
 msgid "Contract"
 msgstr "合约"
 
@@ -1174,6 +1183,9 @@ msgstr "过去 24 小时 DEX 交易量排名，BSC 上呢？"
 msgid "How has the APY of the Lido stETH pool changed over the past month?"
 msgstr "Lido stETH 池子最近一个月 APY 怎么变的？"
 
+msgid "Bookmark"
+msgstr "收藏"
+
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 交易量"
 
@@ -1232,6 +1244,9 @@ msgstr "正在查看 {count} 个市场"
 
 msgid "Preview"
 msgstr "预览"
+
+msgid "Remove bookmark"
+msgstr "取消收藏"
 
 msgid "Edit 1 file"
 msgstr "编辑了 1 个文件"
@@ -1524,9 +1539,6 @@ msgstr "清空"
 msgid "Running command"
 msgstr "正在运行命令"
 
-msgid "You can attach up to 10 files."
-msgstr "最多可添加 10 个文件。"
-
 msgid "Continue"
 msgstr "继续"
 
@@ -1637,6 +1649,9 @@ msgstr "无法创建分享链接。"
 msgid "Close"
 msgstr "关闭"
 
+msgid "Chats you bookmark will appear here."
+msgstr "你收藏的对话会显示在这里。"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"
@@ -1672,6 +1687,9 @@ msgstr "该文件为空。"
 
 msgid "Highest-earning protocols"
 msgstr "收入最高的协议"
+
+msgid "Could not bookmark this chat."
+msgstr "无法收藏此对话。"
 
 msgid "Try again ({retryIn}s)"
 msgstr "重试（{retryIn} 秒）"

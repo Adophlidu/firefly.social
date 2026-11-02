@@ -93,6 +93,9 @@ msgstr "水"
 msgid "{0} members"
 msgstr "{0} メンバー"
 
+msgid "Could not remove the bookmark."
+msgstr "ブックマークを解除できませんでした。"
+
 msgid "Expand"
 msgstr "展開"
 
@@ -279,6 +282,9 @@ msgstr "これらの投稿は保護されています"
 
 msgid "The author is muted by you."
 msgstr "この投稿者をミュートしています。"
+
+msgid "Bookmarks"
+msgstr "ブックマーク"
 
 msgid "Search Identity"
 msgstr "アイデンティティ検索"
@@ -916,6 +922,9 @@ msgstr "このアカウントは利用できません。"
 msgid "OKX Request"
 msgstr "OKX リクエスト"
 
+msgid "You can attach up to 10 files."
+msgstr "添付できるファイルは最大 10 個です。"
+
 msgid "Contract"
 msgstr "コントラクト"
 
@@ -1174,6 +1183,9 @@ msgstr "過去 24 時間の取引高で DEX をランキングしてください
 msgid "How has the APY of the Lido stETH pool changed over the past month?"
 msgstr "Lido stETH プールの APY は過去 1 か月でどう変化しましたか？"
 
+msgid "Bookmark"
+msgstr "ブックマーク"
+
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 取引量"
 
@@ -1232,6 +1244,9 @@ msgstr "{count} 件のマーケットを確認中"
 
 msgid "Preview"
 msgstr "プレビュー"
+
+msgid "Remove bookmark"
+msgstr "ブックマークを解除"
 
 msgid "Edit 1 file"
 msgstr "1 件のファイルを編集"
@@ -1524,9 +1539,6 @@ msgstr "クリア"
 msgid "Running command"
 msgstr "コマンドを実行中"
 
-msgid "You can attach up to 10 files."
-msgstr "添付できるファイルは最大 10 個です。"
-
 msgid "Continue"
 msgstr "続ける"
 
@@ -1637,6 +1649,9 @@ msgstr "共有リンクを作成できませんでした。"
 msgid "Close"
 msgstr "閉じる"
 
+msgid "Chats you bookmark will appear here."
+msgstr "ブックマークしたチャットがここに表示されます。"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"
@@ -1672,6 +1687,9 @@ msgstr "このファイルは空です。"
 
 msgid "Highest-earning protocols"
 msgstr "収益上位のプロトコル"
+
+msgid "Could not bookmark this chat."
+msgstr "このチャットをブックマークできませんでした。"
 
 msgid "Try again ({retryIn}s)"
 msgstr "再試行（{retryIn} 秒）"

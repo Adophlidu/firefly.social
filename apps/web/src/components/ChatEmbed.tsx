@@ -14,7 +14,7 @@ import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
 import { resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { AI_QUOTA_INVALIDATE_EVENT, refreshAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
-import { invalidateChatSessions } from '#/hooks/useChatSessions.js';
+import { invalidateBookmarkedChatSessions, invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
 
@@ -25,7 +25,7 @@ function replaceChatUrl(path: string) {
 }
 
 // Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
-// requestHostSessionSync / requestHostNewChat / requestHostOpenHistory /
+// requestHostSessionSync / requestHostBookmarkSync / requestHostNewChat / requestHostOpenHistory /
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
 // requestHostCloseMediaViewer / requestHostOpenCredentials / requestHostOpenSettings /
@@ -39,6 +39,7 @@ interface ChatBridgeMessage {
     source: 'firefly-chat';
     type:
         | 'session'
+        | 'session-bookmarked'
         | 'new-chat'
         | 'open-history'
         | 'open-credentials'
@@ -344,6 +345,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 lastSyncedSessionId.current = event.data.sessionId;
                 invalidateChatSessions();
                 replaceChatUrl(`/chat/${event.data.sessionId}`);
+                return;
+            }
+            if (event.data.type === 'session-bookmarked') {
+                invalidateBookmarkedChatSessions();
                 return;
             }
             if (event.data.type === 'new-chat') {

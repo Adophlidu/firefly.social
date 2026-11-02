@@ -43,6 +43,8 @@ const INITIAL_SESSIONS: ChatHistorySession[] = [
     },
 ];
 
+const BOOKMARKED_SESSION_IDS = new Set(['today', 'yesterday']);
+
 export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
     const [open, setOpen] = useState(false);
     const [sessions, setSessions] = useState(INITIAL_SESSIONS);
@@ -65,6 +67,7 @@ export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
                     setOpen(false);
                 }}
                 sessions={sessions}
+                bookmarks={{ sessions: sessions.filter((row) => BOOKMARKED_SESSION_IDS.has(row.sessionId)) }}
                 activeSessionId={activeId}
                 streamingSessionId="yesterday"
                 onSelect={(sessionId) => {

@@ -51,6 +51,17 @@ describe('ChatSessionsApi', () => {
         expect(String(fetchMock.mock.calls[0]?.[0])).not.toContain('/api/chat/');
     });
 
+    test('lists bookmarked sessions with bookmarked=true and the page size', async () => {
+        await listChatSessions({ bookmarked: true, cursor: '40' });
+
+        const url = new URL(String(vi.mocked(fetch).mock.calls[0]?.[0]));
+        expect(url.pathname).toBe('/api/sessions');
+        expect(url.searchParams.get('bookmarked')).toBe('true');
+        expect(url.searchParams.get('archived')).toBeNull();
+        expect(url.searchParams.get('limit')).toBe('40');
+        expect(url.searchParams.get('cursor')).toBe('40');
+    });
+
     test('lists shares against the eve host with the Firefly bearer', async () => {
         await listChatShares();
 
