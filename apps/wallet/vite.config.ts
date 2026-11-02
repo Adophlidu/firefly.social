@@ -78,10 +78,24 @@ export default defineConfig({
         // packages/web3 and apps/wallet each resolve wagmi from different pnpm
         // virtual store paths; dedupe so the same Config instance works across both.
         dedupe: ['wagmi', '@wagmi/core'],
-        alias: {
-            'react-native-webview': resolve(import.meta.dirname, 'src/shims/react-native-webview.ts'),
-            pino: resolve(import.meta.dirname, 'src/shims/pino.ts'),
-            '@react-native-async-storage/async-storage': resolve(import.meta.dirname, 'src/shims/async-storage.ts'),
+        alias: [
+            {
+                find: 'react-native-webview',
+                replacement: resolve(import.meta.dirname, 'src/shims/react-native-webview.ts'),
+            },
+            { find: 'pino', replacement: resolve(import.meta.dirname, 'src/shims/pino.ts') },
+            {
+                find: '@react-native-async-storage/async-storage',
+                replacement: resolve(import.meta.dirname, 'src/shims/async-storage.ts'),
+            },
+            // @lingui/react (bundled into SSR via ssr.noExternal) imports this CJS shim,
+            // whose require('react') survives the SSR build as a createRequire call that
+            // Nitro never traces, so the Vercel function fails with "Cannot find module
+            // 'react'". Exact match so `use-sync-external-store/shim/with-selector` is kept.
+            {
+                find: /^use-sync-external-store\/shim$/,
+                replacement: resolve(import.meta.dirname, 'src/shims/use-sync-external-store.ts'),
+            },
             // vite-plugin-node-polyfills injects these shim imports as a dev banner
             // into every module — including the Nitro SSR environment, whose
             // module-runner can't resolve the bare subpaths (ERR_MODULE_NOT_FOUND),
@@ -89,10 +103,19 @@ export default defineConfig({
             // Alias them to the installed files; node SSR has Buffer/process natively,
             // so the shim is a harmless no-op there. (Alias is inherited by the Nitro
             // env, unlike a resolveId plugin which only runs in the client env.)
-            'vite-plugin-node-polyfills/shims/buffer': nodePolyfillShimEsm('vite-plugin-node-polyfills/shims/buffer'),
-            'vite-plugin-node-polyfills/shims/process': nodePolyfillShimEsm('vite-plugin-node-polyfills/shims/process'),
-            'vite-plugin-node-polyfills/shims/global': nodePolyfillShimEsm('vite-plugin-node-polyfills/shims/global'),
-        },
+            {
+                find: 'vite-plugin-node-polyfills/shims/buffer',
+                replacement: nodePolyfillShimEsm('vite-plugin-node-polyfills/shims/buffer'),
+            },
+            {
+                find: 'vite-plugin-node-polyfills/shims/process',
+                replacement: nodePolyfillShimEsm('vite-plugin-node-polyfills/shims/process'),
+            },
+            {
+                find: 'vite-plugin-node-polyfills/shims/global',
+                replacement: nodePolyfillShimEsm('vite-plugin-node-polyfills/shims/global'),
+            },
+        ],
     },
     define: {
         'process.env.npm_package_version': JSON.stringify(process.env.npm_package_version ?? PACKAGE_VERSION),
