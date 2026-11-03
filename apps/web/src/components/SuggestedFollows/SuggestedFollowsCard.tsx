@@ -31,6 +31,11 @@ import { getSuggestedFollowsInCard } from '#/services/getSuggestedFollows.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';
 
+// Lens is skipped until its API serves a suggestion list again: account recommendations fail with
+// RPC NotFound (FW-8101), and since 2026-11 `accounts` rejects ACCOUNT_SCORE ordering without a
+// `search_by` filter. Every Lens request here failed silently and delayed the card.
+const CARD_SOURCES = SORTED_SOCIAL_SOURCES.filter((source) => source !== Source.Lens);
+
 export function SuggestedFollowsCard() {
     const isLarge = useIsLarge('min');
     const currentSource = useGlobalState.use.currentSource();
@@ -46,15 +51,11 @@ export function SuggestedFollowsCard() {
         isError,
         refetch: refetchSuggestedFollows,
     } = useQuery({
-        queryKey: [
-            'suggested-follows-lite',
-            ...SORTED_SOCIAL_SOURCES.map((x) => profileAll[x]?.profileId),
-            bskySession,
-        ],
+        queryKey: ['suggested-follows-lite', ...CARD_SOURCES.map((x) => profileAll[x]?.profileId), bskySession],
         staleTime: STALE_TIMES.MINUTE_30,
         queryFn: async () => {
             const suggestedProfiles = await Promise.allSettled(
-                SORTED_SOCIAL_SOURCES.map((source) =>
+                CARD_SOURCES.map((source) =>
                     runInSafeAsync(() =>
                         getSuggestedFollowsInCard(source, { viewerId: profileAll[source]?.profileId }),
                     ),
