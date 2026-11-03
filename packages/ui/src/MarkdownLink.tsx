@@ -33,7 +33,7 @@ export interface MarkdownLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, '
     view?: MarkdownLinkView | null;
 }
 
-const ChipFavicon = memo(function ChipFavicon({ hostname }: { hostname: string }) {
+const ChipFavicon = memo(function ChipFavicon({ hostname, className }: { hostname: string; className?: string }) {
     const src = chipFaviconUrl(hostname);
     const { src: currentSrc, failed, loading, onError, onLoad } = useResourceFallback([src]);
     const imageRef = useRef<HTMLImageElement>(null);
@@ -58,7 +58,7 @@ const ChipFavicon = memo(function ChipFavicon({ hostname }: { hostname: string }
         // eslint-disable-next-line @next/next/no-img-element
         <img
             ref={imageRef}
-            className={css.favicon}
+            className={cn(css.favicon, className)}
             src={currentSrc}
             alt=""
             draggable={false}
@@ -120,6 +120,11 @@ export const MarkdownLink = memo(function MarkdownLink({
                         <span className={css.chipLabel}>{preview.chipLabel}</span>
                     </>
                 )
+            ) : preview?.hostname ? (
+                <>
+                    <ChipFavicon hostname={preview.hostname} className={css.linkFavicon} />
+                    {children}
+                </>
             ) : (
                 children
             )}

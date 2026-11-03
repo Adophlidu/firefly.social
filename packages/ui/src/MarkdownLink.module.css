@@ -31,6 +31,12 @@
     object-fit: cover;
 }
 
+.linkFavicon {
+    display: inline-block;
+    margin-right: 3px;
+    vertical-align: -0.15em;
+}
+
 .favicon[hidden] {
     display: none;
 }
