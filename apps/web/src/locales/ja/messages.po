@@ -1193,6 +1193,9 @@ msgstr "{0} 上の Firefly ウォレットからこのトランザクション�
 msgid "Failed"
 msgstr "失敗"
 
+msgid "Show password"
+msgstr "パスワードを表示"
+
 msgid "These posts are protected"
 msgstr "これらの投稿は保護されています"
 
@@ -5615,6 +5618,9 @@ msgstr "取引照会を 1 件実行中"
 msgid "# month"
 msgid_plural "# months"
 msgstr[0] "# ヶ月"
+
+msgid "Hide password"
+msgstr "パスワードを隠す"
 
 msgid "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "このトークンは宣言されたチームによって発行されています。詐欺では同名の有名トークンを作成してユーザーの資産を詐取することがあります。"

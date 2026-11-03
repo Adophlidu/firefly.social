@@ -1193,6 +1193,9 @@ msgstr "通过 {0} 上的 Firefly 钱包发送此交易？"
 msgid "Failed"
 msgstr "失败"
 
+msgid "Show password"
+msgstr "显示密码"
+
 msgid "These posts are protected"
 msgstr "这些帖子受保护"
 
@@ -5615,6 +5618,9 @@ msgstr "正在查询 1 次交易数据"
 msgid "# month"
 msgid_plural "# months"
 msgstr[0] "# 月"
+
+msgid "Hide password"
+msgstr "隐藏密码"
 
 msgid "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "此代币由其宣称的团队发行。一些骗局会创建同名的知名代币来骗取用户的资产。"

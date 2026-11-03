@@ -1202,6 +1202,9 @@ msgstr "¿Enviar esta transacción desde tu cartera Firefly en {0}?"
 msgid "Failed"
 msgstr "Fallido"
 
+msgid "Show password"
+msgstr "Mostrar contraseña"
+
 msgid "These posts are protected"
 msgstr "Estas publicaciones están protegidas"
 
@@ -5653,6 +5656,9 @@ msgid "# month"
 msgid_plural "# months"
 msgstr[0] "# mes"
 msgstr[1] "# meses"
+
+msgid "Hide password"
+msgstr "Ocultar contraseña"
 
 msgid "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "Este token es emitido por su equipo declarado. Algunas estafas crearán un token conocido con el mismo nombre para defraudar a sus usuarios de sus activos."

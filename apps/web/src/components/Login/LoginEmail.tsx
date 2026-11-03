@@ -120,14 +120,14 @@ export function LoginEmail() {
                         autoComplete="off"
                         spellCheck="false"
                         placeholder={t`Your email address`}
-                        className="w-full border-0 bg-transparent py-2 pl-9 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
+                        className="w-full border-0 bg-transparent py-2 pl-9 pr-10 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
                         value={email}
                         onChange={(ev) => setEmail(ev.currentTarget.value)}
                     />
                     {email ? (
                         <ClearButton
                             type="button"
-                            className="absolute right-3 hidden group-focus-within:inline-block group-hover:inline-block"
+                            className="absolute right-3 hidden group-focus-within:inline-flex group-hover:inline-flex"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
                             size="sm"
                             onClick={() => {
@@ -148,14 +148,14 @@ export function LoginEmail() {
                             autoComplete="off"
                             spellCheck="false"
                             placeholder={t`One-time passcode`}
-                            className="w-full border-0 bg-transparent py-2 pl-9 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
+                            className="w-full border-0 bg-transparent py-2 pl-9 pr-10 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
                             value={passcode}
                             onChange={(ev) => setPasscode(ev.currentTarget.value)}
                         />
                         {passcode ? (
                             <ClearButton
                                 type="button"
-                                className="absolute right-3 hidden group-focus-within:inline-block group-hover:inline-block"
+                                className="absolute right-3 hidden group-focus-within:inline-flex group-hover:inline-flex"
                                 IconProps={{
                                     className: 'group-hover:text-highlight group-focus-within:text-highlight',
                                 }}

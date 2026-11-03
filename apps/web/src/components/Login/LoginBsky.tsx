@@ -4,11 +4,14 @@ import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { AtIcon } from '@dimensiondev/icons/AtIcon';
+import { EyeIcon } from '@dimensiondev/icons/EyeIcon';
+import { EyeOffIcon } from '@dimensiondev/icons/EyeOffIcon';
 import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { ShieldCheckIcon } from '@dimensiondev/icons/ShieldCheckIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
@@ -89,6 +92,7 @@ export function LoginBsky() {
 
     const [editServiceUrl, setEditServiceUrl] = useState(false);
     const [show2FAInput, setShow2FAInput] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
 
     const { account, password, serviceUrl } = watch();
 
@@ -265,14 +269,14 @@ export function LoginBsky() {
                         autoComplete="off"
                         spellCheck="false"
                         placeholder={t`Username or email address`}
-                        className="w-full border-0 bg-transparent py-2 pl-9 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
+                        className="w-full border-0 bg-transparent py-2 pl-9 pr-10 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
                         {...register('account', { required: true })}
                     />
                     {account ? (
                         <ClearButton
                             tabIndex={-1}
                             type="button"
-                            className="absolute right-3 hidden group-focus-within:inline-block group-hover:inline-block"
+                            className="absolute right-3 hidden group-focus-within:inline-flex group-hover:inline-flex"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
                             size="sm"
                             onClick={() => {
@@ -287,18 +291,18 @@ export function LoginBsky() {
                     <LockIcon width={18} height={18} className="absolute left-3 shrink-0" />
                     <input
                         disabled={loading}
-                        type="password"
+                        type={showPassword ? 'text' : 'password'}
                         autoComplete="off"
                         spellCheck="false"
                         placeholder={t`Account or App Password`}
-                        className="w-full border-0 bg-transparent py-2 pl-9 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
+                        className="w-full border-0 bg-transparent py-2 pl-9 pr-[4.5rem] placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
                         {...register('password', { required: true })}
                     />
                     {password ? (
                         <ClearButton
                             tabIndex={-1}
                             type="button"
-                            className="absolute right-3 hidden group-focus-within:inline-block group-hover:inline-block"
+                            className="absolute right-10 hidden group-focus-within:inline-flex group-hover:inline-flex"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
                             size="sm"
                             onClick={() => {
@@ -308,6 +312,17 @@ export function LoginBsky() {
                             }}
                         />
                     ) : null}
+                    <IconButton
+                        type="button"
+                        icon={showPassword ? EyeOffIcon : EyeIcon}
+                        label={showPassword ? t`Hide password` : t`Show password`}
+                        size="sm"
+                        className="absolute right-3"
+                        iconProps={{
+                            className: 'text-main group-hover:text-highlight group-focus-within:text-highlight',
+                        }}
+                        onClick={() => setShowPassword((show) => !show)}
+                    />
                 </div>
                 <div className="group relative mx-0 flex h-10 grow items-center overflow-hidden rounded-xl bg-lightBg text-main ring-highlight focus-within:bg-bottom focus-within:ring-1">
                     <ServiceUrlIcon className="absolute left-3 size-[18px] shrink-0" />
@@ -318,7 +333,7 @@ export function LoginBsky() {
                         spellCheck="false"
                         placeholder={DEFAULT_SERVICE_URL}
                         className={cn(
-                            'w-full border-0 bg-transparent py-2 pl-9 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6',
+                            'w-full border-0 bg-transparent py-2 pl-9 pr-10 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6',
                             {
                                 'pointer-events-none opacity-0': !editServiceUrl,
                             },
@@ -353,7 +368,7 @@ export function LoginBsky() {
                         <ClearButton
                             tabIndex={-1}
                             type="button"
-                            className="absolute right-3 hidden group-focus-within:inline-block group-hover:inline-block"
+                            className="absolute right-3 hidden group-focus-within:inline-flex group-hover:inline-flex"
                             IconProps={{ className: 'group-hover:text-highlight group-focus-within:text-highlight' }}
                             size="sm"
                             onClick={async () => {
@@ -374,14 +389,14 @@ export function LoginBsky() {
                             autoComplete="one-time-code"
                             spellCheck="false"
                             placeholder={t`2FA confirmation code`}
-                            className="w-full border-0 bg-transparent py-2 pl-9 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
+                            className="w-full border-0 bg-transparent py-2 pl-9 pr-10 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
                             {...register('authFactorToken')}
                         />
                         {watch('authFactorToken') ? (
                             <ClearButton
                                 tabIndex={-1}
                                 type="button"
-                                className="absolute right-3 hidden group-focus-within:inline-block group-hover:inline-block"
+                                className="absolute right-3 hidden group-focus-within:inline-flex group-hover:inline-flex"
                                 IconProps={{
                                     className: 'group-hover:text-highlight group-focus-within:text-highlight',
                                 }}

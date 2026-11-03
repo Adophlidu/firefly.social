@@ -1201,6 +1201,9 @@ msgstr "Send this transaction from your Firefly wallet on {0}?"
 msgid "Failed"
 msgstr "Failed"
 
+msgid "Show password"
+msgstr "Show password"
+
 msgid "These posts are protected"
 msgstr "These posts are protected"
 
@@ -5652,6 +5655,9 @@ msgid "# month"
 msgid_plural "# months"
 msgstr[0] "# month"
 msgstr[1] "# months"
+
+msgid "Hide password"
+msgstr "Hide password"
 
 msgid "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."

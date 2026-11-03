@@ -1193,6 +1193,9 @@ msgstr "{0}의 Firefly 지갑에서 이 트랜잭션을 보낼까요?"
 msgid "Failed"
 msgstr "실패"
 
+msgid "Show password"
+msgstr "비밀번호 표시"
+
 msgid "These posts are protected"
 msgstr "이 게시물은 보호되어 있습니다"
 
@@ -5615,6 +5618,9 @@ msgstr "거래 조회 1회 진행 중"
 msgid "# month"
 msgid_plural "# months"
 msgstr[0] "# 개월"
+
+msgid "Hide password"
+msgstr "비밀번호 숨기기"
 
 msgid "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "이 토큰은 선언된 팀이 발행했습니다. 일부 사기는 동일한 이름의 유명 토큰을 만들어 사용자 자산을 사취합니다."
