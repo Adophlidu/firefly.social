@@ -10,8 +10,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChatSession } from '#/components/ChatSession.js';
 import { CHAT_BASE_PATH } from '#/constants.js';
 import { ApiError, type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
-import { deleteCachedHistory, isHistoryPrefix, readCachedHistory, writeCachedHistory } from '#/lib/historyCache.js';
-import { markLeftMidTurn, trimHistoryToSettled } from '#/lib/historyNeedsResume.js';
+import {
+    deleteCachedHistory,
+    isHistoryPrefix,
+    readCachedHistory,
+    shouldPreferMidTurnCache,
+    writeCachedHistory,
+} from '#/lib/historyCache.js';
+import { historyNeedsResume, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
 import { isHostOpenSessionMessage, requestHostSessionSwitchReady } from '#/lib/iframeBridge.js';
 import { requestSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 
@@ -102,17 +108,10 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
         setNotFound(false);
         void readCachedHistory(sessionId).then((cached) => {
             if (cancelled || settled || !cached) return;
-            // A mid-turn snapshot poisons resume (cursor past the durable log).
-            // Trim to the last settled turn and force resume via leftMidTurn.
-            const history = trimHistoryToSettled(cached);
-            if (history !== cached) {
-                markLeftMidTurn(sessionId);
-                void writeCachedHistory(sessionId, history);
-            }
             shownFromCache = true;
             // A failed fetch may have landed first; the cached thread still stands.
             setNotFound(false);
-            setLoaded({ sessionId, history, fromCache: true });
+            setLoaded({ sessionId, history: cached, fromCache: true });
         });
         getSessionHistory(sessionId)
             .then((data) => {
@@ -124,6 +123,18 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
                         return { sessionId, history: data };
                     }
                     if (isHistoryPrefix(prev.history, data)) return { ...prev, latest: data };
+                    // Mid-turn cache can be ahead of `/history` (which may omit an
+                    // in-flight turn). Keep it so reopen still paints the user row
+                    // and resumes instead of snapping back to a settled prefix.
+                    if (
+                        shouldPreferMidTurnCache(
+                            prev.history,
+                            data,
+                            historyNeedsResume(prev.history.events) || wasLeftMidTurn(sessionId),
+                        )
+                    ) {
+                        return prev;
+                    }
                     return { sessionId, history: data, replaced: true };
                 });
             })
