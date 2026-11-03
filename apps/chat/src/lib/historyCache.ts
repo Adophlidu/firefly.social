@@ -1,0 +1,100 @@
+import { type DBSchema, type IDBPDatabase, openDB } from 'idb';
+
+import type { ChatSessionHistory } from '#/lib/api.js';
+import { getAccessToken } from '#/lib/auth.js';
+
+/**
+ * Last `/history` response per thread, so a reopen paints before the agent
+ * answers. Entries are keyed by the token's `account_id` (the claim the agent
+ * maps to its principal), so another account on this browser never sees them.
+ */
+
+const DB_NAME = 'firefly-chat';
+const STORE = 'history';
+const MAX_ENTRIES = 20;
+
+interface HistoryEntry {
+    readonly key: string;
+    readonly savedAt: number;
+    readonly history: ChatSessionHistory;
+}
+
+interface HistoryCacheSchema extends DBSchema {
+    [STORE]: { key: string; value: HistoryEntry; indexes: { savedAt: number } };
+}
+
+let dbPromise: Promise<IDBPDatabase<HistoryCacheSchema> | null> | undefined;
+
+function getDb(): Promise<IDBPDatabase<HistoryCacheSchema> | null> {
+    if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+    dbPromise ??= openDB<HistoryCacheSchema>(DB_NAME, 1, {
+        upgrade(db) {
+            db.createObjectStore(STORE, { keyPath: 'key' }).createIndex('savedAt', 'savedAt');
+        },
+    }).catch(() => null);
+    return dbPromise;
+}
+
+/** The `account_id` claim of a Firefly JWT, or `null` when it has none. */
+export function accountIdFromToken(token: string): string | null {
+    const segment = token.split('.')[1];
+    if (!segment) return null;
+    try {
+        const payload: unknown = JSON.parse(atob(segment.replace(/-/g, '+').replace(/_/g, '/')));
+        if (typeof payload !== 'object' || payload === null || !('account_id' in payload)) return null;
+        const accountId = payload.account_id;
+        return typeof accountId === 'string' && accountId ? accountId : null;
+    } catch {
+        return null;
+    }
+}
+
+export function getHistoryCacheKey(accountId: string, sessionId: string): string {
+    return `${accountId}:${sessionId}`;
+}
+
+async function resolveKey(sessionId: string): Promise<string | null> {
+    const token = await getAccessToken();
+    const accountId = token ? accountIdFromToken(token) : null;
+    return accountId ? getHistoryCacheKey(accountId, sessionId) : null;
+}
+
+// The cache only speeds up a reopen; every failure falls back to the network.
+export async function readCachedHistory(sessionId: string): Promise<ChatSessionHistory | null> {
+    try {
+        const [db, key] = await Promise.all([getDb(), resolveKey(sessionId)]);
+        if (!db || !key) return null;
+        return (await db.get(STORE, key))?.history ?? null;
+    } catch {
+        return null;
+    }
+}
+
+export async function writeCachedHistory(sessionId: string, history: ChatSessionHistory): Promise<void> {
+    try {
+        const [db, key] = await Promise.all([getDb(), resolveKey(sessionId)]);
+        if (!db || !key) return;
+        await db.put(STORE, { key, savedAt: Date.now(), history });
+
+        const tx = db.transaction(STORE, 'readwrite');
+        let excess = (await tx.store.count()) - MAX_ENTRIES;
+        let cursor = excess > 0 ? await tx.store.index('savedAt').openCursor() : null;
+        while (cursor && excess > 0) {
+            await cursor.delete();
+            excess -= 1;
+            cursor = await cursor.continue();
+        }
+        await tx.done;
+    } catch {
+        // Quota or a blocked database: skip caching.
+    }
+}
+
+export async function deleteCachedHistory(sessionId: string): Promise<void> {
+    try {
+        const [db, key] = await Promise.all([getDb(), resolveKey(sessionId)]);
+        if (db && key) await db.delete(STORE, key);
+    } catch {
+        // Nothing to clean up.
+    }
+}

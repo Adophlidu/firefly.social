@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { ChatSession } from '#/components/ChatSession.js';
 import { type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
+import { deleteCachedHistory, readCachedHistory, writeCachedHistory } from '#/lib/historyCache.js';
 import { requestSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 
 // next/link has no `exports` map entry for this subpath, so nodenext-style
@@ -20,6 +21,8 @@ const Link = NextLink as unknown as typeof NextLink.default;
 interface LoadedSession {
     sessionId: string | null;
     history: ChatSessionHistory | null;
+    /** Rendered from the local cache while `/history` is in flight. */
+    preview?: boolean;
 }
 
 /**
@@ -31,6 +34,9 @@ interface LoadedSession {
  * switch threads), but `loaded` only swaps to the new pair once its fetch
  * resolves — so the previous conversation keeps rendering right up to the
  * atomic swap instead of the whole page dropping to a bare spinner.
+ *
+ * A thread opened before paints from its cached history first, as a read-only
+ * preview; the fresh response then remounts it as the live session.
  *
  * The thread comes from the pathname, not the route param: New chat and a
  * brand-new chat's id mirror both use the raw History API (no server round
@@ -61,13 +67,22 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
         if (sessionId === adoptedSessionIdRef.current) return;
         adoptedSessionIdRef.current = null;
         let cancelled = false;
+        let settled = false;
         setNotFound(false);
+        void readCachedHistory(sessionId).then((cached) => {
+            if (cancelled || settled || !cached) return;
+            setLoaded({ sessionId, history: cached, preview: true });
+        });
         getSessionHistory(sessionId)
             .then((data) => {
+                settled = true;
+                void writeCachedHistory(sessionId, data);
                 if (cancelled) return;
                 setLoaded({ sessionId, history: data });
             })
             .catch(() => {
+                settled = true;
+                void deleteCachedHistory(sessionId);
                 // A missing thread and a failed history fetch land the same place for
                 // the user — surface the friendly empty state, not a raw "Failed to fetch".
                 if (cancelled) return;
@@ -90,9 +105,14 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
                 </div>
             ) : loaded ? (
                 <ChatSession
-                    key={loaded.sessionId ?? `new-${blankChatNonce}`}
+                    key={
+                        loaded.sessionId
+                            ? `${loaded.sessionId}${loaded.preview ? ':preview' : ''}`
+                            : `new-${blankChatNonce}`
+                    }
                     sessionId={loaded.sessionId}
                     initialData={loaded.history}
+                    preview={loaded.preview ?? false}
                     initialEmbedded={embedded}
                     onResetBlankChat={() => setBlankChatNonce((n) => n + 1)}
                     onSessionAssigned={(id) => {

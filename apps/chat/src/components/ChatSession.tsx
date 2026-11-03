@@ -127,6 +127,8 @@ const chatReducer = createChatReducer();
 interface ChatSessionProps {
     sessionId: string | null;
     initialData: ChatSessionHistory | null;
+    /** `initialData` came from the local cache: render it, but stay inert until the fresh history remounts this. */
+    preview: boolean;
     /** The host's `?embedded=1` hint, so SSR already renders the embedded-only chrome. */
     initialEmbedded: boolean;
     /** Remount this blank chat when Next still thinks we are on `/`. */
@@ -143,6 +145,7 @@ interface ChatSessionProps {
 export function ChatSession({
     sessionId,
     initialData,
+    preview,
     initialEmbedded,
     onResetBlankChat,
     onSessionAssigned,
@@ -408,7 +411,7 @@ export function ChatSession({
         initialSession: initialData
             ? { sessionId: initialData.session.sessionId, streamIndex: initialData.events.length }
             : undefined,
-        resume: initialData !== null,
+        resume: initialData !== null && !preview,
         onError: handleAgentError,
     });
     const isResuming = agent.status === 'resuming';
@@ -469,9 +472,11 @@ export function ChatSession({
         waitingInputs.length === 1 && waitingInputs[0]?.request.kind === 'question'
             ? waitingInputs[0].request
             : undefined;
+    // A preview reads like a resume: the composer waits for the live session.
     const isBusy =
-        !isWaitingOnInput && isComposerSendBlocked(agent.status, lastMessage, isResuming, releasedStreamingMessageId);
-    const status = isResuming ? 'streaming' : agent.status;
+        preview ||
+        (!isWaitingOnInput && isComposerSendBlocked(agent.status, lastMessage, isResuming, releasedStreamingMessageId));
+    const status = isResuming || preview ? 'streaming' : agent.status;
     const streamingSessionId = isBusy ? effectiveSessionId : null;
     const isBusyRef = useRef(isBusy);
     isBusyRef.current = isBusy;
@@ -1210,20 +1215,20 @@ export function ChatSession({
                         // Quota failures are explained by the notice in the composer's place.
                         error={quotaErrorBlock ? undefined : displayError}
                         onRespond={handleRespond}
-                        onShare={isReadOnly ? undefined : handleShareMessage}
+                        onShare={isReadOnly || preview ? undefined : handleShareMessage}
                         sharingTurnId={shareBusy !== null && shareBusy !== 'all' ? shareBusy : null}
                         shareDisabled={shareBusy !== null}
                         onReload={handleReloadMessage}
                         feedbackByTurn={feedbackByTurn}
-                        onFeedback={effectiveSessionId ? handleFeedback : undefined}
-                        onFeedbackComment={effectiveSessionId ? handleFeedbackComment : undefined}
+                        onFeedback={effectiveSessionId && !preview ? handleFeedback : undefined}
+                        onFeedbackComment={effectiveSessionId && !preview ? handleFeedbackComment : undefined}
                         sessionId={effectiveSessionId}
-                        onSendFollowup={isReadOnly || quotaBlock ? undefined : handleSendFollowup}
+                        onSendFollowup={isReadOnly || preview || quotaBlock ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}
-                        onAskSelection={isReadOnly ? undefined : handleAskSelection}
+                        onAskSelection={isReadOnly || preview ? undefined : handleAskSelection}
                         onPreviewFile={embedded ? requestHostOpenFilePreview : undefined}
                         // Over quota, regenerate and question/approval answers would start a stream.
-                        readOnly={isTelegram || quotaBlock !== null}
+                        readOnly={isTelegram || preview || quotaBlock !== null}
                         // Match shared snapshots: no tool/reasoning chrome, day labels even for today.
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}

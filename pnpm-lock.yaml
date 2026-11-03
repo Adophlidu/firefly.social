@@ -432,6 +432,9 @@ importers:
       eve:
         specifier: ^0.80.1
         version: 0.80.1(@opentelemetry/api@1.9.1)(ai@7.0.137(zod@4.6.7))
+      idb:
+        specifier: ^8.0.4
+        version: 8.0.4
       next:
         specifier: 16.4.2
         version: 16.4.2(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
@@ -11799,6 +11802,9 @@ packages:
 
   idb@7.1.1:
     resolution: {integrity: sha512-gchesWBzyvGHRO9W8tzUWFDycow5gwjvFKfyV9FF32Y7F50yZMp7mP+T2mJIWFx49zicqyC4uefHM17o6xKIVQ==}
+
+  idb@8.0.4:
+    resolution: {integrity: sha512-jd0ITCrN+Zah4J7R/Z2jnR3W7A4BXDAjmo62MwWuSjxCiueUAf7X5rbodEdidWzeknwXHmLpdZkoiiCppNi30Q==}
 
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
@@ -27720,6 +27726,8 @@ snapshots:
 
   idb@7.1.1: {}
 
+  idb@8.0.4: {}
+
   ieee754@1.2.1: {}
 
   ignore@5.3.2: {}
@@ -32457,6 +32465,7 @@ time:
   highlight.js@11.11.2: '2026-08-11T07:12:57.753Z'
   hls.js@1.6.19: '2026-08-19T00:51:17.226Z'
   hono@4.13.13: '2026-10-04T03:53:48.117Z'
+  idb@8.0.4: '2026-10-06T08:20:40.245Z'
   image-size@2.0.4: '2026-09-14T16:38:44.378Z'
   immer@10.2.0: '2025-10-25T11:31:04.713Z'
   jotai@2.19.1: '2026-04-07T14:33:54.958Z'
