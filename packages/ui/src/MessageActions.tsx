@@ -258,7 +258,7 @@ export const MessageActions = memo(function MessageActions({
                                         maxLength={FEEDBACK_COMMENT_MAX_LENGTH}
                                         placeholder={dislikeCommentPlaceholder}
                                         aria-label={dislikeCommentPlaceholder}
-                                        className="text-main placeholder:text-second min-w-0 grow bg-transparent px-1 text-[13px] leading-[18px] outline-none"
+                                        className="text-main placeholder:text-second border-line min-w-0 grow rounded-lg border bg-transparent px-2 py-1 text-[13px] leading-[18px] outline-none"
                                         onChange={(event) => setCommentDraft(event.target.value)}
                                         onKeyDown={stopMenuKeys}
                                     />

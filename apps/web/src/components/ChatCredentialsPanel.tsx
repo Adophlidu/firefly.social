@@ -251,7 +251,7 @@ export const CredentialDetail = memo(function CredentialDetail({
                                     onChange={(event) =>
                                         setFields((current) => ({ ...current, [name]: event.target.value }))
                                     }
-                                    className="rounded-lg border border-line bg-primaryBottom px-3 py-2 text-sm text-main outline-none focus:border-main"
+                                    className="rounded-lg border border-main border-opacity-40 bg-primaryBottom px-3 py-2 text-sm text-main outline-none focus:border-main"
                                 />
                             </label>
                         );
