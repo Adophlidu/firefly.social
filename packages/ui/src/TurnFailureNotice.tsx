@@ -1,8 +1,8 @@
 'use client';
 
 import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
-import { Trans } from '@lingui/react/macro';
 import { cn } from '@dimensiondev/utils/cn';
+import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { MODEL_CALL_FAILED, type StreamFailure } from '#/turnActivity.js';
