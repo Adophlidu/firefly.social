@@ -61,7 +61,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
             aria-labelledby={headingId}
             className={cn('group flex w-full min-w-0 select-none flex-col gap-2', className)}
         >
-            <div className="flex items-center justify-between gap-2 ps-1">
+            <div className="flex h-7 items-center justify-between gap-2 ps-1">
                 <h2 id={headingId} className="flex min-w-0 items-center gap-1.5 text-sm text-second">
                     <LightbulbIcon className="size-4 shrink-0" aria-hidden />
                     <span className="truncate">
@@ -109,7 +109,8 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                     >
                         <span className="flex flex-col gap-0.5 leading-5">
                             <span className="line-clamp-1 text-sm font-medium text-main">{title}</span>
-                            <span className="line-clamp-2 text-xs leading-4 text-second">{description}</span>
+                            {/* Reserve two lines so every card matches the skeleton height. */}
+                            <span className="line-clamp-2 min-h-8 text-xs leading-4 text-second">{description}</span>
                         </span>
                     </button>
                 ))}
@@ -121,16 +122,21 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
 const StarterPromptsSkeleton = memo(function StarterPromptsSkeleton({ className }: { className?: string }) {
     return (
         <div aria-hidden className={cn('flex w-full min-w-0 select-none flex-col gap-2', className)}>
-            <div className="flex h-6 items-center ps-1">
+            <div className="flex h-7 items-center ps-1">
                 <Skeleton className="h-3.5 w-40 rounded-full" />
             </div>
             <div className="flex gap-2 overflow-hidden px-1 py-0.5">
                 {[0, 1, 2].map((index) => (
                     <div key={index} className={cardClassName}>
-                        <div className="flex flex-col gap-1.5 py-0.5">
-                            <Skeleton className="h-3.5 w-3/5 rounded-full" />
-                            <Skeleton className="h-3 w-full rounded-full" />
-                            <Skeleton className="h-3 w-4/5 rounded-full" />
+                        {/* Mirrors the loaded card: a 20px title line, 2px gap, two 16px description lines. */}
+                        <div className="flex flex-col gap-0.5">
+                            <div className="flex h-5 items-center">
+                                <Skeleton className="h-3.5 w-3/5 rounded-full" />
+                            </div>
+                            <div className="flex h-8 flex-col justify-around">
+                                <Skeleton className="h-3 w-full rounded-full" />
+                                <Skeleton className="h-3 w-4/5 rounded-full" />
+                            </div>
                         </div>
                     </div>
                 ))}
