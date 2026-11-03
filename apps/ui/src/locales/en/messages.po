@@ -368,6 +368,9 @@ msgstr "Connect to {sourceName}"
 msgid "{completed} of {total} done"
 msgstr "{completed} of {total} done"
 
+msgid "Show details"
+msgstr "Show details"
+
 msgid "Tomorrow"
 msgstr "Tomorrow"
 
@@ -638,6 +641,9 @@ msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
 msgstr[0] "# match for {pattern}"
 msgstr[1] "# matches for {pattern}"
+
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "The model couldn't finish this reply. Please try again."
 
 msgid "Bad response"
 msgstr "Bad response"

@@ -513,6 +513,9 @@ msgstr "Conectar con {sourceName}"
 msgid "{completed} of {total} done"
 msgstr "{completed} de {total} hechas"
 
+msgid "Show details"
+msgstr "Mostrar detalles"
+
 msgid "Tomorrow"
 msgstr "Mañana"
 
@@ -879,6 +882,9 @@ msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
 msgstr[0] "# coincidencia de {pattern}"
 msgstr[1] "# coincidencias de {pattern}"
+
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "El modelo no pudo terminar esta respuesta. Inténtalo de nuevo."
 
 msgid "Bad response"
 msgstr "Mala respuesta"

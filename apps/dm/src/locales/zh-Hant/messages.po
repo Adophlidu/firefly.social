@@ -430,6 +430,9 @@ msgstr "連接到 {sourceName}"
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 已完成"
 
+msgid "Show details"
+msgstr "顯示詳情"
+
 msgid "This video could not be processed. Try an MP4 video under 50 MB."
 msgstr "無法處理此影片，請嘗試上傳小於 50 MB 的 MP4 影片。"
 
@@ -761,6 +764,9 @@ msgstr "即將到來"
 msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
 msgstr[0] "# 處符合 {pattern}"
+
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "模型未能完成這則回覆，請重試。"
 
 msgid "Bad response"
 msgstr "回答不佳"

@@ -3740,6 +3740,9 @@ msgstr[0] "{pattern} に # 件の一致"
 msgid "Oracle"
 msgstr "オラクル"
 
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "モデルがこの返信を完了できませんでした。もう一度お試しください。"
+
 #. placeholder {0}: error.message
 msgid "Failed to show more. {0}"
 msgstr "さらに表示できませんでした。{0}"

@@ -430,6 +430,9 @@ msgstr "{sourceName} に接続"
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 完了"
 
+msgid "Show details"
+msgstr "詳細を表示"
+
 msgid "This video could not be processed. Try an MP4 video under 50 MB."
 msgstr "この動画を処理できませんでした。50 MB 未満の MP4 動画をお試しください。"
 
@@ -761,6 +764,9 @@ msgstr "近日公開"
 msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
 msgstr[0] "{pattern} に # 件の一致"
+
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "モデルがこの返信を完了できませんでした。もう一度お試しください。"
 
 msgid "Bad response"
 msgstr "良くない回答"

@@ -508,6 +508,9 @@ msgstr "{sourceName}에 연결"
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 완료"
 
+msgid "Show details"
+msgstr "세부 정보 표시"
+
 msgid "Tomorrow"
 msgstr "내일"
 
@@ -869,6 +872,9 @@ msgstr "예정"
 msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
 msgstr[0] "{pattern}에 일치 #개"
+
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "모델이 이 답변을 완료하지 못했습니다. 다시 시도해 주세요."
 
 msgid "Bad response"
 msgstr "나쁜 응답"

@@ -10,7 +10,10 @@ export { hasVisibleText };
  */
 export type AgentTurnStatus = 'error' | 'ready' | 'resuming' | 'streaming' | 'submitted';
 
-export type StreamFailure = { kind: 'error'; detail: string } | { kind: 'interrupted' };
+export type StreamFailure = { kind: 'error'; detail: string; code?: string } | { kind: 'interrupted' };
+
+/** eve's code for a provider call that failed (an upstream error or a response the SDK could not parse). */
+export const MODEL_CALL_FAILED = 'MODEL_CALL_FAILED';
 
 /** Minimal message shape shared by live Eve rows and catalog fixtures. */
 export interface TurnActivityMessage {
@@ -221,7 +224,14 @@ export function resolveStreamFailure(
     lastMessage: TurnActivityMessage | undefined,
 ): StreamFailure | null {
     if (status === 'submitted' || status === 'streaming') return null;
-    if (error) return { kind: 'error', detail: formatStreamErrorDetail(error) };
+    if (error) {
+        const code = error.name.trim();
+        return {
+            kind: 'error',
+            detail: formatStreamErrorDetail(error),
+            ...(code && code !== 'Error' ? { code } : {}),
+        };
+    }
     if (lastMessage?.role === 'assistant' && lastMessage.metadata?.status === 'streaming') {
         return { kind: 'interrupted' };
     }

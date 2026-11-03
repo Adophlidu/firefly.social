@@ -3763,6 +3763,9 @@ msgstr[1] "# matches for {pattern}"
 msgid "Oracle"
 msgstr "Oracle"
 
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "The model couldn't finish this reply. Please try again."
+
 #. placeholder {0}: error.message
 msgid "Failed to show more. {0}"
 msgstr "Failed to show more. {0}"

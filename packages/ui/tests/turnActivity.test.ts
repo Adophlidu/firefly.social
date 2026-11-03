@@ -225,6 +225,16 @@ describe('resolveStreamFailure', () => {
         });
     });
 
+    it('carries the error code so the notice can tell model failures apart', () => {
+        const error = new Error('Type validation failed');
+        error.name = 'MODEL_CALL_FAILED';
+        expect(resolveStreamFailure('ready', error, undefined)).toEqual({
+            kind: 'error',
+            detail: 'MODEL_CALL_FAILED: Type validation failed',
+            code: 'MODEL_CALL_FAILED',
+        });
+    });
+
     it('ignores errors while the live turn is still running', () => {
         expect(resolveStreamFailure('streaming', new Error('stale'), assistant([tool('output-available')]))).toBe(null);
         expect(resolveStreamFailure('submitted', new Error('stale'), undefined)).toBe(null);

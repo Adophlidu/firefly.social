@@ -508,6 +508,9 @@ msgstr "連接到 {sourceName}"
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 已完成"
 
+msgid "Show details"
+msgstr "顯示詳情"
+
 msgid "Tomorrow"
 msgstr "明天"
 
@@ -869,6 +872,9 @@ msgstr "即將到來"
 msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
 msgstr[0] "# 處符合 {pattern}"
+
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "模型未能完成這則回覆，請重試。"
 
 msgid "Bad response"
 msgstr "不好的回答"

@@ -3764,6 +3764,9 @@ msgstr[1] "# coincidencias de {pattern}"
 msgid "Oracle"
 msgstr "Oráculo"
 
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "El modelo no pudo terminar esta respuesta. Inténtalo de nuevo."
+
 #. placeholder {0}: error.message
 msgid "Failed to show more. {0}"
 msgstr "No se pudo mostrar más. {0}"

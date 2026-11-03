@@ -3740,6 +3740,9 @@ msgstr[0] "# 處符合 {pattern}"
 msgid "Oracle"
 msgstr "預言機"
 
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "模型未能完成這則回覆，請重試。"
+
 #. placeholder {0}: error.message
 msgid "Failed to show more. {0}"
 msgstr "無法顯示更多內容。{0}"

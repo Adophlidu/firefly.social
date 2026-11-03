@@ -508,6 +508,9 @@ msgstr "{sourceName} に接続"
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 完了"
 
+msgid "Show details"
+msgstr "詳細を表示"
+
 msgid "Tomorrow"
 msgstr "明日"
 
@@ -869,6 +872,9 @@ msgstr "近日公開"
 msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
 msgstr[0] "{pattern} に # 件の一致"
+
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "モデルがこの返信を完了できませんでした。もう一度お試しください。"
 
 msgid "Bad response"
 msgstr "悪い回答"
