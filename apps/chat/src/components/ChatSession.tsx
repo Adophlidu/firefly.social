@@ -72,13 +72,7 @@ import {
 } from '#/lib/compactCommand.js';
 import { getComposerDraftKey } from '#/lib/composerDraft.js';
 import { historyStreamIndex, writeCachedHistory } from '#/lib/historyCache.js';
-import {
-    allowQuietResume,
-    clearLeftMidTurn,
-    historyNeedsResume,
-    markLeftMidTurn,
-    wasLeftMidTurn,
-} from '#/lib/historyNeedsResume.js';
+import { clearLeftMidTurn, historyNeedsResume, markLeftMidTurn, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
 import { buildHistorySnapshot } from '#/lib/historySnapshot.js';
 import {
     isEmbedded,
@@ -240,7 +234,6 @@ export function ChatSession({
                 if (fresh) updated[turnId] = fresh;
                 else delete updated[turnId];
             }
-
             return updated;
         });
     }, [initialData, latestData]);
@@ -435,15 +428,12 @@ export function ChatSession({
         [],
     );
 
-    // Read once: eve takes its resume option at mount. `wasLeftMidTurn` also
-    // covers tab close (localStorage) when the painted cache still looks settled.
-    const [{ shouldResume, leftMidTurnOnMount }] = useState(() => {
-        const leftMidTurn = initialData !== null && wasLeftMidTurn(initialData.session.sessionId);
-        return {
-            leftMidTurnOnMount: leftMidTurn,
-            shouldResume: initialData !== null && (historyNeedsResume(initialData.events) || leftMidTurn),
-        };
-    });
+    // Read once: eve takes its resume option at mount.
+    const [shouldResume] = useState(
+        () =>
+            initialData !== null &&
+            (historyNeedsResume(initialData.events) || wasLeftMidTurn(initialData.session.sessionId)),
+    );
     const agent = useEveAgent({
         host: EVE_HOST,
         headers: requestHeaders,
@@ -475,9 +465,11 @@ export function ChatSession({
     const cacheMetaRef = useRef({ isArchived, isBookmarked, selectedModelId, latestData });
     cacheMetaRef.current = { isArchived, isBookmarked, selectedModelId, latestData };
     const cachedStreamIndexRef = useRef(initialData ? historyStreamIndex(initialData) : 0);
-    const cacheSnapshot = useCallback(() => {
+    // Cache each settled turn, so a reopen paints it without waiting on `/history`.
+    useEffect(() => {
         const cursor = agent.session;
-        if (!cursor) return;
+        if (agent.status !== 'ready' || !cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
+        cachedStreamIndexRef.current = cursor.streamIndex;
         const meta = cacheMetaRef.current;
         void writeCachedHistory(
             cursor.sessionId,
@@ -494,15 +486,7 @@ export function ChatSession({
                 now: new Date().toISOString(),
             }),
         );
-        cachedStreamIndexRef.current = cursor.streamIndex;
-    }, [agent.events, agent.session, initialData]);
-    // Cache as the stream advances — including mid-turn — so a tab close still
-    // reopens with the in-flight user message and `historyNeedsResume`.
-    useEffect(() => {
-        const cursor = agent.session;
-        if (!cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
-        cacheSnapshot();
-    }, [agent.session, agent.events, cacheSnapshot]);
+    }, [agent.status, agent.session, agent.events, initialData]);
 
     // A brand-new chat (sessionId prop null) gets its id from the first stream
     // event, not from the route. Once it's known, mirror it into the URL so a
@@ -564,10 +548,7 @@ export function ChatSession({
     const isSendBlocked =
         !isWaitingOnInput && isComposerSendBlocked(agent.status, lastMessage, isResuming, releasedStreamingMessageId);
     // Resuming onto a finished tail only checks for newer events; it reads as idle.
-    // A thread left mid-turn may still look settled in the cache — keep the
-    // composer locked until that resume finishes instead of treating it as quiet.
     const isQuietResume =
-        allowQuietResume(leftMidTurnOnMount) &&
         isResuming &&
         activeTurnId === undefined &&
         !isComposerSendBlocked('ready', lastMessage, false, releasedStreamingMessageId);
@@ -583,26 +564,17 @@ export function ChatSession({
     const pendingQuestionRef = useRef(pendingQuestion);
     pendingQuestionRef.current = pendingQuestion;
 
-    // Switching threads (or closing the tab) mid-turn: persist a mark + flush the
-    // live snapshot so reopen paints the in-flight turn and forces resume.
+    // Switching threads mid-turn leaves a cache without that turn; mark it so
+    // the reopen resumes and follows the turn instead of mounting settled.
     const liveSessionIdRef = useRef(agent.session?.sessionId);
     liveSessionIdRef.current = agent.session?.sessionId;
-    const cacheSnapshotRef = useRef(cacheSnapshot);
-    cacheSnapshotRef.current = cacheSnapshot;
-    useEffect(() => {
-        const leaveMidTurn = () => {
+    useEffect(
+        () => () => {
             const id = liveSessionIdRef.current;
-            if (!id || !(isBusyRef.current || isWaitingOnInputRef.current)) return;
-            markLeftMidTurn(id);
-            cacheSnapshotRef.current();
-        };
-        const onPageHide = () => leaveMidTurn();
-        window.addEventListener('pagehide', onPageHide);
-        return () => {
-            window.removeEventListener('pagehide', onPageHide);
-            leaveMidTurn();
-        };
-    }, []);
+            if (id && (isBusyRef.current || isWaitingOnInputRef.current)) markLeftMidTurn(id);
+        },
+        [],
+    );
     useEffect(() => {
         const id = agent.session?.sessionId;
         if (id && agent.status === 'ready' && !isSendBlocked && !isWaitingOnInput) clearLeftMidTurn(id);

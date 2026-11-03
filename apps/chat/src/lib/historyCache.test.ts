@@ -7,7 +7,6 @@ import {
     historyStreamIndex,
     isAtLeastAsNew,
     isHistoryPrefix,
-    shouldPreferMidTurnCache,
 } from '#/lib/historyCache.js';
 
 vi.mock('#/lib/auth.js', () => ({ getAccessToken: vi.fn() }));
@@ -76,23 +75,5 @@ describe('isAtLeastAsNew', () => {
         expect(isAtLeastAsNew(at(41), at(40))).toBe(true);
         expect(isAtLeastAsNew(at(39), at(40))).toBe(false);
         expect(isAtLeastAsNew(at(undefined, 50), at(40, 3))).toBe(true);
-    });
-});
-
-describe('shouldPreferMidTurnCache', () => {
-    const history = (streamIndex: number, ...ids: string[]) =>
-        ({
-            session: {},
-            streamIndex,
-            events: ids.map((id) => ({ type: 'test', data: { id } })),
-        }) as unknown as ChatSessionHistory;
-
-    it('keeps a mid-turn cache that is ahead of a shorter /history', () => {
-        expect(shouldPreferMidTurnCache(history(5, 'a', 'b', 'c'), history(2, 'a', 'b'), true)).toBe(true);
-    });
-
-    it('does not keep a prefix match or a settled cache', () => {
-        expect(shouldPreferMidTurnCache(history(2, 'a', 'b'), history(3, 'a', 'b', 'c'), true)).toBe(false);
-        expect(shouldPreferMidTurnCache(history(5, 'a', 'b', 'c'), history(2, 'a', 'b'), false)).toBe(false);
     });
 });
