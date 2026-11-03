@@ -5,7 +5,7 @@ import { NotFound } from '@dimensiondev/ui/NotFound';
 import { t } from '@lingui/core/macro';
 import NextLink from 'next/link.js';
 import { usePathname } from 'next/navigation.js';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ChatSession } from '#/components/ChatSession.js';
 import { ApiError, type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
@@ -39,10 +39,10 @@ interface LoadedSession {
  * resolves — so the previous conversation keeps rendering right up to the
  * atomic swap instead of the whole page dropping to a bare spinner.
  *
- * A thread opened before mounts live from its cached history: eve resumes
- * from the cached stream index and catches up on anything newer. The fresh
- * `/history` then only refreshes metadata, unless it no longer extends the
- * cache, in which case the session remounts from it.
+ * A thread opened before mounts live from its cached history. The fresh
+ * `/history` then refreshes metadata, and remounts the session when it no
+ * longer extends the cache, or when it adds turns to a settled mount that did
+ * not resume (see `historyNeedsResume`).
  *
  * The thread comes from the pathname, not the route param: New chat and a
  * brand-new chat's id mirror both use the raw History API (no server round
@@ -53,6 +53,12 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
     const [loaded, setLoaded] = useState<LoadedSession | null>(sessionId ? null : { sessionId: null, history: null });
     const [notFound, setNotFound] = useState(false);
     const [blankChatNonce, setBlankChatNonce] = useState(0);
+    // A settled mount does not resume, so newer turns arrive only with `latest`.
+    const handleOutdated = useCallback(() => {
+        setLoaded((prev) =>
+            prev?.sessionId && prev.latest ? { sessionId: prev.sessionId, history: prev.latest, replaced: true } : prev,
+        );
+    }, []);
     // Id a blank chat got from its first stream; the URL mirrors it, but that
     // live ChatSession is already showing the thread and must not remount.
     const adoptedSessionIdRef = useRef<string | null>(null);
@@ -139,6 +145,7 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
                     onSessionAssigned={(id) => {
                         adoptedSessionIdRef.current = id;
                     }}
+                    onOutdated={handleOutdated}
                 />
             ) : (
                 <div className="flex size-full items-center justify-center">

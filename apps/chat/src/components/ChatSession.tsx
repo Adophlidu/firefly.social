@@ -72,6 +72,7 @@ import {
 } from '#/lib/compactCommand.js';
 import { getComposerDraftKey } from '#/lib/composerDraft.js';
 import { historyStreamIndex, writeCachedHistory } from '#/lib/historyCache.js';
+import { historyNeedsResume } from '#/lib/historyNeedsResume.js';
 import { buildHistorySnapshot } from '#/lib/historySnapshot.js';
 import {
     isEmbedded,
@@ -137,12 +138,14 @@ interface ChatSessionProps {
     onResetBlankChat: () => void;
     /** A blank chat got its id from the first stream; called before the URL mirrors it. */
     onSessionAssigned: (sessionId: string) => void;
+    /** `latestData` has turns this mount never resumed into; remount from it. */
+    onOutdated: () => void;
 }
 
 /**
- * A reload hydrates the durable event prefix into `useEveAgent` and asks it to
- * `resume`: eve replays the stream from the saved cursor, follows a turn that
- * is still running, and settles straight to `ready` when the tail is idle.
+ * A reload hydrates the durable event prefix into `useEveAgent`. Only a
+ * history that ends inside a turn asks it to `resume` and follow that turn;
+ * a settled one mounts `ready` and the next send streams from its cursor.
  */
 export function ChatSession({
     sessionId,
@@ -151,6 +154,7 @@ export function ChatSession({
     initialEmbedded,
     onResetBlankChat,
     onSessionAssigned,
+    onOutdated,
 }: ChatSessionProps) {
     const { t } = useLingui();
     const enqueueSnackbar = useEnqueueSnackbar();
@@ -426,6 +430,8 @@ export function ChatSession({
         [],
     );
 
+    // Read once: eve takes its resume option at mount.
+    const [shouldResume] = useState(() => initialData !== null && historyNeedsResume(initialData.events));
     const agent = useEveAgent({
         host: EVE_HOST,
         headers: requestHeaders,
@@ -437,10 +443,19 @@ export function ChatSession({
                   streamIndex: initialData.streamIndex ?? initialData.events.length,
               }
             : undefined,
-        resume: initialData !== null,
+        resume: shouldResume,
         onError: handleAgentError,
     });
     const isResuming = agent.status === 'resuming';
+
+    // Without a resume, turns that landed elsewhere after `initialData` only show
+    // up through the fresh `/history`; remount from it while nothing was sent here.
+    const mountedStreamIndex = initialData ? historyStreamIndex(initialData) : 0;
+    useEffect(() => {
+        if (shouldResume || !latestData || agent.status !== 'ready') return;
+        if (agent.session?.streamIndex !== mountedStreamIndex) return;
+        if (historyStreamIndex(latestData) > mountedStreamIndex) onOutdated();
+    }, [shouldResume, latestData, agent.status, agent.session?.streamIndex, mountedStreamIndex, onOutdated]);
 
     // Turns a regenerate retired in this mount, by turn id, so a cached
     // snapshot leaves them out the way `/history` does.
