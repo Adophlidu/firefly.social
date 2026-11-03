@@ -91,9 +91,8 @@ export function listSessions(options?: {
     return apiFetch(`/api/sessions${query ? `?${query}` : ''}`);
 }
 
-// `compact=1` merges adjacent streamed deltas; resume from `streamIndex`, not `events.length`.
 export function getSessionHistory(sessionId: string): Promise<ChatSessionHistory> {
-    return apiFetch(`/api/sessions/${sessionId}/history?compact=1`);
+    return apiFetch(`/api/sessions/${sessionId}/history`);
 }
 
 export function updateSession(

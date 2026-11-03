@@ -2,7 +2,6 @@ import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import type { MessageStreamEvent } from 'eve/client';
 
 import type { ChatSessionHistory, ChatSessionRow } from '#/lib/api.js';
-import { compactDeltas } from '#/lib/compactDeltas.js';
 
 export interface HistorySnapshotInput {
     readonly sessionId: string;
@@ -25,8 +24,8 @@ function turnIdOf(event: MessageStreamEvent): string | undefined {
 }
 
 /**
- * What `/history?compact=1` would answer right now, built from the live
- * stream, so a reopen paints the latest turn from the cache.
+ * What `/history` would answer right now, built from the live stream, so a
+ * reopen paints the latest turn from the cache.
  */
 export function buildHistorySnapshot(input: HistorySnapshotInput): ChatSessionHistory {
     const visible = input.supersededTurnIds.size
@@ -55,7 +54,7 @@ export function buildHistorySnapshot(input: HistorySnapshotInput): ChatSessionHi
 
     return {
         session,
-        events: compactDeltas(visible),
+        events: [...visible],
         streamIndex: input.streamIndex,
         feedback: input.feedback,
         ...(input.base?.feedbackComments ? { feedbackComments: input.base.feedbackComments } : {}),

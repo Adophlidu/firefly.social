@@ -26,12 +26,11 @@ const input = (overrides: Partial<HistorySnapshotInput> = {}): HistorySnapshotIn
 });
 
 describe('buildHistorySnapshot', () => {
-    it('merges streamed deltas and keeps the stream cursor', () => {
-        const snapshot = buildHistorySnapshot(
-            input({ events: [delta('Hel', 'e1', 't1'), delta('lo', 'e2', 't1')], streamIndex: 40 }),
-        );
+    it('keeps streamed deltas and the stream cursor', () => {
+        const events = [delta('Hel', 'e1', 't1'), delta('lo', 'e2', 't1')];
+        const snapshot = buildHistorySnapshot(input({ events, streamIndex: 40 }));
 
-        expect(snapshot.events).toEqual([delta('Hello', 'e1', 't1')]);
+        expect(snapshot.events).toEqual(events);
         expect(snapshot.streamIndex).toBe(40);
     });
 

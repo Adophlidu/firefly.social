@@ -259,7 +259,7 @@ describe('putCredential', () => {
 });
 
 describe('getSessionHistory', () => {
-    it('asks for merged deltas', async () => {
+    it('loads the session history', async () => {
         const fetchMock = vi.fn(async () => ({
             status: 200,
             json: async () => ({ ok: true, session: {}, events: [], streamIndex: 3 }),
@@ -268,7 +268,7 @@ describe('getSessionHistory', () => {
 
         const history = await getSessionHistory('wrun_1');
 
-        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/sessions/wrun_1/history?compact=1`, {
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/sessions/wrun_1/history`, {
             headers: { Authorization: 'Bearer t' },
         });
         expect(history.streamIndex).toBe(3);
