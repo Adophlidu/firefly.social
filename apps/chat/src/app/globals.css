@@ -167,6 +167,13 @@ input:focus {
     z-index: 1;
 }
 
+/* A thread ChatPage just switched to, after the old one faded out. */
+@keyframes chat-thread-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
 /* The source of a quote the user clicked, flashed once by MessageList. */
 @keyframes quote-source-flash {
     0% {

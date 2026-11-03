@@ -2,6 +2,7 @@
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NotFound } from '@dimensiondev/ui/NotFound';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import NextLink from 'next/link.js';
 import { usePathname } from 'next/navigation.js';
@@ -22,6 +23,8 @@ import { requestSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 
 // A hung `/history` must not hold a cached mount's sends forever.
 const CONFIRM_TIMEOUT_MS = 10_000;
+// Matches the `duration-150` fade-out and the 150ms `chat-thread-fade-in`.
+const THREAD_FADE_MS = 150;
 
 // next/link has no `exports` map entry for this subpath, so nodenext-style
 // resolution needs the explicit `.js` — which then resolves to the CJS
@@ -180,6 +183,30 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
         };
     }, [sessionId]);
 
+    // Crossfade between threads: keep the old thread mounted while it fades out,
+    // then mount the new one, which plays `chat-thread-fade-in`. Updates within a thread pass through.
+    const [shown, setShown] = useState(loaded);
+    const [isFadingIn, setIsFadingIn] = useState(false);
+    const loadedRef = useRef(loaded);
+    loadedRef.current = loaded;
+    const isSwitching = !!shown && !!loaded && shown.sessionId !== loaded.sessionId;
+    if (!isSwitching && shown !== loaded) setShown(loaded);
+    useEffect(() => {
+        if (!isSwitching) return;
+        const timer = window.setTimeout(() => {
+            setShown(loadedRef.current);
+            setIsFadingIn(true);
+        }, THREAD_FADE_MS);
+        return () => window.clearTimeout(timer);
+    }, [isSwitching]);
+    // Only the mount that ends a switch fades in, not a first load or a same-thread remount.
+    useEffect(() => {
+        if (!isFadingIn) return;
+        const timer = window.setTimeout(() => setIsFadingIn(false), THREAD_FADE_MS);
+        return () => window.clearTimeout(timer);
+    }, [isFadingIn]);
+    const visible = isSwitching ? shown : loaded;
+
     return (
         <div className="chat-shell relative h-dvh w-full bg-primaryBottom">
             {notFound ? (
@@ -190,23 +217,28 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
                         LinkComponent={Link}
                     />
                 </div>
-            ) : loaded ? (
+            ) : visible ? (
                 <ChatSession
                     key={
-                        loaded.sessionId
-                            ? `${loaded.sessionId}${loaded.replaced ? ':replaced' : ''}`
+                        visible.sessionId
+                            ? `${visible.sessionId}${visible.replaced ? ':replaced' : ''}`
                             : `new-${blankChatNonce}`
                     }
-                    sessionId={loaded.sessionId}
-                    initialData={loaded.history}
-                    latestData={loaded.latest ?? null}
-                    isHistoryUnconfirmed={loaded.unconfirmed === true}
+                    sessionId={visible.sessionId}
+                    initialData={visible.history}
+                    latestData={visible.latest ?? null}
+                    isHistoryUnconfirmed={visible.unconfirmed === true}
                     initialEmbedded={embedded}
                     onResetBlankChat={() => setBlankChatNonce((n) => n + 1)}
                     onSessionAssigned={(id) => {
                         adoptedSessionIdRef.current = id;
                     }}
                     onOutdated={handleOutdated}
+                    className={cn({
+                        'opacity-0 transition-opacity duration-150 ease-out motion-reduce:transition-none': isSwitching,
+                        'animate-[chat-thread-fade-in_150ms_ease-out] motion-reduce:animate-none':
+                            isFadingIn && !isSwitching,
+                    })}
                 />
             ) : (
                 <div className="flex size-full items-center justify-center">

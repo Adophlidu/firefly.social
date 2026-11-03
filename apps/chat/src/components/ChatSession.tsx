@@ -144,6 +144,8 @@ interface ChatSessionProps {
     onSessionAssigned: (sessionId: string) => void;
     /** `latestData` has turns this mount never resumed into; remount from it. */
     onOutdated: () => void;
+    /** Merged onto the root column, e.g. ChatPage's thread crossfade. */
+    className?: string;
 }
 
 /**
@@ -160,6 +162,7 @@ export function ChatSession({
     onResetBlankChat,
     onSessionAssigned,
     onOutdated,
+    className,
 }: ChatSessionProps) {
     const { t } = useLingui();
     const enqueueSnackbar = useEnqueueSnackbar();
@@ -1288,9 +1291,11 @@ export function ChatSession({
     return (
         <RenderClientToolContext.Provider value={renderSocialProfileClientCard}>
             <div
-                className={cn('flex size-full min-h-0 flex-col overflow-hidden', {
-                    'md:border-r md:border-line': !embedded,
-                })}
+                className={cn(
+                    'flex size-full min-h-0 flex-col overflow-hidden',
+                    { 'md:border-r md:border-line': !embedded },
+                    className,
+                )}
             >
                 <div className="flex items-center justify-end gap-3 p-4 md:px-6">
                     {hasMessages ? (
