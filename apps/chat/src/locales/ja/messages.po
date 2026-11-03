@@ -59,6 +59,9 @@ msgstr "{displayName} の認証に失敗しました。"
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行中"
 
+msgid "Polymarket markets on the 2028 US presidential election."
+msgstr "2028 年米大統領選に関する Polymarket のマーケット。"
+
 msgid "Thu"
 msgstr "木"
 
@@ -86,6 +89,9 @@ msgstr "タイプ"
 msgid "History"
 msgstr "履歴"
 
+msgid "Trending projects in the AI sector right now."
+msgstr "いま AI セクターで注目のプロジェクト。"
+
 msgid "Wed"
 msgstr "水"
 
@@ -95,6 +101,9 @@ msgstr "{0} メンバー"
 
 msgid "Could not remove the bookmark."
 msgstr "ブックマークを解除できませんでした。"
+
+msgid "NVDA perpetual price"
+msgstr "NVDA 無期限先物の価格"
 
 msgid "Expand"
 msgstr "展開"
@@ -150,6 +159,9 @@ msgstr "オンチェーン照会を {count} 件実行しました"
 msgid "View votes"
 msgstr "投票を表示"
 
+msgid "What it does, who backs it and who builds it."
+msgstr "何をしているか、出資者とチーム。"
+
 msgid "Opinion"
 msgstr "意見"
 
@@ -188,6 +200,9 @@ msgstr "ストリームを再生できません。"
 msgid "native token"
 msgstr "ネイティブトークン"
 
+msgid "Find out who dwr is."
+msgstr "dwr が誰なのか調べる。"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
 
@@ -195,6 +210,12 @@ msgstr "ユーザー名は文字または数字で始まる必要があり、中
 msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# 件の Cast"
+
+msgid "Explore Opinion markets"
+msgstr "Opinion のマーケットを見る"
+
+msgid "Trace the Euler exploit"
+msgstr "Euler エクスプロイトを追跡"
 
 msgid "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
 msgstr "SOL についてリサーチしてください：現在の価格、7 日間の価格チャート、ファンダメンタルズ、最新ニュース。"
@@ -219,6 +240,12 @@ msgstr "質問へ移動"
 
 msgid "Sticker"
 msgstr "ステッカー"
+
+msgid "The Parity wallet freeze"
+msgstr "Parity ウォレット凍結事件"
+
+msgid "Uniswap's funding rounds and who invested."
+msgstr "Uniswap の資金調達ラウンドと投資家。"
 
 msgid "Sign in"
 msgstr "ログイン"
@@ -249,6 +276,9 @@ msgstr "表示を減らす"
 
 msgid "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
 msgstr "ウォレット vitalik.eth を分析してください：何を保有していて、最近オンチェーンで何をしましたか？"
+
+msgid "What the 2016 attack that split Ethereum actually did."
+msgstr "2016 年にイーサリアムを分裂させた攻撃が実際に何をしたか。"
 
 msgid "Remove quote"
 msgstr "引用を削除"
@@ -307,6 +337,9 @@ msgstr "{platform} の投稿"
 msgid "OP Mainnet TVL trend"
 msgstr "OP Mainnet の TVL 推移"
 
+msgid "Tell me about Infinity Ground: what it does, who its investors are, and who is on the team."
+msgstr "Infinity Ground について教えて：何をしているプロジェクトで、投資家は誰で、チームには誰がいる？"
+
 msgid "Search Tweets"
 msgstr "ツイートを検索"
 
@@ -354,6 +387,9 @@ msgstr "{0} リポスト"
 msgid "Retry Stream"
 msgstr "ストリームを再試行"
 
+msgid "The 2023 flash-loan attack, step by step with its call trace."
+msgstr "2023 年のフラッシュローン攻撃を、呼び出し過程とともにステップごとに。"
+
 msgid "Made {count} trade lookups"
 msgstr "取引照会を {count} 件実行しました"
 
@@ -366,6 +402,9 @@ msgstr "{who} が {formatted} {0} を使用することを承認"
 
 msgid "Scroll tabs left"
 msgstr "タブを左にスクロール"
+
+msgid "Recent articles by vitalik.eth."
+msgstr "vitalik.eth の最近の記事。"
 
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "Farcaster の最新動向を教えてください：今話題の投稿、ユーザー、チャンネルは？"
@@ -381,6 +420,9 @@ msgstr "Grep"
 
 msgid "Get Profile"
 msgstr "プロフィールを取得"
+
+msgid "Read Vitalik's latest writing"
+msgstr "Vitalik の最新記事を読む"
 
 msgid "Host"
 msgstr "ホスト"
@@ -415,6 +457,9 @@ msgstr "速度と品質のバランス"
 msgid "Every chain's TVL and its share of the total."
 msgstr "各チェーンの TVL と全体に占める割合。"
 
+msgid "What markets are trading on Opinion right now? Pick one and show me the details."
+msgstr "いま Opinion ではどんなマーケットが取引されている？一つ選んで詳細を見せて。"
+
 msgid "See what vitalik.eth holds and has been doing onchain."
 msgstr "vitalik.eth の保有資産と最近のオンチェーン活動。"
 
@@ -433,6 +478,9 @@ msgstr "ソーシャルネットワークを 1 件照会しました"
 msgid "Win rate"
 msgstr "勝率"
 
+msgid "A few recent casts from the Base channel on Farcaster."
+msgstr "Farcaster の Base チャンネルの最近のキャスト。"
+
 msgid "Hyperliquid's earnings"
 msgstr "Hyperliquid の収益"
 
@@ -450,6 +498,9 @@ msgstr "サポートされていないメッセージ"
 
 msgid "Suggested answers"
 msgstr "おすすめの回答"
+
+msgid "Show me a few recent casts from the Base channel."
+msgstr "Base チャンネルの最近のキャストをいくつか見せて。"
 
 msgid "Connect to {sourceName}"
 msgstr "{sourceName} に接続"
@@ -598,6 +649,9 @@ msgstr[0] "# 件のアイデンティティ"
 msgid "Today"
 msgstr "今日"
 
+msgid "What funding rounds has Uniswap raised, and who are its investors?"
+msgstr "Uniswap はどんな資金調達ラウンドを行い、投資家は誰？"
+
 msgid "Index"
 msgstr "インデックス"
 
@@ -621,6 +675,9 @@ msgstr "オンチェーン照会を 1 件実行中"
 
 msgid "Net worth"
 msgstr "純資産"
+
+msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
+msgstr "この取引で何が起きた？0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 
 msgid "There is no data available to display"
 msgstr "表示できるデータがありません"
@@ -649,6 +706,9 @@ msgstr "ステッカーをプレビュー"
 msgid "Show more"
 msgstr "もっと見る"
 
+msgid "The 2017 call that locked over 500,000 ETH for good."
+msgstr "2017 年、50 万 ETH 以上を永久にロックした呼び出し。"
+
 msgid "Funding (1h)"
 msgstr "資金調達率 (1h)"
 
@@ -663,6 +723,9 @@ msgstr "LIVE"
 
 msgid "View {title}"
 msgstr "{title} を表示"
+
+msgid "Show me Polymarket markets about the 2028 US presidential election."
+msgstr "2028 年米大統領選に関する Polymarket のマーケットを見せて。"
 
 msgid "User Name should be at least {extra} characters"
 msgstr "ユーザー名は {extra} 文字以上にしてください"
@@ -722,6 +785,15 @@ msgstr "最新の Web3 ニュースを読む"
 
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 終了"
+
+msgid "What's trading on Opinion now, with one market up close."
+msgstr "Opinion で取引中のマーケットと、その一つの詳細。"
+
+msgid "What's the price of PEPE right now?"
+msgstr "PEPE は今いくら？"
+
+msgid "What subcategories are under Sports in Firefly prediction markets?"
+msgstr "Firefly 予測マーケットのスポーツにはどんなサブカテゴリがある？"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -784,6 +856,9 @@ msgstr "ツールを 1 件使用しました"
 msgid "Recipient"
 msgstr "受取人"
 
+msgid "Replay The DAO hack"
+msgstr "The DAO ハックを振り返る"
+
 msgid "Upcoming"
 msgstr "近日公開"
 
@@ -803,6 +878,9 @@ msgstr "チャットを削除しますか？"
 
 msgid "Attach"
 msgstr "添付"
+
+msgid "Top crypto voices on X"
+msgstr "X で影響力のあるクリプト人物"
 
 msgid "Back"
 msgstr "戻る"
@@ -824,6 +902,9 @@ msgstr "{0} でこのトランザクションに署名しますか？今はブ�
 
 msgid "Couldn’t load this article"
 msgstr "この記事を読み込めませんでした"
+
+msgid "Uniswap's funding"
+msgstr "Uniswap の資金調達"
 
 msgid "ETH staking pools with the highest, steadiest 30-day average APY."
 msgstr "30 日平均 APY が最も高く安定した ETH ステーキングプール。"
@@ -848,6 +929,9 @@ msgstr "Etherscan リクエスト"
 
 msgid "Everyone can reply"
 msgstr "全員が返信可能"
+
+msgid "2028 US election markets"
+msgstr "2028 年米大統領選のマーケット"
 
 msgid "Send"
 msgstr "送信"
@@ -895,6 +979,9 @@ msgstr "USDC の供給量がチェーンごとにどう分布しているか。"
 msgid "You're out of AI credits. <0>Redeem an invite code</0> to keep chatting."
 msgstr "AI クレジットが不足しています。<0>招待コードを引き換えて</0>チャットを続けてください。"
 
+msgid "Inside the Bybit hack"
+msgstr "Bybit ハックの内側"
+
 msgid "Add API key"
 msgstr "API キーを追加"
 
@@ -916,6 +1003,12 @@ msgstr "ファイルを書き込み"
 msgid "Something went wrong."
 msgstr "問題が発生しました。"
 
+msgid "The transaction Bybit's signers approved, and what it really did."
+msgstr "Bybit の署名者が承認した取引と、その本当の中身。"
+
+msgid "The traders who made the most on Polymarket this month."
+msgstr "今月 Polymarket で最も稼いだトレーダー。"
+
 msgid "Price, chart, fundamentals and the latest news on SOL."
 msgstr "SOL の価格、チャート、ファンダメンタルズ、最新ニュース。"
 
@@ -927,6 +1020,9 @@ msgstr "バランス"
 
 msgid "Clear failed."
 msgstr "消去に失敗しました。"
+
+msgid "Hot AI crypto projects"
+msgstr "注目の AI 暗号資産プロジェクト"
 
 msgid "Pinned"
 msgstr "ピン留め"
@@ -952,8 +1048,14 @@ msgstr "GIF を読み込めませんでした"
 msgid "Explored 1 source"
 msgstr "1 件のソースを探索しました"
 
+msgid "Where the NVDA perpetual contract is trading."
+msgstr "NVDA 無期限先物の現在の取引価格。"
+
 msgid "Wallet List"
 msgstr "ウォレット一覧"
+
+msgid "Browse the Base channel"
+msgstr "Base チャンネルを見る"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 許可額"
@@ -977,6 +1079,9 @@ msgstr "{0} バイト"
 
 msgid "Fastest responses"
 msgstr "最速の応答"
+
+msgid "What's the price of the NVDA perpetual contract right now?"
+msgstr "NVDA の無期限先物は今いくら？"
 
 msgid "Perp DEXs by open interest"
 msgstr "建玉上位のパーペチュアル DEX"
@@ -1005,6 +1110,9 @@ msgstr "{0}（テストネット — 実価値なし）"
 
 msgid "Created {name}"
 msgstr "{name} を作成しました"
+
+msgid "Sports prediction markets"
+msgstr "スポーツ予測マーケット"
 
 msgid "Couldn’t load this transaction"
 msgstr "このトランザクションを読み込めませんでした"
@@ -1046,6 +1154,9 @@ msgstr "{count} 件のソースを探索中"
 msgid "Remove attached card"
 msgstr "添付カードを削除"
 
+msgid "Who is dwr?"
+msgstr "dwr って誰？"
+
 msgid "The reply was interrupted."
 msgstr "返信が中断されました。"
 
@@ -1063,6 +1174,9 @@ msgstr "今日の暗号資産マーケットの概況を教えてください：
 
 msgid "This preview has expired"
 msgstr "このプレビューは期限切れです"
+
+msgid "What PEPE is trading at right now."
+msgstr "PEPE の現在の価格。"
 
 msgid "Download"
 msgstr "ダウンロード"
@@ -1151,6 +1265,9 @@ msgstr[0] "# 件の結果"
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
+msgid "This month's top Polymarket earners"
+msgstr "今月の Polymarket 稼ぎ頭"
+
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "現在最も多くの資産がロックされている DeFi プロトコル トップ 10。"
 
@@ -1188,6 +1305,9 @@ msgstr "Aave V3 と Compound の比較"
 
 msgid "Open Interest"
 msgstr "建玉"
+
+msgid "Look up a Farcaster user"
+msgstr "Farcaster ユーザーを調べる"
 
 msgid "Making 1 trade lookup"
 msgstr "取引照会を 1 件実行中"
@@ -1253,6 +1373,9 @@ msgstr "ピン留め"
 
 msgid "How much Hyperliquid made over the last 30 days."
 msgstr "過去 30 日間に Hyperliquid が稼いだ金額。"
+
+msgid "The 5 most influential accounts on X and what they invest in."
+msgstr "X で影響力トップ 5 のアカウントとその投資先。"
 
 msgid "Read File"
 msgstr "ファイルを読み取り"
@@ -1344,6 +1467,9 @@ msgstr "今日 TVL が最も大きく伸びたプロトコルはどれですか�
 msgid "Which stablecoins are on Solana, and how much of each is there?"
 msgstr "Solana 上にはどんなステーブルコインがあり、それぞれどれくらいありますか？"
 
+msgid "What is this? https://etherscan.io/tx/0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7"
+msgstr "これは何？https://etherscan.io/tx/0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7"
+
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "この機能を使用するには {sourceName} アカウントを接続する必要があります。"
 
@@ -1353,12 +1479,18 @@ msgstr "Hyperliquid は過去 30 日間でいくら稼ぎましたか？"
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
 
+msgid "The subcategories under Sports in Firefly prediction markets."
+msgstr "Firefly 予測マーケットのスポーツ配下のサブカテゴリ。"
+
 msgid "Using 1 tool"
 msgstr "ツールを 1 件使用中"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "このコールデータは単純な送金や承認ではないため、トランザクションから内容を読み取れません。出所を把握している場合にのみ送信してください（{0}…）。"
+
+msgid "Explain what this transaction did, and why it froze so much ETH: 0x47f7cff7a5e671884629c93b368cb18f58a993f4b19c2a53a8662e3f1482f690"
+msgstr "この取引が何をしたのか、なぜこれほど多くの ETH が凍結されたのか説明して：0x47f7cff7a5e671884629c93b368cb18f58a993f4b19c2a53a8662e3f1482f690"
 
 msgid "Remove"
 msgstr "削除"
@@ -1383,6 +1515,9 @@ msgstr "マーケットを検索"
 
 msgid "Load Skill"
 msgstr "スキルを読み込み"
+
+msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
+msgstr "この取引を呼び出し過程と手数料つきでステップごとに説明して：0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
 msgid "Could not attach that file."
 msgstr "このファイルを添付できませんでした。"
@@ -1441,8 +1576,14 @@ msgstr "Aave の現在の TVL はいくらですか？どのチェーンに分�
 msgid "Perpetual futures DEXs ranked by open interest."
 msgstr "建玉（OI）順に並べたパーペチュアル先物 DEX。"
 
+msgid "Which traders have made the most on Polymarket this month?"
+msgstr "今月 Polymarket で最も稼いだトレーダーは誰？"
+
 msgid "Check Aave's TVL"
 msgstr "Aave の TVL を確認"
+
+msgid "Research Infinity Ground"
+msgstr "Infinity Ground を調べる"
 
 msgid "Remove attachment"
 msgstr "添付ファイルを削除"
@@ -1456,6 +1597,9 @@ msgstr "質問する"
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
 msgstr "{0} のコントラクトを呼び出し"
+
+msgid "Bybit's multisig signers approved this transaction: 0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882. What did it actually do, and what should they have caught?"
+msgstr "Bybit のマルチシグ署名者がこの取引を承認しました：0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882。実際には何をしたのか、署名者は何に気づくべきだった？"
 
 msgid "Bio should be at least {extra} characters"
 msgstr "自己紹介は {extra} 文字以上にしてください"
@@ -1499,6 +1643,9 @@ msgstr "ストリーミングエラー"
 
 msgid "Could not copy the link."
 msgstr "リンクをコピーできませんでした。"
+
+msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
+msgstr "X で最も影響力のあるクリプトアカウント上位 5 つは？それぞれ何に投資している？"
 
 msgid "Get Feed"
 msgstr "フィードを取得"
@@ -1547,6 +1694,9 @@ msgstr "取引高上位の DEX"
 msgid "Rank chains by TVL"
 msgstr "チェーン別 TVL ランキング"
 
+msgid "Paste an Etherscan link and get a plain-language summary."
+msgstr "Etherscan のリンクを貼るだけで、わかりやすく要約。"
+
 msgid "Open link"
 msgstr "リンクを開く"
 
@@ -1556,6 +1706,9 @@ msgstr "フォロワー"
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "これにより {0} は追加の確認なしにこのトークンをウォレットから移動できます。使用または取り消しまで有効です。"
+
+msgid "What has vitalik.eth written recently?"
+msgstr "vitalik.eth は最近どんな記事を書いた？"
 
 msgid "Clear"
 msgstr "クリア"
@@ -1578,6 +1731,9 @@ msgstr "作業中…"
 
 msgid "Editing {files} files"
 msgstr "{files} 件のファイルを編集中"
+
+msgid "Decode the Ronin bridge hack"
+msgstr "Ronin ブリッジハックを解読"
 
 msgid "Making {count} trade lookups"
 msgstr "取引照会を {count} 件実行中"
@@ -1684,11 +1840,17 @@ msgstr[0] "# 件の投稿"
 msgid "Running {count} commands"
 msgstr "{count} 件のコマンドを実行中"
 
+msgid "Check a token's price"
+msgstr "トークン価格を確認"
+
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "DeFiUnitedに{formattedAmount} {symbol}を寄付しました"
 
 msgid "Share"
 msgstr "共有"
+
+msgid "What are the hottest projects in the AI crypto sector right now?"
+msgstr "いま AI 暗号資産セクターで最も注目されているプロジェクトは？"
 
 msgid "Show results"
 msgstr "結果を表示"

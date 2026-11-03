@@ -59,6 +59,9 @@ msgstr "{displayName} 授權失敗。"
 msgid "Making 1 Etherscan request"
 msgstr "正在發起 1 次 Etherscan 請求"
 
+msgid "Polymarket markets on the 2028 US presidential election."
+msgstr "Polymarket 上關於 2028 美國大選的市場。"
+
 msgid "Thu"
 msgstr "四"
 
@@ -86,6 +89,9 @@ msgstr "類型"
 msgid "History"
 msgstr "歷史記錄"
 
+msgid "Trending projects in the AI sector right now."
+msgstr "AI 賽道當下最熱的項目。"
+
 msgid "Wed"
 msgstr "三"
 
@@ -95,6 +101,9 @@ msgstr "{0} 位成員"
 
 msgid "Could not remove the bookmark."
 msgstr "無法移除書籤。"
+
+msgid "NVDA perpetual price"
+msgstr "NVDA 永續合約價格"
 
 msgid "Expand"
 msgstr "展開"
@@ -150,6 +159,9 @@ msgstr "已查詢 {count} 次鏈上資料"
 msgid "View votes"
 msgstr "查看投票"
 
+msgid "What it does, who backs it and who builds it."
+msgstr "項目做什麼、誰投資、誰在做。"
+
 msgid "Opinion"
 msgstr "Opinion"
 
@@ -188,6 +200,9 @@ msgstr "影片串流無法使用。"
 msgid "native token"
 msgstr "原生代幣"
 
+msgid "Find out who dwr is."
+msgstr "看看 dwr 是誰。"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "使用者名稱必須以字母或數字開頭，中間僅允許使用下劃線 (_)"
 
@@ -195,6 +210,12 @@ msgstr "使用者名稱必須以字母或數字開頭，中間僅允許使用下
 msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# 則 Cast"
+
+msgid "Explore Opinion markets"
+msgstr "逛逛 Opinion 市場"
+
+msgid "Trace the Euler exploit"
+msgstr "追蹤 Euler 攻擊"
 
 msgid "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
 msgstr "幫我研究一下 SOL：目前價格、7 日價格走勢圖、基本面以及最新新聞。"
@@ -219,6 +240,12 @@ msgstr "跳轉到問題"
 
 msgid "Sticker"
 msgstr "貼紙"
+
+msgid "The Parity wallet freeze"
+msgstr "Parity 錢包凍結事件"
+
+msgid "Uniswap's funding rounds and who invested."
+msgstr "Uniswap 的融資輪次和投資方。"
 
 msgid "Sign in"
 msgstr "登入"
@@ -249,6 +276,9 @@ msgstr "折疊"
 
 msgid "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
 msgstr "分析錢包 vitalik.eth：它持有哪些資產，最近在鏈上做了什麼？"
+
+msgid "What the 2016 attack that split Ethereum actually did."
+msgstr "這筆 2016 年導致以太坊分叉的攻擊到底做了什麼。"
 
 msgid "Remove quote"
 msgstr "移除引用"
@@ -307,6 +337,9 @@ msgstr "{platform} 貼文"
 msgid "OP Mainnet TVL trend"
 msgstr "OP 鏈 TVL 走勢"
 
+msgid "Tell me about Infinity Ground: what it does, who its investors are, and who is on the team."
+msgstr "介紹一下 Infinity Ground：它是做什麼的，投資方有哪些，團隊成員是誰？"
+
 msgid "Search Tweets"
 msgstr "搜尋推文"
 
@@ -354,6 +387,9 @@ msgstr "{0} 轉發"
 msgid "Retry Stream"
 msgstr "重試"
 
+msgid "The 2023 flash-loan attack, step by step with its call trace."
+msgstr "2023 年的閃電貸攻擊，逐步拆解呼叫過程。"
+
 msgid "Made {count} trade lookups"
 msgstr "已查詢 {count} 次交易資料"
 
@@ -366,6 +402,9 @@ msgstr "核准 {who} 支出 {formatted} {0}"
 
 msgid "Scroll tabs left"
 msgstr "向左捲動標籤"
+
+msgid "Recent articles by vitalik.eth."
+msgstr "vitalik.eth 最近寫的文章。"
 
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "帶我了解一下 Farcaster：現在有哪些熱門貼文、使用者和頻道？"
@@ -381,6 +420,9 @@ msgstr "Grep"
 
 msgid "Get Profile"
 msgstr "取得資料"
+
+msgid "Read Vitalik's latest writing"
+msgstr "讀讀 Vitalik 的新文章"
 
 msgid "Host"
 msgstr "主持人"
@@ -415,6 +457,9 @@ msgstr "速度與品質兼顧"
 msgid "Every chain's TVL and its share of the total."
 msgstr "各條鏈的 TVL 及其佔比。"
 
+msgid "What markets are trading on Opinion right now? Pick one and show me the details."
+msgstr "Opinion 上最近有哪些市場在交易？挑一個看詳情。"
+
 msgid "See what vitalik.eth holds and has been doing onchain."
 msgstr "看看 vitalik.eth 持有什麼、最近在鏈上做了什麼。"
 
@@ -433,6 +478,9 @@ msgstr "已查詢 1 個社交網路"
 msgid "Win rate"
 msgstr "勝率"
 
+msgid "A few recent casts from the Base channel on Farcaster."
+msgstr "Farcaster 上 Base 頻道的幾則最新 cast。"
+
 msgid "Hyperliquid's earnings"
 msgstr "Hyperliquid 的收入"
 
@@ -450,6 +498,9 @@ msgstr "不支援的訊息"
 
 msgid "Suggested answers"
 msgstr "建議回答"
+
+msgid "Show me a few recent casts from the Base channel."
+msgstr "搜幾則 Base 頻道最近的 cast。"
 
 msgid "Connect to {sourceName}"
 msgstr "連接到 {sourceName}"
@@ -598,6 +649,9 @@ msgstr[0] "# 個身分"
 msgid "Today"
 msgstr "今天"
 
+msgid "What funding rounds has Uniswap raised, and who are its investors?"
+msgstr "Uniswap 完成過哪些融資？投資方有哪些？"
+
 msgid "Index"
 msgstr "索引"
 
@@ -621,6 +675,9 @@ msgstr "正在查詢 1 次鏈上資料"
 
 msgid "Net worth"
 msgstr "淨值"
+
+msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
+msgstr "這筆交易發生了什麼？0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 
 msgid "There is no data available to display"
 msgstr "暫無可顯示資料"
@@ -649,6 +706,9 @@ msgstr "預覽貼紙"
 msgid "Show more"
 msgstr "顯示更多"
 
+msgid "The 2017 call that locked over 500,000 ETH for good."
+msgstr "2017 年這一次呼叫永久鎖死了 50 多萬枚 ETH。"
+
 msgid "Funding (1h)"
 msgstr "資金費率 (1h)"
 
@@ -663,6 +723,9 @@ msgstr "進行中"
 
 msgid "View {title}"
 msgstr "檢視 {title}"
+
+msgid "Show me Polymarket markets about the 2028 US presidential election."
+msgstr "看看 Polymarket 上關於 2028 美國大選的市場。"
 
 msgid "User Name should be at least {extra} characters"
 msgstr "使用者名稱長度至少需為 {extra} 個字元"
@@ -722,6 +785,15 @@ msgstr "閱讀最新 Web3 新聞"
 
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 截止"
+
+msgid "What's trading on Opinion now, with one market up close."
+msgstr "Opinion 上正在交易的市場，挑一個看詳情。"
+
+msgid "What's the price of PEPE right now?"
+msgstr "PEPE 現在多少錢？"
+
+msgid "What subcategories are under Sports in Firefly prediction markets?"
+msgstr "Firefly 預測市場的體育分類下有哪些子分類？"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -784,6 +856,9 @@ msgstr "已使用 1 個工具"
 msgid "Recipient"
 msgstr "收款人"
 
+msgid "Replay The DAO hack"
+msgstr "復盤 The DAO 攻擊"
+
 msgid "Upcoming"
 msgstr "即將到來"
 
@@ -803,6 +878,9 @@ msgstr "刪除此聊天？"
 
 msgid "Attach"
 msgstr "新增附件"
+
+msgid "Top crypto voices on X"
+msgstr "X 上最有影響力的加密帳號"
 
 msgid "Back"
 msgstr "返回"
@@ -824,6 +902,9 @@ msgstr "在 {0} 上簽署此交易？現在不會廣播，但持有該簽章的�
 
 msgid "Couldn’t load this article"
 msgstr "無法載入此文章"
+
+msgid "Uniswap's funding"
+msgstr "Uniswap 的融資"
 
 msgid "ETH staking pools with the highest, steadiest 30-day average APY."
 msgstr "30 天平均 APY 最高、最穩定的 ETH 質押池。"
@@ -848,6 +929,9 @@ msgstr "Etherscan 請求"
 
 msgid "Everyone can reply"
 msgstr "所有人皆可留言"
+
+msgid "2028 US election markets"
+msgstr "2028 美國大選市場"
 
 msgid "Send"
 msgstr "傳送"
@@ -895,6 +979,9 @@ msgstr "USDC 供應量在各條鏈上的分布。"
 msgid "You're out of AI credits. <0>Redeem an invite code</0> to keep chatting."
 msgstr "AI 積分不足，請<0>兌換邀請碼</0>後繼續聊天。"
 
+msgid "Inside the Bybit hack"
+msgstr "拆解 Bybit 被盜事件"
+
 msgid "Add API key"
 msgstr "新增 API 金鑰"
 
@@ -916,6 +1003,12 @@ msgstr "寫入檔案"
 msgid "Something went wrong."
 msgstr "出了點問題。"
 
+msgid "The transaction Bybit's signers approved, and what it really did."
+msgstr "Bybit 簽署人批准的那筆交易，實際做了什麼。"
+
+msgid "The traders who made the most on Polymarket this month."
+msgstr "這個月在 Polymarket 上賺最多的交易員。"
+
 msgid "Price, chart, fundamentals and the latest news on SOL."
 msgstr "SOL 的價格、走勢圖、基本面和最新動態。"
 
@@ -927,6 +1020,9 @@ msgstr "均衡"
 
 msgid "Clear failed."
 msgstr "清除失敗。"
+
+msgid "Hot AI crypto projects"
+msgstr "熱門 AI 加密項目"
 
 msgid "Pinned"
 msgstr "已置頂"
@@ -952,8 +1048,14 @@ msgstr "無法載入 GIF"
 msgid "Explored 1 source"
 msgstr "已探索 1 個來源"
 
+msgid "Where the NVDA perpetual contract is trading."
+msgstr "NVDA 永續合約現在的價格。"
+
 msgid "Wallet List"
 msgstr "錢包列表"
+
+msgid "Browse the Base channel"
+msgstr "逛逛 Base 頻道"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 授權額度"
@@ -977,6 +1079,9 @@ msgstr "{0} 位元組"
 
 msgid "Fastest responses"
 msgstr "回應最快"
+
+msgid "What's the price of the NVDA perpetual contract right now?"
+msgstr "NVDA 的永續合約現在多少錢？"
 
 msgid "Perp DEXs by open interest"
 msgstr "永續 DEX 持倉量排名"
@@ -1005,6 +1110,9 @@ msgstr "{0}（測試網 — 無實際價值）"
 
 msgid "Created {name}"
 msgstr "已建立 {name}"
+
+msgid "Sports prediction markets"
+msgstr "體育預測市場"
 
 msgid "Couldn’t load this transaction"
 msgstr "無法載入此交易"
@@ -1046,6 +1154,9 @@ msgstr "正在探索 {count} 個來源"
 msgid "Remove attached card"
 msgstr "移除附加的卡片"
 
+msgid "Who is dwr?"
+msgstr "dwr 是誰？"
+
 msgid "The reply was interrupted."
 msgstr "回覆已中斷。"
 
@@ -1063,6 +1174,9 @@ msgstr "給我一份今日加密市場簡報：BTC 和 ETH 的走勢如何，以
 
 msgid "This preview has expired"
 msgstr "此預覽已過期"
+
+msgid "What PEPE is trading at right now."
+msgstr "PEPE 現在的價格。"
 
 msgid "Download"
 msgstr "下載"
@@ -1151,6 +1265,9 @@ msgstr[0] "# 則結果"
 msgid "Scroll to bottom"
 msgstr "捲動到底部"
 
+msgid "This month's top Polymarket earners"
+msgstr "本月 Polymarket 收益榜"
+
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "目前鎖倉價值最高的 10 個 DeFi 協議。"
 
@@ -1188,6 +1305,9 @@ msgstr "Aave V3 對比 Compound"
 
 msgid "Open Interest"
 msgstr "未平倉總量"
+
+msgid "Look up a Farcaster user"
+msgstr "查一位 Farcaster 用戶"
 
 msgid "Making 1 trade lookup"
 msgstr "正在查詢 1 次交易資料"
@@ -1253,6 +1373,9 @@ msgstr "置頂"
 
 msgid "How much Hyperliquid made over the last 30 days."
 msgstr "Hyperliquid 過去 30 天賺了多少。"
+
+msgid "The 5 most influential accounts on X and what they invest in."
+msgstr "X 上影響力前 5 的帳號及其投資。"
 
 msgid "Read File"
 msgstr "讀取檔案"
@@ -1344,6 +1467,9 @@ msgstr "今天 TVL 漲得最猛的協議有哪些？"
 msgid "Which stablecoins are on Solana, and how much of each is there?"
 msgstr "Solana 上有哪些穩定幣？各有多少？"
 
+msgid "What is this? https://etherscan.io/tx/0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7"
+msgstr "https://etherscan.io/tx/0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7 這是什麼？"
+
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "您需要連接您的 {sourceName} 帳號才可使用此功能。"
 
@@ -1353,12 +1479,18 @@ msgstr "Hyperliquid 過去 30 天賺了多少錢？"
 msgid "View on explorer"
 msgstr "在區塊瀏覽器查看"
 
+msgid "The subcategories under Sports in Firefly prediction markets."
+msgstr "Firefly 預測市場體育分類下的子分類。"
+
 msgid "Using 1 tool"
 msgstr "正在使用 1 個工具"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "該呼叫資料不是普通的轉帳或授權，因此無法從交易中直接讀出其作用。只有在你知道其來源時才應傳送（{0}…）。"
+
+msgid "Explain what this transaction did, and why it froze so much ETH: 0x47f7cff7a5e671884629c93b368cb18f58a993f4b19c2a53a8662e3f1482f690"
+msgstr "解釋一下這筆交易做了什麼，為什麼凍結了這麼多 ETH：0x47f7cff7a5e671884629c93b368cb18f58a993f4b19c2a53a8662e3f1482f690"
 
 msgid "Remove"
 msgstr "移除"
@@ -1383,6 +1515,9 @@ msgstr "搜尋市場"
 
 msgid "Load Skill"
 msgstr "載入技能"
+
+msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
+msgstr "一步步帶我看這筆交易，包括呼叫過程和手續費：0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
 msgid "Could not attach that file."
 msgstr "無法新增該檔案。"
@@ -1441,8 +1576,14 @@ msgstr "Aave 現在的 TVL 是多少？分布在哪些鏈上？"
 msgid "Perpetual futures DEXs ranked by open interest."
 msgstr "依持倉量（OI）排序的永續合約 DEX。"
 
+msgid "Which traders have made the most on Polymarket this month?"
+msgstr "Polymarket 這個月賺最多的交易員是誰？"
+
 msgid "Check Aave's TVL"
 msgstr "查看 Aave 的 TVL"
+
+msgid "Research Infinity Ground"
+msgstr "研究 Infinity Ground"
 
 msgid "Remove attachment"
 msgstr "移除附件"
@@ -1456,6 +1597,9 @@ msgstr "提問"
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
 msgstr "呼叫 {0} 處的合約"
+
+msgid "Bybit's multisig signers approved this transaction: 0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882. What did it actually do, and what should they have caught?"
+msgstr "Bybit 的多簽簽署人批准了這筆交易：0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882。它實際做了什麼？他們本該發現哪些問題？"
 
 msgid "Bio should be at least {extra} characters"
 msgstr "個人簡介至少需要 {extra} 個字元"
@@ -1499,6 +1643,9 @@ msgstr "推流錯誤"
 
 msgid "Could not copy the link."
 msgstr "無法複製連結。"
+
+msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
+msgstr "X 上影響力前 5 的加密帳號是誰？他們投了哪些項目？"
 
 msgid "Get Feed"
 msgstr "取得動態"
@@ -1547,6 +1694,9 @@ msgstr "DEX 交易量排名"
 msgid "Rank chains by TVL"
 msgstr "各鏈 TVL 排名"
 
+msgid "Paste an Etherscan link and get a plain-language summary."
+msgstr "貼一個 Etherscan 連結，用白話講清楚。"
+
 msgid "Open link"
 msgstr "開啟連結"
 
@@ -1556,6 +1706,9 @@ msgstr "追蹤者"
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "這將授予 {0} 在無需再次確認的情況下將此代幣轉出錢包的權限。該授權在使用完畢或被撤銷前一直有效。"
+
+msgid "What has vitalik.eth written recently?"
+msgstr "vitalik.eth 最近寫了什麼文章？"
 
 msgid "Clear"
 msgstr "清除"
@@ -1578,6 +1731,9 @@ msgstr "工作中…"
 
 msgid "Editing {files} files"
 msgstr "正在編輯 {files} 個檔案"
+
+msgid "Decode the Ronin bridge hack"
+msgstr "解讀 Ronin 跨鏈橋被盜"
 
 msgid "Making {count} trade lookups"
 msgstr "正在查詢 {count} 次交易資料"
@@ -1684,11 +1840,17 @@ msgstr[0] "# 則貼文"
 msgid "Running {count} commands"
 msgstr "正在執行 {count} 條命令"
 
+msgid "Check a token's price"
+msgstr "查代幣價格"
+
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "向 DeFiUnited 捐贈了 {formattedAmount} {symbol}"
 
 msgid "Share"
 msgstr "分享"
+
+msgid "What are the hottest projects in the AI crypto sector right now?"
+msgstr "現在 AI 加密賽道有哪些熱門項目？"
 
 msgid "Show results"
 msgstr "查看結果"

@@ -62,6 +62,9 @@ msgstr "La autorización de {displayName} falló."
 msgid "Making 1 Etherscan request"
 msgstr "Haciendo 1 solicitud a Etherscan"
 
+msgid "Polymarket markets on the 2028 US presidential election."
+msgstr "Mercados de Polymarket sobre las elecciones presidenciales de EE. UU. de 2028."
+
 msgid "Thu"
 msgstr "Jue"
 
@@ -89,6 +92,9 @@ msgstr "Tipo"
 msgid "History"
 msgstr "Historial"
 
+msgid "Trending projects in the AI sector right now."
+msgstr "Los proyectos más populares del sector de IA ahora mismo."
+
 msgid "Wed"
 msgstr "Mié"
 
@@ -98,6 +104,9 @@ msgstr "{0} miembros"
 
 msgid "Could not remove the bookmark."
 msgstr "No se pudo quitar el marcador."
+
+msgid "NVDA perpetual price"
+msgstr "Precio del perpetuo de NVDA"
 
 msgid "Expand"
 msgstr "Expandir"
@@ -153,6 +162,9 @@ msgstr "Consultó {count} datos on-chain"
 msgid "View votes"
 msgstr "Ver votos"
 
+msgid "What it does, who backs it and who builds it."
+msgstr "Qué hace, quién lo respalda y quién lo construye."
+
 msgid "Opinion"
 msgstr "Opinión"
 
@@ -192,6 +204,9 @@ msgstr "Transmisión no disponible."
 msgid "native token"
 msgstr "token nativo"
 
+msgid "Find out who dwr is."
+msgstr "Descubre quién es dwr."
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
 
@@ -200,6 +215,12 @@ msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# Cast"
 msgstr[1] "# Casts"
+
+msgid "Explore Opinion markets"
+msgstr "Explora los mercados de Opinion"
+
+msgid "Trace the Euler exploit"
+msgstr "Rastrea el exploit de Euler"
 
 msgid "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
 msgstr "Investiga SOL por mí: precio actual, un gráfico de precios de 7 días, fundamentales y las últimas noticias."
@@ -224,6 +245,12 @@ msgstr "Ir a la pregunta"
 
 msgid "Sticker"
 msgstr "Pegatina"
+
+msgid "The Parity wallet freeze"
+msgstr "El congelamiento de las wallets de Parity"
+
+msgid "Uniswap's funding rounds and who invested."
+msgstr "Las rondas de financiación de Uniswap y quién invirtió."
 
 msgid "Sign in"
 msgstr "Iniciar sesión"
@@ -254,6 +281,9 @@ msgstr "Mostrar menos"
 
 msgid "Analyze the wallet vitalik.eth: what does it hold, and what has it done onchain recently?"
 msgstr "Analiza la wallet vitalik.eth: ¿qué tiene y qué ha hecho onchain recientemente?"
+
+msgid "What the 2016 attack that split Ethereum actually did."
+msgstr "Qué hizo realmente el ataque de 2016 que dividió Ethereum."
 
 msgid "Remove quote"
 msgstr "Quitar cita"
@@ -312,6 +342,9 @@ msgstr "Publicación de {platform}"
 msgid "OP Mainnet TVL trend"
 msgstr "Tendencia del TVL de OP Mainnet"
 
+msgid "Tell me about Infinity Ground: what it does, who its investors are, and who is on the team."
+msgstr "Háblame de Infinity Ground: qué hace, quiénes son sus inversores y quién forma el equipo."
+
 msgid "Search Tweets"
 msgstr "Buscar tweets"
 
@@ -359,6 +392,9 @@ msgstr "{0} reposts"
 msgid "Retry Stream"
 msgstr "Reintentar Transmisión"
 
+msgid "The 2023 flash-loan attack, step by step with its call trace."
+msgstr "El ataque con flash loan de 2023, paso a paso con su traza de llamadas."
+
 msgid "Made {count} trade lookups"
 msgstr "Consultó {count} datos de trading"
 
@@ -371,6 +407,9 @@ msgstr "Aprobar que {who} gaste {formatted} {0}"
 
 msgid "Scroll tabs left"
 msgstr "Desplazar pestañas a la izquierda"
+
+msgid "Recent articles by vitalik.eth."
+msgstr "Artículos recientes de vitalik.eth."
 
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "Ponme al día con Farcaster: ¿qué publicaciones, personas y canales son tendencia ahora mismo?"
@@ -386,6 +425,9 @@ msgstr "Grep"
 
 msgid "Get Profile"
 msgstr "Obtener perfil"
+
+msgid "Read Vitalik's latest writing"
+msgstr "Lee lo último de Vitalik"
 
 msgid "Host"
 msgstr "Anfitrión"
@@ -420,6 +462,9 @@ msgstr "Velocidad y calidad"
 msgid "Every chain's TVL and its share of the total."
 msgstr "El TVL de cada cadena y su participación en el total."
 
+msgid "What markets are trading on Opinion right now? Pick one and show me the details."
+msgstr "¿Qué mercados se están negociando en Opinion ahora mismo? Elige uno y muéstrame los detalles."
+
 msgid "See what vitalik.eth holds and has been doing onchain."
 msgstr "Mira qué tiene vitalik.eth y qué ha hecho onchain."
 
@@ -438,6 +483,9 @@ msgstr "Consultó 1 red social"
 msgid "Win rate"
 msgstr "Tasa de acierto"
 
+msgid "A few recent casts from the Base channel on Farcaster."
+msgstr "Algunos casts recientes del canal de Base en Farcaster."
+
 msgid "Hyperliquid's earnings"
 msgstr "Ganancias de Hyperliquid"
 
@@ -455,6 +503,9 @@ msgstr "Mensaje no compatible"
 
 msgid "Suggested answers"
 msgstr "Respuestas sugeridas"
+
+msgid "Show me a few recent casts from the Base channel."
+msgstr "Muéstrame algunos casts recientes del canal de Base."
 
 msgid "Connect to {sourceName}"
 msgstr "Conectar con {sourceName}"
@@ -604,6 +655,9 @@ msgstr[1] "# identidades"
 msgid "Today"
 msgstr "Hoy"
 
+msgid "What funding rounds has Uniswap raised, and who are its investors?"
+msgstr "¿Qué rondas de financiación ha cerrado Uniswap y quiénes son sus inversores?"
+
 msgid "Index"
 msgstr "Índice"
 
@@ -627,6 +681,9 @@ msgstr "Consultando 1 dato on-chain"
 
 msgid "Net worth"
 msgstr "Patrimonio"
+
+msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
+msgstr "¿Qué pasó en esta transacción? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 
 msgid "There is no data available to display"
 msgstr "No hay datos disponibles para mostrar"
@@ -655,6 +712,9 @@ msgstr "Vista previa de la pegatina"
 msgid "Show more"
 msgstr "Mostrar más"
 
+msgid "The 2017 call that locked over 500,000 ETH for good."
+msgstr "La llamada de 2017 que bloqueó más de 500.000 ETH para siempre."
+
 msgid "Funding (1h)"
 msgstr "Financiación (1h)"
 
@@ -669,6 +729,9 @@ msgstr "EN VIVO"
 
 msgid "View {title}"
 msgstr "Ver {title}"
+
+msgid "Show me Polymarket markets about the 2028 US presidential election."
+msgstr "Muéstrame los mercados de Polymarket sobre las elecciones presidenciales de EE. UU. de 2028."
 
 msgid "User Name should be at least {extra} characters"
 msgstr "El nombre de usuario debe tener al menos {extra} caracteres"
@@ -729,6 +792,15 @@ msgstr "Leer las últimas noticias de Web3"
 
 msgid "Ends {endLabel}"
 msgstr "Finaliza {endLabel}"
+
+msgid "What's trading on Opinion now, with one market up close."
+msgstr "Lo que se negocia en Opinion ahora, con un mercado en detalle."
+
+msgid "What's the price of PEPE right now?"
+msgstr "¿Cuál es el precio de PEPE ahora mismo?"
+
+msgid "What subcategories are under Sports in Firefly prediction markets?"
+msgstr "¿Qué subcategorías hay en Deportes en los mercados de predicción de Firefly?"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -793,6 +865,9 @@ msgstr "Usó 1 herramienta"
 msgid "Recipient"
 msgstr "Destinatario"
 
+msgid "Replay The DAO hack"
+msgstr "Revive el hackeo de The DAO"
+
 msgid "Upcoming"
 msgstr "Próximos"
 
@@ -813,6 +888,9 @@ msgstr "¿Eliminar chat?"
 
 msgid "Attach"
 msgstr "Adjuntar"
+
+msgid "Top crypto voices on X"
+msgstr "Las voces cripto más influyentes en X"
 
 msgid "Back"
 msgstr "Atrás"
@@ -835,6 +913,9 @@ msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquier
 
 msgid "Couldn’t load this article"
 msgstr "No se pudo cargar este artículo"
+
+msgid "Uniswap's funding"
+msgstr "La financiación de Uniswap"
 
 msgid "ETH staking pools with the highest, steadiest 30-day average APY."
 msgstr "Pools de staking de ETH con el APY medio a 30 días más alto y estable."
@@ -859,6 +940,9 @@ msgstr "Solicitud de Etherscan"
 
 msgid "Everyone can reply"
 msgstr "Todos pueden responder"
+
+msgid "2028 US election markets"
+msgstr "Mercados de las elecciones de EE. UU. 2028"
 
 msgid "Send"
 msgstr "Enviar"
@@ -906,6 +990,9 @@ msgstr "Cómo se distribuye el suministro de USDC entre cadenas."
 msgid "You're out of AI credits. <0>Redeem an invite code</0> to keep chatting."
 msgstr "Te quedaste sin créditos de IA. <0>Canjea un código de invitación</0> para seguir chateando."
 
+msgid "Inside the Bybit hack"
+msgstr "Por dentro del hackeo de Bybit"
+
 msgid "Add API key"
 msgstr "Añadir clave de API"
 
@@ -927,6 +1014,12 @@ msgstr "Escribir archivo"
 msgid "Something went wrong."
 msgstr "Algo salió mal."
 
+msgid "The transaction Bybit's signers approved, and what it really did."
+msgstr "La transacción que aprobaron los firmantes de Bybit y lo que hizo en realidad."
+
+msgid "The traders who made the most on Polymarket this month."
+msgstr "Los traders que más han ganado en Polymarket este mes."
+
 msgid "Price, chart, fundamentals and the latest news on SOL."
 msgstr "Precio, gráfico, fundamentales y últimas noticias de SOL."
 
@@ -938,6 +1031,9 @@ msgstr "Equilibrado"
 
 msgid "Clear failed."
 msgstr "Error al borrar."
+
+msgid "Hot AI crypto projects"
+msgstr "Proyectos cripto de IA en tendencia"
 
 msgid "Pinned"
 msgstr "Fijados"
@@ -963,8 +1059,14 @@ msgstr "No se pudieron cargar los GIF"
 msgid "Explored 1 source"
 msgstr "Exploró 1 fuente"
 
+msgid "Where the NVDA perpetual contract is trading."
+msgstr "A cuánto cotiza el contrato perpetuo de NVDA."
+
 msgid "Wallet List"
 msgstr "Lista de wallets"
+
+msgid "Browse the Base channel"
+msgstr "Explora el canal de Base"
 
 msgid "ERC-20 Allowance"
 msgstr "Allowance ERC-20"
@@ -988,6 +1090,9 @@ msgstr "{0} bytes"
 
 msgid "Fastest responses"
 msgstr "Respuestas más rápidas"
+
+msgid "What's the price of the NVDA perpetual contract right now?"
+msgstr "¿Cuál es el precio del contrato perpetuo de NVDA ahora mismo?"
 
 msgid "Perp DEXs by open interest"
 msgstr "Perp DEX por interés abierto"
@@ -1016,6 +1121,9 @@ msgstr "{0} (testnet — sin valor real)"
 
 msgid "Created {name}"
 msgstr "Se creó {name}"
+
+msgid "Sports prediction markets"
+msgstr "Mercados de predicción deportivos"
 
 msgid "Couldn’t load this transaction"
 msgstr "No se pudo cargar esta transacción"
@@ -1058,6 +1166,9 @@ msgstr "Explorando {count} fuentes"
 msgid "Remove attached card"
 msgstr "Quitar la tarjeta adjunta"
 
+msgid "Who is dwr?"
+msgstr "¿Quién es dwr?"
+
 msgid "The reply was interrupted."
 msgstr "La respuesta se interrumpió."
 
@@ -1075,6 +1186,9 @@ msgstr "Dame un resumen del mercado cripto de hoy: cómo se mueven BTC y ETH, y 
 
 msgid "This preview has expired"
 msgstr "Esta vista previa ha caducado"
+
+msgid "What PEPE is trading at right now."
+msgstr "A cuánto cotiza PEPE ahora mismo."
 
 msgid "Download"
 msgstr "Descargar"
@@ -1164,6 +1278,9 @@ msgstr[1] "# resultados"
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
 
+msgid "This month's top Polymarket earners"
+msgstr "Los que más ganan en Polymarket este mes"
+
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "Los 10 protocolos DeFi con más valor bloqueado ahora mismo."
 
@@ -1202,6 +1319,9 @@ msgstr "Aave V3 vs Compound"
 
 msgid "Open Interest"
 msgstr "Interés Abierto"
+
+msgid "Look up a Farcaster user"
+msgstr "Busca un usuario de Farcaster"
 
 msgid "Making 1 trade lookup"
 msgstr "Consultando 1 dato de trading"
@@ -1267,6 +1387,9 @@ msgstr "Fijar"
 
 msgid "How much Hyperliquid made over the last 30 days."
 msgstr "Cuánto ganó Hyperliquid en los últimos 30 días."
+
+msgid "The 5 most influential accounts on X and what they invest in."
+msgstr "Las 5 cuentas más influyentes en X y en qué invierten."
 
 msgid "Read File"
 msgstr "Leer archivo"
@@ -1358,6 +1481,9 @@ msgstr "¿Qué protocolos han tenido las mayores subidas de TVL hoy?"
 msgid "Which stablecoins are on Solana, and how much of each is there?"
 msgstr "¿Qué stablecoins hay en Solana y cuánto hay de cada una?"
 
+msgid "What is this? https://etherscan.io/tx/0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7"
+msgstr "¿Qué es esto? https://etherscan.io/tx/0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7"
+
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "Necesitas conectar tu cuenta de {sourceName} para usar esta función."
 
@@ -1367,12 +1493,18 @@ msgstr "¿Cuánto ganó Hyperliquid en los últimos 30 días?"
 msgid "View on explorer"
 msgstr "Ver en el explorador"
 
+msgid "The subcategories under Sports in Firefly prediction markets."
+msgstr "Las subcategorías de Deportes en los mercados de predicción de Firefly."
+
 msgid "Using 1 tool"
 msgstr "Usando 1 herramienta"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "Los calldata no son una transferencia o aprobación simple, por lo que no se puede leer qué hace esta llamada en la transacción. Envíala solo si sabes qué la produjo ({0}…)."
+
+msgid "Explain what this transaction did, and why it froze so much ETH: 0x47f7cff7a5e671884629c93b368cb18f58a993f4b19c2a53a8662e3f1482f690"
+msgstr "Explica qué hizo esta transacción y por qué congeló tanto ETH: 0x47f7cff7a5e671884629c93b368cb18f58a993f4b19c2a53a8662e3f1482f690"
 
 msgid "Remove"
 msgstr "Eliminar"
@@ -1397,6 +1529,9 @@ msgstr "Buscar mercados"
 
 msgid "Load Skill"
 msgstr "Cargar habilidad"
+
+msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
+msgstr "Explícame esta transacción paso a paso, con la traza de llamadas y las comisiones: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
 msgid "Could not attach that file."
 msgstr "No se pudo adjuntar ese archivo."
@@ -1455,8 +1590,14 @@ msgstr "¿Cuál es el TVL de Aave ahora mismo y en qué cadenas está distribuid
 msgid "Perpetual futures DEXs ranked by open interest."
 msgstr "DEX de futuros perpetuos ordenados por interés abierto."
 
+msgid "Which traders have made the most on Polymarket this month?"
+msgstr "¿Qué traders han ganado más en Polymarket este mes?"
+
 msgid "Check Aave's TVL"
 msgstr "Consulta el TVL de Aave"
+
+msgid "Research Infinity Ground"
+msgstr "Investiga Infinity Ground"
 
 msgid "Remove attachment"
 msgstr "Eliminar adjunto"
@@ -1470,6 +1611,9 @@ msgstr "Hacer una pregunta"
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
 msgstr "Llamar al contrato en {0}"
+
+msgid "Bybit's multisig signers approved this transaction: 0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882. What did it actually do, and what should they have caught?"
+msgstr "Los firmantes de la multisig de Bybit aprobaron esta transacción: 0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882. ¿Qué hizo realmente y qué deberían haber detectado?"
 
 msgid "Bio should be at least {extra} characters"
 msgstr "La biografía debe tener al menos {extra} caracteres"
@@ -1513,6 +1657,9 @@ msgstr "Error de Transmisión"
 
 msgid "Could not copy the link."
 msgstr "No se pudo copiar el enlace."
+
+msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
+msgstr "¿Cuáles son las 5 cuentas cripto más influyentes en X y en qué han invertido?"
 
 msgid "Get Feed"
 msgstr "Obtener feed"
@@ -1562,6 +1709,9 @@ msgstr "DEX con mayor volumen"
 msgid "Rank chains by TVL"
 msgstr "Ranking de cadenas por TVL"
 
+msgid "Paste an Etherscan link and get a plain-language summary."
+msgstr "Pega un enlace de Etherscan y obtén un resumen claro."
+
 msgid "Open link"
 msgstr "Abrir enlace"
 
@@ -1571,6 +1721,9 @@ msgstr "Seguidores"
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "Esto otorga a {0} el derecho de retirar este token de la cartera sin otra confirmación. Permanece vigente hasta que se gaste o se revoque."
+
+msgid "What has vitalik.eth written recently?"
+msgstr "¿Qué ha escrito vitalik.eth últimamente?"
 
 msgid "Clear"
 msgstr "Borrar"
@@ -1593,6 +1746,9 @@ msgstr "Trabajando…"
 
 msgid "Editing {files} files"
 msgstr "Editando {files} archivos"
+
+msgid "Decode the Ronin bridge hack"
+msgstr "Descifra el hackeo del puente Ronin"
 
 msgid "Making {count} trade lookups"
 msgstr "Consultando {count} datos de trading"
@@ -1700,11 +1856,17 @@ msgstr[1] "# publicaciones"
 msgid "Running {count} commands"
 msgstr "Ejecutando {count} comandos"
 
+msgid "Check a token's price"
+msgstr "Consulta el precio de un token"
+
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "Donaste {formattedAmount} {symbol} a DeFiUnited"
 
 msgid "Share"
 msgstr "Compartir"
+
+msgid "What are the hottest projects in the AI crypto sector right now?"
+msgstr "¿Cuáles son los proyectos más populares del sector cripto de IA ahora mismo?"
 
 msgid "Show results"
 msgstr "Ver resultados"
