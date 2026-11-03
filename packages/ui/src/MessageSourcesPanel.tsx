@@ -4,7 +4,7 @@ import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPas
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { Dialog, Transition } from '@headlessui/react';
-import { Fragment, memo, useState } from 'react';
+import { Fragment, memo, useCallback, useRef, useState } from 'react';
 
 import { IconButton } from '#/IconButton.js';
 import { chipFaviconUrl } from '#/markdownLinkView.js';
@@ -52,10 +52,21 @@ export const MessageSourcesPanel = memo(function MessageSourcesPanel({
     onExited,
 }: MessageSourcesPanelProps) {
     const { setRef } = useDisableScrollPassive();
+    const closeButtonRef = useRef<HTMLButtonElement>(null);
+    // Embedded in a host page, the iframe's ⋯ menu restores focus to its button a frame
+    // after opening us; Headless UI reads that move into the iframe as an outside click.
+    // The backdrop covers the iframe, so the user never focuses it: take focus back instead.
+    const handleDialogClose = useCallback(() => {
+        if (document.activeElement instanceof HTMLIFrameElement) {
+            closeButtonRef.current?.focus();
+            return;
+        }
+        onClose();
+    }, [onClose]);
 
     return (
         <Transition.Root show={open} as={Fragment} afterLeave={onExited}>
-            <Dialog as="div" className="z-modal relative" onClose={onClose}>
+            <Dialog as="div" className="z-modal relative" onClose={handleDialogClose}>
                 <Transition.Child
                     as={Fragment}
                     enter="transition-opacity ease-linear duration-300"
@@ -87,6 +98,7 @@ export const MessageSourcesPanel = memo(function MessageSourcesPanel({
                             <div className="flex items-center gap-4 p-4 md:px-6">
                                 <Tooltip content={closeLabel} placement="bottom">
                                     <IconButton
+                                        ref={closeButtonRef}
                                         icon={CloseIcon}
                                         label={closeLabel}
                                         className="text-main"
