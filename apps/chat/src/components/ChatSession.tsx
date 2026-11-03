@@ -505,6 +505,8 @@ export function ChatSession({
         activeTurnId === undefined &&
         !isComposerSendBlocked('ready', lastMessage, false, releasedStreamingMessageId);
     const isBusy = isSendBlocked && !isQuietResume;
+    const isQuietResumeRef = useRef(isQuietResume);
+    isQuietResumeRef.current = isQuietResume;
     const status = isResuming ? (isQuietResume ? 'ready' : 'streaming') : agent.status;
     const streamingSessionId = isBusy ? effectiveSessionId : null;
     const isBusyRef = useRef(isSendBlocked);
@@ -920,11 +922,17 @@ export function ChatSession({
         [effectiveSessionId, enqueueSnackbar, t],
     );
 
+    // A quiet resume shows the reply as idle, so a click then waits for it to settle.
+    const [reloadQueued, setReloadQueued] = useState(false);
     // Only the latest reply offers this. eve cannot replace a turn, so the user
     // message is resent as a new turn and the old one is hidden here and, once
     // the resend is accepted, retired on the backend.
     const handleReloadMessage = useCallback(() => {
-        if (isBusyRef.current || outgoingRef.current || isWaitingOnInputRef.current || quotaBlockRef.current) return;
+        if (outgoingRef.current || isWaitingOnInputRef.current || quotaBlockRef.current) return;
+        if (isBusyRef.current) {
+            if (isQuietResumeRef.current) setReloadQueued(true);
+            return;
+        }
         const session = effectiveSessionId;
         const turn = getRegenerateTurn(visibleMessagesRef.current);
         if (!turn) return;
@@ -947,6 +955,12 @@ export function ChatSession({
             },
         );
     }, [effectiveSessionId, send]);
+
+    useEffect(() => {
+        if (!reloadQueued || isSendBlocked) return;
+        setReloadQueued(false);
+        handleReloadMessage();
+    }, [handleReloadMessage, isSendBlocked, reloadQueued]);
 
     const handleAskSelection = useCallback((text: string) => {
         setQuote(text);
