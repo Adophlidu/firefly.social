@@ -234,6 +234,7 @@ export function ChatSession({
                 if (fresh) updated[turnId] = fresh;
                 else delete updated[turnId];
             }
+
             return updated;
         });
     }, [initialData, latestData]);
@@ -563,22 +564,39 @@ export function ChatSession({
     isWaitingOnInputRef.current = isWaitingOnInput;
     const pendingQuestionRef = useRef(pendingQuestion);
     pendingQuestionRef.current = pendingQuestion;
+    // Mark only a real in-flight turn. Using `isSendBlocked` also fired during
+    // quiet resume remounts and re-poisoned threads after a stuck reopen.
+    const isTurnInFlight =
+        isWaitingOnInput ||
+        activeTurnId !== undefined ||
+        agent.status === 'submitted' ||
+        agent.status === 'streaming' ||
+        (lastMessage?.role === 'assistant' && lastMessage.metadata?.status === 'streaming');
+    const isTurnInFlightRef = useRef(isTurnInFlight);
+    isTurnInFlightRef.current = isTurnInFlight;
 
-    // Switching threads mid-turn leaves a cache without that turn; mark it so
-    // the reopen resumes and follows the turn instead of mounting settled.
+    // Switching threads (or closing the tab) mid-turn: persist a mark so reopen
+    // resumes from the settled cache instead of mounting idle.
     const liveSessionIdRef = useRef(agent.session?.sessionId);
     liveSessionIdRef.current = agent.session?.sessionId;
-    useEffect(
-        () => () => {
+    useEffect(() => {
+        const leaveMidTurn = () => {
             const id = liveSessionIdRef.current;
-            if (id && (isBusyRef.current || isWaitingOnInputRef.current)) markLeftMidTurn(id);
-        },
-        [],
-    );
+            if (id && isTurnInFlightRef.current) markLeftMidTurn(id);
+        };
+        window.addEventListener('pagehide', leaveMidTurn);
+        return () => {
+            window.removeEventListener('pagehide', leaveMidTurn);
+            leaveMidTurn();
+        };
+    }, []);
     useEffect(() => {
         const id = agent.session?.sessionId;
-        if (id && agent.status === 'ready' && !isSendBlocked && !isWaitingOnInput) clearLeftMidTurn(id);
-    }, [agent.session?.sessionId, agent.status, isSendBlocked, isWaitingOnInput]);
+        if (!id) return;
+        if (isQuietResume || (agent.status === 'ready' && !isSendBlocked && !isWaitingOnInput)) {
+            clearLeftMidTurn(id);
+        }
+    }, [agent.session?.sessionId, agent.status, isQuietResume, isSendBlocked, isWaitingOnInput]);
 
     const lastAssistantMessage = useMemo(
         () => [...messages].reverse().find((message) => message.role === 'assistant'),

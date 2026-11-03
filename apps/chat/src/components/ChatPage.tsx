@@ -11,6 +11,7 @@ import { ChatSession } from '#/components/ChatSession.js';
 import { CHAT_BASE_PATH } from '#/constants.js';
 import { ApiError, type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
 import { deleteCachedHistory, isHistoryPrefix, readCachedHistory, writeCachedHistory } from '#/lib/historyCache.js';
+import { clearLeftMidTurn, historyNeedsResume, isOpenTurnHistory } from '#/lib/historyNeedsResume.js';
 import { isHostOpenSessionMessage, requestHostSessionSwitchReady } from '#/lib/iframeBridge.js';
 import { requestSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 
@@ -101,6 +102,12 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
         setNotFound(false);
         void readCachedHistory(sessionId).then((cached) => {
             if (cancelled || settled || !cached) return;
+            // Live mid-turn snapshots poison resume (cursor past the durable log)
+            // and leave the composer blocked with stuck loading rows. Drop them.
+            if (isOpenTurnHistory(cached)) {
+                void deleteCachedHistory(sessionId);
+                return;
+            }
             shownFromCache = true;
             // A failed fetch may have landed first; the cached thread still stands.
             setNotFound(false);
@@ -109,6 +116,7 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
         getSessionHistory(sessionId)
             .then((data) => {
                 settled = true;
+                if (!historyNeedsResume(data.events)) clearLeftMidTurn(sessionId);
                 void writeCachedHistory(sessionId, data);
                 if (cancelled) return;
                 setLoaded((prev) => {
