@@ -27,6 +27,22 @@ export interface ChatSessionHistory {
     readonly feedback?: Readonly<Record<string, MessageFeedback>>;
     /** Dislike comments keyed by turn id. Only turns that have one. */
     readonly feedbackComments?: Readonly<Record<string, string>>;
+    /**
+     * The stream cursor to resume from. Merged deltas and superseded turns make
+     * it larger than `events.length`. Optional until every agent deploy serves it.
+     */
+    readonly streamIndex?: number;
+}
+
+/** A request the agent answered with an error; `status` is its HTTP status. */
+export class ApiError extends Error {
+    constructor(
+        message: string,
+        readonly status: number,
+    ) {
+        super(message);
+        this.name = 'ApiError';
+    }
 }
 
 type ApiResult<T> = { ok: true } & T;
@@ -49,7 +65,7 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
         throw new Error(`Request failed (${response.status})`);
     }
     const result = body as ApiResult<T> | { ok: false; error: string };
-    if (!result.ok) throw new Error(result.error);
+    if (!result.ok) throw new ApiError(result.error, response.status);
     return result;
 }
 
@@ -75,8 +91,9 @@ export function listSessions(options?: {
     return apiFetch(`/api/sessions${query ? `?${query}` : ''}`);
 }
 
+// `compact=1` merges adjacent streamed deltas; resume from `streamIndex`, not `events.length`.
 export function getSessionHistory(sessionId: string): Promise<ChatSessionHistory> {
-    return apiFetch(`/api/sessions/${sessionId}/history`);
+    return apiFetch(`/api/sessions/${sessionId}/history?compact=1`);
 }
 
 export function updateSession(

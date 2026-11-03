@@ -2,10 +2,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { EVE_HOST } from '#/constants.js';
 import {
+    ApiError,
     compactSession,
     createShare,
     fetchFollowupSuggestions,
     getCredentials,
+    getSessionHistory,
     getShare,
     putCredential,
     ShareNotFoundError,
@@ -253,5 +255,34 @@ describe('putCredential', () => {
         );
 
         await expect(putCredential('okx_cex', { key: 'k' })).rejects.toThrow('Missing required field: passphrase');
+    });
+});
+
+describe('getSessionHistory', () => {
+    it('asks for merged deltas', async () => {
+        const fetchMock = vi.fn(async () => ({
+            status: 200,
+            json: async () => ({ ok: true, session: {}, events: [], streamIndex: 3 }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        const history = await getSessionHistory('wrun_1');
+
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/sessions/wrun_1/history?compact=1`, {
+            headers: { Authorization: 'Bearer t' },
+        });
+        expect(history.streamIndex).toBe(3);
+    });
+
+    it('rejects with the HTTP status so a 404 can be told apart', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => ({ status: 404, json: async () => ({ ok: false, error: 'No such session.' }) })),
+        );
+
+        const error = await getSessionHistory('wrun_1').catch((caught: unknown) => caught);
+
+        expect(error).toBeInstanceOf(ApiError);
+        expect(error).toMatchObject({ status: 404, message: 'No such session.' });
     });
 });

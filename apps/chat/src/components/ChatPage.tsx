@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation.js';
 import { useEffect, useRef, useState } from 'react';
 
 import { ChatSession } from '#/components/ChatSession.js';
-import { type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
+import { ApiError, type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
 import { deleteCachedHistory, isHistoryPrefix, readCachedHistory, writeCachedHistory } from '#/lib/historyCache.js';
 import { requestSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 
@@ -74,9 +74,13 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
         adoptedSessionIdRef.current = null;
         let cancelled = false;
         let settled = false;
+        let shownFromCache = false;
         setNotFound(false);
         void readCachedHistory(sessionId).then((cached) => {
             if (cancelled || settled || !cached) return;
+            shownFromCache = true;
+            // A failed fetch may have landed first; the cached thread still stands.
+            setNotFound(false);
             setLoaded({ sessionId, history: cached, fromCache: true });
         });
         getSessionHistory(sessionId)
@@ -92,12 +96,17 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
                     return { sessionId, history: data, replaced: true };
                 });
             })
-            .catch(() => {
-                settled = true;
-                void deleteCachedHistory(sessionId);
-                // A missing thread and a failed history fetch land the same place for
-                // the user — surface the friendly empty state, not a raw "Failed to fetch".
-                if (cancelled) return;
+            .catch((error: unknown) => {
+                // Only a 404 says the thread is gone. A network error, timeout or 5xx
+                // keeps the cached copy on screen and on disk for the next open.
+                const isMissing = error instanceof ApiError && error.status === 404;
+                if (isMissing) {
+                    settled = true;
+                    void deleteCachedHistory(sessionId);
+                }
+                // Without a cache, a failed fetch lands on the friendly empty state,
+                // not a raw "Failed to fetch".
+                if (cancelled || (!isMissing && shownFromCache)) return;
                 setNotFound(true);
             });
         return () => {

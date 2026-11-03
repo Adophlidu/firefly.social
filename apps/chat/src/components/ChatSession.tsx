@@ -430,7 +430,10 @@ export function ChatSession({
         reducer: chatReducer,
         initialEvents: initialData?.events,
         initialSession: initialData
-            ? { sessionId: initialData.session.sessionId, streamIndex: initialData.events.length }
+            ? {
+                  sessionId: initialData.session.sessionId,
+                  streamIndex: initialData.streamIndex ?? initialData.events.length,
+              }
             : undefined,
         resume: initialData !== null,
         onError: handleAgentError,
