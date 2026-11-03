@@ -98,7 +98,7 @@ const MemoryAgentInput = memo(function MemoryAgentInput({
     };
 
     return (
-        <div className="relative shrink-0 bg-primaryBottom pt-3">
+        <div className="relative shrink-0 pt-3">
             {/* Floated above the composer so show/hide never shifts the list layout. */}
             <AnimatePresence>
                 {busy ? (
