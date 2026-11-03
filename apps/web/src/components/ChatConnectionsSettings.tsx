@@ -2,6 +2,7 @@
 
 import OkxIcon from '@dimensiondev/assets/brands/okx.svg';
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
+import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
@@ -142,6 +143,9 @@ const CredentialConnection = memo(function CredentialConnection({
     );
 });
 
+/** Telegram is hidden in production for now; preview and local builds still show it. */
+const SHOW_TELEGRAM = !IS_PRODUCTION;
+
 /** Everything Firefly AI is connected to: the Telegram bot and third-party API keys. */
 export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
     const { t } = useLingui();
@@ -149,6 +153,7 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
     const telegram = useQuery({
         queryKey: ['chat-telegram-connection'],
         queryFn: ({ signal }) => getAllConnections(signal),
+        enabled: SHOW_TELEGRAM,
         meta: { viewerScoped: true },
     });
     // `null` is the card list; a provider id is that provider's key form.
@@ -185,10 +190,14 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
                 <Trans>Connections</Trans>
             </h3>
             <p className="pt-1 text-sm text-second">
-                <Trans>
-                    Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here shares
-                    your memory and usage.
-                </Trans>
+                {SHOW_TELEGRAM ? (
+                    <Trans>
+                        Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here
+                        shares your memory and usage.
+                    </Trans>
+                ) : (
+                    <Trans>Connect API keys so Firefly AI can act for you. They share your memory and usage.</Trans>
+                )}
             </p>
 
             {/* One loader for both sources, so the list appears in one piece. */}
@@ -198,11 +207,13 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
                 </div>
             ) : (
                 <div className="flex flex-col divide-y divide-line">
-                    <TelegramConnection
-                        connected={!!formatAccountFromConnections(SourceInURL.Telegram, telegram.data)}
-                        failed={!!telegram.error}
-                        onRetry={() => void telegram.refetch()}
-                    />
+                    {SHOW_TELEGRAM ? (
+                        <TelegramConnection
+                            connected={!!formatAccountFromConnections(SourceInURL.Telegram, telegram.data)}
+                            failed={!!telegram.error}
+                            onRetry={() => void telegram.refetch()}
+                        />
+                    ) : null}
                     {error ? (
                         <ChatSettingsRow label={<Trans>Failed to load API keys.</Trans>}>
                             <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>

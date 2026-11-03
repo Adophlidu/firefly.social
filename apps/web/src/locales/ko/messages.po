@@ -3006,6 +3006,9 @@ msgstr "비컨트랙트 주소입니다."
 msgid "Over"
 msgstr "오버"
 
+msgid "Connect API keys so Firefly AI can act for you. They share your memory and usage."
+msgstr "API 키를 연결하면 Firefly AI가 대신 작업할 수 있습니다. 메모리와 사용량은 공유됩니다."
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+archived%7D+other+%7B%23+chats+archived%7D%7D&pluralize_on=count
 msgid "# chat archived"
 msgid_plural "# chats archived"

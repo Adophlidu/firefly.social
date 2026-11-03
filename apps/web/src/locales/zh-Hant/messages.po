@@ -3006,6 +3006,9 @@ msgstr "非合約地址。"
 msgid "Over"
 msgstr "大"
 
+msgid "Connect API keys so Firefly AI can act for you. They share your memory and usage."
+msgstr "連接 API 金鑰，讓 Firefly AI 代你操作。它們共享你的記憶和用量。"
+
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+archived%7D+other+%7B%23+chats+archived%7D%7D&pluralize_on=count
 msgid "# chat archived"
 msgid_plural "# chats archived"
