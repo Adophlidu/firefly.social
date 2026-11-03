@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { memo } from 'react';
+import { memo, useState } from 'react';
 
 import type { ChatReasoningPart, ChatToolPart } from '#/chatToolTypes.js';
 import { ToolCallCard } from '#/ToolCallCard.js';
@@ -68,7 +68,11 @@ export const ToolFeedbackWindow = memo(function ToolFeedbackWindow({
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
 }) {
     const reduceMotion = useReducedMotion();
-    const slideKey = featuredSlideKey(part);
+    const partKey = featuredSlideKey(part);
+    // Each switch gets a fresh key: re-using one still exiting would reverse it back down.
+    const [slide, setSlide] = useState({ partKey, generation: 0 });
+    if (slide.partKey !== partKey) setSlide({ partKey, generation: slide.generation + 1 });
+    const slideKey = `${partKey}:${slide.generation}`;
     const busy = part.type === 'reasoning' ? part.state === 'streaming' : isToolIncomplete(part);
 
     return (
