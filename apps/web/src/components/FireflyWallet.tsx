@@ -71,6 +71,7 @@ export function FireflyWallet() {
     const pathname = usePathname();
     const openFireflyWallet = useOpenFireflyWallet();
     const isAuthorized = useFireflyWalletStore((state) => state.isAuthorized);
+    const isConnected = useFireflyWalletStore((state) => state.isConnected);
     const setWallet = useFireflyWalletStore((state) => state.setWallet);
     const { updateFireflyWalletIsOpen, subscribeToWalletEvents } = useGlobalState();
     const allConnectionsQuery = useAllConnections();
@@ -172,12 +173,23 @@ export function FireflyWallet() {
         };
     }, [appKitAccounts, privyConnections]);
 
+    // The accounts come from host-side data (appkit + backend privyConnections), so they
+    // are ready as soon as either the iframe bridge authorized or the host reconnected
+    // on its own — no bridge message required.
     useEffect(() => {
-        if (!isAuthorized) return;
+        if (!isAuthorized && !isConnected) return;
 
         setWallet(NetworkType.Ethereum, walletAccounts[NetworkType.Ethereum]);
         setWallet(NetworkType.Solana, walletAccounts[NetworkType.Solana]);
-    }, [walletAccounts, isAuthorized, setWallet]);
+    }, [walletAccounts, isAuthorized, isConnected, setWallet]);
+
+    // The iframe's FIREFLY_WALLET_AUTHORIZED is not the only trigger: reconnect from
+    // the host's own session so the wallet links even if the iframe never reports —
+    // iPad Safari suspends the closed, scale(0)-hidden iframe.
+    useEffect(() => {
+        if (!isLogin || !isCreatedPrivyWallet) return;
+        void reconnectPrivyWallet();
+    }, [isLogin, isCreatedPrivyWallet]);
 
     const isWalletDisabledPath =
         pathname.startsWith(PageRoute.Settings) ||
@@ -398,9 +410,10 @@ export function FireflyWallet() {
                     className={cn(
                         'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-lightBottom bg-bottom pt-14 text-main shadow-lg duration-300 dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-16 lg:right-0',
                         {
-                            'pointer-events-none scale-0 opacity-0 max-md:translate-y-full max-md:scale-100':
-                                !isOpen && isFabOnlyPath,
-                            'translate-y-[calc(100%-56px)] max-lg:scale-0 max-lg:opacity-0 max-md:translate-y-full max-md:scale-100':
+                            // Hidden by translation at every width, never scale(0): iOS WebKit
+                            // suspends iframes composited at zero scale (iPad band).
+                            'pointer-events-none translate-y-full opacity-0': !isOpen && isFabOnlyPath,
+                            'translate-y-[calc(100%-56px)] max-lg:translate-y-full max-lg:opacity-0':
                                 !isOpen && !isFabOnlyPath,
                         },
                     )}

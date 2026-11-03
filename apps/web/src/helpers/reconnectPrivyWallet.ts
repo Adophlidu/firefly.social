@@ -1,3 +1,4 @@
+import { SessionType } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import {
@@ -7,39 +8,80 @@ import {
 
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { logger } from '#/libs/Logger.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 
+// The Privy connector registers only once the appkit chunk (configs/appkit.ts) has
+// loaded; FireflyWallet can mount before that.
+const CONNECTOR_POLL_INTERVAL = 250;
+const CONNECTOR_POLL_ATTEMPTS = 60; // 15s cap
+
 let reconnectPrivyWalletTask: Promise<void> | null = null;
 
+function getPrivyEvmConnector() {
+    const privyConnector = CoreConnectorController.state.connectors.find(
+        (connector) => connector.id === PRIVY_CONNECTOR_ID,
+    );
+    return privyConnector?.connectors?.find((connector) => connector.chain === 'eip155');
+}
+
+async function waitForPrivyEvmConnector() {
+    for (let attempt = 0; attempt < CONNECTOR_POLL_ATTEMPTS; attempt += 1) {
+        const evmConnector = getPrivyEvmConnector();
+        if (evmConnector) return evmConnector;
+        await new Promise((resolve) => setTimeout(resolve, CONNECTOR_POLL_INTERVAL));
+    }
+
+    return getPrivyEvmConnector();
+}
+
 async function reconnectPrivyWalletInternal() {
-    const { isAuthorized, isConnected } = useFireflyWalletStore.getState();
-    if (!isAuthorized || isConnected) return;
+    // The host-side connect path is backend-driven (PrivyConnector.getAccounts reads
+    // queryMyAllConnections), so the only real prerequisite is a Firefly session —
+    // not the iframe's bridge flag: a suspended iframe must not keep the host wallet
+    // unlinked.
+    if (!getSessionFromStorage(SessionType.Firefly)) return;
+
+    const { isConnected } = useFireflyWalletStore.getState();
+    if (isConnected) return;
 
     logger.info('[privy] reconnect privy wallet');
 
-    // Reconnect EVM wallet
+    // Reconnect EVM wallet. When the Privy connector has not registered yet, return
+    // without latching isConnected so the iframe's periodic AUTHORIZED retries (or a
+    // remount) can try again — a skipped attempt must not become permanent.
     const currentEvmId = CoreConnectorController.getConnectorId('eip155');
     if (!currentEvmId || currentEvmId === PRIVY_CONNECTOR_ID) {
-        const connectors = CoreConnectorController.state.connectors;
-        const privyConnector = connectors.find((c) => c.id === PRIVY_CONNECTOR_ID);
-        const evmConnector = privyConnector?.connectors?.find((c) => c.chain === 'eip155');
-        if (evmConnector) {
-            await runInSafeAsync(() => CoreConnectionController.connectExternal(evmConnector, 'eip155'), {
+        const evmConnector = await waitForPrivyEvmConnector();
+        if (!evmConnector) {
+            logger.warn('[privy] privy evm connector not registered yet, retry later');
+            return;
+        }
+        await runInSafeAsync(() => CoreConnectionController.connectExternal(evmConnector, 'eip155'), {
+            onError: (error) =>
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'reconnectPrivyWallet',
+                    op: 'connectExternalEvm',
+                }),
+        });
+        logger.info('[privy] reconnect privy evm wallet successful');
+    }
+
+    // Reconnect Solana wallet. A transient failure must not abort the reconnect;
+    // the iframe's periodic AUTHORIZED retries heal Solana.
+    const currentSolanaId = CoreConnectorController.getConnectorId('solana');
+    if (!currentSolanaId || currentSolanaId === PRIVY_CONNECTOR_ID) {
+        await runInSafeAsync(
+            () => CoreConnectionController.connectExternal(privySolanaProvider, privySolanaProvider.chain),
+            {
                 onError: (error) =>
                     captureException(ExceptionId.RUNTIME_ERROR, error, {
                         handler: 'reconnectPrivyWallet',
-                        op: 'connectExternalEvm',
+                        op: 'connectExternalSolana',
                     }),
-            });
-            logger.info('[privy] reconnect privy evm wallet successful');
-        }
-    }
-
-    // Reconnect Solana wallet
-    const currentSolanaId = CoreConnectorController.getConnectorId('solana');
-    if (!currentSolanaId || currentSolanaId === PRIVY_CONNECTOR_ID) {
-        await CoreConnectionController.connectExternal(privySolanaProvider, privySolanaProvider.chain);
+            },
+        );
         logger.info('[privy] reconnect privy solana wallet successful');
     }
 
