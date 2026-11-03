@@ -33,6 +33,7 @@ import { PrivyReadyRequired } from '#/components/PrivyReadyRequired.js';
 import { RouteChangedHandler } from '#/components/RouteChangedHandler.js';
 import { SnackbarBridge } from '#/components/SnackbarBridge.js';
 import { ModalType } from '#/configs/modalRoutes.js';
+import { getLocalFromClientCookies } from '#/helpers/getCookies.js';
 import { useHideW3mModalScrollbars } from '#/hooks/useHideW3mModalScrollbars.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { Modals } from '#/modals/index.js';
@@ -48,6 +49,10 @@ const rootSearchSchema = z.object({
 
 export const Route = createRootRoute({
     validateSearch: rootSearchSchema,
+    // `serverContext.locale` comes from the request middleware in src/start.ts during SSR.
+    // It is undefined on the client (revalidation), which falls back to the exact same
+    // resolution the hydration render uses, so the two never disagree.
+    loader: ({ serverContext }) => ({ locale: serverContext?.locale ?? getLocalFromClientCookies() }),
     head: () => ({
         meta: [
             { charSet: 'utf-8' },
@@ -72,6 +77,7 @@ function RootLayout() {
 function RootDocument({ children }: { children: ReactNode }) {
     const { pathname } = useLocation();
     const route = `${APP_BASE_PATH}${pathname}`;
+    const { locale } = Route.useLoaderData();
     const isPerpsRoute = useRouterState({
         select: (state) => state.matches.some((match) => match.routeId === '/perps'),
     });
@@ -110,7 +116,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                         'min-h-0 overflow-hidden': isPerpsRoute,
                     })}
                 >
-                    <LinguiClientProvider>
+                    <LinguiClientProvider locale={locale}>
                         <ClientProviders>
                             <NuqsAdapter>
                                 <LoginRequired>

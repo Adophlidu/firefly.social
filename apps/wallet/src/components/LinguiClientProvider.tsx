@@ -1,16 +1,20 @@
+import type { Locale } from '@dimensiondev/enums';
 import { I18nProvider } from '@lingui/react';
 import { isServer } from '@tanstack/react-query';
 import { type PropsWithChildren, useMemo } from 'react';
 
-import { getLocaleFromCookies } from '#/helpers/getCookies.js';
 import { setupAndActiveI18n, setupLocalForClient } from '#/i18n/index.js';
 
-type LinguiClientProviderProps = PropsWithChildren<{}>;
+type LinguiClientProviderProps = PropsWithChildren<{ locale: Locale }>;
 
-export function LinguiClientProvider({ children }: LinguiClientProviderProps) {
+export function LinguiClientProvider({ locale, children }: LinguiClientProviderProps) {
     if (isServer) {
-        const locale = getLocaleFromCookies();
-        return locale.then((locale) => <I18nProvider i18n={setupAndActiveI18n(locale)}>{children}</I18nProvider>);
+        // Synchronous on purpose: resolving the locale here from the request (via the
+        // root loader) renders the same text the client activates during hydration. A
+        // Promise-returning branch would stream inside a suspense boundary and turn any
+        // residual text mismatch into the structural React #418 variant that
+        // suppressHydrationWarning cannot cover.
+        return <I18nProvider i18n={setupAndActiveI18n(locale)}>{children}</I18nProvider>;
     }
     return <Client>{children}</Client>;
 }

@@ -4,7 +4,9 @@ import { Trans } from '@lingui/react/macro';
 // Also the SSR shell, so it must read without the stylesheet (e.g. assets 404 mid-deploy):
 // width/height="0" keep the logo from filling the frame until the CSS sizes it, and the
 // `hidden` class hides the refresh notice only once the CSS has loaded.
-// SSR has no locale cookie and renders English, so the notice text may differ on hydration.
+// SSR resolves the locale from the request (cookie → Accept-Language), which matches the
+// client's activation; suppressHydrationWarning stays as a backstop for rare mismatches
+// (e.g. the locale cookie changing between server render and hydration).
 export function DefaultPendingComponent() {
     return (
         <div className="fixed inset-0 flex items-center justify-center">

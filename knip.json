@@ -80,6 +80,8 @@
                 "src/entry-client.tsx",
                 "src/entry-server.tsx",
                 "src/routes/**/*.{ts,tsx}",
+                // Auto-detected by TanStack Start and aliased as #tanstack-start-entry.
+                "src/start.ts",
                 // Aliased by module id in vite.config.ts.
                 "src/shims/*.ts",
                 "test/**/*.test.{ts,tsx}"
