@@ -39,6 +39,7 @@ function getDb(): Promise<IDBPDatabase<HistoryCacheSchema> | null> {
 export function accountIdFromToken(token: string): string | null {
     const segment = token.split('.')[1];
     if (!segment) return null;
+
     try {
         const payload: unknown = JSON.parse(atob(segment.replace(/-/g, '+').replace(/_/g, '/')));
         if (typeof payload !== 'object' || payload === null || !('account_id' in payload)) return null;
@@ -87,6 +88,7 @@ export async function writeCachedHistory(sessionId: string, history: ChatSession
             excess -= 1;
             cursor = await cursor.continue();
         }
+
         await tx.done;
     } catch {
         // Quota or a blocked database: skip caching.
@@ -122,4 +124,17 @@ export function isHistoryPrefix(cached: ChatSessionHistory, fresh: ChatSessionHi
     if (length === 0) return true;
     const sameAt = (index: number) => JSON.stringify(cached.events[index]) === JSON.stringify(fresh.events[index]);
     return sameAt(0) && sameAt(length - 1);
+}
+
+/**
+ * Mid-turn snapshots written while streaming can outrun `/history` (which may
+ * omit an in-flight turn). Prefer the cache so reopen still paints that turn.
+ */
+export function shouldPreferMidTurnCache(
+    cached: ChatSessionHistory,
+    fresh: ChatSessionHistory,
+    cachedNeedsResume: boolean,
+): boolean {
+    if (isHistoryPrefix(cached, fresh)) return false;
+    return isAtLeastAsNew(cached, fresh) && cachedNeedsResume;
 }

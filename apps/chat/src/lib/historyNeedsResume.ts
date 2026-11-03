@@ -2,6 +2,11 @@ import { isCurrentTurnBoundaryEvent, type MessageStreamEvent } from 'eve/client'
 
 const TURN_END = new Set(['turn.completed', 'turn.failed', 'turn.cancelled']);
 
+/** Survives tab close so a reopen still forces resume when the cache looks settled. */
+const LEFT_MID_TURN_STORAGE_KEY = 'firefly-chat:left-mid-turn';
+/** Drop marks older than this so a crashed tab cannot lock a thread forever. */
+const LEFT_MID_TURN_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
 /**
  * Whether a loaded history ends inside a turn that eve has to follow.
  *
@@ -31,21 +36,77 @@ export function historyNeedsResume(events: readonly MessageStreamEvent[]): boole
         if (event.type === 'authorization.required') pendingSignIns.add(name);
         else if (event.type === 'authorization.completed') pendingSignIns.delete(name);
     }
+
     return pendingSignIns.size > 0;
 }
 
-// Threads this tab closed while a turn was in flight. Their cached history
-// predates that turn, so a reopen has to resume even though it reads settled.
+// Same-tab switches read the Set; tab close + reopen reads localStorage.
 const leftMidTurn = new Set<string>();
 
-export function markLeftMidTurn(sessionId: string): void {
+type LeftMidTurnStore = Record<string, number>;
+
+function readLeftMidTurnStore(): LeftMidTurnStore {
+    if (typeof localStorage === 'undefined') return {};
+
+    try {
+        const raw = localStorage.getItem(LEFT_MID_TURN_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed: unknown = JSON.parse(raw);
+        if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {};
+        const store: LeftMidTurnStore = {};
+        const cutoff = Date.now() - LEFT_MID_TURN_TTL_MS;
+        for (const [sessionId, markedAt] of Object.entries(parsed)) {
+            if (typeof markedAt === 'number' && markedAt >= cutoff) store[sessionId] = markedAt;
+        }
+
+        return store;
+    } catch {
+        return {};
+    }
+}
+
+function writeLeftMidTurnStore(store: LeftMidTurnStore): void {
+    if (typeof localStorage === 'undefined') return;
+
+    try {
+        if (Object.keys(store).length === 0) {
+            localStorage.removeItem(LEFT_MID_TURN_STORAGE_KEY);
+            return;
+        }
+        localStorage.setItem(LEFT_MID_TURN_STORAGE_KEY, JSON.stringify(store));
+    } catch {
+        // Private mode or quota: the in-memory Set still covers same-tab switches.
+    }
+}
+
+export function markLeftMidTurn(sessionId: string, now = Date.now()): void {
     leftMidTurn.add(sessionId);
+    const store = readLeftMidTurnStore();
+    store[sessionId] = now;
+    writeLeftMidTurnStore(store);
 }
 
 export function wasLeftMidTurn(sessionId: string): boolean {
-    return leftMidTurn.has(sessionId);
+    if (leftMidTurn.has(sessionId)) return true;
+    const store = readLeftMidTurnStore();
+    if (store[sessionId] === undefined) return false;
+    leftMidTurn.add(sessionId);
+    return true;
 }
 
 export function clearLeftMidTurn(sessionId: string): void {
     leftMidTurn.delete(sessionId);
+    const store = readLeftMidTurnStore();
+    if (store[sessionId] === undefined) return;
+    delete store[sessionId];
+    writeLeftMidTurnStore(store);
+}
+
+/**
+ * Quiet resume is for "settled history, just confirm the tail". A thread we
+ * left mid-turn may still look settled in the cache, so the composer must stay
+ * locked until that resume finishes.
+ */
+export function allowQuietResume(resumedAfterLeaveMidTurn: boolean): boolean {
+    return !resumedAfterLeaveMidTurn;
 }
