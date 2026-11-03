@@ -1,7 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import type { ChatSessionHistory } from '#/lib/api.js';
-import { accountIdFromToken, getHistoryCacheKey, isHistoryPrefix } from '#/lib/historyCache.js';
+import {
+    accountIdFromToken,
+    getHistoryCacheKey,
+    historyStreamIndex,
+    isAtLeastAsNew,
+    isHistoryPrefix,
+} from '#/lib/historyCache.js';
 
 vi.mock('#/lib/auth.js', () => ({ getAccessToken: vi.fn() }));
 
@@ -55,5 +61,19 @@ describe('isHistoryPrefix', () => {
         expect(isHistoryPrefix(history('a', 'b'), history('a'))).toBe(false);
         expect(isHistoryPrefix(history('a', 'b'), history('a', 'c', 'd'))).toBe(false);
         expect(isHistoryPrefix(history('a', 'b'), history('x', 'b'))).toBe(false);
+    });
+});
+
+describe('isAtLeastAsNew', () => {
+    const at = (streamIndex: number | undefined, length = 0) =>
+        ({ session: {}, events: Array.from({ length }, () => ({})), streamIndex }) as unknown as ChatSessionHistory;
+
+    it('compares stream cursors, falling back to the event count', () => {
+        expect(historyStreamIndex(at(40, 3))).toBe(40);
+        expect(historyStreamIndex(at(undefined, 3))).toBe(3);
+        expect(isAtLeastAsNew(at(40), at(40))).toBe(true);
+        expect(isAtLeastAsNew(at(41), at(40))).toBe(true);
+        expect(isAtLeastAsNew(at(39), at(40))).toBe(false);
+        expect(isAtLeastAsNew(at(undefined, 50), at(40, 3))).toBe(true);
     });
 });

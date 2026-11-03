@@ -71,6 +71,8 @@ import {
     localCompactCommandMessageId,
 } from '#/lib/compactCommand.js';
 import { getComposerDraftKey } from '#/lib/composerDraft.js';
+import { historyStreamIndex, writeCachedHistory } from '#/lib/historyCache.js';
+import { buildHistorySnapshot } from '#/lib/historySnapshot.js';
 import {
     isEmbedded,
     isHostAiQuotaInvalidateMessage,
@@ -439,6 +441,35 @@ export function ChatSession({
         onError: handleAgentError,
     });
     const isResuming = agent.status === 'resuming';
+
+    // Turns a regenerate retired in this mount, by turn id, so a cached
+    // snapshot leaves them out the way `/history` does.
+    const supersededTurnIdsRef = useRef<ReadonlySet<string>>(new Set());
+    const cacheMetaRef = useRef({ isArchived, isBookmarked, selectedModelId, latestData });
+    cacheMetaRef.current = { isArchived, isBookmarked, selectedModelId, latestData };
+    const cachedStreamIndexRef = useRef(initialData ? historyStreamIndex(initialData) : 0);
+    // Cache each settled turn, so a reopen paints it without waiting on `/history`.
+    useEffect(() => {
+        const cursor = agent.session;
+        if (agent.status !== 'ready' || !cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
+        cachedStreamIndexRef.current = cursor.streamIndex;
+        const meta = cacheMetaRef.current;
+        void writeCachedHistory(
+            cursor.sessionId,
+            buildHistorySnapshot({
+                sessionId: cursor.sessionId,
+                base: meta.latestData ?? initialData,
+                events: agent.events,
+                streamIndex: cursor.streamIndex,
+                supersededTurnIds: supersededTurnIdsRef.current,
+                feedback: feedbackByTurnRef.current,
+                isArchived: meta.isArchived,
+                isBookmarked: meta.isBookmarked,
+                modelId: meta.selectedModelId,
+                now: new Date().toISOString(),
+            }),
+        );
+    }, [agent.status, agent.session, agent.events, initialData]);
 
     // A brand-new chat (sessionId prop null) gets its id from the first stream
     // event, not from the route. Once it's known, mirror it into the URL so a
@@ -944,6 +975,7 @@ export function ChatSession({
         void send(turn.message, { turnPolicy: 'queue', clientContext: REGENERATE_CLIENT_CONTEXT }).then(
             () => {
                 if (!session || !turn.turnId) return;
+                supersededTurnIdsRef.current = new Set([...supersededTurnIdsRef.current, turn.turnId]);
                 // Best effort: on failure the old turn only reappears after a reload.
                 void supersedeTurn(session, turn.turnId).catch(() => {});
             },

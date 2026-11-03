@@ -74,6 +74,9 @@ export async function writeCachedHistory(sessionId: string, history: ChatSession
     try {
         const [db, key] = await Promise.all([getDb(), resolveKey(sessionId)]);
         if (!db || !key) return;
+        // A slow `/history` can land after a turn already cached a later snapshot.
+        const existing = await db.get(STORE, key);
+        if (existing && !isAtLeastAsNew(history, existing.history)) return;
         await db.put(STORE, { key, savedAt: Date.now(), history });
 
         const tx = db.transaction(STORE, 'readwrite');
@@ -97,6 +100,16 @@ export async function deleteCachedHistory(sessionId: string): Promise<void> {
     } catch {
         // Nothing to clean up.
     }
+}
+
+/** The stream cursor a history ends at; older agents send no `streamIndex`. */
+export function historyStreamIndex(history: ChatSessionHistory): number {
+    return history.streamIndex ?? history.events.length;
+}
+
+/** Whether `next` reaches at least as far into the stream as `current`. */
+export function isAtLeastAsNew(next: ChatSessionHistory, current: ChatSessionHistory): boolean {
+    return historyStreamIndex(next) >= historyStreamIndex(current);
 }
 
 /**
