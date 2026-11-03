@@ -8,8 +8,10 @@ import { usePathname } from 'next/navigation.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ChatSession } from '#/components/ChatSession.js';
+import { CHAT_BASE_PATH } from '#/constants.js';
 import { ApiError, type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
 import { deleteCachedHistory, isHistoryPrefix, readCachedHistory, writeCachedHistory } from '#/lib/historyCache.js';
+import { isHostOpenSessionMessage, requestHostSessionSwitchReady } from '#/lib/iframeBridge.js';
 import { requestSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 
 // next/link has no `exports` map entry for this subpath, so nodenext-style
@@ -68,6 +70,21 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
     useEffect(() => {
         if (focusFile && initialSessionIdRef.current) requestSandboxFileFocus(initialSessionIdRef.current, focusFile);
     }, [focusFile]);
+
+    // Embedded: the host's drawer switches threads here instead of reloading this frame.
+    // replaceState, since the host owns the tab's history and mirrors the push.
+    useEffect(() => {
+        const listener = (event: MessageEvent) => {
+            if (event.origin !== window.location.origin || event.source !== window.parent) return;
+            if (!isHostOpenSessionMessage(event.data)) return;
+            const { sessionId: nextId, focusFile: file } = event.data;
+            if (file) requestSandboxFileFocus(nextId, file);
+            window.history.replaceState(null, '', `${CHAT_BASE_PATH}/${nextId}${embedded ? '?embedded=1' : ''}`);
+        };
+        window.addEventListener('message', listener);
+        requestHostSessionSwitchReady();
+        return () => window.removeEventListener('message', listener);
+    }, [embedded]);
 
     useEffect(() => {
         if (!sessionId) {

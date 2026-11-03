@@ -163,6 +163,34 @@ export function isHostFocusFileMessage(
     );
 }
 
+/** Tell the host this frame listens for `open-session`, so it can switch threads without reloading the iframe. */
+export function requestHostSessionSwitchReady() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'session-switch-ready' }, window.location.origin);
+}
+
+export interface HostOpenSessionMessage {
+    source: 'firefly-web';
+    type: 'open-session';
+    sessionId: string;
+    /** A History Files "go to chat" target to scroll to once the thread shows. */
+    focusFile?: string;
+}
+
+/** Host → iframe: show another thread in this frame, picked from the host's history drawer or settings. */
+export function isHostOpenSessionMessage(data: unknown): data is HostOpenSessionMessage {
+    if (typeof data !== 'object' || data === null) return false;
+    const message = data as { source?: unknown; type?: unknown; sessionId?: unknown; focusFile?: unknown };
+    return (
+        message.source === 'firefly-web' &&
+        message.type === 'open-session' &&
+        typeof message.sessionId === 'string' &&
+        message.sessionId !== '' &&
+        !message.sessionId.includes('/') &&
+        (message.focusFile === undefined || typeof message.focusFile === 'string')
+    );
+}
+
 /**
  * Ask the host wrapper to open ITS OWN history drawer, rendered outside the
  * iframe so its `fixed inset-0` covers the real browser viewport instead of

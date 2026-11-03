@@ -38,7 +38,7 @@ import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
 import { MessageList } from '#/components/MessageList.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
-import { EVE_HOST } from '#/constants.js';
+import { CHAT_BASE_PATH, EVE_HOST } from '#/constants.js';
 import { useComposerDraft } from '#/hooks/useComposerDraft.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
@@ -120,8 +120,6 @@ import { buildPublicShareUrl } from '#/lib/shareUrl.js';
 import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
 import { takeUsageWarning } from '#/lib/usageWarning.js';
 
-// Matches `basePath` in next.config.ts.
-const CHAT_BASE_PATH = '/chat-iframe';
 const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
 // How long a usage warning holds the disclaimer line before it swaps back.
 const USAGE_WARNING_DURATION_MS = 8000;

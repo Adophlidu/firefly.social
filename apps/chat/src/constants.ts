@@ -6,3 +6,6 @@
  * config, out of scope here — ask for it if a request 0-length-fails as CORS).
  */
 export const EVE_HOST = process.env.NEXT_PUBLIC_EVE_HOST ?? 'https://dev-agent.firefly.land';
+
+/** Matches `basePath` in next.config.ts. */
+export const CHAT_BASE_PATH = '/chat-iframe';

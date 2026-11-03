@@ -8,6 +8,7 @@ import {
     isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostFocusFileMessage,
+    isHostOpenSessionMessage,
     isHostResetChatMessage,
     isHostSessionArchivedMessage,
     requestHostEnqueueMessage,
@@ -105,6 +106,29 @@ describe('isHostSessionArchivedMessage', () => {
         expect(isHostSessionArchivedMessage({ source: 'firefly-web', type: 'session-archived' })).toBe(false);
         expect(
             isHostSessionArchivedMessage({ source: 'firefly-chat', type: 'session-archived', sessionId: 's1' }),
+        ).toBe(false);
+    });
+});
+
+describe('isHostOpenSessionMessage', () => {
+    it('accepts the host open-session payload, with or without a file to focus', () => {
+        expect(isHostOpenSessionMessage({ source: 'firefly-web', type: 'open-session', sessionId: 'abc' })).toBe(true);
+        expect(
+            isHostOpenSessionMessage({ source: 'firefly-web', type: 'open-session', sessionId: 'abc', focusFile: 'u' }),
+        ).toBe(true);
+    });
+
+    it('rejects unrelated or malformed messages', () => {
+        expect(isHostOpenSessionMessage({ source: 'firefly-chat', type: 'open-session', sessionId: 'abc' })).toBe(
+            false,
+        );
+        expect(isHostOpenSessionMessage({ source: 'firefly-web', type: 'open-session', sessionId: '' })).toBe(false);
+        expect(isHostOpenSessionMessage({ source: 'firefly-web', type: 'open-session', sessionId: '../x' })).toBe(
+            false,
+        );
+        expect(isHostOpenSessionMessage({ source: 'firefly-web', type: 'open-session', sessionId: 1 })).toBe(false);
+        expect(
+            isHostOpenSessionMessage({ source: 'firefly-web', type: 'open-session', sessionId: 'abc', focusFile: 1 }),
         ).toBe(false);
     });
 });
