@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { accountIdFromToken, getHistoryCacheKey } from '#/lib/historyCache.js';
+import type { ChatSessionHistory } from '#/lib/api.js';
+import { accountIdFromToken, getHistoryCacheKey, isHistoryPrefix } from '#/lib/historyCache.js';
 
 vi.mock('#/lib/auth.js', () => ({ getAccessToken: vi.fn() }));
 
@@ -37,5 +38,22 @@ describe('accountIdFromToken', () => {
 describe('getHistoryCacheKey', () => {
     it('scopes the thread to the account', () => {
         expect(getHistoryCacheKey('acc-1', 'wrun_1')).not.toBe(getHistoryCacheKey('acc-2', 'wrun_1'));
+    });
+});
+
+describe('isHistoryPrefix', () => {
+    const history = (...ids: string[]) =>
+        ({ session: {}, events: ids.map((id) => ({ type: 'test', data: { id } })) }) as unknown as ChatSessionHistory;
+
+    it('accepts an identical or appended history', () => {
+        expect(isHistoryPrefix(history('a', 'b'), history('a', 'b'))).toBe(true);
+        expect(isHistoryPrefix(history('a', 'b'), history('a', 'b', 'c'))).toBe(true);
+        expect(isHistoryPrefix(history(), history('a'))).toBe(true);
+    });
+
+    it('rejects a shorter or rewritten history', () => {
+        expect(isHistoryPrefix(history('a', 'b'), history('a'))).toBe(false);
+        expect(isHistoryPrefix(history('a', 'b'), history('a', 'c', 'd'))).toBe(false);
+        expect(isHistoryPrefix(history('a', 'b'), history('x', 'b'))).toBe(false);
     });
 });

@@ -98,3 +98,15 @@ export async function deleteCachedHistory(sessionId: string): Promise<void> {
         // Nothing to clean up.
     }
 }
+
+/**
+ * Whether `fresh` only appends to `cached`. The durable stream is append-only,
+ * but `/history` drops superseded turns, so a regenerate elsewhere shifts it.
+ */
+export function isHistoryPrefix(cached: ChatSessionHistory, fresh: ChatSessionHistory): boolean {
+    const length = cached.events.length;
+    if (fresh.events.length < length) return false;
+    if (length === 0) return true;
+    const sameAt = (index: number) => JSON.stringify(cached.events[index]) === JSON.stringify(fresh.events[index]);
+    return sameAt(0) && sameAt(length - 1);
+}

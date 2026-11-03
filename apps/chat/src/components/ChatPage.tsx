@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { ChatSession } from '#/components/ChatSession.js';
 import { type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
-import { deleteCachedHistory, readCachedHistory, writeCachedHistory } from '#/lib/historyCache.js';
+import { deleteCachedHistory, isHistoryPrefix, readCachedHistory, writeCachedHistory } from '#/lib/historyCache.js';
 import { requestSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 
 // next/link has no `exports` map entry for this subpath, so nodenext-style
@@ -21,8 +21,12 @@ const Link = NextLink as unknown as typeof NextLink.default;
 interface LoadedSession {
     sessionId: string | null;
     history: ChatSessionHistory | null;
-    /** Rendered from the local cache while `/history` is in flight. */
-    preview?: boolean;
+    /** `history` came from the local cache. */
+    fromCache?: boolean;
+    /** The fresh `/history` that confirmed a cached mount; only its metadata is applied. */
+    latest?: ChatSessionHistory;
+    /** The fresh `/history` contradicted the cache, so the session remounted from it. */
+    replaced?: boolean;
 }
 
 /**
@@ -35,8 +39,10 @@ interface LoadedSession {
  * resolves — so the previous conversation keeps rendering right up to the
  * atomic swap instead of the whole page dropping to a bare spinner.
  *
- * A thread opened before paints from its cached history first, as a read-only
- * preview; the fresh response then remounts it as the live session.
+ * A thread opened before mounts live from its cached history: eve resumes
+ * from the cached stream index and catches up on anything newer. The fresh
+ * `/history` then only refreshes metadata, unless it no longer extends the
+ * cache, in which case the session remounts from it.
  *
  * The thread comes from the pathname, not the route param: New chat and a
  * brand-new chat's id mirror both use the raw History API (no server round
@@ -71,14 +77,20 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
         setNotFound(false);
         void readCachedHistory(sessionId).then((cached) => {
             if (cancelled || settled || !cached) return;
-            setLoaded({ sessionId, history: cached, preview: true });
+            setLoaded({ sessionId, history: cached, fromCache: true });
         });
         getSessionHistory(sessionId)
             .then((data) => {
                 settled = true;
                 void writeCachedHistory(sessionId, data);
                 if (cancelled) return;
-                setLoaded({ sessionId, history: data });
+                setLoaded((prev) => {
+                    if (prev?.sessionId !== sessionId || !prev.fromCache || !prev.history) {
+                        return { sessionId, history: data };
+                    }
+                    if (isHistoryPrefix(prev.history, data)) return { ...prev, latest: data };
+                    return { sessionId, history: data, replaced: true };
+                });
             })
             .catch(() => {
                 settled = true;
@@ -107,12 +119,12 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
                 <ChatSession
                     key={
                         loaded.sessionId
-                            ? `${loaded.sessionId}${loaded.preview ? ':preview' : ''}`
+                            ? `${loaded.sessionId}${loaded.replaced ? ':replaced' : ''}`
                             : `new-${blankChatNonce}`
                     }
                     sessionId={loaded.sessionId}
                     initialData={loaded.history}
-                    preview={loaded.preview ?? false}
+                    latestData={loaded.latest ?? null}
                     initialEmbedded={embedded}
                     onResetBlankChat={() => setBlankChatNonce((n) => n + 1)}
                     onSessionAssigned={(id) => {

@@ -127,8 +127,8 @@ const chatReducer = createChatReducer();
 interface ChatSessionProps {
     sessionId: string | null;
     initialData: ChatSessionHistory | null;
-    /** `initialData` came from the local cache: render it, but stay inert until the fresh history remounts this. */
-    preview: boolean;
+    /** A fresh `/history` that extends a cached `initialData`; its metadata is applied in place. */
+    latestData: ChatSessionHistory | null;
     /** The host's `?embedded=1` hint, so SSR already renders the embedded-only chrome. */
     initialEmbedded: boolean;
     /** Remount this blank chat when Next still thinks we are on `/`. */
@@ -145,7 +145,7 @@ interface ChatSessionProps {
 export function ChatSession({
     sessionId,
     initialData,
-    preview,
+    latestData,
     initialEmbedded,
     onResetBlankChat,
     onSessionAssigned,
@@ -212,6 +212,27 @@ export function ChatSession({
     );
     const feedbackByTurnRef = useRef(feedbackByTurn);
     feedbackByTurnRef.current = feedbackByTurn;
+    // Fresh metadata replaces what the cache mounted with, except where the person changed it since.
+    useEffect(() => {
+        if (!latestData || !initialData) return;
+        const mounted = initialData.session;
+        setIsArchived((current) => (current === mounted.isArchived ? latestData.session.isArchived : current));
+        setIsBookmarked((current) =>
+            current === (mounted.isBookmarked ?? false) ? (latestData.session.isBookmarked ?? false) : current,
+        );
+        setFeedbackByTurn((current) => {
+            const mountedFeedback = initialData.feedback ?? {};
+            const freshFeedback = latestData.feedback ?? {};
+            const updated: Record<string, MessageFeedback> = { ...current };
+            for (const turnId of new Set([...Object.keys(mountedFeedback), ...Object.keys(freshFeedback)])) {
+                if (current[turnId] !== mountedFeedback[turnId]) continue;
+                const fresh = freshFeedback[turnId];
+                if (fresh) updated[turnId] = fresh;
+                else delete updated[turnId];
+            }
+            return updated;
+        });
+    }, [initialData, latestData]);
     const [bookmarkBusy, setBookmarkBusy] = useState(false);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() => {
         if (IS_PRODUCTION) return DEFAULT_CHAT_MODEL_ID;
@@ -411,7 +432,7 @@ export function ChatSession({
         initialSession: initialData
             ? { sessionId: initialData.session.sessionId, streamIndex: initialData.events.length }
             : undefined,
-        resume: initialData !== null && !preview,
+        resume: initialData !== null,
         onError: handleAgentError,
     });
     const isResuming = agent.status === 'resuming';
@@ -472,14 +493,19 @@ export function ChatSession({
         waitingInputs.length === 1 && waitingInputs[0]?.request.kind === 'question'
             ? waitingInputs[0].request
             : undefined;
-    // A preview reads like a resume: the composer waits for the live session.
-    const isBusy =
-        preview ||
-        (!isWaitingOnInput && isComposerSendBlocked(agent.status, lastMessage, isResuming, releasedStreamingMessageId));
-    const status = isResuming || preview ? 'streaming' : agent.status;
+    // eve rejects a send while it resumes, so sends queue until it settles.
+    const isSendBlocked =
+        !isWaitingOnInput && isComposerSendBlocked(agent.status, lastMessage, isResuming, releasedStreamingMessageId);
+    // Resuming onto a finished tail only checks for newer events; it reads as idle.
+    const isQuietResume =
+        isResuming &&
+        activeTurnId === undefined &&
+        !isComposerSendBlocked('ready', lastMessage, false, releasedStreamingMessageId);
+    const isBusy = isSendBlocked && !isQuietResume;
+    const status = isResuming ? (isQuietResume ? 'ready' : 'streaming') : agent.status;
     const streamingSessionId = isBusy ? effectiveSessionId : null;
-    const isBusyRef = useRef(isBusy);
-    isBusyRef.current = isBusy;
+    const isBusyRef = useRef(isSendBlocked);
+    isBusyRef.current = isSendBlocked;
     const isWaitingOnInputRef = useRef(isWaitingOnInput);
     isWaitingOnInputRef.current = isWaitingOnInput;
     const pendingQuestionRef = useRef(pendingQuestion);
@@ -722,12 +748,12 @@ export function ChatSession({
 
     // A queued message waits out a quota block and goes once it lifts.
     useEffect(() => {
-        if (isBusy) {
+        if (isSendBlocked) {
             outgoingRef.current = false;
             return;
         }
         flushNextQueued();
-    }, [flushNextQueued, isBusy, pending, quotaBlock]);
+    }, [flushNextQueued, isSendBlocked, pending, quotaBlock]);
 
     const clearComposerDraft = () => {
         setValue('');
@@ -1215,20 +1241,20 @@ export function ChatSession({
                         // Quota failures are explained by the notice in the composer's place.
                         error={quotaErrorBlock ? undefined : displayError}
                         onRespond={handleRespond}
-                        onShare={isReadOnly || preview ? undefined : handleShareMessage}
+                        onShare={isReadOnly ? undefined : handleShareMessage}
                         sharingTurnId={shareBusy !== null && shareBusy !== 'all' ? shareBusy : null}
                         shareDisabled={shareBusy !== null}
                         onReload={handleReloadMessage}
                         feedbackByTurn={feedbackByTurn}
-                        onFeedback={effectiveSessionId && !preview ? handleFeedback : undefined}
-                        onFeedbackComment={effectiveSessionId && !preview ? handleFeedbackComment : undefined}
+                        onFeedback={effectiveSessionId ? handleFeedback : undefined}
+                        onFeedbackComment={effectiveSessionId ? handleFeedbackComment : undefined}
                         sessionId={effectiveSessionId}
-                        onSendFollowup={isReadOnly || preview || quotaBlock ? undefined : handleSendFollowup}
+                        onSendFollowup={isReadOnly || quotaBlock ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}
-                        onAskSelection={isReadOnly || preview ? undefined : handleAskSelection}
+                        onAskSelection={isReadOnly ? undefined : handleAskSelection}
                         onPreviewFile={embedded ? requestHostOpenFilePreview : undefined}
                         // Over quota, regenerate and question/approval answers would start a stream.
-                        readOnly={isTelegram || preview || quotaBlock !== null}
+                        readOnly={isTelegram || quotaBlock !== null}
                         // Match shared snapshots: no tool/reasoning chrome, day labels even for today.
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}
