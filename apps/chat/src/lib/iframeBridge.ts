@@ -4,6 +4,7 @@ import {
     type IframeBridgeRequestArguments,
 } from '@dimensiondev/iframe-bridge';
 import type { ChatFilePreviewKind } from '@dimensiondev/ui/chatFilePreview';
+import type { MessageSource } from '@dimensiondev/ui/messageSources';
 
 /**
  * True when this app is mounted inside a same-origin iframe (embedded in
@@ -171,6 +172,16 @@ export function isHostFocusFileMessage(
 export function requestHostOpenHistory() {
     if (!isEmbedded()) return;
     window.parent.postMessage({ source: 'firefly-chat', type: 'open-history' }, window.location.origin);
+}
+
+/**
+ * Ask the host wrapper to open ITS OWN sources drawer for one reply, beside the
+ * history drawer, instead of one clipped to this iframe. The host re-validates
+ * every entry. No-op outside an iframe.
+ */
+export function requestHostOpenSources(sources: readonly MessageSource[]) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'open-sources', sources }, window.location.origin);
 }
 
 /** Ask the host wrapper to open its chat settings modal (AI usage, invite codes, connected keys), optionally on Usage or Usage › Redeem. */

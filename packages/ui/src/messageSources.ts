@@ -88,3 +88,25 @@ export function collectMessageSources(parts: readonly ChatMessagePart[]): Messag
 
     return sources;
 }
+
+/** Re-validates sources received over postMessage; drops anything that isn't a plain http(s) link. */
+export function parseMessageSources(value: unknown): MessageSource[] {
+    if (!Array.isArray(value)) return [];
+    const sources: MessageSource[] = [];
+    const seen = new Set<string>();
+    for (const item of value) {
+        if (typeof item !== 'object' || item === null) continue;
+        const { url: rawUrl, title, description } = item as Record<string, unknown>;
+        const url = typeof rawUrl === 'string' ? httpUrl(rawUrl) : null;
+        if (!url || seen.has(url)) continue;
+        seen.add(url);
+        const hostname = hostnameOf(url);
+        sources.push({
+            url,
+            hostname,
+            title: typeof title === 'string' && title.trim() ? title : hostname,
+            ...(typeof description === 'string' && description ? { description } : {}),
+        });
+    }
+    return sources;
+}

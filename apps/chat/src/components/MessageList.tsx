@@ -35,6 +35,7 @@ import { SelectionAskButton } from '#/components/SelectionAskButton.js';
 import { SessionCommandMessage } from '#/components/SessionCommandMessage.js';
 import { TimeSeparator } from '#/components/TimeSeparator.js';
 import { isSessionCommandMessage, resolveThinkingPlacementAfterClear } from '#/lib/clearCommand.js';
+import { isEmbedded, requestHostOpenSources } from '#/lib/iframeBridge.js';
 import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
 import { findSandboxPreviewMessageId } from '#/lib/sandboxPreview.js';
 import {
@@ -162,8 +163,16 @@ export const MessageList = memo(function MessageList({
         sessionId: string | null;
         open: boolean;
     } | null>(null);
+    const messagesRef = useRef(messages);
+    messagesRef.current = messages;
     const handleViewSources = useCallback(
         (messageId: string) => {
+            // Embedded: the host renders the drawer next to History, outside this iframe's box.
+            if (isEmbedded()) {
+                const message = messagesRef.current.find((item) => item.id === messageId);
+                if (message) requestHostOpenSources(collectMessageSources(message.parts as ChatMessage['parts']));
+                return;
+            }
             setSourcesView({ messageId, sessionId, open: true });
         },
         [sessionId],

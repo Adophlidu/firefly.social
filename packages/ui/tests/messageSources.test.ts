@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { ChatMessagePart } from '#/chatToolTypes.js';
-import { collectMessageSources } from '#/messageSources.js';
+import { collectMessageSources, parseMessageSources } from '#/messageSources.js';
 
 const CITE = (ref: string) => `cite${ref}`;
 
@@ -75,5 +75,27 @@ describe('collectMessageSources', () => {
 
     it('ignores non-http links and returns nothing for plain text', () => {
         expect(collectMessageSources([text('[mail](mailto:a@b.c) no links here')])).toEqual([]);
+    });
+});
+
+describe('parseMessageSources', () => {
+    it('keeps valid http(s) sources and drops everything else', () => {
+        expect(
+            parseMessageSources([
+                { url: 'https://www.example.com/a', title: 'A', description: 'about a' },
+                { url: 'https://example.com/b' },
+                { url: 'javascript:alert(1)', title: 'bad' },
+                { url: 'https://www.example.com/a', title: 'dupe' },
+                'https://example.com/c',
+                null,
+            ]),
+        ).toEqual([
+            { url: 'https://www.example.com/a', hostname: 'example.com', title: 'A', description: 'about a' },
+            { url: 'https://example.com/b', hostname: 'example.com', title: 'example.com' },
+        ]);
+    });
+
+    it('returns nothing for a non-array payload', () => {
+        expect(parseMessageSources({ url: 'https://example.com' })).toEqual([]);
     });
 });

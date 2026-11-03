@@ -3,8 +3,11 @@
 import { useRouter } from '@bprogress/next';
 import { isAllowedChatFileUrl, isChatFilePreviewKind } from '@dimensiondev/ui/chatFilePreview';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { type MessageSource, parseMessageSources } from '@dimensiondev/ui/messageSources';
+import { MessageSourcesPanel } from '@dimensiondev/ui/MessageSourcesPanel';
 import { isAllowedSandboxPreviewUrl } from '@dimensiondev/ui/sandboxPreview';
 import { cn } from '@dimensiondev/utils/cn';
+import { useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
@@ -26,6 +29,7 @@ function replaceChatUrl(path: string) {
 
 // Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
 // requestHostSessionSync / requestHostBookmarkSync / requestHostNewChat / requestHostOpenHistory /
+// requestHostOpenSources /
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
 // requestHostCloseMediaViewer / requestHostOpenCredentials / requestHostOpenSettings /
@@ -42,6 +46,7 @@ interface ChatBridgeMessage {
         | 'session-bookmarked'
         | 'new-chat'
         | 'open-history'
+        | 'open-sources'
         | 'open-credentials'
         | 'open-settings'
         | 'request-ai-quota'
@@ -58,6 +63,8 @@ interface ChatBridgeMessage {
     url?: string;
     title?: string;
     entries?: Array<{ url: string; title?: string }>;
+    /** open-sources: the reply's links; re-validated, never trusted as-is. */
+    sources?: unknown;
     /** open-media-viewer: render the copy saved in this browser instead of the stopped sandbox. */
     offline?: unknown;
     /** open-file-preview: how to render the attachment; validated, never trusted as a type. */
@@ -135,7 +142,13 @@ interface ChatEmbedProps {
  */
 export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmbedProps) {
     const router = useRouter();
+    const { t } = useLingui();
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+    // Kept through the drawer's exit transition so the list doesn't empty mid-slide.
+    const [sourcesDrawer, setSourcesDrawer] = useState<{ open: boolean; sources: MessageSource[] }>({
+        open: false,
+        sources: [],
+    });
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
     const [settingsInitialSection, setSettingsInitialSection] = useState<ChatSettingsSection | undefined>();
     const [credentialsModal, setCredentialsModal] = useState<{
@@ -278,6 +291,11 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
             }
             if (event.data.type === 'open-history') {
                 setIsHistoryOpen(true);
+                return;
+            }
+            if (event.data.type === 'open-sources') {
+                const sources = parseMessageSources(event.data.sources);
+                if (sources.length) setSourcesDrawer({ open: true, sources });
                 return;
             }
             if (event.data.type === 'open-settings') {
@@ -489,6 +507,15 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                     }}
                 />
             )}
+
+            <MessageSourcesPanel
+                open={sourcesDrawer.open}
+                sources={sourcesDrawer.sources}
+                title={t`Sources`}
+                closeLabel={t`Close`}
+                onClose={() => setSourcesDrawer((current) => ({ ...current, open: false }))}
+                onExited={() => setSourcesDrawer({ open: false, sources: [] })}
+            />
 
             <ChatSettingsModal
                 open={isSettingsOpen}
