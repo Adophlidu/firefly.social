@@ -10,9 +10,18 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChatSession } from '#/components/ChatSession.js';
 import { CHAT_BASE_PATH } from '#/constants.js';
 import { ApiError, type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
-import { deleteCachedHistory, isHistoryPrefix, readCachedHistory, writeCachedHistory } from '#/lib/historyCache.js';
+import {
+    deleteCachedHistory,
+    freshHistoryReplacesCache,
+    readCachedHistory,
+    writeCachedHistory,
+} from '#/lib/historyCache.js';
+import { isOpenTurnHistory, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
 import { isHostOpenSessionMessage, requestHostSessionSwitchReady } from '#/lib/iframeBridge.js';
 import { requestSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
+
+// A hung `/history` must not hold a cached mount's sends forever.
+const CONFIRM_TIMEOUT_MS = 10_000;
 
 // next/link has no `exports` map entry for this subpath, so nodenext-style
 // resolution needs the explicit `.js` — which then resolves to the CJS
@@ -29,6 +38,8 @@ interface LoadedSession {
     latest?: ChatSessionHistory;
     /** The fresh `/history` contradicted the cache, so the session remounted from it. */
     replaced?: boolean;
+    /** Mounted from the cache and `/history` has not answered yet; sends wait for it. */
+    unconfirmed?: boolean;
 }
 
 /**
@@ -43,8 +54,9 @@ interface LoadedSession {
  *
  * A thread opened before mounts live from its cached history. The fresh
  * `/history` then refreshes metadata, and remounts the session when it no
- * longer extends the cache, or when it adds turns to a settled mount that did
- * not resume (see `historyNeedsResume`).
+ * longer extends the cache or reaches past a settled one (see
+ * `freshHistoryReplacesCache`); sends wait for it. A thread this tab left
+ * mid-turn skips the cache.
  *
  * The thread comes from the pathname, not the route param: New chat and a
  * brand-new chat's id mirror both use the raw History API (no server round
@@ -98,42 +110,73 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
         let cancelled = false;
         let settled = false;
         let shownFromCache = false;
+        let fetchFailed = false;
+        let confirmTimer: number | undefined;
         setNotFound(false);
-        void readCachedHistory(sessionId).then((cached) => {
-            if (cancelled || settled || !cached) return;
-            shownFromCache = true;
-            // A failed fetch may have landed first; the cached thread still stands.
-            setNotFound(false);
-            setLoaded({ sessionId, history: cached, fromCache: true });
-        });
+        const releaseUnconfirmed = () =>
+            setLoaded((prev) =>
+                prev?.sessionId === sessionId && prev.unconfirmed ? { ...prev, unconfirmed: false } : prev,
+            );
+        // Left mid-turn: the cache predates that turn, so wait for `/history`.
+        const skipCache = wasLeftMidTurn(sessionId);
+        const showCached = () =>
+            readCachedHistory(sessionId).then((cached) => {
+                if (cancelled || settled || !cached) return;
+                if (isOpenTurnHistory(cached)) {
+                    void deleteCachedHistory(sessionId);
+                    return;
+                }
+                shownFromCache = true;
+                // A failed fetch may have landed first; the cached thread still stands.
+                setNotFound(false);
+                setLoaded({ sessionId, history: cached, fromCache: true, unconfirmed: !fetchFailed });
+                if (!fetchFailed) confirmTimer = window.setTimeout(releaseUnconfirmed, CONFIRM_TIMEOUT_MS);
+            });
+        if (!skipCache) void showCached();
         getSessionHistory(sessionId)
             .then((data) => {
                 settled = true;
+                window.clearTimeout(confirmTimer);
                 void writeCachedHistory(sessionId, data);
                 if (cancelled) return;
                 setLoaded((prev) => {
                     if (prev?.sessionId !== sessionId || !prev.fromCache || !prev.history) {
                         return { sessionId, history: data };
                     }
-                    if (isHistoryPrefix(prev.history, data)) return { ...prev, latest: data };
-                    return { sessionId, history: data, replaced: true };
+                    return freshHistoryReplacesCache(prev.history, data)
+                        ? { sessionId, history: data, replaced: true }
+                        : { ...prev, latest: data, unconfirmed: false };
                 });
             })
             .catch((error: unknown) => {
                 // Only a 404 says the thread is gone. A network error, timeout or 5xx
                 // keeps the cached copy on screen and on disk for the next open.
                 const isMissing = error instanceof ApiError && error.status === 404;
+                fetchFailed = true;
                 if (isMissing) {
                     settled = true;
                     void deleteCachedHistory(sessionId);
                 }
+                if (cancelled) return;
+                // No `/history` is coming, so the cached mount stops holding sends.
+                if (!isMissing && shownFromCache) {
+                    releaseUnconfirmed();
+                    return;
+                }
+                // The fetch failed, so a stale cache beats nothing.
+                if (!isMissing && skipCache) {
+                    void showCached().then(() => {
+                        if (!cancelled && !shownFromCache) setNotFound(true);
+                    });
+                    return;
+                }
                 // Without a cache, a failed fetch lands on the friendly empty state,
                 // not a raw "Failed to fetch".
-                if (cancelled || (!isMissing && shownFromCache)) return;
                 setNotFound(true);
             });
         return () => {
             cancelled = true;
+            window.clearTimeout(confirmTimer);
         };
     }, [sessionId]);
 
@@ -157,6 +200,7 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
                     sessionId={loaded.sessionId}
                     initialData={loaded.history}
                     latestData={loaded.latest ?? null}
+                    isHistoryUnconfirmed={loaded.unconfirmed === true}
                     initialEmbedded={embedded}
                     onResetBlankChat={() => setBlankChatNonce((n) => n + 1)}
                     onSessionAssigned={(id) => {

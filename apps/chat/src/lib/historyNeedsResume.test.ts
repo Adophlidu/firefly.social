@@ -1,7 +1,14 @@
 import type { MessageStreamEvent } from 'eve/client';
 import { describe, expect, it } from 'vitest';
 
-import { clearLeftMidTurn, historyNeedsResume, markLeftMidTurn, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
+import type { ChatSessionHistory } from '#/lib/api.js';
+import {
+    clearLeftMidTurn,
+    historyNeedsResume,
+    isOpenTurnHistory,
+    markLeftMidTurn,
+    wasLeftMidTurn,
+} from '#/lib/historyNeedsResume.js';
 
 const event = (type: string, data: Record<string, unknown> = {}) =>
     ({ type, data: { turnId: 't1', ...data }, meta: {} }) as unknown as MessageStreamEvent;
@@ -58,5 +65,20 @@ describe('left mid-turn marker', () => {
         expect(wasLeftMidTurn('s2')).toBe(false);
         clearLeftMidTurn('s1');
         expect(wasLeftMidTurn('s1')).toBe(false);
+    });
+});
+
+describe('isOpenTurnHistory', () => {
+    const history = (...events: MessageStreamEvent[]) => ({ session: {}, events }) as unknown as ChatSessionHistory;
+
+    it('flags a history that ends inside a running turn', () => {
+        expect(isOpenTurnHistory(history(event('turn.started'), event('message.appended')))).toBe(true);
+    });
+
+    it('keeps settled histories, a sign-in still waiting included', () => {
+        expect(isOpenTurnHistory(history())).toBe(false);
+        expect(isOpenTurnHistory(history(event('turn.started'), event('turn.completed')))).toBe(false);
+        const required = event('authorization.required', { name: 'okx' });
+        expect(isOpenTurnHistory(history(event('turn.started'), required, event('session.waiting')))).toBe(false);
     });
 });

@@ -2,6 +2,7 @@ import { type DBSchema, type IDBPDatabase, openDB } from 'idb';
 
 import type { ChatSessionHistory } from '#/lib/api.js';
 import { getAccessToken } from '#/lib/auth.js';
+import { historyNeedsResume } from '#/lib/historyNeedsResume.js';
 
 /**
  * Last `/history` response per thread, so a reopen paints before the agent
@@ -122,4 +123,15 @@ export function isHistoryPrefix(cached: ChatSessionHistory, fresh: ChatSessionHi
     if (length === 0) return true;
     const sameAt = (index: number) => JSON.stringify(cached.events[index]) === JSON.stringify(fresh.events[index]);
     return sameAt(0) && sameAt(length - 1);
+}
+
+/**
+ * Whether a fresh `/history` has to remount a session mounted from `cached`:
+ * it rewrote the thread, or it reaches past a settled cache. A settled mount
+ * does not resume, so turns after the cache (a running one included) would
+ * stay hidden, and a send there would stream ahead of them.
+ */
+export function freshHistoryReplacesCache(cached: ChatSessionHistory, fresh: ChatSessionHistory): boolean {
+    if (!isHistoryPrefix(cached, fresh)) return true;
+    return !historyNeedsResume(cached.events) && historyStreamIndex(fresh) > historyStreamIndex(cached);
 }

@@ -70,7 +70,7 @@ import {
     isCompactCommandMessage,
     localCompactCommandMessageId,
 } from '#/lib/compactCommand.js';
-import { getComposerDraftKey } from '#/lib/composerDraft.js';
+import { getComposerDraftKey, writeComposerTextDraft } from '#/lib/composerDraft.js';
 import { historyStreamIndex, writeCachedHistory } from '#/lib/historyCache.js';
 import { clearLeftMidTurn, historyNeedsResume, markLeftMidTurn, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
 import { buildHistorySnapshot } from '#/lib/historySnapshot.js';
@@ -130,6 +130,12 @@ interface ChatSessionProps {
     initialData: ChatSessionHistory | null;
     /** A fresh `/history` that extends a cached `initialData`; its metadata is applied in place. */
     latestData: ChatSessionHistory | null;
+    /**
+     * `initialData` came from the cache and `/history` has not confirmed it.
+     * It may predate a running turn, and a send now would land before that
+     * turn or be lost to a remount, so sends wait until this clears.
+     */
+    isHistoryUnconfirmed: boolean;
     /** The host's `?embedded=1` hint, so SSR already renders the embedded-only chrome. */
     initialEmbedded: boolean;
     /** Remount this blank chat when Next still thinks we are on `/`. */
@@ -149,6 +155,7 @@ export function ChatSession({
     sessionId,
     initialData,
     latestData,
+    isHistoryUnconfirmed,
     initialEmbedded,
     onResetBlankChat,
     onSessionAssigned,
@@ -837,6 +844,19 @@ export function ChatSession({
         runUsageCheck(hasMessagesRef.current ? 'later_send' : 'new_chat_first_send');
     }, [runUsageCheck]);
 
+    const isHistoryUnconfirmedRef = useRef(isHistoryUnconfirmed);
+    isHistoryUnconfirmedRef.current = isHistoryUnconfirmed;
+    // A send held for `/history` goes out once it confirms this mount.
+    const [heldSend, setHeldSend] = useState<{ followup: string | null } | null>(null);
+    const handleSendRef = useRef<() => void>(() => {});
+    const handleSendFollowupRef = useRef<(text: string) => void>(() => {});
+    useEffect(() => {
+        if (!heldSend || isHistoryUnconfirmed) return;
+        setHeldSend(null);
+        if (heldSend.followup === null) handleSendRef.current();
+        else handleSendFollowupRef.current(heldSend.followup);
+    }, [heldSend, isHistoryUnconfirmed]);
+
     const handleSend = () => {
         const answer = pendingQuestionRef.current && answerFromComposer(pendingQuestionRef.current, value.trim());
         if (answer && attachmentsRef.current.length === 0) {
@@ -849,6 +869,12 @@ export function ChatSession({
         const message = composeUserMessageText(contextCard, value.trim(), quote);
         const files = attachmentsRef.current;
         if (!hasDraftContent(message, files)) return;
+        // Saved now, not after the draft debounce, so a remount restores it.
+        if (isHistoryUnconfirmedRef.current) {
+            writeComposerTextDraft(getComposerDraftKey(sessionId), { text: value, quote, contextCard });
+            setHeldSend({ followup: null });
+            return;
+        }
         clearComposerDraft();
         checkUsageOnSubmit();
         if (isBusyRef.current) {
@@ -857,6 +883,7 @@ export function ChatSession({
         }
         dispatchSend(message, files);
     };
+    handleSendRef.current = handleSend;
 
     // A card handed over by the host ("Ask Firefly AI" on a detail page): a
     // preset prompt goes out right away, "ask anything" just attaches it.
@@ -993,6 +1020,10 @@ export function ChatSession({
     // the resend is accepted, retired on the backend.
     const handleReloadMessage = useCallback(() => {
         if (outgoingRef.current || isWaitingOnInputRef.current || quotaBlockRef.current) return;
+        if (isHistoryUnconfirmedRef.current) {
+            setReloadQueued(true);
+            return;
+        }
         if (isBusyRef.current) {
             if (isQuietResumeRef.current) setReloadQueued(true);
             return;
@@ -1022,10 +1053,10 @@ export function ChatSession({
     }, [effectiveSessionId, send]);
 
     useEffect(() => {
-        if (!reloadQueued || isSendBlocked) return;
+        if (!reloadQueued || isSendBlocked || isHistoryUnconfirmed) return;
         setReloadQueued(false);
         handleReloadMessage();
-    }, [handleReloadMessage, isSendBlocked, reloadQueued]);
+    }, [handleReloadMessage, isSendBlocked, isHistoryUnconfirmed, reloadQueued]);
 
     const handleAskSelection = useCallback((text: string) => {
         setQuote(text);
@@ -1040,6 +1071,10 @@ export function ChatSession({
 
     const handleSendFollowup = useCallback(
         (text: string) => {
+            if (isHistoryUnconfirmedRef.current) {
+                setHeldSend({ followup: text });
+                return;
+            }
             checkUsageOnSubmit();
             if (isBusyRef.current) {
                 enqueue(text, []);
@@ -1049,6 +1084,7 @@ export function ChatSession({
         },
         [dispatchSend, enqueue, checkUsageOnSubmit],
     );
+    handleSendFollowupRef.current = handleSendFollowup;
 
     // The host renders the credential manager outside this iframe so its
     // backdrop covers the real viewport (same split as openHistory). Only wired

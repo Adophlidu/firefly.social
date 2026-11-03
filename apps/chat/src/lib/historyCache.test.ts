@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { ChatSessionHistory } from '#/lib/api.js';
 import {
     accountIdFromToken,
+    freshHistoryReplacesCache,
     getHistoryCacheKey,
     historyStreamIndex,
     isAtLeastAsNew,
@@ -75,5 +76,34 @@ describe('isAtLeastAsNew', () => {
         expect(isAtLeastAsNew(at(41), at(40))).toBe(true);
         expect(isAtLeastAsNew(at(39), at(40))).toBe(false);
         expect(isAtLeastAsNew(at(undefined, 50), at(40, 3))).toBe(true);
+    });
+});
+
+describe('freshHistoryReplacesCache', () => {
+    const history = (...types: string[]) =>
+        ({
+            session: {},
+            events: types.map((type, index) => ({ type, data: { turnId: `t${index}` }, meta: {} })),
+        }) as unknown as ChatSessionHistory;
+    const settled = ['turn.started', 'message.appended', 'turn.completed'];
+
+    it('keeps a cached mount the fresh history confirms as is', () => {
+        expect(freshHistoryReplacesCache(history(...settled), history(...settled))).toBe(false);
+    });
+
+    it('replaces a settled cache the fresh history reaches past', () => {
+        expect(freshHistoryReplacesCache(history(...settled), history(...settled, ...settled))).toBe(true);
+        expect(
+            freshHistoryReplacesCache(history(...settled), history(...settled, 'turn.started', 'message.appended')),
+        ).toBe(true);
+    });
+
+    it('keeps a cache that resumes, since the resume streams the newer events', () => {
+        const waiting = ['turn.started', 'message.appended'];
+        expect(freshHistoryReplacesCache(history(...waiting), history(...waiting, 'turn.completed'))).toBe(false);
+    });
+
+    it('replaces a rewritten history', () => {
+        expect(freshHistoryReplacesCache(history(...settled, ...settled), history(...settled))).toBe(true);
     });
 });
