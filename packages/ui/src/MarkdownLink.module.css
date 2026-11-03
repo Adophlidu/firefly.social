@@ -34,7 +34,8 @@
 .linkFavicon {
     display: inline-block;
     margin-right: 3px;
-    vertical-align: -0.15em;
+    /* Centre the 14px icon on the text's optical middle (~0.36em above the baseline). */
+    vertical-align: calc(0.36em - 7px);
 }
 
 .favicon[hidden] {
