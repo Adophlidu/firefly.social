@@ -2465,6 +2465,9 @@ msgstr "No se pudo subir. El tamaño de la imagen supera {0}"
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
 
+msgid "View sources"
+msgstr "Ver fuentes"
+
 msgid "Set a 6-digit password to verify your identity for multi-device login."
 msgstr "Establece una contraseña de 6 dígitos para verificar tu identidad en el inicio de sesión en varios dispositivos."
 

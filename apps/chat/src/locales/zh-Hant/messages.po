@@ -607,6 +607,9 @@ msgstr "取消"
 msgid "User Name should not be blank"
 msgstr "用戶名稱不能為空"
 
+msgid "View sources"
+msgstr "查看來源"
+
 msgid "Bash"
 msgstr "Bash"
 

@@ -259,6 +259,11 @@
         "category": "files",
         "keywords": ["new file", "posted"]
     },
+    "book-open": {
+        "source": "firefly",
+        "category": "files",
+        "keywords": ["sources", "read", "docs", "guide"]
+    },
     "wrap-text": {
         "source": "firefly",
         "category": "files",

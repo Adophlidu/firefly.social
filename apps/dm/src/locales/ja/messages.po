@@ -526,6 +526,9 @@ msgstr "フィード"
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
 
+msgid "View sources"
+msgstr "ソースを表示"
+
 msgid "Bash"
 msgstr "Bash"
 

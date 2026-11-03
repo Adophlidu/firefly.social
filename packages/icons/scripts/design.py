@@ -374,6 +374,15 @@ def _():
     return [shape('M14 3H5V21H19V8Z'), mark('M13.875 3V8.125H19M12 11V17M9 14H15')]
 
 
+@icon('book-open', 'files', ['sources', 'read', 'docs', 'guide'])
+def _():
+    return [
+        shape('M12 6.5C10.25 5 7 4.25 3 4.5V18.5C7 18.25 10.25 19 12 20.5Z'),
+        shape('M12 6.5C13.75 5 17 4.25 21 4.5V18.5C17 18.25 13.75 19 12 20.5Z'),
+        cut('M12 6.5V20.5'),
+    ]
+
+
 @icon('wrap-text', 'files', ['line wrap', 'soft wrap'])
 def _():
     return [mark('M3.5 5.5H20.5M3.5 11.5H16.25A3.25 3.25 0 0 1 16.25 18H9M12 15L9 18L12 21M3.5 18H5.75')]

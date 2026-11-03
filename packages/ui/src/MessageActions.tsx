@@ -1,8 +1,10 @@
 'use client';
 
 import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
+import { BookOpenIcon } from '@dimensiondev/icons/BookOpenIcon';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { ReloadIcon } from '@dimensiondev/icons/ReloadIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { ThumbDownIcon } from '@dimensiondev/icons/ThumbDownIcon';
@@ -59,6 +61,14 @@ export interface MessageActionsProps {
      * `{ rating: "dislike", comment }` once; opening the menu alone does not rate.
      */
     onFeedbackComment?: (comment: string) => void;
+    /** Label of the ⋯ menu button. The menu shows when it has a time row or a View sources item. */
+    moreLabel?: string;
+    /** Read-only first row of the ⋯ menu, e.g. "Today, 2:08 PM". */
+    timeLabel?: string;
+    /** `dateTime` of the time row (ISO string). */
+    timeDateTime?: string;
+    viewSourcesLabel?: string;
+    onViewSources?: () => void;
     className?: string;
 }
 
@@ -118,6 +128,11 @@ export const MessageActions = memo(function MessageActions({
     feedback: controlledFeedback,
     onFeedback,
     onFeedbackComment,
+    moreLabel,
+    timeLabel,
+    timeDateTime,
+    viewSourcesLabel,
+    onViewSources,
     className,
 }: MessageActionsProps) {
     const [copied, setCopied] = useState(false);
@@ -178,7 +193,10 @@ export const MessageActions = memo(function MessageActions({
     const useDislikeMenu = showDislikeReasons && (feedback !== 'dislike' || reasonMenuHeld);
     const dislikePressed = feedback === 'dislike' || reasonMenuHeld;
 
-    if (!showCopy && !showShare && !showReload && !showFeedback) return null;
+    const showViewSources = Boolean(onViewSources && viewSourcesLabel);
+    const showMore = Boolean(moreLabel) && (Boolean(timeLabel) || showViewSources);
+
+    if (!showCopy && !showShare && !showReload && !showFeedback && !showMore) return null;
 
     const copyButtonLabel = copied ? copiedLabel : copyLabel;
 
@@ -283,6 +301,41 @@ export const MessageActions = memo(function MessageActions({
                         {dislikeIcon}
                     </ActionIconButton>
                 )
+            ) : null}
+            {showMore ? (
+                <MoreActionMenu
+                    menuAs="span"
+                    tooltip={moreLabel}
+                    tooltipProps={{ placement: 'bottom' }}
+                    button={<MoreIcon width={16} height={16} />}
+                    buttonProps={{ 'aria-label': moreLabel, className: iconButtonClass(false) }}
+                >
+                    <MenuGroup dense anchor="bottom start" className="mt-1 min-w-48">
+                        {timeLabel ? (
+                            // Plain row, not a MenuItem: it cannot be focused or chosen.
+                            <time
+                                dateTime={timeDateTime}
+                                className="text-second cursor-default select-none px-3 py-1.5 text-[13px] leading-[18px]"
+                            >
+                                {timeLabel}
+                            </time>
+                        ) : null}
+                        {onViewSources && viewSourcesLabel ? (
+                            <MenuItem>
+                                {({ close }) => (
+                                    <MenuListItem
+                                        icon={<BookOpenIcon width={16} height={16} className="text-main shrink-0" />}
+                                        title={viewSourcesLabel}
+                                        onClick={() => {
+                                            close();
+                                            onViewSources();
+                                        }}
+                                    />
+                                )}
+                            </MenuItem>
+                        ) : null}
+                    </MenuGroup>
+                </MoreActionMenu>
             ) : null}
         </div>
     );

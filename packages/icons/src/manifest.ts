@@ -19,6 +19,7 @@ import { AttachmentIcon } from '#/AttachmentIcon.js';
 import { BanknoteIcon } from '#/BanknoteIcon.js';
 import { BlockIcon } from '#/BlockIcon.js';
 import { BookmarkIcon } from '#/BookmarkIcon.js';
+import { BookOpenIcon } from '#/BookOpenIcon.js';
 import { BrainIcon } from '#/BrainIcon.js';
 import { BrowseIcon } from '#/BrowseIcon.js';
 import { BuybackIcon } from '#/BuybackIcon.js';
@@ -297,6 +298,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         keywords: ['cash', 'money', 'bills'],
     },
     { name: 'block', component: BlockIcon, source: 'firefly', category: 'status', keywords: ['ban', 'forbidden'] },
+    {
+        name: 'book-open',
+        component: BookOpenIcon,
+        source: 'firefly',
+        category: 'files',
+        keywords: ['sources', 'read', 'docs', 'guide'],
+    },
     { name: 'bookmark', component: BookmarkIcon, source: 'firefly', category: 'navigation', keywords: [] },
     {
         name: 'brain',

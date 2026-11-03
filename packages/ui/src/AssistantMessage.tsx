@@ -2,7 +2,7 @@
 
 import type { ChatToolCallDisplay } from '@dimensiondev/utils/chatPreferences';
 import { useLingui } from '@lingui/react/macro';
-import { memo, type ReactNode, useMemo } from 'react';
+import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
 import { AuthorizationCard } from '#/AuthorizationCard.js';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '#/chatToolTypes.js';
@@ -11,6 +11,7 @@ import { partsHaveClientTool, stripFireflyUiComments } from '#/fireflyUi.js';
 import { FollowupSuggestions } from '#/FollowupSuggestions.js';
 import { Markdown, type MarkdownProps } from '#/Markdown.js';
 import { MessageActions, type MessageFeedback } from '#/MessageActions.js';
+import { collectMessageSources, type MessageSource } from '#/messageSources.js';
 import { previousFileContent, writeTargetPath } from '#/parseFileWrite.js';
 import { ReasoningMarkdown } from '#/ReasoningMarkdown.js';
 import { isQuestionInputPart } from '#/resolveInputAnswer.js';
@@ -69,6 +70,10 @@ export interface AssistantMessageProps {
     hideActivityChrome?: boolean;
     /** `window` rolls a live tool-call run through a one-line window until it folds into Worked. */
     toolCallDisplay?: ChatToolCallDisplay;
+    /** When the reply finished; shown as the read-only first row of the ⋯ menu. */
+    time?: { label: string; dateTime: string };
+    /** Opens the host's sources panel. The ⋯ menu offers it only when the reply has links. */
+    onViewSources?: (sources: readonly MessageSource[]) => void;
 }
 
 function workedParts(items: readonly WorkedItem[]): ChatMessagePart[] {
@@ -105,7 +110,10 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.renderPreviewTrailing !== next.renderPreviewTrailing ||
         prev.renderPreviewCard !== next.renderPreviewCard ||
         prev.hideActivityChrome !== next.hideActivityChrome ||
-        prev.toolCallDisplay !== next.toolCallDisplay
+        prev.toolCallDisplay !== next.toolCallDisplay ||
+        prev.time?.label !== next.time?.label ||
+        prev.time?.dateTime !== next.time?.dateTime ||
+        prev.onViewSources !== next.onViewSources
     ) {
         return false;
     }
@@ -151,6 +159,8 @@ export const AssistantMessage = memo(function AssistantMessage({
     renderPreviewCard,
     hideActivityChrome = false,
     toolCallDisplay = 'expanded',
+    time,
+    onViewSources,
 }: AssistantMessageProps) {
     const { t } = useLingui();
     const isStreaming = message.metadata?.status === 'streaming';
@@ -171,6 +181,12 @@ export const AssistantMessage = memo(function AssistantMessage({
             citationTurns,
         ).text,
     );
+    // Raw parts, not displayMessage: shared views drop the search calls that resolve citations.
+    const sources = useMemo(
+        () => (isStreaming || !onViewSources ? [] : collectMessageSources(message.parts)),
+        [isStreaming, onViewSources, message.parts],
+    );
+    const handleViewSources = useCallback(() => onViewSources?.(sources), [onViewSources, sources]);
     const hasQuestion = displayMessage.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
     const timeline = useMemo(() => buildTurnTimeline(displayMessage, { events }), [displayMessage, events]);
     const fileThread = thread ?? [displayMessage];
@@ -389,6 +405,11 @@ export const AssistantMessage = memo(function AssistantMessage({
                     feedback={feedback}
                     onFeedback={onFeedback}
                     onFeedbackComment={onFeedbackComment}
+                    moreLabel={t`More`}
+                    timeLabel={time?.label}
+                    timeDateTime={time?.dateTime}
+                    viewSourcesLabel={t`View sources`}
+                    onViewSources={onViewSources && sources.length > 0 ? handleViewSources : undefined}
                     className="-ml-1.5 mt-4"
                 />
             ) : null}

@@ -526,6 +526,9 @@ msgstr "帖子"
 msgid "User Name should not be blank"
 msgstr "名称不可以为空"
 
+msgid "View sources"
+msgstr "查看来源"
+
 msgid "Bash"
 msgstr "Bash"
 

@@ -4,9 +4,12 @@ import '@dimensiondev/ui/ThinkingIndicator.css';
 
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { MessageQuickNav } from '@dimensiondev/ui/MessageQuickNav';
+import { collectMessageSources } from '@dimensiondev/ui/messageSources';
+import { MessageSourcesPanel } from '@dimensiondev/ui/MessageSourcesPanel';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
@@ -34,7 +37,12 @@ import { TimeSeparator } from '#/components/TimeSeparator.js';
 import { isSessionCommandMessage, resolveThinkingPlacementAfterClear } from '#/lib/clearCommand.js';
 import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
 import { findSandboxPreviewMessageId } from '#/lib/sandboxPreview.js';
-import { collectUserMessageTimes, resolveTimeSeparators } from '#/lib/timeSeparators.js';
+import {
+    collectTurnEndTimes,
+    collectUserMessageTimes,
+    formatTimeSeparator,
+    resolveTimeSeparators,
+} from '#/lib/timeSeparators.js';
 import {
     getUserTurns,
     MIN_USER_TURNS_FOR_QUICK_NAV,
@@ -122,7 +130,7 @@ export const MessageList = memo(function MessageList({
     onFocusPreviewHandled,
     className,
 }: MessageListProps) {
-    const { t } = useLingui();
+    const { t, i18n } = useLingui();
     const containerRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
     const lastUserMessageRef = useRef<HTMLDivElement>(null);
@@ -146,6 +154,16 @@ export const MessageList = memo(function MessageList({
     const [quoteFlash, setQuoteFlash] = useState<{ id: number; rects: HighlightRect[] } | null>(null);
     // Assistant message flashed after History Files' "go to chat".
     const [flashMessage, setFlashMessage] = useState<{ id: string; nonce: number } | null>(null);
+    // Message whose links the sources panel lists.
+    // Scoped to the session so switching threads never resurfaces it.
+    const [sourcesView, setSourcesView] = useState<{ messageId: string; sessionId: string | null } | null>(null);
+    const handleViewSources = useCallback(
+        (messageId: string) => {
+            setSourcesView({ messageId, sessionId });
+        },
+        [sessionId],
+    );
+    const closeSources = useCallback(() => setSourcesView(null), []);
     const userTurnsRef = useRef(userTurns);
     userTurnsRef.current = userTurns;
 
@@ -390,6 +408,24 @@ export const MessageList = memo(function MessageList({
         };
     }, [messages, userMessageTimes, showTodayTimeSeparators]);
 
+    const turnEndTimes = useMemo(() => collectTurnEndTimes(events), [events]);
+    const replyTime = (turnId: string | undefined) => {
+        const time = turnId ? turnEndTimes.get(turnId) : undefined;
+        if (time === undefined) return undefined;
+        const label = formatTimeSeparator(time, { locale: i18n.locale, now });
+        return { label: `${label.day}, ${label.time}`, dateTime: new Date(time).toISOString() };
+    };
+    // Re-derived from the live message so the list follows any update to its parts.
+    const sourcesMessage =
+        sourcesView && sourcesView.sessionId === sessionId
+            ? messages.find((message) => message.id === sourcesView.messageId)
+            : undefined;
+    const sourcesParts = sourcesMessage?.parts;
+    const sources = useMemo(
+        () => (sourcesParts ? collectMessageSources(sourcesParts as ChatMessage['parts']) : []),
+        [sourcesParts],
+    );
+
     const clampedActiveIndex = Math.min(activeTurnIndex, Math.max(0, userMessageCount - 1));
 
     return (
@@ -472,6 +508,8 @@ export const MessageList = memo(function MessageList({
                                         onSendFollowup={isLatest ? onSendFollowup : undefined}
                                         onBindCredential={onBindCredential}
                                         hideActivityChrome={hideActivityChrome}
+                                        time={replyTime(turnId)}
+                                        onViewSources={handleViewSources}
                                     />
                                 </div>
                                 {showThinkingAfter ? <ThinkingIndicator /> : null}
@@ -506,6 +544,15 @@ export const MessageList = memo(function MessageList({
             {onAskSelection ? <SelectionAskButton containerRef={containerRef} onAsk={onAskSelection} /> : null}
             {showQuickNav ? (
                 <MessageQuickNav turns={userTurns} activeIndex={clampedActiveIndex} onJump={handleJumpToTurn} />
+            ) : null}
+            {sources.length > 0 ? (
+                <MessageSourcesPanel
+                    sources={sources}
+                    title={t`Sources`}
+                    closeLabel={t`Close`}
+                    onClose={closeSources}
+                    className="absolute bottom-3 right-0 top-0 z-30 w-[360px] max-w-full"
+                />
             ) : null}
             {enableScrollToBottom && !isFollowingBottom ? (
                 <IconButton

@@ -530,6 +530,9 @@ msgstr "Noticias"
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
 
+msgid "View sources"
+msgstr "Ver fuentes"
+
 msgid "Bash"
 msgstr "Bash"
 

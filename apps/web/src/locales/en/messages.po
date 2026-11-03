@@ -2464,6 +2464,9 @@ msgstr "Failed to upload. Image size exceeds {0}"
 msgid "User Name should not be blank"
 msgstr "User Name should not be blank"
 
+msgid "View sources"
+msgstr "View sources"
+
 msgid "Set a 6-digit password to verify your identity for multi-device login."
 msgstr "Set a 6-digit password to verify your identity for multi-device login."
 

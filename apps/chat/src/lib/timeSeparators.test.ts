@@ -1,7 +1,12 @@
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import { describe, expect, it } from 'vitest';
 
-import { collectUserMessageTimes, formatTimeSeparator, resolveTimeSeparators } from '#/lib/timeSeparators.js';
+import {
+    collectTurnEndTimes,
+    collectUserMessageTimes,
+    formatTimeSeparator,
+    resolveTimeSeparators,
+} from '#/lib/timeSeparators.js';
 
 // Local wall-clock times so day boundaries hold in any test time zone.
 const NOW = new Date(2026, 9, 5, 11, 40).getTime(); // Mon Oct 5 2026
@@ -154,5 +159,17 @@ describe('formatTimeSeparator', () => {
     it('uses the date beyond a week, adding the year only for another year', () => {
         expect(format(new Date(2026, 8, 28, 8, 0).getTime()).day).toBe('Sep 28');
         expect(format(new Date(2025, 8, 12, 15, 10).getTime()).day).toBe('Sep 12, 2025');
+    });
+});
+
+describe('collectTurnEndTimes', () => {
+    it('keeps the last end event per turn and ignores other events', () => {
+        const times = collectTurnEndTimes([
+            received('evt-1', '2026-10-02T15:23:49.480Z'),
+            { type: 'message.completed', data: { turnId: 't1' }, meta: { at: '2026-10-02T15:23:55Z', id: 'a' } },
+            { type: 'turn.completed', data: { turnId: 't1' }, meta: { at: '2026-10-02T15:24:00Z', id: 'b' } },
+            { type: 'turn.failed', data: { turnId: 't2' }, meta: { at: 'not a date', id: 'c' } },
+        ] as MessageStreamEvent[]);
+        expect(Object.fromEntries(times)).toEqual({ t1: Date.parse('2026-10-02T15:24:00Z') });
     });
 });

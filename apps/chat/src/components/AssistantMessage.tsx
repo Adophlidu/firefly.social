@@ -43,6 +43,10 @@ interface AssistantMessageProps {
     onBindCredential?: (name: string, resumeCallback: string | undefined) => void;
     /** Shared snapshots: hide Worked / Think chrome; keep tool result cards. */
     hideActivityChrome?: boolean;
+    /** When the reply finished, for the ⋯ menu. */
+    time?: { label: string; dateTime: string };
+    /** Opens the sources panel for this message. */
+    onViewSources?: (messageId: string) => void;
 }
 
 function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: AssistantMessageProps): boolean {
@@ -60,7 +64,10 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.onFeedbackComment !== next.onFeedbackComment ||
         prev.onSendFollowup !== next.onSendFollowup ||
         prev.onBindCredential !== next.onBindCredential ||
-        prev.hideActivityChrome !== next.hideActivityChrome
+        prev.hideActivityChrome !== next.hideActivityChrome ||
+        prev.time?.label !== next.time?.label ||
+        prev.time?.dateTime !== next.time?.dateTime ||
+        prev.onViewSources !== next.onViewSources
     ) {
         return false;
     }
@@ -88,6 +95,8 @@ export const AssistantMessage = memo(function AssistantMessage({
     onSendFollowup,
     onBindCredential,
     hideActivityChrome = false,
+    time,
+    onViewSources,
 }: AssistantMessageProps) {
     const isStreaming = message.metadata?.status === 'streaming';
     const { followupSuggestions: showFollowups, toolCallDisplay } = useChatPreferences();
@@ -105,6 +114,11 @@ export const AssistantMessage = memo(function AssistantMessage({
     const handleFeedbackComment = useMemo(
         () => (onFeedbackComment && turnId ? (comment: string) => onFeedbackComment(turnId, comment) : undefined),
         [onFeedbackComment, turnId],
+    );
+
+    const handleViewSources = useMemo(
+        () => (onViewSources ? () => onViewSources(message.id) : undefined),
+        [onViewSources, message.id],
     );
 
     const renderPreviewCard = useCallback(
@@ -163,6 +177,8 @@ export const AssistantMessage = memo(function AssistantMessage({
             renderPreviewCard={renderPreviewCard}
             hideActivityChrome={hideActivityChrome}
             toolCallDisplay={toolCallDisplay}
+            time={time}
+            onViewSources={handleViewSources}
         />
     );
 }, assistantMessagePropsAreEqual);

@@ -2452,6 +2452,9 @@ msgstr "アップロードに失敗しました。画像のサイズが {0} を�
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
 
+msgid "View sources"
+msgstr "ソースを表示"
+
 msgid "Set a 6-digit password to verify your identity for multi-device login."
 msgstr "マルチデバイスログインの本人確認のため、6 桁のパスワードを設定してください。"
 

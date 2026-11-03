@@ -440,6 +440,9 @@ msgstr "Feed"
 msgid "User Name should not be blank"
 msgstr "User Name should not be blank"
 
+msgid "View sources"
+msgstr "View sources"
+
 msgid "Bash"
 msgstr "Bash"
 

@@ -36,6 +36,21 @@ export function collectUserMessageTimes(events: readonly MessageStreamEvent[] | 
     return times;
 }
 
+const TURN_END = new Set(['message.completed', 'turn.completed', 'turn.failed', 'turn.cancelled']);
+
+/** When each turn's reply settled: the last end-of-text or terminal event per turn id. */
+export function collectTurnEndTimes(events: readonly MessageStreamEvent[] | undefined): Map<string, number> {
+    const times = new Map<string, number>();
+    for (const event of events ?? []) {
+        if (!TURN_END.has(event.type)) continue;
+        const data = event.data as { turnId?: unknown };
+        if (typeof data.turnId !== 'string') continue;
+        const time = Date.parse(event.meta.at);
+        if (Number.isFinite(time)) times.set(data.turnId, time);
+    }
+    return times;
+}
+
 function startOfDay(time: number): number {
     const date = new Date(time);
     return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
