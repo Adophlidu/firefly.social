@@ -33,3 +33,19 @@ export function historyNeedsResume(events: readonly MessageStreamEvent[]): boole
     }
     return pendingSignIns.size > 0;
 }
+
+// Threads this tab closed while a turn was in flight. Their cached history
+// predates that turn, so a reopen has to resume even though it reads settled.
+const leftMidTurn = new Set<string>();
+
+export function markLeftMidTurn(sessionId: string): void {
+    leftMidTurn.add(sessionId);
+}
+
+export function wasLeftMidTurn(sessionId: string): boolean {
+    return leftMidTurn.has(sessionId);
+}
+
+export function clearLeftMidTurn(sessionId: string): void {
+    leftMidTurn.delete(sessionId);
+}

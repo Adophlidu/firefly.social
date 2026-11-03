@@ -1,7 +1,7 @@
 import type { MessageStreamEvent } from 'eve/client';
 import { describe, expect, it } from 'vitest';
 
-import { historyNeedsResume } from '#/lib/historyNeedsResume.js';
+import { clearLeftMidTurn, historyNeedsResume, markLeftMidTurn, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
 
 const event = (type: string, data: Record<string, unknown> = {}) =>
     ({ type, data: { turnId: 't1', ...data }, meta: {} }) as unknown as MessageStreamEvent;
@@ -47,5 +47,16 @@ describe('historyNeedsResume', () => {
                 event('turn.completed', { turnId: 't2' }),
             ]),
         ).toBe(false);
+    });
+});
+
+describe('left mid-turn marker', () => {
+    it('remembers a thread closed mid-turn until it is cleared', () => {
+        expect(wasLeftMidTurn('s1')).toBe(false);
+        markLeftMidTurn('s1');
+        expect(wasLeftMidTurn('s1')).toBe(true);
+        expect(wasLeftMidTurn('s2')).toBe(false);
+        clearLeftMidTurn('s1');
+        expect(wasLeftMidTurn('s1')).toBe(false);
     });
 });

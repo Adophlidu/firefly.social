@@ -72,7 +72,7 @@ import {
 } from '#/lib/compactCommand.js';
 import { getComposerDraftKey } from '#/lib/composerDraft.js';
 import { historyStreamIndex, writeCachedHistory } from '#/lib/historyCache.js';
-import { historyNeedsResume } from '#/lib/historyNeedsResume.js';
+import { clearLeftMidTurn, historyNeedsResume, markLeftMidTurn, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
 import { buildHistorySnapshot } from '#/lib/historySnapshot.js';
 import {
     isEmbedded,
@@ -429,7 +429,11 @@ export function ChatSession({
     );
 
     // Read once: eve takes its resume option at mount.
-    const [shouldResume] = useState(() => initialData !== null && historyNeedsResume(initialData.events));
+    const [shouldResume] = useState(
+        () =>
+            initialData !== null &&
+            (historyNeedsResume(initialData.events) || wasLeftMidTurn(initialData.session.sessionId)),
+    );
     const agent = useEveAgent({
         host: EVE_HOST,
         headers: requestHeaders,
@@ -559,6 +563,22 @@ export function ChatSession({
     isWaitingOnInputRef.current = isWaitingOnInput;
     const pendingQuestionRef = useRef(pendingQuestion);
     pendingQuestionRef.current = pendingQuestion;
+
+    // Switching threads mid-turn leaves a cache without that turn; mark it so
+    // the reopen resumes and follows the turn instead of mounting settled.
+    const liveSessionIdRef = useRef(agent.session?.sessionId);
+    liveSessionIdRef.current = agent.session?.sessionId;
+    useEffect(
+        () => () => {
+            const id = liveSessionIdRef.current;
+            if (id && (isBusyRef.current || isWaitingOnInputRef.current)) markLeftMidTurn(id);
+        },
+        [],
+    );
+    useEffect(() => {
+        const id = agent.session?.sessionId;
+        if (id && agent.status === 'ready' && !isSendBlocked && !isWaitingOnInput) clearLeftMidTurn(id);
+    }, [agent.session?.sessionId, agent.status, isSendBlocked, isWaitingOnInput]);
 
     const lastAssistantMessage = useMemo(
         () => [...messages].reverse().find((message) => message.role === 'assistant'),
