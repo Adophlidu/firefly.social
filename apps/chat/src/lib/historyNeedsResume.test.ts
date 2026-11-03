@@ -1,11 +1,13 @@
 import type { MessageStreamEvent } from 'eve/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import type { ChatSessionHistory } from '#/lib/api.js';
 import {
     allowQuietResume,
     clearLeftMidTurn,
     historyNeedsResume,
     markLeftMidTurn,
+    trimHistoryToSettled,
     wasLeftMidTurn,
 } from '#/lib/historyNeedsResume.js';
 
@@ -114,5 +116,30 @@ describe('allowQuietResume', () => {
     it('blocks quiet resume after leaving mid-turn', () => {
         expect(allowQuietResume(false)).toBe(true);
         expect(allowQuietResume(true)).toBe(false);
+    });
+});
+
+describe('trimHistoryToSettled', () => {
+    const history = (streamIndex: number, events: MessageStreamEvent[]): ChatSessionHistory =>
+        ({ session: { sessionId: 's1' }, events, streamIndex }) as unknown as ChatSessionHistory;
+
+    it('drops a trailing open turn and rewinds the stream cursor', () => {
+        const trimmed = trimHistoryToSettled(
+            history(5, [
+                event('turn.started'),
+                event('message.appended'),
+                event('turn.completed'),
+                event('turn.started', { turnId: 't2' }),
+                event('message.appended', { turnId: 't2' }),
+            ]),
+        );
+        expect(trimmed.events).toHaveLength(3);
+        expect(trimmed.streamIndex).toBe(3);
+        expect(historyNeedsResume(trimmed.events)).toBe(false);
+    });
+
+    it('leaves a settled history unchanged', () => {
+        const settled = history(3, [event('turn.started'), event('message.appended'), event('turn.completed')]);
+        expect(trimHistoryToSettled(settled)).toBe(settled);
     });
 });

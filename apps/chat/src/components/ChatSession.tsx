@@ -475,9 +475,12 @@ export function ChatSession({
     const cacheMetaRef = useRef({ isArchived, isBookmarked, selectedModelId, latestData });
     cacheMetaRef.current = { isArchived, isBookmarked, selectedModelId, latestData };
     const cachedStreamIndexRef = useRef(initialData ? historyStreamIndex(initialData) : 0);
-    const cacheSnapshot = useCallback(() => {
+    // Cache each settled turn only. A mid-turn snapshot advances the resume
+    // cursor past the durable log and the reopen stream can hang forever.
+    useEffect(() => {
         const cursor = agent.session;
-        if (!cursor) return;
+        if (agent.status !== 'ready' || !cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
+        cachedStreamIndexRef.current = cursor.streamIndex;
         const meta = cacheMetaRef.current;
         void writeCachedHistory(
             cursor.sessionId,
@@ -494,15 +497,7 @@ export function ChatSession({
                 now: new Date().toISOString(),
             }),
         );
-        cachedStreamIndexRef.current = cursor.streamIndex;
-    }, [agent.events, agent.session, initialData]);
-    // Cache as the stream advances — including mid-turn — so a tab close still
-    // reopens with the in-flight user message and `historyNeedsResume`.
-    useEffect(() => {
-        const cursor = agent.session;
-        if (!cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
-        cacheSnapshot();
-    }, [agent.session, agent.events, cacheSnapshot]);
+    }, [agent.status, agent.session, agent.events, initialData]);
 
     // A brand-new chat (sessionId prop null) gets its id from the first stream
     // event, not from the route. Once it's known, mirror it into the URL so a
@@ -583,23 +578,18 @@ export function ChatSession({
     const pendingQuestionRef = useRef(pendingQuestion);
     pendingQuestionRef.current = pendingQuestion;
 
-    // Switching threads (or closing the tab) mid-turn: persist a mark + flush the
-    // live snapshot so reopen paints the in-flight turn and forces resume.
+    // Switching threads (or closing the tab) mid-turn: persist a mark so reopen
+    // resumes from the settled cache instead of mounting idle.
     const liveSessionIdRef = useRef(agent.session?.sessionId);
     liveSessionIdRef.current = agent.session?.sessionId;
-    const cacheSnapshotRef = useRef(cacheSnapshot);
-    cacheSnapshotRef.current = cacheSnapshot;
     useEffect(() => {
         const leaveMidTurn = () => {
             const id = liveSessionIdRef.current;
-            if (!id || !(isBusyRef.current || isWaitingOnInputRef.current)) return;
-            markLeftMidTurn(id);
-            cacheSnapshotRef.current();
+            if (id && (isBusyRef.current || isWaitingOnInputRef.current)) markLeftMidTurn(id);
         };
-        const onPageHide = () => leaveMidTurn();
-        window.addEventListener('pagehide', onPageHide);
+        window.addEventListener('pagehide', leaveMidTurn);
         return () => {
-            window.removeEventListener('pagehide', onPageHide);
+            window.removeEventListener('pagehide', leaveMidTurn);
             leaveMidTurn();
         };
     }, []);

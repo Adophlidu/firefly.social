@@ -125,16 +125,3 @@ export function isHistoryPrefix(cached: ChatSessionHistory, fresh: ChatSessionHi
     const sameAt = (index: number) => JSON.stringify(cached.events[index]) === JSON.stringify(fresh.events[index]);
     return sameAt(0) && sameAt(length - 1);
 }
-
-/**
- * Mid-turn snapshots written while streaming can outrun `/history` (which may
- * omit an in-flight turn). Prefer the cache so reopen still paints that turn.
- */
-export function shouldPreferMidTurnCache(
-    cached: ChatSessionHistory,
-    fresh: ChatSessionHistory,
-    cachedNeedsResume: boolean,
-): boolean {
-    if (isHistoryPrefix(cached, fresh)) return false;
-    return isAtLeastAsNew(cached, fresh) && cachedNeedsResume;
-}

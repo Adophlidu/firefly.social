@@ -1,11 +1,33 @@
 import { isCurrentTurnBoundaryEvent, type MessageStreamEvent } from 'eve/client';
 
+import type { ChatSessionHistory } from '#/lib/api.js';
+import { historyStreamIndex } from '#/lib/historyCache.js';
+
 const TURN_END = new Set(['turn.completed', 'turn.failed', 'turn.cancelled']);
 
 /** Survives tab close so a reopen still forces resume when the cache looks settled. */
 const LEFT_MID_TURN_STORAGE_KEY = 'firefly-chat:left-mid-turn';
 /** Drop marks older than this so a crashed tab cannot lock a thread forever. */
 const LEFT_MID_TURN_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+function scanTurnLifecycle(events: readonly MessageStreamEvent[]): {
+    lastTurnStart: number;
+    lastLifecycle: MessageStreamEvent | undefined;
+} {
+    let lastTurnStart = -1;
+    let lastLifecycle: MessageStreamEvent | undefined;
+    for (let index = 0; index < events.length; index += 1) {
+        const event = events[index]!;
+        if (event.type === 'turn.started') {
+            lastTurnStart = index;
+            lastLifecycle = event;
+        } else if (TURN_END.has(event.type) || isCurrentTurnBoundaryEvent(event)) {
+            lastLifecycle = event;
+        }
+    }
+
+    return { lastTurnStart, lastLifecycle };
+}
 
 /**
  * Whether a loaded history ends inside a turn that eve has to follow.
@@ -16,16 +38,7 @@ const LEFT_MID_TURN_TTL_MS = 7 * 24 * 60 * 60 * 1000;
  * needs no resume: the next send streams from `streamIndex`.
  */
 export function historyNeedsResume(events: readonly MessageStreamEvent[]): boolean {
-    let lastTurnStart = -1;
-    let lastLifecycle: MessageStreamEvent | undefined;
-    events.forEach((event, index) => {
-        if (event.type === 'turn.started') {
-            lastTurnStart = index;
-            lastLifecycle = event;
-        } else if (TURN_END.has(event.type) || isCurrentTurnBoundaryEvent(event)) {
-            lastLifecycle = event;
-        }
-    });
+    const { lastTurnStart, lastLifecycle } = scanTurnLifecycle(events);
     if (lastLifecycle?.type === 'turn.started') return true;
 
     // A sign-in still waiting on its callback can continue the turn after it settles.
@@ -38,6 +51,24 @@ export function historyNeedsResume(events: readonly MessageStreamEvent[]): boole
     }
 
     return pendingSignIns.size > 0;
+}
+
+/**
+ * Drop a trailing in-flight turn from a cached history.
+ *
+ * Mid-turn snapshots advance `streamIndex` into the live cursor; resuming from
+ * there can hang (follow waits on a cursor the durable log never passes). The
+ * reopen path needs the last settled prefix + `leftMidTurn` so eve continues
+ * from a real durable position.
+ */
+export function trimHistoryToSettled(history: ChatSessionHistory): ChatSessionHistory {
+    const { lastTurnStart, lastLifecycle } = scanTurnLifecycle(history.events);
+    if (lastLifecycle?.type !== 'turn.started' || lastTurnStart < 0) return history;
+
+    const events = history.events.slice(0, lastTurnStart);
+    const dropped = history.events.length - events.length;
+    const streamIndex = Math.max(0, historyStreamIndex(history) - dropped);
+    return { ...history, events, streamIndex };
 }
 
 // Same-tab switches read the Set; tab close + reopen reads localStorage.
