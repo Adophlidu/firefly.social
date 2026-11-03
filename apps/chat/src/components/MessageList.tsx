@@ -156,14 +156,23 @@ export const MessageList = memo(function MessageList({
     const [flashMessage, setFlashMessage] = useState<{ id: string; nonce: number } | null>(null);
     // Message whose links the sources panel lists.
     // Scoped to the session so switching threads never resurfaces it.
-    const [sourcesView, setSourcesView] = useState<{ messageId: string; sessionId: string | null } | null>(null);
+    // Kept through the drawer's exit transition so the list doesn't empty mid-slide.
+    const [sourcesView, setSourcesView] = useState<{
+        messageId: string;
+        sessionId: string | null;
+        open: boolean;
+    } | null>(null);
     const handleViewSources = useCallback(
         (messageId: string) => {
-            setSourcesView({ messageId, sessionId });
+            setSourcesView({ messageId, sessionId, open: true });
         },
         [sessionId],
     );
-    const closeSources = useCallback(() => setSourcesView(null), []);
+    const closeSources = useCallback(
+        () => setSourcesView((current) => (current ? { ...current, open: false } : current)),
+        [],
+    );
+    const clearSources = useCallback(() => setSourcesView(null), []);
     const userTurnsRef = useRef(userTurns);
     userTurnsRef.current = userTurns;
 
@@ -545,15 +554,14 @@ export const MessageList = memo(function MessageList({
             {showQuickNav ? (
                 <MessageQuickNav turns={userTurns} activeIndex={clampedActiveIndex} onJump={handleJumpToTurn} />
             ) : null}
-            {sources.length > 0 ? (
-                <MessageSourcesPanel
-                    sources={sources}
-                    title={t`Sources`}
-                    closeLabel={t`Close`}
-                    onClose={closeSources}
-                    className="absolute bottom-3 right-0 top-0 z-30 w-[360px] max-w-full"
-                />
-            ) : null}
+            <MessageSourcesPanel
+                open={!!sourcesView?.open && sources.length > 0}
+                sources={sources}
+                title={t`Sources`}
+                closeLabel={t`Close`}
+                onClose={closeSources}
+                onExited={clearSources}
+            />
             {enableScrollToBottom && !isFollowingBottom ? (
                 <IconButton
                     icon={ArrowDownIcon}
