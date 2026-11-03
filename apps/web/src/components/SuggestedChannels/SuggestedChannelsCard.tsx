@@ -29,7 +29,7 @@ function SuggestedChannelItem({ channel, index }: { channel: Channel; index: num
         <ChannelTippy channel={channel}>
             <Link
                 data-chip-index={index}
-                className="inline-flex h-6 items-center gap-1 rounded-full bg-lightBottom px-3 dark:bg-primaryBottom"
+                className="inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-full bg-lightBottom px-3 dark:bg-primaryBottom"
                 href={getChannelUrl(channel)}
             >
                 <Avatar className="rounded-full" src={channel.imageUrl} size={15} alt={channel.name} />
