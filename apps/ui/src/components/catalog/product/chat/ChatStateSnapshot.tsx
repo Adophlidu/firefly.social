@@ -122,6 +122,8 @@ export const ChatStateSnapshotDemo = memo(function ChatStateSnapshotDemo({
     const lastMessage = snapshot.messages.at(-1);
     const streamFailure = resolveStreamFailure(snapshot.status, snapshot.error, lastMessage);
     const thinkingPlacement = streamFailure ? null : resolveThinkingPlacement(snapshot.status, snapshot.messages);
+    const failureInReply =
+        streamFailure !== null && lastMessage?.role === 'assistant' && hasVisibleContent(lastMessage);
     const busy = isComposerSendBlocked(snapshot.status, lastMessage);
 
     return (
@@ -174,13 +176,14 @@ export const ChatStateSnapshotDemo = memo(function ChatStateSnapshotDemo({
                                     onFeedback={noop}
                                     onSendFollowup={isLatest && snapshot.showFollowups ? noop : undefined}
                                     followupSuggestions={snapshot.showFollowups ? FOLLOWUPS : []}
+                                    failure={isLatest && failureInReply ? streamFailure : null}
                                 />
                                 {showThinkingAfter ? <ThinkingIndicator /> : null}
                             </Fragment>
                         );
                     })}
                     {thinkingPlacement?.afterIndex === -1 ? <ThinkingIndicator /> : null}
-                    {streamFailure ? <TurnFailureNotice failure={streamFailure} /> : null}
+                    {streamFailure && !failureInReply ? <TurnFailureNotice failure={streamFailure} /> : null}
                 </div>
                 <div className="mx-auto w-full max-w-2xl px-4 pb-4">
                     <SnapshotComposer busy={busy} />

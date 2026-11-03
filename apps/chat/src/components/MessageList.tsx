@@ -192,7 +192,10 @@ export const MessageList = memo(function MessageList({
     }, []);
 
     const lastMessage = messages.at(-1);
-    const streamFailure = resolveStreamFailure(status, error, lastMessage);
+    const streamFailure = useMemo(() => resolveStreamFailure(status, error, lastMessage), [status, error, lastMessage]);
+    // Pinned inside the latest reply when it rendered, so it sits above that reply's actions.
+    const failureInReply =
+        streamFailure !== null && lastMessage?.role === 'assistant' && hasVisibleContent(lastMessage);
     const thinkingPlacement = streamFailure ? null : resolveThinkingPlacementAfterClear(status, messages);
     const showThinking = thinkingPlacement !== null;
 
@@ -528,6 +531,7 @@ export const MessageList = memo(function MessageList({
                                         hideActivityChrome={hideActivityChrome}
                                         time={replyTime(turnId)}
                                         onViewSources={handleViewSources}
+                                        failure={isLatest && failureInReply ? streamFailure : null}
                                     />
                                 </div>
                                 {showThinkingAfter ? <ThinkingIndicator /> : null}
@@ -535,7 +539,7 @@ export const MessageList = memo(function MessageList({
                         );
                     })}
                     {thinkingPlacement?.afterIndex === -1 ? <ThinkingIndicator /> : null}
-                    {streamFailure ? <TurnFailureNotice failure={streamFailure} /> : null}
+                    {streamFailure && !failureInReply ? <TurnFailureNotice failure={streamFailure} /> : null}
                     {quoteFlash ? (
                         <div
                             key={quoteFlash.id}

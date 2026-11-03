@@ -18,7 +18,9 @@ import { isQuestionInputPart } from '#/resolveInputAnswer.js';
 import { citationTurnsFromParts, rewriteSearchCitations } from '#/searchCitations.js';
 import { ToolCallCard } from '#/ToolCallCard.js';
 import { ToolFeedbackWindow } from '#/ToolFeedbackWindow.js';
+import type { StreamFailure } from '#/turnActivity.js';
 import { TurnActivityGroupRow, TurnActivityRow } from '#/TurnActivityGroup.js';
+import { TurnFailureNotice } from '#/TurnFailureNotice.js';
 import {
     type ActivityGroup,
     buildTurnTimeline,
@@ -74,6 +76,8 @@ export interface AssistantMessageProps {
     time?: { label: string; dateTime: string };
     /** Opens the host's sources panel. The ⋯ menu offers it only when the reply has links. */
     onViewSources?: (sources: readonly MessageSource[]) => void;
+    /** Why this turn failed; shown under the reply body, above the actions. Hides follow-ups. */
+    failure?: StreamFailure | null;
 }
 
 function workedParts(items: readonly WorkedItem[]): ChatMessagePart[] {
@@ -113,7 +117,8 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.toolCallDisplay !== next.toolCallDisplay ||
         prev.time?.label !== next.time?.label ||
         prev.time?.dateTime !== next.time?.dateTime ||
-        prev.onViewSources !== next.onViewSources
+        prev.onViewSources !== next.onViewSources ||
+        prev.failure !== next.failure
     ) {
         return false;
     }
@@ -161,6 +166,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     toolCallDisplay = 'expanded',
     time,
     onViewSources,
+    failure = null,
 }: AssistantMessageProps) {
     const { t } = useLingui();
     const isStreaming = message.metadata?.status === 'streaming';
@@ -376,6 +382,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             <div className="flex flex-col gap-4">
                 {renderTimeline()}
                 {!previewCardPlaced ? previewCard : null}
+                {failure ? <TurnFailureNotice failure={failure} /> : null}
             </div>
             {!isStreaming ? (
                 <MessageActions
@@ -413,7 +420,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                     className="-ml-1.5 mt-4"
                 />
             ) : null}
-            {!isStreaming && onSendFollowup ? (
+            {!isStreaming && !failure && onSendFollowup ? (
                 <FollowupSuggestions suggestions={followupSuggestions} onSelect={onSendFollowup} className="mt-3" />
             ) : null}
         </div>

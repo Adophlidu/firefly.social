@@ -5,6 +5,7 @@ import { AssistantMessage as UiAssistantMessage } from '@dimensiondev/ui/Assista
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensiondev/ui/chatToolTypes';
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { parseSandboxPreviewPayload } from '@dimensiondev/ui/sandboxPreview';
+import type { StreamFailure } from '@dimensiondev/ui/turnActivity';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
@@ -47,6 +48,8 @@ interface AssistantMessageProps {
     time?: { label: string; dateTime: string };
     /** Opens the sources panel for this message. */
     onViewSources?: (messageId: string) => void;
+    /** Why this turn failed; rendered inside the reply above its actions. */
+    failure?: StreamFailure | null;
 }
 
 function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: AssistantMessageProps): boolean {
@@ -67,7 +70,8 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.hideActivityChrome !== next.hideActivityChrome ||
         prev.time?.label !== next.time?.label ||
         prev.time?.dateTime !== next.time?.dateTime ||
-        prev.onViewSources !== next.onViewSources
+        prev.onViewSources !== next.onViewSources ||
+        prev.failure !== next.failure
     ) {
         return false;
     }
@@ -97,13 +101,14 @@ export const AssistantMessage = memo(function AssistantMessage({
     hideActivityChrome = false,
     time,
     onViewSources,
+    failure = null,
 }: AssistantMessageProps) {
     const isStreaming = message.metadata?.status === 'streaming';
     const { followupSuggestions: showFollowups, toolCallDisplay } = useChatPreferences();
     const followupSuggestions = useFollowupSuggestions(
         sessionId,
         message.id,
-        showFollowups && interactive && !isStreaming && !!onSendFollowup,
+        showFollowups && interactive && !isStreaming && !failure && !!onSendFollowup,
     );
 
     const turnId = message.metadata?.turnId;
@@ -179,6 +184,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             toolCallDisplay={toolCallDisplay}
             time={time}
             onViewSources={handleViewSources}
+            failure={failure}
         />
     );
 }, assistantMessagePropsAreEqual);
