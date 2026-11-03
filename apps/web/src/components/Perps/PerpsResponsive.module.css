@@ -111,6 +111,11 @@
     color: rgb(var(--color-main));
 }
 
+/* AskChatButton sets `size-8`; the labelled pill must size to its content. */
+.marketAskAi .marketAskAiButton {
+    width: auto;
+}
+
 .marketAskAiButton:hover {
     background: var(--color-light-bg);
 }
