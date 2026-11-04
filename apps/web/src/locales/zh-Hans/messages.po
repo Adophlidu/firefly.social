@@ -3606,7 +3606,7 @@ msgid "Share From"
 msgstr "分享自"
 
 msgid "Reload"
-msgstr "重新生成"
+msgstr "重新加载"
 
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
@@ -6793,7 +6793,7 @@ msgid "Signed in successfully"
 msgstr "登录成功"
 
 msgid "Already signed in before?"
-msgstr "曾成功登录？"
+msgstr "已登录过？"
 
 msgid "Hidden owner."
 msgstr "隐蔽的所有者。"
@@ -7140,7 +7140,7 @@ msgid "Get Feed"
 msgstr "获取动态"
 
 msgid "Connecting Wallets"
-msgstr "钱包连接"
+msgstr "连接钱包"
 
 msgid "Manage"
 msgstr "管理"

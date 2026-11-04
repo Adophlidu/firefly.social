@@ -6793,7 +6793,7 @@ msgid "Signed in successfully"
 msgstr "登入成功"
 
 msgid "Already signed in before?"
-msgstr "曾成功登入？"
+msgstr "已登入過？"
 
 msgid "Hidden owner."
 msgstr "隱藏的擁有者。"
@@ -7140,7 +7140,7 @@ msgid "Get Feed"
 msgstr "取得動態"
 
 msgid "Connecting Wallets"
-msgstr "錢包連接"
+msgstr "連接錢包"
 
 msgid "Manage"
 msgstr "管理"

@@ -1797,7 +1797,7 @@ msgid "Order remains open until filled or canceled."
 msgstr "订单将持续有效，直至完全成交或取消。"
 
 msgid "Connecting Wallets"
-msgstr "钱包连接"
+msgstr "连接钱包"
 
 msgid "Bridged"
 msgstr "已跨链"
