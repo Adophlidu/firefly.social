@@ -580,7 +580,8 @@ export const MessageList = memo(function MessageList({
                     icon={ArrowDownIcon}
                     label={t`Scroll to bottom`}
                     shape="circle"
-                    className="absolute bottom-3 left-1/2 z-20 -translate-x-1/2 border border-line bg-primaryBottom text-main shadow-popover"
+                    // lightBg is translucent in dark mode; tint over the opaque fill instead of replacing it
+                    className="absolute bottom-3 left-1/2 z-20 -translate-x-1/2 border border-line bg-primaryBottom text-main shadow-popover hover:bg-primaryBottom hover:bg-[linear-gradient(var(--color-light-bg),var(--color-light-bg))] active:bg-primaryBottom active:bg-[linear-gradient(var(--color-light-bg),var(--color-light-bg))]"
                     onClick={scrollToBottom}
                 />
             ) : null}
