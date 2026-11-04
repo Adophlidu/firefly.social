@@ -24,10 +24,9 @@ export function usePredictionProfileData({ platform, address, fallbackInfo }: Op
         source,
         profileId,
     } = useMemo(() => {
-        if (!socialProfile || (!socialProfile.account && !!fallbackInfo?.name))
-            return { name: undefined, avatar: undefined };
+        if (!socialProfile) return { name: undefined, avatar: undefined };
 
-        return extractFallbackInfo(socialProfile, [
+        const info = extractFallbackInfo(socialProfile, [
             Source.Firefly,
             Source.Twitter,
             Source.Lens,
@@ -35,6 +34,12 @@ export function usePredictionProfileData({ platform, address, fallbackInfo }: Op
             Source.Bsky,
             Source.Wallet,
         ]);
+
+        // Without a Firefly account, the platform name and avatar win over the linked profile's,
+        // but source and profileId still identify who the Follow button targets.
+        if (!socialProfile.account && fallbackInfo?.name) return { ...info, name: undefined, avatar: undefined };
+
+        return info;
     }, [socialProfile, fallbackInfo?.name]);
 
     return {
