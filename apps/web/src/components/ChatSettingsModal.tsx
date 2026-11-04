@@ -1,5 +1,6 @@
 'use client';
 
+import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { Locale, type ThemeMode } from '@dimensiondev/enums';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { useInterval } from '@dimensiondev/hooks/useInterval';
@@ -676,7 +677,8 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
             id: 'customize',
             label: t`Customize`,
             items: [
-                { id: 'skills', icon: DocumentTextIcon, label: t`Skills` },
+                // Skills is hidden in production until it's ready to ship.
+                ...(IS_PRODUCTION ? [] : [{ id: 'skills', icon: DocumentTextIcon, label: t`Skills` } as const]),
                 { id: 'connections', icon: LinkIcon, label: t`Connections` },
             ],
         },
