@@ -9,6 +9,7 @@ import { lens, lensTestnet, robinhood } from 'viem/chains';
 
 import { solanaAdapter, solanaNetworks } from '#/configs/solanaClient.js';
 import { wagmiAdapter, wagmiNetworks } from '#/configs/wagmiClient.js';
+import { keepEvmNamespaceFirst } from '#/configs/walletConnectEvmNamespace.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { WalletId } from '#/constants/reown.js';
 
@@ -51,4 +52,11 @@ export const appkit = createAppKit({
         [lensTestnet.id]: `${CHAIN_ICON_BASE_URL}/lens.png`,
         [robinhood.id]: `${CHAIN_ICON_BASE_URL}/robinhood.png`,
     },
+});
+
+// createAppKit() already initializes the WalletConnect UniversalProvider (it
+// syncs the stored session on init), so this await adds nothing; the helper
+// explains why the namespace order matters.
+void appkit.getUniversalProvider().then((provider) => {
+    if (provider) keepEvmNamespaceFirst(provider);
 });
