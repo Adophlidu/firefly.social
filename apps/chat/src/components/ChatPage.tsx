@@ -51,9 +51,9 @@ interface LoadedSession {
  * are read once at mount (see firefly_agent's doc/api.md), so they must be
  * ready before that mount happens. `ChatSession` still remounts on a
  * `sessionId` change (a stable per-conversation key is the supported way to
- * switch threads), but `loaded` only swaps to the new pair once its fetch
- * resolves — so the previous conversation keeps rendering right up to the
- * atomic swap instead of the whole page dropping to a bare spinner.
+ * switch threads), and `loaded` only swaps to the new pair once its history
+ * is ready. Meanwhile the previous conversation fades out and, if the new one
+ * is still loading (not cached), a spinner holds until it fades in.
  *
  * A thread opened before mounts live from its cached history. The fresh
  * `/history` then refreshes metadata, and remounts the session when it no
@@ -183,29 +183,42 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
         };
     }, [sessionId]);
 
-    // Crossfade between threads: keep the old thread mounted while it fades out,
-    // then mount the new one, which plays `chat-thread-fade-in`. Updates within a thread pass through.
-    const [shown, setShown] = useState(loaded);
+    // `loaded` for the thread in the URL, or null while it is still loading. A blank
+    // chat whose adopted id the URL now mirrors is still current.
+    const isLoadedCurrent =
+        !!loaded &&
+        (loaded.sessionId === sessionId ||
+            (loaded.sessionId === null && !!sessionId && sessionId === adoptedSessionIdRef.current));
+    const target = isLoadedCurrent ? loaded : null;
+
+    // Switching threads fades the old one out right away. A thread that is ready by
+    // then (e.g. cached) mounts with `chat-thread-fade-in`; otherwise a spinner holds
+    // until it loads, then it fades in. Updates within a thread pass through.
+    const [shown, setShown] = useState(target);
     const [isFadingIn, setIsFadingIn] = useState(false);
-    const loadedRef = useRef(loaded);
-    loadedRef.current = loaded;
-    const isSwitching = !!shown && !!loaded && shown.sessionId !== loaded.sessionId;
-    if (!isSwitching && shown !== loaded) setShown(loaded);
+    const targetRef = useRef(target);
+    targetRef.current = target;
+    const isSameThread = !!shown && !!target && shown.sessionId === target.sessionId;
+    const isSwitching = !!shown && !isSameThread;
+    if (isSameThread && shown !== target) setShown(target);
+    if (!shown && target) {
+        setShown(target);
+        setIsFadingIn(true);
+    }
     useEffect(() => {
         if (!isSwitching) return;
         const timer = window.setTimeout(() => {
-            setShown(loadedRef.current);
-            setIsFadingIn(true);
+            const next = targetRef.current;
+            setShown(next);
+            if (next) setIsFadingIn(true);
         }, THREAD_FADE_MS);
         return () => window.clearTimeout(timer);
     }, [isSwitching]);
-    // Only the mount that ends a switch fades in, not a first load or a same-thread remount.
     useEffect(() => {
         if (!isFadingIn) return;
         const timer = window.setTimeout(() => setIsFadingIn(false), THREAD_FADE_MS);
         return () => window.clearTimeout(timer);
     }, [isFadingIn]);
-    const visible = isSwitching ? shown : loaded;
 
     return (
         <div className="chat-shell relative h-dvh w-full bg-primaryBottom">
@@ -217,17 +230,17 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
                         LinkComponent={Link}
                     />
                 </div>
-            ) : visible ? (
+            ) : shown ? (
                 <ChatSession
                     key={
-                        visible.sessionId
-                            ? `${visible.sessionId}${visible.replaced ? ':replaced' : ''}`
+                        shown.sessionId
+                            ? `${shown.sessionId}${shown.replaced ? ':replaced' : ''}`
                             : `new-${blankChatNonce}`
                     }
-                    sessionId={visible.sessionId}
-                    initialData={visible.history}
-                    latestData={visible.latest ?? null}
-                    isHistoryUnconfirmed={visible.unconfirmed === true}
+                    sessionId={shown.sessionId}
+                    initialData={shown.history}
+                    latestData={shown.latest ?? null}
+                    isHistoryUnconfirmed={shown.unconfirmed === true}
                     initialEmbedded={embedded}
                     onResetBlankChat={() => setBlankChatNonce((n) => n + 1)}
                     onSessionAssigned={(id) => {
@@ -241,7 +254,7 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
                     })}
                 />
             ) : (
-                <div className="flex size-full items-center justify-center">
+                <div className="flex size-full animate-[chat-thread-fade-in_150ms_ease-out] items-center justify-center motion-reduce:animate-none">
                     <LoadingIcon size="lg" className="text-second" />
                 </div>
             )}
