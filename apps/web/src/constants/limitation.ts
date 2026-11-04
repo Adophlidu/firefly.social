@@ -32,7 +32,7 @@ export const MAX_CHAR_SIZE_PRO_PER_POST: Limitation = {
 };
 
 export const MAX_IMAGE_SIZE_PER_POST: Limitation = {
-    [Source.Farcaster]: 2,
+    [Source.Farcaster]: 4,
     [Source.Lens]: 20,
     [Source.Twitter]: 4,
     [Source.Bsky]: 4,
@@ -60,7 +60,7 @@ export const MAX_VIDEO_SIZE_PRO_PER_POST: Limitation = {
 };
 
 export const MAX_GIF_SIZE_PER_POST: Limitation = {
-    [Source.Farcaster]: 2,
+    [Source.Farcaster]: 4,
     [Source.Lens]: 20,
     [Source.Twitter]: 4,
     [Source.Bsky]: 1,

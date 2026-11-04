@@ -304,6 +304,9 @@ msgstr "Consejo ya no marcado como me gusta."
 msgid "FAILED THREAD POST"
 msgstr "PUBLICACIÓN DE HILO FALLIDA"
 
+msgid "Only up to {maxImageCount} images can be chosen."
+msgstr "Solo se pueden seleccionar hasta {maxImageCount} imágenes."
+
 msgid "Show assets < 1 USD"
 msgstr "Mostrar activos < 1 USD"
 
@@ -1449,9 +1452,6 @@ msgstr "Republicar en X"
 
 msgid "Show Less"
 msgstr "Mostrar Menos"
-
-msgid "Only up to 2 images can be chosen."
-msgstr "Solo se pueden seleccionar hasta 2 imágenes."
 
 msgid "Failed to delete"
 msgstr "No se pudo eliminar"

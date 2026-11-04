@@ -21,6 +21,7 @@ import { SessionExpiredError } from '#/constants/error.js';
 import { closeComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueErrorMessage, enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { getCurrentPostImageLimits } from '#/helpers/getCurrentPostImageLimits.js';
 import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
@@ -112,8 +113,11 @@ export function PostByItem({ source, disabled = false, reason }: PostByItemProps
                 className="w-full shrink-0"
                 disabled={signInDisabled}
                 onClick={async () => {
-                    if (source === Source.Farcaster && images.length > 2) {
-                        enqueueErrorMessage(<Trans>Only up to 2 images can be chosen.</Trans>, { noReport: true });
+                    const maxImageCount = getCurrentPostImageLimits(type, availableSources);
+                    if (source === Source.Farcaster && images.length > maxImageCount) {
+                        enqueueErrorMessage(<Trans>Only up to {maxImageCount} images can be chosen.</Trans>, {
+                            noReport: true,
+                        });
                         return;
                     }
 

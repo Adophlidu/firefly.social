@@ -300,6 +300,9 @@ msgstr "取消按赞成功。"
 msgid "FAILED THREAD POST"
 msgstr "發佈貼文串失敗"
 
+msgid "Only up to {maxImageCount} images can be chosen."
+msgstr "最多可選擇 {maxImageCount} 張圖片。"
+
 msgid "Show assets < 1 USD"
 msgstr "顯示少於 1 美元的資產"
 
@@ -1439,9 +1442,6 @@ msgstr "在 X 上轉發"
 
 msgid "Show Less"
 msgstr "折疊"
-
-msgid "Only up to 2 images can be chosen."
-msgstr "最多可選擇 2 張圖片。"
 
 msgid "Failed to delete"
 msgstr "刪除失敗"

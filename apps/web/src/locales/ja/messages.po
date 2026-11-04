@@ -300,6 +300,9 @@ msgstr "いいねを取り消しました。"
 msgid "FAILED THREAD POST"
 msgstr "スレッド投稿に失敗しました"
 
+msgid "Only up to {maxImageCount} images can be chosen."
+msgstr "画像は最大 {maxImageCount} 枚まで選択できます。"
+
 msgid "Show assets < 1 USD"
 msgstr "1 USD 未満の資産を表示"
 
@@ -1439,9 +1442,6 @@ msgstr "Xでリポスト"
 
 msgid "Show Less"
 msgstr "表示を減らす"
-
-msgid "Only up to 2 images can be chosen."
-msgstr "画像は最大 2 枚まで選択できます。"
 
 msgid "Failed to delete"
 msgstr "削除に失敗しました"
