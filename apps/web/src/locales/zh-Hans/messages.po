@@ -1996,6 +1996,9 @@ msgstr "密码不能是连续或重复的数字。请重试。"
 msgid "Manage shared chats"
 msgstr "管理已分享的聊天"
 
+msgid "{claimed} credits"
+msgstr "{claimed} 额度"
+
 msgid "Search skills"
 msgstr "搜索技能"
 
@@ -5714,6 +5717,9 @@ msgstr "解锁 {0}"
 
 msgid "Cover background"
 msgstr "封面背景"
+
+msgid "Credits from your redeemed invite codes and grants."
+msgstr "来自已兑换邀请码和平台发放的额度。"
 
 msgid "Handle a {method} request"
 msgstr "处理 {method} 请求"

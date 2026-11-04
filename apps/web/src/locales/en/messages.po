@@ -2006,6 +2006,9 @@ msgstr "Password cannot be a sequence or repeated digits. Please try again."
 msgid "Manage shared chats"
 msgstr "Manage shared chats"
 
+msgid "{claimed} credits"
+msgstr "{claimed} credits"
+
 msgid "Search skills"
 msgstr "Search skills"
 
@@ -5751,6 +5754,9 @@ msgstr "Unlock {0}"
 
 msgid "Cover background"
 msgstr "Cover background"
+
+msgid "Credits from your redeemed invite codes and grants."
+msgstr "Credits from your redeemed invite codes and grants."
 
 msgid "Handle a {method} request"
 msgstr "Handle a {method} request"

@@ -1996,6 +1996,9 @@ msgstr "비밀번호는 연속되거나 반복된 숫자일 수 없습니다. �
 msgid "Manage shared chats"
 msgstr "공유된 채팅 관리"
 
+msgid "{claimed} credits"
+msgstr "{claimed} 크레딧"
+
 msgid "Search skills"
 msgstr "스킬 검색"
 
@@ -5714,6 +5717,9 @@ msgstr "{0} 잠금 해제"
 
 msgid "Cover background"
 msgstr "커버 배경"
+
+msgid "Credits from your redeemed invite codes and grants."
+msgstr "사용한 초대 코드와 지급으로 받은 크레딧입니다."
 
 msgid "Handle a {method} request"
 msgstr "{method} 요청 처리"

@@ -84,34 +84,55 @@ type ClearChatsAction = 'archive' | 'delete';
 const navItemClassName =
     'flex h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-left text-medium font-medium text-main hover:bg-lightBg';
 
+/** Credit amounts are decimal integer strings; format them as BigInt so large values keep precision. */
+function formatCredits(value: string, locale: string) {
+    try {
+        return BigInt(value).toLocaleString(locale);
+    } catch {
+        return value;
+    }
+}
+
 const QuotaUsage = memo(function QuotaUsage({ quota }: { quota: AiQuota }) {
+    const { i18n } = useLingui();
     const { usedPercent, limitReached } = resolveAiQuotaUsage(quota);
+    const claimed = formatCredits(quota.totalCredits, i18n.locale);
 
     return (
-        <ChatSettingsRow
-            label={<Trans>Used</Trans>}
-            description={
-                limitReached ? <Trans>Usage limit reached. Redeem an invite code to keep chatting.</Trans> : null
-            }
-        >
-            <div className="flex items-center gap-3">
-                <div
-                    role="progressbar"
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={usedPercent}
-                    className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-line sm:block"
-                >
-                    <div
-                        className={cn('h-full rounded-full', limitReached ? 'bg-danger' : 'bg-main')}
-                        style={{ width: `${usedPercent}%` }}
-                    />
-                </div>
-                <span className={cn('w-10 text-right text-medium', limitReached ? 'text-danger' : 'text-second')}>
-                    {usedPercent}%
+        <>
+            <ChatSettingsRow
+                label={<Trans>Claimed</Trans>}
+                description={<Trans>Credits from your redeemed invite codes and grants.</Trans>}
+            >
+                <span className="text-medium font-bold text-main">
+                    <Trans>{claimed} credits</Trans>
                 </span>
-            </div>
-        </ChatSettingsRow>
+            </ChatSettingsRow>
+            <ChatSettingsRow
+                label={<Trans>Used</Trans>}
+                description={
+                    limitReached ? <Trans>Usage limit reached. Redeem an invite code to keep chatting.</Trans> : null
+                }
+            >
+                <div className="flex items-center gap-3">
+                    <div
+                        role="progressbar"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={usedPercent}
+                        className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-line sm:block"
+                    >
+                        <div
+                            className={cn('h-full rounded-full', limitReached ? 'bg-danger' : 'bg-main')}
+                            style={{ width: `${usedPercent}%` }}
+                        />
+                    </div>
+                    <span className={cn('w-10 text-right text-medium', limitReached ? 'text-danger' : 'text-second')}>
+                        {usedPercent}%
+                    </span>
+                </div>
+            </ChatSettingsRow>
+        </>
     );
 });
 

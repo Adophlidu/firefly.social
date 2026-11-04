@@ -2007,6 +2007,9 @@ msgstr "La contraseña no puede ser una secuencia o dígitos repetidos. Por favo
 msgid "Manage shared chats"
 msgstr "Gestionar chats compartidos"
 
+msgid "{claimed} credits"
+msgstr "{claimed} créditos"
+
 msgid "Search skills"
 msgstr "Buscar habilidades"
 
@@ -5752,6 +5755,9 @@ msgstr "Desbloquear {0}"
 
 msgid "Cover background"
 msgstr "Fondo de portada"
+
+msgid "Credits from your redeemed invite codes and grants."
+msgstr "Créditos de tus códigos de invitación canjeados y asignaciones."
 
 msgid "Handle a {method} request"
 msgstr "Atender una solicitud {method}"

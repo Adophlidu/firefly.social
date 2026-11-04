@@ -1996,6 +1996,9 @@ msgstr "パスワードは連続または繰り返しの数字にできません
 msgid "Manage shared chats"
 msgstr "共有されたチャットを管理"
 
+msgid "{claimed} credits"
+msgstr "{claimed} クレジット"
+
 msgid "Search skills"
 msgstr "スキルを検索"
 
@@ -5714,6 +5717,9 @@ msgstr "{0} をロック解除"
 
 msgid "Cover background"
 msgstr "カバー背景"
+
+msgid "Credits from your redeemed invite codes and grants."
+msgstr "引き換えた招待コードと付与によるクレジットです。"
 
 msgid "Handle a {method} request"
 msgstr "{method} リクエストを処理"
