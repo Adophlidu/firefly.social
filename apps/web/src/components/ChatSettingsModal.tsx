@@ -94,9 +94,9 @@ function formatCredits(value: string, locale: string) {
 }
 
 const QuotaUsage = memo(function QuotaUsage({ quota }: { quota: AiQuota }) {
-    const { i18n } = useLingui();
+    const locale = useLocale();
     const { usedPercent, limitReached } = resolveAiQuotaUsage(quota);
-    const claimed = formatCredits(quota.totalCredits, i18n.locale);
+    const claimed = formatCredits(quota.totalCredits, locale);
 
     return (
         <>
