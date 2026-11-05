@@ -1984,6 +1984,9 @@ msgstr "トランザクションハッシュ"
 msgid "Suggested answers"
 msgstr "おすすめの回答"
 
+msgid "Continue with Apple"
+msgstr "Appleで続ける"
+
 msgid "My Wallets"
 msgstr "マイウォレット"
 
@@ -2420,6 +2423,9 @@ msgstr "フィード"
 
 msgid "Search article"
 msgstr "記事を検索"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Fireflyにログインまたは登録"
 
 msgid "Switch Done!"
 msgstr "切り替え完了！"
@@ -4309,6 +4315,9 @@ msgstr "OKX リクエスト"
 msgid "We've detected logins available for sync."
 msgstr "同期可能なログインが検出されました。"
 
+msgid "More sign-in options"
+msgstr "その他のログイン方法"
+
 msgid "Contract"
 msgstr "コントラクト"
 
@@ -5374,6 +5383,9 @@ msgstr "チェーンフィルター"
 msgid "Post with link"
 msgstr "リンク付きで投稿"
 
+msgid "Continue with Google"
+msgstr "Googleで続ける"
+
 msgid "Position"
 msgstr "ポジション"
 
@@ -6056,6 +6068,9 @@ msgstr "すべてクリア"
 msgid "Get Following"
 msgstr "フォロー中を取得"
 
+msgid "Continue with Email"
+msgstr "メールで続ける"
+
 msgid "Failed to download image. Please try again later."
 msgstr "画像のダウンロードに失敗しました。後でもう一度お試しください。"
 
@@ -6125,6 +6140,9 @@ msgstr "{name}への接続に失敗しました"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "このウォレットは侵害されたとフラグが付けられています。信頼したり操作したりしないでください。取引や機密情報の共有を避けてください。安全に！"
+
+msgid "Scan with Firefly App"
+msgstr "Firefly アプリでスキャン"
 
 msgid "Sold"
 msgstr "売却済み"
@@ -6406,6 +6424,9 @@ msgstr "オンチェーンでの活動を見せて"
 
 msgid "Failed to unhide token. {message}"
 msgstr "トークンの非表示を解除できませんでした。{message}"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "Web3の最新動向をチェックして、会話に参加しよう"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "ウェブサイトは {maxWebsiteSize} 文字以内にしてください"

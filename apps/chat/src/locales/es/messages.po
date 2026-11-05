@@ -522,6 +522,9 @@ msgstr "Mensaje no compatible"
 msgid "Suggested answers"
 msgstr "Respuestas sugeridas"
 
+msgid "Continue with Apple"
+msgstr "Continuar con Apple"
+
 msgid "Show me a few recent casts from the Base channel."
 msgstr "Muéstrame algunos casts recientes del canal de Base."
 
@@ -554,6 +557,9 @@ msgstr "Editando 1 archivo"
 
 msgid "Which ETH staking pools have the highest and most stable 30-day average APY?"
 msgstr "¿Qué pools de staking de ETH tienen el APY medio a 30 días más alto y estable?"
+
+msgid "or"
+msgstr "o"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Haciendo {etherscanCount} solicitudes a Etherscan"
@@ -630,6 +636,9 @@ msgstr "No hay datos disponibles para mostrar."
 
 msgid "Feed"
 msgstr "Noticias"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Inicia sesión o regístrate en Firefly"
 
 msgid "Research a token"
 msgstr "Investigar un token"
@@ -1120,6 +1129,9 @@ msgstr "Esta cuenta no está disponible."
 msgid "OKX Request"
 msgstr "Solicitud de OKX"
 
+msgid "More sign-in options"
+msgstr "Más opciones de inicio de sesión"
+
 msgid "You can attach up to 10 files."
 msgstr "Puedes adjuntar hasta 10 archivos."
 
@@ -1360,6 +1372,9 @@ msgstr "Los que más ganan en Polymarket este mes"
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "Los 10 protocolos DeFi con más valor bloqueado ahora mismo."
 
+msgid "Continue with Google"
+msgstr "Continuar con Google"
+
 msgid "No one can reply"
 msgstr "Nadie puede responder"
 
@@ -1536,6 +1551,9 @@ msgstr "Nombre para mostrar no debe estar vacío"
 msgid "Get Following"
 msgstr "Obtener seguidos"
 
+msgid "Continue with Email"
+msgstr "Continuar con correo electrónico"
+
 msgid "File name"
 msgstr "Nombre del archivo"
 
@@ -1544,6 +1562,9 @@ msgstr "Web3, resuelto."
 
 msgid "Updating todos {count} times"
 msgstr "Actualizando tareas {count} veces"
+
+msgid "Scan with Firefly App"
+msgstr "Escanear con la app de Firefly"
 
 msgid "Wallet"
 msgstr "Billetera"
@@ -1623,6 +1644,9 @@ msgstr "Buscar mercados"
 
 msgid "Load Skill"
 msgstr "Cargar habilidad"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "Descubre lo que pasa en Web3 y únete a la conversación"
 
 msgid "Nothing shared with you yet"
 msgstr "Aún no se ha compartido nada contigo"

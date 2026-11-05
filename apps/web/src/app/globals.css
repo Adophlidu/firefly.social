@@ -24,6 +24,12 @@ html:not([data-session='1']) [data-session-only] {
     display: none;
 }
 
+/* The mirror image: signed-out-only placeholders carry data-signed-out-only and stay hidden
+   for visitors with the hint. */
+html[data-session='1'] [data-signed-out-only] {
+    display: none;
+}
+
 /* Anti-flash: the inline head script sets <html data-aside-hidden> before first paint when the
    viewport is below the aside's 1024px breakpoint but wide enough for the navigation rail (the
    md..1024px band: iPad portrait, narrow windows), where AppShell folds the route's expanded

@@ -1984,6 +1984,9 @@ msgstr "交易哈希"
 msgid "Suggested answers"
 msgstr "建议回答"
 
+msgid "Continue with Apple"
+msgstr "使用 Apple 继续"
+
 msgid "My Wallets"
 msgstr "我的钱包"
 
@@ -2420,6 +2423,9 @@ msgstr "帖子"
 
 msgid "Search article"
 msgstr "搜索文章"
+
+msgid "Log in or sign up for Firefly"
+msgstr "登录或注册 Firefly"
 
 msgid "Switch Done!"
 msgstr "已切换！"
@@ -4309,6 +4315,9 @@ msgstr "OKX 请求"
 msgid "We've detected logins available for sync."
 msgstr "我们检测到有可同步的登录账户。"
 
+msgid "More sign-in options"
+msgstr "更多登录方式"
+
 msgid "Contract"
 msgstr "合约"
 
@@ -5374,6 +5383,9 @@ msgstr "链"
 msgid "Post with link"
 msgstr "发布分享链接"
 
+msgid "Continue with Google"
+msgstr "使用 Google 继续"
+
 msgid "Position"
 msgstr "仓位"
 
@@ -6056,6 +6068,9 @@ msgstr "全部清除"
 msgid "Get Following"
 msgstr "获取关注中"
 
+msgid "Continue with Email"
+msgstr "使用邮箱继续"
+
 msgid "Failed to download image. Please try again later."
 msgstr "图片下载失败，请重试。"
 
@@ -6125,6 +6140,9 @@ msgstr "连接 {name} 失败"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "该钱包已被标记为存在安全风险。请不要信任或与其进行任何交互。避免任何交易或分享敏感信息。请保持警惕！"
+
+msgid "Scan with Firefly App"
+msgstr "使用 Firefly App 扫码"
 
 msgid "Sold"
 msgstr "已售出"
@@ -6406,6 +6424,9 @@ msgstr "看看 TA 的链上活动"
 
 msgid "Failed to unhide token. {message}"
 msgstr "取消隐藏代币失败。{message}"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "看看 Web3 正在发生什么，并加入讨论"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "网站不可以超过 {maxWebsiteSize} 个字符"

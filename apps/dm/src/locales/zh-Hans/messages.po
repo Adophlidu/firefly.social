@@ -421,6 +421,9 @@ msgstr "不支持的消息"
 msgid "Suggested answers"
 msgstr "建议回答"
 
+msgid "Continue with Apple"
+msgstr "使用 Apple 继续"
+
 msgid "Connect to {sourceName}"
 msgstr "连接到 {sourceName}"
 
@@ -453,6 +456,9 @@ msgstr "无法加载此代币"
 
 msgid "Editing 1 file"
 msgstr "正在编辑 1 个文件"
+
+msgid "or"
+msgstr "或"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "正在发起 {etherscanCount} 次 Etherscan 请求"
@@ -522,6 +528,9 @@ msgstr "暂无可显示的数据。"
 
 msgid "Feed"
 msgstr "帖子"
+
+msgid "Log in or sign up for Firefly"
+msgstr "登录或注册 Firefly"
 
 msgid "User Name should not be blank"
 msgstr "名称不可以为空"
@@ -880,6 +889,9 @@ msgstr "已置顶"
 msgid "OKX Request"
 msgstr "OKX 请求"
 
+msgid "More sign-in options"
+msgstr "更多登录方式"
+
 msgid "Contract"
 msgstr "合约"
 
@@ -1082,6 +1094,9 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# 条结果"
 
+msgid "Continue with Google"
+msgstr "使用 Google 继续"
+
 msgid "Back to latest message"
 msgstr "返回最新消息"
 
@@ -1200,11 +1215,17 @@ msgstr "全名不可以为空"
 msgid "Get Following"
 msgstr "获取关注中"
 
+msgid "Continue with Email"
+msgstr "使用邮箱继续"
+
 msgid "No hidden conversations"
 msgstr "暂无隐藏的对话"
 
 msgid "Updating todos {count} times"
 msgstr "正在更新待办 {count} 次"
+
+msgid "Scan with Firefly App"
+msgstr "使用 Firefly App 扫码"
 
 msgid "Wallet"
 msgstr "钱包"
@@ -1265,6 +1286,9 @@ msgstr "加载技能"
 
 msgid "Sign in to view messages"
 msgstr "登录后查看消息"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "看看 Web3 正在发生什么，并加入讨论"
 
 msgid "Media attachment"
 msgstr "媒体附件"

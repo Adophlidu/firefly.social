@@ -517,6 +517,9 @@ msgstr "サポートされていないメッセージ"
 msgid "Suggested answers"
 msgstr "おすすめの回答"
 
+msgid "Continue with Apple"
+msgstr "Appleで続ける"
+
 msgid "Show me a few recent casts from the Base channel."
 msgstr "Base チャンネルの最近のキャストをいくつか見せて。"
 
@@ -549,6 +552,9 @@ msgstr "1 件のファイルを編集中"
 
 msgid "Which ETH staking pools have the highest and most stable 30-day average APY?"
 msgstr "30 日平均 APY が最も高く安定している ETH ステーキングプールはどれですか？"
+
+msgid "or"
+msgstr "または"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
@@ -625,6 +631,9 @@ msgstr "表示できるデータがありません。"
 
 msgid "Feed"
 msgstr "フィード"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Fireflyにログインまたは登録"
 
 msgid "Research a token"
 msgstr "トークンをリサーチ"
@@ -1109,6 +1118,9 @@ msgstr "このアカウントは利用できません。"
 msgid "OKX Request"
 msgstr "OKX リクエスト"
 
+msgid "More sign-in options"
+msgstr "その他のログイン方法"
+
 msgid "You can attach up to 10 files."
 msgstr "添付できるファイルは最大 10 個です。"
 
@@ -1347,6 +1359,9 @@ msgstr "今月の Polymarket 稼ぎ頭"
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "現在最も多くの資産がロックされている DeFi プロトコル トップ 10。"
 
+msgid "Continue with Google"
+msgstr "Googleで続ける"
+
 msgid "No one can reply"
 msgstr "誰も返信できません"
 
@@ -1522,6 +1537,9 @@ msgstr "表示名を空にすることはできません"
 msgid "Get Following"
 msgstr "フォロー中を取得"
 
+msgid "Continue with Email"
+msgstr "メールで続ける"
+
 msgid "File name"
 msgstr "ファイル名"
 
@@ -1530,6 +1548,9 @@ msgstr "Web3、解決。"
 
 msgid "Updating todos {count} times"
 msgstr "To-do を {count} 回更新中"
+
+msgid "Scan with Firefly App"
+msgstr "Firefly アプリでスキャン"
 
 msgid "Wallet"
 msgstr "ウォレット"
@@ -1609,6 +1630,9 @@ msgstr "マーケットを検索"
 
 msgid "Load Skill"
 msgstr "スキルを読み込み"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "Web3の最新動向をチェックして、会話に参加しよう"
 
 msgid "Nothing shared with you yet"
 msgstr "共有されたファイルはまだありません"

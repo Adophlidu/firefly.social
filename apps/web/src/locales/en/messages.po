@@ -1994,6 +1994,9 @@ msgstr "Transaction Hash"
 msgid "Suggested answers"
 msgstr "Suggested answers"
 
+msgid "Continue with Apple"
+msgstr "Continue with Apple"
+
 msgid "My Wallets"
 msgstr "My Wallets"
 
@@ -2432,6 +2435,9 @@ msgstr "Feed"
 
 msgid "Search article"
 msgstr "Search article"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Log in or sign up for Firefly"
 
 msgid "Switch Done!"
 msgstr "Switch Done!"
@@ -4336,6 +4342,9 @@ msgstr "OKX Request"
 msgid "We've detected logins available for sync."
 msgstr "We've detected logins available for sync."
 
+msgid "More sign-in options"
+msgstr "More sign-in options"
+
 msgid "Contract"
 msgstr "Contract"
 
@@ -5407,6 +5416,9 @@ msgstr "Chain filter"
 msgid "Post with link"
 msgstr "Post with link"
 
+msgid "Continue with Google"
+msgstr "Continue with Google"
+
 msgid "Position"
 msgstr "Position"
 
@@ -6094,6 +6106,9 @@ msgstr "Clear All"
 msgid "Get Following"
 msgstr "Get Following"
 
+msgid "Continue with Email"
+msgstr "Continue with Email"
+
 msgid "Failed to download image. Please try again later."
 msgstr "Failed to download image. Please try again later."
 
@@ -6163,6 +6178,9 @@ msgstr "Failed to connect on {name}"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
+
+msgid "Scan with Firefly App"
+msgstr "Scan with Firefly App"
 
 msgid "Sold"
 msgstr "Sold"
@@ -6444,6 +6462,9 @@ msgstr "Show their on-chain activity"
 
 msgid "Failed to unhide token. {message}"
 msgstr "Failed to unhide token. {message}"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "See what's happening in Web3 and join the conversation"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "Website should not exceed {maxWebsiteSize} characters"

@@ -1995,6 +1995,9 @@ msgstr "Hash de Transacción"
 msgid "Suggested answers"
 msgstr "Respuestas sugeridas"
 
+msgid "Continue with Apple"
+msgstr "Continuar con Apple"
+
 msgid "My Wallets"
 msgstr "Mis billeteras"
 
@@ -2433,6 +2436,9 @@ msgstr "Noticias"
 
 msgid "Search article"
 msgstr "Buscar artículo"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Inicia sesión o regístrate en Firefly"
 
 msgid "Switch Done!"
 msgstr "¡Cambio realizado!"
@@ -4337,6 +4343,9 @@ msgstr "Solicitud de OKX"
 msgid "We've detected logins available for sync."
 msgstr "Hemos detectado inicios de sesión disponibles para sincronizar."
 
+msgid "More sign-in options"
+msgstr "Más opciones de inicio de sesión"
+
 msgid "Contract"
 msgstr "Contrato"
 
@@ -5408,6 +5417,9 @@ msgstr "Filtro de cadena"
 msgid "Post with link"
 msgstr "Publicación con enlace"
 
+msgid "Continue with Google"
+msgstr "Continuar con Google"
+
 msgid "Position"
 msgstr "Posición"
 
@@ -6095,6 +6107,9 @@ msgstr "Borrar Todo"
 msgid "Get Following"
 msgstr "Obtener seguidos"
 
+msgid "Continue with Email"
+msgstr "Continuar con correo electrónico"
+
 msgid "Failed to download image. Please try again later."
 msgstr "No se pudo descargar la imagen. Vuelva a intentarlo más tarde."
 
@@ -6164,6 +6179,9 @@ msgstr "No se pudo conectar con {name}"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "Esta cartera ha sido marcada como comprometida. Por favor, no confíes ni interactúes con ella. Evita realizar cualquier transacción o compartir información sensible. ¡Mantente a salvo!"
+
+msgid "Scan with Firefly App"
+msgstr "Escanear con la app de Firefly"
 
 msgid "Sold"
 msgstr "Vendido"
@@ -6445,6 +6463,9 @@ msgstr "Muestra su actividad on-chain"
 
 msgid "Failed to unhide token. {message}"
 msgstr "No se pudo mostrar el token. {message}"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "Descubre lo que pasa en Web3 y únete a la conversación"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "El sitio web no debe exceder {maxWebsiteSize} caracteres"

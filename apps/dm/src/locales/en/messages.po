@@ -425,6 +425,9 @@ msgstr "Unsupported message"
 msgid "Suggested answers"
 msgstr "Suggested answers"
 
+msgid "Continue with Apple"
+msgstr "Continue with Apple"
+
 msgid "Connect to {sourceName}"
 msgstr "Connect to {sourceName}"
 
@@ -457,6 +460,9 @@ msgstr "Couldn’t load this token"
 
 msgid "Editing 1 file"
 msgstr "Editing 1 file"
+
+msgid "or"
+msgstr "or"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Making {etherscanCount} Etherscan requests"
@@ -526,6 +532,9 @@ msgstr "There is no data available for display."
 
 msgid "Feed"
 msgstr "Feed"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Log in or sign up for Firefly"
 
 msgid "User Name should not be blank"
 msgstr "User Name should not be blank"
@@ -890,6 +899,9 @@ msgstr "Pinned"
 msgid "OKX Request"
 msgstr "OKX Request"
 
+msgid "More sign-in options"
+msgstr "More sign-in options"
+
 msgid "Contract"
 msgstr "Contract"
 
@@ -1094,6 +1106,9 @@ msgid_plural "# results"
 msgstr[0] "# result"
 msgstr[1] "# results"
 
+msgid "Continue with Google"
+msgstr "Continue with Google"
+
 msgid "Back to latest message"
 msgstr "Back to latest message"
 
@@ -1213,11 +1228,17 @@ msgstr "Display Name should not be blank"
 msgid "Get Following"
 msgstr "Get Following"
 
+msgid "Continue with Email"
+msgstr "Continue with Email"
+
 msgid "No hidden conversations"
 msgstr "No hidden conversations"
 
 msgid "Updating todos {count} times"
 msgstr "Updating todos {count} times"
+
+msgid "Scan with Firefly App"
+msgstr "Scan with Firefly App"
 
 msgid "Wallet"
 msgstr "Wallet"
@@ -1279,6 +1300,9 @@ msgstr "Load Skill"
 
 msgid "Sign in to view messages"
 msgstr "Sign in to view messages"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "See what's happening in Web3 and join the conversation"
 
 msgid "Media attachment"
 msgstr "Media attachment"

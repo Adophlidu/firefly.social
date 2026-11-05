@@ -517,6 +517,9 @@ msgstr "不支援的訊息"
 msgid "Suggested answers"
 msgstr "建議回答"
 
+msgid "Continue with Apple"
+msgstr "使用 Apple 繼續"
+
 msgid "Show me a few recent casts from the Base channel."
 msgstr "搜幾則 Base 頻道最近的 cast。"
 
@@ -549,6 +552,9 @@ msgstr "正在編輯 1 個檔案"
 
 msgid "Which ETH staking pools have the highest and most stable 30-day average APY?"
 msgstr "30 天平均 APY 最穩定、最高的 ETH 質押池子是哪些？"
+
+msgid "or"
+msgstr "或"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "正在發起 {etherscanCount} 次 Etherscan 請求"
@@ -625,6 +631,9 @@ msgstr "暫無可顯示的資料。"
 
 msgid "Feed"
 msgstr "貼文"
+
+msgid "Log in or sign up for Firefly"
+msgstr "登入或註冊 Firefly"
 
 msgid "Research a token"
 msgstr "研究一個代幣"
@@ -1109,6 +1118,9 @@ msgstr "目前帳號無法使用。"
 msgid "OKX Request"
 msgstr "OKX 請求"
 
+msgid "More sign-in options"
+msgstr "更多登入方式"
+
 msgid "You can attach up to 10 files."
 msgstr "最多可新增 10 個檔案。"
 
@@ -1347,6 +1359,9 @@ msgstr "本月 Polymarket 收益榜"
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "目前鎖倉價值最高的 10 個 DeFi 協議。"
 
+msgid "Continue with Google"
+msgstr "使用 Google 繼續"
+
 msgid "No one can reply"
 msgstr "禁止留言"
 
@@ -1522,6 +1537,9 @@ msgstr "名稱不得為空"
 msgid "Get Following"
 msgstr "取得追蹤中"
 
+msgid "Continue with Email"
+msgstr "使用電子郵件繼續"
+
 msgid "File name"
 msgstr "檔案名稱"
 
@@ -1530,6 +1548,9 @@ msgstr "Web3，有問必答。"
 
 msgid "Updating todos {count} times"
 msgstr "正在更新待辦 {count} 次"
+
+msgid "Scan with Firefly App"
+msgstr "使用 Firefly App 掃碼"
 
 msgid "Wallet"
 msgstr "錢包"
@@ -1609,6 +1630,9 @@ msgstr "搜尋市場"
 
 msgid "Load Skill"
 msgstr "載入技能"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "看看 Web3 正在發生什麼，並加入討論"
 
 msgid "Nothing shared with you yet"
 msgstr "還沒有與你共享的內容"

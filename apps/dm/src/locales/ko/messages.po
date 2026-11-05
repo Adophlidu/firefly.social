@@ -421,6 +421,9 @@ msgstr "지원되지 않는 메시지"
 msgid "Suggested answers"
 msgstr "추천 답변"
 
+msgid "Continue with Apple"
+msgstr "Apple로 계속하기"
+
 msgid "Connect to {sourceName}"
 msgstr "{sourceName}에 연결"
 
@@ -453,6 +456,9 @@ msgstr "이 토큰을 불러올 수 없습니다"
 
 msgid "Editing 1 file"
 msgstr "파일 1개 편집 중"
+
+msgid "or"
+msgstr "또는"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회 진행 중"
@@ -522,6 +528,9 @@ msgstr "표시할 데이터가 없습니다."
 
 msgid "Feed"
 msgstr "피드"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Firefly에 로그인 또는 가입하기"
 
 msgid "User Name should not be blank"
 msgstr "사용자 이름은 비워 둘 수 없습니다"
@@ -880,6 +889,9 @@ msgstr "고정됨"
 msgid "OKX Request"
 msgstr "OKX 요청"
 
+msgid "More sign-in options"
+msgstr "다른 로그인 방법"
+
 msgid "Contract"
 msgstr "컨트랙트"
 
@@ -1082,6 +1094,9 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "결과 #개"
 
+msgid "Continue with Google"
+msgstr "Google로 계속하기"
+
 msgid "Back to latest message"
 msgstr "최신 메시지로 돌아가기"
 
@@ -1200,11 +1215,17 @@ msgstr "표시 이름은 비워 둘 수 없습니다"
 msgid "Get Following"
 msgstr "팔로잉 가져오기"
 
+msgid "Continue with Email"
+msgstr "이메일로 계속하기"
+
 msgid "No hidden conversations"
 msgstr "숨긴 대화가 없습니다"
 
 msgid "Updating todos {count} times"
 msgstr "할 일을 {count}회 업데이트 중"
+
+msgid "Scan with Firefly App"
+msgstr "Firefly 앱으로 스캔"
 
 msgid "Wallet"
 msgstr "지갑"
@@ -1265,6 +1286,9 @@ msgstr "스킬 불러오기"
 
 msgid "Sign in to view messages"
 msgstr "로그인하여 메시지 보기"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "Web3에서 무슨 일이 일어나고 있는지 확인하고 대화에 참여하세요"
 
 msgid "Media attachment"
 msgstr "미디어 첨부파일"

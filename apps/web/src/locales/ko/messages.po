@@ -1984,6 +1984,9 @@ msgstr "거래 해시"
 msgid "Suggested answers"
 msgstr "추천 답변"
 
+msgid "Continue with Apple"
+msgstr "Apple로 계속하기"
+
 msgid "My Wallets"
 msgstr "내 지갑"
 
@@ -2420,6 +2423,9 @@ msgstr "피드"
 
 msgid "Search article"
 msgstr "아티클 검색"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Firefly에 로그인 또는 가입하기"
 
 msgid "Switch Done!"
 msgstr "전환 완료!"
@@ -4309,6 +4315,9 @@ msgstr "OKX 요청"
 msgid "We've detected logins available for sync."
 msgstr "동기화 가능한 로그인이 감지되었습니다."
 
+msgid "More sign-in options"
+msgstr "다른 로그인 방법"
+
 msgid "Contract"
 msgstr "컨트랙트"
 
@@ -5374,6 +5383,9 @@ msgstr "체인 필터"
 msgid "Post with link"
 msgstr "링크와 함께 게시"
 
+msgid "Continue with Google"
+msgstr "Google로 계속하기"
+
 msgid "Position"
 msgstr "포지션"
 
@@ -6056,6 +6068,9 @@ msgstr "모두 지우기"
 msgid "Get Following"
 msgstr "팔로잉 가져오기"
 
+msgid "Continue with Email"
+msgstr "이메일로 계속하기"
+
 msgid "Failed to download image. Please try again later."
 msgstr "이미지 다운로드에 실패했습니다. 나중에 다시 시도해 주세요."
 
@@ -6125,6 +6140,9 @@ msgstr "{name} 연결에 실패했습니다"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "이 지갑은 손상된 것으로 표시되었습니다. 신뢰하거나 상호작용하지 마세요. 거래나 민감한 정보 공유를 피하세요. 안전에 유의하세요!"
+
+msgid "Scan with Firefly App"
+msgstr "Firefly 앱으로 스캔"
 
 msgid "Sold"
 msgstr "매도함"
@@ -6406,6 +6424,9 @@ msgstr "온체인 활동을 보여 줘"
 
 msgid "Failed to unhide token. {message}"
 msgstr "토큰 숨김을 해제하지 못했습니다. {message}"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "Web3에서 무슨 일이 일어나고 있는지 확인하고 대화에 참여하세요"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "웹사이트는 {maxWebsiteSize}자를 초과할 수 없습니다"

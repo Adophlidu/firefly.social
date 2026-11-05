@@ -521,6 +521,9 @@ msgstr "Unsupported message"
 msgid "Suggested answers"
 msgstr "Suggested answers"
 
+msgid "Continue with Apple"
+msgstr "Continue with Apple"
+
 msgid "Show me a few recent casts from the Base channel."
 msgstr "Show me a few recent casts from the Base channel."
 
@@ -553,6 +556,9 @@ msgstr "Editing 1 file"
 
 msgid "Which ETH staking pools have the highest and most stable 30-day average APY?"
 msgstr "Which ETH staking pools have the highest and most stable 30-day average APY?"
+
+msgid "or"
+msgstr "or"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Making {etherscanCount} Etherscan requests"
@@ -629,6 +635,9 @@ msgstr "There is no data available for display."
 
 msgid "Feed"
 msgstr "Feed"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Log in or sign up for Firefly"
 
 msgid "Research a token"
 msgstr "Research a token"
@@ -1119,6 +1128,9 @@ msgstr "This account is unavailable."
 msgid "OKX Request"
 msgstr "OKX Request"
 
+msgid "More sign-in options"
+msgstr "More sign-in options"
+
 msgid "You can attach up to 10 files."
 msgstr "You can attach up to 10 files."
 
@@ -1359,6 +1371,9 @@ msgstr "This month's top Polymarket earners"
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "The 10 DeFi protocols holding the most value right now."
 
+msgid "Continue with Google"
+msgstr "Continue with Google"
+
 msgid "No one can reply"
 msgstr "No one can reply"
 
@@ -1535,6 +1550,9 @@ msgstr "Display Name should not be blank"
 msgid "Get Following"
 msgstr "Get Following"
 
+msgid "Continue with Email"
+msgstr "Continue with Email"
+
 msgid "File name"
 msgstr "File name"
 
@@ -1543,6 +1561,9 @@ msgstr "Web3, answered."
 
 msgid "Updating todos {count} times"
 msgstr "Updating todos {count} times"
+
+msgid "Scan with Firefly App"
+msgstr "Scan with Firefly App"
 
 msgid "Wallet"
 msgstr "Wallet"
@@ -1622,6 +1643,9 @@ msgstr "Search Markets"
 
 msgid "Load Skill"
 msgstr "Load Skill"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "See what's happening in Web3 and join the conversation"
 
 msgid "Nothing shared with you yet"
 msgstr "Nothing shared with you yet"

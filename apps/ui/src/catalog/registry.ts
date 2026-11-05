@@ -16,6 +16,7 @@ import { clientToolsCategory } from '#/catalog/entries/product/client-tools.js';
 import { perpsCategory } from '#/catalog/entries/product/perps.js';
 import { postLinksCategory } from '#/catalog/entries/product/post-links.js';
 import { predictionCategory } from '#/catalog/entries/product/prediction.js';
+import { signedOutCategory } from '#/catalog/entries/product/signed-out.js';
 import { snapshotCategory } from '#/catalog/entries/product/snapshot.js';
 import { sportsCategory } from '#/catalog/entries/product/sports.js';
 import { tokenCategory } from '#/catalog/entries/product/token.js';
@@ -47,6 +48,7 @@ export const CATALOG: CatalogCategory[] = [
     perpsCategory,
     tokenCategory,
     calendarCategory,
+    signedOutCategory,
 ];
 
 export function getCategoriesBySection(section: CatalogSection): CatalogCategory[] {

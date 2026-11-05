@@ -517,6 +517,9 @@ msgstr "지원되지 않는 메시지"
 msgid "Suggested answers"
 msgstr "추천 답변"
 
+msgid "Continue with Apple"
+msgstr "Apple로 계속하기"
+
 msgid "Show me a few recent casts from the Base channel."
 msgstr "Base 채널의 최근 캐스트 몇 개를 보여 주세요."
 
@@ -549,6 +552,9 @@ msgstr "파일 1개 편집 중"
 
 msgid "Which ETH staking pools have the highest and most stable 30-day average APY?"
 msgstr "30일 평균 APY가 가장 높고 안정적인 ETH 스테이킹 풀은 무엇인가요?"
+
+msgid "or"
+msgstr "또는"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회 진행 중"
@@ -625,6 +631,9 @@ msgstr "표시할 데이터가 없습니다."
 
 msgid "Feed"
 msgstr "피드"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Firefly에 로그인 또는 가입하기"
 
 msgid "Research a token"
 msgstr "토큰 리서치"
@@ -1109,6 +1118,9 @@ msgstr "이 계정은 사용할 수 없습니다."
 msgid "OKX Request"
 msgstr "OKX 요청"
 
+msgid "More sign-in options"
+msgstr "다른 로그인 방법"
+
 msgid "You can attach up to 10 files."
 msgstr "파일은 최대 10개까지 첨부할 수 있습니다."
 
@@ -1347,6 +1359,9 @@ msgstr "이번 달 Polymarket 수익 1위"
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "현재 가장 많은 자산이 예치된 DeFi 프로토콜 10개."
 
+msgid "Continue with Google"
+msgstr "Google로 계속하기"
+
 msgid "No one can reply"
 msgstr "답글 불가"
 
@@ -1522,6 +1537,9 @@ msgstr "표시 이름은 비워 둘 수 없습니다"
 msgid "Get Following"
 msgstr "팔로잉 가져오기"
 
+msgid "Continue with Email"
+msgstr "이메일로 계속하기"
+
 msgid "File name"
 msgstr "파일 이름"
 
@@ -1530,6 +1548,9 @@ msgstr "Web3, 답해드립니다."
 
 msgid "Updating todos {count} times"
 msgstr "할 일을 {count}회 업데이트 중"
+
+msgid "Scan with Firefly App"
+msgstr "Firefly 앱으로 스캔"
 
 msgid "Wallet"
 msgstr "지갑"
@@ -1609,6 +1630,9 @@ msgstr "마켓 검색"
 
 msgid "Load Skill"
 msgstr "스킬 불러오기"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "Web3에서 무슨 일이 일어나고 있는지 확인하고 대화에 참여하세요"
 
 msgid "Nothing shared with you yet"
 msgstr "아직 공유된 파일이 없습니다"

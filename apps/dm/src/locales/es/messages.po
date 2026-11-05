@@ -425,6 +425,9 @@ msgstr "Mensaje no compatible"
 msgid "Suggested answers"
 msgstr "Respuestas sugeridas"
 
+msgid "Continue with Apple"
+msgstr "Continuar con Apple"
+
 msgid "Connect to {sourceName}"
 msgstr "Conectar con {sourceName}"
 
@@ -457,6 +460,9 @@ msgstr "No se pudo cargar este token"
 
 msgid "Editing 1 file"
 msgstr "Editando 1 archivo"
+
+msgid "or"
+msgstr "o"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Haciendo {etherscanCount} solicitudes a Etherscan"
@@ -526,6 +532,9 @@ msgstr "No hay datos disponibles para mostrar."
 
 msgid "Feed"
 msgstr "Noticias"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Inicia sesión o regístrate en Firefly"
 
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
@@ -890,6 +899,9 @@ msgstr "Fijados"
 msgid "OKX Request"
 msgstr "Solicitud de OKX"
 
+msgid "More sign-in options"
+msgstr "Más opciones de inicio de sesión"
+
 msgid "Contract"
 msgstr "Contrato"
 
@@ -1094,6 +1106,9 @@ msgid_plural "# results"
 msgstr[0] "# resultado"
 msgstr[1] "# resultados"
 
+msgid "Continue with Google"
+msgstr "Continuar con Google"
+
 msgid "Back to latest message"
 msgstr "Volver al último mensaje"
 
@@ -1213,11 +1228,17 @@ msgstr "Nombre para mostrar no debe estar vacío"
 msgid "Get Following"
 msgstr "Obtener seguidos"
 
+msgid "Continue with Email"
+msgstr "Continuar con correo electrónico"
+
 msgid "No hidden conversations"
 msgstr "No hay conversaciones ocultas"
 
 msgid "Updating todos {count} times"
 msgstr "Actualizando tareas {count} veces"
+
+msgid "Scan with Firefly App"
+msgstr "Escanear con la app de Firefly"
 
 msgid "Wallet"
 msgstr "Billetera"
@@ -1279,6 +1300,9 @@ msgstr "Cargar habilidad"
 
 msgid "Sign in to view messages"
 msgstr "Inicia sesión para ver los mensajes"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "Descubre lo que pasa en Web3 y únete a la conversación"
 
 msgid "Media attachment"
 msgstr "Archivo multimedia adjunto"
