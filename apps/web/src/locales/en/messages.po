@@ -4549,6 +4549,9 @@ msgstr "Invalid website format"
 msgid "Holders can sell all of the token."
 msgstr "Holders can sell all of the token."
 
+msgid "Relevant people"
+msgstr "Relevant people"
+
 msgid "Select Network"
 msgstr "Select Network"
 

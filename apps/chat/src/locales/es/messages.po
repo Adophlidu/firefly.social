@@ -1191,6 +1191,9 @@ msgstr "Perp DEX por interés abierto"
 msgid "How has TVL on OP Mainnet trended over the last 90 days?"
 msgstr "¿Cómo ha evolucionado el TVL de OP Mainnet en los últimos 90 días?"
 
+msgid "Relevant people"
+msgstr "Personas relevantes"
+
 msgid "Deploy contract"
 msgstr "Implementar contrato"
 
@@ -1253,6 +1256,9 @@ msgstr "{0} me gusta"
 
 msgid "Exploring {count} sources"
 msgstr "Explorando {count} fuentes"
+
+msgid "Follow"
+msgstr "Seguir"
 
 msgid "Remove attached card"
 msgstr "Quitar la tarjeta adjunta"
@@ -1661,9 +1667,6 @@ msgstr "Descubre lo que pasa en Web3 y únete a la conversación"
 msgid "Nothing shared with you yet"
 msgstr "Aún no se ha compartido nada contigo"
 
-msgid "Save"
-msgstr "Guardar"
-
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "Explícame esta transacción paso a paso, con la traza de llamadas y las comisiones: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -1957,9 +1960,6 @@ msgstr "{displayName} conectado."
 
 msgid "Today's top stories and why they matter."
 msgstr "Las noticias más importantes de hoy y por qué importan."
-
-msgid "Rename file"
-msgstr "Cambiar nombre del archivo"
 
 msgid "Loaded {count} skills"
 msgstr "Cargó {count} habilidades"

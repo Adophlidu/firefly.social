@@ -933,6 +933,9 @@ msgstr "{0}바이트"
 msgid "Start a new conversation to see it here."
 msgstr "새 대화를 시작하면 여기에 표시됩니다."
 
+msgid "Relevant people"
+msgstr "관련 사용자"
+
 msgid "Deploy contract"
 msgstr "컨트랙트 배포"
 
@@ -997,6 +1000,9 @@ msgstr "최대 {MAX_CHAT_ATTACHMENTS}개의 파일을 첨부할 수 있습니다
 
 msgid "Check your connection and try again."
 msgstr "연결을 확인하고 다시 시도해 주세요."
+
+msgid "Follow"
+msgstr "팔로우"
 
 msgid "Remove attached card"
 msgstr "첨부된 카드 삭제"

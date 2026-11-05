@@ -1180,6 +1180,9 @@ msgstr "永续 DEX 持仓量排名"
 msgid "How has TVL on OP Mainnet trended over the last 90 days?"
 msgstr "OP 链最近 90 天 TVL 走势怎么样？"
 
+msgid "Relevant people"
+msgstr "相关用户"
+
 msgid "Deploy contract"
 msgstr "部署合约"
 
@@ -1241,6 +1244,9 @@ msgstr "{0} 点赞"
 
 msgid "Exploring {count} sources"
 msgstr "正在探索 {count} 个来源"
+
+msgid "Follow"
+msgstr "关注"
 
 msgid "Remove attached card"
 msgstr "移除附加的卡片"
@@ -1647,9 +1653,6 @@ msgstr "看看 Web3 正在发生什么，并加入讨论"
 msgid "Nothing shared with you yet"
 msgstr "还没有与你共享的内容"
 
-msgid "Save"
-msgstr "保存"
-
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "一步步带我看这笔交易，包括调用过程和手续费：0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -1942,9 +1945,6 @@ msgstr "{displayName} 已连接。"
 
 msgid "Today's top stories and why they matter."
 msgstr "今日头条新闻及其重要性。"
-
-msgid "Rename file"
-msgstr "重命名文件"
 
 msgid "Loaded {count} skills"
 msgstr "已加载 {count} 个技能"

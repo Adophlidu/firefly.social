@@ -790,6 +790,9 @@ msgstr "Transfer {formatted} of the token at {0} to {who}"
 msgid "{0} bytes"
 msgstr "{0} bytes"
 
+msgid "Relevant people"
+msgstr "Relevant people"
+
 msgid "Deploy contract"
 msgstr "Deploy contract"
 
@@ -837,6 +840,9 @@ msgstr "{0} likes"
 
 msgid "Exploring {count} sources"
 msgstr "Exploring {count} sources"
+
+msgid "Follow"
+msgstr "Follow"
 
 msgid "Remove attached card"
 msgstr "Remove attached card"

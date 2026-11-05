@@ -933,6 +933,9 @@ msgstr "{0} バイト"
 msgid "Start a new conversation to see it here."
 msgstr "新しい会話を始めるとここに表示されます。"
 
+msgid "Relevant people"
+msgstr "関連するユーザー"
+
 msgid "Deploy contract"
 msgstr "コントラクトをデプロイ"
 
@@ -997,6 +1000,9 @@ msgstr "最大 {MAX_CHAT_ATTACHMENTS} 個のファイルを添付できます。
 
 msgid "Check your connection and try again."
 msgstr "接続を確認してもう一度お試しください。"
+
+msgid "Follow"
+msgstr "フォロー"
 
 msgid "Remove attached card"
 msgstr "添付カードを削除"

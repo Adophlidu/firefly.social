@@ -1180,6 +1180,9 @@ msgstr "建玉上位のパーペチュアル DEX"
 msgid "How has TVL on OP Mainnet trended over the last 90 days?"
 msgstr "OP Mainnet の TVL は過去 90 日間でどう推移しましたか？"
 
+msgid "Relevant people"
+msgstr "関連するユーザー"
+
 msgid "Deploy contract"
 msgstr "コントラクトをデプロイ"
 
@@ -1241,6 +1244,9 @@ msgstr "{0} いいね"
 
 msgid "Exploring {count} sources"
 msgstr "{count} 件のソースを探索中"
+
+msgid "Follow"
+msgstr "フォロー"
 
 msgid "Remove attached card"
 msgstr "添付カードを削除"
@@ -1647,9 +1653,6 @@ msgstr "Web3の最新動向をチェックして、会話に参加しよう"
 msgid "Nothing shared with you yet"
 msgstr "共有されたファイルはまだありません"
 
-msgid "Save"
-msgstr "保存"
-
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "この取引を呼び出し過程と手数料つきでステップごとに説明して：0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -1942,9 +1945,6 @@ msgstr "{displayName} を接続しました。"
 
 msgid "Today's top stories and why they matter."
 msgstr "今日のトップニュースとその重要性。"
-
-msgid "Rename file"
-msgstr "ファイル名を変更"
 
 msgid "Loaded {count} skills"
 msgstr "スキルを {count} 件読み込みました"

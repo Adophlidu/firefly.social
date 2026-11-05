@@ -4521,6 +4521,9 @@ msgstr "無効なウェブサイト形式"
 msgid "Holders can sell all of the token."
 msgstr "ホルダーは全てのトークンを売却できます。"
 
+msgid "Relevant people"
+msgstr "関連するユーザー"
+
 msgid "Select Network"
 msgstr "ネットワークを選択"
 

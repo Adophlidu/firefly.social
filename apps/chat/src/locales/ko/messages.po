@@ -1180,6 +1180,9 @@ msgstr "미결제약정 상위 무기한 DEX"
 msgid "How has TVL on OP Mainnet trended over the last 90 days?"
 msgstr "최근 90일간 OP 메인넷의 TVL은 어떻게 움직였나요?"
 
+msgid "Relevant people"
+msgstr "관련 사용자"
+
 msgid "Deploy contract"
 msgstr "컨트랙트 배포"
 
@@ -1241,6 +1244,9 @@ msgstr "좋아요 {0}"
 
 msgid "Exploring {count} sources"
 msgstr "소스 {count}개 탐색 중"
+
+msgid "Follow"
+msgstr "팔로우"
 
 msgid "Remove attached card"
 msgstr "첨부된 카드 삭제"
@@ -1647,9 +1653,6 @@ msgstr "Web3에서 무슨 일이 일어나고 있는지 확인하고 대화에 �
 msgid "Nothing shared with you yet"
 msgstr "아직 공유된 파일이 없습니다"
 
-msgid "Save"
-msgstr "저장"
-
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "이 트랜잭션을 호출 과정과 수수료까지 단계별로 설명해 주세요: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -1942,9 +1945,6 @@ msgstr "{displayName}이(가) 연결되었습니다."
 
 msgid "Today's top stories and why they matter."
 msgstr "오늘의 주요 뉴스와 그 의미."
-
-msgid "Rename file"
-msgstr "파일 이름 바꾸기"
 
 msgid "Loaded {count} skills"
 msgstr "스킬 {count}개를 불러옴"

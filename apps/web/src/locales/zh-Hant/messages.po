@@ -4521,6 +4521,9 @@ msgstr "網站格式無效"
 msgid "Holders can sell all of the token."
 msgstr "持有者可出售全部代幣。"
 
+msgid "Relevant people"
+msgstr "相關用戶"
+
 msgid "Select Network"
 msgstr "選擇網路"
 

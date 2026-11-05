@@ -4550,6 +4550,9 @@ msgstr "Formato De Sitio Web No Válido"
 msgid "Holders can sell all of the token."
 msgstr "Los tenedores pueden vender todo el token."
 
+msgid "Relevant people"
+msgstr "Personas relevantes"
+
 msgid "Select Network"
 msgstr "Seleccionar Red"
 

@@ -933,6 +933,9 @@ msgstr "{0} 位元組"
 msgid "Start a new conversation to see it here."
 msgstr "發起新對話後會顯示在這裡。"
 
+msgid "Relevant people"
+msgstr "相關用戶"
+
 msgid "Deploy contract"
 msgstr "部署合約"
 
@@ -997,6 +1000,9 @@ msgstr "最多可以新增 {MAX_CHAT_ATTACHMENTS} 個檔案。"
 
 msgid "Check your connection and try again."
 msgstr "請檢查網路連線後重試。"
+
+msgid "Follow"
+msgstr "追蹤"
 
 msgid "Remove attached card"
 msgstr "移除附加的卡片"

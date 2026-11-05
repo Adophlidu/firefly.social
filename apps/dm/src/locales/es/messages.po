@@ -943,6 +943,9 @@ msgstr "{0} bytes"
 msgid "Start a new conversation to see it here."
 msgstr "Inicia una nueva conversación para verla aquí."
 
+msgid "Relevant people"
+msgstr "Personas relevantes"
+
 msgid "Deploy contract"
 msgstr "Implementar contrato"
 
@@ -1008,6 +1011,9 @@ msgstr "Puedes adjuntar hasta {MAX_CHAT_ATTACHMENTS} archivos."
 
 msgid "Check your connection and try again."
 msgstr "Comprueba tu conexión e inténtalo de nuevo."
+
+msgid "Follow"
+msgstr "Seguir"
 
 msgid "Remove attached card"
 msgstr "Quitar la tarjeta adjunta"

@@ -1190,6 +1190,9 @@ msgstr "Perp DEXs by open interest"
 msgid "How has TVL on OP Mainnet trended over the last 90 days?"
 msgstr "How has TVL on OP Mainnet trended over the last 90 days?"
 
+msgid "Relevant people"
+msgstr "Relevant people"
+
 msgid "Deploy contract"
 msgstr "Deploy contract"
 
@@ -1252,6 +1255,9 @@ msgstr "{0} likes"
 
 msgid "Exploring {count} sources"
 msgstr "Exploring {count} sources"
+
+msgid "Follow"
+msgstr "Follow"
 
 msgid "Remove attached card"
 msgstr "Remove attached card"
@@ -1660,9 +1666,6 @@ msgstr "See what's happening in Web3 and join the conversation"
 msgid "Nothing shared with you yet"
 msgstr "Nothing shared with you yet"
 
-msgid "Save"
-msgstr "Save"
-
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -1956,9 +1959,6 @@ msgstr "{displayName} connected."
 
 msgid "Today's top stories and why they matter."
 msgstr "Today's top stories and why they matter."
-
-msgid "Rename file"
-msgstr "Rename file"
 
 msgid "Loaded {count} skills"
 msgstr "Loaded {count} skills"
