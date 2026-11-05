@@ -37,7 +37,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
-import { ChatUsageModal } from '#/components/ChatUsageModal.js';
+import { ChatUsageSummaryText } from '#/components/ChatUsageSummary.js';
 import { MessageList } from '#/components/MessageList.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
@@ -130,8 +130,18 @@ import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
 import { takeUsageWarning } from '#/lib/usageWarning.js';
 
 const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
-// How long a usage warning holds the disclaimer line before it swaps back.
-const USAGE_WARNING_DURATION_MS = 8000;
+// How long a usage warning or `/usage` summary holds the disclaimer line before it swaps back.
+const USAGE_LINE_HOLD_MS = 8000;
+
+type UsageCommandNotice =
+    | {
+          token: number;
+          kind: 'summary';
+          usage: ReturnType<typeof resolveAiQuotaUsage>;
+          totalCredits: string;
+          remainingCredits: string;
+      }
+    | { token: number; kind: 'error' };
 const chatReducer = createChatReducer();
 
 interface ChatSessionProps {
@@ -188,11 +198,13 @@ export function ChatSession({
     const [isUsageLimitReached, setIsUsageLimitReached] = useState(false);
     // A used percent to warn about briefly in place of the disclaimer line; `null` shows the disclaimer.
     const [usageWarningPercent, setUsageWarningPercent] = useState<number | null>(null);
+    // `/usage` borrows that same line, then the disclaimer (or a still-active warning) returns.
+    const [usageCommandNotice, setUsageCommandNotice] = useState<UsageCommandNotice | null>(null);
+    const usageCommandRequestRef = useRef(0);
     const hasMessagesRef = useRef(false);
     // Latest host-reported used percent; every check re-reads it before asking the host to refetch.
     const usedPercentRef = useRef<number | null>(null);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
-    const [isUsageOpen, setIsUsageOpen] = useState(false);
     const [value, setValue] = useState('');
     const [attachments, setAttachments] = useState<ChatAttachmentDraft[]>([]);
     // The entity card attached from a Firefly detail page, sent as a
@@ -365,9 +377,16 @@ export function ChatSession({
 
     useEffect(() => {
         if (usageWarningPercent === null) return;
-        const timer = window.setTimeout(() => setUsageWarningPercent(null), USAGE_WARNING_DURATION_MS);
+        const timer = window.setTimeout(() => setUsageWarningPercent(null), USAGE_LINE_HOLD_MS);
         return () => window.clearTimeout(timer);
     }, [usageWarningPercent]);
+
+    const usageCommandToken = usageCommandNotice?.token ?? null;
+    useEffect(() => {
+        if (usageCommandToken === null) return;
+        const timer = window.setTimeout(() => setUsageCommandNotice(null), USAGE_LINE_HOLD_MS);
+        return () => window.clearTimeout(timer);
+    }, [usageCommandToken]);
 
     useEffect(
         () => () => {
@@ -1264,12 +1283,26 @@ export function ChatSession({
 
     const handleSelectCommand = (name: string) => {
         setValue('');
-        // The usage modal takes focus, so leave the composer alone.
         if (name === 'usage') {
-            setIsUsageOpen(true);
-            return;
-        }
-        if (name === 'new') handleNewSession();
+            const requestId = usageCommandRequestRef.current + 1;
+            usageCommandRequestRef.current = requestId;
+            void aiQuotaClient
+                .getQuota({ force: true })
+                .then((quota) => {
+                    if (usageCommandRequestRef.current !== requestId) return;
+                    setUsageCommandNotice({
+                        token: requestId,
+                        kind: 'summary',
+                        usage: resolveAiQuotaUsage(quota),
+                        totalCredits: quota.totalCredits,
+                        remainingCredits: quota.remainingCredits,
+                    });
+                })
+                .catch(() => {
+                    if (usageCommandRequestRef.current !== requestId) return;
+                    setUsageCommandNotice({ token: requestId, kind: 'error' });
+                });
+        } else if (name === 'new') handleNewSession();
         else if (name === 'clear') void handleClear();
         else if (name === 'compact') void handleCompact();
         textareaRef.current?.focus();
@@ -1307,7 +1340,8 @@ export function ChatSession({
         />
     ) : null;
 
-    const showUsageWarning = usageWarningPercent !== null && !quotaBlock;
+    const showUsageCommand = usageCommandNotice !== null && !quotaBlock;
+    const showUsageWarning = usageWarningPercent !== null && !quotaBlock && !showUsageCommand;
 
     const composer = (
         <ChatInput
@@ -1482,10 +1516,20 @@ export function ChatSession({
                         <p
                             className={cn(
                                 'mb-2 max-w-2xl text-center text-caption transition-colors',
-                                showUsageWarning ? 'text-warn' : 'text-second',
+                                showUsageCommand || showUsageWarning ? 'text-warn' : 'text-second',
                             )}
                         >
-                            {showUsageWarning ? (
+                            {showUsageCommand && usageCommandNotice ? (
+                                usageCommandNotice.kind === 'error' ? (
+                                    <Trans>Failed to load AI usage.</Trans>
+                                ) : (
+                                    <ChatUsageSummaryText
+                                        usage={usageCommandNotice.usage}
+                                        totalCredits={usageCommandNotice.totalCredits}
+                                        remainingCredits={usageCommandNotice.remainingCredits}
+                                    />
+                                )
+                            ) : showUsageWarning ? (
                                 embedded ? (
                                     <Trans>
                                         You've used {usageWarningPercent}% of your usage limit.{' '}
@@ -1534,8 +1578,6 @@ export function ChatSession({
                         : (quotaNotice ?? <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />)}
                 </div>
             </div>
-
-            <ChatUsageModal open={isUsageOpen} onClose={() => setIsUsageOpen(false)} />
 
             {embedded ? null : (
                 <ChatHistoryPanel
