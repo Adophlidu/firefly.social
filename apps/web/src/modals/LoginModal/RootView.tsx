@@ -1,5 +1,5 @@
-import { BackButton } from '@dimensiondev/ui/BackButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
+import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, rootRouteId, useMatch, useRouter, useRouterState } from '@tanstack/react-router';
 
@@ -15,33 +15,23 @@ export function RootView() {
 
     const isMain = location.pathname === '/main';
     const noBackButton = context?.props?.options?.noBackButton;
+    const showBackButton = !isMain && !noBackButton;
 
     const contextTitle = [...matches].reverse().find((x) => x.context.title)?.context.title;
     const title = contextTitle ?? <Trans>Login to Firefly</Trans>;
 
     return (
         <div className="flex transform-gpu flex-col rounded-xl bg-bgModal transition-all max-md:h-full max-md:rounded-none">
-            <div className="flex items-center justify-center gap-2 rounded-t-lg p-4">
-                {isMain || noBackButton ? (
-                    <CloseButton
-                        onClick={() => {
-                            closeLoginModal();
-                        }}
-                    />
-                ) : (
-                    <BackButton
-                        onClick={() => {
-                            // history.back() is buggy, use .replace() instead.
-                            router.history.replace('/main');
-                        }}
-                    />
-                )}
-
-                <div className="h-6 shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">
-                    {title}
-                </div>
-                <div className="relative size-6" />
-            </div>
+            <ModalTitle
+                title={title}
+                enableClose={!showBackButton}
+                enableBack={showBackButton}
+                onClose={closeLoginModal}
+                // history.back() is buggy, use .replace() instead.
+                onBack={() => router.history.replace('/main')}
+                // Sub-views keep a close button so a reauthorize flow can be left in one tap.
+                actions={showBackButton ? <CloseButton onClick={closeLoginModal} /> : null}
+            />
             <Outlet />
         </div>
     );
