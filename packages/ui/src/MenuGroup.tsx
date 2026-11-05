@@ -26,6 +26,11 @@ export function MenuGroup({ className, children, ref, dense, onClick = stopEvent
             )}
             onClick={onClick}
             anchor="bottom end"
+            // Headless defaults `modal` to true, which marks the rest of the page inert.
+            // A click on that inert page never reaches the menu on some browsers, so the
+            // panel stays open until the trigger is pressed again. Dropdowns should dismiss
+            // on an outside click; callers can still pass `modal` to opt back in.
+            modal={false}
             {...rest}
         >
             {children}

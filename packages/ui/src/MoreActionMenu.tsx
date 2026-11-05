@@ -4,7 +4,15 @@ import { Tooltip, type TooltipProps } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { Menu, MenuButton, type MenuButtonProps, type MenuProps } from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
-import { cloneElement, type ElementType, isValidElement, type MouseEvent, type ReactNode, useEffect } from 'react';
+import {
+    cloneElement,
+    type ElementType,
+    isValidElement,
+    type MouseEvent,
+    type ReactNode,
+    useEffect,
+    useRef,
+} from 'react';
 
 export interface MoreActionMenuRenderContext {
     open: boolean;
@@ -74,6 +82,42 @@ function MenuOpenSync({ open, onChange }: { open: boolean; onChange?: (open: boo
     return null;
 }
 
+function pointerTarget(event: PointerEvent) {
+    if (event.target instanceof Element) return event.target;
+    if (event.target instanceof Node) return event.target.parentElement;
+    return null;
+}
+
+/**
+ * Headless closes a menu on `pointerup`, and skips that listener when it treats the
+ * device as touch (`navigator.maxTouchPoints > 0` on a Mac). The trigger still toggles
+ * on `pointerdown`, so the panel can only be dismissed by clicking it again. Close on
+ * the outside `pointerdown` instead. The open trigger and the panel are excluded so
+ * choosing an option, or pressing the trigger, still runs their own handlers.
+ */
+function DismissMenuOnOutsidePointer({ open, close }: { open: boolean; close: () => void }) {
+    const closeRef = useRef(close);
+    closeRef.current = close;
+
+    useEffect(() => {
+        if (!open) return;
+
+        const onPointerDown = (event: PointerEvent) => {
+            if (event.button !== 0) return;
+            const target = pointerTarget(event);
+            if (!target) return;
+            if (target.closest('[role="menu"]')) return;
+            if (target.closest('[aria-haspopup="menu"][aria-expanded="true"]')) return;
+            closeRef.current();
+        };
+
+        document.addEventListener('pointerdown', onPointerDown, true);
+        return () => document.removeEventListener('pointerdown', onPointerDown, true);
+    }, [open]);
+
+    return null;
+}
+
 function renderPanelChildren(children: MoreActionMenuProps['children'], ctx: MoreActionMenuRenderContext): ReactNode {
     if (typeof children === 'function') {
         return children(ctx);
@@ -119,6 +163,7 @@ export function MoreActionMenu({
                 {({ open, close }) => (
                     <>
                         {onMenuOpenChange ? <MenuOpenSync open={open} onChange={onMenuOpenChange} /> : null}
+                        <DismissMenuOnOutsidePointer open={open} close={close} />
                         {renderMenu({ open, close })}
                     </>
                 )}
@@ -175,6 +220,7 @@ export function MoreActionMenu({
                 return (
                     <>
                         {onMenuOpenChange ? <MenuOpenSync open={open} onChange={onMenuOpenChange} /> : null}
+                        <DismissMenuOnOutsidePointer open={open} close={close} />
                         {menuButton ? (
                             menuButton
                         ) : tooltip ? (
