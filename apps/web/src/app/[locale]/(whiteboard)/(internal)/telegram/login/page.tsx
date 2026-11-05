@@ -2,15 +2,16 @@
 
 import { useRouter } from '@bprogress/next';
 import FullLogo from '@dimensiondev/assets/logo-full.svg';
-import { SessionType, Source } from '@dimensiondev/enums';
+import { AsyncStatus, SessionType, Source } from '@dimensiondev/enums';
 import { useAsync } from '@dimensiondev/hooks/useAsync';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { delay } from '@dimensiondev/utils/delay';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { useSearchParams } from 'next/navigation.js';
-import { Suspense, useMemo, useRef } from 'react';
+import { Suspense, useMemo, useRef, useState } from 'react';
 
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';
@@ -22,10 +23,14 @@ import {
     enqueueWarningMessage,
 } from '#/helpers/enqueueMessage.js';
 import { isSameSession } from '#/helpers/isSameSession.js';
+import { consumeTelegramAuthIntent, resolveTelegramCallbackAction } from '#/helpers/telegramAuthIntent.js';
+import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { ThirdPartySession } from '#/providers/third-party/Session.js';
 import { addAccount } from '#/services/account.js';
 import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
 import { resolveSignupReturnPath } from '#/services/resolveSignupReturnPath.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 import { DeviceType } from '#/types/device.js';
 
@@ -42,15 +47,51 @@ function TelegramLoginPage() {
         };
     }, [token]);
 
+    // Whether the token is bound to an account or signs the visitor in depends on the Firefly
+    // session, so wait until the store has restored it (or found none) before deciding.
+    const fireflyHydrated = usePersistHydrated(useFireflyProfileStore);
+    const fireflyStatus = useFireflyProfileStore.use.status();
+    const ready = fireflyHydrated && fireflyStatus === AsyncStatus.Idle;
+
+    // set while the page waits for the visitor to accept a sign-in this browser did not ask for
+    const [answerConfirm, setAnswerConfirm] = useState<((confirmed: boolean) => void) | null>(null);
+
     // the effect can run twice (StrictMode, a remount); log in once per token
     const startedFor = useRef<string | null>(null);
 
     useAsync(async () => {
-        if (os !== 'web' || !token) return;
+        if (os !== 'web' || !token || !ready) return;
         if (startedFor.current === token) return;
         startedFor.current = token;
 
         try {
+            // The token in the URL is the whole credential, so a link made from someone else's
+            // Telegram login must not act on its own (see telegramAuthIntent).
+            let action = resolveTelegramCallbackAction(
+                consumeTelegramAuthIntent(),
+                fireflySessionHolder.session?.profileId ?? null,
+            );
+            if (action === 'confirm') {
+                const confirmed = await new Promise<boolean>((resolve) => setAnswerConfirm(() => resolve));
+                setAnswerConfirm(null);
+                if (!confirmed) {
+                    router.replace(resolveSignupReturnPath());
+                    return;
+                }
+                // Signed in from another tab while the prompt was open: going on would bind the token.
+                action = fireflySessionHolder.session ? 'reject' : 'proceed';
+            }
+            if (action === 'reject') {
+                enqueueWarningMessage(
+                    <Trans>
+                        This Telegram link was not requested from this browser. To connect Telegram, start again from
+                        Firefly.
+                    </Trans>,
+                );
+                router.replace(resolveSignupReturnPath());
+                return;
+            }
+
             const session = new ThirdPartySession(
                 SessionType.Telegram,
                 '',
@@ -105,7 +146,36 @@ function TelegramLoginPage() {
             router.replace(resolveSignupReturnPath());
             throw error;
         }
-    }, [os, router, token]);
+    }, [os, ready, router, token]);
+
+    if (os === 'web' && answerConfirm) {
+        return (
+            <div className="absolute inset-0 flex flex-col items-center gap-10 bg-white px-9 pt-20 text-black dark:bg-black dark:text-white md:pt-[124px]">
+                <FullLogo width={240} height={240} />
+                <div className="flex w-full flex-col gap-6 md:max-w-[343px]">
+                    <div className="flex flex-col gap-2 text-center">
+                        <h1 className="text-xl font-bold">
+                            <Trans>Sign in with Telegram?</Trans>
+                        </h1>
+                        <p className="text-medium text-second">
+                            <Trans>
+                                Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this
+                                link, cancel.
+                            </Trans>
+                        </p>
+                    </div>
+                    <div className="flex flex-col-reverse gap-3 md:flex-row">
+                        <ActionButton variant="secondary" onClick={() => answerConfirm(false)}>
+                            <Trans>Cancel</Trans>
+                        </ActionButton>
+                        <ActionButton onClick={() => answerConfirm(true)}>
+                            <Trans>Continue</Trans>
+                        </ActionButton>
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     if (os === 'web') {
         return (

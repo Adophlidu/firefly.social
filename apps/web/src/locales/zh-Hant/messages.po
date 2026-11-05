@@ -2295,6 +2295,9 @@ msgstr "紅包類型"
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>or <2>Camera app</2> to sign in instantly"
 msgstr "使用 <0>Firefly 行動版應用</0><1/>或 <2>相機</2> 掃描二維碼以立即登入"
 
+msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
+msgstr "此 Telegram 連結不是從目前的瀏覽器發起的。如需綁定 Telegram，請在 Firefly 中重新發起。"
+
 msgid "Final Outcome"
 msgstr "最終結果"
 
@@ -5386,6 +5389,9 @@ msgstr "檢舉 @{0} 失敗。"
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "授權此代幣給此網站，可能導致資產損失。"
 
+msgid "Sign in with Telegram?"
+msgstr "使用 Telegram 登入？"
+
 msgid "Order value is below the minimum."
 msgstr "訂單金額低於最小限額。"
 
@@ -6960,6 +6966,9 @@ msgstr "結束日期"
 
 msgid "The page could not be found."
 msgstr "找不到該頁面。"
+
+msgid "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."
+msgstr "僅當您剛剛在 Firefly 上選擇了用 Telegram 登入時才繼續。如果這個連結是別人傳給您的，請取消。"
 
 msgid "Swap"
 msgstr "兌換"

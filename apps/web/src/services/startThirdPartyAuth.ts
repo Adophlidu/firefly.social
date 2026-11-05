@@ -7,7 +7,9 @@ import { signIn } from 'next-auth/react';
 import { queryClient } from '#/configs/queryClient.js';
 import { openAndWaitForCloseLoginModal } from '#/controllers/openLoginModal.js';
 import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import { rememberTelegramAuthIntent } from '#/helpers/telegramAuthIntent.js';
 import { getTelegramLoginUrl } from '#/providers/firefly/auth/getTelegramLoginUrl.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { rememberAuthReturnPath, rememberSignupReturnStep } from '#/services/resolveSignupReturnPath.js';
 
 interface StartThirdPartyAuthOptions {
@@ -33,6 +35,8 @@ export async function startThirdPartyAuth(source: ThirdPartySource, options?: St
             if (!url) return;
             if (options?.returnPath) rememberAuthReturnPath(options.returnPath);
             else rememberSignupReturnStep(options?.returnStep);
+            // The callback carries nothing that ties it to this browser; leave a mark it can check.
+            rememberTelegramAuthIntent(fireflySessionHolder.session?.profileId ?? null);
             location.href = url;
             return;
         }

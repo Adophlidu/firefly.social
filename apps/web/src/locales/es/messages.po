@@ -2307,6 +2307,9 @@ msgstr "Tipo de caída"
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>or <2>Camera app</2> to sign in instantly"
 msgstr "Escanea el código QR con la <0>aplicación móvil Firefly</0><1/>o la <2>aplicación de la cámara</2> para iniciar sesión al instante"
 
+msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
+msgstr "Este enlace de Telegram no se solicitó desde este navegador. Para conectar Telegram, vuelve a empezar desde Firefly."
+
 msgid "Final Outcome"
 msgstr "Resultado Final"
 
@@ -5420,6 +5423,9 @@ msgstr "No se pudo denunciar a @{0}."
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "Podrías perder tus activos si apruebas el sitio web de este token."
 
+msgid "Sign in with Telegram?"
+msgstr "¿Iniciar sesión con Telegram?"
+
 msgid "Order value is below the minimum."
 msgstr "El valor de la orden está por debajo del mínimo."
 
@@ -7000,6 +7006,9 @@ msgstr "Fecha de finalización"
 
 msgid "The page could not be found."
 msgstr "Página no encontrada."
+
+msgid "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."
+msgstr "Continúa solo si acabas de elegir Telegram en Firefly para iniciar sesión. Si alguien te envió este enlace, cancela."
 
 msgid "Swap"
 msgstr "Intercambiar"
