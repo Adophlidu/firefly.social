@@ -12,6 +12,9 @@ import { ActionButton } from '#/ActionButton.js';
 
 export type SignInCardOption = 'google' | 'apple' | 'email';
 
+/** Default ActionButton is a fixed 40px. Let these grow with vertical padding so they are less flat. */
+const OPTION_BUTTON_CLASS_NAME = 'h-auto gap-2 py-3';
+
 export interface SignInCardProps {
     onGoogle: () => void;
     onApple: () => void;
@@ -47,12 +50,16 @@ export const SignInCard = memo(function SignInCard({
                 </p>
             </div>
             <div className="flex flex-col gap-3">
-                <ActionButton className="gap-2" loading={loadingOption === 'google'} onClick={onGoogle}>
+                <ActionButton
+                    className={OPTION_BUTTON_CLASS_NAME}
+                    loading={loadingOption === 'google'}
+                    onClick={onGoogle}
+                >
                     <GoogleIcon width={20} height={20} />
                     <Trans>Continue with Google</Trans>
                 </ActionButton>
                 <ActionButton
-                    className="gap-2"
+                    className={OPTION_BUTTON_CLASS_NAME}
                     variant="secondary"
                     loading={loadingOption === 'apple'}
                     onClick={onApple}
@@ -61,7 +68,7 @@ export const SignInCard = memo(function SignInCard({
                     <Trans>Continue with Apple</Trans>
                 </ActionButton>
                 <ActionButton
-                    className="gap-2"
+                    className={OPTION_BUTTON_CLASS_NAME}
                     variant="secondary"
                     loading={loadingOption === 'email'}
                     onClick={onEmail}
@@ -69,7 +76,7 @@ export const SignInCard = memo(function SignInCard({
                     <MailIcon width={20} height={20} />
                     <Trans>Continue with Email</Trans>
                 </ActionButton>
-                <ActionButton className="gap-2" variant="secondary" onClick={onScanApp}>
+                <ActionButton className={OPTION_BUTTON_CLASS_NAME} variant="secondary" onClick={onScanApp}>
                     <QrcodeIcon width={20} height={20} />
                     <Trans>Scan with Firefly App</Trans>
                 </ActionButton>
