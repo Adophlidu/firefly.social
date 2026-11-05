@@ -19,11 +19,13 @@ import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { formatFileSize } from '@dimensiondev/utils/formatFileSize';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { type ComponentType, memo, useEffect, useState } from 'react';
+import { type ComponentType, memo, useEffect, useRef, useState } from 'react';
 
 import { type Artifact, getArtifactSignedUrl } from '#/lib/artifacts.js';
 
-export type ArtifactAction = 'open' | 'download' | 'ask' | 'rename' | 'delete';
+export type ArtifactAction = 'open' | 'download' | 'ask' | 'delete';
+
+const TITLE_MAX_LENGTH = 200;
 
 export type ArtifactView = 'grid' | 'list';
 
@@ -85,18 +87,82 @@ interface ArtifactItemProps {
     view: ArtifactView;
     busy: boolean;
     onAction: (artifact: Artifact, action: ArtifactAction) => void;
+    onRename: (artifact: Artifact, title: string) => void;
 }
 
-export const ArtifactItem = memo(function ArtifactItem({ artifact, view, busy, onAction }: ArtifactItemProps) {
+export const ArtifactItem = memo(function ArtifactItem({
+    artifact,
+    view,
+    busy,
+    onAction,
+    onRename,
+}: ArtifactItemProps) {
     const { t, i18n } = useLingui();
     const kindLabel = useKindLabel(artifact.kind);
     const thumbnail = useThumbnailUrl(artifact, view === 'grid');
     const [thumbnailFailed, setThumbnailFailed] = useState(false);
+    const [editing, setEditing] = useState(false);
+    const [draftTitle, setDraftTitle] = useState('');
+    const inputRef = useRef<HTMLInputElement>(null);
+    const renameDoneRef = useRef(false);
     const KindIcon = KIND_ICONS[artifact.kind] ?? DocumentIcon;
     const updated = formatRelativeTime(artifact.updatedAt, { locale: i18n.locale });
     const open = () => {
         if (!busy) onAction(artifact, 'open');
     };
+
+    useEffect(() => {
+        if (!editing) return;
+        // Closing the menu moves focus away. Focus on the next turn so the caret stays
+        // in the filename.
+        const timer = window.setTimeout(() => {
+            inputRef.current?.focus();
+            inputRef.current?.select();
+        }, 0);
+        return () => window.clearTimeout(timer);
+    }, [editing]);
+
+    const startRename = () => {
+        renameDoneRef.current = false;
+        setDraftTitle(artifact.title);
+        setEditing(true);
+    };
+
+    const finishRename = (title: string | null) => {
+        if (renameDoneRef.current) return;
+        renameDoneRef.current = true;
+        setEditing(false);
+        if (title) onRename(artifact, title);
+    };
+
+    const commitDraft = () => {
+        const title = draftTitle.trim();
+        finishRename(title && title !== artifact.title ? title : null);
+    };
+
+    const titleInput = (
+        <input
+            ref={inputRef}
+            type="text"
+            value={draftTitle}
+            maxLength={TITLE_MAX_LENGTH}
+            autoComplete="off"
+            spellCheck={false}
+            aria-label={t`File name`}
+            className="w-full min-w-0 border-b border-main bg-transparent p-0 text-medium font-bold text-main outline-none"
+            onChange={(event) => setDraftTitle(event.currentTarget.value)}
+            onBlur={commitDraft}
+            onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    commitDraft();
+                } else if (event.key === 'Escape') {
+                    event.preventDefault();
+                    finishRename(null);
+                }
+            }}
+        />
+    );
 
     const menu = (
         <MoreActionMenu
@@ -105,16 +171,16 @@ export const ArtifactItem = memo(function ArtifactItem({ artifact, view, busy, o
             button={<MoreIcon className="size-5" />}
         >
             <MenuGroup className="min-w-44">
+                <MenuActionItem icon={<FireflyAiIcon className="size-4" />} onSelect={() => onAction(artifact, 'ask')}>
+                    <Trans>Ask Firefly AI</Trans>
+                </MenuActionItem>
                 <MenuActionItem
                     icon={<DownloadIcon className="size-4" />}
                     onSelect={() => onAction(artifact, 'download')}
                 >
                     <Trans>Download</Trans>
                 </MenuActionItem>
-                <MenuActionItem icon={<FireflyAiIcon className="size-4" />} onSelect={() => onAction(artifact, 'ask')}>
-                    <Trans>Ask Firefly AI</Trans>
-                </MenuActionItem>
-                <MenuActionItem icon={<EditIcon className="size-4" />} onSelect={() => onAction(artifact, 'rename')}>
+                <MenuActionItem icon={<EditIcon className="size-4" />} onSelect={startRename}>
                     <Trans>Rename</Trans>
                 </MenuActionItem>
                 <MenuActionItem
@@ -135,61 +201,96 @@ export const ArtifactItem = memo(function ArtifactItem({ artifact, view, busy, o
         'aria-label': t`Open ${artifact.title}`,
     };
 
+    const fileMeta = (
+        <span className="truncate text-xs text-second">
+            {kindLabel} · {formatFileSize(artifact.sizeBytes)}
+        </span>
+    );
+
     if (view === 'list') {
         return (
             <li className="group flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lightBg">
-                <button {...openButtonProps} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-lightBg text-second group-hover:bg-bg">
-                        {busy ? <LoadingIcon size="sm" /> : <KindIcon className="size-5" />}
-                    </span>
-                    <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="truncate text-medium font-bold text-main">{artifact.title}</span>
-                        <span className="truncate text-xs text-second">
-                            {kindLabel} · {formatFileSize(artifact.sizeBytes)}
+                {editing ? (
+                    <>
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-lightBg text-second group-hover:bg-bg">
+                            {busy ? <LoadingIcon size="sm" /> : <KindIcon className="size-5" />}
                         </span>
-                    </span>
-                    <span className="shrink-0 text-xs text-second max-sm:hidden">{updated}</span>
-                </button>
+                        <span className="flex min-w-0 flex-1 flex-col">
+                            {titleInput}
+                            {fileMeta}
+                        </span>
+                        <span className="shrink-0 text-xs text-second max-sm:hidden">{updated}</span>
+                    </>
+                ) : (
+                    <button {...openButtonProps} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-lightBg text-second group-hover:bg-bg">
+                            {busy ? <LoadingIcon size="sm" /> : <KindIcon className="size-5" />}
+                        </span>
+                        <span className="flex min-w-0 flex-1 flex-col">
+                            <span className="truncate text-medium font-bold text-main">{artifact.title}</span>
+                            {fileMeta}
+                        </span>
+                        <span className="shrink-0 text-xs text-second max-sm:hidden">{updated}</span>
+                    </button>
+                )}
                 {menu}
             </li>
         );
     }
 
+    const preview = (
+        <>
+            {thumbnail && !thumbnailFailed ? (
+                // A signed Blob URL, short-lived and outside next/image's allowed hosts.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                    src={thumbnail}
+                    alt=""
+                    loading="lazy"
+                    className="size-full object-cover"
+                    onError={() => setThumbnailFailed(true)}
+                />
+            ) : (
+                <KindIcon className="size-10 text-second" />
+            )}
+            {busy ? (
+                <span className="absolute inset-0 flex items-center justify-center bg-primaryBottom/60">
+                    <LoadingIcon size="md" className="text-main" />
+                </span>
+            ) : null}
+        </>
+    );
+    const previewClassName =
+        'relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-lightBg';
+
     return (
         <li className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-primaryBottom transition-shadow hover:shadow-popover">
-            <button
-                {...openButtonProps}
-                className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-lightBg"
-            >
-                {thumbnail && !thumbnailFailed ? (
-                    // A signed Blob URL, short-lived and outside next/image's allowed hosts.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                        src={thumbnail}
-                        alt=""
-                        loading="lazy"
-                        className="size-full object-cover"
-                        onError={() => setThumbnailFailed(true)}
-                    />
-                ) : (
-                    <KindIcon className="size-10 text-second" />
-                )}
-                {busy ? (
-                    <span className="absolute inset-0 flex items-center justify-center bg-primaryBottom/60">
-                        <LoadingIcon size="md" className="text-main" />
-                    </span>
-                ) : null}
-            </button>
+            {editing ? (
+                <div className={previewClassName}>{preview}</div>
+            ) : (
+                <button {...openButtonProps} className={previewClassName}>
+                    {preview}
+                </button>
+            )}
             <div className="flex items-center gap-2 p-3">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-lightBg text-second">
                     <KindIcon className="size-5" />
                 </span>
-                <button {...openButtonProps} className="flex min-w-0 flex-1 flex-col text-left">
-                    <span className="truncate text-medium font-bold text-main">{artifact.title}</span>
-                    <span className="truncate text-xs text-second">
-                        <Trans>Updated {updated}</Trans>
+                {editing ? (
+                    <span className="flex min-w-0 flex-1 flex-col text-left">
+                        {titleInput}
+                        <span className="truncate text-xs text-second">
+                            <Trans>Updated {updated}</Trans>
+                        </span>
                     </span>
-                </button>
+                ) : (
+                    <button {...openButtonProps} className="flex min-w-0 flex-1 flex-col text-left">
+                        <span className="truncate text-medium font-bold text-main">{artifact.title}</span>
+                        <span className="truncate text-xs text-second">
+                            <Trans>Updated {updated}</Trans>
+                        </span>
+                    </button>
+                )}
                 {menu}
             </div>
         </li>

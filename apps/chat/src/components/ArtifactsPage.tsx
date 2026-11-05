@@ -8,7 +8,6 @@ import { SortIcon } from '@dimensiondev/icons/SortIcon';
 import { UploadIcon } from '@dimensiondev/icons/UploadIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { Input } from '@dimensiondev/ui/Input';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuOptionItem } from '@dimensiondev/ui/MenuActionItem';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -21,7 +20,7 @@ import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation.js';
-import { type ChangeEvent, type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { type ArtifactAction, ArtifactItem, type ArtifactView } from '#/components/ArtifactItem.js';
 import { useArtifacts } from '#/hooks/useArtifacts.js';
@@ -50,7 +49,6 @@ type ArtifactsTab = 'yours' | 'shared';
 
 const VIEW_STORAGE_KEY = 'firefly-chat:artifacts-view';
 const SORT_STORAGE_KEY = 'firefly-chat:artifacts-sort';
-const TITLE_MAX_LENGTH = 200;
 
 function readStored<const T extends string>(key: string, allowed: readonly T[], fallback: NoInfer<T>): T {
     try {
@@ -69,7 +67,9 @@ function writeStored(key: string, value: string) {
     }
 }
 
-type PendingDialog = { type: 'rename' | 'delete'; artifact: Artifact };
+interface PendingDelete {
+    artifact: Artifact;
+}
 
 export function ArtifactsPage({ embedded }: { embedded: boolean }) {
     const { t, i18n } = useLingui();
@@ -82,11 +82,10 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
     const [busyId, setBusyId] = useState<string | null>(null);
     const [uploading, setUploading] = useState(false);
     // Keep the artifact after close so the exit transition does not flash an empty title.
-    const [dialog, setDialog] = useState<{ open: boolean; pending: PendingDialog | null }>({
+    const [dialog, setDialog] = useState<{ open: boolean; pending: PendingDelete | null }>({
         open: false,
         pending: null,
     });
-    const [draftTitle, setDraftTitle] = useState('');
     const fileInputRef = useRef<HTMLInputElement>(null);
     const sentinelRef = useRef<HTMLDivElement>(null);
 
@@ -147,13 +146,8 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
 
     const handleAction = useCallback(
         (artifact: Artifact, action: ArtifactAction) => {
-            if (action === 'rename') {
-                setDraftTitle(artifact.title);
-                setDialog({ open: true, pending: { type: 'rename', artifact } });
-                return;
-            }
             if (action === 'delete') {
-                setDialog({ open: true, pending: { type: 'delete', artifact } });
+                setDialog({ open: true, pending: { artifact } });
                 return;
             }
             if (action === 'ask') {
@@ -178,20 +172,18 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
 
     const closeDialog = () => setDialog((current) => ({ ...current, open: false }));
 
-    const submitRename = (event: FormEvent) => {
-        event.preventDefault();
-        const pending = dialog.pending;
-        const title = draftTitle.trim();
-        closeDialog();
-        if (!pending || !title || title === pending.artifact.title) return;
-        upsert({ ...pending.artifact, title });
-        void renameArtifact(pending.artifact.artifactId, title)
-            .then(upsert)
-            .catch(() => {
-                upsert(pending.artifact);
-                enqueueSnackbar(t`Could not rename that file.`, { variant: 'error' });
-            });
-    };
+    const handleRename = useCallback(
+        (artifact: Artifact, title: string) => {
+            upsert({ ...artifact, title });
+            void renameArtifact(artifact.artifactId, title)
+                .then(upsert)
+                .catch(() => {
+                    upsert(artifact);
+                    enqueueSnackbar(t`Could not rename that file.`, { variant: 'error' });
+                });
+        },
+        [enqueueSnackbar, t, upsert],
+    );
 
     const confirmDelete = () => {
         const pending = dialog.pending;
@@ -328,6 +320,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                             view={view}
                             busy={busyId === artifact.artifactId}
                             onAction={handleAction}
+                            onRename={handleRename}
                         />
                     ))}
                 </ul>
@@ -426,47 +419,27 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
             <Modal
                 open={dialog.open}
                 onClose={closeDialog}
-                title={pendingDialog?.type === 'rename' ? <Trans>Rename file</Trans> : <Trans>Delete file?</Trans>}
+                title={<Trans>Delete file?</Trans>}
                 enableClose
                 className="w-[320px] max-w-[clamp(386px,90vw,95vw)] bg-bgModal md:w-[400px]"
                 panelClassName="contents"
             >
-                {pendingDialog?.type === 'rename' ? (
-                    <form className="flex flex-1 flex-col gap-6 p-6 pt-0" onSubmit={submitRename}>
-                        <Input
-                            value={draftTitle}
-                            maxLength={TITLE_MAX_LENGTH}
-                            aria-label={t`File name`}
-                            autoFocus
-                            onChange={(event) => setDraftTitle(event.currentTarget.value)}
-                        />
-                        <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
-                            <ActionButton type="button" variant="secondary" onClick={closeDialog}>
-                                <Trans>Cancel</Trans>
-                            </ActionButton>
-                            <ActionButton type="submit" disabled={!draftTitle.trim()}>
-                                <Trans>Save</Trans>
-                            </ActionButton>
-                        </div>
-                    </form>
-                ) : (
-                    <div className="flex flex-1 flex-col gap-6 p-6 pt-0">
-                        <p className="break-words text-medium text-main">
-                            <Trans>
-                                “{pendingDialog?.artifact.title}” will be removed from your library. Chats it was
-                                already sent to keep their copy.
-                            </Trans>
-                        </p>
-                        <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
-                            <ActionButton variant="secondary" onClick={closeDialog}>
-                                <Trans>Cancel</Trans>
-                            </ActionButton>
-                            <ActionButton variant="danger" onClick={confirmDelete}>
-                                <Trans>Delete</Trans>
-                            </ActionButton>
-                        </div>
+                <div className="flex flex-1 flex-col gap-6 p-6 pt-0">
+                    <p className="break-words text-medium text-main">
+                        <Trans>
+                            “{pendingDialog?.artifact.title}” will be removed from your library. Chats it was already
+                            sent to keep their copy.
+                        </Trans>
+                    </p>
+                    <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
+                        <ActionButton variant="secondary" onClick={closeDialog}>
+                            <Trans>Cancel</Trans>
+                        </ActionButton>
+                        <ActionButton variant="danger" onClick={confirmDelete}>
+                            <Trans>Delete</Trans>
+                        </ActionButton>
                     </div>
-                )}
+                </div>
             </Modal>
         </div>
     );
