@@ -91,10 +91,6 @@ export const ChatRedeemCodeFromUrl = memo(function ChatRedeemCodeFromUrl({ code,
         );
     }
 
-    // A failed redeem already returned above. This check is what lets TypeScript
-    // see `result` on the success branch.
-    if (!outcome.ok) return null;
-
     return (
         <div role="status" aria-busy className={CHAT_GATE_CARD_CLASS_NAME}>
             <LoadingIcon size="lg" className="mx-auto text-[#9333ea]" />
