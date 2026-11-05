@@ -3,8 +3,8 @@ Package Analysis
 
 Application: apps/wallet
 
-Total packages: 2236
-Packages with multiple versions: 244
+Total packages: 2237
+Packages with multiple versions: 245
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -51,6 +51,7 @@ Packages with Multiple Versions
  @floating-ui/dom@1.6.5,1.7.6
  @formatjs/icu-messageformat-parser@3.5.18,3.5.21
  @formatjs/icu-skeleton-parser@2.1.11,2.1.12
+ @grpc/proto-loader@0.7.15,0.8.1
  @internationalized/date@3.12.2,3.5.4
  @internationalized/number@3.5.3,3.6.7
  @jridgewell/trace-mapping@0.3.31,0.3.9
@@ -127,7 +128,7 @@ Packages with Multiple Versions
  base64-js@0.0.8,1.5.1
  bn.js@4.12.3,5.2.3
  boolbase@1.0.0,2.0.0
- brace-expansion@1.1.18,2.1.4,5.0.9
+ brace-expansion@1.1.21,2.1.7,5.0.12
 *bs58@4.0.1,5.0.0,6.0.0
 *buffer@5.6.0,5.7.1,6.0.3
  cac@6.7.14,7.0.0
@@ -197,7 +198,7 @@ Packages with Multiple Versions
  lru-cache@11.5.1,5.1.1,6.0.0
  mdn-data@2.0.14,2.0.28,2.27.1
  mime-db@1.52.0,1.54.0
- minimatch@10.2.6,3.1.5,5.1.9
+ minimatch@11.0.1,3.1.5,5.1.9
  neverthrow@6.2.2,8.2.0
  next@16.4.2,16.4.3
 *nitro@3.0.1-alpha.2,3.0.260903-beta
@@ -212,7 +213,7 @@ Packages with Multiple Versions
  picomatch@4.0.4,4.0.7
 *postcss@8.5.26,8.5.29,8.5.30
  postcss-nested@6.2.0,7.0.2
- postcss-selector-parser@6.1.4,7.1.1
+ postcss-selector-parser@6.1.5,7.1.7
 *prettier@3.2.5,3.8.5,3.9.7
  pretty-format@27.5.1,29.7.0,3.8.0
  proxy-compare@3.0.0,3.0.1
@@ -255,7 +256,7 @@ Packages with Multiple Versions
  yargs-parser@18.1.3,21.1.1
  yocto-queue@0.1.0,1.2.2
 *zod@3.22.4,3.25.76,4.6.6,4.6.7
- zustand@5.0.0,5.0.15,5.0.16,5.0.3
+ zustand@5.0.0,5.0.15,5.0.3
 
 Packages with Single Version
 ----------------------------
@@ -520,8 +521,7 @@ Packages with Single Version
  @formatjs/intl-localematcher@0.8.14
  @gql.tada/cli-utils@1.7.4
  @gql.tada/internal@1.0.10
- @grpc/grpc-js@1.9.16
- @grpc/proto-loader@0.7.15
+ @grpc/grpc-js@1.14.6
  @headlessui/react@2.2.10
  @hono/zod-validator@0.7.6
  @humanfs/core@0.19.2
@@ -557,6 +557,7 @@ Packages with Single Version
  @img/sharp-win32-ia32@0.35.5
  @img/sharp-win32-x64@0.35.5
  @internationalized/string@3.2.9
+ @isaacs/nonrecursive-glob-match@1.0.1
  @jest/schemas@29.6.3
  @jest/types@29.6.3
  @jridgewell/gen-mapping@0.3.13
@@ -564,6 +565,7 @@ Packages with Single Version
  @jridgewell/resolve-uri@3.1.2
  @jridgewell/source-map@0.3.11
  @jridgewell/sourcemap-codec@1.5.5
+ @js-sdsl/ordered-map@4.4.2
  @lens-chain/storage-client@1.0.6
  @lens-protocol/client@0.0.0-canary-20250430134539
  @lens-protocol/env@0.0.0-canary-20250430134539
@@ -1346,7 +1348,7 @@ Packages with Single Version
  available-typed-arrays@1.0.7
  await-lock@2.2.2
  axe-core@4.12.1
- axios@1.19.0
+ axios@1.20.0
  axios-retry@4.5.0
  axobject-query@4.1.0
  babel-dead-code-elimination@1.0.12
@@ -1556,7 +1558,7 @@ Packages with Single Version
  fast-stable-stringify@1.0.0
  fast-string-truncated-width@3.0.3
  fast-string-width@3.0.2
- fast-uri@4.1.4
+ fast-uri@4.2.3
  fast-wrap-ansi@0.2.2
  fast-xml-parser@4.5.6
  fastest-stable-stringify@2.0.2
@@ -1576,7 +1578,7 @@ Packages with Single Version
  flat-cache@4.0.1
  flatted@3.4.4
  focus-trap@7.5.4
- follow-redirects@1.16.0
+ follow-redirects@1.16.2
  for-each@0.3.5
  form-data@4.0.6
  formatly@0.7.0
@@ -1871,7 +1873,6 @@ Packages with Single Version
  node-mock-http@1.0.4
  node-releases@2.0.54
  node-stdlib-browser@1.3.1
- nodemailer@7.0.13
  normalize-path@3.0.0
 *nuqs@2.8.9
  oauth@0.9.15
@@ -1919,7 +1920,7 @@ Packages with Single Version
  path-to-regexp@6.3.0
  path-type@4.0.0
  pathe@2.0.3
- pbkdf2@3.1.6
+ pbkdf2@3.1.7
  perfect-debounce@1.0.0
  perfect-freehand@1.2.3
  picocolors@1.1.1
@@ -1964,7 +1965,7 @@ Packages with Single Version
  public-encrypt@4.0.3
  qrcode@1.5.3
  qrcode-generator@2.0.4
- qs@6.16.0
+ qs@6.16.1
  quansync@1.0.0
  querystring-es3@0.2.1
  queue-microtask@1.2.3
@@ -2042,8 +2043,8 @@ Packages with Single Version
  scheduler@0.27.0
  schema-utils@4.3.3
  screenfull@5.2.0
- serialize-javascript@7.0.5
- seroval@1.6.7
+ serialize-javascript@7.1.3
+ seroval@1.7.1
  seroval-plugins@1.6.7
  server-only@0.0.1
  set-blocking@2.0.0
@@ -2065,7 +2066,7 @@ Packages with Single Version
  signal-exit@4.1.0
  sisteransi@1.0.5
  slice-ansi@4.0.0
- smol-toml@1.8.0
+ smol-toml@1.9.1
  snake-case@3.0.4
  sonic-boom@4.2.1
  sonner@2.0.8
@@ -2170,7 +2171,7 @@ Packages with Single Version
  unbox-primitive@1.1.0
  unconfig-core@7.5.0
  uncrypto@0.1.3
- undici@7.29.1
+ undici@7.30.1
  unenv@2.0.0-rc.24
  unicode-canonical-property-names-ecmascript@2.0.1
  unicode-match-property-ecmascript@2.0.0
