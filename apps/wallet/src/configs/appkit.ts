@@ -5,6 +5,7 @@ import { OptionsController } from '@reown/appkit-controllers';
 
 import { solanaAdapter, solanaNetworks } from '#/configs/solanaClient.js';
 import { wagmiAdapter, wagmiNetworks } from '#/configs/wagmiClient.js';
+import { settleWalletConnectSession } from '#/configs/walletConnectSession.js';
 import { selectAppKitEvmNetworks } from '#/helpers/appKitNetworks.js';
 
 // appkit gets mainnets only (FW-8286); wagmiNetworks itself stays complete —
@@ -42,4 +43,11 @@ export const appKit = createAppKit({
 appKit.updateRemoteFeatures({ multiWallet: true });
 OptionsController.subscribeKey('remoteFeatures', (features) => {
     if (!features?.multiWallet) appKit.updateRemoteFeatures({ multiWallet: true });
+});
+
+// createAppKit() already initializes the WalletConnect UniversalProvider (it
+// syncs the stored session on init), so this await adds nothing; the helper
+// explains why a multi-chain session needs the fixups.
+void appKit.getUniversalProvider().then((provider) => {
+    if (provider) settleWalletConnectSession(provider);
 });

@@ -40,6 +40,18 @@ export const wagmiAdapter = new WagmiAdapter({
 
 export const wagmiConfig = wagmiAdapter.wagmiConfig;
 
+// The wallet iframe shares this origin with the host, and appkit's unprefixed
+// storage keys carry its WalletConnect connections into the host too. Without
+// host-side WalletConnect history, the wagmi connector's staleness check sees
+// an empty requestedChains list and would DISCONNECT such an inherited session
+// on the next isAuthorized. Prime the bookkeeping with every wagmi chain (the
+// connector's isNewChainsStale: false mode) so inherited sessions are never
+// treated as stale.
+void wagmiConfig.storage?.setItem(
+    'walletConnect.requestedChains',
+    wagmiChains.map((chain) => chain.id),
+);
+
 // Make the real config available to synchronous read paths that otherwise use
 // the fallback config (see configs/wagmiConfigHolder.ts).
 registerWagmiConfig(wagmiConfig);
