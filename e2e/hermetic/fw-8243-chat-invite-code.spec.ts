@@ -50,7 +50,6 @@ test('an account without quota sees the invite modal; a wrong code errors, a val
 
     const dialog = page.getByRole('dialog', { name: 'Firefly AI Early Access' });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByText('Closed Alpha · Invite-Only')).toBeVisible();
     await expect(dialog.getByText('Each invite code can only be redeemed once.')).toBeVisible();
     // The placeholder stands in for the chat; no chat iframe for a gated account.
     await expect(page.locator('iframe')).toHaveCount(0);

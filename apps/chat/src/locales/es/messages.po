@@ -345,9 +345,6 @@ msgstr "Estas publicaciones están protegidas"
 msgid "The author is muted by you."
 msgstr "El autor está silenciado por ti."
 
-msgid "Usage"
-msgstr "Uso"
-
 msgid "Bookmarks"
 msgstr "Marcadores"
 

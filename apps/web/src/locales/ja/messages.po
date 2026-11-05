@@ -1464,9 +1464,6 @@ msgstr "この QR コードをスキャンし、Farcaster モバイルアプリ�
 msgid "Made 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行しました"
 
-msgid "Closed Alpha · Invite-Only"
-msgstr "クローズドアルファ · 招待制"
-
 msgid "Your waitlist application has been approved."
 msgstr "ウェイトリストへの申請が承認されました。"
 

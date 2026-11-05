@@ -340,9 +340,6 @@ msgstr "这些帖子受保护"
 msgid "The author is muted by you."
 msgstr "您已隐藏此作者。"
 
-msgid "Usage"
-msgstr "用量"
-
 msgid "Bookmarks"
 msgstr "收藏"
 

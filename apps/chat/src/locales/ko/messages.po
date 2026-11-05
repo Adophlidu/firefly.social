@@ -340,9 +340,6 @@ msgstr "이 게시물은 보호되어 있습니다"
 msgid "The author is muted by you."
 msgstr "이 작성자를 숨겼습니다."
 
-msgid "Usage"
-msgstr "사용량"
-
 msgid "Bookmarks"
 msgstr "북마크"
 

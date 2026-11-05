@@ -1464,9 +1464,6 @@ msgstr "掃描此QR碼，並在 Farcaster 行動版應用中確認註冊認證�
 msgid "Made 1 wallet lookup"
 msgstr "已查詢 1 個錢包"
 
-msgid "Closed Alpha · Invite-Only"
-msgstr "封閉內測 · 僅限邀請"
-
 msgid "Your waitlist application has been approved."
 msgstr "你的候補名單申請已通過。"
 

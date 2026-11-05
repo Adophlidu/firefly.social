@@ -70,10 +70,6 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({
             <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-[rgba(233,213,255,0.6)] bg-[linear-gradient(45deg,rgba(168,85,247,0.15),rgba(99,102,241,0.15))] text-[#7e22ce] shadow-[inset_0_2px_4px_0_rgba(0,0,0,0.05)]">
                 <LockIcon width={24} height={24} aria-hidden />
             </div>
-            <div className="mx-auto mt-4 flex w-fit items-center gap-1.5 rounded-full border border-[rgba(233,213,255,0.5)] bg-[rgba(243,232,255,0.7)] px-3 py-1 text-xs font-medium leading-4 text-[#6b21a8] dark:bg-[rgba(147,51,234,0.15)] dark:text-[#d8b4fe]">
-                <span className="size-1.5 rounded-full bg-[#9333ea]" aria-hidden />
-                <Trans>Closed Alpha · Invite-Only</Trans>
-            </div>
             <p className="mx-auto mt-3.5 max-w-[340px] text-sm font-medium leading-[22.75px] text-second">
                 <Trans>
                     Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics.
@@ -109,7 +105,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({
                         </Trans>
                     )}
                 </p>
-                <div className="flex w-full items-center justify-center gap-3">
+                <div className="flex w-full items-center justify-center">
                     <p className="text-caption font-medium leading-[16.5px] text-second">
                         <Trans>Each invite code can only be redeemed once.</Trans>
                     </p>

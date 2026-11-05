@@ -344,9 +344,6 @@ msgstr "These posts are protected"
 msgid "The author is muted by you."
 msgstr "The author is muted by you."
 
-msgid "Usage"
-msgstr "Usage"
-
 msgid "Bookmarks"
 msgstr "Bookmarks"
 

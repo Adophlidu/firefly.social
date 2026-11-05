@@ -340,9 +340,6 @@ msgstr "這些貼文受到保護"
 msgid "The author is muted by you."
 msgstr "您已隱藏此作者。"
 
-msgid "Usage"
-msgstr "用量"
-
 msgid "Bookmarks"
 msgstr "書籤"
 

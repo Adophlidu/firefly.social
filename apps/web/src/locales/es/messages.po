@@ -1474,9 +1474,6 @@ msgstr "Escanea este código QR y confirma en tu aplicación móvil de Farcaster
 msgid "Made 1 wallet lookup"
 msgstr "Consultó 1 wallet"
 
-msgid "Closed Alpha · Invite-Only"
-msgstr "Alfa cerrada · Solo con invitación"
-
 msgid "Your waitlist application has been approved."
 msgstr "Tu solicitud a la lista de espera ha sido aprobada."
 

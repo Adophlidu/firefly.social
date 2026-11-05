@@ -340,9 +340,6 @@ msgstr "これらの投稿は保護されています"
 msgid "The author is muted by you."
 msgstr "この投稿者をミュートしています。"
 
-msgid "Usage"
-msgstr "使用量"
-
 msgid "Bookmarks"
 msgstr "ブックマーク"
 
