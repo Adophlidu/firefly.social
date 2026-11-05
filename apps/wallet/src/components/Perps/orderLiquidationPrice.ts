@@ -13,8 +13,8 @@ interface Options {
     crossAccountValue?: string;
     /** Maintenance margin the account's cross positions already use, this coin's included. */
     crossMaintenanceMargin?: string;
-    /** The cross position already open in this coin; the order is estimated on top of it. */
-    crossPosition?: { szi: string; positionValue: string };
+    /** The position already open in this coin, in the order's margin mode; the order is estimated on top of it. */
+    position?: { szi: string; positionValue: string };
     marginTiers?: MarginTableResponse['marginTiers'];
 }
 
@@ -35,14 +35,18 @@ export function resolveEstimatedFillPrice({
 }
 
 export function calculateOrderLiquidationPrice(options: Options): BigNumber | null {
-    const { isLong, isIsolated, entryPrice, size, leverage, maxLeverage, marginTiers } = options;
+    const { isLong, isIsolated, entryPrice, size, leverage, maxLeverage, marginTiers, position } = options;
+    // Hyperliquid estimates the position the order leaves behind, not the order alone.
+    const netSize = new BigNumber(position?.szi ?? '0').plus(isLong ? size : new BigNumber(size).negated());
+    if (!netSize.isFinite() || netSize.isZero()) return null;
+
+    const initialMargin = netSize.abs().multipliedBy(entryPrice).dividedBy(leverage);
     if (isIsolated) {
-        const margin = new BigNumber(entryPrice).multipliedBy(size).abs().dividedBy(leverage);
         return calculateIsolatedLiquidationPrice({
-            isLong,
+            isLong: netSize.gt(0),
             referencePrice: entryPrice,
-            size,
-            margin: margin.toFixed(),
+            size: netSize.abs().toFixed(),
+            margin: initialMargin.toFixed(),
             maxLeverage,
             marginTiers,
         });
@@ -51,19 +55,18 @@ export function calculateOrderLiquidationPrice(options: Options): BigNumber | nu
     const accountValue = new BigNumber(options.crossAccountValue ?? '');
     if (!accountValue.isFinite() || accountValue.lte(0)) return null;
 
-    const { crossMaintenanceMargin = '0', crossPosition } = options;
-    const netSize = new BigNumber(crossPosition?.szi ?? '0').plus(isLong ? size : new BigNumber(size).negated());
-    if (!netSize.isFinite() || netSize.isZero()) return null;
-
     // The shared formula charges maintenance margin for the resulting position, so only the other
     // positions' share comes out of the collateral here.
-    const positionMaintenanceMargin = new BigNumber(crossPosition?.positionValue ?? '0')
+    const positionMaintenanceMargin = new BigNumber(position?.positionValue ?? '0')
         .multipliedBy(0.5)
         .dividedBy(maxLeverage);
     const otherMaintenanceMargin = BigNumber.maximum(
-        new BigNumber(crossMaintenanceMargin).minus(positionMaintenanceMargin),
+        new BigNumber(options.crossMaintenanceMargin ?? '0').minus(positionMaintenanceMargin),
         0,
     );
+    // Hyperliquid assumes the account can afford the position, so the collateral is never below its
+    // initial margin: an order beyond the balance is estimated at the selected leverage.
+    const collateral = BigNumber.maximum(accountValue.minus(otherMaintenanceMargin), initialMargin);
     const value = new BigNumber(
         calculateLiquidationPrice({
             isLong: netSize.gt(0),
@@ -72,7 +75,7 @@ export function calculateOrderLiquidationPrice(options: Options): BigNumber | nu
             size: netSize.abs().toFixed(),
             leverage,
             maxLeverage,
-            accountValue: accountValue.minus(otherMaintenanceMargin).toFixed(),
+            accountValue: collateral.toFixed(),
         }),
     );
     return value.isFinite() && value.gt(0) ? value : null;

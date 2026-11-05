@@ -70,7 +70,7 @@ describe('calculateOrderLiquidationPrice', () => {
             maxLeverage: 20,
             crossAccountValue: '14.868793',
             crossMaintenanceMargin: '1.109511',
-            crossPosition: { szi: '-0.117', positionValue: '44.38044' },
+            position: { szi: '-0.117', positionValue: '44.38044' },
         };
 
         // Adding to the short, then reducing it. Hyperliquid showed 455.84 and about 593 for this account.
@@ -89,9 +89,54 @@ describe('calculateOrderLiquidationPrice', () => {
                 maxLeverage: 20,
                 crossAccountValue: '14.868793',
                 crossMaintenanceMargin: '1.109511',
-                crossPosition: { szi: '-0.117', positionValue: '44.38044' },
+                position: { szi: '-0.117', positionValue: '44.38044' },
             }),
         ).toBeNull();
+    });
+
+    it('never puts the collateral below the initial margin of the resulting position', () => {
+        // 13.87 of cross collateral cannot open 199 USDC at 5x; Hyperliquid showed 69.366.
+        const beyondBalance = calculateOrderLiquidationPrice({
+            isLong: true,
+            isIsolated: false,
+            entryPrice: '82.38',
+            size: '2.42',
+            leverage: 5,
+            maxLeverage: 10,
+            crossAccountValue: '14.98',
+            crossMaintenanceMargin: '1.11',
+        });
+        // Selling 400 USDC on top of a 0.117 short; Hyperliquid showed 387.49.
+        const onTopOfPosition = calculateOrderLiquidationPrice({
+            isLong: false,
+            isIsolated: false,
+            entryPrice: '378.26',
+            size: '1.057',
+            leverage: 20,
+            maxLeverage: 20,
+            crossAccountValue: '14.98',
+            crossMaintenanceMargin: '1.11',
+            position: { szi: '-0.117', positionValue: '44.26' },
+        });
+
+        expect(beyondBalance?.toFixed(2)).toBe('69.37');
+        expect(onTopOfPosition?.toFixed(2)).toBe('387.49');
+    });
+
+    it('takes the side of the resulting position for an isolated order', () => {
+        const options = {
+            isLong: true,
+            isIsolated: true,
+            entryPrice: '2416.8',
+            leverage: 3,
+            maxLeverage: 25,
+            position: { szi: '-0.0197', positionValue: '47.61' },
+        };
+
+        // Buying into an isolated short: still short after 0.0082, long after 0.0248.
+        // Hyperliquid showed 3,159.2 and 1,644.6.
+        expect(calculateOrderLiquidationPrice({ ...options, size: '0.0082' })?.toFixed(1)).toBe('3159.2');
+        expect(calculateOrderLiquidationPrice({ ...options, size: '0.0248' })?.toFixed(1)).toBe('1644.1');
     });
 
     it('uses the mark price for a marketable limit order', () => {

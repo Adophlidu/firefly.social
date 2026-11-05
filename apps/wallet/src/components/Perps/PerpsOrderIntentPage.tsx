@@ -184,7 +184,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     }, [coinInfo, orderPrice, sizeInput, sizeUnit]);
     const position = account.data?.assetPositions.find(({ position }) => position.coin === rawCoin)?.position;
     const positionSize = position?.szi;
-    const crossPosition = position?.leverage.type === 'cross' ? position : undefined;
+    const positionInMode = position?.leverage.type === marginMode ? position : undefined;
     const isReduceOnlyTooLarge =
         reduceOnly &&
         account.data !== undefined &&
@@ -220,7 +220,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             maxLeverage,
             crossAccountValue: crossMargin?.accountValue,
             crossMaintenanceMargin: crossMargin?.maintenanceMargin,
-            crossPosition,
+            position: positionInMode,
             marginTiers: coinInfo?.marginTable?.marginTiers,
         });
         return value && coinInfo ? formatPerpsPrice(value, coinInfo.szDecimals) : null;
@@ -228,7 +228,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         canCalculateOrderSummary,
         crossMargin?.accountValue,
         crossMargin?.maintenanceMargin,
-        crossPosition,
+        positionInMode,
         direction,
         estimatedFillPrice,
         leverage,
