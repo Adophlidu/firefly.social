@@ -29,7 +29,7 @@ export function AddFundGuide() {
                             <Trans>Predict on Polymarket</Trans>
                         </h3>
                         <p className="text-sm text-second">
-                            <Trans>Predict. Trade. Simply fund your Firefly predict wallet to begin.</Trans>
+                            <Trans>Add funds to your predict wallet to buy Yes or No on real-world events.</Trans>
                         </p>
                     </div>
                     <div className="flex w-full flex-col space-y-3">

@@ -62,9 +62,6 @@ msgstr "Órdenes abiertas"
 msgid "Available: {availableText} {0}"
 msgstr "Disponible: {availableText} {0}"
 
-msgid "Simply fund your Firefly perps wallet to begin."
-msgstr "Simplemente fondea tu billetera de perps de Firefly para comenzar."
-
 msgid "Show assets < 1 USD"
 msgstr "Mostrar activos menores a 1 USD"
 
@@ -1036,6 +1033,9 @@ msgstr "Confirmando…"
 msgid "To win"
 msgstr "Para ganar"
 
+msgid "Add funds to your predict wallet to buy Yes or No on real-world events."
+msgstr "Añade fondos a tu billetera de predicciones para comprar Sí o No en eventos del mundo real."
+
 msgid "Try again"
 msgstr "Intentar nuevamente"
 
@@ -1116,6 +1116,9 @@ msgstr "Confirmando su transacción..."
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "Precio inferior a {0}"
+
+msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
+msgstr "Añade USDC a tu billetera de perpetuos para operar en largo o en corto en BTC, ETH y más."
 
 msgid "Failed to cancel TP/SL."
 msgstr "No se pudo cancelar el TP/SL."
@@ -1628,9 +1631,6 @@ msgstr "TP/SL cancelado."
 
 msgid "Leaderboard"
 msgstr "Clasificación"
-
-msgid "Predict. Trade. Simply fund your Firefly predict wallet to begin."
-msgstr "Predice. Opera. Solo cargue fondos en su billetera de predicciones de Firefly para comenzar."
 
 msgid "Failed to withdraw."
 msgstr "Error al retirar."

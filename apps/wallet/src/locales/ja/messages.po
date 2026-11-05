@@ -62,9 +62,6 @@ msgstr "未約定注文"
 msgid "Available: {availableText} {0}"
 msgstr "利用可能：{availableText} {0}"
 
-msgid "Simply fund your Firefly perps wallet to begin."
-msgstr "Fireflyのパープスウォレットに入金するだけで始められます。"
-
 msgid "Show assets < 1 USD"
 msgstr "1ドル未満の資産を表示"
 
@@ -1035,6 +1032,9 @@ msgstr "確認中…"
 msgid "To win"
 msgstr "獲得予定"
 
+msgid "Add funds to your predict wallet to buy Yes or No on real-world events."
+msgstr "予測ウォレットに入金すると、現実世界の出来事に「はい」または「いいえ」で参加できます。"
+
 msgid "Try again"
 msgstr "再試行"
 
@@ -1115,6 +1115,9 @@ msgstr "トランザクションを確認中..."
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "価格が{0}を下回る"
+
+msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
+msgstr "無期限契約ウォレットに USDC を入金すると、BTC、ETH などをロングまたはショートで取引できます。"
 
 msgid "Failed to cancel TP/SL."
 msgstr "TP/SL のキャンセルに失敗しました。"
@@ -1627,9 +1630,6 @@ msgstr "TP/SLがキャンセルされました。"
 
 msgid "Leaderboard"
 msgstr "リーダーボード"
-
-msgid "Predict. Trade. Simply fund your Firefly predict wallet to begin."
-msgstr "予測して取引しましょう。Firefly 予測ウォレットに入金するだけで始められます。"
 
 msgid "Failed to withdraw."
 msgstr "出金に失敗しました。"

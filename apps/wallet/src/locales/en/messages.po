@@ -62,9 +62,6 @@ msgstr "Open Orders"
 msgid "Available: {availableText} {0}"
 msgstr "Available: {availableText} {0}"
 
-msgid "Simply fund your Firefly perps wallet to begin."
-msgstr "Simply fund your Firefly perps wallet to begin."
-
 msgid "Show assets < 1 USD"
 msgstr "Show assets < 1 USD"
 
@@ -1036,6 +1033,9 @@ msgstr "Confirming…"
 msgid "To win"
 msgstr "To win"
 
+msgid "Add funds to your predict wallet to buy Yes or No on real-world events."
+msgstr "Add funds to your predict wallet to buy Yes or No on real-world events."
+
 msgid "Try again"
 msgstr "Try again"
 
@@ -1116,6 +1116,9 @@ msgstr "Confirming your transaction..."
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "Price below {0}"
+
+msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
+msgstr "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
 
 msgid "Failed to cancel TP/SL."
 msgstr "Failed to cancel TP/SL."
@@ -1628,9 +1631,6 @@ msgstr "TP/SL canceled."
 
 msgid "Leaderboard"
 msgstr "Leaderboard"
-
-msgid "Predict. Trade. Simply fund your Firefly predict wallet to begin."
-msgstr "Predict. Trade. Simply fund your Firefly predict wallet to begin."
 
 msgid "Failed to withdraw."
 msgstr "Failed to withdraw."

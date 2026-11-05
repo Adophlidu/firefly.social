@@ -25,8 +25,8 @@ export const PerpsFundingGuide = memo(function PerpsFundingGuide({ onBack, onFun
                         <h1 className="text-lg font-semibold leading-none">
                             <Trans>Perpetuals on Hyperliquid</Trans>
                         </h1>
-                        <p className="max-w-[200px] text-sm font-medium leading-[18px] text-second">
-                            <Trans>Simply fund your Firefly perps wallet to begin.</Trans>
+                        <p className="max-w-[260px] text-sm font-medium leading-[18px] text-second">
+                            <Trans>Add USDC to your perps wallet to go long or short on BTC, ETH and more.</Trans>
                         </p>
                     </div>
                     <Button

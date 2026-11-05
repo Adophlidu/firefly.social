@@ -62,9 +62,6 @@ msgstr "미체결 주문"
 msgid "Available: {availableText} {0}"
 msgstr "사용 가능: {availableText} {0}"
 
-msgid "Simply fund your Firefly perps wallet to begin."
-msgstr "Firefly 퍼프 지갑에 입금하면 바로 시작할 수 있습니다."
-
 msgid "Show assets < 1 USD"
 msgstr "1 USD 미만 자산 표시"
 
@@ -1035,6 +1032,9 @@ msgstr "확인 중…"
 msgid "To win"
 msgstr "예상 수익"
 
+msgid "Add funds to your predict wallet to buy Yes or No on real-world events."
+msgstr "예측 지갑에 자금을 추가하고 실제 사건에 예 또는 아니요를 구매하세요."
+
 msgid "Try again"
 msgstr "다시 시도"
 
@@ -1115,6 +1115,9 @@ msgstr "트랜잭션 확인 중..."
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "가격이 {0} 미만"
+
+msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
+msgstr "무기한 계약 지갑에 USDC를 추가하고 BTC, ETH 등을 롱 또는 숏으로 거래하세요."
 
 msgid "Failed to cancel TP/SL."
 msgstr "TP/SL 취소에 실패했습니다."
@@ -1627,9 +1630,6 @@ msgstr "TP/SL이 취소되었습니다."
 
 msgid "Leaderboard"
 msgstr "리더보드"
-
-msgid "Predict. Trade. Simply fund your Firefly predict wallet to begin."
-msgstr "예측하고 거래하세요. Firefly 예측 지갑에 자금을 추가하면 시작할 수 있습니다."
 
 msgid "Failed to withdraw."
 msgstr "출금 실패."
