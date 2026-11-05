@@ -21,6 +21,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation.js';
 import { type ChangeEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
+import { ArtifactDropOverlay } from '#/components/ArtifactDropOverlay.js';
 import { type ArtifactAction, ArtifactItem, type ArtifactView } from '#/components/ArtifactItem.js';
 import { ArtifactUploadItem, type ArtifactUploadJob } from '#/components/ArtifactUploadList.js';
 import { useArtifacts } from '#/hooks/useArtifacts.js';
@@ -588,16 +589,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                     </div>
                 </section>
             </div>
-            {isDragging ? (
-                <div className="pointer-events-none fixed inset-0 z-30 flex items-center justify-center bg-primaryBottom/80 p-6">
-                    <div className="flex max-w-sm flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-main bg-primaryBottom px-10 py-12 text-center shadow-popover">
-                        <UploadIcon className="size-8 text-main" />
-                        <p className="text-lg font-bold text-main">
-                            <Trans>Drop files to upload</Trans>
-                        </p>
-                    </div>
-                </div>
-            ) : null}
+            {isDragging ? <ArtifactDropOverlay /> : null}
 
             <Modal
                 open={dialog.open}
