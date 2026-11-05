@@ -54,3 +54,70 @@ export function nFormatter(num: number, digits = 1, useFloor = false, clip = fal
 
     return item ? (num < 1000 ? humanize(num) : formatToDigits(num / item.value, digits) + item.symbol) : '0';
 }
+
+const COMPACT_TIERS = [
+    { value: 1_000n, symbol: 'k' },
+    { value: 1_000_000n, symbol: 'M' },
+    { value: 1_000_000_000n, symbol: 'B' },
+    { value: 1_000_000_000_000n, symbol: 'T' },
+    { value: 1_000_000_000_000_000n, symbol: 'P' },
+    { value: 1_000_000_000_000_000_000n, symbol: 'E' },
+] as const;
+
+/**
+ * Abbreviates an integer count with SI prefixes (`1.5k`, `5M`), including negatives.
+ * Decimal integer strings stay exact past `Number.MAX_SAFE_INTEGER`. Amounts under
+ * 1,000 stay plain. A non-integer number uses `nFormatter`; other invalid input
+ * returns the original string, or `"0"`.
+ */
+export function formatCompactCount(value: string | number | bigint): string {
+    if (typeof value === 'number' && !Number.isSafeInteger(value)) {
+        return Number.isFinite(value) ? nFormatter(value) : '0';
+    }
+
+    const amount = toInteger(value);
+    if (amount === null) return typeof value === 'string' ? value : '0';
+
+    const negative = amount < 0n;
+    const body = formatMagnitude(negative ? -amount : amount);
+    return negative ? `-${body}` : body;
+}
+
+function toInteger(value: string | number | bigint): bigint | null {
+    if (typeof value === 'bigint') return value;
+    if (typeof value === 'number') return Number.isSafeInteger(value) ? BigInt(value) : null;
+    if (!/^-?\d+$/.test(value)) return null;
+
+    try {
+        return BigInt(value);
+    } catch {
+        return null;
+    }
+}
+
+/** One decimal place, half up. `999.95k` promotes to `1M` instead of `1000k`. */
+function formatMagnitude(abs: bigint): string {
+    const tierIndex = compactTierIndex(abs);
+    if (tierIndex < 0) return abs.toString();
+
+    const tier = COMPACT_TIERS[tierIndex];
+    let tenths = (abs * 10n + tier.value / 2n) / tier.value;
+    let symbol: string = tier.symbol;
+    const next = COMPACT_TIERS[tierIndex + 1];
+    if (tenths >= 10_000n && next) {
+        tenths = (tenths + 500n) / 1_000n;
+        symbol = next.symbol;
+    }
+
+    const whole = tenths / 10n;
+    const fraction = tenths % 10n;
+    return fraction === 0n ? `${whole}${symbol}` : `${whole}.${fraction}${symbol}`;
+}
+
+function compactTierIndex(abs: bigint) {
+    for (let index = COMPACT_TIERS.length - 1; index >= 0; index -= 1) {
+        if (abs >= COMPACT_TIERS[index].value) return index;
+    }
+
+    return -1;
+}

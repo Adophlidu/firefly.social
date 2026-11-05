@@ -1,16 +1,8 @@
 'use client';
 
-import { Trans, useLingui } from '@lingui/react/macro';
+import { formatCompactCount } from '@dimensiondev/utils/nFormatter';
+import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
-
-/** Credit amounts are decimal integer strings; format them as BigInt so large values keep precision. */
-function formatCredits(value: string, locale: string) {
-    try {
-        return BigInt(value).toLocaleString(locale);
-    } catch {
-        return value;
-    }
-}
 
 /** `/usage`: the credit summary that briefly replaces the disclaimer line. */
 export const ChatUsageSummaryText = memo(function ChatUsageSummaryText({
@@ -22,9 +14,8 @@ export const ChatUsageSummaryText = memo(function ChatUsageSummaryText({
     totalCredits: string;
     remainingCredits: string;
 }) {
-    const { i18n } = useLingui();
-    const claimed = formatCredits(totalCredits, i18n.locale);
-    const remaining = formatCredits(remainingCredits, i18n.locale);
+    const claimed = formatCompactCount(totalCredits);
+    const remaining = formatCompactCount(remainingCredits);
 
     if (usage.limitReached) {
         return (

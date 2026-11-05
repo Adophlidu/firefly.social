@@ -8,6 +8,7 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
+import { formatCompactCount } from '@dimensiondev/utils/nFormatter';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -44,7 +45,7 @@ const RedemptionRow = memo(function RedemptionRow({ item }: { item: AiRedemption
                         <Trans>Expired</Trans>
                     </Badge>
                 ) : null}
-                <span className="shrink-0 text-sm text-second">+{item.credits}</span>
+                <span className="shrink-0 text-sm text-second">+{formatCompactCount(item.credits)}</span>
             </div>
             <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-second">
                 <span>

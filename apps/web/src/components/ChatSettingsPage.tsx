@@ -27,7 +27,7 @@ import { type ChatToolCallDisplay, writeChatPreferences } from '@dimensiondev/ut
 import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
-import { humanize, nFormatter } from '@dimensiondev/utils/nFormatter';
+import { formatCompactCount } from '@dimensiondev/utils/nFormatter';
 import { MenuButton, MenuItem } from '@headlessui/react';
 import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -83,19 +83,9 @@ type ClearChatsAction = 'archive' | 'delete';
 const navItemClassName =
     'flex h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-left text-medium font-medium text-main hover:bg-lightBg';
 
-/** Credit amounts are decimal integer strings; format them as BigInt so large values keep precision. */
-function formatCredits(value: string, locale: string) {
-    try {
-        return BigInt(value).toLocaleString(locale);
-    } catch {
-        return value;
-    }
-}
-
 const QuotaUsage = memo(function QuotaUsage({ quota }: { quota: AiQuota }) {
-    const locale = useLocale();
     const { usedPercent, limitReached } = resolveAiQuotaUsage(quota);
-    const claimed = formatCredits(quota.totalCredits, locale);
+    const claimed = formatCompactCount(quota.totalCredits);
 
     return (
         <>
@@ -357,13 +347,13 @@ const MonthlyUsage = memo(function MonthlyUsage({ enabled }: { enabled: boolean 
     return (
         <>
             <ChatSettingsRow label={<Trans>Tokens this month</Trans>} description={`${start} – ${end}`}>
-                <span className="text-medium font-bold text-main">{humanize(totalTokens)}</span>
+                <span className="text-medium font-bold text-main">{formatCompactCount(totalTokens)}</span>
             </ChatSettingsRow>
             {rows.length ? (
                 rows.map((row) => {
-                    const input = nFormatter(row.inputTokens);
-                    const output = nFormatter(row.outputTokens);
-                    const cached = nFormatter(row.cacheReadTokens);
+                    const input = formatCompactCount(row.inputTokens);
+                    const output = formatCompactCount(row.outputTokens);
+                    const cached = formatCompactCount(row.cacheReadTokens);
                     return (
                         <ChatSettingsRow
                             key={row.modelId ?? ''}
@@ -374,7 +364,9 @@ const MonthlyUsage = memo(function MonthlyUsage({ enabled }: { enabled: boolean 
                                 </Trans>
                             }
                         >
-                            <span className="text-medium text-second">{nFormatter(getChatUsageTotalTokens(row))}</span>
+                            <span className="text-medium text-second">
+                                {formatCompactCount(getChatUsageTotalTokens(row))}
+                            </span>
                         </ChatSettingsRow>
                     );
                 })

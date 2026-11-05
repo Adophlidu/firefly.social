@@ -143,8 +143,17 @@ describe('ChatSettingsPage', () => {
 
         expect(invalidateAiQuota).toHaveBeenCalled();
         expect(screen.getByText('25%')).toBeTruthy();
+        expect(screen.getByText('200 credits')).toBeTruthy();
         expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('25');
         expect(screen.queryByText(/Usage limit reached/)).toBeNull();
+    });
+
+    test('abbreviates a large claimed balance', () => {
+        quota.data = { totalCredits: '5000260', usedCredits: '329', remainingCredits: '4999931' };
+        renderPage();
+        openUsage();
+
+        expect(screen.getByText('5M credits')).toBeTruthy();
     });
 
     test('explains the limit once the quota is used up', () => {
