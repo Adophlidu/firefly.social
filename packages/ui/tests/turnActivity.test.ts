@@ -246,6 +246,34 @@ describe('resolveStreamFailure', () => {
         });
         expect(resolveStreamFailure('ready', undefined, assistant([tool('output-available')], 'complete'))).toBe(null);
     });
+
+    it('does not flag a turn that is waiting on an approval or authorization card', () => {
+        const approval: ChatToolPart = {
+            type: 'dynamic-tool',
+            toolCallId: 'call-1',
+            toolName: 'okx_place_order',
+            state: 'approval-requested',
+            input: {},
+        };
+        expect(resolveStreamFailure('ready', undefined, assistant([approval]))).toBe(null);
+        expect(
+            resolveStreamFailure(
+                'ready',
+                undefined,
+                assistant([
+                    tool('output-available'),
+                    { type: 'authorization', name: 'okx_cex', displayName: 'OKX', description: '', state: 'required' },
+                ]),
+            ),
+        ).toBe(null);
+        expect(
+            resolveStreamFailure(
+                'ready',
+                undefined,
+                assistant([{ type: 'authorization', displayName: 'OKX', description: '', state: 'declined' }]),
+            ),
+        ).toEqual({ kind: 'interrupted' });
+    });
 });
 
 describe('isComposerSendBlocked', () => {

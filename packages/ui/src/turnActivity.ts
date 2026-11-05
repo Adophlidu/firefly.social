@@ -232,8 +232,21 @@ export function resolveStreamFailure(
             ...(code && code !== 'Error' ? { code } : {}),
         };
     }
-    if (lastMessage?.role === 'assistant' && lastMessage.metadata?.status === 'streaming') {
+    if (
+        lastMessage?.role === 'assistant' &&
+        lastMessage.metadata?.status === 'streaming' &&
+        !isAwaitingUser(lastMessage)
+    ) {
         return { kind: 'interrupted' };
     }
     return null;
+}
+
+/** A turn parked on an approval or authorization card stays `streaming` on purpose. */
+function isAwaitingUser(message: TurnActivityMessage): boolean {
+    return message.parts.some(
+        (part) =>
+            (part.type === 'dynamic-tool' && part.state === 'approval-requested') ||
+            (part.type === 'authorization' && part.state === 'required'),
+    );
 }
