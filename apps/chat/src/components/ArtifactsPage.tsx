@@ -22,7 +22,7 @@ import { useRouter } from 'next/navigation.js';
 import { type ChangeEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { type ArtifactAction, ArtifactItem, type ArtifactView } from '#/components/ArtifactItem.js';
-import { type ArtifactUploadJob, ArtifactUploadList } from '#/components/ArtifactUploadList.js';
+import { ArtifactUploadItem, type ArtifactUploadJob } from '#/components/ArtifactUploadList.js';
 import { useArtifacts } from '#/hooks/useArtifacts.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { ApiError } from '#/lib/api.js';
@@ -38,6 +38,7 @@ import {
     getArtifactObjectUrl,
     isAcceptedArtifactFile,
     MAX_ARTIFACT_BYTES,
+    orderArtifactsWithUploads,
     renameArtifact,
     sortArtifacts,
     uploadArtifact,
@@ -375,6 +376,15 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         { value: 'name', label: t`Name` },
     ];
     const sortLabel = sortOptions.find((option) => option.value === sort)?.label ?? '';
+    const libraryClassName = view === 'grid' ? ARTIFACT_GRID_CLASS : 'flex flex-col gap-1';
+    // Uploads share this list, in the slot the finished file will take, so the row does not jump.
+    const showLibrary = tab === 'yours' && !error && !!sorted && !isSearching;
+    const libraryRows = useMemo(
+        () => (sorted ? orderArtifactsWithUploads(uploads, sorted, sort, i18n.locale) : []),
+        [i18n.locale, sort, sorted, uploads],
+    );
+    const renderUploads = (jobs: readonly ArtifactUploadJob[]) =>
+        jobs.map((job) => <ArtifactUploadItem key={job.id} job={job} view={view} />);
 
     const renderBody = () => {
         if (tab === 'shared') {
@@ -399,7 +409,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                 />
             );
         }
-        if (!sorted || isSearching) {
+        if (!showLibrary || !sorted) {
             // Both shapes are in the SSR shell; CSS shows the saved one.
             if (!viewReady) {
                 return (
@@ -411,8 +421,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
             }
             return <ArtifactSkeleton view={view} />;
         }
-        if (!sorted.length) {
-            if (!query.trim() && uploads.length > 0) return null;
+        if (!libraryRows.length) {
             return query.trim() ? (
                 <NoResultsFallback className="py-20" message={<Trans>No files match “{query.trim()}”.</Trans>} />
             ) : (
@@ -430,19 +439,26 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         }
         return (
             <>
-                <ul className={view === 'grid' ? ARTIFACT_GRID_CLASS : 'flex flex-col gap-1'}>
-                    {sorted.map((artifact) => (
-                        <ArtifactItem
-                            key={artifact.artifactId}
-                            artifact={artifact}
-                            view={view}
-                            busy={busyId === artifact.artifactId}
-                            onAction={handleAction}
-                            onRename={handleRename}
-                        />
-                    ))}
+                <ul className={libraryClassName}>
+                    {libraryRows.map((row) =>
+                        row.kind === 'upload' ? (
+                            <ArtifactUploadItem key={row.job.id} job={row.job} view={view} />
+                        ) : (
+                            <ArtifactItem
+                                key={row.artifact.artifactId}
+                                artifact={row.artifact}
+                                view={view}
+                                busy={busyId === row.artifact.artifactId}
+                                onAction={handleAction}
+                                onRename={handleRename}
+                            />
+                        ),
+                    )}
                 </ul>
-                {hasMore ? (
+                {!sorted.length && query.trim() ? (
+                    <NoResultsFallback className="py-20" message={<Trans>No files match “{query.trim()}”.</Trans>} />
+                ) : null}
+                {sorted.length > 0 && hasMore ? (
                     <div ref={sentinelRef} className="flex justify-center py-6">
                         {isLoadingMore ? <LoadingIcon size="md" className="text-second" /> : null}
                     </div>
@@ -562,7 +578,11 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                         className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pb-6 md:px-8 md:pb-10"
                     >
                         <div className="flex flex-col gap-4">
-                            <ArtifactUploadList jobs={uploads} />
+                            {!showLibrary && uploads.length > 0 ? (
+                                <ul className={libraryClassName} aria-label={t`Uploads`}>
+                                    {renderUploads(uploads)}
+                                </ul>
+                            ) : null}
                             {renderBody()}
                         </div>
                     </div>

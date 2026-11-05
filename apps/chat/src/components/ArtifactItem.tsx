@@ -29,6 +29,20 @@ const TITLE_MAX_LENGTH = 200;
 
 export type ArtifactView = 'grid' | 'list';
 
+// Shared with the upload row. A finished file replaces that row in place, so the shells have to match or the library jumps.
+export const artifactListItemClassName = 'group flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lightBg';
+export const artifactListIconClassName =
+    'flex size-10 shrink-0 items-center justify-center rounded-lg bg-lightBg text-second group-hover:bg-bg';
+export const artifactGridItemClassName =
+    'group flex flex-col overflow-hidden rounded-2xl border border-line bg-primaryBottom transition-shadow hover:shadow-popover';
+export const artifactGridPreviewClassName =
+    'relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-lightBg';
+export const artifactGridFooterClassName = 'flex items-center gap-2 p-3';
+export const artifactGridIconClassName =
+    'flex size-9 shrink-0 items-center justify-center rounded-lg bg-lightBg text-second';
+export const artifactTitleClassName = 'truncate text-medium font-bold text-main';
+export const artifactMetaClassName = 'truncate text-xs text-second';
+
 const KIND_ICONS: Readonly<Record<string, ComponentType<{ className?: string }>>> = {
     image: ImageIcon,
     pdf: DocumentIcon,
@@ -202,17 +216,17 @@ export const ArtifactItem = memo(function ArtifactItem({
     };
 
     const fileMeta = (
-        <span className="truncate text-xs text-second">
+        <span className={artifactMetaClassName}>
             {kindLabel} · {formatFileSize(artifact.sizeBytes)}
         </span>
     );
 
     if (view === 'list') {
         return (
-            <li className="group flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lightBg">
+            <li className={artifactListItemClassName}>
                 {editing ? (
                     <>
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-lightBg text-second group-hover:bg-bg">
+                        <span className={artifactListIconClassName}>
                             {busy ? <LoadingIcon size="sm" /> : <KindIcon className="size-5" />}
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col">
@@ -223,11 +237,11 @@ export const ArtifactItem = memo(function ArtifactItem({
                     </>
                 ) : (
                     <button {...openButtonProps} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-lightBg text-second group-hover:bg-bg">
+                        <span className={artifactListIconClassName}>
                             {busy ? <LoadingIcon size="sm" /> : <KindIcon className="size-5" />}
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col">
-                            <span className="truncate text-medium font-bold text-main">{artifact.title}</span>
+                            <span className={artifactTitleClassName}>{artifact.title}</span>
                             {fileMeta}
                         </span>
                         <span className="shrink-0 text-xs text-second max-sm:hidden">{updated}</span>
@@ -260,33 +274,30 @@ export const ArtifactItem = memo(function ArtifactItem({
             ) : null}
         </>
     );
-    const previewClassName =
-        'relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-lightBg';
-
     return (
-        <li className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-primaryBottom transition-shadow hover:shadow-popover">
+        <li className={artifactGridItemClassName}>
             {editing ? (
-                <div className={previewClassName}>{preview}</div>
+                <div className={artifactGridPreviewClassName}>{preview}</div>
             ) : (
-                <button {...openButtonProps} className={previewClassName}>
+                <button {...openButtonProps} className={artifactGridPreviewClassName}>
                     {preview}
                 </button>
             )}
-            <div className="flex items-center gap-2 p-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-lightBg text-second">
+            <div className={artifactGridFooterClassName}>
+                <span className={artifactGridIconClassName}>
                     <KindIcon className="size-5" />
                 </span>
                 {editing ? (
                     <span className="flex min-w-0 flex-1 flex-col text-left">
                         {titleInput}
-                        <span className="truncate text-xs text-second">
+                        <span className={artifactMetaClassName}>
                             <Trans>Updated {updated}</Trans>
                         </span>
                     </span>
                 ) : (
                     <button {...openButtonProps} className="flex min-w-0 flex-1 flex-col text-left">
-                        <span className="truncate text-medium font-bold text-main">{artifact.title}</span>
-                        <span className="truncate text-xs text-second">
+                        <span className={artifactTitleClassName}>{artifact.title}</span>
+                        <span className={artifactMetaClassName}>
                             <Trans>Updated {updated}</Trans>
                         </span>
                     </button>

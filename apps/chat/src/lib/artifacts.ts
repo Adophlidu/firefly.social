@@ -283,3 +283,38 @@ export function sortArtifacts(artifacts: readonly Artifact[], sort: ArtifactSort
     const collator = new Intl.Collator(locale, { sensitivity: 'base', numeric: true });
     return [...artifacts].sort((a, b) => collator.compare(a.title, b.title));
 }
+
+export type ArtifactLibraryRow<T> =
+    | { readonly kind: 'upload'; readonly job: T }
+    | { readonly kind: 'file'; readonly artifact: Artifact };
+
+/**
+ * Puts each in-progress upload where the finished file will land, so removing it does not shift the list.
+ * `artifacts` is already in `sort` order. A new file is the newest, so it leads the updated and created
+ * orders. Name order uses the filename, which the library stores as the title.
+ */
+export function orderArtifactsWithUploads<T extends { readonly filename: string }>(
+    jobs: readonly T[],
+    artifacts: readonly Artifact[],
+    sort: ArtifactSort,
+    locale?: string,
+): Array<ArtifactLibraryRow<T>> {
+    if (sort !== 'name') {
+        return [
+            ...jobs.map((job) => ({ kind: 'upload' as const, job })),
+            ...artifacts.map((artifact) => ({ kind: 'file' as const, artifact })),
+        ];
+    }
+    const collator = new Intl.Collator(locale, { sensitivity: 'base', numeric: true });
+    const rows: Array<ArtifactLibraryRow<T>> = artifacts.map((artifact) => ({ kind: 'file', artifact }));
+    const pending = [...jobs].sort((a, b) => collator.compare(a.filename, b.filename));
+    for (const job of pending) {
+        const index = rows.findIndex((item) => {
+            const name = item.kind === 'file' ? item.artifact.title : item.job.filename;
+            return collator.compare(job.filename, name) < 0;
+        });
+        rows.splice(index === -1 ? rows.length : index, 0, { kind: 'upload', job });
+    }
+
+    return rows;
+}

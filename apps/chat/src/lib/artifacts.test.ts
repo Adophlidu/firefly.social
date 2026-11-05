@@ -8,6 +8,7 @@ import {
     artifactOpensInTab,
     artifactPreviewKind,
     isAcceptedArtifactFile,
+    orderArtifactsWithUploads,
     parsePinnedArtifactContentUrl,
     sortArtifacts,
     uploadArtifact,
@@ -107,6 +108,31 @@ describe('sortArtifacts', () => {
             'item 9',
             'item 10',
         ]);
+    });
+});
+
+describe('orderArtifactsWithUploads', () => {
+    const files = [artifact({ artifactId: '1', title: 'beta' }), artifact({ artifactId: '2', title: 'Alpha' })];
+    const jobs = [{ filename: 'apple.txt' }];
+
+    function labels(sort: 'updated' | 'created' | 'name') {
+        return orderArtifactsWithUploads(jobs, files, sort, 'en').map((row) =>
+            row.kind === 'upload' ? row.job.filename : row.artifact.title,
+        );
+    }
+
+    it('keeps an upload in front for the newest-first orders', () => {
+        expect(labels('updated')).toEqual(['apple.txt', 'beta', 'Alpha']);
+        expect(labels('created')).toEqual(['apple.txt', 'beta', 'Alpha']);
+    });
+
+    it('weaves a filename into the name order the finished file will use', () => {
+        const named = sortArtifacts(files, 'name', 'en');
+        expect(
+            orderArtifactsWithUploads(jobs, named, 'name', 'en').map((row) =>
+                row.kind === 'upload' ? row.job.filename : row.artifact.title,
+            ),
+        ).toEqual(['Alpha', 'apple.txt', 'beta']);
     });
 });
 
