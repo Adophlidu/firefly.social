@@ -76,7 +76,7 @@ export const signedOutCategory: CatalogCategory = {
             slug: 'download-app-qr-code',
             title: 'Download App QR Code',
             description:
-                'Live @dimensiondev/ui/signed-out/DownloadAppQRCode — the download-app link as a QR code with the Firefly logo in the middle. value defaults to the branch link that sends a phone to the App Store or Google Play; size scales the logo tile with it.',
+                'Live @dimensiondev/ui/signed-out/DownloadAppQRCode — the download-app link as a QR code with a monochrome Firefly logo in the middle. value defaults to the branch link that sends a phone to the App Store or Google Play; size scales the logo tile with it.',
             examples: [
                 {
                     label: 'Default',
