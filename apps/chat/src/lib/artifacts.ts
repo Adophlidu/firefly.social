@@ -23,6 +23,8 @@ export interface Artifact {
     readonly sizeBytes: number;
     readonly latestVersion: number;
     readonly sessionId: string | null;
+    /** The latest version's WebP preview as a data URL. Null for kinds without one, or until the agent draws it. */
+    readonly thumbnail?: string | null;
     readonly createdAt: string;
     readonly updatedAt: string;
 }
@@ -35,8 +37,6 @@ export interface ArtifactsPage {
 
 /** The agent's per-version upload cap. */
 export const MAX_ARTIFACT_BYTES = 25 * 1024 * 1024;
-
-const ARTIFACTS_PAGE_SIZE = 50;
 
 // What the agent stores; anything else is a 415. HEIC never gets here: the composer re-encodes it as JPEG.
 const ACCEPTED_EXTENSIONS = new Set([
@@ -77,7 +77,8 @@ export function listArtifacts(options: {
     const params = new URLSearchParams();
     if (options.sources?.length) params.set('source', options.sources.join(','));
     if (options.q) params.set('q', options.q);
-    params.set('limit', String(options.limit ?? ARTIFACTS_PAGE_SIZE));
+    // Each row carries its thumbnail inline, so the agent's own page size (30) is the default.
+    if (options.limit) params.set('limit', String(options.limit));
     if (options.cursor) params.set('cursor', options.cursor);
     return apiFetch(`/api/artifacts?${params.toString()}`);
 }
@@ -254,22 +255,6 @@ export function parsePinnedArtifactContentUrl(url: string): { artifactId: string
     const match = PINNED_CONTENT_URL.exec(url);
     if (!match) return null;
     return { artifactId: match[1]!, version: Number(match[2]) };
-}
-
-// Re-signed this long before the URL's own 10-minute expiry.
-const SIGNED_URL_MARGIN_MS = 60_000;
-const signedUrls = new Map<string, { url: string; expiresAt: number }>();
-
-/** A short-lived credential-free URL for an `<img>` thumbnail; never stored or shared. */
-export async function getArtifactSignedUrl(artifact: Pick<Artifact, 'artifactId' | 'latestVersion'>): Promise<string> {
-    const key = `${artifact.artifactId}@${artifact.latestVersion}`;
-    const cached = signedUrls.get(key);
-    if (cached && cached.expiresAt - SIGNED_URL_MARGIN_MS > Date.now()) return cached.url;
-    const { url, expiresAt } = await apiFetch<{ url: string; expiresAt: string }>(
-        `/api/artifacts/${encodeURIComponent(artifact.artifactId)}/url?version=${artifact.latestVersion}`,
-    );
-    signedUrls.set(key, { url, expiresAt: Date.parse(expiresAt) });
-    return url;
 }
 
 export type ArtifactSort = 'updated' | 'created' | 'name';

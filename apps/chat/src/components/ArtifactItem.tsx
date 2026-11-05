@@ -21,7 +21,7 @@ import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type ComponentType, memo, useEffect, useRef, useState } from 'react';
 
-import { type Artifact, getArtifactSignedUrl } from '#/lib/artifacts.js';
+import type { Artifact } from '#/lib/artifacts.js';
 
 export type ArtifactAction = 'open' | 'download' | 'ask' | 'delete';
 
@@ -78,24 +78,6 @@ function useKindLabel(kind: string): string {
     }
 }
 
-/** A signed URL for image thumbnails; other kinds show their icon. */
-function useThumbnailUrl(artifact: Artifact, enabled: boolean): string | null {
-    const [url, setUrl] = useState<string | null>(null);
-    useEffect(() => {
-        if (!enabled || artifact.kind !== 'image') return;
-        let cancelled = false;
-        void getArtifactSignedUrl(artifact)
-            .then((next) => {
-                if (!cancelled) setUrl(next);
-            })
-            .catch(() => undefined);
-        return () => {
-            cancelled = true;
-        };
-    }, [artifact, enabled]);
-    return enabled ? url : null;
-}
-
 interface ArtifactItemProps {
     artifact: Artifact;
     view: ArtifactView;
@@ -113,7 +95,7 @@ export const ArtifactItem = memo(function ArtifactItem({
 }: ArtifactItemProps) {
     const { t, i18n } = useLingui();
     const kindLabel = useKindLabel(artifact.kind);
-    const thumbnail = useThumbnailUrl(artifact, view === 'grid');
+    const thumbnail = artifact.thumbnail ?? null;
     const [thumbnailFailed, setThumbnailFailed] = useState(false);
     const [editing, setEditing] = useState(false);
     const [draftTitle, setDraftTitle] = useState('');
@@ -221,13 +203,31 @@ export const ArtifactItem = memo(function ArtifactItem({
         </span>
     );
 
+    const thumbnailImage =
+        thumbnail && !thumbnailFailed ? (
+            // An inline data URL from the agent; next/image has nothing to optimize.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+                src={thumbnail}
+                alt=""
+                loading="lazy"
+                className="size-full object-cover"
+                onError={() => setThumbnailFailed(true)}
+            />
+        ) : null;
+
     if (view === 'list') {
+        const listThumbnail = thumbnailImage ? (
+            <span className="size-full overflow-hidden rounded-lg">{thumbnailImage}</span>
+        ) : (
+            <KindIcon className="size-5" />
+        );
         return (
             <li className={artifactListItemClassName}>
                 {editing ? (
                     <>
                         <span className={artifactListIconClassName}>
-                            {busy ? <LoadingIcon size="sm" /> : <KindIcon className="size-5" />}
+                            {busy ? <LoadingIcon size="sm" /> : listThumbnail}
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col">
                             {titleInput}
@@ -238,7 +238,7 @@ export const ArtifactItem = memo(function ArtifactItem({
                 ) : (
                     <button {...openButtonProps} className="flex min-w-0 flex-1 items-center gap-3 text-left">
                         <span className={artifactListIconClassName}>
-                            {busy ? <LoadingIcon size="sm" /> : <KindIcon className="size-5" />}
+                            {busy ? <LoadingIcon size="sm" /> : listThumbnail}
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col">
                             <span className={artifactTitleClassName}>{artifact.title}</span>
@@ -254,19 +254,7 @@ export const ArtifactItem = memo(function ArtifactItem({
 
     const preview = (
         <>
-            {thumbnail && !thumbnailFailed ? (
-                // A signed Blob URL, short-lived and outside next/image's allowed hosts.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                    src={thumbnail}
-                    alt=""
-                    loading="lazy"
-                    className="size-full object-cover"
-                    onError={() => setThumbnailFailed(true)}
-                />
-            ) : (
-                <KindIcon className="size-10 text-second" />
-            )}
+            {thumbnailImage ?? <KindIcon className="size-10 text-second" />}
             {busy ? (
                 <span className="absolute inset-0 flex items-center justify-center bg-primaryBottom/60">
                     <LoadingIcon size="md" className="text-main" />
