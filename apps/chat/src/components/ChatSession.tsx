@@ -1311,19 +1311,17 @@ export function ChatSession({
     const headerTextButtonClassName =
         'flex items-center gap-2 rounded-full p-1.5 text-medium font-bold leading-[22px] text-main hover:bg-lightBg md:px-3';
     // Settings live on the host. A standalone load has no host page to open.
+    // A thread header keeps history, bookmark, share and new chat only.
     const openSettings = () => requestHostOpenSettings();
-    const settingsButton = embedded ? (
-        hasMessages ? (
-            <IconButton icon={SettingsIcon} label={t`Settings`} className="text-main" onClick={openSettings} />
-        ) : (
+    const settingsButton =
+        embedded && !hasMessages ? (
             <button type="button" className={headerTextButtonClassName} onClick={openSettings}>
                 <SettingsIcon width={20} height={20} />
                 <span className="max-md:sr-only">
                     <Trans>Settings</Trans>
                 </span>
             </button>
-        )
-    ) : null;
+        ) : null;
 
     // Standalone loads have no host to route through; `router.push` stays inside this app's basePath.
     const openArtifacts = embedded ? requestHostOpenArtifacts : () => router.push('/artifacts');
@@ -1406,14 +1404,7 @@ export function ChatSession({
                             </span>
                         </button>
                     )}
-                    {hasMessages ? (
-                        <IconButton
-                            icon={LayersIcon}
-                            label={t`Artifacts`}
-                            className="text-main"
-                            onClick={openArtifacts}
-                        />
-                    ) : (
+                    {hasMessages ? null : (
                         <button type="button" className={headerTextButtonClassName} onClick={openArtifacts}>
                             <LayersIcon width={20} height={20} />
                             <span className="max-md:sr-only">
