@@ -1290,6 +1290,9 @@ msgstr "Username"
 msgid "Tell us something about you!"
 msgstr "Tell us something about you!"
 
+msgid "Connect Telegram?"
+msgstr "Connect Telegram?"
+
 #. placeholder {0}: post.stats.quotes
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bquote%7D+other+%7Bquotes%7D%7D&pluralize_on=0
 msgid "quote"
@@ -6669,6 +6672,9 @@ msgstr "No matching users"
 
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ Turn on browser notifications to never miss a trade update."
+
+msgid "This connects a Telegram account to your Firefly account. Continue only if you just started this from Firefly. If someone sent you this link, cancel."
+msgstr "This connects a Telegram account to your Firefly account. Continue only if you just started this from Firefly. If someone sent you this link, cancel."
 
 msgid "Spreads"
 msgstr "Spreads"

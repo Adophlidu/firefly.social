@@ -1282,6 +1282,9 @@ msgstr "사용자 이름"
 msgid "Tell us something about you!"
 msgstr "자신에 대해 소개해 주세요!"
 
+msgid "Connect Telegram?"
+msgstr "Telegram을 연결하시겠습니까?"
+
 #. placeholder {0}: post.stats.quotes
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bquote%7D+other+%7Bquotes%7D%7D&pluralize_on=0
 msgid "quote"
@@ -6630,6 +6633,9 @@ msgstr "일치하는 사용자가 없습니다"
 
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ 브라우저 알림을 켜고 거래 업데이트를 놓치지 마세요."
+
+msgid "This connects a Telegram account to your Firefly account. Continue only if you just started this from Firefly. If someone sent you this link, cancel."
+msgstr "이 작업은 Telegram 계정을 Firefly 계정에 연결합니다. 방금 Firefly에서 이 작업을 시작한 경우에만 계속하세요. 다른 사람이 보낸 링크라면 취소하세요."
 
 msgid "Spreads"
 msgstr "스프레드"

@@ -1282,6 +1282,9 @@ msgstr "用戶名"
 msgid "Tell us something about you!"
 msgstr "請向我們介紹一下你自己！"
 
+msgid "Connect Telegram?"
+msgstr "綁定 Telegram？"
+
 #. placeholder {0}: post.stats.quotes
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bquote%7D+other+%7Bquotes%7D%7D&pluralize_on=0
 msgid "quote"
@@ -6630,6 +6633,9 @@ msgstr "沒有符合的用戶"
 
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ 啟用瀏覽器通知，交易資訊即時掌握。"
+
+msgid "This connects a Telegram account to your Firefly account. Continue only if you just started this from Firefly. If someone sent you this link, cancel."
+msgstr "這會把一個 Telegram 帳戶綁定到您的 Firefly 帳戶。僅當您剛剛在 Firefly 上發起此操作時才繼續。如果這個連結是別人傳給您的，請取消。"
 
 msgid "Spreads"
 msgstr "讓分"

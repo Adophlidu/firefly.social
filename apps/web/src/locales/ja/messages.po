@@ -1282,6 +1282,9 @@ msgstr "ユーザー名"
 msgid "Tell us something about you!"
 msgstr "自己紹介をしてください！"
 
+msgid "Connect Telegram?"
+msgstr "Telegram を接続しますか？"
+
 #. placeholder {0}: post.stats.quotes
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bquote%7D+other+%7Bquotes%7D%7D&pluralize_on=0
 msgid "quote"
@@ -6630,6 +6633,9 @@ msgstr "一致するユーザーがありません"
 
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ 取引の更新を見逃さないよう、ブラウザ通知をオンにしてください。"
+
+msgid "This connects a Telegram account to your Firefly account. Continue only if you just started this from Firefly. If someone sent you this link, cancel."
+msgstr "これは Telegram アカウントをあなたの Firefly アカウントに接続します。Firefly でこの操作を開始した直後の場合のみ続行してください。このリンクが誰かから送られてきたものであれば、キャンセルしてください。"
 
 msgid "Spreads"
 msgstr "スプレッド"

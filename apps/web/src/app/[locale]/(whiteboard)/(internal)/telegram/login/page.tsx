@@ -53,8 +53,13 @@ function TelegramLoginPage() {
     const fireflyStatus = useFireflyProfileStore.use.status();
     const ready = fireflyHydrated && fireflyStatus === AsyncStatus.Idle;
 
-    // set while the page waits for the visitor to accept a sign-in this browser did not ask for
-    const [answerConfirm, setAnswerConfirm] = useState<((confirmed: boolean) => void) | null>(null);
+    // While set, the page is waiting for the visitor to press the button before anything is bound
+    // or signed in. `kind` only picks the wording. Requiring this gesture is a second layer on top
+    // of the intent check: a bind can then never come from navigation alone (a prefetch, an
+    // auto-opened tab, a redirect), only from a real click.
+    const [confirm, setConfirm] = useState<{ kind: 'bind' | 'signin'; resolve: (confirmed: boolean) => void } | null>(
+        null,
+    );
 
     // the effect can run twice (StrictMode, a remount); log in once per token
     const startedFor = useRef<string | null>(null);
@@ -67,21 +72,8 @@ function TelegramLoginPage() {
         try {
             // The token in the URL is the whole credential, so a link made from someone else's
             // Telegram login must not act on its own (see telegramAuthIntent).
-            let action = resolveTelegramCallbackAction(
-                consumeTelegramAuthIntent(),
-                fireflySessionHolder.session?.profileId ?? null,
-            );
-            if (action === 'confirm') {
-                const confirmed = await new Promise<boolean>((resolve) => setAnswerConfirm(() => resolve));
-                setAnswerConfirm(null);
-                if (!confirmed) {
-                    router.replace(resolveSignupReturnPath());
-                    return;
-                }
-                // Signed in from another tab while the prompt was open: going on would bind the token.
-                action = fireflySessionHolder.session ? 'reject' : 'proceed';
-            }
-            if (action === 'reject') {
+            const intent = consumeTelegramAuthIntent();
+            const refuse = () => {
                 enqueueWarningMessage(
                     <Trans>
                         This Telegram link was not requested from this browser. To connect Telegram, start again from
@@ -89,6 +81,28 @@ function TelegramLoginPage() {
                     </Trans>,
                 );
                 router.replace(resolveSignupReturnPath());
+            };
+
+            if (resolveTelegramCallbackAction(intent, fireflySessionHolder.session?.profileId ?? null) === 'reject') {
+                refuse();
+                return;
+            }
+
+            // Second layer: never bind or sign in straight from a page load. Ask for a deliberate
+            // click first; the screen says what is about to happen so the visitor can back out.
+            const confirmed = await new Promise<boolean>((resolve) =>
+                setConfirm({ kind: fireflySessionHolder.session ? 'bind' : 'signin', resolve }),
+            );
+            setConfirm(null);
+            if (!confirmed) {
+                router.replace(resolveSignupReturnPath());
+                return;
+            }
+
+            // The session can change while the screen is open (another tab signs in, out, or
+            // switches account). Re-check against the live session; only a now-forbidden bind aborts.
+            if (resolveTelegramCallbackAction(intent, fireflySessionHolder.session?.profileId ?? null) === 'reject') {
+                refuse();
                 return;
             }
 
@@ -148,27 +162,38 @@ function TelegramLoginPage() {
         }
     }, [os, ready, router, token]);
 
-    if (os === 'web' && answerConfirm) {
+    if (os === 'web' && confirm) {
         return (
             <div className="absolute inset-0 flex flex-col items-center gap-10 bg-white px-9 pt-20 text-black dark:bg-black dark:text-white md:pt-[124px]">
                 <FullLogo width={240} height={240} />
                 <div className="flex w-full flex-col gap-6 md:max-w-[343px]">
                     <div className="flex flex-col gap-2 text-center">
                         <h1 className="text-xl font-bold">
-                            <Trans>Sign in with Telegram?</Trans>
+                            {confirm.kind === 'bind' ? (
+                                <Trans>Connect Telegram?</Trans>
+                            ) : (
+                                <Trans>Sign in with Telegram?</Trans>
+                            )}
                         </h1>
                         <p className="text-medium text-second">
-                            <Trans>
-                                Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this
-                                link, cancel.
-                            </Trans>
+                            {confirm.kind === 'bind' ? (
+                                <Trans>
+                                    This connects a Telegram account to your Firefly account. Continue only if you just
+                                    started this from Firefly. If someone sent you this link, cancel.
+                                </Trans>
+                            ) : (
+                                <Trans>
+                                    Continue only if you just chose Telegram on Firefly to sign in. If someone sent you
+                                    this link, cancel.
+                                </Trans>
+                            )}
                         </p>
                     </div>
                     <div className="flex flex-col-reverse gap-3 md:flex-row">
-                        <ActionButton variant="secondary" onClick={() => answerConfirm(false)}>
+                        <ActionButton variant="secondary" onClick={() => confirm.resolve(false)}>
                             <Trans>Cancel</Trans>
                         </ActionButton>
-                        <ActionButton onClick={() => answerConfirm(true)}>
+                        <ActionButton onClick={() => confirm.resolve(true)}>
                             <Trans>Continue</Trans>
                         </ActionButton>
                     </div>

@@ -106,10 +106,16 @@ describe('Telegram login callback page', () => {
         expect(state.addAccount).not.toHaveBeenCalled();
     });
 
-    test('signed in: the account that asked gets the token bound, once', async () => {
+    test('signed in: the account that asked still has to press the button before binding', async () => {
         rememberTelegramAuthIntent('account-1');
         state.holder.session = { profileId: 'account-1' };
-        renderCallback();
+        const view = renderCallback();
+
+        // The intent check passes, but nothing is bound until the visitor acts.
+        await view.findByText('Connect Telegram?');
+        expect(state.bindOrRestoreFireflySession).not.toHaveBeenCalled();
+
+        fireEvent.click(view.getByText('Continue'));
 
         await waitFor(() => expect(state.addAccount).toHaveBeenCalledTimes(1));
         expect(state.bindOrRestoreFireflySession).toHaveBeenCalledWith(
@@ -119,12 +125,15 @@ describe('Telegram login callback page', () => {
         expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
     });
 
-    test('signed out: a request from this browser signs in without a prompt', async () => {
+    test('signed out: a request from this browser still needs a click to sign in', async () => {
         rememberTelegramAuthIntent(null);
         const view = renderCallback();
 
+        await view.findByText('Sign in with Telegram?');
+        expect(state.addAccount).not.toHaveBeenCalled();
+
+        fireEvent.click(view.getByText('Continue'));
         await waitFor(() => expect(state.addAccount).toHaveBeenCalledTimes(1));
-        expect(view.queryByText('Sign in with Telegram?')).toBeNull();
     });
 
     test('signed out: a link this browser did not ask for waits for the visitor', async () => {
