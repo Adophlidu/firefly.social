@@ -1081,6 +1081,9 @@ msgstr "フォロー元"
 msgid "Get Post"
 msgstr "投稿を取得"
 
+msgid "Connect X, Farcaster, Lens or Bluesky to set up your profile."
+msgstr "X、Farcaster、Lens、Bluesky のいずれかを連携してプロフィールを設定しましょう。"
+
 msgid "Report post"
 msgstr "投稿を報告"
 
@@ -5739,6 +5742,9 @@ msgstr "Truth Social"
 
 msgid "Expires {expiresLabel}"
 msgstr "有効期限 {expiresLabel}"
+
+msgid "Connect an account"
+msgstr "アカウントを連携"
 
 msgid "Associated wallets"
 msgstr "関連ウォレット"

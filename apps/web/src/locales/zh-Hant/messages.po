@@ -1081,6 +1081,9 @@ msgstr "關注於"
 msgid "Get Post"
 msgstr "取得貼文"
 
+msgid "Connect X, Farcaster, Lens or Bluesky to set up your profile."
+msgstr "連結 X、Farcaster、Lens 或 Bluesky 帳號，設定你的個人主頁。"
+
 msgid "Report post"
 msgstr "檢舉貼文"
 
@@ -5739,6 +5742,9 @@ msgstr "Truth Social"
 
 msgid "Expires {expiresLabel}"
 msgstr "將於 {expiresLabel} 過期"
+
+msgid "Connect an account"
+msgstr "連結帳號"
 
 msgid "Associated wallets"
 msgstr "關聯錢包"

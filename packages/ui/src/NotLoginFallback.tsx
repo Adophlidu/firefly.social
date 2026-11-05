@@ -76,6 +76,8 @@ export interface NotLoginFallbackProps extends HTMLProps<HTMLDivElement> {
     message?: ReactNode;
     /** Whether a sign-in attempt is in progress (X only); disables the button and swaps the label. */
     connecting?: boolean;
+    /** Overrides the button label, e.g. when the visitor is already signed in. */
+    actionLabel?: ReactNode;
     /** Invoked when the user clicks the connect/sign-in button. */
     onAction: () => void;
 }
@@ -85,6 +87,7 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
     sourceName,
     message,
     connecting = false,
+    actionLabel,
     onAction,
     className,
     ...rest
@@ -127,16 +130,20 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
                 disabled={connecting}
                 onClick={onAction}
                 aria-label={
-                    isWallet
-                        ? 'Connect Wallet'
-                        : isNotSocialSource || isTwitter
-                          ? 'Sign In'
-                          : connecting
-                            ? 'Connecting'
-                            : `Connect to ${sourceName}`
+                    actionLabel
+                        ? undefined
+                        : isWallet
+                          ? 'Connect Wallet'
+                          : isNotSocialSource || isTwitter
+                            ? 'Sign In'
+                            : connecting
+                              ? 'Connecting'
+                              : `Connect to ${sourceName}`
                 }
             >
-                {isWallet ? (
+                {actionLabel ? (
+                    actionLabel
+                ) : isWallet ? (
                     <Trans>Connect Wallet</Trans>
                 ) : isNotSocialSource || isTwitter ? (
                     <Trans>Sign In</Trans>

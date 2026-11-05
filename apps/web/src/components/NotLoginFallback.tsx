@@ -12,6 +12,7 @@ import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
 interface NotLoginFallbackProps extends HTMLProps<HTMLDivElement> {
     source: LoginFallbackSource;
     message?: ReactNode;
+    actionLabel?: ReactNode;
 }
 
 export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFallback({ source, ...rest }) {

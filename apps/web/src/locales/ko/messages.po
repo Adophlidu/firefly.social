@@ -1081,6 +1081,9 @@ msgstr "팔로우 중"
 msgid "Get Post"
 msgstr "게시물 가져오기"
 
+msgid "Connect X, Farcaster, Lens or Bluesky to set up your profile."
+msgstr "X, Farcaster, Lens 또는 Bluesky를 연결하여 프로필을 설정하세요."
+
 msgid "Report post"
 msgstr "게시물 신고"
 
@@ -5739,6 +5742,9 @@ msgstr "Truth Social"
 
 msgid "Expires {expiresLabel}"
 msgstr "{expiresLabel}에 만료"
+
+msgid "Connect an account"
+msgstr "계정 연결"
 
 msgid "Associated wallets"
 msgstr "연결된 지갑"

@@ -1088,6 +1088,9 @@ msgstr "Siguiendo en"
 msgid "Get Post"
 msgstr "Obtener publicación"
 
+msgid "Connect X, Farcaster, Lens or Bluesky to set up your profile."
+msgstr "Conecta X, Farcaster, Lens o Bluesky para configurar tu perfil."
+
 msgid "Report post"
 msgstr "Denunciar publicación"
 
@@ -5777,6 +5780,9 @@ msgstr "Truth Social"
 
 msgid "Expires {expiresLabel}"
 msgstr "Caduca el {expiresLabel}"
+
+msgid "Connect an account"
+msgstr "Conectar una cuenta"
 
 msgid "Associated wallets"
 msgstr "Carteras asociadas"
