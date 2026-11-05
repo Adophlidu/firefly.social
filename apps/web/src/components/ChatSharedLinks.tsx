@@ -24,7 +24,7 @@ function buildShareUrl(shareId: string) {
     return `${SITE_URL_OFFICIAL}/chat/share/${encodeURIComponent(shareId)}`;
 }
 
-/** The Shared chats list in ChatSettingsModal's Privacy section: copy, open or revoke a public link. */
+/** The Shared chats list in chat settings' Privacy section: copy, open or revoke a public link. */
 export const ChatSharedLinks = memo(function ChatSharedLinks({ enabled }: { enabled: boolean }) {
     const { t, i18n } = useLingui();
     const queryClient = useQueryClient();

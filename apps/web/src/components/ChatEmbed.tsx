@@ -12,7 +12,6 @@ import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
-import { ChatSettingsModal, type ChatSettingsSection } from '#/components/ChatSettingsModal.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
 import { resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
@@ -89,7 +88,7 @@ interface ChatBridgeMessage {
     /** open-credentials: the bind card's provider id and one-time resume callback. */
     provider?: string;
     resumeCallback?: string;
-    /** open-settings: `usage` opens Usage; `redeem` opens Usage on its Redeem sub-page. */
+    /** open-settings: `usage` opens the Usage section; `redeem` opens Usage on Redeem. */
     section?: unknown;
     /** request-ai-quota: `true` soft-refetch; `'force'` bypasses the client TTL. */
     refresh?: boolean | 'force';
@@ -177,8 +176,6 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
         open: false,
         sources: [],
     });
-    const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-    const [settingsInitialSection, setSettingsInitialSection] = useState<ChatSettingsSection | undefined>();
     const [credentialsModal, setCredentialsModal] = useState<{
         open: boolean;
         provider?: string;
@@ -372,9 +369,13 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 return;
             }
             if (event.data.type === 'open-settings') {
+                const params = new URLSearchParams();
                 const { section } = event.data;
-                setSettingsInitialSection(section === 'usage' || section === 'redeem' ? section : undefined);
-                setIsSettingsOpen(true);
+                if (section === 'usage' || section === 'redeem') params.set('section', section);
+                const from = frameSessionIdRef.current;
+                if (from) params.set('from', from);
+                const query = params.toString();
+                routerRef.current.push(query ? `/chat/settings?${query}` : '/chat/settings');
                 return;
             }
             if (event.data.type === 'request-ai-quota') {
@@ -596,36 +597,6 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 closeLabel={t`Close`}
                 onClose={() => setSourcesDrawer((current) => ({ ...current, open: false }))}
                 onExited={() => setSourcesDrawer({ open: false, sources: [] })}
-            />
-
-            <ChatSettingsModal
-                open={isSettingsOpen}
-                initialSection={settingsInitialSection}
-                onClose={() => setIsSettingsOpen(false)}
-                activeSessionId={frameSessionId}
-                onOpenSession={(id) => {
-                    setIsSettingsOpen(false);
-                    openSession(id);
-                }}
-                onDeleteSession={(id) => {
-                    if (id !== frameSessionId) return;
-                    setIsSettingsOpen(false);
-                    resetToNewChat();
-                }}
-                onArchiveAllSessions={() => {
-                    const currentId = frameSessionId;
-                    if (!currentId) return;
-                    // Same as archiving the open thread from the drawer: it stays open, marked archived.
-                    iframeRef.current?.contentWindow?.postMessage(
-                        { source: 'firefly-web', type: 'session-archived', sessionId: currentId },
-                        window.location.origin,
-                    );
-                }}
-                onDeleteAllSessions={() => {
-                    if (!frameSessionId) return;
-                    setIsSettingsOpen(false);
-                    resetToNewChat();
-                }}
             />
 
             <ChatCredentialsModal

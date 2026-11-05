@@ -341,6 +341,9 @@ msgstr "These posts are protected"
 msgid "The author is muted by you."
 msgstr "The author is muted by you."
 
+msgid "Usage"
+msgstr "Usage"
+
 msgid "Bookmarks"
 msgstr "Bookmarks"
 
@@ -1365,6 +1368,9 @@ msgstr "Upload"
 msgid "Scroll to bottom"
 msgstr "Scroll to bottom"
 
+msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
+msgstr "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
+
 msgid "This month's top Polymarket earners"
 msgstr "This month's top Polymarket earners"
 
@@ -1465,6 +1471,10 @@ msgstr "How total stablecoin market cap changed over the past month."
 
 msgid "We couldn't check your AI credits right now. Please try again later."
 msgstr "We couldn't check your AI credits right now. Please try again later."
+
+#. placeholder {0}: usage.usedPercent
+msgid "Claimed {claimed} credits. Used {0}%. {remaining} credits remain."
+msgstr "Claimed {claimed} credits. Used {0}%. {remaining} credits remain."
 
 msgid "Today's fastest-growing protocols"
 msgstr "Today's fastest-growing protocols"
@@ -1747,6 +1757,9 @@ msgstr "Bio should be at least {extra} characters"
 msgid "Fear and Greed"
 msgstr "Fear and Greed"
 
+msgid "Failed to load AI usage."
+msgstr "Failed to load AI usage."
+
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "Rank perpetual futures DEXs by open interest (OI)."
 
@@ -1964,9 +1977,6 @@ msgstr "Loaded 1 skill"
 
 msgid "Search..."
 msgstr "Search..."
-
-msgid "Open settings"
-msgstr "Open settings"
 
 msgid "Loading"
 msgstr "Loading"

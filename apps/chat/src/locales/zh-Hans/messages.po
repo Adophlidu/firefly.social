@@ -337,6 +337,9 @@ msgstr "这些帖子受保护"
 msgid "The author is muted by you."
 msgstr "您已隐藏此作者。"
 
+msgid "Usage"
+msgstr "用量"
+
 msgid "Bookmarks"
 msgstr "收藏"
 
@@ -1353,6 +1356,9 @@ msgstr "上传"
 msgid "Scroll to bottom"
 msgstr "滚动到底部"
 
+msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
+msgstr "已领取 {claimed} 积分。已全部用完。请兑换邀请码后继续聊天。"
+
 msgid "This month's top Polymarket earners"
 msgstr "本月 Polymarket 收益榜"
 
@@ -1452,6 +1458,10 @@ msgstr "稳定币总市值最近一个月的变化。"
 
 msgid "We couldn't check your AI credits right now. Please try again later."
 msgstr "暂时无法查询 AI 积分，请稍后重试。"
+
+#. placeholder {0}: usage.usedPercent
+msgid "Claimed {claimed} credits. Used {0}%. {remaining} credits remain."
+msgstr "已领取 {claimed} 积分。已使用 {0}%。剩余 {remaining} 积分。"
 
 msgid "Today's fastest-growing protocols"
 msgstr "今日增长最快的协议"
@@ -1734,6 +1744,9 @@ msgstr "个人简介应至少包含 {extra} 个字符"
 msgid "Fear and Greed"
 msgstr "恐惧贪婪指数"
 
+msgid "Failed to load AI usage."
+msgstr "AI 用量加载失败。"
+
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "永续合约 DEX 的持仓量（OI）排名"
 
@@ -1950,9 +1963,6 @@ msgstr "已加载 1 个技能"
 
 msgid "Search..."
 msgstr "搜索…"
-
-msgid "Open settings"
-msgstr "打开设置"
 
 msgid "Loading"
 msgstr "正在加载"

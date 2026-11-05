@@ -337,6 +337,9 @@ msgstr "這些貼文受到保護"
 msgid "The author is muted by you."
 msgstr "您已隱藏此作者。"
 
+msgid "Usage"
+msgstr "用量"
+
 msgid "Bookmarks"
 msgstr "書籤"
 
@@ -1353,6 +1356,9 @@ msgstr "上傳"
 msgid "Scroll to bottom"
 msgstr "捲動到底部"
 
+msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
+msgstr "已領取 {claimed} 積分。已全部用完。請兌換邀請碼後繼續聊天。"
+
 msgid "This month's top Polymarket earners"
 msgstr "本月 Polymarket 收益榜"
 
@@ -1452,6 +1458,10 @@ msgstr "穩定幣總市值最近一個月的變化。"
 
 msgid "We couldn't check your AI credits right now. Please try again later."
 msgstr "暫時無法查詢 AI 積分，請稍後重試。"
+
+#. placeholder {0}: usage.usedPercent
+msgid "Claimed {claimed} credits. Used {0}%. {remaining} credits remain."
+msgstr "已領取 {claimed} 積分。已使用 {0}%。剩餘 {remaining} 積分。"
 
 msgid "Today's fastest-growing protocols"
 msgstr "今日成長最快的協議"
@@ -1734,6 +1744,9 @@ msgstr "個人簡介至少需要 {extra} 個字元"
 msgid "Fear and Greed"
 msgstr "恐懼貪婪指數"
 
+msgid "Failed to load AI usage."
+msgstr "AI 用量載入失敗。"
+
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "永續合約 DEX 的持倉量（OI）排名"
 
@@ -1950,9 +1963,6 @@ msgstr "已載入 1 個技能"
 
 msgid "Search..."
 msgstr "搜尋中..."
-
-msgid "Open settings"
-msgstr "開啟設定"
 
 msgid "Loading"
 msgstr "正在載入"

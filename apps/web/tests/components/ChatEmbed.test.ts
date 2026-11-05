@@ -15,10 +15,6 @@ vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/hooks/useChatSessions.js', () => ({ invalidateChatSessions: vi.fn() }));
 vi.mock('#/components/ChatHistoryDrawer.js', () => ({ ChatHistoryDrawer: () => null }));
 vi.mock('#/components/ChatCredentialsModal.js', () => ({ ChatCredentialsModal: () => null }));
-vi.mock('#/components/ChatSettingsModal.js', () => ({
-    ChatSettingsModal: ({ open, initialSection }: { open: boolean; initialSection?: string }) =>
-        open ? `settings-open${initialSection ? `:${initialSection}` : ''}` : null,
-}));
 vi.mock('#/hooks/useChatAccess.js', () => ({
     AI_QUOTA_INVALIDATE_EVENT: 'firefly-ai-quota-invalidate',
     refreshAiQuota,
@@ -221,19 +217,18 @@ describe('ChatEmbed settings and usage', () => {
         });
     }
 
-    test('opens the settings modal on request', () => {
+    test('opens the settings page on request', () => {
         const { frame } = renderEmbed();
-        expect(screen.queryByText('settings-open')).toBeNull();
 
         post(frame, { type: 'open-settings' });
-        expect(screen.getByText('settings-open')).toBeTruthy();
+        expect(push).toHaveBeenCalledWith('/chat/settings');
     });
 
-    test('opens the settings modal on Redeem when the iframe asks for it', () => {
-        const { frame } = renderEmbed();
+    test('opens the settings page on Redeem and keeps the open thread', () => {
+        const { frame } = renderEmbed('session-a');
 
         post(frame, { type: 'open-settings', section: 'redeem' });
-        expect(screen.getByText('settings-open:redeem')).toBeTruthy();
+        expect(push).toHaveBeenCalledWith('/chat/settings?section=redeem&from=session-a');
     });
 
     test('tells the iframe when the quota is used up', () => {

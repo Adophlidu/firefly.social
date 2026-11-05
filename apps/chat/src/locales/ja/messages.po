@@ -337,6 +337,9 @@ msgstr "これらの投稿は保護されています"
 msgid "The author is muted by you."
 msgstr "この投稿者をミュートしています。"
 
+msgid "Usage"
+msgstr "使用量"
+
 msgid "Bookmarks"
 msgstr "ブックマーク"
 
@@ -1353,6 +1356,9 @@ msgstr "アップロード"
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
+msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
+msgstr "{claimed} クレジットを受け取り済みです。すべて使い切りました。招待コードを引き換えてチャットを続けてください。"
+
 msgid "This month's top Polymarket earners"
 msgstr "今月の Polymarket 稼ぎ頭"
 
@@ -1452,6 +1458,10 @@ msgstr "過去 1 か月のステーブルコイン総時価総額の変化。"
 
 msgid "We couldn't check your AI credits right now. Please try again later."
 msgstr "現在 AI クレジットを確認できません。しばらくしてから再度お試しください。"
+
+#. placeholder {0}: usage.usedPercent
+msgid "Claimed {claimed} credits. Used {0}%. {remaining} credits remain."
+msgstr "{claimed} クレジットを受け取り済みです。{0}% を使用しました。残り {remaining} クレジットです。"
 
 msgid "Today's fastest-growing protocols"
 msgstr "今日最も伸びているプロトコル"
@@ -1734,6 +1744,9 @@ msgstr "自己紹介は {extra} 文字以上にしてください"
 msgid "Fear and Greed"
 msgstr "恐怖と貪欲指数"
 
+msgid "Failed to load AI usage."
+msgstr "AI 使用量を読み込めませんでした。"
+
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "パーペチュアル先物 DEX を建玉（OI）順にランキングしてください。"
 
@@ -1950,9 +1963,6 @@ msgstr "スキルを 1 件読み込みました"
 
 msgid "Search..."
 msgstr "検索..."
-
-msgid "Open settings"
-msgstr "設定を開く"
 
 msgid "Loading"
 msgstr "読み込み中"

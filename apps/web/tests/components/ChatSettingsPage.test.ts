@@ -1,14 +1,14 @@
 /// @vitest-environment jsdom
 
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
+import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 
 import { CHAT_PREFERENCES_STORAGE_KEY, readChatPreferences } from '@dimensiondev/utils/chatPreferences';
 
-import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
+import { ChatSettingsPage } from '#/components/ChatSettingsPage.js';
 
 const {
     quota,
@@ -44,9 +44,6 @@ vi.mock('@lingui/react/macro', () => ({
     useLingui: () => ({ t: (strings: TemplateStringsArray, ...values: unknown[]) => String.raw(strings, ...values) }),
 }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
-vi.mock('@dimensiondev/ui/Modal', () => ({
-    Modal: ({ open, children }: { open: boolean; children: ReactNode }) => (open ? children : null),
-}));
 vi.mock('#/components/ChatRedeemCodeSettings.js', () => ({
     ChatRedeemCodeSettings: ({ onBack }: { onBack: () => void }) =>
         createElement('button', { type: 'button', onClick: onBack }, 'redeem-back'),
@@ -85,15 +82,14 @@ vi.mock('#/components/ChatArchivedSessions.js', () => ({
         ),
 }));
 
-function renderModal() {
+function renderPage() {
     const onOpenSession = vi.fn();
     const onDeleteSession = vi.fn();
     const onArchiveAllSessions = vi.fn();
     const onDeleteAllSessions = vi.fn();
     render(
-        createElement(ChatSettingsModal, {
-            open: true,
-            onClose: vi.fn(),
+        createElement(ChatSettingsPage, {
+            onBack: vi.fn(),
             activeSessionId: 'current',
             onOpenSession,
             onDeleteSession,
@@ -115,9 +111,9 @@ function openUsage() {
     fireEvent.click(screen.getByRole('button', { name: 'Usage' }));
 }
 
-describe('ChatSettingsModal', () => {
+describe('ChatSettingsPage', () => {
     test('opens on General and stores chat preferences on this device', () => {
-        renderModal();
+        renderPage();
         expect(screen.getByRole('button', { name: 'General' }).getAttribute('aria-current')).toBe('page');
 
         const notifications = screen.getByRole('switch', { name: 'Reply notifications' });
@@ -142,7 +138,7 @@ describe('ChatSettingsModal', () => {
 
     test('refetches the quota when opened and shows the used share', () => {
         quota.data = { totalCredits: '200', usedCredits: '50', remainingCredits: '150' };
-        renderModal();
+        renderPage();
         openUsage();
 
         expect(invalidateAiQuota).toHaveBeenCalled();
@@ -153,7 +149,7 @@ describe('ChatSettingsModal', () => {
 
     test('explains the limit once the quota is used up', () => {
         quota.data = { totalCredits: '100', usedCredits: '120', remainingCredits: '-20' };
-        renderModal();
+        renderPage();
         openUsage();
 
         expect(screen.getByText('100%')).toBeTruthy();
@@ -161,7 +157,7 @@ describe('ChatSettingsModal', () => {
     });
 
     test('opens the redeem code sub-page and goes back to usage', () => {
-        renderModal();
+        renderPage();
         openUsage();
         expect(screen.queryByText('redeem-back')).toBeNull();
 
@@ -174,7 +170,7 @@ describe('ChatSettingsModal', () => {
     });
 
     test('switches between the usage, memory and connections sections', () => {
-        renderModal();
+        renderPage();
         expect(screen.queryByText('memory-section')).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Memory' }));
@@ -190,7 +186,7 @@ describe('ChatSettingsModal', () => {
     });
 
     test('opens archived chats from Privacy and forwards its actions', () => {
-        const { onOpenSession, onDeleteSession } = renderModal();
+        const { onOpenSession, onDeleteSession } = renderPage();
 
         fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
         expect(screen.queryByTestId('archived')).toBeNull();
@@ -206,7 +202,7 @@ describe('ChatSettingsModal', () => {
     });
 
     test('opens shared chats from Privacy and goes back to the Privacy list', () => {
-        renderModal();
+        renderPage();
         fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
 
         fireEvent.click(screen.getByRole('button', { name: 'Manage shared chats' }));
@@ -218,7 +214,7 @@ describe('ChatSettingsModal', () => {
     });
 
     test('says exporting data is not ready yet', () => {
-        renderModal();
+        renderPage();
         fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
 
         fireEvent.click(screen.getByRole('button', { name: 'Export data' }));
@@ -226,7 +222,7 @@ describe('ChatSettingsModal', () => {
     });
 
     test('archives every chat only after the user confirms', async () => {
-        const { onArchiveAllSessions } = renderModal();
+        const { onArchiveAllSessions } = renderPage();
         fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
 
         openAndWaitForCloseConfirmModal.mockResolvedValueOnce(false);
@@ -247,7 +243,7 @@ describe('ChatSettingsModal', () => {
     });
 
     test('deletes every chat after a danger confirmation and drops the cached share links', async () => {
-        const { onDeleteAllSessions } = renderModal();
+        const { onDeleteAllSessions } = renderPage();
         fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
 
         openAndWaitForCloseConfirmModal.mockResolvedValueOnce(true);
@@ -262,7 +258,7 @@ describe('ChatSettingsModal', () => {
     });
 
     test('reports a failed delete and still refetches the lists', async () => {
-        const { onDeleteAllSessions } = renderModal();
+        const { onDeleteAllSessions } = renderPage();
         fireEvent.click(screen.getByRole('button', { name: 'Privacy' }));
 
         const error = new Error('boom');

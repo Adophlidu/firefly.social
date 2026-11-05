@@ -5069,6 +5069,9 @@ msgstr "ウォレット残高"
 msgid "Saved on {0}"
 msgstr "{0} に保存"
 
+msgid "Back to chat"
+msgstr "チャットに戻る"
+
 msgid "Choose the language used across Firefly."
 msgstr "Fireflyで使用する言語を選択します。"
 

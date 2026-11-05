@@ -195,7 +195,7 @@ export function requestHostOpenSources(sources: readonly MessageSource[]) {
     window.parent.postMessage({ source: 'firefly-chat', type: 'open-sources', sources }, window.location.origin);
 }
 
-/** Ask the host wrapper to open its chat settings modal (AI usage, invite codes, connected keys), optionally on Usage or Usage › Redeem. */
+/** Ask the host to open the settings page (`/chat/settings`), optionally on Usage or Usage › Redeem. */
 export function requestHostOpenSettings(section?: 'usage' | 'redeem') {
     if (!isEmbedded()) return;
     window.parent.postMessage({ source: 'firefly-chat', type: 'open-settings', section }, window.location.origin);

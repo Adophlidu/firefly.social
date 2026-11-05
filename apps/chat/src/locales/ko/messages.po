@@ -337,6 +337,9 @@ msgstr "이 게시물은 보호되어 있습니다"
 msgid "The author is muted by you."
 msgstr "이 작성자를 숨겼습니다."
 
+msgid "Usage"
+msgstr "사용량"
+
 msgid "Bookmarks"
 msgstr "북마크"
 
@@ -1353,6 +1356,9 @@ msgstr "업로드"
 msgid "Scroll to bottom"
 msgstr "맨 아래로 스크롤"
 
+msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
+msgstr "{claimed} 크레딧을 받았습니다. 모두 사용했습니다. 초대 코드를 사용해 대화를 계속하세요."
+
 msgid "This month's top Polymarket earners"
 msgstr "이번 달 Polymarket 수익 1위"
 
@@ -1452,6 +1458,10 @@ msgstr "지난 한 달간 스테이블코인 총 시가총액의 변화."
 
 msgid "We couldn't check your AI credits right now. Please try again later."
 msgstr "지금은 AI 크레딧을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요."
+
+#. placeholder {0}: usage.usedPercent
+msgid "Claimed {claimed} credits. Used {0}%. {remaining} credits remain."
+msgstr "{claimed} 크레딧을 받았습니다. {0}%를 사용했습니다. {remaining} 크레딧이 남았습니다."
 
 msgid "Today's fastest-growing protocols"
 msgstr "오늘 가장 빠르게 성장한 프로토콜"
@@ -1734,6 +1744,9 @@ msgstr "소개는 최소 {extra}자 이상이어야 합니다"
 msgid "Fear and Greed"
 msgstr "공포와 탐욕 지수"
 
+msgid "Failed to load AI usage."
+msgstr "AI 사용량을 불러오지 못했습니다."
+
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "무기한 선물 DEX를 미결제약정(OI) 기준으로 순위를 매겨주세요."
 
@@ -1950,9 +1963,6 @@ msgstr "스킬 1개를 불러옴"
 
 msgid "Search..."
 msgstr "검색..."
-
-msgid "Open settings"
-msgstr "설정 열기"
 
 msgid "Loading"
 msgstr "불러오는 중"

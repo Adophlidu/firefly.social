@@ -5069,6 +5069,9 @@ msgstr "钱包余额"
 msgid "Saved on {0}"
 msgstr "已保存在 {0}"
 
+msgid "Back to chat"
+msgstr "返回对话"
+
 msgid "Choose the language used across Firefly."
 msgstr "选择 Firefly 使用的语言。"
 

@@ -342,6 +342,9 @@ msgstr "Estas publicaciones están protegidas"
 msgid "The author is muted by you."
 msgstr "El autor está silenciado por ti."
 
+msgid "Usage"
+msgstr "Uso"
+
 msgid "Bookmarks"
 msgstr "Marcadores"
 
@@ -1366,6 +1369,9 @@ msgstr "Subir"
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
 
+msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
+msgstr "Has reclamado {claimed} créditos. Ya los usaste todos. Canjea un código de invitación para seguir chateando."
+
 msgid "This month's top Polymarket earners"
 msgstr "Los que más ganan en Polymarket este mes"
 
@@ -1466,6 +1472,10 @@ msgstr "Cómo cambió la capitalización total de stablecoins en el último mes.
 
 msgid "We couldn't check your AI credits right now. Please try again later."
 msgstr "No pudimos comprobar tus créditos de IA. Inténtalo de nuevo más tarde."
+
+#. placeholder {0}: usage.usedPercent
+msgid "Claimed {claimed} credits. Used {0}%. {remaining} credits remain."
+msgstr "Has reclamado {claimed} créditos. Usaste el {0}%. Quedan {remaining} créditos."
 
 msgid "Today's fastest-growing protocols"
 msgstr "Los protocolos que más crecen hoy"
@@ -1748,6 +1758,9 @@ msgstr "La biografía debe tener al menos {extra} caracteres"
 msgid "Fear and Greed"
 msgstr "Miedo y avaricia"
 
+msgid "Failed to load AI usage."
+msgstr "No se pudo cargar el uso de IA."
+
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "Ordena los DEX de futuros perpetuos por interés abierto (OI)."
 
@@ -1965,9 +1978,6 @@ msgstr "Cargó 1 habilidad"
 
 msgid "Search..."
 msgstr "Buscar..."
-
-msgid "Open settings"
-msgstr "Abrir configuración"
 
 msgid "Loading"
 msgstr "Cargando"

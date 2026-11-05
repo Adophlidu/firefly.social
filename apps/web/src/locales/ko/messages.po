@@ -5069,6 +5069,9 @@ msgstr "지갑 잔액"
 msgid "Saved on {0}"
 msgstr "{0}에 저장됨"
 
+msgid "Back to chat"
+msgstr "채팅으로 돌아가기"
+
 msgid "Choose the language used across Firefly."
 msgstr "Firefly에서 사용할 언어를 선택하세요."
 

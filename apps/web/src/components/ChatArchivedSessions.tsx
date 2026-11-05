@@ -27,7 +27,7 @@ interface ChatArchivedSessionsProps {
     onDelete: (sessionId: string) => void;
 }
 
-/** The Archived chats section of ChatSettingsModal: open, rename or delete an archived thread. */
+/** The Archived chats section of chat settings: open, rename or delete an archived thread. */
 export const ChatArchivedSessions = memo(function ChatArchivedSessions({
     enabled,
     activeSessionId,

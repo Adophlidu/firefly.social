@@ -37,6 +37,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
+import { ChatUsageModal } from '#/components/ChatUsageModal.js';
 import { MessageList } from '#/components/MessageList.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
@@ -179,10 +180,6 @@ export function ChatSession({
         { name: 'new', description: t`Start a new chat` },
         { name: 'compact', description: t`Compact older conversation history` },
         { name: 'clear', description: t`Clear conversation history` },
-    ];
-    // Settings live host-side, so these only exist when embedded.
-    const SETTINGS_COMMANDS: ChatCommand[] = [
-        { name: 'settings', description: t`Open settings` },
         { name: 'usage', description: t`Open AI usage` },
     ];
     // Seeded from the host's hint for SSR; the mount effect still checks the real frame.
@@ -195,6 +192,7 @@ export function ChatSession({
     // Latest host-reported used percent; every check re-reads it before asking the host to refetch.
     const usedPercentRef = useRef<number | null>(null);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+    const [isUsageOpen, setIsUsageOpen] = useState(false);
     const [value, setValue] = useState('');
     const [attachments, setAttachments] = useState<ChatAttachmentDraft[]>([]);
     // The entity card attached from a Firefly detail page, sent as a
@@ -696,9 +694,8 @@ export function ChatSession({
         },
         [],
     );
-    // Blank (empty) chats hide the command button entirely; usage/settings are
-    // reachable from the host chrome, so they only join the menu once a thread exists.
-    const availableCommands = hasMessages ? [...SESSION_COMMANDS, ...(embedded ? SETTINGS_COMMANDS : [])] : [];
+    // Blank (empty) chats hide the command button entirely.
+    const availableCommands = hasMessages ? SESSION_COMMANDS : [];
     const selectedModelOption = getChatModelOption(selectedModelId);
     const modelMenuOptions = getChatModelOptions().map((option) => ({
         id: option.id,
@@ -1267,9 +1264,11 @@ export function ChatSession({
 
     const handleSelectCommand = (name: string) => {
         setValue('');
-        // The host modal takes focus, so leave the composer alone.
-        if (name === 'settings') return requestHostOpenSettings();
-        if (name === 'usage') return requestHostOpenSettings('usage');
+        // The usage modal takes focus, so leave the composer alone.
+        if (name === 'usage') {
+            setIsUsageOpen(true);
+            return;
+        }
         if (name === 'new') handleNewSession();
         else if (name === 'clear') void handleClear();
         else if (name === 'compact') void handleCompact();
@@ -1278,14 +1277,19 @@ export function ChatSession({
 
     const headerTextButtonClassName =
         'flex items-center gap-2 rounded-full p-1.5 text-medium font-bold leading-[22px] text-main hover:bg-lightBg md:px-3';
-    // Settings live host-side; a standalone load has no host to open them. Shown on the blank chat only.
+    // Settings live on the host. A standalone load has no host page to open.
+    const openSettings = () => requestHostOpenSettings();
     const settingsButton = embedded ? (
-        <button type="button" className={headerTextButtonClassName} onClick={() => requestHostOpenSettings()}>
-            <SettingsIcon width={20} height={20} />
-            <span className="max-md:sr-only">
-                <Trans>Settings</Trans>
-            </span>
-        </button>
+        hasMessages ? (
+            <IconButton icon={SettingsIcon} label={t`Settings`} className="text-main" onClick={openSettings} />
+        ) : (
+            <button type="button" className={headerTextButtonClassName} onClick={openSettings}>
+                <SettingsIcon width={20} height={20} />
+                <span className="max-md:sr-only">
+                    <Trans>Settings</Trans>
+                </span>
+            </button>
+        )
     ) : null;
 
     // Standalone loads have no host to route through; `router.push` stays inside this app's basePath.
@@ -1383,6 +1387,7 @@ export function ChatSession({
                             </span>
                         </button>
                     )}
+                    {settingsButton}
                     {hasMessages ? (
                         <div className="flex items-center gap-3">
                             {isReadOnly ? null : (
@@ -1413,9 +1418,7 @@ export function ChatSession({
                                 onClick={handleNewSession}
                             />
                         </div>
-                    ) : (
-                        settingsButton
-                    )}
+                    ) : null}
                 </div>
 
                 {isArchived && hasMessages ? (
@@ -1531,6 +1534,8 @@ export function ChatSession({
                         : (quotaNotice ?? <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />)}
                 </div>
             </div>
+
+            <ChatUsageModal open={isUsageOpen} onClose={() => setIsUsageOpen(false)} />
 
             {embedded ? null : (
                 <ChatHistoryPanel

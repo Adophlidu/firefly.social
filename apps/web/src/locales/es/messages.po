@@ -5100,6 +5100,9 @@ msgstr "Saldo de wallet"
 msgid "Saved on {0}"
 msgstr "Guardado el {0}"
 
+msgid "Back to chat"
+msgstr "Volver al chat"
+
 msgid "Choose the language used across Firefly."
 msgstr "Elige el idioma de Firefly."
 

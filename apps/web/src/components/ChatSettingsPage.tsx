@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { Locale, type ThemeMode } from '@dimensiondev/enums';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
@@ -20,7 +21,6 @@ import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
-import { Modal } from '@dimensiondev/ui/Modal';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { type ChatToolCallDisplay, writeChatPreferences } from '@dimensiondev/utils/chatPreferences';
@@ -64,14 +64,13 @@ import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 /** `usage` opens on Usage; `redeem` opens on Usage with its Redeem sub-page showing. */
 export type ChatSettingsSection = 'usage' | 'redeem';
 
-interface ChatSettingsModalProps {
-    open: boolean;
+interface ChatSettingsPageProps {
     initialSection?: ChatSettingsSection;
-    onClose: () => void;
+    onBack: () => void;
     activeSessionId: string | null;
     onOpenSession: (sessionId: string) => void;
     onDeleteSession: (sessionId: string) => void;
-    onArchiveAllSessions: () => void;
+    onArchiveAllSessions?: () => void;
     onDeleteAllSessions: () => void;
 }
 
@@ -488,7 +487,7 @@ interface PrivacySettingsProps {
     activeSessionId: string | null;
     onOpenSession: (sessionId: string) => void;
     onDeleteSession: (sessionId: string) => void;
-    onArchiveAllSessions: () => void;
+    onArchiveAllSessions?: () => void;
     onDeleteAllSessions: () => void;
 }
 
@@ -545,7 +544,7 @@ const PrivacySettings = memo(function PrivacySettings({
             if (action === 'archive') {
                 const { count } = await archiveAllChatSessions();
                 enqueueSuccessMessage(plural(count, { one: '# chat archived', other: '# chats archived' }));
-                onArchiveAllSessions();
+                onArchiveAllSessions?.();
             } else {
                 const { count } = await deleteAllChatSessions();
                 enqueueSuccessMessage(plural(count, { one: '# chat deleted', other: '# chats deleted' }));
@@ -659,29 +658,25 @@ const PrivacySettings = memo(function PrivacySettings({
 });
 
 /**
- * Host-side chat settings, rendered next to the chat iframe like ChatCredentialsModal:
- * a section nav on the left and that section's rows on the right.
+ * Host-side chat settings as a full page under `/chat/settings`: a section nav on the
+ * left and that section's rows on the right. Back returns to the chat that opened it.
  */
-export const ChatSettingsModal = memo(function ChatSettingsModal({
-    open,
+export const ChatSettingsPage = memo(function ChatSettingsPage({
     initialSection,
-    onClose,
+    onBack,
     activeSessionId,
     onOpenSession,
     onDeleteSession,
     onArchiveAllSessions,
     onDeleteAllSessions,
-}: ChatSettingsModalProps) {
+}: ChatSettingsPageProps) {
     const { t } = useLingui();
-    const [section, setSection] = useState<SettingsSection>('general');
+    const [section, setSection] = useState<SettingsSection>(initialSection ? 'usage' : 'general');
     const [query, setQuery] = useState('');
 
     useEffect(() => {
-        if (!open) return;
-        setSection(initialSection ? 'usage' : 'general');
-        setQuery('');
         void invalidateAiQuota();
-    }, [open, initialSection]);
+    }, []);
 
     const navGroups = [
         {
@@ -713,15 +708,14 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
         .filter(({ items }) => items.length);
 
     return (
-        <Modal
-            open={open}
-            onClose={onClose}
-            title={<Trans>Settings</Trans>}
-            enableClose
-            className="w-[880px] max-w-[calc(100vw-32px)]"
-            panelClassName="p-0"
-        >
-            <div className="relative flex flex-col border-t border-line text-left md:h-[560px] md:flex-row">
+        <div className="flex h-dvh w-full flex-col overflow-hidden bg-primaryBottom text-left md:border-r md:border-line">
+            <header className="flex shrink-0 items-center gap-2 px-4 py-6 md:px-8 md:py-10">
+                <IconButton icon={ArrowLeftIcon} label={t`Back to chat`} className="text-main" onClick={onBack} />
+                <h1 className="min-w-0 flex-1 truncate text-2xl font-bold text-main">
+                    <Trans>Settings</Trans>
+                </h1>
+            </header>
+            <div className="relative flex min-h-0 flex-1 flex-col border-t border-line md:flex-row">
                 <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-line p-3 md:w-52 md:flex-col md:border-b-0 md:border-r">
                     <div className="mb-1 hidden h-10 shrink-0 items-center rounded-xl bg-lightBg px-3 text-main md:flex">
                         <SearchIcon width={18} height={18} className="shrink-0" />
@@ -758,7 +752,7 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                 ) : section === 'privacy' ? (
                     <ChatSettingsPanel>
                         <PrivacySettings
-                            enabled={open}
+                            enabled
                             activeSessionId={activeSessionId}
                             onOpenSession={onOpenSession}
                             onDeleteSession={onDeleteSession}
@@ -779,14 +773,49 @@ export const ChatSettingsModal = memo(function ChatSettingsModal({
                         <ChatConnectionsSettings />
                     </ChatSettingsPanel>
                 ) : (
-                    <UsageSettings
-                        // Each opening starts from its own sub-page.
-                        key={`${open}-${initialSection}`}
-                        enabled={open}
-                        initialRedeeming={initialSection === 'redeem'}
-                    />
+                    <UsageSettings enabled initialRedeeming={initialSection === 'redeem'} />
                 )}
             </div>
-        </Modal>
+        </div>
+    );
+});
+
+const RESERVED_CHAT_SEGMENTS = new Set(['artifacts', 'settings', 'share']);
+
+/** A thread id safe to put back into `/chat/:id`. Static chat routes are not thread ids. */
+function returnSessionId(sessionId: string | undefined) {
+    if (!sessionId || sessionId.includes('/') || RESERVED_CHAT_SEGMENTS.has(sessionId)) return null;
+    return sessionId;
+}
+
+function firstSearchParam(value: string | string[] | undefined) {
+    return Array.isArray(value) ? value[0] : value;
+}
+
+/** `/chat/settings` route: back returns to the thread that opened it, when one was passed. */
+export const ChatSettingsRoute = memo(function ChatSettingsRoute({
+    section,
+    from,
+}: {
+    section?: string | string[];
+    from?: string | string[];
+}) {
+    const router = useRouter();
+    const sessionId = returnSessionId(firstSearchParam(from));
+    const initial = firstSearchParam(section);
+    const initialSection = initial === 'usage' || initial === 'redeem' ? initial : undefined;
+    const backPath = sessionId ? `/chat/${sessionId}` : '/chat';
+
+    return (
+        <ChatSettingsPage
+            initialSection={initialSection}
+            activeSessionId={sessionId}
+            onBack={() => router.push(backPath)}
+            onOpenSession={(id) => router.push(`/chat/${id}`)}
+            onDeleteSession={(id) => {
+                if (id === sessionId) router.push('/chat');
+            }}
+            onDeleteAllSessions={() => router.push('/chat')}
+        />
     );
 });
