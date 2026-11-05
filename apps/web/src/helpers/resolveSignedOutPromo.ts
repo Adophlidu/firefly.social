@@ -12,6 +12,7 @@ export type SignedOutPromoPage =
     | 'article'
     | 'wallet-profile'
     | 'prediction-event'
+    | 'events'
     | 'token'
     | 'tx';
 
@@ -36,7 +37,7 @@ interface Rule {
 }
 
 // First match wins, so a sub-route goes before its parent.
-// Routes left out (signed-in-only pages, settings, chat, perps, events, compose) get nothing.
+// Routes left out (signed-in-only pages, settings, chat, perps, compose, campaign pages under /event) get nothing.
 const RULES: Rule[] = [
     { route: '/profile/:source/:id/relation', page: 'profile-relation' },
     { route: '/profile/:source/:id', page: 'profile', banner: true },
@@ -47,6 +48,7 @@ const RULES: Rule[] = [
     { route: '/predictions', exact: true, page: 'discover', key: 'discover', loginCard: true, banner: true },
     { route: '/predictions', page: 'predictions', loginCard: true },
     { route: '/explore', page: 'explore', loginCard: true, banner: true },
+    { route: '/events', exact: true, page: 'events', loginCard: true },
     { route: '/search/prediction', page: 'search' },
     { route: '/search', page: 'search', loginCard: true },
     { route: '/club/:source/:id', page: 'club', loginCard: true, banner: true },

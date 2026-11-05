@@ -9,6 +9,7 @@ describe('resolveSignedOutPromo', () => {
         ['/predictions', 'discover', true, true],
         ['/predictions/leaderboard', 'predictions', true, false],
         ['/explore/channels/farcaster', 'explore', true, true],
+        ['/events', 'events', true, false],
         ['/search/posts', 'search', true, false],
         ['/search/prediction', 'search', false, false],
         ['/club/lens/abc', 'club', true, true],
