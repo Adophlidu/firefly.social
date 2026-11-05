@@ -4,7 +4,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { memo, useId } from 'react';
+import { memo, useEffect, useState } from 'react';
 
 import { ChatInviteCodeForm } from '#/components/ChatInviteCodeForm.js';
 import { AiWhitelistStatus } from '#/helpers/aiQuota.js';
@@ -31,7 +31,14 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({
     onSkip,
 }: ChatInviteCodeModalProps) {
     const { t } = useLingui();
-    const titleId = useId();
+    const [shownNotice, setShownNotice] = useState(notice);
+
+    useEffect(() => {
+        setShownNotice(notice);
+        if (!notice) return;
+        const timer = window.setTimeout(() => setShownNotice(undefined), 5000);
+        return () => window.clearTimeout(timer);
+    }, [notice]);
     const [{ loading: joining }, join] = useAsyncFn(async () => {
         try {
             // Join answers the same for a new and a repeat application, so read the status first.
@@ -59,7 +66,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({
     }, [t]);
 
     return (
-        <div role="dialog" aria-labelledby={titleId} className={CHAT_GATE_CARD_CLASS_NAME}>
+        <div role="dialog" aria-label={t`Firefly AI Early Access`} className={CHAT_GATE_CARD_CLASS_NAME}>
             <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-[rgba(233,213,255,0.6)] bg-[linear-gradient(45deg,rgba(168,85,247,0.15),rgba(99,102,241,0.15))] text-[#7e22ce] shadow-[inset_0_2px_4px_0_rgba(0,0,0,0.05)]">
                 <LockIcon width={24} height={24} aria-hidden />
             </div>
@@ -67,21 +74,18 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({
                 <span className="size-1.5 rounded-full bg-[#9333ea]" aria-hidden />
                 <Trans>Closed Alpha · Invite-Only</Trans>
             </div>
-            <h2 id={titleId} className="mt-3.5 text-2xl font-bold leading-8 tracking-[-0.6px] text-main">
-                <Trans>Firefly AI Early Access</Trans>
-            </h2>
-            <p className="mx-auto mt-2 max-w-[340px] text-sm font-medium leading-[22.75px] text-second">
+            <p className="mx-auto mt-3.5 max-w-[340px] text-sm font-medium leading-[22.75px] text-second">
                 <Trans>
                     Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics.
                 </Trans>
             </p>
-            {notice ? (
+            {shownNotice ? (
                 <p role="alert" className="mt-4 rounded-xl bg-danger/10 px-3 py-2 text-sm font-medium text-danger">
-                    {notice}
+                    {shownNotice}
                 </p>
             ) : null}
             <ChatInviteCodeForm
-                className={notice ? 'mt-4' : 'mt-6'}
+                className={shownNotice ? 'mt-4' : 'mt-6'}
                 submitLabel={<Trans>Unlock Access</Trans>}
                 // The refetched quota opens the gate.
                 onRedeemed={() => {
@@ -90,36 +94,35 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({
                 }}
             />
             <div className="mt-6 flex flex-col items-center gap-2 border-t border-line pt-4">
-                <button
-                    type="button"
-                    disabled={joining}
-                    className="flex items-center gap-1 text-xs font-medium leading-4 text-main"
-                    onClick={() => void join()}
-                >
+                <p className="text-xs font-medium leading-4 text-main">
                     {joining ? (
-                        <>
-                            <LoadingIcon size="sm" className="text-[#9333ea]" />
-                            <span className="text-[#9333ea]">
-                                <Trans>Joining the waitlist...</Trans>
-                            </span>
-                        </>
-                    ) : (
-                        <span>
-                            <Trans>
-                                Don&apos;t have an invite code?{' '}
-                                <span className="text-[#9333ea]">Join the waitlist</span>
-                            </Trans>
+                        <span className="inline-flex items-center gap-1 text-[#9333ea]">
+                            <LoadingIcon size="sm" />
+                            <Trans>Joining the waitlist...</Trans>
                         </span>
+                    ) : (
+                        <Trans>
+                            Don&apos;t have an invite code?{' '}
+                            <button type="button" className="text-[#9333ea]" onClick={() => void join()}>
+                                Join the waitlist
+                            </button>
+                        </Trans>
                     )}
-                </button>
-                <p className="text-caption font-medium leading-[16.5px] text-second">
-                    <Trans>Each invite code can only be redeemed once.</Trans>
                 </p>
-                {onSkip ? (
-                    <button type="button" className="text-xs font-medium leading-4 text-second" onClick={onSkip}>
-                        <Trans>Skip for now</Trans>
-                    </button>
-                ) : null}
+                <div className="flex w-full items-center justify-center gap-3">
+                    <p className="text-caption font-medium leading-[16.5px] text-second">
+                        <Trans>Each invite code can only be redeemed once.</Trans>
+                    </p>
+                    {onSkip ? (
+                        <button
+                            type="button"
+                            className="shrink-0 text-caption font-medium leading-[16.5px] text-[#9333ea]"
+                            onClick={onSkip}
+                        >
+                            <Trans>Skip for now</Trans>
+                        </button>
+                    ) : null}
+                </div>
             </div>
         </div>
     );

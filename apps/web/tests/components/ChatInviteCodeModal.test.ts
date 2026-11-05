@@ -125,7 +125,7 @@ describe('ChatInviteCodeModal', () => {
         expect(api.joinAiWhitelist).toHaveBeenCalledTimes(1);
         expect(toasts.enqueueSuccessMessage).toHaveBeenCalledWith("You're on the waitlist!");
 
-        await act(async () => fireEvent.click(link));
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Join the waitlist' })));
         expect(api.joinAiWhitelist).toHaveBeenCalledTimes(1);
         expect(toasts.enqueueWarningMessage).toHaveBeenCalledWith('You are on the waitlist.');
         expect(screen.getByLabelText('Invite code')).toBeTruthy();

@@ -77,4 +77,18 @@ describe('ChatRedeemCodeFromUrl', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Skip for now' }));
         expect(onDone).toHaveBeenCalledTimes(1);
     });
+
+    test('hides the invalid-link notice after a few seconds', () => {
+        vi.useFakeTimers();
+        try {
+            renderFlow('nope');
+            expect(screen.getByRole('alert').textContent).toBe('The invite code in this link is not valid.');
+
+            act(() => vi.advanceTimersByTime(5000));
+
+            expect(screen.queryByRole('alert')).toBeNull();
+        } finally {
+            vi.useRealTimers();
+        }
+    });
 });
