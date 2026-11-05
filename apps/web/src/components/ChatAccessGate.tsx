@@ -43,7 +43,7 @@ const SignedOutState = memo(function SignedOutState() {
 /** Centers a gate dialog over the blurred chat placeholder. */
 function GateOverlay({ children }: { children: ReactNode }) {
     return (
-        <div className="relative h-dvh w-full overflow-hidden">
+        <div className="relative h-dvh w-full overflow-hidden md:border-r md:border-line">
             <ChatAccessPlaceholder />
             <div className="absolute inset-0 flex items-center justify-center overflow-y-auto bg-primaryBottom/30 px-4 py-6">
                 {children}
@@ -85,7 +85,11 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
     // The UID lives in the persisted store; wait for it so users with access never see the gate flash.
     if (!hydrated || isLoading || urlCode === undefined) {
         return (
-            <div role="status" aria-busy className="flex h-dvh w-full items-center justify-center">
+            <div
+                role="status"
+                aria-busy
+                className="flex h-dvh w-full items-center justify-center md:border-r md:border-line"
+            >
                 <LoadingIcon size="lg" className="text-second" />
             </div>
         );
@@ -93,7 +97,7 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
 
     if (!isLogin) {
         return (
-            <div className="h-dvh min-h-0 w-full overflow-hidden bg-primaryBottom">
+            <div className="h-dvh min-h-0 w-full overflow-hidden bg-primaryBottom md:border-r md:border-line">
                 <SignedOutState />
             </div>
         );
