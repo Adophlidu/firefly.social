@@ -5,11 +5,11 @@ import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { useMotionValueEvent, useScroll } from 'framer-motion';
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
+import type { SignedOutPromoPage } from '#/helpers/resolveSignedOutPromo.js';
 import { buildSignupPath } from '#/helpers/signupNextPath.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
-import type { SignedOutPromoPage } from '#/helpers/resolveSignedOutPromo.js';
 import {
     captureSignupBannerClickEvent,
     captureSignupBannerExposeEvent,
