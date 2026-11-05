@@ -961,6 +961,9 @@ msgstr "<0>{0}</0>님이 리포스트했습니다"
 msgid "Edit order size"
 msgstr "주문 수량 수정"
 
+msgid "Code already redeemed"
+msgstr "이미 사용한 코드입니다"
+
 msgid "Stealing attack."
 msgstr "탈취 공격."
 
@@ -2332,6 +2335,9 @@ msgstr "{2}에서 <0>@{0}</0> 및 <1>@{1}</1>에게 답글 중"
 msgid "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
 msgstr "<0>Enter</0>로 전송하고 <1>Shift+Enter</1>로 줄을 바꿉니다."
 
+msgid "Firefly AI is ready. Ask about tokens, wallets and on-chain activity."
+msgstr "Firefly AI가 준비되었습니다. 토큰, 지갑, 온체인 활동에 대해 물어보세요."
+
 msgid "Funding/Countdown"
 msgstr "펀딩비/카운트다운"
 
@@ -2345,6 +2351,9 @@ msgstr "실패한 게시물을 저장하시겠습니까?"
 msgid "# minute left"
 msgid_plural "# minutes left"
 msgstr[0] "# 분 남음"
+
+msgid "Invite code redeemed"
+msgstr "초대 코드를 사용했습니다"
 
 msgid "Open Long"
 msgstr "롱 진입"
@@ -3113,6 +3122,9 @@ msgstr "토큰 거래 횟수가 제한되어 있습니다. 사기 토큰의 거�
 msgid "Time Limit"
 msgstr "시간 제한"
 
+msgid "The invite code in this link is not valid."
+msgstr "이 링크의 초대 코드가 유효하지 않습니다."
+
 msgid "Show every tool call inline"
 msgstr "모든 도구 호출을 펼쳐서 표시"
 
@@ -3573,6 +3585,9 @@ msgstr "원문 보기"
 msgid "Settled as {0}"
 msgstr "{0}(으)로 결산됨"
 
+msgid "Skip for now"
+msgstr "나중에 하기"
+
 msgid "Financial crime found."
 msgstr "금융 범죄가 발견되었습니다."
 
@@ -3845,6 +3860,9 @@ msgstr "16강"
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
 msgstr[0] "{label}의 결과 #개"
+
+msgid "Start chatting"
+msgstr "채팅 시작하기"
 
 msgid "Failed to update notification settings"
 msgstr "알림 설정 업데이트에 실패했습니다"
@@ -4242,6 +4260,9 @@ msgstr "사인 해독"
 
 msgid "Write File"
 msgstr "파일 쓰기"
+
+msgid "Redeeming your invite code..."
+msgstr "초대 코드를 사용하는 중..."
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0

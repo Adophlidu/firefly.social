@@ -967,6 +967,9 @@ msgstr "<0>{0}</0> reposted"
 msgid "Edit order size"
 msgstr "Edit order size"
 
+msgid "Code already redeemed"
+msgstr "Code already redeemed"
+
 msgid "Stealing attack."
 msgstr "Stealing attack."
 
@@ -2343,6 +2346,9 @@ msgstr "Replying to <0>@{0}</0> and <1>@{1}</1> on {2}"
 msgid "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
 msgstr "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
 
+msgid "Firefly AI is ready. Ask about tokens, wallets and on-chain activity."
+msgstr "Firefly AI is ready. Ask about tokens, wallets and on-chain activity."
+
 msgid "Funding/Countdown"
 msgstr "Funding/Countdown"
 
@@ -2357,6 +2363,9 @@ msgid "# minute left"
 msgid_plural "# minutes left"
 msgstr[0] "# minute left"
 msgstr[1] "# minutes left"
+
+msgid "Invite code redeemed"
+msgstr "Invite code redeemed"
 
 msgid "Open Long"
 msgstr "Open Long"
@@ -3129,6 +3138,9 @@ msgstr "The number of token transactions is limited. The number of scam token tr
 msgid "Time Limit"
 msgstr "Time Limit"
 
+msgid "The invite code in this link is not valid."
+msgstr "The invite code in this link is not valid."
+
 msgid "Show every tool call inline"
 msgstr "Show every tool call inline"
 
@@ -3594,6 +3606,9 @@ msgstr "View Source"
 msgid "Settled as {0}"
 msgstr "Settled as {0}"
 
+msgid "Skip for now"
+msgstr "Skip for now"
+
 msgid "Financial crime found."
 msgstr "Financial crime found."
 
@@ -3869,6 +3884,9 @@ msgid "# result for {label}"
 msgid_plural "# results for {label}"
 msgstr[0] "# result for {label}"
 msgstr[1] "# results for {label}"
+
+msgid "Start chatting"
+msgstr "Start chatting"
 
 msgid "Failed to update notification settings"
 msgstr "Failed to update notification settings"
@@ -4267,6 +4285,9 @@ msgstr "Sign Decoded"
 
 msgid "Write File"
 msgstr "Write File"
+
+msgid "Redeeming your invite code..."
+msgstr "Redeeming your invite code..."
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0

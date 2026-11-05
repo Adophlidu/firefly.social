@@ -961,6 +961,9 @@ msgstr "<0>{0}</0> がリポストしました"
 msgid "Edit order size"
 msgstr "注文数量を編集"
 
+msgid "Code already redeemed"
+msgstr "このコードは引き換え済みです"
+
 msgid "Stealing attack."
 msgstr "窃取攻撃。"
 
@@ -2332,6 +2335,9 @@ msgstr "{2} で <0>@{0}</0> と <1>@{1}</1> に返信中"
 msgid "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
 msgstr "<0>Enter</0> で送信、<1>Shift+Enter</1> で改行します。"
 
+msgid "Firefly AI is ready. Ask about tokens, wallets and on-chain activity."
+msgstr "Firefly AI の準備ができました。トークン、ウォレット、オンチェーンの動きについて質問してみましょう。"
+
 msgid "Funding/Countdown"
 msgstr "ファンディング/カウントダウン"
 
@@ -2345,6 +2351,9 @@ msgstr "失敗した投稿を保存しますか？"
 msgid "# minute left"
 msgid_plural "# minutes left"
 msgstr[0] "残り # 分"
+
+msgid "Invite code redeemed"
+msgstr "招待コードを引き換えました"
 
 msgid "Open Long"
 msgstr "ロングを建てる"
@@ -3113,6 +3122,9 @@ msgstr "トークン取引の回数に制限があります。詐欺トークン
 msgid "Time Limit"
 msgstr "時間制限"
 
+msgid "The invite code in this link is not valid."
+msgstr "このリンクの招待コードは無効です。"
+
 msgid "Show every tool call inline"
 msgstr "すべてのツール呼び出しを並べて表示"
 
@@ -3573,6 +3585,9 @@ msgstr "ソースを表示"
 msgid "Settled as {0}"
 msgstr "{0} で決議"
 
+msgid "Skip for now"
+msgstr "今はスキップ"
+
 msgid "Financial crime found."
 msgstr "金融犯罪が検出されました。"
 
@@ -3845,6 +3860,9 @@ msgstr "ベスト16"
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
 msgstr[0] "{label} の結果 # 件"
+
+msgid "Start chatting"
+msgstr "チャットを始める"
 
 msgid "Failed to update notification settings"
 msgstr "通知設定の更新に失敗しました"
@@ -4242,6 +4260,9 @@ msgstr "サイン解読"
 
 msgid "Write File"
 msgstr "ファイルを書き込み"
+
+msgid "Redeeming your invite code..."
+msgstr "招待コードを引き換えています..."
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0

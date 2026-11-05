@@ -6,15 +6,18 @@ import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { invalidateAiQuota, invalidateAiRedemptions } from '#/hooks/useChatAccess.js';
 import { redeemAiCode } from '#/providers/firefly/agent/AiQuotaApi.js';
 
-export type RedeemAiCodeOutcome = { ok: true; result: AiRedeemResult } | { ok: false; clearInput: boolean };
+export type RedeemAiCodeOutcome =
+    | { ok: true; result: AiRedeemResult }
+    | { ok: false; clearInput: boolean; message: string };
 
 /**
  * Redeems an invite code and refetches the quota. Resolves `{ ok: true, result }` on
- * success (first or repeat redemption). On failure, shows a toast and resolves
- * `{ ok: false, clearInput }` — `clearInput` is true for invalid/expired codes.
+ * success (first or repeat redemption). On failure, resolves `{ ok: false, clearInput, message }`
+ * (`clearInput` is true for invalid/expired codes) and shows `message` as a toast unless `silent`.
  */
-export function useRedeemAiCode() {
+export function useRedeemAiCode(options?: { silent?: boolean }) {
     const { t } = useLingui();
+    const silent = options?.silent === true;
 
     return useAsyncFn(
         async (code: string): Promise<RedeemAiCodeOutcome> => {
@@ -23,28 +26,24 @@ export function useRedeemAiCode() {
                 await Promise.all([invalidateAiQuota(), invalidateAiRedemptions()]);
                 return { ok: true, result };
             } catch (error) {
+                const fail = (message: string, clearInput: boolean, report = false) => {
+                    if (!silent) enqueueErrorMessage(message, report ? { error } : { noReport: true });
+                    return { ok: false, clearInput, message } as const;
+                };
                 switch (resolveAiQuotaErrorCode(error)) {
                     case AiQuotaErrorCode.InvalidCode:
                     case AiQuotaErrorCode.ExpiredCode:
                     case AiQuotaErrorCode.BadRequest:
-                        enqueueErrorMessage(t`Invalid or expired invite code. Please try again.`, { noReport: true });
-                        return { ok: false, clearInput: true };
+                        return fail(t`Invalid or expired invite code. Please try again.`, true);
                     case AiQuotaErrorCode.RateLimited:
-                        enqueueErrorMessage(t`Too many attempts. Please wait a minute and try again.`, {
-                            noReport: true,
-                        });
-                        return { ok: false, clearInput: false };
+                        return fail(t`Too many attempts. Please wait a minute and try again.`, false);
                     case AiQuotaErrorCode.Timeout:
-                        enqueueErrorMessage(t`The request timed out. Please try again with the same code.`, {
-                            noReport: true,
-                        });
-                        return { ok: false, clearInput: false };
+                        return fail(t`The request timed out. Please try again with the same code.`, false);
                     default:
-                        enqueueErrorMessage(t`Failed to verify the invite code.`, { error });
-                        return { ok: false, clearInput: false };
+                        return fail(t`Failed to verify the invite code.`, false, true);
                 }
             }
         },
-        [t],
+        [t, silent],
     );
 }

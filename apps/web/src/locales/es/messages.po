@@ -968,6 +968,9 @@ msgstr "<0>{0}</0> republicó"
 msgid "Edit order size"
 msgstr "Editar tamaño de la orden"
 
+msgid "Code already redeemed"
+msgstr "Código ya canjeado"
+
 msgid "Stealing attack."
 msgstr "Ataque de robo."
 
@@ -2344,6 +2347,9 @@ msgstr "Respondiendo a <0>@{0}</0> y <1>@{1}</1> en {2}"
 msgid "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
 msgstr "<0>Enter</0> envía y <1>Shift+Enter</1> añade una nueva línea."
 
+msgid "Firefly AI is ready. Ask about tokens, wallets and on-chain activity."
+msgstr "Firefly AI está listo. Pregunta sobre tokens, billeteras y actividad on-chain."
+
 msgid "Funding/Countdown"
 msgstr "Financiación/Cuenta atrás"
 
@@ -2358,6 +2364,9 @@ msgid "# minute left"
 msgid_plural "# minutes left"
 msgstr[0] "# minuto restante"
 msgstr[1] "# minutos restantes"
+
+msgid "Invite code redeemed"
+msgstr "Código de invitación canjeado"
 
 msgid "Open Long"
 msgstr "Abrir Long"
@@ -3130,6 +3139,9 @@ msgstr "El número de transacciones de tokens está limitado. El número de tran
 msgid "Time Limit"
 msgstr "Límite de Tiempo"
 
+msgid "The invite code in this link is not valid."
+msgstr "El código de invitación de este enlace no es válido."
+
 msgid "Show every tool call inline"
 msgstr "Mostrar cada llamada a herramienta en línea"
 
@@ -3595,6 +3607,9 @@ msgstr "Ver código fuente"
 msgid "Settled as {0}"
 msgstr "Resuelto como {0}"
 
+msgid "Skip for now"
+msgstr "Omitir por ahora"
+
 msgid "Financial crime found."
 msgstr "Delito financiero detectado."
 
@@ -3870,6 +3885,9 @@ msgid "# result for {label}"
 msgid_plural "# results for {label}"
 msgstr[0] "# resultado de {label}"
 msgstr[1] "# resultados de {label}"
+
+msgid "Start chatting"
+msgstr "Empezar a chatear"
 
 msgid "Failed to update notification settings"
 msgstr "No se pudo actualizar la configuración de notificaciones"
@@ -4268,6 +4286,9 @@ msgstr "Signo revelado"
 
 msgid "Write File"
 msgstr "Escribir archivo"
+
+msgid "Redeeming your invite code..."
+msgstr "Canjeando tu código de invitación..."
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0

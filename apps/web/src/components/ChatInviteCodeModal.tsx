@@ -12,7 +12,24 @@ import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } fro
 import { invalidateAiQuota } from '#/hooks/useChatAccess.js';
 import { getAiWhitelistStatus, joinAiWhitelist } from '#/providers/firefly/agent/AiQuotaApi.js';
 
-export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
+/** The frosted card shared by the chat access gate's dialogs. */
+export const CHAT_GATE_CARD_CLASS_NAME =
+    'w-full max-w-[448px] rounded-3xl border border-[#cbd1d7] bg-[#f6f8fa] px-4 pb-5 pt-7 text-center shadow-[0_20px_50px_0_rgba(147,112,219,0.18),0_4px_16px_0_rgba(0,0,0,0.06)] backdrop-blur-[20px] dark:border-line dark:bg-thirdBottom sm:px-7';
+
+interface ChatInviteCodeModalProps {
+    /** Shown above the form, e.g. why the code in the link could not be redeemed. */
+    notice?: string;
+    /** Runs after a successful redemption; the quota is already refetched. */
+    onRedeemed?: () => void;
+    /** Lets a user who already has access leave without redeeming. */
+    onSkip?: () => void;
+}
+
+export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({
+    notice,
+    onRedeemed,
+    onSkip,
+}: ChatInviteCodeModalProps) {
     const { t } = useLingui();
     const titleId = useId();
     const [{ loading: joining }, join] = useAsyncFn(async () => {
@@ -42,11 +59,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
     }, [t]);
 
     return (
-        <div
-            role="dialog"
-            aria-labelledby={titleId}
-            className="w-full max-w-[448px] rounded-3xl border border-[#cbd1d7] bg-[#f6f8fa] px-4 pb-5 pt-7 text-center shadow-[0_20px_50px_0_rgba(147,112,219,0.18),0_4px_16px_0_rgba(0,0,0,0.06)] backdrop-blur-[20px] dark:border-line dark:bg-thirdBottom sm:px-7"
-        >
+        <div role="dialog" aria-labelledby={titleId} className={CHAT_GATE_CARD_CLASS_NAME}>
             <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-[rgba(233,213,255,0.6)] bg-[linear-gradient(45deg,rgba(168,85,247,0.15),rgba(99,102,241,0.15))] text-[#7e22ce] shadow-[inset_0_2px_4px_0_rgba(0,0,0,0.05)]">
                 <LockIcon width={24} height={24} aria-hidden />
             </div>
@@ -62,11 +75,19 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
                     Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics.
                 </Trans>
             </p>
+            {notice ? (
+                <p role="alert" className="mt-4 rounded-xl bg-danger/10 px-3 py-2 text-sm font-medium text-danger">
+                    {notice}
+                </p>
+            ) : null}
             <ChatInviteCodeForm
-                className="mt-6"
+                className={notice ? 'mt-4' : 'mt-6'}
                 submitLabel={<Trans>Unlock Access</Trans>}
                 // The refetched quota opens the gate.
-                onRedeemed={() => enqueueSuccessMessage(t`🎉 Access unlocked!`)}
+                onRedeemed={() => {
+                    enqueueSuccessMessage(t`🎉 Access unlocked!`);
+                    onRedeemed?.();
+                }}
             />
             <div className="mt-6 flex flex-col items-center gap-2 border-t border-line pt-4">
                 <button
@@ -94,6 +115,11 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
                 <p className="text-caption font-medium leading-[16.5px] text-second">
                     <Trans>Each invite code can only be redeemed once.</Trans>
                 </p>
+                {onSkip ? (
+                    <button type="button" className="text-xs font-medium leading-4 text-second" onClick={onSkip}>
+                        <Trans>Skip for now</Trans>
+                    </button>
+                ) : null}
             </div>
         </div>
     );

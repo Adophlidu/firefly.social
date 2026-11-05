@@ -961,6 +961,9 @@ msgstr "<0>{0}</0> 转发了"
 msgid "Edit order size"
 msgstr "编辑委托数量"
 
+msgid "Code already redeemed"
+msgstr "邀请码已兑换过"
+
 msgid "Stealing attack."
 msgstr "窃取攻击。"
 
@@ -2332,6 +2335,9 @@ msgstr "在{2}回复 <0>@{0}</0> 和 <1>@{1}</1>"
 msgid "<0>Enter</0> sends, <1>Shift+Enter</1> adds a new line."
 msgstr "<0>Enter</0> 发送，<1>Shift+Enter</1> 换行。"
 
+msgid "Firefly AI is ready. Ask about tokens, wallets and on-chain activity."
+msgstr "Firefly AI 已就绪。来问问代币、钱包和链上动态吧。"
+
 msgid "Funding/Countdown"
 msgstr "资金费/倒计时"
 
@@ -2345,6 +2351,9 @@ msgstr "保存发送失败的帖子？"
 msgid "# minute left"
 msgid_plural "# minutes left"
 msgstr[0] "剩余 # 分钟"
+
+msgid "Invite code redeemed"
+msgstr "邀请码兑换成功"
 
 msgid "Open Long"
 msgstr "开多"
@@ -3113,6 +3122,9 @@ msgstr "代表的交易次数受限。可疑代币的交易次数可能会被限
 msgid "Time Limit"
 msgstr "时间限制"
 
+msgid "The invite code in this link is not valid."
+msgstr "此链接中的邀请码无效。"
+
 msgid "Show every tool call inline"
 msgstr "平铺展示每一次工具调用"
 
@@ -3573,6 +3585,9 @@ msgstr "查看原文"
 msgid "Settled as {0}"
 msgstr "已结算为 {0}"
 
+msgid "Skip for now"
+msgstr "暂时跳过"
+
 msgid "Financial crime found."
 msgstr "识别为金融犯罪。"
 
@@ -3845,6 +3860,9 @@ msgstr "16强"
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
 msgstr[0] "# 条结果：{label}"
+
+msgid "Start chatting"
+msgstr "开始对话"
 
 msgid "Failed to update notification settings"
 msgstr "更新通知设置失败"
@@ -4242,6 +4260,9 @@ msgstr "卦象解读"
 
 msgid "Write File"
 msgstr "写入文件"
+
+msgid "Redeeming your invite code..."
+msgstr "正在兑换邀请码..."
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0

@@ -1,6 +1,7 @@
 /* eslint-disable no-relative-import-paths/no-relative-import-paths */
 
 import { execSync } from 'child_process';
+import { readdirSync } from 'node:fs';
 import { createRequire } from 'module';
 import type { NextConfig } from 'next';
 
@@ -12,6 +13,25 @@ import { svgrOptions } from './.next-config/svgrOptions';
 import { webpackConfig } from './.next-config/webpack.config';
 
 const require = createRequire(import.meta.url);
+
+/**
+ * Worker count for static generation on Vercel.
+ *
+ * The default is one worker per spare core. A restored `.next/cache` keeps the
+ * Turbopack compile small enough for that. Vercel discards an oversized cache,
+ * and a cold compile on the 8 GB builder OOMs if those workers start too.
+ */
+function vercelStaticWorkers(): number | undefined {
+    if (!process.env.VERCEL) return undefined;
+    // cwd is apps/web (the Vercel root). Next transpiles this file, so a URL
+    // relative to import.meta.url would miss the restored cache.
+    try {
+        if (readdirSync('.next/cache').length > 0) return undefined;
+    } catch {
+        // Cache directory is absent on a cold build.
+    }
+    return 1;
+}
 
 // pnpm forks @lingui/react / @lingui/core into peer-distinct physical copies — apps/web
 // resolves one, packages/ui another. A <Trans> authored in packages/ui then reads a
@@ -81,6 +101,7 @@ const config: NextConfig = {
         COMMIT_HASH: execSync('git rev-parse --short HEAD').toString().trim(),
     },
     experimental: {
+        ...(vercelStaticWorkers() === 1 ? { cpus: 1 } : {}),
         // Next 16.3 defaults to driving type-checks through the TypeScript CLI
         // (`bin/tsc`), which our `typescript → @typescript/typescript6` npm alias
         // doesn't satisfy in dev. Use the TypeScript API (`lib/typescript.js`)
