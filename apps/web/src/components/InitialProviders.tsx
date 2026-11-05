@@ -7,7 +7,6 @@ import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
 import { bom } from '@dimensiondev/utils/bom';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import {
     applyDocumentThemeClass,
     readThemeSources,
@@ -15,6 +14,7 @@ import {
     THEME_COLOR_DARK,
     THEME_COLOR_LIGHT,
 } from '@dimensiondev/utils/resolveIsDarkMode';
+import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { isServer } from '@tanstack/react-query';
 import { usePathname } from 'next/navigation.js';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
