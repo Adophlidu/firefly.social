@@ -1546,6 +1546,9 @@ msgstr "已检测到 <0>Farcaster OG 徽章</0>。继续连接你的 Lens 账号
 msgid "Scroll tabs left"
 msgstr "向左滚动标签"
 
+msgid "Invite code could not be redeemed"
+msgstr "邀请码无法兑换"
+
 msgid "Enter your password to confirm your identity."
 msgstr "请输入密码以验证您的身份。"
 
@@ -3581,9 +3584,6 @@ msgstr "查看原文"
 #. placeholder {0}: resolvedOutcome.outcome
 msgid "Settled as {0}"
 msgstr "已结算为 {0}"
-
-msgid "Skip for now"
-msgstr "暂时跳过"
 
 msgid "Financial crime found."
 msgstr "识别为金融犯罪。"

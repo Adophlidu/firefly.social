@@ -1556,6 +1556,9 @@ msgstr "Se detectó la <0>insignia Farcaster OG</0>. Conecta tu cuenta de Lens p
 msgid "Scroll tabs left"
 msgstr "Desplazar pestañas a la izquierda"
 
+msgid "Invite code could not be redeemed"
+msgstr "No se pudo canjear el código de invitación"
+
 msgid "Enter your password to confirm your identity."
 msgstr "Introduzca su contraseña para confirmar su identidad."
 
@@ -3603,9 +3606,6 @@ msgstr "Ver código fuente"
 #. placeholder {0}: resolvedOutcome.outcome
 msgid "Settled as {0}"
 msgstr "Resuelto como {0}"
-
-msgid "Skip for now"
-msgstr "Omitir por ahora"
 
 msgid "Financial crime found."
 msgstr "Delito financiero detectado."

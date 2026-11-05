@@ -1546,6 +1546,9 @@ msgstr "<0>Farcaster OG 배지</0>가 감지되었습니다. Lens 계정을 연�
 msgid "Scroll tabs left"
 msgstr "탭 왼쪽으로 스크롤"
 
+msgid "Invite code could not be redeemed"
+msgstr "초대 코드를 사용할 수 없습니다"
+
 msgid "Enter your password to confirm your identity."
 msgstr "신원 확인을 위해 비밀번호를 입력하세요."
 
@@ -3581,9 +3584,6 @@ msgstr "원문 보기"
 #. placeholder {0}: resolvedOutcome.outcome
 msgid "Settled as {0}"
 msgstr "{0}(으)로 결산됨"
-
-msgid "Skip for now"
-msgstr "나중에 하기"
 
 msgid "Financial crime found."
 msgstr "금융 범죄가 발견되었습니다."

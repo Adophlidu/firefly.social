@@ -55,40 +55,55 @@ describe('ChatRedeemCodeFromUrl', () => {
         expect(onDone).toHaveBeenCalledTimes(1);
     });
 
-    test('falls back to the invite code modal with the reason when redeeming fails', async () => {
+    test('leaves the dialog for the grant modal when a user without access fails', async () => {
         api.redeemAiCode.mockRejectedValue(
             new FetchError('failed', '/v1/ai/redeem-code', 400, '', JSON.stringify({ code: 40001, error: ['x'] })),
         );
-        renderFlow('a1B2c3');
+        const { onDone } = renderFlow('a1B2c3');
 
         await act(async () => {});
-        expect(screen.getByRole('alert').textContent).toBeTruthy();
-        expect(screen.getByLabelText('Invite code')).toBeTruthy();
-        expect(toasts.enqueueErrorMessage).not.toHaveBeenCalled();
+        expect(onDone).toHaveBeenCalledTimes(1);
+        expect(toasts.enqueueErrorMessage).toHaveBeenCalledWith('Failed to verify the invite code.', {
+            noReport: true,
+        });
+        expect(screen.queryByLabelText('Invite code')).toBeNull();
         expect(screen.queryByRole('button', { name: 'Skip for now' })).toBeNull();
     });
 
-    test('skips the request for a malformed code and lets users with access leave', () => {
-        const { onDone } = renderFlow('nope', true);
+    test('keeps a failed code on this dialog for a user who already has access', async () => {
+        api.redeemAiCode.mockRejectedValue(
+            new FetchError('failed', '/v1/ai/redeem-code', 400, '', JSON.stringify({ code: 40001, error: ['x'] })),
+        );
+        const { onDone } = renderFlow('a1B2c3', true);
 
-        expect(api.redeemAiCode).not.toHaveBeenCalled();
-        expect(screen.getByRole('alert').textContent).toBe('The invite code in this link is not valid.');
+        await act(async () => {});
+        expect(onDone).not.toHaveBeenCalled();
+        expect(screen.getByText('Invite code could not be redeemed')).toBeTruthy();
+        expect(screen.getByRole('alert').textContent).toBe('Failed to verify the invite code.');
+        expect(screen.queryByLabelText('Invite code')).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Skip for now' })).toBeNull();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Skip for now' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Start chatting' }));
         expect(onDone).toHaveBeenCalledTimes(1);
     });
 
-    test('hides the invalid-link notice after a few seconds', () => {
-        vi.useFakeTimers();
-        try {
-            renderFlow('nope');
-            expect(screen.getByRole('alert').textContent).toBe('The invite code in this link is not valid.');
+    test('skips the request for a malformed code and leaves users without access', () => {
+        const { onDone } = renderFlow('nope');
 
-            act(() => vi.advanceTimersByTime(5000));
+        expect(api.redeemAiCode).not.toHaveBeenCalled();
+        expect(onDone).toHaveBeenCalledTimes(1);
+        expect(toasts.enqueueErrorMessage).toHaveBeenCalledWith('The invite code in this link is not valid.', {
+            noReport: true,
+        });
+        expect(screen.queryByLabelText('Invite code')).toBeNull();
+    });
 
-            expect(screen.queryByRole('alert')).toBeNull();
-        } finally {
-            vi.useRealTimers();
-        }
+    test('shows a malformed code on this dialog for a user who already has access', () => {
+        const { onDone } = renderFlow('nope', true);
+
+        expect(api.redeemAiCode).not.toHaveBeenCalled();
+        expect(onDone).not.toHaveBeenCalled();
+        expect(screen.getByRole('alert').textContent).toBe('The invite code in this link is not valid.');
+        expect(screen.queryByRole('button', { name: 'Skip for now' })).toBeNull();
     });
 });

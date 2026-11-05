@@ -4,7 +4,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { memo, useEffect, useState } from 'react';
+import { memo } from 'react';
 
 import { ChatInviteCodeForm } from '#/components/ChatInviteCodeForm.js';
 import { AiWhitelistStatus } from '#/helpers/aiQuota.js';
@@ -16,29 +16,9 @@ import { getAiWhitelistStatus, joinAiWhitelist } from '#/providers/firefly/agent
 export const CHAT_GATE_CARD_CLASS_NAME =
     'w-full max-w-[448px] rounded-3xl border border-[#cbd1d7] bg-[#f6f8fa] px-4 pb-5 pt-7 text-center shadow-[0_20px_50px_0_rgba(147,112,219,0.18),0_4px_16px_0_rgba(0,0,0,0.06)] backdrop-blur-[20px] dark:border-line dark:bg-thirdBottom sm:px-7';
 
-interface ChatInviteCodeModalProps {
-    /** Shown above the form, e.g. why the code in the link could not be redeemed. */
-    notice?: string;
-    /** Runs after a successful redemption; the quota is already refetched. */
-    onRedeemed?: () => void;
-    /** Lets a user who already has access leave without redeeming. */
-    onSkip?: () => void;
-}
-
-export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({
-    notice,
-    onRedeemed,
-    onSkip,
-}: ChatInviteCodeModalProps) {
+/** The access gate for accounts that do not yet have a Firefly AI grant. */
+export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
     const { t } = useLingui();
-    const [shownNotice, setShownNotice] = useState(notice);
-
-    useEffect(() => {
-        setShownNotice(notice);
-        if (!notice) return;
-        const timer = window.setTimeout(() => setShownNotice(undefined), 5000);
-        return () => window.clearTimeout(timer);
-    }, [notice]);
     const [{ loading: joining }, join] = useAsyncFn(async () => {
         try {
             // Join answers the same for a new and a repeat application, so read the status first.
@@ -75,19 +55,11 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({
                     Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics.
                 </Trans>
             </p>
-            {shownNotice ? (
-                <p role="alert" className="mt-4 rounded-xl bg-danger/10 px-3 py-2 text-sm font-medium text-danger">
-                    {shownNotice}
-                </p>
-            ) : null}
             <ChatInviteCodeForm
-                className={shownNotice ? 'mt-4' : 'mt-6'}
+                className="mt-6"
                 submitLabel={<Trans>Unlock Access</Trans>}
                 // The refetched quota opens the gate.
-                onRedeemed={() => {
-                    enqueueSuccessMessage(t`🎉 Access unlocked!`);
-                    onRedeemed?.();
-                }}
+                onRedeemed={() => enqueueSuccessMessage(t`🎉 Access unlocked!`)}
             />
             <div className="mt-6 flex flex-col items-center gap-2 border-t border-line pt-4">
                 <p className="text-xs font-medium leading-4 text-main">
@@ -105,20 +77,9 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal({
                         </Trans>
                     )}
                 </p>
-                <div className="flex w-full items-center justify-center">
-                    <p className="text-caption font-medium leading-[16.5px] text-second">
-                        <Trans>Each invite code can only be redeemed once.</Trans>
-                    </p>
-                    {onSkip ? (
-                        <button
-                            type="button"
-                            className="shrink-0 text-caption font-medium leading-[16.5px] text-[#9333ea]"
-                            onClick={onSkip}
-                        >
-                            <Trans>Skip for now</Trans>
-                        </button>
-                    ) : null}
-                </div>
+                <p className="text-caption font-medium leading-[16.5px] text-second">
+                    <Trans>Each invite code can only be redeemed once.</Trans>
+                </p>
             </div>
         </div>
     );

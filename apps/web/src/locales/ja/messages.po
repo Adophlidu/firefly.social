@@ -1546,6 +1546,9 @@ msgstr "<0>Farcaster OG バッジ</0>を検出しました。Lens アカウン�
 msgid "Scroll tabs left"
 msgstr "タブを左にスクロール"
 
+msgid "Invite code could not be redeemed"
+msgstr "招待コードを引き換えられませんでした"
+
 msgid "Enter your password to confirm your identity."
 msgstr "本人確認のためパスワードを入力してください。"
 
@@ -3581,9 +3584,6 @@ msgstr "ソースを表示"
 #. placeholder {0}: resolvedOutcome.outcome
 msgid "Settled as {0}"
 msgstr "{0} で決議"
-
-msgid "Skip for now"
-msgstr "今はスキップ"
 
 msgid "Financial crime found."
 msgstr "金融犯罪が検出されました。"

@@ -72,7 +72,8 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
         );
     }
 
-    // An invite link (`/chat?code=XXXXXX`) redeems right away instead of asking for the code.
+    // An invite link (`/chat?code=XXXXXX`) redeems in its own dialog. Leaving that
+    // dialog shows chat, or the grant modal when the account still has no access.
     if (isLogin && urlCode) {
         return (
             <GateOverlay>

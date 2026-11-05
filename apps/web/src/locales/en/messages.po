@@ -1555,6 +1555,9 @@ msgstr "<0>Farcaster OG badge</0> detected. Continue to connect your Lens accoun
 msgid "Scroll tabs left"
 msgstr "Scroll tabs left"
 
+msgid "Invite code could not be redeemed"
+msgstr "Invite code could not be redeemed"
+
 msgid "Enter your password to confirm your identity."
 msgstr "Enter your password to confirm your identity."
 
@@ -3602,9 +3605,6 @@ msgstr "View Source"
 #. placeholder {0}: resolvedOutcome.outcome
 msgid "Settled as {0}"
 msgstr "Settled as {0}"
-
-msgid "Skip for now"
-msgstr "Skip for now"
 
 msgid "Financial crime found."
 msgstr "Financial crime found."
