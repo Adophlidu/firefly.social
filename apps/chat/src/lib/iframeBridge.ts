@@ -6,6 +6,8 @@ import {
 import type { ChatFilePreviewKind } from '@dimensiondev/ui/chatFilePreview';
 import type { MessageSource } from '@dimensiondev/ui/messageSources';
 
+import type { ArtifactAttachmentRef } from '#/lib/artifactHandoff.js';
+
 /**
  * True when this app is mounted inside a same-origin iframe (embedded in
  * firefly-web or firefly-wallet), as opposed to a direct top-level
@@ -147,22 +149,6 @@ export function isHostSessionArchivedMessage(
     );
 }
 
-/**
- * Host → iframe: the History Files tab's "go to chat" picked a file from the
- * thread already open here; scroll to the message that produced it.
- */
-export function isHostFocusFileMessage(
-    data: unknown,
-): data is { source: 'firefly-web'; type: 'focus-file'; url: string } {
-    return (
-        typeof data === 'object' &&
-        data !== null &&
-        (data as { source?: unknown }).source === 'firefly-web' &&
-        (data as { type?: unknown }).type === 'focus-file' &&
-        typeof (data as { url?: unknown }).url === 'string'
-    );
-}
-
 /** Tell the host this frame listens for `open-session`, so it can switch threads without reloading the iframe. */
 export function requestHostSessionSwitchReady() {
     if (!isEmbedded()) return;
@@ -173,21 +159,18 @@ export interface HostOpenSessionMessage {
     source: 'firefly-web';
     type: 'open-session';
     sessionId: string;
-    /** A History Files "go to chat" target to scroll to once the thread shows. */
-    focusFile?: string;
 }
 
 /** Host → iframe: show another thread in this frame, picked from the host's history drawer or settings. */
 export function isHostOpenSessionMessage(data: unknown): data is HostOpenSessionMessage {
     if (typeof data !== 'object' || data === null) return false;
-    const message = data as { source?: unknown; type?: unknown; sessionId?: unknown; focusFile?: unknown };
+    const message = data as { source?: unknown; type?: unknown; sessionId?: unknown };
     return (
         message.source === 'firefly-web' &&
         message.type === 'open-session' &&
         typeof message.sessionId === 'string' &&
         message.sessionId !== '' &&
-        !message.sessionId.includes('/') &&
-        (message.focusFile === undefined || typeof message.focusFile === 'string')
+        !message.sessionId.includes('/')
     );
 }
 
@@ -383,12 +366,14 @@ export interface HostComposeMessage {
     source: 'firefly-web';
     type: 'compose';
     /** The card, validated with `toUserClientToolInvocation` before use. */
-    tool: unknown;
+    tool?: unknown;
+    /** A library file to attach instead, validated with `parseArtifactAttachmentRef`. */
+    artifact?: unknown;
     prompt?: string;
     autoSend?: boolean;
 }
 
-/** Host → iframe: attach an entity card to the composer, optionally sending a preset prompt with it. */
+/** Host → iframe: attach an entity card or a library file to the composer, optionally sending a preset prompt. */
 export function isHostComposeMessage(data: unknown): data is HostComposeMessage {
     if (typeof data !== 'object' || data === null) return false;
     const message = data as { source?: unknown; type?: unknown; prompt?: unknown; autoSend?: unknown };
@@ -398,4 +383,16 @@ export function isHostComposeMessage(data: unknown): data is HostComposeMessage 
         (message.prompt === undefined || typeof message.prompt === 'string') &&
         (message.autoSend === undefined || typeof message.autoSend === 'boolean')
     );
+}
+
+/** Ask the host to show the Artifacts page (`/chat/artifacts`). */
+export function requestHostOpenArtifacts() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'open-artifacts' }, window.location.origin);
+}
+
+/** Ask the host to leave the Artifacts page for a blank chat, with `artifact` attached to its composer if given. */
+export function requestHostOpenChat(options: { artifact?: ArtifactAttachmentRef } = {}) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'open-chat', ...options }, window.location.origin);
 }

@@ -115,18 +115,6 @@ export function collectSandboxPreviews<T extends PreviewPart>(
     return found;
 }
 
-/** Id of the first message whose sandbox previews include `url`. */
-export function findSandboxPreviewMessageId<T extends PreviewPart>(
-    messages: Iterable<{ readonly id: string; readonly parts: Iterable<T> }>,
-    url: string,
-): string | null {
-    for (const message of messages) {
-        if (collectSandboxPreviews([message]).some((preview) => preview.url === url)) return message.id;
-    }
-
-    return null;
-}
-
 export function sandboxPreviewContentType(url: string, fromResponse?: string | null): string {
     switch (sandboxPreviewKind(url)) {
         case 'pdf':

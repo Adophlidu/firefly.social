@@ -123,6 +123,11 @@ def _():
     return [mark('M19.25 20.115H4.75M20.125 10.886V19.256M3.875 19.256V10.886M7.05 11.936L12 16.886L16.95 11.936M12 2.983V16.886')]
 
 
+@icon('upload', 'arrows', ['import', 'attach file'])
+def _():
+    return [mark('M19.25 20.115H4.75M20.125 10.886V19.256M3.875 19.256V10.886M7.05 8.033L12 3.083L16.95 8.033M12 3.083V16.886')]
+
+
 @icon('log-out', 'arrows', ['sign out', 'logout'])
 def _():
     return [mark('M11 3.875H4.75M3.875 4.75V19.25M4.75 20.125H11M8.5 12H20.5M16.5 8L20.5 12L16.5 16')]
@@ -401,6 +406,16 @@ def _():
 @icon('table', 'files', ['grid', 'spreadsheet'])
 def _():
     return [box(3, 4, 21, 20), mark('M3 9.5H21M3 14.75H21M9 9.5V20M15 9.5V20')]
+
+
+@icon('grid', 'files', ['gallery', 'tiles', 'grid view'])
+def _():
+    return [
+        box(3.5, 3.5, 10.5, 10.5, notch=None),
+        box(13.5, 3.5, 20.5, 10.5, notch=None),
+        box(3.5, 13.5, 10.5, 20.5, notch=None),
+        box(13.5, 13.5, 20.5, 20.5, notch=None),
+    ]
 
 
 @icon('cube', 'files', ['3d', 'object', 'nft'])

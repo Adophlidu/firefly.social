@@ -22,9 +22,6 @@ msgstr[1] "# votes"
 msgid "Checking 1 market"
 msgstr "Checking 1 market"
 
-msgid "Files the AI creates in a sandbox will appear here."
-msgstr "Files the AI creates in a sandbox will appear here."
-
 msgid "Volume"
 msgstr "Volume"
 
@@ -33,6 +30,9 @@ msgstr "Updated todos"
 
 msgid "Older"
 msgstr "Older"
+
+msgid "Sort by"
+msgstr "Sort by"
 
 msgid "To"
 msgstr "To"
@@ -84,6 +84,9 @@ msgstr "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 
 msgid "Thinking…"
 msgstr "Thinking…"
+
+msgid "Could not upload the attached files. Try again."
+msgstr "Could not upload the attached files. Try again."
 
 msgid "Type"
 msgstr "Type"
@@ -221,6 +224,9 @@ msgstr "Explore Opinion markets"
 msgid "Trace the Euler exploit"
 msgstr "Trace the Euler exploit"
 
+msgid "Artifacts"
+msgstr "Artifacts"
+
 msgid "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
 msgstr "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
 
@@ -245,6 +251,9 @@ msgstr "Jump to question"
 msgid "Sticker"
 msgstr "Sticker"
 
+msgid "Grid view"
+msgstr "Grid view"
+
 msgid "The Parity wallet freeze"
 msgstr "The Parity wallet freeze"
 
@@ -262,6 +271,9 @@ msgstr "Market Cap"
 
 msgid "Search Users"
 msgstr "Search Users"
+
+msgid "List view"
+msgstr "List view"
 
 msgid "Made with AI"
 msgstr "Made with AI"
@@ -307,6 +319,9 @@ msgstr "Copied"
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Sign this structured data with your Firefly wallet?"
 
+msgid "Name"
+msgstr "Name"
+
 msgid "Checking risk"
 msgstr "Checking risk"
 
@@ -346,6 +361,9 @@ msgstr "Tell me about Infinity Ground: what it does, who its investors are, and 
 
 msgid "Search Tweets"
 msgstr "Search Tweets"
+
+msgid "Document"
+msgstr "Document"
 
 msgid "Loading token details"
 msgstr "Loading token details"
@@ -539,6 +557,13 @@ msgstr "Which ETH staking pools have the highest and most stable 30-day average 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Making {etherscanCount} Etherscan requests"
 
+msgid "Last updated"
+msgstr "Last updated"
+
+#. placeholder {0}: pendingDialog?.artifact.title
+msgid "“{0}” will be removed from your library. Chats it was already sent to keep their copy."
+msgstr "“{0}” will be removed from your library. Chats it was already sent to keep their copy."
+
 msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
 msgstr "This chat will be deleted and its shared links will stop working. This can't be undone."
 
@@ -642,6 +667,10 @@ msgstr "Approve {who} to spend UNLIMITED {0}"
 msgid "Uniswap's daily volume"
 msgstr "Uniswap's daily volume"
 
+#. placeholder {0}: file.name
+msgid "{0}: this file type isn't supported."
+msgstr "{0}: this file type isn't supported."
+
 msgid "Ports {list} · {path}"
 msgstr "Ports {list} · {path}"
 
@@ -674,6 +703,9 @@ msgstr "Rejected"
 
 msgid "Sign Transaction"
 msgstr "Sign Transaction"
+
+msgid "Search files"
+msgstr "Search files"
 
 msgid "Domain"
 msgstr "Domain"
@@ -722,6 +754,9 @@ msgstr "The 2017 call that locked over 500,000 ETH for good."
 
 msgid "Funding (1h)"
 msgstr "Funding (1h)"
+
+msgid "Presentation"
+msgstr "Presentation"
 
 msgid "Sign Typed Data"
 msgstr "Sign Typed Data"
@@ -819,6 +854,10 @@ msgstr "Try searching for something else."
 msgid "Collapse"
 msgstr "Collapse"
 
+#. placeholder {0}: file.name
+msgid "{0}: files must be under 25 MB and not empty."
+msgstr "{0}: files must be under 25 MB and not empty."
+
 msgid "Ran command"
 msgstr "Ran command"
 
@@ -840,8 +879,17 @@ msgstr "Port {port} · {path}"
 msgid "Wrap"
 msgstr "Wrap"
 
+msgid "Could not load your files."
+msgstr "Could not load your files."
+
+msgid "Image"
+msgstr "Image"
+
 msgid "New chat"
 msgstr "New chat"
+
+msgid "Data"
+msgstr "Data"
 
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
@@ -860,6 +908,10 @@ msgstr "Reload"
 
 msgid "Check the TVL of \"uni\"."
 msgstr "Check the TVL of \"uni\"."
+
+#. placeholder {0}: artifact.title
+msgid "Open {0}"
+msgstr "Open {0}"
 
 msgid "Output truncated"
 msgstr "Output truncated"
@@ -934,8 +986,17 @@ msgstr "Select model"
 msgid "Media post"
 msgstr "Media post"
 
+msgid "Files other people share with you will appear here."
+msgstr "Files other people share with you will appear here."
+
 msgid "Connecting..."
 msgstr "Connecting..."
+
+msgid "File"
+msgstr "File"
+
+msgid "Spreadsheet"
+msgstr "Spreadsheet"
 
 msgid "Hide votes"
 msgstr "Hide votes"
@@ -948,6 +1009,9 @@ msgstr "Etherscan Request"
 
 msgid "Everyone can reply"
 msgstr "Everyone can reply"
+
+msgid "Web page"
+msgstr "Web page"
 
 msgid "2028 US election markets"
 msgstr "2028 US election markets"
@@ -1073,6 +1137,9 @@ msgstr "Where the NVDA perpetual contract is trading."
 msgid "Wallet List"
 msgstr "Wallet List"
 
+msgid "Files you attach in chats, upload here, or that Firefly AI saves for you appear here."
+msgstr "Files you attach in chats, upload here, or that Firefly AI saves for you appear here."
+
 msgid "Browse the Base channel"
 msgstr "Browse the Base channel"
 
@@ -1142,9 +1209,6 @@ msgstr "Ask Firefly AI"
 msgid "Couldn’t load price data for this token"
 msgstr "Couldn’t load price data for this token"
 
-msgid "Expired"
-msgstr "Expired"
-
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
 msgstr "{0} followers"
@@ -1157,6 +1221,9 @@ msgstr[1] "# posts for {label}"
 
 msgid "Which lending protocols on Base have the largest TVL?"
 msgstr "Which lending protocols on Base have the largest TVL?"
+
+msgid "Updated {updated}"
+msgstr "Updated {updated}"
 
 msgid "Sign Message"
 msgstr "Sign Message"
@@ -1231,11 +1298,8 @@ msgstr "Opened 1 site preview"
 msgid "Wallet Balance"
 msgstr "Wallet Balance"
 
-msgid "Go to chat"
-msgstr "Go to chat"
-
-msgid "File is too large. The limit is 10 MB."
-msgstr "File is too large. The limit is 10 MB."
+msgid "Back to chat"
+msgstr "Back to chat"
 
 msgid "Passed"
 msgstr "Passed"
@@ -1283,6 +1347,9 @@ msgid_plural "# results"
 msgstr[0] "# result"
 msgstr[1] "# results"
 
+msgid "Upload"
+msgstr "Upload"
+
 msgid "Scroll to bottom"
 msgstr "Scroll to bottom"
 
@@ -1322,6 +1389,9 @@ msgstr "{head} among {total} wallets"
 msgid "Post has been deleted"
 msgstr "Post has been deleted"
 
+msgid "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
+msgstr "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
+
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 vs Compound"
 
@@ -1357,6 +1427,9 @@ msgstr "{formattedVol} Vol."
 
 msgid "Shared conversation not found."
 msgstr "Shared conversation not found."
+
+msgid "Yours"
+msgstr "Yours"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
@@ -1414,6 +1487,9 @@ msgstr "Checking {count} markets"
 msgid "Preview"
 msgstr "Preview"
 
+msgid "File is too large. The limit is 25 MB."
+msgstr "File is too large. The limit is 25 MB."
+
 msgid "Remove bookmark"
 msgstr "Remove bookmark"
 
@@ -1459,6 +1535,9 @@ msgstr "Display Name should not be blank"
 msgid "Get Following"
 msgstr "Get Following"
 
+msgid "File name"
+msgstr "File name"
+
 msgid "Web3, answered."
 msgstr "Web3, answered."
 
@@ -1473,6 +1552,9 @@ msgstr "Sources"
 
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
+
+msgid "Could not open that file. Try again."
+msgstr "Could not open that file. Try again."
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "Protocols whose TVL climbed the most today."
@@ -1520,6 +1602,9 @@ msgstr "Remove"
 msgid "Ports {list}"
 msgstr "Ports {list}"
 
+msgid "Could not rename that file."
+msgstr "Could not rename that file."
+
 msgid "24-hour DEX volume rankings, overall and on BSC."
 msgstr "24-hour DEX volume rankings, overall and on BSC."
 
@@ -1537,6 +1622,12 @@ msgstr "Search Markets"
 
 msgid "Load Skill"
 msgstr "Load Skill"
+
+msgid "Nothing shared with you yet"
+msgstr "Nothing shared with you yet"
+
+msgid "Save"
+msgstr "Save"
 
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
@@ -1579,6 +1670,9 @@ msgstr "Build a token watchlist app"
 
 msgid "Flash"
 msgstr "Flash"
+
+msgid "Date created"
+msgstr "Date created"
 
 msgid "Markdown"
 msgstr "Markdown"
@@ -1641,6 +1735,9 @@ msgstr "Good response"
 msgid "Start a new chat"
 msgstr "Start a new chat"
 
+msgid "No files yet"
+msgstr "No files yet"
+
 msgid "Tue"
 msgstr "Tue"
 
@@ -1668,6 +1765,10 @@ msgstr "Could not copy the link."
 
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
+
+#. placeholder {0}: file.name
+msgid "Could not upload {0}."
+msgstr "Could not upload {0}."
 
 msgid "Get Feed"
 msgstr "Get Feed"
@@ -1738,6 +1839,12 @@ msgstr "Clear"
 
 msgid "Running command"
 msgstr "Running command"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Delete file?"
+msgstr "Delete file?"
 
 msgid "Continue"
 msgstr "Continue"
@@ -1813,6 +1920,9 @@ msgstr "{displayName} connected."
 msgid "Today's top stories and why they matter."
 msgstr "Today's top stories and why they matter."
 
+msgid "Rename file"
+msgstr "Rename file"
+
 msgid "Loaded {count} skills"
 msgstr "Loaded {count} skills"
 
@@ -1846,6 +1956,9 @@ msgstr "Stablecoins on Solana"
 msgid "GIFs"
 msgstr "GIFs"
 
+msgid "Could not delete that file."
+msgstr "Could not delete that file."
+
 msgid "Could not create the share link."
 msgstr "Could not create the share link."
 
@@ -1860,6 +1973,9 @@ msgid "# post"
 msgid_plural "# posts"
 msgstr[0] "# post"
 msgstr[1] "# posts"
+
+msgid "Shared with you"
+msgstr "Shared with you"
 
 msgid "Running {count} commands"
 msgstr "Running {count} commands"
@@ -1885,6 +2001,10 @@ msgstr "You're out of AI credits. Redeem an invite code to keep chatting."
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} replies"
+
+#. placeholder {0}: query.trim()
+msgid "No files match “{0}”."
+msgstr "No files match “{0}”."
 
 msgid "Smart"
 msgstr "Smart"

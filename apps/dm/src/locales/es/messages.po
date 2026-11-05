@@ -22,9 +22,6 @@ msgstr[1] "# votos"
 msgid "Checking 1 market"
 msgstr "Consultando 1 mercado"
 
-msgid "Files the AI creates in a sandbox will appear here."
-msgstr "Los archivos que la IA cree en un sandbox aparecerán aquí."
-
 msgid "Refunded"
 msgstr "Reembolsado"
 
@@ -1060,9 +1057,6 @@ msgstr "Saldo de wallet"
 msgid "Payment request"
 msgstr "Solicitud de pago"
 
-msgid "Go to chat"
-msgstr "Ir al chat"
-
 msgid "Passed"
 msgstr "Aprobado"
 
@@ -1236,9 +1230,6 @@ msgstr "No puedes enviarte una propina a ti mismo."
 
 msgid "No message requests"
 msgstr "No hay solicitudes de mensajes"
-
-msgid "Files"
-msgstr "Archivos"
 
 msgid "Glob"
 msgstr "Glob"

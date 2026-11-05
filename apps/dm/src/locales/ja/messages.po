@@ -21,9 +21,6 @@ msgstr[0] "# 票"
 msgid "Checking 1 market"
 msgstr "1 件のマーケットを確認中"
 
-msgid "Files the AI creates in a sandbox will appear here."
-msgstr "AI がサンドボックスで作成したファイルがここに表示されます。"
-
 msgid "Refunded"
 msgstr "返金済み"
 
@@ -1049,9 +1046,6 @@ msgstr "ウォレット残高"
 msgid "Payment request"
 msgstr "支払いリクエスト"
 
-msgid "Go to chat"
-msgstr "チャットへ移動"
-
 msgid "Passed"
 msgstr "可決"
 
@@ -1223,9 +1217,6 @@ msgstr "自分自身にチップを送ることはできません。"
 
 msgid "No message requests"
 msgstr "メッセージリクエストはありません"
-
-msgid "Files"
-msgstr "ファイル"
 
 msgid "Glob"
 msgstr "Glob"

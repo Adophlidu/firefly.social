@@ -92,6 +92,7 @@ import { GaugeIcon } from '#/GaugeIcon.js';
 import { GifIcon } from '#/GifIcon.js';
 import { GiftIcon } from '#/GiftIcon.js';
 import { GlobeIcon } from '#/GlobeIcon.js';
+import { GridIcon } from '#/GridIcon.js';
 import { HeartIcon } from '#/HeartIcon.js';
 import { HistoryIcon } from '#/HistoryIcon.js';
 import { HomeIcon } from '#/HomeIcon.js';
@@ -174,6 +175,7 @@ import { UndoIcon } from '#/UndoIcon.js';
 import { UnlinkIcon } from '#/UnlinkIcon.js';
 import { UnlockIcon } from '#/UnlockIcon.js';
 import { UnpinIcon } from '#/UnpinIcon.js';
+import { UploadIcon } from '#/UploadIcon.js';
 import { UserAddIcon } from '#/UserAddIcon.js';
 import { UserCheckIcon } from '#/UserCheckIcon.js';
 import { UserIcon } from '#/UserIcon.js';
@@ -757,6 +759,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         keywords: ['network', 'website'],
     },
     {
+        name: 'grid',
+        component: GridIcon,
+        source: 'firefly',
+        category: 'files',
+        keywords: ['gallery', 'tiles', 'grid view'],
+    },
+    {
         name: 'heart',
         component: HeartIcon,
         source: 'figma',
@@ -1176,6 +1185,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         keywords: ['unlocked', 'public'],
     },
     { name: 'unpin', component: UnpinIcon, source: 'figma', figma: 'icon/unpin', category: 'actions', keywords: [] },
+    {
+        name: 'upload',
+        component: UploadIcon,
+        source: 'firefly',
+        category: 'arrows',
+        keywords: ['import', 'attach file'],
+    },
     {
         name: 'user',
         component: UserIcon,

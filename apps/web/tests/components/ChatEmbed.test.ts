@@ -43,6 +43,7 @@ vi.mock('#/store/useMediaViewerStore.js', () => {
 });
 
 import { ChatEmbed } from '#/components/ChatEmbed.js';
+import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 
 function renderEmbed(sessionId?: string) {
     const result = render(createElement(ChatEmbed, { sessionId }));
@@ -107,6 +108,40 @@ describe('ChatEmbed share', () => {
     });
 });
 
+describe('ChatEmbed artifacts', () => {
+    function post(frame: HTMLIFrameElement, data: Record<string, unknown>) {
+        act(() => {
+            window.dispatchEvent(
+                new MessageEvent('message', {
+                    data: { source: 'firefly-chat', ...data },
+                    origin: window.location.origin,
+                    source: frame.contentWindow,
+                }),
+            );
+        });
+    }
+
+    test('points the iframe at the artifacts page', () => {
+        render(createElement(ChatEmbed, { view: 'artifacts' }));
+        expect(screen.getByTitle('Firefly Chat').getAttribute('src')).toBe('/chat-iframe/artifacts?embedded=1');
+    });
+
+    test('opens the artifacts page from a chat', () => {
+        const { frame } = renderEmbed();
+        post(frame, { type: 'open-artifacts' });
+        expect(push).toHaveBeenCalledWith('/chat/artifacts');
+    });
+
+    test('hands a library file to a new chat', () => {
+        render(createElement(ChatEmbed, { view: 'artifacts' }));
+        const frame = screen.getByTitle('Firefly Chat') as HTMLIFrameElement;
+        const artifact = { artifactId: 'a1', version: 2, filename: 'q3.xlsx', mediaType: 'application/x' };
+        post(frame, { type: 'open-chat', artifact });
+        expect(useChatHandoffStore.getState().take()).toEqual({ artifact });
+        expect(push).toHaveBeenCalledWith('/chat');
+    });
+});
+
 describe('ChatEmbed new chat', () => {
     test('asks the iframe to drop a thread that never received a session id', () => {
         const { frame } = renderEmbed();
@@ -141,12 +176,18 @@ describe('ChatEmbed file preview', () => {
         expect(openMediaViewer).toHaveBeenCalledWith({ url: blobUrl, title: 'report.pdf', fileKind: 'pdf' });
     });
 
+    test('opens a library HTML file as an html preview', () => {
+        const { frame } = renderEmbed();
+        post(frame, { url: blobUrl, title: 'Dashboard', kind: 'html' });
+        expect(openMediaViewer).toHaveBeenCalledWith({ url: blobUrl, title: 'Dashboard', fileKind: 'html' });
+    });
+
     test('ignores foreign URLs, unknown kinds and other origins', () => {
         const { frame } = renderEmbed();
         post(frame, { url: 'blob:https://evil.example/6f1c', title: 'x', kind: 'pdf' });
         post(frame, { url: 'https://sb-1.vercel.run/page', title: 'x', kind: 'pdf' });
         post(frame, { url: 'data:text/html,<script>alert(1)</script>', title: 'x', kind: 'text' });
-        post(frame, { url: blobUrl, title: 'x', kind: 'html' });
+        post(frame, { url: blobUrl, title: 'x', kind: 'external' });
         post(frame, { url: { toString: () => blobUrl }, title: 'x', kind: 'pdf' });
         post(frame, { url: blobUrl, title: 'x', kind: 'pdf' }, 'https://evil.example');
         expect(openMediaViewer).not.toHaveBeenCalled();

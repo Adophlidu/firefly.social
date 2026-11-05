@@ -21,9 +21,6 @@ msgstr[0] "# 票"
 msgid "Checking 1 market"
 msgstr "正在查看 1 個市場"
 
-msgid "Files the AI creates in a sandbox will appear here."
-msgstr "AI 在沙盒中產生的檔案會顯示在這裡。"
-
 msgid "Volume"
 msgstr "交易量"
 
@@ -32,6 +29,9 @@ msgstr "已更新待辦"
 
 msgid "Older"
 msgstr "更早"
+
+msgid "Sort by"
+msgstr "排序方式"
 
 msgid "To"
 msgstr "至"
@@ -82,6 +82,9 @@ msgstr "允許沙箱存取 <0>{sandboxHost}</0> 嗎？"
 
 msgid "Thinking…"
 msgstr "思考中…"
+
+msgid "Could not upload the attached files. Try again."
+msgstr "無法上傳附件，請重試。"
 
 msgid "Type"
 msgstr "類型"
@@ -217,6 +220,9 @@ msgstr "逛逛 Opinion 市場"
 msgid "Trace the Euler exploit"
 msgstr "追蹤 Euler 攻擊"
 
+msgid "Artifacts"
+msgstr "Artifacts"
+
 msgid "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
 msgstr "幫我研究一下 SOL：目前價格、7 日價格走勢圖、基本面以及最新新聞。"
 
@@ -241,6 +247,9 @@ msgstr "跳轉到問題"
 msgid "Sticker"
 msgstr "貼紙"
 
+msgid "Grid view"
+msgstr "網格檢視"
+
 msgid "The Parity wallet freeze"
 msgstr "Parity 錢包凍結事件"
 
@@ -258,6 +267,9 @@ msgstr "市值"
 
 msgid "Search Users"
 msgstr "搜尋使用者"
+
+msgid "List view"
+msgstr "清單檢視"
 
 msgid "Made with AI"
 msgstr "AI 創作"
@@ -303,6 +315,9 @@ msgstr "已複製"
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "使用你的 Firefly 錢包簽署此結構化資料？"
 
+msgid "Name"
+msgstr "名稱"
+
 msgid "Checking risk"
 msgstr "正在檢查風險"
 
@@ -342,6 +357,9 @@ msgstr "介紹一下 Infinity Ground：它是做什麼的，投資方有哪些�
 
 msgid "Search Tweets"
 msgstr "搜尋推文"
+
+msgid "Document"
+msgstr "文件"
 
 msgid "Loading token details"
 msgstr "正在載入代幣詳情"
@@ -535,6 +553,13 @@ msgstr "30 天平均 APY 最穩定、最高的 ETH 質押池子是哪些？"
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "正在發起 {etherscanCount} 次 Etherscan 請求"
 
+msgid "Last updated"
+msgstr "最近更新"
+
+#. placeholder {0}: pendingDialog?.artifact.title
+msgid "“{0}” will be removed from your library. Chats it was already sent to keep their copy."
+msgstr "「{0}」將從你的檔案庫中移除。已傳送過它的對話會保留副本。"
+
 msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
 msgstr "此聊天將被刪除，分享連結也會失效。此操作無法復原。"
 
@@ -638,6 +663,10 @@ msgstr "核准 {who} 無限量支出 {0}"
 msgid "Uniswap's daily volume"
 msgstr "Uniswap 日交易量"
 
+#. placeholder {0}: file.name
+msgid "{0}: this file type isn't supported."
+msgstr "{0}：不支援此檔案類型。"
+
 msgid "Ports {list} · {path}"
 msgstr "連接埠 {list} · {path}"
 
@@ -669,6 +698,9 @@ msgstr "已拒絕"
 
 msgid "Sign Transaction"
 msgstr "簽署交易"
+
+msgid "Search files"
+msgstr "搜尋檔案"
 
 msgid "Domain"
 msgstr "網域"
@@ -717,6 +749,9 @@ msgstr "2017 年這一次呼叫永久鎖死了 50 多萬枚 ETH。"
 
 msgid "Funding (1h)"
 msgstr "資金費率 (1h)"
+
+msgid "Presentation"
+msgstr "簡報"
 
 msgid "Sign Typed Data"
 msgstr "簽署類型化資料"
@@ -812,6 +847,10 @@ msgstr "請嘗試搜尋其他關鍵字。"
 msgid "Collapse"
 msgstr "收合"
 
+#. placeholder {0}: file.name
+msgid "{0}: files must be under 25 MB and not empty."
+msgstr "{0}：檔案須小於 25 MB 且不能為空。"
+
 msgid "Ran command"
 msgstr "已執行命令"
 
@@ -833,8 +872,17 @@ msgstr "連接埠 {port} · {path}"
 msgid "Wrap"
 msgstr "換行"
 
+msgid "Could not load your files."
+msgstr "無法載入你的檔案。"
+
+msgid "Image"
+msgstr "圖片"
+
 msgid "New chat"
 msgstr "新對話"
+
+msgid "Data"
+msgstr "資料"
 
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
@@ -852,6 +900,10 @@ msgstr "重新產生"
 
 msgid "Check the TVL of \"uni\"."
 msgstr "查一下 \"uni\" 的 TVL。"
+
+#. placeholder {0}: artifact.title
+msgid "Open {0}"
+msgstr "開啟 {0}"
 
 msgid "Output truncated"
 msgstr "輸出已截斷"
@@ -924,8 +976,17 @@ msgstr "選擇模型"
 msgid "Media post"
 msgstr "媒體貼文"
 
+msgid "Files other people share with you will appear here."
+msgstr "他人與你共享的檔案會顯示在這裡。"
+
 msgid "Connecting..."
 msgstr "連接中..."
+
+msgid "File"
+msgstr "檔案"
+
+msgid "Spreadsheet"
+msgstr "試算表"
 
 msgid "Hide votes"
 msgstr "收起投票"
@@ -938,6 +999,9 @@ msgstr "Etherscan 請求"
 
 msgid "Everyone can reply"
 msgstr "所有人皆可留言"
+
+msgid "Web page"
+msgstr "網頁"
 
 msgid "2028 US election markets"
 msgstr "2028 美國大選市場"
@@ -1063,6 +1127,9 @@ msgstr "NVDA 永續合約現在的價格。"
 msgid "Wallet List"
 msgstr "錢包列表"
 
+msgid "Files you attach in chats, upload here, or that Firefly AI saves for you appear here."
+msgstr "你在對話中加入的附件、在此上傳的檔案以及 Firefly AI 為你儲存的檔案都會顯示在這裡。"
+
 msgid "Browse the Base channel"
 msgstr "逛逛 Base 頻道"
 
@@ -1132,9 +1199,6 @@ msgstr "問問 Firefly AI"
 msgid "Couldn’t load price data for this token"
 msgstr "無法載入此代幣的價格資料"
 
-msgid "Expired"
-msgstr "已過期"
-
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
 msgstr "{0} 粉絲"
@@ -1146,6 +1210,9 @@ msgstr[0] "# 則貼文：{label}"
 
 msgid "Which lending protocols on Base have the largest TVL?"
 msgstr "Base 鏈上 TVL 最大的借貸協議有哪些？"
+
+msgid "Updated {updated}"
+msgstr "更新於 {updated}"
 
 msgid "Sign Message"
 msgstr "簽署訊息"
@@ -1220,11 +1287,8 @@ msgstr "已開啟 1 個網站預覽"
 msgid "Wallet Balance"
 msgstr "錢包餘額"
 
-msgid "Go to chat"
-msgstr "定位到對話"
-
-msgid "File is too large. The limit is 10 MB."
-msgstr "檔案過大，上限為 10 MB。"
+msgid "Back to chat"
+msgstr "返回對話"
 
 msgid "Passed"
 msgstr "已通過"
@@ -1271,6 +1335,9 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# 則結果"
 
+msgid "Upload"
+msgstr "上傳"
+
 msgid "Scroll to bottom"
 msgstr "捲動到底部"
 
@@ -1309,6 +1376,9 @@ msgstr "{head} 等 {total} 個錢包"
 msgid "Post has been deleted"
 msgstr "貼文已刪除"
 
+msgid "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
+msgstr "不支援此檔案類型。請嘗試圖片、PDF、Office 檔案、CSV、Markdown、文字或 JSON。"
+
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 對比 Compound"
 
@@ -1344,6 +1414,9 @@ msgstr "{formattedVol} 交易量"
 
 msgid "Shared conversation not found."
 msgstr "找不到分享的對話。"
+
+msgid "Yours"
+msgstr "我的"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
@@ -1401,6 +1474,9 @@ msgstr "正在查看 {count} 個市場"
 msgid "Preview"
 msgstr "預覽"
 
+msgid "File is too large. The limit is 25 MB."
+msgstr "檔案過大，上限為 25 MB。"
+
 msgid "Remove bookmark"
 msgstr "移除書籤"
 
@@ -1446,6 +1522,9 @@ msgstr "名稱不得為空"
 msgid "Get Following"
 msgstr "取得追蹤中"
 
+msgid "File name"
+msgstr "檔案名稱"
+
 msgid "Web3, answered."
 msgstr "Web3，有問必答。"
 
@@ -1460,6 +1539,9 @@ msgstr "來源"
 
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "目前帳號暫無 AI 使用資格，請聯絡管理員申請加入白名單。"
+
+msgid "Could not open that file. Try again."
+msgstr "無法開啟該檔案，請重試。"
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "今天 TVL 漲幅最大的協議。"
@@ -1507,6 +1589,9 @@ msgstr "移除"
 msgid "Ports {list}"
 msgstr "連接埠 {list}"
 
+msgid "Could not rename that file."
+msgstr "無法重新命名該檔案。"
+
 msgid "24-hour DEX volume rankings, overall and on BSC."
 msgstr "過去 24 小時 DEX 交易量排名，全網及 BSC。"
 
@@ -1524,6 +1609,12 @@ msgstr "搜尋市場"
 
 msgid "Load Skill"
 msgstr "載入技能"
+
+msgid "Nothing shared with you yet"
+msgstr "還沒有與你共享的內容"
+
+msgid "Save"
+msgstr "儲存"
 
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "一步步帶我看這筆交易，包括呼叫過程和手續費：0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
@@ -1566,6 +1657,9 @@ msgstr "建立代幣自選應用"
 
 msgid "Flash"
 msgstr "極速"
+
+msgid "Date created"
+msgstr "建立日期"
 
 msgid "Markdown"
 msgstr "Markdown"
@@ -1628,6 +1722,9 @@ msgstr "好的回答"
 msgid "Start a new chat"
 msgstr "開始新對話"
 
+msgid "No files yet"
+msgstr "還沒有檔案"
+
 msgid "Tue"
 msgstr "二"
 
@@ -1655,6 +1752,10 @@ msgstr "無法複製連結。"
 
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "X 上影響力前 5 的加密帳號是誰？他們投了哪些項目？"
+
+#. placeholder {0}: file.name
+msgid "Could not upload {0}."
+msgstr "無法上傳 {0}。"
 
 msgid "Get Feed"
 msgstr "取得動態"
@@ -1724,6 +1825,12 @@ msgstr "清除"
 
 msgid "Running command"
 msgstr "正在執行命令"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "Delete file?"
+msgstr "刪除檔案？"
 
 msgid "Continue"
 msgstr "繼續"
@@ -1799,6 +1906,9 @@ msgstr "{displayName} 已連接。"
 msgid "Today's top stories and why they matter."
 msgstr "今日頭條新聞及其重要性。"
 
+msgid "Rename file"
+msgstr "重新命名檔案"
+
 msgid "Loaded {count} skills"
 msgstr "已載入 {count} 個技能"
 
@@ -1832,6 +1942,9 @@ msgstr "Solana 上的穩定幣"
 msgid "GIFs"
 msgstr "GIF"
 
+msgid "Could not delete that file."
+msgstr "無法刪除該檔案。"
+
 msgid "Could not create the share link."
 msgstr "無法建立分享連結。"
 
@@ -1845,6 +1958,9 @@ msgstr "你加入書籤的對話會顯示在這裡。"
 msgid "# post"
 msgid_plural "# posts"
 msgstr[0] "# 則貼文"
+
+msgid "Shared with you"
+msgstr "與你共享"
 
 msgid "Running {count} commands"
 msgstr "正在執行 {count} 條命令"
@@ -1870,6 +1986,10 @@ msgstr "AI 積分不足，請兌換邀請碼後繼續聊天。"
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} 回覆"
+
+#. placeholder {0}: query.trim()
+msgid "No files match “{0}”."
+msgstr "沒有與「{0}」相符的檔案。"
 
 msgid "Smart"
 msgstr "智慧"

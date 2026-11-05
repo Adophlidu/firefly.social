@@ -44,10 +44,6 @@
             "types": "./src/gifPickerTypes.ts",
             "import": "./src/gifPickerTypes.ts"
         },
-        "./useChatHistoryFiles": {
-            "types": "./src/useChatHistoryFiles.ts",
-            "import": "./src/useChatHistoryFiles.ts"
-        },
         "./useGifPickerQuery": {
             "types": "./src/useGifPickerQuery.ts",
             "import": "./src/useGifPickerQuery.ts"

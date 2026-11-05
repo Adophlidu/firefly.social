@@ -7,7 +7,6 @@ import {
     isHostAiQuotaMessage,
     isHostComposeMessage,
     isHostFocusComposerMessage,
-    isHostFocusFileMessage,
     isHostOpenSessionMessage,
     isHostResetChatMessage,
     isHostSessionArchivedMessage,
@@ -111,11 +110,8 @@ describe('isHostSessionArchivedMessage', () => {
 });
 
 describe('isHostOpenSessionMessage', () => {
-    it('accepts the host open-session payload, with or without a file to focus', () => {
+    it('accepts the host open-session payload', () => {
         expect(isHostOpenSessionMessage({ source: 'firefly-web', type: 'open-session', sessionId: 'abc' })).toBe(true);
-        expect(
-            isHostOpenSessionMessage({ source: 'firefly-web', type: 'open-session', sessionId: 'abc', focusFile: 'u' }),
-        ).toBe(true);
     });
 
     it('rejects unrelated or malformed messages', () => {
@@ -127,9 +123,6 @@ describe('isHostOpenSessionMessage', () => {
             false,
         );
         expect(isHostOpenSessionMessage({ source: 'firefly-web', type: 'open-session', sessionId: 1 })).toBe(false);
-        expect(
-            isHostOpenSessionMessage({ source: 'firefly-web', type: 'open-session', sessionId: 'abc', focusFile: 1 }),
-        ).toBe(false);
     });
 });
 
@@ -172,18 +165,5 @@ describe('isHostAiQuotaInvalidateMessage', () => {
         expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-web', type: 'ai-quota-invalidate' })).toBe(true);
         expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-chat', type: 'ai-quota-invalidate' })).toBe(false);
         expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-web', type: 'ai-quota' })).toBe(false);
-    });
-});
-
-describe('isHostFocusFileMessage', () => {
-    it('accepts a host focus-file ping with a url', () => {
-        expect(
-            isHostFocusFileMessage({ source: 'firefly-web', type: 'focus-file', url: 'https://sb-1.vercel.run/a' }),
-        ).toBe(true);
-    });
-
-    it('rejects other messages', () => {
-        expect(isHostFocusFileMessage({ source: 'firefly-web', type: 'focus-file' })).toBe(false);
-        expect(isHostFocusFileMessage({ source: 'firefly-chat', type: 'focus-file', url: 'x' })).toBe(false);
     });
 });

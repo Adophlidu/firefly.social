@@ -22,9 +22,6 @@ msgstr[1] "# votes"
 msgid "Checking 1 market"
 msgstr "Checking 1 market"
 
-msgid "Files the AI creates in a sandbox will appear here."
-msgstr "Files the AI creates in a sandbox will appear here."
-
 msgid "Refunded"
 msgstr "Refunded"
 
@@ -1060,9 +1057,6 @@ msgstr "Wallet Balance"
 msgid "Payment request"
 msgstr "Payment request"
 
-msgid "Go to chat"
-msgstr "Go to chat"
-
 msgid "Passed"
 msgstr "Passed"
 
@@ -1236,9 +1230,6 @@ msgstr "You can't send a tip to yourself."
 
 msgid "No message requests"
 msgstr "No message requests"
-
-msgid "Files"
-msgstr "Files"
 
 msgid "Glob"
 msgstr "Glob"

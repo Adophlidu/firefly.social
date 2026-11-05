@@ -1,10 +1,11 @@
 /**
  * Previews of files the user attached in chat. The chat iframe sends the
  * attachment's blob URL to the host media viewer, which renders it by kind
- * and never as HTML: images in <img>, PDFs re-typed to application/pdf,
- * markdown and text read as text.
+ * and never as an HTML document on its origin: images in <img>, PDFs re-typed
+ * to application/pdf, markdown and text read as text. `html` is only sent for
+ * library artifacts and renders in an opaque-origin sandboxed frame.
  */
-export const CHAT_FILE_PREVIEW_KINDS = ['image', 'pdf', 'markdown', 'text'] as const;
+export const CHAT_FILE_PREVIEW_KINDS = ['image', 'pdf', 'markdown', 'text', 'html'] as const;
 
 export type ChatFilePreviewKind = (typeof CHAT_FILE_PREVIEW_KINDS)[number];
 
@@ -85,7 +86,7 @@ export function chatFilePreviewKind(mediaType: string, filename = ''): ChatFileP
 }
 
 export function isChatFilePreviewKind(value: unknown): value is ChatFilePreviewKind {
-    return value === 'image' || value === 'pdf' || value === 'markdown' || value === 'text';
+    return (CHAT_FILE_PREVIEW_KINDS as readonly unknown[]).includes(value);
 }
 
 /** Only blob URLs minted on the host's own origin, i.e. by the same-origin chat iframe. */

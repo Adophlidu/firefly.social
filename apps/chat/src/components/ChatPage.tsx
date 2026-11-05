@@ -19,7 +19,6 @@ import {
 } from '#/lib/historyCache.js';
 import { isOpenTurnHistory, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
 import { isHostOpenSessionMessage, requestHostSessionSwitchReady } from '#/lib/iframeBridge.js';
-import { requestSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 
 // A hung `/history` must not hold a cached mount's sends forever.
 const CONFIRM_TIMEOUT_MS = 10_000;
@@ -65,7 +64,7 @@ interface LoadedSession {
  * brand-new chat's id mirror both use the raw History API (no server round
  * trip), which Next syncs into `usePathname` but not into route params.
  */
-export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile?: string }) {
+export function ChatPage({ embedded }: { embedded: boolean }) {
     const sessionId = sessionIdFromPathname(usePathname());
     const [loaded, setLoaded] = useState<LoadedSession | null>(sessionId ? null : { sessionId: null, history: null });
     const [notFound, setNotFound] = useState(false);
@@ -80,20 +79,13 @@ export function ChatPage({ embedded, focusFile }: { embedded: boolean; focusFile
     // live ChatSession is already showing the thread and must not remount.
     const adoptedSessionIdRef = useRef<string | null>(null);
 
-    // History Files' "go to chat" opens the thread with the file to scroll to.
-    const initialSessionIdRef = useRef(sessionId);
-    useEffect(() => {
-        if (focusFile && initialSessionIdRef.current) requestSandboxFileFocus(initialSessionIdRef.current, focusFile);
-    }, [focusFile]);
-
     // Embedded: the host's drawer switches threads here instead of reloading this frame.
     // replaceState, since the host owns the tab's history and mirrors the push.
     useEffect(() => {
         const listener = (event: MessageEvent) => {
             if (event.origin !== window.location.origin || event.source !== window.parent) return;
             if (!isHostOpenSessionMessage(event.data)) return;
-            const { sessionId: nextId, focusFile: file } = event.data;
-            if (file) requestSandboxFileFocus(nextId, file);
+            const nextId = event.data.sessionId;
             window.history.replaceState(null, '', `${CHAT_BASE_PATH}/${nextId}${embedded ? '?embedded=1' : ''}`);
         };
         window.addEventListener('message', listener);

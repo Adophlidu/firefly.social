@@ -5,13 +5,7 @@ import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
-import { DocumentIcon } from '@dimensiondev/icons/DocumentIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
-import {
-    type ChatHistoryFile,
-    type ChatHistoryFileAction,
-    ChatHistoryFileRow,
-} from '@dimensiondev/ui/ChatHistoryFileRow';
 import { type ChatHistorySession, ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
 import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -21,7 +15,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { Dialog, Transition } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Fragment, memo, type ReactNode, useMemo, useState } from 'react';
+import { Fragment, memo, type ReactNode, useState } from 'react';
 
 import { IconButton } from '#/IconButton.js';
 
@@ -42,79 +36,7 @@ function ChatHistoryGroupLabel({ group }: { group: ChatHistoryTimeGroup }) {
     }
 }
 
-export interface ChatHistoryFilesProps {
-    /** `undefined` while the list loads. */
-    items: readonly ChatHistoryFile[] | undefined;
-    /** The row whose preview or download is in flight. */
-    busy?: { url: string; action: ChatHistoryFileAction } | null;
-    onLocate: (file: ChatHistoryFile) => void;
-    onPreview: (file: ChatHistoryFile) => void;
-    onDownload: (file: ChatHistoryFile) => void;
-}
-
-type ChatHistoryTab = 'chats' | 'bookmarks' | 'files';
-
-const ChatHistoryFileList = memo(function ChatHistoryFileList({
-    items,
-    busy = null,
-    onLocate,
-    onPreview,
-    onDownload,
-}: ChatHistoryFilesProps) {
-    const { t } = useLingui();
-    const groups = useMemo(
-        () =>
-            items
-                ? groupChatSessions(
-                      items.map((file) => ({ ...file, isPinned: false, pinnedAt: null, updatedAt: file.createdAt })),
-                  )
-                : [],
-        [items],
-    );
-
-    if (items === undefined) {
-        return (
-            <div className="flex flex-1 items-center justify-center">
-                <LoadingIcon size="lg" className="text-second" />
-            </div>
-        );
-    }
-
-    if (items.length === 0) {
-        return (
-            <div className="flex flex-1 items-center justify-center">
-                <NoResultsFallback
-                    icon={<DocumentIcon width={40} height={40} className="text-third" />}
-                    message={t`Files the AI creates in a sandbox will appear here.`}
-                />
-            </div>
-        );
-    }
-
-    return (
-        <ul className="flex flex-col p-2">
-            {groups.map((group) => (
-                <li key={group.key} className="flex flex-col gap-0.5 pt-3 first:pt-0">
-                    <div className="text-second px-3 py-1 text-xs font-medium tracking-wide">
-                        <ChatHistoryGroupLabel group={group.key} />
-                    </div>
-                    <ul className="flex flex-col gap-0.5">
-                        {group.sessions.map((file) => (
-                            <ChatHistoryFileRow
-                                key={file.url}
-                                file={file}
-                                busy={busy?.url === file.url ? busy.action : null}
-                                onLocate={onLocate}
-                                onPreview={onPreview}
-                                onDownload={onDownload}
-                            />
-                        ))}
-                    </ul>
-                </li>
-            ))}
-        </ul>
-    );
-});
+type ChatHistoryTab = 'chats' | 'bookmarks';
 
 /** One paged thread list: the Chats tab, or the Bookmarks tab. */
 export interface ChatHistorySessionsProps {
@@ -231,8 +153,6 @@ export interface ChatHistoryDrawerProps extends ChatHistorySessionsProps {
     onDelete: (sessionId: string) => void;
     /** Adds a Bookmarks tab: the bookmarked threads, grouped and paged like Chats. */
     bookmarks?: ChatHistorySessionsProps;
-    /** Adds a Files tab listing the sandbox files kept in this browser. */
-    files?: ChatHistoryFilesProps;
 }
 
 export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
@@ -254,7 +174,6 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onArchive,
     onDelete,
     bookmarks,
-    files,
 }: ChatHistoryDrawerProps) {
     const { t } = useLingui();
     const { setRef } = useDisableScrollPassive();
@@ -329,28 +248,19 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                 </div>
                             </div>
 
-                            {files || bookmarks ? (
+                            {bookmarks ? (
                                 <UnderlineTabs sticky={false} size="md">
                                     <UnderlineTab active={tab === 'chats'} onClick={() => setTab('chats')}>
                                         <Trans>Chats</Trans>
                                     </UnderlineTab>
-                                    {bookmarks ? (
-                                        <UnderlineTab active={tab === 'bookmarks'} onClick={() => setTab('bookmarks')}>
-                                            <Trans>Bookmarks</Trans>
-                                        </UnderlineTab>
-                                    ) : null}
-                                    {files ? (
-                                        <UnderlineTab active={tab === 'files'} onClick={() => setTab('files')}>
-                                            <Trans>Files</Trans>
-                                        </UnderlineTab>
-                                    ) : null}
+                                    <UnderlineTab active={tab === 'bookmarks'} onClick={() => setTab('bookmarks')}>
+                                        <Trans>Bookmarks</Trans>
+                                    </UnderlineTab>
                                 </UnderlineTabs>
                             ) : null}
 
                             <div className="flex flex-1 flex-col overflow-y-auto">
-                                {tab === 'files' && files ? (
-                                    <ChatHistoryFileList {...files} />
-                                ) : tab === 'bookmarks' && bookmarks ? (
+                                {tab === 'bookmarks' && bookmarks ? (
                                     <ChatHistorySessionList
                                         {...bookmarks}
                                         {...rowHandlers}

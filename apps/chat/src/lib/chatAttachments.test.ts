@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
     buildAttachmentUserContent,
@@ -8,6 +8,13 @@ import {
     prepareChatAttachment,
     resolveAttachmentMediaType,
 } from '#/lib/chatAttachments.js';
+
+const { uploadArtifact } = vi.hoisted(() => ({ uploadArtifact: vi.fn() }));
+
+vi.mock('#/lib/artifacts.js', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('#/lib/artifacts.js')>()),
+    uploadArtifact,
+}));
 
 describe('isCompressibleImageType', () => {
     it('re-encodes jpeg, png, webp, gif, and heic only', () => {
@@ -57,26 +64,63 @@ describe('prepareChatAttachment', () => {
         expect(result).toEqual({ ok: false, error: { kind: 'empty', filename: 'empty.txt' } });
     });
 
-    it('rejects a document over 10 MB', async () => {
-        const big = new File([new Uint8Array(10 * 1024 * 1024 + 1)], 'big.pdf', { type: 'application/pdf' });
+    it('rejects a document over 25 MB', async () => {
+        const big = new File([new Uint8Array(25 * 1024 * 1024 + 1)], 'big.pdf', { type: 'application/pdf' });
         const result = await prepareChatAttachment(big);
         expect(result).toEqual({ ok: false, error: { kind: 'too-large', filename: 'big.pdf' } });
+    });
+
+    it('rejects a type the library does not store', async () => {
+        const result = await prepareChatAttachment(new File(['x'], 'config.yml', { type: '' }));
+        expect(result).toEqual({ ok: false, error: { kind: 'unsupported', filename: 'config.yml' } });
     });
 });
 
 describe('buildAttachmentUserContent', () => {
-    it('omits the text part when the prompt is empty', () => {
-        const bytes = new Uint8Array([1, 2, 3]);
-        const parts = buildAttachmentUserContent('', [{ bytes, mediaType: 'image/png', filename: 'shot.png' }]);
-        expect(parts).toHaveLength(1);
-        expect(parts[0]).toMatchObject({ type: 'file', mediaType: 'image/png', filename: 'shot.png' });
-        expect(parts[0]?.type === 'file' && parts[0].data).toMatch(/^data:image\/png;base64,/);
+    let nextId = 0;
+    beforeEach(() => {
+        uploadArtifact.mockReset();
+        uploadArtifact.mockImplementation(async () => ({ artifactId: `art${(nextId += 1)}`, latestVersion: 1 }));
     });
 
-    it('puts text first, then one file part per attachment', () => {
-        const parts = buildAttachmentUserContent('summarize these', [
-            { bytes: new Uint8Array([1]), mediaType: 'image/jpeg', filename: 'a.jpg' },
-            { bytes: new Uint8Array([2]), mediaType: 'application/pdf', filename: 'b.pdf' },
+    it('omits the text part when the prompt is empty', async () => {
+        const bytes = new Uint8Array([1, 2, 3]);
+        const parts = await buildAttachmentUserContent('', [
+            { id: 'd1', bytes, mediaType: 'image/png', filename: 'shot.png' },
+        ]);
+        expect(parts).toHaveLength(1);
+        expect(parts[0]).toMatchObject({ type: 'file', mediaType: 'image/png', filename: 'shot.png' });
+        expect(parts[0]?.type === 'file' && parts[0].data).toMatch(/\/api\/artifacts\/art\d+\/content\?version=1$/);
+        expect(uploadArtifact).toHaveBeenCalledWith(expect.any(Blob), { filename: 'shot.png', source: 'chat' });
+    });
+
+    it('reuses a library file without uploading it again', async () => {
+        const parts = await buildAttachmentUserContent('', [
+            {
+                id: 'd2',
+                bytes: new Uint8Array([1]),
+                mediaType: 'text/plain',
+                filename: 'a.txt',
+                artifactUrl: 'https://agent/api/artifacts/x/content?version=3',
+            },
+        ]);
+        expect(parts[0]).toMatchObject({ data: 'https://agent/api/artifacts/x/content?version=3' });
+        expect(uploadArtifact).not.toHaveBeenCalled();
+    });
+
+    it('uploads a draft once across retries, and again after a failure', async () => {
+        uploadArtifact.mockRejectedValueOnce(new Error('offline'));
+        const draft = { id: 'd3', bytes: new Uint8Array([1]), mediaType: 'text/plain', filename: 'a.txt' };
+        await expect(buildAttachmentUserContent('', [draft])).rejects.toThrow('offline');
+        await buildAttachmentUserContent('', [draft]);
+        await buildAttachmentUserContent('', [draft]);
+        expect(uploadArtifact).toHaveBeenCalledTimes(2);
+    });
+
+    it('puts text first, then one file part per attachment', async () => {
+        const parts = await buildAttachmentUserContent('summarize these', [
+            { id: 'd4', bytes: new Uint8Array([1]), mediaType: 'image/jpeg', filename: 'a.jpg' },
+            { id: 'd5', bytes: new Uint8Array([2]), mediaType: 'application/pdf', filename: 'b.pdf' },
         ]);
         expect(parts[0]).toEqual({ type: 'text', text: 'summarize these' });
         expect(parts).toHaveLength(3);

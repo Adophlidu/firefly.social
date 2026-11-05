@@ -1,0 +1,228 @@
+import { type ChatFilePreviewKind, chatFilePreviewKind } from '@dimensiondev/ui/chatFilePreview';
+import { saveBlobAs } from '@dimensiondev/ui/sandboxFiles';
+
+import { EVE_HOST } from '#/constants.js';
+import { apiFetch } from '#/lib/api.js';
+import { getAuthHeaders } from '#/lib/auth.js';
+
+/** Where a file came from. Unknown values are user files; the list is expected to grow. */
+export type ArtifactSource = 'chat' | 'library' | 'agent';
+
+const ARTIFACT_KINDS = ['image', 'pdf', 'spreadsheet', 'document', 'presentation', 'html', 'text', 'data'] as const;
+
+type ArtifactKind = (typeof ARTIFACT_KINDS)[number];
+
+export interface Artifact {
+    readonly artifactId: string;
+    readonly title: string;
+    readonly source: ArtifactSource | (string & {});
+    readonly kind: ArtifactKind | (string & {});
+    readonly mediaType: string;
+    /** Of the latest version. */
+    readonly filename: string;
+    readonly sizeBytes: number;
+    readonly latestVersion: number;
+    readonly sessionId: string | null;
+    readonly createdAt: string;
+    readonly updatedAt: string;
+}
+
+export interface ArtifactsPage {
+    readonly artifacts: Artifact[];
+    /** Present when another page exists; pass it back as `cursor`. */
+    readonly nextCursor?: string;
+}
+
+/** The agent's per-version upload cap. */
+export const MAX_ARTIFACT_BYTES = 25 * 1024 * 1024;
+
+const ARTIFACTS_PAGE_SIZE = 50;
+
+// What the agent stores; anything else is a 415. HEIC never gets here: the composer re-encodes it as JPEG.
+const ACCEPTED_EXTENSIONS = new Set([
+    'png',
+    'jpg',
+    'jpeg',
+    'gif',
+    'webp',
+    'svg',
+    'pdf',
+    'xlsx',
+    'xls',
+    'csv',
+    'docx',
+    'pptx',
+    'html',
+    'htm',
+    'md',
+    'markdown',
+    'txt',
+    'json',
+]);
+
+/** `accept` for a file input that only offers what the library stores. */
+export const ARTIFACT_ACCEPT = [...ACCEPTED_EXTENSIONS].map((ext) => `.${ext}`).join(',');
+
+export function isAcceptedArtifactFile(filename: string): boolean {
+    const ext = filename.includes('.') ? filename.split('.').pop()?.toLowerCase() : undefined;
+    return !!ext && ACCEPTED_EXTENSIONS.has(ext);
+}
+
+export function listArtifacts(options: {
+    sources?: readonly ArtifactSource[];
+    q?: string;
+    cursor?: string;
+    limit?: number;
+}): Promise<ArtifactsPage> {
+    const params = new URLSearchParams();
+    if (options.sources?.length) params.set('source', options.sources.join(','));
+    if (options.q) params.set('q', options.q);
+    params.set('limit', String(options.limit ?? ARTIFACTS_PAGE_SIZE));
+    if (options.cursor) params.set('cursor', options.cursor);
+    return apiFetch(`/api/artifacts?${params.toString()}`);
+}
+
+export async function uploadArtifact(
+    file: Blob,
+    options: { filename: string; source: 'chat' | 'library' },
+): Promise<Artifact> {
+    const params = new URLSearchParams({ source: options.source, filename: options.filename });
+    const { artifact } = await apiFetch<{ artifact: Artifact }>(`/api/artifacts?${params.toString()}`, {
+        method: 'POST',
+        headers: { 'Content-Type': file.type || 'application/octet-stream' },
+        body: file,
+    });
+    return artifact;
+}
+
+export async function renameArtifact(artifactId: string, title: string): Promise<Artifact> {
+    const { artifact } = await apiFetch<{ artifact: Artifact }>(`/api/artifacts/${encodeURIComponent(artifactId)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ title }),
+    });
+    return artifact;
+}
+
+export async function deleteArtifact(artifactId: string): Promise<void> {
+    await apiFetch(`/api/artifacts/${encodeURIComponent(artifactId)}`, { method: 'DELETE' });
+}
+
+/**
+ * The URL a chat file part points at. eve resolves it from the caller's library
+ * in-process, so it carries no credential. Without `version` the latest is sent.
+ */
+export function artifactContentUrl(artifactId: string, version?: number): string {
+    const base = `${EVE_HOST}/api/artifacts/${encodeURIComponent(artifactId)}/content`;
+    return version ? `${base}?version=${version}` : base;
+}
+
+const CACHE_NAME = 'firefly-artifacts';
+// Cache Storage is missing outside secure contexts; the page's lifetime is the next best thing.
+const memoryCache = new Map<string, Blob>();
+
+/** A version's bytes never change, so each one is fetched once and kept in this browser. */
+export async function getArtifactBlob(artifact: Pick<Artifact, 'artifactId' | 'latestVersion'>): Promise<Blob> {
+    const url = artifactContentUrl(artifact.artifactId, artifact.latestVersion);
+    const remembered = memoryCache.get(url);
+    if (remembered) return remembered;
+
+    const cache = typeof caches === 'undefined' ? null : await caches.open(CACHE_NAME).catch(() => null);
+    const cached = await cache?.match(url);
+    if (cached) {
+        const blob = await cached.blob();
+        memoryCache.set(url, blob);
+        return blob;
+    }
+
+    const response = await fetch(url, { headers: await getAuthHeaders() });
+    if (!response.ok) throw new Error(`Request failed (${response.status})`);
+    const blob = await response.blob();
+    memoryCache.set(url, blob);
+    // Over quota or private mode: the memory copy still serves this page.
+    void cache?.put(url, new Response(blob, { headers: { 'content-type': blob.type } })).catch(() => undefined);
+    return blob;
+}
+
+/** How the host viewer shows an artifact, or null when it only downloads. */
+export function artifactPreviewKind(
+    artifact: Pick<Artifact, 'kind' | 'mediaType' | 'filename'>,
+): ChatFilePreviewKind | null {
+    if (artifact.kind === 'html') return 'html';
+    return chatFilePreviewKind(artifact.mediaType, artifact.filename);
+}
+
+const RASTER_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/gif', 'image/webp']);
+
+/** Only PDFs and raster images are safe as a top-level document on this origin; SVG and HTML run script. */
+export function artifactOpensInTab(mediaType: string): boolean {
+    return mediaType === 'application/pdf' || RASTER_IMAGE_TYPES.has(mediaType);
+}
+
+export async function downloadArtifact(artifact: Artifact): Promise<void> {
+    saveBlobAs(await getArtifactBlob(artifact), artifact.filename);
+}
+
+const objectUrls = new Map<string, Promise<string>>();
+
+/** One object URL per version for the page's life; the host viewer may still be reading it. */
+export function getArtifactVersionObjectUrl(ref: {
+    artifactId: string;
+    version: number;
+    mediaType: string;
+}): Promise<string> {
+    const key = `${ref.artifactId}@${ref.version}`;
+    const existing = objectUrls.get(key);
+    if (existing) return existing;
+    const pending = getArtifactBlob({ artifactId: ref.artifactId, latestVersion: ref.version }).then((blob) =>
+        URL.createObjectURL(new Blob([blob], { type: ref.mediaType })),
+    );
+    objectUrls.set(key, pending);
+    pending.catch(() => objectUrls.delete(key));
+    return pending;
+}
+
+export function getArtifactObjectUrl(artifact: Artifact): Promise<string> {
+    return getArtifactVersionObjectUrl({
+        artifactId: artifact.artifactId,
+        version: artifact.latestVersion,
+        mediaType: artifact.mediaType,
+    });
+}
+
+const PINNED_CONTENT_URL = /\/api\/artifacts\/([\w-]{1,64})\/content\?version=(\d+)$/;
+
+/** The artifact a chat file part points at, when it is a pinned library URL on this app's agent host. */
+export function parsePinnedArtifactContentUrl(url: string): { artifactId: string; version: number } | null {
+    if (!url.startsWith(`${EVE_HOST}/`)) return null;
+    const match = PINNED_CONTENT_URL.exec(url);
+    if (!match) return null;
+    return { artifactId: match[1]!, version: Number(match[2]) };
+}
+
+// Re-signed this long before the URL's own 10-minute expiry.
+const SIGNED_URL_MARGIN_MS = 60_000;
+const signedUrls = new Map<string, { url: string; expiresAt: number }>();
+
+/** A short-lived credential-free URL for an `<img>` thumbnail; never stored or shared. */
+export async function getArtifactSignedUrl(artifact: Pick<Artifact, 'artifactId' | 'latestVersion'>): Promise<string> {
+    const key = `${artifact.artifactId}@${artifact.latestVersion}`;
+    const cached = signedUrls.get(key);
+    if (cached && cached.expiresAt - SIGNED_URL_MARGIN_MS > Date.now()) return cached.url;
+    const { url, expiresAt } = await apiFetch<{ url: string; expiresAt: string }>(
+        `/api/artifacts/${encodeURIComponent(artifact.artifactId)}/url?version=${artifact.latestVersion}`,
+    );
+    signedUrls.set(key, { url, expiresAt: Date.parse(expiresAt) });
+    return url;
+}
+
+export type ArtifactSort = 'updated' | 'created' | 'name';
+
+/** The agent lists by last update; the other orders apply to the rows loaded so far. */
+export function sortArtifacts(artifacts: readonly Artifact[], sort: ArtifactSort, locale?: string): Artifact[] {
+    if (sort === 'updated') return [...artifacts];
+    if (sort === 'created') {
+        return [...artifacts].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+    }
+    const collator = new Intl.Collator(locale, { sensitivity: 'base', numeric: true });
+    return [...artifacts].sort((a, b) => collator.compare(a.title, b.title));
+}

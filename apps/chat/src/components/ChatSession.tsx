@@ -8,6 +8,7 @@ import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
+import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
@@ -30,6 +31,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ClientError, type EveMessage, parseInputResponses } from 'eve/client';
 import { openConversationInputs, useEveAgent } from 'eve/react';
+import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
@@ -47,6 +49,7 @@ import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
 import { aiQuotaClient } from '#/lib/aiQuotaClient.js';
 import {
+    ApiError,
     type ChatSessionHistory,
     clearSession,
     clearTurnFeedback,
@@ -56,6 +59,12 @@ import {
     supersedeTurn,
     updateSession,
 } from '#/lib/api.js';
+import {
+    type ArtifactAttachmentRef,
+    parseArtifactAttachmentRef,
+    takePendingArtifactAttachment,
+} from '#/lib/artifactHandoff.js';
+import { artifactContentUrl, getArtifactBlob } from '#/lib/artifacts.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import {
     buildAttachmentUserContent,
@@ -80,7 +89,6 @@ import {
     isHostAiQuotaMessage,
     isHostComposeMessage,
     isHostFocusComposerMessage,
-    isHostFocusFileMessage,
     isHostResetChatMessage,
     isHostSessionArchivedMessage,
     requestHostAiQuota,
@@ -89,6 +97,7 @@ import {
     requestHostComposeReady,
     requestHostLogin,
     requestHostNewChat,
+    requestHostOpenArtifacts,
     requestHostOpenCredentials,
     requestHostOpenFilePreview,
     requestHostOpenHistory,
@@ -111,7 +120,6 @@ import { isAlreadyBlankChat } from '#/lib/newChat.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
 import { QuotaBlock, resolveQuotaBlock } from '#/lib/quotaBlock.js';
 import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.js';
-import { clearSandboxFileFocus, requestSandboxFileFocus, useSandboxFileFocus } from '#/lib/sandboxFileFocus.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
@@ -165,6 +173,7 @@ export function ChatSession({
     className,
 }: ChatSessionProps) {
     const { t } = useLingui();
+    const router = useRouter();
     const enqueueSnackbar = useEnqueueSnackbar();
     const SESSION_COMMANDS: ChatCommand[] = [
         { name: 'new', description: t`Start a new chat` },
@@ -406,17 +415,6 @@ export function ChatSession({
         window.addEventListener('message', listener);
         return () => window.removeEventListener('message', listener);
     }, [effectiveSessionId]);
-
-    useEffect(() => {
-        const listener = (event: MessageEvent) => {
-            if (event.origin !== window.location.origin || event.source !== window.parent) return;
-            if (!isHostFocusFileMessage(event.data) || !effectiveSessionId) return;
-            requestSandboxFileFocus(effectiveSessionId, event.data.url);
-        };
-        window.addEventListener('message', listener);
-        return () => window.removeEventListener('message', listener);
-    }, [effectiveSessionId]);
-    const sandboxFileFocus = useSandboxFileFocus(effectiveSessionId);
 
     const handleAgentError = useCallback(
         (error: Error) => {
@@ -751,7 +749,10 @@ export function ChatSession({
                 if (!result.ok) {
                     let message = t`Could not attach that file.`;
                     if (result.error.kind === 'empty') message = t`That file is empty.`;
-                    else if (result.error.kind === 'too-large') message = t`File is too large. The limit is 10 MB.`;
+                    else if (result.error.kind === 'too-large') message = t`File is too large. The limit is 25 MB.`;
+                    else if (result.error.kind === 'unsupported') {
+                        message = t`This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON.`;
+                    }
                     enqueueSnackbar(message, { variant: 'error' });
                     continue;
                 }
@@ -794,26 +795,39 @@ export function ChatSession({
                       }
                     : null,
             );
-            const payload = files.length ? buildAttachmentUserContent(text, files) : text;
+            // Attachments go to the library first; the turn carries their content URLs.
+            const payload = files.length
+                ? buildAttachmentUserContent(text, files).catch((error: unknown) => {
+                      enqueueSnackbar(
+                          error instanceof ApiError && error.status === 415
+                              ? t`This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON.`
+                              : t`Could not upload the attached files. Try again.`,
+                          { variant: 'error' },
+                      );
+                      throw error;
+                  })
+                : Promise.resolve(text);
             // Queue, not steer: a follow-up waits for the running turn instead
             // of being folded into it. The local send queue already holds
             // messages until the turn settles; this keeps a send that races the
             // end of a turn from steering it. A turn waiting on the person is
             // the exception — the hook accepts only steer while a turn is open,
             // and the server answers the question or drops the approval with it.
-            void send(payload, { turnPolicy: isWaitingOnInputRef.current ? 'steer' : 'queue' }).catch(() => {
-                outgoingRef.current = false;
-                isBusyRef.current = false;
-                setPendingOptimisticUserTurn(null);
-                const restored = splitUserMessageText(text);
-                setValue(restored.text);
-                setContextCard(restored.invocation);
-                setQuote(restored.quote);
-                attachmentsRef.current = [...files];
-                setAttachments([...files]);
-            });
+            void payload
+                .then((content) => send(content, { turnPolicy: isWaitingOnInputRef.current ? 'steer' : 'queue' }))
+                .catch(() => {
+                    outgoingRef.current = false;
+                    isBusyRef.current = false;
+                    setPendingOptimisticUserTurn(null);
+                    const restored = splitUserMessageText(text);
+                    setValue(restored.text);
+                    setContextCard(restored.invocation);
+                    setQuote(restored.quote);
+                    attachmentsRef.current = [...files];
+                    setAttachments([...files]);
+                });
         },
-        [send],
+        [send, enqueueSnackbar, t],
     );
 
     const flushNextQueued = useCallback(() => {
@@ -906,6 +920,43 @@ export function ChatSession({
     const handleHostComposeRef = useRef(handleHostCompose);
     handleHostComposeRef.current = handleHostCompose;
 
+    // A library file handed over from the Artifacts page: attached as-is, never uploaded again.
+    const handleHostArtifact = useCallback(
+        (ref: ArtifactAttachmentRef) => {
+            void getArtifactBlob({ artifactId: ref.artifactId, latestVersion: ref.version })
+                .then(async (blob) => {
+                    if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) return;
+                    const draft: ChatAttachmentDraft = {
+                        id: crypto.randomUUID(),
+                        filename: ref.filename,
+                        mediaType: ref.mediaType,
+                        previewUrl: URL.createObjectURL(new Blob([blob], { type: ref.mediaType })),
+                        bytes: new Uint8Array(await blob.arrayBuffer()),
+                        size: blob.size,
+                        artifactUrl: artifactContentUrl(ref.artifactId, ref.version),
+                    };
+                    createdUrlsRef.current.add(draft.previewUrl);
+                    const next = [...attachmentsRef.current, draft];
+                    attachmentsRef.current = next;
+                    setAttachments(next);
+                    textareaRef.current?.focus();
+                })
+                .catch(() => {
+                    enqueueSnackbar(t`Could not attach that file.`, { variant: 'error' });
+                });
+        },
+        [enqueueSnackbar, t],
+    );
+    const handleHostArtifactRef = useRef(handleHostArtifact);
+    handleHostArtifactRef.current = handleHostArtifact;
+
+    // Standalone loads get the Artifacts page's handoff in-process instead of over the bridge.
+    useEffect(() => {
+        if (sessionId !== null || initialData !== null) return;
+        const pending = takePendingArtifactAttachment();
+        if (pending) handleHostArtifactRef.current(pending);
+    }, [sessionId, initialData]);
+
     // Only a blank chat takes a handoff; announce readiness once listening.
     useEffect(() => {
         if (sessionId !== null || initialData !== null) return;
@@ -913,6 +964,12 @@ export function ChatSession({
         const listener = (event: MessageEvent) => {
             if (event.origin !== window.location.origin || event.source !== window.parent) return;
             if (consumed || !isHostComposeMessage(event.data)) return;
+            const artifact = parseArtifactAttachmentRef(event.data.artifact);
+            if (artifact) {
+                consumed = true;
+                handleHostArtifactRef.current(artifact);
+                return;
+            }
             const card = toUserClientToolInvocation(event.data.tool);
             if (!card) return;
             consumed = true;
@@ -1231,6 +1288,9 @@ export function ChatSession({
         </button>
     ) : null;
 
+    // Standalone loads have no host to route through; `router.push` stays inside this app's basePath.
+    const openArtifacts = embedded ? requestHostOpenArtifacts : () => router.push('/artifacts');
+
     const quotaNotice = quotaBlock ? (
         <ChatQuotaNotice
             className="max-w-2xl"
@@ -1309,6 +1369,21 @@ export function ChatSession({
                         </button>
                     )}
                     {hasMessages ? (
+                        <IconButton
+                            icon={LayersIcon}
+                            label={t`Artifacts`}
+                            className="text-main"
+                            onClick={openArtifacts}
+                        />
+                    ) : (
+                        <button type="button" className={headerTextButtonClassName} onClick={openArtifacts}>
+                            <LayersIcon width={20} height={20} />
+                            <span className="max-md:sr-only">
+                                <Trans>Artifacts</Trans>
+                            </span>
+                        </button>
+                    )}
+                    {hasMessages ? (
                         <div className="flex items-center gap-3">
                             {isReadOnly ? null : (
                                 <IconButton
@@ -1382,8 +1457,6 @@ export function ChatSession({
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}
                         enableScrollToBottom={!isReadOnly}
-                        focusPreviewUrl={sandboxFileFocus}
-                        onFocusPreviewHandled={clearSandboxFileFocus}
                         className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                     />
                 ) : null}

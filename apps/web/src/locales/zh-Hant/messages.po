@@ -43,9 +43,6 @@ msgstr "正在查看 1 個市場"
 msgid "Source {0}"
 msgstr "來源 {0}"
 
-msgid "Files the AI creates in a sandbox will appear here."
-msgstr "AI 在沙盒中產生的檔案會顯示在這裡。"
-
 msgid "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
 msgstr "所有聊天（包括已封存的）都將被刪除，分享連結也會失效。此操作無法復原。"
 
@@ -5036,9 +5033,6 @@ msgstr "錢包餘額"
 msgid "Saved on {0}"
 msgstr "保存於 {0}"
 
-msgid "Go to chat"
-msgstr "定位到對話"
-
 msgid "Choose the language used across Firefly."
 msgstr "選擇 Firefly 使用的語言。"
 
@@ -6155,9 +6149,6 @@ msgstr "已收藏代幣"
 
 msgid "Confirm to disconnect this account and related wallets from Firefly’s social graph?"
 msgstr "確認要斷開該帳號及相關錢包與 Firefly 社交圖譜的綁定嗎？"
-
-msgid "Files"
-msgstr "檔案"
 
 msgid "Unfollowed {handleOrEnsOrAddress} on Firefly"
 msgstr "於 Firefly 上取消追蹤 {handleOrEnsOrAddress}"

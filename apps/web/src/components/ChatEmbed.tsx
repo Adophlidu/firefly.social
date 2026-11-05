@@ -32,10 +32,10 @@ function pushChatUrl(path: string) {
     window.dispatchEvent(new Event('firefly-chat-url'));
 }
 
-/** The thread id in a `/chat/:id` address, `null` for `/chat`, `undefined` for anything else. */
+/** The thread id in a `/chat/:id` address, `null` for `/chat`, `undefined` for anything else (`/chat/artifacts` too). */
 function chatSessionIdFromPathname(pathname: string): string | null | undefined {
     const match = /\/chat(?:\/([^/]+))?\/?$/.exec(pathname);
-    if (!match) return undefined;
+    if (!match || match[1] === 'artifacts') return undefined;
     return match[1] ? decodeURIComponent(match[1]) : null;
 }
 
@@ -46,8 +46,9 @@ function chatSessionIdFromPathname(pathname: string): string | null | undefined 
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
 // requestHostCloseMediaViewer / requestHostOpenCredentials / requestHostOpenSettings /
 // requestHostAiQuota / requestHostComposeReady / requestHostSessionSwitchReady /
+// requestHostOpenArtifacts / requestHostOpenChat /
 // the layout's inline `painted` script / inbound focus-composer / inbound
-// session-archived / inbound focus-file / inbound compose / inbound open-session
+// session-archived / inbound compose / inbound open-session
 // / outbound reset-chat / outbound ai-quota). Not part of
 // @dimensiondev/iframe-bridge: that package's request/response RPC is shared
 // by every iframe host, including the wallet, which has no stake in this —
@@ -58,6 +59,8 @@ interface ChatBridgeMessage {
         | 'session'
         | 'session-bookmarked'
         | 'new-chat'
+        | 'open-artifacts'
+        | 'open-chat'
         | 'open-history'
         | 'open-sources'
         | 'open-credentials'
@@ -90,6 +93,8 @@ interface ChatBridgeMessage {
     section?: unknown;
     /** request-ai-quota: `true` soft-refetch; `'force'` bypasses the client TTL. */
     refresh?: boolean | 'force';
+    /** open-chat: a library file to attach to the new chat's composer; validated by the iframe. */
+    artifact?: unknown;
 }
 
 function isChatBridgeMessage(data: unknown): data is ChatBridgeMessage {
@@ -116,6 +121,8 @@ interface ChatEmbedProps {
     sessionId?: string;
     /** Public share snapshot — iframe loads `/chat-iframe/share/:id`, no history drawer. */
     shareId?: string;
+    /** The file library at `/chat/artifacts` instead of a thread. */
+    view?: 'artifacts';
 }
 
 /**
@@ -158,8 +165,11 @@ interface ChatEmbedProps {
  * `iframeKey`, so a session switch (which remounts the iframe) brings it back
  * without an effect-driven reset.
  */
-export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmbedProps) {
+export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: ChatEmbedProps) {
     const router = useRouter();
+    // The message listener below subscribes once; it reads the router through this ref.
+    const routerRef = useRef(router);
+    routerRef.current = router;
     const { t } = useLingui();
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     // Kept through the drawer's exit transition so the list doesn't empty mid-slide.
@@ -185,8 +195,6 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     const [frameSession, setFrameSession] = useState<{ iframeKey: string; sessionId: string | null } | null>(null);
     // Set when an iframe's ChatPage listens for `open-session`.
     const switchReadyIframeKeyRef = useRef<string | null>(null);
-    // A History Files "go to chat" target, handed to the iframe of that session through its URL.
-    const [focusFile, setFocusFile] = useState<{ sessionId: string; url: string } | null>(null);
 
     const openMediaViewer = useMediaViewerStore.use.open();
     const closeMediaViewer = useMediaViewerStore.use.close();
@@ -194,16 +202,15 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     const refreshMediaViewer = useMediaViewerStore.use.refresh();
     const setMediaViewerEntries = useMediaViewerStore.use.setEntries();
     const isMediaViewerOpen = useMediaViewerStore.use.isOpen();
-    const iframeKey = shareId ? `share-${shareId}` : (sessionId ?? `new-${blankChatNonce}`);
+    const iframeKey = view ?? (shareId ? `share-${shareId}` : (sessionId ?? `new-${blankChatNonce}`));
     // `?embedded=1` lets the chat SSR its embedded-only chrome (Settings) instead of popping it in after hydration.
-    const iframeSrc = shareId
-        ? `/chat-iframe/share/${shareId}`
-        : sessionId
-          ? `/chat-iframe/${sessionId}?${new URLSearchParams({
-                embedded: '1',
-                ...(focusFile?.sessionId === sessionId ? { focusFile: focusFile.url } : {}),
-            })}`
-          : '/chat-iframe?embedded=1';
+    const iframeSrc = view
+        ? `/chat-iframe/${view}?embedded=1`
+        : shareId
+          ? `/chat-iframe/share/${shareId}`
+          : sessionId
+            ? `/chat-iframe/${sessionId}?embedded=1`
+            : '/chat-iframe?embedded=1';
     const isIframeLoaded = loadedIframeKey === iframeKey;
     const iframeKeyRef = useRef(iframeKey);
     iframeKeyRef.current = iframeKey;
@@ -212,13 +219,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     frameSessionIdRef.current = frameSessionId;
 
     // Shows `id` in the live iframe instead of reloading it; false when the frame cannot switch yet.
-    const openSessionInFrame = (id: string, focusFileUrl?: string) => {
+    const openSessionInFrame = (id: string) => {
         const frame = iframeRef.current?.contentWindow;
         if (shareId || !frame || switchReadyIframeKeyRef.current !== iframeKeyRef.current) return false;
-        frame.postMessage(
-            { source: 'firefly-web', type: 'open-session', sessionId: id, focusFile: focusFileUrl },
-            window.location.origin,
-        );
+        frame.postMessage({ source: 'firefly-web', type: 'open-session', sessionId: id }, window.location.origin);
         if (id !== frameSessionIdRef.current) {
             resetMediaViewer();
             setStreamingSessionId(null);
@@ -230,14 +234,12 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     const openSessionInFrameRef = useRef(openSessionInFrame);
     openSessionInFrameRef.current = openSessionInFrame;
 
-    const openSession = (id: string, focusFileUrl?: string) => {
-        if (openSessionInFrame(id, focusFileUrl)) {
+    const openSession = (id: string) => {
+        if (openSessionInFrame(id)) {
             if (id !== chatSessionIdFromPathname(window.location.pathname)) pushChatUrl(`/chat/${id}`);
             return;
         }
         lastSyncedSessionId.current = id;
-        if (focusFileUrl) setFocusFile({ sessionId: id, url: focusFileUrl });
-        else if (focusFile && focusFile.sessionId !== id) setFocusFile(null);
         router.push(`/chat/${id}`);
     };
 
@@ -348,6 +350,18 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                 );
                 return;
             }
+            if (event.data.type === 'open-artifacts') {
+                routerRef.current.push('/chat/artifacts');
+                return;
+            }
+            if (event.data.type === 'open-chat') {
+                const { artifact } = event.data;
+                if (typeof artifact === 'object' && artifact !== null) {
+                    useChatHandoffStore.getState().set({ artifact: artifact as Record<string, unknown> });
+                }
+                routerRef.current.push('/chat');
+                return;
+            }
             if (event.data.type === 'open-history') {
                 setIsHistoryOpen(true);
                 return;
@@ -451,7 +465,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
         const startHandoffChat = () => {
             // Share snapshots keep a fixed iframe src; do not rewrite the host
             // URL out from under ChatAccessGate's public-share bypass.
-            if (sessionId || shareId) return;
+            if (sessionId || shareId || view) return;
             lastSyncedSessionId.current = undefined;
             setStreamingSessionId(null);
             setBlankChatNonce((n) => n + 1);
@@ -462,7 +476,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
         return useChatHandoffStore.subscribe((state, prevState) => {
             if (state.handoff && state.handoff !== prevState.handoff) startHandoffChat();
         });
-    }, [sessionId, shareId]);
+    }, [sessionId, shareId, view]);
 
     useEffect(() => {
         setStreamingSessionId(null);
@@ -471,7 +485,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
     // Back/Forward over entries an in-frame switch pushed: Next restores the same
     // page, so the iframe has to be told which thread the address now names.
     useEffect(() => {
-        if (shareId) return;
+        if (shareId || view) return;
         const listener = () => {
             const id = chatSessionIdFromPathname(window.location.pathname);
             if (id === undefined || id === frameSessionIdRef.current) return;
@@ -486,7 +500,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
         };
         window.addEventListener('popstate', listener);
         return () => window.removeEventListener('popstate', listener);
-    }, [shareId]);
+    }, [shareId, view]);
 
     const previousIframeKey = useRef(iframeKey);
     useEffect(() => {
@@ -495,9 +509,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
         // A remount under a key seen before must report ready again.
         switchReadyIframeKeyRef.current = null;
         resetMediaViewer();
-        // Left the thread the focus target was for; coming back later should open at the bottom.
-        setFocusFile((current) => (current && current.sessionId !== sessionId ? null : current));
-    }, [iframeKey, resetMediaViewer, sessionId]);
+    }, [iframeKey, resetMediaViewer]);
 
     return (
         <>
@@ -561,16 +573,6 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId }: ChatEmb
                     onSelect={(id) => {
                         pendingComposerFocus.current = true;
                         openSession(id);
-                    }}
-                    onLocateFile={(id, url) => {
-                        if (id === frameSessionId) {
-                            iframeRef.current?.contentWindow?.postMessage(
-                                { source: 'firefly-web', type: 'focus-file', url },
-                                window.location.origin,
-                            );
-                            return;
-                        }
-                        openSession(id, url);
                     }}
                     onNewChat={() => {
                         pendingComposerFocus.current = true;

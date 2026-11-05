@@ -47,11 +47,16 @@ export class ApiError extends Error {
 
 type ApiResult<T> = { ok: true } & T;
 
-async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+/** A string body is JSON; any other body (a raw file upload) brings its own `Content-Type`. */
+export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     const headers = await getAuthHeaders();
     const response = await fetch(`${EVE_HOST}${path}`, {
         ...init,
-        headers: { ...headers, ...init?.headers, ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },
+        headers: {
+            ...headers,
+            ...init?.headers,
+            ...(typeof init?.body === 'string' ? { 'Content-Type': 'application/json' } : {}),
+        },
     });
 
     let body: unknown;

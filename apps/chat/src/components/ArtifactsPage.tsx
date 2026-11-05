@@ -1,0 +1,473 @@
+'use client';
+
+import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { GridIcon } from '@dimensiondev/icons/GridIcon';
+import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
+import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { SortIcon } from '@dimensiondev/icons/SortIcon';
+import { UploadIcon } from '@dimensiondev/icons/UploadIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+import { Input } from '@dimensiondev/ui/Input';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuOptionItem } from '@dimensiondev/ui/MenuActionItem';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Modal } from '@dimensiondev/ui/Modal';
+import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { SearchInput } from '@dimensiondev/ui/SearchInput';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+import { cn } from '@dimensiondev/utils/cn';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { useRouter } from 'next/navigation.js';
+import { type ChangeEvent, type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+import { type ArtifactAction, ArtifactItem, type ArtifactView } from '#/components/ArtifactItem.js';
+import { useArtifacts } from '#/hooks/useArtifacts.js';
+import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
+import { ApiError } from '#/lib/api.js';
+import { setPendingArtifactAttachment, toArtifactAttachmentRef } from '#/lib/artifactHandoff.js';
+import {
+    type Artifact,
+    ARTIFACT_ACCEPT,
+    artifactOpensInTab,
+    artifactPreviewKind,
+    type ArtifactSort,
+    deleteArtifact,
+    downloadArtifact,
+    getArtifactObjectUrl,
+    isAcceptedArtifactFile,
+    MAX_ARTIFACT_BYTES,
+    renameArtifact,
+    sortArtifacts,
+    uploadArtifact,
+} from '#/lib/artifacts.js';
+import { resolveAttachmentMediaType } from '#/lib/chatAttachments.js';
+import { requestHostOpenChat, requestHostOpenFilePreview } from '#/lib/iframeBridge.js';
+
+type ArtifactsTab = 'yours' | 'shared';
+
+const VIEW_STORAGE_KEY = 'firefly-chat:artifacts-view';
+const SORT_STORAGE_KEY = 'firefly-chat:artifacts-sort';
+const TITLE_MAX_LENGTH = 200;
+
+function readStored<const T extends string>(key: string, allowed: readonly T[], fallback: NoInfer<T>): T {
+    try {
+        const value = window.localStorage.getItem(key);
+        return allowed.includes(value as T) ? (value as T) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function writeStored(key: string, value: string) {
+    try {
+        window.localStorage.setItem(key, value);
+    } catch {
+        // Storage blocked: the choice lasts for this visit only.
+    }
+}
+
+type PendingDialog = { type: 'rename' | 'delete'; artifact: Artifact };
+
+export function ArtifactsPage({ embedded }: { embedded: boolean }) {
+    const { t, i18n } = useLingui();
+    const router = useRouter();
+    const enqueueSnackbar = useEnqueueSnackbar();
+    const [tab, setTab] = useState<ArtifactsTab>('yours');
+    const [query, setQuery] = useState('');
+    const [view, setView] = useState<ArtifactView>('grid');
+    const [sort, setSort] = useState<ArtifactSort>('updated');
+    const [busyId, setBusyId] = useState<string | null>(null);
+    const [uploading, setUploading] = useState(false);
+    // Keep the artifact after close so the exit transition does not flash an empty title.
+    const [dialog, setDialog] = useState<{ open: boolean; pending: PendingDialog | null }>({
+        open: false,
+        pending: null,
+    });
+    const [draftTitle, setDraftTitle] = useState('');
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const sentinelRef = useRef<HTMLDivElement>(null);
+
+    // Stored choices are read after mount so the server render matches the first client render.
+    useEffect(() => {
+        setView(readStored(VIEW_STORAGE_KEY, ['grid', 'list'], 'grid'));
+        setSort(readStored(SORT_STORAGE_KEY, ['updated', 'created', 'name'], 'updated'));
+    }, []);
+
+    // Sharing is not built yet, so "Shared with you" has nothing to load.
+    const { items, error, hasMore, isLoadingMore, isSearching, loadMore, retry, upsert, remove } = useArtifacts({
+        enabled: tab === 'yours',
+        query,
+    });
+    const sorted = useMemo(() => (items ? sortArtifacts(items, sort, i18n.locale) : undefined), [items, sort, i18n]);
+
+    useEffect(() => {
+        const sentinel = sentinelRef.current;
+        if (!sentinel || !hasMore) return;
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) loadMore();
+        });
+        observer.observe(sentinel);
+        return () => observer.disconnect();
+    }, [hasMore, loadMore]);
+
+    const goToChat = () => {
+        if (embedded) requestHostOpenChat();
+        else router.push('/');
+    };
+
+    const changeView = (next: ArtifactView) => {
+        setView(next);
+        writeStored(VIEW_STORAGE_KEY, next);
+    };
+
+    const changeSort = (next: ArtifactSort) => {
+        setSort(next);
+        writeStored(SORT_STORAGE_KEY, next);
+    };
+
+    const openArtifact = useCallback(
+        async (artifact: Artifact) => {
+            const previewKind = artifactPreviewKind(artifact);
+            if (embedded && previewKind) {
+                const url = await getArtifactObjectUrl(artifact);
+                requestHostOpenFilePreview({ url, filename: artifact.title, kind: previewKind });
+                return;
+            }
+            if (artifactOpensInTab(artifact.mediaType)) {
+                window.open(await getArtifactObjectUrl(artifact), '_blank', 'noopener,noreferrer');
+                return;
+            }
+            await downloadArtifact(artifact);
+        },
+        [embedded],
+    );
+
+    const handleAction = useCallback(
+        (artifact: Artifact, action: ArtifactAction) => {
+            if (action === 'rename') {
+                setDraftTitle(artifact.title);
+                setDialog({ open: true, pending: { type: 'rename', artifact } });
+                return;
+            }
+            if (action === 'delete') {
+                setDialog({ open: true, pending: { type: 'delete', artifact } });
+                return;
+            }
+            if (action === 'ask') {
+                const ref = toArtifactAttachmentRef(artifact);
+                if (embedded) {
+                    requestHostOpenChat({ artifact: ref });
+                } else {
+                    setPendingArtifactAttachment(ref);
+                    router.push('/');
+                }
+                return;
+            }
+            if (busyId) return;
+            setBusyId(artifact.artifactId);
+            const task = action === 'open' ? openArtifact(artifact) : downloadArtifact(artifact);
+            void task
+                .catch(() => enqueueSnackbar(t`Could not open that file. Try again.`, { variant: 'error' }))
+                .finally(() => setBusyId(null));
+        },
+        [busyId, embedded, enqueueSnackbar, openArtifact, router, t],
+    );
+
+    const closeDialog = () => setDialog((current) => ({ ...current, open: false }));
+
+    const submitRename = (event: FormEvent) => {
+        event.preventDefault();
+        const pending = dialog.pending;
+        const title = draftTitle.trim();
+        closeDialog();
+        if (!pending || !title || title === pending.artifact.title) return;
+        upsert({ ...pending.artifact, title });
+        void renameArtifact(pending.artifact.artifactId, title)
+            .then(upsert)
+            .catch(() => {
+                upsert(pending.artifact);
+                enqueueSnackbar(t`Could not rename that file.`, { variant: 'error' });
+            });
+    };
+
+    const confirmDelete = () => {
+        const pending = dialog.pending;
+        closeDialog();
+        if (!pending) return;
+        remove(pending.artifact.artifactId);
+        void deleteArtifact(pending.artifact.artifactId).catch(() => {
+            upsert(pending.artifact);
+            enqueueSnackbar(t`Could not delete that file.`, { variant: 'error' });
+        });
+    };
+
+    const handleFiles = async (event: ChangeEvent<HTMLInputElement>) => {
+        const files = [...(event.target.files ?? [])];
+        // Picking the same file again must fire `change` again.
+        event.target.value = '';
+        if (!files.length) return;
+        setUploading(true);
+        try {
+            for (const file of files) {
+                if (!isAcceptedArtifactFile(file.name)) {
+                    enqueueSnackbar(t`${file.name}: this file type isn't supported.`, { variant: 'error' });
+                    continue;
+                }
+                if (file.size === 0 || file.size > MAX_ARTIFACT_BYTES) {
+                    enqueueSnackbar(t`${file.name}: files must be under 25 MB and not empty.`, { variant: 'error' });
+                    continue;
+                }
+                try {
+                    const typed = file.type ? file : new Blob([file], { type: resolveAttachmentMediaType(file) });
+                    upsert(await uploadArtifact(typed, { filename: file.name, source: 'library' }));
+                } catch (uploadError) {
+                    enqueueSnackbar(
+                        uploadError instanceof ApiError && uploadError.status === 415
+                            ? t`${file.name}: this file type isn't supported.`
+                            : t`Could not upload ${file.name}.`,
+                        { variant: 'error' },
+                    );
+                }
+            }
+        } finally {
+            setUploading(false);
+        }
+    };
+
+    const sortOptions: ReadonlyArray<{ value: ArtifactSort; label: string }> = [
+        { value: 'updated', label: t`Last updated` },
+        { value: 'created', label: t`Date created` },
+        { value: 'name', label: t`Name` },
+    ];
+    const sortLabel = sortOptions.find((option) => option.value === sort)?.label ?? '';
+
+    const renderBody = () => {
+        if (tab === 'shared') {
+            return (
+                <NoResultsFallback
+                    className="py-20"
+                    message={<Trans>Nothing shared with you yet</Trans>}
+                    description={<Trans>Files other people share with you will appear here.</Trans>}
+                />
+            );
+        }
+        if (error) {
+            return (
+                <NoResultsFallback
+                    className="py-20"
+                    message={<Trans>Could not load your files.</Trans>}
+                    action={
+                        <ActionButton variant="secondary" size="sm" className="w-auto flex-none" onClick={retry}>
+                            <Trans>Retry</Trans>
+                        </ActionButton>
+                    }
+                />
+            );
+        }
+        if (!sorted || isSearching) {
+            return view === 'grid' ? (
+                <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy>
+                    {Array.from({ length: 6 }, (_, index) => (
+                        <li key={index} className="overflow-hidden rounded-2xl border border-line">
+                            <Skeleton className="aspect-[16/10] w-full rounded-none" />
+                            <div className="flex items-center gap-2 p-3">
+                                <Skeleton className="size-9 shrink-0 rounded-lg" />
+                                <div className="flex flex-1 flex-col gap-2">
+                                    <Skeleton className="h-4 w-2/3" />
+                                    <Skeleton className="h-3 w-1/3" />
+                                </div>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            ) : (
+                <ul className="flex flex-col gap-1" aria-busy>
+                    {Array.from({ length: 6 }, (_, index) => (
+                        <li key={index} className="flex items-center gap-3 px-3 py-2.5">
+                            <Skeleton className="size-10 shrink-0 rounded-lg" />
+                            <div className="flex flex-1 flex-col gap-2">
+                                <Skeleton className="h-4 w-1/2" />
+                                <Skeleton className="h-3 w-1/4" />
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            );
+        }
+        if (!sorted.length) {
+            return query.trim() ? (
+                <NoResultsFallback className="py-20" message={<Trans>No files match “{query.trim()}”.</Trans>} />
+            ) : (
+                <NoResultsFallback
+                    className="py-20"
+                    message={<Trans>No files yet</Trans>}
+                    description={
+                        <Trans>
+                            Files you attach in chats, upload here, or that Firefly AI saves for you appear here.
+                        </Trans>
+                    }
+                />
+            );
+        }
+        return (
+            <>
+                <ul
+                    className={cn(
+                        view === 'grid'
+                            ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'
+                            : 'flex flex-col gap-1',
+                    )}
+                >
+                    {sorted.map((artifact) => (
+                        <ArtifactItem
+                            key={artifact.artifactId}
+                            artifact={artifact}
+                            view={view}
+                            busy={busyId === artifact.artifactId}
+                            onAction={handleAction}
+                        />
+                    ))}
+                </ul>
+                {hasMore ? (
+                    <div ref={sentinelRef} className="flex justify-center py-6">
+                        {isLoadingMore ? <LoadingIcon size="md" className="text-second" /> : null}
+                    </div>
+                ) : null}
+            </>
+        );
+    };
+
+    const pendingDialog = dialog.pending;
+
+    return (
+        <div className="h-dvh w-full overflow-y-auto bg-primaryBottom">
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 md:px-8 md:py-10">
+                <header className="flex items-center gap-2">
+                    <IconButton icon={ArrowLeftIcon} label={t`Back to chat`} className="text-main" onClick={goToChat} />
+                    <h1 className="min-w-0 flex-1 truncate text-2xl font-bold text-main">
+                        <Trans>Artifacts</Trans>
+                    </h1>
+                    <ActionButton
+                        size="sm"
+                        className="w-auto flex-none gap-1.5 px-3"
+                        loading={uploading}
+                        onClick={() => fileInputRef.current?.click()}
+                    >
+                        {uploading ? null : <UploadIcon className="size-4" />}
+                        <Trans>Upload</Trans>
+                    </ActionButton>
+                    <input
+                        ref={fileInputRef}
+                        type="file"
+                        multiple
+                        accept={ARTIFACT_ACCEPT}
+                        className="hidden"
+                        onChange={(event) => void handleFiles(event)}
+                    />
+                </header>
+
+                <div className="flex flex-col gap-3 md:flex-row md:items-center">
+                    <Tabs value={tab} onChange={setTab} variant="subtle">
+                        <Tab value="yours">
+                            <Trans>Yours</Trans>
+                        </Tab>
+                        <Tab value="shared">
+                            <Trans>Shared with you</Trans>
+                        </Tab>
+                    </Tabs>
+                    <div className="flex items-center gap-2 md:ml-auto">
+                        <div className="flex h-9 min-w-0 flex-1 items-center rounded-full bg-lightBg pl-3 pr-1 md:w-64 md:flex-none">
+                            <SearchIcon className="size-4 shrink-0 text-second" />
+                            <SearchInput
+                                value={query}
+                                disabled={tab !== 'yours'}
+                                placeholder={t`Search files`}
+                                className="h-9 pl-2 text-medium text-main"
+                                onChange={(event) => setQuery(event.currentTarget.value)}
+                                onClear={() => setQuery('')}
+                            />
+                        </div>
+                        <MoreActionMenu
+                            tooltip={t`Sort by`}
+                            buttonClassName="h-9 gap-1.5 rounded-full px-3 text-medium font-bold text-main hover:bg-lightBg"
+                            button={
+                                <>
+                                    <SortIcon className="size-4" />
+                                    <span className="max-sm:sr-only">{sortLabel}</span>
+                                </>
+                            }
+                        >
+                            <MenuGroup dense className="mt-1 min-w-40">
+                                {sortOptions.map((option) => (
+                                    <MenuOptionItem
+                                        key={option.value}
+                                        title={option.label}
+                                        selected={option.value === sort}
+                                        onSelect={() => changeSort(option.value)}
+                                    />
+                                ))}
+                            </MenuGroup>
+                        </MoreActionMenu>
+                        <IconButton
+                            icon={view === 'grid' ? MenuIcon : GridIcon}
+                            label={view === 'grid' ? t`List view` : t`Grid view`}
+                            className="text-main"
+                            onClick={() => changeView(view === 'grid' ? 'list' : 'grid')}
+                        />
+                    </div>
+                </div>
+
+                <section aria-label={t`Files`}>{renderBody()}</section>
+            </div>
+
+            <Modal
+                open={dialog.open}
+                onClose={closeDialog}
+                title={pendingDialog?.type === 'rename' ? <Trans>Rename file</Trans> : <Trans>Delete file?</Trans>}
+                enableClose
+                className="w-[320px] max-w-[clamp(386px,90vw,95vw)] bg-bgModal md:w-[400px]"
+                panelClassName="contents"
+            >
+                {pendingDialog?.type === 'rename' ? (
+                    <form className="flex flex-1 flex-col gap-6 p-6 pt-0" onSubmit={submitRename}>
+                        <Input
+                            value={draftTitle}
+                            maxLength={TITLE_MAX_LENGTH}
+                            aria-label={t`File name`}
+                            autoFocus
+                            onChange={(event) => setDraftTitle(event.currentTarget.value)}
+                        />
+                        <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
+                            <ActionButton type="button" variant="secondary" onClick={closeDialog}>
+                                <Trans>Cancel</Trans>
+                            </ActionButton>
+                            <ActionButton type="submit" disabled={!draftTitle.trim()}>
+                                <Trans>Save</Trans>
+                            </ActionButton>
+                        </div>
+                    </form>
+                ) : (
+                    <div className="flex flex-1 flex-col gap-6 p-6 pt-0">
+                        <p className="break-words text-medium text-main">
+                            <Trans>
+                                “{pendingDialog?.artifact.title}” will be removed from your library. Chats it was
+                                already sent to keep their copy.
+                            </Trans>
+                        </p>
+                        <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
+                            <ActionButton variant="secondary" onClick={closeDialog}>
+                                <Trans>Cancel</Trans>
+                            </ActionButton>
+                            <ActionButton variant="danger" onClick={confirmDelete}>
+                                <Trans>Delete</Trans>
+                            </ActionButton>
+                        </div>
+                    </div>
+                )}
+            </Modal>
+        </div>
+    );
+}

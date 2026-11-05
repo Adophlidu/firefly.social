@@ -44,9 +44,6 @@ msgstr "Checking 1 market"
 msgid "Source {0}"
 msgstr "Source {0}"
 
-msgid "Files the AI creates in a sandbox will appear here."
-msgstr "Files the AI creates in a sandbox will appear here."
-
 msgid "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
 msgstr "All your chats, archived ones included, will be deleted and their shared links will stop working. This can't be undone."
 
@@ -5066,9 +5063,6 @@ msgstr "Wallet Balance"
 msgid "Saved on {0}"
 msgstr "Saved on {0}"
 
-msgid "Go to chat"
-msgstr "Go to chat"
-
 msgid "Choose the language used across Firefly."
 msgstr "Choose the language used across Firefly."
 
@@ -6193,9 +6187,6 @@ msgstr "Bookmarked Token"
 
 msgid "Confirm to disconnect this account and related wallets from Firefly’s social graph?"
 msgstr "Confirm to disconnect this account and related wallets from Firefly’s social graph?"
-
-msgid "Files"
-msgstr "Files"
 
 msgid "Unfollowed {handleOrEnsOrAddress} on Firefly"
 msgstr "Unfollowed {handleOrEnsOrAddress} on Firefly"

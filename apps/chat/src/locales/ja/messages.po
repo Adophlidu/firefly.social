@@ -21,9 +21,6 @@ msgstr[0] "# 票"
 msgid "Checking 1 market"
 msgstr "1 件のマーケットを確認中"
 
-msgid "Files the AI creates in a sandbox will appear here."
-msgstr "AI がサンドボックスで作成したファイルがここに表示されます。"
-
 msgid "Volume"
 msgstr "取引量"
 
@@ -32,6 +29,9 @@ msgstr "To-do を更新しました"
 
 msgid "Older"
 msgstr "それ以前"
+
+msgid "Sort by"
+msgstr "並べ替え"
 
 msgid "To"
 msgstr "宛先"
@@ -82,6 +82,9 @@ msgstr "サンドボックスから <0>{sandboxHost}</0> へのアクセスを�
 
 msgid "Thinking…"
 msgstr "考え中…"
+
+msgid "Could not upload the attached files. Try again."
+msgstr "添付ファイルをアップロードできませんでした。もう一度お試しください。"
 
 msgid "Type"
 msgstr "タイプ"
@@ -217,6 +220,9 @@ msgstr "Opinion のマーケットを見る"
 msgid "Trace the Euler exploit"
 msgstr "Euler エクスプロイトを追跡"
 
+msgid "Artifacts"
+msgstr "Artifacts"
+
 msgid "Research SOL for me: current price, a 7-day price chart, fundamentals, and the latest news."
 msgstr "SOL についてリサーチしてください：現在の価格、7 日間の価格チャート、ファンダメンタルズ、最新ニュース。"
 
@@ -241,6 +247,9 @@ msgstr "質問へ移動"
 msgid "Sticker"
 msgstr "ステッカー"
 
+msgid "Grid view"
+msgstr "グリッド表示"
+
 msgid "The Parity wallet freeze"
 msgstr "Parity ウォレット凍結事件"
 
@@ -258,6 +267,9 @@ msgstr "時価総額"
 
 msgid "Search Users"
 msgstr "ユーザーを検索"
+
+msgid "List view"
+msgstr "リスト表示"
 
 msgid "Made with AI"
 msgstr "AIで作成"
@@ -303,6 +315,9 @@ msgstr "コピーしました"
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Firefly ウォレットでこの構造化データに署名しますか？"
 
+msgid "Name"
+msgstr "名前"
+
 msgid "Checking risk"
 msgstr "リスクを確認中"
 
@@ -342,6 +357,9 @@ msgstr "Infinity Ground について教えて：何をしているプロジェ�
 
 msgid "Search Tweets"
 msgstr "ツイートを検索"
+
+msgid "Document"
+msgstr "ドキュメント"
 
 msgid "Loading token details"
 msgstr "トークンの詳細を読み込み中"
@@ -535,6 +553,13 @@ msgstr "30 日平均 APY が最も高く安定している ETH ステーキン�
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
 
+msgid "Last updated"
+msgstr "最終更新"
+
+#. placeholder {0}: pendingDialog?.artifact.title
+msgid "“{0}” will be removed from your library. Chats it was already sent to keep their copy."
+msgstr "“{0}” はライブラリから削除されます。すでに送信したチャットにはコピーが残ります。"
+
 msgid "This chat will be deleted and its shared links will stop working. This can't be undone."
 msgstr "このチャットは削除され、共有リンクも使えなくなります。この操作は元に戻せません。"
 
@@ -638,6 +663,10 @@ msgstr "{who} が無制限の {0} を使用することを承認"
 msgid "Uniswap's daily volume"
 msgstr "Uniswap の日次取引高"
 
+#. placeholder {0}: file.name
+msgid "{0}: this file type isn't supported."
+msgstr "{0}: このファイル形式には対応していません。"
+
 msgid "Ports {list} · {path}"
 msgstr "ポート {list} · {path}"
 
@@ -669,6 +698,9 @@ msgstr "拒否済み"
 
 msgid "Sign Transaction"
 msgstr "トランザクションに署名"
+
+msgid "Search files"
+msgstr "ファイルを検索"
 
 msgid "Domain"
 msgstr "ドメイン"
@@ -717,6 +749,9 @@ msgstr "2017 年、50 万 ETH 以上を永久にロックした呼び出し。"
 
 msgid "Funding (1h)"
 msgstr "資金調達率 (1h)"
+
+msgid "Presentation"
+msgstr "プレゼンテーション"
 
 msgid "Sign Typed Data"
 msgstr "型付きデータに署名"
@@ -812,6 +847,10 @@ msgstr "別のキーワードで検索してみてください。"
 msgid "Collapse"
 msgstr "折りたたむ"
 
+#. placeholder {0}: file.name
+msgid "{0}: files must be under 25 MB and not empty."
+msgstr "{0}: ファイルは 25 MB 未満で、空でない必要があります。"
+
 msgid "Ran command"
 msgstr "コマンドを実行しました"
 
@@ -833,8 +872,17 @@ msgstr "ポート {port} · {path}"
 msgid "Wrap"
 msgstr "折り返す"
 
+msgid "Could not load your files."
+msgstr "ファイルを読み込めませんでした。"
+
+msgid "Image"
+msgstr "画像"
+
 msgid "New chat"
 msgstr "新規チャット"
+
+msgid "Data"
+msgstr "データ"
 
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
@@ -852,6 +900,10 @@ msgstr "再生成"
 
 msgid "Check the TVL of \"uni\"."
 msgstr "「uni」の TVL を確認。"
+
+#. placeholder {0}: artifact.title
+msgid "Open {0}"
+msgstr "{0} を開く"
 
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
@@ -924,8 +976,17 @@ msgstr "モデルを選択"
 msgid "Media post"
 msgstr "メディア投稿"
 
+msgid "Files other people share with you will appear here."
+msgstr "ほかの人と共有されたファイルがここに表示されます。"
+
 msgid "Connecting..."
 msgstr "接続中..."
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "Spreadsheet"
+msgstr "スプレッドシート"
 
 msgid "Hide votes"
 msgstr "投票を隠す"
@@ -938,6 +999,9 @@ msgstr "Etherscan リクエスト"
 
 msgid "Everyone can reply"
 msgstr "全員が返信可能"
+
+msgid "Web page"
+msgstr "ウェブページ"
 
 msgid "2028 US election markets"
 msgstr "2028 年米大統領選のマーケット"
@@ -1063,6 +1127,9 @@ msgstr "NVDA 無期限先物の現在の取引価格。"
 msgid "Wallet List"
 msgstr "ウォレット一覧"
 
+msgid "Files you attach in chats, upload here, or that Firefly AI saves for you appear here."
+msgstr "チャットで添付したファイル、ここでアップロードしたファイル、Firefly AI が保存したファイルがここに表示されます。"
+
 msgid "Browse the Base channel"
 msgstr "Base チャンネルを見る"
 
@@ -1132,9 +1199,6 @@ msgstr "Firefly AI に聞く"
 msgid "Couldn’t load price data for this token"
 msgstr "このトークンの価格データを読み込めませんでした"
 
-msgid "Expired"
-msgstr "期限切れ"
-
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
 msgstr "{0} フォロワー"
@@ -1146,6 +1210,9 @@ msgstr[0] "{label} の投稿 # 件"
 
 msgid "Which lending protocols on Base have the largest TVL?"
 msgstr "Base 上で TVL が最も大きいレンディングプロトコルはどれですか？"
+
+msgid "Updated {updated}"
+msgstr "{updated}に更新"
 
 msgid "Sign Message"
 msgstr "メッセージに署名"
@@ -1220,11 +1287,8 @@ msgstr "サイトプレビューを 1 件開きました"
 msgid "Wallet Balance"
 msgstr "ウォレット残高"
 
-msgid "Go to chat"
-msgstr "チャットへ移動"
-
-msgid "File is too large. The limit is 10 MB."
-msgstr "ファイルが大きすぎます。上限は 10 MB です。"
+msgid "Back to chat"
+msgstr "チャットに戻る"
 
 msgid "Passed"
 msgstr "可決"
@@ -1271,6 +1335,9 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# 件の結果"
 
+msgid "Upload"
+msgstr "アップロード"
+
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
@@ -1309,6 +1376,9 @@ msgstr "{head} ほか全 {total} 件のウォレット"
 msgid "Post has been deleted"
 msgstr "投稿は削除されました"
 
+msgid "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
+msgstr "このファイル形式には対応していません。画像、PDF、Office ファイル、CSV、Markdown、テキスト、JSON をお試しください。"
+
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 と Compound の比較"
 
@@ -1344,6 +1414,9 @@ msgstr "{formattedVol} 取引量"
 
 msgid "Shared conversation not found."
 msgstr "共有された会話が見つかりません。"
+
+msgid "Yours"
+msgstr "自分のファイル"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
@@ -1401,6 +1474,9 @@ msgstr "{count} 件のマーケットを確認中"
 msgid "Preview"
 msgstr "プレビュー"
 
+msgid "File is too large. The limit is 25 MB."
+msgstr "ファイルが大きすぎます。上限は 25 MB です。"
+
 msgid "Remove bookmark"
 msgstr "ブックマークを解除"
 
@@ -1446,6 +1522,9 @@ msgstr "表示名を空にすることはできません"
 msgid "Get Following"
 msgstr "フォロー中を取得"
 
+msgid "File name"
+msgstr "ファイル名"
+
 msgid "Web3, answered."
 msgstr "Web3、解決。"
 
@@ -1460,6 +1539,9 @@ msgstr "出典"
 
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "このアカウントにはまだ Firefly AI の利用資格がありません。ホワイトリストへの追加は管理者にお問い合わせください。"
+
+msgid "Could not open that file. Try again."
+msgstr "ファイルを開けませんでした。もう一度お試しください。"
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "今日 TVL が最も伸びたプロトコル。"
@@ -1507,6 +1589,9 @@ msgstr "削除"
 msgid "Ports {list}"
 msgstr "ポート {list}"
 
+msgid "Could not rename that file."
+msgstr "ファイル名を変更できませんでした。"
+
 msgid "24-hour DEX volume rankings, overall and on BSC."
 msgstr "24 時間の DEX 取引高ランキング（全体と BSC）。"
 
@@ -1524,6 +1609,12 @@ msgstr "マーケットを検索"
 
 msgid "Load Skill"
 msgstr "スキルを読み込み"
+
+msgid "Nothing shared with you yet"
+msgstr "共有されたファイルはまだありません"
+
+msgid "Save"
+msgstr "保存"
 
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "この取引を呼び出し過程と手数料つきでステップごとに説明して：0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
@@ -1566,6 +1657,9 @@ msgstr "トークンウォッチリストアプリを作る"
 
 msgid "Flash"
 msgstr "高速"
+
+msgid "Date created"
+msgstr "作成日"
 
 msgid "Markdown"
 msgstr "Markdown"
@@ -1628,6 +1722,9 @@ msgstr "良い回答"
 msgid "Start a new chat"
 msgstr "新しいチャットを開始"
 
+msgid "No files yet"
+msgstr "ファイルはまだありません"
+
 msgid "Tue"
 msgstr "火"
 
@@ -1655,6 +1752,10 @@ msgstr "リンクをコピーできませんでした。"
 
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "X で最も影響力のあるクリプトアカウント上位 5 つは？それぞれ何に投資している？"
+
+#. placeholder {0}: file.name
+msgid "Could not upload {0}."
+msgstr "{0} をアップロードできませんでした。"
 
 msgid "Get Feed"
 msgstr "フィードを取得"
@@ -1724,6 +1825,12 @@ msgstr "クリア"
 
 msgid "Running command"
 msgstr "コマンドを実行中"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "Delete file?"
+msgstr "ファイルを削除しますか？"
 
 msgid "Continue"
 msgstr "続ける"
@@ -1799,6 +1906,9 @@ msgstr "{displayName} を接続しました。"
 msgid "Today's top stories and why they matter."
 msgstr "今日のトップニュースとその重要性。"
 
+msgid "Rename file"
+msgstr "ファイル名を変更"
+
 msgid "Loaded {count} skills"
 msgstr "スキルを {count} 件読み込みました"
 
@@ -1832,6 +1942,9 @@ msgstr "Solana 上のステーブルコイン"
 msgid "GIFs"
 msgstr "GIF"
 
+msgid "Could not delete that file."
+msgstr "ファイルを削除できませんでした。"
+
 msgid "Could not create the share link."
 msgstr "共有リンクを作成できませんでした。"
 
@@ -1845,6 +1958,9 @@ msgstr "ブックマークしたチャットがここに表示されます。"
 msgid "# post"
 msgid_plural "# posts"
 msgstr[0] "# 件の投稿"
+
+msgid "Shared with you"
+msgstr "共有されたファイル"
 
 msgid "Running {count} commands"
 msgstr "{count} 件のコマンドを実行中"
@@ -1870,6 +1986,10 @@ msgstr "AI クレジットが不足しています。招待コードを引き換
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} 返信"
+
+#. placeholder {0}: query.trim()
+msgid "No files match “{0}”."
+msgstr "“{0}” に一致するファイルはありません。"
 
 msgid "Smart"
 msgstr "スマート"

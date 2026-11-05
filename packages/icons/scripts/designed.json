@@ -69,6 +69,11 @@
         "category": "arrows",
         "keywords": ["save", "acquired"]
     },
+    "upload": {
+        "source": "firefly",
+        "category": "arrows",
+        "keywords": ["import", "attach file"]
+    },
     "log-out": {
         "source": "firefly",
         "category": "arrows",
@@ -283,6 +288,11 @@
         "source": "firefly",
         "category": "files",
         "keywords": ["grid", "spreadsheet"]
+    },
+    "grid": {
+        "source": "firefly",
+        "category": "files",
+        "keywords": ["gallery", "tiles", "grid view"]
     },
     "cube": {
         "source": "firefly",

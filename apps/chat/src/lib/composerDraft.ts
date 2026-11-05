@@ -103,7 +103,8 @@ function isStoredChatAttachment(value: unknown): value is StoredChatAttachment {
         typeof file.filename === 'string' &&
         typeof file.mediaType === 'string' &&
         typeof file.size === 'number' &&
-        file.bytes instanceof Uint8Array
+        file.bytes instanceof Uint8Array &&
+        (file.artifactUrl === undefined || typeof file.artifactUrl === 'string')
     );
 }
 
@@ -123,12 +124,13 @@ export async function writeComposerAttachments(key: string, files: readonly Chat
             await runAttachmentRequest('readwrite', (store) => store.delete(key));
             return;
         }
-        const stored: StoredChatAttachment[] = files.map(({ id, filename, mediaType, bytes, size }) => ({
+        const stored: StoredChatAttachment[] = files.map(({ id, filename, mediaType, bytes, size, artifactUrl }) => ({
             id,
             filename,
             mediaType,
             bytes,
             size,
+            ...(artifactUrl ? { artifactUrl } : {}),
         }));
         await runAttachmentRequest('readwrite', (store) => store.put(stored, key));
     } catch {

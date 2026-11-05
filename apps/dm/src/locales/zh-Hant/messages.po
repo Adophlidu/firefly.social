@@ -21,9 +21,6 @@ msgstr[0] "# 票"
 msgid "Checking 1 market"
 msgstr "正在查看 1 個市場"
 
-msgid "Files the AI creates in a sandbox will appear here."
-msgstr "AI 在沙盒中產生的檔案會顯示在這裡。"
-
 msgid "Refunded"
 msgstr "已退款"
 
@@ -1049,9 +1046,6 @@ msgstr "錢包餘額"
 msgid "Payment request"
 msgstr "付款請求"
 
-msgid "Go to chat"
-msgstr "定位到對話"
-
 msgid "Passed"
 msgstr "已通過"
 
@@ -1223,9 +1217,6 @@ msgstr "無法給自己發送打賞。"
 
 msgid "No message requests"
 msgstr "暫無訊息請求"
-
-msgid "Files"
-msgstr "檔案"
 
 msgid "Glob"
 msgstr "Glob"

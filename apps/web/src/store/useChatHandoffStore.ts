@@ -3,11 +3,10 @@ import { create } from 'zustand';
 
 import { createSelectors } from '#/helpers/createSelector.js';
 
-interface ChatHandoff {
-    tool: ClientToolInvocation;
-    prompt?: string;
-    autoSend: boolean;
-}
+type ChatHandoff =
+    | { tool: ClientToolInvocation; prompt?: string; autoSend: boolean }
+    /** A library file from the chat's Artifacts page; the chat iframe validates it. */
+    | { artifact: Record<string, unknown> };
 
 interface ChatHandoffState {
     handoff: ChatHandoff | null;
@@ -17,7 +16,7 @@ interface ChatHandoffState {
 }
 
 /**
- * The entity an "Ask Firefly AI" entry hands to the chat iframe. In-memory on
+ * The entity (or library file) an "Ask Firefly AI" entry hands to the chat iframe. In-memory on
  * purpose: ChatEmbed delivers it on the iframe's `compose-ready`, and a
  * refresh must not send it again.
  */

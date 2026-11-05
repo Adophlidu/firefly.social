@@ -33,8 +33,13 @@ describe('chatFilePreviewKind', () => {
 describe('isChatFilePreviewKind', () => {
     it('accepts only the known kinds', () => {
         expect(isChatFilePreviewKind('pdf')).toBe(true);
-        expect(isChatFilePreviewKind('html')).toBe(false);
+        expect(isChatFilePreviewKind('html')).toBe(true);
+        expect(isChatFilePreviewKind('external')).toBe(false);
         expect(isChatFilePreviewKind(undefined)).toBe(false);
+    });
+
+    it('never classifies an attachment as html; only library artifacts send that kind', () => {
+        expect(chatFilePreviewKind('text/html', 'page.html')).toBe('text');
     });
 });
 

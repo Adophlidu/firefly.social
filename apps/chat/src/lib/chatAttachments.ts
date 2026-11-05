@@ -1,9 +1,11 @@
 import { compressImage } from '@dimensiondev/utils/compressImage';
-import { createDataUrlFilePart, type SendTurnInput } from 'eve/client';
+import type { SendTurnInput } from 'eve/client';
+
+import { artifactContentUrl, isAcceptedArtifactFile, MAX_ARTIFACT_BYTES, uploadArtifact } from '#/lib/artifacts.js';
 
 export const MAX_CHAT_ATTACHMENTS = 10;
-// Applies to the picked file; non-image files go out as-is, base64 in the turn request.
-const MAX_CHAT_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+// Applies to the picked file; non-image files are uploaded to the library as-is.
+const MAX_CHAT_ATTACHMENT_BYTES = MAX_ARTIFACT_BYTES;
 const MAX_CHAT_IMAGE_ENCODED_BYTES = 4 * 1024 * 1024;
 const MAX_CHAT_IMAGE_EDGE = 2048;
 
@@ -46,11 +48,14 @@ export interface ChatAttachmentDraft {
     readonly previewUrl: string;
     readonly bytes: Uint8Array;
     readonly size: number;
+    /** Set when the file is already in the library; the send skips the upload. */
+    readonly artifactUrl?: string;
 }
 
 type ChatAttachmentError =
     | { readonly kind: 'empty'; readonly filename: string }
     | { readonly kind: 'too-large'; readonly filename: string }
+    | { readonly kind: 'unsupported'; readonly filename: string }
     | { readonly kind: 'read-failed'; readonly filename: string };
 
 export type PreparedChatAttachment =
@@ -72,22 +77,37 @@ export function resolveAttachmentMediaType(file: Pick<File, 'name' | 'type'>): s
     return (ext && MIME_BY_EXTENSION[ext]) || 'application/octet-stream';
 }
 
-export function buildAttachmentUserContent(
+type UploadableAttachment = Pick<ChatAttachmentDraft, 'id' | 'bytes' | 'mediaType' | 'filename' | 'artifactUrl'>;
+
+// By draft id, so a send restored after a failure does not upload the same file twice.
+const uploads = new Map<string, Promise<string>>();
+
+/** Uploads the file to the library (once per draft) and resolves to the content URL a file part points at. */
+function uploadChatAttachment(file: UploadableAttachment): Promise<string> {
+    if (file.artifactUrl) return Promise.resolve(file.artifactUrl);
+    const existing = uploads.get(file.id);
+    if (existing) return existing;
+    const blob = new Blob([file.bytes as Uint8Array<ArrayBuffer>], { type: file.mediaType });
+    const pending = uploadArtifact(blob, { filename: file.filename, source: 'chat' }).then((artifact) =>
+        // Pinned, so the message keeps pointing at these bytes after a later version.
+        artifactContentUrl(artifact.artifactId, artifact.latestVersion),
+    );
+    uploads.set(file.id, pending);
+    pending.catch(() => uploads.delete(file.id));
+    return pending;
+}
+
+export async function buildAttachmentUserContent(
     text: string,
-    files: ReadonlyArray<Pick<ChatAttachmentDraft, 'bytes' | 'mediaType' | 'filename'>>,
-): Exclude<SendTurnInput['message'], string | undefined> {
+    files: readonly UploadableAttachment[],
+): Promise<Exclude<SendTurnInput['message'], string | undefined>> {
+    const urls = await Promise.all(files.map(uploadChatAttachment));
     const parts: Exclude<SendTurnInput['message'], string | undefined> = [];
     if (text) parts.push({ type: 'text', text });
 
-    for (const file of files) {
-        parts.push(
-            createDataUrlFilePart({
-                bytes: file.bytes,
-                mediaType: file.mediaType,
-                filename: file.filename,
-            }),
-        );
-    }
+    files.forEach((file, index) => {
+        parts.push({ type: 'file', data: urls[index]!, mediaType: file.mediaType, filename: file.filename });
+    });
 
     return parts;
 }
@@ -100,6 +120,11 @@ export async function prepareChatAttachment(file: File): Promise<PreparedChatAtt
     }
 
     const type = resolveAttachmentMediaType(file);
+    // HEIC is re-encoded as JPEG below, which the library does take.
+    if (!isHeicImageType(type) && !isAcceptedArtifactFile(file.name)) {
+        return { ok: false, error: { kind: 'unsupported', filename: file.name } };
+    }
+
     const compressible = isCompressibleImageType(type);
     try {
         const encoded = compressible

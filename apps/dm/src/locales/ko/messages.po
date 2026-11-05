@@ -21,9 +21,6 @@ msgstr[0] "# 표"
 msgid "Checking 1 market"
 msgstr "마켓 1개 확인 중"
 
-msgid "Files the AI creates in a sandbox will appear here."
-msgstr "AI가 샌드박스에서 만든 파일이 여기에 표시됩니다."
-
 msgid "Refunded"
 msgstr "환불됨"
 
@@ -1049,9 +1046,6 @@ msgstr "지갑 잔액"
 msgid "Payment request"
 msgstr "결제 요청"
 
-msgid "Go to chat"
-msgstr "채팅으로 이동"
-
 msgid "Passed"
 msgstr "통과"
 
@@ -1223,9 +1217,6 @@ msgstr "자신에게는 팁을 보낼 수 없습니다."
 
 msgid "No message requests"
 msgstr "메시지 요청이 없습니다"
-
-msgid "Files"
-msgstr "파일"
 
 msgid "Glob"
 msgstr "Glob"
