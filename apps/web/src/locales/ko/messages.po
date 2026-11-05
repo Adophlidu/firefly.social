@@ -2173,6 +2173,9 @@ msgstr "PDF"
 msgid "Recent"
 msgstr "최근"
 
+msgid "Your chats follow your Firefly account."
+msgstr "채팅은 내 Firefly 계정을 따릅니다."
+
 msgid "Sorry, give edit permission from Orb is necessary to continue."
 msgstr "죄송합니다. 계속하려면 Orb에서 편집 권한을 부여해야 합니다."
 
@@ -3029,6 +3032,9 @@ msgstr "자리를 비운 사이 답변이 완료되면 알려 드립니다."
 
 msgid "Non-contract address."
 msgstr "비컨트랙트 주소입니다."
+
+msgid "Sign in to use Firefly AI"
+msgstr "Firefly AI를 사용하려면 로그인하세요"
 
 msgid "Over"
 msgstr "오버"
@@ -6995,9 +7001,6 @@ msgstr "<0>수령: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{t
 
 msgid "Hide details"
 msgstr "세부 정보 숨기기"
-
-msgid "Log in to use Firefly AI"
-msgstr "Firefly AI를 사용하려면 로그인하세요"
 
 msgid "Sign in to view positions"
 msgstr "포지션을 보려면 로그인하세요"

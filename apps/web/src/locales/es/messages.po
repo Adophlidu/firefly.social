@@ -2185,6 +2185,9 @@ msgstr "PDF"
 msgid "Recent"
 msgstr "Recientes"
 
+msgid "Your chats follow your Firefly account."
+msgstr "Tus chats siguen tu cuenta de Firefly."
+
 msgid "Sorry, give edit permission from Orb is necessary to continue."
 msgstr "Lo sentimos, es necesario otorgar permiso de edición desde Orb para continuar."
 
@@ -3045,6 +3048,9 @@ msgstr "Te avisa cuando termina una respuesta mientras no estás."
 
 msgid "Non-contract address."
 msgstr "Dirección no contractual."
+
+msgid "Sign in to use Firefly AI"
+msgstr "Inicia sesión para usar Firefly AI"
 
 msgid "Over"
 msgstr "Más"
@@ -7035,9 +7041,6 @@ msgstr "<0>Reclamado: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3
 
 msgid "Hide details"
 msgstr "Ocultar detalles"
-
-msgid "Log in to use Firefly AI"
-msgstr "Inicia sesión para usar Firefly AI"
 
 msgid "Sign in to view positions"
 msgstr "Inicia sesión para ver las posiciones"

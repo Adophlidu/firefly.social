@@ -68,35 +68,35 @@ export const ChatRedeemCodeFromUrl = memo(function ChatRedeemCodeFromUrl({ code,
         );
     }
 
-    if (!outcome) {
+    if (outcome?.ok) {
         return (
-            <div role="status" aria-busy className={CHAT_GATE_CARD_CLASS_NAME}>
-                <LoadingIcon size="lg" className="mx-auto text-[#9333ea]" />
-                <p className="mt-4 text-sm font-medium text-second">
-                    <Trans>Redeeming your invite code...</Trans>
+            <div role="dialog" aria-labelledby={titleId} className={CHAT_GATE_CARD_CLASS_NAME}>
+                <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-success/10 text-success">
+                    <CheckCircleIcon width={28} height={28} aria-hidden />
+                </div>
+                <h2 id={titleId} className="mt-4 text-2xl font-bold leading-8 tracking-[-0.6px] text-main">
+                    {outcome.result.alreadyRedeemed ? (
+                        <Trans>Code already redeemed</Trans>
+                    ) : (
+                        <Trans>Invite code redeemed</Trans>
+                    )}
+                </h2>
+                <p className="mx-auto mt-2 max-w-[340px] text-sm font-medium leading-[22.75px] text-second">
+                    <Trans>Firefly AI is ready. Ask about tokens, wallets and on-chain activity.</Trans>
                 </p>
+                <ActionButton className="mt-6" onClick={onDone}>
+                    <Trans>Start chatting</Trans>
+                </ActionButton>
             </div>
         );
     }
 
     return (
-        <div role="dialog" aria-labelledby={titleId} className={CHAT_GATE_CARD_CLASS_NAME}>
-            <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-success/10 text-success">
-                <CheckCircleIcon width={28} height={28} aria-hidden />
-            </div>
-            <h2 id={titleId} className="mt-4 text-2xl font-bold leading-8 tracking-[-0.6px] text-main">
-                {outcome.result.alreadyRedeemed ? (
-                    <Trans>Code already redeemed</Trans>
-                ) : (
-                    <Trans>Invite code redeemed</Trans>
-                )}
-            </h2>
-            <p className="mx-auto mt-2 max-w-[340px] text-sm font-medium leading-[22.75px] text-second">
-                <Trans>Firefly AI is ready. Ask about tokens, wallets and on-chain activity.</Trans>
+        <div role="status" aria-busy className={CHAT_GATE_CARD_CLASS_NAME}>
+            <LoadingIcon size="lg" className="mx-auto text-[#9333ea]" />
+            <p className="mt-4 text-sm font-medium text-second">
+                <Trans>Redeeming your invite code...</Trans>
             </p>
-            <ActionButton className="mt-6" onClick={onDone}>
-                <Trans>Start chatting</Trans>
-            </ActionButton>
         </div>
     );
 });

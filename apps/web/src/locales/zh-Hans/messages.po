@@ -2173,6 +2173,9 @@ msgstr "PDF"
 msgid "Recent"
 msgstr "最近"
 
+msgid "Your chats follow your Firefly account."
+msgstr "你的对话将跟随你的 Firefly 账户。"
+
 msgid "Sorry, give edit permission from Orb is necessary to continue."
 msgstr "抱歉，需通过Orb授予编辑权限方可继续。"
 
@@ -3029,6 +3032,9 @@ msgstr "离开期间回复完成时通知你。"
 
 msgid "Non-contract address."
 msgstr "非合约地址。"
+
+msgid "Sign in to use Firefly AI"
+msgstr "登录以使用 Firefly AI"
 
 msgid "Over"
 msgstr "大"
@@ -6995,9 +7001,6 @@ msgstr "<0>已领取: </0><1>{claim_numbers}/{total_numbers}</1> <2>{0}/{1}</2> 
 
 msgid "Hide details"
 msgstr "隐藏详情"
-
-msgid "Log in to use Firefly AI"
-msgstr "登录以使用 Firefly AI"
 
 msgid "Sign in to view positions"
 msgstr "登录以查看持仓"

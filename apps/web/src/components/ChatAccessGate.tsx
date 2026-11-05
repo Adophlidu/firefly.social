@@ -1,5 +1,6 @@
 'use client';
 
+import { FireflyAiIcon } from '@dimensiondev/icons/FireflyAiIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
@@ -15,6 +16,29 @@ import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { useChatAccess } from '#/hooks/useChatAccess.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
+
+/**
+ * Signed-out `/chat` stays on the page. Opening it must not send the visitor to
+ * `/signup`; the button starts login, the same way messages does.
+ */
+const SignedOutState = memo(function SignedOutState() {
+    return (
+        <div className="flex size-full flex-col items-center justify-center px-6 text-center">
+            <div className="grid size-16 place-items-center rounded-full bg-lightBg text-main">
+                <FireflyAiIcon width={28} height={28} />
+            </div>
+            <h1 className="mt-5 text-xl font-extrabold text-main">
+                <Trans>Sign in to use Firefly AI</Trans>
+            </h1>
+            <p className="mt-2 max-w-sm text-sm leading-6 text-second">
+                <Trans>Your chats follow your Firefly account.</Trans>
+            </p>
+            <ActionButton className="mt-6 w-auto flex-none px-5" onClick={() => openLoginModalWithGuard()}>
+                <Trans>Sign in</Trans>
+            </ActionButton>
+        </div>
+    );
+});
 
 /** Centers a gate dialog over the blurred chat placeholder. */
 function GateOverlay({ children }: { children: ReactNode }) {
@@ -35,7 +59,6 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
     const isPublicShare = pathname.startsWith('/chat/share/');
     const hydrated = usePersistHydrated(useFireflyProfileStore);
     const { isLogin, hasAccess, isLoading } = useChatAccess();
-    const signedOut = hydrated && !isLogin && !isPublicShare;
     // `undefined` until the URL is read; `null` when the link carries no invite code.
     const [urlCode, setUrlCode] = useState<string | null | undefined>(undefined);
 
@@ -49,10 +72,6 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
         }
         setUrlCode(code);
     }, [isPublicShare]);
-
-    useEffect(() => {
-        if (signedOut) openLoginModalWithGuard();
-    }, [signedOut]);
 
     if (isPublicShare) {
         return (
@@ -72,9 +91,17 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
         );
     }
 
+    if (!isLogin) {
+        return (
+            <div className="h-dvh min-h-0 w-full overflow-hidden bg-primaryBottom">
+                <SignedOutState />
+            </div>
+        );
+    }
+
     // An invite link (`/chat?code=XXXXXX`) redeems in its own dialog. Leaving that
     // dialog shows chat, or the grant modal when the account still has no access.
-    if (isLogin && urlCode) {
+    if (urlCode) {
         return (
             <GateOverlay>
                 <ChatRedeemCodeFromUrl code={urlCode} onDone={() => setUrlCode(null)} />
@@ -95,13 +122,7 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
 
     return (
         <GateOverlay>
-            {isLogin ? (
-                <ChatInviteCodeModal />
-            ) : (
-                <ActionButton className="w-auto flex-none px-6" onClick={() => openLoginModalWithGuard()}>
-                    <Trans>Log in to use Firefly AI</Trans>
-                </ActionButton>
-            )}
+            <ChatInviteCodeModal />
         </GateOverlay>
     );
 });
