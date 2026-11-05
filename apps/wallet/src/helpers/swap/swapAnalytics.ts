@@ -20,7 +20,8 @@ export enum WalletTelemetryEventId {
     // wallet transaction events
     WALLET_SEND_SUCCESS = 'Firefly_wallet_send_success',
     WALLET_TRANSACTION_CALL = 'Firefly_wallet_transaction_call',
-    WALLET_TRANSACTION_SUBMIT_SUCCESS = 'Firefly_wallet_transaction_submit_success',
+    // GA4 keeps 40 characters. The previous name was 41, so BigQuery stored it as "...succes".
+    WALLET_TRANSACTION_SUBMIT_SUCCESS = 'Firefly_wallet_txn_submit_success',
 
     // recipient events
     WALLET_SEND_RECIPIENT_SELECT = 'Firefly_wallet_send_recipient_select',

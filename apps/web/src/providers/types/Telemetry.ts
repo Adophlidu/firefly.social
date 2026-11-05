@@ -337,7 +337,8 @@ export enum EventId {
     FIREFLY_WALLET_TRANSACTIONS_TAB_CLICK = 'Firefly_wallet_transactions_tab_click',
     FIREFLY_WALLET_SEND_SUCCESS = 'Firefly_wallet_send_success',
     FIREFLY_WALLET_TRANSACTION_CALL = 'Firefly_wallet_transaction_call',
-    FIREFLY_WALLET_TRANSACTION_SUBMIT_SUCCESS = 'Firefly_wallet_transaction_submit_success',
+    // GA4 keeps 40 characters. The previous name was 41, so BigQuery stored it as "...succes".
+    FIREFLY_WALLET_TRANSACTION_SUBMIT_SUCCESS = 'Firefly_wallet_txn_submit_success',
     FIREFLY_WALLET_SEND_RECIPIENT_SELECT = 'Firefly_wallet_send_recipient_select',
     FIREFLY_WALLET_SEND_RECIPIENT_CHANGE_WALLET_CLICK = 'Firefly_wallet_send_recipient_change_wallet_click',
     FIREFLY_WALLET_SEND_RECIPIENT_WALLET_CHANGE = 'Firefly_wallet_send_recipient_wallet_change',
@@ -346,7 +347,8 @@ export enum EventId {
 
     // polymarket
     PROFILE_POLYMARKET_LINK_CLICK = 'profile_wallet_bets_click',
-    POLYMARKET_EVENT_ADD_TO_FAVORITES_SUCCESS = 'polymarket_event_add_to_favorites_success',
+    // GA4 keeps 40 characters. The previous name was 41, so BigQuery stored it as "...succes".
+    POLYMARKET_EVENT_ADD_TO_FAVORITES_SUCCESS = 'polymarket_event_add_to_favorite_success',
     POLYMARKET_EVENT_OPEN_SUCCESS = 'polymarket_event_open_success',
     OPINION_EVENT_OPEN_SUCCESS = 'opinion_event_open_success',
     POLYMARKET_CATEGORY_VIEW = 'polymarket_category_view',
