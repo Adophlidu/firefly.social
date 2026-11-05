@@ -116,6 +116,9 @@ msgstr "预计强平价格(USDC)"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "助记词等同于最高控制权限，请严格保密。"
 
+msgid "Available to Trade"
+msgstr "可用于交易"
+
 msgid "Enter a valid limit price."
 msgstr "请输入有效的限价。"
 
@@ -576,9 +579,6 @@ msgstr "选择收款方"
 
 msgid "Token categories"
 msgstr "代币类别"
-
-msgid "Available"
-msgstr "可用"
 
 msgid "Connect Wallet"
 msgstr "连接钱包"

@@ -116,6 +116,9 @@ msgstr "Est. Liq. Price(USDC)"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "Your recovery phrase is like a password, keep it secret."
 
+msgid "Available to Trade"
+msgstr "Available to Trade"
+
 msgid "Enter a valid limit price."
 msgstr "Enter a valid limit price."
 
@@ -576,9 +579,6 @@ msgstr "Select Recipient"
 
 msgid "Token categories"
 msgstr "Token categories"
-
-msgid "Available"
-msgstr "Available"
 
 msgid "Connect Wallet"
 msgstr "Connect Wallet"

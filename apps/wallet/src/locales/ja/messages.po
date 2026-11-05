@@ -116,6 +116,9 @@ msgstr "推定強制決済価格(USDC)"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "リカバリーフレーズはパスワードと同じです。絶対に秘密にしてください。"
 
+msgid "Available to Trade"
+msgstr "取引可能額"
+
 msgid "Enter a valid limit price."
 msgstr "有効な指値価格を入力してください。"
 
@@ -576,9 +579,6 @@ msgstr "受取人を選択"
 
 msgid "Token categories"
 msgstr "トークンカテゴリー"
-
-msgid "Available"
-msgstr "利用可能"
 
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"

@@ -45,10 +45,7 @@ import {
 import { getPerpsOrderNotificationResults } from '#/components/Perps/getPerpsOrderNotificationResults.js';
 import { isPerpsReduceOnlyOrderTooLarge } from '#/components/Perps/isPerpsReduceOnlyOrderTooLarge.js';
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '#/components/Perps/orderLiquidationPrice.js';
-import {
-    getPerpsAvailableMarginDisplayValue,
-    getPerpsDirectionalAvailableMargin,
-} from '#/components/Perps/perpsAvailableMargin.js';
+import { getPerpsDirectionalAvailableMargin } from '#/components/Perps/perpsAvailableMargin.js';
 import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
 import { resolvePerpsOrderErrorMessage } from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
 import { resolvePerpsOrderOutcome } from '#/components/Perps/resolvePerpsOrderOutcome.js';
@@ -170,7 +167,6 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const telemetryToken = formatPerpsTelemetryToken(rawCoin, telemetryMaxLeverage);
     const availableToTrade = activeAssetData?.availableToTrade;
     const available = getPerpsDirectionalAvailableMargin(availableToTrade, direction);
-    const availableDisplay = getPerpsAvailableMarginDisplayValue(availableToTrade);
     const orderPrice = orderType === 'market' ? midPrice : limitPrice;
     const estimatedFillPrice =
         orderType === 'limit' ? resolveEstimatedFillPrice({ direction, limitPrice, markPrice }) : orderPrice;
@@ -706,14 +702,14 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
 
                 <div className="mt-2 flex h-6 items-center justify-between text-sm">
                     <span className="text-second">
-                        <Trans>Available</Trans>
+                        <Trans>Available to Trade</Trans>
                     </span>
                     <button
                         type="button"
                         className="flex items-center gap-1 font-medium"
                         onClick={() => void handleOpenDeposit()}
                     >
-                        {availableDisplay === undefined ? '--' : formatPerpsUsdValue(availableDisplay)}{' '}
+                        {available === undefined ? '--' : formatPerpsUsdValue(available)}{' '}
                         <AddCircleIcon className="size-3 text-highlight" />
                     </button>
                 </div>
