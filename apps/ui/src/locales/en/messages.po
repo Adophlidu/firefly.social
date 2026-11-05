@@ -455,6 +455,9 @@ msgstr "View sources"
 msgid "Bash"
 msgstr "Bash"
 
+msgid "Join the conversation on Firefly"
+msgstr "Join the conversation on Firefly"
+
 msgid "Traded"
 msgstr "Traded"
 
@@ -745,6 +748,9 @@ msgstr "Write File"
 
 msgid "Something went wrong."
 msgstr "Something went wrong."
+
+msgid "Connect to Firefly"
+msgstr "Connect to Firefly"
 
 msgid "Get Followers"
 msgstr "Get Followers"
@@ -1108,6 +1114,9 @@ msgstr "Made 1 trade lookup"
 
 msgid "Pending"
 msgstr "Pending"
+
+msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
+msgstr "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
 
 msgid "Remove attachment"
 msgstr "Remove attachment"

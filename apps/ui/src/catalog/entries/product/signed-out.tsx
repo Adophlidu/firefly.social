@@ -4,6 +4,10 @@ import { GetAppQRCodeCard } from '@dimensiondev/ui/signed-out/GetAppQRCodeCard';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { RelevantPeopleCardDemo } from '#/components/catalog/product/signed-out/RelevantPeopleCardDemo.js';
 import { SignInCardDemo } from '#/components/catalog/product/signed-out/SignInCardDemo.js';
+import {
+    ValuePropBannerDemo,
+    ValuePropBannerRevealDemo,
+} from '#/components/catalog/product/signed-out/ValuePropBannerDemo.js';
 
 export const signedOutCategory: CatalogCategory = {
     slug: 'signed-out',
@@ -69,6 +73,37 @@ export const signedOutCategory: CatalogCategory = {
                     usage: `import { RelevantPeopleCardSkeleton } from '@dimensiondev/ui/signed-out/RelevantPeopleCard';
 
 <Suspense fallback={<RelevantPeopleCardSkeleton />}>…</Suspense>`,
+                },
+            ],
+        },
+        {
+            slug: 'value-prop-banner',
+            title: 'Value Prop Banner',
+            description:
+                'Live @dimensiondev/ui/signed-out/ValuePropBanner — the signed-out profile dock, fixed to the bottom of the middle column. A tall fade dissolves the feed into the page color, then the title and value prop sit centered over one full-width "Connect to Firefly" button. The app wires onConnect (apps/web sends the visitor to /signup with the profile as ?next=) and the telemetry.',
+            examples: [
+                {
+                    label: 'Desktop',
+                    render: <ValuePropBannerDemo layout="desktop" />,
+                    usage: `import { ValuePropBanner } from '@dimensiondev/ui/signed-out/ValuePropBanner';
+
+<ValuePropBanner onConnect={goToSignup} />`,
+                },
+                {
+                    label: 'Mobile',
+                    description: 'The same stack at phone width; the title steps down to text-xl below md.',
+                    render: <ValuePropBannerDemo layout="mobile" />,
+                    usage: `<ValuePropBanner onConnect={goToSignup} />`,
+                },
+                {
+                    label: 'Reveal on scroll',
+                    description:
+                        'Scroll the preview. visible slides the banner up and fades it in, and back out when false; it is inert while hidden and skips the motion under prefers-reduced-motion. apps/web turns it on once the page has scrolled 400px and never turns it off for that visit, so scrolling back to the top keeps it. Reload the page to replay the demo.',
+                    render: <ValuePropBannerRevealDemo />,
+                    usage: `const [revealed, setRevealed] = useState(false);
+// one-way: useMotionValueEvent(scrollY, 'change', (y) => { if (y > 400) setRevealed(true); })
+
+<ValuePropBanner visible={revealed} onConnect={goToSignup} />`,
                 },
             ],
         },

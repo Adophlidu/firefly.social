@@ -656,6 +656,9 @@ msgstr "查看来源"
 msgid "Bash"
 msgstr "Bash"
 
+msgid "Join the conversation on Firefly"
+msgstr "在 Firefly 加入讨论"
+
 msgid "Traded"
 msgstr "交易次数"
 
@@ -1091,6 +1094,9 @@ msgstr "写入文件"
 
 msgid "Something went wrong."
 msgstr "出了点问题。"
+
+msgid "Connect to Firefly"
+msgstr "连接 Firefly"
 
 msgid "The transaction Bybit's signers approved, and what it really did."
 msgstr "Bybit 签名人批准的那笔交易，实际做了什么。"
@@ -1728,6 +1734,9 @@ msgstr "Polymarket 这个月赚最多的交易员是谁？"
 
 msgid "Check Aave's TVL"
 msgstr "查看 Aave 的 TVL"
+
+msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
+msgstr "Firefly 将 Farcaster、Lens、Bluesky 和 X 汇聚到同一个信息流，还能管理你的钱包。"
 
 msgid "Research Infinity Ground"
 msgstr "研究 Infinity Ground"

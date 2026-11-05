@@ -541,6 +541,9 @@ msgstr "ソースを表示"
 msgid "Bash"
 msgstr "Bash"
 
+msgid "Join the conversation on Firefly"
+msgstr "Firefly で会話に参加しよう"
+
 msgid "Traded"
 msgstr "取引数"
 
@@ -879,6 +882,9 @@ msgstr "ファイルを書き込み"
 
 msgid "Something went wrong."
 msgstr "問題が発生しました。"
+
+msgid "Connect to Firefly"
+msgstr "Firefly に接続"
 
 msgid "Get Followers"
 msgstr "フォロワーを取得"
@@ -1325,6 +1331,9 @@ msgstr "ステータス"
 
 msgid "Pending"
 msgstr "保留中"
+
+msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
+msgstr "Firefly は Farcaster、Lens、Bluesky、X をひとつのフィードにまとめ、ウォレットも一緒に管理できます。"
 
 msgid "Remove attachment"
 msgstr "添付ファイルを削除"

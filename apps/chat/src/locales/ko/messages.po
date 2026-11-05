@@ -656,6 +656,9 @@ msgstr "출처 보기"
 msgid "Bash"
 msgstr "Bash"
 
+msgid "Join the conversation on Firefly"
+msgstr "Firefly에서 대화에 참여하세요"
+
 msgid "Traded"
 msgstr "거래 횟수"
 
@@ -1091,6 +1094,9 @@ msgstr "파일 쓰기"
 
 msgid "Something went wrong."
 msgstr "문제가 발생했습니다."
+
+msgid "Connect to Firefly"
+msgstr "Firefly에 연결"
 
 msgid "The transaction Bybit's signers approved, and what it really did."
 msgstr "Bybit 서명자들이 승인한 트랜잭션과 그 실제 동작."
@@ -1728,6 +1734,9 @@ msgstr "이번 달 Polymarket에서 가장 많이 번 트레이더는 누구인�
 
 msgid "Check Aave's TVL"
 msgstr "Aave TVL 확인"
+
+msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
+msgstr "Firefly는 Farcaster, Lens, Bluesky, X를 하나의 피드로 모으고 지갑까지 함께 관리합니다."
 
 msgid "Research Infinity Ground"
 msgstr "Infinity Ground 알아보기"

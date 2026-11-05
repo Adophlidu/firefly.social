@@ -2509,6 +2509,9 @@ msgstr "ホワイトリスト機能"
 msgid "Enter an invite code to add more AI usage."
 msgstr "招待コードを入力して AI の使用量を追加します。"
 
+msgid "Join the conversation on Firefly"
+msgstr "Firefly で会話に参加しよう"
+
 msgid "Traded"
 msgstr "取引数"
 
@@ -4278,6 +4281,9 @@ msgstr[0] "コメント"
 
 msgid "Something went wrong."
 msgstr "問題が発生しました。"
+
+msgid "Connect to Firefly"
+msgstr "Firefly に接続"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "Snapshot がブックマークに追加されました"
@@ -6767,6 +6773,9 @@ msgstr "入力 {input} · 出力 {output} · キャッシュ {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "マルチデバイスログインがオフになり、以前のセッションはすべてクリアされました。"
+
+msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
+msgstr "Firefly は Farcaster、Lens、Bluesky、X をひとつのフィードにまとめ、ウォレットも一緒に管理できます。"
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id

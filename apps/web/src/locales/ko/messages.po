@@ -2509,6 +2509,9 @@ msgstr "화이트리스트 기능"
 msgid "Enter an invite code to add more AI usage."
 msgstr "초대 코드를 입력해 AI 사용량을 늘리세요."
 
+msgid "Join the conversation on Firefly"
+msgstr "Firefly에서 대화에 참여하세요"
+
 msgid "Traded"
 msgstr "거래 횟수"
 
@@ -4278,6 +4281,9 @@ msgstr[0] "댓글"
 
 msgid "Something went wrong."
 msgstr "문제가 발생했습니다."
+
+msgid "Connect to Firefly"
+msgstr "Firefly에 연결"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "스냅샷이 북마크에 추가되었습니다"
@@ -6767,6 +6773,9 @@ msgstr "입력 {input} · 출력 {output} · 캐시 {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "다중 기기 로그인이 꺼졌으며 이전 세션이 모두 삭제되었습니다."
+
+msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
+msgstr "Firefly는 Farcaster, Lens, Bluesky, X를 하나의 피드로 모으고 지갑까지 함께 관리합니다."
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id

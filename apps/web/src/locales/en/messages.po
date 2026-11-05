@@ -2521,6 +2521,9 @@ msgstr "Whitelist function"
 msgid "Enter an invite code to add more AI usage."
 msgstr "Enter an invite code to add more AI usage."
 
+msgid "Join the conversation on Firefly"
+msgstr "Join the conversation on Firefly"
+
 msgid "Traded"
 msgstr "Traded"
 
@@ -4304,6 +4307,9 @@ msgstr[1] "comments"
 
 msgid "Something went wrong."
 msgstr "Something went wrong."
+
+msgid "Connect to Firefly"
+msgstr "Connect to Firefly"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "Snapshot added to your Bookmarks"
@@ -6806,6 +6812,9 @@ msgstr "Input {input} · Output {output} · Cached {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "Multi-device login is now turned off and all previously sessions are cleared."
+
+msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
+msgstr "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id

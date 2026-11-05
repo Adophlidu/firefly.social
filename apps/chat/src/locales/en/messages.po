@@ -660,6 +660,9 @@ msgstr "View sources"
 msgid "Bash"
 msgstr "Bash"
 
+msgid "Join the conversation on Firefly"
+msgstr "Join the conversation on Firefly"
+
 msgid "Traded"
 msgstr "Traded"
 
@@ -1101,6 +1104,9 @@ msgstr "Write File"
 
 msgid "Something went wrong."
 msgstr "Something went wrong."
+
+msgid "Connect to Firefly"
+msgstr "Connect to Firefly"
 
 msgid "The transaction Bybit's signers approved, and what it really did."
 msgstr "The transaction Bybit's signers approved, and what it really did."
@@ -1741,6 +1747,9 @@ msgstr "Which traders have made the most on Polymarket this month?"
 
 msgid "Check Aave's TVL"
 msgstr "Check Aave's TVL"
+
+msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
+msgstr "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
 
 msgid "Research Infinity Ground"
 msgstr "Research Infinity Ground"

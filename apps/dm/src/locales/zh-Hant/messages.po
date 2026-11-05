@@ -541,6 +541,9 @@ msgstr "查看來源"
 msgid "Bash"
 msgstr "Bash"
 
+msgid "Join the conversation on Firefly"
+msgstr "在 Firefly 加入討論"
+
 msgid "Traded"
 msgstr "交易次數"
 
@@ -879,6 +882,9 @@ msgstr "寫入檔案"
 
 msgid "Something went wrong."
 msgstr "出了點問題。"
+
+msgid "Connect to Firefly"
+msgstr "連接 Firefly"
 
 msgid "Get Followers"
 msgstr "取得追蹤者"
@@ -1325,6 +1331,9 @@ msgstr "狀態"
 
 msgid "Pending"
 msgstr "待定中"
+
+msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
+msgstr "Firefly 將 Farcaster、Lens、Bluesky 和 X 匯聚到同一個資訊流，還能管理你的錢包。"
 
 msgid "Remove attachment"
 msgstr "移除附件"

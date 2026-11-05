@@ -82,6 +82,10 @@ export enum EventId {
     SHARE_ICON_CLICK = 'share_icon_click',
     CHAT_ENTRY_CLICK = 'chat_entry_click',
 
+    // signed-out profile banner
+    PROFILE_SIGNUP_BANNER_EXPOSE = 'profile_signup_banner_expose',
+    PROFILE_SIGNUP_BANNER_CLICK = 'profile_signup_banner_click',
+
     // poll
     CREATE_ORB_POLL_SUCCESS = 'orb_poll_create_success',
     CREATE_X_POLL_SUCCESS = 'x_poll_create_success',
@@ -684,6 +688,21 @@ export interface Events extends Record<EventId, Event> {
             tool: string;
             /** Preset index, or `custom` for "Ask anything". */
             preset: string;
+        };
+    };
+    [EventId.PROFILE_SIGNUP_BANNER_EXPOSE]: {
+        type: EventType.Access;
+        parameters: {
+            /** The primary CTA shown: `signup` on desktop, `download` on mobile. */
+            cta: 'signup';
+            profile_source: string;
+        };
+    };
+    [EventId.PROFILE_SIGNUP_BANNER_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            cta: 'signup';
+            profile_source: string;
         };
     };
     [EventId.SHARE_ICON_CLICK]: {

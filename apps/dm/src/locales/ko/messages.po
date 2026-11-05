@@ -541,6 +541,9 @@ msgstr "출처 보기"
 msgid "Bash"
 msgstr "Bash"
 
+msgid "Join the conversation on Firefly"
+msgstr "Firefly에서 대화에 참여하세요"
+
 msgid "Traded"
 msgstr "거래 횟수"
 
@@ -879,6 +882,9 @@ msgstr "파일 쓰기"
 
 msgid "Something went wrong."
 msgstr "문제가 발생했습니다."
+
+msgid "Connect to Firefly"
+msgstr "Firefly에 연결"
 
 msgid "Get Followers"
 msgstr "팔로워 가져오기"
@@ -1325,6 +1331,9 @@ msgstr "상태"
 
 msgid "Pending"
 msgstr "대기 중"
+
+msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
+msgstr "Firefly는 Farcaster, Lens, Bluesky, X를 하나의 피드로 모으고 지갑까지 함께 관리합니다."
 
 msgid "Remove attachment"
 msgstr "첨부파일 제거"

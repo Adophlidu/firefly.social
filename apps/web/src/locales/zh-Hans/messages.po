@@ -2509,6 +2509,9 @@ msgstr "白名单功能"
 msgid "Enter an invite code to add more AI usage."
 msgstr "输入邀请码以增加 AI 用量。"
 
+msgid "Join the conversation on Firefly"
+msgstr "在 Firefly 加入讨论"
+
 msgid "Traded"
 msgstr "交易次数"
 
@@ -4278,6 +4281,9 @@ msgstr[0] "评论"
 
 msgid "Something went wrong."
 msgstr "哎呀，出问题了。"
+
+msgid "Connect to Firefly"
+msgstr "连接 Firefly"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "提案已添加到收藏夹"
@@ -6767,6 +6773,9 @@ msgstr "输入 {input} · 输出 {output} · 缓存 {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "多设备登录功能已关闭，将清除所有已加密的登录授权。"
+
+msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
+msgstr "Firefly 将 Farcaster、Lens、Bluesky 和 X 汇聚到同一个信息流，还能管理你的钱包。"
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id
