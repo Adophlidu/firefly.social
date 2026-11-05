@@ -871,6 +871,9 @@ msgstr "Nickname"
 msgid "MAX"
 msgstr "MAX"
 
+msgid "Shown on your profile. Up to 20 characters."
+msgstr "Shown on your profile. Up to 20 characters."
+
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "You can save the failed parts of posts and send them later from your Drafts."
 
@@ -6980,6 +6983,9 @@ msgstr "Hide details"
 
 msgid "Log in to use Firefly AI"
 msgstr "Log in to use Firefly AI"
+
+msgid "Sign in to view positions"
+msgstr "Sign in to view positions"
 
 msgid "Comment on X once"
 msgstr "Comment on X once"

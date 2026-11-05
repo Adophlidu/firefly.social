@@ -865,6 +865,9 @@ msgstr "昵称"
 msgid "MAX"
 msgstr "最大"
 
+msgid "Shown on your profile. Up to 20 characters."
+msgstr "将显示在你的个人主页上，最多 20 个字符。"
+
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "你可以先保存发布失败的帖子，稍后在草稿箱发布。"
 
@@ -6941,6 +6944,9 @@ msgstr "隐藏详情"
 
 msgid "Log in to use Firefly AI"
 msgstr "登录以使用 Firefly AI"
+
+msgid "Sign in to view positions"
+msgstr "登录以查看持仓"
 
 msgid "Comment on X once"
 msgstr "在 X 上评论一次"

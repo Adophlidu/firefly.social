@@ -865,6 +865,9 @@ msgstr "ニックネーム"
 msgid "MAX"
 msgstr "最大"
 
+msgid "Shown on your profile. Up to 20 characters."
+msgstr "プロフィールに表示されます。20文字以内。"
+
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "投稿に失敗した部分を下書きに保存して、後から送信できます。"
 
@@ -6941,6 +6944,9 @@ msgstr "詳細を非表示"
 
 msgid "Log in to use Firefly AI"
 msgstr "Firefly AI を使うにはログインしてください"
+
+msgid "Sign in to view positions"
+msgstr "ポジションを表示するにはサインインしてください"
 
 msgid "Comment on X once"
 msgstr "Xに一度コメントする"

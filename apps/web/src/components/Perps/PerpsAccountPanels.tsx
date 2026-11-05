@@ -61,6 +61,7 @@ import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 
 interface Props {
     address?: PerpsAddress;
@@ -1769,6 +1770,8 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
     onModifyOrder,
     onSelectMarket,
 }: Props) {
+    const isLoginFirefly = useIsLoginFirefly();
+
     if (address)
         return (
             <AuthenticatedPanels
@@ -1825,7 +1828,11 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
                     className="font-semibold text-highlight"
                     onClick={() => onIntent({ kind: 'account' })}
                 >
-                    <Trans>Connect your wallet to view positions</Trans>
+                    {isLoginFirefly ? (
+                        <Trans>Connect your wallet to view positions</Trans>
+                    ) : (
+                        <Trans>Sign in to view positions</Trans>
+                    )}
                 </button>
             </EmptyState>
         </section>

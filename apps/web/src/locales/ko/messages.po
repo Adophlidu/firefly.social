@@ -865,6 +865,9 @@ msgstr "닉네임"
 msgid "MAX"
 msgstr "최대"
 
+msgid "Shown on your profile. Up to 20 characters."
+msgstr "프로필에 표시됩니다. 최대 20자."
+
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "게시에 실패한 부분을 저장하고 나중에 임시 보관함에서 발송할 수 있습니다."
 
@@ -6941,6 +6944,9 @@ msgstr "세부 정보 숨기기"
 
 msgid "Log in to use Firefly AI"
 msgstr "Firefly AI를 사용하려면 로그인하세요"
+
+msgid "Sign in to view positions"
+msgstr "포지션을 보려면 로그인하세요"
 
 msgid "Comment on X once"
 msgstr "X에 한 번 댓글 달기"

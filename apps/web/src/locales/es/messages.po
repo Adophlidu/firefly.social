@@ -872,6 +872,9 @@ msgstr "Apodo"
 msgid "MAX"
 msgstr "MÁX"
 
+msgid "Shown on your profile. Up to 20 characters."
+msgstr "Se muestra en tu perfil. Hasta 20 caracteres."
+
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "Puedes guardar las partes fallidas de las publicaciones y enviarlas más tarde desde tus Borradores."
 
@@ -6981,6 +6984,9 @@ msgstr "Ocultar detalles"
 
 msgid "Log in to use Firefly AI"
 msgstr "Inicia sesión para usar Firefly AI"
+
+msgid "Sign in to view positions"
+msgstr "Inicia sesión para ver las posiciones"
 
 msgid "Comment on X once"
 msgstr "Comentar una vez en X"

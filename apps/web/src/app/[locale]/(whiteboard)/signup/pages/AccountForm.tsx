@@ -174,7 +174,14 @@ export function AccountForm({ onBack, onCompleted }: AccountFormProps) {
                                     autoComplete="off"
                                     spellCheck="false"
                                 />
-                                <p className="mt-2 h-4 text-xs font-medium text-danger">{nicknameError}</p>
+                                <p
+                                    className={cn(
+                                        'mt-2 h-4 text-xs font-medium',
+                                        nicknameError ? 'text-danger' : 'text-[#6b6b6b]',
+                                    )}
+                                >
+                                    {nicknameError ?? <Trans>Shown on your profile. Up to 20 characters.</Trans>}
+                                </p>
                             </div>
                         </div>
                         <div className="mt-2 w-full text-center md:mt-0">
