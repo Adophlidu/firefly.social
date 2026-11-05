@@ -42,7 +42,7 @@ interface FireflyAppQrLoginProps {
     enabled?: boolean;
     /** QR code size in px; the framed variant adds 24px around it */
     size?: number;
-    /** framed: white card with a shadow (the login modal); bare: the QR code alone with the Firefly logo in the middle (Figma /signup) */
+    /** framed: bordered card (the login modal). Light mode is black modules on white; dark mode flips to white on black. bare: the QR code alone with the Firefly logo in the middle (Figma /signup) */
     variant?: 'framed' | 'bare';
     /** on mobile web, open the app as soon as the link is ready instead of showing a button */
     autoOpenApp?: boolean;
@@ -156,7 +156,7 @@ export const FireflyAppQrLogin = memo(function FireflyAppQrLogin({
                 <ClickableButton
                     className={cn(
                         'relative flex items-center justify-center',
-                        bare ? '' : 'rounded-2xl bg-white shadow-primary',
+                        bare ? '' : 'rounded-2xl border border-line bg-white text-black dark:bg-black dark:text-white',
                     )}
                     style={{ width: frameSize, height: frameSize }}
                     aria-label="Refresh QR code"
@@ -172,6 +172,9 @@ export const FireflyAppQrLogin = memo(function FireflyAppQrLogin({
                             size={size}
                             // the logo covers ~6% of the bare code; M-level correction tolerates 15%
                             level={bare ? 'M' : 'L'}
+                            // signup stays black-on-white; the modal follows the text color so dark mode inverts
+                            bgColor={bare ? '#FFFFFF' : 'transparent'}
+                            fgColor={bare ? '#000000' : 'currentColor'}
                             className={cn({
                                 'blur-md': isInvalid,
                             })}
@@ -187,7 +190,12 @@ export const FireflyAppQrLogin = memo(function FireflyAppQrLogin({
                         </span>
                     ) : null}
                     {loading ? (
-                        <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-xs text-black">
+                        <div
+                            className={cn(
+                                'absolute inset-0 flex flex-col items-center justify-center text-center text-xs',
+                                bare ? 'text-black' : 'text-current',
+                            )}
+                        >
                             {isSigning ? (
                                 <span className="mb-2">
                                     <Trans>Signing in...</Trans>
