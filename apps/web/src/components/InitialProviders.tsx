@@ -1,11 +1,13 @@
 'use client';
 
-import { SessionType } from '@dimensiondev/enums';
+import { PageRoute, SessionType } from '@dimensiondev/enums';
 import { clearChunkReloadGuard, initGlobalErrorHandlers } from '@dimensiondev/exception-tracker';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
 import { bom } from '@dimensiondev/utils/bom';
 import { cn } from '@dimensiondev/utils/cn';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
+import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import {
     applyDocumentThemeClass,
     readThemeSources,
@@ -78,11 +80,6 @@ export const InitialProviders = memo(function Providers(props: { children: React
         }
     }, []);
 
-    const isLogin = useIsLoginFirefly();
-    useEffect(() => {
-        if (isLogin) setupFirebaseFcmConnection();
-    }, [isLogin]);
-
     const handledSharerId = useRef<string | null>(null);
     useEffect(() => {
         const sid = new URLSearchParams(bom.location?.search ?? '').get('sid');
@@ -136,6 +133,13 @@ export const InitialProviders = memo(function Providers(props: { children: React
             };
         });
     }, [pathname]);
+
+    const isLogin = useIsLoginFirefly();
+    // Signup creates the session before its profile steps; ask for notifications once the user leaves it.
+    const isSignup = isRoutePathname(stripLocalePathname(pathname), PageRoute.Signup);
+    useEffect(() => {
+        if (isLogin && !isSignup) setupFirebaseFcmConnection();
+    }, [isLogin, isSignup]);
 
     const isMedium = useIsMedium();
 
