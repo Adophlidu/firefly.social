@@ -5061,6 +5061,9 @@ msgstr "<0>予測しました</0><1><2/> で ${0} の価値</1>"
 msgid "If order B is filled, cancel order C"
 msgstr "注文 B が約定した場合、注文 C をキャンセル"
 
+msgid "Linked to your Firefly account. Sign in again to use it here."
+msgstr "Firefly アカウントに連携済みです。ここで使うには再度サインインしてください。"
+
 msgid "[Poll]"
 msgstr "[アンケート]"
 

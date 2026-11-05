@@ -5061,6 +5061,9 @@ msgstr "<2/>에서 <1>${0} 상당의</1> <0>예측을 함</0>"
 msgid "If order B is filled, cancel order C"
 msgstr "주문 B가 체결되면 주문 C 취소"
 
+msgid "Linked to your Firefly account. Sign in again to use it here."
+msgstr "Firefly 계정에 연결되어 있습니다. 여기서 사용하려면 다시 로그인하세요."
+
 msgid "[Poll]"
 msgstr "[투표]"
 

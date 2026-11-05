@@ -5061,6 +5061,9 @@ msgstr "<0>已買入</0><1>價值 ${0} 的預測份額（經由 <2/>）</1>"
 msgid "If order B is filled, cancel order C"
 msgstr "如果訂單 B 成交，取消訂單 C"
 
+msgid "Linked to your Firefly account. Sign in again to use it here."
+msgstr "已連結到你的 Firefly 帳號。重新登入後即可在此使用。"
+
 msgid "[Poll]"
 msgstr "[投票]"
 

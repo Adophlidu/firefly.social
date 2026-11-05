@@ -212,8 +212,14 @@ export const CurrentProfilesCard = memo<CurrentProfilesCardProps>(function Curre
                     onClick={() => onClick(source)}
                 >
                     <AvatarGroup profiles={connectedProfiles} AvatarProps={{ className: 'size-5', size: 20 }} />
-                    <span className="text-sm font-normal text-second">
-                        <Trans>Reauthorize connected account</Trans>
+                    <span className="flex min-w-0 flex-col items-start text-left">
+                        <span className="text-sm font-normal text-second">
+                            <Trans>Reauthorize connected account</Trans>
+                        </span>
+                        {/* These accounts are linked to the Firefly account but have no session in this browser. */}
+                        <span className="text-xs text-third">
+                            <Trans>Linked to your Firefly account. Sign in again to use it here.</Trans>
+                        </span>
                     </span>
                 </ClickableArea>
             ) : null}

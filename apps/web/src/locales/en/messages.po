@@ -5091,6 +5091,9 @@ msgstr "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
 msgid "If order B is filled, cancel order C"
 msgstr "If order B is filled, cancel order C"
 
+msgid "Linked to your Firefly account. Sign in again to use it here."
+msgstr "Linked to your Firefly account. Sign in again to use it here."
+
 msgid "[Poll]"
 msgstr "[Poll]"
 
