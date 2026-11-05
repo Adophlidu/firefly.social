@@ -1,9 +1,10 @@
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { memo, type ReactNode, useMemo } from 'react';
+import { memo, type ReactNode, useEffect, useMemo } from 'react';
 
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { consumePendingFollow, savePendingFollow } from '#/helpers/pendingFollow.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useToggleFollow } from '#/hooks/useToggleFollow.js';
 import { useWatchProfileFollowStatus } from '#/hooks/useWatchProfileFollowStatus.js';
@@ -33,6 +34,12 @@ export const ToggleFollowButton = memo(function ToggleFollowButton({
         },
     });
 
+    // Complete a Follow clicked while signed out, once the visitor is signed in to this source.
+    useEffect(() => {
+        if (!isLogin || following || !profile.profileId) return;
+        if (consumePendingFollow(profile.source, profile.profileId)) toggleFollow.mutate();
+    }, [isLogin, following, profile.source, profile.profileId, toggleFollow]);
+
     const isMyTwitterProfilePending = useTwitterProfileStore((state) => state.status === AsyncStatus.Pending);
 
     const showSuperFollow = false;
@@ -56,6 +63,7 @@ export const ToggleFollowButton = memo(function ToggleFollowButton({
                     return;
                 }
                 if (!isLogin) {
+                    if (!following && profile.profileId) savePendingFollow(profile.source, profile.profileId);
                     openLoginModalWithGuard({ source: profile.source });
                     return;
                 }
