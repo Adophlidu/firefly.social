@@ -140,6 +140,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         pending: null,
     });
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const filesRef = useRef<HTMLDivElement>(null);
     const sentinelRef = useRef<HTMLDivElement>(null);
 
     // Before paint, so the post-hydration frame is already the saved layout.
@@ -161,10 +162,14 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
 
     useEffect(() => {
         const sentinel = sentinelRef.current;
-        if (!sentinel || !hasMore) return;
-        const observer = new IntersectionObserver((entries) => {
-            if (entries.some((entry) => entry.isIntersecting)) loadMore();
-        });
+        const root = filesRef.current;
+        if (!sentinel || !root || !hasMore) return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) loadMore();
+            },
+            { root },
+        );
         observer.observe(sentinel);
         return () => observer.disconnect();
     }, [hasMore, loadMore]);
@@ -449,104 +454,118 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
     const pendingDialog = dialog.pending;
 
     return (
-        <div className="h-dvh w-full overflow-y-auto bg-primaryBottom">
-            <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 md:px-8 md:py-10">
-                <header className="flex items-center gap-2">
-                    <IconButton icon={ArrowLeftIcon} label={t`Back to chat`} className="text-main" onClick={goToChat} />
-                    <h1 className="min-w-0 flex-1 truncate text-2xl font-bold text-main">
-                        <Trans>Artifacts</Trans>
-                    </h1>
-                    <ActionButton
-                        size="sm"
-                        className="w-auto flex-none gap-1.5 px-3"
-                        onClick={() => fileInputRef.current?.click()}
-                    >
-                        <UploadIcon className="size-4" />
-                        <Trans>Upload</Trans>
-                    </ActionButton>
-                    <input
-                        ref={fileInputRef}
-                        type="file"
-                        multiple
-                        accept={ARTIFACT_ACCEPT}
-                        className="hidden"
-                        onChange={handleFiles}
-                    />
-                </header>
-
-                <div className="flex flex-col gap-3 md:flex-row md:items-center">
-                    <Tabs value={tab} onChange={setTab} variant="subtle">
-                        <Tab value="yours">
-                            <Trans>Yours</Trans>
-                        </Tab>
-                        <Tab value="shared">
-                            <Trans>Shared with you</Trans>
-                        </Tab>
-                    </Tabs>
-                    <div className="flex items-center gap-2 md:ml-auto">
-                        <div className="flex h-9 min-w-0 flex-1 items-center rounded-full bg-lightBg pl-3 pr-1 md:w-64 md:flex-none">
-                            <SearchIcon className="size-4 shrink-0 text-second" />
-                            <SearchInput
-                                value={query}
-                                disabled={tab !== 'yours'}
-                                placeholder={t`Search files`}
-                                className="h-9 pl-2 text-medium text-main"
-                                onChange={(event) => setQuery(event.currentTarget.value)}
-                                onClear={() => setQuery('')}
-                            />
-                        </div>
-                        <MoreActionMenu
-                            tooltip={t`Sort by`}
-                            buttonClassName="h-9 gap-1.5 rounded-full px-3 text-medium font-bold text-main hover:bg-lightBg"
-                            button={
-                                <>
-                                    <SortIcon className="size-4" />
-                                    <span className="max-sm:sr-only">{sortLabel}</span>
-                                </>
-                            }
+        <div className="flex h-dvh w-full flex-col overflow-hidden bg-primaryBottom">
+            <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col">
+                <div className="flex shrink-0 flex-col gap-6 px-4 pt-6 md:px-8 md:pt-10">
+                    <header className="flex items-center gap-2">
+                        <IconButton
+                            icon={ArrowLeftIcon}
+                            label={t`Back to chat`}
+                            className="text-main"
+                            onClick={goToChat}
+                        />
+                        <h1 className="min-w-0 flex-1 truncate text-2xl font-bold text-main">
+                            <Trans>Artifacts</Trans>
+                        </h1>
+                        <ActionButton
+                            size="sm"
+                            className="w-auto flex-none gap-1.5 px-3"
+                            onClick={() => fileInputRef.current?.click()}
                         >
-                            <MenuGroup dense className="mt-1 min-w-40">
-                                {sortOptions.map((option) => (
-                                    <MenuOptionItem
-                                        key={option.value}
-                                        title={option.label}
-                                        selected={option.value === sort}
-                                        onSelect={() => changeSort(option.value)}
+                            <UploadIcon className="size-4" />
+                            <Trans>Upload</Trans>
+                        </ActionButton>
+                        <input
+                            ref={fileInputRef}
+                            type="file"
+                            multiple
+                            accept={ARTIFACT_ACCEPT}
+                            className="hidden"
+                            onChange={handleFiles}
+                        />
+                    </header>
+
+                    <div className="flex flex-col gap-3 md:flex-row md:items-center">
+                        <Tabs value={tab} onChange={setTab} variant="subtle">
+                            <Tab value="yours">
+                                <Trans>Yours</Trans>
+                            </Tab>
+                            <Tab value="shared">
+                                <Trans>Shared with you</Trans>
+                            </Tab>
+                        </Tabs>
+                        <div className="flex items-center gap-2 md:ml-auto">
+                            <div className="flex h-9 min-w-0 flex-1 items-center rounded-full bg-lightBg pl-3 pr-1 md:w-64 md:flex-none">
+                                <SearchIcon className="size-4 shrink-0 text-second" />
+                                <SearchInput
+                                    value={query}
+                                    disabled={tab !== 'yours'}
+                                    placeholder={t`Search files`}
+                                    className="h-9 pl-2 text-medium text-main"
+                                    onChange={(event) => setQuery(event.currentTarget.value)}
+                                    onClear={() => setQuery('')}
+                                />
+                            </div>
+                            <MoreActionMenu
+                                tooltip={t`Sort by`}
+                                buttonClassName="h-9 gap-1.5 rounded-full px-3 text-medium font-bold text-main hover:bg-lightBg"
+                                button={
+                                    <>
+                                        <SortIcon className="size-4" />
+                                        <span className="max-sm:sr-only">{sortLabel}</span>
+                                    </>
+                                }
+                            >
+                                <MenuGroup dense className="mt-1 min-w-40">
+                                    {sortOptions.map((option) => (
+                                        <MenuOptionItem
+                                            key={option.value}
+                                            title={option.label}
+                                            selected={option.value === sort}
+                                            onSelect={() => changeSort(option.value)}
+                                        />
+                                    ))}
+                                </MenuGroup>
+                            </MoreActionMenu>
+                            {viewReady ? (
+                                <IconButton
+                                    icon={view === 'grid' ? MenuIcon : GridIcon}
+                                    label={view === 'grid' ? t`List view` : t`Grid view`}
+                                    className="text-main"
+                                    onClick={() => changeView(view === 'grid' ? 'list' : 'grid')}
+                                />
+                            ) : (
+                                <>
+                                    <IconButton
+                                        icon={MenuIcon}
+                                        label={t`List view`}
+                                        className="text-main"
+                                        data-artifact-toggle="grid"
+                                        onClick={() => changeView('list')}
                                     />
-                                ))}
-                            </MenuGroup>
-                        </MoreActionMenu>
-                        {viewReady ? (
-                            <IconButton
-                                icon={view === 'grid' ? MenuIcon : GridIcon}
-                                label={view === 'grid' ? t`List view` : t`Grid view`}
-                                className="text-main"
-                                onClick={() => changeView(view === 'grid' ? 'list' : 'grid')}
-                            />
-                        ) : (
-                            <>
-                                <IconButton
-                                    icon={MenuIcon}
-                                    label={t`List view`}
-                                    className="text-main"
-                                    data-artifact-toggle="grid"
-                                    onClick={() => changeView('list')}
-                                />
-                                <IconButton
-                                    icon={GridIcon}
-                                    label={t`Grid view`}
-                                    className="text-main"
-                                    data-artifact-toggle="list"
-                                    onClick={() => changeView('grid')}
-                                />
-                            </>
-                        )}
+                                    <IconButton
+                                        icon={GridIcon}
+                                        label={t`Grid view`}
+                                        className="text-main"
+                                        data-artifact-toggle="list"
+                                        onClick={() => changeView('grid')}
+                                    />
+                                </>
+                            )}
+                        </div>
                     </div>
                 </div>
 
-                <section aria-label={t`Files`} className="flex flex-col gap-4">
-                    <ArtifactUploadList jobs={uploads} />
-                    {renderBody()}
+                <section aria-label={t`Files`} className="flex min-h-0 flex-1 flex-col pt-6">
+                    <div
+                        ref={filesRef}
+                        className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pb-6 md:px-8 md:pb-10"
+                    >
+                        <div className="flex flex-col gap-4">
+                            <ArtifactUploadList jobs={uploads} />
+                            {renderBody()}
+                        </div>
+                    </div>
                 </section>
             </div>
             {isDragging ? (
