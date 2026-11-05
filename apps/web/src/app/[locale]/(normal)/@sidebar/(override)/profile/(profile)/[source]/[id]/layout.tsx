@@ -8,7 +8,7 @@ import { ProfileRightSidebar } from '#/components/ProfileRightSidebar/ProfileRig
 type Props = LayoutProps<{ source: string; id: string }>;
 
 // Shared by the profile page and its category tabs so the aside persists across tab switches.
-// The relation pages (/relation/[category]) have no match here and keep the default aside.
+// The relation pages (/relation/[category]) have no match here; they have their own page under (relation).
 export default function Layout({ children, params }: Props) {
     return (
         <>

@@ -12,7 +12,6 @@ import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { FireflyAccountInfo } from '#/components/Profile/FireflyAccountInfo.js';
 import { ProfileInfoCard } from '#/components/Profile/ProfileInfoCard.js';
 import { ProfileSourceTabs } from '#/components/Profile/ProfileSourceTabs/index.js';
-import { SignedOutProfileBanner } from '#/components/Profile/SignedOutProfileBanner.js';
 import { SuspendedAccountFallback } from '#/components/SuspendedAccountFallback.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { ProfileContextProvider } from '#/contexts/ProfileContext.js';
@@ -72,8 +71,6 @@ const ProfileScaffold = memo(function ProfileScaffold({
             socialProfile={contextProfile}
             enableProfileRefresh={enableProfileRefresh}
         >
-            {/* Leads the column on purpose: the dock sticks from here to the bottom of the column. */}
-            <SignedOutProfileBanner source={source} />
             <ProfileHeader
                 identity={pageData.identity}
                 identityFromUrl={pageData.identityFromUrl}

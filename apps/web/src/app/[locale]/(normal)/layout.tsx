@@ -3,6 +3,7 @@ import { type ReactNode, Suspense } from 'react';
 import { ComposeWatcher } from '#/components/Compose/ComposeWatcher.js';
 import { LinkCloud } from '#/components/LinkCloud.js';
 import { AsideSearchBar } from '#/components/Search/SearchBar.js';
+import { SignedOutPromos } from '#/components/SignedOutPromo/SignedOutPromos.js';
 import { TwitterDeveloperAccountBanner } from '#/components/TwitterDeveloperAccountBanner.js';
 import { ContentSegmentsProvider } from '#/contexts/ContentSegmentsContext.js';
 
@@ -29,6 +30,7 @@ export default async function Layout({ children, modal, sidebar }: Props) {
             {/* The aside's slot pages cannot see the content column's segments on their own. */}
             <ContentSegmentsProvider>
                 <main className="flex min-h-svh w-full flex-[1_1_100%] flex-col md:border-r md:border-line min-[1024px]:max-lg:max-w-[calc(100%-288px)] lg:w-[599px] lg:max-w-[calc(100%-384px)]">
+                    <SignedOutPromos />
                     {children}
                     {modal}
                 </main>

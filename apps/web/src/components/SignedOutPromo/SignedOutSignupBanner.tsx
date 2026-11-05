@@ -1,6 +1,5 @@
 'use client';
 
-import type { ProfilePageSource } from '@dimensiondev/enums';
 import { ValuePropBanner } from '@dimensiondev/ui/signed-out/ValuePropBanner';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { useMotionValueEvent, useScroll } from 'framer-motion';
@@ -10,25 +9,28 @@ import { buildSignupPath } from '#/helpers/signupNextPath.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
+import type { SignedOutPromoPage } from '#/helpers/resolveSignedOutPromo.js';
 import {
-    captureProfileSignupBannerClickEvent,
-    captureProfileSignupBannerExposeEvent,
-} from '#/providers/telemetry/captureProfileSignupBannerEvent.js';
+    captureSignupBannerClickEvent,
+    captureSignupBannerExposeEvent,
+} from '#/providers/telemetry/captureSignupBannerEvent.js';
 
 /** How far the visitor scrolls before the banner slides in. Once shown it stays, even back at the top. */
 const REVEAL_AFTER_PX = 400;
 
-interface SignedOutProfileBannerProps {
-    source: ProfilePageSource;
+interface SignedOutSignupBannerProps {
+    page: SignedOutPromoPage;
+    /** The source segment of a profile or post URL, for telemetry. */
+    source?: string;
 }
 
 /**
- * Value prop + CTA pinned to the bottom of a profile's middle column for signed-out visitors
- * (#11603). "Connect to Firefly" opens /signup with this profile as `?next=`, so the flow
+ * Value prop + CTA pinned to the bottom of the content column for signed-out visitors
+ * (#11603). "Connect to Firefly" opens /signup with this page as `?next=`, so the flow
  * brings the visitor back here when it is done. It stays hidden until the visitor has scrolled
  * REVEAL_AFTER_PX into the page, then animates in and stays for the rest of the visit.
  */
-export const SignedOutProfileBanner = memo(function SignedOutProfileBanner({ source }: SignedOutProfileBannerProps) {
+export const SignedOutSignupBanner = memo(function SignedOutSignupBanner({ page, source }: SignedOutSignupBannerProps) {
     const isLogin = useIsLogin();
     const isLoginFirefly = useIsLoginFirefly();
     const state = useSignedInSlotState(isLogin || isLoginFirefly);
@@ -49,8 +51,8 @@ export const SignedOutProfileBanner = memo(function SignedOutProfileBanner({ sou
     useEffect(() => {
         if (state !== 'signed-out' || !revealed || exposedRef.current) return;
         exposedRef.current = true;
-        captureProfileSignupBannerExposeEvent('signup', source);
-    }, [state, revealed, source]);
+        captureSignupBannerExposeEvent('signup', page, source);
+    }, [state, revealed, page, source]);
 
     // The dock is pulled out of flow, so the column keeps a matching pad. Otherwise the last posts
     // sit under it and can never scroll clear.
@@ -74,13 +76,13 @@ export const SignedOutProfileBanner = memo(function SignedOutProfileBanner({ sou
     if (state === 'signed-in') return null;
 
     const onConnect = () => {
-        captureProfileSignupBannerClickEvent('signup', source);
+        captureSignupBannerClickEvent('signup', page, source);
         location.href = buildSignupPath(`${stripLocalePathname(location.pathname)}${location.search}`);
     };
 
     return (
         // A zero-height sticky at the top of the column. The dock hangs off it, so it stays at the
-        // bottom of this column — not the sidebars — for the whole profile. z-[36] clears the
+        // bottom of this column — not the sidebars — for the whole page. z-[36] clears the
         // profile card (z-30) and stays under the sticky profile nav (z-navbar). While the session
         // is unknown, globals.css hides it for visitors whose session hint says signed in.
         <div

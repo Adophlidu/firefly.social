@@ -45,4 +45,30 @@ describe('ProfileRightSidebar', () => {
         expect(getByTestId('default-aside').closest('[data-session-only]')).not.toBeNull();
         expect(getByTestId('login-card').closest('[data-signed-out-only]')).not.toBeNull();
     });
+
+    test('keeps the default aside next to the card for a visitor when asked to', () => {
+        const { getByTestId } = render(<ProfileRightSidebar withDefaultContent />);
+        expect(getByTestId('default-aside')).not.toBeNull();
+        expect(getByTestId('login-card').parentElement?.className).toContain('-order-1');
+    });
+
+    test('never hides the default aside behind a session marker when kept', () => {
+        state.profilesReady = false;
+        const { getByTestId } = render(<ProfileRightSidebar withDefaultContent />);
+        expect(getByTestId('default-aside').closest('[data-session-only]')).toBeNull();
+        expect(getByTestId('login-card').closest('[data-signed-out-only]')).not.toBeNull();
+    });
+
+    test('drops the card for a signed-in user when the default aside is kept', () => {
+        state.isLogin = true;
+        const { queryByTestId } = render(<ProfileRightSidebar withDefaultContent />);
+        expect(queryByTestId('default-aside')).not.toBeNull();
+        expect(queryByTestId('login-card')).toBeNull();
+    });
+
+    test('gives everyone the default aside when disabled', () => {
+        const { queryByTestId } = render(<ProfileRightSidebar enabled={false} />);
+        expect(queryByTestId('default-aside')).not.toBeNull();
+        expect(queryByTestId('login-card')).toBeNull();
+    });
 });
