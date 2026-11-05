@@ -3,6 +3,7 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { notFound } from 'next/navigation.js';
 import { Suspense } from 'react';
 
+import { SignedOutGetAppCard } from '#/components/DownloadApp/SignedOutGetAppCard.js';
 import { ProfilePageLayout } from '#/components/Profile/ProfilePageLayout.js';
 import { createProfileJsonLd, serializeJsonLd } from '#/helpers/createProfileJsonLd.js';
 import { hasNotFoundError } from '#/helpers/hasNotFoundError.js';
@@ -15,9 +16,12 @@ interface Props extends LayoutProps<{ id: string; source: string }> {}
 
 export default function Layout(props: Props) {
     return (
-        <Suspense fallback={<Loading />}>
-            <ProfileLayoutContent {...props} />
-        </Suspense>
+        <>
+            <Suspense fallback={<Loading />}>
+                <ProfileLayoutContent {...props} />
+            </Suspense>
+            <SignedOutGetAppCard />
+        </>
     );
 }
 

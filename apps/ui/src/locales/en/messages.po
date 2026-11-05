@@ -782,6 +782,9 @@ msgstr "exit {exitCode}"
 msgid "Hide results"
 msgstr "Hide results"
 
+msgid "Scan to get the app"
+msgstr "Scan to get the app"
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
 msgstr "Transfer {formatted} of the token at {0} to {who}"

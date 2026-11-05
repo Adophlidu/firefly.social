@@ -4464,6 +4464,9 @@ msgstr "Failed to connect on {source}"
 msgid "Could not update memory. Try again."
 msgstr "Could not update memory. Try again."
 
+msgid "Scan to get the app"
+msgstr "Scan to get the app"
+
 msgid "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 msgstr "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 

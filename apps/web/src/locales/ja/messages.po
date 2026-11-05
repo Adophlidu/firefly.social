@@ -4436,6 +4436,9 @@ msgstr "{source} での接続に失敗しました。"
 msgid "Could not update memory. Try again."
 msgstr "メモリを更新できませんでした。もう一度お試しください。"
 
+msgid "Scan to get the app"
+msgstr "スキャンしてアプリを入手"
+
 msgid "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 msgstr "ラッキードロップの送信者をカスタマイズ: ソーシャルアカウントのハンドルまたはウォレットから選択してください。"
 

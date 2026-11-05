@@ -922,6 +922,9 @@ msgstr "結束 {exitCode}"
 msgid "Hide results"
 msgstr "收起結果"
 
+msgid "Scan to get the app"
+msgstr "掃碼下載 App"
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
 msgstr "將位於 {0} 代幣中的 {formatted} 轉帳給 {who}"

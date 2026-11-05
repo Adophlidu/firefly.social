@@ -4436,6 +4436,9 @@ msgstr "在 {source} 上連接失敗"
 msgid "Could not update memory. Try again."
 msgstr "無法更新記憶，請重試。"
 
+msgid "Scan to get the app"
+msgstr "掃碼下載 App"
+
 msgid "Customize your Lucky Drop sender: Choose from your social account handles or wallets."
 msgstr "自訂你的紅包發送者名稱：可選擇社交帳號或錢包地址。"
 

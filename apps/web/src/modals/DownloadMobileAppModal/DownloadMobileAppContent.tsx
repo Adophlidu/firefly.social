@@ -1,8 +1,7 @@
 import AppleIcon from '@dimensiondev/assets/apple-small.svg';
-import FireflyLogo from '@dimensiondev/assets/firefly-small.svg';
 import GoogleStoreIcon from '@dimensiondev/assets/google-store.svg';
+import { DownloadAppQRCode } from '@dimensiondev/ui/signed-out/DownloadAppQRCode';
 import { Trans } from '@lingui/react/macro';
-import QRCode from 'react-qr-code';
 
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
 import { openWindow } from '#/helpers/openWindow.js';
@@ -14,12 +13,7 @@ export function DownloadMobileAppContent() {
                 <p className="text-sm text-second">
                     <Trans>Scan the QR code with your phone to download the app</Trans>
                 </p>
-                <div className="relative rounded-lg bg-white p-3">
-                    <QRCode value="https://5euxu.app.link/PHvNiyVemIb" size={170} />
-                    <div className="absolute left-1/2 top-1/2 flex size-[45px] -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-white">
-                        <FireflyLogo width={28} height={36} />
-                    </div>
-                </div>
+                <DownloadAppQRCode />
                 <span className="text-sm text-second">
                     <Trans>or</Trans>
                 </span>
