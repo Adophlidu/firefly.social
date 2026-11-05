@@ -4,6 +4,7 @@ import { Trans } from '@lingui/react/macro';
 import type { Metadata } from 'next';
 
 import { DetailHeader } from '#/components/DetailHeader.js';
+import { SignedOutGetAppCard } from '#/components/DownloadApp/SignedOutGetAppCard.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isSocialSourceInUrl } from '#/helpers/isSource.js';
 import { getPostPageMetadata } from '#/providers/firefly/metadata/getPostPageMetadata.js';
@@ -27,6 +28,7 @@ export default function Layout(props: Props) {
         <>
             <DetailHeader title={<Trans>Details</Trans>} />
             {props.children}
+            <SignedOutGetAppCard />
         </>
     );
 }
