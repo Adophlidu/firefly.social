@@ -541,9 +541,6 @@ msgstr "查看來源"
 msgid "Bash"
 msgstr "Bash"
 
-msgid "Join the conversation on Firefly"
-msgstr "在 Firefly 加入討論"
-
 msgid "Traded"
 msgstr "交易次數"
 
@@ -759,6 +756,9 @@ msgstr "輸出已截斷"
 
 msgid "Sign in with Lens"
 msgstr "透過 Lens 登入"
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "探索鏈上正在發生的事。連接、協作，擴大影響力。"
 
 msgid "Used 1 tool"
 msgstr "已使用 1 個工具"
@@ -1085,6 +1085,9 @@ msgstr "不該拒絕時卻拒絕了"
 msgid "Unpin"
 msgstr "取消置頂"
 
+msgid "Everything app for Web3 natives"
+msgstr "Web3 原住民的萬能應用"
+
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "將 {formatted} {0} 轉帳給 {who}"
@@ -1328,9 +1331,6 @@ msgstr "狀態"
 
 msgid "Pending"
 msgstr "待定中"
-
-msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
-msgstr "Firefly 將 Farcaster、Lens、Bluesky 和 X 匯聚到同一個資訊流，還能管理你的錢包。"
 
 msgid "Remove attachment"
 msgstr "移除附件"

@@ -545,9 +545,6 @@ msgstr "Ver fuentes"
 msgid "Bash"
 msgstr "Bash"
 
-msgid "Join the conversation on Firefly"
-msgstr "Únete a la conversación en Firefly"
-
 msgid "Traded"
 msgstr "Operaciones"
 
@@ -767,6 +764,9 @@ msgstr "Salida truncada"
 
 msgid "Sign in with Lens"
 msgstr "Iniciar sesión con Lens"
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "Explora lo que está pasando on-chain. Conecta, colabora y haz crecer tu influencia."
 
 msgid "Used 1 tool"
 msgstr "Usó 1 herramienta"
@@ -1096,6 +1096,9 @@ msgstr "Se negó cuando no debía"
 msgid "Unpin"
 msgstr "Desfijar"
 
+msgid "Everything app for Web3 natives"
+msgstr "Aplicación todo en uno para nativos de Web3"
+
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "Transferir {formatted} {0} a {who}"
@@ -1342,9 +1345,6 @@ msgstr "Estado"
 
 msgid "Pending"
 msgstr "Pendiente"
-
-msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
-msgstr "Firefly reúne Farcaster, Lens, Bluesky y X en un solo feed, junto con tus billeteras."
 
 msgid "Remove attachment"
 msgstr "Eliminar adjunto"

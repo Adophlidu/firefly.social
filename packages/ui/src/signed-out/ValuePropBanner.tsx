@@ -45,13 +45,13 @@ export const ValuePropBanner = memo(function ValuePropBanner({
                 )}
             >
                 <div className="flex flex-col gap-1 text-center">
-                    <p className="text-main text-xl font-extrabold leading-7 tracking-tight md:text-2xl md:leading-8">
-                        <Trans>Join the conversation on Firefly</Trans>
+                    <p className="text-main text-balance text-xl font-extrabold leading-7 tracking-tight md:text-2xl md:leading-8">
+                        <Trans>Everything app for Web3 natives</Trans>
                     </p>
                     <p className="text-second text-sm leading-5">
                         {message ?? (
                             <Trans>
-                                Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets.
+                                Explore what&apos;s happening onchain. Connect, collaborate, and grow influence.
                             </Trans>
                         )}
                     </p>

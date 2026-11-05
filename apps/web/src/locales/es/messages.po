@@ -2525,9 +2525,6 @@ msgstr "Función de lista blanca"
 msgid "Enter an invite code to add more AI usage."
 msgstr "Introduce un código de invitación para añadir más uso de IA."
 
-msgid "Join the conversation on Firefly"
-msgstr "Únete a la conversación en Firefly"
-
 msgid "Traded"
 msgstr "Operaciones"
 
@@ -3739,6 +3736,9 @@ msgstr "Iniciar sesión con Lens"
 
 msgid "Non-contract address found."
 msgstr "Dirección no contractual encontrada."
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "Explora lo que está pasando on-chain. Conecta, colabora y haz crecer tu influencia."
 
 msgid "Home"
 msgstr "Inicio"
@@ -6822,9 +6822,6 @@ msgstr "Entrada {input} · Salida {output} · En caché {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "El inicio de sesión multidispositivo ahora está desactivado y todas las sesiones anteriores se han borrado."
-
-msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
-msgstr "Firefly reúne Farcaster, Lens, Bluesky y X en un solo feed, junto con tus billeteras."
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id

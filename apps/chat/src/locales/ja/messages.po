@@ -656,9 +656,6 @@ msgstr "ソースを表示"
 msgid "Bash"
 msgstr "Bash"
 
-msgid "Join the conversation on Firefly"
-msgstr "Firefly で会話に参加しよう"
-
 msgid "Traded"
 msgstr "取引数"
 
@@ -926,6 +923,9 @@ msgstr "{0} を開く"
 
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "オンチェーンで起きていることを探そう。つながり、協力し、影響力を広げよう。"
 
 msgid "Used 1 tool"
 msgstr "ツールを 1 件使用しました"
@@ -1339,6 +1339,9 @@ msgstr "ピン留め解除"
 msgid "Compare the TVL of two lending giants."
 msgstr "2 大レンディングプロトコルの TVL を比較。"
 
+msgid "Everything app for Web3 natives"
+msgstr "Web3 ネイティブ向けのオールインワンアプリ"
+
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "{formatted} {0} を {who} に送金"
@@ -1731,9 +1734,6 @@ msgstr "今月 Polymarket で最も稼いだトレーダーは誰？"
 
 msgid "Check Aave's TVL"
 msgstr "Aave の TVL を確認"
-
-msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
-msgstr "Firefly は Farcaster、Lens、Bluesky、X をひとつのフィードにまとめ、ウォレットも一緒に管理できます。"
 
 msgid "Research Infinity Ground"
 msgstr "Infinity Ground を調べる"

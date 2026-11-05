@@ -661,9 +661,6 @@ msgstr "Ver fuentes"
 msgid "Bash"
 msgstr "Bash"
 
-msgid "Join the conversation on Firefly"
-msgstr "Únete a la conversación en Firefly"
-
 msgid "Traded"
 msgstr "Operaciones"
 
@@ -935,6 +932,9 @@ msgstr "Abrir {0}"
 
 msgid "Output truncated"
 msgstr "Salida truncada"
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "Explora lo que está pasando on-chain. Conecta, colabora y haz crecer tu influencia."
 
 msgid "Used 1 tool"
 msgstr "Usó 1 herramienta"
@@ -1351,6 +1351,9 @@ msgstr "Desfijar"
 msgid "Compare the TVL of two lending giants."
 msgstr "Compara el TVL de dos gigantes de los préstamos."
 
+msgid "Everything app for Web3 natives"
+msgstr "Aplicación todo en uno para nativos de Web3"
+
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "Transferir {formatted} {0} a {who}"
@@ -1745,9 +1748,6 @@ msgstr "¿Qué traders han ganado más en Polymarket este mes?"
 
 msgid "Check Aave's TVL"
 msgstr "Consulta el TVL de Aave"
-
-msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
-msgstr "Firefly reúne Farcaster, Lens, Bluesky y X en un solo feed, junto con tus billeteras."
 
 msgid "Research Infinity Ground"
 msgstr "Investiga Infinity Ground"

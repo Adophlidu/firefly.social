@@ -2512,9 +2512,6 @@ msgstr "화이트리스트 기능"
 msgid "Enter an invite code to add more AI usage."
 msgstr "초대 코드를 입력해 AI 사용량을 늘리세요."
 
-msgid "Join the conversation on Firefly"
-msgstr "Firefly에서 대화에 참여하세요"
-
 msgid "Traded"
 msgstr "거래 횟수"
 
@@ -3716,6 +3713,9 @@ msgstr "Lens로 로그인"
 
 msgid "Non-contract address found."
 msgstr "비컨트랙트 주소가 발견되었습니다."
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "온체인에서 일어나는 일을 살펴보세요. 연결하고, 협업하고, 영향력을 키우세요."
 
 msgid "Home"
 msgstr "홈"
@@ -6782,9 +6782,6 @@ msgstr "입력 {input} · 출력 {output} · 캐시 {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "다중 기기 로그인이 꺼졌으며 이전 세션이 모두 삭제되었습니다."
-
-msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
-msgstr "Firefly는 Farcaster, Lens, Bluesky, X를 하나의 피드로 모으고 지갑까지 함께 관리합니다."
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id

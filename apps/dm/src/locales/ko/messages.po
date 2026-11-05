@@ -541,9 +541,6 @@ msgstr "출처 보기"
 msgid "Bash"
 msgstr "Bash"
 
-msgid "Join the conversation on Firefly"
-msgstr "Firefly에서 대화에 참여하세요"
-
 msgid "Traded"
 msgstr "거래 횟수"
 
@@ -759,6 +756,9 @@ msgstr "출력이 잘림"
 
 msgid "Sign in with Lens"
 msgstr "Lens로 로그인"
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "온체인에서 일어나는 일을 살펴보세요. 연결하고, 협업하고, 영향력을 키우세요."
 
 msgid "Used 1 tool"
 msgstr "도구 1개를 사용함"
@@ -1085,6 +1085,9 @@ msgstr "거부하면 안 되는데도 거부함"
 msgid "Unpin"
 msgstr "고정 해제"
 
+msgid "Everything app for Web3 natives"
+msgstr "Web3 네이티브를 위한 올인원 앱"
+
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "{formatted} {0}을(를) {who}에게 전송"
@@ -1328,9 +1331,6 @@ msgstr "상태"
 
 msgid "Pending"
 msgstr "대기 중"
-
-msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
-msgstr "Firefly는 Farcaster, Lens, Bluesky, X를 하나의 피드로 모으고 지갑까지 함께 관리합니다."
 
 msgid "Remove attachment"
 msgstr "첨부파일 제거"

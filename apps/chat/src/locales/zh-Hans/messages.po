@@ -656,9 +656,6 @@ msgstr "查看来源"
 msgid "Bash"
 msgstr "Bash"
 
-msgid "Join the conversation on Firefly"
-msgstr "在 Firefly 加入讨论"
-
 msgid "Traded"
 msgstr "交易次数"
 
@@ -926,6 +923,9 @@ msgstr "打开 {0}"
 
 msgid "Output truncated"
 msgstr "输出已截断"
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "探索链上正在发生的事。连接、协作，扩大影响力。"
 
 msgid "Used 1 tool"
 msgstr "已使用 1 个工具"
@@ -1339,6 +1339,9 @@ msgstr "取消置顶"
 msgid "Compare the TVL of two lending giants."
 msgstr "对比两大借贷协议的 TVL。"
 
+msgid "Everything app for Web3 natives"
+msgstr "Web3 原住民的万能应用"
+
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "将 {formatted} {0} 转给 {who}"
@@ -1731,9 +1734,6 @@ msgstr "Polymarket 这个月赚最多的交易员是谁？"
 
 msgid "Check Aave's TVL"
 msgstr "查看 Aave 的 TVL"
-
-msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
-msgstr "Firefly 将 Farcaster、Lens、Bluesky 和 X 汇聚到同一个信息流，还能管理你的钱包。"
 
 msgid "Research Infinity Ground"
 msgstr "研究 Infinity Ground"

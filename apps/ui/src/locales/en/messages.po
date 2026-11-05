@@ -455,9 +455,6 @@ msgstr "View sources"
 msgid "Bash"
 msgstr "Bash"
 
-msgid "Join the conversation on Firefly"
-msgstr "Join the conversation on Firefly"
-
 msgid "Traded"
 msgstr "Traded"
 
@@ -635,6 +632,9 @@ msgstr "Reload"
 
 msgid "Output truncated"
 msgstr "Output truncated"
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "Explore what's happening onchain. Connect, collaborate, and grow influence."
 
 msgid "Used 1 tool"
 msgstr "Used 1 tool"
@@ -910,6 +910,9 @@ msgstr "Refused when it shouldn't have"
 msgid "Unpin"
 msgstr "Unpin"
 
+msgid "Everything app for Web3 natives"
+msgstr "Everything app for Web3 natives"
+
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "Transfer {formatted} {0} to {who}"
@@ -1111,9 +1114,6 @@ msgstr "Made 1 trade lookup"
 
 msgid "Pending"
 msgstr "Pending"
-
-msgid "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
-msgstr "Firefly brings Farcaster, Lens, Bluesky and X into one feed, plus your wallets."
 
 msgid "Remove attachment"
 msgstr "Remove attachment"
