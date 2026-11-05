@@ -9,13 +9,11 @@ import { memo, useEffect, useId, useRef } from 'react';
 
 import { CHAT_GATE_CARD_CLASS_NAME } from '#/components/ChatInviteCodeModal.js';
 import { isValidAiRedeemCode, normalizeAiRedeemCode } from '#/helpers/aiQuota.js';
-import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { useRedeemAiCode } from '#/hooks/useRedeemAiCode.js';
 
 interface ChatRedeemCodeFromUrlProps {
     /** The raw `?code=` value from the link. */
     code: string;
-    hasAccess: boolean;
     /**
      * Leaves this dialog. The gate then shows chat, or the grant modal when
      * the account still has no access.
@@ -24,15 +22,11 @@ interface ChatRedeemCodeFromUrlProps {
 }
 
 /**
- * Redeems a `/chat?code=` link in its own dialog. The dialog cannot be dismissed.
- * A failed code leaves it only for an account without a grant, so the gate can
- * show the grant modal.
+ * Redeems a `/chat?code=` link in its own dialog. A failed code stays until the
+ * person closes it; the gate then shows the grant modal when the account still
+ * has no access.
  */
-export const ChatRedeemCodeFromUrl = memo(function ChatRedeemCodeFromUrl({
-    code,
-    hasAccess,
-    onDone,
-}: ChatRedeemCodeFromUrlProps) {
+export const ChatRedeemCodeFromUrl = memo(function ChatRedeemCodeFromUrl({ code, onDone }: ChatRedeemCodeFromUrlProps) {
     const { t } = useLingui();
     const titleId = useId();
     const normalizedCode = normalizeAiRedeemCode(code);
@@ -40,8 +34,6 @@ export const ChatRedeemCodeFromUrl = memo(function ChatRedeemCodeFromUrl({
     const [{ value: outcome }, redeemCode] = useRedeemAiCode({ silent: true });
     // Redeem once, also under StrictMode's double effect.
     const startedRef = useRef(false);
-    // Hand a failed code to the grant modal once.
-    const handedOffRef = useRef(false);
     const failureMessage = !isValid
         ? t`The invite code in this link is not valid.`
         : outcome && !outcome.ok
@@ -54,15 +46,7 @@ export const ChatRedeemCodeFromUrl = memo(function ChatRedeemCodeFromUrl({
         void redeemCode(normalizedCode);
     }, [isValid, normalizedCode, redeemCode]);
 
-    useEffect(() => {
-        if (!failureMessage || hasAccess || handedOffRef.current) return;
-        handedOffRef.current = true;
-        enqueueErrorMessage(failureMessage, { noReport: true });
-        onDone();
-    }, [failureMessage, hasAccess, onDone]);
-
     if (failureMessage) {
-        if (!hasAccess) return null;
         return (
             <div role="dialog" aria-labelledby={titleId} className={CHAT_GATE_CARD_CLASS_NAME}>
                 <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-danger/10 text-danger">
@@ -78,7 +62,7 @@ export const ChatRedeemCodeFromUrl = memo(function ChatRedeemCodeFromUrl({
                     {failureMessage}
                 </p>
                 <ActionButton className="mt-6" onClick={onDone}>
-                    <Trans>Start chatting</Trans>
+                    <Trans>Close</Trans>
                 </ActionButton>
             </div>
         );

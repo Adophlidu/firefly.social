@@ -77,7 +77,7 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
     if (isLogin && urlCode) {
         return (
             <GateOverlay>
-                <ChatRedeemCodeFromUrl code={urlCode} hasAccess={hasAccess} onDone={() => setUrlCode(null)} />
+                <ChatRedeemCodeFromUrl code={urlCode} onDone={() => setUrlCode(null)} />
             </GateOverlay>
         );
     }

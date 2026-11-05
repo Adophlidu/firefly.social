@@ -27,9 +27,9 @@ vi.mock('#/hooks/useChatAccess.js', () => ({ invalidateAiQuota, invalidateAiRede
 
 const REDEEMED = { credits: 100, expiresAt: '', redeemedAt: '', alreadyRedeemed: false };
 
-function renderFlow(code: string, hasAccess = false) {
+function renderFlow(code: string) {
     const onDone = vi.fn();
-    render(createElement(ChatRedeemCodeFromUrl, { code, hasAccess, onDone }));
+    render(createElement(ChatRedeemCodeFromUrl, { code, onDone }));
     return { onDone };
 }
 
@@ -50,60 +50,42 @@ describe('ChatRedeemCodeFromUrl', () => {
 
         await act(async () => resolve(REDEEMED));
         expect(screen.getByText('Invite code redeemed')).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Start chatting' }));
         expect(onDone).toHaveBeenCalledTimes(1);
     });
 
-    test('leaves the dialog for the grant modal when a user without access fails', async () => {
+    test('keeps a failed code until it is closed, so the gate can open the grant modal', async () => {
         api.redeemAiCode.mockRejectedValue(
             new FetchError('failed', '/v1/ai/redeem-code', 400, '', JSON.stringify({ code: 40001, error: ['x'] })),
         );
         const { onDone } = renderFlow('a1B2c3');
 
         await act(async () => {});
-        expect(onDone).toHaveBeenCalledTimes(1);
-        expect(toasts.enqueueErrorMessage).toHaveBeenCalledWith('Failed to verify the invite code.', {
-            noReport: true,
-        });
-        expect(screen.queryByLabelText('Invite code')).toBeNull();
-        expect(screen.queryByRole('button', { name: 'Skip for now' })).toBeNull();
-    });
-
-    test('keeps a failed code on this dialog for a user who already has access', async () => {
-        api.redeemAiCode.mockRejectedValue(
-            new FetchError('failed', '/v1/ai/redeem-code', 400, '', JSON.stringify({ code: 40001, error: ['x'] })),
-        );
-        const { onDone } = renderFlow('a1B2c3', true);
-
-        await act(async () => {});
         expect(onDone).not.toHaveBeenCalled();
+        expect(toasts.enqueueErrorMessage).not.toHaveBeenCalled();
         expect(screen.getByText('Invite code could not be redeemed')).toBeTruthy();
         expect(screen.getByRole('alert').textContent).toBe('Failed to verify the invite code.');
         expect(screen.queryByLabelText('Invite code')).toBeNull();
         expect(screen.queryByRole('button', { name: 'Skip for now' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Start chatting' })).toBeNull();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Start chatting' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Close' }));
         expect(onDone).toHaveBeenCalledTimes(1);
     });
 
-    test('skips the request for a malformed code and leaves users without access', () => {
+    test('shows a malformed code without requesting, and leaves only when closed', () => {
         const { onDone } = renderFlow('nope');
 
         expect(api.redeemAiCode).not.toHaveBeenCalled();
-        expect(onDone).toHaveBeenCalledTimes(1);
-        expect(toasts.enqueueErrorMessage).toHaveBeenCalledWith('The invite code in this link is not valid.', {
-            noReport: true,
-        });
-        expect(screen.queryByLabelText('Invite code')).toBeNull();
-    });
-
-    test('shows a malformed code on this dialog for a user who already has access', () => {
-        const { onDone } = renderFlow('nope', true);
-
-        expect(api.redeemAiCode).not.toHaveBeenCalled();
         expect(onDone).not.toHaveBeenCalled();
+        expect(toasts.enqueueErrorMessage).not.toHaveBeenCalled();
         expect(screen.getByRole('alert').textContent).toBe('The invite code in this link is not valid.');
         expect(screen.queryByRole('button', { name: 'Skip for now' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Start chatting' })).toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+        expect(onDone).toHaveBeenCalledTimes(1);
     });
 });
