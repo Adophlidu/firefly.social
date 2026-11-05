@@ -23,7 +23,7 @@ export default function Page() {
 
     if (sessionState === 'pending') {
         return (
-            <div className="mt-[26px] flex flex-col gap-6" data-session-only="">
+            <div className="mt-2.5 flex flex-col gap-6" data-session-only="">
                 <SideTokensSkeleton loginRequired />
                 <SideTokensSkeleton />
             </div>
@@ -31,7 +31,7 @@ export default function Page() {
     }
 
     return (
-        <div className="mt-[26px] flex flex-col gap-6">
+        <div className="mt-2.5 flex flex-col gap-6">
             <BookmarkedTokens />
             <AsideTrendingTokens />
         </div>

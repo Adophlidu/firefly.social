@@ -18,7 +18,7 @@ interface Props {
 
 const SignedOutProfileAside = memo(function SignedOutProfileAside({ relevantPeople }: Props) {
     return (
-        <div className="mt-4 flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
             <SignedOutLoginCard />
             {relevantPeople}
         </div>

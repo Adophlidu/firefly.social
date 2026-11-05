@@ -17,7 +17,7 @@ export default function TokenSidebarPage(props: TokenPageProps) {
 
     return (
         <div className="flex flex-col pb-6">
-            <Section title="Advertisement" className="mt-[26px]">
+            <Section title="Advertisement" className="mt-2.5">
                 <HomeAdvertisement />
             </Section>
             <TokenOverview

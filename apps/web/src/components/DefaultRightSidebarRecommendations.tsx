@@ -37,7 +37,7 @@ export const DefaultRightSidebarRecommendations = memo(function DefaultRightSide
 
     return (
         <>
-            <Section title="Advertisement" className="first:mt-4">
+            <Section title="Advertisement">
                 {isSidebarVisible ? <HomeAdvertisement /> : <AdvertisementSkeleton />}
             </Section>
             <WithinDiscover

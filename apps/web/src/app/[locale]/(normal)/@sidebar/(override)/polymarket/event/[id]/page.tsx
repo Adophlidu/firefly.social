@@ -14,7 +14,7 @@ export default async function PolymarketEventSidebarPage(props: Props) {
         <SportRecommendationsSidebarLoader
             id={id}
             advertisement={
-                <Section title="Advertisement" className="mt-[26px]">
+                <Section title="Advertisement" className="mt-2.5">
                     <Advertisement />
                 </Section>
             }

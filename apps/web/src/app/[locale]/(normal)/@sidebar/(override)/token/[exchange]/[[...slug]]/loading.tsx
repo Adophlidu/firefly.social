@@ -5,7 +5,7 @@ import { Section } from '@dimensiondev/ui/Section';
 export default function TokenSidebarLoading() {
     return (
         <div className="flex flex-col pb-6">
-            <Section title="Advertisement" className="mt-[26px]">
+            <Section title="Advertisement" className="mt-2.5">
                 <AdvertisementSkeleton />
             </Section>
             <Loading minHeight={387} className="mt-6" />

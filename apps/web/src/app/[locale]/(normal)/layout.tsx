@@ -37,8 +37,9 @@ export default async function Layout({ children, modal, sidebar }: Props) {
                 <aside className="sticky top-0 z-1 hidden h-screen w-72 shrink-0 flex-col px-4 min-[1024px]:flex lg:w-96">
                     <AsideSearchBar />
 
-                    <div className="no-scrollbar flex flex-1 flex-col gap-4 overflow-auto">
-                        <TwitterDeveloperAccountBanner className="first:mt-4" />
+                    {/* Top spacing lives here, not on a `first:` child: hidden <Activity> routes stay in the DOM and steal :first-child. */}
+                    <div className="no-scrollbar flex flex-1 flex-col gap-4 overflow-auto pt-4">
+                        <TwitterDeveloperAccountBanner />
 
                         {/* @sidebar: its layout renders the default aside, its (override) group the route-specific ones. */}
                         {sidebar}
