@@ -26,7 +26,6 @@ export const SignInCardDemo = memo(function SignInCardDemo({ loadingOption }: Pr
                 onGoogle={() => start('google')}
                 onApple={() => start('apple')}
                 onEmail={() => start('email')}
-                onScanApp={noop}
                 onMoreOptions={noop}
             />
         </div>

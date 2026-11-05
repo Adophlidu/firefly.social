@@ -32,7 +32,6 @@ export const signedOutCategory: CatalogCategory = {
   onGoogle={() => signIn('google')}
   onApple={() => signIn('apple')}
   onEmail={() => signIn('email')}
-  onScanApp={openScanModal}
   onMoreOptions={openLoginModal}
 />`,
                 },

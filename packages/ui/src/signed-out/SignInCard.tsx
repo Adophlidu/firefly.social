@@ -3,7 +3,6 @@
 import AppleIcon from '@dimensiondev/assets/apple-small.svg';
 import GoogleIcon from '@dimensiondev/assets/google-small.svg';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
-import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -19,7 +18,6 @@ export interface SignInCardProps {
     onGoogle: () => void;
     onApple: () => void;
     onEmail: () => void;
-    onScanApp: () => void;
     onMoreOptions: () => void;
     /** The option whose sign-in is in flight; its button shows a spinner. */
     loadingOption?: SignInCardOption;
@@ -34,7 +32,6 @@ export const SignInCard = memo(function SignInCard({
     onGoogle,
     onApple,
     onEmail,
-    onScanApp,
     onMoreOptions,
     loadingOption,
     className,
@@ -75,10 +72,6 @@ export const SignInCard = memo(function SignInCard({
                 >
                     <MailIcon width={20} height={20} />
                     <Trans>Continue with Email</Trans>
-                </ActionButton>
-                <ActionButton className={OPTION_BUTTON_CLASS_NAME} variant="secondary" onClick={onScanApp}>
-                    <QrcodeIcon width={20} height={20} />
-                    <Trans>Scan with Firefly App</Trans>
                 </ActionButton>
             </div>
             <div className="text-second flex items-center gap-3 text-sm">
