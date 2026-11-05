@@ -35,11 +35,28 @@ export function useArtifacts({ enabled, query }: { enabled: boolean; query: stri
         listArtifacts({ q: debouncedQuery || undefined })
             .then(({ artifacts, nextCursor }) => {
                 if (generation !== generationRef.current) return;
-                setState({ items: artifacts, nextCursor, error: false, isLoadingMore: false });
+                setState((current) => {
+                    // An upload can land while this page is in flight. Keep it;
+                    // replacing the list would hide it until the next reload.
+                    const loaded = new Set(artifacts.map((item) => item.artifactId));
+                    const arrivedDuringLoad = (current.items ?? []).filter((item) => !loaded.has(item.artifactId));
+                    return {
+                        items: [...arrivedDuringLoad, ...artifacts],
+                        nextCursor,
+                        error: false,
+                        isLoadingMore: false,
+                    };
+                });
             })
             .catch(() => {
                 if (generation !== generationRef.current) return;
-                setState({ ...INITIAL_STATE, error: true });
+                setState((current) =>
+                    // An upload can finish before this page fails. Keep it instead of
+                    // replacing the screen with the load error.
+                    current.items?.length
+                        ? { ...current, error: false, isLoadingMore: false }
+                        : { ...INITIAL_STATE, error: true },
+                );
             });
     }, [enabled, debouncedQuery, attempt]);
 
@@ -76,6 +93,7 @@ export function useArtifacts({ enabled, query }: { enabled: boolean; query: stri
     const upsert = useCallback((artifact: Artifact) => {
         setState((current) => ({
             ...current,
+            error: false,
             items: [artifact, ...(current.items ?? []).filter((item) => item.artifactId !== artifact.artifactId)],
         }));
     }, []);

@@ -241,6 +241,9 @@ msgstr "TVL 순으로 정렬한 Base의 대출 프로토콜."
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 인증이 거부되었습니다."
 
+msgid "Drop files here, attach them in a chat, or upload them. Files Firefly AI saves for you appear here too."
+msgstr "파일을 여기로 끌어다 놓거나 채팅에 첨부하거나 여기서 업로드할 수 있습니다. Firefly AI가 저장한 파일도 여기에 표시됩니다."
+
 msgid "Jump to question"
 msgstr "질문으로 이동"
 
@@ -379,6 +382,9 @@ msgstr "체인을 TVL 순으로 정렬하고 각 체인의 전체 대비 비중�
 
 msgid "How has the total stablecoin market cap changed over the past month?"
 msgstr "지난 한 달간 스테이블코인 시장 전체 시가총액은 어떻게 변했나요?"
+
+msgid "Drop files to upload"
+msgstr "파일을 놓아 업로드"
 
 msgid "Aave's current TVL and how it splits across chains."
 msgstr "Aave의 현재 TVL과 체인별 분포."
@@ -676,6 +682,7 @@ msgid "Uniswap's daily volume"
 msgstr "Uniswap 일일 거래량"
 
 #. placeholder {0}: file.name
+#. placeholder {0}: job.filename
 msgid "{0}: this file type isn't supported."
 msgstr "{0}: 지원하지 않는 파일 형식입니다."
 
@@ -1141,9 +1148,6 @@ msgstr "NVDA 무기한 선물의 현재 거래 가격."
 
 msgid "Wallet List"
 msgstr "지갑 목록"
-
-msgid "Files you attach in chats, upload here, or that Firefly AI saves for you appear here."
-msgstr "채팅에 첨부하거나 여기에 업로드한 파일, Firefly AI가 저장한 파일이 여기에 표시됩니다."
 
 msgid "Browse the Base channel"
 msgstr "Base 채널 둘러보기"
@@ -1659,6 +1663,9 @@ msgstr "이 트랜잭션을 호출 과정과 수수료까지 단계별로 설명
 msgid "Could not attach that file."
 msgstr "이 파일을 첨부할 수 없습니다."
 
+msgid "Uploads"
+msgstr "업로드 중"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -1793,7 +1800,7 @@ msgstr "링크를 복사하지 못했습니다."
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "X에서 가장 영향력 있는 크립토 계정 상위 5개는 누구이고, 어디에 투자했나요?"
 
-#. placeholder {0}: file.name
+#. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "{0}을(를) 업로드하지 못했습니다."
 
@@ -1887,6 +1894,10 @@ msgstr "작업 중…"
 
 msgid "Editing {files} files"
 msgstr "파일 {files}개 편집 중"
+
+#. placeholder {0}: job.filename
+msgid "Uploading {0}"
+msgstr "{0} 업로드 중"
 
 msgid "Decode the Ronin bridge hack"
 msgstr "Ronin 브리지 해킹 해석"

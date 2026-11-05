@@ -241,6 +241,9 @@ msgstr "Base 上のレンディングプロトコルを TVL 順に。"
 msgid "{displayName} authorization declined."
 msgstr "{displayName} の認証が拒否されました。"
 
+msgid "Drop files here, attach them in a chat, or upload them. Files Firefly AI saves for you appear here too."
+msgstr "ファイルをここにドロップするか、チャットに添付するか、ここでアップロードできます。Firefly AI が保存したファイルもここに表示されます。"
+
 msgid "Jump to question"
 msgstr "質問へ移動"
 
@@ -379,6 +382,9 @@ msgstr "チェーンを TVL 順に並べ、それぞれの全体に占める割�
 
 msgid "How has the total stablecoin market cap changed over the past month?"
 msgstr "ステーブルコイン市場全体の時価総額は過去 1 か月でどう変化しましたか？"
+
+msgid "Drop files to upload"
+msgstr "ファイルをドロップしてアップロード"
 
 msgid "Aave's current TVL and how it splits across chains."
 msgstr "Aave の現在の TVL とチェーンごとの内訳。"
@@ -676,6 +682,7 @@ msgid "Uniswap's daily volume"
 msgstr "Uniswap の日次取引高"
 
 #. placeholder {0}: file.name
+#. placeholder {0}: job.filename
 msgid "{0}: this file type isn't supported."
 msgstr "{0}: このファイル形式には対応していません。"
 
@@ -1141,9 +1148,6 @@ msgstr "NVDA 無期限先物の現在の取引価格。"
 
 msgid "Wallet List"
 msgstr "ウォレット一覧"
-
-msgid "Files you attach in chats, upload here, or that Firefly AI saves for you appear here."
-msgstr "チャットで添付したファイル、ここでアップロードしたファイル、Firefly AI が保存したファイルがここに表示されます。"
 
 msgid "Browse the Base channel"
 msgstr "Base チャンネルを見る"
@@ -1659,6 +1663,9 @@ msgstr "この取引を呼び出し過程と手数料つきでステップごと
 msgid "Could not attach that file."
 msgstr "このファイルを添付できませんでした。"
 
+msgid "Uploads"
+msgstr "アップロード中"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -1793,7 +1800,7 @@ msgstr "リンクをコピーできませんでした。"
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "X で最も影響力のあるクリプトアカウント上位 5 つは？それぞれ何に投資している？"
 
-#. placeholder {0}: file.name
+#. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "{0} をアップロードできませんでした。"
 
@@ -1887,6 +1894,10 @@ msgstr "作業中…"
 
 msgid "Editing {files} files"
 msgstr "{files} 件のファイルを編集中"
+
+#. placeholder {0}: job.filename
+msgid "Uploading {0}"
+msgstr "{0} をアップロード中"
 
 msgid "Decode the Ronin bridge hack"
 msgstr "Ronin ブリッジハックを解読"

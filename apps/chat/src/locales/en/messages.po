@@ -245,6 +245,9 @@ msgstr "Lending protocols on Base ranked by TVL."
 msgid "{displayName} authorization declined."
 msgstr "{displayName} authorization declined."
 
+msgid "Drop files here, attach them in a chat, or upload them. Files Firefly AI saves for you appear here too."
+msgstr "Drop files here, attach them in a chat, or upload them. Files Firefly AI saves for you appear here too."
+
 msgid "Jump to question"
 msgstr "Jump to question"
 
@@ -383,6 +386,9 @@ msgstr "Rank the chains by TVL and show each one's share of the total."
 
 msgid "How has the total stablecoin market cap changed over the past month?"
 msgstr "How has the total stablecoin market cap changed over the past month?"
+
+msgid "Drop files to upload"
+msgstr "Drop files to upload"
 
 msgid "Aave's current TVL and how it splits across chains."
 msgstr "Aave's current TVL and how it splits across chains."
@@ -680,6 +686,7 @@ msgid "Uniswap's daily volume"
 msgstr "Uniswap's daily volume"
 
 #. placeholder {0}: file.name
+#. placeholder {0}: job.filename
 msgid "{0}: this file type isn't supported."
 msgstr "{0}: this file type isn't supported."
 
@@ -1151,9 +1158,6 @@ msgstr "Where the NVDA perpetual contract is trading."
 
 msgid "Wallet List"
 msgstr "Wallet List"
-
-msgid "Files you attach in chats, upload here, or that Firefly AI saves for you appear here."
-msgstr "Files you attach in chats, upload here, or that Firefly AI saves for you appear here."
 
 msgid "Browse the Base channel"
 msgstr "Browse the Base channel"
@@ -1672,6 +1676,9 @@ msgstr "Walk me through this transaction step by step, with the call trace and f
 msgid "Could not attach that file."
 msgstr "Could not attach that file."
 
+msgid "Uploads"
+msgstr "Uploads"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -1806,7 +1813,7 @@ msgstr "Could not copy the link."
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 
-#. placeholder {0}: file.name
+#. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "Could not upload {0}."
 
@@ -1901,6 +1908,10 @@ msgstr "Working…"
 
 msgid "Editing {files} files"
 msgstr "Editing {files} files"
+
+#. placeholder {0}: job.filename
+msgid "Uploading {0}"
+msgstr "Uploading {0}"
 
 msgid "Decode the Ronin bridge hack"
 msgstr "Decode the Ronin bridge hack"

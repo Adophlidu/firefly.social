@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { EVE_HOST } from '#/constants.js';
 import { parseArtifactAttachmentRef } from '#/lib/artifactHandoff.js';
 import {
     type Artifact,
@@ -9,7 +10,12 @@ import {
     isAcceptedArtifactFile,
     parsePinnedArtifactContentUrl,
     sortArtifacts,
+    uploadArtifact,
 } from '#/lib/artifacts.js';
+
+vi.mock('#/lib/auth.js', () => ({
+    getAuthHeaders: vi.fn(async () => ({ Authorization: 'Bearer t' })),
+}));
 
 function artifact(overrides: Partial<Artifact>): Artifact {
     return {
@@ -124,5 +130,106 @@ describe('parsePinnedArtifactContentUrl', () => {
         expect(parsePinnedArtifactContentUrl(artifactContentUrl('q1Zr_a'))).toBeNull();
         expect(parsePinnedArtifactContentUrl('https://evil.example/api/artifacts/a/content?version=1')).toBeNull();
         expect(parsePinnedArtifactContentUrl('data:image/png;base64,AA==')).toBeNull();
+    });
+});
+
+class FakeXHR {
+    static latest: FakeXHR | null = null;
+    upload: { onprogress: ((event: ProgressEvent) => void) | null } = { onprogress: null };
+    status = 0;
+    responseText = '';
+    method = '';
+    url = '';
+    headers: Record<string, string> = {};
+    body: Document | XMLHttpRequestBodyInit | null = null;
+    onload: (() => void) | null = null;
+    onerror: (() => void) | null = null;
+
+    constructor() {
+        FakeXHR.latest = this;
+    }
+
+    open(method: string, url: string) {
+        this.method = method;
+        this.url = url;
+    }
+
+    setRequestHeader(name: string, value: string) {
+        this.headers[name] = value;
+    }
+
+    send(body?: Document | XMLHttpRequestBodyInit | null) {
+        this.body = body ?? null;
+    }
+}
+
+describe('uploadArtifact', () => {
+    afterEach(() => {
+        FakeXHR.latest = null;
+        vi.unstubAllGlobals();
+    });
+
+    it('posts through fetch when the caller does not need progress', async () => {
+        const fetchMock = vi.fn(async () => ({
+            status: 200,
+            json: async () => ({ ok: true, artifact: artifact({ filename: 'note.txt' }) }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+        const blob = new Blob(['hi'], { type: 'text/plain' });
+
+        await expect(uploadArtifact(blob, { filename: 'note.txt', source: 'chat' })).resolves.toMatchObject({
+            filename: 'note.txt',
+        });
+
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/artifacts?source=chat&filename=note.txt`, {
+            method: 'POST',
+            headers: { Authorization: 'Bearer t', 'Content-Type': 'text/plain' },
+            body: blob,
+        });
+    });
+
+    it('reports byte progress and returns the artifact', async () => {
+        vi.stubGlobal('XMLHttpRequest', FakeXHR);
+        const progress: number[] = [];
+        const blob = new Blob(['hello'], { type: 'text/plain' });
+        const pending = uploadArtifact(blob, {
+            filename: 'note.txt',
+            source: 'library',
+            onProgress: (fraction) => progress.push(fraction),
+        });
+
+        await vi.waitFor(() => expect(FakeXHR.latest?.url).toBeTruthy());
+        const xhr = FakeXHR.latest!;
+        xhr.upload.onprogress?.({ lengthComputable: true, loaded: 2, total: 4 } as ProgressEvent);
+        xhr.status = 200;
+        xhr.responseText = JSON.stringify({
+            ok: true,
+            artifact: artifact({ filename: 'note.txt', source: 'library' }),
+        });
+        xhr.onload?.();
+
+        await expect(pending).resolves.toMatchObject({ filename: 'note.txt', source: 'library' });
+        expect(progress).toEqual([0.5]);
+        expect(xhr.method).toBe('POST');
+        expect(xhr.url).toBe(`${EVE_HOST}/api/artifacts?source=library&filename=note.txt`);
+        expect(xhr.headers).toMatchObject({ Authorization: 'Bearer t', 'Content-Type': 'text/plain' });
+        expect(xhr.body).toBe(blob);
+    });
+
+    it('turns a rejected upload into an ApiError with the status', async () => {
+        vi.stubGlobal('XMLHttpRequest', FakeXHR);
+        const pending = uploadArtifact(new Blob(['x'], { type: 'text/plain' }), {
+            filename: 'note.txt',
+            source: 'library',
+            onProgress: () => undefined,
+        });
+
+        await vi.waitFor(() => expect(FakeXHR.latest).not.toBeNull());
+        const xhr = FakeXHR.latest!;
+        xhr.status = 415;
+        xhr.responseText = JSON.stringify({ ok: false, error: 'unsupported' });
+        xhr.onload?.();
+
+        await expect(pending).rejects.toMatchObject({ name: 'ApiError', status: 415 });
     });
 });

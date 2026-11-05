@@ -241,6 +241,9 @@ msgstr "按 TVL 排序的 Base 链借贷协议。"
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授权已被拒绝。"
 
+msgid "Drop files here, attach them in a chat, or upload them. Files Firefly AI saves for you appear here too."
+msgstr "把文件拖放到这里，或在对话中添加、在此上传。Firefly AI 为你保存的文件也会显示在这里。"
+
 msgid "Jump to question"
 msgstr "跳转到问题"
 
@@ -379,6 +382,9 @@ msgstr "各条链的 TVL 排名和占比"
 
 msgid "How has the total stablecoin market cap changed over the past month?"
 msgstr "整个稳定币市场的总市值最近一个月怎么变的？"
+
+msgid "Drop files to upload"
+msgstr "拖放文件即可上传"
 
 msgid "Aave's current TVL and how it splits across chains."
 msgstr "Aave 当前的 TVL 及其在各链上的分布。"
@@ -676,6 +682,7 @@ msgid "Uniswap's daily volume"
 msgstr "Uniswap 日交易量"
 
 #. placeholder {0}: file.name
+#. placeholder {0}: job.filename
 msgid "{0}: this file type isn't supported."
 msgstr "{0}：不支持此文件类型。"
 
@@ -1141,9 +1148,6 @@ msgstr "NVDA 永续合约现在的价格。"
 
 msgid "Wallet List"
 msgstr "钱包列表"
-
-msgid "Files you attach in chats, upload here, or that Firefly AI saves for you appear here."
-msgstr "你在对话中添加的附件、在此上传的文件以及 Firefly AI 为你保存的文件都会显示在这里。"
 
 msgid "Browse the Base channel"
 msgstr "逛逛 Base 频道"
@@ -1659,6 +1663,9 @@ msgstr "一步步带我看这笔交易，包括调用过程和手续费：0xc310
 msgid "Could not attach that file."
 msgstr "无法添加该文件。"
 
+msgid "Uploads"
+msgstr "正在上传"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -1793,7 +1800,7 @@ msgstr "无法复制链接。"
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "X 上影响力前 5 的加密账号是谁？他们投了哪些项目？"
 
-#. placeholder {0}: file.name
+#. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "无法上传 {0}。"
 
@@ -1887,6 +1894,10 @@ msgstr "工作中…"
 
 msgid "Editing {files} files"
 msgstr "正在编辑 {files} 个文件"
+
+#. placeholder {0}: job.filename
+msgid "Uploading {0}"
+msgstr "正在上传 {0}"
 
 msgid "Decode the Ronin bridge hack"
 msgstr "解读 Ronin 跨链桥被盗"

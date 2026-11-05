@@ -2,7 +2,7 @@ import { type ChatFilePreviewKind, chatFilePreviewKind } from '@dimensiondev/ui/
 import { saveBlobAs } from '@dimensiondev/ui/sandboxFiles';
 
 import { EVE_HOST } from '#/constants.js';
-import { apiFetch } from '#/lib/api.js';
+import { ApiError, apiFetch } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 
 /** Where a file came from. Unknown values are user files; the list is expected to grow. */
@@ -84,15 +84,72 @@ export function listArtifacts(options: {
 
 export async function uploadArtifact(
     file: Blob,
-    options: { filename: string; source: 'chat' | 'library' },
+    options: {
+        filename: string;
+        source: 'chat' | 'library';
+        /** Byte progress, 0 to 1. Present only for callers that draw a progress bar. */
+        onProgress?: (fraction: number) => void;
+    },
 ): Promise<Artifact> {
     const params = new URLSearchParams({ source: options.source, filename: options.filename });
-    const { artifact } = await apiFetch<{ artifact: Artifact }>(`/api/artifacts?${params.toString()}`, {
-        method: 'POST',
-        headers: { 'Content-Type': file.type || 'application/octet-stream' },
-        body: file,
+    const path = `/api/artifacts?${params.toString()}`;
+    // fetch has no upload progress. Chat sends without a bar and keeps using it.
+    if (!options.onProgress) {
+        const { artifact } = await apiFetch<{ artifact: Artifact }>(path, {
+            method: 'POST',
+            headers: { 'Content-Type': file.type || 'application/octet-stream' },
+            body: file,
+        });
+        return artifact;
+    }
+    const headers = await getAuthHeaders();
+    return postArtifact(path, file, headers, options.onProgress);
+}
+
+function parseUploadedArtifact(status: number, text: string): Artifact {
+    let body: unknown;
+    try {
+        body = JSON.parse(text);
+    } catch {
+        throw new Error(`Request failed (${status})`);
+    }
+
+    if (typeof body !== 'object' || body === null || !('ok' in body)) {
+        throw new Error(`Request failed (${status})`);
+    }
+    const result = body as { ok: true; artifact: Artifact } | { ok: false; error: string };
+    if (!result.ok) throw new ApiError(result.error, status);
+    return result.artifact;
+}
+
+/** XHR so the library page can read `upload.onprogress`, which fetch does not expose. */
+function postArtifact(
+    path: string,
+    file: Blob,
+    headers: Readonly<Record<string, string>>,
+    onProgress: (fraction: number) => void,
+): Promise<Artifact> {
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', `${EVE_HOST}${path}`);
+
+        for (const [name, value] of Object.entries(headers)) xhr.setRequestHeader(name, value);
+
+        xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+        xhr.upload.onprogress = (event) => {
+            if (!event.lengthComputable || event.total <= 0) return;
+            onProgress(Math.min(1, event.loaded / event.total));
+        };
+        xhr.onload = () => {
+            try {
+                resolve(parseUploadedArtifact(xhr.status, xhr.responseText));
+            } catch (error) {
+                reject(error);
+            }
+        };
+        xhr.onerror = () => reject(new Error('Request failed'));
+        xhr.send(file);
     });
-    return artifact;
 }
 
 export async function renameArtifact(artifactId: string, title: string): Promise<Artifact> {

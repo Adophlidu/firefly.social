@@ -23,6 +23,7 @@ import { useRouter } from 'next/navigation.js';
 import { type ChangeEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { type ArtifactAction, ArtifactItem, type ArtifactView } from '#/components/ArtifactItem.js';
+import { type ArtifactUploadJob, ArtifactUploadList } from '#/components/ArtifactUploadList.js';
 import { useArtifacts } from '#/hooks/useArtifacts.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { ApiError } from '#/lib/api.js';
@@ -65,6 +66,10 @@ function writeStored(key: string, value: string) {
     } catch {
         // Storage blocked: the choice lasts for this visit only.
     }
+}
+
+function dragHasFiles(dataTransfer: DataTransfer | null): dataTransfer is DataTransfer {
+    return !!dataTransfer && Array.from(dataTransfer.types).includes('Files');
 }
 
 function publishArtifactView(view: ArtifactView) {
@@ -125,7 +130,8 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
     // A saved list view is shown by CSS until then (see globals.css).
     const [viewReady, setViewReady] = useState(false);
     const [busyId, setBusyId] = useState<string | null>(null);
-    const [uploading, setUploading] = useState(false);
+    const [uploads, setUploads] = useState<ArtifactUploadJob[]>([]);
+    const [isDragging, setIsDragging] = useState(false);
     // Keep the artifact after close so the exit transition does not flash an empty title.
     const [dialog, setDialog] = useState<{ open: boolean; pending: PendingDelete | null }>({
         open: false,
@@ -246,13 +252,9 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         });
     };
 
-    const handleFiles = async (event: ChangeEvent<HTMLInputElement>) => {
-        const files = [...(event.target.files ?? [])];
-        // Picking the same file again must fire `change` again.
-        event.target.value = '';
-        if (!files.length) return;
-        setUploading(true);
-        try {
+    const uploadFiles = useCallback(
+        (files: readonly File[]) => {
+            const accepted: File[] = [];
             for (const file of files) {
                 if (!isAcceptedArtifactFile(file.name)) {
                     enqueueSnackbar(t`${file.name}: this file type isn't supported.`, { variant: 'error' });
@@ -262,22 +264,103 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                     enqueueSnackbar(t`${file.name}: files must be under 25 MB and not empty.`, { variant: 'error' });
                     continue;
                 }
-                try {
-                    const typed = file.type ? file : new Blob([file], { type: resolveAttachmentMediaType(file) });
-                    upsert(await uploadArtifact(typed, { filename: file.name, source: 'library' }));
-                } catch (uploadError) {
-                    enqueueSnackbar(
-                        uploadError instanceof ApiError && uploadError.status === 415
-                            ? t`${file.name}: this file type isn't supported.`
-                            : t`Could not upload ${file.name}.`,
-                        { variant: 'error' },
-                    );
-                }
+                accepted.push(file);
             }
-        } finally {
-            setUploading(false);
-        }
+
+            if (!accepted.length) return;
+
+            setTab('yours');
+            const jobs = accepted.map((file) => ({
+                id: crypto.randomUUID(),
+                file,
+                filename: file.name,
+            }));
+            setUploads((current) => [
+                ...current,
+                ...jobs.map((job) => ({ id: job.id, filename: job.filename, progress: null })),
+            ]);
+
+            // Each file posts on its own. Waiting in a loop would upload them one at a time.
+            void Promise.all(
+                jobs.map(async (job) => {
+                    const typed = job.file.type
+                        ? job.file
+                        : new Blob([job.file], { type: resolveAttachmentMediaType(job.file) });
+                    try {
+                        const artifact = await uploadArtifact(typed, {
+                            filename: job.filename,
+                            source: 'library',
+                            onProgress: (fraction) => {
+                                const percent = Math.round(fraction * 100);
+                                setUploads((current) => {
+                                    const existing = current.find((item) => item.id === job.id);
+                                    if (!existing || Math.round((existing.progress ?? -1) * 100) === percent) {
+                                        return current;
+                                    }
+                                    return current.map((item) =>
+                                        item.id === job.id ? { ...item, progress: percent / 100 } : item,
+                                    );
+                                });
+                            },
+                        });
+                        upsert(artifact);
+                    } catch (uploadError) {
+                        enqueueSnackbar(
+                            uploadError instanceof ApiError && uploadError.status === 415
+                                ? t`${job.filename}: this file type isn't supported.`
+                                : t`Could not upload ${job.filename}.`,
+                            { variant: 'error' },
+                        );
+                    } finally {
+                        setUploads((current) => current.filter((item) => item.id !== job.id));
+                    }
+                }),
+            );
+        },
+        [enqueueSnackbar, t, upsert],
+    );
+
+    const handleFiles = (event: ChangeEvent<HTMLInputElement>) => {
+        const files = [...(event.target.files ?? [])];
+        // Picking the same file again must fire `change` again.
+        event.target.value = '';
+        uploadFiles(files);
     };
+
+    // The listener covers the whole iframe, including gaps the page box does not.
+    // Without preventDefault the browser opens the dropped file instead.
+    useEffect(() => {
+        // dragleave also fires while moving across child elements, and file drags
+        // often report no relatedTarget. Wait briefly so a following dragover can cancel it.
+        let leftTimer = 0;
+        const onDragOver = (event: DragEvent) => {
+            if (!dragHasFiles(event.dataTransfer)) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'copy';
+            window.clearTimeout(leftTimer);
+            setIsDragging(true);
+        };
+        const onDragLeave = () => {
+            window.clearTimeout(leftTimer);
+            leftTimer = window.setTimeout(() => setIsDragging(false), 80);
+        };
+        const onDrop = (event: DragEvent) => {
+            if (!dragHasFiles(event.dataTransfer)) return;
+            event.preventDefault();
+            window.clearTimeout(leftTimer);
+            setIsDragging(false);
+            uploadFiles([...event.dataTransfer.files]);
+        };
+        document.addEventListener('dragover', onDragOver);
+        document.addEventListener('dragleave', onDragLeave);
+        document.addEventListener('drop', onDrop);
+        return () => {
+            window.clearTimeout(leftTimer);
+            document.removeEventListener('dragover', onDragOver);
+            document.removeEventListener('dragleave', onDragLeave);
+            document.removeEventListener('drop', onDrop);
+        };
+    }, [uploadFiles]);
 
     const sortOptions: ReadonlyArray<{ value: ArtifactSort; label: string }> = [
         { value: 'updated', label: t`Last updated` },
@@ -322,6 +405,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
             return <ArtifactSkeleton view={view} />;
         }
         if (!sorted.length) {
+            if (!query.trim() && uploads.length > 0) return null;
             return query.trim() ? (
                 <NoResultsFallback className="py-20" message={<Trans>No files match “{query.trim()}”.</Trans>} />
             ) : (
@@ -330,7 +414,8 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                     message={<Trans>No files yet</Trans>}
                     description={
                         <Trans>
-                            Files you attach in chats, upload here, or that Firefly AI saves for you appear here.
+                            Drop files here, attach them in a chat, or upload them. Files Firefly AI saves for you
+                            appear here too.
                         </Trans>
                     }
                 />
@@ -378,10 +463,9 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                     <ActionButton
                         size="sm"
                         className="w-auto flex-none gap-1.5 px-3"
-                        loading={uploading}
                         onClick={() => fileInputRef.current?.click()}
                     >
-                        {uploading ? null : <UploadIcon className="size-4" />}
+                        <UploadIcon className="size-4" />
                         <Trans>Upload</Trans>
                     </ActionButton>
                     <input
@@ -390,7 +474,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                         multiple
                         accept={ARTIFACT_ACCEPT}
                         className="hidden"
-                        onChange={(event) => void handleFiles(event)}
+                        onChange={handleFiles}
                     />
                 </header>
 
@@ -464,8 +548,21 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                     </div>
                 </div>
 
-                <section aria-label={t`Files`}>{renderBody()}</section>
+                <section aria-label={t`Files`} className="flex flex-col gap-4">
+                    <ArtifactUploadList jobs={uploads} />
+                    {renderBody()}
+                </section>
             </div>
+            {isDragging ? (
+                <div className="pointer-events-none fixed inset-0 z-30 flex items-center justify-center bg-primaryBottom/80 p-6">
+                    <div className="flex max-w-sm flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-main bg-primaryBottom px-10 py-12 text-center shadow-popover">
+                        <UploadIcon className="size-8 text-main" />
+                        <p className="text-lg font-bold text-main">
+                            <Trans>Drop files to upload</Trans>
+                        </p>
+                    </div>
+                </div>
+            ) : null}
 
             <Modal
                 open={dialog.open}

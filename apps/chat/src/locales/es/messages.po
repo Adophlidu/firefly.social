@@ -246,6 +246,9 @@ msgstr "Protocolos de préstamos en Base ordenados por TVL."
 msgid "{displayName} authorization declined."
 msgstr "Autorización de {displayName} rechazada."
 
+msgid "Drop files here, attach them in a chat, or upload them. Files Firefly AI saves for you appear here too."
+msgstr "Suelta archivos aquí, adjúntalos en un chat o súbelos. Los archivos que Firefly AI guarda para ti también aparecen aquí."
+
 msgid "Jump to question"
 msgstr "Ir a la pregunta"
 
@@ -384,6 +387,9 @@ msgstr "Ordena las cadenas por TVL y muestra la participación de cada una en el
 
 msgid "How has the total stablecoin market cap changed over the past month?"
 msgstr "¿Cómo ha cambiado la capitalización total del mercado de stablecoins en el último mes?"
+
+msgid "Drop files to upload"
+msgstr "Suelta archivos para subirlos"
 
 msgid "Aave's current TVL and how it splits across chains."
 msgstr "El TVL actual de Aave y cómo se reparte entre cadenas."
@@ -681,6 +687,7 @@ msgid "Uniswap's daily volume"
 msgstr "Volumen diario de Uniswap"
 
 #. placeholder {0}: file.name
+#. placeholder {0}: job.filename
 msgid "{0}: this file type isn't supported."
 msgstr "{0}: este tipo de archivo no es compatible."
 
@@ -1152,9 +1159,6 @@ msgstr "A cuánto cotiza el contrato perpetuo de NVDA."
 
 msgid "Wallet List"
 msgstr "Lista de wallets"
-
-msgid "Files you attach in chats, upload here, or that Firefly AI saves for you appear here."
-msgstr "Aquí aparecen los archivos que adjuntas en los chats, subes aquí o que Firefly AI guarda para ti."
 
 msgid "Browse the Base channel"
 msgstr "Explora el canal de Base"
@@ -1673,6 +1677,9 @@ msgstr "Explícame esta transacción paso a paso, con la traza de llamadas y las
 msgid "Could not attach that file."
 msgstr "No se pudo adjuntar ese archivo."
 
+msgid "Uploads"
+msgstr "Subidas"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -1807,7 +1814,7 @@ msgstr "No se pudo copiar el enlace."
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "¿Cuáles son las 5 cuentas cripto más influyentes en X y en qué han invertido?"
 
-#. placeholder {0}: file.name
+#. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "No se pudo subir {0}."
 
@@ -1902,6 +1909,10 @@ msgstr "Trabajando…"
 
 msgid "Editing {files} files"
 msgstr "Editando {files} archivos"
+
+#. placeholder {0}: job.filename
+msgid "Uploading {0}"
+msgstr "Subiendo {0}"
 
 msgid "Decode the Ronin bridge hack"
 msgstr "Descifra el hackeo del puente Ronin"
