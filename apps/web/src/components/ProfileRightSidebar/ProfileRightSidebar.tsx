@@ -2,6 +2,7 @@
 
 import { memo, type ReactNode } from 'react';
 
+import { AsideAdvertisement } from '#/components/AsideAdvertisement.js';
 import { DefaultRightSidebarContent } from '#/components/DefaultRightSidebarContent.js';
 import { SignedOutLoginCard } from '#/components/ProfileRightSidebar/SignedOutLoginCard.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
@@ -19,6 +20,7 @@ interface Props {
 const SignedOutProfileAside = memo(function SignedOutProfileAside({ relevantPeople }: Props) {
     return (
         <div className="flex flex-col gap-4">
+            <AsideAdvertisement />
             <SignedOutLoginCard />
             {relevantPeople}
         </div>
@@ -26,8 +28,8 @@ const SignedOutProfileAside = memo(function SignedOutProfileAside({ relevantPeop
 });
 
 /**
- * The aside of a page that pitches sign-in: the default content for signed-in users, the sign-in
- * card (plus Relevant people or the default content) for visitors.
+ * The aside of a page that pitches sign-in: the default content for signed-in users, the ad then the
+ * sign-in card (plus Relevant people or the rest of the default content) for visitors.
  * Until the session is known both are rendered and the session hint in globals.css keeps only one.
  */
 export const ProfileRightSidebar = memo(function ProfileRightSidebar({
@@ -39,20 +41,18 @@ export const ProfileRightSidebar = memo(function ProfileRightSidebar({
 
     if (withDefaultContent) {
         // Everyone keeps the default aside at one spot in the tree, so it never remounts as the
-        // session resolves; the card is placed above it with flex order instead.
+        // session resolves; the card slots in right below its ad.
         const showCard = enabled && state !== 'signed-in';
         return (
-            <>
-                <DefaultRightSidebarContent />
-                {showCard ? (
-                    <div className="contents" data-signed-out-only={state === 'pending' ? '' : undefined}>
-                        {/* -mb-4 cancels the first:mt-4 the aside's first DOM child carries */}
-                        <div className="-order-1 -mb-4 mt-4">
+            <DefaultRightSidebarContent
+                afterAd={
+                    showCard ? (
+                        <div data-signed-out-only={state === 'pending' ? '' : undefined}>
                             <SignedOutLoginCard />
                         </div>
-                    </div>
-                ) : null}
-            </>
+                    ) : null
+                }
+            />
         );
     }
 

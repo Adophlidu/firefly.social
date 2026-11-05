@@ -1,6 +1,7 @@
 /// @vitest-environment jsdom
 
 import { cleanup, render } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { ProfileRightSidebar } from '#/components/ProfileRightSidebar/ProfileRightSidebar.js';
@@ -12,7 +13,15 @@ vi.mock('#/hooks/usePersistedProfilesReady.js', () => ({
     usePersistedProfilesReady: () => state.profilesReady,
 }));
 vi.mock('#/components/DefaultRightSidebarContent.js', () => ({
-    DefaultRightSidebarContent: () => <div data-testid="default-aside" />,
+    DefaultRightSidebarContent: ({ afterAd }: { afterAd?: ReactNode }) => (
+        <div data-testid="default-aside">
+            <div data-testid="ad" />
+            {afterAd}
+        </div>
+    ),
+}));
+vi.mock('#/components/AsideAdvertisement.js', () => ({
+    AsideAdvertisement: () => <div data-testid="ad" />,
 }));
 vi.mock('#/components/ProfileRightSidebar/SignedOutLoginCard.js', () => ({
     SignedOutLoginCard: () => <div data-testid="login-card" />,
@@ -26,10 +35,12 @@ describe('ProfileRightSidebar', () => {
 
     afterEach(cleanup);
 
-    test('shows the sign-in card to a signed-out visitor', () => {
-        const { queryByTestId } = render(<ProfileRightSidebar />);
-        expect(queryByTestId('login-card')).not.toBeNull();
+    test('shows the ad then the sign-in card to a signed-out visitor', () => {
+        const { queryByTestId, getByTestId } = render(<ProfileRightSidebar />);
         expect(queryByTestId('default-aside')).toBeNull();
+        expect(getByTestId('ad').compareDocumentPosition(getByTestId('login-card'))).toBe(
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        );
     });
 
     test('shows the default aside to a signed-in user', () => {
@@ -48,8 +59,10 @@ describe('ProfileRightSidebar', () => {
 
     test('keeps the default aside next to the card for a visitor when asked to', () => {
         const { getByTestId } = render(<ProfileRightSidebar withDefaultContent />);
-        expect(getByTestId('default-aside')).not.toBeNull();
-        expect(getByTestId('login-card').parentElement?.className).toContain('-order-1');
+        const card = getByTestId('login-card');
+        // Right below the ad, never above it.
+        expect(card.parentElement?.previousElementSibling).toBe(getByTestId('ad'));
+        expect(getByTestId('default-aside').contains(card)).toBe(true);
     });
 
     test('never hides the default aside behind a session marker when kept', () => {

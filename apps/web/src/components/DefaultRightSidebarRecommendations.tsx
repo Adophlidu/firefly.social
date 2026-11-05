@@ -1,14 +1,13 @@
 'use client';
 
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
-import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
 import { CalendarCardSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
 import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { Section } from '@dimensiondev/ui/Section';
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 
+import { AsideAdvertisement } from '#/components/AsideAdvertisement.js';
 import { Calendar } from '#/components/Calendar/Calendar.js';
-import { HomeAdvertisement } from '#/components/HomeAdvertisement.js';
 import { SignedInSlot } from '#/components/SignedInSlot.js';
 import { SuggestedChannels } from '#/components/SuggestedChannels/SuggestedChannels.js';
 import { SuggestedFollows } from '#/components/SuggestedFollows/SuggestedFollows.js';
@@ -23,7 +22,12 @@ const suggestionsSkeleton = (
     </>
 );
 
-export const DefaultRightSidebarRecommendations = memo(function DefaultRightSidebarRecommendations() {
+interface Props {
+    /** Rendered between the ad and the recommendations: the ad always comes first. */
+    afterAd?: ReactNode;
+}
+
+export const DefaultRightSidebarRecommendations = memo(function DefaultRightSidebarRecommendations({ afterAd }: Props) {
     // Match the aside's 1024px breakpoint so visible tablet sidebars load their content too.
     // Keep the same skeleton structure until hydration to avoid shifting the layout.
     const isSidebarVisible = useMediaQuery('(min-width: 1024px)');
@@ -37,9 +41,8 @@ export const DefaultRightSidebarRecommendations = memo(function DefaultRightSide
 
     return (
         <>
-            <Section title="Advertisement">
-                {isSidebarVisible ? <HomeAdvertisement /> : <AdvertisementSkeleton />}
-            </Section>
+            <AsideAdvertisement />
+            {afterAd}
             <WithinDiscover
                 otherwise={
                     <SignedInSlot signedIn={signedIn} placeholder={suggestionsSkeleton}>
