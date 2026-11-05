@@ -1066,7 +1066,7 @@ msgid "How USDC supply is distributed across chains."
 msgstr "USDC 供应量在各条链上的分布。"
 
 msgid "You're out of AI credits. <0>Redeem an invite code</0> to keep chatting."
-msgstr "AI 积分不足，请<0>兑换邀请码</0>后继续聊天。"
+msgstr "AI Token 不足，请<0>兑换邀请码</0>后继续聊天。"
 
 msgid "Inside the Bybit hack"
 msgstr "拆解 Bybit 被盗事件"
@@ -1367,7 +1367,7 @@ msgid "Scroll to bottom"
 msgstr "滚动到底部"
 
 msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
-msgstr "已领取 {claimed} 积分。已全部用完。请兑换邀请码后继续聊天。"
+msgstr "已领取 {claimed} Token，已全部用完，请兑换邀请码后继续聊天。"
 
 msgid "This month's top Polymarket earners"
 msgstr "本月 Polymarket 收益榜"
@@ -1467,11 +1467,11 @@ msgid "How total stablecoin market cap changed over the past month."
 msgstr "稳定币总市值最近一个月的变化。"
 
 msgid "We couldn't check your AI credits right now. Please try again later."
-msgstr "暂时无法查询 AI 积分，请稍后重试。"
+msgstr "暂时无法查询 AI Token，请稍后重试。"
 
 #. placeholder {0}: usage.usedPercent
 msgid "Claimed {claimed} credits. Used {0}%. {remaining} credits remain."
-msgstr "已领取 {claimed} 积分。已使用 {0}%。剩余 {remaining} 积分。"
+msgstr "已领取 {claimed} Token，已使用 {0}%，剩余 {remaining} Token。"
 
 msgid "Today's fastest-growing protocols"
 msgstr "今日增长最快的协议"
@@ -2026,7 +2026,7 @@ msgid "Show results"
 msgstr "查看结果"
 
 msgid "You're out of AI credits. Redeem an invite code to keep chatting."
-msgstr "AI 积分不足，请兑换邀请码后继续聊天。"
+msgstr "AI Token 不足，请兑换邀请码后继续聊天。"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
