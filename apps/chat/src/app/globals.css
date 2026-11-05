@@ -19,6 +19,20 @@
     }
 }
 
+/* Artifacts library: the layout lives in localStorage, which the server cannot
+   read, and the host reveals this document's SSR shell before hydration.
+   Both shapes are in that shell; the parse-time script sets
+   data-artifacts-view so the saved one is what paints. */
+html[data-artifacts-view='list'] [data-artifact-skeleton='grid'],
+html[data-artifacts-view='list'] [data-artifact-toggle='grid'] {
+    display: none;
+}
+
+html:not([data-artifacts-view='list']) [data-artifact-skeleton='list'],
+html:not([data-artifacts-view='list']) [data-artifact-toggle='list'] {
+    display: none;
+}
+
 html,
 body {
     height: 100%;

@@ -20,7 +20,7 @@ import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation.js';
-import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type ChangeEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { type ArtifactAction, ArtifactItem, type ArtifactView } from '#/components/ArtifactItem.js';
 import { useArtifacts } from '#/hooks/useArtifacts.js';
@@ -42,12 +42,12 @@ import {
     sortArtifacts,
     uploadArtifact,
 } from '#/lib/artifacts.js';
+import { ARTIFACT_VIEW_STORAGE_KEY } from '#/lib/artifactViewPreference.js';
 import { resolveAttachmentMediaType } from '#/lib/chatAttachments.js';
 import { requestHostOpenChat, requestHostOpenFilePreview } from '#/lib/iframeBridge.js';
 
 type ArtifactsTab = 'yours' | 'shared';
 
-const VIEW_STORAGE_KEY = 'firefly-chat:artifacts-view';
 const SORT_STORAGE_KEY = 'firefly-chat:artifacts-sort';
 
 function readStored<const T extends string>(key: string, allowed: readonly T[], fallback: NoInfer<T>): T {
@@ -67,6 +67,48 @@ function writeStored(key: string, value: string) {
     }
 }
 
+function publishArtifactView(view: ArtifactView) {
+    document.documentElement.setAttribute('data-artifacts-view', view);
+}
+
+function ArtifactSkeleton({ view, pending = false }: { view: ArtifactView; pending?: boolean }) {
+    if (view === 'grid') {
+        return (
+            <ul
+                className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                data-artifact-skeleton={pending ? 'grid' : undefined}
+                aria-busy
+            >
+                {Array.from({ length: 6 }, (_, index) => (
+                    <li key={index} className="overflow-hidden rounded-2xl border border-line">
+                        <Skeleton className="aspect-[16/10] w-full rounded-none" />
+                        <div className="flex items-center gap-2 p-3">
+                            <Skeleton className="size-9 shrink-0 rounded-lg" />
+                            <div className="flex flex-1 flex-col gap-2">
+                                <Skeleton className="h-4 w-2/3" />
+                                <Skeleton className="h-3 w-1/3" />
+                            </div>
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        );
+    }
+    return (
+        <ul className="flex flex-col gap-1" data-artifact-skeleton={pending ? 'list' : undefined} aria-busy>
+            {Array.from({ length: 6 }, (_, index) => (
+                <li key={index} className="flex items-center gap-3 px-3 py-2.5">
+                    <Skeleton className="size-10 shrink-0 rounded-lg" />
+                    <div className="flex flex-1 flex-col gap-2">
+                        <Skeleton className="h-4 w-1/2" />
+                        <Skeleton className="h-3 w-1/4" />
+                    </div>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
 interface PendingDelete {
     artifact: Artifact;
 }
@@ -79,6 +121,9 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
     const [query, setQuery] = useState('');
     const [view, setView] = useState<ArtifactView>('grid');
     const [sort, setSort] = useState<ArtifactSort>('updated');
+    // False until localStorage is applied, so the server HTML matches hydration.
+    // A saved list view is shown by CSS until then (see globals.css).
+    const [viewReady, setViewReady] = useState(false);
     const [busyId, setBusyId] = useState<string | null>(null);
     const [uploading, setUploading] = useState(false);
     // Keep the artifact after close so the exit transition does not flash an empty title.
@@ -89,10 +134,14 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
     const fileInputRef = useRef<HTMLInputElement>(null);
     const sentinelRef = useRef<HTMLDivElement>(null);
 
-    // Stored choices are read after mount so the server render matches the first client render.
-    useEffect(() => {
-        setView(readStored(VIEW_STORAGE_KEY, ['grid', 'list'], 'grid'));
+    // Before paint, so the post-hydration frame is already the saved layout.
+    // Reading in render would disagree with the server HTML.
+    useLayoutEffect(() => {
+        const storedView = readStored(ARTIFACT_VIEW_STORAGE_KEY, ['grid', 'list'], 'grid');
+        setView(storedView);
         setSort(readStored(SORT_STORAGE_KEY, ['updated', 'created', 'name'], 'updated'));
+        publishArtifactView(storedView);
+        setViewReady(true);
     }, []);
 
     // Sharing is not built yet, so "Shared with you" has nothing to load.
@@ -119,7 +168,8 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
 
     const changeView = (next: ArtifactView) => {
         setView(next);
-        writeStored(VIEW_STORAGE_KEY, next);
+        writeStored(ARTIFACT_VIEW_STORAGE_KEY, next);
+        publishArtifactView(next);
     };
 
     const changeSort = (next: ArtifactSort) => {
@@ -260,34 +310,16 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
             );
         }
         if (!sorted || isSearching) {
-            return view === 'grid' ? (
-                <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy>
-                    {Array.from({ length: 6 }, (_, index) => (
-                        <li key={index} className="overflow-hidden rounded-2xl border border-line">
-                            <Skeleton className="aspect-[16/10] w-full rounded-none" />
-                            <div className="flex items-center gap-2 p-3">
-                                <Skeleton className="size-9 shrink-0 rounded-lg" />
-                                <div className="flex flex-1 flex-col gap-2">
-                                    <Skeleton className="h-4 w-2/3" />
-                                    <Skeleton className="h-3 w-1/3" />
-                                </div>
-                            </div>
-                        </li>
-                    ))}
-                </ul>
-            ) : (
-                <ul className="flex flex-col gap-1" aria-busy>
-                    {Array.from({ length: 6 }, (_, index) => (
-                        <li key={index} className="flex items-center gap-3 px-3 py-2.5">
-                            <Skeleton className="size-10 shrink-0 rounded-lg" />
-                            <div className="flex flex-1 flex-col gap-2">
-                                <Skeleton className="h-4 w-1/2" />
-                                <Skeleton className="h-3 w-1/4" />
-                            </div>
-                        </li>
-                    ))}
-                </ul>
-            );
+            // Both shapes are in the SSR shell; CSS shows the saved one.
+            if (!viewReady) {
+                return (
+                    <>
+                        <ArtifactSkeleton view="grid" pending />
+                        <ArtifactSkeleton view="list" pending />
+                    </>
+                );
+            }
+            return <ArtifactSkeleton view={view} />;
         }
         if (!sorted.length) {
             return query.trim() ? (
@@ -404,12 +436,31 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                                 ))}
                             </MenuGroup>
                         </MoreActionMenu>
-                        <IconButton
-                            icon={view === 'grid' ? MenuIcon : GridIcon}
-                            label={view === 'grid' ? t`List view` : t`Grid view`}
-                            className="text-main"
-                            onClick={() => changeView(view === 'grid' ? 'list' : 'grid')}
-                        />
+                        {viewReady ? (
+                            <IconButton
+                                icon={view === 'grid' ? MenuIcon : GridIcon}
+                                label={view === 'grid' ? t`List view` : t`Grid view`}
+                                className="text-main"
+                                onClick={() => changeView(view === 'grid' ? 'list' : 'grid')}
+                            />
+                        ) : (
+                            <>
+                                <IconButton
+                                    icon={MenuIcon}
+                                    label={t`List view`}
+                                    className="text-main"
+                                    data-artifact-toggle="grid"
+                                    onClick={() => changeView('list')}
+                                />
+                                <IconButton
+                                    icon={GridIcon}
+                                    label={t`Grid view`}
+                                    className="text-main"
+                                    data-artifact-toggle="list"
+                                    onClick={() => changeView('grid')}
+                                />
+                            </>
+                        )}
                     </div>
                 </div>
 
