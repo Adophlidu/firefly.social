@@ -17,7 +17,6 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation.js';
 import { type ChangeEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -76,14 +75,17 @@ function publishArtifactView(view: ArtifactView) {
     document.documentElement.setAttribute('data-artifacts-view', view);
 }
 
+// Three columns only while this iframe is about as wide as the maximized app
+// shell. The shell caps at 1265px beside a 289px sidebar, so the iframe tops
+// out near 976px. `lg` in this app is 1280px and never matches there, which
+// left the wide grid on two columns. 900px keeps three columns for that shell
+// and a window only slightly under it; anything narrower goes back to two.
+const ARTIFACT_GRID_CLASS = 'grid grid-cols-1 gap-4 sm:grid-cols-2 min-[900px]:grid-cols-3';
+
 function ArtifactSkeleton({ view, pending = false }: { view: ArtifactView; pending?: boolean }) {
     if (view === 'grid') {
         return (
-            <ul
-                className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-                data-artifact-skeleton={pending ? 'grid' : undefined}
-                aria-busy
-            >
+            <ul className={ARTIFACT_GRID_CLASS} data-artifact-skeleton={pending ? 'grid' : undefined} aria-busy>
                 {Array.from({ length: 6 }, (_, index) => (
                     <li key={index} className="overflow-hidden rounded-2xl border border-line">
                         <Skeleton className="aspect-[16/10] w-full rounded-none" />
@@ -423,13 +425,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         }
         return (
             <>
-                <ul
-                    className={cn(
-                        view === 'grid'
-                            ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'
-                            : 'flex flex-col gap-1',
-                    )}
-                >
+                <ul className={view === 'grid' ? ARTIFACT_GRID_CLASS : 'flex flex-col gap-1'}>
                     {sorted.map((artifact) => (
                         <ArtifactItem
                             key={artifact.artifactId}
