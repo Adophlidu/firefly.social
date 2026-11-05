@@ -6195,9 +6195,6 @@ msgstr "{name}への接続に失敗しました"
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "このウォレットは侵害されたとフラグが付けられています。信頼したり操作したりしないでください。取引や機密情報の共有を避けてください。安全に！"
 
-msgid "Scan with Firefly App"
-msgstr "Firefly アプリでスキャン"
-
 msgid "Sold"
 msgstr "売却済み"
 

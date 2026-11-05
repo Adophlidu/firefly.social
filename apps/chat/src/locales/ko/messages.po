@@ -1575,9 +1575,6 @@ msgstr "Web3, 답해드립니다."
 msgid "Updating todos {count} times"
 msgstr "할 일을 {count}회 업데이트 중"
 
-msgid "Scan with Firefly App"
-msgstr "Firefly 앱으로 스캔"
-
 msgid "Wallet"
 msgstr "지갑"
 

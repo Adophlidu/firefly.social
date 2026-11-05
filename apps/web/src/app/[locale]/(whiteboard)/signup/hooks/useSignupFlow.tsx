@@ -22,6 +22,7 @@ import {
     type SignupLanding,
 } from '#/helpers/resolveNextSignupStep.js';
 import { SIGNUP_MORE_SOCIAL_PARAM, SIGNUP_STEP_PARAM } from '#/helpers/signupNextPath.js';
+import { getSignupSeenChecks, markSignupCheckSeen } from '#/helpers/signupSeenChecks.js';
 import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { logger } from '#/libs/Logger.js';
 import type { FireflySession } from '#/providers/firefly/Session.js';
@@ -151,7 +152,11 @@ export function useSignupFlow() {
     // so a reload in the middle of it comes back to the form instead of skipping it.
     const enter = useCallback(
         (next: SignupStep) => {
-            if (OPTIONAL_STEPS.has(next)) useSignupFlowStore.getState().markShown(next);
+            if (OPTIONAL_STEPS.has(next)) {
+                const flow = useSignupFlowStore.getState();
+                flow.markShown(next);
+                if (flow.accountId) markSignupCheckSeen(flow.accountId, next);
+            }
             goTo(next);
         },
         [goTo],
@@ -183,7 +188,10 @@ export function useSignupFlow() {
                     flow.start(accountId, isNewAccount(session, accountId));
                     const connections = await fetchConnections();
                     const check = recordFireflyAccountCheck(accountId, connections.account);
-                    const next = resolveNextSignupStep(connections, useSignupFlowStore.getState());
+                    const next = resolveNextSignupStep(connections, {
+                        ...useSignupFlowStore.getState(),
+                        seen: getSignupSeenChecks(accountId),
+                    });
                     if (next !== SignupStep.Success) {
                         enter(next);
                         return;

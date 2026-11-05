@@ -1589,9 +1589,6 @@ msgstr "Web3, resuelto."
 msgid "Updating todos {count} times"
 msgstr "Actualizando tareas {count} veces"
 
-msgid "Scan with Firefly App"
-msgstr "Escanear con la app de Firefly"
-
 msgid "Wallet"
 msgstr "Billetera"
 

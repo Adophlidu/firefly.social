@@ -6195,9 +6195,6 @@ msgstr "{name} 연결에 실패했습니다"
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "이 지갑은 손상된 것으로 표시되었습니다. 신뢰하거나 상호작용하지 마세요. 거래나 민감한 정보 공유를 피하세요. 안전에 유의하세요!"
 
-msgid "Scan with Firefly App"
-msgstr "Firefly 앱으로 스캔"
-
 msgid "Sold"
 msgstr "매도함"
 

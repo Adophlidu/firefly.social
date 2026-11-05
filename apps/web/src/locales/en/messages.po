@@ -6233,9 +6233,6 @@ msgstr "Failed to connect on {name}"
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 
-msgid "Scan with Firefly App"
-msgstr "Scan with Firefly App"
-
 msgid "Sold"
 msgstr "Sold"
 

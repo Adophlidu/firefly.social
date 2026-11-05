@@ -1575,9 +1575,6 @@ msgstr "Web3，有問必答。"
 msgid "Updating todos {count} times"
 msgstr "正在更新待辦 {count} 次"
 
-msgid "Scan with Firefly App"
-msgstr "使用 Firefly App 掃碼"
-
 msgid "Wallet"
 msgstr "錢包"
 

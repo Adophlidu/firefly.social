@@ -171,3 +171,21 @@ describe('resolveNextSignupStep', () => {
         expect(needsProfile(createConnections({ account: [] }))).toBe(true);
     });
 });
+
+describe('resolveNextSignupStep with checks seen in an earlier flow', () => {
+    // a returning X user without an email connection
+    const noEmail = createConnections({ twitter: { connected: [twitter], unconnected: [] } });
+
+    test('a returning account skips a check it was already shown', () => {
+        expect(resolveNextSignupStep(noEmail, { isNew: false, shown: [] })).toBe(SignupStep.AddEmail);
+        expect(resolveNextSignupStep(noEmail, { isNew: false, shown: [], seen: [SignupStep.AddEmail] })).toBe(
+            SignupStep.Success,
+        );
+    });
+
+    test('a new account is still shown the check', () => {
+        expect(resolveNextSignupStep(noEmail, { isNew: true, shown: [], seen: [SignupStep.AddEmail] })).toBe(
+            SignupStep.AddEmail,
+        );
+    });
+});

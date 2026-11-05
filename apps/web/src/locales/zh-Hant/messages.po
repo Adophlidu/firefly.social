@@ -6195,9 +6195,6 @@ msgstr "連結 {name} 失敗"
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "此錢包已被標記為有風險。請勿信任或與其進行互動。避免任何交易或分享敏感資訊。請保持安全！"
 
-msgid "Scan with Firefly App"
-msgstr "使用 Firefly App 掃碼"
-
 msgid "Sold"
 msgstr "售出"
 

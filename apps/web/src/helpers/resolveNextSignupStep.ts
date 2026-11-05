@@ -8,6 +8,8 @@ export interface SignupFlowState {
     isNew: boolean;
     /** steps already shown (completed or skipped) in this signup flow */
     shown: SignupStep[];
+    /** optional checks this account was shown in an earlier signup flow; a returning account skips them */
+    seen?: SignupStep[];
 }
 
 export type SignupLanding = 'identity_active' | 'welcome_back' | 'redirect';
@@ -55,7 +57,8 @@ export function resolveNextSignupStep(
         [SignupStep.ConnectAccounts]: state.isNew || !hasSocialConnection(connections),
     };
 
-    const optional = order.find((step) => needs[step] && !state.shown.includes(step));
+    const done = (step: SignupStep) => state.shown.includes(step) || (!state.isNew && !!state.seen?.includes(step));
+    const optional = order.find((step) => needs[step] && !done(step));
     if (optional) return optional;
 
     if (needsProfile(connections) && !state.shown.includes(SignupStep.CreateAccountForm)) {

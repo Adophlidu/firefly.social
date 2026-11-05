@@ -1252,9 +1252,6 @@ msgstr "No hidden conversations"
 msgid "Updating todos {count} times"
 msgstr "Updating todos {count} times"
 
-msgid "Scan with Firefly App"
-msgstr "Scan with Firefly App"
-
 msgid "Wallet"
 msgstr "Wallet"
 

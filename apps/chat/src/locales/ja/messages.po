@@ -1575,9 +1575,6 @@ msgstr "Web3、解決。"
 msgid "Updating todos {count} times"
 msgstr "To-do を {count} 回更新中"
 
-msgid "Scan with Firefly App"
-msgstr "Firefly アプリでスキャン"
-
 msgid "Wallet"
 msgstr "ウォレット"
 
