@@ -40,6 +40,7 @@ export const PredictionMarketOrderBook = memo<PredictionMarketOrderBookProps>(fu
     const [outcomeId, setOutcomeId] = useState(market.outcomes[0]?.id || '');
     const [spread, setSpread] = useState<MarketOrderBookSpread>(SPREAD_SETTING_OPTIONS[0]);
     const [liveBook, setLiveBook] = useState<LiveOrderBookSnapshot | null>(null);
+    const [showFarOrders, setShowFarOrders] = useState(false);
     const lastPriceRef = useRef<HTMLDivElement>(null);
 
     // FW-8114: live book refresh over the market WS channel. The subscription watches a
@@ -119,11 +120,13 @@ export const PredictionMarketOrderBook = memo<PredictionMarketOrderBookProps>(fu
         [outcomeIndex, market.slug, outcome?.slug],
     );
 
-    const { asks, bids } = useMemo(() => {
+    const { asks, bids, farOrderCount } = useMemo(() => {
         const validSpread = displayData?.showSpreadSetting ? spread : SPREAD_SETTING_OPTIONS[0];
 
-        return buildPolymarketOrderBookPresentation(displayData?.asks || [], displayData?.bids || [], validSpread);
-    }, [displayData?.asks, displayData?.bids, spread, displayData?.showSpreadSetting]);
+        return buildPolymarketOrderBookPresentation(displayData?.asks || [], displayData?.bids || [], validSpread, {
+            hideFarOrders: !showFarOrders,
+        });
+    }, [displayData?.asks, displayData?.bids, spread, displayData?.showSpreadSetting, showFarOrders]);
 
     return (
         <div>
@@ -156,6 +159,9 @@ export const PredictionMarketOrderBook = memo<PredictionMarketOrderBookProps>(fu
                     ref={lastPriceRef}
                     lastPrice={displayData?.lastPrice ?? null}
                     spreads={displayData?.spreads ?? null}
+                    farOrderCount={farOrderCount}
+                    showFarOrders={showFarOrders}
+                    onToggleFarOrders={() => setShowFarOrders((show) => !show)}
                     onPriceClick={handlePriceClick}
                 />
             )}

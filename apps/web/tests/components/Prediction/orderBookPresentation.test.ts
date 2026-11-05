@@ -54,6 +54,47 @@ describe('Polymarket order book presentation', () => {
     });
 
     it('handles empty sides', () => {
-        expect(buildPolymarketOrderBookPresentation([], [], 0.1)).toEqual({ asks: [], bids: [] });
+        expect(buildPolymarketOrderBookPresentation([], [], 0.1)).toEqual({ asks: [], bids: [], farOrderCount: 0 });
+    });
+
+    it('hides extreme orders far from the best price and leaves the depth to the near levels', () => {
+        const asks = [
+            { price: 0.999, size: 10000 },
+            { price: 0.74, size: 2 },
+            { price: 0.73, size: 1 },
+        ];
+        const bids = [
+            { price: 0.72, size: 1 },
+            { price: 0.001, size: 5000 },
+        ];
+
+        const shown = buildPolymarketOrderBookPresentation(asks, bids, 0.1);
+        expect(shown.farOrderCount).toBe(2);
+        expect(shown.asks.map((item) => item.price)).toEqual([0.999, 0.74, 0.73]);
+
+        const hidden = buildPolymarketOrderBookPresentation(asks, bids, 0.1, { hideFarOrders: true });
+        expect(hidden.farOrderCount).toBe(2);
+        expect(hidden.asks.map((item) => item.price)).toEqual([0.74, 0.73]);
+        expect(hidden.bids.map((item) => item.price)).toEqual([0.72]);
+        expect(hidden.asks[0]!.ratio).toBe(1);
+    });
+
+    it('keeps extreme orders near the best price, as in a market about to resolve', () => {
+        const book = buildPolymarketOrderBookPresentation(
+            [
+                { price: 0.999, size: 100 },
+                { price: 0.995, size: 50 },
+            ],
+            [
+                { price: 0.99, size: 20 },
+                { price: 0.98, size: 10 },
+            ],
+            0.1,
+            { hideFarOrders: true },
+        );
+
+        expect(book.farOrderCount).toBe(0);
+        expect(book.asks.map((item) => item.price)).toEqual([0.999, 0.995]);
+        expect(book.bids.map((item) => item.price)).toEqual([0.99, 0.98]);
     });
 });

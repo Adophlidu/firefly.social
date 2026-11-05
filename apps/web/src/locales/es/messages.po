@@ -5456,6 +5456,9 @@ msgstr "Top 31-50"
 msgid "Create a Post"
 msgstr "Crear una publicación"
 
+msgid "Hide far orders"
+msgstr "Ocultar órdenes lejanas"
+
 msgid "Platform filter"
 msgstr "Filtro de plataforma"
 
@@ -7332,6 +7335,12 @@ msgstr "Volumen 24h"
 
 msgid "Your schedule thread has created successfully."
 msgstr "Tu hilo programado se ha creado correctamente."
+
+#. js-lingui:icu=%7BfarOrderCount%2C+plural%2C+one+%7BShow+%23+far+order%7D+other+%7BShow+%23+far+orders%7D%7D&pluralize_on=farOrderCount
+msgid "Show # far order"
+msgid_plural "Show # far orders"
+msgstr[0] "Mostrar # orden lejana"
+msgstr[1] "Mostrar # órdenes lejanas"
 
 msgid "Super Follow"
 msgstr "Súper Seguimiento"

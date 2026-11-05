@@ -5422,6 +5422,9 @@ msgstr "31〜50 位"
 msgid "Create a Post"
 msgstr "投稿を作成"
 
+msgid "Hide far orders"
+msgstr "価格から離れた注文を隠す"
+
 msgid "Platform filter"
 msgstr "プラットフォームフィルター"
 
@@ -7291,6 +7294,11 @@ msgstr "24時間出来高"
 
 msgid "Your schedule thread has created successfully."
 msgstr "予約スレッドが正常に作成されました。"
+
+#. js-lingui:icu=%7BfarOrderCount%2C+plural%2C+one+%7BShow+%23+far+order%7D+other+%7BShow+%23+far+orders%7D%7D&pluralize_on=farOrderCount
+msgid "Show # far order"
+msgid_plural "Show # far orders"
+msgstr[0] "価格から離れた注文を表示（#件）"
 
 msgid "Super Follow"
 msgstr "スーパーフォロー"

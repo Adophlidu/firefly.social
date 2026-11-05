@@ -74,13 +74,40 @@ function buildSidePresentation(
     }));
 }
 
+/** Resting orders at the price extremes (asks ≥ 99¢, bids ≤ 1¢)… */
+const EXTREME_ASK_PRICE = 0.99;
+const EXTREME_BID_PRICE = 0.01;
+/** …that also sit at least this far from the best price on their side. */
+const FAR_FROM_BEST_PRICE = 0.05;
+
+function isFarOrder(item: BetsOrderBookItem, side: OrderBookSide, bestPrice: number) {
+    return side === 'asks'
+        ? item.price >= EXTREME_ASK_PRICE && item.price - bestPrice >= FAR_FROM_BEST_PRICE
+        : item.price <= EXTREME_BID_PRICE && bestPrice - item.price >= FAR_FROM_BEST_PRICE;
+}
+
+function withoutFarOrders(data: BetsOrderBookItem[], side: OrderBookSide) {
+    if (!data.length) return data;
+    const prices = data.map((item) => item.price);
+    const bestPrice = side === 'asks' ? Math.min(...prices) : Math.max(...prices);
+    return data.filter((item) => !isFarOrder(item, side, bestPrice));
+}
+
 export function buildPolymarketOrderBookPresentation(
     asks: BetsOrderBookItem[],
     bids: BetsOrderBookItem[],
     spread: MarketOrderBookSpread,
+    options?: { hideFarOrders?: boolean },
 ) {
+    // Far orders (e.g. a large 99.9¢ ask) stretch the depth bars and bury the levels near the price.
+    const nearAsks = withoutFarOrders(asks, 'asks');
+    const nearBids = withoutFarOrders(bids, 'bids');
+    const hide = !!options?.hideFarOrders;
+
     return {
-        asks: buildSidePresentation(asks, 'asks', spread),
-        bids: buildSidePresentation(bids, 'bids', spread),
+        asks: buildSidePresentation(hide ? nearAsks : asks, 'asks', spread),
+        bids: buildSidePresentation(hide ? nearBids : bids, 'bids', spread),
+        /** Price levels counted as far, whether or not they are hidden. */
+        farOrderCount: asks.length - nearAsks.length + (bids.length - nearBids.length),
     };
 }

@@ -5422,6 +5422,9 @@ msgstr "前 31-50"
 msgid "Create a Post"
 msgstr "創建貼文"
 
+msgid "Hide far orders"
+msgstr "隱藏遠離價格的掛單"
+
 msgid "Platform filter"
 msgstr "平台篩選"
 
@@ -7291,6 +7294,11 @@ msgstr "24小時成交量"
 
 msgid "Your schedule thread has created successfully."
 msgstr "你預約發布的貼文串已成功創建。"
+
+#. js-lingui:icu=%7BfarOrderCount%2C+plural%2C+one+%7BShow+%23+far+order%7D+other+%7BShow+%23+far+orders%7D%7D&pluralize_on=farOrderCount
+msgid "Show # far order"
+msgid_plural "Show # far orders"
+msgstr[0] "顯示 # 筆遠離價格的掛單"
 
 msgid "Super Follow"
 msgstr "超級追蹤"

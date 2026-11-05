@@ -5422,6 +5422,9 @@ msgstr "31-50위"
 msgid "Create a Post"
 msgstr "게시물 작성"
 
+msgid "Hide far orders"
+msgstr "가격에서 먼 주문 숨기기"
+
 msgid "Platform filter"
 msgstr "플랫폼 필터"
 
@@ -7291,6 +7294,11 @@ msgstr "24시간 거래량"
 
 msgid "Your schedule thread has created successfully."
 msgstr "예약 스레드가 성공적으로 생성되었습니다."
+
+#. js-lingui:icu=%7BfarOrderCount%2C+plural%2C+one+%7BShow+%23+far+order%7D+other+%7BShow+%23+far+orders%7D%7D&pluralize_on=farOrderCount
+msgid "Show # far order"
+msgid_plural "Show # far orders"
+msgstr[0] "가격에서 먼 주문 #건 보기"
 
 msgid "Super Follow"
 msgstr "슈퍼 팔로우"

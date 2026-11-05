@@ -3,7 +3,7 @@
 import { useForkRef } from '@dimensiondev/hooks/useForkRef';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans } from '@lingui/react/macro';
+import { Plural, Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode, useEffect, useRef } from 'react';
 
 import type { OrderBookDisplayItem } from '#/components/Prediction/PredictionMarketOrderBook/orderBookPresentation.js';
@@ -16,6 +16,10 @@ interface OrderBookUIProps extends HTMLProps<HTMLDivElement> {
     asks: OrderBookDisplayItem[];
     lastPrice: number | null;
     spreads: number | null;
+    /** Extreme price levels far from the best price; hidden unless `showFarOrders`. */
+    farOrderCount: number;
+    showFarOrders: boolean;
+    onToggleFarOrders: () => void;
     onPriceClick?: (price: number) => void;
 }
 interface OrderBookListProps {
@@ -74,6 +78,9 @@ export const OrderBookUI = memo<OrderBookUIProps>(function OrderBookUI({
     asks,
     lastPrice,
     spreads,
+    farOrderCount,
+    showFarOrders,
+    onToggleFarOrders,
     onPriceClick,
     ref,
 }) {
@@ -126,6 +133,18 @@ export const OrderBookUI = memo<OrderBookUIProps>(function OrderBookUI({
                     onPriceClick={onPriceClick}
                 />
             </div>
+            {farOrderCount > 0 ? (
+                <ClickableButton
+                    className="mt-2 w-full text-center text-xs font-medium text-second hover:underline"
+                    onClick={onToggleFarOrders}
+                >
+                    {showFarOrders ? (
+                        <Trans>Hide far orders</Trans>
+                    ) : (
+                        <Plural value={farOrderCount} one="Show # far order" other="Show # far orders" />
+                    )}
+                </ClickableButton>
+            ) : null}
         </div>
     );
 });
