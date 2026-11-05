@@ -66,6 +66,12 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
                     'NoResultsFallback for empty lists and panels: illustration or none, one message, one action.',
             },
             {
+                slug: 'guideline-placeholders',
+                title: 'Placeholders',
+                href: '/guidelines/placeholders',
+                description: 'Every picture the product shows when an image or a screen has nothing to display.',
+            },
+            {
                 slug: 'guideline-icon-button',
                 title: 'Icon button',
                 href: '/guidelines/icon-button',

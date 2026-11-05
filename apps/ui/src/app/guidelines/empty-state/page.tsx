@@ -70,7 +70,7 @@ export default function EmptyStateGuidelinePage() {
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Empty state"
-                description="What to show when a list or panel has no data. Live component: /ui/feedback/no-results-fallback."
+                description="What to show when a list or panel has no data. Live component: /ui/feedback/no-results-fallback. Every placeholder picture is listed on /ui/guidelines/placeholders."
             />
             <RuleList rules={RULES} />
             <Section title="Do and don't" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
