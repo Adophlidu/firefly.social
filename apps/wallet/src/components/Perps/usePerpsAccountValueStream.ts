@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 
 type SpotMarketsData = Awaited<ReturnType<PerpsClient['info']['spotMetaAndAssetCtxs']>>;
 
-/** Keeps the HTTP account-value snapshot in sync with Hyperliquid's webData2 stream. */
+/** Keeps the HTTP account snapshots, spot and every perp DEX, in sync with Hyperliquid's streams. */
 export function usePerpsAccountValueStream(address: PerpsAddress | undefined) {
     const client = usePerpsClient();
     const queryClient = useQueryClient();
@@ -15,9 +15,25 @@ export function usePerpsAccountValueStream(address: PerpsAddress | undefined) {
         if (!address) return;
 
         let disposed = false;
-        let subscription: { unsubscribe(): Promise<void> } | undefined;
-        void client.subscriptions
-            .webData2({ user: address }, (event) => {
+        const subscriptions: Array<{ unsubscribe(): Promise<void> }> = [];
+        const track = (op: string, request: Promise<{ unsubscribe(): Promise<void> }>) => {
+            request
+                .then((value) => {
+                    if (disposed) void value.unsubscribe();
+                    else subscriptions.push(value);
+                })
+                .catch((error) => {
+                    // Stale/empty account value in a leveraged UI is dangerous; capture setup failures.
+                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                        handler: 'usePerpsAccountValueStream',
+                        op,
+                        address: address ?? 'unknown',
+                    });
+                });
+        };
+        track(
+            'webData2',
+            client.subscriptions.webData2({ user: address }, (event) => {
                 if (disposed) return;
 
                 queryClient.setQueryData(perpsQueryKeys.account(address), event.clearinghouseState);
@@ -27,23 +43,24 @@ export function usePerpsAccountValueStream(address: PerpsAddress | undefined) {
                 queryClient.setQueryData<SpotMarketsData>(perpsQueryKeys.spotMarkets(), (current) =>
                     current ? [current[0], event.spotAssetCtxs] : current,
                 );
-            })
-            .then((value) => {
-                if (disposed) void value.unsubscribe();
-                else subscription = value;
-            })
-            .catch((error) => {
-                // Stale/empty account value in a leveraged UI is dangerous; capture setup failures.
-                captureException(ExceptionId.RUNTIME_ERROR, error, {
-                    handler: 'usePerpsAccountValueStream',
-                    op: 'webData2',
-                    address: address ?? 'unknown',
-                });
-            });
+            }),
+        );
+        // Positions on the other DEXes share the unified collateral, so their margin has to stay live too.
+        track(
+            'allDexsClearinghouseState',
+            client.subscriptions.allDexsClearinghouseState({ user: address }, ({ clearinghouseStates }) => {
+                if (disposed) return;
+
+                for (const [dex, clearinghouseState] of clearinghouseStates) {
+                    queryClient.setQueryData(perpsQueryKeys.account(address, dex), clearinghouseState);
+                }
+            }),
+        );
 
         return () => {
             disposed = true;
-            void subscription?.unsubscribe();
+
+            for (const subscription of subscriptions) void subscription.unsubscribe();
         };
     }, [address, client, queryClient]);
 }

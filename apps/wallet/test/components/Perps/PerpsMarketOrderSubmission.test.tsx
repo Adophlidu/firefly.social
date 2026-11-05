@@ -25,7 +25,6 @@ const mocks = vi.hoisted(() => {
 vi.mock('@dimensiondev/constants/static', () => ({ PRIVY_CONNECTOR_ID: 'privy' }));
 vi.mock('@dimensiondev/perps-react', () => ({
     usePerpsClient: () => mocks.client,
-    usePerpsComputedAccountValue: () => ({ accountValue: '1000' }),
     perpsAccountQueryOptions: () => ({
         queryKey: ['account'],
         queryFn: async () => ({ assetPositions: [] }),
@@ -37,6 +36,9 @@ vi.mock('#/hooks/perps/usePerpsWalletClient.js', () => ({ usePerpsWalletClient: 
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
 vi.mock('sonner', () => ({ toast: { error: mocks.error, success: vi.fn() } }));
 vi.mock('#/components/Perps/usePerpsAccountValueStream.js', () => ({ usePerpsAccountValueStream: vi.fn() }));
+vi.mock('#/components/Perps/useUnifiedCrossMargin.js', () => ({
+    useUnifiedCrossMargin: () => ({ accountValue: '1000', maintenanceMargin: '0' }),
+}));
 vi.mock('#/components/Perps/usePerpsMarketData.js', () => ({
     usePerpsMarketData: () => ({
         activeAssetData: {

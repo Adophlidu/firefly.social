@@ -24,12 +24,7 @@ import {
     formatPerpsUsd as formatPerpsUsdValue,
     normalizePerpsSizeInput,
 } from '@dimensiondev/perps-core/utils';
-import {
-    perpsAccountQueryOptions,
-    type PerpsAddress,
-    usePerpsClient,
-    usePerpsComputedAccountValue,
-} from '@dimensiondev/perps-react';
+import { perpsAccountQueryOptions, type PerpsAddress, usePerpsClient } from '@dimensiondev/perps-react';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
@@ -62,6 +57,7 @@ import { usePerpsAccountValueStream } from '#/components/Perps/usePerpsAccountVa
 import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
 import { usePerpsOrderIntentState } from '#/components/Perps/usePerpsOrderIntentState.js';
 import { useTpSlField } from '#/components/Perps/useTpSlField.js';
+import { useUnifiedCrossMargin } from '#/components/Perps/useUnifiedCrossMargin.js';
 import { Drawer, DrawerContent } from '#/components/ui/drawer.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
 import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
@@ -114,10 +110,10 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const address = useCachedEvmAddress();
     const perpsAddress = address as PerpsAddress | undefined;
     usePerpsAccountValueStream(perpsAddress);
-    const computedAccount = usePerpsComputedAccountValue(perpsAddress);
     const { data: walletClient } = usePerpsWalletClient();
     const { isBlocked, isLoading: isGeoblockLoading } = useIsPerpsBlocked();
     const { activeAssetData, coinInfo, dex, rawCoin } = usePerpsMarketData(coin, address ?? undefined);
+    const crossMargin = useUnifiedCrossMargin(perpsAddress, rawCoin);
     const coinDisplayName = toPerpsCoinDisplayName(rawCoin);
     const [marginMode, setMarginMode] = useState<MarginMode>('isolated');
     const [leverage, setLeverage] = useState(() => getDefaultLeverage(coinInfo?.maxLeverage));
@@ -186,7 +182,9 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         const amount = sizeUnit === 'USDC' ? input.dividedBy(price) : input;
         return canonicalizePerpsSize(amount, coinInfo.szDecimals);
     }, [coinInfo, orderPrice, sizeInput, sizeUnit]);
-    const positionSize = account.data?.assetPositions.find(({ position }) => position.coin === rawCoin)?.position.szi;
+    const position = account.data?.assetPositions.find(({ position }) => position.coin === rawCoin)?.position;
+    const positionSize = position?.szi;
+    const crossPosition = position?.leverage.type === 'cross' ? position : undefined;
     const isReduceOnlyTooLarge =
         reduceOnly &&
         account.data !== undefined &&
@@ -220,13 +218,17 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             size,
             leverage,
             maxLeverage,
-            crossAccountValue: computedAccount.accountValue,
+            crossAccountValue: crossMargin?.accountValue,
+            crossMaintenanceMargin: crossMargin?.maintenanceMargin,
+            crossPosition,
             marginTiers: coinInfo?.marginTable?.marginTiers,
         });
         return value && coinInfo ? formatPerpsPrice(value, coinInfo.szDecimals) : null;
     }, [
         canCalculateOrderSummary,
-        computedAccount.accountValue,
+        crossMargin?.accountValue,
+        crossMargin?.maintenanceMargin,
+        crossPosition,
         direction,
         estimatedFillPrice,
         leverage,

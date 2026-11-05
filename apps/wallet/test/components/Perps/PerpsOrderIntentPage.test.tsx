@@ -34,7 +34,6 @@ vi.mock('@dimensiondev/iframe-bridge', async (importOriginal) => ({
 vi.mock('@dimensiondev/utils/isRunningInIframe', () => ({ isRunningInIframe: () => true }));
 vi.mock('@dimensiondev/perps-react', () => ({
     usePerpsClient: () => ({}),
-    usePerpsComputedAccountValue: () => ({ accountValue: '100' }),
     perpsAccountQueryOptions: () => ({}),
 }));
 vi.mock('@tanstack/react-query', () => ({
@@ -51,6 +50,9 @@ vi.mock('#/components/Perps/usePerpsMarketData.js', () => ({
     usePerpsMarketData: () => ({ rawCoin: 'BTC', dex: '', coinInfo: undefined }),
 }));
 vi.mock('#/components/Perps/usePerpsAccountValueStream.js', () => ({ usePerpsAccountValueStream: vi.fn() }));
+vi.mock('#/components/Perps/useUnifiedCrossMargin.js', () => ({
+    useUnifiedCrossMargin: () => ({ accountValue: '100', maintenanceMargin: '0' }),
+}));
 vi.mock('#/components/ui/drawer.js', () => ({ Drawer: () => null, DrawerContent: () => null }));
 vi.mock('#/helpers/closeFireflyWallet.js', () => ({ closeFireflyWallet: mocks.close }));
 vi.mock('#/helpers/perpsFavoriteSync.js', () => ({ subscribeToPerpsFavoriteChanges: vi.fn() }));

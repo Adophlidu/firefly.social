@@ -57,3 +57,31 @@ export function computeUnifiedAccountRisk(
         ratio: ratio.toNumber(),
     };
 }
+
+/**
+ * What backs the cross positions settled in `collateralToken`: its spot balance less the margin locked
+ * in isolated positions, and the maintenance margin those cross positions already use across DEXes.
+ */
+export function computeUnifiedCrossMargin(
+    dexStates: UnifiedAccountDexState[],
+    spotBalances: UnifiedAccountSpotBalance[],
+    collateralToken: number,
+) {
+    let isolatedMargin = new BigNumber(0);
+    let maintenanceMargin = new BigNumber(0);
+    for (const state of dexStates) {
+        if (state.collateralToken !== collateralToken) continue;
+        maintenanceMargin = maintenanceMargin.plus(state.crossMaintenanceMarginUsed ?? '0');
+
+        for (const position of state.positions) {
+            if (position.leverage.type === 'isolated') isolatedMargin = isolatedMargin.plus(position.marginUsed);
+        }
+    }
+
+    const spotTotal = new BigNumber(spotBalances.find((balance) => balance.token === collateralToken)?.total ?? '0');
+
+    return {
+        accountValue: spotTotal.minus(isolatedMargin).toFixed(),
+        maintenanceMargin: maintenanceMargin.toFixed(),
+    };
+}

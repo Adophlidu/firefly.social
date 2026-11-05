@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { computeUnifiedAccountRisk } from '#/components/Perps/computeUnifiedAccountRisk.js';
+import { computeUnifiedAccountRisk, computeUnifiedCrossMargin } from '#/components/Perps/computeUnifiedAccountRisk.js';
 
 describe('computeUnifiedAccountRisk', () => {
     it('aggregates maintenance margin across DEXes and takes the highest collateral ratio', () => {
@@ -47,5 +47,36 @@ describe('computeUnifiedAccountRisk', () => {
                 [{ token: 0, total: '100' }],
             ),
         ).toEqual({ maintenanceMargin: '10', ratio: 0 });
+    });
+});
+
+describe('computeUnifiedCrossMargin', () => {
+    it('takes isolated margin out of the collateral and sums cross maintenance across its DEXes', () => {
+        expect(
+            computeUnifiedCrossMargin(
+                [
+                    {
+                        collateralToken: 0,
+                        crossMaintenanceMarginUsed: '0.0',
+                        positions: [{ leverage: { type: 'isolated' }, marginUsed: '14.50922' }],
+                    },
+                    {
+                        collateralToken: 0,
+                        crossMaintenanceMarginUsed: '1.107171',
+                        positions: [{ leverage: { type: 'cross' }, marginUsed: '2.214342' }],
+                    },
+                    {
+                        collateralToken: 1,
+                        crossMaintenanceMarginUsed: '6',
+                        positions: [{ leverage: { type: 'isolated' }, marginUsed: '5' }],
+                    },
+                ],
+                [
+                    { token: 0, total: '29.471243' },
+                    { token: 1, total: '20' },
+                ],
+                0,
+            ),
+        ).toEqual({ accountValue: '14.962023', maintenanceMargin: '1.107171' });
     });
 });
