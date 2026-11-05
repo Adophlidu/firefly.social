@@ -13,7 +13,7 @@ import { ActionButton } from '#/ActionButton.js';
 export type SignInCardOption = 'google' | 'apple' | 'email';
 
 /** Default ActionButton is a fixed 40px. Let these grow with vertical padding so they are less flat. */
-const OPTION_BUTTON_CLASS_NAME = 'h-auto gap-2 py-3';
+const OPTION_BUTTON_CLASS_NAME = 'h-auto gap-2 py-1';
 
 export interface SignInCardProps {
     onGoogle: () => void;
