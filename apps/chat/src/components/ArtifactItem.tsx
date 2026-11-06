@@ -46,6 +46,10 @@ export const artifactGridIconClassName =
 export const artifactTitleClassName = 'truncate text-medium font-bold text-main';
 export const artifactMetaClassName = 'truncate text-xs text-second';
 
+// IconButton hovers with lightBg, which is 8% white in dark mode and the same
+// fill as the thumbnail, so the chip disappears. bg02 stays opaque in both themes.
+const artifactAskButtonClassName = 'border border-line bg-primaryBottom text-main hover:bg-bg02 active:bg-bg02';
+
 const KIND_ICONS: Readonly<Record<string, ComponentType<{ className?: string }>>> = {
     image: ImageIcon,
     pdf: DocumentIcon,
@@ -148,11 +152,7 @@ export const ArtifactItem = memo(function ArtifactItem({
             icon={FireflyAiIcon}
             label={t`Ask Firefly AI`}
             shape="square"
-            className={
-                view === 'grid'
-                    ? 'absolute end-2 top-2 z-10 border border-line bg-primaryBottom text-main'
-                    : 'text-second'
-            }
+            className={view === 'grid' ? cn('absolute end-2 top-2 z-10', artifactAskButtonClassName) : 'text-second'}
             tooltipProps={{ appendTo: () => document.body }}
             onClick={() => onAction(artifact, 'ask')}
         />
