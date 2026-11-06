@@ -175,6 +175,9 @@ msgstr "取消釘選 {marketDisplayName}"
 msgid "Communities"
 msgstr "群組"
 
+msgid "Get the app"
+msgstr "下載 App"
+
 msgid "How tool calls show while a reply is working."
 msgstr "回覆產生過程中工具呼叫的展示方式。"
 

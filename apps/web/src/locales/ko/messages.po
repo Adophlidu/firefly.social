@@ -175,6 +175,9 @@ msgstr "{marketDisplayName} 고정 해제"
 msgid "Communities"
 msgstr "커뮤니티"
 
+msgid "Get the app"
+msgstr "앱 받기"
+
 msgid "How tool calls show while a reply is working."
 msgstr "답변을 작성하는 동안 도구 호출을 표시하는 방식입니다."
 

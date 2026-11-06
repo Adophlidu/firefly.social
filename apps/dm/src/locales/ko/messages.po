@@ -45,6 +45,9 @@ msgstr "진행 중"
 msgid "Explored {count} sources"
 msgstr "소스 {count}개를 탐색함"
 
+msgid "Get the app"
+msgstr "앱 받기"
+
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"

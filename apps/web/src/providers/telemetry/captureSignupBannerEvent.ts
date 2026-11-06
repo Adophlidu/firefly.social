@@ -2,10 +2,11 @@ import type { SignedOutPromoPage } from '#/helpers/resolveSignedOutPromo.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 
-/** The banner has a single CTA today; kept as a field so a future variant can report its own. */
-export type SignupBannerCta = 'signup';
+/** Which CTA of the banner the event is about: signing up, or downloading the app. */
+export type SignupBannerCta = 'signup' | 'download';
 
-export function captureSignupBannerExposeEvent(cta: SignupBannerCta, page: SignedOutPromoPage, source?: string) {
+/** The exposure keeps the `signup` cta it launched with; only clicks report the download CTA. */
+export function captureSignupBannerExposeEvent(cta: 'signup', page: SignedOutPromoPage, source?: string) {
     return TelemetryProvider.captureEventInSafe(EventId.SIGNUP_BANNER_EXPOSE, { cta, page, source });
 }
 

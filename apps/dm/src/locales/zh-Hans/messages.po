@@ -45,6 +45,9 @@ msgstr "进行中"
 msgid "Explored {count} sources"
 msgstr "已探索 {count} 个来源"
 
+msgid "Get the app"
+msgstr "下载 App"
+
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"

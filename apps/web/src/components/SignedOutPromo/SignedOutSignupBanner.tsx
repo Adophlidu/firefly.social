@@ -5,6 +5,7 @@ import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { useMotionValueEvent, useScroll } from 'framer-motion';
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
+import { buildDownloadAppLink } from '#/helpers/downloadAppLink.js';
 import type { SignedOutPromoPage } from '#/helpers/resolveSignedOutPromo.js';
 import { buildSignupPath } from '#/helpers/signupNextPath.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
@@ -80,6 +81,13 @@ export const SignedOutSignupBanner = memo(function SignedOutSignupBanner({ page,
         location.href = buildSignupPath(`${stripLocalePathname(location.pathname)}${location.search}`);
     };
 
+    // Mobile has no QR card, so the dock itself offers the download — carrying this page,
+    // e.g. the profile the visitor was looking at, as the deep link (#11603).
+    const onGetApp = () => {
+        captureSignupBannerClickEvent('download', page, source);
+        location.href = buildDownloadAppLink(`${stripLocalePathname(location.pathname)}${location.search}`);
+    };
+
     return (
         // A zero-height sticky at the top of the column. The dock hangs off it, so it stays at the
         // bottom of this column — not the sidebars — for the whole page. z-[36] clears the
@@ -92,7 +100,7 @@ export const SignedOutSignupBanner = memo(function SignedOutSignupBanner({ page,
             {/* overflow-hidden clips the banner while it sits translated below the viewport */}
             <div className="absolute inset-x-0 top-0 flex h-dvh flex-col justify-end overflow-hidden">
                 <div ref={dockRef}>
-                    <ValuePropBanner visible={revealed} onConnect={onConnect} />
+                    <ValuePropBanner visible={revealed} onConnect={onConnect} onGetApp={onGetApp} />
                 </div>
             </div>
         </div>

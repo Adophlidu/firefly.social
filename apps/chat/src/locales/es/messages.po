@@ -47,6 +47,9 @@ msgstr "Exploró {count} fuentes"
 msgid "BTC, ETH and the biggest movers of the last 24 hours."
 msgstr "BTC, ETH y los mayores movimientos de las últimas 24 horas."
 
+msgid "Get the app"
+msgstr "Descargar la app"
+
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "Los eventos más populares de Polymarket ahora mismo y sus probabilidades."
 

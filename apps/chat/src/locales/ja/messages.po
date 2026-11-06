@@ -45,6 +45,9 @@ msgstr "{count} 件のソースを探索しました"
 msgid "BTC, ETH and the biggest movers of the last 24 hours."
 msgstr "BTC、ETH と過去 24 時間で最も動いた銘柄。"
 
+msgid "Get the app"
+msgstr "アプリを入手"
+
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "今 Polymarket で最も注目のイベントとそのオッズ。"
 

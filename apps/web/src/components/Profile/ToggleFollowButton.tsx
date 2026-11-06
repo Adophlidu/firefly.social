@@ -8,6 +8,7 @@ import { consumePendingFollow, savePendingFollow } from '#/helpers/pendingFollow
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useToggleFollow } from '#/hooks/useToggleFollow.js';
 import { useWatchProfileFollowStatus } from '#/hooks/useWatchProfileFollowStatus.js';
+import { capturePendingFollowCompleteEvent } from '#/providers/telemetry/capturePendingFollowEvent.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { useTwitterProfileStore } from '#/store/useProfileStore/useTwitterProfileStore.js';
 
@@ -37,7 +38,10 @@ export const ToggleFollowButton = memo(function ToggleFollowButton({
     // Complete a Follow clicked while signed out, once the visitor is signed in to this source.
     useEffect(() => {
         if (!isLogin || following || !profile.profileId) return;
-        if (consumePendingFollow(profile.source, profile.profileId)) toggleFollow.mutate();
+        if (!consumePendingFollow(profile.source, profile.profileId)) return;
+        toggleFollow.mutate(undefined, {
+            onSuccess: () => capturePendingFollowCompleteEvent(profile.source),
+        });
     }, [isLogin, following, profile.source, profile.profileId, toggleFollow]);
 
     const isMyTwitterProfilePending = useTwitterProfileStore((state) => state.status === AsyncStatus.Pending);

@@ -40,7 +40,7 @@ export const ValuePropBannerDemo = memo(function ValuePropBannerDemo({ layout }:
         >
             <PostSkeletons posts={POSTS} />
             {/* Pull the fade up over the posts, the same overlap the profile column uses. */}
-            <ValuePropBanner className="-mt-24" onConnect={noop} />
+            <ValuePropBanner className="-mt-24" onConnect={noop} onGetApp={layout === 'mobile' ? noop : undefined} />
         </div>
     );
 });

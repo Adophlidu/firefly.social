@@ -45,6 +45,9 @@ msgstr "已探索 {count} 个来源"
 msgid "BTC, ETH and the biggest movers of the last 24 hours."
 msgstr "BTC、ETH 以及过去 24 小时涨跌幅最大的币种。"
 
+msgid "Get the app"
+msgstr "下载 App"
+
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "当下 Polymarket 上最热门的事件及其赔率。"
 

@@ -79,7 +79,7 @@ export const signedOutCategory: CatalogCategory = {
             slug: 'value-prop-banner',
             title: 'Value Prop Banner',
             description:
-                'Live @dimensiondev/ui/signed-out/ValuePropBanner — the signed-out profile dock, fixed to the bottom of the middle column. A tall fade dissolves the feed into the page color, then the title and value prop sit centered over one full-width "Connect to Firefly" button. The app wires onConnect (apps/web sends the visitor to /signup with the profile as ?next=) and the telemetry.',
+                'Live @dimensiondev/ui/signed-out/ValuePropBanner — the signed-out profile dock, fixed to the bottom of the middle column. A tall fade dissolves the feed into the page color, then the title and value prop sit centered over one full-width "Connect to Firefly" button. The app wires onConnect (apps/web sends the visitor to /signup with the profile as ?next=) and the telemetry. With onGetApp set, viewports below lg lead with "Get the app" and Connect drops to secondary; from lg up the corner QR card takes the download role, so Connect stays the single primary.',
             examples: [
                 {
                     label: 'Desktop',
@@ -90,9 +90,10 @@ export const signedOutCategory: CatalogCategory = {
                 },
                 {
                     label: 'Mobile',
-                    description: 'The same stack at phone width; the title steps down to text-xl below md.',
+                    description:
+                        'The same stack at phone width; the title steps down to text-xl below md. With onGetApp set, the download CTA leads below lg (see it on a phone, or any viewport narrower than 1280px).',
                     render: <ValuePropBannerDemo layout="mobile" />,
-                    usage: `<ValuePropBanner onConnect={goToSignup} />`,
+                    usage: `<ValuePropBanner onConnect={goToSignup} onGetApp={goToStoreLink} />`,
                 },
                 {
                     label: 'Reveal on scroll',

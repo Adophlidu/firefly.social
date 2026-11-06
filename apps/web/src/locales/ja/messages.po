@@ -175,6 +175,9 @@ msgstr "{marketDisplayName} のピン留めを解除"
 msgid "Communities"
 msgstr "コミュニティ"
 
+msgid "Get the app"
+msgstr "アプリを入手"
+
 msgid "How tool calls show while a reply is working."
 msgstr "返信の作成中にツール呼び出しをどう表示するか。"
 

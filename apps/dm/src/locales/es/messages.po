@@ -46,6 +46,9 @@ msgstr "En curso"
 msgid "Explored {count} sources"
 msgstr "Exploró {count} fuentes"
 
+msgid "Get the app"
+msgstr "Descargar la app"
+
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"

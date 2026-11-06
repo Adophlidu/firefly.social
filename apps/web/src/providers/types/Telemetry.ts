@@ -85,6 +85,7 @@ export enum EventId {
     // signed-out profile banner
     SIGNUP_BANNER_EXPOSE = 'signup_banner_expose',
     SIGNUP_BANNER_CLICK = 'signup_banner_click',
+    PENDING_FOLLOW_COMPLETE = 'pending_follow_complete',
 
     // poll
     CREATE_ORB_POLL_SUCCESS = 'orb_poll_create_success',
@@ -705,9 +706,17 @@ export interface Events extends Record<EventId, Event> {
     [EventId.SIGNUP_BANNER_CLICK]: {
         type: EventType.Interact;
         parameters: {
-            cta: 'signup';
+            /** Which CTA of the banner was clicked: signing up, or downloading the app. */
+            cta: 'signup' | 'download';
             page: string;
             source?: string;
+        };
+    };
+    [EventId.PENDING_FOLLOW_COMPLETE]: {
+        type: EventType.Interact;
+        parameters: {
+            /** The source of the profile that was followed. */
+            source: string;
         };
     };
     [EventId.SHARE_ICON_CLICK]: {

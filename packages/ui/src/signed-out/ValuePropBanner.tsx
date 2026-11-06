@@ -10,6 +10,11 @@ export interface ValuePropBannerProps extends Omit<HTMLAttributes<HTMLDivElement
     /** Replaces the default one-line value prop under the title. */
     message?: ReactNode;
     onConnect: () => void;
+    /**
+     * When set, viewports below `lg` lead with a "Get the app" CTA and "Connect to Firefly"
+     * drops to secondary — there is no QR card to download from on a phone (#11603).
+     */
+    onGetApp?: () => void;
     /** Slides the banner in from the bottom when true and back out when false. Defaults to true. */
     visible?: boolean;
 }
@@ -22,6 +27,7 @@ export interface ValuePropBannerProps extends Omit<HTMLAttributes<HTMLDivElement
 export const ValuePropBanner = memo(function ValuePropBanner({
     message,
     onConnect,
+    onGetApp,
     visible = true,
     className,
     ...rest
@@ -40,7 +46,7 @@ export const ValuePropBanner = memo(function ValuePropBanner({
             <div aria-hidden className="from-primaryBottom via-primaryBottom/80 h-24 bg-gradient-to-t to-transparent" />
             <div
                 className={cn(
-                    'bg-primaryBottom flex flex-col gap-4 px-4 pb-[max(1.25rem,_env(safe-area-inset-bottom))]',
+                    'bg-primaryBottom flex flex-col gap-2 px-4 pb-[max(1.25rem,_env(safe-area-inset-bottom))] lg:gap-4',
                     visible ? 'pointer-events-auto' : 'pointer-events-none',
                 )}
             >
@@ -56,9 +62,22 @@ export const ValuePropBanner = memo(function ValuePropBanner({
                         )}
                     </p>
                 </div>
-                <ActionButton size="lg" className="flex-none" onClick={onConnect}>
+                {/* Mobile leads with the download CTA; from lg up the corner QR card takes that
+                    role, so Connect stays the single primary button it has been. The Connect pair
+                    differs only in variant, split by the same breakpoint. */}
+                {onGetApp ? (
+                    <ActionButton size="lg" className="flex-none lg:hidden" onClick={onGetApp}>
+                        <Trans>Get the app</Trans>
+                    </ActionButton>
+                ) : null}
+                <ActionButton size="lg" className={cn('flex-none', onGetApp && 'hidden lg:flex')} onClick={onConnect}>
                     <Trans>Connect to Firefly</Trans>
                 </ActionButton>
+                {onGetApp ? (
+                    <ActionButton size="lg" variant="secondary" className="flex-none lg:hidden" onClick={onConnect}>
+                        <Trans>Connect to Firefly</Trans>
+                    </ActionButton>
+                ) : null}
             </div>
         </div>
     );

@@ -178,6 +178,9 @@ msgstr "Desanclar {marketDisplayName}"
 msgid "Communities"
 msgstr "Comunidades"
 
+msgid "Get the app"
+msgstr "Descargar la app"
+
 msgid "How tool calls show while a reply is working."
 msgstr "Cómo se muestran las llamadas a herramientas mientras se genera una respuesta."
 

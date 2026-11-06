@@ -45,6 +45,9 @@ msgstr "소스 {count}개를 탐색함"
 msgid "BTC, ETH and the biggest movers of the last 24 hours."
 msgstr "BTC, ETH 그리고 지난 24시간 동안 가장 크게 움직인 코인."
 
+msgid "Get the app"
+msgstr "앱 받기"
+
 msgid "The hottest Polymarket events right now and their odds."
 msgstr "지금 Polymarket에서 가장 인기 있는 이벤트와 배당률."
 
