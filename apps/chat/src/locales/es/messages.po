@@ -117,9 +117,6 @@ msgstr "Precio del perpetuo de NVDA"
 msgid "Expand"
 msgstr "Expandir"
 
-msgid "Bookmarked"
-msgstr "Guardado"
-
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
 
@@ -351,9 +348,6 @@ msgstr "Estas publicaciones están protegidas"
 msgid "The author is muted by you."
 msgstr "El autor está silenciado por ti."
 
-msgid "Usage"
-msgstr "Uso"
-
 msgid "Bookmarks"
 msgstr "Marcadores"
 
@@ -362,9 +356,6 @@ msgstr "Buscar identidad"
 
 msgid "Only people who follow you"
 msgstr "Solo las personas que te siguen"
-
-msgid "Could not archive this chat."
-msgstr "No se pudo archivar este chat."
 
 msgid "{platform} post"
 msgstr "Publicación de {platform}"
@@ -1087,9 +1078,6 @@ msgstr "Actualizó las tareas {count} veces"
 msgid "Crypto Metadata"
 msgstr "Metadatos cripto"
 
-msgid "Could not delete this chat."
-msgstr "No se pudo eliminar este chat."
-
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "cadena {0}"
@@ -1610,9 +1598,6 @@ msgstr "Obtener seguidos"
 msgid "Continue with Email"
 msgstr "Continuar con correo electrónico"
 
-msgid "Could not rename this chat."
-msgstr "No se pudo cambiar el nombre de este chat."
-
 msgid "File name"
 msgstr "Nombre del archivo"
 
@@ -1787,9 +1772,6 @@ msgstr "Eliminar adjunto"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Consultó 1 dato on-chain"
-
-msgid "Chat title"
-msgstr "Título del chat"
 
 msgid "Ask Question"
 msgstr "Hacer una pregunta"

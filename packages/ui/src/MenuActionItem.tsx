@@ -11,18 +11,16 @@ interface MenuActionItemProps {
     icon?: ReactNode;
     /** Red text, for an action that deletes or disconnects something. */
     danger?: boolean;
-    disabled?: boolean;
     onSelect: () => void;
     children: ReactNode;
 }
 
 /** One verb in an action menu (`MoreActionMenu` + `MenuGroup`): closes the menu, then runs `onSelect`. */
-export function MenuActionItem({ icon, danger = false, disabled = false, onSelect, children }: MenuActionItemProps) {
+export function MenuActionItem({ icon, danger = false, onSelect, children }: MenuActionItemProps) {
     return (
-        <MenuItem disabled={disabled}>
+        <MenuItem>
             {({ close }) => (
                 <MenuButton
-                    disabled={disabled}
                     className={cn('text-medium w-full text-left font-bold', danger ? 'text-danger' : 'text-main')}
                     onClick={() => {
                         close();

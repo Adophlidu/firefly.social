@@ -39,7 +39,7 @@ function chatSessionIdFromPathname(pathname: string): string | null | undefined 
 }
 
 // Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
-// requestHostSessionSync / requestHostBookmarkSync / requestHostSessionsChanged / requestHostNewChat / requestHostOpenHistory /
+// requestHostSessionSync / requestHostBookmarkSync / requestHostNewChat / requestHostOpenHistory /
 // requestHostOpenSources /
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
@@ -57,7 +57,6 @@ interface ChatBridgeMessage {
     type:
         | 'session'
         | 'session-bookmarked'
-        | 'sessions-changed'
         | 'new-chat'
         | 'open-artifacts'
         | 'open-chat'
@@ -442,11 +441,6 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 return;
             }
             if (event.data.type === 'session-bookmarked') {
-                invalidateBookmarkedChatSessions();
-                return;
-            }
-            if (event.data.type === 'sessions-changed') {
-                invalidateChatSessions();
                 invalidateBookmarkedChatSessions();
                 return;
             }

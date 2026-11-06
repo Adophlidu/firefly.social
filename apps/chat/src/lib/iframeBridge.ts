@@ -94,12 +94,6 @@ export function requestHostBookmarkSync(sessionId: string) {
     );
 }
 
-/** Tell the host a thread was renamed, archived or deleted here so its history lists refetch. */
-export function requestHostSessionsChanged() {
-    if (!isEmbedded()) return;
-    window.parent.postMessage({ source: 'firefly-chat', type: 'sessions-changed' }, window.location.origin);
-}
-
 /** Ask the host wrapper to drop back to the plain `/chat` URL (no session id). */
 export function requestHostNewChat() {
     if (!isEmbedded()) return;

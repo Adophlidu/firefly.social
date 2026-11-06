@@ -114,9 +114,6 @@ msgstr "NVDA 무기한 선물 가격"
 msgid "Expand"
 msgstr "펼치기"
 
-msgid "Bookmarked"
-msgstr "북마크됨"
-
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입니다. 무엇을 승인하는지 알 수 없으며, 트랜잭션이거나 허용량일 수 있습니다. 출처를 정확히 아는 경우에만 서명하세요."
 
@@ -346,9 +343,6 @@ msgstr "이 게시물은 보호되어 있습니다"
 msgid "The author is muted by you."
 msgstr "이 작성자를 숨겼습니다."
 
-msgid "Usage"
-msgstr "사용량"
-
 msgid "Bookmarks"
 msgstr "북마크"
 
@@ -357,9 +351,6 @@ msgstr "신원 검색"
 
 msgid "Only people who follow you"
 msgstr "나를 팔로우하는 사람만"
-
-msgid "Could not archive this chat."
-msgstr "이 채팅을 보관하지 못했습니다."
 
 msgid "{platform} post"
 msgstr "{platform} 게시물"
@@ -1076,9 +1067,6 @@ msgstr "할 일을 {count}회 업데이트함"
 msgid "Crypto Metadata"
 msgstr "암호화폐 메타데이터"
 
-msgid "Could not delete this chat."
-msgstr "이 채팅을 삭제하지 못했습니다."
-
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "체인 {0}"
@@ -1596,9 +1584,6 @@ msgstr "팔로잉 가져오기"
 msgid "Continue with Email"
 msgstr "이메일로 계속하기"
 
-msgid "Could not rename this chat."
-msgstr "이 채팅의 이름을 변경하지 못했습니다."
-
 msgid "File name"
 msgstr "파일 이름"
 
@@ -1773,9 +1758,6 @@ msgstr "첨부 파일 삭제"
 
 msgid "Made 1 on-chain lookup"
 msgstr "온체인 조회 1회를 완료함"
-
-msgid "Chat title"
-msgstr "채팅 제목"
 
 msgid "Ask Question"
 msgstr "질문하기"

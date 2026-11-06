@@ -114,9 +114,6 @@ msgstr "NVDA 無期限先物の価格"
 msgid "Expand"
 msgstr "展開"
 
-msgid "Bookmarked"
-msgstr "ブックマーク済み"
-
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
 
@@ -346,9 +343,6 @@ msgstr "これらの投稿は保護されています"
 msgid "The author is muted by you."
 msgstr "この投稿者をミュートしています。"
 
-msgid "Usage"
-msgstr "使用量"
-
 msgid "Bookmarks"
 msgstr "ブックマーク"
 
@@ -357,9 +351,6 @@ msgstr "アイデンティティ検索"
 
 msgid "Only people who follow you"
 msgstr "あなたをフォローしている人のみ"
-
-msgid "Could not archive this chat."
-msgstr "このチャットをアーカイブできませんでした。"
 
 msgid "{platform} post"
 msgstr "{platform} の投稿"
@@ -1076,9 +1067,6 @@ msgstr "To-do を {count} 回更新しました"
 msgid "Crypto Metadata"
 msgstr "暗号資産メタデータ"
 
-msgid "Could not delete this chat."
-msgstr "このチャットを削除できませんでした。"
-
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "チェーン {0}"
@@ -1596,9 +1584,6 @@ msgstr "フォロー中を取得"
 msgid "Continue with Email"
 msgstr "メールで続ける"
 
-msgid "Could not rename this chat."
-msgstr "このチャットの名前を変更できませんでした。"
-
 msgid "File name"
 msgstr "ファイル名"
 
@@ -1773,9 +1758,6 @@ msgstr "添付ファイルを削除"
 
 msgid "Made 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行しました"
-
-msgid "Chat title"
-msgstr "チャットのタイトル"
 
 msgid "Ask Question"
 msgstr "質問する"

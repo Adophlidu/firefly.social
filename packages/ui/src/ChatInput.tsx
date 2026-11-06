@@ -1,8 +1,8 @@
 'use client';
 
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
+import { AttachmentIcon } from '@dimensiondev/icons/AttachmentIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { StopIcon } from '@dimensiondev/icons/StopIcon';
@@ -359,7 +359,7 @@ export const ChatInput = memo(function ChatInput({
                                     className={cn(composerActionClassName, 'disabled:opacity-40')}
                                     onClick={() => fileInputRef.current?.click()}
                                 >
-                                    <AddIcon width={20} height={20} />
+                                    <AttachmentIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
                         ) : null}

@@ -12,7 +12,6 @@ import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
 import { ClientToolCard, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
-import { deleteSandboxFilesForSession } from '@dimensiondev/ui/sandboxFiles';
 import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
 import {
     type ClientToolInvocation,
@@ -52,7 +51,6 @@ import {
     clearTurnFeedback,
     compactSession,
     createShare,
-    deleteSession,
     getSessionHistory,
     setTurnFeedback,
     supersedeTurn,
@@ -79,7 +77,7 @@ import {
     localCompactCommandMessageId,
 } from '#/lib/compactCommand.js';
 import { getComposerDraftKey, writeComposerTextDraft } from '#/lib/composerDraft.js';
-import { deleteCachedHistory, historyStreamIndex, writeCachedHistory } from '#/lib/historyCache.js';
+import { historyStreamIndex, writeCachedHistory } from '#/lib/historyCache.js';
 import { clearLeftMidTurn, historyNeedsResume, markLeftMidTurn, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
 import { buildHistorySnapshot } from '#/lib/historySnapshot.js';
 import {
@@ -103,7 +101,6 @@ import {
     requestHostOpenHistory,
     requestHostOpenSettings,
     requestHostRefreshMediaViewer,
-    requestHostSessionsChanged,
     requestHostSessionSync,
     requestHostStreamingStatus,
     requestHostSyncMediaViewerEntries,
@@ -232,7 +229,7 @@ export function ChatSession({
     const [effectiveSessionId, setEffectiveSessionId] = useState(sessionId);
     const [isArchived, setIsArchived] = useState(initialData?.session.isArchived ?? false);
     const [title, setTitle] = useState(initialData?.session.title ?? null);
-    const [confirmAction, setConfirmAction] = useState<'clear' | 'archive' | 'delete' | null>(null);
+    const [isClearConfirmOpen, setIsClearConfirmOpen] = useState(false);
     const isTelegram = isTelegramSession(initialData?.session);
     const isReadOnly = isArchived || isTelegram;
     // A `/clear` whose `context.cleared` has not reached the store yet: hide
@@ -1233,52 +1230,6 @@ export function ChatSession({
             .finally(() => setBookmarkBusy(false));
     };
 
-    const handleRename = (nextTitle: string) => {
-        const session = effectiveSessionId;
-        if (!session) return;
-        const previous = title;
-        setTitle(nextTitle);
-        void updateSession(session, { title: nextTitle })
-            .then(() => requestHostSessionsChanged())
-            .catch(() => {
-                setTitle(previous);
-                enqueueSnackbar(t`Could not rename this chat.`, { variant: 'error' });
-            });
-    };
-
-    const handleArchive = () => {
-        const session = effectiveSessionId;
-        if (!session) return;
-        setIsArchived(true);
-        void updateSession(session, { isArchived: true })
-            .then(() => requestHostSessionsChanged())
-            .catch(() => {
-                setIsArchived(false);
-                enqueueSnackbar(t`Could not archive this chat.`, { variant: 'error' });
-            });
-    };
-
-    const handleDelete = () => {
-        const session = effectiveSessionId;
-        if (!session) return;
-        void deleteSandboxFilesForSession(session).catch(() => undefined);
-        void deleteCachedHistory(session);
-        void deleteSession(session)
-            .then(() => requestHostSessionsChanged())
-            .catch(() => {
-                enqueueSnackbar(t`Could not delete this chat.`, { variant: 'error' });
-            });
-        handleNewSession();
-    };
-
-    const handleConfirm = () => {
-        const action = confirmAction;
-        setConfirmAction(null);
-        if (action === 'clear') void handleClear();
-        else if (action === 'archive') handleArchive();
-        else if (action === 'delete') handleDelete();
-    };
-
     const handleNewSession = () => {
         // A truly empty composer stays put — remounting just flashes the page
         // and wipes a draft. A failed first send is not that: the user turn
@@ -1368,7 +1319,7 @@ export function ChatSession({
                     setUsageCommandNotice({ token: requestId, kind: 'error' });
                 });
         } else if (name === 'new') handleNewSession();
-        else if (name === 'clear') setConfirmAction('clear');
+        else if (name === 'clear') setIsClearConfirmOpen(true);
         else if (name === 'compact') void handleCompact();
         textareaRef.current?.focus();
     };
@@ -1450,18 +1401,14 @@ export function ChatSession({
                         hasMessages
                             ? {
                                   title,
-                                  hasSession: effectiveSessionId !== null,
                                   isReadOnly,
-                                  isArchived,
                                   isBookmarked,
                                   canShare,
+                                  isShareLoading: shareBusy === 'all',
                                   isShareBusy: shareBusy !== null,
                                   isBookmarkBusy: bookmarkBusy,
-                                  onRename: handleRename,
                                   onShare: handleShare,
                                   onToggleBookmark: handleBookmark,
-                                  onArchive: () => setConfirmAction('archive'),
-                                  onDelete: () => setConfirmAction('delete'),
                               }
                             : null
                     }
@@ -1469,7 +1416,7 @@ export function ChatSession({
                     onNewChat={handleNewSession}
                     onOpenHistory={openHistory}
                     onOpenArtifacts={openArtifacts}
-                    onOpenSettings={requestHostOpenSettings}
+                    onOpenSettings={() => requestHostOpenSettings()}
                 />
 
                 {isArchived && hasMessages ? (
@@ -1609,39 +1556,18 @@ export function ChatSession({
             </div>
 
             <ChatConfirmModal
-                open={confirmAction !== null}
-                onClose={() => setConfirmAction(null)}
-                onConfirm={handleConfirm}
-                danger={confirmAction !== 'archive'}
-                title={
-                    confirmAction === 'archive' ? (
-                        <Trans>Archive chat?</Trans>
-                    ) : confirmAction === 'delete' ? (
-                        <Trans>Delete chat?</Trans>
-                    ) : (
-                        <Trans>Clear conversation?</Trans>
-                    )
-                }
+                open={isClearConfirmOpen}
+                onClose={() => setIsClearConfirmOpen(false)}
+                onConfirm={() => {
+                    setIsClearConfirmOpen(false);
+                    void handleClear();
+                }}
+                danger
+                title={<Trans>Clear conversation?</Trans>}
                 description={
-                    confirmAction === 'archive' ? (
-                        <Trans>This chat will move to Archived chats. You can still open it there.</Trans>
-                    ) : confirmAction === 'delete' ? (
-                        <Trans>
-                            This chat will be deleted and its shared links will stop working. This can&apos;t be undone.
-                        </Trans>
-                    ) : (
-                        <Trans>Earlier messages in this chat will be cleared. The chat stays in your history.</Trans>
-                    )
+                    <Trans>Earlier messages in this chat will be cleared. The chat stays in your history.</Trans>
                 }
-                confirmLabel={
-                    confirmAction === 'archive' ? (
-                        <Trans>Archive</Trans>
-                    ) : confirmAction === 'delete' ? (
-                        <Trans>Delete</Trans>
-                    ) : (
-                        <Trans>Clear</Trans>
-                    )
-                }
+                confirmLabel={<Trans>Clear</Trans>}
             />
 
             {embedded ? null : (
