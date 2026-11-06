@@ -49,6 +49,13 @@ export const artifactMetaClassName = 'truncate text-xs text-second';
 // IconButton hovers with lightBg, which is 8% white in dark mode and the same
 // fill as the thumbnail, so the chip disappears. bg02 stays opaque in both themes.
 const artifactAskButtonClassName = 'border border-line bg-primaryBottom text-main hover:bg-bg02 active:bg-bg02';
+// Same reveal as the recent-artifact actions. Touch screens have no hover, so the button stays visible there.
+const artifactAskRevealClassName = cn(
+    'pointer-events-none opacity-0 transition-opacity',
+    'group-hover:pointer-events-auto group-hover:opacity-100',
+    'group-focus-within:pointer-events-auto group-focus-within:opacity-100',
+    '[@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100',
+);
 
 const KIND_ICONS: Readonly<Record<string, ComponentType<{ className?: string }>>> = {
     image: ImageIcon,
@@ -152,7 +159,11 @@ export const ArtifactItem = memo(function ArtifactItem({
             icon={FireflyAiIcon}
             label={t`Ask Firefly AI`}
             shape="square"
-            className={view === 'grid' ? cn('absolute end-2 top-2 z-10', artifactAskButtonClassName) : 'text-second'}
+            className={
+                view === 'grid'
+                    ? cn('absolute end-2 top-2 z-10', artifactAskRevealClassName, artifactAskButtonClassName)
+                    : 'text-second'
+            }
             tooltipProps={{ appendTo: () => document.body }}
             onClick={() => onAction(artifact, 'ask')}
         />
