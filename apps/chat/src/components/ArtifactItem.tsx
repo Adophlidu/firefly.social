@@ -12,10 +12,12 @@ import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { TableIcon } from '@dimensiondev/icons/TableIcon';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuActionItem } from '@dimensiondev/ui/MenuActionItem';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
+import { cn } from '@dimensiondev/utils/cn';
 import { formatFileSize } from '@dimensiondev/utils/formatFileSize';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -164,6 +166,21 @@ export const ArtifactItem = memo(function ArtifactItem({
         />
     );
 
+    const askButton = (
+        <IconButton
+            icon={FireflyAiIcon}
+            label={t`Ask Firefly AI`}
+            shape="square"
+            className={
+                view === 'grid'
+                    ? 'absolute end-2 top-2 z-10 border border-line bg-primaryBottom text-main'
+                    : 'text-second'
+            }
+            tooltipProps={{ appendTo: () => document.body }}
+            onClick={() => onAction(artifact, 'ask')}
+        />
+    );
+
     const menu = (
         <MoreActionMenu
             tooltip={t`More`}
@@ -171,9 +188,6 @@ export const ArtifactItem = memo(function ArtifactItem({
             button={<MoreIcon className="size-5" />}
         >
             <MenuGroup className="min-w-44">
-                <MenuActionItem icon={<FireflyAiIcon className="size-4" />} onSelect={() => onAction(artifact, 'ask')}>
-                    <Trans>Ask Firefly AI</Trans>
-                </MenuActionItem>
                 <MenuActionItem
                     icon={<DownloadIcon className="size-4" />}
                     onSelect={() => onAction(artifact, 'download')}
@@ -251,6 +265,7 @@ export const ArtifactItem = memo(function ArtifactItem({
                         <span className="shrink-0 text-xs text-second max-sm:hidden">{updated}</span>
                     </button>
                 )}
+                {askButton}
                 {menu}
             </li>
         );
@@ -267,7 +282,7 @@ export const ArtifactItem = memo(function ArtifactItem({
         </>
     );
     return (
-        <li className={artifactGridItemClassName}>
+        <li className={cn(artifactGridItemClassName, 'relative')}>
             {editing ? (
                 <div className={artifactGridPreviewClassName}>{preview}</div>
             ) : (
@@ -275,6 +290,7 @@ export const ArtifactItem = memo(function ArtifactItem({
                     {preview}
                 </button>
             )}
+            {askButton}
             <div className={artifactGridFooterClassName}>
                 <span className={artifactGridIconClassName}>
                     <ArtifactKindIcon kind={artifact.kind} className="size-5" />
