@@ -42,7 +42,6 @@ import { useComposerDraft } from '#/hooks/useComposerDraft.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSandboxFileCapture } from '#/hooks/useSandboxFileCapture.js';
-import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
 import { aiQuotaClient } from '#/lib/aiQuotaClient.js';
 import {
@@ -122,7 +121,6 @@ import { answerFromComposer } from '#/lib/pendingQuestion.js';
 import { QuotaBlock, resolveQuotaBlock } from '#/lib/quotaBlock.js';
 import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
-import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
 import { hasFinishedShareableTurn } from '#/lib/shareableTurns.js';
 import { buildPublicShareUrl } from '#/lib/shareUrl.js';
@@ -283,7 +281,6 @@ export function ChatSession({
     // Stop (or a settled turn) releases a last-row that stayed `streaming`
     // after the client store went idle, so the composer does not stay locked.
     const [releasedStreamingMessageId, setReleasedStreamingMessageId] = useState<string | null>(null);
-    const { pending, pendingRef, enqueue, dropFirst, clear: clearSendQueue } = useSendQueue();
     const { enterToSend, showModelSelector } = useChatPreferences();
     const outgoingRef = useRef(false);
     const selectedModelIdRef = useRef(selectedModelId);
@@ -592,6 +589,8 @@ export function ChatSession({
         activeTurnId === undefined &&
         !isComposerSendBlocked('ready', lastMessage, false, releasedStreamingMessageId);
     const isBusy = isSendBlocked && !isQuietResume;
+    // A quiet resume still rejects a send, without a turn the person can stop.
+    const isSendLocked = isSendBlocked && !isBusy;
     const isQuietResumeRef = useRef(isQuietResume);
     isQuietResumeRef.current = isQuietResume;
     const status = isResuming ? (isQuietResume ? 'ready' : 'streaming') : agent.status;
@@ -698,17 +697,13 @@ export function ChatSession({
     }, [localClear, localCompact, messages, regeneratedIds]);
     const visibleMessagesRef = useRef(visibleMessages);
     visibleMessagesRef.current = visibleMessages;
-    const pendingOutgoing = useMemo(() => pending.map(draftToPendingUserMessage), [pending]);
     const liveThread = useMemo(
         () => ({ events: streamEvents, messages: visibleMessages }),
         [streamEvents, visibleMessages],
     );
     const displayThread = useRafCoalescedValue(liveThread, isBusy);
-    const displayMessages = useMemo(
-        () => (pendingOutgoing.length === 0 ? displayThread.messages : [...displayThread.messages, ...pendingOutgoing]),
-        [displayThread.messages, pendingOutgoing],
-    );
-    const hasMessages = visibleMessages.length > 0 || pendingOutgoing.length > 0;
+    const displayMessages = displayThread.messages;
+    const hasMessages = visibleMessages.length > 0;
     hasMessagesRef.current = hasMessages;
 
     const lastSyncedPreviewUrls = useRef('');
@@ -864,10 +859,8 @@ export function ChatSession({
                       throw error;
                   })
                 : Promise.resolve(text);
-            // Queue, not steer: a follow-up waits for the running turn instead
-            // of being folded into it. The local send queue already holds
-            // messages until the turn settles; this keeps a send that races the
-            // end of a turn from steering it. A turn waiting on the person is
+            // Queue, not steer: a send that races the end of a turn waits for
+            // it instead of being folded in. A turn waiting on the person is
             // the exception — the hook accepts only steer while a turn is open,
             // and the server answers the question or drops the approval with it.
             void payload
@@ -887,23 +880,10 @@ export function ChatSession({
         [send, enqueueSnackbar, t],
     );
 
-    const flushNextQueued = useCallback(() => {
-        if (isBusyRef.current || outgoingRef.current || quotaBlockRef.current) return;
-
-        const next = pendingRef.current[0];
-        if (!next) return;
-        dropFirst();
-        dispatchSend(next.text, next.attachments);
-    }, [dispatchSend, dropFirst, pendingRef]);
-
-    // A queued message waits out a quota block and goes once it lifts.
+    // Once the agent reports the turn, regenerate no longer needs this latch.
     useEffect(() => {
-        if (isSendBlocked) {
-            outgoingRef.current = false;
-            return;
-        }
-        flushNextQueued();
-    }, [flushNextQueued, isSendBlocked, pending, quotaBlock]);
+        if (isSendBlocked) outgoingRef.current = false;
+    }, [isSendBlocked]);
 
     const clearComposerDraft = () => {
         setValue('');
@@ -942,7 +922,9 @@ export function ChatSession({
         if (quote && !value.trim()) return;
         const message = composeUserMessageText(contextCard, value.trim(), quote);
         const files = attachmentsRef.current;
-        if (!hasDraftContent(message, files)) return;
+        if (!message.trim() && files.length === 0) return;
+        // One turn at a time. The draft stays in the composer until this one ends.
+        if (isBusyRef.current) return;
         // Saved now, not after the draft debounce, so a remount restores it.
         if (isHistoryUnconfirmedRef.current) {
             writeComposerTextDraft(getComposerDraftKey(sessionId), { text: value, quote, contextCard });
@@ -951,10 +933,6 @@ export function ChatSession({
         }
         clearComposerDraft();
         checkUsageOnSubmit();
-        if (isBusyRef.current) {
-            enqueue(message, files);
-            return;
-        }
         dispatchSend(message, files);
     };
     handleSendRef.current = handleSend;
@@ -1192,14 +1170,16 @@ export function ChatSession({
                 setHeldSend({ followup: text });
                 return;
             }
-            checkUsageOnSubmit();
+            if (quotaBlockRef.current) return;
+            // A suggestion clicked mid-turn stays in the composer until the turn ends.
             if (isBusyRef.current) {
-                enqueue(text, []);
+                setValue((current) => (current.trim() ? current : text));
                 return;
             }
+            checkUsageOnSubmit();
             dispatchSend(text, []);
         },
-        [dispatchSend, enqueue, checkUsageOnSubmit],
+        [dispatchSend, checkUsageOnSubmit],
     );
     handleSendFollowupRef.current = handleSendFollowup;
 
@@ -1341,15 +1321,6 @@ export function ChatSession({
                 hiddenIds: new Set(messages.map((message) => message.id)),
                 message: createClearCommandMessage(localClearCommandMessageId()),
             });
-
-            for (const draft of pending) {
-                for (const file of draft.attachments) {
-                    createdUrlsRef.current.delete(file.previewUrl);
-                    URL.revokeObjectURL(file.previewUrl);
-                }
-            }
-
-            clearSendQueue();
         } catch (error) {
             enqueueSnackbar(error instanceof Error ? error.message : t`Clear failed.`, { variant: 'error' });
         }
@@ -1428,6 +1399,7 @@ export function ChatSession({
             onAddFiles={handleAddFiles}
             attachDisabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
             isBusy={isBusy}
+            sendDisabled={isSendLocked}
             onSend={handleSend}
             sendShortcut={enterToSend ? 'enter' : 'mod-enter'}
             onStop={handleStop}

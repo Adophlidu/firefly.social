@@ -1229,7 +1229,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
             slug: 'chat-input',
             title: 'Chat Input',
             description:
-                'Live @dimensiondev/ui/ChatInput — the chat composer apps/chat renders: image strip, textarea, attach / commands / model, and send or stop. Toggle Agent busy and send to park a follow-up as a pulsing user bubble in the thread.',
+                'Live @dimensiondev/ui/ChatInput — the chat composer apps/chat renders: image strip, textarea, attach / commands / model, and send or stop. While the agent is busy the action is Stop, and only a click stops; Enter neither sends nor stops, and the draft stays until the turn ends.',
             examples: [
                 {
                     label: 'busy',

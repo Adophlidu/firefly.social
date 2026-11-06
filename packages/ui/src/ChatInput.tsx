@@ -17,6 +17,8 @@ import { memo, type ReactNode, type Ref, useLayoutEffect, useRef, useState } fro
 
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
+// A double-click on Send swaps this control in before the second click lands.
+const STOP_ARM_DELAY_MS = 500;
 
 const composerActionClassName =
     'flex size-10 items-center justify-center rounded-full bg-black/5 text-[#374151] hover:bg-black/10 dark:bg-white/10 dark:text-main dark:hover:bg-white/15';
@@ -63,7 +65,13 @@ export interface ChatInputProps {
     acceptFile?: (file: File) => boolean;
     attachDisabled?: boolean;
 
+    /**
+     * A turn is in flight. The action is Stop, and only a click runs `onStop`.
+     * Enter does not send the next message and does not stop the current one.
+     */
     isBusy?: boolean;
+    /** Send stays disabled without showing Stop, such as while a settled thread is still resuming. */
+    sendDisabled?: boolean;
     onSend: () => void;
     /** `'enter'`: Enter sends, Shift+Enter breaks a line. `'mod-enter'`: ⌘/Ctrl+Enter sends, Enter breaks a line. */
     sendShortcut?: 'enter' | 'mod-enter';
@@ -106,6 +114,7 @@ export const ChatInput = memo(function ChatInput({
     acceptFile,
     attachDisabled = false,
     isBusy = false,
+    sendDisabled = false,
     onSend,
     sendShortcut = 'enter',
     onStop,
@@ -125,6 +134,8 @@ export const ChatInput = memo(function ChatInput({
     const modelMenuRef = useRef<HTMLDivElement>(null);
     const modelButtonRef = useRef<HTMLDivElement>(null);
     const isComposingRef = useRef(false);
+    const wasBusyRef = useRef(isBusy);
+    const ignoreStopClicksUntilRef = useRef(0);
     const [isDraggingOver, setIsDraggingOver] = useState(false);
     // A click away hides the slash menu until the text changes again.
     const [isCommandMenuDismissed, setIsCommandMenuDismissed] = useState(false);
@@ -138,6 +149,13 @@ export const ChatInput = memo(function ChatInput({
         if (typeof textareaRef === 'function') textareaRef(node);
         else if (textareaRef) textareaRef.current = node;
     };
+
+    useLayoutEffect(() => {
+        const becameBusy = isBusy && !wasBusyRef.current;
+        wasBusyRef.current = isBusy;
+        if (!becameBusy) return;
+        ignoreStopClicksUntilRef.current = performance.now() + STOP_ARM_DELAY_MS;
+    }, [isBusy]);
 
     useOnClickOutside([commandMenuRef, innerTextareaRef], () => setIsCommandMenuDismissed(true));
     useOnClickOutside([modelButtonRef, modelMenuRef], () => setIsModelMenuOpen(false));
@@ -325,6 +343,8 @@ export const ChatInput = memo(function ChatInput({
                             if (sendShortcut === 'mod-enter' && !event.metaKey && !event.ctrlKey) return;
                             if (isComposingRef.current || event.nativeEvent.isComposing) return;
                             event.preventDefault();
+                            // A send keystroke must not reach Stop. The draft stays until this turn ends.
+                            if (isBusy || sendDisabled) return;
                             handleSend();
                         }}
                     />
@@ -379,13 +399,24 @@ export const ChatInput = memo(function ChatInput({
                             </div>
                         ) : null}
 
-                        {isBusy && !canSend ? (
+                        {isBusy ? (
                             <Tooltip content={t`Stop`} placement="top">
                                 <button
                                     type="button"
                                     aria-label={t`Stop`}
                                     className="bg-main text-primaryBottom flex size-10 shrink-0 items-center justify-center rounded-full"
-                                    onClick={onStop}
+                                    onKeyDown={(event) => {
+                                        if (event.key === 'Enter' || event.key === ' ') event.preventDefault();
+                                    }}
+                                    onClick={(event) => {
+                                        if (
+                                            event.detail === 0 ||
+                                            performance.now() < ignoreStopClicksUntilRef.current
+                                        ) {
+                                            return;
+                                        }
+                                        onStop?.();
+                                    }}
                                 >
                                     <StopIcon variant="filled" width={18} height={18} />
                                 </button>
@@ -394,7 +425,7 @@ export const ChatInput = memo(function ChatInput({
                             <Tooltip content={t`Send`} placement="top">
                                 <button
                                     type="button"
-                                    disabled={!canSend || disabled}
+                                    disabled={!canSend || disabled || sendDisabled}
                                     aria-label={t`Send`}
                                     className="bg-main text-primaryBottom flex size-10 shrink-0 items-center justify-center rounded-full disabled:opacity-40"
                                     onClick={handleSend}

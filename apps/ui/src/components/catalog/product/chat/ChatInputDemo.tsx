@@ -29,7 +29,6 @@ interface ThreadMessage {
     readonly parts: Array<
         { type: 'text'; text: string } | { type: 'file'; mediaType: string; url: string; filename: string }
     >;
-    readonly metadata?: { readonly optimistic?: boolean; readonly queued?: boolean; readonly status?: string };
 }
 
 interface Draft {
@@ -47,17 +46,11 @@ const USER_MESSAGE: ThreadMessage = {
     parts: [{ type: 'text', text: "What's ETH doing today?" }],
 };
 
-const PENDING_FOLLOWUP: ThreadMessage = {
-    id: 'pending:seed',
-    parts: [{ type: 'text', text: 'Compare that to BTC over the same window.' }],
-    metadata: { optimistic: true, queued: true, status: 'submitted' },
-};
-
 function nextId(): string {
     return `draft-${crypto.randomUUID()}`;
 }
 
-function draftToThreadMessage(draft: Draft, pending: boolean): ThreadMessage {
+function draftToThreadMessage(draft: Draft): ThreadMessage {
     const parts: ThreadMessage['parts'] = [];
     if (draft.text) parts.push({ type: 'text', text: draft.text });
 
@@ -70,11 +63,7 @@ function draftToThreadMessage(draft: Draft, pending: boolean): ThreadMessage {
         });
     }
 
-    return {
-        id: pending ? `pending:${draft.id}` : draft.id,
-        parts,
-        metadata: pending ? { optimistic: true, queued: true, status: 'submitted' } : undefined,
-    };
+    return { id: draft.id, parts };
 }
 
 const PreviewChatInput = memo(function PreviewChatInput({
@@ -88,11 +77,7 @@ const PreviewChatInput = memo(function PreviewChatInput({
     showCommands?: boolean;
     showThread?: boolean;
 }) {
-    const initialThread: readonly ThreadMessage[] = showThread
-        ? initialBusy
-            ? [USER_MESSAGE, PENDING_FOLLOWUP]
-            : [USER_MESSAGE]
-        : [];
+    const initialThread: readonly ThreadMessage[] = showThread ? [USER_MESSAGE] : [];
     const [value, setValue] = useState(initialValue);
     const [attachments, setAttachments] = useState<Array<Draft['attachments'][number]>>([]);
     const [isBusy, setIsBusy] = useState(initialBusy);
@@ -101,8 +86,6 @@ const PreviewChatInput = memo(function PreviewChatInput({
     const [thread, setThread] = useState<readonly ThreadMessage[]>(initialThread);
     const createdUrlsRef = useRef(new Set<string>());
     const selectedModel = MODEL_OPTIONS.find((option) => option.id === selectedModelId) ?? MODEL_OPTIONS[0];
-    const confirmedThread = thread.filter((message) => !message.metadata?.optimistic);
-    const pendingThread = thread.filter((message) => message.metadata?.optimistic);
 
     useEffect(
         () => () => {
@@ -111,17 +94,8 @@ const PreviewChatInput = memo(function PreviewChatInput({
         [],
     );
 
-    useEffect(() => {
-        if (isBusy) return;
-        setThread((current) => {
-            if (!current.some((message) => message.metadata?.optimistic)) return current;
-            return current.map((message) =>
-                message.metadata?.optimistic ? { ...message, metadata: undefined } : message,
-            );
-        });
-    }, [isBusy]);
-
     const handleSend = () => {
+        if (isBusy) return;
         const text = value.trim();
         if (!text && attachments.length === 0) return;
         const draft: Draft = { id: nextId(), text, attachments };
@@ -131,14 +105,9 @@ const PreviewChatInput = memo(function PreviewChatInput({
             setLog(`Sent: ${text || 'Image'}`);
             return;
         }
-        if (!isBusy) {
-            setThread((current) => [...current, draftToThreadMessage(draft, false)]);
-            setIsBusy(true);
-            setLog(`Sent: ${text || 'Image'}`);
-            return;
-        }
-        setThread((current) => [...current, draftToThreadMessage(draft, true)]);
-        setLog(`Pending: ${text || 'Image'}`);
+        setThread((current) => [...current, draftToThreadMessage(draft)]);
+        setIsBusy(true);
+        setLog(`Sent: ${text || 'Image'}`);
     };
 
     const handleAddFiles = (files: readonly File[]) => {
@@ -189,13 +158,10 @@ const PreviewChatInput = memo(function PreviewChatInput({
             <div className="flex w-full flex-col overflow-hidden rounded-xl border border-secondaryLine bg-primaryBottom">
                 {showThread ? (
                     <div className="flex flex-col gap-4 p-4">
-                        {confirmedThread.map((message) => (
+                        {thread.map((message) => (
                             <UserMessage key={message.id} message={message} />
                         ))}
                         {isBusy ? <ThinkingIndicator /> : null}
-                        {pendingThread.map((message) => (
-                            <UserMessage key={message.id} message={message} />
-                        ))}
                     </div>
                 ) : null}
                 <div className={showThread ? 'px-4 pb-4' : 'p-4'}>
