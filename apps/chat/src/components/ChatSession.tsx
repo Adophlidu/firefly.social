@@ -5,20 +5,14 @@ import { resolveUsageCheck, type UsageCheckTrigger } from '@dimensiondev/ai-quot
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
-import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
-import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
-import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
-import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
-import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
-import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
 import { ClientToolCard, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
-import { IconButton } from '@dimensiondev/ui/IconButton';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
+import { deleteSandboxFilesForSession } from '@dimensiondev/ui/sandboxFiles';
 import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
 import {
     type ClientToolInvocation,
@@ -34,6 +28,8 @@ import { openConversationInputs, useEveAgent } from 'eve/react';
 import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { ChatConfirmModal } from '#/components/ChatConfirmModal.js';
+import { ChatHeader } from '#/components/ChatHeader.js';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
@@ -56,6 +52,8 @@ import {
     clearTurnFeedback,
     compactSession,
     createShare,
+    deleteSession,
+    getSessionHistory,
     setTurnFeedback,
     supersedeTurn,
     updateSession,
@@ -81,7 +79,7 @@ import {
     localCompactCommandMessageId,
 } from '#/lib/compactCommand.js';
 import { getComposerDraftKey, writeComposerTextDraft } from '#/lib/composerDraft.js';
-import { historyStreamIndex, writeCachedHistory } from '#/lib/historyCache.js';
+import { deleteCachedHistory, historyStreamIndex, writeCachedHistory } from '#/lib/historyCache.js';
 import { clearLeftMidTurn, historyNeedsResume, markLeftMidTurn, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
 import { buildHistorySnapshot } from '#/lib/historySnapshot.js';
 import {
@@ -92,6 +90,7 @@ import {
     isHostFocusComposerMessage,
     isHostResetChatMessage,
     isHostSessionArchivedMessage,
+    isHostSessionRenamedMessage,
     requestHostAiQuota,
     requestHostBookmarkSync,
     requestHostCloseMediaViewer,
@@ -104,6 +103,7 @@ import {
     requestHostOpenHistory,
     requestHostOpenSettings,
     requestHostRefreshMediaViewer,
+    requestHostSessionsChanged,
     requestHostSessionSync,
     requestHostStreamingStatus,
     requestHostSyncMediaViewerEntries,
@@ -130,6 +130,7 @@ import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
 import { takeUsageWarning } from '#/lib/usageWarning.js';
 
 const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
+const TITLE_REFRESH_DELAYS_MS = [1500, 5000, 15_000];
 // How long a usage warning or `/usage` summary holds the disclaimer line before it swaps back.
 const USAGE_LINE_HOLD_MS = 8000;
 
@@ -226,6 +227,8 @@ export function ChatSession({
     // never gets.
     const [effectiveSessionId, setEffectiveSessionId] = useState(sessionId);
     const [isArchived, setIsArchived] = useState(initialData?.session.isArchived ?? false);
+    const [title, setTitle] = useState(initialData?.session.title ?? null);
+    const [confirmAction, setConfirmAction] = useState<'clear' | 'archive' | 'delete' | null>(null);
     const isTelegram = isTelegramSession(initialData?.session);
     const isReadOnly = isArchived || isTelegram;
     // A `/clear` whose `context.cleared` has not reached the store yet: hide
@@ -250,6 +253,7 @@ export function ChatSession({
         if (!latestData || !initialData) return;
         const mounted = initialData.session;
         setIsArchived((current) => (current === mounted.isArchived ? latestData.session.isArchived : current));
+        setTitle((current) => (current === mounted.title ? latestData.session.title : current));
         setIsBookmarked((current) =>
             current === (mounted.isBookmarked ?? false) ? (latestData.session.isBookmarked ?? false) : current,
         );
@@ -428,6 +432,16 @@ export function ChatSession({
             if (!isHostSessionArchivedMessage(event.data)) return;
             if (event.data.sessionId !== effectiveSessionId) return;
             setIsArchived(true);
+        };
+        window.addEventListener('message', listener);
+        return () => window.removeEventListener('message', listener);
+    }, [effectiveSessionId]);
+
+    useEffect(() => {
+        const listener = (event: MessageEvent) => {
+            if (event.origin !== window.location.origin || event.source !== window.parent) return;
+            if (!isHostSessionRenamedMessage(event.data)) return;
+            if (event.data.sessionId === effectiveSessionId) setTitle(event.data.title);
         };
         window.addEventListener('message', listener);
         return () => window.removeEventListener('message', listener);
@@ -624,6 +638,33 @@ export function ChatSession({
             requestHostStreamingStatus(effectiveSessionId, false);
         };
     }, [embedded, effectiveSessionId, isBusy]);
+
+    // The stream never carries the title the backend gives a new thread, and the backend
+    // writes it some time after the turn, so ask a few times once a turn settles.
+    const hasTitle = title !== null;
+    useEffect(() => {
+        if (hasTitle || isBusy || !effectiveSessionId) return;
+        let attempt = 0;
+        let timer: number | undefined;
+        const schedule = () => {
+            const delay = TITLE_REFRESH_DELAYS_MS[attempt];
+            if (delay === undefined) return;
+            attempt += 1;
+            timer = window.setTimeout(() => {
+                getSessionHistory(effectiveSessionId)
+                    .then(({ session }) => {
+                        if (session.title) setTitle((current) => current ?? session.title);
+                        else schedule();
+                    })
+                    .catch(() => {});
+            }, delay);
+        };
+        schedule();
+        return () => {
+            attempt = TITLE_REFRESH_DELAYS_MS.length;
+            window.clearTimeout(timer);
+        };
+    }, [hasTitle, isBusy, effectiveSessionId]);
 
     const turnFailure = useMemo(() => findTrailingTurnFailure(streamEvents), [streamEvents]);
     // Share snapshots only finished turns; sessionId alone arrives mid-stream.
@@ -1205,6 +1246,52 @@ export function ChatSession({
             .finally(() => setBookmarkBusy(false));
     };
 
+    const handleRename = (nextTitle: string) => {
+        const session = effectiveSessionId;
+        if (!session) return;
+        const previous = title;
+        setTitle(nextTitle);
+        void updateSession(session, { title: nextTitle })
+            .then(() => requestHostSessionsChanged())
+            .catch(() => {
+                setTitle(previous);
+                enqueueSnackbar(t`Could not rename this chat.`, { variant: 'error' });
+            });
+    };
+
+    const handleArchive = () => {
+        const session = effectiveSessionId;
+        if (!session) return;
+        setIsArchived(true);
+        void updateSession(session, { isArchived: true })
+            .then(() => requestHostSessionsChanged())
+            .catch(() => {
+                setIsArchived(false);
+                enqueueSnackbar(t`Could not archive this chat.`, { variant: 'error' });
+            });
+    };
+
+    const handleDelete = () => {
+        const session = effectiveSessionId;
+        if (!session) return;
+        void deleteSandboxFilesForSession(session).catch(() => undefined);
+        void deleteCachedHistory(session);
+        void deleteSession(session)
+            .then(() => requestHostSessionsChanged())
+            .catch(() => {
+                enqueueSnackbar(t`Could not delete this chat.`, { variant: 'error' });
+            });
+        handleNewSession();
+    };
+
+    const handleConfirm = () => {
+        const action = confirmAction;
+        setConfirmAction(null);
+        if (action === 'clear') void handleClear();
+        else if (action === 'archive') handleArchive();
+        else if (action === 'delete') handleDelete();
+    };
+
     const handleNewSession = () => {
         // A truly empty composer stays put — remounting just flashes the page
         // and wipes a draft. A failed first send is not that: the user turn
@@ -1303,25 +1390,10 @@ export function ChatSession({
                     setUsageCommandNotice({ token: requestId, kind: 'error' });
                 });
         } else if (name === 'new') handleNewSession();
-        else if (name === 'clear') void handleClear();
+        else if (name === 'clear') setConfirmAction('clear');
         else if (name === 'compact') void handleCompact();
         textareaRef.current?.focus();
     };
-
-    const headerTextButtonClassName =
-        'flex items-center gap-2 rounded-full p-1.5 text-medium font-bold leading-[22px] text-main hover:bg-lightBg md:px-3';
-    // Settings live on the host. A standalone load has no host page to open.
-    // A thread header keeps history, bookmark, share and new chat only.
-    const openSettings = () => requestHostOpenSettings();
-    const settingsButton =
-        embedded && !hasMessages ? (
-            <button type="button" className={headerTextButtonClassName} onClick={openSettings}>
-                <SettingsIcon width={20} height={20} />
-                <span className="max-md:sr-only">
-                    <Trans>Settings</Trans>
-                </span>
-            </button>
-        ) : null;
 
     // Standalone loads have no host to route through; `router.push` stays inside this app's basePath.
     const openArtifacts = embedded ? requestHostOpenArtifacts : () => router.push('/artifacts');
@@ -1347,6 +1419,7 @@ export function ChatSession({
             textareaRef={textareaRef}
             autoFocus
             filled={hasMessages}
+            placeholder={hasMessages && !quote ? t`Ask anything, or type / for commands` : undefined}
             value={value}
             onChange={setValue}
             disabled={quotaBlock !== null}
@@ -1393,66 +1466,35 @@ export function ChatSession({
                     className,
                 )}
             >
-                <div className="flex items-center justify-end gap-3 p-4 md:px-6">
-                    {hasMessages ? (
-                        <IconButton icon={ClockIcon} label={t`History`} className="text-main" onClick={openHistory} />
-                    ) : (
-                        <button type="button" className={headerTextButtonClassName} onClick={openHistory}>
-                            <ClockIcon width={20} height={20} />
-                            <span className="max-md:sr-only">
-                                <Trans>History</Trans>
-                            </span>
-                        </button>
-                    )}
-                    {hasMessages ? null : (
-                        <button type="button" className={headerTextButtonClassName} onClick={openArtifacts}>
-                            <LayersIcon width={20} height={20} />
-                            <span className="max-md:sr-only">
-                                <Trans>Artifacts</Trans>
-                            </span>
-                        </button>
-                    )}
-                    {settingsButton}
-                    {hasMessages ? (
-                        <div className="flex items-center gap-3">
-                            {isReadOnly ? null : (
-                                <IconButton
-                                    icon={BookmarkIcon}
-                                    label={isBookmarked ? t`Remove bookmark` : t`Bookmark`}
-                                    className="text-main"
-                                    iconProps={isBookmarked ? { variant: 'filled' } : undefined}
-                                    aria-pressed={isBookmarked}
-                                    disabled={!canShare || bookmarkBusy}
-                                    onClick={handleBookmark}
-                                />
-                            )}
-                            {isReadOnly ? null : (
-                                <IconButton
-                                    icon={ShareIcon}
-                                    label={t`Share`}
-                                    className="text-main"
-                                    loading={shareBusy === 'all'}
-                                    disabled={!canShare || shareBusy !== null}
-                                    onClick={handleShare}
-                                />
-                            )}
-                            <IconButton
-                                icon={EditSquareIcon}
-                                label={t`New chat`}
-                                className="text-main"
-                                onClick={handleNewSession}
-                            />
-                        </div>
-                    ) : null}
-                </div>
+                <ChatHeader
+                    thread={
+                        hasMessages
+                            ? {
+                                  title,
+                                  hasSession: effectiveSessionId !== null,
+                                  isReadOnly,
+                                  isArchived,
+                                  isBookmarked,
+                                  canShare,
+                                  isShareBusy: shareBusy !== null,
+                                  isBookmarkBusy: bookmarkBusy,
+                                  onRename: handleRename,
+                                  onShare: handleShare,
+                                  onToggleBookmark: handleBookmark,
+                                  onArchive: () => setConfirmAction('archive'),
+                                  onDelete: () => setConfirmAction('delete'),
+                              }
+                            : null
+                    }
+                    embedded={embedded}
+                    onNewChat={handleNewSession}
+                    onOpenHistory={openHistory}
+                    onOpenArtifacts={openArtifacts}
+                    onOpenSettings={requestHostOpenSettings}
+                />
 
                 {isArchived && hasMessages ? (
                     <div className="flex flex-col items-center gap-1 px-4 pb-2 md:px-6">
-                        {initialData?.session.title ? (
-                            <h1 className="min-w-0 max-w-full truncate text-center text-medium font-bold leading-[22px] text-main">
-                                {initialData.session.title}
-                            </h1>
-                        ) : null}
                         <p className="max-w-2xl text-center text-caption text-second">
                             <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
                         </p>
@@ -1569,6 +1611,42 @@ export function ChatSession({
                         : (quotaNotice ?? <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />)}
                 </div>
             </div>
+
+            <ChatConfirmModal
+                open={confirmAction !== null}
+                onClose={() => setConfirmAction(null)}
+                onConfirm={handleConfirm}
+                danger={confirmAction !== 'archive'}
+                title={
+                    confirmAction === 'archive' ? (
+                        <Trans>Archive chat?</Trans>
+                    ) : confirmAction === 'delete' ? (
+                        <Trans>Delete chat?</Trans>
+                    ) : (
+                        <Trans>Clear conversation?</Trans>
+                    )
+                }
+                description={
+                    confirmAction === 'archive' ? (
+                        <Trans>This chat will move to Archived chats. You can still open it there.</Trans>
+                    ) : confirmAction === 'delete' ? (
+                        <Trans>
+                            This chat will be deleted and its shared links will stop working. This can&apos;t be undone.
+                        </Trans>
+                    ) : (
+                        <Trans>Earlier messages in this chat will be cleared. The chat stays in your history.</Trans>
+                    )
+                }
+                confirmLabel={
+                    confirmAction === 'archive' ? (
+                        <Trans>Archive</Trans>
+                    ) : confirmAction === 'delete' ? (
+                        <Trans>Delete</Trans>
+                    ) : (
+                        <Trans>Clear</Trans>
+                    )
+                }
+            />
 
             {embedded ? null : (
                 <ChatHistoryPanel

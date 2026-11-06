@@ -3,7 +3,6 @@
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
-import { AttachmentIcon } from '@dimensiondev/icons/AttachmentIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { StopIcon } from '@dimensiondev/icons/StopIcon';
@@ -123,12 +122,12 @@ export const ChatInput = memo(function ChatInput({
     const innerTextareaRef = useRef<HTMLTextAreaElement>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const commandMenuRef = useRef<HTMLDivElement>(null);
-    const commandButtonRef = useRef<HTMLDivElement>(null);
     const modelMenuRef = useRef<HTMLDivElement>(null);
     const modelButtonRef = useRef<HTMLDivElement>(null);
     const isComposingRef = useRef(false);
     const [isDraggingOver, setIsDraggingOver] = useState(false);
-    const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
+    // A click away hides the slash menu until the text changes again.
+    const [isCommandMenuDismissed, setIsCommandMenuDismissed] = useState(false);
     const [highlightedCommandIndex, setHighlightedCommandIndex] = useState(0);
     const [isModelMenuOpen, setIsModelMenuOpen] = useState(false);
     // Single row until the text wraps or has a newline; collapses again once cleared.
@@ -140,7 +139,7 @@ export const ChatInput = memo(function ChatInput({
         else if (textareaRef) textareaRef.current = node;
     };
 
-    useOnClickOutside([commandButtonRef, commandMenuRef, innerTextareaRef], () => setIsCommandMenuOpen(false));
+    useOnClickOutside([commandMenuRef, innerTextareaRef], () => setIsCommandMenuDismissed(true));
     useOnClickOutside([modelButtonRef, modelMenuRef], () => setIsModelMenuOpen(false));
 
     useLayoutEffect(() => {
@@ -157,13 +156,11 @@ export const ChatInput = memo(function ChatInput({
     }, [value, isExpanded]);
 
     const canSend = quote ? Boolean(value.trim()) : Boolean(value.trim() || attachments.length || contextCard);
-    const showCommandEntry = commands.length > 0;
     const commandQuery = value.startsWith('/') && !value.slice(1).includes(' ') ? value.slice(1) : null;
-    const visibleCommands = isCommandMenuOpen
-        ? commandQuery !== null
+    const visibleCommands =
+        commandQuery !== null && !isCommandMenuDismissed
             ? commands.filter((command) => command.name.startsWith(commandQuery))
-            : commands
-        : [];
+            : [];
     const showCommandMenu = visibleCommands.length > 0;
     const resolvedPlaceholder = placeholder ?? (quote ? t`Ask about this excerpt` : t`Ask anything`);
 
@@ -174,13 +171,12 @@ export const ChatInput = memo(function ChatInput({
     };
 
     const handleSelectCommand = (name: string) => {
-        setIsCommandMenuOpen(false);
+        setHighlightedCommandIndex(0);
         onSelectCommand?.(name);
     };
 
     const handleSend = () => {
         if (disabled) return;
-        setIsCommandMenuOpen(false);
         setIsModelMenuOpen(false);
         onSend();
     };
@@ -281,7 +277,11 @@ export const ChatInput = memo(function ChatInput({
                         )}
                         placeholder={resolvedPlaceholder}
                         value={value}
-                        onChange={(event) => onChange(event.target.value)}
+                        onChange={(event) => {
+                            setIsCommandMenuDismissed(false);
+                            setHighlightedCommandIndex(0);
+                            onChange(event.target.value);
+                        }}
                         onPaste={(event) => {
                             if (!onAddFiles) return;
                             const files = filesFromDataTransfer(event.clipboardData);
@@ -296,7 +296,7 @@ export const ChatInput = memo(function ChatInput({
                             isComposingRef.current = false;
                         }}
                         onKeyDown={(event) => {
-                            if (showCommandMenu) {
+                            if (showCommandMenu && !isComposingRef.current && !event.nativeEvent.isComposing) {
                                 if (event.key === 'ArrowDown') {
                                     event.preventDefault();
                                     setHighlightedCommandIndex((current) => (current + 1) % visibleCommands.length);
@@ -316,8 +316,7 @@ export const ChatInput = memo(function ChatInput({
                                 }
                                 if (event.key === 'Escape') {
                                     event.preventDefault();
-                                    setIsCommandMenuOpen(false);
-                                    if (commandQuery !== null) onChange('');
+                                    setIsCommandMenuDismissed(true);
                                     return;
                                 }
                             }
@@ -340,24 +339,9 @@ export const ChatInput = memo(function ChatInput({
                                     className={cn(composerActionClassName, 'disabled:opacity-40')}
                                     onClick={() => fileInputRef.current?.click()}
                                 >
-                                    <AttachmentIcon width={20} height={20} />
+                                    <AddIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
-                        ) : null}
-                        {showCommandEntry ? (
-                            <div ref={commandButtonRef} className="flex items-center">
-                                <Tooltip content={t`Commands`} placement="top">
-                                    <button
-                                        type="button"
-                                        aria-label={t`Commands`}
-                                        aria-expanded={isCommandMenuOpen}
-                                        className={composerActionClassName}
-                                        onClick={() => setIsCommandMenuOpen((current) => !current)}
-                                    >
-                                        <AddIcon width={20} height={20} />
-                                    </button>
-                                </Tooltip>
-                            </div>
                         ) : null}
                     </div>
 

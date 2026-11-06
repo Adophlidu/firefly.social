@@ -10,6 +10,7 @@ import {
     isHostOpenSessionMessage,
     isHostResetChatMessage,
     isHostSessionArchivedMessage,
+    isHostSessionRenamedMessage,
     requestHostEnqueueMessage,
 } from '#/lib/iframeBridge.js';
 
@@ -89,6 +90,28 @@ describe('isHostResetChatMessage', () => {
         expect(isHostResetChatMessage(null)).toBe(false);
         expect(isHostResetChatMessage({ source: 'firefly-chat', type: 'new-chat' })).toBe(false);
         expect(isHostResetChatMessage({ source: 'firefly-web', type: 'focus-composer' })).toBe(false);
+    });
+});
+
+describe('isHostSessionRenamedMessage', () => {
+    it('accepts a rename with a session id and title', () => {
+        expect(
+            isHostSessionRenamedMessage({
+                source: 'firefly-web',
+                type: 'session-renamed',
+                sessionId: 's1',
+                title: 'New title',
+            }),
+        ).toBe(true);
+    });
+
+    it('rejects a message without a title or from another source', () => {
+        expect(isHostSessionRenamedMessage({ source: 'firefly-web', type: 'session-renamed', sessionId: 's1' })).toBe(
+            false,
+        );
+        expect(
+            isHostSessionRenamedMessage({ source: 'other', type: 'session-renamed', sessionId: 's1', title: 'x' }),
+        ).toBe(false);
     });
 });
 

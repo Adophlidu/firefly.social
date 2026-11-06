@@ -1,13 +1,12 @@
 'use client';
 
-import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ChatHistoryDrawer } from '@dimensiondev/ui/ChatHistoryDrawer';
-import { Modal } from '@dimensiondev/ui/Modal';
 import { deleteSandboxFilesForSession } from '@dimensiondev/ui/sandboxFiles';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation.js';
 import { memo, useEffect, useState } from 'react';
 
+import { ChatConfirmModal } from '#/components/ChatConfirmModal.js';
 import { type ChatSessionRow, deleteSession, listSessions, updateSession } from '#/lib/api.js';
 
 // Survives ChatSession remounts (keyed by session id) so reopening History
@@ -177,35 +176,23 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                 onArchive={(sessionId) => setConfirm({ open: true, action: { type: 'archive', sessionId } })}
                 onDelete={(sessionId) => setConfirm({ open: true, action: { type: 'delete', sessionId } })}
             />
-            <Modal
+            <ChatConfirmModal
                 open={confirm.open}
                 onClose={closeConfirm}
                 title={isArchiveConfirm ? <Trans>Archive chat?</Trans> : <Trans>Delete chat?</Trans>}
-                enableClose
-                className="w-[320px] max-w-[clamp(386px,90vw,95vw)] bg-bgModal md:w-[355px]"
-                panelClassName="contents"
-            >
-                <div className="flex flex-1 flex-col gap-6 p-6 pt-0">
-                    <p className="text-medium text-main">
-                        {isArchiveConfirm ? (
-                            <Trans>This chat will move to Archived chats. You can still open it there.</Trans>
-                        ) : (
-                            <Trans>
-                                This chat will be deleted and its shared links will stop working. This can&apos;t be
-                                undone.
-                            </Trans>
-                        )}
-                    </p>
-                    <div className="flex flex-col-reverse gap-4 md:flex-row md:gap-3">
-                        <ActionButton variant="secondary" onClick={closeConfirm}>
-                            <Trans>Cancel</Trans>
-                        </ActionButton>
-                        <ActionButton variant={isArchiveConfirm ? 'primary' : 'danger'} onClick={confirmPending}>
-                            {isArchiveConfirm ? <Trans>Archive</Trans> : <Trans>Delete</Trans>}
-                        </ActionButton>
-                    </div>
-                </div>
-            </Modal>
+                description={
+                    isArchiveConfirm ? (
+                        <Trans>This chat will move to Archived chats. You can still open it there.</Trans>
+                    ) : (
+                        <Trans>
+                            This chat will be deleted and its shared links will stop working. This can&apos;t be undone.
+                        </Trans>
+                    )
+                }
+                confirmLabel={isArchiveConfirm ? <Trans>Archive</Trans> : <Trans>Delete</Trans>}
+                danger={!isArchiveConfirm}
+                onConfirm={confirmPending}
+            />
         </>
     );
 });

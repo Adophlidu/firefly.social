@@ -94,6 +94,12 @@ export function requestHostBookmarkSync(sessionId: string) {
     );
 }
 
+/** Tell the host a thread was renamed, archived or deleted here so its history lists refetch. */
+export function requestHostSessionsChanged() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'sessions-changed' }, window.location.origin);
+}
+
 /** Ask the host wrapper to drop back to the plain `/chat` URL (no session id). */
 export function requestHostNewChat() {
     if (!isEmbedded()) return;
@@ -128,6 +134,20 @@ export function isHostResetChatMessage(data: unknown): data is { source: 'firefl
         data !== null &&
         (data as { source?: unknown }).source === 'firefly-web' &&
         (data as { type?: unknown }).type === 'reset-chat'
+    );
+}
+
+/** Host → iframe: the currently viewed thread was renamed in the host history drawer. */
+export function isHostSessionRenamedMessage(
+    data: unknown,
+): data is { source: 'firefly-web'; type: 'session-renamed'; sessionId: string; title: string } {
+    return (
+        typeof data === 'object' &&
+        data !== null &&
+        (data as { source?: unknown }).source === 'firefly-web' &&
+        (data as { type?: unknown }).type === 'session-renamed' &&
+        typeof (data as { sessionId?: unknown }).sessionId === 'string' &&
+        typeof (data as { title?: unknown }).title === 'string'
     );
 }
 

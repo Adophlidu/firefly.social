@@ -68,6 +68,9 @@ msgstr "四"
 msgid "Compact failed."
 msgstr "壓縮失敗。"
 
+msgid "Ask anything, or type / for commands"
+msgstr "隨便問點什麼,或輸入 / 使用指令"
+
 msgid "New conversation"
 msgstr "新對話"
 
@@ -110,6 +113,9 @@ msgstr "NVDA 永續合約價格"
 
 msgid "Expand"
 msgstr "展開"
+
+msgid "Bookmarked"
+msgstr "已收藏"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "這是一個無法閱讀的 32 位元組雜湊，不是可讀文字。無法判斷它授權的內容——可能是一筆交易或一筆授權額度。只有在你確切知道其來源時才應簽署。"
@@ -340,6 +346,9 @@ msgstr "這些貼文受到保護"
 msgid "The author is muted by you."
 msgstr "您已隱藏此作者。"
 
+msgid "Usage"
+msgstr "用量"
+
 msgid "Bookmarks"
 msgstr "書籤"
 
@@ -348,6 +357,9 @@ msgstr "搜尋身分"
 
 msgid "Only people who follow you"
 msgstr "僅限追蹤您的人"
+
+msgid "Could not archive this chat."
+msgstr "無法封存此對話。"
 
 msgid "{platform} post"
 msgstr "{platform} 貼文"
@@ -802,11 +814,17 @@ msgstr "找不到該對話。"
 msgid "Next month"
 msgstr "下個月"
 
+msgid "Earlier messages in this chat will be cleared. The chat stays in your history."
+msgstr "此對話先前的訊息將被清除,對話仍保留在歷史紀錄中。"
+
 msgid "Worked"
 msgstr "已完成工作"
 
 msgid "Update File"
 msgstr "更新檔案"
+
+msgid "Clear conversation?"
+msgstr "清除對話?"
 
 msgid "Earn yield on USDC"
 msgstr "用 USDC 賺收益"
@@ -1054,6 +1072,9 @@ msgstr "已更新待辦 {count} 次"
 
 msgid "Crypto Metadata"
 msgstr "加密元資料"
+
+msgid "Could not delete this chat."
+msgstr "無法刪除此對話。"
 
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
@@ -1569,6 +1590,9 @@ msgstr "取得追蹤中"
 msgid "Continue with Email"
 msgstr "使用電子郵件繼續"
 
+msgid "Could not rename this chat."
+msgstr "無法重新命名此對話。"
+
 msgid "File name"
 msgstr "檔案名稱"
 
@@ -1743,6 +1767,9 @@ msgstr "移除附件"
 
 msgid "Made 1 on-chain lookup"
 msgstr "已查詢 1 次鏈上資料"
+
+msgid "Chat title"
+msgstr "對話標題"
 
 msgid "Ask Question"
 msgstr "提問"

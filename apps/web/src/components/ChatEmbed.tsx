@@ -39,7 +39,7 @@ function chatSessionIdFromPathname(pathname: string): string | null | undefined 
 }
 
 // Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
-// requestHostSessionSync / requestHostBookmarkSync / requestHostNewChat / requestHostOpenHistory /
+// requestHostSessionSync / requestHostBookmarkSync / requestHostSessionsChanged / requestHostNewChat / requestHostOpenHistory /
 // requestHostOpenSources /
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
@@ -47,7 +47,7 @@ function chatSessionIdFromPathname(pathname: string): string | null | undefined 
 // requestHostAiQuota / requestHostComposeReady / requestHostSessionSwitchReady /
 // requestHostOpenArtifacts / requestHostOpenChat /
 // the layout's inline `painted` script / inbound focus-composer / inbound
-// session-archived / inbound compose / inbound open-session
+// session-archived / inbound session-renamed / inbound compose / inbound open-session
 // / outbound reset-chat / outbound ai-quota). Not part of
 // @dimensiondev/iframe-bridge: that package's request/response RPC is shared
 // by every iframe host, including the wallet, which has no stake in this —
@@ -57,6 +57,7 @@ interface ChatBridgeMessage {
     type:
         | 'session'
         | 'session-bookmarked'
+        | 'sessions-changed'
         | 'new-chat'
         | 'open-artifacts'
         | 'open-chat'
@@ -444,6 +445,11 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 invalidateBookmarkedChatSessions();
                 return;
             }
+            if (event.data.type === 'sessions-changed') {
+                invalidateChatSessions();
+                invalidateBookmarkedChatSessions();
+                return;
+            }
             if (event.data.type === 'new-chat') {
                 lastSyncedSessionId.current = undefined;
                 setFrameSession({ iframeKey: iframeKeyRef.current, sessionId: null });
@@ -584,6 +590,13 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                         if (id !== currentId) return;
                         iframeRef.current?.contentWindow?.postMessage(
                             { source: 'firefly-web', type: 'session-archived', sessionId: id },
+                            window.location.origin,
+                        );
+                    }}
+                    onRename={(id, title) => {
+                        if (id !== frameSessionId) return;
+                        iframeRef.current?.contentWindow?.postMessage(
+                            { source: 'firefly-web', type: 'session-renamed', sessionId: id, title },
                             window.location.origin,
                         );
                     }}

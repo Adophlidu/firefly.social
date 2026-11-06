@@ -27,6 +27,7 @@ interface ChatHistoryDrawerProps {
     onSelect: (sessionId: string) => void;
     onNewChat: () => void;
     onArchive?: (sessionId: string) => void;
+    onRename?: (sessionId: string, title: string) => void;
 }
 
 /**
@@ -45,6 +46,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onSelect,
     onNewChat,
     onArchive,
+    onRename,
 }: ChatHistoryDrawerProps) {
     const queryClient = useQueryClient();
     const {
@@ -74,6 +76,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
 
     const handleRename = (sessionId: string, title: string) => {
         patchSessions((s) => (s.sessionId === sessionId ? { ...s, title } : s));
+        onRename?.(sessionId, title);
         void updateChatSession(sessionId, { title }).catch(() => {
             // best-effort: a stale title reappearing on next open is an acceptable failure mode
         });

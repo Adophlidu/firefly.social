@@ -68,6 +68,9 @@ msgstr "四"
 msgid "Compact failed."
 msgstr "压缩失败。"
 
+msgid "Ask anything, or type / for commands"
+msgstr "随便问点什么,或输入 / 使用命令"
+
 msgid "New conversation"
 msgstr "新对话"
 
@@ -110,6 +113,9 @@ msgstr "NVDA 永续合约价格"
 
 msgid "Expand"
 msgstr "展开"
+
+msgid "Bookmarked"
+msgstr "已收藏"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
@@ -340,6 +346,9 @@ msgstr "这些帖子受保护"
 msgid "The author is muted by you."
 msgstr "您已隐藏此作者。"
 
+msgid "Usage"
+msgstr "用量"
+
 msgid "Bookmarks"
 msgstr "收藏"
 
@@ -348,6 +357,9 @@ msgstr "搜索身份"
 
 msgid "Only people who follow you"
 msgstr "仅限关注您的人"
+
+msgid "Could not archive this chat."
+msgstr "无法归档此对话。"
 
 msgid "{platform} post"
 msgstr "{platform} 帖子"
@@ -802,11 +814,17 @@ msgstr "未找到该对话。"
 msgid "Next month"
 msgstr "下个月"
 
+msgid "Earlier messages in this chat will be cleared. The chat stays in your history."
+msgstr "此对话之前的消息将被清除,对话仍保留在历史记录中。"
+
 msgid "Worked"
 msgstr "已完成工作"
 
 msgid "Update File"
 msgstr "更新文件"
+
+msgid "Clear conversation?"
+msgstr "清除对话?"
 
 msgid "Earn yield on USDC"
 msgstr "用 USDC 赚收益"
@@ -1054,6 +1072,9 @@ msgstr "已更新待办 {count} 次"
 
 msgid "Crypto Metadata"
 msgstr "加密元数据"
+
+msgid "Could not delete this chat."
+msgstr "无法删除此对话。"
 
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
@@ -1569,6 +1590,9 @@ msgstr "获取关注中"
 msgid "Continue with Email"
 msgstr "使用邮箱继续"
 
+msgid "Could not rename this chat."
+msgstr "无法重命名此对话。"
+
 msgid "File name"
 msgstr "文件名"
 
@@ -1743,6 +1767,9 @@ msgstr "移除附件"
 
 msgid "Made 1 on-chain lookup"
 msgstr "已查询 1 次链上数据"
+
+msgid "Chat title"
+msgstr "对话标题"
 
 msgid "Ask Question"
 msgstr "提问"

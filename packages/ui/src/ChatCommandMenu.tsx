@@ -42,7 +42,7 @@ export const ChatCommandMenu = memo(function ChatCommandMenu({
                         onMouseEnter={() => onHover(index)}
                         onClick={() => onSelect(command.name)}
                     >
-                        <span className="text-main text-sm font-bold">{command.name}</span>
+                        <span className="text-main text-sm font-bold">/{command.name}</span>
                         <span className="text-second truncate text-sm">{command.description}</span>
                     </button>
                 ))}

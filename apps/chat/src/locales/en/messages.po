@@ -70,6 +70,9 @@ msgstr "Thu"
 msgid "Compact failed."
 msgstr "Compact failed."
 
+msgid "Ask anything, or type / for commands"
+msgstr "Ask anything, or type / for commands"
+
 msgid "New conversation"
 msgstr "New conversation"
 
@@ -112,6 +115,9 @@ msgstr "NVDA perpetual price"
 
 msgid "Expand"
 msgstr "Expand"
+
+msgid "Bookmarked"
+msgstr "Bookmarked"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
@@ -344,6 +350,9 @@ msgstr "These posts are protected"
 msgid "The author is muted by you."
 msgstr "The author is muted by you."
 
+msgid "Usage"
+msgstr "Usage"
+
 msgid "Bookmarks"
 msgstr "Bookmarks"
 
@@ -352,6 +361,9 @@ msgstr "Search Identity"
 
 msgid "Only people who follow you"
 msgstr "Only people who follow you"
+
+msgid "Could not archive this chat."
+msgstr "Could not archive this chat."
 
 msgid "{platform} post"
 msgstr "{platform} post"
@@ -807,11 +819,17 @@ msgstr "Conversation not found."
 msgid "Next month"
 msgstr "Next month"
 
+msgid "Earlier messages in this chat will be cleared. The chat stays in your history."
+msgstr "Earlier messages in this chat will be cleared. The chat stays in your history."
+
 msgid "Worked"
 msgstr "Worked"
 
 msgid "Update File"
 msgstr "Update File"
+
+msgid "Clear conversation?"
+msgstr "Clear conversation?"
 
 msgid "Earn yield on USDC"
 msgstr "Earn yield on USDC"
@@ -1064,6 +1082,9 @@ msgstr "Updated todos {count} times"
 
 msgid "Crypto Metadata"
 msgstr "Crypto Metadata"
+
+msgid "Could not delete this chat."
+msgstr "Could not delete this chat."
 
 #. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
@@ -1582,6 +1603,9 @@ msgstr "Get Following"
 msgid "Continue with Email"
 msgstr "Continue with Email"
 
+msgid "Could not rename this chat."
+msgstr "Could not rename this chat."
+
 msgid "File name"
 msgstr "File name"
 
@@ -1756,6 +1780,9 @@ msgstr "Remove attachment"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Made 1 on-chain lookup"
+
+msgid "Chat title"
+msgstr "Chat title"
 
 msgid "Ask Question"
 msgstr "Ask Question"
