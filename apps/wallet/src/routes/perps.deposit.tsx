@@ -36,7 +36,7 @@ import { DepositAmountInputType } from '#/hooks/deposit/depositAmountInputType.j
 import { useDepositAmountConversion } from '#/hooks/deposit/useDepositAmountConversion.js';
 import { useCheckGasForPerpsArbUsdcDeposit } from '#/hooks/perps/useCheckGasForPerpsArbUsdcDeposit.js';
 import { useDepositToHyperliquid } from '#/hooks/perps/useDepositToHyperliquid.js';
-import { usePerpsDepositToken } from '#/hooks/perps/usePerpsDepositToken.js';
+import { resolvePerpsDepositReceivedUsdc, usePerpsDepositToken } from '#/hooks/perps/usePerpsDepositToken.js';
 import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
 import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
 import { useSwapQuoteCore } from '#/hooks/swap/useSwapQuoteCore.js';
@@ -132,7 +132,7 @@ function PerpsDepositClient() {
     const isGasLoading = isSameToken ? isTransferGasLoading : isSwapGasLoading;
 
     const isInsufficientBalance = depositToken ? isLessThan(depositToken.balance ?? '0', amount) : false;
-    const receivedUsdc = isSameToken ? usdValue : (quote?.toAmount ?? '0');
+    const receivedUsdc = resolvePerpsDepositReceivedUsdc({ isSameToken, amount, quotedAmount: quote?.toAmount });
     const isLessThanMinimum = isLessThan(receivedUsdc, String(MIN_HYPERLIQUID_DEPOSIT_USDC));
     const disabled =
         !value ||
@@ -153,7 +153,7 @@ function PerpsDepositClient() {
             return <Trans>Insufficient Gas</Trans>;
         }
         if (isLessThanMinimum && value) {
-            return <Trans>Minimum ${MIN_HYPERLIQUID_DEPOSIT_USDC} required</Trans>;
+            return <Trans>Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC required</Trans>;
         }
         return <Trans>Add Funds</Trans>;
     }, [isLessThanMinimum, isInsufficientGas, isInsufficientBalance, value]);

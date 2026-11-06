@@ -613,6 +613,9 @@ msgstr "표시할 데이터가 없습니다."
 msgid "Transaction was rejected."
 msgstr "트랜잭션이 거부되었습니다."
 
+msgid "Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC required"
+msgstr "최소 {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC 필요"
+
 msgid "Est. Closed PnL"
 msgstr "예상 실현 손익"
 
@@ -835,9 +838,6 @@ msgstr "주문 취소됨"
 
 msgid "Sent"
 msgstr "전송됨"
-
-msgid "Minimum ${MIN_HYPERLIQUID_DEPOSIT_USDC} required"
-msgstr "최소 ${MIN_HYPERLIQUID_DEPOSIT_USDC} 필요"
 
 msgid "Copy"
 msgstr "복사"

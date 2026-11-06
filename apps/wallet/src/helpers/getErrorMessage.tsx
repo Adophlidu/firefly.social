@@ -81,7 +81,7 @@ const ERROR_HANDLERS: ErrorHandler[] = [
     {
         id: 'below-minimum-deposit',
         test: (error) => BelowMinimumDepositError.is(error),
-        renderMessage: () => <Trans>Minimum ${MIN_HYPERLIQUID_DEPOSIT_USDC} required</Trans>,
+        renderMessage: () => <Trans>Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC required</Trans>,
     },
     {
         id: 'contract-execution',

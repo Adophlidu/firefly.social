@@ -31,6 +31,22 @@ export function resolvePerpsDepositTokenPrice(tokenDetailPrice?: number, balance
     return tokenDetailPrice ?? balancePrice ?? 0;
 }
 
+/**
+ * The USDC that reaches Hyperliquid, which is what its deposit minimum applies to. The typed USD
+ * value is not: at a USDC price above $1 it buys less than the same number of USDC.
+ */
+export function resolvePerpsDepositReceivedUsdc({
+    isSameToken,
+    amount,
+    quotedAmount,
+}: {
+    isSameToken: boolean;
+    amount: string;
+    quotedAmount?: string;
+}): string {
+    return isSameToken ? amount : (quotedAmount ?? '0');
+}
+
 export function usePerpsDepositToken() {
     const { address, chainId } = useSearch({ from: '/perps/deposit' }) as SelectedToken;
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();

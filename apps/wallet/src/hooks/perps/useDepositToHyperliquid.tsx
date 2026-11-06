@@ -113,10 +113,11 @@ export function useDepositToHyperliquid({
                               baseline: variables?.baseline,
                           })
                         : amount;
-                    // The bridge fee can shrink a minimum-sized transfer below Hyperliquid's
-                    // deposit floor; leaving the funds in the Tokens account beats stranding
-                    // them at the bridge (FW-8277).
-                    if (compositeLegB && isLessThan(spendAmount, String(MIN_HYPERLIQUID_DEPOSIT_USDC))) {
+                    // Hyperliquid never credits a transfer below its deposit floor, so this is the
+                    // last check before the funds are gone. Every caller lands here: a bridge fee
+                    // can shrink a composite's leg (FW-8277), and a USD minimum lets through less
+                    // than 5 USDC whenever USDC trades above $1.
+                    if (isLessThan(spendAmount, String(MIN_HYPERLIQUID_DEPOSIT_USDC))) {
                         throw new BelowMinimumDepositError();
                     }
                     await transferArbUsdc(spendAmount);

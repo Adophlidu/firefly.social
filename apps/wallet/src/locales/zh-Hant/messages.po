@@ -613,6 +613,9 @@ msgstr "暫無數據可顯示。"
 msgid "Transaction was rejected."
 msgstr "交易被拒絕。"
 
+msgid "Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC required"
+msgstr "最低需要 {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC"
+
 msgid "Est. Closed PnL"
 msgstr "預計已實現盈虧"
 
@@ -835,9 +838,6 @@ msgstr "訂單已取消"
 
 msgid "Sent"
 msgstr "已發送"
-
-msgid "Minimum ${MIN_HYPERLIQUID_DEPOSIT_USDC} required"
-msgstr "最低需要 ${MIN_HYPERLIQUID_DEPOSIT_USDC}"
 
 msgid "Copy"
 msgstr "複製"

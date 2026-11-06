@@ -613,6 +613,9 @@ msgstr "表示できるデータがありません。"
 msgid "Transaction was rejected."
 msgstr "トランザクションが拒否されました。"
 
+msgid "Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC required"
+msgstr "最低 {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC が必要です"
+
 msgid "Est. Closed PnL"
 msgstr "推定確定損益"
 
@@ -835,9 +838,6 @@ msgstr "注文をキャンセルしました"
 
 msgid "Sent"
 msgstr "送信済み"
-
-msgid "Minimum ${MIN_HYPERLIQUID_DEPOSIT_USDC} required"
-msgstr "最低 ${MIN_HYPERLIQUID_DEPOSIT_USDC} が必要です"
 
 msgid "Copy"
 msgstr "コピー"

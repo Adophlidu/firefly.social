@@ -613,6 +613,9 @@ msgstr "No hay datos disponibles para mostrar."
 msgid "Transaction was rejected."
 msgstr "La transacción fue rechazada."
 
+msgid "Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC required"
+msgstr "Se requiere un mínimo de {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC"
+
 msgid "Est. Closed PnL"
 msgstr "PnL cerrado est."
 
@@ -835,9 +838,6 @@ msgstr "Orden cancelada"
 
 msgid "Sent"
 msgstr "Enviado"
-
-msgid "Minimum ${MIN_HYPERLIQUID_DEPOSIT_USDC} required"
-msgstr "Se requiere un mínimo de ${MIN_HYPERLIQUID_DEPOSIT_USDC}"
 
 msgid "Copy"
 msgstr "Copiar"
