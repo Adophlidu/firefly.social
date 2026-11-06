@@ -1034,6 +1034,9 @@ msgstr "가장 강력함"
 msgid "You've hit rock bottom."
 msgstr "더 이상 콘텐츠가 없습니다."
 
+msgid "Show credit usage"
+msgstr "크레딧 사용량 표시"
+
 msgid "Context compacted"
 msgstr "컨텍스트를 압축했습니다"
 
@@ -1058,9 +1061,6 @@ msgstr "체인 {0}"
 
 msgid "Linked"
 msgstr "연결됨"
-
-msgid "Open AI usage"
-msgstr "AI 사용량 열기"
 
 msgid "Queried {networks} social networks"
 msgstr "소셜 네트워크 {networks}개를 조회함"

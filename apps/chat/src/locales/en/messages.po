@@ -1044,6 +1044,9 @@ msgstr "Most capable"
 msgid "You've hit rock bottom."
 msgstr "You've hit rock bottom."
 
+msgid "Show credit usage"
+msgstr "Show credit usage"
+
 msgid "Context compacted"
 msgstr "Context compacted"
 
@@ -1068,9 +1071,6 @@ msgstr "chain {0}"
 
 msgid "Linked"
 msgstr "Linked"
-
-msgid "Open AI usage"
-msgstr "Open AI usage"
 
 msgid "Queried {networks} social networks"
 msgstr "Queried {networks} social networks"

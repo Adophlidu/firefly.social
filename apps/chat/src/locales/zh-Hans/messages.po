@@ -1034,6 +1034,9 @@ msgstr "能力最强"
 msgid "You've hit rock bottom."
 msgstr "你已经滑到底部啦～"
 
+msgid "Show credit usage"
+msgstr "显示 Token 用量"
+
 msgid "Context compacted"
 msgstr "上下文已压缩"
 
@@ -1058,9 +1061,6 @@ msgstr "链 {0}"
 
 msgid "Linked"
 msgstr "已关联"
-
-msgid "Open AI usage"
-msgstr "打开 AI 用量"
 
 msgid "Queried {networks} social networks"
 msgstr "已查询 {networks} 个社交网络"

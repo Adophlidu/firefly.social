@@ -190,7 +190,7 @@ export function ChatSession({
         { name: 'new', description: t`Start a new chat` },
         { name: 'compact', description: t`Compact older conversation history` },
         { name: 'clear', description: t`Clear conversation history` },
-        { name: 'usage', description: t`Open AI usage` },
+        { name: 'usage', description: t`Show credit usage` },
     ];
     // Seeded from the host's hint for SSR; the mount effect still checks the real frame.
     const [embedded, setEmbedded] = useState(initialEmbedded);

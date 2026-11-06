@@ -1034,6 +1034,9 @@ msgstr "最も高性能"
 msgid "You've hit rock bottom."
 msgstr "最下部に到達しました。"
 
+msgid "Show credit usage"
+msgstr "クレジット使用量を表示"
+
 msgid "Context compacted"
 msgstr "コンテキストを圧縮しました"
 
@@ -1058,9 +1061,6 @@ msgstr "チェーン {0}"
 
 msgid "Linked"
 msgstr "連携済み"
-
-msgid "Open AI usage"
-msgstr "AI 使用量を開く"
 
 msgid "Queried {networks} social networks"
 msgstr "ソーシャルネットワークを {networks} 件照会しました"
