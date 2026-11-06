@@ -25,6 +25,9 @@ module.exports = {
             },
             zIndex: {
                 ...sharedTheme.zIndex,
+                // MenuGroup uses z-menu. Without this key the class is never generated, so a
+                // z-10 control on a card paints over an open filter or sort menu.
+                menu: 'var(--z-menu, 41)',
                 modal: '40',
             },
         },

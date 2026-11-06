@@ -205,8 +205,9 @@ interface RecentArtifactCardProps {
     onDismiss: (artifactId: string) => void;
 }
 
-// lightBg is 8% white in dark mode, so the built-in hover disappears on the thumbnail.
-const cardActionClassName = 'text-main hover:bg-primaryBottom active:bg-primaryBottom';
+// Same chip as the library grid ask button. IconButton's lightBg hover is 8% white
+// in dark mode and matches the thumbnail, so the control disappears.
+const cardActionClassName = 'border border-line bg-primaryBottom text-main hover:bg-bg02 active:bg-bg02';
 
 const RecentArtifactCard = memo(function RecentArtifactCard({
     artifact,
