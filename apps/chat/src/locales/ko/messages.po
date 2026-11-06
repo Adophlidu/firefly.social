@@ -1772,6 +1772,9 @@ msgstr "Bybit 멀티시그 서명자들이 이 트랜잭션을 승인했어요: 
 msgid "Bio should be at least {extra} characters"
 msgstr "소개는 최소 {extra}자 이상이어야 합니다"
 
+msgid "Don't show again"
+msgstr "다시 표시하지 않기"
+
 msgid "Fear and Greed"
 msgstr "공포와 탐욕 지수"
 

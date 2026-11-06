@@ -1785,6 +1785,9 @@ msgstr "Bybit's multisig signers approved this transaction: 0x46deef0f52e3a983b6
 msgid "Bio should be at least {extra} characters"
 msgstr "Bio should be at least {extra} characters"
 
+msgid "Don't show again"
+msgstr "Don't show again"
+
 msgid "Fear and Greed"
 msgstr "Fear and Greed"
 

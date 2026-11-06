@@ -1772,6 +1772,9 @@ msgstr "Bybit 的多签签名人批准了这笔交易：0x46deef0f52e3a983b67abf
 msgid "Bio should be at least {extra} characters"
 msgstr "个人简介应至少包含 {extra} 个字符"
 
+msgid "Don't show again"
+msgstr "不再显示"
+
 msgid "Fear and Greed"
 msgstr "恐惧贪婪指数"
 

@@ -1772,6 +1772,9 @@ msgstr "Bybit のマルチシグ署名者がこの取引を承認しました：
 msgid "Bio should be at least {extra} characters"
 msgstr "自己紹介は {extra} 文字以上にしてください"
 
+msgid "Don't show again"
+msgstr "今後は表示しない"
+
 msgid "Fear and Greed"
 msgstr "恐怖と貪欲指数"
 

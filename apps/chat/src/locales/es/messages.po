@@ -1786,6 +1786,9 @@ msgstr "Los firmantes de la multisig de Bybit aprobaron esta transacción: 0x46d
 msgid "Bio should be at least {extra} characters"
 msgstr "La biografía debe tener al menos {extra} caracteres"
 
+msgid "Don't show again"
+msgstr "No volver a mostrar"
+
 msgid "Fear and Greed"
 msgstr "Miedo y avaricia"
 

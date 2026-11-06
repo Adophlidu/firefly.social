@@ -60,8 +60,9 @@ import {
     type ArtifactAttachmentRef,
     parseArtifactAttachmentRef,
     takePendingArtifactAttachment,
+    toArtifactAttachmentRef,
 } from '#/lib/artifactHandoff.js';
-import { artifactContentUrl, getArtifactBlob } from '#/lib/artifacts.js';
+import { type Artifact, artifactContentUrl, getArtifactBlob } from '#/lib/artifacts.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import {
     buildAttachmentUserContent,
@@ -962,7 +963,7 @@ export function ChatSession({
     // A library file handed over from the Artifacts page: attached as-is, never uploaded again.
     const handleHostArtifact = useCallback(
         (ref: ArtifactAttachmentRef) => {
-            void getArtifactBlob({ artifactId: ref.artifactId, latestVersion: ref.version })
+            return getArtifactBlob({ artifactId: ref.artifactId, latestVersion: ref.version })
                 .then(async (blob) => {
                     if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) return;
                     const draft: ChatAttachmentDraft = {
@@ -988,12 +989,15 @@ export function ChatSession({
     );
     const handleHostArtifactRef = useRef(handleHostArtifact);
     handleHostArtifactRef.current = handleHostArtifact;
+    const handleAskRecentArtifact = useCallback((artifact: Artifact) => {
+        return handleHostArtifactRef.current(toArtifactAttachmentRef(artifact));
+    }, []);
 
     // Standalone loads get the Artifacts page's handoff in-process instead of over the bridge.
     useEffect(() => {
         if (sessionId !== null || initialData !== null) return;
         const pending = takePendingArtifactAttachment();
-        if (pending) handleHostArtifactRef.current(pending);
+        if (pending) void handleHostArtifactRef.current(pending);
     }, [sessionId, initialData]);
 
     // Only a blank chat takes a handoff; announce readiness once listening.
@@ -1006,7 +1010,7 @@ export function ChatSession({
             const artifact = parseArtifactAttachmentRef(event.data.artifact);
             if (artifact) {
                 consumed = true;
-                handleHostArtifactRef.current(artifact);
+                void handleHostArtifactRef.current(artifact);
                 return;
             }
             const card = toUserClientToolInvocation(event.data.tool);
@@ -1543,6 +1547,7 @@ export function ChatSession({
                                     className="w-full max-w-2xl"
                                     embedded={embedded}
                                     onViewAll={openArtifacts}
+                                    onAsk={handleAskRecentArtifact}
                                     onHasItems={handleRecentArtifacts}
                                 />
                                 {quotaNotice ??
