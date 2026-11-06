@@ -231,7 +231,7 @@ const RecentArtifactCard = memo(function RecentArtifactCard({
         <li className="group relative min-w-0">
             <button
                 type="button"
-                className="flex w-full flex-col rounded-2xl border border-line bg-primaryBottom p-1.5 text-left transition hover:shadow-popover active:scale-[0.98]"
+                className="flex w-full flex-col rounded-2xl border border-line p-1.5 text-left transition hover:shadow-popover active:scale-[0.98]"
                 aria-label={t`Open ${artifact.title}`}
                 aria-busy={busy}
                 onClick={() => onOpen(artifact)}
