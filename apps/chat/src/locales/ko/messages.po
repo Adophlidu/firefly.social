@@ -454,6 +454,9 @@ msgstr "Lido stETH APY 추이"
 msgid "Grep"
 msgstr "Grep"
 
+msgid "Recent artifacts"
+msgstr "최근 Artifacts"
+
 msgid "Get Profile"
 msgstr "프로필 가져오기"
 
@@ -1314,6 +1317,9 @@ msgstr "로그인"
 
 msgid "Open {title}"
 msgstr "{title} 열기"
+
+msgid "View all"
+msgstr "전체 보기"
 
 msgid "Attach files"
 msgstr "파일 첨부"

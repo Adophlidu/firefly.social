@@ -459,6 +459,9 @@ msgstr "Tendencia del APY de Lido stETH"
 msgid "Grep"
 msgstr "Grep"
 
+msgid "Recent artifacts"
+msgstr "Artefactos recientes"
+
 msgid "Get Profile"
 msgstr "Obtener perfil"
 
@@ -1326,6 +1329,9 @@ msgstr "Iniciar sesión"
 
 msgid "Open {title}"
 msgstr "Abrir {title}"
+
+msgid "View all"
+msgstr "Ver todo"
 
 msgid "Attach files"
 msgstr "Adjuntar archivos"

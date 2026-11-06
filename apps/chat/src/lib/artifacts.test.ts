@@ -8,6 +8,7 @@ import {
     artifactOpensInTab,
     artifactPreviewKind,
     isAcceptedArtifactFile,
+    listArtifacts,
     orderArtifactsWithUploads,
     parsePinnedArtifactContentUrl,
     sortArtifacts,
@@ -34,6 +35,22 @@ function artifact(overrides: Partial<Artifact>): Artifact {
         ...overrides,
     };
 }
+
+describe('listArtifacts', () => {
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    it('asks the library for one source and a page size', async () => {
+        const fetchMock = vi.fn(async () => Response.json({ ok: true, artifacts: [] }));
+        vi.stubGlobal('fetch', fetchMock);
+        await listArtifacts({ sources: ['agent'], limit: 3 });
+        expect(fetchMock).toHaveBeenCalledWith(
+            expect.stringMatching(/\/api\/artifacts\?source=agent&limit=3$/),
+            expect.any(Object),
+        );
+    });
+});
 
 describe('isAcceptedArtifactFile', () => {
     it('takes what the library stores, by extension', () => {

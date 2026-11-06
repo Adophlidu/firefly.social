@@ -454,6 +454,9 @@ msgstr "Lido stETH APY 走勢"
 msgid "Grep"
 msgstr "Grep"
 
+msgid "Recent artifacts"
+msgstr "最近的 Artifacts"
+
 msgid "Get Profile"
 msgstr "取得資料"
 
@@ -1314,6 +1317,9 @@ msgstr "登入"
 
 msgid "Open {title}"
 msgstr "開啟 {title}"
+
+msgid "View all"
+msgstr "查看全部"
 
 msgid "Attach files"
 msgstr "新增檔案"

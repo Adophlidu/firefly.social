@@ -35,6 +35,7 @@ import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
 import { ChatUsageSummaryText } from '#/components/ChatUsageSummary.js';
 import { MessageList } from '#/components/MessageList.js';
+import { RecentArtifacts } from '#/components/RecentArtifacts.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
 import { CHAT_BASE_PATH, EVE_HOST } from '#/constants.js';
@@ -265,6 +266,7 @@ export function ChatSession({
                 if (fresh) updated[turnId] = fresh;
                 else delete updated[turnId];
             }
+
             return updated;
         });
     }, [initialData, latestData]);
@@ -1506,81 +1508,94 @@ export function ChatSession({
                 <div
                     className={cn({
                         'relative flex w-full flex-col items-center px-4 pb-4 md:px-6': hasMessages,
-                        // Sit slightly above geometric center — true centering reads as too low.
-                        'flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-24': !hasMessages,
+                        // Sit slightly above center, and scroll once recent artifacts make the stack taller than the frame.
+                        'flex min-h-0 flex-1 flex-col overflow-y-auto px-4': !hasMessages,
                     })}
                 >
-                    {hasMessages ? null : (
-                        <h1 className="mb-5 text-center font-inter text-[32px] font-bold leading-tight -tracking-wide text-main md:text-[44px]">
-                            <Trans>Web3, answered.</Trans>
-                        </h1>
-                    )}
-                    {hasMessages && quotaNotice && !isReadOnly ? (
-                        <div className="mb-2 flex w-full justify-center">{quotaNotice}</div>
-                    ) : hasMessages && !isArchived ? (
-                        <p
-                            className={cn(
-                                'mb-2 max-w-2xl text-center text-caption transition-colors',
-                                showUsageCommand || showUsageWarning ? 'text-warn' : 'text-second',
-                            )}
-                        >
-                            {showUsageCommand && usageCommandNotice ? (
-                                usageCommandNotice.kind === 'error' ? (
-                                    <Trans>Failed to load AI usage.</Trans>
+                    <div
+                        className={cn('flex w-full flex-col items-center', {
+                            'm-auto gap-6 py-8 pb-24': !hasMessages,
+                        })}
+                    >
+                        {hasMessages ? null : (
+                            <h1 className="mb-5 text-center font-inter text-[32px] font-bold leading-tight -tracking-wide text-main md:text-[44px]">
+                                <Trans>Web3, answered.</Trans>
+                            </h1>
+                        )}
+                        {hasMessages && quotaNotice && !isReadOnly ? (
+                            <div className="mb-2 flex w-full justify-center">{quotaNotice}</div>
+                        ) : hasMessages && !isArchived ? (
+                            <p
+                                className={cn(
+                                    'mb-2 max-w-2xl text-center text-caption transition-colors',
+                                    showUsageCommand || showUsageWarning ? 'text-warn' : 'text-second',
+                                )}
+                            >
+                                {showUsageCommand && usageCommandNotice ? (
+                                    usageCommandNotice.kind === 'error' ? (
+                                        <Trans>Failed to load AI usage.</Trans>
+                                    ) : (
+                                        <ChatUsageSummaryText
+                                            usage={usageCommandNotice.usage}
+                                            totalCredits={usageCommandNotice.totalCredits}
+                                            remainingCredits={usageCommandNotice.remainingCredits}
+                                        />
+                                    )
+                                ) : showUsageWarning ? (
+                                    embedded ? (
+                                        <Trans>
+                                            You've used {usageWarningPercent}% of your usage limit.{' '}
+                                            <button
+                                                type="button"
+                                                className="underline"
+                                                onClick={() => requestHostOpenSettings('redeem')}
+                                            >
+                                                Redeem a code
+                                            </button>{' '}
+                                            to claim more.
+                                        </Trans>
+                                    ) : (
+                                        <Trans>
+                                            You've used {usageWarningPercent}% of your usage limit. Redeem a code to
+                                            claim more.
+                                        </Trans>
+                                    )
                                 ) : (
-                                    <ChatUsageSummaryText
-                                        usage={usageCommandNotice.usage}
-                                        totalCredits={usageCommandNotice.totalCredits}
-                                        remainingCredits={usageCommandNotice.remainingCredits}
-                                    />
-                                )
-                            ) : showUsageWarning ? (
-                                embedded ? (
-                                    <Trans>
-                                        You've used {usageWarningPercent}% of your usage limit.{' '}
-                                        <button
-                                            type="button"
-                                            className="underline"
-                                            onClick={() => requestHostOpenSettings('redeem')}
-                                        >
-                                            Redeem a code
-                                        </button>{' '}
-                                        to claim more.
-                                    </Trans>
+                                    <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
+                                )}
+                            </p>
+                        ) : null}
+                        {hasMessages && isReadOnly ? (
+                            <ChatReadOnlyTip
+                                className="mt-1"
+                                icon={
+                                    isArchived ? (
+                                        <ArchiveIcon width={16} height={16} className="text-second" />
+                                    ) : (
+                                        <SendIcon width={16} height={16} className="text-second" />
+                                    )
+                                }
+                            >
+                                {isArchived ? (
+                                    <Trans>This conversation is archived.</Trans>
                                 ) : (
-                                    <Trans>
-                                        You've used {usageWarningPercent}% of your usage limit. Redeem a code to claim
-                                        more.
-                                    </Trans>
-                                )
-                            ) : (
-                                <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
-                            )}
-                        </p>
-                    ) : null}
-                    {hasMessages && isReadOnly ? (
-                        <ChatReadOnlyTip
-                            className="mt-1"
-                            icon={
-                                isArchived ? (
-                                    <ArchiveIcon width={16} height={16} className="text-second" />
-                                ) : (
-                                    <SendIcon width={16} height={16} className="text-second" />
-                                )
-                            }
-                        >
-                            {isArchived ? (
-                                <Trans>This conversation is archived.</Trans>
-                            ) : (
-                                <Trans>This conversation is from Telegram. Continue it in Telegram.</Trans>
-                            )}
-                        </ChatReadOnlyTip>
-                    ) : (
-                        composer
-                    )}
-                    {hasMessages
-                        ? null
-                        : (quotaNotice ?? <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />)}
+                                    <Trans>This conversation is from Telegram. Continue it in Telegram.</Trans>
+                                )}
+                            </ChatReadOnlyTip>
+                        ) : (
+                            composer
+                        )}
+                        {hasMessages ? null : (
+                            <>
+                                <RecentArtifacts
+                                    className="w-full max-w-2xl"
+                                    embedded={embedded}
+                                    onViewAll={openArtifacts}
+                                />
+                                {quotaNotice ?? <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />}
+                            </>
+                        )}
+                    </div>
                 </div>
             </div>
 

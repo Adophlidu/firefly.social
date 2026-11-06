@@ -247,6 +247,31 @@ export function getArtifactObjectUrl(artifact: Artifact): Promise<string> {
     });
 }
 
+/** Opens a library file the way the Artifacts page does: host preview, a new tab, or a download. */
+export async function presentArtifact(
+    artifact: Artifact,
+    options: {
+        /** Embedded chat asks the host to preview; a standalone tab opens or downloads. */
+        embedded: boolean;
+        preview: (file: { url: string; filename: string; kind: ChatFilePreviewKind }) => void;
+    },
+): Promise<void> {
+    const previewKind = artifactPreviewKind(artifact);
+    if (options.embedded && previewKind) {
+        options.preview({
+            url: await getArtifactObjectUrl(artifact),
+            filename: artifact.title,
+            kind: previewKind,
+        });
+        return;
+    }
+    if (artifactOpensInTab(artifact.mediaType)) {
+        window.open(await getArtifactObjectUrl(artifact), '_blank', 'noopener,noreferrer');
+        return;
+    }
+    await downloadArtifact(artifact);
+}
+
 const PINNED_CONTENT_URL = /\/api\/artifacts\/([\w-]{1,64})\/content\?version=(\d+)$/;
 
 /** The artifact a chat file part points at, when it is a pinned library URL on this app's agent host. */

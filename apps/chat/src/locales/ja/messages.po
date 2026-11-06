@@ -454,6 +454,9 @@ msgstr "Lido stETH の APY 推移"
 msgid "Grep"
 msgstr "Grep"
 
+msgid "Recent artifacts"
+msgstr "最近の Artifacts"
+
 msgid "Get Profile"
 msgstr "プロフィールを取得"
 
@@ -1314,6 +1317,9 @@ msgstr "ログイン"
 
 msgid "Open {title}"
 msgstr "{title} を開く"
+
+msgid "View all"
+msgstr "すべて表示"
 
 msgid "Attach files"
 msgstr "ファイルを添付"

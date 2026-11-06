@@ -54,6 +54,11 @@ const KIND_ICONS: Readonly<Record<string, ComponentType<{ className?: string }>>
     data: CodeIcon,
 };
 
+export function ArtifactKindIcon({ kind, className }: { kind: string; className?: string }) {
+    const Icon = KIND_ICONS[kind] ?? DocumentIcon;
+    return <Icon className={className} />;
+}
+
 function useKindLabel(kind: string): string {
     const { t } = useLingui();
     switch (kind) {
@@ -101,7 +106,6 @@ export const ArtifactItem = memo(function ArtifactItem({
     const [draftTitle, setDraftTitle] = useState('');
     const inputRef = useRef<HTMLInputElement>(null);
     const renameDoneRef = useRef(false);
-    const KindIcon = KIND_ICONS[artifact.kind] ?? DocumentIcon;
     const updated = formatRelativeTime(artifact.updatedAt, { locale: i18n.locale });
     const open = () => {
         if (!busy) onAction(artifact, 'open');
@@ -220,7 +224,7 @@ export const ArtifactItem = memo(function ArtifactItem({
         const listThumbnail = thumbnailImage ? (
             <span className="size-full overflow-hidden rounded-lg">{thumbnailImage}</span>
         ) : (
-            <KindIcon className="size-5" />
+            <ArtifactKindIcon kind={artifact.kind} className="size-5" />
         );
         return (
             <li className={artifactListItemClassName}>
@@ -254,7 +258,7 @@ export const ArtifactItem = memo(function ArtifactItem({
 
     const preview = (
         <>
-            {thumbnailImage ?? <KindIcon className="size-10 text-second" />}
+            {thumbnailImage ?? <ArtifactKindIcon kind={artifact.kind} className="size-10 text-second" />}
             {busy ? (
                 <span className="absolute inset-0 flex items-center justify-center bg-primaryBottom/60">
                     <LoadingIcon size="md" className="text-main" />
@@ -273,7 +277,7 @@ export const ArtifactItem = memo(function ArtifactItem({
             )}
             <div className={artifactGridFooterClassName}>
                 <span className={artifactGridIconClassName}>
-                    <KindIcon className="size-5" />
+                    <ArtifactKindIcon kind={artifact.kind} className="size-5" />
                 </span>
                 {editing ? (
                     <span className="flex min-w-0 flex-1 flex-col text-left">

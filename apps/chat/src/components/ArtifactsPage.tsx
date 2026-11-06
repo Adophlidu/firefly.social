@@ -31,15 +31,13 @@ import { setPendingArtifactAttachment, toArtifactAttachmentRef } from '#/lib/art
 import {
     type Artifact,
     ARTIFACT_ACCEPT,
-    artifactOpensInTab,
-    artifactPreviewKind,
     type ArtifactSort,
     deleteArtifact,
     downloadArtifact,
-    getArtifactObjectUrl,
     isAcceptedArtifactFile,
     MAX_ARTIFACT_BYTES,
     orderArtifactsWithUploads,
+    presentArtifact,
     renameArtifact,
     sortArtifacts,
     uploadArtifact,
@@ -193,19 +191,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
     };
 
     const openArtifact = useCallback(
-        async (artifact: Artifact) => {
-            const previewKind = artifactPreviewKind(artifact);
-            if (embedded && previewKind) {
-                const url = await getArtifactObjectUrl(artifact);
-                requestHostOpenFilePreview({ url, filename: artifact.title, kind: previewKind });
-                return;
-            }
-            if (artifactOpensInTab(artifact.mediaType)) {
-                window.open(await getArtifactObjectUrl(artifact), '_blank', 'noopener,noreferrer');
-                return;
-            }
-            await downloadArtifact(artifact);
-        },
+        (artifact: Artifact) => presentArtifact(artifact, { embedded, preview: requestHostOpenFilePreview }),
         [embedded],
     );
 
