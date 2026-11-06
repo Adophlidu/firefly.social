@@ -178,6 +178,27 @@ describe('ChatSettingsPage', () => {
         expect(screen.getByText('Token usage')).toBeTruthy();
     });
 
+    test('saves an appearance code font on this device and ignores a value that is not a font name', () => {
+        renderPage();
+        fireEvent.click(screen.getByRole('button', { name: 'Appearance' }));
+
+        expect(screen.getByText('Interface font')).toBeTruthy();
+        expect(screen.getByText('Response font')).toBeTruthy();
+        expect(screen.getByText('Transcript text size')).toBeTruthy();
+        expect(screen.getByText('Transcript width')).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Appearance' }).getAttribute('aria-current')).toBe('page');
+
+        const codeFont = screen.getByRole('textbox', { name: 'Code font' });
+        fireEvent.change(codeFont, { target: { value: 'JetBrains Mono' } });
+        expect(readChatPreferences().codeFont).toBe('JetBrains Mono');
+
+        fireEvent.change(codeFont, { target: { value: 'Mono"; color: red' } });
+        expect(readChatPreferences().codeFont).toBe('JetBrains Mono');
+        fireEvent.blur(codeFont);
+        expect(readChatPreferences().codeFont).toBe('');
+        expect(JSON.parse(localStorage.getItem(CHAT_PREFERENCES_STORAGE_KEY) ?? '').codeFont).toBe('');
+    });
+
     test('switches between the usage, memory and connections sections', () => {
         renderPage();
         expect(screen.queryByText('memory-section')).toBeNull();

@@ -9,10 +9,12 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers.js';
 import type { ReactNode } from 'react';
 
+import { ChatAppearanceSync } from '#/components/ChatAppearanceSync.js';
 import { LinguiClientProvider } from '#/components/LinguiClientProvider.js';
 import { ThemeSync } from '#/components/ThemeSync.js';
 import { inter } from '#/fonts/inter.js';
 import { setupAndActiveI18n } from '#/i18n/server.js';
+import { CHAT_APPEARANCE_INIT_SCRIPT } from '#/lib/chatAppearance.js';
 
 // Tells the /chat host its spinner can go as soon as the SSR'd shell is parsed;
 // the iframe `load` event waits for every JS chunk and font. See apps/web's ChatEmbed.tsx.
@@ -36,9 +38,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <head>
                 {/* eslint-disable-next-line react/no-danger -- must run synchronously before first paint */}
                 <script dangerouslySetInnerHTML={{ __html: EMBEDDED_THEME_INIT_SCRIPT }} />
+                {/* eslint-disable-next-line react/no-danger -- appearance is in localStorage, which the server cannot read */}
+                <script dangerouslySetInnerHTML={{ __html: CHAT_APPEARANCE_INIT_SCRIPT }} />
             </head>
             <body className={inter.variable}>
                 <ThemeSync />
+                <ChatAppearanceSync />
                 <LinguiClientProvider locale={localeCookie}>
                     {/* Client cookie can differ from the SSR-resolved locale above only in the
                         cross-origin-dev edge case; LangSetter keeps <html lang> in sync either way. */}

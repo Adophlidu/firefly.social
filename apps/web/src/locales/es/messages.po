@@ -51,6 +51,9 @@ msgstr "Se eliminarán todos tus chats, incluidos los archivados, y sus enlaces 
 msgid "Refunded"
 msgstr "Reembolsado"
 
+msgid "Code font size"
+msgstr "Tamaño de la fuente del código"
+
 msgid "Mentions"
 msgstr "Menciones"
 
@@ -105,6 +108,9 @@ msgstr "No se pudo añadir a marcadores. {0}"
 
 msgid "Other"
 msgstr "Otro"
+
+msgid "Response font"
+msgstr "Fuente de las respuestas"
 
 msgid "To"
 msgstr "Para"
@@ -576,6 +582,9 @@ msgstr "Comentar siempre en X"
 msgid "No cryptocurrency mixer found."
 msgstr "No se encontró ningún mezclador de criptomonedas."
 
+msgid "Play animations."
+msgstr "Reproducir animaciones."
+
 msgid "Market removed from your favorites"
 msgstr "Mercado eliminado de tus marcadores"
 
@@ -769,6 +778,9 @@ msgstr "Mercados"
 msgid "Buy/Long"
 msgstr "Comprar/Long"
 
+msgid "Width of the conversation column."
+msgstr "Ancho de la columna de la conversación."
+
 msgid "Potential risk of external call."
 msgstr "Riesgo potencial de llamada externa."
 
@@ -915,6 +927,9 @@ msgstr "Cantidad total de {0} en las tesorerías de empresas públicas y gobiern
 msgid "Failed to un-bookmark article."
 msgstr "No se pudo desmarcar el artículo como favorito."
 
+msgid "Small"
+msgstr "Pequeño"
+
 msgid "You are on the waitlist."
 msgstr "Ya estás en la lista de espera."
 
@@ -963,6 +978,9 @@ msgstr "ACTIVIDAD"
 
 msgid "Jump to question"
 msgstr "Ir a la pregunta"
+
+msgid "Narrow"
+msgstr "Estrecho"
 
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
@@ -1673,6 +1691,9 @@ msgstr "Mostrar la última llamada a herramienta en una sola línea"
 msgid "Game Lines"
 msgstr "Líneas de Apuestas"
 
+msgid "Appearance"
+msgstr "Apariencia"
+
 msgid "What are their open positions?"
 msgstr "¿Cuáles son sus posiciones abiertas?"
 
@@ -1718,6 +1739,9 @@ msgstr "Comprar {firstOutcome}"
 
 msgid "Failed to remove from favorites"
 msgstr "No se pudo eliminar de tus marcadores"
+
+msgid "Medium"
+msgstr "Mediano"
 
 msgid "Minutes"
 msgstr "Minutos"
@@ -1862,6 +1886,9 @@ msgstr "Pregunta lo que quieras"
 
 msgid "Transaction"
 msgstr "Transacción"
+
+msgid "Reduced"
+msgstr "Reducido"
 
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "No se pudo dejar de silenciar a {displayName} en {sourceName}."
@@ -2091,6 +2118,9 @@ msgstr "Comprar {0}"
 msgid "Failed to add bookmark."
 msgstr "No se pudo añadir el marcador."
 
+msgid "Interface font"
+msgstr "Fuente de la interfaz"
+
 msgid "Preview Site"
 msgstr "Vista previa del sitio"
 
@@ -2209,6 +2239,9 @@ msgstr "Ver partido"
 msgid "Failed to bookmark article."
 msgstr "No se pudo marcar el artículo como favorito."
 
+msgid "Transcript width"
+msgstr "Ancho de la conversación"
+
 msgid "No polymarket event found."
 msgstr "No se encontró evento de polymarket."
 
@@ -2232,6 +2265,11 @@ msgstr "Cruzado"
 
 msgid "Event detail"
 msgstr "Detalle del evento"
+
+#. Appearance: play chat animations
+#. js-lingui-explicit-id
+msgid "chat-motion-full"
+msgstr "Completo"
 
 msgid "Community"
 msgstr "Comunidad"
@@ -2691,6 +2729,9 @@ msgstr "Sigue a más amigos para continuar explorando en {0}."
 msgid "Close Firefly Wallet"
 msgstr "Cerrar Cartera Firefly"
 
+msgid "Code font"
+msgstr "Fuente del código"
+
 msgid "Seems like this feature is not supported!"
 msgstr "¡Parece que esta función no es compatible!"
 
@@ -2709,6 +2750,9 @@ msgstr "Cargando {count} habilidades"
 
 msgid "No fake KYC involved."
 msgstr "No hay KYC falso involucrado."
+
+msgid "Serif"
+msgstr "Serif"
 
 msgid "First Team to Score"
 msgstr "Primer equipo en marcar"
@@ -2928,6 +2972,10 @@ msgstr "Semifinales"
 
 msgid "Quotes"
 msgstr "Citas"
+
+#. Appearance section for code blocks in chat replies
+msgid "Code"
+msgstr "Código"
 
 msgid "View game"
 msgstr "Ver partido"
@@ -3169,6 +3217,9 @@ msgstr "Canjeado {0}"
 
 msgid "My Trades"
 msgstr "Mis operaciones"
+
+msgid "Default · 12 px"
+msgstr "Predeterminado · 12 px"
 
 msgid "Something went wrong. Please try again."
 msgstr "Algo salió mal. Por favor inténtalo de nuevo."
@@ -3574,6 +3625,9 @@ msgstr "Nuevo chat"
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 Detectado un intercambio inteligente en Firefly! Trading de copia con un toque ahora disponible. #OnChainSocial"
 
+msgid "Assistant replies."
+msgstr "Respuestas del asistente."
+
 #. placeholder {0}: profile.handle
 msgid "Failed to mute @{0} on {sourceName}."
 msgstr "No se pudo silenciar a @{0} en {sourceName}."
@@ -3760,6 +3814,9 @@ msgstr "Destinatario"
 
 msgid "Mint price"
 msgstr "Precio de acuñación"
+
+msgid "Wide"
+msgstr "Amplio"
 
 msgid "Re-enter Password"
 msgstr "Reingresar contraseña"
@@ -3956,6 +4013,9 @@ msgstr "Córners"
 
 msgid "Will there be a run in the first inning?"
 msgstr "¿Habrá una carrera en la primera entrada?"
+
+msgid "Motion"
+msgstr "Movimiento"
 
 msgid "Delete Firefly account"
 msgstr "Eliminar cuenta de Firefly"
@@ -4268,6 +4328,9 @@ msgstr "No se encontraron tokens"
 msgid "Sorry, we are not able to find this token"
 msgstr "Lo sentimos, no podemos encontrar este token"
 
+msgid "Large"
+msgstr "Grande"
+
 msgid "Add API key"
 msgstr "Añadir clave de API"
 
@@ -4354,6 +4417,9 @@ msgstr "Obtener seguidores"
 
 msgid "Deposit"
 msgstr "Depositar"
+
+msgid "Transcript text size"
+msgstr "Tamaño del texto"
 
 msgid "Balanced"
 msgstr "Equilibrado"
@@ -4851,6 +4917,9 @@ msgstr "Recompartir o Citar"
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "Recompartir o Citar"
+
+msgid "e.g. JetBrains Mono"
+msgstr "p. ej. JetBrains Mono"
 
 msgid "Explain this market"
 msgstr "Explica este mercado"
@@ -5370,6 +5439,9 @@ msgstr "Impuesto de compra: {0}%"
 msgid "Post was deleted"
 msgstr "La publicación fue eliminada"
 
+msgid "Follow this device."
+msgstr "Seguir este dispositivo."
+
 msgid "Please confirm login in the app"
 msgstr "Por favor confirma el inicio de sesión en la app"
 
@@ -5436,6 +5508,9 @@ msgstr "El precio de referencia externo reportado a Hyperliquid."
 msgid "Add Later"
 msgstr "Añadir más tarde"
 
+msgid "A monospace font installed on this device."
+msgstr "Una fuente monoespaciada instalada en este dispositivo."
+
 msgid "Long"
 msgstr "Long"
 
@@ -5452,6 +5527,9 @@ msgstr "¿Iniciar sesión con Telegram?"
 
 msgid "Order value is below the minimum."
 msgstr "El valor de la orden está por debajo del mínimo."
+
+msgid "Default"
+msgstr "Predeterminado"
 
 msgid "Your Firefly Identity is now active."
 msgstr "Tu identidad de Firefly ahora está activa."
@@ -6070,6 +6148,9 @@ msgstr "Estadística"
 
 msgid "Liq. Price"
 msgstr "Precio Liq."
+
+msgid "Menus, the composer, and your messages."
+msgstr "Menús, el cuadro de escritura y tus mensajes."
 
 msgid "Checking {count} markets"
 msgstr "Consultando {count} mercados"
@@ -6922,6 +7003,9 @@ msgstr "Hacer una pregunta"
 msgid "About"
 msgstr "Acerca de"
 
+msgid "Inter"
+msgstr "Inter"
+
 msgid "Signed in successfully"
 msgstr "Sesión iniciada correctamente"
 
@@ -7510,6 +7594,9 @@ msgstr "Investiga un token con datos on-chain, holders, menciones sociales y aud
 
 msgid "Margin added."
 msgstr "Margen añadido."
+
+msgid "Keep motion to a minimum."
+msgstr "Reducir el movimiento al mínimo."
 
 msgid "PnL%"
 msgstr "PyG%"

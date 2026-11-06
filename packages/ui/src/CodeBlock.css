@@ -2,9 +2,18 @@
 
 .code-block {
     --md-code-block-radius: 12px;
-    --md-font-code:
-        'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', Menlo, Courier, 'PingFang SC',
-        'Microsoft YaHei';
+    --md-font-code: var(
+        --chat-code-font,
+        'SF Mono',
+        'JetBrains Mono',
+        'Fira Code',
+        Consolas,
+        'Liberation Mono',
+        Menlo,
+        Courier,
+        'PingFang SC',
+        'Microsoft YaHei'
+    );
 
     position: relative;
     margin: 16px 0;

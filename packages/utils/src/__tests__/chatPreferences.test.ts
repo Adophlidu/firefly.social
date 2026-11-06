@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    chatCodeFontStack,
     CHAT_PREFERENCES_STORAGE_KEY,
     DEFAULT_CHAT_PREFERENCES,
     parseChatPreferences,
     readChatPreferences,
+    sanitizeChatCodeFont,
     writeChatPreferences,
 } from '../chatPreferences';
 
@@ -35,13 +37,37 @@ describe('parseChatPreferences', () => {
         );
 
         expect(parsed).toEqual({
+            ...DEFAULT_CHAT_PREFERENCES,
             defaultModel: 'flash',
-            showModelSelector: false,
             enterToSend: false,
-            followupSuggestions: true,
-            replyNotifications: true,
-            toolCallDisplay: 'expanded',
         });
+    });
+
+    it('keeps appearance choices and drops a code font that could change other CSS', () => {
+        const parsed = parseChatPreferences(
+            JSON.stringify({
+                interfaceFont: 'serif',
+                responseFont: 'inter',
+                transcriptTextSize: 'large',
+                motion: 'reduce',
+                transcriptWidth: 'wide',
+                codeFont: 'JetBrains Mono',
+                codeFontSize: '14',
+            }),
+        );
+
+        expect(parsed).toMatchObject({
+            interfaceFont: 'serif',
+            responseFont: 'inter',
+            transcriptTextSize: 'large',
+            motion: 'reduce',
+            transcriptWidth: 'wide',
+            codeFont: 'JetBrains Mono',
+            codeFontSize: '14',
+        });
+        expect(parseChatPreferences(JSON.stringify({ interfaceFont: 'comic' })).interfaceFont).toBe('system');
+        expect(parseChatPreferences(JSON.stringify({ codeFontSize: '18' })).codeFontSize).toBe('12');
+        expect(parseChatPreferences(JSON.stringify({ codeFont: 'Mono"; color: red' })).codeFont).toBe('');
     });
 
     it('rejects an unknown model tier', () => {
@@ -54,6 +80,21 @@ describe('parseChatPreferences', () => {
     });
 });
 
+describe('sanitizeChatCodeFont', () => {
+    it('keeps a family name and rejects CSS', () => {
+        expect(sanitizeChatCodeFont('  JetBrains   Mono  ')).toBe('JetBrains Mono');
+        expect(sanitizeChatCodeFont('Source Code Pro')).toBe('Source Code Pro');
+        expect(sanitizeChatCodeFont('思源等宽')).toBe('思源等宽');
+        expect(sanitizeChatCodeFont('')).toBe('');
+        expect(sanitizeChatCodeFont('Mono"; background: url(javascript:alert(1))')).toBe('');
+        expect(sanitizeChatCodeFont('a'.repeat(65))).toBe('');
+        expect(chatCodeFontStack('JetBrains Mono')).toBe(
+            '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+        );
+        expect(chatCodeFontStack('')).toBeNull();
+    });
+});
+
 describe('writeChatPreferences', () => {
     it('merges a patch into what is already stored', () => {
         const storage = createMemoryStorage();
@@ -62,6 +103,7 @@ describe('writeChatPreferences', () => {
         const next = writeChatPreferences({ replyNotifications: false }, storage);
 
         expect(next).toEqual({ ...DEFAULT_CHAT_PREFERENCES, defaultModel: 'balanced', replyNotifications: false });
+        expect(writeChatPreferences({ codeFont: 'Mono; color: red' }, storage).codeFont).toBe('');
         expect(readChatPreferences(storage)).toEqual(next);
         expect(JSON.parse(storage.getItem(CHAT_PREFERENCES_STORAGE_KEY) ?? '')).toEqual(next);
     });

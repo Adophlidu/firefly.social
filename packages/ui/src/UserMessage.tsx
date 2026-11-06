@@ -108,6 +108,7 @@ export const UserMessage = memo(function UserMessage({ message, ref, onQuoteClic
             ) : null}
             {text ? (
                 <div
+                    data-chat-user-text=""
                     className={cn(
                         'bg-lightBg text-main min-w-0 max-w-[min(525px,82%)] whitespace-pre-wrap break-words rounded-[22px] px-4 py-2.5 text-base leading-6 [overflow-wrap:anywhere]',
                         pending ? pulseCss.pulse : undefined,

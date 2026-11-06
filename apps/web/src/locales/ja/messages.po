@@ -49,6 +49,9 @@ msgstr "アーカイブ済みを含むすべてのチャットが削除され、
 msgid "Refunded"
 msgstr "返金済み"
 
+msgid "Code font size"
+msgstr "コードの文字サイズ"
+
 msgid "Mentions"
 msgstr "メンション"
 
@@ -102,6 +105,9 @@ msgstr "ブックマークへの追加に失敗しました。{0}"
 
 msgid "Other"
 msgstr "その他"
+
+msgid "Response font"
+msgstr "返信のフォント"
 
 msgid "To"
 msgstr "宛先"
@@ -571,6 +577,9 @@ msgstr "Xに常にコメントする"
 msgid "No cryptocurrency mixer found."
 msgstr "暗号資産ミキサーは検出されませんでした。"
 
+msgid "Play animations."
+msgstr "アニメーションを再生します。"
+
 msgid "Market removed from your favorites"
 msgstr "マーケットをブックマークから削除しました"
 
@@ -763,6 +772,9 @@ msgstr "プロップス"
 msgid "Buy/Long"
 msgstr "買い/ロング"
 
+msgid "Width of the conversation column."
+msgstr "会話カラムの幅。"
+
 msgid "Potential risk of external call."
 msgstr "外部呼び出しの潜在的なリスクがあります。"
 
@@ -908,6 +920,9 @@ msgstr "上場企業と政府が保有する {0} の総額。"
 msgid "Failed to un-bookmark article."
 msgstr "記事のブックマーク解除に失敗しました。"
 
+msgid "Small"
+msgstr "小"
+
 msgid "You are on the waitlist."
 msgstr "すでにウェイトリストに登録されています。"
 
@@ -956,6 +971,9 @@ msgstr "アクティビティ"
 
 msgid "Jump to question"
 msgstr "質問に移動"
+
+msgid "Narrow"
+msgstr "狭め"
 
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
@@ -1663,6 +1681,9 @@ msgstr "最新のツール呼び出しを1行でスクロール表示"
 msgid "Game Lines"
 msgstr "ゲームライン"
 
+msgid "Appearance"
+msgstr "外観"
+
 msgid "What are their open positions?"
 msgstr "現在のオープンポジションは？"
 
@@ -1708,6 +1729,9 @@ msgstr "{firstOutcome} を購入"
 
 msgid "Failed to remove from favorites"
 msgstr "ブックマークから削除できませんでした"
+
+msgid "Medium"
+msgstr "中"
 
 msgid "Minutes"
 msgstr "分"
@@ -1851,6 +1875,9 @@ msgstr "何でも聞いてください"
 
 msgid "Transaction"
 msgstr "取引"
+
+msgid "Reduced"
+msgstr "減らす"
 
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "{sourceName} で {displayName} のミュートを解除できませんでした。"
@@ -2079,6 +2106,9 @@ msgstr "{0} を購入"
 msgid "Failed to add bookmark."
 msgstr "ブックマークの追加に失敗しました。"
 
+msgid "Interface font"
+msgstr "インターフェースのフォント"
+
 msgid "Preview Site"
 msgstr "サイトをプレビュー"
 
@@ -2197,6 +2227,9 @@ msgstr "試合を表示"
 msgid "Failed to bookmark article."
 msgstr "記事のブックマークに失敗しました。"
 
+msgid "Transcript width"
+msgstr "会話の幅"
+
 msgid "No polymarket event found."
 msgstr "Polymarket イベントが見つかりません。"
 
@@ -2220,6 +2253,11 @@ msgstr "クロス"
 
 msgid "Event detail"
 msgstr "イベント詳細"
+
+#. Appearance: play chat animations
+#. js-lingui-explicit-id
+msgid "chat-motion-full"
+msgstr "すべて"
 
 msgid "Community"
 msgstr "コミュニティ"
@@ -2677,6 +2715,9 @@ msgstr "{0} で探索を続けるには、もっと友達をフォローして�
 msgid "Close Firefly Wallet"
 msgstr "Firefly ウォレットを閉じる"
 
+msgid "Code font"
+msgstr "コードのフォント"
+
 msgid "Seems like this feature is not supported!"
 msgstr "この機能はサポートされていないようです！"
 
@@ -2695,6 +2736,9 @@ msgstr "スキルを {count} 件読み込み中"
 
 msgid "No fake KYC involved."
 msgstr "偽の KYC は関与していません。"
+
+msgid "Serif"
+msgstr "セリフ"
 
 msgid "First Team to Score"
 msgstr "先に得点するチーム"
@@ -2912,6 +2956,10 @@ msgstr "ベスト4"
 
 msgid "Quotes"
 msgstr "引用"
+
+#. Appearance section for code blocks in chat replies
+msgid "Code"
+msgstr "コード"
 
 msgid "View game"
 msgstr "試合を表示"
@@ -3152,6 +3200,9 @@ msgstr "{0}に引き換え"
 
 msgid "My Trades"
 msgstr "自分の取引"
+
+msgid "Default · 12 px"
+msgstr "デフォルト · 12 px"
 
 msgid "Something went wrong. Please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
@@ -3553,6 +3604,9 @@ msgstr "新しいチャット"
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 Firefly でスマートスワップを発見！ワンタップのコピートレードが利用可能になりました。#OnChainSocial"
 
+msgid "Assistant replies."
+msgstr "アシスタントの返信。"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to mute @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} のミュートに失敗しました。"
@@ -3737,6 +3791,9 @@ msgstr "受取人"
 
 msgid "Mint price"
 msgstr "ミント価格"
+
+msgid "Wide"
+msgstr "広め"
 
 msgid "Re-enter Password"
 msgstr "パスワードを再入力"
@@ -3931,6 +3988,9 @@ msgstr "コーナーキック"
 
 msgid "Will there be a run in the first inning?"
 msgstr "1回に得点が入りますか？"
+
+msgid "Motion"
+msgstr "モーション"
 
 msgid "Delete Firefly account"
 msgstr "Firefly アカウントを削除"
@@ -4242,6 +4302,9 @@ msgstr "トークンが見つかりません"
 msgid "Sorry, we are not able to find this token"
 msgstr "申し訳ありません。このトークンが見つかりません"
 
+msgid "Large"
+msgstr "大"
+
 msgid "Add API key"
 msgstr "API キーを追加"
 
@@ -4326,6 +4389,9 @@ msgstr "フォロワーを取得"
 
 msgid "Deposit"
 msgstr "入金"
+
+msgid "Transcript text size"
+msgstr "会話の文字サイズ"
 
 msgid "Balanced"
 msgstr "バランス"
@@ -4820,6 +4886,9 @@ msgstr "リキャストまたは引用"
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "リポストまたは引用"
+
+msgid "e.g. JetBrains Mono"
+msgstr "例: JetBrains Mono"
 
 msgid "Explain this market"
 msgstr "このマーケットを解説して"
@@ -5336,6 +5405,9 @@ msgstr "購入税: {0}%"
 msgid "Post was deleted"
 msgstr "投稿は削除されました"
 
+msgid "Follow this device."
+msgstr "このデバイスに合わせます。"
+
 msgid "Please confirm login in the app"
 msgstr "アプリでログインを確認してください"
 
@@ -5402,6 +5474,9 @@ msgstr "Hyperliquidに報告される外部参照価格です。"
 msgid "Add Later"
 msgstr "あとで追加"
 
+msgid "A monospace font installed on this device."
+msgstr "このデバイスにインストールされた等幅フォント。"
+
 msgid "Long"
 msgstr "ロング"
 
@@ -5418,6 +5493,9 @@ msgstr "Telegram でログインしますか？"
 
 msgid "Order value is below the minimum."
 msgstr "注文金額が最小値を下回っています。"
+
+msgid "Default"
+msgstr "デフォルト"
 
 msgid "Your Firefly Identity is now active."
 msgstr "あなたの Firefly ID が有効になりました。"
@@ -6031,6 +6109,9 @@ msgstr "統計"
 
 msgid "Liq. Price"
 msgstr "強制決済価格"
+
+msgid "Menus, the composer, and your messages."
+msgstr "メニュー、入力欄、あなたのメッセージに使います。"
 
 msgid "Checking {count} markets"
 msgstr "{count} 件のマーケットを確認中"
@@ -6882,6 +6963,9 @@ msgstr "質問する"
 msgid "About"
 msgstr "について"
 
+msgid "Inter"
+msgstr "Inter"
+
 msgid "Signed in successfully"
 msgstr "ログインに成功しました"
 
@@ -7467,6 +7551,9 @@ msgstr "オンチェーンデータ、保有者、SNS での言及、監査か�
 
 msgid "Margin added."
 msgstr "証拠金を追加しました。"
+
+msgid "Keep motion to a minimum."
+msgstr "動きを最小限にします。"
 
 msgid "PnL%"
 msgstr "損益%"

@@ -50,6 +50,9 @@ msgstr "All your chats, archived ones included, will be deleted and their shared
 msgid "Refunded"
 msgstr "Refunded"
 
+msgid "Code font size"
+msgstr "Code font size"
+
 msgid "Mentions"
 msgstr "Mentions"
 
@@ -104,6 +107,9 @@ msgstr "Failed to add to Bookmarks. {0}"
 
 msgid "Other"
 msgstr "Other"
+
+msgid "Response font"
+msgstr "Response font"
 
 msgid "To"
 msgstr "To"
@@ -575,6 +581,9 @@ msgstr "Comment on X always"
 msgid "No cryptocurrency mixer found."
 msgstr "No cryptocurrency mixer found."
 
+msgid "Play animations."
+msgstr "Play animations."
+
 msgid "Market removed from your favorites"
 msgstr "Market removed from your favorites"
 
@@ -768,6 +777,9 @@ msgstr "Props"
 msgid "Buy/Long"
 msgstr "Buy/Long"
 
+msgid "Width of the conversation column."
+msgstr "Width of the conversation column."
+
 msgid "Potential risk of external call."
 msgstr "Potential risk of external call."
 
@@ -914,6 +926,9 @@ msgstr "Total amount of {0} held in treasuries by public companies and governmen
 msgid "Failed to un-bookmark article."
 msgstr "Failed to un-bookmark article."
 
+msgid "Small"
+msgstr "Small"
+
 msgid "You are on the waitlist."
 msgstr "You are on the waitlist."
 
@@ -962,6 +977,9 @@ msgstr "ACTIVITY"
 
 msgid "Jump to question"
 msgstr "Jump to question"
+
+msgid "Narrow"
+msgstr "Narrow"
 
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
@@ -1672,6 +1690,9 @@ msgstr "Roll the latest tool call in one line"
 msgid "Game Lines"
 msgstr "Game Lines"
 
+msgid "Appearance"
+msgstr "Appearance"
+
 msgid "What are their open positions?"
 msgstr "What are their open positions?"
 
@@ -1717,6 +1738,9 @@ msgstr "Buy {firstOutcome}"
 
 msgid "Failed to remove from favorites"
 msgstr "Failed to remove from favorites"
+
+msgid "Medium"
+msgstr "Medium"
 
 msgid "Minutes"
 msgstr "Minutes"
@@ -1861,6 +1885,9 @@ msgstr "Ask anything"
 
 msgid "Transaction"
 msgstr "Transaction"
+
+msgid "Reduced"
+msgstr "Reduced"
 
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "Failed to unmute {displayName} on {sourceName}."
@@ -2090,6 +2117,9 @@ msgstr "Buy {0}"
 msgid "Failed to add bookmark."
 msgstr "Failed to add bookmark."
 
+msgid "Interface font"
+msgstr "Interface font"
+
 msgid "Preview Site"
 msgstr "Preview Site"
 
@@ -2208,6 +2238,9 @@ msgstr "View match"
 msgid "Failed to bookmark article."
 msgstr "Failed to bookmark article."
 
+msgid "Transcript width"
+msgstr "Transcript width"
+
 msgid "No polymarket event found."
 msgstr "No polymarket event found."
 
@@ -2231,6 +2264,11 @@ msgstr "Cross"
 
 msgid "Event detail"
 msgstr "Event detail"
+
+#. Appearance: play chat animations
+#. js-lingui-explicit-id
+msgid "chat-motion-full"
+msgstr "Full"
 
 msgid "Community"
 msgstr "Community"
@@ -2690,6 +2728,9 @@ msgstr "Follow more friends to continue exploring on {0}."
 msgid "Close Firefly Wallet"
 msgstr "Close Firefly Wallet"
 
+msgid "Code font"
+msgstr "Code font"
+
 msgid "Seems like this feature is not supported!"
 msgstr "Seems like this feature is not supported!"
 
@@ -2708,6 +2749,9 @@ msgstr "Loading {count} skills"
 
 msgid "No fake KYC involved."
 msgstr "No fake KYC involved."
+
+msgid "Serif"
+msgstr "Serif"
 
 msgid "First Team to Score"
 msgstr "First Team to Score"
@@ -2927,6 +2971,10 @@ msgstr "Semifinals"
 
 msgid "Quotes"
 msgstr "Quotes"
+
+#. Appearance section for code blocks in chat replies
+msgid "Code"
+msgstr "Code"
 
 msgid "View game"
 msgstr "View game"
@@ -3168,6 +3216,9 @@ msgstr "Redeemed {0}"
 
 msgid "My Trades"
 msgstr "My Trades"
+
+msgid "Default · 12 px"
+msgstr "Default · 12 px"
 
 msgid "Something went wrong. Please try again."
 msgstr "Something went wrong. Please try again."
@@ -3573,6 +3624,9 @@ msgstr "New chat"
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 
+msgid "Assistant replies."
+msgstr "Assistant replies."
+
 #. placeholder {0}: profile.handle
 msgid "Failed to mute @{0} on {sourceName}."
 msgstr "Failed to mute @{0} on {sourceName}."
@@ -3759,6 +3813,9 @@ msgstr "Recipient"
 
 msgid "Mint price"
 msgstr "Mint price"
+
+msgid "Wide"
+msgstr "Wide"
 
 msgid "Re-enter Password"
 msgstr "Re-enter Password"
@@ -3955,6 +4012,9 @@ msgstr "Corners"
 
 msgid "Will there be a run in the first inning?"
 msgstr "Will there be a run in the first inning?"
+
+msgid "Motion"
+msgstr "Motion"
 
 msgid "Delete Firefly account"
 msgstr "Delete Firefly account"
@@ -4267,6 +4327,9 @@ msgstr "No tokens found"
 msgid "Sorry, we are not able to find this token"
 msgstr "Sorry, we are not able to find this token"
 
+msgid "Large"
+msgstr "Large"
+
 msgid "Add API key"
 msgstr "Add API key"
 
@@ -4353,6 +4416,9 @@ msgstr "Get Followers"
 
 msgid "Deposit"
 msgstr "Deposit"
+
+msgid "Transcript text size"
+msgstr "Transcript text size"
 
 msgid "Balanced"
 msgstr "Balanced"
@@ -4850,6 +4916,9 @@ msgstr "Recast or Quote"
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "Repost or Quote"
+
+msgid "e.g. JetBrains Mono"
+msgstr "e.g. JetBrains Mono"
 
 msgid "Explain this market"
 msgstr "Explain this market"
@@ -5369,6 +5438,9 @@ msgstr "Buy Tax: {0}%"
 msgid "Post was deleted"
 msgstr "Post was deleted"
 
+msgid "Follow this device."
+msgstr "Follow this device."
+
 msgid "Please confirm login in the app"
 msgstr "Please confirm login in the app"
 
@@ -5435,6 +5507,9 @@ msgstr "The external reference price reported to Hyperliquid."
 msgid "Add Later"
 msgstr "Add Later"
 
+msgid "A monospace font installed on this device."
+msgstr "A monospace font installed on this device."
+
 msgid "Long"
 msgstr "Long"
 
@@ -5451,6 +5526,9 @@ msgstr "Sign in with Telegram?"
 
 msgid "Order value is below the minimum."
 msgstr "Order value is below the minimum."
+
+msgid "Default"
+msgstr "Default"
 
 msgid "Your Firefly Identity is now active."
 msgstr "Your Firefly Identity is now active."
@@ -6069,6 +6147,9 @@ msgstr "Statistic"
 
 msgid "Liq. Price"
 msgstr "Liq. Price"
+
+msgid "Menus, the composer, and your messages."
+msgstr "Menus, the composer, and your messages."
 
 msgid "Checking {count} markets"
 msgstr "Checking {count} markets"
@@ -6921,6 +7002,9 @@ msgstr "Ask Question"
 msgid "About"
 msgstr "About"
 
+msgid "Inter"
+msgstr "Inter"
+
 msgid "Signed in successfully"
 msgstr "Signed in successfully"
 
@@ -7509,6 +7593,9 @@ msgstr "Research a token across on-chain data, holders, social mentions and audi
 
 msgid "Margin added."
 msgstr "Margin added."
+
+msgid "Keep motion to a minimum."
+msgstr "Keep motion to a minimum."
 
 msgid "PnL%"
 msgstr "PnL%"

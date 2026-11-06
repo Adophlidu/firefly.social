@@ -5,10 +5,9 @@ import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { Locale, type ThemeMode } from '@dimensiondev/enums';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { useInterval } from '@dimensiondev/hooks/useInterval';
+import { AdjustmentsIcon } from '@dimensiondev/icons/AdjustmentsIcon';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { BrainIcon } from '@dimensiondev/icons/BrainIcon';
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
 import { GaugeIcon } from '@dimensiondev/icons/GaugeIcon';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
@@ -19,8 +18,6 @@ import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { type ChatToolCallDisplay, writeChatPreferences } from '@dimensiondev/utils/chatPreferences';
@@ -28,22 +25,22 @@ import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { formatCompactCount } from '@dimensiondev/utils/nFormatter';
-import { MenuButton, MenuItem } from '@headlessui/react';
 import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
-import { memo, type ReactNode, useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 
 import { changeCookies } from '#/actions/changeCookies.js';
+import { ChatAppearanceSettings } from '#/components/ChatAppearanceSettings.js';
 import { ChatArchivedSessions } from '#/components/ChatArchivedSessions.js';
 import { ChatConnectionsSettings } from '#/components/ChatConnectionsSettings.js';
 import { ChatMemorySettings } from '#/components/ChatMemorySettings.js';
 import { ChatRedeemCodeSettings } from '#/components/ChatRedeemCodeSettings.js';
 import { ChatSettingsPanel } from '#/components/ChatSettingsPanel.js';
 import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
+import { SettingsSelect } from '#/components/ChatSettingsSelect.js';
 import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
 import { ChatSkillsSettings } from '#/components/ChatSkillsSettings.js';
-import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { type AiQuota, resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import {
@@ -74,7 +71,7 @@ interface ChatSettingsPageProps {
     onDeleteAllSessions: () => void;
 }
 
-type SettingsSection = 'general' | 'usage' | 'memory' | 'privacy' | 'skills' | 'connections';
+type SettingsSection = 'general' | 'appearance' | 'usage' | 'memory' | 'privacy' | 'skills' | 'connections';
 
 type PrivacyList = 'archived' | 'shared';
 
@@ -124,69 +121,6 @@ const QuotaUsage = memo(function QuotaUsage({ quota }: { quota: AiQuota }) {
         </>
     );
 });
-
-interface SettingsSelectOption<T extends string> {
-    value: T;
-    label: ReactNode;
-    description?: ReactNode;
-}
-
-/** A compact single-select dropdown for the control side of a ChatSettingsRow. */
-function SettingsSelect<T extends string>({
-    label,
-    value,
-    options,
-    onChange,
-}: {
-    label: string;
-    value: T;
-    options: ReadonlyArray<SettingsSelectOption<T>>;
-    onChange: (value: T) => void;
-}) {
-    const selected = options.find((option) => option.value === value);
-
-    return (
-        <MoreActionMenu
-            loginRequired={false}
-            menuButton={
-                <MenuButton
-                    aria-label={label}
-                    className="flex h-8 items-center gap-1 rounded-lg border border-main border-opacity-40 px-3 text-medium text-main hover:bg-lightBg"
-                >
-                    {selected?.label}
-                    <ChevronDownIcon width={14} height={14} className="text-second" aria-hidden />
-                </MenuButton>
-            }
-        >
-            {({ close }) => (
-                <MenuGroup dense className="min-w-[180px]">
-                    {options.map((option) => (
-                        <MenuItem key={option.value}>
-                            <button
-                                type="button"
-                                className="block w-full text-left data-[focus]:bg-bg"
-                                onClick={() => {
-                                    close();
-                                    if (option.value !== value) onChange(option.value);
-                                }}
-                            >
-                                <MenuListItem
-                                    title={option.label}
-                                    description={option.description}
-                                    trailing={
-                                        option.value === value ? (
-                                            <CheckIcon className="size-4 shrink-0 text-highlight" />
-                                        ) : undefined
-                                    }
-                                />
-                            </button>
-                        </MenuItem>
-                    ))}
-                </MenuGroup>
-            )}
-        </MoreActionMenu>
-    );
-}
 
 /** General: theme and language shared with the whole site, plus chat behavior kept on this device. */
 const GeneralSettings = memo(function GeneralSettings() {
@@ -532,6 +466,7 @@ const PrivacySettings = memo(function PrivacySettings({
         if (!confirmed) return;
 
         setClearing(action);
+
         try {
             if (action === 'archive') {
                 const { count } = await archiveAllChatSessions();
@@ -676,6 +611,7 @@ export const ChatSettingsPage = memo(function ChatSettingsPage({
             label: t`Preferences`,
             items: [
                 { id: 'general', icon: SettingsIcon, label: t`General` },
+                { id: 'appearance', icon: AdjustmentsIcon, label: t`Appearance` },
                 { id: 'usage', icon: GaugeIcon, label: t`Usage` },
                 { id: 'memory', icon: BrainIcon, label: t`Memory` },
                 { id: 'privacy', icon: LockIcon, label: t`Privacy` },
@@ -741,6 +677,8 @@ export const ChatSettingsPage = memo(function ChatSettingsPage({
 
                 {section === 'general' ? (
                     <GeneralSettings />
+                ) : section === 'appearance' ? (
+                    <ChatAppearanceSettings />
                 ) : section === 'privacy' ? (
                     <ChatSettingsPanel>
                         <PrivacySettings

@@ -201,3 +201,86 @@ input:focus {
         opacity: 0;
     }
 }
+
+/* Appearance settings. Unset attributes keep the shipped chat: system faces,
+   16px transcript, 42rem column, 12px code. */
+html[data-chat-interface-font='inter'] body {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[data-chat-interface-font='serif'] body {
+    font-family: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+html[data-chat-response-font='system'] {
+    --chat-response-font: ui-sans-serif, system-ui, sans-serif;
+}
+
+html[data-chat-response-font='inter'] {
+    --chat-response-font: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[data-chat-response-font='serif'] {
+    --chat-response-font: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+html[data-chat-text='small'] {
+    --chat-transcript-size: 14px;
+}
+
+html[data-chat-text='large'] {
+    --chat-transcript-size: 18px;
+}
+
+html[data-chat-text] .chat-transcript [data-chat-user-text] {
+    font-size: var(--chat-transcript-size);
+    line-height: 1.5;
+}
+
+html[data-chat-width='narrow'] {
+    --chat-column-width: 36rem;
+}
+
+html[data-chat-width='wide'] {
+    --chat-column-width: 56rem;
+}
+
+html[data-chat-width] .chat-shell .max-w-2xl {
+    max-width: var(--chat-column-width);
+}
+
+html[data-chat-code-font='custom'] .font-mono {
+    font-family: var(--chat-code-font);
+}
+
+html[data-chat-code-size='13'] .code-block :where(pre) {
+    font: 13px / 20px var(--md-font-code);
+}
+
+html[data-chat-code-size='14'] .code-block :where(pre) {
+    font: 14px / 22px var(--md-font-code);
+}
+
+html[data-chat-code-size='16'] .code-block :where(pre) {
+    font: 16px / 24px var(--md-font-code);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:not([data-chat-motion='full']) *,
+    html:not([data-chat-motion='full']) *::before,
+    html:not([data-chat-motion='full']) *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+html[data-chat-motion='reduce'] *,
+html[data-chat-motion='reduce'] *::before,
+html[data-chat-motion='reduce'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}

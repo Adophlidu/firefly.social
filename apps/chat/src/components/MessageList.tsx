@@ -422,7 +422,10 @@ export const MessageList = memo(function MessageList({
     return (
         <div className={cn('relative min-h-0', className)}>
             <div ref={containerRef} className="overflow-anchor-none h-full overflow-y-auto">
-                <div ref={contentRef} className="relative mx-auto flex w-full min-w-0 max-w-2xl flex-col gap-4">
+                <div
+                    ref={contentRef}
+                    className="chat-transcript relative mx-auto flex w-full min-w-0 max-w-2xl flex-col gap-4"
+                >
                     {messages.map((message, index) => {
                         const showThinkingAfter = thinkingPlacement !== null && index === thinkingPlacement.afterIndex;
                         if (message.role === 'user') {

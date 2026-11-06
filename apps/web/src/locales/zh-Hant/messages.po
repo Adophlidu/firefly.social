@@ -49,6 +49,9 @@ msgstr "所有聊天（包括已封存的）都將被刪除，分享連結也會
 msgid "Refunded"
 msgstr "已退款"
 
+msgid "Code font size"
+msgstr "程式碼字級"
+
 msgid "Mentions"
 msgstr "提及"
 
@@ -102,6 +105,9 @@ msgstr "無法加入書籤。{0}"
 
 msgid "Other"
 msgstr "其他"
+
+msgid "Response font"
+msgstr "回覆字體"
 
 msgid "To"
 msgstr "至"
@@ -571,6 +577,9 @@ msgstr "始終在 X 上留言"
 msgid "No cryptocurrency mixer found."
 msgstr "未發現加密貨幣混幣器。"
 
+msgid "Play animations."
+msgstr "播放動畫。"
+
 msgid "Market removed from your favorites"
 msgstr "已將市場從書籤移除"
 
@@ -763,6 +772,9 @@ msgstr "玩法"
 msgid "Buy/Long"
 msgstr "買入/做多"
 
+msgid "Width of the conversation column."
+msgstr "對話欄的寬度。"
+
 msgid "Potential risk of external call."
 msgstr "存在外部調用風險。"
 
@@ -908,6 +920,9 @@ msgstr "上市公司和國庫持有的 {0} 總額。"
 msgid "Failed to un-bookmark article."
 msgstr "取消收藏文章失敗。"
 
+msgid "Small"
+msgstr "小"
+
 msgid "You are on the waitlist."
 msgstr "你已在候補名單中。"
 
@@ -956,6 +971,9 @@ msgstr "活動"
 
 msgid "Jump to question"
 msgstr "跳轉到問題"
+
+msgid "Narrow"
+msgstr "較窄"
 
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
@@ -1663,6 +1681,9 @@ msgstr "在一行內滾動展示最新的工具呼叫"
 msgid "Game Lines"
 msgstr "單局盤口"
 
+msgid "Appearance"
+msgstr "外觀"
+
 msgid "What are their open positions?"
 msgstr "目前有哪些持倉？"
 
@@ -1708,6 +1729,9 @@ msgstr "購買 {firstOutcome}"
 
 msgid "Failed to remove from favorites"
 msgstr "從書籤移除失敗"
+
+msgid "Medium"
+msgstr "中"
 
 msgid "Minutes"
 msgstr "分鐘"
@@ -1851,6 +1875,9 @@ msgstr "問點什麼"
 
 msgid "Transaction"
 msgstr "交易"
+
+msgid "Reduced"
+msgstr "減少"
 
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上取消隱藏 {displayName} 失敗。"
@@ -2079,6 +2106,9 @@ msgstr "購買 {0}"
 msgid "Failed to add bookmark."
 msgstr "加入書籤失敗。"
 
+msgid "Interface font"
+msgstr "介面字體"
+
 msgid "Preview Site"
 msgstr "預覽網站"
 
@@ -2197,6 +2227,9 @@ msgstr "查看比賽"
 msgid "Failed to bookmark article."
 msgstr "收藏文章失敗。"
 
+msgid "Transcript width"
+msgstr "對話寬度"
+
 msgid "No polymarket event found."
 msgstr "未發現 Polymarket 市場。"
 
@@ -2220,6 +2253,11 @@ msgstr "全倉"
 
 msgid "Event detail"
 msgstr "市場詳情"
+
+#. Appearance: play chat animations
+#. js-lingui-explicit-id
+msgid "chat-motion-full"
+msgstr "完整"
 
 msgid "Community"
 msgstr "群組"
@@ -2677,6 +2715,9 @@ msgstr "追蹤更多朋友以繼續探索{0}。"
 msgid "Close Firefly Wallet"
 msgstr "關閉 Firefly 錢包"
 
+msgid "Code font"
+msgstr "程式碼字體"
+
 msgid "Seems like this feature is not supported!"
 msgstr "此功能未獲支援！"
 
@@ -2695,6 +2736,9 @@ msgstr "正在載入 {count} 個技能"
 
 msgid "No fake KYC involved."
 msgstr "未涉及虛假 KYC。"
+
+msgid "Serif"
+msgstr "襯線"
 
 msgid "First Team to Score"
 msgstr "首支得分球隊"
@@ -2912,6 +2956,10 @@ msgstr "半決賽"
 
 msgid "Quotes"
 msgstr "引用"
+
+#. Appearance section for code blocks in chat replies
+msgid "Code"
+msgstr "程式碼"
 
 msgid "View game"
 msgstr "查看比賽"
@@ -3152,6 +3200,9 @@ msgstr "兌換於 {0}"
 
 msgid "My Trades"
 msgstr "我的交易"
+
+msgid "Default · 12 px"
+msgstr "預設 · 12 px"
 
 msgid "Something went wrong. Please try again."
 msgstr "發生錯誤，請稍後再試。"
@@ -3553,6 +3604,9 @@ msgstr "新對話"
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 在 Firefly 上探索聰明交易！一鍵跟單現已上線。#OnChainSocial"
 
+msgid "Assistant replies."
+msgstr "助手的回覆。"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to mute @{0} on {sourceName}."
 msgstr "在 {sourceName} 上隱藏 @{0} 失敗。"
@@ -3737,6 +3791,9 @@ msgstr "收款人"
 
 msgid "Mint price"
 msgstr "鑄造價格"
+
+msgid "Wide"
+msgstr "較寬"
 
 msgid "Re-enter Password"
 msgstr "再次輸入密碼"
@@ -3931,6 +3988,9 @@ msgstr "角球"
 
 msgid "Will there be a run in the first inning?"
 msgstr "第一局會有得分嗎？"
+
+msgid "Motion"
+msgstr "動效"
 
 msgid "Delete Firefly account"
 msgstr "刪除 Firefly 帳戶"
@@ -4242,6 +4302,9 @@ msgstr "未發現代幣"
 msgid "Sorry, we are not able to find this token"
 msgstr "抱歉，找不到此代幣"
 
+msgid "Large"
+msgstr "大"
+
 msgid "Add API key"
 msgstr "新增 API 金鑰"
 
@@ -4326,6 +4389,9 @@ msgstr "取得追蹤者"
 
 msgid "Deposit"
 msgstr "充值"
+
+msgid "Transcript text size"
+msgstr "對話文字大小"
 
 msgid "Balanced"
 msgstr "均衡"
@@ -4820,6 +4886,9 @@ msgstr "轉發或引用"
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "轉發或引用"
+
+msgid "e.g. JetBrains Mono"
+msgstr "例如 JetBrains Mono"
 
 msgid "Explain this market"
 msgstr "解釋一下這個市場"
@@ -5336,6 +5405,9 @@ msgstr "買入稅：{0}%"
 msgid "Post was deleted"
 msgstr "貼文已刪除"
 
+msgid "Follow this device."
+msgstr "跟隨此裝置。"
+
 msgid "Please confirm login in the app"
 msgstr "請在行動版應用確認登入"
 
@@ -5402,6 +5474,9 @@ msgstr "回報給 Hyperliquid 的外部參考價格。"
 msgid "Add Later"
 msgstr "稍後新增"
 
+msgid "A monospace font installed on this device."
+msgstr "使用此裝置上已安裝的等寬字體。"
+
 msgid "Long"
 msgstr "做多"
 
@@ -5418,6 +5493,9 @@ msgstr "使用 Telegram 登入？"
 
 msgid "Order value is below the minimum."
 msgstr "訂單金額低於最小限額。"
+
+msgid "Default"
+msgstr "預設"
 
 msgid "Your Firefly Identity is now active."
 msgstr "你的 Firefly 身份已啟用"
@@ -6031,6 +6109,9 @@ msgstr "統計數據"
 
 msgid "Liq. Price"
 msgstr "強平價格"
+
+msgid "Menus, the composer, and your messages."
+msgstr "用於選單、輸入框和你傳送的訊息。"
 
 msgid "Checking {count} markets"
 msgstr "正在查看 {count} 個市場"
@@ -6882,6 +6963,9 @@ msgstr "提問"
 msgid "About"
 msgstr "關於"
 
+msgid "Inter"
+msgstr "Inter"
+
 msgid "Signed in successfully"
 msgstr "登入成功"
 
@@ -7467,6 +7551,9 @@ msgstr "從鏈上資料、持有者、社群提及和稽核報告多方面研究
 
 msgid "Margin added."
 msgstr "保證金已添加。"
+
+msgid "Keep motion to a minimum."
+msgstr "盡量減少動效。"
 
 msgid "PnL%"
 msgstr "盈虧%"

@@ -49,6 +49,9 @@ msgstr "보관된 채팅을 포함한 모든 채팅이 삭제되고 공유 링�
 msgid "Refunded"
 msgstr "환불됨"
 
+msgid "Code font size"
+msgstr "코드 글자 크기"
+
 msgid "Mentions"
 msgstr "멘션"
 
@@ -102,6 +105,9 @@ msgstr "북마크 추가에 실패했습니다. {0}"
 
 msgid "Other"
 msgstr "기타"
+
+msgid "Response font"
+msgstr "응답 글꼴"
 
 msgid "To"
 msgstr "수신"
@@ -571,6 +577,9 @@ msgstr "X에 항상 댓글 달기"
 msgid "No cryptocurrency mixer found."
 msgstr "암호화폐 믹서가 발견되지 않았습니다."
 
+msgid "Play animations."
+msgstr "애니메이션을 재생합니다."
+
 msgid "Market removed from your favorites"
 msgstr "마켓이 북마크에서 삭제되었습니다"
 
@@ -763,6 +772,9 @@ msgstr "Props"
 msgid "Buy/Long"
 msgstr "매수/롱"
 
+msgid "Width of the conversation column."
+msgstr "대화 열의 너비입니다."
+
 msgid "Potential risk of external call."
 msgstr "외부 호출의 잠재적 위험이 있습니다."
 
@@ -908,6 +920,9 @@ msgstr "상장 기업 및 정부 기관이 보유한 {0}의 총 수량입니다.
 msgid "Failed to un-bookmark article."
 msgstr "아티클 북마크 해제에 실패했습니다."
 
+msgid "Small"
+msgstr "작게"
+
 msgid "You are on the waitlist."
 msgstr "이미 대기자 명단에 등록되어 있습니다."
 
@@ -956,6 +971,9 @@ msgstr "활동"
 
 msgid "Jump to question"
 msgstr "질문으로 이동"
+
+msgid "Narrow"
+msgstr "좁게"
 
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
@@ -1663,6 +1681,9 @@ msgstr "최신 도구 호출을 한 줄로 순환 표시"
 msgid "Game Lines"
 msgstr "게임 라인"
 
+msgid "Appearance"
+msgstr "모양"
+
 msgid "What are their open positions?"
 msgstr "보유 중인 포지션은 무엇인가요?"
 
@@ -1708,6 +1729,9 @@ msgstr "{firstOutcome} 매수"
 
 msgid "Failed to remove from favorites"
 msgstr "북마크에서 삭제하지 못했습니다"
+
+msgid "Medium"
+msgstr "보통"
 
 msgid "Minutes"
 msgstr "분"
@@ -1851,6 +1875,9 @@ msgstr "무엇이든 물어보세요"
 
 msgid "Transaction"
 msgstr "거래"
+
+msgid "Reduced"
+msgstr "줄이기"
 
 msgid "Failed to unmute {displayName} on {sourceName}."
 msgstr "{sourceName}에서 {displayName}님 숨김을 해제하지 못했습니다."
@@ -2079,6 +2106,9 @@ msgstr "{0} 매수"
 msgid "Failed to add bookmark."
 msgstr "북마크 추가에 실패했습니다."
 
+msgid "Interface font"
+msgstr "인터페이스 글꼴"
+
 msgid "Preview Site"
 msgstr "사이트 미리보기"
 
@@ -2197,6 +2227,9 @@ msgstr "경기 보기"
 msgid "Failed to bookmark article."
 msgstr "아티클 북마크에 실패했습니다."
 
+msgid "Transcript width"
+msgstr "대화 너비"
+
 msgid "No polymarket event found."
 msgstr "Polymarket 이벤트를 찾을 수 없습니다."
 
@@ -2220,6 +2253,11 @@ msgstr "교차"
 
 msgid "Event detail"
 msgstr "이벤트 상세"
+
+#. Appearance: play chat animations
+#. js-lingui-explicit-id
+msgid "chat-motion-full"
+msgstr "전체"
 
 msgid "Community"
 msgstr "커뮤니티"
@@ -2677,6 +2715,9 @@ msgstr "{0}에서 계속 탐색하려면 더 많은 친구를 팔로우하세요
 msgid "Close Firefly Wallet"
 msgstr "Firefly 지갑 닫기"
 
+msgid "Code font"
+msgstr "코드 글꼴"
+
 msgid "Seems like this feature is not supported!"
 msgstr "이 기능은 아직 지원되지 않는 것 같습니다!"
 
@@ -2695,6 +2736,9 @@ msgstr "스킬 {count}개 불러오는 중"
 
 msgid "No fake KYC involved."
 msgstr "가짜 KYC가 관련되어 있지 않습니다."
+
+msgid "Serif"
+msgstr "세리프"
 
 msgid "First Team to Score"
 msgstr "먼저 득점하는 팀"
@@ -2912,6 +2956,10 @@ msgstr "4강"
 
 msgid "Quotes"
 msgstr "인용"
+
+#. Appearance section for code blocks in chat replies
+msgid "Code"
+msgstr "코드"
 
 msgid "View game"
 msgstr "경기 보기"
@@ -3152,6 +3200,9 @@ msgstr "{0}에 사용함"
 
 msgid "My Trades"
 msgstr "내 거래"
+
+msgid "Default · 12 px"
+msgstr "기본 · 12 px"
 
 msgid "Something went wrong. Please try again."
 msgstr "문제가 발생했습니다. 다시 시도해 주세요."
@@ -3553,6 +3604,9 @@ msgstr "새 채팅"
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 Firefly에서 스마트 스왑을 발견했습니다! 원탭 카피 트레이딩이 제공됩니다. #OnChainSocial"
 
+msgid "Assistant replies."
+msgstr "어시스턴트 답변."
+
 #. placeholder {0}: profile.handle
 msgid "Failed to mute @{0} on {sourceName}."
 msgstr "{sourceName}에서 @{0} 숨기기에 실패했습니다."
@@ -3737,6 +3791,9 @@ msgstr "받는 사람"
 
 msgid "Mint price"
 msgstr "민팅 가격"
+
+msgid "Wide"
+msgstr "넓게"
 
 msgid "Re-enter Password"
 msgstr "비밀번호 다시 입력"
@@ -3931,6 +3988,9 @@ msgstr "코너킥"
 
 msgid "Will there be a run in the first inning?"
 msgstr "1회에 득점이 나올까요?"
+
+msgid "Motion"
+msgstr "모션"
 
 msgid "Delete Firefly account"
 msgstr "Firefly 계정 삭제"
@@ -4242,6 +4302,9 @@ msgstr "토큰을 찾을 수 없습니다"
 msgid "Sorry, we are not able to find this token"
 msgstr "죄송합니다. 이 토큰을 찾을 수 없습니다"
 
+msgid "Large"
+msgstr "크게"
+
 msgid "Add API key"
 msgstr "API 키 추가"
 
@@ -4326,6 +4389,9 @@ msgstr "팔로워 가져오기"
 
 msgid "Deposit"
 msgstr "입금"
+
+msgid "Transcript text size"
+msgstr "대화 글자 크기"
 
 msgid "Balanced"
 msgstr "균형"
@@ -4820,6 +4886,9 @@ msgstr "리포스트 또는 인용"
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "리포스트 또는 인용"
+
+msgid "e.g. JetBrains Mono"
+msgstr "예: JetBrains Mono"
 
 msgid "Explain this market"
 msgstr "이 마켓을 설명해 주세요"
@@ -5336,6 +5405,9 @@ msgstr "매수세: {0}%"
 msgid "Post was deleted"
 msgstr "게시물이 삭제되었습니다"
 
+msgid "Follow this device."
+msgstr "이 기기를 따릅니다."
+
 msgid "Please confirm login in the app"
 msgstr "앱에서 로그인을 확인해 주세요"
 
@@ -5402,6 +5474,9 @@ msgstr "Hyperliquid에 보고되는 외부 참조 가격입니다."
 msgid "Add Later"
 msgstr "나중에 추가"
 
+msgid "A monospace font installed on this device."
+msgstr "이 기기에 설치된 고정폭 글꼴입니다."
+
 msgid "Long"
 msgstr "롱"
 
@@ -5418,6 +5493,9 @@ msgstr "Telegram으로 로그인하시겠습니까?"
 
 msgid "Order value is below the minimum."
 msgstr "주문 금액이 최소값보다 낮습니다."
+
+msgid "Default"
+msgstr "기본"
 
 msgid "Your Firefly Identity is now active."
 msgstr "Firefly ID가 활성화되었습니다."
@@ -6031,6 +6109,9 @@ msgstr "통계"
 
 msgid "Liq. Price"
 msgstr "청산가"
+
+msgid "Menus, the composer, and your messages."
+msgstr "메뉴, 입력창, 내가 보낸 메시지에 사용합니다."
 
 msgid "Checking {count} markets"
 msgstr "마켓 {count}개 확인 중"
@@ -6882,6 +6963,9 @@ msgstr "질문하기"
 msgid "About"
 msgstr "정보"
 
+msgid "Inter"
+msgstr "Inter"
+
 msgid "Signed in successfully"
 msgstr "로그인되었습니다"
 
@@ -7467,6 +7551,9 @@ msgstr "온체인 데이터, 보유자, 소셜 언급, 감사 보고서로 토�
 
 msgid "Margin added."
 msgstr "마진이 추가되었습니다."
+
+msgid "Keep motion to a minimum."
+msgstr "움직임을 최소화합니다."
 
 msgid "PnL%"
 msgstr "손익%"
