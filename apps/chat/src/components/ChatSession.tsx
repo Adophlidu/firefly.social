@@ -205,6 +205,11 @@ export function ChatSession({
     // Latest host-reported used percent; every check re-reads it before asking the host to refetch.
     const usedPercentRef = useRef<number | null>(null);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+    // `null` until the blank-chat strip finishes loading. Starter prompts wait so they do not flash in and out.
+    const [hasRecentArtifacts, setHasRecentArtifacts] = useState<boolean | null>(null);
+    const handleRecentArtifacts = useCallback((hasItems: boolean | null) => {
+        setHasRecentArtifacts(hasItems);
+    }, []);
     const [value, setValue] = useState('');
     const [attachments, setAttachments] = useState<ChatAttachmentDraft[]>([]);
     // The entity card attached from a Firefly detail page, sent as a
@@ -1591,8 +1596,12 @@ export function ChatSession({
                                     className="w-full max-w-2xl"
                                     embedded={embedded}
                                     onViewAll={openArtifacts}
+                                    onHasItems={handleRecentArtifacts}
                                 />
-                                {quotaNotice ?? <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />}
+                                {quotaNotice ??
+                                    (hasRecentArtifacts === false ? (
+                                        <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />
+                                    ) : null)}
                             </>
                         )}
                     </div>

@@ -33,6 +33,8 @@ function writeCollapsed(collapsed: boolean) {
 interface RecentArtifactsProps {
     embedded: boolean;
     onViewAll: () => void;
+    /** `null` while the list is loading, then whether any agent files came back. */
+    onHasItems?: (hasItems: boolean | null) => void;
     className?: string;
 }
 
@@ -40,7 +42,12 @@ interface RecentArtifactsProps {
  * Agent-made files under a blank chat. Uploads never appear here; View all
  * opens the library, which still has them.
  */
-export const RecentArtifacts = memo(function RecentArtifacts({ embedded, onViewAll, className }: RecentArtifactsProps) {
+export const RecentArtifacts = memo(function RecentArtifacts({
+    embedded,
+    onViewAll,
+    onHasItems,
+    className,
+}: RecentArtifactsProps) {
     const { t, i18n } = useLingui();
     const enqueueSnackbar = useEnqueueSnackbar();
     const [collapsed, setCollapsed] = useState(false);
@@ -53,17 +60,23 @@ export const RecentArtifacts = memo(function RecentArtifacts({ embedded, onViewA
 
     useEffect(() => {
         let cancelled = false;
+        onHasItems?.(null);
         listArtifacts({ sources: ['agent'], limit: RECENT_ARTIFACT_COUNT })
             .then(({ artifacts }) => {
-                if (!cancelled) setItems(recentAgentArtifacts(artifacts));
+                if (cancelled) return;
+                const next = recentAgentArtifacts(artifacts);
+                setItems(next);
+                onHasItems?.(next.length > 0);
             })
             .catch(() => {
-                if (!cancelled) setItems([]);
+                if (cancelled) return;
+                setItems([]);
+                onHasItems?.(false);
             });
         return () => {
             cancelled = true;
         };
-    }, []);
+    }, [onHasItems]);
 
     const toggle = () => {
         setCollapsed((current) => {
