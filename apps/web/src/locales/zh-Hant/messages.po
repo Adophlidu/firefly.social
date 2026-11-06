@@ -914,6 +914,9 @@ msgstr "你已在候補名單中。"
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth 向您發送了 100 USDC 打賞"
 
+msgid "Choose the currency used for amounts across Firefly."
+msgstr "選擇 Firefly 中金額顯示所使用的貨幣。"
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授權已被拒絕。"
 
@@ -3935,6 +3938,9 @@ msgstr "刪除 Firefly 帳戶"
 msgid "Estimated network fee"
 msgstr "預估手續費"
 
+msgid "US Dollar (USD)"
+msgstr "美元 (USD)"
+
 msgid "Couldn’t load this article"
 msgstr "無法載入此文章"
 
@@ -4147,6 +4153,9 @@ msgstr "30天"
 
 msgid "Are you sure you want to report this post?"
 msgstr "確定要檢舉此貼文？"
+
+msgid "Auto (follow language)"
+msgstr "自動（跟隨語言）"
 
 msgid "Copy link to profile"
 msgstr "複製帳戶分享連結"
@@ -4668,6 +4677,9 @@ msgstr "限制：<0>每日 {0} 帖</0>，間隔 {1} 分鐘（適用於貼文、�
 
 msgid "Enter Number of Winners"
 msgstr "輸入獲獎人數"
+
+msgid "Hong Kong Dollar (HKD)"
+msgstr "港幣 (HKD)"
 
 msgid "Please enter your 2FA confirmation code"
 msgstr "請輸入您的 2FA 確認碼"
@@ -5744,6 +5756,12 @@ msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 交易量"
+
+msgid "Korean Won (KRW)"
+msgstr "韓元 (KRW)"
+
+msgid "Currency"
+msgstr "貨幣"
 
 msgid "Custom amount is required for this token"
 msgstr "此代幣需要自訂數額"
@@ -7842,6 +7860,9 @@ msgstr "正在載入"
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 流動性"
 
+msgid "Japanese Yen (JPY)"
+msgstr "日圓 (JPY)"
+
 msgid "Transaction completed!"
 msgstr "交易完成！"
 
@@ -7933,6 +7954,9 @@ msgstr "使用<0>Firefly 行動應用</0><1/>掃描 QR 碼，即可在應用內�
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "在 {1} 上回覆 <0>@{0}</0>"
 
+msgid "Chinese Yuan (CNY)"
+msgstr "人民幣 (CNY)"
+
 msgid "Share"
 msgstr "分享"
 
@@ -7947,6 +7971,9 @@ msgstr "可在 <0>設定 > 內容偏好</0> 隨時重新開啟"
 
 msgid "The reduce-only order would increase the position."
 msgstr "只減倉委託會增加倉位。"
+
+msgid "Euro (EUR)"
+msgstr "歐元 (EUR)"
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "訂單已成交：{side} {amount} {coin}"

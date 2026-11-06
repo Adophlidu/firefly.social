@@ -19,12 +19,13 @@ interface LocalCurrency {
 /**
  * The reader's currency and its USD rate, or null while amounts stay in USD:
  * before mount (so server and client render start identical), for USD
- * readers, and until the rate loads or when it cannot.
+ * readers, and until the rate loads or when it cannot. The currency comes
+ * from the caller's `preferred` or, by default, the UI language.
  */
-function useLocalCurrency(): LocalCurrency | null {
+function useLocalCurrency(preferred?: LocalCurrencyType): LocalCurrency | null {
     const mounted = useMounted();
     const { i18n } = useLingui();
-    const currency = mounted ? resolveLocalCurrency(navigator.language) : CurrencyType.USD;
+    const currency = mounted ? (preferred ?? resolveLocalCurrency(i18n.locale)) : CurrencyType.USD;
     const rate = useUsdRate(currency);
     if (currency === CurrencyType.USD || rate === undefined) return null;
     return { currency, rate, locale: i18n.locale };
@@ -39,6 +40,8 @@ function expandShrank(shrank: string): string {
 
 interface LocalPriceProps {
     usd: number;
+    /** Force the display currency; by default it follows the reader's UI language. */
+    currency?: LocalCurrencyType;
     /** Abbreviate to K/M/B like market caps. */
     compact?: boolean;
     /** Fraction digits for compact amounts. */
@@ -46,8 +49,8 @@ interface LocalPriceProps {
 }
 
 /** A USD amount on a card, shown in the reader's currency with the USD value as the tooltip. */
-export function LocalPrice({ usd, compact, digits }: LocalPriceProps) {
-    const local = useLocalCurrency();
+export function LocalPrice({ usd, currency, compact, digits }: LocalPriceProps) {
+    const local = useLocalCurrency(currency);
     const usdText = formatLocalAmount(usd, { ...USD, compact, digits });
     if (!local) return <ShrankPrice shrank={usdText} />;
     return (

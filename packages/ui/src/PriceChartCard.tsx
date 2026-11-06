@@ -5,10 +5,12 @@ import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { cn } from '@dimensiondev/utils/cn';
+import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLAttributes, lazy, memo, type ReactNode, Suspense, useCallback, useEffect, useState } from 'react';
 
+import type { LocalCurrencyType } from '#/localCurrency.js';
 import { LocalPrice } from '#/LocalPrice.js';
 import { fetchPriceChartSeries, fetchPriceChartTokenLogo } from '#/priceChartFetch.js';
 import {
@@ -24,6 +26,7 @@ import { PRICE_CHART_HEIGHT } from '#/SimplePriceChart.js';
 
 const LazyPriceChart = lazy(() => import('#/PriceChart.js').then((module) => ({ default: module.PriceChart })));
 
+export type { LocalCurrencyType } from '#/localCurrency.js';
 export type { PriceChartProps } from '#/PriceChart.js';
 export { fetchPriceChartSeries, fetchPriceChartTokenLogo } from '#/priceChartFetch.js';
 export { PRICE_CHART_RANGES, type PriceChartRange, type PriceRecord, type TradeRecord } from '#/priceChartSeries.js';
@@ -51,6 +54,10 @@ export interface PriceChartCardProps extends HTMLAttributes<HTMLDivElement> {
     id?: string;
     title?: string;
     price?: string;
+    /** Latest USD price as a number; shown in the reader's currency, hover values included. */
+    usd?: number;
+    /** Overrides the reader's currency for the numeric price display. */
+    currency?: LocalCurrencyType;
     changePercent?: number;
     /** Direction of the latest live-price tick; flashes the price green/red for a moment. */
     priceTrend?: 'up' | 'down';
@@ -118,6 +125,8 @@ export const PriceChartCard = memo(function PriceChartCard({
     id,
     title,
     price,
+    usd,
+    currency,
     changePercent,
     priceTrend,
     records: recordsProp,
@@ -202,8 +211,11 @@ export const PriceChartCard = memo(function PriceChartCard({
         hoverRecord && records.some((record) => record.date === hoverRecord.date) ? hoverRecord : undefined;
     const isUp = isPriceSeriesUp(records, activeHover);
     const resolvedChange = priceSeriesChangePercent(records, activeHover) ?? changePercent;
-    // A caller-formatted `price` is shown as given; amounts known as numbers follow the reader's currency.
-    const displayUsd = activeHover?.value ?? (price === undefined ? records[records.length - 1]?.value : undefined);
+    // Numeric amounts follow the reader's currency (or the caller's `currency`); a caller-formatted
+    // `price` string stays USD and only shows while no number is known.
+    const displayUsd =
+        activeHover?.value ?? usd ?? (price === undefined ? records[records.length - 1]?.value : undefined);
+    const numericDisplay = usd !== undefined || price === undefined;
     const error = errorProp ?? (shouldFetch && fetched.error);
     const empty = emptyProp ?? (!pending && !error && records.length === 0);
     const showRanges = ranges.length > 0 && (shouldFetch || rangeProp !== undefined || rangesProp !== undefined);
@@ -248,11 +260,14 @@ export const PriceChartCard = memo(function PriceChartCard({
                         priceTrend === 'up' ? 'text-success' : priceTrend === 'down' ? 'text-fail' : null,
                     )}
                 >
-                    {displayUsd !== undefined ? (
-                        <LocalPrice usd={displayUsd} />
+                    {displayUsd !== undefined && numericDisplay ? (
+                        <LocalPrice usd={displayUsd} currency={currency} />
                     ) : (
                         <>
-                            $<ShrankPrice shrank={price ?? '-'} />
+                            $
+                            <ShrankPrice
+                                shrank={displayUsd !== undefined ? (formatPrice(displayUsd) ?? '-') : (price ?? '-')}
+                            />
                         </>
                     )}
                 </div>

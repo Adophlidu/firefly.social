@@ -920,6 +920,9 @@ msgstr "You are on the waitlist."
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth tipped you 100 USDC"
 
+msgid "Choose the currency used for amounts across Firefly."
+msgstr "Choose the currency used for amounts across Firefly."
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} authorization declined."
 
@@ -3959,6 +3962,9 @@ msgstr "Delete Firefly account"
 msgid "Estimated network fee"
 msgstr "Estimated network fee"
 
+msgid "US Dollar (USD)"
+msgstr "US Dollar (USD)"
+
 msgid "Couldn’t load this article"
 msgstr "Couldn’t load this article"
 
@@ -4172,6 +4178,9 @@ msgstr "30D"
 
 msgid "Are you sure you want to report this post?"
 msgstr "Are you sure you want to report this post?"
+
+msgid "Auto (follow language)"
+msgstr "Auto (follow language)"
 
 msgid "Copy link to profile"
 msgstr "Copy link to profile"
@@ -4696,6 +4705,9 @@ msgstr "Limits: <0>{0} posts/day</0> with {1}-minute intervals (applies to posts
 
 msgid "Enter Number of Winners"
 msgstr "Enter Number of Winners"
+
+msgid "Hong Kong Dollar (HKD)"
+msgstr "Hong Kong Dollar (HKD)"
 
 msgid "Please enter your 2FA confirmation code"
 msgstr "Please enter your 2FA confirmation code"
@@ -5781,6 +5793,12 @@ msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
+
+msgid "Korean Won (KRW)"
+msgstr "Korean Won (KRW)"
+
+msgid "Currency"
+msgstr "Currency"
 
 msgid "Custom amount is required for this token"
 msgstr "Custom amount is required for this token"
@@ -7884,6 +7902,9 @@ msgstr "Loading"
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 Liquidity"
 
+msgid "Japanese Yen (JPY)"
+msgstr "Japanese Yen (JPY)"
+
 msgid "Transaction completed!"
 msgstr "Transaction completed!"
 
@@ -7976,6 +7997,9 @@ msgstr "Scan the QR code with the <0>Firefly mobile app</0><1/>to sign in direct
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "Replying to <0>@{0}</0> on {1}"
 
+msgid "Chinese Yuan (CNY)"
+msgstr "Chinese Yuan (CNY)"
+
 msgid "Share"
 msgstr "Share"
 
@@ -7990,6 +8014,9 @@ msgstr "You can turn it back on anytime in <0>Settings > Content preference</0>"
 
 msgid "The reduce-only order would increase the position."
 msgstr "The reduce-only order would increase the position."
+
+msgid "Euro (EUR)"
+msgstr "Euro (EUR)"
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "Order Filled: {side} {amount} {coin}"

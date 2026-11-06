@@ -49,6 +49,7 @@ import { useTokenSecurity } from '#/hooks/useTokenSecurity.js';
 import { captureTokenDetailKlineClickEvent } from '#/providers/telemetry/captureTokenDetailEvent.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
 import type { Contract, Runtime } from '#/providers/types/Trending.js';
+import { useDisplayCurrencyStore } from '#/store/useDisplayCurrencyStore.js';
 import type { PriceRecord, TradeRecord } from '#/types/token.js';
 
 const TRACING_RUNTIME_LIST: Runtime[] = [
@@ -201,6 +202,9 @@ export const TokenMarketData = memo(function TokenMarketData({
     const flashPrice = activeRecord || tokenPrice === undefined ? undefined : toDisplayPrecision(tokenPrice);
     const priceTrend = usePriceTrendFlash(flashPrice, { resetKey: token.id });
     const price = tokenPrice ?? coin?.market_data?.token_price_usd ?? token.price;
+    // `token_price_usd` arrives as a string from /v2/token/single_token.
+    const usdPrice = price === undefined ? undefined : Number(price);
+    const displayCurrency = useDisplayCurrencyStore.use.currency();
 
     const tokenPageUrl = resolveTokenPageUrl({
         identity: token.id || address || token.symbol,
@@ -278,6 +282,8 @@ export const TokenMarketData = memo(function TokenMarketData({
             empty={invalidData}
             error={isError}
             price={formatPrice(price) ?? '-'}
+            usd={usdPrice}
+            currency={displayCurrency === 'auto' ? undefined : displayCurrency}
             changePercent={typeof change24h === 'number' ? change24h : undefined}
             priceTrend={priceTrend}
             range={currentRange.id}

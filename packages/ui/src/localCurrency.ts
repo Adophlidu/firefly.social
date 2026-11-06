@@ -7,7 +7,8 @@ export type LocalCurrencyType =
     | CurrencyType.CNY
     | CurrencyType.HKD
     | CurrencyType.JPY
-    | CurrencyType.EUR;
+    | CurrencyType.EUR
+    | CurrencyType.KRW;
 
 const EUROZONE = new Set([
     'AT',
@@ -36,13 +37,15 @@ function regionCurrency(region: string | undefined): LocalCurrencyType {
     if (region === 'CN') return CurrencyType.CNY;
     if (region === 'HK') return CurrencyType.HKD;
     if (region === 'JP') return CurrencyType.JPY;
+    if (region === 'KR') return CurrencyType.KRW;
     if (region && EUROZONE.has(region)) return CurrencyType.EUR;
     return CurrencyType.USD;
 }
 
-/** The reader's currency from a BCP 47 language tag (`navigator.language`); USD when unknown. */
+/** The reader's currency from a BCP 47 language tag (the UI locale); USD when unknown. */
 export function resolveLocalCurrency(language: string | undefined): LocalCurrencyType {
     if (!language) return CurrencyType.USD;
+
     try {
         return regionCurrency(new Intl.Locale(language).maximize().region);
     } catch {
@@ -52,6 +55,7 @@ export function resolveLocalCurrency(language: string | undefined): LocalCurrenc
 
 function currencySymbol(currency: LocalCurrencyType, locale: string): string {
     if (currency === CurrencyType.USD) return '$';
+
     try {
         const parts = new Intl.NumberFormat(locale, {
             style: 'currency',
@@ -86,6 +90,7 @@ export function formatLocalAmount(
     const value = usd * rate;
     const symbol = currencySymbol(currency, locale);
     if (compact) return formatMarketCap(value, digits, symbol);
-    const zeroDecimals = currency === CurrencyType.JPY && Math.abs(value) >= 1;
+    // JPY and KRW have no minor unit in everyday use.
+    const zeroDecimals = (currency === CurrencyType.JPY || currency === CurrencyType.KRW) && Math.abs(value) >= 1;
     return `${symbol}${formatPrice(value, zeroDecimals ? 0 : undefined) ?? '-'}`;
 }

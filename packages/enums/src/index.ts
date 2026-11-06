@@ -43,6 +43,7 @@ export enum CurrencyType {
     HKD = 'hkd',
     JPY = 'jpy',
     EUR = 'eur',
+    KRW = 'krw',
 }
 
 // --- Platform & source ---

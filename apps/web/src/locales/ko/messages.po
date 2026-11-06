@@ -914,6 +914,9 @@ msgstr "이미 대기자 명단에 등록되어 있습니다."
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth가 회원님에게 100 USDC를 팁으로 보냈습니다"
 
+msgid "Choose the currency used for amounts across Firefly."
+msgstr "Firefly에서 금액에 사용되는 통화를 선택하세요."
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 인증이 거부되었습니다."
 
@@ -3935,6 +3938,9 @@ msgstr "Firefly 계정 삭제"
 msgid "Estimated network fee"
 msgstr "예상 네트워크 수수료"
 
+msgid "US Dollar (USD)"
+msgstr "미국 달러 (USD)"
+
 msgid "Couldn’t load this article"
 msgstr "이 글을 불러올 수 없습니다"
 
@@ -4147,6 +4153,9 @@ msgstr "30일"
 
 msgid "Are you sure you want to report this post?"
 msgstr "이 게시물을 신고하시겠습니까?"
+
+msgid "Auto (follow language)"
+msgstr "자동 (언어 따르기)"
 
 msgid "Copy link to profile"
 msgstr "프로필 링크 복사"
@@ -4668,6 +4677,9 @@ msgstr "제한: <0>하루 {0}게시물</0>, {1}분 간격(게시물, 답글, 인
 
 msgid "Enter Number of Winners"
 msgstr "수령자 수 입력"
+
+msgid "Hong Kong Dollar (HKD)"
+msgstr "홍콩 달러 (HKD)"
 
 msgid "Please enter your 2FA confirmation code"
 msgstr "2FA 확인 코드를 입력하세요"
@@ -5744,6 +5756,12 @@ msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 거래량"
+
+msgid "Korean Won (KRW)"
+msgstr "한국 원화 (KRW)"
+
+msgid "Currency"
+msgstr "통화"
 
 msgid "Custom amount is required for this token"
 msgstr "이 토큰에는 사용자 지정 금액이 필요합니다"
@@ -7842,6 +7860,9 @@ msgstr "로딩 중"
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 유동성"
 
+msgid "Japanese Yen (JPY)"
+msgstr "일본 엔화 (JPY)"
+
 msgid "Transaction completed!"
 msgstr "거래가 완료되었습니다!"
 
@@ -7933,6 +7954,9 @@ msgstr "<0>Firefly 모바일 앱</0><1/>으로 QR 코드를 스캔하여 앱에�
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "{1}에서 <0>@{0}</0>에게 답글"
 
+msgid "Chinese Yuan (CNY)"
+msgstr "위안화 (CNY)"
+
 msgid "Share"
 msgstr "공유"
 
@@ -7947,6 +7971,9 @@ msgstr "<0>설정 > 콘텐츠 환경설정</0>에서 언제든지 다시 켤 수
 
 msgid "The reduce-only order would increase the position."
 msgstr "리듀스온리 주문이 포지션을 증가시킵니다."
+
+msgid "Euro (EUR)"
+msgstr "유로 (EUR)"
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "주문 체결: {side} {amount} {coin}"

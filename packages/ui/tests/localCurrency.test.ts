@@ -9,14 +9,21 @@ describe('resolveLocalCurrency', () => {
         expect(resolveLocalCurrency('zh-CN')).toBe(CurrencyType.CNY);
         expect(resolveLocalCurrency('zh-HK')).toBe(CurrencyType.HKD);
         expect(resolveLocalCurrency('ja')).toBe(CurrencyType.JPY);
+        expect(resolveLocalCurrency('ko')).toBe(CurrencyType.KRW);
         expect(resolveLocalCurrency('de-DE')).toBe(CurrencyType.EUR);
         expect(resolveLocalCurrency('fr')).toBe(CurrencyType.EUR);
+    });
+
+    it('maps the UI locales Firefly ships to a currency', () => {
+        expect(resolveLocalCurrency('zh-Hans')).toBe(CurrencyType.CNY);
+        expect(resolveLocalCurrency('ko')).toBe(CurrencyType.KRW);
     });
 
     it('falls back to USD for other regions and bad input', () => {
         expect(resolveLocalCurrency('en-US')).toBe(CurrencyType.USD);
         expect(resolveLocalCurrency('en-GB')).toBe(CurrencyType.USD);
         expect(resolveLocalCurrency('zh-TW')).toBe(CurrencyType.USD);
+        expect(resolveLocalCurrency('zh-Hant')).toBe(CurrencyType.USD);
         expect(resolveLocalCurrency(undefined)).toBe(CurrencyType.USD);
         expect(resolveLocalCurrency('not a tag!')).toBe(CurrencyType.USD);
     });
@@ -39,17 +46,23 @@ describe('formatLocalAmount', () => {
         ).toBe('HK$15.6M');
     });
 
-    it('drops JPY decimals above one yen', () => {
+    it('drops JPY and KRW decimals above one unit', () => {
         expect(formatLocalAmount(10.5, { currency: CurrencyType.JPY, rate: 150.3, locale: 'ja' })).toBe('￥1,578');
+        expect(formatLocalAmount(10.5, { currency: CurrencyType.KRW, rate: 1_400, locale: 'ko' })).toBe('₩14,700');
     });
 });
 
 describe('parseUsdRates', () => {
     it('turns BTC-based rates into units per USD', () => {
         const rates = parseUsdRates({
-            rates: { usd: { value: 100_000 }, cny: { value: 710_000 }, eur: { value: 'x' } },
+            rates: {
+                usd: { value: 100_000 },
+                cny: { value: 710_000 },
+                krw: { value: 140_000_000 },
+                eur: { value: 'x' },
+            },
         });
-        expect(rates).toEqual({ cny: 7.1 });
+        expect(rates).toEqual({ cny: 7.1, krw: 1_400 });
     });
 
     it('returns nothing without a USD entry', () => {

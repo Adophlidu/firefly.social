@@ -1,7 +1,7 @@
 'use client';
 
 import type { ThemeMode } from '@dimensiondev/enums';
-import { Locale } from '@dimensiondev/enums';
+import { CurrencyType, Locale } from '@dimensiondev/enums';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ThemeOptionCard, type ThemeOptionVariant } from '@dimensiondev/ui/ThemeOptionCard';
@@ -15,6 +15,7 @@ import { SettingsSection } from '#/app/[locale]/(settings)/components/Section.js
 import { useLocale } from '#/hooks/useLocale.js';
 import { supportedLocales } from '#/i18n/core.js';
 import { logger } from '#/libs/Logger.js';
+import { type DisplayCurrencyPreference, useDisplayCurrencyStore } from '#/store/useDisplayCurrencyStore.js';
 import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 
 function GroupHeader({ title, description }: { title: ReactNode; description: ReactNode }) {
@@ -26,9 +27,21 @@ function GroupHeader({ title, description }: { title: ReactNode; description: Re
     );
 }
 
+const CURRENCY_OPTIONS: Array<{ value: DisplayCurrencyPreference; label: ReactNode }> = [
+    { value: 'auto', label: <Trans>Auto (follow language)</Trans> },
+    { value: CurrencyType.USD, label: <Trans>US Dollar (USD)</Trans> },
+    { value: CurrencyType.EUR, label: <Trans>Euro (EUR)</Trans> },
+    { value: CurrencyType.CNY, label: <Trans>Chinese Yuan (CNY)</Trans> },
+    { value: CurrencyType.HKD, label: <Trans>Hong Kong Dollar (HKD)</Trans> },
+    { value: CurrencyType.JPY, label: <Trans>Japanese Yen (JPY)</Trans> },
+    { value: CurrencyType.KRW, label: <Trans>Korean Won (KRW)</Trans> },
+];
+
 export default function General() {
     const setThemeMode = useThemeModeStore.use.setThemeMode();
     const mode = useThemeModeStore.use.themeMode();
+    const setDisplayCurrency = useDisplayCurrencyStore.use.setDisplayCurrency();
+    const displayCurrency = useDisplayCurrencyStore.use.currency();
     const locale = useLocale();
 
     return (
@@ -86,6 +99,38 @@ export default function General() {
                                     }}
                                 >
                                     <span className="truncate">{supportedLocales[option.value]}</span>
+                                    {selected ? (
+                                        <CheckIcon className="shrink-0 text-highlight" width={20} height={20} />
+                                    ) : null}
+                                </ClickableButton>
+                            );
+                        })}
+                    </div>
+                </section>
+
+                <section className="flex flex-col gap-4">
+                    <GroupHeader
+                        title={<Trans>Currency</Trans>}
+                        description={<Trans>Choose the currency used for amounts across Firefly.</Trans>}
+                    />
+                    <div
+                        role="radiogroup"
+                        className="flex flex-col divide-y divide-line overflow-hidden rounded-xl border border-line"
+                    >
+                        {CURRENCY_OPTIONS.map((option) => {
+                            const selected = option.value === displayCurrency;
+                            return (
+                                <ClickableButton
+                                    key={option.value}
+                                    role="radio"
+                                    aria-checked={selected}
+                                    className={cn(
+                                        'flex h-12 items-center justify-between gap-3 px-4 text-left text-medium leading-[18px] text-main transition-colors hover:bg-bg',
+                                        selected ? 'font-bold' : 'font-normal',
+                                    )}
+                                    onClick={() => setDisplayCurrency(option.value)}
+                                >
+                                    <span className="truncate">{option.label}</span>
                                     {selected ? (
                                         <CheckIcon className="shrink-0 text-highlight" width={20} height={20} />
                                     ) : null}

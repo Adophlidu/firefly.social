@@ -26,10 +26,17 @@ export function parseUsdRates(body: unknown): UsdRates {
     const usd = valueOf(CurrencyType.USD);
     if (!usd) return {};
     const result: UsdRates = {};
-    for (const currency of [CurrencyType.CNY, CurrencyType.HKD, CurrencyType.JPY, CurrencyType.EUR] as const) {
+    for (const currency of [
+        CurrencyType.CNY,
+        CurrencyType.HKD,
+        CurrencyType.JPY,
+        CurrencyType.EUR,
+        CurrencyType.KRW,
+    ] as const) {
         const value = valueOf(currency);
         if (value) result[currency] = value / usd;
     }
+
     return result;
 }
 

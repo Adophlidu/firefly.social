@@ -921,6 +921,9 @@ msgstr "Ya estás en la lista de espera."
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth te dio 100 USDC"
 
+msgid "Choose the currency used for amounts across Firefly."
+msgstr "Elige la moneda que se usa para los importes en Firefly."
+
 msgid "{displayName} authorization declined."
 msgstr "Autorización de {displayName} rechazada."
 
@@ -3960,6 +3963,9 @@ msgstr "Eliminar cuenta de Firefly"
 msgid "Estimated network fee"
 msgstr "Tarifa de red estimada"
 
+msgid "US Dollar (USD)"
+msgstr "Dólar estadounidense (USD)"
+
 msgid "Couldn’t load this article"
 msgstr "No se pudo cargar este artículo"
 
@@ -4173,6 +4179,9 @@ msgstr "30D"
 
 msgid "Are you sure you want to report this post?"
 msgstr "¿Está seguro de que desea denunciar esta publicación?"
+
+msgid "Auto (follow language)"
+msgstr "Automático (según el idioma)"
 
 msgid "Copy link to profile"
 msgstr "Copiar enlace al perfil"
@@ -4697,6 +4706,9 @@ msgstr "Límites: <0>{0} publicaciones/día</0> con intervalos de {1} minutos (s
 
 msgid "Enter Number of Winners"
 msgstr "Ingrese el número de ganadores"
+
+msgid "Hong Kong Dollar (HKD)"
+msgstr "Dólar de Hong Kong (HKD)"
 
 msgid "Please enter your 2FA confirmation code"
 msgstr "Por favor, introduzca su código de confirmación 2FA"
@@ -5782,6 +5794,12 @@ msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} vol."
+
+msgid "Korean Won (KRW)"
+msgstr "Won coreano (KRW)"
+
+msgid "Currency"
+msgstr "Moneda"
 
 msgid "Custom amount is required for this token"
 msgstr "Se requiere una cantidad personalizada para este token"
@@ -7885,6 +7903,9 @@ msgstr "Cargando"
 msgid "Uniswap V3 Liquidity"
 msgstr "Liquidez Uniswap V3"
 
+msgid "Japanese Yen (JPY)"
+msgstr "Yen japonés (JPY)"
+
 msgid "Transaction completed!"
 msgstr "Transacción completada!"
 
@@ -7977,6 +7998,9 @@ msgstr "Escanea el código QR con la <0>aplicación móvil Firefly</0><1/>para i
 msgid "Replying to <0>@{0}</0> on {1}"
 msgstr "Respondiendo a <0>@{0}</0> en {1}"
 
+msgid "Chinese Yuan (CNY)"
+msgstr "Yuan chino (CNY)"
+
 msgid "Share"
 msgstr "Compartir"
 
@@ -7991,6 +8015,9 @@ msgstr "Puedes volver a activarlo en cualquier momento en <0>Configuración > Pr
 
 msgid "The reduce-only order would increase the position."
 msgstr "La orden de solo reducción aumentaría la posición."
+
+msgid "Euro (EUR)"
+msgstr "Euro (EUR)"
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "Orden ejecutada: {side} {amount} {coin}"
