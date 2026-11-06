@@ -89,6 +89,16 @@ export const ChatHeader = memo(function ChatHeader({
             <div className="ml-auto flex shrink-0 items-center gap-3">
                 {thread.isReadOnly ? null : (
                     <IconButton
+                        icon={ShareIcon}
+                        label={t`Share`}
+                        className="text-main"
+                        loading={thread.isShareLoading}
+                        disabled={!thread.canShare || thread.isShareBusy}
+                        onClick={thread.onShare}
+                    />
+                )}
+                {thread.isReadOnly ? null : (
+                    <IconButton
                         icon={BookmarkIcon}
                         label={thread.isBookmarked ? t`Remove bookmark` : t`Bookmark`}
                         className="text-main"
@@ -98,18 +108,8 @@ export const ChatHeader = memo(function ChatHeader({
                         onClick={thread.onToggleBookmark}
                     />
                 )}
-                {thread.isReadOnly ? null : (
-                    <IconButton
-                        icon={ShareIcon}
-                        label={t`Share`}
-                        className="text-main"
-                        loading={thread.isShareLoading}
-                        disabled={!thread.canShare || thread.isShareBusy}
-                        onClick={thread.onShare}
-                    />
-                )}
-                <IconButton icon={EditSquareIcon} label={t`New chat`} className="text-main" onClick={onNewChat} />
                 <IconButton icon={ClockIcon} label={t`History`} className="text-main" onClick={onOpenHistory} />
+                <IconButton icon={EditSquareIcon} label={t`New chat`} className="text-main" onClick={onNewChat} />
                 <MoreActionMenu
                     tooltip={t`More`}
                     buttonClassName="size-8 justify-center rounded-lg text-main hover:bg-lightBg"
