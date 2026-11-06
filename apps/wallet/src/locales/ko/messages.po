@@ -462,9 +462,6 @@ msgstr "예측 지갑 결제"
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "다음 동부시간 오전 12시에 만료됩니다({dayEtDateText})."
 
-msgid "Insufficient Margin"
-msgstr "마진 부족"
-
 msgid "with"
 msgstr "사용"
 
@@ -633,6 +630,9 @@ msgstr "주문하기"
 
 msgid "available"
 msgstr "사용 가능"
+
+msgid "Waiting for funds…"
+msgstr "입금 대기 중…"
 
 msgid "The withdrawn funds have not arrived in your wallet yet."
 msgstr "인출한 자금이 아직 지갑에 도착하지 않았습니다."
@@ -987,6 +987,9 @@ msgstr "보기"
 msgid "Review signature request"
 msgstr "서명 요청 검토"
 
+msgid "Deposit to trade"
+msgstr "입금하고 거래하기"
+
 msgid "Same-stock tokens"
 msgstr "동일 종목 토큰"
 
@@ -1238,6 +1241,10 @@ msgstr "{betText} • 수익 <0>{wonText}({pctText})</0>"
 msgid "With <0>{0}</0>"
 msgstr "<0>{0}</0> 사용"
 
+#. placeholder {0}: formatPerpsUsdValue(marginShortfall)
+msgid "You need {0} more to place this order."
+msgstr "이 주문을 하려면 {0}이(가) 더 필요합니다."
+
 msgid "Some token data could not be loaded."
 msgstr "일부 토큰 데이터를 불러오지 못했습니다."
 
@@ -1407,6 +1414,9 @@ msgstr "클립보드를 읽지 못했습니다."
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0} ({receiveUsd})"
 msgstr "{receiveTokenText} {0} ({receiveUsd})"
+
+msgid "Deposit first to change leverage or margin mode."
+msgstr "레버리지나 마진 모드를 변경하려면 먼저 입금하세요."
 
 msgid "Sent Failed"
 msgstr "전송 실패"

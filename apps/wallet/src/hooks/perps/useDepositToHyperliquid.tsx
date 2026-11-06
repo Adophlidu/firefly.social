@@ -1,4 +1,5 @@
 import { SwapAccessPath } from '@dimensiondev/enums';
+import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { isSolanaChain } from '@dimensiondev/web3/chains/isSolanaChain';
 import { isLessThan } from '@dimensiondev/web3/numbers';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
@@ -21,6 +22,7 @@ import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/hel
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
+import { markPerpsOrderDraftDeposited } from '#/helpers/perpsOrderDraft.js';
 import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
 import { clampAmountToDelivered } from '#/helpers/transfer/clampAmountToDelivered.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
@@ -134,7 +136,9 @@ export function useDepositToHyperliquid({
                 queryClient.invalidateQueries({ queryKey: ['multi-chain-token'] }),
             ]);
             closeSnackbar(toastId);
-            await publishPerpsMutation('deposit', 'success');
+            // Started from the order form: stay open so comeback lands on the restored form (#11604).
+            const returnsToOrderForm = !successPath && markPerpsOrderDraftDeposited();
+            await publishPerpsMutation('deposit', 'success', { keepWalletOpen: returnsToOrderForm });
             if (successPath) {
                 if (!compositeLegB) {
                     enqueueSuccessMessage(<Trans>Transfer submitted. Funds will appear on Hyperliquid shortly.</Trans>);
@@ -142,8 +146,9 @@ export function useDepositToHyperliquid({
                 }
                 return;
             }
-            const didCloseWallet = await closeFireflyWallet();
-            if (!didCloseWallet) {
+            const didCloseWallet = !returnsToOrderForm && (await closeFireflyWallet());
+            // In the iframe the host announces the deposit it was told about above.
+            if (!didCloseWallet && !(returnsToOrderForm && isRunningInIframe())) {
                 enqueueSuccessMessage(<Trans>Deposit submitted. Funds will appear on Hyperliquid shortly.</Trans>);
             }
             comeback();

@@ -462,9 +462,6 @@ msgstr "Pago con billetera de predicciones"
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "La orden caduca a la próxima medianoche ET ({dayEtDateText} ET)."
 
-msgid "Insufficient Margin"
-msgstr "Margen insuficiente"
-
 msgid "with"
 msgstr "con"
 
@@ -633,6 +630,9 @@ msgstr "Realizar orden"
 
 msgid "available"
 msgstr "disponible"
+
+msgid "Waiting for funds…"
+msgstr "Esperando los fondos…"
 
 msgid "The withdrawn funds have not arrived in your wallet yet."
 msgstr "Los fondos retirados aún no han llegado a su cartera."
@@ -988,6 +988,9 @@ msgstr "Ver"
 msgid "Review signature request"
 msgstr "Revisar solicitud de firma"
 
+msgid "Deposit to trade"
+msgstr "Deposita para operar"
+
 msgid "Same-stock tokens"
 msgstr "Tokens de la misma acción"
 
@@ -1239,6 +1242,10 @@ msgstr "{betText} • Ganó <0>{wonText}({pctText})</0>"
 msgid "With <0>{0}</0>"
 msgstr "Con <0>{0}</0>"
 
+#. placeholder {0}: formatPerpsUsdValue(marginShortfall)
+msgid "You need {0} more to place this order."
+msgstr "Necesitas {0} más para colocar esta orden."
+
 msgid "Some token data could not be loaded."
 msgstr "No se pudieron cargar algunos datos del token."
 
@@ -1408,6 +1415,9 @@ msgstr "No se pudo leer el portapapeles."
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0} ({receiveUsd})"
 msgstr "{receiveTokenText} {0} ({receiveUsd})"
+
+msgid "Deposit first to change leverage or margin mode."
+msgstr "Deposita primero para cambiar el apalancamiento o el modo de margen."
 
 msgid "Sent Failed"
 msgstr "Error al enviar"

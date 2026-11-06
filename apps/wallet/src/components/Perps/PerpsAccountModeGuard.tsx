@@ -44,10 +44,13 @@ const EMPTY_ADDRESS = '0x0000000000000000000000000000000000000000';
 
 interface Props extends PropsWithChildren {
     allowAccessWithoutUnified?: boolean;
+    /** Render the children for an unfunded account instead of the funding guide; they gate on funds themselves. */
+    allowUnfunded?: boolean;
 }
 
 export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     allowAccessWithoutUnified = false,
+    allowUnfunded = false,
     children,
 }: Props) {
     const client = usePerpsClient();
@@ -300,6 +303,7 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     }
 
     if (requirement === 'needs-funding') {
+        if (allowUnfunded) return children;
         return <PerpsFundingGuide onBack={handleBackToWallet} onFund={handleFundPerps} />;
     }
 

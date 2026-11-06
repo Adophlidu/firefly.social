@@ -462,9 +462,6 @@ msgstr "Predict Wallet Pay"
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 
-msgid "Insufficient Margin"
-msgstr "Insufficient Margin"
-
 msgid "with"
 msgstr "with"
 
@@ -633,6 +630,9 @@ msgstr "Place Order"
 
 msgid "available"
 msgstr "available"
+
+msgid "Waiting for funds…"
+msgstr "Waiting for funds…"
 
 msgid "The withdrawn funds have not arrived in your wallet yet."
 msgstr "The withdrawn funds have not arrived in your wallet yet."
@@ -988,6 +988,9 @@ msgstr "View"
 msgid "Review signature request"
 msgstr "Review signature request"
 
+msgid "Deposit to trade"
+msgstr "Deposit to trade"
+
 msgid "Same-stock tokens"
 msgstr "Same-stock tokens"
 
@@ -1239,6 +1242,10 @@ msgstr "{betText} • Won <0>{wonText}({pctText})</0>"
 msgid "With <0>{0}</0>"
 msgstr "With <0>{0}</0>"
 
+#. placeholder {0}: formatPerpsUsdValue(marginShortfall)
+msgid "You need {0} more to place this order."
+msgstr "You need {0} more to place this order."
+
 msgid "Some token data could not be loaded."
 msgstr "Some token data could not be loaded."
 
@@ -1408,6 +1415,9 @@ msgstr "Failed to read clipboard."
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0} ({receiveUsd})"
 msgstr "{receiveTokenText} {0} ({receiveUsd})"
+
+msgid "Deposit first to change leverage or margin mode."
+msgstr "Deposit first to change leverage or margin mode."
 
 msgid "Sent Failed"
 msgstr "Sent Failed"

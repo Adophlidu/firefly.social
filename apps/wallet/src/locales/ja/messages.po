@@ -462,9 +462,6 @@ msgstr "予測ウォレット支払い"
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "次の東部時間午前 0 時に期限切れになります({dayEtDateText})。"
 
-msgid "Insufficient Margin"
-msgstr "証拠金不足"
-
 msgid "with"
 msgstr "で"
 
@@ -633,6 +630,9 @@ msgstr "注文する"
 
 msgid "available"
 msgstr "利用可能"
+
+msgid "Waiting for funds…"
+msgstr "入金を待っています…"
 
 msgid "The withdrawn funds have not arrived in your wallet yet."
 msgstr "出金した資金はまだウォレットに到着していません。"
@@ -987,6 +987,9 @@ msgstr "表示"
 msgid "Review signature request"
 msgstr "署名リクエストを確認"
 
+msgid "Deposit to trade"
+msgstr "入金して取引"
+
 msgid "Same-stock tokens"
 msgstr "同一銘柄のトークン"
 
@@ -1238,6 +1241,10 @@ msgstr "{betText} • 勝利 <0>{wonText}({pctText})</0>"
 msgid "With <0>{0}</0>"
 msgstr "<0>{0}</0> で"
 
+#. placeholder {0}: formatPerpsUsdValue(marginShortfall)
+msgid "You need {0} more to place this order."
+msgstr "この注文にはあと {0} 必要です。"
+
 msgid "Some token data could not be loaded."
 msgstr "一部のトークンデータを読み込めませんでした。"
 
@@ -1407,6 +1414,9 @@ msgstr "クリップボードの読み取りに失敗しました。"
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0} ({receiveUsd})"
 msgstr "{receiveTokenText} {0}（{receiveUsd}）"
+
+msgid "Deposit first to change leverage or margin mode."
+msgstr "レバレッジまたは証拠金モードを変更するには、先に入金してください。"
 
 msgid "Sent Failed"
 msgstr "送信に失敗しました"

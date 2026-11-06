@@ -1,6 +1,11 @@
 import { parseMinOrderValueError } from '@dimensiondev/perps-core';
 import { t } from '@lingui/core/macro';
 
+/** Hyperliquid's answer to any exchange action from an address that has never been funded. */
+export function isPerpsAccountMissingError(message?: string) {
+    return !!message && /^User or API Wallet \S+ does not exist/u.test(message);
+}
+
 export function resolvePerpsOrderErrorMessage(message: string) {
     const minimumOrderValue = parseMinOrderValueError(message);
     if (minimumOrderValue) return t`Minimum order value is ${minimumOrderValue} USDC.`;

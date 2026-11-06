@@ -1,8 +1,24 @@
 import { i18n } from '@lingui/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { resolvePerpsOrderErrorMessage } from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
+import {
+    isPerpsAccountMissingError,
+    resolvePerpsOrderErrorMessage,
+} from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
 import { messages as zhHansMessages } from '#/locales/zh-Hans/messages.js';
+
+describe('isPerpsAccountMissingError', () => {
+    it('recognizes the rejection for an address that was never funded', () => {
+        expect(
+            isPerpsAccountMissingError('User or API Wallet 0xba128ae52e38b8144c51122ee9f3e6bf981de75d does not exist.'),
+        ).toBe(true);
+    });
+
+    it('ignores other failures', () => {
+        expect(isPerpsAccountMissingError('Cannot switch leverage type with open position.')).toBe(false);
+        expect(isPerpsAccountMissingError(undefined)).toBe(false);
+    });
+});
 
 describe('resolvePerpsOrderErrorMessage', () => {
     beforeEach(() => i18n.loadAndActivate({ locale: 'en', messages: {} }));

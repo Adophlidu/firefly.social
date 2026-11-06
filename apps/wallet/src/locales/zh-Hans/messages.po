@@ -462,9 +462,6 @@ msgstr "预测钱包支付"
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "订单将在下一个美东时间午夜 12 点到期({dayEtDateText})。"
 
-msgid "Insufficient Margin"
-msgstr "保证金不足"
-
 msgid "with"
 msgstr "与"
 
@@ -633,6 +630,9 @@ msgstr "下单"
 
 msgid "available"
 msgstr "可用"
+
+msgid "Waiting for funds…"
+msgstr "正在等待资金到账…"
 
 msgid "The withdrawn funds have not arrived in your wallet yet."
 msgstr "提现的资金尚未到达您的钱包。"
@@ -987,6 +987,9 @@ msgstr "查看"
 msgid "Review signature request"
 msgstr "审核签名请求"
 
+msgid "Deposit to trade"
+msgstr "充值后交易"
+
 msgid "Same-stock tokens"
 msgstr "同一股票的代币"
 
@@ -1238,6 +1241,10 @@ msgstr "{betText} • 盈利 <0>{wonText}({pctText})</0>"
 msgid "With <0>{0}</0>"
 msgstr "使用 <0>{0}</0>"
 
+#. placeholder {0}: formatPerpsUsdValue(marginShortfall)
+msgid "You need {0} more to place this order."
+msgstr "还差 {0} 才能下这笔订单。"
+
 msgid "Some token data could not be loaded."
 msgstr "部分代币数据无法加载。"
 
@@ -1407,6 +1414,9 @@ msgstr "读取剪贴板失败。"
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0} ({receiveUsd})"
 msgstr "{receiveTokenText} {0}（{receiveUsd}）"
+
+msgid "Deposit first to change leverage or margin mode."
+msgstr "请先充值，再修改杠杆或保证金模式。"
 
 msgid "Sent Failed"
 msgstr "发送失败"

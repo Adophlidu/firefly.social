@@ -47,7 +47,10 @@ import { isPerpsReduceOnlyOrderTooLarge } from '#/components/Perps/isPerpsReduce
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '#/components/Perps/orderLiquidationPrice.js';
 import { getPerpsDirectionalAvailableMargin } from '#/components/Perps/perpsAvailableMargin.js';
 import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
-import { resolvePerpsOrderErrorMessage } from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
+import {
+    isPerpsAccountMissingError,
+    resolvePerpsOrderErrorMessage,
+} from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
 import { resolvePerpsOrderOutcome } from '#/components/Perps/resolvePerpsOrderOutcome.js';
 import { resolvePerpsPriceInput } from '#/components/Perps/resolvePerpsPriceInput.js';
 import { usePerpsAccountValueStream } from '#/components/Perps/usePerpsAccountValueStream.js';
@@ -64,6 +67,14 @@ import {
     publishPerpsMutation,
     publishPerpsMutationStarted,
 } from '#/helpers/perpsMutation.js';
+import {
+    clearPerpsOrderDraft,
+    getPerpsDepositWaitDeadline,
+    getPerpsMarginShortfall,
+    markPerpsOrderDraftReturned,
+    readPerpsOrderDraft,
+    savePerpsOrderDraft,
+} from '#/helpers/perpsOrderDraft.js';
 import {
     capturePerpsWalletEvent,
     capturePerpsWalletEventAndWait,
@@ -114,22 +125,45 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const coinDisplayName = toPerpsCoinDisplayName(rawCoin);
     const [marginMode, setMarginMode] = useState<MarginMode>('isolated');
     const [leverage, setLeverage] = useState(() => getDefaultLeverage(coinInfo?.maxLeverage));
-    const [sizeUnit, setSizeUnit] = useState<'USDC' | 'coin'>('USDC');
+    // The form as it was before the user left to deposit (#11604), for this opening only: a new intent
+    // from the host has a new openId and must not inherit it. Cleared once an order is placed; not on
+    // mount, since the account switch after a first deposit can mount this page more than once.
+    const draft = useMemo(() => readPerpsOrderDraft({ coin, openId }), [coin, openId]);
+    const [sizeUnit, setSizeUnit] = useState<'USDC' | 'coin'>(draft?.sizeUnit ?? 'USDC');
     const [showUnitMenu, setShowUnitMenu] = useState(false);
-    const [sizeInput, setSizeInput] = useState('');
-    const [sizePercentage, setSizePercentage] = useState(0);
+    const [sizeInput, setSizeInput] = useState(draft?.sizeInput ?? '');
+    const [sizePercentage, setSizePercentage] = useState(draft?.sizePercentage ?? 0);
     const { direction, limitPrice, orderType, setDirection, setLimitPrice, setOrderType } = usePerpsOrderIntentState({
-        direction: initialDirection,
-        initialLimitPrice,
-        orderType: initialOrderType,
+        direction: draft?.direction ?? initialDirection,
+        initialLimitPrice: draft?.limitPrice || initialLimitPrice,
+        orderType: draft?.orderType ?? initialOrderType,
         requestId,
     });
-    const [reduceOnly, setReduceOnly] = useState(false);
-    const [hasTpSl, setHasTpSl] = useState(false);
+    const [reduceOnly, setReduceOnly] = useState(draft?.reduceOnly ?? false);
+    const [hasTpSl, setHasTpSl] = useState(draft?.hasTpSl ?? false);
     const [sheet, setSheet] = useState<Sheet>(null);
+    const [depositWaitOver, setDepositWaitOver] = useState(false);
     const [isFavorite, setIsFavorite] = useState(favorite);
     const handleClose = () => navigate({ to: '/perps', replace: true });
     const handleOpenDeposit = async () => {
+        // Keeps what the user set here for when they return from the deposit.
+        savePerpsOrderDraft(
+            { coin, openId },
+            {
+                direction,
+                sizeInput,
+                sizeUnit,
+                sizePercentage,
+                orderType,
+                limitPrice,
+                reduceOnly,
+                hasTpSl,
+                takeProfitPrice: tpField.priceDisplay,
+                stopLossPrice: slField.priceDisplay,
+                tpSlMethod: tpField.method,
+            },
+            available,
+        );
         try {
             if (perpsAddress) {
                 await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_ADD_FUNDS_OPEN_SUCCESS, {
@@ -145,6 +179,10 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         ...perpsAccountQueryOptions(client, queryAddress, dex),
         enabled: Boolean(perpsAddress && dex !== undefined),
     });
+
+    useEffect(() => {
+        markPerpsOrderDraftReturned();
+    }, []);
 
     useEffect(() => {
         setIsFavorite(favorite);
@@ -192,8 +230,18 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         size,
         szDecimals: coinInfo?.szDecimals,
     };
-    const tpField = useTpSlField({ ...tpSlContext, isTp: true });
-    const slField = useTpSlField({ ...tpSlContext, isTp: false });
+    const tpField = useTpSlField({
+        ...tpSlContext,
+        isTp: true,
+        initialMethod: draft?.tpSlMethod,
+        initialPrice: draft?.takeProfitPrice,
+    });
+    const slField = useTpSlField({
+        ...tpSlContext,
+        isTp: false,
+        initialMethod: draft?.tpSlMethod,
+        initialPrice: draft?.stopLossPrice,
+    });
     const toggleTpSlMethod = () => {
         tpField.toggleMethod();
         slField.toggleMethod();
@@ -246,6 +294,15 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     }, [activeAssetData, coinInfo]);
 
     useEffect(() => {
+        if (draft?.depositedAt === undefined) return;
+        const timer = setTimeout(
+            () => setDepositWaitOver(true),
+            Math.max(0, getPerpsDepositWaitDeadline(draft.depositedAt) - Date.now()),
+        );
+        return () => clearTimeout(timer);
+    }, [draft?.depositedAt]);
+
+    useEffect(() => {
         if (telemetryMaxLeverage === undefined || !perpsAddress) return;
         capturePerpsWalletEvent(
             direction === 'buy'
@@ -285,6 +342,12 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         },
         onError(error) {
             const rawMessage = error instanceof Error ? error.message : undefined;
+            if (isPerpsAccountMissingError(rawMessage)) {
+                // Hyperliquid only knows an address after its first deposit; the account defaults apply until then.
+                setSheet(null);
+                enqueueErrorMessage(<Trans>Deposit first to change leverage or margin mode.</Trans>);
+                return;
+            }
             enqueueErrorMessage(
                 isOpenPositionMarginError(rawMessage) ? (
                     <Trans>Margin mode cannot be changed while a position is open.</Trans>
@@ -439,6 +502,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 };
             }),
         async onSuccess({ response, orderNotifications }, _variables, context) {
+            clearPerpsOrderDraft();
             setSizeInput('');
             setSizePercentage(0);
             await publishPerpsMutation('place-order', 'success', {
@@ -467,7 +531,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     });
 
     const handlePercentage = (percentage: number) => {
-        if (!coinInfo) return;
+        if (!coinInfo || !hasAvailableBalance) return;
         setSizePercentage(percentage);
         const enlargedBalance = new BigNumber(available || '0')
             .multipliedBy(leverage)
@@ -546,6 +610,15 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             orderMutation.mutate();
         }
     };
+
+    // Short on funds: the button takes the user to deposit, unless a deposit from this form is still landing.
+    const needsDeposit = !reduceOnly && available !== undefined && (!hasAvailableBalance || hasInsufficientMargin);
+    const isDepositLanding =
+        needsDeposit &&
+        !depositWaitOver &&
+        draft?.depositedAt !== undefined &&
+        !new BigNumber(available).gt(draft.availableBeforeDeposit ?? '0');
+    const marginShortfall = canCalculateOrderSummary ? getPerpsMarginShortfall(marginRequired, available) : null;
 
     const submitDisabled =
         orderMutation.isPending ||
@@ -783,6 +856,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         label={<Trans>Margin Required</Trans>}
                         value={canCalculateOrderSummary ? formatPerpsUsdValue(marginRequired) : '-'}
                     />
+                    {needsDeposit && !isDepositLanding && marginShortfall && !isBlocked ? (
+                        <p className="text-xs text-second">
+                            <Trans>You need {formatPerpsUsdValue(marginShortfall)} more to place this order.</Trans>
+                        </p>
+                    ) : null}
                     {isBlocked ? (
                         <p role="alert" className="rounded-md bg-dangerBg p-2 text-xs text-danger">
                             <Trans>This feature is currently unavailable in your region.</Trans>
@@ -794,19 +872,23 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             <footer className="shrink-0 bg-primaryBottom px-4 pb-4 pt-2">
                 <button
                     type="button"
-                    disabled={submitDisabled}
+                    disabled={
+                        needsDeposit
+                            ? isDepositLanding || orderMutation.isPending || isGeoblockLoading || isBlocked
+                            : submitDisabled
+                    }
                     className={cn(
                         'h-12 w-full rounded-full text-base font-bold text-white disabled:opacity-40',
                         direction === 'buy' ? 'bg-success' : 'bg-danger',
                     )}
-                    onClick={() => void handleOrderSubmit()}
+                    onClick={() => void (needsDeposit ? handleOpenDeposit() : handleOrderSubmit())}
                 >
                     {orderMutation.isPending ? (
                         <Trans>Submitting…</Trans>
-                    ) : !hasAvailableBalance && !reduceOnly ? (
-                        <Trans>Insufficient Balance</Trans>
-                    ) : hasInsufficientMargin && !reduceOnly ? (
-                        <Trans>Insufficient Margin</Trans>
+                    ) : isDepositLanding ? (
+                        <Trans>Waiting for funds…</Trans>
+                    ) : needsDeposit ? (
+                        <Trans>Deposit to trade</Trans>
                     ) : isReduceOnlyTooLarge ? (
                         <Trans>Reduce Only order is too large.</Trans>
                     ) : (

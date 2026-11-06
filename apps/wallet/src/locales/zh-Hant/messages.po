@@ -462,9 +462,6 @@ msgstr "預測錢包支付"
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "訂單將在下一個美東時間午夜 12 點到期({dayEtDateText})。"
 
-msgid "Insufficient Margin"
-msgstr "保證金不足"
-
 msgid "with"
 msgstr "與"
 
@@ -633,6 +630,9 @@ msgstr "下單"
 
 msgid "available"
 msgstr "可用"
+
+msgid "Waiting for funds…"
+msgstr "正在等待資金到帳…"
 
 msgid "The withdrawn funds have not arrived in your wallet yet."
 msgstr "提現的資金尚未到達您的錢包。"
@@ -987,6 +987,9 @@ msgstr "查看"
 msgid "Review signature request"
 msgstr "審核簽名請求"
 
+msgid "Deposit to trade"
+msgstr "儲值後交易"
+
 msgid "Same-stock tokens"
 msgstr "同一股票的代幣"
 
@@ -1238,6 +1241,10 @@ msgstr "{betText} • 獲利 <0>{wonText}({pctText})</0>"
 msgid "With <0>{0}</0>"
 msgstr "使用 <0>{0}</0>"
 
+#. placeholder {0}: formatPerpsUsdValue(marginShortfall)
+msgid "You need {0} more to place this order."
+msgstr "還差 {0} 才能下這筆訂單。"
+
 msgid "Some token data could not be loaded."
 msgstr "部分代幣資料無法載入。"
 
@@ -1407,6 +1414,9 @@ msgstr "讀取剪貼簿失敗。"
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0} ({receiveUsd})"
 msgstr "{receiveTokenText} {0}（{receiveUsd}）"
+
+msgid "Deposit first to change leverage or margin mode."
+msgstr "請先儲值，再修改槓桿或保證金模式。"
 
 msgid "Sent Failed"
 msgstr "發送失敗"
