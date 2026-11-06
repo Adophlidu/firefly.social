@@ -5,13 +5,13 @@ import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { Locale, type ThemeMode } from '@dimensiondev/enums';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { useInterval } from '@dimensiondev/hooks/useInterval';
-import { AdjustmentsIcon } from '@dimensiondev/icons/AdjustmentsIcon';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { BrainIcon } from '@dimensiondev/icons/BrainIcon';
 import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
 import { GaugeIcon } from '@dimensiondev/icons/GaugeIcon';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { LockIcon } from '@dimensiondev/icons/LockIcon';
+import { PaletteIcon } from '@dimensiondev/icons/PaletteIcon';
 import { RefreshIcon } from '@dimensiondev/icons/RefreshIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
@@ -611,7 +611,7 @@ export const ChatSettingsPage = memo(function ChatSettingsPage({
             label: t`Preferences`,
             items: [
                 { id: 'general', icon: SettingsIcon, label: t`General` },
-                { id: 'appearance', icon: AdjustmentsIcon, label: t`Appearance` },
+                { id: 'appearance', icon: PaletteIcon, label: t`Appearance` },
                 { id: 'usage', icon: GaugeIcon, label: t`Usage` },
                 { id: 'memory', icon: BrainIcon, label: t`Memory` },
                 { id: 'privacy', icon: LockIcon, label: t`Privacy` },

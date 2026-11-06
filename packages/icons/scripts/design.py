@@ -455,6 +455,20 @@ def _():
     return [shape('M20 14.5A8.5 8.5 0 1 1 9.5 4A7 7 0 0 0 20 14.5Z')]
 
 
+@icon('palette', 'system', ['appearance', 'theme', 'color', 'colours', 'swatch'])
+def _():
+    # Circular rim, a filleted thumb scoop on the lower right, paint pixels on one arc.
+    return [
+        shape(
+            'M19.845 12.562A8.5 8.5 0 1 0 10.376 20.038A2.3 2.3 0 0 1 12.902 18.237'
+            'A4.6 4.6 0 0 0 17.507 14.601A2.3 2.3 0 0 1 19.845 12.562Z'
+        ),
+        dot(6.9, 11),
+        dot(10.3, 7.7),
+        dot(14, 9.6),
+    ]
+
+
 @icon('lightbulb', 'system', ['idea', 'tip', 'insight'])
 def _():
     # Squared top-right quadrant, like the head of `user`.

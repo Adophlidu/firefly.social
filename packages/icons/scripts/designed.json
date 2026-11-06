@@ -319,6 +319,11 @@
         "category": "system",
         "keywords": ["dark mode", "night"]
     },
+    "palette": {
+        "source": "firefly",
+        "category": "system",
+        "keywords": ["appearance", "theme", "color", "colours", "swatch"]
+    },
     "lightbulb": {
         "source": "firefly",
         "category": "system",
