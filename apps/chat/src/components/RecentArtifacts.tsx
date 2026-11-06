@@ -205,8 +205,8 @@ interface RecentArtifactCardProps {
     onDismiss: (artifactId: string) => void;
 }
 
-const cardActionClassName =
-    'border border-line bg-primaryBottom text-second hover:text-main focus-visible:pointer-events-auto';
+// lightBg is 8% white in dark mode, so the built-in hover disappears on the thumbnail.
+const cardActionClassName = 'text-main hover:bg-primaryBottom active:bg-primaryBottom';
 
 const RecentArtifactCard = memo(function RecentArtifactCard({
     artifact,
@@ -270,8 +270,6 @@ const RecentArtifactCard = memo(function RecentArtifactCard({
                 <IconButton
                     icon={FireflyAiIcon}
                     label={t`Ask Firefly AI`}
-                    size="sm"
-                    shape="circle"
                     loading={asking}
                     className={cardActionClassName}
                     onClick={handleAsk}
@@ -279,8 +277,6 @@ const RecentArtifactCard = memo(function RecentArtifactCard({
                 <IconButton
                     icon={CloseIcon}
                     label={t`Don't show again`}
-                    size="sm"
-                    shape="circle"
                     className={cardActionClassName}
                     onClick={() => onDismiss(artifact.artifactId)}
                 />
