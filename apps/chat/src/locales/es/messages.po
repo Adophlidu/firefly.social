@@ -35,6 +35,9 @@ msgstr "Anteriores"
 msgid "Sort by"
 msgstr "Ordenar por"
 
+msgid "Other"
+msgstr "Otros"
+
 msgid "To"
 msgstr "Para"
 
@@ -320,6 +323,9 @@ msgstr "La conexión se cerró antes de que el agente terminara."
 msgid "Send {0} {symbol} to {1}"
 msgstr "Enviar {0} {symbol} a {1}"
 
+msgid "Any time"
+msgstr "Cualquier momento"
+
 msgid "Stablecoin market trend"
 msgstr "Tendencia del mercado de stablecoins"
 
@@ -486,6 +492,9 @@ msgstr "Nombre de Usuario no está disponible"
 msgid "Ask anything"
 msgstr "Pregunta lo que quieras"
 
+msgid "Last year"
+msgstr "Último año"
+
 msgid "Who is winning on Polymarket and what they are betting on."
 msgstr "Quién está ganando en Polymarket y a qué está apostando."
 
@@ -610,6 +619,9 @@ msgstr "Consultando {networks} redes sociales"
 msgid "Largest stablecoins"
 msgstr "Las mayores stablecoins"
 
+msgid "No files match these filters."
+msgstr "Ningún archivo coincide con estos filtros."
+
 msgid "Bio should not exceed {extra} characters"
 msgstr "La biografía no debe exceder {extra} caracteres"
 
@@ -624,6 +636,9 @@ msgstr "Formas recomendadas de ganar con USDC en Arbitrum."
 
 msgid "Final Outcome"
 msgstr "Resultado Final"
+
+msgid "Last 7 days"
+msgstr "Últimos 7 días"
 
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
@@ -1091,6 +1106,9 @@ msgstr "Vinculado"
 msgid "Queried {networks} social networks"
 msgstr "Consultó {networks} redes sociales"
 
+msgid "Sort and filter"
+msgstr "Ordenar y filtrar"
+
 msgid "How USDC supply is distributed across chains."
 msgstr "Cómo se distribuye el suministro de USDC entre cadenas."
 
@@ -1240,6 +1258,9 @@ msgstr "{0} (testnet — sin valor real)"
 
 msgid "Created {name}"
 msgstr "Se creó {name}"
+
+msgid "Any"
+msgstr "Cualquiera"
 
 msgid "Sports prediction markets"
 msgstr "Mercados de predicción deportivos"
@@ -1701,6 +1722,14 @@ msgstr "Explícame esta transacción paso a paso, con la traza de llamadas y las
 msgid "Could not attach that file."
 msgstr "No se pudo adjuntar ese archivo."
 
+#. placeholder {0}: filters.kinds.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+type%7D+other+%7B%23+types%7D%7D&pluralize_on=0
+msgid "# type"
+msgid_plural "# types"
+msgstr[0] "# tipo"
+msgstr[1] "# tipos"
+msgstr[2] "# tipos"
+
 msgid "Uploads"
 msgstr "Subidas"
 
@@ -1772,6 +1801,9 @@ msgstr "Investiga Infinity Ground"
 
 msgid "Remove attachment"
 msgstr "Eliminar adjunto"
+
+msgid "Last 30 days"
+msgstr "Últimos 30 días"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Consultó 1 dato on-chain"

@@ -5,8 +5,11 @@ import { parseArtifactAttachmentRef } from '#/lib/artifactHandoff.js';
 import {
     type Artifact,
     artifactContentUrl,
+    artifactMatchesCreatedWithin,
     artifactOpensInTab,
     artifactPreviewKind,
+    countArtifactKinds,
+    filterArtifacts,
     isAcceptedArtifactFile,
     listArtifacts,
     orderArtifactsWithUploads,
@@ -125,6 +128,73 @@ describe('sortArtifacts', () => {
             'item 9',
             'item 10',
         ]);
+    });
+});
+
+describe('filterArtifacts', () => {
+    const now = new Date(2026, 10, 6, 15, 0, 0);
+    const at = (year: number, month: number, day: number, hours = 12, minutes = 0) =>
+        new Date(year, month, day, hours, minutes).toISOString();
+    const rows = [
+        artifact({ artifactId: 'image', kind: 'image', createdAt: at(2026, 10, 6, 9) }),
+        artifact({ artifactId: 'pdf', kind: 'pdf', createdAt: at(2026, 10, 5, 23, 59) }),
+        artifact({ artifactId: 'sheet', kind: 'spreadsheet', createdAt: at(2026, 9, 31) }),
+        artifact({ artifactId: 'old', kind: 'document', createdAt: at(2025, 10, 6, 23, 59) }),
+        artifact({ artifactId: 'video', kind: 'video', createdAt: at(2026, 10, 6, 8) }),
+    ];
+
+    it('leaves the list alone until a filter is set', () => {
+        expect(filterArtifacts(rows, { kinds: [], createdWithin: 'any' }, now)).toBe(rows);
+    });
+
+    it('keeps the selected types and buckets unknown kinds as other', () => {
+        expect(
+            filterArtifacts(rows, { kinds: ['image', 'other'], createdWithin: 'any' }, now).map(
+                (row) => row.artifactId,
+            ),
+        ).toEqual(['image', 'video']);
+    });
+
+    it('filters by local creation windows', () => {
+        const ids = (within: 'day' | 'week' | 'month' | 'year') =>
+            filterArtifacts(rows, { kinds: [], createdWithin: within }, now).map((row) => row.artifactId);
+
+        expect(ids('day')).toEqual(['image', 'video']);
+        expect(ids('week')).toEqual(['image', 'pdf', 'sheet', 'video']);
+        expect(ids('month')).toEqual(['image', 'pdf', 'sheet', 'video']);
+        expect(ids('year')).toEqual(['image', 'pdf', 'sheet', 'video']);
+        expect(
+            filterArtifacts(
+                [artifact({ artifactId: 'year-start', createdAt: at(2025, 10, 7) })],
+                { kinds: [], createdWithin: 'year' },
+                now,
+            ).map((row) => row.artifactId),
+        ).toEqual(['year-start']);
+    });
+
+    it('applies type and creation together', () => {
+        expect(
+            filterArtifacts(rows, { kinds: ['pdf'], createdWithin: 'day' }, now).map((row) => row.artifactId),
+        ).toEqual([]);
+        expect(
+            filterArtifacts(rows, { kinds: ['pdf'], createdWithin: 'week' }, now).map((row) => row.artifactId),
+        ).toEqual(['pdf']);
+    });
+
+    it('counts known kinds inside the creation window and hides an empty other bucket', () => {
+        const counts = countArtifactKinds(rows, 'day', now);
+        expect(counts.get('image')).toBe(1);
+        expect(counts.get('pdf')).toBe(0);
+        expect(counts.get('document')).toBe(0);
+        expect(counts.get('other')).toBe(1);
+        expect(
+            countArtifactKinds([artifact({ kind: 'text', createdAt: at(2026, 10, 6) })], 'any', now).has('other'),
+        ).toBe(false);
+    });
+
+    it('drops a file with no creation time once a window is set', () => {
+        expect(artifactMatchesCreatedWithin('not-a-date', 'day', now)).toBe(false);
+        expect(artifactMatchesCreatedWithin('not-a-date', 'any', now)).toBe(true);
     });
 });
 

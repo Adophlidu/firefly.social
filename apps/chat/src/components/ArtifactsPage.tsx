@@ -4,15 +4,11 @@ import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { GridIcon } from '@dimensiondev/icons/GridIcon';
 import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
-import { SortIcon } from '@dimensiondev/icons/SortIcon';
 import { UploadIcon } from '@dimensiondev/icons/UploadIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { MenuOptionItem } from '@dimensiondev/ui/MenuActionItem';
-import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
@@ -23,6 +19,7 @@ import { type ChangeEvent, useCallback, useEffect, useLayoutEffect, useMemo, use
 
 import { ArtifactDropOverlay } from '#/components/ArtifactDropOverlay.js';
 import { type ArtifactAction, ArtifactItem, type ArtifactView } from '#/components/ArtifactItem.js';
+import { ArtifactLibraryMenu } from '#/components/ArtifactLibraryMenu.js';
 import { ArtifactUploadItem, type ArtifactUploadJob } from '#/components/ArtifactUploadList.js';
 import { useArtifacts } from '#/hooks/useArtifacts.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
@@ -31,10 +28,14 @@ import { setPendingArtifactAttachment, toArtifactAttachmentRef } from '#/lib/art
 import {
     type Artifact,
     ARTIFACT_ACCEPT,
+    type ArtifactFilters,
     type ArtifactSort,
+    countArtifactKinds,
     deleteArtifact,
     downloadArtifact,
+    filterArtifacts,
     isAcceptedArtifactFile,
+    isArtifactFilterActive,
     MAX_ARTIFACT_BYTES,
     orderArtifactsWithUploads,
     presentArtifact,
@@ -49,6 +50,9 @@ import { requestHostOpenChat, requestHostOpenFilePreview } from '#/lib/iframeBri
 type ArtifactsTab = 'yours' | 'shared';
 
 const SORT_STORAGE_KEY = 'firefly-chat:artifacts-sort';
+const FILTER_PAGE_TARGET = 12;
+
+const EMPTY_FILTERS: ArtifactFilters = { kinds: [], createdWithin: 'any' };
 
 function readStored<const T extends string>(key: string, allowed: readonly T[], fallback: NoInfer<T>): T {
     try {
@@ -128,6 +132,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
     const [query, setQuery] = useState('');
     const [view, setView] = useState<ArtifactView>('grid');
     const [sort, setSort] = useState<ArtifactSort>('updated');
+    const [filters, setFilters] = useState<ArtifactFilters>(EMPTY_FILTERS);
     // False until localStorage is applied, so the server HTML matches hydration.
     // A saved list view is shown by CSS until then (see globals.css).
     const [viewReady, setViewReady] = useState(false);
@@ -142,6 +147,10 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
     const fileInputRef = useRef<HTMLInputElement>(null);
     const filesRef = useRef<HTMLDivElement>(null);
     const sentinelRef = useRef<HTMLDivElement>(null);
+    // The cursor a filter fill already requested. Reset when the list or the filter changes
+    // so a failed page is not requested again in a loop; scrolling still retries.
+    const fillCursor = useRef<string | null>(null);
+    const [fillPaused, setFillPaused] = useState(false);
 
     // Before paint, so the post-hydration frame is already the saved layout.
     // Reading in render would disagree with the server HTML.
@@ -154,25 +163,20 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
     }, []);
 
     // Sharing is not built yet, so "Shared with you" has nothing to load.
-    const { items, error, hasMore, isLoadingMore, isSearching, loadMore, retry, upsert, remove } = useArtifacts({
-        enabled: tab === 'yours',
-        query,
-    });
-    const sorted = useMemo(() => (items ? sortArtifacts(items, sort, i18n.locale) : undefined), [items, sort, i18n]);
-
-    useEffect(() => {
-        const sentinel = sentinelRef.current;
-        const root = filesRef.current;
-        if (!sentinel || !root || !hasMore) return;
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (entries.some((entry) => entry.isIntersecting)) loadMore();
-            },
-            { root },
-        );
-        observer.observe(sentinel);
-        return () => observer.disconnect();
-    }, [hasMore, loadMore]);
+    const { items, error, hasMore, nextCursor, isLoadingMore, isSearching, loadMore, retry, upsert, remove } =
+        useArtifacts({
+            enabled: tab === 'yours',
+            query,
+        });
+    const filtersActive = isArtifactFilterActive(filters);
+    const kindCounts = useMemo(
+        () => countArtifactKinds(items ?? [], filters.createdWithin),
+        [filters.createdWithin, items],
+    );
+    const sorted = useMemo(() => {
+        if (!items) return undefined;
+        return sortArtifacts(filterArtifacts(items, filters), sort, i18n.locale);
+    }, [filters, i18n.locale, items, sort]);
 
     const goToChat = () => {
         if (embedded) requestHostOpenChat();
@@ -357,19 +361,57 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         };
     }, [uploadFiles]);
 
-    const sortOptions: ReadonlyArray<{ value: ArtifactSort; label: string }> = [
-        { value: 'updated', label: t`Last updated` },
-        { value: 'created', label: t`Date created` },
-        { value: 'name', label: t`Name` },
-    ];
-    const sortLabel = sortOptions.find((option) => option.value === sort)?.label ?? '';
     const libraryClassName = view === 'grid' ? ARTIFACT_GRID_CLASS : 'flex flex-col gap-1';
     // Uploads share this list, in the slot the finished file will take, so the row does not jump.
+    // They stay visible while a filter is on so their progress is not hidden.
     const showLibrary = tab === 'yours' && !error && !!sorted && !isSearching;
     const libraryRows = useMemo(
         () => (sorted ? orderArtifactsWithUploads(uploads, sorted, sort, i18n.locale) : []),
         [i18n.locale, sort, sorted, uploads],
     );
+    const filterKey = `${filters.createdWithin}:${filters.kinds.join(',')}`;
+
+    useEffect(() => {
+        fillCursor.current = null;
+        setFillPaused(false);
+    }, [filterKey]);
+
+    useEffect(() => {
+        if (items !== undefined) return;
+        fillCursor.current = null;
+        setFillPaused(false);
+    }, [items]);
+
+    // A filter only sees rows loaded so far. Keep paging until a screenful matches.
+    useEffect(() => {
+        const cursor = nextCursor;
+        if (!cursor || !filtersActive || fillPaused || isLoadingMore) return;
+        if ((sorted?.length ?? 0) >= FILTER_PAGE_TARGET) return;
+        if (fillCursor.current === cursor) return;
+        fillCursor.current = cursor;
+        void loadMore().then((result) => {
+            if (result === 'error') setFillPaused(true);
+        });
+    }, [fillPaused, filtersActive, isLoadingMore, loadMore, nextCursor, sorted]);
+
+    useEffect(() => {
+        const sentinel = sentinelRef.current;
+        const root = filesRef.current;
+        if (!sentinel || !root || !hasMore) return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) void loadMore();
+            },
+            { root },
+        );
+        observer.observe(sentinel);
+        return () => observer.disconnect();
+    }, [hasMore, libraryRows.length, loadMore, showLibrary]);
+
+    const resumeFill = () => {
+        fillCursor.current = null;
+        setFillPaused(false);
+    };
     const renderUploads = (jobs: readonly ArtifactUploadJob[]) =>
         jobs.map((job) => <ArtifactUploadItem key={job.id} job={job} view={view} />);
 
@@ -409,9 +451,33 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
             return <ArtifactSkeleton view={view} />;
         }
         if (!libraryRows.length) {
-            return query.trim() ? (
-                <NoResultsFallback className="py-20" message={<Trans>No files match “{query.trim()}”.</Trans>} />
-            ) : (
+            if (hasMore) {
+                return (
+                    <div ref={sentinelRef} className="flex justify-center py-6">
+                        {fillPaused ? (
+                            <ActionButton
+                                variant="secondary"
+                                size="sm"
+                                className="w-auto flex-none"
+                                onClick={resumeFill}
+                            >
+                                <Trans>Retry</Trans>
+                            </ActionButton>
+                        ) : (
+                            <LoadingIcon size="md" className="text-second" />
+                        )}
+                    </div>
+                );
+            }
+            if (query.trim() && (items?.length ?? 0) === 0) {
+                return (
+                    <NoResultsFallback className="py-20" message={<Trans>No files match “{query.trim()}”.</Trans>} />
+                );
+            }
+            if (filtersActive) {
+                return <NoResultsFallback className="py-20" message={<Trans>No files match these filters.</Trans>} />;
+            }
+            return (
                 <NoResultsFallback
                     className="py-20"
                     message={<Trans>No files yet</Trans>}
@@ -442,10 +508,12 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                         ),
                     )}
                 </ul>
-                {!sorted.length && query.trim() ? (
+                {!sorted.length && !hasMore && query.trim() && (items?.length ?? 0) === 0 ? (
                     <NoResultsFallback className="py-20" message={<Trans>No files match “{query.trim()}”.</Trans>} />
+                ) : !sorted.length && !hasMore && filtersActive ? (
+                    <NoResultsFallback className="py-20" message={<Trans>No files match these filters.</Trans>} />
                 ) : null}
-                {sorted.length > 0 && hasMore ? (
+                {hasMore ? (
                     <div ref={sentinelRef} className="flex justify-center py-6">
                         {isLoadingMore ? <LoadingIcon size="md" className="text-second" /> : null}
                     </div>
@@ -509,27 +577,13 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                                     onClear={() => setQuery('')}
                                 />
                             </div>
-                            <MoreActionMenu
-                                tooltip={t`Sort by`}
-                                buttonClassName="h-9 gap-1.5 rounded-full px-3 text-medium font-bold text-main hover:bg-lightBg"
-                                button={
-                                    <>
-                                        <SortIcon className="size-4" />
-                                        <span className="max-sm:sr-only">{sortLabel}</span>
-                                    </>
-                                }
-                            >
-                                <MenuGroup dense className="mt-1 min-w-40">
-                                    {sortOptions.map((option) => (
-                                        <MenuOptionItem
-                                            key={option.value}
-                                            title={option.label}
-                                            selected={option.value === sort}
-                                            onSelect={() => changeSort(option.value)}
-                                        />
-                                    ))}
-                                </MenuGroup>
-                            </MoreActionMenu>
+                            <ArtifactLibraryMenu
+                                sort={sort}
+                                filters={filters}
+                                kindCounts={kindCounts}
+                                onSortChange={changeSort}
+                                onFiltersChange={setFilters}
+                            />
                             {viewReady ? (
                                 <IconButton
                                     icon={view === 'grid' ? MenuIcon : GridIcon}

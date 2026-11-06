@@ -33,6 +33,9 @@ msgstr "更早"
 msgid "Sort by"
 msgstr "排序方式"
 
+msgid "Other"
+msgstr "其他"
+
 msgid "To"
 msgstr "至"
 
@@ -315,6 +318,9 @@ msgstr "連線在助手完成之前已中斷。"
 msgid "Send {0} {symbol} to {1}"
 msgstr "向 {1} 傳送 {0} {symbol}"
 
+msgid "Any time"
+msgstr "任意時間"
+
 msgid "Stablecoin market trend"
 msgstr "穩定幣市場走勢"
 
@@ -481,6 +487,9 @@ msgstr "此使用者名稱已被佔用"
 msgid "Ask anything"
 msgstr "問點什麼"
 
+msgid "Last year"
+msgstr "過去一年"
+
 msgid "Who is winning on Polymarket and what they are betting on."
 msgstr "誰在 Polymarket 上贏錢，他們在押注什麼。"
 
@@ -605,6 +614,9 @@ msgstr "正在查詢 {networks} 個社交網路"
 msgid "Largest stablecoins"
 msgstr "市值最大的穩定幣"
 
+msgid "No files match these filters."
+msgstr "沒有符合這些篩選條件的檔案。"
+
 msgid "Bio should not exceed {extra} characters"
 msgstr "個人簡介不能超過 {extra} 個字元"
 
@@ -619,6 +631,9 @@ msgstr "在 Arbitrum 上用 USDC 賺收益的推薦方案。"
 
 msgid "Final Outcome"
 msgstr "最終結果"
+
+msgid "Last 7 days"
+msgstr "過去 7 天"
 
 msgid "Connect Wallet"
 msgstr "連接錢包"
@@ -1080,6 +1095,9 @@ msgstr "已連結"
 msgid "Queried {networks} social networks"
 msgstr "已查詢 {networks} 個社交網路"
 
+msgid "Sort and filter"
+msgstr "排序和篩選"
+
 msgid "How USDC supply is distributed across chains."
 msgstr "USDC 供應量在各條鏈上的分布。"
 
@@ -1229,6 +1247,9 @@ msgstr "{0}（測試網 — 無實際價值）"
 
 msgid "Created {name}"
 msgstr "已建立 {name}"
+
+msgid "Any"
+msgstr "全部"
 
 msgid "Sports prediction markets"
 msgstr "體育預測市場"
@@ -1687,6 +1708,12 @@ msgstr "一步步帶我看這筆交易，包括呼叫過程和手續費：0xc310
 msgid "Could not attach that file."
 msgstr "無法新增該檔案。"
 
+#. placeholder {0}: filters.kinds.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+type%7D+other+%7B%23+types%7D%7D&pluralize_on=0
+msgid "# type"
+msgid_plural "# types"
+msgstr[0] "# 種類型"
+
 msgid "Uploads"
 msgstr "正在上傳"
 
@@ -1758,6 +1785,9 @@ msgstr "研究 Infinity Ground"
 
 msgid "Remove attachment"
 msgstr "移除附件"
+
+msgid "Last 30 days"
+msgstr "過去 30 天"
 
 msgid "Made 1 on-chain lookup"
 msgstr "已查詢 1 次鏈上資料"

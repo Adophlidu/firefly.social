@@ -60,13 +60,14 @@ export function useArtifacts({ enabled, query }: { enabled: boolean; query: stri
             });
     }, [enabled, debouncedQuery, attempt]);
 
-    const loadMore = useCallback(() => {
-        if (!state.nextCursor || state.isLoadingMore) return;
+    const loadMore = useCallback((): Promise<'loaded' | 'error' | 'skip'> => {
+        if (!state.nextCursor || state.isLoadingMore) return Promise.resolve('skip');
         const generation = generationRef.current;
+        const cursor = state.nextCursor;
         setState((current) => ({ ...current, isLoadingMore: true }));
-        listArtifacts({ q: debouncedQuery || undefined, cursor: state.nextCursor })
+        return listArtifacts({ q: debouncedQuery || undefined, cursor })
             .then(({ artifacts, nextCursor }) => {
-                if (generation !== generationRef.current) return;
+                if (generation !== generationRef.current) return 'skip' as const;
                 setState((current) => {
                     // An upload since the first page shifts the offset cursor; skip rows already shown.
                     const seen = new Set(current.items?.map((item) => item.artifactId));
@@ -78,12 +79,14 @@ export function useArtifacts({ enabled, query }: { enabled: boolean; query: stri
                         isLoadingMore: false,
                     };
                 });
+                return 'loaded' as const;
             })
             .catch(() => {
                 // Keep the rows on screen; scrolling again retries.
                 if (generation === generationRef.current) {
                     setState((current) => ({ ...current, isLoadingMore: false }));
                 }
+                return 'error' as const;
             });
     }, [debouncedQuery, state.nextCursor, state.isLoadingMore]);
 
@@ -109,6 +112,7 @@ export function useArtifacts({ enabled, query }: { enabled: boolean; query: stri
         items: state.items,
         error: state.error,
         hasMore: state.nextCursor !== undefined,
+        nextCursor: state.nextCursor,
         isLoadingMore: state.isLoadingMore,
         isSearching: query.trim() !== debouncedQuery,
         loadMore,

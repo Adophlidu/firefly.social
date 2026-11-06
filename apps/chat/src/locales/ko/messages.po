@@ -33,6 +33,9 @@ msgstr "이전"
 msgid "Sort by"
 msgstr "정렬"
 
+msgid "Other"
+msgstr "기타"
+
 msgid "To"
 msgstr "수신"
 
@@ -315,6 +318,9 @@ msgstr "에이전트가 완료되기 전에 연결이 끊어졌습니다."
 msgid "Send {0} {symbol} to {1}"
 msgstr "{1}에게 {0} {symbol} 보내기"
 
+msgid "Any time"
+msgstr "전체 기간"
+
 msgid "Stablecoin market trend"
 msgstr "스테이블코인 시장 추이"
 
@@ -481,6 +487,9 @@ msgstr "사용자 이름을 사용할 수 없습니다"
 msgid "Ask anything"
 msgstr "무엇이든 물어보세요"
 
+msgid "Last year"
+msgstr "지난 1년"
+
 msgid "Who is winning on Polymarket and what they are betting on."
 msgstr "Polymarket에서 누가 이기고 있고 무엇에 베팅하는지."
 
@@ -605,6 +614,9 @@ msgstr "소셜 네트워크 {networks}개 조회 중"
 msgid "Largest stablecoins"
 msgstr "최대 스테이블코인"
 
+msgid "No files match these filters."
+msgstr "이 필터와 일치하는 파일이 없습니다."
+
 msgid "Bio should not exceed {extra} characters"
 msgstr "소개는 {extra}자를 초과할 수 없습니다"
 
@@ -619,6 +631,9 @@ msgstr "Arbitrum에서 USDC로 수익을 내는 추천 방법."
 
 msgid "Final Outcome"
 msgstr "최종 결과"
+
+msgid "Last 7 days"
+msgstr "최근 7일"
 
 msgid "Connect Wallet"
 msgstr "지갑 연결"
@@ -1080,6 +1095,9 @@ msgstr "연결됨"
 msgid "Queried {networks} social networks"
 msgstr "소셜 네트워크 {networks}개를 조회함"
 
+msgid "Sort and filter"
+msgstr "정렬 및 필터"
+
 msgid "How USDC supply is distributed across chains."
 msgstr "체인별 USDC 공급량 분포."
 
@@ -1229,6 +1247,9 @@ msgstr "{0} (테스트넷 — 실제 가치 없음)"
 
 msgid "Created {name}"
 msgstr "{name}을(를) 생성함"
+
+msgid "Any"
+msgstr "전체"
 
 msgid "Sports prediction markets"
 msgstr "스포츠 예측 마켓"
@@ -1687,6 +1708,12 @@ msgstr "이 트랜잭션을 호출 과정과 수수료까지 단계별로 설명
 msgid "Could not attach that file."
 msgstr "이 파일을 첨부할 수 없습니다."
 
+#. placeholder {0}: filters.kinds.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+type%7D+other+%7B%23+types%7D%7D&pluralize_on=0
+msgid "# type"
+msgid_plural "# types"
+msgstr[0] "유형 #개"
+
 msgid "Uploads"
 msgstr "업로드 중"
 
@@ -1758,6 +1785,9 @@ msgstr "Infinity Ground 알아보기"
 
 msgid "Remove attachment"
 msgstr "첨부 파일 삭제"
+
+msgid "Last 30 days"
+msgstr "최근 30일"
 
 msgid "Made 1 on-chain lookup"
 msgstr "온체인 조회 1회를 완료함"

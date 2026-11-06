@@ -2,7 +2,7 @@
 
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
-import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
+import { MenuListItem, type MenuListItemProps } from '@dimensiondev/ui/MenuListItem';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import type { ReactNode } from 'react';
@@ -55,6 +55,42 @@ export function MenuOptionItem({ title, selected, onSelect }: MenuOptionItemProp
                     }}
                 />
             )}
+        </MenuItem>
+    );
+}
+
+interface MenuStayOpenItemProps extends Omit<MenuListItemProps, 'onClick' | 'onKeyDown' | 'onMouseEnter' | 'onSelect'> {
+    /** Called with the row. The menu stays open, so a filter can take several choices. */
+    onSelect: (row: HTMLDivElement) => void;
+    onHover?: (row: HTMLDivElement) => void;
+}
+
+/**
+ * A list-menu row that does not dismiss the menu. Headless closes on item click,
+ * and again when Enter or Space reaches the panel, unless the click prevents
+ * default and the key event stops before the panel.
+ */
+export function MenuStayOpenItem({ onSelect, onHover, ...rest }: MenuStayOpenItemProps) {
+    const select = (event: {
+        preventDefault: () => void;
+        stopPropagation: () => void;
+        currentTarget: HTMLDivElement;
+    }) => {
+        event.preventDefault();
+        event.stopPropagation();
+        onSelect(event.currentTarget);
+    };
+    return (
+        <MenuItem>
+            <MenuListItem
+                {...rest}
+                onMouseEnter={onHover ? (event) => onHover(event.currentTarget) : undefined}
+                onClick={select}
+                onKeyDown={(event) => {
+                    if (event.key !== 'Enter' && event.key !== ' ') return;
+                    select(event);
+                }}
+            />
         </MenuItem>
     );
 }

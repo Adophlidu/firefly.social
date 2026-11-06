@@ -8,9 +8,23 @@ import { getAuthHeaders } from '#/lib/auth.js';
 /** Where a file came from. Unknown values are user files; the list is expected to grow. */
 export type ArtifactSource = 'chat' | 'library' | 'agent';
 
-const ARTIFACT_KINDS = ['image', 'pdf', 'spreadsheet', 'document', 'presentation', 'html', 'text', 'data'] as const;
+export const ARTIFACT_KINDS = [
+    'image',
+    'pdf',
+    'spreadsheet',
+    'document',
+    'presentation',
+    'html',
+    'text',
+    'data',
+] as const;
 
-type ArtifactKind = (typeof ARTIFACT_KINDS)[number];
+export type ArtifactKind = (typeof ARTIFACT_KINDS)[number];
+
+/** Kinds the agent adds later, grouped so the type filter can still select them. */
+export const ARTIFACT_OTHER_KIND = 'other';
+
+const MS_PER_DAY = 86_400_000;
 
 export interface Artifact {
     readonly artifactId: string;
@@ -282,7 +296,89 @@ export function parsePinnedArtifactContentUrl(url: string): { artifactId: string
     return { artifactId: match[1]!, version: Number(match[2]) };
 }
 
+export function isKnownArtifactKind(kind: string): kind is ArtifactKind {
+    return (ARTIFACT_KINDS as readonly string[]).includes(kind);
+}
+
+/** The type-filter value for a file. Unknown kinds share one bucket. */
+export function artifactFilterKind(kind: string): ArtifactKind | typeof ARTIFACT_OTHER_KIND {
+    return isKnownArtifactKind(kind) ? kind : ARTIFACT_OTHER_KIND;
+}
+
 export type ArtifactSort = 'updated' | 'created' | 'name';
+
+/** How far back the creation filter reaches. `any` leaves the list alone. */
+export type ArtifactCreatedWithin = 'any' | 'day' | 'week' | 'month' | 'year';
+
+export interface ArtifactFilters {
+    /** Empty means every type. Values are known kinds or `other`. */
+    readonly kinds: readonly string[];
+    readonly createdWithin: ArtifactCreatedWithin;
+}
+
+export function isArtifactFilterActive(filters: ArtifactFilters): boolean {
+    return filters.kinds.length > 0 || filters.createdWithin !== 'any';
+}
+
+function createdWithinDays(within: Exclude<ArtifactCreatedWithin, 'any'>): number {
+    switch (within) {
+        case 'day':
+            return 0;
+        case 'week':
+            return 6;
+        case 'month':
+            return 29;
+        case 'year':
+            return 364;
+    }
+}
+
+/** Calendar windows in the local timezone: today, and the 7, 30, or 365 days ending today. */
+export function artifactMatchesCreatedWithin(createdAt: string, within: ArtifactCreatedWithin, now: Date): boolean {
+    if (within === 'any') return true;
+    const created = Date.parse(createdAt);
+    if (Number.isNaN(created)) return false;
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    return created >= start - createdWithinDays(within) * MS_PER_DAY;
+}
+
+function artifactMatchesFilters(
+    artifact: Pick<Artifact, 'kind' | 'createdAt'>,
+    filters: ArtifactFilters,
+    now: Date,
+): boolean {
+    if (filters.kinds.length > 0 && !filters.kinds.includes(artifactFilterKind(artifact.kind))) return false;
+    return artifactMatchesCreatedWithin(artifact.createdAt, filters.createdWithin, now);
+}
+
+/**
+ * Kind and creation filters apply to rows already loaded. The list API only
+ * searches and pages, same as the sorts other than last updated.
+ */
+export function filterArtifacts(
+    artifacts: readonly Artifact[],
+    filters: ArtifactFilters,
+    now = new Date(),
+): readonly Artifact[] {
+    if (!isArtifactFilterActive(filters)) return artifacts;
+    return artifacts.filter((artifact) => artifactMatchesFilters(artifact, filters, now));
+}
+
+/** Counts for the type submenu. Known kinds stay listed at zero; `other` appears only when present. */
+export function countArtifactKinds(
+    artifacts: readonly Artifact[],
+    createdWithin: ArtifactCreatedWithin,
+    now = new Date(),
+): ReadonlyMap<string, number> {
+    const counts = new Map<string, number>(ARTIFACT_KINDS.map((kind) => [kind, 0]));
+    for (const artifact of artifacts) {
+        if (!artifactMatchesCreatedWithin(artifact.createdAt, createdWithin, now)) continue;
+        const kind = artifactFilterKind(artifact.kind);
+        counts.set(kind, (counts.get(kind) ?? 0) + 1);
+    }
+
+    return counts;
+}
 
 /** The agent lists by last update; the other orders apply to the rows loaded so far. */
 export function sortArtifacts(artifacts: readonly Artifact[], sort: ArtifactSort, locale?: string): Artifact[] {

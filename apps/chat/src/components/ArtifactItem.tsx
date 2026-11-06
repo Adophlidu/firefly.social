@@ -23,6 +23,7 @@ import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type ComponentType, memo, useEffect, useRef, useState } from 'react';
 
+import { artifactKindLabel } from '#/lib/artifactKindLabel.js';
 import type { Artifact } from '#/lib/artifacts.js';
 
 export type ArtifactAction = 'open' | 'download' | 'ask' | 'delete';
@@ -61,30 +62,6 @@ export function ArtifactKindIcon({ kind, className }: { kind: string; className?
     return <Icon className={className} />;
 }
 
-function useKindLabel(kind: string): string {
-    const { t } = useLingui();
-    switch (kind) {
-        case 'image':
-            return t`Image`;
-        case 'pdf':
-            return t`PDF`;
-        case 'spreadsheet':
-            return t`Spreadsheet`;
-        case 'document':
-            return t`Document`;
-        case 'presentation':
-            return t`Presentation`;
-        case 'html':
-            return t`Web page`;
-        case 'text':
-            return t`Text`;
-        case 'data':
-            return t`Data`;
-        default:
-            return t`File`;
-    }
-}
-
 interface ArtifactItemProps {
     artifact: Artifact;
     view: ArtifactView;
@@ -101,7 +78,7 @@ export const ArtifactItem = memo(function ArtifactItem({
     onRename,
 }: ArtifactItemProps) {
     const { t, i18n } = useLingui();
-    const kindLabel = useKindLabel(artifact.kind);
+    const kindLabel = artifactKindLabel(artifact.kind);
     const thumbnail = artifact.thumbnail ?? null;
     const [thumbnailFailed, setThumbnailFailed] = useState(false);
     const [editing, setEditing] = useState(false);

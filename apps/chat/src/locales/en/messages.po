@@ -34,6 +34,9 @@ msgstr "Older"
 msgid "Sort by"
 msgstr "Sort by"
 
+msgid "Other"
+msgstr "Other"
+
 msgid "To"
 msgstr "To"
 
@@ -319,6 +322,9 @@ msgstr "The connection closed before the agent finished."
 msgid "Send {0} {symbol} to {1}"
 msgstr "Send {0} {symbol} to {1}"
 
+msgid "Any time"
+msgstr "Any time"
+
 msgid "Stablecoin market trend"
 msgstr "Stablecoin market trend"
 
@@ -485,6 +491,9 @@ msgstr "User Name is not available"
 msgid "Ask anything"
 msgstr "Ask anything"
 
+msgid "Last year"
+msgstr "Last year"
+
 msgid "Who is winning on Polymarket and what they are betting on."
 msgstr "Who is winning on Polymarket and what they are betting on."
 
@@ -609,6 +618,9 @@ msgstr "Querying {networks} social networks"
 msgid "Largest stablecoins"
 msgstr "Largest stablecoins"
 
+msgid "No files match these filters."
+msgstr "No files match these filters."
+
 msgid "Bio should not exceed {extra} characters"
 msgstr "Bio should not exceed {extra} characters"
 
@@ -623,6 +635,9 @@ msgstr "Recommended ways to earn on USDC on Arbitrum."
 
 msgid "Final Outcome"
 msgstr "Final Outcome"
+
+msgid "Last 7 days"
+msgstr "Last 7 days"
 
 msgid "Connect Wallet"
 msgstr "Connect Wallet"
@@ -1090,6 +1105,9 @@ msgstr "Linked"
 msgid "Queried {networks} social networks"
 msgstr "Queried {networks} social networks"
 
+msgid "Sort and filter"
+msgstr "Sort and filter"
+
 msgid "How USDC supply is distributed across chains."
 msgstr "How USDC supply is distributed across chains."
 
@@ -1239,6 +1257,9 @@ msgstr "{0} (testnet — no real value)"
 
 msgid "Created {name}"
 msgstr "Created {name}"
+
+msgid "Any"
+msgstr "Any"
 
 msgid "Sports prediction markets"
 msgstr "Sports prediction markets"
@@ -1700,6 +1721,13 @@ msgstr "Walk me through this transaction step by step, with the call trace and f
 msgid "Could not attach that file."
 msgstr "Could not attach that file."
 
+#. placeholder {0}: filters.kinds.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+type%7D+other+%7B%23+types%7D%7D&pluralize_on=0
+msgid "# type"
+msgid_plural "# types"
+msgstr[0] "# type"
+msgstr[1] "# types"
+
 msgid "Uploads"
 msgstr "Uploads"
 
@@ -1771,6 +1799,9 @@ msgstr "Research Infinity Ground"
 
 msgid "Remove attachment"
 msgstr "Remove attachment"
+
+msgid "Last 30 days"
+msgstr "Last 30 days"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Made 1 on-chain lookup"

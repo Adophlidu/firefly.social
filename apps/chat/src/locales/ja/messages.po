@@ -33,6 +33,9 @@ msgstr "それ以前"
 msgid "Sort by"
 msgstr "並べ替え"
 
+msgid "Other"
+msgstr "その他"
+
 msgid "To"
 msgstr "宛先"
 
@@ -315,6 +318,9 @@ msgstr "エージェントが完了する前に接続が切断されました。
 msgid "Send {0} {symbol} to {1}"
 msgstr "{1} に {0} {symbol} を送信"
 
+msgid "Any time"
+msgstr "すべての期間"
+
 msgid "Stablecoin market trend"
 msgstr "ステーブルコイン市場の推移"
 
@@ -481,6 +487,9 @@ msgstr "ユーザー名は使用できません"
 msgid "Ask anything"
 msgstr "何でも聞いてください"
 
+msgid "Last year"
+msgstr "過去1年"
+
 msgid "Who is winning on Polymarket and what they are betting on."
 msgstr "Polymarket で勝っているのは誰で、何に賭けているのか。"
 
@@ -605,6 +614,9 @@ msgstr "ソーシャルネットワークを {networks} 件照会中"
 msgid "Largest stablecoins"
 msgstr "時価総額上位のステーブルコイン"
 
+msgid "No files match these filters."
+msgstr "この条件に一致するファイルはありません。"
+
 msgid "Bio should not exceed {extra} characters"
 msgstr "自己紹介は {extra} 文字以内にしてください"
 
@@ -619,6 +631,9 @@ msgstr "Arbitrum で USDC を運用するおすすめの方法。"
 
 msgid "Final Outcome"
 msgstr "最終結果"
+
+msgid "Last 7 days"
+msgstr "過去7日間"
 
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
@@ -1080,6 +1095,9 @@ msgstr "連携済み"
 msgid "Queried {networks} social networks"
 msgstr "ソーシャルネットワークを {networks} 件照会しました"
 
+msgid "Sort and filter"
+msgstr "並べ替えと絞り込み"
+
 msgid "How USDC supply is distributed across chains."
 msgstr "USDC の供給量がチェーンごとにどう分布しているか。"
 
@@ -1229,6 +1247,9 @@ msgstr "{0}（テストネット — 実価値なし）"
 
 msgid "Created {name}"
 msgstr "{name} を作成しました"
+
+msgid "Any"
+msgstr "すべて"
 
 msgid "Sports prediction markets"
 msgstr "スポーツ予測マーケット"
@@ -1687,6 +1708,12 @@ msgstr "この取引を呼び出し過程と手数料つきでステップごと
 msgid "Could not attach that file."
 msgstr "このファイルを添付できませんでした。"
 
+#. placeholder {0}: filters.kinds.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+type%7D+other+%7B%23+types%7D%7D&pluralize_on=0
+msgid "# type"
+msgid_plural "# types"
+msgstr[0] "# 種類"
+
 msgid "Uploads"
 msgstr "アップロード中"
 
@@ -1758,6 +1785,9 @@ msgstr "Infinity Ground を調べる"
 
 msgid "Remove attachment"
 msgstr "添付ファイルを削除"
+
+msgid "Last 30 days"
+msgstr "過去30日間"
 
 msgid "Made 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行しました"
