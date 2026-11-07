@@ -1563,8 +1563,8 @@ importers:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
       zustand:
-        specifier: ^5.0.15
-        version: 5.0.15(@types/react@19.2.18)(immer@10.2.0)(react@19.2.9)(use-sync-external-store@1.5.0(react@19.2.9))
+        specifier: ^5.0.16
+        version: 5.0.16(@types/react@19.2.18)(immer@10.2.0)(react@19.2.9)(use-sync-external-store@1.5.0(react@19.2.9))
     devDependencies:
       '@atproto/api':
         specifier: ^0.18.21
@@ -15592,8 +15592,8 @@ packages:
       use-sync-external-store:
         optional: true
 
-  zustand@5.0.15:
-    resolution: {integrity: sha512-MpSEjRiBkA9crSYeOUH32rJC7SVqAbm0Fqcqge/bUi2PPoLcBWKOsG+C8mevmpr8TwXHBVkChbbJiyvkE+i/3A==}
+  zustand@5.0.16:
+    resolution: {integrity: sha512-Uv7e327ihlCfayfja3hDc0M64Upev1LWBKpRobdK4NyovDDPeeX4imWXc/wzC1yc6fkYPoAY/ncKVPAs2jrtQw==}
     engines: {node: '>=12.20.0'}
     peerDependencies:
       '@types/react': ^19.2.18
@@ -25439,7 +25439,7 @@ snapshots:
       ox: 0.14.45(@typescript/typescript6@6.0.2)(zod@4.6.6)
       webauthx: 0.1.2(@typescript/typescript6@6.0.2)(zod@4.6.6)
       zod: 4.6.6
-      zustand: 5.0.15(@types/react@19.2.18)(immer@10.2.0)(react@19.2.9)(use-sync-external-store@1.5.0(react@19.2.9))
+      zustand: 5.0.16(@types/react@19.2.18)(immer@10.2.0)(react@19.2.9)(use-sync-external-store@1.5.0(react@19.2.9))
     optionalDependencies:
       '@wagmi/core': 3.6.7(@tanstack/query-core@5.85.9)(@types/react@19.2.18)(@typescript/typescript6@6.0.2)(accounts@0.8.10)(immer@10.2.0)(react@19.2.9)(use-sync-external-store@1.5.0(react@19.2.9))(viem@2.56.9(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(zod@4.6.6))
       react: 19.2.9
@@ -32318,7 +32318,7 @@ snapshots:
       react: 19.2.9
       use-sync-external-store: 1.5.0(react@19.2.9)
 
-  zustand@5.0.15(@types/react@19.2.18)(immer@10.2.0)(react@19.2.9)(use-sync-external-store@1.5.0(react@19.2.9)):
+  zustand@5.0.16(@types/react@19.2.18)(immer@10.2.0)(react@19.2.9)(use-sync-external-store@1.5.0(react@19.2.9)):
     optionalDependencies:
       '@types/react': 19.2.18
       immer: 10.2.0
@@ -32547,4 +32547,4 @@ time:
   wagmi@3.7.9: '2026-10-21T02:36:24.585Z'
   wrangler@4.100.0: '2026-06-11T15:33:53.534Z'
   zod@4.6.6: '2026-10-11T16:18:23.878Z'
-  zustand@5.0.15: '2026-08-13T00:39:55.466Z'
+  zustand@5.0.16: '2026-10-22T04:32:02.337Z'

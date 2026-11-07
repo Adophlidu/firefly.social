@@ -135,7 +135,7 @@
         "viem": "^2.56.9",
         "wagmi": "^3.7.9",
         "zod": "^4.6.7",
-        "zustand": "^5.0.15"
+        "zustand": "^5.0.16"
     },
     "devDependencies": {
         "@atproto/api": "^0.18.21",
