@@ -33,7 +33,7 @@
         "@dimensiondev/workers-snap": "workspace:*",
         "@dimensiondev/workers-snapshot": "workspace:*",
         "@hono/zod-validator": "^0.7.6",
-        "hono": "^4.13.13",
+        "hono": "^4.13.14",
         "zod": "^4.6.7"
     },
     "devDependencies": {

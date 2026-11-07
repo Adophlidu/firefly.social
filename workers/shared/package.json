@@ -24,7 +24,7 @@
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
         "bs58": "^6.0.0",
-        "hono": "^4.13.13",
+        "hono": "^4.13.14",
         "viem": "^2.56.9",
         "zod": "^4.6.7"
     },

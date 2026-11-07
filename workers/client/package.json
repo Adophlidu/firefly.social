@@ -42,7 +42,7 @@
         "@dimensiondev/workers-ui": "workspace:*",
         "@dimensiondev/workers-unifi-badge-level": "workspace:*",
         "@dimensiondev/workers-x": "workspace:*",
-        "hono": "^4.13.13"
+        "hono": "^4.13.14"
     },
     "devDependencies": {
         "@cloudflare/workers-types": "^4.20251011.0",
