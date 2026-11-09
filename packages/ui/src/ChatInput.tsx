@@ -50,7 +50,10 @@ export interface ChatInputProps {
     value: string;
     onChange: (value: string) => void;
     placeholder?: string;
-    /** Locks the whole composer (e.g. usage limit reached); pair it with a `placeholder` saying why. */
+    /**
+     * Locks the composer (e.g. usage limit reached); pair it with a `placeholder` saying why.
+     * Items already attached can still be removed.
+     */
     disabled?: boolean;
     textareaRef?: Ref<HTMLTextAreaElement>;
     autoFocus?: boolean;
@@ -179,7 +182,7 @@ export const ChatInput = memo(function ChatInput({
     const canSend = quote ? Boolean(value.trim()) : Boolean(value.trim() || attachments.length || contextCard);
     const commandQuery = value.startsWith('/') && !value.slice(1).includes(' ') ? value.slice(1) : null;
     const visibleCommands =
-        commandQuery !== null && !isCommandMenuDismissed
+        commandQuery !== null && !isCommandMenuDismissed && !disabled
             ? commands.filter((command) => command.name.startsWith(commandQuery))
             : [];
     const showCommandMenu = visibleCommands.length > 0;
@@ -187,7 +190,7 @@ export const ChatInput = memo(function ChatInput({
 
     const handleAddDroppedFiles = (incoming: readonly File[]) => {
         const files = acceptFile ? incoming.filter(acceptFile) : incoming;
-        if (!onAddFiles || files.length === 0) return;
+        if (disabled || !onAddFiles || files.length === 0) return;
         void onAddFiles(files);
     };
 
@@ -203,10 +206,7 @@ export const ChatInput = memo(function ChatInput({
     };
 
     return (
-        <div
-            aria-disabled={disabled || undefined}
-            className={cn('w-full', { 'pointer-events-none select-none opacity-60': disabled }, className)}
-        >
+        <div className={cn('w-full', className)}>
             <div
                 className={cn(
                     'relative isolate flex w-full flex-col gap-3 border bg-white/[0.58] px-4 shadow-[0_4px_20px_-2px_rgba(180,160,200,0.08),0_2px_6px_-1px_rgba(0,0,0,0.02)] backdrop-blur-[8px] dark:bg-white/5',
@@ -215,12 +215,12 @@ export const ChatInput = memo(function ChatInput({
                     isDraggingOver ? 'border-main' : dashed ? 'border-second' : 'dark:border-line border-white/85',
                 )}
                 onDragEnter={(event) => {
-                    if (!onAddFiles || !Array.from(event.dataTransfer.types).includes('Files')) return;
+                    if (disabled || !onAddFiles || !Array.from(event.dataTransfer.types).includes('Files')) return;
                     event.preventDefault();
                     setIsDraggingOver(true);
                 }}
                 onDragOver={(event) => {
-                    if (!onAddFiles || !Array.from(event.dataTransfer.types).includes('Files')) return;
+                    if (disabled || !onAddFiles || !Array.from(event.dataTransfer.types).includes('Files')) return;
                     event.preventDefault();
                     setIsDraggingOver(true);
                 }}
@@ -268,8 +268,10 @@ export const ChatInput = memo(function ChatInput({
                 ) : null}
 
                 {contextCard ? (
-                    <div className="relative w-full max-w-[360px] [&>*]:!my-0">
-                        {contextCard}
+                    <div className="relative w-full max-w-[360px]">
+                        <div inert={disabled} className="[&>*]:!my-0">
+                            {contextCard}
+                        </div>
                         {onRemoveContextCard ? (
                             <button
                                 type="button"
@@ -287,7 +289,13 @@ export const ChatInput = memo(function ChatInput({
 
                 <ComposerImageStrip attachments={attachments} onRemove={onRemoveAttachment} />
 
-                <div className={cn('flex flex-wrap items-center gap-x-2', { 'gap-y-3': isExpanded })}>
+                <div
+                    inert={disabled}
+                    className={cn('flex flex-wrap items-center gap-x-2', {
+                        'gap-y-3': isExpanded,
+                        'opacity-60': disabled,
+                    })}
+                >
                     <textarea
                         ref={setTextareaNode}
                         autoFocus={autoFocus}
