@@ -362,6 +362,9 @@ msgstr "Bookmarks"
 msgid "Search Identity"
 msgstr "Search Identity"
 
+msgid "Incognito"
+msgstr "Incognito"
+
 msgid "Only people who follow you"
 msgstr "Only people who follow you"
 
@@ -1350,6 +1353,9 @@ msgstr "Attach files"
 msgid "Ask about this excerpt"
 msgstr "Ask about this excerpt"
 
+msgid "Firefly AI can't use your wallet, memory, or history here. This chat stays out of your history and is deleted after a day."
+msgstr "Firefly AI can't use your wallet, memory, or history here. This chat stays out of your history and is deleted after a day."
+
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "Which protocols have the highest revenue? I mean revenue, not fees."
 
@@ -1423,6 +1429,9 @@ msgid_plural "# results"
 msgstr[0] "# result"
 msgstr[1] "# results"
 
+msgid "Exit incognito"
+msgstr "Exit incognito"
+
 msgid "Upload"
 msgstr "Upload"
 
@@ -1434,6 +1443,9 @@ msgstr "Claimed {claimed} credits. You've used all of them. Redeem an invite cod
 
 msgid "This month's top Polymarket earners"
 msgstr "This month's top Polymarket earners"
+
+msgid "No history, memory, or wallet."
+msgstr "No history, memory, or wallet."
 
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "The 10 DeFi protocols holding the most value right now."
@@ -2061,6 +2073,9 @@ msgstr "Uniswap V3 Liquidity"
 
 msgid "Stablecoins on Solana"
 msgstr "Stablecoins on Solana"
+
+msgid "You're incognito"
+msgstr "You're incognito"
 
 msgid "GIFs"
 msgstr "GIFs"

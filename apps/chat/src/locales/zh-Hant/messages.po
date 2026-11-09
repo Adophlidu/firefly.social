@@ -358,6 +358,9 @@ msgstr "書籤"
 msgid "Search Identity"
 msgstr "搜尋身分"
 
+msgid "Incognito"
+msgstr "無痕模式"
+
 msgid "Only people who follow you"
 msgstr "僅限追蹤您的人"
 
@@ -1339,6 +1342,9 @@ msgstr "新增檔案"
 msgid "Ask about this excerpt"
 msgstr "就這段內容提問"
 
+msgid "Firefly AI can't use your wallet, memory, or history here. This chat stays out of your history and is deleted after a day."
+msgstr "在這裡，Firefly AI 無法使用你的錢包、記憶或歷史記錄。此對話不會出現在歷史記錄中，並會在一天後刪除。"
+
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "哪些協議收入最高？注意是 revenue，不是 fees"
 
@@ -1411,6 +1417,9 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# 則結果"
 
+msgid "Exit incognito"
+msgstr "退出無痕模式"
+
 msgid "Upload"
 msgstr "上傳"
 
@@ -1422,6 +1431,9 @@ msgstr "已領取 {claimed} Token，已全部用完，請兌換邀請碼後繼�
 
 msgid "This month's top Polymarket earners"
 msgstr "本月 Polymarket 收益榜"
+
+msgid "No history, memory, or wallet."
+msgstr "不使用歷史記錄、記憶或錢包。"
 
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "目前鎖倉價值最高的 10 個 DeFi 協議。"
@@ -2046,6 +2058,9 @@ msgstr "Uniswap V3 流動性"
 
 msgid "Stablecoins on Solana"
 msgstr "Solana 上的穩定幣"
+
+msgid "You're incognito"
+msgstr "你正處於無痕模式"
 
 msgid "GIFs"
 msgstr "GIF"

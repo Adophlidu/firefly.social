@@ -83,12 +83,16 @@ type UploadableAttachment = Pick<ChatAttachmentDraft, 'id' | 'bytes' | 'mediaTyp
 const uploads = new Map<string, Promise<string>>();
 
 /** Uploads the file to the library (once per draft) and resolves to the content URL a file part points at. */
-function uploadChatAttachment(file: UploadableAttachment): Promise<string> {
+function uploadChatAttachment(file: UploadableAttachment, isPrivate?: boolean): Promise<string> {
     if (file.artifactUrl) return Promise.resolve(file.artifactUrl);
     const existing = uploads.get(file.id);
     if (existing) return existing;
     const blob = new Blob([file.bytes as Uint8Array<ArrayBuffer>], { type: file.mediaType });
-    const pending = uploadArtifact(blob, { filename: file.filename, source: 'chat' }).then((artifact) =>
+    const pending = uploadArtifact(blob, {
+        filename: file.filename,
+        source: 'chat',
+        isPrivate,
+    }).then((artifact) =>
         // Pinned, so the message keeps pointing at these bytes after a later version.
         artifactContentUrl(artifact.artifactId, artifact.latestVersion),
     );
@@ -100,8 +104,9 @@ function uploadChatAttachment(file: UploadableAttachment): Promise<string> {
 export async function buildAttachmentUserContent(
     text: string,
     files: readonly UploadableAttachment[],
+    options: { isPrivate?: boolean } = {},
 ): Promise<Exclude<SendTurnInput['message'], string | undefined>> {
-    const urls = await Promise.all(files.map(uploadChatAttachment));
+    const urls = await Promise.all(files.map((file) => uploadChatAttachment(file, options.isPrivate)));
     const parts: Exclude<SendTurnInput['message'], string | undefined> = [];
     if (text) parts.push({ type: 'text', text });
 

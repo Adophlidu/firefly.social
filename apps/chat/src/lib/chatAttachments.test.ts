@@ -94,6 +94,19 @@ describe('buildAttachmentUserContent', () => {
         expect(uploadArtifact).toHaveBeenCalledWith(expect.any(Blob), { filename: 'shot.png', source: 'chat' });
     });
 
+    it('marks an incognito upload private', async () => {
+        await buildAttachmentUserContent(
+            '',
+            [{ id: 'private-1', bytes: new Uint8Array([1]), mediaType: 'image/png', filename: 'p.png' }],
+            { isPrivate: true },
+        );
+        expect(uploadArtifact).toHaveBeenCalledWith(expect.any(Blob), {
+            filename: 'p.png',
+            source: 'chat',
+            isPrivate: true,
+        });
+    });
+
     it('reuses a library file without uploading it again', async () => {
         const parts = await buildAttachmentUserContent('', [
             {

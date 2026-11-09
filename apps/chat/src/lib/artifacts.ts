@@ -4,6 +4,7 @@ import { saveBlobAs } from '@dimensiondev/ui/sandboxFiles';
 import { EVE_HOST } from '#/constants.js';
 import { ApiError, apiFetch } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
+import { PRIVATE_SESSION_HEADER } from '#/lib/incognito.js';
 
 /** Where a file came from. Unknown values are user files; the list is expected to grow. */
 export type ArtifactSource = 'chat' | 'library' | 'agent';
@@ -102,22 +103,28 @@ export async function uploadArtifact(
     options: {
         filename: string;
         source: 'chat' | 'library';
+        /** An incognito composer's upload: never listed, deleted with the chat. */
+        isPrivate?: boolean;
         /** Byte progress, 0 to 1. Present only for callers that draw a progress bar. */
         onProgress?: (fraction: number) => void;
     },
 ): Promise<Artifact> {
     const params = new URLSearchParams({ source: options.source, filename: options.filename });
     const path = `/api/artifacts?${params.toString()}`;
+    const privateHeaders: Record<string, string> = options.isPrivate ? { [PRIVATE_SESSION_HEADER]: '1' } : {};
     // fetch has no upload progress. Chat sends without a bar and keeps using it.
     if (!options.onProgress) {
         const { artifact } = await apiFetch<{ artifact: Artifact }>(path, {
             method: 'POST',
-            headers: { 'Content-Type': file.type || 'application/octet-stream' },
+            headers: {
+                'Content-Type': file.type || 'application/octet-stream',
+                ...privateHeaders,
+            },
             body: file,
         });
         return artifact;
     }
-    const headers = await getAuthHeaders();
+    const headers = { ...(await getAuthHeaders()), ...privateHeaders };
     return postArtifact(path, file, headers, options.onProgress);
 }
 

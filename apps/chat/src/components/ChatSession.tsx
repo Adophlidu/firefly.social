@@ -108,6 +108,7 @@ import {
     requestHostStreamingStatus,
     requestHostSyncMediaViewerEntries,
 } from '#/lib/iframeBridge.js';
+import { PRIVATE_SESSION_HEADER } from '#/lib/incognito.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import {
     type ChatModelId,
@@ -157,6 +158,12 @@ interface ChatSessionProps {
     isHistoryUnconfirmed: boolean;
     /** The host's `?embedded=1` hint, so SSR already renders the embedded-only chrome. */
     initialEmbedded: boolean;
+    /**
+     * A private session: the backend keeps it out of lists and memory, and this
+     * mount keeps it out of the URL and every browser store.
+     */
+    isIncognito: boolean;
+    onEnterIncognito: () => void;
     /** Remount this blank chat when Next still thinks we are on `/`. */
     onResetBlankChat: () => void;
     /** A blank chat got its id from the first stream; called before the URL mirrors it. */
@@ -178,6 +185,8 @@ export function ChatSession({
     latestData,
     isHistoryUnconfirmed,
     initialEmbedded,
+    isIncognito,
+    onEnterIncognito,
     onResetBlankChat,
     onSessionAssigned,
     onOutdated,
@@ -467,8 +476,12 @@ export function ChatSession({
     // the ref here is what makes a model switched mid-thread apply to the
     // next turn without remounting the hook.
     const requestHeaders = useCallback(
-        async () => ({ ...(await getAuthHeaders()), 'x-firefly-model': selectedModelIdRef.current }),
-        [],
+        async () => ({
+            ...(await getAuthHeaders()),
+            'x-firefly-model': selectedModelIdRef.current,
+            ...(isIncognito ? { [PRIVATE_SESSION_HEADER]: '1' } : {}),
+        }),
+        [isIncognito],
     );
 
     // Read once: eve takes its resume option at mount.
@@ -511,6 +524,7 @@ export function ChatSession({
     // Cache each settled turn, so a reopen paints it without waiting on `/history`.
     useEffect(() => {
         const cursor = agent.session;
+        if (isIncognito) return;
         if (agent.status !== 'ready' || !cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
         cachedStreamIndexRef.current = cursor.streamIndex;
         const meta = cacheMetaRef.current;
@@ -529,7 +543,7 @@ export function ChatSession({
                 now: new Date().toISOString(),
             }),
         );
-    }, [agent.status, agent.session, agent.events, initialData]);
+    }, [isIncognito, agent.status, agent.session, agent.events, initialData]);
 
     // A brand-new chat (sessionId prop null) gets its id from the first stream
     // event, not from the route. Once it's known, mirror it into the URL so a
@@ -543,12 +557,14 @@ export function ChatSession({
         const liveSessionId = agent.session?.sessionId;
         if (!liveSessionId || liveSessionId === effectiveSessionId) return;
         setEffectiveSessionId(liveSessionId);
+        // Refreshing clears an incognito chat, so its id never reaches a URL.
+        if (isIncognito) return;
         setStoredModelId(liveSessionId, selectedModelId);
         onSessionAssigned(liveSessionId);
         // Built from the basePath, not the current pathname: New chat leaves a
         // mirrored id in the address bar, and appending to it stacks ids.
         window.history.replaceState(null, '', `${CHAT_BASE_PATH}/${liveSessionId}`);
-    }, [sessionId, agent.session?.sessionId, effectiveSessionId, selectedModelId, onSessionAssigned]);
+    }, [isIncognito, sessionId, agent.session?.sessionId, effectiveSessionId, selectedModelId, onSessionAssigned]);
 
     // Same reasoning as the effect above, but for the HOST's own top-level URL:
     // when embedded, that's the address bar the user actually refreshes, and
@@ -558,9 +574,9 @@ export function ChatSession({
     // directly from a URL, or one picked from the history panel), so the host
     // stays in sync regardless of how this session became the active one.
     useEffect(() => {
-        if (!effectiveSessionId) return;
+        if (!effectiveSessionId || isIncognito) return;
         requestHostSessionSync(effectiveSessionId);
-    }, [effectiveSessionId]);
+    }, [effectiveSessionId, isIncognito]);
 
     const send = agent.send;
     const respond = agent.respond;
@@ -616,9 +632,10 @@ export function ChatSession({
     useEffect(
         () => () => {
             const id = liveSessionIdRef.current;
+            if (isIncognito) return;
             if (id && (isBusyRef.current || isWaitingOnInputRef.current)) markLeftMidTurn(id);
         },
-        [],
+        [isIncognito],
     );
     useEffect(() => {
         const id = agent.session?.sessionId;
@@ -632,10 +649,11 @@ export function ChatSession({
     useTurnCompletionNotification({
         isBusy,
         lastAssistantMessage,
-        sessionId: effectiveSessionId,
+        // The host's card would link back to a thread no URL may open.
+        sessionId: isIncognito ? null : effectiveSessionId,
         embedded,
     });
-    useSandboxFileCapture(effectiveSessionId, messages, isBusy);
+    useSandboxFileCapture(isIncognito ? null : effectiveSessionId, messages, isBusy);
 
     useEffect(() => {
         if (!embedded || !effectiveSessionId) return;
@@ -649,7 +667,8 @@ export function ChatSession({
     // writes it some time after the turn, so ask a few times once a turn settles.
     const hasTitle = title !== null;
     useEffect(() => {
-        if (hasTitle || isBusy || !effectiveSessionId) return;
+        // The backend names no private session.
+        if (hasTitle || isBusy || !effectiveSessionId || isIncognito) return;
         let attempt = 0;
         let timer: number | undefined;
         const schedule = () => {
@@ -670,7 +689,7 @@ export function ChatSession({
             attempt = TITLE_REFRESH_DELAYS_MS.length;
             window.clearTimeout(timer);
         };
-    }, [hasTitle, isBusy, effectiveSessionId]);
+    }, [hasTitle, isBusy, effectiveSessionId, isIncognito]);
 
     const turnFailure = useMemo(() => findTrailingTurnFailure(streamEvents), [streamEvents]);
     // Share snapshots only finished turns; sessionId alone arrives mid-stream.
@@ -757,7 +776,10 @@ export function ChatSession({
         [],
     );
     // Blank (empty) chats hide the command button entirely.
-    const availableCommands = hasMessages ? SESSION_COMMANDS : [];
+    // Incognito leaves out `/clear`: its confirmation promises the chat stays in history.
+    const availableCommands = hasMessages
+        ? SESSION_COMMANDS.filter((command) => !isIncognito || command.name !== 'clear')
+        : [];
     const selectedModelOption = getChatModelOption(selectedModelId);
     const modelMenuOptions = getChatModelOptions().map((option) => ({
         id: option.id,
@@ -773,7 +795,7 @@ export function ChatSession({
 
     useComposerDraft({
         draftKey: getComposerDraftKey(sessionId),
-        enabled: !isReadOnly,
+        enabled: !isReadOnly && !isIncognito,
         textDraft: { text: value, quote, contextCard },
         attachments,
         // Something typed or handed over by the host before the restore wins.
@@ -856,7 +878,7 @@ export function ChatSession({
             );
             // Attachments go to the library first; the turn carries their content URLs.
             const payload = files.length
-                ? buildAttachmentUserContent(text, files).catch((error: unknown) => {
+                ? buildAttachmentUserContent(text, files, { isPrivate: isIncognito }).catch((error: unknown) => {
                       enqueueSnackbar(
                           error instanceof ApiError && error.status === 415
                               ? t`This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON.`
@@ -884,7 +906,7 @@ export function ChatSession({
                     setAttachments([...files]);
                 });
         },
-        [send, enqueueSnackbar, t],
+        [send, enqueueSnackbar, isIncognito, t],
     );
 
     // Once the agent reports the turn, regenerate no longer needs this latch.
@@ -1001,14 +1023,14 @@ export function ChatSession({
 
     // Standalone loads get the Artifacts page's handoff in-process instead of over the bridge.
     useEffect(() => {
-        if (sessionId !== null || initialData !== null) return;
+        if (sessionId !== null || initialData !== null || isIncognito) return;
         const pending = takePendingArtifactAttachment();
         if (pending) void handleHostArtifactRef.current(pending);
-    }, [sessionId, initialData]);
+    }, [sessionId, initialData, isIncognito]);
 
     // Only a blank chat takes a handoff; announce readiness once listening.
     useEffect(() => {
-        if (sessionId !== null || initialData !== null) return;
+        if (sessionId !== null || initialData !== null || isIncognito) return;
         let consumed = false;
         const listener = (event: MessageEvent) => {
             if (event.origin !== window.location.origin || event.source !== window.parent) return;
@@ -1027,7 +1049,7 @@ export function ChatSession({
         window.addEventListener('message', listener);
         requestHostComposeReady();
         return () => window.removeEventListener('message', listener);
-    }, [sessionId, initialData]);
+    }, [sessionId, initialData, isIncognito]);
 
     // The host's file picker over this thread: the pick lands in the composer like a file from disk.
     useEffect(() => {
@@ -1224,7 +1246,7 @@ export function ChatSession({
 
     const handleSelectModel = (modelId: ChatModelId) => {
         setSelectedModelId(modelId);
-        if (effectiveSessionId) setStoredModelId(effectiveSessionId, modelId);
+        if (effectiveSessionId && !isIncognito) setStoredModelId(effectiveSessionId, modelId);
     };
 
     const handleShare = () => {
@@ -1264,6 +1286,11 @@ export function ChatSession({
         // a session id, and both New chat buttons have to clear it.
         if (isAlreadyBlankChat(sessionId, effectiveSessionId, hasMessages || displayError !== undefined)) return;
         requestHostCloseMediaViewer();
+        if (isIncognito) {
+            // Stays incognito, and the host's URL already says so.
+            onResetBlankChat();
+            return;
+        }
         requestHostNewChat();
         // Already a blank chat (its id at most mirrored into the URL): bump
         // ChatPage's key so this remounts empty.
@@ -1419,34 +1446,40 @@ export function ChatSession({
             <div
                 className={cn(
                     'flex size-full min-h-0 flex-col overflow-hidden',
-                    { 'md:border-r md:border-line': !embedded },
+                    // Keeps the blank composer put across modes. The incognito frame starts 22px higher
+                    // than the header's 66px and ends 6px sooner, which moves the 50cqh center up 14px.
+                    { '[--chat-blank-shift:14px]': isIncognito },
+                    { 'md:border-r md:border-line': !embedded && !isIncognito },
                     className,
                 )}
             >
-                <ChatHeader
-                    thread={
-                        hasMessages
-                            ? {
-                                  title,
-                                  isReadOnly,
-                                  isBookmarked,
-                                  canShare,
-                                  isShareLoading: shareBusy === 'all',
-                                  isShareBusy: shareBusy !== null,
-                                  isBookmarkBusy: bookmarkBusy,
-                                  onShare: handleShare,
-                                  onToggleBookmark: handleBookmark,
-                              }
-                            : null
-                    }
-                    embedded={embedded}
-                    onNewChat={handleNewSession}
-                    onOpenHistory={openHistory}
-                    onOpenArtifacts={
-                        embedded && hasMessages && !isReadOnly ? requestHostOpenArtifactPicker : openArtifacts
-                    }
-                    onOpenSettings={() => requestHostOpenSettings()}
-                />
+                {isIncognito ? null : (
+                    <ChatHeader
+                        thread={
+                            hasMessages
+                                ? {
+                                      title,
+                                      isReadOnly,
+                                      isBookmarked,
+                                      canShare,
+                                      isShareLoading: shareBusy === 'all',
+                                      isShareBusy: shareBusy !== null,
+                                      isBookmarkBusy: bookmarkBusy,
+                                      onShare: handleShare,
+                                      onToggleBookmark: handleBookmark,
+                                  }
+                                : null
+                        }
+                        embedded={embedded}
+                        onNewChat={handleNewSession}
+                        onOpenHistory={openHistory}
+                        onOpenArtifacts={
+                            embedded && hasMessages && !isReadOnly ? requestHostOpenArtifactPicker : openArtifacts
+                        }
+                        onOpenSettings={() => requestHostOpenSettings()}
+                        onEnterIncognito={onEnterIncognito}
+                    />
+                )}
 
                 {isArchived && hasMessages ? (
                     <div className="flex flex-col items-center gap-1 px-4 pb-2 md:px-6">
@@ -1464,13 +1497,14 @@ export function ChatSession({
                         // Quota failures are explained by the notice in the composer's place.
                         error={quotaErrorBlock ? undefined : displayError}
                         onRespond={handleRespond}
-                        onShare={isReadOnly ? undefined : handleShareMessage}
+                        // The backend refuses both on a private session.
+                        onShare={isReadOnly || isIncognito ? undefined : handleShareMessage}
                         sharingTurnId={shareBusy !== null && shareBusy !== 'all' ? shareBusy : null}
                         shareDisabled={shareBusy !== null}
                         onReload={handleReloadMessage}
                         feedbackByTurn={feedbackByTurn}
-                        onFeedback={effectiveSessionId ? handleFeedback : undefined}
-                        onFeedbackComment={effectiveSessionId ? handleFeedbackComment : undefined}
+                        onFeedback={effectiveSessionId && !isIncognito ? handleFeedback : undefined}
+                        onFeedbackComment={effectiveSessionId && !isIncognito ? handleFeedbackComment : undefined}
                         sessionId={effectiveSessionId}
                         onSendFollowup={isReadOnly || quotaBlock ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}
@@ -1482,7 +1516,7 @@ export function ChatSession({
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}
                         enableScrollToBottom={!isReadOnly}
-                        className="min-h-0 flex-1 px-4 pb-4 md:px-6"
+                        className={cn('min-h-0 flex-1 px-4 pb-4 md:px-6', { 'pt-4': isIncognito })}
                     />
                 ) : null}
 
@@ -1499,13 +1533,13 @@ export function ChatSession({
                             // Pin the input slightly above the frame center. The offset is the title
                             // block (8rem mobile, 9rem desktop), not the panels under the input, so
                             // opening or closing those panels grows downward and the input stays put.
-                            'gap-6 pb-24 pt-[max(2rem,calc(50cqh_-_8rem))] md:pt-[max(2rem,calc(50cqh_-_9rem))]':
+                            'gap-6 pb-24 pt-[max(2rem,calc(50cqh_-_8rem_+_var(--chat-blank-shift,0px)))] md:pt-[max(2rem,calc(50cqh_-_9rem_+_var(--chat-blank-shift,0px)))]':
                                 !hasMessages,
                         })}
                     >
                         {hasMessages ? null : (
                             <h1 className="mb-5 text-center font-inter text-[32px] font-bold leading-tight -tracking-wide text-main md:text-[44px]">
-                                <Trans>Web3, answered.</Trans>
+                                {isIncognito ? <Trans>You're incognito</Trans> : <Trans>Web3, answered.</Trans>}
                             </h1>
                         )}
                         {hasMessages && quotaNotice && !isReadOnly ? (
@@ -1546,6 +1580,8 @@ export function ChatSession({
                                             claim more.
                                         </Trans>
                                     )
+                                ) : isIncognito ? (
+                                    <Trans>No history, memory, or wallet.</Trans>
                                 ) : (
                                     <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
                                 )}
@@ -1571,7 +1607,16 @@ export function ChatSession({
                         ) : (
                             composer
                         )}
-                        {hasMessages ? null : (
+                        {hasMessages ? null : isIncognito ? (
+                            (quotaNotice ?? (
+                                <p className="max-w-md text-center text-caption text-second">
+                                    <Trans>
+                                        Firefly AI can't use your wallet, memory, or history here. This chat stays out
+                                        of your history and is deleted after a day.
+                                    </Trans>
+                                </p>
+                            ))
+                        ) : (
                             <>
                                 <RecentArtifacts
                                     className="w-full max-w-2xl"
@@ -1605,7 +1650,7 @@ export function ChatSession({
                 confirmLabel={<Trans>Clear</Trans>}
             />
 
-            {embedded ? null : (
+            {embedded || isIncognito ? null : (
                 <ChatHistoryPanel
                     open={isHistoryOpen}
                     onClose={() => setIsHistoryOpen(false)}

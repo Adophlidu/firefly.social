@@ -8,6 +8,7 @@ import NextLink from 'next/link.js';
 import { usePathname } from 'next/navigation.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { ChatIncognitoFrame } from '#/components/ChatIncognitoFrame.js';
 import { ChatSession } from '#/components/ChatSession.js';
 import { CHAT_BASE_PATH } from '#/constants.js';
 import { ApiError, type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
@@ -18,7 +19,8 @@ import {
     writeCachedHistory,
 } from '#/lib/historyCache.js';
 import { isOpenTurnHistory, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
-import { isHostOpenSessionMessage, requestHostSessionSwitchReady } from '#/lib/iframeBridge.js';
+import { isHostOpenSessionMessage, requestHostIncognito, requestHostSessionSwitchReady } from '#/lib/iframeBridge.js';
+import { blankChatPath, hasIncognitoParam } from '#/lib/incognito.js';
 
 // A hung `/history` must not hold a cached mount's sends forever.
 const CONFIRM_TIMEOUT_MS = 10_000;
@@ -63,12 +65,42 @@ interface LoadedSession {
  * The thread comes from the pathname, not the route param: New chat and a
  * brand-new chat's id mirror both use the raw History API (no server round
  * trip), which Next syncs into `usePathname` but not into route params.
+ *
+ * Incognito lives in this mount and `?incognito`, never in a thread URL: both
+ * directions remount a blank chat, so a reload or a second tab cannot reopen one.
  */
-export function ChatPage({ embedded }: { embedded: boolean }) {
+export function ChatPage({ embedded, initialIncognito = false }: { embedded: boolean; initialIncognito?: boolean }) {
     const sessionId = sessionIdFromPathname(usePathname());
     const [loaded, setLoaded] = useState<LoadedSession | null>(sessionId ? null : { sessionId: null, history: null });
     const [notFound, setNotFound] = useState(false);
     const [blankChatNonce, setBlankChatNonce] = useState(0);
+    const [incognitoMode, setIncognitoMode] = useState(initialIncognito);
+    const incognitoModeRef = useRef(incognitoMode);
+    incognitoModeRef.current = incognitoMode;
+    // A real thread is never shown as incognito: the private flag is only read when a session is created.
+    const isIncognito = incognitoMode && sessionId === null;
+    const switchIncognito = useCallback(
+        (incognito: boolean) => {
+            setIncognitoMode(incognito);
+            setBlankChatNonce((n) => n + 1);
+            window.history.replaceState(null, '', blankChatPath(CHAT_BASE_PATH, { embedded, incognito }));
+            requestHostIncognito(incognito);
+        },
+        [embedded],
+    );
+
+    // Back or Forward over this frame's own entries: the address decides the mode.
+    useEffect(() => {
+        const listener = () => {
+            const incognito = hasIncognitoParam(window.location.search);
+            if (incognito === incognitoModeRef.current) return;
+            setIncognitoMode(incognito);
+            setBlankChatNonce((n) => n + 1);
+            requestHostIncognito(incognito);
+        };
+        window.addEventListener('popstate', listener);
+        return () => window.removeEventListener('popstate', listener);
+    }, []);
     // A settled mount does not resume, so newer turns arrive only with `latest`.
     const handleOutdated = useCallback(() => {
         setLoaded((prev) =>
@@ -212,8 +244,8 @@ export function ChatPage({ embedded }: { embedded: boolean }) {
         return () => window.clearTimeout(timer);
     }, [isFadingIn]);
 
-    return (
-        <div className="chat-shell relative h-dvh w-full bg-primaryBottom">
+    const page = (
+        <div className={cn('chat-shell relative w-full bg-primaryBottom', isIncognito ? 'h-full' : 'h-dvh')}>
             {notFound ? (
                 <div className="flex size-full flex-col">
                     <NotFound
@@ -234,6 +266,8 @@ export function ChatPage({ embedded }: { embedded: boolean }) {
                     latestData={shown.latest ?? null}
                     isHistoryUnconfirmed={shown.unconfirmed === true}
                     initialEmbedded={embedded}
+                    isIncognito={isIncognito}
+                    onEnterIncognito={() => switchIncognito(true)}
                     onResetBlankChat={() => setBlankChatNonce((n) => n + 1)}
                     onSessionAssigned={(id) => {
                         adoptedSessionIdRef.current = id;
@@ -252,6 +286,8 @@ export function ChatPage({ embedded }: { embedded: boolean }) {
             )}
         </div>
     );
+
+    return isIncognito ? <ChatIncognitoFrame onExit={() => switchIncognito(false)}>{page}</ChatIncognitoFrame> : page;
 }
 
 /** `usePathname` omits the basePath: `/` is a blank chat, `/<id>` a thread. */

@@ -101,6 +101,15 @@ export function requestHostNewChat() {
 }
 
 /**
+ * Tell the host this frame entered or left incognito, so it mirrors `?incognito`
+ * into its URL and gives the frame the whole viewport.
+ */
+export function requestHostIncognito(enabled: boolean) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'incognito', enabled }, window.location.origin);
+}
+
+/**
  * Host → iframe: focus the composer. Sent on iframe load (page open /
  * refresh) and after the host history drawer finishes closing, so focus
  * can land on the textarea once Headless UI's dialog trap has released.

@@ -3,6 +3,7 @@
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
+import { EyeOffIcon } from '@dimensiondev/icons/EyeOffIcon';
 import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
@@ -42,6 +43,7 @@ interface ChatHeaderProps {
     onOpenHistory: () => void;
     onOpenArtifacts: () => void;
     onOpenSettings: () => void;
+    onEnterIncognito: () => void;
 }
 
 export const ChatHeader = memo(function ChatHeader({
@@ -51,32 +53,46 @@ export const ChatHeader = memo(function ChatHeader({
     onOpenHistory,
     onOpenArtifacts,
     onOpenSettings,
+    onEnterIncognito,
 }: ChatHeaderProps) {
     const { t } = useLingui();
 
+    const moreMenu = (
+        <MoreActionMenu
+            tooltip={t`More`}
+            buttonClassName="size-8 justify-center rounded-lg text-main hover:bg-lightBg"
+            button={<MoreIcon className="size-5" />}
+        >
+            <MenuGroup className="min-w-44">
+                <MenuActionItem icon={<LayersIcon className="size-4" />} onSelect={onOpenArtifacts}>
+                    <Trans>Artifacts</Trans>
+                </MenuActionItem>
+                {embedded ? (
+                    <MenuActionItem icon={<SettingsIcon className="size-4" />} onSelect={onOpenSettings}>
+                        <Trans>Settings</Trans>
+                    </MenuActionItem>
+                ) : null}
+            </MenuGroup>
+        </MoreActionMenu>
+    );
+
     if (!thread) {
         return (
-            <div className="flex items-center justify-end gap-3 p-4 md:px-6">
+            // Fixed height: ChatSession's `--chat-blank-shift` assumes it to hold the composer across modes.
+            <div className="flex h-[66px] items-center justify-end gap-3 px-4 md:px-6">
                 <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onOpenHistory}>
                     <ClockIcon width={20} height={20} />
                     <span className="max-md:sr-only">
                         <Trans>History</Trans>
                     </span>
                 </button>
-                <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onOpenArtifacts}>
-                    <LayersIcon width={20} height={20} />
+                <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onEnterIncognito}>
+                    <EyeOffIcon width={20} height={20} />
                     <span className="max-md:sr-only">
-                        <Trans>Artifacts</Trans>
+                        <Trans>Incognito</Trans>
                     </span>
                 </button>
-                {embedded ? (
-                    <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onOpenSettings}>
-                        <SettingsIcon width={20} height={20} />
-                        <span className="max-md:sr-only">
-                            <Trans>Settings</Trans>
-                        </span>
-                    </button>
-                ) : null}
+                {moreMenu}
             </div>
         );
     }
@@ -110,22 +126,7 @@ export const ChatHeader = memo(function ChatHeader({
                 )}
                 <IconButton icon={ClockIcon} label={t`History`} className="text-main" onClick={onOpenHistory} />
                 <IconButton icon={EditSquareIcon} label={t`New chat`} className="text-main" onClick={onNewChat} />
-                <MoreActionMenu
-                    tooltip={t`More`}
-                    buttonClassName="size-8 justify-center rounded-lg text-main hover:bg-lightBg"
-                    button={<MoreIcon className="size-5" />}
-                >
-                    <MenuGroup className="min-w-44">
-                        <MenuActionItem icon={<LayersIcon className="size-4" />} onSelect={onOpenArtifacts}>
-                            <Trans>Artifacts</Trans>
-                        </MenuActionItem>
-                        {embedded ? (
-                            <MenuActionItem icon={<SettingsIcon className="size-4" />} onSelect={onOpenSettings}>
-                                <Trans>Settings</Trans>
-                            </MenuActionItem>
-                        ) : null}
-                    </MenuGroup>
-                </MoreActionMenu>
+                {moreMenu}
             </div>
         </div>
     );

@@ -35,6 +35,10 @@ function pushChatUrl(path: string) {
     window.dispatchEvent(new Event('firefly-chat-url'));
 }
 
+function hasIncognitoParam() {
+    return new URLSearchParams(window.location.search).has('incognito');
+}
+
 /** The thread id in a `/chat/:id` address, `null` for `/chat`, `undefined` for anything else (`/chat/artifacts` too). */
 function chatSessionIdFromPathname(pathname: string): string | null | undefined {
     const match = /\/chat(?:\/([^/]+))?\/?$/.exec(pathname);
@@ -49,7 +53,7 @@ function chatSessionIdFromPathname(pathname: string): string | null | undefined 
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
 // requestHostCloseMediaViewer / requestHostOpenCredentials / requestHostOpenSettings /
 // requestHostAiQuota / requestHostComposeReady / requestHostSessionSwitchReady /
-// requestHostOpenArtifacts / requestHostOpenArtifactPicker / requestHostOpenChat /
+// requestHostOpenArtifacts / requestHostOpenArtifactPicker / requestHostOpenChat / requestHostIncognito /
 // the layout's inline `painted` script / inbound focus-composer / inbound
 // session-archived / inbound session-renamed / inbound compose / inbound attach-artifact / inbound open-session
 // / outbound reset-chat / outbound ai-quota). Not part of
@@ -62,6 +66,7 @@ interface ChatBridgeMessage {
         | 'session'
         | 'session-bookmarked'
         | 'new-chat'
+        | 'incognito'
         | 'open-artifacts'
         | 'open-artifact-picker'
         | 'open-chat'
@@ -80,6 +85,8 @@ interface ChatBridgeMessage {
         | 'refresh-media-viewer'
         | 'sync-media-viewer-entries';
     sessionId?: string;
+    /** incognito: the frame entered (`true`) or left it. */
+    enabled?: boolean;
     streaming?: boolean;
     url?: string;
     title?: string;
@@ -172,6 +179,10 @@ interface ChatEmbedProps {
  * `onLoad` stays as the fallback for cross-origin local dev. It's keyed on
  * `iframeKey`, so a session switch (which remounts the iframe) brings it back
  * without an effect-driven reset.
+ *
+ * Incognito belongs to the frame, which switches itself in place; the host only
+ * mirrors `?incognito` and lifts the frame over the app shell. The frame never
+ * asks to mirror an incognito session's id, so the address stays `/chat?incognito`.
  */
 export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: ChatEmbedProps) {
     const router = useRouter();
@@ -201,6 +212,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
     const bridgeFrameRef = useBridgeFrameRef('chat', iframeRef);
     const pendingComposerFocus = useRef(false);
     const [blankChatNonce, setBlankChatNonce] = useState(0);
+    // ChatAccessGate renders this only after its client-side checks, so `window` is there.
+    const [isIncognito, setIsIncognito] = useState(() => !sessionId && !shareId && !view && hasIncognitoParam());
+    const isIncognitoRef = useRef(isIncognito);
+    isIncognitoRef.current = isIncognito;
     const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null);
     // The thread the current iframe shows, once it differs from the route's (an in-frame switch or a new chat's id).
     const [frameSession, setFrameSession] = useState<{ iframeKey: string; sessionId: string | null } | null>(null);
@@ -215,13 +230,17 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
     const isMediaViewerOpen = useMediaViewerStore.use.isOpen();
     const iframeKey = view ?? (shareId ? `share-${shareId}` : (sessionId ?? `new-${blankChatNonce}`));
     // `?embedded=1` lets the chat SSR its embedded-only chrome (Settings) instead of popping it in after hydration.
-    const iframeSrc = view
+    const nextIframeSrc = view
         ? `/chat-iframe/${view}?embedded=1`
         : shareId
           ? `/chat-iframe/share/${shareId}`
           : sessionId
             ? `/chat-iframe/${sessionId}?embedded=1`
-            : '/chat-iframe?embedded=1';
+            : `/chat-iframe?embedded=1${isIncognito ? '&incognito' : ''}`;
+    // Fixed per frame: the frame switches incognito itself, and a new `src` would reload it.
+    const iframeSrcRef = useRef({ iframeKey, src: nextIframeSrc });
+    if (iframeSrcRef.current.iframeKey !== iframeKey) iframeSrcRef.current = { iframeKey, src: nextIframeSrc };
+    const iframeSrc = iframeSrcRef.current.src;
     const isIframeLoaded = loadedIframeKey === iframeKey;
     const iframeKeyRef = useRef(iframeKey);
     iframeKeyRef.current = iframeKey;
@@ -404,7 +423,8 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 const section =
                     event.data.section === 'usage' || event.data.section === 'redeem' ? event.data.section : undefined;
                 // A thread keeps its place under a modal; a blank chat has nothing to lose and gets the page.
-                if (frameSessionIdRef.current) setSettingsModal({ open: true, section });
+                // Incognito always takes the modal: leaving the page would end the chat.
+                if (frameSessionIdRef.current || isIncognitoRef.current) setSettingsModal({ open: true, section });
                 else routerRef.current.push(section ? `/chat/settings?section=${section}` : '/chat/settings');
                 return;
             }
@@ -474,6 +494,16 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 invalidateBookmarkedChatSessions();
                 return;
             }
+            if (event.data.type === 'incognito') {
+                const enabled = event.data.enabled === true;
+                lastSyncedSessionId.current = undefined;
+                setIsIncognito(enabled);
+                setFrameSession({ iframeKey: iframeKeyRef.current, sessionId: null });
+                setStreamingSessionId(null);
+                replaceChatUrl(enabled ? '/chat?incognito' : '/chat');
+                resetMediaViewer();
+                return;
+            }
             if (event.data.type === 'new-chat') {
                 lastSyncedSessionId.current = undefined;
                 setFrameSession({ iframeKey: iframeKeyRef.current, sessionId: null });
@@ -498,6 +528,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
             // URL out from under ChatAccessGate's public-share bypass.
             if (sessionId || shareId || view) return;
             lastSyncedSessionId.current = undefined;
+            setIsIncognito(false);
             setStreamingSessionId(null);
             setBlankChatNonce((n) => n + 1);
             replaceChatUrl('/chat');
@@ -513,11 +544,25 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
         setStreamingSessionId(null);
     }, [sessionId, blankChatNonce]);
 
+    // Next re-shows a kept-alive /chat: the frame follows the address that brought it back.
+    useEffect(() => {
+        const incognito = hasIncognitoParam();
+        if (incognito === isIncognitoRef.current || (incognito && (sessionId || shareId || view))) return;
+        lastSyncedSessionId.current = undefined;
+        setIsIncognito(incognito);
+        setBlankChatNonce((n) => n + 1);
+    }, [sessionId, shareId, view]);
+
     // Back/Forward over entries an in-frame switch pushed: Next restores the same
     // page, so the iframe has to be told which thread the address now names.
     useEffect(() => {
         if (shareId || view) return;
         const listener = () => {
+            // Back or Forward across incognito. A reload lands on whatever the address now names.
+            if (isIncognitoRef.current !== hasIncognitoParam()) {
+                window.location.reload();
+                return;
+            }
             const id = chatSessionIdFromPathname(window.location.pathname);
             if (id === undefined || id === frameSessionIdRef.current) return;
             if (id) {
@@ -544,7 +589,15 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
 
     return (
         <>
-            <div className="flex h-dvh w-full overflow-hidden md:border-r md:border-line lg:[&:has([data-media-viewer])]:border-r-0 [&:has([data-resizing])_iframe]:pointer-events-none">
+            <div
+                className={cn(
+                    'flex overflow-hidden [&:has([data-resizing])_iframe]:pointer-events-none',
+                    // Over the app shell's sidebar (z-30); modals still sit above it.
+                    isIncognito
+                        ? 'fixed inset-0 z-40'
+                        : 'h-dvh w-full md:border-r md:border-line lg:[&:has([data-media-viewer])]:border-r-0',
+                )}
+            >
                 <div className={cn('relative min-w-0 flex-1', isMediaViewerOpen ? 'max-md:hidden' : undefined)}>
                     <iframe
                         ref={bridgeFrameRef}

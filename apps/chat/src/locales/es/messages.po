@@ -363,6 +363,9 @@ msgstr "Marcadores"
 msgid "Search Identity"
 msgstr "Buscar identidad"
 
+msgid "Incognito"
+msgstr "Incógnito"
+
 msgid "Only people who follow you"
 msgstr "Solo las personas que te siguen"
 
@@ -1351,6 +1354,9 @@ msgstr "Adjuntar archivos"
 msgid "Ask about this excerpt"
 msgstr "Pregunta sobre este fragmento"
 
+msgid "Firefly AI can't use your wallet, memory, or history here. This chat stays out of your history and is deleted after a day."
+msgstr "Aquí Firefly AI no puede usar tu billetera, memoria ni historial. Este chat no aparece en tu historial y se elimina al cabo de un día."
+
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "¿Qué protocolos tienen los mayores ingresos? Me refiero a ingresos (revenue), no a comisiones (fees)."
 
@@ -1424,6 +1430,9 @@ msgid_plural "# results"
 msgstr[0] "# resultado"
 msgstr[1] "# resultados"
 
+msgid "Exit incognito"
+msgstr "Salir de incógnito"
+
 msgid "Upload"
 msgstr "Subir"
 
@@ -1435,6 +1444,9 @@ msgstr "Has reclamado {claimed} créditos. Ya los usaste todos. Canjea un códig
 
 msgid "This month's top Polymarket earners"
 msgstr "Los que más ganan en Polymarket este mes"
+
+msgid "No history, memory, or wallet."
+msgstr "Sin historial, memoria ni billetera."
 
 msgid "The 10 DeFi protocols holding the most value right now."
 msgstr "Los 10 protocolos DeFi con más valor bloqueado ahora mismo."
@@ -2063,6 +2075,9 @@ msgstr "Liquidez Uniswap V3"
 
 msgid "Stablecoins on Solana"
 msgstr "Stablecoins en Solana"
+
+msgid "You're incognito"
+msgstr "Estás en modo incógnito"
 
 msgid "GIFs"
 msgstr "GIFs"
