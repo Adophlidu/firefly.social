@@ -101,8 +101,10 @@ let root: Root;
 let container: HTMLDivElement;
 const reactTestEnvironment = globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean };
 
+let queryClient: QueryClient;
+
 async function render() {
-    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     await act(async () => {
         root.render(
             <QueryClientProvider client={queryClient}>
@@ -119,6 +121,13 @@ async function render() {
     await vi.waitFor(() => expect(container.querySelector('[data-testid="loading"]')).toBeNull());
     await act(async () => {
         await Promise.resolve();
+    });
+}
+
+// Query observers notify on a later macrotask, so a state change reaches React only after this.
+async function flushQueryNotifications() {
+    await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve));
     });
 }
 
@@ -155,6 +164,61 @@ describe('BetEventClient predict account', () => {
 
         await vi.waitFor(() => expect(container.querySelector('[data-testid="form"]')?.textContent).toBe('buy-market'));
         expect(mocks.forms.at(-1)?.proxyAddress).toBeNull();
+    });
+
+    it('keeps the form mounted while a refetch confirms there is no account', async () => {
+        mocks.getPolymarketAccount.mockRejectedValue(new InvalidPolymarketAccountError());
+        await render();
+        await vi.waitFor(() => expect(container.querySelector('[data-testid="form"]')).not.toBeNull());
+        const form = container.querySelector('[data-testid="form"]');
+
+        let settle = (_error: Error) => {};
+        mocks.getPolymarketAccount.mockImplementationOnce(() => new Promise((_, reject) => (settle = reject)));
+        // What FIREFLY_WALLET_REFRESH does when the host re-expands the wallet.
+        let refresh = Promise.resolve();
+        await act(async () => {
+            refresh = queryClient.invalidateQueries();
+        });
+        await flushQueryNotifications();
+
+        expect(queryClient.getQueryState(['getPolymarketAccount'])?.status).toBe('pending');
+        expect(container.querySelector('[data-testid="loading"]')).toBeNull();
+        expect(container.querySelector('[data-testid="form"]')).toBe(form);
+
+        await act(async () => {
+            settle(new InvalidPolymarketAccountError());
+            await refresh;
+        });
+        expect(container.querySelector('[data-testid="form"]')).toBe(form);
+        expect(mocks.forms.at(-1)?.proxyAddress).toBeNull();
+    });
+
+    it('hands the form the account a refetch finds', async () => {
+        mocks.getPolymarketAccount.mockRejectedValue(new InvalidPolymarketAccountError());
+        await render();
+        await vi.waitFor(() => expect(mocks.forms.length).toBeGreaterThan(0));
+
+        mocks.getPolymarketAccount.mockResolvedValue({ proxyAddress: PROXY });
+        await act(async () => {
+            await queryClient.invalidateQueries();
+        });
+
+        await vi.waitFor(() => expect(mocks.forms.at(-1)?.proxyAddress).toBe(PROXY));
+    });
+
+    it('waits again when the account query is reset', async () => {
+        mocks.getPolymarketAccount.mockRejectedValue(new InvalidPolymarketAccountError());
+        await render();
+        await vi.waitFor(() => expect(container.querySelector('[data-testid="form"]')).not.toBeNull());
+
+        mocks.getPolymarketAccount.mockImplementationOnce(() => new Promise(() => {}));
+        await act(async () => {
+            void queryClient.resetQueries();
+        });
+        await flushQueryNotifications();
+
+        expect(container.querySelector('[data-testid="loading"]')).not.toBeNull();
+        expect(container.querySelector('[data-testid="form"]')).toBeNull();
     });
 
     it('passes the proxy address of an existing account to the form', async () => {

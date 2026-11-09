@@ -33,6 +33,15 @@ describe('useOpenBetDeposit', () => {
         expect(getBetDepositReturnPath()).toBeUndefined();
     });
 
+    it('forgets an order form the user left when a deposit starts from elsewhere', async () => {
+        mocks.totalBalance = '100';
+        await useOpenBetDeposit()(origin);
+        expect(getBetDepositReturnPath()).toBeDefined();
+
+        await useOpenBetDeposit()();
+        expect(getBetDepositReturnPath()).toBeUndefined();
+    });
+
     it('opens the QR deposit over the order form, with the form in the URL', async () => {
         mocks.totalBalance = '0';
         await useOpenBetDeposit()(origin);

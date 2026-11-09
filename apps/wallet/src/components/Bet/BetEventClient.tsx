@@ -71,6 +71,7 @@ import {
 import { computePolymarketMarketBuyFeeUsd, parsePolymarketTakerFeeRate } from '#/helpers/polymarketTakerFee.js';
 import { resolveBetEventPageConfig } from '#/helpers/resolveBetEventPageConfig.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useIsPolymarketAccountLoading } from '#/hooks/bet/useIsPolymarketAccountLoading.js';
 import { useOpenBetDeposit } from '#/hooks/bet/useOpenBetDeposit.js';
 import { useIsBetsBlocked } from '#/hooks/useGeoblock.js';
 import { logger } from '#/lib/Logger.js';
@@ -175,14 +176,15 @@ function useBetEventQueryParams() {
 
 export default function BetEventClient({ id }: { id: string }) {
     // No predict account is not an error here: the order form still shows, and a deposit creates it.
-    const { data: account, isPending } = useQuery({
+    const accountQuery = useQuery({
         ...getPolymarketAccountQueryOptions(),
         throwOnError: (error, query) =>
             query.state.data === undefined && !(error instanceof InvalidPolymarketAccountError),
     });
+    const isAccountLoading = useIsPolymarketAccountLoading(accountQuery);
 
-    if (isPending) return <BetEventLoading />;
-    return <BetEventContent id={id} proxyAddress={(account?.proxyAddress as Address | undefined) ?? null} />;
+    if (isAccountLoading) return <BetEventLoading />;
+    return <BetEventContent id={id} proxyAddress={(accountQuery.data?.proxyAddress as Address | undefined) ?? null} />;
 }
 
 function BetEventContent({ id, proxyAddress }: { id: string; proxyAddress: Address | null }) {

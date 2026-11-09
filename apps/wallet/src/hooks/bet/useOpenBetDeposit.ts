@@ -2,7 +2,7 @@ import { isLessThan } from '@dimensiondev/web3/numbers';
 import { useNavigate } from '@tanstack/react-router';
 
 import { ModalType } from '#/configs/modalRoutes.js';
-import { rememberBetDepositReturn } from '#/helpers/betDepositReturn.js';
+import { clearBetDepositReturn, rememberBetDepositReturn } from '#/helpers/betDepositReturn.js';
 import { useTotalBalance } from '#/hooks/useTotalBalance.js';
 
 // Below this balance the swap-based "Fund via Firefly Wallet" flow has nothing to
@@ -40,6 +40,8 @@ export function useOpenBetDeposit() {
     const { data: totalBalance } = useTotalBalance();
 
     return async (origin?: BetDepositOrigin) => {
+        // A deposit from elsewhere must not land on a form the user left earlier.
+        if (!origin) clearBetDepositReturn();
         if (shouldRouteToCryptoDeposit(totalBalance)) {
             if (origin) {
                 navigate({

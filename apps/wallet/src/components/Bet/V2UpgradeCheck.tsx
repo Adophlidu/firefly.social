@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { V2UpgradeModal } from '#/components/Bet/V2UpgradeModal.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { InvalidPolymarketAccountError } from '#/constants/error.js';
+import { useIsPolymarketAccountLoading } from '#/hooks/bet/useIsPolymarketAccountLoading.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getPolymarketUpgradeTaskQueryOptions } from '#/queries/firefly/getPolymarketUpgradeTaskQueryOptions.js';
 
@@ -15,8 +16,9 @@ export function V2UpgradeCheck({ children }: V2UpgradeCheckProps) {
     const accountQuery = useQuery(getPolymarketAccountQueryOptions());
     const proxyAddress = accountQuery.data?.proxyAddress;
     const upgradeTaskQuery = useQuery(getPolymarketUpgradeTaskQueryOptions(proxyAddress));
+    const isAccountLoading = useIsPolymarketAccountLoading(accountQuery);
 
-    if (accountQuery.isPending) return <LoadingPanel />;
+    if (isAccountLoading) return <LoadingPanel />;
 
     if (accountQuery.isError) {
         if (accountQuery.error instanceof InvalidPolymarketAccountError) return <>{children}</>;
