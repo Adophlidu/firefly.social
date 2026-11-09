@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isMethodAllowed, PARENT_SENDER_KIND, resolveRequestSender } from '#/requestPolicy.js';
+import { isIframeBridgeMethod, isMethodAllowed, PARENT_SENDER_KIND, resolveRequestSender } from '#/requestPolicy.js';
 import { IframeBridgeMethod } from '#/types.js';
 
 function createWindow(): Window {
@@ -30,6 +30,15 @@ describe('resolveRequestSender', () => {
         expect(resolveRequestSender({ source: opener, parentWindow: null, resolveFrameKind })).toBeNull();
         expect(resolveRequestSender({ source: opener, parentWindow, resolveFrameKind })).toBeNull();
         expect(resolveRequestSender({ source: null, parentWindow, resolveFrameKind })).toBeNull();
+    });
+});
+
+describe('isIframeBridgeMethod', () => {
+    it('accepts bridge methods and rejects prototype names', () => {
+        expect(isIframeBridgeMethod(IframeBridgeMethod.COMPOSE)).toBe(true);
+        expect(isIframeBridgeMethod('toString')).toBe(false);
+        expect(isIframeBridgeMethod('constructor')).toBe(false);
+        expect(isIframeBridgeMethod(undefined)).toBe(false);
     });
 });
 

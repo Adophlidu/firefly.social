@@ -60,6 +60,12 @@ describe('resolveActivityIframeSrc', () => {
         expect(resolveActivityIframeSrc({ name: 'haidilao', url: '/event/haidilao?agent=firefly_app' })).toBeNull();
     });
 
+    it('refuses protocol-relative and scheme-like paths', () => {
+        expect(resolveActivityIframeSrc({ iframe: '//evil.example/path' })).toBeNull();
+        expect(resolveActivityIframeSrc({ iframe: '/\\evil.example' })).toBeNull();
+        expect(resolveActivityIframeSrc({ url: 'javascript:alert(1)' })).toBeNull();
+    });
+
     it('refuses absolute/external urls (never embed other origins)', () => {
         // Prod-host urls stay absolute (only canary/staging/beta normalize), so they are not embedded either.
         expect(

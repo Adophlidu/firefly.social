@@ -1,3 +1,5 @@
+import { isSameOriginPath } from '@dimensiondev/iframe-bridge';
+
 /**
  * Rewrite admin-configured activity URLs pointing at canary/staging/beta hosts
  * (e.g. https://staging.firefly.social/event/x) into site-relative paths
@@ -13,8 +15,10 @@ export function normalizeActivityUrl(url: string): string {
  * The fullscreen-iframe src for an activity's configured content, or null when
  * it should not be embedded: the dedicated `iframe` path wins, `url` is the
  * fallback for activities configured before the field existed (empty string is
- * unset). Absolute/external urls are never embedded, and a src pointing back
- * at the activity's own /event page would recurse onto itself.
+ * unset). Absolute, external and protocol-relative urls are never embedded
+ * (`//evil` would pass a leading-slash check, then `location.replace` on mobile
+ * follows it). A src pointing back at the activity's own /event page would
+ * recurse onto itself.
  */
 export function resolveActivityIframeSrc(activity: {
     name?: string;
@@ -22,7 +26,7 @@ export function resolveActivityIframeSrc(activity: {
     iframe?: string | null;
 }): string | null {
     const candidate = normalizeActivityUrl(activity.iframe || activity.url || '');
-    if (!candidate.startsWith('/')) return null;
+    if (!isSameOriginPath(candidate)) return null;
 
     const path = candidate.split('?')[0] ?? candidate;
     if (activity.name && path === `/event/${activity.name}`) return null;

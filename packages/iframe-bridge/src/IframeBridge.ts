@@ -5,6 +5,7 @@ import { resolveRegisteredFrameKind } from '#/frameRegistry.js';
 import { getTargetWindow } from '#/getTargetWindow.js';
 import {
     type IframeBridgePermissions,
+    isIframeBridgeMethod,
     isMethodAllowed,
     type RequestSender,
     resolveRequestSender,
@@ -232,6 +233,12 @@ export class IframeBridgeProvider {
             // Handle the request
             Promise.resolve()
                 .then(() => {
+                    // The parent skips the per-kind allowlist. A name that is not a bridge method
+                    // would otherwise index the handler map and reach Object.prototype (`toString`,
+                    // `constructor`).
+                    if (!isIframeBridgeMethod(method)) {
+                        throw new Error('[iframe-bridge] Unknown bridge method.');
+                    }
                     if (!isMethodAllowed(sender, method, options?.permissions)) {
                         throw new Error(`[iframe-bridge] ${method} is not permitted for ${sender.kind} frames.`);
                     }

@@ -1,4 +1,11 @@
-import type { IframeBridgeMethod } from '#/types.js';
+import { IframeBridgeMethod } from '#/types.js';
+
+const BRIDGE_METHOD_NAMES: ReadonlySet<string> = new Set(Object.values(IframeBridgeMethod));
+
+/** `postMessage` data is caller-controlled; the cast to {@link IframeBridgeMethod} does not check it. */
+export function isIframeBridgeMethod(method: unknown): method is IframeBridgeMethod {
+    return typeof method === 'string' && BRIDGE_METHOD_NAMES.has(method);
+}
 
 /**
  * Which methods each registered frame kind may call. A kind that is missing may call nothing;

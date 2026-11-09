@@ -155,6 +155,36 @@ describe('IframeBridgeProvider.onRequest', () => {
             expect.anything(),
         );
     });
+
+    it('rejects prototype method names from the parent instead of dispatching them', async () => {
+        const parent = createPeer();
+        const { win, dispatch } = createWindow(parent.contentWindow);
+        vi.stubGlobal('window', win);
+        const handler = vi.fn(async () => 'ok');
+        const provider = new IframeBridgeProvider();
+        // The wallet host installs no per-kind policy, so the parent would otherwise be unrestricted.
+        cleanups.push(provider.onRequest(handler));
+
+        for (const method of ['toString', 'constructor']) {
+            dispatch({
+                origin: ORIGIN,
+                source: parent.contentWindow,
+                data: { type: 'iframe-bridge-request', method, id: method, params: {} },
+            });
+        }
+        await flush();
+
+        expect(handler).not.toHaveBeenCalled();
+        expect(parent.postMessage).toHaveBeenCalledTimes(2);
+        for (const [message] of parent.postMessage.mock.calls) {
+            expect(message).toEqual(
+                expect.objectContaining({
+                    type: 'iframe-bridge-response',
+                    payload: { error: expect.stringContaining('Unknown bridge method') },
+                }),
+            );
+        }
+    });
 });
 
 describe('IframeBridgeProvider.request response binding', () => {

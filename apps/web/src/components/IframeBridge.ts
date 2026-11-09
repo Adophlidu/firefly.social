@@ -50,6 +50,7 @@ import {
 } from '#/helpers/enqueueMessage.js';
 import { fetchImageAsMediaObject } from '#/helpers/fetchImageAsMediaObject.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
+import { isComposeImageUrl } from '#/helpers/isComposeImageUrl.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import type { PolymarketShareImageParams } from '#/helpers/polymarketShareImage.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
@@ -240,6 +241,11 @@ function handleChatNotification(params: IframeBridgeRequestArguments[IframeBridg
     document.addEventListener('visibilitychange', onVisible);
 }
 
+function requireEnqueueHref(href: string) {
+    if (!isHttpUrl(href)) throw new Error('ENQUEUE_MESSAGE: href must be an http(s) URL');
+    return href;
+}
+
 const createAllEvents = (router: ReturnType<typeof useRouter>) => {
     const allEvents: {
         [K in IframeBridgeMethod]: (
@@ -258,8 +264,12 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         },
         [IframeBridgeMethod.COMPOSE]: async (params: IframeBridgeRequestArguments[IframeBridgeMethod.COMPOSE]) => {
             const chars = transformComposeTextToChars(params.text);
-            const images = params.imageUrls?.length
-                ? await Promise.all(params.imageUrls.slice(0, 4).map((url) => fetchImageAsMediaObject(url)))
+            const imageUrls = params.imageUrls?.slice(0, 4);
+            if (imageUrls?.some((url) => !isComposeImageUrl(url))) {
+                throw new Error('COMPOSE: imageUrls must be http(s) URLs or base64 image data URLs');
+            }
+            const images = imageUrls?.length
+                ? await Promise.all(imageUrls.map((url) => fetchImageAsMediaObject(url)))
                 : undefined;
 
             const composeType = params.type ?? 'compose';
@@ -334,7 +344,7 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                     if (params.href) {
                         enqueueLinkSuccessMessage(params.message, {
                             duration: params.duration,
-                            href: params.href,
+                            href: requireEnqueueHref(params.href),
                             description: params.description,
                         });
                     } else {
@@ -350,7 +360,7 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                     if (params.href) {
                         enqueueLinkInfoMessage(params.message, {
                             duration: params.duration,
-                            href: params.href,
+                            href: requireEnqueueHref(params.href),
                             description: params.description,
                         });
                     } else {
