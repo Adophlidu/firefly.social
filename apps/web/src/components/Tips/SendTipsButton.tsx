@@ -16,7 +16,6 @@ import { memo, useCallback, useContext } from 'react';
 import { useConnection } from 'wagmi';
 
 import { EstimatedCost } from '#/components/Tips/EstimatedCost.js';
-import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
 import { CloseTipsOnSuccessContext, TipsSuccessContext } from '#/components/Tips/views/RootView.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
@@ -24,6 +23,7 @@ import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueu
 import { resolveCurrentFireflyAccountId, resolveFireflyAccountId } from '#/helpers/resolveFireflyProfileId.js';
 import { resolveNetworkProvider } from '#/helpers/resolveNetworkProvider.js';
 import { resolveTransferProvider } from '#/helpers/resolveTokenTransfer.js';
+import { TipsRoutePath } from '#/helpers/tipsFlow.js';
 import { useSolanaWalletProvider } from '#/hooks/useSolanaWalletProvider.js';
 import { checkFreeGasEligibility } from '#/providers/firefly/freeGas/checkFreeGasEligibility.js';
 import { EventId } from '#/providers/types/Telemetry.js';
@@ -44,6 +44,7 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
         token,
         recipient,
         tokenAmount: amount,
+        computedTokenAmount,
         update,
         identity,
         amount: customAmount,
@@ -183,7 +184,10 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
             router.navigate({ to: TipsRoutePath.SUCCESS });
             update({ isSending: false, hasError: false });
         } catch (error) {
-            if (isUserRejectErrorInWallet(error)) return;
+            if (isUserRejectErrorInWallet(error)) {
+                update({ isSending: false });
+                return;
+            }
 
             update({ hasError: true, isSending: false, hash: null, error: error as Error });
             enqueueMessageFromError(error, <Trans>Failed to send tip.</Trans>);
@@ -204,7 +208,8 @@ const SendTipsButton = memo<SendTipsButtonProps>(function SendTipsButton({ conne
         context,
     ]);
 
-    const isValidating = isLoading || isRefetching;
+    // Send transfers the debounced amount, so wait until it matches the amount on screen.
+    const isValidating = isLoading || isRefetching || amount !== computedTokenAmount;
     const disabled = !connected ? false : isValidating || isSending || !!value?.disabled;
 
     if (showLoadingView) {

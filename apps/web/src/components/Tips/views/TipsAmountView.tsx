@@ -5,26 +5,18 @@ import { CloseCircleIcon } from '@dimensiondev/icons/CloseCircleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
-import type { ReactNode } from 'react';
+import { Navigate } from '@tanstack/react-router';
+import { memo } from 'react';
 
 import { SendWithEVM, SendWithSolana } from '#/components/Tips/SendTipsButton.js';
 import { TipsRecipient } from '#/components/Tips/TipsRecipient.js';
 import { TipsStatus } from '#/components/Tips/TipsStatus.js';
-import { TipsTokenInput } from '#/components/Tips/TipsTokenInput.js';
 import { TokenAmountInput } from '#/components/Tips/TokenAmountInput.js';
+import { TipsRoutePath } from '#/helpers/tipsFlow.js';
 import { useTipsStore } from '#/store/useTipsStore.js';
 
-function TipsField({ label, children }: { label: ReactNode; children: ReactNode }) {
-    return (
-        <section className="text-left">
-            <h3 className="mb-2 text-small font-medium leading-[18px] text-second">{label}</h3>
-            {children}
-        </section>
-    );
-}
-
 function FailedView() {
-    const { error, reset } = useTipsStore();
+    const { error, update } = useTipsStore();
     return (
         <div className="flex flex-col pt-2">
             <TipsStatus
@@ -39,17 +31,23 @@ function FailedView() {
                     ) : null
                 }
             />
-            <ActionButton className="mt-8 h-11 text-medium" onClick={reset}>
+            <ActionButton
+                className="mt-8 flex-none"
+                onClick={() => {
+                    update({ hash: null, hasError: false, error: null, isSending: false });
+                }}
+            >
                 <Trans>Try again</Trans>
             </ActionButton>
         </div>
     );
 }
 
-export function TipsMainView() {
-    const { recipient, showLoadingView, showFailedView } = useTipsStore();
+export const TipsAmountView = memo(function TipsAmountView() {
+    const { recipient, token, showLoadingView, showFailedView } = useTipsStore();
 
     if (!recipient) return null;
+    if (!token) return <Navigate to={TipsRoutePath.SELECT_TOKEN} replace />;
 
     const button = recipient.networkType === NetworkType.Ethereum ? <SendWithEVM /> : <SendWithSolana />;
 
@@ -71,16 +69,9 @@ export function TipsMainView() {
 
     return (
         <div className="flex flex-col gap-5">
-            <TipsField label={<Trans>To</Trans>}>
-                <TipsRecipient />
-            </TipsField>
-            <TipsField label={<Trans>Token</Trans>}>
-                <TipsTokenInput />
-            </TipsField>
-            <TipsField label={<Trans>Amount</Trans>}>
-                <TokenAmountInput />
-            </TipsField>
+            <TipsRecipient />
+            <TokenAmountInput />
             <div>{button}</div>
         </div>
     );
-}
+});

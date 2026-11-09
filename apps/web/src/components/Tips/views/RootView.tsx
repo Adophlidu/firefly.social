@@ -9,9 +9,11 @@ import { Trans } from '@lingui/react/macro';
 import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
 import { createContext, useContext } from 'react';
 
-import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
+import { TipsStepBar } from '#/components/Tips/TipsStepBar.js';
 import { closeTipsModal } from '#/controllers/openTipsModal.js';
+import { tipsStepFromPath } from '#/helpers/tipsFlow.js';
 import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
+import { useTipsStore } from '#/store/useTipsStore.js';
 
 export const OpenTipsModalContext = createContext<boolean>(false);
 export const CloseTipsOnSuccessContext = createContext(false);
@@ -23,11 +25,15 @@ export function RootView() {
     const isMedium = useIsMedium();
     const router = useRouter();
     const open = useContext(OpenTipsModalContext);
+    const { showLoadingView, showFailedView, isSending } = useTipsStore();
 
     const { location, matches } = useRouterState();
     const pathname = location.pathname;
     const contextTitle = [...matches].reverse().find((x) => x.context.title)?.context.title;
     const title = contextTitle ?? <Trans>Tips</Trans>;
+    const step = tipsStepFromPath(pathname);
+    const showSteps = !!step && !showLoadingView && !showFailedView;
+    const showBack = showSteps && !isSending && router.history.canGoBack();
 
     const onBack = () => {
         router.history.back();
@@ -37,10 +43,11 @@ export function RootView() {
         closeTipsModal();
     };
 
-    const isListView = pathname === TipsRoutePath.SELECT_RECIPIENT || pathname === TipsRoutePath.SELECT_TOKEN;
+    const isListView = step === 'recipient' || step === 'token';
     const content = (
         <div className={cn('flex w-full flex-col', { 'h-[382px] md:h-[512px]': isListView })}>
-            <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
+            {step && !showLoadingView && !showFailedView ? <TipsStepBar step={step} /> : null}
+            <div className={cn('no-scrollbar min-h-0 flex-1', isListView ? 'overflow-hidden' : 'overflow-y-auto')}>
                 <Outlet />
             </div>
         </div>
@@ -51,8 +58,8 @@ export function RootView() {
             <Modal
                 title={title}
                 size="md"
-                enableClose={!isListView}
-                enableBack={isListView}
+                enableClose={!showBack}
+                enableBack={showBack}
                 open={open}
                 onBack={onBack}
                 onClose={onClose}
@@ -67,8 +74,8 @@ export function RootView() {
         <Popover open={open} onClose={onClose} dialogPanelClassName="!pt-5">
             <ModalTitle
                 title={title}
-                enableClose={!isListView}
-                enableBack={isListView}
+                enableClose={!showBack}
+                enableBack={showBack}
                 onBack={onBack}
                 onClose={onClose}
                 className="px-1 pb-4 pt-2"

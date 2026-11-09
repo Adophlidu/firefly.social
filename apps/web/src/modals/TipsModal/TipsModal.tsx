@@ -5,13 +5,15 @@ import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEns
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
-import { type Ref, useCallback, useMemo, useState } from 'react';
+import { type Ref, useCallback, useEffect, useMemo, useState } from 'react';
 
-import { TipsModelRouter, TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
+import { TipsModelRouter } from '#/components/Tips/TipsModalRouter.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { resolveInitialTipsRoute, tipsPathForStep } from '#/helpers/tipsFlow.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { TipsModalRefType, TipsSuccessResult } from '#/modals/TipsModal/refs.js';
 import type { FireflyTipsProfile } from '#/providers/types/Firefly.js';
+import { normalizeTipUsdtPreset, useTipsPreferenceStore } from '#/store/useTipsPreferenceStore.js';
 import { useTipsStore } from '#/store/useTipsStore.js';
 
 function formatTipsProfiles(profiles: FireflyProfile[]) {
@@ -64,7 +66,8 @@ interface Props {
 }
 
 export function TipsModal({ ref }: Props) {
-    const { reset, update, open, recipientList } = useTipsStore();
+    const { reset, update, open, recipientList, amount } = useTipsStore();
+    const hasHydrated = useTipsPreferenceStore((state) => state.hasHydrated);
     // Held in render state (not a ref) so the success handler is passed down on the same render that opens the modal.
     const [successOptions, setSuccessOptions] = useState<{
         onSuccess?: (result: TipsSuccessResult) => Promise<void> | void;
@@ -97,6 +100,7 @@ export function TipsModal({ ref }: Props) {
                             : handle,
                     pureWallet,
                     socialProfiles,
+                    selectedUsdtValue: normalizeTipUsdtPreset(useTipsPreferenceStore.getState().selectedUsdtValue),
                 });
             } catch (error) {
                 enqueueMessageFromError(error, <Trans>Failed to send tip. Please try again later.</Trans>);
@@ -115,10 +119,14 @@ export function TipsModal({ ref }: Props) {
         dispatch?.close();
     }, [dispatch]);
 
-    const hasRecipients = recipientList.length;
+    useEffect(() => {
+        if (!open || !hasHydrated || amount) return;
+        update({ selectedUsdtValue: normalizeTipUsdtPreset(useTipsPreferenceStore.getState().selectedUsdtValue) });
+    }, [open, hasHydrated, amount, update]);
+
     const initialEntries = useMemo(
-        () => (hasRecipients ? [TipsRoutePath.TIPS] : [TipsRoutePath.NO_AVAILABLE_WALLET]),
-        [hasRecipients],
+        () => [tipsPathForStep(resolveInitialTipsRoute(recipientList.length))],
+        [recipientList],
     );
 
     return (

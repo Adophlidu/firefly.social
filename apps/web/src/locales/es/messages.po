@@ -3761,9 +3761,6 @@ msgstr "Días"
 msgid "TBD"
 msgstr "Por definir"
 
-msgid "Custom token amount"
-msgstr "Cantidad personalizada de tokens"
-
 msgid "Owner can change balance"
 msgstr "El propietario puede cambiar el saldo"
 
@@ -6807,9 +6804,6 @@ msgstr "Color de fuente"
 msgid "Decoding the sign…"
 msgstr "Decodificando el signo…"
 
-msgid "Choose Wallet"
-msgstr "Seleccionar Cartera"
-
 msgid "Daily"
 msgstr "Diario"
 
@@ -7810,9 +7804,6 @@ msgstr "Buscar <0>publicaciones</0>, <1>usuarios</1>, <2>predicciones</2> y <3>t
 
 msgid "Opening {count} site previews"
 msgstr "Abriendo {count} vistas previas"
-
-msgid "Choose a token to send"
-msgstr "Elige un token para enviar"
 
 msgid "Sorry, we are not able to find a wallet for {displayName}."
 msgstr "Lo sentimos, no podemos encontrar una billetera para {displayName}."

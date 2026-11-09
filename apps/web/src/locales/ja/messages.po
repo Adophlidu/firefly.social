@@ -3738,9 +3738,6 @@ msgstr "日"
 msgid "TBD"
 msgstr "未定"
 
-msgid "Custom token amount"
-msgstr "カスタムトークン金額"
-
 msgid "Owner can change balance"
 msgstr "オーナーは残高を変更できます"
 
@@ -6767,9 +6764,6 @@ msgstr "フォントの色"
 msgid "Decoding the sign…"
 msgstr "サインを解読中…"
 
-msgid "Choose Wallet"
-msgstr "ウォレットを選択"
-
 msgid "Daily"
 msgstr "デイリー"
 
@@ -7767,9 +7761,6 @@ msgstr "キーワードまたはリンクで <0>投稿</0>、<1>ユーザー</1>
 
 msgid "Opening {count} site previews"
 msgstr "サイトプレビューを {count} 件開いています"
-
-msgid "Choose a token to send"
-msgstr "送信するトークンを選択"
 
 msgid "Sorry, we are not able to find a wallet for {displayName}."
 msgstr "{displayName} のウォレットが見つかりませんでした。"

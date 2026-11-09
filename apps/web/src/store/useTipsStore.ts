@@ -93,6 +93,7 @@ export function useTipsStore() {
 
     return {
         ...state,
+        computedTokenAmount,
         tokenAmount,
         showLoadingView: state.isSending && !state.hasError && !!state.hash,
         showFailedView: !state.isSending && state.hasError,

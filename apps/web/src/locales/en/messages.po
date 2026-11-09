@@ -3760,9 +3760,6 @@ msgstr "Days"
 msgid "TBD"
 msgstr "TBD"
 
-msgid "Custom token amount"
-msgstr "Custom token amount"
-
 msgid "Owner can change balance"
 msgstr "Owner can change balance"
 
@@ -6806,9 +6803,6 @@ msgstr "Font Color"
 msgid "Decoding the sign…"
 msgstr "Decoding the sign…"
 
-msgid "Choose Wallet"
-msgstr "Choose Wallet"
-
 msgid "Daily"
 msgstr "Daily"
 
@@ -7809,9 +7803,6 @@ msgstr "Search <0>posts</0>, <1>users</1>, <2>predictions</2> and <3>tokens</3> 
 
 msgid "Opening {count} site previews"
 msgstr "Opening {count} site previews"
-
-msgid "Choose a token to send"
-msgstr "Choose a token to send"
 
 msgid "Sorry, we are not able to find a wallet for {displayName}."
 msgstr "Sorry, we are not able to find a wallet for {displayName}."

@@ -3738,9 +3738,6 @@ msgstr "日"
 msgid "TBD"
 msgstr "待定"
 
-msgid "Custom token amount"
-msgstr "自訂代幣數額"
-
 msgid "Owner can change balance"
 msgstr "持有者可變更餘額"
 
@@ -6767,9 +6764,6 @@ msgstr "字体颜色"
 msgid "Decoding the sign…"
 msgstr "正在解讀卦象…"
 
-msgid "Choose Wallet"
-msgstr "選擇錢包"
-
 msgid "Daily"
 msgstr "每日"
 
@@ -7767,9 +7761,6 @@ msgstr "透過關鍵字或連結搜尋 <0>貼文</0>、<1>用戶</1>、<2>預測
 
 msgid "Opening {count} site previews"
 msgstr "正在開啟 {count} 個網站預覽"
-
-msgid "Choose a token to send"
-msgstr "選擇要發送的代幣"
 
 msgid "Sorry, we are not able to find a wallet for {displayName}."
 msgstr "抱歉，我們無法找到 {displayName} 的錢包。"

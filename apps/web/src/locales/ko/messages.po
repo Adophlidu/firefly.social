@@ -3738,9 +3738,6 @@ msgstr "일"
 msgid "TBD"
 msgstr "미정"
 
-msgid "Custom token amount"
-msgstr "사용자 지정 토큰 금액"
-
 msgid "Owner can change balance"
 msgstr "소유자가 잔액을 변경할 수 있음"
 
@@ -6767,9 +6764,6 @@ msgstr "글꼴 색상"
 msgid "Decoding the sign…"
 msgstr "사인 해독 중…"
 
-msgid "Choose Wallet"
-msgstr "지갑 선택"
-
 msgid "Daily"
 msgstr "데일리"
 
@@ -7767,9 +7761,6 @@ msgstr "키워드 또는 링크로 <0>게시물</0>, <1>사용자</1>, <2>예측
 
 msgid "Opening {count} site previews"
 msgstr "사이트 미리보기 {count}개 여는 중"
-
-msgid "Choose a token to send"
-msgstr "보낼 토큰 선택"
 
 msgid "Sorry, we are not able to find a wallet for {displayName}."
 msgstr "죄송합니다. {displayName}의 지갑을 찾을 수 없습니다."

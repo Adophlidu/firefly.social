@@ -20,19 +20,11 @@ import {
     TipsSuccessContext,
 } from '#/components/Tips/views/RootView.js';
 import { SuccessView } from '#/components/Tips/views/SuccessView.js';
-import { TipsMainView } from '#/components/Tips/views/TipsMainView.js';
+import { TipsAmountView } from '#/components/Tips/views/TipsAmountView.js';
 import { TipsRecipientListView } from '#/components/Tips/views/TipsRecipientListView.js';
 import { TokenSelectorView } from '#/components/Tips/views/TokenSelectorView.js';
+import { TipsRoutePath } from '#/helpers/tipsFlow.js';
 import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
-
-export enum TipsRoutePath {
-    TIPS = '/tips',
-    NO_AVAILABLE_WALLET = '/no-available-wallet',
-    SELECT_TOKEN = '/select-token',
-    SELECT_RECIPIENT = '/select-recipient',
-    LOADING = '/',
-    SUCCESS = '/success',
-}
 
 export const TipsModelRouter = memo<{
     onClose: () => void;
@@ -40,7 +32,7 @@ export const TipsModelRouter = memo<{
     closeOnSuccess?: boolean;
     open: boolean;
     initialEntries?: TipsRoutePath[];
-}>(({ onClose, onSuccess, closeOnSuccess = false, open, initialEntries = [TipsRoutePath.TIPS] }) => {
+}>(({ onClose, onSuccess, closeOnSuccess = false, open, initialEntries = [TipsRoutePath.LOADING] }) => {
     const router = useMemo(() => {
         const tipsRootRoute = createRootRoute({
             component: RootView,
@@ -52,10 +44,10 @@ export const TipsModelRouter = memo<{
             component: NoAvailableWallet,
         });
 
-        const tipsRoute = createRoute({
+        const amountRoute = createRoute({
             getParentRoute: () => tipsRootRoute,
-            path: TipsRoutePath.TIPS,
-            component: TipsMainView,
+            path: TipsRoutePath.AMOUNT,
+            component: TipsAmountView,
             beforeLoad: () => {
                 return {
                     title: <Trans>Send a tip</Trans>,
@@ -69,7 +61,7 @@ export const TipsModelRouter = memo<{
             component: TokenSelectorView,
             beforeLoad: () => {
                 return {
-                    title: <Trans>Select Token</Trans>,
+                    title: <Trans>Send a tip</Trans>,
                 };
             },
         });
@@ -80,7 +72,7 @@ export const TipsModelRouter = memo<{
             component: TipsRecipientListView,
             beforeLoad: () => {
                 return {
-                    title: <Trans>Choose Wallet</Trans>,
+                    title: <Trans>Send a tip</Trans>,
                 };
             },
         });
@@ -99,7 +91,7 @@ export const TipsModelRouter = memo<{
         });
 
         const routeTree = tipsRootRoute.addChildren([
-            tipsRoute,
+            amountRoute,
             noAvailableWalletRoute,
             tokenSelectRoute,
             loadingRoute,
@@ -108,7 +100,7 @@ export const TipsModelRouter = memo<{
         ]);
 
         const memoryHistory = createMemoryHistory({
-            initialEntries: initialEntries && initialEntries.length > 0 ? [...initialEntries] : [TipsRoutePath.TIPS],
+            initialEntries: initialEntries && initialEntries.length > 0 ? [...initialEntries] : [TipsRoutePath.LOADING],
         });
 
         return createRouter({
