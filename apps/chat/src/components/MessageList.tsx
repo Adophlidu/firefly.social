@@ -420,7 +420,7 @@ export const MessageList = memo(function MessageList({
     const clampedActiveIndex = Math.min(activeTurnIndex, Math.max(0, userMessageCount - 1));
 
     return (
-        <div className={cn('relative min-h-0', className)}>
+        <div className={cn('relative isolate min-h-0', className)}>
             <div ref={containerRef} className="overflow-anchor-none h-full overflow-y-auto">
                 <div
                     ref={contentRef}
