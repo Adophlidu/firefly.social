@@ -973,6 +973,8 @@ export function ChatSession({
     const handleHostCompose = useCallback(
         (card: ClientToolInvocation, prompt: string, autoSend: boolean) => {
             if (autoSend && prompt && !isBusyRef.current && !quotaBlockRef.current) {
+                // A card restored from the draft belongs to an earlier entity; this turn carries its own.
+                setContextCard(null);
                 runUsageCheck(hasMessagesRef.current ? 'later_send' : 'new_chat_first_send');
                 dispatchSend(composeUserMessageText(card, prompt), []);
                 return;
