@@ -22,6 +22,7 @@ import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { AI_QUOTA_INVALIDATE_EVENT, refreshAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 import { useChatSessionActions } from '#/hooks/useChatSessionActions.js';
 import { invalidateBookmarkedChatSessions, invalidateChatSessions } from '#/hooks/useChatSessions.js';
+import { useChatFullscreenStore } from '#/store/useChatFullscreenStore.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
 
@@ -34,6 +35,13 @@ function replaceChatUrl(path: string) {
 function pushChatUrl(path: string) {
     window.history.pushState(null, '', path);
     window.dispatchEvent(new Event('firefly-chat-url'));
+}
+
+function postFullscreen(frame: Window | null | undefined) {
+    frame?.postMessage(
+        { source: 'firefly-web', type: 'fullscreen', enabled: useChatFullscreenStore.getState().isFullscreen },
+        window.location.origin,
+    );
 }
 
 function hasIncognitoParam() {
@@ -55,6 +63,7 @@ function chatSessionIdFromPathname(pathname: string): string | null | undefined 
 // requestHostCloseMediaViewer / requestHostOpenCredentials / requestHostOpenSettings /
 // requestHostAiQuota / requestHostComposeReady / requestHostSessionSwitchReady /
 // requestHostOpenArtifacts / requestHostOpenArtifactPicker / requestHostOpenChat / requestHostIncognito /
+// requestHostFullscreen / inbound fullscreen /
 // the layout's inline `painted` script / inbound focus-composer / inbound
 // session-archived / inbound session-renamed / inbound compose / inbound attach-artifact / inbound open-session
 // / outbound reset-chat / outbound ai-quota). Not part of
@@ -70,6 +79,7 @@ interface ChatBridgeMessage {
         | 'session-action'
         | 'new-chat'
         | 'incognito'
+        | 'fullscreen'
         | 'open-artifacts'
         | 'open-artifact-picker'
         | 'open-chat'
@@ -90,7 +100,7 @@ interface ChatBridgeMessage {
     sessionId?: string;
     /** session-action: what the thread title menu asked for; validated, never trusted as a type. */
     action?: unknown;
-    /** incognito: the frame entered (`true`) or left it. */
+    /** incognito, fullscreen: the frame entered (`true`) or left it. */
     enabled?: boolean;
     streaming?: boolean;
     url?: string;
@@ -188,6 +198,9 @@ interface ChatEmbedProps {
  * Incognito belongs to the frame, which switches itself in place; the host only
  * mirrors `?incognito` and lifts the frame over the app shell. The frame never
  * asks to mirror an incognito session's id, so the address stays `/chat?incognito`.
+ *
+ * Fullscreen lifts the frame the same way, but the host owns it: the state has to
+ * outlive the frame, and it applies only to a chat, never to a share or the file library.
  */
 export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: ChatEmbedProps) {
     const router = useRouter();
@@ -220,6 +233,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
     // ChatAccessGate renders this only after its client-side checks, so `window` is there.
     const [isIncognito, setIsIncognito] = useState(() => !sessionId && !shareId && !view && hasIncognitoParam());
     const isIncognitoRef = useRef(isIncognito);
+    const isFullscreen = useChatFullscreenStore.use.isFullscreen();
     isIncognitoRef.current = isIncognito;
     const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null);
     // The thread the current iframe shows, once it differs from the route's (an in-frame switch or a new chat's id).
@@ -302,6 +316,11 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
     useEffect(() => {
         postAiQuotaRef.current();
     }, [limitReached, usedPercent]);
+
+    // Also re-runs when Next re-shows a kept-alive /chat, whose frame missed any change made elsewhere.
+    useEffect(() => {
+        postFullscreen(iframeRef.current?.contentWindow);
+    }, [isFullscreen]);
 
     useEffect(() => {
         const listener = () => postAiQuotaInvalidateRef.current();
@@ -399,6 +418,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
             }
             if (event.data.type === 'session-switch-ready') {
                 switchReadyIframeKeyRef.current = iframeKeyRef.current;
+                postFullscreen(iframeRef.current?.contentWindow);
                 return;
             }
             if (event.data.type === 'compose-ready') {
@@ -538,6 +558,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 resetMediaViewer();
                 return;
             }
+            if (event.data.type === 'fullscreen') {
+                useChatFullscreenStore.getState().setFullscreen(event.data.enabled === true);
+                return;
+            }
             if (event.data.type === 'new-chat') {
                 lastSyncedSessionId.current = undefined;
                 setFrameSession({ iframeKey: iframeKeyRef.current, sessionId: null });
@@ -627,19 +651,17 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 className={cn(
                     'flex overflow-hidden [&:has([data-resizing])_iframe]:pointer-events-none',
                     // Over the app shell's sidebar (z-30); modals still sit above it.
-                    isIncognito
+                    isIncognito || (isFullscreen && !shareId && !view)
                         ? 'fixed inset-0 z-40'
                         : 'h-dvh w-full md:border-r md:border-line lg:[&:has([data-media-viewer])]:border-r-0',
                 )}
             >
                 <div className={cn('relative min-w-0 flex-1', isMediaViewerOpen ? 'max-md:hidden' : undefined)}>
-                    {/* The chat header calls requestFullscreen inside this frame. */}
                     <iframe
                         ref={bridgeFrameRef}
                         key={iframeKey}
                         title="Firefly Chat"
                         src={iframeSrc}
-                        allow="fullscreen"
                         className="chat-embed-frame size-full border-0 bg-transparent"
                         onLoad={() => {
                             setLoadedIframeKey(iframeKey);

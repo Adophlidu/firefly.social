@@ -512,6 +512,16 @@ def _():
     return [shape('M12 21.5C12 21.5 4.5 15 4.5 9.75A7.5 7.5 0 0 1 19.5 9.75C19.5 15 12 21.5 12 21.5Z'), circle(12, 9.75, 2.75, role='mark')]
 
 
+@icon('fullscreen', 'system', ['full page', 'expand', 'frame'])
+def _():
+    return [mark('M3.875 8.5V3.875H8.5M15.5 3.875H20.125V8.5M20.125 15.5V20.125H15.5M8.5 20.125H3.875V15.5')]
+
+
+@icon('fullscreen-exit', 'system', ['exit full page', 'collapse', 'frame'])
+def _():
+    return [mark('M8.5 3.875V8.5H3.875M15.5 3.875V8.5H20.125M20.125 15.5H15.5V20.125M3.875 15.5H8.5V20.125')]
+
+
 @icon('scan', 'system', ['scanner', 'camera scan'])
 def _():
     return [mark('M3.875 8.5V3.875H8.5M15.5 3.875H20.125V8.5M20.125 15.5V20.125H15.5M8.5 20.125H3.875V15.5M3 12H21')]

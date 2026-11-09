@@ -87,6 +87,8 @@ import { FilterIcon } from '#/FilterIcon.js';
 import { FireflyAiIcon } from '#/FireflyAiIcon.js';
 import { FireIcon } from '#/FireIcon.js';
 import { FlagIcon } from '#/FlagIcon.js';
+import { FullscreenExitIcon } from '#/FullscreenExitIcon.js';
+import { FullscreenIcon } from '#/FullscreenIcon.js';
 import { GachaIcon } from '#/GachaIcon.js';
 import { GaugeIcon } from '#/GaugeIcon.js';
 import { GhostIcon } from '#/GhostIcon.js';
@@ -735,6 +737,20 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         keywords: ['ai', 'sparkle', 'sparkles'],
     },
     { name: 'flag', component: FlagIcon, source: 'firefly', category: 'actions', keywords: ['report'] },
+    {
+        name: 'fullscreen',
+        component: FullscreenIcon,
+        source: 'firefly',
+        category: 'system',
+        keywords: ['full page', 'expand', 'frame'],
+    },
+    {
+        name: 'fullscreen-exit',
+        component: FullscreenExitIcon,
+        source: 'firefly',
+        category: 'system',
+        keywords: ['exit full page', 'collapse', 'frame'],
+    },
     {
         name: 'gacha',
         component: GachaIcon,

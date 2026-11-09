@@ -349,6 +349,16 @@
         "category": "system",
         "keywords": ["pin", "place", "map"]
     },
+    "fullscreen": {
+        "source": "firefly",
+        "category": "system",
+        "keywords": ["full page", "expand", "frame"]
+    },
+    "fullscreen-exit": {
+        "source": "firefly",
+        "category": "system",
+        "keywords": ["exit full page", "collapse", "frame"]
+    },
     "scan": {
         "source": "firefly",
         "category": "system",

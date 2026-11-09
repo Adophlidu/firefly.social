@@ -19,7 +19,12 @@ import {
     writeCachedHistory,
 } from '#/lib/historyCache.js';
 import { isOpenTurnHistory, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
-import { isHostOpenSessionMessage, requestHostIncognito, requestHostSessionSwitchReady } from '#/lib/iframeBridge.js';
+import {
+    isHostFullscreenMessage,
+    isHostOpenSessionMessage,
+    requestHostIncognito,
+    requestHostSessionSwitchReady,
+} from '#/lib/iframeBridge.js';
 import { blankChatPath, hasIncognitoParam } from '#/lib/incognito.js';
 
 // A hung `/history` must not hold a cached mount's sends forever.
@@ -75,6 +80,8 @@ export function ChatPage({ embedded, initialIncognito = false }: { embedded: boo
     const [notFound, setNotFound] = useState(false);
     const [blankChatNonce, setBlankChatNonce] = useState(0);
     const [incognitoMode, setIncognitoMode] = useState(initialIncognito);
+    // The host owns this and reports it, including to a frame it just remounted.
+    const [isFullscreen, setIsFullscreen] = useState(false);
     const incognitoModeRef = useRef(incognitoMode);
     incognitoModeRef.current = incognitoMode;
     // A real thread is never shown as incognito: the private flag is only read when a session is created.
@@ -116,6 +123,10 @@ export function ChatPage({ embedded, initialIncognito = false }: { embedded: boo
     useEffect(() => {
         const listener = (event: MessageEvent) => {
             if (event.origin !== window.location.origin || event.source !== window.parent) return;
+            if (isHostFullscreenMessage(event.data)) {
+                setIsFullscreen(event.data.enabled);
+                return;
+            }
             if (!isHostOpenSessionMessage(event.data)) return;
             const nextId = event.data.sessionId;
             window.history.replaceState(null, '', `${CHAT_BASE_PATH}/${nextId}${embedded ? '?embedded=1' : ''}`);
@@ -268,6 +279,7 @@ export function ChatPage({ embedded, initialIncognito = false }: { embedded: boo
                     initialEmbedded={embedded}
                     isIncognito={isIncognito}
                     onEnterIncognito={() => switchIncognito(true)}
+                    isFullscreen={isFullscreen}
                     onResetBlankChat={() => setBlankChatNonce((n) => n + 1)}
                     onSessionAssigned={(id) => {
                         adoptedSessionIdRef.current = id;

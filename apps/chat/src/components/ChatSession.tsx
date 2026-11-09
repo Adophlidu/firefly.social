@@ -166,6 +166,8 @@ interface ChatSessionProps {
      */
     isIncognito: boolean;
     onEnterIncognito: () => void;
+    /** The host has lifted this frame over its app shell. */
+    isFullscreen: boolean;
     /** Remount this blank chat when Next still thinks we are on `/`. */
     onResetBlankChat: () => void;
     /** A blank chat got its id from the first stream; called before the URL mirrors it. */
@@ -189,6 +191,7 @@ export function ChatSession({
     initialEmbedded,
     isIncognito,
     onEnterIncognito,
+    isFullscreen,
     onResetBlankChat,
     onSessionAssigned,
     onOutdated,
@@ -1463,8 +1466,8 @@ export function ChatSession({
             <div
                 className={cn(
                     'flex size-full min-h-0 flex-col overflow-hidden',
-                    // The incognito frame starts 22px higher than the header and ends 6px sooner: 14px up at 50cqh.
-                    { '[--chat-blank-shift:14px]': isIncognito },
+                    // The incognito frame starts 22px higher than the header and ends 12px sooner: 17px up at 50cqh.
+                    { '[--chat-blank-shift:17px]': isIncognito },
                     { 'md:border-r md:border-line': !embedded && !isIncognito },
                     className,
                 )}
@@ -1492,6 +1495,7 @@ export function ChatSession({
                                 : null
                         }
                         embedded={embedded}
+                        isFullscreen={isFullscreen}
                         onNewChat={handleNewSession}
                         onOpenHistory={openHistory}
                         onOpenArtifacts={

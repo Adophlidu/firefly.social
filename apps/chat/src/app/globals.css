@@ -58,6 +58,30 @@ html.embedded .chat-shell {
     color-scheme: normal;
 }
 
+/* Incognito's frame and page, softer than the pure white and black of the regular chat.
+   Same order as tokens.css, so a saved theme beats the system one. */
+.chat-incognito {
+    --color-incognito-frame: #e8e9ec;
+    --color-bottom: 249 249 250; /* #f9f9fa */
+}
+
+@media (prefers-color-scheme: dark) {
+    .chat-incognito {
+        --color-incognito-frame: #2a2b2f;
+        --color-bottom: 24 25 28; /* #18191c */
+    }
+}
+
+.light .chat-incognito {
+    --color-incognito-frame: #e8e9ec;
+    --color-bottom: 249 249 250; /* #f9f9fa */
+}
+
+.dark .chat-incognito {
+    --color-incognito-frame: #2a2b2f;
+    --color-bottom: 24 25 28; /* #18191c */
+}
+
 /* Native Chromium scrollbars follow `color-scheme`. Embedded chat must keep
    `color-scheme: normal` (see above) so the iframe canvas stays transparent;
    that also forces a light (white) track even on `.dark`. Paint a thin

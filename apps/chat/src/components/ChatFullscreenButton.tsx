@@ -1,38 +1,23 @@
 'use client';
 
-import { MaximizeIcon } from '@dimensiondev/icons/MaximizeIcon';
-import { MinimizeIcon } from '@dimensiondev/icons/MinimizeIcon';
+import { FullscreenExitIcon } from '@dimensiondev/icons/FullscreenExitIcon';
+import { FullscreenIcon } from '@dimensiondev/icons/FullscreenIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
-import { memo, useEffect, useState } from 'react';
+import { memo } from 'react';
 
-export const ChatFullscreenButton = memo(function ChatFullscreenButton({ className }: { className?: string }) {
+import { requestHostFullscreen } from '#/lib/iframeBridge.js';
+
+/** Lifts the chat over the host's app shell, as incognito does; not the browser's fullscreen. */
+export const ChatFullscreenButton = memo(function ChatFullscreenButton({ isFullscreen }: { isFullscreen: boolean }) {
     const { t } = useLingui();
-    const [isFullscreen, setIsFullscreen] = useState(false);
-
-    useEffect(() => {
-        const sync = () => setIsFullscreen(document.fullscreenElement !== null);
-        sync();
-        document.addEventListener('fullscreenchange', sync);
-        return () => document.removeEventListener('fullscreenchange', sync);
-    }, []);
 
     return (
         <IconButton
-            icon={isFullscreen ? MinimizeIcon : MaximizeIcon}
+            icon={isFullscreen ? FullscreenExitIcon : FullscreenIcon}
             label={isFullscreen ? t`Exit full screen` : t`Full screen`}
-            className={cn('text-main', className)}
-            onClick={() => {
-                if (document.fullscreenElement) {
-                    void document.exitFullscreen().catch(() => undefined);
-                    return;
-                }
-                const root = document.documentElement;
-                // Missing on iPhone, and rejected when the host iframe has no allow="fullscreen".
-                if (typeof root.requestFullscreen !== 'function') return;
-                void root.requestFullscreen().catch(() => undefined);
-            }}
+            className="text-main"
+            onClick={() => requestHostFullscreen(!isFullscreen)}
         />
     );
 });

@@ -53,6 +53,8 @@ interface ChatHeaderProps {
     thread: ChatHeaderThread | null;
     /** The host owns Settings and the archive and delete confirmations; a standalone load has neither. */
     embedded: boolean;
+    /** The host has lifted this frame over its app shell. */
+    isFullscreen: boolean;
     onNewChat: () => void;
     onOpenHistory: () => void;
     onOpenArtifacts: () => void;
@@ -63,6 +65,7 @@ interface ChatHeaderProps {
 export const ChatHeader = memo(function ChatHeader({
     thread,
     embedded,
+    isFullscreen,
     onNewChat,
     onOpenHistory,
     onOpenArtifacts,
@@ -94,8 +97,8 @@ export const ChatHeader = memo(function ChatHeader({
         return (
             // Fixed height: ChatSession's `--chat-blank-shift` assumes it to hold the composer across modes.
             <div className="flex h-[66px] items-center justify-between gap-3 px-4 md:px-6">
-                <ChatFullscreenButton />
-                <div className="flex items-center gap-3">
+                {embedded ? <ChatFullscreenButton isFullscreen={isFullscreen} /> : null}
+                <div className="ml-auto flex items-center gap-3">
                     <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onOpenHistory}>
                         <ClockIcon width={20} height={20} />
                         <span className="max-md:sr-only">
@@ -117,7 +120,7 @@ export const ChatHeader = memo(function ChatHeader({
     return (
         <div className="flex items-center justify-between gap-3 p-4 md:px-6">
             <div className="flex min-w-0 flex-1 items-center gap-2">
-                <ChatFullscreenButton />
+                {embedded ? <ChatFullscreenButton isFullscreen={isFullscreen} /> : null}
                 <ChatHeaderTitle thread={thread} embedded={embedded} />
             </div>
             <div className="ml-auto flex shrink-0 items-center gap-3">

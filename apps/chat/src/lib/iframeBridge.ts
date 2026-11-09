@@ -124,6 +124,25 @@ export function requestHostIncognito(enabled: boolean) {
     window.parent.postMessage({ source: 'firefly-chat', type: 'incognito', enabled }, window.location.origin);
 }
 
+/** Ask the host to lift this frame over its app shell, or to put it back. */
+export function requestHostFullscreen(enabled: boolean) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'fullscreen', enabled }, window.location.origin);
+}
+
+export interface HostFullscreenMessage {
+    source: 'firefly-web';
+    type: 'fullscreen';
+    enabled: boolean;
+}
+
+/** Host → iframe: whether the frame is lifted over the app shell. */
+export function isHostFullscreenMessage(data: unknown): data is HostFullscreenMessage {
+    if (typeof data !== 'object' || data === null) return false;
+    const message = data as { source?: unknown; type?: unknown; enabled?: unknown };
+    return message.source === 'firefly-web' && message.type === 'fullscreen' && typeof message.enabled === 'boolean';
+}
+
 /**
  * Host → iframe: focus the composer. Sent on iframe load (page open /
  * refresh) and after the host history drawer finishes closing, so focus
