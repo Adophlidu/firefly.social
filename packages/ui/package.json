@@ -32,6 +32,10 @@
             "types": "./src/cjkFriendlyStrong.ts",
             "import": "./src/cjkFriendlyStrong.ts"
         },
+        "./formatLocalTime": {
+            "types": "./src/formatLocalTime.ts",
+            "import": "./src/formatLocalTime.ts"
+        },
         "./chatFilePreview": {
             "types": "./src/chatFilePreview.ts",
             "import": "./src/chatFilePreview.ts"

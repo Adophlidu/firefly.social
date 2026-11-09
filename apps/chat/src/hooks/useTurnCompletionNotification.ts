@@ -9,6 +9,7 @@ interface Options {
     readonly lastAssistantMessage: EveMessage | undefined;
     readonly sessionId: string | null;
     readonly embedded: boolean;
+    readonly locale: string;
 }
 
 /**
@@ -20,7 +21,13 @@ interface Options {
  * page load or a resumed in-flight turn settling does not fire a stale card.
  * Embedded-only: a standalone `/chat` load has no host.
  */
-export function useTurnCompletionNotification({ isBusy, lastAssistantMessage, sessionId, embedded }: Options): void {
+export function useTurnCompletionNotification({
+    isBusy,
+    lastAssistantMessage,
+    sessionId,
+    embedded,
+    locale,
+}: Options): void {
     const previousBusyRef = useRef(isBusy);
     const armedRef = useRef(false);
     const lastMessageRef = useRef(lastAssistantMessage);
@@ -29,6 +36,8 @@ export function useTurnCompletionNotification({ isBusy, lastAssistantMessage, se
     sessionIdRef.current = sessionId;
     const embeddedRef = useRef(embedded);
     embeddedRef.current = embedded;
+    const localeRef = useRef(locale);
+    localeRef.current = locale;
 
     useEffect(() => {
         const previousBusy = previousBusyRef.current;
@@ -42,7 +51,7 @@ export function useTurnCompletionNotification({ isBusy, lastAssistantMessage, se
 
         if (!embeddedRef.current || !sessionIdRef.current) return;
 
-        const summary = extractAssistantSummary(lastMessageRef.current);
+        const summary = extractAssistantSummary(lastMessageRef.current, localeRef.current);
         if (!summary) return;
 
         requestHostChatNotification(sessionIdRef.current, summary);

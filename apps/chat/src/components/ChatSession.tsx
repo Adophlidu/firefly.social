@@ -201,7 +201,7 @@ export function ChatSession({
     onOutdated,
     className,
 }: ChatSessionProps) {
-    const { t } = useLingui();
+    const { t, i18n } = useLingui();
     const router = useRouter();
     const enqueueSnackbar = useEnqueueSnackbar();
     const SESSION_COMMANDS: ChatCommand[] = [
@@ -661,6 +661,7 @@ export function ChatSession({
         // The host's card would link back to a thread no URL may open.
         sessionId: isIncognito ? null : effectiveSessionId,
         embedded,
+        locale: i18n.locale,
     });
     useSandboxFileCapture(isIncognito ? null : effectiveSessionId, messages, isBusy);
 
