@@ -165,6 +165,9 @@ msgstr "查看订单"
 msgid "Tell Firefly what to remember"
 msgstr "告诉 Firefly 要记住什么"
 
+msgid "Connect Telegram to chat with Firefly AI there."
+msgstr "连接 Telegram，即可在 Telegram 里和 Firefly AI 聊天。"
+
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
 msgstr "已在 {sourceName} 上关注 @{0}"
@@ -5308,6 +5311,9 @@ msgstr "搜索帖子"
 
 msgid "Your Recovery Phrase"
 msgstr "你的助记词"
+
+msgid "Telegram chats will appear here."
+msgstr "Telegram 对话会显示在这里。"
 
 #. placeholder {0}: channel.name
 msgid "Added #{0} on {sourceName}"

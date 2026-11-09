@@ -1088,6 +1088,9 @@ msgstr "거부하면 안 되는데도 거부함"
 msgid "Unpin"
 msgstr "고정 해제"
 
+msgid "Telegram chats will appear here."
+msgstr "Telegram 채팅이 여기에 표시됩니다."
+
 msgid "Everything app for Web3 natives"
 msgstr "Web3 네이티브를 위한 올인원 앱"
 
@@ -1253,6 +1256,9 @@ msgstr "출처"
 
 msgid "You can't send a tip to yourself."
 msgstr "자신에게는 팁을 보낼 수 없습니다."
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "No message requests"
 msgstr "메시지 요청이 없습니다"

@@ -165,6 +165,9 @@ msgstr "注文を表示"
 msgid "Tell Firefly what to remember"
 msgstr "Firefly に覚えてほしいことを伝える"
 
+msgid "Connect Telegram to chat with Firefly AI there."
+msgstr "Telegram を接続すると、Telegram 上で Firefly AI とチャットできます。"
+
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
 msgstr "{sourceName} で @{0} をフォローしました"
@@ -5308,6 +5311,9 @@ msgstr "投稿を検索"
 
 msgid "Your Recovery Phrase"
 msgstr "リカバリーフレーズ"
+
+msgid "Telegram chats will appear here."
+msgstr "Telegram のチャットがここに表示されます。"
 
 #. placeholder {0}: channel.name
 msgid "Added #{0} on {sourceName}"

@@ -175,6 +175,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                 onPin={handlePin}
                 onArchive={(sessionId) => setConfirm({ open: true, action: { type: 'archive', sessionId } })}
                 onDelete={(sessionId) => setConfirm({ open: true, action: { type: 'delete', sessionId } })}
+                telegramTab
             />
             <ChatConfirmModal
                 open={confirm.open}

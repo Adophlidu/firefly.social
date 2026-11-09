@@ -1386,6 +1386,9 @@ msgstr "Refused when it shouldn't have"
 msgid "Unpin"
 msgstr "Unpin"
 
+msgid "Telegram chats will appear here."
+msgstr "Telegram chats will appear here."
+
 msgid "Compare the TVL of two lending giants."
 msgstr "Compare the TVL of two lending giants."
 
@@ -1638,6 +1641,9 @@ msgstr "Sources"
 
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "Could not open that file. Try again."
 msgstr "Could not open that file. Try again."

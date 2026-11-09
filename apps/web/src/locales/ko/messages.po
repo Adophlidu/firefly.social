@@ -165,6 +165,9 @@ msgstr "주문 보기"
 msgid "Tell Firefly what to remember"
 msgstr "Firefly에게 기억할 내용을 알려 주세요"
 
+msgid "Connect Telegram to chat with Firefly AI there."
+msgstr "Telegram을 연결하면 Telegram에서 Firefly AI와 채팅할 수 있습니다."
+
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
 msgstr "{sourceName}에서 @{0}을(를) 팔로우했습니다"
@@ -5308,6 +5311,9 @@ msgstr "게시물 검색"
 
 msgid "Your Recovery Phrase"
 msgstr "복구 구문"
+
+msgid "Telegram chats will appear here."
+msgstr "Telegram 채팅이 여기에 표시됩니다."
 
 #. placeholder {0}: channel.name
 msgid "Added #{0} on {sourceName}"

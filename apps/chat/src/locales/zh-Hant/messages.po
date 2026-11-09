@@ -1375,6 +1375,9 @@ msgstr "不該拒絕時卻拒絕了"
 msgid "Unpin"
 msgstr "取消置頂"
 
+msgid "Telegram chats will appear here."
+msgstr "Telegram 對話會顯示在這裡。"
+
 msgid "Compare the TVL of two lending giants."
 msgstr "對比兩大借貸協議的 TVL。"
 
@@ -1625,6 +1628,9 @@ msgstr "來源"
 
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "目前帳號暫無 AI 使用資格，請聯絡管理員申請加入白名單。"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "Could not open that file. Try again."
 msgstr "無法開啟該檔案，請重試。"

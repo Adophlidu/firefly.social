@@ -28,6 +28,14 @@ const INITIAL_SESSIONS: ChatHistorySession[] = [
         updatedAt: hoursAgo(2),
     },
     {
+        sessionId: 'telegram',
+        channel: 'telegram',
+        title: 'Price check from Telegram',
+        isPinned: false,
+        pinnedAt: null,
+        updatedAt: hoursAgo(5),
+    },
+    {
         sessionId: 'yesterday',
         title: null,
         isPinned: false,
@@ -67,6 +75,7 @@ export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
                     setOpen(false);
                 }}
                 sessions={sessions}
+                telegramTab
                 bookmarks={{ sessions: sessions.filter((row) => BOOKMARKED_SESSION_IDS.has(row.sessionId)) }}
                 activeSessionId={activeId}
                 streamingSessionId="yesterday"

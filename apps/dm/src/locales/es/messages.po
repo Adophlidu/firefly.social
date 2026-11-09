@@ -1099,6 +1099,9 @@ msgstr "Se negó cuando no debía"
 msgid "Unpin"
 msgstr "Desfijar"
 
+msgid "Telegram chats will appear here."
+msgstr "Los chats de Telegram aparecerán aquí."
+
 msgid "Everything app for Web3 natives"
 msgstr "Aplicación todo en uno para nativos de Web3"
 
@@ -1266,6 +1269,9 @@ msgstr "Fuentes"
 
 msgid "You can't send a tip to yourself."
 msgstr "No puedes enviarte una propina a ti mismo."
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "No message requests"
 msgstr "No hay solicitudes de mensajes"

@@ -1,12 +1,17 @@
 'use client';
 
+import { Source, SourceInURL } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ChatHistoryDrawer as GenericChatHistoryDrawer } from '@dimensiondev/ui/ChatHistoryDrawer';
 import { deleteSandboxFilesForSession } from '@dimensiondev/ui/sandboxFiles';
 import { Trans } from '@lingui/react/macro';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { memo } from 'react';
 
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { formatAccountFromConnections } from '#/helpers/formatAccountFromConnections.js';
 import {
     CHAT_ARCHIVED_SESSIONS_QUERY_KEY,
     CHAT_BOOKMARKED_SESSIONS_QUERY_KEY,
@@ -17,6 +22,31 @@ import {
     useChatSessions,
 } from '#/hooks/useChatSessions.js';
 import { type ChatSessionRow, deleteChatSession, updateChatSession } from '#/libs/ChatSessionsApi.js';
+import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
+import { startThirdPartyAuth } from '#/services/startThirdPartyAuth.js';
+
+/** Starts the Telegram bot login, which binds Telegram to the current Firefly account. */
+const TelegramConnectButton = memo(function TelegramConnectButton() {
+    const [{ loading: connecting }, connect] = useAsyncFn(async () => {
+        try {
+            // The bot login leaves the page; come back to this chat afterwards.
+            await startThirdPartyAuth(Source.Telegram, { returnPath: `${location.pathname}${location.search}` });
+        } catch (error) {
+            enqueueMessageFromError(error, <Trans>Failed to connect Telegram</Trans>);
+        }
+    }, []);
+
+    return (
+        <div className="flex flex-col items-center gap-4">
+            <p className="text-center text-sm font-medium text-second">
+                <Trans>Connect Telegram to chat with Firefly AI there.</Trans>
+            </p>
+            <ActionButton size="sm" loading={connecting} onClick={connect}>
+                <Trans>Connect Telegram</Trans>
+            </ActionButton>
+        </div>
+    );
+});
 
 interface ChatHistoryDrawerProps {
     open: boolean;
@@ -59,6 +89,13 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
         refetch,
     } = useChatSessions(open);
     const bookmarked = useBookmarkedChatSessions(open);
+    const connections = useQuery({
+        queryKey: ['chat-telegram-connection'],
+        queryFn: ({ signal }) => getAllConnections(signal),
+        enabled: open,
+        meta: { viewerScoped: true },
+    });
+    const telegramConnected = !!formatAccountFromConnections(SourceInURL.Telegram, connections.data);
 
     // A row can sit in both Chats and Bookmarks; every row action edits both caches.
     const patchSessions = (mapSession: (session: ChatSessionRow) => ChatSessionRow | null) => {
@@ -164,6 +201,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             onPin={handlePin}
             onArchive={handleArchive}
             onDelete={handleDelete}
+            telegramTab
+            telegramEmptyAction={connections.isFetched && !telegramConnected ? <TelegramConnectButton /> : undefined}
             bookmarks={{
                 sessions: bookmarked.data,
                 error: Boolean(bookmarked.isError && bookmarked.data === undefined && !bookmarked.isFetching),

@@ -1375,6 +1375,9 @@ msgstr "拒否すべきでないのに拒否した"
 msgid "Unpin"
 msgstr "ピン留め解除"
 
+msgid "Telegram chats will appear here."
+msgstr "Telegram のチャットがここに表示されます。"
+
 msgid "Compare the TVL of two lending giants."
 msgstr "2 大レンディングプロトコルの TVL を比較。"
 
@@ -1625,6 +1628,9 @@ msgstr "出典"
 
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "このアカウントにはまだ Firefly AI の利用資格がありません。ホワイトリストへの追加は管理者にお問い合わせください。"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "Could not open that file. Try again."
 msgstr "ファイルを開けませんでした。もう一度お試しください。"

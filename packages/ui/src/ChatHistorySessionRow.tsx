@@ -36,6 +36,8 @@ export interface ChatHistorySessionRowProps {
     /** Omit to hide Archive in the row menu (e.g. the archived-history list). */
     onArchive?: (sessionId: string) => void;
     onDelete: (sessionId: string) => void;
+    /** Telegram threads show a badge. A list that is only Telegram does not need it. */
+    showChannelIcon?: boolean;
 }
 
 export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
@@ -47,6 +49,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
     onPin,
     onArchive,
     onDelete,
+    showChannelIcon = true,
 }: ChatHistorySessionRowProps) {
     const { t, i18n } = useLingui();
     const [menuOpen, setMenuOpen] = useState(false);
@@ -130,7 +133,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                     onSelect(session.sessionId);
                 }}
             >
-                {session.channel === 'telegram' ? (
+                {showChannelIcon && session.channel === 'telegram' ? (
                     <TelegramIcon width={16} height={16} className="shrink-0" role="img" aria-label="Telegram" />
                 ) : null}
                 <span className="text-main h-5 min-w-0 flex-1 truncate text-sm leading-5">{displayTitle}</span>

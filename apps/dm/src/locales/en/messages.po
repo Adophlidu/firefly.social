@@ -1099,6 +1099,9 @@ msgstr "Refused when it shouldn't have"
 msgid "Unpin"
 msgstr "Unpin"
 
+msgid "Telegram chats will appear here."
+msgstr "Telegram chats will appear here."
+
 msgid "Everything app for Web3 natives"
 msgstr "Everything app for Web3 natives"
 
@@ -1266,6 +1269,9 @@ msgstr "Sources"
 
 msgid "You can't send a tip to yourself."
 msgstr "You can't send a tip to yourself."
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "No message requests"
 msgstr "No message requests"

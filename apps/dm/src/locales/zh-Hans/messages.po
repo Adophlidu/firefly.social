@@ -1088,6 +1088,9 @@ msgstr "不该拒绝时却拒绝了"
 msgid "Unpin"
 msgstr "取消置顶"
 
+msgid "Telegram chats will appear here."
+msgstr "Telegram 对话会显示在这里。"
+
 msgid "Everything app for Web3 natives"
 msgstr "Web3 原住民的万能应用"
 
@@ -1253,6 +1256,9 @@ msgstr "来源"
 
 msgid "You can't send a tip to yourself."
 msgstr "无法给自己发送打赏。"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "No message requests"
 msgstr "暂无消息请求"

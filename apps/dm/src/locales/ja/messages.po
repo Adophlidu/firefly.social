@@ -1088,6 +1088,9 @@ msgstr "拒否すべきでないのに拒否した"
 msgid "Unpin"
 msgstr "ピン留め解除"
 
+msgid "Telegram chats will appear here."
+msgstr "Telegram のチャットがここに表示されます。"
+
 msgid "Everything app for Web3 natives"
 msgstr "Web3 ネイティブ向けのオールインワンアプリ"
 
@@ -1253,6 +1256,9 @@ msgstr "出典"
 
 msgid "You can't send a tip to yourself."
 msgstr "自分自身にチップを送ることはできません。"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "No message requests"
 msgstr "メッセージリクエストはありません"

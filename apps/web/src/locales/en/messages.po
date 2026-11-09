@@ -167,6 +167,9 @@ msgstr "View orders"
 msgid "Tell Firefly what to remember"
 msgstr "Tell Firefly what to remember"
 
+msgid "Connect Telegram to chat with Firefly AI there."
+msgstr "Connect Telegram to chat with Firefly AI there."
+
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
 msgstr "Followed @{0} on {sourceName}"
@@ -5338,6 +5341,9 @@ msgstr "Search post"
 
 msgid "Your Recovery Phrase"
 msgstr "Your Recovery Phrase"
+
+msgid "Telegram chats will appear here."
+msgstr "Telegram chats will appear here."
 
 #. placeholder {0}: channel.name
 msgid "Added #{0} on {sourceName}"

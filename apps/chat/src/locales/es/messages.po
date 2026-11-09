@@ -1387,6 +1387,9 @@ msgstr "Se negó cuando no debía"
 msgid "Unpin"
 msgstr "Desfijar"
 
+msgid "Telegram chats will appear here."
+msgstr "Los chats de Telegram aparecerán aquí."
+
 msgid "Compare the TVL of two lending giants."
 msgstr "Compara el TVL de dos gigantes de los préstamos."
 
@@ -1639,6 +1642,9 @@ msgstr "Fuentes"
 
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "Esta cuenta aún no puede usar Firefly AI. Contacta con un administrador para unirte a la lista blanca."
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "Could not open that file. Try again."
 msgstr "No se pudo abrir ese archivo. Inténtalo de nuevo."

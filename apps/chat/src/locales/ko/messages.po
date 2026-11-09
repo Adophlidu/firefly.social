@@ -1375,6 +1375,9 @@ msgstr "거부하면 안 되는데도 거부함"
 msgid "Unpin"
 msgstr "고정 해제"
 
+msgid "Telegram chats will appear here."
+msgstr "Telegram 채팅이 여기에 표시됩니다."
+
 msgid "Compare the TVL of two lending giants."
 msgstr "두 대형 대출 프로토콜의 TVL 비교."
 
@@ -1625,6 +1628,9 @@ msgstr "출처"
 
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "이 계정은 아직 Firefly AI를 사용할 수 없습니다. 화이트리스트 추가는 관리자에게 문의하세요."
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "Could not open that file. Try again."
 msgstr "파일을 열지 못했습니다. 다시 시도해 주세요."

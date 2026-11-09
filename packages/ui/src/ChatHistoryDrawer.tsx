@@ -1,5 +1,6 @@
 'use client';
 
+import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
@@ -36,7 +37,7 @@ function ChatHistoryGroupLabel({ group }: { group: ChatHistoryTimeGroup }) {
     }
 }
 
-type ChatHistoryTab = 'chats' | 'bookmarks';
+type ChatHistoryTab = 'chats' | 'telegram' | 'bookmarks';
 
 /** One paged thread list: the Chats tab, or the Bookmarks tab. */
 export interface ChatHistorySessionsProps {
@@ -70,8 +71,11 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
     isLoadingMore = false,
     onLoadMore,
     empty,
+    showChannelIcon = true,
+    loadMoreKey,
     ...rowHandlers
-}: ChatHistorySessionsProps & ChatHistoryRowHandlers & { empty: ReactNode }) {
+}: ChatHistorySessionsProps &
+    ChatHistoryRowHandlers & { empty: ReactNode; showChannelIcon?: boolean; loadMoreKey?: number }) {
     if (sessions === undefined && error) {
         return (
             <div className="flex flex-1 flex-col items-center justify-center gap-4">
@@ -100,7 +104,23 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
         );
     }
 
-    if (sessions.length === 0) return <div className="flex flex-1 items-center justify-center">{empty}</div>;
+    if (sessions.length === 0) {
+        return (
+            <div className="flex flex-1 flex-col items-center justify-center">
+                {empty}
+                {hasMore && onLoadMore ? (
+                    <ElementAnchor
+                        key={loadMoreKey}
+                        callback={() => {
+                            if (!isLoadingMore) onLoadMore();
+                        }}
+                    >
+                        {isLoadingMore ? <LoadingIcon size="sm" className="text-second" /> : null}
+                    </ElementAnchor>
+                ) : null}
+            </div>
+        );
+    }
 
     const { activeSessionId, streamingSessionId, ...handlers } = rowHandlers;
     return (
@@ -118,6 +138,7 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
                                 isActive={session.sessionId === activeSessionId}
                                 isStreaming={session.sessionId === streamingSessionId}
                                 {...handlers}
+                                showChannelIcon={showChannelIcon}
                             />
                         ))}
                     </ul>
@@ -125,7 +146,10 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
             ))}
             {hasMore && onLoadMore ? (
                 <li>
+                    {/* A filtered list can stay shorter than the viewport, so the anchor never
+                        leaves view and would not ask again. Remounting it per loaded page re-arms it. */}
                     <ElementAnchor
+                        key={loadMoreKey}
                         className="h-8"
                         callback={() => {
                             if (!isLoadingMore) onLoadMore();
@@ -153,6 +177,13 @@ export interface ChatHistoryDrawerProps extends ChatHistorySessionsProps {
     onDelete: (sessionId: string) => void;
     /** Adds a Bookmarks tab: the bookmarked threads, grouped and paged like Chats. */
     bookmarks?: ChatHistorySessionsProps;
+    /**
+     * Adds a Telegram tab. Its rows are the `sessions` whose channel is `"telegram"`,
+     * so it pages with Chats, and those rows omit the channel badge.
+     */
+    telegramTab?: boolean;
+    /** Shown under the Telegram tab's empty placeholder, such as a connect button. */
+    telegramEmptyAction?: ReactNode;
 }
 
 export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
@@ -174,6 +205,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onArchive,
     onDelete,
     bookmarks,
+    telegramTab = false,
+    telegramEmptyAction,
 }: ChatHistoryDrawerProps) {
     const { t } = useLingui();
     const { setRef } = useDisableScrollPassive();
@@ -187,6 +220,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
         onArchive,
         onDelete,
     };
+    const showTabs = Boolean(bookmarks) || telegramTab;
+    const telegramSessions = telegramTab ? sessions?.filter((session) => session.channel === 'telegram') : undefined;
 
     return (
         <Transition.Root show={open} as={Fragment} afterLeave={onExited}>
@@ -248,19 +283,45 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                 </div>
                             </div>
 
-                            {bookmarks ? (
+                            {showTabs ? (
                                 <UnderlineTabs sticky={false} size="md">
                                     <UnderlineTab active={tab === 'chats'} onClick={() => setTab('chats')}>
                                         <Trans>Chats</Trans>
                                     </UnderlineTab>
-                                    <UnderlineTab active={tab === 'bookmarks'} onClick={() => setTab('bookmarks')}>
-                                        <Trans>Bookmarks</Trans>
-                                    </UnderlineTab>
+                                    {telegramTab ? (
+                                        <UnderlineTab active={tab === 'telegram'} onClick={() => setTab('telegram')}>
+                                            <Trans>Telegram</Trans>
+                                        </UnderlineTab>
+                                    ) : null}
+                                    {bookmarks ? (
+                                        <UnderlineTab active={tab === 'bookmarks'} onClick={() => setTab('bookmarks')}>
+                                            <Trans>Bookmarks</Trans>
+                                        </UnderlineTab>
+                                    ) : null}
                                 </UnderlineTabs>
                             ) : null}
 
                             <div className="flex flex-1 flex-col overflow-y-auto">
-                                {tab === 'bookmarks' && bookmarks ? (
+                                {tab === 'telegram' && telegramTab ? (
+                                    <ChatHistorySessionList
+                                        sessions={telegramSessions}
+                                        error={error}
+                                        onRetry={onRetry}
+                                        hasMore={hasMore}
+                                        isLoadingMore={isLoadingMore}
+                                        onLoadMore={onLoadMore}
+                                        loadMoreKey={sessions?.length}
+                                        showChannelIcon={false}
+                                        {...rowHandlers}
+                                        empty={
+                                            <NoResultsFallback
+                                                icon={<TelegramIcon width={40} height={40} className="text-third" />}
+                                                message={t`Telegram chats will appear here.`}
+                                                action={telegramEmptyAction}
+                                            />
+                                        }
+                                    />
+                                ) : tab === 'bookmarks' && bookmarks ? (
                                     <ChatHistorySessionList
                                         {...bookmarks}
                                         {...rowHandlers}

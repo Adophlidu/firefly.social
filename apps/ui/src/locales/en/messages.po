@@ -913,6 +913,9 @@ msgstr "Refused when it shouldn't have"
 msgid "Unpin"
 msgstr "Unpin"
 
+msgid "Telegram chats will appear here."
+msgstr "Telegram chats will appear here."
+
 msgid "Everything app for Web3 natives"
 msgstr "Everything app for Web3 natives"
 
@@ -1062,6 +1065,9 @@ msgstr "Wallet"
 
 msgid "Sources"
 msgstr "Sources"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "Glob"
 msgstr "Glob"
