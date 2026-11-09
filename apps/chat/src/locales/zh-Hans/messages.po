@@ -75,7 +75,7 @@ msgid "Compact failed."
 msgstr "压缩失败。"
 
 msgid "Ask anything, or type / for commands"
-msgstr "随便问点什么,或输入 / 使用命令"
+msgstr "问点什么，或输入 / 查看命令"
 
 msgid "New conversation"
 msgstr "新对话"
