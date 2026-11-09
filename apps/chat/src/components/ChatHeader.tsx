@@ -4,12 +4,12 @@ import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { GhostIcon } from '@dimensiondev/icons/GhostIcon';
 import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
-import { LogOutIcon } from '@dimensiondev/icons/LogOutIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
@@ -51,7 +51,7 @@ export interface ChatHeaderThread {
 }
 
 interface ChatHeaderProps {
-    /** A private chat: nothing to name, share or list, so the bar only offers the way out. */
+    /** A private chat: the bar keeps fullscreen and the way out, and hides history, artifacts and settings. */
     isIncognito: boolean;
     /** Null on a blank chat. */
     thread: ChatHeaderThread | null;
@@ -80,14 +80,15 @@ export const ChatHeader = memo(function ChatHeader({
     onExitIncognito,
 }: ChatHeaderProps) {
     const { t } = useLingui();
-    // The control lives only on the blank page, so a thread or incognito leaves fullscreen with it.
-    const onBlankPage = embedded && !isIncognito && !thread;
+    // The control lives on a blank page. Incognito is still that page: it keeps fullscreen.
+    // A real thread leaves it, because the control goes away with the blank header.
+    const showFullscreen = embedded && (isIncognito || !thread);
     useEffect(() => {
-        if (onBlankPage || !isFullscreen) return;
+        if (showFullscreen || !isFullscreen) return;
         requestHostFullscreen(false);
-    }, [onBlankPage, isFullscreen]);
+    }, [showFullscreen, isFullscreen]);
 
-    const fullscreenButton = onBlankPage ? <ChatFullscreenButton isFullscreen={isFullscreen} /> : null;
+    const fullscreenButton = showFullscreen ? <ChatFullscreenButton isFullscreen={isFullscreen} /> : null;
 
     const moreMenu = (
         <MoreActionMenu
@@ -112,12 +113,13 @@ export const ChatHeader = memo(function ChatHeader({
         return (
             // Same height as the blank header below, so the composer holds across modes.
             <div className="flex h-[66px] items-center justify-between gap-3 px-4 md:px-6">
-                <div className="flex items-center gap-2 text-medium font-bold leading-[22px] text-main">
+                <div className="flex min-w-0 items-center gap-2 text-medium font-bold leading-[22px] text-main">
+                    {fullscreenButton}
                     <GhostIcon width={20} height={20} />
                     <Trans>Incognito</Trans>
                 </div>
                 <IconButton
-                    icon={LogOutIcon}
+                    icon={CloseIcon}
                     label={t`Exit incognito`}
                     className="text-main"
                     onClick={onExitIncognito}

@@ -199,9 +199,10 @@ interface ChatEmbedProps {
  * mirrors `?incognito`. The frame never
  * asks to mirror an incognito session's id, so the address stays `/chat?incognito`.
  *
- * Fullscreen, independent of incognito, lifts the frame over the app shell, but only
- * while the blank chat is showing. A thread, a share or the file library puts it back.
- * The host owns the flag so a remounted frame still hears it.
+ * Fullscreen lifts the frame over the app shell. Incognito does not: it only changes
+ * the composer and hides entries that do not apply to a private chat. The lift holds
+ * on a blank chat, incognito included, and a thread, a share or the file library
+ * puts it back. The host owns the flag so a remounted frame still hears it.
  */
 export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: ChatEmbedProps) {
     const router = useRouter();

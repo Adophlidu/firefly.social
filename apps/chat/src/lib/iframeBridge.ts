@@ -117,7 +117,7 @@ export function requestHostNewChat() {
 
 /**
  * Tell the host this frame entered or left incognito, so it mirrors `?incognito`
- * into its URL and gives the frame the whole viewport.
+ * into its URL. The frame stays in the column; fullscreen is what lifts it.
  */
 export function requestHostIncognito(enabled: boolean) {
     if (!isEmbedded()) return;

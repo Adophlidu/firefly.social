@@ -58,9 +58,7 @@ function useIsBareChatRoute() {
     const [isBare, setIsBare] = useState(() => isBareChatPathname(routerPath));
 
     const sync = useCallback(() => {
-        // Incognito has no atmosphere; ChatEmbed fires the event below when it toggles `?incognito`.
-        const isIncognito = new URLSearchParams(window.location.search).has('incognito');
-        setIsBare(isBareChatPathname(window.location.pathname) && !isIncognito);
+        setIsBare(isBareChatPathname(window.location.pathname));
     }, []);
 
     useEffect(() => {

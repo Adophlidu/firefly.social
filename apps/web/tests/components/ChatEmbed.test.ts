@@ -453,4 +453,22 @@ describe('ChatEmbed fullscreen', () => {
         render(createElement(ChatEmbed, { view: 'artifacts' }));
         expect(isLifted()).toBe(false);
     });
+
+    test('incognito stays in the column, and fullscreen still covers the shell', () => {
+        const { frame } = renderEmbed();
+
+        act(() => {
+            window.dispatchEvent(
+                new MessageEvent('message', {
+                    data: { source: 'firefly-chat', type: 'incognito', enabled: true },
+                    origin: window.location.origin,
+                    source: frame.contentWindow,
+                }),
+            );
+        });
+        expect(isLifted()).toBe(false);
+
+        postFullscreen(frame, true);
+        expect(isLifted()).toBe(true);
+    });
 });

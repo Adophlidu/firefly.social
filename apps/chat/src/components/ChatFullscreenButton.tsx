@@ -8,7 +8,7 @@ import { memo } from 'react';
 
 import { requestHostFullscreen } from '#/lib/iframeBridge.js';
 
-/** Lifts the chat over the host's app shell, as incognito does; not the browser's fullscreen. */
+/** Lifts the chat over the host's app shell. Not the browser's fullscreen. */
 export const ChatFullscreenButton = memo(function ChatFullscreenButton({ isFullscreen }: { isFullscreen: boolean }) {
     const { t } = useLingui();
 
