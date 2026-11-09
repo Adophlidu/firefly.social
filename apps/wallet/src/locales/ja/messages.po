@@ -1242,6 +1242,7 @@ msgid "With <0>{0}</0>"
 msgstr "<0>{0}</0> で"
 
 #. placeholder {0}: formatPerpsUsdValue(marginShortfall)
+#. placeholder {0}: formatTokenUSD(shortfall.toString(), { minDisplay: 0.01 })
 msgid "You need {0} more to place this order."
 msgstr "この注文にはあと {0} 必要です。"
 

@@ -3,6 +3,7 @@ import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-b
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { type BetEventQuery, createBetEventPath } from '#/helpers/createBetEventPath.js';
+import { savePendingPrediction } from '#/helpers/pendingPrediction.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
@@ -10,6 +11,7 @@ import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfil
 
 export async function openPredictionPage(slug: string, options: BetEventQuery) {
     if (!useFireflyProfileStore.getState().currentProfileSession) {
+        savePendingPrediction(slug, options);
         openLoginModalWithGuard();
         return;
     }

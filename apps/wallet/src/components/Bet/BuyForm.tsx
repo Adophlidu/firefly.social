@@ -32,8 +32,10 @@ import { RestrictedRegionButton } from '#/components/Geoblock/RestrictedRegionBu
 import { InsufficientGasError } from '#/constants/error.js';
 import { P_USDC_POLYGON_ADDRESS } from '#/constants/ethereum.js';
 import { meetsPolymarketMarketBuyMinimum } from '#/constants/polymarket.js';
+import type { BetOrderDraft } from '#/helpers/betEventSearch.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { getBetDepositShortfall } from '#/helpers/getBetDepositShortfall.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { getLimitPriceCentsInputConfig } from '#/helpers/getLimitPriceCentsInputConfig.js';
 import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
@@ -47,7 +49,6 @@ import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import type { Token } from '#/providers/types/Transfer.js';
 import { getBetsAvailableUSDQueryOptions } from '#/queries/firefly/getBetsAvailableUSDQueryOptions.js';
-import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getPolymarketToWinAmountQueryOptions } from '#/queries/firefly/getPolymarketToWinAmountQueryOptions.js';
 import { getPolymarketWithdrawableAmountQueryOptions } from '#/queries/firefly/getPolymarketWithdrawableAmountQueryOptions.js';
 import { getMultiChainTokensQuery } from '#/queries/firefly/multiChainTokens.js';
@@ -56,6 +57,7 @@ import { showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';
 import { store } from '#/store/index.js';
 
 const POLYMARKET_QUOTE_POLL_MS = 3000;
+const POLYMARKET_DEPOSIT_POLL_MS = 10_000;
 
 function useWalletUsdcPolBalance() {
     const { address } = useConnection();
@@ -137,7 +139,7 @@ async function topUpBetsAccountFromWallet(params: {
 }
 
 function useQuickBuyAction(params: {
-    proxyAddress: Address;
+    proxyAddress: Address | null;
     topUpUsd: BigNumber;
     submitDisabled?: boolean;
     loading?: boolean;
@@ -156,7 +158,7 @@ function useQuickBuyAction(params: {
     const runQuickBuy = useCallback(async () => {
         if (submitDisabled) return;
         if (isSubmittingRef.current || loading || isQuickBuying) return;
-        if (!address || !embeddedWallet)
+        if (!address || !embeddedWallet || !proxyAddress)
             return enqueueErrorMessage(<Trans>Unable to add funds to predictions account.</Trans>);
 
         isSubmittingRef.current = true;
@@ -216,10 +218,29 @@ function useQuickBuyAction(params: {
     return { runQuickBuy, isQuickBuying };
 }
 
+function BetDepositAction({ shortfall, onDeposit }: { shortfall: BigNumber; onDeposit: () => void }) {
+    return (
+        <>
+            <div className="text-center text-small text-second">
+                <Trans>
+                    You need {formatTokenUSD(shortfall.toString(), { minDisplay: 0.01 })} more to place this order.
+                </Trans>
+            </div>
+            <Button variant="primary" size="lg" className="h-12 w-full rounded-full" onClick={onDeposit}>
+                <Trans>Deposit to trade</Trans>
+            </Button>
+        </>
+    );
+}
+
 export function BuyMarketForm({
+    proxyAddress,
     outcome,
     tokenId,
+    defaultAmount,
     onSubmit,
+    onDeposit,
+    fundingPending,
     loading,
     submitDisabled,
     geoRestricted,
@@ -228,9 +249,16 @@ export function BuyMarketForm({
     outcomeAvgPriceForFee,
     telemetryContext,
 }: {
+    /** `null`: no predict account yet; it is created when the user reaches a deposit. */
+    proxyAddress: Address | null;
     outcome: string;
     tokenId: string;
+    /** What the form held before leaving for a deposit. */
+    defaultAmount?: string;
     onSubmit: (amount: string) => Promise<unknown> | void;
+    onDeposit: (draft: BetOrderDraft) => void;
+    /** A deposit started here may still land, so the balance keeps refreshing. */
+    fundingPending?: boolean;
     loading?: boolean;
     submitDisabled?: boolean;
     geoRestricted?: boolean;
@@ -246,12 +274,15 @@ export function BuyMarketForm({
         market_group_item_name?: string;
     };
 }) {
-    const { data: account } = useSuspenseQuery(getPolymarketAccountQueryOptions());
-    const { data: availableAmount } = useSuspenseQuery(getBetsAvailableUSDQueryOptions(account.proxyAddress));
+    const { data: availableAmount } = useSuspenseQuery({
+        ...getBetsAvailableUSDQueryOptions(proxyAddress),
+        refetchInterval: proxyAddress && fundingPending ? POLYMARKET_DEPOSIT_POLL_MS : false,
+    });
     const isLoadingAvailableAmount = false;
     const walletUsdcBalance = useWalletUsdcPolBalance();
 
     const form = useForm<{ amount: string }>({
+        defaultValues: { amount: defaultAmount ?? '' },
         mode: 'onChange',
     });
     const amount = form.watch('amount');
@@ -285,12 +316,21 @@ export function BuyMarketForm({
     const isLessThanMinimum = Boolean(amount) && !meetsPolymarketMarketBuyMinimum(amountBN.toNumber());
     const inputValid = amountBN.gt(0);
     const canNormalBuy = inputValid && !isOverBetsBalance && !isLessThanMinimum;
-    const canQuickBuy = inputValid && !isOverTotalBalance && !isLessThanMinimum;
+    const canQuickBuy = Boolean(proxyAddress) && inputValid && !isOverTotalBalance && !isLessThanMinimum;
     const showQuickBuyButtons = canQuickBuy && !canNormalBuy;
+    const depositShortfall =
+        inputValid && !isLessThanMinimum && !submitDisabled
+            ? getBetDepositShortfall({
+                  spendUsd: totalSpendUsd,
+                  betsBalance,
+                  walletBalance: BigNumber(walletUsdcBalance || 0),
+                  hasAccount: Boolean(proxyAddress),
+              })
+            : null;
     const [quickBuyConfirmOpen, setQuickBuyConfirmOpen] = useState(false);
 
     const { runQuickBuy, isQuickBuying } = useQuickBuyAction({
-        proxyAddress: account.proxyAddress as Address,
+        proxyAddress,
         topUpUsd: BigNumber.max(0, totalSpendUsd.minus(betsBalance)),
         submitDisabled,
         loading,
@@ -303,34 +343,24 @@ export function BuyMarketForm({
         captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_MARKET_BUY_CLICK, {
             ...(telemetryContext || {}),
             market_outcome: outcome,
-            proxy_wallet_address: account.proxyAddress,
+            proxy_wallet_address: proxyAddress ?? '',
             order_type: 'market',
             shares: String(toWin?.win_amount ?? ''),
             avg_price: String(toWin?.avg_price ?? ''),
             amount_usd: amount,
         });
         return onSubmit(amount);
-    }, [
-        amount,
-        isQuickBuying,
-        loading,
-        onSubmit,
-        submitDisabled,
-        telemetryContext,
-        outcome,
-        account.proxyAddress,
-        toWin,
-    ]);
+    }, [amount, isQuickBuying, loading, onSubmit, submitDisabled, telemetryContext, outcome, proxyAddress, toWin]);
 
     const handleQuickBuyOpen = useCallback(() => {
         captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_MARKET_QUICK_BUY_OPEN_SUCCESS, {
             ...(telemetryContext || {}),
             market_outcome: outcome,
-            proxy_wallet_address: account.proxyAddress,
+            proxy_wallet_address: proxyAddress ?? '',
             order_type: 'market',
         });
         setQuickBuyConfirmOpen(true);
-    }, [telemetryContext, outcome, account.proxyAddress]);
+    }, [telemetryContext, outcome, proxyAddress]);
 
     return (
         <div className="flex w-full flex-1 flex-col">
@@ -439,6 +469,8 @@ export function BuyMarketForm({
                 </div>
                 {geoRestricted ? (
                     <RestrictedRegionButton className="h-12 w-full rounded-full opacity-50" />
+                ) : depositShortfall ? (
+                    <BetDepositAction shortfall={depositShortfall} onDeposit={() => onDeposit({ amount })} />
                 ) : showQuickBuyButtons ? (
                     <>
                         <Button
@@ -475,7 +507,7 @@ export function BuyMarketForm({
                                     ? {
                                           ...telemetryContext,
                                           market_outcome: outcome,
-                                          proxy_wallet_address: account.proxyAddress,
+                                          proxy_wallet_address: proxyAddress ?? '',
                                           order_type: 'market',
                                           shares: String(toWin?.win_amount ?? ''),
                                           avg_price: String(toWin?.avg_price ?? ''),
@@ -495,10 +527,10 @@ export function BuyMarketForm({
                         loading={loading}
                         onClick={runNormalBuy}
                     >
-                        {isOverTotalBalance ? (
-                            <Trans>Insufficient Balance</Trans>
-                        ) : isLessThanMinimum ? (
+                        {isLessThanMinimum ? (
                             <Trans>Minimum $2 required</Trans>
+                        ) : isOverTotalBalance ? (
+                            <Trans>Insufficient Balance</Trans>
                         ) : (
                             <Trans>Buy {outcome}</Trans>
                         )}
@@ -510,25 +542,36 @@ export function BuyMarketForm({
 }
 
 export function BuyLimitForm({
+    proxyAddress,
     outcome,
     tokenId,
     defaultLimitPrice,
     orderPriceMinTickSize,
     expiration,
     onExpirationChange,
+    defaultShares,
     onSubmit,
+    onDeposit,
+    fundingPending,
     loading,
     submitDisabled,
     geoRestricted,
     telemetryContext,
 }: {
+    /** `null`: no predict account yet; it is created when the user reaches a deposit. */
+    proxyAddress: Address | null;
     outcome: string;
     tokenId: string;
     defaultLimitPrice?: string | number | null;
     orderPriceMinTickSize?: number | null;
     expiration: BetLimitExpirationRule;
     onExpirationChange: (rule: BetLimitExpirationRule) => void;
+    /** What the form held before leaving for a deposit. */
+    defaultShares?: string;
     onSubmit: (params: { shares: number; limitPrice: number }) => Promise<unknown> | void;
+    onDeposit: (draft: BetOrderDraft) => void;
+    /** A deposit started here may still land, so the balance keeps refreshing. */
+    fundingPending?: boolean;
     loading?: boolean;
     submitDisabled?: boolean;
     geoRestricted?: boolean;
@@ -540,13 +583,15 @@ export function BuyLimitForm({
         market_group_item_name?: string;
     };
 }) {
-    const { data: account } = useSuspenseQuery(getPolymarketAccountQueryOptions());
-    const { data: availableAmount } = useSuspenseQuery(getBetsAvailableUSDQueryOptions(account.proxyAddress));
+    const { data: availableAmount } = useSuspenseQuery({
+        ...getBetsAvailableUSDQueryOptions(proxyAddress),
+        refetchInterval: proxyAddress && fundingPending ? POLYMARKET_DEPOSIT_POLL_MS : false,
+    });
     const isLoadingAvailableAmount = false;
     const walletUsdcBalance = useWalletUsdcPolBalance();
 
     const form = useForm<{ limitPriceCents: string; shares: string }>({
-        defaultValues: { limitPriceCents: '', shares: '' },
+        defaultValues: { limitPriceCents: '', shares: defaultShares ?? '' },
         mode: 'onChange',
     });
 
@@ -595,13 +640,9 @@ export function BuyLimitForm({
     });
 
     const meetsMinimum = totalUSD.gt(0);
-    const canQuickBuy =
-        sharesBN.isFinite() &&
-        sharesBN.gt(0) &&
-        !isOverTotalBalance &&
-        limitPriceDollars.gt(0) &&
-        limitPriceDollars.lt(1) &&
-        meetsMinimum;
+    const inputValid =
+        sharesBN.isFinite() && sharesBN.gt(0) && limitPriceDollars.gt(0) && limitPriceDollars.lt(1) && meetsMinimum;
+    const canQuickBuy = Boolean(proxyAddress) && inputValid && !isOverTotalBalance;
     const canNormalBuy =
         sharesBN.isFinite() &&
         sharesBN.gt(0) &&
@@ -610,10 +651,19 @@ export function BuyLimitForm({
         limitPriceDollars.lt(1) &&
         meetsMinimum;
     const showQuickBuyButtons = canQuickBuy && !canNormalBuy;
+    const depositShortfall =
+        inputValid && !submitDisabled
+            ? getBetDepositShortfall({
+                  spendUsd: totalUSD,
+                  betsBalance,
+                  walletBalance: BigNumber(walletUsdcBalance || 0),
+                  hasAccount: Boolean(proxyAddress),
+              })
+            : null;
     const [quickBuyConfirmOpen, setQuickBuyConfirmOpen] = useState(false);
 
     const { runQuickBuy, isQuickBuying } = useQuickBuyAction({
-        proxyAddress: account.proxyAddress as Address,
+        proxyAddress,
         topUpUsd: BigNumber.max(0, totalUSD.minus(betsBalance)),
         submitDisabled,
         loading,
@@ -630,7 +680,7 @@ export function BuyLimitForm({
         captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_MARKET_BUY_CLICK, {
             ...(telemetryContext || {}),
             market_outcome: outcome,
-            proxy_wallet_address: account.proxyAddress,
+            proxy_wallet_address: proxyAddress ?? '',
             order_type: 'limit',
             shares,
             avg_price: String(limitPriceDollars.isFinite() ? limitPriceDollars.toString() : ''),
@@ -650,7 +700,7 @@ export function BuyLimitForm({
         submitDisabled,
         telemetryContext,
         outcome,
-        account.proxyAddress,
+        proxyAddress,
         totalUSD,
         expiration,
     ]);
@@ -659,11 +709,11 @@ export function BuyLimitForm({
         captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_MARKET_QUICK_BUY_OPEN_SUCCESS, {
             ...(telemetryContext || {}),
             market_outcome: outcome,
-            proxy_wallet_address: account.proxyAddress,
+            proxy_wallet_address: proxyAddress ?? '',
             order_type: 'limit',
         });
         setQuickBuyConfirmOpen(true);
-    }, [telemetryContext, outcome, account.proxyAddress]);
+    }, [telemetryContext, outcome, proxyAddress]);
 
     function setSharesByDelta(delta: BigNumber.Value | 'max') {
         if (delta === 'max') {
@@ -772,7 +822,7 @@ export function BuyLimitForm({
                 <BetLimitExpirationField
                     value={expiration}
                     onChange={onExpirationChange}
-                    proxyWalletAddress={account.proxyAddress}
+                    proxyWalletAddress={proxyAddress ?? ''}
                 />
             </div>
 
@@ -804,6 +854,11 @@ export function BuyLimitForm({
 
                 {geoRestricted ? (
                     <RestrictedRegionButton className="h-12 w-full rounded-full opacity-50" />
+                ) : depositShortfall ? (
+                    <BetDepositAction
+                        shortfall={depositShortfall}
+                        onDeposit={() => onDeposit({ shares, limitPrice: limitPriceDollars.toString() })}
+                    />
                 ) : showQuickBuyButtons ? (
                     <>
                         <Button
@@ -837,7 +892,7 @@ export function BuyLimitForm({
                                     ? {
                                           ...telemetryContext,
                                           market_outcome: outcome,
-                                          proxy_wallet_address: account.proxyAddress,
+                                          proxy_wallet_address: proxyAddress ?? '',
                                           order_type: 'limit',
                                           shares,
                                           avg_price: limitPriceDollars.isFinite() ? limitPriceDollars.toString() : '',

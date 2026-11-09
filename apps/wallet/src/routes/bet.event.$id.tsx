@@ -1,27 +1,15 @@
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
-import { z } from 'zod/v3';
 
 import { BetError } from '#/components/Bet/BetError.js';
 import { BetEventLoading } from '#/components/Bet/BetEventLoading.js';
 import { buttonVariants } from '#/components/Button.js';
 import { MarketNotFoundError } from '#/constants/error.js';
+import { betEventSearchSchema } from '#/helpers/betEventSearch.js';
 
 // Lazy load the client component
 const BetEventClient = lazy(() => import('#/components/Bet/BetEventClient.js'));
-
-const betEventSearchSchema = z
-    .object({
-        side: z.string().optional(),
-        type: z.string().optional(),
-        outcome: z.string().optional(),
-        expiration: z.string().optional(),
-        eventSlug: z.string().optional(),
-        conditionId: z.string().optional(),
-        limitPrice: z.string().optional(),
-    })
-    .passthrough();
 
 export const Route = createFileRoute('/bet/event/$id')({
     component: BetEventPage,

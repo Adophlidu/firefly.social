@@ -27,15 +27,19 @@ import { useLocation, useNavigate } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { first, isArray, isObject, isUndefined, last } from 'lodash-es';
 import { type ReactNode, useCallback, useEffect, useMemo, useState, useTransition } from 'react';
+import type { Address } from 'viem';
 import { polygon } from 'viem/chains';
 
+import { BetEventLoading } from '#/components/Bet/BetEventLoading.js';
 import { BuyLimitForm, BuyMarketForm } from '#/components/Bet/BuyForm.js';
 import { SellLimitForm, SellMarketForm } from '#/components/Bet/SellForm.js';
 import { Button } from '#/components/Button.js';
 import { Image } from '#/components/Image.js';
 import { BOLD_TAB_ITEM_CLASS_NAME, BOLD_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
-import { MarketNotFoundError } from '#/constants/error.js';
+import { InvalidPolymarketAccountError, MarketNotFoundError } from '#/constants/error.js';
 import { meetsPolymarketMarketBuyMinimum } from '#/constants/polymarket.js';
+import { clearBetDepositReturn } from '#/helpers/betDepositReturn.js';
+import { type BetOrderDraft, toBetDepositSearch } from '#/helpers/betEventSearch.js';
 import {
     closeAllSnackbars,
     closeSnackbar,
@@ -67,6 +71,7 @@ import {
 import { computePolymarketMarketBuyFeeUsd, parsePolymarketTakerFeeRate } from '#/helpers/polymarketTakerFee.js';
 import { resolveBetEventPageConfig } from '#/helpers/resolveBetEventPageConfig.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useOpenBetDeposit } from '#/hooks/bet/useOpenBetDeposit.js';
 import { useIsBetsBlocked } from '#/hooks/useGeoblock.js';
 import { logger } from '#/lib/Logger.js';
 import { polymarketGammaEndpoint } from '#/providers/polymarket/gamma.js';
@@ -134,6 +139,7 @@ function useBetEventQueryParams() {
         const nextOrderType = patch.orderType ?? orderType;
         const nextOutcome = patch.outcome ?? outcome;
         const nextExpiration = patch.expiration ?? expiration;
+        const funding = searchParams?.funding;
 
         // Wrap state updates and navigation in startTransition to prevent Suspense
         // fallback flash when switching Buy/Sell or Market/Limit — newly mounted form
@@ -151,6 +157,7 @@ function useBetEventQueryParams() {
                     type: nextOrderType.toLowerCase(),
                     outcome: String(nextOutcome),
                     expiration: nextExpiration.toLowerCase(),
+                    ...(funding === undefined ? null : { funding }),
                 },
                 replace: true,
                 resetScroll: false,
@@ -167,6 +174,18 @@ function useBetEventQueryParams() {
 }
 
 export default function BetEventClient({ id }: { id: string }) {
+    // No predict account is not an error here: the order form still shows, and a deposit creates it.
+    const { data: account, isPending } = useQuery({
+        ...getPolymarketAccountQueryOptions(),
+        throwOnError: (error, query) =>
+            query.state.data === undefined && !(error instanceof InvalidPolymarketAccountError),
+    });
+
+    if (isPending) return <BetEventLoading />;
+    return <BetEventContent id={id} proxyAddress={(account?.proxyAddress as Address | undefined) ?? null} />;
+}
+
+function BetEventContent({ id, proxyAddress }: { id: string; proxyAddress: Address | null }) {
     const navigate = useNavigate();
     const location = useLocation();
     const { i18n } = useLingui();
@@ -182,7 +201,7 @@ export default function BetEventClient({ id }: { id: string }) {
         setQueryParams,
     } = useBetEventQueryParams();
     const queryClient = useQueryClient();
-    const { data: account } = useSuspenseQuery(getPolymarketAccountQueryOptions());
+    const openBetDeposit = useOpenBetDeposit();
     const { isBlocked: isBetsBlocked } = useIsBetsBlocked();
     const [prices, setPrices] = useState<MarketPriceChangeData[]>();
 
@@ -314,7 +333,7 @@ export default function BetEventClient({ id }: { id: string }) {
     useEffect(() => {
         if (!data?.slug) return;
         const ctx = {
-            proxy_wallet_address: account.proxyAddress,
+            proxy_wallet_address: proxyAddress ?? '',
             event_slug: data.parentEvent?.slug || paramEventSlug,
             event_title: data.parentEvent?.title || '',
             market_slug: data.slug,
@@ -334,7 +353,7 @@ export default function BetEventClient({ id }: { id: string }) {
         data.parentEvent?.title,
         data.question,
         data.groupItemTitle,
-        account.proxyAddress,
+        proxyAddress,
         paramEventSlug,
         outcome,
     ]);
@@ -450,14 +469,14 @@ export default function BetEventClient({ id }: { id: string }) {
             // in-flight balance fetch committing mid-yield would get the proceeds
             // double-added. Rapid multi-sells can clear a sibling correction early —
             // bounded, self-healing.
-            if (!isLimitOrder && account?.proxyAddress && variables?.side === 'SELL' && conditionId) {
+            if (!isLimitOrder && proxyAddress && variables?.side === 'SELL' && conditionId) {
                 const soldShares = BigNumber(variables.amount ?? 0);
                 const sellPrice = variables.overrideLimitPrice ?? outcomePrices?.bestBid ?? 0;
                 queryClient.setQueryData<PolymarketBalanceCacheData>(
-                    getPolymarketProfileBalanceQueryKey(account.proxyAddress),
+                    getPolymarketProfileBalanceQueryKey(proxyAddress),
                     (old) =>
                         applyMarketSellToBalanceData(old, {
-                            wallet: account.proxyAddress,
+                            wallet: proxyAddress,
                             proceedsUsd: soldShares.times(sellPrice).toNumber(),
                             soldValueUsd: soldShares.times(outcomeAvgPriceForFee).toNumber(),
                         }),
@@ -467,27 +486,27 @@ export default function BetEventClient({ id }: { id: string }) {
             // 1. Optimistically update Positions list first (before navigation)
             const outcomeLabel = (outcomeOptions[safeOutcomeIndex]?.outcome ?? '').toString().toLowerCase();
 
-            if (account?.proxyAddress && isLimitOrder) {
+            if (proxyAddress && isLimitOrder) {
                 queryClient.invalidateQueries({
-                    queryKey: ['polymarket-open-orders', account.proxyAddress.toLowerCase()],
+                    queryKey: ['polymarket-open-orders', proxyAddress.toLowerCase()],
                 });
             }
 
-            if (!isLimitOrder && account?.proxyAddress && variables?.side === 'SELL' && conditionId) {
+            if (!isLimitOrder && proxyAddress && variables?.side === 'SELL' && conditionId) {
                 const soldShares = BigNumber(variables.amount ?? 0);
                 const matcher = { conditionId, tokenId: selectedTokenId, outcomeLabel };
-                const positionsQueryKeys = getPositionsQueryKeys(account.proxyAddress);
+                const positionsQueryKeys = getPositionsQueryKeys(proxyAddress);
                 // Cancel in-flight positions refetches so they don't overwrite the optimistic
                 // update below (a fetch started on /bet may still resolve after navigation).
                 await queryClient.cancelQueries({ queryKey: positionsQueryKeys.current, exact: true });
                 const { positionRemoved } = optimisticSubtractPositionShares(queryClient, {
-                    proxyAddress: account.proxyAddress,
+                    proxyAddress,
                     matcher,
                     sharesToSubtract: soldShares,
                 });
                 if (variables.fullSell || positionRemoved) {
                     markSoldPosition(queryClient, {
-                        proxyAddress: account.proxyAddress,
+                        proxyAddress,
                         matcher,
                     });
                 }
@@ -498,7 +517,7 @@ export default function BetEventClient({ id }: { id: string }) {
                 queryClient.refetchQueries({ queryKey: positionsQueryKeys.current, exact: true, type: 'all' });
             }
 
-            if (!isLimitOrder && account?.proxyAddress && variables?.side === 'BUY' && conditionId && selectedTokenId) {
+            if (!isLimitOrder && proxyAddress && variables?.side === 'BUY' && conditionId && selectedTokenId) {
                 const makingAmount = BigNumber(_data?.makingAmount ?? 0);
                 const boughtShares = makingAmount;
                 // Real executed fill price (USDC spent ÷ shares filled) — falls back to the
@@ -510,7 +529,7 @@ export default function BetEventClient({ id }: { id: string }) {
 
                 if (boughtShares.isFinite() && boughtShares.gt(0)) {
                     const updated = optimisticUpdatePositionShares(queryClient, {
-                        proxyAddress: account.proxyAddress,
+                        proxyAddress,
                         matcher: { conditionId, tokenId: selectedTokenId, outcomeLabel },
                         shareDelta: boughtShares,
                         purchasePrice,
@@ -519,7 +538,7 @@ export default function BetEventClient({ id }: { id: string }) {
 
                     if (!updated && data) {
                         optimisticAddPosition(queryClient, {
-                            proxyAddress: account.proxyAddress,
+                            proxyAddress,
                             conditionId,
                             tokenId: selectedTokenId,
                             shares: boughtShares,
@@ -541,17 +560,17 @@ export default function BetEventClient({ id }: { id: string }) {
             navigate({ to: '/bet', replace: true });
 
             // 3. Optimistically update balance after navigation
-            if (!isLimitOrder && account?.proxyAddress && variables?.side === 'SELL' && conditionId) {
+            if (!isLimitOrder && proxyAddress && variables?.side === 'SELL' && conditionId) {
                 const soldShares = BigNumber(variables.amount ?? 0);
                 const sellPrice = variables.overrideLimitPrice ?? outcomePrices?.bestBid ?? 0;
                 const receivedAmount = soldShares.times(sellPrice);
-                optimisticAddBalance(queryClient, account.proxyAddress, receivedAmount);
+                optimisticAddBalance(queryClient, proxyAddress, receivedAmount);
 
                 // Notify parent page after SELL; the identity lets web positions tabs
                 // subtract optimistically while the backend indexes the sell (FW-8150).
                 const notifyData: FireflyWalletPositionOperationSellData = {
                     action: 'sell',
-                    address: account.proxyAddress,
+                    address: proxyAddress,
                     conditionId,
                     tokenId: selectedTokenId,
                     outcomeLabel,
@@ -565,7 +584,7 @@ export default function BetEventClient({ id }: { id: string }) {
                 });
             }
 
-            if (account?.proxyAddress && variables?.side === 'BUY') {
+            if (proxyAddress && variables?.side === 'BUY') {
                 const feeRateBn = parsePolymarketTakerFeeRate(data?.feesEnabled, data?.feeSchedule);
                 let spentWithFee: BigNumber;
                 if (variables.overrideLimitPrice !== undefined) {
@@ -581,12 +600,12 @@ export default function BetEventClient({ id }: { id: string }) {
                     const fee = computePolymarketMarketBuyFeeUsd(amt, feeRateBn, avgP);
                     spentWithFee = amt.plus(fee);
                 }
-                optimisticSubtractBalance(queryClient, account.proxyAddress, spentWithFee);
+                optimisticSubtractBalance(queryClient, proxyAddress, spentWithFee);
 
                 // Notify parent page after BUY
                 iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NOTIFY, {
                     type: 'position-operation',
-                    data: { action: 'buy', address: account.proxyAddress },
+                    data: { action: 'buy', address: proxyAddress },
                 });
             }
         },
@@ -613,6 +632,23 @@ export default function BetEventClient({ id }: { id: string }) {
             }
         },
     });
+
+    useEffect(() => {
+        clearBetDepositReturn();
+    }, []);
+    const fundingPending = !isUndefined(searchParams?.funding);
+    const restoredAmount = isUndefined(searchParams?.amount) ? undefined : String(searchParams.amount);
+    const restoredShares = isUndefined(searchParams?.shares) ? undefined : String(searchParams.shares);
+    const handleDeposit = (draft: BetOrderDraft) => {
+        void openBetDeposit({
+            pathname: location.pathname,
+            search: toBetDepositSearch(
+                searchParams,
+                { side, orderType, outcome: selectedOutcomeIndex, expiration },
+                draft,
+            ),
+        });
+    };
 
     const firstTokenId = first(tokenIds);
     useEffect(() => {
@@ -652,6 +688,7 @@ export default function BetEventClient({ id }: { id: string }) {
             formNode =
                 orderType === OrderType.Market ? (
                     <BuyMarketForm
+                        proxyAddress={proxyAddress}
                         outcome={outcome}
                         tokenId={selectedTokenId}
                         loading={isPending}
@@ -660,11 +697,15 @@ export default function BetEventClient({ id }: { id: string }) {
                         feesEnabled={data?.feesEnabled}
                         feeSchedule={data?.feeSchedule}
                         outcomeAvgPriceForFee={outcomeAvgPriceForFee}
+                        defaultAmount={restoredAmount}
                         onSubmit={(amount) => placeOrder({ side: 'BUY', amount: Number(amount) })}
+                        onDeposit={handleDeposit}
+                        fundingPending={fundingPending}
                         telemetryContext={formTelemetryContext}
                     />
                 ) : (
                     <BuyLimitForm
+                        proxyAddress={proxyAddress}
                         outcome={outcome}
                         tokenId={selectedTokenId}
                         defaultLimitPrice={priceFromUrl ?? outcomePrices?.bestAsk}
@@ -679,6 +720,9 @@ export default function BetEventClient({ id }: { id: string }) {
                             if (!tif) return;
                             return placeOrder({ side: 'BUY', amount: shares, overrideLimitPrice: limitPrice, tif });
                         }}
+                        defaultShares={restoredShares}
+                        onDeposit={handleDeposit}
+                        fundingPending={fundingPending}
                         telemetryContext={formTelemetryContext}
                     />
                 );
@@ -687,6 +731,7 @@ export default function BetEventClient({ id }: { id: string }) {
                 formNode =
                     orderType === OrderType.Market ? (
                         <SellMarketForm
+                            proxyAddress={proxyAddress}
                             outcome={outcome}
                             tokenId={selectedTokenId}
                             conditionId={conditionId}
@@ -698,6 +743,7 @@ export default function BetEventClient({ id }: { id: string }) {
                         />
                     ) : (
                         <SellLimitForm
+                            proxyAddress={proxyAddress}
                             outcome={outcome}
                             tokenId={selectedTokenId}
                             conditionId={conditionId}
@@ -795,7 +841,7 @@ export default function BetEventClient({ id }: { id: string }) {
                             market_group_item_name: data?.groupItemTitle || undefined,
                             market_outcome: outcome,
                             type: side,
-                            proxy_wallet_address: account.proxyAddress,
+                            proxy_wallet_address: proxyAddress ?? '',
                             order_type: orderType.toLowerCase(),
                             target_order_type: nextOrderType.toLowerCase(),
                         });

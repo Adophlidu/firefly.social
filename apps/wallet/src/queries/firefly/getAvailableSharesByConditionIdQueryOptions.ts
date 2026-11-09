@@ -4,14 +4,16 @@ import type { Address } from 'viem';
 
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
+/** `null` proxy address: no predict account yet, so no shares without a request. */
 export function getAvailableSharesByConditionIdQueryOptions(
-    proxyAddress: Address,
+    proxyAddress: Address | null,
     conditionId: string,
     tokenId: string,
 ) {
     return queryOptions({
-        queryKey: ['polymarket-positions-info', proxyAddress.toLowerCase(), conditionId, tokenId],
+        queryKey: ['polymarket-positions-info', proxyAddress?.toLowerCase() ?? null, conditionId, tokenId],
         async queryFn() {
+            if (!proxyAddress) return [];
             const { positions } = await getFireflyEndpoint().getPolymarketPositions(proxyAddress, {
                 status: 'OPEN',
                 limit: 200,

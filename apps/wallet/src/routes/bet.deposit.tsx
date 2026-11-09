@@ -24,6 +24,7 @@ import { DepositReceiveRow } from '#/components/Deposit/DepositReceiveRow.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
 import { ModalType } from '#/configs/modalRoutes.js';
+import { getBetDepositReturnPath } from '#/helpers/betDepositReturn.js';
 import { closeAllSnackbars } from '#/helpers/enqueueMessage.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useAddFunds } from '#/hooks/bet/useAddFunds.js';
@@ -183,11 +184,13 @@ function DepositClient() {
         return <Trans>Add Funds</Trans>;
     }, [isLessThanMinimum, isInsufficientGas, isInsufficientBalance, minCheckoutUsd]);
 
+    const [successPath] = useState(() => getBetDepositReturnPath());
     const { mutateAsync, isPending } = useAddFunds({
         depositToken: depositToken ?? undefined,
         polymarketAddress: polymarketAccount?.proxyAddress,
         amount,
         toastId: TOAST_ID,
+        successPath,
         onSettled: () => {
             isSubmittingRef.current = false;
         },

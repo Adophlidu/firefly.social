@@ -44,6 +44,7 @@ import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { useIsCreatedPrivyWallet } from '#/hooks/useIsCreatedPrivyWallet.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
+import { useResumePendingPrediction } from '#/hooks/useResumePendingPrediction.js';
 import { captureFireflyWalletEvent } from '#/providers/telemetry/captureFireflyWalletEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
@@ -69,6 +70,7 @@ export function FireflyWallet() {
     const isOpen = useGlobalState.use.fireflyWalletIsOpen();
     const { isCreatedPrivyWallet } = useIsCreatedPrivyWallet();
     const pathname = usePathname();
+    useResumePendingPrediction(pathname);
     const openFireflyWallet = useOpenFireflyWallet();
     const isAuthorized = useFireflyWalletStore((state) => state.isAuthorized);
     const isConnected = useFireflyWalletStore((state) => state.isConnected);

@@ -1243,6 +1243,7 @@ msgid "With <0>{0}</0>"
 msgstr "With <0>{0}</0>"
 
 #. placeholder {0}: formatPerpsUsdValue(marginShortfall)
+#. placeholder {0}: formatTokenUSD(shortfall.toString(), { minDisplay: 0.01 })
 msgid "You need {0} more to place this order."
 msgstr "You need {0} more to place this order."
 

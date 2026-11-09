@@ -33,7 +33,12 @@ export function AddFundGuide() {
                         </p>
                     </div>
                     <div className="flex w-full flex-col space-y-3">
-                        <Button variant="primary" size="lg" className="w-full rounded-full" onClick={openBetDeposit}>
+                        <Button
+                            variant="primary"
+                            size="lg"
+                            className="w-full rounded-full"
+                            onClick={() => openBetDeposit()}
+                        >
                             <Trans>Fund via Firefly Wallet</Trans>
                         </Button>
                         <Button

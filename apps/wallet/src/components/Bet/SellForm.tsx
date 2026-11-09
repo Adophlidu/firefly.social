@@ -4,10 +4,11 @@ import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { safe } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { Trans } from '@lingui/react/macro';
-import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 import { useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import type { Address } from 'viem';
 
 import { BetAmountStepper } from '#/components/Bet/BetAmountStepper.js';
 import { BetLimitExpirationField } from '#/components/Bet/BetLimitExpirationField.js';
@@ -21,7 +22,6 @@ import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
 import { type BetLimitExpirationRule, expirationRuleToAnalyticsValue } from '#/helpers/polymarketExpiration.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { getAvailableSharesByConditionIdQueryOptions } from '#/queries/firefly/getAvailableSharesByConditionIdQueryOptions.js';
-import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getPolymarketToWinAmountQueryOptions } from '#/queries/firefly/getPolymarketToWinAmountQueryOptions.js';
 
 interface SubmitMarketArgs {
@@ -37,6 +37,7 @@ const POLYMARKET_QUOTE_POLL_MS = 3000;
 const SELL_ALL_EPSILON = 0.000001;
 
 export function SellMarketForm({
+    proxyAddress,
     outcome,
     tokenId,
     conditionId,
@@ -46,6 +47,8 @@ export function SellMarketForm({
     geoRestricted,
     telemetryContext,
 }: {
+    /** `null`: no predict account yet, so there is nothing to sell. */
+    proxyAddress: Address | null;
     outcome: string;
     tokenId: string;
     conditionId: string;
@@ -67,9 +70,8 @@ export function SellMarketForm({
     const { control } = form;
     const shares = form.watch('shares') ?? '';
 
-    const { data: account } = useSuspenseQuery(getPolymarketAccountQueryOptions());
     const { data: availableShares = '0', isLoading: isLoadingAvailableShares } = useQuery({
-        ...getAvailableSharesByConditionIdQueryOptions(account.proxyAddress, conditionId, tokenId),
+        ...getAvailableSharesByConditionIdQueryOptions(proxyAddress, conditionId, tokenId),
     });
 
     const availableSharesBN = safe(availableShares, 0);
@@ -192,7 +194,7 @@ export function SellMarketForm({
                             captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_MARKET_SELL_CLICK, {
                                 ...(telemetryContext || {}),
                                 market_outcome: outcome,
-                                proxy_wallet_address: account.proxyAddress,
+                                proxy_wallet_address: proxyAddress ?? '',
                                 order_type: 'market',
                                 shares: sharesBN.toString(),
                                 avg_price: String(toWin?.avg_price ?? ''),
@@ -214,6 +216,7 @@ export function SellMarketForm({
 }
 
 export function SellLimitForm({
+    proxyAddress,
     outcome,
     tokenId,
     conditionId,
@@ -227,6 +230,8 @@ export function SellLimitForm({
     geoRestricted,
     telemetryContext,
 }: {
+    /** `null`: no predict account yet, so there is nothing to sell. */
+    proxyAddress: Address | null;
     outcome: string;
     tokenId: string;
     conditionId: string;
@@ -261,9 +266,8 @@ export function SellLimitForm({
     const shares = form.watch('shares') ?? '';
     const limitPriceCents = form.watch('limitPriceCents');
 
-    const { data: account } = useSuspenseQuery(getPolymarketAccountQueryOptions());
     const { data: availableShares = '0', isLoading: isLoadingAvailableShares } = useQuery({
-        ...getAvailableSharesByConditionIdQueryOptions(account.proxyAddress, conditionId ?? '', tokenId),
+        ...getAvailableSharesByConditionIdQueryOptions(proxyAddress, conditionId ?? '', tokenId),
         enabled: Boolean(conditionId),
     });
 
@@ -382,7 +386,7 @@ export function SellLimitForm({
                 <BetLimitExpirationField
                     value={expiration}
                     onChange={onExpirationChange}
-                    proxyWalletAddress={account.proxyAddress}
+                    proxyWalletAddress={proxyAddress ?? ''}
                 />
             </div>
 
@@ -412,7 +416,7 @@ export function SellLimitForm({
                             captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_MARKET_SELL_CLICK, {
                                 ...(telemetryContext || {}),
                                 market_outcome: outcome,
-                                proxy_wallet_address: account.proxyAddress,
+                                proxy_wallet_address: proxyAddress ?? '',
                                 order_type: 'limit',
                                 shares: sharesBN.toString(),
                                 avg_price: limitPriceDollars.isFinite() ? limitPriceDollars.toString() : '',

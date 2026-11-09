@@ -1242,6 +1242,7 @@ msgid "With <0>{0}</0>"
 msgstr "<0>{0}</0> 사용"
 
 #. placeholder {0}: formatPerpsUsdValue(marginShortfall)
+#. placeholder {0}: formatTokenUSD(shortfall.toString(), { minDisplay: 0.01 })
 msgid "You need {0} more to place this order."
 msgstr "이 주문을 하려면 {0}이(가) 더 필요합니다."
 
