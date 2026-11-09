@@ -3221,6 +3221,9 @@ msgstr "投稿がブックマークから削除されました"
 msgid "Redeemed {0}"
 msgstr "{0}に引き換え"
 
+msgid "Open Warpcast"
+msgstr "Warpcastを開く"
+
 msgid "My Trades"
 msgstr "自分の取引"
 
@@ -7327,6 +7330,9 @@ msgstr "アプリを開いてアカウントにアクセス"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "異なるソーシャルログインで複数の Firefly アカウントを作成している場合、このアカウントを削除するとソーシャルアカウントを1つに統合できます。ただし、別のソーシャルアカウントにリンクされた別の Firefly ウォレットにアクセスしたい場合は、削除ではなくアカウントの切り替えを検討してください。"
+
+msgid "Scan from another device"
+msgstr "別のデバイスでスキャン"
 
 msgid "What could move the odds?"
 msgstr "オッズを動かしそうな要因は？"

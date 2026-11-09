@@ -3221,6 +3221,9 @@ msgstr "帖子已从收藏夹移除"
 msgid "Redeemed {0}"
 msgstr "兑换于 {0}"
 
+msgid "Open Warpcast"
+msgstr "打开 Warpcast"
+
 msgid "My Trades"
 msgstr "我的交易"
 
@@ -7327,6 +7330,9 @@ msgstr "打开应用以访问你的账号"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "如果你使用不同的社交账号创建了多个 Firefly 账户，删除此账户可以帮助你整合社交账号。但如果你仍想访问另一个社交账号绑定的 Firefly 钱包，建议你切换账户，而不是删除账户。"
+
+msgid "Scan from another device"
+msgstr "从其他设备扫码"
 
 msgid "What could move the odds?"
 msgstr "什么可能改变赔率？"

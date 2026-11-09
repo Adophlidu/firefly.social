@@ -41,8 +41,11 @@ import {
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCanBindMoreAccount } from '#/hooks/useCanBindMoreAccount.js';
 import {
+    captureFarcasterLoginViewOpen,
     captureFirstTimeClickInLogin,
     captureReconnectClickInLogin,
+    markFarcasterLoginCompleted,
+    resetFarcasterLoginCompletion,
 } from '#/providers/telemetry/captureFarcasterEvent.js';
 import type { Account } from '#/providers/types/Account.js';
 import { createAccountByFireflySponsorship } from '#/providers/warpcast/createAccountByFireflySponsorship.js';
@@ -68,6 +71,7 @@ async function loginFarcaster(
         const done = await addAccount(account, options);
         if (done) {
             enqueueSuccessMessage(<Trans>Your {resolveSourceName(Source.Farcaster)} account is now connected.</Trans>);
+            markFarcasterLoginCompleted();
         }
 
         closeLoginModal();
@@ -132,6 +136,9 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
 
     const [url, setUrl] = useState('');
     const [scanned, setScanned] = useState(false);
+    const [showQr, setShowQr] = useState(false);
+    // On mobile the picked flow lives only in the popover handler, so keep it here for retries.
+    const [activeSignType, setActiveSignType] = useState<FarcasterSignType | null>(signType);
 
     const router = useRouter();
     const { history } = router;
@@ -155,9 +162,7 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                         resetCountdown();
                         startCountdown();
                         setScanned(false);
-
-                        if (IS_MOBILE_DEVICE) location.href = url;
-                        else setUrl(url);
+                        setUrl(url);
                     }, controller.current.signal);
 
                     setScanned(true);
@@ -187,9 +192,7 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                         resetCountdown();
                         startCountdown();
                         setScanned(false);
-
-                        if (IS_MOBILE_DEVICE) location.href = url;
-                        else setUrl(url);
+                        setUrl(url);
                     }, controller.current.signal);
 
                     setScanned(true);
@@ -227,9 +230,7 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                         resetCountdown();
                         startCountdown();
                         setScanned(false);
-
-                        if (IS_MOBILE_DEVICE) location.href = url;
-                        else setUrl(url);
+                        setUrl(url);
                     }, controller.current.signal);
 
                     setScanned(true);
@@ -268,6 +269,7 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
 
     const onClick = (signType: FarcasterSignType | null) => {
         if (!signType) return;
+        setActiveSignType(signType);
 
         switch (signType) {
             case SignType.GrantPermission:
@@ -290,6 +292,9 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
     };
 
     useMount(() => {
+        resetFarcasterLoginCompletion();
+        captureFarcasterLoginViewOpen(signType, IS_MOBILE_DEVICE);
+
         if (loadingByGrantPermission || loadingByRelayService || loadingBySponsorship) return;
 
         if (IS_MOBILE_DEVICE && !signType) {
@@ -310,6 +315,7 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                             <ActionButton
                                 variant="secondary"
                                 onClick={() => {
+                                    captureFirstTimeClickInLogin();
                                     onClick(FarcasterSignType.FireflySponsorship);
                                     closeDraggablePopover();
                                 }}
@@ -319,6 +325,7 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                             </ActionButton>
                             <ActionButton
                                 onClick={() => {
+                                    captureReconnectClickInLogin();
                                     onClick(FarcasterSignType.RelayService);
                                     closeDraggablePopover();
                                 }}
@@ -362,14 +369,70 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
         <div className="box-border flex flex-col rounded-xl p-6 pt-0 md:w-[500px]">
             {IS_MOBILE_DEVICE ? (
                 <div className="flex min-h-[200px] w-full flex-col items-center justify-center gap-4">
-                    {count !== 0 ? <LoadingIcon /> : null}
-                    <div className="mt-2 text-center text-sm leading-[16px] text-second">
-                        {count !== 0 ? (
-                            <Trans>Please confirm the login with Farcaster.</Trans>
-                        ) : (
-                            <Trans>The connection has timed out. Please try again later.</Trans>
-                        )}
-                    </div>
+                    {count === 0 ? (
+                        <>
+                            <div className="text-center text-sm leading-[16px] text-second">
+                                <Trans>The connection has timed out. Please try again later.</Trans>
+                            </div>
+                            <ActionButton
+                                className="w-full"
+                                onClick={() => onClick(activeSignType)}
+                                aria-label="Try again"
+                            >
+                                <Trans>Try again</Trans>
+                            </ActionButton>
+                        </>
+                    ) : url ? (
+                        <>
+                            <div className="text-center text-sm leading-[16px] text-second">
+                                <Trans>Please confirm the login with Farcaster.</Trans>
+                            </div>
+                            <ActionButton
+                                className="w-full"
+                                onClick={() => {
+                                    location.href = url;
+                                }}
+                                aria-label="Open Warpcast"
+                            >
+                                <Trans>Open Warpcast</Trans>
+                            </ActionButton>
+                            {showQr ? (
+                                <div
+                                    className={cn('relative flex items-center justify-center', {
+                                        'cursor-pointer': !scanned,
+                                    })}
+                                    onClick={() => {
+                                        if (scanned) return;
+                                        controller.current.abort();
+                                        resetCountdown();
+                                        setUrl('');
+                                        onClick(activeSignType);
+                                    }}
+                                >
+                                    <ScannableQRCode url={url} scanned={scanned} countdown={count} />
+                                    {scanned ? (
+                                        <div className="absolute inset-0 flex flex-col items-center justify-center">
+                                            <LoadingIcon />
+                                        </div>
+                                    ) : null}
+                                </div>
+                            ) : (
+                                <button
+                                    className="text-xs text-highlight hover:underline"
+                                    onClick={() => setShowQr(true)}
+                                >
+                                    <Trans>Scan from another device</Trans>
+                                </button>
+                            )}
+                        </>
+                    ) : (
+                        <>
+                            <LoadingIcon />
+                            <div className="mt-2 text-center text-sm leading-[16px] text-second">
+                                <Trans>Please confirm the login with Farcaster.</Trans>
+                            </div>
+                        </>
+                    )}
                 </div>
             ) : (
                 <div className="flex w-full flex-col items-center gap-4">

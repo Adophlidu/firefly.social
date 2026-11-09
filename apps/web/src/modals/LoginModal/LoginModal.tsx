@@ -1,4 +1,4 @@
-import { LensSignType, Source } from '@dimensiondev/enums';
+import { type FarcasterSignType, LensSignType, Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
@@ -6,11 +6,16 @@ import { createMemoryHistory, createRouter, RouterProvider } from '@tanstack/rea
 import { type Ref, useRef, useState } from 'react';
 import urlcat from 'urlcat';
 
+import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import { MainView } from '#/modals/LoginModal/MainView.js';
 import type { LoginModalOpenProps, LoginModalRefType } from '#/modals/LoginModal/refs.js';
 import { routeTree } from '#/modals/LoginModal/routes.js';
+import {
+    captureFarcasterLoginAbandon,
+    takeFarcasterLoginCompleted,
+} from '#/providers/telemetry/captureFarcasterEvent.js';
 
 interface LoginRouterOptions {
     initialEntries?: string[];
@@ -71,6 +76,12 @@ export function LoginModal({ ref }: Props) {
             }
         },
         onClose: () => {
+            // The reauthorize funnel counts a Farcaster-view close without a login as an abandon.
+            const location = routerRef.current.state.location;
+            if (location.pathname === '/farcaster' && !takeFarcasterLoginCompleted()) {
+                const signType = (location.search as { signType?: FarcasterSignType | null }).signType ?? null;
+                captureFarcasterLoginAbandon(signType, IS_MOBILE_DEVICE);
+            }
             setProps(null);
         },
     });
@@ -78,7 +89,7 @@ export function LoginModal({ ref }: Props) {
     const Router = <RouterProvider router={routerRef.current} context={{ props }} />;
 
     return (
-        <Modal open={open} onClose={() => dispatch?.close()} enableBackdrop={isMedium}>
+        <Modal open={open} onClose={() => dispatch?.close()} enableBackdrop={isMedium} disableDialogClose={false}>
             <div className="max-md:h-screen max-md:w-screen">{Router}</div>
         </Modal>
     );

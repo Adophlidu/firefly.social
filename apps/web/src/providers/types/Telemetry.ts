@@ -1,4 +1,4 @@
-import type { ClickOrigin, ProfilePageSource, SocialSource, Source } from '@dimensiondev/enums';
+import type { ClickOrigin, FarcasterSignType, ProfilePageSource, SocialSource, Source } from '@dimensiondev/enums';
 import type { ExceptionId } from '@dimensiondev/exception-tracker';
 
 export enum VersionFilter {
@@ -167,6 +167,8 @@ export enum EventId {
     FARCASTER_ACCOUNT_CREATE_SUCCESS = 'farcaster_sign_up_success',
     FARCASTER_LOGIN_FIRST_TIME = 'farcaster_first_time_click',
     FARCASTER_LOGIN_RECONNECT = 'farcaster_signed_in_before_click',
+    FARCASTER_LOGIN_VIEW_OPEN = 'farcaster_login_view_open',
+    FARCASTER_LOGIN_ABANDON = 'farcaster_login_abandon',
 
     // lens
     LENS_ACCOUNT_LOG_IN_SUCCESS = 'lens_log_in_success', // ✅
@@ -1135,6 +1137,21 @@ export interface Events extends Record<EventId, Event> {
             is_token_sync: boolean;
             farcaster_accounts: AccountPairs;
             login_type: FarcasterLoginType;
+        };
+    };
+    [EventId.FARCASTER_LOGIN_VIEW_OPEN]: {
+        type: EventType.Access;
+        parameters: {
+            /** The sign type the view opened with; `unknown` while the mobile flow picker is up. */
+            sign_type: FarcasterSignType | 'unknown';
+            is_mobile: boolean;
+        };
+    };
+    [EventId.FARCASTER_LOGIN_ABANDON]: {
+        type: EventType.Exit;
+        parameters: {
+            sign_type: FarcasterSignType | 'unknown';
+            is_mobile: boolean;
         };
     };
     [EventId.FARCASTER_LOG_OUT_SUCCESS]: {
