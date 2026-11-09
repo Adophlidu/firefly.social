@@ -1,9 +1,6 @@
 'use client';
 
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { cn } from '@dimensiondev/utils/cn';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
@@ -32,34 +29,23 @@ export function TipsRecipientListView() {
     };
 
     return (
-        <div className="flex h-full min-h-0 flex-col">
+        <div className="flex min-h-0 flex-1 flex-col">
             <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
-                <p className="flex items-start gap-2 rounded-xl bg-bg px-3 py-2.5 text-left text-xs leading-[18px] text-second">
-                    <InfoCircleIcon width={16} height={16} className="mt-px shrink-0" />
+                <div className="space-y-1">
+                    {recipientList.map((recipient) => (
+                        <ClickableButton
+                            key={recipient.address}
+                            className="flex h-16 w-full cursor-pointer items-center gap-3 rounded-2xl px-3 transition-colors hover:bg-bg"
+                            onClick={() => handleSelectRecipient(recipient)}
+                        >
+                            <RecipientAvatar recipient={recipient} />
+                            <RecipientInfo recipient={recipient} showAddressLink />
+                        </ClickableButton>
+                    ))}
+                </div>
+                <p className="mt-3 px-3 text-left text-xs leading-[18px] text-second">
                     <Trans>Associated wallet may be outdated or inaccurate. Please verify before sending.</Trans>
                 </p>
-                <div className="mt-3 space-y-1">
-                    {recipientList.map((recipient) => {
-                        const selected = isSameAddress(recipient.address, selectedRecipient?.address);
-
-                        return (
-                            <ClickableButton
-                                key={recipient.address}
-                                className={cn(
-                                    'flex h-16 w-full cursor-pointer items-center gap-3 rounded-2xl px-3 transition-colors',
-                                    selected ? 'bg-input dark:bg-lightBg' : 'hover:bg-bg',
-                                )}
-                                onClick={() => handleSelectRecipient(recipient)}
-                            >
-                                <RecipientAvatar recipient={recipient} />
-                                <RecipientInfo recipient={recipient} showAddressLink />
-                                <span className="flex size-5 shrink-0 items-center justify-center">
-                                    {selected ? <CheckIcon width={20} height={20} className="text-highlight" /> : null}
-                                </span>
-                            </ClickableButton>
-                        );
-                    })}
-                </div>
             </div>
         </div>
     );

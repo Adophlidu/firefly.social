@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
     isSameTipToken,
-    isTipsStepReached,
     resolveInitialTipsRoute,
     TipsRoutePath,
     tipsPathForStep,
@@ -21,21 +20,6 @@ describe('resolveInitialTipsRoute', () => {
 
     it('starts on the token step for a single wallet', () => {
         expect(resolveInitialTipsRoute(1)).toBe('token');
-    });
-});
-
-describe('isTipsStepReached', () => {
-    it('lights only the first step while choosing a recipient', () => {
-        expect(isTipsStepReached('recipient', 'recipient')).toBe(true);
-        expect(isTipsStepReached('token', 'recipient')).toBe(false);
-        expect(isTipsStepReached('amount', 'recipient')).toBe(false);
-    });
-
-    it('lights the steps up to the current one', () => {
-        expect(isTipsStepReached('recipient', 'token')).toBe(true);
-        expect(isTipsStepReached('token', 'token')).toBe(true);
-        expect(isTipsStepReached('amount', 'token')).toBe(false);
-        expect(isTipsStepReached('amount', 'amount')).toBe(true);
     });
 });
 

@@ -1,10 +1,9 @@
 'use client';
 
+import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { RecipientAvatar } from '#/components/Tips/RecipientAvatar.js';
-import { RecipientInfo } from '#/components/Tips/RecipientInfo.js';
 import { useTipsStore } from '#/store/useTipsStore.js';
 
 export const TipsRecipient = memo(function TipsRecipient() {
@@ -13,12 +12,11 @@ export const TipsRecipient = memo(function TipsRecipient() {
     if (!recipient) return null;
 
     return (
-        <div className="flex h-16 items-center gap-3 rounded-2xl bg-input px-4 dark:bg-lightBg">
-            <span className="shrink-0 text-small font-medium text-second">
-                <Trans>To</Trans>
+        <p className="flex min-w-0 justify-center gap-1 text-small text-second">
+            <Trans>To</Trans>
+            <span className="truncate font-medium text-main">
+                {recipient.ens || formatAddress(recipient.address, 6)}
             </span>
-            <RecipientAvatar recipient={recipient} />
-            <RecipientInfo recipient={recipient} />
-        </div>
+        </p>
     );
 });

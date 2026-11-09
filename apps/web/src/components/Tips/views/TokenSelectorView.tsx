@@ -47,7 +47,7 @@ export const TokenSelectorView = memo(function TokenSelectorView() {
 
     if (loading) {
         return (
-            <div className="flex h-full items-center justify-center">
+            <div className="flex min-h-[156px] items-center justify-center">
                 <LoadingIcon />
             </div>
         );
@@ -55,7 +55,7 @@ export const TokenSelectorView = memo(function TokenSelectorView() {
 
     if (!address) {
         return (
-            <div className="flex h-full flex-col justify-end">
+            <div className="flex flex-col">
                 <ActionButton
                     className="flex-none"
                     onClick={() => {
@@ -69,7 +69,7 @@ export const TokenSelectorView = memo(function TokenSelectorView() {
     }
 
     return (
-        <div className="h-full">
+        <div className="flex min-h-0 flex-1 flex-col">
             <SearchTokenPanel
                 networkType={recipient.networkType}
                 address={address}

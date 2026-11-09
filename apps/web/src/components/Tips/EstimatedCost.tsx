@@ -39,14 +39,12 @@ export const EstimatedCost = memo<EstimatedCostProps>(function EstimatedCost({ g
         return tokenUsdtValue ? tokenUsdtValue.plus(gasUsdtValue || 0) : null;
     }, [data, token, isValidGas, gas, recipient?.networkType, tokenAmount, canFreeGas]);
 
+    if (!costUsdtValue) return null;
+
     return (
-        <div className="flex items-center justify-between gap-4 px-1 text-sm">
-            <span className="text-second">
-                <Trans>Estimated cost</Trans>
-            </span>
-            <span className="min-w-0 truncate font-semibold text-main">
-                {!costUsdtValue ? '-' : `$${formatPrice(costUsdtValue.toString())}`}
-            </span>
-        </div>
+        <p className="flex justify-center gap-1 text-small text-second">
+            <Trans>Estimated cost</Trans>
+            <span className="truncate">${formatPrice(costUsdtValue.toString())}</span>
+        </p>
     );
 });

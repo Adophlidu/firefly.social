@@ -12,15 +12,9 @@ export enum TipsRoutePath {
     SUCCESS = '/success',
 }
 
-const TIPS_FORM_STEPS: TipsFormStep[] = ['recipient', 'token', 'amount'];
-
 export function resolveInitialTipsRoute(recipientCount: number): InitialTipsDestination {
     if (recipientCount <= 0) return 'no-wallet';
     return recipientCount > 1 ? 'recipient' : 'token';
-}
-
-export function isTipsStepReached(step: TipsFormStep, current: TipsFormStep): boolean {
-    return TIPS_FORM_STEPS.indexOf(step) <= TIPS_FORM_STEPS.indexOf(current);
 }
 
 export function tipsPathForStep(step: InitialTipsDestination): TipsRoutePath {

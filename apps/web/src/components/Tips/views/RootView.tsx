@@ -9,7 +9,6 @@ import { Trans } from '@lingui/react/macro';
 import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
 import { createContext, useContext } from 'react';
 
-import { TipsStepBar } from '#/components/Tips/TipsStepBar.js';
 import { closeTipsModal } from '#/controllers/openTipsModal.js';
 import { tipsStepFromPath } from '#/helpers/tipsFlow.js';
 import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
@@ -32,8 +31,7 @@ export function RootView() {
     const contextTitle = [...matches].reverse().find((x) => x.context.title)?.context.title;
     const title = contextTitle ?? <Trans>Tips</Trans>;
     const step = tipsStepFromPath(pathname);
-    const showSteps = !!step && !showLoadingView && !showFailedView;
-    const showBack = showSteps && !isSending && router.history.canGoBack();
+    const showBack = !!step && !showLoadingView && !showFailedView && !isSending && router.history.canGoBack();
 
     const onBack = () => {
         router.history.back();
@@ -45,9 +43,13 @@ export function RootView() {
 
     const isListView = step === 'recipient' || step === 'token';
     const content = (
-        <div className={cn('flex w-full flex-col', { 'h-[382px] md:h-[512px]': isListView })}>
-            {step && !showLoadingView && !showFailedView ? <TipsStepBar step={step} /> : null}
-            <div className={cn('no-scrollbar min-h-0 flex-1', isListView ? 'overflow-hidden' : 'overflow-y-auto')}>
+        <div className={cn('flex w-full flex-col', { 'max-h-[382px] md:max-h-[512px]': isListView })}>
+            <div
+                className={cn(
+                    'no-scrollbar flex min-h-0 flex-1 flex-col',
+                    isListView ? 'overflow-hidden' : 'overflow-y-auto',
+                )}
+            >
                 <Outlet />
             </div>
         </div>
