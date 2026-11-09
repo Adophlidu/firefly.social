@@ -392,6 +392,9 @@ msgstr "Los archivos deben pesar menos de 50 MB."
 msgid "JSON"
 msgstr "JSON"
 
+msgid "Upload failed"
+msgstr "Error al subir"
+
 msgid "Archive"
 msgstr "Archivar"
 
@@ -496,6 +499,9 @@ msgstr "\"{primaryType}\" es una autorización de gasto, no un mensaje simple. F
 
 msgid "Delete"
 msgstr "Eliminar"
+
+msgid "Processing…"
+msgstr "Procesando…"
 
 msgid "Final Outcome"
 msgstr "Resultado Final"
@@ -680,6 +686,9 @@ msgstr "Mes siguiente"
 
 msgid "Worked"
 msgstr "Trabajó"
+
+msgid "Uploading…"
+msgstr "Subiendo…"
 
 msgid "Update File"
 msgstr "Actualizar archivo"
@@ -1189,6 +1198,9 @@ msgstr "Implementar un contrato nuevo"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} vol."
+
+msgid "Uploading {filename}"
+msgstr "Subiendo {filename}"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"

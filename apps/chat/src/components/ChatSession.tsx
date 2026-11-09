@@ -38,6 +38,7 @@ import { RecentArtifacts } from '#/components/RecentArtifacts.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
 import { CHAT_BASE_PATH, EVE_HOST } from '#/constants.js';
+import { useAttachmentUploads } from '#/hooks/useAttachmentUploads.js';
 import { useComposerDraft } from '#/hooks/useComposerDraft.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
@@ -62,11 +63,12 @@ import {
     takePendingArtifactAttachment,
     toArtifactAttachmentRef,
 } from '#/lib/artifactHandoff.js';
-import { type Artifact, artifactContentUrl, getArtifactBlob } from '#/lib/artifacts.js';
+import { type Artifact, artifactContentUrl, deleteArtifact, getArtifactBlob } from '#/lib/artifacts.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import {
     buildAttachmentUserContent,
     type ChatAttachmentDraft,
+    hasUnfinishedChatAttachment,
     MAX_CHAT_ATTACHMENTS,
     prepareChatAttachment,
 } from '#/lib/chatAttachments.js';
@@ -797,6 +799,36 @@ export function ChatSession({
     // has no host to ask, so it keeps this app's own ChatHistoryPanel.
     const openHistory = embedded ? requestHostOpenHistory : () => setIsHistoryOpen(true);
 
+    const {
+        uploads: attachmentUploads,
+        startUpload: startAttachmentUpload,
+        cancelUpload: cancelAttachmentUpload,
+    } = useAttachmentUploads({
+        isPrivate: isIncognito,
+        onUploaded: (id, uploaded) => {
+            const next = attachmentsRef.current.map((file) => (file.id === id ? { ...file, ...uploaded } : file));
+            attachmentsRef.current = next;
+            setAttachments(next);
+        },
+        onFailed: (error) => {
+            enqueueSnackbar(
+                error instanceof ApiError && error.status === 415
+                    ? t`This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON.`
+                    : t`Could not upload the attached files. Try again.`,
+                { variant: 'error' },
+            );
+        },
+    });
+    // Kept apart from `attachments`, which is written to IndexedDB, bytes included, on every change.
+    const composerAttachments = useMemo(
+        () =>
+            attachments.map((file) => {
+                const upload = attachmentUploads[file.id];
+                return upload ? { ...file, upload } : file;
+            }),
+        [attachments, attachmentUploads],
+    );
+
     useComposerDraft({
         draftKey: getComposerDraftKey(sessionId),
         enabled: !isReadOnly && !isIncognito,
@@ -820,6 +852,8 @@ export function ChatSession({
 
             attachmentsRef.current = files;
             setAttachments(files);
+            // Left mid-upload last time.
+            for (const file of files) startAttachmentUpload(file);
         },
     });
 
@@ -845,21 +879,36 @@ export function ChatSession({
                 const next = [...attachmentsRef.current, result.draft];
                 attachmentsRef.current = next;
                 setAttachments(next);
+                startAttachmentUpload(result.draft);
             }
         },
-        [enqueueSnackbar, t],
+        [enqueueSnackbar, startAttachmentUpload, t],
     );
 
-    const handleRemoveAttachment = useCallback((id: string) => {
-        const next = attachmentsRef.current.filter((attachment) => attachment.id !== id);
-        const removed = attachmentsRef.current.find((attachment) => attachment.id === id);
-        if (removed) {
-            createdUrlsRef.current.delete(removed.previewUrl);
-            URL.revokeObjectURL(removed.previewUrl);
-        }
-        attachmentsRef.current = next;
-        setAttachments(next);
-    }, []);
+    const handleRemoveAttachment = useCallback(
+        (id: string) => {
+            const next = attachmentsRef.current.filter((attachment) => attachment.id !== id);
+            const removed = attachmentsRef.current.find((attachment) => attachment.id === id);
+            if (removed) {
+                createdUrlsRef.current.delete(removed.previewUrl);
+                URL.revokeObjectURL(removed.previewUrl);
+                cancelAttachmentUpload(id);
+                // Best effort: a file left behind only shows in the library.
+                if (removed.uploadedArtifactId) void deleteArtifact(removed.uploadedArtifactId).catch(() => undefined);
+            }
+            attachmentsRef.current = next;
+            setAttachments(next);
+        },
+        [cancelAttachmentUpload],
+    );
+
+    const handleRetryAttachment = useCallback(
+        (id: string) => {
+            const file = attachmentsRef.current.find((attachment) => attachment.id === id);
+            if (file) startAttachmentUpload(file);
+        },
+        [startAttachmentUpload],
+    );
 
     const dispatchSend = useCallback(
         (text: string, files: readonly ChatAttachmentDraft[]) => {
@@ -880,24 +929,17 @@ export function ChatSession({
                       }
                     : null,
             );
-            // Attachments go to the library first; the turn carries their content URLs.
-            const payload = files.length
-                ? buildAttachmentUserContent(text, files, { isPrivate: isIncognito }).catch((error: unknown) => {
-                      enqueueSnackbar(
-                          error instanceof ApiError && error.status === 415
-                              ? t`This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON.`
-                              : t`Could not upload the attached files. Try again.`,
-                          { variant: 'error' },
-                      );
-                      throw error;
-                  })
-                : Promise.resolve(text);
             // Queue, not steer: a send that races the end of a turn waits for
             // it instead of being folded in. A turn waiting on the person is
             // the exception — the hook accepts only steer while a turn is open,
             // and the server answers the question or drops the approval with it.
-            void payload
-                .then((content) => send(content, { turnPolicy: isWaitingOnInputRef.current ? 'steer' : 'queue' }))
+            void Promise.resolve()
+                .then(() =>
+                    // The files are in the library by now; the turn carries their content URLs.
+                    send(files.length ? buildAttachmentUserContent(text, files) : text, {
+                        turnPolicy: isWaitingOnInputRef.current ? 'steer' : 'queue',
+                    }),
+                )
                 .catch(() => {
                     outgoingRef.current = false;
                     isBusyRef.current = false;
@@ -910,7 +952,7 @@ export function ChatSession({
                     setAttachments([...files]);
                 });
         },
-        [send, enqueueSnackbar, isIncognito, t],
+        [send],
     );
 
     // Once the agent reports the turn, regenerate no longer needs this latch.
@@ -956,6 +998,7 @@ export function ChatSession({
         const message = composeUserMessageText(contextCard, value.trim(), quote);
         const files = attachmentsRef.current;
         if (!message.trim() && files.length === 0) return;
+        if (hasUnfinishedChatAttachment(files)) return;
         // One turn at a time. The draft stays in the composer until this one ends.
         if (isBusyRef.current) return;
         // Saved now, not after the draft debounce, so a remount restores it.
@@ -1426,12 +1469,13 @@ export function ChatSession({
             value={value}
             onChange={setValue}
             disabled={quotaBlock !== null}
-            attachments={attachments}
+            attachments={composerAttachments}
             onRemoveAttachment={handleRemoveAttachment}
+            onRetryAttachment={handleRetryAttachment}
             onAddFiles={handleAddFiles}
             attachDisabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
             isBusy={isBusy}
-            sendDisabled={isSendLocked}
+            sendDisabled={isSendLocked || hasUnfinishedChatAttachment(attachments)}
             onSend={handleSend}
             sendShortcut={enterToSend ? 'enter' : 'mod-enter'}
             onStop={handleStop}

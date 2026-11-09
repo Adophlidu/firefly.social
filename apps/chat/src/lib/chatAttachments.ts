@@ -1,7 +1,14 @@
+import type { ComposerAttachmentUpload } from '@dimensiondev/ui/ComposerImageStrip';
 import { compressImage } from '@dimensiondev/utils/compressImage';
 import type { SendTurnInput } from 'eve/client';
 
-import { artifactContentUrl, isAcceptedArtifactFile, MAX_ARTIFACT_BYTES, uploadArtifact } from '#/lib/artifacts.js';
+import {
+    artifactContentUrl,
+    deleteArtifact,
+    isAcceptedArtifactFile,
+    MAX_ARTIFACT_BYTES,
+    uploadArtifact,
+} from '#/lib/artifacts.js';
 
 export const MAX_CHAT_ATTACHMENTS = 10;
 // Applies to the picked file; non-image files are uploaded to the library as-is.
@@ -48,8 +55,10 @@ export interface ChatAttachmentDraft {
     readonly previewUrl: string;
     readonly bytes: Uint8Array;
     readonly size: number;
-    /** Set when the file is already in the library; the send skips the upload. */
+    /** Where the message's file part points, once the file is in the library. A draft without it cannot be sent. */
     readonly artifactUrl?: string;
+    /** Set when this composer uploaded the file, so removing the draft removes it. A library file handed over has none. */
+    readonly uploadedArtifactId?: string;
 }
 
 type ChatAttachmentError =
@@ -77,42 +86,60 @@ export function resolveAttachmentMediaType(file: Pick<File, 'name' | 'type'>): s
     return (ext && MIME_BY_EXTENSION[ext]) || 'application/octet-stream';
 }
 
-type UploadableAttachment = Pick<ChatAttachmentDraft, 'id' | 'bytes' | 'mediaType' | 'filename' | 'artifactUrl'>;
-
-// By draft id, so a send restored after a failure does not upload the same file twice.
-const uploads = new Map<string, Promise<string>>();
-
-/** Uploads the file to the library (once per draft) and resolves to the content URL a file part points at. */
-function uploadChatAttachment(file: UploadableAttachment, isPrivate?: boolean): Promise<string> {
-    if (file.artifactUrl) return Promise.resolve(file.artifactUrl);
-    const existing = uploads.get(file.id);
-    if (existing) return existing;
-    const blob = new Blob([file.bytes as Uint8Array<ArrayBuffer>], { type: file.mediaType });
-    const pending = uploadArtifact(blob, {
-        filename: file.filename,
-        source: 'chat',
-        isPrivate,
-    }).then((artifact) =>
-        // Pinned, so the message keeps pointing at these bytes after a later version.
-        artifactContentUrl(artifact.artifactId, artifact.latestVersion),
-    );
-    uploads.set(file.id, pending);
-    pending.catch(() => uploads.delete(file.id));
-    return pending;
+export function hasUnfinishedChatAttachment(files: readonly Pick<ChatAttachmentDraft, 'artifactUrl'>[]): boolean {
+    return files.some((file) => !file.artifactUrl);
 }
 
-export async function buildAttachmentUserContent(
+/** Uploads the file to the library and resolves to what the draft needs to be sent. */
+export async function uploadChatAttachment(
+    file: Pick<ChatAttachmentDraft, 'bytes' | 'mediaType' | 'filename'>,
+    options: {
+        isPrivate?: boolean;
+        signal?: AbortSignal;
+        /** Called once per whole percent, so a caller can put it in state. */
+        onUploadChange: (upload: ComposerAttachmentUpload) => void;
+    },
+): Promise<{ artifactUrl: string; uploadedArtifactId: string }> {
+    const blob = new Blob([file.bytes as Uint8Array<ArrayBuffer>], { type: file.mediaType });
+    let reported = -1;
+    const artifact = await uploadArtifact(blob, {
+        filename: file.filename,
+        source: 'chat',
+        isPrivate: options.isPrivate,
+        signal: options.signal,
+        onProgress: (fraction) => {
+            const percent = Math.floor(fraction * 100);
+            if (percent === reported) return;
+            reported = percent;
+            // Every byte is sent; the agent still has to store the file and draw its thumbnail.
+            options.onUploadChange(
+                percent >= 100 ? { status: 'processing' } : { status: 'uploading', progress: fraction },
+            );
+        },
+    });
+    if (options.signal?.aborted) {
+        // The abort lost the race with the response, so nothing holds this file any more.
+        void deleteArtifact(artifact.artifactId).catch(() => undefined);
+        throw new DOMException('Upload aborted', 'AbortError');
+    }
+    return {
+        // Pinned, so the message keeps pointing at these bytes after a later version.
+        artifactUrl: artifactContentUrl(artifact.artifactId, artifact.latestVersion),
+        uploadedArtifactId: artifact.artifactId,
+    };
+}
+
+export function buildAttachmentUserContent(
     text: string,
-    files: readonly UploadableAttachment[],
-    options: { isPrivate?: boolean } = {},
-): Promise<Exclude<SendTurnInput['message'], string | undefined>> {
-    const urls = await Promise.all(files.map((file) => uploadChatAttachment(file, options.isPrivate)));
+    files: readonly Pick<ChatAttachmentDraft, 'mediaType' | 'filename' | 'artifactUrl'>[],
+): Exclude<SendTurnInput['message'], string | undefined> {
     const parts: Exclude<SendTurnInput['message'], string | undefined> = [];
     if (text) parts.push({ type: 'text', text });
 
-    files.forEach((file, index) => {
-        parts.push({ type: 'file', data: urls[index]!, mediaType: file.mediaType, filename: file.filename });
-    });
+    for (const file of files) {
+        if (!file.artifactUrl) throw new Error(`${file.filename} has not finished uploading`);
+        parts.push({ type: 'file', data: file.artifactUrl, mediaType: file.mediaType, filename: file.filename });
+    }
 
     return parts;
 }

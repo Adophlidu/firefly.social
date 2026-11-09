@@ -388,6 +388,9 @@ msgstr "파일은 50 MB 미만이어야 합니다."
 msgid "JSON"
 msgstr "JSON"
 
+msgid "Upload failed"
+msgstr "업로드 실패"
+
 msgid "Archive"
 msgstr "보관"
 
@@ -492,6 +495,9 @@ msgstr "\"{primaryType}\"은 일반 메시지가 아니라 지출 승인입니�
 
 msgid "Delete"
 msgstr "삭제"
+
+msgid "Processing…"
+msgstr "처리 중…"
 
 msgid "Final Outcome"
 msgstr "최종 결과"
@@ -675,6 +681,9 @@ msgstr "다음 달"
 
 msgid "Worked"
 msgstr "작업함"
+
+msgid "Uploading…"
+msgstr "업로드 중…"
 
 msgid "Update File"
 msgstr "파일 업데이트"
@@ -1176,6 +1185,9 @@ msgstr "새 컨트랙트 배포"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 거래량"
+
+msgid "Uploading {filename}"
+msgstr "{filename} 업로드 중"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"

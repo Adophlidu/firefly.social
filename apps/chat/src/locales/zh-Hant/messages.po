@@ -511,6 +511,9 @@ msgstr "看看 vitalik.eth 持有什麼、最近在鏈上做了什麼。"
 msgid "JSON"
 msgstr "JSON"
 
+msgid "Upload failed"
+msgstr "上傳失敗"
+
 msgid "Archive"
 msgstr "封存"
 
@@ -631,6 +634,9 @@ msgstr "刪除"
 
 msgid "Recommended ways to earn on USDC on Arbitrum."
 msgstr "在 Arbitrum 上用 USDC 賺收益的推薦方案。"
+
+msgid "Processing…"
+msgstr "處理中…"
 
 msgid "Final Outcome"
 msgstr "最終結果"
@@ -835,6 +841,9 @@ msgstr "此對話先前的訊息將被清除,對話仍保留在歷史紀錄中�
 msgid "Worked"
 msgstr "已完成工作"
 
+msgid "Uploading…"
+msgstr "正在上傳…"
+
 msgid "Update File"
 msgstr "更新檔案"
 
@@ -997,6 +1006,9 @@ msgstr "X 上最有影響力的加密帳號"
 
 msgid "Back"
 msgstr "返回"
+
+msgid "Exit full screen"
+msgstr "退出全螢幕"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -1426,6 +1438,9 @@ msgstr "捲動到底部"
 msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
 msgstr "已領取 {claimed} Token，已全部用完，請兌換邀請碼後繼續聊天。"
 
+msgid "Full screen"
+msgstr "全螢幕"
+
 msgid "This month's top Polymarket earners"
 msgstr "本月 Polymarket 收益榜"
 
@@ -1511,6 +1526,9 @@ msgstr "找不到分享的對話。"
 
 msgid "Yours"
 msgstr "我的"
+
+msgid "Uploading {filename}"
+msgstr "正在上傳 {filename}"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
@@ -2142,9 +2160,3 @@ msgstr "重試（{retryIn} 秒）"
 msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# 個錢包"
-
-msgid "Full screen"
-msgstr "全螢幕"
-
-msgid "Exit full screen"
-msgstr "退出全螢幕"

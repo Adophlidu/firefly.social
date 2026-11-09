@@ -257,6 +257,7 @@ class FakeXHR {
     body: Document | XMLHttpRequestBodyInit | null = null;
     onload: (() => void) | null = null;
     onerror: (() => void) | null = null;
+    onabort: (() => void) | null = null;
 
     constructor() {
         FakeXHR.latest = this;
@@ -274,6 +275,10 @@ class FakeXHR {
     send(body?: Document | XMLHttpRequestBodyInit | null) {
         this.body = body ?? null;
     }
+
+    abort() {
+        this.onabort?.();
+    }
 }
 
 describe('uploadArtifact', () => {
@@ -282,43 +287,7 @@ describe('uploadArtifact', () => {
         vi.unstubAllGlobals();
     });
 
-    it('posts through fetch when the caller does not need progress', async () => {
-        const fetchMock = vi.fn(async () => ({
-            status: 200,
-            json: async () => ({ ok: true, artifact: artifact({ filename: 'note.txt' }) }),
-        }));
-        vi.stubGlobal('fetch', fetchMock);
-        const blob = new Blob(['hi'], { type: 'text/plain' });
-
-        await expect(uploadArtifact(blob, { filename: 'note.txt', source: 'chat' })).resolves.toMatchObject({
-            filename: 'note.txt',
-        });
-
-        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/artifacts?source=chat&filename=note.txt`, {
-            method: 'POST',
-            headers: { Authorization: 'Bearer t', 'Content-Type': 'text/plain' },
-            body: blob,
-        });
-    });
-
     it('sends the private header on an incognito upload', async () => {
-        const fetchMock = vi.fn(async () => ({
-            status: 200,
-            json: async () => ({ ok: true, artifact: artifact({}) }),
-        }));
-        vi.stubGlobal('fetch', fetchMock);
-        const blob = new Blob(['hi'], { type: 'text/plain' });
-
-        await uploadArtifact(blob, { filename: 'note.txt', source: 'chat', isPrivate: true });
-
-        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/artifacts?source=chat&filename=note.txt`, {
-            method: 'POST',
-            headers: { Authorization: 'Bearer t', 'Content-Type': 'text/plain', 'x-firefly-private': '1' },
-            body: blob,
-        });
-    });
-
-    it('sends the private header when the upload reports progress', async () => {
         vi.stubGlobal('XMLHttpRequest', FakeXHR);
         const pending = uploadArtifact(new Blob(['x'], { type: 'text/plain' }), {
             filename: 'note.txt',
@@ -379,5 +348,37 @@ describe('uploadArtifact', () => {
         xhr.onload?.();
 
         await expect(pending).rejects.toMatchObject({ name: 'ApiError', status: 415 });
+    });
+
+    it('stops the request when the signal aborts', async () => {
+        vi.stubGlobal('XMLHttpRequest', FakeXHR);
+        const controller = new AbortController();
+        const pending = uploadArtifact(new Blob(['x'], { type: 'text/plain' }), {
+            filename: 'note.txt',
+            source: 'chat',
+            onProgress: () => undefined,
+            signal: controller.signal,
+        });
+
+        await vi.waitFor(() => expect(FakeXHR.latest).not.toBeNull());
+        controller.abort();
+
+        await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    });
+
+    it('never opens a request for a signal that has already aborted', async () => {
+        vi.stubGlobal('XMLHttpRequest', FakeXHR);
+        const controller = new AbortController();
+        controller.abort();
+
+        await expect(
+            uploadArtifact(new Blob(['x'], { type: 'text/plain' }), {
+                filename: 'note.txt',
+                source: 'chat',
+                onProgress: () => undefined,
+                signal: controller.signal,
+            }),
+        ).rejects.toMatchObject({ name: 'AbortError' });
+        expect(FakeXHR.latest).toBeNull();
     });
 });

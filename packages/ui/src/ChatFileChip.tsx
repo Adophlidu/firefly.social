@@ -1,6 +1,6 @@
 import { DocumentIcon } from '@dimensiondev/icons/DocumentIcon';
 import { cn } from '@dimensiondev/utils/cn';
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 
 import { PREVIEW_FILE_ICON, previewFileExtension, previewFileIcon } from '#/previewFileIcon.js';
 
@@ -8,11 +8,13 @@ export interface ChatFileChipProps {
     filename: string;
     /** Opens a preview; omit when the file has none. */
     onClick?: () => void;
+    /** Shown in place of the extension, such as an upload's progress. */
+    status?: ReactNode;
     className?: string;
 }
 
 /** A non-image chat attachment: file-type icon, name and extension. */
-export const ChatFileChip = memo(function ChatFileChip({ filename, onClick, className }: ChatFileChipProps) {
+export const ChatFileChip = memo(function ChatFileChip({ filename, onClick, status, className }: ChatFileChipProps) {
     const extension = previewFileExtension(filename);
     // previewFileIcon reads a bare name as a sandbox HTML page; an attachment is just a file.
     const Icon = extension ? PREVIEW_FILE_ICON[previewFileIcon(filename)] : DocumentIcon;
@@ -37,7 +39,8 @@ export const ChatFileChip = memo(function ChatFileChip({ filename, onClick, clas
             </span>
             <span className="flex min-w-0 flex-col">
                 <span className="text-main truncate text-sm font-medium leading-5">{filename}</span>
-                {extension ? <span className="text-second text-xs uppercase leading-4">{extension}</span> : null}
+                {status ??
+                    (extension ? <span className="text-second text-xs uppercase leading-4">{extension}</span> : null)}
             </span>
         </Root>
     );

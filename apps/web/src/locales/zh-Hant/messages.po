@@ -1927,6 +1927,9 @@ msgstr "包含黑名單功能，部分地址可能無法正常交易（詐騙風
 msgid "Verified addresses"
 msgstr "已驗證地址"
 
+msgid "Upload failed"
+msgstr "上傳失敗"
+
 msgid "Buy {secondOutcome}"
 msgstr "購買 {secondOutcome}"
 
@@ -2365,6 +2368,9 @@ msgstr "使用 <0>Firefly 行動版應用</0><1/>或 <2>相機</2> 掃描二維�
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "此 Telegram 連結不是從目前的瀏覽器發起的。如需綁定 Telegram，請在 Firefly 中重新發起。"
+
+msgid "Processing…"
+msgstr "處理中…"
 
 msgid "Final Outcome"
 msgstr "最終結果"
@@ -3336,6 +3342,9 @@ msgstr "下個月"
 
 msgid "Worked"
 msgstr "已完成工作"
+
+msgid "Uploading…"
+msgstr "正在上傳…"
 
 msgid "1st Set Winner"
 msgstr "第一盤勝者"
@@ -5906,6 +5915,9 @@ msgstr "此代幣需要自訂數額"
 
 msgid "Expired {expiresLabel}"
 msgstr "已於 {expiresLabel} 過期"
+
+msgid "Uploading {filename}"
+msgstr "正在上傳 {filename}"
 
 msgid "Market added to your favorites"
 msgstr "已將市場加入書籤"

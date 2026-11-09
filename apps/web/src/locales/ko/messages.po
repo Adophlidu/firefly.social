@@ -1927,6 +1927,9 @@ msgstr "블랙리스트 기능이 포함되어 있습니다. 일부 주소가 �
 msgid "Verified addresses"
 msgstr "인증된 주소"
 
+msgid "Upload failed"
+msgstr "업로드 실패"
+
 msgid "Buy {secondOutcome}"
 msgstr "{secondOutcome} 매수"
 
@@ -2365,6 +2368,9 @@ msgstr "<0>Firefly 모바일 앱</0><1/> 또는 <2>카메라 앱</2>으로 QR �
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "이 Telegram 링크는 이 브라우저에서 요청한 것이 아닙니다. Telegram을 연결하려면 Firefly에서 다시 시작해 주세요."
+
+msgid "Processing…"
+msgstr "처리 중…"
 
 msgid "Final Outcome"
 msgstr "최종 결과"
@@ -3336,6 +3342,9 @@ msgstr "다음 달"
 
 msgid "Worked"
 msgstr "작업함"
+
+msgid "Uploading…"
+msgstr "업로드 중…"
 
 msgid "1st Set Winner"
 msgstr "1세트 승자"
@@ -5906,6 +5915,9 @@ msgstr "이 토큰에는 사용자 지정 금액이 필요합니다"
 
 msgid "Expired {expiresLabel}"
 msgstr "{expiresLabel}에 만료됨"
+
+msgid "Uploading {filename}"
+msgstr "{filename} 업로드 중"
 
 msgid "Market added to your favorites"
 msgstr "마켓이 북마크에 추가되었습니다"

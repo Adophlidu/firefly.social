@@ -105,27 +105,17 @@ export async function uploadArtifact(
         source: 'chat' | 'library';
         /** An incognito composer's upload: never listed, deleted with the chat. */
         isPrivate?: boolean;
-        /** Byte progress, 0 to 1. Present only for callers that draw a progress bar. */
-        onProgress?: (fraction: number) => void;
+        /** Byte progress, 0 to 1. */
+        onProgress: (fraction: number) => void;
+        /** Aborting rejects with an `AbortError`. */
+        signal?: AbortSignal;
     },
 ): Promise<Artifact> {
     const params = new URLSearchParams({ source: options.source, filename: options.filename });
     const path = `/api/artifacts?${params.toString()}`;
     const privateHeaders: Record<string, string> = options.isPrivate ? { [PRIVATE_SESSION_HEADER]: '1' } : {};
-    // fetch has no upload progress. Chat sends without a bar and keeps using it.
-    if (!options.onProgress) {
-        const { artifact } = await apiFetch<{ artifact: Artifact }>(path, {
-            method: 'POST',
-            headers: {
-                'Content-Type': file.type || 'application/octet-stream',
-                ...privateHeaders,
-            },
-            body: file,
-        });
-        return artifact;
-    }
     const headers = { ...(await getAuthHeaders()), ...privateHeaders };
-    return postArtifact(path, file, headers, options.onProgress);
+    return postArtifact(path, file, headers, options.onProgress, options.signal);
 }
 
 function parseUploadedArtifact(status: number, text: string): Artifact {
@@ -144,14 +134,19 @@ function parseUploadedArtifact(status: number, text: string): Artifact {
     return result.artifact;
 }
 
-/** XHR so the library page can read `upload.onprogress`, which fetch does not expose. */
+/** XHR for `upload.onprogress`, which fetch does not expose. */
 function postArtifact(
     path: string,
     file: Blob,
     headers: Readonly<Record<string, string>>,
     onProgress: (fraction: number) => void,
+    signal?: AbortSignal,
 ): Promise<Artifact> {
     return new Promise((resolve, reject) => {
+        if (signal?.aborted) {
+            reject(new DOMException('Upload aborted', 'AbortError'));
+            return;
+        }
         const xhr = new XMLHttpRequest();
         xhr.open('POST', `${EVE_HOST}${path}`);
 
@@ -170,6 +165,8 @@ function postArtifact(
             }
         };
         xhr.onerror = () => reject(new Error('Request failed'));
+        xhr.onabort = () => reject(new DOMException('Upload aborted', 'AbortError'));
+        signal?.addEventListener('abort', () => xhr.abort(), { once: true });
         xhr.send(file);
     });
 }

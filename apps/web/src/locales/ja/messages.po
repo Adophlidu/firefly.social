@@ -1927,6 +1927,9 @@ msgstr "ブラックリスト機能が含まれています。一部のアドレ
 msgid "Verified addresses"
 msgstr "認証済みアドレス"
 
+msgid "Upload failed"
+msgstr "アップロードに失敗しました"
+
 msgid "Buy {secondOutcome}"
 msgstr "{secondOutcome} を購入"
 
@@ -2365,6 +2368,9 @@ msgstr "<0>Firefly モバイルアプリ</0><1/>または <2>カメラアプリ<
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "この Telegram リンクはこのブラウザからリクエストされたものではありません。Telegram を接続するには、Firefly からもう一度やり直してください。"
+
+msgid "Processing…"
+msgstr "処理中…"
 
 msgid "Final Outcome"
 msgstr "最終結果"
@@ -3336,6 +3342,9 @@ msgstr "次の月"
 
 msgid "Worked"
 msgstr "作業済み"
+
+msgid "Uploading…"
+msgstr "アップロード中…"
 
 msgid "1st Set Winner"
 msgstr "第1セットの勝者"
@@ -5906,6 +5915,9 @@ msgstr "このトークンにはカスタム金額が必要です"
 
 msgid "Expired {expiresLabel}"
 msgstr "{expiresLabel}に期限切れ"
+
+msgid "Uploading {filename}"
+msgstr "{filename} をアップロード中"
 
 msgid "Market added to your favorites"
 msgstr "マーケットをブックマークに追加しました"

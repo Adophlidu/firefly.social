@@ -388,6 +388,9 @@ msgstr "ファイルは 50 MB 未満である必要があります。"
 msgid "JSON"
 msgstr "JSON"
 
+msgid "Upload failed"
+msgstr "アップロードに失敗しました"
+
 msgid "Archive"
 msgstr "アーカイブ"
 
@@ -492,6 +495,9 @@ msgstr "「{primaryType}」は通常のメッセージではなく、支出の�
 
 msgid "Delete"
 msgstr "削除"
+
+msgid "Processing…"
+msgstr "処理中…"
 
 msgid "Final Outcome"
 msgstr "最終結果"
@@ -675,6 +681,9 @@ msgstr "次の月"
 
 msgid "Worked"
 msgstr "作業済み"
+
+msgid "Uploading…"
+msgstr "アップロード中…"
 
 msgid "Update File"
 msgstr "ファイルを更新"
@@ -1176,6 +1185,9 @@ msgstr "新しいコントラクトをデプロイ"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 取引量"
+
+msgid "Uploading {filename}"
+msgstr "{filename} をアップロード中"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"

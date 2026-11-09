@@ -1937,6 +1937,9 @@ msgstr "The blacklist function is included. Some addresses may not be able to tr
 msgid "Verified addresses"
 msgstr "Verified addresses"
 
+msgid "Upload failed"
+msgstr "Upload failed"
+
 msgid "Buy {secondOutcome}"
 msgstr "Buy {secondOutcome}"
 
@@ -2376,6 +2379,9 @@ msgstr "Scan the QR code with the <0>Firefly mobile app</0><1/>or <2>Camera app<
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
+
+msgid "Processing…"
+msgstr "Processing…"
 
 msgid "Final Outcome"
 msgstr "Final Outcome"
@@ -3353,6 +3359,9 @@ msgstr "Next month"
 
 msgid "Worked"
 msgstr "Worked"
+
+msgid "Uploading…"
+msgstr "Uploading…"
 
 msgid "1st Set Winner"
 msgstr "1st Set Winner"
@@ -5943,6 +5952,9 @@ msgstr "Custom amount is required for this token"
 
 msgid "Expired {expiresLabel}"
 msgstr "Expired {expiresLabel}"
+
+msgid "Uploading {filename}"
+msgstr "Uploading {filename}"
 
 msgid "Market added to your favorites"
 msgstr "Market added to your favorites"

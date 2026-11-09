@@ -61,6 +61,8 @@ export interface ChatInputProps {
 
     attachments?: readonly ChatInputAttachment[];
     onRemoveAttachment?: (id: string) => void;
+    /** Runs from a failed upload's retry button. */
+    onRetryAttachment?: (id: string) => void;
     onAddFiles?: (files: readonly File[]) => void | Promise<void>;
     /** `accept` of the file picker. Omit to allow any file type. */
     fileAccept?: string;
@@ -114,6 +116,7 @@ export const ChatInput = memo(function ChatInput({
     className,
     attachments = [],
     onRemoveAttachment = noop,
+    onRetryAttachment,
     onAddFiles,
     fileAccept,
     acceptFile,
@@ -287,7 +290,11 @@ export const ChatInput = memo(function ChatInput({
 
                 {quote ? <ChatQuote text={quote} onRemove={onRemoveQuote} className="px-1" /> : null}
 
-                <ComposerImageStrip attachments={attachments} onRemove={onRemoveAttachment} />
+                <ComposerImageStrip
+                    attachments={attachments}
+                    onRemove={onRemoveAttachment}
+                    onRetry={onRetryAttachment}
+                />
 
                 <div
                     inert={disabled}

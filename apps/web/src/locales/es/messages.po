@@ -1938,6 +1938,9 @@ msgstr "La función de lista negra está incluida. Algunas direcciones pueden no
 msgid "Verified addresses"
 msgstr "Direcciones verificadas"
 
+msgid "Upload failed"
+msgstr "Error al subir"
+
 msgid "Buy {secondOutcome}"
 msgstr "Comprar {secondOutcome}"
 
@@ -2377,6 +2380,9 @@ msgstr "Escanea el código QR con la <0>aplicación móvil Firefly</0><1/>o la <
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "Este enlace de Telegram no se solicitó desde este navegador. Para conectar Telegram, vuelve a empezar desde Firefly."
+
+msgid "Processing…"
+msgstr "Procesando…"
 
 msgid "Final Outcome"
 msgstr "Resultado Final"
@@ -3354,6 +3360,9 @@ msgstr "Mes siguiente"
 
 msgid "Worked"
 msgstr "Trabajó"
+
+msgid "Uploading…"
+msgstr "Subiendo…"
 
 msgid "1st Set Winner"
 msgstr "Ganador del 1.er set"
@@ -5944,6 +5953,9 @@ msgstr "Se requiere una cantidad personalizada para este token"
 
 msgid "Expired {expiresLabel}"
 msgstr "Caducó el {expiresLabel}"
+
+msgid "Uploading {filename}"
+msgstr "Subiendo {filename}"
 
 msgid "Market added to your favorites"
 msgstr "Mercado añadido a tus marcadores"

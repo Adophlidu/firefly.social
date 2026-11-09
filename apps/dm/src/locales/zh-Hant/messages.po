@@ -388,6 +388,9 @@ msgstr "檔案大小必須小於 50 MB。"
 msgid "JSON"
 msgstr "JSON"
 
+msgid "Upload failed"
+msgstr "上傳失敗"
+
 msgid "Archive"
 msgstr "封存"
 
@@ -492,6 +495,9 @@ msgstr "「{primaryType}」是一項支出授權，不是普通訊息。簽署�
 
 msgid "Delete"
 msgstr "刪除"
+
+msgid "Processing…"
+msgstr "處理中…"
 
 msgid "Final Outcome"
 msgstr "最終結果"
@@ -675,6 +681,9 @@ msgstr "下個月"
 
 msgid "Worked"
 msgstr "已完成工作"
+
+msgid "Uploading…"
+msgstr "正在上傳…"
 
 msgid "Update File"
 msgstr "更新檔案"
@@ -1176,6 +1185,9 @@ msgstr "部署新合約"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 交易量"
+
+msgid "Uploading {filename}"
+msgstr "正在上傳 {filename}"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"

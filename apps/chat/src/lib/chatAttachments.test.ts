@@ -2,17 +2,20 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
     buildAttachmentUserContent,
+    hasUnfinishedChatAttachment,
     isCompressibleImageType,
     isHeicImageType,
     MAX_CHAT_ATTACHMENTS,
     prepareChatAttachment,
     resolveAttachmentMediaType,
+    uploadChatAttachment,
 } from '#/lib/chatAttachments.js';
 
-const { uploadArtifact } = vi.hoisted(() => ({ uploadArtifact: vi.fn() }));
+const { deleteArtifact, uploadArtifact } = vi.hoisted(() => ({ deleteArtifact: vi.fn(), uploadArtifact: vi.fn() }));
 
 vi.mock('#/lib/artifacts.js', async (importOriginal) => ({
     ...(await importOriginal<typeof import('#/lib/artifacts.js')>()),
+    deleteArtifact,
     uploadArtifact,
 }));
 
@@ -76,69 +79,104 @@ describe('prepareChatAttachment', () => {
     });
 });
 
-describe('buildAttachmentUserContent', () => {
-    let nextId = 0;
+describe('uploadChatAttachment', () => {
+    const draft = { bytes: new Uint8Array([1, 2, 3]), mediaType: 'image/png', filename: 'shot.png' };
+
     beforeEach(() => {
         uploadArtifact.mockReset();
-        uploadArtifact.mockImplementation(async () => ({ artifactId: `art${(nextId += 1)}`, latestVersion: 1 }));
+        deleteArtifact.mockReset();
+        deleteArtifact.mockResolvedValue(undefined);
+        uploadArtifact.mockResolvedValue({ artifactId: 'art1', latestVersion: 2 });
     });
 
-    it('omits the text part when the prompt is empty', async () => {
-        const bytes = new Uint8Array([1, 2, 3]);
-        const parts = await buildAttachmentUserContent('', [
-            { id: 'd1', bytes, mediaType: 'image/png', filename: 'shot.png' },
-        ]);
-        expect(parts).toHaveLength(1);
-        expect(parts[0]).toMatchObject({ type: 'file', mediaType: 'image/png', filename: 'shot.png' });
-        expect(parts[0]?.type === 'file' && parts[0].data).toMatch(/\/api\/artifacts\/art\d+\/content\?version=1$/);
-        expect(uploadArtifact).toHaveBeenCalledWith(expect.any(Blob), { filename: 'shot.png', source: 'chat' });
+    it('resolves to a pinned content URL and the id it can be removed by', async () => {
+        const uploaded = await uploadChatAttachment(draft, { onUploadChange: () => undefined });
+        expect(uploaded.uploadedArtifactId).toBe('art1');
+        expect(uploaded.artifactUrl).toMatch(/\/api\/artifacts\/art1\/content\?version=2$/);
+        expect(uploadArtifact).toHaveBeenCalledWith(
+            expect.any(Blob),
+            expect.objectContaining({ filename: 'shot.png', source: 'chat' }),
+        );
     });
 
     it('marks an incognito upload private', async () => {
-        await buildAttachmentUserContent(
-            '',
-            [{ id: 'private-1', bytes: new Uint8Array([1]), mediaType: 'image/png', filename: 'p.png' }],
-            { isPrivate: true },
+        await uploadChatAttachment(draft, { isPrivate: true, onUploadChange: () => undefined });
+        expect(uploadArtifact).toHaveBeenCalledWith(
+            expect.any(Blob),
+            expect.objectContaining({ filename: 'shot.png', source: 'chat', isPrivate: true }),
         );
-        expect(uploadArtifact).toHaveBeenCalledWith(expect.any(Blob), {
-            filename: 'p.png',
-            source: 'chat',
-            isPrivate: true,
+    });
+
+    it('reports once per percent, then processing when every byte is sent', async () => {
+        uploadArtifact.mockImplementation(async (_blob, options: { onProgress: (fraction: number) => void }) => {
+            for (const fraction of [0.1, 0.101, 0.5, 1, 1]) options.onProgress(fraction);
+            return { artifactId: 'art1', latestVersion: 1 };
         });
-    });
-
-    it('reuses a library file without uploading it again', async () => {
-        const parts = await buildAttachmentUserContent('', [
-            {
-                id: 'd2',
-                bytes: new Uint8Array([1]),
-                mediaType: 'text/plain',
-                filename: 'a.txt',
-                artifactUrl: 'https://agent/api/artifacts/x/content?version=3',
-            },
+        const changes: unknown[] = [];
+        await uploadChatAttachment(draft, { onUploadChange: (upload) => changes.push(upload) });
+        expect(changes).toEqual([
+            { status: 'uploading', progress: 0.1 },
+            { status: 'uploading', progress: 0.5 },
+            { status: 'processing' },
         ]);
-        expect(parts[0]).toMatchObject({ data: 'https://agent/api/artifacts/x/content?version=3' });
-        expect(uploadArtifact).not.toHaveBeenCalled();
     });
 
-    it('uploads a draft once across retries, and again after a failure', async () => {
-        uploadArtifact.mockRejectedValueOnce(new Error('offline'));
-        const draft = { id: 'd3', bytes: new Uint8Array([1]), mediaType: 'text/plain', filename: 'a.txt' };
-        await expect(buildAttachmentUserContent('', [draft])).rejects.toThrow('offline');
-        await buildAttachmentUserContent('', [draft]);
-        await buildAttachmentUserContent('', [draft]);
-        expect(uploadArtifact).toHaveBeenCalledTimes(2);
+    it('deletes a file whose upload was aborted as the response arrived', async () => {
+        const controller = new AbortController();
+        uploadArtifact.mockImplementation(async () => {
+            controller.abort();
+            return { artifactId: 'late', latestVersion: 1 };
+        });
+        await expect(
+            uploadChatAttachment(draft, { signal: controller.signal, onUploadChange: () => undefined }),
+        ).rejects.toMatchObject({ name: 'AbortError' });
+        expect(deleteArtifact).toHaveBeenCalledWith('late');
     });
 
-    it('puts text first, then one file part per attachment', async () => {
-        const parts = await buildAttachmentUserContent('summarize these', [
-            { id: 'd4', bytes: new Uint8Array([1]), mediaType: 'image/jpeg', filename: 'a.jpg' },
-            { id: 'd5', bytes: new Uint8Array([2]), mediaType: 'application/pdf', filename: 'b.pdf' },
+    it('passes a failure on without deleting anything', async () => {
+        uploadArtifact.mockRejectedValue(new Error('offline'));
+        await expect(uploadChatAttachment(draft, { onUploadChange: () => undefined })).rejects.toThrow('offline');
+        expect(deleteArtifact).not.toHaveBeenCalled();
+    });
+});
+
+describe('hasUnfinishedChatAttachment', () => {
+    it('holds a send until every file has its content URL', () => {
+        expect(hasUnfinishedChatAttachment([])).toBe(false);
+        expect(hasUnfinishedChatAttachment([{ artifactUrl: 'https://agent/a' }])).toBe(false);
+        expect(hasUnfinishedChatAttachment([{ artifactUrl: 'https://agent/a' }, {}])).toBe(true);
+    });
+});
+
+describe('buildAttachmentUserContent', () => {
+    const uploaded = {
+        mediaType: 'image/jpeg',
+        filename: 'a.jpg',
+        artifactUrl: 'https://agent/api/artifacts/a/content?version=1',
+    };
+
+    it('omits the text part when the prompt is empty', () => {
+        const parts = buildAttachmentUserContent('', [uploaded]);
+        expect(parts).toEqual([
+            { type: 'file', data: uploaded.artifactUrl, mediaType: 'image/jpeg', filename: 'a.jpg' },
+        ]);
+    });
+
+    it('puts text first, then one file part per attachment', () => {
+        const parts = buildAttachmentUserContent('summarize these', [
+            uploaded,
+            { mediaType: 'application/pdf', filename: 'b.pdf', artifactUrl: 'https://agent/api/artifacts/b/content' },
         ]);
         expect(parts[0]).toEqual({ type: 'text', text: 'summarize these' });
         expect(parts).toHaveLength(3);
         expect(parts[1]).toMatchObject({ type: 'file', filename: 'a.jpg' });
         expect(parts[2]).toMatchObject({ type: 'file', mediaType: 'application/pdf', filename: 'b.pdf' });
+    });
+
+    it('refuses a file that has not finished uploading', () => {
+        expect(() => buildAttachmentUserContent('', [{ mediaType: 'image/png', filename: 'p.png' }])).toThrow(
+            'p.png has not finished uploading',
+        );
     });
 });
 

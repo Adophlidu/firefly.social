@@ -516,6 +516,9 @@ msgstr "Mira qué tiene vitalik.eth y qué ha hecho onchain."
 msgid "JSON"
 msgstr "JSON"
 
+msgid "Upload failed"
+msgstr "Error al subir"
+
 msgid "Archive"
 msgstr "Archivar"
 
@@ -636,6 +639,9 @@ msgstr "Eliminar"
 
 msgid "Recommended ways to earn on USDC on Arbitrum."
 msgstr "Formas recomendadas de ganar con USDC en Arbitrum."
+
+msgid "Processing…"
+msgstr "Procesando…"
 
 msgid "Final Outcome"
 msgstr "Resultado Final"
@@ -841,6 +847,9 @@ msgstr "Se borrarán los mensajes anteriores de este chat. El chat seguirá en t
 msgid "Worked"
 msgstr "Trabajó"
 
+msgid "Uploading…"
+msgstr "Subiendo…"
+
 msgid "Update File"
 msgstr "Actualizar archivo"
 
@@ -1007,6 +1016,9 @@ msgstr "Las voces cripto más influyentes en X"
 
 msgid "Back"
 msgstr "Atrás"
+
+msgid "Exit full screen"
+msgstr "Salir de pantalla completa"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -1439,6 +1451,9 @@ msgstr "Desplazarse al final"
 msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
 msgstr "Has reclamado {claimed} créditos. Ya los usaste todos. Canjea un código de invitación para seguir chateando."
 
+msgid "Full screen"
+msgstr "Pantalla completa"
+
 msgid "This month's top Polymarket earners"
 msgstr "Los que más ganan en Polymarket este mes"
 
@@ -1525,6 +1540,9 @@ msgstr "Conversación compartida no encontrada."
 
 msgid "Yours"
 msgstr "Tuyos"
+
+msgid "Uploading {filename}"
+msgstr "Subiendo {filename}"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
@@ -2161,9 +2179,3 @@ msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# wallet"
 msgstr[1] "# wallets"
-
-msgid "Full screen"
-msgstr "Pantalla completa"
-
-msgid "Exit full screen"
-msgstr "Salir de pantalla completa"

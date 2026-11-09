@@ -104,7 +104,8 @@ function isStoredChatAttachment(value: unknown): value is StoredChatAttachment {
         typeof file.mediaType === 'string' &&
         typeof file.size === 'number' &&
         file.bytes instanceof Uint8Array &&
-        (file.artifactUrl === undefined || typeof file.artifactUrl === 'string')
+        (file.artifactUrl === undefined || typeof file.artifactUrl === 'string') &&
+        (file.uploadedArtifactId === undefined || typeof file.uploadedArtifactId === 'string')
     );
 }
 
@@ -124,14 +125,17 @@ export async function writeComposerAttachments(key: string, files: readonly Chat
             await runAttachmentRequest('readwrite', (store) => store.delete(key));
             return;
         }
-        const stored: StoredChatAttachment[] = files.map(({ id, filename, mediaType, bytes, size, artifactUrl }) => ({
-            id,
-            filename,
-            mediaType,
-            bytes,
-            size,
-            ...(artifactUrl ? { artifactUrl } : {}),
-        }));
+        const stored: StoredChatAttachment[] = files.map(
+            ({ id, filename, mediaType, bytes, size, artifactUrl, uploadedArtifactId }) => ({
+                id,
+                filename,
+                mediaType,
+                bytes,
+                size,
+                ...(artifactUrl ? { artifactUrl } : {}),
+                ...(uploadedArtifactId ? { uploadedArtifactId } : {}),
+            }),
+        );
         await runAttachmentRequest('readwrite', (store) => store.put(stored, key));
     } catch {
         // IndexedDB unavailable or over quota; attachments just won't survive a reload.

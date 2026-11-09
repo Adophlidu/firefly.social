@@ -11,7 +11,11 @@ import { ChatContentStateDemo } from '#/components/catalog/product/chat/ChatCont
 import { ChatHistoryDrawerDemo } from '#/components/catalog/product/chat/ChatHistoryDrawerDemo.js';
 import { ChatHistoryDropdownDemo } from '#/components/catalog/product/chat/ChatHistoryDropdownDemo.js';
 import { ChatHistorySessionRowDemo } from '#/components/catalog/product/chat/ChatHistorySessionRowDemo.js';
-import { ChatInputDemo, ChatInputEmptyDemo } from '#/components/catalog/product/chat/ChatInputDemo.js';
+import {
+    ChatInputDemo,
+    ChatInputEmptyDemo,
+    ChatInputUploadingDemo,
+} from '#/components/catalog/product/chat/ChatInputDemo.js';
 import { ChatModelMenuDemo } from '#/components/catalog/product/chat/ChatModelMenuDemo.js';
 import { ChatNotificationCardDemo } from '#/components/catalog/product/chat/ChatNotificationCardDemo.js';
 import { ChatReadOnlyTipDemo } from '#/components/catalog/product/chat/ChatReadOnlyTipDemo.js';
@@ -1256,6 +1260,20 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
                         'New chat — transparent fill, no commands, send stays disabled until there is content.',
                     render: <ChatInputEmptyDemo />,
                     usage: `<ChatInput filled={false} value="" onChange={onChange} isBusy={false} onSend={onSend} modelSelector={modelSelector} />`,
+                },
+                {
+                    label: 'uploading',
+                    description:
+                        'Files upload as they are added: progress, then processing while the server stores them, or failed with a retry. Send stays disabled until every file is ready.',
+                    render: <ChatInputUploadingDemo />,
+                    usage: `<ChatInput
+  value={value}
+  onChange={onChange}
+  attachments={[{ id, previewUrl, filename, upload: { status: 'uploading', progress: 0.42 } }]}
+  onRetryAttachment={onRetryAttachment}
+  sendDisabled={hasUnfinishedUploads}
+  onSend={onSend}
+/>`,
                 },
             ],
         },

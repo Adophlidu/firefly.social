@@ -6,7 +6,7 @@ import { LightbulbIcon } from '@dimensiondev/icons/LightbulbIcon';
 import { LightningIcon } from '@dimensiondev/icons/LightningIcon';
 import { ScaleIcon } from '@dimensiondev/icons/ScaleIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
-import { ChatInput } from '@dimensiondev/ui/ChatInput';
+import { ChatInput, type ChatInputAttachment } from '@dimensiondev/ui/ChatInput';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { cn } from '@dimensiondev/utils/cn';
@@ -210,4 +210,51 @@ export const ChatInputDemo = memo(function ChatInputDemo() {
 
 export const ChatInputEmptyDemo = memo(function ChatInputEmptyDemo() {
     return <PreviewChatInput initialBusy={false} showCommands={false} showThread={false} />;
+});
+
+const UPLOAD_PREVIEW = `data:image/svg+xml,${encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#7c8db5"/></svg>',
+)}`;
+
+const UPLOADING_ATTACHMENTS: readonly ChatInputAttachment[] = [
+    { id: 'a', previewUrl: UPLOAD_PREVIEW, filename: 'uploading.png', upload: { status: 'uploading', progress: 0.42 } },
+    { id: 'b', previewUrl: UPLOAD_PREVIEW, filename: 'processing.png', upload: { status: 'processing' } },
+    { id: 'c', previewUrl: UPLOAD_PREVIEW, filename: 'failed.png', upload: { status: 'failed' } },
+    {
+        id: 'd',
+        previewUrl: '',
+        filename: 'report.pdf',
+        mediaType: 'application/pdf',
+        upload: { status: 'uploading', progress: 0.68 },
+    },
+    {
+        id: 'e',
+        previewUrl: '',
+        filename: 'prices.csv',
+        mediaType: 'text/csv',
+        upload: { status: 'processing' },
+    },
+    {
+        id: 'f',
+        previewUrl: '',
+        filename: 'notes.md',
+        mediaType: 'text/markdown',
+        upload: { status: 'failed' },
+    },
+];
+
+export const ChatInputUploadingDemo = memo(function ChatInputUploadingDemo() {
+    const [value, setValue] = useState('');
+    return (
+        <div className="w-full max-w-xl">
+            <ChatInput
+                value={value}
+                onChange={setValue}
+                attachments={UPLOADING_ATTACHMENTS}
+                onRetryAttachment={() => undefined}
+                sendDisabled
+                onSend={() => undefined}
+            />
+        </div>
+    );
 });

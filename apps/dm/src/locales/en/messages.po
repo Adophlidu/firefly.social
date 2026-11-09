@@ -392,6 +392,9 @@ msgstr "Files must be under 50 MB."
 msgid "JSON"
 msgstr "JSON"
 
+msgid "Upload failed"
+msgstr "Upload failed"
+
 msgid "Archive"
 msgstr "Archive"
 
@@ -496,6 +499,9 @@ msgstr "\"{primaryType}\" is a spending authorization, not a plain message. Sign
 
 msgid "Delete"
 msgstr "Delete"
+
+msgid "Processing…"
+msgstr "Processing…"
 
 msgid "Final Outcome"
 msgstr "Final Outcome"
@@ -680,6 +686,9 @@ msgstr "Next month"
 
 msgid "Worked"
 msgstr "Worked"
+
+msgid "Uploading…"
+msgstr "Uploading…"
 
 msgid "Update File"
 msgstr "Update File"
@@ -1189,6 +1198,9 @@ msgstr "Deploy a new contract"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
+
+msgid "Uploading {filename}"
+msgstr "Uploading {filename}"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
