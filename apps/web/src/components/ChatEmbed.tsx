@@ -8,7 +8,7 @@ import { MessageSourcesPanel } from '@dimensiondev/ui/MessageSourcesPanel';
 import { isAllowedSandboxPreviewUrl } from '@dimensiondev/ui/sandboxPreview';
 import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { ChatArtifactPickerModal } from '#/components/ChatArtifactPickerModal.js';
 import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
@@ -235,6 +235,13 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
     const isIncognitoRef = useRef(isIncognito);
     const isFullscreen = useChatFullscreenStore.use.isFullscreen();
     isIncognitoRef.current = isIncognito;
+    const isLifted = isIncognito || (isFullscreen && !shareId && !view);
+    // An effect so a kept-alive /chat, hidden behind another page, gives the sidebar back.
+    useLayoutEffect(() => {
+        if (!isLifted) return;
+        document.documentElement.toggleAttribute('data-chat-lifted', true);
+        return () => document.documentElement.removeAttribute('data-chat-lifted');
+    }, [isLifted]);
     const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null);
     // The thread the current iframe shows, once it differs from the route's (an in-frame switch or a new chat's id).
     const [frameSession, setFrameSession] = useState<{ iframeKey: string; sessionId: string | null } | null>(null);
@@ -650,8 +657,8 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
             <div
                 className={cn(
                     'flex overflow-hidden [&:has([data-resizing])_iframe]:pointer-events-none',
-                    // Over the app shell's sidebar (z-30); modals still sit above it.
-                    isIncognito || (isFullscreen && !shareId && !view)
+                    // Over the app shell, whose sidebar `data-chat-lifted` hides; modals still sit above it.
+                    isLifted
                         ? 'fixed inset-0 z-40'
                         : 'h-dvh w-full md:border-r md:border-line lg:[&:has([data-media-viewer])]:border-r-0',
                 )}

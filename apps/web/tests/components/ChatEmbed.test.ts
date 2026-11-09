@@ -70,6 +70,7 @@ vi.mock('#/store/useMediaViewerStore.js', () => {
 });
 
 import { ChatEmbed } from '#/components/ChatEmbed.js';
+import { useChatFullscreenStore } from '#/store/useChatFullscreenStore.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 
 function renderEmbed(sessionId?: string) {
@@ -407,5 +408,49 @@ describe('ChatEmbed settings and usage', () => {
         post(frame, { type: 'request-ai-quota', refresh: 'force' });
         expect(refreshAiQuota).toHaveBeenCalledTimes(2);
         expect(refreshAiQuota).toHaveBeenLastCalledWith({ force: true });
+    });
+});
+
+// The frame is transparent, so a sidebar left under it would still show.
+describe('ChatEmbed fullscreen', () => {
+    function postFullscreen(frame: HTMLIFrameElement, enabled: boolean) {
+        act(() => {
+            window.dispatchEvent(
+                new MessageEvent('message', {
+                    data: { source: 'firefly-chat', type: 'fullscreen', enabled },
+                    origin: window.location.origin,
+                    source: frame.contentWindow,
+                }),
+            );
+        });
+    }
+    const isLifted = () => document.documentElement.hasAttribute('data-chat-lifted');
+
+    afterEach(() => useChatFullscreenStore.getState().setFullscreen(false));
+
+    test('marks the document while the frame covers the app shell', () => {
+        const { frame } = renderEmbed();
+        expect(isLifted()).toBe(false);
+
+        postFullscreen(frame, true);
+        expect(isLifted()).toBe(true);
+
+        postFullscreen(frame, false);
+        expect(isLifted()).toBe(false);
+    });
+
+    test('gives the sidebar back when the embed goes away while fullscreen', () => {
+        const { frame, unmount } = renderEmbed();
+        postFullscreen(frame, true);
+
+        unmount();
+        expect(useChatFullscreenStore.getState().isFullscreen).toBe(true);
+        expect(isLifted()).toBe(false);
+    });
+
+    test('leaves the sidebar on the file library', () => {
+        useChatFullscreenStore.getState().setFullscreen(true);
+        render(createElement(ChatEmbed, { view: 'artifacts' }));
+        expect(isLifted()).toBe(false);
     });
 });

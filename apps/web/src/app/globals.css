@@ -16,6 +16,12 @@ html[data-agent='firefly_app'] [data-sidebar] {
     display: none;
 }
 
+/* ChatEmbed sets this while its frame covers the app shell. The frame is transparent so the
+   ambient background shows through, so the sidebar has to go or it shows through as well. */
+html[data-chat-lifted] [data-sidebar] {
+    display: none;
+}
+
 /* Anti-shift: the inline head script sets <html data-session="1"> before first paint when
    the firefly_session_hint cookie says a session exists. Signed-in-only placeholders carry
    data-session-only and stay hidden for visitors without that hint, so the first paint
