@@ -479,6 +479,11 @@
         "category": "commerce",
         "keywords": ["cash", "money", "bills"]
     },
+    "red-packet": {
+        "source": "firefly",
+        "category": "commerce",
+        "keywords": ["lucky drop", "hongbao", "red envelope", "giveaway"]
+    },
     "dollar-circle": {
         "source": "firefly",
         "category": "commerce",

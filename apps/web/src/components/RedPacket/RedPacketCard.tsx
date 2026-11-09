@@ -1,6 +1,6 @@
 'use client';
 
-import RedPacketIcon from '@dimensiondev/assets/red-packet.svg';
+import { RedPacketIcon } from '@dimensiondev/icons/RedPacketIcon';
 import { Trans } from '@lingui/react/macro';
 
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
@@ -33,7 +33,7 @@ export function RedPacketCard(props: Props) {
         >
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-[6px]">
-                    <RedPacketIcon width={24} height={24} />
+                    <RedPacketIcon className="size-6" />
                     <strong className="text-base leading-5">
                         <Trans>Lucky Drop</Trans>
                     </strong>

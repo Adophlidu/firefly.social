@@ -1,11 +1,11 @@
 'use client';
 
-import RedPacketIcon from '@dimensiondev/assets/red-packet.svg';
 import { ENABLED_RP_SOURCES, SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { RP_HASH_TAG } from '@dimensiondev/constants/static';
 import { CharTag, FileMimeType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { RedPacketIcon } from '@dimensiondev/icons/RedPacketIcon';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -128,7 +128,7 @@ export const RedPacketAction = memo<RedPacketActionProps>(function RedPacketActi
     const content = (
         <ClickableButton
             aria-disabled={rpDisabled}
-            className={cn('size-5', {
+            className={cn('size-6 text-main', {
                 'cursor-wait opacity-50': loading,
                 'cursor-not-allowed opacity-50': !loading && rpDisabled,
                 'cursor-pointer': !loading && !rpDisabled,
@@ -138,7 +138,7 @@ export const RedPacketAction = memo<RedPacketActionProps>(function RedPacketActi
                 openRedPacketComposeDialog();
             }}
         >
-            <RedPacketIcon width={20} height={20} />
+            <RedPacketIcon className="size-6" />
         </ClickableButton>
     );
 

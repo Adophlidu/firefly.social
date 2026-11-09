@@ -685,6 +685,15 @@ def _():
     ]
 
 
+@icon('red-packet', 'commerce', ['lucky drop', 'hongbao', 'red envelope', 'giveaway'])
+def _():
+    return [
+        box(4.875, 2.875, 19.125, 21.125),
+        mark('M4.875 7.5L9.4 10M19.125 7.5L14.6 10'),
+        circle(12, 11.25, 3, role='mark'),
+    ]
+
+
 @icon('dollar-circle', 'commerce', ['usd', 'currency', 'price'])
 def _():
     return [

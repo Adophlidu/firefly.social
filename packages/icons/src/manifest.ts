@@ -135,6 +135,7 @@ import { PuzzleIcon } from '#/PuzzleIcon.js';
 import { QrcodeIcon } from '#/QrcodeIcon.js';
 import { QuestionCircleIcon } from '#/QuestionCircleIcon.js';
 import { QuoteIcon } from '#/QuoteIcon.js';
+import { RedPacketIcon } from '#/RedPacketIcon.js';
 import { RefreshIcon } from '#/RefreshIcon.js';
 import { ReloadIcon } from '#/ReloadIcon.js';
 import { ReplyIcon } from '#/ReplyIcon.js';
@@ -988,6 +989,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         source: 'firefly',
         category: 'social',
         keywords: ['quote post', 'citation'],
+    },
+    {
+        name: 'red-packet',
+        component: RedPacketIcon,
+        source: 'firefly',
+        category: 'commerce',
+        keywords: ['lucky drop', 'hongbao', 'red envelope', 'giveaway'],
     },
     {
         name: 'refresh',
