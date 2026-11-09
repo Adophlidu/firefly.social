@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
     isHostAiQuotaInvalidateMessage,
     isHostAiQuotaMessage,
+    isHostAttachArtifactMessage,
     isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostOpenSessionMessage,
@@ -30,6 +31,17 @@ function stubWindow(embedded: boolean) {
 afterEach(() => {
     vi.unstubAllGlobals();
     vi.clearAllMocks();
+});
+
+describe('isHostAttachArtifactMessage', () => {
+    it('accepts only the host attach message', () => {
+        expect(isHostAttachArtifactMessage({ source: 'firefly-web', type: 'attach-artifact', artifact: {} })).toBe(
+            true,
+        );
+        expect(isHostAttachArtifactMessage({ source: 'firefly-web', type: 'compose' })).toBe(false);
+        expect(isHostAttachArtifactMessage({ source: 'other', type: 'attach-artifact' })).toBe(false);
+        expect(isHostAttachArtifactMessage(null)).toBe(false);
+    });
 });
 
 describe('requestHostEnqueueMessage', () => {

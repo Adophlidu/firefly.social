@@ -15,6 +15,32 @@ vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/hooks/useChatSessions.js', () => ({ invalidateChatSessions: vi.fn() }));
 vi.mock('#/components/ChatHistoryDrawer.js', () => ({ ChatHistoryDrawer: () => null }));
 vi.mock('#/components/ChatCredentialsModal.js', () => ({ ChatCredentialsModal: () => null }));
+vi.mock('#/components/ChatArtifactPickerModal.js', () => ({
+    ChatArtifactPickerModal: ({
+        open,
+        onPick,
+        onViewAll,
+    }: {
+        open: boolean;
+        onPick: (artifact: Record<string, unknown>) => void;
+        onViewAll: () => void;
+    }) =>
+        open
+            ? createElement('div', { 'data-testid': 'artifact-picker' }, [
+                  createElement('button', {
+                      key: 'pick',
+                      'aria-label': 'pick',
+                      onClick: () =>
+                          onPick({ artifactId: 'a1', latestVersion: 2, filename: 'a.png', mediaType: 'image/png' }),
+                  }),
+                  createElement('button', { key: 'all', 'aria-label': 'view all', onClick: onViewAll }),
+              ])
+            : null,
+}));
+vi.mock('#/components/ChatSettingsModal.js', () => ({
+    ChatSettingsModal: ({ open, initialSection }: { open: boolean; initialSection?: string }) =>
+        open ? createElement('div', { 'data-testid': 'settings-modal' }, initialSection ?? 'general') : null,
+}));
 vi.mock('#/hooks/useChatAccess.js', () => ({
     AI_QUOTA_INVALIDATE_EVENT: 'firefly-ai-quota-invalidate',
     refreshAiQuota,
@@ -117,6 +143,37 @@ describe('ChatEmbed artifacts', () => {
         });
     }
 
+    test('opens the picker over the thread instead of leaving it', () => {
+        const { frame } = renderEmbed('thread-1');
+        post(frame, { type: 'open-artifact-picker' });
+        expect(screen.getByTestId('artifact-picker')).toBeTruthy();
+        expect(push).not.toHaveBeenCalled();
+    });
+
+    test('hands the picked file to the thread and closes the picker', () => {
+        const { frame } = renderEmbed('thread-1');
+        const postMessage = vi.spyOn(frame.contentWindow as Window, 'postMessage');
+        post(frame, { type: 'open-artifact-picker' });
+        fireEvent.click(screen.getByLabelText('pick'));
+        expect(postMessage).toHaveBeenCalledWith(
+            {
+                source: 'firefly-web',
+                type: 'attach-artifact',
+                artifact: { artifactId: 'a1', version: 2, filename: 'a.png', mediaType: 'image/png' },
+            },
+            window.location.origin,
+        );
+        expect(screen.queryByTestId('artifact-picker')).toBeNull();
+    });
+
+    test('View all leaves for the page and remembers the thread', () => {
+        const { frame } = renderEmbed('thread-1');
+        post(frame, { type: 'open-artifact-picker' });
+        fireEvent.click(screen.getByLabelText('view all'));
+        expect(push).toHaveBeenCalledWith('/chat/artifacts?from=thread-1');
+        expect(screen.queryByTestId('artifact-picker')).toBeNull();
+    });
+
     test('points the iframe at the artifacts page', () => {
         render(createElement(ChatEmbed, { view: 'artifacts' }));
         expect(screen.getByTitle('Firefly Chat').getAttribute('src')).toBe('/chat-iframe/artifacts?embedded=1');
@@ -126,6 +183,28 @@ describe('ChatEmbed artifacts', () => {
         const { frame } = renderEmbed();
         post(frame, { type: 'open-artifacts' });
         expect(push).toHaveBeenCalledWith('/chat/artifacts');
+    });
+
+    test('remembers the thread that opened the artifacts page', () => {
+        const { frame } = renderEmbed('session-a');
+        post(frame, { type: 'open-artifacts' });
+        expect(push).toHaveBeenCalledWith('/chat/artifacts?from=session-a');
+    });
+
+    test('goes back to the thread that opened the artifacts page', () => {
+        window.history.replaceState(null, '', '/chat/artifacts?from=session-a');
+        render(createElement(ChatEmbed, { view: 'artifacts' }));
+        post(screen.getByTitle('Firefly Chat') as HTMLIFrameElement, { type: 'open-chat' });
+        expect(push).toHaveBeenCalledWith('/chat/session-a');
+        window.history.replaceState(null, '', '/');
+    });
+
+    test('goes back to a blank chat when no thread opened the artifacts page', () => {
+        window.history.replaceState(null, '', '/chat/artifacts?from=settings');
+        render(createElement(ChatEmbed, { view: 'artifacts' }));
+        post(screen.getByTitle('Firefly Chat') as HTMLIFrameElement, { type: 'open-chat' });
+        expect(push).toHaveBeenCalledWith('/chat');
+        window.history.replaceState(null, '', '/');
     });
 
     test('hands a library file to a new chat', () => {
@@ -217,18 +296,35 @@ describe('ChatEmbed settings and usage', () => {
         });
     }
 
-    test('opens the settings page on request', () => {
+    test('opens the settings page from a blank chat', () => {
         const { frame } = renderEmbed();
 
         post(frame, { type: 'open-settings' });
         expect(push).toHaveBeenCalledWith('/chat/settings');
+        expect(screen.queryByTestId('settings-modal')).toBeNull();
     });
 
-    test('opens the settings page on Redeem and keeps the open thread', () => {
+    test('opens the settings page on Redeem from a blank chat', () => {
+        const { frame } = renderEmbed();
+
+        post(frame, { type: 'open-settings', section: 'redeem' });
+        expect(push).toHaveBeenCalledWith('/chat/settings?section=redeem');
+    });
+
+    test('opens settings in a modal over a thread', () => {
+        const { frame } = renderEmbed('session-a');
+
+        post(frame, { type: 'open-settings' });
+        expect(push).not.toHaveBeenCalled();
+        expect(screen.getByTestId('settings-modal').textContent).toBe('general');
+    });
+
+    test('opens the modal on Redeem over a thread', () => {
         const { frame } = renderEmbed('session-a');
 
         post(frame, { type: 'open-settings', section: 'redeem' });
-        expect(push).toHaveBeenCalledWith('/chat/settings?section=redeem&from=session-a');
+        expect(push).not.toHaveBeenCalled();
+        expect(screen.getByTestId('settings-modal').textContent).toBe('redeem');
     });
 
     test('tells the iframe when the quota is used up', () => {

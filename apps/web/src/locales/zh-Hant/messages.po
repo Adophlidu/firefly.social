@@ -844,6 +844,9 @@ msgstr "Firefly 訊息"
 msgid "Trending"
 msgstr "熱門"
 
+msgid "Artifacts"
+msgstr "Artifacts"
+
 msgid "<0>{userName}</0> quoted your <1>transaction</1>"
 msgstr "<0>{userName}</0> 引用了你的<1>交易</1>"
 
@@ -1342,6 +1345,9 @@ msgstr "刪除記憶「{title}」？"
 
 msgid "[Video]"
 msgstr "[影片]"
+
+msgid "Document"
+msgstr "文件"
 
 msgid "Loading token details"
 msgstr "正在載入代幣詳情"
@@ -2906,6 +2912,9 @@ msgstr "抱歉，找不到 {0} 的關聯錢包。"
 msgid "Social accounts"
 msgstr "社交帳戶"
 
+msgid "Search files"
+msgstr "搜尋檔案"
+
 msgid "Invalid 2FA code. Please try again."
 msgstr "2FA 驗證碼無效。請重試。"
 
@@ -3144,6 +3153,9 @@ msgstr "資金費率 (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "流動性不足。"
+
+msgid "Presentation"
+msgstr "簡報"
 
 msgid "Could not save. Try again."
 msgstr "儲存失敗，請重試。"
@@ -3598,6 +3610,9 @@ msgstr "連接埠 {port} · {path}"
 
 msgid "Wrap"
 msgstr "換行"
+
+msgid "Could not load your files."
+msgstr "無法載入你的檔案。"
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth 喜歡您的交易"
@@ -4075,6 +4090,9 @@ msgstr "目前存取受限。輸入邀請碼即可解鎖 Web3 AI 搜尋與鏈上
 msgid "Connecting..."
 msgstr "連接中..."
 
+msgid "File"
+msgstr "檔案"
+
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_seconds
 msgid "Limits: <0>{0} posts/day</0> with {1}-second intervals (applies to posts, replies, and quotes)."
@@ -4096,6 +4114,9 @@ msgstr "貼文將於 {0} {1} 發布 <0>查看</0>"
 
 msgid "GIF count limit reached"
 msgstr "達到 GIF 數量上限"
+
+msgid "Spreadsheet"
+msgstr "試算表"
 
 msgid "Hide votes"
 msgstr "收起投票"
@@ -4139,6 +4160,9 @@ msgstr "忘記密碼？<0>重設密碼</0>"
 
 msgid "Everyone can reply"
 msgstr "所有人皆可留言"
+
+msgid "Web page"
+msgstr "網頁"
 
 #. js-lingui:icu=%7Bseconds%2C+plural%2C+one+%7B%23+second+left%7D+other+%7B%23+seconds+left%7D%7D&pluralize_on=seconds
 msgid "# second left"
@@ -7179,6 +7203,9 @@ msgstr "1 小時"
 msgid "View on website"
 msgstr "在網站查看"
 
+msgid "No files yet"
+msgstr "還沒有檔案"
+
 #. placeholder {0}: post.moderator?.displayName
 msgid "Labeled by <0>{0}</0>."
 msgstr "由 <0>{0}</0> 標註。"
@@ -8041,6 +8068,9 @@ msgstr[0] "# 則貼文"
 
 msgid "Running {count} commands"
 msgstr "正在執行 {count} 條命令"
+
+msgid "No files match “{trimmedQuery}”."
+msgstr "沒有與「{trimmedQuery}」相符的檔案。"
 
 msgid "Login"
 msgstr "登入"

@@ -16,6 +16,8 @@ export interface ModalProps {
     open: boolean;
     size?: 'xs' | 'sm' | 'md' | 'lg';
     onClose: () => void;
+    /** Fires once the leave transition has finished and the focus trap has let go. */
+    onExited?: () => void;
     onBack?: () => void;
     children?: ReactNode;
     title?: ReactNode;
@@ -47,6 +49,7 @@ export const Modal = memo(function Modal({
     className,
     open,
     onClose,
+    onExited,
     onBack,
     children,
     title,
@@ -77,7 +80,7 @@ export const Modal = memo(function Modal({
     const covered = hidden || (open && topModal !== undefined && topModal !== id);
 
     return (
-        <Transition appear show={open} as={Fragment}>
+        <Transition appear show={open} as={Fragment} afterLeave={onExited}>
             <Dialog
                 className={cn('z-modal relative', dialogClassName)}
                 onClose={disableDialogClose ? () => {} : onClose}

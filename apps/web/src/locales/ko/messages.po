@@ -844,6 +844,9 @@ msgstr "Firefly 메시지"
 msgid "Trending"
 msgstr "트렌딩"
 
+msgid "Artifacts"
+msgstr "Artifacts"
+
 msgid "<0>{userName}</0> quoted your <1>transaction</1>"
 msgstr "<0>{userName}</0>님이 회원님의 <1>거래</1>를 인용했습니다"
 
@@ -1342,6 +1345,9 @@ msgstr "메모리 “{title}”을(를) 삭제할까요?"
 
 msgid "[Video]"
 msgstr "[동영상]"
+
+msgid "Document"
+msgstr "문서"
 
 msgid "Loading token details"
 msgstr "토큰 정보 불러오는 중"
@@ -2906,6 +2912,9 @@ msgstr "죄송합니다. {0}의 지갑을 찾을 수 없습니다."
 msgid "Social accounts"
 msgstr "소셜 계정"
 
+msgid "Search files"
+msgstr "파일 검색"
+
 msgid "Invalid 2FA code. Please try again."
 msgstr "유효하지 않은 2FA 코드입니다. 다시 시도해 주세요."
 
@@ -3144,6 +3153,9 @@ msgstr "펀딩 비율 (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "유동성이 부족합니다."
+
+msgid "Presentation"
+msgstr "프레젠테이션"
 
 msgid "Could not save. Try again."
 msgstr "저장하지 못했습니다. 다시 시도해 주세요."
@@ -3598,6 +3610,9 @@ msgstr "포트 {port} · {path}"
 
 msgid "Wrap"
 msgstr "줄 바꿈"
+
+msgid "Could not load your files."
+msgstr "파일을 불러오지 못했습니다."
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth가 회원님의 거래에 좋아요를 눌렀습니다"
@@ -4075,6 +4090,9 @@ msgstr "현재 액세스가 제한되어 있습니다. 초대 코드를 입력�
 msgid "Connecting..."
 msgstr "연결 중..."
 
+msgid "File"
+msgstr "파일"
+
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_seconds
 msgid "Limits: <0>{0} posts/day</0> with {1}-second intervals (applies to posts, replies, and quotes)."
@@ -4096,6 +4114,9 @@ msgstr "게시물이 {0} {1}에 전송됩니다 <0>보기</0>"
 
 msgid "GIF count limit reached"
 msgstr "GIF 개수 한도에 도달했습니다"
+
+msgid "Spreadsheet"
+msgstr "스프레드시트"
 
 msgid "Hide votes"
 msgstr "투표 숨기기"
@@ -4139,6 +4160,9 @@ msgstr "비밀번호를 잊으셨나요? <0>비밀번호 재설정</0>"
 
 msgid "Everyone can reply"
 msgstr "모든 사람이 답글 가능"
+
+msgid "Web page"
+msgstr "웹 페이지"
 
 #. js-lingui:icu=%7Bseconds%2C+plural%2C+one+%7B%23+second+left%7D+other+%7B%23+seconds+left%7D%7D&pluralize_on=seconds
 msgid "# second left"
@@ -7179,6 +7203,9 @@ msgstr "1시간"
 msgid "View on website"
 msgstr "웹사이트에서 보기"
 
+msgid "No files yet"
+msgstr "아직 파일이 없습니다"
+
 #. placeholder {0}: post.moderator?.displayName
 msgid "Labeled by <0>{0}</0>."
 msgstr "<0>{0}</0>이(가) 라벨을 지정했습니다."
@@ -8041,6 +8068,9 @@ msgstr[0] "게시물 #개"
 
 msgid "Running {count} commands"
 msgstr "명령 {count}개 실행 중"
+
+msgid "No files match “{trimmedQuery}”."
+msgstr "“{trimmedQuery}”과(와) 일치하는 파일이 없습니다."
 
 msgid "Login"
 msgstr "로그인"

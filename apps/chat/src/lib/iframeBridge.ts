@@ -399,10 +399,25 @@ export function isHostComposeMessage(data: unknown): data is HostComposeMessage 
     );
 }
 
+/** Host → iframe: attach a library file to the open thread's composer, validated with `parseArtifactAttachmentRef`. */
+export function isHostAttachArtifactMessage(
+    data: unknown,
+): data is { source: 'firefly-web'; type: 'attach-artifact'; artifact?: unknown } {
+    if (typeof data !== 'object' || data === null) return false;
+    const message = data as { source?: unknown; type?: unknown };
+    return message.source === 'firefly-web' && message.type === 'attach-artifact';
+}
+
 /** Ask the host to show the Artifacts page (`/chat/artifacts`). */
 export function requestHostOpenArtifacts() {
     if (!isEmbedded()) return;
     window.parent.postMessage({ source: 'firefly-chat', type: 'open-artifacts' }, window.location.origin);
+}
+
+/** Ask the host to open the file picker over the thread; the pick comes back as `attach-artifact`. */
+export function requestHostOpenArtifactPicker() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'open-artifact-picker' }, window.location.origin);
 }
 
 /** Ask the host to leave the Artifacts page for a blank chat, with `artifact` attached to its composer if given. */

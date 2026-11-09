@@ -57,6 +57,33 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     return body as ApiResult<T>;
 }
 
+export interface ChatArtifactRow {
+    readonly artifactId: string;
+    readonly title: string;
+    readonly kind: string;
+    readonly mediaType: string;
+    /** Of the latest version. */
+    readonly filename: string;
+    readonly sizeBytes: number;
+    readonly latestVersion: number;
+    /** The latest version's preview as a data URL. Null for kinds without one, or until the agent draws it. */
+    readonly thumbnail?: string | null;
+    readonly updatedAt: string;
+}
+
+export interface ChatArtifactsPage {
+    readonly artifacts: ChatArtifactRow[];
+    /** Present when another page exists; pass it back as `cursor`. */
+    readonly nextCursor?: string;
+}
+
+export function listChatArtifacts(options: { q?: string; cursor?: string }): Promise<ChatArtifactsPage> {
+    const params = new URLSearchParams();
+    if (options.q) params.set('q', options.q);
+    if (options.cursor) params.set('cursor', options.cursor);
+    return apiFetch(`/artifacts?${params.toString()}`);
+}
+
 /** Matches the agent's default page size for `GET /api/sessions`. */
 export const CHAT_SESSIONS_PAGE_SIZE = 40;
 

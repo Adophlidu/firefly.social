@@ -851,6 +851,9 @@ msgstr "Mensaje Firefly"
 msgid "Trending"
 msgstr "Tendencias"
 
+msgid "Artifacts"
+msgstr "Artefactos"
+
 msgid "<0>{userName}</0> quoted your <1>transaction</1>"
 msgstr "<0>{userName}</0> citó tu <1>transacción</1>"
 
@@ -1352,6 +1355,9 @@ msgstr "¿Eliminar la memoria “{title}”?"
 
 msgid "[Video]"
 msgstr "[Vídeo]"
+
+msgid "Document"
+msgstr "Documento"
 
 msgid "Loading token details"
 msgstr "Cargando detalles del token"
@@ -2922,6 +2928,9 @@ msgstr "Lo sentimos, no podemos encontrar una billetera para {0}."
 msgid "Social accounts"
 msgstr "Cuentas sociales"
 
+msgid "Search files"
+msgstr "Buscar archivos"
+
 msgid "Invalid 2FA code. Please try again."
 msgstr "Código 2FA inválido. Inténtalo de nuevo."
 
@@ -3161,6 +3170,9 @@ msgstr "Financiación (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "Liquidez insuficiente."
+
+msgid "Presentation"
+msgstr "Presentación"
 
 msgid "Could not save. Try again."
 msgstr "No se pudo guardar. Inténtalo de nuevo."
@@ -3619,6 +3631,9 @@ msgstr "Puerto {port} · {path}"
 
 msgid "Wrap"
 msgstr "Ajustar"
+
+msgid "Could not load your files."
+msgstr "No se pudieron cargar tus archivos."
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth le gustó tu transacción"
@@ -4100,6 +4115,9 @@ msgstr "El acceso es limitado por ahora. Introduce tu código de invitación par
 msgid "Connecting..."
 msgstr "Conectando..."
 
+msgid "File"
+msgstr "Archivo"
+
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_seconds
 msgid "Limits: <0>{0} posts/day</0> with {1}-second intervals (applies to posts, replies, and quotes)."
@@ -4121,6 +4139,9 @@ msgstr "Tu publicación se enviará el {0} a las {1} <0>Ver</0>"
 
 msgid "GIF count limit reached"
 msgstr "Límite de GIF alcanzado"
+
+msgid "Spreadsheet"
+msgstr "Hoja de cálculo"
 
 msgid "Hide votes"
 msgstr "Ocultar votos"
@@ -4164,6 +4185,9 @@ msgstr "¿Olvidaste tu contraseña? <0>Restablecer contraseña</0>"
 
 msgid "Everyone can reply"
 msgstr "Todos pueden responder"
+
+msgid "Web page"
+msgstr "Página web"
 
 #. js-lingui:icu=%7Bseconds%2C+plural%2C+one+%7B%23+second+left%7D+other+%7B%23+seconds+left%7D%7D&pluralize_on=seconds
 msgid "# second left"
@@ -7219,6 +7243,9 @@ msgstr "1 hora"
 msgid "View on website"
 msgstr "Ver en el sitio web"
 
+msgid "No files yet"
+msgstr "Aún no hay archivos"
+
 #. placeholder {0}: post.moderator?.displayName
 msgid "Labeled by <0>{0}</0>."
 msgstr "Etiquetado por <0>{0}</0>."
@@ -8085,6 +8112,9 @@ msgstr[1] "# publicaciones"
 
 msgid "Running {count} commands"
 msgstr "Ejecutando {count} comandos"
+
+msgid "No files match “{trimmedQuery}”."
+msgstr "Ningún archivo coincide con “{trimmedQuery}”."
 
 msgid "Login"
 msgstr "Iniciar sesión"

@@ -85,6 +85,7 @@ import {
     isEmbedded,
     isHostAiQuotaInvalidateMessage,
     isHostAiQuotaMessage,
+    isHostAttachArtifactMessage,
     isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostResetChatMessage,
@@ -96,6 +97,7 @@ import {
     requestHostComposeReady,
     requestHostLogin,
     requestHostNewChat,
+    requestHostOpenArtifactPicker,
     requestHostOpenArtifacts,
     requestHostOpenCredentials,
     requestHostOpenFilePreview,
@@ -963,6 +965,10 @@ export function ChatSession({
     // A library file handed over from the Artifacts page: attached as-is, never uploaded again.
     const handleHostArtifact = useCallback(
         (ref: ArtifactAttachmentRef) => {
+            const artifactUrl = artifactContentUrl(ref.artifactId, ref.version);
+            if (attachmentsRef.current.some((attachment) => attachment.artifactUrl === artifactUrl)) {
+                return Promise.resolve();
+            }
             return getArtifactBlob({ artifactId: ref.artifactId, latestVersion: ref.version })
                 .then(async (blob) => {
                     if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) return;
@@ -973,7 +979,7 @@ export function ChatSession({
                         previewUrl: URL.createObjectURL(new Blob([blob], { type: ref.mediaType })),
                         bytes: new Uint8Array(await blob.arrayBuffer()),
                         size: blob.size,
-                        artifactUrl: artifactContentUrl(ref.artifactId, ref.version),
+                        artifactUrl,
                     };
                     createdUrlsRef.current.add(draft.previewUrl);
                     const next = [...attachmentsRef.current, draft];
@@ -1022,6 +1028,23 @@ export function ChatSession({
         requestHostComposeReady();
         return () => window.removeEventListener('message', listener);
     }, [sessionId, initialData]);
+
+    // The host's file picker over this thread: the pick lands in the composer like a file from disk.
+    useEffect(() => {
+        const listener = (event: MessageEvent) => {
+            if (event.origin !== window.location.origin || event.source !== window.parent) return;
+            if (!isHostAttachArtifactMessage(event.data)) return;
+            const artifact = parseArtifactAttachmentRef(event.data.artifact);
+            if (!artifact) return;
+            if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) {
+                enqueueSnackbar(t`You can attach up to 10 files.`, { variant: 'error' });
+                return;
+            }
+            void handleHostArtifactRef.current(artifact);
+        };
+        window.addEventListener('message', listener);
+        return () => window.removeEventListener('message', listener);
+    }, [enqueueSnackbar, t]);
 
     const handleRespond = useCallback(
         (response: { requestId: string; optionId?: string; text?: string }) => {
@@ -1419,7 +1442,9 @@ export function ChatSession({
                     embedded={embedded}
                     onNewChat={handleNewSession}
                     onOpenHistory={openHistory}
-                    onOpenArtifacts={openArtifacts}
+                    onOpenArtifacts={
+                        embedded && hasMessages && !isReadOnly ? requestHostOpenArtifactPicker : openArtifacts
+                    }
                     onOpenSettings={() => requestHostOpenSettings()}
                 />
 

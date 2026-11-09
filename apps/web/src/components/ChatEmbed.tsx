@@ -10,10 +10,14 @@ import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
+import { ChatArtifactPickerModal } from '#/components/ChatArtifactPickerModal.js';
 import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
+import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
+import type { ChatSettingsSection } from '#/components/ChatSettingsPage.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
 import { resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
+import { returnSessionId } from '#/helpers/chatReturnSessionId.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { AI_QUOTA_INVALIDATE_EVENT, refreshAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 import { invalidateBookmarkedChatSessions, invalidateChatSessions } from '#/hooks/useChatSessions.js';
@@ -45,9 +49,9 @@ function chatSessionIdFromPathname(pathname: string): string | null | undefined 
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
 // requestHostCloseMediaViewer / requestHostOpenCredentials / requestHostOpenSettings /
 // requestHostAiQuota / requestHostComposeReady / requestHostSessionSwitchReady /
-// requestHostOpenArtifacts / requestHostOpenChat /
+// requestHostOpenArtifacts / requestHostOpenArtifactPicker / requestHostOpenChat /
 // the layout's inline `painted` script / inbound focus-composer / inbound
-// session-archived / inbound session-renamed / inbound compose / inbound open-session
+// session-archived / inbound session-renamed / inbound compose / inbound attach-artifact / inbound open-session
 // / outbound reset-chat / outbound ai-quota). Not part of
 // @dimensiondev/iframe-bridge: that package's request/response RPC is shared
 // by every iframe host, including the wallet, which has no stake in this —
@@ -59,6 +63,7 @@ interface ChatBridgeMessage {
         | 'session-bookmarked'
         | 'new-chat'
         | 'open-artifacts'
+        | 'open-artifact-picker'
         | 'open-chat'
         | 'open-history'
         | 'open-sources'
@@ -94,6 +99,10 @@ interface ChatBridgeMessage {
     refresh?: boolean | 'force';
     /** open-chat: a library file to attach to the new chat's composer; validated by the iframe. */
     artifact?: unknown;
+}
+
+function artifactsPagePath(fromSessionId: string | null) {
+    return fromSessionId ? `/chat/artifacts?from=${encodeURIComponent(fromSessionId)}` : '/chat/artifacts';
 }
 
 function isChatBridgeMessage(data: unknown): data is ChatBridgeMessage {
@@ -181,6 +190,11 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
         provider?: string;
         resumeCallback?: string;
     }>({ open: false });
+    // The section outlives `open` so the modal doesn't switch sections during its leave transition.
+    const [settingsModal, setSettingsModal] = useState<{ open: boolean; section?: ChatSettingsSection }>({
+        open: false,
+    });
+    const [isArtifactPickerOpen, setIsArtifactPickerOpen] = useState(false);
     const [streamingSessionId, setStreamingSessionId] = useState<string | null>(null);
     const lastSyncedSessionId = useRef(sessionId);
     const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -298,6 +312,16 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
         replaceChatUrl('/chat');
         router.push('/chat');
     };
+    // Headless UI's focus trap holds focus until an overlay finishes leaving, so the composer can only take it then.
+    const focusComposerIfPending = () => {
+        if (!pendingComposerFocus.current) return;
+        pendingComposerFocus.current = false;
+        iframeRef.current?.contentWindow?.postMessage(
+            { source: 'firefly-web', type: 'focus-composer' },
+            window.location.origin,
+        );
+    };
+    const closeSettingsModal = () => setSettingsModal((current) => ({ ...current, open: false }));
     const resetToNewChatRef = useRef(resetToNewChat);
     resetToNewChatRef.current = resetToNewChat;
 
@@ -348,15 +372,23 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 return;
             }
             if (event.data.type === 'open-artifacts') {
-                routerRef.current.push('/chat/artifacts');
+                routerRef.current.push(artifactsPagePath(frameSessionIdRef.current));
+                return;
+            }
+            if (event.data.type === 'open-artifact-picker') {
+                setIsArtifactPickerOpen(true);
                 return;
             }
             if (event.data.type === 'open-chat') {
                 const { artifact } = event.data;
                 if (typeof artifact === 'object' && artifact !== null) {
                     useChatHandoffStore.getState().set({ artifact: artifact as Record<string, unknown> });
+                    routerRef.current.push('/chat');
+                    return;
                 }
-                routerRef.current.push('/chat');
+                // Back from the library, not "Ask": return to the thread that opened it.
+                const from = returnSessionId(new URLSearchParams(window.location.search).get('from') ?? undefined);
+                routerRef.current.push(from ? `/chat/${encodeURIComponent(from)}` : '/chat');
                 return;
             }
             if (event.data.type === 'open-history') {
@@ -369,13 +401,11 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 return;
             }
             if (event.data.type === 'open-settings') {
-                const params = new URLSearchParams();
-                const { section } = event.data;
-                if (section === 'usage' || section === 'redeem') params.set('section', section);
-                const from = frameSessionIdRef.current;
-                if (from) params.set('from', from);
-                const query = params.toString();
-                routerRef.current.push(query ? `/chat/settings?${query}` : '/chat/settings');
+                const section =
+                    event.data.section === 'usage' || event.data.section === 'redeem' ? event.data.section : undefined;
+                // A thread keeps its place under a modal; a blank chat has nothing to lose and gets the page.
+                if (frameSessionIdRef.current) setSettingsModal({ open: true, section });
+                else routerRef.current.push(section ? `/chat/settings?section=${section}` : '/chat/settings');
                 return;
             }
             if (event.data.type === 'request-ai-quota') {
@@ -563,14 +593,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                     activeSessionId={frameSessionId}
                     streamingSessionId={streamingSessionId}
                     onClose={() => setIsHistoryOpen(false)}
-                    onExited={() => {
-                        if (!pendingComposerFocus.current) return;
-                        pendingComposerFocus.current = false;
-                        iframeRef.current?.contentWindow?.postMessage(
-                            { source: 'firefly-web', type: 'focus-composer' },
-                            window.location.origin,
-                        );
-                    }}
+                    onExited={focusComposerIfPending}
                     onSelect={(id) => {
                         pendingComposerFocus.current = true;
                         openSession(id);
@@ -611,6 +634,62 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 provider={credentialsModal.provider}
                 resumeCallback={credentialsModal.resumeCallback}
                 onClose={() => setCredentialsModal((current) => ({ ...current, open: false }))}
+            />
+
+            <ChatArtifactPickerModal
+                open={isArtifactPickerOpen}
+                onClose={() => setIsArtifactPickerOpen(false)}
+                onExited={focusComposerIfPending}
+                onPick={(artifact) => {
+                    pendingComposerFocus.current = true;
+                    setIsArtifactPickerOpen(false);
+                    iframeRef.current?.contentWindow?.postMessage(
+                        {
+                            source: 'firefly-web',
+                            type: 'attach-artifact',
+                            artifact: {
+                                artifactId: artifact.artifactId,
+                                version: artifact.latestVersion,
+                                filename: artifact.filename,
+                                mediaType: artifact.mediaType,
+                            },
+                        },
+                        window.location.origin,
+                    );
+                }}
+                onViewAll={() => {
+                    setIsArtifactPickerOpen(false);
+                    router.push(artifactsPagePath(frameSessionId));
+                }}
+            />
+
+            <ChatSettingsModal
+                open={settingsModal.open}
+                initialSection={settingsModal.section}
+                onClose={closeSettingsModal}
+                activeSessionId={frameSessionId}
+                onOpenSession={(id) => {
+                    closeSettingsModal();
+                    openSession(id);
+                }}
+                onDeleteSession={(id) => {
+                    if (id !== frameSessionId) return;
+                    closeSettingsModal();
+                    resetToNewChat();
+                }}
+                onArchiveAllSessions={() => {
+                    if (!frameSessionId) return;
+                    // Same as archiving the open thread from the drawer: it stays open, marked archived.
+                    iframeRef.current?.contentWindow?.postMessage(
+                        { source: 'firefly-web', type: 'session-archived', sessionId: frameSessionId },
+                        window.location.origin,
+                    );
+                }}
+                onDeleteAllSessions={() => {
+                    if (!frameSessionId) return;
+                    closeSettingsModal();
+                    resetToNewChat();
+                }}
             />
         </>
     );

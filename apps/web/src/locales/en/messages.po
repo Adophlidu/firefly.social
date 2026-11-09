@@ -850,6 +850,9 @@ msgstr "Firefly Message"
 msgid "Trending"
 msgstr "Trending"
 
+msgid "Artifacts"
+msgstr "Artifacts"
+
 msgid "<0>{userName}</0> quoted your <1>transaction</1>"
 msgstr "<0>{userName}</0> quoted your <1>transaction</1>"
 
@@ -1351,6 +1354,9 @@ msgstr "Delete memory “{title}”?"
 
 msgid "[Video]"
 msgstr "[Video]"
+
+msgid "Document"
+msgstr "Document"
 
 msgid "Loading token details"
 msgstr "Loading token details"
@@ -2921,6 +2927,9 @@ msgstr "Sorry, we are not able to find a wallet for {0}."
 msgid "Social accounts"
 msgstr "Social accounts"
 
+msgid "Search files"
+msgstr "Search files"
+
 msgid "Invalid 2FA code. Please try again."
 msgstr "Invalid 2FA code. Please try again."
 
@@ -3160,6 +3169,9 @@ msgstr "Funding (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "Insufficient liquidity."
+
+msgid "Presentation"
+msgstr "Presentation"
 
 msgid "Could not save. Try again."
 msgstr "Could not save. Try again."
@@ -3618,6 +3630,9 @@ msgstr "Port {port} · {path}"
 
 msgid "Wrap"
 msgstr "Wrap"
+
+msgid "Could not load your files."
+msgstr "Could not load your files."
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth liked your transaction"
@@ -4099,6 +4114,9 @@ msgstr "Access is currently limited. Enter your invite code to unlock Web3 AI se
 msgid "Connecting..."
 msgstr "Connecting..."
 
+msgid "File"
+msgstr "File"
+
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_seconds
 msgid "Limits: <0>{0} posts/day</0> with {1}-second intervals (applies to posts, replies, and quotes)."
@@ -4120,6 +4138,9 @@ msgstr "Your post will be sent on {0} at {1} <0>View</0>"
 
 msgid "GIF count limit reached"
 msgstr "GIF count limit reached"
+
+msgid "Spreadsheet"
+msgstr "Spreadsheet"
 
 msgid "Hide votes"
 msgstr "Hide votes"
@@ -4163,6 +4184,9 @@ msgstr "Forgot your password? <0>Reset password</0>"
 
 msgid "Everyone can reply"
 msgstr "Everyone can reply"
+
+msgid "Web page"
+msgstr "Web page"
 
 #. js-lingui:icu=%7Bseconds%2C+plural%2C+one+%7B%23+second+left%7D+other+%7B%23+seconds+left%7D%7D&pluralize_on=seconds
 msgid "# second left"
@@ -7218,6 +7242,9 @@ msgstr "1 hour"
 msgid "View on website"
 msgstr "View on website"
 
+msgid "No files yet"
+msgstr "No files yet"
+
 #. placeholder {0}: post.moderator?.displayName
 msgid "Labeled by <0>{0}</0>."
 msgstr "Labeled by <0>{0}</0>."
@@ -8084,6 +8111,9 @@ msgstr[1] "# posts"
 
 msgid "Running {count} commands"
 msgstr "Running {count} commands"
+
+msgid "No files match “{trimmedQuery}”."
+msgstr "No files match “{trimmedQuery}”."
 
 msgid "Login"
 msgstr "Login"

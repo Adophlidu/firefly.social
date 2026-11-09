@@ -844,6 +844,9 @@ msgstr "Firefly メッセージ"
 msgid "Trending"
 msgstr "トレンド"
 
+msgid "Artifacts"
+msgstr "Artifacts"
+
 msgid "<0>{userName}</0> quoted your <1>transaction</1>"
 msgstr "<0>{userName}</0> があなたの<1>取引</1>を引用しました"
 
@@ -1342,6 +1345,9 @@ msgstr "メモリ「{title}」を削除しますか？"
 
 msgid "[Video]"
 msgstr "[動画]"
+
+msgid "Document"
+msgstr "ドキュメント"
 
 msgid "Loading token details"
 msgstr "トークンの詳細を読み込み中"
@@ -2906,6 +2912,9 @@ msgstr "申し訳ありません。{0} のウォレットが見つかりませ�
 msgid "Social accounts"
 msgstr "ソーシャルアカウント"
 
+msgid "Search files"
+msgstr "ファイルを検索"
+
 msgid "Invalid 2FA code. Please try again."
 msgstr "2FA コードが無効です。もう一度お試しください。"
 
@@ -3144,6 +3153,9 @@ msgstr "資金調達率 (1h)"
 
 msgid "Insufficient liquidity."
 msgstr "流動性が不足しています。"
+
+msgid "Presentation"
+msgstr "プレゼンテーション"
 
 msgid "Could not save. Try again."
 msgstr "保存できませんでした。もう一度お試しください。"
@@ -3598,6 +3610,9 @@ msgstr "ポート {port} · {path}"
 
 msgid "Wrap"
 msgstr "折り返す"
+
+msgid "Could not load your files."
+msgstr "ファイルを読み込めませんでした。"
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth があなたの取引にいいねしました"
@@ -4075,6 +4090,9 @@ msgstr "現在アクセスは限定されています。招待コードを入力
 msgid "Connecting..."
 msgstr "接続中..."
 
+msgid "File"
+msgstr "ファイル"
+
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_seconds
 msgid "Limits: <0>{0} posts/day</0> with {1}-second intervals (applies to posts, replies, and quotes)."
@@ -4096,6 +4114,9 @@ msgstr "投稿は {0} {1} に送信されます <0>表示</0>"
 
 msgid "GIF count limit reached"
 msgstr "GIF 数の上限に達しました"
+
+msgid "Spreadsheet"
+msgstr "スプレッドシート"
 
 msgid "Hide votes"
 msgstr "投票を隠す"
@@ -4139,6 +4160,9 @@ msgstr "パスワードをお忘れですか？ <0>パスワードをリセッ�
 
 msgid "Everyone can reply"
 msgstr "全員が返信可能"
+
+msgid "Web page"
+msgstr "ウェブページ"
 
 #. js-lingui:icu=%7Bseconds%2C+plural%2C+one+%7B%23+second+left%7D+other+%7B%23+seconds+left%7D%7D&pluralize_on=seconds
 msgid "# second left"
@@ -7179,6 +7203,9 @@ msgstr "1時間"
 msgid "View on website"
 msgstr "ウェブサイトで表示"
 
+msgid "No files yet"
+msgstr "ファイルはまだありません"
+
 #. placeholder {0}: post.moderator?.displayName
 msgid "Labeled by <0>{0}</0>."
 msgstr "<0>{0}</0> によってラベル付けされました。"
@@ -8041,6 +8068,9 @@ msgstr[0] "# 件の投稿"
 
 msgid "Running {count} commands"
 msgstr "{count} 件のコマンドを実行中"
+
+msgid "No files match “{trimmedQuery}”."
+msgstr "“{trimmedQuery}” に一致するファイルはありません。"
 
 msgid "Login"
 msgstr "ログイン"

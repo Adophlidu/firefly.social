@@ -43,6 +43,7 @@ import { ChatSharedLinks } from '#/components/ChatSharedLinks.js';
 import { ChatSkillsSettings } from '#/components/ChatSkillsSettings.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { type AiQuota, resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
+import { returnSessionId } from '#/helpers/chatReturnSessionId.js';
 import {
     ChatModelFamily,
     getChatUsageTotalTokens,
@@ -61,14 +62,18 @@ import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 /** `usage` opens on Usage; `redeem` opens on Usage with its Redeem sub-page showing. */
 export type ChatSettingsSection = 'usage' | 'redeem';
 
-interface ChatSettingsPageProps {
+interface ChatSettingsContentProps {
     initialSection?: ChatSettingsSection;
-    onBack: () => void;
     activeSessionId: string | null;
     onOpenSession: (sessionId: string) => void;
     onDeleteSession: (sessionId: string) => void;
     onArchiveAllSessions?: () => void;
     onDeleteAllSessions: () => void;
+    className?: string;
+}
+
+interface ChatSettingsPageProps extends Omit<ChatSettingsContentProps, 'className'> {
+    onBack: () => void;
 }
 
 type SettingsSection = 'general' | 'appearance' | 'usage' | 'memory' | 'privacy' | 'skills' | 'connections';
@@ -584,19 +589,16 @@ const PrivacySettings = memo(function PrivacySettings({
     );
 });
 
-/**
- * Host-side chat settings as a full page under `/chat/settings`: a section nav on the
- * left and that section's rows on the right. Back returns to the chat that opened it.
- */
-export const ChatSettingsPage = memo(function ChatSettingsPage({
+/** A section nav on the left and that section's rows on the right; shared by the settings page and modal. */
+export const ChatSettingsContent = memo(function ChatSettingsContent({
     initialSection,
-    onBack,
     activeSessionId,
     onOpenSession,
     onDeleteSession,
     onArchiveAllSessions,
     onDeleteAllSessions,
-}: ChatSettingsPageProps) {
+    className,
+}: ChatSettingsContentProps) {
     const { t } = useLingui();
     const [section, setSection] = useState<SettingsSection>(initialSection ? 'usage' : 'general');
     const [query, setQuery] = useState('');
@@ -636,6 +638,80 @@ export const ChatSettingsPage = memo(function ChatSettingsPage({
         .filter(({ items }) => items.length);
 
     return (
+        <div className={cn('relative flex flex-col border-t border-line text-left md:flex-row', className)}>
+            <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-line p-3 md:w-52 md:flex-col md:border-b-0 md:border-r">
+                <div className="mb-1 hidden h-10 shrink-0 items-center rounded-xl bg-lightBg px-3 text-main md:flex">
+                    <SearchIcon width={18} height={18} className="shrink-0" />
+                    <SearchInput
+                        className="h-8"
+                        aria-label={t`Search settings`}
+                        placeholder={t`Search`}
+                        value={query}
+                        onChange={(ev) => setQuery(ev.currentTarget.value)}
+                        onClear={() => setQuery('')}
+                    />
+                </div>
+                {visibleNavGroups.map((group) => (
+                    <div key={group.id} className="contents md:mt-3 md:flex md:flex-col md:gap-1">
+                        <span className="hidden px-3 pb-1 text-sm text-second md:block">{group.label}</span>
+                        {group.items.map(({ id, icon: Icon, label }) => (
+                            <button
+                                key={id}
+                                type="button"
+                                aria-current={section === id ? 'page' : undefined}
+                                className={cn(navItemClassName, { 'bg-lightBg': section === id })}
+                                onClick={() => setSection(id)}
+                            >
+                                <Icon width={18} height={18} aria-hidden />
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+                ))}
+            </nav>
+
+            {section === 'general' ? (
+                <GeneralSettings />
+            ) : section === 'appearance' ? (
+                <ChatAppearanceSettings />
+            ) : section === 'privacy' ? (
+                <ChatSettingsPanel>
+                    <PrivacySettings
+                        enabled
+                        activeSessionId={activeSessionId}
+                        onOpenSession={onOpenSession}
+                        onDeleteSession={onDeleteSession}
+                        onArchiveAllSessions={onArchiveAllSessions}
+                        onDeleteAllSessions={onDeleteAllSessions}
+                    />
+                </ChatSettingsPanel>
+            ) : section === 'memory' ? (
+                <ChatSettingsPanel>
+                    <ChatMemorySettings />
+                </ChatSettingsPanel>
+            ) : section === 'skills' ? (
+                <ChatSettingsPanel>
+                    <ChatSkillsSettings />
+                </ChatSettingsPanel>
+            ) : section === 'connections' ? (
+                <ChatSettingsPanel>
+                    <ChatConnectionsSettings />
+                </ChatSettingsPanel>
+            ) : (
+                <UsageSettings enabled initialRedeeming={initialSection === 'redeem'} />
+            )}
+        </div>
+    );
+});
+
+/**
+ * Host-side chat settings as a full page under `/chat/settings`, which a blank chat opens.
+ * Back returns to the chat that opened it.
+ */
+export const ChatSettingsPage = memo(function ChatSettingsPage({ onBack, ...content }: ChatSettingsPageProps) {
+    const { t } = useLingui();
+
+    return (
         <div className="flex h-dvh w-full flex-col overflow-hidden bg-primaryBottom text-left md:border-r md:border-line">
             <header className="flex shrink-0 items-center gap-2 px-4 py-6 md:px-8 md:py-10">
                 <IconButton icon={ArrowLeftIcon} label={t`Back to chat`} className="text-main" onClick={onBack} />
@@ -643,80 +719,10 @@ export const ChatSettingsPage = memo(function ChatSettingsPage({
                     <Trans>Settings</Trans>
                 </h1>
             </header>
-            <div className="relative flex min-h-0 flex-1 flex-col border-t border-line md:flex-row">
-                <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-line p-3 md:w-52 md:flex-col md:border-b-0 md:border-r">
-                    <div className="mb-1 hidden h-10 shrink-0 items-center rounded-xl bg-lightBg px-3 text-main md:flex">
-                        <SearchIcon width={18} height={18} className="shrink-0" />
-                        <SearchInput
-                            className="h-8"
-                            aria-label={t`Search settings`}
-                            placeholder={t`Search`}
-                            value={query}
-                            onChange={(ev) => setQuery(ev.currentTarget.value)}
-                            onClear={() => setQuery('')}
-                        />
-                    </div>
-                    {visibleNavGroups.map((group) => (
-                        <div key={group.id} className="contents md:mt-3 md:flex md:flex-col md:gap-1">
-                            <span className="hidden px-3 pb-1 text-sm text-second md:block">{group.label}</span>
-                            {group.items.map(({ id, icon: Icon, label }) => (
-                                <button
-                                    key={id}
-                                    type="button"
-                                    aria-current={section === id ? 'page' : undefined}
-                                    className={cn(navItemClassName, { 'bg-lightBg': section === id })}
-                                    onClick={() => setSection(id)}
-                                >
-                                    <Icon width={18} height={18} aria-hidden />
-                                    {label}
-                                </button>
-                            ))}
-                        </div>
-                    ))}
-                </nav>
-
-                {section === 'general' ? (
-                    <GeneralSettings />
-                ) : section === 'appearance' ? (
-                    <ChatAppearanceSettings />
-                ) : section === 'privacy' ? (
-                    <ChatSettingsPanel>
-                        <PrivacySettings
-                            enabled
-                            activeSessionId={activeSessionId}
-                            onOpenSession={onOpenSession}
-                            onDeleteSession={onDeleteSession}
-                            onArchiveAllSessions={onArchiveAllSessions}
-                            onDeleteAllSessions={onDeleteAllSessions}
-                        />
-                    </ChatSettingsPanel>
-                ) : section === 'memory' ? (
-                    <ChatSettingsPanel>
-                        <ChatMemorySettings />
-                    </ChatSettingsPanel>
-                ) : section === 'skills' ? (
-                    <ChatSettingsPanel>
-                        <ChatSkillsSettings />
-                    </ChatSettingsPanel>
-                ) : section === 'connections' ? (
-                    <ChatSettingsPanel>
-                        <ChatConnectionsSettings />
-                    </ChatSettingsPanel>
-                ) : (
-                    <UsageSettings enabled initialRedeeming={initialSection === 'redeem'} />
-                )}
-            </div>
+            <ChatSettingsContent {...content} className="min-h-0 flex-1" />
         </div>
     );
 });
-
-const RESERVED_CHAT_SEGMENTS = new Set(['artifacts', 'settings', 'share']);
-
-/** A thread id safe to put back into `/chat/:id`. Static chat routes are not thread ids. */
-function returnSessionId(sessionId: string | undefined) {
-    if (!sessionId || sessionId.includes('/') || RESERVED_CHAT_SEGMENTS.has(sessionId)) return null;
-    return sessionId;
-}
 
 function firstSearchParam(value: string | string[] | undefined) {
     return Array.isArray(value) ? value[0] : value;
