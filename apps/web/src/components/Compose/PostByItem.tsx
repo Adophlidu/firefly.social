@@ -133,12 +133,7 @@ export function PostByItem({ source, disabled = false, reason }: PostByItemProps
                     });
                 }}
             >
-                <div
-                    className={cn(
-                        'box-content flex h-8 items-center justify-between px-3',
-                        signInDisabled ? '' : 'hover:bg-bg',
-                    )}
-                >
+                <div className={cn('flex h-12 items-center justify-between px-3', signInDisabled ? '' : 'hover:bg-bg')}>
                     <div className="flex items-center gap-2 text-main">
                         <SocialSourceIcon size={24} source={source} />
                         <span className={cn('font-bold', signInDisabled ? 'text-secondary' : 'text-main')}>
@@ -159,7 +154,7 @@ export function PostByItem({ source, disabled = false, reason }: PostByItemProps
         return (
             <div className="shrink-0" key={profile.profileId} onClick={() => toggleSource(profile)}>
                 <div
-                    className={cn('box-content flex h-8 items-center justify-between px-3', {
+                    className={cn('flex h-12 items-center justify-between px-3', {
                         'cursor-pointer hover:bg-bg': !disabled,
                         'cursor-not-allowed opacity-50': disabled && !reason,
                     })}

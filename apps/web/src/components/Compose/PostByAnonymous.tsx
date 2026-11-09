@@ -61,7 +61,7 @@ export const PostByAnonymous = memo<PostByAnonymousProps>(function PostByAnonymo
     const anonymousDisabled = disabled || hasConflictContent || mustWait;
 
     return (
-        <div className="w-full shrink-0 space-y-2">
+        <div className="w-full shrink-0">
             <div className="flex h-8 items-center justify-between px-3">
                 <Tooltip
                     appendTo={() => document.body}
@@ -108,7 +108,7 @@ export const PostByAnonymous = memo<PostByAnonymousProps>(function PostByAnonymo
                         key={source}
                         disabled={disabled || anonymousDisabled}
                         onClick={() => toggleSource(source)}
-                        className="flex h-8 w-full items-center justify-between gap-2 px-3 hover:bg-bg"
+                        className="flex h-12 w-full items-center justify-between gap-2 px-3 hover:bg-bg"
                     >
                         <div className="relative shrink-0">
                             <AnonymousAvatar width={24} height={24} className="size-6 rounded-full" />

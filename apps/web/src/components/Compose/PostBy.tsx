@@ -102,7 +102,7 @@ export function PostBy() {
     }, [type, sealedSource, poll, scheduleTime, availableSources, images, rpPayload, videos, disabledSources]);
 
     return (
-        <div className="no-scrollbar flex max-h-[156px] flex-col gap-2 overflow-y-auto rounded-lg bg-lightBottom py-3 text-medium dark:bg-darkBottom md:max-h-[188px]">
+        <div className="no-scrollbar flex max-h-[168px] flex-col overflow-y-auto rounded-lg bg-lightBottom text-medium dark:bg-darkBottom md:max-h-[216px]">
             {SORTED_SOCIAL_SOURCES.map((source, index) => (
                 <PostByItem key={source} source={source} {...postByDisabled[index]} />
             ))}

@@ -34,8 +34,7 @@ import { useComposeStateStore } from '#/store/useComposeStore.js';
 type ComposeActionKey = 'platform' | 'restriction' | `channel:${SocialSource}`;
 
 function resolvePanelWidth(key: ComposeActionKey) {
-    if (key === 'platform') return 280;
-    if (key === 'restriction') return 320;
+    if (key === 'platform' || key === 'restriction') return 320;
     return 350;
 }
 
