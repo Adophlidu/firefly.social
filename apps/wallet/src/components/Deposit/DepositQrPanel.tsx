@@ -222,7 +222,7 @@ export const DepositQrPanel = memo(function DepositQrPanel({
                 <div className="flex w-full">{chainCard}</div>
             )}
 
-            <div className="relative size-[240px] shrink-0 overflow-hidden rounded-2xl bg-white dark:bg-black">
+            <div className="relative size-[240px] shrink-0 overflow-hidden bg-white dark:bg-black">
                 {address ? (
                     <ThemedQRCode value={address} size={240} />
                 ) : (

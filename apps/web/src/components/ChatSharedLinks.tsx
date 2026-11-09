@@ -2,6 +2,7 @@
 
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
@@ -24,12 +25,26 @@ function buildShareUrl(shareId: string) {
     return `${SITE_URL_OFFICIAL}/chat/share/${encodeURIComponent(shareId)}`;
 }
 
+/** Each row holds its own copied state, so only the clicked link shows the check. */
+const CopyShareLinkButton = memo(function CopyShareLinkButton({ url }: { url: string }) {
+    const { t } = useLingui();
+    const [copied, copy] = useCopyText('');
+    return (
+        <IconButton
+            icon={copied ? CheckIcon : CopyIcon}
+            label={copied ? t`Copied` : t`Copy link`}
+            iconProps={copied ? { className: 'text-success' } : undefined}
+            className="text-second"
+            onClick={() => copy(url)}
+        />
+    );
+});
+
 /** The Shared chats list in chat settings' Privacy section: copy, open or revoke a public link. */
 export const ChatSharedLinks = memo(function ChatSharedLinks({ enabled }: { enabled: boolean }) {
     const { t, i18n } = useLingui();
     const queryClient = useQueryClient();
     const { data: shares, isError, isFetching, refetch } = useChatShares(enabled);
-    const [, copy] = useCopyText('');
 
     const handleRevoke = (shareId: string) => {
         queryClient.setQueryData<ChatShareRow[]>(CHAT_SHARES_QUERY_KEY, (current) =>
@@ -90,12 +105,7 @@ export const ChatSharedLinks = memo(function ChatSharedLinks({ enabled }: { enab
                             {formatRelativeTime(share.createdAt, { locale: i18n.locale })}
                         </span>
                         <div className="flex shrink-0 items-center">
-                            <IconButton
-                                icon={CopyIcon}
-                                label={t`Copy link`}
-                                className="text-second"
-                                onClick={() => copy(url)}
-                            />
+                            <CopyShareLinkButton url={url} />
                             <IconButton
                                 icon={ExternalLinkIcon}
                                 label={t`Open link`}

@@ -2,6 +2,7 @@
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { EyeOffIcon } from '@dimensiondev/icons/EyeOffIcon';
 import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
@@ -203,7 +204,11 @@ export function RecoveryPhraseModal({ ref }: Props) {
                                 onClick={() => handleCopy()}
                                 aria-label={copied ? 'Copied' : 'Copy recovery phrase to clipboard'}
                             >
-                                <CopyIcon width={16} height={16} />
+                                {copied ? (
+                                    <CheckIcon width={16} height={16} className="text-success" />
+                                ) : (
+                                    <CopyIcon width={16} height={16} />
+                                )}
                                 <span>{copied ? <Trans>Copied</Trans> : <Trans>Copy to clipboard</Trans>}</span>
                             </ClickableButton>
                         </div>

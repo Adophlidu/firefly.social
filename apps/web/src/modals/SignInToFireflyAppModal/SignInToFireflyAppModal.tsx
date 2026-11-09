@@ -153,7 +153,7 @@ function Content({ enabled, onClose }: { enabled: boolean; onClose?: () => void 
                 </Trans>
             </p>
             <div
-                className="relative flex size-[270px] items-center justify-center rounded-2xl bg-white shadow-primary"
+                className="relative flex size-[270px] items-center justify-center rounded-2xl bg-white text-black shadow-primary dark:bg-black dark:text-white"
                 onClick={async () => {
                     await refetchDesktopLinkInfo();
                     regenerateCryptoKey();
@@ -163,13 +163,15 @@ function Content({ enabled, onClose }: { enabled: boolean; onClose?: () => void 
                     <QRCode
                         value={schemaURL}
                         size={246}
+                        bgColor="transparent"
+                        fgColor="currentColor"
                         className={cn({
                             'blur-md': isInvalid,
                         })}
                     />
                 ) : null}
                 {loading ? (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-xs text-black">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-xs text-current">
                         <LoadingIcon />
                     </div>
                 ) : isInvalid ? (

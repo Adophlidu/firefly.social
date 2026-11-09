@@ -27,7 +27,7 @@ export function CopyTextButton({ text, size = 'sm', className, onCopied, ...rest
             size={size}
             icon={copied ? CheckIcon : CopyIcon}
             label={copied ? t`Copied` : t`Copy`}
-            iconProps={copied ? { className: 'text-highlight' } : undefined}
+            iconProps={copied ? { className: 'text-success' } : undefined}
             className={cn('-my-1.5 align-middle', className)}
             onClick={(event) => {
                 rest.onClick?.(event);

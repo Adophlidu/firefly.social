@@ -63,7 +63,11 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, copyLabel, copied
                                 className="code-block__copy-button"
                                 onClick={handleCopy}
                             >
-                                {copied ? <CheckIcon width={14} height={14} /> : <CopyIcon width={14} height={14} />}
+                                {copied ? (
+                                    <CheckIcon width={14} height={14} className="text-success" />
+                                ) : (
+                                    <CopyIcon width={14} height={14} />
+                                )}
                             </button>
                         </Tooltip>
                     </div>
