@@ -457,15 +457,13 @@ def _():
 
 @icon('palette', 'system', ['appearance', 'theme', 'color', 'colours', 'swatch'])
 def _():
-    # Circular rim, a filleted thumb scoop on the lower right, paint pixels on one arc.
+    # r=9 container with a square thumb notch on the lower right; paint pixels follow the rim.
     return [
-        shape(
-            'M19.845 12.562A8.5 8.5 0 1 0 10.376 20.038A2.3 2.3 0 0 1 12.902 18.237'
-            'A4.6 4.6 0 0 0 17.507 14.601A2.3 2.3 0 0 1 19.845 12.562Z'
-        ),
-        dot(6.9, 11),
-        dot(10.3, 7.7),
-        dot(14, 9.6),
+        shape('M13.5 15.5V20.874A9 9 0 1 1 21 12A3.5 3.5 0 0 1 17.5 15.5Z'),
+        dot(7, 13.25),
+        dot(8.5, 8.25),
+        dot(13.5, 7),
+        dot(16.75, 11),
     ]
 
 
