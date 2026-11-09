@@ -37,7 +37,7 @@ function ChatHistoryGroupLabel({ group }: { group: ChatHistoryTimeGroup }) {
     }
 }
 
-type ChatHistoryTab = 'chats' | 'telegram' | 'bookmarks';
+type ChatHistoryTab = 'chats' | 'bookmarks' | 'telegram';
 
 /** One paged thread list: the Chats tab, or the Bookmarks tab. */
 export interface ChatHistorySessionsProps {
@@ -178,8 +178,9 @@ export interface ChatHistoryDrawerProps extends ChatHistorySessionsProps {
     /** Adds a Bookmarks tab: the bookmarked threads, grouped and paged like Chats. */
     bookmarks?: ChatHistorySessionsProps;
     /**
-     * Adds a Telegram tab. Its rows are the `sessions` whose channel is `"telegram"`,
-     * so it pages with Chats, and those rows omit the channel badge.
+     * Adds a Telegram tab after Bookmarks. Its rows are the `sessions` whose channel
+     * is `"telegram"`. Those rows are left out of Chats and Bookmarks, page with Chats,
+     * and omit the channel badge.
      */
     telegramTab?: boolean;
     /** Shown under the Telegram tab's empty placeholder, such as a connect button. */
@@ -222,6 +223,15 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     };
     const showTabs = Boolean(bookmarks) || telegramTab;
     const telegramSessions = telegramTab ? sessions?.filter((session) => session.channel === 'telegram') : undefined;
+    const chatSessions = telegramTab ? sessions?.filter((session) => session.channel !== 'telegram') : sessions;
+    const bookmarkList = bookmarks
+        ? {
+              ...bookmarks,
+              sessions: telegramTab
+                  ? bookmarks.sessions?.filter((session) => session.channel !== 'telegram')
+                  : bookmarks.sessions,
+          }
+        : undefined;
 
     return (
         <Transition.Root show={open} as={Fragment} afterLeave={onExited}>
@@ -288,14 +298,14 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                     <UnderlineTab active={tab === 'chats'} onClick={() => setTab('chats')}>
                                         <Trans>Chats</Trans>
                                     </UnderlineTab>
-                                    {telegramTab ? (
-                                        <UnderlineTab active={tab === 'telegram'} onClick={() => setTab('telegram')}>
-                                            <Trans>Telegram</Trans>
-                                        </UnderlineTab>
-                                    ) : null}
                                     {bookmarks ? (
                                         <UnderlineTab active={tab === 'bookmarks'} onClick={() => setTab('bookmarks')}>
                                             <Trans>Bookmarks</Trans>
+                                        </UnderlineTab>
+                                    ) : null}
+                                    {telegramTab ? (
+                                        <UnderlineTab active={tab === 'telegram'} onClick={() => setTab('telegram')}>
+                                            <Trans>Telegram</Trans>
                                         </UnderlineTab>
                                     ) : null}
                                 </UnderlineTabs>
@@ -321,10 +331,11 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                             />
                                         }
                                     />
-                                ) : tab === 'bookmarks' && bookmarks ? (
+                                ) : tab === 'bookmarks' && bookmarkList ? (
                                     <ChatHistorySessionList
-                                        {...bookmarks}
+                                        {...bookmarkList}
                                         {...rowHandlers}
+                                        loadMoreKey={telegramTab ? bookmarks?.sessions?.length : undefined}
                                         empty={
                                             <NoResultsFallback
                                                 icon={<BookmarkIcon width={40} height={40} className="text-third" />}
@@ -334,12 +345,13 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                     />
                                 ) : (
                                     <ChatHistorySessionList
-                                        sessions={sessions}
+                                        sessions={chatSessions}
                                         error={error}
                                         onRetry={onRetry}
                                         hasMore={hasMore}
                                         isLoadingMore={isLoadingMore}
                                         onLoadMore={onLoadMore}
+                                        loadMoreKey={telegramTab ? sessions?.length : undefined}
                                         {...rowHandlers}
                                         empty={
                                             <NoResultsFallback
