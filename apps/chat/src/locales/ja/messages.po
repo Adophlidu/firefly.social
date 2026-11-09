@@ -1623,6 +1623,9 @@ msgstr "フォロー中を取得"
 msgid "Continue with Email"
 msgstr "メールで続ける"
 
+msgid "Could not rename this chat."
+msgstr "このチャットの名前を変更できませんでした。"
+
 msgid "File name"
 msgstr "ファイル名"
 
@@ -1809,6 +1812,9 @@ msgstr "過去30日間"
 
 msgid "Made 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行しました"
+
+msgid "Chat title"
+msgstr "チャットのタイトル"
 
 msgid "Ask Question"
 msgstr "質問する"

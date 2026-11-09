@@ -4,7 +4,9 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-const { push, openMediaViewer, refreshAiQuota, aiQuota } = vi.hoisted(() => ({
+const { push, openMediaViewer, refreshAiQuota, aiQuota, archiveSession, deleteSession } = vi.hoisted(() => ({
+    archiveSession: vi.fn(),
+    deleteSession: vi.fn(),
     push: vi.fn(),
     openMediaViewer: vi.fn(),
     refreshAiQuota: vi.fn(),
@@ -13,6 +15,9 @@ const { push, openMediaViewer, refreshAiQuota, aiQuota } = vi.hoisted(() => ({
 vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push }) }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/hooks/useChatSessions.js', () => ({ invalidateChatSessions: vi.fn() }));
+vi.mock('#/hooks/useChatSessionActions.js', () => ({
+    useChatSessionActions: () => ({ archiveSession, deleteSession }),
+}));
 vi.mock('#/components/ChatHistoryDrawer.js', () => ({ ChatHistoryDrawer: () => null }));
 vi.mock('#/components/ChatCredentialsModal.js', () => ({ ChatCredentialsModal: () => null }));
 vi.mock('#/components/ChatArtifactPickerModal.js', () => ({
@@ -120,6 +125,38 @@ describe('ChatEmbed loading state', () => {
 
         fireEvent.load(nextFrame);
         expect(screen.queryByRole('status')).toBeNull();
+    });
+});
+
+describe('ChatEmbed title menu', () => {
+    function postAction(frame: HTMLIFrameElement, action: string, sessionId: string) {
+        act(() => {
+            window.dispatchEvent(
+                new MessageEvent('message', {
+                    data: { source: 'firefly-chat', type: 'session-action', action, sessionId },
+                    origin: window.location.origin,
+                    source: frame.contentWindow,
+                }),
+            );
+        });
+    }
+
+    test('runs archive and delete for the open thread through the shared actions', () => {
+        const { frame } = renderEmbed('thread-1');
+        postAction(frame, 'archive', 'thread-1');
+        postAction(frame, 'delete', 'thread-1');
+        expect(archiveSession).toHaveBeenCalledWith('thread-1');
+        expect(deleteSession).toHaveBeenCalledWith('thread-1');
+    });
+
+    test('ignores another thread and an unknown action', () => {
+        archiveSession.mockClear();
+        deleteSession.mockClear();
+        const { frame } = renderEmbed('thread-1');
+        postAction(frame, 'delete', 'thread-2');
+        postAction(frame, 'wipe', 'thread-1');
+        expect(archiveSession).not.toHaveBeenCalled();
+        expect(deleteSession).not.toHaveBeenCalled();
     });
 });
 

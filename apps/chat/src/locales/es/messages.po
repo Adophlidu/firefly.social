@@ -1637,6 +1637,9 @@ msgstr "Obtener seguidos"
 msgid "Continue with Email"
 msgstr "Continuar con correo electrónico"
 
+msgid "Could not rename this chat."
+msgstr "No se pudo cambiar el nombre de este chat."
+
 msgid "File name"
 msgstr "Nombre del archivo"
 
@@ -1825,6 +1828,9 @@ msgstr "Últimos 30 días"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Consultó 1 dato on-chain"
+
+msgid "Chat title"
+msgstr "Título del chat"
 
 msgid "Ask Question"
 msgstr "Hacer una pregunta"

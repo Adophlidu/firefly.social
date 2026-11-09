@@ -94,6 +94,21 @@ export function requestHostBookmarkSync(sessionId: string) {
     );
 }
 
+/** Tell the host a thread was renamed here so its history lists refetch. */
+export function requestHostSessionsChanged() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'sessions-changed' }, window.location.origin);
+}
+
+/** Ask the host to archive or delete this thread: its site-wide confirmation can cover the whole page. */
+export function requestHostSessionAction(action: 'archive' | 'delete', sessionId: string | null) {
+    if (!isEmbedded() || !sessionId) return;
+    window.parent.postMessage(
+        { source: 'firefly-chat', type: 'session-action', action, sessionId },
+        window.location.origin,
+    );
+}
+
 /** Ask the host wrapper to drop back to the plain `/chat` URL (no session id). */
 export function requestHostNewChat() {
     if (!isEmbedded()) return;

@@ -1623,6 +1623,9 @@ msgstr "获取关注中"
 msgid "Continue with Email"
 msgstr "使用邮箱继续"
 
+msgid "Could not rename this chat."
+msgstr "无法重命名此对话。"
+
 msgid "File name"
 msgstr "文件名"
 
@@ -1809,6 +1812,9 @@ msgstr "过去 30 天"
 
 msgid "Made 1 on-chain lookup"
 msgstr "已查询 1 次链上数据"
+
+msgid "Chat title"
+msgstr "对话标题"
 
 msgid "Ask Question"
 msgstr "提问"

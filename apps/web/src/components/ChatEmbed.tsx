@@ -20,6 +20,7 @@ import { resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import { returnSessionId } from '#/helpers/chatReturnSessionId.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { AI_QUOTA_INVALIDATE_EVENT, refreshAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
+import { useChatSessionActions } from '#/hooks/useChatSessionActions.js';
 import { invalidateBookmarkedChatSessions, invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
@@ -47,7 +48,7 @@ function chatSessionIdFromPathname(pathname: string): string | null | undefined 
 }
 
 // Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
-// requestHostSessionSync / requestHostBookmarkSync / requestHostNewChat / requestHostOpenHistory /
+// requestHostSessionSync / requestHostBookmarkSync / requestHostSessionsChanged / requestHostSessionAction / requestHostNewChat / requestHostOpenHistory /
 // requestHostOpenSources /
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
@@ -65,6 +66,8 @@ interface ChatBridgeMessage {
     type:
         | 'session'
         | 'session-bookmarked'
+        | 'sessions-changed'
+        | 'session-action'
         | 'new-chat'
         | 'incognito'
         | 'open-artifacts'
@@ -85,6 +88,8 @@ interface ChatBridgeMessage {
         | 'refresh-media-viewer'
         | 'sync-media-viewer-entries';
     sessionId?: string;
+    /** session-action: what the thread title menu asked for; validated, never trusted as a type. */
+    action?: unknown;
     /** incognito: the frame entered (`true`) or left it. */
     enabled?: boolean;
     streaming?: boolean;
@@ -344,6 +349,23 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
     const resetToNewChatRef = useRef(resetToNewChat);
     resetToNewChatRef.current = resetToNewChat;
 
+    // The open thread stays on screen, marked archived.
+    const postSessionArchived = (id: string) => {
+        if (id !== frameSessionIdRef.current) return;
+        iframeRef.current?.contentWindow?.postMessage(
+            { source: 'firefly-web', type: 'session-archived', sessionId: id },
+            window.location.origin,
+        );
+    };
+    const sessionActions = useChatSessionActions({
+        activeSessionId: frameSessionId,
+        onArchive: postSessionArchived,
+        onNewChat: resetToNewChat,
+    });
+    // The message listener below subscribes once; it reads the actions through this ref.
+    const sessionActionsRef = useRef(sessionActions);
+    sessionActionsRef.current = sessionActions;
+
     useEffect(() => {
         // The sidebar's "Chat" entry can't reach this component's state
         // directly (it lives outside this tree), so it asks for a reset via
@@ -492,6 +514,18 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
             }
             if (event.data.type === 'session-bookmarked') {
                 invalidateBookmarkedChatSessions();
+                return;
+            }
+            if (event.data.type === 'sessions-changed') {
+                invalidateChatSessions();
+                invalidateBookmarkedChatSessions();
+                return;
+            }
+            if (event.data.type === 'session-action') {
+                const { action, sessionId: targetId } = event.data;
+                if (!targetId || targetId !== frameSessionIdRef.current) return;
+                if (action === 'archive') sessionActionsRef.current.archiveSession(targetId);
+                else if (action === 'delete') sessionActionsRef.current.deleteSession(targetId);
                 return;
             }
             if (event.data.type === 'incognito') {
@@ -655,14 +689,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                         pendingComposerFocus.current = true;
                         resetToNewChat();
                     }}
-                    onArchive={(id) => {
-                        const currentId = frameSessionId;
-                        if (id !== currentId) return;
-                        iframeRef.current?.contentWindow?.postMessage(
-                            { source: 'firefly-web', type: 'session-archived', sessionId: id },
-                            window.location.origin,
-                        );
-                    }}
+                    onArchive={postSessionArchived}
                     onRename={(id, title) => {
                         if (id !== frameSessionId) return;
                         iframeRef.current?.contentWindow?.postMessage(

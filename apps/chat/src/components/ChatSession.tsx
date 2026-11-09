@@ -104,6 +104,8 @@ import {
     requestHostOpenHistory,
     requestHostOpenSettings,
     requestHostRefreshMediaViewer,
+    requestHostSessionAction,
+    requestHostSessionsChanged,
     requestHostSessionSync,
     requestHostStreamingStatus,
     requestHostSyncMediaViewerEntries,
@@ -1279,6 +1281,19 @@ export function ChatSession({
             .finally(() => setBookmarkBusy(false));
     };
 
+    const handleRename = (nextTitle: string) => {
+        const session = effectiveSessionId;
+        if (!session) return;
+        const previous = title;
+        setTitle(nextTitle);
+        void updateSession(session, { title: nextTitle })
+            .then(() => requestHostSessionsChanged())
+            .catch(() => {
+                setTitle(previous);
+                enqueueSnackbar(t`Could not rename this chat.`, { variant: 'error' });
+            });
+    };
+
     const handleNewSession = () => {
         // A truly empty composer stays put — remounting just flashes the page
         // and wipes a draft. A failed first send is not that: the user turn
@@ -1457,14 +1472,19 @@ export function ChatSession({
                             hasMessages
                                 ? {
                                       title,
+                                      hasSession: effectiveSessionId !== null,
                                       isReadOnly,
+                                      isArchived,
                                       isBookmarked,
                                       canShare,
                                       isShareLoading: shareBusy === 'all',
                                       isShareBusy: shareBusy !== null,
                                       isBookmarkBusy: bookmarkBusy,
+                                      onRename: handleRename,
                                       onShare: handleShare,
                                       onToggleBookmark: handleBookmark,
+                                      onArchive: () => requestHostSessionAction('archive', effectiveSessionId),
+                                      onDelete: () => requestHostSessionAction('delete', effectiveSessionId),
                                   }
                                 : null
                         }

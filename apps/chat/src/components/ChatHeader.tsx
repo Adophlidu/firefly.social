@@ -1,7 +1,11 @@
 'use client';
 
+import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
+import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
+import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { GhostIcon } from '@dimensiondev/icons/GhostIcon';
 import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
@@ -13,7 +17,9 @@ import { MenuActionItem } from '@dimensiondev/ui/MenuActionItem';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { memo } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
+
+const TITLE_MAX_LENGTH = 100;
 
 const TEXT_BUTTON_CLASS_NAME =
     'flex items-center gap-2 rounded-full p-1.5 text-medium font-bold leading-[22px] text-main hover:bg-lightBg md:px-3';
@@ -21,8 +27,11 @@ const TEXT_BUTTON_CLASS_NAME =
 export interface ChatHeaderThread {
     /** Null until the backend names the thread. */
     title: string | null;
+    /** The thread has a session id, so the title menu has something to act on. */
+    hasSession: boolean;
     /** Archived or Telegram. */
     isReadOnly: boolean;
+    isArchived: boolean;
     isBookmarked: boolean;
     canShare: boolean;
     /** The whole-chat share is running. */
@@ -30,14 +39,17 @@ export interface ChatHeaderThread {
     /** Any share is running, a single reply's included. */
     isShareBusy: boolean;
     isBookmarkBusy: boolean;
+    onRename: (title: string) => void;
     onShare: () => void;
     onToggleBookmark: () => void;
+    onArchive: () => void;
+    onDelete: () => void;
 }
 
 interface ChatHeaderProps {
     /** Null on a blank chat. */
     thread: ChatHeaderThread | null;
-    /** The host owns Settings; a standalone load has no page to open. */
+    /** The host owns Settings and the archive and delete confirmations; a standalone load has neither. */
     embedded: boolean;
     onNewChat: () => void;
     onOpenHistory: () => void;
@@ -99,9 +111,7 @@ export const ChatHeader = memo(function ChatHeader({
 
     return (
         <div className="flex items-center justify-between gap-3 p-4 md:px-6">
-            <h1 className="min-w-0 truncate text-medium font-bold leading-[22px] text-main">
-                {thread.title ?? t`New chat`}
-            </h1>
+            <ChatHeaderTitle thread={thread} embedded={embedded} />
             <div className="ml-auto flex shrink-0 items-center gap-3">
                 {thread.isReadOnly ? null : (
                     <IconButton
@@ -131,3 +141,85 @@ export const ChatHeader = memo(function ChatHeader({
         </div>
     );
 });
+
+function ChatHeaderTitle({ thread, embedded }: { thread: ChatHeaderThread; embedded: boolean }) {
+    const { t } = useLingui();
+    const title = thread.title ?? t`New chat`;
+    const inputRef = useRef<HTMLInputElement>(null);
+    const [draftTitle, setDraftTitle] = useState<string | null>(null);
+    const isEditing = draftTitle !== null;
+
+    useEffect(() => {
+        if (!isEditing) return;
+        // The menu hands focus back to its trigger as it closes; take it after that.
+        const frame = requestAnimationFrame(() => inputRef.current?.select());
+        return () => cancelAnimationFrame(frame);
+    }, [isEditing]);
+
+    const commitRename = () => {
+        const trimmed = draftTitle?.trim();
+        setDraftTitle(null);
+        if (trimmed && trimmed !== thread.title) thread.onRename(trimmed);
+    };
+
+    if (isEditing) {
+        return (
+            <input
+                ref={inputRef}
+                type="text"
+                aria-label={t`Chat title`}
+                value={draftTitle}
+                maxLength={TITLE_MAX_LENGTH}
+                className="h-8 w-full min-w-0 max-w-sm rounded-lg border-0 bg-lightBg px-2 text-medium font-bold text-main outline-none focus:ring-0"
+                onChange={(event) => setDraftTitle(event.target.value)}
+                onBlur={commitRename}
+                onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        commitRename();
+                    } else if (event.key === 'Escape') {
+                        event.preventDefault();
+                        setDraftTitle(null);
+                    }
+                }}
+            />
+        );
+    }
+
+    if (!thread.hasSession) {
+        return <h1 className="min-w-0 truncate text-medium font-bold leading-[22px] text-main">{title}</h1>;
+    }
+
+    return (
+        <MoreActionMenu
+            className="-ml-2 min-w-0"
+            buttonClassName="min-w-0 max-w-full shrink gap-1.5 rounded-lg px-2 py-1 text-medium font-bold leading-[22px] text-main hover:bg-lightBg"
+            buttonProps={{ 'aria-label': title }}
+            button={
+                <>
+                    <span className="min-w-0 truncate">{title}</span>
+                    <ChevronDownIcon width={14} height={14} strokeWidth={2.5} className="shrink-0 text-second" />
+                </>
+            }
+        >
+            <MenuGroup anchor={{ to: 'bottom start', gap: 4 }} className="min-w-44">
+                <MenuActionItem
+                    icon={<EditIcon className="size-4" />}
+                    onSelect={() => setDraftTitle(thread.title ?? '')}
+                >
+                    <Trans>Rename</Trans>
+                </MenuActionItem>
+                {!embedded || thread.isArchived ? null : (
+                    <MenuActionItem icon={<ArchiveIcon className="size-4" />} onSelect={thread.onArchive}>
+                        <Trans>Archive</Trans>
+                    </MenuActionItem>
+                )}
+                {embedded ? (
+                    <MenuActionItem danger icon={<DeleteIcon className="size-4" />} onSelect={thread.onDelete}>
+                        <Trans>Delete</Trans>
+                    </MenuActionItem>
+                ) : null}
+            </MenuGroup>
+        </MoreActionMenu>
+    );
+}
