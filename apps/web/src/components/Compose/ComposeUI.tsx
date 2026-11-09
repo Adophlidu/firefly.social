@@ -134,7 +134,7 @@ export const ComposeUI = memo(function ComposeUI() {
                     </div>
                 ) : null}
                 <UploadDropArea
-                    className="flex h-full flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-lg border bg-bg p-[14px]"
+                    className="flex h-full flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-lg bg-bg p-[14px]"
                     loading={loading}
                     onDropFiles={handleDropFiles}
                     style={
