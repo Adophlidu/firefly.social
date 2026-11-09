@@ -1402,6 +1402,7 @@ export function ChatSession({
             textareaRef={textareaRef}
             autoFocus
             filled={hasMessages}
+            dashed={isIncognito}
             placeholder={hasMessages && !quote ? t`Ask anything, or type / for commands` : undefined}
             value={value}
             onChange={setValue}
@@ -1446,9 +1447,6 @@ export function ChatSession({
             <div
                 className={cn(
                     'flex size-full min-h-0 flex-col overflow-hidden',
-                    // Keeps the blank composer put across modes. The incognito frame starts 22px higher
-                    // than the header's 66px and ends 6px sooner, which moves the 50cqh center up 14px.
-                    { '[--chat-blank-shift:14px]': isIncognito },
                     { 'md:border-r md:border-line': !embedded && !isIncognito },
                     className,
                 )}
@@ -1516,7 +1514,7 @@ export function ChatSession({
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}
                         enableScrollToBottom={!isReadOnly}
-                        className={cn('min-h-0 flex-1 px-4 pb-4 md:px-6', { 'pt-4': isIncognito })}
+                        className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                     />
                 ) : null}
 
@@ -1533,7 +1531,7 @@ export function ChatSession({
                             // Pin the input slightly above the frame center. The offset is the title
                             // block (8rem mobile, 9rem desktop), not the panels under the input, so
                             // opening or closing those panels grows downward and the input stays put.
-                            'gap-6 pb-24 pt-[max(2rem,calc(50cqh_-_8rem_+_var(--chat-blank-shift,0px)))] md:pt-[max(2rem,calc(50cqh_-_9rem_+_var(--chat-blank-shift,0px)))]':
+                            'gap-6 pb-24 pt-[max(2rem,calc(50cqh_-_8rem))] md:pt-[max(2rem,calc(50cqh_-_9rem))]':
                                 !hasMessages,
                         })}
                     >
@@ -1610,10 +1608,7 @@ export function ChatSession({
                         {hasMessages ? null : isIncognito ? (
                             (quotaNotice ?? (
                                 <p className="max-w-md text-center text-caption text-second">
-                                    <Trans>
-                                        Firefly AI can't use your wallet, memory, or history here. This chat stays out
-                                        of your history and is deleted after a day.
-                                    </Trans>
+                                    <Trans>Firefly AI can't use your wallet, memory, or history here.</Trans>
                                 </p>
                             ))
                         ) : (

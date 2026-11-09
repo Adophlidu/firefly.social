@@ -1342,9 +1342,6 @@ msgstr "ファイルを添付"
 msgid "Ask about this excerpt"
 msgstr "この抜粋について質問"
 
-msgid "Firefly AI can't use your wallet, memory, or history here. This chat stays out of your history and is deleted after a day."
-msgstr "ここでは Firefly AI はウォレット、メモリ、履歴を使用できません。このチャットは履歴に残らず、1 日後に削除されます。"
-
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "収益が最も高いプロトコルはどれですか？手数料（fees）ではなく収益（revenue）です。"
 
@@ -1452,6 +1449,9 @@ msgstr "{files} 件のファイルを編集"
 
 msgid "Bytecode"
 msgstr "バイトコード"
+
+msgid "Firefly AI can't use your wallet, memory, or history here."
+msgstr "ここでは Firefly AI はウォレット、メモリ、履歴を使用できません。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"

@@ -85,6 +85,8 @@ export interface ChatInputProps {
 
     /** Fade in the light fill. Off keeps the empty-state composer transparent. */
     filled?: boolean;
+    /** Dashed outline, for a composer whose chat is not kept (incognito). */
+    dashed?: boolean;
 
     /** An entity card attached to the next message (rendered above the text). */
     contextCard?: ReactNode;
@@ -122,6 +124,7 @@ export const ChatInput = memo(function ChatInput({
     onSelectCommand,
     modelSelector,
     filled = true,
+    dashed = false,
     contextCard,
     onRemoveContextCard,
     quote = null,
@@ -208,7 +211,8 @@ export const ChatInput = memo(function ChatInput({
                 className={cn(
                     'relative isolate flex w-full flex-col gap-3 border bg-white/[0.58] px-4 shadow-[0_4px_20px_-2px_rgba(180,160,200,0.08),0_2px_6px_-1px_rgba(0,0,0,0.02)] backdrop-blur-[8px] dark:bg-white/5',
                     isExpanded ? 'rounded-3xl py-4' : 'rounded-[36px] py-2.5',
-                    isDraggingOver ? 'border-main' : 'dark:border-line border-white/85',
+                    { 'border-dashed': dashed },
+                    isDraggingOver ? 'border-main' : dashed ? 'border-second' : 'dark:border-line border-white/85',
                 )}
                 onDragEnter={(event) => {
                     if (!onAddFiles || !Array.from(event.dataTransfer.types).includes('Files')) return;

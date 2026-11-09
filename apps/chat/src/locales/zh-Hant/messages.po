@@ -1342,9 +1342,6 @@ msgstr "新增檔案"
 msgid "Ask about this excerpt"
 msgstr "就這段內容提問"
 
-msgid "Firefly AI can't use your wallet, memory, or history here. This chat stays out of your history and is deleted after a day."
-msgstr "在這裡，Firefly AI 無法使用你的錢包、記憶或歷史記錄。此對話不會出現在歷史記錄中，並會在一天後刪除。"
-
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "哪些協議收入最高？注意是 revenue，不是 fees"
 
@@ -1452,6 +1449,9 @@ msgstr "編輯了 {files} 個檔案"
 
 msgid "Bytecode"
 msgstr "位元組碼"
+
+msgid "Firefly AI can't use your wallet, memory, or history here."
+msgstr "在這裡，Firefly AI 無法使用你的錢包、記憶或歷史記錄。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"

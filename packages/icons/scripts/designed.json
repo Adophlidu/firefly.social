@@ -559,6 +559,11 @@
         "category": "system",
         "keywords": ["aim", "recipient", "goal"]
     },
+    "ghost": {
+        "source": "firefly",
+        "category": "security",
+        "keywords": ["incognito", "private", "anonymous"]
+    },
     "fire": {
         "source": "firefly",
         "category": "commerce",

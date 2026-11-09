@@ -3,7 +3,7 @@
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
-import { EyeOffIcon } from '@dimensiondev/icons/EyeOffIcon';
+import { GhostIcon } from '@dimensiondev/icons/GhostIcon';
 import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
@@ -78,7 +78,7 @@ export const ChatHeader = memo(function ChatHeader({
 
     if (!thread) {
         return (
-            // Fixed height: ChatSession's `--chat-blank-shift` assumes it to hold the composer across modes.
+            // Fixed height: ChatIncognitoShell's bar matches it, so the composer stays put across modes.
             <div className="flex h-[66px] items-center justify-end gap-3 px-4 md:px-6">
                 <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onOpenHistory}>
                     <ClockIcon width={20} height={20} />
@@ -87,7 +87,7 @@ export const ChatHeader = memo(function ChatHeader({
                     </span>
                 </button>
                 <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onEnterIncognito}>
-                    <EyeOffIcon width={20} height={20} />
+                    <GhostIcon width={20} height={20} />
                     <span className="max-md:sr-only">
                         <Trans>Incognito</Trans>
                     </span>

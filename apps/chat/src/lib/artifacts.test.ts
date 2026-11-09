@@ -301,6 +301,41 @@ describe('uploadArtifact', () => {
         });
     });
 
+    it('sends the private header on an incognito upload', async () => {
+        const fetchMock = vi.fn(async () => ({
+            status: 200,
+            json: async () => ({ ok: true, artifact: artifact({}) }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+        const blob = new Blob(['hi'], { type: 'text/plain' });
+
+        await uploadArtifact(blob, { filename: 'note.txt', source: 'chat', isPrivate: true });
+
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/artifacts?source=chat&filename=note.txt`, {
+            method: 'POST',
+            headers: { Authorization: 'Bearer t', 'Content-Type': 'text/plain', 'x-firefly-private': '1' },
+            body: blob,
+        });
+    });
+
+    it('sends the private header when the upload reports progress', async () => {
+        vi.stubGlobal('XMLHttpRequest', FakeXHR);
+        const pending = uploadArtifact(new Blob(['x'], { type: 'text/plain' }), {
+            filename: 'note.txt',
+            source: 'chat',
+            isPrivate: true,
+            onProgress: () => undefined,
+        });
+
+        await vi.waitFor(() => expect(FakeXHR.latest?.url).toBeTruthy());
+        const xhr = FakeXHR.latest!;
+        expect(xhr.headers).toMatchObject({ 'x-firefly-private': '1' });
+        xhr.status = 200;
+        xhr.responseText = JSON.stringify({ ok: true, artifact: artifact({}) });
+        xhr.onload?.();
+        await pending;
+    });
+
     it('reports byte progress and returns the artifact', async () => {
         vi.stubGlobal('XMLHttpRequest', FakeXHR);
         const progress: number[] = [];

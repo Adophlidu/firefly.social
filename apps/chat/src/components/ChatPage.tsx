@@ -8,7 +8,7 @@ import NextLink from 'next/link.js';
 import { usePathname } from 'next/navigation.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { ChatIncognitoFrame } from '#/components/ChatIncognitoFrame.js';
+import { ChatIncognitoShell } from '#/components/ChatIncognitoShell.js';
 import { ChatSession } from '#/components/ChatSession.js';
 import { CHAT_BASE_PATH } from '#/constants.js';
 import { ApiError, type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
@@ -287,7 +287,7 @@ export function ChatPage({ embedded, initialIncognito = false }: { embedded: boo
         </div>
     );
 
-    return isIncognito ? <ChatIncognitoFrame onExit={() => switchIncognito(false)}>{page}</ChatIncognitoFrame> : page;
+    return isIncognito ? <ChatIncognitoShell onExit={() => switchIncognito(false)}>{page}</ChatIncognitoShell> : page;
 }
 
 /** `usePathname` omits the basePath: `/` is a blank chat, `/<id>` a thread. */

@@ -1354,9 +1354,6 @@ msgstr "Adjuntar archivos"
 msgid "Ask about this excerpt"
 msgstr "Pregunta sobre este fragmento"
 
-msgid "Firefly AI can't use your wallet, memory, or history here. This chat stays out of your history and is deleted after a day."
-msgstr "Aquí Firefly AI no puede usar tu billetera, memoria ni historial. Este chat no aparece en tu historial y se elimina al cabo de un día."
-
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "¿Qué protocolos tienen los mayores ingresos? Me refiero a ingresos (revenue), no a comisiones (fees)."
 
@@ -1465,6 +1462,9 @@ msgstr "Editar {files} archivos"
 
 msgid "Bytecode"
 msgstr "Bytecode"
+
+msgid "Firefly AI can't use your wallet, memory, or history here."
+msgstr "Aquí Firefly AI no puede usar tu billetera, memoria ni historial."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"

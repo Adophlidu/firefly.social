@@ -89,6 +89,7 @@ import { FireIcon } from '#/FireIcon.js';
 import { FlagIcon } from '#/FlagIcon.js';
 import { GachaIcon } from '#/GachaIcon.js';
 import { GaugeIcon } from '#/GaugeIcon.js';
+import { GhostIcon } from '#/GhostIcon.js';
 import { GifIcon } from '#/GifIcon.js';
 import { GiftIcon } from '#/GiftIcon.js';
 import { GlobeIcon } from '#/GlobeIcon.js';
@@ -747,6 +748,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         source: 'firefly',
         category: 'system',
         keywords: ['speedometer', 'usage', 'quota', 'dashboard', 'meter'],
+    },
+    {
+        name: 'ghost',
+        component: GhostIcon,
+        source: 'firefly',
+        category: 'security',
+        keywords: ['incognito', 'private', 'anonymous'],
     },
     { name: 'gif', component: GifIcon, source: 'figma', figma: 'icon/gif', category: 'social', keywords: [] },
     {

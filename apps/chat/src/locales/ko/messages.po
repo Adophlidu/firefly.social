@@ -1342,9 +1342,6 @@ msgstr "파일 첨부"
 msgid "Ask about this excerpt"
 msgstr "이 발췌문에 대해 질문하기"
 
-msgid "Firefly AI can't use your wallet, memory, or history here. This chat stays out of your history and is deleted after a day."
-msgstr "여기서는 Firefly AI가 지갑, 메모리, 기록을 사용할 수 없습니다. 이 채팅은 기록에 남지 않으며 하루 후 삭제됩니다."
-
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "수익이 가장 높은 프로토콜은 무엇인가요? 수수료(fees)가 아니라 수익(revenue) 기준이에요."
 
@@ -1452,6 +1449,9 @@ msgstr "파일 {files}개 편집"
 
 msgid "Bytecode"
 msgstr "바이트코드"
+
+msgid "Firefly AI can't use your wallet, memory, or history here."
+msgstr "여기서는 Firefly AI가 지갑, 메모리, 기록을 사용할 수 없습니다."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
