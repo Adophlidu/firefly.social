@@ -1135,6 +1135,9 @@ msgstr[0] "팔로우 중인 사람 #명이 거래함"
 msgid "Show less"
 msgstr "접기"
 
+msgid "Bind to follow"
+msgstr "바인딩하고 팔로우"
+
 msgid "Remove quote"
 msgstr "인용 삭제"
 
@@ -1430,6 +1433,9 @@ msgstr "사용자가 럭키 드롭이 포함된 게시물에 좋아요, 리포�
 
 msgid "Type something here..."
 msgstr "여기에 입력하세요..."
+
+msgid "Follow all"
+msgstr "모두 팔로우"
 
 msgid "Made 1 Etherscan request"
 msgstr "Etherscan 요청 1회를 완료함"
@@ -2130,6 +2136,9 @@ msgstr "에어드롭 사기 없음"
 msgid "Editing 1 file"
 msgstr "파일 1개 편집 중"
 
+msgid "Suggested accounts"
+msgstr "추천 계정"
+
 #. placeholder {0}: profile.ownedBy?.address ? `(${formatAddressEthereum(profile.ownedBy?.address, 4)})` : ''
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
 msgstr "이 계정을 소유한 지갑{0}을 연결하고 서명하여 자동 로그인을 활성화하세요."
@@ -2178,6 +2187,9 @@ msgstr "Firefly 닉네임 입력"
 
 msgid "Played"
 msgstr "경기"
+
+msgid "All followed"
+msgstr "모두 팔로우함"
 
 msgid "Anti whale can not be modified."
 msgstr "반고래 메커니즘을 수정할 수 없습니다."
@@ -2408,6 +2420,11 @@ msgstr[0] "# 분 남음"
 msgid "Invite code redeemed"
 msgstr "초대 코드를 사용했습니다"
 
+#. placeholder {0}: String(followed)
+#. placeholder {1}: String(total)
+msgid "Followed {0} of {1}. Try the rest again."
+msgstr "{1}개 중 {0}개를 팔로우했습니다. 나머지는 다시 시도해 주세요."
+
 msgid "Open Long"
 msgstr "롱 진입"
 
@@ -2449,6 +2466,9 @@ msgstr "모바일 QR 로그인이 중단되었습니다. 다시 시도해 주세
 
 msgid "Wallet added successfully"
 msgstr "지갑이 추가되었습니다"
+
+msgid "Bind an account to fill your Following feed."
+msgstr "계정을 바인딩해 팔로잉 피드를 채워 보세요."
 
 msgid "Send Transaction"
 msgstr "트랜잭션 전송"
@@ -4724,6 +4744,10 @@ msgstr "{name}을(를) 생성함"
 msgid "Collect Article"
 msgstr "아티클 수집"
 
+#. placeholder {0}: String(followed)
+msgid "Followed {0} accounts."
+msgstr "{0}개 계정을 팔로우했습니다."
+
 msgid "Firefly Wallets"
 msgstr "Firefly 지갑"
 
@@ -5661,6 +5685,9 @@ msgstr[0] "트랜잭션 #개"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "다중 기기 로그인을 끄면 예약 게시물이 실패할 수 있습니다. 예약대로 게시되도록 다중 기기 로그인을 켜 두세요."
+
+msgid "No suggestions right now — check back soon."
+msgstr "지금은 추천이 없어요. 잠시 후 다시 확인해 주세요."
 
 msgid "Failed to load preview"
 msgstr "미리보기를 불러오지 못했습니다"
@@ -6959,6 +6986,9 @@ msgstr "질문하기"
 
 msgid "About"
 msgstr "정보"
+
+msgid "Bring your follows"
+msgstr "팔로우 가져오기"
 
 msgid "Inter"
 msgstr "Inter"

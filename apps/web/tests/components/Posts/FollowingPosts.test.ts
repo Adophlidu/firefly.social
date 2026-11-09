@@ -30,7 +30,7 @@ const { discoverPostsById, fallbacks, state, stores, useMultiInfiniteQueryPageab
     };
     return {
         discoverPostsById: vi.fn(async () => ({ data: [] })),
-        fallbacks: { noResults: vi.fn(() => null), notLogin: vi.fn(() => null) },
+        fallbacks: { emptyGuide: vi.fn(() => null), noResults: vi.fn(() => null), notLogin: vi.fn(() => null) },
         state,
         stores: {
             bsky: store('bsky', 'Bsky'),
@@ -44,6 +44,9 @@ const { discoverPostsById, fallbacks, state, stores, useMultiInfiniteQueryPageab
 });
 
 vi.mock('@dimensiondev/hooks/useMultiInfiniteQueryPageable', () => ({ useMultiInfiniteQueryPageable }));
+vi.mock('#/components/FollowingEmptyGuide/FollowingEmptyGuide.js', () => ({
+    FollowingEmptyGuide: fallbacks.emptyGuide,
+}));
 vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: NullComponent }));
 vi.mock('#/components/ListInPage.js', () => ({ ListInPage: NullComponent }));
 vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: fallbacks.notLogin }));
@@ -107,6 +110,7 @@ describe('FollowingPosts', () => {
         useMultiInfiniteQueryPageable.mockClear();
         fallbacks.notLogin.mockClear();
         fallbacks.noResults.mockClear();
+        fallbacks.emptyGuide.mockClear();
     });
 
     afterEach(cleanup);
@@ -182,9 +186,9 @@ describe('FollowingPosts', () => {
         expect(useMultiInfiniteQueryPageable).not.toHaveBeenCalled();
     });
 
-    test('shows the empty state, not the sign-in prompt, for a signed-in X-only account', () => {
-        // X is whitelist-gated in Following, so an X-only visitor has no source
-        // feeding this timeline even though a Firefly session exists.
+    test('shows the empty-state guide, not the sign-in prompt, for a signed-in X-only account', () => {
+        // X is whitelist-gated in Following, so an X-only visitor is signed in
+        // yet has no source feeding this timeline.
         state.availableSources = [Source.Farcaster, Source.Lens, Source.Bsky];
         state.requestedSources = [Source.Farcaster, Source.Lens, Source.Bsky];
         state.hydration = { farcaster: true, lens: true, bsky: true, twitter: true, firefly: true };
@@ -198,7 +202,7 @@ describe('FollowingPosts', () => {
 
         expect(useMultiInfiniteQueryPageable).not.toHaveBeenCalled();
         expect(fallbacks.notLogin).not.toHaveBeenCalled();
-        expect(fallbacks.noResults).toHaveBeenCalled();
+        expect(fallbacks.emptyGuide).toHaveBeenCalled();
     });
 
     test('shows the sign-in prompt when there is no session at all', () => {
@@ -223,5 +227,6 @@ describe('FollowingPosts', () => {
 
         expect(fallbacks.notLogin).toHaveBeenCalled();
         expect(fallbacks.noResults).not.toHaveBeenCalled();
+        expect(fallbacks.emptyGuide).not.toHaveBeenCalled();
     });
 });

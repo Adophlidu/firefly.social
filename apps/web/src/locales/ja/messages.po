@@ -1135,6 +1135,9 @@ msgstr[0] "フォロー中のユーザーのうち # 人が取引"
 msgid "Show less"
 msgstr "表示を減らす"
 
+msgid "Bind to follow"
+msgstr "バインドしてフォロー"
+
 msgid "Remove quote"
 msgstr "引用を削除"
 
@@ -1430,6 +1433,9 @@ msgstr "ユーザーはラッキードロップが含まれた投稿にいいね
 
 msgid "Type something here..."
 msgstr "ここに入力してください..."
+
+msgid "Follow all"
+msgstr "すべてフォロー"
 
 msgid "Made 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行しました"
@@ -2130,6 +2136,9 @@ msgstr "エアドロップ詐欺なし"
 msgid "Editing 1 file"
 msgstr "1 件のファイルを編集中"
 
+msgid "Suggested accounts"
+msgstr "おすすめのアカウント"
+
 #. placeholder {0}: profile.ownedBy?.address ? `(${formatAddressEthereum(profile.ownedBy?.address, 4)})` : ''
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
 msgstr "このアカウントを所有するウォレット{0}を接続し、署名して自動ログインを有効にしてください。"
@@ -2178,6 +2187,9 @@ msgstr "Firefly のニックネームを入力"
 
 msgid "Played"
 msgstr "試合数"
+
+msgid "All followed"
+msgstr "すべてフォロー済み"
 
 msgid "Anti whale can not be modified."
 msgstr "反クジラ機能は変更できません。"
@@ -2408,6 +2420,11 @@ msgstr[0] "残り # 分"
 msgid "Invite code redeemed"
 msgstr "招待コードを引き換えました"
 
+#. placeholder {0}: String(followed)
+#. placeholder {1}: String(total)
+msgid "Followed {0} of {1}. Try the rest again."
+msgstr "{1} 件中 {0} 件をフォローしました。残りはもう一度お試しください。"
+
 msgid "Open Long"
 msgstr "ロングを建てる"
 
@@ -2449,6 +2466,9 @@ msgstr "モバイル QR ログインが中断されました。もう一度お�
 
 msgid "Wallet added successfully"
 msgstr "ウォレットが正常に追加されました"
+
+msgid "Bind an account to fill your Following feed."
+msgstr "アカウントをバインドしてフォロー中フィードを充実させましょう。"
 
 msgid "Send Transaction"
 msgstr "トランザクションを送信"
@@ -4724,6 +4744,10 @@ msgstr "{name} を作成しました"
 msgid "Collect Article"
 msgstr "記事をコレクト"
 
+#. placeholder {0}: String(followed)
+msgid "Followed {0} accounts."
+msgstr "{0} 件のアカウントをフォローしました。"
+
 msgid "Firefly Wallets"
 msgstr "Firefly ウォレット"
 
@@ -5661,6 +5685,9 @@ msgstr[0] "# 件のトランザクション"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "マルチデバイスログインをオフにすると、予約投稿が失敗します。予定どおりに投稿を送信するには、マルチデバイスログインをオンにしたままにしてください。"
+
+msgid "No suggestions right now — check back soon."
+msgstr "今のおすすめはありません。また後で確認してください。"
 
 msgid "Failed to load preview"
 msgstr "プレビューを読み込めませんでした"
@@ -6959,6 +6986,9 @@ msgstr "質問する"
 
 msgid "About"
 msgstr "について"
+
+msgid "Bring your follows"
+msgstr "フォローを引き継ぐ"
 
 msgid "Inter"
 msgstr "Inter"

@@ -1135,6 +1135,9 @@ msgstr[0] "你關注的人中有 # 人交易過"
 msgid "Show less"
 msgstr "折疊"
 
+msgid "Bind to follow"
+msgstr "綁定後追蹤"
+
 msgid "Remove quote"
 msgstr "移除引用"
 
@@ -1430,6 +1433,9 @@ msgstr "用戶需對您包含紅包的貼文按讚、轉發/引用或留言。"
 
 msgid "Type something here..."
 msgstr "在此輸入內容..."
+
+msgid "Follow all"
+msgstr "全部追蹤"
 
 msgid "Made 1 Etherscan request"
 msgstr "已發起 1 次 Etherscan 請求"
@@ -2130,6 +2136,9 @@ msgstr "無空投詐騙"
 msgid "Editing 1 file"
 msgstr "正在編輯 1 個檔案"
 
+msgid "Suggested accounts"
+msgstr "推薦帳號"
+
 #. placeholder {0}: profile.ownedBy?.address ? `(${formatAddressEthereum(profile.ownedBy?.address, 4)})` : ''
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
 msgstr "連接擁有此帳戶的錢包{0}並簽名以啟用自動登入。"
@@ -2178,6 +2187,9 @@ msgstr "輸入您在 Firefly 的暱稱"
 
 msgid "Played"
 msgstr "場次"
+
+msgid "All followed"
+msgstr "已全部追蹤"
 
 msgid "Anti whale can not be modified."
 msgstr "反巨鯨機制無法修改。"
@@ -2408,6 +2420,11 @@ msgstr[0] "剩餘 # 分鐘"
 msgid "Invite code redeemed"
 msgstr "邀請碼兌換成功"
 
+#. placeholder {0}: String(followed)
+#. placeholder {1}: String(total)
+msgid "Followed {0} of {1}. Try the rest again."
+msgstr "已追蹤 {1} 個中的 {0} 個，其餘請重試。"
+
 msgid "Open Long"
 msgstr "開多"
 
@@ -2449,6 +2466,9 @@ msgstr "行動版二維碼登入已中斷。請重試。"
 
 msgid "Wallet added successfully"
 msgstr "錢包新增成功"
+
+msgid "Bind an account to fill your Following feed."
+msgstr "綁定一個帳號，充實你的正在追蹤動態。"
 
 msgid "Send Transaction"
 msgstr "發送交易"
@@ -4724,6 +4744,10 @@ msgstr "已建立 {name}"
 msgid "Collect Article"
 msgstr "鑄造收集文章"
 
+#. placeholder {0}: String(followed)
+msgid "Followed {0} accounts."
+msgstr "已追蹤 {0} 個帳號。"
+
 msgid "Firefly Wallets"
 msgstr "Firefly 錢包"
 
@@ -5661,6 +5685,9 @@ msgstr[0] "# 筆交易"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "關閉多裝置登入將導致排程貼文發送失敗。為確保貼文按計劃發送，請務必保持多裝置登入處於開啟狀態。"
+
+msgid "No suggestions right now — check back soon."
+msgstr "暫無推薦，稍後再來看看。"
 
 msgid "Failed to load preview"
 msgstr "無法載入預覽"
@@ -6959,6 +6986,9 @@ msgstr "提問"
 
 msgid "About"
 msgstr "關於"
+
+msgid "Bring your follows"
+msgstr "帶上你的追蹤"
 
 msgid "Inter"
 msgstr "Inter"

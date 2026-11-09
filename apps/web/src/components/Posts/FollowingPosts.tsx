@@ -2,12 +2,12 @@
 
 import { AsyncStatus, HomeTab, PostType, ScrollListKey, type SocialDiscoverSource, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
-import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { uniqBy } from 'lodash-es';
 import { memo } from 'react';
 
+import { FollowingEmptyGuide } from '#/components/FollowingEmptyGuide/FollowingEmptyGuide.js';
 import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
@@ -161,22 +161,11 @@ export const FollowingPosts = memo(function FollowingPosts() {
     });
 
     if (!activeSources.length) {
-        // A signed-in visitor with no source that feeds this timeline (e.g. an
-        // X-only account while X stays whitelist-gated in Following) must not be
-        // told to "Sign in to Firefly" — they already are. Show an empty state
-        // and keep the sign-in prompt for the genuinely signed-out case.
+        // Signed-in but nothing feeds this timeline (email-only signup, or X while gated):
+        // guide to bind or pick follows; the sign-in prompt is for the genuinely signed-out.
         const signedIn = !!fireflySession || Object.values(sessions).some(Boolean);
         if (!signedIn) return <NotLoginFallback source={Source.Posts} />;
-        return (
-            <NoResultsFallback
-                className="mt-20"
-                message={
-                    <p className="mt-10">
-                        <Trans>There is no data available for display.</Trans>
-                    </p>
-                }
-            />
-        );
+        return <FollowingEmptyGuide />;
     }
 
     const identity = [

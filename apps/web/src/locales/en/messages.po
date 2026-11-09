@@ -1142,6 +1142,9 @@ msgstr[1] "Traded by # people you follow"
 msgid "Show less"
 msgstr "Show less"
 
+msgid "Bind to follow"
+msgstr "Bind to follow"
+
 msgid "Remove quote"
 msgstr "Remove quote"
 
@@ -1439,6 +1442,9 @@ msgstr "Users must like, repost/quote, or comment on your post containing the Lu
 
 msgid "Type something here..."
 msgstr "Type something here..."
+
+msgid "Follow all"
+msgstr "Follow all"
 
 msgid "Made 1 Etherscan request"
 msgstr "Made 1 Etherscan request"
@@ -2141,6 +2147,9 @@ msgstr "No Airdrop Scam"
 msgid "Editing 1 file"
 msgstr "Editing 1 file"
 
+msgid "Suggested accounts"
+msgstr "Suggested accounts"
+
 #. placeholder {0}: profile.ownedBy?.address ? `(${formatAddressEthereum(profile.ownedBy?.address, 4)})` : ''
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
 msgstr "Connect the wallet{0} that owns this account and sign to enable auto login."
@@ -2189,6 +2198,9 @@ msgstr "Enter your nickname on Firefly"
 
 msgid "Played"
 msgstr "Played"
+
+msgid "All followed"
+msgstr "All followed"
 
 msgid "Anti whale can not be modified."
 msgstr "Anti whale can not be modified."
@@ -2420,6 +2432,11 @@ msgstr[1] "# minutes left"
 msgid "Invite code redeemed"
 msgstr "Invite code redeemed"
 
+#. placeholder {0}: String(followed)
+#. placeholder {1}: String(total)
+msgid "Followed {0} of {1}. Try the rest again."
+msgstr "Followed {0} of {1}. Try the rest again."
+
 msgid "Open Long"
 msgstr "Open Long"
 
@@ -2461,6 +2478,9 @@ msgstr "Mobile QR login is interrupted. Please try again."
 
 msgid "Wallet added successfully"
 msgstr "Wallet added successfully"
+
+msgid "Bind an account to fill your Following feed."
+msgstr "Bind an account to fill your Following feed."
 
 msgid "Send Transaction"
 msgstr "Send Transaction"
@@ -4752,6 +4772,10 @@ msgstr "Created {name}"
 msgid "Collect Article"
 msgstr "Collect Article"
 
+#. placeholder {0}: String(followed)
+msgid "Followed {0} accounts."
+msgstr "Followed {0} accounts."
+
 msgid "Firefly Wallets"
 msgstr "Firefly Wallets"
 
@@ -5696,6 +5720,9 @@ msgstr[1] "# transactions"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
+
+msgid "No suggestions right now — check back soon."
+msgstr "No suggestions right now — check back soon."
 
 msgid "Failed to load preview"
 msgstr "Failed to load preview"
@@ -6998,6 +7025,9 @@ msgstr "Ask Question"
 
 msgid "About"
 msgstr "About"
+
+msgid "Bring your follows"
+msgstr "Bring your follows"
 
 msgid "Inter"
 msgstr "Inter"

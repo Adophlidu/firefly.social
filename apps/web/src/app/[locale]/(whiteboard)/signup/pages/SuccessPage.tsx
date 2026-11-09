@@ -1,5 +1,7 @@
 'use client';
 
+import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
+import { Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -7,13 +9,16 @@ import urlcat from 'urlcat';
 
 import { GamePlayer } from '#/app/[locale]/(whiteboard)/components/Signup/GamePlayer.js';
 import { LoggedInSources } from '#/app/[locale]/(whiteboard)/components/Signup/LoggedInSources.js';
+import { LoginButton } from '#/app/[locale]/(whiteboard)/components/Signup/LoginButton.js';
 import { MusicTogglePlay } from '#/app/[locale]/(whiteboard)/components/Signup/MusicTogglePlay.js';
 import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
+import { SuggestedFollowsSection } from '#/app/[locale]/(whiteboard)/components/Signup/SuggestedFollowsSection.js';
 import type { SignupOutcome } from '#/app/[locale]/(whiteboard)/signup/hooks/useSignupFlow.js';
 import { FIREFLY_MENTION } from '#/constants/mentions.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
+import { useProfileStoreAll } from '#/hooks/useProfileStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 interface SuccessPageProps {
@@ -25,6 +30,9 @@ interface SuccessPageProps {
 export function SuccessPage({ outcome, onExplore }: SuccessPageProps) {
     const { currentProfileSession } = useFireflyProfileStore();
     const accountId = currentProfileSession?.profileId;
+    const profileStore = useProfileStoreAll();
+    // Email-only signups land on an empty Following feed; social sign-ins bring their follows.
+    const hasSocialAccount = SORTED_SOCIAL_SOURCES.some((source) => profileStore[source].accounts.length > 0);
     const { profile } = outcome;
 
     return (
@@ -47,6 +55,22 @@ export function SuccessPage({ outcome, onExplore }: SuccessPageProps) {
                         <Trans>Explore now</Trans>
                     </span>
                 </SquareButton>
+                {!hasSocialAccount ? (
+                    <div className="mt-4 w-[min(92vw,420px)] rounded-2xl bg-white/95 p-4 text-left">
+                        <p className="text-base font-semibold text-[#171717]">
+                            <Trans>Bring your follows</Trans>
+                        </p>
+                        <p className="mt-1 text-sm text-[#6b6b6b]">
+                            <Trans>Bind an account to fill your Following feed.</Trans>
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                            {([Source.Bsky, Source.Farcaster, Source.Lens] as const).map((source) => (
+                                <LoginButton key={source} source={source} variant="chip" />
+                            ))}
+                        </div>
+                        <SuggestedFollowsSection />
+                    </div>
+                ) : null}
                 {accountId ? (
                     <SquareButton
                         colorMode="light"

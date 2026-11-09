@@ -1135,6 +1135,9 @@ msgstr[0] "你关注的人中有 # 人交易过"
 msgid "Show less"
 msgstr "收起"
 
+msgid "Bind to follow"
+msgstr "绑定后关注"
+
 msgid "Remove quote"
 msgstr "移除引用"
 
@@ -1430,6 +1433,9 @@ msgstr "用户必须点赞、转发/引用或评论包含红包的帖子。"
 
 msgid "Type something here..."
 msgstr "从这里开始..."
+
+msgid "Follow all"
+msgstr "全部关注"
 
 msgid "Made 1 Etherscan request"
 msgstr "已发起 1 次 Etherscan 请求"
@@ -2130,6 +2136,9 @@ msgstr "没有空投骗局"
 msgid "Editing 1 file"
 msgstr "正在编辑 1 个文件"
 
+msgid "Suggested accounts"
+msgstr "推荐账号"
+
 #. placeholder {0}: profile.ownedBy?.address ? `(${formatAddressEthereum(profile.ownedBy?.address, 4)})` : ''
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
 msgstr "连接拥有此账户的钱包{0}并签名以启用自动登录。"
@@ -2178,6 +2187,9 @@ msgstr "输入您在 Firefly 的昵称"
 
 msgid "Played"
 msgstr "场次"
+
+msgid "All followed"
+msgstr "已全部关注"
 
 msgid "Anti whale can not be modified."
 msgstr "反鲸鱼机制无法被修改。"
@@ -2408,6 +2420,11 @@ msgstr[0] "剩余 # 分钟"
 msgid "Invite code redeemed"
 msgstr "邀请码兑换成功"
 
+#. placeholder {0}: String(followed)
+#. placeholder {1}: String(total)
+msgid "Followed {0} of {1}. Try the rest again."
+msgstr "已关注 {1} 个中的 {0} 个，其余请重试。"
+
 msgid "Open Long"
 msgstr "开多"
 
@@ -2449,6 +2466,9 @@ msgstr "移动端二维码登录已中断。请重试。"
 
 msgid "Wallet added successfully"
 msgstr "添加钱包成功"
+
+msgid "Bind an account to fill your Following feed."
+msgstr "绑定一个账号，充实你的正在关注信息流。"
 
 msgid "Send Transaction"
 msgstr "发送交易"
@@ -4724,6 +4744,10 @@ msgstr "已创建 {name}"
 msgid "Collect Article"
 msgstr "铸造收集文章"
 
+#. placeholder {0}: String(followed)
+msgid "Followed {0} accounts."
+msgstr "已关注 {0} 个账号。"
+
 msgid "Firefly Wallets"
 msgstr "Firefly 钱包"
 
@@ -5661,6 +5685,9 @@ msgstr[0] "# 笔交易"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "关闭多设备登录将导致定时帖子发布失败。为确保帖子按计划发送，请务必保持多设备登录处于开启状态。"
+
+msgid "No suggestions right now — check back soon."
+msgstr "暂无推荐，稍后再来看看。"
 
 msgid "Failed to load preview"
 msgstr "无法加载预览"
@@ -6959,6 +6986,9 @@ msgstr "提问"
 
 msgid "About"
 msgstr "关于"
+
+msgid "Bring your follows"
+msgstr "带上你的关注"
 
 msgid "Inter"
 msgstr "Inter"

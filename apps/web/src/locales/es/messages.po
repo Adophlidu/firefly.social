@@ -1143,6 +1143,9 @@ msgstr[1] "Operado por # personas que sigues"
 msgid "Show less"
 msgstr "Mostrar menos"
 
+msgid "Bind to follow"
+msgstr "Vincula para seguir"
+
 msgid "Remove quote"
 msgstr "Quitar cita"
 
@@ -1440,6 +1443,9 @@ msgstr "Los usuarios deben dar me gusta, republicar/citar o comentar tu publicac
 
 msgid "Type something here..."
 msgstr "Escribe algo aquí..."
+
+msgid "Follow all"
+msgstr "Seguir a todos"
 
 msgid "Made 1 Etherscan request"
 msgstr "Hizo 1 solicitud a Etherscan"
@@ -2142,6 +2148,9 @@ msgstr "No Estafa de Airdrop"
 msgid "Editing 1 file"
 msgstr "Editando 1 archivo"
 
+msgid "Suggested accounts"
+msgstr "Cuentas sugeridas"
+
 #. placeholder {0}: profile.ownedBy?.address ? `(${formatAddressEthereum(profile.ownedBy?.address, 4)})` : ''
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
 msgstr "Conecte la billetera{0} que posee esta cuenta y firme para habilitar el inicio de sesión automático."
@@ -2190,6 +2199,9 @@ msgstr "Introduce tu apodo en Firefly"
 
 msgid "Played"
 msgstr "Jugados"
+
+msgid "All followed"
+msgstr "Ya sigues todas"
 
 msgid "Anti whale can not be modified."
 msgstr "El Anti whale no se puede modificar."
@@ -2421,6 +2433,11 @@ msgstr[1] "# minutos restantes"
 msgid "Invite code redeemed"
 msgstr "Código de invitación canjeado"
 
+#. placeholder {0}: String(followed)
+#. placeholder {1}: String(total)
+msgid "Followed {0} of {1}. Try the rest again."
+msgstr "Has seguido a {0} de {1}. Vuelve a intentarlo con el resto."
+
 msgid "Open Long"
 msgstr "Abrir Long"
 
@@ -2462,6 +2479,9 @@ msgstr "El inicio de sesión con QR móvil se ha interrumpido. Por favor intént
 
 msgid "Wallet added successfully"
 msgstr "Cartera añadida correctamente"
+
+msgid "Bind an account to fill your Following feed."
+msgstr "Vincula una cuenta para llenar tu feed de Siguiendo."
 
 msgid "Send Transaction"
 msgstr "Enviar transacción"
@@ -4753,6 +4773,10 @@ msgstr "Se creó {name}"
 msgid "Collect Article"
 msgstr "Coleccionar artículo"
 
+#. placeholder {0}: String(followed)
+msgid "Followed {0} accounts."
+msgstr "Has seguido a {0} cuentas."
+
 msgid "Firefly Wallets"
 msgstr "Billeteras Firefly"
 
@@ -5697,6 +5721,9 @@ msgstr[1] "# transacciones"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "Desactivar el inicio de sesión multidispositivo provocará que las publicaciones programadas fallen. Para asegurar que las publicaciones se envíen según lo programado, asegúrate de que el inicio de sesión multidispositivo permanezca activado."
+
+msgid "No suggestions right now — check back soon."
+msgstr "No hay sugerencias por ahora; vuelve pronto."
 
 msgid "Failed to load preview"
 msgstr "No se pudo cargar la vista previa"
@@ -6999,6 +7026,9 @@ msgstr "Hacer una pregunta"
 
 msgid "About"
 msgstr "Acerca de"
+
+msgid "Bring your follows"
+msgstr "Trae tus seguidos"
 
 msgid "Inter"
 msgstr "Inter"
