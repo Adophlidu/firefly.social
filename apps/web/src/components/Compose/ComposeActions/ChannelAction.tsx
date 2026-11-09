@@ -30,7 +30,7 @@ export const ChooseChannelAction = memo(function ChooseChannelAction({
 
     const renderButtonContent = (expanded: boolean) => (
         <>
-            <SocialSourceIcon className="size-4 text-secondary" mono width={20} height={20} source={source} />
+            <SocialSourceIcon source={source} size={14} />
 
             <span className="text-[14px] leading-[18px]">
                 {channel[source] ? resolveChannelName(channel[source]) : null}

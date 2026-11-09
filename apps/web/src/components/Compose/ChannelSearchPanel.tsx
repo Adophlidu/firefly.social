@@ -61,7 +61,7 @@ export function ChannelSearchPanel({ onSelected, className, source, ...rest }: C
     );
     const renderChannelIcon = (channel: Channel) => {
         if (channel.id === 'home' && !channel.imageUrl) {
-            return <SocialSourceIcon source={channel.source} className="mr-2 size-6" />;
+            return <SocialSourceIcon source={channel.source} size={24} className="mr-2 shrink-0" />;
         }
         return (
             <Avatar className="mr-2 shrink-0 rounded-full border" src={channel.imageUrl} size={24} alt={channel.name} />
