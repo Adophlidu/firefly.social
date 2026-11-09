@@ -26,6 +26,7 @@ import { getSignupSeenChecks, markSignupCheckSeen } from '#/helpers/signupSeenCh
 import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { logger } from '#/libs/Logger.js';
 import type { FireflySession } from '#/providers/firefly/Session.js';
+import { captureSignupFlowCompleteEvent } from '#/providers/telemetry/captureSignupFlowEvent.js';
 import { resumeFireflySession } from '#/services/account.js';
 import {
     type FireflyAccountId,
@@ -170,6 +171,14 @@ export function useSignupFlow() {
         router.replace(getSignupRedirectPath());
     }, [router]);
 
+    /** One completion event per flow run (#11616): the landing, the steps shown and how long they took. */
+    const reportComplete = useCallback((outcome: SignupLanding) => {
+        const flow = useSignupFlowStore.getState();
+        if (flow.completed) return;
+        flow.markCompleted();
+        captureSignupFlowCompleteEvent(outcome, flow);
+    }, []);
+
     // The post-login checks: wait for the metrics sync, read the account's connections and move
     // to the first check it still needs, or settle the landing. Concurrent callers share one run.
     const resolve = useCallback(() => {
@@ -199,9 +208,11 @@ export function useSignupFlow() {
 
                     const landing = resolveSignupLanding(useSignupFlowStore.getState());
                     if (landing === 'redirect') {
+                        reportComplete('redirect');
                         leave();
                         return;
                     }
+                    reportComplete(landing);
                     setOutcome({
                         kind: landing,
                         profile: { nickname: check.displayName ?? '', avatar: check.avatar ?? '' },
@@ -216,7 +227,7 @@ export function useSignupFlow() {
             })();
         }
         return resolveTask.current;
-    }, [enter, leave]);
+    }, [enter, leave, reportComplete]);
 
     // Social sessions can exist without a Firefly session (a login modal that stopped short):
     // resume one from the first of them so the checks have an account to read.
@@ -280,15 +291,23 @@ export function useSignupFlow() {
         await resolve();
     }, [step, resolve]);
 
-    const completeProfile = useCallback((profile: CreatedProfile) => {
-        const accountId = useFireflyProfileStore.getState().currentProfileSession?.profileId;
-        if (accountId) markFireflyAccountCreated(accountId, { displayName: profile.nickname, avatar: profile.avatar });
-        const flow = useSignupFlowStore.getState();
-        flow.markShown(SignupStep.CreateAccountForm);
-        // a submitted form is a completed check, so a returning user is welcomed back
-        const landing = resolveSignupLanding(useSignupFlowStore.getState());
-        setOutcome({ kind: landing === 'welcome_back' ? 'welcome_back' : 'identity_active', profile });
-    }, []);
+    const completeProfile = useCallback(
+        (profile: CreatedProfile) => {
+            const accountId = useFireflyProfileStore.getState().currentProfileSession?.profileId;
+            if (accountId)
+                markFireflyAccountCreated(accountId, { displayName: profile.nickname, avatar: profile.avatar });
+            const flow = useSignupFlowStore.getState();
+            flow.markShown(SignupStep.CreateAccountForm);
+            // a submitted form is a completed check, so a returning user is welcomed back
+            const kind =
+                resolveSignupLanding(useSignupFlowStore.getState()) === 'welcome_back'
+                    ? 'welcome_back'
+                    : 'identity_active';
+            reportComplete(kind);
+            setOutcome({ kind, profile });
+        },
+        [reportComplete],
+    );
 
     // The success step needs its outcome committed before its guard sees the URL change.
     useEffect(() => {

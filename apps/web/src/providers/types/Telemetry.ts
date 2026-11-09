@@ -87,6 +87,11 @@ export enum EventId {
     SIGNUP_BANNER_CLICK = 'signup_banner_click',
     PENDING_FOLLOW_COMPLETE = 'pending_follow_complete',
 
+    // signup funnel
+    SIGNUP_FLOW_COMPLETE = 'signup_flow_complete',
+    EMAIL_REMINDER_EXPOSE = 'email_reminder_expose',
+    EMAIL_REMINDER_CLICK = 'email_reminder_click',
+
     // poll
     CREATE_ORB_POLL_SUCCESS = 'orb_poll_create_success',
     CREATE_X_POLL_SUCCESS = 'x_poll_create_success',
@@ -720,6 +725,27 @@ export interface Events extends Record<EventId, Event> {
             /** The source of the profile that was followed. */
             source: string;
         };
+    };
+    [EventId.SIGNUP_FLOW_COMPLETE]: {
+        type: EventType.Access;
+        parameters: {
+            /** How the flow ended: a new identity celebrated, a returning user welcomed, or straight back to the site. */
+            outcome: 'identity_active' | 'welcome_back' | 'redirect';
+            is_new: boolean;
+            /** The steps the flow showed, comma-joined in order. */
+            steps: string;
+            steps_count: number;
+            /** Milliseconds from the post-login checks starting to the flow ending. */
+            duration_ms: number;
+        };
+    };
+    [EventId.EMAIL_REMINDER_EXPOSE]: {
+        type: EventType.Access;
+        parameters: {};
+    };
+    [EventId.EMAIL_REMINDER_CLICK]: {
+        type: EventType.Interact;
+        parameters: {};
     };
     [EventId.SHARE_ICON_CLICK]: {
         type: EventType.Interact;

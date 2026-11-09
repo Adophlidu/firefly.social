@@ -1,5 +1,6 @@
 import { type ReactNode, Suspense } from 'react';
 
+import { AddEmailReminderBanner } from '#/components/AddEmailReminderBanner.js';
 import { ComposeWatcher } from '#/components/Compose/ComposeWatcher.js';
 import { LinkCloud } from '#/components/LinkCloud.js';
 import { AsideSearchBar } from '#/components/Search/SearchBar.js';
@@ -31,6 +32,10 @@ export default async function Layout({ children, modal, sidebar }: Props) {
             <ContentSegmentsProvider>
                 <main className="flex min-h-svh w-full flex-[1_1_100%] flex-col md:border-r md:border-line min-[1024px]:max-lg:max-w-[calc(100%-288px)] lg:w-[599px] lg:max-w-[calc(100%-384px)]">
                     <SignedOutPromos />
+                    {/* `empty:hidden`: no dead padding when the banner decides not to show */}
+                    <div className="px-4 pt-4 empty:hidden">
+                        <AddEmailReminderBanner />
+                    </div>
                     {children}
                     {modal}
                 </main>

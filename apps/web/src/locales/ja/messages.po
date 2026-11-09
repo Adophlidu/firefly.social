@@ -504,6 +504,9 @@ msgstr "過去7日間"
 msgid "Malicious mining activities found."
 msgstr "悪意のあるマイニング行為が検出されました。"
 
+msgid "Dismiss"
+msgstr "閉じる"
+
 msgid "Being lazy"
 msgstr "手を抜いている"
 
@@ -2052,6 +2055,9 @@ msgstr "{sourceName} に接続"
 
 msgid "Failed to unfollow {displayName} on {sourceName}."
 msgstr "{sourceName} で {displayName} のフォローを解除できませんでした。"
+
+msgid "Add email"
+msgstr "メールを追加"
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "パスワードは連続または繰り返しの数字にできません。もう一度お試しください。"
@@ -6157,6 +6163,9 @@ msgstr "自己破壊機能が含まれています。プロジェクトオーナ
 
 msgid "Total Sets"
 msgstr "合計セット"
+
+msgid "Add an email address to secure your account and receive important notifications."
+msgstr "アカウントを保護し、重要な通知を受け取るためにメールアドレスを追加してください。"
 
 msgid "Enable now"
 msgstr "今すぐ有効化"

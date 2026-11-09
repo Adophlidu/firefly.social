@@ -504,6 +504,9 @@ msgstr "过去 7 天"
 msgid "Malicious mining activities found."
 msgstr "发现恶意挖矿行为。"
 
+msgid "Dismiss"
+msgstr "关闭"
+
 msgid "Being lazy"
 msgstr "敷衍了事"
 
@@ -2052,6 +2055,9 @@ msgstr "连接到 {sourceName}"
 
 msgid "Failed to unfollow {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上取消关注 {displayName} 失败。"
+
+msgid "Add email"
+msgstr "添加邮箱"
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "密码不能是连续或重复的数字。请重试。"
@@ -6157,6 +6163,9 @@ msgstr "包含自毁功能。项目所有者可能有能力销毁合约。"
 
 msgid "Total Sets"
 msgstr "总盘数"
+
+msgid "Add an email address to secure your account and receive important notifications."
+msgstr "添加电子邮箱地址，以保护你的账户并接收重要通知。"
 
 msgid "Enable now"
 msgstr "立即启用"

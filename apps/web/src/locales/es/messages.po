@@ -508,6 +508,9 @@ msgstr "Últimos 7 días"
 msgid "Malicious mining activities found."
 msgstr "Se detectaron actividades de minería maliciosas."
 
+msgid "Dismiss"
+msgstr "Descartar"
+
 msgid "Being lazy"
 msgstr "Es perezosa"
 
@@ -2063,6 +2066,9 @@ msgstr "Conectar con {sourceName}"
 
 msgid "Failed to unfollow {displayName} on {sourceName}."
 msgstr "No se pudo dejar de seguir a {displayName} en {sourceName}."
+
+msgid "Add email"
+msgstr "Añadir correo"
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "La contraseña no puede ser una secuencia o dígitos repetidos. Por favor, inténtelo de nuevo."
@@ -6196,6 +6202,9 @@ msgstr "La función de autodestrucción está incluida. El propietario del proye
 
 msgid "Total Sets"
 msgstr "Sets totales"
+
+msgid "Add an email address to secure your account and receive important notifications."
+msgstr "Añade una dirección de correo para proteger tu cuenta y recibir notificaciones importantes."
 
 msgid "Enable now"
 msgstr "Activar ahora"

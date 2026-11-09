@@ -507,6 +507,9 @@ msgstr "Previous 7 Days"
 msgid "Malicious mining activities found."
 msgstr "Malicious mining activities found."
 
+msgid "Dismiss"
+msgstr "Dismiss"
+
 msgid "Being lazy"
 msgstr "Being lazy"
 
@@ -2062,6 +2065,9 @@ msgstr "Connect to {sourceName}"
 
 msgid "Failed to unfollow {displayName} on {sourceName}."
 msgstr "Failed to unfollow {displayName} on {sourceName}."
+
+msgid "Add email"
+msgstr "Add email"
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "Password cannot be a sequence or repeated digits. Please try again."
@@ -6195,6 +6201,9 @@ msgstr "The self-destruct function is included. The project owner may have the a
 
 msgid "Total Sets"
 msgstr "Total Sets"
+
+msgid "Add an email address to secure your account and receive important notifications."
+msgstr "Add an email address to secure your account and receive important notifications."
 
 msgid "Enable now"
 msgstr "Enable now"

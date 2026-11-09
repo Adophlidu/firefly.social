@@ -28,7 +28,7 @@ function SuggestedProfileRow({ profile }: { profile: Profile }) {
     const followerCount = profile.followerCount || 0;
     const profileUrl = getProfileUrl(profile);
     return (
-        <div className="flex items-start gap-3 border-b border-secondaryLine px-4 py-3 last:border-b-0">
+        <div className="flex items-start gap-3 border-b border-secondaryLine px-4 py-3 last:border-b-0 dark:border-line">
             <Link href={profileUrl} prefetch={false} className="shrink-0">
                 <Avatar className="rounded-full border" src={profile.pfp} size={44} alt={profile.displayName} />
             </Link>

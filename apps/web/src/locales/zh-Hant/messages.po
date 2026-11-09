@@ -504,6 +504,9 @@ msgstr "過去 7 天"
 msgid "Malicious mining activities found."
 msgstr "發現惡意挖礦活動。"
 
+msgid "Dismiss"
+msgstr "關閉"
+
 msgid "Being lazy"
 msgstr "敷衍了事"
 
@@ -2052,6 +2055,9 @@ msgstr "連接到 {sourceName}"
 
 msgid "Failed to unfollow {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上取消追蹤 {displayName} 失敗。"
+
+msgid "Add email"
+msgstr "新增郵箱"
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "密碼不能是連續或重複的數字。請重試。"
@@ -6157,6 +6163,9 @@ msgstr "包含自毀功能，項目方可能具備合約銷毀權限。"
 
 msgid "Total Sets"
 msgstr "總盤數"
+
+msgid "Add an email address to secure your account and receive important notifications."
+msgstr "新增電子郵件地址，以保護你的帳戶並接收重要通知。"
 
 msgid "Enable now"
 msgstr "立即啟用"

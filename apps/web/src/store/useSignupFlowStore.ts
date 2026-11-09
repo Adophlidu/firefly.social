@@ -20,8 +20,13 @@ interface SignupFlowStore {
     shown: SignupStep[];
     /** the /signup URL to come back to after a login that leaves the page (Telegram, mobile app scan) */
     returnPath: string | null;
+    /** when this flow's post-login checks started; the completion event measures its duration from here */
+    startedAt: number | null;
+    /** the completion event was sent for this flow, so a reload of the success page does not resend it */
+    completed: boolean;
     start: (accountId: string, isNew: boolean) => void;
     markShown: (step: SignupStep) => void;
+    markCompleted: () => void;
     /** forget `step` and everything shown after it (the user navigated back to it) */
     backTo: (step: SignupStep) => void;
     setReturnPath: (path: string | null) => void;
@@ -35,17 +40,25 @@ const useSignupFlowStoreBase = create<SignupFlowStore, [['zustand/persist', unkn
             isNew: false,
             shown: [],
             returnPath: null,
+            startedAt: null,
+            completed: false,
             start: (accountId, isNew) =>
                 set((state) => {
                     if (state.accountId === accountId) return;
                     state.accountId = accountId;
                     state.isNew = isNew;
                     state.shown = [];
+                    state.startedAt = Date.now();
+                    state.completed = false;
                 }),
             markShown: (step) =>
                 set((state) => {
                     if (state.shown.includes(step)) return;
                     state.shown.push(step);
+                }),
+            markCompleted: () =>
+                set((state) => {
+                    state.completed = true;
                 }),
             backTo: (step) =>
                 set((state) => {
@@ -63,6 +76,8 @@ const useSignupFlowStoreBase = create<SignupFlowStore, [['zustand/persist', unkn
                     state.isNew = false;
                     state.shown = [];
                     state.returnPath = null;
+                    state.startedAt = null;
+                    state.completed = false;
                 }),
         })),
         {
