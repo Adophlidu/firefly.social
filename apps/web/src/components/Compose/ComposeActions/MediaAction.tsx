@@ -40,9 +40,7 @@ export const MediaAction = memo(function MediaAction() {
     const tooltip = <Trans>Media</Trans>;
     const icon = (
         <ImageIcon
-            className={cn('text-main', mediaDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}
-            width={24}
-            height={24}
+            className={cn('size-5 text-main', mediaDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}
         />
     );
     if (isMedium)

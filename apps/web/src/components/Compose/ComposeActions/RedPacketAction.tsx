@@ -128,7 +128,7 @@ export const RedPacketAction = memo<RedPacketActionProps>(function RedPacketActi
     const content = (
         <ClickableButton
             aria-disabled={rpDisabled}
-            className={cn('size-6 text-main', {
+            className={cn('size-5 text-main', {
                 'cursor-wait opacity-50': loading,
                 'cursor-not-allowed opacity-50': !loading && rpDisabled,
                 'cursor-pointer': !loading && !rpDisabled,
@@ -138,7 +138,7 @@ export const RedPacketAction = memo<RedPacketActionProps>(function RedPacketActi
                 openRedPacketComposeDialog();
             }}
         >
-            <RedPacketIcon className="size-6" />
+            <RedPacketIcon className="size-5" />
         </ClickableButton>
     );
 

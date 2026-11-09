@@ -76,7 +76,7 @@ export function SchedulePostEntryButton({ className, showText, disabled = false,
         <div className="flex items-center gap-2.5 text-small text-second" ref={ref}>
             <CalendarIcon
                 className={cn(
-                    scheduleDisabled ? 'size-6 cursor-not-allowed opacity-50' : 'size-6 cursor-pointer',
+                    scheduleDisabled ? 'size-5 cursor-not-allowed opacity-50' : 'size-5 cursor-pointer',
                     className,
                 )}
                 onClick={handleClick}

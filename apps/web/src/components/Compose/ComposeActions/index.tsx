@@ -143,7 +143,7 @@ export function ComposeActions() {
             </div>
 
             <div className="flex items-center justify-between">
-                <div className="flex items-center gap-x-3">
+                <div className="flex items-center gap-x-4">
                     <MediaAction />
 
                     {envs.external.NEXT_PUBLIC_COMPOSE_GIF === STATUS.Enabled ? (

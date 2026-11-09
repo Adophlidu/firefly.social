@@ -19,11 +19,11 @@ export const GifEntryButton = memo(function GifEntryButton({ disabled = false }:
 
     return (
         <>
-            {/* -m-1.5: the toolbar lays out 24px glyphs, so the lg box must not add to the row. */}
+            {/* -m-1.5: the toolbar lays out 20px glyphs, so the md box must not add to the row. */}
             <IconButton
                 icon={GifIcon}
                 label={t`GIF`}
-                size="lg"
+                size="md"
                 className="-m-1.5 text-main"
                 disabled={disabled}
                 onClick={() => {

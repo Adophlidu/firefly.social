@@ -21,12 +21,12 @@ export const PollButton = memo(function PollButton() {
     const hasConflictContent = videos.length > 0 || images.length > 0 || !!poll || !!rpPayload;
     const disabled = !isPollSupported || hasConflictContent;
 
-    // -m-1.5: the toolbar lays out 24px glyphs, so the lg box must not add to the row.
+    // -m-1.5: the toolbar lays out 20px glyphs, so the md box must not add to the row.
     return (
         <IconButton
             icon={PollIcon}
             label={t`Poll`}
-            size="lg"
+            size="md"
             tooltip={
                 !isPollSupported && invalidSources.length > 0 ? (
                     <Trans>
