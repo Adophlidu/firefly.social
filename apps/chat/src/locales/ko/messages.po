@@ -2142,3 +2142,9 @@ msgstr "다시 시도 ({retryIn}초)"
 msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "지갑 #개"
+
+msgid "Full screen"
+msgstr "전체 화면"
+
+msgid "Exit full screen"
+msgstr "전체 화면 종료"

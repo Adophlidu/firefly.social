@@ -19,6 +19,8 @@ import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
+import { ChatFullscreenButton } from '#/components/ChatFullscreenButton.js';
+
 const TITLE_MAX_LENGTH = 100;
 
 const TEXT_BUTTON_CLASS_NAME =
@@ -91,27 +93,33 @@ export const ChatHeader = memo(function ChatHeader({
     if (!thread) {
         return (
             // Fixed height: ChatSession's `--chat-blank-shift` assumes it to hold the composer across modes.
-            <div className="flex h-[66px] items-center justify-end gap-3 px-4 md:px-6">
-                <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onOpenHistory}>
-                    <ClockIcon width={20} height={20} />
-                    <span className="max-md:sr-only">
-                        <Trans>History</Trans>
-                    </span>
-                </button>
-                <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onEnterIncognito}>
-                    <GhostIcon width={20} height={20} />
-                    <span className="max-md:sr-only">
-                        <Trans>Incognito</Trans>
-                    </span>
-                </button>
-                {moreMenu}
+            <div className="flex h-[66px] items-center justify-between gap-3 px-4 md:px-6">
+                <ChatFullscreenButton />
+                <div className="flex items-center gap-3">
+                    <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onOpenHistory}>
+                        <ClockIcon width={20} height={20} />
+                        <span className="max-md:sr-only">
+                            <Trans>History</Trans>
+                        </span>
+                    </button>
+                    <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onEnterIncognito}>
+                        <GhostIcon width={20} height={20} />
+                        <span className="max-md:sr-only">
+                            <Trans>Incognito</Trans>
+                        </span>
+                    </button>
+                    {moreMenu}
+                </div>
             </div>
         );
     }
 
     return (
         <div className="flex items-center justify-between gap-3 p-4 md:px-6">
-            <ChatHeaderTitle thread={thread} embedded={embedded} />
+            <div className="flex min-w-0 flex-1 items-center gap-2">
+                <ChatFullscreenButton />
+                <ChatHeaderTitle thread={thread} embedded={embedded} />
+            </div>
             <div className="ml-auto flex shrink-0 items-center gap-3">
                 {thread.isReadOnly ? null : (
                     <IconButton

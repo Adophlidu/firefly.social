@@ -2159,3 +2159,9 @@ msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# wallet"
 msgstr[1] "# wallets"
+
+msgid "Full screen"
+msgstr "Full screen"
+
+msgid "Exit full screen"
+msgstr "Exit full screen"

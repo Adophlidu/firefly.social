@@ -2142,3 +2142,9 @@ msgstr "重试（{retryIn} 秒）"
 msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# 个钱包"
+
+msgid "Full screen"
+msgstr "全屏"
+
+msgid "Exit full screen"
+msgstr "退出全屏"

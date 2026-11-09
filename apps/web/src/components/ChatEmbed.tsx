@@ -633,11 +633,13 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 )}
             >
                 <div className={cn('relative min-w-0 flex-1', isMediaViewerOpen ? 'max-md:hidden' : undefined)}>
+                    {/* The chat header calls requestFullscreen inside this frame. */}
                     <iframe
                         ref={bridgeFrameRef}
                         key={iframeKey}
                         title="Firefly Chat"
                         src={iframeSrc}
+                        allow="fullscreen"
                         className="chat-embed-frame size-full border-0 bg-transparent"
                         onLoad={() => {
                             setLoadedIframeKey(iframeKey);

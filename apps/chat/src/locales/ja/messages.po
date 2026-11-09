@@ -2142,3 +2142,9 @@ msgstr "再試行（{retryIn} 秒）"
 msgid "# wallet"
 msgid_plural "# wallets"
 msgstr[0] "# 件のウォレット"
+
+msgid "Full screen"
+msgstr "全画面表示"
+
+msgid "Exit full screen"
+msgstr "全画面表示を終了"
