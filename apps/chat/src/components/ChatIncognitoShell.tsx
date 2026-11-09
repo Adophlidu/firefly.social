@@ -11,23 +11,27 @@ interface ChatIncognitoShellProps {
     children: ReactNode;
 }
 
-/**
- * The incognito page: a bar in place of the blank chat's header, at the same height so the
- * composer stays put. Opaque because the host lifts this transparent frame over its sidebar.
- */
+/** The inverted frame around the full-page incognito chat. ChatSession's `--chat-blank-shift` assumes its bar and margin. */
 export const ChatIncognitoShell = memo(function ChatIncognitoShell({ onExit, children }: ChatIncognitoShellProps) {
     const { t } = useLingui();
 
     return (
-        <div className="flex h-dvh w-full flex-col bg-primaryBottom text-main">
-            <div className="flex h-[66px] shrink-0 items-center justify-between px-4 md:px-6">
+        <div className="flex h-dvh w-full flex-col bg-main text-primaryBottom">
+            <div className="flex h-11 shrink-0 items-center justify-between pl-4 pr-2.5">
                 <div className="flex items-center gap-2 text-medium font-bold leading-[22px]">
                     <FireflyMonochromeLogo width={20} height={20} aria-hidden />
                     <Trans>Incognito</Trans>
                 </div>
-                <IconButton icon={LogOutIcon} label={t`Exit incognito`} className="text-main" onClick={onExit} />
+                <IconButton
+                    icon={LogOutIcon}
+                    label={t`Exit incognito`}
+                    className="text-primaryBottom hover:bg-primaryBottom/10"
+                    onClick={onExit}
+                />
             </div>
-            <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
+            <div className="mx-1.5 mb-1.5 min-h-0 flex-1 overflow-hidden rounded-xl bg-primaryBottom text-main">
+                {children}
+            </div>
         </div>
     );
 });

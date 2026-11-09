@@ -1,6 +1,19 @@
 import { describe, expect, it } from 'vitest';
 
-import { blankChatPath, hasIncognitoParam } from '#/lib/incognito.js';
+import { blankChatPath, hasIncognitoParam, isCommandHiddenInIncognito } from '#/lib/incognito.js';
+
+describe('isCommandHiddenInIncognito', () => {
+    it('hides commands that do not apply to an incognito chat', () => {
+        expect(isCommandHiddenInIncognito('clear')).toBe(true);
+        expect(isCommandHiddenInIncognito('settings')).toBe(true);
+        expect(isCommandHiddenInIncognito('usage')).toBe(true);
+    });
+
+    it('keeps the commands that act on the chat', () => {
+        expect(isCommandHiddenInIncognito('new')).toBe(false);
+        expect(isCommandHiddenInIncognito('compact')).toBe(false);
+    });
+});
 
 describe('hasIncognitoParam', () => {
     it('accepts the bare parameter next to others', () => {

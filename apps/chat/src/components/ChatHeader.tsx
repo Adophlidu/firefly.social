@@ -90,7 +90,7 @@ export const ChatHeader = memo(function ChatHeader({
 
     if (!thread) {
         return (
-            // Fixed height: ChatIncognitoShell's bar matches it, so the composer stays put across modes.
+            // Fixed height: ChatSession's `--chat-blank-shift` assumes it to hold the composer across modes.
             <div className="flex h-[66px] items-center justify-end gap-3 px-4 md:px-6">
                 <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onOpenHistory}>
                     <ClockIcon width={20} height={20} />

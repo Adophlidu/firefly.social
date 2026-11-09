@@ -110,7 +110,7 @@ import {
     requestHostStreamingStatus,
     requestHostSyncMediaViewerEntries,
 } from '#/lib/iframeBridge.js';
-import { PRIVATE_SESSION_HEADER } from '#/lib/incognito.js';
+import { isCommandHiddenInIncognito, PRIVATE_SESSION_HEADER } from '#/lib/incognito.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import {
     type ChatModelId,
@@ -778,9 +778,8 @@ export function ChatSession({
         [],
     );
     // Blank (empty) chats hide the command button entirely.
-    // Incognito leaves out `/clear`: its confirmation promises the chat stays in history.
     const availableCommands = hasMessages
-        ? SESSION_COMMANDS.filter((command) => !isIncognito || command.name !== 'clear')
+        ? SESSION_COMMANDS.filter((command) => !isIncognito || !isCommandHiddenInIncognito(command.name))
         : [];
     const selectedModelOption = getChatModelOption(selectedModelId);
     const modelMenuOptions = getChatModelOptions().map((option) => ({
@@ -1464,6 +1463,8 @@ export function ChatSession({
             <div
                 className={cn(
                     'flex size-full min-h-0 flex-col overflow-hidden',
+                    // The incognito frame starts 22px higher than the header and ends 6px sooner: 14px up at 50cqh.
+                    { '[--chat-blank-shift:14px]': isIncognito },
                     { 'md:border-r md:border-line': !embedded && !isIncognito },
                     className,
                 )}
@@ -1536,7 +1537,7 @@ export function ChatSession({
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}
                         enableScrollToBottom={!isReadOnly}
-                        className="min-h-0 flex-1 px-4 pb-4 md:px-6"
+                        className={cn('min-h-0 flex-1 px-4 pb-4 md:px-6', { 'pt-4': isIncognito })}
                     />
                 ) : null}
 
@@ -1553,7 +1554,7 @@ export function ChatSession({
                             // Pin the input slightly above the frame center. The offset is the title
                             // block (8rem mobile, 9rem desktop), not the panels under the input, so
                             // opening or closing those panels grows downward and the input stays put.
-                            'gap-6 pb-24 pt-[max(2rem,calc(50cqh_-_8rem))] md:pt-[max(2rem,calc(50cqh_-_9rem))]':
+                            'gap-6 pb-24 pt-[max(2rem,calc(50cqh_-_8rem_+_var(--chat-blank-shift,0px)))] md:pt-[max(2rem,calc(50cqh_-_9rem_+_var(--chat-blank-shift,0px)))]':
                                 !hasMessages,
                         })}
                     >
