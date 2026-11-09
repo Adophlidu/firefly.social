@@ -78,6 +78,7 @@ export const MediaViewerOfflineFile = memo(function MediaViewerOfflineFile({
                 srcDoc={state.source}
                 className="size-full border-0"
                 sandbox={MEDIA_VIEWER_FRAME_SANDBOX}
+                referrerPolicy="no-referrer"
             />
         );
     }

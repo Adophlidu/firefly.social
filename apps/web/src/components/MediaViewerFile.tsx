@@ -6,7 +6,7 @@ import { Markdown } from '@dimensiondev/ui/Markdown';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
 
-import { MEDIA_VIEWER_FRAME_SANDBOX } from '#/helpers/mediaViewerDocumentKind.js';
+import { MEDIA_VIEWER_HTML_SANDBOX } from '#/helpers/mediaViewerDocumentKind.js';
 
 // The PDF spec allows junk before the header, and readers accept it within the first 1 KB.
 const PDF_HEADER_WINDOW = 1024;
@@ -32,7 +32,7 @@ interface MediaViewerFileProps {
  * Renders a file the user attached in chat. The attachment's own MIME type is never trusted:
  * a PDF is re-wrapped as application/pdf only after its header checks out, and markdown and
  * text are read as strings, so no attachment can load as an HTML document on this origin.
- * HTML goes into an opaque-origin `srcdoc` frame, the same sandbox as a sandbox page.
+ * HTML goes into an opaque-origin `srcdoc` frame that can run scripts and nothing else.
  */
 export const MediaViewerFile = memo(function MediaViewerFile({ url, title, kind }: MediaViewerFileProps) {
     const [state, setState] = useState<LoadState>({ status: 'loading' });
@@ -88,7 +88,8 @@ export const MediaViewerFile = memo(function MediaViewerFile({ url, title, kind 
             <iframe
                 title={title}
                 srcDoc={state.source}
-                sandbox={MEDIA_VIEWER_FRAME_SANDBOX}
+                sandbox={MEDIA_VIEWER_HTML_SANDBOX}
+                referrerPolicy="no-referrer"
                 className="size-full border-0 bg-white"
             />
         );
