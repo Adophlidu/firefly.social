@@ -28,7 +28,7 @@ function SuggestedProfileRow({ profile }: { profile: Profile }) {
     const followerCount = profile.followerCount || 0;
     const profileUrl = getProfileUrl(profile);
     return (
-        <div className="flex items-start gap-3 border-b border-secondaryLine py-3 last:border-b-0">
+        <div className="flex items-start gap-3 border-b border-secondaryLine px-4 py-3 last:border-b-0">
             <Link href={profileUrl} prefetch={false} className="shrink-0">
                 <Avatar className="rounded-full border" src={profile.pfp} size={44} alt={profile.displayName} />
             </Link>
@@ -99,8 +99,8 @@ export const FollowingEmptyGuide = memo(function FollowingEmptyGuide({ className
     const allFollowed = partition.following.length > 0 && partition.toFollow.length === 0;
 
     return (
-        <div className={cn('w-full px-4 py-6', className)}>
-            <div className="mb-3 flex items-center justify-between gap-2">
+        <div className={cn('w-full', className)}>
+            <div className="mb-3 flex items-center justify-between gap-2 px-4">
                 <h2 className="text-lg font-bold text-main">
                     <Trans>Suggested accounts</Trans>
                 </h2>

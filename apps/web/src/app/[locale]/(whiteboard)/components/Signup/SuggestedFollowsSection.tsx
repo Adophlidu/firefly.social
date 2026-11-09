@@ -38,7 +38,7 @@ const SuggestedRow = memo(function SuggestedRow({ profile, bound, pending, onFol
             </div>
             <button
                 type="button"
-                className="flex h-8 w-24 shrink-0 items-center justify-center rounded-full text-sm font-medium disabled:opacity-50"
+                className="flex h-8 min-w-24 shrink-0 items-center justify-center rounded-full px-2 text-sm font-medium disabled:opacity-50"
                 style={{ backgroundColor: following ? '#E8E8E8' : '#171717', color: following ? '#171717' : '#fff' }}
                 disabled={pending || following}
                 onClick={async () => {

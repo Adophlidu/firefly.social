@@ -183,12 +183,12 @@ export function HomeTabs({
                     ) : (
                         <SourceTabs
                             className={cn(
-                                '!static !z-auto !bg-transparent transition-colors duration-200',
+                                '!static z-auto bg-transparent transition-colors duration-200',
                                 // The divider between the two tab rows is an opaque
                                 // near-white; left visible it reads as a hard bar
                                 // floating inside the glass. Glass is one continuous
                                 // surface, so drop it while the backdrop is active.
-                                isStuck ? '!border-transparent' : '',
+                                isStuck ? 'border-transparent' : '',
                             )}
                         >
                             {getEnumAsArray(HomeTab).map(({ value: tab }) => {
