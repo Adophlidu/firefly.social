@@ -241,8 +241,12 @@ function handleChatNotification(params: IframeBridgeRequestArguments[IframeBridg
     document.addEventListener('visibilitychange', onVisible);
 }
 
-function requireEnqueueHref(href: string) {
-    if (!isHttpUrl(href)) throw new Error('ENQUEUE_MESSAGE: href must be an http(s) URL');
+// ENQUEUE_MESSAGE is request-only, so the caller never sees this error; the warning is the only trace.
+function requireEnqueueHref(href: string, sender: RequestSender) {
+    if (!isHttpUrl(href)) {
+        logger.warn('[iframe-bridge] ENQUEUE_MESSAGE refused: href is not an http(s) URL', sender.kind);
+        throw new Error('ENQUEUE_MESSAGE: href must be an http(s) URL');
+    }
     return href;
 }
 
@@ -262,10 +266,14 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                 params.forceOpen,
             );
         },
-        [IframeBridgeMethod.COMPOSE]: async (params: IframeBridgeRequestArguments[IframeBridgeMethod.COMPOSE]) => {
+        [IframeBridgeMethod.COMPOSE]: async (
+            params: IframeBridgeRequestArguments[IframeBridgeMethod.COMPOSE],
+            sender,
+        ) => {
             const chars = transformComposeTextToChars(params.text);
             const imageUrls = params.imageUrls?.slice(0, 4);
             if (imageUrls?.some((url) => !isComposeImageUrl(url))) {
+                logger.warn('[iframe-bridge] COMPOSE refused: imageUrls has an unsupported URL', sender.kind);
                 throw new Error('COMPOSE: imageUrls must be http(s) URLs or base64 image data URLs');
             }
             const images = imageUrls?.length
@@ -338,13 +346,14 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         },
         [IframeBridgeMethod.ENQUEUE_MESSAGE]: async (
             params: IframeBridgeRequestArguments[IframeBridgeMethod.ENQUEUE_MESSAGE],
+            sender,
         ) => {
             switch (params.type) {
                 case 'success':
                     if (params.href) {
                         enqueueLinkSuccessMessage(params.message, {
                             duration: params.duration,
-                            href: requireEnqueueHref(params.href),
+                            href: requireEnqueueHref(params.href, sender),
                             description: params.description,
                         });
                     } else {
@@ -360,7 +369,7 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                     if (params.href) {
                         enqueueLinkInfoMessage(params.message, {
                             duration: params.duration,
-                            href: requireEnqueueHref(params.href),
+                            href: requireEnqueueHref(params.href, sender),
                             description: params.description,
                         });
                     } else {
