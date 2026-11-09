@@ -159,11 +159,7 @@ export const ArtifactItem = memo(function ArtifactItem({
             icon={FireflyAiIcon}
             label={t`Ask Firefly AI`}
             shape="square"
-            className={
-                view === 'grid'
-                    ? cn('absolute end-2 top-2 z-10', artifactAskRevealClassName, artifactAskButtonClassName)
-                    : 'text-second'
-            }
+            className={cn('absolute end-2 top-2 z-10', artifactAskRevealClassName, artifactAskButtonClassName)}
             tooltipProps={{ appendTo: () => document.body }}
             onClick={() => onAction(artifact, 'ask')}
         />
@@ -176,6 +172,14 @@ export const ArtifactItem = memo(function ArtifactItem({
             button={<MoreIcon className="size-5" />}
         >
             <MenuGroup className="min-w-44">
+                {view === 'list' ? (
+                    <MenuActionItem
+                        icon={<FireflyAiIcon className="size-4" />}
+                        onSelect={() => onAction(artifact, 'ask')}
+                    >
+                        <Trans>Ask Firefly AI</Trans>
+                    </MenuActionItem>
+                ) : null}
                 <MenuActionItem
                     icon={<DownloadIcon className="size-4" />}
                     onSelect={() => onAction(artifact, 'download')}
@@ -253,7 +257,6 @@ export const ArtifactItem = memo(function ArtifactItem({
                         <span className="shrink-0 text-xs text-second max-sm:hidden">{updated}</span>
                     </button>
                 )}
-                {askButton}
                 {menu}
             </li>
         );
