@@ -4,10 +4,10 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { AnimatePresence, motion } from 'motion/react';
 import { memo, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import QRCode from 'react-qr-code';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { Image } from '#/components/Image.js';
+import { ThemedQRCode } from '#/components/ThemedQRCode.js';
 
 export interface DepositQrChain {
     chainId: number;
@@ -89,7 +89,7 @@ function TokenLogo({ icon, symbol }: { icon?: string; symbol: string }) {
 /** The QR's quiet-zone badge: a white disc carrying the chain or token mark. */
 function QrCenterBadge({ children }: { children: ReactNode }) {
     return (
-        <div className="absolute inset-0 m-auto flex size-[60px] items-center justify-center rounded-full bg-white">
+        <div className="absolute inset-0 m-auto flex size-[60px] items-center justify-center rounded-full bg-white dark:bg-black">
             {children}
         </div>
     );
@@ -222,9 +222,9 @@ export const DepositQrPanel = memo(function DepositQrPanel({
                 <div className="flex w-full">{chainCard}</div>
             )}
 
-            <div className="relative size-[240px] shrink-0 overflow-hidden rounded-2xl bg-white">
+            <div className="relative size-[240px] shrink-0 overflow-hidden rounded-2xl bg-white dark:bg-black">
                 {address ? (
-                    <QRCode value={address} size={240} />
+                    <ThemedQRCode value={address} size={240} />
                 ) : (
                     <LoadingIcon className="absolute inset-0 m-auto size-5 text-ui-v2-text-secondary" />
                 )}

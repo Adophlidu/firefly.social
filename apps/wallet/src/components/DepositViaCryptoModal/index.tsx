@@ -12,11 +12,11 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import QRCode from 'react-qr-code';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { DialogOrDrawer, DialogOrDrawerContent, DialogOrDrawerTitle } from '#/components/DialogOrDrawer.js';
 import { Image } from '#/components/Image.js';
+import { ThemedQRCode } from '#/components/ThemedQRCode.js';
 import { enqueueErrorMessage, enqueueLoadingMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { useTronDepositStatusPolling } from '#/hooks/useTronDepositStatusPolling.js';
 import type { DepositAllSupportedTokenItem } from '#/providers/types/Firefly.js';
@@ -71,7 +71,7 @@ function TokenLogo({ tokenIcon, symbol }: { tokenIcon?: string | null; symbol: s
 
 function QrTokenBadge({ tokenIcon, symbol }: { tokenIcon?: string | null; symbol: string }) {
     return (
-        <div className="absolute inset-0 m-auto flex size-12 items-center justify-center rounded-full bg-white p-2">
+        <div className="absolute inset-0 m-auto flex size-12 items-center justify-center rounded-full bg-white p-2 dark:bg-black">
             {tokenIcon ? (
                 <Image unoptimized src={tokenIcon} alt={symbol} className="size-full rounded-full object-cover" />
             ) : (
@@ -356,8 +356,8 @@ export function DepositViaCryptoModal({
                             </p>
 
                             <div className="flex flex-col items-center gap-4">
-                                <div className="relative size-[206px] rounded-2xl bg-white">
-                                    {address ? <QRCode value={address} size={206} /> : null}
+                                <div className="relative size-[206px] rounded-2xl bg-white dark:bg-black">
+                                    {address ? <ThemedQRCode value={address} size={206} /> : null}
                                     <QrTokenBadge
                                         tokenIcon={selectedToken?.token_icon}
                                         symbol={selectedToken?.token_symbol ?? ''}

@@ -1,5 +1,6 @@
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
@@ -40,12 +41,16 @@ export const DepositAddressBlock = memo(function DepositAddressBlock({ address }
                     aria-label={copied ? t`Copied` : t`Copy address`}
                     className={cn(
                         'flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full',
-                        'bg-ui-v2-surface-elevated text-ui-v2-text-primary duration-100 hover:opacity-80',
-                        { 'text-ui-v2-text-success': copied },
+                        'bg-ui-v2-surface-elevated duration-100 hover:opacity-80',
+                        copied ? 'text-ui-v2-text-success' : 'text-ui-v2-text-primary',
                     )}
                     onClick={() => handleCopy()}
                 >
-                    <CopyIcon width={20} height={20} aria-hidden />
+                    {copied ? (
+                        <CheckIcon width={20} height={20} aria-hidden />
+                    ) : (
+                        <CopyIcon width={20} height={20} aria-hidden />
+                    )}
                 </button>
             </div>
         </div>

@@ -5,7 +5,6 @@ import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import QRCode from 'react-qr-code';
 
 import {
     DialogOrDrawer,
@@ -15,6 +14,7 @@ import {
     DialogOrDrawerTopButton,
 } from '#/components/DialogOrDrawer.js';
 import { ReceiveChainItem, type ReceiveChainItemProps } from '#/components/ReceiveModal/ReceiveChainItem.js';
+import { ThemedQRCode } from '#/components/ThemedQRCode.js';
 
 interface Props {
     items: Array<Omit<ReceiveChainItemProps, 'onClickQrCodeButton'>>;
@@ -84,8 +84,8 @@ export function ReceiveModal({ open, items, loading, onClose }: Props) {
                                     transition={{ duration: 0.1 }}
                                     className="z-10 flex w-full flex-col items-center text-center"
                                 >
-                                    <div className="size-[270px] rounded-2xl bg-white p-4">
-                                        <QRCode value={selected.address} size={238} />
+                                    <div className="size-[270px] rounded-2xl bg-white p-4 dark:bg-black">
+                                        <ThemedQRCode value={selected.address} size={238} />
                                     </div>
                                     <div className="mb-6 mt-4 w-full break-all text-sm font-medium leading-[18px]">
                                         {selected.address}

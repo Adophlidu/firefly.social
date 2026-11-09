@@ -56,7 +56,11 @@ function ExportPrivateKeyResult({
                 {privateKey}
             </div>
             <div className="flex cursor-pointer items-center gap-2" onClick={onCopy}>
-                {copied ? <CheckIcon width={16} height={16} /> : <CopyIcon width={16} height={16} />}
+                {copied ? (
+                    <CheckIcon width={16} height={16} className="text-success" />
+                ) : (
+                    <CopyIcon width={16} height={16} />
+                )}
                 <span className="text-sm font-semibold text-second">
                     {copied ? <Trans>Copied</Trans> : <Trans>Copy to clipboard</Trans>}
                 </span>

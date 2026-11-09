@@ -72,7 +72,7 @@ function CopyableAddress({ address }: { address: string }) {
                 }}
                 aria-label={t`Copy address`}
             >
-                {copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
+                {copied ? <CheckIcon className="size-3.5 text-success" /> : <CopyIcon className="size-3.5" />}
             </button>
         </span>
     );
