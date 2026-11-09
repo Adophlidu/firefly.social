@@ -348,7 +348,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         category: 'commerce',
         keywords: ['k-line', 'kline', 'chart'],
     },
-    { name: 'card', component: CardIcon, source: 'figma', figma: 'icon/card', category: 'commerce', keywords: [] },
+    {
+        name: 'card',
+        component: CardIcon,
+        source: 'firefly',
+        category: 'commerce',
+        keywords: ['playing card', 'trading card', 'collectible'],
+    },
     { name: 'cart', component: CartIcon, source: 'firefly', category: 'commerce', keywords: ['bought', 'buy', 'shop'] },
     {
         name: 'cash-in',
@@ -730,10 +736,9 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
     {
         name: 'gacha',
         component: GachaIcon,
-        source: 'figma',
-        figma: 'icon/Gacha',
+        source: 'firefly',
         category: 'commerce',
-        keywords: ['blind box'],
+        keywords: ['blind box', 'claw machine', 'prize'],
     },
     {
         name: 'gauge',

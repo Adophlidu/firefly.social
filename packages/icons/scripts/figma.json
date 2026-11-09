@@ -59,12 +59,6 @@
         "category": "commerce",
         "keywords": ["k-line", "kline", "chart"]
     },
-    "card": {
-        "source": "figma",
-        "figma": "icon/card",
-        "category": "commerce",
-        "keywords": []
-    },
     "cash-in": {
         "source": "figma",
         "figma": "icon/add funds cash",
@@ -220,12 +214,6 @@
         "figma": "icon/firefly AI",
         "category": "social",
         "keywords": ["ai", "sparkle", "sparkles"]
-    },
-    "gacha": {
-        "source": "figma",
-        "figma": "icon/Gacha",
-        "category": "commerce",
-        "keywords": ["blind box"]
     },
     "gif": {
         "source": "figma",

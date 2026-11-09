@@ -3,13 +3,15 @@ import { createIcon } from '#/createIcon.js';
 
 export const GachaIcon = createIcon(
     'GachaIcon',
+    <>
+        <path d="M5.375 3.438H19.5V20.562H4.5V4.312" stroke="currentColor" strokeWidth={1.75} />
+        <path d="M12 3.4375V10.5M9.75 16.25H8V10.5H16V16.25H14.25" stroke="currentColor" strokeWidth={1.75} />
+        <path fillRule="evenodd" clipRule="evenodd" d="M11.125 14.125H12.875V15.875H11.125Z" fill="currentColor" />
+    </>,
     <path
-        d="M9.37268 11.7491H14.6373M8.5 16V12.6198M15.5 12.6198V16M12 3.4375V11.7491M4.5 3.4375H19.5V20.5625H4.5V3.4375Z"
-        stroke="currentColor"
-        strokeWidth={1.75}
-    />,
-    <path
-        d="M11.125 2.5625V10.874H9.37305V12.6201H7.625V16H9.375V12.624H14.625V16H16.375V12.6201H14.6377V10.874H12.875V2.5625H20.375V21.4375H3.625V2.5625H11.125Z"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M20.375 2.562L5.375 2.562L5.375 4.312L3.625 4.312L3.625 21.438L20.375 21.438ZM16.875 9.625L16.875 17.125L14.25 17.125L14.25 15.375L15.125 15.375L15.125 11.375L8.875 11.375L8.875 15.375L9.75 15.375L9.75 17.125L7.125 17.125L7.125 9.625L11.125 9.625L11.125 3.438L12.875 3.438L12.875 9.625ZM11.125 14.125L12.875 14.125L12.875 15.875L11.125 15.875Z"
         fill="currentColor"
     />,
 );

@@ -464,6 +464,16 @@
         "category": "commerce",
         "keywords": ["bought", "buy", "shop"]
     },
+    "card": {
+        "source": "firefly",
+        "category": "commerce",
+        "keywords": ["playing card", "trading card", "collectible"]
+    },
+    "gacha": {
+        "source": "firefly",
+        "category": "commerce",
+        "keywords": ["blind box", "claw machine", "prize"]
+    },
     "banknote": {
         "source": "firefly",
         "category": "commerce",

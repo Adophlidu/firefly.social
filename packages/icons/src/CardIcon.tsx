@@ -3,18 +3,14 @@ import { createIcon } from '#/createIcon.js';
 
 export const CardIcon = createIcon(
     'CardIcon',
-    <path
-        d="M14.6352 16.5625H9.36193M9.37268 7.4375H14.6373M8.5 15.6884V8.30816M15.5 8.30816V15.6884M4.5 3.4375H19.5V20.5625H4.5V3.4375Z"
-        stroke="currentColor"
-        strokeWidth={1.75}
-    />,
     <>
-        <path d="M14.625 15.6875H9.375V8.3125H14.625V15.6875Z" fill="currentColor" />
-        <path
-            fillRule="evenodd"
-            clipRule="evenodd"
-            d="M20.375 21.4375H3.625V2.5625H20.375V21.4375ZM9.37305 8.30859H7.625V15.6885H9.3623V17.4375H14.6348V15.6885H16.375V8.30859H14.6377V6.5625H9.37305V8.30859Z"
-            fill="currentColor"
-        />
+        <path d="M5.375 3.438H19.5V20.562H4.5V4.312" stroke="currentColor" strokeWidth={1.75} />
+        <path d="M12 8L16 12L12 16L8 12Z" stroke="currentColor" strokeWidth={1.75} />
     </>,
+    <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M20.375 2.562L5.375 2.562L5.375 4.312L3.625 4.312L3.625 21.438L20.375 21.438ZM12 17.237L6.763 12L12 6.763L17.237 12ZM12 14.763L14.763 12L12 9.237L9.237 12Z"
+        fill="currentColor"
+    />,
 );

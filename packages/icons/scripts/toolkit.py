@@ -241,6 +241,11 @@ def cut(d):
     return Part('cut', None, lambda: _stroke_geom(d))
 
 
+def link(d):
+    """A stroked connector between parts. Merged into solids in the filled style, never knocked out."""
+    return Part('link', _stroke_svg(d), lambda: _stroke_geom(d))
+
+
 def shape(d):
     """A closed outline that becomes solid in the filled style. `d` may end open (notched corner)."""
 
@@ -351,6 +356,9 @@ def render(parts, filled_override=None):
         inside = solid_geom.intersection(body.buffer(-0.01))
         # A pixel dot inside a solid is knocked out; outside it stays solid.
         filled = unary_union([filled.difference(inside), solid_geom.difference(body.buffer(-0.01))])
+    links = [p for p in parts if p.role == 'link']
+    if links:
+        filled = unary_union([filled] + [p.geom() for p in links])
     cuts = [p for p in parts if p.role == 'cut']
     if cuts:
         filled = filled.difference(unary_union([p.geom() for p in cuts]))

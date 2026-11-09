@@ -18,6 +18,7 @@ from toolkit import (
     dot,
     flip_y,
     fmt,
+    link,
     mark,
     render,
     rotate_path,
@@ -190,7 +191,7 @@ def _():
 @icon('adjustments', 'actions', ['settings', 'sliders', 'controls'])
 def _():
     return [
-        mark('M3 7H9M13 7H21M3 17H11M15 17H21'),
+        link('M3 7H9M13 7H21M3 17H11M15 17H21'),
         box(9, 5, 13, 9, notch=None),
         box(11, 15, 15, 19, notch=None),
     ]
@@ -280,17 +281,17 @@ def _():
 
 @icon('lock', 'security', ['private', 'protected'])
 def _():
-    return [mark('M8 10.5V7A4 4 0 0 1 16 7V10.5'), box(4.5, 10.5, 19.5, 20.5), mark('M12 14V17')]
+    return [link('M8 10.5V7A4 4 0 0 1 16 7V10.5'), box(4.5, 10.5, 19.5, 20.5), mark('M12 14V17')]
 
 
 @icon('unlock', 'security', ['unlocked', 'public'])
 def _():
-    return [mark('M8 10.5V7A4 4 0 0 1 16 7'), box(4.5, 10.5, 19.5, 20.5), mark('M12 14V17')]
+    return [link('M8 10.5V7A4 4 0 0 1 16 7'), box(4.5, 10.5, 19.5, 20.5), mark('M12 14V17')]
 
 
 @icon('key', 'security', ['password', 'private key'])
 def _():
-    return [circle(7.6, 16.4, 4.675), mark('M10.9 13.1L20.25 3.75M17.225 6.775L19.975 9.525M14.475 9.525L16.675 11.725')]
+    return [circle(7.6, 16.4, 4.675), link('M10.9 13.1L20.25 3.75M17.225 6.775L19.975 9.525M14.475 9.525L16.675 11.725')]
 
 
 @icon('shield', 'security', ['security', 'protection'])
@@ -431,7 +432,7 @@ def _():
 
 @icon('desktop', 'system', ['computer', 'monitor'])
 def _():
-    return [box(3, 4, 21, 16), mark('M12 16V20M8 20.125H16')]
+    return [box(3, 4, 21, 16), link('M12 16V20M8 20.125H16')]
 
 
 @icon('mobile', 'system', ['phone', 'device'])
@@ -469,9 +470,8 @@ def _():
 
 @icon('lightbulb', 'system', ['idea', 'tip', 'insight'])
 def _():
-    # Squared top-right quadrant, like the head of `user`.
     return [
-        shape('M18.25 3.875V9.25A6.25 6.25 0 0 1 14.75 14.86V16.25H9.25V14.86A6.25 6.25 0 0 1 12 3H17.375'),
+        shape('M9.25 16.25V14.86A6.25 6.25 0 1 1 14.75 14.86V16.25Z'),
         mark('M9.75 19.5H14.25M12 12V16.25'),
     ]
 
@@ -498,6 +498,7 @@ def _():
         mark('M12 13L16.25 8.75'),
         dot(7.5, 13),
         dot(12, 8.25),
+        cut('M2 20.25H22'),
     ]
 
 
@@ -536,7 +537,7 @@ def _():
 
 @icon('music', 'media', ['audio', 'song'])
 def _():
-    return [mark('M13 17V3.875H18.5V7.5H13.875'), circle(9.5, 17, 3.5)]
+    return [link('M13 17V3.875H18.5V7.5H13.875'), circle(9.5, 17, 3.5)]
 
 
 @icon('music-off', 'media', ['audio off'])
@@ -551,7 +552,7 @@ def _():
 
 @icon('camera', 'media', ['photo'])
 def _():
-    return [box(2.875, 7, 21.125, 19.5), mark('M8 7L9.5 4.5H14.5L16 7'), circle(12, 13, 3.5, role='mark')]
+    return [box(2.875, 7, 21.125, 19.5), link('M8 7L9.5 4.5H14.5L16 7'), circle(12, 13, 3.5, role='mark')]
 
 
 @icon('live', 'media', ['broadcast', 'tv', 'stream'])
@@ -653,7 +654,23 @@ def _():
 
 @icon('cart', 'commerce', ['bought', 'buy', 'shop'])
 def _():
-    return [mark('M2.5 3.875H5.1L6.1 7'), shape('M6.1 7H20.75L18.75 15.125H7.75Z'), dot(9, 19.25, 2.25), dot(17, 19.25, 2.25)]
+    return [link('M2.5 3.875H5.1L6.1 7'), shape('M6.1 7H20.75L18.75 15.125H7.75Z'), dot(9, 19.25, 2.25), dot(17, 19.25, 2.25)]
+
+
+@icon('card', 'commerce', ['playing card', 'trading card', 'collectible'])
+def _():
+    # Portrait card, same size as `gacha`, with a diamond pip.
+    return [box(4.5, 3.4375, 19.5, 20.5625), mark('M12 8L16 12L12 16L8 12Z')]
+
+
+@icon('gacha', 'commerce', ['blind box', 'claw machine', 'prize'])
+def _():
+    # Claw on a cable, hooks closing around a prize pixel.
+    return [
+        box(4.5, 3.4375, 19.5, 20.5625),
+        mark('M12 3.4375V10.5M9.75 16.25H8V10.5H16V16.25H14.25'),
+        dot(12, 15),
+    ]
 
 
 @icon('banknote', 'commerce', ['cash', 'money', 'bills'])
@@ -694,7 +711,7 @@ def _():
 def _():
     return [
         shape('M7 3.875H17V10A5 5 0 0 1 7 10Z'),
-        mark('M7 5.5H4V9.5H7.25M17 5.5H20V9.5H16.75M12 15V19M8 20.125H16'),
+        link('M7 5.5H4V9.5H7.25M17 5.5H20V9.5H16.75M12 15V19M8 20.125H16'),
     ]
 
 
@@ -730,8 +747,7 @@ def _():
 def _():
     return [
         shape(
-            'M4 7.5H8.25V6.25A2.25 2.25 0 0 1 12.75 6.25V7.5H17V11.75H18.25A2.25 2.25 0 0 1 18.25 16.25H17V20.5H4.875'
-            'M4 19.625V7.5'
+            'M4 19.625V7.5H8.25V6.25A2.25 2.25 0 0 1 12.75 6.25V7.5H17V11.75H18.25A2.25 2.25 0 0 1 18.25 16.25H17V20.5H4.875'
         )
     ]
 
@@ -808,7 +824,7 @@ def _():
 @icon('scale', 'system', ['balance', 'balanced', 'compare'])
 def _():
     return [
-        mark('M12 3V20.125M7.5 20.125H16.5M3.5 6.5H20.5M4.5 6.5L2 13M4.5 6.5L7 13M19.5 6.5L17 13M19.5 6.5L22 13'),
+        link('M12 3V20.125M7.5 20.125H16.5M3.5 6.5H20.5M4.5 6.5L2 13M4.5 6.5L7 13M19.5 6.5L17 13M19.5 6.5L22 13'),
         shape('M1.75 13H7.25A2.75 2.75 0 0 1 1.75 13Z'),
         shape('M16.75 13H22.25A2.75 2.75 0 0 1 16.75 13Z'),
     ]

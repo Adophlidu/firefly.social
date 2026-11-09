@@ -19,6 +19,7 @@ Coordinates are on the 24 grid, at the stroke centre line. Paths use absolute `M
 | Part                                       | Outline                         | Filled                                                                                    |
 | ------------------------------------------ | ------------------------------- | ----------------------------------------------------------------------------------------- |
 | `mark(d)`                                  | 1.75 stroke                     | knocked out of any solid it overlaps; the part outside a solid stays a stroke             |
+| `link(d)`                                  | 1.75 stroke                     | merged into the solids it touches, never knocked out; use for handles, stems and shackles that join a `shape` |
 | `shape(d)`                                 | 1.75 stroke                     | the enclosed area plus its stroke becomes solid (an open path is closed for the fill)     |
 | `solid(d)`                                 | filled area (evenodd)           | filled; knocked out where it sits inside another solid                                    |
 | `box(x0, y0, x1, y1, notch='tl', role=…)`  | rectangle with notched corner   | solid rectangle minus the 1.75 corner square; `notch` = `tl`/`tr`/`bl`/`br`/`None`; `role='mark'` keeps it a stroke |
