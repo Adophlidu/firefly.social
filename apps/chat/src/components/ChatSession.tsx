@@ -1489,13 +1489,18 @@ export function ChatSession({
                 <div
                     className={cn({
                         'relative flex w-full flex-col items-center px-4 pb-4 md:px-6': hasMessages,
-                        // Sit slightly above center, and scroll once recent artifacts make the stack taller than the frame.
-                        'flex min-h-0 flex-1 flex-col overflow-y-auto px-4': !hasMessages,
+                        // Size containment gives the blank frame a definite height so the padding below
+                        // can use cqh. Recent artifacts and starter prompts then scroll inside this frame.
+                        'flex min-h-0 flex-1 flex-col overflow-y-auto px-4 [container-type:size]': !hasMessages,
                     })}
                 >
                     <div
                         className={cn('flex w-full flex-col items-center', {
-                            'm-auto gap-6 py-8 pb-24': !hasMessages,
+                            // Pin the input slightly above the frame center. The offset is the title
+                            // block (8rem mobile, 9rem desktop), not the panels under the input, so
+                            // opening or closing those panels grows downward and the input stays put.
+                            'gap-6 pb-24 pt-[max(2rem,calc(50cqh_-_8rem))] md:pt-[max(2rem,calc(50cqh_-_9rem))]':
+                                !hasMessages,
                         })}
                     >
                         {hasMessages ? null : (
