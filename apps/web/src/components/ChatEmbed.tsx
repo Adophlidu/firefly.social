@@ -196,11 +196,12 @@ interface ChatEmbedProps {
  * without an effect-driven reset.
  *
  * Incognito belongs to the frame, which switches itself in place; the host only
- * mirrors `?incognito` and lifts the frame over the app shell. The frame never
+ * mirrors `?incognito`. The frame never
  * asks to mirror an incognito session's id, so the address stays `/chat?incognito`.
  *
- * Fullscreen lifts the frame the same way, but the host owns it: the state has to
- * outlive the frame, and it applies only to a chat, never to a share or the file library.
+ * Fullscreen, independent of incognito, lifts the frame over the app shell, but only
+ * while the blank chat is showing. A thread, a share or the file library puts it back.
+ * The host owns the flag so a remounted frame still hears it.
  */
 export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: ChatEmbedProps) {
     const router = useRouter();
@@ -235,13 +236,6 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
     const isIncognitoRef = useRef(isIncognito);
     const isFullscreen = useChatFullscreenStore.use.isFullscreen();
     isIncognitoRef.current = isIncognito;
-    const isLifted = isIncognito || (isFullscreen && !shareId && !view);
-    // An effect so a kept-alive /chat, hidden behind another page, gives the sidebar back.
-    useLayoutEffect(() => {
-        if (!isLifted) return;
-        document.documentElement.toggleAttribute('data-chat-lifted', true);
-        return () => document.documentElement.removeAttribute('data-chat-lifted');
-    }, [isLifted]);
     const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null);
     // The thread the current iframe shows, once it differs from the route's (an in-frame switch or a new chat's id).
     const [frameSession, setFrameSession] = useState<{ iframeKey: string; sessionId: string | null } | null>(null);
@@ -273,6 +267,20 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
     const frameSessionId = frameSession?.iframeKey === iframeKey ? frameSession.sessionId : (sessionId ?? null);
     const frameSessionIdRef = useRef(frameSessionId);
     frameSessionIdRef.current = frameSessionId;
+
+    // Fullscreen covers the shell only on a blank chat. Incognito keeps the sidebar.
+    const isLifted = isFullscreen && !shareId && !view && !frameSessionId;
+    // No fullscreen control once a thread, share or the library is showing.
+    useEffect(() => {
+        if (!isFullscreen || isLifted) return;
+        useChatFullscreenStore.getState().setFullscreen(false);
+    }, [isFullscreen, isLifted]);
+    // An effect so a kept-alive /chat, hidden behind another page, gives the sidebar back.
+    useLayoutEffect(() => {
+        if (!isLifted) return;
+        document.documentElement.toggleAttribute('data-chat-lifted', true);
+        return () => document.documentElement.removeAttribute('data-chat-lifted');
+    }, [isLifted]);
 
     // Shows `id` in the live iframe instead of reloading it; false when the frame cannot switch yet.
     const openSessionInFrame = (id: string) => {
@@ -662,7 +670,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                         ? 'fixed inset-0 z-40'
                         : 'h-dvh w-full md:border-r md:border-line lg:[&:has([data-media-viewer])]:border-r-0',
                     // The frame is transparent: without a fill, the app shell shows through it.
-                    { 'bg-primaryBottom': isFullscreen && !shareId && !view },
+                    { 'bg-primaryBottom': isLifted },
                 )}
             >
                 <div className={cn('relative min-w-0 flex-1', isMediaViewerOpen ? 'max-md:hidden' : undefined)}>

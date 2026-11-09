@@ -8,6 +8,7 @@ import {
     isHostAttachArtifactMessage,
     isHostComposeMessage,
     isHostFocusComposerMessage,
+    isHostFullscreenMessage,
     isHostOpenSessionMessage,
     isHostResetChatMessage,
     isHostSessionArchivedMessage,
@@ -141,6 +142,20 @@ describe('isHostSessionArchivedMessage', () => {
         expect(
             isHostSessionArchivedMessage({ source: 'firefly-chat', type: 'session-archived', sessionId: 's1' }),
         ).toBe(false);
+    });
+});
+
+describe('isHostFullscreenMessage', () => {
+    it('accepts the host fullscreen payload', () => {
+        expect(isHostFullscreenMessage({ source: 'firefly-web', type: 'fullscreen', enabled: true })).toBe(true);
+        expect(isHostFullscreenMessage({ source: 'firefly-web', type: 'fullscreen', enabled: false })).toBe(true);
+    });
+
+    it('rejects unrelated or malformed messages', () => {
+        expect(isHostFullscreenMessage(null)).toBe(false);
+        expect(isHostFullscreenMessage({ source: 'firefly-chat', type: 'fullscreen', enabled: true })).toBe(false);
+        expect(isHostFullscreenMessage({ source: 'firefly-web', type: 'incognito', enabled: true })).toBe(false);
+        expect(isHostFullscreenMessage({ source: 'firefly-web', type: 'fullscreen', enabled: 'yes' })).toBe(false);
     });
 });
 

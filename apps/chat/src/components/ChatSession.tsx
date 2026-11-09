@@ -168,6 +168,7 @@ interface ChatSessionProps {
      */
     isIncognito: boolean;
     onEnterIncognito: () => void;
+    onExitIncognito: () => void;
     /** The host has lifted this frame over its app shell. */
     isFullscreen: boolean;
     /** Remount this blank chat when Next still thinks we are on `/`. */
@@ -193,6 +194,7 @@ export function ChatSession({
     initialEmbedded,
     isIncognito,
     onEnterIncognito,
+    onExitIncognito,
     isFullscreen,
     onResetBlankChat,
     onSessionAssigned,
@@ -1510,45 +1512,43 @@ export function ChatSession({
             <div
                 className={cn(
                     'flex size-full min-h-0 flex-col overflow-hidden',
-                    // The incognito frame starts 22px higher than the header and ends 12px sooner: 17px up at 50cqh.
-                    { '[--chat-blank-shift:17px]': isIncognito },
-                    { 'md:border-r md:border-line': !embedded && !isIncognito },
+                    { 'md:border-r md:border-line': !embedded },
                     className,
                 )}
             >
-                {isIncognito ? null : (
-                    <ChatHeader
-                        thread={
-                            hasMessages
-                                ? {
-                                      title,
-                                      hasSession: effectiveSessionId !== null,
-                                      isReadOnly,
-                                      isArchived,
-                                      isBookmarked,
-                                      canShare,
-                                      isShareLoading: shareBusy === 'all',
-                                      isShareBusy: shareBusy !== null,
-                                      isBookmarkBusy: bookmarkBusy,
-                                      onRename: handleRename,
-                                      onShare: handleShare,
-                                      onToggleBookmark: handleBookmark,
-                                      onArchive: () => requestHostSessionAction('archive', effectiveSessionId),
-                                      onDelete: () => requestHostSessionAction('delete', effectiveSessionId),
-                                  }
-                                : null
-                        }
-                        embedded={embedded}
-                        isFullscreen={isFullscreen}
-                        onNewChat={handleNewSession}
-                        onOpenHistory={openHistory}
-                        onOpenArtifacts={
-                            embedded && hasMessages && !isReadOnly ? requestHostOpenArtifactPicker : openArtifacts
-                        }
-                        onOpenSettings={() => requestHostOpenSettings()}
-                        onEnterIncognito={onEnterIncognito}
-                    />
-                )}
+                <ChatHeader
+                    isIncognito={isIncognito}
+                    thread={
+                        hasMessages
+                            ? {
+                                  title,
+                                  hasSession: effectiveSessionId !== null,
+                                  isReadOnly,
+                                  isArchived,
+                                  isBookmarked,
+                                  canShare,
+                                  isShareLoading: shareBusy === 'all',
+                                  isShareBusy: shareBusy !== null,
+                                  isBookmarkBusy: bookmarkBusy,
+                                  onRename: handleRename,
+                                  onShare: handleShare,
+                                  onToggleBookmark: handleBookmark,
+                                  onArchive: () => requestHostSessionAction('archive', effectiveSessionId),
+                                  onDelete: () => requestHostSessionAction('delete', effectiveSessionId),
+                              }
+                            : null
+                    }
+                    embedded={embedded}
+                    isFullscreen={isFullscreen}
+                    onNewChat={handleNewSession}
+                    onOpenHistory={openHistory}
+                    onOpenArtifacts={
+                        embedded && hasMessages && !isReadOnly ? requestHostOpenArtifactPicker : openArtifacts
+                    }
+                    onOpenSettings={() => requestHostOpenSettings()}
+                    onEnterIncognito={onEnterIncognito}
+                    onExitIncognito={onExitIncognito}
+                />
 
                 {isArchived && hasMessages ? (
                     <div className="flex flex-col items-center gap-1 px-4 pb-2 md:px-6">
@@ -1585,7 +1585,7 @@ export function ChatSession({
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}
                         enableScrollToBottom={!isReadOnly}
-                        className={cn('min-h-0 flex-1 px-4 pb-4 md:px-6', { 'pt-4': isIncognito })}
+                        className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                     />
                 ) : null}
 
@@ -1602,7 +1602,7 @@ export function ChatSession({
                             // Pin the input slightly above the frame center. The offset is the title
                             // block (8rem mobile, 9rem desktop), not the panels under the input, so
                             // opening or closing those panels grows downward and the input stays put.
-                            'gap-6 pb-24 pt-[max(2rem,calc(50cqh_-_8rem_+_var(--chat-blank-shift,0px)))] md:pt-[max(2rem,calc(50cqh_-_9rem_+_var(--chat-blank-shift,0px)))]':
+                            'gap-6 pb-24 pt-[max(2rem,calc(50cqh_-_8rem))] md:pt-[max(2rem,calc(50cqh_-_9rem))]':
                                 !hasMessages,
                         })}
                     >

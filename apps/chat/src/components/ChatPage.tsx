@@ -8,7 +8,6 @@ import NextLink from 'next/link.js';
 import { usePathname } from 'next/navigation.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { ChatIncognitoShell } from '#/components/ChatIncognitoShell.js';
 import { ChatSession } from '#/components/ChatSession.js';
 import { CHAT_BASE_PATH } from '#/constants.js';
 import { ApiError, type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
@@ -255,8 +254,8 @@ export function ChatPage({ embedded, initialIncognito = false }: { embedded: boo
         return () => window.clearTimeout(timer);
     }, [isFadingIn]);
 
-    const page = (
-        <div className={cn('chat-shell relative w-full bg-primaryBottom', isIncognito ? 'h-full' : 'h-dvh')}>
+    return (
+        <div className="chat-shell relative h-dvh w-full bg-primaryBottom">
             {notFound ? (
                 <div className="flex size-full flex-col">
                     <NotFound
@@ -279,6 +278,7 @@ export function ChatPage({ embedded, initialIncognito = false }: { embedded: boo
                     initialEmbedded={embedded}
                     isIncognito={isIncognito}
                     onEnterIncognito={() => switchIncognito(true)}
+                    onExitIncognito={() => switchIncognito(false)}
                     isFullscreen={isFullscreen}
                     onResetBlankChat={() => setBlankChatNonce((n) => n + 1)}
                     onSessionAssigned={(id) => {
@@ -298,8 +298,6 @@ export function ChatPage({ embedded, initialIncognito = false }: { embedded: boo
             )}
         </div>
     );
-
-    return isIncognito ? <ChatIncognitoShell onExit={() => switchIncognito(false)}>{page}</ChatIncognitoShell> : page;
 }
 
 /** `usePathname` omits the basePath: `/` is a blank chat, `/<id>` a thread. */

@@ -9,6 +9,7 @@ import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { GhostIcon } from '@dimensiondev/icons/GhostIcon';
 import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
+import { LogOutIcon } from '@dimensiondev/icons/LogOutIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
@@ -20,6 +21,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatFullscreenButton } from '#/components/ChatFullscreenButton.js';
+import { requestHostFullscreen } from '#/lib/iframeBridge.js';
 
 const TITLE_MAX_LENGTH = 100;
 
@@ -49,6 +51,8 @@ export interface ChatHeaderThread {
 }
 
 interface ChatHeaderProps {
+    /** A private chat: nothing to name, share or list, so the bar only offers the way out. */
+    isIncognito: boolean;
     /** Null on a blank chat. */
     thread: ChatHeaderThread | null;
     /** The host owns Settings and the archive and delete confirmations; a standalone load has neither. */
@@ -60,9 +64,11 @@ interface ChatHeaderProps {
     onOpenArtifacts: () => void;
     onOpenSettings: () => void;
     onEnterIncognito: () => void;
+    onExitIncognito: () => void;
 }
 
 export const ChatHeader = memo(function ChatHeader({
+    isIncognito,
     thread,
     embedded,
     isFullscreen,
@@ -71,8 +77,17 @@ export const ChatHeader = memo(function ChatHeader({
     onOpenArtifacts,
     onOpenSettings,
     onEnterIncognito,
+    onExitIncognito,
 }: ChatHeaderProps) {
     const { t } = useLingui();
+    // The control lives only on the blank page, so a thread or incognito leaves fullscreen with it.
+    const onBlankPage = embedded && !isIncognito && !thread;
+    useEffect(() => {
+        if (onBlankPage || !isFullscreen) return;
+        requestHostFullscreen(false);
+    }, [onBlankPage, isFullscreen]);
+
+    const fullscreenButton = onBlankPage ? <ChatFullscreenButton isFullscreen={isFullscreen} /> : null;
 
     const moreMenu = (
         <MoreActionMenu
@@ -93,11 +108,29 @@ export const ChatHeader = memo(function ChatHeader({
         </MoreActionMenu>
     );
 
+    if (isIncognito) {
+        return (
+            // Same height as the blank header below, so the composer holds across modes.
+            <div className="flex h-[66px] items-center justify-between gap-3 px-4 md:px-6">
+                <div className="flex items-center gap-2 text-medium font-bold leading-[22px] text-main">
+                    <GhostIcon width={20} height={20} />
+                    <Trans>Incognito</Trans>
+                </div>
+                <IconButton
+                    icon={LogOutIcon}
+                    label={t`Exit incognito`}
+                    className="text-main"
+                    onClick={onExitIncognito}
+                />
+            </div>
+        );
+    }
+
     if (!thread) {
         return (
-            // Fixed height: ChatSession's `--chat-blank-shift` assumes it to hold the composer across modes.
+            // Fixed height, shared with the incognito bar above.
             <div className="flex h-[66px] items-center justify-between gap-3 px-4 md:px-6">
-                {embedded ? <ChatFullscreenButton isFullscreen={isFullscreen} /> : null}
+                {fullscreenButton}
                 <div className="ml-auto flex items-center gap-3">
                     <button type="button" className={TEXT_BUTTON_CLASS_NAME} onClick={onOpenHistory}>
                         <ClockIcon width={20} height={20} />
@@ -119,10 +152,7 @@ export const ChatHeader = memo(function ChatHeader({
 
     return (
         <div className="flex items-center justify-between gap-3 p-4 md:px-6">
-            <div className="flex min-w-0 flex-1 items-center gap-2">
-                {embedded ? <ChatFullscreenButton isFullscreen={isFullscreen} /> : null}
-                <ChatHeaderTitle thread={thread} embedded={embedded} />
-            </div>
+            <ChatHeaderTitle thread={thread} embedded={embedded} />
             <div className="ml-auto flex shrink-0 items-center gap-3">
                 {thread.isReadOnly ? null : (
                     <IconButton
