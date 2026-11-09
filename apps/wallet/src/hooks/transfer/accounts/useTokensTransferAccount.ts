@@ -12,6 +12,7 @@ import { getTransferAccountDescriptor } from '#/helpers/transfer/accounts/regist
 import { carryTransferTokenSearch } from '#/helpers/transfer/carriedTokenSearch.js';
 import { resolveTransferDefaultToken } from '#/helpers/transfer/defaultToken.js';
 import { resolveTransferFreeGasCheck } from '#/helpers/transfer/freeGasCheck.js';
+import { resolveHubReceive } from '#/helpers/transfer/resolveHubReceive.js';
 import { resolveTransferSwapRoute } from '#/helpers/transfer/swapRoute.js';
 import { useSwapTokenDetail } from '#/hooks/swap/useSwapTokenDetail.js';
 import type { TransferAccountView, TransferFromToken, TransferViewContext } from '#/hooks/transfer/accounts/types.js';
@@ -30,6 +31,7 @@ export function useTokensTransferView({
     pair: { from, to },
     picked,
     rememberedToken,
+    amount,
     debouncedAmount,
     proxyAddress,
 }: TransferViewContext): TransferAccountView {
@@ -97,13 +99,13 @@ export function useTokensTransferView({
     });
 
     // Every other token bridges to the destination's funding token: quote that swap to show its
-    // execution fee (FW-8185). The quote names the router, so the sponsored-gas preview below can
+    // execution fee (FW-8185) and what it delivers. The quote names the router, so the sponsored-gas preview below can
     // run the exact check the submit pre-flights — display and execution agree on both routes.
     const swapRoute = isFrom ? resolveTransferSwapRoute(to, selectedChainId, selectedAddress) : null;
     const quoteWalletAddress = isSolanaToken ? solanaAddress : evmAddress;
     const recipientWalletAddress = swapRoute?.recipient === 'polymarket-proxy' ? proxyAddress : evmAddress;
     const quoteDecimals = tokenDetail?.decimals;
-    const { data: swapQuote } = useQuery({
+    const { data: swapQuote, isLoading: isSwapQuoteLoading } = useQuery({
         queryKey: [
             'transfer-swap-quote',
             quoteWalletAddress,
@@ -120,6 +122,8 @@ export function useTokensTransferView({
             Boolean(quoteWalletAddress) &&
             Boolean(recipientWalletAddress),
         staleTime: 10_000,
+        // The minimum is checked against this quote, so it follows the market like the swap form's.
+        refetchInterval: 10_000,
         retry: 1,
         queryFn: () =>
             getSwapEndpoint().getCrossChainQuote({
@@ -201,12 +205,23 @@ export function useTokensTransferView({
         return usd === 0 ? 'free' : { usd };
     }, [debouncedAmount, isFreeGas, isRouterFreeGas, swapQuote, swapRoute]);
 
+    const sourceReceive = resolveHubReceive({
+        amount,
+        debouncedAmount,
+        // `resolveTransferFreeGasCheck` is non-null exactly on the direct-deposit routes.
+        directSymbol: freeGasCheck !== null ? tokenDetail?.symbol : undefined,
+        isSwapRoute: swapRoute !== null,
+        isQuoteLoading: isSwapQuoteLoading,
+        quote: swapQuote,
+    });
+
     return {
         token,
         isTokenLoading: isDefaultTokenLoading || isDetailLoading || isBalanceLoading,
         isAvailableLoading: isBalanceLoading,
         availableUsd,
         fee,
+        sourceReceive,
         routeUnavailable: false,
         pickToken,
         tokenSearch,

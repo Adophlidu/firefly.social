@@ -1,6 +1,7 @@
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
@@ -13,6 +14,7 @@ import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js
 import { FromToAccountsCard } from '#/components/Transfer/FromToAccountsCard.js';
 import { TransferSubmitBar } from '#/components/Transfer/TransferSubmitBar.js';
 import { formatPortfolioUSD } from '#/helpers/formatPortfolioUSD.js';
+import { formatTokenAmount } from '#/helpers/swap/formatSwapAmount.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { getTransferAccountDescriptor } from '#/helpers/transfer/accounts/registry.js';
 import { resolveTransferQuickTokenAmount, resolveTransferQuickUsdAmount } from '#/helpers/transfer/quickAmount.js';
@@ -68,6 +70,22 @@ function TransferPage() {
                 {symbol}
             </Trans>
         );
+    })();
+
+    // Follows the typed amount whether or not it passes validation: the submit button is what
+    // blocks a transfer, and an amount below the minimum needs its estimate the most.
+    const receiveText = (() => {
+        if (!(Number(flow.amount) > 0)) return null;
+        const { receive } = flow;
+        if (receive === 'loading') return <Skeleton className="inline-block h-10 w-28 rounded-full" />;
+        if (receive) {
+            return (
+                <span>
+                    ≈ {formatTokenAmount(receive.amount)} {receive.symbol}
+                </span>
+            );
+        }
+        return flow.amountUsd > 0 ? <span>≈ {formatPortfolioUSD(flow.amountUsd)}</span> : null;
     })();
 
     const pickPercentage = (rate: number) => {
@@ -132,11 +150,7 @@ function TransferPage() {
                     toBalanceCaption={
                         <Trans>Balance: {flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'}</Trans>
                     }
-                    receiveText={
-                        flow.validation === null && flow.amountUsd > 0 ? (
-                            <span>≈ {formatPortfolioUSD(flow.amountUsd)}</span>
-                        ) : null
-                    }
+                    receiveText={receiveText}
                 />
 
                 <TransferSubmitBar

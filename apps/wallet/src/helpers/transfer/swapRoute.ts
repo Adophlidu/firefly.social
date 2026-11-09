@@ -2,7 +2,7 @@ import { polygon } from 'viem/chains';
 
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { P_USDC_POLYGON_ADDRESS } from '#/constants/ethereum.js';
-import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS, ARBITRUM_USDC_DECIMALS } from '#/constants/hyperliquid.js';
+import { HYPERLIQUID_CHAIN_ID, hyperliquidUsdcTokenFallback } from '#/constants/hyperliquid.js';
 import { resolveTransferFreeGasCheck } from '#/helpers/transfer/freeGasCheck.js';
 import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
@@ -22,8 +22,9 @@ export interface TransferSwapRoute {
 /**
  * The swap a Tokens → `to` transfer runs when the token is not the direct-deposit one (i.e.
  * `resolveTransferFreeGasCheck` returns null): `useAddFunds` bridges to pUSD on Polygon and
- * `useDepositToHyperliquid` to Arbitrum USDC — the destination's `eoaFundingToken`. The footer
- * quotes this route to show its execution fee.
+ * `useDepositToHyperliquid` straight to USDC on Hyperliquid. The form quotes this route to show its
+ * execution fee and what it delivers, and the minimum is checked against the latter, so it must be
+ * the route the fund hook executes.
  */
 export function resolveTransferSwapRoute(
     to: PortfolioAccount | null,
@@ -43,9 +44,9 @@ export function resolveTransferSwapRoute(
     }
     if (to === 'perps') {
         return {
-            toTokenAddress: ARBITRUM_USDC_ADDRESS,
-            toChainId: ARBITRUM_CHAIN_ID,
-            toDecimals: ARBITRUM_USDC_DECIMALS,
+            toTokenAddress: hyperliquidUsdcTokenFallback.address,
+            toChainId: HYPERLIQUID_CHAIN_ID,
+            toDecimals: hyperliquidUsdcTokenFallback.decimals,
             freeGasTxType: FreeGasTxType.TokenTransfer,
             recipient: 'self',
         };

@@ -2,6 +2,7 @@ import type { Address } from 'viem';
 
 import type { FeeValue } from '#/components/FeeRow.js';
 import type { RememberedTransferToken } from '#/helpers/transfer/defaultToken.js';
+import type { TransferReceive } from '#/helpers/transfer/resolveHubReceive.js';
 import type { TransferPair } from '#/helpers/transfer/routeMatrix.js';
 import type { PolymarketWithdrawTarget } from '#/hooks/transfer/usePolymarketWithdrawToWallet.js';
 import type { SwapToken } from '#/providers/swap/types.js';
@@ -26,6 +27,11 @@ export interface TransferAccountView {
     isAvailableLoading: boolean;
     availableUsd: number | null;
     fee: FeeValue;
+    /**
+     * Read only for the From side: what the To account receives through this account. Left out, the
+     * page shows the typed amount's USD value and the minimum is checked against it.
+     */
+    sourceReceive?: TransferReceive;
     /** The current pair cannot run because of this account, on either side (geoblock, missing token). */
     routeUnavailable: boolean;
     /** Opens the token picker; only the Tokens account has one. */
@@ -43,6 +49,8 @@ export interface TransferViewContext {
     picked: { address?: string; chainId?: number };
     /** The last token transferred on this pair. */
     rememberedToken: RememberedTransferToken | null | undefined;
+    /** The typed amount. */
+    amount: string;
     /** The typed amount, debounced for the fee previews. */
     debouncedAmount: string;
     proxyAddress?: Address;

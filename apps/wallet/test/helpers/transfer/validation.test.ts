@@ -39,6 +39,41 @@ describe('resolveTransferValidation', () => {
         ).toBeNull();
     });
 
+    it('holds the minimum against what the destination receives when that is known', () => {
+        // 5 USDC at $0.9996: under the floor by USD value, exactly on it by what arrives.
+        expect(
+            resolveTransferValidation({
+                hasDestination: true,
+                amount: '4.998',
+                receivedAmount: '5',
+                minUsd: 5,
+                availableUsd: 7,
+            }),
+        ).toBeNull();
+        // 4.998 USDC at $1.002: over the floor by USD value, short of it by what arrives.
+        expect(
+            resolveTransferValidation({
+                hasDestination: true,
+                amount: '5.008',
+                receivedAmount: '4.998',
+                minUsd: 5,
+                availableUsd: 7,
+            }),
+        ).toBe('below-minimum');
+    });
+
+    it('still reads the balance in USD when the minimum uses the received amount', () => {
+        expect(
+            resolveTransferValidation({
+                hasDestination: true,
+                amount: '8',
+                receivedAmount: '8',
+                minUsd: 5,
+                availableUsd: 7,
+            }),
+        ).toBe('insufficient-balance');
+    });
+
     it('flags insufficient balance, treating unreadable availability as zero', () => {
         expect(resolveTransferValidation({ hasDestination: true, amount: '5', minUsd: 3, availableUsd: 4.99 })).toBe(
             'insufficient-balance',

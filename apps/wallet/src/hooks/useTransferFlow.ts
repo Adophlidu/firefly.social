@@ -95,9 +95,11 @@ export function useTransferFlow(search: TransferSearch) {
         ? Number(amount) * (isTokenAmountMode ? (fromToken?.swapToken?.price ?? 0) : 1)
         : 0;
 
+    const receive = view.sourceReceive;
     const validation: TransferValidation = resolveTransferValidation({
         hasDestination: to !== null,
         amount: String(amountUsd),
+        receivedAmount: receive && receive !== 'loading' ? receive.amount : undefined,
         minUsd,
         availableUsd: view.availableUsd,
         routeUnavailable,
@@ -131,10 +133,12 @@ export function useTransferFlow(search: TransferSearch) {
         availableUsd: view.availableUsd,
         validation,
         fee: view.fee,
+        /** What the To account receives; `undefined` when the page shows the amount's USD value. */
+        receive,
         execute,
         perpsEnabled,
-        // Block submits while the From balance is still resolving, so a stale
-        // zero/absent availability can't pass validation.
-        isPending: isPending || view.isTokenLoading || view.isAvailableLoading,
+        // Block submits while the From balance or the delivered amount is still resolving, so a
+        // stale zero/absent availability or an unchecked minimum can't pass validation.
+        isPending: isPending || view.isTokenLoading || view.isAvailableLoading || receive === 'loading',
     };
 }

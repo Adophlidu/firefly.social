@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
 import { P_USDC_POLYGON_ADDRESS } from '#/constants/ethereum.js';
-import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS } from '#/constants/hyperliquid.js';
+import {
+    ARBITRUM_CHAIN_ID,
+    ARBITRUM_USDC_ADDRESS,
+    HYPERLIQUID_CHAIN_ID,
+    hyperliquidUsdcTokenFallback,
+} from '#/constants/hyperliquid.js';
 import { resolveTransferSwapRoute } from '#/helpers/transfer/swapRoute.js';
 import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
@@ -19,17 +24,17 @@ describe('resolveTransferSwapRoute', () => {
         });
     });
 
-    it('bridges a non-USDC deposit into Perps to Arbitrum USDC', () => {
+    it('bridges a non-USDC deposit into Perps to USDC on Hyperliquid, the route useDepositToHyperliquid executes', () => {
         expect(resolveTransferSwapRoute('perps', ARBITRUM_CHAIN_ID, POLY_USDCE)).toEqual({
-            toTokenAddress: ARBITRUM_USDC_ADDRESS,
-            toChainId: ARBITRUM_CHAIN_ID,
+            toTokenAddress: hyperliquidUsdcTokenFallback.address,
+            toChainId: HYPERLIQUID_CHAIN_ID,
             toDecimals: 6,
             freeGasTxType: FreeGasTxType.TokenTransfer,
             recipient: 'self',
         });
         expect(resolveTransferSwapRoute('perps', 8453, BASE_USDC)).toEqual({
-            toTokenAddress: ARBITRUM_USDC_ADDRESS,
-            toChainId: ARBITRUM_CHAIN_ID,
+            toTokenAddress: hyperliquidUsdcTokenFallback.address,
+            toChainId: HYPERLIQUID_CHAIN_ID,
             toDecimals: 6,
             freeGasTxType: FreeGasTxType.TokenTransfer,
             recipient: 'self',

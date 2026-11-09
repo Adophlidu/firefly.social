@@ -6,6 +6,7 @@ import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { HYPERLIQUID_CHAIN_ID, hyperliquidUsdcTokenFallback } from '#/constants/hyperliquid.js';
 import { resolveTransferMinUsd } from '#/helpers/transfer/minAmounts.js';
 import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 import { type TransferSearch, useTransferFlow } from '#/hooks/useTransferFlow.js';
@@ -266,6 +267,104 @@ describe('useTransferFlow — From Tokens', () => {
         expect(result.isTokenAmountMode).toBe(true);
     });
 
+    describe('what the To account receives', () => {
+        const swapQuote = (minReceived: string) => ({
+            toAmount: '5.5',
+            minReceived,
+            toToken: { symbol: 'USDC' },
+        });
+
+        it('passes exactly 5 USDC on a direct Perps deposit while USDC trades below $1', async () => {
+            mocks.useTokenBalance.mockImplementation(({ address }: { address?: string }) => ({
+                data: address ? { balance: '7.0537', price: 0.9996 } : null,
+                isLoading: false,
+            }));
+            await render({ from: 'tokens', to: 'perps' });
+
+            await type('5');
+
+            expect(result.amountUsd).toBeLessThan(5);
+            expect(result.receive).toEqual({ amount: '5', symbol: 'USDC' });
+            expect(result.validation).toBeNull();
+            expect(mocks.getCrossChainQuote).not.toHaveBeenCalled();
+        });
+
+        it('blocks under 5 USDC on a direct Perps deposit while USDC trades above $1', async () => {
+            mocks.useTokenBalance.mockImplementation(({ address }: { address?: string }) => ({
+                data: address ? { balance: '7', price: 1.002 } : null,
+                isLoading: false,
+            }));
+            await render({ from: 'tokens', to: 'perps' });
+
+            await type('4.998');
+
+            expect(result.amountUsd).toBeGreaterThan(5);
+            expect(result.receive).toEqual({ amount: '4.998', symbol: 'USDC' });
+            expect(result.validation).toBe('below-minimum');
+        });
+
+        it('holds a swap route to the minimum the quote guarantees', async () => {
+            mocks.getCrossChainQuote.mockResolvedValue(swapQuote('2.9'));
+            await render({ from: 'tokens', to: 'predictions' });
+
+            // price 2: $20 of value, but the quote only guarantees 2.9 on arrival.
+            await type('10');
+
+            expect(result.amountUsd).toBe(20);
+            expect(result.receive).toEqual({ amount: '2.9', symbol: 'USDC' });
+            expect(result.validation).toBe('below-minimum');
+        });
+
+        it('passes a swap route once the guaranteed minimum clears the floor', async () => {
+            mocks.getCrossChainQuote.mockResolvedValue(swapQuote('3'));
+            await render({ from: 'tokens', to: 'predictions' });
+
+            await type('10');
+
+            expect(result.validation).toBeNull();
+        });
+
+        it('blocks the submit while the quote is in flight', async () => {
+            mocks.getCrossChainQuote.mockImplementation(() => new Promise(() => {}));
+            await render({ from: 'tokens', to: 'predictions' });
+
+            await type('10');
+
+            expect(result.receive).toBe('loading');
+            expect(result.isPending).toBe(true);
+        });
+
+        it('falls back to the USD value when the quote fails', async () => {
+            mocks.getCrossChainQuote.mockResolvedValue(null);
+            await render({ from: 'tokens', to: 'predictions' });
+
+            await type('10');
+
+            expect(result.receive).toBeNull();
+            expect(result.isPending).toBe(false);
+            expect(result.validation).toBeNull();
+            await type('1');
+            expect(result.validation).toBe('below-minimum');
+        });
+
+        it('has no receive estimate on a non-hub leg', async () => {
+            await render({ from: 'perps', to: 'tokens' });
+
+            await type('2');
+
+            expect(result.receive).toBeUndefined();
+            expect(result.validation).toBeNull();
+        });
+
+        it('hands execution the amount as typed', async () => {
+            await render({ from: 'tokens', to: 'perps' });
+
+            await type('5');
+
+            expect(lastExecutionContext()).toMatchObject({ amount: '5' });
+        });
+    });
+
     it('shows no execution fee when the free-gas check passes (FW-8229)', async () => {
         mocks.checkFreeGas.mockResolvedValue(true);
         await render({ from: 'tokens', to: 'perps' });
@@ -334,7 +433,7 @@ describe('useTransferFlow — From Tokens', () => {
         expect(result.fee).toBe('free');
     });
 
-    it('quotes a Tokens → Perps swap to Arbitrum USDC for a non-USDC token', async () => {
+    it('quotes a Tokens → Perps swap to USDC on Hyperliquid for a non-USDC token', async () => {
         mocks.walletTokens.push({ address: ARB_DAI, chainId: 42161, symbol: 'DAI', balance: '50', price: 1 });
         mocks.getCrossChainQuote.mockResolvedValue({ gasUsd: 0.2, tx: { to: ROUTER } });
         await render({ from: 'tokens', to: 'perps' });
@@ -344,8 +443,8 @@ describe('useTransferFlow — From Tokens', () => {
         expect(mocks.getCrossChainQuote).toHaveBeenCalledWith(
             expect.objectContaining({
                 fromTokenAddress: ARB_DAI,
-                toTokenAddress: ARB_USDC,
-                toChainId: 42161,
+                toTokenAddress: hyperliquidUsdcTokenFallback.address,
+                toChainId: HYPERLIQUID_CHAIN_ID,
                 recipientWalletAddress: ME,
             }),
         );

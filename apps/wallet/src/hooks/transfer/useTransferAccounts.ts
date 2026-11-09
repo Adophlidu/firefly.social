@@ -36,6 +36,7 @@ export function useTransferAccountViews({
         pair,
         picked,
         rememberedToken: useAtomValue(transferTokenAtom(pair.from, pair.to)),
+        amount,
         debouncedAmount: useDebouncedValue(amount, 300),
         proxyAddress,
     };
