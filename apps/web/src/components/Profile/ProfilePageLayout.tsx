@@ -80,7 +80,7 @@ const ProfileScaffold = memo(function ProfileScaffold({
             {state === 'loading' ? (
                 <Loading />
             ) : state === 'auth-required' ? (
-                <NotLoginFallback source={source as LoginFallbackSource} className="md:!pt-0" />
+                <NotLoginFallback source={source as LoginFallbackSource} className="md:!pt-12" />
             ) : state === 'error' ? (
                 children
             ) : unavailable ? (

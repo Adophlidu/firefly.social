@@ -99,7 +99,7 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
     return (
         <div
             {...rest}
-            className={cn('flex grow flex-col items-center justify-center space-y-9 pb-12 pt-[15vh]', className)}
+            className={cn('flex grow flex-col items-center justify-start space-y-9 pb-12 pt-[12vh]', className)}
         >
             {/* Fallback illustration is a static app-served asset, no CDN optimization needed. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
