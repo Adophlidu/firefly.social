@@ -401,13 +401,22 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
     const sessionActionsRef = useRef(sessionActions);
     sessionActionsRef.current = sessionActions;
 
+    // Only the blank `/chat` page needs this: from a thread, share or library
+    // route, the sidebar's Link reaches a different page and remounts the frame.
+    const isResettable = !sessionId && !shareId && !view;
+    const isResettableRef = useRef(isResettable);
+    isResettableRef.current = isResettable;
+
     useEffect(() => {
-        // The sidebar's "Chat" entry can't reach this component's state
-        // directly (it lives outside this tree), so it asks for a reset via
-        // this event when it detects the same replaceState-vs-Next desync
-        // documented above: the address bar shows a session id that Next's
-        // own router never actually navigated to.
-        const listener = () => resetToNewChatRef.current();
+        // The sidebar's "Firefly AI" entry lives outside this tree. A thread
+        // switched in the frame only rewrites the address, and Next's page stays
+        // `/chat`, so a Link to `/chat` would change the address and nothing
+        // else. Cancelling the event tells the sidebar this frame reset itself.
+        const listener = (event: Event) => {
+            if (!isResettableRef.current) return;
+            event.preventDefault();
+            resetToNewChatRef.current();
+        };
         window.addEventListener('firefly-chat-reset', listener);
         return () => window.removeEventListener('firefly-chat-reset', listener);
     }, []);
