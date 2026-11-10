@@ -3363,6 +3363,9 @@ msgstr "Apple ID"
 msgid "Next month"
 msgstr "Next month"
 
+msgid "Secure your account"
+msgstr "Secure your account"
+
 msgid "Worked"
 msgstr "Worked"
 

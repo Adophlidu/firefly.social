@@ -4,7 +4,7 @@ import { Source } from '@dimensiondev/enums';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { Alert, AlertAction, AlertDescription } from '@dimensiondev/ui/Alert';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@dimensiondev/ui/Alert';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -61,6 +61,9 @@ export const AddEmailReminderBanner = memo(function AddEmailReminderBanner({ cla
     return (
         <Alert className={className}>
             <MailIcon />
+            <AlertTitle>
+                <Trans>Secure your account</Trans>
+            </AlertTitle>
             <AlertDescription>
                 <Trans>Add an email address to secure your account and receive important notifications.</Trans>
             </AlertDescription>

@@ -3346,6 +3346,9 @@ msgstr "Apple ID"
 msgid "Next month"
 msgstr "次の月"
 
+msgid "Secure your account"
+msgstr "アカウントを保護"
+
 msgid "Worked"
 msgstr "作業済み"
 

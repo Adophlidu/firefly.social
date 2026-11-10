@@ -105,6 +105,7 @@ import '@dimensiondev/ui/FootballLoading.css';
 
 <Alert>
   <MailIcon />
+  <AlertTitle>Secure your account</AlertTitle>
   <AlertDescription>Add an email address to secure your account…</AlertDescription>
   <AlertAction>
     <ActionButton size="sm">Add email</ActionButton>

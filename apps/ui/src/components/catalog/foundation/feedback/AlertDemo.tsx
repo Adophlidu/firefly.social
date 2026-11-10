@@ -18,6 +18,7 @@ export const AlertDemo = memo(function AlertDemo() {
             </Alert>
             <Alert>
                 <MailIcon />
+                <AlertTitle>Secure your account</AlertTitle>
                 <AlertDescription>
                     Add an email address to secure your account and receive important notifications.
                 </AlertDescription>

@@ -3346,6 +3346,9 @@ msgstr "Apple ID"
 msgid "Next month"
 msgstr "下个月"
 
+msgid "Secure your account"
+msgstr "保护你的账户"
+
 msgid "Worked"
 msgstr "已完成工作"
 
