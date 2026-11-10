@@ -19,7 +19,7 @@ const metadata = {
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    icons: ['/image/firefly-light-avatar.png'],
+    icons: ['/android-chrome-192x192.png'],
 };
 
 const walletIds = IS_MOBILE_DEVICE

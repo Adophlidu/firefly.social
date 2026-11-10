@@ -52,6 +52,25 @@ function Group({ title, description, children }: { title: string; description: s
     );
 }
 
+const RULES = [
+    [
+        'Show the job',
+        'Each picture draws the thing that is missing: a picture frame for a failed image, an inbox for an empty list, a wallet, a bet slip, a muted microphone. No mascot, no scenery.',
+    ],
+    [
+        'One line',
+        'Line illustration with 2px round strokes at the size the product shows it. Corners are rounded. A few plus signs, rings, and dots fill the space; nothing else is decoration.',
+    ],
+    [
+        'Three tones',
+        'Strokes at full ink, details such as text lines at 35%, surfaces at 12%. Dashed outlines mean something that would be there.',
+    ],
+    [
+        'Gray when broken, color at sign-in',
+        'Failed and empty states use one gray, taken from text-third. Inline SVGs use currentColor, so callers tint them with text-third. Only sign-in scenes are in color: the source color, with the source logo.',
+    ],
+] as const;
+
 const SIGN_IN = [
     ['Farcaster', '/ui/placeholders/farcaster-fallback.png'],
     ['Lens', '/ui/placeholders/lens-fallback.png'],
@@ -68,6 +87,18 @@ export default function PlaceholdersPage() {
                 description="Every picture the product shows when an image fails or a screen has nothing to display. Loading is a skeleton or a spinner, not one of these. The file on each card is the source. Copies live in apps/ui/public/placeholders so this page can show them. SVGs that use currentColor are tinted #b1b1b1 in the copy."
             />
 
+            <section className="mb-14">
+                <h2 className="text-lg font-semibold">System</h2>
+                <dl className="mt-5 grid gap-4 md:grid-cols-2">
+                    {RULES.map(([term, detail]) => (
+                        <div key={term} className="rounded-2xl border border-secondaryLine px-4 py-3">
+                            <dt className="font-semibold text-main">{term}</dt>
+                            <dd className="mt-1 text-sm text-second">{detail}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
+
             <Group
                 title="Failed pictures"
                 description="apps/web Image picks one of three files after a URL fails. The default is the wide rectangle. Square is only requested explicitly. apps/wallet Image always uses the square pair unless the caller passes its own fallback URL."
@@ -75,7 +106,7 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Wide rectangle"
                     file="apps/web/public/image/fallback-light.png, fallback-dark.png"
-                    used="Default for apps/web Image: post grids, article images, compose uploads, banners, video thumbnails."
+                    used="Default for apps/web Image: post grids, article images, compose uploads, banners, video thumbnails. The framed picture stays small so it reads as a gap, not as content."
                 >
                     <ThemePair
                         light="/ui/placeholders/fallback-light.png"
@@ -85,7 +116,7 @@ export default function PlaceholdersPage() {
                 </Card>
                 <Card
                     title="Square"
-                    file="packages/assets/img-fallback-light.png, img-fallback-dark.png"
+                    file="packages/assets/img-fallback-light.png, img-fallback-dark.png (apps/web/public/image keeps the same pair)"
                     used='apps/web Image fallback="square" (a sport logo URL that fails). Also the default failed image in apps/wallet Image.'
                 >
                     <ThemePair
@@ -121,7 +152,7 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Wallet bet image"
                     file="packages/assets/bet-image-fallback.svg"
-                    used="Passed as the fallback URL for bet position, history, and settle images in apps/wallet."
+                    used="Passed as the fallback URL for bet position, history, and settle images in apps/wallet. The square picture on its light ground, since an img URL cannot follow the theme."
                 >
                     <Still
                         src="/ui/placeholders/bet-image-fallback.svg"
@@ -133,13 +164,13 @@ export default function PlaceholdersPage() {
 
             <Group
                 title="Avatars"
-                description="A missing profile picture uses the firefly circle. Stamp identicons in edit-profile are swapped for a separate drawing of the same character. A token or a team with no logo keeps a letter."
+                description="A missing profile picture is a neutral person on a gray disc. Stamp identicons in edit-profile are swapped for the same drawing. A token or a team with no logo keeps a letter."
             >
                 <Card
                     title="Profile avatar"
                     file="apps/web/public/image/firefly-light-avatar.png, firefly-dark-avatar.png"
                     used={
-                        'Avatar, TraderAvatar, Image fallback="avatar", and the Open Graph fallback. Also AppKit\'s icon.'
+                        'Avatar, TraderAvatar, Image fallback="avatar", and the Open Graph fallback. AppKit uses the app icon, not this file.'
                     }
                 >
                     <ThemePair
@@ -151,7 +182,7 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Edit-profile stamp"
                     file="packages/assets/firefly-avatar-fallback.svg"
-                    used="EditProfileAvatar, when the saved picture is a stamp.fyi identicon."
+                    used="EditProfileAvatar, when the saved picture is a stamp.fyi identicon. The same person as the profile avatar, painted with --color-third on --color-light-bg."
                 >
                     <Still
                         src="/ui/placeholders/firefly-avatar-fallback.svg"
@@ -173,7 +204,7 @@ export default function PlaceholdersPage() {
 
             <Group
                 title="Empty, missing, and broken screens"
-                description="Lists with nothing to show use the ghost, unless the caller passes its own icon. A few screens use a different drawing for the same kind of moment."
+                description="Lists with nothing to show use the empty inbox (ghost.svg), unless the caller passes its own icon. A few screens use a different drawing for the same kind of moment."
             >
                 <Card
                     title="Empty list"
@@ -192,7 +223,7 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Anonymous composer"
                     file="apps/web/public/image/ghost-light.png, ghost-dark.png"
-                    used="ComposeUI background, centered at 80px, while the draft is anonymous."
+                    used="ComposeUI background, centered at 80px, while the draft is anonymous. An incognito hat and glasses, faint enough to sit under text."
                 >
                     <ThemePair
                         light="/ui/placeholders/ghost-light.png"
@@ -203,14 +234,14 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Wallet empty list"
                     file="apps/wallet/src/assets/firefly-wallet/no-data.svg"
-                    used="Passed as the NoResultsFallback icon for wallet send, deposit, and token lists. 88px."
+                    used="Passed as the NoResultsFallback icon for wallet send, deposit, and token lists. 88px, text-third."
                 >
                     <Still src="/ui/placeholders/wallet-no-data.svg" alt="Wallet empty" className="size-[88px]" />
                 </Card>
                 <Card
                     title="Swap history"
                     file="packages/assets/swap-empty.svg"
-                    used="SwapTimeline, as the NoResultsFallback icon when the signed-in history is empty."
+                    used="SwapTimeline, as the NoResultsFallback icon when the signed-in history is empty. 134×144, text-third."
                 >
                     <Still src="/ui/placeholders/swap-empty.svg" alt="Swap empty" className="h-[108px] w-[100px]" />
                 </Card>
@@ -224,7 +255,7 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Page error"
                     file="packages/assets/radar.png"
-                    used="apps/web NotFoundView and ErrorHandler, and apps/wallet BaseNotFound. 200×106."
+                    used="apps/web NotFoundView and ErrorHandler, and apps/wallet BaseNotFound. 200×106. A blank browser window under a magnifier. One file for both themes: gray ink, translucent secondary tones. The same file sits in packages/assets."
                 >
                     <Still src="/ui/placeholders/radar.png" alt="Radar" className="h-[106px] w-[200px]" />
                 </Card>
@@ -232,7 +263,7 @@ export default function PlaceholdersPage() {
 
             <Group
                 title="Signed out"
-                description="NotLoginFallback picks the picture from the source. Farcaster, Lens, X, Wallet, and Bluesky each have their own. Article, DAOs, Prediction, Posts, Notifications, Swap, and Tokens share the Firefly scene. The button color still follows the source."
+                description="NotLoginFallback picks the picture from the source. Every source gets the same drawing: a profile card waiting to be connected, with the source logo on its corner. Only the color and the logo change. X and Wallet use gray because their button is black or white. Article, DAOs, Prediction, Posts, Notifications, Swap, and Tokens share the wider Firefly scene, where a post card and a chart card sit beside the profile."
             >
                 <Card
                     title="Per-network sign-in"
@@ -261,33 +292,10 @@ export default function PlaceholdersPage() {
                 </Card>
             </Group>
 
-            <Group
-                title="Not referenced"
-                description="These files are in the repo and nothing imports them. Listed so a redesign can keep or drop them on purpose."
-            >
-                <Card
-                    title="Polymarket fallback"
-                    file="apps/web/public/image/polymarket-fallback-image.png"
-                    used="No imports. Prediction events draw the gray box above instead."
-                >
-                    <Still
-                        src="/ui/placeholders/polymarket-fallback-image.png"
-                        alt="Unused Polymarket fallback"
-                        className="size-16 object-contain"
-                    />
-                </Card>
-                <Card
-                    title="NFT collection fallback"
-                    file="apps/web/public/image/nft-collection-fallback.webp"
-                    used="No imports."
-                >
-                    <Still
-                        src="/ui/placeholders/nft-collection-fallback.webp"
-                        alt="Unused NFT collection fallback"
-                        className="max-h-36 max-w-full object-contain"
-                    />
-                </Card>
-            </Group>
+            <p className="max-w-3xl text-sm text-second">
+                apps/web/public/image/polymarket-fallback-image.png and nft-collection-fallback.webp were removed in the
+                redesign. Nothing imported them, and a failed prediction or NFT image already uses the pictures above.
+            </p>
         </main>
     );
 }

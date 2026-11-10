@@ -95,7 +95,7 @@ export function ListInPage<T = unknown, C = unknown>({
     if (showNoResults)
         return (
             <NoResultsFallback
-                icon={<NoDataIllustration className="size-[88px]" />}
+                icon={<NoDataIllustration className="size-[88px] text-third" />}
                 message={
                     <div className="mt-10">
                         <Trans>There is no data available for display.</Trans>

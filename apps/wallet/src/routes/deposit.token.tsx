@@ -58,7 +58,7 @@ function DepositTokenPage() {
                     />
                 ) : (
                     <NoResultsFallback
-                        icon={<NoDataIllustration className="size-[88px]" />}
+                        icon={<NoDataIllustration className="size-[88px] text-third" />}
                         className="mt-8"
                         message={<Trans>No tokens available</Trans>}
                     />

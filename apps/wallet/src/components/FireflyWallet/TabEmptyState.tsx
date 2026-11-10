@@ -15,7 +15,7 @@ export const TabEmptyState = memo(function TabEmptyState({ message, className }:
     return (
         <NoResultsFallback
             size="sm"
-            icon={<NoDataIllustration className="size-[88px]" />}
+            icon={<NoDataIllustration className="size-[88px] text-third" />}
             message={message ?? <Trans>No data</Trans>}
             messageClassName="mt-0 text-small uppercase leading-5"
             className={cn('w-full gap-2 px-4 pb-16 pt-20', className)}

@@ -96,7 +96,7 @@ export const DepositTokenList = memo(function DepositTokenList({
                     ))
                 ) : (
                     <NoResultsFallback
-                        icon={<NoDataIllustration className="size-[88px]" />}
+                        icon={<NoDataIllustration className="size-[88px] text-third" />}
                         className="mt-8"
                         message={<Trans>No tokens found</Trans>}
                     />
