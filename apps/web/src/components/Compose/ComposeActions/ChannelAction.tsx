@@ -1,8 +1,8 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { cn } from '@dimensiondev/utils/cn';
 import { memo, useRef, useState } from 'react';
 
@@ -70,9 +70,9 @@ export const ChooseChannelAction = memo(function ChooseChannelAction({
             >
                 {renderButtonContent(open)}
             </ClickableButton>
-            <PopoverModal open={open} onClose={() => setOpen(false)}>
+            <BottomSheet open={open} onClose={() => setOpen(false)}>
                 <ChannelSearchPanel source={source} onSelected={() => setOpen(false)} className="md:max-h-[192px]" />
-            </PopoverModal>
+            </BottomSheet>
         </div>
     );
 });

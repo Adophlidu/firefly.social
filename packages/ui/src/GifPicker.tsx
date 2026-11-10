@@ -3,6 +3,7 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { type ClickOutsideRef, toClickOutsideRefs, useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import {
@@ -20,7 +21,6 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { Popover } from '@dimensiondev/ui/Popover';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -383,7 +383,7 @@ function GifPickerInner<T>({
     }
 
     return (
-        <Popover
+        <BottomSheet
             open={open}
             enableOverflow={false}
             dialogPanelClassName="!inset-x-3 !bottom-2 !p-0 !pt-8"
@@ -393,7 +393,7 @@ function GifPickerInner<T>({
                 <ModalTitle title={resolvedTitle} onClose={onClose} />
                 {content}
             </div>
-        </Popover>
+        </BottomSheet>
     );
 }
 

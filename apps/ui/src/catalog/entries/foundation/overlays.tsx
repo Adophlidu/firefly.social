@@ -8,6 +8,7 @@ import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { Menu, MenuItem } from '@headlessui/react';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { BottomSheetDemo } from '#/components/catalog/foundation/overlays/BottomSheetDemo.js';
 import { ComposeErrorHoverDemo } from '#/components/catalog/foundation/overlays/ComposeErrorHoverDemo.js';
 import { EnsListHoverDemo } from '#/components/catalog/foundation/overlays/EnsListHoverDemo.js';
 import {
@@ -24,7 +25,6 @@ import { ModalDemo } from '#/components/catalog/foundation/overlays/ModalDemo.js
 import { ModalTitleDemo } from '#/components/catalog/foundation/overlays/ModalTitleDemo.js';
 import { MoreActionMenuDemo } from '#/components/catalog/foundation/overlays/MoreActionMenuDemo.js';
 import { PerpsMarketHoverDemo } from '#/components/catalog/foundation/overlays/PerpsMarketHoverDemo.js';
-import { PopoverDemo } from '#/components/catalog/foundation/overlays/PopoverDemo.js';
 import { TextOverflowTooltipDemo } from '#/components/catalog/foundation/overlays/TextOverflowTooltipDemo.js';
 import { TokenSecurityHoverDemo } from '#/components/catalog/foundation/overlays/TokenSecurityHoverDemo.js';
 import { TooltipDemo } from '#/components/catalog/foundation/overlays/TooltipDemo.js';
@@ -103,21 +103,21 @@ export const overlaysCategory: CatalogCategory = {
             ],
         },
         {
-            slug: 'popover',
-            title: 'Popover',
+            slug: 'bottom-sheet',
+            title: 'Bottom Sheet',
             description:
-                'Live @dimensiondev/ui/Popover — bottom sheet with a drag handle and scrollable body. Click to open, since Popover renders a real headlessui Dialog.',
+                'Live @dimensiondev/ui/BottomSheet — bottom sheet with a drag handle and scrollable body, the mobile counterpart of Modal. Click to open, since BottomSheet renders a real headlessui Dialog.',
             examples: [
                 {
-                    render: <PopoverDemo />,
-                    usage: `import { Popover } from '@dimensiondev/ui/Popover';
+                    render: <BottomSheetDemo />,
+                    usage: `import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 
-<Popover open={open} onClose={onClose}>
+<BottomSheet open={open} onClose={onClose}>
   <div className="flex flex-col gap-2 p-2 pt-4 text-sm">
     <p className="font-medium">Select an option</p>
     <p className="text-second">Sheet content scrolls independently of the page.</p>
   </div>
-</Popover>`,
+</BottomSheet>`,
                 },
             ],
         },

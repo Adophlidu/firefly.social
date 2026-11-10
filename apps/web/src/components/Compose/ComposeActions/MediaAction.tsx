@@ -3,8 +3,8 @@
 import { FileMimeType } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { Popover } from '@headlessui/react';
@@ -64,9 +64,9 @@ export const MediaAction = memo(function MediaAction() {
             <Tooltip content={tooltip} placement="top" disabled={mediaDisabled}>
                 <ClickableButton onClick={() => setOpen(true)}>{icon}</ClickableButton>
             </Tooltip>
-            <PopoverModal open={open} onClose={() => setOpen(false)}>
+            <BottomSheet open={open} onClose={() => setOpen(false)}>
                 {!mediaDisabled ? <Media close={() => setOpen(false)} /> : null}
-            </PopoverModal>
+            </BottomSheet>
         </>
     );
 });

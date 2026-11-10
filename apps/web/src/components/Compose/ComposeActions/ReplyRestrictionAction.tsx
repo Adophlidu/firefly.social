@@ -2,8 +2,8 @@ import { ENABLED_REPLY_SETTINGS_POST_SOURCES } from '@dimensiondev/constants/com
 import { RestrictionType } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
 import { cn } from '@dimensiondev/utils/cn';
 import { memo, useRef, useState } from 'react';
@@ -86,9 +86,9 @@ export const ReplyRestrictionAction = memo(function ReplyRestrictionAction({
             >
                 {renderButtonContent(open)}
             </ClickableButton>
-            <PopoverModal open={open} onClose={() => setOpen(false)}>
+            <BottomSheet open={open} onClose={() => setOpen(false)}>
                 <ReplyRestriction restriction={restriction} setRestriction={updateRestriction} />
-            </PopoverModal>
+            </BottomSheet>
         </div>
     );
 });

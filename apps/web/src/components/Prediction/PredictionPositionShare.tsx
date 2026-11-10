@@ -2,9 +2,9 @@
 
 import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { Popover } from '@dimensiondev/ui/Popover';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -66,7 +66,7 @@ export const PredictionPositionShareSheet = memo(function PredictionPositionShar
     const { isPosting, postWithImage } = usePolymarketShareImageActions(payload);
 
     return (
-        <Popover open={open} onClose={onClose}>
+        <BottomSheet open={open} onClose={onClose}>
             <div className="flex flex-col gap-1">
                 <button
                     type="button"
@@ -95,6 +95,6 @@ export const PredictionPositionShareSheet = memo(function PredictionPositionShar
                     </span>
                 </button>
             </div>
-        </Popover>
+        </BottomSheet>
     );
 });

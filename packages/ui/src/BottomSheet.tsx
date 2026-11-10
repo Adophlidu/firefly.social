@@ -5,7 +5,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Dialog, Transition } from '@headlessui/react';
 import { Fragment, type ReactNode } from 'react';
 
-export interface PopoverProps {
+export interface BottomSheetProps {
     open: boolean;
     children?: ReactNode;
     onClose?: () => void;
@@ -15,7 +15,7 @@ export interface PopoverProps {
     hiddenTopLine?: boolean;
 }
 
-export function Popover({
+export function BottomSheet({
     open,
     children,
     onClose,
@@ -23,7 +23,7 @@ export function Popover({
     enableOverflow = true,
     dialogPanelClassName,
     hiddenTopLine = false,
-}: PopoverProps) {
+}: BottomSheetProps) {
     const { setRef } = useDisableScrollPassive();
 
     return (

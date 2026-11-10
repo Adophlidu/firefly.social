@@ -1,6 +1,6 @@
 'use client';
 
-import { Popover } from '@dimensiondev/ui/Popover';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { useRef, useState } from 'react';
 
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
@@ -35,13 +35,13 @@ export function DraggablePopover({ ref }: Props) {
     if (!props) return null;
 
     return (
-        <Popover
+        <BottomSheet
             open={open}
             enableBackdrop={props.backdrop}
             onClose={() => dispatch?.close()}
             enableOverflow={props.enableOverflow}
         >
             {props.content}
-        </Popover>
+        </BottomSheet>
     );
 }

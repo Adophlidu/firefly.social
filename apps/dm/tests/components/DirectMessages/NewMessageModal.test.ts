@@ -19,7 +19,7 @@ vi.mock('@dimensiondev/ui/Modal', () => ({
 }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('@dimensiondev/ui/ModalTitle', () => ({ ModalTitle: () => null }));
-vi.mock('@dimensiondev/ui/Popover', () => ({ Popover: ({ children }: { children: ReactNode }) => children }));
+vi.mock('@dimensiondev/ui/BottomSheet', () => ({ BottomSheet: ({ children }: { children: ReactNode }) => children }));
 vi.mock('@dimensiondev/ui/VirtualList', () => ({
     VirtualList: ({
         atBottomStateChange,

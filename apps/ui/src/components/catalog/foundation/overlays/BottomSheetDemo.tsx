@@ -1,9 +1,9 @@
 'use client';
 
-import { Popover } from '@dimensiondev/ui/Popover';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { memo, useState } from 'react';
 
-export const PopoverDemo = memo(function PopoverDemo() {
+export const BottomSheetDemo = memo(function BottomSheetDemo() {
     const [open, setOpen] = useState(false);
     return (
         <>
@@ -14,12 +14,12 @@ export const PopoverDemo = memo(function PopoverDemo() {
             >
                 Open
             </button>
-            <Popover open={open} onClose={() => setOpen(false)}>
+            <BottomSheet open={open} onClose={() => setOpen(false)}>
                 <div className="flex flex-col gap-2 p-2 pt-4 text-sm">
                     <p className="font-medium">Select an option</p>
                     <p className="text-second">Sheet content scrolls independently of the page.</p>
                 </div>
-            </Popover>
+            </BottomSheet>
         </>
     );
 });

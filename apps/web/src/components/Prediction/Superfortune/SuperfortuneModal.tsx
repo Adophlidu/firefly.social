@@ -4,10 +4,10 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
-import { Popover } from '@dimensiondev/ui/Popover';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -160,11 +160,11 @@ export const SuperfortuneModal = memo(function SuperfortuneModal({ onClose, ...r
     }
 
     return (
-        <Popover open={rest.open} onClose={onClose} enableOverflow={false} dialogPanelClassName="!p-0">
+        <BottomSheet open={rest.open} onClose={onClose} enableOverflow={false} dialogPanelClassName="!p-0">
             <ModalTitle title={<Trans>Sign Decoded</Trans>} enableClose onClose={onClose} />
             <div className="px-6 pb-6">
                 <SuperfortuneBody {...rest} compact />
             </div>
-        </Popover>
+        </BottomSheet>
     );
 });

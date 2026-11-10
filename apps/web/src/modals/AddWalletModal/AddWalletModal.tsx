@@ -1,8 +1,8 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { Popover } from '@dimensiondev/ui/Popover';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useState } from 'react';
 
@@ -38,7 +38,7 @@ export function AddWalletModal({ ref }: Props) {
 
     if (!isMedium) {
         return (
-            <Popover open={open} onClose={closeModal}>
+            <BottomSheet open={open} onClose={closeModal}>
                 {mounted ? (
                     <SelectNetworkModalContent
                         onConfirm={(result) => dispatch?.close({ response: result })}
@@ -46,7 +46,7 @@ export function AddWalletModal({ ref }: Props) {
                         connections={connections}
                     />
                 ) : null}
-            </Popover>
+            </BottomSheet>
         );
     }
 

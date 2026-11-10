@@ -3,8 +3,8 @@
 import { SORTED_SOCIAL_SOURCES, SUPPORTED_ANONYMOUS_POST_SOURCES } from '@dimensiondev/constants/computed';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useRef, useState } from 'react';
@@ -88,9 +88,9 @@ export const PlatformAction = memo(function PlatformAction({ hasError, expanded,
             >
                 {renderButtonContent(open)}
             </ClickableButton>
-            <PopoverModal open={open} onClose={() => setOpen(false)}>
+            <BottomSheet open={open} onClose={() => setOpen(false)}>
                 <PostBy />
-            </PopoverModal>
+            </BottomSheet>
         </div>
     );
 });

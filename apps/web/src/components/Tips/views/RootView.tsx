@@ -1,9 +1,9 @@
 'use client';
 
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
-import { Popover } from '@dimensiondev/ui/Popover';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
@@ -73,7 +73,7 @@ export function RootView() {
     }
 
     return (
-        <Popover open={open} onClose={onClose} dialogPanelClassName="!pt-5">
+        <BottomSheet open={open} onClose={onClose} dialogPanelClassName="!pt-5">
             <ModalTitle
                 title={title}
                 enableClose={!showBack}
@@ -83,6 +83,6 @@ export function RootView() {
                 className="px-1 pb-4 pt-2"
             />
             <div className="px-3 pb-3 text-medium text-lightMain">{content}</div>
-        </Popover>
+        </BottomSheet>
     );
 }

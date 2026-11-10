@@ -1,6 +1,6 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { Popover } from '@dimensiondev/ui/Popover';
 import { type Ref, useCallback, useState } from 'react';
 
 import { IS_IOS } from '#/constants/browser.js';
@@ -36,10 +36,10 @@ export function PasswordModal({ ref }: Props) {
     }
 
     return (
-        <Popover open={open} onClose={onClose} dialogPanelClassName="!p-0">
+        <BottomSheet open={open} onClose={onClose} dialogPanelClassName="!p-0">
             <div>
                 <PasswordModalContent {...props} onClose={onClose} />
             </div>
-        </Popover>
+        </BottomSheet>
     );
 }

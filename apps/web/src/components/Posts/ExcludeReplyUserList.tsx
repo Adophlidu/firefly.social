@@ -3,9 +3,9 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Avatar } from '@dimensiondev/ui/Avatar';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { cn } from '@dimensiondev/utils/cn';
 import { Popover } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -117,9 +117,9 @@ export const ExcludeReplyUserListModal = memo(function ExcludeReplyUserListModal
     return (
         <>
             {children}
-            <PopoverModal open={open} onClose={onClose}>
+            <BottomSheet open={open} onClose={onClose}>
                 <ExcludeReplyUserList {...props} />
-            </PopoverModal>
+            </BottomSheet>
         </>
     );
 });

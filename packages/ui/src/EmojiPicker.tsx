@@ -4,9 +4,9 @@ import '#/Tooltip.css';
 
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useStateStable } from '@dimensiondev/hooks/useStateStable';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { EmojiPickerPlaceholder } from '@dimensiondev/ui/EmojiPickerPlaceholder';
-import { Popover } from '@dimensiondev/ui/Popover';
 import TippyComponent, { type TippyProps } from '@tippyjs/react';
 import type { PickerProps, Theme } from 'emoji-picker-react';
 import {
@@ -100,9 +100,9 @@ export const EmojiPicker = memo(function EmojiPicker({
             >
                 {children}
             </ClickableButton>
-            <Popover open={open} onClose={() => setOpen(false)} dialogPanelClassName="!bg-[#222222]">
+            <BottomSheet open={open} onClose={() => setOpen(false)} dialogPanelClassName="!bg-[#222222]">
                 {picker}
-            </Popover>
+            </BottomSheet>
         </>
     );
 });

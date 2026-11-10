@@ -2,12 +2,12 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
-import { Popover } from '@dimensiondev/ui/Popover';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
@@ -279,7 +279,7 @@ export const NewMessageModal = memo(function NewMessageModal({
     }
 
     return (
-        <Popover
+        <BottomSheet
             open={open}
             enableOverflow={false}
             dialogPanelClassName="!inset-x-3 !bottom-2 !p-0 !pt-8"
@@ -289,6 +289,6 @@ export const NewMessageModal = memo(function NewMessageModal({
                 <ModalTitle title={<Trans>New message</Trans>} onClose={onClose} />
                 {content}
             </div>
-        </Popover>
+        </BottomSheet>
     );
 });

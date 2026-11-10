@@ -1,7 +1,7 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { Popover } from '@dimensiondev/ui/Popover';
 import { cn } from '@dimensiondev/utils/cn';
 import { type Ref, useState } from 'react';
 
@@ -79,7 +79,7 @@ export function ShareImageModal({ ref }: Props) {
     }
 
     return (
-        <Popover open={open} onClose={onClose} enableOverflow={false} dialogPanelClassName="!p-0">
+        <BottomSheet open={open} onClose={onClose} enableOverflow={false} dialogPanelClassName="!p-0">
             <ShareImageModalContent
                 imageUrl={props.imageUrl}
                 aspectRatio={props.aspectRatio}
@@ -88,6 +88,6 @@ export function ShareImageModal({ ref }: Props) {
                 onPost={props.onPost}
                 onClose={onClose}
             />
-        </Popover>
+        </BottomSheet>
     );
 }
