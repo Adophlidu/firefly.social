@@ -78,8 +78,8 @@ const CONSTRUCTION = [
         body: 'Objects 48px and larger: 8. Objects 16–47px: 6. Text lines and buttons: fully round. Coins and buttons can be circles.',
     },
     {
-        title: 'Decoration slots',
-        body: 'At most three decorations, only in the four corner slots: top-left (20, 24), top-right (140, 24), bottom-left (20, 104), bottom-right (140, 104). Use a plus (8px), a ring (Ø6) or a dot (Ø4) at the decoration tone. Spots use plus top-left, ring top-right, dot bottom-right.',
+        title: 'Decorations',
+        body: 'Two to four marks at the decoration tone, placed in the empty space the drawing leaves: 4px clear of the art, 8px inside the canvas edge. Pluses are 8 or 10px, rings Ø6 or Ø8, dots Ø3, Ø4 or Ø5. Mix sizes within a picture, and give each picture its own layout so no two drawings share one.',
     },
     {
         title: 'Dashed means missing',
@@ -141,7 +141,7 @@ const ADDING = [
     'Check the Placeholders page first. A new screen with the same job reuses the existing drawing.',
     'Pick the kind. Most new drawings are spots.',
     'Name the object for the job, then pick its keyline shape.',
-    'Draw it on the 160×128 canvas: 2px round strokes, the four tones, the radius rules, decorations only in the corner slots.',
+    'Draw it on the 160×128 canvas: 2px round strokes, the four tones, the radius rules, decorations in the drawing’s own empty space.',
     'Export inline SVG with currentColor and non-scaling strokes. Only export PNG when the caller needs a URL.',
     'Put it in packages/assets (or the app’s own assets if one app owns it), add the catalog copy to apps/ui/public/placeholders, and add a card to the Placeholders page.',
     'Check it at lg, md and sm next to the other spots, in both themes.',
@@ -149,10 +149,9 @@ const ADDING = [
 
 const MARGIN_STROKE = 'var(--color-line2)';
 const KEYLINE_STROKE = 'rgb(var(--color-firefly-brand-rgb))';
-const SLOT_STROKE = 'rgb(var(--color-danger))';
 
 /** The spot canvas guides, drawn over an illustration in the same 160×128 space. */
-function SpotGuides({ showShapes = false, showSlots = false }: { showShapes?: boolean; showSlots?: boolean }) {
+function SpotGuides({ showShapes = false }: { showShapes?: boolean }) {
     return (
         <svg viewBox="0 0 160 128" className="pointer-events-none absolute inset-0 size-full" aria-hidden>
             <rect
@@ -183,25 +182,6 @@ function SpotGuides({ showShapes = false, showSlots = false }: { showShapes?: bo
                     <rect x="44" y="16" width="72" height="96" vectorEffect="non-scaling-stroke" />
                 </g>
             ) : null}
-            {showSlots
-                ? [
-                      [20, 24],
-                      [140, 24],
-                      [20, 104],
-                      [140, 104],
-                  ].map(([x, y]) => (
-                      <circle
-                          key={`${x}-${y}`}
-                          cx={x}
-                          cy={y}
-                          r="6"
-                          fill="none"
-                          stroke={SLOT_STROKE}
-                          strokeOpacity="0.5"
-                          vectorEffect="non-scaling-stroke"
-                      />
-                  ))
-                : null}
         </svg>
     );
 }
@@ -324,11 +304,11 @@ export default function IllustrationPage() {
                     </div>
                     <div className="flex flex-col items-center gap-2 md:w-1/2">
                         <div className="relative h-64 w-80 rounded-lg bg-primaryBottom">
-                            <SpotGuides showShapes showSlots />
+                            <SpotGuides showShapes />
                         </div>
                         <p className="max-w-80 text-center text-micro text-third">
                             Dashed: the 16px margin. Solid: the 96×96 keyline box, with the four keyline shapes inside
-                            it. Red rings: the decoration slots.
+                            it.
                         </p>
                     </div>
                 </div>
