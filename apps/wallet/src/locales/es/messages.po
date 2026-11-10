@@ -19,6 +19,9 @@ msgstr "Interacción fallida"
 msgid "Copy to clipboard"
 msgstr "Copiar al portapapeles"
 
+msgid "Waiting for the transaction to confirm..."
+msgstr "Esperando la confirmación de la transacción..."
+
 msgid "Close all positions"
 msgstr "Cerrar todas las posiciones"
 
@@ -64,6 +67,9 @@ msgstr "Disponible: {availableText} {0}"
 
 msgid "Show assets < 1 USD"
 msgstr "Mostrar activos menores a 1 USD"
+
+msgid "Updating your balance..."
+msgstr "Actualizando su saldo..."
 
 msgid "Minimum order value is {minimumOrderValue} USDC."
 msgstr "El valor mínimo de la orden es de {minimumOrderValue} USDC."
@@ -429,6 +435,9 @@ msgstr "Predice mercados en Polymarket"
 msgid "Your withdrawal is arriving later than usual."
 msgstr "Tu retiro está tardando más de lo habitual."
 
+msgid "Waiting for the funds to arrive in your Firefly wallet..."
+msgstr "Esperando a que los fondos lleguen a su billetera Firefly..."
+
 msgid "Price"
 msgstr "Precio"
 
@@ -464,6 +473,9 @@ msgstr "La orden caduca a la próxima medianoche ET ({dayEtDateText} ET)."
 
 msgid "with"
 msgstr "con"
+
+msgid "Submitting your withdrawal..."
+msgstr "Enviando su retiro..."
 
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0}"
@@ -847,6 +859,9 @@ msgstr "Monto"
 
 msgid "Data"
 msgstr "Datos"
+
+msgid "Checking the amount that arrived..."
+msgstr "Comprobando el importe recibido..."
 
 msgid "Claim"
 msgstr "Reclamar"
@@ -1270,6 +1285,9 @@ msgstr "Todos"
 
 msgid "Search symbol or contract"
 msgstr "Buscar símbolo o contrato"
+
+msgid "Confirm the signature request to continue..."
+msgstr "Confirme la solicitud de firma para continuar..."
 
 msgid "Not supported for Tokenized Stocks"
 msgstr "No compatible con acciones tokenizadas"
@@ -1711,6 +1729,9 @@ msgstr "El PIN es demasiado débil. Evite dígitos repetidos."
 msgid "on {0}"
 msgstr "en {0}"
 
+msgid "Preparing your deposit..."
+msgstr "Preparando su depósito..."
+
 msgid "Estimated received"
 msgstr "Importe estimado a recibir"
 
@@ -1951,6 +1972,9 @@ msgstr "Aumentar precio límite"
 
 msgid "Switch between USD and token amount"
 msgstr "Alternar entre USD y tokens"
+
+msgid "Preparing your withdrawal..."
+msgstr "Preparando su retiro..."
 
 msgid "Fiat On-Ramp"
 msgstr "Depósito fiduciario"

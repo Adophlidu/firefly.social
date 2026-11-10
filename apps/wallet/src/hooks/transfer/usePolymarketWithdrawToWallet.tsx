@@ -15,6 +15,7 @@ import {
 } from '#/helpers/enqueueMessage.js';
 import { optimisticSubtractBalance } from '#/helpers/polymarketBalanceCache.js';
 import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
+import type { TransferProgressReporter } from '#/helpers/transfer/progress.js';
 import { waitForPolymarketWithdraw } from '#/helpers/waitForPolymarketWithdraw.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { getPolymarketProfileListQueryOptions } from '#/queries/firefly/getPolymarketProfileListQueryOptions.js';
@@ -45,6 +46,8 @@ interface Options {
     successPath?: string;
     /** Leg A of a composite stays quiet: no toasts, no navigation — the executor owns the outcome. */
     compositeLegA?: boolean;
+    /** The Transfer page reports each phase on its own toast; without it the hook toasts as before. */
+    onProgress?: TransferProgressReporter;
 }
 
 /**
@@ -60,6 +63,7 @@ export function usePolymarketWithdrawToWallet({
     onSettled,
     successPath,
     compositeLegA = false,
+    onProgress,
 }: Options) {
     const queryClient = useQueryClient();
     const comeback = useComeback(successPath ?? '/bet');
@@ -75,7 +79,7 @@ export function usePolymarketWithdrawToWallet({
             if (!proxyAddress) throw new Error('Polymarket account not ready');
             if (!receiverAddress) throw new Error('Embedded wallet not ready');
 
-            if (!compositeLegA) {
+            if (!compositeLegA && !onProgress) {
                 enqueueLoadingMessage(<Trans>Withdrawing funds to your Firefly wallet...</Trans>, {
                     toastId,
                     dismissible: true,
@@ -91,10 +95,12 @@ export function usePolymarketWithdrawToWallet({
                 await switchEvmConnectorChain(connector, targetToken.chainId).catch(() => {});
             }
             const originalMessage = 'polymarket withdraw';
+            onProgress?.('signing');
             const signature = await mutateAsync({
                 message: originalMessage,
                 connector,
             });
+            onProgress?.('submitting');
             const { hash, isDepositAddress } = await getFireflyEndpoint().polymarketWithdraw(
                 parsedAmount.toString(),
                 targetToken.id,
@@ -103,6 +109,7 @@ export function usePolymarketWithdrawToWallet({
                 signature,
             );
 
+            onProgress?.('bridging');
             const status = await waitForPolymarketWithdraw(hash, targetToken.chainId !== polygon.id, isDepositAddress);
             if (!status) {
                 throw new Error('Failed to confirm withdraw status from Firefly');
@@ -119,6 +126,7 @@ export function usePolymarketWithdrawToWallet({
         async onSuccess() {
             store.set(showEmbeddedWalletUIAtom, true);
             optimisticSubtractBalance(queryClient, proxyAddress!, amount);
+            onProgress?.('settling');
             const profileQuery = getPolymarketProfileListQueryOptions(proxyAddress!, true);
 
             await Promise.allSettled([
@@ -133,7 +141,8 @@ export function usePolymarketWithdrawToWallet({
                     queryKey: ['multi-chain-token'],
                 }),
             ]);
-            closeSnackbar(toastId);
+            // A Transfer's leg A leaves the toast up: the executor moves it on to the deposit.
+            if (!(compositeLegA && onProgress)) closeSnackbar(toastId);
             if (compositeLegA) return;
             enqueueSuccessMessage(<Trans>Your funds have been withdrawn to your Firefly wallet.</Trans>);
             comeback();

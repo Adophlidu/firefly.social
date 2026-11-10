@@ -42,7 +42,7 @@ vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
 vi.mock('#/store/embeddedWallets.js', () => ({ showEmbeddedWalletUIAtom: {} }));
 vi.mock('#/store/index.js', () => ({ store: { set: vi.fn() } }));
 
-function runDepositSuccess(options?: { successPath?: string }) {
+function runDepositSuccess(options?: { successPath?: string; onProgress?: (phase: string) => void }) {
     const mutation = useDepositToHyperliquid({ amount: '10', toastId: 'toast', ...options }) as unknown as {
         onSuccess(): Promise<void>;
     };
@@ -93,5 +93,13 @@ describe('useDepositToHyperliquid success', () => {
 
         expect(mocks.markDeposited).not.toHaveBeenCalled();
         expect(mocks.publish).toHaveBeenCalledWith('deposit', 'success', { keepWalletOpen: false });
+    });
+
+    it('reports the balance refresh to a Transfer that follows its progress', async () => {
+        const onProgress = vi.fn();
+
+        await runDepositSuccess({ successPath: '/', onProgress });
+
+        expect(onProgress).toHaveBeenCalledWith('settling');
     });
 });

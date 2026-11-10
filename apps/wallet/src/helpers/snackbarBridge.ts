@@ -113,6 +113,11 @@ export function enqueueBridgedSnackbar(message: SnackbarMessage, options: Bridge
     return id;
 }
 
+/** Whether a snackbar owning `toastId` is on screen (an auto-hiding one counts until its timer runs out). */
+export function hasBridgedSnackbar(toastId: string): boolean {
+    return walletToastIds.has(toastId);
+}
+
 /** Dismiss the snackbar owning `toastId`. Unknown ids are ignored, matching the previous toast API. */
 export function closeBridgedSnackbar(toastId: string): void {
     runWithSnackbar((snackbar) => {

@@ -27,6 +27,7 @@ import { capturePerpsWalletEvent } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
 import { clampAmountToDelivered } from '#/helpers/transfer/clampAmountToDelivered.js';
+import type { TransferProgressReporter } from '#/helpers/transfer/progress.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useDepositArbitrumUsdcToHyperliquid } from '#/hooks/perps/useDepositArbitrumUsdcToHyperliquid.js';
 import { useSwapExecuteCore } from '#/hooks/swap/useSwapExecuteCore.js';
@@ -45,6 +46,8 @@ interface Options {
     successPath?: string;
     /** Leg B of a composite skips its success toast and navigation — the executor owns both. */
     compositeLegB?: boolean;
+    /** The Transfer page reports each phase on its own toast; without it the hook toasts as before. */
+    onProgress?: TransferProgressReporter;
 }
 
 interface DepositVariables {
@@ -59,12 +62,13 @@ export function useDepositToHyperliquid({
     onSettled,
     successPath,
     compositeLegB,
+    onProgress,
 }: Options) {
     const comeback = useComeback('/perps');
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { evmAddress, solanaAddress, isPrivyReady } = useEmbeddedWalletAddresses();
-    const { mutateAsync: transferArbUsdc } = useDepositArbitrumUsdcToHyperliquid({ toastId });
+    const { mutateAsync: transferArbUsdc } = useDepositArbitrumUsdcToHyperliquid({ toastId, onProgress });
 
     const walletAddress = !depositToken ? null : isSolanaChain(depositToken.chainId) ? solanaAddress : evmAddress;
     const isSameToken =
@@ -86,6 +90,7 @@ export function useDepositToHyperliquid({
         throwError: true,
         onStepChange: () => {},
         onFromAmountChange: () => {},
+        onSubmitted: onProgress ? () => onProgress('confirming') : undefined,
         onSuccess: async ({ toastId: innerToastId, endpoint, chainId, hash, isCrossChain }) => {
             closeSnackbar(innerToastId);
             await uploadSwapTx(endpoint, chainId, hash, isCrossChain);
@@ -105,6 +110,7 @@ export function useDepositToHyperliquid({
                 }
 
                 if (isSameToken) {
+                    if (compositeLegB) onProgress?.('checking-delivery');
                     // A composite's leg A delivers the typed amount minus the bridge fee,
                     // so leg B deposits what actually arrived, not what was typed (FW-8277).
                     const spendAmount = compositeLegB
@@ -131,6 +137,7 @@ export function useDepositToHyperliquid({
             }),
         async onSuccess() {
             store.set(showEmbeddedWalletUIAtom, true);
+            onProgress?.('settling');
             // The deposit also spends the EOA tokens behind the wallet token lists —
             // refresh them too or the home balances stay stale until a reload (FW-8277).
             await Promise.all([

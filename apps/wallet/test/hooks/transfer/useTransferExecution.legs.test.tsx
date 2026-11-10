@@ -7,12 +7,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 import { FundsNotArrivedError } from '#/constants/error.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS, arbUsdcTokenFallback } from '#/constants/hyperliquid.js';
-import {
-    closeSnackbar,
-    enqueueErrorMessage,
-    enqueueLoadingMessage,
-    enqueueSuccessMessage,
-} from '#/helpers/enqueueMessage.js';
+import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { enqueueTransferProgress } from '#/helpers/transfer/enqueueTransferProgress.js';
 import type { TransferPair } from '#/helpers/transfer/routeMatrix.js';
 import type { PolymarketWithdrawTarget } from '#/hooks/transfer/usePolymarketWithdrawToWallet.js';
 import { type TransferExecutionContext, useTransferExecution } from '#/hooks/transfer/useTransferExecution.js';
@@ -85,6 +81,7 @@ vi.mock('#/helpers/enqueueMessage.js', () => ({
     enqueueLoadingMessage: vi.fn(),
     enqueueSuccessMessage: vi.fn(),
 }));
+vi.mock('#/helpers/transfer/enqueueTransferProgress.js', () => ({ enqueueTransferProgress: vi.fn() }));
 vi.mock('#/hooks/bet/useAddFunds.js', () => ({
     useAddFunds: (options: unknown) => {
         mocks.options.addFunds.push(options);
@@ -113,6 +110,11 @@ vi.mock('#/store/transfer/transferSettings.js', () => ({
 function text(node: unknown): string {
     const props = (node as { props?: { message?: string; id?: string } } | null)?.props;
     return props?.message ?? props?.id ?? String(node);
+}
+
+/** What the progress toast was told so far, as `leg:phase`. */
+function progress(): string[] {
+    return vi.mocked(enqueueTransferProgress).mock.calls.map(([, leg, phase]) => `${leg}:${phase}`);
 }
 
 function texts(fn: unknown): string[] {
@@ -215,6 +217,7 @@ describe('useTransferExecution — hook options per leg', () => {
             toastId: TOAST_ID,
             successPath: '/',
             compositeLegB: false,
+            onProgress: expect.any(Function),
         });
         expect(mocks.options.depositToHyperliquid.at(-1)).toEqual({
             depositToken: FROM_TOKEN,
@@ -222,6 +225,7 @@ describe('useTransferExecution — hook options per leg', () => {
             toastId: TOAST_ID,
             successPath: '/',
             compositeLegB: false,
+            onProgress: expect.any(Function),
         });
     });
 
@@ -262,6 +266,7 @@ describe('useTransferExecution — hook options per leg', () => {
             toastId: TOAST_ID,
             successPath: '/',
             compositeLegA,
+            onProgress: expect.any(Function),
         });
     });
 });
@@ -287,7 +292,11 @@ describe('useTransferExecution — single legs', () => {
             expect(mocks[name].mutateAsync).not.toHaveBeenCalled();
         }
         expect(mocks.navigate).not.toHaveBeenCalled();
-        expect(enqueueLoadingMessage).not.toHaveBeenCalled();
+        expect(progress()).toEqual(['deposit:preparing']);
+        expect(vi.mocked(enqueueTransferProgress).mock.calls[0]?.[0]).toBe(TOAST_ID);
+        expect(vi.mocked(enqueueTransferProgress).mock.invocationCallOrder[0]).toBeLessThan(
+            mocks.addFunds.mutate.mock.invocationCallOrder[0]!,
+        );
         expect(enqueueSuccessMessage).not.toHaveBeenCalled();
         expect(enqueueErrorMessage).not.toHaveBeenCalled();
     });
@@ -327,7 +336,7 @@ describe('useTransferExecution — single legs', () => {
         expect(mocks.polymarketWithdraw.mutate).toHaveBeenCalledWith();
         expect(mocks.polymarketWithdraw.mutateAsync).not.toHaveBeenCalled();
         expect(mocks.navigate).not.toHaveBeenCalled();
-        expect(enqueueLoadingMessage).not.toHaveBeenCalled();
+        expect(progress()).toEqual(['withdraw:preparing']);
         expect(enqueueSuccessMessage).not.toHaveBeenCalled();
         expect(store.set).not.toHaveBeenCalled();
     });
@@ -343,15 +352,11 @@ describe('useTransferExecution — single legs', () => {
                 destinationChainId: ARBITRUM_CHAIN_ID,
                 destinationCurrency: ARBITRUM_USDC_ADDRESS,
                 onDelayed: expect.any(Function),
+                onProgress: expect.any(Function),
             });
             expect(ARBITRUM_CHAIN_ID).toBe(42161);
-            // The same loading toast as the Predictions → Tokens withdraw.
-            expect(texts(enqueueLoadingMessage)).toEqual(['Withdrawing funds to your Firefly wallet...']);
-            expect(vi.mocked(enqueueLoadingMessage).mock.calls[0]?.[1]).toEqual({
-                toastId: TOAST_ID,
-                dismissible: true,
-            });
-            expect(vi.mocked(enqueueLoadingMessage).mock.invocationCallOrder[0]).toBeLessThan(
+            expect(progress()).toEqual(['withdraw:preparing']);
+            expect(vi.mocked(enqueueTransferProgress).mock.invocationCallOrder[0]).toBeLessThan(
                 mocks.perpsWithdraw.mutateAsync.mock.invocationCallOrder[0]!,
             );
             expect(closeSnackbar).toHaveBeenCalledTimes(1);
@@ -378,10 +383,10 @@ describe('useTransferExecution — single legs', () => {
             mocks.perpsWithdraw.mutateAsync.mockRejectedValue(new Error('bridge down'));
             await run({ from: 'perps', to: 'tokens' });
 
-            expect(texts(enqueueLoadingMessage)).toEqual(['Withdrawing funds to your Firefly wallet...']);
+            expect(progress()).toEqual(['withdraw:preparing']);
             expect(closeSnackbar).toHaveBeenCalledTimes(1);
             expect(closeSnackbar).toHaveBeenCalledWith(TOAST_ID);
-            expect(vi.mocked(enqueueLoadingMessage).mock.invocationCallOrder[0]).toBeLessThan(
+            expect(vi.mocked(enqueueTransferProgress).mock.invocationCallOrder[0]).toBeLessThan(
                 vi.mocked(closeSnackbar).mock.invocationCallOrder[0]!,
             );
             expect(texts(enqueueErrorMessage)).toEqual(['Withdrawal failed.']);
@@ -449,14 +454,20 @@ describe('useTransferExecution — Predictions → Perps (composite)', () => {
             toastId: TOAST_ID,
             successPath: '/',
             compositeLegB: true,
+            onProgress: expect.any(Function),
         });
         expect(mocks.polymarketWithdraw.mutateAsync.mock.invocationCallOrder[0]).toBeLessThan(
             mocks.depositToHyperliquid.mutateAsync.mock.invocationCallOrder[0]!,
         );
-        expect(vi.mocked(closeSnackbar).mock.invocationCallOrder[0]).toBeLessThan(
+        // One toast follows both legs: it moves on to the deposit once leg A delivered, without closing.
+        expect(progress()).toEqual(['withdraw:preparing', 'deposit:preparing']);
+        expect(vi.mocked(enqueueTransferProgress).mock.invocationCallOrder[1]).toBeGreaterThan(
+            mocks.polymarketWithdraw.mutateAsync.mock.invocationCallOrder[0]!,
+        );
+        expect(vi.mocked(enqueueTransferProgress).mock.invocationCallOrder[1]).toBeLessThan(
             mocks.depositToHyperliquid.mutateAsync.mock.invocationCallOrder[0]!,
         );
-        expect(closeSnackbar).toHaveBeenCalledWith(TOAST_ID);
+        expect(closeSnackbar).not.toHaveBeenCalled();
         expect(texts(enqueueSuccessMessage)).toEqual(['Transfer completed.']);
         expect(mocks.navigate).toHaveBeenCalledTimes(1);
         expect(mocks.navigate).toHaveBeenCalledWith({ to: '/' });
@@ -554,6 +565,7 @@ describe('useTransferExecution — Perps → Predictions (composite)', () => {
             destinationChainId: ARBITRUM_CHAIN_ID,
             destinationCurrency: ARBITRUM_USDC_ADDRESS,
             onDelayed: expect.any(Function),
+            onProgress: expect.any(Function),
         });
         expect(mocks.addFunds.mutateAsync).toHaveBeenCalledWith();
         expect(mocks.options.addFunds.at(-1)).toEqual({
@@ -563,19 +575,20 @@ describe('useTransferExecution — Perps → Predictions (composite)', () => {
             toastId: TOAST_ID,
             successPath: '/',
             compositeLegB: true,
+            onProgress: expect.any(Function),
         });
         expect(mocks.perpsWithdraw.mutateAsync.mock.invocationCallOrder[0]).toBeLessThan(
             mocks.addFunds.mutateAsync.mock.invocationCallOrder[0]!,
         );
-        expect(closeSnackbar).toHaveBeenCalledWith(TOAST_ID);
+        expect(progress()).toEqual(['withdraw:preparing', 'deposit:preparing']);
+        // Leg A leaves the toast up for the deposit.
+        expect(closeSnackbar).not.toHaveBeenCalled();
         expect(texts(enqueueSuccessMessage)).toEqual(['Transfer completed.']);
         // Leg A does not go home on its own: one navigation, after leg B.
         expect(mocks.navigate).toHaveBeenCalledTimes(1);
         expect(mocks.navigate).toHaveBeenCalledWith({ to: '/' });
         expect(mocks.addFunds.mutate).not.toHaveBeenCalled();
         expect(mocks.polymarketWithdraw.mutateAsync).not.toHaveBeenCalled();
-        // Leg A of a composite opens no loading toast of its own.
-        expect(enqueueLoadingMessage).not.toHaveBeenCalled();
     });
 
     it('is composing (pending) from leg A until leg B settles; leg A alone does not navigate', async () => {
@@ -611,7 +624,9 @@ describe('useTransferExecution — Perps → Predictions (composite)', () => {
         expect(mocks.addFunds.mutateAsync).not.toHaveBeenCalled();
         expect(mocks.addFunds.mutate).not.toHaveBeenCalled();
         expect(texts(enqueueSuccessMessage)).toEqual(['Your withdrawal is arriving later than usual.']);
-        expect(closeSnackbar).not.toHaveBeenCalled();
+        // No deposit will follow: the progress toast goes.
+        expect(closeSnackbar).toHaveBeenCalledTimes(1);
+        expect(closeSnackbar).toHaveBeenCalledWith(TOAST_ID);
         expect(enqueueErrorMessage).not.toHaveBeenCalled();
         expect(mocks.navigate).toHaveBeenCalledTimes(1);
         expect(mocks.navigate).toHaveBeenCalledWith({ to: '/' });
@@ -637,9 +652,57 @@ describe('useTransferExecution — Perps → Predictions (composite)', () => {
         expect(mocks.addFunds.mutateAsync).not.toHaveBeenCalled();
         expect(texts(enqueueErrorMessage)).toEqual(['Withdrawal failed.']);
         expect(enqueueSuccessMessage).not.toHaveBeenCalled();
-        // No loading toast was opened for leg A, so none is closed.
-        expect(closeSnackbar).not.toHaveBeenCalled();
+        expect(closeSnackbar).toHaveBeenCalledTimes(1);
+        expect(closeSnackbar).toHaveBeenCalledWith(TOAST_ID);
         expect(mocks.navigate).not.toHaveBeenCalled();
         expect(result.isPending).toBe(false);
+    });
+});
+
+describe('useTransferExecution — progress toast', () => {
+    type Reporter = { onProgress: (phase: string) => void };
+
+    it('redraws the toast with each phase a leg reports, and skips a repeated one', async () => {
+        await run({ from: 'tokens', to: 'predictions' });
+        const { onProgress } = mocks.options.addFunds.at(-1) as Reporter;
+
+        // The executor already showed `preparing`.
+        onProgress('preparing');
+        onProgress('confirming');
+        onProgress('confirming');
+        onProgress('settling');
+
+        expect(progress()).toEqual(['deposit:preparing', 'deposit:confirming', 'deposit:settling']);
+    });
+
+    it('follows the withdraw, then the deposit, of a composite on the same toast', async () => {
+        const legA = deferred<void>();
+        mocks.polymarketWithdraw.mutateAsync.mockReturnValue(legA.promise);
+        mocks.depositToHyperliquid.mutateAsync.mockReturnValue(new Promise(() => {}));
+        await mount({ from: 'predictions', to: 'perps' });
+        await act(async () => {
+            result.execute();
+        });
+        await flush();
+
+        (mocks.options.polymarketWithdraw.at(-1) as Reporter).onProgress('bridging');
+        await act(async () => {
+            legA.resolve();
+        });
+        (mocks.options.depositToHyperliquid.at(-1) as Reporter).onProgress('checking-delivery');
+
+        expect(progress()).toEqual([
+            'withdraw:preparing',
+            'withdraw:bridging',
+            'deposit:preparing',
+            'deposit:checking-delivery',
+        ]);
+    });
+
+    it('a phase reported before any transfer started draws nothing', async () => {
+        await mount({ from: 'tokens', to: 'predictions' });
+        (mocks.options.addFunds.at(-1) as Reporter).onProgress('confirming');
+
+        expect(enqueueTransferProgress).not.toHaveBeenCalled();
     });
 });

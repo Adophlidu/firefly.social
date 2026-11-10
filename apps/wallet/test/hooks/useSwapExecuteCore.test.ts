@@ -450,6 +450,36 @@ describe('useSwapExecuteCore stock execution', () => {
         );
     });
 
+    it('hands the submitted transaction to onSubmitted instead of toasting "Confirming your transaction..."', async () => {
+        const endpoint = createEndpoint();
+        const quote = createQuote();
+        vi.mocked(endpoint.getStockQuote).mockResolvedValue(quote);
+        vi.mocked(endpoint.createStockOrder).mockResolvedValue({
+            routerResult: quote,
+            tx: {
+                to: '0x28b1Dc1a5E3699A428BC51d234DFab7C9CB2a183',
+                from: walletAddress,
+                data: createClassicCalldata(),
+                value: '0',
+                minReceiveAmount: quote.rawMinReceived,
+            },
+        });
+        mocks.endpoint = endpoint;
+        const onSubmitted = vi.fn();
+        await renderHook(createCallbacks(), { onSubmitted });
+
+        await execute();
+
+        expect(onSubmitted).toHaveBeenCalledOnce();
+        expect(onSubmitted.mock.invocationCallOrder[0]).toBeGreaterThan(
+            mocks.sendTransaction.mock.invocationCallOrder[0]!,
+        );
+        expect(onSubmitted.mock.invocationCallOrder[0]).toBeLessThan(
+            mocks.waitForEthereumTransaction.mock.invocationCallOrder[0]!,
+        );
+        expect(enqueueLoadingMessage).not.toHaveBeenCalled();
+    });
+
     it('keeps the amount, refreshes once, and does not repeat the signature when order creation reports expiry', async () => {
         const endpoint = createEndpoint();
         const quote = createQuote({ mode: 'INTENT', quoteId: 'quote-1', signData: createSignData() });

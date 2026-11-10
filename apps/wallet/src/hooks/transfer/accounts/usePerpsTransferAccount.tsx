@@ -5,12 +5,7 @@ import { useMemo } from 'react';
 
 import type { FeeValue } from '#/components/FeeRow.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS, arbUsdcTokenFallback } from '#/constants/hyperliquid.js';
-import {
-    closeSnackbar,
-    enqueueErrorMessage,
-    enqueueLoadingMessage,
-    enqueueSuccessMessage,
-} from '#/helpers/enqueueMessage.js';
+import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { extractPerpsWithdrawFeeUsd } from '#/helpers/perpsWithdrawFee.js';
 import { ARBITRUM_USDC_TRANSFER_TOKEN } from '#/helpers/transfer/accounts/perps.js';
@@ -86,6 +81,7 @@ export function usePerpsTransferLegs({
     fromToken,
     toastId,
     successPath,
+    onProgress,
 }: TransferLegsContext): TransferAccountLegs {
     const depositToHyperliquid = useDepositToHyperliquid({
         depositToken: resolveEoaDepositToken(pair, fromToken),
@@ -94,35 +90,30 @@ export function usePerpsTransferLegs({
         successPath,
         // In a composite the executor owns the outcome: leg B stays quiet on success.
         compositeLegB: isCompositeTransferLeg(pair.from, pair.to),
+        onProgress,
     });
     const perpsWithdraw = usePerpsWithdraw();
     const { evmAddress } = useEmbeddedWalletAddresses();
 
     return {
         withdrawToEoa: async ({ amount: usd, destination = ARBITRUM_USDC_TRANSFER_TOKEN, role }) => {
-            // A single leg toasts its progress like the Polymarket withdraw does; leg A of a composite stays quiet.
-            if (role === 'single') {
-                enqueueLoadingMessage(<Trans>Withdrawing funds to your Firefly wallet...</Trans>, {
-                    toastId,
-                    dismissible: true,
-                });
-            }
-
             try {
                 const status = await perpsWithdraw.mutateAsync({
                     amount: usd,
                     destinationChainId: destination.chainId,
                     destinationCurrency: destination.address,
+                    onProgress,
                     // The executor goes home once the leg settles, delayed or not.
                     onDelayed: () => {
                         enqueueSuccessMessage(<Trans>Your withdrawal is arriving later than usual.</Trans>);
                     },
                 });
+                // Leg A of a composite leaves the toast to the executor, which moves it on to the deposit.
                 if (role === 'single') closeSnackbar(toastId);
                 return { status: status.status === 'delayed' ? 'delayed' : 'success' };
             } catch (error) {
                 // Leg A of a composite reports its own failure too: no money moved.
-                if (role === 'single') closeSnackbar(toastId);
+                closeSnackbar(toastId);
                 const { message: userHint, details } = getUserFacingErrorMessage(error);
                 enqueueErrorMessage(<Trans>Withdrawal failed.</Trans>, { description: userHint || details });
                 throw error;

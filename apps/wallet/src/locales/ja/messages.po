@@ -19,6 +19,9 @@ msgstr "操作に失敗しました"
 msgid "Copy to clipboard"
 msgstr "クリップボードにコピー"
 
+msgid "Waiting for the transaction to confirm..."
+msgstr "トランザクションの承認を待っています..."
+
 msgid "Close all positions"
 msgstr "すべてのポジションを決済"
 
@@ -64,6 +67,9 @@ msgstr "利用可能：{availableText} {0}"
 
 msgid "Show assets < 1 USD"
 msgstr "1ドル未満の資産を表示"
+
+msgid "Updating your balance..."
+msgstr "残高を更新中..."
 
 msgid "Minimum order value is {minimumOrderValue} USDC."
 msgstr "最低注文金額は {minimumOrderValue} USDC です。"
@@ -429,6 +435,9 @@ msgstr "Polymarketでマーケットを予測"
 msgid "Your withdrawal is arriving later than usual."
 msgstr "出金の到着が通常より遅れています。"
 
+msgid "Waiting for the funds to arrive in your Firefly wallet..."
+msgstr "Firefly ウォレットへの着金を待っています..."
+
 msgid "Price"
 msgstr "価格"
 
@@ -464,6 +473,9 @@ msgstr "次の東部時間午前 0 時に期限切れになります({dayEtDateT
 
 msgid "with"
 msgstr "で"
+
+msgid "Submitting your withdrawal..."
+msgstr "出金リクエストを送信中..."
 
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0}"
@@ -847,6 +859,9 @@ msgstr "金額"
 
 msgid "Data"
 msgstr "データ"
+
+msgid "Checking the amount that arrived..."
+msgstr "着金額を確認中..."
 
 msgid "Claim"
 msgstr "受け取る"
@@ -1269,6 +1284,9 @@ msgstr "すべて"
 
 msgid "Search symbol or contract"
 msgstr "シンボルまたはコントラクトで検索"
+
+msgid "Confirm the signature request to continue..."
+msgstr "続行するには署名リクエストを確認してください..."
 
 msgid "Not supported for Tokenized Stocks"
 msgstr "トークン化株式には対応していません"
@@ -1710,6 +1728,9 @@ msgstr "PIN が弱すぎます。同じ数字の繰り返しは避けてくだ�
 msgid "on {0}"
 msgstr "{0} で"
 
+msgid "Preparing your deposit..."
+msgstr "入金を準備中..."
+
 msgid "Estimated received"
 msgstr "受取予定"
 
@@ -1950,6 +1971,9 @@ msgstr "指値価格を上げる"
 
 msgid "Switch between USD and token amount"
 msgstr "USDとトークン金額を切り替える"
+
+msgid "Preparing your withdrawal..."
+msgstr "出金を準備中..."
 
 msgid "Fiat On-Ramp"
 msgstr "フィアット入金"

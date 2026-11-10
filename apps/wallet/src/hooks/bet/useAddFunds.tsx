@@ -13,6 +13,7 @@ import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/hel
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { optimisticAddBalance } from '#/helpers/polymarketBalanceCache.js';
 import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
+import type { TransferProgressReporter } from '#/helpers/transfer/progress.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useAddFundsWithPolUsdc } from '#/hooks/bet/useAddFundsWithPolUsdc.js';
 import { pusdTokenFallback } from '#/hooks/bet/useTokenDetail.js';
@@ -36,6 +37,8 @@ interface Options {
     successPath?: string;
     /** Leg B of a composite skips its success toast and navigation — the executor owns both. */
     compositeLegB?: boolean;
+    /** The Transfer page reports each phase on its own toast; without it the hook toasts as before. */
+    onProgress?: TransferProgressReporter;
 }
 
 export function useAddFunds(options: Options) {
@@ -44,7 +47,8 @@ export function useAddFunds(options: Options) {
     const { evmAddress, solanaAddress, isPrivyReady } = useEmbeddedWalletAddresses();
     const [, addFundsWithPolUsdc] = useAddFundsWithPolUsdc(options);
 
-    const { depositToken, polymarketAddress, amount, toastId, onSettled, successPath, compositeLegB } = options;
+    const { depositToken, polymarketAddress, amount, toastId, onSettled, successPath, compositeLegB, onProgress } =
+        options;
     const walletAddress = !depositToken ? null : isSolanaChain(depositToken.chainId) ? solanaAddress : evmAddress;
     const { execute: addFundsWithSwap } = useSwapExecuteCore({
         fromToken: depositToken ?? null,
@@ -61,6 +65,7 @@ export function useAddFunds(options: Options) {
         throwError: true,
         onStepChange: () => {},
         onFromAmountChange: () => {},
+        onSubmitted: onProgress ? () => onProgress('confirming') : undefined,
         onSuccess: async ({ toastId: innerToastId, endpoint, chainId, hash, isCrossChain }) => {
             closeSnackbar(innerToastId);
             await uploadSwapTx(endpoint, chainId, hash, isCrossChain);
@@ -96,6 +101,7 @@ export function useAddFunds(options: Options) {
         async onSuccess(proxyAddress) {
             store.set(showEmbeddedWalletUIAtom, true);
             optimisticAddBalance(queryClient, proxyAddress, multipliedBy(amount, depositToken?.price ?? 0));
+            onProgress?.('settling');
 
             try {
                 await retry(

@@ -93,6 +93,7 @@ interface ExecuteEvmSwapParams {
     setFromAmount: (amount: string) => void;
     setSwapStep: (step: 'input' | 'review' | 'processing') => void;
     onSuccess?: (data: SwapSuccessParams) => Promise<void>;
+    onSubmitted?: () => void;
     freeGasTxType?: FreeGasTxType;
     requestHostEvmRpc?: (args: {
         method: string;
@@ -131,6 +132,7 @@ interface ExecuteStockEvmSwapParams {
     setFromAmount: (amount: string) => void;
     setSwapStep: (step: SwapStep) => void;
     onSuccess?: (data: SwapSuccessParams) => Promise<void>;
+    onSubmitted?: () => void;
     freeGasTxType?: FreeGasTxType;
     requestHostEvmRpc?: HostEvmRpcRequest;
 }
@@ -149,6 +151,7 @@ interface ExecuteSolanaSwapParams {
     setFromAmount: (amount: string) => void;
     setSwapStep: (step: 'input' | 'review' | 'processing') => void;
     onSuccess?: (data: SwapSuccessParams) => Promise<void>;
+    onSubmitted?: () => void;
 }
 interface ExecuteSwapParams {
     fromToken: SwapToken | null;
@@ -167,6 +170,8 @@ interface ExecuteSwapParams {
     onFromAmountChange: (amount: string) => void;
     onSwapStart?: (data: SwapAnalyticsParams) => void;
     onSuccess: (data: SwapSuccessParams, eventParams: SwapAnalyticsParams) => Promise<void>;
+    /** Runs once the transaction is sent, in place of the "Confirming your transaction..." toast: the caller shows its own progress. */
+    onSubmitted?: () => void;
     freeGasTxType?: FreeGasTxType;
 }
 
@@ -259,6 +264,7 @@ async function executeEvmSwap({
     setFromAmount,
     setSwapStep,
     onSuccess,
+    onSubmitted,
     freeGasTxType,
     requestHostEvmRpc,
 }: ExecuteEvmSwapParams): Promise<void> {
@@ -307,7 +313,8 @@ async function executeEvmSwap({
     setTxHash(hash);
 
     // Show loading toast, reset amount
-    enqueueLoadingMessage(t`Confirming your transaction...`, { toastId, dismissible: true });
+    if (onSubmitted) onSubmitted();
+    else enqueueLoadingMessage(t`Confirming your transaction...`, { toastId, dismissible: true });
     setFromAmount('');
     setSwapStep('input');
 
@@ -341,6 +348,7 @@ async function executeStockEvmSwap({
     setFromAmount,
     setSwapStep,
     onSuccess,
+    onSubmitted,
     freeGasTxType,
     requestHostEvmRpc,
 }: ExecuteStockEvmSwapParams): Promise<void> {
@@ -412,10 +420,14 @@ async function executeStockEvmSwap({
                   freeGasTxType,
               });
     setTxHash(hash);
-    enqueueLoadingMessage(
-        execution.kind === 'intent' ? t`Submitting your order...` : t`Confirming your transaction...`,
-        { toastId, dismissible: true },
-    );
+    if (onSubmitted) {
+        onSubmitted();
+    } else {
+        enqueueLoadingMessage(
+            execution.kind === 'intent' ? t`Submitting your order...` : t`Confirming your transaction...`,
+            { toastId, dismissible: true },
+        );
+    }
     setFromAmount('');
     setSwapStep('input');
 
@@ -451,6 +463,7 @@ async function executeSolanaSwap({
     setFromAmount,
     setSwapStep,
     onSuccess,
+    onSubmitted,
 }: ExecuteSolanaSwapParams): Promise<void> {
     const txBytes = bs58.decode(quoteResult.tx.data);
     const transaction = web3.VersionedTransaction.deserialize(txBytes);
@@ -481,7 +494,8 @@ async function executeSolanaSwap({
     setTxHash(hash);
 
     // Show loading toast, reset amount
-    enqueueLoadingMessage(t`Confirming your transaction...`, { toastId, dismissible: true });
+    if (onSubmitted) onSubmitted();
+    else enqueueLoadingMessage(t`Confirming your transaction...`, { toastId, dismissible: true });
     setFromAmount('');
     setSwapStep('input');
 
@@ -535,6 +549,7 @@ export function useSwapExecuteCore({
     onStepChange,
     onFromAmountChange,
     onSuccess,
+    onSubmitted,
     onSwapStart,
     freeGasTxType,
 }: ExecuteSwapParams) {
@@ -657,6 +672,7 @@ export function useSwapExecuteCore({
                     setFromAmount: onFromAmountChange,
                     setSwapStep: onStepChange,
                     onSuccess: (data) => onSuccess(data, analyticsParams),
+                    onSubmitted,
                 });
             } else {
                 const canUseHostExternalSigner =
@@ -680,6 +696,7 @@ export function useSwapExecuteCore({
                         setFromAmount: onFromAmountChange,
                         setSwapStep: onStepChange,
                         onSuccess: (data) => onSuccess(data, analyticsParams),
+                        onSubmitted,
                         freeGasTxType,
                         requestHostEvmRpc: canUseHostExternalSigner ? requestHostEvmRpc : undefined,
                     });
@@ -698,6 +715,7 @@ export function useSwapExecuteCore({
                         setFromAmount: onFromAmountChange,
                         setSwapStep: onStepChange,
                         onSuccess: (data) => onSuccess(data, analyticsParams),
+                        onSubmitted,
                         freeGasTxType,
                         requestHostEvmRpc: canUseHostExternalSigner ? requestHostEvmRpc : undefined,
                     });
@@ -795,6 +813,7 @@ export function useSwapExecuteCore({
         onStepChange,
         onFromAmountChange,
         onSuccess,
+        onSubmitted,
         onSwapStart,
         freeGasTxType,
         clearError,

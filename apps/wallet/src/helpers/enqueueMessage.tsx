@@ -7,6 +7,7 @@ import {
     closeBridgedSnackbar,
     closeSnackbarByKey,
     enqueueBridgedSnackbar,
+    hasBridgedSnackbar,
 } from '#/helpers/snackbarBridge.js';
 
 export interface EnqueueMessageOptions {
@@ -57,6 +58,10 @@ export function enqueueErrorMessage(message: SnackbarMessage, options?: EnqueueM
 
 export function enqueueLoadingMessage(message: SnackbarMessage, options?: EnqueueLoadingMessageOptions): string {
     return enqueueMessage('loading', message, options);
+}
+
+export function isSnackbarOpen(toastId: string): boolean {
+    return hasBridgedSnackbar(toastId);
 }
 
 export function closeSnackbar(toastId: string): void {

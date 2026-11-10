@@ -19,16 +19,19 @@ import { enqueueLoadingMessage } from '#/helpers/enqueueMessage.js';
 import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
+import type { TransferProgressReporter } from '#/helpers/transfer/progress.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
 import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
 interface Options {
     toastId: string;
+    /** The Transfer page reports each phase on its own toast; without it the hook toasts as before. */
+    onProgress?: TransferProgressReporter;
     onSettled?: () => void;
 }
 
-export function useDepositArbitrumUsdcToHyperliquid({ toastId, onSettled }: Options) {
+export function useDepositArbitrumUsdcToHyperliquid({ toastId, onProgress, onSettled }: Options) {
     const { address: embeddedAddress } = useEmbeddedEvmWalletContext();
     const wagmiConfig = useConfig();
     const queryClient = useQueryClient();
@@ -40,6 +43,7 @@ export function useDepositArbitrumUsdcToHyperliquid({ toastId, onSettled }: Opti
                     throw new Error('Embedded wallet not ready');
                 }
 
+                onProgress?.('preparing');
                 const parsedValue = parseUnits(amount, ARBITRUM_USDC_DECIMALS);
                 const connector = await resolveEvmConnector(embeddedAddress, PRIVY_CONNECTOR_ID);
                 if (connector) {
@@ -118,7 +122,8 @@ export function useDepositArbitrumUsdcToHyperliquid({ toastId, onSettled }: Opti
                     });
                 }
 
-                enqueueLoadingMessage(<Trans>Your funds are on the way...</Trans>, { toastId, dismissible: true });
+                if (onProgress) onProgress('confirming');
+                else enqueueLoadingMessage(<Trans>Your funds are on the way...</Trans>, { toastId, dismissible: true });
                 await waitForTransactionReceipt(wagmiConfig, {
                     hash: txHash,
                     chainId: ARBITRUM_CHAIN_ID,

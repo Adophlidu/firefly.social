@@ -13,6 +13,7 @@ import { InsufficientGasError } from '#/constants/error.js';
 import { enqueueLoadingMessage } from '#/helpers/enqueueMessage.js';
 import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
 import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
+import type { TransferProgressReporter } from '#/helpers/transfer/progress.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
 import type { SwapToken } from '#/providers/swap/types.js';
 import { FreeGasTxType } from '#/providers/types/FreeGas.js';
@@ -24,9 +25,11 @@ interface Options {
     polymarketAddress?: string;
     amount: string;
     toastId: string;
+    /** The Transfer page reports each phase on its own toast; without it the hook toasts as before. */
+    onProgress?: TransferProgressReporter;
 }
 
-export function useAddFundsWithPolUsdc({ depositToken, polymarketAddress, amount, toastId }: Options) {
+export function useAddFundsWithPolUsdc({ depositToken, polymarketAddress, amount, toastId, onProgress }: Options) {
     const { address: embeddedAddress } = useEmbeddedEvmWalletContext();
     const config = useConfig();
 
@@ -114,7 +117,8 @@ export function useAddFundsWithPolUsdc({ depositToken, polymarketAddress, amount
                 gas: gas ?? request.gas,
             });
         }
-        enqueueLoadingMessage(<Trans>Your funds are on the way...</Trans>, { toastId, dismissible: true });
+        if (onProgress) onProgress('confirming');
+        else enqueueLoadingMessage(<Trans>Your funds are on the way...</Trans>, { toastId, dismissible: true });
         await waitForTransactionReceipt(config, {
             hash: txHash,
             chainId: depositToken.chainId,
@@ -126,5 +130,5 @@ export function useAddFundsWithPolUsdc({ depositToken, polymarketAddress, amount
             txHash,
         );
         return polymarketAddress as Address;
-    }, [amount, depositToken, polymarketAddress, config, embeddedAddress, toastId]);
+    }, [amount, depositToken, polymarketAddress, config, embeddedAddress, toastId, onProgress]);
 }

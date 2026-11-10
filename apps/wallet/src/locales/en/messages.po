@@ -19,6 +19,9 @@ msgstr "Interacted Failed"
 msgid "Copy to clipboard"
 msgstr "Copy to clipboard"
 
+msgid "Waiting for the transaction to confirm..."
+msgstr "Waiting for the transaction to confirm..."
+
 msgid "Close all positions"
 msgstr "Close all positions"
 
@@ -64,6 +67,9 @@ msgstr "Available: {availableText} {0}"
 
 msgid "Show assets < 1 USD"
 msgstr "Show assets < 1 USD"
+
+msgid "Updating your balance..."
+msgstr "Updating your balance..."
 
 msgid "Minimum order value is {minimumOrderValue} USDC."
 msgstr "Minimum order value is {minimumOrderValue} USDC."
@@ -429,6 +435,9 @@ msgstr "Predicting markets on Polymarket"
 msgid "Your withdrawal is arriving later than usual."
 msgstr "Your withdrawal is arriving later than usual."
 
+msgid "Waiting for the funds to arrive in your Firefly wallet..."
+msgstr "Waiting for the funds to arrive in your Firefly wallet..."
+
 msgid "Price"
 msgstr "Price"
 
@@ -464,6 +473,9 @@ msgstr "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 
 msgid "with"
 msgstr "with"
+
+msgid "Submitting your withdrawal..."
+msgstr "Submitting your withdrawal..."
 
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0}"
@@ -847,6 +859,9 @@ msgstr "Amount"
 
 msgid "Data"
 msgstr "Data"
+
+msgid "Checking the amount that arrived..."
+msgstr "Checking the amount that arrived..."
 
 msgid "Claim"
 msgstr "Claim"
@@ -1270,6 +1285,9 @@ msgstr "All"
 
 msgid "Search symbol or contract"
 msgstr "Search symbol or contract"
+
+msgid "Confirm the signature request to continue..."
+msgstr "Confirm the signature request to continue..."
 
 msgid "Not supported for Tokenized Stocks"
 msgstr "Not supported for Tokenized Stocks"
@@ -1711,6 +1729,9 @@ msgstr "PIN is too weak. Avoid repeated digits."
 msgid "on {0}"
 msgstr "on {0}"
 
+msgid "Preparing your deposit..."
+msgstr "Preparing your deposit..."
+
 msgid "Estimated received"
 msgstr "Estimated received"
 
@@ -1951,6 +1972,9 @@ msgstr "Increase limit price"
 
 msgid "Switch between USD and token amount"
 msgstr "Switch between USD and token amount"
+
+msgid "Preparing your withdrawal..."
+msgstr "Preparing your withdrawal..."
 
 msgid "Fiat On-Ramp"
 msgstr "Fiat On-Ramp"

@@ -3,7 +3,7 @@ import { queryClient } from '#/configs/queryClient.js';
 import { PinCodeWorkflow } from '#/constants/pinCode.js';
 import { getSecuritySettingsQuery } from '#/queries/firefly/getSecuritySettingsQuery.js';
 import { store } from '#/store/index.js';
-import { emailAtom, workflowAtom } from '#/store/pinCode.js';
+import { emailAtom, isPinCodeModalOpenAtom, workflowAtom } from '#/store/pinCode.js';
 
 export async function runPinCodeWorkflow(workflow: PinCodeWorkflow, email?: string) {
     // reset workflow state
@@ -23,5 +23,10 @@ export async function runPinCodeWorkflow(workflow: PinCodeWorkflow, email?: stri
         store.set(emailAtom, pinEmail);
     }
 
-    return PinCodeModal.call({});
+    store.set(isPinCodeModalOpenAtom, true);
+    try {
+        return await PinCodeModal.call({});
+    } finally {
+        store.set(isPinCodeModalOpenAtom, false);
+    }
 }

@@ -30,6 +30,8 @@ const baseWorkflowAtom = atom<PinCodeWorkflow | null>(null);
 const baseStepAtom = atom<PinCodeAction | null>(null);
 
 export const isBusyAtom = atom(false);
+/** The PIN modal is on screen: it is full-screen, so whatever floats above it covers its navigation bar. */
+export const isPinCodeModalOpenAtom = atom(false);
 export const emailAtom = atom<string | null>(null);
 export const pinCodeAtom = atom<string | null>(null);
 export const stepValueRecordAtom = atom<Record<PinCodeAction, string>>({

@@ -5,6 +5,7 @@ import {
     closeBridgedSnackbar,
     closeSnackbarByKey,
     enqueueBridgedSnackbar,
+    hasBridgedSnackbar,
     resetSnackbarBridge,
     type SnackbarHandle,
     setSnackbarHandle,
@@ -84,6 +85,21 @@ describe('snackbarBridge', () => {
         closeBridgedSnackbar('swap');
         closeBridgedSnackbar('never-opened');
         expect(handle.closeSnackbar).not.toHaveBeenCalled();
+    });
+
+    it('reports a named snackbar as open until it is closed, by id or by the user', () => {
+        const handle = createHandle();
+        setSnackbarHandle(handle);
+        expect(hasBridgedSnackbar('transfer')).toBe(false);
+
+        enqueueBridgedSnackbar('loading', { toastId: 'transfer', autoHide: false });
+        expect(hasBridgedSnackbar('transfer')).toBe(true);
+        closeBridgedSnackbar('transfer');
+        expect(hasBridgedSnackbar('transfer')).toBe(false);
+
+        enqueueBridgedSnackbar('loading', { toastId: 'transfer', autoHide: false });
+        closeSnackbarByKey('key-2');
+        expect(hasBridgedSnackbar('transfer')).toBe(false);
     });
 
     it('closes a snackbar by its provider key and drops the mapping', () => {

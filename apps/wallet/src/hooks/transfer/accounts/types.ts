@@ -2,6 +2,7 @@ import type { Address } from 'viem';
 
 import type { FeeValue } from '#/components/FeeRow.js';
 import type { RememberedTransferToken } from '#/helpers/transfer/defaultToken.js';
+import type { TransferProgressReporter } from '#/helpers/transfer/progress.js';
 import type { TransferReceive } from '#/helpers/transfer/resolveHubReceive.js';
 import type { TransferPair } from '#/helpers/transfer/routeMatrix.js';
 import type { PolymarketWithdrawTarget } from '#/hooks/transfer/usePolymarketWithdrawToWallet.js';
@@ -75,4 +76,6 @@ export interface TransferLegsContext extends TransferExecutionContext {
     toastId: string;
     /** Where a finished transfer lands. */
     successPath: '/';
+    /** Each leg reports what it is waiting on; the Transfer executor shows it on the toast (Send keeps its own). */
+    onProgress?: TransferProgressReporter;
 }

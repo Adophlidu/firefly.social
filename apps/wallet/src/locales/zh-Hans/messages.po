@@ -19,6 +19,9 @@ msgstr "交互失败"
 msgid "Copy to clipboard"
 msgstr "复制到剪贴板"
 
+msgid "Waiting for the transaction to confirm..."
+msgstr "正在等待交易确认..."
+
 msgid "Close all positions"
 msgstr "平掉所有仓位"
 
@@ -64,6 +67,9 @@ msgstr "可用余额：{availableText} {0}"
 
 msgid "Show assets < 1 USD"
 msgstr "显示小于 1 美元的资产"
+
+msgid "Updating your balance..."
+msgstr "正在更新余额..."
 
 msgid "Minimum order value is {minimumOrderValue} USDC."
 msgstr "最低订单价值为 {minimumOrderValue} USDC。"
@@ -429,6 +435,9 @@ msgstr "在 Polymarket 预测市场"
 msgid "Your withdrawal is arriving later than usual."
 msgstr "您的提现到账时间比平时稍长。"
 
+msgid "Waiting for the funds to arrive in your Firefly wallet..."
+msgstr "正在等待资金到达您的 Firefly 钱包..."
+
 msgid "Price"
 msgstr "价格"
 
@@ -464,6 +473,9 @@ msgstr "订单将在下一个美东时间午夜 12 点到期({dayEtDateText})。
 
 msgid "with"
 msgstr "与"
+
+msgid "Submitting your withdrawal..."
+msgstr "正在提交提现请求..."
 
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0}"
@@ -847,6 +859,9 @@ msgstr "数额"
 
 msgid "Data"
 msgstr "数据"
+
+msgid "Checking the amount that arrived..."
+msgstr "正在核对到账金额..."
 
 msgid "Claim"
 msgstr "领取"
@@ -1269,6 +1284,9 @@ msgstr "全部"
 
 msgid "Search symbol or contract"
 msgstr "搜索代号或合约地址"
+
+msgid "Confirm the signature request to continue..."
+msgstr "请确认签名请求以继续..."
 
 msgid "Not supported for Tokenized Stocks"
 msgstr "不支持代币化股票"
@@ -1710,6 +1728,9 @@ msgstr "PIN 码太弱。请避免使用重复数字。"
 msgid "on {0}"
 msgstr "在 {0}"
 
+msgid "Preparing your deposit..."
+msgstr "正在准备充值..."
+
 msgid "Estimated received"
 msgstr "预计收到"
 
@@ -1950,6 +1971,9 @@ msgstr "提高限价"
 
 msgid "Switch between USD and token amount"
 msgstr "在美元和代币金额之间切换"
+
+msgid "Preparing your withdrawal..."
+msgstr "正在准备提现..."
 
 msgid "Fiat On-Ramp"
 msgstr "法币入金"
