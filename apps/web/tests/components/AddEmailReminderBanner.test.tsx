@@ -11,10 +11,15 @@ import {
     captureEmailReminderExposeEvent,
 } from '#/providers/telemetry/captureEmailReminderEvent.js';
 
-const { loginState, connectionsState, sessionState } = vi.hoisted(() => ({
+const { loginState, connectionsState, sessionState, routeState } = vi.hoisted(() => ({
+    routeState: { pathname: '/following/posts' },
     loginState: { firefly: true },
     connectionsState: { data: null as { __origin__: object } | null },
     sessionState: { session: { profileId: 'account-1' } as object | null },
+}));
+
+vi.mock('next/navigation.js', () => ({
+    usePathname: () => routeState.pathname,
 }));
 
 vi.mock('#/hooks/useIsLoginFirefly.js', () => ({
@@ -49,6 +54,7 @@ function withConnections(connected: { google: number; email: number }) {
 }
 
 beforeEach(() => {
+    routeState.pathname = '/following/posts';
     connectionsState.data = withConnections({ google: 0, email: 0 });
     loginState.firefly = true;
     sessionState.session = { profileId: 'account-1' };
@@ -61,6 +67,24 @@ afterEach(() => {
 });
 
 describe('AddEmailReminderBanner', () => {
+    test.each(['/posts', '/following/posts', '/zh-Hans/posts'])('shows on the home feed %s', (pathname) => {
+        routeState.pathname = pathname;
+        render(<AddEmailReminderBanner />);
+
+        expect(screen.getByRole('button', { name: 'Add email' })).toBeTruthy();
+    });
+
+    test.each(['/notifications', '/bookmarks', '/posts/abc', '/profile/farcaster/1'])(
+        'stays hidden off the home feeds, on %s',
+        (pathname) => {
+            routeState.pathname = pathname;
+            const { container } = render(<AddEmailReminderBanner />);
+
+            expect(container.firstChild).toBeNull();
+            expect(captureEmailReminderExposeEvent).not.toHaveBeenCalled();
+        },
+    );
+
     test('shows for a signed-in account without an email connection and reports one exposure', () => {
         render(<AddEmailReminderBanner />);
 
