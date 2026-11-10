@@ -10,7 +10,9 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { SearchTokenResults } from '#/components/Search/SearchTokenResults.js';
 import type { TokenSearchGroups } from '#/helpers/resolveTokenSearchGroups.js';
 
-vi.mock('@dimensiondev/ui/Empty', () => ({ Empty: () => createElement('span', null, 'empty') }));
+vi.mock('#/components/Search/SearchNoResultsMessage.js', () => ({
+    SearchNoResultsMessage: () => createElement('span', null, 'empty'),
+}));
 vi.mock('@dimensiondev/ui/NoResultsFallback', () => ({
     NoResultsFallback: ({ message }: { message: ReactNode }) => createElement('div', null, message),
 }));
