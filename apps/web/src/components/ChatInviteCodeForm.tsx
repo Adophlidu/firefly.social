@@ -67,12 +67,17 @@ export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
         >
             <div
                 className={cn(
-                    'flex items-center rounded-2xl border border-[rgba(233,213,255,0.8)] bg-primaryBottom px-[15px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] focus-within:border-[#a855f7]',
+                    'group flex items-center rounded-2xl border border-[rgba(233,213,255,0.8)] bg-primaryBottom px-[15px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] focus-within:border-[#a855f7]',
                     inline ? 'h-10 min-w-0 flex-1' : 'py-[7px]',
                 )}
             >
                 <span className="shrink-0 pr-2">
-                    <KeyIcon width={20} height={20} className="text-main" aria-hidden />
+                    <KeyIcon
+                        width={20}
+                        height={20}
+                        className="text-main transition-colors group-focus-within:text-fireflyBrand"
+                        aria-hidden
+                    />
                 </span>
                 <input
                     autoFocus
