@@ -11,10 +11,8 @@ export interface SwitchProps extends Omit<HeadlessSwitchProps, 'className'> {
      * `'default'` keeps the built-in palette; `'none'` emits no background class at all,
      * leaving the whole track colour to `className`.
      *
-     * A separate prop is needed because `cn()` only concatenates: a caller's
-     * `bg-*` and the built-in `bg-second` would both apply, and which one wins would
-     * depend on Tailwind's output order rather than on the call site. Defaults to
-     * `'default'`, which renders as before.
+     * A caller's `bg-*` only replaces the base `bg-second`; the built-in
+     * `data-[checked]:` and `dark:` backgrounds would still apply. Defaults to `'default'`.
      */
     tone?: 'default' | 'none';
     /** Appended to the thumb's class list. Defaults to undefined, which renders as before. */

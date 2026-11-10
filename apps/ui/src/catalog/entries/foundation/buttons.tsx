@@ -5,6 +5,7 @@ import { FlagIcon } from '@dimensiondev/icons/FlagIcon';
 import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { actionButtonClassName } from '@dimensiondev/ui/actionButtonClassName';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -19,6 +20,7 @@ import { RemoveButtonDemo } from '#/components/catalog/foundation/buttons/Remove
 import { ShareButtonWithAnimationDemo } from '#/components/catalog/foundation/buttons/ShareButtonWithAnimationDemo.js';
 import { ToggleButtonDemo } from '#/components/catalog/foundation/buttons/ToggleButtonDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
+import { Link } from '#/esm/Link.js';
 
 export const buttonsCategory: CatalogCategory = {
     slug: 'buttons',
@@ -104,6 +106,25 @@ export const buttonsCategory: CatalogCategory = {
                     usage: `<ActionButton size="sm">Deposit</ActionButton>
 <ActionButton>Continue</ActionButton>
 <ActionButton size="lg">Confirm</ActionButton>`,
+                },
+                {
+                    label: 'As a link',
+                    description:
+                        'A navigation that should look like an ActionButton stays a link: put actionButtonClassName on the Link instead of wrapping a button in it.',
+                    render: (
+                        <div className="flex w-full max-w-sm flex-col gap-3">
+                            <Link href="/guidelines/button" className={actionButtonClassName()}>
+                                Read the button guidelines
+                            </Link>
+                            <Link href="/guidelines/button" className={actionButtonClassName({ variant: 'secondary' })}>
+                                Secondary link
+                            </Link>
+                        </div>
+                    ),
+                    usage: `import { actionButtonClassName } from '@dimensiondev/ui/actionButtonClassName';
+
+<Link href="/settings" className={actionButtonClassName()}>Open settings</Link>
+<Link href="/settings" className={actionButtonClassName({ variant: 'secondary', size: 'sm' })}>Settings</Link>`,
                 },
             ],
         },

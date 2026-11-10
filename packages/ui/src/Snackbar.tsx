@@ -11,9 +11,10 @@ import { Transition } from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
 import {
     createContext,
-    forwardRef,
     type HTMLAttributes,
+    memo,
     type ReactNode,
+    type Ref,
     useCallback,
     useContext,
     useMemo,
@@ -305,36 +306,32 @@ function VariantIcon({ variant }: { variant: SnackbarVariant }) {
     }
 }
 
-export const SnackbarContent = forwardRef<
-    HTMLDivElement,
-    HTMLAttributes<HTMLDivElement> & {
-        children: SnackbarMessage;
-        variant?: SnackbarVariant;
-        /** A second, regular-weight line under the message. */
-        description?: ReactNode;
-        /** A trailing control, such as an Undo button. */
-        action?: ReactNode;
-        /** Replaces the variant icon, for example with a spinner while something is pending. */
-        icon?: ReactNode;
-        onClose?: () => void;
-        onMouseEnter?: () => void;
-        onMouseLeave?: () => void;
-    }
->(function SnackbarContent(
-    {
-        children,
-        variant = 'default',
-        description,
-        action,
-        icon,
-        onClose,
-        onMouseEnter,
-        onMouseLeave,
-        className,
-        ...props
-    },
+export const SnackbarContent = memo(function SnackbarContent({
+    children,
+    variant = 'default',
+    description,
+    action,
+    icon,
+    onClose,
+    onMouseEnter,
+    onMouseLeave,
+    className,
     ref,
-) {
+    ...props
+}: HTMLAttributes<HTMLDivElement> & {
+    ref?: Ref<HTMLDivElement>;
+    children: SnackbarMessage;
+    variant?: SnackbarVariant;
+    /** A second, regular-weight line under the message. */
+    description?: ReactNode;
+    /** A trailing control, such as an Undo button. */
+    action?: ReactNode;
+    /** Replaces the variant icon, for example with a spinner while something is pending. */
+    icon?: ReactNode;
+    onClose?: () => void;
+    onMouseEnter?: () => void;
+    onMouseLeave?: () => void;
+}) {
     const { t } = useLingui();
 
     return (

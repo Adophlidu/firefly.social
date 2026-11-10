@@ -32,6 +32,10 @@
             "types": "./src/cjkFriendlyStrong.ts",
             "import": "./src/cjkFriendlyStrong.ts"
         },
+        "./actionButtonClassName": {
+            "types": "./src/actionButtonClassName.ts",
+            "import": "./src/actionButtonClassName.ts"
+        },
         "./formatLocalTime": {
             "types": "./src/formatLocalTime.ts",
             "import": "./src/formatLocalTime.ts"

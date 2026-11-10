@@ -8,4 +8,11 @@ Live, importable UI components shared between `apps/web`, `apps/ui`, and `apps/c
 - No owned translated copy — text is always taken via props/children, since this package has no Lingui setup of its own.
 - `apps/wallet` consumes it too since ADR 0009 (`docs/adr/0009-allow-wallet-to-import-ui.md`); components must not bake in Lingui `<Trans>` text that the wallet's catalogs do not carry.
 
+## Authoring conventions
+
+- `className` is merged last through `@dimensiondev/utils/cn`, which resolves Tailwind conflicts, so a caller's class wins over the built-in one in the same group (`rounded-xl` replaces `rounded-full`). Variant-prefixed built-ins (`dark:`, `data-[checked]:`, `hover:`) are separate groups and still apply.
+- A component with named parts (`Alert` + `AlertTitle` / `AlertDescription` / `AlertAction`) sets `data-slot="<component>-<part>"` on each part. The parent styles its parts through the slot (`has-[>[data-slot=alert-action]]:…`, `[&>[data-slot=alert-title]]:…`) instead of extra props.
+- When a look has to apply to an element the component does not render (a link styled as a button), export the classes as a builder rather than adding a polymorphic `as` prop (`inputFieldClassName`, `actionButtonClassName`). The builder must live in a module without `'use client'`, or server components cannot call it.
+- Refs are a plain `ref` prop (React 19); do not use `forwardRef`.
+
 Background: `docs/adr/0004-shared-ui-component-package.md`.
