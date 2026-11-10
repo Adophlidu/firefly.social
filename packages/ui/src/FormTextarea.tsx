@@ -36,6 +36,7 @@ export function FormTextarea<
                 )}
                 autoComplete="off"
                 spellCheck="false"
+                aria-invalid={error ? true : undefined}
                 {...props}
                 {...register(name, options)}
             />
