@@ -7,7 +7,6 @@ import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
-import { GhostEyesClosedIcon } from '@dimensiondev/icons/GhostEyesClosedIcon';
 import { GhostIcon } from '@dimensiondev/icons/GhostIcon';
 import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
@@ -122,7 +121,7 @@ export const ChatHeader = memo(function ChatHeader({
                         className={cn(TEXT_BUTTON_CLASS_NAME, 'text-fireflyBrand')}
                         onClick={onExitIncognito}
                     >
-                        <GhostEyesClosedIcon width={20} height={20} />
+                        <GhostIcon width={20} height={20} variant="filled" />
                         <span className="max-md:sr-only">
                             <Trans>Incognito</Trans>
                         </span>

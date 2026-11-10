@@ -574,11 +574,6 @@
         "category": "security",
         "keywords": ["incognito", "private", "anonymous"]
     },
-    "ghost-eyes-closed": {
-        "source": "firefly",
-        "category": "security",
-        "keywords": ["incognito", "private", "anonymous", "active"]
-    },
     "fire": {
         "source": "firefly",
         "category": "commerce",
