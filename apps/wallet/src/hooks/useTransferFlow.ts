@@ -130,6 +130,8 @@ export function useTransferFlow(search: TransferSearch) {
         fromToken,
         isFromTokenLoading: view.isTokenLoading,
         pickFromToken: view.pickToken ?? noop,
+        /** Whether the From account lets the user choose its token. */
+        canPickFromToken: Boolean(view.pickToken),
         availableUsd: view.availableUsd,
         validation,
         fee: view.fee,

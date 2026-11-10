@@ -144,6 +144,7 @@ function TransferPage() {
                     fromToken={flow.fromToken}
                     isFromTokenLoading={flow.isFromTokenLoading}
                     onPickFromToken={flow.pickFromToken}
+                    canPickFromToken={flow.canPickFromToken}
                     amountInputProps={inputProps}
                     amountPlaceholder={flow.isTokenAmountMode ? '0' : '$0'}
                     availableCaption={availableCaption}

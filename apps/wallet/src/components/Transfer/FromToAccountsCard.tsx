@@ -17,8 +17,10 @@ interface Props {
     onSwapDirection: () => void;
     fromToken: TransferFromToken | null;
     isFromTokenLoading: boolean;
-    /** Tokens-account From opens the token picker; the whitelisted accounts have no pill. */
+    /** Opens the From account's token picker. */
     onPickFromToken: () => void;
+    /** Whether the From account has a picker; without one the pill on the To side is a plain label. */
+    canPickFromToken: boolean;
     amountInputProps: React.InputHTMLAttributes<HTMLInputElement>;
     /** `0` in the token-amount input mode, `$0` otherwise. */
     amountPlaceholder?: string;
@@ -73,8 +75,9 @@ function TokenPill({
 
 /**
  * The From/To card stack of the unified Transfer page (Figma 2290:3870,
- * 2365:4029, 2365:4105): only the Tokens account carries a token pill — the
- * whitelisted accounts show the bare mono amount — the direction-swap button
+ * 2365:4029, 2365:4105): the Tokens account carries the token pill on whichever
+ * side it sits — its own token as From, the token a withdraw delivers as To,
+ * selectable when the From account has a picker — the direction-swap button
  * straddles the seam, and an unchosen To renders the `-` / `Balance: -` empty
  * state. Reads the ui-v2 tokens — mount inside a `.ui-v2` scope.
  */
@@ -87,6 +90,7 @@ export const FromToAccountsCard = memo(function FromToAccountsCard({
     fromToken,
     isFromTokenLoading,
     onPickFromToken,
+    canPickFromToken,
     amountInputProps,
     amountPlaceholder = '$0',
     availableCaption,
@@ -150,8 +154,8 @@ export const FromToAccountsCard = memo(function FromToAccountsCard({
                         <TokenPill
                             token={fromToken}
                             isLoading={isFromTokenLoading}
-                            selectable={false}
-                            onClick={() => {}}
+                            selectable={canPickFromToken}
+                            onClick={onPickFromToken}
                         />
                     ) : null}
                     <span

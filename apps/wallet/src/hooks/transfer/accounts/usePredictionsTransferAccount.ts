@@ -1,12 +1,15 @@
-import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
+import { SwapFromPage } from '@dimensiondev/enums';
+import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { useQuery } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
 import { compact } from 'lodash-es';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import type { FeeValue } from '#/components/FeeRow.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS } from '#/constants/hyperliquid.js';
 import { isCompositeTransferLeg } from '#/helpers/transfer/accounts/registry.js';
 import type { TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
+import { resolvePredictionsWithdrawToken } from '#/helpers/transfer/predictionsWithdrawToken.js';
 import { resolveEoaDepositToken } from '#/helpers/transfer/resolveEoaDepositToken.js';
 import type { TransferPair } from '#/helpers/transfer/routeMatrix.js';
 import { runFundHookLeg } from '#/helpers/transfer/runFundHookLeg.js';
@@ -62,8 +65,8 @@ export function usePolymarketProxyAddress({ from, to }: TransferPair) {
 
 /**
  * The Predictions account as the From side: the Polymarket withdraw whitelist is the candidate set
- * (picked → remembered → Polygon → first), locked to Arbitrum USDC for the Perps bridge leg; the
- * withdrawable USD is the balance and the withdraw preview the fee.
+ * (picked → remembered → Polygon USDC → Polygon → first), locked to Arbitrum USDC for the Perps
+ * bridge leg; the withdrawable USD is the balance and the withdraw preview the fee.
  */
 export function usePredictionsTransferView({
     pair: { from, to },
@@ -72,6 +75,7 @@ export function usePredictionsTransferView({
     debouncedAmount,
     proxyAddress,
 }: TransferViewContext): TransferAccountView {
+    const navigate = useNavigate();
     const isFrom = from === 'predictions';
 
     const { data: withdrawWhitelist, isLoading: isWhitelistLoading } = useQuery({
@@ -100,15 +104,7 @@ export function usePredictionsTransferView({
                 ? { address: rememberedToken.tokenId, chainId: rememberedToken.chainId }
                 : (null as { address: string; chainId: number } | null),
         ]);
-        const match = picks
-            .map((pick) =>
-                withdrawWhitelist?.find(
-                    (entry) => entry.chain_id === pick.chainId && isSameAddress(entry.token_address, pick.address),
-                ),
-            )
-            .find(Boolean);
-        const fallback = withdrawWhitelist?.find((entry) => entry.chain_id === 137);
-        const target = match ?? fallback ?? withdrawWhitelist?.[0];
+        const target = resolvePredictionsWithdrawToken(withdrawWhitelist, picks);
         return target ? toFromToken(target) : null;
     }, [isFrom, picked.address, picked.chainId, rememberedToken, to, whitelistArbUsdc, withdrawWhitelist]);
 
@@ -141,8 +137,25 @@ export function usePredictionsTransferView({
         return previewFee === 0 ? 'free' : { usd: previewFee };
     }, [debouncedAmount, withdrawPreview]);
 
+    // The withdraw can land in any whitelisted token, except toward Perps, which only takes Arbitrum USDC.
+    const canPickToken = isFrom && to !== 'perps';
+    const pickToken = useCallback(() => {
+        navigate({
+            to: '/swap/select-token',
+            search: {
+                side: 'pay',
+                from: SwapFromPage.Transfer,
+                account: 'predictions',
+                // Echoed back so the picker roundtrip keeps the pair (search params have no null).
+                transferFrom: from,
+                ...(to ? { transferTo: to } : {}),
+            },
+        });
+    }, [from, navigate, to]);
+
     return {
         token,
+        ...(canPickToken ? { pickToken } : {}),
         isTokenLoading: isWhitelistLoading,
         isAvailableLoading: isWithdrawableLoading,
         availableUsd: Number(withdrawableAmount ?? 0),

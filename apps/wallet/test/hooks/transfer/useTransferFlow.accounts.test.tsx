@@ -22,6 +22,8 @@ const PROXY = '0x00000000000000000000000000000000000000bb';
 const ARB_USDC = '0xaf88d065e77c8cC2239327C5EDb3A432268e5831';
 const BASE_USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
 const POLY_USDCE = '0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174';
+const POLY_USDC = '0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359';
+const POLY_DAI = '0x8f3Cf7ad23Cd3CaDbD9735AFf958023239c6A063';
 const ARB_DAI = '0xDA10009cBd5D07dd0CeCc6364758481a1E35DC3c';
 const P_USD = '0xc011a7e12a19f7b1f670d46f03b03f3342e82dfb';
 const ROUTER = '0x00000000000000000000000000000000000000cc';
@@ -573,6 +575,18 @@ describe('useTransferFlow — From Predictions', () => {
         expect(result.fromToken).toMatchObject({ chainId: 137 });
     });
 
+    it('defaults to Polygon USDC, not to the first Polygon entry of the symbol-sorted whitelist', async () => {
+        mocks.whitelist = [
+            whitelistEntry(137, POLY_DAI, 'DAI'),
+            W_POLY,
+            whitelistEntry(137, POLY_USDC, 'USDC'),
+            W_BASE,
+        ];
+        await render({ from: 'predictions', to: 'tokens' });
+
+        expect(result.fromToken).toMatchObject({ key: `137-${POLY_USDC}`, chainId: 137, symbol: 'USDC' });
+    });
+
     it('falls back to the first whitelist entry without a Polygon one', async () => {
         mocks.whitelist = [W_BASE, W_ARB];
         await render({ from: 'predictions', to: 'tokens' });
@@ -609,8 +623,27 @@ describe('useTransferFlow — From Predictions', () => {
         expect(result.validation).toBe('route-unavailable');
     });
 
-    it('has no token picker', async () => {
+    it('Predictions → Tokens opens the withdraw-whitelist picker, echoing the pair', async () => {
         await render({ from: 'predictions', to: 'tokens' });
+        expect(result.canPickFromToken).toBe(true);
+
+        act(() => result.pickFromToken());
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: '/swap/select-token',
+            search: {
+                side: 'pay',
+                from: 'transfer',
+                account: 'predictions',
+                transferFrom: 'predictions',
+                transferTo: 'tokens',
+            },
+        });
+    });
+
+    it('Predictions → Perps has no token picker: the leg is locked to Arbitrum USDC', async () => {
+        await render({ from: 'predictions', to: 'perps' });
+        expect(result.canPickFromToken).toBe(false);
+
         act(() => result.pickFromToken());
         expect(mocks.navigate).not.toHaveBeenCalled();
     });

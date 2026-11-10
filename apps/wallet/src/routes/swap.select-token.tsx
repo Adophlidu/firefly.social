@@ -155,8 +155,11 @@ export function SelectTokenPage() {
         from === SwapFromPage.BetWithdraw ||
         (from === SwapFromPage.Transfer && account === 'predictions');
 
+    // Withdraw pickers list the whole whitelist, not only the tokens the wallet already holds.
+    const isWithdrawPicker =
+        from === SwapFromPage.BetWithdraw || (from === SwapFromPage.Transfer && account === 'predictions');
     const { data: trendingTokensForWithdraw } = useTrendingTokensForWithdraw({
-        enabled: from === SwapFromPage.BetWithdraw,
+        enabled: isWithdrawPicker,
         chainId: selectedChainId ?? undefined,
     });
     const { data: supportedChains, isLoading: isLoadingChains } = useSwapSupportedChains();
@@ -225,10 +228,10 @@ export function SelectTokenPage() {
     );
     const trendingTokens = useMemo(
         () =>
-            (from === SwapFromPage.BetWithdraw ? trendingTokensForWithdraw : rawTrendingTokensForSwap)?.filter(
+            (isWithdrawPicker ? trendingTokensForWithdraw : rawTrendingTokensForSwap)?.filter(
                 (token) => token.isStockToken !== true,
             ) || [],
-        [trendingTokensForWithdraw, rawTrendingTokensForSwap, from],
+        [trendingTokensForWithdraw, rawTrendingTokensForSwap, isWithdrawPicker],
     );
 
     const { data: rawSearchResults = [], isLoading: isSearching } = useSearchTokens(

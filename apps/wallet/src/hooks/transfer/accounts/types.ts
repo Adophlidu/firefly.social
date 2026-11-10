@@ -34,7 +34,7 @@ export interface TransferAccountView {
     sourceReceive?: TransferReceive;
     /** The current pair cannot run because of this account, on either side (geoblock, missing token). */
     routeUnavailable: boolean;
-    /** Opens the token picker; only the Tokens account has one. */
+    /** Opens the token picker: the wallet's tokens for the Tokens account, the withdraw whitelist for Predictions. */
     pickToken?: () => void;
     /**
      * The From token as `/transfer` search params, carried when only the To side changes (FW-8230):

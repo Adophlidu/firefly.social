@@ -169,8 +169,8 @@ export function useTokensTransferView({
         };
     }, [balanceData, isFrom, tokenDetail]);
 
-    // Only the tokens account has a token pill (Figma 2365:4029/4105); the whitelisted accounts
-    // transfer their resolved default token.
+    // The token pill sits with the Tokens account (Figma 2365:4029/4105): as From it picks among the
+    // wallet's own tokens.
     const pickToken = useCallback(() => {
         if (!isFrom) return;
         navigate({
