@@ -43,6 +43,13 @@ interface OrderParameters extends Record<string, unknown> {
     stop_loss_price?: string;
 }
 
+/** One opening of the order form, shared by the funnel events (#11604). */
+interface OrderFormParameters extends Record<string, unknown> {
+    firefly_wallet_address?: string;
+    token: string;
+    type: 'buy' | 'sell';
+}
+
 interface PerpsTelemetryEventParameters {
     [WalletTelemetryEventId.PERPS_ACCOUNT_OPEN_SUCCESS]: Record<string, never>;
     [WalletTelemetryEventId.PERPS_ADD_FUNDS_OPEN_SUCCESS]: { firefly_wallet_address: string };
@@ -86,6 +93,17 @@ interface PerpsTelemetryEventParameters {
         type: 'buy' | 'sell';
         order_type: 'market' | 'limit';
         target_order_type: 'market' | 'limit';
+    };
+    [WalletTelemetryEventId.PERPS_ORDER_AMOUNT_INPUT]: OrderFormParameters;
+    [WalletTelemetryEventId.PERPS_DEPOSIT_GATE_VIEW]: OrderFormParameters;
+    [WalletTelemetryEventId.PERPS_DEPOSIT_GATE_CLICK]: OrderFormParameters & { shortfall_usd?: string };
+    [WalletTelemetryEventId.PERPS_DEPOSIT_GATE_SUCCESS]: {
+        firefly_wallet_address?: string;
+        amount_usd: number;
+    };
+    [WalletTelemetryEventId.PERPS_ORDER_SUCCESS]: OrderFormParameters & {
+        order_type: 'market' | 'limit';
+        order_outcome: 'filled' | 'resting' | 'unknown';
     };
 }
 

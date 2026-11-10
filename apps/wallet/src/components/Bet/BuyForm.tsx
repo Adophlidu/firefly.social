@@ -15,7 +15,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { type Address, erc20Abi, parseUnits } from 'viem';
 import { polygon } from 'viem/chains';
@@ -218,7 +218,52 @@ function useQuickBuyAction(params: {
     return { runQuickBuy, isQuickBuying };
 }
 
-function BetDepositAction({ shortfall, onDeposit }: { shortfall: BigNumber; onDeposit: () => void }) {
+/** What the order funnel events (#11605) share for one buy form. */
+interface BetFormTelemetry extends Record<string, unknown> {
+    event_slug?: string;
+    event_title?: string;
+    market_slug?: string;
+    market_title?: string;
+    market_group_item_name?: string;
+    market_outcome: string;
+    proxy_wallet_address: string;
+    order_type: 'market' | 'limit';
+}
+
+/** Reports the first amount the user enters on this form; a draft restored after a deposit does not count. */
+function useBetAmountInputTelemetry(value: string, restoredValue: string | undefined, telemetry: BetFormTelemetry) {
+    const reportedRef = useRef(false);
+    const telemetryRef = useRef(telemetry);
+    telemetryRef.current = telemetry;
+    useEffect(() => {
+        if (reportedRef.current || !value || value === restoredValue || !BigNumber(value).gt(0)) return;
+        reportedRef.current = true;
+        captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_MARKET_AMOUNT_INPUT, telemetryRef.current);
+    }, [restoredValue, value]);
+}
+
+function BetDepositAction({
+    shortfall,
+    onDeposit,
+    telemetry,
+}: {
+    shortfall: BigNumber;
+    onDeposit: () => void;
+    telemetry: BetFormTelemetry;
+}) {
+    const shortfallUsd = shortfall.toFixed(2);
+    const viewRef = useRef({ ...telemetry, shortfall_usd: shortfallUsd });
+    useEffect(() => {
+        // Once each time the gate appears, with the shortfall it first showed.
+        captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_DEPOSIT_GATE_VIEW, viewRef.current);
+    }, []);
+    const handleDeposit = () => {
+        captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_DEPOSIT_GATE_CLICK, {
+            ...telemetry,
+            shortfall_usd: shortfallUsd,
+        });
+        onDeposit();
+    };
     return (
         <>
             <div className="text-center text-small text-second">
@@ -226,7 +271,7 @@ function BetDepositAction({ shortfall, onDeposit }: { shortfall: BigNumber; onDe
                     You need {formatTokenUSD(shortfall.toString(), { minDisplay: 0.01 })} more to place this order.
                 </Trans>
             </div>
-            <Button variant="primary" size="lg" className="h-12 w-full rounded-full" onClick={onDeposit}>
+            <Button variant="primary" size="lg" className="h-12 w-full rounded-full" onClick={handleDeposit}>
                 <Trans>Deposit to trade</Trans>
             </Button>
         </>
@@ -287,6 +332,13 @@ export function BuyMarketForm({
     });
     const amount = form.watch('amount');
     const amountBN = safe(amount, 0);
+    const funnelTelemetry: BetFormTelemetry = {
+        ...telemetryContext,
+        market_outcome: outcome,
+        proxy_wallet_address: proxyAddress ?? '',
+        order_type: 'market',
+    };
+    useBetAmountInputTelemetry(amount, defaultAmount, funnelTelemetry);
 
     const feeRate = useMemo(() => parsePolymarketTakerFeeRate(feesEnabled, feeSchedule), [feesEnabled, feeSchedule]);
     const avgPriceForFee =
@@ -470,7 +522,11 @@ export function BuyMarketForm({
                 {geoRestricted ? (
                     <RestrictedRegionButton className="h-12 w-full rounded-full opacity-50" />
                 ) : depositShortfall ? (
-                    <BetDepositAction shortfall={depositShortfall} onDeposit={() => onDeposit({ amount })} />
+                    <BetDepositAction
+                        shortfall={depositShortfall}
+                        onDeposit={() => onDeposit({ amount })}
+                        telemetry={funnelTelemetry}
+                    />
                 ) : showQuickBuyButtons ? (
                     <>
                         <Button
@@ -605,6 +661,13 @@ export function BuyLimitForm({
 
     const limitPriceCents = form.watch('limitPriceCents');
     const shares = form.watch('shares') ?? '';
+    const funnelTelemetry: BetFormTelemetry = {
+        ...telemetryContext,
+        market_outcome: outcome,
+        proxy_wallet_address: proxyAddress ?? '',
+        order_type: 'limit',
+    };
+    useBetAmountInputTelemetry(shares, defaultShares, funnelTelemetry);
 
     const limitPriceDollars = BigNumber(limitPriceCents || 0).div(100);
 
@@ -858,6 +921,7 @@ export function BuyLimitForm({
                     <BetDepositAction
                         shortfall={depositShortfall}
                         onDeposit={() => onDeposit({ shares, limitPrice: limitPriceDollars.toString() })}
+                        telemetry={funnelTelemetry}
                     />
                 ) : showQuickBuyButtons ? (
                     <>

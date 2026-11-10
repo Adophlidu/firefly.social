@@ -58,6 +58,12 @@ export enum WalletTelemetryEventId {
     BETS_DEPOSIT_VIA_CRYPTO_CLICK = 'bets_deposit_via_crypto_click',
     BETS_DEPOSIT_VIA_CRYPTO_CHANGE_CHAIN = 'bets_deposit_via_crypto_change_chain',
     BETS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN = 'bets_deposit_via_crypto_change_token',
+    // order funnel (#11605)
+    BETS_MARKET_AMOUNT_INPUT = 'bets_market_amount_input',
+    BETS_DEPOSIT_GATE_VIEW = 'bets_deposit_gate_view',
+    BETS_DEPOSIT_GATE_CLICK = 'bets_deposit_gate_click',
+    BETS_DEPOSIT_GATE_SUCCESS = 'bets_deposit_gate_success',
+    BETS_MARKET_BUY_SUCCESS = 'bets_market_buy_success',
 
     // perps
     PERPS_ACCOUNT_OPEN_SUCCESS = 'perps_account_open_success',
@@ -88,6 +94,12 @@ export enum WalletTelemetryEventId {
     PERPS_MARKET_SELL_OPEN_SUCCESS = 'perps_market_sell_open_success',
     PERPS_MARKET_SELL_CLICK = 'perps_market_sell_click',
     PERPS_ORDER_TYPE_CHANGE_CLICK = 'perps_order_type_change_click',
+    // order funnel (#11604)
+    PERPS_ORDER_AMOUNT_INPUT = 'perps_order_amount_input',
+    PERPS_DEPOSIT_GATE_VIEW = 'perps_deposit_gate_view',
+    PERPS_DEPOSIT_GATE_CLICK = 'perps_deposit_gate_click',
+    PERPS_DEPOSIT_GATE_SUCCESS = 'perps_deposit_gate_success',
+    PERPS_ORDER_SUCCESS = 'perps_order_success',
 }
 
 export function captureWalletTelemetryEvent(event: WalletTelemetryEventId, params: Record<string, unknown>) {

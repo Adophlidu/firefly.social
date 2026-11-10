@@ -36,7 +36,7 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
     getPerpsLeveragePositionLimit,
@@ -315,6 +315,21 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         );
     }, [direction, openId, perpsAddress, telemetryMaxLeverage, telemetryToken]);
 
+    const amountInputReportedRef = useRef(false);
+    useEffect(() => {
+        amountInputReportedRef.current = false;
+    }, [openId]);
+    useEffect(() => {
+        if (amountInputReportedRef.current || !sizeInput || sizeInput === draft?.sizeInput) return;
+        if (!new BigNumber(sizeInput).gt(0)) return;
+        amountInputReportedRef.current = true;
+        capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_ORDER_AMOUNT_INPUT, {
+            firefly_wallet_address: perpsAddress,
+            token: telemetryToken,
+            type: direction,
+        });
+    }, [direction, draft?.sizeInput, perpsAddress, sizeInput, telemetryToken]);
+
     useEffect(() => {
         if (orderType !== 'limit' || !midPrice || !coinInfo) return;
         if (!limitPrice || !validatePerpsPriceInput(limitPrice, coinInfo.szDecimals)) {
@@ -502,6 +517,14 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 };
             }),
         async onSuccess({ response, orderNotifications }, _variables, context) {
+            const orderOutcome = resolvePerpsOrderOutcome(response);
+            capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_ORDER_SUCCESS, {
+                firefly_wallet_address: perpsAddress,
+                token: telemetryToken,
+                type: direction,
+                order_type: orderType,
+                order_outcome: orderOutcome ?? 'unknown',
+            });
             clearPerpsOrderDraft();
             setSizeInput('');
             setSizePercentage(0);
@@ -509,7 +532,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 coin: context?.coin ?? rawCoin,
                 address: context?.address ?? address ?? undefined,
                 requestId: context?.requestId,
-                orderOutcome: resolvePerpsOrderOutcome(response),
+                orderOutcome,
                 // Attached TP/SL orders have their own later execution notifications.
                 orderNotifications,
             });
@@ -619,6 +642,24 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         draft?.depositedAt !== undefined &&
         !new BigNumber(available).gt(draft.availableBeforeDeposit ?? '0');
     const marginShortfall = canCalculateOrderSummary ? getPerpsMarginShortfall(marginRequired, available) : null;
+    const showsDepositGate = needsDeposit && !isDepositLanding && !isBlocked;
+    const formTelemetryRef = useRef({ firefly_wallet_address: perpsAddress, token: telemetryToken, type: direction });
+    formTelemetryRef.current = { firefly_wallet_address: perpsAddress, token: telemetryToken, type: direction };
+    // Once each time the gate appears, not on every token or direction change while it shows.
+    useEffect(() => {
+        if (showsDepositGate)
+            capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_DEPOSIT_GATE_VIEW, formTelemetryRef.current);
+    }, [showsDepositGate]);
+
+    const handleDepositGateClick = () => {
+        capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_DEPOSIT_GATE_CLICK, {
+            firefly_wallet_address: perpsAddress,
+            token: telemetryToken,
+            type: direction,
+            shortfall_usd: marginShortfall?.toFixed(2),
+        });
+        return handleOpenDeposit();
+    };
 
     const submitDisabled =
         orderMutation.isPending ||
@@ -881,7 +922,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         'h-12 w-full rounded-full text-base font-bold text-white disabled:opacity-40',
                         direction === 'buy' ? 'bg-success' : 'bg-danger',
                     )}
-                    onClick={() => void (needsDeposit ? handleOpenDeposit() : handleOrderSubmit())}
+                    onClick={() => void (needsDeposit ? handleDepositGateClick() : handleOrderSubmit())}
                 >
                     {orderMutation.isPending ? (
                         <Trans>Submitting…</Trans>

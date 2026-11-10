@@ -417,6 +417,11 @@ export enum EventId {
     BETS_DEPOSIT_VIA_CRYPTO_CLICK = 'bets_deposit_via_crypto_click',
     BETS_DEPOSIT_VIA_CRYPTO_CHANGE_CHAIN = 'bets_deposit_via_crypto_change_chain',
     BETS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN = 'bets_deposit_via_crypto_change_token',
+    BETS_MARKET_AMOUNT_INPUT = 'bets_market_amount_input',
+    BETS_DEPOSIT_GATE_VIEW = 'bets_deposit_gate_view',
+    BETS_DEPOSIT_GATE_CLICK = 'bets_deposit_gate_click',
+    BETS_DEPOSIT_GATE_SUCCESS = 'bets_deposit_gate_success',
+    BETS_MARKET_BUY_SUCCESS = 'bets_market_buy_success',
 
     // perps
     PERPS_CLICK = 'perps_click',
@@ -450,6 +455,11 @@ export enum EventId {
     PERPS_MARKET_SELL_OPEN_SUCCESS = 'perps_market_sell_open_success',
     PERPS_MARKET_SELL_CLICK = 'perps_market_sell_click',
     PERPS_ORDER_TYPE_CHANGE_CLICK = 'perps_order_type_change_click',
+    PERPS_ORDER_AMOUNT_INPUT = 'perps_order_amount_input',
+    PERPS_DEPOSIT_GATE_VIEW = 'perps_deposit_gate_view',
+    PERPS_DEPOSIT_GATE_CLICK = 'perps_deposit_gate_click',
+    PERPS_DEPOSIT_GATE_SUCCESS = 'perps_deposit_gate_success',
+    PERPS_ORDER_SUCCESS = 'perps_order_success',
 
     // SuperFortune ("fortune-telling predictions") on FIFA World Cup game detail
     BETS_SUPERFORTUNE_CLICK = 'bets_superfortune_click',
@@ -2799,6 +2809,68 @@ export interface Events extends Record<EventId, Event> {
             token_symbol: string;
         };
     };
+    [EventId.BETS_MARKET_AMOUNT_INPUT]: {
+        type: EventType.Interact;
+        parameters: {
+            event_slug: string;
+            event_title: string;
+            market_slug: string;
+            market_title: string;
+            market_group_item_name?: string;
+            market_outcome: string;
+            proxy_wallet_address: string;
+            order_type: 'market' | 'limit';
+        };
+    };
+    [EventId.BETS_DEPOSIT_GATE_VIEW]: {
+        type: EventType.Interact;
+        parameters: {
+            event_slug: string;
+            event_title: string;
+            market_slug: string;
+            market_title: string;
+            market_group_item_name?: string;
+            market_outcome: string;
+            proxy_wallet_address: string;
+            order_type: 'market' | 'limit';
+            shortfall_usd: string;
+        };
+    };
+    [EventId.BETS_DEPOSIT_GATE_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            event_slug: string;
+            event_title: string;
+            market_slug: string;
+            market_title: string;
+            market_group_item_name?: string;
+            market_outcome: string;
+            proxy_wallet_address: string;
+            order_type: 'market' | 'limit';
+            shortfall_usd: string;
+        };
+    };
+    [EventId.BETS_DEPOSIT_GATE_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            proxy_wallet_address: string;
+            amount_usd: number;
+        };
+    };
+    [EventId.BETS_MARKET_BUY_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            event_slug: string;
+            event_title: string;
+            market_slug: string;
+            market_title: string;
+            market_group_item_name?: string;
+            market_outcome: string;
+            proxy_wallet_address: string;
+            order_type: 'market' | 'limit';
+            amount: string;
+        };
+    };
 
     [EventId.PERPS_CLICK]: {
         type: EventType.Interact;
@@ -3025,6 +3097,48 @@ export interface Events extends Record<EventId, Event> {
             type: 'buy' | 'sell';
             order_type: 'market' | 'limit';
             target_order_type: 'market' | 'limit';
+        };
+    };
+    [EventId.PERPS_ORDER_AMOUNT_INPUT]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address?: string;
+            token: string;
+            type: 'buy' | 'sell';
+        };
+    };
+    [EventId.PERPS_DEPOSIT_GATE_VIEW]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address?: string;
+            token: string;
+            type: 'buy' | 'sell';
+        };
+    };
+    [EventId.PERPS_DEPOSIT_GATE_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address?: string;
+            token: string;
+            type: 'buy' | 'sell';
+            shortfall_usd?: string;
+        };
+    };
+    [EventId.PERPS_DEPOSIT_GATE_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address?: string;
+            amount_usd: number;
+        };
+    };
+    [EventId.PERPS_ORDER_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address?: string;
+            token: string;
+            type: 'buy' | 'sell';
+            order_type: 'market' | 'limit';
+            order_outcome: 'filled' | 'resting' | 'unknown';
         };
     };
 }

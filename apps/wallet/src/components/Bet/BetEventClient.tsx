@@ -450,6 +450,19 @@ function BetEventContent({ id, proxyAddress }: { id: string; proxyAddress: Addre
         async onSuccess(_data, variables) {
             closeSnackbar(PLACE_ORDER_TOAST_ID);
             const isLimitOrder = variables.overrideLimitPrice !== undefined;
+            if (variables.side === 'BUY') {
+                captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_MARKET_BUY_SUCCESS, {
+                    event_slug: data.parentEvent?.slug || paramEventSlug,
+                    event_title: data.parentEvent?.title || '',
+                    market_slug: data.slug || id,
+                    market_title: data.question || '',
+                    market_group_item_name: data.groupItemTitle || undefined,
+                    market_outcome: outcome,
+                    proxy_wallet_address: proxyAddress ?? '',
+                    order_type: isLimitOrder ? 'limit' : 'market',
+                    amount: String(variables.amount),
+                });
+            }
 
             if (isLimitOrder) {
                 enqueueSuccessMessage(<Trans>Order placed</Trans>);

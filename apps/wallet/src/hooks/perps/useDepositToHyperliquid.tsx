@@ -23,6 +23,8 @@ import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
 import { markPerpsOrderDraftDeposited } from '#/helpers/perpsOrderDraft.js';
+import { capturePerpsWalletEvent } from '#/helpers/perpsTelemetry.js';
+import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
 import { clampAmountToDelivered } from '#/helpers/transfer/clampAmountToDelivered.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
@@ -138,6 +140,12 @@ export function useDepositToHyperliquid({
             closeSnackbar(toastId);
             // Started from the order form: stay open so comeback lands on the restored form (#11604).
             const returnsToOrderForm = !successPath && markPerpsOrderDraftDeposited();
+            if (returnsToOrderForm) {
+                capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_DEPOSIT_GATE_SUCCESS, {
+                    firefly_wallet_address: evmAddress ?? undefined,
+                    amount_usd: Number(amount) * (depositToken?.price ?? 0),
+                });
+            }
             await publishPerpsMutation('deposit', 'success', { keepWalletOpen: returnsToOrderForm });
             if (successPath) {
                 if (!compositeLegB) {

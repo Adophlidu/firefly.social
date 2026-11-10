@@ -302,7 +302,14 @@ function DepositClient() {
                         token_amount: Number(amount) || 0,
                         amount_usd: Number(usdValue) || 0,
                     });
-                    void mutateAsync();
+                    void mutateAsync().then(() => {
+                        // Only a deposit started from the order form's gate (#11605).
+                        if (!successPath) return;
+                        captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_DEPOSIT_GATE_SUCCESS, {
+                            proxy_wallet_address: polymarketAccount?.proxyAddress ?? '',
+                            amount_usd: Number(usdValue) || 0,
+                        });
+                    });
                 }}
             />
         </div>

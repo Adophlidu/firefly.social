@@ -57,6 +57,11 @@ describe('Perps telemetry parameters', () => {
             'perps_market_sell_open_success',
             'perps_market_sell_click',
             'perps_order_type_change_click',
+            'perps_order_amount_input',
+            'perps_deposit_gate_view',
+            'perps_deposit_gate_click',
+            'perps_deposit_gate_success',
+            'perps_order_success',
         ]);
     });
 
