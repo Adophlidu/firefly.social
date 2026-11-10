@@ -10,6 +10,7 @@ export interface ClickableButtonProps extends DetailedHTMLProps<
 > {
     enableDefault?: boolean;
     enablePropagate?: boolean;
+    /** Keep the browser outline and skip the built-in focus ring, for a button that draws its own focus style. */
     enableOutline?: boolean;
     loading?: boolean;
     onlyLoading?: boolean;
@@ -34,7 +35,8 @@ export const ClickableButton = memo(function ClickableButton({
             disabled={props.disabled || loading}
             className={cn(
                 {
-                    'outline-none': !enableOutline,
+                    // Keyboard focus shows a ring instead of the browser outline; a caller's ring classes win.
+                    'focus-visible:ring-highlight/40 outline-none focus-visible:ring-2': !enableOutline,
                     'disabled:cursor-not-allowed disabled:opacity-50': !!props.disabled || loading,
                     'flex items-center justify-center gap-1': loading,
                 },

@@ -66,6 +66,17 @@ const RULES: readonly GuidelineRule[] = [
         ),
     },
     {
+        title: 'Keyboard focus shows a ring',
+        detail: (
+            <>
+                Every button built on <code>ClickableButton</code> (<code>ActionButton</code>, <code>IconButton</code>,
+                the cards) draws <code>focus-visible:ring-2 ring-highlight/40</code> on keyboard focus; a mouse click
+                shows nothing. Do not remove it with <code>focus-visible:ring-0</code>. A button that draws its own
+                focus style passes <code>enableOutline</code> and owns the whole focus look.
+            </>
+        ),
+    },
+    {
         title: 'What stays hand-rolled',
         detail: (
             <>

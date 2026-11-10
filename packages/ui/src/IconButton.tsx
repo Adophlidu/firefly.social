@@ -69,7 +69,7 @@ export const IconButton = memo(function IconButton({
                 onlyLoading
                 loadingSize={size}
                 className={cn(
-                    'hover:bg-lightBg active:bg-lightBg focus-visible:ring-highlight/40 inline-flex shrink-0 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2',
+                    'hover:bg-lightBg active:bg-lightBg inline-flex shrink-0 items-center justify-center transition-colors',
                     BOX_CLASS_NAME[size],
                     shape === 'circle' ? 'rounded-full' : SQUARE_RADIUS_CLASS_NAME[size],
                     className,
