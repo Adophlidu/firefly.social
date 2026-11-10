@@ -3,7 +3,7 @@
 import { memo, type ReactNode } from 'react';
 
 import { ClickableButton } from '#/ClickableButton.js';
-import { SnackbarContent, type SnackbarMessage, useSnackbar } from '#/Snackbar.js';
+import { SNACKBAR_ACTION_CLASS, SnackbarContent, type SnackbarMessage, useSnackbar } from '#/Snackbar.js';
 
 export interface LinkActionSnackbarProps {
     id: string;
@@ -35,7 +35,7 @@ export const LinkActionSnackbar = memo(function LinkActionSnackbar({
             description={description}
             action={
                 <ClickableButton
-                    className="hover:bg-snackbarCloseHover h-7 shrink-0 rounded-full border border-current px-3 text-xs font-bold text-current"
+                    className={SNACKBAR_ACTION_CLASS}
                     onClick={() => {
                         window.open(href, '_blank', 'noopener,noreferrer');
                     }}

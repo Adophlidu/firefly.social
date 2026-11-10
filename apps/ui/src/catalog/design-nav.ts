@@ -59,6 +59,12 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
                 description: 'Small non-interactive labels and unread counts: tones, soft or solid, two sizes.',
             },
             {
+                slug: 'guideline-snackbar',
+                title: 'Snackbar',
+                href: '/guidelines/snackbar',
+                description: 'One neutral surface for every variant, the icon as the only signal, outline actions.',
+            },
+            {
                 slug: 'guideline-empty-state',
                 title: 'Empty state',
                 href: '/guidelines/empty-state',

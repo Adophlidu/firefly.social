@@ -167,7 +167,7 @@ import '@dimensiondev/ui/FootballLoading.css';
             slug: 'snackbar',
             title: 'Snackbar',
             description:
-                'Live @dimensiondev/ui/Snackbar — SnackbarContent variants plus enqueue triggers via SnackbarProvider.',
+                'Live @dimensiondev/ui/Snackbar — one neutral surface for every variant, told apart by the icon (only error is tinted). SnackbarContent variants, a description line, LinkActionSnackbar, plus enqueue triggers via SnackbarProvider. Rules: /ui/guidelines/snackbar.',
             examples: [
                 {
                     render: <SnackbarDemo />,

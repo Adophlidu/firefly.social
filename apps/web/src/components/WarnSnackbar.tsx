@@ -1,11 +1,11 @@
 'use client';
 
 import { ClipboardCheckIcon } from '@dimensiondev/icons/ClipboardCheckIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { useSnackbar } from '@dimensiondev/ui/Snackbar';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
+import { SNACKBAR_SURFACE_CLASS, useSnackbar } from '@dimensiondev/ui/Snackbar';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
@@ -32,13 +32,13 @@ export function WarnSnackbar({ id, detail, message, ref }: ErrorReportSnackbarPr
     const [copied, handleCopy] = useCopyText(`${name}\n\n${description}`, { enqueueSuccessMessage: false });
 
     return (
-        <div ref={ref} className="rounded-lg bg-snackbarWarning shadow-lg">
+        <div ref={ref} className={SNACKBAR_SURFACE_CLASS}>
             <div className="w-full text-sm">
                 <div className="p-2 pl-3">
-                    <div className="flex max-w-[400px] items-center text-white">
+                    <div className="flex max-w-[400px] items-center">
                         <div className="mr-auto flex grow cursor-pointer items-center" onClick={handleExpandClick}>
-                            <div className="mr-1 inline-block p-2 text-white">
-                                <InfoCircleIcon variant="filled" className="size-[20px] text-white" />
+                            <div className="mr-1 inline-block p-2">
+                                <InfoCircleIcon className="size-5" />
                             </div>
                             <div
                                 className="break-word font-bold"
@@ -51,12 +51,7 @@ export function WarnSnackbar({ id, detail, message, ref }: ErrorReportSnackbarPr
                                 {message}
                             </div>
                         </div>
-                        <CloseIcon
-                            width={16}
-                            height={16}
-                            className="ml-4 size-4 shrink-0 cursor-pointer text-white"
-                            onClick={handleDismiss}
-                        />
+                        <CloseButton className="ml-4" size="sm" onClick={handleDismiss} />
                     </div>
                 </div>
                 {detail ? (
@@ -66,25 +61,25 @@ export function WarnSnackbar({ id, detail, message, ref }: ErrorReportSnackbarPr
                                 className="max-h-[90px] max-w-[400px] overflow-auto break-words p-4 pt-0"
                                 style={{ scrollbarWidth: 'none' }}
                             >
-                                <div className="whitespace-pre-wrap text-sm text-white">{detail}</div>
+                                <div className="whitespace-pre-wrap text-sm text-second">{detail}</div>
                             </div>
                         ) : null}
                         <div className="flex px-4 pb-2">
                             <div
-                                className="inline-block cursor-pointer text-white underline"
+                                className="inline-block cursor-pointer text-second underline hover:text-main"
                                 onClick={handleExpandClick}
                             >
                                 {expanded ? <Trans>Show less</Trans> : <Trans>Show more</Trans>}
                             </div>
                             <ClickableButton
-                                className="ml-auto inline-flex cursor-pointer items-center text-white"
+                                className="ml-auto inline-flex cursor-pointer items-center text-second hover:text-main"
                                 onClick={() => handleCopy()}
                                 aria-label={copied ? 'Copied' : 'Copy warning details'}
                             >
                                 {copied ? (
-                                    <ClipboardCheckIcon variant="filled" className="mr-1 size-3" />
+                                    <ClipboardCheckIcon className="mr-1 size-3" />
                                 ) : (
-                                    <CopyIcon variant="filled" className="mr-1 size-3" />
+                                    <CopyIcon className="mr-1 size-3" />
                                 )}
                                 {copied ? <Trans>Copied</Trans> : <Trans>Copy</Trans>}
                             </ClickableButton>

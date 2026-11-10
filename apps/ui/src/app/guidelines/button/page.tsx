@@ -71,7 +71,8 @@ const RULES: readonly GuidelineRule[] = [
             <>
                 Icon-only controls (<code>IconButton</code>); filter chips and selected pills (<code>Tabs</code>); state
                 toggles such as Follow or Watch; the composer Send button; the sidebar Post button with its collapse
-                animation; snackbar actions; and branded buttons such as the signup <code>SquareButton</code>.
+                animation; snackbar actions (<code>SNACKBAR_ACTION_CLASS</code>); and branded buttons such as the signup{' '}
+                <code>SquareButton</code>.
             </>
         ),
     },

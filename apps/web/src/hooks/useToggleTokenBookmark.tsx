@@ -57,7 +57,7 @@ export function useToggleTokenBookmark(options: BookmarkTokenOptions, propBookma
                 ) : (
                     <Trans>Failed to add to Bookmarks. {error.message}</Trans>
                 ),
-                { icon: <AlertCircleIcon variant="filled" color="#ff3545" className="size-6 text-white" /> },
+                { icon: <AlertCircleIcon className="size-5 text-danger" /> },
             );
         },
     });

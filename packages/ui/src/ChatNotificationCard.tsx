@@ -5,6 +5,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode } from 'react';
 
 import { IconButton } from '#/IconButton.js';
+import { SNACKBAR_SURFACE_CLASS } from '#/Snackbar.js';
 
 export interface ChatNotificationCardProps {
     /** Conversation name. */
@@ -40,7 +41,8 @@ export const ChatNotificationCard = memo(function ChatNotificationCard({
             role="button"
             tabIndex={0}
             className={cn(
-                'border-line bg-primaryBottom text-main shadow-popover relative flex w-[343px] cursor-pointer items-start gap-3 rounded-2xl border p-4',
+                'relative flex w-[343px] cursor-pointer items-start gap-3 p-4',
+                SNACKBAR_SURFACE_CLASS,
                 className,
             )}
             onClick={onOpen}
@@ -52,14 +54,14 @@ export const ChatNotificationCard = memo(function ChatNotificationCard({
         >
             {icon ? <div className="mt-0.5 shrink-0">{icon}</div> : null}
             <div className="min-w-0 flex-1 pr-5">
-                <p className="truncate text-sm font-bold">{title}</p>
+                <p className="truncate text-sm font-medium">{title}</p>
                 <p className="text-second mt-1 line-clamp-2 text-sm">{body}</p>
             </div>
             <IconButton
                 icon={CloseIcon}
                 label={dismissLabel}
                 size="sm"
-                className="hover:bg-line active:bg-line absolute right-2 top-2"
+                className="text-second hover:text-main absolute right-2 top-2"
                 onClick={onClose}
             />
         </div>

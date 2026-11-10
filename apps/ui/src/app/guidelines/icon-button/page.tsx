@@ -62,8 +62,7 @@ const RULES: readonly GuidelineRule[] = [
         detail: (
             <>
                 <code>hover:bg-lightBg</code> is built in, with the same fill on press and a focus ring for keyboards.
-                On a colored surface, swap the fill (for example <code>hover:bg-snackbarCloseHover</code>), never remove
-                it.
+                On a colored surface, swap the fill (for example <code>hover:bg-white/10</code>), never remove it.
             </>
         ),
     },

@@ -281,28 +281,27 @@ export function SnackbarProvider({ autoHideDuration, children, containerClassNam
     );
 }
 
-// The snackbar* tokens are calmer than the semantic colours; every fill takes white text.
-const variantClasses: Record<SnackbarVariant, string> = {
-    default: 'bg-snackbarDefault text-white',
-    success: 'bg-snackbarSuccess text-white',
-    error: 'bg-snackbarError text-white',
-    warning: 'bg-snackbarWarning text-white',
-    info: 'bg-snackbarInfo text-white',
-};
+/** The one neutral surface every toast sits on; the variant shows only through its icon. See /ui/guidelines/snackbar. */
+export const SNACKBAR_SURFACE_CLASS = 'border-line bg-primaryBottom text-main rounded-2xl border';
+
+/** Outline pill for a toast's trailing action, such as Open link or Undo. */
+export const SNACKBAR_ACTION_CLASS =
+    'border-line text-main hover:bg-lightBg active:bg-lightBg h-7 shrink-0 rounded-full border px-3 text-xs font-bold';
 
 function VariantIcon({ variant }: { variant: SnackbarVariant }) {
-    const common = 'size-6';
+    const common = 'size-5';
     switch (variant) {
         case 'success':
-            return <CheckCircleIcon variant="filled" className={common} />;
+            return <CheckCircleIcon className={common} />;
         case 'error':
-            return <CloseCircleIcon variant="filled" className={common} />;
+            // Errors keep the danger tint so they still stand out on the neutral surface.
+            return <CloseCircleIcon className={cn(common, 'text-danger')} />;
         case 'warning':
-            return <AlertCircleIcon variant="filled" className={common} />;
+            return <AlertCircleIcon className={common} />;
         case 'info':
         case 'default':
         default:
-            return <InfoCircleIcon variant="filled" className={common} />;
+            return <InfoCircleIcon className={common} />;
     }
 }
 
@@ -342,8 +341,8 @@ export const SnackbarContent = forwardRef<
         <div
             ref={ref}
             className={cn(
-                'relative flex min-w-[300px] max-w-[560px] items-center justify-between rounded-lg px-4 py-3 text-sm shadow-lg',
-                variantClasses[variant],
+                'relative flex min-w-[300px] max-w-[560px] items-center justify-between gap-3 p-4 text-sm',
+                SNACKBAR_SURFACE_CLASS,
                 className,
             )}
             onMouseEnter={onMouseEnter}
@@ -351,22 +350,21 @@ export const SnackbarContent = forwardRef<
             {...props}
         >
             <div className="flex min-w-0 flex-1 items-center gap-3">
-                <div className="flex size-6 shrink-0 items-center justify-center rounded-full">
+                <div className="flex size-5 shrink-0 items-center justify-center">
                     {icon ?? <VariantIcon variant={variant} />}
                 </div>
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <div className={cn({ 'font-medium': !!description })}>{children}</div>
-                    {description ? <div className="opacity-85">{description}</div> : null}
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <div className="font-medium">{children}</div>
+                    {description ? <div className="text-second">{description}</div> : null}
                 </div>
             </div>
-            {action ? <div className="ml-3 shrink-0">{action}</div> : null}
+            {action ? <div className="shrink-0">{action}</div> : null}
             {onClose ? (
                 <IconButton
                     icon={CloseIcon}
                     label={t`Close`}
                     size="sm"
-                    className="hover:bg-snackbarCloseHover active:bg-snackbarCloseHover ml-2"
-                    iconProps={{ className: '!text-current' }}
+                    className="text-second hover:text-main -mr-1"
                     onClick={onClose}
                 />
             ) : null}

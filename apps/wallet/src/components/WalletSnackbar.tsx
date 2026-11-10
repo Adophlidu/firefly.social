@@ -1,5 +1,6 @@
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { SnackbarContent } from '@dimensiondev/ui/Snackbar';
+import { SNACKBAR_ACTION_CLASS, SnackbarContent } from '@dimensiondev/ui/Snackbar';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode } from 'react';
 
 export type WalletSnackbarVariant = 'success' | 'error' | 'loading';
@@ -21,7 +22,7 @@ export interface WalletSnackbarProps {
 
 /**
  * The wallet's snackbar, drawn with the shared SnackbarContent so it matches apps/web.
- * Loading uses the neutral fill with a spinner in place of the variant icon. Width comes
+ * Loading uses the default variant with a spinner in place of the variant icon. Width comes
  * from the provider's `inset-x-4` container, so the card stretches instead of using the
  * shared 300-560px range.
  */
@@ -36,14 +37,17 @@ export const WalletSnackbar = memo(function WalletSnackbar({
     return (
         <SnackbarContent
             variant={variant === 'loading' ? 'default' : variant}
-            icon={variant === 'loading' ? <LoadingIcon className="text-white" /> : undefined}
+            icon={variant === 'loading' ? <LoadingIcon /> : undefined}
             className="w-full min-w-0 max-w-none"
             description={description}
             action={
                 action ? (
                     <button
                         type="button"
-                        className="flex h-7 cursor-pointer items-center rounded-md bg-white/15 px-2.5 text-xs font-medium outline-none hover:bg-white/25 focus-visible:ring-2 focus-visible:ring-white/60"
+                        className={cn(
+                            SNACKBAR_ACTION_CLASS,
+                            'flex cursor-pointer items-center outline-none focus-visible:ring-2 focus-visible:ring-highlight/40',
+                        )}
                         onPointerDown={(event) => event.stopPropagation()}
                         onClick={(event) => {
                             event.stopPropagation();

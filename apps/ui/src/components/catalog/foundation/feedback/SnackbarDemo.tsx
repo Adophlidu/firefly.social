@@ -1,5 +1,6 @@
 'use client';
 
+import { LinkActionSnackbar } from '@dimensiondev/ui/LinkActionSnackbar';
 import { SnackbarContent, SnackbarProvider, useSnackbar } from '@dimensiondev/ui/Snackbar';
 import { memo } from 'react';
 
@@ -46,6 +47,17 @@ export const SnackbarDemo = memo(function SnackbarDemo() {
                     <SnackbarContent variant="success">Changes saved</SnackbarContent>
                     <SnackbarContent variant="error">Something went wrong</SnackbarContent>
                     <SnackbarContent variant="warning">Check your connection</SnackbarContent>
+                    <SnackbarContent variant="info">A new version is available</SnackbarContent>
+                    <SnackbarContent variant="default" description="It goes out at 9:00 AM." onClose={() => {}}>
+                        Post scheduled
+                    </SnackbarContent>
+                    <LinkActionSnackbar
+                        id="demo-link"
+                        message="Share link copied"
+                        description="The link is on your clipboard."
+                        href="https://firefly.social"
+                        openLabel="Open link"
+                    />
                 </div>
             </div>
         </SnackbarProvider>
