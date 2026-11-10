@@ -76,6 +76,7 @@ export function LoginEmail() {
     const { setAsyncStatus } = useGlobalState();
     const [email, setEmail] = useState('');
     const [passcode, setPasscode] = useState('');
+    const [sentTo, setSentTo] = useState<string | null>(null);
 
     const emailRef = useRef<HTMLInputElement>(null);
     const passcodeRef = useRef<HTMLInputElement>(null);
@@ -167,8 +168,16 @@ export function LoginEmail() {
                             />
                         ) : null}
                     </div>
-                    <SendPasscodeButton email={email} disabled={!email || !isValidEmail} />
+                    <SendPasscodeButton email={email} disabled={!email || !isValidEmail} onSent={setSentTo} />
                 </div>
+                {sentTo && sentTo === email ? (
+                    <p className="-mt-3 text-xs text-second">
+                        <Trans>
+                            Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t
+                            see it.
+                        </Trans>
+                    </p>
+                ) : null}
                 <ActionButton
                     className="flex-none"
                     disabled={loading || !email || !passcode || !isValidEmail || !isValidPasscode}
@@ -184,6 +193,11 @@ export function LoginEmail() {
                         <Trans>Connect</Trans>
                     )}
                 </ActionButton>
+                {loading ? (
+                    <p className="-mt-3 text-center text-xs text-second">
+                        <Trans>Setting up your account. This can take a few seconds.</Trans>
+                    </p>
+                ) : null}
             </div>
         </form>
     );

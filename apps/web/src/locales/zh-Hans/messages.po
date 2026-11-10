@@ -5627,6 +5627,9 @@ msgstr "使用 Google 继续"
 msgid "Position"
 msgstr "仓位"
 
+msgid "Setting up your account. This can take a few seconds."
+msgstr "正在设置你的账户，可能需要几秒钟。"
+
 msgid "Unfollow"
 msgstr "取消关注"
 
@@ -6498,6 +6501,9 @@ msgstr "UID: {0}"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "所有者可以为每个指定地址设置不同的税率。"
+
+msgid "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+msgstr "已发送至 {sentTo}。邮件最多可能需要一分钟才能送达；如未收到，请检查垃圾邮件。"
 
 msgid "Game Winner"
 msgstr "单局胜者"

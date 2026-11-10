@@ -5627,6 +5627,9 @@ msgstr "Googleで続ける"
 msgid "Position"
 msgstr "ポジション"
 
+msgid "Setting up your account. This can take a few seconds."
+msgstr "アカウントを設定しています。数秒かかる場合があります。"
+
 msgid "Unfollow"
 msgstr "フォロー解除"
 
@@ -6498,6 +6501,9 @@ msgstr "UID: {0}"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "オーナーは各指定アドレスに異なる税率を設定できます。"
+
+msgid "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+msgstr "{sentTo} に送信しました。届くまで最大 1 分ほどかかる場合があります。見当たらない場合は迷惑メールフォルダを確認してください。"
 
 msgid "Game Winner"
 msgstr "ゲームの勝者"

@@ -5660,6 +5660,9 @@ msgstr "Continue with Google"
 msgid "Position"
 msgstr "Position"
 
+msgid "Setting up your account. This can take a few seconds."
+msgstr "Setting up your account. This can take a few seconds."
+
 msgid "Unfollow"
 msgstr "Unfollow"
 
@@ -6536,6 +6539,9 @@ msgstr "UID: {0}"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "Owner can set a different tax rate for every assigned address."
+
+msgid "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
+msgstr "Sent to {sentTo}. It can take up to a minute to arrive; check your spam folder if you don’t see it."
 
 msgid "Game Winner"
 msgstr "Game Winner"

@@ -15,9 +15,11 @@ import { generateEmailOTP } from '#/providers/firefly/auth/generateEmailOTP.js';
 interface Props {
     email: string;
     disabled: boolean;
+    /** Called with the address once a passcode has been sent to it. */
+    onSent?: (email: string) => void;
 }
 
-export function SendPasscodeButton({ email, disabled }: Props) {
+export function SendPasscodeButton({ email, disabled, onSent }: Props) {
     const [isFirstSendCode, setIsFirstSendCode] = useState(true);
     const [secondsLeft, setSecondsLeft] = useState(0);
 
@@ -39,6 +41,7 @@ export function SendPasscodeButton({ email, disabled }: Props) {
             await generateEmailOTP(email);
             if (isFirstSendCode) setIsFirstSendCode(false);
             setSecondsLeft(60);
+            onSent?.(email);
             enqueueSuccessMessage(<Trans>One-time passcode sent to you</Trans>);
         } catch (error) {
             if (error instanceof OTPExceededMaximumLimit) {
@@ -54,7 +57,7 @@ export function SendPasscodeButton({ email, disabled }: Props) {
             }
             throw error;
         }
-    }, [secondsLeft, email, isFirstSendCode]);
+    }, [secondsLeft, email, isFirstSendCode, onSent]);
 
     return (
         <ClickableButton
