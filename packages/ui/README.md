@@ -14,5 +14,6 @@ Live, importable UI components shared between `apps/web`, `apps/ui`, and `apps/c
 - A component with named parts (`Alert` + `AlertTitle` / `AlertDescription` / `AlertAction`) sets `data-slot="<component>-<part>"` on each part. The parent styles its parts through the slot (`has-[>[data-slot=alert-action]]:…`, `[&>[data-slot=alert-title]]:…`) instead of extra props.
 - When a look has to apply to an element the component does not render (a link styled as a button), export the classes as a builder rather than adding a polymorphic `as` prop (`inputFieldClassName`, `actionButtonClassName`). The builder must live in a module without `'use client'`, or server components cannot call it.
 - Refs are a plain `ref` prop (React 19); do not use `forwardRef`.
+- Shared prop vocabulary: sizes are `sm | md | lg`. Status components (`Badge`, `Alert`, `ActionButton`) say `danger` / `warn`, after the color tokens; snackbars say `error` / `warning`, matching the iframe-bridge `ENQUEUE_MESSAGE` contract and the apps/web enqueue helpers (`/ui/guidelines/snackbar`).
 
 Background: `docs/adr/0004-shared-ui-component-package.md`.

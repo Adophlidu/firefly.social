@@ -49,6 +49,19 @@ const RULES: readonly GuidelineRule[] = [
         ),
     },
     {
+        title: 'Variants use the notification vocabulary',
+        detail: (
+            <>
+                Snackbars say <code>error</code> and <code>warning</code>, not <code>danger</code> and <code>warn</code>
+                . The same words run through the whole notification path: the iframe-bridge <code>ENQUEUE_MESSAGE</code>{' '}
+                <code>type</code>, the apps/web <code>enqueueErrorMessage</code> / <code>enqueueWarningMessage</code>{' '}
+                helpers and the <code>snackbarError</code> / <code>snackbarWarning</code> tokens. Status components (
+                <code>Badge</code>, <code>Alert</code>, <code>ActionButton</code>) use <code>danger</code> and{' '}
+                <code>warn</code>, after the color tokens. Do not mix the two inside one layer.
+            </>
+        ),
+    },
+    {
         title: 'Exceptions',
         detail: (
             <>
