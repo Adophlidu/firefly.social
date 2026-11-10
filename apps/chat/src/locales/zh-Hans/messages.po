@@ -899,9 +899,6 @@ msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
 msgstr[0] "# 条 Cast：{label}"
 
-msgid "Try searching for something else."
-msgstr "试试搜索其他东西。"
-
 msgid "Collapse"
 msgstr "收起"
 
@@ -2010,9 +2007,6 @@ msgstr "五"
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 msgstr "授权 {who} 支出位于 {0} 的代币的无限额度"
-
-msgid "No results for \"{keyword}\""
-msgstr "未找到与 \"{keyword}\" 相关的结果"
 
 #. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
 msgid "<0/>{0}<1>today</1><2>${price}</2>"

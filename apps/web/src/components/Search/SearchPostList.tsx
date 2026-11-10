@@ -4,13 +4,13 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ScrollListKey, type SearchType, type SocialSource, Source } from '@dimensiondev/enums';
 import { REQUIRE_LOGIN_SOURCES_IN_SEARCH } from '@dimensiondev/envs/web';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
-import { Empty } from '@dimensiondev/ui/Empty';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { compact, isFunction, uniqBy } from 'lodash-es';
 import { memo, type ReactNode } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
+import { SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
@@ -129,7 +129,7 @@ export const SearchPostList = memo<Props>(function SearchPostList({
                 message: isFunction(emptyMessage)
                     ? emptyMessage(keywords)
                     : (emptyMessage ?? (
-                          <Empty
+                          <SearchNoResultsMessage
                               keyword={keywords.join(',')}
                               message={invalidQuery ? <Trans>Please enter at least 2 characters.</Trans> : undefined}
                           />

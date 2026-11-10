@@ -19,7 +19,6 @@ import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { AlertDemo } from '#/components/catalog/foundation/feedback/AlertDemo.js';
 import { ElementAnchorDemo } from '#/components/catalog/foundation/feedback/ElementAnchorDemo.js';
-import { EmptyDemo } from '#/components/catalog/foundation/feedback/EmptyDemo.js';
 import { ErrorBoundaryDemo } from '#/components/catalog/foundation/feedback/ErrorBoundaryDemo.js';
 import { NotFoundDemo } from '#/components/catalog/foundation/feedback/NotFoundDemo.js';
 import { NotLoginFallbackDemo } from '#/components/catalog/foundation/feedback/NotLoginFallbackDemo.js';
@@ -296,24 +295,6 @@ import { resolveSourceName } from '#/helpers/resolveSourceName.js';
     if (source === Source.Wallet) return openWalletConnectModal();
     bom.location.href = PageRoute.Signup;
   }}
-/>`,
-                        },
-                    ],
-                },
-                {
-                    slug: 'empty',
-                    title: 'Empty (Search)',
-                    description:
-                        'Live @dimensiondev/ui/Empty — search-results empty state. Title ("No results for …") and the default message ("Try searching for something else.") are built in via <Trans>; the optional message prop overrides the default (e.g. an invalid-query hint).',
-                    examples: [
-                        {
-                            render: <EmptyDemo />,
-                            usage: `import { Empty } from '@dimensiondev/ui/Empty';
-import { Trans } from '@lingui/react/macro';
-
-<Empty
-  keyword={searchKeyword}
-  message={invalidQuery ? <Trans>Please enter at least 2 characters.</Trans> : undefined}
 />`,
                         },
                     ],

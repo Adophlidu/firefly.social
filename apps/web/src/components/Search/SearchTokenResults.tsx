@@ -1,6 +1,5 @@
 'use client';
 
-import { Empty } from '@dimensiondev/ui/Empty';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -8,6 +7,7 @@ import { memo, useState } from 'react';
 
 import { SearchableRWATokenItem } from '#/components/Search/SearchableRWATokenItem.js';
 import { SearchableTokenItem } from '#/components/Search/SearchableTokenItem.js';
+import { SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
 import type { TokenSearchGroups } from '#/helpers/resolveTokenSearchGroups.js';
 
 type SearchTokenCategory = keyof TokenSearchGroups;
@@ -72,7 +72,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                         />
                     ))
                 ) : (
-                    <NoResultsFallback message={<Empty keyword={searchKeyword} />} />
+                    <NoResultsFallback message={<SearchNoResultsMessage keyword={searchKeyword} />} />
                 )
             ) : null}
             {category === 'coins' ? (
@@ -88,7 +88,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                         />
                     ))
                 ) : (
-                    <NoResultsFallback message={<Empty keyword={searchKeyword} />} />
+                    <NoResultsFallback message={<SearchNoResultsMessage keyword={searchKeyword} />} />
                 )
             ) : null}
             {category === 'dex' ? (
@@ -104,7 +104,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                         />
                     ))
                 ) : (
-                    <NoResultsFallback message={<Empty keyword={searchKeyword} />} />
+                    <NoResultsFallback message={<SearchNoResultsMessage keyword={searchKeyword} />} />
                 )
             ) : null}
         </>

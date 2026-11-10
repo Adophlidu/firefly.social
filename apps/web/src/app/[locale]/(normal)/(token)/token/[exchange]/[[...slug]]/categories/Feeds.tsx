@@ -3,7 +3,6 @@ import { SORTED_TOKEN_FEEDS_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { SearchType, Source } from '@dimensiondev/enums';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
-import { Empty } from '@dimensiondev/ui/Empty';
 import { cn } from '@dimensiondev/utils/cn';
 import { compact } from 'lodash-es';
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
@@ -11,6 +10,7 @@ import { type HTMLProps, memo, Suspense, useMemo, useState, useTransition } from
 
 import { resolveFilterTabClassName } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/resolveFilterTabClassName.js';
 import TokenPageLoading from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/loading.js';
+import { SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
 import { SearchPostList } from '#/components/Search/SearchPostList.js';
 import { Link } from '#/esm/Link.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
@@ -90,7 +90,7 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
                         source={source}
                         loading={<TokenPageLoading />}
                         pageSize={10}
-                        emptyMessage={<Empty keyword={keywords[0]} message="" />}
+                        emptyMessage={<SearchNoResultsMessage keyword={keywords[0]} message="" />}
                     />
                 </DisableScrollRestoreContext>
             </Suspense>

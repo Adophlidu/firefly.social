@@ -899,9 +899,6 @@ msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
 msgstr[0] "{label}의 Cast #개"
 
-msgid "Try searching for something else."
-msgstr "다른 항목을 검색해 보세요."
-
 msgid "Collapse"
 msgstr "접기"
 
@@ -2010,9 +2007,6 @@ msgstr "금"
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 msgstr "{who}이(가) {0} 주소의 토큰을 무제한으로 사용하도록 승인"
-
-msgid "No results for \"{keyword}\""
-msgstr "\"{keyword}\"에 대한 결과가 없습니다"
 
 #. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
 msgid "<0/>{0}<1>today</1><2>${price}</2>"

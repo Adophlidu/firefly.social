@@ -3,13 +3,13 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { FireflyPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import type { Profile as FireflyProfile } from '@dimensiondev/types/firefly';
-import { Empty } from '@dimensiondev/ui/Empty';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact, uniqBy } from 'lodash-es';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { SearchableProfileItem } from '#/components/Search/SearchableProfileItem.js';
+import { SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
 import { toFireflyPlatformId } from '#/helpers/isSameProfile.js';
 import { resolveFireflyPlatform } from '#/helpers/resolveFireflyPlatform.js';
 import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
@@ -153,7 +153,7 @@ export function SearchProfileContent() {
                 computeItemKey: (index, item) => `${item.profile.platform_id}_${index}`,
                 itemContent: (_, item) => getSearchItemContent(item),
             }}
-            NoResultsFallbackProps={{ message: <Empty keyword={searchKeyword} /> }}
+            NoResultsFallbackProps={{ message: <SearchNoResultsMessage keyword={searchKeyword} /> }}
         />
     );
 }

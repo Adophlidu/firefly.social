@@ -713,9 +713,6 @@ msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
 msgstr[0] "{label} の Cast # 件"
 
-msgid "Try searching for something else."
-msgstr "別のキーワードで検索してみてください。"
-
 msgid "Sent"
 msgstr "送信済み"
 
@@ -1494,9 +1491,6 @@ msgstr "金"
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 msgstr "{who} が {0} のトークンを無制限に使用することを承認"
-
-msgid "No results for \"{keyword}\""
-msgstr "\"{keyword}\" の検索結果がありません"
 
 #. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
 msgid "<0/>{0}<1>today</1><2>${price}</2>"
