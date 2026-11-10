@@ -1,6 +1,5 @@
 import { removeVS16s } from '@dimensiondev/utils/removeVS16s';
-import { svgToPngBlob } from '@dimensiondev/utils/svgToPngBlob';
-import { untilImageUrlLoaded } from '@dimensiondev/utils/untilImageLoaded';
+import { Transformer } from '@napi-rs/image';
 import satori from 'satori';
 import { parse as parseTwemoji } from 'twemoji-parser';
 
@@ -12,7 +11,7 @@ import type {
     PolymarketShareSportTeam,
 } from '#/helpers/polymarketShareImage.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
-import { fetchImageAsDataUri } from '#/services/polymarketShareImage/assets.js';
+import { fetchImageAsDataUri, fetchImageAsPng, toPngDataUri } from '#/services/polymarketShareImage/assets.js';
 import {
     buildPositionTree,
     buildWinningsTree,
@@ -61,10 +60,6 @@ function imageSourcesFor(params: PolymarketSharePositionParams): {
     return { avatarUrl, marketIcon: params.imageUrl };
 }
 
-function fetchOptional(url: string | undefined): Promise<string | null> {
-    return url ? fetchImageAsDataUri(url) : Promise.resolve(null);
-}
-
 const EMPTY_ASSETS: ShareImageAssets = {
     avatar: null,
     marketIcon: null,
@@ -95,8 +90,7 @@ function sanitizeIdentity(identity: PolymarketShareIdentity): PolymarketShareIde
 }
 
 // twemoji-parser emits legacy (now-defunct) asset URLs; we only reuse the `<codepoints>.svg` filename
-// and rebuild it against a live jsdelivr mirror. Use the 72x72 PNG (not the SVG): the raster asset has
-// an intrinsic size, so the proxy's `<img>` → `<canvas>` conversion produces a correctly-sized bitmap.
+// and rebuild it against a live jsdelivr mirror (allow-listed in imageProxy.ts).
 const TWEMOJI_PNG_BASE = 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/';
 
 // satori renders a grapheme image at the full 1em box, so a raw emoji looks larger than the cap-height
@@ -106,32 +100,22 @@ const EMOJI_BOX = 128;
 const EMOJI_GLYPH_RATIO = 0.8;
 const EMOJI_BASELINE_NUDGE = 0.05;
 
-async function fitEmojiToText(dataUri: string): Promise<string> {
-    const image = await untilImageUrlLoaded(dataUri);
-    const canvas = document.createElement('canvas');
-    canvas.width = EMOJI_BOX;
-    canvas.height = EMOJI_BOX;
-    const context = canvas.getContext('2d');
-    if (!context) return dataUri;
+// @napi-rs/image 1.7.0 `fromSvg` allocates a 2x canvas but draws the SVG at 1x into its top-left
+// corner, so crop back to the SVG's own size (tests/app/api/polymarket/share-image asserts this).
+function rasterizeSvg(svg: string, width: number, height: number): Promise<Buffer> {
+    return Transformer.fromSvg(svg).crop(0, 0, width, height).png();
+}
+
+function fitEmojiToText(png: Buffer): Promise<Buffer> {
     const glyph = Math.round(EMOJI_BOX * EMOJI_GLYPH_RATIO);
     const offset = (EMOJI_BOX - glyph) / 2;
-    context.drawImage(image, offset, offset + EMOJI_BOX * EMOJI_BASELINE_NUDGE, glyph, glyph);
-    const result = canvas.toDataURL('image/png');
-    // Release the backing store immediately instead of waiting for GC (the emoji <img> is dropped by
-    // untilImageUrlLoaded, which nulls its handlers on settle).
-    canvas.width = 0;
-    canvas.height = 0;
-    return result;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${EMOJI_BOX}" height="${EMOJI_BOX}"><image href="${toPngDataUri(png)}" x="${offset}" y="${offset + EMOJI_BOX * EMOJI_BASELINE_NUDGE}" width="${glyph}" height="${glyph}"/></svg>`;
+    return rasterizeSvg(svg, EMOJI_BOX, EMOJI_BOX);
 }
 
 /**
- * Builds satori's `graphemeImages` map (emoji grapheme → image data URI) for every emoji in `content`.
- *
- * Unlike the server-side red-packet renderer (which rasterizes via resvg), this card is rasterized on
- * the client by {@link svgToPngBlob} (`<img>` → `<canvas>`), which does NOT reliably draw a nested
- * SVG-in-SVG `<image>`. So each Twemoji emoji is loaded as a PNG through the same-origin image proxy via
- * {@link fetchImageAsDataUri} (the same path the avatars/logos use), yielding a PNG data URI the canvas
- * rasterizes reliably. Best-effort: a failed emoji is dropped (falls back to the font → tofu box).
+ * Builds satori's `graphemeImages` map (emoji grapheme → PNG data URI) for every emoji in `content`.
+ * Best-effort: a failed emoji is dropped (falls back to the font → tofu box).
  */
 async function loadEmojiGraphemeImages(content: string): Promise<Record<string, string>> {
     const emojis = parseTwemoji(content).filter((token) => token.type === 'emoji' && token.url);
@@ -142,10 +126,10 @@ async function loadEmojiGraphemeImages(content: string): Promise<Record<string, 
                 .pop()
                 ?.replace(/\.svg$/i, '');
             if (!codepoints) return null;
-            const dataUri = await fetchImageAsDataUri(`${TWEMOJI_PNG_BASE}${codepoints}.png`).catch(() => null);
-            if (!dataUri) return null;
-            const fitted = await fitEmojiToText(dataUri).catch(() => dataUri);
-            return [emoji.text, fitted];
+            const png = await fetchImageAsPng(`${TWEMOJI_PNG_BASE}${codepoints}.png`);
+            if (!png) return null;
+            const fitted = await fitEmojiToText(png).catch(() => png);
+            return [emoji.text, toPngDataUri(fitted)];
         }),
     );
     return Object.fromEntries(entries.filter((entry): entry is [string, string] => entry !== null));
@@ -174,28 +158,11 @@ function sanitizeShareParams(params: PolymarketShareImageParams): PolymarketShar
 }
 
 /**
- * Prefetches the heavy bits (this lazily-imported chunk's satori/yoga wasm + the font buffers) so the
- * first "Share image" click doesn't pay the download. Best-effort; safe to call repeatedly (fonts are
- * memoized in getSatoriFonts). Call when the share menu opens.
+ * FW-7696 / FW-7810 — renders the Polymarket share card to PNG bytes on the server: satori overlays
+ * the dynamic content on the pre-rendered decorative frame and resvg rasterizes it. Every remote image
+ * is re-encoded to PNG first, since resvg cannot decode WebP / AVIF avatars.
  */
-export async function warmupPolymarketShareImage(params: PolymarketShareImageParams): Promise<void> {
-    try {
-        await Promise.all([
-            getSatoriFonts(fontPreferencesFor(params)),
-            // avatar fetch is the slow part (~2s on dev stamp) — warm + cache it now so the click is fast
-            fetchOptional(params.identity.avatarUrl),
-        ]);
-    } catch {
-        // best-effort prewarm — the real render will surface any error
-    }
-}
-
-/**
- * FW-7696 / FW-7810 — renders the Polymarket share card to a PNG Blob entirely on the client: satori
- * overlays the dynamic content on the pre-rendered decorative frame and the browser rasterizes it (so
- * webp avatars/logos decode natively).
- */
-export async function createPolymarketShareImage(params: PolymarketShareImageParams): Promise<Blob> {
+export async function createPolymarketShareImage(params: PolymarketShareImageParams): Promise<Buffer> {
     // satori renders glyphs from the loaded TTFs only (no color-emoji fonts), so map every emoji
     // grapheme to a Twemoji image and strip VS16 selectors it can't segment — otherwise names/titles
     // with emoji render as tofu boxes.
@@ -206,18 +173,18 @@ export async function createPolymarketShareImage(params: PolymarketShareImagePar
     let tree;
     if (safeParams.type === 'winnings') {
         const [avatar, icons] = await Promise.all([
-            fetchOptional(safeParams.identity.avatarUrl),
-            Promise.all(safeParams.items.slice(0, MAX_WINNING_ROWS).map((item) => fetchOptional(item.image))),
+            fetchImageAsDataUri(safeParams.identity.avatarUrl),
+            Promise.all(safeParams.items.slice(0, MAX_WINNING_ROWS).map((item) => fetchImageAsDataUri(item.image))),
         ]);
         tree = buildWinningsTree(safeParams, { ...EMPTY_ASSETS, avatar }, icons);
     } else {
         const sources = imageSourcesFor(safeParams);
         const [avatar, marketIcon, homeLogo, awayLogo, predictedLogo] = await Promise.all([
-            fetchOptional(sources.avatarUrl),
-            fetchOptional(sources.marketIcon),
-            fetchOptional(sources.homeLogo),
-            fetchOptional(sources.awayLogo),
-            fetchOptional(sources.predictedLogo),
+            fetchImageAsDataUri(sources.avatarUrl),
+            fetchImageAsDataUri(sources.marketIcon),
+            fetchImageAsDataUri(sources.homeLogo),
+            fetchImageAsDataUri(sources.awayLogo),
+            fetchImageAsDataUri(sources.predictedLogo),
         ]);
         tree = buildPositionTree(safeParams, { avatar, marketIcon, homeLogo, awayLogo, predictedLogo });
     }
@@ -229,5 +196,5 @@ export async function createPolymarketShareImage(params: PolymarketShareImagePar
         graphemeImages: await graphemeImagesPromise,
     });
 
-    return svgToPngBlob(svg, SHARE_IMAGE_WIDTH, SHARE_IMAGE_HEIGHT);
+    return rasterizeSvg(svg, SHARE_IMAGE_WIDTH, SHARE_IMAGE_HEIGHT);
 }

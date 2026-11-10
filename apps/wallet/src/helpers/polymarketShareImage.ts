@@ -21,7 +21,7 @@ import type { PolymarketPosition, WalletProfileInfoListResponse } from '#/provid
 
 /**
  * FW-7810 — wallet-side builders for the Polymarket share image. The image is rendered by the host
- * (firefly.social web) via the iframe bridge, reusing its client-side satori renderer; these builders
+ * (firefly.social web) via the iframe bridge, which forwards to its server renderer; these builders
  * just assemble the params. The param shapes mirror apps/web/src/helpers/polymarketShareImage.ts (kept
  * in sync through the bridge package's structural types).
  */

@@ -507,8 +507,8 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             confettiWithRealistic();
         },
         [IframeBridgeMethod.FIREFLY_WALLET_GENERATE_SHARE_IMAGE]: async (params) => {
-            // The wallet iframe can't run the satori renderer (fonts + the same-origin image proxy),
-            // so generate the share image here on the host and hand back a PNG data URL.
+            // The host resolves the sports context, asks the server to render the share image, and
+            // hands the wallet iframe back a PNG data URL.
             const bridgeParams = params.params;
             let shareParams = bridgeParams as PolymarketShareImageParams;
 
@@ -532,8 +532,8 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                 }
             }
 
-            const { createPolymarketShareImage } = await import('#/services/polymarketShareImage/index.js');
-            const blob = await createPolymarketShareImage(shareParams);
+            const { fetchPolymarketShareImage } = await import('#/services/fetchPolymarketShareImage.js');
+            const blob = await fetchPolymarketShareImage(shareParams);
             return { dataUrl: await blobToDataUrl(blob) };
         },
         [IframeBridgeMethod.FIREFLY_WALLET_READ_CLIPBOARD]: async (_, sender) => {

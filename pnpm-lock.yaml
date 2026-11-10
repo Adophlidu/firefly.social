@@ -270,7 +270,6 @@ patchedDependencies:
   '@safe-global/safe-apps-sdk@9.1.0': 7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249
   '@tippyjs/react@4.2.6': a81f16c8d33cafa3f16deff3a84c0e4a34992a29f83223c18149cd65f2d4270a
   eslint-plugin-tailwindcss@3.18.2: 80d23ce5a4dc14ae35806a8545a1ec8f1f6533170500b1d9433384cc6ff8d68b
-  harfbuzzjs@0.10.0: 0ba2f2c8f42dfed5fa978b0358e41188b1000f2fc654cf2ce295002d3643cdd9
   mipd@0.0.7: cdf865468374a3951531ae4baaa061c695f8bf4ae25c0b1bc1fbb2807bbc7212
   twitter-text@3.1.0: 616c409d3f80f8a448c7cf566e8b2e21a87bda3a6de84c491944754bafaf4ade
   urlcat@3.1.0: 330fe3e093f39cbf128f5ba9aad61b6c52761740a8bbaf0b2d7ae92d773fc8a7
@@ -27108,7 +27107,7 @@ snapshots:
       crossws: 0.4.12(srvx@1.0.5)
       ocache: 0.3.0
 
-  harfbuzzjs@0.10.0(patch_hash=0ba2f2c8f42dfed5fa978b0358e41188b1000f2fc654cf2ce295002d3643cdd9): {}
+  harfbuzzjs@0.10.0: {}
 
   has-bigints@1.1.0: {}
 
@@ -30055,7 +30054,7 @@ snapshots:
       emoji-regex-xs: 2.0.1
       escape-html: 1.0.3
       fflate: 0.7.3
-      harfbuzzjs: 0.10.0(patch_hash=0ba2f2c8f42dfed5fa978b0358e41188b1000f2fc654cf2ce295002d3643cdd9)
+      harfbuzzjs: 0.10.0
       linebreak: 1.1.0
       parse-css-color: 0.2.1
       postcss-value-parser: 4.2.0

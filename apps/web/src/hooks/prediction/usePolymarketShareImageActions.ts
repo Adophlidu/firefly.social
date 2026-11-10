@@ -10,6 +10,7 @@ import type {
     PolymarketShareSportInfo,
 } from '#/helpers/polymarketShareImage.js';
 import { createLocalMediaObject } from '#/helpers/resolveMediaObjectUrl.js';
+import { fetchPolymarketShareImage } from '#/services/fetchPolymarketShareImage.js';
 
 export interface PolymarketShareImagePayload {
     params: PolymarketShareImageParams;
@@ -63,9 +64,8 @@ export const SHARE_IMAGE_ASPECT_RATIO = '750 / 1060';
 export function usePolymarketShareImageActions(payload: PolymarketShareImagePayload) {
     const [{ loading: isPosting }, postWithImage] = useAsyncFn(async () => {
         try {
-            const { createPolymarketShareImage } = await import('#/services/polymarketShareImage/index.js');
             const params = await resolvePolymarketShareParams(payload);
-            const blob = await createPolymarketShareImage(params);
+            const blob = await fetchPolymarketShareImage(params);
             const file = new File([blob], SHARE_IMAGE_FILE_NAME, { type: blob.type || FileMimeType.PNG });
             openComposeModal({
                 type: 'compose',

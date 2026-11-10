@@ -1,8 +1,8 @@
 import { FIREFLY_S3_URL, FIREFLY_STAMP_DEV_URL, FIREFLY_STAMP_URL } from '@dimensiondev/constants/static';
 
-// Hosts the Polymarket share card loads through /api/image/proxy. Exact hostnames, https only, so the
-// route cannot be used as a general-purpose proxy (SSRF into private ranges, or laundering arbitrary
-// content under our origin). Extend the list when the share card gains a new image source.
+// Hosts the server-rendered Polymarket share card (/api/polymarket/share-image) may fetch images from.
+// Exact hostnames, https only, so request params cannot point the server at arbitrary URLs (SSRF into
+// private ranges). Extend the list when the share card gains a new image source.
 const ALLOWED_IMAGE_PROXY_HOSTS = new Set<string>([
     // Polymarket market icons and team logos (gamma API `image` / `icon` / `logo` fields)
     'polymarket-upload.s3.us-east-2.amazonaws.com',
@@ -15,7 +15,7 @@ const ALLOWED_IMAGE_PROXY_HOSTS = new Set<string>([
     new URL(FIREFLY_S3_URL).hostname,
 ]);
 
-// Raster types only: an SVG served from our origin would run script in it when opened top-level.
+// Raster types only: they are re-encoded to PNG before rendering.
 const ALLOWED_IMAGE_PROXY_CONTENT_TYPES = new Set<string>([
     'image/png',
     'image/jpeg',
@@ -25,7 +25,7 @@ const ALLOWED_IMAGE_PROXY_CONTENT_TYPES = new Set<string>([
 ]);
 
 /**
- * Parses the `url` query of /api/image/proxy and returns it only when it is an https URL, carries no
+ * Parses a share-card image URL and returns it only when it is an https URL, carries no
  * userinfo or explicit port, and points at an allow-listed host. Returns null otherwise.
  */
 export function parseImageProxyUrl(target: string | null | undefined): URL | null {

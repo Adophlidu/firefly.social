@@ -52,7 +52,7 @@ export type Chars = string;
 
 // Polymarket share-image params, mirrored structurally from
 // apps/web/src/helpers/polymarketShareImage.ts so the wallet iframe can ask the host (web) to render
-// the card with its client-side satori renderer. Kept self-contained (no app imports).
+// the card (the host forwards it to its server renderer). Kept self-contained (no app imports).
 export interface PolymarketShareBridgeIdentity {
     displayName: string;
     avatarUrl?: string;
@@ -207,7 +207,7 @@ export enum IframeBridgeMethod {
     FIREFLY_WALLET_SKIP_WALLET_AUTH = 'firefly_wallet_skip_wallet_auth',
     /** Wallet iframe asks the host to play a full-screen confetti animation (the iframe canvas is clipped to its box). */
     FIREFLY_WALLET_CONFETTI = 'firefly_wallet_confetti',
-    /** Wallet iframe asks the host to render a Polymarket share image (client-side satori) and return a PNG data URL. */
+    /** Wallet iframe asks the host to render a Polymarket share image (server-rendered by the host) and return a PNG data URL. */
     FIREFLY_WALLET_GENERATE_SHARE_IMAGE = 'firefly_wallet_generate_share_image',
     /**
      * Wallet iframe asks the host to read the clipboard. Chrome never shows the clipboard-read

@@ -1,48 +1,59 @@
-import { fetchImageAsPNG } from '@dimensiondev/utils/fetchImageAsPNG';
+import { Transformer } from '@napi-rs/image';
 
-// Route remote images through the same-origin proxy so the canvas isn't tainted by non-CORS hosts
-// (Polymarket market icons / team logos). data:/blob:/same-origin sources are loaded directly.
-function toCorsSafeUrl(url: string): string {
-    return /^https?:\/\//i.test(url) ? `/api/image/proxy?url=${encodeURIComponent(url)}` : url;
+import { parseImageProxyContentType, parseImageProxyUrl } from '#/helpers/imageProxy.js';
+
+const UPSTREAM_TIMEOUT_MS = 10_000;
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
+async function readLimited(response: Response): Promise<Buffer | null> {
+    if (!response.body) return null;
+    const reader = response.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let received = 0;
+    for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        received += value.byteLength;
+        if (received > MAX_IMAGE_BYTES) {
+            await reader.cancel();
+            return null;
+        }
+        chunks.push(value);
+    }
+    return Buffer.concat(chunks);
 }
 
-function blobToDataUri(blob: Blob): Promise<string> {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result as string);
-        reader.onerror = () => reject(reader.error ?? new Error('Failed to read image blob'));
-        reader.readAsDataURL(blob);
-    });
+/** Wraps PNG bytes in a data URI. */
+export function toPngDataUri(png: Buffer): string {
+    return `data:image/png;base64,${png.toString('base64')}`;
 }
 
-async function loadImageAsDataUri(url: string): Promise<string | null> {
+/**
+ * Fetches an allow-listed remote image and re-encodes it as PNG bytes, so resvg (which has no WebP /
+ * AVIF decoder) can rasterize it. Only https URLs on the hosts in `imageProxy.ts`, no redirects, a
+ * fixed timeout and byte cap. Returns null on any failure; the card then renders its fallback.
+ */
+export async function fetchImageAsPng(url: string): Promise<Buffer | null> {
+    const target = parseImageProxyUrl(url);
+    if (!target) return null;
+
     try {
-        return await blobToDataUri(await fetchImageAsPNG(toCorsSafeUrl(url), true));
+        const response = await fetch(target, { redirect: 'error', signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
+        if (!response.ok) return null;
+        if (!parseImageProxyContentType(response.headers.get('content-type'))) return null;
+        if (Number(response.headers.get('content-length')) > MAX_IMAGE_BYTES) return null;
+
+        const buffer = await readLimited(response);
+        if (!buffer) return null;
+        return await new Transformer(buffer).png();
     } catch {
         return null;
     }
 }
 
-// Memoize by URL: avatar hosts (stamp.*) can be slow (~2s), and the same avatar is fetched on menu
-// prewarm and again on the actual render — the cache turns the second call into an instant hit.
-const dataUriCache = new Map<string, Promise<string | null>>();
-
-/**
- * Loads a remote image into a PNG data URI via `<img crossorigin> → canvas`, NOT `fetch`. The app's
- * CSP `connect-src` is a strict allowlist, so a browser `fetch` of an avatar host (e.g.
- * stamp.firefly.land) is blocked; `img-src` is `*`, so loading through an `<img>` element works for
- * any CORS-enabled source and decodes webp/avif natively. Returns null when the image is unavailable
- * or its server omits CORS headers (the canvas would taint) — the caller renders the fallback initial.
- */
-export function fetchImageAsDataUri(url: string): Promise<string | null> {
-    const cached = dataUriCache.get(url);
-    if (cached) return cached;
-
-    const promise = loadImageAsDataUri(url);
-    dataUriCache.set(url, promise);
-    // don't cache failures permanently — a later attempt should be able to retry
-    void promise.then((result) => {
-        if (result === null) dataUriCache.delete(url);
-    });
-    return promise;
+/** {@link fetchImageAsPng} as a PNG data URI for satori `<img>` sources. */
+export async function fetchImageAsDataUri(url: string | undefined): Promise<string | null> {
+    if (!url) return null;
+    const png = await fetchImageAsPng(url);
+    return png ? toPngDataUri(png) : null;
 }

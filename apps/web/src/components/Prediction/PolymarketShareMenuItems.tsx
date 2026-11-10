@@ -6,7 +6,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
-import { memo, useEffect, useState } from 'react';
+import { memo, useState } from 'react';
 
 import { openPolymarketSharePreview } from '#/components/Prediction/openPolymarketSharePreview.js';
 import {
@@ -22,7 +22,7 @@ interface PolymarketShareMenuItemsProps {
  * FW-7696 — the "Post with image" / "Share image" menu entries, reused by the position cell share
  * menu and the predictions timeline share menu (rendered above the existing options).
  *
- * The image is generated on the client (satori → PNG), which takes a moment. Each entry calls
+ * The image is rendered on the server, which takes a moment. Each entry calls
  * `event.preventDefault()` so headless-ui keeps the menu open, shows an in-place spinner while the
  * work runs, and only closes the menu once the compose / preview modal is actually up — otherwise the
  * menu vanishes on click and the modal appears a beat later, which reads as a dead click.
@@ -32,14 +32,6 @@ export const PolymarketShareMenuItems = memo(function PolymarketShareMenuItems({
 }: PolymarketShareMenuItemsProps) {
     const { isPosting, postWithImage } = usePolymarketShareImageActions(payload);
     const [isPreviewing, setIsPreviewing] = useState(false);
-
-    // The menu only mounts when the share popover opens; prefetch the satori chunk + fonts now so the
-    // click pays render time only, not the one-time download.
-    useEffect(() => {
-        import('#/services/polymarketShareImage/index.js')
-            .then((module) => module.warmupPolymarketShareImage(payload.params))
-            .catch(() => {});
-    }, [payload.params]);
 
     return (
         <>

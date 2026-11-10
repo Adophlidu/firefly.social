@@ -8,20 +8,20 @@ import {
     SHARE_IMAGE_ASPECT_RATIO,
     SHARE_IMAGE_FILE_NAME,
 } from '#/hooks/prediction/usePolymarketShareImageActions.js';
+import { fetchPolymarketShareImage } from '#/services/fetchPolymarketShareImage.js';
 
 // The preview shows a blob: object URL; revoke the previous one when a new card is generated so we
 // don't leak (the modal owns no revoke hook, and at most one preview is open at a time).
 let lastObjectUrl: string | null = null;
 
 /**
- * FW-7696 "Share image" — generate the card on the client (satori → PNG) and open the
- * Copy / Download / Post preview (AC-16). No worker round-trip; webp avatars render natively.
+ * FW-7696 "Share image" — render the card on the server and open the Copy / Download / Post
+ * preview (AC-16).
  */
 export async function openPolymarketSharePreview(payload: PolymarketShareImagePayload, onPost: () => void) {
     try {
-        const { createPolymarketShareImage } = await import('#/services/polymarketShareImage/index.js');
         const params = await resolvePolymarketShareParams(payload);
-        const blob = await createPolymarketShareImage(params);
+        const blob = await fetchPolymarketShareImage(params);
         if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
         lastObjectUrl = URL.createObjectURL(blob);
         // Routed through the controller so the deferred AppModals cluster mounts

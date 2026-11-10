@@ -57,18 +57,6 @@ const linguiReactEntry = resolveLinguiEsmRelative('@lingui/react');
 const config: NextConfig = {
     allowedDevOrigins: ['firefly.social'],
     cacheComponents: true,
-    // satori 0.33 loads the harfbuzzjs wasm with a runtime-computed
-    // fs.readFileSync(__dirname + 'hb.wasm'), which the output file tracer cannot
-    // see, so the serverless bundle ships without it and /api/rp aborts with
-    // ENOENT. Trace the wasm in explicitly. (Browsers fetch /wasm/harfbuzz/hb.wasm
-    // instead — see the harfbuzzjs patch and public/wasm/harfbuzz/.)
-    outputFileTracingIncludes: {
-        '/api/rp': [
-            './node_modules/harfbuzzjs/hb.wasm',
-            // pnpm symlink target: the tracer records realpaths under .pnpm.
-            '../../node_modules/.pnpm/harfbuzzjs@0.10.0*/node_modules/harfbuzzjs/hb.wasm',
-        ],
-    },
     cacheLife: {
         homeFeed: {
             stale: 60,
@@ -87,6 +75,9 @@ const config: NextConfig = {
     // matches the rendering server (fixes E10 parse errors). Undefined off-Vercel.
     deploymentId: process.env.VERCEL_DEPLOYMENT_ID,
 
+    // harfbuzzjs (satori 0.33) reads hb.wasm via fs.readFileSync(__dirname + ...), which the file
+    // tracer can't follow; as an external the whole package dir, wasm included, ships with the
+    // lambda. satori only runs on the server (tests/architecture/satoriServerOnly.test.ts).
     serverExternalPackages: ['@napi-rs/image', 'harfbuzzjs'],
 
     // `next-auth@4` ships CJS and calls `React.createContext` at
@@ -156,11 +147,6 @@ const config: NextConfig = {
         resolveAlias: {
             '@lingui/core': linguiCoreEntry,
             '@lingui/react': linguiReactEntry,
-            // satori 0.33 depends on harfbuzzjs, whose emscripten preamble statically
-            // requires 'fs' in a Node-only branch. The branch never executes in the
-            // browser, but client bundles still need the specifier to resolve; alias
-            // it to an empty module for browser targets only (Node keeps the real fs).
-            fs: { browser: './src/stubs/fs.ts' },
         },
         rules: {
             '*.svg': {

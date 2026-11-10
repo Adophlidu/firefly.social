@@ -33,7 +33,7 @@ function supportsImageClipboard() {
 }
 
 /**
- * FW-7810 — the wallet iframe can't run the satori renderer, so it asks the host (web) to generate the
+ * FW-7810 — the wallet iframe asks the host (web, which renders it server-side) to generate the
  * share image and returns a PNG data URL. Memoized per payload via react-query so the preview, copy,
  * download and post all reuse one render.
  */
