@@ -53,9 +53,16 @@ const INITIAL_SESSIONS: ChatHistorySession[] = [
 
 const BOOKMARKED_SESSION_IDS = new Set(['today', 'yesterday']);
 
-export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
+interface ChatHistoryDrawerDemoProps {
+    /** No threads and no Bookmarks tab, like a new apps/chat account. */
+    empty?: boolean;
+}
+
+export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo({
+    empty = false,
+}: ChatHistoryDrawerDemoProps) {
     const [open, setOpen] = useState(false);
-    const [sessions, setSessions] = useState(INITIAL_SESSIONS);
+    const [sessions, setSessions] = useState(empty ? [] : INITIAL_SESSIONS);
     const [activeId, setActiveId] = useState<string | null>('today');
 
     return (
@@ -65,7 +72,7 @@ export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
                 className="rounded-lg border border-secondaryLine px-4 py-2 text-sm font-medium"
                 onClick={() => setOpen(true)}
             >
-                Open history
+                {empty ? 'Open empty history' : 'Open history'}
             </button>
             <ChatHistoryDrawer
                 open={open}
@@ -76,7 +83,11 @@ export const ChatHistoryDrawerDemo = memo(function ChatHistoryDrawerDemo() {
                 }}
                 sessions={sessions}
                 telegramTab
-                bookmarks={{ sessions: sessions.filter((row) => BOOKMARKED_SESSION_IDS.has(row.sessionId)) }}
+                bookmarks={
+                    empty
+                        ? undefined
+                        : { sessions: sessions.filter((row) => BOOKMARKED_SESSION_IDS.has(row.sessionId)) }
+                }
                 activeSessionId={activeId}
                 streamingSessionId="yesterday"
                 onSelect={(sessionId) => {

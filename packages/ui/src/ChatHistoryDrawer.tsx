@@ -1,10 +1,10 @@
 'use client';
 
-import TelegramIcon from '@dimensiondev/assets/telegram.svg';
+import ChatHistoryEmptyIcon from '@dimensiondev/assets/chat-history-empty.svg';
+import TelegramChatsEmptyIcon from '@dimensiondev/assets/telegram-chats-empty.svg';
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
-import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { type ChatHistorySession, ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
@@ -325,7 +325,13 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                         {...rowHandlers}
                                         empty={
                                             <NoResultsFallback
-                                                icon={<TelegramIcon width={40} height={40} className="text-third" />}
+                                                icon={
+                                                    <TelegramChatsEmptyIcon
+                                                        width={120}
+                                                        height={96}
+                                                        className="text-third"
+                                                    />
+                                                }
                                                 message={t`Telegram chats will appear here.`}
                                                 action={telegramEmptyAction}
                                             />
@@ -355,7 +361,13 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                         {...rowHandlers}
                                         empty={
                                             <NoResultsFallback
-                                                icon={<ClockIcon width={40} height={40} className="text-third" />}
+                                                icon={
+                                                    <ChatHistoryEmptyIcon
+                                                        width={120}
+                                                        height={96}
+                                                        className="text-third"
+                                                    />
+                                                }
                                                 message={t`There is no data available for display.`}
                                             />
                                         }

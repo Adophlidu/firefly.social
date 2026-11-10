@@ -1153,6 +1153,13 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
   onDelete={onDelete}
 />`,
                 },
+                {
+                    label: 'empty',
+                    description:
+                        'No threads yet, with the Chats and Telegram tabs apps/chat shows. Each list has its own spot at md (120×96): an empty conversation for Chats, a paper plane for Telegram.',
+                    render: <ChatHistoryDrawerDemo empty />,
+                    usage: `<ChatHistoryDrawer open={open} onClose={onClose} onNewChat={onNewChat} sessions={[]} telegramTab />`,
+                },
             ],
         },
         {

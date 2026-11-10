@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" fill="none" viewBox="0 0 160 128">
+<path d="M40 20h56a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H54l-12 8v-8h-2a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8z" fill="#b1b1b1" fill-opacity="0.12" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path d="M44 34h32" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path d="M44 46h48" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35" vector-effect="non-scaling-stroke"/>
+<path d="M64 76h56a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-2v8l-12-8H64a8 8 0 0 1-8-8V84a8 8 0 0 1 8-8z" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke" stroke-dasharray="4 4"/>
+<path d="M20 20v8M16 24h8" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/><circle cx="140" cy="24" r="3" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/><circle cx="140" cy="104" r="2" fill="#b1b1b1" fill-opacity="0.5"/></svg>
