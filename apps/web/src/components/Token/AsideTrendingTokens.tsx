@@ -38,7 +38,7 @@ export default memo(function AsideTrendingTokens() {
             />
             <div>
                 {data.map((x) => (
-                    <TokenTrendingListItem key={x.address} data={x} className="border-none p-3 px-2" />
+                    <TokenTrendingListItem key={x.address} data={x} className="rounded-xl border-none p-3 px-2" />
                 ))}
             </div>
         </div>
