@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server.js';
 import { mnemonicToAccount } from 'viem/accounts';
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const internal = vi.hoisted(() => ({
     POLYBOLT_MNEMONIC: undefined as string | undefined,
@@ -29,6 +29,12 @@ function calledUrls(fetchMock: ReturnType<typeof vi.fn>) {
 }
 
 describe('PolyBolt credentials route', () => {
+    // Pay the cold transform/import once, outside the 5s per-test budget; under
+    // full-suite load it can exceed it and leak a late fetch into the next test.
+    beforeAll(async () => {
+        await import('#/app/api/polymarket/polybolt-credentials/route.js');
+    }, 60_000);
+
     let fetchMock: ReturnType<typeof vi.fn>;
 
     beforeEach(() => {

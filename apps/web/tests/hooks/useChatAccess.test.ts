@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { invalidateAiQuota, refreshAiQuota } from '#/hooks/useChatAccess.js';
+
 const { getQuota } = vi.hoisted(() => ({
     getQuota: vi.fn(async () => ({ totalCredits: '1', usedCredits: '0', remainingCredits: '1' })),
 }));
@@ -26,9 +28,7 @@ afterEach(() => {
 });
 
 describe('refreshAiQuota', () => {
-    it('soft-refreshes by default and force-refreshes when asked', async () => {
-        const { refreshAiQuota } = await import('#/hooks/useChatAccess.js');
-
+    it('soft-refreshes by default and force-refreshes when asked', () => {
         refreshAiQuota();
         expect(getQuota).toHaveBeenCalledWith({ force: false });
 
@@ -37,7 +37,6 @@ describe('refreshAiQuota', () => {
     });
 
     it('force-refetches through invalidateAiQuota', async () => {
-        const { invalidateAiQuota } = await import('#/hooks/useChatAccess.js');
         await invalidateAiQuota();
         expect(getQuota).toHaveBeenCalledWith({ force: true });
     });
