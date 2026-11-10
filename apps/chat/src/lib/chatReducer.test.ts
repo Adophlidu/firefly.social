@@ -199,6 +199,43 @@ describe('createChatReducer', () => {
         ]);
     });
 
+    it('keeps the local preview url over the authenticated library url in the received echo', () => {
+        setPendingOptimisticUserTurn({
+            text: 'what is this?',
+            files: [{ mediaType: 'image/png', url: 'blob:shot', filename: 'image.png' }],
+        });
+        const reducer = createChatReducer();
+        const submitted = reducer.reduce(reducer.initial(), {
+            type: 'client.message.submitted',
+            data: { createdAt: 1, message: 'what is this?\n[file: image.png]', submissionId: 'sub-1' },
+        });
+        const receivedImage = {
+            type: 'message.received',
+            data: {
+                message: 'what is this?',
+                sequence: 0,
+                turnId: 'turn-1',
+                parts: [
+                    { type: 'text', text: 'what is this?' },
+                    {
+                        type: 'file',
+                        mediaType: 'image/png',
+                        url: 'https://agent.example/api/artifacts/art-1/content?version=1',
+                        filename: 'image.png',
+                    },
+                ],
+            },
+            meta,
+        } as const;
+        const imageUrl = (data: ReturnType<typeof reducer.initial>) =>
+            data.messages.find((message) => message.id === 'evt-1:user')?.parts.find((part) => part.type === 'file')
+                ?.url;
+
+        expect(imageUrl(reducer.reduce(submitted, receivedImage))).toBe('blob:shot');
+        // eve's replay of the same echo.
+        expect(imageUrl(reducer.reduce(reducer.initial(), receivedImage))).toBe('blob:shot');
+    });
+
     it('keeps earlier thumbnails when eve replays the events for the next send', () => {
         const reducer = createChatReducer();
         const receivedImage = {

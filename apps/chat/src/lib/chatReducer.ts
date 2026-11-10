@@ -66,8 +66,9 @@ function withOptimisticFileParts(
 }
 
 /**
- * `message.received` drops `data:` URLs from file parts, so a just-sent image
- * would fall back to a file chip. Reuse the local preview URLs, matched by order.
+ * The received echo carries either no URL (dropped `data:`) or the library's
+ * authenticated content URL, which an `<img>` cannot load until it is fetched.
+ * Keep the local preview URLs instead, matched by order.
  */
 function withReceivedFileUrls(
     data: EveMessageData,
@@ -83,7 +84,7 @@ function withReceivedFileUrls(
         if (part.type !== 'file') return part;
         const local = files[fileIndex];
         fileIndex += 1;
-        return part.url || !local ? part : { ...part, url: local.url };
+        return local ? { ...part, url: local.url } : part;
     });
 
     return {
