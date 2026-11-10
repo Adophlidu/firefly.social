@@ -35,5 +35,12 @@ export default defineNitroConfig({
     sourcemap: false,
     rollupConfig: {
         plugins: [cjsCompatPlugin],
+        // nitro 3.0.1-alpha treated every module but unenv polyfills as side-effect
+        // free; later betas dropped that. Without it, unused browser-only code stays
+        // in the SSR graph (anchor's ESM `exports.*`, appkit's vendored lit) and
+        // throws at import time.
+        treeshake: {
+            moduleSideEffects: (id) => id.startsWith('unenv/polyfill/'),
+        },
     },
 });
