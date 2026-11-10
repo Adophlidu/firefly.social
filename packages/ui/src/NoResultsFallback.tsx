@@ -46,7 +46,7 @@ export function NoResultsFallback({
             {icon === false
                 ? null
                 : (icon ?? (
-                      <GhostHoleIcon width={isSmall ? 100 : 200} height={isSmall ? 70 : 143} className="text-third" />
+                      <GhostHoleIcon width={isSmall ? 80 : 160} height={isSmall ? 64 : 128} className="text-third" />
                   ))}
             {isSmall ? (
                 <p className={cn('text-second', icon === false ? null : 'mt-1.5', messageClassName)}>{message}</p>

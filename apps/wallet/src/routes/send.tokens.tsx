@@ -106,7 +106,7 @@ function SelectTokenPage() {
                     </div>
                 ) : !data.length ? (
                     <NoResultsFallback
-                        icon={<NoDataIllustration className="size-[88px] text-third" />}
+                        icon={<NoDataIllustration width={120} height={96} className="text-third" />}
                         className="mt-8"
                         message={<Trans>No tokens available</Trans>}
                     />

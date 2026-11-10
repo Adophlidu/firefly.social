@@ -8,7 +8,7 @@ export function BaseNotFound(props: HTMLProps<HTMLDivElement>) {
     return (
         <main {...props} className={cn('flex flex-[1_1_100%] flex-col border-r border-line', props.className)}>
             <div className="flex grow flex-col items-center justify-center">
-                <Image src={RadarImage} width={200} height={106} alt="Page not found" />
+                <Image src={RadarImage} width={160} height={128} alt="Page not found" />
                 {props.children}
             </div>
         </main>

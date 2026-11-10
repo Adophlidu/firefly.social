@@ -179,6 +179,12 @@ export const DESIGN_NAV: readonly DesignNavGroup[] = [
                 href: '/icons',
                 description: 'Every glyph in @dimensiondev/icons, outline and filled.',
             },
+            {
+                slug: 'illustration',
+                title: 'Illustration',
+                href: '/illustration',
+                description: 'Placeholder illustration guidelines: kinds, canvas, keylines, line and tones.',
+            },
         ],
     },
 ];

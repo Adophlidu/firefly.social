@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" fill="none" viewBox="0 0 160 128">
-<path d="M50 16h60a6 6 0 0 1 6 6v84l-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6V22a6 6 0 0 1 6-6z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M58 34h30" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M58 48h44M58 60h28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35"/>
-<path d="M58 92l12-10 10 6 20-16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
-<circle cx="100" cy="72" r="3" fill="currentColor"/>
-<path d="M30 28v8M26 32h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/><circle cx="134" cy="26" r="3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/><circle cx="132" cy="96" r="2" fill="currentColor" fill-opacity="0.35"/><circle cx="28" cy="100" r="1.5" fill="currentColor" fill-opacity="0.35"/></svg>
+<path d="M50 16h60a6 6 0 0 1 6 6v84l-6 6-6-6l-6 6-6-6l-6 6-6-6l-6 6-6-6l-6 6-6-6l-6 6-6-6V22a6 6 0 0 1 6-6z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path d="M56 34h30" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path d="M56 48h48M56 60h32" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35" vector-effect="non-scaling-stroke"/>
+<path d="M56 94l14-12 10 6 22-18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/>
+<circle cx="102" cy="70" r="3" fill="currentColor"/>
+<path d="M20 20v8M16 24h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/><circle cx="140" cy="24" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/><circle cx="140" cy="104" r="2" fill="currentColor" fill-opacity="0.5"/></svg>

@@ -144,7 +144,7 @@ export function SwapTimeline({
             source={Source.Wallet}
             queryResult={queryResult}
             NoResultsFallbackProps={{
-                icon: isFollowing ? <SwapEmptyIcon width={134} height={144} className="mt-3 text-third" /> : null,
+                icon: isFollowing ? <SwapEmptyIcon width={160} height={128} className="mt-3 text-third" /> : null,
                 message: isFollowing ? (
                     <div className="mt-1 flex flex-col items-center gap-6">
                         <Trans>Explore and follow accounts to see the feed</Trans>

@@ -10,7 +10,7 @@ export function NotFoundView() {
         <>
             <main className="flex min-h-screen w-full flex-[1_1_100%] flex-col md:border-r md:border-line min-[1024px]:max-lg:max-w-[calc(100%-288px)] lg:w-[599px] lg:max-w-[calc(100%-384px)]">
                 <div className="flex grow flex-col items-center justify-center">
-                    <Image src="/image/radar.png" width={200} height={106} alt="Page not found" />
+                    <Image src="/image/radar.png" width={160} height={128} alt="Page not found" />
                     <div className="mt-11 text-sm font-bold">
                         <Trans>The page could not be found.</Trans>
                     </div>

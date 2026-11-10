@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" fill="none" viewBox="0 0 88 88">
-<path d="M22 28l34-12a4 4 0 0 1 5.2 2.6L64 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="14" y="28" width="60" height="44" rx="9" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M74 42H62a8 8 0 0 0 0 16h12" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="63" cy="50" r="2" fill="currentColor"/>
-<path d="M76 10.5v7M72.5 14h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/><circle cx="12" cy="18" r="2" fill="currentColor" fill-opacity="0.35"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" fill="none" viewBox="0 0 160 128">
+<path d="M42 40l48-13.5a4 4 0 0 1 5 2.6L98 40" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<rect x="32" y="40" width="96" height="60" rx="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path d="M128 58h-16a12 12 0 0 0 0 24h16" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<circle cx="112" cy="70" r="3" fill="currentColor"/>
+<path d="M20 20v8M16 24h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/><circle cx="140" cy="24" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/><circle cx="140" cy="104" r="2" fill="currentColor" fill-opacity="0.5"/></svg>

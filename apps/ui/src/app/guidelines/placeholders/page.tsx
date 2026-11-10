@@ -2,6 +2,7 @@ import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import type { ReactNode } from 'react';
 
 import { PageHeading } from '#/components/chrome/PageHeading.js';
+import { Link } from '#/esm/Link.js';
 
 function Card({ title, file, used, children }: { title: string; file: string; used: string; children: ReactNode }) {
     return (
@@ -52,25 +53,6 @@ function Group({ title, description, children }: { title: string; description: s
     );
 }
 
-const RULES = [
-    [
-        'Show the job',
-        'Each picture draws the thing that is missing: a picture frame for a failed image, an inbox for an empty list, a wallet, a bet slip, a muted microphone. No mascot, no scenery.',
-    ],
-    [
-        'One line',
-        'Line illustration with 2px round strokes at the size the product shows it. Corners are rounded. A few plus signs, rings, and dots fill the space; nothing else is decoration.',
-    ],
-    [
-        'Three tones',
-        'Strokes at full ink, details such as text lines at 35%, surfaces at 12%. Dashed outlines mean something that would be there.',
-    ],
-    [
-        'Gray when broken, color at sign-in',
-        'Failed and empty states use one gray, taken from text-third. Inline SVGs use currentColor, so callers tint them with text-third. Only sign-in scenes are in color: the source color, with the source logo.',
-    ],
-] as const;
-
 const SIGN_IN = [
     ['Farcaster', '/ui/placeholders/farcaster-fallback.png'],
     ['Lens', '/ui/placeholders/lens-fallback.png'],
@@ -87,17 +69,13 @@ export default function PlaceholdersPage() {
                 description="Every picture the product shows when an image fails or a screen has nothing to display. Loading is a skeleton or a spinner, not one of these. The file on each card is the source. Copies live in apps/ui/public/placeholders so this page can show them. SVGs that use currentColor are tinted #b1b1b1 in the copy."
             />
 
-            <section className="mb-14">
-                <h2 className="text-lg font-semibold">System</h2>
-                <dl className="mt-5 grid gap-4 md:grid-cols-2">
-                    {RULES.map(([term, detail]) => (
-                        <div key={term} className="rounded-2xl border border-secondaryLine px-4 py-3">
-                            <dt className="font-semibold text-main">{term}</dt>
-                            <dd className="mt-1 text-sm text-second">{detail}</dd>
-                        </div>
-                    ))}
-                </dl>
-            </section>
+            <p className="-mt-6 mb-14 text-sm text-second">
+                How these are drawn (kinds, canvas, keylines, line and tones) is on the{' '}
+                <Link href="/illustration" className="text-fireflyBrand hover:underline">
+                    Illustration
+                </Link>{' '}
+                page. New drawings follow it.
+            </p>
 
             <Group
                 title="Failed pictures"
@@ -204,21 +182,21 @@ export default function PlaceholdersPage() {
 
             <Group
                 title="Empty, missing, and broken screens"
-                description="Lists with nothing to show use the empty inbox (ghost.svg), unless the caller passes its own icon. A few screens use a different drawing for the same kind of moment."
+                description="Lists with nothing to show use the empty inbox (ghost.svg), unless the caller passes its own icon. A few screens use a different drawing for the same kind of moment. Every card shows its spot at md (120×96) so they can be compared."
             >
                 <Card
                     title="Empty list"
                     file="packages/assets/ghost.svg"
-                    used='NoResultsFallback, 200×143 by default and 100×70 at size="sm". The same drawing is NotFound and GhostError, always at 200×143. icon={false} drops it.'
+                    used='NoResultsFallback, a spot at lg (160×128) by default and sm (80×64) at size="sm". The same drawing is NotFound and GhostError, at lg. icon={false} drops it.'
                 >
-                    <Still src="/ui/placeholders/ghost.svg" alt="Ghost" className="h-auto w-40" />
+                    <Still src="/ui/placeholders/ghost.svg" alt="Empty inbox" className="h-24 w-[120px]" />
                 </Card>
                 <Card
                     title="Missing space"
                     file="packages/assets/empty-status.svg"
-                    used="TweetSpace, when the space cannot be loaded. 80×64."
+                    used="TweetSpace, when the space cannot be loaded. sm (80×64)."
                 >
-                    <Still src="/ui/placeholders/empty-status.svg" alt="Missing space" className="h-16 w-20" />
+                    <Still src="/ui/placeholders/empty-status.svg" alt="Missing space" className="h-24 w-[120px]" />
                 </Card>
                 <Card
                     title="Anonymous composer"
@@ -234,30 +212,34 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Wallet empty list"
                     file="apps/wallet/src/assets/firefly-wallet/no-data.svg"
-                    used="Passed as the NoResultsFallback icon for wallet send, deposit, and token lists. 88px, text-third."
+                    used="Passed as the NoResultsFallback icon for wallet send, deposit, and token lists. md (120×96), text-third."
                 >
-                    <Still src="/ui/placeholders/wallet-no-data.svg" alt="Wallet empty" className="size-[88px]" />
+                    <Still src="/ui/placeholders/wallet-no-data.svg" alt="Wallet empty" className="h-24 w-[120px]" />
                 </Card>
                 <Card
                     title="Swap history"
                     file="packages/assets/swap-empty.svg"
-                    used="SwapTimeline, as the NoResultsFallback icon when the signed-in history is empty. 134×144, text-third."
+                    used="SwapTimeline, as the NoResultsFallback icon when the signed-in history is empty. lg (160×128), text-third."
                 >
-                    <Still src="/ui/placeholders/swap-empty.svg" alt="Swap empty" className="h-[108px] w-[100px]" />
+                    <Still src="/ui/placeholders/swap-empty.svg" alt="Swap empty" className="h-24 w-[120px]" />
                 </Card>
                 <Card
                     title="Bet history"
                     file="packages/assets/bet-history-empty.svg"
-                    used="Bet positions, open orders, and history. 160×128, or 80×64 on the compact history row."
+                    used="Bet positions, open orders, and history. lg (160×128), or sm (80×64) on the compact history row."
                 >
-                    <Still src="/ui/placeholders/bet-history-empty.svg" alt="Bet history empty" className="h-24 w-32" />
+                    <Still
+                        src="/ui/placeholders/bet-history-empty.svg"
+                        alt="Bet history empty"
+                        className="h-24 w-[120px]"
+                    />
                 </Card>
                 <Card
                     title="Page error"
                     file="packages/assets/radar.png"
-                    used="apps/web NotFoundView and ErrorHandler, and apps/wallet BaseNotFound. 200×106. A blank browser window under a magnifier. One file for both themes: gray ink, translucent secondary tones. The same file sits in packages/assets."
+                    used="apps/web NotFoundView and ErrorHandler, and apps/wallet BaseNotFound. lg (160×128). A blank browser window under a magnifier. One file for both themes: gray ink, translucent secondary tones. The same file sits in packages/assets."
                 >
-                    <Still src="/ui/placeholders/radar.png" alt="Radar" className="h-[106px] w-[200px]" />
+                    <Still src="/ui/placeholders/radar.png" alt="Page error" className="h-24 w-[120px]" />
                 </Card>
             </Group>
 
