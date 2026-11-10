@@ -393,7 +393,7 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                                             <Trans>Unlimited Amount</Trans>
                                         </span>
                                         <Switch
-                                            size="medium"
+                                            size="md"
                                             tone="none"
                                             checked={customUnlimited}
                                             onChange={setCustomUnlimited}

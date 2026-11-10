@@ -97,7 +97,7 @@ export function SecuritySettings() {
                     <LoadingIcon />
                 ) : (
                     <Switch
-                        size="large"
+                        size="lg"
                         tone="none"
                         className="relative cursor-pointer bg-ui-v2-surface-elevated data-[checked]:bg-ui-v2-action-primary dark:data-[checked]:bg-ui-v2-action-primary"
                         thumbClassName="pointer-events-none bg-white shadow-sm dark:bg-white"

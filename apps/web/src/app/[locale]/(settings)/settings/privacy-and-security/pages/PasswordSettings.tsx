@@ -88,7 +88,7 @@ function ToggleSyncSessionSwitch({
             loading={isLoading || loading}
             checked={checked}
             onChange={onSwitch}
-            size="medium"
+            size="md"
         />
     );
 }

@@ -34,41 +34,41 @@ export const formControlsCategory: CatalogCategory = {
                 {
                     render: (
                         <>
-                            <Swatch label="medium">
-                                <SwitchDemo size="medium" />
+                            <Swatch label="md">
+                                <SwitchDemo size="md" />
                             </Swatch>
-                            <Swatch label="small">
-                                <SwitchDemo size="small" />
+                            <Swatch label="sm">
+                                <SwitchDemo size="sm" />
                             </Swatch>
-                            <Swatch label="large">
-                                <SwitchDemo size="large" />
+                            <Swatch label="lg">
+                                <SwitchDemo size="lg" />
                             </Swatch>
                             <Swatch label="loading">
-                                <SwitchDemo size="medium" loading />
+                                <SwitchDemo size="md" loading />
                             </Swatch>
                         </>
                     ),
                     usage: `import { Switch } from '@dimensiondev/ui/Switch';
 
-<Switch size="medium" checked={checked} onChange={setChecked} />
-<Switch size="small" checked={checked} onChange={setChecked} />
-<Switch size="large" checked={checked} onChange={setChecked} />
-<Switch size="medium" checked={checked} onChange={setChecked} loading />`,
+<Switch size="md" checked={checked} onChange={setChecked} />
+<Switch size="sm" checked={checked} onChange={setChecked} />
+<Switch size="lg" checked={checked} onChange={setChecked} />
+<Switch size="md" checked={checked} onChange={setChecked} loading />`,
                 },
                 {
                     render: (
                         <>
-                            <Swatch label='tone="none" — large'>
+                            <Swatch label='tone="none" — lg'>
                                 <SwitchDemo
-                                    size="large"
+                                    size="lg"
                                     tone="none"
                                     className="cursor-pointer bg-third data-[checked]:bg-main"
                                     thumbClassName="shadow-sm"
                                 />
                             </Swatch>
-                            <Swatch label='tone="none" — medium, 14px thumb'>
+                            <Swatch label='tone="none" — md, 14px thumb'>
                                 <SwitchDemo
-                                    size="medium"
+                                    size="md"
                                     tone="none"
                                     className="cursor-pointer bg-third data-[checked]:bg-highlight"
                                     thumbClassName="!size-[14px] group-data-[checked]:!translate-x-[26px]"
@@ -77,7 +77,7 @@ export const formControlsCategory: CatalogCategory = {
                         </>
                     ),
                     usage: `<Switch
-  size="large"
+  size="lg"
   tone="none"
   className="cursor-pointer bg-third data-[checked]:bg-main"
   thumbClassName="shadow-sm"
@@ -88,7 +88,7 @@ export const formControlsCategory: CatalogCategory = {
 // thumbClassName is appended after the size preset, so geometry overrides
 // need the \`!\` modifier to beat it deterministically.
 <Switch
-  size="medium"
+  size="md"
   tone="none"
   className="cursor-pointer bg-third data-[checked]:bg-highlight"
   thumbClassName="!size-[14px] group-data-[checked]:!translate-x-[26px]"

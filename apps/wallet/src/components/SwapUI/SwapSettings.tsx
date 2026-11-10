@@ -131,7 +131,7 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
                                         <Trans>Auto</Trans>
                                     </span>
                                     <Switch
-                                        size="large"
+                                        size="lg"
                                         tone="none"
                                         className="relative cursor-pointer bg-third data-[checked]:bg-main dark:data-[checked]:bg-primaryBottom"
                                         thumbClassName="pointer-events-none shadow-sm dark:bg-third"
@@ -181,7 +181,7 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
                                     <Trans>Enable skip reviews</Trans>
                                 </span>
                                 <Switch
-                                    size="large"
+                                    size="lg"
                                     tone="none"
                                     className="relative cursor-pointer bg-third data-[checked]:bg-main dark:data-[checked]:bg-primaryBottom"
                                     thumbClassName="pointer-events-none shadow-sm dark:bg-third"

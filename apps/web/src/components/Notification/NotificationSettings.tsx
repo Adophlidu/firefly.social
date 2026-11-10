@@ -140,7 +140,7 @@ export function NotificationSettings({ tab }: { tab: NotificationSettingsTab }) 
                             loading={switching}
                             disabled={switching}
                             onChange={onSwitch}
-                            size="small"
+                            size="sm"
                         />
                     </div>
                     <TypeFilter

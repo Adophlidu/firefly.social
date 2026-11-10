@@ -6,7 +6,7 @@ import { memo } from 'react';
 export interface SwitchProps extends Omit<HeadlessSwitchProps, 'className'> {
     loading?: boolean;
     className?: string;
-    size?: 'small' | 'medium' | 'large';
+    size?: 'sm' | 'md' | 'lg';
     /**
      * `'default'` keeps the built-in palette; `'none'` emits no background class at all,
      * leaving the whole track colour to `className`.
@@ -22,7 +22,7 @@ export interface SwitchProps extends Omit<HeadlessSwitchProps, 'className'> {
 export const Switch = memo<SwitchProps>(function Switch({
     className,
     loading,
-    size = 'medium',
+    size = 'md',
     tone = 'default',
     thumbClassName,
     ...rest
@@ -36,9 +36,9 @@ export const Switch = memo<SwitchProps>(function Switch({
                     ? 'bg-second data-[checked]:bg-highlight dark:bg-bg data-[checked]:dark:bg-highlight'
                     : undefined,
                 {
-                    'h-[18px] w-[32px]': size === 'small',
-                    'h-[22px] w-11': size === 'medium',
-                    'h-[31px] w-[51px]': size === 'large',
+                    'h-[18px] w-[32px]': size === 'sm',
+                    'h-[22px] w-11': size === 'md',
+                    'h-[31px] w-[51px]': size === 'lg',
                 },
                 className,
             )}
@@ -47,9 +47,9 @@ export const Switch = memo<SwitchProps>(function Switch({
                 className={cn(
                     'flex items-center justify-center rounded-full bg-white transition',
                     {
-                        'size-[14px] translate-x-[2px] group-data-[checked]:translate-x-[16px]': size === 'small',
-                        'size-4 translate-x-1 group-data-[checked]:translate-x-6': size === 'medium',
-                        'size-[27px] translate-x-[2px] group-data-[checked]:translate-x-[22px]': size === 'large',
+                        'size-[14px] translate-x-[2px] group-data-[checked]:translate-x-[16px]': size === 'sm',
+                        'size-4 translate-x-1 group-data-[checked]:translate-x-6': size === 'md',
+                        'size-[27px] translate-x-[2px] group-data-[checked]:translate-x-[22px]': size === 'lg',
                     },
                     thumbClassName,
                 )}
