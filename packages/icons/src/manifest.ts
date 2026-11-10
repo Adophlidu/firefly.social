@@ -91,6 +91,7 @@ import { FullscreenExitIcon } from '#/FullscreenExitIcon.js';
 import { FullscreenIcon } from '#/FullscreenIcon.js';
 import { GachaIcon } from '#/GachaIcon.js';
 import { GaugeIcon } from '#/GaugeIcon.js';
+import { GhostEyesClosedIcon } from '#/GhostEyesClosedIcon.js';
 import { GhostIcon } from '#/GhostIcon.js';
 import { GifIcon } from '#/GifIcon.js';
 import { GiftIcon } from '#/GiftIcon.js';
@@ -771,6 +772,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         source: 'firefly',
         category: 'security',
         keywords: ['incognito', 'private', 'anonymous'],
+    },
+    {
+        name: 'ghost-eyes-closed',
+        component: GhostEyesClosedIcon,
+        source: 'firefly',
+        category: 'security',
+        keywords: ['incognito', 'private', 'anonymous', 'active'],
     },
     { name: 'gif', component: GifIcon, source: 'figma', figma: 'icon/gif', category: 'social', keywords: [] },
     {

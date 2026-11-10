@@ -1426,9 +1426,6 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# 件の結果"
 
-msgid "Exit incognito"
-msgstr "シークレットを終了"
-
 msgid "Upload"
 msgstr "アップロード"
 

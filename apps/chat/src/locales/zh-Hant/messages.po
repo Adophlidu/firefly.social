@@ -1426,9 +1426,6 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# 則結果"
 
-msgid "Exit incognito"
-msgstr "退出無痕模式"
-
 msgid "Upload"
 msgstr "上傳"
 

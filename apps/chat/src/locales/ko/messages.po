@@ -1426,9 +1426,6 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "결과 #개"
 
-msgid "Exit incognito"
-msgstr "시크릿 종료"
-
 msgid "Upload"
 msgstr "업로드"
 

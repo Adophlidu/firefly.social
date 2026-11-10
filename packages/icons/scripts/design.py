@@ -859,6 +859,15 @@ def _():
     return [shape('M5 21V10A7 7 0 0 1 19 10V21L15.5 17.5L12 21L8.5 17.5Z'), dot(9.25, 10.75), dot(14.75, 10.75)]
 
 
+@icon('ghost-eyes-closed', 'security', ['incognito', 'private', 'anonymous', 'active'])
+def _():
+    return [
+        shape('M5 21V10A7 7 0 0 1 19 10V21L15.5 17.5L12 21L8.5 17.5Z'),
+        mark('M7.5 10.5Q9.25 12 11 10.5'),
+        mark('M13 10.5Q14.75 12 16.5 10.5'),
+    ]
+
+
 @icon('fire', 'commerce', ['hot', 'trending', 'burn'])
 def _():
     return [

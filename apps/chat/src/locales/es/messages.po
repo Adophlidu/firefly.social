@@ -1439,9 +1439,6 @@ msgid_plural "# results"
 msgstr[0] "# resultado"
 msgstr[1] "# resultados"
 
-msgid "Exit incognito"
-msgstr "Salir de incógnito"
-
 msgid "Upload"
 msgstr "Subir"
 

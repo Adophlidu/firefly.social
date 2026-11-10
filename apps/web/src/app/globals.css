@@ -725,6 +725,14 @@ body {
     animation: ambient-fade-in 8s ease-out 5s both;
 }
 
+/* Fullscreen chat covers the app shell with a transparent frame (z-40). The ambient layer
+   rises to the same level with an opaque base, so it hides the shell and still animates
+   behind the frame, which follows it in the DOM. */
+html[data-chat-lifted] .ambient-background {
+    z-index: 40;
+    background-color: rgb(var(--color-bottom));
+}
+
 .ambient-background-leave {
     opacity: 0;
     transition: opacity 2s ease-out;

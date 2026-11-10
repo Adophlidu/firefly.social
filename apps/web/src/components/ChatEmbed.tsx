@@ -670,8 +670,6 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                     isLifted
                         ? 'fixed inset-0 z-40'
                         : 'h-dvh w-full md:border-r md:border-line lg:[&:has([data-media-viewer])]:border-r-0',
-                    // The frame is transparent: without a fill, the app shell shows through it.
-                    { 'bg-primaryBottom': isLifted },
                 )}
             >
                 <div className={cn('relative min-w-0 flex-1', isMediaViewerOpen ? 'max-md:hidden' : undefined)}>

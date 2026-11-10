@@ -4,10 +4,10 @@ import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
-import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { EditIcon } from '@dimensiondev/icons/EditIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
+import { GhostEyesClosedIcon } from '@dimensiondev/icons/GhostEyesClosedIcon';
 import { GhostIcon } from '@dimensiondev/icons/GhostIcon';
 import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
@@ -17,6 +17,7 @@ import { IconButton } from '@dimensiondev/ui/IconButton';
 import { MenuActionItem } from '@dimensiondev/ui/MenuActionItem';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
@@ -111,19 +112,22 @@ export const ChatHeader = memo(function ChatHeader({
 
     if (isIncognito) {
         return (
-            // Same height as the blank header below, so the composer holds across modes.
+            // Same height and slots as the blank header below, so the composer and the toggle hold across modes.
             <div className="flex h-[66px] items-center justify-between gap-3 px-4 md:px-6">
-                <div className="flex min-w-0 items-center gap-2 text-medium font-bold leading-[22px] text-main">
-                    {fullscreenButton}
-                    <GhostIcon width={20} height={20} />
-                    <Trans>Incognito</Trans>
+                {fullscreenButton}
+                <div className="ml-auto flex items-center gap-3">
+                    <button
+                        type="button"
+                        aria-pressed
+                        className={cn(TEXT_BUTTON_CLASS_NAME, 'text-fireflyBrand')}
+                        onClick={onExitIncognito}
+                    >
+                        <GhostEyesClosedIcon width={20} height={20} />
+                        <span className="max-md:sr-only">
+                            <Trans>Incognito</Trans>
+                        </span>
+                    </button>
                 </div>
-                <IconButton
-                    icon={CloseIcon}
-                    label={t`Exit incognito`}
-                    className="text-main"
-                    onClick={onExitIncognito}
-                />
             </div>
         );
     }
