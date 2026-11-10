@@ -125,7 +125,7 @@
         "react-qr-code": "^2.0.21",
         "react-virtuoso": "^4.18.20",
         "recharts": "^2.15.4",
-        "satori": "^0.18.4",
+        "satori": "^0.33.5",
         "swiper": "^12.1.4",
         "tlds": "1.261.0",
         "twemoji-parser": "^14.0.0",
