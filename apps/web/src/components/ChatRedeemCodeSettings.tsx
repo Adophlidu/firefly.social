@@ -107,7 +107,7 @@ const RedemptionHistory = memo(function RedemptionHistory() {
     if (!data?.length) {
         return (
             <div className="flex items-center justify-center py-6">
-                <NoResultsFallback size="sm" icon={false} message={t`No redeemed codes yet.`} />
+                <NoResultsFallback size="sm" message={t`No redeemed codes yet.`} />
             </div>
         );
     }

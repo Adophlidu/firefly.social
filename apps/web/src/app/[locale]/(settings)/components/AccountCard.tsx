@@ -8,6 +8,7 @@ import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { UnlinkIcon } from '@dimensiondev/icons/UnlinkIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { ProfileName } from '@dimensiondev/ui/ProfileName';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -253,9 +254,7 @@ export function AccountCards() {
                     />
                 ))
             ) : searching ? (
-                <p className="py-6 text-center text-medium text-second" role="status">
-                    <Trans>No accounts match “{query}”</Trans>
-                </p>
+                <NoResultsFallback size="sm" role="status" message={<Trans>No accounts match “{query}”</Trans>} />
             ) : null}
         </div>
     );

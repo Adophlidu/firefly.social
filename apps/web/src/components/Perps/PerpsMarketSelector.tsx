@@ -26,6 +26,7 @@ import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { PerpsPinButton } from '@dimensiondev/ui/PerpsPinButton';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
@@ -605,9 +606,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                         itemContent={renderMarketRow}
                                     />
                                 ) : (
-                                    <div className="flex h-28 items-center justify-center text-sm text-second">
-                                        <Trans>No markets found</Trans>
-                                    </div>
+                                    <NoResultsFallback size="sm" message={<Trans>No markets found</Trans>} />
                                 )}
                             </div>
                         </div>

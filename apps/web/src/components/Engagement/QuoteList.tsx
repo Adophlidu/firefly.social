@@ -29,9 +29,6 @@ export function QuoteList({ postId, type, source }: PostEngagementListProps) {
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
                 itemContent: getQuotePostContent,
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

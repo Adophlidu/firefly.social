@@ -116,7 +116,7 @@ const ArtifactPicker = memo(function ArtifactPicker({ onPick, onViewAll }: Artif
         if (isError) {
             return (
                 <NoResultsFallback
-                    className="py-20"
+                    size="md"
                     message={<Trans>Could not load your files.</Trans>}
                     action={
                         <ActionButton
@@ -149,7 +149,7 @@ const ArtifactPicker = memo(function ArtifactPicker({ onPick, onViewAll }: Artif
         if (!items.length && !hasNextPage) {
             return (
                 <NoResultsFallback
-                    className="py-20"
+                    size="md"
                     message={
                         trimmedQuery ? <Trans>No files match “{trimmedQuery}”.</Trans> : <Trans>No files yet</Trans>
                     }

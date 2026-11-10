@@ -125,9 +125,11 @@ export default function Wallets() {
                             );
                         })
                     ) : searching ? (
-                        <p className="py-6 text-center text-medium text-second" role="status">
-                            <Trans>No wallets match “{query}”</Trans>
-                        </p>
+                        <NoResultsFallback
+                            size="sm"
+                            role="status"
+                            message={<Trans>No wallets match “{query}”</Trans>}
+                        />
                     ) : null}
                 </div>
             )}

@@ -19,15 +19,7 @@ export function ProjectTrendingList() {
     });
 
     if (!data.length && isFetching) {
-        return (
-            <NoResultsFallback
-                message={
-                    <p className="mt-10">
-                        <Trans>There is no data available for display.</Trans>
-                    </p>
-                }
-            />
-        );
+        return <NoResultsFallback message={<Trans>There is no data available for display.</Trans>} />;
     }
 
     return (

@@ -221,7 +221,8 @@ function ClosedPositionsHistory() {
                 }}
                 NoResultsFallbackProps={{
                     className: 'px-4',
-                    icon: <BetHistoryEmptyIcon className="h-[128px] w-[160px] text-third" />,
+                    size: 'md',
+                    illustration: BetHistoryEmptyIcon,
                     message: <Trans>No positions found</Trans>,
                     action: <BetExploreMarketsButton proxyAddress={proxyAddress} />,
                 }}
@@ -267,7 +268,8 @@ function TradingActivitiesHistory() {
             }}
             NoResultsFallbackProps={{
                 className: 'px-4',
-                icon: <BetHistoryEmptyIcon className="h-16 w-20 text-third" />,
+                size: 'md',
+                illustration: BetHistoryEmptyIcon,
                 message: <Trans>No activities found</Trans>,
                 action: <BetExploreMarketsButton proxyAddress={account.proxyAddress} />,
             }}

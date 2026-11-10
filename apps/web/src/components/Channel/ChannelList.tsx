@@ -62,9 +62,6 @@ export function ChannelList({ source, useWindowScroll = true }: ChannelListProps
                 itemContent: (index, channel) =>
                     getChannelItemContent(index, channel, `${ScrollListKey.Channel}:trending`),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

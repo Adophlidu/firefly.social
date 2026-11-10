@@ -8,7 +8,7 @@ import { compact, uniqBy } from 'lodash-es';
 
 import { ChannelInList } from '#/components/ChannelInList.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
+import { SearchNoResultsDescription, SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
@@ -84,7 +84,10 @@ export function SearchChannelContent() {
                     computeItemKey: (index, channel) => `${channel.id}_${index}`,
                     itemContent: (index, channel) => getSearchItemContent(channel, index, listKey),
                 }}
-                NoResultsFallbackProps={{ message: <SearchNoResultsMessage keyword={searchKeyword} /> }}
+                NoResultsFallbackProps={{
+                    message: <SearchNoResultsMessage keyword={searchKeyword} />,
+                    description: <SearchNoResultsDescription />,
+                }}
             />
         </>
     );

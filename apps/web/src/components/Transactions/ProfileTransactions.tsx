@@ -76,7 +76,6 @@ export function ProfileTransactions({ address }: ProfileTransactionsProps) {
                 itemContent: (index, item) => getTransactionsItemContent(item, index, ScrollListKey.Profile),
             }}
             NoResultsFallbackProps={{
-                className: 'mt-20',
                 message: <Trans>No trades yet</Trans>,
                 description: (
                     <Trans>Token swaps and Hyperliquid perps trades from this wallet will show up here.</Trans>

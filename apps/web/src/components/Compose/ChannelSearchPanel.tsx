@@ -8,6 +8,7 @@ import { UserIcon } from '@dimensiondev/icons/UserIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
@@ -79,9 +80,7 @@ export function ChannelSearchPanel({ onSelected, className, source, ...rest }: C
                     <Trans>Something went wrong. Please try again.</Trans>
                 </p>
             ) : !data?.length ? (
-                <p className="m-auto flex h-[100px] items-center justify-center text-center text-sm text-main">
-                    <Trans>There is no data available for display.</Trans>
-                </p>
+                <NoResultsFallback size="sm" message={<Trans>There is no data available for display.</Trans>} />
             ) : (
                 data.map((channel) => {
                     const isSelected = isSameChannel(channel, selectedChannel[channel.source]);

@@ -1,68 +1,84 @@
 import GhostHoleIcon from '@dimensiondev/assets/ghost.svg';
 import { cn } from '@dimensiondev/utils/cn';
-import type { HTMLProps, ReactNode } from 'react';
+import type { ComponentType, HTMLProps, ReactNode, SVGAttributes } from 'react';
 
-export interface NoResultsFallbackProps extends Omit<HTMLProps<HTMLDivElement>, 'size' | 'action'> {
+export type NoResultsFallbackSize = 'sm' | 'md' | 'lg';
+
+export interface NoResultsFallbackProps extends Omit<HTMLProps<HTMLDivElement>, 'size' | 'action' | 'message'> {
     message: ReactNode;
-    /** Replaces the ghost illustration; `false` renders the text alone. */
-    icon?: ReactNode | false;
-    /** A secondary line under the message. */
+    /** A hint under the message for the next step. */
     description?: ReactNode;
-    /** A call to action under the text, such as an ActionButton. */
+    /** One call to action under the text, such as an ActionButton. */
     action?: ReactNode;
-    /** For an app whose design spec sets its own caption style. */
-    messageClassName?: string;
-    /** 'absolute' centers the fallback over a relatively-positioned parent (e.g. a fixed-height scroll container). 'inline' (default) flows in normal document layout. */
-    position?: 'inline' | 'absolute';
-    /** Icon size and text weight. 'lg' (default) is the standalone empty-list fallback; 'sm' is a compact variant for smaller containers. */
-    size?: 'sm' | 'lg';
+    /** 'lg' (default) for a page's main list, 'md' inside a modal, drawer or fixed-height panel, 'sm' inside a card or small widget. */
+    size?: NoResultsFallbackSize;
+    /** An empty-state picture, sized by `size`. Defaults to the ghost for 'lg'/'md' and to none for 'sm'; `false` hides it. */
+    illustration?: ComponentType<SVGAttributes<SVGElement>> | false;
+    /** A glyph shown in a round badge instead of the illustration. */
+    icon?: ReactNode;
+    /** Grow to fill the parent and center vertically, instead of the top padding. */
+    fill?: boolean;
 }
 
+const SIZES = {
+    lg: {
+        container: 'py-20',
+        illustration: { width: 160, height: 128 },
+        message: 'text-medium font-bold',
+        gap: 'mt-4',
+        description: 'text-sm',
+        action: 'mt-6',
+    },
+    md: {
+        container: 'py-12',
+        illustration: { width: 120, height: 96 },
+        message: 'text-sm font-bold',
+        gap: 'mt-3',
+        description: 'text-small',
+        action: 'mt-4',
+    },
+    sm: {
+        container: 'py-6',
+        illustration: { width: 80, height: 64 },
+        message: 'text-sm',
+        gap: 'mt-2',
+        description: 'text-small',
+        action: 'mt-3',
+    },
+} as const;
+
 export function NoResultsFallback({
-    icon,
     message,
     description,
     action,
-    messageClassName,
-    className,
-    position = 'inline',
     size = 'lg',
+    illustration,
+    icon,
+    fill = false,
+    className,
     ...rest
 }: NoResultsFallbackProps) {
-    const isSmall = size === 'sm';
+    const spec = SIZES[size];
+    const Illustration = illustration === false ? null : (illustration ?? (size === 'sm' ? null : GhostHoleIcon));
+    const hasGraphic = !!icon || !!Illustration;
+
     return (
         <div
             className={cn(
-                'flex flex-col items-center',
-                isSmall ? 'text-second justify-center gap-3' : 'text-secondary py-12',
-                {
-                    'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform-gpu whitespace-nowrap p-[2px]':
-                        position === 'absolute',
-                },
+                'text-second flex w-full flex-col items-center text-center',
+                fill ? 'h-full min-h-0 grow justify-center' : spec.container,
                 className,
             )}
             {...rest}
         >
-            {icon === false
-                ? null
-                : (icon ?? (
-                      <GhostHoleIcon width={isSmall ? 80 : 160} height={isSmall ? 64 : 128} className="text-third" />
-                  ))}
-            {isSmall ? (
-                <p className={cn('text-second', icon === false ? null : 'mt-1.5', messageClassName)}>{message}</p>
-            ) : (
-                <div
-                    className={cn(
-                        'text-medium break-words text-center font-bold',
-                        icon === false ? null : 'mt-3',
-                        messageClassName,
-                    )}
-                >
-                    {message}
-                </div>
-            )}
-            {description ? <p className="text-second mt-1 text-center text-sm">{description}</p> : null}
-            {action ? <div className={isSmall ? 'mt-1' : 'mt-6'}>{action}</div> : null}
+            {icon ? (
+                <div className="bg-lightBg grid size-12 place-items-center rounded-full [&>svg]:size-6">{icon}</div>
+            ) : Illustration ? (
+                <Illustration {...spec.illustration} className="text-third shrink-0" />
+            ) : null}
+            <div className={cn('break-words', spec.message, hasGraphic ? spec.gap : null)}>{message}</div>
+            {description ? <p className={cn('mt-1 max-w-xs', spec.description)}>{description}</p> : null}
+            {action ? <div className={spec.action}>{action}</div> : null}
         </div>
     );
 }

@@ -82,9 +82,6 @@ export const SocialNotifications = memo<SocialNotificationsProps>(function Socia
                 computeItemKey: (index, notification) => `${notification.notificationId}-${index}`,
                 itemContent: getNotificationItemContent,
             }}
-            NoResultsFallbackProps={{
-                className: 'md:pt-[228px] max-md:py-20',
-            }}
         />
     );
 });

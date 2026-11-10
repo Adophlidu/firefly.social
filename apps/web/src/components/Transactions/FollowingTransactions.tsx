@@ -69,9 +69,6 @@ function FollowingTransactionsTimeline({ scope }: { scope: string }) {
                 itemContent: (index, item) =>
                     getTransactionsItemContent(item, index, `${ScrollListKey.Transactions}:following:${scope}`),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

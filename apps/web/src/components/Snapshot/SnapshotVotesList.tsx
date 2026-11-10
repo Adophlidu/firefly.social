@@ -103,16 +103,7 @@ export const SnapshotVotesList = memo<SnapshotVotesListProps>(function SnapshotV
     );
 
     if (!data?.length) {
-        return (
-            <NoResultsFallback
-                className="justify-center"
-                message={
-                    <p className="mt-10">
-                        <Trans>There is no data available for display.</Trans>
-                    </p>
-                }
-            />
-        );
+        return <NoResultsFallback size="md" fill message={<Trans>There is no data available for display.</Trans>} />;
     }
 
     return (

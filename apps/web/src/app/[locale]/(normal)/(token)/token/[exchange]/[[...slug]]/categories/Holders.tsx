@@ -2,6 +2,7 @@
 
 import { useRouter } from '@bprogress/next';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { Trans } from '@lingui/react/macro';
@@ -146,9 +147,7 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
                     {rows.length ? (
                         rows.map((item) => <TokenHolderRow key={`${item.rank}-${item.address}`} item={item} />)
                     ) : (
-                        <div className="flex grow items-center justify-center p-8 text-sm text-second">
-                            <Trans>No holders</Trans>
-                        </div>
+                        <NoResultsFallback size="sm" fill message={<Trans>No holders</Trans>} />
                     )}
                 </>
             )}

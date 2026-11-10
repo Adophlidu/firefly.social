@@ -18,6 +18,7 @@ import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { type ChatToolCallDisplay, writeChatPreferences } from '@dimensiondev/utils/chatPreferences';
@@ -310,9 +311,7 @@ const MonthlyUsage = memo(function MonthlyUsage({ enabled }: { enabled: boolean 
                     );
                 })
             ) : (
-                <p className="py-4 text-sm text-second">
-                    <Trans>No tokens used this month yet.</Trans>
-                </p>
+                <NoResultsFallback size="sm" message={<Trans>No tokens used this month yet.</Trans>} />
             )}
         </>
     );

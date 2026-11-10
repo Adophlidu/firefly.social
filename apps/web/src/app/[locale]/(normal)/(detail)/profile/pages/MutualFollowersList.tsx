@@ -36,9 +36,6 @@ export function MutualFollowersList({ profileId, source }: { profileId: string; 
                 computeItemKey: (index, item: Profile) => `${item.profileId}-${index}`,
                 itemContent: (index, item: Profile) => getFollowInList(index, item),
             }}
-            NoResultsFallbackProps={{
-                className: 'md:pt-[228px] max-md:py-20',
-            }}
         />
     );
 }

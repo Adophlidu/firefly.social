@@ -61,8 +61,8 @@ export const DepositNetworkList = memo(function DepositNetworkList({
                     ))
                 ) : (
                     <NoResultsFallback
-                        icon={<NoDataIllustration width={120} height={96} className="text-third" />}
-                        className="mt-8"
+                        size="md"
+                        illustration={NoDataIllustration}
                         message={<Trans>No networks found</Trans>}
                     />
                 )}

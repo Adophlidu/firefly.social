@@ -83,7 +83,8 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
                     ),
                 }}
                 NoResultsFallbackProps={{
-                    icon: <MailIcon width={24} height={24} />,
+                    size: 'md',
+                    icon: <MailIcon />,
                     message: <Trans>Be the first one to comment!</Trans>,
                 }}
             />

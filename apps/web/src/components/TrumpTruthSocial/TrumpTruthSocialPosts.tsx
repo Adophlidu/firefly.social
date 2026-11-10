@@ -42,9 +42,6 @@ export function TrumpTruthSocialPosts() {
                         showMore: false,
                     }),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

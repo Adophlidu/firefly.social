@@ -64,7 +64,9 @@ export const DraftList = memo(function DraftList() {
     if (!mergedDrafts.length) {
         return (
             <NoResultsFallback
-                className="min-h-0 grow justify-center md:h-[478px] md:grow-0"
+                size="md"
+                fill
+                className="md:h-[478px] md:grow-0"
                 message={<Trans>There is no data available for display.</Trans>}
             />
         );

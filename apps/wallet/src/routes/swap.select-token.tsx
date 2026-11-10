@@ -733,8 +733,8 @@ export function SelectTokenPage() {
                     <StockTokenLoadError onRetry={() => void refetchStockTokens()} />
                 ) : hasNoResults ? (
                     <NoResultsFallback
-                        icon={<NoDataIllustration width={120} height={96} className="text-third" />}
-                        className="mt-8 text-ui-v2-text-tertiary [&_svg]:text-ui-v2-text-tertiary"
+                        size="md"
+                        illustration={NoDataIllustration}
                         message={
                             isSearchMode
                                 ? t`Oops! We couldn't find any tokens matching your search.`

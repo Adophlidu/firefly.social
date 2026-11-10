@@ -51,9 +51,6 @@ export function DiscoverPredictionTimelineFallback({
                 computeItemKey: (index, activity) => `${activity.slug}-${index}`,
                 itemContent: (index, activity) => getPredictionActivityItem(index, activity),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }
@@ -156,9 +153,6 @@ export function DiscoverPredictionTimeline({
                 initialItemCount: Math.min(queryResult.data.length, SSR_LIST_LIMIT),
                 computeItemKey: (index, activity) => `${activity.slug}-${index}`,
                 itemContent: (index, activity) => getPredictionActivityItem(index, activity),
-            }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
             }}
         />
     );

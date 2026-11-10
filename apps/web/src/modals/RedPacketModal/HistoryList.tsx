@@ -31,12 +31,10 @@ export function HistoryList({ data, onEndReached }: HistoryListProps) {
     if (!data?.length) {
         return (
             <NoResultsFallback
-                className="h-[478px] justify-center"
-                message={
-                    <p className="mt-10">
-                        <Trans>There is no data available for display.</Trans>
-                    </p>
-                }
+                size="md"
+                fill
+                className="h-[478px]"
+                message={<Trans>There is no data available for display.</Trans>}
             />
         );
     }

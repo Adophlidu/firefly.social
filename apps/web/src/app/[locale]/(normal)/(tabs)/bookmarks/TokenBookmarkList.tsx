@@ -74,12 +74,7 @@ export function TokenBookmarkList() {
                 components: TokenBookmarkListComponents,
             }}
             NoResultsFallbackProps={{
-                className: 'mt-20',
-                message: (
-                    <div className="mt-10">
-                        <Trans>You haven&#39;t bookmarked any tokens.</Trans>
-                    </div>
-                ),
+                message: <Trans>You haven&#39;t bookmarked any tokens.</Trans>,
             }}
         />
     );

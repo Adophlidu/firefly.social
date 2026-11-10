@@ -46,9 +46,6 @@ export function MutedProfiles({ source }: MutedProfilesProps) {
                 itemContent: (index, profile) =>
                     getProfileItemContent(index, profile, `${ScrollListKey.Profile}:muted`),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

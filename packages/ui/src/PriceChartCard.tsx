@@ -12,6 +12,7 @@ import { type HTMLAttributes, lazy, memo, type ReactNode, Suspense, useCallback,
 
 import type { LocalCurrencyType } from '#/localCurrency.js';
 import { LocalPrice } from '#/LocalPrice.js';
+import { NoResultsFallback } from '#/NoResultsFallback.js';
 import { fetchPriceChartSeries, fetchPriceChartTokenLogo } from '#/priceChartFetch.js';
 import {
     isPriceChartRange,
@@ -314,9 +315,7 @@ export const PriceChartCard = memo(function PriceChartCard({
                         ) : null}
                     </div>
                 ) : empty ? (
-                    <div className="text-second flex size-full items-center justify-center text-sm">
-                        <Trans>There is no data available to display</Trans>
-                    </div>
+                    <NoResultsFallback size="sm" fill message={<Trans>There is no data available to display</Trans>} />
                 ) : (
                     <Suspense fallback={<ChartPlaceholder />}>
                         <LazyPriceChart

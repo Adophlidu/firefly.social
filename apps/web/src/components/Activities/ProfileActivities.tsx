@@ -49,7 +49,6 @@ export function ProfileActivities({ address }: ProfileActivitiesProps) {
                     getActivitiesItemContent(index, item, `${ScrollListKey.Activities}:${address}`),
             }}
             NoResultsFallbackProps={{
-                className: 'mt-20',
                 message: <Trans>No activities yet</Trans>,
                 description: <Trans>Articles and DAO votes from this wallet will show up here.</Trans>,
             }}

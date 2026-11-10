@@ -7,6 +7,7 @@ import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { CountBadge } from '@dimensiondev/ui/CountBadge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
@@ -155,17 +156,17 @@ export const ConversationList = memo(function ConversationList({
                         ))}
                     </div>
                 ) : error ? (
-                    <div className="mx-3 mt-16 flex flex-col items-center text-center">
-                        <p className="text-sm font-bold text-main">
-                            <Trans>Messages could not be loaded</Trans>
-                        </p>
-                        <p className="mt-1 max-w-52 text-xs leading-5 text-second">
-                            <Trans>Check your connection and try again.</Trans>
-                        </p>
-                        <ActionButton size="sm" className="mt-4" onClick={onRetry}>
-                            <Trans>Retry</Trans>
-                        </ActionButton>
-                    </div>
+                    <NoResultsFallback
+                        size="md"
+                        className="px-3"
+                        message={<Trans>Messages could not be loaded</Trans>}
+                        description={<Trans>Check your connection and try again.</Trans>}
+                        action={
+                            <ActionButton size="sm" onClick={onRetry}>
+                                <Trans>Retry</Trans>
+                            </ActionButton>
+                        }
+                    />
                 ) : filteredConversations.length ? (
                     <div>
                         {filteredConversations.map((conversation) => {
@@ -229,57 +230,37 @@ export const ConversationList = memo(function ConversationList({
                         })}
                     </div>
                 ) : (
-                    <div className="mx-3 mt-16 flex flex-col items-center text-center">
-                        <div className="mb-4 grid size-12 place-items-center rounded-full bg-lightBg text-second">
-                            <SearchIcon width={22} height={22} />
-                        </div>
-                        {search.trim() ? (
-                            <>
-                                <p className="text-sm font-bold text-main">
-                                    <Trans>No conversations found</Trans>
-                                </p>
-                                <p className="mt-1 max-w-52 text-xs leading-5 text-second">
-                                    <Trans>Try another name or start a new conversation.</Trans>
-                                </p>
-                            </>
-                        ) : selectedTab === 'hidden' ? (
-                            <>
-                                <p className="text-sm font-bold text-main">
-                                    <Trans>No hidden conversations</Trans>
-                                </p>
-                                <p className="mt-1 max-w-52 text-xs leading-5 text-second">
-                                    <Trans>Conversations you hide will show up here.</Trans>
-                                </p>
-                            </>
-                        ) : selectedTab === 'requests' ? (
-                            <>
-                                <p className="text-sm font-bold text-main">
-                                    <Trans>No message requests</Trans>
-                                </p>
-                                <p className="mt-1 max-w-52 text-xs leading-5 text-second">
-                                    <Trans>Message requests from new people will show up here.</Trans>
-                                </p>
-                            </>
-                        ) : selectedTab === 'unread' ? (
-                            <>
-                                <p className="text-sm font-bold text-main">
-                                    <Trans>No unread messages</Trans>
-                                </p>
-                                <p className="mt-1 max-w-52 text-xs leading-5 text-second">
-                                    <Trans>You are all caught up.</Trans>
-                                </p>
-                            </>
-                        ) : (
-                            <>
-                                <p className="text-sm font-bold text-main">
-                                    <Trans>No conversations yet</Trans>
-                                </p>
-                                <p className="mt-1 max-w-52 text-xs leading-5 text-second">
-                                    <Trans>Start a new conversation to see it here.</Trans>
-                                </p>
-                            </>
-                        )}
-                    </div>
+                    <NoResultsFallback
+                        size="md"
+                        className="px-3"
+                        icon={<SearchIcon />}
+                        message={
+                            search.trim() ? (
+                                <Trans>No conversations found</Trans>
+                            ) : selectedTab === 'hidden' ? (
+                                <Trans>No hidden conversations</Trans>
+                            ) : selectedTab === 'requests' ? (
+                                <Trans>No message requests</Trans>
+                            ) : selectedTab === 'unread' ? (
+                                <Trans>No unread messages</Trans>
+                            ) : (
+                                <Trans>No conversations yet</Trans>
+                            )
+                        }
+                        description={
+                            search.trim() ? (
+                                <Trans>Try another name or start a new conversation.</Trans>
+                            ) : selectedTab === 'hidden' ? (
+                                <Trans>Conversations you hide will show up here.</Trans>
+                            ) : selectedTab === 'requests' ? (
+                                <Trans>Message requests from new people will show up here.</Trans>
+                            ) : selectedTab === 'unread' ? (
+                                <Trans>You are all caught up.</Trans>
+                            ) : (
+                                <Trans>Start a new conversation to see it here.</Trans>
+                            )
+                        }
+                    />
                 )}
             </div>
         </section>

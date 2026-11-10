@@ -128,7 +128,8 @@ export function OpenOrders() {
                 }}
                 NoResultsFallbackProps={{
                     className: 'px-4',
-                    icon: <BetHistoryEmptyIcon className="h-[128px] w-[160px] text-third" />,
+                    size: 'md',
+                    illustration: BetHistoryEmptyIcon,
                     message: <Trans>No open orders</Trans>,
                     action: <BetExploreMarketsButton proxyAddress={account.proxyAddress} />,
                 }}

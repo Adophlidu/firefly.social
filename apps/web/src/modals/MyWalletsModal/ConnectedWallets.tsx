@@ -5,6 +5,7 @@ import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { getEnsNameFromWalletProfile } from '@dimensiondev/web3/resolvers/getEnsNameFromWalletProfile';
 import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
@@ -62,9 +63,7 @@ const FireflyWalletPanel = memo<Props>(function FireflyWalletPanel({ onOpenWalle
                 ) : null}
             </button>
             {!privyAccounts?.length ? (
-                <div className="flex h-10 items-center justify-center text-sm text-secondary">
-                    <Trans>No connected wallet.</Trans>
-                </div>
+                <NoResultsFallback size="sm" message={<Trans>No connected wallet.</Trans>} />
             ) : (
                 privyAccounts.map((appkitAccount) => {
                     return (
@@ -178,9 +177,7 @@ export const ConnectedWallets = memo(function ConnectedWallets({ onOpenWallets }
                     {loading || isLoading ? <LoadingIcon size="md" /> : <AddIcon width={20} height={20} />}
                 </ClickableButton>
                 {!allAccountsWithEns.length ? (
-                    <div className="flex h-20 items-center justify-center text-sm text-secondary">
-                        <Trans>No connected wallet.</Trans>
-                    </div>
+                    <NoResultsFallback size="sm" message={<Trans>No connected wallet.</Trans>} />
                 ) : (
                     allAccountsWithEns.map((walletAccount) => {
                         return (

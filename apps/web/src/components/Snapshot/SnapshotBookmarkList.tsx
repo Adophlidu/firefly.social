@@ -35,9 +35,6 @@ export function SnapshotBookmarkList() {
             source={Source.DAOs}
             queryResult={query}
             loginRequired
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Following}:${Source.DAOs}`,
                 computeItemKey: (index, snapshot) => `${snapshot.id}-${index}`,

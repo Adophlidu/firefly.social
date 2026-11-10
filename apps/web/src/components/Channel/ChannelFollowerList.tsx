@@ -40,9 +40,6 @@ export function ChannelFollowerList({ channelId, source }: ChannelFollowerListPr
                 computeItemKey: (index, item: Profile) => `${item.profileId}-${index}`,
                 itemContent: (index, item: Profile) => getFollowerInList(index, item),
             }}
-            NoResultsFallbackProps={{
-                className: 'md:pt-[228px] max-md:py-20',
-            }}
         />
     );
 }

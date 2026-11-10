@@ -102,12 +102,7 @@ const FollowingPostsTimeline = memo(function FollowingPostsTimeline({
                     getPostItemContent(index, post, `${ScrollListKey.Following}:${Source.Posts}:${scope}`),
             }}
             NoResultsFallbackProps={{
-                className: 'md:pt-[228px] max-md:py-20',
-                message: (
-                    <div className="mt-10">
-                        <Trans>Follow more friends to continue exploring on {resolveSourceName(Source.Posts)}.</Trans>
-                    </div>
-                ),
+                message: <Trans>Follow more friends to continue exploring on {resolveSourceName(Source.Posts)}.</Trans>,
             }}
         />
     );

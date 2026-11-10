@@ -42,9 +42,6 @@ export function MutedChannels({ source }: MutedChannelsProps) {
                 itemContent: (index, channel) =>
                     getChannelItemContent(index, channel, `${ScrollListKey.Channel}:muted`),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

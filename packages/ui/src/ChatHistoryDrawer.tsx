@@ -1,10 +1,10 @@
 'use client';
 
+import ChatBookmarksEmptyIcon from '@dimensiondev/assets/chat-bookmarks-empty.svg';
 import ChatHistoryEmptyIcon from '@dimensiondev/assets/chat-history-empty.svg';
 import TelegramChatsEmptyIcon from '@dimensiondev/assets/telegram-chats-empty.svg';
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { BookmarkIcon } from '@dimensiondev/icons/BookmarkIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { type ChatHistorySession, ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
@@ -325,13 +325,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                         {...rowHandlers}
                                         empty={
                                             <NoResultsFallback
-                                                icon={
-                                                    <TelegramChatsEmptyIcon
-                                                        width={120}
-                                                        height={96}
-                                                        className="text-third"
-                                                    />
-                                                }
+                                                size="md"
+                                                illustration={TelegramChatsEmptyIcon}
                                                 message={t`Telegram chats will appear here.`}
                                                 action={telegramEmptyAction}
                                             />
@@ -344,7 +339,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                         loadMoreKey={telegramTab ? bookmarks?.sessions?.length : undefined}
                                         empty={
                                             <NoResultsFallback
-                                                icon={<BookmarkIcon width={40} height={40} className="text-third" />}
+                                                size="md"
+                                                illustration={ChatBookmarksEmptyIcon}
                                                 message={t`Chats you bookmark will appear here.`}
                                             />
                                         }
@@ -361,13 +357,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                         {...rowHandlers}
                                         empty={
                                             <NoResultsFallback
-                                                icon={
-                                                    <ChatHistoryEmptyIcon
-                                                        width={120}
-                                                        height={96}
-                                                        className="text-third"
-                                                    />
-                                                }
+                                                size="md"
+                                                illustration={ChatHistoryEmptyIcon}
                                                 message={t`There is no data available for display.`}
                                             />
                                         }

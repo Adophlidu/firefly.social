@@ -4,6 +4,7 @@ import type { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums
 import { ChartTooltip } from '@dimensiondev/ui/ChartTooltip';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, type PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from 'react';
@@ -231,11 +232,8 @@ const PriceHistoryChartContent = memo<PriceHistoryChartProps>(function PriceHist
         );
     if (!data?.length || !selectedMarkets.length)
         return (
-            <div
-                style={{ height: chartHeight }}
-                className="flex w-full items-center justify-center text-sm text-second"
-            >
-                <Trans>There is no data available for display.</Trans>
+            <div style={{ height: chartHeight }} className="flex w-full">
+                <NoResultsFallback size="sm" fill message={<Trans>There is no data available for display.</Trans>} />
             </div>
         );
 

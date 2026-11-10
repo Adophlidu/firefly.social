@@ -120,9 +120,8 @@ export function PredictionTradeList({
                         }),
                 }}
                 NoResultsFallbackProps={{
-                    className: 'mt-20',
                     message: <Trans>No trades found in this wallet</Trans>,
-                    icon: <div />,
+                    illustration: false,
                 }}
             />
         </>

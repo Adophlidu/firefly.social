@@ -40,9 +40,6 @@ export function ChannelMemberList({ channelId, source }: ChannelMemberListProps)
                 computeItemKey: (index, item: Profile) => `${item.profileId}-${index}`,
                 itemContent: (index, item: Profile) => getMemberInList(index, item),
             }}
-            NoResultsFallbackProps={{
-                className: 'md:pt-[228px] max-md:py-20',
-            }}
         />
     );
 }

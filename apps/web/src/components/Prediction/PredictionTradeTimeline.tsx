@@ -73,9 +73,8 @@ const PredictionTradeTimelineContent = memo<
                 itemContent: (index, trade) => getTradeItem(trade, platform, eventSlug),
             }}
             NoResultsFallbackProps={{
-                className: 'mt-20',
                 message: <Trans>No trades found</Trans>,
-                icon: <div />,
+                illustration: false,
             }}
         />
     );

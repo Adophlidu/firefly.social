@@ -45,9 +45,6 @@ export function CollectedList({ profileId, source }: CollectedListProps) {
                 itemContent: (index, post) =>
                     getPostItemContent(index, post, `${ScrollListKey.Collected}:${profileId}`),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

@@ -17,22 +17,16 @@ function Card({ title, file, used, children }: { title: string; file: string; us
     );
 }
 
+/** Shows the file for the active theme; the app's theme toggle switches between them. */
 function ThemePair({ light, dark, alt }: { light: string; dark: string; alt: string }) {
     return (
-        <div className="flex items-end gap-4">
-            <span className="flex flex-col items-center gap-1">
-                {/* Catalog copies of product assets. next/image cannot serve this folder. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={light} alt="" className="max-h-28 max-w-44 object-contain" />
-                <span className="text-[10px] text-third">Light</span>
-            </span>
-            <span className="flex flex-col items-center gap-1 rounded-lg bg-[#202020] p-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={dark} alt="" className="max-h-28 max-w-44 object-contain" />
-                <span className="text-[10px] text-white/50">Dark</span>
-            </span>
-            <span className="sr-only">{alt}</span>
-        </div>
+        <>
+            {/* Catalog copies of product assets. next/image cannot serve this folder. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={light} alt={alt} className="max-h-28 max-w-44 object-contain dark:hidden" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={dark} alt={alt} className="hidden max-h-28 max-w-44 object-contain dark:block" />
+        </>
     );
 }
 
@@ -187,7 +181,7 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Empty list"
                     file="packages/assets/ghost.svg"
-                    used='NoResultsFallback, a spot at lg (160×128) by default and sm (80×64) at size="sm". The same drawing is NotFound and GhostError, at lg. icon={false} drops it.'
+                    used="NoResultsFallback, sized by size: lg 160×128, md 120×96, none at sm unless passed (80×64). The same drawing is NotFound and GhostError, at lg. illustration={false} drops it."
                 >
                     <Still src="/ui/placeholders/ghost.svg" alt="Empty inbox" className="h-24 w-[120px]" />
                 </Card>
@@ -242,6 +236,17 @@ export default function PlaceholdersPage() {
                     <Still
                         src="/ui/placeholders/chat-history-empty.svg"
                         alt="Chat history empty"
+                        className="h-24 w-[120px]"
+                    />
+                </Card>
+                <Card
+                    title="Chat bookmarks"
+                    file="packages/assets/chat-bookmarks-empty.svg"
+                    used="ChatHistoryDrawer Bookmarks tab, when nothing is bookmarked yet. A bookmark ribbon on a dashed chat: the saved chat that is not there. md (120×96), text-third."
+                >
+                    <Still
+                        src="/ui/placeholders/chat-bookmarks-empty.svg"
+                        alt="Chat bookmarks empty"
                         className="h-24 w-[120px]"
                     />
                 </Card>

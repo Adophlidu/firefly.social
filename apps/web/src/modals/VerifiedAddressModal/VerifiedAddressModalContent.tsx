@@ -6,6 +6,7 @@ import { ClickOrigin, NetworkType, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
@@ -245,9 +246,7 @@ export const VerifiedAddressModalContent = forwardRef<HTMLDivElement, VerifiedAd
                             )}
 
                             {!isLoading && addresses.evm.length === 0 && addresses.solana.length === 0 && (
-                                <div className="py-8 text-center text-medium text-second">
-                                    <Trans>No verified addresses found</Trans>
-                                </div>
+                                <NoResultsFallback size="md" message={<Trans>No verified addresses found</Trans>} />
                             )}
                         </div>
                     )}

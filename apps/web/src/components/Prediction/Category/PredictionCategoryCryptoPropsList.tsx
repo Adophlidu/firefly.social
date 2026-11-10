@@ -1,6 +1,7 @@
 'use client';
 
 import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -51,11 +52,7 @@ function getItemContent(_: number, data: PolymarketEventListData) {
 }
 
 function NoPredictions() {
-    return (
-        <p className="px-4 py-12 text-center text-sm text-second">
-            <Trans>No predictions found</Trans>
-        </p>
-    );
+    return <NoResultsFallback message={<Trans>No predictions found</Trans>} />;
 }
 
 /**

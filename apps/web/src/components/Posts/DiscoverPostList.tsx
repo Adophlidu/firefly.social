@@ -48,9 +48,6 @@ export function DiscoverPostListFallback({ source, initialFeedSeed, sources }: D
                         disableAnimate: true,
                     }),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }
@@ -135,9 +132,6 @@ export const DiscoverPostList = memo<DiscoverPostListProps>(function DiscoverPos
                     getPostItemContent(index, post, listKey, {
                         disableAnimate: !!initialFeedSeed.data && index < SSR_LIST_LIMIT,
                     }),
-            }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
             }}
         />
     );

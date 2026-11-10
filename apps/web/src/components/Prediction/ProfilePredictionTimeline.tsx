@@ -75,7 +75,6 @@ export const ProfilePredictionTimeline = memo<ProfilePredictionTimelineProps>(fu
                 itemContent: (_, item) => getPredictionActivityItem(item, onPolymarketLinkClick),
             }}
             NoResultsFallbackProps={{
-                className: 'mt-20',
                 message: <Trans>No predictions yet</Trans>,
                 description: <Trans>Polymarket orders from this wallet will show up here.</Trans>,
             }}

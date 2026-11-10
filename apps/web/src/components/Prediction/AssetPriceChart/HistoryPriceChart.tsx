@@ -2,6 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
 import type { CryptoPriceHistory, PredictionRecurrence } from '@dimensiondev/polymarket/types';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { resolveResponseData } from '@dimensiondev/utils/resolveResponseData';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -259,9 +260,7 @@ export const HistoryPriceChart = memo<HistoryPriceChartProps>(function HistoryPr
     if (!data?.length)
         return (
             <div className="flex w-full items-center justify-center" style={{ height: CRYPTO_PRICE_CHART_HEIGHT }}>
-                <span className="text-sm font-medium text-second">
-                    <Trans>No price data.</Trans>
-                </span>
+                <NoResultsFallback size="sm" fill message={<Trans>No price data.</Trans>} />
             </div>
         );
 

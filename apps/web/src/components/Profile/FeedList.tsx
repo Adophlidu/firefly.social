@@ -6,7 +6,7 @@ import { SUPPORTED_PINNED_POST_SOURCES } from '@dimensiondev/constants/computed'
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { useRefetchWhenReady } from '@dimensiondev/hooks/useRefetchWhenReady';
-import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
+import { ProtectedPostsDescription, ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useContext } from 'react';
@@ -96,9 +96,9 @@ export function FeedList({ profileId, source }: FeedListProps) {
                 itemContent: (index, post) => getPostItemContent(index, post, `${ScrollListKey.Profile}:${profileId}`),
             }}
             NoResultsFallbackProps={{
-                className: 'mt-20',
-                icon: isProtected ? <ProtectedIcon width={190} height={50} className="text-third" /> : undefined,
+                illustration: isProtected ? ProtectedIcon : undefined,
                 message: isProtected ? <ProtectedPostsMessage /> : undefined,
+                description: isProtected ? <ProtectedPostsDescription /> : undefined,
             }}
         />
     );

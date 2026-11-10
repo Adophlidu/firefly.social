@@ -152,9 +152,6 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
                 computeItemKey: (index, notification) => `${notification.notificationId}-${index}`,
                 itemContent: getNotificationItemContent,
             }}
-            NoResultsFallbackProps={{
-                className: 'md:pt-[228px] max-md:py-20',
-            }}
         />
     );
 });

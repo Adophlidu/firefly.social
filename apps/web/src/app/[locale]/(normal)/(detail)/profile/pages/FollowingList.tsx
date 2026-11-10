@@ -34,9 +34,6 @@ export function FollowingList({ profileId, source }: { profileId: string; source
                 itemContent: (index, item) =>
                     getFollowInList(index, item, `${ScrollListKey.Following}:${source}:${profileId}`),
             }}
-            NoResultsFallbackProps={{
-                className: 'md:pt-[228px] max-md:py-20',
-            }}
         />
     );
 }

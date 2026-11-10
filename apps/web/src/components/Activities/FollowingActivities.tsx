@@ -48,9 +48,6 @@ function FollowingActivitiesTimeline({ scope }: { scope: string }) {
                 itemContent: (index, item) =>
                     getActivitiesItemContent(index, item, `${ScrollListKey.Activities}:following:${scope}`),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

@@ -144,22 +144,22 @@ export function SwapTimeline({
             source={Source.Wallet}
             queryResult={queryResult}
             NoResultsFallbackProps={{
-                icon: isFollowing ? <SwapEmptyIcon width={160} height={128} className="mt-3 text-third" /> : null,
+                illustration: isFollowing ? SwapEmptyIcon : false,
                 message: isFollowing ? (
-                    <div className="mt-1 flex flex-col items-center gap-6">
-                        <Trans>Explore and follow accounts to see the feed</Trans>
-                        <ActionButton
-                            onClick={() => {
-                                router.push(resolveExploreUrl(ExploreType.TopProfiles));
-                            }}
-                            className="w-auto min-w-[100px] flex-none px-5"
-                        >
-                            <Trans>Explore</Trans>
-                        </ActionButton>
-                    </div>
+                    <Trans>Explore and follow accounts to see the feed</Trans>
                 ) : (
                     <Trans>No activity yet</Trans>
                 ),
+                action: isFollowing ? (
+                    <ActionButton
+                        onClick={() => {
+                            router.push(resolveExploreUrl(ExploreType.TopProfiles));
+                        }}
+                        className="w-auto min-w-[100px] flex-none px-5"
+                    >
+                        <Trans>Explore</Trans>
+                    </ActionButton>
+                ) : undefined,
                 ...NoResultsFallbackProps,
             }}
             VirtualListProps={{

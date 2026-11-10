@@ -2,6 +2,7 @@
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
 import { Trans } from '@lingui/react/macro';
@@ -31,11 +32,7 @@ export function PredictionTopHoldersUI({
             <span className="pl-4 text-xs font-medium text-second">
                 <Trans>{outcomeLabel} Holders</Trans>
             </span>
-            {!holders.length ? (
-                <div className="pl-4 pt-9 text-left text-xs font-semibold text-second">
-                    <Trans>No holders found.</Trans>
-                </div>
-            ) : null}
+            {!holders.length ? <NoResultsFallback size="sm" message={<Trans>No holders found.</Trans>} /> : null}
             {holders.map((holder) => (
                 <Link
                     href={RouteResolver.betsProfile(holder.wallet, { platform })}

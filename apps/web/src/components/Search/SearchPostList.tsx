@@ -10,7 +10,7 @@ import { compact, isFunction, uniqBy } from 'lodash-es';
 import { memo, type ReactNode } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
-import { SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
+import { SearchNoResultsDescription, SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
@@ -128,12 +128,12 @@ export const SearchPostList = memo<Props>(function SearchPostList({
             NoResultsFallbackProps={{
                 message: isFunction(emptyMessage)
                     ? emptyMessage(keywords)
-                    : (emptyMessage ?? (
-                          <SearchNoResultsMessage
-                              keyword={keywords.join(',')}
-                              message={invalidQuery ? <Trans>Please enter at least 2 characters.</Trans> : undefined}
-                          />
-                      )),
+                    : (emptyMessage ?? <SearchNoResultsMessage keyword={keywords.join(',')} />),
+                description: emptyMessage ? undefined : invalidQuery ? (
+                    <Trans>Please enter at least 2 characters.</Trans>
+                ) : (
+                    <SearchNoResultsDescription />
+                ),
             }}
         />
     );

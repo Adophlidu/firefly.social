@@ -29,6 +29,7 @@ import {
 } from '@dimensiondev/perps-react';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { getUnderlineTabClassName } from '@dimensiondev/ui/UnderlineTabs';
@@ -101,7 +102,7 @@ function formatDateTime(timestamp: number) {
 }
 
 function EmptyState({ children }: { children: React.ReactNode }) {
-    return <div className="flex h-[120px] items-center justify-center text-sm text-second">{children}</div>;
+    return <NoResultsFallback size="sm" fill className="h-[120px]" message={children} />;
 }
 
 function OrderDirectionLabel({ direction }: { direction: OpenOrderDirection }) {

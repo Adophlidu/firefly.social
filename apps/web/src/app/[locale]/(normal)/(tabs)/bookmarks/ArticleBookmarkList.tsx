@@ -43,9 +43,6 @@ export function ArticleBookmarkList() {
                         isBookmark: true,
                     }),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

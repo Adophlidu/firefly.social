@@ -2,6 +2,7 @@
 
 import { useForkRef } from '@dimensiondev/hooks/useForkRef';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { Plural, Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode, useEffect, useRef } from 'react';
@@ -31,11 +32,7 @@ interface OrderBookListProps {
 
 function OrderBookList({ data, emptyMessage, side, onPriceClick }: OrderBookListProps) {
     if (!data.length) {
-        return (
-            <div className="flex h-10 items-center justify-center text-sm font-semibold text-second">
-                {emptyMessage}
-            </div>
-        );
+        return <NoResultsFallback size="sm" message={emptyMessage} />;
     }
 
     const isAsk = side === 'asks';

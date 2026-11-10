@@ -36,9 +36,6 @@ export function MutedWallets() {
                 computeItemKey: (index, profile) => `${profile.address}-${index}`,
                 itemContent: (index, profile) => getMutedWalletItem(index, profile, `${ScrollListKey.Profile}:muted`),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

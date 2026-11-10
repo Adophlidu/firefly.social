@@ -1,6 +1,8 @@
 import '@dimensiondev/ui/FootballLoading.css';
 
+import ProtectedIcon from '@dimensiondev/assets/protected.svg';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
@@ -11,7 +13,7 @@ import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
+import { ProtectedPostsDescription, ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { SnackbarContent } from '@dimensiondev/ui/Snackbar';
 import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
@@ -247,12 +249,24 @@ import { Link } from '#/components/Link.js';
 <NoResultsFallback message="There is no data available for display." />`,
                         },
                         {
+                            label: 'Medium',
+                            description: 'size="md" inside modals, drawers, pickers and fixed-height panels.',
+                            render: <NoResultsFallback size="md" message="No tokens found" />,
+                            usage: `<NoResultsFallback size="md" message="No tokens found" />`,
+                        },
+                        {
+                            label: 'Icon',
+                            description: 'icon puts a glyph in a round badge instead of the illustration.',
+                            render: <NoResultsFallback size="md" icon={<ArchiveIcon />} message="No archived chats." />,
+                            usage: `import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
+
+<NoResultsFallback size="md" icon={<ArchiveIcon />} message="No archived chats." />`,
+                        },
+                        {
                             label: 'Text only',
-                            description: 'icon={false} drops the illustration, for small cards and inline panels.',
-                            render: (
-                                <NoResultsFallback icon={false} message="No closed positions found in this wallet" />
-                            ),
-                            usage: `<NoResultsFallback icon={false} message="No closed positions found in this wallet" />`,
+                            description: 'size="sm" has no illustration by default, for small cards and inline panels.',
+                            render: <NoResultsFallback size="sm" message="No closed positions found in this wallet" />,
+                            usage: `<NoResultsFallback size="sm" message="No closed positions found in this wallet" />`,
                         },
                         {
                             label: 'With description and action',
@@ -303,13 +317,25 @@ import { resolveSourceName } from '#/helpers/resolveSourceName.js';
                     slug: 'protected-posts-message',
                     title: 'Protected Posts Message',
                     description:
-                        "Live @dimensiondev/ui/ProtectedPostsMessage — empty state shown in place of a protected profile's post list, with the fixed title/message text built in via <Trans>.",
+                        "Live @dimensiondev/ui/ProtectedPostsMessage — message and description of the NoResultsFallback shown in place of a protected profile's post list.",
                     examples: [
                         {
-                            render: <ProtectedPostsMessage />,
-                            usage: `import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
+                            render: (
+                                <NoResultsFallback
+                                    illustration={ProtectedIcon}
+                                    message={<ProtectedPostsMessage />}
+                                    description={<ProtectedPostsDescription />}
+                                />
+                            ),
+                            usage: `import ProtectedIcon from '@dimensiondev/assets/protected.svg';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { ProtectedPostsDescription, ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 
-<ProtectedPostsMessage />`,
+<NoResultsFallback
+  illustration={ProtectedIcon}
+  message={<ProtectedPostsMessage />}
+  description={<ProtectedPostsDescription />}
+/>`,
                         },
                     ],
                 },

@@ -17,20 +17,34 @@ const RULES: readonly GuidelineRule[] = [
         ),
     },
     {
-        title: 'Pick the illustration, or none',
+        title: 'Three sizes, picked by the container',
         detail: (
             <>
-                The ghost is the default. Pass <code>icon</code> for a feature illustration, and{' '}
-                <code>icon=&#123;false&#125;</code> for text only in small cards and inline panels.
+                <code>size=&quot;lg&quot;</code> (default) for a list that is the main content of a page or tab: 160×128
+                illustration, 80px vertical padding. <code>size=&quot;md&quot;</code> inside a modal, drawer, picker or
+                fixed-height panel: 120×96, 48px. <code>size=&quot;sm&quot;</code> inside a card or small widget: text
+                only by default, 24px.
             </>
         ),
     },
     {
-        title: 'Two sizes',
+        title: 'Pick the illustration, an icon, or none',
         detail: (
             <>
-                <code>size=&quot;lg&quot;</code> (default) for a list that fills the page;{' '}
-                <code>size=&quot;sm&quot;</code> inside drawers, tabs and fixed-height containers.
+                The ghost is the default for lg and md. Pass <code>illustration=&#123;SomeEmptySvg&#125;</code> for a
+                feature picture (the component sizes it), <code>icon</code> for a glyph shown in a round badge, and{' '}
+                <code>illustration=&#123;false&#125;</code> for text only.
+            </>
+        ),
+    },
+    {
+        title: 'No spacing or colors from the caller',
+        detail: (
+            <>
+                Spacing between the picture, message, description and action, and the text colors (
+                <code>text-second</code>; the message is bold at lg and md), come from <code>size</code>. Do not pass
+                margins or padding through <code>className</code> or wrap the message in a spaced element. To center the
+                block in a fixed-height parent, pass <code>fill</code>.
             </>
         ),
     },
@@ -41,15 +55,6 @@ const RULES: readonly GuidelineRule[] = [
                 <code>message</code> says what is missing. <code>description</code> adds a hint when the next step is
                 not obvious. <code>action</code> holds a single <code>ActionButton</code> that leads somewhere useful;
                 never a row of buttons.
-            </>
-        ),
-    },
-    {
-        title: 'Keep the shared caption',
-        detail: (
-            <>
-                <code>messageClassName</code> exists for an app whose design spec sets its own caption, such as the
-                uppercase caption in the apps/wallet tabs. Do not use it to restyle one screen.
             </>
         ),
     },
@@ -85,15 +90,15 @@ export default function EmptyStateGuidelinePage() {
                 </Specimen>
                 <Specimen verdict="do" caption="Text only inside a small card.">
                     <NoResultsFallback
-                        icon={false}
+                        size="sm"
+                        fill
                         message="No closed positions found in this wallet"
-                        className="h-32 w-full justify-center rounded-xl bg-bg p-4"
+                        className="h-32 rounded-xl bg-bg p-4"
                     />
                 </Specimen>
                 <Specimen verdict="do" caption="One action that leads to the next step.">
                     <NoResultsFallback
                         size="sm"
-                        icon={false}
                         message="No positions found"
                         action={<ActionButton size="sm">Explore markets</ActionButton>}
                     />
@@ -101,7 +106,6 @@ export default function EmptyStateGuidelinePage() {
                 <Specimen verdict="dont" caption="A row of competing buttons under the message.">
                     <NoResultsFallback
                         size="sm"
-                        icon={false}
                         message="No positions found"
                         action={
                             <div className="flex gap-2">

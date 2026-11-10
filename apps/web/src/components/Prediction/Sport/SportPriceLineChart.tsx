@@ -2,6 +2,7 @@
 
 import { BetsPriceTimeRange } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -766,11 +767,8 @@ export const SportPriceLineChart = memo(function SportPriceLineChart({
         );
     if (error || !data?.length) {
         return (
-            <div
-                style={{ height: chartHeight, color: 'var(--color-second, #767676)' }}
-                className="box-content flex w-full items-center justify-center pb-2 pt-6 text-sm"
-            >
-                <Trans>No chart data available</Trans>
+            <div style={{ height: chartHeight }} className="box-content flex w-full pb-2 pt-6">
+                <NoResultsFallback size="sm" fill message={<Trans>No chart data available</Trans>} />
             </div>
         );
     }

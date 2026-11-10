@@ -67,9 +67,6 @@ function FollowingPredictionTimelineContent({ scope }: { scope: string }) {
                 itemContent: (index, activity) =>
                     getPredictionActivityItem(index, activity, captureFollowingPredictionsClick),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

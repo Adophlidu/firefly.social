@@ -9,7 +9,7 @@ import { compact, uniqBy } from 'lodash-es';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { SearchableProfileItem } from '#/components/Search/SearchableProfileItem.js';
-import { SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
+import { SearchNoResultsDescription, SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
 import { toFireflyPlatformId } from '#/helpers/isSameProfile.js';
 import { resolveFireflyPlatform } from '#/helpers/resolveFireflyPlatform.js';
 import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
@@ -153,7 +153,10 @@ export function SearchProfileContent() {
                 computeItemKey: (index, item) => `${item.profile.platform_id}_${index}`,
                 itemContent: (_, item) => getSearchItemContent(item),
             }}
-            NoResultsFallbackProps={{ message: <SearchNoResultsMessage keyword={searchKeyword} /> }}
+            NoResultsFallbackProps={{
+                message: <SearchNoResultsMessage keyword={searchKeyword} />,
+                description: <SearchNoResultsDescription />,
+            }}
         />
     );
 }

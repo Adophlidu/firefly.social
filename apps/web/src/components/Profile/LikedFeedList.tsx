@@ -44,9 +44,6 @@ export function LikedFeedList({ profileId, source }: LikedFeedListProps) {
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
                 itemContent: (index, post) => getPostItemContent(index, post),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

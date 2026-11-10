@@ -4,6 +4,7 @@ import { Source } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
@@ -127,9 +128,7 @@ export const FollowingEmptyGuide = memo(function FollowingEmptyGuide({ className
                     <LoadingIcon size="lg" />
                 </div>
             ) : !suggested?.length ? (
-                <p className="py-6 text-center text-medium text-second">
-                    <Trans>No suggestions right now — check back soon.</Trans>
-                </p>
+                <NoResultsFallback size="sm" message={<Trans>No suggestions right now — check back soon.</Trans>} />
             ) : (
                 suggested.map((profile) => (
                     <SuggestedProfileRow key={`${profile.source}-${profile.profileId}`} profile={profile} />

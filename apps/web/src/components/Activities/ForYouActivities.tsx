@@ -42,9 +42,6 @@ export function ForYouActivitiesFallback({ initialFeedSeed }: Pick<ForYouActivit
                 computeItemKey: (index, item) => `${item.id}-${index}`,
                 itemContent: (index, item) => getActivitiesItemContent(index, item, listKey),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }
@@ -155,9 +152,6 @@ export function ForYouActivities({
                 computeItemKey: (index, item) => `${item.id}-${index}`,
                 itemContent: (index, item) =>
                     getActivitiesItemContent(index, item, `${ScrollListKey.Activities}:for-you`),
-            }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
             }}
         />
     );

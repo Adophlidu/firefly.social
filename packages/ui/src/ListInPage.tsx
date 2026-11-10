@@ -108,11 +108,7 @@ export function ListInPage<T = unknown, C = unknown>({
                 {...NoResultsFallbackProps}
                 message={
                     NoResultsFallbackProps?.message ??
-                    noResultsMessage ?? (
-                        <p className="mt-10">
-                            <Trans>There is no data available for display.</Trans>
-                        </p>
-                    )
+                    noResultsMessage ?? <Trans>There is no data available for display.</Trans>
                 }
             />
         );

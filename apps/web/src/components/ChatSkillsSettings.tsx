@@ -179,7 +179,7 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
                 </ul>
             ) : (
                 <div className="flex items-center justify-center py-10">
-                    <NoResultsFallback size="sm" icon={false} message={t`No skills found.`} />
+                    <NoResultsFallback size="sm" message={t`No skills found.`} />
                 </div>
             )}
         </>

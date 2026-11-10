@@ -20,6 +20,7 @@ const { hiddenTokenState, searchState } = vi.hoisted(() => ({
 
 vi.mock('#/components/Search/SearchNoResultsMessage.js', () => ({
     SearchNoResultsMessage: () => createElement('span', null, 'empty'),
+    SearchNoResultsDescription: () => null,
 }));
 vi.mock('@dimensiondev/ui/NoResultsFallback', () => ({
     NoResultsFallback: ({ message }: { message: ReactNode }) => createElement('div', null, message),

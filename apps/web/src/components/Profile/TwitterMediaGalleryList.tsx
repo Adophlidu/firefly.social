@@ -3,7 +3,7 @@
 import ProtectedIcon from '@dimensiondev/assets/protected.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ScrollListKey, SocialProfileCategory, Source } from '@dimensiondev/enums';
-import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
+import { ProtectedPostsDescription, ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 import { cn } from '@dimensiondev/utils/cn';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -75,9 +75,9 @@ export function TwitterMediaGalleryList({ profileId }: TwitterMediaGalleryListPr
             queryResult={queryResult}
             className="mt-2"
             NoResultsFallbackProps={{
-                className: 'mt-20',
-                icon: isProtected ? <ProtectedIcon width={190} height={50} className="text-third" /> : undefined,
+                illustration: isProtected ? ProtectedIcon : undefined,
                 message: isProtected ? <ProtectedPostsMessage /> : undefined,
+                description: isProtected ? <ProtectedPostsDescription /> : undefined,
             }}
             VirtualGridListProps={{
                 listKey: `${ScrollListKey.Profile}:${SocialProfileCategory.Media}:${profileId}`,

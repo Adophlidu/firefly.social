@@ -62,9 +62,6 @@ export function PostList({ channel, source }: PostListProps) {
                         getPostItemContent(index, post, listKey)
                     ),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

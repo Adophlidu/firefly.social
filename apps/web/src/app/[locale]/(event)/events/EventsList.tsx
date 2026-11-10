@@ -55,9 +55,6 @@ export function EventsListFallback({ initialActivityListPage }: EventsListProps)
                 computeItemKey: (_index, activity) => `${activity.id}-${activity.name}`,
                 itemContent: getActivityListItem,
             }}
-            NoResultsFallbackProps={{
-                className: 'md:pt-[228px] max-md:py-20',
-            }}
         />
     );
 }
@@ -93,9 +90,6 @@ export function EventsList({ initialActivityListPage }: EventsListProps) {
                 initialItemCount: Math.min(queryResult.data.length, SSR_LIST_LIMIT),
                 computeItemKey: (_index, activity) => `${activity.id}-${activity.name}`,
                 itemContent: getActivityListItem,
-            }}
-            NoResultsFallbackProps={{
-                className: 'md:pt-[228px] max-md:py-20',
             }}
         />
     );

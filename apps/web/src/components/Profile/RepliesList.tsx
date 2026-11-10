@@ -2,7 +2,7 @@ import ProtectedIcon from '@dimensiondev/assets/protected.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, SocialProfileCategory } from '@dimensiondev/enums';
-import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
+import { ProtectedPostsDescription, ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
@@ -50,9 +50,9 @@ export function RepliesList({ profileId, source }: RepliesListProps) {
                 itemContent: (index, post) => getPostItemContent(index, post),
             }}
             NoResultsFallbackProps={{
-                className: 'mt-20',
-                icon: isProtected ? <ProtectedIcon width={190} height={50} className="text-third" /> : undefined,
+                illustration: isProtected ? ProtectedIcon : undefined,
                 message: isProtected ? <ProtectedPostsMessage /> : undefined,
+                description: isProtected ? <ProtectedPostsDescription /> : undefined,
             }}
         />
     );

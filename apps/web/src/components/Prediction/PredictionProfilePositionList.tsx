@@ -75,14 +75,7 @@ const getPositionItem = ({
 };
 
 function PositionEmptyState({ message }: { message: ReactNode }) {
-    return (
-        <NoResultsFallback
-            icon={false}
-            message={message}
-            messageClassName="max-w-[303px]"
-            className="h-40 justify-center rounded-xl bg-primaryBottom p-4"
-        />
-    );
+    return <NoResultsFallback size="sm" fill message={message} className="h-40 rounded-xl bg-primaryBottom p-4" />;
 }
 
 export const PredictionProfilePositionList = memo<Props>(function PredictionProfilePositionList({

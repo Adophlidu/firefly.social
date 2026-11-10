@@ -150,7 +150,7 @@ export const Transactions = memo<Props>(function Transactions({
                                 {...timelineProps}
                                 listSubScope={`${chainId}-${tokenAddress}-following`}
                                 NoResultsFallbackProps={{
-                                    icon: null,
+                                    illustration: false,
                                     message: <Trans>No one you follow has traded this token.</Trans>,
                                 }}
                             />
@@ -161,7 +161,7 @@ export const Transactions = memo<Props>(function Transactions({
                                     {...timelineProps}
                                     listSubScope={`${chainId}-${tokenAddress}-${account}`}
                                     NoResultsFallbackProps={{
-                                        icon: null,
+                                        illustration: false,
                                         message: <Trans>You haven&apos;t traded this token.</Trans>,
                                     }}
                                 />
@@ -177,7 +177,7 @@ export const Transactions = memo<Props>(function Transactions({
                                 {...timelineProps}
                                 listSubScope={`${chainId}-${tokenAddress}-${trader}`}
                                 NoResultsFallbackProps={{
-                                    icon: null,
+                                    illustration: false,
                                     message: <Trans>No trade records</Trans>,
                                 }}
                             />

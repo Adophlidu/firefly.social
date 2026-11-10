@@ -92,9 +92,6 @@ const SuggestedFollowers = memo<Props>(function SuggestedFollowers({ source }) {
                 itemContent: (index, item) => getSuggestedFollowUserInList(index, item),
                 context: listContext,
             }}
-            NoResultsFallbackProps={{
-                className: 'md:pt-[228px] max-md:py-20',
-            }}
         />
     );
 });

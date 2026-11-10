@@ -33,9 +33,6 @@ export function FollowersList({ profileId, source }: { profileId: string; source
                 computeItemKey: (index, item: Profile) => `${item.profileId}-${index}`,
                 itemContent: (index, item: Profile) => getFollowInList(index, item),
             }}
-            NoResultsFallbackProps={{
-                className: 'md:pt-[228px] max-md:py-20',
-            }}
         />
     );
 }

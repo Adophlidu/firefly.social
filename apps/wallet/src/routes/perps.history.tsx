@@ -12,6 +12,7 @@ import {
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { t } from '@lingui/core/macro';
@@ -215,9 +216,7 @@ function PerpsHistory() {
                         </p>
                     ) : null}
                     {!isLoading && isEmpty ? (
-                        <p className="py-12 text-center text-sm text-second">
-                            <Trans>No history yet</Trans>
-                        </p>
+                        <NoResultsFallback size="md" message={<Trans>No history yet</Trans>} />
                     ) : null}
                     {tab === 'trading'
                         ? fills.data?.map((fill) => {

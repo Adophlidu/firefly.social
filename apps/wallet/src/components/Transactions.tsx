@@ -46,9 +46,6 @@ export function TransactionHistory({ chains, address, onSelectTransaction, filte
                 computeItemKey: (index, item) => `${item.hash}-${index}`,
                 itemContent: (index, item) => getTransactionHistoryItem(index, item, onSelectTransaction),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20 !pt-14',
-            }}
         />
     );
 }

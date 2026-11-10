@@ -42,9 +42,6 @@ export function ChannelList({ source, profileId }: ChannelListProps) {
                 computeItemKey: (index, channel) => `${channel.id}-${index}`,
                 itemContent: getChannelItemContent,
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

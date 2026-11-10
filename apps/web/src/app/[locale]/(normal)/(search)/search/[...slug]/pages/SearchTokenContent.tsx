@@ -5,7 +5,7 @@ import { Trans } from '@lingui/react/macro';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
 
-import { SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
+import { SearchNoResultsDescription, SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
 import { SearchTokenResults } from '#/components/Search/SearchTokenResults.js';
 import { getHiddenTokenKey } from '#/helpers/resolveTokenHoldersTarget.js';
 import { normalizeTokenSearchKeyword, resolveTokenSearchGroups } from '#/helpers/resolveTokenSearchGroups.js';
@@ -97,7 +97,12 @@ export const SearchTokenContent = memo(function SearchTokenContent() {
         // query arrives; a redirect in that render would bounce the user back
         // to the explore page (FW-8127). The empty state below is transient.
         if (errorNotice) return errorNotice;
-        return <NoResultsFallback message={<SearchNoResultsMessage keyword={searchKeyword} />} />;
+        return (
+            <NoResultsFallback
+                message={<SearchNoResultsMessage keyword={searchKeyword} />}
+                description={<SearchNoResultsDescription />}
+            />
+        );
     }
 
     return (

@@ -36,9 +36,6 @@ export function ReactorList({ postId, type, source }: PostEngagementListProps) {
                 computeItemKey: (index, profile) => `${profile.profileId}-${index}`,
                 itemContent: (index, profile) => getReactorContent(index, profile, listKey),
             }}
-            NoResultsFallbackProps={{
-                className: 'mt-20',
-            }}
         />
     );
 }

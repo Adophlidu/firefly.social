@@ -8,6 +8,7 @@ import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
@@ -245,17 +246,13 @@ export const NewMessageModal = memo(function NewMessageModal({
                         context={listContext}
                     />
                 ) : (
-                    <div className="flex flex-col items-center px-6 py-10 text-center">
-                        <div className="grid size-12 place-items-center rounded-full bg-lightBg text-second">
-                            <SearchIcon width={20} height={20} />
-                        </div>
-                        <p className="mt-4 text-sm font-bold text-main">
-                            <Trans>No people found</Trans>
-                        </p>
-                        <p className="mt-1 max-w-64 text-xs leading-5 text-second">
-                            <Trans>Try a complete Lens handle, ENS name, or wallet address.</Trans>
-                        </p>
-                    </div>
+                    <NoResultsFallback
+                        size="md"
+                        className="px-6"
+                        icon={<SearchIcon />}
+                        message={<Trans>No people found</Trans>}
+                        description={<Trans>Try a complete Lens handle, ENS name, or wallet address.</Trans>}
+                    />
                 )}
             </div>
         </div>

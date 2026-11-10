@@ -90,7 +90,7 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
                         source={source}
                         loading={<TokenPageLoading />}
                         pageSize={10}
-                        emptyMessage={<SearchNoResultsMessage keyword={keywords[0]} message="" />}
+                        emptyMessage={<SearchNoResultsMessage keyword={keywords[0]} />}
                     />
                 </DisableScrollRestoreContext>
             </Suspense>

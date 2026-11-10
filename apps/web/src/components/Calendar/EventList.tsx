@@ -42,11 +42,7 @@ export function EventList({ date }: EventListProps) {
     if (!data.length) {
         return (
             <div className="no-scrollbar relative h-[451px] w-full overflow-y-scroll">
-                <NoResultsFallback
-                    message={<Trans>No content for the last two weeks.</Trans>}
-                    position="absolute"
-                    size="sm"
-                />
+                <NoResultsFallback message={<Trans>No content for the last two weeks.</Trans>} size="sm" fill />
             </div>
         );
     }

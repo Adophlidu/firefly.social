@@ -2,6 +2,7 @@
 
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -313,9 +314,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                     </>
                 ) : null}
                 {!isLoading && !error && asks.length === 0 && bids.length === 0 ? (
-                    <p className="flex flex-1 items-center justify-center text-sm text-second">
-                        <Trans>No order-book data.</Trans>
-                    </p>
+                    <NoResultsFallback size="sm" fill message={<Trans>No order-book data.</Trans>} />
                 ) : null}
             </div>
         </section>

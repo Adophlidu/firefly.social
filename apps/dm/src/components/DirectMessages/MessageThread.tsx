@@ -4,6 +4,7 @@ import type { UserMetadata } from '@dimensiondev/orb-chat';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -511,9 +512,7 @@ export const MessageThread = memo(function MessageThread({
                                 })}
                             </div>
                         ) : (
-                            <p className="py-8 text-center text-sm text-second">
-                                <Trans>No messages yet. Say hello!</Trans>
-                            </p>
+                            <NoResultsFallback size="md" message={<Trans>No messages yet. Say hello!</Trans>} />
                         )}
                     </div>
                 </div>

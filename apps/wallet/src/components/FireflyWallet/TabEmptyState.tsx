@@ -14,11 +14,10 @@ interface Props {
 export const TabEmptyState = memo(function TabEmptyState({ message, className }: Props) {
     return (
         <NoResultsFallback
-            size="sm"
-            icon={<NoDataIllustration width={120} height={96} className="text-third" />}
+            size="md"
+            illustration={NoDataIllustration}
             message={message ?? <Trans>No data</Trans>}
-            messageClassName="mt-0 text-small uppercase leading-5"
-            className={cn('w-full gap-2 px-4 pb-16 pt-20', className)}
+            className={cn('px-4', className)}
         />
     );
 });

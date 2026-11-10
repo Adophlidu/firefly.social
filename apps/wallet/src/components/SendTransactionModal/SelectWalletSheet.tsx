@@ -5,6 +5,7 @@ import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getBlockExplorersURL } from '@dimensiondev/web3/utils/getBlockExplorersURL';
@@ -99,9 +100,7 @@ export const SelectWalletSheet = memo(function SelectWalletSheet({
                 {isLoading ? (
                     <Loading minHeight={230} />
                 ) : !rows?.length ? (
-                    <p className="py-8 text-center text-sm font-bold text-ui-v2-text-secondary">
-                        <Trans>No wallet address found for this user.</Trans>
-                    </p>
+                    <NoResultsFallback size="md" message={<Trans>No wallet address found for this user.</Trans>} />
                 ) : (
                     <div className="space-y-2">
                         {rows.map((row) => (

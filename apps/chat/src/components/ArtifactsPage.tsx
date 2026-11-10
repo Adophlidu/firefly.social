@@ -419,7 +419,6 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         if (tab === 'shared') {
             return (
                 <NoResultsFallback
-                    className="py-20"
                     message={<Trans>Nothing shared with you yet</Trans>}
                     description={<Trans>Files other people share with you will appear here.</Trans>}
                 />
@@ -428,7 +427,6 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         if (error) {
             return (
                 <NoResultsFallback
-                    className="py-20"
                     message={<Trans>Could not load your files.</Trans>}
                     action={
                         <ActionButton variant="secondary" size="sm" className="w-auto flex-none" onClick={retry}>
@@ -470,16 +468,13 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                 );
             }
             if (query.trim() && (items?.length ?? 0) === 0) {
-                return (
-                    <NoResultsFallback className="py-20" message={<Trans>No files match “{query.trim()}”.</Trans>} />
-                );
+                return <NoResultsFallback message={<Trans>No files match “{query.trim()}”.</Trans>} />;
             }
             if (filtersActive) {
-                return <NoResultsFallback className="py-20" message={<Trans>No files match these filters.</Trans>} />;
+                return <NoResultsFallback message={<Trans>No files match these filters.</Trans>} />;
             }
             return (
                 <NoResultsFallback
-                    className="py-20"
                     message={<Trans>No files yet</Trans>}
                     description={
                         <Trans>
@@ -509,9 +504,9 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                     )}
                 </ul>
                 {!sorted.length && !hasMore && query.trim() && (items?.length ?? 0) === 0 ? (
-                    <NoResultsFallback className="py-20" message={<Trans>No files match “{query.trim()}”.</Trans>} />
+                    <NoResultsFallback message={<Trans>No files match “{query.trim()}”.</Trans>} />
                 ) : !sorted.length && !hasMore && filtersActive ? (
-                    <NoResultsFallback className="py-20" message={<Trans>No files match these filters.</Trans>} />
+                    <NoResultsFallback message={<Trans>No files match these filters.</Trans>} />
                 ) : null}
                 {hasMore ? (
                     <div ref={sentinelRef} className="flex justify-center py-6">

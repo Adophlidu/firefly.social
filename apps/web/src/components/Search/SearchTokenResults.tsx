@@ -7,7 +7,7 @@ import { memo, useState } from 'react';
 
 import { SearchableRWATokenItem } from '#/components/Search/SearchableRWATokenItem.js';
 import { SearchableTokenItem } from '#/components/Search/SearchableTokenItem.js';
-import { SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
+import { SearchNoResultsDescription, SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
 import type { TokenSearchGroups } from '#/helpers/resolveTokenSearchGroups.js';
 
 type SearchTokenCategory = keyof TokenSearchGroups;
@@ -72,7 +72,10 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                         />
                     ))
                 ) : (
-                    <NoResultsFallback message={<SearchNoResultsMessage keyword={searchKeyword} />} />
+                    <NoResultsFallback
+                        message={<SearchNoResultsMessage keyword={searchKeyword} />}
+                        description={<SearchNoResultsDescription />}
+                    />
                 )
             ) : null}
             {category === 'coins' ? (
@@ -88,7 +91,10 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                         />
                     ))
                 ) : (
-                    <NoResultsFallback message={<SearchNoResultsMessage keyword={searchKeyword} />} />
+                    <NoResultsFallback
+                        message={<SearchNoResultsMessage keyword={searchKeyword} />}
+                        description={<SearchNoResultsDescription />}
+                    />
                 )
             ) : null}
             {category === 'dex' ? (
@@ -104,7 +110,10 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                         />
                     ))
                 ) : (
-                    <NoResultsFallback message={<SearchNoResultsMessage keyword={searchKeyword} />} />
+                    <NoResultsFallback
+                        message={<SearchNoResultsMessage keyword={searchKeyword} />}
+                        description={<SearchNoResultsDescription />}
+                    />
                 )
             ) : null}
         </>

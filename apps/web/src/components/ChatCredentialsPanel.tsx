@@ -3,6 +3,7 @@
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
@@ -116,9 +117,7 @@ export const ChatCredentialsPanel = memo(function ChatCredentialsPanel({
                             </li>
                         ))}
                         {providers.length === 0 ? (
-                            <p className="py-6 text-center text-sm text-second">
-                                <Trans>Nothing to configure here.</Trans>
-                            </p>
+                            <NoResultsFallback size="sm" message={<Trans>Nothing to configure here.</Trans>} />
                         ) : null}
                     </ul>
                 )}

@@ -96,7 +96,8 @@ export const CommentList = memo<CommentListProps>(function CommentList({
                     ...(customScrollParent ? { customScrollParent, useWindowScroll: false } : undefined),
                 }}
                 NoResultsFallbackProps={{
-                    icon: <MailIcon width={24} height={24} />,
+                    size: 'md',
+                    icon: <MailIcon />,
                     message: <Trans>Be the first one to comment!</Trans>,
                 }}
             />

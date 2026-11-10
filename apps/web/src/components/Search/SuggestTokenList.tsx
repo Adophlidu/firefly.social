@@ -3,6 +3,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SearchType, TokenPlatformType } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { sortBy, uniqBy } from 'lodash-es';
@@ -73,11 +74,7 @@ export const SuggestTokenList = memo<SuggestTokenListProps>(function SuggestToke
                     ))}
                 </div>
             ) : (
-                <div className="space-y-2 p-4 text-center text-sm font-bold">
-                    <div className="font-bold">
-                        <Trans>No matching token</Trans>
-                    </div>
-                </div>
+                <NoResultsFallback size="sm" message={<Trans>No matching token</Trans>} />
             )}
             {visibleTokens.length > 5 ? (
                 <div className="px-3 pb-4 pt-2">

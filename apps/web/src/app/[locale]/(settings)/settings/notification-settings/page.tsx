@@ -73,13 +73,7 @@ export default function NotificationPage() {
                 ) : null}
                 <div className="space-y-6">
                     {!data && !isLoading && !isRefetching ? (
-                        <NoResultsFallback
-                            message={
-                                <p className="mt-10">
-                                    <Trans>There is no data available for display.</Trans>
-                                </p>
-                            }
-                        />
+                        <NoResultsFallback message={<Trans>There is no data available for display.</Trans>} />
                     ) : (
                         data?.map(({ list, groupName }) =>
                             !list.length ? null : (

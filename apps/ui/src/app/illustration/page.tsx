@@ -135,7 +135,7 @@ const USAGE = `import GhostIcon from '@dimensiondev/assets/ghost.svg';
 <GhostIcon width={120} height={96} className="text-third" />    // md
 <GhostIcon width={80} height={64} className="text-third" />     // sm
 
-<NoResultsFallback icon={<BetHistoryEmptyIcon width={160} height={128} className="text-third" />} message="..." />`;
+<NoResultsFallback illustration={BetHistoryEmptyIcon} message="..." />`;
 
 const ADDING = [
     'Check the Placeholders page first. A new screen with the same job reuses the existing drawing.',

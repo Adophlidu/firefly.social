@@ -2,6 +2,7 @@
 
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useRefetchWhenReady } from '@dimensiondev/hooks/useRefetchWhenReady';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -97,11 +98,7 @@ const SportsCategoryPropsList = memo<{ context: CategorySlugContext }>(function 
     const tagSlug = getCategoryPropsTagSlug(context);
 
     if (!tagSlug) {
-        return (
-            <p className="px-4 py-12 text-center text-sm text-second">
-                <Trans>No predictions found</Trans>
-            </p>
-        );
+        return <NoResultsFallback message={<Trans>No predictions found</Trans>} />;
     }
 
     return <SportsCategoryPropsListContent tagSlug={tagSlug} />;

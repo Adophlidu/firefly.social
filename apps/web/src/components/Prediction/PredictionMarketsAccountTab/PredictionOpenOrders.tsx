@@ -41,7 +41,14 @@ export const PredictionOpenOrders = memo<PredictionOpenOrdersProps>(function Pre
 
     if (isLoading) return <Loading minHeight={274} />;
     if (!data?.length)
-        return <NoResultsFallback className="m-4 h-[274px]" message={<Trans>No open orders found.</Trans>} />;
+        return (
+            <NoResultsFallback
+                size="md"
+                fill
+                className="m-4 h-[274px]"
+                message={<Trans>No open orders found.</Trans>}
+            />
+        );
 
     return (
         <div className="space-y-4 px-4 pt-4">

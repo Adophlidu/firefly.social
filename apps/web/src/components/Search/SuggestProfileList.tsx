@@ -4,6 +4,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { MAX_RECOMMEND_PROFILE_SIZE } from '@dimensiondev/constants/static';
 import { SearchType } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
@@ -66,11 +67,7 @@ export const SuggestProfileList = memo<SuggestProfileListProps>(function Suggest
                     ))}
                 </div>
             ) : (
-                <div className="space-y-2 p-4 text-center text-sm font-bold">
-                    <div className="font-bold">
-                        <Trans>No matching users</Trans>
-                    </div>
-                </div>
+                <NoResultsFallback size="sm" message={<Trans>No matching users</Trans>} />
             )}
             {profiles.length ? (
                 <div className="px-3 pb-4 pt-2">
