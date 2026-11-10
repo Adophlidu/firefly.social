@@ -3,6 +3,7 @@
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { InfoCircleIcon } from '@dimensiondev/icons/InfoCircleIcon';
+import { Alert, AlertDescription } from '@dimensiondev/ui/Alert';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -47,18 +48,13 @@ export const TwitterDeveloperAccountBanner = memo(function TwitterDeveloperAccou
     if (!isStale || !currentProfile) return null;
 
     return (
-        <div
-            className={cn(
-                'relative z-50 flex w-full items-start gap-3 rounded-2xl bg-warn p-4 text-sm font-bold text-white',
-                className,
-            )}
-        >
-            <InfoCircleIcon variant="filled" className="mt-0.5 size-5 shrink-0 text-white" />
-            <div>
+        <Alert variant="warn" className={cn('relative z-50', className)}>
+            <InfoCircleIcon />
+            <AlertDescription>
                 <Trans>
                     Your X session needs to be refreshed. Please{' '}
                     <ClickableButton
-                        className="underline disabled:cursor-wait"
+                        className="font-semibold text-main underline underline-offset-2 disabled:cursor-wait"
                         loading={loading}
                         loadingSize="sm"
                         onClick={reconnect}
@@ -67,7 +63,7 @@ export const TwitterDeveloperAccountBanner = memo(function TwitterDeveloperAccou
                     </ClickableButton>{' '}
                     again before Aug 15.
                 </Trans>
-            </div>
-        </div>
+            </AlertDescription>
+        </Alert>
     );
 });

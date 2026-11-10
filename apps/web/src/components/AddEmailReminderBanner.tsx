@@ -4,8 +4,8 @@ import { Source } from '@dimensiondev/enums';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { Alert, AlertAction, AlertDescription } from '@dimensiondev/ui/Alert';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
@@ -59,37 +59,33 @@ export const AddEmailReminderBanner = memo(function AddEmailReminderBanner({ cla
     if (!visible) return null;
 
     return (
-        <div
-            className={cn(
-                'flex w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-warn p-4 text-sm font-bold text-white',
-                className,
-            )}
-        >
-            <MailIcon className="size-5 shrink-0 text-white" />
-            <span className="min-w-0 flex-1">
+        <Alert className={className}>
+            <MailIcon />
+            <AlertDescription>
                 <Trans>Add an email address to secure your account and receive important notifications.</Trans>
-            </span>
-            <ActionButton
-                size="sm"
-                onClick={() => {
-                    captureEmailReminderClickEvent();
-                    openLoginModal({ source: Source.Email });
-                }}
-            >
-                <Trans>Add email</Trans>
-            </ActionButton>
-            <IconButton
-                icon={CloseIcon}
-                label={t`Dismiss`}
-                size="sm"
-                className="-m-1 text-white"
-                iconProps={{ className: 'text-white' }}
-                onClick={() => {
-                    if (!accountId) return;
-                    dismissEmailReminder(accountId);
-                    setDismissedAccount(accountId);
-                }}
-            />
-        </div>
+            </AlertDescription>
+            <AlertAction>
+                <ActionButton
+                    size="sm"
+                    onClick={() => {
+                        captureEmailReminderClickEvent();
+                        openLoginModal({ source: Source.Email });
+                    }}
+                >
+                    <Trans>Add email</Trans>
+                </ActionButton>
+                <IconButton
+                    icon={CloseIcon}
+                    label={t`Dismiss`}
+                    size="sm"
+                    className="-mr-1"
+                    onClick={() => {
+                        if (!accountId) return;
+                        dismissEmailReminder(accountId);
+                        setDismissedAccount(accountId);
+                    }}
+                />
+            </AlertAction>
+        </Alert>
     );
 });

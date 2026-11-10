@@ -1,7 +1,10 @@
 import '@dimensiondev/ui/FootballLoading.css';
 
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
+import { Alert, AlertDescription, AlertTitle } from '@dimensiondev/ui/Alert';
 import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
@@ -14,6 +17,7 @@ import { SnackbarContent } from '@dimensiondev/ui/Snackbar';
 import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { AlertDemo } from '#/components/catalog/foundation/feedback/AlertDemo.js';
 import { ElementAnchorDemo } from '#/components/catalog/foundation/feedback/ElementAnchorDemo.js';
 import { EmptyDemo } from '#/components/catalog/foundation/feedback/EmptyDemo.js';
 import { ErrorBoundaryDemo } from '#/components/catalog/foundation/feedback/ErrorBoundaryDemo.js';
@@ -78,6 +82,67 @@ export const feedbackCategory: CatalogCategory = {
 import '@dimensiondev/ui/FootballLoading.css';
 
 <FootballLoading minHeight="auto" size={40} />`,
+                },
+            ],
+        },
+        {
+            slug: 'alert',
+            title: 'Alert',
+            description:
+                "Live @dimensiondev/ui/Alert, after shadcn's Alert: a bordered callout in the page flow for account notices such as a missing email or a stale X session. Compose an optional leading icon, AlertTitle and/or AlertDescription, and an optional AlertAction on the right. For transient feedback use a snackbar instead.",
+            examples: [
+                {
+                    label: 'Default',
+                    description: 'Neutral surface. Use it for reminders and other notices that are not urgent.',
+                    render: <AlertDemo />,
+                    usage: `import { Alert, AlertAction, AlertDescription, AlertTitle } from '@dimensiondev/ui/Alert';
+
+<Alert>
+  <InfoCircleIcon />
+  <AlertTitle>Heads up</AlertTitle>
+  <AlertDescription>You can add an email address later from Settings.</AlertDescription>
+</Alert>
+
+<Alert>
+  <MailIcon />
+  <AlertDescription>Add an email address to secure your account…</AlertDescription>
+  <AlertAction>
+    <ActionButton size="sm">Add email</ActionButton>
+    <IconButton icon={CloseIcon} label="Dismiss" size="sm" className="-mr-1" />
+  </AlertAction>
+</Alert>`,
+                },
+                {
+                    label: 'Warn and danger',
+                    description:
+                        'A faint tinted surface; only the icon and the title take the tone, so the notice stays calm. warn: something the user should act on soon. danger: something already broken.',
+                    render: (
+                        <div className="flex w-full max-w-xl flex-col gap-3">
+                            <Alert variant="warn">
+                                <WarningTriangleIcon />
+                                <AlertTitle>Your X session needs to be refreshed</AlertTitle>
+                                <AlertDescription>
+                                    Please <a href="#alert">reconnect</a> again before Aug 15.
+                                </AlertDescription>
+                            </Alert>
+                            <Alert variant="danger">
+                                <AlertCircleIcon />
+                                <AlertTitle>Payment failed</AlertTitle>
+                                <AlertDescription>Check your balance and try again.</AlertDescription>
+                            </Alert>
+                        </div>
+                    ),
+                    usage: `<Alert variant="warn">
+  <WarningTriangleIcon />
+  <AlertTitle>Your X session needs to be refreshed</AlertTitle>
+  <AlertDescription>Please <a href="…">reconnect</a> again before Aug 15.</AlertDescription>
+</Alert>
+
+<Alert variant="danger">
+  <AlertCircleIcon />
+  <AlertTitle>Payment failed</AlertTitle>
+  <AlertDescription>Check your balance and try again.</AlertDescription>
+</Alert>`,
                 },
             ],
         },
