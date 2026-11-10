@@ -674,6 +674,9 @@ msgstr "重新命名"
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 剛領取了一個 #FireflyLuckyDrop 🧧💰✨ {postUrl}"
 
+msgid "Articles and DAO votes from this wallet will show up here."
+msgstr "此錢包的文章和 DAO 投票會顯示在這裡。"
+
 msgid "Airdrop Scam"
 msgstr "空投騙局"
 
@@ -1126,6 +1129,9 @@ msgstr "檢舉貼文"
 #. placeholder {0}: decodeURIComponent(connectorName as string)
 msgid "Get {0}"
 msgstr "獲取 {0}"
+
+msgid "Token swaps and Hyperliquid perps trades from this wallet will show up here."
+msgstr "此錢包的代幣兌換和 Hyperliquid 永續合約交易會顯示在這裡。"
 
 msgid "2nd Half Result"
 msgstr "下半場結果"
@@ -2287,6 +2293,10 @@ msgstr "全倉"
 msgid "Event detail"
 msgstr "市場詳情"
 
+#. Label before the current token price on a trade card
+msgid "Now"
+msgstr "現價"
+
 #. Appearance: play chat animations
 #. js-lingui-explicit-id
 msgid "chat-motion-full"
@@ -3101,6 +3111,9 @@ msgstr "即將離開 Firefly"
 msgid "Authentication Failed"
 msgstr "認證失敗"
 
+msgid "Polymarket orders from this wallet will show up here."
+msgstr "此錢包在 Polymarket 的訂單會顯示在這裡。"
+
 msgid "Preview sticker"
 msgstr "預覽貼紙"
 
@@ -3572,6 +3585,9 @@ msgstr "刪除帳戶將永久解除您的社交帳號綁定並移除您的 Firef
 msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
 msgstr[0] "# 則 Cast：{label}"
+
+msgid "No activities yet"
+msgstr "暫無動態"
 
 msgid "Try searching for something else."
 msgstr "請嘗試搜尋其他關鍵字。"
@@ -5222,6 +5238,9 @@ msgstr "[投票]"
 
 msgid "Unlimited"
 msgstr "無限"
+
+msgid "No trades yet"
+msgstr "暫無交易"
 
 msgid "Only people you mention"
 msgstr "僅您提及的人"
@@ -6912,6 +6931,9 @@ msgstr "已與你的 Firefly 帳戶斷開綁定"
 msgid "No blackmail activities involved."
 msgstr "未檢測到勒索行為。"
 
+msgid "No predictions yet"
+msgstr "暫無預測"
+
 msgid "No Lens profile found,"
 msgstr "未找到 Lens 帳號，"
 
@@ -7328,6 +7350,9 @@ msgstr "語言"
 
 msgid "Nashor Handicap"
 msgstr "納什男爵讓分"
+
+msgid "Connected wallet"
+msgstr "已關聯錢包"
 
 msgid "Perpetuals"
 msgstr "永續合約"

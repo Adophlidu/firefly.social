@@ -9,6 +9,7 @@ import type { FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly'
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -93,20 +94,31 @@ export function WalletMixInfo({ profiles = EMPTY_LIST, hasFireflyAccount = false
                         const origin = profile.__origin__ as WalletProfile;
                         const isMPC = origin && isMPCWallet(origin);
                         return (
-                            <Link
+                            <Tooltip
                                 key={profile.identity.id}
-                                href={getProfileUrl({ source: Source.Wallet, profileId: profile.identity.id })}
-                                className="flex h-6 flex-row items-center space-x-1 rounded bg-primaryBottom px-2"
+                                placement="top"
+                                content={
+                                    <span className="block text-center">
+                                        {isMPC ? <Trans>Firefly wallet</Trans> : <Trans>Connected wallet</Trans>}
+                                        <br />
+                                        <span className="break-all font-mono">{profile.identity.id}</span>
+                                    </span>
+                                }
                             >
-                                {isMPC ? (
-                                    <FireflyLogo width={16} height={16} />
-                                ) : profile.type === NetworkType.Ethereum ? (
-                                    <EvmIcon />
-                                ) : profile.type === NetworkType.Solana ? (
-                                    <SolanaIcon />
-                                ) : null}
-                                <span>{formatAddress(profile.identity.id, 4)}</span>
-                            </Link>
+                                <Link
+                                    href={getProfileUrl({ source: Source.Wallet, profileId: profile.identity.id })}
+                                    className="flex h-6 flex-row items-center space-x-1 rounded bg-primaryBottom px-2"
+                                >
+                                    {isMPC ? (
+                                        <FireflyLogo width={16} height={16} />
+                                    ) : profile.type === NetworkType.Ethereum ? (
+                                        <EvmIcon />
+                                    ) : profile.type === NetworkType.Solana ? (
+                                        <SolanaIcon />
+                                    ) : null}
+                                    <span>{formatAddress(profile.identity.id, 4)}</span>
+                                </Link>
+                            </Tooltip>
                         );
                     })}
                     {shouldCollapse && remaining.length > 0 ? (

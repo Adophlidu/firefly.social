@@ -674,6 +674,9 @@ msgstr "이름 바꾸기"
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 {postUrl}에서 #FireflyLuckyDrop 🧧💰✨을 받았습니다!"
 
+msgid "Articles and DAO votes from this wallet will show up here."
+msgstr "이 지갑의 아티클과 DAO 투표가 여기에 표시돼요."
+
 msgid "Airdrop Scam"
 msgstr "에어드롭 사기"
 
@@ -1126,6 +1129,9 @@ msgstr "게시물 신고"
 #. placeholder {0}: decodeURIComponent(connectorName as string)
 msgid "Get {0}"
 msgstr "{0} 받기"
+
+msgid "Token swaps and Hyperliquid perps trades from this wallet will show up here."
+msgstr "이 지갑의 토큰 스왑과 Hyperliquid 무기한 선물 거래가 여기에 표시돼요."
 
 msgid "2nd Half Result"
 msgstr "후반 결과"
@@ -2287,6 +2293,10 @@ msgstr "교차"
 msgid "Event detail"
 msgstr "이벤트 상세"
 
+#. Label before the current token price on a trade card
+msgid "Now"
+msgstr "현재"
+
 #. Appearance: play chat animations
 #. js-lingui-explicit-id
 msgid "chat-motion-full"
@@ -3101,6 +3111,9 @@ msgstr "Firefly를 떠납니다"
 msgid "Authentication Failed"
 msgstr "인증 실패"
 
+msgid "Polymarket orders from this wallet will show up here."
+msgstr "이 지갑의 Polymarket 주문이 여기에 표시돼요."
+
 msgid "Preview sticker"
 msgstr "스티커 미리보기"
 
@@ -3572,6 +3585,9 @@ msgstr "계정을 삭제하면 연결된 소셜 계정이 영구적으로 해제
 msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
 msgstr[0] "{label}의 Cast #개"
+
+msgid "No activities yet"
+msgstr "아직 활동이 없어요"
 
 msgid "Try searching for something else."
 msgstr "다른 항목을 검색해 보세요."
@@ -5222,6 +5238,9 @@ msgstr "[투표]"
 
 msgid "Unlimited"
 msgstr "무제한"
+
+msgid "No trades yet"
+msgstr "아직 거래가 없어요"
 
 msgid "Only people you mention"
 msgstr "멘션한 사람만"
@@ -6912,6 +6931,9 @@ msgstr "Firefly 계정에서 연결 해제되었습니다"
 msgid "No blackmail activities involved."
 msgstr "갈취 행위가 관련되어 있지 않습니다."
 
+msgid "No predictions yet"
+msgstr "아직 예측이 없어요"
+
 msgid "No Lens profile found,"
 msgstr "Lens 프로필을 찾을 수 없습니다,"
 
@@ -7328,6 +7350,9 @@ msgstr "언어"
 
 msgid "Nashor Handicap"
 msgstr "내셔 핸디캡"
+
+msgid "Connected wallet"
+msgstr "연결된 지갑"
 
 msgid "Perpetuals"
 msgstr "무기한 계약"

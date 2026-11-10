@@ -4,6 +4,7 @@ import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
+import { Trans } from '@lingui/react/macro';
 import { useEffect, useMemo } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
@@ -76,6 +77,10 @@ export function ProfileTransactions({ address }: ProfileTransactionsProps) {
             }}
             NoResultsFallbackProps={{
                 className: 'mt-20',
+                message: <Trans>No trades yet</Trans>,
+                description: (
+                    <Trans>Token swaps and Hyperliquid perps trades from this wallet will show up here.</Trans>
+                ),
             }}
         />
     );

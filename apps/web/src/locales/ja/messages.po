@@ -674,6 +674,9 @@ msgstr "名前を変更"
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 {postUrl} で #FireflyLuckyDrop 🧧💰✨ を受け取りました！"
 
+msgid "Articles and DAO votes from this wallet will show up here."
+msgstr "このウォレットの記事と DAO 投票がここに表示されます。"
+
 msgid "Airdrop Scam"
 msgstr "エアドロップ詐欺"
 
@@ -1126,6 +1129,9 @@ msgstr "投稿を報告"
 #. placeholder {0}: decodeURIComponent(connectorName as string)
 msgid "Get {0}"
 msgstr "{0} を入手"
+
+msgid "Token swaps and Hyperliquid perps trades from this wallet will show up here."
+msgstr "このウォレットのトークンスワップと Hyperliquid の無期限先物取引がここに表示されます。"
 
 msgid "2nd Half Result"
 msgstr "後半の結果"
@@ -2287,6 +2293,10 @@ msgstr "クロス"
 msgid "Event detail"
 msgstr "イベント詳細"
 
+#. Label before the current token price on a trade card
+msgid "Now"
+msgstr "現在"
+
 #. Appearance: play chat animations
 #. js-lingui-explicit-id
 msgid "chat-motion-full"
@@ -3101,6 +3111,9 @@ msgstr "Firefly を離れます"
 msgid "Authentication Failed"
 msgstr "認証に失敗しました"
 
+msgid "Polymarket orders from this wallet will show up here."
+msgstr "このウォレットの Polymarket の注文がここに表示されます。"
+
 msgid "Preview sticker"
 msgstr "ステッカーをプレビュー"
 
@@ -3572,6 +3585,9 @@ msgstr "アカウントを削除すると、リンクされたソーシャルア
 msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
 msgstr[0] "{label} の Cast # 件"
+
+msgid "No activities yet"
+msgstr "アクティビティはまだありません"
 
 msgid "Try searching for something else."
 msgstr "別のキーワードで検索してみてください。"
@@ -5222,6 +5238,9 @@ msgstr "[アンケート]"
 
 msgid "Unlimited"
 msgstr "無制限"
+
+msgid "No trades yet"
+msgstr "取引はまだありません"
 
 msgid "Only people you mention"
 msgstr "メンションした人のみ"
@@ -6912,6 +6931,9 @@ msgstr "Firefly アカウントから切断されました"
 msgid "No blackmail activities involved."
 msgstr "脅迫行為は関与していません。"
 
+msgid "No predictions yet"
+msgstr "予測はまだありません"
+
 msgid "No Lens profile found,"
 msgstr "Lens プロフィールが見つかりません、"
 
@@ -7328,6 +7350,9 @@ msgstr "言語"
 
 msgid "Nashor Handicap"
 msgstr "ナッシャーハンディキャップ"
+
+msgid "Connected wallet"
+msgstr "接続済みウォレット"
 
 msgid "Perpetuals"
 msgstr "無期限契約"

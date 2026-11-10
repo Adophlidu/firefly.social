@@ -679,6 +679,9 @@ msgstr "Cambiar nombre"
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 ¡Acabo de reclamar un #FireflyLuckyDrop 🧧💰✨ en {postUrl}!"
 
+msgid "Articles and DAO votes from this wallet will show up here."
+msgstr "Aquí aparecerán los artículos y los votos en DAO de esta billetera."
+
 msgid "Airdrop Scam"
 msgstr "Estafa de Airdrop"
 
@@ -1133,6 +1136,9 @@ msgstr "Denunciar publicación"
 #. placeholder {0}: decodeURIComponent(connectorName as string)
 msgid "Get {0}"
 msgstr "Obtener {0}"
+
+msgid "Token swaps and Hyperliquid perps trades from this wallet will show up here."
+msgstr "Aquí aparecerán los intercambios de tokens y las operaciones de perpetuos en Hyperliquid de esta billetera."
 
 msgid "2nd Half Result"
 msgstr "Resultado del segundo tiempo"
@@ -2299,6 +2305,10 @@ msgstr "Cruzado"
 msgid "Event detail"
 msgstr "Detalle del evento"
 
+#. Label before the current token price on a trade card
+msgid "Now"
+msgstr "Ahora"
+
 #. Appearance: play chat animations
 #. js-lingui-explicit-id
 msgid "chat-motion-full"
@@ -3117,6 +3127,9 @@ msgstr "Saliendo de Firefly"
 msgid "Authentication Failed"
 msgstr "Autenticación Fallida"
 
+msgid "Polymarket orders from this wallet will show up here."
+msgstr "Aquí aparecerán las órdenes en Polymarket de esta billetera."
+
 msgid "Preview sticker"
 msgstr "Vista previa de la pegatina"
 
@@ -3593,6 +3606,9 @@ msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
 msgstr[0] "# Cast de {label}"
 msgstr[1] "# Casts de {label}"
+
+msgid "No activities yet"
+msgstr "Aún no hay actividad"
 
 msgid "Try searching for something else."
 msgstr "Prueba a buscar otra cosa."
@@ -5253,6 +5269,9 @@ msgstr "Encuesta"
 
 msgid "Unlimited"
 msgstr "Ilimitado"
+
+msgid "No trades yet"
+msgstr "Aún no hay operaciones"
 
 msgid "Only people you mention"
 msgstr "Solo las personas que mencionas"
@@ -6952,6 +6971,9 @@ msgstr "Cuenta de Firefly desconectada"
 msgid "No blackmail activities involved."
 msgstr "No hay actividades de chantaje involucradas."
 
+msgid "No predictions yet"
+msgstr "Aún no hay predicciones"
+
 msgid "No Lens profile found,"
 msgstr "No se encontró perfil de Lens,"
 
@@ -7369,6 +7391,9 @@ msgstr "Idioma"
 
 msgid "Nashor Handicap"
 msgstr "Hándicap de Nashor"
+
+msgid "Connected wallet"
+msgstr "Billetera conectada"
 
 msgid "Perpetuals"
 msgstr "Perpetuos"

@@ -2,6 +2,7 @@
 
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo } from 'react';
 
@@ -75,6 +76,8 @@ export const ProfilePredictionTimeline = memo<ProfilePredictionTimelineProps>(fu
             }}
             NoResultsFallbackProps={{
                 className: 'mt-20',
+                message: <Trans>No predictions yet</Trans>,
+                description: <Trans>Polymarket orders from this wallet will show up here.</Trans>,
             }}
         />
     );

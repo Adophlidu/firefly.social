@@ -4,6 +4,7 @@ import { VITALIK_ADDRESS } from '@dimensiondev/constants/static';
 import { ActivitiesPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
+import { Trans } from '@lingui/react/macro';
 
 import { getProfileActivities } from '#/components/Activities/getActivities.js';
 import { getActivitiesItemContent } from '#/components/Activities/getActivitiesItemContent.js';
@@ -49,6 +50,8 @@ export function ProfileActivities({ address }: ProfileActivitiesProps) {
             }}
             NoResultsFallbackProps={{
                 className: 'mt-20',
+                message: <Trans>No activities yet</Trans>,
+                description: <Trans>Articles and DAO votes from this wallet will show up here.</Trans>,
             }}
         />
     );

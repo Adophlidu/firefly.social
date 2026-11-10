@@ -678,6 +678,9 @@ msgstr "Rename"
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 
+msgid "Articles and DAO votes from this wallet will show up here."
+msgstr "Articles and DAO votes from this wallet will show up here."
+
 msgid "Airdrop Scam"
 msgstr "Airdrop Scam"
 
@@ -1132,6 +1135,9 @@ msgstr "Report post"
 #. placeholder {0}: decodeURIComponent(connectorName as string)
 msgid "Get {0}"
 msgstr "Get {0}"
+
+msgid "Token swaps and Hyperliquid perps trades from this wallet will show up here."
+msgstr "Token swaps and Hyperliquid perps trades from this wallet will show up here."
 
 msgid "2nd Half Result"
 msgstr "2nd Half Result"
@@ -2298,6 +2304,10 @@ msgstr "Cross"
 msgid "Event detail"
 msgstr "Event detail"
 
+#. Label before the current token price on a trade card
+msgid "Now"
+msgstr "Now"
+
 #. Appearance: play chat animations
 #. js-lingui-explicit-id
 msgid "chat-motion-full"
@@ -3116,6 +3126,9 @@ msgstr "Leaving Firefly"
 msgid "Authentication Failed"
 msgstr "Authentication Failed"
 
+msgid "Polymarket orders from this wallet will show up here."
+msgstr "Polymarket orders from this wallet will show up here."
+
 msgid "Preview sticker"
 msgstr "Preview sticker"
 
@@ -3592,6 +3605,9 @@ msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
 msgstr[0] "# cast for {label}"
 msgstr[1] "# casts for {label}"
+
+msgid "No activities yet"
+msgstr "No activities yet"
 
 msgid "Try searching for something else."
 msgstr "Try searching for something else."
@@ -5252,6 +5268,9 @@ msgstr "[Poll]"
 
 msgid "Unlimited"
 msgstr "Unlimited"
+
+msgid "No trades yet"
+msgstr "No trades yet"
 
 msgid "Only people you mention"
 msgstr "Only people you mention"
@@ -6951,6 +6970,9 @@ msgstr "Disconnected from your Firefly account"
 msgid "No blackmail activities involved."
 msgstr "No blackmail activities involved."
 
+msgid "No predictions yet"
+msgstr "No predictions yet"
+
 msgid "No Lens profile found,"
 msgstr "No Lens profile found,"
 
@@ -7368,6 +7390,9 @@ msgstr "Language"
 
 msgid "Nashor Handicap"
 msgstr "Nashor Handicap"
+
+msgid "Connected wallet"
+msgstr "Connected wallet"
 
 msgid "Perpetuals"
 msgstr "Perpetuals"

@@ -13,6 +13,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
+import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
@@ -122,6 +123,10 @@ function SwapTokenCard({ token, chainId, owner, traderName, mode }: SwapTokenCar
                     </span>
                     {isMarketCard ? (
                         <span className="shrink-0 text-base font-semibold leading-5 text-lightMain">
+                            {/* The header carries the fill price; this one is today's, so say so. */}
+                            <span className="mr-1 text-sm font-normal text-second">
+                                <Trans comment="Label before the current token price on a trade card">Now</Trans>
+                            </span>
                             {price === null ? '--' : formatTokenUSD(price)}
                         </span>
                     ) : token.amount_num ? (
