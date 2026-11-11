@@ -83,7 +83,7 @@ export const ToggleEnableButton = memo<ToggleEnableButtonProps>(function ToggleE
             </SourceTab>
             {isActive || isHover ? (
                 <ClickableButton className="absolute -right-1 top-0 size-[18px]" onClick={handleClick}>
-                    <CloseCircleIcon variant="filled" width={18} height={18} className="text-highlight" />
+                    <CloseCircleIcon width={18} height={18} className="text-highlight" />
                 </ClickableButton>
             ) : null}
         </span>
