@@ -125,7 +125,7 @@ const PROPORTIONS = [
     },
     {
         title: 'Watermark',
-        body: 'Drawn on an 80 grid with a 12px margin and a 2px stroke. Light at 45%, dark at 10%, so text on top stays readable.',
+        body: 'Drawn on an 80 grid with a 12px margin and a 2px stroke, in the same ink and tones as a spot: outlines at 100%, a 12% surface. Shipped as a PNG pair at 2×.',
     },
 ] as const;
 

@@ -195,7 +195,7 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Anonymous composer"
                     file="apps/web/public/image/ghost-light.png, ghost-dark.png"
-                    used="ComposeUI background, centered at 80px, while the draft is anonymous. An incognito hat and glasses, faint enough to sit under text."
+                    used="ComposeUI background, centered at 80px, while the draft is anonymous. An incognito hat and glasses, outlined in the same ink as the other spots."
                 >
                     <ThemePair
                         light="/ui/placeholders/ghost-light.png"

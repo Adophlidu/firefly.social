@@ -149,7 +149,7 @@ export const Editor = memo(function Editor({ post, replying }: EditorProps) {
                 placeholder={
                     <div
                         className={cn(
-                            'pointer-events-none absolute left-0 top-0 text-medium leading-6 text-placeholder',
+                            'pointer-events-none absolute left-0 top-0 text-medium leading-6 text-secondary',
                             { 'top-2.5 pl-[52px]': replying },
                         )}
                     >
