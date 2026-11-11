@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { LENS_MIN_ACCOUNT_SCORE } from '#/providers/lens/createLensQualityFilter.js';
 import { PageSize, PostType } from '#/providers/lens/lensEnums.js';
 
 const { fetchLensPosts } = vi.hoisted(() => ({ fetchLensPosts: vi.fn() }));
@@ -16,51 +15,51 @@ import { getLensRepliesPostsByProfileId } from '#/providers/lens/getLensRepliesP
 
 const PROFILE_ID = '0x3771Cb6264850949e42d7930a0739e358CC0824c';
 
-describe('Lens profile timeline quality filter', () => {
+describe('Lens profile timeline account-score filter', () => {
     beforeEach(() => {
         fetchLensPosts.mockReset();
         fetchLensPosts.mockResolvedValue({ items: [], pageInfo: { next: null } });
     });
 
-    test('getLensPostsByProfileId requires the shared account score', async () => {
+    test('getLensPostsByProfileId passes no account score, matching iOS', async () => {
         await getLensPostsByProfileId(PROFILE_ID);
 
         expect(fetchLensPosts).toHaveBeenCalledWith(
             expect.objectContaining({
                 pageSize: PageSize.Fifty,
                 filter: expect.objectContaining({
-                    accountScore: { atLeast: LENS_MIN_ACCOUNT_SCORE },
                     authors: [PROFILE_ID],
                     postTypes: [PostType.Root, PostType.Repost, PostType.Quote],
                 }),
             }),
         );
+        expect(fetchLensPosts.mock.calls[0]?.[0]?.filter).not.toHaveProperty('accountScore');
     });
 
-    test('getLensMediaPostsByProfileId requires the shared account score', async () => {
+    test('getLensMediaPostsByProfileId passes no account score, matching iOS', async () => {
         await getLensMediaPostsByProfileId(PROFILE_ID);
 
         expect(fetchLensPosts).toHaveBeenCalledWith(
             expect.objectContaining({
                 filter: expect.objectContaining({
-                    accountScore: { atLeast: LENS_MIN_ACCOUNT_SCORE },
                     authors: [PROFILE_ID],
                 }),
             }),
         );
+        expect(fetchLensPosts.mock.calls[0]?.[0]?.filter).not.toHaveProperty('accountScore');
     });
 
-    test('getLensRepliesPostsByProfileId requires the shared account score', async () => {
+    test('getLensRepliesPostsByProfileId passes no account score, matching iOS', async () => {
         await getLensRepliesPostsByProfileId(PROFILE_ID);
 
         expect(fetchLensPosts).toHaveBeenCalledWith(
             expect.objectContaining({
                 filter: expect.objectContaining({
-                    accountScore: { atLeast: LENS_MIN_ACCOUNT_SCORE },
                     authors: [PROFILE_ID],
                     postTypes: [PostType.Comment],
                 }),
             }),
         );
+        expect(fetchLensPosts.mock.calls[0]?.[0]?.filter).not.toHaveProperty('accountScore');
     });
 });

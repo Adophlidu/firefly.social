@@ -7,7 +7,6 @@ import {
 } from '@dimensiondev/utils/pageable';
 
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
-import { createLensQualityFilter } from '#/providers/lens/createLensQualityFilter.js';
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
 import { PageSize, PostType } from '#/providers/lens/lensEnums.js';
@@ -22,7 +21,6 @@ export async function getLensPostsByProfileId(
         cursor: ensureCursor(indicator),
         pageSize: PageSize.Fifty,
         filter: {
-            ...createLensQualityFilter(),
             metadata: null,
             authors: [safeEvmAddress(profileId)],
             postTypes: [PostType.Root, PostType.Repost, PostType.Quote],
