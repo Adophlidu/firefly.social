@@ -42,12 +42,18 @@ interface Options {
     amount: string;
     toastId: string;
     onSettled?: () => void;
-    /** Where success lands; the bet withdraw page keeps its default /bet. */
-    successPath?: string;
-    /** Leg A of a composite stays quiet: no toasts, no navigation — the executor owns the outcome. */
-    compositeLegA?: boolean;
+    /**
+     * The caller awaits the mutation and owns what follows a success (the toasts and where it lands),
+     * as the Transfer and Send executors do; the hook still refreshes the balances and reports its failure.
+     */
+    settledByCaller?: boolean;
     /** The Transfer page reports each phase on its own toast; without it the hook toasts as before. */
     onProgress?: TransferProgressReporter;
+}
+
+interface WithdrawVariables {
+    /** Withdraw this USD amount instead of the rendered one: a Transfer leg withdraws the amount it is called with. */
+    amount?: string;
 }
 
 /**
@@ -61,12 +67,11 @@ export function usePolymarketWithdrawToWallet({
     amount,
     toastId,
     onSettled,
-    successPath,
-    compositeLegA = false,
+    settledByCaller = false,
     onProgress,
 }: Options) {
     const queryClient = useQueryClient();
-    const comeback = useComeback(successPath ?? '/bet');
+    const comeback = useComeback('/bet');
     const connectors = useConnectors();
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();
     const { mutateAsync } = useSignMessage();
@@ -74,19 +79,19 @@ export function usePolymarketWithdrawToWallet({
     const receiverAddress = !targetToken ? null : isSolanaChain(targetToken.chainId) ? solanaAddress : evmAddress;
 
     return useMutation({
-        mutationFn: async () => {
+        mutationFn: async (variables: WithdrawVariables | void) => {
             if (!targetToken) throw new Error('No token selected');
             if (!proxyAddress) throw new Error('Polymarket account not ready');
             if (!receiverAddress) throw new Error('Embedded wallet not ready');
 
-            if (!compositeLegA && !onProgress) {
+            if (!settledByCaller) {
                 enqueueLoadingMessage(<Trans>Withdrawing funds to your Firefly wallet...</Trans>, {
                     toastId,
                     dismissible: true,
                 });
             }
             store.set(showEmbeddedWalletUIAtom, false);
-            const parsedAmount = parseUnits(amount, 6);
+            const parsedAmount = parseUnits(variables?.amount ?? amount, 6);
             const connector = connectors.find((c) => c.id === PRIVY_CONNECTOR_ID);
             // The signature is chain-agnostic, but Privy's modal labels it with the
             // connector's current chain — align it with the withdraw target so it
@@ -123,9 +128,9 @@ export function usePolymarketWithdrawToWallet({
             );
             return { hash };
         },
-        async onSuccess() {
+        async onSuccess(_data, variables) {
             store.set(showEmbeddedWalletUIAtom, true);
-            optimisticSubtractBalance(queryClient, proxyAddress!, amount);
+            optimisticSubtractBalance(queryClient, proxyAddress!, variables?.amount ?? amount);
             onProgress?.('settling');
             const profileQuery = getPolymarketProfileListQueryOptions(proxyAddress!, true);
 
@@ -141,9 +146,9 @@ export function usePolymarketWithdrawToWallet({
                     queryKey: ['multi-chain-token'],
                 }),
             ]);
-            // A Transfer's leg A leaves the toast up: the executor moves it on to the deposit.
-            if (!(compositeLegA && onProgress)) closeSnackbar(toastId);
-            if (compositeLegA) return;
+            // A caller that settles the withdraw keeps its toast for what it does next.
+            if (settledByCaller) return;
+            closeSnackbar(toastId);
             enqueueSuccessMessage(<Trans>Your funds have been withdrawn to your Firefly wallet.</Trans>);
             comeback();
         },

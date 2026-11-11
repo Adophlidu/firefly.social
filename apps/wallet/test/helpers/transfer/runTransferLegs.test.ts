@@ -3,9 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS } from '#/constants/hyperliquid.js';
 import type { LegResult, TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
 import { runTransferLegs } from '#/helpers/transfer/runTransferLegs.js';
-import type { SwapToken } from '#/providers/swap/types.js';
 
-const TOKEN = { address: '0x0000000000000000000000000000000000000c01', chainId: 8453 } as unknown as SwapToken;
 const ARB_USDC = expect.objectContaining({ chainId: ARBITRUM_CHAIN_ID, address: ARBITRUM_USDC_ADDRESS });
 
 function account(
@@ -22,26 +20,19 @@ function account(
 const HUB: TransferAccountLegs = { isPending: false };
 
 describe('runTransferLegs', () => {
-    it('Tokens → X deposits the Tokens pick on X, handing the success callback over', async () => {
-        const to = account(undefined, async () => ({ status: 'handed-off' }));
-        const onHubDepositSuccess = vi.fn();
+    it('Tokens → X deposits the amount on X and hands its result back', async () => {
+        const leg: LegResult = { status: 'success', successMessage: 'Deposited.' };
+        const to = account(undefined, async () => leg);
         const outcome = await runTransferLegs({
             fromId: 'tokens',
             toId: 'predictions',
             from: HUB,
             to,
             amount: '5',
-            fromToken: TOKEN,
-            onHubDepositSuccess,
         });
 
-        expect(outcome).toEqual({ kind: 'done', leg: { status: 'handed-off' } });
-        expect(to.depositFromEoa).toHaveBeenCalledWith({
-            amount: '5',
-            token: TOKEN,
-            role: 'single',
-            onSuccess: onHubDepositSuccess,
-        });
+        expect(outcome).toEqual({ kind: 'done', leg });
+        expect(to.depositFromEoa).toHaveBeenCalledWith({ amount: '5' });
         expect(to.withdrawToEoa).not.toHaveBeenCalled();
     });
 
@@ -53,18 +44,17 @@ describe('runTransferLegs', () => {
             from,
             to: HUB,
             amount: '5',
-            fromToken: null,
         });
 
         expect(outcome).toEqual({ kind: 'done', leg: { status: 'delayed' } });
-        expect(from.withdrawToEoa).toHaveBeenCalledWith({ amount: '5', role: 'single' });
+        expect(from.withdrawToEoa).toHaveBeenCalledWith({ amount: '5' });
     });
 
     it('a failing hub leg resolves `failed` instead of rejecting', async () => {
         const error = new Error('nope');
         const from = account(async () => Promise.reject(error));
         await expect(
-            runTransferLegs({ fromId: 'predictions', toId: 'tokens', from, to: HUB, amount: '5', fromToken: null }),
+            runTransferLegs({ fromId: 'predictions', toId: 'tokens', from, to: HUB, amount: '5' }),
         ).resolves.toEqual({ kind: 'failed', error });
     });
 
@@ -78,13 +68,12 @@ describe('runTransferLegs', () => {
             from,
             to,
             amount: '5',
-            fromToken: null,
             onLegADelivered,
         });
 
         expect(outcome).toEqual({ kind: 'done', leg: { status: 'success' } });
-        expect(from.withdrawToEoa).toHaveBeenCalledWith({ amount: '5', destination: ARB_USDC, role: 'composite-a' });
-        expect(to.depositFromEoa).toHaveBeenCalledWith({ amount: '5', token: ARB_USDC, role: 'composite-b' });
+        expect(from.withdrawToEoa).toHaveBeenCalledWith({ amount: '5', destination: ARB_USDC });
+        expect(to.depositFromEoa).toHaveBeenCalledWith({ amount: '5' });
         expect(from.withdrawToEoa.mock.invocationCallOrder[0]).toBeLessThan(
             onLegADelivered.mock.invocationCallOrder[0]!,
         );
@@ -96,33 +85,30 @@ describe('runTransferLegs', () => {
     it("reads the destination's baseline before leg A and hands it to leg B", async () => {
         const from = account();
         const to = { ...account(), readDepositBaseline: vi.fn(async () => 7n) };
-        await runTransferLegs({ fromId: 'predictions', toId: 'perps', from, to, amount: '5', fromToken: null });
+        await runTransferLegs({ fromId: 'predictions', toId: 'perps', from, to, amount: '5' });
 
         expect(to.readDepositBaseline.mock.invocationCallOrder[0]).toBeLessThan(
             from.withdrawToEoa.mock.invocationCallOrder[0]!,
         );
-        expect(to.depositFromEoa).toHaveBeenCalledWith({
-            amount: '5',
-            token: ARB_USDC,
-            role: 'composite-b',
-            baseline: 7n,
-        });
+        expect(to.depositFromEoa).toHaveBeenCalledWith({ amount: '5', baseline: 7n });
     });
 
-    it('still runs both legs when the baseline read fails', async () => {
+    it('stops before any leg when the baseline read fails', async () => {
+        const error = new Error('rpc');
         const from = account();
-        const to = { ...account(), readDepositBaseline: vi.fn(async () => Promise.reject(new Error('rpc'))) };
+        const to = { ...account(), readDepositBaseline: vi.fn(async () => Promise.reject(error)) };
         const outcome = await runTransferLegs({
             fromId: 'predictions',
             toId: 'perps',
             from,
             to,
             amount: '5',
-            fromToken: null,
         });
 
-        expect(outcome).toEqual({ kind: 'done', leg: { status: 'success' } });
-        expect(to.depositFromEoa).toHaveBeenCalledWith({ amount: '5', token: ARB_USDC, role: 'composite-b' });
+        // Without the baseline leg B could spend what the EOA already held: nothing is sent.
+        expect(outcome).toEqual({ kind: 'not-started', error });
+        expect(from.withdrawToEoa).not.toHaveBeenCalled();
+        expect(to.depositFromEoa).not.toHaveBeenCalled();
     });
 
     it.each(['delayed', 'pending'] as const)('stops after a %s leg A', async (status) => {
@@ -135,7 +121,6 @@ describe('runTransferLegs', () => {
             from,
             to,
             amount: '5',
-            fromToken: null,
             onLegADelivered,
         });
 
@@ -153,7 +138,6 @@ describe('runTransferLegs', () => {
             from: account(async () => Promise.reject(error)),
             to,
             amount: '5',
-            fromToken: null,
         });
 
         expect(outcome).toEqual({ kind: 'a-failed', error });
@@ -168,7 +152,6 @@ describe('runTransferLegs', () => {
             from: account(),
             to: account(undefined, async () => Promise.reject(error)),
             amount: '5',
-            fromToken: null,
         });
 
         expect(outcome).toEqual({ kind: 'b-failed', error });

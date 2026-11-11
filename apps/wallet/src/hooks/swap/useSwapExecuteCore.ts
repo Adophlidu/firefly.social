@@ -533,10 +533,16 @@ async function executeSolanaSwap({
     }
 }
 
+/** Call-time overrides of `execute`; left out, it swaps what the hook was rendered with. */
+export interface SwapExecuteOverrides {
+    /** Swap this amount instead of the rendered `fromAmount` (a Transfer leg spends the amount it is called with). */
+    fromAmount?: string;
+}
+
 export function useSwapExecuteCore({
     fromToken,
     toToken,
-    fromAmount,
+    fromAmount: renderedFromAmount,
     fromChainId,
     walletAddress,
     slippage,
@@ -575,7 +581,10 @@ export function useSwapExecuteCore({
         setExecutionError(null);
     }, []);
 
-    const [{ loading }, execute] = useAsyncFn(async () => {
+    // Read synchronously when a run starts, so each `execute(overrides)` call swaps its own amount.
+    const overridesRef = useRef<SwapExecuteOverrides | undefined>(undefined);
+    const [{ loading }, run] = useAsyncFn(async () => {
+        const fromAmount = overridesRef.current?.fromAmount ?? renderedFromAmount;
         clearError();
         if (!areTokenKindsResolved) {
             setError('Token classification is still loading');
@@ -798,7 +807,7 @@ export function useSwapExecuteCore({
     }, [
         fromToken,
         toToken,
-        fromAmount,
+        renderedFromAmount,
         fromChainId,
         walletAddress,
         slippage,
@@ -819,6 +828,14 @@ export function useSwapExecuteCore({
         clearError,
         queryClient,
     ]);
+
+    const execute = useCallback(
+        (overrides?: SwapExecuteOverrides) => {
+            overridesRef.current = overrides;
+            return run();
+        },
+        [run],
+    );
 
     return {
         error,

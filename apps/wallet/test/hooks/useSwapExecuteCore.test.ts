@@ -418,6 +418,21 @@ describe('useSwapExecuteCore stock execution', () => {
         );
     });
 
+    it('swaps the amount `execute` is called with instead of the rendered one', async () => {
+        const endpoint = createEndpoint();
+        const quote = createQuote({ mode: 'INTENT', quoteId: 'quote-1', signData: createSignData() });
+        vi.mocked(endpoint.getStockQuote).mockResolvedValue(quote);
+        vi.mocked(endpoint.createStockOrder).mockResolvedValue({ routerResult: quote, orderUid: 'order-1' });
+        mocks.endpoint = endpoint;
+        await renderHook(createCallbacks());
+
+        await act(async () => {
+            await currentResult?.execute({ fromAmount: '0.25' });
+        });
+
+        expect(endpoint.getStockQuote).toHaveBeenCalledWith(expect.objectContaining({ amount: '0.25' }));
+    });
+
     it('sends and confirms the classic stock transaction path', async () => {
         const endpoint = createEndpoint();
         const quote = createQuote();

@@ -42,7 +42,7 @@ vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
 vi.mock('#/store/embeddedWallets.js', () => ({ showEmbeddedWalletUIAtom: {} }));
 vi.mock('#/store/index.js', () => ({ store: { set: vi.fn() } }));
 
-function runDepositSuccess(options?: { successPath?: string; onProgress?: (phase: string) => void }) {
+function runDepositSuccess(options?: { settledByCaller?: boolean; onProgress?: (phase: string) => void }) {
     const mutation = useDepositToHyperliquid({ amount: '10', toastId: 'toast', ...options }) as unknown as {
         onSuccess(): Promise<void>;
     };
@@ -88,17 +88,20 @@ describe('useDepositToHyperliquid success', () => {
         expect(mocks.enqueueSuccess).not.toHaveBeenCalled();
     });
 
-    it('leaves a pending draft alone for a Transfer deposit, which has its own landing page', async () => {
-        await runDepositSuccess({ successPath: '/transfer' });
+    it('leaves a pending draft alone and the landing to a caller that settles the deposit (a Transfer)', async () => {
+        await runDepositSuccess({ settledByCaller: true });
 
         expect(mocks.markDeposited).not.toHaveBeenCalled();
         expect(mocks.publish).toHaveBeenCalledWith('deposit', 'success', { keepWalletOpen: false });
+        expect(mocks.close).not.toHaveBeenCalled();
+        expect(mocks.comeback).not.toHaveBeenCalled();
+        expect(mocks.enqueueSuccess).not.toHaveBeenCalled();
     });
 
     it('reports the balance refresh to a Transfer that follows its progress', async () => {
         const onProgress = vi.fn();
 
-        await runDepositSuccess({ successPath: '/', onProgress });
+        await runDepositSuccess({ settledByCaller: true, onProgress });
 
         expect(onProgress).toHaveBeenCalledWith('settling');
     });

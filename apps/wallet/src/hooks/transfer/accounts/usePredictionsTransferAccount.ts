@@ -1,5 +1,6 @@
 import { SwapFromPage } from '@dimensiondev/enums';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
+import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { compact } from 'lodash-es';
@@ -7,12 +8,12 @@ import { useCallback, useMemo } from 'react';
 
 import type { FeeValue } from '#/components/FeeRow.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS } from '#/constants/hyperliquid.js';
-import { isCompositeTransferLeg } from '#/helpers/transfer/accounts/registry.js';
+import { ARBITRUM_USDC_TRANSFER_TOKEN } from '#/helpers/transfer/accounts/perps.js';
 import type { TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
 import { resolvePredictionsWithdrawToken } from '#/helpers/transfer/predictionsWithdrawToken.js';
+import { readEoaFundingBalance } from '#/helpers/transfer/readEoaFundingBalance.js';
 import { resolveEoaDepositToken } from '#/helpers/transfer/resolveEoaDepositToken.js';
 import type { TransferPair } from '#/helpers/transfer/routeMatrix.js';
-import { runFundHookLeg } from '#/helpers/transfer/runFundHookLeg.js';
 import { useAddFunds } from '#/hooks/bet/useAddFunds.js';
 import type {
     TransferAccountView,
@@ -24,6 +25,7 @@ import {
     type PolymarketWithdrawTarget,
     usePolymarketWithdrawToWallet,
 } from '#/hooks/transfer/usePolymarketWithdrawToWallet.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import type { WithdrawSupportedToken } from '#/providers/types/Firefly.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getPolymarketWithdrawableAmountQueryOptions } from '#/queries/firefly/getPolymarketWithdrawableAmountQueryOptions.js';
@@ -172,18 +174,14 @@ export function usePredictionsTransferLegs({
     polymarketTarget,
     proxyAddress,
     toastId,
-    successPath,
     onProgress,
 }: TransferLegsContext): TransferAccountLegs {
-    // In a composite the executor owns the outcome: both legs stay quiet on success.
-    const isComposite = isCompositeTransferLeg(pair.from, pair.to);
     const addFunds = useAddFunds({
         depositToken: resolveEoaDepositToken(pair, fromToken),
         polymarketAddress: proxyAddress,
         amount,
         toastId,
-        successPath,
-        compositeLegB: isComposite,
+        settledByCaller: true,
         onProgress,
     });
     const polymarketWithdraw = usePolymarketWithdrawToWallet({
@@ -191,15 +189,22 @@ export function usePredictionsTransferLegs({
         proxyAddress,
         amount,
         toastId,
-        successPath,
-        // Leg A of a composite must stay on the page for the deposit leg.
-        compositeLegA: pair.from === 'predictions' && isComposite,
+        settledByCaller: true,
         onProgress,
     });
 
+    const { evmAddress } = useEmbeddedWalletAddresses();
+
     return {
-        withdrawToEoa: ({ role }) => runFundHookLeg(polymarketWithdraw, role),
-        depositFromEoa: ({ role, onSuccess }) => runFundHookLeg(addFunds, role, onSuccess),
+        withdrawToEoa: async ({ amount: usd }) => {
+            await polymarketWithdraw.mutateAsync({ amount: usd });
+            return { status: 'success', successMessage: t`Your funds have been withdrawn to your Firefly wallet.` };
+        },
+        depositFromEoa: async ({ amount: spend, baseline }) => {
+            await addFunds.mutateAsync({ amount: spend, ...(baseline === undefined ? {} : { baseline }) });
+            return { status: 'success', successMessage: t`Your funds are now in your predict wallet.` };
+        },
+        readDepositBaseline: () => readEoaFundingBalance(evmAddress, ARBITRUM_USDC_TRANSFER_TOKEN),
         isPending: addFunds.isPending || polymarketWithdraw.isPending,
     };
 }

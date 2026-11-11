@@ -1,5 +1,4 @@
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
-import type { SwapToken } from '#/providers/swap/types.js';
 
 /** An EVM token as the Tokens account (the embedded wallet, the "EOA") holds it. */
 export interface TransferTokenRef {
@@ -14,43 +13,47 @@ export type TransferAmountMode = 'usd' | 'token';
 
 /**
  * How one leg ended. `pending`: still settling past the poll deadline; `delayed`: a bridge reported a
- * delay and the funds are on their way to the Tokens account; `handed-off`: the fund hook owns the
- * rest of the leg (its toasts, its navigation and its errors), so the executor stops there.
+ * delay and the funds are on their way to the Tokens account.
  */
-type LegStatus = 'success' | 'pending' | 'delayed' | 'handed-off';
+type LegStatus = 'success' | 'pending' | 'delayed';
 
 export interface LegResult {
     status: LegStatus;
+    /**
+     * What a transfer made of this leg alone tells the user once it succeeded; left out, and on a
+     * composite, the caller's own completion message.
+     */
+    successMessage?: string;
 }
 
-/**
- * Where a leg sits in a transfer. `single`: a hub leg on its own, settled the account's usual way;
- * `composite-a`: the withdraw of a composite, quiet (no navigation, no success toast) and awaited;
- * `composite-b`: the deposit of a composite, awaited (the fund hook still toasts as usual).
- */
-export type LegRole = 'single' | 'composite-a' | 'composite-b';
-
 interface WithdrawToEoaParams {
+    /** What this leg withdraws, in USD. */
     amount: string;
-    /** The token the EOA should receive; the account's default when left out. */
+    /**
+     * The token the EOA should receive; the account's default when left out. Predictions withdraws
+     * the whitelist entry its form resolved, which the form locks to this token on a composite.
+     */
     destination?: TransferTokenRef;
-    role: LegRole;
 }
 
 interface DepositFromEoaParams {
+    /**
+     * What this leg deposits, in units of the EOA token it spends. That token is bound when the
+     * account's hook renders (the Tokens pick, or the account's `eoaFundingToken` on a composite).
+     */
     amount: string;
-    /** The EOA token to spend; the existing fund hooks still bind theirs when they mount, so it is ignored. */
-    token?: SwapToken | TransferTokenRef;
-    role: LegRole;
-    /** A handed-off single deposit runs this on the fund hook's success (it remembers the Tokens pick). */
-    onSuccess?: () => void;
-    /** Composite leg B: what `readDepositBaseline` returned before leg A ran. */
+    /**
+     * Composite leg B: what `readDepositBaseline` returned before leg A ran. Given one, the leg
+     * spends only what arrived since, capped at `amount`.
+     */
     baseline?: bigint;
 }
 
 /**
- * The runtime primitives of a non-hub account. A failing leg rejects; on a `single` leg the account
- * has already told the user why.
+ * The runtime primitives of a non-hub account. Every leg is awaited by its caller (the Transfer
+ * executor, or Send for a withdraw). A failing leg rejects after telling the user why. A leg that
+ * resolves has refreshed the balances and left the rest to its caller, which owns the success
+ * toast, the progress toast and where the user lands; only a `delayed` leg has already said so.
  */
 export interface TransferAccountLegs {
     withdrawToEoa?(params: WithdrawToEoaParams): Promise<LegResult>;

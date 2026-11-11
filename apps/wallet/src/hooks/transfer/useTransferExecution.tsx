@@ -3,8 +3,12 @@ import { useNavigate } from '@tanstack/react-router';
 import { useCallback, useRef, useState } from 'react';
 
 import { FundsNotArrivedError } from '#/constants/error.js';
-import { closeSnackbar, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
-import { isCompositeTransferLeg, isTransferLeg } from '#/helpers/transfer/accounts/registry.js';
+import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import {
+    getTransferAccountDescriptor,
+    isCompositeTransferLeg,
+    isTransferLeg,
+} from '#/helpers/transfer/accounts/registry.js';
 import { enqueueTransferProgress } from '#/helpers/transfer/enqueueTransferProgress.js';
 import { resolveFirstTransferLeg, type TransferLegKind, type TransferPhase } from '#/helpers/transfer/progress.js';
 import { runTransferLegs } from '#/helpers/transfer/runTransferLegs.js';
@@ -16,20 +20,20 @@ import { transferTokenAtom } from '#/store/transfer/transferSettings.js';
 export type { TransferExecutionContext } from '#/hooks/transfer/accounts/types.js';
 
 const TOAST_ID = 'unified-transfer';
+/** Where a finished transfer lands. */
 const SUCCESS_PATH = '/';
 
 /**
  * Executes one leg of the transfer matrix (FW-8185) on the accounts' adapters through
- * `runTransferLegs`, then maps the outcome to the page's toasts and navigation. Hub legs are settled
- * by their account (the fund hooks toast); a leg that settles here (a composite, Perps → Tokens)
- * toasts its completion here and goes home. While a transfer runs, one loading toast says what it
- * is waiting on: the legs report their phases and the executor draws them. A leg B failure reassures that the funds sit safely in
- * the embedded wallet — until the backend ships an orchestrated endpoint.
+ * `runTransferLegs`, then settles it: the executor owns the loading toast (the legs report their
+ * phases and it draws them), the success toast and the navigation home, whichever leg ran. A failing
+ * leg reports its own error. A leg B failure reassures that the funds sit safely in the embedded
+ * wallet — until the backend ships an orchestrated endpoint.
  */
 export function useTransferExecution(context: TransferExecutionContext) {
     const { pair, amount, fromToken } = context;
     const navigate = useNavigate();
-    const [isComposing, setIsComposing] = useState(false);
+    const [isRunning, setIsRunning] = useState(false);
     // The leg the running transfer is on; the legs only know their phase.
     const progressRef = useRef<{ leg: TransferLegKind; phase: TransferPhase | null } | null>(null);
     const onProgress = useCallback((phase: TransferPhase) => {
@@ -39,32 +43,21 @@ export function useTransferExecution(context: TransferExecutionContext) {
         progress.phase = phase;
         enqueueTransferProgress(TOAST_ID, progress.leg, phase);
     }, []);
-    const accounts = useTransferAccountLegs({
-        ...context,
-        toastId: TOAST_ID,
-        successPath: SUCCESS_PATH,
-        onProgress,
-    });
+    const accounts = useTransferAccountLegs({ ...context, toastId: TOAST_ID, onProgress });
 
-    const isPending = Object.values(accounts).some((account) => account.isPending) || isComposing;
+    const isPending = Object.values(accounts).some((account) => account.isPending) || isRunning;
 
     const execute = useCallback(() => {
         const { from, to } = pair;
         if (to === null || !isTransferLeg(from, to)) return;
         const isComposite = isCompositeTransferLeg(from, to);
 
-        const rememberToken = () => {
-            if (from === 'tokens' && fromToken) {
-                store.set(transferTokenAtom(from, to), { tokenId: fromToken.address, chainId: fromToken.chainId });
-            }
-        };
-
         const startLeg = (leg: TransferLegKind) => {
             progressRef.current = { leg, phase: null };
             onProgress('preparing');
         };
 
-        if (isComposite) setIsComposing(true);
+        setIsRunning(true);
         startLeg(resolveFirstTransferLeg(from));
         void runTransferLegs({
             fromId: from,
@@ -72,17 +65,24 @@ export function useTransferExecution(context: TransferExecutionContext) {
             from: accounts[from],
             to: accounts[to],
             amount,
-            fromToken,
-            onHubDepositSuccess: rememberToken,
             onLegADelivered: () => startLeg('deposit'),
         })
             .then((outcome) => {
                 switch (outcome.kind) {
                     case 'done':
-                        if (outcome.leg.status === 'handed-off') return;
+                        closeSnackbar(TOAST_ID);
+                        // The next transfer on this pair starts from the token this one spent.
+                        if (getTransferAccountDescriptor(from).isHub && fromToken) {
+                            store.set(transferTokenAtom(from, to), {
+                                tokenId: fromToken.address,
+                                chainId: fromToken.chainId,
+                            });
+                        }
                         // A delayed leg has already toasted "arriving later".
                         if (outcome.leg.status === 'success') {
-                            enqueueSuccessMessage(<Trans>Transfer completed.</Trans>);
+                            enqueueSuccessMessage(
+                                (!isComposite && outcome.leg.successMessage) || <Trans>Transfer completed.</Trans>,
+                            );
                         }
                         navigate({ to: SUCCESS_PATH });
                         return;
@@ -106,14 +106,20 @@ export function useTransferExecution(context: TransferExecutionContext) {
                             toastId: TOAST_ID,
                         });
                         return;
+                    case 'not-started':
+                        // No money moved and no leg ran, so no leg has said why.
+                        closeSnackbar(TOAST_ID);
+                        enqueueErrorMessage(<Trans>Network error. Please try again.</Trans>);
+                        return;
                     case 'a-failed':
                     // No money moved; leg A has already reported its own failure.
                     case 'failed':
+                        closeSnackbar(TOAST_ID);
                         return;
                 }
             })
             .finally(() => {
-                if (isComposite) setIsComposing(false);
+                setIsRunning(false);
             });
     }, [accounts, amount, fromToken, navigate, onProgress, pair]);
 

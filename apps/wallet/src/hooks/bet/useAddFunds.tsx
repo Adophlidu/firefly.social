@@ -9,10 +9,12 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import type { Address } from 'viem';
 
+import { FundsNotArrivedError } from '#/constants/error.js';
 import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { optimisticAddBalance } from '#/helpers/polymarketBalanceCache.js';
 import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
+import { clampAmountToDelivered } from '#/helpers/transfer/clampAmountToDelivered.js';
 import type { TransferProgressReporter } from '#/helpers/transfer/progress.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useAddFundsWithPolUsdc } from '#/hooks/bet/useAddFundsWithPolUsdc.js';
@@ -35,10 +37,20 @@ interface Options {
     onSettled?: () => void;
     /** Where success lands; the bet deposit flow keeps its default /bet. */
     successPath?: string;
-    /** Leg B of a composite skips its success toast and navigation — the executor owns both. */
-    compositeLegB?: boolean;
+    /**
+     * The caller awaits the mutation and owns what follows a success (the toast and where it lands),
+     * as the Transfer executor does; the hook still refreshes the balances and reports its failure.
+     */
+    settledByCaller?: boolean;
     /** The Transfer page reports each phase on its own toast; without it the hook toasts as before. */
     onProgress?: TransferProgressReporter;
+}
+
+interface AddFundsVariables {
+    /** Deposit this amount instead of the rendered one: a Transfer leg spends the amount it is called with. */
+    amount?: string;
+    /** Composite leg B: the EOA's balance of the deposit token before leg A ran. */
+    baseline?: bigint;
 }
 
 export function useAddFunds(options: Options) {
@@ -47,7 +59,7 @@ export function useAddFunds(options: Options) {
     const { evmAddress, solanaAddress, isPrivyReady } = useEmbeddedWalletAddresses();
     const [, addFundsWithPolUsdc] = useAddFundsWithPolUsdc(options);
 
-    const { depositToken, polymarketAddress, amount, toastId, onSettled, successPath, compositeLegB, onProgress } =
+    const { depositToken, polymarketAddress, amount, toastId, onSettled, successPath, settledByCaller, onProgress } =
         options;
     const walletAddress = !depositToken ? null : isSolanaChain(depositToken.chainId) ? solanaAddress : evmAddress;
     const { execute: addFundsWithSwap } = useSwapExecuteCore({
@@ -73,8 +85,9 @@ export function useAddFunds(options: Options) {
     });
 
     return useMutation({
-        mutationFn: () =>
+        mutationFn: (variables: AddFundsVariables | void) =>
             withSkipPinCodeCheck(async () => {
+                let spendAmount = variables?.amount ?? amount;
                 store.set(showEmbeddedWalletUIAtom, false);
 
                 if (!walletAddress || !isPrivyReady) {
@@ -87,20 +100,35 @@ export function useAddFunds(options: Options) {
                     throw new Error('Polymarket address not ready');
                 }
 
+                // A composite's leg A delivers the typed amount minus the bridge fee, so leg B
+                // deposits what actually arrived: the typed amount would overdraw the EOA and
+                // fail the swap, stranding the funds in the Tokens account (FW-8277).
+                if (variables?.baseline !== undefined) {
+                    onProgress?.('checking-delivery');
+                    spendAmount = await clampAmountToDelivered({
+                        walletAddress,
+                        tokenAddress: depositToken.address,
+                        chainId: depositToken.chainId,
+                        decimals: depositToken.decimals,
+                        amount: spendAmount,
+                        baseline: variables.baseline,
+                    });
+                }
+
                 if (
                     depositToken.chainId === pusdTokenFallback.chainId &&
                     isNativeTokenOrSameAddress(depositToken.address, pusdTokenFallback.address)
                 ) {
-                    await addFundsWithPolUsdc();
+                    await addFundsWithPolUsdc(spendAmount);
                 } else {
-                    await addFundsWithSwap();
+                    await addFundsWithSwap({ fromAmount: spendAmount });
                 }
 
-                return polymarketAddress as Address;
+                return { proxyAddress: polymarketAddress as Address, spentAmount: spendAmount };
             }),
-        async onSuccess(proxyAddress) {
+        async onSuccess({ proxyAddress, spentAmount }) {
             store.set(showEmbeddedWalletUIAtom, true);
-            optimisticAddBalance(queryClient, proxyAddress, multipliedBy(amount, depositToken?.price ?? 0));
+            optimisticAddBalance(queryClient, proxyAddress, multipliedBy(spentAmount, depositToken?.price ?? 0));
             onProgress?.('settling');
 
             try {
@@ -143,14 +171,17 @@ export function useAddFunds(options: Options) {
                     type: 'all',
                 }),
             ]);
+            // A caller that settles the deposit keeps its toast for what it does next.
+            if (settledByCaller) return;
             closeSnackbar(toastId);
-            if (compositeLegB) return;
             enqueueSuccessMessage(<Trans>Your funds are now in your predict wallet.</Trans>);
             navigate({ to: successPath ?? '/bet' });
         },
         onError(error: unknown) {
             store.set(showEmbeddedWalletUIAtom, true);
             closeSnackbar(toastId);
+            // Nothing arrived to deposit yet: the caller says the withdrawal is late, which is not a failure.
+            if (FundsNotArrivedError.is(error)) return;
             const { message: userHint, details } = getUserFacingErrorMessage(error);
             enqueueErrorMessage(<Trans>Failed to add funds.</Trans>, { description: userHint || details });
         },

@@ -1,4 +1,5 @@
 import { type PerpsAddress, usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
@@ -9,11 +10,9 @@ import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/hel
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { extractPerpsWithdrawFeeUsd } from '#/helpers/perpsWithdrawFee.js';
 import { ARBITRUM_USDC_TRANSFER_TOKEN } from '#/helpers/transfer/accounts/perps.js';
-import { isCompositeTransferLeg } from '#/helpers/transfer/accounts/registry.js';
 import type { TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
-import { readTokenBalance } from '#/helpers/transfer/clampAmountToDelivered.js';
+import { readEoaFundingBalance } from '#/helpers/transfer/readEoaFundingBalance.js';
 import { resolveEoaDepositToken } from '#/helpers/transfer/resolveEoaDepositToken.js';
-import { runFundHookLeg } from '#/helpers/transfer/runFundHookLeg.js';
 import { useDepositToHyperliquid } from '#/hooks/perps/useDepositToHyperliquid.js';
 import { usePerpsWithdraw } from '#/hooks/perps/usePerpsWithdraw.js';
 import type { TransferAccountView, TransferLegsContext, TransferViewContext } from '#/hooks/transfer/accounts/types.js';
@@ -80,55 +79,50 @@ export function usePerpsTransferLegs({
     amount,
     fromToken,
     toastId,
-    successPath,
     onProgress,
 }: TransferLegsContext): TransferAccountLegs {
     const depositToHyperliquid = useDepositToHyperliquid({
         depositToken: resolveEoaDepositToken(pair, fromToken),
         amount,
         toastId,
-        successPath,
-        // In a composite the executor owns the outcome: leg B stays quiet on success.
-        compositeLegB: isCompositeTransferLeg(pair.from, pair.to),
+        settledByCaller: true,
         onProgress,
     });
     const perpsWithdraw = usePerpsWithdraw();
     const { evmAddress } = useEmbeddedWalletAddresses();
 
     return {
-        withdrawToEoa: async ({ amount: usd, destination = ARBITRUM_USDC_TRANSFER_TOKEN, role }) => {
+        withdrawToEoa: async ({ amount: usd, destination = ARBITRUM_USDC_TRANSFER_TOKEN }) => {
             try {
                 const status = await perpsWithdraw.mutateAsync({
                     amount: usd,
                     destinationChainId: destination.chainId,
                     destinationCurrency: destination.address,
                     onProgress,
-                    // The executor goes home once the leg settles, delayed or not.
+                    // The caller goes home once the leg settles, delayed or not.
                     onDelayed: () => {
                         enqueueSuccessMessage(<Trans>Your withdrawal is arriving later than usual.</Trans>);
                     },
                 });
-                // Leg A of a composite leaves the toast to the executor, which moves it on to the deposit.
-                if (role === 'single') closeSnackbar(toastId);
                 return { status: status.status === 'delayed' ? 'delayed' : 'success' };
             } catch (error) {
-                // Leg A of a composite reports its own failure too: no money moved.
                 closeSnackbar(toastId);
                 const { message: userHint, details } = getUserFacingErrorMessage(error);
                 enqueueErrorMessage(<Trans>Withdrawal failed.</Trans>, { description: userHint || details });
                 throw error;
             }
         },
-        depositFromEoa: ({ role, onSuccess, baseline }) =>
-            runFundHookLeg(depositToHyperliquid, role, onSuccess, baseline === undefined ? undefined : { baseline }),
-        readDepositBaseline: async () => {
-            if (!evmAddress) throw new Error('Wallet not ready');
-            return readTokenBalance({
-                walletAddress: evmAddress,
-                tokenAddress: ARBITRUM_USDC_ADDRESS,
-                chainId: ARBITRUM_CHAIN_ID,
+        depositFromEoa: async ({ amount: spend, baseline }) => {
+            await depositToHyperliquid.mutateAsync({
+                amount: spend,
+                ...(baseline === undefined ? {} : { baseline }),
             });
+            return {
+                status: 'success',
+                successMessage: t`Transfer submitted. Funds will appear on Hyperliquid shortly.`,
+            };
         },
+        readDepositBaseline: () => readEoaFundingBalance(evmAddress, ARBITRUM_USDC_TRANSFER_TOKEN),
         isPending: depositToHyperliquid.isPending || perpsWithdraw.isPending,
     };
 }

@@ -4,6 +4,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions/createWagmiPublicClient';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils/resolvePublicRpcUrl';
 import { Trans } from '@lingui/react/macro';
+import { useCallback, useRef } from 'react';
 import { type Address, encodeFunctionData, erc20Abi, type Hash, parseUnits } from 'viem';
 import { useConfig } from 'wagmi';
 import { simulateContract, waitForTransactionReceipt, writeContract } from 'wagmi/actions';
@@ -33,7 +34,11 @@ export function useAddFundsWithPolUsdc({ depositToken, polymarketAddress, amount
     const { address: embeddedAddress } = useEmbeddedEvmWalletContext();
     const config = useConfig();
 
-    return useAsyncFn(async () => {
+    // Read synchronously when a run starts, so each call may send its own amount (a Transfer leg
+    // spends the amount it is called with); left out, the rendered `amount`.
+    const amountOverrideRef = useRef<string | undefined>(undefined);
+    const [state, run] = useAsyncFn(async () => {
+        const amountToSend = amountOverrideRef.current ?? amount;
         if (!embeddedAddress) {
             throw new Error('Embedded wallet not ready');
         }
@@ -45,7 +50,7 @@ export function useAddFundsWithPolUsdc({ depositToken, polymarketAddress, amount
         }
 
         await queryClient.cancelQueries(getPolymarketAccountQueryOptions());
-        const parsedValue = parseUnits(amount, depositToken.decimals);
+        const parsedValue = parseUnits(amountToSend, depositToken.decimals);
         const connector = await resolveEvmConnector(embeddedAddress, PRIVY_CONNECTOR_ID);
         if (connector) {
             await switchEvmConnectorChain(connector, depositToken.chainId);
@@ -131,4 +136,13 @@ export function useAddFundsWithPolUsdc({ depositToken, polymarketAddress, amount
         );
         return polymarketAddress as Address;
     }, [amount, depositToken, polymarketAddress, config, embeddedAddress, toastId, onProgress]);
+
+    const send = useCallback(
+        (amountOverride?: string) => {
+            amountOverrideRef.current = amountOverride;
+            return run();
+        },
+        [run],
+    );
+    return [state, send] as const;
 }

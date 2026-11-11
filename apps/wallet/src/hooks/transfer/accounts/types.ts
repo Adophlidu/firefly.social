@@ -72,10 +72,8 @@ export interface TransferExecutionContext {
 }
 
 export interface TransferLegsContext extends TransferExecutionContext {
-    /** The transfer's toast; the fund hooks update and close it. */
+    /** The caller's toast; a leg closes it only when it fails, right before it reports why. */
     toastId: string;
-    /** Where a finished transfer lands. */
-    successPath: '/';
     /** Each leg reports what it is waiting on; the Transfer executor shows it on the toast (Send keeps its own). */
     onProgress?: TransferProgressReporter;
 }

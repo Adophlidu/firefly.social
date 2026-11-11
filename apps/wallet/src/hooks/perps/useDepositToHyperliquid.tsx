@@ -5,10 +5,9 @@ import { isLessThan } from '@dimensiondev/web3/numbers';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from '@tanstack/react-router';
 
 import { useComeback } from '#/components/useComeback.js';
-import { BelowMinimumDepositError } from '#/constants/error.js';
+import { BelowMinimumDepositError, FundsNotArrivedError } from '#/constants/error.js';
 import {
     ARBITRUM_CHAIN_ID,
     ARBITRUM_USDC_ADDRESS,
@@ -42,16 +41,20 @@ interface Options {
     amount: string;
     toastId: string;
     onSettled?: () => void;
-    /** When set, skip the perps-deposit close/comeback and land here instead (Transfer page). */
-    successPath?: string;
-    /** Leg B of a composite skips its success toast and navigation — the executor owns both. */
-    compositeLegB?: boolean;
+    /**
+     * The caller awaits the mutation and owns what follows a success (the toast and where it lands),
+     * as the Transfer executor does: the perps-deposit close/comeback is skipped. The hook still
+     * refreshes the balances, tells the host and reports its failure.
+     */
+    settledByCaller?: boolean;
     /** The Transfer page reports each phase on its own toast; without it the hook toasts as before. */
     onProgress?: TransferProgressReporter;
 }
 
 interface DepositVariables {
-    /** Composite leg B: the EOA's Arbitrum USDC balance before leg A ran. */
+    /** Deposit this amount instead of the rendered one: a Transfer leg spends the amount it is called with. */
+    amount?: string;
+    /** Composite leg B: the EOA's Arbitrum USDC balance before leg A ran; given one, only what arrived since is spent. */
     baseline?: bigint;
 }
 
@@ -60,12 +63,10 @@ export function useDepositToHyperliquid({
     amount,
     toastId,
     onSettled,
-    successPath,
-    compositeLegB,
+    settledByCaller,
     onProgress,
 }: Options) {
     const comeback = useComeback('/perps');
-    const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { evmAddress, solanaAddress, isPrivyReady } = useEmbeddedWalletAddresses();
     const { mutateAsync: transferArbUsdc } = useDepositArbitrumUsdcToHyperliquid({ toastId, onProgress });
@@ -100,6 +101,7 @@ export function useDepositToHyperliquid({
     return useMutation({
         mutationFn: (variables: DepositVariables | void) =>
             withSkipPinCodeCheck(async () => {
+                const typedAmount = variables?.amount ?? amount;
                 store.set(showEmbeddedWalletUIAtom, false);
 
                 if (!walletAddress || !isPrivyReady) {
@@ -110,19 +112,21 @@ export function useDepositToHyperliquid({
                 }
 
                 if (isSameToken) {
-                    if (compositeLegB) onProgress?.('checking-delivery');
+                    const baseline = variables?.baseline;
+                    if (baseline !== undefined) onProgress?.('checking-delivery');
                     // A composite's leg A delivers the typed amount minus the bridge fee,
                     // so leg B deposits what actually arrived, not what was typed (FW-8277).
-                    const spendAmount = compositeLegB
-                        ? await clampAmountToDelivered({
-                              walletAddress,
-                              tokenAddress: ARBITRUM_USDC_ADDRESS,
-                              chainId: ARBITRUM_CHAIN_ID,
-                              decimals: ARBITRUM_USDC_DECIMALS,
-                              amount,
-                              baseline: variables?.baseline,
-                          })
-                        : amount;
+                    const spendAmount =
+                        baseline !== undefined
+                            ? await clampAmountToDelivered({
+                                  walletAddress,
+                                  tokenAddress: ARBITRUM_USDC_ADDRESS,
+                                  chainId: ARBITRUM_CHAIN_ID,
+                                  decimals: ARBITRUM_USDC_DECIMALS,
+                                  amount: typedAmount,
+                                  baseline,
+                              })
+                            : typedAmount;
                     // Hyperliquid never credits a transfer below its deposit floor, so this is the
                     // last check before the funds are gone. Every caller lands here: a bridge fee
                     // can shrink a composite's leg (FW-8277), and a USD minimum lets through less
@@ -132,7 +136,7 @@ export function useDepositToHyperliquid({
                     }
                     await transferArbUsdc(spendAmount);
                 } else {
-                    await depositWithSwap();
+                    await depositWithSwap({ fromAmount: typedAmount });
                 }
             }),
         async onSuccess() {
@@ -144,9 +148,10 @@ export function useDepositToHyperliquid({
                 invalidatePerpsQueries(queryClient, { includeTokenBalance: true }),
                 queryClient.invalidateQueries({ queryKey: ['multi-chain-token'] }),
             ]);
-            closeSnackbar(toastId);
+            // A caller that settles the deposit keeps its toast for what it does next.
+            if (!settledByCaller) closeSnackbar(toastId);
             // Started from the order form: stay open so comeback lands on the restored form (#11604).
-            const returnsToOrderForm = !successPath && markPerpsOrderDraftDeposited();
+            const returnsToOrderForm = !settledByCaller && markPerpsOrderDraftDeposited();
             if (returnsToOrderForm) {
                 capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_DEPOSIT_GATE_SUCCESS, {
                     firefly_wallet_address: evmAddress ?? undefined,
@@ -154,13 +159,7 @@ export function useDepositToHyperliquid({
                 });
             }
             await publishPerpsMutation('deposit', 'success', { keepWalletOpen: returnsToOrderForm });
-            if (successPath) {
-                if (!compositeLegB) {
-                    enqueueSuccessMessage(<Trans>Transfer submitted. Funds will appear on Hyperliquid shortly.</Trans>);
-                    navigate({ to: successPath });
-                }
-                return;
-            }
+            if (settledByCaller) return;
             const didCloseWallet = !returnsToOrderForm && (await closeFireflyWallet());
             // In the iframe the host announces the deposit it was told about above.
             if (!didCloseWallet && !(returnsToOrderForm && isRunningInIframe())) {
@@ -171,9 +170,11 @@ export function useDepositToHyperliquid({
         onError(error: unknown) {
             store.set(showEmbeddedWalletUIAtom, true);
             closeSnackbar(toastId);
+            publishPerpsMutation('deposit', 'failed');
+            // Nothing arrived to deposit yet: the caller says the withdrawal is late, which is not a failure.
+            if (FundsNotArrivedError.is(error)) return;
             const { message: userHint, details } = getUserFacingErrorMessage(error);
             enqueueErrorMessage(<Trans>Deposit failed.</Trans>, { description: userHint || details });
-            publishPerpsMutation('deposit', 'failed');
         },
         onSettled,
     });

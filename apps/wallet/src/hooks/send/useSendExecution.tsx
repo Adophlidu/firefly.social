@@ -58,9 +58,8 @@ async function readSolanaTokenBalance({
 /**
  * Executes a Send out of the Predictions/Perps account (FW-8185 §4) through
  * `runSendLegs`: withdraw-to-EOA on the account's existing transfer legs, then
- * the shared on-chain transfer to the recipient. The legs hooks mount with a
- * synthetic composite pair (the other non-hub account on the To side) purely so
- * leg A runs quiet — the executor owns the toasts, telemetry, recents and
+ * the shared on-chain transfer to the recipient. The legs leave a success to
+ * their caller, so this executor owns the toasts, telemetry, recents and
  * navigation. A leg-B failure never reaches `/send/failed`: its retry would
  * double-withdraw, and the funds are already safe in the EOA.
  */
@@ -86,13 +85,11 @@ export function useSendExecution({
     const legsContext = {
         amount,
         fromToken: null,
-        // Only the To side of the synthetic pair matters: it must be a non-hub
-        // account for the legs hooks to treat leg A as a composite's quiet leg.
-        pair: { from: account, to: account === 'perps' ? ('predictions' as const) : ('perps' as const) },
+        // Only the withdraw leg runs, and it lands in the Tokens account.
+        pair: { from: account, to: 'tokens' as const },
         polymarketTarget: account === 'predictions' ? toPolymarketTarget(token) : null,
         proxyAddress: polymarketAccount?.proxyAddress,
         toastId: TOAST_ID,
-        successPath: '/',
     } satisfies TransferLegsContext;
     const predictionsLegs = usePredictionsTransferLegs(legsContext);
     const perpsLegs = usePerpsTransferLegs(legsContext);

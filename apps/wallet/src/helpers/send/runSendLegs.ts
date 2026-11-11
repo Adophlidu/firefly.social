@@ -19,7 +19,7 @@ export type SendRunOutcome =
 interface RunSendLegsArgs {
     /** The account the send withdraws from. */
     from: Exclude<PortfolioAccount, 'tokens'>;
-    /** The account's transfer legs; `withdrawToEoa` runs as quiet leg A. */
+    /** The account's transfer legs; `withdrawToEoa` is leg A. */
     legs: Pick<TransferAccountLegs, 'withdrawToEoa'>;
     /** Leg A: the USD amount out of the account, delivered as `destination`. */
     withdraw: { amount: string; destination: TransferTokenRef };
@@ -40,7 +40,7 @@ interface RunSendLegsArgs {
 
 /**
  * Runs a Send out of the Predictions/Perps account to an arbitrary recipient as the transfer
- * executor's composite, on the send side: withdraw-to-EOA (leg A, quiet) then on-chain transfer
+ * executor's composite, on the send side: withdraw-to-EOA (leg A) then on-chain transfer
  * to the recipient (leg B). The backend's withdraw endpoints only deliver to the user's own
  * wallet, so the two legs together are the whole send. Pure orchestration: no React, no toasts;
  * it never rejects.
@@ -67,7 +67,7 @@ export async function runSendLegs({
     let legA: LegResult;
     try {
         if (!legs.withdrawToEoa) throw new Error(`The ${from} account cannot withdraw`);
-        legA = await legs.withdrawToEoa({ ...withdraw, role: 'composite-a' });
+        legA = await legs.withdrawToEoa(withdraw);
     } catch (error) {
         return { kind: 'failed', error };
     }

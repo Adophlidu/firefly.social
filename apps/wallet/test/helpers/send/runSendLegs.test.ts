@@ -29,7 +29,7 @@ beforeEach(() => {
 });
 
 describe('runSendLegs', () => {
-    it('withdraws as quiet leg A, then sends what actually arrived', async () => {
+    it('withdraws as leg A, then sends what actually arrived', async () => {
         // The EOA already held 1 USDC before the send; the withdraw delivers 9.94 of a typed 10.
         readContract.mockResolvedValueOnce(1_000_000n).mockResolvedValueOnce(10_940_000n);
         const account = legs();
@@ -47,7 +47,6 @@ describe('runSendLegs', () => {
         expect(account.withdrawToEoa).toHaveBeenCalledWith({
             amount: '10',
             destination: DESTINATION,
-            role: 'composite-a',
         });
         expect(transferOnChain).toHaveBeenCalledWith('9.94');
         // The baseline read runs before the withdraw: once the withdraw settles, its
