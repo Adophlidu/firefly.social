@@ -92,6 +92,9 @@ const SCHEME_PATTERN = /^[a-z][a-z0-9+.-]*:/i;
 // custom app schemes) goes through the same leave-site confirmation as an unknown http host.
 const TRUSTED_NON_HTTP_SCHEMES = ['mailto:', 'tel:'];
 
+// Any trusted host works as the base; only where a relative reference ends up matters.
+const RELATIVE_BASE = 'https://firefly.social';
+
 // The URL parser drops leading/trailing C0 controls and spaces, and tab/newline anywhere, so
 // ` javascript:` and `java\tscript:` must be recognised as schemes too.
 function stripUrlControls(href: string) {
@@ -116,14 +119,15 @@ export function isTrustedUrl(href: LinkProps['href']) {
 
     const url = stripUrlControls(href);
 
-    // protocol-relative URLs (`//host/path`) inherit the page scheme but point at another host
-    if (url.startsWith('//')) {
-        const parsed = parseUrl(`https:${url}`, { autoFixProtocol: false });
-        return parsed ? isTrustedHost(parsed.host) : false;
-    }
-
     const scheme = url.match(SCHEME_PATTERN)?.[0].toLowerCase();
-    if (!scheme) return true;
+    if (!scheme) {
+        // Resolve like the browser does: `//host`, `/\host` and `\\host` all leave our origin.
+        try {
+            return isTrustedHost(new URL(url, RELATIVE_BASE).host);
+        } catch {
+            return false;
+        }
+    }
     if (TRUSTED_NON_HTTP_SCHEMES.includes(scheme)) return true;
     if (scheme !== 'http:' && scheme !== 'https:') return false;
 

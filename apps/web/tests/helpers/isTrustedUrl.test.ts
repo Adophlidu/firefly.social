@@ -49,6 +49,13 @@ describe('isTrustedUrl', () => {
         expect(isTrustedUrl('//evil.com/post/1')).toBe(false);
     });
 
+    test('treats backslash variants of protocol-relative URLs as external', () => {
+        expect(isTrustedUrl('/\\evil.com/post/1')).toBe(false);
+        expect(isTrustedUrl('\\\\evil.com/post/1')).toBe(false);
+        expect(isTrustedUrl('\\/evil.com')).toBe(false);
+        expect(isTrustedUrl('/\\firefly.social/post/1')).toBe(true);
+    });
+
     test('does not trust an http URL with a userinfo lookalike host', () => {
         expect(isTrustedUrl('https://firefly.social@evil.com/')).toBe(false);
     });
