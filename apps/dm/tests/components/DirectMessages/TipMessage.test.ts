@@ -49,8 +49,9 @@ describe('TipMessage', () => {
 
         expect(useDmInteractiveActionMock).toHaveBeenCalledWith('0xviewer', undefined);
         expect(screen.getByText('Sending')).toBeTruthy();
-        expect(screen.getByText('$1')).toBeTruthy();
-        expect(screen.getByText('1 $GHO')).toBeTruthy();
+        expect(screen.getByText('1')).toBeTruthy();
+        expect(screen.getByText('GHO')).toBeTruthy();
+        expect(screen.queryByText(/\$/)).toBeNull();
         expect(screen.getByText('Processing')).toBeTruthy();
     });
 
@@ -85,8 +86,9 @@ describe('TipMessage', () => {
         render(createElement(TipMessage, { account: '0xviewer', interactiveActionId: 'tip-1', isSelf: false }));
 
         expect(screen.getByText('Requested')).toBeTruthy();
-        expect(screen.getByText('$1')).toBeTruthy();
-        expect(screen.getByText('1 $GHO')).toBeTruthy();
+        expect(screen.getByText('1')).toBeTruthy();
+        expect(screen.getByText('GHO')).toBeTruthy();
+        expect(screen.queryByText(/\$/)).toBeNull();
         expect(screen.getByText('Pending')).toBeTruthy();
         expect(screen.queryByRole('button')).toBeNull();
     });

@@ -104,11 +104,11 @@ export const TipMessage = memo(function TipMessage({
                                         'text-second': isInactive,
                                     })}
                                 >
-                                    {!isSelf && isCompleted ? '+' : ''}${formatAmount(amount)}
+                                    {!isSelf && isCompleted ? '+' : ''}
+                                    {formatAmount(amount)}
                                 </p>
-                                <p className="mt-2 max-w-full truncate text-sm font-medium text-second">
-                                    {formatAmount(amount)} ${symbol}
-                                </p>
+                                {/* A token amount, not dollars: always name the token. */}
+                                <p className="mt-2 max-w-full truncate text-sm font-medium text-second">{symbol}</p>
                             </>
                         ) : (
                             <p className="text-center text-sm font-semibold text-second">
