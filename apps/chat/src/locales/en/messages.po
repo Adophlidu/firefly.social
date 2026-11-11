@@ -251,6 +251,9 @@ msgstr "Get Tweet"
 msgid "Couldn’t load this market"
 msgstr "Couldn’t load this market"
 
+msgid "{formatted} raw units"
+msgstr "{formatted} raw units"
+
 msgid "Lending protocols on Base ranked by TVL."
 msgstr "Lending protocols on Base ranked by TVL."
 
@@ -313,6 +316,9 @@ msgstr "What the 2016 attack that split Ethereum actually did."
 
 msgid "Remove quote"
 msgstr "Remove quote"
+
+msgid "raw units"
+msgstr "raw units"
 
 msgid "RootData Hot People"
 msgstr "RootData Hot People"
@@ -818,6 +824,9 @@ msgstr "Needs your approval"
 
 msgid "Thought"
 msgstr "Thought"
+
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
 
 msgid "Protocols on BSC that were exploited recently."
 msgstr "Protocols on BSC that were exploited recently."

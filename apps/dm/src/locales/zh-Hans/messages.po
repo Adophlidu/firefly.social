@@ -190,6 +190,9 @@ msgstr "获取推文"
 msgid "Couldn’t load this market"
 msgstr "无法加载此市场"
 
+msgid "{formatted} raw units"
+msgstr "{formatted}（原始单位）"
+
 msgid "No unread messages"
 msgstr "暂无未读消息"
 
@@ -237,6 +240,9 @@ msgstr "收起"
 
 msgid "Remove quote"
 msgstr "移除引用"
+
+msgid "raw units"
+msgstr "原始单位"
 
 msgid "RootData Hot People"
 msgstr "RootData 热门人物"
@@ -663,6 +669,9 @@ msgstr "需要你的批准"
 
 msgid "Thought"
 msgstr "思考过程"
+
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "无法确定该代币的小数位数，因此金额以原始单位（合约计数的最小单位）显示。请勿将其当作整枚代币的数量。"
 
 msgid "Show conversations"
 msgstr "显示会话列表"

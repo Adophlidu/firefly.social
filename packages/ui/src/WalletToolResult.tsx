@@ -42,6 +42,10 @@ function isAmountRow(label: string): boolean {
     return label === 'Value' || label === 'Amount';
 }
 
+function isFullAddressRow(label: string): boolean {
+    return label === t`Spender` || label === t`Recipient`;
+}
+
 function isChainRow(label: string): boolean {
     return label === 'Chain';
 }
@@ -357,7 +361,11 @@ export const WalletToolResult = memo(function WalletToolResult({
                                                 alt="Ethereum"
                                             />
                                         ) : null}
-                                        <span className="truncate">{row.value}</span>
+                                        <span
+                                            className={isFullAddressRow(row.label) ? 'break-all font-mono' : 'truncate'}
+                                        >
+                                            {row.value}
+                                        </span>
                                     </dd>
                                 </div>
                             ))}

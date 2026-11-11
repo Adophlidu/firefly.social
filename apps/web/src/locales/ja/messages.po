@@ -901,6 +901,9 @@ msgstr "プロフィールに表示されます。20文字以内。"
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "投稿に失敗した部分を下書きに保存して、後から送信できます。"
 
+msgid "{formatted} raw units"
+msgstr "{formatted}（最小単位）"
+
 msgid "Failed to add wallet"
 msgstr "ウォレットの追加に失敗しました"
 
@@ -1160,6 +1163,9 @@ msgstr "引用を削除"
 #. placeholder {1}: getProfileDisplayHandle(account.profile)
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "{0} アカウント <0>@{1}</0> で別の Firefly アカウントにログインしようとしています。続行すると現在の Firefly アカウントが <1>ログアウト</1> されます。"
+
+msgid "raw units"
+msgstr "最小単位"
 
 msgid "Positions liquidated: {coins} ({margin})."
 msgstr "ポジションが強制決済されました：{coins}（{margin}）。"
@@ -3110,6 +3116,9 @@ msgstr "確率チャート"
 
 msgid "Translated from {contentLanguage}"
 msgstr "{contentLanguage} から翻訳"
+
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "このトークンの小数点以下の桁数が不明なため、金額は最小単位（コントラクトが数える最小の単位）で表示しています。トークン単位の金額として読まないでください。"
 
 msgid "Post with image"
 msgstr "画像付きで投稿"

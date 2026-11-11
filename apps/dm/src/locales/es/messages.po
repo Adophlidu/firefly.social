@@ -194,6 +194,9 @@ msgstr "Obtener tweet"
 msgid "Couldn’t load this market"
 msgstr "No se pudo cargar este mercado"
 
+msgid "{formatted} raw units"
+msgstr "{formatted} unidades base"
+
 msgid "No unread messages"
 msgstr "No hay mensajes sin leer"
 
@@ -241,6 +244,9 @@ msgstr "Mostrar menos"
 
 msgid "Remove quote"
 msgstr "Quitar cita"
+
+msgid "raw units"
+msgstr "unidades base"
 
 msgid "RootData Hot People"
 msgstr "Personas destacadas de RootData"
@@ -668,6 +674,9 @@ msgstr "Requiere tu aprobación"
 
 msgid "Thought"
 msgstr "Pensamiento"
+
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "Se desconocen los decimales del token, así que la cantidad se muestra en unidades base (la unidad más pequeña que cuenta el contrato). No la leas como una cantidad de tokens enteros."
 
 msgid "Show conversations"
 msgstr "Mostrar conversaciones"

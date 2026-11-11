@@ -908,6 +908,9 @@ msgstr "Se muestra en tu perfil. Hasta 20 caracteres."
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "Puedes guardar las partes fallidas de las publicaciones y enviarlas más tarde desde tus Borradores."
 
+msgid "{formatted} raw units"
+msgstr "{formatted} unidades base"
+
 msgid "Failed to add wallet"
 msgstr "No se pudo agregar el monedero"
 
@@ -1168,6 +1171,9 @@ msgstr "Quitar cita"
 #. placeholder {1}: getProfileDisplayHandle(account.profile)
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "Está iniciando sesión en una cuenta diferente de Firefly con la cuenta {0} <0>@{1}</0>. Continuar <1>cerrará la sesión</1> de su cuenta actual de Firefly."
+
+msgid "raw units"
+msgstr "unidades base"
 
 msgid "Positions liquidated: {coins} ({margin})."
 msgstr "Posiciones liquidadas: {coins} ({margin})."
@@ -3126,6 +3132,9 @@ msgstr "Gráfico de probabilidad"
 
 msgid "Translated from {contentLanguage}"
 msgstr "Traducido de {contentLanguage}"
+
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "Se desconocen los decimales del token, así que la cantidad se muestra en unidades base (la unidad más pequeña que cuenta el contrato). No la leas como una cantidad de tokens enteros."
 
 msgid "Post with image"
 msgstr "Publicar con imagen"

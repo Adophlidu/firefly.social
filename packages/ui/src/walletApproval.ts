@@ -76,7 +76,8 @@ export interface WalletTokenInfo {
     address?: string;
     symbol: string;
     name?: string;
-    decimals: number;
+    /** Undefined until resolved; the amount is then shown in raw units. */
+    decimals?: number;
     logoUrl?: string;
     named: boolean;
 }
@@ -192,61 +193,62 @@ interface KnownToken {
     decimals: number;
 }
 
-/** Common ERC-20s so approval copy can show 1 USDC instead of 1000000 units. */
-const WELL_KNOWN_TOKENS: Record<string, KnownToken> = {
-    '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48': { symbol: 'USDC', name: 'USD Coin', decimals: 6 },
-    '0xdac17f958d2ee523a2206206994597c13d831ec7': { symbol: 'USDT', name: 'Tether USD', decimals: 6 },
-    '0x6b175474e89094c44da98b954eedeac495271d0f': { symbol: 'DAI', name: 'Dai Stablecoin', decimals: 18 },
-    '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2': { symbol: 'WETH', name: 'Wrapped Ether', decimals: 18 },
-};
+const USDC: KnownToken = { symbol: 'USDC', name: 'USD Coin', decimals: 6 };
+const USDT: KnownToken = { symbol: 'USDT', name: 'Tether USD', decimals: 6 };
+const WETH: KnownToken = { symbol: 'WETH', name: 'Wrapped Ether', decimals: 18 };
 
-function parseDecimals(value: unknown): number | undefined {
-    if (typeof value === 'number' && Number.isFinite(value) && value >= 0) return value;
-    if (typeof value === 'string' && value.trim()) {
-        const parsed = Number.parseInt(value, 10);
-        if (Number.isFinite(parsed) && parsed >= 0) return parsed;
-    }
-    return undefined;
-}
+/**
+ * Common ERC-20s keyed by `chainId:address`, so approval copy can show 1 USDC
+ * instead of 1000000 units. The same symbol has different decimals per chain
+ * (USDC is 18 on BNB Chain), so an address never matches across chains.
+ */
+const WELL_KNOWN_TOKENS: Record<string, KnownToken> = {
+    '1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48': USDC,
+    '1:0xdac17f958d2ee523a2206206994597c13d831ec7': USDT,
+    '1:0x6b175474e89094c44da98b954eedeac495271d0f': { symbol: 'DAI', name: 'Dai Stablecoin', decimals: 18 },
+    '1:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2': WETH,
+    '10:0x0b2c639c533813f4aa9d7837caf62653d097ff85': USDC,
+    '10:0x94b008aa00579c1307b0ef2c499ad98a8ce58e58': USDT,
+    '10:0x4200000000000000000000000000000000000006': WETH,
+    '56:0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d': { ...USDC, decimals: 18 },
+    '56:0x55d398326f99059ff775485246999027b3197955': { ...USDT, decimals: 18 },
+    '137:0x3c499c542cef5e3811e1192ce70d8cc03d5c3359': USDC,
+    '137:0xc2132d05d31c914a87c6611c10748aeb04b58e8f': USDT,
+    '8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913': USDC,
+    '8453:0x4200000000000000000000000000000000000006': WETH,
+    '42161:0xaf88d065e77c8cc2239327c5edb3a432268e5831': USDC,
+    '42161:0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9': USDT,
+    '42161:0x82af49447d8a07e3bd95bd0d56f35241523fbab1': WETH,
+    '43114:0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e': USDC,
+    '59144:0x176211869ca2b568f2a7d4ee941e073a821ee1ff': USDC,
+};
 
 function stampTokenLogoUrl(chainId: number | undefined, address: string | undefined): string | undefined {
     if (typeof chainId !== 'number' || !address) return undefined;
     return `https://stamp.firefly.land/logo/${chainId}/${address}`;
 }
 
-function resolveToken(
-    input: Record<string, unknown>,
-    tokenAddress: string | undefined,
-    chainId: number | undefined,
-): WalletTokenInfo {
-    const nested = asRecord(input.token);
-    const symbol =
-        (typeof input.symbol === 'string' && input.symbol) ||
-        (typeof input.token_symbol === 'string' && input.token_symbol) ||
-        (typeof nested.symbol === 'string' && nested.symbol) ||
-        undefined;
-    const name =
-        (typeof input.name === 'string' && input.name) ||
-        (typeof input.token_name === 'string' && input.token_name) ||
-        (typeof nested.name === 'string' && nested.name) ||
-        undefined;
-    const logoUrl =
-        (typeof input.logo_url === 'string' && input.logo_url) ||
-        (typeof nested.logo_url === 'string' && nested.logo_url) ||
-        (typeof nested.logo === 'string' && nested.logo) ||
-        undefined;
-    const decimals =
-        parseDecimals(input.decimals) ?? parseDecimals(input.token_decimals) ?? parseDecimals(nested.decimals);
-    const known = tokenAddress ? WELL_KNOWN_TOKENS[tokenAddress.toLowerCase()] : undefined;
-    const named = Boolean(symbol || known?.symbol);
+/**
+ * Token metadata from the built-in list only. Symbol, name, decimals and logo
+ * in the tool input are written by the model and never trusted.
+ */
+function resolveToken(tokenAddress: string | undefined, chainId: number | undefined): WalletTokenInfo {
+    const known =
+        tokenAddress && chainId !== undefined
+            ? WELL_KNOWN_TOKENS[`${chainId}:${tokenAddress.toLowerCase()}`]
+            : undefined;
     return {
         address: tokenAddress,
-        symbol: symbol || known?.symbol || t`tokens`,
-        name: name || known?.name,
-        decimals: decimals ?? known?.decimals ?? 18,
-        logoUrl: logoUrl || stampTokenLogoUrl(chainId, tokenAddress),
-        named,
+        symbol: known?.symbol ?? t`tokens`,
+        name: known?.name,
+        decimals: known?.decimals,
+        logoUrl: stampTokenLogoUrl(chainId, tokenAddress),
+        named: Boolean(known),
     };
+}
+
+function rawUnitsWarning(): string {
+    return t`The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount.`;
 }
 
 function hexByteLength(data: string): number {
@@ -267,21 +269,27 @@ function tokenRowValue(token: WalletTokenInfo): string {
     return token.address ? shortAddress(token.address) : token.symbol;
 }
 
-function formatApproveSummary(spender: string, token: WalletTokenInfo, formatted: string, unlimited: boolean): string {
+function amountPhrase(token: WalletTokenInfo, formatted: string): string {
+    return token.decimals === undefined ? t`${formatted} raw units` : formatted;
+}
+
+function formatApproveSummary(spender: string, token: WalletTokenInfo, amount: string, unlimited: boolean): string {
     const who = shortAddress(spender);
     if (unlimited) {
         return token.named
             ? t`Approve ${who} to spend UNLIMITED ${token.symbol}`
             : t`Approve ${who} to spend an UNLIMITED amount of the token at ${shortAddress(token.address ?? '')}`;
     }
-    return token.named
+    const formatted = amountPhrase(token, amount);
+    return token.named && token.decimals !== undefined
         ? t`Approve ${who} to spend ${formatted} ${token.symbol}`
         : t`Approve ${who} to spend ${formatted} of the token at ${shortAddress(token.address ?? '')}`;
 }
 
-function formatTransferSummary(recipient: string, token: WalletTokenInfo, formatted: string): string {
+function formatTransferSummary(recipient: string, token: WalletTokenInfo, amount: string): string {
     const who = shortAddress(recipient);
-    return token.named
+    const formatted = amountPhrase(token, amount);
+    return token.named && token.decimals !== undefined
         ? t`Transfer ${formatted} ${token.symbol} to ${who}`
         : t`Transfer ${formatted} of the token at ${shortAddress(token.address ?? '')} to ${who}`;
 }
@@ -296,11 +304,8 @@ function amountDisplay(
     unlimited?: boolean;
 } {
     if (unlimited) return { formatted: t`Unlimited`, symbol: token.symbol, unlimited: true };
-    return { formatted: formatTokenAmount(BigInt(raw), token.decimals), symbol: token.symbol };
-}
-
-function formatTokenAmount(amount: bigint, decimals: number): string {
-    return formatUnits(amount.toString(), decimals);
+    if (token.decimals === undefined) return { formatted: raw, symbol: t`raw units` };
+    return { formatted: formatUnits(raw, token.decimals), symbol: token.symbol };
 }
 
 function firstLine(text: string): string {
@@ -353,7 +358,7 @@ interface ClassifiedTx {
     opaqueCalldata?: string;
 }
 
-function classifyTransaction(transaction: TransactionLike, rawInput: Record<string, unknown>): ClassifiedTx {
+function classifyTransaction(transaction: TransactionLike): ClassifiedTx {
     const warnings: string[] = [];
     const chain = transaction.chain_id === undefined ? undefined : EVM_CHAINS[transaction.chain_id];
     const chainName =
@@ -383,8 +388,9 @@ function classifyTransaction(transaction: TransactionLike, rawInput: Record<stri
     if (data.startsWith(ERC20_TRANSFER) && data.length >= 138) {
         const recipient = `0x${data.slice(34, 74)}`;
         const amount = hexToBigInt(`0x${data.slice(74, 138)}`);
-        const token = resolveToken(rawInput, transaction.to, transaction.chain_id);
+        const token = resolveToken(transaction.to, transaction.chain_id);
         const display = amountDisplay(token, amount.toString());
+        if (token.decimals === undefined) warnings.push(rawUnitsWarning());
         return {
             ...base,
             kind: 'erc20-transfer',
@@ -401,13 +407,14 @@ function classifyTransaction(transaction: TransactionLike, rawInput: Record<stri
         const spender = `0x${data.slice(34, 74)}`;
         const amount = hexToBigInt(`0x${data.slice(74, 138)}`);
         const unlimited = amount.toString() === UNLIMITED;
-        const token = resolveToken(rawInput, transaction.to, transaction.chain_id);
+        const token = resolveToken(transaction.to, transaction.chain_id);
         const display = amountDisplay(token, amount.toString(), unlimited);
         warnings.push(
             unlimited
                 ? t`This is an unlimited approval. ${shortAddress(spender)} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked.`
                 : t`This grants ${shortAddress(spender)} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked.`,
         );
+        if (!unlimited && token.decimals === undefined) warnings.push(rawUnitsWarning());
         return {
             ...base,
             kind: 'erc20-approve',
@@ -472,11 +479,12 @@ function transactionRows(
             value: tokenRowValue(classified.token),
         });
     }
+    // Full addresses: a look-alike can match the first and last four characters.
     if (classified.spender) {
-        rows.push({ label: t`Spender`, value: shortAddress(classified.spender) });
+        rows.push({ label: t`Spender`, value: classified.spender });
     }
     if (classified.recipient) {
-        rows.push({ label: t`Recipient`, value: shortAddress(classified.recipient) });
+        rows.push({ label: t`Recipient`, value: classified.recipient });
     }
     if (classified.kind === 'deploy' && classified.bytecodeBytes !== undefined) {
         rows.push({ label: t`Bytecode`, value: t`${classified.bytecodeBytes} bytes` });
@@ -531,12 +539,14 @@ export function applyWalletToken(view: WalletApprovalView, token: WalletTokenInf
         return row;
     });
 
+    const stale = nextToken.decimals === undefined ? undefined : rawUnitsWarning();
     return {
         ...view,
         token: nextToken,
         amount,
         summary,
         rows,
+        warnings: stale ? view.warnings.filter((warning) => warning !== stale) : view.warnings,
         needsToken: false,
     };
 }
@@ -626,7 +636,7 @@ export function describeWalletApproval(action: ApprovalAction | undefined): Wall
             ...(typeof input.max_fee_per_gas === 'string' ? { max_fee_per_gas: input.max_fee_per_gas } : {}),
             ...(typeof input.gasPrice === 'string' ? { gasPrice: input.gasPrice } : {}),
         };
-        const classified = classifyTransaction(transaction, input);
+        const classified = classifyTransaction(transaction);
         const gas = maxGasCost(transaction);
         const chainValue = classified.testnet
             ? t`${classified.chainName} (testnet — no real value)`
@@ -634,7 +644,7 @@ export function describeWalletApproval(action: ApprovalAction | undefined): Wall
         const needsToken =
             (classified.kind === 'erc20-approve' || classified.kind === 'erc20-transfer') &&
             Boolean(classified.token?.address) &&
-            !classified.token?.named;
+            classified.token?.decimals === undefined;
         const needsRisk = classified.kind === 'erc20-approve' || classified.kind === 'deploy';
 
         return {

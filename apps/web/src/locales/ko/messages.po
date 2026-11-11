@@ -901,6 +901,9 @@ msgstr "프로필에 표시됩니다. 최대 20자."
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "게시에 실패한 부분을 저장하고 나중에 임시 보관함에서 발송할 수 있습니다."
 
+msgid "{formatted} raw units"
+msgstr "{formatted} (최소 단위)"
+
 msgid "Failed to add wallet"
 msgstr "지갑 추가에 실패했습니다"
 
@@ -1160,6 +1163,9 @@ msgstr "인용 삭제"
 #. placeholder {1}: getProfileDisplayHandle(account.profile)
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "{0} 계정 <0>@{1}</0>을(를) 통해 다른 Firefly 계정으로 로그인하고 있습니다. 계속하면 현재 Firefly 계정에서 <1>로그아웃</1>됩니다."
+
+msgid "raw units"
+msgstr "최소 단위"
 
 msgid "Positions liquidated: {coins} ({margin})."
 msgstr "포지션 청산됨: {coins} ({margin})."
@@ -3110,6 +3116,9 @@ msgstr "확률 차트"
 
 msgid "Translated from {contentLanguage}"
 msgstr "{contentLanguage}에서 번역됨"
+
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "이 토큰의 소수 자릿수를 알 수 없어 금액을 최소 단위(컨트랙트가 세는 가장 작은 단위)로 표시합니다. 토큰 단위 금액으로 읽지 마세요."
 
 msgid "Post with image"
 msgstr "이미지와 함께 게시"

@@ -901,6 +901,9 @@ msgstr "將顯示在你的個人主頁上，最多 20 個字元。"
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "您可以保存發布失敗的貼文，稍後從草稿箱發布。"
 
+msgid "{formatted} raw units"
+msgstr "{formatted}（原始單位）"
+
 msgid "Failed to add wallet"
 msgstr "新增錢包失敗"
 
@@ -1160,6 +1163,9 @@ msgstr "移除引用"
 #. placeholder {1}: getProfileDisplayHandle(account.profile)
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "您正透過 {0} 帳戶 <0>@{1}</0> 登入其他 Firefly 帳戶。繼續操作將<1>登出</1>目前帳戶。"
+
+msgid "raw units"
+msgstr "原始單位"
 
 msgid "Positions liquidated: {coins} ({margin})."
 msgstr "倉位已強平：{coins}（{margin}）。"
@@ -3110,6 +3116,9 @@ msgstr "機率圖表"
 
 msgid "Translated from {contentLanguage}"
 msgstr "翻譯自{contentLanguage}"
+
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "無法確定該代幣的小數位數，因此金額以原始單位（合約計數的最小單位）顯示。請勿將其當作整枚代幣的數量。"
 
 msgid "Post with image"
 msgstr "帶圖片發佈"

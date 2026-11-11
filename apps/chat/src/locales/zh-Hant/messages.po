@@ -247,6 +247,9 @@ msgstr "取得推文"
 msgid "Couldn’t load this market"
 msgstr "無法載入此市場"
 
+msgid "{formatted} raw units"
+msgstr "{formatted}（原始單位）"
+
 msgid "Lending protocols on Base ranked by TVL."
 msgstr "依 TVL 排序的 Base 鏈借貸協議。"
 
@@ -309,6 +312,9 @@ msgstr "這筆 2016 年導致以太坊分叉的攻擊到底做了什麼。"
 
 msgid "Remove quote"
 msgstr "移除引用"
+
+msgid "raw units"
+msgstr "原始單位"
 
 msgid "RootData Hot People"
 msgstr "RootData 熱門人物"
@@ -813,6 +819,9 @@ msgstr "需要你的批准"
 
 msgid "Thought"
 msgstr "思考過程"
+
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "無法確定該代幣的小數位數，因此金額以原始單位（合約計數的最小單位）顯示。請勿將其當作整枚代幣的數量。"
 
 msgid "Protocols on BSC that were exploited recently."
 msgstr "BSC 上最近被攻擊的協議。"

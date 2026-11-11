@@ -190,6 +190,9 @@ msgstr "트윗 가져오기"
 msgid "Couldn’t load this market"
 msgstr "이 마켓을 불러올 수 없습니다"
 
+msgid "{formatted} raw units"
+msgstr "{formatted} (최소 단위)"
+
 msgid "No unread messages"
 msgstr "읽지 않은 메시지가 없습니다"
 
@@ -237,6 +240,9 @@ msgstr "접기"
 
 msgid "Remove quote"
 msgstr "인용 삭제"
+
+msgid "raw units"
+msgstr "최소 단위"
 
 msgid "RootData Hot People"
 msgstr "RootData 인기 인물"
@@ -663,6 +669,9 @@ msgstr "승인이 필요합니다"
 
 msgid "Thought"
 msgstr "생각"
+
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "이 토큰의 소수 자릿수를 알 수 없어 금액을 최소 단위(컨트랙트가 세는 가장 작은 단위)로 표시합니다. 토큰 단위 금액으로 읽지 마세요."
 
 msgid "Show conversations"
 msgstr "대화 표시"

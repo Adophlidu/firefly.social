@@ -907,6 +907,9 @@ msgstr "Shown on your profile. Up to 20 characters."
 msgid "You can save the failed parts of posts and send them later from your Drafts."
 msgstr "You can save the failed parts of posts and send them later from your Drafts."
 
+msgid "{formatted} raw units"
+msgstr "{formatted} raw units"
+
 msgid "Failed to add wallet"
 msgstr "Failed to add wallet"
 
@@ -1167,6 +1170,9 @@ msgstr "Remove quote"
 #. placeholder {1}: getProfileDisplayHandle(account.profile)
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
+
+msgid "raw units"
+msgstr "raw units"
 
 msgid "Positions liquidated: {coins} ({margin})."
 msgstr "Positions liquidated: {coins} ({margin})."
@@ -3125,6 +3131,9 @@ msgstr "Probability chart"
 
 msgid "Translated from {contentLanguage}"
 msgstr "Translated from {contentLanguage}"
+
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
 
 msgid "Post with image"
 msgstr "Post with image"

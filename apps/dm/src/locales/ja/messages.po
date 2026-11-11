@@ -190,6 +190,9 @@ msgstr "ツイートを取得"
 msgid "Couldn’t load this market"
 msgstr "このマーケットを読み込めませんでした"
 
+msgid "{formatted} raw units"
+msgstr "{formatted}（最小単位）"
+
 msgid "No unread messages"
 msgstr "未読メッセージはありません"
 
@@ -237,6 +240,9 @@ msgstr "表示を減らす"
 
 msgid "Remove quote"
 msgstr "引用を削除"
+
+msgid "raw units"
+msgstr "最小単位"
 
 msgid "RootData Hot People"
 msgstr "RootData 注目人物"
@@ -663,6 +669,9 @@ msgstr "承認が必要です"
 
 msgid "Thought"
 msgstr "思考"
+
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "このトークンの小数点以下の桁数が不明なため、金額は最小単位（コントラクトが数える最小の単位）で表示しています。トークン単位の金額として読まないでください。"
 
 msgid "Show conversations"
 msgstr "会話を表示"
