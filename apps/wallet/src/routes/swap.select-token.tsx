@@ -277,8 +277,7 @@ export function SelectTokenPage() {
         (token: SwapToken) => {
             if (from && from !== SwapFromPage.Swap) {
                 goBack({
-                    address: token.address,
-                    chainId: token.chainId,
+                    token: { address: token.address, chainId: token.chainId },
                     transferFrom,
                     transferTo,
                 });
@@ -536,7 +535,7 @@ export function SelectTokenPage() {
         <main className="ui-v2 flex h-screen w-full flex-col overflow-hidden bg-ui-v2-surface-background">
             <div className="shrink-0 bg-ui-v2-surface-background">
                 <NavigationBar
-                    onBack={() => goBack()}
+                    onBack={() => goBack({ transferFrom, transferTo })}
                     className="h-12 text-[18px] leading-[26px] text-ui-v2-text-primary [&_button]:hover:bg-ui-v2-surface-elevated [&_button]:focus-visible:ring-ui-v2-text-primary"
                 >
                     {isBetDeposit ? <Trans>Fund via Firefly Wallet</Trans> : <Trans>Select Token</Trans>}

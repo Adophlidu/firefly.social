@@ -23,10 +23,9 @@ function resolveBackPath(from?: SwapFromPage): string {
     }
 }
 
-/** A picked token, plus the Transfer pair to restore (see `SelectTokenSearch`). */
-interface GoBackToken {
-    address: string;
-    chainId: number;
+/** A picked token (address/chainId), plus the Transfer pair to restore (see `SelectTokenSearch`). */
+interface GoBackOptions {
+    token?: { address: string; chainId: number };
     transferFrom?: 'tokens' | 'predictions' | 'perps';
     transferTo?: 'tokens' | 'predictions' | 'perps';
 }
@@ -35,12 +34,13 @@ export function useGoBackAfterSelectToken(from?: SwapFromPage) {
     const navigate = useNavigate();
 
     return useCallback(
-        (token?: GoBackToken) => {
+        ({ token, transferFrom, transferTo }: GoBackOptions = {}) => {
             // The Transfer page addresses its pair as from/to; other pages only
-            // ever consumed address/chainId.
+            // ever consumed address/chainId. The pair rides along on a cancel
+            // too — without it the page would reset to its default pair.
             const search =
-                token && from === SwapFromPage.Transfer
-                    ? { address: token.address, chainId: token.chainId, from: token.transferFrom, to: token.transferTo }
+                from === SwapFromPage.Transfer
+                    ? { address: token?.address, chainId: token?.chainId, from: transferFrom, to: transferTo }
                     : token;
             navigate({
                 to: resolveBackPath(from),

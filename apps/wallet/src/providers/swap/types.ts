@@ -279,8 +279,9 @@ export interface SelectTokenSearch {
     /** Transfer page only: which sub-account's token list to show (predictions is whitelist-filtered). */
     account?: 'tokens' | 'predictions';
     /**
-     * Transfer page only: the pair echoed back to `/transfer` after a pick, so
-     * the roundtrip does not reset it (`transferTo` omitted = To still unchosen).
+     * Transfer page only: the pair echoed back to `/transfer` after a pick or a
+     * cancel, so the roundtrip does not reset it (`transferTo` omitted = To
+     * still unchosen).
      */
     transferFrom?: 'tokens' | 'predictions' | 'perps';
     transferTo?: 'tokens' | 'predictions' | 'perps';
