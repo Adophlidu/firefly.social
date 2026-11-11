@@ -2,6 +2,7 @@ import { createRequire } from 'module';
 import type { NextConfig } from 'next';
 
 import { svgrOptions } from './.next-config/svgrOptions';
+import { buildReportOnlyCsp, CSP_REPORT_GROUP, CSP_REPORT_PATH } from './src/lib/reportOnlyCsp';
 
 const require = createRequire(import.meta.url);
 
@@ -40,6 +41,12 @@ const config: NextConfig = {
         const headers = [
             { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
             { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+            // Report-only until the reports show what an enforced connect-src / img-src must allow.
+            {
+                key: 'Content-Security-Policy-Report-Only',
+                value: buildReportOnlyCsp(process.env.NEXT_PUBLIC_EVE_HOST ?? 'https://dev-agent.firefly.land'),
+            },
+            { key: 'Reporting-Endpoints', value: `${CSP_REPORT_GROUP}="${CSP_REPORT_PATH}"` },
             { key: 'X-Content-Type-Options', value: 'nosniff' },
         ];
         // Pages only: API routes set their own CSP (sandbox-preview downloads). The bare basePath
