@@ -22,7 +22,7 @@ Firefly is a multi-chain Web3 social platform for Farcaster, Bluesky, Lens and E
 ## Setup
 
 - `@dimensiondev/perps-core`, `perps-react` and `kline-*` come from GitHub Packages (`.npmrc` maps the scope there). `pnpm install` needs a GitHub token with `read:packages` in your user-level `~/.npmrc` as `//npm.pkg.github.com/:_authToken=...`. Never put a token in the repo `.npmrc`.
-- `.npmrc` sets `ignore-scripts=true`, so Playwright browsers are not installed automatically: run `npx playwright install chromium` once before e2e.
+- pnpm runs dependency install scripts only for packages marked `true` under `allowBuilds` in `pnpm-workspace.yaml` (the `ignore-scripts` line in `.npmrc` applies to npm, not pnpm); ask before adding one. Playwright browsers are not installed automatically: run `npx playwright install chromium` once before e2e.
 - Tools the skills assume: `jq` (used by the git-safety hook), the Atlassian MCP server (Jira) and the Figma MCP server (designs), configured in your own harness. Codex users also need `[features] codex_hooks = true` in `~/.codex/config.toml` for the shared hook to run.
 - The dev servers need env files that are not in the repo (`.env.local` at the root and `apps/web/.env.local`; ask a teammate). Without them `next dev` never becomes ready and the hermetic e2e suite times out after 180 s. `packages/envs` validates the schema at startup.
 - After `pnpm install`, run `pnpm packages:build` once: apps and workers import the built output of the workspace packages, and `next dev` fails with "Can't resolve '@dimensiondev/...'" without it. Re-run it after changing a package that another workspace consumes.

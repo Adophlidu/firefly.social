@@ -6,7 +6,7 @@ Two Playwright tiers. Use Tier 1 unless the flow needs the real wallet or real O
 
 - `pnpm test:e2e:ci` → `playwright.hermetic.config.ts`, specs in `e2e/hermetic/*.spec.ts`.
 - Spawns its own Chromium, seeds a logged-in and wallet-connected state through localStorage (`e2e/hermetic/fixtures.ts`, `seedFireflySession.ts`) and stubs the Firefly backend with route handlers. Deterministic, no secrets.
-- Needs `npx playwright install chromium` once (`.npmrc` sets `ignore-scripts=true`), `pnpm packages:build`, and the dev-server env files (`.env.local`, `apps/web/.env.local`; not in the repo). Without them the managed dev server never answers and Playwright times out after 180 s. Set `FF_E2E_EXTERNAL_SERVER=1` (and `FF_E2E_BASE_URL` if not :3000) to reuse a dev server you already started instead of the managed one.
+- Needs `npx playwright install chromium` once (install does not download browsers), `pnpm packages:build`, and the dev-server env files (`.env.local`, `apps/web/.env.local`; not in the repo). Without them the managed dev server never answers and Playwright times out after 180 s. Set `FF_E2E_EXTERNAL_SERVER=1` (and `FF_E2E_BASE_URL` if not :3000) to reuse a dev server you already started instead of the managed one.
 - New regression tests go here. Import `test` and `expect` from `./fixtures`; follow the existing specs for the stubbing pattern.
 
 ## Tier 2: CDP-attached (local only)
