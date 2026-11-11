@@ -5,24 +5,28 @@ import { ActionType, SessionType, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { untilImageUrlLoaded } from '@dimensiondev/utils/untilImageLoaded';
+import { EthereumMethodType } from '@dimensiondev/web3/enums';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { parseCAIP10 } from '@dimensiondev/web3/utils/parseCAIP10';
 import { frameWorker } from '@dimensiondev/workers-client';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useState } from 'react';
-import { encodePacked, type Hex, type SignTypedDataParameters } from 'viem';
+import { encodePacked, type Hex, numberToHex, serializeTypedData, type SignTypedDataParameters } from 'viem';
 import { getAccount } from 'wagmi/actions';
 import { z } from 'zod/v3';
 
 import { Card } from '#/components/Frame/V1/Card.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
 import { openAndWaitForCloseConfirmLeavingModal } from '#/controllers/openConfirmLeavingModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueErrorMessage, enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { getSessionFromStorage, getSessionFromStorageBySource } from '#/helpers/getSessionFromStorage.js';
 import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
 import { interceptExternalUrl } from '#/helpers/interceptExternalUrl.js';
+import { describeFrameV1 } from '#/helpers/miniAppRpc.js';
 import { openWindow } from '#/helpers/openWindow.js';
+import { confirmMiniAppRequest } from '#/modals/FrameViewerModal/guardMiniAppRequest.js';
 import { LensFrameProvider } from '#/providers/lens/Frame.js';
 import { NeynarFrameProvider } from '#/providers/neynar/Frame.js';
 import { captureFrameActionEvent } from '#/providers/telemetry/captureFrameActionEvent.js';
@@ -211,6 +215,10 @@ async function getNextFrame(
                 });
                 if (client.chain.id !== chainId) throw new Error('The chainId mismatch.');
 
+                // The frame server wrote this request: name its host in a Firefly dialog first, and
+                // send it to the Firefly wallet as that host so the wallet review does not say firefly.social.
+                const frameApp = describeFrameV1(frame);
+                const viaFireflyWallet = getAccount(wagmiConfig).connector?.id === PRIVY_CONNECTOR_ID;
                 const method = action.method;
                 switch (method) {
                     case MethodType.ETH_SEND_TRANSACTION: {
@@ -222,7 +230,25 @@ async function getNextFrame(
                                     : undefined)) as Hex | undefined,
                             value: action.params.value ? BigInt(action.params.value) : BigInt(0),
                         };
-                        const transactionId = await client.sendTransaction(params);
+                        const rpcParams = [
+                            {
+                                from: client.account.address,
+                                to: params.to,
+                                data: params.data,
+                                value: numberToHex(params.value),
+                                chainId: numberToHex(chainId),
+                            },
+                        ];
+                        await confirmMiniAppRequest(frameApp, EthereumMethodType.ETH_SEND_TRANSACTION, rpcParams);
+                        const transactionId = viaFireflyWallet
+                            ? await (
+                                  await import('#/connectors/PrivyConnector.js')
+                              ).privyEvmProvider.request<Hex>({
+                                  method: EthereumMethodType.ETH_SEND_TRANSACTION,
+                                  params: rpcParams,
+                                  requestOrigin: frameApp.host,
+                              })
+                            : await client.sendTransaction(params);
                         const response = await postAction<LinkDigestedResponse<FrameV1>>({
                             address,
                             transactionId,
@@ -231,7 +257,18 @@ async function getNextFrame(
                         return response.success ? response.data.frame : null;
                     }
                     case MethodType.ETH_SIGN_TYPED_DATA_V4: {
-                        const signature = await client.signTypedData(action.params as SignTypedDataParameters);
+                        const typedData = action.params as SignTypedDataParameters;
+                        const rpcParams = [client.account.address, serializeTypedData(typedData)];
+                        await confirmMiniAppRequest(frameApp, EthereumMethodType.ETH_SIGN_TYPED_DATA, rpcParams);
+                        const signature = viaFireflyWallet
+                            ? await (
+                                  await import('#/connectors/PrivyConnector.js')
+                              ).privyEvmProvider.request<Hex>({
+                                  method: EthereumMethodType.ETH_SIGN_TYPED_DATA,
+                                  params: rpcParams,
+                                  requestOrigin: frameApp.host,
+                              })
+                            : await client.signTypedData(typedData);
                         const response = await postAction<LinkDigestedResponse<FrameV1>>({
                             address,
                             transactionId: signature,

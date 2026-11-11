@@ -2,7 +2,7 @@ import { parseJson } from '@dimensiondev/utils/parseJson';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
 import { formatEther, hexToString, isHex } from 'viem';
 
-import type { FrameV2 } from '#/types/frame.js';
+import type { FrameV1, FrameV2 } from '#/types/frame.js';
 
 /**
  * What the host does with an EIP-1193 request coming from a mini app:
@@ -77,6 +77,16 @@ export function describeMiniApp(frame: FrameV2): MiniAppIdentity {
     const url = new URL(frame.button.action.url);
     return {
         name: frame.x_manifest?.frame.name || frame.button.action.name,
+        origin: url.origin,
+        host: url.host,
+    };
+}
+
+/** A Frame V1 `tx` button: the frame's own host asks, not firefly.social. */
+export function describeFrameV1(frame: FrameV1): MiniAppIdentity {
+    const url = new URL(frame.url);
+    return {
+        name: frame.title || url.host,
         origin: url.origin,
         host: url.host,
     };

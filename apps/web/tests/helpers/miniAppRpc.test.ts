@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { describeMiniApp, resolveMiniAppRpcPolicy, summarizeMiniAppRequest } from '#/helpers/miniAppRpc.js';
-import type { FrameV2 } from '#/types/frame.js';
+import {
+    describeFrameV1,
+    describeMiniApp,
+    resolveMiniAppRpcPolicy,
+    summarizeMiniAppRequest,
+} from '#/helpers/miniAppRpc.js';
+import type { FrameV1, FrameV2 } from '#/types/frame.js';
 
 describe('resolveMiniAppRpcPolicy', () => {
     it('requires confirmation for signing, sending and wallet-changing methods', () => {
@@ -77,6 +82,36 @@ describe('describeMiniApp', () => {
 
     it('falls back to the button action name without a manifest', () => {
         expect(describeMiniApp(frame).name).toBe('Button name');
+    });
+});
+
+describe('describeFrameV1', () => {
+    const frame = { url: 'https://frames.example/tx?id=1', title: 'Mint now' } as FrameV1;
+
+    it('names the frame host, never the site', () => {
+        expect(describeFrameV1(frame)).toEqual({
+            name: 'Mint now',
+            origin: 'https://frames.example',
+            host: 'frames.example',
+        });
+    });
+
+    it('falls back to the host without a title', () => {
+        expect(describeFrameV1({ ...frame, title: '' }).name).toBe('frames.example');
+    });
+
+    it('summarizes the Frame V1 tx and typed-data requests shown in the dialog', () => {
+        expect(
+            summarizeMiniAppRequest('eth_sendTransaction', [
+                { from: '0xf1', to: '0x1111111111111111111111111111111111111111', value: '0xde0b6b3a7640000' },
+            ]),
+        ).toMatchObject({ kind: 'transaction', to: '0x1111111111111111111111111111111111111111', value: '1' });
+        expect(
+            summarizeMiniAppRequest('eth_signTypedData_v4', [
+                '0xf1',
+                JSON.stringify({ domain: { name: 'Permit2' }, primaryType: 'PermitSingle' }),
+            ]),
+        ).toEqual({ kind: 'typedData', primaryType: 'PermitSingle', domainName: 'Permit2' });
     });
 });
 
