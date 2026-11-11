@@ -9,6 +9,7 @@ import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js'
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { uploadMetrics } from '#/providers/firefly/metrics/uploadMetrics.js';
 import { createTwitterSessionPayloadFromHeaders } from '#/providers/twitter/createTwitterSessionPayload.js';
+import { getMetricsConsumerSecret } from '#/providers/twitter/getMetricsConsumerSecret.js';
 import type { TwitterMetricsData } from '#/providers/types/Firefly.js';
 import { encryptAes256 } from '#/services/crypto.js';
 
@@ -33,6 +34,10 @@ export const POST = compose(withRequestErrorHandler(), async (request: NextReque
     const sessionPayload = await createTwitterSessionPayloadFromHeaders();
     if (!sessionPayload) return createErrorResponseJson('Twitter session not found', { status: 401 });
 
+    // The caller can decrypt this blob, so it must never carry a secret they could not already prove.
+    const consumerSecret = await getMetricsConsumerSecret(sessionPayload);
+    if (!consumerSecret) return createErrorResponseJson('Invalid X credentials', { status: 401 });
+
     const twitterMetricsData: TwitterMetricsData = {
         platform: SourceInURL.Twitter,
         profile_id: metaInfo.profileId,
@@ -41,7 +46,7 @@ export const POST = compose(withRequestErrorHandler(), async (request: NextReque
         access_token: sessionPayload.accessToken,
         access_token_secret: sessionPayload.accessTokenSecret,
         consumer_key: sessionPayload.consumerKey,
-        consumer_secret: sessionPayload.consumerSecret,
+        consumer_secret: consumerSecret,
     };
     const encryptData = encryptAes256(
         JSON.stringify(twitterMetricsData),

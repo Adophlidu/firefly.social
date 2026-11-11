@@ -20,9 +20,10 @@ const CONSUMER_SECRET_TTL_SECONDS = 365 * 24 * 60 * 60;
 
 export class TwitterSessionPayload {
     static async recordPayload(payload: SessionPayload) {
-        if (payload.consumerSecret === HIDDEN_SECRET) throw new Error('Cannot record hidden secret');
-        // The internal app's secret is substituted from env by revealPayload and never stored.
+        // The internal app's secret is substituted from env by revealPayload and never stored;
+        // metrics backups carry the hidden marker for it.
         if (payload.consumerKey === envs.internal.TWITTER_CLIENT_ID) return payload;
+        if (payload.consumerSecret === HIDDEN_SECRET) throw new Error('Cannot record hidden secret');
         if (payload.consumerSecret === envs.internal.TWITTER_CLIENT_SECRET)
             throw new Error('Cannot record internal secret');
 
