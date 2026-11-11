@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     fetchLensAccountRecommendations: vi.fn(),
-    fetchLensAccounts: vi.fn(),
+    fetchLensFollowers: vi.fn(),
     getSessionFromStorage: vi.fn(),
     formatLensProfileV3: vi.fn(),
     captureException: vi.fn(),
@@ -18,7 +18,7 @@ vi.mock('#/helpers/getSessionFromStorage.js', () => ({
 }));
 vi.mock('#/providers/lens/lensProfileApi.js', () => ({
     fetchLensAccountRecommendations: mocks.fetchLensAccountRecommendations,
-    fetchLensAccounts: mocks.fetchLensAccounts,
+    fetchLensFollowers: mocks.fetchLensFollowers,
 }));
 vi.mock('#/providers/lens/formatLensProfile.js', () => ({
     formatLensProfileV3: mocks.formatLensProfileV3,
@@ -27,9 +27,10 @@ vi.mock('#/providers/lens/formatLensProfile.js', () => ({
 const { getLensSuggestedFollows } = await import('#/providers/lens/getLensSuggestedFollows.js');
 
 const SESSION = { profileId: '0x1234567890123456789012345678901234567890' };
+const SEED = '0x97eA27f43F221CF1685Dd10e298d29B56e811169';
 
 function page(items: string[], next?: string) {
-    return { items, pageInfo: { next } };
+    return { items: items.map((follower) => ({ follower })), pageInfo: { next } };
 }
 
 beforeEach(() => {
@@ -39,14 +40,15 @@ beforeEach(() => {
 });
 
 describe('getLensSuggestedFollows', () => {
-    it('ranks by account score when signed out', async () => {
-        mocks.fetchLensAccounts.mockResolvedValue(page(['a', 'b'], 'cursor-2'));
+    it('falls back to the score-ordered followers of the Lens seed account when signed out', async () => {
+        mocks.fetchLensFollowers.mockResolvedValue(page(['a', 'b'], 'cursor-2'));
 
         const result = await getLensSuggestedFollows();
 
         expect(mocks.fetchLensAccountRecommendations).not.toHaveBeenCalled();
-        expect(mocks.fetchLensAccounts).toHaveBeenCalledWith(
+        expect(mocks.fetchLensFollowers).toHaveBeenCalledWith(
             expect.objectContaining({
+                account: SEED,
                 cursor: undefined,
                 pageSize: 'FIFTY',
                 orderBy: 'ACCOUNT_SCORE',
@@ -70,22 +72,23 @@ describe('getLensSuggestedFollows', () => {
                 pageSize: 'FIFTY',
             }),
         );
-        expect(mocks.fetchLensAccounts).not.toHaveBeenCalled();
+        expect(mocks.fetchLensFollowers).not.toHaveBeenCalled();
     });
 
-    it('falls back to account-score accounts when the recommendations backend fails', async () => {
+    it('falls back to the seed followers when the recommendations backend fails', async () => {
         mocks.getSessionFromStorage.mockReturnValue(SESSION);
         mocks.fetchLensAccountRecommendations.mockRejectedValueOnce(new Error('RPC error: status: NotFound'));
-        mocks.fetchLensAccounts.mockResolvedValueOnce(page(['f1', 'f2']));
+        mocks.fetchLensFollowers.mockResolvedValueOnce(page(['f1', 'f2']));
 
         const result = await getLensSuggestedFollows();
 
-        expect(mocks.fetchLensAccounts).toHaveBeenCalledWith({
+        expect(mocks.fetchLensFollowers).toHaveBeenCalledWith({
+            account: SEED,
             cursor: undefined,
             pageSize: 'FIFTY',
             orderBy: 'ACCOUNT_SCORE',
         });
-        // the Spanner-outage NotFound signature is suppressed: known upstream degradation
+        // the dead-ML-project NotFound signature is suppressed: known upstream degradation
         expect(mocks.captureException).not.toHaveBeenCalled();
         expect(result).toMatchObject({ data: [{ profileId: 'f1' }, { profileId: 'f2' }] });
     });
@@ -93,26 +96,27 @@ describe('getLensSuggestedFollows', () => {
     it('propagates the error when the fallback list also fails', async () => {
         mocks.getSessionFromStorage.mockReturnValue(SESSION);
         mocks.fetchLensAccountRecommendations.mockRejectedValueOnce(new Error('RPC error: status: NotFound'));
-        mocks.fetchLensAccounts.mockRejectedValueOnce(new Error('fallback failed'));
+        mocks.fetchLensFollowers.mockRejectedValueOnce(new Error('fallback failed'));
 
         await expect(getLensSuggestedFollows()).rejects.toThrow('fallback failed');
     });
 
-    it('skips recommendations on account-score pages (untagged cursor) even when signed in', async () => {
+    it('skips recommendations on fallback pages (untagged cursor) even when signed in', async () => {
         mocks.getSessionFromStorage.mockReturnValue(SESSION);
-        mocks.fetchLensAccounts.mockResolvedValue(page(['a2'], 'accounts-cursor-3'));
+        mocks.fetchLensFollowers.mockResolvedValue(page(['a2'], 'followers-cursor-3'));
 
-        const result = await getLensSuggestedFollows(createIndicator(undefined, 'accounts-cursor-2'));
+        const result = await getLensSuggestedFollows(createIndicator(undefined, 'followers-cursor-2'));
 
         expect(mocks.fetchLensAccountRecommendations).not.toHaveBeenCalled();
-        expect(mocks.fetchLensAccounts).toHaveBeenCalledWith({
-            cursor: 'accounts-cursor-2',
+        expect(mocks.fetchLensFollowers).toHaveBeenCalledWith({
+            account: SEED,
+            cursor: 'followers-cursor-2',
             pageSize: 'FIFTY',
             orderBy: 'ACCOUNT_SCORE',
         });
         expect(mocks.captureException).not.toHaveBeenCalled();
-        // an accounts-sourced page must keep the chain untagged even while signed in
-        expect(result).toMatchObject({ nextIndicator: { id: 'accounts-cursor-3' } });
+        // a fallback-sourced page must keep the chain untagged even while signed in
+        expect(result).toMatchObject({ nextIndicator: { id: 'followers-cursor-3' } });
     });
 
     it('tags the next cursor when the page came from recommendations', async () => {
@@ -135,7 +139,7 @@ describe('getLensSuggestedFollows', () => {
             pageSize: 'FIFTY',
             account: SESSION.profileId,
         });
-        expect(mocks.fetchLensAccounts).not.toHaveBeenCalled();
+        expect(mocks.fetchLensFollowers).not.toHaveBeenCalled();
     });
 
     it('ends the list when a recommendations chain breaks mid-way', async () => {
@@ -148,7 +152,7 @@ describe('getLensSuggestedFollows', () => {
 
         expect(result.data).toEqual([]);
         expect(result.nextIndicator).toBeUndefined();
-        expect(mocks.fetchLensAccounts).not.toHaveBeenCalled();
+        expect(mocks.fetchLensFollowers).not.toHaveBeenCalled();
         expect(mocks.captureException).toHaveBeenCalledOnce();
     });
 
@@ -159,7 +163,7 @@ describe('getLensSuggestedFollows', () => {
         expect(result.data).toEqual([]);
         expect(result.nextIndicator).toBeUndefined();
         expect(mocks.fetchLensAccountRecommendations).not.toHaveBeenCalled();
-        expect(mocks.fetchLensAccounts).not.toHaveBeenCalled();
+        expect(mocks.fetchLensFollowers).not.toHaveBeenCalled();
         expect(mocks.captureException).not.toHaveBeenCalled();
     });
 });

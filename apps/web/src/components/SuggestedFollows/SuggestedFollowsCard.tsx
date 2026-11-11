@@ -31,9 +31,10 @@ import { getSuggestedFollowsInCard } from '#/services/getSuggestedFollows.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';
 
-// Lens is skipped until its API serves a suggestion list again: account recommendations fail with
-// RPC NotFound (FW-8101), and since 2026-11 `accounts` rejects ACCOUNT_SCORE ordering without a
-// `search_by` filter. Every Lens request here failed silently and delayed the card.
+// Lens is still skipped from the card: account recommendations fail with RPC NotFound (FW-8101)
+// and the global ACCOUNT_SCORE list is gone from the API since 2026-11. getLensSuggestedFollows
+// now falls back to score-ordered followers of the official Lens account (good enough for the
+// Explore page); re-adding Lens here is a product follow-up, not a technical necessity.
 const CARD_SOURCES = SORTED_SOCIAL_SOURCES.filter((source) => source !== Source.Lens);
 
 export function SuggestedFollowsCard() {

@@ -10,7 +10,8 @@ import { STALE_TIMES } from '#/constants/query.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { getSuggestedFollowsInCard } from '#/services/getSuggestedFollows.js';
 
-// Lens is skipped until its API serves a suggestion list again (see SuggestedFollowsCard).
+// Lens is still skipped from the merged rows (see SuggestedFollowsCard); getLensSuggestedFollows
+// works again via its seed-followers fallback, so re-adding it is a product follow-up.
 const SUGGESTION_SOURCES = [Source.Bsky, Source.Farcaster] as const;
 const GUIDE_ROW_LIMIT = 10;
 

@@ -1,7 +1,12 @@
 import type { Account, AccountRequest, AccountStats, AccountStatsRequest } from '@lens-protocol/client';
 
 import { LENS_PRO_GROUP_ID } from '#/constants/lens.js';
-import type { AccountsOrderBy, ManagedAccountsVisibility, PageSize } from '#/providers/lens/lensEnums.js';
+import type {
+    AccountsOrderBy,
+    FollowersOrderBy,
+    ManagedAccountsVisibility,
+    PageSize,
+} from '#/providers/lens/lensEnums.js';
 import { queryLensGraphQL } from '#/providers/lens/lensGraphQL.js';
 
 export const LENS_PROFILE_FRAGMENT = `
@@ -265,6 +270,7 @@ interface LensFollowersRequest {
     account: `0x${string}`;
     cursor?: string;
     pageSize: PageSize;
+    orderBy?: FollowersOrderBy;
 }
 
 interface LensFollowersYouKnowRequest {
