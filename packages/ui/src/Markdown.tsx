@@ -147,24 +147,18 @@ function Anchor({ href, children, node: _node, title, className, ...props }: Mar
     );
 }
 
-function Image({ src, alt, node: _node, ...props }: MarkdownElement<'img'>) {
+// Model output can be steered by prompt injection; an auto-loading image would send data
+// to any host with no click, so remote images open only on click.
+function Image({ src, alt }: MarkdownElement<'img'>) {
     const href = typeof src === 'string' ? src : '';
     const imageSrc = remoteImageUrl(sanitizeUrl(href));
     if (imageSrc === undefined) {
         return <span className={css.imageAlt}>{alt}</span>;
     }
     return (
-        // Remote markdown images are not on Next's allowlist.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-            {...props}
-            className={cn(css.image, props.className)}
-            src={imageSrc}
-            alt={alt ?? ''}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-        />
+        <a href={imageSrc} target="_blank" rel="noopener noreferrer" className={css.imageAlt}>
+            {alt || hostnameOf(imageSrc) || imageSrc}
+        </a>
     );
 }
 
