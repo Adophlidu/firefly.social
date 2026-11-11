@@ -53,6 +53,7 @@ Read the one your task needs, not all of them.
 - `apps/ui/src/app/guidelines/` (served at `/ui/guidelines/*`) before building a button, an icon button, tabs, a badge, a loading state or skeleton, an empty state, a snackbar, a modal or a dropdown menu: the rules each must follow.
 - `docs/adr/` before changing an area an ADR covers: X session handling (0001, 0002), the Firefly Lens account (0003), `@dimensiondev/ui` and which apps may import it (0004, 0005, 0007, 0008, 0009), apps/ui category URLs (0006), package layer assignment (0010), the icon set (0011).
 - `docs/domain.md` for what the product is: sources, sessions, wallet, betting, perps, DMs, the request path, releases.
+- `docs/github-issues.md` when opening a GitHub issue (which template, title prefix, parent/child rules).
 - `CONTEXT.md` for the domain glossary; use its terms in code, issues and PRs.
 - The header comment of each rule in `rules/*.mjs` explains why that ESLint rule exists.
 
@@ -91,7 +92,7 @@ Read the one your task needs, not all of them.
 - Adding a page: apps/web routes live under `src/app/[locale]/<group>/` (groups in `docs/domain.md` §9) and may need entries in `src/proxy.ts`; apps/wallet routes are flat files under `src/routes/` and the router plugin regenerates `routeTree.gen.ts` on `dev`.
 - PR bodies follow `.github/PULL_REQUEST_TEMPLATE.md`: `Closes FW-XXXX` first, Description, Screenshots for visual changes, then the `Ready?` checklist. Passing `--body` to `gh pr create` replaces the template, so reproduce it. Tick "Manually verified" only when the user says they did.
 - Run a review pass on the diff before opening a PR; the `code-review-pr` skill has the Firefly checklist and a `scripts/check-diff.sh` that flags the mechanical violations.
-- Issues live in Jira at `mask.atlassian.net`, project `FW`. Use the Atlassian MCP tools when available; otherwise ask the user to paste the issue.
+- Product issues live in Jira at `mask.atlassian.net`, project `FW`. Use the Atlassian MCP tools when available; otherwise ask the user to paste the issue. Engineering GitHub issues (investigate / audit / plan / feat / fix / tracking / notes / qa) use the templates in `.github/ISSUE_TEMPLATE/`; see `docs/github-issues.md`.
 
 ## Working style
 
