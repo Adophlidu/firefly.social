@@ -944,9 +944,6 @@ msgstr "すでにウェイトリストに登録されています。"
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth があなたに 100 USDC のチップを送りました"
 
-msgid "Choose the currency used for amounts across Firefly."
-msgstr "Firefly で表示する金額の通貨を選択します。"
-
 msgid "{displayName} authorization declined."
 msgstr "{displayName} の認証が拒否されました。"
 
@@ -2685,6 +2682,9 @@ msgstr "アドレス"
 
 msgid "Newest"
 msgstr "最新"
+
+msgid "Choose the currency used for token prices on the token detail page."
+msgstr "トークン詳細ページでトークン価格に使用する通貨を選択します。"
 
 msgid "Current price"
 msgstr "現在価格"

@@ -950,9 +950,6 @@ msgstr "You are on the waitlist."
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth tipped you 100 USDC"
 
-msgid "Choose the currency used for amounts across Firefly."
-msgstr "Choose the currency used for amounts across Firefly."
-
 msgid "{displayName} authorization declined."
 msgstr "{displayName} authorization declined."
 
@@ -2697,6 +2694,9 @@ msgstr "Address"
 
 msgid "Newest"
 msgstr "Newest"
+
+msgid "Choose the currency used for token prices on the token detail page."
+msgstr "Choose the currency used for token prices on the token detail page."
 
 msgid "Current price"
 msgstr "Current price"

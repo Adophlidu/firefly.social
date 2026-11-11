@@ -944,9 +944,6 @@ msgstr "你已在候補名單中。"
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth 向您發送了 100 USDC 打賞"
 
-msgid "Choose the currency used for amounts across Firefly."
-msgstr "選擇 Firefly 中金額顯示所使用的貨幣。"
-
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授權已被拒絕。"
 
@@ -2685,6 +2682,9 @@ msgstr "地址"
 
 msgid "Newest"
 msgstr "最新"
+
+msgid "Choose the currency used for token prices on the token detail page."
+msgstr "選擇代幣詳情頁中代幣價格所使用的貨幣。"
 
 msgid "Current price"
 msgstr "目前價格"

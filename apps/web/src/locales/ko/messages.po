@@ -944,9 +944,6 @@ msgstr "이미 대기자 명단에 등록되어 있습니다."
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth가 회원님에게 100 USDC를 팁으로 보냈습니다"
 
-msgid "Choose the currency used for amounts across Firefly."
-msgstr "Firefly에서 금액에 사용되는 통화를 선택하세요."
-
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 인증이 거부되었습니다."
 
@@ -2685,6 +2682,9 @@ msgstr "주소"
 
 msgid "Newest"
 msgstr "최신"
+
+msgid "Choose the currency used for token prices on the token detail page."
+msgstr "토큰 상세 페이지의 토큰 가격에 사용되는 통화를 선택하세요."
 
 msgid "Current price"
 msgstr "현재 가격"

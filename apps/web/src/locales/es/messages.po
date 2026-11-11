@@ -951,9 +951,6 @@ msgstr "Ya estás en la lista de espera."
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth te dio 100 USDC"
 
-msgid "Choose the currency used for amounts across Firefly."
-msgstr "Elige la moneda que se usa para los importes en Firefly."
-
 msgid "{displayName} authorization declined."
 msgstr "Autorización de {displayName} rechazada."
 
@@ -2698,6 +2695,9 @@ msgstr "Dirección"
 
 msgid "Newest"
 msgstr "Más recientes"
+
+msgid "Choose the currency used for token prices on the token detail page."
+msgstr "Elige la moneda que se usa para el precio del token en la página de detalles del token."
 
 msgid "Current price"
 msgstr "Precio actual"

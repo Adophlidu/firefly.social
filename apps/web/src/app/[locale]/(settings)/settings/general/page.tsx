@@ -111,7 +111,7 @@ export default function General() {
                 <section className="flex flex-col gap-4">
                     <GroupHeader
                         title={<Trans>Currency</Trans>}
-                        description={<Trans>Choose the currency used for amounts across Firefly.</Trans>}
+                        description={<Trans>Choose the currency used for token prices on the token detail page.</Trans>}
                     />
                     <div
                         role="radiogroup"
