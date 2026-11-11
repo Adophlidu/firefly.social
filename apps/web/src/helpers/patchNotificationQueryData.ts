@@ -17,6 +17,11 @@ function shouldSkipNotification(notification: Notification) {
         notification.type === NotificationType.Tips ||
         notification.type === NotificationType.Schedule ||
         notification.type === NotificationType.LikeSwap ||
+        notification.type === NotificationType.Copy ||
+        notification.type === NotificationType.PerpsFilled ||
+        notification.type === NotificationType.PerpsLiquidated ||
+        notification.type === NotificationType.PerpsSl ||
+        notification.type === NotificationType.PerpsTp ||
         UNIFIED_NOTIFICATION_TYPES.includes(notification.type as NotificationType)
     );
 }
@@ -86,6 +91,13 @@ export function patchNotificationQueryDataOnPost(_source: Source, patcher: PostP
             case NotificationType.LikeBets:
             case NotificationType.LikeDAO:
             case NotificationType.PredictionReward:
+            // Copy/perps notifications carry no post or profile; they are also
+            // skipped earlier, these cases only keep the switch exhaustive.
+            case NotificationType.Copy:
+            case NotificationType.PerpsFilled:
+            case NotificationType.PerpsLiquidated:
+            case NotificationType.PerpsSl:
+            case NotificationType.PerpsTp:
                 break;
             default:
                 safeUnreachable(type);
@@ -152,6 +164,13 @@ export function patchNotificationQueryDataOnAuthor(_source: Source, patcher: Pro
             case NotificationType.LikeBets:
             case NotificationType.LikeDAO:
             case NotificationType.PredictionReward:
+            // Copy/perps notifications carry no post or profile; they are also
+            // skipped earlier, these cases only keep the switch exhaustive.
+            case NotificationType.Copy:
+            case NotificationType.PerpsFilled:
+            case NotificationType.PerpsLiquidated:
+            case NotificationType.PerpsSl:
+            case NotificationType.PerpsTp:
                 break;
             default:
                 safeUnreachable(type);

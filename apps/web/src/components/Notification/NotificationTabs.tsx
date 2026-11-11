@@ -16,12 +16,12 @@ import { captureNotificationTabClick } from '#/providers/telemetry/captureNotifi
 const resolveNotificationTabName = createLookupTableResolver<NotificationTab, string | JSX.Element>(
     {
         [NotificationTab.All]: <Trans>All</Trans>,
-        [NotificationTab.SystemAlerts]: <Trans>System Alerts</Trans>,
-        [NotificationTab.Mentions]: <Trans>Mentions</Trans>,
-        [NotificationTab.Interactions]: <Trans>Interactions</Trans>,
+        [NotificationTab.Me]: <Trans>@Me</Trans>,
+        [NotificationTab.Reactions]: <Trans>Reactions</Trans>,
+        [NotificationTab.Firefly]: <Trans>Firefly</Trans>,
+        [NotificationTab.Trades]: <Trans>Trades</Trans>,
         [NotificationTab.Lens]: 'Lens',
         [NotificationTab.Farcaster]: 'Farcaster',
-        [NotificationTab.Trading]: <Trans>Trading</Trans>,
     },
     (tab) => {
         throw new UnreachableError('tab', tab);

@@ -2,7 +2,8 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import {
     type MergedNotificationTab,
     NOTIFICATION_TAB_SOCIAL_TYPES,
-    NOTIFICATION_TAB_UNIFIED_TYPES,
+    NOTIFICATION_TAB_V2_QUERIES,
+    type NotificationV2Query,
 } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { NotificationCategory, NotificationTab, NotificationType, ScrollListKey, Source } from '@dimensiondev/enums';
@@ -19,17 +20,50 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useNotificationSocialSources } from '#/hooks/useNotificationSocialSources.js';
-import { getAllNotifications } from '#/providers/firefly/endpoint/getAllNotifications.js';
-import { getPolymarketRewardNotifications } from '#/providers/firefly/endpoint/getPolymarketRewardNotifications.js';
 import { getScheduleNotifications } from '#/providers/firefly/endpoint/getScheduleNotifications.js';
 import { getTipsNotifications } from '#/providers/firefly/endpoint/getTipsNotifications.js';
+import { getUnifiedNotifications } from '#/providers/firefly/endpoint/getUnifiedNotifications.js';
 import type { Notification } from '#/providers/types/SocialMedia.js';
 import { listenNotifications } from '#/services/listenNotifications.js';
 import { useNotificationStateStore } from '#/store/useNotificationStore.js';
 
+/** A v2 source or a legacy Firefly source contributing rows to a tab. */
+type NotificationQuerySource =
+    | { key: string; v2Query: NotificationV2Query; fid?: string }
+    | { key: 'tips' }
+    | { key: 'schedule' }
+    | { key: SocialSource };
+
 interface FireflyNotificationsProps {
     tab: MergedNotificationTab;
 }
+
+/** Tabs whose rows are all one behavior category; Lens/Farcaster are protocol filters. */
+const TAB_CATEGORY: Partial<Record<MergedNotificationTab, NotificationCategory>> = {
+    [NotificationTab.Me]: NotificationCategory.Me,
+    [NotificationTab.Reactions]: NotificationCategory.Reactions,
+    [NotificationTab.Firefly]: NotificationCategory.Firefly,
+    [NotificationTab.Trades]: NotificationCategory.Trades,
+};
+
+/**
+ * Protocol tabs that fall back to their own protocol's direct provider (the
+ * backend writes no v2 rows for them): only that provider's rows are merged.
+ */
+const TAB_PROTOCOL_SOURCE: Partial<Record<MergedNotificationTab, SocialSource>> = {
+    // The backend will not write lens rows into v2 notifications; the Lens tab
+    // keeps querying the Lens API directly, as before.
+    [NotificationTab.Lens]: Source.Lens,
+};
+
+/**
+ * Tabs whose quality-filter switch shares the All tab's flag. The Lens tab
+ * renders the same direct Lens provider rows as All, so both surfaces must
+ * toggle one flag instead of drifting apart.
+ */
+const QUALITY_FILTER_FLAG_TAB: Partial<Record<MergedNotificationTab, NotificationTab>> = {
+    [NotificationTab.Lens]: NotificationTab.All,
+};
 
 export const FireflyNotifications = memo<FireflyNotificationsProps>(function FireflyNotifications({ tab }) {
     const allProfiles = useCurrentProfilesAll();
@@ -37,69 +71,61 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
     const typesState = useNotificationStateStore();
     const notificationSources = useNotificationSocialSources();
 
-    const { types, enableQualityFilter } = typesState[tab];
-
-    const unifiedAPITypes = useMemo(() => {
-        const tabUnifiedTypes = NOTIFICATION_TAB_UNIFIED_TYPES[tab];
-        // No checkbox checked means "all", like tips/schedule/social below; the Like
-        // checkbox also covers every like variant, requesting them all.
-        if (types.length === 0 || types.includes(NotificationType.Reaction)) return tabUnifiedTypes;
-        return tabUnifiedTypes.filter((type) => types.includes(type));
-    }, [tab, types]);
+    const { types } = typesState[tab];
+    // The Lens tab rides on All's quality-filter flag (shared switch).
+    const enableQualityFilter = typesState[QUALITY_FILTER_FLAG_TAB[tab] ?? tab].enableQualityFilter;
+    const tabCategory = TAB_CATEGORY[tab];
+    const tabProtocolSource = TAB_PROTOCOL_SOURCE[tab];
+    // The backend returns farcaster rows only when the viewer's fid is passed.
+    const farcasterFid = allProfiles[Source.Farcaster]?.profileId;
 
     const querySources = useMemo(() => {
-        const sources: Array<'unified' | 'polymarketReward' | SocialSource | NotificationType> = [];
+        const sources: NotificationQuerySource[] = [];
+        // Every v2 source of the tab; the popover filter applies client-side.
+        // The key carries the fid so connecting Farcaster refetches.
+        NOTIFICATION_TAB_V2_QUERIES[tab].forEach((v2Query, index) => {
+            const fid = v2Query.mainTypes.includes('farcaster') ? farcasterFid : undefined;
+            sources.push({ key: `v2-${index}${fid ? `-${fid}` : ''}`, v2Query, fid });
+        });
+
+        // Tips and schedule still come from their v1 endpoints: they carry the
+        // draft content and tip context the v2 rows lack.
         const needsTips = types.length === 0 || types.includes(NotificationType.Tips);
         const needsSchedule = types.length === 0 || types.includes(NotificationType.Schedule);
-
-        if (tab === NotificationTab.SystemAlerts) {
-            // System Alerts is composed of the Firefly-only sources; social and unified
-            // lists never contribute to it.
-            if (needsTips) sources.push(NotificationType.Tips);
-            if (needsSchedule) sources.push(NotificationType.Schedule);
-            sources.push('polymarketReward');
-            return sources;
+        if ((tab === NotificationTab.All || tab === NotificationTab.Firefly) && needsTips) {
+            sources.push({ key: 'tips' });
         }
-
-        if (unifiedAPITypes.length > 0) {
-            sources.push('unified');
+        if ((tab === NotificationTab.All || tab === NotificationTab.Firefly) && needsSchedule) {
+            sources.push({ key: 'schedule' });
         }
 
         const socialTypes = NOTIFICATION_TAB_SOCIAL_TYPES[tab].filter(
             (type) => types.length === 0 || types.includes(type),
         );
         if (socialTypes.length > 0) {
-            sources.push(...notificationSources.filter((x) => !!allProfiles[x]?.profileId));
-        }
-
-        if (tab === NotificationTab.All) {
-            if (needsTips) sources.push(NotificationType.Tips);
-            if (needsSchedule) sources.push(NotificationType.Schedule);
-            sources.push('polymarketReward');
+            sources.push(
+                ...notificationSources
+                    // Protocol tabs merge only their own protocol's provider.
+                    .filter((x) => !!allProfiles[x]?.profileId && (!tabProtocolSource || x === tabProtocolSource))
+                    .map((x) => ({ key: x }) satisfies NotificationQuerySource),
+            );
         }
         return sources;
-    }, [tab, types, allProfiles, unifiedAPITypes, notificationSources]);
+    }, [tab, tabProtocolSource, types, allProfiles, notificationSources, farcasterFid]);
 
     const queryResult = useMultiInfiniteQueryPageable(
-        ['notifications', tab, isLogin, enableQualityFilter, ...querySources],
+        ['notifications', tab, isLogin, enableQualityFilter, ...querySources.map((x) => x.key)],
         querySources.map((x) => ({
-            key: x,
+            key: x.key,
             queryFn: async ({ pageParam }) => {
                 const indicator = createIndicator(undefined, pageParam);
                 if (!isLogin) return createPageable(EMPTY_LIST, indicator);
 
-                if (x === 'unified') {
-                    return getAllNotifications(
-                        unifiedAPITypes.length > 0 ? (unifiedAPITypes as string[]) : undefined,
-                        indicator,
-                    );
-                }
+                if ('v2Query' in x) return getUnifiedNotifications({ ...x.v2Query, fid: x.fid }, indicator);
+                if (x.key === 'tips') return getTipsNotifications(indicator);
+                if (x.key === 'schedule') return getScheduleNotifications(indicator);
 
-                if (x === NotificationType.Tips) return getTipsNotifications(indicator);
-                if (x === NotificationType.Schedule) return getScheduleNotifications(indicator);
-                if (x === 'polymarketReward') return getPolymarketRewardNotifications(indicator);
-
-                return resolveSocialMediaProvider(x as SocialSource).getNotifications(enableQualityFilter, indicator);
+                return resolveSocialMediaProvider(x.key).getNotifications(enableQualityFilter, indicator);
             },
         })),
         (data) => {
@@ -109,23 +135,12 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
                 }),
             );
 
-            // Trading is mapped but has no tab yet; it must never leak into All.
-            // Non-All tabs keep only their own category, then the popover filter applies.
-            const filtered = list.filter((x) => {
-                const category = resolveNotificationCategory(x.type);
-                if (category === NotificationCategory.Trading) return false;
-
-                switch (tab) {
-                    case NotificationTab.All:
-                        return true;
-                    case NotificationTab.SystemAlerts:
-                        return category === NotificationCategory.SystemAlerts;
-                    case NotificationTab.Mentions:
-                        return category === NotificationCategory.Mentions;
-                    case NotificationTab.Interactions:
-                        return category === NotificationCategory.Interactions;
-                }
-            });
+            // Behavior tabs keep only their category (the merged social lists are
+            // broader than the tab); All and the protocol tabs keep everything
+            // their sources return.
+            const filtered = tabCategory
+                ? list.filter((x) => resolveNotificationCategory(x.type) === tabCategory)
+                : list;
 
             if (!types.length) return filtered;
             return filtered.filter((x) => types.includes(x.type));

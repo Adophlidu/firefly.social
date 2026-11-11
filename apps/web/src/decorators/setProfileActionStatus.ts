@@ -63,6 +63,12 @@ export function setProfileActionStatus(
                         notification.type === NotificationType.Tips ||
                         notification.type === NotificationType.Schedule ||
                         notification.type === NotificationType.LikeSwap ||
+                        // Copy/perps rows carry no profile to match.
+                        notification.type === NotificationType.Copy ||
+                        notification.type === NotificationType.PerpsFilled ||
+                        notification.type === NotificationType.PerpsLiquidated ||
+                        notification.type === NotificationType.PerpsSl ||
+                        notification.type === NotificationType.PerpsTp ||
                         UNIFIED_NOTIFICATION_TYPES.includes(notification.type as NotificationType)
                     )
                         return true;

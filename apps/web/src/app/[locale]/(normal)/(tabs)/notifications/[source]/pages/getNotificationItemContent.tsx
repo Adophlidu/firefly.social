@@ -1,7 +1,9 @@
 import { UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
 import { NotificationType, Source } from '@dimensiondev/enums';
 
+import { CopyTradeNotificationItem } from '#/components/Notification/CopyTradeNotificationItem.js';
 import { NotificationItem } from '#/components/Notification/NotificationItem.js';
+import { PerpsNotificationItem } from '#/components/Notification/PerpsNotificationItem.js';
 import { PolymarketRewardNotificationItem } from '#/components/Notification/PolymarketRewardNotificationItem.js';
 import { ScheduleNotificationItem } from '#/components/Notification/ScheduleNotificationItem.js';
 import { SwapLikeNotificationItem } from '#/components/Notification/SwapLikeNotificationItem.js';
@@ -9,7 +11,9 @@ import { SwapQuoteNotificationItem } from '#/components/Notification/SwapQuoteNo
 import { TipsNotificationItem } from '#/components/Notification/TipsNotificationItem.js';
 import { UnifiedNotificationItem } from '#/components/Notification/UnifiedNotificationItem.js';
 import type {
+    CopyTradeNotification,
     LikeSwapNotification,
+    PerpsNotification,
     PolymarketRewardNotification,
     ScheduleNotification,
     SwapQuoteNotification,
@@ -18,6 +22,13 @@ import type {
     UnifiedNotification,
 } from '#/providers/types/Firefly.js';
 import type { Notification as NotificationObject } from '#/providers/types/SocialMedia.js';
+
+const PERPS_NOTIFICATION_TYPES = [
+    NotificationType.PerpsFilled,
+    NotificationType.PerpsLiquidated,
+    NotificationType.PerpsSl,
+    NotificationType.PerpsTp,
+] as const;
 
 export function getNotificationItemContent(index: number, notification: NotificationObject) {
     if (notification.type === NotificationType.Tips) {
@@ -50,6 +61,21 @@ export function getNotificationItemContent(index: number, notification: Notifica
         );
     }
 
+    if (notification.type === NotificationType.Copy) {
+        return (
+            <CopyTradeNotificationItem
+                key={notification.notificationId}
+                notification={notification as CopyTradeNotification}
+            />
+        );
+    }
+
+    if ((PERPS_NOTIFICATION_TYPES as readonly string[]).includes(notification.type)) {
+        return (
+            <PerpsNotificationItem key={notification.notificationId} notification={notification as PerpsNotification} />
+        );
+    }
+
     // `quote` string-collides with the social quote: from Firefly it is a swap quote.
     if (notification.source === Source.Firefly && notification.type === NotificationType.Quote) {
         return (
@@ -77,6 +103,8 @@ export function getNotificationItemContent(index: number, notification: Notifica
         | PolymarketRewardNotification
         | LikeSwapNotification
         | SwapQuoteNotification
+        | CopyTradeNotification
+        | PerpsNotification
     >;
     return <NotificationItem key={notification.notificationId} notification={notification as SocialNotification} />;
 }

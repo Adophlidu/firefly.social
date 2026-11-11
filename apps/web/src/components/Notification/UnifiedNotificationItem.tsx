@@ -3,13 +3,13 @@
 import { useRouter } from '@bprogress/next';
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import { ARTICLE_LIKE_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
-import { NotificationType } from '@dimensiondev/enums';
+import { NotificationType, Source } from '@dimensiondev/enums';
 import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { Trans } from '@lingui/react/macro';
+import { Select, Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo, useCallback, useMemo } from 'react';
 
@@ -21,20 +21,24 @@ import { SnapshotBody } from '#/components/Snapshot/SnapshotBody.js';
 import { SnapshotFallbackContent } from '#/components/Snapshot/SnapshotFallbackContent.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { formatArticleFromNotification } from '#/helpers/formatArticleFromNotification.js';
-import { formatPolymarketFromFirefly } from '#/helpers/formatPolymarketFromFirefly.js';
+import { type FireflyPolymarketActivity, formatPolymarketFromFirefly } from '#/helpers/formatPolymarketFromFirefly.js';
 import { formatSnapshotChoice } from '#/helpers/formatSnapshotChoice.js';
 import { formatSnapshotActivityFromNotification } from '#/helpers/formatSnapshotFromNotification.js';
 import { getArticleUrl } from '#/helpers/getArticleUrl.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import type { SnapshotActivity } from '#/providers/snapshot/type.js';
-import type { UnifiedNotification } from '#/providers/types/Firefly.js';
+import type { FireflyNotificationUser, UnifiedNotification } from '#/providers/types/Firefly.js';
 
 interface UnifiedNotificationItemProps {
     notification: UnifiedNotification;
 }
 
 interface UnifiedNotificationBaseProps {
-    user: UnifiedNotification['data']['user'];
+    /** Absent on system rows (no actor avatar). */
+    user?: UnifiedNotification['data']['user'];
+    /** Additional likers on an aggregated row; the first 3 avatars overlap. */
+    users?: FireflyNotificationUser[];
     timestamp: number;
     title: React.ReactNode;
     children?: React.ReactNode;
@@ -44,23 +48,86 @@ interface UnifiedNotificationBaseProps {
     userLink?: string | null;
     /** Gutter icon; defaults to the like icon this row layout was built for. */
     icon?: React.ReactNode;
+    /** Source badge shown instead of the Firefly mark (e.g. per-platform quote rows). */
+    sourceIcon?: React.ReactNode;
 }
 
 interface LikeNotificationTitleProps {
     userName: string;
-    itemType: 'article' | 'bet activity' | 'DAO activity';
+    /** Present when consecutive likers of the same content were aggregated. */
+    users?: FireflyNotificationUser[];
+    itemType: 'article' | 'betActivity' | 'daoActivity';
 }
 
-function LikeNotificationTitle({ userName, itemType }: LikeNotificationTitleProps) {
+/** A Firefly account name linking to its profile. */
+export function FireflyUserName({ user }: { user: FireflyNotificationUser }) {
+    const name = user.display_name || user.account_id;
+    return (
+        <Link
+            href={getProfileUrl({ source: Source.Firefly, profileId: user.account_id })}
+            className="font-bold hover:underline"
+        >
+            {name}
+        </Link>
+    );
+}
+
+function LikeNotificationTitle({ userName, users, itemType }: LikeNotificationTitleProps) {
+    // Aggregated rows (several likers of one content merged within a page)
+    // render "A and B liked your X" / "A, B and N others liked your X".
+    const reactors = users ?? [];
+    if (reactors.length === 2) {
+        return (
+            <Trans>
+                <FireflyUserName user={reactors[0]} /> and <FireflyUserName user={reactors[1]} /> liked your{' '}
+                <strong>
+                    <Select
+                        value={itemType}
+                        _article="article"
+                        _betActivity="bet activity"
+                        _daoActivity="DAO activity"
+                        other="content"
+                    />
+                </strong>
+            </Trans>
+        );
+    }
+    if (reactors.length > 2) {
+        return (
+            <Trans>
+                <FireflyUserName user={reactors[0]} />, <FireflyUserName user={reactors[1]} /> and {reactors.length - 2}{' '}
+                others liked your{' '}
+                <strong>
+                    <Select
+                        value={itemType}
+                        _article="article"
+                        _betActivity="bet activity"
+                        _daoActivity="DAO activity"
+                        other="content"
+                    />
+                </strong>
+            </Trans>
+        );
+    }
     return (
         <Trans>
-            <span className="font-bold">{userName}</span> liked your <strong>{itemType}</strong>
+            <span className="font-bold">{userName}</span> liked your{' '}
+            <strong>
+                <Select
+                    value={itemType}
+                    _article="article"
+                    _betActivity="bet activity"
+                    _daoActivity="DAO activity"
+                    other="content"
+                />
+            </strong>
         </Trans>
     );
 }
 
 export function UnifiedNotificationBase({
     user,
+    users,
     timestamp,
     title,
     children,
@@ -68,10 +135,14 @@ export function UnifiedNotificationBase({
     isClickable = true,
     userLink,
     icon,
+    sourceIcon,
 }: UnifiedNotificationBaseProps) {
     const avatar = user?.avatar ? (
         <Avatar src={user.avatar} size={40} alt={user.account_id || user.display_name || ''} />
     ) : null;
+
+    // The overlapped stack matches the social rows' AvatarGroup (-ml-2.5 + z index).
+    const stackUsers = users && users.length > 1 ? users.filter((item) => !!item?.avatar).slice(0, 3) : null;
 
     return (
         <motion.div
@@ -90,7 +161,35 @@ export function UnifiedNotificationBase({
                     </div>
                     <div className="max-w-[calc(100%-40px)] flex-1">
                         <div className="flex flex-1 items-center justify-between">
-                            {avatar && userLink ? (
+                            {stackUsers ? (
+                                <div className="flex items-center">
+                                    {stackUsers.map((stackUser, index) => (
+                                        <span
+                                            key={stackUser.account_id || String(stackUser._id ?? index)}
+                                            className={cn('relative inline-flex items-center', {
+                                                '-ml-2.5': index > 0,
+                                            })}
+                                            style={{ zIndex: stackUsers.length - index }}
+                                        >
+                                            {index === 0 && userLink ? (
+                                                <Link href={userLink} onClick={stopPropagation}>
+                                                    <Avatar
+                                                        src={stackUser.avatar}
+                                                        size={40}
+                                                        alt={stackUser.account_id || stackUser.display_name || ''}
+                                                    />
+                                                </Link>
+                                            ) : (
+                                                <Avatar
+                                                    src={stackUser.avatar}
+                                                    size={40}
+                                                    alt={stackUser.account_id || stackUser.display_name || ''}
+                                                />
+                                            )}
+                                        </span>
+                                    ))}
+                                </div>
+                            ) : avatar && userLink ? (
                                 <Link href={userLink} onClick={stopPropagation}>
                                     {avatar}
                                 </Link>
@@ -98,12 +197,14 @@ export function UnifiedNotificationBase({
                                 avatar
                             )}
                             <div className="flex items-center space-x-2">
-                                <FireflyMonochromeIcon
-                                    fontSize={15}
-                                    width={15}
-                                    height={15}
-                                    className="inline shrink-0 text-second"
-                                />
+                                {sourceIcon ?? (
+                                    <FireflyMonochromeIcon
+                                        fontSize={15}
+                                        width={15}
+                                        height={15}
+                                        className="inline shrink-0 text-second"
+                                    />
+                                )}
                                 <span className="text-xs leading-4 text-secondary">
                                     <TimestampFormatter time={timestamp} />
                                 </span>
@@ -127,6 +228,7 @@ interface ArticleLikeNotificationProps {
 function ArticleLikeNotification({ notification }: ArticleLikeNotificationProps) {
     const router = useRouter();
     const user = notification.data.user;
+    const users = notification.data.users;
     const data = notification.data;
 
     const userName = user?.display_name;
@@ -144,8 +246,9 @@ function ArticleLikeNotification({ notification }: ArticleLikeNotificationProps)
     return (
         <UnifiedNotificationBase
             user={user}
+            users={users}
             timestamp={notification.timestamp}
-            title={<LikeNotificationTitle userName={userName} itemType="article" />}
+            title={<LikeNotificationTitle userName={userName} users={users} itemType="article" />}
             onClick={handleClick}
         >
             <div className="mt-2">
@@ -161,12 +264,13 @@ interface BetLikeNotificationProps {
 
 function BetLikeNotification({ notification }: BetLikeNotificationProps) {
     const user = notification.data.user;
+    const users = notification.data.users;
     const data = notification.data;
     const userName = user?.display_name;
 
     const betActivity = useMemo(() => {
         if (data?.transactionHash && data?.eventSlug) {
-            return formatPolymarketFromFirefly(data);
+            return formatPolymarketFromFirefly(data as FireflyPolymarketActivity);
         }
         return null;
     }, [data]);
@@ -176,8 +280,9 @@ function BetLikeNotification({ notification }: BetLikeNotificationProps) {
     return (
         <UnifiedNotificationBase
             user={user}
+            users={users}
             timestamp={notification.timestamp}
-            title={<LikeNotificationTitle userName={userName} itemType="bet activity" />}
+            title={<LikeNotificationTitle userName={userName} users={users} itemType="betActivity" />}
             isClickable={false}
         >
             {betActivity ? (
@@ -195,6 +300,7 @@ interface DAOLikeNotificationProps {
 
 function DAOLikeNotification({ notification }: DAOLikeNotificationProps) {
     const user = notification.data.user;
+    const users = notification.data.users;
     const data = notification.data;
     const userName = user?.display_name;
 
@@ -211,8 +317,9 @@ function DAOLikeNotification({ notification }: DAOLikeNotificationProps) {
     return (
         <UnifiedNotificationBase
             user={user}
+            users={users}
             timestamp={notification.timestamp}
-            title={<LikeNotificationTitle userName={userName} itemType="DAO activity" />}
+            title={<LikeNotificationTitle userName={userName} users={users} itemType="daoActivity" />}
             isClickable={false}
         >
             <div className="mt-2">
@@ -251,6 +358,7 @@ export const UnifiedNotificationItem = memo<UnifiedNotificationItemProps>(functi
         // getNotificationItemContent before reaching here; kept for exhaustiveness.
         case NotificationType.Act:
         case NotificationType.Comment:
+        case NotificationType.Copy:
         case NotificationType.Follow:
         case NotificationType.LikeLimo:
         case NotificationType.LikeMatters:
@@ -258,6 +366,10 @@ export const UnifiedNotificationItem = memo<UnifiedNotificationItemProps>(functi
         case NotificationType.LikeParagraph:
         case NotificationType.Mention:
         case NotificationType.Mirror:
+        case NotificationType.PerpsFilled:
+        case NotificationType.PerpsLiquidated:
+        case NotificationType.PerpsSl:
+        case NotificationType.PerpsTp:
         case NotificationType.Quote:
         case NotificationType.Reaction:
         case NotificationType.Schedule:

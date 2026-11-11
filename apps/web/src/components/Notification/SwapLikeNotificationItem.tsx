@@ -7,7 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { memo, useCallback } from 'react';
 
 import { SwapOperationDescription } from '#/components/Notification/SwapOperationDescription.js';
-import { UnifiedNotificationBase } from '#/components/Notification/UnifiedNotificationItem.js';
+import { FireflyUserName, UnifiedNotificationBase } from '#/components/Notification/UnifiedNotificationItem.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
 import { getSwapActivityByHash } from '#/providers/firefly/endpoint/getSwapActivityByHash.js';
@@ -21,7 +21,7 @@ export const SwapLikeNotificationItem = memo<SwapLikeNotificationItemProps>(func
     notification,
 }) {
     const router = useRouter();
-    const { user, reaction_id, chain_id } = notification.data;
+    const { user, users, reaction_id, chain_id } = notification.data;
     const userName = user?.display_name;
 
     // Shares the transaction-detail cache key, so the tx page and this row reuse one fetch.
@@ -36,15 +36,31 @@ export const SwapLikeNotificationItem = memo<SwapLikeNotificationItemProps>(func
 
     if (!userName) return null;
 
+    // Aggregated rows (several likers of one transaction merged within a page)
+    // render "A, B and N others liked your transaction".
+    const reactors = users ?? [];
+
     return (
         <UnifiedNotificationBase
             user={user}
             userLink={getProfileUrl({ source: Source.Firefly, profileId: user.account_id })}
             timestamp={notification.timestamp}
             title={
-                <Trans>
-                    <span className="font-bold">{userName}</span> liked your <strong>transaction</strong>
-                </Trans>
+                reactors.length === 2 ? (
+                    <Trans>
+                        <FireflyUserName user={reactors[0]} /> and <FireflyUserName user={reactors[1]} /> liked your{' '}
+                        <strong>transaction</strong>
+                    </Trans>
+                ) : reactors.length > 2 ? (
+                    <Trans>
+                        <FireflyUserName user={reactors[0]} />, <FireflyUserName user={reactors[1]} /> and{' '}
+                        {reactors.length - 2} others liked your <strong>transaction</strong>
+                    </Trans>
+                ) : (
+                    <Trans>
+                        <span className="font-bold">{userName}</span> liked your <strong>transaction</strong>
+                    </Trans>
+                )
             }
             onClick={handleClick}
         >

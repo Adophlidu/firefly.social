@@ -2167,6 +2167,9 @@ interface UnifiedNotificationData {
     type: string;
     data: {
         [key: string]: any;
+        user?: FireflyNotificationUser;
+        /** Present when consecutive likers of the same content were aggregated client-side. */
+        users?: FireflyNotificationUser[];
     };
     created_at: string;
 }
@@ -2180,7 +2183,7 @@ export interface UnifiedNotification {
 }
 
 /** Firefly account shown in a unified notification (backend NotificationUserDto). */
-interface FireflyNotificationUser {
+export interface FireflyNotificationUser {
     _id: number;
     account_id: string;
     display_name: string;
@@ -2197,21 +2200,28 @@ interface LikeSwapNotificationData {
     chain_id: number;
     reaction_owner_id: string;
     user: FireflyNotificationUser;
+    /** Present when consecutive likers of the same swap were aggregated client-side. */
+    users?: FireflyNotificationUser[];
     all_platform_info?: Record<string, unknown>;
     created_at: string;
 }
 
 /**
  * `data` payload for a quote of one of the viewer's swap transactions
- * (backend `quote` notification, post_type `swap_quote`). No `chain_id` yet —
- * parsed from the `/tx/:chainId/:hash` embed URL when possible.
+ * (backend `quote` notification). The v1 shape carried the parsed post
+ * (`target_id`/`text`/`embeds`); v2 rows carry the raw stored post
+ * (`post_body` with the `/tx/:chainId/:hash` link, `post_id`, `to_handle`).
  */
 interface SwapQuoteNotificationData {
-    target_id: string;
-    platform_post_id: string;
-    text: string;
-    embeds: string[];
-    embeds_type: string[];
+    target_id?: string;
+    /** The quote's post id per platform it was cross-posted to (jsonb map: `twitter`/`farcaster`/`lens`). */
+    platform_post_id?: Record<string, string>;
+    text?: string;
+    embeds?: string[];
+    embeds_type?: string[];
+    post_body?: string;
+    post_id?: string;
+    to_handle?: string;
     user: FireflyNotificationUser;
     all_platform_info?: Record<string, unknown>;
     created_at: string;
@@ -2235,25 +2245,26 @@ export interface SwapQuoteNotification {
 }
 
 /**
- * `data` payload for a polymarket reward notification — a reward record from
- * `/v2/polymarket/user/activity/reward`, whose detail lives in the prediction
- * wallet history.
+ * `data` payload for a `rank_reward` notification (v2 `rank_reward` row): a
+ * reward settlement record. `ext` is a JSON-encoded string with the on-chain
+ * send details (`sendHash`, `proxyAddress`, `pnl`, ...).
  */
 export interface PolymarketRewardNotificationData {
-    id?: string;
-    /** Reward record type, e.g. `fifa_daily_reward` (always ends with `_reward`). */
-    type: string;
-    /** Reward time in seconds (tx-hash time). */
-    timestamp?: number;
-    /** On-chain transaction hash of the reward distribution. */
-    transactionHash?: string;
-    createdAt?: string;
-    depositWithdraw?: {
-        tx_type: string;
-        target_address: string;
-        /** USDC amount with 6 decimals, e.g. `"12500000"` = $12.50. */
-        amount: string;
-    };
+    /** Reward record type, e.g. `polymarket_activity_rank_reward`. */
+    record_type: string;
+    /** Deduplication id built from the distribution tx. */
+    biz_id?: string;
+    amount_usd?: number;
+    /** USDC amount with 6 decimals, e.g. `"200000"` = $0.20. */
+    amount_raw?: string;
+    amount_raw_num?: number;
+    ext?: string;
+    created_at?: string;
+    /** Reward time in seconds. */
+    event_time?: number;
+    proxy_address?: string;
+    flow_direction?: string;
+    [key: string]: unknown;
 }
 
 export interface PolymarketRewardNotification {
@@ -2264,17 +2275,88 @@ export interface PolymarketRewardNotification {
     notificationId: string;
 }
 
-export type PolymarketRewardNotificationsResponse = Response<{
-    result?: PolymarketRewardNotificationData[];
-    activities?: PolymarketRewardNotificationData[];
-    list?: PolymarketRewardNotificationData[];
-    /** Cursor for the next page; `null` when there is no next page. */
-    cursor?: string | null;
-    nextCursor?: string;
-}>;
+/**
+ * `data` payload for a copy-trade notification (backend `copy` type): someone
+ * copied one of the viewer's swap transactions. Token fields describe the
+ * copied trade so the swap card renders without a network round-trip.
+ */
+interface CopyTradeNotificationData {
+    /** The copier's transaction hash. */
+    hash: string;
+    /** The copied (viewer's) transaction hash. */
+    target_hash?: string;
+    target_owner_address?: string;
+    sender_address?: string;
+    user: FireflyNotificationUser;
+    all_platform_info?: Record<string, unknown>;
+    from_token_address?: string;
+    from_token_name?: string;
+    from_token_symbol?: string;
+    from_token_logo?: string;
+    from_token_decimal?: number;
+    from_token_amount?: string;
+    to_token_address?: string;
+    to_token_name?: string;
+    to_token_symbol?: string;
+    to_token_logo?: string;
+    to_token_decimal?: number;
+    to_token_amount?: string;
+    dex_name?: string;
+    dex_logo?: string;
+    from_chain_id?: number;
+    to_chain_id?: number;
+    route_addr?: string;
+    is_like?: boolean;
+    created_at: string;
+    [key: string]: unknown;
+}
 
-export type AllNotificationsResponse = Response<{
-    notifications: UnifiedNotificationData[];
+export interface CopyTradeNotification {
+    source: Source.Firefly;
+    type: SocialNotificationType.Copy;
+    data: CopyTradeNotificationData;
+    timestamp: number;
+    notificationId: string;
+}
+
+/**
+ * `data` payload for a perps notification (order filled / take profit / stop
+ * loss / liquidation). Field names follow the backend contract; the payload
+ * shape is still settling, so every render input is optional.
+ */
+interface PerpsNotificationData {
+    /** Market coin, e.g. `BTC-USDC`. */
+    coin?: string;
+    symbol?: string;
+    side?: string;
+    amount?: string;
+    size?: string;
+    price?: string;
+    created_at?: string;
+    [key: string]: unknown;
+}
+
+export interface PerpsNotification {
+    source: Source.Firefly;
+    type:
+        | SocialNotificationType.PerpsFilled
+        | SocialNotificationType.PerpsLiquidated
+        | SocialNotificationType.PerpsSl
+        | SocialNotificationType.PerpsTp;
+    data: PerpsNotificationData;
+    timestamp: number;
+    notificationId: string;
+}
+
+/** A row of `GET /v2/notifications`: payload fields at the top level plus type metadata. */
+export interface V2NotificationRow {
+    mainType: string;
+    subType: string;
+    [key: string]: unknown;
+}
+
+export type V2NotificationsResponse = Response<{
+    notifications: V2NotificationRow[];
     pagination: {
         total: number;
         page: number;

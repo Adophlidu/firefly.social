@@ -481,9 +481,10 @@ export enum EventId {
     NOTIFICATION_LENS_TAB_CLICK = 'notification_lens_click',
     NOTIFICATION_FARCASTER_TAB_CLICK = 'notification_farcaster_click',
     NOTIFICATION_BSKY_TAB_CLICK = 'notification_bsky_click',
-    NOTIFICATION_SYSTEM_ALERTS_TAB_CLICK = 'notification_system_alerts_click',
-    NOTIFICATION_MENTIONS_TAB_CLICK = 'notification_mentions_click',
-    NOTIFICATION_INTERACTIONS_TAB_CLICK = 'notification_interactions_click',
+    NOTIFICATION_ME_TAB_CLICK = 'notification_me_click',
+    NOTIFICATION_REACTIONS_TAB_CLICK = 'notification_reactions_click',
+    NOTIFICATION_FIREFLY_TAB_CLICK = 'notification_firefly_click',
+    NOTIFICATION_TRADES_TAB_CLICK = 'notification_trades_click',
 
     // profile wallet tabs
     PROFILE_WALLET_ACTIVITIES_TAB_CLICK = 'profile_wallet_activities_click',
@@ -2107,19 +2108,25 @@ export interface Events extends Record<EventId, Event> {
             firefly_account_id: string;
         };
     };
-    [EventId.NOTIFICATION_SYSTEM_ALERTS_TAB_CLICK]: {
+    [EventId.NOTIFICATION_ME_TAB_CLICK]: {
         type: EventType.Interact;
         parameters: {
             firefly_account_id: string;
         };
     };
-    [EventId.NOTIFICATION_MENTIONS_TAB_CLICK]: {
+    [EventId.NOTIFICATION_REACTIONS_TAB_CLICK]: {
         type: EventType.Interact;
         parameters: {
             firefly_account_id: string;
         };
     };
-    [EventId.NOTIFICATION_INTERACTIONS_TAB_CLICK]: {
+    [EventId.NOTIFICATION_FIREFLY_TAB_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.NOTIFICATION_TRADES_TAB_CLICK]: {
         type: EventType.Interact;
         parameters: {
             firefly_account_id: string;

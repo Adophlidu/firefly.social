@@ -634,21 +634,20 @@ export enum NotificationSourceType {
 /** Behavior-based notification tabs. Values are the URL segments under /notifications/. */
 export enum NotificationTab {
     All = 'all',
-    SystemAlerts = 'system-alerts',
-    Mentions = 'mentions',
-    Interactions = 'interactions',
+    Me = 'me',
+    Reactions = 'reactions',
+    Firefly = 'firefly',
+    Trades = 'trades',
     Lens = 'lens',
     Farcaster = 'farcaster',
-    /** Mapped for the future Trading tab; never routed to and excluded from All. */
-    Trading = 'trading',
 }
 
 /** Behavior categories a notification type can be sorted into. */
 export enum NotificationCategory {
-    SystemAlerts = 'system-alerts',
-    Mentions = 'mentions',
-    Interactions = 'interactions',
-    Trading = 'trading',
+    Me = 'me',
+    Reactions = 'reactions',
+    Firefly = 'firefly',
+    Trades = 'trades',
 }
 
 export enum NotificationType {
@@ -669,6 +668,11 @@ export enum NotificationType {
     LikeBets = 'like_bets',
     LikeDAO = 'like_dao',
     PredictionReward = 'prediction_reward',
+    Copy = 'copy',
+    PerpsFilled = 'perps_filled',
+    PerpsLiquidated = 'perps_liquidated',
+    PerpsSl = 'perps_sl',
+    PerpsTp = 'perps_tp',
 }
 
 // --- Wallet, tokens & swap ---

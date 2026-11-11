@@ -1,47 +1,134 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
-import { Source } from '@dimensiondev/enums';
+import { type SocialSource, Source } from '@dimensiondev/enums';
 import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo } from 'react';
 
+import { getPostDetailQuery } from '#/app/[locale]/(normal)/(detail)/post/[source]/[id]/(detail)/query.js';
+import { PostActions } from '#/components/Actions/PostActions.js';
 import { SwapOperationDescription } from '#/components/Notification/SwapOperationDescription.js';
 import { UnifiedNotificationBase } from '#/components/Notification/UnifiedNotificationItem.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
 import { getSwapActivityByHash } from '#/providers/firefly/endpoint/getSwapActivityByHash.js';
-import type { SwapQuoteNotification } from '#/providers/types/Firefly.js';
+import type { SwapActivity, SwapQuoteNotification } from '#/providers/types/Firefly.js';
 
 interface SwapQuoteNotificationItemProps {
     notification: SwapQuoteNotification;
 }
 
+/** `platform_post_id` keys → the source whose `getPostById` resolves that copy. */
+const PLATFORM_SOURCES: Record<string, SocialSource> = {
+    twitter: Source.Twitter,
+    farcaster: Source.Farcaster,
+    lens: Source.Lens,
+};
+
 /**
- * The quote payload carries no chain id yet (backend follow-up): resolve the quoted
- * transaction from the `/tx/:chainId/:hash` embed URL, and fall back to hiding the
- * operation pill when neither is available.
+ * The quote payload carries no chain id (backend follow-up): resolve the quoted
+ * transaction from the `/tx/:chainId/:hash` URL — the v1 payload lists it in
+ * `embeds`, the v2 row embeds it in the `post_body` — and fall back to hiding
+ * the operation pill when neither is available.
  */
-function parseSwapTxFromEmbeds(embeds?: string[]): { chainId: number; hash: string } | null {
-    for (const embed of embeds ?? []) {
-        const match = /\/tx\/(\d+)\/(0x[a-fA-F0-9]+)/.exec(embed);
+function parseSwapTxFromUrls(urls: Array<string | undefined>): { chainId: number; hash: string } | null {
+    for (const url of urls) {
+        if (!url) continue;
+        const match = /\/tx\/(\d+)\/(0x[a-fA-F0-9]+)/.exec(url);
         if (match) return { chainId: Number(match[1]), hash: match[2] };
     }
+
     return null;
 }
+
+interface SwapQuoteRowProps {
+    notification: SwapQuoteNotification;
+    activity: SwapActivity | null | undefined;
+    onClick: () => void;
+    isClickable: boolean;
+    /** Identifies the platform copy this row represents; absent on unsplit rows. */
+    source?: SocialSource;
+    /** The platform post id to resolve the interaction bar from. */
+    actionsPostId?: string;
+}
+
+/**
+ * One quote row. Rows without a platform copy render as before; a platform row
+ * additionally shows the platform badge and a `PostActions` bar acting on that
+ * platform's copy of the quote (degrades to no bar while it loads or fails).
+ */
+const SwapQuoteRow = memo(function SwapQuoteRow({
+    notification,
+    activity,
+    onClick,
+    isClickable,
+    source,
+    actionsPostId,
+}: SwapQuoteRowProps) {
+    const { user, text, post_body } = notification.data;
+    const userName = user?.display_name;
+
+    // Shares the post-detail cache key, so the post page and this bar reuse one
+    // fetch. Rows without a platform copy skip the query entirely.
+    const { data: post } = useQuery(
+        source && actionsPostId
+            ? getPostDetailQuery(source, actionsPostId)
+            : { queryKey: ['swap-quote-row', notification.notificationId], enabled: false },
+    );
+
+    if (!userName) return null;
+
+    return (
+        <UnifiedNotificationBase
+            user={user}
+            userLink={getProfileUrl({ source: Source.Firefly, profileId: user.account_id })}
+            timestamp={notification.timestamp}
+            icon={<ChatIcon className="text-secondary" width={24} height={24} />}
+            sourceIcon={source ? <SocialSourceIcon mono source={source} className="text-second" /> : undefined}
+            title={
+                <Trans>
+                    <span className="font-bold">{userName}</span> quoted your <strong>transaction</strong>
+                </Trans>
+            }
+            onClick={onClick}
+            isClickable={isClickable}
+        >
+            {text || post_body ? (
+                <p className="mt-1.5 line-clamp-3 whitespace-pre-wrap text-base leading-5 text-main">
+                    {text || post_body}
+                </p>
+            ) : null}
+            {activity ? (
+                <div className="mt-1.5">
+                    <SwapOperationDescription activity={activity} />
+                </div>
+            ) : null}
+            {post ? (
+                <div className="mt-1" onClick={stopPropagation}>
+                    <PostActions post={post} disablePadding />
+                </div>
+            ) : null}
+        </UnifiedNotificationBase>
+    );
+});
 
 export const SwapQuoteNotificationItem = memo<SwapQuoteNotificationItemProps>(function SwapQuoteNotificationItem({
     notification,
 }) {
     const router = useRouter();
-    const { user, text, embeds, target_id, chain_id } = notification.data;
-    const userName = user?.display_name;
+    const { post_body, embeds, target_id, chain_id, platform_post_id } = notification.data;
 
-    const txFromEmbeds = useMemo(() => parseSwapTxFromEmbeds(embeds), [embeds]);
-    const chainId = chain_id ?? txFromEmbeds?.chainId;
-    // `target_id` is the quoted swap's tx hash; the embed URL is the fallback.
-    const hash = target_id || txFromEmbeds?.hash;
+    const txFromUrls = useMemo(
+        () => parseSwapTxFromUrls([...(embeds ?? []), ...(post_body ? [post_body] : [])]),
+        [embeds, post_body],
+    );
+    const chainId = chain_id ?? txFromUrls?.chainId;
+    // `target_id` is the quoted swap's tx hash; the embed/post URLs are the fallback.
+    const hash = target_id || txFromUrls?.hash;
 
     // Shares the transaction-detail cache key, so the tx page and this row reuse one fetch.
     const { data: activity } = useQuery({
@@ -55,30 +142,39 @@ export const SwapQuoteNotificationItem = memo<SwapQuoteNotificationItemProps>(fu
         router.push(resolveTxPageUrl(hash, chainId, activity ?? null));
     }, [router, hash, chainId, activity]);
 
-    if (!userName) return null;
+    // One row per platform the quote was cross-posted to, each with its own
+    // interaction bar; rows without the map keep the legacy single rendering.
+    const platformRows = useMemo(() => {
+        return Object.entries(platform_post_id ?? {}).flatMap(([platform, postId]) => {
+            const source = PLATFORM_SOURCES[platform];
+            return source && postId ? [{ source, postId }] : [];
+        });
+    }, [platform_post_id]);
+
+    if (platformRows.length === 0) {
+        return (
+            <SwapQuoteRow
+                notification={notification}
+                activity={activity}
+                onClick={handleClick}
+                isClickable={!!hash && !!chainId}
+            />
+        );
+    }
 
     return (
-        <UnifiedNotificationBase
-            user={user}
-            userLink={getProfileUrl({ source: Source.Firefly, profileId: user.account_id })}
-            timestamp={notification.timestamp}
-            icon={<ChatIcon className="text-secondary" width={24} height={24} />}
-            title={
-                <Trans>
-                    <span className="font-bold">{userName}</span> quoted your <strong>transaction</strong>
-                </Trans>
-            }
-            onClick={handleClick}
-            isClickable={!!hash && !!chainId}
-        >
-            {text ? (
-                <p className="mt-1.5 line-clamp-3 whitespace-pre-wrap text-base leading-5 text-main">{text}</p>
-            ) : null}
-            {activity ? (
-                <div className="mt-1.5">
-                    <SwapOperationDescription activity={activity} />
-                </div>
-            ) : null}
-        </UnifiedNotificationBase>
+        <>
+            {platformRows.map((row) => (
+                <SwapQuoteRow
+                    key={`${notification.notificationId}-${row.source}`}
+                    notification={notification}
+                    activity={activity}
+                    onClick={handleClick}
+                    isClickable={!!hash && !!chainId}
+                    source={row.source}
+                    actionsPostId={row.postId}
+                />
+            ))}
+        </>
     );
 });

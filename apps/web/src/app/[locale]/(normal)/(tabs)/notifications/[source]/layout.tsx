@@ -1,5 +1,4 @@
 import { SORTED_NOTIFICATION_TABS } from '@dimensiondev/constants/computed';
-import { NotificationTab } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
 import { msg } from '@lingui/core/macro';
@@ -12,12 +11,12 @@ import { NotificationTabs } from '#/components/Notification/NotificationTabs.js'
 import { SignedIn } from '#/components/SignedIn.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
-import { resolveNotificationTabFromSegment } from '#/helpers/resolveNotificationTab.js';
+import {
+    NOTIFICATION_TAB_LEGACY_SEGMENTS,
+    resolveNotificationTabFromSegment,
+} from '#/helpers/resolveNotificationTab.js';
 import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
 import { setupLocaleFromParams } from '#/i18n/static.js';
-
-// Removed protocol tabs still circulating in old links; they land on the merged list.
-const LEGACY_NOTIFICATION_SEGMENTS = ['x', 'bsky', 'twitter'];
 
 export function generateStaticParams() {
     return SORTED_NOTIFICATION_TABS.map((tab) => ({ source: tab }));
@@ -37,8 +36,9 @@ export default async function Layout(props: Props) {
 
     // Locale-prefixed URLs bypass the proxy's legacy redirects, so this layout is
     // the authoritative redirect for removed notification segments.
-    if (LEGACY_NOTIFICATION_SEGMENTS.includes(params.source)) {
-        redirect(resolveNotificationUrl(NotificationTab.All), RedirectType.replace);
+    const legacyTab = NOTIFICATION_TAB_LEGACY_SEGMENTS[params.source];
+    if (legacyTab) {
+        redirect(resolveNotificationUrl(legacyTab), RedirectType.replace);
     }
 
     const tab = resolveNotificationTabFromSegment(params.source);

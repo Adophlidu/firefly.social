@@ -4,8 +4,10 @@ import { ChatIcon } from '@dimensiondev/icons/ChatIcon';
 import { DollarCircleIcon } from '@dimensiondev/icons/DollarCircleIcon';
 import { HeartIcon } from '@dimensiondev/icons/HeartIcon';
 import { LayersIcon } from '@dimensiondev/icons/LayersIcon';
+import { PerpetualsIcon } from '@dimensiondev/icons/PerpetualsIcon';
 import { PredictionsIcon } from '@dimensiondev/icons/PredictionsIcon';
 import { RepostIcon } from '@dimensiondev/icons/RepostIcon';
+import { TradeIcon } from '@dimensiondev/icons/TradeIcon';
 import { UserAddIcon } from '@dimensiondev/icons/UserAddIcon';
 import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import type { FunctionComponent, SVGAttributes } from 'react';
@@ -34,6 +36,11 @@ export const resolveNotificationIcon = createLookupTableResolver<
         // Reward notifications render via their own component (PolymarketRewardNotificationItem),
         // but the lookup table requires every NotificationType to be covered.
         [NotificationType.PredictionReward]: PredictionsIcon,
+        [NotificationType.Copy]: TradeIcon,
+        [NotificationType.PerpsFilled]: PerpetualsIcon,
+        [NotificationType.PerpsLiquidated]: PerpetualsIcon,
+        [NotificationType.PerpsSl]: PerpetualsIcon,
+        [NotificationType.PerpsTp]: PerpetualsIcon,
     },
     null,
 );

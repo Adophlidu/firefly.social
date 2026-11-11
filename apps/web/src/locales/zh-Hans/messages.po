@@ -52,9 +52,6 @@ msgstr "已退款"
 msgid "Code font size"
 msgstr "代码字号"
 
-msgid "Mentions"
-msgstr "提及"
-
 msgid "Volume"
 msgstr "交易量"
 
@@ -362,6 +359,10 @@ msgstr "历史"
 
 msgid "Money laundering."
 msgstr "洗钱。"
+
+#. placeholder {0}: reactors.length - 2
+msgid "<0/>, <1/> and {0} others liked your <2>transaction</2>"
+msgstr "<0/>、<1/> 和其他 {0} 人点赞了你的<2>交易</2>"
 
 msgid "Enter a new password to verify your identity."
 msgstr "请输入新密码以验证身份。"
@@ -805,6 +806,9 @@ msgstr "存在外部调用的潜在风险。"
 msgid "Muted {handleOrEnsOrAddress}."
 msgstr "隐藏 {handleOrEnsOrAddress}"
 
+msgid "Your {coin} position has been liquidated."
+msgstr "你的 {coin} 仓位已被强平。"
+
 msgid "Enter invite code here"
 msgstr "在此输入邀请码"
 
@@ -967,6 +971,9 @@ msgstr "firefly.eth 向您发送了打赏 100 USDC"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授权已被拒绝。"
+
+msgid "Position Liquidated"
+msgstr "仓位已强平"
 
 msgid "Poll"
 msgstr "投票"
@@ -1318,9 +1325,6 @@ msgstr "该二维码已失效，请刷新后重试。"
 msgid "Failed to login profile by orb"
 msgstr "Orb 登录失败"
 
-msgid "System Alerts"
-msgstr "系统通知"
-
 msgid "This token cannot be hidden."
 msgstr "无法隐藏该代币。"
 
@@ -1614,6 +1618,10 @@ msgstr "获胜"
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "授权 {who} 支出 {formatted} {0}"
+
+#. placeholder {0}: formatTokenUSD(rewardAmount)
+msgid "You have <0>{0}</0> rewards sent to your Tokens Account."
+msgstr "你有 <0>{0}</0> 奖励已发送至你的代币账户。"
 
 msgid "Edit profile"
 msgstr "编辑个人资料"
@@ -2125,6 +2133,9 @@ msgstr "搜索技能"
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 已完成"
 
+msgid "<0>{userName}</0> liked your <1>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</1>"
+msgstr "<0>{userName}</0> 点赞了你的<1>{itemType, select, article {文章} betActivity {投注动态} daoActivity {DAO 活动} other {内容}}</1>"
+
 msgid "Follow Pending"
 msgstr "等待关注请求通过"
 
@@ -2173,9 +2184,6 @@ msgstr "是否打满全程？"
 
 msgid "Allow Domain"
 msgstr "允许域名"
-
-msgid "Interactions"
-msgstr "互动"
 
 msgid "Total trade"
 msgstr "总交易量"
@@ -2262,6 +2270,10 @@ msgstr "输入您在 Firefly 的昵称"
 
 msgid "Played"
 msgstr "场次"
+
+#. placeholder {0}: data.side ?? ''
+msgid "Your {0} order for {amount} {coin} filled at ${price}."
+msgstr "你的 {0} 订单已按 ${price} 成交 {amount} {coin}。"
 
 msgid "All followed"
 msgstr "已全部关注"
@@ -2857,6 +2869,9 @@ msgstr "首支得分球队"
 msgid "Shots"
 msgstr "射门"
 
+msgid "Take Profit Executed"
+msgstr "止盈已执行"
+
 msgid "Your Firefly Account is now connected"
 msgstr "你的 Firefly 账户已连接"
 
@@ -3421,6 +3436,9 @@ msgstr "在 Firefly 上掌握最新动态！"
 
 msgid "Log in with your X account to view"
 msgstr "使用你的X账户登录以查看"
+
+msgid "Rewards have been sent to your account."
+msgstr "奖励已发送至你的账户。"
 
 msgid "Login to Firefly"
 msgstr "登录 Firefly"
@@ -5193,6 +5211,9 @@ msgstr "此预览已过期"
 msgid "Enter number of winners"
 msgstr "输入获奖人数"
 
+msgid "Stop Loss Triggered"
+msgstr "止损已触发"
+
 msgid "<0>Posted</0><1>an article on <2/></1>"
 msgstr "<0>发布了</0><1>一篇文章于 <2/></1>"
 
@@ -5429,9 +5450,6 @@ msgstr "图表"
 
 msgid "Others"
 msgstr "其他"
-
-msgid "<0>{userName}</0> liked your <1>{itemType}</1>"
-msgstr "<0>{userName}</0> 点赞了你的 <1>{itemType}</1>"
 
 msgid "This token is not issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "此代币不是由其声明的团队发布的。某些骗子将创建一个相同名称的代币来欺诈用户。"
@@ -5741,6 +5759,9 @@ msgstr "平台筛选"
 msgid "Chain filter"
 msgstr "链"
 
+msgid "Your order was filled."
+msgstr "你的订单已成交。"
+
 msgid "Post with link"
 msgstr "发布分享链接"
 
@@ -5785,9 +5806,6 @@ msgstr "新"
 #. placeholder {0}: resolveSourceName(Source.Lens)
 msgid "Your {0} account is now connected."
 msgstr "您的 {0} 账号已连接。"
-
-msgid "Rewards have been sent to your Prediction Account."
-msgstr "奖励已发送至你的预测账户。"
 
 msgid "Media error. Attempting recovery..."
 msgstr "媒体出错，正在尝试恢复…"
@@ -5917,6 +5935,9 @@ msgstr "{head} 等 {total} 个钱包"
 
 msgid "<0/> and <1/>"
 msgstr "<0/> 和 <1/>"
+
+msgid "Your {coin} TP order was filled."
+msgstr "你的 {coin} 止盈订单已成交。"
 
 msgid "Post has been deleted"
 msgstr "帖子已被删除"
@@ -6098,6 +6119,9 @@ msgstr "过去 30 天"
 
 msgid "No tax changes found for personal addresses."
 msgstr "未发现个人地址的税务变更。"
+
+msgid "@Me"
+msgstr "@Me"
 
 msgid "View Finished"
 msgstr "查看已结束赛事"
@@ -6387,6 +6411,9 @@ msgstr "转发"
 msgid "Privacy"
 msgstr "隐私"
 
+msgid "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
+msgstr "<0/> 和 <1/> 点赞了你的<2>{itemType, select, article {文章} betActivity {投注动态} daoActivity {DAO 活动} other {内容}}</2>"
+
 msgid "Firefly AI hasn't remembered anything about you yet."
 msgstr "Firefly AI 还没有记住关于你的任何内容。"
 
@@ -6497,6 +6524,10 @@ msgstr "资金费率和未平仓权益说明了什么？"
 
 msgid "Archived chats"
 msgstr "已归档的聊天"
+
+#. placeholder {0}: reactors.length - 2
+msgid "<0/>, <1/> and {0} others liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
+msgstr "<0/>、<1/> 和其他 {0} 人点赞了你的<2>{itemType, select, article {文章} betActivity {投注动态} daoActivity {DAO 活动} other {内容}}</2>"
 
 msgid "Suggest what to ask next under each reply."
 msgstr "在每条回复下方建议接下来可以问什么。"
@@ -7390,6 +7421,9 @@ msgstr "登录以查看持仓"
 msgid "Comment on X once"
 msgstr "在 X 上评论一次"
 
+msgid "Your {coin} SL order was triggered to protect your capital."
+msgstr "你的 {coin} 止损订单已触发，以保护你的资金。"
+
 msgid "Keep it safe and do not share"
 msgstr "请妥善保管，切勿分享"
 
@@ -7681,6 +7715,9 @@ msgstr "代币"
 msgid "Failed to disconnect."
 msgstr "断开绑定失败。"
 
+msgid "<0/> and <1/> liked your <2>transaction</2>"
+msgstr "<0/> 和 <1/> 点赞了你的<2>交易</2>"
+
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "一个账户畅享帖子、代币、DAO 和预测"
 
@@ -7947,6 +7984,9 @@ msgstr "正在查询 {count} 次交易数据"
 
 msgid "Account data is unavailable."
 msgstr "账户数据暂不可用。"
+
+msgid "<0>{userName}</0> copied your <1>transaction</1>"
+msgstr "<0>{userName}</0> 跟单了你的<1>交易</1>"
 
 msgid "Unmuted {handleOrEnsOrAddress}."
 msgstr "已取消隐藏 {handleOrEnsOrAddress}。"
@@ -8439,6 +8479,12 @@ msgstr "已发起 {etherscanCount} 次 Etherscan 请求"
 
 msgid "This token link is not supported."
 msgstr "不支持此代币链接。"
+
+msgid "Reactions"
+msgstr "互动"
+
+msgid "Order Filled"
+msgstr "订单已成交"
 
 msgid "Menu"
 msgstr "菜单"

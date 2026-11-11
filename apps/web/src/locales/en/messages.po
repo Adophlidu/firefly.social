@@ -53,9 +53,6 @@ msgstr "Refunded"
 msgid "Code font size"
 msgstr "Code font size"
 
-msgid "Mentions"
-msgstr "Mentions"
-
 msgid "Volume"
 msgstr "Volume"
 
@@ -365,6 +362,10 @@ msgstr "History"
 
 msgid "Money laundering."
 msgstr "Money laundering."
+
+#. placeholder {0}: reactors.length - 2
+msgid "<0/>, <1/> and {0} others liked your <2>transaction</2>"
+msgstr "<0/>, <1/> and {0} others liked your <2>transaction</2>"
 
 msgid "Enter a new password to verify your identity."
 msgstr "Enter a new password to verify your identity."
@@ -810,6 +811,9 @@ msgstr "Potential risk of external call."
 msgid "Muted {handleOrEnsOrAddress}."
 msgstr "Muted {handleOrEnsOrAddress}."
 
+msgid "Your {coin} position has been liquidated."
+msgstr "Your {coin} position has been liquidated."
+
 msgid "Enter invite code here"
 msgstr "Enter invite code here"
 
@@ -973,6 +977,9 @@ msgstr "firefly.eth tipped you 100 USDC"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} authorization declined."
+
+msgid "Position Liquidated"
+msgstr "Position Liquidated"
 
 msgid "Poll"
 msgstr "Poll"
@@ -1326,9 +1333,6 @@ msgstr "This QR code is no longer valid. Please scan a new one to continue."
 msgid "Failed to login profile by orb"
 msgstr "Failed to login profile by orb"
 
-msgid "System Alerts"
-msgstr "System Alerts"
-
 msgid "This token cannot be hidden."
 msgstr "This token cannot be hidden."
 
@@ -1623,6 +1627,10 @@ msgstr "Won"
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "Approve {who} to spend {formatted} {0}"
+
+#. placeholder {0}: formatTokenUSD(rewardAmount)
+msgid "You have <0>{0}</0> rewards sent to your Tokens Account."
+msgstr "You have <0>{0}</0> rewards sent to your Tokens Account."
 
 msgid "Edit profile"
 msgstr "Edit profile"
@@ -2135,6 +2143,9 @@ msgstr "Search skills"
 msgid "{completed} of {total} done"
 msgstr "{completed} of {total} done"
 
+msgid "<0>{userName}</0> liked your <1>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</1>"
+msgstr "<0>{userName}</0> liked your <1>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</1>"
+
 msgid "Follow Pending"
 msgstr "Follow Pending"
 
@@ -2184,9 +2195,6 @@ msgstr "Go the Distance?"
 
 msgid "Allow Domain"
 msgstr "Allow Domain"
-
-msgid "Interactions"
-msgstr "Interactions"
 
 msgid "Total trade"
 msgstr "Total trade"
@@ -2273,6 +2281,10 @@ msgstr "Enter your nickname on Firefly"
 
 msgid "Played"
 msgstr "Played"
+
+#. placeholder {0}: data.side ?? ''
+msgid "Your {0} order for {amount} {coin} filled at ${price}."
+msgstr "Your {0} order for {amount} {coin} filled at ${price}."
 
 msgid "All followed"
 msgstr "All followed"
@@ -2870,6 +2882,9 @@ msgstr "First Team to Score"
 msgid "Shots"
 msgstr "Shots"
 
+msgid "Take Profit Executed"
+msgstr "Take Profit Executed"
+
 msgid "Your Firefly Account is now connected"
 msgstr "Your Firefly Account is now connected"
 
@@ -3438,6 +3453,9 @@ msgstr "Stay in the loop with Firefly!"
 
 msgid "Log in with your X account to view"
 msgstr "Log in with your X account to view"
+
+msgid "Rewards have been sent to your account."
+msgstr "Rewards have been sent to your account."
 
 msgid "Login to Firefly"
 msgstr "Login to Firefly"
@@ -5223,6 +5241,9 @@ msgstr "This preview has expired"
 msgid "Enter number of winners"
 msgstr "Enter number of winners"
 
+msgid "Stop Loss Triggered"
+msgstr "Stop Loss Triggered"
+
 msgid "<0>Posted</0><1>an article on <2/></1>"
 msgstr "<0>Posted</0><1>an article on <2/></1>"
 
@@ -5459,9 +5480,6 @@ msgstr "Chart"
 
 msgid "Others"
 msgstr "Others"
-
-msgid "<0>{userName}</0> liked your <1>{itemType}</1>"
-msgstr "<0>{userName}</0> liked your <1>{itemType}</1>"
 
 msgid "This token is not issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "This token is not issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
@@ -5774,6 +5792,9 @@ msgstr "Platform filter"
 msgid "Chain filter"
 msgstr "Chain filter"
 
+msgid "Your order was filled."
+msgstr "Your order was filled."
+
 msgid "Post with link"
 msgstr "Post with link"
 
@@ -5819,9 +5840,6 @@ msgstr "NEW"
 #. placeholder {0}: resolveSourceName(Source.Lens)
 msgid "Your {0} account is now connected."
 msgstr "Your {0} account is now connected."
-
-msgid "Rewards have been sent to your Prediction Account."
-msgstr "Rewards have been sent to your Prediction Account."
 
 msgid "Media error. Attempting recovery..."
 msgstr "Media error. Attempting recovery..."
@@ -5953,6 +5971,9 @@ msgstr "{head} among {total} wallets"
 
 msgid "<0/> and <1/>"
 msgstr "<0/> and <1/>"
+
+msgid "Your {coin} TP order was filled."
+msgstr "Your {coin} TP order was filled."
 
 msgid "Post has been deleted"
 msgstr "Post has been deleted"
@@ -6135,6 +6156,9 @@ msgstr "Previous 30 Days"
 
 msgid "No tax changes found for personal addresses."
 msgstr "No tax changes found for personal addresses."
+
+msgid "@Me"
+msgstr "@Me"
 
 msgid "View Finished"
 msgstr "View Finished"
@@ -6425,6 +6449,9 @@ msgstr "Reposts"
 msgid "Privacy"
 msgstr "Privacy"
 
+msgid "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
+msgstr "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
+
 msgid "Firefly AI hasn't remembered anything about you yet."
 msgstr "Firefly AI hasn't remembered anything about you yet."
 
@@ -6535,6 +6562,10 @@ msgstr "What do funding and open interest say?"
 
 msgid "Archived chats"
 msgstr "Archived chats"
+
+#. placeholder {0}: reactors.length - 2
+msgid "<0/>, <1/> and {0} others liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
+msgstr "<0/>, <1/> and {0} others liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
 
 msgid "Suggest what to ask next under each reply."
 msgstr "Suggest what to ask next under each reply."
@@ -7429,6 +7460,9 @@ msgstr "Sign in to view positions"
 msgid "Comment on X once"
 msgstr "Comment on X once"
 
+msgid "Your {coin} SL order was triggered to protect your capital."
+msgstr "Your {coin} SL order was triggered to protect your capital."
+
 msgid "Keep it safe and do not share"
 msgstr "Keep it safe and do not share"
 
@@ -7722,6 +7756,9 @@ msgstr "tokens"
 msgid "Failed to disconnect."
 msgstr "Failed to disconnect."
 
+msgid "<0/> and <1/> liked your <2>transaction</2>"
+msgstr "<0/> and <1/> liked your <2>transaction</2>"
+
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "One account for posts, tokens, DAOs, and predictions"
 
@@ -7989,6 +8026,9 @@ msgstr "Making {count} trade lookups"
 
 msgid "Account data is unavailable."
 msgstr "Account data is unavailable."
+
+msgid "<0>{userName}</0> copied your <1>transaction</1>"
+msgstr "<0>{userName}</0> copied your <1>transaction</1>"
 
 msgid "Unmuted {handleOrEnsOrAddress}."
 msgstr "Unmuted {handleOrEnsOrAddress}."
@@ -8483,6 +8523,12 @@ msgstr "Made {etherscanCount} Etherscan requests"
 
 msgid "This token link is not supported."
 msgstr "This token link is not supported."
+
+msgid "Reactions"
+msgstr "Reactions"
+
+msgid "Order Filled"
+msgstr "Order Filled"
 
 msgid "Menu"
 msgstr "Menu"

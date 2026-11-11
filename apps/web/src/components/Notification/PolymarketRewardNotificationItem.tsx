@@ -11,7 +11,7 @@ import { memo } from 'react';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
-import type { PolymarketRewardNotification } from '#/providers/types/Firefly.js';
+import type { PolymarketRewardNotification, PolymarketRewardNotificationData } from '#/providers/types/Firefly.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
@@ -20,20 +20,33 @@ interface PolymarketRewardNotificationItemProps {
 }
 
 /**
- * The reward endpoint reports the amount as a USDC integer string with 6 decimals
- * (`"12500000"` = $12.50); decimal strings are already human-scale. Same parsing
- * as the wallet's bet history.
+ * The v2 `rank_reward` row reports `amount_usd` directly, with `amount_raw` as
+ * a USDC integer string with 6 decimals (`"200000"` = $0.20) as the fallback.
  */
-function parseRewardAmountUsd(amount?: string): number | null {
-    if (!amount) return null;
-    const value = /^\d+$/.test(amount) ? Number(amount) / 1e6 : Number(amount);
-    return Number.isFinite(value) && value > 0 ? value : null;
+function parseRewardAmountUsd(data: PolymarketRewardNotificationData): number | null {
+    if (typeof data.amount_usd === 'number' && data.amount_usd > 0) return data.amount_usd;
+    if (typeof data.amount_raw_num === 'number' && data.amount_raw_num > 0) return data.amount_raw_num / 1e6;
+    if (typeof data.amount_raw === 'string' && /^\d+$/.test(data.amount_raw)) {
+        const value = Number(data.amount_raw) / 1e6;
+        return Number.isFinite(value) && value > 0 ? value : null;
+    }
+    return null;
+}
+
+/**
+ * Where the reward landed. Every reward written today is a Polymarket activity
+ * reward (record types `polymarket_*` / `fifa_*`); anything else is assumed to
+ * be a plain token payout to the Tokens Account.
+ */
+function isPredictionReward(data: PolymarketRewardNotificationData): boolean {
+    const recordType = data.record_type ?? '';
+    return recordType.startsWith('polymarket') || recordType.startsWith('fifa');
 }
 
 export const PolymarketRewardNotificationItem = memo(function PolymarketRewardNotificationItem({
     notification,
 }: PolymarketRewardNotificationItemProps) {
-    const rewardAmount = parseRewardAmountUsd(notification.data.depositWithdraw?.amount);
+    const rewardAmount = parseRewardAmountUsd(notification.data);
 
     const handleClick = async () => {
         // Open the in-app wallet (bottom-right) at Prediction > History > Trading Activities,
@@ -79,12 +92,19 @@ export const PolymarketRewardNotificationItem = memo(function PolymarketRewardNo
 
                     <div className="mt-2 text-medium font-medium leading-4 text-main">
                         {rewardAmount !== null ? (
-                            <Trans>
-                                You have <span className="font-bold">{formatTokenUSD(rewardAmount)}</span> rewards sent
-                                to your Predictions Account.
-                            </Trans>
+                            isPredictionReward(notification.data) ? (
+                                <Trans>
+                                    You have <span className="font-bold">{formatTokenUSD(rewardAmount)}</span> rewards
+                                    sent to your Predictions Account.
+                                </Trans>
+                            ) : (
+                                <Trans>
+                                    You have <span className="font-bold">{formatTokenUSD(rewardAmount)}</span> rewards
+                                    sent to your Tokens Account.
+                                </Trans>
+                            )
                         ) : (
-                            <Trans>Rewards have been sent to your Prediction Account.</Trans>
+                            <Trans>Rewards have been sent to your account.</Trans>
                         )}
                     </div>
                 </div>

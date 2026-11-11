@@ -52,9 +52,6 @@ msgstr "환불됨"
 msgid "Code font size"
 msgstr "코드 글자 크기"
 
-msgid "Mentions"
-msgstr "멘션"
-
 msgid "Volume"
 msgstr "거래량"
 
@@ -362,6 +359,10 @@ msgstr "기록"
 
 msgid "Money laundering."
 msgstr "자금 세탁."
+
+#. placeholder {0}: reactors.length - 2
+msgid "<0/>, <1/> and {0} others liked your <2>transaction</2>"
+msgstr "<0/>님, <1/>님 외 {0}명이 회원님의 <2>거래</2>에 좋아요를 눌렀습니다"
 
 msgid "Enter a new password to verify your identity."
 msgstr "신원 확인을 위해 새 비밀번호를 입력하세요."
@@ -805,6 +806,9 @@ msgstr "외부 호출의 잠재적 위험이 있습니다."
 msgid "Muted {handleOrEnsOrAddress}."
 msgstr "{handleOrEnsOrAddress}을(를) 숨겼습니다."
 
+msgid "Your {coin} position has been liquidated."
+msgstr "{coin} 포지션이 청산되었습니다."
+
 msgid "Enter invite code here"
 msgstr "초대 코드를 입력하세요"
 
@@ -967,6 +971,9 @@ msgstr "firefly.eth가 회원님에게 100 USDC를 팁으로 보냈습니다"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 인증이 거부되었습니다."
+
+msgid "Position Liquidated"
+msgstr "포지션 청산됨"
 
 msgid "Poll"
 msgstr "투표"
@@ -1318,9 +1325,6 @@ msgstr "이 QR 코드는 더 이상 유효하지 않습니다. 계속하려면 �
 msgid "Failed to login profile by orb"
 msgstr "Orb로 프로필 로그인에 실패했습니다"
 
-msgid "System Alerts"
-msgstr "시스템 알림"
-
 msgid "This token cannot be hidden."
 msgstr "이 토큰은 숨길 수 없습니다."
 
@@ -1614,6 +1618,10 @@ msgstr "승리"
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
+
+#. placeholder {0}: formatTokenUSD(rewardAmount)
+msgid "You have <0>{0}</0> rewards sent to your Tokens Account."
+msgstr "<0>{0}</0> 보상이 토큰 계정으로 전송되었습니다."
 
 msgid "Edit profile"
 msgstr "프로필 편집"
@@ -2125,6 +2133,9 @@ msgstr "스킬 검색"
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 완료"
 
+msgid "<0>{userName}</0> liked your <1>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</1>"
+msgstr "<0>{userName}</0>님이 회원님의 <1>{itemType, select, article {아티클} betActivity {베팅 활동} daoActivity {DAO 활동} other {콘텐츠}}</1>에 좋아요를 눌렀습니다"
+
 msgid "Follow Pending"
 msgstr "팔로우 대기 중"
 
@@ -2173,9 +2184,6 @@ msgstr "풀라운드 진행 여부?"
 
 msgid "Allow Domain"
 msgstr "도메인 허용"
-
-msgid "Interactions"
-msgstr "상호작용"
 
 msgid "Total trade"
 msgstr "총 거래량"
@@ -2262,6 +2270,10 @@ msgstr "Firefly 닉네임 입력"
 
 msgid "Played"
 msgstr "경기"
+
+#. placeholder {0}: data.side ?? ''
+msgid "Your {0} order for {amount} {coin} filled at ${price}."
+msgstr "{amount} {coin} {0} 주문이 ${price}에 체결되었습니다."
 
 msgid "All followed"
 msgstr "모두 팔로우함"
@@ -2857,6 +2869,9 @@ msgstr "먼저 득점하는 팀"
 msgid "Shots"
 msgstr "슈팅"
 
+msgid "Take Profit Executed"
+msgstr "익절 실행 완료"
+
 msgid "Your Firefly Account is now connected"
 msgstr "Firefly 계정이 연결되었습니다"
 
@@ -3421,6 +3436,9 @@ msgstr "Firefly에서 최신 소식을 받아보세요!"
 
 msgid "Log in with your X account to view"
 msgstr "보려면 X 계정으로 로그인하세요"
+
+msgid "Rewards have been sent to your account."
+msgstr "보상이 계정으로 전송되었습니다."
 
 msgid "Login to Firefly"
 msgstr "Firefly 로그인"
@@ -5193,6 +5211,9 @@ msgstr "이 미리보기는 만료되었습니다"
 msgid "Enter number of winners"
 msgstr "수령자 수 입력"
 
+msgid "Stop Loss Triggered"
+msgstr "손절 트리거됨"
+
 msgid "<0>Posted</0><1>an article on <2/></1>"
 msgstr "<2/>에서 <1>아티클을</1> <0>게시함</0>"
 
@@ -5429,9 +5450,6 @@ msgstr "차트"
 
 msgid "Others"
 msgstr "기타"
-
-msgid "<0>{userName}</0> liked your <1>{itemType}</1>"
-msgstr "<0>{userName}</0>님이 회원님의 <1>{itemType}</1>에 좋아요를 눌렀습니다"
 
 msgid "This token is not issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "이 토큰은 선언된 팀이 발행하지 않았습니다. 일부 사기는 동일한 이름의 유명 토큰을 만들어 사용자 자산을 사취합니다."
@@ -5741,6 +5759,9 @@ msgstr "플랫폼 필터"
 msgid "Chain filter"
 msgstr "체인 필터"
 
+msgid "Your order was filled."
+msgstr "주문이 체결되었습니다."
+
 msgid "Post with link"
 msgstr "링크와 함께 게시"
 
@@ -5785,9 +5806,6 @@ msgstr "NEW"
 #. placeholder {0}: resolveSourceName(Source.Lens)
 msgid "Your {0} account is now connected."
 msgstr "{0} 계정이 연결되었습니다."
-
-msgid "Rewards have been sent to your Prediction Account."
-msgstr "보상이 예측 계정으로 전송되었습니다."
 
 msgid "Media error. Attempting recovery..."
 msgstr "미디어 오류. 복구를 시도하는 중..."
@@ -5917,6 +5935,9 @@ msgstr "{head} 외 지갑 {total}개"
 
 msgid "<0/> and <1/>"
 msgstr "<0/> 및 <1/>"
+
+msgid "Your {coin} TP order was filled."
+msgstr "{coin} 익절 주문이 체결되었습니다."
 
 msgid "Post has been deleted"
 msgstr "게시물이 삭제되었습니다"
@@ -6098,6 +6119,9 @@ msgstr "지난 30일"
 
 msgid "No tax changes found for personal addresses."
 msgstr "개인 주소에 대한 세금 변경이 발견되지 않았습니다."
+
+msgid "@Me"
+msgstr "@Me"
 
 msgid "View Finished"
 msgstr "종료된 항목 보기"
@@ -6387,6 +6411,9 @@ msgstr "리포스트"
 msgid "Privacy"
 msgstr "개인정보"
 
+msgid "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
+msgstr "<0/>님과 <1/>님이 회원님의 <2>{itemType, select, article {아티클} betActivity {베팅 활동} daoActivity {DAO 활동} other {콘텐츠}}</2>에 좋아요를 눌렀습니다"
+
 msgid "Firefly AI hasn't remembered anything about you yet."
 msgstr "Firefly AI가 아직 기억한 내용이 없습니다."
 
@@ -6497,6 +6524,10 @@ msgstr "펀딩 비율과 미결제약정은 무엇을 말해 주나요?"
 
 msgid "Archived chats"
 msgstr "보관된 채팅"
+
+#. placeholder {0}: reactors.length - 2
+msgid "<0/>, <1/> and {0} others liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
+msgstr "<0/>님, <1/>님 외 {0}명이 회원님의 <2>{itemType, select, article {아티클} betActivity {베팅 활동} daoActivity {DAO 활동} other {콘텐츠}}</2>에 좋아요를 눌렀습니다"
 
 msgid "Suggest what to ask next under each reply."
 msgstr "각 답변 아래에 다음에 물어볼 내용을 제안합니다."
@@ -7390,6 +7421,9 @@ msgstr "포지션을 보려면 로그인하세요"
 msgid "Comment on X once"
 msgstr "X에 한 번 댓글 달기"
 
+msgid "Your {coin} SL order was triggered to protect your capital."
+msgstr "자금 보호를 위해 {coin} 손절 주문이 트리거되었습니다."
+
 msgid "Keep it safe and do not share"
 msgstr "안전하게 보관하고 공유하지 마세요"
 
@@ -7681,6 +7715,9 @@ msgstr "토큰"
 msgid "Failed to disconnect."
 msgstr "연결 해제에 실패했습니다."
 
+msgid "<0/> and <1/> liked your <2>transaction</2>"
+msgstr "<0/>님과 <1/>님이 회원님의 <2>거래</2>에 좋아요를 눌렀습니다"
+
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "게시물, 토큰, DAO, 예측을 하나의 계정으로"
 
@@ -7947,6 +7984,9 @@ msgstr "거래 조회 {count}회 진행 중"
 
 msgid "Account data is unavailable."
 msgstr "계정 데이터를 사용할 수 없습니다."
+
+msgid "<0>{userName}</0> copied your <1>transaction</1>"
+msgstr "<0>{userName}</0>님이 회원님의 <1>거래</1>를 따라 했습니다"
 
 msgid "Unmuted {handleOrEnsOrAddress}."
 msgstr "{handleOrEnsOrAddress} 숨김을 해제했습니다."
@@ -8439,6 +8479,12 @@ msgstr "Etherscan 요청 {etherscanCount}회를 완료함"
 
 msgid "This token link is not supported."
 msgstr "이 토큰 링크는 지원되지 않습니다."
+
+msgid "Reactions"
+msgstr "리액션"
+
+msgid "Order Filled"
+msgstr "주문 체결 완료"
 
 msgid "Menu"
 msgstr "메뉴"

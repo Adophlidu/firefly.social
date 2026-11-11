@@ -1,4 +1,4 @@
-import { NotificationTab, PageRoute } from '@dimensiondev/enums';
+import { PageRoute } from '@dimensiondev/enums';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { type NextRequest, NextResponse } from 'next/server.js';
 
@@ -21,6 +21,7 @@ import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
 import { resolveEngagementUrl } from '#/helpers/resolveEngagementUrl.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
 import { resolveFollowingUrl } from '#/helpers/resolveFollowingUrl.js';
+import { NOTIFICATION_TAB_LEGACY_SEGMENTS } from '#/helpers/resolveNotificationTab.js';
 import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
@@ -57,11 +58,14 @@ export function handleLegacyRedirects(request: NextRequest, next: () => NextResp
         return NextResponse.redirect(destination);
     }
 
-    // Fast path for the removed notification protocol segments; the notifications
-    // layout is the authoritative redirect (locale-prefixed URLs skip this proxy).
-    if (/^\/notifications\/(?:x|bsky|twitter)\/?$/.test(pathname)) {
+    // Fast path for the removed notification protocol/tab segments; the
+    // notifications layout is the authoritative redirect (locale-prefixed URLs
+    // skip this proxy).
+    const legacyNotificationTab =
+        NOTIFICATION_TAB_LEGACY_SEGMENTS[pathname.match(/^\/notifications\/([^/]+)\/?$/)?.[1] ?? ''];
+    if (legacyNotificationTab) {
         const destination = request.nextUrl.clone();
-        destination.pathname = resolveNotificationUrl(NotificationTab.All);
+        destination.pathname = resolveNotificationUrl(legacyNotificationTab);
         return NextResponse.redirect(destination);
     }
 

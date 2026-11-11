@@ -274,24 +274,28 @@ export const BOOKMARK_SOURCES: BookmarkSource[] = [
     Source.DAOs,
 ];
 
-/** The notification tabs rendered in the tab bar, in design order (Trading is deferred). */
+/** The notification tabs rendered in the tab bar, in design order. */
 export const SORTED_NOTIFICATION_TABS = [
     NotificationTab.All,
-    NotificationTab.SystemAlerts,
-    NotificationTab.Mentions,
-    NotificationTab.Interactions,
+    NotificationTab.Me,
+    NotificationTab.Reactions,
+    NotificationTab.Firefly,
+    NotificationTab.Trades,
     NotificationTab.Lens,
     NotificationTab.Farcaster,
 ] as const;
 
-/** Tabs whose list is a merged Firefly list, as opposed to a single social protocol list. */
-export type MergedNotificationTab = Extract<
-    NotificationTab.All | NotificationTab.SystemAlerts | NotificationTab.Mentions | NotificationTab.Interactions,
-    NotificationTab
->;
+/** Every tab renders through the merged Firefly list. */
+export type MergedNotificationTab = (typeof SORTED_NOTIFICATION_TABS)[number];
 
-/** Types that belong to the deferred Trading tab; mapped, never routed, filtered out of All. */
-export const TRADING_NOTIFICATION_TYPES = ['copy', 'perps_filled', 'perps_liquidated', 'perps_sl', 'perps_tp'] as const;
+/** Notification types that belong to the Trades tab. */
+export const TRADES_NOTIFICATION_TYPES = [
+    NotificationType.Copy,
+    NotificationType.PerpsFilled,
+    NotificationType.PerpsLiquidated,
+    NotificationType.PerpsSl,
+    NotificationType.PerpsTp,
+] as const;
 
 export const ALLOWED_IMAGES_MIMES = [
     FileMimeType.PNG,
@@ -392,31 +396,72 @@ export const SOCIAL_NOTIFICATION_TYPES: NotificationType[] = [
     NotificationType.Act,
 ];
 
+/** One `GET /v2/notifications` request: mainTypes and subTypes are ANDed server-side. */
+export interface NotificationV2Query {
+    mainTypes: string[];
+    subTypes?: string[];
+}
+
 /**
- * Types requested from `/v1/notification/all` per tab. `All` excludes the Trading types
- * (they are never requested, and filtered client-side as a second guard).
+ * v2 queries issued per tab. Me and Reactions split into two sources because the
+ * backend ANDs mainTypes with subTypes (a single `farcaster,lens` × `reply` source
+ * could never return the pure Firefly `quote` rows). `All` lists an explicit union
+ * so untabbed main types (`swaps`, `tokens`, ...) never reach a renderer. Tips and
+ * schedule posts are absent on purpose: their v1 endpoints carry the richer
+ * payloads (draft content, tip context) those rows render from.
  */
-export const NOTIFICATION_TAB_UNIFIED_TYPES: Record<MergedNotificationTab, NotificationType[]> = {
-    [NotificationTab.All]: [NotificationType.Quote, NotificationType.LikeSwap, ...UNIFIED_NOTIFICATION_TYPES],
-    [NotificationTab.SystemAlerts]: [],
-    [NotificationTab.Mentions]: [NotificationType.Quote],
-    [NotificationTab.Interactions]: [NotificationType.LikeSwap, ...UNIFIED_NOTIFICATION_TYPES],
+export const NOTIFICATION_TAB_V2_QUERIES: Record<MergedNotificationTab, NotificationV2Query[]> = {
+    [NotificationTab.All]: [
+        {
+            mainTypes: [
+                'farcaster',
+                'lens',
+                'like',
+                'quote',
+                'copyTrade',
+                'rank_reward',
+                'perps_filled',
+                'perps_liquidated',
+                'perps_sl',
+                'perps_tp',
+            ],
+        },
+    ],
+    [NotificationTab.Me]: [
+        { mainTypes: ['farcaster', 'lens'], subTypes: ['reply', 'comment', 'mention', 'quote'] },
+        { mainTypes: ['quote'] },
+    ],
+    [NotificationTab.Reactions]: [
+        { mainTypes: ['farcaster', 'lens'], subTypes: ['likes', 'recasts', 'follows', 'mirror'] },
+        { mainTypes: ['like', 'like_matters', 'like_mirror', 'like_paragraph', 'like_limo', 'like_bets', 'like_dao'] },
+    ],
+    [NotificationTab.Firefly]: [{ mainTypes: ['rank_reward'] }],
+    [NotificationTab.Trades]: [
+        { mainTypes: ['copyTrade', 'perps_filled', 'perps_liquidated', 'perps_sl', 'perps_tp'] },
+    ],
+    [NotificationTab.Lens]: [{ mainTypes: ['lens'] }],
+    [NotificationTab.Farcaster]: [{ mainTypes: ['farcaster'] }],
 };
 
 /**
- * Social notification types kept per tab when merging the per-protocol lists.
- * `All` keeps the full set minus the Mentions/Interactions split being applied on top.
+ * Social notification types kept per tab when merging the per-protocol (X/Bsky)
+ * lists. The Lens tab merges its own protocol's direct list (the backend writes
+ * no v2 lens rows); the Firefly-only tabs, Trades and Farcaster never merge
+ * social rows.
  */
 export const NOTIFICATION_TAB_SOCIAL_TYPES: Record<MergedNotificationTab, NotificationType[]> = {
     [NotificationTab.All]: SOCIAL_NOTIFICATION_TYPES,
-    [NotificationTab.SystemAlerts]: [],
-    [NotificationTab.Mentions]: [NotificationType.Comment, NotificationType.Quote, NotificationType.Mention],
-    [NotificationTab.Interactions]: [
+    [NotificationTab.Me]: [NotificationType.Comment, NotificationType.Quote, NotificationType.Mention],
+    [NotificationTab.Reactions]: [
         NotificationType.Reaction,
         NotificationType.Mirror,
         NotificationType.Follow,
         NotificationType.Act,
     ],
+    [NotificationTab.Firefly]: [],
+    [NotificationTab.Trades]: [],
+    [NotificationTab.Lens]: SOCIAL_NOTIFICATION_TYPES,
+    [NotificationTab.Farcaster]: [],
 };
 
 export const WEB_WALLET_PROFILE_TAB_TYPES: Record<NetworkType, WalletProfileCategory[]> = {
