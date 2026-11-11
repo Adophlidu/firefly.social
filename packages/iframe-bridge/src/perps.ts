@@ -70,6 +70,8 @@ export interface PerpsMutationSettled {
     address?: string;
     orderNotifications?: PerpsOrderNotificationResult[];
     keepWalletOpen?: boolean;
+    /** The wallet reports the outcome itself (a Transfer leg): refresh data, but keep the wallet open and post no toast. */
+    silent?: boolean;
     requestId?: string;
     failedCount?: number;
 }
@@ -228,6 +230,7 @@ export function decodePerpsMutationSettled(value: unknown): PerpsDecodeResult<Pe
         (candidate.address !== undefined &&
             (typeof candidate.address !== 'string' || !/^0x[\da-f]{40}$/i.test(candidate.address))) ||
         (candidate.keepWalletOpen !== undefined && typeof candidate.keepWalletOpen !== 'boolean') ||
+        (candidate.silent !== undefined && typeof candidate.silent !== 'boolean') ||
         (candidate.requestId !== undefined && typeof candidate.requestId !== 'string') ||
         (candidate.failedCount !== undefined &&
             (!Number.isSafeInteger(candidate.failedCount) || candidate.failedCount < 0)) ||

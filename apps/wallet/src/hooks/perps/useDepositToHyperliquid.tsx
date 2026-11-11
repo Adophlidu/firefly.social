@@ -158,7 +158,13 @@ export function useDepositToHyperliquid({
                     amount_usd: Number(amount) * (depositToken?.price ?? 0),
                 });
             }
-            await publishPerpsMutation('deposit', 'success', { keepWalletOpen: returnsToOrderForm });
+            // A Transfer owns its own outcome: the host only refreshes its perps data. keepWalletOpen also
+            // covers a host deployed before `silent` existed.
+            await publishPerpsMutation(
+                'deposit',
+                'success',
+                settledByCaller ? { keepWalletOpen: true, silent: true } : { keepWalletOpen: returnsToOrderForm },
+            );
             if (settledByCaller) return;
             const didCloseWallet = !returnsToOrderForm && (await closeFireflyWallet());
             // In the iframe the host announces the deposit it was told about above.

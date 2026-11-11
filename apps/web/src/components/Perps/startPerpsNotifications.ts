@@ -123,6 +123,11 @@ export function startPerpsNotifications(user: `0x${string}`) {
         const result = decoded.value;
         if (result.address && result.address.toLowerCase() !== user.toLowerCase()) return;
         const operation = result.requestId ? operations.get(result.requestId) : undefined;
+        // The wallet reports this outcome itself (a Transfer leg).
+        if (result.silent) {
+            if (operation) releaseOperation(operation.requestId);
+            return;
+        }
         const failureMessage = getPerpsBatchFailureMessage(result);
         const notification = failureMessage
             ? { variant: 'warning' as const, message: failureMessage }

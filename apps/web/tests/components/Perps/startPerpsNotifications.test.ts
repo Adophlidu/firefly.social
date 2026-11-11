@@ -345,6 +345,21 @@ describe('global perpetual notifications', () => {
         expect(mocks.success).toHaveBeenCalledExactlyOnceWith('Order canceled');
     });
 
+    it('leaves a silent deposit (a wallet Transfer) to the wallet: no toast and the wallet stays open', async () => {
+        stop = startPerpsNotifications(user);
+        mocks.mutation?.({
+            type: 'PERPS_MUTATION_SETTLED',
+            operation: 'deposit',
+            status: 'success',
+            address: user,
+            keepWalletOpen: true,
+            silent: true,
+        });
+        await vi.advanceTimersByTimeAsync(5000);
+        expect(mocks.closeWallet).not.toHaveBeenCalled();
+        expect(mocks.success).not.toHaveBeenCalled();
+    });
+
     it('keeps margin feedback and ignores failed operations and another account acknowledgements', async () => {
         stop = startPerpsNotifications(user);
         mocks.mutation?.({ type: 'PERPS_MUTATION_SETTLED', operation: 'add-margin', status: 'success' });

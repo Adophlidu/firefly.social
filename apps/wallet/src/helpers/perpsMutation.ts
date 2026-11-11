@@ -41,6 +41,7 @@ export function publishPerpsMutation(
         address?: string;
         orderNotifications?: PerpsOrderNotificationResult[];
         keepWalletOpen?: boolean;
+        silent?: boolean;
         requestId?: string;
         failedCount?: number;
     } = {},

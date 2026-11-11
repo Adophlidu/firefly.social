@@ -92,7 +92,8 @@ describe('useDepositToHyperliquid success', () => {
         await runDepositSuccess({ settledByCaller: true });
 
         expect(mocks.markDeposited).not.toHaveBeenCalled();
-        expect(mocks.publish).toHaveBeenCalledWith('deposit', 'success', { keepWalletOpen: false });
+        // The host must neither close the wallet mid-Transfer nor post its own deposit toast.
+        expect(mocks.publish).toHaveBeenCalledWith('deposit', 'success', { keepWalletOpen: true, silent: true });
         expect(mocks.close).not.toHaveBeenCalled();
         expect(mocks.comeback).not.toHaveBeenCalled();
         expect(mocks.enqueueSuccess).not.toHaveBeenCalled();

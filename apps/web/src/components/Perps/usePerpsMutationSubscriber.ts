@@ -59,7 +59,7 @@ export function usePerpsMutationSubscriber(
                 onOrderOutcome?.(decoded.value.orderOutcome);
             }
             // Notification delivery is owned by the global account listener on every page.
-            if (!decoded.value.keepWalletOpen) updateFireflyWalletIsOpen(false);
+            if (!decoded.value.keepWalletOpen && !decoded.value.silent) updateFireflyWalletIsOpen(false);
         });
         return unsubscribe;
     }, [address, onOrderOutcome, queryClient, subscribeToWalletEvents, updateFireflyWalletIsOpen]);
