@@ -611,6 +611,17 @@ function summarizeOkx(input: unknown, output: unknown): string | null {
     );
 }
 
+/** Params that name what a market_data operation read, e.g. the chart or the ETF ticker. */
+const MARKET_DATA_DETAIL_KEYS = ['chart', 'ticker', 'symbol', 'event', 'code'] as const;
+
+function summarizeMarketData(input: unknown, output: unknown): string | null {
+    const record = recordOf(input);
+    const operation = pickString(record, ['operation']);
+    if (!operation) return summarizeGeneric(input, output);
+    const detail = pickString(recordOf(record?.params), MARKET_DATA_DETAIL_KEYS);
+    return detail ? `${operation} · ${compactLabel(detail)}` : operation;
+}
+
 /** Params that name the DefiLlama query for the collapsed row. */
 const DEFILLAMA_DETAIL_KEYS = [
     'protocol',
@@ -737,6 +748,7 @@ const SUMMARIZERS: Record<string, (input: unknown, output: unknown) => string | 
     search_identity: summarizeSearchIdentity,
     etherscan_request: summarizeEtherscan,
     defillama_request: summarizeDefillama,
+    market_data: summarizeMarketData,
     firefly_wallet_list: summarizeWalletList,
     firefly_wallet_transactions: summarizeWalletTransactions,
 };

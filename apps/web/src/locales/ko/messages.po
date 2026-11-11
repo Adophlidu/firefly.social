@@ -236,6 +236,9 @@ msgstr "멀티체인 지갑에 연결할 체인을 선택하세요"
 msgid "Failed to mute all wallets and accounts."
 msgstr "모든 지갑 및 계정 숨기기에 실패했습니다."
 
+msgid "News Headlines"
+msgstr "뉴스 헤드라인"
+
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/>님이 회원님의 <1>{0, select, Post {게시물} Comment {댓글} Quote {인용} Mirror {리포스트} other {게시물}}</1>을(를) 인용했습니다"
@@ -1164,6 +1167,9 @@ msgstr "포지션 청산됨: {coins} ({margin})."
 msgid "Scan and Get Firefly Mobile App"
 msgstr "QR 코드를 스캔하여 Firefly 모바일 앱 다운로드"
 
+msgid "RootData Hot People"
+msgstr "RootData 인기 인물"
+
 msgid "Undo repost"
 msgstr "리포스트 취소"
 
@@ -1388,6 +1394,9 @@ msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도�
 msgid "Hope this sparks a smile."
 msgstr "이것이 미소를 가져다주길 바랍니다."
 
+msgid "Forget"
+msgstr "잊기"
+
 msgid "Buy / Long"
 msgstr "매수 / 롱"
 
@@ -1497,6 +1506,9 @@ msgstr "X에서 리포스트"
 msgid "Show Less"
 msgstr "접기"
 
+msgid "Remember"
+msgstr "기억"
+
 msgid "Failed to delete"
 msgstr "삭제에 실패했습니다"
 
@@ -1505,6 +1517,9 @@ msgstr "온체인 조회 {count}회 진행 중"
 
 msgid "Follow to Collect"
 msgstr "팔로우하여 수집"
+
+msgid "OKX Market"
+msgstr "OKX 시세"
 
 msgid "Scan this QR code and confirm on your Farcaster mobile app to register auth wallet."
 msgstr "이 QR 코드를 스캔하고 Farcaster 모바일 앱에서 확인하여 인증 지갑을 등록하세요."
@@ -1975,6 +1990,9 @@ msgstr "리포스트함"
 msgid "Win rate"
 msgstr "승률"
 
+msgid "Save File"
+msgstr "파일 저장"
+
 msgid "Failed to update profile."
 msgstr "프로필 업데이트에 실패했습니다."
 
@@ -2123,6 +2141,9 @@ msgstr "익절/손절"
 msgid "Go the Distance?"
 msgstr "풀라운드 진행 여부?"
 
+msgid "Allow Domain"
+msgstr "도메인 허용"
+
 msgid "Interactions"
 msgstr "상호작용"
 
@@ -2193,6 +2214,9 @@ msgstr "업로드에 실패했습니다. 이미지가 {maxImageCount}개를 초�
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회 진행 중"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket 트레이더 목록"
 
 msgid "No open positions"
 msgstr "보유 중인 포지션이 없습니다"
@@ -2952,6 +2976,9 @@ msgstr "도구 {count}개 사용 중"
 msgid "Making 1 on-chain lookup"
 msgstr "온체인 조회 1회 진행 중"
 
+msgid "Connect OKX"
+msgstr "OKX 연결"
+
 msgid "Identity"
 msgstr "신원"
 
@@ -3020,6 +3047,9 @@ msgstr "코드"
 
 msgid "View game"
 msgstr "경기 보기"
+
+msgid "Send Solana Transaction"
+msgstr "Solana 트랜잭션 전송"
 
 msgid "Token removed from your Bookmarks."
 msgstr "토큰이 북마크에서 제거되었습니다."
@@ -3212,6 +3242,9 @@ msgstr "월"
 msgid "LIVE"
 msgstr "LIVE"
 
+msgid "RootData Top Projects"
+msgstr "RootData 인기 프로젝트"
+
 msgid "Anti_whale(Limited number of transactions)"
 msgstr "반고래(거래 횟수 제한)"
 
@@ -3337,6 +3370,9 @@ msgstr "소스 1개 탐색 중"
 
 msgid "Full"
 msgstr "전체"
+
+msgid "Market Data"
+msgstr "시장 데이터"
 
 msgid "Powered by"
 msgstr "제공:"
@@ -3843,6 +3879,9 @@ msgstr "출력이 잘림"
 msgid "Goals"
 msgstr "득점"
 
+msgid "Opinion Markets"
+msgstr "Opinion 마켓"
+
 msgid "Sign in with Lens"
 msgstr "Lens로 로그인"
 
@@ -3954,6 +3993,9 @@ msgstr "좋지 않은 응답"
 
 msgid "Lucky Drop"
 msgstr "럭키 드롭"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout 트랜잭션"
 
 msgid "Select Market"
 msgstr "마켓 선택"
@@ -4515,6 +4557,9 @@ msgstr "동기화 가능한 로그인이 감지되었습니다."
 
 msgid "More sign-in options"
 msgstr "다른 로그인 방법"
+
+msgid "RootData Project"
+msgstr "RootData 프로젝트"
 
 msgid "Contract"
 msgstr "컨트랙트"
@@ -5204,6 +5249,9 @@ msgstr "Solana 지갑"
 msgid "Chain ID"
 msgstr "체인 ID"
 
+msgid "List Memories"
+msgstr "기억 목록"
+
 msgid "Connect the required social profile to select."
 msgstr "선택하려면 필요한 소셜 프로필을 연결하세요."
 
@@ -5851,11 +5899,17 @@ msgstr "중립"
 msgid "Unmuted @{0} on {sourceName}."
 msgstr "{sourceName}에서 @{0} 숨김을 해제했습니다."
 
+msgid "Token Search"
+msgstr "토큰 검색"
+
 msgid "Turn on notifications to never miss important alerts."
 msgstr "중요 알림을 놓치지 않으려면 알림을 켜세요."
 
 msgid "Everyone"
 msgstr "모든 사람"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
 
 msgid "Tip sent successfully!"
 msgstr "팁이 전송되었습니다!"
@@ -6273,6 +6327,9 @@ msgstr "팁"
 msgid "Unmute"
 msgstr "숨김 해제"
 
+msgid "OKX Account"
+msgstr "OKX 계정"
+
 msgid "Filter by chain"
 msgstr "체인별 필터"
 
@@ -6535,6 +6592,9 @@ msgstr "사용자 지정 토큰 추가"
 
 msgid "Your Telegram account is now connected"
 msgstr "Telegram 계정이 연결되었습니다"
+
+msgid "Perps Markets"
+msgstr "무기한 선물 마켓"
 
 msgid "Retry sign in"
 msgstr "로그인 다시 시도"
@@ -6850,6 +6910,9 @@ msgstr "✨ 브라우저 알림을 켜고 거래 업데이트를 놓치지 마�
 
 msgid "This connects a Telegram account to your Firefly account. Continue only if you just started this from Firefly. If someone sent you this link, cancel."
 msgstr "이 작업은 Telegram 계정을 Firefly 계정에 연결합니다. 방금 Firefly에서 이 작업을 시작한 경우에만 계속하세요. 다른 사람이 보낸 링크라면 취소하세요."
+
+msgid "Prediction Categories"
+msgstr "예측 카테고리"
 
 msgid "Spreads"
 msgstr "스프레드"
@@ -7570,6 +7633,9 @@ msgstr "6자리 비밀번호를 재설정하면 이전에 암호화된 모든 �
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "동영상 소스를 불러오지 못했습니다. 지원되지 않는 형식일 수 있습니다."
+
+msgid "Polymarket Trader"
+msgstr "Polymarket 트레이더"
 
 msgid "Map Winner"
 msgstr "맵 승자"

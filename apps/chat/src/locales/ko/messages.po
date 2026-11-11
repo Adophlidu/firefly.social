@@ -59,6 +59,9 @@ msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "팔로워"
 
+msgid "News Headlines"
+msgstr "뉴스 헤드라인"
+
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 인증에 실패했습니다."
 
@@ -307,6 +310,9 @@ msgstr "2016년 이더리움을 분열시킨 공격이 실제로 무엇을 했�
 msgid "Remove quote"
 msgstr "인용 삭제"
 
+msgid "RootData Hot People"
+msgstr "RootData 인기 인물"
+
 msgid "DefiLlama Request"
 msgstr "DefiLlama 요청"
 
@@ -389,6 +395,9 @@ msgstr "제안된 결과: {outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도록 승인"
 
+msgid "Forget"
+msgstr "잊기"
+
 msgid "Rank the chains by TVL and show each one's share of the total."
 msgstr "체인을 TVL 순으로 정렬하고 각 체인의 전체 대비 비중을 보여주세요."
 
@@ -413,8 +422,14 @@ msgstr "채팅"
 msgid "You've used {usageWarningPercent}% of your usage limit. <0>Redeem a code</0> to claim more."
 msgstr "사용 한도의 {usageWarningPercent}%를 사용했습니다. <0>코드를 사용해</0> 더 받으세요."
 
+msgid "Remember"
+msgstr "기억"
+
 msgid "Making {count} on-chain lookups"
 msgstr "온체인 조회 {count}회 진행 중"
+
+msgid "OKX Market"
+msgstr "OKX 시세"
 
 msgid "Made 1 wallet lookup"
 msgstr "지갑 조회 1회를 완료함"
@@ -529,6 +544,9 @@ msgstr "승률"
 msgid "A few recent casts from the Base channel on Farcaster."
 msgstr "Farcaster Base 채널의 최근 캐스트 몇 개."
 
+msgid "Save File"
+msgstr "파일 저장"
+
 msgid "Hyperliquid's earnings"
 msgstr "Hyperliquid 수익"
 
@@ -565,6 +583,9 @@ msgstr "세부 정보 표시"
 msgid "Tomorrow"
 msgstr "내일"
 
+msgid "Allow Domain"
+msgstr "도메인 허용"
+
 msgid "Preview Site"
 msgstr "사이트 미리보기"
 
@@ -588,6 +609,9 @@ msgstr "또는"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회 진행 중"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket 트레이더 목록"
 
 msgid "Last updated"
 msgstr "최근 업데이트"
@@ -760,11 +784,17 @@ msgstr "도구 {count}개 사용 중"
 msgid "Making 1 on-chain lookup"
 msgstr "온체인 조회 1회 진행 중"
 
+msgid "Connect OKX"
+msgstr "OKX 연결"
+
 msgid "Net worth"
 msgstr "순자산"
 
 msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 msgstr "이 트랜잭션에서 무슨 일이 있었나요? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
+
+msgid "Send Solana Transaction"
+msgstr "Solana 트랜잭션 전송"
 
 msgid "There is no data available to display"
 msgstr "표시할 데이터가 없습니다"
@@ -811,6 +841,9 @@ msgstr "월"
 msgid "LIVE"
 msgstr "LIVE"
 
+msgid "RootData Top Projects"
+msgstr "RootData 인기 프로젝트"
+
 msgid "View {title}"
 msgstr "{title} 보기"
 
@@ -828,6 +861,9 @@ msgstr "응답 중…"
 
 msgid "Exploring 1 source"
 msgstr "소스 1개 탐색 중"
+
+msgid "Market Data"
+msgstr "시장 데이터"
 
 msgid "Conversation not found."
 msgstr "대화를 찾을 수 없습니다."
@@ -963,6 +999,9 @@ msgstr "{0} 열기"
 msgid "Output truncated"
 msgstr "출력이 잘림"
 
+msgid "Opinion Markets"
+msgstr "Opinion 마켓"
+
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "온체인에서 일어나는 일을 살펴보세요. 연결하고, 협업하고, 영향력을 키우세요."
 
@@ -988,6 +1027,9 @@ msgstr "모델이 이 답변을 완료하지 못했습니다. 다시 시도해 �
 
 msgid "Bad response"
 msgstr "나쁜 응답"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout 트랜잭션"
 
 msgid "Thought briefly"
 msgstr "짧게 생각함"
@@ -1182,6 +1224,9 @@ msgstr "다른 로그인 방법"
 msgid "You can attach up to 10 files."
 msgstr "파일은 최대 10개까지 첨부할 수 있습니다."
 
+msgid "RootData Project"
+msgstr "RootData 프로젝트"
+
 msgid "Contract"
 msgstr "컨트랙트"
 
@@ -1357,6 +1402,9 @@ msgstr "수익이 가장 높은 프로토콜은 무엇인가요? 수수료(fees)
 msgid "Chain ID"
 msgstr "체인 ID"
 
+msgid "List Memories"
+msgstr "기억 목록"
+
 msgid "Unlimited"
 msgstr "무제한"
 
@@ -1482,8 +1530,14 @@ msgstr "게시물이 삭제되었습니다"
 msgid "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
 msgstr "지원하지 않는 파일 형식입니다. 이미지, PDF, Office 파일, CSV, Markdown, 텍스트 또는 JSON을 사용해 보세요."
 
+msgid "Token Search"
+msgstr "토큰 검색"
+
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 vs Compound"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
 
 msgid "Open Interest"
 msgstr "미결제약정"
@@ -1599,6 +1653,9 @@ msgstr "지난 한 달간 stETH 풀 APY의 변화."
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI는 실수할 수 있습니다. 항상 직접 조사하세요."
 
+msgid "OKX Account"
+msgstr "OKX 계정"
+
 msgid "Final outcome: {outcomeLabel}"
 msgstr "최종 결과: {outcomeLabel}"
 
@@ -1689,6 +1746,9 @@ msgstr "Hyperliquid는 최근 30일간 얼마를 벌었나요?"
 msgid "View on explorer"
 msgstr "익스플로러에서 보기"
 
+msgid "Perps Markets"
+msgstr "무기한 선물 마켓"
+
 msgid "The subcategories under Sports in Firefly prediction markets."
 msgstr "Firefly 예측 마켓 스포츠 아래의 하위 카테고리."
 
@@ -1771,8 +1831,14 @@ msgstr "토큰"
 msgid "This is a shared copy. You can view it, but you can’t reply."
 msgstr "공유된 복사본입니다. 볼 수만 있고 답장할 수 없습니다."
 
+msgid "Articles"
+msgstr "아티클"
+
 msgid "Best ETH staking pools"
 msgstr "최고의 ETH 스테이킹 풀"
+
+msgid "Prediction Categories"
+msgstr "예측 카테고리"
 
 msgid "Settings"
 msgstr "설정"
@@ -1931,6 +1997,9 @@ msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "동영상 소스를 불러오지 못했습니다. 지원되지 않는 형식일 수 있습니다."
+
+msgid "Polymarket Trader"
+msgstr "Polymarket 트레이더"
 
 msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
 msgstr "지금 Polymarket에서 가장 인기 있는 예측 시장 이벤트는 무엇이며, 현재 배당률은 어떻게 되나요?"

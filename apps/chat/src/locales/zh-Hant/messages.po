@@ -59,6 +59,9 @@ msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "追蹤者"
 
+msgid "News Headlines"
+msgstr "新聞頭條"
+
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 授權失敗。"
 
@@ -307,6 +310,9 @@ msgstr "這筆 2016 年導致以太坊分叉的攻擊到底做了什麼。"
 msgid "Remove quote"
 msgstr "移除引用"
 
+msgid "RootData Hot People"
+msgstr "RootData 熱門人物"
+
 msgid "DefiLlama Request"
 msgstr "DefiLlama 請求"
 
@@ -389,6 +395,9 @@ msgstr "建議結果：{outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "核准 {who} 支出位於 {0} 代幣中的 {formatted}"
 
+msgid "Forget"
+msgstr "忘記"
+
 msgid "Rank the chains by TVL and show each one's share of the total."
 msgstr "各條鏈的 TVL 排名和佔比"
 
@@ -413,8 +422,14 @@ msgstr "對話"
 msgid "You've used {usageWarningPercent}% of your usage limit. <0>Redeem a code</0> to claim more."
 msgstr "你已使用 {usageWarningPercent}% 的用量額度。<0>兌換碼</0>可領取更多用量。"
 
+msgid "Remember"
+msgstr "記住"
+
 msgid "Making {count} on-chain lookups"
 msgstr "正在查詢 {count} 次鏈上資料"
+
+msgid "OKX Market"
+msgstr "OKX 行情"
 
 msgid "Made 1 wallet lookup"
 msgstr "已查詢 1 個錢包"
@@ -529,6 +544,9 @@ msgstr "勝率"
 msgid "A few recent casts from the Base channel on Farcaster."
 msgstr "Farcaster 上 Base 頻道的幾則最新 cast。"
 
+msgid "Save File"
+msgstr "儲存檔案"
+
 msgid "Hyperliquid's earnings"
 msgstr "Hyperliquid 的收入"
 
@@ -565,6 +583,9 @@ msgstr "顯示詳情"
 msgid "Tomorrow"
 msgstr "明天"
 
+msgid "Allow Domain"
+msgstr "允許網域"
+
 msgid "Preview Site"
 msgstr "預覽網站"
 
@@ -588,6 +609,9 @@ msgstr "或"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "正在發起 {etherscanCount} 次 Etherscan 請求"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket 交易者"
 
 msgid "Last updated"
 msgstr "最近更新"
@@ -760,11 +784,17 @@ msgstr "正在使用 {count} 個工具"
 msgid "Making 1 on-chain lookup"
 msgstr "正在查詢 1 次鏈上資料"
 
+msgid "Connect OKX"
+msgstr "連接 OKX"
+
 msgid "Net worth"
 msgstr "淨值"
 
 msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 msgstr "這筆交易發生了什麼？0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
+
+msgid "Send Solana Transaction"
+msgstr "發送 Solana 交易"
 
 msgid "There is no data available to display"
 msgstr "暫無可顯示資料"
@@ -811,6 +841,9 @@ msgstr "一"
 msgid "LIVE"
 msgstr "進行中"
 
+msgid "RootData Top Projects"
+msgstr "RootData 熱門項目"
+
 msgid "View {title}"
 msgstr "檢視 {title}"
 
@@ -828,6 +861,9 @@ msgstr "正在回覆…"
 
 msgid "Exploring 1 source"
 msgstr "正在探索 1 個來源"
+
+msgid "Market Data"
+msgstr "市場數據"
 
 msgid "Conversation not found."
 msgstr "找不到該對話。"
@@ -963,6 +999,9 @@ msgstr "開啟 {0}"
 msgid "Output truncated"
 msgstr "輸出已截斷"
 
+msgid "Opinion Markets"
+msgstr "Opinion 市場"
+
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "探索鏈上正在發生的事。連接、協作，擴大影響力。"
 
@@ -988,6 +1027,9 @@ msgstr "模型未能完成這則回覆，請重試。"
 
 msgid "Bad response"
 msgstr "不好的回答"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout 交易"
 
 msgid "Thought briefly"
 msgstr "短暫思考"
@@ -1182,6 +1224,9 @@ msgstr "更多登入方式"
 msgid "You can attach up to 10 files."
 msgstr "最多可新增 10 個檔案。"
 
+msgid "RootData Project"
+msgstr "RootData 項目"
+
 msgid "Contract"
 msgstr "合約"
 
@@ -1357,6 +1402,9 @@ msgstr "哪些協議收入最高？注意是 revenue，不是 fees"
 msgid "Chain ID"
 msgstr "鏈 ID"
 
+msgid "List Memories"
+msgstr "列出記憶"
+
 msgid "Unlimited"
 msgstr "無限"
 
@@ -1482,8 +1530,14 @@ msgstr "貼文已刪除"
 msgid "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
 msgstr "不支援此檔案類型。請嘗試圖片、PDF、Office 檔案、CSV、Markdown、文字或 JSON。"
 
+msgid "Token Search"
+msgstr "代幣搜尋"
+
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 對比 Compound"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
 
 msgid "Open Interest"
 msgstr "未平倉總量"
@@ -1599,6 +1653,9 @@ msgstr "stETH 池子最近一個月的 APY 變化。"
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI 可能會出錯，請務必自行研究。"
 
+msgid "OKX Account"
+msgstr "OKX 帳戶"
+
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果：{outcomeLabel}"
 
@@ -1689,6 +1746,9 @@ msgstr "Hyperliquid 過去 30 天賺了多少錢？"
 msgid "View on explorer"
 msgstr "在區塊瀏覽器查看"
 
+msgid "Perps Markets"
+msgstr "永續合約市場"
+
 msgid "The subcategories under Sports in Firefly prediction markets."
 msgstr "Firefly 預測市場體育分類下的子分類。"
 
@@ -1771,8 +1831,14 @@ msgstr "代幣"
 msgid "This is a shared copy. You can view it, but you can’t reply."
 msgstr "這是一則分享內容的拷貝，只能檢視，無法回覆。"
 
+msgid "Articles"
+msgstr "文章"
+
 msgid "Best ETH staking pools"
 msgstr "最佳 ETH 質押池"
+
+msgid "Prediction Categories"
+msgstr "預測分類"
 
 msgid "Settings"
 msgstr "設定"
@@ -1931,6 +1997,9 @@ msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "無法載入影片來源。可能不支援該格式。"
+
+msgid "Polymarket Trader"
+msgstr "Polymarket 交易者詳情"
 
 msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
 msgstr "Polymarket 上當下最熱門的預測市場事件有哪些？它們目前的賠率是多少？"

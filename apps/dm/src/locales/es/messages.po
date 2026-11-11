@@ -58,6 +58,9 @@ msgstr[1] "Seguidores"
 msgid "No messages yet"
 msgstr "Aún no hay mensajes"
 
+msgid "News Headlines"
+msgstr "Titulares de noticias"
+
 msgid "{displayName} authorization failed."
 msgstr "La autorización de {displayName} falló."
 
@@ -239,6 +242,9 @@ msgstr "Mostrar menos"
 msgid "Remove quote"
 msgstr "Quitar cita"
 
+msgid "RootData Hot People"
+msgstr "Personas destacadas de RootData"
+
 msgid "Hide conversations"
 msgstr "Ocultar conversaciones"
 
@@ -312,6 +318,9 @@ msgstr "Resultado propuesto: {outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
 
+msgid "Forget"
+msgstr "Olvidar"
+
 msgid "Type something here..."
 msgstr "Escribe algo aquí..."
 
@@ -321,8 +330,14 @@ msgstr "Hizo 1 solicitud a Etherscan"
 msgid "Chats"
 msgstr "Chats"
 
+msgid "Remember"
+msgstr "Recordar"
+
 msgid "Making {count} on-chain lookups"
 msgstr "Consultando {count} datos on-chain"
+
+msgid "OKX Market"
+msgstr "Mercado de OKX"
 
 msgid "Made 1 wallet lookup"
 msgstr "Consultó 1 wallet"
@@ -410,6 +425,9 @@ msgstr "Tasa de acierto"
 msgid "Unmuted {displayHandle}"
 msgstr "Dejaste de silenciar a {displayHandle}"
 
+msgid "Save File"
+msgstr "Guardar archivo"
+
 msgid "Message {recipientName}"
 msgstr "Mensaje a {recipientName}"
 
@@ -449,6 +467,9 @@ msgstr "No se pudo procesar este vídeo. Prueba con un vídeo MP4 de menos de 50
 msgid "Tomorrow"
 msgstr "Mañana"
 
+msgid "Allow Domain"
+msgstr "Permitir dominio"
+
 msgid "Failed to follow {displayHandle}."
 msgstr "No se pudo seguir a {displayHandle}."
 
@@ -472,6 +493,9 @@ msgstr "o"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Haciendo {etherscanCount} solicitudes a Etherscan"
+
+msgid "Polymarket Traders"
+msgstr "Traders de Polymarket"
 
 msgid "Load earlier messages"
 msgstr "Cargar mensajes anteriores"
@@ -618,8 +642,14 @@ msgstr "Usando {count} herramientas"
 msgid "Making 1 on-chain lookup"
 msgstr "Consultando 1 dato on-chain"
 
+msgid "Connect OKX"
+msgstr "Conectar OKX"
+
 msgid "Net worth"
 msgstr "Patrimonio"
+
+msgid "Send Solana Transaction"
+msgstr "Enviar transacción de Solana"
 
 msgid "There is no data available to display"
 msgstr "No hay datos disponibles para mostrar"
@@ -663,6 +693,9 @@ msgstr "Lun"
 msgid "LIVE"
 msgstr "EN VIVO"
 
+msgid "RootData Top Projects"
+msgstr "Proyectos destacados de RootData"
+
 msgid "View {title}"
 msgstr "Ver {title}"
 
@@ -680,6 +713,9 @@ msgstr "Generando…"
 
 msgid "Exploring 1 source"
 msgstr "Explorando 1 fuente"
+
+msgid "Market Data"
+msgstr "Datos de mercado"
 
 msgid "Next month"
 msgstr "Mes siguiente"
@@ -771,6 +807,9 @@ msgstr "Prueba con otro nombre o inicia una nueva conversación."
 msgid "Output truncated"
 msgstr "Salida truncada"
 
+msgid "Opinion Markets"
+msgstr "Mercados de Opinion"
+
 msgid "Sign in with Lens"
 msgstr "Iniciar sesión con Lens"
 
@@ -797,6 +836,9 @@ msgstr "El modelo no pudo terminar esta respuesta. Inténtalo de nuevo."
 
 msgid "Bad response"
 msgstr "Mala respuesta"
+
+msgid "Blockscout Transaction"
+msgstr "Transacción de Blockscout"
 
 msgid "Thought briefly"
 msgstr "Pensó brevemente"
@@ -916,6 +958,9 @@ msgstr "Solicitud de OKX"
 
 msgid "More sign-in options"
 msgstr "Más opciones de inicio de sesión"
+
+msgid "RootData Project"
+msgstr "Proyecto de RootData"
 
 msgid "Contract"
 msgstr "Contrato"
@@ -1075,6 +1120,9 @@ msgstr "Pregunta sobre este fragmento"
 msgid "Chain ID"
 msgstr "ID de cadena"
 
+msgid "List Memories"
+msgstr "Listar recuerdos"
+
 msgid "New messages"
 msgstr "Nuevos mensajes"
 
@@ -1178,6 +1226,12 @@ msgstr "La publicación ha sido eliminada"
 msgid "You are all caught up."
 msgstr "Estás al día."
 
+msgid "Token Search"
+msgstr "Búsqueda de tokens"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
+
 msgid "Open Interest"
 msgstr "Interés Abierto"
 
@@ -1236,6 +1290,9 @@ msgstr "Vista previa"
 
 msgid "Edit 1 file"
 msgstr "Editar 1 archivo"
+
+msgid "OKX Account"
+msgstr "Cuenta de OKX"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Resultado final: {outcomeLabel}"
@@ -1300,6 +1357,9 @@ msgstr[1] "# mensajes nuevos"
 msgid "View on explorer"
 msgstr "Ver en el explorador"
 
+msgid "Perps Markets"
+msgstr "Mercados de perpetuos"
+
 msgid "Using 1 tool"
 msgstr "Usando 1 herramienta"
 
@@ -1351,6 +1411,12 @@ msgstr "Tus mensajes siguen la cuenta de Lens activa en este momento."
 
 msgid "Token"
 msgstr "Token"
+
+msgid "Articles"
+msgstr "Artículos"
+
+msgid "Prediction Categories"
+msgstr "Categorías de predicción"
 
 msgid "Markdown"
 msgstr "Markdown"
@@ -1458,6 +1524,9 @@ msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "No se pudo cargar la fuente de vídeo. Es posible que el formato no sea compatible."
+
+msgid "Polymarket Trader"
+msgstr "Trader de Polymarket"
 
 msgid "Spender"
 msgstr "Gastador"

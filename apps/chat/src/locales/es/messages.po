@@ -62,6 +62,9 @@ msgid_plural "Followers"
 msgstr[0] "Seguidor"
 msgstr[1] "Seguidores"
 
+msgid "News Headlines"
+msgstr "Titulares de noticias"
+
 msgid "{displayName} authorization failed."
 msgstr "La autorización de {displayName} falló."
 
@@ -312,6 +315,9 @@ msgstr "Qué hizo realmente el ataque de 2016 que dividió Ethereum."
 msgid "Remove quote"
 msgstr "Quitar cita"
 
+msgid "RootData Hot People"
+msgstr "Personas destacadas de RootData"
+
 msgid "DefiLlama Request"
 msgstr "Solicitud de DefiLlama"
 
@@ -394,6 +400,9 @@ msgstr "Resultado propuesto: {outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
 
+msgid "Forget"
+msgstr "Olvidar"
+
 msgid "Rank the chains by TVL and show each one's share of the total."
 msgstr "Ordena las cadenas por TVL y muestra la participación de cada una en el total."
 
@@ -418,8 +427,14 @@ msgstr "Chats"
 msgid "You've used {usageWarningPercent}% of your usage limit. <0>Redeem a code</0> to claim more."
 msgstr "Has usado el {usageWarningPercent}% de tu límite de uso. <0>Canjea un código</0> para obtener más."
 
+msgid "Remember"
+msgstr "Recordar"
+
 msgid "Making {count} on-chain lookups"
 msgstr "Consultando {count} datos on-chain"
+
+msgid "OKX Market"
+msgstr "Mercado de OKX"
 
 msgid "Made 1 wallet lookup"
 msgstr "Consultó 1 wallet"
@@ -534,6 +549,9 @@ msgstr "Tasa de acierto"
 msgid "A few recent casts from the Base channel on Farcaster."
 msgstr "Algunos casts recientes del canal de Base en Farcaster."
 
+msgid "Save File"
+msgstr "Guardar archivo"
+
 msgid "Hyperliquid's earnings"
 msgstr "Ganancias de Hyperliquid"
 
@@ -570,6 +588,9 @@ msgstr "Mostrar detalles"
 msgid "Tomorrow"
 msgstr "Mañana"
 
+msgid "Allow Domain"
+msgstr "Permitir dominio"
+
 msgid "Preview Site"
 msgstr "Vista previa del sitio"
 
@@ -593,6 +614,9 @@ msgstr "o"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Haciendo {etherscanCount} solicitudes a Etherscan"
+
+msgid "Polymarket Traders"
+msgstr "Traders de Polymarket"
 
 msgid "Last updated"
 msgstr "Última actualización"
@@ -766,11 +790,17 @@ msgstr "Usando {count} herramientas"
 msgid "Making 1 on-chain lookup"
 msgstr "Consultando 1 dato on-chain"
 
+msgid "Connect OKX"
+msgstr "Conectar OKX"
+
 msgid "Net worth"
 msgstr "Patrimonio"
 
 msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 msgstr "¿Qué pasó en esta transacción? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
+
+msgid "Send Solana Transaction"
+msgstr "Enviar transacción de Solana"
 
 msgid "There is no data available to display"
 msgstr "No hay datos disponibles para mostrar"
@@ -817,6 +847,9 @@ msgstr "Lun"
 msgid "LIVE"
 msgstr "EN VIVO"
 
+msgid "RootData Top Projects"
+msgstr "Proyectos destacados de RootData"
+
 msgid "View {title}"
 msgstr "Ver {title}"
 
@@ -834,6 +867,9 @@ msgstr "Generando…"
 
 msgid "Exploring 1 source"
 msgstr "Explorando 1 fuente"
+
+msgid "Market Data"
+msgstr "Datos de mercado"
 
 msgid "Conversation not found."
 msgstr "Conversación no encontrada."
@@ -972,6 +1008,9 @@ msgstr "Abrir {0}"
 msgid "Output truncated"
 msgstr "Salida truncada"
 
+msgid "Opinion Markets"
+msgstr "Mercados de Opinion"
+
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "Explora lo que está pasando on-chain. Conecta, colabora y haz crecer tu influencia."
 
@@ -998,6 +1037,9 @@ msgstr "El modelo no pudo terminar esta respuesta. Inténtalo de nuevo."
 
 msgid "Bad response"
 msgstr "Mala respuesta"
+
+msgid "Blockscout Transaction"
+msgstr "Transacción de Blockscout"
 
 msgid "Thought briefly"
 msgstr "Pensó brevemente"
@@ -1193,6 +1235,9 @@ msgstr "Más opciones de inicio de sesión"
 msgid "You can attach up to 10 files."
 msgstr "Puedes adjuntar hasta 10 archivos."
 
+msgid "RootData Project"
+msgstr "Proyecto de RootData"
+
 msgid "Contract"
 msgstr "Contrato"
 
@@ -1369,6 +1414,9 @@ msgstr "¿Qué protocolos tienen los mayores ingresos? Me refiero a ingresos (re
 msgid "Chain ID"
 msgstr "ID de cadena"
 
+msgid "List Memories"
+msgstr "Listar recuerdos"
+
 msgid "Unlimited"
 msgstr "Ilimitado"
 
@@ -1496,8 +1544,14 @@ msgstr "La publicación ha sido eliminada"
 msgid "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
 msgstr "Este tipo de archivo no es compatible. Prueba con una imagen, PDF, archivo de Office, CSV, Markdown, texto o JSON."
 
+msgid "Token Search"
+msgstr "Búsqueda de tokens"
+
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 vs Compound"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
 
 msgid "Open Interest"
 msgstr "Interés Abierto"
@@ -1613,6 +1667,9 @@ msgstr "Cómo se movió el APY del pool de stETH en el último mes."
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI puede cometer errores. Investiga siempre por tu cuenta."
 
+msgid "OKX Account"
+msgstr "Cuenta de OKX"
+
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Resultado final: {outcomeLabel}"
 
@@ -1703,6 +1760,9 @@ msgstr "¿Cuánto ganó Hyperliquid en los últimos 30 días?"
 msgid "View on explorer"
 msgstr "Ver en el explorador"
 
+msgid "Perps Markets"
+msgstr "Mercados de perpetuos"
+
 msgid "The subcategories under Sports in Firefly prediction markets."
 msgstr "Las subcategorías de Deportes en los mercados de predicción de Firefly."
 
@@ -1787,8 +1847,14 @@ msgstr "Token"
 msgid "This is a shared copy. You can view it, but you can’t reply."
 msgstr "Esta es una copia compartida. Puedes verla, pero no puedes responder."
 
+msgid "Articles"
+msgstr "Artículos"
+
 msgid "Best ETH staking pools"
 msgstr "Los mejores pools de staking de ETH"
+
+msgid "Prediction Categories"
+msgstr "Categorías de predicción"
 
 msgid "Settings"
 msgstr "Configuración"
@@ -1948,6 +2014,9 @@ msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "No se pudo cargar la fuente de vídeo. Es posible que el formato no sea compatible."
+
+msgid "Polymarket Trader"
+msgstr "Trader de Polymarket"
 
 msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
 msgstr "¿Cuáles son los eventos de mercados de predicción más populares en Polymarket ahora mismo y cuáles son sus probabilidades actuales?"

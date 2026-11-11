@@ -240,6 +240,9 @@ msgstr "Selecciona a qué cadena conectar tu billetera multicadena"
 msgid "Failed to mute all wallets and accounts."
 msgstr "No se pudo silenciar todas las billeteras y cuentas."
 
+msgid "News Headlines"
+msgstr "Titulares de noticias"
+
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> citó tu <1>{0, select, Post {publicación {post}} Comment {comentario {comment}} Quote {cita {quote}} Mirror {republicación {repost}} other {publicación {post}}}</1>"
@@ -1172,6 +1175,9 @@ msgstr "Posiciones liquidadas: {coins} ({margin})."
 msgid "Scan and Get Firefly Mobile App"
 msgstr "Escanea y Obtén la App Móvil de Firefly"
 
+msgid "RootData Hot People"
+msgstr "Personas destacadas de RootData"
+
 msgid "Undo repost"
 msgstr "Deshacer republicación"
 
@@ -1398,6 +1404,9 @@ msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
 msgid "Hope this sparks a smile."
 msgstr "Espero que esto provoque una sonrisa."
 
+msgid "Forget"
+msgstr "Olvidar"
+
 msgid "Buy / Long"
 msgstr "Comprar / Long"
 
@@ -1507,6 +1516,9 @@ msgstr "Republicar en X"
 msgid "Show Less"
 msgstr "Mostrar Menos"
 
+msgid "Remember"
+msgstr "Recordar"
+
 msgid "Failed to delete"
 msgstr "No se pudo eliminar"
 
@@ -1515,6 +1527,9 @@ msgstr "Consultando {count} datos on-chain"
 
 msgid "Follow to Collect"
 msgstr "Seguir para Coleccionar"
+
+msgid "OKX Market"
+msgstr "Mercado de OKX"
 
 msgid "Scan this QR code and confirm on your Farcaster mobile app to register auth wallet."
 msgstr "Escanea este código QR y confirma en tu aplicación móvil de Farcaster para registrar la wallet de autenticación."
@@ -1986,6 +2001,9 @@ msgstr "Republicó"
 msgid "Win rate"
 msgstr "Tasa de acierto"
 
+msgid "Save File"
+msgstr "Guardar archivo"
+
 msgid "Failed to update profile."
 msgstr "No se pudo actualizar el perfil."
 
@@ -2135,6 +2153,9 @@ msgstr "Beneficio/Pérdida"
 msgid "Go the Distance?"
 msgstr "¿Llegar hasta el final?"
 
+msgid "Allow Domain"
+msgstr "Permitir dominio"
+
 msgid "Interactions"
 msgstr "Interacciones"
 
@@ -2205,6 +2226,9 @@ msgstr "Error al cargar. Más de {maxImageCount} imágenes."
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Haciendo {etherscanCount} solicitudes a Etherscan"
+
+msgid "Polymarket Traders"
+msgstr "Traders de Polymarket"
 
 msgid "No open positions"
 msgstr "Sin posiciones abiertas"
@@ -2968,6 +2992,9 @@ msgstr "Usando {count} herramientas"
 msgid "Making 1 on-chain lookup"
 msgstr "Consultando 1 dato on-chain"
 
+msgid "Connect OKX"
+msgstr "Conectar OKX"
+
 msgid "Identity"
 msgstr "Identidad"
 
@@ -3036,6 +3063,9 @@ msgstr "Código"
 
 msgid "View game"
 msgstr "Ver partido"
+
+msgid "Send Solana Transaction"
+msgstr "Enviar transacción de Solana"
 
 msgid "Token removed from your Bookmarks."
 msgstr "Token eliminado de tus Marcadores."
@@ -3229,6 +3259,9 @@ msgstr "Lun"
 msgid "LIVE"
 msgstr "EN VIVO"
 
+msgid "RootData Top Projects"
+msgstr "Proyectos destacados de RootData"
+
 msgid "Anti_whale(Limited number of transactions)"
 msgstr "Anti_ballena(Número limitado de transacciones)"
 
@@ -3355,6 +3388,9 @@ msgstr "Explorando 1 fuente"
 
 msgid "Full"
 msgstr "Completo"
+
+msgid "Market Data"
+msgstr "Datos de mercado"
 
 msgid "Powered by"
 msgstr "Desarrollado por"
@@ -3866,6 +3902,9 @@ msgstr "Salida truncada"
 msgid "Goals"
 msgstr "Goles"
 
+msgid "Opinion Markets"
+msgstr "Mercados de Opinion"
+
 msgid "Sign in with Lens"
 msgstr "Iniciar sesión con Lens"
 
@@ -3978,6 +4017,9 @@ msgstr "Mala respuesta"
 
 msgid "Lucky Drop"
 msgstr "Lucky Drop"
+
+msgid "Blockscout Transaction"
+msgstr "Transacción de Blockscout"
 
 msgid "Select Market"
 msgstr "Seleccionar mercado"
@@ -4543,6 +4585,9 @@ msgstr "Hemos detectado inicios de sesión disponibles para sincronizar."
 
 msgid "More sign-in options"
 msgstr "Más opciones de inicio de sesión"
+
+msgid "RootData Project"
+msgstr "Proyecto de RootData"
 
 msgid "Contract"
 msgstr "Contrato"
@@ -5235,6 +5280,9 @@ msgstr "Carteras de Solana"
 msgid "Chain ID"
 msgstr "ID de cadena"
 
+msgid "List Memories"
+msgstr "Listar recuerdos"
+
 msgid "Connect the required social profile to select."
 msgstr "Conecta el perfil social requerido para seleccionar."
 
@@ -5888,11 +5936,17 @@ msgstr "Neutral"
 msgid "Unmuted @{0} on {sourceName}."
 msgstr "Dejaste de silenciar a @{0} en {sourceName}."
 
+msgid "Token Search"
+msgstr "Búsqueda de tokens"
+
 msgid "Turn on notifications to never miss important alerts."
 msgstr "Activa las notificaciones para no perderte alertas importantes."
 
 msgid "Everyone"
 msgstr "Todos"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
 
 msgid "Tip sent successfully!"
 msgstr "¡Propina enviada con éxito!"
@@ -6312,6 +6366,9 @@ msgstr "Propina"
 msgid "Unmute"
 msgstr "Dejar de silenciar"
 
+msgid "OKX Account"
+msgstr "Cuenta de OKX"
+
 msgid "Filter by chain"
 msgstr "Filtrar por cadena"
 
@@ -6574,6 +6631,9 @@ msgstr "Añadir token personalizado"
 
 msgid "Your Telegram account is now connected"
 msgstr "Tu cuenta de Telegram ahora está conectada"
+
+msgid "Perps Markets"
+msgstr "Mercados de perpetuos"
 
 msgid "Retry sign in"
 msgstr "Reintentar inicio de sesión"
@@ -6890,6 +6950,9 @@ msgstr "✨ Activa las notificaciones del navegador para no perderte ninguna act
 
 msgid "This connects a Telegram account to your Firefly account. Continue only if you just started this from Firefly. If someone sent you this link, cancel."
 msgstr "Esto conecta una cuenta de Telegram a tu cuenta de Firefly. Continúa solo si acabas de iniciar esto desde Firefly. Si alguien te envió este enlace, cancela."
+
+msgid "Prediction Categories"
+msgstr "Categorías de predicción"
 
 msgid "Spreads"
 msgstr "Diferenciales"
@@ -7613,6 +7676,9 @@ msgstr "Restablecer su contraseña de 6 dígitos borrará todas las sesiones de 
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "No se pudo cargar la fuente de vídeo. Es posible que el formato no sea compatible."
+
+msgid "Polymarket Trader"
+msgstr "Trader de Polymarket"
 
 msgid "Map Winner"
 msgstr "Ganador del mapa"

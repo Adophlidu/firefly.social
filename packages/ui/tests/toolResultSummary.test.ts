@@ -251,6 +251,20 @@ describe('summarizeToolResult', () => {
         expect(summarizeToolResult('farcaster_get_profile', { handle: 'dwr.eth' }, undefined)).toBe('dwr.eth');
     });
 
+    it('names the market_data operation and what it read', () => {
+        expect(
+            summarizeToolResult(
+                'market_data',
+                { operation: 'chart', params: { chart: 'funding_rate', limit: 30 } },
+                {},
+            ),
+        ).toBe('chart · funding_rate');
+        expect(
+            summarizeToolResult('market_data', { operation: 'etf_fund_flows', params: { ticker: 'IBIT' } }, {}),
+        ).toBe('etf_fund_flows · IBIT');
+        expect(summarizeToolResult('market_data', { operation: 'fomc_probabilities' }, {})).toBe('fomc_probabilities');
+    });
+
     it('describes Farcaster cast search hits instead of a bare count', () => {
         expect(
             summarizeToolResult('farcaster_get_cast_search', { keyword: 'firefly' }, { casts: Array(20).fill({}) }),

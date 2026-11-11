@@ -59,6 +59,9 @@ msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] "フォロワー"
 
+msgid "News Headlines"
+msgstr "ニュース見出し"
+
 msgid "{displayName} authorization failed."
 msgstr "{displayName} の認証に失敗しました。"
 
@@ -307,6 +310,9 @@ msgstr "2016 年にイーサリアムを分裂させた攻撃が実際に何を�
 msgid "Remove quote"
 msgstr "引用を削除"
 
+msgid "RootData Hot People"
+msgstr "RootData 注目人物"
+
 msgid "DefiLlama Request"
 msgstr "DefiLlama リクエスト"
 
@@ -389,6 +395,9 @@ msgstr "提案された結果: {outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who} が {0} のトークンを {formatted} 使用することを承認"
 
+msgid "Forget"
+msgstr "忘れる"
+
 msgid "Rank the chains by TVL and show each one's share of the total."
 msgstr "チェーンを TVL 順に並べ、それぞれの全体に占める割合を示してください。"
 
@@ -413,8 +422,14 @@ msgstr "チャット"
 msgid "You've used {usageWarningPercent}% of your usage limit. <0>Redeem a code</0> to claim more."
 msgstr "利用上限の {usageWarningPercent}% を使用しました。<0>コードを引き換えて</0>追加できます。"
 
+msgid "Remember"
+msgstr "記憶"
+
 msgid "Making {count} on-chain lookups"
 msgstr "オンチェーン照会を {count} 件実行中"
+
+msgid "OKX Market"
+msgstr "OKX 相場"
 
 msgid "Made 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行しました"
@@ -529,6 +544,9 @@ msgstr "勝率"
 msgid "A few recent casts from the Base channel on Farcaster."
 msgstr "Farcaster の Base チャンネルの最近のキャスト。"
 
+msgid "Save File"
+msgstr "ファイルを保存"
+
 msgid "Hyperliquid's earnings"
 msgstr "Hyperliquid の収益"
 
@@ -565,6 +583,9 @@ msgstr "詳細を表示"
 msgid "Tomorrow"
 msgstr "明日"
 
+msgid "Allow Domain"
+msgstr "ドメインを許可"
+
 msgid "Preview Site"
 msgstr "サイトをプレビュー"
 
@@ -588,6 +609,9 @@ msgstr "または"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket トレーダー一覧"
 
 msgid "Last updated"
 msgstr "最終更新"
@@ -760,11 +784,17 @@ msgstr "ツールを {count} 件使用中"
 msgid "Making 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行中"
 
+msgid "Connect OKX"
+msgstr "OKX を接続"
+
 msgid "Net worth"
 msgstr "純資産"
 
 msgid "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
 msgstr "この取引で何が起きた？0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b"
+
+msgid "Send Solana Transaction"
+msgstr "Solana トランザクションを送信"
 
 msgid "There is no data available to display"
 msgstr "表示できるデータがありません"
@@ -811,6 +841,9 @@ msgstr "月"
 msgid "LIVE"
 msgstr "LIVE"
 
+msgid "RootData Top Projects"
+msgstr "RootData 注目プロジェクト"
+
 msgid "View {title}"
 msgstr "{title} を表示"
 
@@ -828,6 +861,9 @@ msgstr "応答中…"
 
 msgid "Exploring 1 source"
 msgstr "1 件のソースを探索中"
+
+msgid "Market Data"
+msgstr "マーケットデータ"
 
 msgid "Conversation not found."
 msgstr "会話が見つかりません。"
@@ -963,6 +999,9 @@ msgstr "{0} を開く"
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
 
+msgid "Opinion Markets"
+msgstr "Opinion マーケット"
+
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "オンチェーンで起きていることを探そう。つながり、協力し、影響力を広げよう。"
 
@@ -988,6 +1027,9 @@ msgstr "モデルがこの返信を完了できませんでした。もう一度
 
 msgid "Bad response"
 msgstr "悪い回答"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout トランザクション"
 
 msgid "Thought briefly"
 msgstr "短く思考"
@@ -1182,6 +1224,9 @@ msgstr "その他のログイン方法"
 msgid "You can attach up to 10 files."
 msgstr "添付できるファイルは最大 10 個です。"
 
+msgid "RootData Project"
+msgstr "RootData プロジェクト"
+
 msgid "Contract"
 msgstr "コントラクト"
 
@@ -1357,6 +1402,9 @@ msgstr "収益が最も高いプロトコルはどれですか？手数料（fee
 msgid "Chain ID"
 msgstr "チェーン ID"
 
+msgid "List Memories"
+msgstr "記憶一覧"
+
 msgid "Unlimited"
 msgstr "無制限"
 
@@ -1482,8 +1530,14 @@ msgstr "投稿は削除されました"
 msgid "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
 msgstr "このファイル形式には対応していません。画像、PDF、Office ファイル、CSV、Markdown、テキスト、JSON をお試しください。"
 
+msgid "Token Search"
+msgstr "トークン検索"
+
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 と Compound の比較"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
 
 msgid "Open Interest"
 msgstr "建玉"
@@ -1599,6 +1653,9 @@ msgstr "過去 1 か月の stETH プールの APY の推移。"
 msgid "Firefly AI can make mistakes. Always do your own research."
 msgstr "Firefly AI は間違えることがあります。必ずご自身で調べてください。"
 
+msgid "OKX Account"
+msgstr "OKX アカウント"
+
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果: {outcomeLabel}"
 
@@ -1689,6 +1746,9 @@ msgstr "Hyperliquid は過去 30 日間でいくら稼ぎましたか？"
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
 
+msgid "Perps Markets"
+msgstr "無期限先物マーケット"
+
 msgid "The subcategories under Sports in Firefly prediction markets."
 msgstr "Firefly 予測マーケットのスポーツ配下のサブカテゴリ。"
 
@@ -1771,8 +1831,14 @@ msgstr "トークン"
 msgid "This is a shared copy. You can view it, but you can’t reply."
 msgstr "これは共有されたコピーです。閲覧のみで、返信はできません。"
 
+msgid "Articles"
+msgstr "記事"
+
 msgid "Best ETH staking pools"
 msgstr "おすすめの ETH ステーキングプール"
+
+msgid "Prediction Categories"
+msgstr "予測カテゴリ"
 
 msgid "Settings"
 msgstr "設定"
@@ -1931,6 +1997,9 @@ msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "動画ソースを読み込めませんでした。形式がサポートされていない可能性があります。"
+
+msgid "Polymarket Trader"
+msgstr "Polymarket トレーダー"
 
 msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
 msgstr "今 Polymarket で最も注目されている予測市場のイベントは何ですか？現在のオッズも教えてください。"

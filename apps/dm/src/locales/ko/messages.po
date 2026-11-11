@@ -56,6 +56,9 @@ msgstr[0] "팔로워"
 msgid "No messages yet"
 msgstr "아직 메시지가 없습니다"
 
+msgid "News Headlines"
+msgstr "뉴스 헤드라인"
+
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 인증에 실패했습니다."
 
@@ -235,6 +238,9 @@ msgstr "접기"
 msgid "Remove quote"
 msgstr "인용 삭제"
 
+msgid "RootData Hot People"
+msgstr "RootData 인기 인물"
+
 msgid "Hide conversations"
 msgstr "대화 숨기기"
 
@@ -308,6 +314,9 @@ msgstr "제안된 결과: {outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도록 승인"
 
+msgid "Forget"
+msgstr "잊기"
+
 msgid "Type something here..."
 msgstr "여기에 입력하세요..."
 
@@ -317,8 +326,14 @@ msgstr "Etherscan 요청 1회를 완료함"
 msgid "Chats"
 msgstr "채팅"
 
+msgid "Remember"
+msgstr "기억"
+
 msgid "Making {count} on-chain lookups"
 msgstr "온체인 조회 {count}회 진행 중"
+
+msgid "OKX Market"
+msgstr "OKX 시세"
 
 msgid "Made 1 wallet lookup"
 msgstr "지갑 조회 1회를 완료함"
@@ -406,6 +421,9 @@ msgstr "승률"
 msgid "Unmuted {displayHandle}"
 msgstr "{displayHandle}님 숨김을 해제했습니다"
 
+msgid "Save File"
+msgstr "파일 저장"
+
 msgid "Message {recipientName}"
 msgstr "{recipientName}님에게 메시지"
 
@@ -445,6 +463,9 @@ msgstr "이 동영상을 처리할 수 없습니다. 50 MB 미만의 MP4 동영�
 msgid "Tomorrow"
 msgstr "내일"
 
+msgid "Allow Domain"
+msgstr "도메인 허용"
+
 msgid "Failed to follow {displayHandle}."
 msgstr "{displayHandle}님을 팔로우하지 못했습니다."
 
@@ -468,6 +489,9 @@ msgstr "또는"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회 진행 중"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket 트레이더 목록"
 
 msgid "Load earlier messages"
 msgstr "이전 메시지 불러오기"
@@ -613,8 +637,14 @@ msgstr "도구 {count}개 사용 중"
 msgid "Making 1 on-chain lookup"
 msgstr "온체인 조회 1회 진행 중"
 
+msgid "Connect OKX"
+msgstr "OKX 연결"
+
 msgid "Net worth"
 msgstr "순자산"
+
+msgid "Send Solana Transaction"
+msgstr "Solana 트랜잭션 전송"
 
 msgid "There is no data available to display"
 msgstr "표시할 데이터가 없습니다"
@@ -658,6 +688,9 @@ msgstr "월"
 msgid "LIVE"
 msgstr "LIVE"
 
+msgid "RootData Top Projects"
+msgstr "RootData 인기 프로젝트"
+
 msgid "View {title}"
 msgstr "{title} 보기"
 
@@ -675,6 +708,9 @@ msgstr "응답 중…"
 
 msgid "Exploring 1 source"
 msgstr "소스 1개 탐색 중"
+
+msgid "Market Data"
+msgstr "시장 데이터"
 
 msgid "Next month"
 msgstr "다음 달"
@@ -763,6 +799,9 @@ msgstr "다른 이름을 시도하거나 새 대화를 시작하세요."
 msgid "Output truncated"
 msgstr "출력이 잘림"
 
+msgid "Opinion Markets"
+msgstr "Opinion 마켓"
+
 msgid "Sign in with Lens"
 msgstr "Lens로 로그인"
 
@@ -788,6 +827,9 @@ msgstr "모델이 이 답변을 완료하지 못했습니다. 다시 시도해 �
 
 msgid "Bad response"
 msgstr "좋지 않은 응답"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout 트랜잭션"
 
 msgid "Thought briefly"
 msgstr "짧게 생각함"
@@ -906,6 +948,9 @@ msgstr "OKX 요청"
 
 msgid "More sign-in options"
 msgstr "다른 로그인 방법"
+
+msgid "RootData Project"
+msgstr "RootData 프로젝트"
 
 msgid "Contract"
 msgstr "컨트랙트"
@@ -1064,6 +1109,9 @@ msgstr "이 발췌문에 대해 질문하기"
 msgid "Chain ID"
 msgstr "체인 ID"
 
+msgid "List Memories"
+msgstr "기억 목록"
+
 msgid "New messages"
 msgstr "새 메시지"
 
@@ -1165,6 +1213,12 @@ msgstr "게시물이 삭제되었습니다"
 msgid "You are all caught up."
 msgstr "모든 메시지를 확인했습니다."
 
+msgid "Token Search"
+msgstr "토큰 검색"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
+
 msgid "Open Interest"
 msgstr "미결제약정"
 
@@ -1223,6 +1277,9 @@ msgstr "미리보기"
 
 msgid "Edit 1 file"
 msgstr "파일 1개 편집"
+
+msgid "OKX Account"
+msgstr "OKX 계정"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "최종 결과: {outcomeLabel}"
@@ -1286,6 +1343,9 @@ msgstr[0] "# 새 메시지"
 msgid "View on explorer"
 msgstr "익스플로러에서 보기"
 
+msgid "Perps Markets"
+msgstr "무기한 선물 마켓"
+
 msgid "Using 1 tool"
 msgstr "도구 1개 사용 중"
 
@@ -1337,6 +1397,12 @@ msgstr "메시지는 현재 사용 중인 Lens 계정을 따릅니다."
 
 msgid "Token"
 msgstr "토큰"
+
+msgid "Articles"
+msgstr "아티클"
+
+msgid "Prediction Categories"
+msgstr "예측 카테고리"
 
 msgid "Markdown"
 msgstr "Markdown"
@@ -1443,6 +1509,9 @@ msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "동영상 소스를 불러오지 못했습니다. 지원되지 않는 형식일 수 있습니다."
+
+msgid "Polymarket Trader"
+msgstr "Polymarket 트레이더"
 
 msgid "Spender"
 msgstr "지출자"

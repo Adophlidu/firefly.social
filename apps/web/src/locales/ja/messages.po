@@ -236,6 +236,9 @@ msgstr "マルチチェーンウォレットに接続するチェーンを選択
 msgid "Failed to mute all wallets and accounts."
 msgstr "全てのウォレットとアカウントのミュートに失敗しました。"
 
+msgid "News Headlines"
+msgstr "ニュース見出し"
+
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> があなたの <1>{0, select, Post {投稿} Comment {コメント} Quote {引用} Mirror {リポスト} other {投稿}}</1> を引用しました"
@@ -1164,6 +1167,9 @@ msgstr "ポジションが強制決済されました：{coins}（{margin}）。
 msgid "Scan and Get Firefly Mobile App"
 msgstr "QR コードをスキャンして Firefly モバイルアプリをダウンロード"
 
+msgid "RootData Hot People"
+msgstr "RootData 注目人物"
+
 msgid "Undo repost"
 msgstr "リポストを取り消す"
 
@@ -1388,6 +1394,9 @@ msgstr "{who} が {0} のトークンを {formatted} 使用することを承認
 msgid "Hope this sparks a smile."
 msgstr "笑顔になれることを願っています。"
 
+msgid "Forget"
+msgstr "忘れる"
+
 msgid "Buy / Long"
 msgstr "買い / ロング"
 
@@ -1497,6 +1506,9 @@ msgstr "Xでリポスト"
 msgid "Show Less"
 msgstr "表示を減らす"
 
+msgid "Remember"
+msgstr "記憶"
+
 msgid "Failed to delete"
 msgstr "削除に失敗しました"
 
@@ -1505,6 +1517,9 @@ msgstr "オンチェーン照会を {count} 件実行中"
 
 msgid "Follow to Collect"
 msgstr "フォローして収集"
+
+msgid "OKX Market"
+msgstr "OKX 相場"
 
 msgid "Scan this QR code and confirm on your Farcaster mobile app to register auth wallet."
 msgstr "この QR コードをスキャンし、Farcaster モバイルアプリで確認して認証ウォレットを登録してください。"
@@ -1975,6 +1990,9 @@ msgstr "リポストしました"
 msgid "Win rate"
 msgstr "勝率"
 
+msgid "Save File"
+msgstr "ファイルを保存"
+
 msgid "Failed to update profile."
 msgstr "プロフィールの更新に失敗しました。"
 
@@ -2123,6 +2141,9 @@ msgstr "利確/損切"
 msgid "Go the Distance?"
 msgstr "最終ラウンドまで続く？"
 
+msgid "Allow Domain"
+msgstr "ドメインを許可"
+
 msgid "Interactions"
 msgstr "インタラクション"
 
@@ -2193,6 +2214,9 @@ msgstr "アップロードに失敗しました。画像は {maxImageCount} 枚�
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket トレーダー一覧"
 
 msgid "No open positions"
 msgstr "保有ポジションはありません"
@@ -2952,6 +2976,9 @@ msgstr "ツールを {count} 件使用中"
 msgid "Making 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行中"
 
+msgid "Connect OKX"
+msgstr "OKX を接続"
+
 msgid "Identity"
 msgstr "アイデンティティ"
 
@@ -3020,6 +3047,9 @@ msgstr "コード"
 
 msgid "View game"
 msgstr "試合を表示"
+
+msgid "Send Solana Transaction"
+msgstr "Solana トランザクションを送信"
 
 msgid "Token removed from your Bookmarks."
 msgstr "トークンがブックマークから削除されました。"
@@ -3212,6 +3242,9 @@ msgstr "月"
 msgid "LIVE"
 msgstr "LIVE"
 
+msgid "RootData Top Projects"
+msgstr "RootData 注目プロジェクト"
+
 msgid "Anti_whale(Limited number of transactions)"
 msgstr "反クジラ（取引回数制限あり）"
 
@@ -3337,6 +3370,9 @@ msgstr "1 件のソースを探索中"
 
 msgid "Full"
 msgstr "フル"
+
+msgid "Market Data"
+msgstr "マーケットデータ"
 
 msgid "Powered by"
 msgstr "Powered by"
@@ -3843,6 +3879,9 @@ msgstr "出力が切り詰められました"
 msgid "Goals"
 msgstr "ゴール"
 
+msgid "Opinion Markets"
+msgstr "Opinion マーケット"
+
 msgid "Sign in with Lens"
 msgstr "Lens でログイン"
 
@@ -3954,6 +3993,9 @@ msgstr "良くない回答"
 
 msgid "Lucky Drop"
 msgstr "ラッキードロップ"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout トランザクション"
 
 msgid "Select Market"
 msgstr "市場を選択"
@@ -4515,6 +4557,9 @@ msgstr "同期可能なログインが検出されました。"
 
 msgid "More sign-in options"
 msgstr "その他のログイン方法"
+
+msgid "RootData Project"
+msgstr "RootData プロジェクト"
 
 msgid "Contract"
 msgstr "コントラクト"
@@ -5204,6 +5249,9 @@ msgstr "Solana ウォレット"
 msgid "Chain ID"
 msgstr "チェーン ID"
 
+msgid "List Memories"
+msgstr "記憶一覧"
+
 msgid "Connect the required social profile to select."
 msgstr "選択するには必要なソーシャルプロフィールを接続してください。"
 
@@ -5851,11 +5899,17 @@ msgstr "中立"
 msgid "Unmuted @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} のミュートを解除しました。"
 
+msgid "Token Search"
+msgstr "トークン検索"
+
 msgid "Turn on notifications to never miss important alerts."
 msgstr "重要なアラートを見逃さないよう、通知をオンにしてください。"
 
 msgid "Everyone"
 msgstr "全員"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
 
 msgid "Tip sent successfully!"
 msgstr "チップの送信に成功しました！"
@@ -6273,6 +6327,9 @@ msgstr "チップ"
 msgid "Unmute"
 msgstr "ミュート解除"
 
+msgid "OKX Account"
+msgstr "OKX アカウント"
+
 msgid "Filter by chain"
 msgstr "チェーンで絞り込む"
 
@@ -6535,6 +6592,9 @@ msgstr "カスタムトークンを追加"
 
 msgid "Your Telegram account is now connected"
 msgstr "あなたの Telegram アカウントが接続されました"
+
+msgid "Perps Markets"
+msgstr "無期限先物マーケット"
 
 msgid "Retry sign in"
 msgstr "サインインを再試行"
@@ -6850,6 +6910,9 @@ msgstr "✨ 取引の更新を見逃さないよう、ブラウザ通知をオ�
 
 msgid "This connects a Telegram account to your Firefly account. Continue only if you just started this from Firefly. If someone sent you this link, cancel."
 msgstr "これは Telegram アカウントをあなたの Firefly アカウントに接続します。Firefly でこの操作を開始した直後の場合のみ続行してください。このリンクが誰かから送られてきたものであれば、キャンセルしてください。"
+
+msgid "Prediction Categories"
+msgstr "予測カテゴリ"
 
 msgid "Spreads"
 msgstr "スプレッド"
@@ -7570,6 +7633,9 @@ msgstr "6桁のパスワードをリセットすると、以前に暗号化さ�
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "動画ソースを読み込めませんでした。形式がサポートされていない可能性があります。"
+
+msgid "Polymarket Trader"
+msgstr "Polymarket トレーダー"
 
 msgid "Map Winner"
 msgstr "マップの勝者"

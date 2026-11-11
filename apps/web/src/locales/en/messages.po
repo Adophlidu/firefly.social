@@ -239,6 +239,9 @@ msgstr "Select which chain to connect to your multi chain wallet"
 msgid "Failed to mute all wallets and accounts."
 msgstr "Failed to mute all wallets and accounts."
 
+msgid "News Headlines"
+msgstr "News Headlines"
+
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -1171,6 +1174,9 @@ msgstr "Positions liquidated: {coins} ({margin})."
 msgid "Scan and Get Firefly Mobile App"
 msgstr "Scan and Get Firefly Mobile App"
 
+msgid "RootData Hot People"
+msgstr "RootData Hot People"
+
 msgid "Undo repost"
 msgstr "Undo repost"
 
@@ -1397,6 +1403,9 @@ msgstr "Approve {who} to spend {formatted} of the token at {0}"
 msgid "Hope this sparks a smile."
 msgstr "Hope this sparks a smile."
 
+msgid "Forget"
+msgstr "Forget"
+
 msgid "Buy / Long"
 msgstr "Buy / Long"
 
@@ -1506,6 +1515,9 @@ msgstr "Repost on X"
 msgid "Show Less"
 msgstr "Show Less"
 
+msgid "Remember"
+msgstr "Remember"
+
 msgid "Failed to delete"
 msgstr "Failed to delete"
 
@@ -1514,6 +1526,9 @@ msgstr "Making {count} on-chain lookups"
 
 msgid "Follow to Collect"
 msgstr "Follow to Collect"
+
+msgid "OKX Market"
+msgstr "OKX Market"
 
 msgid "Scan this QR code and confirm on your Farcaster mobile app to register auth wallet."
 msgstr "Scan this QR code and confirm on your Farcaster mobile app to register auth wallet."
@@ -1985,6 +2000,9 @@ msgstr "Reposted"
 msgid "Win rate"
 msgstr "Win rate"
 
+msgid "Save File"
+msgstr "Save File"
+
 msgid "Failed to update profile."
 msgstr "Failed to update profile."
 
@@ -2134,6 +2152,9 @@ msgstr "TP/SL"
 msgid "Go the Distance?"
 msgstr "Go the Distance?"
 
+msgid "Allow Domain"
+msgstr "Allow Domain"
+
 msgid "Interactions"
 msgstr "Interactions"
 
@@ -2204,6 +2225,9 @@ msgstr "Failed to upload. More than {maxImageCount} images."
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Making {etherscanCount} Etherscan requests"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket Traders"
 
 msgid "No open positions"
 msgstr "No open positions"
@@ -2967,6 +2991,9 @@ msgstr "Using {count} tools"
 msgid "Making 1 on-chain lookup"
 msgstr "Making 1 on-chain lookup"
 
+msgid "Connect OKX"
+msgstr "Connect OKX"
+
 msgid "Identity"
 msgstr "Identity"
 
@@ -3035,6 +3062,9 @@ msgstr "Code"
 
 msgid "View game"
 msgstr "View game"
+
+msgid "Send Solana Transaction"
+msgstr "Send Solana Transaction"
 
 msgid "Token removed from your Bookmarks."
 msgstr "Token removed from your Bookmarks."
@@ -3228,6 +3258,9 @@ msgstr "Mon"
 msgid "LIVE"
 msgstr "LIVE"
 
+msgid "RootData Top Projects"
+msgstr "RootData Top Projects"
+
 msgid "Anti_whale(Limited number of transactions)"
 msgstr "Anti_whale(Limited number of transactions)"
 
@@ -3354,6 +3387,9 @@ msgstr "Exploring 1 source"
 
 msgid "Full"
 msgstr "Full"
+
+msgid "Market Data"
+msgstr "Market Data"
 
 msgid "Powered by"
 msgstr "Powered by"
@@ -3865,6 +3901,9 @@ msgstr "Output truncated"
 msgid "Goals"
 msgstr "Goals"
 
+msgid "Opinion Markets"
+msgstr "Opinion Markets"
+
 msgid "Sign in with Lens"
 msgstr "Sign in with Lens"
 
@@ -3977,6 +4016,9 @@ msgstr "Bad response"
 
 msgid "Lucky Drop"
 msgstr "Lucky Drop"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout Transaction"
 
 msgid "Select Market"
 msgstr "Select Market"
@@ -4542,6 +4584,9 @@ msgstr "We've detected logins available for sync."
 
 msgid "More sign-in options"
 msgstr "More sign-in options"
+
+msgid "RootData Project"
+msgstr "RootData Project"
 
 msgid "Contract"
 msgstr "Contract"
@@ -5234,6 +5279,9 @@ msgstr "Solana wallets"
 msgid "Chain ID"
 msgstr "Chain ID"
 
+msgid "List Memories"
+msgstr "List Memories"
+
 msgid "Connect the required social profile to select."
 msgstr "Connect the required social profile to select."
 
@@ -5887,11 +5935,17 @@ msgstr "Neutral"
 msgid "Unmuted @{0} on {sourceName}."
 msgstr "Unmuted @{0} on {sourceName}."
 
+msgid "Token Search"
+msgstr "Token Search"
+
 msgid "Turn on notifications to never miss important alerts."
 msgstr "Turn on notifications to never miss important alerts."
 
 msgid "Everyone"
 msgstr "Everyone"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
 
 msgid "Tip sent successfully!"
 msgstr "Tip sent successfully!"
@@ -6311,6 +6365,9 @@ msgstr "Tip"
 msgid "Unmute"
 msgstr "Unmute"
 
+msgid "OKX Account"
+msgstr "OKX Account"
+
 msgid "Filter by chain"
 msgstr "Filter by chain"
 
@@ -6573,6 +6630,9 @@ msgstr "Add custom token"
 
 msgid "Your Telegram account is now connected"
 msgstr "Your Telegram account is now connected"
+
+msgid "Perps Markets"
+msgstr "Perps Markets"
 
 msgid "Retry sign in"
 msgstr "Retry sign in"
@@ -6889,6 +6949,9 @@ msgstr "✨ Turn on browser notifications to never miss a trade update."
 
 msgid "This connects a Telegram account to your Firefly account. Continue only if you just started this from Firefly. If someone sent you this link, cancel."
 msgstr "This connects a Telegram account to your Firefly account. Continue only if you just started this from Firefly. If someone sent you this link, cancel."
+
+msgid "Prediction Categories"
+msgstr "Prediction Categories"
 
 msgid "Spreads"
 msgstr "Spreads"
@@ -7612,6 +7675,9 @@ msgstr "Resetting your 6-digit password will clear all previously encrypted logi
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "Failed to load video source. Format may be unsupported."
+
+msgid "Polymarket Trader"
+msgstr "Polymarket Trader"
 
 msgid "Map Winner"
 msgstr "Map Winner"

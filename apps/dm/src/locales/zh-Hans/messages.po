@@ -56,6 +56,9 @@ msgstr[0] "关注者"
 msgid "No messages yet"
 msgstr "暂无消息"
 
+msgid "News Headlines"
+msgstr "新闻头条"
+
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 授权失败。"
 
@@ -235,6 +238,9 @@ msgstr "收起"
 msgid "Remove quote"
 msgstr "移除引用"
 
+msgid "RootData Hot People"
+msgstr "RootData 热门人物"
+
 msgid "Hide conversations"
 msgstr "隐藏会话列表"
 
@@ -308,6 +314,9 @@ msgstr "已提议结果：{outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "授权 {who} 支出位于 {0} 的代币 {formatted}"
 
+msgid "Forget"
+msgstr "忘记"
+
 msgid "Type something here..."
 msgstr "从这里开始..."
 
@@ -317,8 +326,14 @@ msgstr "已发起 1 次 Etherscan 请求"
 msgid "Chats"
 msgstr "对话"
 
+msgid "Remember"
+msgstr "记住"
+
 msgid "Making {count} on-chain lookups"
 msgstr "正在查询 {count} 次链上数据"
+
+msgid "OKX Market"
+msgstr "OKX 行情"
 
 msgid "Made 1 wallet lookup"
 msgstr "已查询 1 个钱包"
@@ -406,6 +421,9 @@ msgstr "胜率"
 msgid "Unmuted {displayHandle}"
 msgstr "已取消隐藏 {displayHandle}"
 
+msgid "Save File"
+msgstr "保存文件"
+
 msgid "Message {recipientName}"
 msgstr "发消息给 {recipientName}"
 
@@ -445,6 +463,9 @@ msgstr "无法处理此视频，请尝试上传小于 50 MB 的 MP4 视频。"
 msgid "Tomorrow"
 msgstr "明天"
 
+msgid "Allow Domain"
+msgstr "允许域名"
+
 msgid "Failed to follow {displayHandle}."
 msgstr "关注 {displayHandle} 失败。"
 
@@ -468,6 +489,9 @@ msgstr "或"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "正在发起 {etherscanCount} 次 Etherscan 请求"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket 交易者"
 
 msgid "Load earlier messages"
 msgstr "加载更早的消息"
@@ -613,8 +637,14 @@ msgstr "正在使用 {count} 个工具"
 msgid "Making 1 on-chain lookup"
 msgstr "正在查询 1 次链上数据"
 
+msgid "Connect OKX"
+msgstr "连接 OKX"
+
 msgid "Net worth"
 msgstr "净值"
+
+msgid "Send Solana Transaction"
+msgstr "发送 Solana 交易"
 
 msgid "There is no data available to display"
 msgstr "没有可显示的数据"
@@ -658,6 +688,9 @@ msgstr "一"
 msgid "LIVE"
 msgstr "进行中"
 
+msgid "RootData Top Projects"
+msgstr "RootData 热门项目"
+
 msgid "View {title}"
 msgstr "查看 {title}"
 
@@ -675,6 +708,9 @@ msgstr "正在回复…"
 
 msgid "Exploring 1 source"
 msgstr "正在探索 1 个来源"
+
+msgid "Market Data"
+msgstr "市场数据"
 
 msgid "Next month"
 msgstr "下个月"
@@ -763,6 +799,9 @@ msgstr "请尝试其他名称或发起新会话。"
 msgid "Output truncated"
 msgstr "输出已截断"
 
+msgid "Opinion Markets"
+msgstr "Opinion 市场"
+
 msgid "Sign in with Lens"
 msgstr "通过 Lens 登录"
 
@@ -788,6 +827,9 @@ msgstr "模型未能完成这条回复，请重试。"
 
 msgid "Bad response"
 msgstr "回答不佳"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout 交易"
 
 msgid "Thought briefly"
 msgstr "短暂思考"
@@ -906,6 +948,9 @@ msgstr "OKX 请求"
 
 msgid "More sign-in options"
 msgstr "更多登录方式"
+
+msgid "RootData Project"
+msgstr "RootData 项目"
 
 msgid "Contract"
 msgstr "合约"
@@ -1064,6 +1109,9 @@ msgstr "就这段内容提问"
 msgid "Chain ID"
 msgstr "链 ID"
 
+msgid "List Memories"
+msgstr "列出记忆"
+
 msgid "New messages"
 msgstr "新消息"
 
@@ -1165,6 +1213,12 @@ msgstr "帖子已被删除"
 msgid "You are all caught up."
 msgstr "你已读完所有消息。"
 
+msgid "Token Search"
+msgstr "代币搜索"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
+
 msgid "Open Interest"
 msgstr "未平仓权益"
 
@@ -1223,6 +1277,9 @@ msgstr "预览"
 
 msgid "Edit 1 file"
 msgstr "编辑了 1 个文件"
+
+msgid "OKX Account"
+msgstr "OKX 账户"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最终结果：{outcomeLabel}"
@@ -1286,6 +1343,9 @@ msgstr[0] "# 条新消息"
 msgid "View on explorer"
 msgstr "在区块链浏览器查看"
 
+msgid "Perps Markets"
+msgstr "永续合约市场"
+
 msgid "Using 1 tool"
 msgstr "正在使用 1 个工具"
 
@@ -1337,6 +1397,12 @@ msgstr "消息将跟随当前使用的 Lens 账号。"
 
 msgid "Token"
 msgstr "代币"
+
+msgid "Articles"
+msgstr "文章"
+
+msgid "Prediction Categories"
+msgstr "预测分类"
 
 msgid "Markdown"
 msgstr "Markdown"
@@ -1443,6 +1509,9 @@ msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "无法加载视频源。可能不支持该格式。"
+
+msgid "Polymarket Trader"
+msgstr "Polymarket 交易者详情"
 
 msgid "Spender"
 msgstr "授权对象"

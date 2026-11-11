@@ -236,6 +236,9 @@ msgstr "请选择要连接到多链钱包的链"
 msgid "Failed to mute all wallets and accounts."
 msgstr "未能隐藏所有的钱包和账号。"
 
+msgid "News Headlines"
+msgstr "新闻头条"
+
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> 引用了你的 <1>{0, select, Post {帖子} Comment {评论} Quote {引用} Mirror {转发} other {帖子}}</1>"
@@ -1164,6 +1167,9 @@ msgstr "仓位已强平：{coins}（{margin}）。"
 msgid "Scan and Get Firefly Mobile App"
 msgstr "扫描二维码下载 Firefly 移动端应用"
 
+msgid "RootData Hot People"
+msgstr "RootData 热门人物"
+
 msgid "Undo repost"
 msgstr "取消转发"
 
@@ -1388,6 +1394,9 @@ msgstr "授权 {who} 支出位于 {0} 的代币 {formatted}"
 msgid "Hope this sparks a smile."
 msgstr "希望这能让你会心一笑。"
 
+msgid "Forget"
+msgstr "忘记"
+
 msgid "Buy / Long"
 msgstr "买入 / 做多"
 
@@ -1497,6 +1506,9 @@ msgstr "在 X 上转发"
 msgid "Show Less"
 msgstr "收起"
 
+msgid "Remember"
+msgstr "记住"
+
 msgid "Failed to delete"
 msgstr "删除失败"
 
@@ -1505,6 +1517,9 @@ msgstr "正在查询 {count} 次链上数据"
 
 msgid "Follow to Collect"
 msgstr "关注以铸造收集"
+
+msgid "OKX Market"
+msgstr "OKX 行情"
 
 msgid "Scan this QR code and confirm on your Farcaster mobile app to register auth wallet."
 msgstr "扫描此二维码，并在 Farcaster 移动端应用中确认注册认证钱包。"
@@ -1975,6 +1990,9 @@ msgstr "转发了"
 msgid "Win rate"
 msgstr "胜率"
 
+msgid "Save File"
+msgstr "保存文件"
+
 msgid "Failed to update profile."
 msgstr "更新个人资料失败。"
 
@@ -2123,6 +2141,9 @@ msgstr "止盈/止损"
 msgid "Go the Distance?"
 msgstr "是否打满全程？"
 
+msgid "Allow Domain"
+msgstr "允许域名"
+
 msgid "Interactions"
 msgstr "互动"
 
@@ -2193,6 +2214,9 @@ msgstr "上传失败。超过了最大 {maxImageCount} 的图片数量限制。"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "正在发起 {etherscanCount} 次 Etherscan 请求"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket 交易者"
 
 msgid "No open positions"
 msgstr "暂无持仓"
@@ -2952,6 +2976,9 @@ msgstr "正在使用 {count} 个工具"
 msgid "Making 1 on-chain lookup"
 msgstr "正在查询 1 次链上数据"
 
+msgid "Connect OKX"
+msgstr "连接 OKX"
+
 msgid "Identity"
 msgstr "身份"
 
@@ -3020,6 +3047,9 @@ msgstr "代码"
 
 msgid "View game"
 msgstr "查看比赛"
+
+msgid "Send Solana Transaction"
+msgstr "发送 Solana 交易"
 
 msgid "Token removed from your Bookmarks."
 msgstr "已取消收藏。"
@@ -3212,6 +3242,9 @@ msgstr "一"
 msgid "LIVE"
 msgstr "进行中"
 
+msgid "RootData Top Projects"
+msgstr "RootData 热门项目"
+
 msgid "Anti_whale(Limited number of transactions)"
 msgstr "反鲸鱼（有限的交易次数）"
 
@@ -3337,6 +3370,9 @@ msgstr "正在探索 1 个来源"
 
 msgid "Full"
 msgstr "完整的"
+
+msgid "Market Data"
+msgstr "市场数据"
 
 msgid "Powered by"
 msgstr "技术支持："
@@ -3843,6 +3879,9 @@ msgstr "输出已截断"
 msgid "Goals"
 msgstr "进球"
 
+msgid "Opinion Markets"
+msgstr "Opinion 市场"
+
 msgid "Sign in with Lens"
 msgstr "通过 Lens 登录"
 
@@ -3954,6 +3993,9 @@ msgstr "回答不佳"
 
 msgid "Lucky Drop"
 msgstr "红包"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout 交易"
 
 msgid "Select Market"
 msgstr "选择市场"
@@ -4515,6 +4557,9 @@ msgstr "我们检测到有可同步的登录账户。"
 
 msgid "More sign-in options"
 msgstr "更多登录方式"
+
+msgid "RootData Project"
+msgstr "RootData 项目"
 
 msgid "Contract"
 msgstr "合约"
@@ -5204,6 +5249,9 @@ msgstr "Solana 钱包"
 msgid "Chain ID"
 msgstr "链 ID"
 
+msgid "List Memories"
+msgstr "列出记忆"
+
 msgid "Connect the required social profile to select."
 msgstr "连接所需的社交账号以进行选择"
 
@@ -5851,11 +5899,17 @@ msgstr "中性"
 msgid "Unmuted @{0} on {sourceName}."
 msgstr "已在 {sourceName} 上取消对 @{0} 的隐藏。"
 
+msgid "Token Search"
+msgstr "代币搜索"
+
 msgid "Turn on notifications to never miss important alerts."
 msgstr "开启通知，重要动态不错过"
 
 msgid "Everyone"
 msgstr "任何人"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
 
 msgid "Tip sent successfully!"
 msgstr "打赏发送成功！"
@@ -6273,6 +6327,9 @@ msgstr "打赏"
 msgid "Unmute"
 msgstr "取消隐藏"
 
+msgid "OKX Account"
+msgstr "OKX 账户"
+
 msgid "Filter by chain"
 msgstr "按链筛选"
 
@@ -6535,6 +6592,9 @@ msgstr "添加自定义代币"
 
 msgid "Your Telegram account is now connected"
 msgstr "您的 Telegram 账户已绑定"
+
+msgid "Perps Markets"
+msgstr "永续合约市场"
 
 msgid "Retry sign in"
 msgstr "重试登录"
@@ -6850,6 +6910,9 @@ msgstr "✨ 开启浏览器通知，交易动态实时掌握。"
 
 msgid "This connects a Telegram account to your Firefly account. Continue only if you just started this from Firefly. If someone sent you this link, cancel."
 msgstr "这会把一个 Telegram 账户绑定到您的 Firefly 账户。仅当您刚刚在 Firefly 上发起此操作时才继续。如果这个链接是别人发给您的，请取消。"
+
+msgid "Prediction Categories"
+msgstr "预测分类"
 
 msgid "Spreads"
 msgstr "让分"
@@ -7570,6 +7633,9 @@ msgstr "重置6位数字密码将清除所有已加密的登录授权。"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "无法加载视频源。可能不支持该格式。"
+
+msgid "Polymarket Trader"
+msgstr "Polymarket 交易者详情"
 
 msgid "Map Winner"
 msgstr "地图胜者"

@@ -56,6 +56,9 @@ msgstr[0] "フォロワー"
 msgid "No messages yet"
 msgstr "まだメッセージはありません"
 
+msgid "News Headlines"
+msgstr "ニュース見出し"
+
 msgid "{displayName} authorization failed."
 msgstr "{displayName} の認証に失敗しました。"
 
@@ -235,6 +238,9 @@ msgstr "表示を減らす"
 msgid "Remove quote"
 msgstr "引用を削除"
 
+msgid "RootData Hot People"
+msgstr "RootData 注目人物"
+
 msgid "Hide conversations"
 msgstr "会話を非表示"
 
@@ -308,6 +314,9 @@ msgstr "提案された結果: {outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who} が {0} のトークンを {formatted} 使用することを承認"
 
+msgid "Forget"
+msgstr "忘れる"
+
 msgid "Type something here..."
 msgstr "ここに入力してください..."
 
@@ -317,8 +326,14 @@ msgstr "Etherscan リクエストを 1 件実行しました"
 msgid "Chats"
 msgstr "チャット"
 
+msgid "Remember"
+msgstr "記憶"
+
 msgid "Making {count} on-chain lookups"
 msgstr "オンチェーン照会を {count} 件実行中"
+
+msgid "OKX Market"
+msgstr "OKX 相場"
 
 msgid "Made 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行しました"
@@ -406,6 +421,9 @@ msgstr "勝率"
 msgid "Unmuted {displayHandle}"
 msgstr "{displayHandle} のミュートを解除しました"
 
+msgid "Save File"
+msgstr "ファイルを保存"
+
 msgid "Message {recipientName}"
 msgstr "{recipientName} にメッセージ"
 
@@ -445,6 +463,9 @@ msgstr "この動画を処理できませんでした。50 MB 未満の MP4 動�
 msgid "Tomorrow"
 msgstr "明日"
 
+msgid "Allow Domain"
+msgstr "ドメインを許可"
+
 msgid "Failed to follow {displayHandle}."
 msgstr "{displayHandle} をフォローできませんでした。"
 
@@ -468,6 +489,9 @@ msgstr "または"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket トレーダー一覧"
 
 msgid "Load earlier messages"
 msgstr "以前のメッセージを読み込む"
@@ -613,8 +637,14 @@ msgstr "ツールを {count} 件使用中"
 msgid "Making 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行中"
 
+msgid "Connect OKX"
+msgstr "OKX を接続"
+
 msgid "Net worth"
 msgstr "純資産"
+
+msgid "Send Solana Transaction"
+msgstr "Solana トランザクションを送信"
 
 msgid "There is no data available to display"
 msgstr "表示できるデータがありません"
@@ -658,6 +688,9 @@ msgstr "月"
 msgid "LIVE"
 msgstr "LIVE"
 
+msgid "RootData Top Projects"
+msgstr "RootData 注目プロジェクト"
+
 msgid "View {title}"
 msgstr "{title} を表示"
 
@@ -675,6 +708,9 @@ msgstr "応答中…"
 
 msgid "Exploring 1 source"
 msgstr "1 件のソースを探索中"
+
+msgid "Market Data"
+msgstr "マーケットデータ"
 
 msgid "Next month"
 msgstr "次の月"
@@ -763,6 +799,9 @@ msgstr "別の名前を試すか、新しい会話を開始してください。
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
 
+msgid "Opinion Markets"
+msgstr "Opinion マーケット"
+
 msgid "Sign in with Lens"
 msgstr "Lens でログイン"
 
@@ -788,6 +827,9 @@ msgstr "モデルがこの返信を完了できませんでした。もう一度
 
 msgid "Bad response"
 msgstr "良くない回答"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout トランザクション"
 
 msgid "Thought briefly"
 msgstr "短く思考"
@@ -906,6 +948,9 @@ msgstr "OKX リクエスト"
 
 msgid "More sign-in options"
 msgstr "その他のログイン方法"
+
+msgid "RootData Project"
+msgstr "RootData プロジェクト"
 
 msgid "Contract"
 msgstr "コントラクト"
@@ -1064,6 +1109,9 @@ msgstr "この抜粋について質問"
 msgid "Chain ID"
 msgstr "チェーン ID"
 
+msgid "List Memories"
+msgstr "記憶一覧"
+
 msgid "New messages"
 msgstr "新しいメッセージ"
 
@@ -1165,6 +1213,12 @@ msgstr "投稿は削除されました"
 msgid "You are all caught up."
 msgstr "すべて確認済みです。"
 
+msgid "Token Search"
+msgstr "トークン検索"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
+
 msgid "Open Interest"
 msgstr "建玉"
 
@@ -1223,6 +1277,9 @@ msgstr "プレビュー"
 
 msgid "Edit 1 file"
 msgstr "1 件のファイルを編集"
+
+msgid "OKX Account"
+msgstr "OKX アカウント"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果: {outcomeLabel}"
@@ -1286,6 +1343,9 @@ msgstr[0] "# 通の新しいメッセージ"
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
 
+msgid "Perps Markets"
+msgstr "無期限先物マーケット"
+
 msgid "Using 1 tool"
 msgstr "ツールを 1 件使用中"
 
@@ -1337,6 +1397,12 @@ msgstr "メッセージは現在有効な Lens アカウントに従います。
 
 msgid "Token"
 msgstr "トークン"
+
+msgid "Articles"
+msgstr "記事"
+
+msgid "Prediction Categories"
+msgstr "予測カテゴリ"
 
 msgid "Markdown"
 msgstr "Markdown"
@@ -1443,6 +1509,9 @@ msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "動画ソースを読み込めませんでした。形式がサポートされていない可能性があります。"
+
+msgid "Polymarket Trader"
+msgstr "Polymarket トレーダー"
 
 msgid "Spender"
 msgstr "支出者"

@@ -49,6 +49,9 @@ msgid_plural "Followers"
 msgstr[0] "Follower"
 msgstr[1] "Followers"
 
+msgid "News Headlines"
+msgstr "News Headlines"
+
 msgid "{displayName} authorization failed."
 msgstr "{displayName} authorization failed."
 
@@ -215,6 +218,9 @@ msgstr "Show less"
 msgid "Remove quote"
 msgstr "Remove quote"
 
+msgid "RootData Hot People"
+msgstr "RootData Hot People"
+
 msgid "DefiLlama Request"
 msgstr "DefiLlama Request"
 
@@ -273,6 +279,9 @@ msgstr "Outcome proposed: {outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Approve {who} to spend {formatted} of the token at {0}"
 
+msgid "Forget"
+msgstr "Forget"
+
 msgid "Type something here..."
 msgstr "Type something here..."
 
@@ -282,8 +291,14 @@ msgstr "Made 1 Etherscan request"
 msgid "Chats"
 msgstr "Chats"
 
+msgid "Remember"
+msgstr "Remember"
+
 msgid "Making {count} on-chain lookups"
 msgstr "Making {count} on-chain lookups"
+
+msgid "OKX Market"
+msgstr "OKX Market"
 
 msgid "Made 1 wallet lookup"
 msgstr "Made 1 wallet lookup"
@@ -350,6 +365,9 @@ msgstr "Queried 1 social network"
 msgid "Win rate"
 msgstr "Win rate"
 
+msgid "Save File"
+msgstr "Save File"
+
 msgid "FINAL"
 msgstr "FINAL"
 
@@ -380,6 +398,9 @@ msgstr "Show details"
 msgid "Tomorrow"
 msgstr "Tomorrow"
 
+msgid "Allow Domain"
+msgstr "Allow Domain"
+
 msgid "Preview Site"
 msgstr "Preview Site"
 
@@ -400,6 +421,9 @@ msgstr "or"
 
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Making {etherscanCount} Etherscan requests"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket Traders"
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited Supporter"
@@ -516,8 +540,14 @@ msgstr "Using {count} tools"
 msgid "Making 1 on-chain lookup"
 msgstr "Making 1 on-chain lookup"
 
+msgid "Connect OKX"
+msgstr "Connect OKX"
+
 msgid "Net worth"
 msgstr "Net worth"
+
+msgid "Send Solana Transaction"
+msgstr "Send Solana Transaction"
 
 msgid "There is no data available to display"
 msgstr "There is no data available to display"
@@ -552,6 +582,9 @@ msgstr "Mon"
 msgid "LIVE"
 msgstr "LIVE"
 
+msgid "RootData Top Projects"
+msgstr "RootData Top Projects"
+
 msgid "View {title}"
 msgstr "View {title}"
 
@@ -566,6 +599,9 @@ msgstr "Streaming…"
 
 msgid "Exploring 1 source"
 msgstr "Exploring 1 source"
+
+msgid "Market Data"
+msgstr "Market Data"
 
 msgid "Next month"
 msgstr "Next month"
@@ -642,6 +678,9 @@ msgstr "Reload"
 msgid "Output truncated"
 msgstr "Output truncated"
 
+msgid "Opinion Markets"
+msgstr "Opinion Markets"
+
 msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
 msgstr "Explore what's happening onchain. Connect, collaborate, and grow influence."
 
@@ -665,6 +704,9 @@ msgstr "The model couldn't finish this reply. Please try again."
 
 msgid "Bad response"
 msgstr "Bad response"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout Transaction"
 
 msgid "Thought briefly"
 msgstr "Thought briefly"
@@ -772,6 +814,9 @@ msgstr "OKX Request"
 
 msgid "More sign-in options"
 msgstr "More sign-in options"
+
+msgid "RootData Project"
+msgstr "RootData Project"
 
 msgid "Contract"
 msgstr "Contract"
@@ -895,6 +940,9 @@ msgstr "Ask about this excerpt"
 msgid "Chain ID"
 msgstr "Chain ID"
 
+msgid "List Memories"
+msgstr "List Memories"
+
 msgid "Unlimited"
 msgstr "Unlimited"
 
@@ -983,6 +1031,12 @@ msgstr "{head} among {total} wallets"
 msgid "Post has been deleted"
 msgstr "Post has been deleted"
 
+msgid "Token Search"
+msgstr "Token Search"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
+
 msgid "Open Interest"
 msgstr "Open Interest"
 
@@ -1039,6 +1093,9 @@ msgstr "Preview"
 msgid "Edit 1 file"
 msgstr "Edit 1 file"
 
+msgid "OKX Account"
+msgstr "OKX Account"
+
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Final outcome: {outcomeLabel}"
 
@@ -1087,6 +1144,9 @@ msgstr "You need to connect your {sourceName} account to use this feature."
 msgid "View on explorer"
 msgstr "View on explorer"
 
+msgid "Perps Markets"
+msgstr "Perps Markets"
+
 msgid "Using 1 tool"
 msgstr "Using 1 tool"
 
@@ -1123,6 +1183,12 @@ msgstr "Account Connection"
 
 msgid "Token"
 msgstr "Token"
+
+msgid "Articles"
+msgstr "Articles"
+
+msgid "Prediction Categories"
+msgstr "Prediction Categories"
 
 msgid "Markdown"
 msgstr "Markdown"
@@ -1206,6 +1272,9 @@ msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "Failed to load video source. Format may be unsupported."
+
+msgid "Polymarket Trader"
+msgstr "Polymarket Trader"
 
 msgid "Spender"
 msgstr "Spender"

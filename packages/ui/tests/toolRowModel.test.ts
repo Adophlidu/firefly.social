@@ -26,6 +26,21 @@ describe('toolRowModel', () => {
         expect(model.summaryHref).toBe('https://etherscan.io/address/0xabc');
     });
 
+    it.each([
+        ['market_data', 'Market Data', 'market'],
+        ['okx_cex_market', 'OKX Market', 'market'],
+        ['okx_cex_request', 'OKX Account', 'trade'],
+        ['okx_cex_connect', 'Connect OKX', 'trade'],
+        ['polymarket_trader', 'Polymarket Trader', 'market'],
+        ['blockscout_transaction', 'Blockscout Transaction', 'chain'],
+        ['firefly_wallet_send_solana_transaction', 'Send Solana Transaction', 'wallet'],
+        ['save_artifact', 'Save File', 'others'],
+    ] as const)('titles %s as %s in the %s variant', (name, title, variant) => {
+        const model = toolRowModel(name, undefined, undefined, undefined);
+        expect(model.title).toBe(title);
+        expect(model.variant).toBe(variant);
+    });
+
     it('titles bash as Bash', () => {
         const model = toolRowModel('bash', undefined, undefined, undefined);
         expect(model.title).toBe('Bash');
