@@ -72,6 +72,10 @@
             "types": "./src/turnTimeline.ts",
             "import": "./src/turnTimeline.ts"
         },
+        "./marketChart": {
+            "types": "./src/marketChart.ts",
+            "import": "./src/marketChart.ts"
+        },
         "./toolRowModel": {
             "types": "./src/toolRowModel.ts",
             "import": "./src/toolRowModel.ts"

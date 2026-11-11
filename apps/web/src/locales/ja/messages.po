@@ -130,6 +130,9 @@ msgstr "進行中"
 msgid "Explored {count} sources"
 msgstr "{count} 件のソースを探索しました"
 
+msgid "BTC Funding Rate"
+msgstr "BTC 資金調達率"
+
 msgid "Verified by Firefly"
 msgstr "Firefly による認証済み"
 
@@ -164,6 +167,9 @@ msgstr "注文を表示"
 
 msgid "Tell Firefly what to remember"
 msgstr "Firefly に覚えてほしいことを伝える"
+
+msgid "AHR999 Indicator"
+msgstr "AHR999 指標"
 
 msgid "Connect Telegram to chat with Firefly AI there."
 msgstr "Telegram を接続すると、Telegram 上で Firefly AI とチャットできます。"
@@ -245,6 +251,9 @@ msgstr "<0/> があなたの <1>{0, select, Post {投稿} Comment {コメント}
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} の認証に失敗しました。"
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "香港現物 ETH ETF の資金フロー"
 
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行中"
@@ -853,6 +862,9 @@ msgstr "最小化"
 msgid "Firefly Message"
 msgstr "Firefly メッセージ"
 
+msgid "BTC New Addresses"
+msgstr "BTC 新規アドレス"
+
 msgid "Trending"
 msgstr "トレンド"
 
@@ -864,6 +876,9 @@ msgstr "<0>{userName}</0> があなたの<1>取引</1>を引用しました"
 
 msgid "Commands"
 msgstr "コマンド"
+
+msgid "Stablecoin Market Cap"
+msgstr "ステーブルコインの時価総額"
 
 msgid "View similar symbols"
 msgstr "類似した名前のトークンを見る"
@@ -1278,6 +1293,9 @@ msgstr "アンダー"
 msgid "×{0} shares"
 msgstr "×{0} 口"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC ロング/ショート比率（4時間）"
+
 msgid "Search Identity"
 msgstr "アイデンティティ検索"
 
@@ -1627,6 +1645,9 @@ msgstr "暗号化されたデータが見つかりませんでした。"
 msgid "New Connect"
 msgstr "新しい接続"
 
+msgid "US Spot BTC ETF Flows"
+msgstr "米国現物 BTC ETF の資金フロー"
+
 msgid "Add your Email"
 msgstr "メールアドレスを追加"
 
@@ -1792,6 +1813,9 @@ msgstr "このトークンにはガス悪用の問題はありません。"
 
 msgid "Host"
 msgstr "ホスト"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH ステーキング率"
 
 msgid "Failed to fetch profiles."
 msgstr "プロフィールの取得に失敗しました。"
@@ -2402,6 +2426,9 @@ msgstr "ポイント"
 
 msgid "Insufficient funds"
 msgstr "残高不足"
+
+msgid "ETH Staked"
+msgstr "ETH ステーキング量"
 
 msgid "Drop type"
 msgstr "ドロップタイプ"
@@ -3123,6 +3150,9 @@ msgstr "このトークンの小数点以下の桁数が不明なため、金額
 msgid "Post with image"
 msgstr "画像付きで投稿"
 
+msgid "Total Crypto Market Cap"
+msgstr "暗号資産の総時価総額"
+
 msgid "3rd Place"
 msgstr "3位決定戦"
 
@@ -3660,6 +3690,9 @@ msgstr "折りたたむ"
 msgid "No open orders found."
 msgstr "未約定注文が見つかりません。"
 
+msgid "Fiat-Backed Stablecoins"
+msgstr "法定通貨担保型ステーブルコイン"
+
 msgid "No trades found in this wallet"
 msgstr "このウォレットに取引は見つかりません"
 
@@ -3757,6 +3790,9 @@ msgstr "新しい注文数量"
 
 msgid "PASTE"
 msgstr "貼り付け"
+
+msgid "BTC Transactions"
+msgstr "BTC トランザクション数"
 
 msgid "Search connected accounts"
 msgstr "接続済みアカウントを検索"
@@ -4192,6 +4228,9 @@ msgstr "制限: <0>1日 {0} 投稿</0>、{1} 秒間隔（投稿、返信、引�
 msgid "Platform fee"
 msgstr "プラットフォーム手数料"
 
+msgid "Asset-Backed Stablecoins"
+msgstr "資産担保型ステーブルコイン"
+
 msgid "Failed to switch wallet."
 msgstr "ウォレットの切り替えに失敗しました。"
 
@@ -4331,6 +4370,9 @@ msgstr "注文の変更に失敗しました"
 msgid "Updating…"
 msgstr "更新中…"
 
+msgid "US Spot ETH ETF Flows"
+msgstr "米国現物 ETH ETF の資金フロー"
+
 msgid "Connecting…"
 msgstr "接続中…"
 
@@ -4462,6 +4504,9 @@ msgstr "パスワードをリセット"
 msgid "Polls are only available on {0}"
 msgstr "アンケートは {0} でのみ利用可能です"
 
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC 先物の出来高と建玉"
+
 msgid "Contract address found."
 msgstr "コントラクトアドレスが検出されました。"
 
@@ -4512,6 +4557,9 @@ msgstr "注文 B"
 
 msgid "Failed to connect Telegram"
 msgstr "Telegram を連携できませんでした"
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC ロング/ショート比率（1日）"
 
 msgid "Format"
 msgstr "形式"
@@ -5252,6 +5300,9 @@ msgstr "制裁対象外のアドレスです。"
 msgid "Disposable email addresses are not supported. Please use a different email address."
 msgstr "使い捨てメールアドレスはサポートされていません。別のメールアドレスをご利用ください。"
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "このデータは更新できなかったため、古い可能性があります。"
+
 msgid "Solana wallets"
 msgstr "Solana ウォレット"
 
@@ -5388,6 +5439,9 @@ msgstr "このトークンは宣言されたチームによって発行されて
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "署名者は要求された操作を実行する権限がありません。再度承認してください。"
 
+msgid "BTC Active Addresses"
+msgstr "BTC アクティブアドレス"
+
 msgid "Order submitted."
 msgstr "注文を送信しました。"
 
@@ -5517,6 +5571,9 @@ msgstr "ブラックリストなし"
 
 msgid "Not factually correct"
 msgstr "事実と異なる"
+
+msgid "BTC Hashrate"
+msgstr "BTC ハッシュレート"
 
 msgid "Address removed on Farcaster"
 msgstr "Farcaster でアドレスが削除されました"
@@ -5656,6 +5713,9 @@ msgstr "デフォルト"
 
 msgid "Your Firefly Identity is now active."
 msgstr "あなたの Firefly ID が有効になりました。"
+
+msgid "BTC Futures Open Interest"
+msgstr "BTC 先物の建玉"
 
 msgid "Full screen"
 msgstr "全画面表示"
@@ -5878,6 +5938,9 @@ msgstr "勝ち進出チーム"
 
 msgid "Report article"
 msgstr "記事を報告"
+
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "米国現物 BTC・ETH ETF の資金フロー"
 
 #. placeholder {0}: outcome.label
 msgid "<0>Buy {0}</0><1/>"
@@ -6741,6 +6804,9 @@ msgstr "切断に失敗しました"
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "これは既存のコントラクトを呼び出すのではなく、新しいコントラクトをデプロイします。コントラクトの機能はここに示されていません。"
 
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "香港現物 BTC ETF の資金フロー"
+
 msgid "Search Markets"
 msgstr "マーケットを検索"
 
@@ -6984,6 +7050,9 @@ msgstr "Markdown"
 
 msgid "All Chains"
 msgstr "すべてのチェーン"
+
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC ロング/ショート比率（1時間）"
 
 msgid "Made 1 trade lookup"
 msgstr "取引照会を 1 件実行しました"
@@ -7311,6 +7380,9 @@ msgstr "<0>受け取り済み: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/
 
 msgid "Hide details"
 msgstr "詳細を非表示"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC ロング/ショート比率（12時間）"
 
 msgid "Sign in to view positions"
 msgstr "ポジションを表示するにはサインインしてください"
@@ -7974,8 +8046,14 @@ msgstr "{sourceName} で #{0} の退出に失敗しました"
 msgid "<0>Farcaster OG Badge</0> - Awarded to users who verified their Farcaster accounts on Lens."
 msgstr "<0>Farcaster OG バッジ</0> - Lens で Farcaster アカウントを認証したユーザーに付与されます。"
 
+msgid "BTC Block Reward"
+msgstr "BTC ブロック報酬"
+
 msgid "Couldn’t load this wallet"
 msgstr "このウォレットを読み込めませんでした"
+
+msgid "Fear and Greed Index"
+msgstr "恐怖と貪欲指数"
 
 msgid "Something went wrong, please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
@@ -8041,6 +8119,9 @@ msgstr "キャンペーンイベント"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "表示名は {extra} 文字を超えてはいけません"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "アルトコインの時価総額と出来高"
 
 msgid "Exclusivity"
 msgstr "排他性"
@@ -8361,6 +8442,9 @@ msgstr "このトークンリンクはサポートされていません。"
 
 msgid "Menu"
 msgstr "メニュー"
+
+msgid "BTC Mining Difficulty"
+msgstr "BTC マイニング難易度"
 
 #. placeholder {0}: channel.id
 msgid "Failed to unfollow /{0} on {sourceName}"

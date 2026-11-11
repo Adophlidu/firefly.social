@@ -10,6 +10,8 @@ import { hasVisibleText } from '#/chatToolTypes.js';
 import { partsHaveClientTool, stripFireflyUiComments } from '#/fireflyUi.js';
 import { FollowupSuggestions } from '#/FollowupSuggestions.js';
 import { Markdown, type MarkdownProps } from '#/Markdown.js';
+import { collectMarketCharts } from '#/marketChart.js';
+import { MarketChartCard } from '#/MarketChartCard.js';
 import { MessageActions, type MessageFeedback } from '#/MessageActions.js';
 import { collectMessageSources, type MessageSource } from '#/messageSources.js';
 import { previousFileContent, writeTargetPath } from '#/parseFileWrite.js';
@@ -204,9 +206,13 @@ export const AssistantMessage = memo(function AssistantMessage({
         ? undefined
         : renderPreviewCard?.(displayMessage.parts);
     const fileCards = renderFileCards?.(displayMessage.parts);
+    const marketCharts = useMemo(() => collectMarketCharts(displayMessage.parts), [displayMessage.parts]);
     const previewCard =
-        sandboxPreviewCard != null || fileCards != null ? (
+        sandboxPreviewCard != null || fileCards != null || marketCharts.length > 0 ? (
             <>
+                {marketCharts.map((chart) => (
+                    <MarketChartCard key={chart.chart} chart={chart} />
+                ))}
                 {sandboxPreviewCard}
                 {fileCards}
             </>

@@ -130,6 +130,9 @@ msgstr "進行中"
 msgid "Explored {count} sources"
 msgstr "已探索 {count} 個來源"
 
+msgid "BTC Funding Rate"
+msgstr "BTC 資金費率"
+
 msgid "Verified by Firefly"
 msgstr "由 Firefly 驗證"
 
@@ -164,6 +167,9 @@ msgstr "查看訂單"
 
 msgid "Tell Firefly what to remember"
 msgstr "告訴 Firefly 要記住什麼"
+
+msgid "AHR999 Indicator"
+msgstr "AHR999 指標"
 
 msgid "Connect Telegram to chat with Firefly AI there."
 msgstr "連接 Telegram，即可在 Telegram 裡和 Firefly AI 聊天。"
@@ -245,6 +251,9 @@ msgstr "<0/> 引用了您的<1>{0, select, Post {貼文} Comment {評論} Quote 
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 授權失敗。"
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "香港現貨 ETH ETF 資金流"
 
 msgid "Making 1 Etherscan request"
 msgstr "正在發起 1 次 Etherscan 請求"
@@ -853,6 +862,9 @@ msgstr "最小化"
 msgid "Firefly Message"
 msgstr "Firefly 訊息"
 
+msgid "BTC New Addresses"
+msgstr "BTC 新增地址"
+
 msgid "Trending"
 msgstr "熱門"
 
@@ -864,6 +876,9 @@ msgstr "<0>{userName}</0> 引用了你的<1>交易</1>"
 
 msgid "Commands"
 msgstr "命令"
+
+msgid "Stablecoin Market Cap"
+msgstr "穩定幣市值"
 
 msgid "View similar symbols"
 msgstr "查看名稱相似的代幣"
@@ -1278,6 +1293,9 @@ msgstr "小"
 msgid "×{0} shares"
 msgstr "×{0} 份"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC 多空比（4 小時）"
+
 msgid "Search Identity"
 msgstr "搜尋身分"
 
@@ -1627,6 +1645,9 @@ msgstr "未找到加密數據。"
 msgid "New Connect"
 msgstr "連接新帳號"
 
+msgid "US Spot BTC ETF Flows"
+msgstr "美國現貨 BTC ETF 資金流"
+
 msgid "Add your Email"
 msgstr "新增電子郵件"
 
@@ -1792,6 +1813,9 @@ msgstr "此代幣無 Gas 濫用問題。"
 
 msgid "Host"
 msgstr "主持人"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH 質押率"
 
 msgid "Failed to fetch profiles."
 msgstr "取得個人檔案失敗。"
@@ -2402,6 +2426,9 @@ msgstr "積分"
 
 msgid "Insufficient funds"
 msgstr "資金不足"
+
+msgid "ETH Staked"
+msgstr "ETH 質押量"
 
 msgid "Drop type"
 msgstr "紅包類型"
@@ -3123,6 +3150,9 @@ msgstr "無法確定該代幣的小數位數，因此金額以原始單位（合
 msgid "Post with image"
 msgstr "帶圖片發佈"
 
+msgid "Total Crypto Market Cap"
+msgstr "加密貨幣總市值"
+
 msgid "3rd Place"
 msgstr "季軍賽"
 
@@ -3660,6 +3690,9 @@ msgstr "收合"
 msgid "No open orders found."
 msgstr "未發現掛單"
 
+msgid "Fiat-Backed Stablecoins"
+msgstr "法幣抵押穩定幣"
+
 msgid "No trades found in this wallet"
 msgstr "此錢包中未發現交易記錄"
 
@@ -3757,6 +3790,9 @@ msgstr "新委託數量"
 
 msgid "PASTE"
 msgstr "貼上"
+
+msgid "BTC Transactions"
+msgstr "BTC 交易數"
 
 msgid "Search connected accounts"
 msgstr "搜尋已連接的帳號"
@@ -4192,6 +4228,9 @@ msgstr "限制：<0>每日 {0} 帖</0>，間隔 {1} 秒（適用於貼文、回�
 msgid "Platform fee"
 msgstr "平台費用"
 
+msgid "Asset-Backed Stablecoins"
+msgstr "資產抵押穩定幣"
+
 msgid "Failed to switch wallet."
 msgstr "切換錢包失敗。"
 
@@ -4331,6 +4370,9 @@ msgstr "修改訂單失敗"
 msgid "Updating…"
 msgstr "更新中…"
 
+msgid "US Spot ETH ETF Flows"
+msgstr "美國現貨 ETH ETF 資金流"
+
 msgid "Connecting…"
 msgstr "連線中…"
 
@@ -4462,6 +4504,9 @@ msgstr "重設密碼"
 msgid "Polls are only available on {0}"
 msgstr "投票僅支援 {0}"
 
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC 期貨成交量與持倉量"
+
 msgid "Contract address found."
 msgstr "檢測到合約地址。"
 
@@ -4512,6 +4557,9 @@ msgstr "訂單 B"
 
 msgid "Failed to connect Telegram"
 msgstr "連接 Telegram 失敗"
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC 多空比（1 天）"
 
 msgid "Format"
 msgstr "格式"
@@ -5252,6 +5300,9 @@ msgstr "未受制裁地址。"
 msgid "Disposable email addresses are not supported. Please use a different email address."
 msgstr "不支援拋棄式信箱地址，請更換其他信箱地址。"
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "這份數據未能重新整理，可能已過時。"
+
 msgid "Solana wallets"
 msgstr "Solana 錢包"
 
@@ -5388,6 +5439,9 @@ msgstr "此代幣非聲明團隊發行，可能是同名詐騙代幣。"
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "簽名者無權執行此操作，請重新授權。"
 
+msgid "BTC Active Addresses"
+msgstr "BTC 活躍地址"
+
 msgid "Order submitted."
 msgstr "訂單已提交。"
 
@@ -5517,6 +5571,9 @@ msgstr "無黑名單"
 
 msgid "Not factually correct"
 msgstr "事實不正確"
+
+msgid "BTC Hashrate"
+msgstr "BTC 算力"
 
 msgid "Address removed on Farcaster"
 msgstr "地址已從 Farcaster 移除"
@@ -5656,6 +5713,9 @@ msgstr "預設"
 
 msgid "Your Firefly Identity is now active."
 msgstr "你的 Firefly 身份已啟用"
+
+msgid "BTC Futures Open Interest"
+msgstr "BTC 期貨持倉量"
 
 msgid "Full screen"
 msgstr "全螢幕"
@@ -5878,6 +5938,9 @@ msgstr "球隊晉級"
 
 msgid "Report article"
 msgstr "檢舉文章"
+
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "美國現貨 BTC 與 ETH ETF 資金流"
 
 #. placeholder {0}: outcome.label
 msgid "<0>Buy {0}</0><1/>"
@@ -6741,6 +6804,9 @@ msgstr "斷開綁定失敗"
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "這會部署一個合約，而不是呼叫現有合約。此處無法看出該合約的功能。"
 
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "香港現貨 BTC ETF 資金流"
+
 msgid "Search Markets"
 msgstr "搜尋市場"
 
@@ -6984,6 +7050,9 @@ msgstr "Markdown"
 
 msgid "All Chains"
 msgstr "所有鏈"
+
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC 多空比（1 小時）"
 
 msgid "Made 1 trade lookup"
 msgstr "已查詢 1 次交易資料"
@@ -7311,6 +7380,9 @@ msgstr "<0>已領取: </0><1>{claim_numbers}/{total_numbers}</1> <2>{0}/{1}</2> 
 
 msgid "Hide details"
 msgstr "隱藏詳情"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC 多空比（12 小時）"
 
 msgid "Sign in to view positions"
 msgstr "登入以查看持倉"
@@ -7974,8 +8046,14 @@ msgstr "退出 {sourceName} 的 #{0} 失敗"
 msgid "<0>Farcaster OG Badge</0> - Awarded to users who verified their Farcaster accounts on Lens."
 msgstr "<0>Farcaster OG 徽章</0> - 授予在 Lens 上驗證了 Farcaster 帳號的使用者。"
 
+msgid "BTC Block Reward"
+msgstr "BTC 區塊獎勵"
+
 msgid "Couldn’t load this wallet"
 msgstr "無法載入此錢包"
+
+msgid "Fear and Greed Index"
+msgstr "恐懼貪婪指數"
 
 msgid "Something went wrong, please try again."
 msgstr "哎呀... 發生錯誤，請重試。"
@@ -8041,6 +8119,9 @@ msgstr "專題活動"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "顯示名稱不能超過 {extra} 個字元"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "山寨幣市值與成交量"
 
 msgid "Exclusivity"
 msgstr "獨佔性"
@@ -8361,6 +8442,9 @@ msgstr "不支援此代幣連結。"
 
 msgid "Menu"
 msgstr "選單"
+
+msgid "BTC Mining Difficulty"
+msgstr "BTC 挖礦難度"
 
 #. placeholder {0}: channel.id
 msgid "Failed to unfollow /{0} on {sourceName}"

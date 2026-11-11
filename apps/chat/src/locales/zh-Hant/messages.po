@@ -45,8 +45,14 @@ msgstr "進行中"
 msgid "Explored {count} sources"
 msgstr "已探索 {count} 個來源"
 
+msgid "BTC Funding Rate"
+msgstr "BTC 資金費率"
+
 msgid "BTC, ETH and the biggest movers of the last 24 hours."
 msgstr "BTC、ETH 以及過去 24 小時漲跌幅最大的幣種。"
+
+msgid "AHR999 Indicator"
+msgstr "AHR999 指標"
 
 msgid "Get the app"
 msgstr "下載 App"
@@ -64,6 +70,9 @@ msgstr "新聞頭條"
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 授權失敗。"
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "香港現貨 ETH ETF 資金流"
 
 msgid "Making 1 Etherscan request"
 msgstr "正在發起 1 次 Etherscan 請求"
@@ -229,6 +238,9 @@ msgstr[0] "# 則 Cast"
 msgid "Explore Opinion markets"
 msgstr "逛逛 Opinion 市場"
 
+msgid "BTC New Addresses"
+msgstr "BTC 新增地址"
+
 msgid "Trace the Euler exploit"
 msgstr "追蹤 Euler 攻擊"
 
@@ -240,6 +252,9 @@ msgstr "幫我研究一下 SOL：目前價格、7 日價格走勢圖、基本面
 
 msgid "Commands"
 msgstr "命令"
+
+msgid "Stablecoin Market Cap"
+msgstr "穩定幣市值"
 
 msgid "Get Tweet"
 msgstr "取得推文"
@@ -367,6 +382,9 @@ msgstr "您已隱藏此作者。"
 msgid "Bookmarks"
 msgstr "書籤"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC 多空比（4 小時）"
+
 msgid "Search Identity"
 msgstr "搜尋身分"
 
@@ -463,6 +481,9 @@ msgstr "核准 {who} 支出 {formatted} {0}"
 msgid "Scroll tabs left"
 msgstr "向左捲動標籤"
 
+msgid "US Spot BTC ETF Flows"
+msgstr "美國現貨 BTC ETF 資金流"
+
 msgid "Recent articles by vitalik.eth."
 msgstr "vitalik.eth 最近寫的文章。"
 
@@ -489,6 +510,9 @@ msgstr "讀讀 Vitalik 的新文章"
 
 msgid "Host"
 msgstr "主持人"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH 質押率"
 
 msgid "Look up the TVL of \"uni\"."
 msgstr "查一下 \"uni\" 的 TVL"
@@ -662,6 +686,9 @@ msgstr "「{primaryType}」是一項支出授權，不是普通訊息。簽署�
 msgid "Delete"
 msgstr "刪除"
 
+msgid "ETH Staked"
+msgstr "ETH 質押量"
+
 msgid "Recommended ways to earn on USDC on Arbitrum."
 msgstr "在 Arbitrum 上用 USDC 賺收益的推薦方案。"
 
@@ -823,6 +850,9 @@ msgstr "思考過程"
 msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
 msgstr "無法確定該代幣的小數位數，因此金額以原始單位（合約計數的最小單位）顯示。請勿將其當作整枚代幣的數量。"
 
+msgid "Total Crypto Market Cap"
+msgstr "加密貨幣總市值"
+
 msgid "Protocols on BSC that were exploited recently."
 msgstr "BSC 上最近被攻擊的協議。"
 
@@ -947,6 +977,9 @@ msgstr[0] "# 則 Cast：{label}"
 msgid "Collapse"
 msgstr "收合"
 
+msgid "Fiat-Backed Stablecoins"
+msgstr "法幣抵押穩定幣"
+
 #. placeholder {0}: file.name
 msgid "{0}: files must be under 25 MB and not empty."
 msgstr "{0}：檔案須小於 25 MB 且不能為空。"
@@ -983,6 +1016,9 @@ msgstr "新對話"
 
 msgid "Data"
 msgstr "資料"
+
+msgid "BTC Transactions"
+msgstr "BTC 交易數"
 
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
@@ -1097,6 +1133,9 @@ msgstr "連接中..."
 msgid "File"
 msgstr "檔案"
 
+msgid "Asset-Backed Stablecoins"
+msgstr "資產抵押穩定幣"
+
 msgid "Spreadsheet"
 msgstr "試算表"
 
@@ -1129,6 +1168,9 @@ msgstr "你已經滾到底部啦～"
 
 msgid "Show credit usage"
 msgstr "顯示 Token 用量"
+
+msgid "US Spot ETH ETF Flows"
+msgstr "美國現貨 ETH ETF 資金流"
 
 msgid "Context compacted"
 msgstr "上下文已壓縮"
@@ -1179,6 +1221,9 @@ msgstr "已更新 {name}"
 msgid "Exchange Info"
 msgstr "交易所資訊"
 
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC 期貨成交量與持倉量"
+
 msgid "Nonce"
 msgstr "Nonce"
 
@@ -1196,6 +1241,9 @@ msgstr "連接 Firefly"
 
 msgid "The transaction Bybit's signers approved, and what it really did."
 msgstr "Bybit 簽署人批准的那筆交易，實際做了什麼。"
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC 多空比（1 天）"
 
 msgid "The traders who made the most on Polymarket this month."
 msgstr "這個月在 Polymarket 上賺最多的交易員。"
@@ -1411,6 +1459,9 @@ msgstr "就這段內容提問"
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "哪些協議收入最高？注意是 revenue，不是 fees"
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "這份數據未能重新整理，可能已過時。"
+
 msgid "Chain ID"
 msgstr "鏈 ID"
 
@@ -1440,6 +1491,9 @@ msgstr "Solana 上有哪些穩定幣，各有多少。"
 
 msgid "Only people you follow"
 msgstr "僅限你追蹤的人"
+
+msgid "BTC Active Addresses"
+msgstr "BTC 活躍地址"
 
 msgid "Refused when it shouldn't have"
 msgstr "不該拒絕時卻拒絕了"
@@ -1475,6 +1529,9 @@ msgstr "圖像上下文"
 msgid "Not factually correct"
 msgstr "事實不正確"
 
+msgid "BTC Hashrate"
+msgstr "BTC 算力"
+
 msgid "How is USDC distributed across chains?"
 msgstr "USDC 在各條鏈上是怎麼分布的？"
 
@@ -1491,6 +1548,9 @@ msgstr "捲動到底部"
 
 msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
 msgstr "已領取 {claimed} Token，已全部用完，請兌換邀請碼後繼續聊天。"
+
+msgid "BTC Futures Open Interest"
+msgstr "BTC 期貨持倉量"
 
 msgid "Full screen"
 msgstr "全螢幕"
@@ -1541,6 +1601,9 @@ msgstr "貼文已刪除"
 
 msgid "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
 msgstr "不支援此檔案類型。請嘗試圖片、PDF、Office 檔案、CSV、Markdown、文字或 JSON。"
+
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "美國現貨 BTC 與 ETH ETF 資金流"
 
 msgid "Token Search"
 msgstr "代幣搜尋"
@@ -1795,6 +1858,9 @@ msgstr "這會部署一個合約，而不是呼叫現有合約。此處無法看
 msgid "Previous suggestions"
 msgstr "上一組建議"
 
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "香港現貨 BTC ETF 資金流"
+
 msgid "Search Markets"
 msgstr "搜尋市場"
 
@@ -1870,6 +1936,9 @@ msgstr "建立日期"
 msgid "Markdown"
 msgstr "Markdown"
 
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC 多空比（1 小時）"
+
 msgid "Made 1 trade lookup"
 msgstr "已查詢 1 次交易資料"
 
@@ -1936,6 +2005,9 @@ msgstr "兌換"
 
 msgid "Good response"
 msgstr "好的回答"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC 多空比（12 小時）"
 
 msgid "Start a new chat"
 msgstr "開始新對話"
@@ -2110,8 +2182,14 @@ msgstr "昨天"
 msgid "Opening {count} site previews"
 msgstr "正在開啟 {count} 個網站預覽"
 
+msgid "BTC Block Reward"
+msgstr "BTC 區塊獎勵"
+
 msgid "Couldn’t load this wallet"
 msgstr "無法載入此錢包"
+
+msgid "Fear and Greed Index"
+msgstr "恐懼貪婪指數"
 
 msgid "Generate a live mini app tracking prices of your favorite tokens."
 msgstr "產生一個即時追蹤你喜愛代幣價格的迷你應用。"
@@ -2133,6 +2211,9 @@ msgstr "已載入 {count} 個技能"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "顯示名稱不能超過 {extra} 個字元"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "山寨幣市值與成交量"
 
 msgid "Stop"
 msgstr "停止"
@@ -2224,6 +2305,9 @@ msgstr "收入最高的協議"
 
 msgid "Could not bookmark this chat."
 msgstr "無法將此對話加入書籤。"
+
+msgid "BTC Mining Difficulty"
+msgstr "BTC 挖礦難度"
 
 msgid "Try again ({retryIn}s)"
 msgstr "重試（{retryIn} 秒）"

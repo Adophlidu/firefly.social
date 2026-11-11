@@ -45,6 +45,12 @@ msgstr "进行中"
 msgid "Explored {count} sources"
 msgstr "已探索 {count} 个来源"
 
+msgid "BTC Funding Rate"
+msgstr "BTC 资金费率"
+
+msgid "AHR999 Indicator"
+msgstr "AHR999 指标"
+
 msgid "Get the app"
 msgstr "下载 App"
 
@@ -61,6 +67,9 @@ msgstr "新闻头条"
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 授权失败。"
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "香港现货 ETH ETF 资金流"
 
 msgid "Making 1 Etherscan request"
 msgstr "正在发起 1 次 Etherscan 请求"
@@ -181,8 +190,14 @@ msgid "# cast"
 msgid_plural "# casts"
 msgstr[0] "# 条 Cast"
 
+msgid "BTC New Addresses"
+msgstr "BTC 新增地址"
+
 msgid "Commands"
 msgstr "命令"
+
+msgid "Stablecoin Market Cap"
+msgstr "稳定币市值"
 
 msgid "Get Tweet"
 msgstr "获取推文"
@@ -295,6 +310,9 @@ msgstr "您已隐藏此作者。"
 msgid "Bookmarks"
 msgstr "收藏"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC 多空比（4 小时）"
+
 msgid "Search Identity"
 msgstr "搜索身份"
 
@@ -373,6 +391,9 @@ msgstr "授权 {who} 支出 {formatted} {0}"
 msgid "Scroll tabs left"
 msgstr "向左滚动标签"
 
+msgid "US Spot BTC ETF Flows"
+msgstr "美国现货 BTC ETF 资金流"
+
 msgid "Search conversation"
 msgstr "搜索对话"
 
@@ -387,6 +408,9 @@ msgstr "已请求支付"
 
 msgid "Host"
 msgstr "主持人"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH 质押率"
 
 msgid "Open in new tab"
 msgstr "在新标签页中打开"
@@ -525,6 +549,9 @@ msgstr "「{primaryType}」是一项支出授权，不是普通消息。签名�
 
 msgid "Delete"
 msgstr "删除"
+
+msgid "ETH Staked"
+msgstr "ETH 质押量"
 
 msgid "Processing…"
 msgstr "处理中…"
@@ -673,6 +700,9 @@ msgstr "思考过程"
 msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
 msgstr "无法确定该代币的小数位数，因此金额以原始单位（合约计数的最小单位）显示。请勿将其当作整枚代币的数量。"
 
+msgid "Total Crypto Market Cap"
+msgstr "加密货币总市值"
+
 msgid "Show conversations"
 msgstr "显示会话列表"
 
@@ -764,6 +794,9 @@ msgstr "已发送"
 msgid "Collapse"
 msgstr "收起"
 
+msgid "Fiat-Backed Stablecoins"
+msgstr "法币抵押稳定币"
+
 msgid "Ran command"
 msgstr "已运行命令"
 
@@ -790,6 +823,9 @@ msgstr "新对话"
 
 msgid "This action is not available yet."
 msgstr "该操作暂不可用。"
+
+msgid "BTC Transactions"
+msgstr "BTC 交易数"
 
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
@@ -882,6 +918,9 @@ msgstr "媒体帖子"
 msgid "Connecting..."
 msgstr "正在连接…"
 
+msgid "Asset-Backed Stablecoins"
+msgstr "资产抵押稳定币"
+
 msgid "Hide votes"
 msgstr "收起投票"
 
@@ -899,6 +938,9 @@ msgstr "发送"
 
 msgid "You've hit rock bottom."
 msgstr "你已经滑到底部啦～"
+
+msgid "US Spot ETH ETF Flows"
+msgstr "美国现货 ETH ETF 资金流"
 
 msgid "No GIFs found"
 msgstr "未找到 GIF"
@@ -934,6 +976,9 @@ msgstr "已更新 {name}"
 msgid "Exchange Info"
 msgstr "交易所信息"
 
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC 期货成交量与持仓量"
+
 msgid "Nonce"
 msgstr "Nonce"
 
@@ -945,6 +990,9 @@ msgstr "出了点问题。"
 
 msgid "Connect to Firefly"
 msgstr "连接 Firefly"
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC 多空比（1 天）"
 
 msgid "Get Followers"
 msgstr "获取关注者"
@@ -1115,6 +1163,9 @@ msgstr "添加文件"
 msgid "Ask about this excerpt"
 msgstr "就这段内容提问"
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "这份数据未能刷新，可能已过时。"
+
 msgid "Chain ID"
 msgstr "链 ID"
 
@@ -1144,6 +1195,9 @@ msgstr "已通过"
 
 msgid "Only people you follow"
 msgstr "只有你关注的人"
+
+msgid "BTC Active Addresses"
+msgstr "BTC 活跃地址"
 
 msgid "Refused when it shouldn't have"
 msgstr "不该拒绝时却拒绝了"
@@ -1176,10 +1230,16 @@ msgstr "图像上下文"
 msgid "Not factually correct"
 msgstr "事实不正确"
 
+msgid "BTC Hashrate"
+msgstr "BTC 算力"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# 条结果"
+
+msgid "BTC Futures Open Interest"
+msgstr "BTC 期货持仓量"
 
 msgid "Continue with Google"
 msgstr "使用 Google 继续"
@@ -1221,6 +1281,9 @@ msgstr "帖子已被删除"
 
 msgid "You are all caught up."
 msgstr "你已读完所有消息。"
+
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "美国现货 BTC 与 ETH ETF 资金流"
 
 msgid "Token Search"
 msgstr "代币搜索"
@@ -1380,6 +1443,9 @@ msgstr "正在更新待办"
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "这会部署一个合约，而不是调用现有合约。此处无法看出该合约的功能。"
 
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "香港现货 BTC ETF 资金流"
+
 msgid "Search Markets"
 msgstr "搜索市场"
 
@@ -1415,6 +1481,9 @@ msgstr "预测分类"
 
 msgid "Markdown"
 msgstr "Markdown"
+
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC 多空比（1 小时）"
 
 msgid "Made 1 trade lookup"
 msgstr "已查询 1 次交易数据"
@@ -1461,6 +1530,9 @@ msgstr "兑换"
 
 msgid "Good response"
 msgstr "回答很好"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC 多空比（12 小时）"
 
 msgid "Tue"
 msgstr "二"
@@ -1591,8 +1663,14 @@ msgstr "昨天"
 msgid "Opening {count} site previews"
 msgstr "正在打开 {count} 个站点预览"
 
+msgid "BTC Block Reward"
+msgstr "BTC 区块奖励"
+
 msgid "Couldn’t load this wallet"
 msgstr "无法加载此钱包"
+
+msgid "Fear and Greed Index"
+msgstr "恐惧贪婪指数"
 
 msgid "Following"
 msgstr "正在关注"
@@ -1608,6 +1686,9 @@ msgstr "已加载 {count} 个技能"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "全名不可以超过 {extra} 个字"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "山寨币市值与成交量"
 
 msgid "Stop"
 msgstr "停止"
@@ -1674,6 +1755,9 @@ msgstr "已发起 {etherscanCount} 次 Etherscan 请求"
 
 msgid "Declined"
 msgstr "已拒绝"
+
+msgid "BTC Mining Difficulty"
+msgstr "BTC 挖矿难度"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

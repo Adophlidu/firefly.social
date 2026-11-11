@@ -46,8 +46,14 @@ msgstr "In progress"
 msgid "Explored {count} sources"
 msgstr "Explored {count} sources"
 
+msgid "BTC Funding Rate"
+msgstr "BTC Funding Rate"
+
 msgid "BTC, ETH and the biggest movers of the last 24 hours."
 msgstr "BTC, ETH and the biggest movers of the last 24 hours."
+
+msgid "AHR999 Indicator"
+msgstr "AHR999 Indicator"
 
 msgid "Get the app"
 msgstr "Get the app"
@@ -66,6 +72,9 @@ msgstr "News Headlines"
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} authorization failed."
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "Hong Kong Spot ETH ETF Flows"
 
 msgid "Making 1 Etherscan request"
 msgstr "Making 1 Etherscan request"
@@ -233,6 +242,9 @@ msgstr[1] "# casts"
 msgid "Explore Opinion markets"
 msgstr "Explore Opinion markets"
 
+msgid "BTC New Addresses"
+msgstr "BTC New Addresses"
+
 msgid "Trace the Euler exploit"
 msgstr "Trace the Euler exploit"
 
@@ -244,6 +256,9 @@ msgstr "Research SOL for me: current price, a 7-day price chart, fundamentals, a
 
 msgid "Commands"
 msgstr "Commands"
+
+msgid "Stablecoin Market Cap"
+msgstr "Stablecoin Market Cap"
 
 msgid "Get Tweet"
 msgstr "Get Tweet"
@@ -371,6 +386,9 @@ msgstr "The author is muted by you."
 msgid "Bookmarks"
 msgstr "Bookmarks"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC Long/Short Ratio (4h)"
+
 msgid "Search Identity"
 msgstr "Search Identity"
 
@@ -467,6 +485,9 @@ msgstr "Approve {who} to spend {formatted} {0}"
 msgid "Scroll tabs left"
 msgstr "Scroll tabs left"
 
+msgid "US Spot BTC ETF Flows"
+msgstr "US Spot BTC ETF Flows"
+
 msgid "Recent articles by vitalik.eth."
 msgstr "Recent articles by vitalik.eth."
 
@@ -493,6 +514,9 @@ msgstr "Read Vitalik's latest writing"
 
 msgid "Host"
 msgstr "Host"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH Staking Ratio"
 
 msgid "Look up the TVL of \"uni\"."
 msgstr "Look up the TVL of \"uni\"."
@@ -666,6 +690,9 @@ msgstr "\"{primaryType}\" is a spending authorization, not a plain message. Sign
 msgid "Delete"
 msgstr "Delete"
 
+msgid "ETH Staked"
+msgstr "ETH Staked"
+
 msgid "Recommended ways to earn on USDC on Arbitrum."
 msgstr "Recommended ways to earn on USDC on Arbitrum."
 
@@ -828,6 +855,9 @@ msgstr "Thought"
 msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
 msgstr "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
 
+msgid "Total Crypto Market Cap"
+msgstr "Total Crypto Market Cap"
+
 msgid "Protocols on BSC that were exploited recently."
 msgstr "Protocols on BSC that were exploited recently."
 
@@ -954,6 +984,9 @@ msgstr[1] "# casts for {label}"
 msgid "Collapse"
 msgstr "Collapse"
 
+msgid "Fiat-Backed Stablecoins"
+msgstr "Fiat-Backed Stablecoins"
+
 #. placeholder {0}: file.name
 msgid "{0}: files must be under 25 MB and not empty."
 msgstr "{0}: files must be under 25 MB and not empty."
@@ -990,6 +1023,9 @@ msgstr "New chat"
 
 msgid "Data"
 msgstr "Data"
+
+msgid "BTC Transactions"
+msgstr "BTC Transactions"
 
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
@@ -1107,6 +1143,9 @@ msgstr "Connecting..."
 msgid "File"
 msgstr "File"
 
+msgid "Asset-Backed Stablecoins"
+msgstr "Asset-Backed Stablecoins"
+
 msgid "Spreadsheet"
 msgstr "Spreadsheet"
 
@@ -1139,6 +1178,9 @@ msgstr "You've hit rock bottom."
 
 msgid "Show credit usage"
 msgstr "Show credit usage"
+
+msgid "US Spot ETH ETF Flows"
+msgstr "US Spot ETH ETF Flows"
 
 msgid "Context compacted"
 msgstr "Context compacted"
@@ -1189,6 +1231,9 @@ msgstr "Updated {name}"
 msgid "Exchange Info"
 msgstr "Exchange Info"
 
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC Futures Volume and Open Interest"
+
 msgid "Nonce"
 msgstr "Nonce"
 
@@ -1206,6 +1251,9 @@ msgstr "Connect to Firefly"
 
 msgid "The transaction Bybit's signers approved, and what it really did."
 msgstr "The transaction Bybit's signers approved, and what it really did."
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC Long/Short Ratio (1d)"
 
 msgid "The traders who made the most on Polymarket this month."
 msgstr "The traders who made the most on Polymarket this month."
@@ -1422,6 +1470,9 @@ msgstr "Ask about this excerpt"
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "Which protocols have the highest revenue? I mean revenue, not fees."
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "This data could not be refreshed and may be out of date."
+
 msgid "Chain ID"
 msgstr "Chain ID"
 
@@ -1451,6 +1502,9 @@ msgstr "Which stablecoins are on Solana and how much of each."
 
 msgid "Only people you follow"
 msgstr "Only people you follow"
+
+msgid "BTC Active Addresses"
+msgstr "BTC Active Addresses"
 
 msgid "Refused when it shouldn't have"
 msgstr "Refused when it shouldn't have"
@@ -1486,6 +1540,9 @@ msgstr "Image Context"
 msgid "Not factually correct"
 msgstr "Not factually correct"
 
+msgid "BTC Hashrate"
+msgstr "BTC Hashrate"
+
 msgid "How is USDC distributed across chains?"
 msgstr "How is USDC distributed across chains?"
 
@@ -1503,6 +1560,9 @@ msgstr "Scroll to bottom"
 
 msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
 msgstr "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
+
+msgid "BTC Futures Open Interest"
+msgstr "BTC Futures Open Interest"
 
 msgid "Full screen"
 msgstr "Full screen"
@@ -1554,6 +1614,9 @@ msgstr "Post has been deleted"
 
 msgid "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
 msgstr "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
+
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "US Spot BTC and ETH ETF Flows"
 
 msgid "Token Search"
 msgstr "Token Search"
@@ -1808,6 +1871,9 @@ msgstr "This deploys a contract rather than calling one. Nothing here says what 
 msgid "Previous suggestions"
 msgstr "Previous suggestions"
 
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "Hong Kong Spot BTC ETF Flows"
+
 msgid "Search Markets"
 msgstr "Search Markets"
 
@@ -1884,6 +1950,9 @@ msgstr "Date created"
 msgid "Markdown"
 msgstr "Markdown"
 
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC Long/Short Ratio (1h)"
+
 msgid "Made 1 trade lookup"
 msgstr "Made 1 trade lookup"
 
@@ -1950,6 +2019,9 @@ msgstr "Swap"
 
 msgid "Good response"
 msgstr "Good response"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC Long/Short Ratio (12h)"
 
 msgid "Start a new chat"
 msgstr "Start a new chat"
@@ -2125,8 +2197,14 @@ msgstr "Yesterday"
 msgid "Opening {count} site previews"
 msgstr "Opening {count} site previews"
 
+msgid "BTC Block Reward"
+msgstr "BTC Block Reward"
+
 msgid "Couldn’t load this wallet"
 msgstr "Couldn’t load this wallet"
+
+msgid "Fear and Greed Index"
+msgstr "Fear and Greed Index"
 
 msgid "Generate a live mini app tracking prices of your favorite tokens."
 msgstr "Generate a live mini app tracking prices of your favorite tokens."
@@ -2148,6 +2226,9 @@ msgstr "Loaded {count} skills"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "Display Name should not exceed {extra} characters"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "Altcoin Market Cap and Volume"
 
 msgid "Stop"
 msgstr "Stop"
@@ -2240,6 +2321,9 @@ msgstr "Highest-earning protocols"
 
 msgid "Could not bookmark this chat."
 msgstr "Could not bookmark this chat."
+
+msgid "BTC Mining Difficulty"
+msgstr "BTC Mining Difficulty"
 
 msgid "Try again ({retryIn}s)"
 msgstr "Try again ({retryIn}s)"

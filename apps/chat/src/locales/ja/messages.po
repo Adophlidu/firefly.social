@@ -45,8 +45,14 @@ msgstr "進行中"
 msgid "Explored {count} sources"
 msgstr "{count} 件のソースを探索しました"
 
+msgid "BTC Funding Rate"
+msgstr "BTC 資金調達率"
+
 msgid "BTC, ETH and the biggest movers of the last 24 hours."
 msgstr "BTC、ETH と過去 24 時間で最も動いた銘柄。"
+
+msgid "AHR999 Indicator"
+msgstr "AHR999 指標"
 
 msgid "Get the app"
 msgstr "アプリを入手"
@@ -64,6 +70,9 @@ msgstr "ニュース見出し"
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} の認証に失敗しました。"
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "香港現物 ETH ETF の資金フロー"
 
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行中"
@@ -229,6 +238,9 @@ msgstr[0] "# 件の Cast"
 msgid "Explore Opinion markets"
 msgstr "Opinion のマーケットを見る"
 
+msgid "BTC New Addresses"
+msgstr "BTC 新規アドレス"
+
 msgid "Trace the Euler exploit"
 msgstr "Euler エクスプロイトを追跡"
 
@@ -240,6 +252,9 @@ msgstr "SOL についてリサーチしてください：現在の価格、7 日
 
 msgid "Commands"
 msgstr "コマンド"
+
+msgid "Stablecoin Market Cap"
+msgstr "ステーブルコインの時価総額"
 
 msgid "Get Tweet"
 msgstr "ツイートを取得"
@@ -367,6 +382,9 @@ msgstr "この投稿者をミュートしています。"
 msgid "Bookmarks"
 msgstr "ブックマーク"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC ロング/ショート比率（4時間）"
+
 msgid "Search Identity"
 msgstr "アイデンティティ検索"
 
@@ -463,6 +481,9 @@ msgstr "{who} が {formatted} {0} を使用することを承認"
 msgid "Scroll tabs left"
 msgstr "タブを左にスクロール"
 
+msgid "US Spot BTC ETF Flows"
+msgstr "米国現物 BTC ETF の資金フロー"
+
 msgid "Recent articles by vitalik.eth."
 msgstr "vitalik.eth の最近の記事。"
 
@@ -489,6 +510,9 @@ msgstr "Vitalik の最新記事を読む"
 
 msgid "Host"
 msgstr "ホスト"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH ステーキング率"
 
 msgid "Look up the TVL of \"uni\"."
 msgstr "「uni」の TVL を調べてください。"
@@ -662,6 +686,9 @@ msgstr "「{primaryType}」は通常のメッセージではなく、支出の�
 msgid "Delete"
 msgstr "削除"
 
+msgid "ETH Staked"
+msgstr "ETH ステーキング量"
+
 msgid "Recommended ways to earn on USDC on Arbitrum."
 msgstr "Arbitrum で USDC を運用するおすすめの方法。"
 
@@ -823,6 +850,9 @@ msgstr "思考"
 msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
 msgstr "このトークンの小数点以下の桁数が不明なため、金額は最小単位（コントラクトが数える最小の単位）で表示しています。トークン単位の金額として読まないでください。"
 
+msgid "Total Crypto Market Cap"
+msgstr "暗号資産の総時価総額"
+
 msgid "Protocols on BSC that were exploited recently."
 msgstr "最近攻撃を受けた BSC 上のプロトコル。"
 
@@ -947,6 +977,9 @@ msgstr[0] "{label} の Cast # 件"
 msgid "Collapse"
 msgstr "折りたたむ"
 
+msgid "Fiat-Backed Stablecoins"
+msgstr "法定通貨担保型ステーブルコイン"
+
 #. placeholder {0}: file.name
 msgid "{0}: files must be under 25 MB and not empty."
 msgstr "{0}: ファイルは 25 MB 未満で、空でない必要があります。"
@@ -983,6 +1016,9 @@ msgstr "新規チャット"
 
 msgid "Data"
 msgstr "データ"
+
+msgid "BTC Transactions"
+msgstr "BTC トランザクション数"
 
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
@@ -1097,6 +1133,9 @@ msgstr "接続中..."
 msgid "File"
 msgstr "ファイル"
 
+msgid "Asset-Backed Stablecoins"
+msgstr "資産担保型ステーブルコイン"
+
 msgid "Spreadsheet"
 msgstr "スプレッドシート"
 
@@ -1129,6 +1168,9 @@ msgstr "最下部に到達しました。"
 
 msgid "Show credit usage"
 msgstr "クレジット使用量を表示"
+
+msgid "US Spot ETH ETF Flows"
+msgstr "米国現物 ETH ETF の資金フロー"
 
 msgid "Context compacted"
 msgstr "コンテキストを圧縮しました"
@@ -1179,6 +1221,9 @@ msgstr "{name} を更新しました"
 msgid "Exchange Info"
 msgstr "取引所情報"
 
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC 先物の出来高と建玉"
+
 msgid "Nonce"
 msgstr "ノンス"
 
@@ -1196,6 +1241,9 @@ msgstr "Firefly に接続"
 
 msgid "The transaction Bybit's signers approved, and what it really did."
 msgstr "Bybit の署名者が承認した取引と、その本当の中身。"
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC ロング/ショート比率（1日）"
 
 msgid "The traders who made the most on Polymarket this month."
 msgstr "今月 Polymarket で最も稼いだトレーダー。"
@@ -1411,6 +1459,9 @@ msgstr "この抜粋について質問"
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "収益が最も高いプロトコルはどれですか？手数料（fees）ではなく収益（revenue）です。"
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "このデータは更新できなかったため、古い可能性があります。"
+
 msgid "Chain ID"
 msgstr "チェーン ID"
 
@@ -1440,6 +1491,9 @@ msgstr "Solana 上にあるステーブルコインとそれぞれの量。"
 
 msgid "Only people you follow"
 msgstr "フォローしている人のみ"
+
+msgid "BTC Active Addresses"
+msgstr "BTC アクティブアドレス"
 
 msgid "Refused when it shouldn't have"
 msgstr "拒否すべきでないのに拒否した"
@@ -1475,6 +1529,9 @@ msgstr "画像コンテキスト"
 msgid "Not factually correct"
 msgstr "事実と異なる"
 
+msgid "BTC Hashrate"
+msgstr "BTC ハッシュレート"
+
 msgid "How is USDC distributed across chains?"
 msgstr "USDC は各チェーンにどのように分布していますか？"
 
@@ -1491,6 +1548,9 @@ msgstr "一番下へスクロール"
 
 msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
 msgstr "{claimed} クレジットを受け取り済みです。すべて使い切りました。招待コードを引き換えてチャットを続けてください。"
+
+msgid "BTC Futures Open Interest"
+msgstr "BTC 先物の建玉"
 
 msgid "Full screen"
 msgstr "全画面表示"
@@ -1541,6 +1601,9 @@ msgstr "投稿は削除されました"
 
 msgid "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
 msgstr "このファイル形式には対応していません。画像、PDF、Office ファイル、CSV、Markdown、テキスト、JSON をお試しください。"
+
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "米国現物 BTC・ETH ETF の資金フロー"
 
 msgid "Token Search"
 msgstr "トークン検索"
@@ -1795,6 +1858,9 @@ msgstr "これは既存のコントラクトを呼び出すのではなく、新
 msgid "Previous suggestions"
 msgstr "前の提案"
 
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "香港現物 BTC ETF の資金フロー"
+
 msgid "Search Markets"
 msgstr "マーケットを検索"
 
@@ -1870,6 +1936,9 @@ msgstr "作成日"
 msgid "Markdown"
 msgstr "Markdown"
 
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC ロング/ショート比率（1時間）"
+
 msgid "Made 1 trade lookup"
 msgstr "取引照会を 1 件実行しました"
 
@@ -1936,6 +2005,9 @@ msgstr "スワップ"
 
 msgid "Good response"
 msgstr "良い回答"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC ロング/ショート比率（12時間）"
 
 msgid "Start a new chat"
 msgstr "新しいチャットを開始"
@@ -2110,8 +2182,14 @@ msgstr "昨日"
 msgid "Opening {count} site previews"
 msgstr "サイトプレビューを {count} 件開いています"
 
+msgid "BTC Block Reward"
+msgstr "BTC ブロック報酬"
+
 msgid "Couldn’t load this wallet"
 msgstr "このウォレットを読み込めませんでした"
+
+msgid "Fear and Greed Index"
+msgstr "恐怖と貪欲指数"
 
 msgid "Generate a live mini app tracking prices of your favorite tokens."
 msgstr "お気に入りのトークン価格をリアルタイムで追うミニアプリを生成。"
@@ -2133,6 +2211,9 @@ msgstr "スキルを {count} 件読み込みました"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "表示名は {extra} 文字を超えてはいけません"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "アルトコインの時価総額と出来高"
 
 msgid "Stop"
 msgstr "停止"
@@ -2224,6 +2305,9 @@ msgstr "収益上位のプロトコル"
 
 msgid "Could not bookmark this chat."
 msgstr "このチャットをブックマークできませんでした。"
+
+msgid "BTC Mining Difficulty"
+msgstr "BTC マイニング難易度"
 
 msgid "Try again ({retryIn}s)"
 msgstr "再試行（{retryIn} 秒）"

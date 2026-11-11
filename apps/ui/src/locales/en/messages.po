@@ -40,6 +40,12 @@ msgstr "In progress"
 msgid "Explored {count} sources"
 msgstr "Explored {count} sources"
 
+msgid "BTC Funding Rate"
+msgstr "BTC Funding Rate"
+
+msgid "AHR999 Indicator"
+msgstr "AHR999 Indicator"
+
 msgid "Get the app"
 msgstr "Get the app"
 
@@ -54,6 +60,9 @@ msgstr "News Headlines"
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} authorization failed."
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "Hong Kong Spot ETH ETF Flows"
 
 msgid "Making 1 Etherscan request"
 msgstr "Making 1 Etherscan request"
@@ -170,8 +179,14 @@ msgid_plural "# casts"
 msgstr[0] "# cast"
 msgstr[1] "# casts"
 
+msgid "BTC New Addresses"
+msgstr "BTC New Addresses"
+
 msgid "Commands"
 msgstr "Commands"
+
+msgid "Stablecoin Market Cap"
+msgstr "Stablecoin Market Cap"
 
 msgid "Get Tweet"
 msgstr "Get Tweet"
@@ -263,6 +278,9 @@ msgstr "The author is muted by you."
 msgid "Bookmarks"
 msgstr "Bookmarks"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC Long/Short Ratio (4h)"
+
 msgid "Search Identity"
 msgstr "Search Identity"
 
@@ -329,6 +347,9 @@ msgstr "Approve {who} to spend {formatted} {0}"
 msgid "Scroll tabs left"
 msgstr "Scroll tabs left"
 
+msgid "US Spot BTC ETF Flows"
+msgstr "US Spot BTC ETF Flows"
+
 msgid "Grep"
 msgstr "Grep"
 
@@ -337,6 +358,9 @@ msgstr "Get Profile"
 
 msgid "Host"
 msgstr "Host"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH Staking Ratio"
 
 msgid "Open in new tab"
 msgstr "Open in new tab"
@@ -451,6 +475,9 @@ msgstr "\"{primaryType}\" is a spending authorization, not a plain message. Sign
 
 msgid "Delete"
 msgstr "Delete"
+
+msgid "ETH Staked"
+msgstr "ETH Staked"
 
 msgid "Processing…"
 msgstr "Processing…"
@@ -573,6 +600,9 @@ msgstr "Thought"
 msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
 msgstr "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
 
+msgid "Total Crypto Market Cap"
+msgstr "Total Crypto Market Cap"
+
 msgid "Preview sticker"
 msgstr "Preview sticker"
 
@@ -651,6 +681,9 @@ msgstr[1] "# casts for {label}"
 msgid "Collapse"
 msgstr "Collapse"
 
+msgid "Fiat-Backed Stablecoins"
+msgstr "Fiat-Backed Stablecoins"
+
 msgid "Ran command"
 msgstr "Ran command"
 
@@ -671,6 +704,9 @@ msgstr "Wrap"
 
 msgid "New chat"
 msgstr "New chat"
+
+msgid "BTC Transactions"
+msgstr "BTC Transactions"
 
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
@@ -751,6 +787,9 @@ msgstr "Media post"
 msgid "Connecting..."
 msgstr "Connecting..."
 
+msgid "Asset-Backed Stablecoins"
+msgstr "Asset-Backed Stablecoins"
+
 msgid "Hide votes"
 msgstr "Hide votes"
 
@@ -765,6 +804,9 @@ msgstr "Send"
 
 msgid "You've hit rock bottom."
 msgstr "You've hit rock bottom."
+
+msgid "US Spot ETH ETF Flows"
+msgstr "US Spot ETH ETF Flows"
 
 msgid "No GIFs found"
 msgstr "No GIFs found"
@@ -800,6 +842,9 @@ msgstr "Updated {name}"
 msgid "Exchange Info"
 msgstr "Exchange Info"
 
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC Futures Volume and Open Interest"
+
 msgid "Nonce"
 msgstr "Nonce"
 
@@ -811,6 +856,9 @@ msgstr "Something went wrong."
 
 msgid "Connect to Firefly"
 msgstr "Connect to Firefly"
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC Long/Short Ratio (1d)"
 
 msgid "Get Followers"
 msgstr "Get Followers"
@@ -946,6 +994,9 @@ msgstr "Attach files"
 msgid "Ask about this excerpt"
 msgstr "Ask about this excerpt"
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "This data could not be refreshed and may be out of date."
+
 msgid "Chain ID"
 msgstr "Chain ID"
 
@@ -969,6 +1020,9 @@ msgstr "Passed"
 
 msgid "Only people you follow"
 msgstr "Only people you follow"
+
+msgid "BTC Active Addresses"
+msgstr "BTC Active Addresses"
 
 msgid "Refused when it shouldn't have"
 msgstr "Refused when it shouldn't have"
@@ -1001,11 +1055,17 @@ msgstr "Image Context"
 msgid "Not factually correct"
 msgstr "Not factually correct"
 
+msgid "BTC Hashrate"
+msgstr "BTC Hashrate"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# result"
 msgstr[1] "# results"
+
+msgid "BTC Futures Open Interest"
+msgstr "BTC Futures Open Interest"
 
 msgid "Continue with Google"
 msgstr "Continue with Google"
@@ -1039,6 +1099,9 @@ msgstr "{head} among {total} wallets"
 
 msgid "Post has been deleted"
 msgstr "Post has been deleted"
+
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "US Spot BTC and ETH ETF Flows"
 
 msgid "Token Search"
 msgstr "Token Search"
@@ -1175,6 +1238,9 @@ msgstr "Updating todos"
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "This deploys a contract rather than calling one. Nothing here says what the contract does."
 
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "Hong Kong Spot BTC ETF Flows"
+
 msgid "Search Markets"
 msgstr "Search Markets"
 
@@ -1201,6 +1267,9 @@ msgstr "Prediction Categories"
 
 msgid "Markdown"
 msgstr "Markdown"
+
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC Long/Short Ratio (1h)"
 
 msgid "Made 1 trade lookup"
 msgstr "Made 1 trade lookup"
@@ -1232,6 +1301,9 @@ msgstr "Swap"
 
 msgid "Good response"
 msgstr "Good response"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC Long/Short Ratio (12h)"
 
 msgid "Tue"
 msgstr "Tue"
@@ -1351,8 +1423,14 @@ msgstr "Yesterday"
 msgid "Opening {count} site previews"
 msgstr "Opening {count} site previews"
 
+msgid "BTC Block Reward"
+msgstr "BTC Block Reward"
+
 msgid "Couldn’t load this wallet"
 msgstr "Couldn’t load this wallet"
+
+msgid "Fear and Greed Index"
+msgstr "Fear and Greed Index"
 
 msgid "Following"
 msgstr "Following"
@@ -1365,6 +1443,9 @@ msgstr "Loaded {count} skills"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "Display Name should not exceed {extra} characters"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "Altcoin Market Cap and Volume"
 
 msgid "Stop"
 msgstr "Stop"
@@ -1417,6 +1498,9 @@ msgstr "{0} replies"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Made {etherscanCount} Etherscan requests"
+
+msgid "BTC Mining Difficulty"
+msgstr "BTC Mining Difficulty"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

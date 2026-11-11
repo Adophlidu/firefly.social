@@ -133,6 +133,9 @@ msgstr "En curso"
 msgid "Explored {count} sources"
 msgstr "Exploró {count} fuentes"
 
+msgid "BTC Funding Rate"
+msgstr "Tasa de financiación de BTC"
+
 msgid "Verified by Firefly"
 msgstr "Verificado por Firefly"
 
@@ -167,6 +170,9 @@ msgstr "Ver órdenes"
 
 msgid "Tell Firefly what to remember"
 msgstr "Dile a Firefly qué recordar"
+
+msgid "AHR999 Indicator"
+msgstr "Indicador AHR999"
 
 msgid "Connect Telegram to chat with Firefly AI there."
 msgstr "Conecta Telegram para chatear con Firefly AI en Telegram."
@@ -249,6 +255,9 @@ msgstr "<0/> citó tu <1>{0, select, Post {publicación {post}} Comment {comenta
 
 msgid "{displayName} authorization failed."
 msgstr "La autorización de {displayName} falló."
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "Flujos de ETF spot de ETH en Hong Kong"
 
 msgid "Making 1 Etherscan request"
 msgstr "Haciendo 1 solicitud a Etherscan"
@@ -860,6 +869,9 @@ msgstr "Minimizar"
 msgid "Firefly Message"
 msgstr "Mensaje Firefly"
 
+msgid "BTC New Addresses"
+msgstr "Direcciones nuevas de BTC"
+
 msgid "Trending"
 msgstr "Tendencias"
 
@@ -871,6 +883,9 @@ msgstr "<0>{userName}</0> citó tu <1>transacción</1>"
 
 msgid "Commands"
 msgstr "Comandos"
+
+msgid "Stablecoin Market Cap"
+msgstr "Capitalización de stablecoins"
 
 msgid "View similar symbols"
 msgstr "Ver símbolos similares"
@@ -1287,6 +1302,9 @@ msgstr "Menos"
 msgid "×{0} shares"
 msgstr "×{0} acciones"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Ratio long/short de BTC en Binance (4 h)"
+
 msgid "Search Identity"
 msgstr "Buscar identidad"
 
@@ -1637,6 +1655,9 @@ msgstr "Datos cifrados no encontrados."
 msgid "New Connect"
 msgstr "Nueva Conexión"
 
+msgid "US Spot BTC ETF Flows"
+msgstr "Flujos de ETF spot de BTC en EE. UU."
+
 msgid "Add your Email"
 msgstr "Añade tu correo electrónico"
 
@@ -1802,6 +1823,9 @@ msgstr "Este token no abusa del gas."
 
 msgid "Host"
 msgstr "Anfitrión"
+
+msgid "ETH Staking Ratio"
+msgstr "Ratio de staking de ETH"
 
 msgid "Failed to fetch profiles."
 msgstr "No se pudieron obtener los perfiles."
@@ -2414,6 +2438,9 @@ msgstr "Puntos"
 
 msgid "Insufficient funds"
 msgstr "Fondos insuficientes"
+
+msgid "ETH Staked"
+msgstr "ETH en staking"
 
 msgid "Drop type"
 msgstr "Tipo de caída"
@@ -3139,6 +3166,9 @@ msgstr "Se desconocen los decimales del token, así que la cantidad se muestra e
 msgid "Post with image"
 msgstr "Publicar con imagen"
 
+msgid "Total Crypto Market Cap"
+msgstr "Capitalización total cripto"
+
 msgid "3rd Place"
 msgstr "Tercer puesto"
 
@@ -3681,6 +3711,9 @@ msgstr "Contraer"
 msgid "No open orders found."
 msgstr "No se encontraron órdenes abiertas."
 
+msgid "Fiat-Backed Stablecoins"
+msgstr "Stablecoins respaldadas por fiat"
+
 msgid "No trades found in this wallet"
 msgstr "No se encontraron operaciones en esta cartera"
 
@@ -3778,6 +3811,9 @@ msgstr "Nuevo tamaño de la orden"
 
 msgid "PASTE"
 msgstr "PEGAR"
+
+msgid "BTC Transactions"
+msgstr "Transacciones de BTC"
 
 msgid "Search connected accounts"
 msgstr "Buscar cuentas conectadas"
@@ -4217,6 +4253,9 @@ msgstr "Límites: <0>{0} publicaciones/día</0> con intervalos de {1} segundos (
 msgid "Platform fee"
 msgstr "Tarifa de plataforma"
 
+msgid "Asset-Backed Stablecoins"
+msgstr "Stablecoins respaldadas por activos"
+
 msgid "Failed to switch wallet."
 msgstr "No se pudo cambiar el monedero."
 
@@ -4357,6 +4396,9 @@ msgstr "No se pudo modificar la orden"
 msgid "Updating…"
 msgstr "Actualizando…"
 
+msgid "US Spot ETH ETF Flows"
+msgstr "Flujos de ETF spot de ETH en EE. UU."
+
 msgid "Connecting…"
 msgstr "Conectando…"
 
@@ -4488,6 +4530,9 @@ msgstr "Restablecer Contraseña"
 msgid "Polls are only available on {0}"
 msgstr "Las encuestas solo están disponibles en {0}"
 
+msgid "BTC Futures Volume and Open Interest"
+msgstr "Volumen e interés abierto de futuros de BTC"
+
 msgid "Contract address found."
 msgstr "Dirección del contrato encontrada."
 
@@ -4539,6 +4584,9 @@ msgstr "Orden B"
 
 msgid "Failed to connect Telegram"
 msgstr "No se pudo conectar Telegram"
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Ratio long/short de BTC en Binance (1 d)"
 
 msgid "Format"
 msgstr "Formato"
@@ -5283,6 +5331,9 @@ msgstr "Dirección no sancionada."
 msgid "Disposable email addresses are not supported. Please use a different email address."
 msgstr "Las direcciones de correo desechables no son compatibles. Utilice otra dirección de correo."
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "No se pudieron actualizar estos datos y es posible que estén desactualizados."
+
 msgid "Solana wallets"
 msgstr "Carteras de Solana"
 
@@ -5419,6 +5470,9 @@ msgstr "Este token no es emitido por el equipo que lo declara. Algunas estafas c
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "El firmante no está autorizado para realizar la operación solicitada. Por favor, apruebe de nuevo."
 
+msgid "BTC Active Addresses"
+msgstr "Direcciones activas de BTC"
+
 msgid "Order submitted."
 msgstr "Orden enviada."
 
@@ -5550,6 +5604,9 @@ msgstr "Sin lista negra"
 
 msgid "Not factually correct"
 msgstr "No es factualmente correcto"
+
+msgid "BTC Hashrate"
+msgstr "Tasa de hash de BTC"
 
 msgid "Address removed on Farcaster"
 msgstr "Dirección eliminada en Farcaster"
@@ -5690,6 +5747,9 @@ msgstr "Predeterminado"
 
 msgid "Your Firefly Identity is now active."
 msgstr "Tu identidad de Firefly ahora está activa."
+
+msgid "BTC Futures Open Interest"
+msgstr "Interés abierto de futuros de BTC"
 
 msgid "Full screen"
 msgstr "Pantalla completa"
@@ -5915,6 +5975,9 @@ msgstr "Equipo que avanza"
 
 msgid "Report article"
 msgstr "Denunciar artículo"
+
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "Flujos de ETF spot de BTC y ETH en EE. UU."
 
 #. placeholder {0}: outcome.label
 msgid "<0>Buy {0}</0><1/>"
@@ -6780,6 +6843,9 @@ msgstr "Error al desconectar"
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "Esto implementa un contrato en lugar de llamar a uno. Nada aquí indica qué hace el contrato."
 
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "Flujos de ETF spot de BTC en Hong Kong"
+
 msgid "Search Markets"
 msgstr "Buscar mercados"
 
@@ -7024,6 +7090,9 @@ msgstr "Markdown"
 
 msgid "All Chains"
 msgstr "Todas las Cadenas"
+
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Ratio long/short de BTC en Binance (1 h)"
 
 msgid "Made 1 trade lookup"
 msgstr "Consultó 1 dato de trading"
@@ -7351,6 +7420,9 @@ msgstr "<0>Reclamado: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3
 
 msgid "Hide details"
 msgstr "Ocultar detalles"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Ratio long/short de BTC en Binance (12 h)"
 
 msgid "Sign in to view positions"
 msgstr "Inicia sesión para ver las posiciones"
@@ -8017,8 +8089,14 @@ msgstr "No se pudo salir de #{0} en {sourceName}"
 msgid "<0>Farcaster OG Badge</0> - Awarded to users who verified their Farcaster accounts on Lens."
 msgstr "<0>Insignia Farcaster OG</0>: otorgada a los usuarios que verificaron sus cuentas de Farcaster en Lens."
 
+msgid "BTC Block Reward"
+msgstr "Recompensa por bloque de BTC"
+
 msgid "Couldn’t load this wallet"
 msgstr "No se pudo cargar esta billetera"
+
+msgid "Fear and Greed Index"
+msgstr "Índice de miedo y avaricia"
 
 msgid "Something went wrong, please try again."
 msgstr "Algo salió mal, por favor inténtalo de nuevo."
@@ -8084,6 +8162,9 @@ msgstr "Evento de campaña"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "El nombre para mostrar no debe exceder {extra} caracteres"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "Capitalización y volumen de altcoins"
 
 msgid "Exclusivity"
 msgstr "Exclusividad"
@@ -8406,6 +8487,9 @@ msgstr "Este enlace de token no es compatible."
 
 msgid "Menu"
 msgstr "Menú"
+
+msgid "BTC Mining Difficulty"
+msgstr "Dificultad de minería de BTC"
 
 #. placeholder {0}: channel.id
 msgid "Failed to unfollow /{0} on {sourceName}"

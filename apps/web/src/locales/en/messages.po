@@ -132,6 +132,9 @@ msgstr "In progress"
 msgid "Explored {count} sources"
 msgstr "Explored {count} sources"
 
+msgid "BTC Funding Rate"
+msgstr "BTC Funding Rate"
+
 msgid "Verified by Firefly"
 msgstr "Verified by Firefly"
 
@@ -166,6 +169,9 @@ msgstr "View orders"
 
 msgid "Tell Firefly what to remember"
 msgstr "Tell Firefly what to remember"
+
+msgid "AHR999 Indicator"
+msgstr "AHR999 Indicator"
 
 msgid "Connect Telegram to chat with Firefly AI there."
 msgstr "Connect Telegram to chat with Firefly AI there."
@@ -248,6 +254,9 @@ msgstr "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quo
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} authorization failed."
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "Hong Kong Spot ETH ETF Flows"
 
 msgid "Making 1 Etherscan request"
 msgstr "Making 1 Etherscan request"
@@ -859,6 +868,9 @@ msgstr "Minimize"
 msgid "Firefly Message"
 msgstr "Firefly Message"
 
+msgid "BTC New Addresses"
+msgstr "BTC New Addresses"
+
 msgid "Trending"
 msgstr "Trending"
 
@@ -870,6 +882,9 @@ msgstr "<0>{userName}</0> quoted your <1>transaction</1>"
 
 msgid "Commands"
 msgstr "Commands"
+
+msgid "Stablecoin Market Cap"
+msgstr "Stablecoin Market Cap"
 
 msgid "View similar symbols"
 msgstr "View similar symbols"
@@ -1286,6 +1301,9 @@ msgstr "Under"
 msgid "×{0} shares"
 msgstr "×{0} shares"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC Long/Short Ratio (4h)"
+
 msgid "Search Identity"
 msgstr "Search Identity"
 
@@ -1636,6 +1654,9 @@ msgstr "The encrypted data not found."
 msgid "New Connect"
 msgstr "New Connect"
 
+msgid "US Spot BTC ETF Flows"
+msgstr "US Spot BTC ETF Flows"
+
 msgid "Add your Email"
 msgstr "Add your Email"
 
@@ -1801,6 +1822,9 @@ msgstr "This token is not a gas abuser."
 
 msgid "Host"
 msgstr "Host"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH Staking Ratio"
 
 msgid "Failed to fetch profiles."
 msgstr "Failed to fetch profiles."
@@ -2413,6 +2437,9 @@ msgstr "Points"
 
 msgid "Insufficient funds"
 msgstr "Insufficient funds"
+
+msgid "ETH Staked"
+msgstr "ETH Staked"
 
 msgid "Drop type"
 msgstr "Drop type"
@@ -3138,6 +3165,9 @@ msgstr "The token's decimals are unknown, so the amount is shown in raw units (t
 msgid "Post with image"
 msgstr "Post with image"
 
+msgid "Total Crypto Market Cap"
+msgstr "Total Crypto Market Cap"
+
 msgid "3rd Place"
 msgstr "3rd Place"
 
@@ -3680,6 +3710,9 @@ msgstr "Collapse"
 msgid "No open orders found."
 msgstr "No open orders found."
 
+msgid "Fiat-Backed Stablecoins"
+msgstr "Fiat-Backed Stablecoins"
+
 msgid "No trades found in this wallet"
 msgstr "No trades found in this wallet"
 
@@ -3777,6 +3810,9 @@ msgstr "New order size"
 
 msgid "PASTE"
 msgstr "PASTE"
+
+msgid "BTC Transactions"
+msgstr "BTC Transactions"
 
 msgid "Search connected accounts"
 msgstr "Search connected accounts"
@@ -4216,6 +4252,9 @@ msgstr "Limits: <0>{0} posts/day</0> with {1}-second intervals (applies to posts
 msgid "Platform fee"
 msgstr "Platform fee"
 
+msgid "Asset-Backed Stablecoins"
+msgstr "Asset-Backed Stablecoins"
+
 msgid "Failed to switch wallet."
 msgstr "Failed to switch wallet."
 
@@ -4356,6 +4395,9 @@ msgstr "Failed to modify order"
 msgid "Updating…"
 msgstr "Updating…"
 
+msgid "US Spot ETH ETF Flows"
+msgstr "US Spot ETH ETF Flows"
+
 msgid "Connecting…"
 msgstr "Connecting…"
 
@@ -4487,6 +4529,9 @@ msgstr "Reset Password"
 msgid "Polls are only available on {0}"
 msgstr "Polls are only available on {0}"
 
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC Futures Volume and Open Interest"
+
 msgid "Contract address found."
 msgstr "Contract address found."
 
@@ -4538,6 +4583,9 @@ msgstr "Order B"
 
 msgid "Failed to connect Telegram"
 msgstr "Failed to connect Telegram"
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC Long/Short Ratio (1d)"
 
 msgid "Format"
 msgstr "Format"
@@ -5282,6 +5330,9 @@ msgstr "Non-sanctioned address."
 msgid "Disposable email addresses are not supported. Please use a different email address."
 msgstr "Disposable email addresses are not supported. Please use a different email address."
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "This data could not be refreshed and may be out of date."
+
 msgid "Solana wallets"
 msgstr "Solana wallets"
 
@@ -5418,6 +5469,9 @@ msgstr "This token is not issued by its declared team. Some scams will create a 
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "The signer is not authorized to perform the requested operation. Please approve again."
 
+msgid "BTC Active Addresses"
+msgstr "BTC Active Addresses"
+
 msgid "Order submitted."
 msgstr "Order submitted."
 
@@ -5549,6 +5603,9 @@ msgstr "No blacklist"
 
 msgid "Not factually correct"
 msgstr "Not factually correct"
+
+msgid "BTC Hashrate"
+msgstr "BTC Hashrate"
 
 msgid "Address removed on Farcaster"
 msgstr "Address removed on Farcaster"
@@ -5689,6 +5746,9 @@ msgstr "Default"
 
 msgid "Your Firefly Identity is now active."
 msgstr "Your Firefly Identity is now active."
+
+msgid "BTC Futures Open Interest"
+msgstr "BTC Futures Open Interest"
 
 msgid "Full screen"
 msgstr "Full screen"
@@ -5914,6 +5974,9 @@ msgstr "Team to Advance"
 
 msgid "Report article"
 msgstr "Report article"
+
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "US Spot BTC and ETH ETF Flows"
 
 #. placeholder {0}: outcome.label
 msgid "<0>Buy {0}</0><1/>"
@@ -6779,6 +6842,9 @@ msgstr "Failed to disconnect"
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "This deploys a contract rather than calling one. Nothing here says what the contract does."
 
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "Hong Kong Spot BTC ETF Flows"
+
 msgid "Search Markets"
 msgstr "Search Markets"
 
@@ -7023,6 +7089,9 @@ msgstr "Markdown"
 
 msgid "All Chains"
 msgstr "All Chains"
+
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC Long/Short Ratio (1h)"
 
 msgid "Made 1 trade lookup"
 msgstr "Made 1 trade lookup"
@@ -7350,6 +7419,9 @@ msgstr "<0>Claimed: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{
 
 msgid "Hide details"
 msgstr "Hide details"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC Long/Short Ratio (12h)"
 
 msgid "Sign in to view positions"
 msgstr "Sign in to view positions"
@@ -8016,8 +8088,14 @@ msgstr "Failed to leave #{0} on {sourceName}"
 msgid "<0>Farcaster OG Badge</0> - Awarded to users who verified their Farcaster accounts on Lens."
 msgstr "<0>Farcaster OG Badge</0> - Awarded to users who verified their Farcaster accounts on Lens."
 
+msgid "BTC Block Reward"
+msgstr "BTC Block Reward"
+
 msgid "Couldn’t load this wallet"
 msgstr "Couldn’t load this wallet"
+
+msgid "Fear and Greed Index"
+msgstr "Fear and Greed Index"
 
 msgid "Something went wrong, please try again."
 msgstr "Something went wrong, please try again."
@@ -8083,6 +8161,9 @@ msgstr "Campaign Event"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "Display Name should not exceed {extra} characters"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "Altcoin Market Cap and Volume"
 
 msgid "Exclusivity"
 msgstr "Exclusivity"
@@ -8405,6 +8486,9 @@ msgstr "This token link is not supported."
 
 msgid "Menu"
 msgstr "Menu"
+
+msgid "BTC Mining Difficulty"
+msgstr "BTC Mining Difficulty"
 
 #. placeholder {0}: channel.id
 msgid "Failed to unfollow /{0} on {sourceName}"

@@ -45,8 +45,14 @@ msgstr "진행 중"
 msgid "Explored {count} sources"
 msgstr "소스 {count}개를 탐색함"
 
+msgid "BTC Funding Rate"
+msgstr "BTC 펀딩 비율"
+
 msgid "BTC, ETH and the biggest movers of the last 24 hours."
 msgstr "BTC, ETH 그리고 지난 24시간 동안 가장 크게 움직인 코인."
+
+msgid "AHR999 Indicator"
+msgstr "AHR999 지표"
 
 msgid "Get the app"
 msgstr "앱 받기"
@@ -64,6 +70,9 @@ msgstr "뉴스 헤드라인"
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 인증에 실패했습니다."
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "홍콩 현물 ETH ETF 자금 흐름"
 
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan 요청 1회 진행 중"
@@ -229,6 +238,9 @@ msgstr[0] "Cast #개"
 msgid "Explore Opinion markets"
 msgstr "Opinion 마켓 둘러보기"
 
+msgid "BTC New Addresses"
+msgstr "BTC 신규 주소"
+
 msgid "Trace the Euler exploit"
 msgstr "Euler 익스플로잇 추적"
 
@@ -240,6 +252,9 @@ msgstr "SOL을 리서치해 주세요: 현재 가격, 7일 가격 차트, 펀더
 
 msgid "Commands"
 msgstr "명령어"
+
+msgid "Stablecoin Market Cap"
+msgstr "스테이블코인 시가총액"
 
 msgid "Get Tweet"
 msgstr "트윗 가져오기"
@@ -367,6 +382,9 @@ msgstr "이 작성자를 숨겼습니다."
 msgid "Bookmarks"
 msgstr "북마크"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC 롱/숏 비율 (4시간)"
+
 msgid "Search Identity"
 msgstr "신원 검색"
 
@@ -463,6 +481,9 @@ msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
 msgid "Scroll tabs left"
 msgstr "탭 왼쪽으로 스크롤"
 
+msgid "US Spot BTC ETF Flows"
+msgstr "미국 현물 BTC ETF 자금 흐름"
+
 msgid "Recent articles by vitalik.eth."
 msgstr "vitalik.eth의 최근 글."
 
@@ -489,6 +510,9 @@ msgstr "Vitalik의 최신 글 읽기"
 
 msgid "Host"
 msgstr "호스트"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH 스테이킹 비율"
 
 msgid "Look up the TVL of \"uni\"."
 msgstr "\"uni\"의 TVL을 조회해 주세요."
@@ -662,6 +686,9 @@ msgstr "\"{primaryType}\"은 일반 메시지가 아니라 지출 승인입니�
 msgid "Delete"
 msgstr "삭제"
 
+msgid "ETH Staked"
+msgstr "ETH 스테이킹 수량"
+
 msgid "Recommended ways to earn on USDC on Arbitrum."
 msgstr "Arbitrum에서 USDC로 수익을 내는 추천 방법."
 
@@ -823,6 +850,9 @@ msgstr "생각"
 msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
 msgstr "이 토큰의 소수 자릿수를 알 수 없어 금액을 최소 단위(컨트랙트가 세는 가장 작은 단위)로 표시합니다. 토큰 단위 금액으로 읽지 마세요."
 
+msgid "Total Crypto Market Cap"
+msgstr "암호화폐 총 시가총액"
+
 msgid "Protocols on BSC that were exploited recently."
 msgstr "최근 공격을 받은 BSC 프로토콜."
 
@@ -947,6 +977,9 @@ msgstr[0] "{label}의 Cast #개"
 msgid "Collapse"
 msgstr "접기"
 
+msgid "Fiat-Backed Stablecoins"
+msgstr "법정화폐 담보 스테이블코인"
+
 #. placeholder {0}: file.name
 msgid "{0}: files must be under 25 MB and not empty."
 msgstr "{0}: 파일은 25MB 미만이어야 하며 비어 있으면 안 됩니다."
@@ -983,6 +1016,9 @@ msgstr "새 채팅"
 
 msgid "Data"
 msgstr "데이터"
+
+msgid "BTC Transactions"
+msgstr "BTC 트랜잭션 수"
 
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
@@ -1097,6 +1133,9 @@ msgstr "연결 중..."
 msgid "File"
 msgstr "파일"
 
+msgid "Asset-Backed Stablecoins"
+msgstr "자산 담보 스테이블코인"
+
 msgid "Spreadsheet"
 msgstr "스프레드시트"
 
@@ -1129,6 +1168,9 @@ msgstr "더 이상 콘텐츠가 없습니다."
 
 msgid "Show credit usage"
 msgstr "크레딧 사용량 표시"
+
+msgid "US Spot ETH ETF Flows"
+msgstr "미국 현물 ETH ETF 자금 흐름"
 
 msgid "Context compacted"
 msgstr "컨텍스트를 압축했습니다"
@@ -1179,6 +1221,9 @@ msgstr "{name}을(를) 업데이트함"
 msgid "Exchange Info"
 msgstr "거래소 정보"
 
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC 선물 거래량 및 미결제약정"
+
 msgid "Nonce"
 msgstr "논스"
 
@@ -1196,6 +1241,9 @@ msgstr "Firefly에 연결"
 
 msgid "The transaction Bybit's signers approved, and what it really did."
 msgstr "Bybit 서명자들이 승인한 트랜잭션과 그 실제 동작."
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC 롱/숏 비율 (1일)"
 
 msgid "The traders who made the most on Polymarket this month."
 msgstr "이번 달 Polymarket에서 가장 많이 번 트레이더."
@@ -1411,6 +1459,9 @@ msgstr "이 발췌문에 대해 질문하기"
 msgid "Which protocols have the highest revenue? I mean revenue, not fees."
 msgstr "수익이 가장 높은 프로토콜은 무엇인가요? 수수료(fees)가 아니라 수익(revenue) 기준이에요."
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "이 데이터를 새로 고치지 못해 최신이 아닐 수 있습니다."
+
 msgid "Chain ID"
 msgstr "체인 ID"
 
@@ -1440,6 +1491,9 @@ msgstr "Solana에 있는 스테이블코인과 각각의 규모."
 
 msgid "Only people you follow"
 msgstr "팔로우한 사람만"
+
+msgid "BTC Active Addresses"
+msgstr "BTC 활성 주소"
 
 msgid "Refused when it shouldn't have"
 msgstr "거부하면 안 되는데도 거부함"
@@ -1475,6 +1529,9 @@ msgstr "이미지 컨텍스트"
 msgid "Not factually correct"
 msgstr "사실과 다름"
 
+msgid "BTC Hashrate"
+msgstr "BTC 해시레이트"
+
 msgid "How is USDC distributed across chains?"
 msgstr "USDC는 체인별로 어떻게 분포되어 있나요?"
 
@@ -1491,6 +1548,9 @@ msgstr "맨 아래로 스크롤"
 
 msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
 msgstr "{claimed} 크레딧을 받았습니다. 모두 사용했습니다. 초대 코드를 사용해 대화를 계속하세요."
+
+msgid "BTC Futures Open Interest"
+msgstr "BTC 선물 미결제약정"
 
 msgid "Full screen"
 msgstr "전체 화면"
@@ -1541,6 +1601,9 @@ msgstr "게시물이 삭제되었습니다"
 
 msgid "This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON."
 msgstr "지원하지 않는 파일 형식입니다. 이미지, PDF, Office 파일, CSV, Markdown, 텍스트 또는 JSON을 사용해 보세요."
+
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "미국 현물 BTC·ETH ETF 자금 흐름"
 
 msgid "Token Search"
 msgstr "토큰 검색"
@@ -1795,6 +1858,9 @@ msgstr "기존 컨트랙트를 호출하는 것이 아니라 새 컨트랙트를
 msgid "Previous suggestions"
 msgstr "이전 제안"
 
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "홍콩 현물 BTC ETF 자금 흐름"
+
 msgid "Search Markets"
 msgstr "마켓 검색"
 
@@ -1870,6 +1936,9 @@ msgstr "생성일"
 msgid "Markdown"
 msgstr "Markdown"
 
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC 롱/숏 비율 (1시간)"
+
 msgid "Made 1 trade lookup"
 msgstr "거래 조회 1회를 완료함"
 
@@ -1936,6 +2005,9 @@ msgstr "스왑"
 
 msgid "Good response"
 msgstr "좋은 응답"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC 롱/숏 비율 (12시간)"
 
 msgid "Start a new chat"
 msgstr "새 채팅 시작"
@@ -2110,8 +2182,14 @@ msgstr "어제"
 msgid "Opening {count} site previews"
 msgstr "사이트 미리보기 {count}개 여는 중"
 
+msgid "BTC Block Reward"
+msgstr "BTC 블록 보상"
+
 msgid "Couldn’t load this wallet"
 msgstr "이 지갑을 불러올 수 없습니다"
+
+msgid "Fear and Greed Index"
+msgstr "공포와 탐욕 지수"
 
 msgid "Generate a live mini app tracking prices of your favorite tokens."
 msgstr "좋아하는 토큰의 가격을 실시간으로 추적하는 미니 앱을 생성하세요."
@@ -2133,6 +2211,9 @@ msgstr "스킬 {count}개를 불러옴"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "표시 이름은 {extra}자를 초과할 수 없습니다"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "알트코인 시가총액 및 거래량"
 
 msgid "Stop"
 msgstr "중지"
@@ -2224,6 +2305,9 @@ msgstr "수익 상위 프로토콜"
 
 msgid "Could not bookmark this chat."
 msgstr "이 채팅을 북마크하지 못했습니다."
+
+msgid "BTC Mining Difficulty"
+msgstr "BTC 채굴 난이도"
 
 msgid "Try again ({retryIn}s)"
 msgstr "다시 시도 ({retryIn}초)"
