@@ -202,6 +202,8 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                 }
                 const intent = decoded.value;
                 const requestId = crypto.randomUUID();
+                // Host-relayed signing: never inside an in-wallet PIN skip scope.
+                const endHostRequest = beginHostRequest();
                 try {
                     await handlersRef.current.waitForPrivyLogin();
                     const address = evmAddressRef.current;
@@ -237,6 +239,8 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                         message,
                     }).catch(() => undefined);
                     throw error;
+                } finally {
+                    endHostRequest();
                 }
             },
             [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: async () => {
