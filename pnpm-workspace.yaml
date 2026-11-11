@@ -32,7 +32,7 @@ overrides:
     '@walletconnect/universal-provider': 2.23.9
     axios: '>=1.20.0'
     baseline-browser-mapping: '>=2.11.0 <3.0.0'
-    bigint-buffer: npm:four-flap-bigint-buffer@^1.1.6
+    bigint-buffer: npm:four-flap-bigint-buffer@1.1.6
     brace-expansion@1: '>=1.1.21 <2.0.0'
     brace-expansion@2: '>=2.1.7 <3.0.0'
     brace-expansion@5: '>=5.0.12 <6.0.0'
@@ -239,7 +239,7 @@ allowBuilds:
     bufferutil: false
     core-js: false
     esbuild: true
-    four-flap-bigint-buffer: true
+    four-flap-bigint-buffer: false
     protobufjs: false
     sharp: true
     unrs-resolver: true
