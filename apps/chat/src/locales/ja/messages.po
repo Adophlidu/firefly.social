@@ -1260,6 +1260,9 @@ msgstr "結果を隠す"
 msgid "Scan to get the app"
 msgstr "スキャンしてアプリを入手"
 
+msgid "Version {version}"
+msgstr "バージョン {version}"
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
 msgstr "{0} のトークンを {formatted} {who} に送金"

@@ -65,6 +65,8 @@ export interface AssistantMessageProps {
     renderPreviewTrailing?: (parts: Iterable<ChatMessagePart>) => ReactNode;
     /** Leftover sandbox card after the first text when the agent omitted a client-tool comment. */
     renderPreviewCard?: (parts: Iterable<ChatMessagePart>) => ReactNode;
+    /** Cards for files the agent saved this turn, placed with the preview card after the first text. */
+    renderFileCards?: (parts: Iterable<ChatMessagePart>) => ReactNode;
     /**
      * Shared snapshots: drop reasoning and tool-call activity so only the
      * reply text (and any embedded client-tool cards in markdown) remain.
@@ -113,6 +115,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.renderPreviewButton !== next.renderPreviewButton ||
         prev.renderPreviewTrailing !== next.renderPreviewTrailing ||
         prev.renderPreviewCard !== next.renderPreviewCard ||
+        prev.renderFileCards !== next.renderFileCards ||
         prev.hideActivityChrome !== next.hideActivityChrome ||
         prev.toolCallDisplay !== next.toolCallDisplay ||
         prev.time?.label !== next.time?.label ||
@@ -162,6 +165,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     renderPreviewButton,
     renderPreviewTrailing,
     renderPreviewCard,
+    renderFileCards,
     hideActivityChrome = false,
     toolCallDisplay = 'expanded',
     time,
@@ -196,9 +200,17 @@ export const AssistantMessage = memo(function AssistantMessage({
     const hasQuestion = displayMessage.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
     const timeline = useMemo(() => buildTurnTimeline(displayMessage, { events }), [displayMessage, events]);
     const fileThread = thread ?? [displayMessage];
-    const previewCard = partsHaveClientTool(displayMessage.parts, '@firefly/sandbox-preview')
+    const sandboxPreviewCard = partsHaveClientTool(displayMessage.parts, '@firefly/sandbox-preview')
         ? undefined
         : renderPreviewCard?.(displayMessage.parts);
+    const fileCards = renderFileCards?.(displayMessage.parts);
+    const previewCard =
+        sandboxPreviewCard != null || fileCards != null ? (
+            <>
+                {sandboxPreviewCard}
+                {fileCards}
+            </>
+        ) : undefined;
     let previewCardPlaced = false;
 
     const priorFileContent = (part: ChatMessagePart, index: number) => {

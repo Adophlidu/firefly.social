@@ -44,6 +44,12 @@ export interface Artifact {
     readonly updatedAt: string;
 }
 
+/** What opening or downloading one version of a file needs; a `save_artifact` result carries it too. */
+export type ArtifactFileRef = Pick<
+    Artifact,
+    'artifactId' | 'title' | 'kind' | 'mediaType' | 'filename' | 'latestVersion'
+>;
+
 export interface ArtifactsPage {
     readonly artifacts: Artifact[];
     /** Present when another page exists; pass it back as `cursor`. */
@@ -234,7 +240,7 @@ export function artifactOpensInTab(mediaType: string): boolean {
     return mediaType === 'application/pdf' || RASTER_IMAGE_TYPES.has(mediaType);
 }
 
-export async function downloadArtifact(artifact: Artifact): Promise<void> {
+export async function downloadArtifact(artifact: ArtifactFileRef): Promise<void> {
     saveBlobAs(await getArtifactBlob(artifact), artifact.filename);
 }
 
@@ -257,7 +263,7 @@ export function getArtifactVersionObjectUrl(ref: {
     return pending;
 }
 
-export function getArtifactObjectUrl(artifact: Artifact): Promise<string> {
+export function getArtifactObjectUrl(artifact: ArtifactFileRef): Promise<string> {
     return getArtifactVersionObjectUrl({
         artifactId: artifact.artifactId,
         version: artifact.latestVersion,
@@ -267,7 +273,7 @@ export function getArtifactObjectUrl(artifact: Artifact): Promise<string> {
 
 /** Opens a library file the way the Artifacts page does: host preview, a new tab, or a download. */
 export async function presentArtifact(
-    artifact: Artifact,
+    artifact: ArtifactFileRef,
     options: {
         /** Embedded chat asks the host to preview; a standalone tab opens or downloads. */
         embedded: boolean;

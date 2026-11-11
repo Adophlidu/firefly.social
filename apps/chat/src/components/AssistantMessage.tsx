@@ -11,9 +11,11 @@ import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
 import { MarkdownLink } from '#/components/MarkdownLink.js';
 import { SandboxPreviewCard } from '#/components/SandboxPreviewCard.js';
+import { SavedArtifactCard } from '#/components/SavedArtifactCard.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { useFollowupSuggestions } from '#/hooks/useFollowupSuggestions.js';
 import { collectSandboxPreviews, latestSandboxPreview } from '#/lib/sandboxPreview.js';
+import { collectSavedArtifacts } from '#/lib/savedArtifacts.js';
 
 interface AssistantMessageProps {
     message: EveMessage;
@@ -81,7 +83,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
     return true;
 }
 
-/** Wires sandbox preview cards and follow-up fetching onto the shared assistant turn. */
+/** Wires sandbox preview cards, saved-file cards and follow-up fetching onto the shared assistant turn. */
 export const AssistantMessage = memo(function AssistantMessage({
     message,
     events,
@@ -135,6 +137,18 @@ export const AssistantMessage = memo(function AssistantMessage({
         [isStreaming],
     );
 
+    const renderFileCards = useCallback((parts: Iterable<ChatMessagePart>): ReactNode => {
+        const saved = collectSavedArtifacts(parts);
+        if (saved.length === 0) return undefined;
+        return (
+            <div className="flex flex-col gap-2">
+                {saved.map((artifact) => (
+                    <SavedArtifactCard key={artifact.artifactId} artifact={artifact} />
+                ))}
+            </div>
+        );
+    }, []);
+
     const renderClientTool = useCallback(
         (name: string, payload: Record<string, unknown>, options?: { compact?: boolean }) => {
             const profile = renderSocialProfileClientCard(name, payload, options);
@@ -180,6 +194,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             LinkComponent={MarkdownLink}
             renderClientTool={renderClientTool}
             renderPreviewCard={renderPreviewCard}
+            renderFileCards={renderFileCards}
             hideActivityChrome={hideActivityChrome}
             toolCallDisplay={toolCallDisplay}
             time={time}
