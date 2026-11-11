@@ -3141,6 +3141,9 @@ msgstr "加入我們的 Telegram"
 msgid "Method"
 msgstr "方法"
 
+msgid "Show only"
+msgstr "僅顯示"
+
 msgid "Volume Traded(shares)"
 msgstr "成交量 (份)"
 
@@ -4864,6 +4867,9 @@ msgstr "無法載入此代幣的價格資料"
 
 msgid "Follow-up suggestions"
 msgstr "追問建議"
+
+msgid "Show all"
+msgstr "顯示全部"
 
 msgid "Stop Loss"
 msgstr "止損"
@@ -8173,6 +8179,9 @@ msgstr "歐元 (EUR)"
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "訂單已成交：{side} {amount} {coin}"
+
+msgid "Showing all"
+msgstr "已顯示全部"
 
 msgid "Show results"
 msgstr "查看結果"

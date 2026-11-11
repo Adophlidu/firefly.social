@@ -3157,6 +3157,9 @@ msgstr "Únete a nuestro Telegram"
 msgid "Method"
 msgstr "Método"
 
+msgid "Show only"
+msgstr "Mostrar solo"
+
 msgid "Volume Traded(shares)"
 msgstr "Volumen Negociado(acciones)"
 
@@ -4893,6 +4896,9 @@ msgstr "No se pudieron cargar los datos de precio de este token"
 
 msgid "Follow-up suggestions"
 msgstr "Sugerencias de seguimiento"
+
+msgid "Show all"
+msgstr "Mostrar todo"
 
 msgid "Stop Loss"
 msgstr "Límite de pérdidas"
@@ -8217,6 +8223,9 @@ msgstr "Euro (EUR)"
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "Orden ejecutada: {side} {amount} {coin}"
+
+msgid "Showing all"
+msgstr "Mostrando todo"
 
 msgid "Show results"
 msgstr "Ver resultados"

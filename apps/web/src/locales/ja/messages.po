@@ -3141,6 +3141,9 @@ msgstr "Telegram に参加"
 msgid "Method"
 msgstr "メソッド"
 
+msgid "Show only"
+msgstr "表示する種類"
+
 msgid "Volume Traded(shares)"
 msgstr "取引量（シェア）"
 
@@ -4864,6 +4867,9 @@ msgstr "このトークンの価格データを読み込めませんでした"
 
 msgid "Follow-up suggestions"
 msgstr "フォローアップの提案"
+
+msgid "Show all"
+msgstr "すべて表示"
 
 msgid "Stop Loss"
 msgstr "損切り"
@@ -8173,6 +8179,9 @@ msgstr "ユーロ (EUR)"
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "注文約定：{side} {amount} {coin}"
+
+msgid "Showing all"
+msgstr "すべて表示中"
 
 msgid "Show results"
 msgstr "結果を表示"

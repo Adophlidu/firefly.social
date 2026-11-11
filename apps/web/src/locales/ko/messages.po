@@ -3141,6 +3141,9 @@ msgstr "Telegram 참여"
 msgid "Method"
 msgstr "메서드"
 
+msgid "Show only"
+msgstr "표시할 유형"
+
 msgid "Volume Traded(shares)"
 msgstr "거래량(지분)"
 
@@ -4864,6 +4867,9 @@ msgstr "이 토큰의 가격 데이터를 불러오지 못했습니다"
 
 msgid "Follow-up suggestions"
 msgstr "후속 질문 제안"
+
+msgid "Show all"
+msgstr "모두 표시"
 
 msgid "Stop Loss"
 msgstr "손절"
@@ -8173,6 +8179,9 @@ msgstr "유로 (EUR)"
 
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "주문 체결: {side} {amount} {coin}"
+
+msgid "Showing all"
+msgstr "모두 표시 중"
 
 msgid "Show results"
 msgstr "결과 보기"

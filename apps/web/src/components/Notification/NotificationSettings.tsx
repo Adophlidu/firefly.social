@@ -13,7 +13,10 @@ import { useCallback, useMemo } from 'react';
 
 import { TypeFilter } from '#/components/TypeFilter/index.js';
 import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
-import { captureQualityFilterOffEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
+import {
+    captureQualityFilterOffEvent,
+    captureTypeFilterClickEvent,
+} from '#/providers/telemetry/captureFilterTabEvent.js';
 import { useNotificationStateStore } from '#/store/useNotificationStore.js';
 
 type NotificationSettingsTab = (typeof SORTED_NOTIFICATION_TABS)[number];
@@ -145,6 +148,28 @@ export function NotificationSettings({ tab }: { tab: NotificationSettingsTab }) 
                     </div>
                     <TypeFilter
                         multiple
+                        title={
+                            // No ticked type means every type is shown, so say so instead of leaving it implied.
+                            <div className="flex items-center justify-between">
+                                <Trans>Show only</Trans>
+                                {selectedTypes.length ? (
+                                    <button
+                                        type="button"
+                                        className="text-highlight outline-none hover:opacity-80 focus-visible:underline"
+                                        onClick={() => {
+                                            setTypes(tab, []);
+                                            captureTypeFilterClickEvent('all');
+                                        }}
+                                    >
+                                        <Trans>Show all</Trans>
+                                    </button>
+                                ) : (
+                                    <span className="text-third">
+                                        <Trans>Showing all</Trans>
+                                    </span>
+                                )}
+                            </div>
+                        }
                         options={filterOptions}
                         selectedOptions={selectedOptions}
                         onOptionsChange={handleOptionsChange}
