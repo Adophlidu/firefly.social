@@ -146,7 +146,17 @@ const SnapshotRoute = new Hono<{ Bindings: { SNAPSHOT_CACHE: KVNamespace; KV: KV
             withErrorHandler(async () => {
                 const { address, network, strategies, snapshot, space, delegation } = c.req.valid('query');
                 const snapshotStr = typeof snapshot === 'number' ? snapshot.toString() : snapshot;
-                const cacheKey = getCacheKey('vote-power', address, network, snapshotStr, space, delegation.toString());
+                // Power depends on the strategies, so they must be part of the key.
+                const strategiesHash = createHash('sha256').update(JSON.stringify(strategies)).digest('hex');
+                const cacheKey = getCacheKey(
+                    'vote-power',
+                    address,
+                    network,
+                    snapshotStr,
+                    space,
+                    delegation.toString(),
+                    strategiesHash,
+                );
                 const result = await withCache({
                     context: c,
                     ttl: ONE_HOUR,
