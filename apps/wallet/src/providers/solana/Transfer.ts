@@ -163,6 +163,8 @@ export class SolanaTransfer implements TransferProvider {
         const toPubkey = new web3.PublicKey(options.to);
         const mintPubkey = new web3.PublicKey(options.token.id);
         const tokenAmount = Number.parseInt(rightShift(options.amount, options.token.decimals).toString(), 10);
+        // spl-token sends the absolute value of a negative amount.
+        if (!Number.isFinite(tokenAmount) || tokenAmount <= 0) throw new Error('Invalid transfer amount');
 
         const transaction = new web3.Transaction();
         const ata = await getAssociatedTokenAddress(mintPubkey, toPubkey);

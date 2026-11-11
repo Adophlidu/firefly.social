@@ -21,6 +21,7 @@ import { SUPPORTED_SWAP_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
 import { aggregateSendTokens } from '#/helpers/send/aggregateSendTokens.js';
 import { isCompositeSendToken } from '#/helpers/send/isCompositeSendToken.js';
 import { isValidRecipientAddress } from '#/helpers/send/isValidRecipientAddress.js';
+import { sendAmountSearchParam } from '#/helpers/send/sendAmountSearchParam.js';
 import { mergeSendTokenSearch, swapTokenToSendToken } from '#/helpers/send/sendTokenSearch.js';
 import { useSearchTokens } from '#/hooks/swap/useSwapTokens.js';
 import { useSendAccountTokens } from '#/hooks/useSendAccountTokens.js';
@@ -29,7 +30,7 @@ const sendTokensSearchSchema = z.object({
     chain: z.coerce.number().optional(),
     token: z.string().optional(),
     to: z.string().optional(),
-    amount: z.string().optional(),
+    amount: sendAmountSearchParam,
     account: z.enum(['tokens', 'predictions', 'perps']).optional(),
 });
 
