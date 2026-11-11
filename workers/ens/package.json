@@ -11,7 +11,8 @@
         "types": "pnpm dlx --package typescript@7 tsc --build --pretty tsconfig.json",
         "deploy": "wrangler deploy --config wrangler.jsonc",
         "dev": "wrangler dev --config wrangler.jsonc",
-        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty tsconfig.json"
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty tsconfig.json",
+        "test": "vitest run"
     },
     "dependencies": {
         "@dimensiondev/utils": "workspace:^",
@@ -23,6 +24,7 @@
     "devDependencies": {
         "@cloudflare/workers-types": "^4.20251011.0",
         "@types/node": "22.19.21",
+        "vitest": "^4.1.12",
         "wrangler": "^4.45.4"
     },
     "exports": {

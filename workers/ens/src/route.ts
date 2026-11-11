@@ -1,5 +1,5 @@
 import { attemptUntil } from '@dimensiondev/utils/attemptUntil';
-import { ONE_MONTH } from '@dimensiondev/workers-shared/constants/duration.js';
+import { FIVE_MINUTES, ONE_HOUR } from '@dimensiondev/workers-shared/constants/duration.js';
 import {
     createSuccessResponseJson,
     createZodErrorResponseJson,
@@ -14,20 +14,20 @@ import { z } from 'zod';
 import { ChainId } from '#/enums.js';
 import { FireflyDomain } from '#/providers/FireflyDomainAPI.js';
 
-const VERSION = 1;
+// v2 splits forward and reverse entries; v1 keys mixed them and are never read again.
+const VERSION = 2;
 
-function getCacheKey(domainOrAddress: string) {
-    return `ens:${VERSION}:${encodeURIComponent(domainOrAddress)}`;
+/** Wallet Send pays the forward answer, so a sold or re-pointed name must not stay cached for long. */
+const FORWARD_TTL = FIVE_MINUTES;
+/** A reverse answer is only a display label. */
+const REVERSE_TTL = ONE_HOUR;
+
+function getForwardCacheKey(domain: string) {
+    return `ens:${VERSION}:forward:${encodeURIComponent(domain.toLowerCase())}`;
 }
 
-function cacheEnsPair(c: Context, address: string, domain: string, provider: string, ttl: number) {
-    const addressKey = getCacheKey(address);
-    const domainKey = getCacheKey(domain);
-
-    return Promise.all([
-        c.env.ENS_CACHE.put(addressKey, JSON.stringify({ address, domain, provider }), { expirationTtl: ttl }),
-        c.env.ENS_CACHE.put(domainKey, JSON.stringify({ address, domain, provider }), { expirationTtl: ttl }),
-    ]);
+function getReverseCacheKey(address: string) {
+    return `ens:${VERSION}:reverse:${address.toLowerCase()}`;
 }
 
 async function lookup(domain: string, c: Context) {
@@ -74,14 +74,10 @@ const EnsRoute = new Hono<{ Bindings: { ENS_CACHE: KVNamespace; KV: KVNamespace 
                 const { domain } = c.req.valid('query');
                 const result = await withCache({
                     context: c,
-                    ttl: ONE_MONTH,
-                    getKey: () => getCacheKey(domain),
+                    ttl: FORWARD_TTL,
+                    getKey: () => getForwardCacheKey(domain),
                     getCache: () => c.env.ENS_CACHE,
-                    setCache: async (result, ttl) => {
-                        const { address, domain, provider } = result;
-                        if (!address) return;
-                        await cacheEnsPair(c, address, domain, provider, ttl);
-                    },
+                    isValidCache: (result) => !!result.address,
                     compute: async () => {
                         const [provider, address] = await lookup(domain, c);
                         if (!address) return { address: null, domain };
@@ -105,17 +101,17 @@ const EnsRoute = new Hono<{ Bindings: { ENS_CACHE: KVNamespace; KV: KVNamespace 
                 const { address } = c.req.valid('query');
                 const result = await withCache({
                     context: c,
-                    ttl: ONE_MONTH,
-                    getKey: () => getCacheKey(address),
+                    ttl: REVERSE_TTL,
+                    getKey: () => getReverseCacheKey(address),
                     getCache: () => c.env.ENS_CACHE,
-                    setCache: async (result, ttl) => {
-                        const { address, domain, provider } = result;
-                        if (!domain) return;
-                        await cacheEnsPair(c, address, domain, provider, ttl);
-                    },
+                    isValidCache: (result) => !!result.domain,
                     compute: async () => {
                         const [provider, domain] = await reverse(address, c);
                         if (!domain) return { domain: null, address };
+                        // A reverse record is a claim by the address owner; show it only when the
+                        // name resolves back to the same address.
+                        const [, resolved] = await lookup(domain, c);
+                        if (resolved?.toLowerCase() !== address.toLowerCase()) return { domain: null, address };
                         return { address, domain, provider };
                     },
                 });

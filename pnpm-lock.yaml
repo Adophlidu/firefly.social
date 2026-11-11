@@ -2395,6 +2395,9 @@ importers:
       '@types/node':
         specifier: 22.19.21
         version: 22.19.21
+      vitest:
+        specifier: ^4.1.12
+        version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(supports-color@10.2.2))(vite@8.3.5(@types/node@22.19.21)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
       wrangler:
         specifier: '>=4.59.1'
         version: 4.100.0(@cloudflare/workers-types@4.20260613.1)(@types/node@22.19.21)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
