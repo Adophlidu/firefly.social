@@ -47,6 +47,11 @@ import {
     FollowupSuggestionsDemo,
     FollowupSuggestionsEmptyDemo,
 } from '#/components/catalog/product/chat/FollowupSuggestionsDemo.js';
+import {
+    MarketChartCardDemo,
+    MarketChartCardFlowsDemo,
+    MarketChartCardStaleDemo,
+} from '#/components/catalog/product/chat/MarketChartCardDemo.js';
 import { MessageActionsDemo } from '#/components/catalog/product/chat/MessageActionsDemo.js';
 import { MessageQuickNavDemo } from '#/components/catalog/product/chat/MessageQuickNavDemo.js';
 import { QuestionOptionListDemo } from '#/components/catalog/product/chat/QuestionOptionListDemo.js';
@@ -61,11 +66,6 @@ import {
     SandboxPreviewCardExpiredDemo,
     SandboxPreviewCardFormatsDemo,
 } from '#/components/catalog/product/chat/SandboxPreviewCardDemo.js';
-import {
-    MarketChartCardDemo,
-    MarketChartCardFlowsDemo,
-    MarketChartCardStaleDemo,
-} from '#/components/catalog/product/chat/MarketChartCardDemo.js';
 import {
     ToolCallCardAskDemo,
     ToolCallCardBashDemo,

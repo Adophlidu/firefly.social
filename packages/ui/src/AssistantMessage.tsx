@@ -208,7 +208,9 @@ export const AssistantMessage = memo(function AssistantMessage({
     const fileCards = renderFileCards?.(displayMessage.parts);
     const marketCharts = useMemo(() => collectMarketCharts(displayMessage.parts), [displayMessage.parts]);
     const previewCard =
-        sandboxPreviewCard != null || fileCards != null || marketCharts.length > 0 ? (
+        (sandboxPreviewCard !== null && sandboxPreviewCard !== undefined) ||
+        (fileCards !== null && fileCards !== undefined) ||
+        marketCharts.length > 0 ? (
             <>
                 {marketCharts.map((chart) => (
                     <MarketChartCard key={chart.chart} chart={chart} />

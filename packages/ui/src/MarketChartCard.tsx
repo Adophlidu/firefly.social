@@ -11,8 +11,8 @@ import {
     type MarketChart,
     marketChartTitle,
     marketSeriesLabel,
-    primarySeries,
     priceSeries,
+    primarySeries,
 } from '#/marketChart.js';
 
 const LazyMarketChartPlot = lazy(() =>
@@ -25,6 +25,7 @@ function latestValue(chart: MarketChart, series: string) {
         const value = chart.rows[index]![series];
         if (value !== undefined) return { value, time: chart.rows[index]!.time };
     }
+
     return null;
 }
 

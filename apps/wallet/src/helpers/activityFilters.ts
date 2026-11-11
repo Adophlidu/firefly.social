@@ -23,21 +23,38 @@ export function isMicroTransaction(item: TransactionHistoryItem): boolean {
 }
 
 /**
- * Unusual activity heuristic: a pure incoming transfer the wallet did not
- * initiate (receive-only, no sends) — the typical airdrop/spam shape.
+ * Relay executes Firefly's predict/perps sub-account withdrawals and bridge
+ * deliveries, so its receive-only rows are legs the user initiated. Spam
+ * airdrops are plain transfers, never relayed.
  */
-export function isUnusualActivity(item: TransactionHistoryItem): boolean {
-    return item.token_receives.length > 0 && item.token_sends.length === 0;
+const RELAY_PROJECT_NAME = 'Relay';
+
+const NO_OWN_ADDRESSES = new Set<string>();
+
+/**
+ * Unusual activity heuristic: a pure incoming transfer the wallet did not
+ * initiate (receive-only, no sends) — the typical airdrop/spam shape. Relayed
+ * deliveries and receives from one of the user's own addresses (a Polymarket
+ * proxy or another own wallet) are excluded.
+ */
+export function isUnusualActivity(
+    item: TransactionHistoryItem,
+    ownAddresses: ReadonlySet<string> = NO_OWN_ADDRESSES,
+): boolean {
+    if (item.token_receives.length === 0 || item.token_sends.length > 0) return false;
+    if (item.project_name === RELAY_PROJECT_NAME) return false;
+    return !item.token_receives.some((receive) => ownAddresses.has(receive.sender.toLowerCase()));
 }
 
 export function filterTransactionHistory(
     items: readonly TransactionHistoryItem[],
     settings: ActivitySettings,
+    ownAddresses: ReadonlySet<string> = NO_OWN_ADDRESSES,
 ): TransactionHistoryItem[] {
     if (!settings.hideMicrotransactions && !settings.hideUnusualActivities) return [...items];
     return items.filter((item) => {
         if (settings.hideMicrotransactions && isMicroTransaction(item)) return false;
-        if (settings.hideUnusualActivities && isUnusualActivity(item)) return false;
+        if (settings.hideUnusualActivities && isUnusualActivity(item, ownAddresses)) return false;
         return true;
     });
 }

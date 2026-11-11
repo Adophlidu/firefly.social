@@ -78,6 +78,19 @@ describe('isUnusualActivity', () => {
             false,
         );
     });
+
+    it('keeps Relay-delivered receives (predict/perps withdrawal delivery leg)', () => {
+        const relayReceive = item({ project_name: 'Relay', token_receives: [action('1', '1')] });
+        expect(isUnusualActivity(relayReceive)).toBe(false);
+    });
+
+    it('keeps receives from one of the user own addresses (case-insensitive)', () => {
+        const own = new Set(['0xown']);
+        const fromOwn = item({ token_receives: [{ ...action('1', '1'), sender: '0xOWN' }] });
+        const fromOther = item({ token_receives: [action('1', '1')] });
+        expect(isUnusualActivity(fromOwn, own)).toBe(false);
+        expect(isUnusualActivity(fromOther, own)).toBe(true);
+    });
 });
 
 describe('filterTransactionHistory', () => {
@@ -101,5 +114,16 @@ describe('filterTransactionHistory', () => {
                 hideUnusualActivities: true,
             }),
         ).toEqual([normal]);
+    });
+
+    it('forwards ownAddresses: own-address receives stay visible', () => {
+        const fromOwn = item({ hash: '0xown', token_receives: [{ ...action('1', '3'), sender: '0xown' }] });
+        expect(
+            filterTransactionHistory(
+                [airdrop, fromOwn],
+                { hideMicrotransactions: false, hideUnusualActivities: true },
+                new Set(['0xown']),
+            ),
+        ).toEqual([fromOwn]);
     });
 });
