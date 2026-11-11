@@ -139,6 +139,12 @@ export async function GET(request: NextRequest) {
             return new Response('Upstream fetch failed', { status: 502 });
         }
 
+        // Redirects must stay on the allowlist too.
+        if (upstreamResponse.url && !allowedOrigins.has(new URL(upstreamResponse.url).origin)) {
+            await upstreamResponse.body?.cancel();
+            return new Response('Redirect target not allowed', { status: 403 });
+        }
+
         lastStatus = upstreamResponse.status;
         lastUpstreamCt = upstreamResponse.headers.get('content-type');
         lastFinalUrl = upstreamResponse.url;
@@ -199,19 +205,11 @@ export async function GET(request: NextRequest) {
         });
     }
 
-    // Stream binary media segments straight through; forward range metadata.
-    const headers = new Headers();
-    headers.set('content-type', contentType ?? 'application/octet-stream');
-    headers.set('cache-control', 'public, max-age=300');
-    const acceptRanges = upstreamResponse.headers.get('accept-ranges');
-    if (acceptRanges) headers.set('accept-ranges', acceptRanges);
-    const contentRange = upstreamResponse.headers.get('content-range');
-    if (contentRange) headers.set('content-range', contentRange);
-    const contentLength = upstreamResponse.headers.get('content-length');
-    if (contentLength) headers.set('content-length', contentLength);
-
-    return new Response(upstreamResponse.body, {
+    // Only playlists are served; anything else would run as content on our origin.
+    logger.warn('[stream] non-playlist upstream response rejected', {
+        url: upstreamUrl.toString(),
         status: upstreamResponse.status,
-        headers,
+        contentType,
     });
+    return new Response('Unsupported upstream content', { status: 415 });
 }
