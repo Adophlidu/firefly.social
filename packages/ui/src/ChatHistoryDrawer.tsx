@@ -1,8 +1,6 @@
 'use client';
 
-import ChatBookmarksEmptyIcon from '@dimensiondev/assets/chat-bookmarks-empty.svg';
 import ChatHistoryEmptyIcon from '@dimensiondev/assets/chat-history-empty.svg';
-import TelegramChatsEmptyIcon from '@dimensiondev/assets/telegram-chats-empty.svg';
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
@@ -326,7 +324,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                         empty={
                                             <NoResultsFallback
                                                 size="md"
-                                                illustration={TelegramChatsEmptyIcon}
+                                                illustration={ChatHistoryEmptyIcon}
                                                 message={t`Telegram chats will appear here.`}
                                                 action={telegramEmptyAction}
                                             />
@@ -340,7 +338,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                         empty={
                                             <NoResultsFallback
                                                 size="md"
-                                                illustration={ChatBookmarksEmptyIcon}
+                                                illustration={ChatHistoryEmptyIcon}
                                                 message={t`Chats you bookmark will appear here.`}
                                             />
                                         }

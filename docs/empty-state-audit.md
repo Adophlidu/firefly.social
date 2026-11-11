@@ -63,7 +63,7 @@ Weights and sizes for the message: `text-medium font-bold` (15px), `text-sm font
 | Size                | Where                                                                                         |
 | ------------------- | --------------------------------------------------------------------------------------------- |
 | 160×128             | ghost default, `BetHistoryEmptyIcon` (wallet bet tabs), `SwapEmptyIcon`                       |
-| 120×96              | wallet `NoDataIllustration`, `ChatHistoryEmptyIcon`, `TelegramChatsEmptyIcon`                 |
+| 120×96              | wallet `NoDataIllustration`, `ChatHistoryEmptyIcon`                                           |
 | 80×64               | `size="sm"` ghost, `BetHistoryEmptyIcon` in wallet Activities, `EmptyStatusIcon` (TweetSpace) |
 | 190×50              | `ProtectedIcon` (protected X profiles)                                                        |
 | 40×40 glyph         | `ArchiveIcon`, `ShareIcon`, `BookmarkIcon` (chat drawers / settings)                          |
@@ -142,7 +142,7 @@ Three sizes, chosen by the container, not by the screen:
 
 ### 3.3 Illustration vs. icon
 
-- `illustration`: one of the `@dimensiondev/assets` empty pictures (ghost default, `bet-history-empty`, `swap-empty`, `chat-history-empty`, `telegram-chats-empty`, wallet `no-data`). Passed without `width`/`height`; the component sizes it from `size`.
+- `illustration`: one of the `@dimensiondev/assets` empty pictures (ghost default, `bet-history-empty`, `swap-empty`, `chat-history-empty`, wallet `no-data`). Passed without `width`/`height`; the component sizes it from `size`.
 - `icon`: a glyph from `@dimensiondev/icons` for feature-specific empties (archive, share, mail, search). Rendered 24px inside a 48px `bg-lightBg` circle (the DM pattern), same position as the illustration. Replaces the bare 40px/24px glyphs.
 - `illustration={false}` (and `icon` absent) renders text only. `null` behaves like `false`.
 
@@ -174,7 +174,7 @@ interface NoResultsFallbackProps {
 
 Removed: `messageClassName`, `position`. The old `icon` (an illustration element) is now `illustration` (a component); `icon` is the glyph badge. Wallet `TabEmptyState` follows `md` (its uppercase caption is gone).
 
-The chat Bookmarks tab got its own illustration (`packages/assets/chat-bookmarks-empty.svg`) instead of the `BookmarkIcon` glyph.
+The chat Bookmarks and Telegram tabs reuse the Chats tab illustration (`packages/assets/chat-history-empty.svg`).
 
 ## 5. Left as is
 

@@ -231,33 +231,11 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Chat history"
                     file="packages/assets/chat-history-empty.svg"
-                    used="ChatHistoryDrawer Chats tab, when there are no threads yet. A conversation with the reply still dashed. md (120×96), text-third."
+                    used="ChatHistoryDrawer Chats, Bookmarks and Telegram tabs, when the list is empty (Telegram shows the optional connect action under it). A conversation with the reply still dashed. md (120×96), text-third."
                 >
                     <Still
                         src="/ui/placeholders/chat-history-empty.svg"
                         alt="Chat history empty"
-                        className="h-24 w-[120px]"
-                    />
-                </Card>
-                <Card
-                    title="Chat bookmarks"
-                    file="packages/assets/chat-bookmarks-empty.svg"
-                    used="ChatHistoryDrawer Bookmarks tab, when nothing is bookmarked yet. A bookmark ribbon on a dashed chat: the saved chat that is not there. md (120×96), text-third."
-                >
-                    <Still
-                        src="/ui/placeholders/chat-bookmarks-empty.svg"
-                        alt="Chat bookmarks empty"
-                        className="h-24 w-[120px]"
-                    />
-                </Card>
-                <Card
-                    title="Telegram chats"
-                    file="packages/assets/telegram-chats-empty.svg"
-                    used="ChatHistoryDrawer Telegram tab, above the optional connect action. A paper plane leaving a message, drawn in gray like every spot instead of the Telegram logo. md (120×96), text-third."
-                >
-                    <Still
-                        src="/ui/placeholders/telegram-chats-empty.svg"
-                        alt="Telegram chats empty"
                         className="h-24 w-[120px]"
                     />
                 </Card>

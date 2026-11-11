@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" fill="none" viewBox="0 0 160 128">
-<path d="M40 56h52a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H54l-12 8v-8h-2a8 8 0 0 1-8-8V64a8 8 0 0 1 8-8z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-<path d="M44 70h32" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-<path d="M44 82h44" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35" vector-effect="non-scaling-stroke"/>
-<path d="M128 20L82 38l18 8 8 18z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-<path d="M128 20l-28 26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-<path d="M38 46c10-12 24-16 38-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/>
-<circle cx="120" cy="88" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/><path d="M52 16v8M48 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/><circle cx="20" cy="70" r="2" fill="currentColor" fill-opacity="0.5"/></svg>
