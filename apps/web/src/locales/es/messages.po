@@ -5748,9 +5748,6 @@ msgstr "Cargando descripción del contrato"
 msgid "Too many attempts. Please wait a minute and try again."
 msgstr "Demasiados intentos. Espera un minuto y vuelve a intentarlo."
 
-msgid "5 minutes"
-msgstr "5 minutos"
-
 msgid "Display Name should not exceed {maxDisplayNameSize} characters"
 msgstr "El nombre para mostrar no debe exceder {maxDisplayNameSize} caracteres"
 
@@ -7175,9 +7172,6 @@ msgstr "Actualizado {relative}"
 msgid "Unmuted {walletHandle}."
 msgstr "Se quitó el silencio a {walletHandle}."
 
-msgid "24 hours"
-msgstr "24 horas"
-
 msgid "Bio should be at least {extra} characters"
 msgstr "La biografía debe tener al menos {extra} caracteres"
 
@@ -7294,9 +7288,6 @@ msgstr "Si lo introduces en otra app, puede robar tus fondos y tu cuenta de Farc
 
 msgid "If order A is filled, the attached order will be placed"
 msgstr "Si se ejecuta la orden A, se colocará la orden asociada"
-
-msgid "1 hour"
-msgstr "1 hora"
 
 msgid "View on website"
 msgstr "Ver en el sitio web"
@@ -7733,9 +7724,6 @@ msgstr "Función de acuñación"
 
 msgid "Clear"
 msgstr "Borrar"
-
-msgid "6 hours"
-msgstr "6 horas"
 
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "¿Confirmar la desconexión de este monedero de Firefly?"

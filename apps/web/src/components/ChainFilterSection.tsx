@@ -3,11 +3,10 @@
 import EvmChainsIcon from '@dimensiondev/assets/evm-chains.svg';
 import type { NetworkType } from '@dimensiondev/enums';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
-import { memo, useState } from 'react';
+import { memo } from 'react';
 
 import { captureChainFilterTabEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
 import { chainsList } from '#/store/useTransactionsStore.js';
@@ -22,7 +21,7 @@ interface ChainFilterSectionProps {
 }
 
 /**
- * The "Chain filter" section (header + collapsible summary row + option list),
+ * The "Chain filter" section (header + always-visible option list),
  * extracted from FilterPanel so it can be embedded in other popovers (e.g. the
  * unified profile Trades filter) without re-implementing the chain UI.
  */
@@ -34,85 +33,43 @@ export const ChainFilterSection = memo(function ChainFilterSection({
     pageSource = 'home',
 }: ChainFilterSectionProps) {
     const chains = validChains ?? chainsList;
-    const [expanded, setExpanded] = useState(false);
+    const options = [{ id: null, name: null }, ...chains] as Array<{ id: number | null; name: string | null }>;
+    // A locked filter shows only the forced choice.
+    const visibleOptions = disableChainChange ? options.filter(({ id }) => id === selectedChainId) : options;
 
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
             <div className="text-sm font-normal text-second">
                 <Trans>Chain filter</Trans>
             </div>
-            <div
-                className="flex h-10 cursor-pointer items-center rounded-lg bg-bg px-3"
-                onClick={() => {
-                    if (disableChainChange) return;
-                    setExpanded(!expanded);
-                }}
-            >
-                {selectedChainId ? (
-                    <div className="flex items-center gap-2 text-sm font-medium text-main">
-                        <ChainIcon chainId={selectedChainId} size={20} />
-                        {chains.find(({ id }) => id === selectedChainId)?.name}
-                    </div>
-                ) : (
-                    <div className="flex items-center gap-2 text-sm font-medium text-main">
-                        <EvmChainsIcon className="size-5" />
-                        <Trans>All Chains</Trans>
-                    </div>
-                )}
-
-                {!disableChainChange ? (
-                    <ChevronDownIcon
-                        className={cn('ml-auto size-4 shrink-0 text-secondary transition-transform', {
-                            'rotate-180': expanded,
-                        })}
-                    />
-                ) : null}
-            </div>
-            {expanded ? (
-                <div className="flex flex-col gap-0.5">
-                    <div
-                        className="flex h-10 w-full cursor-pointer flex-row items-center gap-4 rounded-lg bg-clip-padding px-3 hover:bg-bg"
-                        onClick={() => {
-                            if (disableChainChange) return;
-                            onChainChange(null);
-                            setExpanded(false);
-                            captureChainFilterTabEvent(pageSource);
-                        }}
-                    >
-                        <div className="flex items-center gap-2 text-sm font-medium text-main">
-                            <EvmChainsIcon className="size-5" />
-                            <span>
-                                <Trans>All Chains</Trans>
-                            </span>
-                        </div>
-                        <div className="ml-auto">
-                            {!selectedChainId ? <CheckIcon className="size-4 shrink-0 text-highlight" /> : null}
-                        </div>
-                    </div>
-                    {chains.map(({ id, name }) => (
-                        <div
-                            key={id}
-                            className="flex h-10 w-full cursor-pointer flex-row items-center gap-4 rounded-lg bg-clip-padding px-3 hover:bg-bg"
+            <div className="flex flex-col gap-0.5">
+                {visibleOptions.map(({ id, name }) => {
+                    const selected = selectedChainId === id;
+                    return (
+                        <button
+                            key={id ?? 'all'}
+                            type="button"
+                            aria-pressed={selected}
+                            disabled={disableChainChange}
+                            className={cn(
+                                'flex h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-sm font-medium text-main',
+                                selected ? 'bg-bg' : 'hover:bg-bg',
+                                disableChainChange ? 'cursor-default' : 'cursor-pointer',
+                            )}
                             onClick={() => {
-                                if (disableChainChange) return;
+                                if (selected) return;
                                 onChainChange(id);
-                                setExpanded(false);
-                                captureChainFilterTabEvent(pageSource, `${id}`, name);
+                                if (id === null) captureChainFilterTabEvent(pageSource);
+                                else captureChainFilterTabEvent(pageSource, `${id}`, name ?? '');
                             }}
                         >
-                            <div className="flex items-center gap-2 text-sm font-medium text-main">
-                                <ChainIcon chainId={id} size={20} />
-                                <span>{name}</span>
-                            </div>
-                            <div className="ml-auto">
-                                {selectedChainId === id ? (
-                                    <CheckIcon className="size-4 shrink-0 text-highlight" />
-                                ) : null}
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            ) : null}
+                            {id === null ? <EvmChainsIcon className="size-5" /> : <ChainIcon chainId={id} size={20} />}
+                            <span>{id === null ? <Trans>All Chains</Trans> : name}</span>
+                            {selected ? <CheckIcon className="ml-auto size-4 shrink-0 text-highlight" /> : null}
+                        </button>
+                    );
+                })}
+            </div>
         </div>
     );
 });

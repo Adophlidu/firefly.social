@@ -2,17 +2,17 @@
 
 import type { NetworkType } from '@dimensiondev/enums';
 import { TimeRangeFilter } from '@dimensiondev/enums';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { FilterIcon } from '@dimensiondev/icons/FilterIcon';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
-import { memo, useMemo, useState } from 'react';
+import { memo, useMemo } from 'react';
 
 import { ChainFilterSection } from '#/components/ChainFilterSection.js';
-import { resolveTimeRangeName, resolveTimeRangeShortName } from '#/helpers/resolveTimeRangeName.js';
+import { resolveTimeRangeShortName } from '#/helpers/resolveTimeRangeName.js';
 
 interface FilterPanelProps {
     selectedChainId: number | null;
@@ -39,7 +39,6 @@ export const FilterPanel = memo(function FilterPanel({
     iconSize = 24,
     chainIconSize = 20,
 }: FilterPanelProps) {
-    const [timeRangeExpanded, setTimeRangeExpanded] = useState(false);
     const Icon = useMemo(() => {
         if (selectedChainId === null) return <FilterIcon width={iconSize} height={iconSize} />;
         return <ChainIcon chainId={selectedChainId} size={chainIconSize} />;
@@ -68,38 +67,21 @@ export const FilterPanel = memo(function FilterPanel({
                     />
 
                     {enableTimeRange ? (
-                        <>
+                        <div className="flex flex-col gap-2">
                             <div className="text-sm font-normal text-second">
                                 <Trans>Time range filter</Trans>
                             </div>
-                            <div
-                                className="flex h-[30px] cursor-pointer items-center rounded-lg bg-bg px-3 py-[7px]"
-                                onClick={() => {
-                                    setTimeRangeExpanded(!timeRangeExpanded);
-                                }}
+                            <Tabs
+                                value={selectedTimeRange ?? TimeRangeFilter.OneHour}
+                                onChange={(value) => onTimeRangeChange?.(value)}
                             >
-                                {resolveTimeRangeName(selectedTimeRange ?? TimeRangeFilter.OneHour)}
-                                <ChevronDownIcon
-                                    className={cn('ml-auto size-4', timeRangeExpanded ? 'rotate-180' : '')}
-                                />
-                            </div>
-                            {timeRangeExpanded ? (
-                                <div className="flex flex-col gap-0.5">
-                                    {getEnumAsArray(TimeRangeFilter).map((timeRange) => (
-                                        <div
-                                            key={timeRange.value}
-                                            className="flex w-full cursor-pointer flex-row items-center gap-2 rounded-lg bg-clip-padding p-2 hover:bg-bg"
-                                            onClick={() => {
-                                                onTimeRangeChange?.(timeRange.value);
-                                                setTimeRangeExpanded(false);
-                                            }}
-                                        >
-                                            {resolveTimeRangeName(timeRange.value)}
-                                        </div>
-                                    ))}
-                                </div>
-                            ) : null}
-                        </>
+                                {getEnumAsArray(TimeRangeFilter).map((timeRange) => (
+                                    <Tab key={timeRange.value} value={timeRange.value}>
+                                        {resolveTimeRangeShortName(timeRange.value)}
+                                    </Tab>
+                                ))}
+                            </Tabs>
+                        </div>
                     ) : null}
                 </div>
             </PopoverPanel>

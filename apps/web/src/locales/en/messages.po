@@ -5747,9 +5747,6 @@ msgstr "Loading contract overview"
 msgid "Too many attempts. Please wait a minute and try again."
 msgstr "Too many attempts. Please wait a minute and try again."
 
-msgid "5 minutes"
-msgstr "5 minutes"
-
 msgid "Display Name should not exceed {maxDisplayNameSize} characters"
 msgstr "Display Name should not exceed {maxDisplayNameSize} characters"
 
@@ -7174,9 +7171,6 @@ msgstr "Updated {relative}"
 msgid "Unmuted {walletHandle}."
 msgstr "Unmuted {walletHandle}."
 
-msgid "24 hours"
-msgstr "24 hours"
-
 msgid "Bio should be at least {extra} characters"
 msgstr "Bio should be at least {extra} characters"
 
@@ -7293,9 +7287,6 @@ msgstr "If you enter it in another app, it can steal your funds and Farcaster ac
 
 msgid "If order A is filled, the attached order will be placed"
 msgstr "If order A is filled, the attached order will be placed"
-
-msgid "1 hour"
-msgstr "1 hour"
 
 msgid "View on website"
 msgstr "View on website"
@@ -7732,9 +7723,6 @@ msgstr "Mint function"
 
 msgid "Clear"
 msgstr "Clear"
-
-msgid "6 hours"
-msgstr "6 hours"
 
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "Confirm to disconnect this wallet from Firefly?"

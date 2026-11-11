@@ -5713,9 +5713,6 @@ msgstr "コントラクト概要を読み込み中"
 msgid "Too many attempts. Please wait a minute and try again."
 msgstr "試行回数が多すぎます。1 分ほど待ってから再度お試しください。"
 
-msgid "5 minutes"
-msgstr "5 分"
-
 msgid "Display Name should not exceed {maxDisplayNameSize} characters"
 msgstr "表示名は {maxDisplayNameSize} 文字以内にしてください"
 
@@ -7135,9 +7132,6 @@ msgstr "{relative}に更新"
 msgid "Unmuted {walletHandle}."
 msgstr "{walletHandle} のミュートを解除しました。"
 
-msgid "24 hours"
-msgstr "24 時間"
-
 msgid "Bio should be at least {extra} characters"
 msgstr "自己紹介は {extra} 文字以上にしてください"
 
@@ -7254,9 +7248,6 @@ msgstr "他のアプリに入力すると、資金や Farcaster アカウント�
 
 msgid "If order A is filled, the attached order will be placed"
 msgstr "注文 A が約定すると、関連注文が発注されます"
-
-msgid "1 hour"
-msgstr "1時間"
 
 msgid "View on website"
 msgstr "ウェブサイトで表示"
@@ -7690,9 +7681,6 @@ msgstr "ミント機能"
 
 msgid "Clear"
 msgstr "クリア"
-
-msgid "6 hours"
-msgstr "6時間"
 
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "このウォレットを Firefly から切断しますか？"
