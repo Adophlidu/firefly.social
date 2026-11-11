@@ -45,7 +45,7 @@ export function EventLayoutBody({ children }: { children: ReactNode }) {
                 </div>
                 {children}
             </main>
-            <aside className="sticky top-0 z-1 hidden h-full w-72 shrink-0 flex-col gap-4 px-4 min-[1024px]:flex lg:w-96">
+            <aside className="sticky top-0 z-1 hidden h-screen w-72 shrink-0 flex-col gap-4 px-4 min-[1024px]:flex lg:w-96">
                 <div className="no-scrollbar flex flex-1 flex-col gap-4 overflow-auto">
                     <AsideSearchBar />
                     {showLoginCard ? (
