@@ -62,7 +62,7 @@ export const NotificationItem = memo<NotificationItemProps>(function Notificatio
                 const content = !notification.post ? undefined : isProfileMuted(notification.post.author) ? (
                     <CollapsedContent authorMuted isQuote={false} />
                 ) : (
-                    <Quote className="bg-bg" post={notification.post} />
+                    <Quote className="bg-bg" post={notification.post} disableAnimate />
                 );
 
                 const actions = null;
@@ -107,7 +107,7 @@ export const NotificationItem = memo<NotificationItemProps>(function Notificatio
                             }}
                         >
                             <NotificationPostBody post={notification.quote} />
-                            <Quote className="bg-bg" post={notification.post} />
+                            <Quote className="bg-bg" post={notification.post} disableAnimate />
                         </div>
                     );
 
@@ -268,7 +268,7 @@ export const NotificationItem = memo<NotificationItemProps>(function Notificatio
                 const content = !notification.post ? undefined : isProfileMuted(notification.post.author) ? (
                     <CollapsedContent authorMuted isQuote={false} />
                 ) : (
-                    <Quote className="bg-bg" post={notification.post} />
+                    <Quote className="bg-bg" post={notification.post} disableAnimate />
                 );
 
                 const actions = null;
@@ -304,7 +304,7 @@ export const NotificationItem = memo<NotificationItemProps>(function Notificatio
                 const content = !notification.post ? undefined : isProfileMuted(notification.post.author) ? (
                     <CollapsedContent authorMuted isQuote={false} />
                 ) : (
-                    <Quote className="bg-bg" post={notification.post} />
+                    <Quote className="bg-bg" post={notification.post} disableAnimate />
                 );
 
                 const actions = null;

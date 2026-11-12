@@ -2,6 +2,7 @@
 
 import { RedPacketIcon } from '@dimensiondev/icons/RedPacketIcon';
 import { Trans } from '@lingui/react/macro';
+import { Suspense } from 'react';
 
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { dynamic } from '#/esm/dynamic.js';
@@ -12,6 +13,12 @@ import type { Post } from '#/providers/types/SocialMedia.js';
 // Solana program client) loads only when a feed actually contains a red packet
 // post, instead of shipping with every feed/profile page chunk. The card
 // wrapper's min-height reserves the space while the chunk loads.
+//
+// `ssr: true` without `loading` gives next/dynamic no Suspense boundary of its
+// own, so the lazy component's first render suspends up to the route's
+// loading.tsx: the whole feed is hidden for a frame and remounted, which leaves
+// framer-motion fade-ins (quoted posts) stuck at opacity 0. The local boundary
+// below keeps the suspension inside this card.
 const RedPacketCardContent = dynamic(
     () => import('#/components/RedPacket/RedPacketCardContent.js').then((m) => m.RedPacketCardContent),
     { ssr: true },
@@ -40,7 +47,9 @@ export function RedPacketCard(props: Props) {
                 </div>
             </div>
             <ErrorBoundary>
-                <RedPacketCardContent {...props} />
+                <Suspense fallback={null}>
+                    <RedPacketCardContent {...props} />
+                </Suspense>
             </ErrorBoundary>
         </div>
     );
