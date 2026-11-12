@@ -79,6 +79,9 @@ function buildCSP(): string {
         'static.cloudflareinsights.com',
         '*.google-analytics.com',
 
+        // Google One Tap (components/Login/GoogleOneTap.tsx)
+        'https://accounts.google.com/gsi/',
+
         // Web3 APIs
         '*.quiknode.pro',
         'auth.privy.io',
@@ -128,6 +131,8 @@ function buildCSP(): string {
         IS_DEVELOPMENT ? "'unsafe-eval' 'unsafe-inline'" : null,
         'www.googletagmanager.com',
         'static.cloudflareinsights.com',
+        // Google One Tap
+        'https://accounts.google.com/gsi/client',
         ...UI_CATALOG_ORIGINS,
         ...EXTRA_SOURCES,
     ].filter(Boolean) as string[];
@@ -144,6 +149,8 @@ function buildCSP(): string {
         'coin-images.coingecko.com',
         'imagedelivery.net',
         'warpcast.com',
+        // Google One Tap
+        'https://accounts.google.com/gsi/style',
         ...UI_CATALOG_ORIGINS,
         ...EXTRA_SOURCES,
     ];
@@ -177,6 +184,8 @@ function buildCSP(): string {
         // MediaViewerPanel iframes the sandbox page an agent tool call hands
         // back (e.g. https://sb-1uw01wtihd93.vercel.run) for in-chat review.
         'https://*.vercel.run',
+        // Google One Tap
+        'https://accounts.google.com/gsi/',
         ...EXTRA_SOURCES,
     ];
 

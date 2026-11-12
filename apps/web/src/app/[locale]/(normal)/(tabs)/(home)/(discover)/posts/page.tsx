@@ -1,10 +1,13 @@
 import { Source } from '@dimensiondev/enums';
+import { envs } from '@dimensiondev/envs/web';
 import type { SearchProps } from '@dimensiondev/types';
 import { unstable_rethrow } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { getDiscoverPostsPageData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/posts/getDiscoverPostsPageData.js';
+import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { HomeFeedLoadError } from '#/components/HomeFeedLoadError.js';
+import { GoogleOneTap } from '#/components/Login/GoogleOneTap.js';
 import { DiscoverPostList, DiscoverPostListFallback } from '#/components/Posts/DiscoverPostList.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { parseHomePostSources } from '#/helpers/homeFeedParams.js';
@@ -28,12 +31,22 @@ export default async function Posts({ searchParams }: Props) {
     }
 
     return (
-        <Suspense
-            fallback={
-                <DiscoverPostListFallback source={Source.Posts} initialFeedSeed={initialFeedSeed} sources={values} />
-            }
-        >
-            <DiscoverPostList source={Source.Posts} initialFeedSeed={initialFeedSeed} sources={values} />
-        </Suspense>
+        <>
+            {/* Trial on /posts only; other pages may follow. A crash in it must not take the feed down. */}
+            <SilentErrorBoundary>
+                <GoogleOneTap clientId={envs.internal.GOOGLE_CLIENT_ID ?? ''} />
+            </SilentErrorBoundary>
+            <Suspense
+                fallback={
+                    <DiscoverPostListFallback
+                        source={Source.Posts}
+                        initialFeedSeed={initialFeedSeed}
+                        sources={values}
+                    />
+                }
+            >
+                <DiscoverPostList source={Source.Posts} initialFeedSeed={initialFeedSeed} sources={values} />
+            </Suspense>
+        </>
     );
 }
