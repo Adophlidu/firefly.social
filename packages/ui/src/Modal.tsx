@@ -93,7 +93,9 @@ export const Modal = memo(function Modal({
                 >
                     <div
                         className={cn(
+                            // Phones: a titled modal is a bottom sheet, so the container pins it to the bottom edge.
                             'flex min-h-full items-center justify-center p-0 text-center md:p-4',
+                            { 'max-md:items-end': !!title },
                             dialogPanelClassName,
                         )}
                         ref={ref}
@@ -131,6 +133,9 @@ export const Modal = memo(function Modal({
                                 <div
                                     className={cn(
                                         'bg-bgModal relative z-10 flex flex-col rounded-md md:rounded-xl',
+                                        // Bottom sheet below md (#11852 section 6): full width, rounded top,
+                                        // at most 90% of the screen with the body scrolling under the title.
+                                        'max-md:max-h-[90dvh] max-md:w-full max-md:rounded-b-none max-md:rounded-t-2xl',
                                         {
                                             'w-[520px]': size === 'lg',
                                             'w-[485px]': size === 'md',
@@ -141,6 +146,10 @@ export const Modal = memo(function Modal({
                                     )}
                                     onClick={stopPropagation}
                                 >
+                                    <span
+                                        aria-hidden
+                                        className="bg-secondaryLine mx-auto mt-2 h-1 w-10 shrink-0 rounded-full md:hidden"
+                                    />
                                     <ModalTitle
                                         title={title}
                                         actions={titleActions}
@@ -150,7 +159,14 @@ export const Modal = memo(function Modal({
                                         onBack={onBack}
                                         className={titleClassName}
                                     />
-                                    <ModalBody className={panelClassName}>{children}</ModalBody>
+                                    <ModalBody
+                                        className={cn(
+                                            'max-md:min-h-0 max-md:flex-1 max-md:overflow-y-auto max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom))]',
+                                            panelClassName,
+                                        )}
+                                    >
+                                        {children}
+                                    </ModalBody>
                                 </div>
                             ) : (
                                 children

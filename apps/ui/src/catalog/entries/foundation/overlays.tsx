@@ -41,7 +41,7 @@ export const overlaysCategory: CatalogCategory = {
             slug: 'modal',
             title: 'Modal',
             description:
-                'Live @dimensiondev/ui/Modal — centered dialog with a ModalTitle header and scrollable body. Click to open, since Modal renders a real headlessui Dialog. Rules: /ui/guidelines/modal.',
+                'Live @dimensiondev/ui/Modal — centered dialog with a ModalTitle header and scrollable body. Below md a titled Modal is a bottom sheet instead: full width, pinned to the bottom edge, rounded top with a drag handle, at most 90% of the screen with the body scrolling under the title and padded for the home indicator. Click to open, since Modal renders a real headlessui Dialog. Rules: /ui/guidelines/modal.',
             examples: [
                 {
                     render: <ModalDemo />,
