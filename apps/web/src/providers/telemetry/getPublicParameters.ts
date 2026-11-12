@@ -3,6 +3,7 @@ import { bom } from '@dimensiondev/utils/bom';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { resolvePublicAgent } from '#/helpers/resolvePublicAgent.js';
 import { getSharerSessionId } from '#/helpers/sharerSession.js';
 import { useDeveloperSettingsState } from '#/store/useDeveloperSettingsStore.js';
 
@@ -17,6 +18,7 @@ export function getPublicParameters(eventId: string, previousEventId: string | n
     const sid = bom.location ? new URLSearchParams(bom.location.search).get('sid') || getSharerSessionId() : undefined;
 
     const developmentAPI = useDeveloperSettingsState.getState().developmentAPI;
+    const agent = resolvePublicAgent();
 
     return {
         // ga best practices
@@ -27,6 +29,10 @@ export function getPublicParameters(eventId: string, previousEventId: string | n
 
         public_ua: bom.navigator?.userAgent,
         public_href: bom.location?.href,
+
+        // native WebView vs browser — mirrors AgentProvider / ?agent=
+        agent,
+        public_agent: agent,
 
         // firefly session
         public_account_id: fireflySession?.accountIdForEvent,

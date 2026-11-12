@@ -4,14 +4,15 @@ import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { THEME_COLOR_LIGHT, WEB_THEME_INIT_SCRIPT } from '@dimensiondev/utils/resolveIsDarkMode';
-import { GoogleAnalytics } from '@next/third-parties/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { ReactNode } from 'react';
 
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
+import { TelemetryGoogleAnalytics } from '#/components/TelemetryGoogleAnalytics.js';
 import { Script } from '#/esm/Script.js';
 import { inter } from '#/fonts/inter.js';
+import { AGENT_INIT_SCRIPT } from '#/helpers/agentInitScript.js';
 import { ASIDE_HIDDEN_HINT_INIT_SCRIPT } from '#/helpers/asideHiddenHint.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { HOME_SESSION_HINT_INIT_SCRIPT } from '#/helpers/homeSessionHint.js';
@@ -29,8 +30,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     return (
         <html suppressHydrationWarning>
             <head>
-                {/* Videos from twitter can not play on firefly, so we add this to fix */}
-                <meta name="referrer" content="no-referrer" />
+                {/* Browser default. Twitter/X media keeps no-referrer on the media elements
+                    (HlsPlayer, MediaViewer*) so CDN playback still works without stripping
+                    document.referrer for GA channel attribution on the page itself. */}
+                <meta name="referrer" content="strict-origin-when-cross-origin" />
                 <meta name="theme-color" content={THEME_COLOR_LIGHT} />
                 <meta name="googlebot" content="notranslate" />
                 {IS_PRODUCTION ? null : <meta name="robots" content="noindex, nofollow" />}
@@ -41,16 +44,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     Update the CSP hash in apps/web/src/proxy/handlers/cspHandler.ts if you edit the script. */}
                 {/* eslint-disable react/no-danger */}
                 <script dangerouslySetInnerHTML={{ __html: WEB_THEME_INIT_SCRIPT }} />
-                {/* Pre-paint: when ?agent=firefly_app, hide the agent-gated sidebar before first
-                    paint so it never flashes before hydration switches it off. SSR can't read
-                    ?agent without forcing every ISR route to dynamic, so this stays client-side.
-                    The matching CSS lives in globals.css; AgentProvider confirms the value after
-                    hydration. Update cspHandler.ts script-src if you edit this. */}
-                <script
-                    dangerouslySetInnerHTML={{
-                        __html: `(function(){try{var a=new URLSearchParams(location.search).get('agent');if(a==='firefly_app'){document.documentElement.dataset.agent=a}}catch(e){}})();`,
-                    }}
-                />
+                {/* Pre-paint: when ?agent=firefly_app, hide the agent-gated sidebar and seed GA's
+                    agent dimension before first paint. SSR can't read ?agent without forcing every
+                    ISR route to dynamic. Matching CSS in globals.css; AgentProvider confirms after
+                    hydration. Update cspHandler.ts script-src if you edit AGENT_INIT_SCRIPT. */}
+                <script dangerouslySetInnerHTML={{ __html: AGENT_INIT_SCRIPT }} />
                 {/* Pre-paint: mirror the firefly_session_hint cookie onto <html data-session="1">
                     so the signed-in placeholders in the shell are already visible on the first
                     paint. The session itself lives in localStorage, which only the client can
@@ -68,7 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 {/* eslint-enable react/no-danger */}
                 <Script src="/js/polyfills/base.js" strategy="beforeInteractive" />
                 {IS_PRODUCTION || envs.external.NEXT_PUBLIC_TELEMETRY === STATUS.Enabled ? (
-                    <GoogleAnalytics gaId="G-61NFDTK6LT" />
+                    <TelemetryGoogleAnalytics gaId="G-61NFDTK6LT" />
                 ) : null}
             </head>
             <body className={`${inter.variable} notranslate font-inter`}>

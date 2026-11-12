@@ -5,6 +5,8 @@ import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
 import { usePathname } from 'next/navigation.js';
 import { createContext, type ReactNode, useContext, useEffect, useSyncExternalStore } from 'react';
 
+import { syncGaAgentDimension } from '#/providers/telemetry/syncGaAgentDimension.js';
+
 const AgentContext = createContext<Agent | null>(null);
 
 export function useAgent() {
@@ -40,10 +42,12 @@ export function AgentProvider({ children }: { children: ReactNode }) {
     // primes it pre-paint (globals.css hides the sidebar) to avoid a first-frame flash;
     // post-hydration this owns the value so the CSS hint never lingers when the agent
     // resolves to null (e.g. after a navigation that drops ?agent). <html> carries
-    // suppressHydrationWarning, so mutating it here is safe.
+    // suppressHydrationWarning, so mutating it here is safe. Also mirrors the value
+    // into GA so page_views after hydration keep the same agent dimension.
     useEffect(() => {
         if (agent === Agent.FireflyApp) document.documentElement.dataset.agent = Agent.FireflyApp;
         else delete document.documentElement.dataset.agent;
+        syncGaAgentDimension(agent);
     }, [agent]);
 
     return <AgentContext value={agent}>{children}</AgentContext>;

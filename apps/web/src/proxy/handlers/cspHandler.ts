@@ -1,6 +1,7 @@
 import { IS_DEVELOPMENT } from '@dimensiondev/constants';
 import { type NextRequest, NextResponse } from 'next/server.js';
 
+import { AGENT_INIT_SCRIPT_CSP_HASH } from '#/helpers/agentInitScript.js';
 import { ASIDE_HIDDEN_HINT_INIT_SCRIPT_CSP_HASH } from '#/helpers/asideHiddenHint.js';
 import { HOME_SESSION_HINT_INIT_SCRIPT_CSP_HASH } from '#/helpers/homeSessionHint.js';
 
@@ -115,8 +116,8 @@ function buildCSP(): string {
         // Pre-paint theme script (WEB_THEME_INIT_SCRIPT in apps/web/src/app/layout.tsx)
         // enable hash-based script in development will require all scripts to be trusted, which will break dev mode of React and Next.js
         IS_DEVELOPMENT ? null : "'sha256-IoD/NIHBstSh6bn2b6skgzYWAE/UK41u8Khs6lUyB4w='",
-        // Pre-paint ?agent=firefly_app sidebar anti-flash script (apps/web/src/app/layout.tsx)
-        IS_DEVELOPMENT ? null : "'sha256-t5bFkL7/RWzC+vwXoI+w1EjOGpT27rS2rHd734Sfc18='",
+        // Pre-paint ?agent=firefly_app sidebar anti-flash + GA agent seed (AGENT_INIT_SCRIPT)
+        IS_DEVELOPMENT ? null : AGENT_INIT_SCRIPT_CSP_HASH,
         // Pre-paint session hint script (HOME_SESSION_HINT_INIT_SCRIPT in apps/web/src/app/layout.tsx);
         // the hash lives next to the script so a test can recompute it from the source string
         IS_DEVELOPMENT ? null : HOME_SESSION_HINT_INIT_SCRIPT_CSP_HASH,
