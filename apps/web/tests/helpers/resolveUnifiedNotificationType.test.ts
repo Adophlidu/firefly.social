@@ -57,6 +57,11 @@ describe('resolveUnifiedNotificationType', () => {
             kind: 'firefly',
             type: NotificationType.PredictionReward,
         });
+        // The iOS app queries both aliases; keep them aligned.
+        expect(resolveUnifiedNotificationType('polymarket_reward', 'polymarket_reward')).toEqual({
+            kind: 'firefly',
+            type: NotificationType.PredictionReward,
+        });
         expect(resolveUnifiedNotificationType('perps_filled', 'perps_filled')).toEqual({
             kind: 'firefly',
             type: NotificationType.PerpsFilled,
@@ -102,6 +107,7 @@ describe('NOTIFICATION_TAB_V2_QUERIES', () => {
         const mainTypes = NOTIFICATION_TAB_V2_QUERIES[NotificationTab.All][0].mainTypes;
         expect(mainTypes).toContain('copyTrade');
         expect(mainTypes).toContain('rank_reward');
+        expect(mainTypes).toContain('polymarket_reward');
         expect(mainTypes).not.toContain('swaps');
         expect(mainTypes).not.toContain('tokens');
         // Tips and schedule keep coming from their v1 endpoints.
@@ -129,6 +135,10 @@ describe('NOTIFICATION_TAB_V2_QUERIES', () => {
         // direct Lens provider instead of issuing a dead v2 query.
         expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.Lens]).toEqual([]);
         expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.Farcaster]).toEqual([{ mainTypes: ['farcaster'] }]);
+        // Both reward aliases, iOS-aligned.
+        expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.Firefly]).toEqual([
+            { mainTypes: ['rank_reward', 'polymarket_reward'] },
+        ]);
     });
 
     test('only All, Me, Reactions and Lens merge social providers', () => {

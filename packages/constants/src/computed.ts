@@ -421,6 +421,7 @@ export const NOTIFICATION_TAB_V2_QUERIES: Record<MergedNotificationTab, Notifica
                 'quote',
                 'copyTrade',
                 'rank_reward',
+                'polymarket_reward',
                 'perps_filled',
                 'perps_liquidated',
                 'perps_sl',
@@ -436,7 +437,7 @@ export const NOTIFICATION_TAB_V2_QUERIES: Record<MergedNotificationTab, Notifica
         { mainTypes: ['farcaster'], subTypes: ['likes', 'recasts', 'follows', 'mirror'] },
         { mainTypes: ['like', 'like_matters', 'like_mirror', 'like_paragraph', 'like_limo', 'like_bets', 'like_dao'] },
     ],
-    [NotificationTab.Firefly]: [{ mainTypes: ['rank_reward'] }],
+    [NotificationTab.Firefly]: [{ mainTypes: ['rank_reward', 'polymarket_reward'] }],
     [NotificationTab.Trades]: [
         { mainTypes: ['copyTrade', 'perps_filled', 'perps_liquidated', 'perps_sl', 'perps_tp'] },
     ],

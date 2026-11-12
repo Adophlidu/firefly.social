@@ -1,0 +1,76 @@
+import { NotificationType } from '@dimensiondev/enums';
+import { describe, expect, test } from 'vitest';
+
+import { formatUnifiedNotificationRow } from '#/providers/firefly/formatUnifiedNotificationRow.js';
+import type { V2NotificationRow } from '#/providers/types/Firefly.js';
+
+describe('formatUnifiedNotificationRow', () => {
+    test('formats a Confluence-shaped rank_reward row', () => {
+        const row: V2NotificationRow = {
+            mainType: 'rank_reward',
+            subType: 'rank_reward',
+            record_type: 'polymarket_activity_rank_reward',
+            amount_usd: 0.2,
+            biz_id: 'biz-1',
+            created_at: '2026-08-19T00:00:00.000Z',
+        };
+
+        const formatted = formatUnifiedNotificationRow(row);
+
+        expect(formatted).toMatchObject({
+            type: NotificationType.PredictionReward,
+            // biz_id is the stable dedup id when the row carries one.
+            notificationId: 'biz-1',
+            data: { record_type: 'polymarket_activity_rank_reward' },
+        });
+        expect(formatted?.timestamp).toBe(new Date('2026-08-19T00:00:00.000Z').getTime());
+    });
+
+    test('still formats a rank_reward row without record_type', () => {
+        // FW-8395: rows the producer writes without record_type must render
+        // degraded, not be dropped.
+        const row: V2NotificationRow = {
+            mainType: 'rank_reward',
+            subType: 'rank_reward',
+            amount_usd: 0.17,
+            biz_id: 'biz-2',
+            event_time: 1762920000,
+        };
+
+        const formatted = formatUnifiedNotificationRow(row);
+
+        expect(formatted).not.toBeNull();
+        expect(formatted?.type).toBe(NotificationType.PredictionReward);
+        expect(formatted?.notificationId).toBe('biz-2');
+    });
+
+    test('resolves the polymarket_reward alias', () => {
+        const row: V2NotificationRow = {
+            mainType: 'polymarket_reward',
+            subType: 'polymarket_reward',
+            record_type: 'polymarket_activity_rank_reward',
+            amount_usd: 0.2,
+            biz_id: 'biz-3',
+        };
+
+        const formatted = formatUnifiedNotificationRow(row);
+
+        expect(formatted?.type).toBe(NotificationType.PredictionReward);
+        expect(formatted?.notificationId).toBe('biz-3');
+    });
+
+    test('resolves the timestamp and id from the bare reward fields', () => {
+        // No created_at, no biz_id: event_time is seconds and the id composes
+        // from the type pair.
+        const row: V2NotificationRow = {
+            mainType: 'rank_reward',
+            subType: 'rank_reward',
+            event_time: 1762920000,
+        };
+
+        const formatted = formatUnifiedNotificationRow(row);
+
+        expect(formatted?.timestamp).toBe(1762920000000);
+        expect(formatted?.notificationId).toBe(`rank_reward-rank_reward-1762920000000-`);
+    });
+});

@@ -2264,7 +2264,7 @@ export interface SwapQuoteNotification {
  */
 export interface PolymarketRewardNotificationData {
     /** Reward record type, e.g. `polymarket_activity_rank_reward`. */
-    record_type: string;
+    record_type?: string;
     /** Deduplication id built from the distribution tx. */
     biz_id?: string;
     amount_usd?: number;

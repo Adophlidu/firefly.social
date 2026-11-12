@@ -163,7 +163,9 @@ export function formatUnifiedNotificationRow(row: V2NotificationRow): Notificati
                         timestamp: timestamp ?? 0,
                     } satisfies PerpsNotification;
                 case NotificationType.PredictionReward: {
-                    if (!readString(row, 'record_type')) return null;
+                    // The renderer degrades per field (amount chain, record_type
+                    // ?? ''), so rows without a record_type still render instead
+                    // of being dropped.
                     return {
                         source: Source.Firefly,
                         notificationId: readString(row, 'biz_id') ?? notificationId,
