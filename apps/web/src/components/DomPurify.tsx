@@ -48,8 +48,7 @@ function setNodeAttribute(node: Node, name: string, value: string) {
 
 // YouTube embeds get Error 153 when the iframe sends no Referer. Prefer the
 // browser default on https; `origin` still works on http://localhost
-// (strict-origin would not). Twitter/X media keeps no-referrer on its own
-// elements (HlsPlayer, MediaViewer*), not via the document meta.
+// (strict-origin would not).
 function resolveYouTubeEmbedReferrerPolicy() {
     return typeof location !== 'undefined' && location.protocol === 'https:'
         ? 'strict-origin-when-cross-origin'

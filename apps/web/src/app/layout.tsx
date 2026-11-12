@@ -30,9 +30,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     return (
         <html suppressHydrationWarning>
             <head>
-                {/* Browser default. Twitter/X media keeps no-referrer on the media elements
-                    (HlsPlayer, MediaViewer*) so CDN playback still works without stripping
-                    document.referrer for GA channel attribution on the page itself. */}
+                {/* Browser default, so outbound links keep Firefly as the referrer for
+                    attribution. video.twimg.com accepts a firefly.social Referer (checked
+                    2026-11-12); restore no-referrer if X media starts returning 403 again. */}
                 <meta name="referrer" content="strict-origin-when-cross-origin" />
                 <meta name="theme-color" content={THEME_COLOR_LIGHT} />
                 <meta name="googlebot" content="notranslate" />

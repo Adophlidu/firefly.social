@@ -15,13 +15,12 @@ interface Props extends LayoutProps<{ source: string; id: string; type: string }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
     const { source, id, type } = await props.params;
-    const pathname = `/post/${source}/${id}`;
-    if (!isEngagementType(type) || !isSocialSourceInUrl(source as SourceInURL)) {
-        return getPostPageMetadata(source as SourceInURL, id, pathname);
-    }
+    const sourceInUrl = source as SourceInURL;
+    // Layout renders notFound() for these.
+    if (!isEngagementType(type) || !isSocialSourceInUrl(sourceInUrl)) return {};
 
     // Keep /likes|/quotes|/recasts|/mirrors out of the index; canonical is the post.
-    const metadata = await getPostPageMetadata(source as SourceInURL, id, pathname);
+    const metadata = await getPostPageMetadata(sourceInUrl, id, `/post/${source}/${id}`);
     return {
         ...metadata,
         robots: { index: false, follow: true },

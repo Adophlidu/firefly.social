@@ -142,12 +142,6 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         if (isM3U8 && Hls.isSupported()) {
             const hls = new Hls({
                 enableWorker: true,
-                // Twitter/X CDN rejects segment fetches that send a Firefly Referer.
-                // Document meta is no longer no-referrer (GA attribution); strip it here.
-                xhrSetup(xhr) {
-                    // XMLHttpRequest.referrerPolicy is in browsers; our DOM lib omits it.
-                    (xhr as XMLHttpRequest & { referrerPolicy: ReferrerPolicy }).referrerPolicy = 'no-referrer';
-                },
                 // Low-latency mode chases the live edge aggressively, which hammers a
                 // flaky CDN; disable it so we keep a small cushion and tolerate gaps.
                 lowLatencyMode: false,
@@ -504,13 +498,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
             ) : null}
 
             <video
-                ref={(el) => {
-                    videoRef.current = el;
-                    // Same Twitter/X CDN constraint as xhrSetup above; native HLS
-                    // (Safari) loads through the element, not XHR. React's
-                    // VideoHTMLAttributes omit referrerPolicy in our DOM lib.
-                    el?.setAttribute('referrerpolicy', 'no-referrer');
-                }}
+                ref={videoRef}
                 onTimeUpdate={handleTimeUpdate}
                 onLoadedMetadata={handleLoadedMetadata}
                 onPlay={() => {

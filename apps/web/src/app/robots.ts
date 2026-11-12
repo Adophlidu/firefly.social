@@ -30,14 +30,15 @@ export default function robots(): MetadataRoute.Robots {
         };
     }
 
-    // Allow crawling on production. /search and /api stay disallowed even though
-    // search/engagement pages also send noindex — belt for known Soft 404 URLs.
+    // /search is not disallowed: crawlers must fetch it to see its noindex, or
+    // already-indexed query URLs stay in the index. /api/og/ stays crawlable
+    // because Twitterbot and TelegramBot honor robots.txt for card images.
     return {
         rules: [
             {
                 userAgent: '*',
-                allow: '/',
-                disallow: ['/settings', '/bookmarks', '/notifications', '/intent', '/auth', '/search', '/api'],
+                allow: ['/', '/api/og/'],
+                disallow: ['/settings', '/bookmarks', '/notifications', '/intent', '/auth', '/api'],
             },
         ],
         sitemap: `${SITE_URL_OFFICIAL}/sitemap/index.xml`,
