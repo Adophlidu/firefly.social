@@ -4,6 +4,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { SettingRow } from '@dimensiondev/ui/SettingRow';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -75,30 +76,27 @@ export function NotificationConfigItem({
     const [{ loading }, onSwitch] = useToggleNotificationConfig(rest);
 
     return (
-        <div className={cn('flex items-center gap-2', disabled ? 'cursor-not-allowed opacity-50' : '', className)}>
-            <div className="min-w-0 flex-1 truncate">
-                <p className="text-base font-bold text-main">
-                    {typeof label === 'string' ? notificationLabelMap[label] || label : label}
-                </p>
-                <p className="mt-1 text-medium text-second">
-                    {typeof description === 'string'
-                        ? notificationDescriptionMap[description] || description
-                        : description}
-                </p>
-            </div>
-            <Tooltip
-                content={rest.unsupported ? <Trans>Seems like this feature is not supported!</Trans> : null}
-                disabled={!rest.unsupported}
-            >
-                <Switch
-                    disabled={loading || disabled}
-                    loading={loading}
-                    checked={rest.value}
-                    onChange={onSwitch}
-                    className={cn(rest.unsupported ? 'opacity-50' : '')}
-                />
-            </Tooltip>
-        </div>
+        <SettingRow
+            className={cn(disabled ? 'cursor-not-allowed opacity-50' : '', className)}
+            title={typeof label === 'string' ? notificationLabelMap[label] || label : label}
+            description={
+                typeof description === 'string' ? notificationDescriptionMap[description] || description : description
+            }
+            control={
+                <Tooltip
+                    content={rest.unsupported ? <Trans>Seems like this feature is not supported!</Trans> : null}
+                    disabled={!rest.unsupported}
+                >
+                    <Switch
+                        disabled={loading || disabled}
+                        loading={loading}
+                        checked={rest.value}
+                        onChange={onSwitch}
+                        className={cn(rest.unsupported ? 'opacity-50' : '')}
+                    />
+                </Tooltip>
+            }
+        />
     );
 }
 
@@ -119,8 +117,8 @@ export function NotificationChildConfigItem({ label, description, disabled, ...r
                     {loading ? <LoadingIcon size="md" /> : <CircleCheckboxIcon size={20} checked={rest.value} />}
                 </Checkbox>
             </Tooltip>
-            <div className="min-w-0 flex-1 truncate">
-                <p className="text-base font-bold text-main">
+            <div className="min-w-0 flex-1">
+                <p className="break-words text-base font-bold text-main">
                     {typeof label === 'string' ? notificationLabelMap[label] || label : label}
                 </p>
             </div>

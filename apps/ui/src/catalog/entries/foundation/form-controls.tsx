@@ -3,6 +3,7 @@ import '@dimensiondev/ui/Tooltip.css';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
 import { inputFieldClassName } from '@dimensiondev/ui/Input';
+import { SettingRow } from '@dimensiondev/ui/SettingRow';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { DatePickerDemo } from '#/components/catalog/foundation/form-controls/DatePickerDemo.js';
@@ -94,6 +95,32 @@ export const formControlsCategory: CatalogCategory = {
   thumbClassName="!size-[14px] group-data-[checked]:!translate-x-[26px]"
   checked={checked}
   onChange={setChecked}
+/>`,
+                },
+            ],
+        },
+        {
+            slug: 'setting-row',
+            title: 'Setting Row',
+            description:
+                'Live @dimensiondev/ui/SettingRow — one settings line: bold title and a text-second description on the left (min-w-0 flex-1, wrapping freely, never truncated), the control on the right (shrink-0, vertically centred). Use it for every switch, checkbox or button row in settings so a long description wraps instead of being cut off next to the control on narrow screens (#11852).',
+            examples: [
+                {
+                    render: (
+                        <div className="w-full max-w-[343px]">
+                            <SettingRow
+                                title="Likes"
+                                description="Get notified when someone likes your post, so you never miss important reactions from the people you follow."
+                                control={<SwitchDemo size="md" />}
+                            />
+                        </div>
+                    ),
+                    usage: `import { SettingRow } from '@dimensiondev/ui/SettingRow';
+
+<SettingRow
+  title={<Trans>Likes</Trans>}
+  description={<Trans>firefly.eth liked your tips</Trans>}
+  control={<Switch checked={checked} onChange={setChecked} />}
 />`,
                 },
             ],
