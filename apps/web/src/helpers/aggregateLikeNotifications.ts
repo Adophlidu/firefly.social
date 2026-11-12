@@ -33,8 +33,14 @@ function readLikeAnchor(type: NotificationType, data: Record<string, unknown>): 
         case NotificationType.LikeSwap:
         case NotificationType.LikeBets:
         case NotificationType.LikeDAO:
-            // v2 rows anchor on reaction_id (+ chain); target_id is the legacy anchor.
-            return readStringField(data, 'reaction_id') ?? readStringField(data, 'target_id');
+            // v2 rows anchor on reaction_id (+ chain); the current ingestion
+            // names it post_id (the swap tx hash) and target_id is the legacy
+            // anchor.
+            return (
+                readStringField(data, 'reaction_id') ??
+                readStringField(data, 'post_id') ??
+                readStringField(data, 'target_id')
+            );
         default:
             return null;
     }

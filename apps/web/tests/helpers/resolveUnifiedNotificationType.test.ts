@@ -88,6 +88,12 @@ describe('resolveUnifiedNotificationType', () => {
 describe('NOTIFICATION_TAB_V2_QUERIES', () => {
     test('covers every rendered tab', () => {
         for (const tab of SORTED_NOTIFICATION_TABS) {
+            // Lens is the exception: the backend never writes v2 lens rows,
+            // so the Lens tab merges the direct Lens provider instead.
+            if (tab === NotificationTab.Lens) {
+                expect(NOTIFICATION_TAB_V2_QUERIES[tab]).toEqual([]);
+                continue;
+            }
             expect(NOTIFICATION_TAB_V2_QUERIES[tab].length).toBeGreaterThan(0);
         }
     });
@@ -101,11 +107,13 @@ describe('NOTIFICATION_TAB_V2_QUERIES', () => {
         // Tips and schedule keep coming from their v1 endpoints.
         expect(mainTypes).not.toContain('token_tips');
         expect(mainTypes).not.toContain('schedule_posts');
+        // The backend always excludes lens rows from v2.
+        expect(mainTypes).not.toContain('lens');
     });
 
     test('Me splits into two sources to avoid the mainTypes×subTypes cross-product', () => {
         const [social, quote] = NOTIFICATION_TAB_V2_QUERIES[NotificationTab.Me];
-        expect(social.mainTypes).toEqual(['farcaster', 'lens']);
+        expect(social.mainTypes).toEqual(['farcaster']);
         expect(social.subTypes).toEqual(['reply', 'comment', 'mention', 'quote']);
         expect(quote.mainTypes).toEqual(['quote']);
         expect(quote.subTypes).toBeUndefined();
@@ -116,8 +124,10 @@ describe('NOTIFICATION_TAB_V2_QUERIES', () => {
         expect(likes.mainTypes).toEqual(expect.arrayContaining(['like', 'like_matters', 'like_bets', 'like_dao']));
     });
 
-    test('protocol tabs query their own main type only', () => {
-        expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.Lens]).toEqual([{ mainTypes: ['lens'] }]);
+    test('protocol tabs query their own main type only, and lens never reaches v2', () => {
+        // The backend always excludes lens rows; the Lens tab merges the
+        // direct Lens provider instead of issuing a dead v2 query.
+        expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.Lens]).toEqual([]);
         expect(NOTIFICATION_TAB_V2_QUERIES[NotificationTab.Farcaster]).toEqual([{ mainTypes: ['farcaster'] }]);
     });
 

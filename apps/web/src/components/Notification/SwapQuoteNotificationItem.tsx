@@ -120,22 +120,26 @@ export const SwapQuoteNotificationItem = memo<SwapQuoteNotificationItemProps>(fu
     notification,
 }) {
     const router = useRouter();
-    const { post_body, embeds, target_id, chain_id, platform_post_id } = notification.data;
+    const { post_body, embeds, target_id, chain_id, platform_post_id, platform_posts, swap } = notification.data;
 
     const txFromUrls = useMemo(
         () => parseSwapTxFromUrls([...(embeds ?? []), ...(post_body ? [post_body] : [])]),
         [embeds, post_body],
     );
-    const chainId = chain_id ?? txFromUrls?.chainId;
-    // `target_id` is the quoted swap's tx hash; the embed/post URLs are the fallback.
-    const hash = target_id || txFromUrls?.hash;
+    const chainId = chain_id ?? swap?.chain_id ?? txFromUrls?.chainId;
+    // `target_id` is the quoted swap's tx hash on the legacy shape; the
+    // server-attached swap record and the embed/post URLs are the fallbacks.
+    const hash = target_id || swap?.hash || txFromUrls?.hash;
 
-    // Shares the transaction-detail cache key, so the tx page and this row reuse one fetch.
-    const { data: activity } = useQuery({
+    // v2 rows carry the swap feed record server-side; fetch only without it.
+    // The fetch shares the transaction-detail cache key, so the tx page and
+    // this row reuse one request.
+    const { data: fetched } = useQuery({
         queryKey: ['swap-detail', hash, chainId, false, false],
         queryFn: () => getSwapActivityByHash(hash!, chainId!, { waitForToken: false }),
-        enabled: !!hash && !!chainId,
+        enabled: !swap && !!hash && !!chainId,
     });
+    const activity = swap ?? fetched;
 
     const handleClick = useCallback(() => {
         if (!hash || !chainId) return;
@@ -143,13 +147,20 @@ export const SwapQuoteNotificationItem = memo<SwapQuoteNotificationItemProps>(fu
     }, [router, hash, chainId, activity]);
 
     // One row per platform the quote was cross-posted to, each with its own
-    // interaction bar; rows without the map keep the legacy single rendering.
+    // interaction bar. v2 rows carry the bounded `platform_posts` list; the
+    // raw map is the legacy fallback. Rows with neither keep the single
+    // legacy rendering.
     const platformRows = useMemo(() => {
+        const fromPosts = (platform_posts ?? []).flatMap((post) => {
+            const source = PLATFORM_SOURCES[post.platform];
+            return source && post.post_id ? [{ source, postId: post.post_id }] : [];
+        });
+        if (fromPosts.length > 0) return fromPosts;
         return Object.entries(platform_post_id ?? {}).flatMap(([platform, postId]) => {
             const source = PLATFORM_SOURCES[platform];
             return source && postId ? [{ source, postId }] : [];
         });
-    }, [platform_post_id]);
+    }, [platform_posts, platform_post_id]);
 
     if (platformRows.length === 0) {
         return (

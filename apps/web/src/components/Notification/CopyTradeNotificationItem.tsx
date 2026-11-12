@@ -39,11 +39,13 @@ function toSwapToken(
 }
 
 /**
- * Builds the swap card from the notification payload itself: the copy row
- * carries the full token pair, so no transaction-detail round-trip is needed.
+ * Builds the swap card from the notification payload itself: v2 rows carry
+ * the server-formatted swap feed record; v1 rows carry the full token pair.
+ * Neither needs a transaction-detail round-trip.
  */
 function formatCopyTradeActivity(notification: CopyTradeNotification, timestamp: number): SwapActivity | null {
     const { data } = notification;
+    if (data.swap) return data.swap;
     const fromToken = toSwapToken(
         {
             symbol: data.from_token_symbol,
@@ -71,7 +73,7 @@ function formatCopyTradeActivity(notification: CopyTradeNotification, timestamp:
         chain_id: data.from_chain_id ?? 0,
         tx_status: 'success',
         error_msg: '',
-        hash: data.hash,
+        hash: data.hash ?? '',
         router_address: data.route_addr ?? '',
         dex_name: data.dex_name ?? '',
         dex_logo: data.dex_logo ?? '',
@@ -92,17 +94,21 @@ export const CopyTradeNotificationItem = memo<CopyTradeNotificationItemProps>(fu
     notification,
 }) {
     const router = useRouter();
-    const { user, hash, target_hash, from_chain_id } = notification.data;
+    const { user, hash, target_hash, from_chain_id, swap } = notification.data;
     const userName = user?.display_name;
     const timestamp = notification.timestamp ?? Date.now();
 
     const activity = useMemo(() => formatCopyTradeActivity(notification, timestamp), [notification, timestamp]);
 
+    // The current ingestion shape keeps the tx hash and chain id only inside
+    // the server-attached swap record.
+    const txHash = target_hash || hash || swap?.hash;
+    const chainId = from_chain_id ?? swap?.chain_id;
+
     const handleClick = useCallback(() => {
-        const txHash = target_hash || hash;
-        if (!txHash || !from_chain_id) return;
-        router.push(resolveTxPageUrl(txHash, from_chain_id, activity ?? null));
-    }, [router, target_hash, hash, from_chain_id, activity]);
+        if (!txHash || !chainId) return;
+        router.push(resolveTxPageUrl(txHash, chainId, activity ?? null));
+    }, [router, txHash, chainId, activity]);
 
     if (!userName) return null;
 
@@ -118,7 +124,7 @@ export const CopyTradeNotificationItem = memo<CopyTradeNotificationItemProps>(fu
                 </Trans>
             }
             onClick={handleClick}
-            isClickable={!!(target_hash || hash) && !!from_chain_id}
+            isClickable={!!txHash && !!chainId}
         >
             {activity ? (
                 <div className="mt-1.5">

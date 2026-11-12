@@ -3,7 +3,7 @@ import type { UnifiedNotification } from '#/providers/types/Firefly.js';
 
 export function formatArticleFromNotification(data: UnifiedNotification['data']): Article {
     return {
-        id: data.article_id || data.hash,
+        id: data.article_id || data.hash || data.post_id,
         title: data.content?.title || '',
         content: data.content?.body || data.digest || data.post_preview,
         coverUrl: null,

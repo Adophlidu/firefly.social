@@ -2170,6 +2170,11 @@ interface UnifiedNotificationData {
         user?: FireflyNotificationUser;
         /** Present when consecutive likers of the same content were aggregated client-side. */
         users?: FireflyNotificationUser[];
+        /**
+         * Bets feed record attached server-side on like_bets rows (unique
+         * tx-hash match); rendered through formatPolymarketFromFirefly.
+         */
+        bets?: Record<string, unknown>;
     };
     created_at: string;
 }
@@ -2193,15 +2198,19 @@ export interface FireflyNotificationUser {
 /**
  * `data` payload for a like on one of the viewer's swap transactions
  * (backend `like` notification). `reaction_id` is the swap tx hash; token
- * details are hydrated client-side via getSwapActivityByHash.
+ * details come from the server-attached `swap` feed record when present and
+ * are hydrated client-side via getSwapActivityByHash otherwise.
  */
 interface LikeSwapNotificationData {
     reaction_id: string;
-    chain_id: number;
-    reaction_owner_id: string;
+    /** Absent on the current ingestion shape; the swap record carries it then. */
+    chain_id?: number;
+    reaction_owner_id?: string;
     user: FireflyNotificationUser;
     /** Present when consecutive likers of the same swap were aggregated client-side. */
     users?: FireflyNotificationUser[];
+    /** Swap feed record attached server-side (v2 rows); absent when the lookup fails. */
+    swap?: SwapActivity;
     all_platform_info?: Record<string, unknown>;
     created_at: string;
 }
@@ -2216,6 +2225,8 @@ interface SwapQuoteNotificationData {
     target_id?: string;
     /** The quote's post id per platform it was cross-posted to (jsonb map: `twitter`/`farcaster`/`lens`). */
     platform_post_id?: Record<string, string>;
+    /** v2 replacement of the map above: the platform post ids as a bounded list. */
+    platform_posts?: Array<{ platform: string; post_id: string }>;
     text?: string;
     embeds?: string[];
     embeds_type?: string[];
@@ -2226,6 +2237,8 @@ interface SwapQuoteNotificationData {
     all_platform_info?: Record<string, unknown>;
     created_at: string;
     chain_id?: number;
+    /** Swap feed record attached server-side (v2 rows); absent when the lookup fails. */
+    swap?: SwapActivity;
 }
 
 export interface LikeSwapNotification {
@@ -2281,8 +2294,10 @@ export interface PolymarketRewardNotification {
  * copied trade so the swap card renders without a network round-trip.
  */
 interface CopyTradeNotificationData {
-    /** The copier's transaction hash. */
-    hash: string;
+    /** The copier's transaction hash; absent on the current ingestion shape (use `swap.hash`). */
+    hash?: string;
+    /** Swap feed record of the copier's transaction, attached server-side (v2 rows). */
+    swap?: SwapActivity;
     /** The copied (viewer's) transaction hash. */
     target_hash?: string;
     target_owner_address?: string;

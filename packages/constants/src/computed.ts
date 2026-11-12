@@ -404,18 +404,19 @@ export interface NotificationV2Query {
 
 /**
  * v2 queries issued per tab. Me and Reactions split into two sources because the
- * backend ANDs mainTypes with subTypes (a single `farcaster,lens` × `reply` source
+ * backend ANDs mainTypes with subTypes (a single `farcaster` × `reply` source
  * could never return the pure Firefly `quote` rows). `All` lists an explicit union
  * so untabbed main types (`swaps`, `tokens`, ...) never reach a renderer. Tips and
  * schedule posts are absent on purpose: their v1 endpoints carry the richer
- * payloads (draft content, tip context) those rows render from.
+ * payloads (draft content, tip context) those rows render from. The backend
+ * always excludes lens rows from v2, so no tab queries `lens`; the Lens tab
+ * merges the direct Lens provider instead.
  */
 export const NOTIFICATION_TAB_V2_QUERIES: Record<MergedNotificationTab, NotificationV2Query[]> = {
     [NotificationTab.All]: [
         {
             mainTypes: [
                 'farcaster',
-                'lens',
                 'like',
                 'quote',
                 'copyTrade',
@@ -428,18 +429,18 @@ export const NOTIFICATION_TAB_V2_QUERIES: Record<MergedNotificationTab, Notifica
         },
     ],
     [NotificationTab.Me]: [
-        { mainTypes: ['farcaster', 'lens'], subTypes: ['reply', 'comment', 'mention', 'quote'] },
+        { mainTypes: ['farcaster'], subTypes: ['reply', 'comment', 'mention', 'quote'] },
         { mainTypes: ['quote'] },
     ],
     [NotificationTab.Reactions]: [
-        { mainTypes: ['farcaster', 'lens'], subTypes: ['likes', 'recasts', 'follows', 'mirror'] },
+        { mainTypes: ['farcaster'], subTypes: ['likes', 'recasts', 'follows', 'mirror'] },
         { mainTypes: ['like', 'like_matters', 'like_mirror', 'like_paragraph', 'like_limo', 'like_bets', 'like_dao'] },
     ],
     [NotificationTab.Firefly]: [{ mainTypes: ['rank_reward'] }],
     [NotificationTab.Trades]: [
         { mainTypes: ['copyTrade', 'perps_filled', 'perps_liquidated', 'perps_sl', 'perps_tp'] },
     ],
-    [NotificationTab.Lens]: [{ mainTypes: ['lens'] }],
+    [NotificationTab.Lens]: [],
     [NotificationTab.Farcaster]: [{ mainTypes: ['farcaster'] }],
 };
 

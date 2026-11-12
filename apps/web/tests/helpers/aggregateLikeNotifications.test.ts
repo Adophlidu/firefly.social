@@ -52,6 +52,20 @@ describe('aggregateLikeNotifications', () => {
         expect(result[0].timestamp).toBe(2000);
     });
 
+    test('merges current-ingestion swap likes anchored on post_id', () => {
+        // The current ingestion shape names the anchor post_id (the swap tx
+        // hash) and keeps the chain id only inside the swap record.
+        const rows = [
+            createLikeNotification(NotificationType.LikeSwap, { post_id: '0xhash' }, 'user-a', 1000),
+            createLikeNotification(NotificationType.LikeSwap, { post_id: '0xhash' }, 'user-b', 2000),
+        ];
+
+        const result = aggregateLikeNotifications(rows);
+
+        expect(result).toHaveLength(1);
+        expect((result[0] as UnifiedNotification).data.users).toEqual([createUser('user-a'), createUser('user-b')]);
+    });
+
     test('keeps swap likes on different chains or transactions separate', () => {
         const rows = [
             createSwapLike('0xhash', 1, 'user-a'),

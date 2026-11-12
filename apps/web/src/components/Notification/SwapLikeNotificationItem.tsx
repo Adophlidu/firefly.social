@@ -21,18 +21,25 @@ export const SwapLikeNotificationItem = memo<SwapLikeNotificationItemProps>(func
     notification,
 }) {
     const router = useRouter();
-    const { user, users, reaction_id, chain_id } = notification.data;
+    const { user, users, reaction_id, chain_id, swap } = notification.data;
     const userName = user?.display_name;
+    // The current ingestion shape keeps the chain id only inside the swap record.
+    const resolvedChainId = chain_id ?? swap?.chain_id;
 
-    // Shares the transaction-detail cache key, so the tx page and this row reuse one fetch.
-    const { data: activity } = useQuery({
-        queryKey: ['swap-detail', reaction_id, chain_id, false, false],
-        queryFn: () => getSwapActivityByHash(reaction_id, chain_id, { waitForToken: false }),
+    // v2 rows carry the swap feed record server-side; fetch only without it.
+    // The fetch shares the transaction-detail cache key, so the tx page and
+    // this row reuse one request.
+    const { data: fetched } = useQuery({
+        queryKey: ['swap-detail', reaction_id, resolvedChainId, false, false],
+        queryFn: () => getSwapActivityByHash(reaction_id, resolvedChainId!, { waitForToken: false }),
+        enabled: !swap && !!resolvedChainId,
     });
+    const activity = swap ?? fetched;
 
     const handleClick = useCallback(() => {
-        router.push(resolveTxPageUrl(reaction_id, chain_id, activity ?? null));
-    }, [router, reaction_id, chain_id, activity]);
+        if (!resolvedChainId) return;
+        router.push(resolveTxPageUrl(reaction_id, resolvedChainId, activity ?? null));
+    }, [router, reaction_id, resolvedChainId, activity]);
 
     if (!userName) return null;
 

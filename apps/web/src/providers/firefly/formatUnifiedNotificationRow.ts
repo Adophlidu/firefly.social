@@ -183,12 +183,23 @@ export function formatUnifiedNotificationRow(row: V2NotificationRow): Notificati
                     } satisfies TipsNotification;
                 }
                 case NotificationType.LikeSwap: {
-                    if (!readString(row, 'reaction_id') || !user) return null;
+                    // The stored anchor is `reaction_id` on the legacy shape and
+                    // `post_id` (the swap tx hash) on rows from the current
+                    // ingestion; the chain id only exists inside `swap` there.
+                    const reactionId = readString(row, 'reaction_id') ?? readString(row, 'post_id');
+                    if (!reactionId || !user) return null;
+                    const swap = isRecord(row.swap) ? row.swap : undefined;
+                    const chainId = typeof row.chain_id === 'number' ? row.chain_id : Number(swap?.chain_id);
                     return {
                         source: Source.Firefly,
                         notificationId,
                         type: NotificationType.LikeSwap,
-                        data: { ...row, user: user as never } as unknown as LikeSwapNotification['data'],
+                        data: {
+                            ...row,
+                            reaction_id: reactionId,
+                            ...(Number.isSafeInteger(chainId) && chainId > 0 ? { chain_id: chainId } : {}),
+                            user: user as never,
+                        } as unknown as LikeSwapNotification['data'],
                         timestamp: timestamp ?? 0,
                     } satisfies LikeSwapNotification;
                 }

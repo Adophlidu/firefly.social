@@ -269,6 +269,9 @@ function BetLikeNotification({ notification }: BetLikeNotificationProps) {
     const userName = user?.display_name;
 
     const betActivity = useMemo(() => {
+        // v2 like_bets rows carry the bets feed record server-side (unique
+        // tx-hash match); the v1 shape carries the parsed fields inline.
+        if (data.bets) return formatPolymarketFromFirefly(data.bets as FireflyPolymarketActivity);
         if (data?.transactionHash && data?.eventSlug) {
             return formatPolymarketFromFirefly(data as FireflyPolymarketActivity);
         }
