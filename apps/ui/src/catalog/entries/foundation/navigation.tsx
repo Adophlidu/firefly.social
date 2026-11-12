@@ -9,6 +9,7 @@ import { DetailPageHeaderDemo } from '#/components/catalog/foundation/navigation
 import { ExternalLinkDemo } from '#/components/catalog/foundation/navigation/ExternalLinkDemo.js';
 import { FootnoteLinkDemo } from '#/components/catalog/foundation/navigation/FootnoteLinkDemo.js';
 import { MentionLinkDemo } from '#/components/catalog/foundation/navigation/MentionLinkDemo.js';
+import { MobileTabBarDemo } from '#/components/catalog/foundation/navigation/MobileTabBarDemo.js';
 import { PureLinkDemo } from '#/components/catalog/foundation/navigation/PureLinkDemo.js';
 import { SidebarMenuDemo } from '#/components/catalog/foundation/navigation/SidebarMenuDemo.js';
 import { SourceNavDemo } from '#/components/catalog/foundation/navigation/SourceNavDemo.js';
@@ -147,6 +148,47 @@ const [value, setValue] = useState('tokens');
     <HistoryIcon />
   </Link>
 </TabBarList>`,
+                },
+            ],
+        },
+        {
+            slug: 'mobile-tab-bar',
+            title: 'Mobile Tab Bar',
+            description:
+                'Live @dimensiondev/ui/MobileTabBar — the fixed bottom navigation of the mobile shell (#11852). Icons only, 56px plus env(safe-area-inset-bottom), every cell is a full-height touch target with an aria-label. The active tab shows the filled glyph on a bg-lightBg pill; a tab with href renders the app Link passed as LinkComponent, one without runs onClick (the wallet tab opens the wallet panel). translucent switches to a glass background and dims inactive icons while the page scrolls down; the bar never hides. badge takes a count or true for a dot and is visual only, so fold the count into label.',
+            examples: [
+                {
+                    label: 'Signed in',
+                    description: 'Tap a tab to move the active pill. Wallet runs an action instead of navigating.',
+                    render: <MobileTabBarDemo />,
+                    usage: `import { useScrollDirection } from '@dimensiondev/hooks/useScrollDirection';
+import { MobileTabBar } from '@dimensiondev/ui/MobileTabBar';
+
+const scrollDirection = useScrollDirection();
+
+<MobileTabBar
+  label={t\`Primary\`}
+  LinkComponent={Link}
+  activeKey={activeKey}
+  translucent={scrollDirection === 'down'}
+  items={[
+    { key: 'home', label: t\`Home\`, icon: HomeIcon, href: '/' },
+    { key: 'wallet', label: t\`Wallet\`, icon: WalletIcon, onClick: openWallet },
+    { key: 'notifications', label: t\`Notifications\`, icon: NotificationIcon, href: '/notifications', badge: unread },
+  ]}
+/>`,
+                },
+                {
+                    label: 'Translucent (scrolling down)',
+                    description: 'Glass background over the page content; inactive icons dim.',
+                    render: <MobileTabBarDemo translucent />,
+                    usage: `<MobileTabBar translucent {...props} />`,
+                },
+                {
+                    label: 'Signed out',
+                    description: 'Sign in is the one prominent, brand-filled cell.',
+                    render: <MobileTabBarDemo signedOut />,
+                    usage: `{ key: 'sign-in', label: t\`Sign in\`, icon: UserIcon, onClick: openLogin, prominent: true }`,
                 },
             ],
         },
