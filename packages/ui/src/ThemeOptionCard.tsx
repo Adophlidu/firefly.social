@@ -63,10 +63,12 @@ export const ThemeOptionCard = memo(function ThemeOptionCard({
                     <MiniScreen palette={PALETTES[variant]} className="w-full" />
                 )}
             </div>
-            <div className="flex items-center gap-1.5">
+            {/* The label wraps rather than truncating: three cards on a 320px phone leave about 60px
+                each, too little for "Follow System" (#11829 L22). The dot lines up with the first line. */}
+            <div className="flex items-start gap-1.5">
                 <span
                     className={cn(
-                        'flex size-4 shrink-0 items-center justify-center rounded-full border',
+                        'mt-px flex size-4 shrink-0 items-center justify-center rounded-full border',
                         selected ? 'border-highlight bg-highlight text-white' : 'border-third',
                     )}
                 >
@@ -74,7 +76,7 @@ export const ThemeOptionCard = memo(function ThemeOptionCard({
                 </span>
                 <span
                     className={cn(
-                        'text-medium text-main truncate leading-[18px]',
+                        'text-medium text-main min-w-0 break-words text-left leading-[18px]',
                         selected ? 'font-bold' : 'font-normal',
                     )}
                 >
