@@ -138,7 +138,7 @@ async function TokenPageLayoutContent(props: PropsWithChildren<Props>) {
                 }
             />
             <WrapTokenMarketData className="sticky" token={token} />
-            <CategoryTabs token={token} className="sticky top-[54px] !z-30 md:top-[60px]" />
+            <CategoryTabs token={token} className="sticky top-[var(--mobile-header-offset,54px)] !z-30 md:top-[60px]" />
             <div className="flex grow flex-col p-3">{props.children}</div>
         </TokenContextProvider>
     );

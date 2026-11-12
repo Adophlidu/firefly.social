@@ -36,7 +36,12 @@ export const MarketsAccountDataTab = memo<Props>(function MarketsAccountDataTab(
         <UnderlineTabs
             sticky={false}
             size="md"
-            className={cn('sticky z-30 mt-4 px-4', IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]')}
+            className={cn(
+                'sticky z-30 mt-4 px-4',
+                IS_APPLE && IS_SAFARI
+                    ? 'top-[calc(var(--mobile-header-offset,54px)-1px)]'
+                    : 'top-[var(--mobile-header-offset,54px)]',
+            )}
         >
             {[
                 { value: MarketsAccountTabType.Markets, label: <Trans>Markets</Trans> },

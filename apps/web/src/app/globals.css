@@ -46,6 +46,14 @@ html[data-session='1'] [data-signed-out-only] {
    (the same string as ASIDE_HIDDEN_HINT_MEDIA_QUERY), so the override drops together with the
    responsive classes the moment the aside joins. The compact-only decorations still wait for
    hydration, which alone carries data-sidebar-mode. */
+/* The mobile header (ContentHeader) slides away while the page scrolls down (#11852). Sticky rows
+   pinned under it read --mobile-header-offset (54px by default) and move up to the top edge. */
+@media not all and (min-width: 619px) {
+    html[data-mobile-header-collapsed] {
+        --mobile-header-offset: 0px;
+    }
+}
+
 @media (min-width: 619px) and (not (min-width: 1024px)) {
     html[data-aside-hidden] [data-app-shell='expanded'] {
         --sidebar-width: 93px;

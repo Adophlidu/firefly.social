@@ -85,7 +85,11 @@ export function UnderlineTabs({
             <div
                 className={cn(
                     'no-scrollbar border-line bg-primaryBottom flex w-full items-center overflow-x-auto overflow-y-hidden border-b px-3',
-                    { 'sticky top-[54px] z-30 md:top-0': sticky, 'top-[53px]': sticky && !!isStickyOffset },
+                    {
+                        'sticky top-[var(--mobile-header-offset,54px)] z-30 transition-[top] duration-200 motion-reduce:transition-none md:top-0':
+                            sticky,
+                        'top-[calc(var(--mobile-header-offset,54px)-1px)]': sticky && !!isStickyOffset,
+                    },
                     className,
                 )}
             >

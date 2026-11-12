@@ -133,16 +133,19 @@ export function HomeTabs({
         <>
             {!onlyFilter ? (
                 // The wrapper marks where the bar sits in flow; the sentinel is
-                // offset to the line the bar actually pins at — top-[54px] below
+                // offset to the line the bar actually pins at — under the mobile header below
                 // md, top-0 from md up. Doing it in CSS keeps the trigger exact at
                 // both breakpoints without reading matchMedia during render.
                 <div aria-hidden className="pointer-events-none relative -mb-px h-px w-full">
-                    <div ref={sentinelRef} className="absolute inset-x-0 top-[-54px] h-px md:top-0" />
+                    <div
+                        ref={sentinelRef}
+                        className="absolute inset-x-0 top-[calc(var(--mobile-header-offset,54px)*-1)] h-px md:top-0"
+                    />
                 </div>
             ) : null}
             <div
                 className={cn(
-                    'sticky top-[54px] z-30 flex w-full flex-col md:top-0',
+                    'sticky top-[var(--mobile-header-offset,54px)] z-30 flex w-full flex-col transition-[top] duration-200 motion-reduce:transition-none md:top-0',
                     onlyFilter ? 'bg-primaryBottom' : '',
                 )}
             >
@@ -234,7 +237,7 @@ export function HomeTabs({
                 </div>
 
                 {!onlyFilter ? (
-                    <div className="mb-2 mt-3 flex h-10 w-full items-center gap-3 px-4">
+                    <div className="my-2.5 flex h-10 w-full items-center gap-3 px-4">
                         <nav
                             ref={pillsRef}
                             // pr-6 + the right-edge fade: a clipped pill reads as "more to scroll",

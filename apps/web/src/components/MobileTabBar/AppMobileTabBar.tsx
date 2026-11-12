@@ -14,7 +14,7 @@ import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { t } from '@lingui/core/macro';
 import { compact } from 'lodash-es';
 import { usePathname } from 'next/navigation.js';
-import { memo } from 'react';
+import { memo, useEffect } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { isHomePathname } from '#/components/SideBar/HomeEntry.js';
@@ -43,7 +43,8 @@ function resolveActiveKey(pathname: string) {
 
 /**
  * The mobile bottom navigation (#11852), mounted by the tab-level route groups. It renders a
- * spacer of its own height so the last item of the page is never under the bar.
+ * spacer of its own height so the last item of the page is never under the bar, and while the
+ * page scrolls down it turns translucent and collapses the header.
  */
 export const AppMobileTabBar = memo(function AppMobileTabBar() {
     const pathname = stripLocalePathname(usePathname());
@@ -56,6 +57,15 @@ export const AppMobileTabBar = memo(function AppMobileTabBar() {
     const predictionsHref = usePredictionsEntryHref();
     const exploreHref = useExploreEntryHref();
     const scrollDirection = useScrollDirection();
+
+    const isScrollingDown = scrollDirection === 'down';
+
+    // The same scroll signal collapses the mobile header; see `--mobile-header-offset` in globals.css.
+    useEffect(() => {
+        const root = document.documentElement;
+        root.toggleAttribute('data-mobile-header-collapsed', isScrollingDown);
+        return () => root.removeAttribute('data-mobile-header-collapsed');
+    }, [isScrollingDown]);
 
     const isSignedIn = isLogin || isLoginFirefly;
     const activeKey = resolveActiveKey(pathname);
@@ -112,7 +122,7 @@ export const AppMobileTabBar = memo(function AppMobileTabBar() {
                 items={items}
                 activeKey={activeKey}
                 LinkComponent={Link}
-                translucent={scrollDirection === 'down'}
+                translucent={isScrollingDown}
                 label={t`Primary`}
                 className="z-30 md:hidden"
             />

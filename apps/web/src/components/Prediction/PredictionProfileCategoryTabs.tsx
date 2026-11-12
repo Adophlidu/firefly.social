@@ -18,7 +18,12 @@ export function PredictionProfileCategoryTabs() {
     return (
         <UnderlineTabs
             sticky={false}
-            className={cn('sticky z-30', IS_APPLE && IS_SAFARI ? 'top-[53px]' : 'top-[54px]')}
+            className={cn(
+                'sticky z-30',
+                IS_APPLE && IS_SAFARI
+                    ? 'top-[calc(var(--mobile-header-offset,54px)-1px)]'
+                    : 'top-[var(--mobile-header-offset,54px)]',
+            )}
         >
             {categories.map((tab) => (
                 <UnderlineTab

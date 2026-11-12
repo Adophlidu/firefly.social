@@ -46,7 +46,7 @@ export default async function Layout(props: Props) {
     return (
         <div className="flex w-full grow flex-col">
             <SignedIn>
-                <div className="sticky top-[54px] z-20 bg-primaryBottom md:top-0">
+                <div className="sticky top-[var(--mobile-header-offset,54px)] z-20 bg-primaryBottom md:top-0">
                     <TimelineTitle title={<Trans>Bookmarks</Trans>} />
                     <BookmarkSourceTabs source={source} />
                 </div>
