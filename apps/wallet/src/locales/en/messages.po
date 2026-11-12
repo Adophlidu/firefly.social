@@ -907,6 +907,9 @@ msgstr "Next"
 msgid "Tokens Account"
 msgstr "Tokens Account"
 
+msgid "Show low value assets"
+msgstr "Show low value assets"
+
 msgid "Paste"
 msgstr "Paste"
 
@@ -1345,6 +1348,9 @@ msgstr "Please enter a valid email address. If you want to reset your PIN code, 
 
 msgid "Take Profit Limit"
 msgstr "Take Profit Limit"
+
+msgid "Hide low value assets"
+msgstr "Hide low value assets"
 
 msgid "Email"
 msgstr "Email"

@@ -906,6 +906,9 @@ msgstr "次へ"
 msgid "Tokens Account"
 msgstr "トークンアカウント"
 
+msgid "Show low value assets"
+msgstr "低額資産を表示"
+
 msgid "Paste"
 msgstr "貼り付け"
 
@@ -1344,6 +1347,9 @@ msgstr "有効なメールアドレスを入力してください。PIN コー�
 
 msgid "Take Profit Limit"
 msgstr "テイクプロフィットリミット"
+
+msgid "Hide low value assets"
+msgstr "低額資産を非表示"
 
 msgid "Email"
 msgstr "メール"

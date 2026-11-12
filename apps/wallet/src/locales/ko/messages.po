@@ -906,6 +906,9 @@ msgstr "다음"
 msgid "Tokens Account"
 msgstr "토큰 계정"
 
+msgid "Show low value assets"
+msgstr "저가치 자산 표시"
+
 msgid "Paste"
 msgstr "붙여넣기"
 
@@ -1344,6 +1347,9 @@ msgstr "유효한 이메일 주소를 입력해 주세요. PIN 코드를 재설�
 
 msgid "Take Profit Limit"
 msgstr "테이크 프로핏 리밋"
+
+msgid "Hide low value assets"
+msgstr "저가치 자산 숨기기"
 
 msgid "Email"
 msgstr "이메일"

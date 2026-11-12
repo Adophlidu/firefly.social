@@ -907,6 +907,9 @@ msgstr "Siguiente"
 msgid "Tokens Account"
 msgstr "Cuenta de tokens"
 
+msgid "Show low value assets"
+msgstr "Mostrar activos de bajo valor"
+
 msgid "Paste"
 msgstr "Pegar"
 
@@ -1345,6 +1348,9 @@ msgstr "Ingrese una dirección de correo válida. Si desea restablecer su PIN, s
 
 msgid "Take Profit Limit"
 msgstr "Take Profit Limit"
+
+msgid "Hide low value assets"
+msgstr "Ocultar activos de bajo valor"
 
 msgid "Email"
 msgstr "Correo electrónico"

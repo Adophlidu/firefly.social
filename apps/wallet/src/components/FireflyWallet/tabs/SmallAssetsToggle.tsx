@@ -3,7 +3,7 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-/** "Show all / Show less" pill footer shared by the Crypto and Stocks lists (Figma 2290:3131). */
+/** "Show/Hide low value assets" pill footer shared by the Crypto and Stocks lists (Figma 2290:3131). */
 export const SmallAssetsToggle = memo(function SmallAssetsToggle({
     showSmall,
     onToggle,
@@ -16,7 +16,7 @@ export const SmallAssetsToggle = memo(function SmallAssetsToggle({
             className="mx-4 mt-2 inline-flex h-9 items-center gap-1.5 rounded-full bg-ui-v2-surface-base px-3 text-medium font-medium text-main duration-100 hover:opacity-80"
             onClick={onToggle}
         >
-            <span>{showSmall ? <Trans>Show less</Trans> : <Trans>Show all</Trans>}</span>
+            <span>{showSmall ? <Trans>Hide low value assets</Trans> : <Trans>Show low value assets</Trans>}</span>
             <ChevronDownIcon
                 width={14}
                 height={14}

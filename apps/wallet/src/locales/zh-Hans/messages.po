@@ -906,6 +906,9 @@ msgstr "下一步"
 msgid "Tokens Account"
 msgstr "代币账户"
 
+msgid "Show low value assets"
+msgstr "显示低价值资产"
+
 msgid "Paste"
 msgstr "粘贴"
 
@@ -1344,6 +1347,9 @@ msgstr "请输入有效的邮箱地址。如果您想重置 PIN 码，验证码�
 
 msgid "Take Profit Limit"
 msgstr "止盈限价"
+
+msgid "Hide low value assets"
+msgstr "隐藏低价值资产"
 
 msgid "Email"
 msgstr "邮箱"
