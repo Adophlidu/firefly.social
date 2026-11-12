@@ -18,9 +18,13 @@ import type { BetPortfolioItem } from '#/providers/types/Firefly.js';
 
 interface PredictionProfileCardUIProps {
     profile: BetPortfolioItem;
+    className?: string;
 }
 
-export const PredictionProfileCardUI = memo<PredictionProfileCardUIProps>(function BetsProfileCard({ profile }) {
+export const PredictionProfileCardUI = memo<PredictionProfileCardUIProps>(function BetsProfileCard({
+    profile,
+    className,
+}) {
     const { data: socialProfile } = useProxyWalletInfo(profile.platform, profile.proxy);
 
     const isFireflyUser = useMemo(() => !!socialProfile?.account, [socialProfile]);
@@ -52,6 +56,7 @@ export const PredictionProfileCardUI = memo<PredictionProfileCardUIProps>(functi
 
     return (
         <PredictionPortfolioCard
+            className={className}
             platform={profile.platform}
             platformName={profile.platform_name}
             proxyAddress={profile.proxy}

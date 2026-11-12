@@ -1,0 +1,78 @@
+'use client';
+
+import type { ProfilePageSource } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
+import type { FireflyIdentity, WalletProfile } from '@dimensiondev/types/firefly';
+import { Avatar } from '@dimensiondev/ui/Avatar';
+import { cn } from '@dimensiondev/utils/cn';
+import { useContext } from 'react';
+
+import { ProfileSourceTabs } from '#/components/Profile/ProfileSourceTabs/index.js';
+import { ProfileContext } from '#/contexts/ProfileContext.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { useWalletRisk } from '#/hooks/useWalletRisk.js';
+import { getLargeTwitterAvatar } from '#/providers/twitter/getLargeTwitterAvatar.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+
+const AVATAR_SIZE = 88;
+
+function resolveAvatar(socialProfile: Profile | null, walletProfile?: WalletProfile | null) {
+    if (walletProfile) return walletProfile.avatar ?? getStampAvatarByProfileId(Source.Wallet, walletProfile.address);
+    if (!socialProfile) return null;
+    if (socialProfile.source === Source.Twitter) return getLargeTwitterAvatar(socialProfile.pfp);
+    return socialProfile.pfp || getStampAvatarByProfileId(socialProfile.source, socialProfile.profileId);
+}
+
+/** Banner, overlapping avatar and the platform icons of the profile page. */
+export function ProfileHero({
+    source,
+    identity,
+    identityFromUrl,
+    walletProfile,
+}: {
+    source: ProfilePageSource;
+    identity: FireflyIdentity;
+    identityFromUrl: FireflyIdentity;
+    walletProfile?: WalletProfile | null;
+}) {
+    const { refreshedSocialProfile: socialProfile } = useContext(ProfileContext);
+    const { isHacked, isRisky } = useWalletRisk(source === Source.Wallet ? walletProfile : null);
+    const isDanger = isHacked || isRisky;
+    const avatar =
+        source === Source.WalletMix
+            ? getStampAvatarByProfileId(Source.Wallet, identity.id)
+            : resolveAvatar(socialProfile, walletProfile);
+
+    return (
+        <div className="relative z-30">
+            <div
+                className={cn('aspect-[3/1] max-h-52 w-full', {
+                    'bg-farcasterBg': source === Source.Farcaster,
+                    'bg-lensBg': source === Source.Lens,
+                    'bg-xBg': source === Source.Twitter,
+                    'bg-bskyBg': source === Source.Bsky,
+                    'bg-walletBg': source === Source.WalletMix || (source === Source.Wallet && !isDanger),
+                    'bg-dangerBg': source === Source.Wallet && isDanger,
+                })}
+            />
+            <div className="flex items-end justify-between gap-4 px-6">
+                <div
+                    className="-mt-11 shrink-0 rounded-full bg-primaryBottom"
+                    style={{ width: AVATAR_SIZE, height: AVATAR_SIZE }}
+                >
+                    {avatar ? (
+                        <Avatar
+                            src={avatar}
+                            alt="avatar"
+                            size={AVATAR_SIZE}
+                            className="rounded-full border-2 border-primaryBottom"
+                        />
+                    ) : null}
+                </div>
+                <div className="min-w-0 pb-1">
+                    <ProfileSourceTabs identity={identity} identityFromUrl={identityFromUrl} />
+                </div>
+            </div>
+        </div>
+    );
+}

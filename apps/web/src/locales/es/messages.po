@@ -3944,9 +3944,6 @@ msgstr "Por definir"
 msgid "Owner can change balance"
 msgstr "El propietario puede cambiar el saldo"
 
-msgid "Firefly User"
-msgstr "Usuario de Firefly"
-
 msgid "Next"
 msgstr "Siguiente"
 
@@ -4190,6 +4187,9 @@ msgstr "Volumen(24h) · Capitalización de mercado"
 
 msgid "Connect"
 msgstr "Conectar"
+
+msgid "Switch account"
+msgstr "Cambiar de cuenta"
 
 msgid "New"
 msgstr "Nuevo"

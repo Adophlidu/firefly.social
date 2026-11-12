@@ -1,9 +1,8 @@
 'use client';
 
-import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enums';
+import { NetworkType, WalletProfileDataSource } from '@dimensiondev/enums';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
-import { Avatar } from '@dimensiondev/ui/Avatar';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { EnsName } from '@dimensiondev/ui/EnsName';
@@ -14,6 +13,7 @@ import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
 import { mainnet } from 'viem/chains';
 
 import { Link } from '#/components/Link.js';
@@ -22,7 +22,6 @@ import { HyperliquidProfileCard } from '#/components/Perps/HyperliquidProfileCar
 import { PredictionProfilesCard } from '#/components/Prediction/PredictionProfilesCard.js';
 import { WalletActions } from '#/components/Profile/WalletActions.js';
 import { WalletProfileTags } from '#/components/Profile/WalletProfileTags.js';
-import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { useWalletRisk } from '#/hooks/useWalletRisk.js';
@@ -32,9 +31,10 @@ import { getUserSolanaTotalValue } from '#/providers/okx/getUserSolanaTotalValue
 
 interface WalletInfoProps {
     profile: WalletProfile;
+    accountSwitcher?: ReactNode;
 }
 
-export const WALLET_PROFILE_ACTION_ID = 'profile-action';
+const WALLET_PROFILE_ACTION_ID = 'profile-action';
 
 const HIDDEN_NET_WORTH = true;
 
@@ -50,8 +50,7 @@ function FireflyWalletText({ dataSource }: { dataSource: WalletProfileDataSource
     }
 }
 
-export function WalletInfo({ profile }: WalletInfoProps) {
-    const avatar = profile.avatar ?? getStampAvatarByProfileId(Source.Wallet, profile.address);
+export function WalletInfo({ profile, accountSwitcher }: WalletInfoProps) {
     const networkType = getAddressType(profile.address, false);
 
     const addressLink =
@@ -96,64 +95,50 @@ export function WalletInfo({ profile }: WalletInfoProps) {
     });
 
     return (
-        <div className="flex w-full flex-col items-start p-4">
+        <div className="flex w-full flex-col items-start">
             <div className="flex w-full flex-col gap-3">
-                <div className="flex items-start gap-3">
-                    <div className="flex h-[54px] w-10 items-center justify-center">
-                        <Avatar
-                            src={avatar}
-                            alt="avatar"
-                            size={40}
-                            className="size-10 rounded-full border border-highlight"
-                        />
-                    </div>
-                    <div className="relative flex min-w-0 flex-1 flex-col">
-                        <div className="flex flex-col gap-2">
-                            <div
-                                className="flex min-h-8 min-w-0 flex-row items-center justify-between gap-2"
-                                id={WALLET_PROFILE_ACTION_ID}
-                            >
-                                <div className="flex min-w-0 flex-1 flex-col">
-                                    <div className="h-6 min-w-0 truncate text-lg font-black leading-6 text-lightMain md:hidden">
-                                        {!showFireflyWallet && ensName ? <EnsName ens={ensName} /> : displayName}
-                                    </div>
-                                    <div className="flex min-w-0 flex-row items-center">
-                                        {profile.isDefault ? (
-                                            <Badge tone="highlight" className="my-auto mr-1">
-                                                <Trans>Primary</Trans>
-                                            </Badge>
-                                        ) : null}
-                                        <div className="h-6 min-w-0 truncate text-lg font-black leading-6 text-lightMain max-md:hidden">
-                                            {!showFireflyWallet && ensName ? <EnsName ens={ensName} /> : displayName}
-                                        </div>
-                                        <WalletProfileTags profile={profile} />
-                                    </div>
-                                    {!HIDDEN_NET_WORTH ? (
-                                        <div className="mt-1 text-xl font-bold leading-6">
-                                            <Trans>
-                                                $ {formatPrice(totalBalance ?? 0)}{' '}
-                                                <span className="text-sm text-second">Net worth</span>
-                                            </Trans>
-                                        </div>
-                                    ) : null}
+                <div className="flex min-w-0 flex-col gap-1">
+                    <div
+                        className="flex min-h-[30px] min-w-0 flex-row items-center justify-between gap-3"
+                        id={WALLET_PROFILE_ACTION_ID}
+                    >
+                        <div className="flex min-w-0 flex-1 flex-col">
+                            <div className="flex min-w-0 flex-row items-center gap-1">
+                                <div className="min-w-0 truncate text-xl font-bold leading-[30px] text-lightMain">
+                                    {!showFireflyWallet && ensName ? <EnsName ens={ensName} /> : displayName}
                                 </div>
-                                <NoSSR>
-                                    <WalletActions profile={profile} />
-                                </NoSSR>
+                                {profile.isDefault ? (
+                                    <Badge tone="highlight" className="my-auto shrink-0">
+                                        <Trans>Primary</Trans>
+                                    </Badge>
+                                ) : null}
+                                <WalletProfileTags profile={profile} />
+                                {accountSwitcher}
                             </div>
-
-                            <div className="flex min-w-0 items-center gap-1 text-sm leading-[14px] text-secondary max-md:text-xs">
-                                <span className="truncate">{profile.address}</span>
-                                <NoSSR>
-                                    <CopyTextButton text={profile.address} />
-                                    {addressLink ? (
-                                        <Link target="_blank" href={addressLink}>
-                                            <ExternalLinkIcon width={14} height={14} />
-                                        </Link>
-                                    ) : null}
-                                </NoSSR>
-                            </div>
+                            {!HIDDEN_NET_WORTH ? (
+                                <div className="mt-1 text-xl font-bold leading-6">
+                                    <Trans>
+                                        $ {formatPrice(totalBalance ?? 0)}{' '}
+                                        <span className="text-sm text-second">Net worth</span>
+                                    </Trans>
+                                </div>
+                            ) : null}
                         </div>
+                        <NoSSR>
+                            <WalletActions profile={profile} />
+                        </NoSSR>
+                    </div>
+
+                    <div className="flex min-w-0 items-center gap-1 text-xs leading-4 text-secondary">
+                        <span className="truncate">{profile.address}</span>
+                        <NoSSR>
+                            <CopyTextButton text={profile.address} />
+                            {addressLink ? (
+                                <Link target="_blank" href={addressLink}>
+                                    <ExternalLinkIcon width={14} height={14} />
+                                </Link>
+                            ) : null}
+                        </NoSSR>
                     </div>
                 </div>
                 <PredictionProfilesCard address={profile.address} />

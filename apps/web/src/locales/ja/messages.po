@@ -3921,9 +3921,6 @@ msgstr "未定"
 msgid "Owner can change balance"
 msgstr "オーナーは残高を変更できます"
 
-msgid "Firefly User"
-msgstr "Firefly ユーザー"
-
 msgid "Next"
 msgstr "次へ"
 
@@ -4165,6 +4162,9 @@ msgstr "取引量(24h) · 時価総額"
 
 msgid "Connect"
 msgstr "接続"
+
+msgid "Switch account"
+msgstr "アカウントを切り替え"
 
 msgid "New"
 msgstr "新規"

@@ -3921,9 +3921,6 @@ msgstr "待定"
 msgid "Owner can change balance"
 msgstr "持有者可變更餘額"
 
-msgid "Firefly User"
-msgstr "Firefly 用戶"
-
 msgid "Next"
 msgstr "下一步"
 
@@ -4165,6 +4162,9 @@ msgstr "24小時交易量 · 市值"
 
 msgid "Connect"
 msgstr "連接"
+
+msgid "Switch account"
+msgstr "切換帳號"
 
 msgid "New"
 msgstr "新"

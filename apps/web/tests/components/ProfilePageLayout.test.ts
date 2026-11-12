@@ -37,9 +37,12 @@ vi.mock('next/navigation.js', () => ({
     },
 }));
 vi.mock('@dimensiondev/ui/Loading', () => ({ Loading: () => 'Loading profile' }));
-vi.mock('#/components/Profile/FireflyAccountInfo.js', () => ({ FireflyAccountInfo: () => 'Account header' }));
-// The banner reads persisted session stores this recovery suite does not set up.
-vi.mock('#/components/Profile/ProfileSourceTabs/index.js', () => ({ ProfileSourceTabs: () => 'Source tabs' }));
+vi.mock('#/components/Profile/ProfileTopBar.js', () => ({ ProfileTopBar: () => 'Account header' }));
+// The hero and switcher read persisted session stores this recovery suite does not set up.
+vi.mock('#/components/Profile/ProfileHero.js', () => ({ ProfileHero: () => 'Profile hero' }));
+vi.mock('#/components/Profile/ProfileSourceTabs/ProfileAccountSwitcher.js', () => ({
+    ProfileAccountSwitcher: () => null,
+}));
 vi.mock('#/components/Profile/ProfileInfoCard.js', () => ({
     ProfileInfoCard: () => useContext(ProfileContext).refreshedSocialProfile?.displayName,
 }));

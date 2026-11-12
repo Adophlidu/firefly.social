@@ -1,7 +1,7 @@
 'use client';
 
 import type { LoginFallbackSource, ProfilePageSource, RequestedLoginSource, SocialSource } from '@dimensiondev/enums';
-import type { FireflyIdentity, WalletProfile, WalletProfiles } from '@dimensiondev/types/firefly';
+import type { FireflyIdentity, WalletProfile } from '@dimensiondev/types/firefly';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { useQuery } from '@tanstack/react-query';
 import { notFound } from 'next/navigation.js';
@@ -9,9 +9,10 @@ import { memo, type ReactNode } from 'react';
 
 import { ErrorHandler } from '#/components/ErrorHandler.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
-import { FireflyAccountInfo } from '#/components/Profile/FireflyAccountInfo.js';
+import { ProfileHero } from '#/components/Profile/ProfileHero.js';
 import { ProfileInfoCard } from '#/components/Profile/ProfileInfoCard.js';
-import { ProfileSourceTabs } from '#/components/Profile/ProfileSourceTabs/index.js';
+import { ProfileAccountSwitcher } from '#/components/Profile/ProfileSourceTabs/ProfileAccountSwitcher.js';
+import { ProfileTopBar } from '#/components/Profile/ProfileTopBar.js';
 import { SuspendedAccountFallback } from '#/components/SuspendedAccountFallback.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { ProfileContextProvider } from '#/contexts/ProfileContext.js';
@@ -24,22 +25,27 @@ import type { ProfilePageData } from '#/providers/firefly/metadata/getProfilePag
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface ProfileHeaderProps {
+    source: ProfilePageSource;
     identity: FireflyIdentity;
     identityFromUrl: FireflyIdentity;
-    relatedProfile: WalletProfiles;
     walletProfile?: WalletProfile | null;
 }
 
 const ProfileHeader = memo(function ProfileHeader({
+    source,
     identity,
     identityFromUrl,
-    relatedProfile,
     walletProfile,
 }: ProfileHeaderProps) {
     return (
         <>
-            <FireflyAccountInfo relatedProfile={relatedProfile} identity={identity} walletProfile={walletProfile} />
-            <ProfileSourceTabs identity={identity} identityFromUrl={identityFromUrl} />
+            <ProfileTopBar identity={identity} walletProfile={walletProfile} />
+            <ProfileHero
+                source={source}
+                identity={identity}
+                identityFromUrl={identityFromUrl}
+                walletProfile={walletProfile}
+            />
         </>
     );
 });
@@ -72,9 +78,9 @@ const ProfileScaffold = memo(function ProfileScaffold({
             enableProfileRefresh={enableProfileRefresh}
         >
             <ProfileHeader
+                source={source}
                 identity={pageData.identity}
                 identityFromUrl={pageData.identityFromUrl}
-                relatedProfile={pageData.relatedProfile}
                 walletProfile={pageData.walletProfile}
             />
             {state === 'loading' ? (
@@ -91,6 +97,12 @@ const ProfileScaffold = memo(function ProfileScaffold({
                         source={source}
                         walletProfile={pageData.walletProfile}
                         hasFireflyAccount={!!pageData.relatedProfile.account}
+                        accountSwitcher={
+                            <ProfileAccountSwitcher
+                                identity={pageData.identity}
+                                identityFromUrl={pageData.identityFromUrl}
+                            />
+                        }
                     />
                     {children}
                 </>

@@ -3921,9 +3921,6 @@ msgstr "미정"
 msgid "Owner can change balance"
 msgstr "소유자가 잔액을 변경할 수 있음"
 
-msgid "Firefly User"
-msgstr "Firefly 사용자"
-
 msgid "Next"
 msgstr "다음"
 
@@ -4165,6 +4162,9 @@ msgstr "거래량(24시간) · 시가총액"
 
 msgid "Connect"
 msgstr "연결"
+
+msgid "Switch account"
+msgstr "계정 전환"
 
 msgid "New"
 msgstr "새로 만들기"

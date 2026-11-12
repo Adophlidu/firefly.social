@@ -36,7 +36,7 @@ export function PredictionProfilesCard({ address }: PredictionProfilesCardProps)
             }}
         >
             {isLoading ? (
-                <div className="flex justify-evenly gap-3 rounded-xl bg-primaryBottom p-3">
+                <div className="flex justify-evenly gap-3 rounded-xl bg-bg p-3">
                     <div className="flex flex-1 items-center gap-2 text-main">
                         <Skeleton className="size-8 shrink-0 rounded-full" />
                         <div className="flex h-9 flex-1 flex-col justify-between">
@@ -55,7 +55,11 @@ export function PredictionProfilesCard({ address }: PredictionProfilesCardProps)
                 </div>
             ) : (
                 data?.result?.map((profile) => (
-                    <PredictionProfileCardUI key={`${profile.platform}-${profile.wallet}`} profile={profile} />
+                    <PredictionProfileCardUI
+                        key={`${profile.platform}-${profile.wallet}`}
+                        profile={profile}
+                        className="bg-bg"
+                    />
                 ))
             )}
         </div>

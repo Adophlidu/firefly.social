@@ -1,12 +1,14 @@
 'use client';
 
 import { ENABLED_FOLLOWING_LIST_SOURCES } from '@dimensiondev/constants/computed';
-import { FollowCategory, Source } from '@dimensiondev/enums';
-import { Avatar } from '@dimensiondev/ui/Avatar';
+import { FollowCategory } from '@dimensiondev/enums';
+import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
+import { LocationIcon } from '@dimensiondev/icons/LocationIcon';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
+import type { ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
@@ -18,110 +20,111 @@ import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
 import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
-import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { useRefreshedProfileInProfilePage } from '#/hooks/useRefreshedProfile.js';
-import { getLargeTwitterAvatar } from '#/providers/twitter/getLargeTwitterAvatar.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface InfoProps {
     profile: Profile;
+    accountSwitcher?: ReactNode;
 }
 
 export const PROFILE_ACTION_ID = 'profile-action';
 
+function formatWebsite(website: string) {
+    try {
+        const url = new URL(website.startsWith('http') ? website : `https://${website}`);
+        return { href: url.href, label: `${url.host}${url.pathname === '/' ? '' : url.pathname}` };
+    } catch {
+        return null;
+    }
+}
+
 export function SocialProfileInfo(props: InfoProps) {
     const { profile } = useRefreshedProfileInProfilePage(props.profile);
     const { source, followerCount = 0, followingCount = 0 } = profile;
-
-    const avatarSize = 40;
-    const avatarColumnWidth = avatarSize;
-
-    const avatarSrc =
-        source === Source.Twitter
-            ? getLargeTwitterAvatar(profile.pfp)
-            : profile.pfp || getStampAvatarByProfileId(profile.source, profile.profileId);
+    const website = profile.website ? formatWebsite(profile.website) : null;
+    const followLinkClassName = cn('gap-1 hover:underline', {
+        'pointer-events-none': !ENABLED_FOLLOWING_LIST_SOURCES.includes(source),
+    });
 
     return (
-        <div
-            className="grid gap-x-2.5 p-4"
-            style={{
-                gridTemplateColumns: `${avatarColumnWidth}px calc(100% - ${avatarColumnWidth}px - 0.75rem)`,
-            }}
-        >
-            <Avatar
-                src={avatarSrc}
-                alt="avatar"
-                size={avatarSize}
-                className={cn('size-10 rounded-full border', {
-                    'border-farcasterPrimary': profile.source === Source.Farcaster,
-                    'border-lensButton': profile.source === Source.Lens,
-                    'border-bskyPrimary': profile.source === Source.Bsky,
-                    'border-main': profile.source === Source.Twitter,
-                })}
-            />
-
-            <div className="relative flex w-full flex-col">
-                <div className="flex w-full flex-col">
-                    <div className="flex h-8 w-full items-start gap-2 md:-mb-2">
-                        <div className="flex h-8 min-w-0 flex-1 items-center gap-2 md:h-6">
-                            <TextOverflowTooltip content={profile.displayName} placement="top">
-                                <h1 className="min-w-0 truncate text-lg font-black not-italic leading-6 text-lightMain">
-                                    {!profile.displayName ? '-' : profile.displayName}
-                                </h1>
-                            </TextOverflowTooltip>
-                            <ProfileVerifyBadge className="flex shrink-0 items-center space-x-1" profile={profile} />
-                            <ProfileBadges
-                                surface={ProfileBadgeSurface.ProfilePage}
-                                target={{ type: 'profile', profile }}
-                                className="shrink-0"
-                            />
-                        </div>
-                        <div id={PROFILE_ACTION_ID} className="ml-auto flex items-center gap-2">
-                            <NoSSR>
-                                <ProfileAction profile={profile} />
-                            </NoSSR>
-                        </div>
+        <div className="flex w-full flex-col gap-2">
+            <div className="flex w-full items-start gap-3">
+                <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex h-[30px] min-w-0 items-center gap-1">
+                        <TextOverflowTooltip content={profile.displayName} placement="top">
+                            <h1 className="min-w-0 truncate text-xl font-bold leading-[30px] text-lightMain">
+                                {!profile.displayName ? '-' : profile.displayName}
+                            </h1>
+                        </TextOverflowTooltip>
+                        <ProfileVerifyBadge className="flex shrink-0 items-center space-x-1" profile={profile} />
+                        <ProfileBadges
+                            surface={ProfileBadgeSurface.ProfilePage}
+                            target={{ type: 'profile', profile }}
+                            className="shrink-0"
+                        />
+                        {props.accountSwitcher}
                     </div>
-                    <span className="text-medium text-secondary">@{getProfileDisplayHandle(profile)}</span>
+                    <span className="truncate text-xs leading-4 text-secondary">
+                        @{getProfileDisplayHandle(profile)}
+                    </span>
                 </div>
+                <div id={PROFILE_ACTION_ID} className="flex shrink-0 items-center gap-2">
+                    <NoSSR>
+                        <ProfileAction profile={profile} />
+                    </NoSSR>
+                </div>
+            </div>
 
+            {profile.bio ? (
                 <BioMarkup
-                    className="break-word text-medium max-md:line-clamp-2"
+                    className="break-word text-medium max-md:line-clamp-3"
                     source={profile.source}
                     profile={profile}
                 >
-                    {profile.bio ?? '-'}
+                    {profile.bio}
                 </BioMarkup>
+            ) : null}
 
-                <div className="flex gap-3 text-sm leading-[22px]">
-                    <Link
-                        href={getProfileUrl(profile, FollowCategory.Following)}
-                        className={cn('gap-1 hover:underline', {
-                            'pointer-events-none': !ENABLED_FOLLOWING_LIST_SOURCES.includes(source),
-                        })}
-                    >
-                        <data value={followingCount}>
-                            <span className="font-bold text-lightMain">{nFormatter(followingCount)} </span>
-                            <span className="text-secondary">
-                                <Trans>Following</Trans>
-                            </span>
-                        </data>
-                    </Link>
-
-                    <Link
-                        href={getProfileUrl(profile, FollowCategory.Followers)}
-                        className={cn('gap-1 hover:underline', {
-                            'pointer-events-none': !ENABLED_FOLLOWING_LIST_SOURCES.includes(source),
-                        })}
-                    >
-                        <data value={followerCount}>
-                            <span className="font-bold text-lightMain">{nFormatter(followerCount)} </span>
-                            <span className="text-secondary">
-                                <Plural value={followerCount} one="Follower" other="Followers" />
-                            </span>
-                        </data>
-                    </Link>
+            {profile.location || website ? (
+                <div className="flex min-w-0 flex-wrap gap-x-3 gap-y-1 text-xs leading-4 text-secondary">
+                    {profile.location ? (
+                        <span className="inline-flex min-w-0 items-center gap-1">
+                            <LocationIcon width={14} height={14} className="shrink-0" />
+                            <span className="truncate">{profile.location}</span>
+                        </span>
+                    ) : null}
+                    {website ? (
+                        <Link
+                            href={website.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-w-0 items-center gap-1 hover:underline"
+                        >
+                            <GlobeIcon width={14} height={14} className="shrink-0" />
+                            <span className="truncate">{website.label}</span>
+                        </Link>
+                    ) : null}
                 </div>
+            ) : null}
+
+            <div className="flex gap-3 text-sm leading-5">
+                <Link href={getProfileUrl(profile, FollowCategory.Following)} className={followLinkClassName}>
+                    <data value={followingCount}>
+                        <span className="font-bold text-lightMain">{nFormatter(followingCount)} </span>
+                        <span className="text-xs text-secondary">
+                            <Trans>Following</Trans>
+                        </span>
+                    </data>
+                </Link>
+                <Link href={getProfileUrl(profile, FollowCategory.Followers)} className={followLinkClassName}>
+                    <data value={followerCount}>
+                        <span className="font-bold text-lightMain">{nFormatter(followerCount)} </span>
+                        <span className="text-xs text-secondary">
+                            <Plural value={followerCount} one="Follower" other="Followers" />
+                        </span>
+                    </data>
+                </Link>
             </div>
             <Mutuals profile={profile} />
         </div>

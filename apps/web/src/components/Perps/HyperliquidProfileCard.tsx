@@ -34,7 +34,7 @@ export const HyperliquidProfileCard = memo<HyperliquidProfileCardProps>(function
     if (isLoading || !hasActivity) return null;
 
     return (
-        <div className="flex flex-col gap-3 rounded-xl bg-primaryBottom p-3 md:flex-row">
+        <div className="flex flex-col gap-3 rounded-xl bg-bg p-3 md:flex-row">
             <div className="flex min-w-0 flex-1 shrink-0 items-center gap-2 text-main">
                 <HypeliquidIcon width={32} height={32} className="shrink-0 text-[#00C2A8]" />
                 <div className="flex h-9 min-w-0 flex-1 flex-col items-start">

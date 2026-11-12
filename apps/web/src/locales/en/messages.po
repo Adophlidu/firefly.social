@@ -3943,9 +3943,6 @@ msgstr "TBD"
 msgid "Owner can change balance"
 msgstr "Owner can change balance"
 
-msgid "Firefly User"
-msgstr "Firefly User"
-
 msgid "Next"
 msgstr "Next"
 
@@ -4189,6 +4186,9 @@ msgstr "Volume(24h) · Market Cap"
 
 msgid "Connect"
 msgstr "Connect"
+
+msgid "Switch account"
+msgstr "Switch account"
 
 msgid "New"
 msgstr "New"
