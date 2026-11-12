@@ -6,12 +6,13 @@ import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { ChevronCircleDownIcon } from '@dimensiondev/icons/ChevronCircleDownIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
+import { centerTabInStrip } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { MenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
-import { Suspense, useMemo } from 'react';
+import { Suspense, useEffect, useMemo, useRef } from 'react';
 
 import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
 import { DiscoverFilter } from '#/components/HomeTab/DiscoverFilter.js';
@@ -111,6 +112,22 @@ export function HomeTabs({
     // there is nothing behind the bar, so translucency would only look muddy.
     const [sentinelRef, sentinelEntry] = useIntersectionObserver<HTMLDivElement>({ threshold: 0 });
     const isStuck = !!sentinelEntry && !sentinelEntry.isIntersecting;
+
+    // Keep the active pill in view when the row overflows (narrow phones, long locales).
+    const pillsRef = useRef<HTMLElement>(null);
+    useEffect(() => {
+        const container = pillsRef.current;
+        const pill = container?.querySelector<HTMLElement>('[aria-current="page"]');
+        if (!container || !pill) return;
+        centerTabInStrip(pill, container);
+        let cancelled = false;
+        void document.fonts?.ready.then(() => {
+            if (!cancelled) centerTabInStrip(pill, container);
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [currentTab, source]);
 
     return (
         <>
@@ -219,7 +236,10 @@ export function HomeTabs({
                 {!onlyFilter ? (
                     <div className="mb-2 mt-3 flex h-10 w-full items-center gap-3 px-4">
                         <nav
-                            className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto"
+                            ref={pillsRef}
+                            // pr-6 + the right-edge fade: a clipped pill reads as "more to scroll",
+                            // and at the end of the row the fade only covers the padding.
+                            className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)]"
                             aria-label="Tabs"
                         >
                             {types[currentTab].map((x) => {

@@ -51,10 +51,24 @@ export function useScrollArrows(ref: RefObject<HTMLElement | null>): ScrollArrow
         const element = ref.current;
         if (!element) return;
         update(element);
-        if (typeof ResizeObserver === 'undefined') return;
-        const observer = new ResizeObserver(() => update(element));
-        observer.observe(element);
-        return () => observer.disconnect();
+
+        // A web font swapping in widens the items without resizing the container, so the
+        // container's box alone misses it: watch the items and font loads too. Otherwise the
+        // right arrow stays hidden over a clipped last tab ("Farcaste", #11852).
+        const onFontsLoaded = () => update(element);
+        document.fonts?.addEventListener('loadingdone', onFontsLoaded);
+
+        let observer: ResizeObserver | undefined;
+        if (typeof ResizeObserver !== 'undefined') {
+            observer = new ResizeObserver(() => update(element));
+            observer.observe(element);
+            for (const child of Array.from(element.children)) observer.observe(child);
+        }
+
+        return () => {
+            document.fonts?.removeEventListener('loadingdone', onFontsLoaded);
+            observer?.disconnect();
+        };
     }, [ref, update]);
 
     const refresh = useCallback(() => {

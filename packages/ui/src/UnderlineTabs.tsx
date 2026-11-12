@@ -135,6 +135,21 @@ export function UnderlineTabs({
     );
 }
 
+/**
+ * Scrolls a horizontal strip so `tab` sits in the middle, clamped to the strip's ends. Scrolling
+ * the container (not scrollIntoView) never touches page scroll or outer scrollables.
+ */
+export function centerTabInStrip(tab: HTMLElement, container: HTMLElement) {
+    // Measured from the rects, so it does not depend on which ancestor is the offsetParent.
+    const offset = tab.getBoundingClientRect().left - container.getBoundingClientRect().left;
+    const targetLeft = container.scrollLeft + offset - (container.clientWidth - tab.clientWidth) / 2;
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+    const nextLeft = Math.max(0, Math.min(targetLeft, maxScroll));
+    if (Math.abs(container.scrollLeft - nextLeft) > 1) {
+        container.scrollTo({ left: nextLeft, behavior: 'smooth' });
+    }
+}
+
 export interface UnderlineTabClassNameOptions {
     /** `'data-state'` styles from the element's `data-state="active"`, as TabBarItem publishes it. */
     active: boolean | 'data-state';
@@ -192,19 +207,21 @@ export function UnderlineTab<E extends ElementType = 'button'>({
 
     useEffect(() => {
         // Navigation remounts the strip at scrollLeft 0 and controlled tabs change without
-        // a click, so center the active tab whenever it becomes active. Scrolling the
-        // container (not scrollIntoView) never touches page scroll or outer scrollables.
+        // a click, so center the active tab whenever it becomes active.
         if (!active) return;
         const tab = innerRef.current;
         const container = tab?.closest('nav');
         if (!tab || !container) return;
 
-        const targetLeft = tab.offsetLeft - (container.clientWidth - tab.clientWidth) / 2;
-        const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
-        const nextLeft = Math.max(0, Math.min(targetLeft, maxScroll));
-        if (Math.abs(container.scrollLeft - nextLeft) > 1) {
-            container.scrollTo({ left: nextLeft, behavior: 'smooth' });
-        }
+        centerTabInStrip(tab, container);
+        // A web font loading late widens the tabs and moves the active one off-centre, or off-screen.
+        let cancelled = false;
+        void document.fonts?.ready.then(() => {
+            if (!cancelled) centerTabInStrip(tab, container);
+        });
+        return () => {
+            cancelled = true;
+        };
     }, [active]);
 
     return (
