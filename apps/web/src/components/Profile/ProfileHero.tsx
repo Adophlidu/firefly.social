@@ -65,6 +65,16 @@ export function ProfileHero({
             >
                 {source === Source.Firefly ? (
                     <Image src={FIREFLY_BANNER} alt="" fill priority sizes="624px" className="object-cover" />
+                ) : avatar && !(source === Source.Wallet && isDanger) ? (
+                    // The blurred avatar backdrop of the previous profile header; the platform color shows while it loads.
+                    // A small source is enough under the blur; scale-125 hides the blur's soft edges.
+                    <Image
+                        src={avatar}
+                        alt=""
+                        fill
+                        sizes="160px"
+                        className="scale-125 transform-gpu object-cover blur-md"
+                    />
                 ) : null}
             </div>
             <div className="flex items-end justify-between gap-4 px-6">

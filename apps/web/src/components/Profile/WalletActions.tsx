@@ -11,20 +11,15 @@ import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';
 
-import { AskChatButton } from '#/components/AskChatButton.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { WatchButton } from '#/components/Profile/WatchButton.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';
 import { openWindow } from '#/helpers/openWindow.js';
-import { walletToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
-/**
- * The wallet's primary action; the More menu lives in the title bar (ProfileTopBar).
- * `compact` keeps only the primary button, for the sticky title bar.
- */
-export function WalletActions({ profile, compact = false }: { profile: WalletProfile; compact?: boolean }) {
+/** The wallet's primary action; Ask Firefly AI and the More menu live in the title bar (ProfileTopBar). */
+export function WalletActions({ profile }: { profile: WalletProfile }) {
     const isMyWallets = useIsMyRelatedProfile(Source.Wallet, profile.address);
     const isMedium = useIsMedium();
 
@@ -75,14 +70,6 @@ export function WalletActions({ profile, compact = false }: { profile: WalletPro
                 ens={profile.primary_ens ?? undefined}
                 variant={isMedium ? 'text' : 'icon'}
             />
-            {compact ? null : (
-                <AskChatButton
-                    kind="wallet"
-                    getTool={() => walletToChatClientTool(profile.address)}
-                    className="mr-1"
-                    buttonClassName="bg-primaryBottom dark:bg-white dark:bg-opacity-[0.08]"
-                />
-            )}
         </NoSSR>
     );
 }

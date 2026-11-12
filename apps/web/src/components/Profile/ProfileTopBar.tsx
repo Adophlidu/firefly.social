@@ -14,6 +14,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type ReactNode, useContext, useEffect, useMemo } from 'react';
 
+import { AskChatButton } from '#/components/AskChatButton.js';
 import { DETAIL_HEADER_ACTION_CLASS_NAME, DetailHeader } from '#/components/DetailHeader.js';
 import { Link } from '#/components/Link.js';
 import { ProfileAction } from '#/components/Profile/ProfileAction.js';
@@ -28,6 +29,7 @@ import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
+import { canAskChatAboutProfile, profileToChatClientTool, walletToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 
@@ -89,7 +91,7 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
     const profileAction =
         identity.source === Source.Wallet && walletProfile ? (
             getAddressType(identity.id) === NetworkType.Ethereum ? (
-                <WalletActions profile={walletProfile} compact />
+                <WalletActions profile={walletProfile} />
             ) : null
         ) : socialProfile ? (
             <ProfileAction profile={socialProfile} compact />
@@ -131,6 +133,19 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
                         </>
                     ) : socialProfile || walletProfile ? (
                         <>
+                            {socialProfile && canAskChatAboutProfile(socialProfile) ? (
+                                <AskChatButton
+                                    kind="profile"
+                                    getTool={() => profileToChatClientTool(socialProfile)}
+                                    buttonClassName={GHOST_ACTION_CLASS_NAME}
+                                />
+                            ) : walletProfile && !walletProfile.hacked ? (
+                                <AskChatButton
+                                    kind="wallet"
+                                    getTool={() => walletToChatClientTool(walletProfile.address)}
+                                    buttonClassName={GHOST_ACTION_CLASS_NAME}
+                                />
+                            ) : null}
                             <TipsButton identity={identity} profiles={profiles} handle={handle} />
                             {/* The platform's own menu (FW-8362: mute / report / copy link / search in profile). */}
                             {socialProfile ? (
