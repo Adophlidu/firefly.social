@@ -9,6 +9,7 @@ export async function createProxyImageResponse(url: string) {
         headers: {
             'Content-Type': response.headers.get('content-type') || 'application/octet-stream',
             'Cache-Control': response.headers.get('cache-control') || CACHE_AGE_INDEFINITE_ON_DISK,
+            'X-Robots-Tag': 'noindex',
         },
     });
 }

@@ -15,10 +15,13 @@ export const metadata: Metadata = {
     icons: {
         icon: '/about/firefly.svg',
     },
+    alternates: {
+        canonical: 'https://firefly.social/about',
+    },
     openGraph: {
         title: 'Firefly ✨ The everything app for Web3 natives',
         description: 'Firefly is a social app for exploring what\u2019s happening onchain.',
-        url: 'https://firefly.social',
+        url: 'https://firefly.social/about',
         type: 'website',
         locale: 'en-US',
         siteName: 'Firefly',

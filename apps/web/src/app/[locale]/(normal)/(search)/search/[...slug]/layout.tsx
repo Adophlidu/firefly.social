@@ -51,14 +51,16 @@ type Props = LayoutProps<{ slug: string[] }>;
 export async function generateMetadata(props: Props) {
     const { slug } = await props.params;
 
-    if (!checkSlug(slug)) {
-        return createSiteMetadata('/search', {
-            title: await createPageTitleSSR(msg`Search`),
-        });
-    }
+    // Search results are query-driven and thin for Google (GSC Soft 404). Always
+    // noindex and collapse every typed path onto a single /search canonical.
+    // Layouts cannot read `?q=` — path-level robots covers those variants.
+    const title = checkSlug(slug)
+        ? await createPageTitleSSR(resolveSearchTypeTitle(last(slug) as SearchType))
+        : await createPageTitleSSR(msg`Search`);
 
-    return createSiteMetadata(`/search/${slug.join('/')}`, {
-        title: await createPageTitleSSR(resolveSearchTypeTitle(last(slug) as SearchType)),
+    return createSiteMetadata('/search', {
+        title,
+        robots: { index: false, follow: false },
     });
 }
 

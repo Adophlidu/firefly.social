@@ -472,12 +472,18 @@ export const GET = compose(withRequestErrorHandler(), async (request: NextReques
 
     const sharerHandle = await getSharerHandle(request.nextUrl.searchParams.get('sid'));
 
-    return new ImageResponse(await PostOpenGraphImage({ post, sharerHandle }), {
-        width: 1200,
-        height: 630,
-        headers: {
-            'Cache-Control': CACHE_AGE_INDEFINITE_ON_DISK,
-        },
-        fonts: await getSatoriFonts(OG_FONT_FAMILY),
-    });
+    try {
+        return new ImageResponse(await PostOpenGraphImage({ post, sharerHandle }), {
+            width: 1200,
+            height: 630,
+            headers: {
+                'Cache-Control': CACHE_AGE_INDEFINITE_ON_DISK,
+                'X-Robots-Tag': 'noindex',
+            },
+            fonts: await getSatoriFonts(OG_FONT_FAMILY),
+        });
+    } catch {
+        // Satori/font/media failures used to surface as GSC 5xx; share cards keep a fallback.
+        return createProxyImageResponse(getDefaultOgImageUrl());
+    }
 });

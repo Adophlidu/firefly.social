@@ -287,15 +287,21 @@ async function createProfileOpenGraphImageResponse({
 }: ProfileOpenGraphImageProps & {
     debug?: boolean;
 }) {
-    return new ImageResponse(await ProfileOpenGraphImage(props), {
-        width: 1200,
-        height: 630,
-        debug,
-        fonts: await getSatoriFonts(getFontPreferences(props.displayName)),
-        headers: {
-            'Cache-Control': CACHE_AGE_INDEFINITE_ON_DISK,
-        },
-    });
+    try {
+        return new ImageResponse(await ProfileOpenGraphImage(props), {
+            width: 1200,
+            height: 630,
+            debug,
+            fonts: await getSatoriFonts(getFontPreferences(props.displayName)),
+            headers: {
+                'Cache-Control': CACHE_AGE_INDEFINITE_ON_DISK,
+                'X-Robots-Tag': 'noindex',
+            },
+        });
+    } catch {
+        // Satori/font/avatar failures used to surface as GSC 5xx; share cards keep a fallback.
+        return createProxyImageResponse(getDefaultOgImageUrl());
+    }
 }
 
 const ParamsSchema = z.object({

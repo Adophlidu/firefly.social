@@ -87,7 +87,7 @@ describe('profile routes — Lens custom namespace', () => {
     test('keeps the public URL on the /feed redirect', () => {
         const response = handleProfileRoutes(request(`/profile/lens/foo/feed?${query}`), next);
 
-        expect(response?.status).toBe(302);
+        expect(response?.status).toBe(301);
         expect(response?.headers.get('location')).toBe(`https://firefly.social/profile/lens/foo?${query}`);
     });
 

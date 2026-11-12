@@ -79,7 +79,7 @@ export function handleProfileRoutes(request: NextRequest, next: () => NextRespon
             source: resolveProfileSourceInURL(parsedProfileUrl.source),
             id: parsedProfileUrl.id,
         });
-        return NextResponse.redirect(destination, { status: 302 });
+        return NextResponse.redirect(destination, { status: 301 });
     }
 
     if (
