@@ -13,7 +13,6 @@ import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { t } from '@lingui/core/macro';
-import { first } from 'lodash-es';
 import { usePathname } from 'next/navigation.js';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -23,6 +22,7 @@ import { SearchRecommendation } from '#/components/Search/SearchRecommendation.j
 import { IS_FIREFOX } from '#/constants/browser.js';
 import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
+import { resolveNavigatorTitle } from '#/helpers/resolveNavigatorTitle.js';
 import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';
 import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
@@ -41,7 +41,7 @@ const changeBodyOverflow = (overflow: 'auto' | 'hidden') => {
 };
 
 function getNavigatorTitle() {
-    return first(document.title.split(' '));
+    return resolveNavigatorTitle(document.title);
 }
 
 export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
@@ -187,7 +187,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                             {isHomePage && isLogin ? (
                                 <HomeTabs onlyFilter buttonClass="!mx-auto" containerClass="justify-center h-[54px]" />
                             ) : profiles.length && title ? (
-                                <span className="text-[18px] font-bold leading-6">{title}</span>
+                                <span className="min-w-0 truncate text-[18px] font-bold leading-6">{title}</span>
                             ) : (
                                 <FireflyIcon
                                     className={cn('relative', {
