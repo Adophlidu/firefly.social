@@ -6,6 +6,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'framer-motion';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
@@ -86,6 +87,9 @@ export const LikeButtonUI = memo<LikeButtonUIProps>(function LikeButtonUI({
                 className,
             )}
             disabled={isDisabled}
+            // Toggle button: the label stays "Like" and aria-pressed carries the state.
+            aria-label={t`Like`}
+            aria-pressed={isLiked}
             id={buttonId}
             onClick={() => {
                 if (isDisabled) return;

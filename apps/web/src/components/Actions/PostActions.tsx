@@ -76,8 +76,15 @@ export const PostActions = memo<PostActionsProps>(function PostActions({
             )}
             {...rest}
         >
-            <ClickableArea className="flex justify-between">
-                <div className="flex -translate-x-1.5 items-center space-x-2">
+            {/* Phones: the two groups dissolve so every action gets an equal share of the row, and each
+                28px button gets an invisible 44px touch target (#11852 section 4). */}
+            <ClickableArea
+                className={cn(
+                    'flex justify-between',
+                    "max-md:[&_button]:relative max-md:[&_button]:after:absolute max-md:[&_button]:after:-inset-2 max-md:[&_button]:after:content-['']",
+                )}
+            >
+                <div className="flex -translate-x-1.5 items-center space-x-2 max-md:contents">
                     {actionsMask?.comment ? null : (
                         <Comment
                             post={post}
@@ -97,7 +104,7 @@ export const PostActions = memo<PostActionsProps>(function PostActions({
                     )}
                     <Like isComment={isComment} post={post} disabled={disabled} hiddenCount={!showLikeCount} />
                 </div>
-                <div className="flex translate-x-1.5 items-center space-x-2">
+                <div className="flex translate-x-1.5 items-center space-x-2 max-md:contents">
                     {post.source !== Source.Farcaster && post.canAct && !actionsMask?.collect ? (
                         <Collect
                             post={post}
