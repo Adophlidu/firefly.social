@@ -8,8 +8,7 @@ import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { buildDownloadAppLink } from '#/helpers/downloadAppLink.js';
 import type { SignedOutPromoPage } from '#/helpers/resolveSignedOutPromo.js';
 import { buildSignupPath } from '#/helpers/signupNextPath.js';
-import { useIsLogin } from '#/hooks/useIsLogin.js';
-import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useIsSignedIn } from '#/hooks/useIsSignedIn.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
 import {
     captureSignupBannerClickEvent,
@@ -32,9 +31,7 @@ interface SignedOutSignupBannerProps {
  * REVEAL_AFTER_PX into the page, then animates in and stays for the rest of the visit.
  */
 export const SignedOutSignupBanner = memo(function SignedOutSignupBanner({ page, source }: SignedOutSignupBannerProps) {
-    const isLogin = useIsLogin();
-    const isLoginFirefly = useIsLoginFirefly();
-    const state = useSignedInSlotState(isLogin || isLoginFirefly);
+    const state = useSignedInSlotState(useIsSignedIn());
     const dockRef = useRef<HTMLDivElement>(null);
     const exposedRef = useRef(false);
     const [revealed, setRevealed] = useState(false);

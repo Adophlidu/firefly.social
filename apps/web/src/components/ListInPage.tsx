@@ -13,6 +13,7 @@ import type { StateSnapshot } from 'react-virtuoso';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useIsSignedIn } from '#/hooks/useIsSignedIn.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export interface ListInPageProps<T = unknown, C = unknown> extends Omit<
@@ -55,7 +56,10 @@ export function ListInPage<T = unknown, C = unknown>({
 
     const { virtuosoState, setVirtuosoState } = useGlobalState();
     const currentSocialSource = narrowToSocialSource(source);
-    const isLogin = useIsLogin(isNotSocialSource ? undefined : currentSocialSource);
+    const isLoginSocial = useIsLogin(currentSocialSource);
+    // Firefly-backed lists only need a Firefly session (email users may have no social profile).
+    const isSignedIn = useIsSignedIn();
+    const isLogin = isNotSocialSource ? isSignedIn : isLoginSocial;
 
     const listKey = VirtualListProps?.listKey;
 

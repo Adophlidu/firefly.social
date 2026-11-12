@@ -6,9 +6,10 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { ProfileRightSidebar } from '#/components/ProfileRightSidebar/ProfileRightSidebar.js';
 
-const state = vi.hoisted(() => ({ isLogin: false, profilesReady: true }));
+const state = vi.hoisted(() => ({ isLogin: false, isLoginFirefly: false, profilesReady: true }));
 
 vi.mock('#/hooks/useIsLogin.js', () => ({ useIsLogin: () => state.isLogin }));
+vi.mock('#/hooks/useIsLoginFirefly.js', () => ({ useIsLoginFirefly: () => state.isLoginFirefly }));
 vi.mock('#/hooks/usePersistedProfilesReady.js', () => ({
     usePersistedProfilesReady: () => state.profilesReady,
 }));
@@ -30,6 +31,7 @@ vi.mock('#/components/ProfileRightSidebar/SignedOutLoginCard.js', () => ({
 describe('ProfileRightSidebar', () => {
     beforeEach(() => {
         state.isLogin = false;
+        state.isLoginFirefly = false;
         state.profilesReady = true;
     });
 
@@ -46,6 +48,13 @@ describe('ProfileRightSidebar', () => {
     test('shows the default aside to a signed-in user', () => {
         state.isLogin = true;
         const { queryByTestId } = render(<ProfileRightSidebar />);
+        expect(queryByTestId('default-aside')).not.toBeNull();
+        expect(queryByTestId('login-card')).toBeNull();
+    });
+
+    test('treats a Firefly session without a social profile as signed in', () => {
+        state.isLoginFirefly = true;
+        const { queryByTestId } = render(<ProfileRightSidebar withDefaultContent />);
         expect(queryByTestId('default-aside')).not.toBeNull();
         expect(queryByTestId('login-card')).toBeNull();
     });

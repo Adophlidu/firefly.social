@@ -5,7 +5,7 @@ import { memo, type ReactNode } from 'react';
 import { AsideAdvertisement } from '#/components/AsideAdvertisement.js';
 import { DefaultRightSidebarContent } from '#/components/DefaultRightSidebarContent.js';
 import { SignedOutLoginCard } from '#/components/ProfileRightSidebar/SignedOutLoginCard.js';
-import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useIsSignedIn } from '#/hooks/useIsSignedIn.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
 
 interface Props {
@@ -37,7 +37,7 @@ export const ProfileRightSidebar = memo(function ProfileRightSidebar({
     withDefaultContent,
     enabled = true,
 }: Props) {
-    const state = useSignedInSlotState(useIsLogin());
+    const state = useSignedInSlotState(useIsSignedIn());
 
     if (withDefaultContent) {
         // Everyone keeps the default aside at one spot in the tree, so it never remounts as the

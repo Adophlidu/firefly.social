@@ -16,12 +16,13 @@ import { SuggestedChannels } from '#/components/SuggestedChannels/SuggestedChann
 import { SuggestedFollows } from '#/components/SuggestedFollows/SuggestedFollows.js';
 import { resolveSignedOutPromo } from '#/helpers/resolveSignedOutPromo.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useIsSignedIn } from '#/hooks/useIsSignedIn.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
 
 export function EventLayoutBody({ children }: { children: ReactNode }) {
     const agent = useAgent();
     const isLogin = useIsLogin();
-    const session = useSignedInSlotState(isLogin);
+    const session = useSignedInSlotState(useIsSignedIn());
     const promo = resolveSignedOutPromo(stripLocalePathname(usePathname()));
     const showLoginCard = !!promo?.loginCard && session !== 'signed-in';
 

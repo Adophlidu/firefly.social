@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation.js';
 import { memo } from 'react';
 
 import { buildDownloadAppLink } from '#/helpers/downloadAppLink.js';
-import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useIsSignedIn } from '#/hooks/useIsSignedIn.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
 
 /**
@@ -16,7 +16,7 @@ import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
  * download deep-links back to it. It stays up until the visitor signs in.
  */
 export const SignedOutGetAppCard = memo(function SignedOutGetAppCard() {
-    const state = useSignedInSlotState(useIsLogin());
+    const state = useSignedInSlotState(useIsSignedIn());
     const pathname = stripLocalePathname(usePathname());
 
     if (state !== 'signed-out') return null;
