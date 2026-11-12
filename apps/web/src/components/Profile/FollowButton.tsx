@@ -135,6 +135,8 @@ export const FollowButton = memo(function FollowButton({
             profile={profile}
             className={cn(
                 'flex h-8 items-center justify-center rounded-lg text-medium font-semibold transition-all',
+                // 32px tall to the eye, 44px to a thumb.
+                "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']",
                 variantClassName,
                 {
                     'bg-main text-primaryBottom hover:opacity-80': buttonState === State.Follow,

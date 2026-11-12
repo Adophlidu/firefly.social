@@ -129,8 +129,9 @@ export const ProfileInList = memo<ProfileInListProps>(function ProfileInList({
                         <FollowButton
                             profile={profile}
                             watching={watchingFollowStatus}
-                            variant={isMedium ? 'icon' : 'text'}
-                            className={isMedium ? 'w-[50px] max-w-[50px]' : 'w-auto !min-w-0'}
+                            // A labelled button on phones too: an icon alone does not say follow vs following (#11852 section 8).
+                            variant="text"
+                            className={isMedium ? '!min-w-[84px] px-3' : 'w-auto !min-w-0'}
                         />
                     ) : null}
                 </div>

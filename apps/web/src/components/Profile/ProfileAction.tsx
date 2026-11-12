@@ -62,9 +62,9 @@ export const ProfileAction = memo(function ProfileAction({
         return (
             <FollowButton
                 profile={profile}
-                variant={isMedium ? 'text' : 'icon'}
+                variant="text"
                 autoQueryMuted={profile.source !== Source.Twitter}
-                className="z-1 max-md:!w-[50px] max-md:!min-w-[50px] max-md:!max-w-[50px]"
+                className="z-1 max-md:!min-w-[88px] max-md:px-4"
                 followButtonClassName={socialThemeClassName}
                 followingButtonClassName={cn({
                     '!text-farcasterPrimary': profile.source === Source.Farcaster,
@@ -76,7 +76,7 @@ export const ProfileAction = memo(function ProfileAction({
     }, [isEditableProfile, isMedium, isRelatedProfile, profile]);
 
     if (isRefreshing) {
-        return <Skeleton className="h-8 w-28 rounded-lg max-md:w-[50px]" />;
+        return <Skeleton className="h-8 w-28 rounded-lg max-md:w-[88px]" />;
     }
 
     return (
