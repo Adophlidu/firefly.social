@@ -10,7 +10,8 @@ import { NotificationCategory, NotificationTab, NotificationType, ScrollListKey,
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
-import { memo, useEffect, useMemo } from 'react';
+import { Trans } from '@lingui/react/macro';
+import { memo, type ReactNode, useEffect, useMemo } from 'react';
 
 import { getNotificationItemContent } from '#/app/[locale]/(normal)/(tabs)/notifications/[source]/pages/getNotificationItemContent.js';
 import { updateNotificationReadStatus } from '#/app/[locale]/(normal)/(tabs)/notifications/[source]/pages/updateNotificationReadStatus.js';
@@ -64,6 +65,26 @@ const TAB_PROTOCOL_SOURCE: Partial<Record<MergedNotificationTab, SocialSource>> 
 const QUALITY_FILTER_FLAG_TAB: Partial<Record<MergedNotificationTab, NotificationTab>> = {
     [NotificationTab.Lens]: NotificationTab.All,
 };
+
+/** What each tab says when it has nothing yet, instead of the generic "no data" line (#11829 M17). */
+function resolveEmptyMessage(tab: MergedNotificationTab): ReactNode {
+    switch (tab) {
+        case NotificationTab.All:
+            return <Trans>No notifications yet</Trans>;
+        case NotificationTab.Me:
+            return <Trans>No mentions yet</Trans>;
+        case NotificationTab.Reactions:
+            return <Trans>No reactions yet</Trans>;
+        case NotificationTab.Firefly:
+            return <Trans>No Firefly updates yet</Trans>;
+        case NotificationTab.Trades:
+            return <Trans>No trades yet</Trans>;
+        case NotificationTab.Lens:
+            return <Trans>No Lens notifications yet</Trans>;
+        case NotificationTab.Farcaster:
+            return <Trans>No Farcaster notifications yet</Trans>;
+    }
+}
 
 export const FireflyNotifications = memo<FireflyNotificationsProps>(function FireflyNotifications({ tab }) {
     const allProfiles = useCurrentProfilesAll();
@@ -162,6 +183,7 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
             key={tab}
             queryResult={queryResult}
             loginRequired
+            NoResultsFallbackProps={{ message: resolveEmptyMessage(tab) }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Notification}:${tab}`,
                 computeItemKey: (index, notification) => `${notification.notificationId}-${index}`,

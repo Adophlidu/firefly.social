@@ -3746,6 +3746,9 @@ msgstr "Didn't follow instructions"
 msgid "Failed to un-bookmark post."
 msgstr "Failed to un-bookmark post."
 
+msgid "No notifications yet"
+msgstr "No notifications yet"
+
 msgid "Channel"
 msgstr "Channel"
 
@@ -5272,6 +5275,9 @@ msgstr "Resend"
 msgid "Schedule Post"
 msgstr "Schedule Post"
 
+msgid "No Lens notifications yet"
+msgstr "No Lens notifications yet"
+
 msgid "Download"
 msgstr "Download"
 
@@ -5429,6 +5435,9 @@ msgstr "Wallet Balance"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "Saved on {0}"
+
+msgid "No Farcaster notifications yet"
+msgstr "No Farcaster notifications yet"
 
 msgid "Back to chat"
 msgstr "Back to chat"
@@ -5627,6 +5636,9 @@ msgstr "BTC Hashrate"
 
 msgid "Address removed on Farcaster"
 msgstr "Address removed on Farcaster"
+
+msgid "No Firefly updates yet"
+msgstr "No Firefly updates yet"
 
 msgid "Failed to switch wallet. Please try again"
 msgstr "Failed to switch wallet. Please try again"
@@ -6499,6 +6511,9 @@ msgstr "Close Long"
 
 msgid "Short"
 msgstr "Short"
+
+msgid "No mentions yet"
+msgstr "No mentions yet"
 
 msgid "Final review"
 msgstr "Final review"
@@ -8453,6 +8468,9 @@ msgstr "OK"
 
 msgid "Final price"
 msgstr "Final price"
+
+msgid "No reactions yet"
+msgstr "No reactions yet"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

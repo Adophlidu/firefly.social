@@ -74,7 +74,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                 ) : (
                     <NoResultsFallback
                         message={<SearchNoResultsMessage keyword={searchKeyword} />}
-                        description={<SearchNoResultsDescription />}
+                        description={<SearchNoResultsDescription keyword={searchKeyword} />}
                     />
                 )
             ) : null}
@@ -93,7 +93,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                 ) : (
                     <NoResultsFallback
                         message={<SearchNoResultsMessage keyword={searchKeyword} />}
-                        description={<SearchNoResultsDescription />}
+                        description={<SearchNoResultsDescription keyword={searchKeyword} />}
                     />
                 )
             ) : null}
@@ -112,7 +112,7 @@ export const SearchTokenResults = memo<SearchTokenResultsProps>(function SearchT
                 ) : (
                     <NoResultsFallback
                         message={<SearchNoResultsMessage keyword={searchKeyword} />}
-                        description={<SearchNoResultsDescription />}
+                        description={<SearchNoResultsDescription keyword={searchKeyword} />}
                     />
                 )
             ) : null}

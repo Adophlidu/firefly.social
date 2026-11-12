@@ -3726,6 +3726,9 @@ msgstr "指示に従っていない"
 msgid "Failed to un-bookmark post."
 msgstr "投稿のブックマーク解除に失敗しました。"
 
+msgid "No notifications yet"
+msgstr "まだ通知はありません"
+
 msgid "Channel"
 msgstr "チャンネル"
 
@@ -5242,6 +5245,9 @@ msgstr "再送信"
 msgid "Schedule Post"
 msgstr "投稿を予約"
 
+msgid "No Lens notifications yet"
+msgstr "まだ Lens の通知はありません"
+
 msgid "Download"
 msgstr "ダウンロード"
 
@@ -5399,6 +5405,9 @@ msgstr "ウォレット残高"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "{0} に保存"
+
+msgid "No Farcaster notifications yet"
+msgstr "まだ Farcaster の通知はありません"
 
 msgid "Back to chat"
 msgstr "チャットに戻る"
@@ -5595,6 +5604,9 @@ msgstr "BTC ハッシュレート"
 
 msgid "Address removed on Farcaster"
 msgstr "Farcaster でアドレスが削除されました"
+
+msgid "No Firefly updates yet"
+msgstr "まだ Firefly からのお知らせはありません"
 
 msgid "Failed to switch wallet. Please try again"
 msgstr "ウォレットの切り替えに失敗しました。もう一度お試しください"
@@ -6461,6 +6473,9 @@ msgstr "ロングを決済"
 
 msgid "Short"
 msgstr "ショート"
+
+msgid "No mentions yet"
+msgstr "まだメンションはありません"
 
 msgid "Final review"
 msgstr "最終レビュー"
@@ -8410,6 +8425,9 @@ msgstr "OK"
 
 msgid "Final price"
 msgstr "最終価格"
+
+msgid "No reactions yet"
+msgstr "まだリアクションはありません"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

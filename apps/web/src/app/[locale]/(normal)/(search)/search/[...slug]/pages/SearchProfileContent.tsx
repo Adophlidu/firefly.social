@@ -155,7 +155,7 @@ export function SearchProfileContent() {
             }}
             NoResultsFallbackProps={{
                 message: <SearchNoResultsMessage keyword={searchKeyword} />,
-                description: <SearchNoResultsDescription />,
+                description: <SearchNoResultsDescription keyword={searchKeyword} />,
             }}
         />
     );

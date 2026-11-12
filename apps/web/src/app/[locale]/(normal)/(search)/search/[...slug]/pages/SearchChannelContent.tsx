@@ -86,7 +86,7 @@ export function SearchChannelContent() {
                 }}
                 NoResultsFallbackProps={{
                     message: <SearchNoResultsMessage keyword={searchKeyword} />,
-                    description: <SearchNoResultsDescription />,
+                    description: <SearchNoResultsDescription keyword={searchKeyword} />,
                 }}
             />
         </>

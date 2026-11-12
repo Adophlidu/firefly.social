@@ -100,7 +100,7 @@ export const SearchTokenContent = memo(function SearchTokenContent() {
         return (
             <NoResultsFallback
                 message={<SearchNoResultsMessage keyword={searchKeyword} />}
-                description={<SearchNoResultsDescription />}
+                description={<SearchNoResultsDescription keyword={searchKeyword} />}
             />
         );
     }

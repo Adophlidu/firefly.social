@@ -3747,6 +3747,9 @@ msgstr "No siguió las instrucciones"
 msgid "Failed to un-bookmark post."
 msgstr "No se pudo desmarcar la publicación como favorita."
 
+msgid "No notifications yet"
+msgstr "Aún no hay notificaciones"
+
 msgid "Channel"
 msgstr "Canal"
 
@@ -5273,6 +5276,9 @@ msgstr "Reenviar"
 msgid "Schedule Post"
 msgstr "Programar Publicación"
 
+msgid "No Lens notifications yet"
+msgstr "Aún no hay notificaciones de Lens"
+
 msgid "Download"
 msgstr "Descargar"
 
@@ -5430,6 +5436,9 @@ msgstr "Saldo de wallet"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "Guardado el {0}"
+
+msgid "No Farcaster notifications yet"
+msgstr "Aún no hay notificaciones de Farcaster"
 
 msgid "Back to chat"
 msgstr "Volver al chat"
@@ -5628,6 +5637,9 @@ msgstr "Tasa de hash de BTC"
 
 msgid "Address removed on Farcaster"
 msgstr "Dirección eliminada en Farcaster"
+
+msgid "No Firefly updates yet"
+msgstr "Aún no hay novedades de Firefly"
 
 msgid "Failed to switch wallet. Please try again"
 msgstr "No se pudo cambiar el monedero. Por favor, inténtelo de nuevo."
@@ -6500,6 +6512,9 @@ msgstr "Cerrar Long"
 
 msgid "Short"
 msgstr "Short"
+
+msgid "No mentions yet"
+msgstr "Aún no hay menciones"
 
 msgid "Final review"
 msgstr "Revisión final"
@@ -8454,6 +8469,9 @@ msgstr "Aceptar"
 
 msgid "Final price"
 msgstr "Precio final"
+
+msgid "No reactions yet"
+msgstr "Aún no hay reacciones"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

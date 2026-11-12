@@ -3726,6 +3726,9 @@ msgstr "未按说明执行"
 msgid "Failed to un-bookmark post."
 msgstr "取消收藏帖子失败。"
 
+msgid "No notifications yet"
+msgstr "暂无通知"
+
 msgid "Channel"
 msgstr "圈子"
 
@@ -5242,6 +5245,9 @@ msgstr "重新发布"
 msgid "Schedule Post"
 msgstr "定时帖"
 
+msgid "No Lens notifications yet"
+msgstr "暂无 Lens 通知"
+
 msgid "Download"
 msgstr "下载"
 
@@ -5399,6 +5405,9 @@ msgstr "钱包余额"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "已保存在 {0}"
+
+msgid "No Farcaster notifications yet"
+msgstr "暂无 Farcaster 通知"
 
 msgid "Back to chat"
 msgstr "返回对话"
@@ -5595,6 +5604,9 @@ msgstr "BTC 算力"
 
 msgid "Address removed on Farcaster"
 msgstr "已移除地址"
+
+msgid "No Firefly updates yet"
+msgstr "暂无 Firefly 动态"
 
 msgid "Failed to switch wallet. Please try again"
 msgstr "切换钱包失败，请重试"
@@ -6461,6 +6473,9 @@ msgstr "平多"
 
 msgid "Short"
 msgstr "做空"
+
+msgid "No mentions yet"
+msgstr "暂无提及"
 
 msgid "Final review"
 msgstr "最终审核"
@@ -8410,6 +8425,9 @@ msgstr "确定"
 
 msgid "Final price"
 msgstr "最终价格"
+
+msgid "No reactions yet"
+msgstr "暂无互动"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

@@ -3726,6 +3726,9 @@ msgstr "지시를 따르지 않음"
 msgid "Failed to un-bookmark post."
 msgstr "게시물 북마크 해제에 실패했습니다."
 
+msgid "No notifications yet"
+msgstr "아직 알림이 없습니다"
+
 msgid "Channel"
 msgstr "채널"
 
@@ -5242,6 +5245,9 @@ msgstr "다시 보내기"
 msgid "Schedule Post"
 msgstr "게시물 예약"
 
+msgid "No Lens notifications yet"
+msgstr "아직 Lens 알림이 없습니다"
+
 msgid "Download"
 msgstr "다운로드"
 
@@ -5399,6 +5405,9 @@ msgstr "지갑 잔액"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "{0}에 저장됨"
+
+msgid "No Farcaster notifications yet"
+msgstr "아직 Farcaster 알림이 없습니다"
 
 msgid "Back to chat"
 msgstr "채팅으로 돌아가기"
@@ -5595,6 +5604,9 @@ msgstr "BTC 해시레이트"
 
 msgid "Address removed on Farcaster"
 msgstr "Farcaster에서 주소가 제거됨"
+
+msgid "No Firefly updates yet"
+msgstr "아직 Firefly 소식이 없습니다"
 
 msgid "Failed to switch wallet. Please try again"
 msgstr "지갑 전환에 실패했습니다. 다시 시도해 주세요"
@@ -6461,6 +6473,9 @@ msgstr "롱 종료"
 
 msgid "Short"
 msgstr "숏"
+
+msgid "No mentions yet"
+msgstr "아직 멘션이 없습니다"
 
 msgid "Final review"
 msgstr "최종 검토"
@@ -8410,6 +8425,9 @@ msgstr "확인"
 
 msgid "Final price"
 msgstr "최종 가격"
+
+msgid "No reactions yet"
+msgstr "아직 반응이 없습니다"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
