@@ -2,6 +2,7 @@
 
 import type { LoginFallbackSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { FeedSkeleton } from '@dimensiondev/ui/FeedSkeleton';
 import {
     type InfiniteQueryResultLike,
     ListInPage as GenericListInPage,
@@ -23,6 +24,16 @@ export interface ListInPageProps<T = unknown, C = unknown> extends Omit<
     source: Source;
 }
 
+const FEED_SOURCES: Source[] = [
+    Source.Farcaster,
+    Source.Lens,
+    Source.Twitter,
+    Source.Bsky,
+    Source.Posts,
+    Source.Prediction,
+    Source.Activities,
+];
+
 export function ListInPage<T = unknown, C = unknown>({
     queryResult,
     loginRequired = false,
@@ -30,6 +41,9 @@ export function ListInPage<T = unknown, C = unknown>({
     source,
     ...rest
 }: ListInPageProps<T, C>) {
+    // Feeds of post-shaped rows load behind a skeleton of those rows; other lists keep the spinner.
+    const isFeed = FEED_SOURCES.includes(source);
+
     const isNotSocialSource = [
         Source.Article,
         Source.DAOs,
@@ -50,6 +64,7 @@ export function ListInPage<T = unknown, C = unknown>({
             {...rest}
             queryResult={queryResult}
             VirtualListProps={VirtualListProps}
+            loadingFallback={rest.loadingFallback ?? (isFeed ? <FeedSkeleton /> : undefined)}
             loginFallback={
                 loginRequired && !isLogin ? (
                     <NotLoginFallback

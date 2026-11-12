@@ -25,6 +25,8 @@ export interface ListInPageProps<T = unknown, C = unknown> {
     loginFallback?: ReactNode;
     noResultsFallbackRequired?: boolean;
     noResultsMessage?: ReactNode;
+    /** Shown while the first page loads; a skeleton when the row layout is known, a spinner by default. */
+    loadingFallback?: ReactNode;
     VirtualListProps?: Omit<VirtualListProps<T, C>, 'context'> & {
         context?: Omit<C, 'hasNextPage' | 'fetchNextPage' | 'isFetching' | 'itemsRendered' | 'footerText'>;
     };
@@ -41,6 +43,7 @@ export function ListInPage<T = unknown, C = unknown>({
     loginFallback,
     noResultsFallbackRequired = true,
     noResultsMessage,
+    loadingFallback,
     VirtualListProps,
     NoResultsFallbackProps,
     className,
@@ -101,7 +104,7 @@ export function ListInPage<T = unknown, C = unknown>({
         // An empty list that is still fetching is not a settled "no results" state —
         // otherwise RSC partial seeds flash the empty message before the client refill.
         if (isFetching) {
-            return <Loading />;
+            return loadingFallback ?? <Loading />;
         }
         return (
             <NoResultsFallback

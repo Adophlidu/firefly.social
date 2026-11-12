@@ -7609,6 +7609,9 @@ msgstr "앱을 열어 계정에 접근하세요"
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "다른 소셜 로그인으로 여러 Firefly 계정을 만든 경우 이 계정을 삭제하면 소셜 계정을 하나로 통합하는 데 도움이 됩니다. 그러나 다른 소셜 계정에 연결된 다른 Firefly 지갑에 액세스하려는 경우 삭제 대신 계정 전환을 고려하세요."
 
+msgid "Like"
+msgstr ""
+
 msgid "Scan from another device"
 msgstr "다른 기기에서 스캔"
 

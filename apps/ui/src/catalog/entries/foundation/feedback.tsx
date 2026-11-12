@@ -9,6 +9,7 @@ import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
 import { Alert, AlertDescription, AlertTitle } from '@dimensiondev/ui/Alert';
 import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
+import { FeedSkeleton } from '@dimensiondev/ui/FeedSkeleton';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -434,6 +435,24 @@ import { ProtectedPostsDescription, ProtectedPostsMessage } from '@dimensiondev/
 <Skeleton isLoading={isLoading} className="h-4 w-24">
   {value}
 </Skeleton>`,
+                        },
+                    ],
+                },
+                {
+                    slug: 'feed-skeleton',
+                    title: 'Feed Skeleton',
+                    description:
+                        "Live @dimensiondev/ui/FeedSkeleton — the first load of a feed: rows shaped like a post (40px avatar, name and handle, three text lines, the six-dot action row) on the skeleton fill. A feed's layout is known, so it loads behind this instead of a spinner (/ui/guidelines/loading). apps/web ListInPage uses it for the post, prediction and activity feeds, and FollowingFeedSkeleton renders it.",
+                    examples: [
+                        {
+                            render: (
+                                <div className="w-full max-w-[375px]">
+                                    <FeedSkeleton rows={2} />
+                                </div>
+                            ),
+                            usage: `import { FeedSkeleton } from '@dimensiondev/ui/FeedSkeleton';
+
+<ListInPage loadingFallback={<FeedSkeleton />} {...props} />`,
                         },
                     ],
                 },
