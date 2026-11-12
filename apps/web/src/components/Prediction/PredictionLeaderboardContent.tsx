@@ -18,9 +18,21 @@ import { getPolymarketRank, type PolymarketRankItem } from '#/providers/firefly/
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 
-function getPredictionLeaderboardItem(index: number, tab: BetsLeaderboardTab, item: PolymarketRankItem) {
+function getPredictionLeaderboardItem(
+    index: number,
+    tab: BetsLeaderboardTab,
+    order: PolymarketRankOrder,
+    item: PolymarketRankItem,
+) {
     const itemRank = item.rank ?? index + 1;
-    return <PredictionLeaderboardItem item={item} rank={itemRank} showPnLRate={tab === BetsLeaderboardTab.Following} />;
+    return (
+        <PredictionLeaderboardItem
+            item={item}
+            rank={itemRank}
+            order={order}
+            showPnLRate={tab === BetsLeaderboardTab.Following}
+        />
+    );
 }
 
 interface PredictionLeaderboardContentProps {
@@ -67,7 +79,7 @@ export function PredictionLeaderboardContent({ tab, period, order }: PredictionL
             VirtualListProps={{
                 listKey: `${ScrollListKey.BetsLeaderboard}:${tab}:${period}:${order}`,
                 computeItemKey: (index, item) => `${item.owner || item.wallet}-${index}`,
-                itemContent: (index, item) => getPredictionLeaderboardItem(index, tab, item),
+                itemContent: (index, item) => getPredictionLeaderboardItem(index, tab, order, item),
             }}
         />
     );

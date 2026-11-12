@@ -32,17 +32,18 @@ export const PredictionLeaderboardFilters = memo<PredictionLeaderboardFiltersPro
         const ORDERS = useMemo(
             () =>
                 compact([
-                    { value: PolymarketRankOrder.Pnl, label: <Trans>Profit/Loss</Trans>, width: 'w-[120px]' },
+                    { value: PolymarketRankOrder.Pnl, label: <Trans>Profit/Loss</Trans>, width: 'md:w-[120px]' },
                     !isGlobal
-                        ? { value: PolymarketRankOrder.PnlRate, label: <Trans>PnL%</Trans>, width: 'w-[80px]' }
+                        ? { value: PolymarketRankOrder.PnlRate, label: <Trans>PnL%</Trans>, width: 'md:w-[80px]' }
                         : null,
-                    { value: PolymarketRankOrder.Volume, label: <Trans>Volume</Trans>, width: 'w-[100px]' },
+                    { value: PolymarketRankOrder.Volume, label: <Trans>Volume</Trans>, width: 'md:w-[100px]' },
                 ]),
             [isGlobal],
         );
 
         return (
-            <div className="flex items-center gap-2">
+            // Wraps on phones: the sort buttons only line up with the metric columns from md up.
+            <div className="flex flex-wrap items-center gap-2">
                 <div className="border-lightLine2 flex shrink-0 items-center gap-0 rounded-md border">
                     {PERIODS.map((p, index) => (
                         <ClickableButton
@@ -60,27 +61,28 @@ export const PredictionLeaderboardFilters = memo<PredictionLeaderboardFiltersPro
                         </ClickableButton>
                     ))}
                 </div>
-                <div className="flex flex-1" />
-                {ORDERS.map((o) => (
-                    <ClickableButton
-                        key={o.value}
-                        onClick={() => onOrderChange(o.value)}
-                        className={cn(
-                            'group flex shrink-0 items-center justify-end gap-1 px-0 py-1 text-xs font-semibold capitalize leading-4 text-second transition-colors',
-                            o.width,
-                        )}
-                    >
-                        <span
+                <div className="ml-auto flex items-center gap-3 md:gap-2">
+                    {ORDERS.map((o) => (
+                        <ClickableButton
+                            key={o.value}
+                            onClick={() => onOrderChange(o.value)}
                             className={cn(
-                                'overflow-hidden text-xs transition-opacity duration-200 group-hover:opacity-100',
-                                order === o.value ? 'opacity-100' : 'opacity-0',
+                                'group flex shrink-0 items-center justify-end gap-1 px-0 py-1 text-xs font-semibold capitalize leading-4 text-second transition-colors',
+                                o.width,
                             )}
                         >
-                            ▼
-                        </span>
-                        <span>{o.label}</span>
-                    </ClickableButton>
-                ))}
+                            <span
+                                className={cn(
+                                    'overflow-hidden text-xs transition-opacity duration-200 group-hover:opacity-100',
+                                    order === o.value ? 'opacity-100' : 'opacity-0',
+                                )}
+                            >
+                                ▼
+                            </span>
+                            <span>{o.label}</span>
+                        </ClickableButton>
+                    ))}
+                </div>
             </div>
         );
     },

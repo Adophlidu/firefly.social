@@ -3,7 +3,7 @@
 import MedalBronzeIcon from '@dimensiondev/assets/medal-bronze.svg';
 import MedalGoldIcon from '@dimensiondev/assets/medal-gold.svg';
 import MedalSilverIcon from '@dimensiondev/assets/medal-silver.svg';
-import { PredictionPlatform, Source } from '@dimensiondev/enums';
+import { PolymarketRankOrder, PredictionPlatform, Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { cn } from '@dimensiondev/utils/cn';
 import { humanize } from '@dimensiondev/utils/nFormatter';
@@ -19,6 +19,8 @@ import type { PolymarketRankItem } from '#/providers/firefly/prediction/getPolym
 interface PredictionLeaderboardItemProps {
     item: PolymarketRankItem;
     rank: number;
+    /** The sort metric; on mobile it is the one value shown at full size. */
+    order: PolymarketRankOrder;
     showPnLRate?: boolean;
 }
 
@@ -38,6 +40,7 @@ function getMedalIcon(rank: number) {
 export const PredictionLeaderboardItem = memo<PredictionLeaderboardItemProps>(function PredictionLeaderboardItem({
     item,
     rank,
+    order,
     showPnLRate = false,
 }) {
     const address = item.proxy || item.wallet;
@@ -76,7 +79,7 @@ export const PredictionLeaderboardItem = memo<PredictionLeaderboardItemProps>(fu
             <div className="flex w-[30px] shrink-0 items-center justify-center">
                 <span className="text-base font-bold leading-5 text-lightMain">{rank}</span>
             </div>
-            <Link href={profileLink} className="flex flex-1 items-center gap-2" data-disable-progress>
+            <Link href={profileLink} className="flex min-w-0 flex-1 items-center gap-2" data-disable-progress>
                 <div className="relative shrink-0">
                     <Avatar size={36} src={avatarUrl} alt={displayName} className="rounded-full" />
                     {medal ? <div className="absolute -bottom-1 right-0">{medal}</div> : null}
@@ -90,7 +93,23 @@ export const PredictionLeaderboardItem = memo<PredictionLeaderboardItemProps>(fu
                     ) : null}
                 </div>
             </Link>
-            <div className="flex items-center gap-2">
+            {/* Phones have no room for the metric columns: the sort metric at full size, volume
+                (or PnL when sorting by volume) below it. */}
+            <div className="flex shrink-0 flex-col items-end md:hidden">
+                {order === PolymarketRankOrder.PnlRate ? (
+                    <span className={cn('whitespace-nowrap text-small font-medium leading-5', pnlRateColorClass)}>
+                        {pnlRateValue}
+                    </span>
+                ) : (
+                    <span className="whitespace-nowrap text-small font-medium leading-5 text-lightMain">
+                        {order === PolymarketRankOrder.Volume ? volumeValue : pnlValue}
+                    </span>
+                )}
+                <span className="whitespace-nowrap text-caption leading-4 text-second">
+                    {order === PolymarketRankOrder.Volume ? pnlValue : volumeValue}
+                </span>
+            </div>
+            <div className="hidden items-center gap-2 md:flex">
                 <div className="flex w-[120px] shrink-0 flex-col items-end justify-center">
                     <span className="whitespace-nowrap text-small font-medium leading-5 text-lightMain">
                         {pnlValue}
