@@ -14,7 +14,6 @@ import {
     resolveLocaleFromRequest,
 } from '#/proxy/handlers/localeRewrite.js';
 import { handlePerpsRoutes } from '#/proxy/handlers/perpsRoutes.js';
-import { handlePostRequests } from '#/proxy/handlers/postRequests.js';
 import { foldLensNamespace, handleProfileRoutes } from '#/proxy/handlers/profileRoutes.js';
 import { handleReferralTracking } from '#/proxy/handlers/referralTracking.js';
 import { handleTokenRequests } from '#/proxy/handlers/tokenRequests.js';
@@ -37,7 +36,6 @@ const handlers = [
     handleLegacyRedirects,
     handleProfileRoutes,
     handleClubRoutes,
-    handlePostRequests,
     handleTokenRequests,
 ] satisfies ProxyHandler[];
 

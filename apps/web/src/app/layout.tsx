@@ -65,8 +65,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <script dangerouslySetInnerHTML={{ __html: ASIDE_HIDDEN_HINT_INIT_SCRIPT }} />
                 {/* eslint-enable react/no-danger */}
                 <Script src="/js/polyfills/base.js" strategy="beforeInteractive" />
-                {IS_PRODUCTION || envs.external.NEXT_PUBLIC_TELEMETRY === STATUS.Enabled ? (
-                    <TelemetryGoogleAnalytics gaId="G-61NFDTK6LT" />
+                {/* Same GA4 property Firebase Analytics reports to; set per Vercel environment. */}
+                {envs.external.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID &&
+                (IS_PRODUCTION || envs.external.NEXT_PUBLIC_TELEMETRY === STATUS.Enabled) ? (
+                    <TelemetryGoogleAnalytics gaId={envs.external.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID} />
                 ) : null}
             </head>
             <body className={`${inter.variable} notranslate font-inter`}>
