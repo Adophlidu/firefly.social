@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { ComposeButton } from '#/components/ComposeButton/index.js';
 import { ContentHeader } from '#/components/ContentHeader.js';
 
 // Detail pages (post, article, profile, prediction events) own their header
@@ -10,7 +9,6 @@ export default function Layout({ children }: { children: ReactNode }) {
         <>
             <ContentHeader />
             {children}
-            <ComposeButton />
         </>
     );
 }

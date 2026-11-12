@@ -26,6 +26,11 @@ function isDiscoverPath(pathname: string) {
     );
 }
 
+/** Whether a locale-stripped pathname is one of the home feeds. */
+export function isHomePathname(pathname: string) {
+    return pathname === PageRoute.Home || isDiscoverPath(pathname) || !!parseFollowingPageUrl(pathname);
+}
+
 export function HomeEntry({ collapsed }: HomeEntryProps) {
     const pathname = stripLocalePathname(usePathname());
     const isLogin = useIsLoginDiscoverSource();
@@ -33,7 +38,7 @@ export function HomeEntry({ collapsed }: HomeEntryProps) {
 
     const homeUrl = isLogin ? resolveFollowingUrl(DEFAULT_SOCIAL_SOURCE) : resolveDiscoverUrl(DEFAULT_SOCIAL_SOURCE);
 
-    const isSelected = pathname === PageRoute.Home || isDiscoverPath(pathname) || !!parseFollowingPageUrl(pathname);
+    const isSelected = isHomePathname(pathname);
 
     return (
         <li

@@ -32,18 +32,13 @@ import type { Address } from 'viem';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { FIREFLY_WALLET_IFRAME_ID, FIREFLY_WALLET_IFRAME_SRC } from '#/constants/fireflyWallet.js';
-import {
-    getContextualWalletPathForPathname,
-    getRegisteredContextualWalletPath,
-} from '#/helpers/contextualWalletPath.js';
 import { reconnectPrivyWallet } from '#/helpers/reconnectPrivyWallet.js';
-import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { useAppKitAccounts } from '#/hooks/useAppKitAccounts.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { useIsCreatedPrivyWallet } from '#/hooks/useIsCreatedPrivyWallet.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
+import { useOpenContextualFireflyWallet } from '#/hooks/useOpenContextualFireflyWallet.js';
 import { useResumePendingPrediction } from '#/hooks/useResumePendingPrediction.js';
 import { captureFireflyWalletEvent } from '#/providers/telemetry/captureFireflyWalletEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
@@ -71,7 +66,6 @@ export function FireflyWallet() {
     const { isCreatedPrivyWallet } = useIsCreatedPrivyWallet();
     const pathname = usePathname();
     useResumePendingPrediction(pathname);
-    const openFireflyWallet = useOpenFireflyWallet();
     const isAuthorized = useFireflyWalletStore((state) => state.isAuthorized);
     const isConnected = useFireflyWalletStore((state) => state.isConnected);
     const setWallet = useFireflyWalletStore((state) => state.setWallet);
@@ -349,37 +343,7 @@ export function FireflyWallet() {
         [resetDrawerPosition, updateFireflyWalletIsOpen],
     );
 
-    // FW-8151: the dock's open affordances are contextual entry points — on prediction/perps
-    // surfaces the wallet opens straight into the matching Prediction Profile, market order
-    // panel, or perps Buy/Long panel instead of whatever page it last rested on.
-    const isOpeningWalletRef = useRef(false);
-    const handleOpenWallet = useCallback(async () => {
-        // Re-entrancy guard: a second click while a cold-start auth wait is pending would send a
-        // second navigation (and its telemetry open event) for the same intent.
-        if (isOpeningWalletRef.current) return;
-        isOpeningWalletRef.current = true;
-
-        try {
-            let path: string | undefined;
-            try {
-                path = getContextualWalletPathForPathname(pathname) ?? getRegisteredContextualWalletPath();
-            } catch {
-                // The open itself must never be blocked by deep-link path computation.
-                path = undefined;
-            }
-
-            updateFireflyWalletIsOpen(true);
-            if (!path) return;
-            // Cold start: the wallet iframe may not have finished its Privy handshake yet.
-            if (!useFireflyWalletStore.getState().isAuthorized) await waitForAuthorization();
-            // Abandonment guard: the user (or the wallet-disabled-path effect) may have closed the
-            // wallet while we waited — don't force it back open with a stale navigation.
-            if (!useGlobalState.getState().fireflyWalletIsOpen) return;
-            openFireflyWallet({ path });
-        } finally {
-            isOpeningWalletRef.current = false;
-        }
-    }, [openFireflyWallet, pathname, updateFireflyWalletIsOpen]);
+    const handleOpenWallet = useOpenContextualFireflyWallet();
 
     if (!isLogin || !isCreatedPrivyWallet) return null;
 
@@ -553,6 +517,8 @@ export function FireflyWallet() {
                     className={cn(
                         'absolute bottom-4 right-4 z-50 flex size-12 origin-bottom-right items-center justify-center rounded-2xl bg-lightBg text-main shadow-lg duration-150 lg:right-0',
                         isOpen ? 'pointer-events-none scale-[3] opacity-0' : 'cursor-pointer',
+                        // Pages with the mobile tab bar open the wallet from its Wallet tab instead.
+                        'max-md:[body:has([data-mobile-tab-bar])_&]:hidden',
                         { 'lg:hidden': !isFabOnlyPath },
                     )}
                     onClick={() => void handleOpenWallet()}

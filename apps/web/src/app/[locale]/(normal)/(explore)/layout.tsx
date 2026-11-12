@@ -1,8 +1,8 @@
 import { type ReactNode, Suspense } from 'react';
 
-import { ComposeButton } from '#/components/ComposeButton/index.js';
 import { ContentHeader } from '#/components/ContentHeader.js';
 import { ExploreSubnav } from '#/components/Explores/ExploreSubnav.js';
+import { AppMobileTabBar } from '#/components/MobileTabBar/AppMobileTabBar.js';
 import { NavigatorBar } from '#/components/NavigatorBar/index.js';
 import { HeaderSearchBar } from '#/components/Search/SearchBar.js';
 import { SubnavSkeleton } from '#/components/SubnavSkeleton.js';
@@ -21,7 +21,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 </Suspense>
             </ContentHeader>
             {children}
-            <ComposeButton />
+            <AppMobileTabBar />
         </>
     );
 }

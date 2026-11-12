@@ -3,15 +3,11 @@
 import { PredictionsIcon } from '@dimensiondev/icons/PredictionsIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
-import { useQuery } from '@tanstack/react-query';
-import { memo, useMemo } from 'react';
+import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
-import { STALE_TIMES } from '#/constants/query.js';
-import { RouteResolver } from '#/helpers/RouteResolver.js';
-import { getEventSlugList } from '#/providers/firefly/prediction/getEventSlugList.js';
-import { POLYMARKET_FIREFLY_SLUG } from '#/providers/prediction/polymarket/constants.js';
+import { usePredictionsEntryHref } from '#/hooks/usePredictionsEntryHref.js';
 
 interface PredictionMenuProps {
     isSelected: boolean;
@@ -20,18 +16,7 @@ interface PredictionMenuProps {
 }
 
 export const PredictionMenu = memo<PredictionMenuProps>(function PredictionMenu({ isSelected, collapsed, size = 20 }) {
-    const { data } = useQuery({
-        queryKey: ['bets', 'slugs-list'],
-        queryFn: () => getEventSlugList(),
-        staleTime: STALE_TIMES.INFINITY,
-        refetchOnMount: false,
-        refetchOnWindowFocus: false,
-    });
-
-    const href = useMemo(() => {
-        const firstNormalSlug = data?.find((x) => x.slug !== POLYMARKET_FIREFLY_SLUG)?.slug;
-        return RouteResolver.predictionCategory({ slugs: firstNormalSlug || 'trending', appendRoot: false });
-    }, [data]);
+    const href = usePredictionsEntryHref();
 
     return (
         <BaseMenuItem

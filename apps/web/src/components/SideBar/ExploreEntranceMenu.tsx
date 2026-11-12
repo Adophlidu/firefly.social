@@ -1,16 +1,13 @@
 'use client';
 
-import { DEFAULT_EXPLORE_TYPE } from '@dimensiondev/constants/computed';
 import { ExploreIcon } from '@dimensiondev/icons/ExploreIcon';
 import { BaseMenuItem, type BaseMenuItemLinkProps } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
-import { first } from 'lodash-es';
-import { memo, useMemo } from 'react';
+import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
-import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
-import { useExploreTabs } from '#/hooks/useExploreTabs.js';
+import { useExploreEntryHref } from '#/hooks/useExploreEntryHref.js';
 
 interface ExploreEntranceMenuProps {
     isSelected: boolean;
@@ -29,13 +26,7 @@ export const ExploreEntranceMenu = memo<ExploreEntranceMenuProps>(function Explo
     collapsed,
     size = 20,
 }) {
-    const exploreTabs = useExploreTabs();
-    const href = useMemo(() => {
-        const firstTab = first(exploreTabs);
-        if (firstTab?.type !== DEFAULT_EXPLORE_TYPE) return resolveExploreUrl(DEFAULT_EXPLORE_TYPE);
-
-        return firstTab.link || resolveExploreUrl(DEFAULT_EXPLORE_TYPE);
-    }, [exploreTabs]);
+    const href = useExploreEntryHref();
 
     return (
         <BaseMenuItem

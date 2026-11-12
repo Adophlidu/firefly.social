@@ -55,6 +55,8 @@ export const MobileTabBar = memo(function MobileTabBar({
     return (
         <nav
             aria-label={label}
+            // Lets other fixed chrome step aside with `:has([data-mobile-tab-bar])`.
+            data-mobile-tab-bar=""
             data-translucent={translucent ? '' : undefined}
             className={cn(
                 'border-line fixed inset-x-0 bottom-0 z-40 flex border-t pb-[env(safe-area-inset-bottom)] transition-colors duration-200 motion-reduce:transition-none',
