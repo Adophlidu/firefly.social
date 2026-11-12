@@ -4,6 +4,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { detectEntities, type EntityKind, parseMarkdown } from '@dimensiondev/markup';
 import { MarkupRenderer } from '@dimensiondev/ui/MarkupRenderer';
 import { MarkupServicesProvider } from '@dimensiondev/ui/markupServices';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, useMemo } from 'react';
 
 import { makeFireflyMarkupServices, profileMentionFacets } from '#/components/Markup/fireflyMarkupServices.js';
@@ -55,7 +56,13 @@ export const BioMarkup = memo<BioMarkupProps>(function BioMarkup({ children, cla
 
     return (
         <MarkupServicesProvider value={services}>
-            <MarkupRenderer document={document} allow={['paragraph']} className={className} />
+            {/* overflow-wrap: anywhere lets an unbroken contract address or hash wrap instead of
+                pushing the page sideways on phones (#11829 DT4). */}
+            <MarkupRenderer
+                document={document}
+                allow={['paragraph']}
+                className={cn('[overflow-wrap:anywhere]', className)}
+            />
         </MarkupServicesProvider>
     );
 });
