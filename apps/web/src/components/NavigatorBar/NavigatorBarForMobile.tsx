@@ -124,9 +124,11 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
         <>
             <header className="flex w-full items-center gap-4 px-4 py-[7px] text-main">
                 {searchMode || enableFixedBack || isSearchPage ? (
-                    <div className="flex size-[30px] shrink-0 items-center justify-center">
+                    <div className="flex size-10 shrink-0 items-center justify-center">
                         <BackButton
                             size="lg"
+                            shape="circle"
+                            className="size-10 bg-lightBg"
                             onClick={() => {
                                 if (isSearchPage || enableFixedBack) router.back();
                                 if (!enableSearch) return;
@@ -136,7 +138,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                         />
                     </div>
                 ) : (
-                    <div className="flex h-[30px] shrink-0 justify-start">
+                    <div className="flex h-10 shrink-0 items-center justify-start">
                         <ClickableButton
                             className="flex items-center justify-center"
                             onClick={() => {
@@ -199,11 +201,13 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                     )}
                 </h1>
                 {enableSearch && !searchMode ? (
-                    <div className="flex size-[30px] shrink-0 items-center justify-center">
+                    <div className="flex size-10 shrink-0 items-center justify-center">
                         <IconButton
                             icon={SearchIcon}
                             label={t`Search`}
                             size="lg"
+                            shape="circle"
+                            className="size-10 bg-lightBg"
                             onClick={() => {
                                 inputRef.current?.focus();
                                 setSearchMode(true);

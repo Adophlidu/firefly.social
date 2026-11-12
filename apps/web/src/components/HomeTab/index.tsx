@@ -146,7 +146,8 @@ export function HomeTabs({
             <div
                 className={cn(
                     'sticky top-[var(--mobile-header-offset,54px)] z-30 flex w-full flex-col transition-[top] duration-200 motion-reduce:transition-none md:top-0',
-                    onlyFilter ? 'bg-primaryBottom' : '',
+                    // onlyFilter is the switcher inside the mobile header; it lets the header's glass show.
+                    onlyFilter ? 'bg-primaryBottom max-md:bg-transparent' : '',
                 )}
             >
                 {!onlyFilter ? <div aria-hidden className={cn(styles.layer, isStuck ? styles.stuck : '')} /> : null}

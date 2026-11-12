@@ -20,7 +20,7 @@ import { useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { useSearchParams } from 'next/navigation.js';
 import { useQueryState } from 'nuqs';
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
 import { toPerpsMarketDisplayName, toRawPerpsMarketName } from '#/components/Perps/marketSelection.js';
@@ -45,6 +45,7 @@ import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { openLoginModal } from '#/controllers/openLoginModal.js';
 import { perpsToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
+import { useMobileBottomBarInset } from '#/hooks/useMobileBottomBarInset.js';
 import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
 import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';
 import {
@@ -196,6 +197,8 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
     const [accountTab, setAccountTab] = useQueryState('accountTab', perpsAccountTabParser);
     const [selectedFavorite, setSelectedFavorite] = useState(false);
+    const tradeBarRef = useRef<HTMLDivElement>(null);
+    useMobileBottomBarInset(tradeBarRef);
     const telemetryMaxLeverage = coinInfo?.maxLeverage;
     const telemetryToken = formatPerpsTelemetryToken(selectedCoin, telemetryMaxLeverage);
     const telemetrySource = parsePerpsMarketSource(searchParams.get('source'));
@@ -618,7 +621,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                     onModifyOrder={handleModifyOrder}
                     onSelectMarket={handleSelectMarket}
                 />
-                <div className={styles.mobileTradeBar} aria-label={t`Trade actions`}>
+                <div ref={tradeBarRef} className={styles.mobileTradeBar} aria-label={t`Trade actions`}>
                     <button
                         type="button"
                         className={cn(styles.mobileTradeButton, 'bg-successSolid')}
