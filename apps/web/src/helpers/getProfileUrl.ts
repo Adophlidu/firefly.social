@@ -3,6 +3,7 @@ import { Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
+import { getFireflyProfileUrl } from '#/helpers/getFireflyProfileUrl.js';
 import { isCustomLensNamespace } from '#/helpers/isCustomLensNamespace.js';
 import { parseLensRouteId } from '#/helpers/lensRouteId.js';
 import { resolveProfileUrl } from '#/helpers/resolveProfileUrl.js';
@@ -51,7 +52,7 @@ export function getProfileUrl(
             return resolveProfileUrl(profile.source, profile.profileId, category, isCurrentProfile);
         case Source.Firefly:
             if (!profile.profileId) return '';
-            return urlcat('/profile/:uid', { uid: profile.profileId });
+            return getFireflyProfileUrl(profile.profileId);
         default:
             safeUnreachable(profile.source);
             return '';

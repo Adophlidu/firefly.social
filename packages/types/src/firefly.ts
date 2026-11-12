@@ -184,6 +184,8 @@ export interface TokenAsset {
     tokenPrice: string;
     tokenType: string;
     isRiskToken: boolean;
+    /** Tokenized US stock (RWA); the wallet lists these under Stocks instead of Crypto. */
+    isStockToken?: boolean;
     hide?: boolean;
 }
 

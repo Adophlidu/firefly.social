@@ -3,13 +3,15 @@
 import { SORTED_PROFILE_SOURCES } from '@dimensiondev/constants/computed';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import type { FireflyIdentity, FireflyProfile } from '@dimensiondev/types/firefly';
+import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { useQuery } from '@tanstack/react-query';
 import { useContext, useMemo } from 'react';
 
 import { useSortFireflyProfiles } from '#/components/Profile/ProfileSourceTabs/useSortFireflyProfiles.js';
 import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
+import { isPrivyMPCWallet } from '#/helpers/isMPCWallet.js';
+import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
 import { getAllRelatedProfilesWithDefault } from '#/services/getAllRelatedProfilesWithDefault.js';
 
@@ -27,7 +29,8 @@ export function useProfileSourceGroups(identity: FireflyIdentity, identityFromUr
     const lookupIdentity = identity.source === Source.Lens ? identity : identityFromUrl;
     const { data } = useQuery({
         queryKey: ['logged-in-firefly-profiles', lookupIdentity.source, lookupIdentity.id],
-        enabled: isMyProfile,
+        // The Firefly tab loads its related profiles by uid on the server.
+        enabled: isMyProfile && identity.source !== Source.Firefly,
         queryFn: async () => {
             try {
                 const relatedProfiles = await getAllRelatedProfilesWithDefault({
@@ -50,10 +53,21 @@ export function useProfileSourceGroups(identity: FireflyIdentity, identityFromUr
                 source,
                 profiles: profiles
                     .filter((profile) => profile.identity.source === source)
+                    // Firefly-hosted wallets belong to the Firefly tab, unless one is the page being viewed.
+                    .filter(
+                        (profile) =>
+                            source !== Source.Wallet ||
+                            !isPrivyOrigin(profile.__origin__) ||
+                            isSameFireflyIdentity(profile.identity, identity),
+                    )
                     .sort((a, b) => sortFireflyProfiles(source, identity, a, b)),
             })).filter((group) => group.profiles.length > 0),
         [profiles, identity, sortFireflyProfiles],
     );
+}
+
+function isPrivyOrigin(origin: unknown) {
+    return !!origin && isPrivyMPCWallet(origin as WalletProfile);
 }
 
 export function isActiveSourceGroup(source: ProfilePageSource, identity: FireflyIdentity) {

@@ -103,7 +103,8 @@ export function WalletInfo({ profile, accountSwitcher }: WalletInfoProps) {
                         id={WALLET_PROFILE_ACTION_ID}
                     >
                         <div className="flex min-w-0 flex-1 flex-col">
-                            <div className="flex min-w-0 flex-row items-center gap-1">
+                            {/* Shrink to content: WalletProfileTags' mr-auto would otherwise push the switcher to the far edge. */}
+                            <div className="flex min-w-0 max-w-full flex-row items-center gap-1 self-start">
                                 <div className="min-w-0 truncate text-xl font-bold leading-[30px] text-lightMain">
                                     {!showFireflyWallet && ensName ? <EnsName ens={ensName} /> : displayName}
                                 </div>

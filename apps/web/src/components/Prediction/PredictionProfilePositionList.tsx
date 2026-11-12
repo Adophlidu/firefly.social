@@ -75,7 +75,7 @@ const getPositionItem = ({
 };
 
 function PositionEmptyState({ message }: { message: ReactNode }) {
-    return <NoResultsFallback size="sm" fill message={message} className="h-40 rounded-xl bg-primaryBottom p-4" />;
+    return <NoResultsFallback size="md" message={message} />;
 }
 
 export const PredictionProfilePositionList = memo<Props>(function PredictionProfilePositionList({
@@ -185,6 +185,9 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
     const closedPositions = closedQueryResult.data?.length ? closedQueryResult.data : EMPTY_LIST;
     const hasAnyPositions = activePositions.length > 0 || closedPositions.length > 0;
 
+    // Outside the p-4 list shell, so it lines up with other tabs' empty states.
+    if (!hasAnyPositions) return <PositionEmptyState message={<Trans>No any positions found in this wallet</Trans>} />;
+
     return (
         <div className="p-4">
             <div className="space-y-4">
@@ -214,15 +217,7 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
                         }}
                     />
                 ) : (
-                    <PositionEmptyState
-                        message={
-                            hasAnyPositions ? (
-                                <Trans>No active positions found in this wallet</Trans>
-                            ) : (
-                                <Trans>No any positions found in this wallet</Trans>
-                            )
-                        }
-                    />
+                    <PositionEmptyState message={<Trans>No active positions found in this wallet</Trans>} />
                 )}
 
                 {hasAnyPositions ? (

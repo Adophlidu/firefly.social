@@ -79,7 +79,7 @@ export function NoResultsFallback({
             ) : null}
             <div className={cn('text-second break-words', spec.message, hasGraphic ? spec.gap : null)}>{message}</div>
             {description ? (
-                <p className={cn('text-second mt-1 max-w-xs font-normal', spec.description)}>{description}</p>
+                <p className={cn('text-second mt-1 max-w-sm font-normal', spec.description)}>{description}</p>
             ) : null}
             {action ? <div className={spec.action}>{action}</div> : null}
         </div>

@@ -153,7 +153,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
     }, [onChange, value, variant]);
     const variantClassName = (
         {
-            solid: 'space-x-0 border border-secondaryLine py-1 px-[5px] rounded-lg min-w-0',
+            solid: 'space-x-0 bg-bg p-1 rounded-full min-w-0',
             subtle: 'space-x-2 py-1.6',
         } satisfies Record<Variant, string>
     )[variant];
@@ -218,11 +218,12 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
     const variantClassName = (
         {
             solid: cn(
-                'hover:text-highlight h-8 rounded px-[12px] py-[6px] transition-colors',
-                currentTab === value ? 'bg-bg text-highlight' : 'text-second cursor-pointer',
+                'flex h-8 items-center rounded-full px-4 transition-colors',
+                currentTab === value ? 'bg-main text-primaryBottom' : 'text-main hover:bg-lightBg cursor-pointer',
             ),
             subtle: cn(
-                'text-main h-8 rounded-full border px-4 leading-8 duration-100',
+                // Flex-centered: with the 1px border, leading-8 in an h-8 box drops the text 1px.
+                'text-main flex h-8 items-center rounded-full border px-4 duration-100',
                 currentTab === value ? 'border-secondaryLine bg-bg' : 'text-third border-transparent',
             ),
         } satisfies Record<Variant, string>

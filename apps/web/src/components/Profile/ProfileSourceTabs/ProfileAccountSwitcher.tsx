@@ -66,7 +66,8 @@ export function ProfileAccountSwitcher({
                 if (!open && isWalletProfile) setIsWalletProfilesExpanded(false);
             }}
         >
-            <MenuGroup anchor="bottom start" className="max-h-[400px] overflow-y-auto" onClick={stopPropagation}>
+            {/* Headless UI sets an inline max-height from this variable, so a max-h class alone is ignored. */}
+            <MenuGroup anchor="bottom start" className="[--anchor-max-height:360px]" onClick={stopPropagation}>
                 <TopProfileMenuItem profile={defaultProfile} identity={identity} />
                 {visibleProfiles.map((profile) => {
                     const isDefaultProfile = isSameFireflyIdentity(profile.identity, defaultProfile.identity);

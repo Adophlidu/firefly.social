@@ -16,7 +16,6 @@ import { EditProfileButton } from '#/components/EditProfile/EditProfileButton.js
 import { Link } from '#/components/Link.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
 import { ProfileLoginStatus } from '#/components/Profile/ProfileLoginStatus.js';
-import { ProfileMoreAction, type ProfileMoreActionProps } from '#/components/Profile/ProfileMoreAction.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { openDirectMessagePanel } from '#/controllers/openDirectMessagePanel.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
@@ -31,12 +30,14 @@ import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface ProfileActionProps {
     profile: Profile;
-    ProfileMoreActionProps?: Partial<ProfileMoreActionProps>;
+    /** Only the primary button (Follow / Following / Edit), for the sticky title bar. */
+    compact?: boolean;
 }
 
+/** The profile's primary action; the More menu lives in the title bar (ProfileTopBar). */
 export const ProfileAction = memo(function ProfileAction({
     profile: initialProfile,
-    ProfileMoreActionProps,
+    compact = false,
 }: ProfileActionProps) {
     const { profile, isRefreshing } = useRefreshedProfileInProfilePage(initialProfile);
     const profiles = useCurrentFireflyProfilesAll();
@@ -78,6 +79,8 @@ export const ProfileAction = memo(function ProfileAction({
     if (isRefreshing) {
         return <Skeleton className="h-8 w-28 rounded-lg max-md:w-[88px]" />;
     }
+
+    if (compact) return button;
 
     return (
         <>
@@ -121,7 +124,6 @@ export const ProfileAction = memo(function ProfileAction({
                     </Tooltip>
                 )
             ) : null}
-            <ProfileMoreAction {...ProfileMoreActionProps} profile={profile} />
         </>
     );
 });

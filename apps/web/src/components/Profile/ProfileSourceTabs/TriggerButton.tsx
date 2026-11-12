@@ -1,3 +1,5 @@
+import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
+import { Source } from '@dimensiondev/enums';
 import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -6,11 +8,36 @@ import { Link } from '#/components/Link.js';
 import { SourceIcon } from '#/components/Profile/ProfileSourceTabs/SourceIcon.js';
 import { isActiveSourceGroup } from '#/components/Profile/ProfileSourceTabs/useProfileSourceGroups.js';
 import { getFireflyProfileHandle } from '#/helpers/getFireflyProfileHandle.js';
+import { getFireflyProfileUrl } from '#/helpers/getFireflyProfileUrl.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';
 import { isProfilePageSource } from '#/helpers/isSource.js';
 import { captureProfileAccountClickSimple } from '#/providers/telemetry/captureProfileAccountEvent.js';
 import { captureProfileChangeAccountClick } from '#/providers/telemetry/captureProfileActionEvent.js';
+
+function triggerClassName(active: boolean) {
+    return cn(
+        'inline-flex size-7 shrink-0 items-center justify-center rounded-lg border duration-100',
+        active ? 'border-main bg-main text-primaryBottom' : 'border-line bg-primaryBottom text-main hover:bg-lightBg',
+    );
+}
+
+/** The Firefly account tab; shown only when the profile is linked to a Firefly account. */
+export function FireflyTriggerButton({ uid, identity }: { uid: string; identity: FireflyIdentity }) {
+    const active = identity.source === Source.Firefly;
+    return (
+        <Tooltip content="Firefly" placement="top">
+            <Link
+                href={getFireflyProfileUrl(uid)}
+                aria-label="Firefly"
+                aria-current={active ? 'page' : undefined}
+                className={triggerClassName(active)}
+            >
+                <FireflyMonochromeIcon width={18} height={18} className="shrink-0" />
+            </Link>
+        </Tooltip>
+    );
+}
 
 export function TriggerButton({
     profile,
@@ -36,12 +63,7 @@ export function TriggerButton({
                 })}
                 aria-label={profile.displayName || source}
                 aria-current={active ? 'page' : undefined}
-                className={cn(
-                    'inline-flex size-7 shrink-0 items-center justify-center rounded-lg border duration-100',
-                    active
-                        ? 'border-main bg-main text-primaryBottom'
-                        : 'border-line bg-primaryBottom text-main hover:bg-lightBg',
-                )}
+                className={triggerClassName(active)}
                 onClick={() => {
                     captureProfileChangeAccountClick(source, identity.id);
                     captureProfileAccountClickSimple(source, profile.identity.id, profile.displayName || '');

@@ -12,26 +12,35 @@ import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { useContext, useEffect, useMemo } from 'react';
+import { type ReactNode, useContext, useEffect, useMemo } from 'react';
 
 import { DETAIL_HEADER_ACTION_CLASS_NAME, DetailHeader } from '#/components/DetailHeader.js';
 import { Link } from '#/components/Link.js';
-import { FireflyAccountMoreButton } from '#/components/Profile/FireflyAccountMoreButton.js';
 import { ProfileAction } from '#/components/Profile/ProfileAction.js';
+import { ProfileMoreAction } from '#/components/Profile/ProfileMoreAction.js';
 import { ShareButton } from '#/components/Profile/ShareButton.js';
 import { PROFILE_ACTION_ID } from '#/components/Profile/SocialProfileInfo.js';
 import { TipsButton } from '#/components/Profile/TipsButton.js';
 import { WalletActions } from '#/components/Profile/WalletActions.js';
+import { WalletMoreAction } from '#/components/Profile/WalletMoreAction.js';
 import { ProfileContext } from '#/contexts/ProfileContext.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 
+/** The More menus default to a filled button; the title bar's actions are ghost (background on hover). */
+const GHOST_ACTION_CLASS_NAME = cn('bg-transparent dark:bg-transparent', DETAIL_HEADER_ACTION_CLASS_NAME);
+
 interface Props {
     identity: FireflyIdentity;
     walletProfile?: WalletProfile | null;
+    /** Overrides the name derived from the social or wallet profile (the Firefly tab has neither). */
+    title?: ReactNode;
+    /** Site-relative URL the Share button copies; defaults to the social profile's URL. */
+    sharePath?: string;
 }
 
 function useIsCurrentProfile(profiles: FireflyProfile[]) {
@@ -51,19 +60,20 @@ function useIsCurrentProfile(profiles: FireflyProfile[]) {
 }
 
 /** The sticky profile title bar. The name and follow action appear once the profile card scrolls away. */
-export function ProfileTopBar({ identity, walletProfile }: Props) {
+export function ProfileTopBar({ identity, walletProfile, title: titleOverride, sharePath }: Props) {
     const { refreshedSocialProfile: socialProfile, profiles } = useContext(ProfileContext);
     const isCurrentProfile = useIsCurrentProfile(profiles);
     const isLogin = useIsLogin(narrowToSocialSource(identity.source));
 
     const title = useMemo(() => {
+        if (titleOverride) return titleOverride;
         if (walletProfile) {
             const ensName = getEnsNameFromWalletProfile(walletProfile);
             return ensName ? <EnsName ens={ensName} /> : formatAddress(walletProfile.address, 4, undefined, false);
         }
         if (isRequestedLoginSource(identity.source) && !isLogin) return <Trans>Sign in to unlock</Trans>;
         return socialProfile?.displayName;
-    }, [walletProfile, identity.source, isLogin, socialProfile?.displayName]);
+    }, [titleOverride, walletProfile, identity.source, isLogin, socialProfile?.displayName]);
 
     // Both info cards render their action row with this id.
     const [profileActionRef, profileActionEntry] = useIntersectionObserver({
@@ -79,13 +89,14 @@ export function ProfileTopBar({ identity, walletProfile }: Props) {
     const profileAction =
         identity.source === Source.Wallet && walletProfile ? (
             getAddressType(identity.id) === NetworkType.Ethereum ? (
-                <WalletActions profile={walletProfile} />
+                <WalletActions profile={walletProfile} compact />
             ) : null
         ) : socialProfile ? (
-            <ProfileAction profile={socialProfile} />
+            <ProfileAction profile={socialProfile} compact />
         ) : null;
 
     const handle = socialProfile?.handle ?? walletProfile?.primary_ens ?? walletProfile?.address;
+    const resolvedSharePath = sharePath ?? (socialProfile ? getProfileUrl(socialProfile) : undefined);
 
     return (
         <DetailHeader
@@ -116,15 +127,16 @@ export function ProfileTopBar({ identity, walletProfile }: Props) {
                                     <SettingsIcon width={20} height={20} />
                                 </Link>
                             </Tooltip>
-                            {socialProfile ? <ShareButton profile={socialProfile} /> : null}
+                            {resolvedSharePath ? <ShareButton path={resolvedSharePath} /> : null}
                         </>
                     ) : socialProfile || walletProfile ? (
                         <>
                             <TipsButton identity={identity} profiles={profiles} handle={handle} />
+                            {/* The platform's own menu (FW-8362: mute / report / copy link / search in profile). */}
                             {socialProfile ? (
-                                <FireflyAccountMoreButton profile={socialProfile} profiles={profiles} />
+                                <ProfileMoreAction profile={socialProfile} buttonClassName={GHOST_ACTION_CLASS_NAME} />
                             ) : walletProfile ? (
-                                <FireflyAccountMoreButton walletProfile={walletProfile} profiles={profiles} />
+                                <WalletMoreAction profile={walletProfile} buttonClassName={GHOST_ACTION_CLASS_NAME} />
                             ) : null}
                         </>
                     ) : null}

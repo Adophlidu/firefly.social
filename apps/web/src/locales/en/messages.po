@@ -415,6 +415,9 @@ msgstr "Completed Match"
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 
+msgid "Crypto"
+msgstr "Crypto"
+
 msgid "Generating"
 msgstr "Generating"
 
@@ -1779,6 +1782,9 @@ msgstr "Grep"
 msgid "Funding Rate"
 msgstr "Funding Rate"
 
+msgid "UID: {uid}"
+msgstr "UID: {uid}"
+
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 
@@ -1915,6 +1921,9 @@ msgstr "Failed to enable Multi-device login. Please try again later."
 
 msgid "Sanctioned address."
 msgstr "Sanctioned address."
+
+msgid "Coming soon"
+msgstr "Coming soon"
 
 msgid "Claim requirements"
 msgstr "Claim requirements"
@@ -2319,6 +2328,9 @@ msgstr "Fake Token"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Cards"
+msgstr "Cards"
+
 msgid "Recent"
 msgstr "Recent"
 
@@ -2708,6 +2720,9 @@ msgstr "Profile could not be found."
 
 msgid "Muted contents"
 msgstr "Muted contents"
+
+msgid "Collections"
+msgstr "Collections"
 
 msgid "Sign to Authorize"
 msgstr "Sign to Authorize"
@@ -3669,6 +3684,9 @@ msgstr "Total Losses"
 msgid "This service can't be configured here."
 msgstr "This service can't be configured here."
 
+msgid "Assets"
+msgstr "Assets"
+
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "Follow {handleOrEnsOrAddress}"
 
@@ -3942,6 +3960,9 @@ msgstr "TBD"
 
 msgid "Owner can change balance"
 msgstr "Owner can change balance"
+
+msgid "Firefly User"
+msgstr "Firefly User"
 
 msgid "Next"
 msgstr "Next"
@@ -4309,6 +4330,9 @@ msgstr "No Farcaster account? <0>Sign up</0> on Firefly"
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 
+msgid "No tokens"
+msgstr "No tokens"
+
 msgid "No function found that retrieves ownership"
 msgstr "No function found that retrieves ownership"
 
@@ -4537,6 +4561,9 @@ msgstr "Add API key"
 msgid "Updated {name}"
 msgstr "Updated {name}"
 
+msgid "Takes"
+msgstr "Takes"
+
 msgid "Exchange Info"
 msgstr "Exchange Info"
 
@@ -4545,6 +4572,12 @@ msgstr "Set up your Profile"
 
 msgid "Reset Password"
 msgstr "Reset Password"
+
+msgid "{leverage}x Long"
+msgstr "{leverage}x Long"
+
+msgid "Show low-value assets"
+msgstr "Show low-value assets"
 
 #. placeholder {0}: resolveSourcesName(SORTED_POLL_SOURCES, undefined, true)
 msgid "Polls are only available on {0}"
@@ -4995,6 +5028,9 @@ msgstr "Please enter your 2FA confirmation code"
 msgid "Summarize this article"
 msgstr "Summarize this article"
 
+msgid "Asset Overview"
+msgstr "Asset Overview"
+
 msgid "What is this channel about?"
 msgstr "What is this channel about?"
 
@@ -5170,6 +5206,9 @@ msgstr "The reply was interrupted."
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
+
+msgid "{leverage}x Short"
+msgstr "{leverage}x Short"
 
 msgid "Share image"
 msgstr "Share image"
@@ -5532,6 +5571,9 @@ msgstr "Added #{0} on {sourceName}"
 
 msgid "Failed to switch chain"
 msgstr "Failed to switch chain"
+
+msgid "No stocks"
+msgstr "No stocks"
 
 msgid "Browse Firefly"
 msgstr "Browse Firefly"
@@ -6412,6 +6454,9 @@ msgstr "Mute"
 
 msgid "Confirm to log out this account?"
 msgstr "Confirm to log out this account?"
+
+msgid "Hide low-value assets"
+msgstr "Hide low-value assets"
 
 msgid "Statistic"
 msgstr "Statistic"

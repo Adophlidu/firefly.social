@@ -412,6 +412,9 @@ msgstr "已结束比赛"
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>市值 = 当前价格 x 流通供应量</0><1>指加密货币流通供应量的总市值。它类似于股票市场的衡量标准，即将每股价格乘以市场上流通的股票（未被内部人员、政府持有和锁定）</1>"
 
+msgid "Crypto"
+msgstr "加密货币"
+
 msgid "Generating"
 msgstr "正在为您生成"
 
@@ -1770,6 +1773,9 @@ msgstr "Grep"
 msgid "Funding Rate"
 msgstr "资金费率"
 
+msgid "UID: {uid}"
+msgstr "UID: {uid}"
+
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "热门前 200 榜单｜数据来源：<0> Rootdata </0>"
 
@@ -1905,6 +1911,9 @@ msgstr "无法开启多设备登录功能，请稍后重试。"
 
 msgid "Sanctioned address."
 msgstr "黑名单地址。"
+
+msgid "Coming soon"
+msgstr "即将推出"
 
 msgid "Claim requirements"
 msgstr "领取条件"
@@ -2308,6 +2317,9 @@ msgstr "伪造的代币"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Cards"
+msgstr "卡片"
+
 msgid "Recent"
 msgstr "最近"
 
@@ -2696,6 +2708,9 @@ msgstr "未找到相关个人资料。"
 
 msgid "Muted contents"
 msgstr "已隐藏内容"
+
+msgid "Collections"
+msgstr "收藏"
 
 msgid "Sign to Authorize"
 msgstr "签名以授权"
@@ -3650,6 +3665,9 @@ msgstr "总损失"
 msgid "This service can't be configured here."
 msgstr "该服务无法在此处配置。"
 
+msgid "Assets"
+msgstr "资产"
+
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "关注 {handleOrEnsOrAddress}"
 
@@ -3920,6 +3938,9 @@ msgstr "待定"
 
 msgid "Owner can change balance"
 msgstr "所有者可以更改余额"
+
+msgid "Firefly User"
+msgstr "Firefly 用户"
 
 msgid "Next"
 msgstr "下一步"
@@ -4285,6 +4306,9 @@ msgstr "还没有账号? <0>注册</0>"
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>收到</2></0><3>来自</3>{targetAccount}的打赏"
 
+msgid "No tokens"
+msgstr "暂无代币"
+
 msgid "No function found that retrieves ownership"
 msgstr "没有找到检索所有权的功能"
 
@@ -4512,6 +4536,9 @@ msgstr "添加 API 密钥"
 msgid "Updated {name}"
 msgstr "已更新 {name}"
 
+msgid "Takes"
+msgstr "观点"
+
 msgid "Exchange Info"
 msgstr "交易所信息"
 
@@ -4520,6 +4547,12 @@ msgstr "设置你的个人资料"
 
 msgid "Reset Password"
 msgstr "重置密码"
+
+msgid "{leverage}x Long"
+msgstr "{leverage}x 做多"
+
+msgid "Show low-value assets"
+msgstr "显示小额资产"
 
 #. placeholder {0}: resolveSourcesName(SORTED_POLL_SOURCES, undefined, true)
 msgid "Polls are only available on {0}"
@@ -4967,6 +5000,9 @@ msgstr "请输入您的 2FA 确认码"
 msgid "Summarize this article"
 msgstr "总结这篇文章"
 
+msgid "Asset Overview"
+msgstr "资产概览"
+
 msgid "What is this channel about?"
 msgstr "这个频道在聊什么？"
 
@@ -5140,6 +5176,9 @@ msgstr "回复已中断。"
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "此代币合约是开源代码。你可以检查合约代码了解详情。 未知来源的代币合约很可能带有恶意的功能来欺诈其用户的资产。"
+
+msgid "{leverage}x Short"
+msgstr "{leverage}x 做空"
 
 msgid "Share image"
 msgstr "分享图片"
@@ -5502,6 +5541,9 @@ msgstr "在 {sourceName} 添加了 #{0}"
 
 msgid "Failed to switch chain"
 msgstr "切换失败"
+
+msgid "No stocks"
+msgstr "暂无股票"
 
 msgid "Browse Firefly"
 msgstr "浏览 Firefly"
@@ -6374,6 +6416,9 @@ msgstr "隐藏"
 
 msgid "Confirm to log out this account?"
 msgstr "确认登出该账户吗？"
+
+msgid "Hide low-value assets"
+msgstr "隐藏小额资产"
 
 msgid "Statistic"
 msgstr "统计"

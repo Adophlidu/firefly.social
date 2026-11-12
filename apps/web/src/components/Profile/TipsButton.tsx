@@ -48,7 +48,7 @@ export function TipsButton({ identity, handle, profiles }: Props) {
             icon={DollarCircleIcon}
             label={t`Tips`}
             loading={loading}
-            className="bg-bg text-second active:opacity-50 md:hover:opacity-60"
+            className="text-main"
             onClick={handleClick}
         />
     );

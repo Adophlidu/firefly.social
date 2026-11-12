@@ -416,6 +416,9 @@ msgstr "Partido Finalizado"
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>Capitalización de mercado = Precio actual x Suministro en circulación</0><1>Se refiere al valor total de mercado del suministro en circulación de una criptomoneda. Es similar a la medida del mercado de valores de multiplicar el precio por acción por las acciones disponibles en el mercado (no retenidas ni bloqueadas por personas con información privilegiada o por gobiernos)</1>"
 
+msgid "Crypto"
+msgstr "Cripto"
+
 msgid "Generating"
 msgstr "Generando"
 
@@ -1780,6 +1783,9 @@ msgstr "Grep"
 msgid "Funding Rate"
 msgstr "Tasa de financiación"
 
+msgid "UID: {uid}"
+msgstr "UID: {uid}"
+
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "Top 200 perfiles Web3 impulsados por <0>Rootdata</0>"
 
@@ -1916,6 +1922,9 @@ msgstr "No se pudo habilitar el inicio de sesión multidispositivo. Por favor, i
 
 msgid "Sanctioned address."
 msgstr "Dirección sancionada."
+
+msgid "Coming soon"
+msgstr "Próximamente"
 
 msgid "Claim requirements"
 msgstr "Requisitos de reclamación"
@@ -2320,6 +2329,9 @@ msgstr "Token Falso"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Cards"
+msgstr "Tarjetas"
+
 msgid "Recent"
 msgstr "Recientes"
 
@@ -2709,6 +2721,9 @@ msgstr "Perfil no encontrado."
 
 msgid "Muted contents"
 msgstr "Contenidos silenciados"
+
+msgid "Collections"
+msgstr "Colecciones"
 
 msgid "Sign to Authorize"
 msgstr "Firmar para Autorizar"
@@ -3670,6 +3685,9 @@ msgstr "Pérdidas Totales"
 msgid "This service can't be configured here."
 msgstr "Este servicio no se puede configurar aquí."
 
+msgid "Assets"
+msgstr "Activos"
+
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "Seguir a {handleOrEnsOrAddress}"
 
@@ -3943,6 +3961,9 @@ msgstr "Por definir"
 
 msgid "Owner can change balance"
 msgstr "El propietario puede cambiar el saldo"
+
+msgid "Firefly User"
+msgstr "Usuario de Firefly"
 
 msgid "Next"
 msgstr "Siguiente"
@@ -4310,6 +4331,9 @@ msgstr "¿No tienes cuenta de Farcaster? <0>Regístrate</0> en Firefly"
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>Recibiste una propina</2></0><3>de</3>{targetAccount}"
 
+msgid "No tokens"
+msgstr "Sin tokens"
+
 msgid "No function found that retrieves ownership"
 msgstr "No se encontró ninguna función que recupere la propiedad"
 
@@ -4538,6 +4562,9 @@ msgstr "Añadir clave de API"
 msgid "Updated {name}"
 msgstr "Se actualizó {name}"
 
+msgid "Takes"
+msgstr "Opiniones"
+
 msgid "Exchange Info"
 msgstr "Info de exchange"
 
@@ -4546,6 +4573,12 @@ msgstr "Configura tu perfil"
 
 msgid "Reset Password"
 msgstr "Restablecer Contraseña"
+
+msgid "{leverage}x Long"
+msgstr "{leverage}x Largo"
+
+msgid "Show low-value assets"
+msgstr "Mostrar activos de bajo valor"
 
 #. placeholder {0}: resolveSourcesName(SORTED_POLL_SOURCES, undefined, true)
 msgid "Polls are only available on {0}"
@@ -4996,6 +5029,9 @@ msgstr "Por favor, introduzca su código de confirmación 2FA"
 msgid "Summarize this article"
 msgstr "Resume este artículo"
 
+msgid "Asset Overview"
+msgstr "Resumen de activos"
+
 msgid "What is this channel about?"
 msgstr "¿De qué trata este canal?"
 
@@ -5171,6 +5207,9 @@ msgstr "La respuesta se interrumpió."
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "Este contrato de token es de código abierto. Puede consultar el código del contrato para más detalles. Los contratos de tokens sin código fuente probablemente tengan funciones maliciosas para defraudar a sus usuarios de sus activos."
+
+msgid "{leverage}x Short"
+msgstr "{leverage}x Corto"
 
 msgid "Share image"
 msgstr "Compartir imagen"
@@ -5533,6 +5572,9 @@ msgstr "Agregaste #{0} en {sourceName}"
 
 msgid "Failed to switch chain"
 msgstr "Error al cambiar de cadena"
+
+msgid "No stocks"
+msgstr "Sin acciones"
 
 msgid "Browse Firefly"
 msgstr "Explorar Firefly"
@@ -6413,6 +6455,9 @@ msgstr "Silenciar"
 
 msgid "Confirm to log out this account?"
 msgstr "¿Confirmar cerrar sesión en esta cuenta?"
+
+msgid "Hide low-value assets"
+msgstr "Ocultar activos de bajo valor"
 
 msgid "Statistic"
 msgstr "Estadística"

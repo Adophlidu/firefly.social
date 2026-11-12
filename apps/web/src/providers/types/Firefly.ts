@@ -2065,7 +2065,44 @@ export type PrivyWalletResponse = Response<PrivyWallet | null>;
 export type GetMultiChainTokenListResponse = Response<Response<{ tokenAssets: TokenAsset[] }>>; // double layers from server response
 
 /** `/v1/wallet/portfolio/summary` — only the field the profile Net Worth reads; the full shape lives in apps/wallet. */
-export type GetWalletPortfolioSummaryResponse = Response<{ total_assets: { usd_value: string } }>;
+/** Account buckets of `/v1/wallet/portfolio/*`; mirrors apps/wallet's types. */
+export type PortfolioAccountType = 'total' | 'tokens' | 'predictions' | 'perps';
+
+export const PORTFOLIO_RANGES = ['1D', '1W', '1M', '1Y', 'ALL'] as const;
+export type PortfolioRange = (typeof PORTFOLIO_RANGES)[number];
+
+export interface WalletPortfolioPoint {
+    timestamp: number;
+    value: string;
+}
+
+export interface WalletPortfolioAccount {
+    usd_value: string;
+    /** Current value minus the value 24h ago. */
+    pnl_24h: string;
+    /** Already ×100: "-0.33" means −0.33%. */
+    pnl_24h_percent: string;
+}
+
+export interface WalletPortfolioSummaryData {
+    is_stale: boolean;
+    total_assets: WalletPortfolioAccount;
+    tokens: WalletPortfolioAccount;
+    predictions: WalletPortfolioAccount;
+    perps: WalletPortfolioAccount;
+}
+
+export type GetWalletPortfolioSummaryResponse = Response<WalletPortfolioSummaryData>;
+
+export interface WalletPortfolioChartData {
+    account_type: PortfolioAccountType;
+    range: PortfolioRange;
+    /** Already ×100: "5.84" means +5.84%. */
+    pnl_percent: string;
+    points: WalletPortfolioPoint[];
+}
+
+export type GetWalletPortfolioChartResponse = Response<WalletPortfolioChartData>;
 
 export type PostByAnonymousRateLimitsResponse = Response<{
     anon_post_x_blue: boolean;

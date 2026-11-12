@@ -1,7 +1,7 @@
 'use client';
 
 import type { LoginFallbackSource, ProfilePageSource, RequestedLoginSource, SocialSource } from '@dimensiondev/enums';
-import type { FireflyIdentity, WalletProfile } from '@dimensiondev/types/firefly';
+import type { FireflyAccountProfile, FireflyIdentity, WalletProfile } from '@dimensiondev/types/firefly';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { useQuery } from '@tanstack/react-query';
 import { notFound } from 'next/navigation.js';
@@ -29,6 +29,7 @@ interface ProfileHeaderProps {
     identity: FireflyIdentity;
     identityFromUrl: FireflyIdentity;
     walletProfile?: WalletProfile | null;
+    fireflyAccount?: FireflyAccountProfile | null;
 }
 
 const ProfileHeader = memo(function ProfileHeader({
@@ -36,6 +37,7 @@ const ProfileHeader = memo(function ProfileHeader({
     identity,
     identityFromUrl,
     walletProfile,
+    fireflyAccount,
 }: ProfileHeaderProps) {
     return (
         <>
@@ -45,6 +47,7 @@ const ProfileHeader = memo(function ProfileHeader({
                 identity={identity}
                 identityFromUrl={identityFromUrl}
                 walletProfile={walletProfile}
+                fireflyAccount={fireflyAccount}
             />
         </>
     );
@@ -82,6 +85,7 @@ const ProfileScaffold = memo(function ProfileScaffold({
                 identity={pageData.identity}
                 identityFromUrl={pageData.identityFromUrl}
                 walletProfile={pageData.walletProfile}
+                fireflyAccount={pageData.relatedProfile.account?.uid ? pageData.relatedProfile.account : null}
             />
             {state === 'loading' ? (
                 <Loading />

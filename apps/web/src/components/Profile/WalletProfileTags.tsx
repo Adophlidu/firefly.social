@@ -7,7 +7,6 @@ import SnsIcon from '@dimensiondev/assets/sns.svg';
 import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { NetworkType, RelatedWalletSource } from '@dimensiondev/enums';
 import type { VerifiedSource, WalletProfile } from '@dimensiondev/types/firefly';
-import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -17,7 +16,7 @@ import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
-import { memo, useMemo } from 'react';
+import { memo, type ReactNode, useMemo } from 'react';
 
 import { ProfileBadges } from '#/components/ProfileBadges/index.js';
 import { ProfileBadgeSurface } from '#/components/ProfileBadges/types.js';
@@ -27,7 +26,26 @@ interface WalletProfileTagsProps {
     profile: WalletProfile;
 }
 
-const ICON_SIZE = 16;
+/**
+ * Box size per glyph so every tag renders ~12px of ink: the SVGs pad differently
+ * (Base fills its box, X/Lens/Farcaster ~85%, EVM/ENS ~75%, Solana/SNS ~60%).
+ */
+const TAG_ICON_SIZE = {
+    base: 12,
+    relatedSource: 14,
+    evm: 16,
+    ens: 16,
+    solana: 20,
+    sns: 20,
+} as const;
+
+/** The verified sources RelatedSourceIcon has a glyph for; the rest render nothing. */
+const ICON_SOURCES = [RelatedWalletSource.lens, RelatedWalletSource.farcaster, RelatedWalletSource.twitter];
+
+/** A fixed 16px slot keeps the spacing even whatever box size the glyph needs. */
+function TagIconSlot({ children }: { children: ReactNode }) {
+    return <span className="flex size-4 shrink-0 items-center justify-center">{children}</span>;
+}
 
 function resolveVerifiedText({ source, provider }: VerifiedSource) {
     switch (source) {
@@ -65,9 +83,9 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
         Array<{
             id: string;
             Icon: typeof EnsIcon;
+            size: number;
             ensList: string[];
             className?: string;
-            itemClassName?: string;
         }>
     >(() => {
         if (networkType === NetworkType.Ethereum) {
@@ -76,6 +94,7 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
                     ? {
                           id: 'ens',
                           Icon: EnsIcon,
+                          size: TAG_ICON_SIZE.ens,
                           className: 'grayscale',
                           ensList: profile.ens,
                       }
@@ -84,8 +103,8 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
                     ? {
                           id: 'baseEth',
                           Icon: BaseIcon,
+                          size: TAG_ICON_SIZE.base,
                           className: 'text-[#767676]',
-                          itemClassName: 'text-[#0052ff]',
                           ensList: profile.baseEth.map((baseEns) => baseEns.handle),
                       }
                     : null,
@@ -102,6 +121,7 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
                 {
                     id: 'solana',
                     Icon: SnsIcon,
+                    size: TAG_ICON_SIZE.sns,
                     ensList: allList.map((x) => x.handle),
                 },
             ];
@@ -114,10 +134,9 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
         return <Skeleton className="ml-1 mr-auto h-6 w-[120px]" />;
     }
 
-    const dynamicTagsCount =
-        (walletRelation?.verifiedSources?.filter((x) =>
-            [RelatedWalletSource.lens, RelatedWalletSource.farcaster, RelatedWalletSource.twitter].includes(x.source),
-        )?.length ?? 0) + allEnsList.length;
+    // An empty slot would still take 16px, so only sources with a glyph get one.
+    const verifiedSources = walletRelation?.verifiedSources?.filter((x) => ICON_SOURCES.includes(x.source)) ?? [];
+    const dynamicTagsCount = verifiedSources.length + allEnsList.length;
 
     return (
         <div
@@ -127,36 +146,38 @@ export const WalletProfileTags = memo<WalletProfileTagsProps>(function WalletPro
                 surface={ProfileBadgeSurface.ProfilePage}
                 target={{ type: 'wallet', address: profile.address }}
             />
-            {networkType === NetworkType.Ethereum ? <EvmIcon width={ICON_SIZE} height={ICON_SIZE} /> : null}
-            {networkType === NetworkType.Solana ? <SolanaIcon width={ICON_SIZE} height={ICON_SIZE} /> : null}
-            {walletRelation?.verifiedSources?.map((x) => {
-                return (
-                    <Tooltip key={x.source} content={resolveVerifiedText(x)} placement="bottom">
-                        <RelatedSourceIcon className="cursor-pointer" source={x.source} size={ICON_SIZE - 2} />
-                    </Tooltip>
-                );
-            })}
-            {allEnsList.map(({ Icon, ensList, id, className, itemClassName }) => (
-                <EntityHoverCard
-                    key={id}
-                    maxWidth={304}
-                    content={
-                        <div className="no-scrollbar flex max-h-[100px] flex-wrap gap-x-[15px] overflow-auto rounded-2xl border-[0.5px] border-secondaryLine bg-primaryBottom p-3">
-                            {ensList.map((ens) => {
-                                return (
-                                    <div className="flex items-center gap-[5px]" key={`${id}-${ens}`}>
-                                        <Icon width={13} height={13} className={itemClassName} />
-                                        <span className="text-micro font-bold leading-4 text-main">{ens}</span>
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    }
-                >
+            {networkType === NetworkType.Ethereum ? (
+                <TagIconSlot>
+                    <EvmIcon width={TAG_ICON_SIZE.evm} height={TAG_ICON_SIZE.evm} className="shrink-0" />
+                </TagIconSlot>
+            ) : null}
+            {networkType === NetworkType.Solana ? (
+                <TagIconSlot>
+                    <SolanaIcon width={TAG_ICON_SIZE.solana} height={TAG_ICON_SIZE.solana} className="shrink-0" />
+                </TagIconSlot>
+            ) : null}
+            {verifiedSources.map((x) => (
+                <Tooltip key={x.source} content={resolveVerifiedText(x)} placement="bottom">
                     <span>
-                        <Icon width={13} height={13} className={cn('cursor-pointer', className)} />
+                        <TagIconSlot>
+                            <RelatedSourceIcon
+                                className="shrink-0 cursor-pointer"
+                                source={x.source}
+                                size={TAG_ICON_SIZE.relatedSource}
+                            />
+                        </TagIconSlot>
                     </span>
-                </EntityHoverCard>
+                </Tooltip>
+            ))}
+            {allEnsList.map(({ Icon, ensList, id, className, size }) => (
+                // Plain-text Tooltip, exactly like the verified-source icons beside it.
+                <Tooltip key={id} placement="bottom" content={ensList.join(', ')}>
+                    <span>
+                        <TagIconSlot>
+                            <Icon width={size} height={size} className={cn('shrink-0 cursor-pointer', className)} />
+                        </TagIconSlot>
+                    </span>
+                </Tooltip>
             ))}
         </div>
     );

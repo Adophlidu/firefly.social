@@ -6,14 +6,13 @@ import { IconButton } from '@dimensiondev/ui/IconButton';
 import { t } from '@lingui/core/macro';
 import urlcat from 'urlcat';
 
-import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { useCopyText } from '#/hooks/useCopyText.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
-import type { Profile } from '#/providers/types/SocialMedia.js';
 
-export function ShareButton({ profile }: { profile: Profile }) {
-    const baseUrl = urlcat(SITE_URL, getProfileUrl(profile));
+/** Copies the (shortened) share link of a profile page; `path` is the page's site-relative URL. */
+export function ShareButton({ path }: { path: string }) {
+    const baseUrl = urlcat(SITE_URL, path);
     const longUrl = useShareUrl(baseUrl);
     const { isPending, register } = useShortShareUrl(longUrl);
     const [, handleCopy] = useCopyText(longUrl);
@@ -22,7 +21,7 @@ export function ShareButton({ profile }: { profile: Profile }) {
             icon={ShareIcon}
             label={t`Share`}
             loading={isPending}
-            className="bg-lightBg text-second hover:bg-bg active:bg-bg active:opacity-50 md:hover:opacity-60"
+            className="text-main"
             onClick={async () => {
                 const resolvedUrl = await register();
                 handleCopy(resolvedUrl);

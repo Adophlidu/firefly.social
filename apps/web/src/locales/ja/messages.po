@@ -412,6 +412,9 @@ msgstr "終了した試合"
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>時価総額 = 現在価格 x 流通供給量</0><1>とは、暗号通貨の流通供給量の合計市場価値を指します。これは株式市場の指標に似ており、1 株あたりの価格に市場の発行済株式数 (内部関係者や政府によって所有および拘束されていない) を乗じたものです。</1>"
 
+msgid "Crypto"
+msgstr "暗号資産"
+
 msgid "Generating"
 msgstr "生成中"
 
@@ -1770,6 +1773,9 @@ msgstr "Grep"
 msgid "Funding Rate"
 msgstr "資金調達率"
 
+msgid "UID: {uid}"
+msgstr "UID: {uid}"
+
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "<0>Rootdata</0> が提供するトップ 200 Web3 プロフィール"
 
@@ -1905,6 +1911,9 @@ msgstr "マルチデバイスログインの有効化に失敗しました。後
 
 msgid "Sanctioned address."
 msgstr "制裁対象のアドレスです。"
+
+msgid "Coming soon"
+msgstr "近日公開"
 
 msgid "Claim requirements"
 msgstr "受け取り条件"
@@ -2308,6 +2317,9 @@ msgstr "偽トークン"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Cards"
+msgstr "カード"
+
 msgid "Recent"
 msgstr "最近"
 
@@ -2696,6 +2708,9 @@ msgstr "プロフィールが見つかりませんでした。"
 
 msgid "Muted contents"
 msgstr "ミュートしたコンテンツ"
+
+msgid "Collections"
+msgstr "コレクション"
 
 msgid "Sign to Authorize"
 msgstr "署名して承認"
@@ -3650,6 +3665,9 @@ msgstr "総損失"
 msgid "This service can't be configured here."
 msgstr "このサービスはここでは設定できません。"
 
+msgid "Assets"
+msgstr "資産"
+
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} をフォロー"
 
@@ -3920,6 +3938,9 @@ msgstr "未定"
 
 msgid "Owner can change balance"
 msgstr "オーナーは残高を変更できます"
+
+msgid "Firefly User"
+msgstr "Firefly ユーザー"
 
 msgid "Next"
 msgstr "次へ"
@@ -4285,6 +4306,9 @@ msgstr "Farcaster アカウントがありませんか？ Firefly で<0>登録</
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>チップを受け取りました</2></0><3>送信者</3>{targetAccount}"
 
+msgid "No tokens"
+msgstr "トークンはありません"
+
 msgid "No function found that retrieves ownership"
 msgstr "所有権を取得する機能が見つかりません"
 
@@ -4512,6 +4536,9 @@ msgstr "API キーを追加"
 msgid "Updated {name}"
 msgstr "{name} を更新しました"
 
+msgid "Takes"
+msgstr "テイク"
+
 msgid "Exchange Info"
 msgstr "取引所情報"
 
@@ -4520,6 +4547,12 @@ msgstr "プロフィールを設定"
 
 msgid "Reset Password"
 msgstr "パスワードをリセット"
+
+msgid "{leverage}x Long"
+msgstr "{leverage}x ロング"
+
+msgid "Show low-value assets"
+msgstr "少額資産を表示"
 
 #. placeholder {0}: resolveSourcesName(SORTED_POLL_SOURCES, undefined, true)
 msgid "Polls are only available on {0}"
@@ -4967,6 +5000,9 @@ msgstr "2FA 確認コードを入力してください"
 msgid "Summarize this article"
 msgstr "この記事を要約して"
 
+msgid "Asset Overview"
+msgstr "資産概要"
+
 msgid "What is this channel about?"
 msgstr "このチャンネルは何について話していますか？"
 
@@ -5140,6 +5176,9 @@ msgstr "返信が中断されました。"
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "このトークンコントラクトはオープンソースです。詳細はコントラクトコードを確認してください。ソース不明のトークンコントラクトには、ユーザーの資産を詐取する悪意のある機能がある可能性があります。"
+
+msgid "{leverage}x Short"
+msgstr "{leverage}x ショート"
 
 msgid "Share image"
 msgstr "画像を共有"
@@ -5502,6 +5541,9 @@ msgstr "{sourceName} で #{0} を追加しました"
 
 msgid "Failed to switch chain"
 msgstr "チェーンの切り替えに失敗しました"
+
+msgid "No stocks"
+msgstr "株式はありません"
 
 msgid "Browse Firefly"
 msgstr "Fireflyを見る"
@@ -6374,6 +6416,9 @@ msgstr "ミュート"
 
 msgid "Confirm to log out this account?"
 msgstr "このアカウントからログアウトしますか？"
+
+msgid "Hide low-value assets"
+msgstr "少額資産を非表示"
 
 msgid "Statistic"
 msgstr "統計"

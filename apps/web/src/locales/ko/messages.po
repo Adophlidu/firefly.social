@@ -412,6 +412,9 @@ msgstr "종료된 경기"
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>시가총액 = 현재 가격 x 유통량</0><1>은 암호화폐 유통량의 총 시장 가치를 나타냅니다. 이는 주당 가격에 시장에 발행된 주식(내부자, 정부가 소유하고 보유하지 않은 주식)을 곱한 주식 시장 측정치와 유사합니다.</1>"
 
+msgid "Crypto"
+msgstr "암호화폐"
+
 msgid "Generating"
 msgstr "생성 중"
 
@@ -1770,6 +1773,9 @@ msgstr "Grep"
 msgid "Funding Rate"
 msgstr "펀딩 비율"
 
+msgid "UID: {uid}"
+msgstr "UID: {uid}"
+
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "<0>Rootdata</0> 기반 상위 200개 Web3 프로필"
 
@@ -1905,6 +1911,9 @@ msgstr "다중 기기 로그인을 활성화하지 못했습니다. 나중에 �
 
 msgid "Sanctioned address."
 msgstr "제재 대상 주소입니다."
+
+msgid "Coming soon"
+msgstr "곧 제공 예정"
 
 msgid "Claim requirements"
 msgstr "수령 조건"
@@ -2308,6 +2317,9 @@ msgstr "가짜 토큰"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Cards"
+msgstr "카드"
+
 msgid "Recent"
 msgstr "최근"
 
@@ -2696,6 +2708,9 @@ msgstr "프로필을 찾을 수 없습니다."
 
 msgid "Muted contents"
 msgstr "숨긴 콘텐츠"
+
+msgid "Collections"
+msgstr "컬렉션"
 
 msgid "Sign to Authorize"
 msgstr "서명하여 승인"
@@ -3650,6 +3665,9 @@ msgstr "총 손실"
 msgid "This service can't be configured here."
 msgstr "이 서비스는 여기에서 설정할 수 없습니다."
 
+msgid "Assets"
+msgstr "자산"
+
 msgid "Follow {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} 팔로우"
 
@@ -3920,6 +3938,9 @@ msgstr "미정"
 
 msgid "Owner can change balance"
 msgstr "소유자가 잔액을 변경할 수 있음"
+
+msgid "Firefly User"
+msgstr "Firefly 사용자"
 
 msgid "Next"
 msgstr "다음"
@@ -4285,6 +4306,9 @@ msgstr "Farcaster 계정이 없으신가요? Firefly에서 <0>가입</0>"
 msgid "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 msgstr "<0><1/><2>팁을 받았습니다</2></0><3>보낸 사람:</3>{targetAccount}"
 
+msgid "No tokens"
+msgstr "토큰 없음"
+
 msgid "No function found that retrieves ownership"
 msgstr "소유권을 조회하는 기능을 찾을 수 없습니다"
 
@@ -4512,6 +4536,9 @@ msgstr "API 키 추가"
 msgid "Updated {name}"
 msgstr "{name}을(를) 업데이트함"
 
+msgid "Takes"
+msgstr "테이크"
+
 msgid "Exchange Info"
 msgstr "거래소 정보"
 
@@ -4520,6 +4547,12 @@ msgstr "프로필 설정"
 
 msgid "Reset Password"
 msgstr "비밀번호 재설정"
+
+msgid "{leverage}x Long"
+msgstr "{leverage}x 롱"
+
+msgid "Show low-value assets"
+msgstr "소액 자산 표시"
 
 #. placeholder {0}: resolveSourcesName(SORTED_POLL_SOURCES, undefined, true)
 msgid "Polls are only available on {0}"
@@ -4967,6 +5000,9 @@ msgstr "2FA 확인 코드를 입력하세요"
 msgid "Summarize this article"
 msgstr "이 글을 요약해 주세요"
 
+msgid "Asset Overview"
+msgstr "자산 개요"
+
 msgid "What is this channel about?"
 msgstr "이 채널은 어떤 곳인가요?"
 
@@ -5140,6 +5176,9 @@ msgstr "응답이 중단되었습니다."
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "이 토큰 컨트랙트는 오픈 소스입니다. 컨트랙트 코드에서 자세한 내용을 확인할 수 있습니다. 출처가 불분명한 토큰 컨트랙트는 사용자 자산을 사취하는 악성 기능이 있을 수 있습니다."
+
+msgid "{leverage}x Short"
+msgstr "{leverage}x 숏"
 
 msgid "Share image"
 msgstr "이미지 공유"
@@ -5502,6 +5541,9 @@ msgstr "{sourceName}에서 #{0} 추가함"
 
 msgid "Failed to switch chain"
 msgstr "체인 전환에 실패했습니다"
+
+msgid "No stocks"
+msgstr "주식 없음"
 
 msgid "Browse Firefly"
 msgstr "Firefly 둘러보기"
@@ -6374,6 +6416,9 @@ msgstr "숨기기"
 
 msgid "Confirm to log out this account?"
 msgstr "이 계정에서 로그아웃하시겠습니까?"
+
+msgid "Hide low-value assets"
+msgstr "소액 자산 숨기기"
 
 msgid "Statistic"
 msgstr "통계"

@@ -2,11 +2,12 @@
 
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import type { FireflyIdentity, WalletProfile } from '@dimensiondev/types/firefly';
+import type { FireflyAccountProfile, FireflyIdentity, WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { cn } from '@dimensiondev/utils/cn';
 import { useContext } from 'react';
 
+import { Image } from '#/components/Image.js';
 import { ProfileSourceTabs } from '#/components/Profile/ProfileSourceTabs/index.js';
 import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
@@ -15,6 +16,7 @@ import { getLargeTwitterAvatar } from '#/providers/twitter/getLargeTwitterAvatar
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 const AVATAR_SIZE = 88;
+const FIREFLY_BANNER = '/image/firefly-profile-banner.png';
 
 function resolveAvatar(socialProfile: Profile | null, walletProfile?: WalletProfile | null) {
     if (walletProfile) return walletProfile.avatar ?? getStampAvatarByProfileId(Source.Wallet, walletProfile.address);
@@ -29,24 +31,30 @@ export function ProfileHero({
     identity,
     identityFromUrl,
     walletProfile,
+    fireflyAccount,
 }: {
-    source: ProfilePageSource;
+    source: ProfilePageSource | Source.Firefly;
     identity: FireflyIdentity;
     identityFromUrl: FireflyIdentity;
     walletProfile?: WalletProfile | null;
+    /** The linked Firefly account, if any; on the Firefly tab it also supplies the avatar. */
+    fireflyAccount?: FireflyAccountProfile | null;
 }) {
     const { refreshedSocialProfile: socialProfile } = useContext(ProfileContext);
     const { isHacked, isRisky } = useWalletRisk(source === Source.Wallet ? walletProfile : null);
     const isDanger = isHacked || isRisky;
     const avatar =
-        source === Source.WalletMix
-            ? getStampAvatarByProfileId(Source.Wallet, identity.id)
-            : resolveAvatar(socialProfile, walletProfile);
+        source === Source.Firefly
+            ? fireflyAccount?.avatar || getStampAvatarByProfileId(Source.Firefly, identity.id)
+            : source === Source.WalletMix
+              ? getStampAvatarByProfileId(Source.Wallet, identity.id)
+              : resolveAvatar(socialProfile, walletProfile);
 
     return (
         <div className="relative z-30">
             <div
-                className={cn('aspect-[3/1] max-h-52 w-full', {
+                className={cn('relative aspect-[3/1] max-h-52 w-full overflow-hidden', {
+                    'bg-highlight/40': source === Source.Firefly,
                     'bg-farcasterBg': source === Source.Farcaster,
                     'bg-lensBg': source === Source.Lens,
                     'bg-xBg': source === Source.Twitter,
@@ -54,10 +62,14 @@ export function ProfileHero({
                     'bg-walletBg': source === Source.WalletMix || (source === Source.Wallet && !isDanger),
                     'bg-dangerBg': source === Source.Wallet && isDanger,
                 })}
-            />
+            >
+                {source === Source.Firefly ? (
+                    <Image src={FIREFLY_BANNER} alt="" fill priority sizes="624px" className="object-cover" />
+                ) : null}
+            </div>
             <div className="flex items-end justify-between gap-4 px-6">
                 <div
-                    className="-mt-11 shrink-0 rounded-full bg-primaryBottom"
+                    className="relative z-10 -mt-11 shrink-0 rounded-full bg-primaryBottom"
                     style={{ width: AVATAR_SIZE, height: AVATAR_SIZE }}
                 >
                     {avatar ? (
@@ -70,7 +82,11 @@ export function ProfileHero({
                     ) : null}
                 </div>
                 <div className="min-w-0 pb-1">
-                    <ProfileSourceTabs identity={identity} identityFromUrl={identityFromUrl} />
+                    <ProfileSourceTabs
+                        identity={identity}
+                        identityFromUrl={identityFromUrl}
+                        fireflyUid={fireflyAccount?.uid}
+                    />
                 </div>
             </div>
         </div>
