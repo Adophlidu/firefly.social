@@ -18,7 +18,6 @@ import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 import type { TransferProgressReporter } from '#/helpers/transfer/progress.js';
 import { waitForPolymarketWithdraw } from '#/helpers/waitForPolymarketWithdraw.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
-import { getPolymarketProfileListQueryOptions } from '#/queries/firefly/getPolymarketProfileListQueryOptions.js';
 import { getPolymarketUserValueQueryOptions } from '#/queries/polymarket/getPolymarketUserValueQueryOptions.js';
 import { showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
@@ -132,10 +131,8 @@ export function usePolymarketWithdrawToWallet({
             store.set(showEmbeddedWalletUIAtom, true);
             optimisticSubtractBalance(queryClient, proxyAddress!, variables?.amount ?? amount);
             onProgress?.('settling');
-            const profileQuery = getPolymarketProfileListQueryOptions(proxyAddress!, true);
 
             await Promise.allSettled([
-                queryClient.refetchQueries({ queryKey: profileQuery.queryKey, exact: true, type: 'all' }),
                 queryClient.refetchQueries({
                     queryKey: getPolymarketUserValueQueryOptions(proxyAddress!).queryKey,
                     exact: true,

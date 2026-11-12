@@ -24,7 +24,6 @@ import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js'
 import type { SwapToken } from '#/providers/swap/types.js';
 import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getPolymarketProfileListQueryOptions } from '#/queries/firefly/getPolymarketProfileListQueryOptions.js';
 import { getPolymarketUserValueQueryOptions } from '#/queries/polymarket/getPolymarketUserValueQueryOptions.js';
 import { showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';
 import { store } from '#/store/index.js';
@@ -157,9 +156,6 @@ export function useAddFunds(options: Options) {
                     queryKey: getPolymarketAccountQueryOptions().queryKey,
                     exact: true,
                     type: 'all',
-                }),
-                queryClient.refetchQueries({
-                    queryKey: getPolymarketProfileListQueryOptions(proxyAddress, true).queryKey,
                 }),
                 // Prefix-wide: the deposit spends EOA tokens too, so every wallet token
                 // list must go stale — not just the proxy's USDC row (FW-8277).

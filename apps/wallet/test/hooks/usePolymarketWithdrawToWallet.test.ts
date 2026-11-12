@@ -40,9 +40,6 @@ vi.mock('#/helpers/waitForPolymarketWithdraw.js', () => ({ waitForPolymarketWith
 vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
     useEmbeddedWalletAddresses: () => ({ evmAddress: '0x1', solanaAddress: 'sol' }),
 }));
-vi.mock('#/queries/firefly/getPolymarketProfileListQueryOptions.js', () => ({
-    getPolymarketProfileListQueryOptions: () => ({ queryKey: ['profile'] }),
-}));
 vi.mock('#/queries/polymarket/getPolymarketUserValueQueryOptions.js', () => ({
     getPolymarketUserValueQueryOptions: () => ({ queryKey: ['value'] }),
 }));

@@ -54,7 +54,6 @@ import {
     type PolymarketClaimV2Response,
     type PolymarketDepositAddressesResponse,
     type PolymarketPositionV2,
-    type PolymarketProfileListResponse,
     type PolymarketProfilePnLResponse,
     type PolymarketProfileResponse,
     type PolymarketUpgradeResponse,
@@ -290,14 +289,6 @@ export class FireflyEndpoint extends Fetch {
             is_polymarketProxy: isPolymarketProxy,
             // Note: API has a typo - "betsPlatorm" instead of "betsPlatform"
             betsPlatorm: platform,
-        });
-        return resolveFireflyResponseData(result.data);
-    }
-
-    async getPolymarketProfileList(wallet: Address[], isPolymarketProxy: boolean) {
-        const result = await this.post<PolymarketProfileListResponse>(`/v1/polymarket/profile/list`, {
-            wallet,
-            is_polymarketProxy: isPolymarketProxy,
         });
         return resolveFireflyResponseData(result.data);
     }

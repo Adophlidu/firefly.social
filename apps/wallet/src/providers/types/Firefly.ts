@@ -187,21 +187,6 @@ export interface PolymarketProfileData {
 
 export type PolymarketProfileResponse = Response<PolymarketProfileData>;
 
-export interface PolymarketProfileListItem {
-    wallet: Address;
-    proxy: Address;
-    pnl?: number;
-    pnl_rate?: number;
-    cash_balance?: number;
-    notfill_balance?: number;
-    /**
-     * Total portfolio/balance in USD (as returned by backend).
-     */
-    balance?: number;
-}
-
-export type PolymarketProfileListResponse = Response<PolymarketProfileListItem[]>;
-
 export type PolymarketWithdrawResponse = Response<{
     hash: Hex | '';
     status: 'success' | 'failed';
