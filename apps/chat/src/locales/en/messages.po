@@ -317,9 +317,6 @@ msgstr "Retry"
 msgid "Get Post"
 msgstr "Get Post"
 
-msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
-
 msgid "Show less"
 msgstr "Show less"
 
@@ -487,6 +484,9 @@ msgstr "Scroll tabs left"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "US Spot BTC ETF Flows"
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "Only approved followers can see these posts. To request access, click Follow."
 
 msgid "Recent articles by vitalik.eth."
 msgstr "Recent articles by vitalik.eth."

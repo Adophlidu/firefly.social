@@ -120,11 +120,11 @@ Not empty states, leave them alone: `NotFound` pages (`not-found.tsx`, `GhostErr
 
 Three sizes, chosen by the container, not by the screen:
 
-| size | Use for                                                                                                                                                                                           | Illustration                   | Padding (y)    | Message                   | Description         | Illustration → message | Message → description | Text → action |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | -------------- | ------------------------- | ------------------- | ---------------------- | --------------------- | ------------- |
-| `lg` | A list that is the main content of a page or tab: feeds, profile tabs, followers, notifications, bookmarks, search results, chat Artifacts page                                                   | 160×128                        | 80px (`py-20`) | 15px (`text-medium`) bold | 14px (`text-sm`)    | 16px                   | 4px                   | 24px          |
-| `md` | A list inside a modal, drawer, side panel, picker or fixed-height box: wallet token/network pickers, wallet tabs, chat history drawer, compose drafts, red packet history, prediction open orders | 120×96                         | 48px (`py-12`) | 14px (`text-sm`) bold     | 13px (`text-small`) | 12px                   | 4px                   | 16px          |
-| `sm` | A small widget or a section inside a card: charts, order books, perps panels, holders, search suggestions, settings sub-lists, calendar                                                           | none by default (opt-in 80×64) | 24px (`py-6`)  | 14px (`text-sm`) regular  | 13px (`text-small`) | 8px                    | 4px                   | 12px          |
+| size | Use for                                                                                                                                                                                           | Illustration                   | Padding (y)    | Message                   | Description      | Illustration → message | Message → description | Text → action |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | -------------- | ------------------------- | ---------------- | ---------------------- | --------------------- | ------------- |
+| `lg` | A list that is the main content of a page or tab: feeds, profile tabs, followers, notifications, bookmarks, search results, chat Artifacts page                                                   | 160×128                        | 80px (`py-20`) | 15px (`text-medium`) bold | 12px (`text-xs`) | 16px                   | 4px                   | 24px          |
+| `md` | A list inside a modal, drawer, side panel, picker or fixed-height box: wallet token/network pickers, wallet tabs, chat history drawer, compose drafts, red packet history, prediction open orders | 120×96                         | 48px (`py-12`) | 14px (`text-sm`) bold     | 12px (`text-xs`) | 12px                   | 4px                   | 16px          |
+| `sm` | A small widget or a section inside a card: charts, order books, perps panels, holders, search suggestions, settings sub-lists, calendar                                                           | none by default (opt-in 80×64) | 24px (`py-6`)  | 14px (`text-sm`) medium   | 12px (`text-xs`) | 8px                    | 4px                   | 12px          |
 
 - Text is always centered, with `max-w-xs` (320px) on the description so long hints wrap.
 - `fill` (boolean) makes the block `flex-1` and vertically centered in its parent instead of using top padding. It replaces `position="absolute"`, `grow justify-center`, `h-[478px] justify-center` and `h-[274px]`. The fixed height stays on the parent.
@@ -132,11 +132,11 @@ Three sizes, chosen by the container, not by the screen:
 
 ### 3.2 Colors
 
-| Part         | Token         | Notes                                                                                                |
-| ------------ | ------------- | ---------------------------------------------------------------------------------------------------- |
-| Illustration | `text-third`  | Unchanged; all illustrations use `currentColor`.                                                     |
-| Message      | `text-second` | Bold at `lg` and `md`, regular at `sm`. Never `text-main`: the message is a subtext, not foreground. |
-| Description  | `text-second` | Regular, one step smaller than the message.                                                          |
+| Part         | Token         | Notes                                                                                           |
+| ------------ | ------------- | ----------------------------------------------------------------------------------------------- |
+| Illustration | `text-third`  | Unchanged; all illustrations use `currentColor`.                                                |
+| Message      | `text-second` | Bold at `lg`/`md`, medium at `sm`. Never `text-main`: the message is a subtext, not foreground. |
+| Description  | `text-second` | Regular `text-xs` (12px) under every size so it stays clearly smaller than the message.         |
 
 `text-secondary` (the blue-gray `#767f8d`) and `text-main` are not used in empty states, and callers do not recolor them (the wallet ui-v2 overrides were removed).
 

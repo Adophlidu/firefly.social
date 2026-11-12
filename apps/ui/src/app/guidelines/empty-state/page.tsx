@@ -42,19 +42,19 @@ const RULES: readonly GuidelineRule[] = [
         detail: (
             <>
                 Spacing between the picture, message, description and action, and the text colors (
-                <code>text-second</code>; the message is bold at lg and md), come from <code>size</code>. Do not pass
-                margins or padding through <code>className</code> or wrap the message in a spaced element. To center the
-                block in a fixed-height parent, pass <code>fill</code>.
+                <code>text-second</code> for both lines; never <code>text-main</code>), come from <code>size</code>. Do
+                not pass margins or padding through <code>className</code> or wrap the message in a spaced element. To
+                center the block in a fixed-height parent, pass <code>fill</code>.
             </>
         ),
     },
     {
-        title: 'One message, at most one action',
+        title: 'Message, optional smaller description, at most one action',
         detail: (
             <>
-                <code>message</code> says what is missing. <code>description</code> adds a hint when the next step is
-                not obvious. <code>action</code> holds a single <code>ActionButton</code> that leads somewhere useful;
-                never a row of buttons.
+                <code>message</code> says what is missing (bold at lg/md, medium at sm). <code>description</code> is an
+                optional hint in <code>text-xs</code> so it reads clearly below the message — do not match the message
+                size. <code>action</code> holds a single <code>ActionButton</code>; never a row of buttons.
             </>
         ),
     },

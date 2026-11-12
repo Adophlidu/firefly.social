@@ -1161,9 +1161,6 @@ msgstr "此钱包的代币兑换和 Hyperliquid 永续合约交易会显示在�
 msgid "2nd Half Result"
 msgstr "下半场结果"
 
-msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr "只有获得批准的关注者才能看到这些动态。<0/>如需申请访问权限，请点击关注。"
-
 msgid "Invite code"
 msgstr "邀请码"
 
@@ -1676,6 +1673,9 @@ msgstr "此页面请求使用你已登录的账号在 X 上转发一条帖子。
 
 msgid "TOTAL"
 msgstr "总额"
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "只有获得批准的关注者才能看到这些动态。如需申请访问权限，请点击关注。"
 
 msgid "Trade actions"
 msgstr "交易操作"
@@ -7610,7 +7610,7 @@ msgid "If you have multiple Firefly accounts created with different social login
 msgstr "如果你使用不同的社交账号创建了多个 Firefly 账户，删除此账户可以帮助你整合社交账号。但如果你仍想访问另一个社交账号绑定的 Firefly 钱包，建议你切换账户，而不是删除账户。"
 
 msgid "Like"
-msgstr ""
+msgstr "喜欢"
 
 msgid "Scan from another device"
 msgstr "从其他设备扫码"

@@ -247,9 +247,6 @@ msgstr "再試行"
 msgid "Get Post"
 msgstr "投稿を取得"
 
-msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。<0/>アクセスをリクエストするには、フォローをクリックしてください。"
-
 msgid "Show less"
 msgstr "表示を減らす"
 
@@ -393,6 +390,9 @@ msgstr "タブを左にスクロール"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "米国現物 BTC ETF の資金フロー"
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。アクセスをリクエストするには、フォローをクリックしてください。"
 
 msgid "Search conversation"
 msgstr "会話を検索"

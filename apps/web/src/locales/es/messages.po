@@ -1168,9 +1168,6 @@ msgstr "Aquí aparecerán los intercambios de tokens y las operaciones de perpet
 msgid "2nd Half Result"
 msgstr "Resultado del segundo tiempo"
 
-msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr "Solo los seguidores aprobados pueden ver estas publicaciones.<0/>Para solicitar acceso, haz clic en Seguir."
-
 msgid "Invite code"
 msgstr "Código de invitación"
 
@@ -1686,6 +1683,9 @@ msgstr "Esta página pide republicar una publicación en X con tu cuenta conecta
 
 msgid "TOTAL"
 msgstr "TOTAL"
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "Solo los seguidores aprobados pueden ver estas publicaciones. Para solicitar acceso, haz clic en Seguir."
 
 msgid "Trade actions"
 msgstr "Acciones de la operación"
@@ -7651,7 +7651,7 @@ msgid "If you have multiple Firefly accounts created with different social login
 msgstr "Si tienes varias cuentas de Firefly creadas con distintos inicios de sesión sociales, eliminar esta cuenta te ayudará a consolidar tus cuentas sociales en una sola. Sin embargo, si intentas acceder a otra cartera de Firefly vinculada a otra cuenta social, considera cambiar de cuenta en lugar de eliminarla."
 
 msgid "Like"
-msgstr ""
+msgstr "Me gusta"
 
 msgid "Scan from another device"
 msgstr "Escanear desde otro dispositivo"

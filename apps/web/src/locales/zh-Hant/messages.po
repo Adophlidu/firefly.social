@@ -1161,9 +1161,6 @@ msgstr "此錢包的代幣兌換和 Hyperliquid 永續合約交易會顯示在�
 msgid "2nd Half Result"
 msgstr "下半場結果"
 
-msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr "只有獲得批准的追蹤者才能查看這些貼文。<0/>如需申請存取權限，請點擊「追蹤」。"
-
 msgid "Invite code"
 msgstr "邀請碼"
 
@@ -1676,6 +1673,9 @@ msgstr "此頁面請求使用你已登入的帳號在 X 上轉發一篇貼文。
 
 msgid "TOTAL"
 msgstr "總計"
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "只有獲得批准的追蹤者才能查看這些貼文。如需申請存取權限，請點擊「追蹤」。"
 
 msgid "Trade actions"
 msgstr "交易操作"
@@ -7610,7 +7610,7 @@ msgid "If you have multiple Firefly accounts created with different social login
 msgstr "如果你使用不同的社交帳號建立了多個 Firefly 帳戶，刪除此帳戶可以幫助你整合所有社交帳戶。但如果你仍想存取綁定至另一個社交帳號的 Firefly 錢包，建議你切換帳戶，而不是刪除帳戶。"
 
 msgid "Like"
-msgstr ""
+msgstr "喜歡"
 
 msgid "Scan from another device"
 msgstr "從其他裝置掃碼"

@@ -6,7 +6,7 @@ export type NoResultsFallbackSize = 'sm' | 'md' | 'lg';
 
 export interface NoResultsFallbackProps extends Omit<HTMLProps<HTMLDivElement>, 'size' | 'action' | 'message'> {
     message: ReactNode;
-    /** A hint under the message for the next step. */
+    /** A hint under the message for the next step. Smaller and lighter than `message`. */
     description?: ReactNode;
     /** One call to action under the text, such as an ActionButton. */
     action?: ReactNode;
@@ -24,9 +24,10 @@ const SIZES = {
     lg: {
         container: 'py-20',
         illustration: { width: 160, height: 128 },
+        // 15px bold title vs 12px regular hint — keep a clear step, not 15/14.
         message: 'text-medium font-bold',
         gap: 'mt-4',
-        description: 'text-sm',
+        description: 'text-xs',
         action: 'mt-6',
     },
     md: {
@@ -34,15 +35,15 @@ const SIZES = {
         illustration: { width: 120, height: 96 },
         message: 'text-sm font-bold',
         gap: 'mt-3',
-        description: 'text-small',
+        description: 'text-xs',
         action: 'mt-4',
     },
     sm: {
         container: 'py-6',
         illustration: { width: 80, height: 64 },
-        message: 'text-sm',
+        message: 'text-sm font-medium',
         gap: 'mt-2',
-        description: 'text-small',
+        description: 'text-xs',
         action: 'mt-3',
     },
 } as const;
@@ -76,8 +77,10 @@ export function NoResultsFallback({
             ) : Illustration ? (
                 <Illustration {...spec.illustration} className="text-third shrink-0" />
             ) : null}
-            <div className={cn('break-words', spec.message, hasGraphic ? spec.gap : null)}>{message}</div>
-            {description ? <p className={cn('mt-1 max-w-xs', spec.description)}>{description}</p> : null}
+            <div className={cn('text-second break-words', spec.message, hasGraphic ? spec.gap : null)}>{message}</div>
+            {description ? (
+                <p className={cn('text-second mt-1 max-w-xs font-normal', spec.description)}>{description}</p>
+            ) : null}
             {action ? <div className={spec.action}>{action}</div> : null}
         </div>
     );

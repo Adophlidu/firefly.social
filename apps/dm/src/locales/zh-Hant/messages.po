@@ -247,9 +247,6 @@ msgstr "重試"
 msgid "Get Post"
 msgstr "取得貼文"
 
-msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr "只有獲得批准的追蹤者才能查看這些貼文。<0/>如需申請存取權限，請點擊「追蹤」。"
-
 msgid "Show less"
 msgstr "折疊"
 
@@ -393,6 +390,9 @@ msgstr "向左捲動標籤"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "美國現貨 BTC ETF 資金流"
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "只有獲得批准的追蹤者才能查看這些貼文。如需申請存取權限，請點擊「追蹤」。"
 
 msgid "Search conversation"
 msgstr "搜尋對話"

@@ -271,7 +271,8 @@ import { Link } from '#/components/Link.js';
                         },
                         {
                             label: 'With description and action',
-                            description: 'description adds a secondary line; action takes one ActionButton.',
+                            description:
+                                'description is text-xs under a larger message; action takes one ActionButton.',
                             render: (
                                 <NoResultsFallback
                                     size="sm"

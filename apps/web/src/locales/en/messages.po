@@ -1167,9 +1167,6 @@ msgstr "Token swaps and Hyperliquid perps trades from this wallet will show up h
 msgid "2nd Half Result"
 msgstr "2nd Half Result"
 
-msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
-
 msgid "Invite code"
 msgstr "Invite code"
 
@@ -1685,6 +1682,9 @@ msgstr "This page asks to repost a post on X with your signed-in account."
 
 msgid "TOTAL"
 msgstr "TOTAL"
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "Only approved followers can see these posts. To request access, click Follow."
 
 msgid "Trade actions"
 msgstr "Trade actions"

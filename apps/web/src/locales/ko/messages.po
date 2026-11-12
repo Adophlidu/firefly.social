@@ -1161,9 +1161,6 @@ msgstr "이 지갑의 토큰 스왑과 Hyperliquid 무기한 선물 거래가 �
 msgid "2nd Half Result"
 msgstr "후반 결과"
 
-msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다.<0/>접근을 요청하려면 팔로우를 클릭하세요."
-
 msgid "Invite code"
 msgstr "초대 코드"
 
@@ -1676,6 +1673,9 @@ msgstr "이 페이지가 로그인된 계정으로 X 게시물 리포스트를 �
 
 msgid "TOTAL"
 msgstr "합계"
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다. 접근을 요청하려면 팔로우를 클릭하세요."
 
 msgid "Trade actions"
 msgstr "거래 작업"
@@ -7610,7 +7610,7 @@ msgid "If you have multiple Firefly accounts created with different social login
 msgstr "다른 소셜 로그인으로 여러 Firefly 계정을 만든 경우 이 계정을 삭제하면 소셜 계정을 하나로 통합하는 데 도움이 됩니다. 그러나 다른 소셜 계정에 연결된 다른 Firefly 지갑에 액세스하려는 경우 삭제 대신 계정 전환을 고려하세요."
 
 msgid "Like"
-msgstr ""
+msgstr "좋아요"
 
 msgid "Scan from another device"
 msgstr "다른 기기에서 스캔"

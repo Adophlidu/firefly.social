@@ -251,9 +251,6 @@ msgstr "Reintentar"
 msgid "Get Post"
 msgstr "Obtener publicación"
 
-msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr "Solo los seguidores aprobados pueden ver estas publicaciones.<0/>Para solicitar acceso, haz clic en Seguir."
-
 msgid "Show less"
 msgstr "Mostrar menos"
 
@@ -397,6 +394,9 @@ msgstr "Desplazar pestañas a la izquierda"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "Flujos de ETF spot de BTC en EE. UU."
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "Solo los seguidores aprobados pueden ver estas publicaciones. Para solicitar acceso, haz clic en Seguir."
 
 msgid "Search conversation"
 msgstr "Buscar conversación"

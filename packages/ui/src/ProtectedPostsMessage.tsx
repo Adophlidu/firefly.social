@@ -9,11 +9,5 @@ export function ProtectedPostsMessage() {
 
 /** Description for the NoResultsFallback of a protected X profile. */
 export function ProtectedPostsDescription() {
-    return (
-        <Trans>
-            Only approved followers can see these posts.
-            <br />
-            To request access, click Follow.
-        </Trans>
-    );
+    return <Trans>Only approved followers can see these posts. To request access, click Follow.</Trans>;
 }

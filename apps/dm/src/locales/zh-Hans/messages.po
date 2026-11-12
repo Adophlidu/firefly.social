@@ -247,9 +247,6 @@ msgstr "重试"
 msgid "Get Post"
 msgstr "获取帖子"
 
-msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr "只有获得批准的关注者才能看到这些动态。<0/>如需申请访问权限，请点击关注。"
-
 msgid "Show less"
 msgstr "收起"
 
@@ -393,6 +390,9 @@ msgstr "向左滚动标签"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "美国现货 BTC ETF 资金流"
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "只有获得批准的关注者才能看到这些动态。如需申请访问权限，请点击关注。"
 
 msgid "Search conversation"
 msgstr "搜索对话"
