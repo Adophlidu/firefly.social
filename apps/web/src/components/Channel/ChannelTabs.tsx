@@ -14,5 +14,13 @@ interface ChannelTabsProps {
 }
 
 export const ChannelTabs = memo<ChannelTabsProps>(function ChannelTabs(props) {
-    return <GenericChannelTabs {...props} urlResolver={resolveChannelUrl} LinkComponent={Link} />;
+    return (
+        <GenericChannelTabs
+            {...props}
+            urlResolver={resolveChannelUrl}
+            LinkComponent={Link}
+            // Phones: pinned under the club title bar (60px), which is pinned under the app header.
+            className="transition-[top] duration-200 motion-reduce:transition-none max-md:sticky max-md:top-[calc(var(--mobile-header-offset,54px)+60px)] max-md:z-20"
+        />
+    );
 });

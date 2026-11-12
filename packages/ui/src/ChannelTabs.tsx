@@ -21,6 +21,8 @@ export interface ChannelTabsProps {
     currentTab: ChannelTabType;
     urlResolver: (channelId: string, source: SocialSource, tab: ChannelTabType) => string;
     LinkComponent: ComponentType<ChannelTabsLinkProps>;
+    /** Extra classes for the strip, e.g. to pin it under the page header. */
+    className?: string;
 }
 
 const TAB_LABELS: Record<ChannelTabType, ReactNode> = {
@@ -35,13 +37,14 @@ export const ChannelTabs = memo<ChannelTabsProps>(function ChannelTabs({
     channelId,
     urlResolver,
     LinkComponent,
+    className,
 }) {
     const tabTypes = CHANNEL_TAB_TYPE[source];
 
     if (tabTypes.length <= 1) return null;
 
     return (
-        <UnderlineTabs sticky={false} size="md">
+        <UnderlineTabs sticky={false} size="md" className={className}>
             {tabTypes.map((tab) => (
                 <UnderlineTab
                     component={LinkComponent}
