@@ -1,5 +1,5 @@
-import type { ChannelTabType, SocialSourceInURL } from '@dimensiondev/enums';
-import { Source, SourceInURL } from '@dimensiondev/enums';
+import type { SocialSourceInURL } from '@dimensiondev/enums';
+import { ChannelTabType, Source, SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps, SearchProps } from '@dimensiondev/types';
 import { resolveSocialSource } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation.js';
 
 import { ChannelContentList } from '#/components/Channel/ChannelContentList.js';
 import { ChannelProvider } from '#/components/Channel/ChannelProvider.js';
+import { MobileInlineComposer } from '#/components/Compose/MobileInlineComposer.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { getChannelPageData } from '#/providers/firefly/metadata/getChannelPageData.js';
 import { getChannelPageMetadata } from '#/providers/firefly/metadata/getChannelPageMetadata.js';
@@ -38,6 +39,7 @@ export default async function Page(props: Props) {
     return (
         <NoSSR mode="mounted">
             <ChannelProvider channel={channel}>
+                {type === ChannelTabType.Posts ? <MobileInlineComposer channel={channel} /> : null}
                 <ChannelContentList type={type} channel={channel} />
             </ChannelProvider>
         </NoSSR>
