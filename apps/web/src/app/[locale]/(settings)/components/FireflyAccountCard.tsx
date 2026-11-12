@@ -6,7 +6,6 @@ import { LogOutIcon } from '@dimensiondev/icons/LogOutIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { IconButton } from '@dimensiondev/ui/IconButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
@@ -83,25 +82,17 @@ export function FireflyAccountCard() {
                 <div className="ml-auto flex items-center space-x-2">
                     {isLoading ? (
                         <>
-                            {new Array(2).fill(0).map((_, i) => (
-                                <Skeleton key={i} className="size-7 rounded" />
-                            ))}
+                            <Skeleton className="size-9 rounded-lg" />
                         </>
                     ) : (
                         <>
-                            <IconButton
-                                icon={LogOutIcon}
-                                label={t`Log out`}
-                                className="text-danger"
-                                onClick={() => openLogoutModal()}
-                            />
                             <MoreActionMenu
                                 className="z-10"
                                 menuButton={
                                     <Tooltip content={<Trans>More</Trans>} placement="top">
                                         <HeadlessMenuButton
                                             aria-label={t`More`}
-                                            className="rounded p-1 outline-none hover:bg-lightBg"
+                                            className="flex size-9 items-center justify-center rounded-lg outline-none hover:bg-lightBg"
                                         >
                                             <MoreIcon width={20} height={20} className="size-5 shrink-0" />
                                         </HeadlessMenuButton>
@@ -125,6 +116,24 @@ export function FireflyAccountCard() {
                                                 <EditSquareIcon width={18} height={18} />
                                                 <span className="font-bold leading-[22px] text-main">
                                                     <Trans>Edit profile</Trans>
+                                                </span>
+                                            </MenuButton>
+                                        )}
+                                    </MenuItem>
+                                    {/* Destructive actions live in the menu with a label, not as a bare red icon
+                                        next to it (#11829 M26). openLogoutModal asks for confirmation. */}
+                                    <MenuItem>
+                                        {({ close }) => (
+                                            <MenuButton
+                                                className="w-full"
+                                                onClick={() => {
+                                                    close();
+                                                    openLogoutModal();
+                                                }}
+                                            >
+                                                <LogOutIcon width={18} height={18} className="text-danger" />
+                                                <span className="font-bold leading-[22px] text-danger">
+                                                    <Trans>Log out</Trans>
                                                 </span>
                                             </MenuButton>
                                         )}
