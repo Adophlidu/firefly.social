@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { selectPolymarketListMarketsForDisplay } from '#/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
+import {
+    selectPolymarketListMarketsForDisplay,
+    sortMarkets,
+} from '#/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 function market(
@@ -71,5 +74,27 @@ describe('selectPolymarketListMarketsForDisplay', () => {
         // a is eligible; inactive is not (active === false). Fallback also requires active !== false.
         const selected = selectPolymarketListMarketsForDisplay([a, inactive], undefined, 2);
         expect(selected.map((m) => m.id)).toEqual(['a']);
+    });
+});
+
+// The event detail page uses this too (#11829 M20), so the card and the page agree on the order.
+describe('sortMarkets', () => {
+    it('orders by probability when the event sorts by price', () => {
+        const low = market({ id: '1', prices: ['0.1', '0.9'] });
+        const high = market({ id: '2', prices: ['0.7', '0.3'] });
+        const mid = market({ id: '3', prices: ['0.4', '0.6'] });
+        expect(sortMarkets([low, high, mid], 'price').map((m) => m.id)).toEqual(['2', '3', '1']);
+    });
+
+    it('keeps threshold ladders in threshold order, not by probability', () => {
+        const above100k = market({ id: '1', groupItemThreshold: '2', prices: ['0.9', '0.1'] });
+        const above50k = market({ id: '2', groupItemThreshold: '1', prices: ['0.2', '0.8'] });
+        expect(sortMarkets([above100k, above50k]).map((m) => m.id)).toEqual(['2', '1']);
+    });
+
+    it('puts resolved and closed markets after the open ones', () => {
+        const closed = market({ id: '1', isClosed: true, prices: ['0.9', '0.1'] });
+        const open = market({ id: '2', prices: ['0.1', '0.9'] });
+        expect(sortMarkets([closed, open], 'price').map((m) => m.id)).toEqual(['2', '1']);
     });
 });

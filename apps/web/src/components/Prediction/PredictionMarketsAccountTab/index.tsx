@@ -19,6 +19,7 @@ import {
 } from '#/components/Prediction/PredictionMarketsAccountTab/SportAccountTabContext.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { collectMarketConditionIds } from '#/helpers/prediction/collectMarketConditionIds.js';
+import { sortMarkets } from '#/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
 import { usePolymarketOrderCancelledSubscriber } from '#/hooks/usePolymarketOrderCancelledSubscriber.js';
 import { getAccountMarketPositions } from '#/providers/firefly/prediction/getAccountMarketPositions.js';
 import { getPredictionOpenOrders } from '#/providers/prediction/getPredictionOpenOrders.js';
@@ -49,6 +50,10 @@ export const PredictionMarketsAccountTab = memo<PredictionMarketsAccountTabProps
     const { currentProfileSession } = useFireflyProfileStore();
 
     const markets = event?.markets || EMPTY_LIST;
+    // The same order as the event's list card (BetItem): by probability when the event asks for it
+    // (`sortBy: 'price'`, e.g. "who wins"), by threshold for ladders, so the detail page does not
+    // reshuffle what the card showed (#11829 M20).
+    const sortedMarkets = useMemo(() => sortMarkets(markets, event?.sortBy), [markets, event?.sortBy]);
     const marketIds = collectMarketConditionIds(markets);
     const enabled = !!currentProfileSession && platform === PredictionPlatform.Polymarket && marketIds.length > 0;
     const { data: positionAccounts } = useQuery({
@@ -163,7 +168,7 @@ export const PredictionMarketsAccountTab = memo<PredictionMarketsAccountTabProps
                 />
             ) : null}
             <MarketsAccountDataTabContent
-                markets={markets}
+                markets={sortedMarkets}
                 platform={platform}
                 wallets={wallets}
                 eventSlug={eventSlug || event.id}
