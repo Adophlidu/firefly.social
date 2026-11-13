@@ -1,19 +1,28 @@
 'use client';
 
+import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { createPerpsClient } from '@dimensiondev/perps-core';
+import { formatPerpsPercent, formatPerpsPnl } from '@dimensiondev/perps-core/utils';
 import { perpsAccountQueryOptions, type PerpsAddress, perpsMarketsQueryOptions } from '@dimensiondev/perps-react';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
+import type { ClearinghouseStateResponse } from '@nktkas/hyperliquid/api/info';
 import { useQueries, useQuery } from '@tanstack/react-query';
-import { memo, type ReactNode, useEffect, useMemo } from 'react';
+import BigNumber from 'bignumber.js';
+import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 
+import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
+
+type Position = ClearinghouseStateResponse['assetPositions'][number]['position'];
 
 /** A read-only Hyperliquid client owned by the list; the profile page has no PerpsClientProvider. */
 function useReadonlyPerpsClient() {
@@ -22,41 +31,89 @@ function useReadonlyPerpsClient() {
     return client;
 }
 
-function SignedUsd({ value }: { value: string | number }) {
-    const num = Number(value) || 0;
+// Figma 1773:32392 uses the new palette, which has no Tailwind tokens yet.
+const TEXT_SUCCESS = 'text-[#0CBB75]';
+const TEXT_LOSS = 'text-[#EC4E9D]';
+const TEXT_SECONDARY = 'text-[#3E454B] dark:text-second';
+const TEXT_TERTIARY = 'text-[#868F97]';
+
+function Tag({ className, children }: { className?: string; children: ReactNode }) {
     return (
-        <span className={cn('font-mono text-xs', num < 0 ? 'text-danger' : 'text-success')}>
-            {num < 0 ? '-' : '+'}${formatPrice(Math.abs(num))}
+        <span className={cn('rounded-full px-1.5 py-0.5 text-xs font-medium leading-4', TEXT_SECONDARY, className)}>
+            {children}
         </span>
     );
 }
 
-function Row({
-    title,
-    subtitle,
-    value,
-    detail,
-}: {
-    title: ReactNode;
-    subtitle: ReactNode;
-    value: ReactNode;
-    detail: ReactNode;
-}) {
+/** `+$99.99(+10.17%)`: unrealized PnL and its return on the position's margin. */
+function formatPnl(position: Position) {
+    const roe = new BigNumber(position.returnOnEquity).times(100);
+    const sign = roe.isNegative() ? '-' : '+';
+    return `${formatPerpsPnl(position.unrealizedPnl)}(${sign}${formatPerpsPercent(roe.abs().toFixed())})`;
+}
+
+const PositionCard = memo(function PositionCard({ position }: { position: Position }) {
+    const [sizeInCoin, setSizeInCoin] = useState(false);
+    const coinName = toPerpsCoinDisplayName(position.coin);
+    const isLong = Number(position.szi) > 0;
+    const isLoss = Number(position.unrealizedPnl) < 0;
+
     return (
-        <div className="flex items-center justify-between gap-3 py-3">
-            <div className="flex min-w-0 flex-col">
-                <span className="truncate text-sm font-bold text-main">{title}</span>
-                <span className="truncate text-xs text-second">{subtitle}</span>
-            </div>
-            <div className="flex shrink-0 flex-col items-end">
-                <span className="font-mono text-sm font-medium text-main">{value}</span>
-                {detail}
+        <div className="flex items-center gap-3 rounded-2xl bg-[#F6F8FA] p-3 dark:bg-bg">
+            <PerpsCoinIcon coin={position.coin} name={coinName} size={40} />
+            <div className="flex min-w-0 flex-1 items-end justify-between gap-3">
+                <div className="flex min-w-0 flex-col">
+                    <div className="flex items-center gap-1">
+                        <span className="truncate text-[15px] font-semibold leading-[22px] text-main">{coinName}</span>
+                        <div className="flex shrink-0 items-center gap-1">
+                            <Tag
+                                className={
+                                    isLong
+                                        ? cn('bg-[#0CBB75]/[.12]', TEXT_SUCCESS)
+                                        : 'bg-[#FA4646]/[.12] text-[#FA4646]'
+                                }
+                            >
+                                {isLong ? <Trans>Long</Trans> : <Trans>Short</Trans>}
+                            </Tag>
+                            <Tag>
+                                {position.leverage.type === 'isolated' ? <Trans>Isolated</Trans> : <Trans>Cross</Trans>}
+                            </Tag>
+                            <Tag>{position.leverage.value}x</Tag>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-1 text-sm leading-5">
+                        <span className={cn('font-medium', TEXT_TERTIARY)}>
+                            <Trans>Size</Trans>
+                        </span>
+                        <span className={cn('font-mono font-semibold', TEXT_SECONDARY)}>
+                            {sizeInCoin
+                                ? `${new BigNumber(position.szi).abs().toFixed()} ${coinName}`
+                                : `$${formatPrice(position.positionValue)}`}
+                        </span>
+                        <button
+                            type="button"
+                            aria-label={sizeInCoin ? t`Show size in USD` : t`Show size in ${coinName}`}
+                            className={cn('shrink-0', TEXT_SECONDARY)}
+                            onClick={() => setSizeInCoin((value) => !value)}
+                        >
+                            <TransferIcon width={14} height={14} />
+                        </button>
+                    </div>
+                </div>
+                <div className="flex shrink-0 flex-col items-end gap-1 text-sm leading-5">
+                    <span className={cn('font-medium uppercase', TEXT_TERTIARY)}>
+                        <Trans>PnL</Trans>
+                    </span>
+                    <span className={cn('font-mono font-semibold', isLoss ? TEXT_LOSS : TEXT_SUCCESS)}>
+                        {formatPnl(position)}
+                    </span>
+                </div>
             </div>
         </div>
     );
-}
+});
 
-/** Open positions across every Hyperliquid dex. */
+/** Open positions across every Hyperliquid dex (Figma 1773:32392). */
 export const FireflyPerpsPositions = memo(function FireflyPerpsPositions() {
     const { evmAddress } = useFireflyProfile();
     const client = useReadonlyPerpsClient();
@@ -81,28 +138,10 @@ export const FireflyPerpsPositions = memo(function FireflyPerpsPositions() {
     if (!positions.length) return <NoResultsFallback size="md" message={<Trans>No open positions</Trans>} />;
 
     return (
-        <div className="flex flex-col divide-y divide-line px-6">
-            {positions.map((position) => {
-                const isLong = Number(position.szi) > 0;
-                const leverage = position.leverage.value;
-                return (
-                    <Row
-                        key={position.coin}
-                        title={position.coin}
-                        subtitle={
-                            <span className={isLong ? 'text-success' : 'text-danger'}>
-                                {isLong ? <Trans>{leverage}x Long</Trans> : <Trans>{leverage}x Short</Trans>}
-                                <span className="text-second">
-                                    {' · '}
-                                    {Math.abs(Number(position.szi))} @ {formatPrice(position.entryPx)}
-                                </span>
-                            </span>
-                        }
-                        value={`$${formatPrice(position.positionValue)}`}
-                        detail={<SignedUsd value={position.unrealizedPnl} />}
-                    />
-                );
-            })}
+        <div className="flex flex-col gap-4 px-6 pb-4 pt-3">
+            {positions.map((position) => (
+                <PositionCard key={position.coin} position={position} />
+            ))}
         </div>
     );
 });

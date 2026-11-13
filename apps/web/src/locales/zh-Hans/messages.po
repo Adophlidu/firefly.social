@@ -4551,9 +4551,6 @@ msgstr "设置你的个人资料"
 msgid "Reset Password"
 msgstr "重置密码"
 
-msgid "{leverage}x Long"
-msgstr "{leverage}x 做多"
-
 msgid "Show low-value assets"
 msgstr "显示小额资产"
 
@@ -5180,9 +5177,6 @@ msgstr "回复已中断。"
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "此代币合约是开源代码。你可以检查合约代码了解详情。 未知来源的代币合约很可能带有恶意的功能来欺诈其用户的资产。"
 
-msgid "{leverage}x Short"
-msgstr "{leverage}x 做空"
-
 msgid "Share image"
 msgstr "分享图片"
 
@@ -5617,6 +5611,9 @@ msgstr "没有发现可以暂停交易的代码。"
 
 msgid "PnL"
 msgstr "盈亏"
+
+msgid "Show size in USD"
+msgstr "以 USD 显示数量"
 
 msgid "This token can self destruct."
 msgstr "该代币可以自我销毁。"
@@ -8450,6 +8447,9 @@ msgstr "已显示全部"
 
 msgid "Show results"
 msgstr "查看结果"
+
+msgid "Show size in {coinName}"
+msgstr "以 {coinName} 显示数量"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

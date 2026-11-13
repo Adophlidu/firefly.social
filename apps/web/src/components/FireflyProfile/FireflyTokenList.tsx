@@ -9,6 +9,8 @@ import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { visibleChains } from '@dimensiondev/web3/chains/eth';
 import { solana } from '@dimensiondev/web3/chains/sol';
+import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { compact, orderBy } from 'lodash-es';
@@ -16,11 +18,24 @@ import { memo, useMemo, useState } from 'react';
 
 import { STALE_TIMES } from '#/constants/query.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
+import { Link } from '#/esm/Link.js';
 import { getMultiChainTokenList } from '#/providers/firefly/endpoint/getMultiChainTokenList.js';
 
 /** Same threshold the wallet uses before tucking a holding under "Show low-value assets". */
 const LOW_VALUE_USD = 1;
 const CHAIN_IDS = [...visibleChains.map((chain) => chain.id), solana.id];
+
+/**
+ * Token page of a holding, as the wallet home links it: a contract token by chain + address
+ * (a symbol is ambiguous across chains), a native token by symbol.
+ */
+function getTokenPageUrl(token: TokenAsset) {
+    return resolveTokenPageUrl({
+        identity: token.symbol,
+        chainId: Number(token.chainIndex),
+        address: isNativeTokenAddress(token.tokenAddress) ? undefined : token.tokenAddress,
+    });
+}
 
 function getUsdValue(token: TokenAsset) {
     return Number(token.tokenPrice) * Number(token.balance) || 0;
@@ -49,8 +64,10 @@ export const FireflyTokenList = memo(function FireflyTokenList({ stocks }: { sto
             ),
         [data, stocks],
     );
-    const visible = showLowValue ? tokens : tokens.filter((token) => getUsdValue(token) >= LOW_VALUE_USD);
-    const hasLowValue = visible.length < tokens.length;
+    const highValue = tokens.filter((token) => getUsdValue(token) >= LOW_VALUE_USD);
+    // Like the wallet home: collapse only when both kinds exist, so an all-low-value list is never hidden.
+    const canCollapse = highValue.length > 0 && highValue.length < tokens.length;
+    const visible = canCollapse && !showLowValue ? highValue : tokens;
 
     if (isLoading) return <Loading />;
     if (!tokens.length) {
@@ -58,34 +75,42 @@ export const FireflyTokenList = memo(function FireflyTokenList({ stocks }: { sto
     }
 
     return (
-        <div className="flex flex-col px-6 pb-4">
+        <div className="flex flex-col px-6 pb-4 pt-3">
             {visible.map((token) => (
-                <div
+                <Link
                     key={`${token.chainIndex}:${token.tokenAddress}:${token.address}`}
-                    className="flex items-center gap-3 py-3"
+                    href={getTokenPageUrl(token)}
+                    className="-mx-6 flex items-center gap-3 px-6 py-3 hover:bg-[#F6F8FA] dark:hover:bg-bg"
                 >
                     <TokenIcon
                         chainId={Number(token.chainIndex)}
                         name={token.name}
                         icon={token.tokenLogoUrl}
                         size={40}
+                        badgeSize={14}
+                        badgeClassName="!-bottom-0.5 !-right-0.5"
                     />
-                    <div className="flex min-w-0 flex-1 flex-col">
-                        <span className="truncate text-sm font-bold text-main">{token.name}</span>
-                        <span className="truncate font-mono text-xs text-second">
-                            {formatPrice(token.balance)} {token.symbol}
+                    <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
+                        <div className="flex min-w-0 flex-col">
+                            <span className="truncate text-[15px] font-semibold leading-[22px] text-main">
+                                {token.name}
+                            </span>
+                            <span className="flex min-w-0 items-center gap-1 text-sm font-medium leading-5 text-[#868F97]">
+                                <span className="truncate font-mono">{formatPrice(token.balance)}</span>
+                                <span className="shrink-0">{token.symbol}</span>
+                            </span>
+                        </div>
+                        <span className="shrink-0 text-right font-mono text-[15px] font-semibold leading-[22px] text-main">
+                            ${formatPrice(getUsdValue(token), 2)}
                         </span>
                     </div>
-                    <span className="shrink-0 font-mono text-sm font-medium text-main">
-                        ${formatPrice(getUsdValue(token), 2)}
-                    </span>
-                </div>
+                </Link>
             ))}
-            {hasLowValue || showLowValue ? (
+            {canCollapse ? (
                 <button
                     type="button"
                     onClick={() => setShowLowValue((value) => !value)}
-                    className="mt-2 inline-flex w-fit items-center gap-1 rounded-full bg-bg px-3 py-1.5 text-sm text-main hover:bg-lightBg"
+                    className="inline-flex h-9 w-fit items-center gap-1.5 rounded-full bg-[#F6F8FA] px-3 text-[15px] font-medium leading-[22px] text-[#3E454B] hover:bg-lightBg dark:bg-bg dark:text-second"
                 >
                     {showLowValue ? <Trans>Hide low-value assets</Trans> : <Trans>Show low-value assets</Trans>}
                     <ChevronDownIcon width={14} height={14} className={cn({ 'rotate-180': showLowValue })} />

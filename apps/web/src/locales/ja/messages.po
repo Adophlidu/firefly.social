@@ -4551,9 +4551,6 @@ msgstr "プロフィールを設定"
 msgid "Reset Password"
 msgstr "パスワードをリセット"
 
-msgid "{leverage}x Long"
-msgstr "{leverage}x ロング"
-
 msgid "Show low-value assets"
 msgstr "少額資産を表示"
 
@@ -5180,9 +5177,6 @@ msgstr "返信が中断されました。"
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "このトークンコントラクトはオープンソースです。詳細はコントラクトコードを確認してください。ソース不明のトークンコントラクトには、ユーザーの資産を詐取する悪意のある機能がある可能性があります。"
 
-msgid "{leverage}x Short"
-msgstr "{leverage}x ショート"
-
 msgid "Share image"
 msgstr "画像を共有"
 
@@ -5617,6 +5611,9 @@ msgstr "取引を停止するコードは見つかりませんでした。"
 
 msgid "PnL"
 msgstr "損益"
+
+msgid "Show size in USD"
+msgstr "サイズをUSDで表示"
 
 msgid "This token can self destruct."
 msgstr "このトークンは自己破壊できます。"
@@ -8450,6 +8447,9 @@ msgstr "すべて表示中"
 
 msgid "Show results"
 msgstr "結果を表示"
+
+msgid "Show size in {coinName}"
+msgstr "サイズを{coinName}で表示"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

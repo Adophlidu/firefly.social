@@ -4576,9 +4576,6 @@ msgstr "Set up your Profile"
 msgid "Reset Password"
 msgstr "Reset Password"
 
-msgid "{leverage}x Long"
-msgstr "{leverage}x Long"
-
 msgid "Show low-value assets"
 msgstr "Show low-value assets"
 
@@ -5210,9 +5207,6 @@ msgstr "The reply was interrupted."
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 
-msgid "{leverage}x Short"
-msgstr "{leverage}x Short"
-
 msgid "Share image"
 msgstr "Share image"
 
@@ -5648,6 +5642,9 @@ msgstr "No codes found to suspend trading."
 
 msgid "PnL"
 msgstr "PnL"
+
+msgid "Show size in USD"
+msgstr "Show size in USD"
 
 msgid "This token can self destruct."
 msgstr "This token can self destruct."
@@ -8493,6 +8490,9 @@ msgstr "Showing all"
 
 msgid "Show results"
 msgstr "Show results"
+
+msgid "Show size in {coinName}"
+msgstr "Show size in {coinName}"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."
