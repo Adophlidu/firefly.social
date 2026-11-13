@@ -1,9 +1,9 @@
 import type { LayoutProps } from '@dimensiondev/types';
-import { Loading } from '@dimensiondev/ui/Loading';
 import { notFound } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { ProfilePageLayout } from '#/components/Profile/ProfilePageLayout.js';
+import { ProfileSwitchFallback } from '#/components/Profile/ProfileSwitchFallback.js';
 import { createProfileJsonLd, serializeJsonLd } from '#/helpers/createProfileJsonLd.js';
 import { hasNotFoundError } from '#/helpers/hasNotFoundError.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
@@ -15,7 +15,7 @@ interface Props extends LayoutProps<{ id: string; source: string }> {}
 
 export default function Layout(props: Props) {
     return (
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<ProfileSwitchFallback />}>
             <ProfileLayoutContent {...props} />
         </Suspense>
     );

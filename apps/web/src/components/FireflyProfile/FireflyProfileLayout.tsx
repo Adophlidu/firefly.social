@@ -8,6 +8,7 @@ import { memo, type ReactNode, useMemo } from 'react';
 import { FireflyAccountCard } from '#/components/FireflyProfile/FireflyAccountCard.js';
 import { FireflyProfileTabs } from '#/components/FireflyProfile/FireflyProfileTabs.js';
 import { ProfileHero } from '#/components/Profile/ProfileHero.js';
+import { useClearProfileSwitch } from '#/components/Profile/ProfileSwitchFallback.js';
 import { ProfileTopBar } from '#/components/Profile/ProfileTopBar.js';
 import { FireflyProfileContext } from '#/contexts/FireflyProfileContext.js';
 import { ProfileContextProvider } from '#/contexts/ProfileContext.js';
@@ -25,6 +26,7 @@ export const FireflyProfileLayout = memo(function FireflyProfileLayout({
     relatedProfile: WalletProfiles;
     children: ReactNode;
 }) {
+    useClearProfileSwitch();
     const uid = account.uid;
     const currentUid = useCurrentFireflyAccountUID();
     const identity = useMemo(() => ({ source: Source.Firefly, id: uid }), [uid]);

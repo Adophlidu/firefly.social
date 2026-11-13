@@ -23,7 +23,15 @@ function triggerClassName(active: boolean) {
 }
 
 /** The Firefly account tab; shown only when the profile is linked to a Firefly account. */
-export function FireflyTriggerButton({ uid, identity }: { uid: string; identity: FireflyIdentity }) {
+export function FireflyTriggerButton({
+    uid,
+    identity,
+    onClick,
+}: {
+    uid: string;
+    identity: FireflyIdentity;
+    onClick?: () => void;
+}) {
     const active = identity.source === Source.Firefly;
     return (
         <Tooltip content="Firefly" placement="top">
@@ -32,6 +40,7 @@ export function FireflyTriggerButton({ uid, identity }: { uid: string; identity:
                 aria-label="Firefly"
                 aria-current={active ? 'page' : undefined}
                 className={triggerClassName(active)}
+                onClick={onClick}
             >
                 <FireflyMonochromeIcon width={18} height={18} className="shrink-0" />
             </Link>
@@ -42,9 +51,11 @@ export function FireflyTriggerButton({ uid, identity }: { uid: string; identity:
 export function TriggerButton({
     profile,
     identity,
+    onClick,
 }: {
     profile: Pick<FireflyProfile, 'identity' | 'displayName' | '__origin__'>;
     identity: FireflyIdentity;
+    onClick?: () => void;
 }) {
     const source = profile.identity.source;
     if (!isProfilePageSource(source)) return null;
@@ -65,6 +76,7 @@ export function TriggerButton({
                 aria-current={active ? 'page' : undefined}
                 className={triggerClassName(active)}
                 onClick={() => {
+                    onClick?.();
                     captureProfileChangeAccountClick(source, identity.id);
                     captureProfileAccountClickSimple(source, profile.identity.id, profile.displayName || '');
                 }}

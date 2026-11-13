@@ -10,6 +10,7 @@ import { memo, type ReactNode } from 'react';
 import { ErrorHandler } from '#/components/ErrorHandler.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { ProfileHero } from '#/components/Profile/ProfileHero.js';
+import { useClearProfileSwitch } from '#/components/Profile/ProfileSwitchFallback.js';
 import { ProfileInfoCard } from '#/components/Profile/ProfileInfoCard.js';
 import { ProfileAccountSwitcher } from '#/components/Profile/ProfileSourceTabs/ProfileAccountSwitcher.js';
 import { ProfileTopBar } from '#/components/Profile/ProfileTopBar.js';
@@ -39,6 +40,7 @@ const ProfileHeader = memo(function ProfileHeader({
     walletProfile,
     fireflyAccount,
 }: ProfileHeaderProps) {
+    useClearProfileSwitch();
     return (
         <>
             <ProfileTopBar identity={identity} walletProfile={walletProfile} />

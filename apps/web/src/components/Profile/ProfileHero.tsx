@@ -95,7 +95,7 @@ export function ProfileHero({
                     <ProfileSourceTabs
                         identity={identity}
                         identityFromUrl={identityFromUrl}
-                        fireflyUid={fireflyAccount?.uid}
+                        fireflyAccount={fireflyAccount}
                     />
                 </div>
             </div>

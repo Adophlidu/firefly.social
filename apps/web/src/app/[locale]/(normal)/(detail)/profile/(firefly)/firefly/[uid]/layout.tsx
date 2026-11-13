@@ -1,10 +1,10 @@
 import type { LayoutProps } from '@dimensiondev/types';
-import { Loading } from '@dimensiondev/ui/Loading';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { FireflyProfileLayout } from '#/components/FireflyProfile/FireflyProfileLayout.js';
+import { ProfileSwitchFallback } from '#/components/Profile/ProfileSwitchFallback.js';
 import { getFireflyProfileUrl } from '#/helpers/getFireflyProfileUrl.js';
 import { isNumericalProfileId } from '#/helpers/isNumericalProfileId.js';
 import { getFireflyProfilePageData } from '#/providers/firefly/metadata/getFireflyProfilePageData.js';
@@ -19,7 +19,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default function Layout(props: Props) {
     return (
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<ProfileSwitchFallback />}>
             <FireflyProfileLayoutContent {...props} />
         </Suspense>
     );
