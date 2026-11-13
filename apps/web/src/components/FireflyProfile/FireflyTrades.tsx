@@ -1,24 +1,45 @@
 'use client';
 
+import { NetworkType, Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
-import { memo, useState } from 'react';
+import { memo, Suspense, useState } from 'react';
 
-import { FireflyPerpsFills } from '#/components/FireflyProfile/FireflyPerps.js';
 import { FireflyPillTabs } from '#/components/FireflyProfile/FireflyPillTabs.js';
-import { FireflyPredictions } from '#/components/FireflyProfile/FireflyPredictions.js';
+import { ProfilePredictionTimeline } from '#/components/Prediction/ProfilePredictionTimeline.js';
+import { ChainFilter } from '#/components/Swap/ChainFilter.js';
 import { ProfileTransactions } from '#/components/Transactions/ProfileTransactions.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
 
 type TradesFilter = 'tokens' | 'predictions' | 'perps';
+
+const SWAP_SOURCES: Array<Source.Swap | Source.Perps> = [Source.Swap];
+const PERPS_SOURCES: Array<Source.Swap | Source.Perps> = [Source.Perps];
 
 function TokenTrades() {
     const { evmAddress, solanaAddress } = useFireflyProfile();
     // ProfileTransactions reads one address; the EVM wallet carries the swaps, Solana is the fallback.
     const address = evmAddress ?? solanaAddress;
     if (!address) return <NoResultsFallback size="md" message={<Trans>No trades yet</Trans>} />;
-    return <ProfileTransactions address={address} fallbackSize="md" />;
+    return <ProfileTransactions address={address} sources={SWAP_SOURCES} fallbackSize="md" />;
+}
+
+function PredictionTrades() {
+    const { evmAddress } = useFireflyProfile();
+    if (!evmAddress) return <NoResultsFallback size="md" message={<Trans>No predictions yet</Trans>} />;
+    return (
+        <Suspense fallback={<Loading />}>
+            <ProfilePredictionTimeline address={evmAddress} fallbackSize="md" />
+        </Suspense>
+    );
+}
+
+function PerpsTrades() {
+    const { evmAddress } = useFireflyProfile();
+    if (!evmAddress) return <NoResultsFallback size="md" message={<Trans>No trades yet</Trans>} />;
+    return <ProfileTransactions address={evmAddress} sources={PERPS_SOURCES} fallbackSize="md" />;
 }
 
 function TradesContent({ filter }: { filter: TradesFilter }) {
@@ -26,9 +47,9 @@ function TradesContent({ filter }: { filter: TradesFilter }) {
         case 'tokens':
             return <TokenTrades />;
         case 'predictions':
-            return <FireflyPredictions view="trades" />;
+            return <PredictionTrades />;
         case 'perps':
-            return <FireflyPerpsFills />;
+            return <PerpsTrades />;
         default:
             safeUnreachable(filter);
             return null;
@@ -37,6 +58,7 @@ function TradesContent({ filter }: { filter: TradesFilter }) {
 
 export const FireflyTrades = memo(function FireflyTrades() {
     const [filter, setFilter] = useState<TradesFilter>('tokens');
+    const { evmAddress } = useFireflyProfile();
     return (
         <>
             <FireflyPillTabs<TradesFilter>
@@ -47,6 +69,9 @@ export const FireflyTrades = memo(function FireflyTrades() {
                     { value: 'predictions', label: <Trans>Predictions</Trans> },
                     { value: 'perps', label: <Trans>Perps</Trans> },
                 ]}
+                // Token swaps are listed from the EVM wallet, so the chain filter only applies there; the
+                // sub-tabs replace the wallet profile's Token / Hyperliquid type filter.
+                actions={filter === 'tokens' && evmAddress ? <ChainFilter networkType={NetworkType.Ethereum} /> : null}
             />
             <TradesContent filter={filter} />
         </>

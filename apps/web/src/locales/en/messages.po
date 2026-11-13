@@ -3168,6 +3168,9 @@ msgstr "Close orders submitted."
 msgid "Remove from Bookmarks"
 msgstr "Remove from Bookmarks"
 
+msgid "Token swaps from this wallet will show up here."
+msgstr "Token swaps from this wallet will show up here."
+
 msgid "Article"
 msgstr "Article"
 
@@ -6963,6 +6966,9 @@ msgstr "Scan QR code by Firefly app to access your account"
 msgctxt "GIF category"
 msgid "Sad"
 msgstr "Sad"
+
+msgid "Hyperliquid perps trades from this wallet will show up here."
+msgstr "Hyperliquid perps trades from this wallet will show up here."
 
 msgid "Reload page"
 msgstr "Reload page"

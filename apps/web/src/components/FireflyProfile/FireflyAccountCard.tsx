@@ -12,10 +12,10 @@ export const FireflyAccountCard = memo(function FireflyAccountCard({ account }: 
     return (
         <div className="relative z-30 px-6 pb-4 pt-2">
             <div data-profile-action className="flex min-w-0 flex-col">
-                <h1 className="truncate text-xl font-bold leading-[30px] text-lightMain">
+                <h1 className="truncate text-[22px] font-semibold leading-[30px] text-main">
                     {account.displayName || t`Firefly User`}
                 </h1>
-                <div className="flex items-center gap-1 text-xs leading-4 text-secondary">
+                <div className="flex items-center gap-1 text-xs font-medium leading-4 text-main/50">
                     <span>
                         <Trans>UID: {uid}</Trans>
                     </span>

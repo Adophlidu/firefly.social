@@ -21,24 +21,37 @@ interface ProfileTransactionsProps {
     address: string;
     /** The empty state's size; the Firefly profile tabs use 'md' throughout. */
     fallbackSize?: NoResultsFallbackSize;
+    /** Pin the list to these sources instead of following the profile trades type filter. */
+    sources?: Array<Source.Swap | Source.Perps>;
 }
 
-export function ProfileTransactions({ address, fallbackSize }: ProfileTransactionsProps) {
+function getEmptyDescription(sources: Array<Source.Swap | Source.Perps>) {
+    if (sources.length === 1 && sources[0] === Source.Swap) {
+        return <Trans>Token swaps from this wallet will show up here.</Trans>;
+    }
+    if (sources.length === 1 && sources[0] === Source.Perps) {
+        return <Trans>Hyperliquid perps trades from this wallet will show up here.</Trans>;
+    }
+    return <Trans>Token swaps and Hyperliquid perps trades from this wallet will show up here.</Trans>;
+}
+
+export function ProfileTransactions({ address, fallbackSize, sources: pinnedSources }: ProfileTransactionsProps) {
     const { selectedChainId } = useTransactionsStateStore(getAddressType(address));
     const { selectedTypes } = useTradesTypeFilterStore(TradesFilterNamespace.Profile);
     const addresses = useWalletMixAddresses(address);
 
     const sources = useMemo<Array<Source.Swap | Source.Perps>>(() => {
+        if (pinnedSources) return pinnedSources;
         // Multi-select type filter: selecting neither or both means "all".
         const noneSelected = selectedTypes.length === 0;
         const result: Array<Source.Swap | Source.Perps> = [];
         if (noneSelected || selectedTypes.includes('token')) result.push(Source.Swap);
         if (noneSelected || selectedTypes.includes('hyperliquid')) result.push(Source.Perps);
         return result;
-    }, [selectedTypes]);
+    }, [pinnedSources, selectedTypes]);
 
     const queryResult = useMultiInfiniteQueryPageable<TransactionsItem, Pageable<TransactionsItem, PageIndicator>>(
-        ['profile', 'transactions', address.toLowerCase(), selectedChainId, selectedTypes],
+        ['profile', 'transactions', address.toLowerCase(), selectedChainId, sources],
         sources.map((source) => ({
             key: source,
             async queryFn({ pageParam }) {
@@ -81,9 +94,7 @@ export function ProfileTransactions({ address, fallbackSize }: ProfileTransactio
             NoResultsFallbackProps={{
                 size: fallbackSize,
                 message: <Trans>No trades yet</Trans>,
-                description: (
-                    <Trans>Token swaps and Hyperliquid perps trades from this wallet will show up here.</Trans>
-                ),
+                description: getEmptyDescription(sources),
             }}
         />
     );

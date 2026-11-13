@@ -3153,6 +3153,9 @@ msgstr "平仓订单已提交。"
 msgid "Remove from Bookmarks"
 msgstr "取消收藏"
 
+msgid "Token swaps from this wallet will show up here."
+msgstr "{'es': 'Los intercambios de tokens de esta billetera aparecerán aquí.', 'ja': 'このウォレットのトークンスワップがここに表示されます。', 'ko': '이 지갑의 토큰 스왑이 여기에 표시됩니다.', 'zh-Hans': '该钱包的代币兑换记录会显示在这里。', 'zh-Hant': '此錢包的代幣兌換紀錄會顯示在這裡。'}"
+
 msgid "Article"
 msgstr "文章"
 
@@ -6925,6 +6928,9 @@ msgstr "使用 Firefly App 扫码登录账户"
 msgctxt "GIF category"
 msgid "Sad"
 msgstr "难过"
+
+msgid "Hyperliquid perps trades from this wallet will show up here."
+msgstr "{'es': 'Las operaciones de perpetuos en Hyperliquid de esta billetera aparecerán aquí.', 'ja': 'このウォレットの Hyperliquid パーペチュアル取引がここに表示されます。', 'ko': '이 지갑의 Hyperliquid 무기한 선물 거래가 여기에 표시됩니다.', 'zh-Hans': '该钱包的 Hyperliquid 永续合约交易会显示在这里。', 'zh-Hant': '此錢包的 Hyperliquid 永續合約交易會顯示在這裡。'}"
 
 msgid "Reload page"
 msgstr "重新加载页面"

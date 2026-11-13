@@ -2,12 +2,7 @@
 
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { createPerpsClient } from '@dimensiondev/perps-core';
-import {
-    perpsAccountQueryOptions,
-    type PerpsAddress,
-    perpsFillsQueryOptions,
-    perpsMarketsQueryOptions,
-} from '@dimensiondev/perps-react';
+import { perpsAccountQueryOptions, type PerpsAddress, perpsMarketsQueryOptions } from '@dimensiondev/perps-react';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
@@ -15,13 +10,10 @@ import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { Trans } from '@lingui/react/macro';
 import { useQueries, useQuery } from '@tanstack/react-query';
-import dayjs from 'dayjs';
 import { memo, type ReactNode, useEffect, useMemo } from 'react';
 
 import { STALE_TIMES } from '#/constants/query.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
-
-const MAX_FILLS = 50;
 
 /** A read-only Hyperliquid client owned by the list; the profile page has no PerpsClientProvider. */
 function useReadonlyPerpsClient() {
@@ -111,48 +103,6 @@ export const FireflyPerpsPositions = memo(function FireflyPerpsPositions() {
                     />
                 );
             })}
-        </div>
-    );
-});
-
-/** Most recent fills (opens, closes) of the account. */
-export const FireflyPerpsFills = memo(function FireflyPerpsFills() {
-    const { evmAddress } = useFireflyProfile();
-    const client = useReadonlyPerpsClient();
-    const enabled = !!evmAddress && isValidAddressEthereum(evmAddress);
-
-    const { data, isLoading } = useQuery({
-        ...perpsFillsQueryOptions(client, evmAddress as PerpsAddress),
-        enabled,
-        staleTime: STALE_TIMES.MINUTE_1,
-    });
-    const fills = useMemo(
-        () =>
-            (data ?? [])
-                .slice()
-                .sort((a, b) => b.time - a.time)
-                .slice(0, MAX_FILLS),
-        [data],
-    );
-
-    if (enabled && isLoading) return <Loading />;
-    if (!fills.length) return <NoResultsFallback size="md" message={<Trans>No trades yet</Trans>} />;
-
-    return (
-        <div className="flex flex-col divide-y divide-line px-6">
-            {fills.map((fill) => (
-                <Row
-                    key={`${fill.tid}-${fill.oid}`}
-                    title={
-                        <>
-                            {fill.coin} <span className="font-normal text-second">{fill.dir}</span>
-                        </>
-                    }
-                    subtitle={dayjs(fill.time).format('YYYY-MM-DD HH:mm')}
-                    value={`${fill.sz} @ ${formatPrice(fill.px)}`}
-                    detail={Number(fill.closedPnl) ? <SignedUsd value={fill.closedPnl} /> : null}
-                />
-            ))}
         </div>
     );
 });

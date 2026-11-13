@@ -8,15 +8,14 @@ import { useQuery } from '@tanstack/react-query';
 import { memo, Suspense } from 'react';
 
 import { PredictionProfilePositionList } from '#/components/Prediction/PredictionProfilePositionList.js';
-import { PredictionTradeList } from '#/components/Prediction/PredictionTradeList.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
 import { fetchPredictionProfile } from '#/providers/firefly/prediction/fetchPredictionProfile.js';
 
 const PLATFORM = PredictionPlatform.Polymarket;
 
-/** The Polymarket account behind the Firefly EVM wallet: open positions, or its trade history. */
-export const FireflyPredictions = memo(function FireflyPredictions({ view }: { view: 'positions' | 'trades' }) {
+/** Open positions of the Polymarket account behind the Firefly EVM wallet. */
+export const FireflyPredictions = memo(function FireflyPredictions() {
     const { evmAddress } = useFireflyProfile();
     const { data: predictionProfile, isLoading } = useQuery({
         queryKey: ['prediction', 'profile-detail', PLATFORM, evmAddress],
@@ -32,21 +31,12 @@ export const FireflyPredictions = memo(function FireflyPredictions({ view }: { v
 
     return (
         <Suspense fallback={<Loading />}>
-            {view === 'positions' ? (
-                <PredictionProfilePositionList
-                    platform={PLATFORM}
-                    address={evmAddress}
-                    proxyAddress={predictionProfile.proxy}
-                    predictionProfile={predictionProfile}
-                />
-            ) : (
-                <PredictionTradeList
-                    platform={PLATFORM}
-                    address={evmAddress}
-                    proxyAddress={predictionProfile.proxy}
-                    polymarketName={predictionProfile.platform_name}
-                />
-            )}
+            <PredictionProfilePositionList
+                platform={PLATFORM}
+                address={evmAddress}
+                proxyAddress={predictionProfile.proxy}
+                predictionProfile={predictionProfile}
+            />
         </Suspense>
     );
 });

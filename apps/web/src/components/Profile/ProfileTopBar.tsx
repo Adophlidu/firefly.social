@@ -4,6 +4,7 @@ import { NetworkType, PageRoute, Source } from '@dimensiondev/enums';
 import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
 import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
+import { DETAIL_PAGE_HEADER_OUTLINED_ACTION_CLASS_NAME } from '@dimensiondev/ui/DetailPageHeader';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
@@ -46,6 +47,8 @@ interface Props {
     title?: ReactNode;
     /** Site-relative URL the Share button copies; defaults to the social profile's URL. */
     sharePath?: string;
+    /** Round outlined header buttons in a 64px bar (the Firefly profile design). */
+    outlined?: boolean;
 }
 
 /**
@@ -70,7 +73,7 @@ function useIsCurrentProfile(profiles: FireflyProfile[], socialProfile: Profile 
 }
 
 /** The sticky profile title bar. The name and follow action appear once the profile card scrolls away. */
-export function ProfileTopBar({ identity, walletProfile, title: titleOverride, sharePath }: Props) {
+export function ProfileTopBar({ identity, walletProfile, title: titleOverride, sharePath, outlined = false }: Props) {
     const { refreshedSocialProfile: socialProfile, profiles, isRefreshing } = useContext(ProfileContext);
     const isCurrentProfile = useIsCurrentProfile(profiles, socialProfile);
     const isLogin = useIsLogin(narrowToSocialSource(identity.source));
@@ -88,7 +91,8 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
     // The info cards mark their action row; hidden (Activity-preserved) profile pages keep theirs, so watch the visible one.
     const [profileActionRef, profileActionEntry] = useIntersectionObserver({
         threshold: 0.5,
-        rootMargin: '-60px 0px 0px',
+        // The title bar's height: the card counts as scrolled away once it slides under the bar.
+        rootMargin: outlined ? '-64px 0px 0px' : '-60px 0px 0px',
     });
     useEffect(() => {
         // `offsetParent` is null inside a `display: none` ancestor.
@@ -120,6 +124,7 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
                 </span>
             }
             bordered={false}
+            outlined={outlined}
             className="z-navbar"
             actions={
                 <>
@@ -139,12 +144,21 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
                                 <Link
                                     href={PageRoute.SettingConnected}
                                     aria-label={t`Connected accounts`}
-                                    className={cn('inline-flex items-center', DETAIL_HEADER_ACTION_CLASS_NAME)}
+                                    className={cn(
+                                        'inline-flex items-center',
+                                        DETAIL_HEADER_ACTION_CLASS_NAME,
+                                        outlined ? DETAIL_PAGE_HEADER_OUTLINED_ACTION_CLASS_NAME : null,
+                                    )}
                                 >
                                     <SettingsIcon width={20} height={20} />
                                 </Link>
                             </Tooltip>
-                            {resolvedSharePath ? <ShareButton path={resolvedSharePath} /> : null}
+                            {resolvedSharePath ? (
+                                <ShareButton
+                                    path={resolvedSharePath}
+                                    className={outlined ? DETAIL_PAGE_HEADER_OUTLINED_ACTION_CLASS_NAME : undefined}
+                                />
+                            ) : null}
                         </>
                     ) : socialProfile || walletProfile ? (
                         <>

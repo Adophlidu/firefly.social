@@ -51,6 +51,7 @@ export const FireflyProfileLayout = memo(function FireflyProfileLayout({
                     identity={identity}
                     title={account.displayName || t`Firefly User`}
                     sharePath={getFireflyProfileUrl(uid)}
+                    outlined
                 />
                 <ProfileHero
                     source={Source.Firefly}

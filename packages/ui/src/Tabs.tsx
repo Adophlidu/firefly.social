@@ -39,8 +39,11 @@ function getNextHorizontalScrollLeft(metrics: HorizontalScrollMetrics, direction
     return Math.min(maxScroll, scrollLeft + step);
 }
 
-/** Underline tabs live in UnderlineTabs; Tabs keeps the segmented (`solid`) and pill (`subtle`) looks. */
-type Variant = 'solid' | 'subtle';
+/**
+ * Underline tabs live in UnderlineTabs; Tabs keeps the segmented (`solid`), pill (`subtle`) and
+ * filled pill (`filled`: the selected pill is solid, no track) looks.
+ */
+type Variant = 'solid' | 'subtle' | 'filled';
 
 export interface TabsProps<T = string>
     extends PropsWithChildren, Omit<HTMLProps<HTMLDivElement>, 'onChange' | 'value'> {
@@ -155,6 +158,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
         {
             solid: 'space-x-0 bg-bg p-1 rounded-full min-w-0',
             subtle: 'space-x-2 py-1.6',
+            filled: 'gap-1.5',
         } satisfies Record<Variant, string>
     )[variant];
 
@@ -213,6 +217,7 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
         {
             solid: 'text-sm leading-5 font-medium',
             subtle: 'text-sm font-semibold cursor-pointer',
+            filled: 'text-sm leading-5 cursor-pointer',
         } satisfies Record<Variant, string>
     )[variant];
     const variantClassName = (
@@ -225,6 +230,12 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
                 // Flex-centered: with the 1px border, leading-8 in an h-8 box drops the text 1px.
                 'text-main flex h-8 items-center rounded-full border px-4 duration-100',
                 currentTab === value ? 'border-secondaryLine bg-bg' : 'text-third border-transparent',
+            ),
+            filled: cn(
+                'flex h-9 items-center rounded-full px-3 transition-colors',
+                currentTab === value
+                    ? 'bg-main text-primaryBottom font-semibold'
+                    : 'text-main/75 hover:bg-lightBg font-medium',
             ),
         } satisfies Record<Variant, string>
     )[variant];

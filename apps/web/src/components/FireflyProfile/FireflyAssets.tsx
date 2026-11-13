@@ -19,7 +19,7 @@ function AssetsContent({ filter }: { filter: AssetsFilter }) {
         case 'stocks':
             return <FireflyTokenList stocks />;
         case 'predictions':
-            return <FireflyPredictions view="positions" />;
+            return <FireflyPredictions />;
         case 'perps':
             return <FireflyPerpsPositions />;
         case 'collections':

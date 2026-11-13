@@ -1,6 +1,7 @@
 'use client';
 
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
+import type { NoResultsFallbackSize } from '@dimensiondev/ui/NoResultsFallback';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -19,6 +20,8 @@ const PLATFORMS: PredictionPlatform[] = [PredictionPlatform.Polymarket];
 
 interface ProfilePredictionTimelineProps {
     address: string;
+    /** The empty state's size; the Firefly profile tabs use 'md' throughout. */
+    fallbackSize?: NoResultsFallbackSize;
 }
 
 function getPredictionActivityItem(data: BetsActivity, onClick?: () => void) {
@@ -27,6 +30,7 @@ function getPredictionActivityItem(data: BetsActivity, onClick?: () => void) {
 
 export const ProfilePredictionTimeline = memo<ProfilePredictionTimelineProps>(function ProfilePredictionTimeline({
     address,
+    fallbackSize,
 }) {
     const locale = useLocale();
 
@@ -75,6 +79,7 @@ export const ProfilePredictionTimeline = memo<ProfilePredictionTimelineProps>(fu
                 itemContent: (_, item) => getPredictionActivityItem(item, onPolymarketLinkClick),
             }}
             NoResultsFallbackProps={{
+                size: fallbackSize,
                 message: <Trans>No predictions yet</Trans>,
                 description: <Trans>Polymarket orders from this wallet will show up here.</Trans>,
             }}
