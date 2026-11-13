@@ -24,7 +24,7 @@ import { Link } from '#/components/Link.js';
 import { ProfileAction } from '#/components/Profile/ProfileAction.js';
 import { ProfileMoreAction } from '#/components/Profile/ProfileMoreAction.js';
 import { ShareButton } from '#/components/Profile/ShareButton.js';
-import { PROFILE_ACTION_ID } from '#/components/Profile/SocialProfileInfo.js';
+import { PROFILE_ACTION_SELECTOR } from '#/components/Profile/SocialProfileInfo.js';
 import { TipsButton } from '#/components/Profile/TipsButton.js';
 import { WalletActions } from '#/components/Profile/WalletActions.js';
 import { WalletMoreAction } from '#/components/Profile/WalletMoreAction.js';
@@ -85,13 +85,16 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
         return socialProfile?.displayName;
     }, [titleOverride, walletProfile, identity.source, isLogin, socialProfile?.displayName]);
 
-    // Both info cards render their action row with this id.
+    // The info cards mark their action row; hidden (Activity-preserved) profile pages keep theirs, so watch the visible one.
     const [profileActionRef, profileActionEntry] = useIntersectionObserver({
         threshold: 0.5,
         rootMargin: '-60px 0px 0px',
     });
     useEffect(() => {
-        const element = document.getElementById(PROFILE_ACTION_ID);
+        // `offsetParent` is null inside a `display: none` ancestor.
+        const element = Array.from(document.querySelectorAll<HTMLElement>(PROFILE_ACTION_SELECTOR)).find(
+            (x) => x.offsetParent !== null,
+        );
         if (element) profileActionRef(element);
     }, [profileActionRef, socialProfile, walletProfile]);
     const collapsed = !!profileActionEntry && !profileActionEntry.isIntersecting;

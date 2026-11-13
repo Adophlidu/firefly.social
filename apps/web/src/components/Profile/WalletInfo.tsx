@@ -34,8 +34,6 @@ interface WalletInfoProps {
     accountSwitcher?: ReactNode;
 }
 
-const WALLET_PROFILE_ACTION_ID = 'profile-action';
-
 const HIDDEN_NET_WORTH = true;
 
 function FireflyWalletText({ dataSource }: { dataSource: WalletProfileDataSource }) {
@@ -100,7 +98,7 @@ export function WalletInfo({ profile, accountSwitcher }: WalletInfoProps) {
                 <div className="flex min-w-0 flex-col gap-1">
                     <div
                         className="flex min-h-[30px] min-w-0 flex-row items-center justify-between gap-3"
-                        id={WALLET_PROFILE_ACTION_ID}
+                        data-profile-action
                     >
                         <div className="flex min-w-0 flex-1 flex-col">
                             {/* Shrink to content: WalletProfileTags' mr-auto would otherwise push the switcher to the far edge. */}

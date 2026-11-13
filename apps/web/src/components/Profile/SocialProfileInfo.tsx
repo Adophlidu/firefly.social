@@ -28,7 +28,11 @@ interface InfoProps {
     accountSwitcher?: ReactNode;
 }
 
-export const PROFILE_ACTION_ID = 'profile-action';
+/**
+ * Marks the info card row the title bar watches (render it as `data-profile-action`). An attribute, not an id:
+ * Cache Components keeps recently visited profiles mounted but hidden (`<Activity>`), so several can exist.
+ */
+export const PROFILE_ACTION_SELECTOR = '[data-profile-action]';
 
 function formatWebsite(website: string) {
     try {
@@ -69,7 +73,7 @@ export function SocialProfileInfo(props: InfoProps) {
                         @{getProfileDisplayHandle(profile)}
                     </span>
                 </div>
-                <div id={PROFILE_ACTION_ID} className="flex shrink-0 items-center gap-2">
+                <div data-profile-action className="flex shrink-0 items-center gap-2">
                     <NoSSR>
                         <ProfileAction profile={profile} />
                     </NoSSR>
