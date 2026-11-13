@@ -28,10 +28,11 @@ interface TokenMoreActionProps {
     link: string;
     /** Resolves the short link — called (and awaited) only by "Copy link". */
     register: () => Promise<string>;
+    buttonClassName?: string;
 }
 
 /**
- * The token header's "…" menu: Bookmark / Copy link / Post with link / Hide token.
+ * The token title bar's "…" menu: Bookmark / Copy link / Post with link / Hide token.
  * Bookmark mirrors the old header button's login gating (any login); Hide needs
  * a Firefly account because that's where the hidden list lives.
  */
@@ -41,6 +42,7 @@ export const TokenMoreAction = memo<TokenMoreActionProps>(function TokenMoreActi
     address,
     link,
     register,
+    buttonClassName,
 }) {
     const isLogin = useIsLogin();
     const isLoginFirefly = useIsLoginFirefly();
@@ -51,7 +53,14 @@ export const TokenMoreAction = memo<TokenMoreActionProps>(function TokenMoreActi
             className="z-10"
             loginRequired={false}
             tooltip={<Trans>More</Trans>}
-            button={<MoreIcon width={20} height={20} className="text-secondary" />}
+            button={
+                buttonClassName ? (
+                    <MoreIcon width={22} height={22} className="shrink-0" />
+                ) : (
+                    <MoreIcon width={20} height={20} className="text-secondary" />
+                )
+            }
+            buttonClassName={buttonClassName}
         >
             {({ close }) => (
                 <MenuGroup>

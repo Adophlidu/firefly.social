@@ -9,6 +9,7 @@ import LoadingPage from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...s
 import { MobileSwapButton } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/MobileSwapButton.js';
 import { resolveTokenDetailQueryOptions } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/resolveTokenDetailQueryOptions.js';
 import { TokenAskChatButton } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/TokenAskChatButton.js';
+import { TokenHeaderMoreAction } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/TokenHeaderMoreAction.js';
 import { WrapTokenMarketData } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/WrapTokenMarketData.js';
 import { DetailHeader } from '#/components/DetailHeader.js';
 import { TokenContextProvider } from '#/contexts/TokenContext.js';
@@ -134,6 +135,7 @@ async function TokenPageLayoutContent(props: PropsWithChildren<Props>) {
                             address={query.address}
                             symbol={token.symbol}
                         />
+                        <TokenHeaderMoreAction token={token} chainId={query.chain_id} address={query.address} />
                     </>
                 }
             />

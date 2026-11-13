@@ -3,7 +3,6 @@
 import DexScreenerIcon from '@dimensiondev/assets/dex-screener.svg';
 import TwitterIcon from '@dimensiondev/assets/x-fill.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { SITE_URL } from '@dimensiondev/envs/web';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { Badge } from '@dimensiondev/ui/Badge';
@@ -23,12 +22,9 @@ import { t } from '@lingui/core/macro';
 import { Plural, Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, type ReactNode, useCallback, useMemo, useState } from 'react';
-import urlcat from 'urlcat';
-import { mainnet } from 'viem/chains';
 
 import { Link } from '#/components/Link.js';
 import { useWithinRangeRecords } from '#/components/PriceChart/useWithinRangeRecords.js';
-import { TokenMoreAction } from '#/components/Token/TokenMoreAction.js';
 import { TokenSecurityBar } from '#/components/TokenProfile/TokenSecurityBar.js';
 import { TradeFilter } from '#/components/TokenProfile/TradeFilter.js';
 import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';
@@ -41,8 +37,6 @@ import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useCoinPriceStats } from '#/hooks/useCoinPriceStats.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
 import { usePriceTrendFlash } from '#/hooks/usePriceTrendFlash.js';
-import { useShareUrl } from '#/hooks/useShareUrl.js';
-import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 import { useSingleCoin } from '#/hooks/useSingleCoin.js';
 import { useTokenPrice } from '#/hooks/useTokenPrice.js';
 import { useTokenSecurity } from '#/hooks/useTokenSecurity.js';
@@ -212,8 +206,6 @@ export const TokenMarketData = memo(function TokenMarketData({
         address,
         isCoinId: !!token.id,
     });
-    const tokenShareLongUrl = useShareUrl(urlcat(SITE_URL, tokenPageUrl));
-    const { register: registerTokenShareLink } = useShortShareUrl(tokenShareLongUrl);
 
     const twitter_url = trending?.coin.twitter_url;
     const socialLinks = useMemo(() => {
@@ -330,15 +322,6 @@ export const TokenMarketData = memo(function TokenMarketData({
                                 />
                             </div>
                         ) : null}
-                    </div>
-                    <div className="ml-auto flex shrink-0 items-center gap-2 empty:hidden">
-                        <TokenMoreAction
-                            token={token}
-                            chainId={chainId || mainnet.id}
-                            address={address}
-                            link={tokenShareLongUrl}
-                            register={registerTokenShareLink}
-                        />
                     </div>
                 </div>
             }
