@@ -4,8 +4,10 @@ import { ChatFileChip } from '@dimensiondev/ui/ChatFileChip';
 import { type ChatFilePreviewKind, chatFilePreviewKind } from '@dimensiondev/ui/chatFilePreview';
 import { ChatQuote } from '@dimensiondev/ui/ChatQuote';
 import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { cn } from '@dimensiondev/utils/cn';
-import { Fragment, memo, type Ref } from 'react';
+import { Trans } from '@lingui/react/macro';
+import { Fragment, memo, type Ref, useLayoutEffect, useRef, useState } from 'react';
 
 import pulseCss from '#/ToolCallCard.module.css';
 import { isUserMessagePending, type UserMessageMetadata } from '#/userMessagePending.js';
@@ -106,17 +108,59 @@ export const UserMessage = memo(function UserMessage({ message, ref, onQuoteClic
                     className={cn('max-w-[min(525px,82%)] px-1', pending ? pulseCss.pulse : undefined)}
                 />
             ) : null}
-            {text ? (
-                <div
-                    data-chat-user-text=""
-                    className={cn(
-                        'bg-lightBg text-main min-w-0 max-w-[min(525px,82%)] whitespace-pre-wrap break-words rounded-[22px] px-4 py-2.5 text-base leading-6 [overflow-wrap:anywhere]',
-                        pending ? pulseCss.pulse : undefined,
-                    )}
-                >
-                    {text}
-                </div>
-            ) : null}
+            {text ? <UserMessageText text={text} pending={pending} /> : null}
         </div>
     );
 });
+
+/** Long text is clamped to ten lines with a fade and a "Show more" toggle. */
+function UserMessageText({ text, pending }: { text: string; pending: boolean }) {
+    const ref = useRef<HTMLDivElement>(null);
+    const [expanded, setExpanded] = useState(false);
+    const [overflowing, setOverflowing] = useState(false);
+
+    useLayoutEffect(() => {
+        const el = ref.current;
+        if (!el || expanded) return;
+        const measure = () => setOverflowing(el.scrollHeight > el.clientHeight + 1);
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, [expanded, text]);
+
+    return (
+        <div
+            className={cn(
+                'bg-lightBg text-main flex min-w-0 max-w-[min(525px,82%)] flex-col rounded-[22px] px-4 py-2.5',
+                pending ? pulseCss.pulse : undefined,
+            )}
+        >
+            <div
+                ref={ref}
+                data-chat-user-text=""
+                className={cn('whitespace-pre-wrap break-words text-base leading-6 [overflow-wrap:anywhere]', {
+                    'max-h-[15em] overflow-hidden': !expanded,
+                    '[mask-image:linear-gradient(to_bottom,black_60%,transparent)]': !expanded && overflowing,
+                })}
+            >
+                {text}
+            </div>
+            {overflowing || expanded ? (
+                <button
+                    type="button"
+                    aria-expanded={expanded}
+                    className="text-secondary hover:text-main mt-1 flex items-center gap-0.5 self-end text-sm font-medium leading-[18px]"
+                    onClick={() => setExpanded((value) => !value)}
+                >
+                    {expanded ? <Trans>Show less</Trans> : <Trans>Show more</Trans>}
+                    <ChevronDownIcon
+                        width={14}
+                        height={14}
+                        className={cn('transition-transform', { 'rotate-180': expanded })}
+                    />
+                </button>
+            ) : null}
+        </div>
+    );
+}
