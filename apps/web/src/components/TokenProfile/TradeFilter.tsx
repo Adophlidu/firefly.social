@@ -39,7 +39,8 @@ export function TradeFilter({ value, onChange }: Props) {
         <MoreActionMenu
             className="z-10"
             loginRequired={false}
-            buttonProps={{ 'aria-label': t`Filter` }}
+            // a 36px box around the 24px glyph, not a bare 20px icon (#11829 PG5)
+            buttonProps={{ 'aria-label': t`Filter`, className: 'flex size-9 items-center justify-center rounded-lg' }}
             tooltip={<Trans>Filter</Trans>}
             button={<FilterIcon width={24} height={24} className="text-main" />}
         >

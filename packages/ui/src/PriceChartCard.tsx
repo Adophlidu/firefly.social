@@ -333,12 +333,13 @@ export const PriceChartCard = memo(function PriceChartCard({
             {afterChart}
             {showRanges ? (
                 <div className={cn('flex', rangeTrailing ? 'gap-2.5' : 'mt-3 gap-2')}>
-                    <div className="flex gap-2">
+                    <div className="flex items-center gap-2">
                         {ranges.map((next) => (
                             <ClickableButton
                                 key={next.id}
                                 className={cn(
-                                    'h-6 min-w-10 rounded-lg px-2 outline-none',
+                                    // 32px to the eye and a 44px touch target on phones; they were 24px (#11829 PG5, L17)
+                                    "h-8 min-w-10 rounded-lg px-2 outline-none max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']",
                                     range === next.id
                                         ? 'bg-input text-main light rounded-[18px] font-bold'
                                         : 'text-secondary bg-transparent',

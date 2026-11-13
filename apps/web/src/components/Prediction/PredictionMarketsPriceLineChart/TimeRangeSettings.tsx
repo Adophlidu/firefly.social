@@ -65,12 +65,14 @@ export const TimeRangeSettings = memo<TimeRangeSettingsProps>(function TimeRange
     );
 
     return (
-        <div className={cn('flex min-w-0 flex-1 flex-wrap items-center gap-1', className)}>
+        <div className={cn('flex min-w-0 flex-1 flex-wrap items-center gap-1 max-md:gap-2', className)}>
             {timeRanges.map((range) => (
                 <ClickableButton
                     key={range}
                     className={cn(
                         'h-[18px] rounded px-1.5 text-xs !leading-[18px] hover:text-highlight',
+                        // phones: 28px pills with a 44px touch target; 18px was too small to hit (#11829 L17)
+                        "max-md:relative max-md:h-7 max-md:px-2.5 max-md:!leading-7 max-md:after:absolute max-md:after:-inset-y-2 max-md:after:inset-x-0 max-md:after:content-['']",
                         range === timeRange
                             ? 'bg-highlight/20 font-semibold text-highlight'
                             : 'bg-transparent text-main',
