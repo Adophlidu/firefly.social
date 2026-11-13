@@ -11,17 +11,17 @@ import { MessageQuickNav } from '@dimensiondev/ui/MessageQuickNav';
 import { collectMessageSources } from '@dimensiondev/ui/messageSources';
 import { MessageSourcesPanel } from '@dimensiondev/ui/MessageSourcesPanel';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
-import { type AgentTurnStatus, hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
+import { hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import type { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
-import type { SessionStreamEvent } from 'eve/client';
+import type { EveMessage, MessageStreamEvent } from 'eve/client';
+import type { UseEveAgentStatus } from 'eve/react';
 import {
     type ComponentProps,
     Fragment,
     memo,
-    type ReactNode,
     useCallback,
     useEffect,
     useLayoutEffect,
@@ -35,11 +35,9 @@ import { ChatUserMessage } from '#/components/ChatUserMessage.js';
 import { SelectionAskButton } from '#/components/SelectionAskButton.js';
 import { SessionCommandMessage } from '#/components/SessionCommandMessage.js';
 import { TimeSeparator } from '#/components/TimeSeparator.js';
-import { latestConversationIndex } from '#/lib/chatMessages.js';
 import { isSessionCommandMessage, resolveThinkingPlacementAfterClear } from '#/lib/clearCommand.js';
 import { isEmbedded, requestHostOpenSources } from '#/lib/iframeBridge.js';
 import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
-import { toActivityEvents } from '#/lib/sessionEvents.js';
 import {
     collectTurnEndTimes,
     collectUserMessageTimes,
@@ -58,10 +56,9 @@ const FOLLOW_THRESHOLD_PX = 80;
 const ACTIVE_TURN_MARKER_PX = 96;
 
 interface MessageListProps {
-    messages: readonly ChatMessage[];
-    /** The session's raw stream events, for reply and message times and activity timing. */
-    events?: readonly SessionStreamEvent[];
-    status: AgentTurnStatus;
+    messages: readonly EveMessage[];
+    events?: readonly MessageStreamEvent[];
+    status: UseEveAgentStatus;
     /** Last agent/resume failure to pin under the thread. Ignored while a turn is in flight. */
     error?: Error;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
@@ -102,8 +99,6 @@ interface MessageListProps {
      * Lives as a MessageList overlay so scrolling message content cannot paint through it.
      */
     enableScrollToBottom?: boolean;
-    /** Pinned at the end of the thread in place of a turn failure, e.g. that the session has ended. */
-    notice?: ReactNode;
     className?: string;
 }
 
@@ -129,7 +124,6 @@ export const MessageList = memo(function MessageList({
     hideActivityChrome = false,
     showTodayTimeSeparators = false,
     enableScrollToBottom = false,
-    notice,
     className,
 }: MessageListProps) {
     const { t, i18n } = useLingui();
@@ -170,7 +164,7 @@ export const MessageList = memo(function MessageList({
             // Embedded: the host renders the drawer next to History, outside this iframe's box.
             if (isEmbedded()) {
                 const message = messagesRef.current.find((item) => item.id === messageId);
-                if (message) requestHostOpenSources(collectMessageSources(message.parts));
+                if (message) requestHostOpenSources(collectMessageSources(message.parts as ChatMessage['parts']));
                 return;
             }
             setSourcesView({ messageId, sessionId, open: true });
@@ -192,14 +186,7 @@ export const MessageList = memo(function MessageList({
     }, []);
 
     const lastMessage = messages.at(-1);
-    // A failed send at the tail does not take the controls away from the reply above it.
-    const latestIndex = useMemo(() => latestConversationIndex(messages), [messages]);
-    const resolvedFailure = useMemo(
-        () => resolveStreamFailure(status, error, lastMessage),
-        [status, error, lastMessage],
-    );
-    // A notice explains the thread's state itself; a failure next to it would repeat it.
-    const streamFailure = notice ? null : resolvedFailure;
+    const streamFailure = useMemo(() => resolveStreamFailure(status, error, lastMessage), [status, error, lastMessage]);
     // Pinned inside the latest reply when it rendered, so it sits above that reply's actions.
     const failureInReply =
         streamFailure !== null && lastMessage?.role === 'assistant' && hasVisibleContent(lastMessage);
@@ -401,8 +388,7 @@ export const MessageList = memo(function MessageList({
         return -1;
     }, [messages]);
 
-    const userMessageTimes = useMemo(() => collectUserMessageTimes(events, messages), [events, messages]);
-    const activityEvents = useMemo(() => toActivityEvents(events, messages), [events, messages]);
+    const userMessageTimes = useMemo(() => collectUserMessageTimes(events), [events]);
     const { separators, now } = useMemo(() => {
         const now = Date.now();
         return {
@@ -426,7 +412,10 @@ export const MessageList = memo(function MessageList({
             ? messages.find((message) => message.id === sourcesView.messageId)
             : undefined;
     const sourcesParts = sourcesMessage?.parts;
-    const sources = useMemo(() => (sourcesParts ? collectMessageSources(sourcesParts) : []), [sourcesParts]);
+    const sources = useMemo(
+        () => (sourcesParts ? collectMessageSources(sourcesParts as ChatMessage['parts']) : []),
+        [sourcesParts],
+    );
 
     const clampedActiveIndex = Math.min(activeTurnIndex, Math.max(0, userMessageCount - 1));
 
@@ -461,13 +450,14 @@ export const MessageList = memo(function MessageList({
                                 </Fragment>
                             );
                         }
-                        // eve may create the assistant row with empty text/reasoning parts
-                        // before any tokens. Rendering that row inserts an invisible flex child
-                        // into this gap-4 column, adding 16px ahead of the thinking indicator and
-                        // shifting it down. Skip until something visible exists so the indicator
-                        // stays put until content replaces it.
+                        // eve creates the assistant row on `step.started` with a zero-height
+                        // `step-start` part, and may add empty text/reasoning parts before any
+                        // tokens. Rendering that row inserts an invisible flex child into this
+                        // gap-4 column, adding 16px ahead of the thinking indicator and shifting
+                        // it down. Skip until something visible exists so the indicator stays put
+                        // until content replaces it.
                         if (!hasVisibleContent(message)) return null;
-                        const isLatest = index === latestIndex;
+                        const isLatest = index === messages.length - 1;
                         const interactive = isLatest && !readOnly;
                         const turnId = message.metadata?.turnId;
                         return (
@@ -479,9 +469,9 @@ export const MessageList = memo(function MessageList({
                                 >
                                     <AssistantMessage
                                         message={message}
-                                        events={activityEvents}
+                                        events={events}
                                         thread={messages}
-                                        // HITL keeps the turn open (`turn.paused`) while the tool
+                                        // HITL keeps the turn open (`turn.waiting`) while the tool
                                         // stays `approval-requested`, and a reload can show it either
                                         // way. Gating on status would hide the options of a question
                                         // that is still waiting for a reply.
@@ -515,7 +505,6 @@ export const MessageList = memo(function MessageList({
                     })}
                     {thinkingPlacement?.afterIndex === -1 ? <ThinkingIndicator /> : null}
                     {streamFailure && !failureInReply ? <TurnFailureNotice failure={streamFailure} /> : null}
-                    {notice}
                     {quoteFlash ? (
                         <div
                             key={quoteFlash.id}

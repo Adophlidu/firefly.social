@@ -9,7 +9,6 @@ import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
-import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { ClientToolCard, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
@@ -23,9 +22,8 @@ import {
 import { readChatPreferences } from '@dimensiondev/utils/chatPreferences';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { ClientError } from 'eve/client';
-import { activeTurn } from 'eve/events';
-import { useEveAgent } from 'eve/react';
+import { ClientError, type EveMessage, parseInputResponses } from 'eve/client';
+import { openConversationInputs, useEveAgent } from 'eve/react';
 import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -34,7 +32,6 @@ import { ChatHeader } from '#/components/ChatHeader.js';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
-import { ChatSessionEndedNotice } from '#/components/ChatSessionEndedNotice.js';
 import { ChatUsageSummaryText } from '#/components/ChatUsageSummary.js';
 import { MessageList } from '#/components/MessageList.js';
 import { RecentArtifacts } from '#/components/RecentArtifacts.js';
@@ -75,11 +72,7 @@ import {
     MAX_CHAT_ATTACHMENTS,
     prepareChatAttachment,
 } from '#/lib/chatAttachments.js';
-import {
-    createChatMessageProjector,
-    latestConversationIndex,
-    setPendingOptimisticUserTurn,
-} from '#/lib/chatMessages.js';
+import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
 import { createClearCommandMessage, isClearCommandMessage, localClearCommandMessageId } from '#/lib/clearCommand.js';
 import {
     createCompactCommandMessage,
@@ -87,7 +80,7 @@ import {
     localCompactCommandMessageId,
 } from '#/lib/compactCommand.js';
 import { getComposerDraftKey, writeComposerTextDraft } from '#/lib/composerDraft.js';
-import { writeCachedHistory } from '#/lib/historyCache.js';
+import { historyStreamIndex, writeCachedHistory } from '#/lib/historyCache.js';
 import { clearLeftMidTurn, historyNeedsResume, markLeftMidTurn, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
 import { buildHistorySnapshot } from '#/lib/historySnapshot.js';
 import {
@@ -135,18 +128,9 @@ import { QuotaBlock, resolveQuotaBlock } from '#/lib/quotaBlock.js';
 import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.js';
 import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
-import { isSessionEndedError } from '#/lib/sessionEnded.js';
-import {
-    canHydrate,
-    coveredStreamIndex,
-    hasStreamPositions,
-    isSettled,
-    pendingInteractions,
-    toAgentTurnStatus,
-} from '#/lib/sessionEvents.js';
 import { hasFinishedShareableTurn } from '#/lib/shareableTurns.js';
 import { buildPublicShareUrl } from '#/lib/shareUrl.js';
-import { findTrailingTurnFailure, turnFailureError } from '#/lib/turnFailure.js';
+import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
 import { takeUsageWarning } from '#/lib/usageWarning.js';
 
 const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
@@ -163,6 +147,7 @@ type UsageCommandNotice =
           remainingCredits: string;
       }
     | { token: number; kind: 'error' };
+const chatReducer = createChatReducer();
 
 interface ChatSessionProps {
     sessionId: string | null;
@@ -254,10 +239,6 @@ export function ChatSession({
     // The last transport failure, kept apart from `agent.error` so a stale
     // one can be cleared by the next send without touching the hook's state.
     const [streamError, setStreamError] = useState<Error | null>(null);
-    // eve refused a send, an answer or the stream because the session can no
-    // longer take requests (ended, or left behind by an eve upgrade). The
-    // thread stays readable; the person starts a new chat to go on.
-    const [sessionEndedSeen, setSessionEndedSeen] = useState(false);
     // A quota failure the person has moved past (retried, or redeemed more credits);
     // the hook keeps `agent.error` until the next turn, so it is hidden instead.
     const [dismissedQuotaError, setDismissedQuotaError] = useState<Error | null>(null);
@@ -272,13 +253,13 @@ export function ChatSession({
     const [isClearConfirmOpen, setIsClearConfirmOpen] = useState(false);
     const isTelegram = isTelegramSession(initialData?.session);
     const isReadOnly = isArchived || isTelegram;
-    // A `/clear` whose `context.settled` has not reached the store yet: hide
+    // A `/clear` whose `context.cleared` has not reached the store yet: hide
     // the turns it dropped and show the command in their place.
-    const [localClear, setLocalClear] = useState<{ hiddenIds: ReadonlySet<string>; message: ChatMessage } | null>(null);
+    const [localClear, setLocalClear] = useState<{ hiddenIds: ReadonlySet<string>; message: EveMessage } | null>(null);
     // Turns a regenerate replaced; `/history` already leaves them out on reopen.
     const [regeneratedIds, setRegeneratedIds] = useState<ReadonlySet<string>>(() => new Set());
-    // A `/compact` whose `context.settled` has not reached the store yet.
-    const [localCompact, setLocalCompact] = useState<{ knownIds: ReadonlySet<string>; message: ChatMessage } | null>(
+    // A `/compact` whose `compaction.completed` has not reached the store yet.
+    const [localCompact, setLocalCompact] = useState<{ knownIds: ReadonlySet<string>; message: EveMessage } | null>(
         null,
     );
     // `'all'` = header share; a turn id = that assistant message's share.
@@ -491,8 +472,7 @@ export function ChatSession({
     const handleAgentError = useCallback(
         (error: Error) => {
             setStreamError(error);
-            if (isSessionEndedError(error)) setSessionEndedSeen(true);
-            if (ClientError.is(error) && error.status === 401) {
+            if (error instanceof ClientError && error.status === 401) {
                 enqueueSnackbar(t`Sign in to continue.`, { variant: 'error' });
                 requestHostLogin();
             }
@@ -513,57 +493,48 @@ export function ChatSession({
         [isIncognito],
     );
 
-    // Read once, like every eve option: the events to hydrate and whether to resume.
-    const [mount] = useState(() => {
-        if (initialData === null) return { events: undefined, streamIndex: 0, resume: false };
-        // Events eve cannot read (saved by eve < 1.0, or from an agent on a newer eve) are
-        // dropped, and the thread replays from the stream instead of failing to mount.
-        if (!canHydrate(initialData.events)) return { events: undefined, streamIndex: 0, resume: true };
-        return {
-            events: initialData.events,
-            // What eve resumes from and reports as `session.streamIndex` once hydrated.
-            streamIndex: coveredStreamIndex(initialData.events),
-            resume: historyNeedsResume(initialData.events) || wasLeftMidTurn(initialData.session.sessionId),
-        };
-    });
-    const shouldResume = mount.resume;
+    // Read once: eve takes its resume option at mount.
+    const [shouldResume] = useState(
+        () =>
+            initialData !== null &&
+            (historyNeedsResume(initialData.events) || wasLeftMidTurn(initialData.session.sessionId)),
+    );
     const agent = useEveAgent({
-        baseUrl: EVE_HOST,
+        host: EVE_HOST,
         headers: requestHeaders,
-        initialEvents: mount.events,
+        reducer: chatReducer,
+        initialEvents: initialData?.events,
         initialSession: initialData
-            ? { sessionId: initialData.session.sessionId, streamIndex: mount.streamIndex }
+            ? {
+                  sessionId: initialData.session.sessionId,
+                  streamIndex: initialData.streamIndex ?? initialData.events.length,
+              }
             : undefined,
         resume: shouldResume,
         onError: handleAgentError,
     });
     const isResuming = agent.status === 'resuming';
-    const isAgentSettled = isSettled(agent);
-    const isSessionEnded = sessionEndedSeen || isSessionEndedError(agent.error) || isSessionEndedError(streamError);
-    const isSessionEndedRef = useRef(isSessionEnded);
-    isSessionEndedRef.current = isSessionEnded;
 
     // Without a resume, turns that landed elsewhere after `initialData` only show
     // up through the fresh `/history`; remount from it while nothing was sent here.
-    const mountedStreamIndex = mount.streamIndex;
+    const mountedStreamIndex = initialData ? historyStreamIndex(initialData) : 0;
     useEffect(() => {
-        if (shouldResume || !latestData || !isAgentSettled) return;
+        if (shouldResume || !latestData || agent.status !== 'ready') return;
         if (agent.session?.streamIndex !== mountedStreamIndex) return;
-        if (!hasStreamPositions(latestData.events)) return;
-        if (coveredStreamIndex(latestData.events) > mountedStreamIndex) onOutdated();
-    }, [shouldResume, latestData, isAgentSettled, agent.session?.streamIndex, mountedStreamIndex, onOutdated]);
+        if (historyStreamIndex(latestData) > mountedStreamIndex) onOutdated();
+    }, [shouldResume, latestData, agent.status, agent.session?.streamIndex, mountedStreamIndex, onOutdated]);
 
     // Turns a regenerate retired in this mount, by turn id, so a cached
     // snapshot leaves them out the way `/history` does.
     const supersededTurnIdsRef = useRef<ReadonlySet<string>>(new Set());
     const cacheMetaRef = useRef({ isArchived, isBookmarked, selectedModelId, latestData });
     cacheMetaRef.current = { isArchived, isBookmarked, selectedModelId, latestData };
-    const cachedStreamIndexRef = useRef(mountedStreamIndex);
+    const cachedStreamIndexRef = useRef(initialData ? historyStreamIndex(initialData) : 0);
     // Cache each settled turn, so a reopen paints it without waiting on `/history`.
     useEffect(() => {
         const cursor = agent.session;
         if (isIncognito) return;
-        if (!isAgentSettled || !cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
+        if (agent.status !== 'ready' || !cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
         cachedStreamIndexRef.current = cursor.streamIndex;
         const meta = cacheMetaRef.current;
         void writeCachedHistory(
@@ -581,7 +552,7 @@ export function ChatSession({
                 now: new Date().toISOString(),
             }),
         );
-    }, [isIncognito, isAgentSettled, agent.session, agent.events, initialData]);
+    }, [isIncognito, agent.status, agent.session, agent.events, initialData]);
 
     // A brand-new chat (sessionId prop null) gets its id from the first stream
     // event, not from the route. Once it's known, mirror it into the URL so a
@@ -618,24 +589,20 @@ export function ChatSession({
 
     const send = agent.send;
     const respond = agent.respond;
+    const messages = agent.data.messages;
     const streamEvents = agent.events;
-    const view = agent.view;
-    // eve's messages in the view model the shared chat components render.
-    const [projectMessages] = useState(createChatMessageProjector);
-    const messages = useMemo(
-        () => projectMessages(agent.messages, streamEvents),
-        [projectMessages, agent.messages, streamEvents],
-    );
-    // A failed send at the tail never started a turn; the composer and Stop follow the reply before it.
-    const lastMessage = messages[latestConversationIndex(messages)];
-    const agentStatus = toAgentTurnStatus(agent);
-    // An approval or a question pauses its turn (`turn.paused`) rather than
-    // ending it, so the turn reads as streaming until the person acts. The
-    // composer stays usable then: typing is how a question is answered, and a
-    // message that matches no option cancels a pending approval and reaches the
-    // model instead — the server routes it either way.
-    const activeTurnId = activeTurn(view)?.turnId;
-    const waitingInputs = pendingInteractions(view);
+    const lastMessage = messages.at(-1);
+    // An approval, a question or a sign-in keeps its turn open (`turn.waiting`)
+    // rather than ending it, so the store reads as streaming until the person
+    // acts. The composer stays usable then: typing is how a question is
+    // answered, and a message that matches no option cancels a pending approval
+    // and reaches the model instead — the server routes it either way.
+    const conversation = agent.conversation;
+    const activeTurnId = conversation.activeTurnId;
+    const waitingInputs =
+        activeTurnId !== undefined && conversation.turns[activeTurnId]?.waiting === true
+            ? openConversationInputs(conversation).filter((input) => input.turnId === activeTurnId)
+            : [];
     const isWaitingOnInput = waitingInputs.length > 0;
     // The one question the turn is holding on, if that is what it holds on.
     // Text typed into the composer then is that question's answer, and has to
@@ -643,15 +610,11 @@ export function ChatSession({
     // and never echoes it back, so the optimistic bubble would wait forever.
     const pendingQuestion =
         waitingInputs.length === 1 && waitingInputs[0]?.request.kind === 'question'
-            ? {
-                  requestId: waitingInputs[0].interactionId,
-                  allowFreeform: waitingInputs[0].request.allowFreeform,
-                  options: waitingInputs[0].request.options,
-              }
+            ? waitingInputs[0].request
             : undefined;
     // eve rejects a send while it resumes, so sends queue until it settles.
     const isSendBlocked =
-        !isWaitingOnInput && isComposerSendBlocked(agentStatus, lastMessage, isResuming, releasedStreamingMessageId);
+        !isWaitingOnInput && isComposerSendBlocked(agent.status, lastMessage, isResuming, releasedStreamingMessageId);
     // Resuming onto a finished tail only checks for newer events; it reads as idle.
     const isQuietResume =
         isResuming &&
@@ -662,7 +625,7 @@ export function ChatSession({
     const isSendLocked = isSendBlocked && !isBusy;
     const isQuietResumeRef = useRef(isQuietResume);
     isQuietResumeRef.current = isQuietResume;
-    const status = isResuming ? (isQuietResume ? 'ready' : 'streaming') : agentStatus;
+    const status = isResuming ? (isQuietResume ? 'ready' : 'streaming') : agent.status;
     const streamingSessionId = isBusy ? effectiveSessionId : null;
     const isBusyRef = useRef(isSendBlocked);
     isBusyRef.current = isSendBlocked;
@@ -685,8 +648,8 @@ export function ChatSession({
     );
     useEffect(() => {
         const id = agent.session?.sessionId;
-        if (id && isAgentSettled && !isSendBlocked && !isWaitingOnInput) clearLeftMidTurn(id);
-    }, [agent.session?.sessionId, isAgentSettled, isSendBlocked, isWaitingOnInput]);
+        if (id && agent.status === 'ready' && !isSendBlocked && !isWaitingOnInput) clearLeftMidTurn(id);
+    }, [agent.session?.sessionId, agent.status, isSendBlocked, isWaitingOnInput]);
 
     const lastAssistantMessage = useMemo(
         () => [...messages].reverse().find((message) => message.role === 'assistant'),
@@ -738,24 +701,13 @@ export function ChatSession({
         };
     }, [hasTitle, isBusy, effectiveSessionId, isIncognito]);
 
-    // Keyed by the failed turn, so the error keeps its identity while the view moves on.
-    const trailingFailure = findTrailingTurnFailure(view);
-    const failureTurnId = trailingFailure?.turnId;
-    const failureCode = trailingFailure?.code;
-    const failureMessage = trailingFailure?.message;
-    const turnFailure = useMemo(
-        () =>
-            failureTurnId === undefined || failureCode === undefined || failureMessage === undefined
-                ? undefined
-                : turnFailureError({ code: failureCode, message: failureMessage }),
-        [failureTurnId, failureCode, failureMessage],
-    );
+    const turnFailure = useMemo(() => findTrailingTurnFailure(streamEvents), [streamEvents]);
     // Share snapshots only finished turns; sessionId alone arrives mid-stream.
     const canShare = useMemo(
-        () => Boolean(effectiveSessionId) && hasFinishedShareableTurn(view),
-        [effectiveSessionId, view],
+        () => Boolean(effectiveSessionId) && hasFinishedShareableTurn(streamEvents),
+        [effectiveSessionId, streamEvents],
     );
-    const displayError = agent.error ?? streamError ?? turnFailure;
+    const displayError = (agent.status === 'error' ? agent.error : undefined) ?? streamError ?? turnFailure;
     const quotaErrorBlock = resolveQuotaBlock(displayError);
     quotaErrorRef.current = quotaErrorBlock ? displayError : undefined;
     const quotaBlock =
@@ -903,7 +855,6 @@ export function ChatSession({
 
             attachmentsRef.current = files;
             setAttachments(files);
-
             // Left mid-upload last time.
             for (const file of files) startAttachmentUpload(file);
         },
@@ -964,7 +915,7 @@ export function ChatSession({
 
     const dispatchSend = useCallback(
         (text: string, files: readonly ChatAttachmentDraft[]) => {
-            if (quotaBlockRef.current || isSessionEndedRef.current) return;
+            if (quotaBlockRef.current) return;
             outgoingRef.current = true;
             isBusyRef.current = true;
             setStreamError(null);
@@ -992,12 +943,10 @@ export function ChatSession({
                         turnPolicy: isWaitingOnInputRef.current ? 'steer' : 'queue',
                     }),
                 )
-                .catch((error: unknown) => {
+                .catch(() => {
                     outgoingRef.current = false;
                     isBusyRef.current = false;
                     setPendingOptimisticUserTurn(null);
-                    if (isSessionEndedError(error)) setSessionEndedSeen(true);
-                    // Back in the composer, so nothing typed is lost.
                     const restored = splitUserMessageText(text);
                     setValue(restored.text);
                     setContextCard(restored.invocation);
@@ -1041,8 +990,6 @@ export function ChatSession({
     }, [heldSend, isHistoryUnconfirmed]);
 
     const handleSend = () => {
-        // An ended session takes nothing; the draft stays for the person to copy.
-        if (isSessionEndedRef.current) return;
         const answer = pendingQuestionRef.current && answerFromComposer(pendingQuestionRef.current, value.trim());
         if (answer && attachmentsRef.current.length === 0) {
             clearComposerDraft();
@@ -1073,7 +1020,7 @@ export function ChatSession({
     // preset prompt goes out right away, "ask anything" just attaches it.
     const handleHostCompose = useCallback(
         (card: ClientToolInvocation, prompt: string, autoSend: boolean) => {
-            if (autoSend && prompt && !isBusyRef.current && !quotaBlockRef.current && !isSessionEndedRef.current) {
+            if (autoSend && prompt && !isBusyRef.current && !quotaBlockRef.current) {
                 // A card restored from the draft belongs to an earlier entity; this turn carries its own.
                 setContextCard(null);
                 runUsageCheck(hasMessagesRef.current ? 'later_send' : 'new_chat_first_send');
@@ -1173,25 +1120,13 @@ export function ChatSession({
         return () => window.removeEventListener('message', listener);
     }, [enqueueSnackbar, t]);
 
-    // The cards key a request by `requestId`; eve 1.0 calls it the interaction id.
     const handleRespond = useCallback(
         (response: { requestId: string; optionId?: string; text?: string }) => {
             // Answering resumes the turn, which streams.
-            if (quotaBlockRef.current || isSessionEndedRef.current) return;
+            if (quotaBlockRef.current) return;
             setStreamError(null);
-            void respond([
-                {
-                    interactionId: response.requestId,
-                    ...(response.optionId === undefined ? {} : { optionId: response.optionId }),
-                    ...(response.text === undefined ? {} : { text: response.text }),
-                },
-            ]).then(
-                // Remembered only once eve took it: a refused answer leaves the card answerable.
-                () => rememberInputResponse(response),
-                (error: unknown) => {
-                    setStreamError(error instanceof Error ? error : new Error(String(error)));
-                },
-            );
+            rememberInputResponse(response);
+            void respond(parseInputResponses([response]));
         },
         [respond],
     );
@@ -1284,9 +1219,7 @@ export function ChatSession({
     // message is resent as a new turn and the old one is hidden here and, once
     // the resend is accepted, retired on the backend.
     const handleReloadMessage = useCallback(() => {
-        if (outgoingRef.current || isWaitingOnInputRef.current || quotaBlockRef.current || isSessionEndedRef.current) {
-            return;
-        }
+        if (outgoingRef.current || isWaitingOnInputRef.current || quotaBlockRef.current) return;
         if (isHistoryUnconfirmedRef.current) {
             setReloadQueued(true);
             return;
@@ -1310,12 +1243,11 @@ export function ChatSession({
                 // Best effort: on failure the old turn only reappears after a reload.
                 void supersedeTurn(session, turn.turnId).catch(() => {});
             },
-            (error: unknown) => {
+            () => {
                 outgoingRef.current = false;
                 isBusyRef.current = false;
                 setPendingOptimisticUserTurn(null);
                 setRegeneratedIds((previous) => new Set([...previous].filter((id) => !turn.hiddenIds.has(id))));
-                if (isSessionEndedError(error)) setSessionEndedSeen(true);
             },
         );
     }, [effectiveSessionId, send]);
@@ -1344,8 +1276,8 @@ export function ChatSession({
                 return;
             }
             if (quotaBlockRef.current) return;
-            // A suggestion clicked mid-turn, or in an ended session, stays in the composer.
-            if (isBusyRef.current || isSessionEndedRef.current) {
+            // A suggestion clicked mid-turn stays in the composer until the turn ends.
+            if (isBusyRef.current) {
                 setValue((current) => (current.trim() ? current : text));
                 return;
             }
@@ -1440,18 +1372,9 @@ export function ChatSession({
 
     const liveSessionId = () => agent.session?.sessionId ?? effectiveSessionId;
 
-    // A control the session can no longer take explains itself with the ended notice, not a snackbar.
-    const reportControlFailure = (error: unknown, fallback: string) => {
-        if (isSessionEndedError(error)) {
-            setSessionEndedSeen(true);
-            return;
-        }
-        enqueueSnackbar(error instanceof Error ? error.message : fallback, { variant: 'error' });
-    };
-
     const handleCompact = async () => {
         const id = liveSessionId();
-        if (!id || isSessionEndedRef.current) return;
+        if (!id) return;
 
         try {
             await compactSession(id);
@@ -1460,13 +1383,13 @@ export function ChatSession({
                 message: createCompactCommandMessage(localCompactCommandMessageId()),
             });
         } catch (error) {
-            reportControlFailure(error, t`Compact failed.`);
+            enqueueSnackbar(error instanceof Error ? error.message : t`Compact failed.`, { variant: 'error' });
         }
     };
 
     const handleClear = async () => {
         const id = liveSessionId();
-        if (!id || isSessionEndedRef.current) return;
+        if (!id) return;
 
         try {
             await clearSession(id);
@@ -1476,7 +1399,7 @@ export function ChatSession({
                 message: createClearCommandMessage(localClearCommandMessageId()),
             });
         } catch (error) {
-            reportControlFailure(error, t`Clear failed.`);
+            enqueueSnackbar(error instanceof Error ? error.message : t`Clear failed.`, { variant: 'error' });
         }
     };
 
@@ -1485,11 +1408,11 @@ export function ChatSession({
             setReleasedStreamingMessageId(lastMessage.id);
         }
         // Durable, guarded by the turn the hook is following, and it keeps the
-        // local stream attached so the cancelled `turn.settled` can settle the
-        // in-flight assistant message. Nothing to do before the first turn has an id.
+        // local stream attached so `turn.cancelled` can settle the in-flight
+        // assistant message. Nothing to do before the first turn has an id.
         if (!agent.session?.sessionId) return;
         void agent.cancel().catch((error: unknown) => {
-            reportControlFailure(error, t`Cancel failed.`);
+            enqueueSnackbar(error instanceof Error ? error.message : t`Cancel failed.`, { variant: 'error' });
         });
     };
 
@@ -1555,7 +1478,7 @@ export function ChatSession({
             onAddFiles={handleAddFiles}
             attachDisabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
             isBusy={isBusy}
-            sendDisabled={isSendLocked || isSessionEnded || hasUnfinishedChatAttachment(attachments)}
+            sendDisabled={isSendLocked || hasUnfinishedChatAttachment(attachments)}
             onSend={handleSend}
             sendShortcut={enterToSend ? 'enter' : 'mod-enter'}
             onStop={handleStop}
@@ -1642,12 +1565,7 @@ export function ChatSession({
                         events={displayThread.events}
                         status={status}
                         // Quota failures are explained by the notice in the composer's place.
-                        error={quotaErrorBlock || isSessionEnded ? undefined : displayError}
-                        notice={
-                            isSessionEnded && !isReadOnly ? (
-                                <ChatSessionEndedNotice onNewChat={handleNewSession} />
-                            ) : undefined
-                        }
+                        error={quotaErrorBlock ? undefined : displayError}
                         onRespond={handleRespond}
                         // The backend refuses both on a private session.
                         onShare={isReadOnly || isIncognito ? undefined : handleShareMessage}
@@ -1658,12 +1576,12 @@ export function ChatSession({
                         onFeedback={effectiveSessionId && !isIncognito ? handleFeedback : undefined}
                         onFeedbackComment={effectiveSessionId && !isIncognito ? handleFeedbackComment : undefined}
                         sessionId={effectiveSessionId}
-                        onSendFollowup={isReadOnly || quotaBlock || isSessionEnded ? undefined : handleSendFollowup}
+                        onSendFollowup={isReadOnly || quotaBlock ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}
                         onAskSelection={isReadOnly ? undefined : handleAskSelection}
                         onPreviewFile={embedded ? requestHostOpenFilePreview : undefined}
                         // Over quota, regenerate and question/approval answers would start a stream.
-                        readOnly={isTelegram || quotaBlock !== null || isSessionEnded}
+                        readOnly={isTelegram || quotaBlock !== null}
                         // Match shared snapshots: no tool/reasoning chrome, day labels even for today.
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}

@@ -9,16 +9,6 @@ import {
     isAtLeastAsNew,
     isHistoryPrefix,
 } from '#/lib/historyCache.js';
-import {
-    content,
-    contentDelta,
-    modelRun,
-    modelSettled,
-    sessionStarted,
-    sessionStream,
-    turnSettled,
-    userMessage,
-} from '#/lib/testing/sessionStream.js';
 
 vi.mock('#/lib/auth.js', () => ({ getAccessToken: vi.fn() }));
 
@@ -76,58 +66,44 @@ describe('isHistoryPrefix', () => {
 });
 
 describe('isAtLeastAsNew', () => {
-    const at = (streamIndex: number | undefined) =>
-        ({ session: {}, events: [], streamIndex }) as unknown as ChatSessionHistory;
+    const at = (streamIndex: number | undefined, length = 0) =>
+        ({ session: {}, events: Array.from({ length }, () => ({})), streamIndex }) as unknown as ChatSessionHistory;
 
-    it('compares stream cursors, falling back to the line the events cover', () => {
-        const { events } = sessionStream()
-            .commit(sessionStarted(), ...userMessage('t1', 'd1', 'hi'))
-            .commit(...turnSettled('t1', 'd1'));
-        const covered = { session: {}, events } as unknown as ChatSessionHistory;
-        expect(historyStreamIndex({ ...covered, streamIndex: 40 })).toBe(40);
-        expect(historyStreamIndex(covered)).toBe(2);
+    it('compares stream cursors, falling back to the event count', () => {
+        expect(historyStreamIndex(at(40, 3))).toBe(40);
+        expect(historyStreamIndex(at(undefined, 3))).toBe(3);
         expect(isAtLeastAsNew(at(40), at(40))).toBe(true);
         expect(isAtLeastAsNew(at(41), at(40))).toBe(true);
         expect(isAtLeastAsNew(at(39), at(40))).toBe(false);
-        expect(isAtLeastAsNew(covered, at(2))).toBe(true);
+        expect(isAtLeastAsNew(at(undefined, 50), at(40, 3))).toBe(true);
     });
 });
 
 describe('freshHistoryReplacesCache', () => {
-    const asHistory = (builder: ReturnType<typeof sessionStream>) =>
-        ({ session: {}, events: [...builder.events] }) as unknown as ChatSessionHistory;
-    const firstTurn = () =>
-        sessionStream()
-            .commit(sessionStarted(), ...userMessage('t1', 'd1', 'hi'))
-            .commit(...modelRun('t1', 'r1'))
-            .commit(content('t1', 'r1', 'p1', 'Hello'), modelSettled('t1', 'r1'), ...turnSettled('t1', 'd1'));
+    const history = (...types: string[]) =>
+        ({
+            session: {},
+            events: types.map((type, index) => ({ type, data: { turnId: `t${index}` }, meta: {} })),
+        }) as unknown as ChatSessionHistory;
+    const settled = ['turn.started', 'message.appended', 'turn.completed'];
 
     it('keeps a cached mount the fresh history confirms as is', () => {
-        expect(freshHistoryReplacesCache(asHistory(firstTurn()), asHistory(firstTurn()))).toBe(false);
+        expect(freshHistoryReplacesCache(history(...settled), history(...settled))).toBe(false);
     });
 
     it('replaces a settled cache the fresh history reaches past', () => {
-        const cached = asHistory(firstTurn());
-        const fresh = firstTurn().commit(...userMessage('t2', 'd2', 'more', { follows: 't1' }));
-        expect(freshHistoryReplacesCache(cached, asHistory(fresh))).toBe(true);
+        expect(freshHistoryReplacesCache(history(...settled), history(...settled, ...settled))).toBe(true);
+        expect(
+            freshHistoryReplacesCache(history(...settled), history(...settled, 'turn.started', 'message.appended')),
+        ).toBe(true);
     });
 
     it('keeps a cache that resumes, since the resume streams the newer events', () => {
-        const running = () =>
-            sessionStream()
-                .commit(sessionStarted(), ...userMessage('t1', 'd1', 'hi'))
-                .commit(...modelRun('t1', 'r1'))
-                .progress(contentDelta('t1', 'r1', 'p1', 'Hel', 'text'));
-        const fresh = running().commit(
-            content('t1', 'r1', 'p1', 'Hello'),
-            modelSettled('t1', 'r1'),
-            ...turnSettled('t1', 'd1'),
-        );
-        expect(freshHistoryReplacesCache(asHistory(running()), asHistory(fresh))).toBe(false);
+        const waiting = ['turn.started', 'message.appended'];
+        expect(freshHistoryReplacesCache(history(...waiting), history(...waiting, 'turn.completed'))).toBe(false);
     });
 
     it('replaces a rewritten history', () => {
-        const longer = firstTurn().commit(...userMessage('t2', 'd2', 'more', { follows: 't1' }));
-        expect(freshHistoryReplacesCache(asHistory(longer), asHistory(firstTurn()))).toBe(true);
+        expect(freshHistoryReplacesCache(history(...settled, ...settled), history(...settled))).toBe(true);
     });
 });

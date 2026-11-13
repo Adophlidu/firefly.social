@@ -6,20 +6,23 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NotFound, type NotFoundLinkProps } from '@dimensiondev/ui/NotFound';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { conversationOf, type SessionStreamEvent } from 'eve/client';
+import type { MessageStreamEvent } from 'eve/client';
+import { useEveAgent } from 'eve/react';
 import NextLink from 'next/link.js';
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 
 import { MessageList } from '#/components/MessageList.js';
+import { EVE_HOST } from '#/constants.js';
 import { type ChatShare, getShare, ShareNotFoundError } from '#/lib/api.js';
-import { projectChatMessages } from '#/lib/chatMessages.js';
+import { createChatReducer } from '#/lib/chatReducer.js';
 import { isEmbedded } from '#/lib/iframeBridge.js';
-import { canHydrate } from '#/lib/sessionEvents.js';
 
 // next/link has no `exports` map entry for this subpath, so nodenext-style
 // resolution needs the explicit `.js` — which then resolves to the CJS
 // interop shape, not the plain default export. Same pattern as ChatPage.
 const Link = NextLink as unknown as typeof NextLink.default;
+
+const chatReducer = createChatReducer();
 
 interface SharePageProps {
     shareId: string;
@@ -27,7 +30,7 @@ interface SharePageProps {
 
 type ShareLoadState =
     | { status: 'loading' }
-    | { status: 'ready'; share: ChatShare; events: readonly SessionStreamEvent[] }
+    | { status: 'ready'; share: ChatShare }
     | { status: 'missing' }
     | { status: 'error' };
 
@@ -61,8 +64,8 @@ function HostChatLink({ href, className, children }: NotFoundLinkProps) {
 
 /**
  * Public snapshot of a shared thread. Events come from GET /api/shares/:id
- * (no auth) and are projected locally: no session is attached, so nothing
- * connects and the viewer cannot reply — see firefly_agent's doc/api.md.
+ * (no auth); `useEveAgent` mounts with `resume: false` so nothing reconnects
+ * and the viewer cannot reply — see firefly_agent's doc/api.md.
  */
 export function SharePage({ shareId }: SharePageProps) {
     const [state, setState] = useState<ShareLoadState>({ status: 'loading' });
@@ -73,10 +76,7 @@ export function SharePage({ shareId }: SharePageProps) {
         getShare(shareId)
             .then((share) => {
                 if (cancelled) return;
-                // The agent converts shares stored before eve 1.0 on read; anything eve cannot read
-                // here lands on the error state instead of blanking the page.
-                if (!canHydrate(share.events)) throw new Error('This share holds events eve cannot read.');
-                setState({ status: 'ready', share, events: share.events });
+                setState({ status: 'ready', share });
             })
             .catch((error: unknown) => {
                 if (cancelled) return;
@@ -105,7 +105,9 @@ export function SharePage({ shareId }: SharePageProps) {
             </div>
         );
     } else if (state.status === 'ready') {
-        body = <ShareSession key={state.share.share.shareId} title={state.share.share.title} events={state.events} />;
+        body = (
+            <ShareSession key={state.share.share.shareId} title={state.share.share.title} events={state.share.events} />
+        );
     } else {
         body = (
             <div className="flex size-full items-center justify-center">
@@ -117,8 +119,14 @@ export function SharePage({ shareId }: SharePageProps) {
     return <div className="chat-shell relative h-dvh w-full bg-primaryBottom">{body}</div>;
 }
 
-function ShareSession({ title, events }: { title: string | null; events: readonly SessionStreamEvent[] }) {
-    const messages = useMemo(() => projectChatMessages(conversationOf(events).messages, events), [events]);
+function ShareSession({ title, events }: { title: string | null; events: readonly MessageStreamEvent[] }) {
+    const agent = useEveAgent({
+        host: EVE_HOST,
+        headers: async () => ({}),
+        reducer: chatReducer,
+        initialEvents: events,
+        resume: false,
+    });
 
     return (
         <div className="flex size-full min-h-0 flex-col overflow-hidden">
@@ -133,9 +141,9 @@ function ShareSession({ title, events }: { title: string | null; events: readonl
                 </p>
             </div>
             <MessageList
-                messages={messages}
-                events={events}
-                status="ready"
+                messages={agent.data.messages}
+                events={agent.events}
+                status={agent.status}
                 onRespond={() => {}}
                 onReload={() => {}}
                 readOnly

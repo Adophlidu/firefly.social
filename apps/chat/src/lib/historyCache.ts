@@ -3,7 +3,6 @@ import { type DBSchema, type IDBPDatabase, openDB } from 'idb';
 import type { ChatSessionHistory } from '#/lib/api.js';
 import { getAccessToken } from '#/lib/auth.js';
 import { historyNeedsResume } from '#/lib/historyNeedsResume.js';
-import { coveredStreamIndex, hasStreamPositions } from '#/lib/sessionEvents.js';
 
 /**
  * Last `/history` response per thread, so a reopen paints before the agent
@@ -14,11 +13,6 @@ import { coveredStreamIndex, hasStreamPositions } from '#/lib/sessionEvents.js';
 const DB_NAME = 'firefly-chat';
 const STORE = 'history';
 const MAX_ENTRIES = 20;
-/**
- * 2: eve 1.0 (stream v27). Entries written before hold v26 events, which eve
- * 1.0 refuses as `initialEvents`, so the upgrade drops them all.
- */
-const DB_VERSION = 2;
 
 interface HistoryEntry {
     readonly key: string;
@@ -34,15 +28,9 @@ let dbPromise: Promise<IDBPDatabase<HistoryCacheSchema> | null> | undefined;
 
 function getDb(): Promise<IDBPDatabase<HistoryCacheSchema> | null> {
     if (typeof indexedDB === 'undefined') return Promise.resolve(null);
-    dbPromise ??= openDB<HistoryCacheSchema>(DB_NAME, DB_VERSION, {
-        upgrade(db, oldVersion) {
-            if (oldVersion > 0 && db.objectStoreNames.contains(STORE)) db.deleteObjectStore(STORE);
+    dbPromise ??= openDB<HistoryCacheSchema>(DB_NAME, 1, {
+        upgrade(db) {
             db.createObjectStore(STORE, { keyPath: 'key' }).createIndex('savedAt', 'savedAt');
-        },
-        // Another tab is upgrading the schema: let it, and reopen at the new version next time.
-        blocking(_currentVersion, _blockedVersion, event) {
-            (event.target as IDBDatabase).close();
-            dbPromise = undefined;
         },
     }).catch(() => null);
     return dbPromise;
@@ -52,7 +40,6 @@ function getDb(): Promise<IDBPDatabase<HistoryCacheSchema> | null> {
 export function accountIdFromToken(token: string): string | null {
     const segment = token.split('.')[1];
     if (!segment) return null;
-
     try {
         const payload: unknown = JSON.parse(atob(segment.replace(/-/g, '+').replace(/_/g, '/')));
         if (typeof payload !== 'object' || payload === null || !('account_id' in payload)) return null;
@@ -78,13 +65,7 @@ export async function readCachedHistory(sessionId: string): Promise<ChatSessionH
     try {
         const [db, key] = await Promise.all([getDb(), resolveKey(sessionId)]);
         if (!db || !key) return null;
-        const history = (await db.get(STORE, key))?.history ?? null;
-        // Belt and braces next to the version bump: never hand eve events it cannot hydrate.
-        if (history && !hasStreamPositions(history.events)) {
-            await db.delete(STORE, key);
-            return null;
-        }
-        return history;
+        return (await db.get(STORE, key))?.history ?? null;
     } catch {
         return null;
     }
@@ -107,7 +88,6 @@ export async function writeCachedHistory(sessionId: string, history: ChatSession
             excess -= 1;
             cursor = await cursor.continue();
         }
-
         await tx.done;
     } catch {
         // Quota or a blocked database: skip caching.
@@ -123,9 +103,9 @@ export async function deleteCachedHistory(sessionId: string): Promise<void> {
     }
 }
 
-/** The stream cursor a history ends at; without the agent's `streamIndex`, the line its events cover. */
+/** The stream cursor a history ends at; older agents send no `streamIndex`. */
 export function historyStreamIndex(history: ChatSessionHistory): number {
-    return history.streamIndex ?? coveredStreamIndex(history.events);
+    return history.streamIndex ?? history.events.length;
 }
 
 /** Whether `next` reaches at least as far into the stream as `current`. */

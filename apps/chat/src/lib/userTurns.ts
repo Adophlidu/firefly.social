@@ -1,6 +1,6 @@
-import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { clientToolLabel } from '@dimensiondev/ui/userClientTools';
 import { getUserMessageContent, userMessageElementId } from '@dimensiondev/ui/userMessageText';
+import type { EveMessage } from 'eve/client';
 
 export { userMessageElementId };
 
@@ -16,7 +16,7 @@ export interface UserTurn {
     text: string;
 }
 
-export function getUserTurns(messages: readonly ChatMessage[]): UserTurn[] {
+export function getUserTurns(messages: readonly EveMessage[]): UserTurn[] {
     const turns: UserTurn[] = [];
     for (const message of messages) {
         if (message.role !== 'user') continue;
@@ -41,7 +41,7 @@ export function getUserTurns(messages: readonly ChatMessage[]): UserTurn[] {
     return turns;
 }
 
-function attachmentTurnLabel(message: ChatMessage): string | null {
+function attachmentTurnLabel(message: EveMessage): string | null {
     const file = message.parts.find((part) => part.type === 'file');
     if (file?.type !== 'file') return null;
     return file.filename || (file.mediaType.startsWith('image/') ? 'Image' : 'File');

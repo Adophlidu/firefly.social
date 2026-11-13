@@ -1,22 +1,25 @@
-import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { type AgentTurnStatus, resolveThinkingPlacement, type ThinkingPlacement } from '@dimensiondev/ui/turnActivity';
+import type { EveMessage, MessageStreamEvent } from 'eve/client';
 
 import { isCompactCommandMessage } from '#/lib/compactCommand.js';
 
 const CLEAR_COMMAND_ID_PREFIX = 'command:clear:';
 
-/** Keyed by the clear's `changeId` (its `context.settled`), so a replay projects the same row. */
-export function clearCommandMessageId(changeId: string): string {
-    return `${CLEAR_COMMAND_ID_PREFIX}${changeId}`;
+type ContextClearedEvent = Extract<MessageStreamEvent, { type: 'context.cleared' }>;
+
+/** Keyed by the event like eve's message ids, so a replay projects the same row. */
+export function clearCommandMessageId(event: ContextClearedEvent): string {
+    const eventId = event.meta.id ?? `${event.data.turnId}:${event.data.sequence}`;
+    return `${CLEAR_COMMAND_ID_PREFIX}${eventId}`;
 }
 
-/** Stands in until the clear's `context.settled` reaches the open stream (or a reload). */
+/** Stands in until `context.cleared` reaches the open stream (or a reload). */
 export function localClearCommandMessageId(): string {
     return `${CLEAR_COMMAND_ID_PREFIX}local:${Date.now()}`;
 }
 
 /** The `/clear` the person ran, shown as the user turn that opens the cleared thread. */
-export function createClearCommandMessage(id: string, status?: 'complete'): ChatMessage {
+export function createClearCommandMessage(id: string, status?: 'complete'): EveMessage {
     return {
         id,
         role: 'user',
@@ -25,11 +28,11 @@ export function createClearCommandMessage(id: string, status?: 'complete'): Chat
     };
 }
 
-export function isClearCommandMessage(message: ChatMessage): boolean {
+export function isClearCommandMessage(message: EveMessage): boolean {
     return message.id.startsWith(CLEAR_COMMAND_ID_PREFIX);
 }
 
-export function isSessionCommandMessage(message: ChatMessage): boolean {
+export function isSessionCommandMessage(message: EveMessage): boolean {
     return isClearCommandMessage(message) || isCompactCommandMessage(message);
 }
 
@@ -40,11 +43,11 @@ export function isSessionCommandMessage(message: ChatMessage): boolean {
  */
 export function resolveThinkingPlacementAfterClear(
     status: AgentTurnStatus,
-    messages: readonly ChatMessage[],
+    messages: readonly EveMessage[],
 ): ThinkingPlacement | null {
     if (!messages.some(isSessionCommandMessage)) return resolveThinkingPlacement(status, messages);
 
-    const turns: ChatMessage[] = [];
+    const turns: EveMessage[] = [];
     const indexes: number[] = [];
     messages.forEach((message, index) => {
         if (isSessionCommandMessage(message)) return;

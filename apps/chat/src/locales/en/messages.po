@@ -1531,9 +1531,6 @@ msgstr "Resolved"
 msgid "24H"
 msgstr "24H"
 
-msgid "This conversation has ended and can't take new messages. Start a new chat to continue."
-msgstr "This conversation has ended and can't take new messages. Start a new chat to continue."
-
 msgid "PnL"
 msgstr "PnL"
 

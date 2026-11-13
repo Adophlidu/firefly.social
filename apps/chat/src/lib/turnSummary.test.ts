@@ -1,10 +1,10 @@
-import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { formatLocalTime } from '@dimensiondev/ui/formatLocalTime';
+import type { EveMessage } from 'eve/client';
 import { describe, expect, it } from 'vitest';
 
 import { extractAssistantSummary, shouldNotifyOnTurnEnd } from '#/lib/turnSummary.js';
 
-function assistant(parts: ChatMessage['parts']): ChatMessage {
+function assistant(parts: EveMessage['parts']): EveMessage {
     return { id: 'm1', role: 'assistant', parts, metadata: { status: 'complete' } };
 }
 

@@ -1532,9 +1532,6 @@ msgstr "Resueltos"
 msgid "24H"
 msgstr "24H"
 
-msgid "This conversation has ended and can't take new messages. Start a new chat to continue."
-msgstr "Esta conversación ha terminado y no admite mensajes nuevos. Inicia un chat nuevo para continuar."
-
 msgid "PnL"
 msgstr "PyG"
 

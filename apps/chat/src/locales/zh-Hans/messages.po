@@ -1520,9 +1520,6 @@ msgstr "已结算"
 msgid "24H"
 msgstr "24小时"
 
-msgid "This conversation has ended and can't take new messages. Start a new chat to continue."
-msgstr "这个对话已结束，无法继续发送消息。请新开一个对话。"
-
 msgid "PnL"
 msgstr "盈亏"
 

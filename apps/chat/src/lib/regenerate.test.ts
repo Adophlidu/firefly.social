@@ -1,13 +1,13 @@
-import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
+import type { EveMessage } from 'eve/client';
 import { describe, expect, it } from 'vitest';
 
 import { getRegenerateTurn } from '#/lib/regenerate.js';
 
-function user(id: string, parts: ChatMessage['parts'], turnId?: string): ChatMessage {
+function user(id: string, parts: EveMessage['parts'], turnId?: string): EveMessage {
     return { id, role: 'user', parts, ...(turnId ? { metadata: { turnId } } : {}) };
 }
 
-function assistant(id: string, text: string, turnId?: string): ChatMessage {
+function assistant(id: string, text: string, turnId?: string): EveMessage {
     return {
         id,
         role: 'assistant',
