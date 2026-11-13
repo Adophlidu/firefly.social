@@ -291,6 +291,66 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
         }
     };
 
+    // Phones choose New Connect or Reconnect in a sheet first.
+    const openChooser = () => {
+        openDraggablePopover({
+            content: (
+                <div className="p-6">
+                    <div className="text-center text-[18px] font-bold leading-[22px] text-main">
+                        <Trans>Sign in with Farcaster</Trans>
+                    </div>
+                    <div className="mt-8 text-center text-[14px] leading-[16px] text-second">
+                        <Trans>
+                            Reconnect if you’ve used Farcaster to sign in before.
+                            <br />
+                            First time? New connect to get started.
+                        </Trans>
+                    </div>
+                    {/* stacked and full width: side by side, "New Connect" wrapped onto two lines (#11829 SU7) */}
+                    <div className="mt-8 flex flex-col gap-3">
+                        <ActionButton
+                            variant="secondary"
+                            className="w-full flex-none"
+                            onClick={() => {
+                                captureFirstTimeClickInLogin();
+                                onClick(FarcasterSignType.FireflySponsorship);
+                                closeDraggablePopover();
+                            }}
+                            aria-label="New Connect"
+                        >
+                            <Trans>New Connect</Trans>
+                        </ActionButton>
+                        <ActionButton
+                            onClick={() => {
+                                captureReconnectClickInLogin();
+                                onClick(FarcasterSignType.RelayService);
+                                closeDraggablePopover();
+                            }}
+                            className="w-full flex-none"
+                            aria-label="Reconnect"
+                        >
+                            <Trans>Reconnect</Trans>
+                        </ActionButton>
+                    </div>
+                    {FEATURE_FLAGS.farcasterRecoveryPhrase ? (
+                        <div className="mt-4 text-center">
+                            <button
+                                onClick={() => {
+                                    closeDraggablePopover();
+                                    history.replace(`/farcaster?signType=${SignType.RecoveryPhrase}`);
+                                }}
+                                // a 44px tap target, not a 16px line of text
+                                className="min-h-11 px-3 text-sm text-highlight hover:underline"
+                            >
+                                <Trans>Sign in with recovery phrase</Trans>
+                            </button>
+                        </div>
+                    ) : null}
+                </div>
+            ),
+        });
+    };
+
     useMount(() => {
         resetFarcasterLoginCompletion();
         captureFarcasterLoginViewOpen(signType, IS_MOBILE_DEVICE);
@@ -298,58 +358,7 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
         if (loadingByGrantPermission || loadingByRelayService || loadingBySponsorship) return;
 
         if (IS_MOBILE_DEVICE && !signType) {
-            openDraggablePopover({
-                content: (
-                    <div className="p-6">
-                        <div className="text-center text-[18px] font-bold leading-[22px] text-main">
-                            <Trans>Sign in with Farcaster</Trans>
-                        </div>
-                        <div className="mt-8 text-center text-[14px] leading-[16px] text-second">
-                            <Trans>
-                                Reconnect if you’ve used Farcaster to sign in before.
-                                <br />
-                                First time? New connect to get started.
-                            </Trans>
-                        </div>
-                        <div className="mt-8 flex gap-4">
-                            <ActionButton
-                                variant="secondary"
-                                onClick={() => {
-                                    captureFirstTimeClickInLogin();
-                                    onClick(FarcasterSignType.FireflySponsorship);
-                                    closeDraggablePopover();
-                                }}
-                                aria-label="New Connect"
-                            >
-                                <Trans>New Connect</Trans>
-                            </ActionButton>
-                            <ActionButton
-                                onClick={() => {
-                                    captureReconnectClickInLogin();
-                                    onClick(FarcasterSignType.RelayService);
-                                    closeDraggablePopover();
-                                }}
-                                aria-label="Reconnect"
-                            >
-                                <Trans>Reconnect</Trans>
-                            </ActionButton>
-                        </div>
-                        {FEATURE_FLAGS.farcasterRecoveryPhrase ? (
-                            <div className="mt-4 text-center">
-                                <button
-                                    onClick={() => {
-                                        closeDraggablePopover();
-                                        history.replace(`/farcaster?signType=${SignType.RecoveryPhrase}`);
-                                    }}
-                                    className="text-xs text-highlight hover:underline"
-                                >
-                                    <Trans>Sign in with recovery phrase</Trans>
-                                </button>
-                            </div>
-                        ) : null}
-                    </div>
-                ),
-            });
+            openChooser();
         } else {
             onClick(signType);
         }
@@ -425,13 +434,19 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
                                 </button>
                             )}
                         </>
-                    ) : (
+                    ) : activeSignType ? (
                         <>
                             <LoadingIcon />
                             <div className="mt-2 text-center text-sm leading-[16px] text-second">
                                 <Trans>Please confirm the login with Farcaster.</Trans>
                             </div>
                         </>
+                    ) : (
+                        // Nothing chosen yet: no spinner or "confirm" behind the chooser sheet, and a way
+                        // back to it if the sheet was dismissed (#11829 SU7).
+                        <ActionButton className="w-full flex-none" onClick={openChooser}>
+                            <Trans>Sign in with Farcaster</Trans>
+                        </ActionButton>
                     )}
                 </div>
             ) : (
