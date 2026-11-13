@@ -4,6 +4,7 @@ import { SORTED_PROFILE_SOURCES } from '@dimensiondev/constants/computed';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
+import { isSameConnectionAddress } from '@dimensiondev/web3/utils/isSameConnectionAddress';
 import { useQuery } from '@tanstack/react-query';
 import { useContext, useMemo } from 'react';
 
@@ -12,6 +13,7 @@ import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
 import { isPrivyMPCWallet } from '#/helpers/isMPCWallet.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
+import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
 import { getAllRelatedProfilesWithDefault } from '#/services/getAllRelatedProfilesWithDefault.js';
 
@@ -44,7 +46,27 @@ export function useProfileSourceGroups(identity: FireflyIdentity, identityFromUr
         },
         initialData: initialProfiles,
     });
-    const profiles = data || initialProfiles;
+    // Related profiles looked up by a social or wallet identity carry no primary flag on wallets;
+    // the owner's connections do (the settings star), so the primary wallet sorts first (FW-8401).
+    const { data: connections } = useAllConnections({ enabled: isMyProfile });
+    const profiles = useMemo(() => {
+        const list = data || initialProfiles;
+        const primaryWallets = isMyProfile
+            ? [...(connections?.evmConnections ?? []), ...(connections?.solanaConnections ?? [])].filter(
+                  (connection) => connection.isDefault,
+              )
+            : [];
+        if (!primaryWallets.length) return list;
+        return list.map((profile) =>
+            profile.identity.source === Source.Wallet &&
+            !profile.isDefault &&
+            primaryWallets.some((wallet) =>
+                isSameConnectionAddress(wallet.platform, wallet.address, profile.identity.id),
+            )
+                ? { ...profile, isDefault: true }
+                : profile,
+        );
+    }, [data, initialProfiles, isMyProfile, connections]);
     const sortFireflyProfiles = useSortFireflyProfiles();
 
     return useMemo<ProfileSourceGroup[]>(
