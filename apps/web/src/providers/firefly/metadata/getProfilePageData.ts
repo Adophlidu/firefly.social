@@ -3,9 +3,11 @@ import { Source } from '@dimensiondev/enums';
 import type { FireflyIdentity, FireflyProfile, WalletProfile, WalletProfiles } from '@dimensiondev/types/firefly';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import type { InfiniteData } from '@tanstack/react-query';
+import { compact, uniqBy } from 'lodash-es';
 import { cacheLife } from 'next/cache.js';
 
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
+import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { parseLensRouteId } from '#/helpers/lensRouteId.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
@@ -84,6 +86,44 @@ async function resolveRelatedProfiles(identity: { source: ProfilePageSource; id:
     return EMPTY_WALLET_PROFILES;
 }
 
+/** Linked X accounts tried when looking for the Firefly account; bounds the extra lookups. */
+const MAX_ACCOUNT_LOOKUPS = 3;
+
+/**
+ * `/v2/wallet/profileinfo` can return a `fireflyAccountId` with no `account` when looked up by a
+ * Lens, Farcaster or wallet identity, while the lookup by a linked X account returns it (FW-8400).
+ * Borrow the account from a linked X lookup, but only when that account lists this page's profile
+ * too, so a page never shows someone else's Firefly tab.
+ */
+async function resolveMissingFireflyAccount(
+    relatedProfile: WalletProfiles,
+    identity: FireflyIdentity,
+): Promise<WalletProfiles['account']> {
+    if (relatedProfile.account?.uid || !relatedProfile.fireflyAccountId) return relatedProfile.account;
+    if (identity.source === Source.Twitter) return relatedProfile.account;
+
+    const profiles = formatFireflyProfilesFromWalletProfiles(relatedProfile) as FireflyProfile[];
+    const own = profiles.find((profile) => isSameFireflyIdentity(profile.identity, identity));
+    if (!own) return relatedProfile.account;
+
+    const candidates = relatedProfile.twitterProfiles.slice(0, MAX_ACCOUNT_LOOKUPS);
+    const results = await Promise.all(
+        candidates.map((profile) =>
+            resolveRelatedProfiles({ source: Source.Twitter, id: profile.twitter_id }).catch(() => null),
+        ),
+    );
+    const linked = uniqBy(
+        compact(results.map((result) => (result?.account?.uid ? result : null))).filter((result) =>
+            (formatFireflyProfilesFromWalletProfiles(result) as FireflyProfile[]).some((profile) =>
+                isSameFireflyIdentity(profile.identity, own.identity),
+            ),
+        ),
+        (result) => result.account?.uid,
+    );
+    // Two accounts claiming the profile is ambiguous: show none rather than guess.
+    return linked.length === 1 ? linked[0].account : relatedProfile.account;
+}
+
 interface ResolvedProfile {
     relatedProfile: WalletProfiles;
     socialProfileResult: SocialProfileResult;
@@ -142,13 +182,14 @@ export async function getProfilePageData(
 
     const profiles = formatFireflyProfilesFromWalletProfiles(relatedProfile) as FireflyProfile[];
     const identity = resolvedIdentity ?? fixIdentity(identityFromUrl, profiles);
+    const account = await resolveMissingFireflyAccount(relatedProfile, identity);
     const { walletProfile } = resolveFireflyProfiles(identity, profiles);
     const socialProfile = socialProfileResult.kind === 'active' ? socialProfileResult.profile : null;
     const accountSuspended = socialProfileResult.kind === 'suspended';
     const accountNotFound = socialProfileResult.kind === 'not-found';
 
     return {
-        relatedProfile,
+        relatedProfile: account === relatedProfile.account ? relatedProfile : { ...relatedProfile, account },
         profiles,
         identity,
         identityFromUrl,

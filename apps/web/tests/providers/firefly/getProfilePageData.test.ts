@@ -83,4 +83,59 @@ describe('getProfilePageData', () => {
 
         await expect(getProfilePageData(Source.Bsky, 'alice.bsky.social')).rejects.toThrow('upstream unavailable');
     });
+    describe('Firefly account missing from the lookup (FW-8400)', () => {
+        const WALLET = '0x1111111111111111111111111111111111111111';
+        const walletProfile = { address: WALLET, blockchain: 'ethereum', is_connected: true, verifiedSources: [] };
+        const pageRelated = {
+            ...EMPTY_RELATED,
+            fireflyAccountId: 'account-uuid',
+            walletProfiles: [walletProfile],
+            twitterProfiles: [
+                { twitter_id: '1', handle: 'one' },
+                { twitter_id: '2', handle: 'two' },
+            ],
+        };
+        const account = (uid: string) => ({ uid, displayName: uid, avatar: null });
+        const linkedRelated = (uid: string, wallets = [walletProfile]) => ({
+            ...EMPTY_RELATED,
+            account: account(uid),
+            walletProfiles: wallets,
+        });
+        const mockLookups = (byTwitterId: Record<string, unknown>) =>
+            getAllRelatedProfilesWithDefault.mockImplementation(async ({ source, id }) =>
+                source === Source.Twitter ? (byTwitterId[id] ?? EMPTY_RELATED) : pageRelated,
+            );
+
+        it('borrows the account from a linked X lookup that lists this profile', async () => {
+            mockLookups({ '1': linkedRelated('100') });
+
+            const result = await getProfilePageData(Source.Wallet, WALLET);
+
+            expect(result.relatedProfile.account).toMatchObject({ uid: '100' });
+        });
+
+        it('keeps none when two accounts claim the profile', async () => {
+            mockLookups({ '1': linkedRelated('100'), '2': linkedRelated('200') });
+
+            const result = await getProfilePageData(Source.Wallet, WALLET);
+
+            expect(result.relatedProfile.account).toBeNull();
+        });
+
+        it("ignores an X account whose Firefly account doesn't list this profile", async () => {
+            mockLookups({ '1': linkedRelated('100', []) });
+
+            const result = await getProfilePageData(Source.Wallet, WALLET);
+
+            expect(result.relatedProfile.account).toBeNull();
+        });
+
+        it('skips the extra lookups when the profile has no Firefly account', async () => {
+            getAllRelatedProfilesWithDefault.mockResolvedValue({ ...pageRelated, fireflyAccountId: '' });
+
+            await getProfilePageData(Source.Wallet, WALLET);
+
+            expect(getAllRelatedProfilesWithDefault).toHaveBeenCalledTimes(1);
+        });
+    });
 });
