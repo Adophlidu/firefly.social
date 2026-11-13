@@ -139,4 +139,11 @@ describe('parseDexTokenDetail', () => {
             href: 'https://firefly.social/token/dex/8453/0x4200000000000000000000000000000000000006',
         });
     });
+
+    it('decodes HTML entities the API leaves in the name', () => {
+        const raw = { data: { name: 'SPDR S&amp;P 500 ETF Trust &#8226; Robinhood Token', symbol: 'SPY' } };
+        expect(parseDexTokenDetail(raw, 4663, '0x117cc2133c37b721f49de2a7a74833232b3b4c0c', SITE)?.name).toBe(
+            'SPDR S&P 500 ETF Trust • Robinhood Token',
+        );
+    });
 });

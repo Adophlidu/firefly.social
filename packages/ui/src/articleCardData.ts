@@ -1,3 +1,5 @@
+import { HTML_ENTITIES } from '#/decodeHtmlEntities.js';
+
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]*$/;
 
 export interface ArticleCardTarget {
@@ -52,16 +54,6 @@ function shortAddress(value: string): string {
     return /^0x[a-fA-F0-9]{40}$/.test(value) ? `${value.slice(0, 6)}…${value.slice(-4)}` : value;
 }
 
-const ENTITIES: Record<string, string> = {
-    '&amp;': '&',
-    '&lt;': '<',
-    '&gt;': '>',
-    '&quot;': '"',
-    '&#39;': "'",
-    '&apos;': "'",
-    '&nbsp;': ' ',
-};
-
 /** Best-effort plain-text excerpt from an HTML or markdown body. */
 export function toExcerpt(body: unknown, length = EXCERPT_LENGTH): string | undefined {
     let text = toStr(body);
@@ -69,7 +61,7 @@ export function toExcerpt(body: unknown, length = EXCERPT_LENGTH): string | unde
     text = text
         .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
         .replace(/<[^>]+>/g, ' ')
-        .replace(/&[a-z#0-9]+;/gi, (entity) => ENTITIES[entity.toLowerCase()] ?? ' ')
+        .replace(/&[a-z#0-9]+;/gi, (entity) => HTML_ENTITIES[entity.toLowerCase()] ?? ' ')
         .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
         .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
         .replace(/[*_`>#]+/g, ' ')

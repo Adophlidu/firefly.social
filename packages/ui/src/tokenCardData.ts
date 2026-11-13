@@ -1,3 +1,5 @@
+import { decodeHtmlEntities } from '#/decodeHtmlEntities.js';
+
 const COIN_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** EVM contract address or base58 Solana mint. */
 const ADDRESS = /^(?:0x[a-fA-F0-9]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/;
@@ -104,8 +106,8 @@ export function parseCexTokenDetail(raw: unknown, coingeckoId: string, siteUrl: 
     if (!data) return null;
 
     const market = isPlainObject(data.market_data) ? data.market_data : {};
-    const name = typeof data.name === 'string' ? data.name : '';
-    const symbol = typeof data.symbol === 'string' ? data.symbol : '';
+    const name = typeof data.name === 'string' ? decodeHtmlEntities(data.name) : '';
+    const symbol = typeof data.symbol === 'string' ? decodeHtmlEntities(data.symbol) : '';
     if (!name && !symbol) return null;
 
     return {
@@ -133,8 +135,8 @@ export function parseDexTokenDetail(
     if (!data) return null;
 
     const market = isPlainObject(data.market_data) ? data.market_data : {};
-    const name = typeof data.name === 'string' ? data.name : '';
-    const symbol = typeof data.symbol === 'string' ? data.symbol : '';
+    const name = typeof data.name === 'string' ? decodeHtmlEntities(data.name) : '';
+    const symbol = typeof data.symbol === 'string' ? decodeHtmlEntities(data.symbol) : '';
     if (!name && !symbol) return null;
 
     return {
