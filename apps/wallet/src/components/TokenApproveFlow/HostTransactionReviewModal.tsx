@@ -115,6 +115,9 @@ export const HostTransactionReviewModal = createCallable<HostTransactionReviewMo
         const nativeSymbol = config.chains.find((chain) => chain.id === chainId)?.nativeCurrency.symbol ?? '';
         const nativeValue = value ? formatTokenAmount(formatEther(BigInt(value))) : '0';
         const redPacketSpend = redPacket ? describeRedPacketSpend(redPacket, value, nativeSymbol) : null;
+        // A transfer() call can still carry native value (a payable look-alike token keeps it).
+        const sentLabel = transfer && value && BigInt(value) > 0n ? `${nativeValue} ${nativeSymbol}` : null;
+        const warning = redPacketSpend?.warning ?? (sentLabel ? t`This transaction also sends ${sentLabel}` : null);
         const title = transfer ? t`Review transfer` : t`Review transaction`;
         const tokenAmount = (amount: bigint) =>
             metaLoading || !tokenMeta ? (
@@ -159,6 +162,8 @@ export const HostTransactionReviewModal = createCallable<HostTransactionReviewMo
                                 <>
                                     <Row label={t`Send`}>{tokenAmount(transfer.amount)}</Row>
                                     <Row label={t`To`}>{transfer.recipient}</Row>
+                                    <Row label={t`Contract`}>{to}</Row>
+                                    {sentLabel ? <Row label={t`Value`}>{sentLabel}</Row> : null}
                                 </>
                             ) : redPacket ? (
                                 <>
@@ -195,13 +200,13 @@ export const HostTransactionReviewModal = createCallable<HostTransactionReviewMo
                                 </div>
                             </Row>
                         </div>
-                        {redPacketSpend?.warning ? (
+                        {warning ? (
                             <div
                                 role="alert"
                                 className="flex w-full items-start gap-2 rounded-2xl border border-current p-3 text-left text-small font-medium leading-5 text-warn"
                             >
                                 <AlertCircleIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
-                                <span className="min-w-0 break-words">{redPacketSpend.warning}</span>
+                                <span className="min-w-0 break-words">{warning}</span>
                             </div>
                         ) : null}
                         <Button

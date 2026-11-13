@@ -1903,6 +1903,9 @@ msgstr "重置 PIN 码"
 msgid "Hide unusual activities"
 msgstr "隐藏异常活动"
 
+msgid "Spender"
+msgstr "授权对象"
+
 msgid "Firefly Perpetuals only supports Unified Account. After switching, your spot balances may be used as collateral for perpetuals trading."
 msgstr "Firefly 合约仅支持统一账户。切换后，你的现货余额可能会用作合约交易的抵押品。"
 

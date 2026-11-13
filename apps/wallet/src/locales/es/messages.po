@@ -1904,6 +1904,9 @@ msgstr "Restablecer PIN"
 msgid "Hide unusual activities"
 msgstr "Ocultar actividades inusuales"
 
+msgid "Spender"
+msgstr "Gastador"
+
 msgid "Firefly Perpetuals only supports Unified Account. After switching, your spot balances may be used as collateral for perpetuals trading."
 msgstr "Firefly Perpetuals solo admite la Cuenta unificada. Después del cambio, tus saldos spot podrán utilizarse como garantía para operar con perpetuos."
 

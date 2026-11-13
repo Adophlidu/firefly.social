@@ -257,6 +257,12 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
             }
         }, [metaLoading, customUnlimited, customInput, decimals]);
 
+        // The approve call can carry native value too; it is sent, so it must be shown.
+        const rawValue = txBase?.value;
+        const sentValue = typeof rawValue === 'string' && rawValue.startsWith('0x') ? BigInt(rawValue) : 0n;
+        const nativeSymbol = config.chains.find((chain) => chain.id === reviewChainId)?.nativeCurrency.symbol ?? '';
+        const sentLabel = sentValue > 0n ? `${formatTokenAmount(formatEther(sentValue))} ${nativeSymbol}` : null;
+
         return (
             <DialogOrDrawer
                 open={hide ?? open}
@@ -309,6 +315,13 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                                             </button>
                                         )}
                                     </SummaryRow>
+                                    <SummaryRow label={t`Spender`}>
+                                        <span className="break-all">{session.spender}</span>
+                                    </SummaryRow>
+                                    <SummaryRow label={t`Contract`}>
+                                        <span className="break-all">{tokenAddress}</span>
+                                    </SummaryRow>
+                                    {sentLabel ? <SummaryRow label={t`Value`}>{sentLabel}</SummaryRow> : null}
                                     {isErc20Approve ? (
                                         <SummaryRow label={t`Network Fee`}>
                                             {gasLoading || priceLoading ? (

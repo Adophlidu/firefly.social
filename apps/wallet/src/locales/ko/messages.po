@@ -1903,6 +1903,9 @@ msgstr "PIN 코드 재설정"
 msgid "Hide unusual activities"
 msgstr "비정상 활동 숨기기"
 
+msgid "Spender"
+msgstr "사용 권한 대상"
+
 msgid "Firefly Perpetuals only supports Unified Account. After switching, your spot balances may be used as collateral for perpetuals trading."
 msgstr "Firefly Perpetuals는 통합 계정만 지원합니다. 전환 후 현물 잔액이 무기한 선물 거래의 담보로 사용될 수 있습니다."
 
