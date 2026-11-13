@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { AskChatButton } from '#/components/AskChatButton.js';
 import { ChannelMoreAction } from '#/components/Channel/ChannelMoreAction.js';
 import { ToggleFollowChannelButton } from '#/components/Channel/ToggleFollowChannelButton.js';
+import { DETAIL_HEADER_GHOST_ACTION_CLASS_NAME } from '#/components/DetailHeader.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { channelToChatClientTool } from '#/helpers/toChatClientTool.js';
@@ -17,6 +18,10 @@ interface ChannelInfoActionProps extends React.HTMLAttributes<HTMLDivElement> {
     needRefetch?: boolean;
     /** Show the "Ask Firefly AI" entry (the channel page only). */
     showAskChat?: boolean;
+    showFollow?: boolean;
+    showMore?: boolean;
+    /** Ghost icon buttons, as in the profile title bar. */
+    ghost?: boolean;
 }
 
 export function ChannelInfoAction({
@@ -24,6 +29,9 @@ export function ChannelInfoAction({
     className,
     needRefetch = true,
     showAskChat = false,
+    showFollow = true,
+    showMore = true,
+    ghost = false,
 }: ChannelInfoActionProps) {
     const profile = useCurrentProfile(defaultChannel.source);
     const { data, isLoading } = useQuery({
@@ -43,20 +51,30 @@ export function ChannelInfoAction({
     });
 
     return (
-        <div className={cn('flex items-center gap-2', className)}>
-            <ToggleFollowChannelButton
-                needRefetch={!needRefetch}
-                loading={isLoading}
-                channel={data || defaultChannel}
-            />
+        <div className={cn('flex items-center', ghost ? 'gap-1' : 'gap-2', className)}>
+            {showFollow ? (
+                <ToggleFollowChannelButton
+                    className={ghost ? 'mr-1' : undefined}
+                    needRefetch={!needRefetch}
+                    loading={isLoading}
+                    channel={data || defaultChannel}
+                />
+            ) : null}
             {showAskChat ? (
                 <AskChatButton
                     kind="channel"
                     getTool={() => channelToChatClientTool(data || defaultChannel)}
-                    buttonClassName="border border-lightLineSecond text-lightMain"
+                    buttonClassName={
+                        ghost ? DETAIL_HEADER_GHOST_ACTION_CLASS_NAME : 'border border-lightLineSecond text-lightMain'
+                    }
                 />
             ) : null}
-            <ChannelMoreAction channel={data || defaultChannel} />
+            {showMore ? (
+                <ChannelMoreAction
+                    channel={data || defaultChannel}
+                    buttonClassName={ghost ? DETAIL_HEADER_GHOST_ACTION_CLASS_NAME : undefined}
+                />
+            ) : null}
         </div>
     );
 }

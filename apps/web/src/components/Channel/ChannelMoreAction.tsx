@@ -23,9 +23,11 @@ import type { Channel } from '#/providers/types/SocialMedia.js';
 interface MoreProps extends Omit<MenuProps<'div'>, 'className'> {
     channel: Channel;
     className?: string;
+    /** Renders the plain glyph in this box instead of the outlined square (the title bar). */
+    buttonClassName?: string;
 }
 
-export const ChannelMoreAction = memo<MoreProps>(function ChannelMoreAction({ channel }) {
+export const ChannelMoreAction = memo<MoreProps>(function ChannelMoreAction({ channel, buttonClassName }) {
     const isLogin = useIsLoginFirefly();
     const [{ loading: channelBlocking }, toggleBlockChannel] = useToggleMutedChannel();
 
@@ -41,12 +43,15 @@ export const ChannelMoreAction = memo<MoreProps>(function ChannelMoreAction({ ch
                     <span className="inline-flex size-8 items-center justify-center">
                         <LoadingIcon size="sm" />
                     </span>
+                ) : buttonClassName ? (
+                    <MoreIcon width={22} height={22} className="shrink-0" />
                 ) : (
                     <span className="inline-flex size-8 items-center justify-center rounded-lg border border-lightLineSecond">
                         <MoreIcon width={21} height={21} />
                     </span>
                 )
             }
+            buttonClassName={channelBlocking ? undefined : buttonClassName}
         >
             <MenuGroup>
                 <MenuItem>{({ close }) => <CopyLinkButton getLink={register} onClick={close} />}</MenuItem>

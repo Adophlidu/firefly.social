@@ -48,7 +48,7 @@ export const ChannelInfoUI = memo<Props>(function ChannelInfoUI({
                         className="absolute right-0 top-0 hidden md:flex"
                         channel={channel}
                         needRefetch={needRefetch}
-                        showAskChat={isChannelPage}
+                        showMore={!isChannelPage}
                     />
                 </NoSSR>
 

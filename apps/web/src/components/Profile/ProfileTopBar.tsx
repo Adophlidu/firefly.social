@@ -15,7 +15,11 @@ import { Trans } from '@lingui/react/macro';
 import { type ReactNode, useContext, useEffect, useMemo } from 'react';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
-import { DETAIL_HEADER_ACTION_CLASS_NAME, DetailHeader } from '#/components/DetailHeader.js';
+import {
+    DETAIL_HEADER_ACTION_CLASS_NAME,
+    DETAIL_HEADER_GHOST_ACTION_CLASS_NAME,
+    DetailHeader,
+} from '#/components/DetailHeader.js';
 import { Link } from '#/components/Link.js';
 import { ProfileAction } from '#/components/Profile/ProfileAction.js';
 import { ProfileMoreAction } from '#/components/Profile/ProfileMoreAction.js';
@@ -32,9 +36,6 @@ import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
 import { canAskChatAboutProfile, profileToChatClientTool, walletToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
-
-/** The More menus default to a filled button; the title bar's actions are ghost (background on hover). */
-const GHOST_ACTION_CLASS_NAME = cn('bg-transparent dark:bg-transparent', DETAIL_HEADER_ACTION_CLASS_NAME);
 
 interface Props {
     identity: FireflyIdentity;
@@ -137,21 +138,27 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
                                 <AskChatButton
                                     kind="profile"
                                     getTool={() => profileToChatClientTool(socialProfile)}
-                                    buttonClassName={GHOST_ACTION_CLASS_NAME}
+                                    buttonClassName={DETAIL_HEADER_GHOST_ACTION_CLASS_NAME}
                                 />
                             ) : walletProfile && !walletProfile.hacked ? (
                                 <AskChatButton
                                     kind="wallet"
                                     getTool={() => walletToChatClientTool(walletProfile.address)}
-                                    buttonClassName={GHOST_ACTION_CLASS_NAME}
+                                    buttonClassName={DETAIL_HEADER_GHOST_ACTION_CLASS_NAME}
                                 />
                             ) : null}
                             <TipsButton identity={identity} profiles={profiles} handle={handle} />
                             {/* The platform's own menu (FW-8362: mute / report / copy link / search in profile). */}
                             {socialProfile ? (
-                                <ProfileMoreAction profile={socialProfile} buttonClassName={GHOST_ACTION_CLASS_NAME} />
+                                <ProfileMoreAction
+                                    profile={socialProfile}
+                                    buttonClassName={DETAIL_HEADER_GHOST_ACTION_CLASS_NAME}
+                                />
                             ) : walletProfile ? (
-                                <WalletMoreAction profile={walletProfile} buttonClassName={GHOST_ACTION_CLASS_NAME} />
+                                <WalletMoreAction
+                                    profile={walletProfile}
+                                    buttonClassName={DETAIL_HEADER_GHOST_ACTION_CLASS_NAME}
+                                />
                             ) : null}
                         </>
                     ) : null}

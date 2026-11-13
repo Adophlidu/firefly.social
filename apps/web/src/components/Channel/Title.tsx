@@ -33,7 +33,7 @@ export function Title({ channel }: TitleProps) {
             title={resolveChannelName(channel) || '-'}
             actions={
                 <NoSSR>
-                    {(channel && reached) || !isMedium ? <ChannelInfoAction channel={channel} showAskChat /> : null}
+                    <ChannelInfoAction channel={channel} showFollow={reached || !isMedium} showAskChat ghost />
                 </NoSSR>
             }
         />
