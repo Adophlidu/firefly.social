@@ -20,12 +20,21 @@ import { SearchPageable } from '#/schemas/Pageable.js';
 function removeUnknownOperator(query: string) {
     let result = query.trimStart();
 
-    while (/^[`~!%^&*()_+<>?:"{},./;'[\]]/im.test(result)) {
+    while (/^[`~!%^&*()_+<>?:{},./;'[\]]/im.test(result)) {
         result = result.slice(1);
+    }
+
+    // X rejects a query with an unclosed quote, so keep quotes only when they pair up.
+    if ((result.match(/"/g)?.length ?? 0) % 2 !== 0) {
+        result = result.replaceAll('"', '');
     }
 
     return result;
 }
+
+// Without start_time, full-archive search only covers the last 30 days.
+// 2006-03-21 is the date of the first post on X.
+const SEARCH_ALL_START_TIME = '2006-03-21T00:00:00Z';
 
 export const GET = compose(
     withTwitterRequestErrorHandler,
@@ -37,6 +46,7 @@ export const GET = compose(
         const rawQuery = removeUnknownOperator(query);
         const params = {
             ...TWITTER_TIMELINE_OPTIONS,
+            start_time: SEARCH_ALL_START_TIME,
             next_token: resolveTwitterPaginationToken(cursor),
             max_results: limit,
         };
