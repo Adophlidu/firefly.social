@@ -91,8 +91,6 @@ export const ExploreSourceNav = memo<Props>(function ExploreSourceNav({ explore,
                     onChainChange={setSelectedChainId}
                     selectedTimeRange={selectedTimeRange}
                     onTimeRangeChange={setSelectedTimeRange}
-                    iconSize={14}
-                    chainIconSize={14}
                 />
             ) : null}
         </div>
