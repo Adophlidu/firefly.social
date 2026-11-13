@@ -2,7 +2,7 @@
 
 import { Source } from '@dimensiondev/enums';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
-import { MoreCircleIcon } from '@dimensiondev/icons/MoreCircleIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ChainIcon } from '@dimensiondev/ui/ChainIcon';
 import { Loading } from '@dimensiondev/ui/Loading';
@@ -182,7 +182,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
                 title={<Trans>Transaction</Trans>}
                 actions={
                     <WalletBaseMoreAction
-                        icon={<MoreCircleIcon width={20} height={20} />}
+                        icon={<MoreIcon width={22} height={22} className="shrink-0" />}
                         buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
                         address={activity.owner as Address}
                         ens={ensHandle}

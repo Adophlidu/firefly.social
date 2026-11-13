@@ -2,7 +2,7 @@
 
 import { TipsDetailViewType } from '@dimensiondev/enums';
 import { DownloadIcon } from '@dimensiondev/icons/DownloadIcon';
-import { MoreCircleIcon } from '@dimensiondev/icons/MoreCircleIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
@@ -60,7 +60,7 @@ export const TipsDetail = memo<TipsDetailProps>(function TipsDetail({ tipsData, 
                 actions={
                     <NoSSR>
                         <WalletBaseMoreAction
-                            icon={<MoreCircleIcon width={20} height={20} />}
+                            icon={<MoreIcon width={22} height={22} className="shrink-0" />}
                             buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
                             autoQueryEns
                             address={maintainAccountInfo.address as Address}

@@ -31,11 +31,13 @@ import { WalletMoreAction } from '#/components/Profile/WalletMoreAction.js';
 import { ProfileContext } from '#/contexts/ProfileContext.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
 import { canAskChatAboutProfile, profileToChatClientTool, walletToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface Props {
     identity: FireflyIdentity;
@@ -46,10 +48,15 @@ interface Props {
     sharePath?: string;
 }
 
-function useIsCurrentProfile(profiles: FireflyProfile[]) {
+/**
+ * Whether the page is one of the signed-in user's own profiles. The social profile is checked directly
+ * so ownership is known as soon as it loads, not only once the Firefly identity list matches.
+ */
+function useIsCurrentProfile(profiles: FireflyProfile[], socialProfile: Profile | null) {
     const allCurrentProfiles = useCurrentProfilesAll();
     return useMemo(
         () =>
+            Object.values(allCurrentProfiles).some((currentProfile) => isSameProfile(currentProfile, socialProfile)) ||
             profiles.some((x) =>
                 Object.values(allCurrentProfiles).some(
                     (currentProfile) =>
@@ -58,14 +65,14 @@ function useIsCurrentProfile(profiles: FireflyProfile[]) {
                             x.identity.id === resolveFireflyProfileId(currentProfile)),
                 ),
             ),
-        [allCurrentProfiles, profiles],
+        [allCurrentProfiles, profiles, socialProfile],
     );
 }
 
 /** The sticky profile title bar. The name and follow action appear once the profile card scrolls away. */
 export function ProfileTopBar({ identity, walletProfile, title: titleOverride, sharePath }: Props) {
-    const { refreshedSocialProfile: socialProfile, profiles } = useContext(ProfileContext);
-    const isCurrentProfile = useIsCurrentProfile(profiles);
+    const { refreshedSocialProfile: socialProfile, profiles, isRefreshing } = useContext(ProfileContext);
+    const isCurrentProfile = useIsCurrentProfile(profiles, socialProfile);
     const isLogin = useIsLogin(narrowToSocialSource(identity.source));
 
     const title = useMemo(() => {
@@ -119,7 +126,8 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
                             {profileAction}
                         </div>
                     ) : null}
-                    {isCurrentProfile ? (
+                    {/* Hold the owner / visitor actions while the profile refreshes so they don't swap mid-load. */}
+                    {isRefreshing && !isCurrentProfile ? null : isCurrentProfile ? (
                         <>
                             <Tooltip content={t`Connected accounts`} placement="top">
                                 <Link

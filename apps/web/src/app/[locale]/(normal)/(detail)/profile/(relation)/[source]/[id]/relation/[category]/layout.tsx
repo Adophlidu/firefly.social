@@ -80,7 +80,6 @@ async function RelationLayoutChrome({
             <DetailHeader title={displayName} />
             <FollowPageLayout profile={profile} category={category}>
                 <LoginRequiredGuard
-                    className="lg:!pt-0"
                     source={profile.source}
                     required={REQUIRE_LOGIN_FOLLOWING_CATEGORY.includes(category)}
                 >
