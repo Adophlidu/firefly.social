@@ -8501,6 +8501,9 @@ msgstr "Ver resultados"
 msgid "Show size in {coinName}"
 msgstr "Mostrar tamaño en {coinName}"
 
+msgid "You are about to open:"
+msgstr "Estás a punto de abrir:"
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."
 msgstr "No se pudo enviar tu publicación a {0}."

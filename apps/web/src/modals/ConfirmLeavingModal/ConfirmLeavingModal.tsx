@@ -4,6 +4,7 @@ import { Trans } from '@lingui/react/macro';
 
 import { closeConfirmLeavingModal } from '#/controllers/openConfirmLeavingModal.js';
 import { closeConfirmModal, openConfirmModal } from '#/controllers/openConfirmModal.js';
+import { getLinkDestinationHost } from '#/helpers/getLinkDestinationHost.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { ConfirmLeavingModalRefType } from '#/modals/ConfirmLeavingModal/refs.js';
 
@@ -29,14 +30,23 @@ export function ConfirmLeavingModal({ ref }: Props) {
                 return;
             }
 
+            // The link text is whatever the author typed, so name the host the link really opens.
+            const destination = getLinkDestinationHost(url) ?? url;
+
             openConfirmModal({
                 title: <Trans>Leaving Firefly</Trans>,
                 content: (
-                    <div className="text-main">
-                        <Trans>
-                            Please be cautious when connecting your wallet, as malicious websites may attempt to access
-                            your funds.
-                        </Trans>
+                    <div className="flex flex-col gap-3 text-main">
+                        <div>
+                            <Trans>You are about to open:</Trans>
+                            <strong className="line-clamp-3 break-all font-bold">{destination}</strong>
+                        </div>
+                        <div>
+                            <Trans>
+                                Please be cautious when connecting your wallet, as malicious websites may attempt to
+                                access your funds.
+                            </Trans>
+                        </div>
                     </div>
                 ),
                 onConfirm() {

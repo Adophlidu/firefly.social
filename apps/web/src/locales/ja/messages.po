@@ -8457,6 +8457,9 @@ msgstr "結果を表示"
 msgid "Show size in {coinName}"
 msgstr "サイズを{coinName}で表示"
 
+msgid "You are about to open:"
+msgstr "次のサイトを開こうとしています："
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."
 msgstr "{0} への投稿の送信に失敗しました。"

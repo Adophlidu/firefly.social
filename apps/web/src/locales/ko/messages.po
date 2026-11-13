@@ -8457,6 +8457,9 @@ msgstr "결과 보기"
 msgid "Show size in {coinName}"
 msgstr "수량을 {coinName}(으)로 표시"
 
+msgid "You are about to open:"
+msgstr "다음 사이트를 열려고 합니다:"
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."
 msgstr "{0}에 게시물 전송에 실패했습니다."

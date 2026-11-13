@@ -8457,6 +8457,9 @@ msgstr "查看结果"
 msgid "Show size in {coinName}"
 msgstr "以 {coinName} 显示数量"
 
+msgid "You are about to open:"
+msgstr "你即将打开："
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."
 msgstr "向 {0} 发布帖子失败。"
