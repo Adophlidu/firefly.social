@@ -17,8 +17,11 @@ type QrTab = 'firefly' | 'orb';
 
 /** Figma: a 144px code, 40px tabs 8px apart, 12px between the tabs, the caption and the code */
 const QR_SIZE = 144;
-/** the tabs are monochrome: black in a bordered gray square when active, gray on nothing otherwise */
-const TAB_CLASS = 'flex size-10 items-center justify-center rounded-[10px] border';
+/**
+ * the tabs are monochrome: black in a bordered gray box when active, gray on nothing otherwise. Each
+ * names its app: two bare logos did not say which is which, or what Orb is (#11829 SU5).
+ */
+const TAB_CLASS = 'flex h-10 items-center justify-center gap-2 rounded-[10px] border px-3 text-sm font-medium';
 const TAB_ACTIVE_CLASS = 'border-[#08090A] bg-[#EAEDF0] text-[#08090A]';
 const TAB_INACTIVE_CLASS = 'border-transparent text-[#868F97]';
 
@@ -36,19 +39,19 @@ export const QrLoginTabs = memo(function QrLoginTabs() {
             <div className="flex items-center gap-2">
                 <ClickableButton
                     className={cn(TAB_CLASS, tab === 'firefly' ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS)}
-                    aria-label="Firefly App"
                     aria-pressed={tab === 'firefly'}
                     onClick={() => setTab('firefly')}
                 >
-                    <FireflyLogo width={18} height={24} />
+                    <FireflyLogo width={18} height={24} aria-hidden />
+                    Firefly App
                 </ClickableButton>
                 <ClickableButton
                     className={cn(TAB_CLASS, tab === 'orb' ? TAB_ACTIVE_CLASS : TAB_INACTIVE_CLASS)}
-                    aria-label="Orb App"
                     aria-pressed={tab === 'orb'}
                     onClick={() => setTab('orb')}
                 >
-                    <OrbLogo width={24} height={24} />
+                    <OrbLogo width={24} height={24} aria-hidden />
+                    Orb App
                 </ClickableButton>
             </div>
             <p className="text-sm font-medium text-[#6b6b6b]">

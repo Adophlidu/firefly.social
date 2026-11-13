@@ -161,10 +161,13 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                                         moreRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
                                     }}
                                 >
-                                    <div className="mt-6 flex flex-wrap justify-center gap-6 pb-2">
+                                    {/* the same full-width rows as Google and Email, not centred pills of
+                                        uneven widths (#11829 SU6) */}
+                                    <div className="mt-6 space-y-3 pb-2">
                                         {MORE_SOCIAL_SOURCES.map((source) => (
                                             <LoginButton
                                                 key={source}
+                                                variant="row"
                                                 source={source}
                                                 returnStep={SignupStep.LoginSocialPlatform}
                                                 signInWith={onSignIn}

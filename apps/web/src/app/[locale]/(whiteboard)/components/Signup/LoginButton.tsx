@@ -138,7 +138,11 @@ export function LoginButton({ source, variant = 'chip', returnStep, signInWith }
         return (
             <motion.button
                 whileTap={{ scale: 0.98 }}
-                className="flex h-14 w-full items-center gap-3 rounded-full bg-[#F6F8FA] p-2"
+                // dims while the sign-in starts, e.g. the seconds before Google redirects (#11829 SU10)
+                className={cn(
+                    'flex h-14 w-full items-center gap-3 rounded-full bg-[#F6F8FA] p-2 transition-opacity',
+                    loading ? 'opacity-70' : '',
+                )}
                 disabled={loading}
                 onClick={login}
                 aria-label={`Add ${label}`}
