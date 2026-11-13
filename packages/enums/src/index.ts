@@ -958,6 +958,7 @@ export enum KeyType {
     ConsumerSecret = '/v2/consumerSecret',
     GetTwitterAvatarById = '/v2/getTwitterAvatar',
     PostState = '/v2/post-state',
+    VerifiedTwitterUserId = '/v1/verifiedTwitterUserId',
 }
 
 export enum ServerErrorCodes {
