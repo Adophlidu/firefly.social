@@ -33,8 +33,10 @@ export const FIREFLY_DARK_KLINE_THEME: KlineTheme = {
     axisText: 'rgba(255, 255, 255, 0.78)',
     upColor: '#3dc233',
     downColor: '#ff3545',
-    volumeUp: 'rgba(61, 194, 51, 0.4)',
-    volumeDown: 'rgba(255, 53, 69, 0.4)',
+    // 0.7, not 0.4: on #030303 the 40% bars were 1.7:1 (red) and 2.1:1 (green), below the 3:1 a
+    // chart mark needs; 0.7 gives 3.2:1 and 4.6:1 (#11829 M24). The candles are 5.7:1 and 8.8:1.
+    volumeUp: 'rgba(61, 194, 51, 0.7)',
+    volumeDown: 'rgba(255, 53, 69, 0.7)',
     crosshair: 'rgba(255, 255, 255, 0.44)',
     crosshairLabelBg: 'rgba(255, 255, 255, 0.9)',
     crosshairLabelText: '#181818',
