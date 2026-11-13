@@ -1451,8 +1451,8 @@ importers:
         specifier: 3.49.0
         version: 3.49.0
       d3-scale:
-        specifier: ^4.0.2
-        version: 4.0.2
+        specifier: ^4.0.3
+        version: 4.0.3
       d3-shape:
         specifier: ^3.2.0
         version: 3.2.0
@@ -10517,8 +10517,8 @@ packages:
     resolution: {integrity: sha512-p3KP5HCf/bvjBSSKuXid6Zqijx7wIfNW+J/maPs+iwR35at5JCbLUT0LzF1cnjbCHWhqzQTIN2Jpe8pRebIEFQ==}
     engines: {node: '>=12'}
 
-  d3-scale@4.0.2:
-    resolution: {integrity: sha512-GZW464g1SH7ag3Y7hXjf8RoUuAFIqklOAq3MRl4OaWabTFJY9PN/E1YklhXLh+OQ3fM9yS2nOkCoS+WLZ6kvxQ==}
+  d3-scale@4.0.3:
+    resolution: {integrity: sha512-66cWobCNzcMvlfoaDHCxuIv9TBUWG1BLOWdv9kHHFuCr1JdqAWPvTmsaEYDD5NRMyWZ5+7u0GqiCDfMXMqh3hg==}
     engines: {node: '>=12'}
 
   d3-shape@3.2.0:
@@ -25859,7 +25859,7 @@ snapshots:
 
   d3-path@3.1.0: {}
 
-  d3-scale@4.0.2:
+  d3-scale@4.0.3:
     dependencies:
       d3-array: 3.2.4
       d3-format: 3.1.2
@@ -31168,7 +31168,7 @@ snapshots:
       d3-array: 3.2.4
       d3-ease: 3.0.1
       d3-interpolate: 3.0.1
-      d3-scale: 4.0.2
+      d3-scale: 4.0.3
       d3-shape: 3.2.0
       d3-time: 3.1.0
       d3-timer: 3.0.1
@@ -31922,7 +31922,7 @@ time:
   cn@0.4.0: '2026-09-22T10:43:46.016Z'
   core-js-compat@3.49.0: '2026-03-16T21:13:10.304Z'
   core-js@3.49.0: '2026-03-16T21:13:03.395Z'
-  d3-scale@4.0.2: '2021-09-24T17:43:03.930Z'
+  d3-scale@4.0.3: '2026-11-03T06:52:58.884Z'
   d3-shape@3.2.0: '2022-12-20T23:39:17.478Z'
   date-fns@2.30.0: '2023-04-30T02:49:47.228Z'
   dayjs@1.11.23: '2026-08-17T11:52:35.217Z'
