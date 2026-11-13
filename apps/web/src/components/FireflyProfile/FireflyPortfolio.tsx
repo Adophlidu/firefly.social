@@ -11,6 +11,7 @@ import { Trans } from '@lingui/react/macro';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { type ComponentType, memo, type ReactNode, type SVGProps, useState } from 'react';
 
+import { useFireflyPortfolioValues } from '#/components/FireflyProfile/hooks/useFireflyPortfolioValues.js';
 import { PortfolioChart } from '#/components/FireflyProfile/PortfolioChart.js';
 import { PortfolioPercent, PortfolioValue } from '#/components/FireflyProfile/PortfolioValue.js';
 import { STALE_TIMES } from '#/constants/query.js';
@@ -23,6 +24,9 @@ interface ModuleCardProps {
     icon: ComponentType<SVGProps<SVGSVGElement>>;
     iconClassName: string;
     title: ReactNode;
+    /** Current USD value; undefined renders "--". */
+    value?: string;
+    /** 24h change from the portfolio summary. */
     account?: WalletPortfolioAccount;
     loading: boolean;
     /** Owner only: opens this module in the Firefly Wallet drawer. */
@@ -33,6 +37,7 @@ const ModuleCard = memo(function ModuleCard({
     icon: Icon,
     iconClassName,
     title,
+    value,
     account,
     loading,
     onClick,
@@ -48,10 +53,10 @@ const ModuleCard = memo(function ModuleCard({
             <span className="mt-4 flex items-end justify-between gap-2">
                 {loading ? (
                     <Skeleton className="h-6 w-24 rounded" />
-                ) : account ? (
+                ) : value !== undefined ? (
                     <>
-                        <PortfolioValue value={account.usd_value} className="text-lg" />
-                        <PortfolioPercent percent={account.pnl_24h_percent} />
+                        <PortfolioValue value={value} className="text-lg" />
+                        {account ? <PortfolioPercent percent={account.pnl_24h_percent} /> : null}
                     </>
                 ) : (
                     <span className="font-mono text-lg font-medium text-second">--</span>
@@ -89,7 +94,8 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
         queryFn: () => getWalletPortfolioChart(address!, 'total', range),
     });
 
-    const loading = !!address && isSummaryLoading;
+    const values = useFireflyPortfolioValues();
+    const loading = !!address && (isSummaryLoading || values.isLoading);
     const total = summary?.total_assets;
     const open = (path: string) => (isOwner ? () => openFireflyWallet({ path }) : undefined);
 
@@ -103,11 +109,7 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
                 {loading ? (
                     <Skeleton className="h-9 w-40 rounded" />
                 ) : (
-                    <PortfolioValue
-                        value={total?.usd_value}
-                        className="text-[32px] leading-9"
-                        centsClassName="text-base"
-                    />
+                    <PortfolioValue value={values.total} className="text-[32px] leading-9" centsClassName="text-base" />
                 )}
             </div>
 
@@ -132,6 +134,7 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
                     icon={WalletIcon}
                     iconClassName="bg-[#f7931a]"
                     title={<Trans>Tokens</Trans>}
+                    value={address ? values.tokens : undefined}
                     account={summary?.tokens}
                     loading={loading}
                     onClick={open('/tokens')}
@@ -140,6 +143,7 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
                     icon={PredictionsIcon}
                     iconClassName="bg-[#7b61ff]"
                     title={<Trans>Predictions</Trans>}
+                    value={address ? values.predictions : undefined}
                     account={summary?.predictions}
                     loading={loading}
                     onClick={open('/bet')}
@@ -148,6 +152,7 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
                     icon={PerpetualsIcon}
                     iconClassName="bg-[#1ec8c1]"
                     title={<Trans>Perps</Trans>}
+                    value={address ? values.perps : undefined}
                     account={summary?.perps}
                     loading={loading}
                     onClick={open('/perps')}

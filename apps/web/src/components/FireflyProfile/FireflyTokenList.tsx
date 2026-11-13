@@ -7,8 +7,6 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
-import { visibleChains } from '@dimensiondev/web3/chains/eth';
-import { solana } from '@dimensiondev/web3/chains/sol';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
 import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { Trans } from '@lingui/react/macro';
@@ -16,14 +14,12 @@ import { useQuery } from '@tanstack/react-query';
 import { compact, orderBy } from 'lodash-es';
 import { memo, useMemo, useState } from 'react';
 
-import { STALE_TIMES } from '#/constants/query.js';
+import { fireflyProfileTokensQueryOptions } from '#/components/FireflyProfile/hooks/useFireflyPortfolioValues.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
 import { Link } from '#/esm/Link.js';
-import { getMultiChainTokenList } from '#/providers/firefly/endpoint/getMultiChainTokenList.js';
 
 /** Same threshold the wallet uses before tucking a holding under "Show low-value assets". */
 const LOW_VALUE_USD = 1;
-const CHAIN_IDS = [...visibleChains.map((chain) => chain.id), solana.id];
 
 /**
  * Token page of a holding, as the wallet home links it: a contract token by chain + address
@@ -47,13 +43,8 @@ export const FireflyTokenList = memo(function FireflyTokenList({ stocks }: { sto
     const addresses = compact([evmAddress, solanaAddress]);
     const [showLowValue, setShowLowValue] = useState(false);
 
-    const { data = [], isLoading } = useQuery({
-        // Shared by Crypto and Stocks: one fetch, split client-side.
-        queryKey: ['firefly-profile', 'tokens', ...addresses.map((x) => x.toLowerCase())],
-        enabled: addresses.length > 0,
-        staleTime: STALE_TIMES.MINUTE_1,
-        queryFn: () => getMultiChainTokenList(addresses, CHAIN_IDS),
-    });
+    // Shared by Crypto, Stocks and the Portfolio cards: one fetch, split client-side.
+    const { data = [], isLoading } = useQuery(fireflyProfileTokensQueryOptions(addresses));
 
     const tokens = useMemo(
         () =>
