@@ -41,7 +41,7 @@ export function TradeFilter({ value, onChange }: Props) {
             loginRequired={false}
             buttonProps={{ 'aria-label': t`Filter` }}
             tooltip={<Trans>Filter</Trans>}
-            button={<FilterIcon width={20} height={20} className="text-secondary" />}
+            button={<FilterIcon width={24} height={24} className="text-main" />}
         >
             {({ close }) => (
                 <MenuGroup>
