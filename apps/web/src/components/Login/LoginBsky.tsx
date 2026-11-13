@@ -269,7 +269,7 @@ export function LoginBsky() {
                         autoComplete="off"
                         spellCheck="false"
                         placeholder={t`Username or email address`}
-                        className="w-full border-0 bg-transparent py-2 pl-9 pr-10 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
+                        className="w-full border-0 bg-transparent py-2 pl-9 pr-10 text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm"
                         {...register('account', { required: true })}
                     />
                     {account ? (
@@ -295,7 +295,7 @@ export function LoginBsky() {
                         autoComplete="off"
                         spellCheck="false"
                         placeholder={t`Account or App Password`}
-                        className="w-full border-0 bg-transparent py-2 pl-9 pr-[4.5rem] placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
+                        className="w-full border-0 bg-transparent py-2 pl-9 pr-[4.5rem] text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm"
                         {...register('password', { required: true })}
                     />
                     {password ? (
@@ -333,7 +333,7 @@ export function LoginBsky() {
                         spellCheck="false"
                         placeholder={DEFAULT_SERVICE_URL}
                         className={cn(
-                            'w-full border-0 bg-transparent py-2 pl-9 pr-10 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6',
+                            'w-full border-0 bg-transparent py-2 pl-9 pr-10 text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm',
                             {
                                 'pointer-events-none opacity-0': !editServiceUrl,
                             },
@@ -351,7 +351,7 @@ export function LoginBsky() {
                     />
                     <span
                         className={cn(
-                            'absolute w-full border-0 bg-transparent py-2 pl-9 text-left placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6',
+                            'absolute w-full border-0 bg-transparent py-2 pl-9 text-left text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm',
                             {
                                 hidden: editServiceUrl,
                             },
@@ -389,7 +389,7 @@ export function LoginBsky() {
                             autoComplete="one-time-code"
                             spellCheck="false"
                             placeholder={t`2FA confirmation code`}
-                            className="w-full border-0 bg-transparent py-2 pl-9 pr-10 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input sm:text-sm sm:leading-6"
+                            className="w-full border-0 bg-transparent py-2 pl-9 pr-10 text-base leading-6 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0 dark:text-input md:text-sm"
                             {...register('authFactorToken')}
                         />
                         {watch('authFactorToken') ? (

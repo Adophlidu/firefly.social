@@ -38,7 +38,8 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
                 <Trans>Enter the recovery phrase of your Farcaster account, with words separated by spaces.</Trans>
             </p>
             <textarea
-                className="h-32 w-full resize-none rounded-xl border-0 bg-lightBg p-3 text-sm text-main ring-highlight placeholder:text-secondary focus:bg-bottom focus:outline-0 focus:ring-1 dark:text-input"
+                // 16px on phones so iOS Safari does not zoom in on focus (#11829 SU8)
+                className="h-32 w-full resize-none rounded-xl border-0 bg-lightBg p-3 text-base text-main ring-highlight placeholder:text-secondary focus:bg-bottom focus:outline-0 focus:ring-1 dark:text-input md:text-sm"
                 value={mnemonic}
                 onChange={(event) => setMnemonic(event.target.value)}
                 placeholder={t`Recovery phrase`}
@@ -47,6 +48,7 @@ export const LoginFarcasterRecoveryPhrase = memo(function LoginFarcasterRecovery
                 autoCapitalize="off"
                 autoCorrect="off"
                 spellCheck={false}
+                autoFocus
                 disabled={loading}
             />
             <p className="text-left text-xs leading-4 text-danger">
