@@ -4,7 +4,7 @@ Package Analysis
 Application: apps/wallet
 
 Total packages: 2192
-Packages with multiple versions: 243
+Packages with multiple versions: 244
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -112,7 +112,8 @@ Packages with Multiple Versions
  @types/unist@2.0.11,3.0.3
  @types/ws@7.4.7,8.18.1
  @upstash/redis@1.25.1,1.38.4
- @wagmi/connectors@8.2.0,8.2.2
+ @wagmi/connectors@8.2.0,8.2.4
+*@wagmi/core@3.6.7,3.6.9
  @wallet-standard/base@1.1.0,1.1.1
  @wallet-standard/features@1.1.0,1.1.1
  @walletconnect/types@2.23.7,2.23.9
@@ -1165,7 +1166,6 @@ Packages with Single Version
  @vue/compiler-sfc@3.5.25
  @vue/compiler-ssr@3.5.25
  @vue/shared@3.5.25
-*@wagmi/core@3.6.7
  @wallet-standard/app@1.1.0
  @wallet-standard/wallet@1.1.0
  @walletconnect/core@2.23.9
@@ -2173,7 +2173,7 @@ Packages with Single Version
 *vitest@4.1.12
  vm-browserify@1.1.2
  w3c-xmlserializer@5.0.0
-*wagmi@3.7.9
+*wagmi@3.7.11
  walk-up-path@4.0.0
  watchpack@2.5.2
  web-vitals@4.2.4
