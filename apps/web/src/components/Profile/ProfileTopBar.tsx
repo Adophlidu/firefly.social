@@ -114,7 +114,10 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
     return (
         <DetailHeader
             title={
-                <span className={cn('transform-gpu duration-200', { 'opacity-0': !collapsed })}>{title ?? '-'}</span>
+                // The span truncates itself: an ellipsis drawn by the h2 would stay visible while the name is faded out.
+                <span className={cn('block transform-gpu truncate duration-200', { 'opacity-0': !collapsed })}>
+                    {title ?? '-'}
+                </span>
             }
             bordered={false}
             className="z-navbar"
