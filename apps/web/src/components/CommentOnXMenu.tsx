@@ -69,7 +69,7 @@ export const CommentOnXMenu = memo<CommentOnXMenuProps>(function CommentOnXMenu(
                         content={count > 0 ? <Trans>{humanize(count)} Comments</Trans> : <Trans>Comment</Trans>}
                     >
                         <span className="inline-flex size-7 items-center justify-center rounded-full hover:bg-link/[0.2] hover:text-link">
-                            <CommentIcon width={16} height={16} />
+                            <CommentIcon width={20} height={20} />
                         </span>
                     </Tooltip>
                 </HeadlessMenuButton>
