@@ -1,10 +1,10 @@
 'use client';
 
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ChatFileChip } from '@dimensiondev/ui/ChatFileChip';
 import { type ChatFilePreviewKind, chatFilePreviewKind } from '@dimensiondev/ui/chatFilePreview';
 import { ChatQuote } from '@dimensiondev/ui/ChatQuote';
 import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo, type Ref, useLayoutEffect, useRef, useState } from 'react';
