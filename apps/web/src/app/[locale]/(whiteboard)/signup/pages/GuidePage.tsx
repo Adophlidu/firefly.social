@@ -44,11 +44,17 @@ export function GuidePage({ busy, onSignIn }: GuidePageProps) {
     }, [throttledResize]);
 
     return (
-        <div className="no-scrollbar absolute inset-0 z-1 flex flex-col items-center justify-center gap-[6.875%] md:flex-row">
-            <ShadowInAndOut className="hidden [--card-face-color:#FFF9F5] md:block">
-                <FireflyAccountSVG width={'26.46vw'} className="ml-auto max-w-[508px]" />
+        // Phones: the artwork on top, then a centred headline and full-width buttons, instead of a
+        // left-aligned block under 300px of empty sky (#11829 SU3). Short screens keep the row
+        // with room on both sides so the art and headline are not clipped (SU4).
+        <div className="no-scrollbar absolute inset-0 z-1 flex flex-col items-center justify-center gap-8 md:flex-row md:gap-[6.875%] [@media(max-height:500px)]:px-10">
+            <ShadowInAndOut className="[--card-face-color:#FFF9F5]">
+                <FireflyAccountSVG
+                    width={'26.46vw'}
+                    className="ml-auto max-w-[508px] max-md:mx-auto max-md:!w-[min(56vw,260px)]"
+                />
             </ShadowInAndOut>
-            <ShadowInAndOut className="w-full max-w-[560px] px-5 text-black md:px-0 md:pt-[8vw]">
+            <ShadowInAndOut className="w-full max-w-[560px] px-5 text-black max-md:text-center md:px-0 md:pt-[8vw]">
                 <h1
                     className={`font-bold uppercase leading-[100%] ${bedStead.className}`}
                     style={{
@@ -67,11 +73,20 @@ export function GuidePage({ busy, onSignIn }: GuidePageProps) {
                         Cross-post to multiple platforms, track friends&apos; trades, uncover alpha in social posts
                     </Trans>
                 </p>
-                <div className="mt-[3.3vw] flex flex-wrap gap-[32px] font-medium">
-                    <SquareButton className="text-white" colorMode="dark" loading={busy} onClick={onSignIn}>
+                <div className="mt-[3.3vw] flex flex-wrap gap-[32px] font-medium max-md:mt-8 max-md:flex-col max-md:gap-4">
+                    <SquareButton
+                        className="text-white max-md:w-full"
+                        colorMode="dark"
+                        loading={busy}
+                        onClick={onSignIn}
+                    >
                         <Trans>Sign In</Trans>
                     </SquareButton>
-                    <SquareButton className="text-black" colorMode="light" onClick={() => openDownloadMobileAppModal()}>
+                    <SquareButton
+                        className="text-black max-md:w-full"
+                        colorMode="light"
+                        onClick={() => openDownloadMobileAppModal()}
+                    >
                         <div className="flex size-full items-center justify-center gap-1">
                             <Trans>Download App</Trans>
                             <AppleIcon width={24} height={24} />
