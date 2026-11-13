@@ -29,11 +29,7 @@ function TokenTrades() {
 function PredictionTrades() {
     const { evmAddress } = useFireflyProfile();
     if (!evmAddress) return <NoResultsFallback size="md" message={<Trans>No predictions yet</Trans>} />;
-    return (
-        <Suspense fallback={<Loading />}>
-            <ProfilePredictionTimeline address={evmAddress} fallbackSize="md" />
-        </Suspense>
-    );
+    return <ProfilePredictionTimeline address={evmAddress} fallbackSize="md" />;
 }
 
 function PerpsTrades() {
@@ -73,7 +69,11 @@ export const FireflyTrades = memo(function FireflyTrades() {
                 // sub-tabs replace the wallet profile's Token / Hyperliquid type filter.
                 actions={filter === 'tokens' && evmAddress ? <ChainFilter networkType={NetworkType.Ethereum} /> : null}
             />
-            <TradesContent filter={filter} />
+            {/* Every sub-tab list suspends on a new query key (sub-tab or chain filter change); without a
+                boundary here the suspension reaches the route's loading.tsx and blanks the whole profile. */}
+            <Suspense fallback={<Loading />}>
+                <TradesContent filter={filter} />
+            </Suspense>
         </>
     );
 });
