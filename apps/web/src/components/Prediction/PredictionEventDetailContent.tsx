@@ -71,6 +71,8 @@ export async function PredictionEventDetailContent({
                 title={sportPageTitle || <Trans>Event detail</Trans>}
                 actions={
                     <>
+                        {/* Ask Firefly AI leads every header action group. */}
+                        <PredictionEventAskChatButton platform={platform} eventId={eventSlug} isMulti={isMutil} />
                         {shouldShowSuperfortuneEntry(event) ? (
                             <SuperfortuneEntry matchKey={eventSlug} locale={resolvedLocale} />
                         ) : null}
@@ -83,7 +85,6 @@ export async function PredictionEventDetailContent({
                                 className="text-main"
                             />
                         ) : null}
-                        <PredictionEventAskChatButton platform={platform} eventId={eventSlug} isMulti={isMutil} />
                         <PredictionEventShareButton platform={platform} eventId={eventSlug} isMulti={isMutil} />
                     </>
                 }
