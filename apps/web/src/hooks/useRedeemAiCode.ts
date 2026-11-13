@@ -23,7 +23,8 @@ export function useRedeemAiCode(options?: { silent?: boolean }) {
         async (code: string): Promise<RedeemAiCodeOutcome> => {
             try {
                 const result = await redeemAiCode(code);
-                await Promise.all([invalidateAiQuota(), invalidateAiRedemptions()]);
+                // The code is spent; a failed refresh must not report the redeem as failed.
+                await Promise.allSettled([invalidateAiQuota(), invalidateAiRedemptions()]);
                 return { ok: true, result };
             } catch (error) {
                 const fail = (message: string, clearInput: boolean, report = false) => {

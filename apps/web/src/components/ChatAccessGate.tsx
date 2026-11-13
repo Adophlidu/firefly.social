@@ -10,7 +10,7 @@ import { memo, type ReactNode, useEffect, useState } from 'react';
 
 import { AmbientBackground } from '#/components/AmbientBackground.js';
 import { ChatAccessPlaceholder } from '#/components/ChatAccessPlaceholder.js';
-import { ChatInviteCodeModal } from '#/components/ChatInviteCodeModal.js';
+import { CHAT_GATE_CARD_CLASS_NAME, ChatInviteCodeModal } from '#/components/ChatInviteCodeModal.js';
 import { ChatRedeemCodeFromUrl } from '#/components/ChatRedeemCodeFromUrl.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { useChatAccess } from '#/hooks/useChatAccess.js';
@@ -40,6 +40,29 @@ const SignedOutState = memo(function SignedOutState() {
     );
 });
 
+/** The quota request failed, so access is unknown; offer a retry instead of spinning. */
+const QuotaErrorState = memo(function QuotaErrorState({
+    retrying,
+    onRetry,
+}: {
+    retrying: boolean;
+    onRetry: () => void;
+}) {
+    return (
+        <div role="alert" className={CHAT_GATE_CARD_CLASS_NAME}>
+            <h2 className="text-xl font-bold text-main">
+                <Trans>Couldn't load Firefly AI</Trans>
+            </h2>
+            <p className="mx-auto mt-2 max-w-[340px] text-sm font-medium leading-[22.75px] text-second">
+                <Trans>Check your connection and try again.</Trans>
+            </p>
+            <ActionButton className="mt-6" loading={retrying} onClick={onRetry}>
+                <Trans>Retry</Trans>
+            </ActionButton>
+        </div>
+    );
+});
+
 /** Centers a gate dialog over the blurred chat placeholder. */
 function GateOverlay({ children }: { children: ReactNode }) {
     return (
@@ -58,7 +81,7 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
     // the credential); still paint the ambient layer behind the iframe.
     const isPublicShare = pathname.startsWith('/chat/share/');
     const hydrated = usePersistHydrated(useFireflyProfileStore);
-    const { isLogin, hasAccess, isLoading } = useChatAccess();
+    const { isLogin, hasAccess, isLoading, error, isRetrying, retry } = useChatAccess();
     // `undefined` until the URL is read; `null` when the link carries no invite code.
     const [urlCode, setUrlCode] = useState<string | null | undefined>(undefined);
 
@@ -82,18 +105,18 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
         );
     }
 
+    const loadingState = (
+        <div
+            role="status"
+            aria-busy
+            className="flex h-dvh w-full items-center justify-center md:border-r md:border-line"
+        >
+            <LoadingIcon size="lg" className="text-second" />
+        </div>
+    );
+
     // The UID lives in the persisted store; wait for it so users with access never see the gate flash.
-    if (!hydrated || isLoading || urlCode === undefined) {
-        return (
-            <div
-                role="status"
-                aria-busy
-                className="flex h-dvh w-full items-center justify-center md:border-r md:border-line"
-            >
-                <LoadingIcon size="lg" className="text-second" />
-            </div>
-        );
-    }
+    if (!hydrated || urlCode === undefined) return loadingState;
 
     if (!isLogin) {
         return (
@@ -103,12 +126,22 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
         );
     }
 
-    // An invite link (`/chat?code=XXXXXX`) redeems in its own dialog. Leaving that
-    // dialog shows chat, or the grant modal when the account still has no access.
+    // An invite link (`/chat?code=XXXXXX`) redeems in its own dialog, without waiting
+    // for the quota. Leaving it shows chat, or the grant modal when the account still has no access.
     if (urlCode) {
         return (
             <GateOverlay>
                 <ChatRedeemCodeFromUrl code={urlCode} onDone={() => setUrlCode(null)} />
+            </GateOverlay>
+        );
+    }
+
+    if (isLoading) return loadingState;
+
+    if (error) {
+        return (
+            <GateOverlay>
+                <QuotaErrorState retrying={isRetrying} onRetry={() => void retry().catch(() => {})} />
             </GateOverlay>
         );
     }

@@ -136,4 +136,22 @@ describe('createAiQuotaClient', () => {
             globalThis.fetch = original;
         }
     });
+    it('aborts a hung request after the timeout and publishes the failure', async () => {
+        const fetch = vi.fn(
+            (_input: RequestInfo | URL, init?: RequestInit) =>
+                new Promise<Response>((_resolve, reject) => {
+                    init?.signal?.addEventListener('abort', () => reject(init.signal?.reason));
+                }),
+        );
+        const client = createAiQuotaClient({
+            baseUrl: 'https://api.example',
+            getAccessToken: async () => 'tok',
+            requestTimeoutMs: 10,
+            fetch,
+        });
+
+        await expect(client.getQuota()).rejects.toThrow();
+        expect(client.getSnapshot()).toMatchObject({ isLoading: false, quota: null, quotaUpdatedAt: null });
+        expect(client.getSnapshot().error).toBeInstanceOf(Error);
+    });
 });

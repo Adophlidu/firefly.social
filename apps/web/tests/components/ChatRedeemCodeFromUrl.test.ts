@@ -56,6 +56,16 @@ describe('ChatRedeemCodeFromUrl', () => {
         expect(onDone).toHaveBeenCalledTimes(1);
     });
 
+    test('reports a redeemed code as redeemed even when the quota refresh fails', async () => {
+        api.redeemAiCode.mockResolvedValue(REDEEMED);
+        invalidateAiQuota.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderFlow('a1B2c3');
+
+        await act(async () => {});
+        expect(screen.getByText('Invite code redeemed')).toBeTruthy();
+        expect(screen.queryByText('Invite code could not be redeemed')).toBeNull();
+    });
+
     test('keeps a failed code until it is closed, so the gate can open the grant modal', async () => {
         api.redeemAiCode.mockRejectedValue(
             new FetchError('failed', '/v1/ai/redeem-code', 400, '', JSON.stringify({ code: 40001, error: ['x'] })),

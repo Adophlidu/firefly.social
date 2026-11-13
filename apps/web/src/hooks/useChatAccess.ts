@@ -54,7 +54,11 @@ export function useAiQuota() {
     return {
         data: snapshot.quota ?? undefined,
         error: snapshot.error ?? undefined,
-        isLoading: enabled && snapshot.quota === null && (snapshot.isLoading || snapshot.quotaUpdatedAt === null),
+        // A failed first fetch ends loading; otherwise the gate spins forever.
+        isLoading:
+            enabled &&
+            snapshot.quota === null &&
+            (snapshot.isLoading || (snapshot.quotaUpdatedAt === null && snapshot.error === null)),
         isFetching: snapshot.isLoading,
         dataUpdatedAt: snapshot.quotaUpdatedAt ?? 0,
         refetch: () => aiQuotaClient.getQuota({ force: true }),
@@ -92,8 +96,16 @@ export function useAiRedemptions() {
 }
 
 export function useChatAccess() {
-    const { data, isLoading, isLogin } = useAiQuota();
-    return { isLogin, hasAccess: hasAiAccess(data), isLoading };
+    const { data, error, isLoading, isFetching, isLogin, refetch } = useAiQuota();
+    return {
+        isLogin,
+        hasAccess: hasAiAccess(data),
+        isLoading,
+        /** Set when the quota could not be loaded at all. */
+        error: data ? undefined : error,
+        isRetrying: isFetching,
+        retry: refetch,
+    };
 }
 
 export function useHasChatAccess() {

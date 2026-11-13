@@ -1922,6 +1922,9 @@ msgstr "Failed to enable Multi-device login. Please try again later."
 msgid "Sanctioned address."
 msgstr "Sanctioned address."
 
+msgid "Couldn't load Firefly AI"
+msgstr "Couldn't load Firefly AI"
+
 msgid "Coming soon"
 msgstr "Coming soon"
 
@@ -5175,6 +5178,9 @@ msgstr "e.g. JetBrains Mono"
 
 msgid "Explain this market"
 msgstr "Explain this market"
+
+msgid "Check your connection and try again."
+msgstr "Check your connection and try again."
 
 msgid "Oops… Something went wrong. Please try again"
 msgstr "Oops… Something went wrong. Please try again"

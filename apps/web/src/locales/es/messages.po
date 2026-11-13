@@ -1923,6 +1923,9 @@ msgstr "No se pudo habilitar el inicio de sesión multidispositivo. Por favor, i
 msgid "Sanctioned address."
 msgstr "Dirección sancionada."
 
+msgid "Couldn't load Firefly AI"
+msgstr "No se pudo cargar Firefly AI"
+
 msgid "Coming soon"
 msgstr "Próximamente"
 
@@ -5176,6 +5179,9 @@ msgstr "p. ej. JetBrains Mono"
 
 msgid "Explain this market"
 msgstr "Explica este mercado"
+
+msgid "Check your connection and try again."
+msgstr "Revisa tu conexión e inténtalo de nuevo."
 
 msgid "Oops… Something went wrong. Please try again"
 msgstr "Ups… Algo salió mal. Por favor inténtalo de nuevo"

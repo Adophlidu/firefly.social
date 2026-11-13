@@ -5,6 +5,8 @@ import type { AiQuota, AiRedeemResult, AiRedemption, AiWhitelist } from '#/types
 const DEFAULT_CACHE_TTL_MS = 60_000;
 /** Soft gets skip the network this long after a failure so a dead API is not hammered. */
 const DEFAULT_ERROR_COOLDOWN_MS = 15_000;
+/** A hung request would otherwise leave callers spinning forever. */
+const DEFAULT_REQUEST_TIMEOUT_MS = 20_000;
 
 export interface CreateAiQuotaClientOptions {
     /** Firefly API origin, or a getter when the app switches between prod/dev hosts. */
@@ -14,6 +16,8 @@ export interface CreateAiQuotaClientOptions {
     cacheTtlMs?: number;
     /** Soft gets reuse a failed result younger than this. Default 15s. `force` bypasses it. */
     errorCooldownMs?: number;
+    /** Aborts a request after this long. Default 20s. */
+    requestTimeoutMs?: number;
     /** Override `fetch` in tests. */
     fetch?: typeof globalThis.fetch;
 }
@@ -57,6 +61,7 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
     const cacheTtlMs = options.cacheTtlMs ?? DEFAULT_CACHE_TTL_MS;
     const errorCooldownMs = options.errorCooldownMs ?? DEFAULT_ERROR_COOLDOWN_MS;
     const fetchImpl = options.fetch ?? defaultFetch;
+    const requestTimeoutMs = options.requestTimeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS;
 
     let quota: AiQuota | null = null;
     let redemptions: AiRedemption[] | null = null;
@@ -112,6 +117,7 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
         const response = await fetchImpl(joinUrl(resolveBaseUrl(options.baseUrl), path), {
             ...init,
             headers,
+            signal: init?.signal ?? AbortSignal.timeout(requestTimeoutMs),
         });
         const body = (await response.json()) as FireflyResponse<T>;
         return resolveFireflyResponseData(body);

@@ -1912,6 +1912,9 @@ msgstr "マルチデバイスログインの有効化に失敗しました。後
 msgid "Sanctioned address."
 msgstr "制裁対象のアドレスです。"
 
+msgid "Couldn't load Firefly AI"
+msgstr "Firefly AI を読み込めませんでした"
+
 msgid "Coming soon"
 msgstr "近日公開"
 
@@ -5145,6 +5148,9 @@ msgstr "例: JetBrains Mono"
 
 msgid "Explain this market"
 msgstr "このマーケットを解説して"
+
+msgid "Check your connection and try again."
+msgstr "接続を確認して、もう一度お試しください。"
 
 msgid "Oops… Something went wrong. Please try again"
 msgstr "おっと… 問題が発生しました。もう一度お試しください"

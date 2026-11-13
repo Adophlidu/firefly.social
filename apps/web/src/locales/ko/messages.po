@@ -1912,6 +1912,9 @@ msgstr "다중 기기 로그인을 활성화하지 못했습니다. 나중에 �
 msgid "Sanctioned address."
 msgstr "제재 대상 주소입니다."
 
+msgid "Couldn't load Firefly AI"
+msgstr "Firefly AI를 불러올 수 없습니다"
+
 msgid "Coming soon"
 msgstr "곧 제공 예정"
 
@@ -5145,6 +5148,9 @@ msgstr "예: JetBrains Mono"
 
 msgid "Explain this market"
 msgstr "이 마켓을 설명해 주세요"
+
+msgid "Check your connection and try again."
+msgstr "연결 상태를 확인한 후 다시 시도해 주세요."
 
 msgid "Oops… Something went wrong. Please try again"
 msgstr "앗… 문제가 발생했습니다. 다시 시도해 주세요"
