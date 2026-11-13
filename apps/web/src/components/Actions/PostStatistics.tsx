@@ -202,11 +202,15 @@ export const PostStatistics = memo<Props>(function PostStatistics({
 
     return (
         <div className={cn('flex min-h-6 w-full flex-wrap justify-between text-xs leading-6 text-second', className)}>
-            <div className="flex flex-wrap items-center gap-1">
+            {/* Phones: spaced items without the " · " separators, so a wrapped line never starts with a
+                stray dot (#11829 M7); each item keeps its count and label together. */}
+            <div className="flex flex-wrap items-center gap-x-3 md:gap-1">
                 {statisticsItems.map((item, i) => {
                     return (
                         <Fragment key={i}>
-                            <span className="empty:hidden [&:not(:first-of-type)]:before:content-['_·_']">{item}</span>
+                            <span className="whitespace-nowrap empty:hidden md:[&:not(:first-of-type)]:before:content-['_·_']">
+                                {item}
+                            </span>
                         </Fragment>
                     );
                 })}

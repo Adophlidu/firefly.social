@@ -238,12 +238,12 @@ export function HomeTabs({
                 </div>
 
                 {!onlyFilter ? (
-                    <div className="my-2.5 flex h-10 w-full items-center gap-3 px-4">
+                    <div className="my-2 flex h-11 w-full items-center gap-3 px-4">
                         <nav
                             ref={pillsRef}
                             // pr-6 + the right-edge fade: a clipped pill reads as "more to scroll",
                             // and at the end of the row the fade only covers the padding.
-                            className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)]"
+                            className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 self-stretch overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)]"
                             aria-label="Tabs"
                         >
                             {types[currentTab].map((x) => {
@@ -256,7 +256,10 @@ export function HomeTabs({
                                         href={resolveHomeUrl(currentTab, x)}
                                         aria-current={isActive ? 'page' : undefined}
                                         className={cn(
-                                            'flex h-[30px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-md px-3 text-xs transition-colors',
+                                            'flex h-8 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-md px-3 text-xs transition-colors',
+                                            // 32px to the eye, the row's full 44px to a thumb (#11829 M4); the
+                                            // scroller is stretched to the row so it does not clip the target
+                                            "max-md:relative max-md:after:absolute max-md:after:-inset-y-1.5 max-md:after:inset-x-0 max-md:after:content-['']",
                                             isActive
                                                 ? 'bg-highlight text-white'
                                                 : 'bg-thirdMain text-second hover:text-highlight',
