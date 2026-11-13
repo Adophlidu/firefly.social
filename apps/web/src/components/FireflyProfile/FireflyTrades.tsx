@@ -18,7 +18,7 @@ function TokenTrades() {
     // ProfileTransactions reads one address; the EVM wallet carries the swaps, Solana is the fallback.
     const address = evmAddress ?? solanaAddress;
     if (!address) return <NoResultsFallback size="md" message={<Trans>No trades yet</Trans>} />;
-    return <ProfileTransactions address={address} />;
+    return <ProfileTransactions address={address} fallbackSize="md" />;
 }
 
 function TradesContent({ filter }: { filter: TradesFilter }) {

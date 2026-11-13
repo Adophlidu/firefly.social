@@ -84,17 +84,20 @@ export function PredictionTradeList({
 
     return (
         <>
-            <div className="hidden items-center p-4 md:flex">
-                <span className="w-[130px] text-caption uppercase text-second">
-                    <Trans>ACTIVITY</Trans>
-                </span>
-                <span className="flex-1 text-caption uppercase text-second">
-                    <Trans>MARKET</Trans>
-                </span>
-                <span className="w-[176px] pl-6 text-right text-caption uppercase text-second">
-                    <Trans>TOTAL</Trans>
-                </span>
-            </div>
+            {/* Column headings only above rows; an empty list shows just the empty state. */}
+            {queryResult.data.length ? (
+                <div className="hidden items-center p-4 md:flex">
+                    <span className="w-[130px] text-caption uppercase text-second">
+                        <Trans>ACTIVITY</Trans>
+                    </span>
+                    <span className="flex-1 text-caption uppercase text-second">
+                        <Trans>MARKET</Trans>
+                    </span>
+                    <span className="w-[176px] pl-6 text-right text-caption uppercase text-second">
+                        <Trans>TOTAL</Trans>
+                    </span>
+                </div>
+            ) : null}
             <ListInPage
                 source={Source.Prediction}
                 key={Source.Prediction}
@@ -120,8 +123,8 @@ export function PredictionTradeList({
                         }),
                 }}
                 NoResultsFallbackProps={{
+                    size: 'md',
                     message: <Trans>No trades found in this wallet</Trans>,
-                    illustration: false,
                 }}
             />
         </>

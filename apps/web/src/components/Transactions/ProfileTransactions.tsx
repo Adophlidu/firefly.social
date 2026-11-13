@@ -2,6 +2,7 @@
 
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
+import type { NoResultsFallbackSize } from '@dimensiondev/ui/NoResultsFallback';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { getAddressType } from '@dimensiondev/web3/utils/getAddressType';
 import { Trans } from '@lingui/react/macro';
@@ -18,9 +19,11 @@ import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
 
 interface ProfileTransactionsProps {
     address: string;
+    /** The empty state's size; the Firefly profile tabs use 'md' throughout. */
+    fallbackSize?: NoResultsFallbackSize;
 }
 
-export function ProfileTransactions({ address }: ProfileTransactionsProps) {
+export function ProfileTransactions({ address, fallbackSize }: ProfileTransactionsProps) {
     const { selectedChainId } = useTransactionsStateStore(getAddressType(address));
     const { selectedTypes } = useTradesTypeFilterStore(TradesFilterNamespace.Profile);
     const addresses = useWalletMixAddresses(address);
@@ -76,6 +79,7 @@ export function ProfileTransactions({ address }: ProfileTransactionsProps) {
                 itemContent: (index, item) => getTransactionsItemContent(item, index, ScrollListKey.Profile),
             }}
             NoResultsFallbackProps={{
+                size: fallbackSize,
                 message: <Trans>No trades yet</Trans>,
                 description: (
                     <Trans>Token swaps and Hyperliquid perps trades from this wallet will show up here.</Trans>
