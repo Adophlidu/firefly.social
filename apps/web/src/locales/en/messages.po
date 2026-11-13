@@ -2294,10 +2294,6 @@ msgstr "Enter your nickname on Firefly"
 msgid "Played"
 msgstr "Played"
 
-#. placeholder {0}: data.side ?? ''
-msgid "Your {0} order for {amount} {coin} filled at ${price}."
-msgstr "Your {0} order for {amount} {coin} filled at ${price}."
-
 msgid "All followed"
 msgstr "All followed"
 
@@ -3152,6 +3148,9 @@ msgstr "Spread {spread}¢"
 
 msgid "You might like"
 msgstr "You might like"
+
+msgid "Your {side} order for {amount} {coin} filled at ${price}."
+msgstr "Your {side} order for {amount} {coin} filled at ${price}."
 
 msgid "firefly.eth liked your tips"
 msgstr "firefly.eth liked your tips"
@@ -5745,6 +5744,9 @@ msgstr "Website"
 msgid "All posts from {displayName} will be hidden from you"
 msgstr "All posts from {displayName} will be hidden from you"
 
+msgid "Your {coin} order was filled."
+msgstr "Your {coin} order was filled."
+
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
 msgstr "<0>You</0> and {0} recasted"
@@ -5941,6 +5943,9 @@ msgstr "Circulating Supply"
 
 msgid "The contract owner has no restrictions on personal slippage."
 msgstr "The contract owner has no restrictions on personal slippage."
+
+msgid "Your order for {amount} {coin} filled at ${price}."
+msgstr "Your order for {amount} {coin} filled at ${price}."
 
 msgid "Number of winners"
 msgstr "Number of winners"
@@ -6213,6 +6218,9 @@ msgstr "{0} following"
 
 msgid "Preferences"
 msgstr "Preferences"
+
+msgid "Your order for {amount} {coin} filled."
+msgstr "Your order for {amount} {coin} filled."
 
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
@@ -7276,6 +7284,9 @@ msgstr "Input {input} · Output {output} · Cached {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "Multi-device login is now turned off and all previously sessions are cleared."
+
+msgid "Your {side} order for {amount} {coin} filled."
+msgstr "Your {side} order for {amount} {coin} filled."
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id

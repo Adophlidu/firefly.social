@@ -3,6 +3,7 @@
 import { useRouter } from '@bprogress/next';
 import { NotificationType } from '@dimensiondev/enums';
 import { PerpetualsIcon } from '@dimensiondev/icons/PerpetualsIcon';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
@@ -22,21 +23,49 @@ function resolvePerpsCoin(data: PerpsNotification['data']): string | null {
     return base || null;
 }
 
-/** A market pair the perps page can route to (e.g. `BTC-USDC`); bare tickers cannot. */
-function isPerpsMarketPair(value: string | undefined): value is string {
-    return !!value && value.toUpperCase().endsWith('-USDC');
+/** The first non-empty string among the payload candidates for a field. */
+function firstString(...values: unknown[]): string | undefined {
+    for (const value of values) if (typeof value === 'string' && value) return value;
+    return undefined;
+}
+
+export interface PerpsNotificationDisplay {
+    coin: string | null;
+    amount: string | null;
+    price: string | null;
+    /** The raw `side` payload value; localization happens in the component. */
+    rawSide: string | undefined;
+    /** Any non-empty `coin`/`symbol`; the perps route resolves a bare ticker too. */
+    clickTarget: string | null;
+}
+
+/**
+ * Maps the raw payload onto render inputs. The payload contract is still
+ * settling, so each field degrades independently (see the subtitle ladder).
+ */
+export function resolvePerpsNotificationDisplay(data: PerpsNotification['data']): PerpsNotificationDisplay {
+    return {
+        coin: resolvePerpsCoin(data),
+        amount: firstString(data.amount, data.size) ?? null,
+        price: firstString(data.price, data.avg_price, data.avgPrice) ?? null,
+        rawSide: data.side,
+        clickTarget: firstString(data.coin, data.symbol) ?? null,
+    };
+}
+
+/** `B`/`buy` and `S`/`sell` are the spellings the writers have used; keep anything else as-is. */
+function formatPerpsSide(rawSide: string | undefined): string | null {
+    if (rawSide === 'B' || rawSide === 'buy') return t`Buy`;
+    if (rawSide === 'S' || rawSide === 'sell') return t`Sell`;
+    if (rawSide) return rawSide.charAt(0).toUpperCase() + rawSide.slice(1);
+    return null;
 }
 
 export const PerpsNotificationItem = memo<PerpsNotificationItemProps>(function PerpsNotificationItem({ notification }) {
     const router = useRouter();
     const { data, type } = notification;
-    const coin = resolvePerpsCoin(data);
-    const amount = data.amount ?? data.size;
-    const price = data.price;
-
-    // `symbol` only replaces a missing `coin` when it is a full market pair;
-    // a bare ticker would route to a market that may not exist.
-    const clickTarget = data.coin || (isPerpsMarketPair(data.symbol) ? data.symbol : undefined);
+    const { coin, amount, price, rawSide, clickTarget } = resolvePerpsNotificationDisplay(data);
+    const side = formatPerpsSide(rawSide);
 
     const handleClick = useCallback(() => {
         if (!clickTarget) return;
@@ -48,25 +77,41 @@ export const PerpsNotificationItem = memo<PerpsNotificationItemProps>(function P
             timestamp={notification.timestamp ?? Date.now()}
             icon={<PerpetualsIcon className="text-secondary" width={24} height={24} />}
             title={
-                type === NotificationType.PerpsFilled ? (
-                    <Trans>Order Filled</Trans>
-                ) : type === NotificationType.PerpsTp ? (
-                    <Trans>Take Profit Executed</Trans>
-                ) : type === NotificationType.PerpsSl ? (
-                    <Trans>Stop Loss Triggered</Trans>
-                ) : (
-                    <Trans>Position Liquidated</Trans>
-                )
+                <span className="font-bold">
+                    {type === NotificationType.PerpsFilled ? (
+                        <Trans>Order Filled</Trans>
+                    ) : type === NotificationType.PerpsTp ? (
+                        <Trans>Take Profit Executed</Trans>
+                    ) : type === NotificationType.PerpsSl ? (
+                        <Trans>Stop Loss Triggered</Trans>
+                    ) : (
+                        <Trans>Position Liquidated</Trans>
+                    )}
+                </span>
             }
             onClick={handleClick}
             isClickable={!!clickTarget}
         >
             <div className="mt-1 text-medium font-medium leading-5 text-main">
                 {type === NotificationType.PerpsFilled ? (
-                    amount && price ? (
+                    side && amount && price && coin ? (
                         <Trans>
-                            Your {data.side ?? ''} order for {amount} {coin} filled at ${price}.
+                            Your {side} order for {amount} {coin} filled at ${price}.
                         </Trans>
+                    ) : amount && price && coin ? (
+                        <Trans>
+                            Your order for {amount} {coin} filled at ${price}.
+                        </Trans>
+                    ) : side && amount && coin ? (
+                        <Trans>
+                            Your {side} order for {amount} {coin} filled.
+                        </Trans>
+                    ) : amount && coin ? (
+                        <Trans>
+                            Your order for {amount} {coin} filled.
+                        </Trans>
+                    ) : coin ? (
+                        <Trans>Your {coin} order was filled.</Trans>
                     ) : (
                         <Trans>Your order was filled.</Trans>
                     )

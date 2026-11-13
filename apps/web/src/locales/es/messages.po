@@ -2295,10 +2295,6 @@ msgstr "Introduce tu apodo en Firefly"
 msgid "Played"
 msgstr "Jugados"
 
-#. placeholder {0}: data.side ?? ''
-msgid "Your {0} order for {amount} {coin} filled at ${price}."
-msgstr "Tu orden {0} de {amount} {coin} se ejecutó a ${price}."
-
 msgid "All followed"
 msgstr "Ya sigues todas"
 
@@ -3153,6 +3149,9 @@ msgstr "Diferencial {spread}¢"
 
 msgid "You might like"
 msgstr "Te puede gustar"
+
+msgid "Your {side} order for {amount} {coin} filled at ${price}."
+msgstr "Tu orden {side} de {amount} {coin} se ejecutó a ${price}."
 
 msgid "firefly.eth liked your tips"
 msgstr "firefly.eth le gustaron tus consejos"
@@ -5746,6 +5745,9 @@ msgstr "Sitio web"
 msgid "All posts from {displayName} will be hidden from you"
 msgstr "Se te ocultarán todas las publicaciones de {displayName}"
 
+msgid "Your {coin} order was filled."
+msgstr "Tu orden de {coin} se ejecutó."
+
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
 msgstr "<0>Tú</0> y {0} recompartieron"
@@ -5942,6 +5944,9 @@ msgstr "Suministro en circulación"
 
 msgid "The contract owner has no restrictions on personal slippage."
 msgstr "El propietario del contrato no tiene restricciones sobre el deslizamiento personal."
+
+msgid "Your order for {amount} {coin} filled at ${price}."
+msgstr "Tu orden de {amount} {coin} se ejecutó a ${price}."
 
 msgid "Number of winners"
 msgstr "Número de ganadores"
@@ -6214,6 +6219,9 @@ msgstr "{0} siguiendo"
 
 msgid "Preferences"
 msgstr "Preferencias"
+
+msgid "Your order for {amount} {coin} filled."
+msgstr "Tu orden de {amount} {coin} se ejecutó."
 
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
@@ -7277,6 +7285,9 @@ msgstr "Entrada {input} · Salida {output} · En caché {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "El inicio de sesión multidispositivo ahora está desactivado y todas las sesiones anteriores se han borrado."
+
+msgid "Your {side} order for {amount} {coin} filled."
+msgstr "Tu orden {side} de {amount} {coin} se ejecutó."
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id

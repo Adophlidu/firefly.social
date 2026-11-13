@@ -2283,10 +2283,6 @@ msgstr "Firefly 닉네임 입력"
 msgid "Played"
 msgstr "경기"
 
-#. placeholder {0}: data.side ?? ''
-msgid "Your {0} order for {amount} {coin} filled at ${price}."
-msgstr "{amount} {coin} {0} 주문이 ${price}에 체결되었습니다."
-
 msgid "All followed"
 msgstr "모두 팔로우함"
 
@@ -3137,6 +3133,9 @@ msgstr "스프레드 {spread}¢"
 
 msgid "You might like"
 msgstr "추천"
+
+msgid "Your {side} order for {amount} {coin} filled at ${price}."
+msgstr "{amount} {coin} {side} 주문이 ${price}에 체결되었습니다."
 
 msgid "firefly.eth liked your tips"
 msgstr "firefly.eth가 회원님의 팁에 좋아요를 눌렀습니다"
@@ -5712,6 +5711,9 @@ msgstr "웹사이트"
 msgid "All posts from {displayName} will be hidden from you"
 msgstr "{displayName}님의 모든 게시물이 표시되지 않습니다"
 
+msgid "Your {coin} order was filled."
+msgstr "{coin} 주문이 체결되었습니다."
+
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
 msgstr "<0>회원님</0>과 {0}님이 리포스트했습니다"
@@ -5907,6 +5909,9 @@ msgstr "유통 공급량"
 
 msgid "The contract owner has no restrictions on personal slippage."
 msgstr "컨트랙트 소유자에게 개인 슬리피지 제한이 없습니다."
+
+msgid "Your order for {amount} {coin} filled at ${price}."
+msgstr "{amount} {coin} 주문이 ${price}에 체결되었습니다."
 
 msgid "Number of winners"
 msgstr "수령자 수"
@@ -6176,6 +6181,9 @@ msgstr "팔로잉 {0}"
 
 msgid "Preferences"
 msgstr "환경설정"
+
+msgid "Your order for {amount} {coin} filled."
+msgstr "{amount} {coin} 주문이 체결되었습니다."
 
 msgid "Previous 30 Days"
 msgstr "지난 30일"
@@ -7237,6 +7245,9 @@ msgstr "입력 {input} · 출력 {output} · 캐시 {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "다중 기기 로그인이 꺼졌으며 이전 세션이 모두 삭제되었습니다."
+
+msgid "Your {side} order for {amount} {coin} filled."
+msgstr "{amount} {coin} {side} 주문이 체결되었습니다."
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id

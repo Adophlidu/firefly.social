@@ -2283,10 +2283,6 @@ msgstr "Firefly のニックネームを入力"
 msgid "Played"
 msgstr "試合数"
 
-#. placeholder {0}: data.side ?? ''
-msgid "Your {0} order for {amount} {coin} filled at ${price}."
-msgstr "{amount} {coin} の{0}注文が ${price} で約定しました。"
-
 msgid "All followed"
 msgstr "すべてフォロー済み"
 
@@ -3137,6 +3133,9 @@ msgstr "スプレッド {spread}¢"
 
 msgid "You might like"
 msgstr "おすすめ"
+
+msgid "Your {side} order for {amount} {coin} filled at ${price}."
+msgstr "{amount} {coin} の{side}注文が ${price} で約定しました。"
 
 msgid "firefly.eth liked your tips"
 msgstr "firefly.eth があなたのチップにいいねしました"
@@ -5712,6 +5711,9 @@ msgstr "ウェブサイト"
 msgid "All posts from {displayName} will be hidden from you"
 msgstr "{displayName} さんのすべての投稿が非表示になります"
 
+msgid "Your {coin} order was filled."
+msgstr "{coin} の注文が約定しました。"
+
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
 msgstr "<0>あなた</0> と {0} がリキャストしました"
@@ -5907,6 +5909,9 @@ msgstr "流通供給量"
 
 msgid "The contract owner has no restrictions on personal slippage."
 msgstr "コントラクトオーナーは個人のスリッページに制限を設けていません。"
+
+msgid "Your order for {amount} {coin} filled at ${price}."
+msgstr "{amount} {coin} の注文が ${price} で約定しました。"
 
 msgid "Number of winners"
 msgstr "当選者数"
@@ -6176,6 +6181,9 @@ msgstr "{0} フォロー中"
 
 msgid "Preferences"
 msgstr "環境設定"
+
+msgid "Your order for {amount} {coin} filled."
+msgstr "{amount} {coin} の注文が約定しました。"
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
@@ -7237,6 +7245,9 @@ msgstr "入力 {input} · 出力 {output} · キャッシュ {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "マルチデバイスログインがオフになり、以前のセッションはすべてクリアされました。"
+
+msgid "Your {side} order for {amount} {coin} filled."
+msgstr "{amount} {coin} の{side}注文が約定しました。"
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id
