@@ -150,11 +150,13 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
             },
         })),
         (data) => {
-            const list = data.pages.flatMap((page) =>
-                page.data.concat().sort((a: Notification, b: Notification) => {
-                    return (b.timestamp ?? 0) - (a.timestamp ?? 0);
-                }),
-            );
+            // Sort every loaded round together by time: a source can join in a
+            // later round (its first page failed transiently, or was emptied by
+            // a filter while keeping its cursor), and per-round sorting would
+            // then render its rows below older rows of every other source.
+            const list = data.pages
+                .flatMap((page) => page.data)
+                .sort((a: Notification, b: Notification) => (b.timestamp ?? 0) - (a.timestamp ?? 0));
 
             // Behavior tabs keep only their category (the merged social lists are
             // broader than the tab); All and the protocol tabs keep everything
