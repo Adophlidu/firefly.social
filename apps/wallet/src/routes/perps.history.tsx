@@ -3,16 +3,10 @@ import { ArrowUpCircleIcon } from '@dimensiondev/icons/ArrowUpCircleIcon';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import type { PerpsClient } from '@dimensiondev/perps-core';
-import {
-    formatPerpsPnl,
-    formatPerpsPrice,
-    formatPerpsSize,
-    formatPerpsUsd,
-    resolvePerpsMarketIconBackground,
-    resolvePerpsMarketIconUrl,
-} from '@dimensiondev/perps-core/utils';
+import { formatPerpsPnl, formatPerpsPrice, formatPerpsSize, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { t } from '@lingui/core/macro';
@@ -29,7 +23,6 @@ import { getPerpsClosedPnl } from '#/components/Perps/formatPerpsPresentation.js
 import { ledgerPresentation, type LedgerUpdate } from '#/components/Perps/ledgerPresentation.js';
 import { openPerpsMarketOnWeb } from '#/components/Perps/openPerpsMarketOnWeb.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
-import { TokenIcon } from '#/components/TokenIcon.js';
 import { capturePerpsWalletEvent } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
@@ -68,17 +61,7 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
     return (
         <article className="rounded-xl border border-[#f5f5f5] bg-white p-4 text-lightTextMain dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-50">
             <div className="flex items-center gap-2">
-                <TokenIcon
-                    size={36}
-                    disableBadge
-                    symbol={coinDisplayName}
-                    icon={resolvePerpsMarketIconUrl(fill.coin)}
-                    style={{
-                        background: resolvePerpsMarketIconBackground(fill.coin),
-                        borderRadius: '50%',
-                    }}
-                    className="shrink-0"
-                />
+                <PerpsCoinIcon coin={fill.coin} name={coinDisplayName} size={36} />
                 <div className="min-w-0 flex-1">
                     <button
                         type="button"

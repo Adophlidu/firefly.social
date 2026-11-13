@@ -20,12 +20,11 @@ import {
     formatPerpsPrice,
     formatPerpsSize,
     normalizePerpsSizeInput,
-    resolvePerpsMarketIconBackground,
-    resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
@@ -51,7 +50,6 @@ import { resolvePerpsOrderErrorMessage } from '#/components/Perps/resolvePerpsOr
 import { resolvePositionTpslSubmission } from '#/components/Perps/resolvePositionTpslSubmission.js';
 import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
 import { useTpSlField } from '#/components/Perps/useTpSlField.js';
-import { TokenIcon } from '#/components/TokenIcon.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '#/components/ui/drawer.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
 import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
@@ -936,15 +934,7 @@ function ClosePositionDrawer({
         >
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    <TokenIcon
-                        size={30}
-                        symbol={coinDisplayName}
-                        icon={resolvePerpsMarketIconUrl(coin)}
-                        style={{
-                            background: resolvePerpsMarketIconBackground(coin),
-                            borderRadius: '50%',
-                        }}
-                    />
+                    <PerpsCoinIcon coin={coin} name={coinDisplayName} size={30} />
                     <span className="text-sm font-semibold leading-[14px]">
                         <Trans>Current Price</Trans>
                     </span>

@@ -1,6 +1,5 @@
 'use client';
 
-import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { CardSurface } from '@dimensiondev/ui/CardSurface';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
@@ -13,6 +12,7 @@ import { type HTMLAttributes, memo, type ReactNode, useEffect, useState } from '
 
 import type { PerpsCardData, PerpsCardTarget } from '#/perpsCardData.js';
 import { fetchPerpsCard } from '#/perpsCardFetch.js';
+import { PerpsCoinIcon } from '#/PerpsCoinIcon.js';
 
 export type { PerpsCardData, PerpsCardTarget } from '#/perpsCardData.js';
 export { parsePerpsCardPayload } from '#/perpsCardData.js';
@@ -26,37 +26,6 @@ export interface PerpsCardProps extends Omit<HTMLAttributes<HTMLElement>, 'child
     pending?: boolean;
     /** Force the error state. */
     error?: boolean;
-}
-
-function CoinIcon({ src, name }: { src: string; name: string }) {
-    const resource = useResourceFallback([src]);
-    const loading = !!resource.src && resource.loading;
-
-    return (
-        <span className="relative size-8 shrink-0">
-            {!resource.failed && resource.src ? (
-                // Coin icons come from Hyperliquid, not the Next image allowlist.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                    src={resource.src}
-                    alt={name}
-                    className={cn(
-                        'bg-secondary size-full rounded-full border object-cover',
-                        loading ? 'opacity-0' : null,
-                    )}
-                    onError={resource.onError}
-                    onLoad={resource.onLoad}
-                />
-            ) : null}
-            {loading ? (
-                <span className="bg-bg absolute inset-0 animate-pulse rounded-full border" />
-            ) : !resource.src || resource.failed ? (
-                <span className="bg-main text-primaryBottom absolute inset-0 flex items-center justify-center rounded-full border text-sm font-semibold">
-                    {name.slice(0, 1).toUpperCase() || '?'}
-                </span>
-            ) : null}
-        </span>
-    );
 }
 
 function Stat({ label, value, className }: { label: ReactNode; value: string; className?: string }) {
@@ -155,7 +124,7 @@ export const PerpsCard = memo(function PerpsCard({
     return (
         <CardSurface {...rest} href={data.href} className={shellClass}>
             <div className="flex items-center gap-2">
-                <CoinIcon src={data.icon} name={data.name} />
+                <PerpsCoinIcon coin={data.coin} name={data.name} size={32} />
                 <div className="flex min-w-0 items-baseline gap-1.5">
                     <span className="text-main truncate text-base font-bold leading-5">{data.name}-USDC</span>
                     {data.dex ? <span className="text-second shrink-0 text-sm leading-5">{data.dex}</span> : null}

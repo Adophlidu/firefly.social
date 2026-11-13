@@ -4,10 +4,10 @@ import { useRouter } from '@bprogress/next';
 import HypeliquidIcon from '@dimensiondev/assets/brands/hyperliquid.svg';
 import { Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
-import { resolvePerpsMarketIconBackground, resolvePerpsMarketIconUrl } from '@dimensiondev/perps-core/utils';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
+import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
@@ -20,7 +20,6 @@ import { isUndefined } from 'lodash-es';
 import { memo, type ReactNode, useRef } from 'react';
 import type { Address } from 'viem';
 
-import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { toPerpsCoinDisplayName, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
 import { PerpsActions } from '#/components/Perps/PerpsActions.js';
@@ -81,7 +80,6 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     const isReversed = activity.action === 'Flip';
     const fromIsLong = Number(activity.pos_before) > 0;
     const toIsLong = isReversed ? Number(activity.pos_before) + Number(activity.net_sz) > 0 : isLong;
-    const logoUrl = activity.coin_info?.logo ?? resolvePerpsMarketIconUrl(activity.coin);
 
     // Pieces of the summary sentence. The sentence itself is one Lingui message so a
     // locale can reorder them ("价值 $500 的 BTC（10x 做多），成交价 $62,331").
@@ -92,14 +90,7 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     const price = `$${formatPrice(activity.avg_px)}`;
     const coin = (
         <span className="mx-0.5 inline-flex h-7 items-center gap-1 rounded-full bg-bg py-1 pl-1 pr-2 align-middle text-lightMain">
-            <Image
-                src={logoUrl}
-                alt={coinName}
-                className="size-5 rounded-full"
-                width={20}
-                height={20}
-                style={{ background: resolvePerpsMarketIconBackground(activity.coin) }}
-            />
+            <PerpsCoinIcon coin={activity.coin} name={coinName} logo={activity.coin_info?.logo} size={20} />
             {coinName}
         </span>
     );

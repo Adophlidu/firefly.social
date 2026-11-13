@@ -17,8 +17,6 @@ import {
     formatPerpsPercent,
     formatPerpsPrice,
     formatPerpsUsd,
-    resolvePerpsMarketIconBackground,
-    resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
@@ -27,8 +25,8 @@ import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { PerpsPinButton } from '@dimensiondev/ui/PerpsPinButton';
-import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
 import {
@@ -407,17 +405,12 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
             {({ open, close }) => {
                 closeRef.current = close;
                 const marketIcon = (
-                    <TokenIcon
+                    <PerpsCoinIcon
                         aria-hidden
-                        className={cn(styles.marketIcon, 'mr-1 shrink-0')}
+                        className={cn(styles.marketIcon, 'mr-1')}
+                        coin={selectedCoin}
                         name={selectedCoinDisplayName}
-                        icon={resolvePerpsMarketIconUrl(selectedCoin)}
                         size={isMobile ? 32 : 28}
-                        style={{
-                            background: resolvePerpsMarketIconBackground(selectedCoin),
-                            borderRadius: '50%',
-                        }}
-                        disableBadge
                     />
                 );
                 const marketIconWithDescription =

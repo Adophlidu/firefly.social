@@ -2074,6 +2074,9 @@ importers:
       '@dimensiondev/markup':
         specifier: workspace:^
         version: link:../markup
+      '@dimensiondev/perps-core':
+        specifier: ^1.4.7
+        version: 1.4.7(@nktkas/hyperliquid@0.32.2(@typescript/typescript6@6.0.2))(bignumber.js@9.3.1)
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../utils

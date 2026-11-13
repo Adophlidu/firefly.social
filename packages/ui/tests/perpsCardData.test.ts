@@ -53,7 +53,6 @@ describe('parsePerpsMarket', () => {
             coin: 'BTC',
             name: 'BTC',
             dex: undefined,
-            icon: 'https://app.hyperliquid.xyz/coins/BTC.svg',
             maxLeverage: 40,
             markPriceUsd: 84000,
             volume24hUsd: 1_500_000_000,

@@ -6,7 +6,6 @@ import { memo } from 'react';
 const BTC_DATA: PerpsCardData = {
     coin: 'BTC',
     name: 'BTC',
-    icon: 'https://app.hyperliquid.xyz/coins/BTC.svg',
     maxLeverage: 40,
     markPriceUsd: 84_010,
     changePercent24h: 1.17,

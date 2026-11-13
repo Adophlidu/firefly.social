@@ -14,8 +14,6 @@ import {
     formatPerpsPrice,
     formatPerpsSize,
     formatPerpsUsd,
-    resolvePerpsMarketIconBackground,
-    resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import {
     perpsAccountQueryOptions,
@@ -28,6 +26,7 @@ import {
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
@@ -54,7 +53,6 @@ import { PerpsIntentButton } from '#/components/Perps/PerpsIntentButton.js';
 import { PositionCard, PositionMetric } from '#/components/Perps/PositionCard.js';
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
 import { UNDERLINE_TAB_ITEM_CLASS_NAME, UNDERLINE_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
-import { TokenIcon } from '#/components/TokenIcon.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { capturePerpsWalletEvent } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
@@ -121,17 +119,7 @@ const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order
     return (
         <article className="rounded-2xl bg-primaryBottom p-3 text-main">
             <div className="flex gap-3">
-                <TokenIcon
-                    size={36}
-                    disableBadge
-                    symbol={coinDisplayName}
-                    icon={resolvePerpsMarketIconUrl(order.coin)}
-                    style={{
-                        background: resolvePerpsMarketIconBackground(order.coin),
-                        borderRadius: '50%',
-                    }}
-                    className="shrink-0"
-                />
+                <PerpsCoinIcon coin={order.coin} name={coinDisplayName} size={36} />
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
                         <button

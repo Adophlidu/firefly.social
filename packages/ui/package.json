@@ -215,6 +215,7 @@
         "@dimensiondev/exception-tracker": "workspace:^",
         "@dimensiondev/hooks": "workspace:^",
         "@dimensiondev/markup": "workspace:^",
+        "@dimensiondev/perps-core": "^1.4.7",
         "@dimensiondev/utils": "workspace:^",
         "@dimensiondev/web3": "workspace:^",
         "@dimensiondev/workers-frame": "workspace:*",

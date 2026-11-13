@@ -28,7 +28,6 @@ export interface PerpsCardData {
     name: string;
     /** Builder dex, when the market isn't on the main dex. */
     dex?: string;
-    icon: string;
     maxLeverage?: number;
     markPriceUsd?: number;
     /** 24h price change, in percent. */
@@ -52,10 +51,6 @@ function toNumber(value: unknown): number | undefined {
         return Number.isFinite(parsed) ? parsed : undefined;
     }
     return undefined;
-}
-
-function perpsCoinIconUrl(coin: string): string {
-    return `https://app.hyperliquid.xyz/coins/${encodeURIComponent(coin)}.svg`;
 }
 
 /**
@@ -83,7 +78,6 @@ export function parsePerpsMarket(raw: unknown, coin: string, siteUrl: string): P
         coin,
         name: dex ? coin.slice(dex.length + 1) : coin,
         dex,
-        icon: perpsCoinIconUrl(coin),
         maxLeverage: toNumber(asset.maxLeverage),
         markPriceUsd,
         changePercent24h:

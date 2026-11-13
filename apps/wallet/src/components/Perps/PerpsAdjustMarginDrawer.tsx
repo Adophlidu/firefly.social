@@ -1,11 +1,7 @@
 import { calculateIsolatedLiquidationPrice } from '@dimensiondev/perps-core';
-import {
-    formatPerpsPrice,
-    formatPerpsUsd,
-    resolvePerpsMarketIconBackground,
-    resolvePerpsMarketIconUrl,
-} from '@dimensiondev/perps-core/utils';
+import { formatPerpsPrice, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { Trans } from '@lingui/react/macro';
 import type { MarginTableResponse } from '@nktkas/hyperliquid';
 import BigNumber from 'bignumber.js';
@@ -17,7 +13,6 @@ import {
 } from '#/components/Perps/adjustMarginInput.js';
 import { formatPerpsPriceUsd } from '#/components/Perps/formatPerpsPresentation.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
-import { TokenIcon } from '#/components/TokenIcon.js';
 import { Drawer, DrawerContent, DrawerTitle } from '#/components/ui/drawer.js';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#/components/ui/select.js';
 
@@ -115,15 +110,7 @@ export function PerpsAdjustMarginDrawer({
 
                 <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                        <TokenIcon
-                            size={30}
-                            symbol={coinDisplayName}
-                            icon={resolvePerpsMarketIconUrl(coin)}
-                            style={{
-                                background: resolvePerpsMarketIconBackground(coin),
-                                borderRadius: '50%',
-                            }}
-                        />
+                        <PerpsCoinIcon coin={coin} name={coinDisplayName} size={30} />
                         <span className="text-sm font-semibold leading-[14px]">
                             <Trans>Current Price</Trans>
                         </span>
