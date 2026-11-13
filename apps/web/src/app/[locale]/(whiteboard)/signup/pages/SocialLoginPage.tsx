@@ -123,7 +123,9 @@ export function SocialLoginPage({ busy, error, onRetry, onBack, onSignIn }: Soci
                             <Trans>Pick a way to sign in</Trans>
                         </h1>
                     </div>
-                    <div className="no-scrollbar mt-6 min-h-0 w-full flex-1 overflow-y-auto">
+                    {/* The bottom fade says there is more below (the scrollbar is hidden); pb-8 keeps the
+                        last row clear of it once scrolled to the end (#11829 SU1, SU2). */}
+                    <div className="no-scrollbar mt-6 min-h-0 w-full flex-1 overflow-y-auto pb-8 [mask-image:linear-gradient(to_bottom,black_calc(100%-32px),transparent)]">
                         <QrLoginTabs />
 
                         <div className="mt-6 space-y-3">

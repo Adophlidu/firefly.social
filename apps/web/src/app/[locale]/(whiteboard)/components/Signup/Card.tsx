@@ -7,8 +7,12 @@ export function Card({ className, children }: CardProps) {
     return (
         <div
             className={cn(
-                // phones: a real height (the 544/680 ratio would clip the content at 90vw)
-                'relative h-[78dvh] max-h-[90%] w-[90vw] md:aspect-[544/680] md:h-[680px] md:w-[544px]',
+                // phones: a real height (the 544/680 ratio would clip the content at 90vw), using the
+                // screen below the logo so the sign-in options fit on an iPhone SE (#11829 SU1)
+                'relative h-[max(78dvh,calc(100dvh-128px))] max-h-[90%] w-[90vw] md:aspect-[544/680] md:h-[680px] md:w-[544px]',
+                // short screens (landscape phones hit md by width): nearly full height, narrow enough
+                // to clear the logo in the corner (SU2)
+                '[@media(max-height:500px)]:!aspect-auto [@media(max-height:500px)]:!h-[calc(100dvh-24px)] [@media(max-height:500px)]:!max-h-none [@media(max-height:500px)]:!w-[min(90vw,440px)]',
                 className,
             )}
         >

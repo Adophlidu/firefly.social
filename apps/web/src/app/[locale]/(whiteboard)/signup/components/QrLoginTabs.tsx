@@ -60,8 +60,14 @@ export const QrLoginTabs = memo(function QrLoginTabs() {
                     <Trans>Scan QR code by Orb app to access your account</Trans>
                 )}
             </p>
-            {/* fixed to the Firefly layout (code + pair code line) so switching tabs does not move the rows below */}
-            <div className="flex h-[180px] w-full flex-col items-center justify-center gap-3 text-center text-xs text-[#6b6b6b]">
+            {/* fixed to the Firefly layout (code + pair code line) so switching tabs does not move the rows below;
+                phones show the open-app button instead of a code, which needs far less room (#11829 SU1) */}
+            <div
+                className={cn(
+                    'flex w-full flex-col items-center justify-center gap-3 text-center text-xs text-[#6b6b6b]',
+                    isMobile ? 'h-24' : 'h-[180px]',
+                )}
+            >
                 {tab === 'firefly' ? (
                     <FireflyAppQrLogin
                         size={QR_SIZE}
