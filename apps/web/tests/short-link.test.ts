@@ -16,6 +16,7 @@ const LINKS = [
     `https://firefly.social/post/bsky/${BSKY_URI}`,
     'https://firefly.social/profile/farcaster/13432',
     'https://firefly.social/profile/x/1859216517077843968',
+    'https://firefly.social/profile/firefly/1269546369?sid=1269546369',
     'https://firefly.social/profile/lens/lens%2Ffireflyapp?sid=2296550846',
     'https://firefly.social/profile/lens/smol_____0xjavi_3?namespace=0x472E74CC4b59D48Dc2798f390D4aB8e15F4fccCa&sid=2296550846',
     'https://firefly.social/article/9f8c1e2d-1234-4a5b-8c3d-abcdef123456',
@@ -134,6 +135,17 @@ describe('parseLink', () => {
             source: 'x',
             id: '123',
         });
+    });
+
+    it('parses /profile/firefly/:uid for numeric uids only', () => {
+        expect(parseLink('https://firefly.social/profile/firefly/1269546369')).toEqual({
+            kind: 'profile',
+            source: 'firefly',
+            id: '1269546369',
+        });
+        expect(parseLink('https://firefly.social/profile/firefly/abc')).toBeNull();
+        expect(parseLink('https://firefly.social/profile/firefly/0123')).toBeNull();
+        expect(parseLink('https://firefly.social/profile/firefly/1269546369/posts')).toBeNull();
     });
 
     it('rejects sources outside the whitelist', () => {

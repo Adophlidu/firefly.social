@@ -26,6 +26,9 @@ export type ShortLinkKind =
 export const SHORT_LINK_SOURCES = ['farcaster', 'lens', 'twitter', 'x', 'bsky'] as const;
 export type ShortLinkSource = (typeof SHORT_LINK_SOURCES)[number];
 
+// A Firefly account profile (`/profile/firefly/:uid`): profile kind only, and the id is a numeric uid.
+export const SHORT_LINK_FIREFLY_PROFILE_SOURCE = 'firefly';
+
 // Clubs only exist on Lens/Farcaster/Bluesky today — narrower than SHORT_LINK_SOURCES (no Twitter).
 export const SHORT_LINK_CLUB_SOURCES = ['farcaster', 'lens', 'bsky'] as const;
 export type ShortLinkClubSource = (typeof SHORT_LINK_CLUB_SOURCES)[number];
@@ -101,6 +104,7 @@ function isValidId(id: string): boolean {
  * Matches a pathname against every supported kind's route shape:
  * - `/post/:source/:id`, `/profile/:source/:id`, `/club/:source/:id` — source
  *   is a social platform (club is narrower: no Twitter)
+ * - `/profile/firefly/:uid` — a Firefly account profile; uid is numeric
  * - `/article/:id` — no source segment
  * - `/perpetuals/:coin` — kind `perps`, no source segment; coin is a single
  *   opaque raw market id segment (e.g. `BTC`, `xyz%3ATSLA`)
@@ -149,6 +153,15 @@ function matchPathname(pathname: string): Omit<ShortLinkIdentity, 'sid' | 'multi
 
     if ((first === 'post' || first === 'profile') && SOCIAL_SOURCES.has(second) && isValidId(third)) {
         return { kind: first, source: second, id: third };
+    }
+
+    if (
+        first === 'profile' &&
+        second === SHORT_LINK_FIREFLY_PROFILE_SOURCE &&
+        POSITIVE_INT_PATTERN.test(third) &&
+        third.length <= MAX_POSITIVE_INT_LENGTH
+    ) {
+        return { kind: 'profile', source: second, id: third };
     }
 
     if (first === 'club' && CLUB_SOURCES.has(second) && isValidId(third)) {
