@@ -47,3 +47,28 @@ export function createEntityHoverSession() {
 }
 
 export const entityHoverSession = createEntityHoverSession();
+
+interface ScrollNode {
+    parentElement: ScrollNode | null;
+    scrollTop: number;
+    scrollHeight: number;
+    clientHeight: number;
+}
+
+/** Whether a wheel over `target` would scroll something inside `boundary` (the card) rather than the page. */
+export function wheelScrollsInside<T extends ScrollNode>(
+    target: T | null,
+    boundary: T,
+    deltaY: number,
+    getOverflowY: (node: T) => string,
+): boolean {
+    if (!deltaY) return false;
+    for (let node: T | null = target; node && node !== boundary; node = node.parentElement as T | null) {
+        if (node.scrollHeight <= node.clientHeight) continue;
+        const overflowY = getOverflowY(node);
+        if (overflowY !== 'auto' && overflowY !== 'scroll') continue;
+        const canScroll = deltaY > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0;
+        if (canScroll) return true;
+    }
+    return false;
+}

@@ -9,12 +9,12 @@ import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import TippyComponent, { type TippyProps } from '@tippyjs/react';
 import { type ForwardRefExoticComponent, memo } from 'react';
 
-import { entityHoverDelays, entityHoverSession } from '#/entityHover.js';
+import { entityHoverDelays, entityHoverSession, wheelScrollsInside } from '#/entityHover.js';
 
 const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>;
 const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
 
-const scrollHiders = new WeakMap<object, () => void>();
+const cleanups = new WeakMap<object, () => void>();
 
 /** Opaque surface for a CardSurface-based card shown in a hover card: its own bg-lightBg is translucent in dark mode and its border-line is too faint without a shadow. */
 export const ENTITY_HOVER_CARD_CLASS = 'border-secondaryLine bg-primaryBottom my-0';
@@ -65,16 +65,34 @@ export const EntityHoverCard = memo(function EntityHoverCard({
                 instance.props.delay = entityHoverDelays(entityHoverSession.isWarm(Date.now()));
             }}
             onShow={(instance) => {
-                const hide = () => instance.hide();
-                scrollHiders.set(instance, hide);
-                document.addEventListener('scroll', hide, true);
+                // Re-showing during the hide animation fires onShow without onHidden in between.
+                cleanups.get(instance)?.();
+                const { popper } = instance;
+                // Page scroll moves the trigger away, so close; a list scrolling inside the card does not.
+                const onScroll = (event: Event) => {
+                    if (event.target instanceof Node && popper.contains(event.target)) return;
+                    instance.hide();
+                };
+                // While the pointer is on the card the wheel belongs to it and never scrolls the page.
+                const onWheel = (event: WheelEvent) => {
+                    if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+                    const target = event.target instanceof HTMLElement ? event.target : null;
+                    if (!wheelScrollsInside(target, popper, event.deltaY, (node) => getComputedStyle(node).overflowY)) {
+                        event.preventDefault();
+                    }
+                };
+                document.addEventListener('scroll', onScroll, true);
+                popper.addEventListener('wheel', onWheel, { passive: false });
+                cleanups.set(instance, () => {
+                    document.removeEventListener('scroll', onScroll, true);
+                    popper.removeEventListener('wheel', onWheel);
+                });
                 entityHoverSession.show(instance);
                 onShow?.(instance);
             }}
             onHidden={(instance) => {
-                const hide = scrollHiders.get(instance);
-                if (hide) document.removeEventListener('scroll', hide, true);
-                scrollHiders.delete(instance);
+                cleanups.get(instance)?.();
+                cleanups.delete(instance);
                 entityHoverSession.hide(instance, Date.now());
                 onHidden?.(instance);
             }}

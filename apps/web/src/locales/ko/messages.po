@@ -3656,6 +3656,9 @@ msgstr "{endLabel} 종료"
 msgid "Unlock Access"
 msgstr "액세스 잠금 해제"
 
+msgid "Security risks"
+msgstr "보안 위험"
+
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"
 msgid_plural "# days left"

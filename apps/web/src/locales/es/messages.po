@@ -3675,6 +3675,9 @@ msgstr "Finaliza {endLabel}"
 msgid "Unlock Access"
 msgstr "Desbloquear acceso"
 
+msgid "Security risks"
+msgstr "Riesgos de seguridad"
+
 #. js-lingui:icu=%7Bdays%2C+plural%2C+one+%7B%23+day+left%7D+other+%7B%23+days+left%7D%7D&pluralize_on=days
 msgid "# day left"
 msgid_plural "# days left"

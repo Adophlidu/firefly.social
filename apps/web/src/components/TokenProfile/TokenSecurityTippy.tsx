@@ -1,40 +1,32 @@
 import { EntityHoverCard } from '@dimensiondev/ui/EntityHoverCard';
-import { first, groupBy } from 'lodash-es';
 import type { ReactElement } from 'react';
 
-import { RiskCard } from '#/components/TokenProfile/RiskCard.js';
+import { getSecurityMessages, TokenSecurityDetails } from '#/components/TokenProfile/TokenSecurityDetails.js';
 import type { AddressSecurity, SecurityMessageLevel, TokenContractSecurity } from '#/providers/types/Security.js';
 
 interface Props {
     level: SecurityMessageLevel | SecurityMessageLevel[];
     security: TokenContractSecurity | AddressSecurity;
     children: ReactElement<any>;
-    interactive?: boolean;
 }
 
-export function TokenSecurityTippy({ children, level, security, interactive }: Props) {
-    const { message_list } = security;
+export function TokenSecurityTippy({ children, level, security }: Props) {
     const levels = Array.isArray(level) ? level : [level];
-
-    const matched = message_list?.filter((rule) => levels.includes(rule.level) && rule.condition(security));
-
-    if (!matched?.length) return children;
-    const theFirst = first(matched)!;
-    const groups = groupBy(matched, 'level');
+    if (!getSecurityMessages(security, levels).length) return children;
 
     const content =
         levels.length > 1 ? (
-            <div className="flex flex-col gap-2 rounded-lg border border-line bg-primaryBottom p-4">
-                {Object.entries(groups).map(([level, group]) => {
-                    return <RiskCard key={level} level={group[0].level} security={security} messages={group} />;
-                })}
-            </div>
+            <TokenSecurityDetails
+                security={security}
+                levels={levels}
+                className="rounded-lg border border-line bg-primaryBottom p-4"
+            />
         ) : (
-            <RiskCard level={theFirst.level} security={security} messages={matched} />
+            <TokenSecurityDetails security={security} levels={levels} />
         );
 
     return (
-        <EntityHoverCard maxWidth={350} className="!max-w-none" content={content} interactive={interactive ?? true}>
+        <EntityHoverCard maxWidth={350} className="!max-w-none" content={content}>
             {children}
         </EntityHoverCard>
     );

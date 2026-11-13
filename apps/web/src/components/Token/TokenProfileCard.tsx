@@ -3,6 +3,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { Badge } from '@dimensiondev/ui/Badge';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
@@ -18,11 +19,12 @@ import { useQuery } from '@tanstack/react-query';
 import { isNumber, uniq } from 'lodash-es';
 import { type HTMLProps, memo, useMemo, useState } from 'react';
 
-import { SecurityBadge } from '#/components/EmbedCards/TokenSecurityBadge.js';
+import { getSecurityBadgeLevels, SecurityBadgeIcon } from '#/components/EmbedCards/TokenSecurityBadge.js';
 import { Link } from '#/components/Link.js';
 import { SimplePriceChart } from '#/components/PriceChart/SimplePriceChart.js';
 import { TokenSwitcher } from '#/components/Token/TokenSwitcher.js';
 import { SwapButton } from '#/components/TokenProfile/SwapButton.js';
+import { TokenSecurityDetails } from '#/components/TokenProfile/TokenSecurityDetails.js';
 import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';
 import { useCoinPrice24hStats } from '#/hooks/useCoinPriceStats.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
@@ -81,6 +83,7 @@ interface Props extends HTMLProps<HTMLDivElement> {
 
 export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, children, ...rest }) {
     const [openSwitcher, setOpenSwitcher] = useState(false);
+    const [showRisks, setShowRisks] = useState(false);
     const { data: tokenInfos = EMPTY_LIST, isLoading } = useQuery({
         queryKey: ['search-token', symbol],
         queryFn: () => searchTokenInfos(symbol),
@@ -129,6 +132,7 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
     } = useCoinPrice24hStats(coingeckoCoinId || token?.id, chainId, address);
 
     const { data: tokenSecurity } = useTokenSecurity(chainId, address);
+    const securityLevels = tokenSecurity ? getSecurityBadgeLevels(tokenSecurity) : EMPTY_LIST;
 
     if (isLoading) return <TokenProfileCardSkeleton {...rest} />;
 
@@ -193,7 +197,16 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                         >
                             {selectedToken.symbol}
                         </Link>
-                        {tokenSecurity ? <SecurityBadge security={tokenSecurity} interactive={false} /> : null}
+                        {securityLevels.length ? (
+                            <ClickableButton
+                                className="flex items-center"
+                                aria-label={t`Security risks`}
+                                aria-expanded={showRisks}
+                                onClick={() => setShowRisks((x) => !x)}
+                            >
+                                <SecurityBadgeIcon levels={securityLevels} />
+                            </ClickableButton>
+                        ) : null}
                     </div>
                     {chainCount === 1 ? (
                         <div className="flex items-center gap-1 leading-4">
@@ -216,6 +229,15 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                     </div>
                 ) : null}
             </div>
+            {showRisks && tokenSecurity ? (
+                // Opened from the badge in place of a nested tooltip, so the card stays the only hover surface.
+                <TokenSecurityDetails
+                    security={tokenSecurity}
+                    levels={securityLevels}
+                    className="max-h-60 overflow-y-auto overscroll-contain"
+                    cardClassName="w-full min-w-0 max-w-none"
+                />
+            ) : null}
             <div className="flex items-center">
                 <div className="flex items-center gap-1 leading-[22px]">
                     <Trans>

@@ -6,6 +6,7 @@ import {
     ENTITY_HOVER_SHOW_DELAY,
     ENTITY_HOVER_WARM_MS,
     entityHoverDelays,
+    wheelScrollsInside,
 } from '#/entityHover.js';
 
 describe('entityHoverDelays', () => {
@@ -60,5 +61,53 @@ describe('createEntityHoverSession', () => {
         const session = createEntityHoverSession();
         session.hide({ hide: vi.fn() }, 0);
         expect(session.isWarm(0)).toBe(false);
+    });
+});
+
+describe('wheelScrollsInside', () => {
+    interface FakeNode {
+        parentElement: FakeNode | null;
+        scrollTop: number;
+        scrollHeight: number;
+        clientHeight: number;
+        overflowY: string;
+    }
+    const node = (parentElement: FakeNode | null, rest: Partial<FakeNode> = {}): FakeNode => ({
+        parentElement,
+        scrollTop: 0,
+        scrollHeight: 100,
+        clientHeight: 100,
+        overflowY: 'visible',
+        ...rest,
+    });
+    const overflow = (n: FakeNode) => n.overflowY;
+
+    it('reports nothing to scroll when no element inside the card overflows', () => {
+        const card = node(null);
+        const target = node(node(card));
+        expect(wheelScrollsInside(target, card, 10, overflow)).toBe(false);
+    });
+
+    it('keeps the wheel inside a scrollable list that still has room', () => {
+        const card = node(null);
+        const list = node(card, { scrollHeight: 300, overflowY: 'auto' });
+        const target = node(list);
+        expect(wheelScrollsInside(target, card, 10, overflow)).toBe(true);
+        expect(wheelScrollsInside(target, card, -10, overflow)).toBe(false);
+        list.scrollTop = 200;
+        expect(wheelScrollsInside(target, card, 10, overflow)).toBe(false);
+        expect(wheelScrollsInside(target, card, -10, overflow)).toBe(true);
+    });
+
+    it('ignores overflowing elements that clip instead of scroll', () => {
+        const card = node(null);
+        const clipped = node(card, { scrollHeight: 300, overflowY: 'hidden' });
+        expect(wheelScrollsInside(clipped, card, 10, overflow)).toBe(false);
+    });
+
+    it('does not look past the card', () => {
+        const page = node(null, { scrollHeight: 3000, overflowY: 'auto' });
+        const card = node(page);
+        expect(wheelScrollsInside(card, card, 10, overflow)).toBe(false);
     });
 });
