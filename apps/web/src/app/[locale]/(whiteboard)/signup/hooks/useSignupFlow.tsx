@@ -67,16 +67,23 @@ function parseStep(value: string | null): SignupStep {
         : SignupStep.Welcome;
 }
 
-function writeStep(step: SignupStep) {
+function writeStep(step: SignupStep, mode: 'replace' | 'push' = 'replace') {
     const url = new URL(location.href);
     url.searchParams.set(SIGNUP_STEP_PARAM, step);
     // the open "More social options" list belongs to the sign-in step only
     if (step !== SignupStep.LoginSocialPlatform) url.searchParams.delete(SIGNUP_MORE_SOCIAL_PARAM);
     // The native History API is what Next.js syncs useSearchParams with; unlike router.replace
-    // it does not fetch the page again for a step change, and replace keeps the wizard out of
-    // the browser history: the in-page arrows are the way back.
-    history.replaceState(null, '', url);
+    // it does not fetch the page again for a step change. Steps replace each other so the wizard
+    // stays out of the browser history, except welcome -> sign-in (see goTo).
+    if (mode === 'push') history.pushState(null, '', url);
+    else history.replaceState(null, '', url);
 }
+
+/**
+ * Whether the sign-in step was pushed on top of the welcome step in this page load, so the
+ * in-page back arrow can pop it instead of stacking a second welcome entry (#11829 SU11).
+ */
+let signInPushedFromWelcome = false;
 
 function snapshotAccounts() {
     return {
@@ -137,12 +144,37 @@ export function useSignupFlow() {
                   : SignupStep.Welcome
               : requestedStep;
 
-    // Keep the URL honest when a guard rewrote the requested step.
+    // Keep the URL honest when a guard rewrote the requested step, or the URL named no valid step
+    // (`?step=bogus` shows the welcome step, so the URL says so; #11829 SU11).
+    const rawStep = searchParams.get(SIGNUP_STEP_PARAM);
     useEffect(() => {
-        if (step !== requestedStep) writeStep(step);
-    }, [step, requestedStep]);
+        if (step !== requestedStep || (rawStep !== null && rawStep !== step)) writeStep(step);
+    }, [step, requestedStep, rawStep]);
+
+    // A browser back (or swipe) from sign-in lands on welcome, which pops our pushed entry.
+    useEffect(() => {
+        const onPopState = () => {
+            signInPushedFromWelcome = false;
+        };
+        window.addEventListener('popstate', onPopState);
+        return () => window.removeEventListener('popstate', onPopState);
+    }, []);
 
     const goTo = useCallback((next: SignupStep) => {
+        // Welcome -> sign-in is the one step change that enters the browser history, so the phone's
+        // back gesture returns to welcome instead of leaving the flow (#11829 SU11).
+        const currentStep = parseStep(new URL(location.href).searchParams.get(SIGNUP_STEP_PARAM));
+        if (currentStep === SignupStep.Welcome && next === SignupStep.LoginSocialPlatform) {
+            writeStep(next, 'push');
+            signInPushedFromWelcome = true;
+            return;
+        }
+        if (next === SignupStep.Welcome && signInPushedFromWelcome) {
+            // the in-page arrow does what the browser back does: pop the pushed entry
+            signInPushedFromWelcome = false;
+            history.back();
+            return;
+        }
         writeStep(next);
         // warm up the success-step music while the user fills the form,
         // so preload="none" doesn't delay playback on slow connections
