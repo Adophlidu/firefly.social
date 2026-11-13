@@ -1520,6 +1520,9 @@ msgstr "決議済み"
 msgid "24H"
 msgstr "24時間"
 
+msgid "This conversation has ended and can't take new messages. Start a new chat to continue."
+msgstr "この会話は終了しているため、新しいメッセージを送信できません。続けるには新しいチャットを開始してください。"
+
 msgid "PnL"
 msgstr "損益"
 

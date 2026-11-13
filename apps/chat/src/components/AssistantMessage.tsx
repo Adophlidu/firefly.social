@@ -6,7 +6,6 @@ import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensionde
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { parseSandboxPreviewPayload } from '@dimensiondev/ui/sandboxPreview';
 import type { StreamFailure } from '@dimensiondev/ui/turnActivity';
-import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
 import { MarkdownLink } from '#/components/MarkdownLink.js';
@@ -18,10 +17,11 @@ import { collectSandboxPreviews, latestSandboxPreview } from '#/lib/sandboxPrevi
 import { collectSavedArtifacts } from '#/lib/savedArtifacts.js';
 
 interface AssistantMessageProps {
-    message: EveMessage;
-    events?: readonly MessageStreamEvent[];
+    message: ChatMessage;
+    /** Tool and reasoning timing for the activity rows; see `toActivityEvents`. */
+    events?: readonly ChatStreamEvent[];
     /** Thread messages, used to diff a write against the previous version of the file. */
-    thread?: readonly EveMessage[];
+    thread?: readonly ChatMessage[];
     /** True when this is the latest message, so unanswered HITL cards can still collect a reply. */
     interactive: boolean;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
@@ -176,9 +176,9 @@ export const AssistantMessage = memo(function AssistantMessage({
 
     return (
         <UiAssistantMessage
-            message={message as ChatMessage}
-            events={events as readonly ChatStreamEvent[] | undefined}
-            thread={thread as readonly ChatMessage[] | undefined}
+            message={message}
+            events={events}
+            thread={thread}
             interactive={interactive}
             onRespond={onRespond}
             onShare={onShare}

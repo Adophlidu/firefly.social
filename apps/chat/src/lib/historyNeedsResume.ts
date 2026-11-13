@@ -1,53 +1,33 @@
-import { isCurrentTurnBoundaryEvent, type MessageStreamEvent } from 'eve/client';
+import type { SessionStreamEvent } from 'eve/client';
+import { idle, openInteractions } from 'eve/events';
 
 import type { ChatSessionHistory } from '#/lib/api.js';
-
-const TURN_END = new Set(['turn.completed', 'turn.failed', 'turn.cancelled']);
+import { foldHistory } from '#/lib/sessionEvents.js';
 
 /**
- * Whether a loaded history ends inside a turn that eve has to follow.
+ * Whether a loaded history ends with work eve has to follow: a running turn,
+ * a message admitted but not yet taken in, a running `/compact` or `/clear`
+ * (eve's `idle()` is false for each), or a sign-in whose callback resumes the
+ * turn by itself. Mounted without a resume, the store would read busy with no
+ * stream open, and the composer would stay locked.
  *
- * eve 0.80 resumes from the saved cursor only when it holds exactly
- * `streamIndex` events; dropped turns make it replay the whole durable
- * stream from 0, and sends wait until that replay ends. A settled history
- * needs no resume: the next send streams from `streamIndex`.
+ * A turn paused on an approval or a question counts as idle and needs no live
+ * stream: its cards are in the history, and answering opens the stream from
+ * the saved cursor. A settled history needs no resume either: the next send
+ * streams from where the history ends.
  */
-function scanTurnLifecycle(events: readonly MessageStreamEvent[]) {
-    let lastTurnStart = -1;
-    let lastLifecycle: MessageStreamEvent | undefined;
-    events.forEach((event, index) => {
-        if (event.type === 'turn.started') {
-            lastTurnStart = index;
-            lastLifecycle = event;
-        } else if (TURN_END.has(event.type) || isCurrentTurnBoundaryEvent(event)) {
-            lastLifecycle = event;
-        }
-    });
-    return { lastTurnStart, lastLifecycle };
-}
-
-export function historyNeedsResume(events: readonly MessageStreamEvent[]): boolean {
-    const { lastTurnStart, lastLifecycle } = scanTurnLifecycle(events);
-    if (lastLifecycle?.type === 'turn.started') return true;
-
-    // A sign-in still waiting on its callback can continue the turn after it settles.
-    const pendingSignIns = new Set<string>();
-    for (const event of events.slice(Math.max(lastTurnStart, 0))) {
-        const name = (event.data as { name?: unknown }).name;
-        if (typeof name !== 'string') continue;
-        if (event.type === 'authorization.required') pendingSignIns.add(name);
-        else if (event.type === 'authorization.completed') pendingSignIns.delete(name);
-    }
-    return pendingSignIns.size > 0;
+export function historyNeedsResume(events: readonly SessionStreamEvent[]): boolean {
+    const view = foldHistory(events);
+    return !idle(view) || openInteractions(view, { kind: 'sign-in' }).length > 0;
 }
 
 /**
- * A cached history that ends inside a running turn. Only settled turns are
+ * A cached history that ends inside unfinished work. Only settled turns are
  * cached now, so such an entry was written from a live cursor by the reverted
  * mid-turn cache (#11585); resuming from it never ends.
  */
 export function isOpenTurnHistory(history: ChatSessionHistory): boolean {
-    return scanTurnLifecycle(history.events).lastLifecycle?.type === 'turn.started';
+    return !idle(foldHistory(history.events));
 }
 
 // Threads this tab closed while a turn was in flight. Their cached history

@@ -1,22 +1,19 @@
-import type { EveMessage, MessageStreamEvent } from 'eve/client';
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 
 const COMPACT_COMMAND_ID_PREFIX = 'command:compact:';
 
-type CompactionCompletedEvent = Extract<MessageStreamEvent, { type: 'compaction.completed' }>;
-
-/** Keyed by the event like eve's message ids, so a replay projects the same row. */
-export function compactCommandMessageId(event: CompactionCompletedEvent): string {
-    const eventId = event.meta.id ?? `${event.data.turnId}:${event.data.sequence}`;
-    return `${COMPACT_COMMAND_ID_PREFIX}${eventId}`;
+/** Keyed by the compaction's `changeId` (its `context.settled`), so a replay projects the same row. */
+export function compactCommandMessageId(changeId: string): string {
+    return `${COMPACT_COMMAND_ID_PREFIX}${changeId}`;
 }
 
-/** Stands in until `compaction.completed` reaches the open stream (or a reload). */
+/** Stands in until the compaction's `context.settled` reaches the open stream (or a reload). */
 export function localCompactCommandMessageId(): string {
     return `${COMPACT_COMMAND_ID_PREFIX}local:${Date.now()}`;
 }
 
 /** The `/compact` the person ran, shown as a user turn that keeps the thread above it. */
-export function createCompactCommandMessage(id: string, status?: 'complete'): EveMessage {
+export function createCompactCommandMessage(id: string, status?: 'complete'): ChatMessage {
     return {
         id,
         role: 'user',
@@ -25,6 +22,6 @@ export function createCompactCommandMessage(id: string, status?: 'complete'): Ev
     };
 }
 
-export function isCompactCommandMessage(message: EveMessage): boolean {
+export function isCompactCommandMessage(message: ChatMessage): boolean {
     return message.id.startsWith(COMPACT_COMMAND_ID_PREFIX);
 }

@@ -1,4 +1,4 @@
-import type { EveMessage, MessageStreamEvent } from 'eve/client';
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -10,20 +10,9 @@ import {
 } from '#/lib/clearCommand.js';
 import { createCompactCommandMessage } from '#/lib/compactCommand.js';
 
-type ContextClearedEvent = Extract<MessageStreamEvent, { type: 'context.cleared' }>;
-
-function cleared(id: string | undefined): ContextClearedEvent {
-    return {
-        type: 'context.cleared',
-        data: { sequence: 4, sessionId: 's1', turnId: 't3' },
-        meta: { at: '2026-10-05T03:41:00.000Z', id },
-    } as ContextClearedEvent;
-}
-
 describe('clearCommand', () => {
-    it('derives a stable id from the event, falling back to turn and sequence', () => {
-        expect(clearCommandMessageId(cleared('evt-9'))).toBe('command:clear:evt-9');
-        expect(clearCommandMessageId(cleared(undefined))).toBe('command:clear:t3:4');
+    it("derives a stable id from the clear's change id", () => {
+        expect(clearCommandMessageId('chg-9')).toBe('command:clear:chg-9');
     });
 
     it('builds a /clear user row that is recognised as the command', () => {
@@ -37,8 +26,8 @@ describe('clearCommand', () => {
 
     describe('resolveThinkingPlacementAfterClear', () => {
         const clear = createClearCommandMessage('command:clear:evt-1', 'complete');
-        const user: EveMessage = { id: 'evt-2:user', role: 'user', parts: [{ type: 'text', text: 'hi' }] };
-        const streaming: EveMessage = {
+        const user: ChatMessage = { id: 'evt-2:user', role: 'user', parts: [{ type: 'text', text: 'hi' }] };
+        const streaming: ChatMessage = {
             id: 't4:assistant',
             role: 'assistant',
             metadata: { status: 'streaming' },
@@ -61,13 +50,13 @@ describe('clearCommand', () => {
 
         it('pins the indicator under a trailing /compact until the next send has a row', () => {
             const compact = createCompactCommandMessage('command:compact:evt-9', 'complete');
-            const settled: EveMessage = {
+            const settled: ChatMessage = {
                 id: 't1:assistant',
                 role: 'assistant',
                 metadata: { status: 'complete' },
                 parts: [{ type: 'text', text: 'Hello', state: 'done' }],
             };
-            const followup: EveMessage = { id: 'evt-3:user', role: 'user', parts: [{ type: 'text', text: 'next' }] };
+            const followup: ChatMessage = { id: 'evt-3:user', role: 'user', parts: [{ type: 'text', text: 'next' }] };
 
             expect(resolveThinkingPlacementAfterClear('submitted', [user, settled, compact])?.afterIndex).toBe(2);
             expect(

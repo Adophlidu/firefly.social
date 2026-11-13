@@ -1,7 +1,7 @@
+import type { ChatMessage, ChatMessagePart } from '@dimensiondev/ui/chatToolTypes';
 import { formatLocalTime } from '@dimensiondev/ui/formatLocalTime';
-import type { EveMessage, EveMessagePart } from 'eve/client';
 
-type TextPart = Extract<EveMessagePart, { type: 'text' }>;
+type TextPart = Extract<ChatMessagePart, { type: 'text' }>;
 
 const MAX_SUMMARY_LENGTH = 140;
 
@@ -102,7 +102,7 @@ function resolveInlineTags(text: string, locale: string): string {
  * length. Returns '' when the turn produced no text (e.g. tool-only output),
  * so callers can skip notifying.
  */
-export function extractAssistantSummary(message: EveMessage | undefined, locale: string): string {
+export function extractAssistantSummary(message: ChatMessage | undefined, locale: string): string {
     if (!message || message.role !== 'assistant') return '';
 
     const text = message.parts

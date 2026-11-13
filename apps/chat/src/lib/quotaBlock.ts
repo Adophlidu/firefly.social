@@ -19,10 +19,10 @@ function isQuotaBlock(code: string | undefined): code is QuotaBlock {
     return !!code && Object.values<string>(QuotaBlock).includes(code);
 }
 
-/** The quota block a failed request or turn reports, if any. A `turn.failed` carries its code as the error name. */
+/** The quota block a failed request or turn reports, if any. A failed turn carries its code as the error name. */
 export function resolveQuotaBlock(error: Error | undefined): QuotaBlock | null {
     if (!error) return null;
-    if (error instanceof ClientError) {
+    if (ClientError.is(error)) {
         return isQuotaBlock(error.code) && STATUS_BY_BLOCK[error.code] === error.status ? error.code : null;
     }
     return isQuotaBlock(error.name) ? error.name : null;

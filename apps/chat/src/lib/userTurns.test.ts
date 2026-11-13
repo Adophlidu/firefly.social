@@ -1,10 +1,10 @@
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { composeUserMessageText } from '@dimensiondev/ui/userClientTools';
-import type { EveMessage } from 'eve/client';
 import { describe, expect, it } from 'vitest';
 
 import { getUserTurns, resolveActiveTurnIndex, shouldShowQuickNav, userMessageElementId } from '#/lib/userTurns.js';
 
-function message(id: string, role: EveMessage['role'], text: string): EveMessage {
+function message(id: string, role: ChatMessage['role'], text: string): ChatMessage {
     return {
         id,
         role,

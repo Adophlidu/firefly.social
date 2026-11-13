@@ -1,8 +1,10 @@
+import { ClientError } from 'eve/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { EVE_HOST } from '#/constants.js';
 import {
     ApiError,
+    clearSession,
     compactSession,
     createShare,
     fetchFollowupSuggestions,
@@ -13,6 +15,7 @@ import {
     ShareNotFoundError,
 } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
+import { isSessionEndedError } from '#/lib/sessionEnded.js';
 
 vi.mock('#/lib/auth.js', () => ({
     getAuthHeaders: vi.fn(async () => ({ Authorization: 'Bearer t' })),
@@ -43,10 +46,27 @@ describe('session controls', () => {
     it('throws when the control route is not successful', async () => {
         vi.stubGlobal(
             'fetch',
-            vi.fn(async () => ({ ok: false, status: 403 })),
+            vi.fn(async () => new Response('', { status: 403 })),
         );
 
-        await expect(compactSession('wrun_abc')).rejects.toThrow('Compact failed (403)');
+        await expect(compactSession('wrun_abc')).rejects.toThrow('Server returned 403.');
+    });
+
+    it("carries the server's code, so an ended session is recognised", async () => {
+        const body = JSON.stringify({
+            ok: false,
+            code: 'session_not_active',
+            error: 'The session is no longer active.',
+        });
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => new Response(body, { status: 409, headers: { 'content-type': 'application/json' } })),
+        );
+
+        const error = await clearSession('wrun_abc').catch((caught: unknown) => caught);
+        expect(ClientError.is(error)).toBe(true);
+        expect(error).toMatchObject({ status: 409, code: 'session_not_active' });
+        expect(isSessionEndedError(error)).toBe(true);
     });
 });
 

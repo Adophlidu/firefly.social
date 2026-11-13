@@ -1,5 +1,5 @@
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
-import type { MessageStreamEvent } from 'eve/client';
+import { ClientError, type SessionStreamEvent } from 'eve/client';
 
 import { EVE_HOST } from '#/constants.js';
 import { getAuthHeaders } from '#/lib/auth.js';
@@ -22,14 +22,16 @@ export interface ChatSessionRow {
 
 export interface ChatSessionHistory {
     readonly session: ChatSessionRow;
-    readonly events: readonly MessageStreamEvent[];
+    /** The durable stream as eve 1.0 (stream v27) reads it, each event with its `meta.position`. */
+    readonly events: readonly SessionStreamEvent[];
     /** Rating per assistant turn id. Optional until every agent deploy serves it. */
     readonly feedback?: Readonly<Record<string, MessageFeedback>>;
     /** Dislike comments keyed by turn id. Only turns that have one. */
     readonly feedbackComments?: Readonly<Record<string, string>>;
     /**
-     * The stream cursor to resume from. Merged deltas and superseded turns make
-     * it larger than `events.length`. Optional until every agent deploy serves it.
+     * The durable tail of the stream. eve 1.0 resumes from the lines `events`
+     * cover (their `meta.position`), not from this; it only tells which of two
+     * histories reaches further. Optional until every agent deploy serves it.
      */
     readonly streamIndex?: number;
 }
@@ -208,8 +210,8 @@ type SessionControl = 'clear' | 'compact';
  * by the durable session id, not under `/api/*`, so they do not use the
  * `{ ok: true, ... }` envelope the read-model routes do. Both `accepted` and
  * `no_active_session` come back as success; the result lands on the open
- * event stream (`context.cleared` / `compaction.completed`, then
- * `session.waiting`).
+ * event stream as a context change (`context.started`, then
+ * `context.settled` with `kind: "clear"` or `"compaction"`).
  */
 async function postSessionControl(action: SessionControl, sessionId: string): Promise<void> {
     const headers = await getAuthHeaders();
@@ -217,10 +219,8 @@ async function postSessionControl(action: SessionControl, sessionId: string): Pr
         method: 'POST',
         headers,
     });
-    if (!response.ok) {
-        const label = action.charAt(0).toUpperCase() + action.slice(1);
-        throw new Error(`${label} failed (${response.status})`);
-    }
+    // Carries the server's `code` (`session_not_active`, `session_stranded`, …) like eve's own client errors.
+    if (!response.ok) throw new ClientError(response.status, await response.text(), response.headers);
 }
 
 export function compactSession(sessionId: string): Promise<void> {
@@ -243,7 +243,8 @@ export interface ChatShareRow {
 
 export interface ChatShare {
     readonly share: ChatShareRow;
-    readonly events: readonly MessageStreamEvent[];
+    /** Stream v27 events; the agent converts a snapshot stored before eve 1.0 on read. */
+    readonly events: readonly unknown[];
 }
 
 /**

@@ -1,8 +1,9 @@
-import type { EveMessage, SendTurnInput } from 'eve/client';
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
+import type { MessagePart } from 'eve/client';
 
-import type { OptimisticUserFilePart } from '#/lib/chatReducer.js';
+import { isFailedSubmission, type OptimisticUserFilePart } from '#/lib/chatMessages.js';
 
-type UserContent = Exclude<SendTurnInput['message'], string | undefined>;
+type UserContent = MessagePart[];
 
 /** Rides along with the resend only; eve never persists client context. */
 export const REGENERATE_CLIENT_CONTEXT =
@@ -22,7 +23,9 @@ export interface RegenerateTurn {
  * The user turn that produced the latest reply, rebuilt for a resend. Its text
  * already carries any quote or context card, so it goes out verbatim.
  */
-export function getRegenerateTurn(messages: readonly EveMessage[]): RegenerateTurn | null {
+export function getRegenerateTurn(thread: readonly ChatMessage[]): RegenerateTurn | null {
+    // A failed send never reached the agent, so it is not the turn behind the latest reply.
+    const messages = thread.filter((message) => !isFailedSubmission(message));
     const lastUserIndex = messages.findLastIndex((message) => message.role === 'user');
     const lastUser = messages[lastUserIndex];
     if (!lastUser) return null;
@@ -45,6 +48,7 @@ export function getRegenerateTurn(messages: readonly EveMessage[]): RegenerateTu
 
     const content: UserContent = [];
     if (text) content.push({ type: 'text', text });
+
     for (const file of files) {
         content.push({
             type: 'file',
@@ -53,5 +57,6 @@ export function getRegenerateTurn(messages: readonly EveMessage[]): RegenerateTu
             ...(file.filename ? { filename: file.filename } : {}),
         });
     }
+
     return { text, files, message: content, turnId, hiddenIds };
 }
