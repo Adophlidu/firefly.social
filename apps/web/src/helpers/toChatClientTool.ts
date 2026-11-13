@@ -36,11 +36,12 @@ function compactPayload<T extends Record<string, unknown>>(payload: T): Record<s
 
 /**
  * Whether a post may be handed to the chat agent: the viewer must be able to
- * see all of it, so nothing restricted (protected X, encrypted, hidden or
- * club-gated Lens posts) ever reaches the model.
+ * see all of it, so nothing restricted (protected X, encrypted or hidden posts)
+ * ever reaches the model. `post.restrictions` is not checked: it holds reply
+ * settings (who may reply), which X and Bluesky set on public posts.
  */
 export function canAskChatAboutPost(post: Post): boolean {
-    return !post.isEncrypted && !post.isHidden && !post.author.protected && !post.restrictions?.length;
+    return !post.isEncrypted && !post.isHidden && !post.author.protected;
 }
 
 export function canAskChatAboutProfile(profile: Profile): boolean {

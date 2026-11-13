@@ -1,4 +1,4 @@
-import { AttachmentType, PredictionPlatform, Source } from '@dimensiondev/enums';
+import { AttachmentType, PredictionPlatform, RestrictionType, Source } from '@dimensiondev/enums';
 import { toUserClientToolInvocation } from '@dimensiondev/ui/userClientTools';
 import { describe, expect, it } from 'vitest';
 
@@ -132,6 +132,9 @@ describe('canAskChatAbout*', () => {
         expect(canAskChatAboutPost(post())).toBe(true);
         expect(canAskChatAboutPost(post({ isEncrypted: true }))).toBe(false);
         expect(canAskChatAboutPost(post({ author: profile(Source.Twitter, { protected: true }) }))).toBe(false);
+        // Reply settings don't hide a post: every X post carries one.
+        expect(canAskChatAboutPost(post({ restrictions: [RestrictionType.Everyone] }))).toBe(true);
+        expect(canAskChatAboutPost(post({ restrictions: [RestrictionType.OnlyPeopleYouFollow] }))).toBe(true);
         expect(canAskChatAboutProfile(profile(Source.Twitter, { protected: true }))).toBe(false);
         expect(canAskChatAboutProfile(profile(Source.Lens))).toBe(true);
     });
