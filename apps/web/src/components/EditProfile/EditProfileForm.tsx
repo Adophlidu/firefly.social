@@ -38,118 +38,117 @@ function FormField({ field, profile }: { field: ProfileEditableField; profile: P
         case ProfileEditableField.DisplayName:
             const maxDisplayNameSize = MAX_PROFILE_DISPLAY_NAME_SIZE[profile.source] ?? 0;
             return (
-                <div className="space-y-1.5">
-                    <div className="flex w-full flex-row items-center space-x-1">
-                        <label className="min-w-[110px] text-sm font-bold text-main">
-                            <Trans>Display Name</Trans>
-                        </label>
-                        <FormInputContainer name="displayName" className="flex-1">
-                            <FormInput
-                                name="displayName"
-                                options={{
-                                    required: true,
-                                    minLength: {
-                                        value: 1,
-                                        message: t`Display Name should not be blank`,
-                                    },
-                                    validate(value: string) {
-                                        if (resolveLengthCalculatorFn(value) > maxDisplayNameSize) {
-                                            return t`Display Name should not exceed ${maxDisplayNameSize} characters`;
-                                        }
-                                        return true;
-                                    },
-                                }}
-                            />
-                        </FormInputContainer>
-                    </div>
-                    <ErrorMessage name="displayName" className="ml-[114px]" />
+                <div className="flex flex-col gap-1.5">
+                    <label htmlFor="edit-profile-displayName" className="text-sm font-bold text-main">
+                        <Trans>Display Name</Trans>
+                    </label>
+                    <FormInputContainer name="displayName">
+                        <FormInput
+                            id="edit-profile-displayName"
+                            className="px-4"
+                            name="displayName"
+                            options={{
+                                required: true,
+                                minLength: {
+                                    value: 1,
+                                    message: t`Display Name should not be blank`,
+                                },
+                                validate(value: string) {
+                                    if (resolveLengthCalculatorFn(value) > maxDisplayNameSize) {
+                                        return t`Display Name should not exceed ${maxDisplayNameSize} characters`;
+                                    }
+                                    return true;
+                                },
+                            }}
+                        />
+                    </FormInputContainer>
+                    <ErrorMessage name="displayName" />
                 </div>
             );
         case ProfileEditableField.Website:
             const maxWebsiteSize = MAX_PROFILE_WEBSITE_SIZE[profile.source] ?? 0;
             return (
-                <div className="space-y-1.5">
-                    <div className="flex w-full flex-row items-center space-x-1">
-                        <label className="min-w-[110px] text-sm font-bold text-main">
-                            <Trans>Website</Trans>
-                        </label>
-                        <FormInputContainer name="website" className="flex-1">
-                            <FormInput<{ website: string }>
-                                name="website"
-                                options={{
-                                    setValueAs(value: string) {
-                                        if (!value) return '';
-                                        return parseUrl(value)?.toString();
-                                    },
-                                    pattern: {
-                                        value: URL_INPUT_REGEX,
-                                        message: t`Invalid website format`,
-                                    },
-                                    maxLength: {
-                                        value: maxWebsiteSize,
-                                        message: t`Website should not exceed ${maxWebsiteSize} characters`,
-                                    },
-                                }}
-                            />
-                        </FormInputContainer>
-                    </div>
-                    <ErrorMessage name="website" className="ml-[114px]" />
+                <div className="flex flex-col gap-1.5">
+                    <label htmlFor="edit-profile-website" className="text-sm font-bold text-main">
+                        <Trans>Website</Trans>
+                    </label>
+                    <FormInputContainer name="website">
+                        <FormInput<{ website: string }>
+                            id="edit-profile-website"
+                            className="px-4"
+                            name="website"
+                            options={{
+                                setValueAs(value: string) {
+                                    if (!value) return '';
+                                    return parseUrl(value)?.toString();
+                                },
+                                pattern: {
+                                    value: URL_INPUT_REGEX,
+                                    message: t`Invalid website format`,
+                                },
+                                maxLength: {
+                                    value: maxWebsiteSize,
+                                    message: t`Website should not exceed ${maxWebsiteSize} characters`,
+                                },
+                            }}
+                        />
+                    </FormInputContainer>
+                    <ErrorMessage name="website" />
                 </div>
             );
         case ProfileEditableField.Location:
             const maxLocationSize = MAX_PROFILE_LOCATION_SIZE[profile.source] ?? 0;
             return (
-                <div className="space-y-1.5">
-                    <div className="flex w-full flex-row items-center space-x-1">
-                        <label className="min-w-[110px] text-sm font-bold text-main">
-                            <Trans>Location</Trans>
-                        </label>
-                        <FormInputContainer name="location" className="flex-1">
-                            <FormInput
-                                name="location"
-                                options={{
-                                    validate(value: string) {
-                                        if (resolveLengthCalculatorFn(value) > maxLocationSize) {
-                                            return t`Location should not exceed ${maxLocationSize} characters`;
-                                        }
-                                        return true;
-                                    },
-                                }}
-                            />
-                        </FormInputContainer>
-                    </div>
-                    <ErrorMessage name="location" className="ml-[114px]" />
+                <div className="flex flex-col gap-1.5">
+                    <label htmlFor="edit-profile-location" className="text-sm font-bold text-main">
+                        <Trans>Location</Trans>
+                    </label>
+                    <FormInputContainer name="location">
+                        <FormInput
+                            id="edit-profile-location"
+                            className="px-4"
+                            name="location"
+                            options={{
+                                validate(value: string) {
+                                    if (resolveLengthCalculatorFn(value) > maxLocationSize) {
+                                        return t`Location should not exceed ${maxLocationSize} characters`;
+                                    }
+                                    return true;
+                                },
+                            }}
+                        />
+                    </FormInputContainer>
+                    <ErrorMessage name="location" />
                 </div>
             );
         case ProfileEditableField.Bio:
             const maxBioSize = MAX_PROFILE_BIO_SIZE[profile.source] ?? 0;
             const minBioSize = MIN_PROFILE_BIO_SIZE[profile.source] ?? 0;
             return (
-                <div className="space-y-1.5">
-                    <div className="flex w-full flex-row items-start space-x-1">
-                        <label className="h-12 min-w-[110px] text-sm font-bold leading-[3rem] text-main">
-                            <Trans>Bio</Trans>
-                        </label>
-                        <FormInputContainer name="bio" className="h-[100px] flex-1">
-                            <FormTextarea
-                                name="bio"
-                                className="no-scrollbar h-[100px] resize-none"
-                                options={{
-                                    validate(value: string) {
-                                        const length = resolveLengthCalculatorFn(value);
-                                        if (length < minBioSize) {
-                                            return t`Bio should be at least ${minBioSize} characters`;
-                                        }
-                                        if (length > maxBioSize) {
-                                            return t`Bio should not exceed ${maxBioSize} characters`;
-                                        }
-                                        return true;
-                                    },
-                                }}
-                            />
-                        </FormInputContainer>
-                    </div>
-                    <ErrorMessage name="bio" className="ml-[114px]" />
+                <div className="flex flex-col gap-1.5">
+                    <label htmlFor="edit-profile-bio" className="text-sm font-bold text-main">
+                        <Trans>Bio</Trans>
+                    </label>
+                    <FormInputContainer name="bio" className="h-[100px]">
+                        <FormTextarea
+                            id="edit-profile-bio"
+                            name="bio"
+                            className="no-scrollbar h-[100px] resize-none px-4 py-3"
+                            options={{
+                                validate(value: string) {
+                                    const length = resolveLengthCalculatorFn(value);
+                                    if (length < minBioSize) {
+                                        return t`Bio should be at least ${minBioSize} characters`;
+                                    }
+                                    if (length > maxBioSize) {
+                                        return t`Bio should not exceed ${maxBioSize} characters`;
+                                    }
+                                    return true;
+                                },
+                            }}
+                        />
+                    </FormInputContainer>
+                    <ErrorMessage name="bio" />
                 </div>
             );
         default:
@@ -227,7 +226,7 @@ export const EditProfileForm = memo<EditProfileFormProps>(function EditProfileFo
                     <FormField key={field} field={field} profile={profile} />
                 ))}
             </div>
-            <div className="flex w-full shrink-0 justify-end px-4 pb-4">
+            <div className="flex w-full shrink-0 justify-end px-4 pb-safe-offset-4">
                 <ActionButton
                     enableDefault
                     enablePropagate
