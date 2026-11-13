@@ -8505,6 +8505,9 @@ msgstr "복원하시겠습니까?"
 msgid "Smart"
 msgstr "스마트"
 
+msgid "OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key created under Demo Trading, as live trading keys do not work here."
+msgstr "현재 OKX 거래는 모의 자금을 사용하는 OKX 데모 트레이딩에서 실행됩니다. 데모 트레이딩에서 만든 API 키를 사용하세요. 실거래 키는 여기서 작동하지 않습니다."
+
 msgid "Collect Price"
 msgstr "수집 가격"
 

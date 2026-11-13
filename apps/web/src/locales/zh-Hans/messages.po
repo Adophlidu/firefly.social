@@ -8505,6 +8505,9 @@ msgstr "是否恢复？"
 msgid "Smart"
 msgstr "智能"
 
+msgid "OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key created under Demo Trading, as live trading keys do not work here."
+msgstr "目前 OKX 交易运行在 OKX 模拟盘上，使用的是模拟资金。请使用在模拟盘中创建的 API Key，实盘交易的 Key 在这里无法使用。"
+
 msgid "Collect Price"
 msgstr "铸造收集费"
 

@@ -8549,6 +8549,9 @@ msgstr "¿Desea restaurarlo?"
 msgid "Smart"
 msgstr "Inteligente"
 
+msgid "OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key created under Demo Trading, as live trading keys do not work here."
+msgstr "Por ahora, el trading de OKX funciona en OKX Demo Trading con fondos simulados. Usa una clave API creada en Demo Trading, ya que las claves de trading real no funcionan aquí."
+
 msgid "Collect Price"
 msgstr "Precio de coleccionar"
 

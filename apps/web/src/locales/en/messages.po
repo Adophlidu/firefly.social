@@ -8548,6 +8548,9 @@ msgstr "Would you like to restore it?"
 msgid "Smart"
 msgstr "Smart"
 
+msgid "OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key created under Demo Trading, as live trading keys do not work here."
+msgstr "OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key created under Demo Trading, as live trading keys do not work here."
+
 msgid "Collect Price"
 msgstr "Collect Price"
 

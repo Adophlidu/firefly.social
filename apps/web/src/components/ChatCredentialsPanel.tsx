@@ -236,6 +236,14 @@ export const CredentialDetail = memo(function CredentialDetail({
                     <p className="text-xs text-second">
                         <Trans>Only you can use these keys. They are never shown again after they are saved.</Trans>
                     </p>
+                    {info.provider === 'okx_cex' ? (
+                        <p className="rounded-lg border border-line p-3 text-xs text-main">
+                            <Trans>
+                                OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key
+                                created under Demo Trading, as live trading keys do not work here.
+                            </Trans>
+                        </p>
+                    ) : null}
                     {allFields.map((name) => {
                         const optional = !info.requiredFields.includes(name);
                         const label = fieldLabel(name);
