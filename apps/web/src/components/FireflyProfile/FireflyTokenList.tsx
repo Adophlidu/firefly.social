@@ -6,8 +6,10 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import { cn } from '@dimensiondev/utils/cn';
-import { formatPrice } from '@dimensiondev/utils/formatPrice';
+import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
+import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { resolveTokenPageUrl } from '@dimensiondev/web3/resolvers/resolveTokenPageUrl';
+import { formatTokenItemAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -35,6 +37,13 @@ function getTokenPageUrl(token: TokenAsset) {
 
 function getUsdValue(token: TokenAsset) {
     return Number(token.tokenPrice) * Number(token.balance) || 0;
+}
+
+/** The wallet's formats: crypto rows as its TokenItem, stock rows as its StocksTab. */
+function formatUsdValue(value: number, stocks: boolean) {
+    if (stocks) return formatTokenUSD(value, { minDisplay: 0.01 });
+    const usd = formatPrice(value);
+    return usd ? <>${renderShrankPrice(usd)}</> : '-';
 }
 
 /** Holdings of the account's Firefly EVM + Solana wallets: crypto, or tokenized stocks. */
@@ -87,12 +96,12 @@ export const FireflyTokenList = memo(function FireflyTokenList({ stocks }: { sto
                                 {token.name}
                             </span>
                             <span className="flex min-w-0 items-center gap-1 text-sm font-medium leading-5 text-[#868F97]">
-                                <span className="truncate font-mono">{formatPrice(token.balance)}</span>
+                                <span className="truncate">{formatTokenItemAmount(token.balance)}</span>
                                 <span className="shrink-0">{token.symbol}</span>
                             </span>
                         </div>
-                        <span className="shrink-0 text-right font-mono text-[15px] font-semibold leading-[22px] text-main">
-                            ${formatPrice(getUsdValue(token), 2)}
+                        <span className="shrink-0 text-right text-[15px] font-semibold leading-[22px] text-main">
+                            {formatUsdValue(getUsdValue(token), stocks)}
                         </span>
                     </div>
                 </Link>
