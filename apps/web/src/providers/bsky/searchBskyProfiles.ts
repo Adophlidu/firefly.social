@@ -21,7 +21,8 @@ export async function searchBskyProfiles(
         {
             q,
             limit,
-            cursor: indicator?.id,
+            // The first-page indicator carries a placeholder id ('0'); searchActors rejects it as InvalidRequest.
+            cursor: indicator?.index ? indicator.id : undefined,
         },
         { signal },
     );
