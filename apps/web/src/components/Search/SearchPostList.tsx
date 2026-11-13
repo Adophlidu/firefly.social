@@ -41,7 +41,9 @@ export const SearchPostList = memo<Props>(function SearchPostList({
     const isLogin = useIsLogin(socialSource);
     const loginRequired = REQUIRE_LOGIN_SOURCES_IN_SEARCH.includes(socialSource);
     const keywordIsString = typeof searchKeyword === 'string';
-    const invalidQuery = source === Source.Twitter && keywordIsString && (searchKeyword?.trim() || '').length < 2;
+    // X needs two characters; an empty box is the landing prompt, not an invalid query (#11829 M15).
+    const trimmedLength = keywordIsString ? (searchKeyword?.trim() || '').length : 0;
+    const invalidQuery = source === Source.Twitter && keywordIsString && trimmedLength > 0 && trimmedLength < 2;
     const keywords = keywordIsString ? [searchKeyword] : searchKeyword;
 
     const queryResult = useMultiInfiniteQueryPageable(
