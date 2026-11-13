@@ -1,11 +1,28 @@
 'use client';
 
+import dayjs from 'dayjs';
 import { memo, useId, useMemo } from 'react';
-import { Area, AreaChart, ResponsiveContainer, YAxis } from 'recharts';
+import { Area, AreaChart, ResponsiveContainer, Tooltip, type TooltipProps, YAxis } from 'recharts';
 
+import { PortfolioValue } from '#/components/FireflyProfile/PortfolioValue.js';
 import type { WalletPortfolioPoint } from '#/providers/types/Firefly.js';
 
 const Y_DOMAIN = ['auto', 'auto'];
+const CURSOR = { stroke: 'var(--color-second)', strokeDasharray: '3 3' };
+
+function PortfolioTooltip({ active, payload }: TooltipProps<number, string>) {
+    const point = payload?.[0];
+    if (!active || !point) return null;
+
+    // The API sends unix seconds.
+    const timestamp = (point.payload as WalletPortfolioPoint).timestamp;
+    return (
+        <div className="flex flex-col gap-0.5 rounded-lg bg-lightBottom px-3 py-2 text-xs shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none">
+            <PortfolioValue value={point.value} className="text-sm" />
+            <span className="text-second">{dayjs.unix(timestamp).format('MMM D, YYYY h:mm A')}</span>
+        </div>
+    );
+}
 
 export const PortfolioChart = memo(function PortfolioChart({
     points,
@@ -29,6 +46,7 @@ export const PortfolioChart = memo(function PortfolioChart({
                         </linearGradient>
                     </defs>
                     <YAxis domain={Y_DOMAIN} hide />
+                    <Tooltip cursor={CURSOR} content={PortfolioTooltip} isAnimationActive={false} />
                     <Area
                         type="monotone"
                         dataKey="value"
@@ -36,7 +54,10 @@ export const PortfolioChart = memo(function PortfolioChart({
                         strokeWidth={2}
                         fill={`url(#${gradientId})`}
                         dot={false}
-                        isAnimationActive={false}
+                        activeDot={{ r: 4, fill: color, stroke: 'white', strokeWidth: 2 }}
+                        // Draws the line in from left to right on first render.
+                        animationDuration={800}
+                        animationEasing="ease-out"
                     />
                 </AreaChart>
             </ResponsiveContainer>
