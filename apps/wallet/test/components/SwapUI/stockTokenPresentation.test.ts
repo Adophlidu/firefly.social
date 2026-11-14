@@ -7,6 +7,7 @@ import {
     formatStockTokenBalance,
     formatStockTokenUsdValue,
     getStockTokenAccessibleName,
+    getStockTokenUsdValue,
     getStockPriceChangeState,
     getVisibleStockTokens,
     hasMoreStockTokens,
@@ -18,6 +19,13 @@ describe('stock token presentation', () => {
         expect(formatStockTokenBalance('1234.56789')).toBe('1,234.56');
         expect(formatStockTokenUsdValue('2235.239')).toBe('$2,235.23');
         expect(formatStockTokenBalance(undefined)).toBe('--');
+    });
+
+    it('derives a holding USD value from price and balance', () => {
+        expect(getStockTokenUsdValue({ price: 690, balance: '0.00010183' })).toBeCloseTo(0.07026, 5);
+        expect(formatStockTokenUsdValue(getStockTokenUsdValue({ price: 690, balance: '0.00010183' }))).toBe('$0.07');
+        expect(formatStockTokenUsdValue(getStockTokenUsdValue({ price: 60, balance: '0.00000001' }))).toBe('<$0.01');
+        expect(getStockTokenUsdValue({ balance: '1' })).toBeUndefined();
     });
 
     it('formats market cap with the compact suffix used by the selector', () => {

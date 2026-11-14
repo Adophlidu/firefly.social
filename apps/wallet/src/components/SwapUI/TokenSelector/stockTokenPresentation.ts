@@ -51,6 +51,16 @@ export function formatStockTokenUsdValue(value: StockTokenNumericValue | null | 
     return amount ? formatTokenUSD(amount.toFixed(), { minDisplay: 0.01 }) : '--';
 }
 
+/** USD value of a holding: price × balance, or undefined when either is missing. */
+export function getStockTokenUsdValue(token: {
+    price?: StockTokenNumericValue | null;
+    balance?: StockTokenNumericValue | null;
+}): number | undefined {
+    const price = toFiniteBigNumber(token.price);
+    const balance = toFiniteBigNumber(token.balance);
+    return price && balance ? price.multipliedBy(balance).toNumber() : undefined;
+}
+
 export function formatStockMarketCap(value: StockTokenNumericValue | null | undefined): string {
     const amount = toFiniteBigNumber(value);
     if (!amount || amount.isLessThanOrEqualTo(0)) return '--';
