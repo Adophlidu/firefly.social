@@ -106,6 +106,11 @@ export function WalletInfo({ profile, accountSwitcher }: WalletInfoProps) {
                                 <div className="min-w-0 truncate text-xl font-bold leading-[30px] text-lightMain">
                                     {!showFireflyWallet && ensName ? <EnsName ens={ensName} /> : displayName}
                                 </div>
+                                {isHacked ? (
+                                    <Badge tone="danger" className="my-auto shrink-0">
+                                        <Trans>Hack / Phish</Trans>
+                                    </Badge>
+                                ) : null}
                                 {profile.isDefault ? (
                                     <Badge tone="highlight" className="my-auto shrink-0">
                                         <Trans>Primary</Trans>

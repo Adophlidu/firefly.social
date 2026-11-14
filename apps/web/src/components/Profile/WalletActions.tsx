@@ -4,7 +4,6 @@ import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enum
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
-import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
@@ -53,12 +52,8 @@ export function WalletActions({ profile }: { profile: WalletProfile }) {
     }
     if (isMyWallets) return null;
 
-    if (profile.hacked)
-        return (
-            <ActionButton variant="danger" size="sm" className="ml-auto cursor-default">
-                <Trans>Hack / Phish</Trans>
-            </ActionButton>
-        );
+    // A compromised wallet has no action; WalletInfo labels it next to the name.
+    if (profile.hacked) return null;
 
     return (
         <NoSSR>

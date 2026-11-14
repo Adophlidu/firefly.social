@@ -112,6 +112,7 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
             <ProfileAction profile={socialProfile} compact />
         ) : null;
 
+    const isHackedWallet = !socialProfile && !!walletProfile?.hacked;
     const handle = socialProfile?.handle ?? walletProfile?.primary_ens ?? walletProfile?.address;
     const resolvedSharePath = sharePath ?? (socialProfile ? getProfileUrl(socialProfile) : undefined);
 
@@ -168,21 +169,24 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
                                     getTool={() => profileToChatClientTool(socialProfile)}
                                     buttonClassName={DETAIL_HEADER_GHOST_ACTION_CLASS_NAME}
                                 />
-                            ) : walletProfile && !walletProfile.hacked ? (
+                            ) : walletProfile && !isHackedWallet ? (
                                 <AskChatButton
                                     kind="wallet"
                                     getTool={() => walletToChatClientTool(walletProfile.address)}
                                     buttonClassName={DETAIL_HEADER_GHOST_ACTION_CLASS_NAME}
                                 />
                             ) : null}
-                            <TipsButton identity={identity} profiles={profiles} handle={handle} />
+                            {/* A compromised wallet gets no tips or More entry (FW-8410). */}
+                            {isHackedWallet ? null : (
+                                <TipsButton identity={identity} profiles={profiles} handle={handle} />
+                            )}
                             {/* The platform's own menu (FW-8362: mute / report / copy link / search in profile). */}
                             {socialProfile ? (
                                 <ProfileMoreAction
                                     profile={socialProfile}
                                     buttonClassName={DETAIL_HEADER_GHOST_ACTION_CLASS_NAME}
                                 />
-                            ) : walletProfile ? (
+                            ) : walletProfile && !isHackedWallet ? (
                                 <WalletMoreAction
                                     profile={walletProfile}
                                     buttonClassName={DETAIL_HEADER_GHOST_ACTION_CLASS_NAME}
