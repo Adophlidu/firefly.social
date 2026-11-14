@@ -2,9 +2,10 @@ import FireflyLogo from '@dimensiondev/assets/firefly.round.svg';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
+import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
 import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@dimensiondev/types/firefly';
 import { Avatar } from '@dimensiondev/ui/Avatar';
+import { Badge } from '@dimensiondev/ui/Badge';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -27,12 +28,14 @@ function ProfileMenuLink({
     source,
     profile,
     icon,
+    isPrimary = false,
     children,
 }: {
     href: string;
     source: ProfilePageSource;
     profile: FireflyProfile;
     icon: ReactNode;
+    isPrimary?: boolean;
     children: ReactNode;
 }) {
     const pathname = usePathname();
@@ -51,8 +54,13 @@ function ProfileMenuLink({
             >
                 {icon}
                 <span className="min-w-0 truncate font-bold leading-[22px] text-main">{children}</span>
+                {isPrimary ? (
+                    <Badge tone="highlight">
+                        <Trans>Primary</Trans>
+                    </Badge>
+                ) : null}
                 {isCurrentPage ? (
-                    <CheckIcon width={18} height={18} className="!ml-auto shrink-0 text-highlight" />
+                    <CheckCircleIcon variant="filled" width={20} height={20} className="!ml-auto shrink-0 text-main" />
                 ) : null}
             </Link>
         </MenuItem>
@@ -82,6 +90,7 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
             href={href}
             source={source}
             profile={profile}
+            isPrimary={!isWalletMix && profile.isDefault}
             icon={
                 <span
                     className={cn('inline-flex size-[18px] shrink-0 items-center justify-center rounded', {
@@ -113,6 +122,7 @@ export function ProfileMenuItem({ profile }: { profile: FireflyProfile }) {
             href={getProfileUrl({ source, profileId: profile.identity.id, handle: getFireflyProfileHandle(profile) })}
             source={source}
             profile={profile}
+            isPrimary={profile.isDefault}
             icon={
                 isHacked || isRisky ? (
                     <SourceIcon source={Source.Wallet} size={18} danger />

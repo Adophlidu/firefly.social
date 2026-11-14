@@ -67,7 +67,11 @@ export function ProfileAccountSwitcher({
             }}
         >
             {/* Headless UI sets an inline max-height from this variable, so a max-h class alone is ignored. */}
-            <MenuGroup anchor="bottom start" className="[--anchor-max-height:360px]" onClick={stopPropagation}>
+            <MenuGroup
+                anchor="bottom start"
+                className="no-scrollbar [--anchor-max-height:360px]"
+                onClick={stopPropagation}
+            >
                 <TopProfileMenuItem profile={defaultProfile} identity={identity} />
                 {visibleProfiles.map((profile) => {
                     const isDefaultProfile = isSameFireflyIdentity(profile.identity, defaultProfile.identity);
