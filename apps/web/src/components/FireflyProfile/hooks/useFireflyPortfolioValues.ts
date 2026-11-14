@@ -1,7 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { visibleChains } from '@dimensiondev/web3/chains/eth';
+import { chains, visibleChains } from '@dimensiondev/web3/chains/eth';
 import { solana } from '@dimensiondev/web3/chains/sol';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { queryOptions, useQuery } from '@tanstack/react-query';
@@ -13,28 +13,52 @@ import { STALE_TIMES } from '#/constants/query.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
 import { getMultiChainTokenList } from '#/providers/firefly/endpoint/getMultiChainTokenList.js';
 import { fetchPredictionProfile } from '#/providers/firefly/prediction/fetchPredictionProfile.js';
+import { getPolymarketAccount } from '#/providers/firefly/prediction/getPolymarketAccount.js';
 import { getPolymarketProfileBalance } from '#/providers/firefly/prediction/getPolymarketProfileBalance.js';
 
-const CHAIN_IDS = [...visibleChains.map((chain) => chain.id), solana.id];
+/** The wallet lists holdings on its visible chains but totals them over every chain. */
+const LIST_CHAIN_IDS = [...visibleChains.map((chain) => chain.id), solana.id];
+const TOTAL_CHAIN_IDS = [...chains.map((chain) => chain.id), solana.id];
 const PREDICTION_PLATFORM = PredictionPlatform.Polymarket;
 
-/** Holdings of the Firefly EVM + Solana wallets; shared by the Assets list and the Portfolio cards. */
-export function fireflyProfileTokensQueryOptions(addresses: string[]) {
+function tokensQueryOptions(addresses: string[], chainIds: number[]) {
     return queryOptions({
-        queryKey: ['firefly-profile', 'tokens', ...addresses.map((x) => x.toLowerCase())],
+        queryKey: ['firefly-profile', 'tokens', ...addresses.map((x) => x.toLowerCase()), ...chainIds],
         enabled: addresses.length > 0,
         staleTime: STALE_TIMES.MINUTE_1,
-        queryFn: () => getMultiChainTokenList(addresses, CHAIN_IDS),
+        queryFn: () => getMultiChainTokenList(addresses, chainIds),
     });
 }
 
-/** The Polymarket account behind the Firefly EVM wallet; shared with the Predictions list. */
-export function fireflyProfilePredictionQueryOptions(evmAddress: string | null) {
+/** Holdings of the Firefly EVM + Solana wallets on the chains the wallet lists. */
+export function fireflyProfileTokensQueryOptions(addresses: string[]) {
+    return tokensQueryOptions(addresses, LIST_CHAIN_IDS);
+}
+
+/**
+ * Proxy (Safe) of the viewer's own Polymarket account, as the wallet reads it. The account is
+ * backend-managed and not derivable from the Firefly EVM wallet, and getAccount is
+ * session-scoped, so other viewers get null.
+ */
+export function useFireflyProfilePolymarketProxy() {
+    const { uid, isOwner } = useFireflyProfile();
+    const { data, isLoading } = useQuery({
+        queryKey: ['firefly-profile', 'polymarket-account', uid],
+        enabled: isOwner,
+        staleTime: STALE_TIMES.MINUTE_5,
+        retry: false,
+        queryFn: async () => (await getPolymarketAccount())?.proxyAddress ?? null,
+    });
+    return { proxy: isOwner ? (data ?? null) : null, isLoading: isOwner && isLoading };
+}
+
+/** The Polymarket profile behind a proxy address; shared with the Predictions list. */
+export function fireflyProfilePredictionQueryOptions(proxy: string | null) {
     return queryOptions({
-        queryKey: ['prediction', 'profile-detail', PREDICTION_PLATFORM, evmAddress],
-        enabled: !!evmAddress,
+        queryKey: ['prediction', 'profile-detail', PREDICTION_PLATFORM, proxy],
+        enabled: !!proxy,
         staleTime: STALE_TIMES.MINUTE_1,
-        queryFn: async () => (await fetchPredictionProfile(evmAddress!, PREDICTION_PLATFORM, true)) ?? null,
+        queryFn: async () => (await fetchPredictionProfile(proxy!, PREDICTION_PLATFORM, true)) ?? null,
     });
 }
 
@@ -47,17 +71,17 @@ export interface FireflyPortfolioValues {
 }
 
 /**
- * Current USD value per account, computed from the same sources as the wallet home
- * (apps/wallet useTotalPortfolioValue): token holdings, the Polymarket balance and the
- * Hyperliquid account value. The portfolio summary endpoint lags and leaves out spot
- * balances on Hyperliquid, so its values disagree with the wallet (FW-8398).
+ * Current USD value per account, computed like the wallet home (apps/wallet
+ * useTotalPortfolioValue): token holdings over every chain, the Polymarket account balance and
+ * the Hyperliquid account value. Only the owner can resolve the Polymarket account, so other
+ * viewers fall back to the portfolio summary's predictions value (FW-8398).
  */
-export function useFireflyPortfolioValues(): FireflyPortfolioValues {
-    const { evmAddress, solanaAddress } = useFireflyProfile();
+export function useFireflyPortfolioValues(summaryPredictions: string | undefined): FireflyPortfolioValues {
+    const { evmAddress, solanaAddress, isOwner } = useFireflyProfile();
     const addresses = compact([evmAddress, solanaAddress]);
 
     const tokens = useQuery({
-        ...fireflyProfileTokensQueryOptions(addresses),
+        ...tokensQueryOptions(addresses, TOTAL_CHAIN_IDS),
         select: (list) =>
             list
                 .reduce(
@@ -67,8 +91,7 @@ export function useFireflyPortfolioValues(): FireflyPortfolioValues {
                 .toString(),
     });
 
-    const predictionProfile = useQuery(fireflyProfilePredictionQueryOptions(evmAddress));
-    const proxy = predictionProfile.data?.proxy;
+    const { proxy, isLoading: isProxyLoading } = useFireflyProfilePolymarketProxy();
     const predictions = useQuery({
         queryKey: ['polymarket-balance', proxy],
         enabled: !!proxy,
@@ -82,13 +105,13 @@ export function useFireflyPortfolioValues(): FireflyPortfolioValues {
 
     const values = {
         tokens: tokens.data ?? '0',
-        predictions: proxy ? (predictions.data ?? '0') : '0',
+        predictions: isOwner ? (proxy ? (predictions.data ?? '0') : '0') : (summaryPredictions ?? '0'),
         perps: perps.accountValue ?? '0',
     };
 
     return {
         ...values,
         total: BigNumber(values.tokens).plus(values.predictions).plus(values.perps).toString(),
-        isLoading: tokens.isLoading || predictionProfile.isLoading || predictions.isLoading || perps.isLoading,
+        isLoading: tokens.isLoading || isProxyLoading || predictions.isLoading || perps.isLoading,
     };
 }

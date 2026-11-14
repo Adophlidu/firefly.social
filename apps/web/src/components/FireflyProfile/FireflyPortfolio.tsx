@@ -94,7 +94,7 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
         queryFn: () => getWalletPortfolioChart(address!, 'total', range),
     });
 
-    const values = useFireflyPortfolioValues();
+    const values = useFireflyPortfolioValues(summary?.predictions.usd_value);
     const loading = !!address && (isSummaryLoading || values.isLoading);
     const total = summary?.total_assets;
     const open = (path: string) => (isOwner ? () => openFireflyWallet({ path }) : undefined);

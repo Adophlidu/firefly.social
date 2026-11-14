@@ -1,11 +1,10 @@
 import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
 import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
 import { cn } from '@dimensiondev/utils/cn';
+import { BigNumber } from 'bignumber.js';
 import { memo } from 'react';
 
-const USD = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-/** `$3,200.32` with the cents de-emphasized, as in the wallet. */
+/** `$3,200.32` with the cents de-emphasized; truncated to cents like the wallet (FW-8181). */
 export const PortfolioValue = memo(function PortfolioValue({
     value,
     className,
@@ -15,7 +14,11 @@ export const PortfolioValue = memo(function PortfolioValue({
     className?: string;
     centsClassName?: string;
 }) {
-    const [whole, cents] = USD.format(Number(value) || 0).split('.');
+    const amount = BigNumber(value ?? 0);
+    const [whole, cents] = (amount.isFinite() ? amount : BigNumber(0))
+        .decimalPlaces(2, BigNumber.ROUND_DOWN)
+        .toFormat(2)
+        .split('.');
     return (
         <span className={cn('font-mono font-medium text-main', className)}>
             ${whole}
