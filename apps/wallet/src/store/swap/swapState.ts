@@ -19,6 +19,13 @@ export const externalEvmNameAtom = atom<string | null>(null);
 export const selectedPayWalletAtom = atom<string | null>(null);
 export const selectedReceiveWalletAtom = atom<string | null>(null);
 
+/** The copied swap this page was opened from: uploaded with the next swap for copy-trade attribution. */
+export interface CopyTradeContext {
+    hash: string;
+    owner: string;
+}
+export const copyTradeContextAtom = atom<CopyTradeContext | null>(null);
+
 /** Internal swap entry: embedded-only filter + clear external overrides */
 export const resetSwapWalletContext = atom(null, (_, set) => {
     set(accessPathAtom, SwapAccessPath.WalletGUI);
@@ -28,6 +35,7 @@ export const resetSwapWalletContext = atom(null, (_, set) => {
     set(externalEvmNameAtom, null);
     set(selectedPayWalletAtom, null);
     set(selectedReceiveWalletAtom, null);
+    set(copyTradeContextAtom, null);
 });
 
 const defaultPair = DEFAULT_SWAP_TOKENS.find((t) => t.chainId === mainnet.id)!;

@@ -25,7 +25,6 @@ import { getScheduleNotifications } from '#/providers/firefly/endpoint/getSchedu
 import { getTipsNotifications } from '#/providers/firefly/endpoint/getTipsNotifications.js';
 import { getUnifiedNotifications } from '#/providers/firefly/endpoint/getUnifiedNotifications.js';
 import type { Notification } from '#/providers/types/SocialMedia.js';
-import { listenNotifications } from '#/services/listenNotifications.js';
 import { useNotificationStateStore } from '#/store/useNotificationStore.js';
 
 /** A v2 source or a legacy Firefly source contributing rows to a tab. */
@@ -126,8 +125,15 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
         if (socialTypes.length > 0) {
             sources.push(
                 ...notificationSources
-                    // Protocol tabs merge only their own protocol's provider.
-                    .filter((x) => !!allProfiles[x]?.profileId && (!tabProtocolSource || x === tabProtocolSource))
+                    .filter(
+                        (x) =>
+                            !!allProfiles[x]?.profileId &&
+                            // The v2 `farcaster` query (with fid) already covers every
+                            // farcaster row; the direct provider would duplicate them.
+                            x !== Source.Farcaster &&
+                            // Protocol tabs merge only their own protocol's provider.
+                            (!tabProtocolSource || x === tabProtocolSource),
+                    )
                     .map((x) => ({ key: x }) satisfies NotificationQuerySource),
             );
         }
@@ -172,7 +178,8 @@ export const FireflyNotifications = memo<FireflyNotificationsProps>(function Fir
 
     useEffect(() => {
         updateNotificationReadStatus();
-        listenNotifications();
+        // The NotificationListener stops polling while the notifications page is
+        // open; restarting it here would duplicate the farcaster requests.
     }, []);
 
     if (!queryResult.isFetchingNextPage && queryResult.isFetching) {

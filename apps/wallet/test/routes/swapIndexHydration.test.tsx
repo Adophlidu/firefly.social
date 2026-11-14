@@ -7,6 +7,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 import { SwapPage } from '#/components/SwapUI/SwapPage.js';
 import {
+    copyTradeContextAtom,
     fromAddressAtom,
     fromAmountAtom,
     fromChainIdAtom,
@@ -135,5 +136,14 @@ describe('swap URL pair hydration', () => {
         expect(testStore.get(fromStockTokenAtom)).toEqual(oldStockToken);
         expect(testStore.get(toAddressAtom)).toBe('0xcrypto-on-bnb');
         expect(mocks.navigate).not.toHaveBeenCalled();
+    });
+
+    it('hydrates the copy-trade context from the URL and clears the URL', async () => {
+        mocks.search = { ...mocks.search, copyHash: '0xsource', copyOwner: '0xowner' };
+
+        await renderPage();
+
+        expectHydratedCryptoPair();
+        expect(testStore.get(copyTradeContextAtom)).toEqual({ hash: '0xsource', owner: '0xowner' });
     });
 });

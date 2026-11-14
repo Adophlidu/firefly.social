@@ -74,4 +74,34 @@ describe('getLensNotifications', () => {
         expect(mocks.formatLensQuoteOrCommentV3).toHaveBeenCalledWith(post);
         expect(mocks.formatLensProfileV3).toHaveBeenCalledWith(actor);
     });
+
+    it('maps follows with the follower timestamp', async () => {
+        const actor = { address: '0xactor' };
+        const formattedActor = { profileId: 'actor' };
+        mocks.fetchLensNotifications.mockResolvedValue({
+            items: [
+                {
+                    __typename: 'FollowNotification',
+                    id: 'notification',
+                    followers: [{ account: actor, followedAt: '2026-01-02T00:00:00.000Z' }],
+                },
+            ],
+            pageInfo: { next: null },
+        });
+        mocks.formatLensProfileV3.mockReturnValue(formattedActor);
+        mocks.isMutedLensAccount.mockReturnValue(false);
+
+        await expect(getLensNotifications()).resolves.toMatchObject({
+            data: [
+                {
+                    source: Source.Lens,
+                    notificationId: 'notification',
+                    type: NotificationType.Follow,
+                    followers: [formattedActor],
+                    timestamp: new Date('2026-01-02T00:00:00.000Z').getTime(),
+                },
+            ],
+        });
+        expect(mocks.formatLensProfileV3).toHaveBeenCalledWith(actor);
+    });
 });

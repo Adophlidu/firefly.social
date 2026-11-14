@@ -118,11 +118,13 @@ export async function getLensNotifications(
             if (!item.followers.length) return null;
             if (item.followers.some((x) => isMutedLensAccount(x.account))) return null;
 
+            const time = first(item.followers)?.followedAt;
             return {
                 source: Source.Lens,
                 notificationId: item.id,
                 type: NotificationType.Follow,
                 followers: uniqProfiles(item.followers.map((x) => formatLensProfileV3(x.account))),
+                timestamp: time ? new Date(time).getTime() : undefined,
             };
         }
 

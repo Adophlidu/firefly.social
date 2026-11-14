@@ -131,6 +131,10 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
                             fromToken: shouldReverseSwap ? activity.to_token?.address : activity.from_token?.address,
                             toToken: shouldReverseSwap ? activity.from_token?.address : activity.to_token?.address,
                             toChainId: shouldReverseSwap ? activity.chain_id : activity.to_chain_id,
+                            // The copied swap: uploaded with the copy so the backend
+                            // can attribute it to this source tx and its owner.
+                            copyHash: activity.hash,
+                            copyOwner: activity.owner,
                         }}
                     >
                         <LightningIcon

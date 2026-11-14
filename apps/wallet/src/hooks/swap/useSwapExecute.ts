@@ -19,7 +19,7 @@ import {
 import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
 import { slippageAtom } from '#/store/swap/swapSettings.js';
-import { accessPathAtom, fromAmountAtom, swapStepAtom } from '#/store/swap/swapState.js';
+import { accessPathAtom, copyTradeContextAtom, fromAmountAtom, swapStepAtom } from '#/store/swap/swapState.js';
 
 export interface UseSwapExecuteResult {
     error: string | null;
@@ -49,6 +49,7 @@ export function useSwapExecute(): UseSwapExecuteResult {
 
     const { evmWalletName, solanaWalletName, isPrivyReady } = useSwapContextWalletAddresses();
     const accessPath = useAtomValue(accessPathAtom);
+    const copyTrade = useAtomValue(copyTradeContextAtom);
 
     const walletAddress = useEffectiveSwapWalletAddress('pay', fromChainId);
     const recipientAddress = useEffectiveSwapWalletAddress('receive', toChainId ?? fromChainId);
@@ -69,9 +70,10 @@ export function useSwapExecute(): UseSwapExecuteResult {
                 ...params,
                 analyticsParams,
                 refetchBalances,
+                copyTrade: copyTrade ?? undefined,
             });
         },
-        [solanaWalletName, evmWalletName, refetchBalances],
+        [solanaWalletName, evmWalletName, refetchBalances, copyTrade],
     );
     const onSwapStart = useCallback(
         (params: SwapAnalyticsParams) => {

@@ -26,6 +26,9 @@ interface SwapParams {
     fromToken?: string;
     toToken?: string;
     entry?: SwapAccessPath;
+    /** Copy-trade source: the swapped tx and its owner, uploaded with the copy swap. */
+    copyHash?: string;
+    copyOwner?: string;
 }
 
 export interface SwapButtonProps extends ClickableButtonProps {
@@ -64,6 +67,8 @@ export function SwapButton({
         if (swapFromProps?.toChainId) params.set('toChain', swapFromProps.toChainId.toString());
         if (swapFromProps?.fromToken) params.set('from', swapFromProps.fromToken);
         if (swapFromProps?.toToken) params.set('to', swapFromProps.toToken);
+        if (swapFromProps?.copyHash) params.set('copyHash', swapFromProps.copyHash);
+        if (swapFromProps?.copyOwner) params.set('copyOwner', swapFromProps.copyOwner);
         if (ethereum.address) {
             const evmConnectorId = evmConnection.connector?.id.toLowerCase();
             const evmIcon =

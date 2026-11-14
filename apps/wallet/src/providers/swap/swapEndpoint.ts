@@ -980,6 +980,9 @@ export class SwapEndpoint extends Fetch {
             is_free_gas: params.is_free_gas ?? false,
             comment: params.comment ?? '',
             ...(params.is_intent ? { is_intent: true } : {}),
+            ...(params.target_hash ? { target_hash: params.target_hash } : {}),
+            ...(params.target_owner_address ? { target_owner_address: params.target_owner_address } : {}),
+            ...(params.target_account_id ? { target_account_id: params.target_account_id } : {}),
         });
         return result.ok && result.data.code === 0;
     }

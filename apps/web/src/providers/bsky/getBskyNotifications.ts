@@ -88,6 +88,7 @@ export async function getBskyNotifications(
                             notificationId: x.cid,
                             type: NotificationType.Follow,
                             followers: [formatBskyProfile(x.author)],
+                            timestamp,
                         } satisfies FollowNotification;
                     case 'like':
                         const postUri = (x.record as { subject: { uri: string } }).subject.uri;

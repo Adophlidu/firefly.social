@@ -2,6 +2,7 @@ import { delay } from '@dimensiondev/utils/delay';
 
 import { logger } from '#/lib/Logger.js';
 import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
+import type { CopyTradeContext } from '#/store/swap/swapState.js';
 
 const UPLOAD_MAX_RETRIES = 3;
 const UPLOAD_RETRY_DELAY_MS = 3000;
@@ -14,6 +15,7 @@ export async function uploadSwapTx(
     hash: string,
     isBridge: boolean,
     isIntent = false,
+    copyTrade?: CopyTradeContext,
 ) {
     // Step 1: Retry upload
     for (let attempt = 1; attempt <= UPLOAD_MAX_RETRIES; attempt += 1) {
@@ -23,6 +25,9 @@ export async function uploadSwapTx(
                 hash,
                 is_bridge: isBridge,
                 ...(isIntent ? { is_intent: true } : {}),
+                ...(copyTrade
+                    ? { is_copy: true, target_hash: copyTrade.hash, target_owner_address: copyTrade.owner }
+                    : {}),
             });
             if (ok) break;
         } catch (err) {

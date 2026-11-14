@@ -8,6 +8,8 @@ import type { SwapAnalyticsParams } from '#/helpers/swap/buildSwapAnalyticsParam
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
 import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
+import { store } from '#/store/index.js';
+import { type CopyTradeContext, copyTradeContextAtom } from '#/store/swap/swapState.js';
 
 export interface HandleSwapSuccessParams {
     hash: string;
@@ -19,6 +21,8 @@ export interface HandleSwapSuccessParams {
     endpoint: SwapEndpoint;
     refetchBalances: () => void;
     isIntent?: boolean;
+    /** The copied swap this swap was opened from; marks the upload as a copy trade. */
+    copyTrade?: CopyTradeContext;
 }
 
 export async function handleSwapSuccess(params: HandleSwapSuccessParams): Promise<void> {
@@ -32,6 +36,7 @@ export async function handleSwapSuccess(params: HandleSwapSuccessParams): Promis
         endpoint,
         refetchBalances,
         isIntent = false,
+        copyTrade,
     } = params;
     const txUrl = isIntent ? null : getBlockExplorersURL(isSolana ? solana.id : chainId, hash, 'tx');
 
@@ -56,7 +61,10 @@ export async function handleSwapSuccess(params: HandleSwapSuccessParams): Promis
         },
     );
 
-    await uploadSwapTx(endpoint, chainId, hash, isCrossChain, isIntent);
+    await uploadSwapTx(endpoint, chainId, hash, isCrossChain, isIntent, copyTrade);
+    // Consume the context so a later, independently started swap is never
+    // attributed to the copied one.
+    if (copyTrade) store.set(copyTradeContextAtom, null);
     iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
         path: `/tx/${chainId}/${hash}?polling=true${isIntent ? '&intent=true' : ''}`,
     });

@@ -256,6 +256,10 @@ export interface UploadSwapParams {
     is_free_gas?: boolean;
     is_intent?: boolean;
     comment?: string;
+    /** Copy-trade attribution: the copied tx hash and its owner address. */
+    target_hash?: string;
+    target_owner_address?: string;
+    target_account_id?: string;
 }
 
 export interface GetSwapDetailParams {

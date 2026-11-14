@@ -8,6 +8,7 @@ import { SwapPanel } from '#/components/SwapUI/SwapPanel.js';
 import { resolveSwapUrlPair, type SwapPairSearch } from '#/helpers/swap/resolveSwapUrlPair.js';
 import {
     accessPathAtom,
+    copyTradeContextAtom,
     externalEvmAddressAtom,
     externalEvmIconAtom,
     externalEvmNameAtom,
@@ -21,6 +22,8 @@ interface SwapSearch extends SwapPairSearch {
     externalEvmIcon?: string;
     externalEvmName?: string;
     externalSolana?: string;
+    copyHash?: string;
+    copyOwner?: string;
 }
 
 export function SwapPage() {
@@ -30,6 +33,7 @@ export function SwapPage() {
 
     const hydrateSwapPair = useSetAtom(hydrateSwapPairAtom);
     const setAccessPath = useSetAtom(accessPathAtom);
+    const setCopyTradeContext = useSetAtom(copyTradeContextAtom);
     const setExternalEvmAddress = useSetAtom(externalEvmAddressAtom);
     const setExternalEvmIcon = useSetAtom(externalEvmIconAtom);
     const setExternalEvmName = useSetAtom(externalEvmNameAtom);
@@ -46,7 +50,9 @@ export function SwapPage() {
             search.externalEvm ||
             search.externalEvmIcon ||
             search.externalEvmName ||
-            search.externalSolana;
+            search.externalSolana ||
+            search.copyHash ||
+            search.copyOwner;
 
         if (hasParams) {
             const hasPairParams = !!(search.chain || search.toChain || search.from || search.to);
@@ -54,6 +60,8 @@ export function SwapPage() {
             if (pair) hydrateSwapPair(pair);
 
             if (search.entry) setAccessPath(search.entry);
+            if (search.copyHash && search.copyOwner)
+                setCopyTradeContext({ hash: search.copyHash, owner: search.copyOwner });
             if (search.externalEvm) {
                 setExternalEvmAddress(search.externalEvm);
                 setExternalEvmIcon(search.externalEvmIcon ?? null);
@@ -73,6 +81,7 @@ export function SwapPage() {
         navigate,
         hydrateSwapPair,
         setAccessPath,
+        setCopyTradeContext,
         setExternalEvmAddress,
         setExternalEvmIcon,
         setExternalEvmName,
