@@ -93,6 +93,8 @@ export const AskChatButton = memo(function AskChatButton({
             loginRequired={false}
             className={className}
             tooltip={t`Ask Firefly AI`}
+            // The shared menu trigger is labelled "More" by default.
+            buttonProps={{ 'aria-label': t`Ask Firefly AI` }}
             button={
                 <>
                     <FireflyAiIcon width={20} height={20} className="shrink-0" aria-label={t`Ask Firefly AI`} />

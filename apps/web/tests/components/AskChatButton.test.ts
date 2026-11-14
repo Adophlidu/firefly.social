@@ -95,8 +95,8 @@ vi.mock('#/hooks/useIsLoginFirefly.js', () => ({
 }));
 
 vi.mock('#/components/MoreActionMenu.js', () => ({
-    MoreActionMenu: ({ button }: { button?: ReactNode }) =>
-        createElement('button', { type: 'button', 'data-testid': 'ask-chat' }, button),
+    MoreActionMenu: ({ button, buttonProps }: { button?: ReactNode; buttonProps?: Record<string, unknown> }) =>
+        createElement('button', { type: 'button', 'data-testid': 'ask-chat', ...buttonProps }, button),
 }));
 
 vi.mock('#/providers/telemetry/captureClickEvent.js', () => ({ captureChatEntryClickEvent: vi.fn() }));
@@ -143,6 +143,13 @@ describe('AskChatButton visibility', () => {
         state.totalCredits = '100';
         renderButton();
         expect(await screen.findByTestId('ask-chat')).not.toBeNull();
+    });
+
+    test('names the trigger after the action, not the shared "More" default', async () => {
+        state.isLogin = true;
+        state.totalCredits = '100';
+        renderButton();
+        expect((await screen.findByTestId('ask-chat')).getAttribute('aria-label')).toBe('Ask Firefly AI');
     });
 
     test('hides for an account without quota, outside production too', async () => {
