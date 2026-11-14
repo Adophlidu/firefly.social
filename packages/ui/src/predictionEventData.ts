@@ -119,8 +119,10 @@ export function parsePolymarketEvent(
 
     let outcomes: PredictionOutcome[] = [];
     if (markets.length > 1) {
+        // Placeholder sub-markets (`active: false`) carry an empty-book midpoint, not a real price.
+        const tradable = markets.filter((market) => market.active !== false);
         // A candidate field: one row per sub-market, using its "Yes" price.
-        outcomes = markets.map((market) => {
+        outcomes = (tradable.length ? tradable : markets).map((market) => {
             const prices = parseJsonArray(market.outcomePrices);
             return {
                 label: toStr(market.groupItemTitle) || toStr(market.question),

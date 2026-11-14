@@ -86,6 +86,26 @@ describe('parsePolymarketEvent', () => {
         expect(card.href).toBe('https://firefly.social/polymarket/event/who-will-win?type=multi');
     });
 
+    it('drops inactive placeholder sub-markets from a candidate field', () => {
+        const raw = {
+            data: {
+                title: 'Republican Presidential Nominee 2028',
+                markets: [
+                    { groupItemTitle: 'J.D. Vance', active: true, outcomePrices: '["0.3235","0.6765"]' },
+                    { groupItemTitle: 'Marco Rubio', active: true, outcomePrices: '["0.1795","0.8205"]' },
+                    // No bid, 0.98 ask: the 0.49 midpoint is not a real probability.
+                    { groupItemTitle: 'Robert F. Kennedy Jr.', active: false, outcomePrices: '["0.49","0.51"]' },
+                    { groupItemTitle: 'Robert F. Kennedy Jr.', active: true, outcomePrices: '["0.0045","0.9955"]' },
+                ],
+            },
+        };
+        expect(parsePolymarketEvent(raw, 'republican-presidential-nominee-2028', true, SITE)?.outcomes).toEqual([
+            { label: 'J.D. Vance', percent: 32.4 },
+            { label: 'Marco Rubio', percent: 18 },
+            { label: 'Robert F. Kennedy Jr.', percent: 0.5 },
+        ]);
+    });
+
     it('returns null for an error body or a missing title', () => {
         expect(parsePolymarketEvent({ error: 'not found' }, 'x', false, SITE)).toBeNull();
         expect(parsePolymarketEvent({ data: { markets: [] } }, 'x', false, SITE)).toBeNull();
