@@ -101,21 +101,30 @@ describe('getProfilePageData', () => {
             account: account(uid),
             walletProfiles: wallets,
         });
-        const mockLookups = (byTwitterId: Record<string, unknown>) =>
+        const mockLookups = (byTwitterHandle: Record<string, unknown>) =>
             getAllRelatedProfilesWithDefault.mockImplementation(async ({ source, id }) =>
-                source === Source.Twitter ? (byTwitterId[id] ?? EMPTY_RELATED) : pageRelated,
+                source === Source.Twitter ? (byTwitterHandle[id] ?? EMPTY_RELATED) : pageRelated,
             );
 
         it('borrows the account from a linked X lookup that lists this profile', async () => {
-            mockLookups({ '1': linkedRelated('100') });
+            mockLookups({ one: linkedRelated('100') });
 
             const result = await getProfilePageData(Source.Wallet, WALLET);
 
             expect(result.relatedProfile.account).toMatchObject({ uid: '100' });
         });
 
+        it('looks up the linked X account by handle, not by numeric id', async () => {
+            mockLookups({ one: linkedRelated('100') });
+
+            await getProfilePageData(Source.Wallet, WALLET);
+
+            expect(getAllRelatedProfilesWithDefault).toHaveBeenCalledWith({ source: Source.Twitter, id: 'one' });
+            expect(getAllRelatedProfilesWithDefault).not.toHaveBeenCalledWith({ source: Source.Twitter, id: '1' });
+        });
+
         it('keeps none when two accounts claim the profile', async () => {
-            mockLookups({ '1': linkedRelated('100'), '2': linkedRelated('200') });
+            mockLookups({ one: linkedRelated('100'), two: linkedRelated('200') });
 
             const result = await getProfilePageData(Source.Wallet, WALLET);
 
@@ -123,7 +132,7 @@ describe('getProfilePageData', () => {
         });
 
         it("ignores an X account whose Firefly account doesn't list this profile", async () => {
-            mockLookups({ '1': linkedRelated('100', []) });
+            mockLookups({ one: linkedRelated('100', []) });
 
             const result = await getProfilePageData(Source.Wallet, WALLET);
 

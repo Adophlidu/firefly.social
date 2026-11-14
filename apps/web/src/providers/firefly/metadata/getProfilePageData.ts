@@ -106,11 +106,12 @@ async function resolveMissingFireflyAccount(
     const own = profiles.find((profile) => isSameFireflyIdentity(profile.identity, identity));
     if (!own) return relatedProfile.account;
 
-    const candidates = relatedProfile.twitterProfiles.slice(0, MAX_ACCOUNT_LOOKUPS);
+    // By handle: profile lookups send `twitterHandle`, and a numeric id there returns no account.
+    const handles = compact(relatedProfile.twitterProfiles.map((profile) => profile.handle));
     const results = await Promise.all(
-        candidates.map((profile) =>
-            resolveRelatedProfiles({ source: Source.Twitter, id: profile.twitter_id }).catch(() => null),
-        ),
+        handles
+            .slice(0, MAX_ACCOUNT_LOOKUPS)
+            .map((handle) => resolveRelatedProfiles({ source: Source.Twitter, id: handle }).catch(() => null)),
     );
     const linked = uniqBy(
         compact(results.map((result) => (result?.account?.uid ? result : null))).filter((result) =>
