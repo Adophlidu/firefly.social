@@ -58,6 +58,38 @@ describe('createAiQuotaClient', () => {
         expect(fetch).toHaveBeenCalledTimes(2);
     });
 
+    it('refetches for a forced get when a soft request is already in flight', async () => {
+        const stale = { code: 0, data: { totalCredits: '0', usedCredits: '0', remainingCredits: '0' } };
+        let releaseStale: (response: Response) => void = () => {};
+        const fetch = vi
+            .fn<() => Promise<Response>>()
+            .mockImplementationOnce(
+                () =>
+                    new Promise<Response>((resolve) => {
+                        releaseStale = resolve;
+                    }),
+            )
+            .mockImplementation(() => Promise.resolve(jsonResponse(quotaPayload)));
+        const client = createAiQuotaClient({
+            baseUrl: 'https://api.example',
+            getAccessToken: async () => 'token',
+            fetch,
+        });
+
+        const soft = client.getQuota();
+        await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+        // e.g. a redeem finished while the first load was still running.
+        const forcedA = client.getQuota({ force: true });
+        const forcedB = client.getQuota({ force: true });
+        releaseStale(jsonResponse(stale));
+
+        expect(await soft).toEqual(stale.data);
+        expect(await forcedA).toEqual(quotaPayload.data);
+        expect(await forcedB).toEqual(quotaPayload.data);
+        expect(fetch).toHaveBeenCalledTimes(2);
+        expect(client.peekQuota()).toEqual(quotaPayload.data);
+    });
+
     it('notifies subscribers when the quota cache updates', async () => {
         const fetch = vi.fn(() => Promise.resolve(jsonResponse(quotaPayload)));
         const client = createAiQuotaClient({

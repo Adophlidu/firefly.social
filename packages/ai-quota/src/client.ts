@@ -57,6 +57,39 @@ function defaultFetch(input: RequestInfo | URL, init?: RequestInit) {
     return globalThis.fetch(input, init);
 }
 
+/**
+ * Single-flights `fetcher`. A forced call does not settle for a soft request that is
+ * already in flight: that one may predate the change that asked for the refresh.
+ */
+function createSingleFlight<T>(fetcher: () => Promise<T>) {
+    let inFlight: Promise<T> | null = null;
+    let inFlightForced = false;
+    let queued: Promise<T> | null = null;
+
+    const start = (force: boolean) => {
+        inFlightForced = force;
+        inFlight = fetcher().finally(() => {
+            inFlight = null;
+        });
+        return inFlight;
+    };
+
+    return (force: boolean): Promise<T> => {
+        if (!inFlight) return start(force);
+        if (!force || inFlightForced) return inFlight;
+
+        const settled = inFlight.then(
+            () => undefined,
+            () => undefined,
+        );
+        queued ??= settled.then(() => {
+            queued = null;
+            return inFlight ?? start(true);
+        });
+        return queued;
+    };
+}
+
 export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuotaClient {
     const cacheTtlMs = options.cacheTtlMs ?? DEFAULT_CACHE_TTL_MS;
     const errorCooldownMs = options.errorCooldownMs ?? DEFAULT_ERROR_COOLDOWN_MS;
@@ -71,9 +104,6 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
     let redemptionsUpdatedAt: number | null = null;
     let quotaErrorUntil = 0;
     let redemptionsErrorUntil = 0;
-
-    let quotaInFlight: Promise<AiQuota> | null = null;
-    let redemptionsInFlight: Promise<AiRedemption[]> | null = null;
 
     // Stable reference for useSyncExternalStore; recreating each call loops React.
     let snapshot: AiQuotaClientSnapshot = {
@@ -143,6 +173,8 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
         }
     }
 
+    const requestQuota = createSingleFlight(fetchQuota);
+
     async function getQuota({ force = false }: { force?: boolean } = {}): Promise<AiQuota> {
         const now = Date.now();
         if (!force && quota && quotaUpdatedAt !== null && now - quotaUpdatedAt < cacheTtlMs) {
@@ -151,12 +183,7 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
         if (!force && error && now < quotaErrorUntil) {
             throw error;
         }
-        if (quotaInFlight) return quotaInFlight;
-
-        quotaInFlight = fetchQuota().finally(() => {
-            quotaInFlight = null;
-        });
-        return quotaInFlight;
+        return requestQuota(force);
     }
 
     async function fetchRedemptions(): Promise<AiRedemption[]> {
@@ -179,6 +206,8 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
         }
     }
 
+    const requestRedemptions = createSingleFlight(fetchRedemptions);
+
     async function getRedemptions({ force = false }: { force?: boolean } = {}): Promise<AiRedemption[]> {
         const now = Date.now();
         if (!force && redemptions && redemptionsUpdatedAt !== null && now - redemptionsUpdatedAt < cacheTtlMs) {
@@ -187,12 +216,7 @@ export function createAiQuotaClient(options: CreateAiQuotaClientOptions): AiQuot
         if (!force && error && now < redemptionsErrorUntil) {
             throw error;
         }
-        if (redemptionsInFlight) return redemptionsInFlight;
-
-        redemptionsInFlight = fetchRedemptions().finally(() => {
-            redemptionsInFlight = null;
-        });
-        return redemptionsInFlight;
+        return requestRedemptions(force);
     }
 
     return {
