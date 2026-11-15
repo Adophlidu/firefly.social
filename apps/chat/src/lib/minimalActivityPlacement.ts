@@ -33,11 +33,11 @@ export function resolveMinimalActivityPlacement(
 
     if (status === 'streaming') {
         for (let index = messages.length - 1; index >= 0; index -= 1) {
-            const message = messages[index]!;
+            const message = messages[index] as ChatMessage;
             // An older row left `streaming` by a stop belongs to a finished turn.
             if (message.role === 'user' && !message.metadata?.queued) break;
             if (message.role !== 'assistant' || message.metadata?.status !== 'streaming') continue;
-            const kind = resolveMinimalActivity(message as ChatMessage);
+            const kind = resolveMinimalActivity(message);
             return kind ? { kind, afterIndex: placement?.afterIndex ?? index } : null;
         }
     }
