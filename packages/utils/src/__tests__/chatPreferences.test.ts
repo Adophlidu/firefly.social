@@ -80,6 +80,15 @@ describe('parseChatPreferences', () => {
     });
 });
 
+describe('activityDisplay', () => {
+    it('defaults to minimal and keeps a known value', () => {
+        expect(DEFAULT_CHAT_PREFERENCES.activityDisplay).toBe('minimal');
+        expect(parseChatPreferences(JSON.stringify({ toolCallDisplay: 'window' })).activityDisplay).toBe('minimal');
+        expect(parseChatPreferences(JSON.stringify({ activityDisplay: 'detailed' })).activityDisplay).toBe('detailed');
+        expect(parseChatPreferences(JSON.stringify({ activityDisplay: 'verbose' })).activityDisplay).toBe('minimal');
+    });
+});
+
 describe('sanitizeChatCodeFont', () => {
     it('keeps a family name and rejects CSS', () => {
         expect(sanitizeChatCodeFont('  JetBrains   Mono  ')).toBe('JetBrains Mono');

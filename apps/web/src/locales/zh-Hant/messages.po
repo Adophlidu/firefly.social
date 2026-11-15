@@ -156,6 +156,9 @@ msgstr "任意選手四殺"
 msgid "firefly.eth reposted your tips"
 msgstr "firefly.eth 轉發了你的打賞"
 
+msgid "Show reasoning and tool calls, folded into Worked"
+msgstr "顯示推理與工具呼叫，完成後摺疊為「已完成工作」"
+
 msgid "Enter your email address below, and we’ll send a one-time passcode to confirm your address"
 msgstr "請輸入您的電子郵件地址，我們將發送一次性驗證碼進行確認"
 
@@ -1121,6 +1124,9 @@ msgstr "興趣"
 msgid "No malicious mining activities found."
 msgstr "未發現惡意挖礦活動"
 
+msgid "Reply activity"
+msgstr "回覆過程"
+
 msgid "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 msgstr "<0>已創建代幣總量扣除已銷毀代幣（退出流通）。類似股市流通股數概念。</0><1>總供應量 = 鏈上供應量 - 已焚毀代幣</1>"
 
@@ -1446,6 +1452,9 @@ msgstr "頁面不存在"
 
 msgid "Trade liked."
 msgstr "已按讚交易動態。"
+
+msgid "Minimal"
+msgstr "簡潔"
 
 msgid "Connect Email"
 msgstr "綁定電子郵件"
@@ -4641,6 +4650,9 @@ msgstr "對話文字大小"
 msgid "Balanced"
 msgstr "均衡"
 
+msgid "Show only the reply, with an indicator while it works"
+msgstr "只顯示回覆，處理中顯示指示器"
+
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上追蹤 {displayName} 失敗。"
 
@@ -7079,6 +7091,9 @@ msgstr "解除封鎖"
 msgid "Bad Request. Please check your request."
 msgstr "錯誤的請求。請檢查您的請求。"
 
+msgid "Detailed"
+msgstr "詳細"
+
 msgid "Sorry, there is no wallet address available for tipping."
 msgstr "抱歉，未找到相關地址用於發送打賞。"
 
@@ -7667,6 +7682,9 @@ msgstr "雙方球隊均得分 - 下半場"
 
 msgid "Failed to archive chats."
 msgstr "封存聊天失敗。"
+
+msgid "How reasoning and tool calls show while a reply is working."
+msgstr "回覆生成時推理與工具呼叫的顯示方式。"
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "訂單已成交：{side} {amount} {coin}，均價 ${averagePrice}"

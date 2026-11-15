@@ -159,6 +159,9 @@ msgstr "Quadra Kill de Cualquier Jugador"
 msgid "firefly.eth reposted your tips"
 msgstr "firefly.eth reposteó tus consejos"
 
+msgid "Show reasoning and tool calls, folded into Worked"
+msgstr "Muestra el razonamiento y las llamadas a herramientas, agrupados en «Trabajó»"
+
 msgid "Enter your email address below, and we’ll send a one-time passcode to confirm your address"
 msgstr "Introduce tu dirección de correo electrónico a continuación y te enviaremos un código de un solo uso para confirmar tu dirección"
 
@@ -1128,6 +1131,9 @@ msgstr "Intereses"
 msgid "No malicious mining activities found."
 msgstr "No se detectaron actividades de minería maliciosas."
 
+msgid "Reply activity"
+msgstr "Actividad de la respuesta"
+
 msgid "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 msgstr "<0>La cantidad de monedas que ya se han creado, menos las monedas que han sido quemadas (retiradas de la circulación). Es comparable a las acciones en circulación en el mercado bursátil.</0><1>Oferta total = suministro on-chain - tokens quemados</1>"
 
@@ -1456,6 +1462,9 @@ msgstr "Página no encontrada"
 
 msgid "Trade liked."
 msgstr "Operación marcada con Me gusta."
+
+msgid "Minimal"
+msgstr "Mínimo"
 
 msgid "Connect Email"
 msgstr "Conectar correo electrónico"
@@ -4669,6 +4678,9 @@ msgstr "Tamaño del texto"
 msgid "Balanced"
 msgstr "Equilibrado"
 
+msgid "Show only the reply, with an indicator while it works"
+msgstr "Muestra solo la respuesta, con un indicador mientras trabaja"
+
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "No se pudo seguir a {displayName} en {sourceName}."
 
@@ -7119,6 +7131,9 @@ msgstr "Desbloquear"
 msgid "Bad Request. Please check your request."
 msgstr "Solicitud incorrecta. Por favor, compruebe su solicitud."
 
+msgid "Detailed"
+msgstr "Detallado"
+
 msgid "Sorry, there is no wallet address available for tipping."
 msgstr "Lo sentimos, no hay ninguna dirección de billetera disponible para propinas."
 
@@ -7708,6 +7723,9 @@ msgstr "Ambos equipos marcan - 2.ª parte"
 
 msgid "Failed to archive chats."
 msgstr "No se pudieron archivar los chats."
+
+msgid "How reasoning and tool calls show while a reply is working."
+msgstr "Cómo se muestran el razonamiento y las llamadas a herramientas mientras se genera una respuesta."
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "Orden ejecutada: {side} {amount} {coin} @ ${averagePrice}"

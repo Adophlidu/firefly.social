@@ -68,6 +68,10 @@
             "types": "./src/turnActivity.ts",
             "import": "./src/turnActivity.ts"
         },
+        "./minimalActivity": {
+            "types": "./src/minimalActivity.ts",
+            "import": "./src/minimalActivity.ts"
+        },
         "./turnTimeline": {
             "types": "./src/turnTimeline.ts",
             "import": "./src/turnTimeline.ts"

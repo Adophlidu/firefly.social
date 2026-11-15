@@ -21,7 +21,11 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Switch } from '@dimensiondev/ui/Switch';
-import { type ChatToolCallDisplay, writeChatPreferences } from '@dimensiondev/utils/chatPreferences';
+import {
+    type ChatActivityDisplay,
+    type ChatToolCallDisplay,
+    writeChatPreferences,
+} from '@dimensiondev/utils/chatPreferences';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
@@ -172,27 +176,51 @@ const GeneralSettings = memo(function GeneralSettings() {
                     />
                 </ChatSettingsRow>
                 <ChatSettingsRow
-                    label={<Trans>Tool call display</Trans>}
-                    description={<Trans>How tool calls show while a reply is working.</Trans>}
+                    label={<Trans>Reply activity</Trans>}
+                    description={<Trans>How reasoning and tool calls show while a reply is working.</Trans>}
                 >
-                    <SettingsSelect<ChatToolCallDisplay>
-                        label={t`Tool call display`}
-                        value={preferences.toolCallDisplay}
+                    <SettingsSelect<ChatActivityDisplay>
+                        label={t`Reply activity`}
+                        value={preferences.activityDisplay}
                         options={[
                             {
-                                value: 'expanded',
-                                label: <Trans>Expanded</Trans>,
-                                description: <Trans>Show every tool call inline</Trans>,
+                                value: 'minimal',
+                                label: <Trans>Minimal</Trans>,
+                                description: <Trans>Show only the reply, with an indicator while it works</Trans>,
                             },
                             {
-                                value: 'window',
-                                label: <Trans>Feedback window</Trans>,
-                                description: <Trans>Roll the latest tool call in one line</Trans>,
+                                value: 'detailed',
+                                label: <Trans>Detailed</Trans>,
+                                description: <Trans>Show reasoning and tool calls, folded into Worked</Trans>,
                             },
                         ]}
-                        onChange={(toolCallDisplay) => writeChatPreferences({ toolCallDisplay })}
+                        onChange={(activityDisplay) => writeChatPreferences({ activityDisplay })}
                     />
                 </ChatSettingsRow>
+                {preferences.activityDisplay === 'detailed' ? (
+                    <ChatSettingsRow
+                        label={<Trans>Tool call display</Trans>}
+                        description={<Trans>How tool calls show while a reply is working.</Trans>}
+                    >
+                        <SettingsSelect<ChatToolCallDisplay>
+                            label={t`Tool call display`}
+                            value={preferences.toolCallDisplay}
+                            options={[
+                                {
+                                    value: 'expanded',
+                                    label: <Trans>Expanded</Trans>,
+                                    description: <Trans>Show every tool call inline</Trans>,
+                                },
+                                {
+                                    value: 'window',
+                                    label: <Trans>Feedback window</Trans>,
+                                    description: <Trans>Roll the latest tool call in one line</Trans>,
+                                },
+                            ]}
+                            onChange={(toolCallDisplay) => writeChatPreferences({ toolCallDisplay })}
+                        />
+                    </ChatSettingsRow>
+                ) : null}
                 <ChatSettingsRow
                     label={<Trans>Follow-up suggestions</Trans>}
                     description={<Trans>Suggest what to ask next under each reply.</Trans>}

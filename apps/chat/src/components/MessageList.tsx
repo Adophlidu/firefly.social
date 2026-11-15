@@ -2,10 +2,12 @@
 
 import '@dimensiondev/ui/ThinkingIndicator.css';
 
+import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
 import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { MessageQuickNav } from '@dimensiondev/ui/MessageQuickNav';
 import { collectMessageSources } from '@dimensiondev/ui/messageSources';
@@ -37,6 +39,11 @@ import { SessionCommandMessage } from '#/components/SessionCommandMessage.js';
 import { TimeSeparator } from '#/components/TimeSeparator.js';
 import { isSessionCommandMessage, resolveThinkingPlacementAfterClear } from '#/lib/clearCommand.js';
 import { isEmbedded, requestHostOpenSources } from '#/lib/iframeBridge.js';
+import {
+    type MinimalActivityPlacement,
+    projectMinimalThread,
+    resolveMinimalActivityPlacement,
+} from '#/lib/minimalActivityPlacement.js';
 import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
 import {
     collectTurnEndTimes,
@@ -187,11 +194,35 @@ export const MessageList = memo(function MessageList({
 
     const lastMessage = messages.at(-1);
     const streamFailure = useMemo(() => resolveStreamFailure(status, error, lastMessage), [status, error, lastMessage]);
+    const { activityDisplay } = useChatPreferences();
+    // Shared snapshots and archived threads already strip the activity; they never stream.
+    const minimal = activityDisplay === 'minimal' && !hideActivityChrome;
+    // What each row renders: minimal drops reasoning and background tool calls from assistant rows.
+    const visibleMessages = useMemo(() => (minimal ? projectMinimalThread(messages) : messages), [minimal, messages]);
+    // Minimal also keeps a settled reply whose content was all activity, so its actions (reload) stay reachable.
+    const rendersAssistant = (message: EveMessage, visibleMessage: EveMessage | undefined) =>
+        hasVisibleContent(visibleMessage) ||
+        (minimal && hasVisibleContent(message) && message.metadata?.status !== 'streaming');
     // Pinned inside the latest reply when it rendered, so it sits above that reply's actions.
     const failureInReply =
-        streamFailure !== null && lastMessage?.role === 'assistant' && hasVisibleContent(lastMessage);
-    const thinkingPlacement = streamFailure ? null : resolveThinkingPlacementAfterClear(status, messages);
+        streamFailure !== null &&
+        lastMessage?.role === 'assistant' &&
+        rendersAssistant(lastMessage, visibleMessages.at(-1));
+    const thinkingPlacement = useMemo((): MinimalActivityPlacement | null => {
+        if (streamFailure) return null;
+        if (minimal) return resolveMinimalActivityPlacement(status, messages);
+        const placement = resolveThinkingPlacementAfterClear(status, messages);
+        return placement ? { kind: 'thinking', afterIndex: placement.afterIndex } : null;
+    }, [streamFailure, minimal, status, messages]);
     const showThinking = thinkingPlacement !== null;
+    const thinkingIndicator =
+        thinkingPlacement?.kind === 'tool' ? (
+            <div className="flex items-center py-1">
+                <LoadingIcon size="sm" className="text-second" />
+            </div>
+        ) : (
+            <ThinkingIndicator />
+        );
 
     const pinToBottom = useCallback(() => {
         if (!followingRef.current || userScrollingRef.current) return;
@@ -378,7 +409,7 @@ export const MessageList = memo(function MessageList({
         if (status !== 'streaming' && status !== 'submitted') return;
         pinToBottom();
         syncThreadSize();
-    }, [messages, status, showThinking, streamFailure, pinToBottom, syncThreadSize]);
+    }, [messages, status, showThinking, thinkingPlacement?.kind, streamFailure, pinToBottom, syncThreadSize]);
 
     const lastUserIndex = useMemo(() => {
         for (let i = messages.length - 1; i >= 0; i -= 1) {
@@ -446,7 +477,7 @@ export const MessageList = memo(function MessageList({
                                             onPreviewFile={onPreviewFile}
                                         />
                                     )}
-                                    {showThinkingAfter ? <ThinkingIndicator /> : null}
+                                    {showThinkingAfter ? thinkingIndicator : null}
                                 </Fragment>
                             );
                         }
@@ -456,7 +487,7 @@ export const MessageList = memo(function MessageList({
                         // gap-4 column, adding 16px ahead of the thinking indicator and shifting
                         // it down. Skip until something visible exists so the indicator stays put
                         // until content replaces it.
-                        if (!hasVisibleContent(message)) return null;
+                        if (!rendersAssistant(message, visibleMessages[index])) return null;
                         const isLatest = index === messages.length - 1;
                         const interactive = isLatest && !readOnly;
                         const turnId = message.metadata?.turnId;
@@ -494,16 +525,17 @@ export const MessageList = memo(function MessageList({
                                         onSendFollowup={isLatest ? onSendFollowup : undefined}
                                         onBindCredential={onBindCredential}
                                         hideActivityChrome={hideActivityChrome}
+                                        activityDisplay={minimal ? 'minimal' : 'detailed'}
                                         time={replyTime(turnId)}
                                         onViewSources={handleViewSources}
                                         failure={isLatest && failureInReply ? streamFailure : null}
                                     />
                                 </div>
-                                {showThinkingAfter ? <ThinkingIndicator /> : null}
+                                {showThinkingAfter ? thinkingIndicator : null}
                             </Fragment>
                         );
                     })}
-                    {thinkingPlacement?.afterIndex === -1 ? <ThinkingIndicator /> : null}
+                    {thinkingPlacement?.afterIndex === -1 ? thinkingIndicator : null}
                     {streamFailure && !failureInReply ? <TurnFailureNotice failure={streamFailure} /> : null}
                     {quoteFlash ? (
                         <div

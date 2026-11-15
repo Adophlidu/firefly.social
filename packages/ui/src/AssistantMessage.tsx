@@ -1,6 +1,6 @@
 'use client';
 
-import type { ChatToolCallDisplay } from '@dimensiondev/utils/chatPreferences';
+import type { ChatActivityDisplay, ChatToolCallDisplay } from '@dimensiondev/utils/chatPreferences';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
@@ -14,6 +14,7 @@ import { collectMarketCharts } from '#/marketChart.js';
 import { MarketChartCard } from '#/MarketChartCard.js';
 import { MessageActions, type MessageFeedback } from '#/MessageActions.js';
 import { collectMessageSources, type MessageSource } from '#/messageSources.js';
+import { isMinimalVisiblePart } from '#/minimalActivity.js';
 import { previousFileContent, writeTargetPath } from '#/parseFileWrite.js';
 import { ReasoningMarkdown } from '#/ReasoningMarkdown.js';
 import { isQuestionInputPart } from '#/resolveInputAnswer.js';
@@ -74,6 +75,11 @@ export interface AssistantMessageProps {
      * reply text (and any embedded client-tool cards in markdown) remain.
      */
     hideActivityChrome?: boolean;
+    /**
+     * `minimal` drops reasoning and the tool calls that do not wait on the user, so neither a live
+     * activity row nor Worked forms; the host shows its own thinking / tool indicator meanwhile.
+     */
+    activityDisplay?: ChatActivityDisplay;
     /** `window` rolls a live tool-call run through a one-line window until it folds into Worked. */
     toolCallDisplay?: ChatToolCallDisplay;
     /** When the reply finished; shown as the read-only first row of the ⋯ menu. */
@@ -119,6 +125,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.renderPreviewCard !== next.renderPreviewCard ||
         prev.renderFileCards !== next.renderFileCards ||
         prev.hideActivityChrome !== next.hideActivityChrome ||
+        prev.activityDisplay !== next.activityDisplay ||
         prev.toolCallDisplay !== next.toolCallDisplay ||
         prev.time?.label !== next.time?.label ||
         prev.time?.dateTime !== next.time?.dateTime ||
@@ -169,6 +176,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     renderPreviewCard,
     renderFileCards,
     hideActivityChrome = false,
+    activityDisplay = 'detailed',
     toolCallDisplay = 'expanded',
     time,
     onViewSources,
@@ -178,11 +186,16 @@ export const AssistantMessage = memo(function AssistantMessage({
     const isStreaming = message.metadata?.status === 'streaming';
     // Shared views show the answer only — strip reasoning and tool calls before
     // the timeline so Think / Worked / Defillama-style rows never form.
+    // Minimal keeps the cards that wait on the user (questions, approvals) and drops the rest.
     const displayMessage = useMemo((): ChatMessage => {
-        if (!hideActivityChrome) return message;
-        const parts = message.parts.filter((part) => part.type !== 'reasoning' && part.type !== 'dynamic-tool');
+        if (!hideActivityChrome && activityDisplay !== 'minimal') return message;
+        const parts = hideActivityChrome
+            ? message.parts.filter((part) => part.type !== 'reasoning' && part.type !== 'dynamic-tool')
+            : message.parts.filter(isMinimalVisiblePart);
         return parts.length === message.parts.length ? message : { ...message, parts };
-    }, [hideActivityChrome, message]);
+    }, [hideActivityChrome, activityDisplay, message]);
+    // Minimal hides the tool calls, not what they produced: previews, saved files and charts still show.
+    const cardParts = hideActivityChrome ? displayMessage.parts : message.parts;
     const citationTurns = useMemo(() => citationTurnsFromParts(displayMessage.parts), [displayMessage.parts]);
     const copyText = stripFireflyUiComments(
         rewriteSearchCitations(
@@ -202,11 +215,11 @@ export const AssistantMessage = memo(function AssistantMessage({
     const hasQuestion = displayMessage.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
     const timeline = useMemo(() => buildTurnTimeline(displayMessage, { events }), [displayMessage, events]);
     const fileThread = thread ?? [displayMessage];
-    const sandboxPreviewCard = partsHaveClientTool(displayMessage.parts, '@firefly/sandbox-preview')
+    const sandboxPreviewCard = partsHaveClientTool(cardParts, '@firefly/sandbox-preview')
         ? undefined
-        : renderPreviewCard?.(displayMessage.parts);
-    const fileCards = renderFileCards?.(displayMessage.parts);
-    const marketCharts = useMemo(() => collectMarketCharts(displayMessage.parts), [displayMessage.parts]);
+        : renderPreviewCard?.(cardParts);
+    const fileCards = renderFileCards?.(cardParts);
+    const marketCharts = useMemo(() => collectMarketCharts(cardParts), [cardParts]);
     const previewCard =
         (sandboxPreviewCard !== null && sandboxPreviewCard !== undefined) ||
         (fileCards !== null && fileCards !== undefined) ||

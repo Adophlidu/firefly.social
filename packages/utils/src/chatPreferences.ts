@@ -10,6 +10,13 @@ export type ChatDefaultModel = 'smart' | 'balanced' | 'flash';
 /** How live tool calls show until the run folds into Worked: all inline, or the newest one in a one-line window. */
 export type ChatToolCallDisplay = 'expanded' | 'window';
 
+/**
+ * How a reply's work shows. `minimal` hides reasoning and tool calls: a breathing dot while the
+ * model thinks, a spinner while a tool runs, then only the reply. `detailed` shows the activity
+ * timeline and folds it into Worked when the reply settles.
+ */
+export type ChatActivityDisplay = 'minimal' | 'detailed';
+
 /** Typeface for the chat chrome, or for assistant replies. */
 export type ChatFont = 'system' | 'inter' | 'serif';
 
@@ -35,6 +42,8 @@ export interface ChatPreferences {
     enterToSend: boolean;
     /** In-app card when a reply settles while the user is elsewhere. */
     replyNotifications: boolean;
+    activityDisplay: ChatActivityDisplay;
+    /** Only applies to the `detailed` {@link activityDisplay}. */
     toolCallDisplay: ChatToolCallDisplay;
     /** Menus, the composer, and the user's own messages. */
     interfaceFont: ChatFont;
@@ -62,6 +71,7 @@ export const DEFAULT_CHAT_PREFERENCES: Readonly<ChatPreferences> = Object.freeze
     followupSuggestions: true,
     enterToSend: true,
     replyNotifications: true,
+    activityDisplay: 'minimal',
     toolCallDisplay: 'expanded',
     interfaceFont: 'system',
     responseFont: 'system',
@@ -79,6 +89,7 @@ export const CHAT_DEFAULT_CODE_FONT_STACK =
 const CHAT_MONO_FONT_FALLBACK = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
 const CHAT_DEFAULT_MODELS: readonly ChatDefaultModel[] = ['smart', 'balanced', 'flash'];
+const CHAT_ACTIVITY_DISPLAYS: readonly ChatActivityDisplay[] = ['minimal', 'detailed'];
 const CHAT_TOOL_CALL_DISPLAYS: readonly ChatToolCallDisplay[] = ['expanded', 'window'];
 const CHAT_FONTS: readonly ChatFont[] = ['system', 'inter', 'serif'];
 const CHAT_TRANSCRIPT_TEXT_SIZES: readonly ChatTranscriptTextSize[] = ['small', 'medium', 'large'];
@@ -144,6 +155,7 @@ export function parseChatPreferences(raw: string | null | undefined): ChatPrefer
         followupSuggestions: pickBoolean('followupSuggestions'),
         enterToSend: pickBoolean('enterToSend'),
         replyNotifications: pickBoolean('replyNotifications'),
+        activityDisplay: pick(record.activityDisplay, CHAT_ACTIVITY_DISPLAYS, DEFAULT_CHAT_PREFERENCES.activityDisplay),
         toolCallDisplay: pick(
             record.toolCallDisplay,
             CHAT_TOOL_CALL_DISPLAYS,

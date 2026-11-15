@@ -6,6 +6,7 @@ import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensionde
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { parseSandboxPreviewPayload } from '@dimensiondev/ui/sandboxPreview';
 import type { StreamFailure } from '@dimensiondev/ui/turnActivity';
+import type { ChatActivityDisplay } from '@dimensiondev/utils/chatPreferences';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
@@ -46,6 +47,8 @@ interface AssistantMessageProps {
     onBindCredential?: (name: string, resumeCallback: string | undefined) => void;
     /** Shared snapshots: hide Worked / Think chrome; keep tool result cards. */
     hideActivityChrome?: boolean;
+    /** `minimal` keeps only the reply; MessageList shows the thinking / tool indicator meanwhile. */
+    activityDisplay?: ChatActivityDisplay;
     /** When the reply finished, for the ⋯ menu. */
     time?: { label: string; dateTime: string };
     /** Opens the sources panel for this message. */
@@ -70,6 +73,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.onSendFollowup !== next.onSendFollowup ||
         prev.onBindCredential !== next.onBindCredential ||
         prev.hideActivityChrome !== next.hideActivityChrome ||
+        prev.activityDisplay !== next.activityDisplay ||
         prev.time?.label !== next.time?.label ||
         prev.time?.dateTime !== next.time?.dateTime ||
         prev.onViewSources !== next.onViewSources ||
@@ -101,6 +105,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     onSendFollowup,
     onBindCredential,
     hideActivityChrome = false,
+    activityDisplay = 'detailed',
     time,
     onViewSources,
     failure = null,
@@ -196,6 +201,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             renderPreviewCard={renderPreviewCard}
             renderFileCards={renderFileCards}
             hideActivityChrome={hideActivityChrome}
+            activityDisplay={activityDisplay}
             toolCallDisplay={toolCallDisplay}
             time={time}
             onViewSources={handleViewSources}

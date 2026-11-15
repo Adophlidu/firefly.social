@@ -156,6 +156,9 @@ msgstr "任意玩家四杀"
 msgid "firefly.eth reposted your tips"
 msgstr "firefly.eth 转发了你的打赏"
 
+msgid "Show reasoning and tool calls, folded into Worked"
+msgstr "显示推理与工具调用，完成后折叠为“已完成工作”"
+
 msgid "Enter your email address below, and we’ll send a one-time passcode to confirm your address"
 msgstr "请输入你的邮箱地址，我们将发送一次性验证码以确认你的邮箱"
 
@@ -1121,6 +1124,9 @@ msgstr "兴趣"
 msgid "No malicious mining activities found."
 msgstr "未发现恶意挖矿活动。"
 
+msgid "Reply activity"
+msgstr "回复过程"
+
 msgid "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 msgstr "<0>已创建的代币数量减去已销毁（从流通中移除）的代币数量。它相当于股票市场上的流通股。</0><1>总供应量 = 链上供应量 - 已销毁的代币</1>"
 
@@ -1446,6 +1452,9 @@ msgstr "找不到网页"
 
 msgid "Trade liked."
 msgstr "已点赞交易动态。"
+
+msgid "Minimal"
+msgstr "简洁"
 
 msgid "Connect Email"
 msgstr "绑定邮箱"
@@ -4641,6 +4650,9 @@ msgstr "对话文字大小"
 msgid "Balanced"
 msgstr "均衡"
 
+msgid "Show only the reply, with an indicator while it works"
+msgstr "只显示回复，处理中显示指示器"
+
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上关注 {displayName} 失败。"
 
@@ -7079,6 +7091,9 @@ msgstr "解除屏蔽"
 msgid "Bad Request. Please check your request."
 msgstr "请求错误。请检查你的请求。"
 
+msgid "Detailed"
+msgstr "详细"
+
 msgid "Sorry, there is no wallet address available for tipping."
 msgstr "对不起，未找到合适的地址用来打赏。"
 
@@ -7667,6 +7682,9 @@ msgstr "双方球队均得分 - 下半场"
 
 msgid "Failed to archive chats."
 msgstr "归档聊天失败。"
+
+msgid "How reasoning and tool calls show while a reply is working."
+msgstr "回复生成时推理与工具调用的展示方式。"
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "订单已成交：{side} {amount} {coin}，均价 ${averagePrice}"

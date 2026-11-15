@@ -158,6 +158,9 @@ msgstr "Any Player Quadra Kill"
 msgid "firefly.eth reposted your tips"
 msgstr "firefly.eth reposted your tips"
 
+msgid "Show reasoning and tool calls, folded into Worked"
+msgstr "Show reasoning and tool calls, folded into Worked"
+
 msgid "Enter your email address below, and we’ll send a one-time passcode to confirm your address"
 msgstr "Enter your email address below, and we’ll send a one-time passcode to confirm your address"
 
@@ -1127,6 +1130,9 @@ msgstr "Interests"
 msgid "No malicious mining activities found."
 msgstr "No malicious mining activities found."
 
+msgid "Reply activity"
+msgstr "Reply activity"
+
 msgid "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 msgstr "<0>The amount of coins that have already been created, minus any coins that have been burned (removed from circulation). It is comparable to outstanding shares in the stock market.</0><1>Total Supply = Onchain supply - burned tokens</1>"
 
@@ -1455,6 +1461,9 @@ msgstr "Page not found"
 
 msgid "Trade liked."
 msgstr "Trade liked."
+
+msgid "Minimal"
+msgstr "Minimal"
 
 msgid "Connect Email"
 msgstr "Connect Email"
@@ -4668,6 +4677,9 @@ msgstr "Transcript text size"
 msgid "Balanced"
 msgstr "Balanced"
 
+msgid "Show only the reply, with an indicator while it works"
+msgstr "Show only the reply, with an indicator while it works"
+
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "Failed to follow {displayName} on {sourceName}."
 
@@ -7118,6 +7130,9 @@ msgstr "Unblock"
 msgid "Bad Request. Please check your request."
 msgstr "Bad Request. Please check your request."
 
+msgid "Detailed"
+msgstr "Detailed"
+
 msgid "Sorry, there is no wallet address available for tipping."
 msgstr "Sorry, there is no wallet address available for tipping."
 
@@ -7707,6 +7722,9 @@ msgstr "Both Teams To Score - 2nd Half"
 
 msgid "Failed to archive chats."
 msgstr "Failed to archive chats."
+
+msgid "How reasoning and tool calls show while a reply is working."
+msgstr "How reasoning and tool calls show while a reply is working."
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
