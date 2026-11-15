@@ -587,9 +587,29 @@ export function ChatSession({
         requestHostSessionSync(effectiveSessionId);
     }, [effectiveSessionId, isIncognito]);
 
-    const send = agent.send;
-    const respond = agent.respond;
     const messages = agent.data.messages;
+    const messagesRef = useRef(messages);
+    messagesRef.current = messages;
+    // Follow-up chips show only under a reply this mount started; a reload or a resume shows none.
+    // Holds the message ids that predate the latest local send or answer.
+    const [followupBaseline, setFollowupBaseline] = useState<ReadonlySet<string> | null>(null);
+    const agentSend = agent.send;
+    const send = useCallback(
+        (...args: Parameters<typeof agentSend>) => {
+            setFollowupBaseline(new Set(messagesRef.current.map((message) => message.id)));
+            return agentSend(...args);
+        },
+        [agentSend],
+    );
+    const agentRespond = agent.respond;
+    const respond = useCallback(
+        (...args: Parameters<typeof agentRespond>) => {
+            // Answering continues the waiting reply, so that reply still counts as new.
+            setFollowupBaseline(new Set(messagesRef.current.slice(0, -1).map((message) => message.id)));
+            return agentRespond(...args);
+        },
+        [agentRespond],
+    );
     const streamEvents = agent.events;
     const lastMessage = messages.at(-1);
     // An approval, a question or a sign-in keeps its turn open (`turn.waiting`)
@@ -740,6 +760,9 @@ export function ChatSession({
     const displayThread = useRafCoalescedValue(liveThread, isBusy);
     const displayMessages = displayThread.messages;
     const hasMessages = visibleMessages.length > 0;
+    const lastDisplayMessageId = displayMessages.at(-1)?.id;
+    const isLatestReplyLive =
+        followupBaseline !== null && lastDisplayMessageId !== undefined && !followupBaseline.has(lastDisplayMessageId);
     hasMessagesRef.current = hasMessages;
 
     const lastSyncedPreviewUrls = useRef('');
@@ -1576,7 +1599,7 @@ export function ChatSession({
                         onFeedback={effectiveSessionId && !isIncognito ? handleFeedback : undefined}
                         onFeedbackComment={effectiveSessionId && !isIncognito ? handleFeedbackComment : undefined}
                         sessionId={effectiveSessionId}
-                        onSendFollowup={isReadOnly || quotaBlock ? undefined : handleSendFollowup}
+                        onSendFollowup={isReadOnly || quotaBlock || !isLatestReplyLive ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}
                         onAskSelection={isReadOnly ? undefined : handleAskSelection}
                         onPreviewFile={embedded ? requestHostOpenFilePreview : undefined}
