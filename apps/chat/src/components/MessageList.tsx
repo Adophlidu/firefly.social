@@ -7,12 +7,11 @@ import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
 import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { MessageQuickNav } from '@dimensiondev/ui/MessageQuickNav';
 import { collectMessageSources } from '@dimensiondev/ui/messageSources';
 import { MessageSourcesPanel } from '@dimensiondev/ui/MessageSourcesPanel';
-import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
+import { ThinkingIndicator, ThinkingShimmer } from '@dimensiondev/ui/ThinkingIndicator';
 import { hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import type { UserMessage } from '@dimensiondev/ui/UserMessage';
@@ -215,14 +214,8 @@ export const MessageList = memo(function MessageList({
         return placement ? { kind: 'thinking', afterIndex: placement.afterIndex } : null;
     }, [streamFailure, minimal, status, messages]);
     const showThinking = thinkingPlacement !== null;
-    const thinkingIndicator =
-        thinkingPlacement?.kind === 'tool' ? (
-            <div className="flex items-center py-1">
-                <LoadingIcon size="sm" className="text-second" />
-            </div>
-        ) : (
-            <ThinkingIndicator />
-        );
+    // Minimal shows one shimmering "Thinking…" whether the model reasons or a tool runs.
+    const thinkingIndicator = minimal ? <ThinkingShimmer /> : <ThinkingIndicator />;
 
     const pinToBottom = useCallback(() => {
         if (!followingRef.current || userScrollingRef.current) return;

@@ -26,3 +26,36 @@
         animation: none;
     }
 }
+
+.thinking-indicator__shimmer {
+    color: transparent;
+    background-image: linear-gradient(
+        100deg,
+        var(--color-second) 0%,
+        var(--color-second) 35%,
+        rgb(var(--color-main)) 50%,
+        var(--color-second) 65%,
+        var(--color-second) 100%
+    );
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: thinking-indicator-shimmer 1.8s linear infinite;
+}
+
+@keyframes thinking-indicator-shimmer {
+    from {
+        background-position: 100% 0;
+    }
+    to {
+        background-position: 0% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .thinking-indicator__shimmer {
+        animation: none;
+        color: var(--color-second);
+        background-image: none;
+    }
+}
