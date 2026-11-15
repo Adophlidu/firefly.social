@@ -470,7 +470,10 @@ export const MessageList = memo(function MessageList({
                                             onPreviewFile={onPreviewFile}
                                         />
                                     )}
-                                    {showThinkingAfter ? thinkingIndicator : null}
+                                    {showThinkingAfter ? (
+                                        // Minimal has no Worked row; space the reply and its placeholder off the user message.
+                                        <div className={cn({ 'mt-4': minimal })}>{thinkingIndicator}</div>
+                                    ) : null}
                                 </Fragment>
                             );
                         }
@@ -489,7 +492,9 @@ export const MessageList = memo(function MessageList({
                                 <div
                                     data-assistant-message=""
                                     data-message-id={message.id}
-                                    className="relative min-w-0"
+                                    className={cn('relative min-w-0', {
+                                        'mt-4': minimal && messages[index - 1]?.role === 'user',
+                                    })}
                                 >
                                     <AssistantMessage
                                         message={message}
