@@ -50,7 +50,6 @@ export function ProfileActivities({ address }: ProfileActivitiesProps) {
             }}
             NoResultsFallbackProps={{
                 message: <Trans>No activities yet</Trans>,
-                description: <Trans>Articles and DAO votes from this wallet will show up here.</Trans>,
             }}
         />
     );

@@ -81,7 +81,6 @@ export const ProfilePredictionTimeline = memo<ProfilePredictionTimelineProps>(fu
             NoResultsFallbackProps={{
                 size: fallbackSize,
                 message: <Trans>No predictions yet</Trans>,
-                description: <Trans>Polymarket orders from this wallet will show up here.</Trans>,
             }}
         />
     );

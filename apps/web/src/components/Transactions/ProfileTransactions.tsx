@@ -25,16 +25,6 @@ interface ProfileTransactionsProps {
     sources?: Array<Source.Swap | Source.Perps>;
 }
 
-function getEmptyDescription(sources: Array<Source.Swap | Source.Perps>) {
-    if (sources.length === 1 && sources[0] === Source.Swap) {
-        return <Trans>Token swaps from this wallet will show up here.</Trans>;
-    }
-    if (sources.length === 1 && sources[0] === Source.Perps) {
-        return <Trans>Hyperliquid perps trades from this wallet will show up here.</Trans>;
-    }
-    return <Trans>Token swaps and Hyperliquid perps trades from this wallet will show up here.</Trans>;
-}
-
 export function ProfileTransactions({ address, fallbackSize, sources: pinnedSources }: ProfileTransactionsProps) {
     const { selectedChainId } = useTransactionsStateStore(getAddressType(address));
     const { selectedTypes } = useTradesTypeFilterStore(TradesFilterNamespace.Profile);
@@ -94,7 +84,6 @@ export function ProfileTransactions({ address, fallbackSize, sources: pinnedSour
             NoResultsFallbackProps={{
                 size: fallbackSize,
                 message: <Trans>No trades yet</Trans>,
-                description: getEmptyDescription(sources),
             }}
         />
     );
