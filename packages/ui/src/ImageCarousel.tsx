@@ -4,7 +4,7 @@ import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
-import { type HTMLAttributes, memo, useEffect, useRef } from 'react';
+import { type HTMLAttributes, memo, type ReactNode, useEffect, useRef } from 'react';
 
 import { IconButton } from '#/IconButton.js';
 import { RemoveButton } from '#/RemoveButton.js';
@@ -20,6 +20,8 @@ export interface ImageCarouselProps extends Omit<HTMLAttributes<HTMLDivElement>,
     images: ImageCarouselItem[];
     /** Shows a remove badge on each tile; omit for a read-only row. */
     onRemove?: (image: ImageCarouselItem) => void;
+    /** Wraps each tile's image, e.g. in a link that opens a preview. */
+    renderImage?: (img: ReactNode, image: ImageCarouselItem, index: number) => ReactNode;
 }
 
 const ARROW_CLASS_NAME =
@@ -29,6 +31,7 @@ const ARROW_CLASS_NAME =
 export const ImageCarousel = memo(function ImageCarousel({
     images,
     onRemove,
+    renderImage,
     className,
     ...props
 }: ImageCarouselProps) {
@@ -44,20 +47,25 @@ export const ImageCarousel = memo(function ImageCarousel({
     return (
         <div {...props} className={cn('relative', className)}>
             <div ref={scrollRef} className="no-scrollbar flex gap-2 overflow-x-auto" onScroll={onScroll}>
-                {images.map((image) => (
-                    <div key={image.id} className="relative h-[240px] w-[192px] shrink-0">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                {images.map((image, index) => {
+                    const img = (
+                        // eslint-disable-next-line @next/next/no-img-element
                         <img
                             className="size-full rounded-lg object-cover"
                             loading="lazy"
                             src={image.src}
                             alt={image.alt ?? ''}
                         />
-                        {onRemove ? (
-                            <RemoveButton className="absolute right-1 top-1 z-10" onClick={() => onRemove(image)} />
-                        ) : null}
-                    </div>
-                ))}
+                    );
+                    return (
+                        <div key={image.id} className="relative h-[240px] w-[192px] shrink-0">
+                            {renderImage ? renderImage(img, image, index) : img}
+                            {onRemove ? (
+                                <RemoveButton className="absolute right-1 top-1 z-10" onClick={() => onRemove(image)} />
+                            ) : null}
+                        </div>
+                    );
+                })}
             </div>
             {!hiddenLeft ? (
                 <IconButton

@@ -14,7 +14,7 @@ import { VideoIcon } from '@dimensiondev/icons/VideoIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Popover, Transition } from '@headlessui/react';
-import { t } from '@lingui/core/macro';
+import { plural, t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type ChangeEvent, Fragment, memo, useMemo, useRef } from 'react';
 
@@ -150,6 +150,12 @@ export const Media = memo(function Media({ close }: MediaProps) {
                     onChange={handleVideoChange}
                 />
             </div>
+            <p className="px-3 pt-2 text-xs text-secondary">
+                {plural(maxVideoCount, {
+                    one: `Up to ${maxImageCount} images or # video per post`,
+                    other: `Up to ${maxImageCount} images or # videos per post`,
+                })}
+            </p>
         </div>
     );
 

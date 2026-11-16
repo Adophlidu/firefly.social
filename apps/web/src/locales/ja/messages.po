@@ -6747,6 +6747,11 @@ msgstr "決勝"
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "この機能を使用するには {sourceName} アカウントを接続する必要があります。"
 
+#. js-lingui:icu=%7BmaxVideoCount%2C+plural%2C+one+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+video+per+post%7D+other+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+videos+per+post%7D%7D&pluralize_on=maxVideoCount
+msgid "Up to {maxImageCount} images or # video per post"
+msgid_plural "Up to {maxImageCount} images or # videos per post"
+msgstr[0] "1件の投稿につき画像は最大{maxImageCount}枚、動画は最大#本まで"
+
 msgid "L"
 msgstr "敗"
 

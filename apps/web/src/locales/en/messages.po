@@ -6785,6 +6785,12 @@ msgstr "Final"
 msgid "You need to connect your {sourceName} account to use this feature."
 msgstr "You need to connect your {sourceName} account to use this feature."
 
+#. js-lingui:icu=%7BmaxVideoCount%2C+plural%2C+one+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+video+per+post%7D+other+%7BUp+to+%7BmaxImageCount%7D+images+or+%23+videos+per+post%7D%7D&pluralize_on=maxVideoCount
+msgid "Up to {maxImageCount} images or # video per post"
+msgid_plural "Up to {maxImageCount} images or # videos per post"
+msgstr[0] "Up to {maxImageCount} images or # video per post"
+msgstr[1] "Up to {maxImageCount} images or # videos per post"
+
 msgid "L"
 msgstr "L"
 

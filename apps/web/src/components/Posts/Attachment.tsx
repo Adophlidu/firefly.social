@@ -6,6 +6,7 @@ import { AttachmentType } from '@dimensiondev/enums';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { MusicIcon } from '@dimensiondev/icons/MusicIcon';
 import { PlayIcon } from '@dimensiondev/icons/PlayIcon';
+import { ImageCarousel } from '@dimensiondev/ui/ImageCarousel';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
@@ -19,9 +20,13 @@ import { VideoSwiper } from '#/components/Posts/VideoSwiper.js';
 import { WithPreviewLink } from '#/components/Posts/WithPreviewLink.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { formatImageUrl } from '#/helpers/formatImageUrl.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
 import type { Attachment, Post } from '#/providers/types/SocialMedia.js';
 
 const Audio = dynamic(() => import('#/components/Posts/Audio.js').then((module) => module.Audio), { ssr: false });
+
+// Above this many images a post scrolls them horizontally in one row
+const MAX_GRID_IMAGES = 4;
 
 const getClass = (size: number) => {
     if (size === 1) {
@@ -141,7 +146,13 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
     });
     const asset = imageAttachments[0];
 
-    const attachmentsSnapshot = isDetail ? imageAttachments : imageAttachments.slice(0, minimal ? 4 : 9);
+    const showCarousel =
+        !minimal &&
+        imageAttachments.length > MAX_GRID_IMAGES &&
+        imageAttachments.every((x) => x.type === AttachmentType.Image);
+
+    const attachmentsSnapshot =
+        isDetail || showCarousel ? imageAttachments : imageAttachments.slice(0, minimal ? 4 : 9);
     const moreImageCount = imageAttachments.length - attachmentsSnapshot.length; // If it is 0 or below, there are no more images
 
     const handleImageError = useCallback(
@@ -240,7 +251,20 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                 </WithPreviewLink>
             ) : null}
 
-            {attachmentsSnapshot.length > 1 ? (
+            {showCarousel ? (
+                <ImageCarousel
+                    onClick={stopPropagation}
+                    images={attachmentsSnapshot.map((attachment, index) => ({
+                        id: `${index}-${attachment.uri}`,
+                        src: formatImageUrl(attachment.uri, IMAGE_KIT_ATTACHMENT),
+                    }))}
+                    renderImage={(img, _, index) => (
+                        <WithPreviewLink post={post} index={index}>
+                            {img}
+                        </WithPreviewLink>
+                    )}
+                />
+            ) : attachmentsSnapshot.length > 1 ? (
                 <div
                     className={cn(
                         getClass(attachmentsSnapshot.length)?.row ?? '',
