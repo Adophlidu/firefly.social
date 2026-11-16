@@ -1,5 +1,6 @@
 import { cn } from '@dimensiondev/utils/cn';
-import { isValidElement, type HTMLAttributes, type ReactNode, type Ref } from 'react';
+import { getReactNodeText } from '@dimensiondev/utils/getReactNodeText';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 
 export interface MenuListItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
     ref?: Ref<HTMLDivElement>;
@@ -10,15 +11,6 @@ export interface MenuListItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 
     description?: ReactNode;
     /** Trailing action, e.g. a CopyTextButton; stop its click from reaching the row. */
     trailing?: ReactNode;
-}
-
-/** Flatten a ReactNode into plain text for the native title tooltip on truncated lines. */
-function getReactNodeText(node: ReactNode): string {
-    if (node == null || typeof node === 'boolean') return '';
-    if (typeof node === 'string' || typeof node === 'number') return String(node);
-    if (Array.isArray(node)) return node.map(getReactNodeText).join('');
-    if (isValidElement<{ children?: ReactNode }>(node)) return getReactNodeText(node.props.children);
-    return '';
 }
 
 /**
