@@ -17,8 +17,20 @@ describe('MenuListItem', () => {
 
         expect(html).toContain('alt="Ethereum"');
         expect(html).toContain('>Ethereum</div>');
-        expect(html).toMatch(/<div class="[^"]*text-second[^"]*">0x4f2b\.\.\.ed87<\/div>/);
+        expect(html).toMatch(/title="0x4f2b\.\.\.ed87"/);
+        expect(html).toMatch(/<div class="[^"]*text-second[^"]*"[^>]*>0x4f2b\.\.\.ed87<\/div>/);
         expect(html).toContain('<button type="button">Copy</button>');
+    });
+
+    test('exposes wrapped description text on the native title tooltip', () => {
+        const html = renderToStaticMarkup(
+            createElement(MenuListItem, {
+                title: 'Minimal',
+                description: createElement('span', null, 'Show only the reply, with an indicator while it works'),
+            }),
+        );
+
+        expect(html).toMatch(/title="Show only the reply, with an indicator while it works"/);
     });
 
     test('drops the secondary line when there is no description', () => {
