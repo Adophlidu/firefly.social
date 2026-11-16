@@ -28,14 +28,9 @@ const TelegramConnectButton = memo(function TelegramConnectButton() {
     }, []);
 
     return (
-        <div className="flex flex-col items-center gap-4">
-            <p className="text-center text-sm font-medium text-second">
-                <Trans>Connect Telegram to chat with Firefly AI there.</Trans>
-            </p>
-            <ActionButton size="sm" loading={connecting} onClick={connect}>
-                <Trans>Connect Telegram</Trans>
-            </ActionButton>
-        </div>
+        <ActionButton size="sm" loading={connecting} onClick={connect}>
+            <Trans>Connect Telegram</Trans>
+        </ActionButton>
     );
 });
 
@@ -136,7 +131,14 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             onArchive={archiveSession}
             onDelete={deleteSession}
             telegramTab
-            telegramEmptyAction={connections.isFetched && !telegramConnected ? <TelegramConnectButton /> : undefined}
+            telegramEmpty={
+                connections.isFetched && !telegramConnected
+                    ? {
+                          message: <Trans>Connect Telegram to chat with Firefly AI there.</Trans>,
+                          action: <TelegramConnectButton />,
+                      }
+                    : undefined
+            }
             bookmarks={{
                 sessions: bookmarked.data,
                 error: Boolean(bookmarked.isError && bookmarked.data === undefined && !bookmarked.isFetching),

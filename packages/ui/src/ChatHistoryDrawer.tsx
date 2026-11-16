@@ -181,8 +181,8 @@ export interface ChatHistoryDrawerProps extends ChatHistorySessionsProps {
      * and omit the channel badge.
      */
     telegramTab?: boolean;
-    /** Shown under the Telegram tab's empty placeholder, such as a connect button. */
-    telegramEmptyAction?: ReactNode;
+    /** Replaces the Telegram tab's empty placeholder text and adds an action, such as a connect prompt. */
+    telegramEmpty?: { message: ReactNode; action?: ReactNode };
 }
 
 export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
@@ -205,7 +205,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onDelete,
     bookmarks,
     telegramTab = false,
-    telegramEmptyAction,
+    telegramEmpty,
 }: ChatHistoryDrawerProps) {
     const { t } = useLingui();
     const { setRef } = useDisableScrollPassive();
@@ -325,8 +325,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                             <NoResultsFallback
                                                 size="md"
                                                 illustration={ChatHistoryEmptyIcon}
-                                                message={t`Telegram chats will appear here.`}
-                                                action={telegramEmptyAction}
+                                                message={telegramEmpty?.message ?? t`Telegram chats will appear here.`}
+                                                action={telegramEmpty?.action}
                                             />
                                         }
                                     />
