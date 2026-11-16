@@ -78,8 +78,11 @@ export interface CompositePost {
     // Local publishing identity; never included in Lens post metadata.
     useFireflyLensAccount?: boolean;
 
-    // LPT-1 (Lens Post Tag Protocol) — set when composing an Orb comment so the
-    // published Lens root post carries machine-readable tags + position attributes.
+    // Orb comment metadata — set when composing an Orb comment so the published
+    // Lens root post carries machine-readable tags + protocol/position attributes.
+    // The carrier names say `lpt1` for historical reasons but are protocol-
+    // generic: Polymarket events send legacy `lpt1/*` tags, perps and token
+    // pages send LTP-1 tags plus `ltp1.context` / `firefly.position` attributes.
     lpt1Tags?: string[];
     lpt1Attributes?: MetadataAttribute[];
 }

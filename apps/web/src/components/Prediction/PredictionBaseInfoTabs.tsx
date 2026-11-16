@@ -1,12 +1,12 @@
 'use client';
 
+import { PredictionPlatform } from '@dimensiondev/enums';
 import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useContext } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
-import { FIFA_SLUG } from '#/constants/bets.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { BetsEventInfoTab, useBetsEventInfoTab } from '#/hooks/prediction/useBetsEventInfoTab.js';
 import {
@@ -48,8 +48,8 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
     eventSlug,
 }) {
     const { platform } = useContext(PredictionContext);
-    // Orb comments are FIFA-only for now
-    const showComments = !!eventSlug?.startsWith(FIFA_SLUG);
+    // Comments tab is Polymarket-only (not Opinion), for every event with a slug.
+    const showComments = platform === PredictionPlatform.Polymarket && !!eventSlug;
     const [tab, setTab] = useBetsEventInfoTab(showResolution, showComments);
 
     const handleTabChange = (newTab: BetsEventInfoTab) => {

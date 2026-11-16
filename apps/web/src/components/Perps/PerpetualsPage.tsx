@@ -243,6 +243,8 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
 
     useEffect(() => {
         if (!accountAddress) return;
+        // Comments has no per-tab analytics in the ticket; only the trading tabs report.
+        if (accountTab === 'comments') return;
         const eventId =
             accountTab === 'positions'
                 ? EventId.PERPS_POSITIONS_LIST_OPEN_SUCCESS
@@ -614,6 +616,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                 </div>
                 <PerpsAccountPanels
                     address={accountAddress}
+                    coin={toRawPerpsMarketName(selectedCoin)}
                     markPriceByCoin={markPriceByCoin}
                     tab={accountTab}
                     onTabChange={handleAccountTabChange}

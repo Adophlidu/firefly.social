@@ -157,8 +157,9 @@ export function lpt1ItemTag(eventSlug: string): string {
 /**
  * Lowercase unpadded RFC-4648 Base32 encoding (spec §7). No new dependency —
  * Web Crypto gives us the SHA-256 bytes; this turns them into the Base32 alphabet.
+ * Also reused by the LTP-1 asset digest (`helpers/ltp1.ts`).
  */
-function encodeBase32Unpadded(bytes: Uint8Array): string {
+export function encodeBase32Unpadded(bytes: Uint8Array): string {
     // Bitwise ops are required to repack 8-bit bytes into 5-bit Base32 groups.
     /* eslint-disable no-bitwise */
     let bits = 0;
@@ -512,7 +513,7 @@ export function buildOrbComposePayload({
  * `lpt1/source/polymarket`, `lpt1/item/{eventSlug}`) and the `worldcup`
  * interop tag. A reply is scoped to its event through its parent (`commentOn`)
  * and is nested under that parent by `OrbReplies` (parent-child fetch), so
- * carrying the discovery tags would make it match `getLensPostsByLpt1Item`
+ * carrying the discovery tags would make it match `getLensPostsByLpt1Tags`
  * (event Comments) and render as a standalone root post. The position block
  * alone is all iOS/Orb and web need to render the reply's pill.
  */

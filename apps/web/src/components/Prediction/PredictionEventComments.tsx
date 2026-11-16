@@ -1,26 +1,27 @@
 'use client';
 
-import { ScrollListKey, Source } from '@dimensiondev/enums';
-import { MailIcon } from '@dimensiondev/icons/MailIcon';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { createIndicator } from '@dimensiondev/utils/pageable';
-import { Trans } from '@lingui/react/macro';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useContext, useMemo } from 'react';
 
-import { ListInPage } from '#/components/ListInPage.js';
-import { OrbCommentCell } from '#/components/Posts/OrbCommentCell.js';
-import { OrbReplies } from '#/components/Posts/OrbReplies.js';
+import { OrbCommentsSection } from '#/components/Posts/OrbCommentsSection.js';
+import { PositionBadge } from '#/components/Posts/PositionBadge.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { openOrbCommentCompose } from '#/controllers/openOrbCommentCompose.js';
+import { buildOrbComposePayload, lpt1EventQueryTags } from '#/helpers/lpt1.js';
+import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
 import { useOrbReplyPosition } from '#/hooks/prediction/useOrbReplyPosition.js';
-import { getLensPostsByLpt1Item } from '#/providers/lens/getLensPostsByLpt1Item.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 import type { SportTeam } from '#/types/prediction.js';
 
 interface PredictionEventCommentsProps {
     eventSlug: string;
 }
 
+/**
+ * The Polymarket event Comments tab — the Polymarket flavour of
+ * `OrbCommentsSection`: the event-scoped legacy-`lpt1` query, the prediction
+ * `PositionBadge` resolved from PredictionContext, and the FIFA-only World Cup
+ * channel/interop tags (via `openOrbCommentCompose`).
+ */
 export const PredictionEventComments = memo<PredictionEventCommentsProps>(function PredictionEventComments({
     eventSlug,
 }) {
@@ -30,8 +31,6 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
         [event?.sportData?.homeTeam, event?.sportData?.awayTeam],
     );
 
-    const listKey = `${ScrollListKey.Comment}:orb:${eventSlug}`;
-
     // Pre-fetch the commenter's largest position in this event (NOT on click —
     // click must stay instant) so it can be attached to the published Orb comment.
     // Shared with the post-detail page via `useOrbReplyPosition`,
@@ -39,55 +38,35 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
     // `position-operation` event (stale-cache fix).
     const lpt1Position = useOrbReplyPosition({ eventSlug, event });
 
-    const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['posts', Source.Lens, 'orb-comments', eventSlug],
-        queryFn: ({ pageParam }) => getLensPostsByLpt1Item(eventSlug, createIndicator(undefined, pageParam)),
-        initialPageParam: '',
-        getNextPageParam: (lastPage) => lastPage.nextIndicator?.id,
-        select: (data) => data.pages.flatMap((x) => x.data),
-    });
+    // The badge resolves its market title + outcome label from the event's markets.
+    const renderBadge = (post: Post) => {
+        const { marketTitle, outcomeLabel } = resolvePositionDisplayContext(post, event?.markets);
+        return <PositionBadge post={post} teams={teams} marketTitle={marketTitle} outcomeLabel={outcomeLabel} />;
+    };
+
+    // Same reply payload the cell built internally before the section extraction,
+    // so a root comment and a reply from the same author/event can't drift.
+    const replyComposeOptions = useMemo(
+        () => ({
+            ...buildOrbComposePayload({ eventSlug, position: lpt1Position, scope: 'reply' }),
+            lockThread: true,
+            useFireflyLensAccount: true,
+        }),
+        [eventSlug, lpt1Position],
+    );
 
     return (
-        <div className="px-4 pt-4">
-            <ClickableButton
-                className="mb-3 flex h-10 w-full items-center rounded-2xl border border-line bg-primaryBottom px-4 text-left text-medium text-second"
-                onClick={() => {
-                    // Always publishes as the Firefly Social Account (postToFireflyLens,
-                    // dispatched from crossPost.ts on useFireflyLensAccount) — no account setup needed here.
-                    openOrbCommentCompose({ eventSlug, position: lpt1Position ?? undefined });
-                }}
-            >
-                <Trans>Add a comment</Trans>
-            </ClickableButton>
-
-            <ListInPage
-                source={Source.Lens}
-                queryResult={queryResult}
-                VirtualListProps={{
-                    listKey,
-                    computeItemKey: (index, post) => `${post.postId}-${index}`,
-                    // eslint-disable-next-line react/no-unstable-nested-components -- render prop, not a component
-                    itemContent: (index, post) => (
-                        <OrbCommentCell
-                            key={post.postId}
-                            post={post}
-                            teams={teams}
-                            listKey={listKey}
-                            index={index}
-                            // Thread the replier's own LPT-1 position onto replies opened from
-                            // this top-level Orb comment so the reply renders a position pill too.
-                            eventSlug={eventSlug}
-                            position={lpt1Position}
-                            footer={<OrbReplies post={post} teams={teams} />}
-                        />
-                    ),
-                }}
-                NoResultsFallbackProps={{
-                    size: 'md',
-                    icon: <MailIcon />,
-                    message: <Trans>Be the first one to comment!</Trans>,
-                }}
-            />
-        </div>
+        <OrbCommentsSection
+            queryTags={lpt1EventQueryTags(eventSlug)}
+            queryScopeKey={eventSlug}
+            openCompose={() => {
+                // Always publishes as the Firefly Social Account (postToFireflyLens,
+                // dispatched from crossPost.ts on useFireflyLensAccount) — no account setup needed here.
+                openOrbCommentCompose({ eventSlug, position: lpt1Position ?? undefined });
+            }}
+            renderBadge={renderBadge}
+            replyComposeOptions={() => replyComposeOptions}
+            teams={teams}
+        />
     );
 });

@@ -18,8 +18,13 @@ export interface ComposeModalOpenProps {
     isAnonymous?: boolean;
     disabledSources?: SocialSource[];
     disableSchedule?: boolean;
-    /** LPT-1 tags + position attributes for an Orb comment (Lens root post). */
+    /** Marks an Orb comment (published through the Firefly Lens account). */
     useFireflyLensAccount?: boolean;
+    /**
+     * Orb comment metadata (Lens root post): machine-readable tags + protocol/
+     * position attributes. The carrier names say `lpt1` for historical reasons
+     * but are protocol-generic — see `types/compose.ts`.
+     */
     lpt1Tags?: string[];
     lpt1Attributes?: MetadataAttribute[];
     /**

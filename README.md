@@ -41,7 +41,6 @@ pnpm lingui            # extract and compile i18n catalogs
 - `docs/domain.md`: what the product is, sources and sessions, wallets, betting, perps, DMs, workers, releases.
 - `docs/i18n.md`: Lingui workflow and catalog translation.
 - `docs/adr/`: architecture decision records.
-- `docs/lpt1-lens-post-tag-protocol.md`: the LPT-1 Lens post-tag protocol used for Orb comments.
 - `CONTEXT.md`: domain glossary.
 
 ## Contributing

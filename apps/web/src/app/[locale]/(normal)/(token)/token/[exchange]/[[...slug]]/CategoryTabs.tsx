@@ -47,6 +47,7 @@ export const CategoryTabs = memo<Props>(function CategoryTabs({ token, ...rest }
         ) : (
             <Trans>Holders</Trans>
         ),
+        [TokenCategory.Comments]: <Trans>Comments</Trans>,
     };
 
     const current = search.get('category');

@@ -734,6 +734,7 @@ export enum TokenCategory {
     Feeds = 'feeds',
     About = 'about',
     Holders = 'holders',
+    Comments = 'comments',
 }
 
 export enum TokenPlatformType {

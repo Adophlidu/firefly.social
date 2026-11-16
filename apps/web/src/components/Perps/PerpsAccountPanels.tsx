@@ -53,6 +53,7 @@ import {
     type OpenOrderDirection,
 } from '#/components/Perps/openOrderPresentation.js';
 import type { PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
+import { PerpsComments } from '#/components/Perps/PerpsComments.js';
 import {
     formatPerpsFundingPaymentUsd,
     formatPerpsMarginUsd,
@@ -66,6 +67,8 @@ import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 
 interface Props {
     address?: PerpsAddress;
+    /** Raw Hyperliquid coin name ("BTC") — scopes the Comments tab to the market. */
+    coin: string;
     markPriceByCoin: ReadonlyMap<string, string>;
     tab: PerpsAccountTab;
     onTabChange: (tab: PerpsAccountTab) => void;
@@ -190,6 +193,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
         { id: 'positions' as const, label: <Trans>Positions</Trans> },
         { id: 'orders' as const, label: <Trans>Open Orders</Trans> },
         { id: 'history' as const, label: <Trans>Trading History</Trans> },
+        { id: 'comments' as const, label: <Trans>Comments</Trans> },
     ];
     return (
         <TabBar value={tab} onValueChange={(value) => onChange(value as PerpsAccountTab)}>
@@ -208,7 +212,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
                         )}
                     >
                         {item.label}
-                        {item.id === 'history' ? '' : `(${counts[item.id]})`}
+                        {item.id === 'history' || item.id === 'comments' ? '' : `(${counts[item.id]})`}
                     </TabBarItem>
                 ))}
             </TabBarList>
@@ -903,6 +907,7 @@ const MobileHistoryCards = memo(function MobileHistoryCards({
 
 function AuthenticatedPanels({
     address,
+    coin,
     markPriceByCoin,
     tab,
     onTabChange,
@@ -970,7 +975,7 @@ function AuthenticatedPanels({
         isLoading: orderQueries.some((query) => query.isLoading),
         error: orderQueries.find((query) => query.error)?.error,
     };
-    const counts = { positions: positions.length, orders: orders.length, history: tradingHistory.length };
+    const counts = { positions: positions.length, orders: orders.length, history: tradingHistory.length, comments: 0 };
     const szDecimalsByCoin = useMemo(
         () =>
             new Map(
@@ -980,7 +985,9 @@ function AuthenticatedPanels({
             ),
         [markets.data],
     );
-    const activeQuery = tab === 'positions' ? accountState : tab === 'orders' ? orderState : fills;
+    // Comments needs no account data (it renders without a wallet), so it has no loading/error state.
+    const activeQuery =
+        tab === 'positions' ? accountState : tab === 'orders' ? orderState : tab === 'history' ? fills : null;
     const tableContainerClassName = cn(
         styles.accountTable,
         styles.hideVerticalScrollbar,
@@ -1033,19 +1040,20 @@ function AuthenticatedPanels({
     return (
         <section className={cn(styles.accountPanel, 'bg-primaryBottom text-main')}>
             <AccountTabs tab={tab} counts={counts} onChange={onTabChange} />
-            {activeQuery.isLoading ? (
+            {activeQuery?.isLoading ? (
                 <EmptyState>
                     <Trans>Loading account data…</Trans>
                 </EmptyState>
             ) : null}
-            {activeQuery.error ? (
+            {activeQuery?.error ? (
                 <EmptyState>
                     <span role="alert">
                         <Trans>Account data is unavailable.</Trans>
                     </span>
                 </EmptyState>
             ) : null}
-            {!activeQuery.isLoading && !activeQuery.error && tab === 'orders' ? (
+            {tab === 'comments' ? <PerpsComments coin={coin} /> : null}
+            {!activeQuery?.isLoading && !activeQuery?.error && tab === 'orders' ? (
                 orders.length ? (
                     <>
                         <MobileOrderCards
@@ -1339,7 +1347,7 @@ function AuthenticatedPanels({
                     </EmptyState>
                 )
             ) : null}
-            {!activeQuery.isLoading && !activeQuery.error && tab === 'positions' ? (
+            {!activeQuery?.isLoading && !activeQuery?.error && tab === 'positions' ? (
                 positions.length ? (
                     <>
                         <MobilePositionCards
@@ -1619,7 +1627,7 @@ function AuthenticatedPanels({
                     </EmptyState>
                 )
             ) : null}
-            {!activeQuery.isLoading && !activeQuery.error && tab === 'history' ? (
+            {!activeQuery?.isLoading && !activeQuery?.error && tab === 'history' ? (
                 tradingHistory.length ? (
                     <>
                         <MobileHistoryCards
@@ -1764,6 +1772,7 @@ function AuthenticatedPanels({
 
 export const PerpsAccountPanels = memo(function PerpsAccountPanels({
     address,
+    coin,
     markPriceByCoin,
     tab,
     onTabChange,
@@ -1777,6 +1786,7 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
         return (
             <AuthenticatedPanels
                 address={address}
+                coin={coin}
                 markPriceByCoin={markPriceByCoin}
                 tab={tab}
                 onTabChange={onTabChange}
@@ -1786,56 +1796,79 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
             />
         );
     return (
-        <section className={cn(styles.accountPanel, 'h-[209px] overflow-hidden bg-primaryBottom text-main')}>
-            <AccountTabs tab={tab} counts={{ positions: 0, orders: 0, history: 0 }} onChange={onTabChange} />
-            <div className={cn(styles.accountTable, 'overflow-auto')}>
-                <table className={cn(styles.unauthenticatedAccountTable, 'w-full table-fixed text-left text-small')}>
-                    <thead className="h-[41px] border-b border-line text-second">
-                        <tr>
-                            <th className="px-4 font-normal">
-                                <Trans>Date</Trans>
-                            </th>
-                            <th className="font-normal">
-                                <Trans>Type</Trans>
-                            </th>
-                            <th className="font-normal">
-                                <Trans>Market</Trans>
-                            </th>
-                            <th className="font-normal">
-                                <Trans>Size</Trans>
-                            </th>
-                            <th className="font-normal">
-                                <Trans>Original Size</Trans>
-                            </th>
-                            <th className="font-normal">
-                                <Trans>Value</Trans>
-                            </th>
-                            <th className="font-normal">
-                                <Trans>Price</Trans>
-                            </th>
-                            <th className="font-normal">
-                                <Trans>Trigger Conditions</Trans>
-                            </th>
-                            <th className="font-normal">
-                                <Trans>TP/SL</Trans>
-                            </th>
-                        </tr>
-                    </thead>
-                </table>
-            </div>
-            <EmptyState>
-                <button
-                    type="button"
-                    className="font-semibold text-highlight"
-                    onClick={() => onIntent({ kind: 'account' })}
-                >
-                    {isLoginFirefly ? (
-                        <Trans>Connect your wallet to view positions</Trans>
-                    ) : (
-                        <Trans>Sign in to view positions</Trans>
-                    )}
-                </button>
-            </EmptyState>
+        <section
+            className={cn(
+                styles.accountPanel,
+                tab === 'comments'
+                    ? 'bg-primaryBottom text-main'
+                    : 'h-[209px] overflow-hidden bg-primaryBottom text-main',
+            )}
+        >
+            <AccountTabs
+                tab={tab}
+                counts={{ positions: 0, orders: 0, history: 0, comments: 0 }}
+                onChange={onTabChange}
+            />
+            {tab === 'comments' ? (
+                // Comments is the one tab that works without a connected wallet.
+                <PerpsComments coin={coin} />
+            ) : (
+                <>
+                    <div className={cn(styles.accountTable, 'overflow-auto')}>
+                        <table
+                            className={cn(
+                                styles.unauthenticatedAccountTable,
+                                'w-full table-fixed text-left text-small',
+                            )}
+                        >
+                            <thead className="h-[41px] border-b border-line text-second">
+                                <tr>
+                                    <th className="px-4 font-normal">
+                                        <Trans>Date</Trans>
+                                    </th>
+                                    <th className="font-normal">
+                                        <Trans>Type</Trans>
+                                    </th>
+                                    <th className="font-normal">
+                                        <Trans>Market</Trans>
+                                    </th>
+                                    <th className="font-normal">
+                                        <Trans>Size</Trans>
+                                    </th>
+                                    <th className="font-normal">
+                                        <Trans>Original Size</Trans>
+                                    </th>
+                                    <th className="font-normal">
+                                        <Trans>Value</Trans>
+                                    </th>
+                                    <th className="font-normal">
+                                        <Trans>Price</Trans>
+                                    </th>
+                                    <th className="font-normal">
+                                        <Trans>Trigger Conditions</Trans>
+                                    </th>
+                                    <th className="font-normal">
+                                        <Trans>TP/SL</Trans>
+                                    </th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                    <EmptyState>
+                        <button
+                            type="button"
+                            className="font-semibold text-highlight"
+                            onClick={() => onIntent({ kind: 'account' })}
+                        >
+                            {isLoginFirefly ? (
+                                <Trans>Connect your wallet to view positions</Trans>
+                            ) : (
+                                <Trans>Sign in to view positions</Trans>
+                            )}
+                        </button>
+                    </EmptyState>
+                </>
+            )}
         </section>
     );
 });

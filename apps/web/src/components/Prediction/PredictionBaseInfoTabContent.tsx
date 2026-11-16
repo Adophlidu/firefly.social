@@ -7,7 +7,6 @@ import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { use, useMemo } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
-import { FIFA_SLUG } from '#/constants/bets.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { BetsEventInfoTab, useBetsEventInfoTab } from '#/hooks/prediction/useBetsEventInfoTab.js';
 
@@ -49,8 +48,8 @@ export function PredictionBaseInfoTabContent({
     eventTitle,
 }: PredictionBaseInfoTabContentProps) {
     const { event: detail, market } = use(PredictionContext);
-    // Orb comments are FIFA-only for now.
-    const showComments = !!eventSlug?.startsWith(FIFA_SLUG);
+    // Comments tab is Polymarket-only (not Opinion), for every event with a slug.
+    const showComments = platform === PredictionPlatform.Polymarket && !!eventSlug;
     const [tab] = useBetsEventInfoTab(showResolution, showComments);
 
     const marketIds = useMemo(

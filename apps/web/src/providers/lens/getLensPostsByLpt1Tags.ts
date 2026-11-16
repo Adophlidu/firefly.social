@@ -7,7 +7,6 @@ import {
 } from '@dimensiondev/utils/pageable';
 import { compact } from 'lodash-es';
 
-import { lpt1EventQueryTags } from '#/helpers/lpt1.js';
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { filterFeedsV3, formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
 import { PageSize } from '#/providers/lens/lensEnums.js';
@@ -15,12 +14,13 @@ import { fetchLensPosts } from '#/providers/lens/lensPostQueryApi.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 /**
- * Fetch Firefly LPT-1 Orb comments scoped to a single Polymarket event, in
- * reverse-chronological order (SDK default). Matches posts carrying the app tag,
- * the polymarket source tag, and the event's direct item tag.
+ * Fetch Firefly Orb comments matching ALL of `tags`, in reverse-chronological
+ * order (SDK default). The Comments-tab query behind every Orb comment surface
+ * (Polymarket event, perps, token) — the per-surface tag sets come from
+ * `helpers/lpt1.ts` (Polymarket) and `helpers/ltp1.ts` (perps, token).
  */
-export async function getLensPostsByLpt1Item(
-    eventSlug: string,
+export async function getLensPostsByLpt1Tags(
+    tags: string[],
     indicator?: PageIndicator,
 ): Promise<Pageable<Post, PageIndicator>> {
     const result = await fetchLensPosts({
@@ -28,7 +28,7 @@ export async function getLensPostsByLpt1Item(
         pageSize: PageSize.Fifty,
         filter: {
             metadata: {
-                tags: { all: lpt1EventQueryTags(eventSlug) },
+                tags: { all: tags },
             },
         },
     });

@@ -8,6 +8,7 @@ import { SinglePost } from '#/components/Posts/SinglePost.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
 import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
+import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { SportTeam } from '#/types/prediction.js';
 
@@ -36,6 +37,18 @@ export interface OrbCommentCellProps {
     eventSlug?: string;
     /** The replier's own position in the event, pre-fetched by the page (largest holding). */
     position?: Lpt1PositionInput | null;
+    /**
+     * Position pill override. Defaults to the Polymarket `PositionBadge` (resolved
+     * from PredictionContext); non-Polymarket surfaces (perps, token) pass their
+     * own badge built from the post's position side channel.
+     */
+    badge?: ReactNode;
+    /**
+     * Reply-compose override. Defaults to the Polymarket reply payload
+     * (`buildOrbComposePayload({ eventSlug, position, scope: 'reply' })`);
+     * non-Polymarket surfaces pass their own surface's reply payload.
+     */
+    replyComposeOptions?: CommentComposeOptions;
 }
 
 /**
@@ -61,6 +74,8 @@ export const OrbCommentCell = memo(function OrbCommentCell({
     footer,
     eventSlug,
     position,
+    badge,
+    replyComposeOptions,
 }: OrbCommentCellProps) {
     const { event } = useContext(PredictionContext);
     const { marketTitle, outcomeLabel } = useMemo(
@@ -82,7 +97,8 @@ export const OrbCommentCell = memo(function OrbCommentCell({
     // `scope: 'reply'` emits the position block only (no event/worldcup
     // discovery tags) so the reply nests under its parent via OrbReplies instead
     // of surfacing as a standalone root post in the event/World Cup feeds.
-    const commentComposeOptions = useMemo(
+    // Non-Polymarket surfaces (perps, token) pass their own `replyComposeOptions`.
+    const defaultCommentComposeOptions = useMemo(
         () =>
             !hideCommentAction && eventSlug
                 ? {
@@ -93,6 +109,7 @@ export const OrbCommentCell = memo(function OrbCommentCell({
                 : undefined,
         [hideCommentAction, eventSlug, position],
     );
+    const commentComposeOptions = replyComposeOptions ?? defaultCommentComposeOptions;
 
     return (
         <SinglePost
@@ -113,12 +130,14 @@ export const OrbCommentCell = memo(function OrbCommentCell({
             bodyFooter={
                 bodyFooter ?? (
                     <div className="ml-[52px]">
-                        <PositionBadge
-                            post={post}
-                            teams={teams}
-                            marketTitle={marketTitle}
-                            outcomeLabel={outcomeLabel}
-                        />
+                        {badge ?? (
+                            <PositionBadge
+                                post={post}
+                                teams={teams}
+                                marketTitle={marketTitle}
+                                outcomeLabel={outcomeLabel}
+                            />
+                        )}
                     </div>
                 )
             }
