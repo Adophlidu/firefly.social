@@ -31,6 +31,30 @@ describe('refreshBskySession', () => {
         },
     );
 
+    it('maps a deleted account (InvalidRequest "Could not find user info") to SessionExpiredError', async () => {
+        const error = Object.assign(new Error('Could not find user info for account: did:plc:viewer'), {
+            status: 400,
+            error: 'InvalidRequest',
+        });
+        mocks.refreshSession.mockRejectedValueOnce(error);
+        await expect(refreshBskySession(session)).rejects.toBeInstanceOf(SessionExpiredError);
+    });
+
+    it('rethrows other InvalidRequest errors untouched', async () => {
+        const error = Object.assign(new Error('Input/body must be an object'), {
+            status: 400,
+            error: 'InvalidRequest',
+        });
+        mocks.refreshSession.mockRejectedValueOnce(error);
+        await expect(refreshBskySession(session)).rejects.toBe(error);
+    });
+
+    it('rethrows network failures untouched', async () => {
+        const error = new TypeError('Failed to fetch');
+        mocks.refreshSession.mockRejectedValueOnce(error);
+        await expect(refreshBskySession(session)).rejects.toBe(error);
+    });
+
     it('rethrows unknown errors untouched', async () => {
         const error = Object.assign(new Error('boom'), { error: 'InternalServerError' });
         mocks.refreshSession.mockRejectedValueOnce(error);

@@ -96,6 +96,7 @@ export enum BskyErrorCode {
     AuthFactorTokenRequired = 'AuthFactorTokenRequired',
     BlockedActor = 'BlockedActor',
     ExpiredToken = 'ExpiredToken',
+    InvalidRequest = 'InvalidRequest',
     InvalidToken = 'InvalidToken',
     InvalidSwap = 'InvalidSwap',
     RecordNotFound = 'RecordNotFound',
