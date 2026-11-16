@@ -1,8 +1,8 @@
 'use client';
 
 import { IMAGE_KIT_ATTACHMENT } from '@dimensiondev/constants/static';
-import { ImageCarousel } from '@dimensiondev/ui/ImageCarousel';
 import { EditMediaButton } from '@dimensiondev/ui/image-crop/EditMediaButton';
+import { ImageCarousel } from '@dimensiondev/ui/ImageCarousel';
 import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
