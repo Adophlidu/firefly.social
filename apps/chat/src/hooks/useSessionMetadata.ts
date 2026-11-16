@@ -7,9 +7,9 @@ import { useHostMessage } from '#/hooks/useHostMessage.js';
 import {
     type ChatSessionHistory,
     clearTurnFeedback,
-    getSessionHistory,
     setTurnFeedback,
     updateSession,
+    waitForSessionTitle,
 } from '#/lib/api.js';
 import {
     isHostSessionArchivedMessage,
@@ -18,7 +18,8 @@ import {
     requestHostSessionsChanged,
 } from '#/lib/iframeBridge.js';
 
-const TITLE_REFRESH_DELAYS_MS = [1500, 5000, 15_000];
+// A held title request that answers `null` is a slow title model; ask once more, then give up.
+const TITLE_WAIT_ATTEMPTS = 2;
 
 type FeedbackByTurn = Readonly<Record<string, MessageFeedback>>;
 
@@ -91,32 +92,24 @@ export function useSessionMetadata({
         if (data.sessionId === sessionId) setTitle(data.title);
     });
 
-    // The stream never carries the title the backend gives a new thread, and the backend
-    // writes it some time after the turn, so ask a few times once a turn settles.
+    // The stream never carries the title the backend gives a new thread, so once a turn
+    // settles, hold a title request that the backend answers as soon as it names the thread.
     const hasTitle = title !== null;
     useEffect(() => {
         // The backend names no private session.
         if (hasTitle || isBusy || !sessionId || isIncognito) return;
-        let attempt = 0;
-        let timer: number | undefined;
-        const schedule = () => {
-            const delay = TITLE_REFRESH_DELAYS_MS[attempt];
-            if (delay === undefined) return;
-            attempt += 1;
-            timer = window.setTimeout(() => {
-                getSessionHistory(sessionId)
-                    .then(({ session }) => {
-                        if (session.title) setTitle((current) => current ?? session.title);
-                        else schedule();
-                    })
-                    .catch(() => {});
-            }, delay);
-        };
-        schedule();
-        return () => {
-            attempt = TITLE_REFRESH_DELAYS_MS.length;
-            window.clearTimeout(timer);
-        };
+        const controller = new AbortController();
+        void (async () => {
+            for (let attempt = 0; attempt < TITLE_WAIT_ATTEMPTS; attempt += 1) {
+                const next = await waitForSessionTitle(sessionId, controller.signal).catch(() => null);
+                if (controller.signal.aborted) return;
+                if (next) {
+                    setTitle((current) => current ?? next);
+                    return;
+                }
+            }
+        })();
+        return () => controller.abort();
     }, [hasTitle, isBusy, sessionId, isIncognito]);
 
     /** The standalone history panel archived a thread; this one if the id matches. */

@@ -11,6 +11,7 @@ import {
     getShare,
     putCredential,
     ShareNotFoundError,
+    waitForSessionTitle,
 } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 
@@ -284,5 +285,48 @@ describe('getSessionHistory', () => {
 
         expect(error).toBeInstanceOf(ApiError);
         expect(error).toMatchObject({ status: 404, message: 'No such session.' });
+    });
+});
+
+describe('waitForSessionTitle', () => {
+    it('holds the title route and returns its title', async () => {
+        const fetchMock = vi.fn(async () => ({ status: 200, json: async () => ({ ok: true, title: 'BTC price' }) }));
+        vi.stubGlobal('fetch', fetchMock);
+        const controller = new AbortController();
+
+        await expect(waitForSessionTitle('s/1', controller.signal)).resolves.toBe('BTC price');
+
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/sessions/${encodeURIComponent('s/1')}/title?wait=1`, {
+            signal: controller.signal,
+            headers: { Authorization: 'Bearer t' },
+        });
+    });
+
+    it('falls back to one history read when the route fails', async () => {
+        const fetchMock = vi
+            .fn()
+            .mockResolvedValueOnce({ status: 404, json: async () => ({ ok: false, error: 'Not found' }) })
+            .mockResolvedValueOnce({
+                status: 200,
+                json: async () => ({ ok: true, session: { title: 'From history' }, events: [] }),
+            });
+        vi.stubGlobal('fetch', fetchMock);
+
+        await expect(waitForSessionTitle('s1')).resolves.toBe('From history');
+        expect(fetchMock).toHaveBeenCalledTimes(2);
+        expect(fetchMock.mock.calls[1]?.[0]).toBe(`${EVE_HOST}/api/sessions/s1/history`);
+    });
+
+    it('rethrows an abort without falling back', async () => {
+        const controller = new AbortController();
+        const fetchMock = vi.fn(async () => {
+            controller.abort();
+            throw new DOMException('Aborted', 'AbortError');
+        });
+        vi.stubGlobal('fetch', fetchMock);
+
+        await expect(waitForSessionTitle('s1', controller.signal)).rejects.toThrow('Aborted');
+        expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 });

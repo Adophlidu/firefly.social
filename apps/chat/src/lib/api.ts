@@ -100,6 +100,25 @@ export function getSessionHistory(sessionId: string): Promise<ChatSessionHistory
     return apiFetch(`/api/sessions/${sessionId}/history`);
 }
 
+/**
+ * The thread's title. The agent holds the request until the first turn names the
+ * thread, or answers `null` after ~25 s. An agent without the route falls back to
+ * one `/history` read; it wrote the title before the turn settled.
+ */
+export async function waitForSessionTitle(sessionId: string, signal?: AbortSignal): Promise<string | null> {
+    try {
+        const { title } = await apiFetch<{ title: string | null }>(
+            `/api/sessions/${encodeURIComponent(sessionId)}/title?wait=1`,
+            { signal },
+        );
+        return title;
+    } catch (error) {
+        if (signal?.aborted) throw error;
+        const { session } = await getSessionHistory(sessionId);
+        return session.title;
+    }
+}
+
 export function updateSession(
     sessionId: string,
     patch: { title?: string; isPinned?: boolean; isArchived?: boolean; isBookmarked?: boolean },
