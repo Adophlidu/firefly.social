@@ -1186,9 +1186,6 @@ msgstr[1] "Operado por # personas que sigues"
 msgid "Show less"
 msgstr "Mostrar menos"
 
-msgid "Bind to follow"
-msgstr "Vincula para seguir"
-
 msgid "Remove quote"
 msgstr "Quitar cita"
 
@@ -2620,9 +2617,6 @@ msgstr "El inicio de sesión con QR móvil se ha interrumpido. Por favor intént
 
 msgid "Wallet added successfully"
 msgstr "Cartera añadida correctamente"
-
-msgid "Bind an account to fill your Following feed."
-msgstr "Vincula una cuenta para llenar tu feed de Siguiendo."
 
 msgid "Send Transaction"
 msgstr "Enviar transacción"
@@ -7414,9 +7408,6 @@ msgstr "Hacer una pregunta"
 
 msgid "About"
 msgstr "Acerca de"
-
-msgid "Bring your follows"
-msgstr "Trae tus seguidos"
 
 msgid "Inter"
 msgstr "Inter"

@@ -1178,9 +1178,6 @@ msgstr[0] "팔로우 중인 사람 #명이 거래함"
 msgid "Show less"
 msgstr "접기"
 
-msgid "Bind to follow"
-msgstr "바인딩하고 팔로우"
-
 msgid "Remove quote"
 msgstr "인용 삭제"
 
@@ -2607,9 +2604,6 @@ msgstr "모바일 QR 로그인이 중단되었습니다. 다시 시도해 주세
 
 msgid "Wallet added successfully"
 msgstr "지갑이 추가되었습니다"
-
-msgid "Bind an account to fill your Following feed."
-msgstr "계정을 바인딩해 팔로잉 피드를 채워 보세요."
 
 msgid "Send Transaction"
 msgstr "트랜잭션 전송"
@@ -7372,9 +7366,6 @@ msgstr "질문하기"
 
 msgid "About"
 msgstr "정보"
-
-msgid "Bring your follows"
-msgstr "팔로우 가져오기"
 
 msgid "Inter"
 msgstr "Inter"

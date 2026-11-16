@@ -15,7 +15,6 @@ import {
 import { LoginButton } from '#/app/[locale]/(whiteboard)/components/Signup/LoginButton.js';
 import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
-import { SuggestedFollowsSection } from '#/app/[locale]/(whiteboard)/components/Signup/SuggestedFollowsSection.js';
 import { useAllConnectionsFormattedWithProfiles } from '#/hooks/useAllConnectionsFormattedWithProfiles.js';
 import { useProfileStoreAll } from '#/hooks/useProfileStore.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
@@ -141,7 +140,6 @@ export function ConnectAccountsPage({ busy, onBack, onNext }: ConnectAccountsPag
                                 ),
                             )}
                         </div>
-                        <SuggestedFollowsSection />
                     </div>
                     <div className="h-14 w-full shrink-0 bg-white pt-2 text-center">
                         <SquareButton colorMode="dark" onClick={() => onNext()}>

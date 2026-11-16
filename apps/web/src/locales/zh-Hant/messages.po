@@ -1178,9 +1178,6 @@ msgstr[0] "你關注的人中有 # 人交易過"
 msgid "Show less"
 msgstr "折疊"
 
-msgid "Bind to follow"
-msgstr "綁定後追蹤"
-
 msgid "Remove quote"
 msgstr "移除引用"
 
@@ -2607,9 +2604,6 @@ msgstr "行動版二維碼登入已中斷。請重試。"
 
 msgid "Wallet added successfully"
 msgstr "錢包新增成功"
-
-msgid "Bind an account to fill your Following feed."
-msgstr "綁定一個帳號，充實你的正在追蹤動態。"
 
 msgid "Send Transaction"
 msgstr "發送交易"
@@ -7372,9 +7366,6 @@ msgstr "提問"
 
 msgid "About"
 msgstr "關於"
-
-msgid "Bring your follows"
-msgstr "帶上你的追蹤"
 
 msgid "Inter"
 msgstr "Inter"

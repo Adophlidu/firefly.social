@@ -1185,9 +1185,6 @@ msgstr[1] "Traded by # people you follow"
 msgid "Show less"
 msgstr "Show less"
 
-msgid "Bind to follow"
-msgstr "Bind to follow"
-
 msgid "Remove quote"
 msgstr "Remove quote"
 
@@ -2619,9 +2616,6 @@ msgstr "Mobile QR login is interrupted. Please try again."
 
 msgid "Wallet added successfully"
 msgstr "Wallet added successfully"
-
-msgid "Bind an account to fill your Following feed."
-msgstr "Bind an account to fill your Following feed."
 
 msgid "Send Transaction"
 msgstr "Send Transaction"
@@ -7413,9 +7407,6 @@ msgstr "Ask Question"
 
 msgid "About"
 msgstr "About"
-
-msgid "Bring your follows"
-msgstr "Bring your follows"
 
 msgid "Inter"
 msgstr "Inter"

@@ -1178,9 +1178,6 @@ msgstr[0] "フォロー中のユーザーのうち # 人が取引"
 msgid "Show less"
 msgstr "表示を減らす"
 
-msgid "Bind to follow"
-msgstr "バインドしてフォロー"
-
 msgid "Remove quote"
 msgstr "引用を削除"
 
@@ -2607,9 +2604,6 @@ msgstr "モバイル QR ログインが中断されました。もう一度お�
 
 msgid "Wallet added successfully"
 msgstr "ウォレットが正常に追加されました"
-
-msgid "Bind an account to fill your Following feed."
-msgstr "アカウントをバインドしてフォロー中フィードを充実させましょう。"
 
 msgid "Send Transaction"
 msgstr "トランザクションを送信"
@@ -7372,9 +7366,6 @@ msgstr "質問する"
 
 msgid "About"
 msgstr "について"
-
-msgid "Bring your follows"
-msgstr "フォローを引き継ぐ"
 
 msgid "Inter"
 msgstr "Inter"

@@ -1178,9 +1178,6 @@ msgstr[0] "你关注的人中有 # 人交易过"
 msgid "Show less"
 msgstr "收起"
 
-msgid "Bind to follow"
-msgstr "绑定后关注"
-
 msgid "Remove quote"
 msgstr "移除引用"
 
@@ -2607,9 +2604,6 @@ msgstr "移动端二维码登录已中断。请重试。"
 
 msgid "Wallet added successfully"
 msgstr "添加钱包成功"
-
-msgid "Bind an account to fill your Following feed."
-msgstr "绑定一个账号，充实你的正在关注信息流。"
 
 msgid "Send Transaction"
 msgstr "发送交易"
@@ -7372,9 +7366,6 @@ msgstr "提问"
 
 msgid "About"
 msgstr "关于"
-
-msgid "Bring your follows"
-msgstr "带上你的关注"
 
 msgid "Inter"
 msgstr "Inter"
