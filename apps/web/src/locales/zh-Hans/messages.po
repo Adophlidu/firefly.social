@@ -6902,9 +6902,6 @@ msgstr "重连失败，请重新扫描二维码建立连接。"
 msgid "Failed to delete chats."
 msgstr "删除聊天失败。"
 
-msgid "Each invite code can only be redeemed once."
-msgstr "每个邀请码仅可使用一次。"
-
 msgid "Pin {marketDisplayName}"
 msgstr "置顶 {marketDisplayName}"
 

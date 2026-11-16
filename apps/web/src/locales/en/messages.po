@@ -6942,9 +6942,6 @@ msgstr "Failed to reconnect. Please scan another QR code to establish a new conn
 msgid "Failed to delete chats."
 msgstr "Failed to delete chats."
 
-msgid "Each invite code can only be redeemed once."
-msgstr "Each invite code can only be redeemed once."
-
 msgid "Pin {marketDisplayName}"
 msgstr "Pin {marketDisplayName}"
 

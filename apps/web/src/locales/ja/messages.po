@@ -6902,9 +6902,6 @@ msgstr "再接続に失敗しました。新しい接続を確立するには別
 msgid "Failed to delete chats."
 msgstr "チャットを削除できませんでした。"
 
-msgid "Each invite code can only be redeemed once."
-msgstr "各招待コードは一度しか使用できません。"
-
 msgid "Pin {marketDisplayName}"
 msgstr "{marketDisplayName} をピン留め"
 

@@ -1,10 +1,9 @@
 'use client';
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { LockIcon } from '@dimensiondev/icons/LockIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { memo } from 'react';
+import { memo, useId } from 'react';
 
 import { ChatInviteCodeForm } from '#/components/ChatInviteCodeForm.js';
 import { AiWhitelistStatus } from '#/helpers/aiQuota.js';
@@ -19,6 +18,7 @@ export const CHAT_GATE_CARD_CLASS_NAME =
 /** The access gate for accounts that do not yet have a Firefly AI grant. */
 export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
     const { t } = useLingui();
+    const titleId = useId();
     const [{ loading: joining }, join] = useAsyncFn(async () => {
         try {
             // Join answers the same for a new and a repeat application, so read the status first.
@@ -46,10 +46,10 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
     }, [t]);
 
     return (
-        <div role="dialog" aria-label={t`Firefly AI Early Access`} className={CHAT_GATE_CARD_CLASS_NAME}>
-            <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-[rgba(233,213,255,0.6)] bg-[linear-gradient(45deg,rgba(168,85,247,0.15),rgba(99,102,241,0.15))] text-[#7e22ce] shadow-[inset_0_2px_4px_0_rgba(0,0,0,0.05)]">
-                <LockIcon width={24} height={24} aria-hidden />
-            </div>
+        <div role="dialog" aria-labelledby={titleId} className={CHAT_GATE_CARD_CLASS_NAME}>
+            <h2 id={titleId} className="text-2xl font-bold leading-8 tracking-[-0.6px] text-main">
+                <Trans>Firefly AI Early Access</Trans>
+            </h2>
             <p className="mx-auto mt-3.5 max-w-[340px] text-sm font-medium leading-[22.75px] text-second">
                 <Trans>
                     Access is currently limited. Enter your invite code to unlock Web3 AI search and on-chain analytics.
@@ -61,7 +61,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
                 // The refetched quota opens the gate.
                 onRedeemed={() => enqueueSuccessMessage(t`🎉 Access unlocked!`)}
             />
-            <div className="mt-6 flex flex-col items-center gap-2 border-t border-line pt-4">
+            <div className="mt-6 flex flex-col items-center border-t border-line pt-4">
                 <p className="text-xs font-medium leading-4 text-main">
                     {joining ? (
                         <span className="inline-flex items-center gap-1 text-[#9333ea]">
@@ -76,9 +76,6 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
                             </button>
                         </Trans>
                     )}
-                </p>
-                <p className="text-caption font-medium leading-[16.5px] text-second">
-                    <Trans>Each invite code can only be redeemed once.</Trans>
                 </p>
             </div>
         </div>

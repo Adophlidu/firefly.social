@@ -6902,9 +6902,6 @@ msgstr "다시 연결하지 못했습니다. 새 QR 코드를 스캔하여 연�
 msgid "Failed to delete chats."
 msgstr "채팅을 삭제하지 못했습니다."
 
-msgid "Each invite code can only be redeemed once."
-msgstr "각 초대 코드는 한 번만 사용할 수 있습니다."
-
 msgid "Pin {marketDisplayName}"
 msgstr "{marketDisplayName} 고정"
 
