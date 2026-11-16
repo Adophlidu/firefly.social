@@ -1,8 +1,10 @@
+import { Source } from '@dimensiondev/enums';
 import { compose } from '@dimensiondev/utils/compose';
 import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { SendTweetV2Params } from 'twitter-api-v2';
 import { z } from 'zod/v3';
 
+import { MAX_IMAGE_SIZE_PER_POST } from '#/constants/limitation.js';
 import { POLL_PEER_OPTION_MAX_CHARS } from '#/constants/poll.js';
 import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
@@ -17,7 +19,13 @@ const TweetSchema = z.object({
     excludeReplyProfileIds: z.array(z.string()).max(100, 'Maximum 100 exclude reply profile ids allowed').optional(),
     quoteTwitterId: z.string().optional(),
     inReplyToTweetId: z.string().optional(),
-    mediaIds: z.array(z.string()).max(10, 'Maximum 10 media ids allowed').optional(),
+    mediaIds: z
+        .array(z.string())
+        .max(
+            MAX_IMAGE_SIZE_PER_POST[Source.Twitter],
+            `Maximum ${MAX_IMAGE_SIZE_PER_POST[Source.Twitter]} media ids allowed`,
+        )
+        .optional(),
     poll: z
         .object({
             options: z.array(

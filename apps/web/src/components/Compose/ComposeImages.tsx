@@ -21,6 +21,12 @@ const getClass = (size: number) => {
             aspect: 'aspect-w-16 aspect-h-10',
             row: 'grid-cols-1 grid-rows-1',
         };
+    } else if (size >= 10) {
+        // Keep 10–20 image grids (X, Lens) compact in the editor
+        return {
+            aspect: 'aspect-square',
+            row: 'grid-cols-4',
+        };
     } else if (size >= 5) {
         return {
             aspect: 'aspect-square',

@@ -34,7 +34,7 @@ export const MAX_CHAR_SIZE_PRO_PER_POST: Limitation = {
 export const MAX_IMAGE_SIZE_PER_POST: Limitation = {
     [Source.Farcaster]: 4,
     [Source.Lens]: 20,
-    [Source.Twitter]: 4,
+    [Source.Twitter]: 20,
     [Source.Bsky]: 4,
 };
 

@@ -49,6 +49,7 @@ import {
     enqueueWarningMessage,
 } from '#/helpers/enqueueMessage.js';
 import { fetchImageAsMediaObject } from '#/helpers/fetchImageAsMediaObject.js';
+import { getCurrentPostImageLimits } from '#/helpers/getCurrentPostImageLimits.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
 import { isComposeImageUrl } from '#/helpers/isComposeImageUrl.js';
 import { isSocialSource } from '#/helpers/isSource.js';
@@ -271,7 +272,11 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             sender,
         ) => {
             const chars = transformComposeTextToChars(params.text);
-            const imageUrls = params.imageUrls?.slice(0, 4);
+            const composeType = params.type ?? 'compose';
+            const isTweetTarget = (composeType === 'quote' || composeType === 'reply') && !!params.tweetId;
+            // A tweet target posts to X only, so it gets the X cap; generic compose keeps the shared 4.
+            const maxImageCount = isTweetTarget ? getCurrentPostImageLimits(composeType, [Source.Twitter]) : 4;
+            const imageUrls = params.imageUrls?.slice(0, maxImageCount);
             if (imageUrls?.some((url) => !isComposeImageUrl(url))) {
                 logger.warn('[iframe-bridge] COMPOSE refused: imageUrls has an unsupported URL', sender.kind);
                 throw new Error('COMPOSE: imageUrls must be http(s) URLs or base64 image data URLs');
@@ -280,8 +285,7 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                 ? await Promise.all(imageUrls.map((url) => fetchImageAsMediaObject(url)))
                 : undefined;
 
-            const composeType = params.type ?? 'compose';
-            if ((composeType === 'quote' || composeType === 'reply') && params.tweetId) {
+            if (isTweetTarget && params.tweetId) {
                 if (!getProfileState(Source.Twitter).currentProfile) {
                     openLoginModalWithGuard({ source: Source.Twitter });
                     return undefined;
