@@ -1,3 +1,4 @@
+import { CancelledError } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
 
 import { shouldReportQueryError } from '#/helpers/shouldReportQueryError.js';
@@ -11,6 +12,12 @@ describe('shouldReportQueryError', () => {
 
     it('ignores cancelled operations', () => {
         expect(shouldReportQueryError(new Error('The operation was aborted'))).toBe(false);
+    });
+
+    it('ignores TanStack query cancellations', () => {
+        // message 'CancelledError', name 'Error': neither the name list nor the lowercase message check matches it
+        expect(shouldReportQueryError(new CancelledError())).toBe(false);
+        expect(shouldReportQueryError(new CancelledError({ revert: true }))).toBe(false);
     });
 
     it('ignores fetch failures while offline', () => {

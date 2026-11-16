@@ -5,6 +5,7 @@ import { PageRoute, SignupStep } from '@dimensiondev/enums';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
+import { isCancelledError } from '@tanstack/react-query';
 import { first } from 'lodash-es';
 import { useSearchParams } from 'next/navigation.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -250,6 +251,14 @@ export function useSignupFlow() {
                         profile: { nickname: check.displayName ?? '', avatar: check.avatar ?? '' },
                     });
                 } catch (error) {
+                    // A session change (a failed login rolling back, an account switch or removal)
+                    // cancelled the connections query. Not a failure: with no Firefly session left
+                    // there is nothing to check; with one left, the Retry button runs the checks
+                    // again (the effect below also does when the account changed).
+                    if (isCancelledError(error)) {
+                        if (useFireflyProfileStore.getState().currentProfileSession) setResolveError(true);
+                        return;
+                    }
                     setResolveError(true);
                     enqueueMessageFromError(error, <Trans>Failed to load your account. Please try again.</Trans>);
                 } finally {

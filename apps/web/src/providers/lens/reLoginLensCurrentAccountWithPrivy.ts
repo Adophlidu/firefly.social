@@ -1,5 +1,6 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { isCancelledError } from '@tanstack/react-query';
 
 import { FireflyResponseCode } from '#/constants/responseCode.js';
 import { getAccountMetricsData } from '#/helpers/getAccountMetricsData.js';
@@ -17,11 +18,15 @@ import { useTokenPasswordStore } from '#/store/useTokenPasswordStore.js';
 export async function reLoginLensCurrentAccountWithPrivy(account: Account) {
     try {
         const result = await runInSafeAsync(() => autoLoginWithPrivy(account.profile.profileId), {
-            onError: (error) =>
+            onError: (error) => {
+                // A logout or account switch cancelled the connections query the Privy wallet
+                // lookup awaits: not a failure, and there is nothing left to re-login.
+                if (isCancelledError(error)) return;
                 captureException(ExceptionId.RUNTIME_ERROR, error, {
                     handler: 'reLoginLensCurrentAccountWithPrivy',
                     op: 'autoLoginWithPrivy',
-                }),
+                });
+            },
         });
         const accountByPrivy = result?.account;
         if (accountByPrivy && isSameAccount(account, accountByPrivy)) {

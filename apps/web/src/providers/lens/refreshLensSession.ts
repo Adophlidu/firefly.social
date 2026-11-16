@@ -3,6 +3,7 @@ import { Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { delay } from '@dimensiondev/utils/delay';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { isCancelledError } from '@tanstack/react-query';
 
 import { SessionExpiredError } from '#/constants/error.js';
 import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
@@ -86,11 +87,15 @@ export async function refreshLensSession(oldSession: LensSession): Promise<LensS
         ) {
             // try re-login with privy wallet
             const result = await runInSafeAsync(() => autoLoginWithPrivy(oldSession.profileId), {
-                onError: (error) =>
+                onError: (error) => {
+                    // A logout or account switch cancelled the connections query the Privy wallet
+                    // lookup awaits: not a failure. The refresh still fails as expired below.
+                    if (isCancelledError(error)) return;
                     captureException(ExceptionId.RUNTIME_ERROR, error, {
                         handler: 'refreshLensSession',
                         op: 'autoLoginWithPrivy',
-                    }),
+                    });
+                },
             });
             if (result) return result.account.session;
 

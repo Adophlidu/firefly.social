@@ -1,3 +1,5 @@
+import { isCancelledError } from '@tanstack/react-query';
+
 /**
  * Error types that should be ignored (handled elsewhere or expected)
  */
@@ -20,6 +22,10 @@ const NETWORK_ERROR_PATTERN = /^(Failed to fetch|Load failed|NetworkError when a
  * Checks if error should be reported to exception tracker
  */
 export function shouldReportQueryError(error: unknown): boolean {
+    // A query cancelled by us (a session change cancels the viewer-scoped ones). Its message is
+    // 'CancelledError' and its name 'Error', so the checks below do not catch it.
+    if (isCancelledError(error)) return false;
+
     if (!(error instanceof Error)) return true;
 
     // Skip ignored error types
