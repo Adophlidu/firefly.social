@@ -697,9 +697,6 @@ msgstr "Rename"
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 
-msgid "Articles and DAO votes from this wallet will show up here."
-msgstr "Articles and DAO votes from this wallet will show up here."
-
 msgid "Airdrop Scam"
 msgstr "Airdrop Scam"
 
@@ -1172,9 +1169,6 @@ msgstr "Report post"
 #. placeholder {0}: decodeURIComponent(connectorName as string)
 msgid "Get {0}"
 msgstr "Get {0}"
-
-msgid "Token swaps and Hyperliquid perps trades from this wallet will show up here."
-msgstr "Token swaps and Hyperliquid perps trades from this wallet will show up here."
 
 msgid "2nd Half Result"
 msgstr "2nd Half Result"
@@ -3212,9 +3206,6 @@ msgstr "Close orders submitted."
 msgid "Remove from Bookmarks"
 msgstr "Remove from Bookmarks"
 
-msgid "Token swaps from this wallet will show up here."
-msgstr "Token swaps from this wallet will show up here."
-
 msgid "Article"
 msgstr "Article"
 
@@ -3271,9 +3262,6 @@ msgstr "Leaving Firefly"
 
 msgid "Authentication Failed"
 msgstr "Authentication Failed"
-
-msgid "Polymarket orders from this wallet will show up here."
-msgstr "Polymarket orders from this wallet will show up here."
 
 msgid "Preview sticker"
 msgstr "Preview sticker"
@@ -7044,9 +7032,6 @@ msgctxt "GIF category"
 msgid "Sad"
 msgstr "Sad"
 
-msgid "Hyperliquid perps trades from this wallet will show up here."
-msgstr "Hyperliquid perps trades from this wallet will show up here."
-
 msgid "Reload page"
 msgstr "Reload page"
 
@@ -7958,6 +7943,9 @@ msgstr "Left #{0} on {sourceName}"
 
 msgid "Translating..."
 msgstr "Translating..."
+
+msgid "Press Tab to select the highlighted command"
+msgstr "Press Tab to select the highlighted command"
 
 msgid "Spender"
 msgstr "Spender"

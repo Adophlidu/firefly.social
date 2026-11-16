@@ -1631,6 +1631,9 @@ msgstr "No se pudo cargar la fuente de vídeo. Es posible que el formato no sea 
 msgid "Polymarket Trader"
 msgstr "Trader de Polymarket"
 
+msgid "Press Tab to select the highlighted command"
+msgstr "Pulsa Tab para seleccionar el comando resaltado"
+
 msgid "Spender"
 msgstr "Gastador"
 

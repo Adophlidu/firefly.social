@@ -2127,6 +2127,9 @@ msgstr "Trader de Polymarket"
 msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
 msgstr "¿Cuáles son los eventos de mercados de predicción más populares en Polymarket ahora mismo y cuáles son sus probabilidades actuales?"
 
+msgid "Press Tab to select the highlighted command"
+msgstr "Pulsa Tab para seleccionar el comando resaltado"
+
 msgid "Spender"
 msgstr "Gastador"
 

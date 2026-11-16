@@ -698,9 +698,6 @@ msgstr "Cambiar nombre"
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 ¡Acabo de reclamar un #FireflyLuckyDrop 🧧💰✨ en {postUrl}!"
 
-msgid "Articles and DAO votes from this wallet will show up here."
-msgstr "Aquí aparecerán los artículos y los votos en DAO de esta billetera."
-
 msgid "Airdrop Scam"
 msgstr "Estafa de Airdrop"
 
@@ -1173,9 +1170,6 @@ msgstr "Denunciar publicación"
 #. placeholder {0}: decodeURIComponent(connectorName as string)
 msgid "Get {0}"
 msgstr "Obtener {0}"
-
-msgid "Token swaps and Hyperliquid perps trades from this wallet will show up here."
-msgstr "Aquí aparecerán los intercambios de tokens y las operaciones de perpetuos en Hyperliquid de esta billetera."
 
 msgid "2nd Half Result"
 msgstr "Resultado del segundo tiempo"
@@ -3213,9 +3207,6 @@ msgstr "Órdenes de cierre enviadas."
 msgid "Remove from Bookmarks"
 msgstr "Eliminar de Marcadores"
 
-msgid "Token swaps from this wallet will show up here."
-msgstr "{'es': 'Los intercambios de tokens de esta billetera aparecerán aquí.', 'ja': 'このウォレットのトークンスワップがここに表示されます。', 'ko': '이 지갑의 토큰 스왑이 여기에 표시됩니다.', 'zh-Hans': '该钱包的代币兑换记录会显示在这里。', 'zh-Hant': '此錢包的代幣兌換紀錄會顯示在這裡。'}"
-
 msgid "Article"
 msgstr "Artículo"
 
@@ -3272,9 +3263,6 @@ msgstr "Saliendo de Firefly"
 
 msgid "Authentication Failed"
 msgstr "Autenticación Fallida"
-
-msgid "Polymarket orders from this wallet will show up here."
-msgstr "Aquí aparecerán las órdenes en Polymarket de esta billetera."
 
 msgid "Preview sticker"
 msgstr "Vista previa de la pegatina"
@@ -7045,9 +7033,6 @@ msgctxt "GIF category"
 msgid "Sad"
 msgstr "Tristeza"
 
-msgid "Hyperliquid perps trades from this wallet will show up here."
-msgstr "{'es': 'Las operaciones de perpetuos en Hyperliquid de esta billetera aparecerán aquí.', 'ja': 'このウォレットの Hyperliquid パーペチュアル取引がここに表示されます。', 'ko': '이 지갑의 Hyperliquid 무기한 선물 거래가 여기에 표시됩니다.', 'zh-Hans': '该钱包的 Hyperliquid 永续合约交易会显示在这里。', 'zh-Hant': '此錢包的 Hyperliquid 永續合約交易會顯示在這裡。'}"
-
 msgid "Reload page"
 msgstr "Recargar página"
 
@@ -7959,6 +7944,9 @@ msgstr "Saliste de #{0} en {sourceName}"
 
 msgid "Translating..."
 msgstr "Traduciendo..."
+
+msgid "Press Tab to select the highlighted command"
+msgstr "Pulsa Tab para seleccionar el comando resaltado"
 
 msgid "Spender"
 msgstr "Gastador"

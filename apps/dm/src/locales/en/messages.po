@@ -1630,6 +1630,9 @@ msgstr "Failed to load video source. Format may be unsupported."
 msgid "Polymarket Trader"
 msgstr "Polymarket Trader"
 
+msgid "Press Tab to select the highlighted command"
+msgstr "Press Tab to select the highlighted command"
+
 msgid "Spender"
 msgstr "Spender"
 

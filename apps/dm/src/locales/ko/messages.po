@@ -1614,6 +1614,9 @@ msgstr "동영상 소스를 불러오지 못했습니다. 지원되지 않는 �
 msgid "Polymarket Trader"
 msgstr "Polymarket 트레이더"
 
+msgid "Press Tab to select the highlighted command"
+msgstr "Tab 키를 눌러 강조된 명령어 선택"
+
 msgid "Spender"
 msgstr "지출자"
 

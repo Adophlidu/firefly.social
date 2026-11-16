@@ -16,6 +16,7 @@ export const ChatCommandMenuDemo = memo(function ChatCommandMenuDemo() {
         <div className="w-max [&>div]:static [&>div]:m-0">
             <ChatCommandMenu
                 heading="Commands"
+                tip="Press Tab to select the highlighted command"
                 commands={COMMANDS}
                 highlightedIndex={highlightedIndex}
                 onHover={setHighlightedIndex}

@@ -2108,6 +2108,9 @@ msgstr "Polymarket 交易者詳情"
 msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
 msgstr "Polymarket 上當下最熱門的預測市場事件有哪些？它們目前的賠率是多少？"
 
+msgid "Press Tab to select the highlighted command"
+msgstr "按 Tab 鍵選擇醒目提示的命令"
+
 msgid "Spender"
 msgstr "授權對象"
 

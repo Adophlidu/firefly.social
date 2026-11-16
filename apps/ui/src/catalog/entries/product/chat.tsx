@@ -1245,6 +1245,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
 
 <ChatCommandMenu
   heading="Commands"
+  tip="Press Tab to select the highlighted command"
   commands={commands}
   highlightedIndex={highlightedIndex}
   onHover={setHighlightedIndex}

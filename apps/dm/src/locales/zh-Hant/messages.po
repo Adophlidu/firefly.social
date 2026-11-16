@@ -1614,6 +1614,9 @@ msgstr "無法載入影片來源。可能不支援該格式。"
 msgid "Polymarket Trader"
 msgstr "Polymarket 交易者詳情"
 
+msgid "Press Tab to select the highlighted command"
+msgstr "按 Tab 鍵選擇醒目提示的命令"
+
 msgid "Spender"
 msgstr "授權對象"
 

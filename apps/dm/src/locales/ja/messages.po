@@ -1614,6 +1614,9 @@ msgstr "動画ソースを読み込めませんでした。形式がサポート
 msgid "Polymarket Trader"
 msgstr "Polymarket トレーダー"
 
+msgid "Press Tab to select the highlighted command"
+msgstr "Tab キーでハイライト中のコマンドを選択"
+
 msgid "Spender"
 msgstr "支出者"
 

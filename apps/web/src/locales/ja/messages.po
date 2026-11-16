@@ -693,9 +693,6 @@ msgstr "名前を変更"
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 {postUrl} で #FireflyLuckyDrop 🧧💰✨ を受け取りました！"
 
-msgid "Articles and DAO votes from this wallet will show up here."
-msgstr "このウォレットの記事と DAO 投票がここに表示されます。"
-
 msgid "Airdrop Scam"
 msgstr "エアドロップ詐欺"
 
@@ -1166,9 +1163,6 @@ msgstr "投稿を報告"
 #. placeholder {0}: decodeURIComponent(connectorName as string)
 msgid "Get {0}"
 msgstr "{0} を入手"
-
-msgid "Token swaps and Hyperliquid perps trades from this wallet will show up here."
-msgstr "このウォレットのトークンスワップと Hyperliquid の無期限先物取引がここに表示されます。"
 
 msgid "2nd Half Result"
 msgstr "後半の結果"
@@ -3197,9 +3191,6 @@ msgstr "決済注文を送信しました。"
 msgid "Remove from Bookmarks"
 msgstr "ブックマークから削除"
 
-msgid "Token swaps from this wallet will show up here."
-msgstr "{'es': 'Los intercambios de tokens de esta billetera aparecerán aquí.', 'ja': 'このウォレットのトークンスワップがここに表示されます。', 'ko': '이 지갑의 토큰 스왑이 여기에 표시됩니다.', 'zh-Hans': '该钱包的代币兑换记录会显示在这里。', 'zh-Hant': '此錢包的代幣兌換紀錄會顯示在這裡。'}"
-
 msgid "Article"
 msgstr "記事"
 
@@ -3256,9 +3247,6 @@ msgstr "Firefly を離れます"
 
 msgid "Authentication Failed"
 msgstr "認証に失敗しました"
-
-msgid "Polymarket orders from this wallet will show up here."
-msgstr "このウォレットの Polymarket の注文がここに表示されます。"
 
 msgid "Preview sticker"
 msgstr "ステッカーをプレビュー"
@@ -7004,9 +6992,6 @@ msgctxt "GIF category"
 msgid "Sad"
 msgstr "悲しい"
 
-msgid "Hyperliquid perps trades from this wallet will show up here."
-msgstr "{'es': 'Las operaciones de perpetuos en Hyperliquid de esta billetera aparecerán aquí.', 'ja': 'このウォレットの Hyperliquid パーペチュアル取引がここに表示されます。', 'ko': '이 지갑의 Hyperliquid 무기한 선물 거래가 여기에 표시됩니다.', 'zh-Hans': '该钱包的 Hyperliquid 永续合约交易会显示在这里。', 'zh-Hant': '此錢包的 Hyperliquid 永續合約交易會顯示在這裡。'}"
-
 msgid "Reload page"
 msgstr "ページを再読み込み"
 
@@ -7914,6 +7899,9 @@ msgstr "{sourceName} で #{0} を退出しました"
 
 msgid "Translating..."
 msgstr "翻訳中..."
+
+msgid "Press Tab to select the highlighted command"
+msgstr "Tab キーでハイライト中のコマンドを選択"
 
 msgid "Spender"
 msgstr "支出者"

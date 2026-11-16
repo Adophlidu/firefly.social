@@ -11,6 +11,8 @@ export interface ChatCommand {
 export interface ChatCommandMenuProps {
     commands: ChatCommand[];
     heading: string;
+    /** Keyboard hint shown under the list. */
+    tip?: string;
     highlightedIndex: number;
     onHover: (index: number) => void;
     onSelect: (name: string) => void;
@@ -20,6 +22,7 @@ export interface ChatCommandMenuProps {
 export const ChatCommandMenu = memo(function ChatCommandMenu({
     commands,
     heading,
+    tip,
     highlightedIndex,
     onHover,
     onSelect,
@@ -47,6 +50,7 @@ export const ChatCommandMenu = memo(function ChatCommandMenu({
                     </button>
                 ))}
             </div>
+            {tip ? <div className="border-line text-second border-t px-3 py-2 text-xs">{tip}</div> : null}
         </div>
     );
 });

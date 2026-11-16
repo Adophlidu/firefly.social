@@ -263,6 +263,7 @@ export const ChatInput = memo(function ChatInput({
                     <ChatCommandMenu
                         ref={commandMenuRef}
                         heading={t`Commands`}
+                        tip={t`Press Tab to select the highlighted command`}
                         commands={[...visibleCommands]}
                         highlightedIndex={highlightedCommandIndex}
                         onHover={setHighlightedCommandIndex}
@@ -346,7 +347,7 @@ export const ChatInput = memo(function ChatInput({
                                     );
                                     return;
                                 }
-                                if (event.key === 'Enter' && !event.shiftKey) {
+                                if ((event.key === 'Enter' || event.key === 'Tab') && !event.shiftKey) {
                                     event.preventDefault();
                                     handleSelectCommand(visibleCommands[highlightedCommandIndex].name);
                                     return;

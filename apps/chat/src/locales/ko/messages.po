@@ -2108,6 +2108,9 @@ msgstr "Polymarket 트레이더"
 msgid "What are the hottest prediction market events on Polymarket right now, and what are their current odds?"
 msgstr "지금 Polymarket에서 가장 인기 있는 예측 시장 이벤트는 무엇이며, 현재 배당률은 어떻게 되나요?"
 
+msgid "Press Tab to select the highlighted command"
+msgstr "Tab 키를 눌러 강조된 명령어 선택"
+
 msgid "Spender"
 msgstr "지출자"
 
