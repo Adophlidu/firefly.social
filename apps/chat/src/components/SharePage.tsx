@@ -136,9 +136,9 @@ function ShareSession({ title, events }: { title: string | null; events: readonl
                         {title}
                     </h1>
                 ) : null}
-                <p className="max-w-2xl text-center text-caption text-second">
-                    <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
-                </p>
+                <ChatReadOnlyTip icon={<ShareIcon width={16} height={16} className="text-second" />}>
+                    <Trans>This is a shared copy. You can view it, but you can’t reply.</Trans>
+                </ChatReadOnlyTip>
             </div>
             <MessageList
                 messages={agent.data.messages}
@@ -152,9 +152,9 @@ function ShareSession({ title, events }: { title: string | null; events: readonl
                 className="min-h-0 flex-1 px-4 pb-4 md:px-6"
             />
             <div className="flex w-full flex-col items-center px-4 pb-4 md:px-6">
-                <ChatReadOnlyTip icon={<ShareIcon width={16} height={16} className="text-second" />}>
-                    <Trans>This is a shared copy. You can view it, but you can’t reply.</Trans>
-                </ChatReadOnlyTip>
+                <p className="max-w-2xl text-center text-caption text-second">
+                    <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
+                </p>
             </div>
         </div>
     );
