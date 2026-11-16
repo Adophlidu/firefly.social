@@ -506,13 +506,7 @@ export const MessageList = memo(function MessageList({
                                         // that is still waiting for a reply.
                                         interactive={interactive}
                                         onRespond={onRespond}
-                                        onShare={
-                                            onShare && turnId
-                                                ? () => {
-                                                      onShare(turnId);
-                                                  }
-                                                : undefined
-                                        }
+                                        onShare={onShare}
                                         shareLoading={turnId !== undefined && turnId === sharingTurnId}
                                         shareDisabled={shareDisabled ? turnId !== sharingTurnId : false}
                                         onReload={interactive ? onReload : undefined}

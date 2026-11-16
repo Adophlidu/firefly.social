@@ -26,7 +26,8 @@ interface AssistantMessageProps {
     /** True when this is the latest message, so unanswered HITL cards can still collect a reply. */
     interactive: boolean;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
-    onShare?: () => void;
+    /** Shares the turn; bound to this message's turn id inside so the prop stays stable across renders. */
+    onShare?: (turnId: string) => void;
     /** True while this turn's share link is being created. */
     shareLoading?: boolean;
     /** Disables share without a spinner (e.g. another share is already in flight). */
@@ -128,6 +129,8 @@ export const AssistantMessage = memo(function AssistantMessage({
         [onFeedbackComment, turnId],
     );
 
+    const handleShare = useMemo(() => (onShare && turnId ? () => onShare(turnId) : undefined), [onShare, turnId]);
+
     const handleViewSources = useMemo(
         () => (onViewSources ? () => onViewSources(message.id) : undefined),
         [onViewSources, message.id],
@@ -186,7 +189,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             thread={thread as readonly ChatMessage[] | undefined}
             interactive={interactive}
             onRespond={onRespond}
-            onShare={onShare}
+            onShare={handleShare}
             shareLoading={shareLoading}
             shareDisabled={shareDisabled}
             onReload={onReload}
