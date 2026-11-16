@@ -145,10 +145,17 @@ export const FungibleTokenInput = memo<FungibleTokenInputProps>(function Fungibl
 
                 {token ? (
                     <ClickableButton
-                        className="flex shrink-0 items-center gap-x-2 rounded-lg px-1 py-0.5 text-main hover:bg-lightBg"
+                        className="flex shrink-0 items-center gap-x-1.5 rounded-lg px-2 py-1 text-main hover:bg-lightBg"
                         onClick={handleTokenChange}
                     >
-                        <TokenIcon key={token.id} chainId={token.chainId} name={token.name} icon={token.logoURL} />
+                        <TokenIcon
+                            key={token.id}
+                            chainId={token.chainId}
+                            name={token.name}
+                            icon={token.logoURL}
+                            size={24}
+                            badgeSize={10}
+                        />
                         <span className="text-sm font-bold leading-[18px]">{token.symbol}</span>
                         <ChevronDownIcon className="size-5 shrink-0" />
                     </ClickableButton>
