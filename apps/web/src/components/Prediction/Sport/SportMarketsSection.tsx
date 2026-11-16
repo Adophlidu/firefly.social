@@ -82,8 +82,12 @@ export const SportMarketsSection = memo(function SportMarketsSection({ event, sp
 
     const showTabBar = visibleTabs.length > 1 || hasAccountTabs;
 
-    // Active sport tab: the `tab` value when it matches a sport tab, else the first one.
-    const activeTab = visibleTabs.find((t) => t.key === tab) ?? visibleTabs[0];
+    // Active sport tab: the `tab` value when it matches a sport tab, else the first one. Undefined
+    // when no tab has markets (e.g. an ended event whose markets carry no sportsMarketType).
+    const activeTab: SportMarketResolvedTab | undefined = visibleTabs.find((t) => t.key === tab) ?? visibleTabs[0];
+
+    // The account tab to render: the one in the URL, or Positions when there is no sport tab to fall back to.
+    const accountTab = accountTabActive ? tab : !activeTab && hasAccountTabs ? MarketsAccountTabType.Positions : null;
 
     // Build sections for active tab
     const sections = useMemo(
@@ -109,13 +113,16 @@ export const SportMarketsSection = memo(function SportMarketsSection({ event, sp
 
     // Combined bar value/onChange. Every selection just writes to the URL (`tab`); telemetry
     // for the account tabs is fired by the shell's onAccountTabSelect.
-    const combinedValue = accountTabActive && tab ? tab : activeTab.key;
+    const combinedValue = accountTab ?? activeTab?.key;
     const handleTabChange = (key: string) => {
         if (key === MarketsAccountTabType.Positions || key === MarketsAccountTabType.Orders) {
             accountApi?.onAccountTabSelect(key as MarketsAccountTabType.Positions | MarketsAccountTabType.Orders);
         }
         void setTab(key);
     };
+
+    // Nothing to show: no sport market and no Positions / Open Orders.
+    if (!activeTab && !accountTab) return null;
 
     return (
         <div className="flex flex-col gap-3 p-4">
@@ -148,8 +155,8 @@ export const SportMarketsSection = memo(function SportMarketsSection({ event, sp
                     ) : null}
                 </UnderlineTabs>
             ) : null}
-            {accountTabActive && accountApi
-                ? tab === MarketsAccountTabType.Positions
+            {accountTab && accountApi
+                ? accountTab === MarketsAccountTabType.Positions
                     ? accountApi.positionsNode
                     : accountApi.ordersNode
                 : sections.map((section) => (
