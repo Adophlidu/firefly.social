@@ -1,7 +1,9 @@
 'use client';
 
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
+import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { Alert, AlertDescription } from '@dimensiondev/ui/Alert';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -237,12 +239,15 @@ export const CredentialDetail = memo(function CredentialDetail({
                         <Trans>Only you can use these keys. They are never shown again after they are saved.</Trans>
                     </p>
                     {info.provider === 'okx_cex' ? (
-                        <p className="rounded-lg border border-line p-3 text-xs text-main">
-                            <Trans>
-                                OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key
-                                created under Demo Trading, as live trading keys do not work here.
-                            </Trans>
-                        </p>
+                        <Alert variant="warn">
+                            <WarningTriangleIcon />
+                            <AlertDescription>
+                                <Trans>
+                                    OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key
+                                    created under Demo Trading, as live trading keys do not work here.
+                                </Trans>
+                            </AlertDescription>
+                        </Alert>
                     ) : null}
                     {allFields.map((name) => {
                         const optional = !info.requiredFields.includes(name);
