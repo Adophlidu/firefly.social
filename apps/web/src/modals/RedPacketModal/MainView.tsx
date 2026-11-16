@@ -55,7 +55,7 @@ import { checkFreeGasEligibility } from '#/providers/firefly/freeGas/checkFreeGa
 const fieldClassName =
     'flex items-center gap-x-1 rounded-xl border border-transparent bg-bg px-3 focus-within:border-highlight focus-within:bg-lightBottom dark:focus-within:bg-darkBottom';
 const inputClassName =
-    'min-w-0 flex-1 border-0 bg-transparent px-0 py-2 placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0';
+    'min-w-0 flex-1 border-0 bg-transparent px-0 py-2 text-left placeholder:text-secondary focus:border-0 focus:outline-0 focus:ring-0';
 
 export default function MainView() {
     const { history } = useRouter();
