@@ -15,6 +15,8 @@ import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, type Ref, useLayoutEffect, useRef, useState } from 'react';
 
+import { stepComposerHistory } from '#/composerHistory.js';
+
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
 // A double-click on Send swaps this control in before the second click lands.
@@ -100,6 +102,9 @@ export interface ChatInputProps {
     /** An excerpt of an assistant reply the next message asks about. Needs typed text to send. */
     quote?: string | null;
     onRemoveQuote?: () => void;
+
+    /** Earlier input, newest first, recalled with ↑/↓ from an empty composer. Omit to keep the arrows as caret keys. */
+    history?: readonly string[];
 }
 
 function noop() {
@@ -135,6 +140,7 @@ export const ChatInput = memo(function ChatInput({
     onRemoveContextCard,
     quote = null,
     onRemoveQuote,
+    history = [],
 }: ChatInputProps) {
     const { t } = useLingui();
     const innerTextareaRef = useRef<HTMLTextAreaElement>(null);
@@ -145,6 +151,9 @@ export const ChatInput = memo(function ChatInput({
     const isComposingRef = useRef(false);
     const wasBusyRef = useRef(isBusy);
     const ignoreStopClicksUntilRef = useRef(0);
+    // The history entry on screen; stale once the text no longer matches it.
+    const historyIndexRef = useRef<number | null>(null);
+    const caretToEndRef = useRef(false);
     const [isDraggingOver, setIsDraggingOver] = useState(false);
     // A click away hides the slash menu until the text changes again.
     const [isCommandMenuDismissed, setIsCommandMenuDismissed] = useState(false);
@@ -165,6 +174,13 @@ export const ChatInput = memo(function ChatInput({
         if (!becameBusy) return;
         ignoreStopClicksUntilRef.current = performance.now() + STOP_ARM_DELAY_MS;
     }, [isBusy]);
+
+    useLayoutEffect(() => {
+        if (!caretToEndRef.current) return;
+        caretToEndRef.current = false;
+        const textarea = innerTextareaRef.current;
+        textarea?.setSelectionRange(textarea.value.length, textarea.value.length);
+    }, [value]);
 
     useOnClickOutside([commandMenuRef, innerTextareaRef], () => setIsCommandMenuDismissed(true));
     useOnClickOutside([modelButtonRef, modelMenuRef], () => setIsModelMenuOpen(false));
@@ -357,6 +373,32 @@ export const ChatInput = memo(function ChatInput({
                                     setIsCommandMenuDismissed(true);
                                     return;
                                 }
+                            }
+
+                            if (
+                                (event.key === 'ArrowUp' || event.key === 'ArrowDown') &&
+                                !event.shiftKey &&
+                                !event.altKey &&
+                                !event.metaKey &&
+                                !event.ctrlKey &&
+                                !isComposingRef.current &&
+                                !event.nativeEvent.isComposing
+                            ) {
+                                const step = stepComposerHistory(
+                                    history,
+                                    historyIndexRef.current,
+                                    value,
+                                    event.key === 'ArrowUp' ? 'up' : 'down',
+                                );
+                                if (!step) return;
+                                event.preventDefault();
+                                historyIndexRef.current = step.index;
+                                if (step.value === value) return;
+                                caretToEndRef.current = true;
+                                // A recalled `/command` is sent text, not a menu query.
+                                setIsCommandMenuDismissed(true);
+                                onChange(step.value);
+                                return;
                             }
 
                             if (event.key !== 'Enter' || event.shiftKey) return;

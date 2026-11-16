@@ -17,6 +17,8 @@ interface ChatComposerProps {
     textareaRef: RefObject<HTMLTextAreaElement | null>;
     composer: ReturnType<typeof useComposerState>;
     hasMessages: boolean;
+    /** This thread's earlier input, newest first, for ↑/↓ recall. */
+    inputHistory: readonly string[];
     isIncognito: boolean;
     /** Over quota: nothing can be typed or sent. */
     disabled: boolean;
@@ -37,6 +39,7 @@ export const ChatComposer = memo(function ChatComposer({
     textareaRef,
     composer,
     hasMessages,
+    inputHistory,
     isIncognito,
     disabled,
     isBusy,
@@ -102,6 +105,7 @@ export const ChatComposer = memo(function ChatComposer({
             onRemoveContextCard={() => composer.setContextCard(null)}
             quote={quote}
             onRemoveQuote={() => composer.setQuote(null)}
+            history={inputHistory}
         />
     );
 });

@@ -77,6 +77,7 @@ import {
     requestHostStreamingStatus,
 } from '#/lib/iframeBridge.js';
 import { isCommandHiddenInIncognito } from '#/lib/incognito.js';
+import { getInputHistory } from '#/lib/inputHistory.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, resolveChatModelIdForTier } from '#/lib/models.js';
 import { isAlreadyBlankChat } from '#/lib/newChat.js';
@@ -310,6 +311,7 @@ export function ChatSession({
     const displayThread = useRafCoalescedValue(liveThread, isBusy);
     const displayMessages = displayThread.messages;
     const hasMessages = visibleMessages.length > 0;
+    const inputHistory = useMemo(() => getInputHistory(visibleMessages), [visibleMessages]);
     const lastDisplayMessageId = displayMessages.at(-1)?.id;
     const isLatestReplyLive =
         followupBaseline !== null && lastDisplayMessageId !== undefined && !followupBaseline.has(lastDisplayMessageId);
@@ -653,6 +655,7 @@ export function ChatSession({
             textareaRef={textareaRef}
             composer={composer}
             hasMessages={hasMessages}
+            inputHistory={inputHistory}
             isIncognito={isIncognito}
             disabled={quotaBlock !== null}
             isBusy={isBusy}
