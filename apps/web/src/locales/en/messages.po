@@ -6270,9 +6270,6 @@ msgstr "@Me"
 msgid "View Finished"
 msgstr "View Finished"
 
-msgid "This QR code is longer valid. Please scan a new one to continue."
-msgstr "This QR code is longer valid. Please scan a new one to continue."
-
 #. placeholder {0}: token.symbol
 msgid "Unlock {0}"
 msgstr "Unlock {0}"

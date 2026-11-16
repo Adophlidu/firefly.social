@@ -6232,9 +6232,6 @@ msgstr "@Me"
 msgid "View Finished"
 msgstr "查看已結束賽事"
 
-msgid "This QR code is longer valid. Please scan a new one to continue."
-msgstr "該QR碼已過期，請刷新後重試。"
-
 #. placeholder {0}: token.symbol
 msgid "Unlock {0}"
 msgstr "解鎖 {0}"

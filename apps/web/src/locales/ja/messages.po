@@ -6232,9 +6232,6 @@ msgstr "@Me"
 msgid "View Finished"
 msgstr "終了済みを表示"
 
-msgid "This QR code is longer valid. Please scan a new one to continue."
-msgstr "この QR コードは無効です。続行するには新しいコードをスキャンしてください。"
-
 #. placeholder {0}: token.symbol
 msgid "Unlock {0}"
 msgstr "{0} をロック解除"

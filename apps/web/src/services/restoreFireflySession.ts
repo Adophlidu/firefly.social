@@ -7,7 +7,7 @@ import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { LoginEmailError } from '#/constants/error.js';
+import { FetchError, LoginEmailError } from '#/constants/error.js';
 import { fetch } from '#/helpers/fetch.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { getPdsServiceHostFromSession } from '#/providers/bsky/getPdsServiceUrlFromSession.js';
@@ -80,22 +80,28 @@ async function restoreFireflySessionFromFarcaster(session: FarcasterSession, sig
         );
 
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v3/auth/farcaster/login');
-    const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-            token: isGrantByPermission ? session.signerRequestToken : undefined,
-            channelToken: isRelayService ? session.channelToken : undefined,
-        }),
-        signal,
-    });
+    let response: Response;
+    try {
+        response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                token: isGrantByPermission ? session.signerRequestToken : undefined,
+                channelToken: isRelayService ? session.channelToken : undefined,
+            }),
+            signal,
+        });
+    } catch (error) {
+        // The fetch wrapper throws a FetchError for any non-2xx response; the backend answers
+        // 400 "Farcaster login timed out" when the QR code was not confirmed in time.
+        if (error instanceof FetchError && error.errorMessage?.includes('Farcaster login timed out'))
+            throw new TimeoutError('[restoreFireflySession] Farcaster login timed out.');
+        throw error;
+    }
 
     const json: LoginResponse = await response.json();
-    if (!response.ok && json.error?.includes('Farcaster login timed out'))
-        throw new TimeoutError('[restoreFireflySession] Farcaster login timed out.');
-
     const data = resolveFireflyResponseData(json);
     if (data.fid && data.accountId && (data.access_token_v3 || data.accessToken)) {
         patchFarcasterSessionRequired(session as FarcasterSession, data.fid, data.farcaster_signer_private_key);

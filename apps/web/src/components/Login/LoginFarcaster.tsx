@@ -88,7 +88,7 @@ async function loginFarcaster(
 
         // if login timed out, let the user refresh the QR code
         if (error instanceof TimeoutError || error instanceof FireflyBindTimeoutError) {
-            enqueueWarningMessage(<Trans>This QR code is longer valid. Please scan a new one to continue.</Trans>);
+            enqueueWarningMessage(<Trans>This QR code is no longer valid. Please scan a new one to continue.</Trans>);
             return;
         }
 

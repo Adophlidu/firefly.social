@@ -6232,9 +6232,6 @@ msgstr "@Me"
 msgid "View Finished"
 msgstr "종료된 항목 보기"
 
-msgid "This QR code is longer valid. Please scan a new one to continue."
-msgstr "이 QR 코드는 더 이상 유효하지 않습니다. 새 QR 코드를 스캔하여 계속하세요."
-
 #. placeholder {0}: token.symbol
 msgid "Unlock {0}"
 msgstr "{0} 잠금 해제"
