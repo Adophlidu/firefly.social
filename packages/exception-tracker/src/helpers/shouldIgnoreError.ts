@@ -24,7 +24,18 @@ const DEFAULT_IGNORED_PATTERNS: IgnoredErrorPattern[] = [
     'chrome-extension://',
     'moz-extension://',
     'safari-extension://',
+    'safari-web-extension://',
+    'webkit-masked-url://', // Safari's masked URL for extension scripts
     '__firefox__', // Brave/Firefox iOS browser-internal errors
+    "Can't find variable: __gCrWeb", // Chrome iOS browser-internal bridge
+    // Extension messaging and content-script globals; our code has none of these names.
+    'sendExtensionMessage', // password manager autofill
+    'Invalid call to runtime.sendMessage()',
+    'standardSelectors',
+    "(evaluating 'contentScript",
+    // A wallet extension exposes a frozen provider behind a Proxy that breaks the
+    // `get` invariant; wagmi's injected connector trips over it reading the provider.
+    "'get' on proxy: property 'removeListener' is a read-only and non-configurable data property on the proxy target",
     // X's in-app browser injects a gap-filler script that reads an undefined
     // CONFIG global on iPhone UAs; the ReferenceError is theirs, not ours.
     "Can't find variable: CONFIG",

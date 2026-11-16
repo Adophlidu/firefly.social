@@ -3,6 +3,7 @@ import { installAutoBreadcrumbHooks } from '#/core/autoBreadcrumbs.js';
 import { captureException, ExceptionId } from '#/core/captureException.js';
 import { classifyError, extractChunkAsset } from '#/helpers/classifyError.js';
 import { getErrorMessage } from '#/helpers/getErrorMessage.js';
+import { isInjectedScriptError } from '#/helpers/isInjectedScriptError.js';
 import { installPageLifecycleListeners, isPageTearingDown } from '#/helpers/pageLifecycle.js';
 import { hasReloadedForChunkError, reloadOnceForChunkError } from '#/helpers/reloadOnChunkError.js';
 import { isFloatingBridgeTimeout, shouldIgnoreError } from '#/helpers/shouldIgnoreError.js';
@@ -50,6 +51,10 @@ function buildChunkLoadTags(error: Error | string): ExceptionTags {
     return tags;
 }
 
+function getPageOrigin(): string | undefined {
+    return typeof location !== 'undefined' ? location.origin : undefined;
+}
+
 /**
  * Handles window.onerror - runtime JavaScript errors
  */
@@ -74,6 +79,13 @@ function handleWindowError(
     const exceptionId = classifyError(err);
     const isChunk = exceptionId === ExceptionId.CHUNK_LOAD_ERROR;
     const isFlight = exceptionId === ExceptionId.FLIGHT_STREAM_ERROR;
+
+    // Extension / in-app browser scripts. Checks the browser's own error, never
+    // the stand-in above, whose stack points at this handler.
+    if (!isChunk && !isFlight && isInjectedScriptError(error, { source, pageOrigin: getPageOrigin() })) {
+        return false;
+    }
+
     captureException(exceptionId, err, {
         source: source ?? 'unknown',
         lineno: lineno ?? 0,
@@ -129,6 +141,16 @@ function handleUnhandledRejection(event: PromiseRejectionEvent): void {
     const exceptionId = classifyError(error, ExceptionId.UNHANDLED_REJECTION);
     const isChunk = exceptionId === ExceptionId.CHUNK_LOAD_ERROR;
     const isFlight = exceptionId === ExceptionId.FLIGHT_STREAM_ERROR;
+
+    // Only a rejected Error carries the thrower's stack; other reasons were wrapped here.
+    if (
+        !isChunk &&
+        !isFlight &&
+        reason instanceof Error &&
+        isInjectedScriptError(reason, { pageOrigin: getPageOrigin() })
+    ) {
+        return;
+    }
 
     captureException(exceptionId, error, {
         handler: 'unhandledrejection',

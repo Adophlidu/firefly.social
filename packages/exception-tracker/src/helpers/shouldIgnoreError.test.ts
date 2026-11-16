@@ -25,6 +25,25 @@ describe('shouldIgnoreError', () => {
         expect(shouldIgnoreError('CONFIG is not defined')).toBe(false);
     });
 
+    it('ignores the wallet provider proxy invariant only for removeListener', () => {
+        expect(
+            shouldIgnoreError(
+                "TypeError: 'get' on proxy: property 'removeListener' is a read-only and non-configurable data property on the proxy target but the proxy did not return its actual value",
+            ),
+        ).toBe(true);
+        expect(
+            shouldIgnoreError(
+                "'get' on proxy: property 'request' is a read-only and non-configurable data property on the proxy target",
+            ),
+        ).toBe(false);
+    });
+
+    it('does not swallow generic messages near the extension signatures', () => {
+        expect(shouldIgnoreError('(intermediate value).map is not a function')).toBe(false);
+        expect(shouldIgnoreError("undefined is not an object (evaluating 'content.script')")).toBe(false);
+        expect(shouldIgnoreError('runtime.sendMessage failed')).toBe(false);
+    });
+
     it('reports unknown errors', () => {
         expect(shouldIgnoreError('Minified React error #418')).toBe(false);
     });
