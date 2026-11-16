@@ -8263,6 +8263,10 @@ msgstr "{displayName} conectado."
 msgid "Both Teams To Score"
 msgstr "Ambos equipos marcan"
 
+#. placeholder {0}: formatPolymarketNumber(position.shares, { symbol: null })
+msgid "<0>{0}</0> <1>shares</1>"
+msgstr "<0>{0}</0> <1>acciones</1>"
+
 msgid "Create a post to tell everyone about your participation. Votes can be changed while the proposal is active."
 msgstr "Crea una publicación para contarles a todos sobre tu participación. Los votos se pueden cambiar mientras la propuesta esté activa."
 

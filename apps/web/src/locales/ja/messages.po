@@ -8220,6 +8220,10 @@ msgstr "{displayName} を接続しました。"
 msgid "Both Teams To Score"
 msgstr "両チーム得点"
 
+#. placeholder {0}: formatPolymarketNumber(position.shares, { symbol: null })
+msgid "<0>{0}</0> <1>shares</1>"
+msgstr "<0>{0}</0> <1>シェア</1>"
+
 msgid "Create a post to tell everyone about your participation. Votes can be changed while the proposal is active."
 msgstr "参加について皆に伝える投稿を作成してください。提案が有効な間は投票を変更できます。"
 

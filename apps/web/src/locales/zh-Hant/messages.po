@@ -8220,6 +8220,10 @@ msgstr "{displayName} 已連接。"
 msgid "Both Teams To Score"
 msgstr "雙方球隊均得分"
 
+#. placeholder {0}: formatPolymarketNumber(position.shares, { symbol: null })
+msgid "<0>{0}</0> <1>shares</1>"
+msgstr "<0>{0}</0> <1>份</1>"
+
 msgid "Create a post to tell everyone about your participation. Votes can be changed while the proposal is active."
 msgstr "發貼分享參與過程，提案期間可變更投票。"
 
