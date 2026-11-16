@@ -11,6 +11,7 @@ import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
+import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
@@ -106,12 +107,25 @@ export const FollowingEmptyGuide = memo(function FollowingEmptyGuide({ className
     );
     // With no bound source nothing is followed yet, so the button must not claim completion.
     const allFollowed = partition.following.length > 0 && partition.toFollow.length === 0;
+    // Spinner only: the heading appears with the suggestions, not before them.
+    if (isLoading) {
+        return (
+            <div className={cn('w-full', className)}>
+                <FeedLoadingIndicator />
+            </div>
+        );
+    }
+
+    // No suggestions: the same standard empty state the other Following tabs show.
+    if (!suggested?.length) {
+        return (
+            <NoResultsFallback className={className} message={<Trans>There is no data available for display.</Trans>} />
+        );
+    }
+
     // Rendered only while actionable (or mid-Follow-all): the pure bind-guide mode (email-only)
     // hides it instead of showing a permanently disabled button.
-    const showFollowAll =
-        !isLoading &&
-        (suggested?.length ?? 0) > 0 &&
-        (followAll.isPending || allFollowed || partition.toFollow.length > 0);
+    const showFollowAll = followAll.isPending || allFollowed || partition.toFollow.length > 0;
 
     return (
         <div className={cn('w-full', className)}>
@@ -137,17 +151,9 @@ export const FollowingEmptyGuide = memo(function FollowingEmptyGuide({ className
                     </ActionButton>
                 ) : null}
             </div>
-            {isLoading ? (
-                <div className="flex items-center justify-center p-10">
-                    <LoadingIcon size="lg" />
-                </div>
-            ) : !suggested?.length ? (
-                <NoResultsFallback size="sm" message={<Trans>No suggestions right now — check back soon.</Trans>} />
-            ) : (
-                suggested.map((profile) => (
-                    <SuggestedProfileRow key={`${profile.source}-${profile.profileId}`} profile={profile} />
-                ))
-            )}
+            {suggested.map((profile) => (
+                <SuggestedProfileRow key={`${profile.source}-${profile.profileId}`} profile={profile} />
+            ))}
         </div>
     );
 });

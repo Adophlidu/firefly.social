@@ -5,7 +5,7 @@ import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfin
 
 import { getFollowingActivities } from '#/components/Activities/getActivities.js';
 import { getActivitiesItemContent } from '#/components/Activities/getActivitiesItemContent.js';
-import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
+import { FeedLoadingIndicator } from '#/components/FollowingFeedSkeleton.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
@@ -57,7 +57,7 @@ export function FollowingActivities() {
     const status = useFireflyProfileStore.use.status();
     const session = useFireflyProfileStore.use.currentProfileSession();
 
-    if (!hydrated || status !== AsyncStatus.Idle) return <FollowingFeedSkeleton />;
+    if (!hydrated || status !== AsyncStatus.Idle) return <FeedLoadingIndicator />;
     if (!session) return <NotLoginFallback source={Source.DAOs} />;
 
     return <FollowingActivitiesTimeline scope={resolveFollowingQueryScope(session.profileId)} />;

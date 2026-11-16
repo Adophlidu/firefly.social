@@ -8,8 +8,8 @@ import type { InfiniteData } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 import { memo } from 'react';
 
+import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 import { FollowingEmptyGuide } from '#/components/FollowingEmptyGuide/FollowingEmptyGuide.js';
-import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { HOME_TIMELINE_HEADER_OFFSET_CLASS } from '#/components/Posts/homeTimelineHeaderOffset.js';
@@ -154,7 +154,7 @@ export const FollowingPosts = memo(function FollowingPosts() {
         sources.some((source) => !hydration[source] || statuses[source] !== AsyncStatus.Idle) ||
         (needsFirefly && (!fireflyHydrated || fireflyStatus !== AsyncStatus.Idle))
     ) {
-        return <FollowingFeedSkeleton />;
+        return <FeedLoadingIndicator />;
     }
 
     const activeSources = sources.filter((source) => {

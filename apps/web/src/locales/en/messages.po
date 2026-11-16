@@ -6042,9 +6042,6 @@ msgstr[1] "# transactions"
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 
-msgid "No suggestions right now — check back soon."
-msgstr "No suggestions right now — check back soon."
-
 msgid "Failed to load preview"
 msgstr "Failed to load preview"
 

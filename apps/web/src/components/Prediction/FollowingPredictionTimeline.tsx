@@ -5,7 +5,7 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
+import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { PredictionActivityItem } from '#/components/Prediction/PredictionActivityItem.js';
@@ -76,7 +76,7 @@ export function FollowingPredictionTimeline() {
     const status = useFireflyProfileStore.use.status();
     const session = useFireflyProfileStore.use.currentProfileSession();
 
-    if (!hydrated || status !== AsyncStatus.Idle) return <FollowingFeedSkeleton />;
+    if (!hydrated || status !== AsyncStatus.Idle) return <FeedLoadingIndicator />;
     if (!session) return <NotLoginFallback source={Source.Prediction} />;
 
     return <FollowingPredictionTimelineContent scope={resolveFollowingQueryScope(session.profileId)} />;

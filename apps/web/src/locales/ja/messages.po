@@ -6006,9 +6006,6 @@ msgstr[0] "# 件のトランザクション"
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "マルチデバイスログインをオフにすると、予約投稿が失敗します。予定どおりに投稿を送信するには、マルチデバイスログインをオンにしたままにしてください。"
 
-msgid "No suggestions right now — check back soon."
-msgstr "今のおすすめはありません。また後で確認してください。"
-
 msgid "Failed to load preview"
 msgstr "プレビューを読み込めませんでした"
 

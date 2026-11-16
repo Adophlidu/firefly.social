@@ -3,7 +3,7 @@
 import { AsyncStatus } from '@dimensiondev/enums';
 import type { PropsWithChildren } from 'react';
 
-import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
+import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 import { HomeSessionRecovery } from '#/components/HomeSessionRecovery.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';
@@ -28,7 +28,7 @@ export function HomeAccessReadyBoundary({ children }: PropsWithChildren) {
     const bskySession = useBskyProfileStore.use.currentProfileSession();
     const twitterSession = useTwitterProfileStore.use.currentProfileSession();
 
-    if (!fireflyHydrated || fireflyStatus !== AsyncStatus.Idle) return <FollowingFeedSkeleton />;
+    if (!fireflyHydrated || fireflyStatus !== AsyncStatus.Idle) return <FeedLoadingIndicator />;
 
     // Firefly is the usual gate, but an X-only (or other social-only) visitor must
     // not be told to Sign In when a social session is already restored — e.g. X
@@ -36,7 +36,7 @@ export function HomeAccessReadyBoundary({ children }: PropsWithChildren) {
     if (fireflySession) return children;
 
     const socialHydrated = farcasterHydrated && lensHydrated && bskyHydrated && twitterHydrated;
-    if (!socialHydrated) return <FollowingFeedSkeleton />;
+    if (!socialHydrated) return <FeedLoadingIndicator />;
 
     const socialSignedIn = !!(farcasterSession || lensSession || bskySession || twitterSession);
     if (socialSignedIn) return children;

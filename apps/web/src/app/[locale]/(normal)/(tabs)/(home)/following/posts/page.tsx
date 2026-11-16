@@ -1,7 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import { Suspense } from 'react';
 
-import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
+import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 import { HomeAccessReadyBoundary } from '#/components/HomeAccessReadyBoundary.js';
 import { FollowingPosts } from '#/components/Posts/FollowingPosts.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
@@ -23,7 +23,7 @@ function FollowingPostsContent() {
 
 export default function Posts() {
     return (
-        <Suspense fallback={<FollowingFeedSkeleton />}>
+        <Suspense fallback={<FeedLoadingIndicator />}>
             <FollowingPostsContent />
         </Suspense>
     );

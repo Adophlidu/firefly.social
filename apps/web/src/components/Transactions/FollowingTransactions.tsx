@@ -5,7 +5,7 @@ import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfin
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { useEffect, useMemo } from 'react';
 
-import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
+import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { getFollowingTransactions } from '#/components/Transactions/getTransactions.js';
@@ -78,7 +78,7 @@ export function FollowingTransactions() {
     const status = useFireflyProfileStore.use.status();
     const session = useFireflyProfileStore.use.currentProfileSession();
 
-    if (!hydrated || status !== AsyncStatus.Idle) return <FollowingFeedSkeleton />;
+    if (!hydrated || status !== AsyncStatus.Idle) return <FeedLoadingIndicator />;
     if (!session) return <NotLoginFallback source={Source.Prediction} />;
 
     return <FollowingTransactionsTimeline scope={resolveFollowingQueryScope(session.profileId)} />;

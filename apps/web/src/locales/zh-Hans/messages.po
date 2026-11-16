@@ -6006,9 +6006,6 @@ msgstr[0] "# 笔交易"
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "关闭多设备登录将导致定时帖子发布失败。为确保帖子按计划发送，请务必保持多设备登录处于开启状态。"
 
-msgid "No suggestions right now — check back soon."
-msgstr "暂无推荐，稍后再来看看。"
-
 msgid "Failed to load preview"
 msgstr "无法加载预览"
 

@@ -6043,9 +6043,6 @@ msgstr[1] "# transacciones"
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "Desactivar el inicio de sesión multidispositivo provocará que las publicaciones programadas fallen. Para asegurar que las publicaciones se envíen según lo programado, asegúrate de que el inicio de sesión multidispositivo permanezca activado."
 
-msgid "No suggestions right now — check back soon."
-msgstr "No hay sugerencias por ahora; vuelve pronto."
-
 msgid "Failed to load preview"
 msgstr "No se pudo cargar la vista previa"
 
