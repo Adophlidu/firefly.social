@@ -1,21 +1,11 @@
 'use client';
 
-import type { resolveAiQuotaUsage } from '@dimensiondev/ai-quota/helpers';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { ChatUsageSummaryText } from '#/components/ChatUsageSummary.js';
-
-export type UsageCommandNotice =
-    | {
-          token: number;
-          kind: 'summary';
-          usage: ReturnType<typeof resolveAiQuotaUsage>;
-          totalCredits: string;
-          remainingCredits: string;
-      }
-    | { token: number; kind: 'error' };
+import type { UsageCommandNotice } from '#/hooks/useAiUsage.js';
 
 interface ChatUsageLineProps {
     /** A `/usage` result; wins over the warning. */

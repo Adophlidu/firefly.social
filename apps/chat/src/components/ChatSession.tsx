@@ -1,7 +1,5 @@
 'use client';
 
-import { resolveAiQuotaUsage } from '@dimensiondev/ai-quota/helpers';
-import { resolveUsageCheck, type UsageCheckTrigger } from '@dimensiondev/ai-quota/usageCheckPolicy';
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
@@ -32,12 +30,13 @@ import { ChatHeader } from '#/components/ChatHeader.js';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
-import { ChatUsageLine, type UsageCommandNotice } from '#/components/ChatUsageLine.js';
+import { ChatUsageLine } from '#/components/ChatUsageLine.js';
 import { MessageList } from '#/components/MessageList.js';
 import { RecentArtifacts } from '#/components/RecentArtifacts.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
 import { CHAT_BASE_PATH, EVE_HOST } from '#/constants.js';
+import { useAiUsage } from '#/hooks/useAiUsage.js';
 import { useAttachmentUploads } from '#/hooks/useAttachmentUploads.js';
 import { useComposerDraft } from '#/hooks/useComposerDraft.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
@@ -46,7 +45,6 @@ import { useMediaViewerSync } from '#/hooks/useMediaViewerSync.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSandboxFileCapture } from '#/hooks/useSandboxFileCapture.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
-import { aiQuotaClient } from '#/lib/aiQuotaClient.js';
 import {
     ApiError,
     type ChatSessionHistory,
@@ -87,15 +85,12 @@ import { clearLeftMidTurn, historyNeedsResume, markLeftMidTurn, wasLeftMidTurn }
 import { buildHistorySnapshot } from '#/lib/historySnapshot.js';
 import {
     isEmbedded,
-    isHostAiQuotaInvalidateMessage,
-    isHostAiQuotaMessage,
     isHostAttachArtifactMessage,
     isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostResetChatMessage,
     isHostSessionArchivedMessage,
     isHostSessionRenamedMessage,
-    requestHostAiQuota,
     requestHostBookmarkSync,
     requestHostCloseMediaViewer,
     requestHostComposeReady,
@@ -124,17 +119,13 @@ import {
 } from '#/lib/models.js';
 import { isAlreadyBlankChat } from '#/lib/newChat.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
-import { QuotaBlock, resolveQuotaBlock } from '#/lib/quotaBlock.js';
 import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
 import { hasFinishedShareableTurn } from '#/lib/shareableTurns.js';
 import { buildPublicShareUrl } from '#/lib/shareUrl.js';
 import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
-import { takeUsageWarning } from '#/lib/usageWarning.js';
 
 const TITLE_REFRESH_DELAYS_MS = [1500, 5000, 15_000];
-// How long a usage warning or `/usage` summary holds the disclaimer line before it swaps back.
-const USAGE_LINE_HOLD_MS = 8000;
 
 const chatReducer = createChatReducer();
 
@@ -201,16 +192,6 @@ export function ChatSession({
     ];
     // Seeded from the host's hint for SSR; the mount effect still checks the real frame.
     const [embedded, setEmbedded] = useState(initialEmbedded);
-    // Host-reported AI usage; standalone loads never get one and are not limited here.
-    const [isUsageLimitReached, setIsUsageLimitReached] = useState(false);
-    // A used percent to warn about briefly in place of the disclaimer line; `null` shows the disclaimer.
-    const [usageWarningPercent, setUsageWarningPercent] = useState<number | null>(null);
-    // `/usage` borrows that same line, then the disclaimer (or a still-active warning) returns.
-    const [usageCommandNotice, setUsageCommandNotice] = useState<UsageCommandNotice | null>(null);
-    const usageCommandRequestRef = useRef(0);
-    const hasMessagesRef = useRef(false);
-    // Latest host-reported used percent; every check re-reads it before asking the host to refetch.
-    const usedPercentRef = useRef<number | null>(null);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     // `null` until the blank-chat strip finishes loading. Starter prompts wait so they do not flash in and out.
     const [hasRecentArtifacts, setHasRecentArtifacts] = useState<boolean | null>(null);
@@ -228,10 +209,6 @@ export function ChatSession({
     // The last transport failure, kept apart from `agent.error` so a stale
     // one can be cleared by the next send without touching the hook's state.
     const [streamError, setStreamError] = useState<Error | null>(null);
-    // A quota failure the person has moved past (retried, or redeemed more credits);
-    // the hook keeps `agent.error` until the next turn, so it is hidden instead.
-    const [dismissedQuotaError, setDismissedQuotaError] = useState<Error | null>(null);
-    const quotaErrorRef = useRef<Error | undefined>(undefined);
     // Mirrors the `sessionId` prop until a brand-new chat's id becomes known
     // (see the effect below); used for the history panel's active-thread
     // highlight so it doesn't wait for the URL-driven prop it deliberately
@@ -304,99 +281,6 @@ export function ChatSession({
     useEffect(() => {
         setEmbedded(isEmbedded());
     }, []);
-
-    // Set when a check asks to evaluateWarning; the next quota update may show the reminder
-    // once messages exist (a blank chat has no disclaimer line yet).
-    const pendingEvaluateWarningRef = useRef(false);
-
-    const applyUsageSnapshot = useCallback((limitReached: boolean, usedPercent: number | null | undefined) => {
-        setIsUsageLimitReached(limitReached);
-        usedPercentRef.current = limitReached ? null : (usedPercent ?? null);
-        if (!limitReached && quotaErrorRef.current) setDismissedQuotaError(quotaErrorRef.current);
-    }, []);
-
-    // Warn once per newly crossed threshold.
-    const warnUsage = useCallback(() => {
-        const usedPercent = usedPercentRef.current;
-        if (!hasMessagesRef.current || usedPercent === null) return;
-        if (takeUsageWarning(usedPercent)) setUsageWarningPercent(usedPercent);
-    }, []);
-
-    const runUsageCheck = useCallback(
-        (trigger: UsageCheckTrigger) => {
-            const actions = resolveUsageCheck(trigger);
-            if (actions.evaluateWarning) {
-                pendingEvaluateWarningRef.current = true;
-                warnUsage();
-            }
-            const applyFromClient = (force: boolean) => {
-                void aiQuotaClient
-                    .getQuota({ force })
-                    .then((quota) => {
-                        if (!actions.applyLimit) return;
-                        const usage = resolveAiQuotaUsage(quota);
-                        applyUsageSnapshot(usage.limitReached, usage.usedPercent);
-                        if (actions.evaluateWarning || pendingEvaluateWarningRef.current) {
-                            pendingEvaluateWarningRef.current = false;
-                            warnUsage();
-                        }
-                    })
-                    .catch(() => {
-                        // Keep the last known limit; a turn failure still surfaces 402s.
-                    });
-            };
-
-            if (actions.refresh === 'force') applyFromClient(true);
-            else if (actions.refresh === 'throttled') applyFromClient(false);
-            else if (actions.applyLimit) {
-                const peeked = aiQuotaClient.peekQuota();
-                if (peeked) {
-                    const usage = resolveAiQuotaUsage(peeked);
-                    applyUsageSnapshot(usage.limitReached, usage.usedPercent);
-                } else {
-                    applyFromClient(false);
-                }
-                // Embedded: also accept a host snapshot for an instant lock while the fetch lands.
-                requestHostAiQuota();
-            }
-        },
-        [applyUsageSnapshot, warnUsage],
-    );
-
-    useHostMessage(isHostAiQuotaInvalidateMessage, () => {
-        void aiQuotaClient
-            .getQuota({ force: true })
-            .then((quota) => {
-                const usage = resolveAiQuotaUsage(quota);
-                applyUsageSnapshot(usage.limitReached, usage.usedPercent);
-            })
-            .catch(() => {});
-    });
-    useHostMessage(isHostAiQuotaMessage, ({ limitReached, usedPercent }) => {
-        const actions = resolveUsageCheck('quota_push');
-        if (actions.applyLimit) applyUsageSnapshot(limitReached, usedPercent);
-        if (actions.evaluateWarning || pendingEvaluateWarningRef.current) {
-            pendingEvaluateWarningRef.current = false;
-            warnUsage();
-        }
-    });
-    // After the listeners above, so the host's reply to `requestHostAiQuota` is heard.
-    useEffect(() => {
-        runUsageCheck('session_open');
-    }, [runUsageCheck]);
-
-    useEffect(() => {
-        if (usageWarningPercent === null) return;
-        const timer = window.setTimeout(() => setUsageWarningPercent(null), USAGE_LINE_HOLD_MS);
-        return () => window.clearTimeout(timer);
-    }, [usageWarningPercent]);
-
-    const usageCommandToken = usageCommandNotice?.token ?? null;
-    useEffect(() => {
-        if (usageCommandToken === null) return;
-        const timer = window.setTimeout(() => setUsageCommandNotice(null), USAGE_LINE_HOLD_MS);
-        return () => window.clearTimeout(timer);
-    }, [usageCommandToken]);
 
     useEffect(
         () => () => {
@@ -688,14 +572,6 @@ export function ChatSession({
         [effectiveSessionId, streamEvents],
     );
     const displayError = (agent.status === 'error' ? agent.error : undefined) ?? streamError ?? turnFailure;
-    const quotaErrorBlock = resolveQuotaBlock(displayError);
-    quotaErrorRef.current = quotaErrorBlock ? displayError : undefined;
-    const quotaBlock =
-        (quotaErrorBlock && displayError !== dismissedQuotaError ? quotaErrorBlock : null) ??
-        (isUsageLimitReached ? QuotaBlock.InsufficientCredits : null);
-    // Every path that starts a stream checks this, not just the locked composer.
-    const quotaBlockRef = useRef(quotaBlock);
-    quotaBlockRef.current = quotaBlock;
     const visibleMessages = useMemo(() => {
         let next = regeneratedIds.size ? messages.filter((message) => !regeneratedIds.has(message.id)) : messages;
         if (localClear) {
@@ -723,7 +599,18 @@ export function ChatSession({
     const lastDisplayMessageId = displayMessages.at(-1)?.id;
     const isLatestReplyLive =
         followupBaseline !== null && lastDisplayMessageId !== undefined && !followupBaseline.has(lastDisplayMessageId);
-    hasMessagesRef.current = hasMessages;
+    const {
+        quotaBlock,
+        quotaErrorBlock,
+        usageCommandNotice,
+        usageWarningPercent,
+        checkUsageOnSend,
+        showUsageSummary,
+        dismissQuotaError,
+    } = useAiUsage({ hasMessages, displayError });
+    // Every path that starts a stream checks this, not just the locked composer.
+    const quotaBlockRef = useRef(quotaBlock);
+    quotaBlockRef.current = quotaBlock;
 
     useMediaViewerSync(displayMessages, embedded);
     // Blank (empty) chats hide the command button entirely.
@@ -912,11 +799,6 @@ export function ChatSession({
         attachmentsRef.current = [];
     };
 
-    // First message on a blank chat: warn + soft refresh. Later sends skip the check.
-    const checkUsageOnSubmit = useCallback(() => {
-        runUsageCheck(hasMessagesRef.current ? 'later_send' : 'new_chat_first_send');
-    }, [runUsageCheck]);
-
     const isHistoryUnconfirmedRef = useRef(isHistoryUnconfirmed);
     isHistoryUnconfirmedRef.current = isHistoryUnconfirmed;
     // A send held for `/history` goes out once it confirms this mount.
@@ -952,7 +834,7 @@ export function ChatSession({
             return;
         }
         clearComposerDraft();
-        checkUsageOnSubmit();
+        checkUsageOnSend();
         dispatchSend(message, files);
     };
     handleSendRef.current = handleSend;
@@ -964,7 +846,7 @@ export function ChatSession({
             if (autoSend && prompt && !isBusyRef.current && !quotaBlockRef.current) {
                 // A card restored from the draft belongs to an earlier entity; this turn carries its own.
                 setContextCard(null);
-                runUsageCheck(hasMessagesRef.current ? 'later_send' : 'new_chat_first_send');
+                checkUsageOnSend();
                 dispatchSend(composeUserMessageText(card, prompt), []);
                 return;
             }
@@ -972,7 +854,7 @@ export function ChatSession({
             if (prompt) setValue(prompt);
             textareaRef.current?.focus();
         },
-        [dispatchSend, runUsageCheck],
+        [dispatchSend, checkUsageOnSend],
     );
 
     // A library file handed over from the Artifacts page: attached as-is, never uploaded again.
@@ -1217,10 +1099,10 @@ export function ChatSession({
                 setValue((current) => (current.trim() ? current : text));
                 return;
             }
-            checkUsageOnSubmit();
+            checkUsageOnSend();
             dispatchSend(text, []);
         },
-        [dispatchSend, checkUsageOnSubmit],
+        [dispatchSend, checkUsageOnSend],
     );
     handleSendFollowupRef.current = handleSendFollowup;
 
@@ -1354,26 +1236,8 @@ export function ChatSession({
 
     const handleSelectCommand = (name: string) => {
         setValue('');
-        if (name === 'usage') {
-            const requestId = usageCommandRequestRef.current + 1;
-            usageCommandRequestRef.current = requestId;
-            void aiQuotaClient
-                .getQuota({ force: true })
-                .then((quota) => {
-                    if (usageCommandRequestRef.current !== requestId) return;
-                    setUsageCommandNotice({
-                        token: requestId,
-                        kind: 'summary',
-                        usage: resolveAiQuotaUsage(quota),
-                        totalCredits: quota.totalCredits,
-                        remainingCredits: quota.remainingCredits,
-                    });
-                })
-                .catch(() => {
-                    if (usageCommandRequestRef.current !== requestId) return;
-                    setUsageCommandNotice({ token: requestId, kind: 'error' });
-                });
-        } else if (name === 'new') handleNewSession();
+        if (name === 'usage') showUsageSummary();
+        else if (name === 'new') handleNewSession();
         else if (name === 'clear') setIsClearConfirmOpen(true);
         else if (name === 'compact') void handleCompact();
         textareaRef.current?.focus();
@@ -1388,15 +1252,11 @@ export function ChatSession({
             // The composer stays locked; the tip sits above it in a thread and under it in a blank chat.
             block={quotaBlock}
             onRedeem={embedded ? () => requestHostOpenSettings('redeem') : undefined}
-            onRetry={() => {
-                if (displayError) setDismissedQuotaError(displayError);
-            }}
+            onRetry={dismissQuotaError}
         />
     ) : null;
 
     const openRedeem = useCallback(() => requestHostOpenSettings('redeem'), []);
-    const showUsageCommand = usageCommandNotice !== null && !quotaBlock;
-    const showUsageWarning = usageWarningPercent !== null && !quotaBlock && !showUsageCommand;
 
     const composer = (
         <ChatInput
@@ -1553,8 +1413,8 @@ export function ChatSession({
                             <div className="mb-2 flex w-full justify-center">{quotaNotice}</div>
                         ) : hasMessages && !isArchived ? (
                             <ChatUsageLine
-                                usageCommandNotice={showUsageCommand ? usageCommandNotice : null}
-                                usageWarningPercent={showUsageWarning ? usageWarningPercent : null}
+                                usageCommandNotice={usageCommandNotice}
+                                usageWarningPercent={usageWarningPercent}
                                 isIncognito={isIncognito}
                                 onRedeem={embedded ? openRedeem : undefined}
                             />
