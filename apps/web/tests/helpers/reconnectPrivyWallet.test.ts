@@ -27,6 +27,7 @@ vi.mock('@dimensiondev/exception-tracker', () => ({
     ExceptionId: { RUNTIME_ERROR: 'RUNTIME_ERROR' },
 }));
 
+import { captureException } from '@dimensiondev/exception-tracker';
 import { ConnectorController, type Connector } from '@reown/appkit-controllers';
 
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
@@ -125,5 +126,30 @@ describe('reconnectPrivyWallet', () => {
         await reconnectPrivyWallet();
 
         expect(useFireflyWalletStore.getState().isConnected).toBe(true);
+    });
+
+    it('reports the innermost cause of a Solana failure', async () => {
+        registerPrivyConnector();
+        // AppKit's error boundary -> provider error -> wallet-adapter error.
+        const notReady = Object.assign(new Error(''), { name: 'WalletNotReadyError' });
+        const providerError = Object.assign(new Error('Failed to connect to Privy Solana Wallet'), {
+            name: 'WalletNotConnectedError',
+            error: notReady,
+        });
+        const appKitError = Object.assign(new Error('Failed to connect to Privy Solana Wallet'), {
+            name: 'AppKitError',
+            originalError: providerError,
+        });
+        connectExternalMock.mockImplementation(async (connector: { chain: string }) => {
+            if (connector.chain === 'solana') throw appKitError;
+        });
+
+        await reconnectPrivyWallet();
+
+        expect(captureException).toHaveBeenCalledWith('RUNTIME_ERROR', appKitError, {
+            handler: 'reconnectPrivyWallet',
+            op: 'connectExternalSolana',
+            cause: 'WalletNotReadyError: ',
+        });
     });
 });

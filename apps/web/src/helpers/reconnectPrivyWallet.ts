@@ -19,6 +19,21 @@ const CONNECTOR_POLL_ATTEMPTS = 60; // 15s cap
 
 let reconnectPrivyWalletTask: Promise<void> | null = null;
 
+// AppKit rethrows the provider's error as `originalError`, which in turn wraps the
+// wallet-adapter error as `error`; the tracker shows only the outer message, so
+// report the innermost one alongside it.
+function describeRootCause(error: unknown) {
+    let current = error;
+    for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth += 1) {
+        const inner: unknown =
+            Reflect.get(current, 'originalError') ?? Reflect.get(current, 'error') ?? Reflect.get(current, 'cause');
+        if (!inner) break;
+        current = inner;
+    }
+
+    return current instanceof Error ? `${current.name}: ${current.message}` : `${current}`;
+}
+
 function getPrivyEvmConnector() {
     const privyConnector = CoreConnectorController.state.connectors.find(
         (connector) => connector.id === PRIVY_CONNECTOR_ID,
@@ -68,8 +83,8 @@ async function reconnectPrivyWalletInternal() {
         logger.info('[privy] reconnect privy evm wallet successful');
     }
 
-    // Reconnect Solana wallet. A transient failure must not abort the reconnect;
-    // the iframe's periodic AUTHORIZED retries heal Solana.
+    // Reconnect Solana wallet. A failure must not abort the reconnect; it is reported
+    // and isConnected still latches below, so it is not retried until a reload.
     const currentSolanaId = CoreConnectorController.getConnectorId('solana');
     if (!currentSolanaId || currentSolanaId === PRIVY_CONNECTOR_ID) {
         await runInSafeAsync(
@@ -79,6 +94,7 @@ async function reconnectPrivyWalletInternal() {
                     captureException(ExceptionId.RUNTIME_ERROR, error, {
                         handler: 'reconnectPrivyWallet',
                         op: 'connectExternalSolana',
+                        cause: describeRootCause(error),
                     }),
             },
         );

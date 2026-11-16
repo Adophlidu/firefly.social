@@ -64,17 +64,24 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
         this._publicKey = null;
 
         if (this._readyState !== WalletReadyState.Unsupported) {
-            scopePollingDetectionStrategy(() => {
-                const fireflySession = getSessionFromStorage(SessionType.Firefly);
-                const walletEl = bom.document?.getElementById(FIREFLY_WALLET_IFRAME_ID);
-                if (!fireflySession || !walletEl) return false;
-
-                this._readyState = WalletReadyState.Installed;
-                this.emit('readyStateChange', this._readyState);
-
-                return true;
-            });
+            scopePollingDetectionStrategy(() => this.detectReadyState());
         }
+    }
+
+    // The wallet is ready once a Firefly session exists and the wallet iframe is mounted.
+    // The polling above only re-checks once a second, while FireflyWallet reconnects in
+    // the same commit that mounts the iframe, so connect() checks again itself.
+    private detectReadyState() {
+        if (this._readyState === WalletReadyState.Installed) return true;
+
+        const fireflySession = getSessionFromStorage(SessionType.Firefly);
+        const walletEl = bom.document?.getElementById(FIREFLY_WALLET_IFRAME_ID);
+        if (!fireflySession || !walletEl) return false;
+
+        this._readyState = WalletReadyState.Installed;
+        this.emit('readyStateChange', this._readyState);
+
+        return true;
     }
 
     get connecting() {
@@ -94,7 +101,7 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
     }
 
     override async autoConnect(): Promise<void> {
-        if (this.readyState === WalletReadyState.Installed) {
+        if (this.detectReadyState()) {
             await this.connect();
         }
     }
@@ -104,7 +111,7 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
             if (this.connected || this.connecting) return;
             logger.info('[privy] solana connect', this.readyState);
 
-            if (this.readyState !== WalletReadyState.Installed) throw new WalletNotReadyError();
+            if (!this.detectReadyState()) throw new WalletNotReadyError();
 
             this._connecting = true;
 
