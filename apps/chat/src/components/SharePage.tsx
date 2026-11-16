@@ -1,6 +1,5 @@
 'use client';
 
-import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NotFound, type NotFoundLinkProps } from '@dimensiondev/ui/NotFound';
@@ -136,7 +135,7 @@ function ShareSession({ title, events }: { title: string | null; events: readonl
                         {title}
                     </h1>
                 ) : null}
-                <ChatReadOnlyTip icon={<ShareIcon width={16} height={16} className="text-second" />}>
+                <ChatReadOnlyTip>
                     <Trans>This is a shared copy. You can view it, but you can’t reply.</Trans>
                 </ChatReadOnlyTip>
             </div>
