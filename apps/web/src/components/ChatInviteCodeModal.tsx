@@ -61,7 +61,7 @@ export const ChatInviteCodeModal = memo(function ChatInviteCodeModal() {
                 // The refetched quota opens the gate.
                 onRedeemed={() => enqueueSuccessMessage(t`🎉 Access unlocked!`)}
             />
-            <div className="mt-6 flex flex-col items-center border-t border-line pt-4">
+            <div className="flex flex-col items-center pt-4">
                 <p className="text-xs font-medium leading-4 text-main">
                     {joining ? (
                         <span className="inline-flex items-center gap-1 text-[#9333ea]">
