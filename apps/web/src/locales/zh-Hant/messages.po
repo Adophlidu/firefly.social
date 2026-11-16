@@ -1794,6 +1794,9 @@ msgstr "Web3 前 200 大個人檔案（由 <0>Rootdata</0> 提供技術支持）
 msgid "Failed to bookmark post."
 msgstr "收藏貼文失敗。"
 
+msgid "Zoom"
+msgstr "縮放"
+
 #. js-lingui-explicit-id
 msgid "action-like"
 msgstr "讚"
@@ -1949,6 +1952,9 @@ msgstr "前往 Farcaster"
 
 msgid "Failed to refund red packet."
 msgstr "退款紅包失敗"
+
+msgid "Zoom in"
+msgstr "放大"
 
 msgid "Remove Poll"
 msgstr "移除投票"
@@ -2477,6 +2483,21 @@ msgstr "此 Telegram 連結不是從目前的瀏覽器發起的。如需綁定 T
 msgid "Processing…"
 msgstr "處理中…"
 
+#. Image crop preset: keep the aspect ratio
+#. js-lingui-explicit-id
+msgid "crop-preset-original"
+msgstr "原始"
+
+#. Image crop preset: 1:1 frame
+#. js-lingui-explicit-id
+msgid "crop-preset-square"
+msgstr "方形"
+
+#. Image crop preset: 16:9 frame
+#. js-lingui-explicit-id
+msgid "crop-preset-wide"
+msgstr "寬螢幕"
+
 msgid "Final Outcome"
 msgstr "最終結果"
 
@@ -2501,6 +2522,9 @@ msgstr "連接錢包"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "雙方球隊均得分 - 上半場"
+
+msgid "Failed to crop the image."
+msgstr "裁剪圖片失敗。"
 
 msgid "Custom amount"
 msgstr "自訂數額"
@@ -2661,6 +2685,9 @@ msgstr "按計劃發布"
 
 msgid "Failed to upload. Video is not supported yet."
 msgstr "上傳失敗：尚未支援影片格式。"
+
+msgid "Previous"
+msgstr "上一個"
 
 #. placeholder {0}: formatFileSize(maxImageSize)
 msgid "Failed to upload. Image size exceeds {0}"
@@ -3050,6 +3077,9 @@ msgstr "正在使用 {count} 個工具"
 msgid "Making 1 on-chain lookup"
 msgstr "正在查詢 1 次鏈上資料"
 
+msgid "Edit"
+msgstr "編輯"
+
 msgid "Connect OKX"
 msgstr "連接 OKX"
 
@@ -3262,6 +3292,9 @@ msgstr "成交量 (份)"
 
 msgid "Notify you when a reply finishes while you are away."
 msgstr "離開期間回覆完成時通知你。"
+
+msgid "Zoom out"
+msgstr "縮小"
 
 msgid "Non-contract address."
 msgstr "非合約地址。"
@@ -4733,6 +4766,9 @@ msgstr "將於 <0>{0} <1>{1}</1></0> 發布"
 
 msgid "Map {gameNum}"
 msgstr "地圖 {gameNum}"
+
+msgid "Crop media"
+msgstr "裁剪媒體"
 
 msgid "Market"
 msgstr "市場"

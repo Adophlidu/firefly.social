@@ -1794,6 +1794,9 @@ msgstr "<0>Rootdata</0> 기반 상위 200개 Web3 프로필"
 msgid "Failed to bookmark post."
 msgstr "게시물 북마크에 실패했습니다."
 
+msgid "Zoom"
+msgstr "확대/축소"
+
 #. js-lingui-explicit-id
 msgid "action-like"
 msgstr "좋아요"
@@ -1949,6 +1952,9 @@ msgstr "Farcaster로 이동"
 
 msgid "Failed to refund red packet."
 msgstr "럭키 드롭 환불에 실패했습니다."
+
+msgid "Zoom in"
+msgstr "확대"
 
 msgid "Remove Poll"
 msgstr "투표 삭제"
@@ -2477,6 +2483,21 @@ msgstr "이 Telegram 링크는 이 브라우저에서 요청한 것이 아닙니
 msgid "Processing…"
 msgstr "처리 중…"
 
+#. Image crop preset: keep the aspect ratio
+#. js-lingui-explicit-id
+msgid "crop-preset-original"
+msgstr "원본"
+
+#. Image crop preset: 1:1 frame
+#. js-lingui-explicit-id
+msgid "crop-preset-square"
+msgstr "정사각형"
+
+#. Image crop preset: 16:9 frame
+#. js-lingui-explicit-id
+msgid "crop-preset-wide"
+msgstr "와이드"
+
 msgid "Final Outcome"
 msgstr "최종 결과"
 
@@ -2501,6 +2522,9 @@ msgstr "지갑 연결"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "양 팀 득점 - 전반"
+
+msgid "Failed to crop the image."
+msgstr "이미지를 자르지 못했습니다."
 
 msgid "Custom amount"
 msgstr "사용자 지정 금액"
@@ -2661,6 +2685,9 @@ msgstr "예약 발송"
 
 msgid "Failed to upload. Video is not supported yet."
 msgstr "업로드에 실패했습니다. 아직 동영상을 지원하지 않습니다."
+
+msgid "Previous"
+msgstr "이전"
 
 #. placeholder {0}: formatFileSize(maxImageSize)
 msgid "Failed to upload. Image size exceeds {0}"
@@ -3050,6 +3077,9 @@ msgstr "도구 {count}개 사용 중"
 msgid "Making 1 on-chain lookup"
 msgstr "온체인 조회 1회 진행 중"
 
+msgid "Edit"
+msgstr "편집"
+
 msgid "Connect OKX"
 msgstr "OKX 연결"
 
@@ -3262,6 +3292,9 @@ msgstr "거래량(지분)"
 
 msgid "Notify you when a reply finishes while you are away."
 msgstr "자리를 비운 사이 답변이 완료되면 알려 드립니다."
+
+msgid "Zoom out"
+msgstr "축소"
 
 msgid "Non-contract address."
 msgstr "비컨트랙트 주소입니다."
@@ -4733,6 +4766,9 @@ msgstr "<0>{0} <1>{1}</1></0>에 발송 예정"
 
 msgid "Map {gameNum}"
 msgstr "맵 {gameNum}"
+
+msgid "Crop media"
+msgstr "미디어 자르기"
 
 msgid "Market"
 msgstr "마켓"

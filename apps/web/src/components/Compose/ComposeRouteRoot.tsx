@@ -34,6 +34,7 @@ export function ComposeRouteRoot() {
     const pathname = location.pathname;
 
     const isDraft = pathname === '/draft';
+    const isCrop = pathname === '/crop';
     const enableBack = isDraft;
 
     const draftButton = (
@@ -62,6 +63,8 @@ export function ComposeRouteRoot() {
             }),
         [saveDraftInCompose, removeTempDrafts],
     );
+
+    if (isCrop) return <Outlet />;
 
     return (
         <>

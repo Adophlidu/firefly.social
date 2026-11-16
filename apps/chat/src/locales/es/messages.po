@@ -826,6 +826,9 @@ msgstr "Usando {count} herramientas"
 msgid "Making 1 on-chain lookup"
 msgstr "Consultando 1 dato on-chain"
 
+msgid "Edit"
+msgstr "Editar"
+
 msgid "Connect OKX"
 msgstr "Conectar OKX"
 

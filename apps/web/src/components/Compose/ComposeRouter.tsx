@@ -4,6 +4,7 @@ import { createMemoryHistory, createRootRoute, createRoute, createRouter } from 
 
 import { ComposeRouteRoot } from '#/components/Compose/ComposeRouteRoot.js';
 import { ComposeUI, Title } from '#/components/Compose/ComposeUI.js';
+import { CropMediaPage } from '#/components/Compose/CropMediaPage.js';
 import { DraftPage } from '#/components/Compose/DraftPage.js';
 import { DraftTabs } from '#/components/Compose/DraftTabs.js';
 
@@ -29,7 +30,14 @@ const draftRoute = createRoute({
     }),
 });
 
-const routeTree = rootRoute.addChildren([composeRoute, draftRoute]);
+// Renders its own title bar: the root's slot can't hold the image switcher and Save
+const cropRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: 'crop',
+    component: CropMediaPage,
+});
+
+const routeTree = rootRoute.addChildren([composeRoute, draftRoute, cropRoute]);
 
 const memoryHistory = createMemoryHistory({
     initialEntries: ['/'],

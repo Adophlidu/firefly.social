@@ -58,6 +58,7 @@ export function ComposeContent(props: ComposeContentProps) {
                     className={cn('mt-2 grow overflow-hidden rounded-lg', {
                         'max-h-[288px]': images.length > 1 || !images.some((image) => image.isRpPayloadImage),
                     })}
+                    postId={id}
                     images={images}
                 />
             ) : null}

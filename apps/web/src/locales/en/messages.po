@@ -1803,6 +1803,9 @@ msgstr "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgid "Failed to bookmark post."
 msgstr "Failed to bookmark post."
 
+msgid "Zoom"
+msgstr "Zoom"
+
 #. js-lingui-explicit-id
 msgid "action-like"
 msgstr "Like"
@@ -1959,6 +1962,9 @@ msgstr "Go to Farcaster"
 
 msgid "Failed to refund red packet."
 msgstr "Failed to refund red packet."
+
+msgid "Zoom in"
+msgstr "Zoom in"
 
 msgid "Remove Poll"
 msgstr "Remove Poll"
@@ -2488,6 +2494,21 @@ msgstr "This Telegram link was not requested from this browser. To connect Teleg
 msgid "Processing…"
 msgstr "Processing…"
 
+#. Image crop preset: keep the aspect ratio
+#. js-lingui-explicit-id
+msgid "crop-preset-original"
+msgstr "Original"
+
+#. Image crop preset: 1:1 frame
+#. js-lingui-explicit-id
+msgid "crop-preset-square"
+msgstr "Square"
+
+#. Image crop preset: 16:9 frame
+#. js-lingui-explicit-id
+msgid "crop-preset-wide"
+msgstr "Wide"
+
 msgid "Final Outcome"
 msgstr "Final Outcome"
 
@@ -2512,6 +2533,9 @@ msgstr "Connect Wallet"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "Both Teams To Score - 1st Half"
+
+msgid "Failed to crop the image."
+msgstr "Failed to crop the image."
 
 msgid "Custom amount"
 msgstr "Custom amount"
@@ -2673,6 +2697,9 @@ msgstr "Send on schedule"
 
 msgid "Failed to upload. Video is not supported yet."
 msgstr "Failed to upload. Video is not supported yet."
+
+msgid "Previous"
+msgstr "Previous"
 
 #. placeholder {0}: formatFileSize(maxImageSize)
 msgid "Failed to upload. Image size exceeds {0}"
@@ -3065,6 +3092,9 @@ msgstr "Using {count} tools"
 msgid "Making 1 on-chain lookup"
 msgstr "Making 1 on-chain lookup"
 
+msgid "Edit"
+msgstr "Edit"
+
 msgid "Connect OKX"
 msgstr "Connect OKX"
 
@@ -3277,6 +3307,9 @@ msgstr "Volume Traded(shares)"
 
 msgid "Notify you when a reply finishes while you are away."
 msgstr "Notify you when a reply finishes while you are away."
+
+msgid "Zoom out"
+msgstr "Zoom out"
 
 msgid "Non-contract address."
 msgstr "Non-contract address."
@@ -4760,6 +4793,9 @@ msgstr "Will send on <0>{0} at <1>{1}</1></0>"
 
 msgid "Map {gameNum}"
 msgstr "Map {gameNum}"
+
+msgid "Crop media"
+msgstr "Crop media"
 
 msgid "Market"
 msgstr "Market"

@@ -1,5 +1,6 @@
 import type { BlobRef } from '@atproto/api';
 import type { MediaSource, RestrictionType, SocialSource } from '@dimensiondev/enums';
+import type { ImageCropState } from '@dimensiondev/ui/image-crop/cropMath';
 import type { VideoMetadata } from '@dimensiondev/utils/getVideoMetadata';
 
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
@@ -26,6 +27,9 @@ export interface MediaObject {
     thumb?: string;
     /** KLIPY video file slugs, needed to build a playable Bluesky GIF embed. */
     gifPlayerSlugs?: KlipyPlayerSlugs;
+    /** The uncropped upload, so re-editing starts from it instead of the cropped `file`. */
+    originalFile?: File;
+    crop?: ImageCropState;
 }
 
 export type { VideoMetadata };

@@ -1794,6 +1794,9 @@ msgstr "<0>Rootdata</0> が提供するトップ 200 Web3 プロフィール"
 msgid "Failed to bookmark post."
 msgstr "投稿のブックマークに失敗しました。"
 
+msgid "Zoom"
+msgstr "ズーム"
+
 #. js-lingui-explicit-id
 msgid "action-like"
 msgstr "いいね"
@@ -1949,6 +1952,9 @@ msgstr "Farcaster へ移動"
 
 msgid "Failed to refund red packet."
 msgstr "お年玉の返金に失敗しました。"
+
+msgid "Zoom in"
+msgstr "ズームイン"
 
 msgid "Remove Poll"
 msgstr "アンケートを削除"
@@ -2477,6 +2483,21 @@ msgstr "この Telegram リンクはこのブラウザからリクエストさ�
 msgid "Processing…"
 msgstr "処理中…"
 
+#. Image crop preset: keep the aspect ratio
+#. js-lingui-explicit-id
+msgid "crop-preset-original"
+msgstr "オリジナル"
+
+#. Image crop preset: 1:1 frame
+#. js-lingui-explicit-id
+msgid "crop-preset-square"
+msgstr "正方形"
+
+#. Image crop preset: 16:9 frame
+#. js-lingui-explicit-id
+msgid "crop-preset-wide"
+msgstr "ワイド"
+
 msgid "Final Outcome"
 msgstr "最終結果"
 
@@ -2501,6 +2522,9 @@ msgstr "ウォレットを接続"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "両チーム得点 - 前半"
+
+msgid "Failed to crop the image."
+msgstr "画像の切り抜きに失敗しました。"
 
 msgid "Custom amount"
 msgstr "カスタム金額"
@@ -2661,6 +2685,9 @@ msgstr "予約送信"
 
 msgid "Failed to upload. Video is not supported yet."
 msgstr "アップロードに失敗しました。動画はまだサポートされていません。"
+
+msgid "Previous"
+msgstr "前へ"
 
 #. placeholder {0}: formatFileSize(maxImageSize)
 msgid "Failed to upload. Image size exceeds {0}"
@@ -3050,6 +3077,9 @@ msgstr "ツールを {count} 件使用中"
 msgid "Making 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行中"
 
+msgid "Edit"
+msgstr "編集"
+
 msgid "Connect OKX"
 msgstr "OKX を接続"
 
@@ -3262,6 +3292,9 @@ msgstr "取引量（シェア）"
 
 msgid "Notify you when a reply finishes while you are away."
 msgstr "離れている間に返信が完了したら通知します。"
+
+msgid "Zoom out"
+msgstr "ズームアウト"
 
 msgid "Non-contract address."
 msgstr "非コントラクトアドレスです。"
@@ -4733,6 +4766,9 @@ msgstr "<0>{0} <1>{1}</1></0> に送信予定"
 
 msgid "Map {gameNum}"
 msgstr "マップ {gameNum}"
+
+msgid "Crop media"
+msgstr "メディアを切り抜く"
 
 msgid "Market"
 msgstr "マーケット"

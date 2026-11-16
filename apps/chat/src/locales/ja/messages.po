@@ -820,6 +820,9 @@ msgstr "ツールを {count} 件使用中"
 msgid "Making 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行中"
 
+msgid "Edit"
+msgstr "編集"
+
 msgid "Connect OKX"
 msgstr "OKX を接続"
 

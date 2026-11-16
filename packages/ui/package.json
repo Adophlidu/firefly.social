@@ -36,6 +36,14 @@
             "types": "./src/actionButtonClassName.ts",
             "import": "./src/actionButtonClassName.ts"
         },
+        "./image-crop/cropMath": {
+            "types": "./src/image-crop/cropMath.ts",
+            "import": "./src/image-crop/cropMath.ts"
+        },
+        "./image-crop/cropImageFile": {
+            "types": "./src/image-crop/cropImageFile.ts",
+            "import": "./src/image-crop/cropImageFile.ts"
+        },
         "./formatLocalTime": {
             "types": "./src/formatLocalTime.ts",
             "import": "./src/formatLocalTime.ts"

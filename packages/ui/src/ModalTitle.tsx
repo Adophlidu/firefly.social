@@ -12,6 +12,8 @@ export interface ModalTitleProps {
     className?: string;
     title: ReactNode;
     actions?: ReactNode;
+    /** Lets `actions` grow past the 32px slot, for more than one button. */
+    wideActions?: boolean;
     enableClose?: boolean;
     enableBack?: boolean;
     buttonDisabled?: boolean;
@@ -23,6 +25,7 @@ export const ModalTitle = memo(function ModalTitle({
     className,
     title,
     actions,
+    wideActions = false,
     enableClose = true,
     enableBack = false,
     buttonDisabled = false,
@@ -57,7 +60,9 @@ export const ModalTitle = memo(function ModalTitle({
             ) : null}
             <div className="text-main h-6 shrink grow basis-0 text-center text-lg font-bold leading-snug">{title}</div>
             {actions || enableClose || enableBack ? (
-                <div className="flex size-8 items-center justify-end">{actions}</div>
+                <div className={cn('flex items-center justify-end', wideActions ? 'h-8 gap-2' : 'size-8')}>
+                    {actions}
+                </div>
             ) : null}
         </DialogTitle>
     );

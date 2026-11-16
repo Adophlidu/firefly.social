@@ -1804,6 +1804,9 @@ msgstr "Top 200 perfiles Web3 impulsados por <0>Rootdata</0>"
 msgid "Failed to bookmark post."
 msgstr "No se pudo marcar la publicación como favorita."
 
+msgid "Zoom"
+msgstr "Zoom"
+
 #. js-lingui-explicit-id
 msgid "action-like"
 msgstr "Me gusta"
@@ -1960,6 +1963,9 @@ msgstr "Ir a Farcaster"
 
 msgid "Failed to refund red packet."
 msgstr "Error al reembolsar el sobre rojo."
+
+msgid "Zoom in"
+msgstr "Acercar"
 
 msgid "Remove Poll"
 msgstr "Eliminar Encuesta"
@@ -2489,6 +2495,21 @@ msgstr "Este enlace de Telegram no se solicitó desde este navegador. Para conec
 msgid "Processing…"
 msgstr "Procesando…"
 
+#. Image crop preset: keep the aspect ratio
+#. js-lingui-explicit-id
+msgid "crop-preset-original"
+msgstr "Original"
+
+#. Image crop preset: 1:1 frame
+#. js-lingui-explicit-id
+msgid "crop-preset-square"
+msgstr "Cuadrado"
+
+#. Image crop preset: 16:9 frame
+#. js-lingui-explicit-id
+msgid "crop-preset-wide"
+msgstr "Panorámico"
+
 msgid "Final Outcome"
 msgstr "Resultado Final"
 
@@ -2513,6 +2534,9 @@ msgstr "Conectar billetera"
 
 msgid "Both Teams To Score - 1st Half"
 msgstr "Ambos equipos marcan - 1.ª parte"
+
+msgid "Failed to crop the image."
+msgstr "No se pudo recortar la imagen."
 
 msgid "Custom amount"
 msgstr "Cantidad personalizada"
@@ -2674,6 +2698,9 @@ msgstr "Enviar según lo programado"
 
 msgid "Failed to upload. Video is not supported yet."
 msgstr "No se pudo cargar. El video aún no es compatible."
+
+msgid "Previous"
+msgstr "Anterior"
 
 #. placeholder {0}: formatFileSize(maxImageSize)
 msgid "Failed to upload. Image size exceeds {0}"
@@ -3066,6 +3093,9 @@ msgstr "Usando {count} herramientas"
 msgid "Making 1 on-chain lookup"
 msgstr "Consultando 1 dato on-chain"
 
+msgid "Edit"
+msgstr "Editar"
+
 msgid "Connect OKX"
 msgstr "Conectar OKX"
 
@@ -3278,6 +3308,9 @@ msgstr "Volumen Negociado(acciones)"
 
 msgid "Notify you when a reply finishes while you are away."
 msgstr "Te avisa cuando termina una respuesta mientras no estás."
+
+msgid "Zoom out"
+msgstr "Alejar"
 
 msgid "Non-contract address."
 msgstr "Dirección no contractual."
@@ -4761,6 +4794,9 @@ msgstr "Se enviará el <0>{0} a las <1>{1}</1></0>"
 
 msgid "Map {gameNum}"
 msgstr "Mapa {gameNum}"
+
+msgid "Crop media"
+msgstr "Recortar medios"
 
 msgid "Market"
 msgstr "Mercado"

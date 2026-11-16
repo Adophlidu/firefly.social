@@ -7,6 +7,7 @@ import { useLingui } from '@lingui/react/macro';
 import { type HTMLAttributes, memo, type ReactNode, useEffect, useRef } from 'react';
 
 import { IconButton } from '#/IconButton.js';
+import { EditMediaButton } from '#/image-crop/EditMediaButton.js';
 import { RemoveButton } from '#/RemoveButton.js';
 import { useScrollArrows } from '#/useScrollArrows.js';
 
@@ -14,12 +15,15 @@ export interface ImageCarouselItem {
     id: string;
     src: string;
     alt?: string;
+    /** Shows the edit pill when `onEdit` is set. */
+    editable?: boolean;
 }
 
 export interface ImageCarouselProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
     images: ImageCarouselItem[];
     /** Shows a remove badge on each tile; omit for a read-only row. */
     onRemove?: (image: ImageCarouselItem) => void;
+    onEdit?: (image: ImageCarouselItem) => void;
     /** Wraps each tile's image, e.g. in a link that opens a preview. */
     renderImage?: (img: ReactNode, image: ImageCarouselItem, index: number) => ReactNode;
 }
@@ -31,6 +35,7 @@ const ARROW_CLASS_NAME =
 export const ImageCarousel = memo(function ImageCarousel({
     images,
     onRemove,
+    onEdit,
     renderImage,
     className,
     ...props
@@ -60,6 +65,9 @@ export const ImageCarousel = memo(function ImageCarousel({
                     return (
                         <div key={image.id} className="relative h-[240px] w-[192px] shrink-0">
                             {renderImage ? renderImage(img, image, index) : img}
+                            {onEdit && image.editable ? (
+                                <EditMediaButton className="absolute left-1 top-1 z-10" onClick={() => onEdit(image)} />
+                            ) : null}
                             {onRemove ? (
                                 <RemoveButton className="absolute right-1 top-1 z-10" onClick={() => onRemove(image)} />
                             ) : null}

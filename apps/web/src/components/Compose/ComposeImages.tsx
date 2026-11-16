@@ -2,15 +2,18 @@
 
 import { IMAGE_KIT_ATTACHMENT } from '@dimensiondev/constants/static';
 import { ImageCarousel } from '@dimensiondev/ui/ImageCarousel';
+import { EditMediaButton } from '@dimensiondev/ui/image-crop/EditMediaButton';
 import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
+import { useRouter } from '@tanstack/react-router';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useCallback } from 'react';
 
 import { SingleImage } from '#/components/Posts/SingleImage.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { formatImageUrl } from '#/helpers/formatImageUrl.js';
+import { isCroppableImage } from '#/helpers/isCroppableImage.js';
 import { resolveMediaObjectUrl } from '#/helpers/resolveMediaObjectUrl.js';
 import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
@@ -43,13 +46,33 @@ const getClass = (size: number) => {
 };
 
 interface ComposeImagesProps extends HTMLProps<HTMLDivElement> {
+    /** The post the images belong to; the crop editor writes back to it. */
+    postId: string;
     images: MediaObject[];
     readonly?: boolean;
 }
 
-export const ComposeImages = memo(function ComposeImages({ images, readonly = false, ...rest }: ComposeImagesProps) {
+export const ComposeImages = memo(function ComposeImages({
+    postId,
+    images,
+    readonly = false,
+    ...rest
+}: ComposeImagesProps) {
     const { removeImage } = useComposeStateStore();
+    const { history } = useRouter();
     const size = images.length;
+
+    const handleEditImage = useCallback(
+        (image: MediaObject) => {
+            history.push(`/crop?${new URLSearchParams({ postId, imageId: image.id })}`);
+        },
+        [history, postId],
+    );
+
+    const renderEditButton = (image: MediaObject) =>
+        !readonly && isCroppableImage(image) ? (
+            <EditMediaButton className="absolute left-1 top-1 z-10" onClick={() => handleEditImage(image)} />
+        ) : null;
 
     const handleRemoveImage = useCallback(
         async (image: MediaObject) => {
@@ -89,6 +112,7 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
                     alt={target.file.name}
                     maxHeight={288}
                 >
+                    {renderEditButton(target)}
                     {!readonly ? (
                         <RemoveButton
                             className="absolute right-1 top-1 z-10"
@@ -108,7 +132,16 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
                     id: image.id,
                     src: formatImageUrl(sanitizeDStorageUrl(resolveMediaObjectUrl(image)), IMAGE_KIT_ATTACHMENT),
                     alt: image.file.name,
+                    editable: isCroppableImage(image),
                 }))}
+                onEdit={
+                    readonly
+                        ? undefined
+                        : (item) => {
+                              const image = images.find((x) => x.id === item.id);
+                              if (image) handleEditImage(image);
+                          }
+                }
                 onRemove={
                     readonly
                         ? undefined
@@ -141,6 +174,7 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
                             src={formatImageUrl(uri, IMAGE_KIT_ATTACHMENT)}
                             alt={formatImageUrl(uri, IMAGE_KIT_ATTACHMENT)}
                         />
+                        {renderEditButton(image)}
                         {!readonly ? (
                             <RemoveButton
                                 className="absolute right-1 top-1 z-10"

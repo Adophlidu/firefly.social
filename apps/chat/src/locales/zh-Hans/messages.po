@@ -820,6 +820,9 @@ msgstr "正在使用 {count} 个工具"
 msgid "Making 1 on-chain lookup"
 msgstr "正在查询 1 次链上数据"
 
+msgid "Edit"
+msgstr "编辑"
+
 msgid "Connect OKX"
 msgstr "连接 OKX"
 
