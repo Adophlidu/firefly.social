@@ -18,7 +18,7 @@ export interface MenuListItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 
  * Render it as the child of a headless `MenuItem` so it receives the item's ref, role and focus state.
  */
 export function MenuListItem({ ref, icon, title, description, trailing, className, ...rest }: MenuListItemProps) {
-    const descriptionText = description == null ? '' : getReactNodeText(description);
+    const descriptionText = description === null || description === undefined ? '' : getReactNodeText(description);
 
     return (
         <div
