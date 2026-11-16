@@ -1,3 +1,4 @@
+import { type FireflyResponse, resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
@@ -21,7 +22,7 @@ interface CreateLensAccountOptions {
  */
 export async function createLensAccount(options: CreateLensAccountOptions) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/lens_account/create');
-    return fireflySessionHolder.fetch<CreateLensAccountV2Response>(url, {
+    const response = await fireflySessionHolder.fetch<FireflyResponse<CreateLensAccountV2Response>>(url, {
         method: 'POST',
         body: JSON.stringify({
             name: options.name,
@@ -29,4 +30,5 @@ export async function createLensAccount(options: CreateLensAccountOptions) {
             avatar: options.avatar,
         }),
     });
+    return resolveFireflyResponseData(response);
 }

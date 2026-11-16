@@ -1,3 +1,4 @@
+import { type FireflyResponse, resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
@@ -11,5 +12,6 @@ import { settings } from '#/settings/index.js';
  */
 export async function getLensAccount() {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/lens_account/account');
-    return fireflySessionHolder.fetch<LensAccountV2StatusResponse[]>(url);
+    const response = await fireflySessionHolder.fetch<FireflyResponse<LensAccountV2StatusResponse[]>>(url);
+    return resolveFireflyResponseData(response);
 }

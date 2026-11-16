@@ -9,15 +9,20 @@ import { getLensAccount } from '#/providers/firefly/lens-account/getLensAccount.
 beforeEach(() => vi.resetAllMocks());
 
 describe('getLensAccount', () => {
-    it('returns the account array from the API', async () => {
+    it('unwraps the account array from the { code, data } envelope', async () => {
         const record = { status: 'success', lens_account: '0xaccount', lens_access_token: 'token' };
-        mocks.fetch.mockResolvedValue([record]);
+        mocks.fetch.mockResolvedValue({ code: 0, data: [record] });
         await expect(getLensAccount()).resolves.toEqual([record]);
         expect(mocks.fetch).toHaveBeenCalledWith('https://api-dev.firefly.land/v2/lens_account/account');
     });
 
     it('preserves an empty account list', async () => {
-        mocks.fetch.mockResolvedValue([]);
+        mocks.fetch.mockResolvedValue({ code: 0, data: [] });
         await expect(getLensAccount()).resolves.toEqual([]);
+    });
+
+    it('throws the backend error when the envelope carries one', async () => {
+        mocks.fetch.mockResolvedValue({ code: 401, error: 'Expired Auth' });
+        await expect(getLensAccount()).rejects.toThrow('Expired Auth');
     });
 });
