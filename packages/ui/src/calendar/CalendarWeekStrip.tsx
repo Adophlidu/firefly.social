@@ -80,12 +80,13 @@ export const CalendarWeekStrip = memo(function CalendarWeekStrip(props: Calendar
         return () => row.removeEventListener('wheel', onWheel);
     }, []);
 
+    // arrows live in gutters beside the day grid so they never cover a date
     const arrowClassName =
-        'text-main bg-bgModal shadow-popover hover:bg-bg absolute top-5 z-10 opacity-0 transition-opacity focus-visible:opacity-100 group-hover/strip:opacity-100';
+        'text-second hover:text-main size-6 opacity-0 transition-opacity focus-visible:opacity-100 group-hover/strip:opacity-100';
 
     return (
-        <div className="relative flex flex-col gap-2 px-3 py-3">
-            <div className="flex items-center justify-between pl-1">
+        <div className="relative flex flex-col gap-2 px-1 py-3">
+            <div className="flex items-center justify-between pl-3 pr-2">
                 <p className="text-main text-small font-bold leading-[18px]">{format(date, 'MMMM yyyy')}</p>
                 <div ref={clickAwayListenerRef} className="flex items-center">
                     <IconButton
@@ -99,19 +100,21 @@ export const CalendarWeekStrip = memo(function CalendarWeekStrip(props: Calendar
                     <DatePicker {...props} className="right-3 top-11" />
                 </div>
             </div>
-            <div ref={rowRef} className="group/strip relative">
-                {prevDate ? (
-                    <IconButton
-                        icon={ChevronRightIcon}
-                        label={t`Previous date`}
-                        size="sm"
-                        shape="circle"
-                        className={cn(arrowClassName, '-left-1')}
-                        iconProps={{ className: 'rotate-180' }}
-                        onClick={() => stepFrom(props, prevDate)}
-                    />
-                ) : null}
-                <div className="grid grid-cols-7">
+            <div ref={rowRef} className="group/strip flex">
+                <div className="flex w-6 shrink-0 justify-center pt-[22px]">
+                    {prevDate ? (
+                        <IconButton
+                            icon={ChevronRightIcon}
+                            label={t`Previous date`}
+                            size="sm"
+                            shape="circle"
+                            className={arrowClassName}
+                            iconProps={{ className: 'rotate-180' }}
+                            onClick={() => stepFrom(props, prevDate)}
+                        />
+                    ) : null}
+                </div>
+                <div className="grid flex-1 grid-cols-7">
                     {days.map((day, index) => {
                         const allowed = allowedDates.includes(day.toLocaleDateString());
                         // an unavailable day never renders as selected, even when the
@@ -143,16 +146,18 @@ export const CalendarWeekStrip = memo(function CalendarWeekStrip(props: Calendar
                         );
                     })}
                 </div>
-                {nextDate ? (
-                    <IconButton
-                        icon={ChevronRightIcon}
-                        label={t`Next date`}
-                        size="sm"
-                        shape="circle"
-                        className={cn(arrowClassName, '-right-1')}
-                        onClick={() => stepFrom(props, nextDate)}
-                    />
-                ) : null}
+                <div className="flex w-6 shrink-0 justify-center pt-[22px]">
+                    {nextDate ? (
+                        <IconButton
+                            icon={ChevronRightIcon}
+                            label={t`Next date`}
+                            size="sm"
+                            shape="circle"
+                            className={arrowClassName}
+                            onClick={() => stepFrom(props, nextDate)}
+                        />
+                    ) : null}
+                </div>
             </div>
         </div>
     );
