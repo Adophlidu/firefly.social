@@ -1,11 +1,10 @@
 'use client';
 
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { usePathname } from 'next/navigation.js';
 import { memo } from 'react';
 
 import { SignedOutGetAppCard } from '#/components/SignedOutPromo/SignedOutGetAppCard.js';
 import { SignedOutSignupBanner } from '#/components/SignedOutPromo/SignedOutSignupBanner.js';
+import { usePathname } from '#/esm/navigation.js';
 import { resolveSignedOutPromo } from '#/helpers/resolveSignedOutPromo.js';
 
 /**
@@ -13,7 +12,7 @@ import { resolveSignedOutPromo } from '#/helpers/resolveSignedOutPromo.js';
  * `resolveSignedOutPromo`. Leads the column on purpose: the banner dock sticks from here to its bottom.
  */
 export const SignedOutPromos = memo(function SignedOutPromos() {
-    const pathname = stripLocalePathname(usePathname());
+    const pathname = usePathname();
     const promo = resolveSignedOutPromo(pathname);
     if (!promo) return null;
 

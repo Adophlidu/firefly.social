@@ -6,13 +6,14 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
 import { Trans } from '@lingui/react/macro';
-import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
+import { type ReadonlyURLSearchParams, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, type ReactNode, useMemo, useState, useTransition } from 'react';
 
 import { resolveFilterTabClassName } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/resolveFilterTabClassName.js';
 import TokenPageLoading from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/loading.js';
 import { TokenHolderRow } from '#/components/TokenProfile/Holders/TokenHolderRow.js';
 import { Link } from '#/esm/Link.js';
+import { usePathname } from '#/esm/navigation.js';
 import { formatTopHoldingPercentage } from '#/helpers/formatHolderMetrics.js';
 import { useTokenDetailProfileClickCapture } from '#/hooks/useTokenDetailProfileClickCapture.js';
 import { useTokenHolders } from '#/hooks/useTokenHolders.js';

@@ -8,7 +8,6 @@ import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
-import { usePathname } from 'next/navigation.js';
 import { forwardRef, memo, useRef } from 'react';
 
 import { PostActions } from '#/components/Actions/PostActions.js';
@@ -19,6 +18,7 @@ import { FeedActionType } from '#/components/Posts/ActionType.js';
 import { PostBody } from '#/components/Posts/PostBody.js';
 import { PostHeader } from '#/components/Posts/PostHeader.js';
 import { queryClient } from '#/configs/queryClient.js';
+import { usePathname } from '#/esm/navigation.js';
 import { getPostUrl } from '#/helpers/getPostUrl.js';
 import { setPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';

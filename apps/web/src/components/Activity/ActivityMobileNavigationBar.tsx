@@ -7,12 +7,12 @@ import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-brid
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
-import { usePathname } from 'next/navigation.js';
 import { type HTMLProps, useContext } from 'react';
 
 import { ActivityContext } from '#/components/Activity/ActivityContext.js';
 import { useActivityShareUrl } from '#/components/Activity/hooks/useActivityShareUrl.js';
 import { IS_ANDROID } from '#/constants/browser.js';
+import { usePathname } from '#/esm/navigation.js';
 import { useComeBack } from '#/hooks/useComeback.js';
 import { captureActivityEvent } from '#/providers/telemetry/captureActivityEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';

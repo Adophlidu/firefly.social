@@ -9,7 +9,6 @@ import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 import { centerTabInStrip } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { MenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
@@ -82,7 +81,7 @@ export function HomeTabs({
     buttonClass?: string;
     containerClass?: string;
 }) {
-    const stablePathname = stripLocalePathname(usePhotoPreviewAwarePathname());
+    const stablePathname = usePhotoPreviewAwarePathname();
 
     const { hasOpenSwap, setHasOpenSwap } = useTransactionsStateStore(NetworkType.Ethereum);
     const { tab: currentTab, source } = useMemo(() => {

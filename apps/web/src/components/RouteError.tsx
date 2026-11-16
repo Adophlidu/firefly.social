@@ -8,10 +8,10 @@ import {
     reloadOnceForChunkError,
 } from '@dimensiondev/exception-tracker';
 import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
-import { usePathname } from 'next/navigation.js';
 import { useEffect } from 'react';
 
 import { ErrorHandler } from '#/components/ErrorHandler.js';
+import { usePathname } from '#/esm/navigation.js';
 
 interface Props {
     error: Error;

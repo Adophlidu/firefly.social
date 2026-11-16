@@ -11,15 +11,14 @@ import { IconButton } from '@dimensiondev/ui/IconButton';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { t } from '@lingui/core/macro';
-import { usePathname } from 'next/navigation.js';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { HomeTabs } from '#/components/HomeTab/index.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
 import { IS_FIREFOX } from '#/constants/browser.js';
+import { usePathname } from '#/esm/navigation.js';
 import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
 import { resolveNavigatorTitle } from '#/helpers/resolveNavigatorTitle.js';
@@ -50,7 +49,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
 }: NavigatorBarForMobileProps) {
     const router = useRouter();
 
-    const pathname = stripLocalePathname(usePathname());
+    const pathname = usePathname();
     const isSearchPage = isRoutePathname(pathname, PageRoute.Search);
     const isHomePage = !!parseFollowingPageUrl(pathname) || !!parseDiscoverPageUrl(pathname);
     const [searchMode, setSearchMode] = useState(isSearchPage);

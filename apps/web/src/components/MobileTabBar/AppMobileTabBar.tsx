@@ -10,15 +10,14 @@ import { TradeIcon } from '@dimensiondev/icons/TradeIcon';
 import { UserIcon } from '@dimensiondev/icons/UserIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { MobileTabBar, type MobileTabBarItem } from '@dimensiondev/ui/MobileTabBar';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { t } from '@lingui/core/macro';
 import { compact } from 'lodash-es';
-import { usePathname } from 'next/navigation.js';
 import { memo, useEffect } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { isHomePathname } from '#/components/SideBar/HomeEntry.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { usePathname } from '#/esm/navigation.js';
 import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
 import { resolveFollowingUrl } from '#/helpers/resolveFollowingUrl.js';
 import { resolveNotificationSourceTab } from '#/helpers/resolveNotificationTab.js';
@@ -47,7 +46,7 @@ function resolveActiveKey(pathname: string) {
  * page scrolls down it turns translucent and collapses the header.
  */
 export const AppMobileTabBar = memo(function AppMobileTabBar() {
-    const pathname = stripLocalePathname(usePathname());
+    const pathname = usePathname();
     const isLogin = useIsLogin();
     const isLoginFirefly = useIsLoginFirefly();
     const isLoginDiscoverSource = useIsLoginDiscoverSource();

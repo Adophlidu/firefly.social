@@ -3,9 +3,7 @@
 import { FireflyAiIcon } from '@dimensiondev/icons/FireflyAiIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { Trans } from '@lingui/react/macro';
-import { usePathname } from 'next/navigation.js';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
 import { AmbientBackground } from '#/components/AmbientBackground.js';
@@ -13,6 +11,7 @@ import { ChatAccessPlaceholder } from '#/components/ChatAccessPlaceholder.js';
 import { CHAT_GATE_CARD_CLASS_NAME, ChatInviteCodeModal } from '#/components/ChatInviteCodeModal.js';
 import { ChatRedeemCodeFromUrl } from '#/components/ChatRedeemCodeFromUrl.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { usePathname } from '#/esm/navigation.js';
 import { useChatAccess } from '#/hooks/useChatAccess.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
@@ -76,7 +75,7 @@ function GateOverlay({ children }: { children: ReactNode }) {
 }
 
 export const ChatAccessGate = memo(function ChatAccessGate({ children }: { children: ReactNode }) {
-    const pathname = stripLocalePathname(usePathname());
+    const pathname = usePathname();
     // Public share snapshots are readable without access (the share id is
     // the credential); still paint the ambient layer behind the iframe.
     const isPublicShare = pathname.startsWith('/chat/share/');

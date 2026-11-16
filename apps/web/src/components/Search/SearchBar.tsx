@@ -9,10 +9,8 @@ import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Section } from '@dimensiondev/ui/Section';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { skipToken, useQuery } from '@tanstack/react-query';
-import { usePathname } from 'next/navigation.js';
 import { type HTMLProps, Suspense, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 import {
@@ -24,6 +22,7 @@ import {
 } from '#/components/Search/SearchBarSkeleton.js';
 import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
 import { STALE_TIMES } from '#/constants/query.js';
+import { usePathname } from '#/esm/navigation.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
 import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
@@ -40,7 +39,7 @@ interface SearchBarProps extends HTMLProps<HTMLDivElement> {
 // Both slots are route-gated: the header bar exists only on /search and /explore, the aside bar
 // only outside them. The Suspense wrappers below need the same answer to decide whether their
 // fallback should reserve height, so the rule lives in one place. `isRoutePathname` compares
-// segments, so every caller has to strip the locale prefix first — `/ja/search` is still /search.
+// segments, so callers pass the locale-stripped pathname from `#/esm/navigation.js`.
 function isSearchBarVisible(slot: SearchBarSlot, pathname: string) {
     const isSearchOrExplore =
         isRoutePathname(pathname, PageRoute.Search) || isRoutePathname(pathname, PageRoute.Explore);
@@ -79,7 +78,7 @@ export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
     const { searchKeyword, searchType, updateState } = useSearchStateStore();
     const { addRecord } = useSearchHistoryStateStore();
 
-    const pathname = stripLocalePathname(usePathname());
+    const pathname = usePathname();
     const isSearchPage = isRoutePathname(pathname, PageRoute.Search);
     const rootRef = useRef<HTMLDivElement>(null!);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -240,7 +239,7 @@ export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
 // something. On the other routes both wrappers bail out before the boundary, so there is no
 // fallback to collapse when the streamed chunk arrives.
 export function HeaderSearchBar() {
-    const pathname = stripLocalePathname(usePathname());
+    const pathname = usePathname();
 
     if (!isSearchBarVisible('header', pathname)) return null;
 
@@ -252,7 +251,7 @@ export function HeaderSearchBar() {
 }
 
 export function AsideSearchBar() {
-    const pathname = stripLocalePathname(usePathname());
+    const pathname = usePathname();
 
     if (!isSearchBarVisible('secondary', pathname)) return null;
 

@@ -8,11 +8,11 @@ import { NotificationUnreadIcon } from '@dimensiondev/icons/NotificationUnreadIc
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
-import { usePathname } from 'next/navigation.js';
 import { memo, useCallback } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
+import { usePathname } from '#/esm/navigation.js';
 import { resolveNotificationSourceTab } from '#/helpers/resolveNotificationTab.js';
 import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
 import { useNewestNotification } from '#/hooks/useNewestNotification.js';

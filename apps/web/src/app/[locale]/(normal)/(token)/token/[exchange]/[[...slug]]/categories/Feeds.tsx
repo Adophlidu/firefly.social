@@ -5,7 +5,7 @@ import { SearchType, Source } from '@dimensiondev/enums';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
 import { cn } from '@dimensiondev/utils/cn';
 import { compact } from 'lodash-es';
-import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
+import { type ReadonlyURLSearchParams, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useMemo, useState, useTransition } from 'react';
 
 import { resolveFilterTabClassName } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/resolveFilterTabClassName.js';
@@ -13,6 +13,7 @@ import TokenPageLoading from '#/app/[locale]/(normal)/(token)/token/[exchange]/[
 import { SearchNoResultsMessage } from '#/components/Search/SearchNoResultsMessage.js';
 import { SearchPostList } from '#/components/Search/SearchPostList.js';
 import { Link } from '#/esm/Link.js';
+import { usePathname } from '#/esm/navigation.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useTokenDetailProfileClickCapture } from '#/hooks/useTokenDetailProfileClickCapture.js';
 

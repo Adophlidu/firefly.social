@@ -7,13 +7,12 @@ import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@dimensiondev/ui/Alert';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { usePathname } from 'next/navigation.js';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { openLoginModal } from '#/controllers/openLoginModal.js';
+import { usePathname } from '#/esm/navigation.js';
 import { dismissEmailReminder, isEmailReminderDismissed } from '#/helpers/emailReminderDismissed.js';
 import { hasEmailConnection } from '#/helpers/resolveNextSignupStep.js';
 import { useAllConnections } from '#/hooks/useAllConnections.js';
@@ -38,7 +37,7 @@ interface AddEmailReminderBannerProps {
  * the settings page) hides it by the connections check. Shown on the home feeds only.
  */
 export const AddEmailReminderBanner = memo(function AddEmailReminderBanner({ className }: AddEmailReminderBannerProps) {
-    const pathname = stripLocalePathname(usePathname());
+    const pathname = usePathname();
     const isHomeFeed = HOME_FEED_ROUTES.some((route) => isRoutePathname(pathname, route, true));
     const isLoginFirefly = useIsLoginFirefly();
     const { data: connections } = useAllConnections();

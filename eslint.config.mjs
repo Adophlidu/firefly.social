@@ -167,6 +167,21 @@ export default defineConfig([
         },
     },
     {
+        // The navigation shim is the one place that reads Next's raw `usePathname`.
+        files: ['apps/web/src/esm/navigation.ts'],
+        rules: {
+            'no-restricted-imports': [
+                'error',
+                {
+                    ...webEnvsImportRestriction[1],
+                    paths: webNavigationRestrictedPaths.filter(
+                        ({ importNames }) => !importNames.includes('usePathname'),
+                    ),
+                },
+            ],
+        },
+    },
+    {
         files: ['apps/ui/**/*.{ts,tsx,js,jsx,mjs,cjs}'],
         plugins: {
             ...sharedEslintPlugins,

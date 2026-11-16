@@ -6,10 +6,11 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
-import { usePathname } from 'next/navigation.js';
 import { getSession, signIn } from 'next-auth/react';
 import { type HTMLProps, useEffect, useState } from 'react';
 import urlcat from 'urlcat';
+
+import { usePathname } from '#/esm/navigation.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {}
 

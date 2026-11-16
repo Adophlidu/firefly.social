@@ -2,7 +2,6 @@
 
 import type { PageRoute } from '@dimensiondev/enums';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { memo, type ReactNode } from 'react';
 
 import { usePhotoPreviewAwarePathname } from '#/hooks/usePhotoPreviewAwareLocation.js';
@@ -29,8 +28,7 @@ export const IfPathname = memo(function IfPathname({
 }: IfPathname) {
     // While the photo preview modal is open this is the page underneath it, so opening the
     // modal does not switch the underlying tabs. Other navigations match in the same render.
-    // Normalize away the locale prefix so /en/signup matches the same routes as /signup.
-    const pathnameToMatch = stripLocalePathname(usePhotoPreviewAwarePathname());
+    const pathnameToMatch = usePhotoPreviewAwarePathname();
 
     if (
         isOneOf?.some((includedPath) =>

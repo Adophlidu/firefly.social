@@ -20,7 +20,10 @@ import { SingletonModal } from '@dimensiondev/singleton-modal/SingletonModal';
 export interface FooModalOpenProps {
     id: string;
 }
-export const FooModalRef = new SingletonModal<FooModalOpenProps, void>();
+export const FooModalRef = new SingletonModal<
+    FooModalOpenProps,
+    void
+>();
 
 // Open from anywhere (store, service, hook, component):
 import { FooModalRef } from '#/modals/FooModal/refs.js';
@@ -31,15 +34,16 @@ The modal itself renders the shared shell: `<Modal title={...} enableClose>` (or
 
 ## 3. Import Rules
 
-| Rule                                           | Bad                                           | Good                                            |
-| ---------------------------------------------- | --------------------------------------------- | ----------------------------------------------- |
-| Use `#/` alias, never relative `../`           | `import { x } from '../../helpers/foo'`       | `import { x } from '#/helpers/foo.js'`          |
-| Always include `.js` extension on `#/` imports | `import { x } from '#/helpers/foo'`           | `import { x } from '#/helpers/foo.js'`          |
-| Never import `next/image` directly             | `import Image from 'next/image'`              | `import Image from '#/esm/Image.js'`            |
-| Never import `next/link` directly              | `import Link from 'next/link'`                | `import Link from '#/esm/Link.js'`              |
-| `useRouter` only from `@bprogress/next`        | `import { useRouter } from 'next/navigation'` | `import { useRouter } from '@bprogress/next'`   |
-| Other `next/navigation` exports go direct      | `import { notFound } from 'next/navigation'`  | `import { notFound } from 'next/navigation.js'` |
-| Never import `next/dynamic` directly           | `import dynamic from 'next/dynamic'`          | `import dynamic from '#/esm/dynamic.js'`        |
+| Rule                                           | Bad                                             | Good                                                |
+| ---------------------------------------------- | ----------------------------------------------- | --------------------------------------------------- |
+| Use `#/` alias, never relative `../`           | `import { x } from '../../helpers/foo'`         | `import { x } from '#/helpers/foo.js'`              |
+| Always include `.js` extension on `#/` imports | `import { x } from '#/helpers/foo'`             | `import { x } from '#/helpers/foo.js'`              |
+| Never import `next/image` directly             | `import Image from 'next/image'`                | `import Image from '#/esm/Image.js'`                |
+| Never import `next/link` directly              | `import Link from 'next/link'`                  | `import Link from '#/esm/Link.js'`                  |
+| `useRouter` only from `@bprogress/next`        | `import { useRouter } from 'next/navigation'`   | `import { useRouter } from '@bprogress/next'`       |
+| `usePathname` only from `#/esm/navigation.js`  | `import { usePathname } from 'next/navigation'` | `import { usePathname } from '#/esm/navigation.js'` |
+| Other `next/navigation` exports go direct      | `import { notFound } from 'next/navigation'`    | `import { notFound } from 'next/navigation.js'`     |
+| Never import `next/dynamic` directly           | `import dynamic from 'next/dynamic'`            | `import dynamic from '#/esm/dynamic.js'`            |
 
 Type-only imports from `next/image.js` or `next/link.js` (`import type { LinkProps } ...`) are fine; the shims exist for the runtime exports.
 
@@ -118,14 +122,14 @@ Strings in files outside the Lingui scope of the app (listed per app in `docs/i1
 
 Every surface is a plain React web app. There is no React Native, `react-native-web`, Tamagui or `@dimensiondev/rn-ui` anywhere in the repo; `apps/web/tests/architecture/perpsDependencyBoundary.test.ts` fails if such an import appears.
 
-| Surface       | Framework                                                     | Styling and components                                                                                                   |
-| ------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `apps/web`    | Next.js 16 App Router                                         | Tailwind + `cn` from `@dimensiondev/utils/cn`; shared components from `@dimensiondev/ui`                  |
-| `apps/wallet` | TanStack Start (Vite 7 + nitro)                               | Tailwind + shadcn/ui primitives in `src/components/ui/` (Radix) + `cn` from `@dimensiondev/utils/cn`; `@dimensiondev/ui` (ADR 0009); perps UI in `src/components/Perps/` on `@dimensiondev/perps` + the published `perps-core` / `perps-react` / `kline-*` packages |
-| `apps/chat`   | Next.js                                                       | Tailwind + `cn`; `@dimensiondev/orb-chat`; `@dimensiondev/ui` (ADR 0007)                                         |
-| `apps/dm`     | Vite SPA + TanStack Router (browser-only, iframe bridge)     | Tailwind + `cn`; `@dimensiondev/ui` (ADR 0008)                                                                   |
-| `apps/ui`     | Next.js design catalog                                        | Tailwind + `cn`; renders the `@dimensiondev/ui` catalog                                                          |
-| `packages/ui` | React library (Layer 1.5)                                     | Tailwind + `cn`; the shared component source that the apps consume                                               |
+| Surface       | Framework                                                | Styling and components                                                                                                                                                                                                                                              |
+| ------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web`    | Next.js 16 App Router                                    | Tailwind + `cn` from `@dimensiondev/utils/cn`; shared components from `@dimensiondev/ui`                                                                                                                                                                            |
+| `apps/wallet` | TanStack Start (Vite 7 + nitro)                          | Tailwind + shadcn/ui primitives in `src/components/ui/` (Radix) + `cn` from `@dimensiondev/utils/cn`; `@dimensiondev/ui` (ADR 0009); perps UI in `src/components/Perps/` on `@dimensiondev/perps` + the published `perps-core` / `perps-react` / `kline-*` packages |
+| `apps/chat`   | Next.js                                                  | Tailwind + `cn`; `@dimensiondev/orb-chat`; `@dimensiondev/ui` (ADR 0007)                                                                                                                                                                                            |
+| `apps/dm`     | Vite SPA + TanStack Router (browser-only, iframe bridge) | Tailwind + `cn`; `@dimensiondev/ui` (ADR 0008)                                                                                                                                                                                                                      |
+| `apps/ui`     | Next.js design catalog                                   | Tailwind + `cn`; renders the `@dimensiondev/ui` catalog                                                                                                                                                                                                             |
+| `packages/ui` | React library (Layer 1.5)                                | Tailwind + `cn`; the shared component source that the apps consume                                                                                                                                                                                                  |
 
 ### Common review flags
 
@@ -140,10 +144,10 @@ Every surface is a plain React web app. There is no React Native, `react-native-
 
 Firefly CI runs these checks on every PR:
 
-| Check        | Workflow                      | What it runs                                                                                |
-| ------------ | ----------------------------- | ------------------------------------------------------------------------------------------- |
-| `code-checks` | `ci.yml`                     | One job, in order: `npx eslint . --quiet --cache`, `pnpm run typecheck` (TypeScript 7 native `tsc --build`), `pnpm run test` (Vitest per package via turbo), knip (unused files block; unused exports/types warn), jscpd, `node .github/scripts/validate-agent-config.mjs` (shared agent config, skills, hooks). Later steps still run after a failure; the Summary step lists every result |
-| `pr-lint`    | `pr-lint.yml`                 | Two steps: PR title follows the conventional commit format; PR title or body should contain an `FW-XXXX` Jira key (missing keys are auto-labelled `no-jira`; Dependabot is skipped) |
+| Check         | Workflow      | What it runs                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `code-checks` | `ci.yml`      | One job, in order: `npx eslint . --quiet --cache`, `pnpm run typecheck` (TypeScript 7 native `tsc --build`), `pnpm run test` (Vitest per package via turbo), knip (unused files block; unused exports/types warn), jscpd, `node .github/scripts/validate-agent-config.mjs` (shared agent config, skills, hooks). Later steps still run after a failure; the Summary step lists every result |
+| `pr-lint`     | `pr-lint.yml` | Two steps: PR title follows the conventional commit format; PR title or body should contain an `FW-XXXX` Jira key (missing keys are auto-labelled `no-jira`; Dependabot is skipped)                                                                                                                                                                                                         |
 
 `maintenance.yml` runs lingui and prettier on every push to an open PR (a newer push cancels the run for the previous commit), commits the result as the bot and dispatches `code-checks` on that commit (a first gate step keeps it from running again on its own commit), so a PR may gain a bot commit after the author's last push. The push is skipped when the branch moved or was deleted while the job ran. `ci.yml` also runs on `main`, only so its pnpm, ESLint and turbo caches are available to every branch. `deploy-workers.yml` deploys `workers/**` on push to `main`; `publish-packages.yml` publishes packages to GitHub Packages on manual dispatch.
 
@@ -155,7 +159,7 @@ If a PR changes `.github/workflows/*.yml`, review the change carefully for:
 
 ## 9. Common Anti-Patterns to Flag
 
-- Direct `next/image` / `next/link` / `next/dynamic` import → use ESM shim. `useRouter` from `next/navigation` → use `@bprogress/next` (other `next/navigation` exports go direct).
+- Direct `next/image` / `next/link` / `next/dynamic` import → use ESM shim. `useRouter` from `next/navigation` → use `@bprogress/next`; `usePathname` from `next/navigation` → use `#/esm/navigation.js` (locale-stripped, hydration-safe); other `next/navigation` exports go direct.
 - `clsx` / `cx` / template-literal `className` → use `cn`.
 - Relative `../` imports → use `#/` alias with `.js`.
 - Missing `'use client'` directive in a file that uses hooks under `app/`.

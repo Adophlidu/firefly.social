@@ -14,7 +14,7 @@ Firefly uses **ESLint 9 flat config** with these plugins (root `package.json` de
 - `eslint-plugin-tailwindcss` — Tailwind class validation + ordering
 - `eslint-plugin-unicorn` — opinionated correctness rules
 - `eslint-plugin-unused-imports` — replaces `no-unused-vars` for imports
-- Custom rules in `rules/`: `eslint-import-architecture-zones.mjs` (in-app layers), `eslint-package-layer-boundaries.mjs` (workspace layers), `eslint-envs-app-boundaries.mjs` (per-app envs entry), `eslint-wallet-stack-lazy-boundary.mjs` (lazy wagmi/AppKit stack in apps/web), `eslint-next-navigation-boundary.mjs` (`useRouter` from `@bprogress/next`), `eslint-plugin-use-client-newline.mjs`; each file's header explains the why
+- Custom rules in `rules/`: `eslint-import-architecture-zones.mjs` (in-app layers), `eslint-package-layer-boundaries.mjs` (workspace layers), `eslint-envs-app-boundaries.mjs` (per-app envs entry), `eslint-wallet-stack-lazy-boundary.mjs` (lazy wagmi/AppKit stack in apps/web), `eslint-next-navigation-boundary.mjs` (`useRouter` from `@bprogress/next`, `usePathname` from `#/esm/navigation.js`), `eslint-plugin-use-client-newline.mjs`; each file's header explains the why
 
 ## Workflow
 
@@ -35,18 +35,18 @@ Many rules (`simple-import-sort/imports`, `tailwindcss/classnames-order`, `unuse
 
 ### Step 2: Categorize and fix
 
-| Category                  | Rule                                                | Auto-fix?  | Fix strategy                                  |
-| ------------------------- | --------------------------------------------------- | ---------- | --------------------------------------------- |
-| Unused imports            | `unused-imports/no-unused-imports`                  | ✅         | Remove the import                             |
-| Unused vars               | `unused-imports/no-unused-vars`                     | ❌         | Prefix with `_` or remove                     |
-| Relative imports          | `no-relative-import-paths/no-relative-import-paths` | ❌         | Replace with `#/` alias + `.js`               |
-| Floating promises         | `@typescript-eslint/no-floating-promises`           | ❌         | `void` or `await`                             |
-| Import sort               | `simple-import-sort/imports`                        | ✅         | `--fix`                                       |
-| Tailwind class order      | `tailwindcss/classnames-order`                      | ✅         | `--fix`                                       |
-| Custom Tailwind class     | `tailwindcss/no-custom-classname`                   | ❌         | Fix typo, switch to valid class, or whitelist |
-| React hooks deps          | `react-hooks/exhaustive-deps`                       | ⚠️ partial | Add missing dep, or extract callback          |
-| Layer-zone violation      | `import/no-restricted-paths` (zones in `rules/eslint-import-architecture-zones.mjs`) | ❌ | Restructure imports (see `docs/architecture.md`) |
-| Workspace layer violation | `no-restricted-imports` (per-package configs from `rules/eslint-package-layer-boundaries.mjs`) | ❌ | Move shared code to a lower layer |
+| Category                  | Rule                                                                                           | Auto-fix?  | Fix strategy                                     |
+| ------------------------- | ---------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------ |
+| Unused imports            | `unused-imports/no-unused-imports`                                                             | ✅         | Remove the import                                |
+| Unused vars               | `unused-imports/no-unused-vars`                                                                | ❌         | Prefix with `_` or remove                        |
+| Relative imports          | `no-relative-import-paths/no-relative-import-paths`                                            | ❌         | Replace with `#/` alias + `.js`                  |
+| Floating promises         | `@typescript-eslint/no-floating-promises`                                                      | ❌         | `void` or `await`                                |
+| Import sort               | `simple-import-sort/imports`                                                                   | ✅         | `--fix`                                          |
+| Tailwind class order      | `tailwindcss/classnames-order`                                                                 | ✅         | `--fix`                                          |
+| Custom Tailwind class     | `tailwindcss/no-custom-classname`                                                              | ❌         | Fix typo, switch to valid class, or whitelist    |
+| React hooks deps          | `react-hooks/exhaustive-deps`                                                                  | ⚠️ partial | Add missing dep, or extract callback             |
+| Layer-zone violation      | `import/no-restricted-paths` (zones in `rules/eslint-import-architecture-zones.mjs`)           | ❌         | Restructure imports (see `docs/architecture.md`) |
+| Workspace layer violation | `no-restricted-imports` (per-package configs from `rules/eslint-package-layer-boundaries.mjs`) | ❌         | Move shared code to a lower layer                |
 
 ### Step 3: Verify
 

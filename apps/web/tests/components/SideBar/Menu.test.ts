@@ -34,6 +34,15 @@ function sessionOnlyAttributes() {
     return accountMenuItems().map((item) => item?.getAttribute('data-session-only'));
 }
 
+function selectedMenuNames() {
+    return Array.from(document.querySelectorAll('[data-selected="true"]')).map((item) => item.textContent);
+}
+
+function menuItemMock(name: string) {
+    return ({ isSelected }: { isSelected: boolean }) =>
+        createElement('span', { 'data-selected': String(isSelected) }, name);
+}
+
 vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 
 vi.mock('#/providers/firefly/agent/AiQuotaApi.js', () => ({
@@ -83,7 +92,7 @@ vi.mock('#/components/SideBar/ExclusiveEvents.js', () => ({
 }));
 
 vi.mock('#/components/SideBar/ExploreEntranceMenu.js', () => ({
-    ExploreEntranceMenu: () => createElement('span', null, 'Explore'),
+    ExploreEntranceMenu: menuItemMock('Explore'),
 }));
 
 vi.mock('#/components/SideBar/HomeEntry.js', () => ({
@@ -103,7 +112,7 @@ vi.mock('#/components/SideBar/Post.js', () => ({
 }));
 
 vi.mock('#/components/SideBar/PredictionMenu.js', () => ({
-    PredictionMenu: () => createElement('span', null, 'Predictions'),
+    PredictionMenu: menuItemMock('Predictions'),
 }));
 
 vi.mock('#/components/SideBar/Profile.js', () => ({
@@ -161,6 +170,21 @@ afterEach(() => {
 });
 
 describe('Menu', () => {
+    test.each([
+        { pathname: '/explore/prediction/trending', selected: ['Explore'] },
+        // Static prerenders render under the locale-prefixed route while the browser URL stays bare.
+        { pathname: '/zh-Hans/explore/prediction/trending', selected: ['Explore'] },
+        { pathname: '/predictions/category/trending', selected: ['Predictions'] },
+        { pathname: '/en/predictions/category/trending', selected: ['Predictions'] },
+        { pathname: '/en/', selected: [] },
+    ])('selects the menu matching $pathname', ({ pathname, selected }) => {
+        menuState.pathname = pathname;
+
+        renderMenu();
+
+        expect(selectedMenuNames()).toEqual(selected);
+    });
+
     test('drops notifications, bookmarks, chat, and profile once the user is known to be logged out', () => {
         renderMenu();
 

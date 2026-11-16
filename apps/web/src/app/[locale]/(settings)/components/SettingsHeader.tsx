@@ -5,8 +5,8 @@ import { MenuIcon } from '@dimensiondev/icons/MenuIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { usePathname } from 'next/navigation.js';
 
+import { usePathname } from '#/esm/navigation.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 
 export function SettingsHeader() {

@@ -11,11 +11,11 @@ import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { isValidAddress } from '@dimensiondev/web3/utils/isValidAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { usePathname } from 'next/navigation.js';
 
 import { Link } from '#/components/Link.js';
 import { SuggestProfileList } from '#/components/Search/SuggestProfileList.js';
 import { SuggestTokenList } from '#/components/Search/SuggestTokenList.js';
+import { usePathname } from '#/esm/navigation.js';
 import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
 import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';

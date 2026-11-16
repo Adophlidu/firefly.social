@@ -9,11 +9,11 @@ import { Badge } from '@dimensiondev/ui/Badge';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
-import { usePathname } from 'next/navigation.js';
 import type { ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { SourceIcon } from '#/components/Profile/ProfileSourceTabs/SourceIcon.js';
+import { usePathname } from '#/esm/navigation.js';
 import { getFireflyProfileHandle } from '#/helpers/getFireflyProfileHandle.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByFireflyProfile } from '#/helpers/getStampAvatarByProfileId.js';

@@ -1,14 +1,15 @@
 'use client';
 
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { usePathname, useSearchParams } from 'next/navigation.js';
+import { useSearchParams } from 'next/navigation.js';
 import { useState } from 'react';
+
+import { usePathname } from '#/esm/navigation.js';
 
 const PHOTO_PREVIEW_ROUTE = '/post/:source/:id/photos/:index';
 
 function isPhotoPreviewPathname(pathname: string) {
-    return isRoutePathname(stripLocalePathname(pathname), PHOTO_PREVIEW_ROUTE, true);
+    return isRoutePathname(pathname, PHOTO_PREVIEW_ROUTE, true);
 }
 
 // The photo preview is an intercepted route (`@modal/(.)post/[source]/[id]/photos/[index]`):

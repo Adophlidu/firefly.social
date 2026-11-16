@@ -1,8 +1,6 @@
 'use client';
 
 import { Agent, PageRoute } from '@dimensiondev/enums';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { usePathname } from 'next/navigation.js';
 import type { ReactNode } from 'react';
 
 import { useAgent } from '#/components/AgentProvider.js';
@@ -14,6 +12,7 @@ import { AsideSearchBar, HeaderSearchBar } from '#/components/Search/SearchBar.j
 import { SignedOutGetAppCard } from '#/components/SignedOutPromo/SignedOutGetAppCard.js';
 import { SuggestedChannels } from '#/components/SuggestedChannels/SuggestedChannels.js';
 import { SuggestedFollows } from '#/components/SuggestedFollows/SuggestedFollows.js';
+import { usePathname } from '#/esm/navigation.js';
 import { resolveSignedOutPromo } from '#/helpers/resolveSignedOutPromo.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsSignedIn } from '#/hooks/useIsSignedIn.js';
@@ -23,7 +22,7 @@ export function EventLayoutBody({ children }: { children: ReactNode }) {
     const agent = useAgent();
     const isLogin = useIsLogin();
     const session = useSignedInSlotState(useIsSignedIn());
-    const promo = resolveSignedOutPromo(stripLocalePathname(usePathname()));
+    const promo = resolveSignedOutPromo(usePathname());
     const showLoginCard = !!promo?.loginCard && session !== 'signed-in';
 
     if (agent === Agent.FireflyApp) {

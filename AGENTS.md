@@ -62,7 +62,7 @@ Read the one your task needs, not all of them.
 `pnpm lint` fails on these; fix the code, don't suppress the rule.
 
 - Internal imports use the `#/` alias with a `.js` extension: `import { Foo } from '#/components/Foo.js'`. No relative `../` imports.
-- In apps/web, `next/image`, `next/link` and `next/dynamic` are imported through `#/esm/Image.js`, `#/esm/Link.js` and `#/esm/dynamic.js`; `next/navigation.js` is imported directly except `useRouter`, which comes from `@bprogress/next`.
+- In apps/web, `next/image`, `next/link` and `next/dynamic` are imported through `#/esm/Image.js`, `#/esm/Link.js` and `#/esm/dynamic.js`; `next/navigation.js` is imported directly except `useRouter`, which comes from `@bprogress/next`, and `usePathname`, which comes from `#/esm/navigation.js` (strips the locale prefix prerendered pages carry during SSR).
 - In-app layers in apps/web: `helpers → store → services/providers → hooks → components/modals/app` only import downward; React contexts live in `contexts/` and feature-bound hooks next to their feature (`components/<Feature>/hooks/`).
 - Cross-package layers: a package never imports a sibling of its own layer or anything above it (`enums` is the base everyone may import; `ui`, `auth`, `miniapps`, `web3` are Layer 1.5, may import each other, and only apps depend on them). Map in `docs/architecture.md`.
 - Each app reads env through its own `@dimensiondev/envs/<app>` entry (`web`, `wallet`, `dm`, `hotpot`, `lol-worlds-2026`).

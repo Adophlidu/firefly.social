@@ -10,10 +10,8 @@ import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
-import { usePathname } from 'next/navigation.js';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -32,6 +30,7 @@ import { PredictionMenu } from '#/components/SideBar/PredictionMenu.js';
 import { Profile } from '#/components/SideBar/Profile.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
+import { usePathname } from '#/esm/navigation.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
@@ -48,9 +47,8 @@ interface MenuProps {
 }
 
 export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
-    // Prerendered pages read the proxy's `/{locale}/...` rewrite on the server but the bare URL on
-    // the client; strip the locale so the selected item matches during hydration.
-    const pathname = stripLocalePathname(usePathname());
+    // Locale-stripped by the shim, so the selected item is the same during SSR and hydration.
+    const pathname = usePathname();
     const isDesktop = useIsLarge();
     const mounted = useMounted();
     const isLogin = useIsLogin();

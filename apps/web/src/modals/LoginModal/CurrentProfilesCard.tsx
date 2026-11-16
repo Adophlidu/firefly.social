@@ -19,7 +19,6 @@ import { resolveSourceInUrl } from '@dimensiondev/web3/resolvers/sourceInUrl';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
-import { usePathname } from 'next/navigation.js';
 import { memo, useCallback, useState } from 'react';
 import urlcat from 'urlcat';
 
@@ -28,6 +27,7 @@ import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
 import { SessionExpiredError } from '#/constants/error.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { usePathname } from '#/esm/navigation.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { getProfileDisplayHandle } from '#/helpers/getProfileDisplayHandle.js';
 import { isSameAccount } from '#/helpers/isSameAccount.js';

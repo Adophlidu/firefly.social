@@ -14,12 +14,11 @@ import {
     THEME_COLOR_DARK,
     THEME_COLOR_LIGHT,
 } from '@dimensiondev/utils/resolveIsDarkMode';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { isServer } from '@tanstack/react-query';
-import { usePathname } from 'next/navigation.js';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
 
 import { dynamic } from '#/esm/dynamic.js';
+import { usePathname } from '#/esm/navigation.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { persistSharerSession } from '#/helpers/sharerSession.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
@@ -136,7 +135,7 @@ export const InitialProviders = memo(function Providers(props: { children: React
 
     const isLogin = useIsLoginFirefly();
     // Signup creates the session before its profile steps; ask for notifications once the user leaves it.
-    const isSignup = isRoutePathname(stripLocalePathname(pathname), PageRoute.Signup);
+    const isSignup = isRoutePathname(pathname, PageRoute.Signup);
     useEffect(() => {
         if (isLogin && !isSignup) setupFirebaseFcmConnection();
     }, [isLogin, isSignup]);

@@ -3,8 +3,6 @@
 import { PageRoute } from '@dimensiondev/enums';
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { usePathname } from 'next/navigation.js';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';
@@ -13,6 +11,7 @@ import {
     OPEN_DIRECT_MESSAGE_PANEL_EVENT,
 } from '#/controllers/openDirectMessagePanel.js';
 import { dynamic } from '#/esm/dynamic.js';
+import { usePathname } from '#/esm/navigation.js';
 import { invalidateDmCounters } from '#/hooks/useDmSession.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
@@ -51,9 +50,9 @@ export const DirectMessagePanelHost = memo(function DirectMessagePanelHost() {
     }, [updateFireflyWalletIsOpen]);
 
     useEffect(() => {
-        // `/en/messages` is the same route as `/messages`: matching the raw pathname would leave
-        // the panel open next to the full-page embed, i.e. two live DM apps.
-        const isMessagesRoute = isRoutePathname(stripLocalePathname(pathname), PageRoute.Messages);
+        // The Messages route hosts the full-page embed; keeping the panel open next to it would
+        // run two live DM apps.
+        const isMessagesRoute = isRoutePathname(pathname, PageRoute.Messages);
         if (isMessagesRoute || !isWideEnough) setRequest(undefined);
     }, [isWideEnough, pathname]);
 

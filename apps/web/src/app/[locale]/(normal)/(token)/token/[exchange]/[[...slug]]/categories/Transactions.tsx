@@ -12,7 +12,7 @@ import { formatAddress } from '@dimensiondev/web3/utils/formatAddress';
 import { isSameAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
-import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
+import { type ReadonlyURLSearchParams, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useCallback, useContext, useMemo, useState, useTransition } from 'react';
 
 import { resolveFilterTabClassName } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/categories/resolveFilterTabClassName.js';
@@ -22,6 +22,7 @@ import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { SwapTimeline, type SwapTimelineProps } from '#/components/Swap/SwapTimeline.js';
 import { TokenContext } from '#/contexts/TokenContext.js';
 import { Link } from '#/esm/Link.js';
+import { usePathname } from '#/esm/navigation.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import { swapActivityToTradeRecord } from '#/helpers/swapActivityToTradeRecord.js';

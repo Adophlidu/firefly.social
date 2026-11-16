@@ -4,12 +4,13 @@ import { TokenCategory } from '@dimensiondev/enums';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
+import { type ReadonlyURLSearchParams, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 import urlcat from 'urlcat';
 
 import { SourceTabs } from '#/components/SourceTabs/index.js';
 import { SourceTab } from '#/components/SourceTabs/SourceTab.js';
+import { usePathname } from '#/esm/navigation.js';
 import { formatHolderCount } from '#/helpers/formatHolderMetrics.js';
 import { useTokenHolders } from '#/hooks/useTokenHolders.js';
 import { useTokenHoldersTarget, useTokenPageCategories } from '#/hooks/useTokenPageCategories.js';

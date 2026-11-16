@@ -3,12 +3,13 @@
 import { useRouter } from '@bprogress/next';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { useQuery } from '@tanstack/react-query';
-import { usePathname, useSearchParams } from 'next/navigation.js';
+import { useSearchParams } from 'next/navigation.js';
 import { memo, useContext, useMemo } from 'react';
 
 import { useUpdateContractParams } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/useUpdateContractParams.js';
 import { TokenMarketData, type TokenMarketDataProps } from '#/components/TokenProfile/TokenMarketData.js';
 import { TokenContext } from '#/contexts/TokenContext.js';
+import { usePathname } from '#/esm/navigation.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
 import { getFollowingTraderCount } from '#/providers/firefly/endpoint/getFollowingTraderCount.js';
 

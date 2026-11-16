@@ -146,7 +146,7 @@ FooModalRef.open({ id: 'xyz' });
 
 - **Env access** (`rules/eslint-envs-app-boundaries.mjs`): each app imports only its own `@dimensiondev/envs/<app>` entry. apps/dm has its own `import.meta.env`-based entry because the `web` entry reads `process.env` at module scope and throws in the browser.
 - **Wallet stack laziness in apps/web** (`rules/eslint-wallet-stack-lazy-boundary.mjs`): the wagmi/AppKit stack (`configs/wagmiClient.ts`, `configs/appkit.ts`) is reached only through the `'use client'` funnel `configs/wagmiClientLoader.ts`. A raw `import('#/configs/wagmiClient.js')` from a module reachable by server components registers the whole stack as a client-reference entry and adds ~540 KB gzipped to every page.
-- **Navigation** (`rules/eslint-next-navigation-boundary.mjs`): `useRouter` from `@bprogress/next` so programmatic navigation drives the progress bar; every other `next/navigation` export is imported directly.
+- **Navigation** (`rules/eslint-next-navigation-boundary.mjs`): `useRouter` from `@bprogress/next` so programmatic navigation drives the progress bar; `usePathname` from `#/esm/navigation.js`, which strips the `/[locale]` prefix that statically prerendered pages carry during SSR so route matching agrees with the hydrated client; every other `next/navigation` export is imported directly.
 - **In-app layers** (`import/no-restricted-paths`): see above; an `error`, not a warning.
 - **Import paths** (`no-relative-import-paths`): `#/` alias with `.js` extension; `next/image`, `next/link`, `next/dynamic` through `#/esm/*`.
 

@@ -2,10 +2,10 @@
 
 import { PageRoute } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
-import { usePathname } from 'next/navigation.js';
 import { useEffect } from 'react';
 
 import { useHomeSessionLifecycle } from '#/components/HomeSessionCoordinator.js';
+import { usePathname } from '#/esm/navigation.js';
 import { isPathnameForceRedirect } from '#/helpers/isPathnameForceRedirect.js';
 import { useCheckFireflyAccount } from '#/hooks/useCheckFireflyAccount.js';
 import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';

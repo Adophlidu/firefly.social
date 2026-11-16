@@ -4,12 +4,11 @@ import { DEFAULT_SOCIAL_SOURCE } from '@dimensiondev/constants/computed';
 import { PageRoute, SourceInURL } from '@dimensiondev/enums';
 import { HomeIcon } from '@dimensiondev/icons/HomeIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { Trans } from '@lingui/react/macro';
-import { usePathname } from 'next/navigation.js';
 
 import { Link } from '#/components/Link.js';
 import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
+import { usePathname } from '#/esm/navigation.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
 import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
 import { resolveFollowingUrl } from '#/helpers/resolveFollowingUrl.js';
@@ -32,7 +31,7 @@ export function isHomePathname(pathname: string) {
 }
 
 export function HomeEntry({ collapsed }: HomeEntryProps) {
-    const pathname = stripLocalePathname(usePathname());
+    const pathname = usePathname();
     const isLogin = useIsLoginDiscoverSource();
     const { updateSidebarOpen } = useNavigatorState();
 

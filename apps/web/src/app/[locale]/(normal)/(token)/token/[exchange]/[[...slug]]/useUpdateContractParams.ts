@@ -1,7 +1,8 @@
 import { useRouter } from '@bprogress/next';
-import { usePathname, useSearchParams } from 'next/navigation.js';
+import { useSearchParams } from 'next/navigation.js';
 import { useCallback } from 'react';
 
+import { usePathname } from '#/esm/navigation.js';
 import type { Contract } from '#/providers/types/Trending.js';
 
 export function useUpdateContractParams() {

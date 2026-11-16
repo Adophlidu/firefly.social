@@ -3,8 +3,9 @@
 import { cn } from '@dimensiondev/utils/cn';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { usePathname } from 'next/navigation.js';
 import { memo, useCallback, useEffect, useState } from 'react';
+
+import { usePathname } from '#/esm/navigation.js';
 
 type SparkTone = 'pink' | 'blush' | 'purple' | 'indigo' | 'periwinkle';
 
@@ -49,6 +50,7 @@ const SPARKS: readonly SparkSpec[] = [
     { top: '91%', left: '72%', size: 7, cycle: '73s', path: 'c', tone: 'pink' },
 ];
 
+// Also fed window.location.pathname, which keeps a /{locale} prefix the user typed in.
 function isBareChatPathname(pathname: string) {
     return isRoutePathname(stripLocalePathname(pathname), '/chat', true);
 }

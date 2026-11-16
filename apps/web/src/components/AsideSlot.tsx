@@ -1,10 +1,10 @@
 'use client';
 
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { usePathname, useSelectedLayoutSegment } from 'next/navigation.js';
+import { useSelectedLayoutSegment } from 'next/navigation.js';
 import { memo, type ReactNode } from 'react';
 
 import { ProfileRightSidebar } from '#/components/ProfileRightSidebar/ProfileRightSidebar.js';
+import { usePathname } from '#/esm/navigation.js';
 import { resolveSignedOutPromo } from '#/helpers/resolveSignedOutPromo.js';
 
 interface Props {
@@ -21,7 +21,7 @@ interface Props {
  */
 export const AsideSlot = memo(function AsideSlot({ children }: Props) {
     const isOverride = useSelectedLayoutSegment() === '(override)';
-    const loginCard = !!resolveSignedOutPromo(stripLocalePathname(usePathname()))?.loginCard;
+    const loginCard = !!resolveSignedOutPromo(usePathname())?.loginCard;
     return (
         <>
             {children}

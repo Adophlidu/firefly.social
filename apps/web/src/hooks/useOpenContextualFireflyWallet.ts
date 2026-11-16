@@ -1,6 +1,6 @@
-import { usePathname } from 'next/navigation.js';
 import { useCallback } from 'react';
 
+import { usePathname } from '#/esm/navigation.js';
 import {
     getContextualWalletPathForPathname,
     getRegisteredContextualWalletPath,

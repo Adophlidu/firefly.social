@@ -1,10 +1,9 @@
 'use client';
 
 import { GetAppQRCodeCard } from '@dimensiondev/ui/signed-out/GetAppQRCodeCard';
-import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { usePathname } from 'next/navigation.js';
 import { memo } from 'react';
 
+import { usePathname } from '#/esm/navigation.js';
 import { buildDownloadAppLink } from '#/helpers/downloadAppLink.js';
 import { useIsSignedIn } from '#/hooks/useIsSignedIn.js';
 import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
@@ -17,7 +16,7 @@ import { useSignedInSlotState } from '#/hooks/useSignedInSlotState.js';
  */
 export const SignedOutGetAppCard = memo(function SignedOutGetAppCard() {
     const state = useSignedInSlotState(useIsSignedIn());
-    const pathname = stripLocalePathname(usePathname());
+    const pathname = usePathname();
 
     if (state !== 'signed-out') return null;
 
