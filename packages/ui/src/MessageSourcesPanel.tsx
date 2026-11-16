@@ -36,7 +36,8 @@ const SourceFavicon = memo(function SourceFavicon({ hostname }: { hostname: stri
             draggable={false}
             decoding="async"
             referrerPolicy="no-referrer"
-            className="size-4 shrink-0 rounded-sm"
+            // White backing keeps dark transparent favicons visible on the dark theme.
+            className="size-4 shrink-0 rounded-sm bg-white"
             onError={() => setFailed(true)}
         />
     );
