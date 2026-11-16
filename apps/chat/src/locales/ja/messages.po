@@ -259,6 +259,9 @@ msgstr "ステーブルコインの時価総額"
 msgid "Get Tweet"
 msgstr "ツイートを取得"
 
+msgid "Next date"
+msgstr "次の日付"
+
 msgid "Couldn’t load this market"
 msgstr "このマーケットを読み込めませんでした"
 
@@ -998,6 +1001,9 @@ msgstr "コマンドを実行しました"
 
 msgid "Didn't follow instructions"
 msgstr "指示に従っていない"
+
+msgid "Previous date"
+msgstr "前の日付"
 
 msgid "Copy"
 msgstr "コピー"

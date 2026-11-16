@@ -202,6 +202,9 @@ msgstr "穩定幣市值"
 msgid "Get Tweet"
 msgstr "取得推文"
 
+msgid "Next date"
+msgstr "下一個日期"
+
 msgid "Couldn’t load this market"
 msgstr "無法載入此市場"
 
@@ -814,6 +817,9 @@ msgstr "未依說明執行"
 
 msgid "Message requests from new people will show up here."
 msgstr "新朋友的訊息請求會顯示在這裡。"
+
+msgid "Previous date"
+msgstr "上一個日期"
 
 msgid "Copy"
 msgstr "複製"

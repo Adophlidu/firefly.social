@@ -263,6 +263,9 @@ msgstr "Stablecoin Market Cap"
 msgid "Get Tweet"
 msgstr "Get Tweet"
 
+msgid "Next date"
+msgstr "Next date"
+
 msgid "Couldn’t load this market"
 msgstr "Couldn’t load this market"
 
@@ -1005,6 +1008,9 @@ msgstr "Ran command"
 
 msgid "Didn't follow instructions"
 msgstr "Didn't follow instructions"
+
+msgid "Previous date"
+msgstr "Previous date"
 
 msgid "Copy"
 msgstr "Copy"

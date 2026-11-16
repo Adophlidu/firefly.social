@@ -918,6 +918,9 @@ msgstr "Recompensas"
 msgid "Get Tweet"
 msgstr "Obtener tweet"
 
+msgid "Next date"
+msgstr "Fecha siguiente"
+
 msgid "Couldn’t load this market"
 msgstr "No se pudo cargar este mercado"
 
@@ -3820,6 +3823,9 @@ msgstr "No se pudo desmarcar la publicación como favorita."
 
 msgid "No notifications yet"
 msgstr "Aún no hay notificaciones"
+
+msgid "Previous date"
+msgstr "Fecha anterior"
 
 msgid "Channel"
 msgstr "Canal"

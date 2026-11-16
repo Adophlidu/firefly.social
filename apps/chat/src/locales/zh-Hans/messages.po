@@ -259,6 +259,9 @@ msgstr "稳定币市值"
 msgid "Get Tweet"
 msgstr "获取推文"
 
+msgid "Next date"
+msgstr "下一个日期"
+
 msgid "Couldn’t load this market"
 msgstr "无法加载此市场"
 
@@ -998,6 +1001,9 @@ msgstr "已运行命令"
 
 msgid "Didn't follow instructions"
 msgstr "未按说明执行"
+
+msgid "Previous date"
+msgstr "上一个日期"
 
 msgid "Copy"
 msgstr "复制"

@@ -911,6 +911,9 @@ msgstr "報酬"
 msgid "Get Tweet"
 msgstr "ツイートを取得"
 
+msgid "Next date"
+msgstr "次の日付"
+
 msgid "Couldn’t load this market"
 msgstr "このマーケットを読み込めませんでした"
 
@@ -3799,6 +3802,9 @@ msgstr "投稿のブックマーク解除に失敗しました。"
 
 msgid "No notifications yet"
 msgstr "まだ通知はありません"
+
+msgid "Previous date"
+msgstr "前の日付"
 
 msgid "Channel"
 msgstr "チャンネル"

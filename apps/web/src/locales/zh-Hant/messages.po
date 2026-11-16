@@ -911,6 +911,9 @@ msgstr "獎勵"
 msgid "Get Tweet"
 msgstr "取得推文"
 
+msgid "Next date"
+msgstr "下一個日期"
+
 msgid "Couldn’t load this market"
 msgstr "無法載入此市場"
 
@@ -3799,6 +3802,9 @@ msgstr "取消收藏貼文失敗。"
 
 msgid "No notifications yet"
 msgstr "暫無通知"
+
+msgid "Previous date"
+msgstr "上一個日期"
 
 msgid "Channel"
 msgstr "群組"

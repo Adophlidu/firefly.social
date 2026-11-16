@@ -1,12 +1,13 @@
 import type { EventProvider } from '@dimensiondev/ui/calendar/calendarTypes';
 import { queryOptions, useQuery } from '@tanstack/react-query';
-import { addDays, startOfMonth } from 'date-fns';
+import { addDays, startOfMonth, subMonths } from 'date-fns';
 
 import { getAvailableDates } from '#/providers/calendar/getAvailableDates.js';
 
 function availableDatesOptions(type: EventProvider, date: Date, enabled: boolean) {
-    const startTime = startOfMonth(date).getTime();
-    const endTime = addDays(startTime, 45).getTime();
+    // include the previous month so the week strip can step back across a month boundary
+    const startTime = startOfMonth(subMonths(date, 1)).getTime();
+    const endTime = addDays(startOfMonth(date), 45).getTime();
     return queryOptions({
         enabled,
         queryKey: ['available-dates', type, startTime, endTime],

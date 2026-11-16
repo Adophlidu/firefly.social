@@ -264,6 +264,9 @@ msgstr "Capitalización de stablecoins"
 msgid "Get Tweet"
 msgstr "Obtener tweet"
 
+msgid "Next date"
+msgstr "Fecha siguiente"
+
 msgid "Couldn’t load this market"
 msgstr "No se pudo cargar este mercado"
 
@@ -1006,6 +1009,9 @@ msgstr "Ejecutó un comando"
 
 msgid "Didn't follow instructions"
 msgstr "No siguió las instrucciones"
+
+msgid "Previous date"
+msgstr "Fecha anterior"
 
 msgid "Copy"
 msgstr "Copiar"
