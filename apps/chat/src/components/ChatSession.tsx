@@ -1,19 +1,16 @@
 'use client';
 
 import { IS_PRODUCTION } from '@dimensiondev/constants';
-import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
-import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
-import { ClientToolCard, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
+import { RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
 import {
     type ClientToolInvocation,
     composeUserMessageText,
-    splitUserMessageText,
     toUserClientToolInvocation,
 } from '@dimensiondev/ui/userClientTools';
 import { readChatPreferences } from '@dimensiondev/utils/chatPreferences';
@@ -24,10 +21,10 @@ import { openConversationInputs, useEveAgent } from 'eve/react';
 import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { ChatComposer } from '#/components/ChatComposer.js';
 import { ChatConfirmModal } from '#/components/ChatConfirmModal.js';
 import { ChatHeader } from '#/components/ChatHeader.js';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
-import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
 import { ChatUsageLine } from '#/components/ChatUsageLine.js';
 import { MessageList } from '#/components/MessageList.js';
@@ -36,8 +33,7 @@ import { renderSocialProfileClientCard } from '#/components/SocialProfileClientC
 import { StarterPrompts } from '#/components/StarterPrompts.js';
 import { CHAT_BASE_PATH, EVE_HOST } from '#/constants.js';
 import { useAiUsage } from '#/hooks/useAiUsage.js';
-import { useAttachmentUploads } from '#/hooks/useAttachmentUploads.js';
-import { useComposerDraft } from '#/hooks/useComposerDraft.js';
+import { useComposerState } from '#/hooks/useComposerState.js';
 import { useEffectiveSessionId } from '#/hooks/useEffectiveSessionId.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useHostMessage } from '#/hooks/useHostMessage.js';
@@ -47,21 +43,18 @@ import { useSandboxFileCapture } from '#/hooks/useSandboxFileCapture.js';
 import { useSessionMetadata } from '#/hooks/useSessionMetadata.js';
 import { useShareLink } from '#/hooks/useShareLink.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
-import { ApiError, type ChatSessionHistory, clearSession, compactSession, supersedeTurn } from '#/lib/api.js';
+import { type ChatSessionHistory, clearSession, compactSession, supersedeTurn } from '#/lib/api.js';
 import {
-    type ArtifactAttachmentRef,
     parseArtifactAttachmentRef,
     takePendingArtifactAttachment,
     toArtifactAttachmentRef,
 } from '#/lib/artifactHandoff.js';
-import { type Artifact, artifactContentUrl, deleteArtifact, getArtifactBlob } from '#/lib/artifacts.js';
+import type { Artifact } from '#/lib/artifacts.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import {
     buildAttachmentUserContent,
     type ChatAttachmentDraft,
     hasUnfinishedChatAttachment,
-    MAX_CHAT_ATTACHMENTS,
-    prepareChatAttachment,
 } from '#/lib/chatAttachments.js';
 import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
 import { createClearCommandMessage, isClearCommandMessage, localClearCommandMessageId } from '#/lib/clearCommand.js';
@@ -76,7 +69,6 @@ import { clearLeftMidTurn, historyNeedsResume, markLeftMidTurn, wasLeftMidTurn }
 import { buildHistorySnapshot } from '#/lib/historySnapshot.js';
 import {
     isEmbedded,
-    isHostAttachArtifactMessage,
     isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostResetChatMessage,
@@ -95,14 +87,7 @@ import {
 } from '#/lib/iframeBridge.js';
 import { isCommandHiddenInIncognito, PRIVATE_SESSION_HEADER } from '#/lib/incognito.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
-import {
-    type ChatModelId,
-    DEFAULT_CHAT_MODEL_ID,
-    getChatModelOption,
-    getChatModelOptions,
-    parseChatModelId,
-    resolveChatModelIdForTier,
-} from '#/lib/models.js';
+import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, resolveChatModelIdForTier } from '#/lib/models.js';
 import { isAlreadyBlankChat } from '#/lib/newChat.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
 import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.js';
@@ -181,14 +166,6 @@ export function ChatSession({
     const handleRecentArtifacts = useCallback((hasItems: boolean | null) => {
         setHasRecentArtifacts(hasItems);
     }, []);
-    const [value, setValue] = useState('');
-    const [attachments, setAttachments] = useState<ChatAttachmentDraft[]>([]);
-    // The entity card attached from a Firefly detail page, sent as a
-    // firefly-ui comment ahead of the typed text.
-    const [contextCard, setContextCard] = useState<ClientToolInvocation | null>(null);
-    // Text selected in an assistant reply ("Ask Firefly AI"), sent as a quote
-    // ahead of the typed question.
-    const [quote, setQuote] = useState<string | null>(null);
     // The last transport failure, kept apart from `agent.error` so a stale
     // one can be cleared by the next send without touching the hook's state.
     const [streamError, setStreamError] = useState<Error | null>(null);
@@ -209,13 +186,9 @@ export function ChatSession({
         return sessionId ? getStoredModelId(sessionId, undefined, preferred) : preferred;
     });
     const textareaRef = useRef<HTMLTextAreaElement>(null);
-    const attachmentsRef = useRef(attachments);
-    attachmentsRef.current = attachments;
-    const createdUrlsRef = useRef(new Set<string>());
     // Stop (or a settled turn) releases a last-row that stayed `streaming`
     // after the client store went idle, so the composer does not stay locked.
     const [releasedStreamingMessageId, setReleasedStreamingMessageId] = useState<string | null>(null);
-    const { enterToSend, showModelSelector } = useChatPreferences();
     const outgoingRef = useRef(false);
     const selectedModelIdRef = useRef(selectedModelId);
     selectedModelIdRef.current = selectedModelId;
@@ -224,13 +197,6 @@ export function ChatSession({
     useEffect(() => {
         setEmbedded(isEmbedded());
     }, []);
-
-    useEffect(
-        () => () => {
-            for (const url of createdUrlsRef.current) URL.revokeObjectURL(url);
-        },
-        [],
-    );
 
     // Focus the composer on mount (page open / refresh / session switch). The
     // host also pings `focus-composer` after its history drawer finishes
@@ -521,129 +487,31 @@ export function ChatSession({
     const availableCommands = hasMessages
         ? SESSION_COMMANDS.filter((command) => !isIncognito || !isCommandHiddenInIncognito(command.name))
         : [];
-    const selectedModelOption = getChatModelOption(selectedModelId);
-    const modelMenuOptions = getChatModelOptions().map((option) => ({
-        id: option.id,
-        label: option.label,
-        description: option.description,
-        icon: <ChatModelIcon modelId={option.id} className="shrink-0 text-main" />,
-    }));
     // Embedded defers to the host's own drawer (rendered outside the iframe
     // so it can truly slide in from the screen edge — see
     // requestHostOpenHistory's doc comment). A standalone (non-embedded) load
     // has no host to ask, so it keeps this app's own ChatHistoryPanel.
     const openHistory = embedded ? requestHostOpenHistory : () => setIsHistoryOpen(true);
 
+    const composer = useComposerState({
+        sessionId,
+        draftEnabled: !isReadOnly && !isIncognito,
+        isIncognito,
+        textareaRef,
+    });
     const {
-        uploads: attachmentUploads,
-        startUpload: startAttachmentUpload,
-        cancelUpload: cancelAttachmentUpload,
-    } = useAttachmentUploads({
-        isPrivate: isIncognito,
-        onUploaded: (id, uploaded) => {
-            const next = attachmentsRef.current.map((file) => (file.id === id ? { ...file, ...uploaded } : file));
-            attachmentsRef.current = next;
-            setAttachments(next);
-        },
-        onFailed: (error) => {
-            enqueueSnackbar(
-                error instanceof ApiError && error.status === 415
-                    ? t`This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON.`
-                    : t`Could not upload the attached files. Try again.`,
-                { variant: 'error' },
-            );
-        },
-    });
-    // Kept apart from `attachments`, which is written to IndexedDB, bytes included, on every change.
-    const composerAttachments = useMemo(
-        () =>
-            attachments.map((file) => {
-                const upload = attachmentUploads[file.id];
-                return upload ? { ...file, upload } : file;
-            }),
-        [attachments, attachmentUploads],
-    );
-
-    useComposerDraft({
-        draftKey: getComposerDraftKey(sessionId),
-        enabled: !isReadOnly && !isIncognito,
-        textDraft: { text: value, quote, contextCard },
-        attachments,
-        // Something typed or handed over by the host before the restore wins.
-        onRestoreText: (draft) => {
-            if (value || quote || contextCard) return;
-            setValue(draft.text);
-            setQuote(draft.quote);
-            setContextCard(draft.contextCard);
-        },
-        onRestoreAttachments: (files) => {
-            if (attachmentsRef.current.length) {
-                for (const file of files) URL.revokeObjectURL(file.previewUrl);
-
-                return;
-            }
-
-            for (const file of files) createdUrlsRef.current.add(file.previewUrl);
-
-            attachmentsRef.current = files;
-            setAttachments(files);
-            // Left mid-upload last time.
-            for (const file of files) startAttachmentUpload(file);
-        },
-    });
-
-    const handleAddFiles = useCallback(
-        async (incoming: readonly File[]) => {
-            for (const file of incoming) {
-                if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) {
-                    enqueueSnackbar(t`You can attach up to 10 files.`, { variant: 'info' });
-                    break;
-                }
-                const result = await prepareChatAttachment(file);
-                if (!result.ok) {
-                    let message = t`Could not attach that file.`;
-                    if (result.error.kind === 'empty') message = t`That file is empty.`;
-                    else if (result.error.kind === 'too-large') message = t`File is too large. The limit is 25 MB.`;
-                    else if (result.error.kind === 'unsupported') {
-                        message = t`This file type isn't supported. Try an image, PDF, Office file, CSV, Markdown, text or JSON.`;
-                    }
-                    enqueueSnackbar(message, { variant: 'error' });
-                    continue;
-                }
-                createdUrlsRef.current.add(result.draft.previewUrl);
-                const next = [...attachmentsRef.current, result.draft];
-                attachmentsRef.current = next;
-                setAttachments(next);
-                startAttachmentUpload(result.draft);
-            }
-        },
-        [enqueueSnackbar, startAttachmentUpload, t],
-    );
-
-    const handleRemoveAttachment = useCallback(
-        (id: string) => {
-            const next = attachmentsRef.current.filter((attachment) => attachment.id !== id);
-            const removed = attachmentsRef.current.find((attachment) => attachment.id === id);
-            if (removed) {
-                createdUrlsRef.current.delete(removed.previewUrl);
-                URL.revokeObjectURL(removed.previewUrl);
-                cancelAttachmentUpload(id);
-                // Best effort: a file left behind only shows in the library.
-                if (removed.uploadedArtifactId) void deleteArtifact(removed.uploadedArtifactId).catch(() => undefined);
-            }
-            attachmentsRef.current = next;
-            setAttachments(next);
-        },
-        [cancelAttachmentUpload],
-    );
-
-    const handleRetryAttachment = useCallback(
-        (id: string) => {
-            const file = attachmentsRef.current.find((attachment) => attachment.id === id);
-            if (file) startAttachmentUpload(file);
-        },
-        [startAttachmentUpload],
-    );
+        value,
+        setValue,
+        quote,
+        setQuote,
+        contextCard,
+        setContextCard,
+        attachmentsRef,
+        attachArtifact,
+        askSelection,
+        clear: clearComposerDraft,
+        restore: restoreComposerDraft,
+    } = composer;
 
     const dispatchSend = useCallback(
         (text: string, files: readonly ChatAttachmentDraft[]) => {
@@ -679,29 +547,16 @@ export function ChatSession({
                     outgoingRef.current = false;
                     isBusyRef.current = false;
                     setPendingOptimisticUserTurn(null);
-                    const restored = splitUserMessageText(text);
-                    setValue(restored.text);
-                    setContextCard(restored.invocation);
-                    setQuote(restored.quote);
-                    attachmentsRef.current = [...files];
-                    setAttachments([...files]);
+                    restoreComposerDraft(text, files);
                 });
         },
-        [send],
+        [send, restoreComposerDraft],
     );
 
     // Once the agent reports the turn, regenerate no longer needs this latch.
     useEffect(() => {
         if (isSendBlocked) outgoingRef.current = false;
     }, [isSendBlocked]);
-
-    const clearComposerDraft = () => {
-        setValue('');
-        setContextCard(null);
-        setQuote(null);
-        setAttachments([]);
-        attachmentsRef.current = [];
-    };
 
     const isHistoryUnconfirmedRef = useRef(isHistoryUnconfirmed);
     isHistoryUnconfirmedRef.current = isHistoryUnconfirmed;
@@ -758,42 +613,11 @@ export function ChatSession({
             if (prompt) setValue(prompt);
             textareaRef.current?.focus();
         },
-        [dispatchSend, checkUsageOnSend],
+        [dispatchSend, checkUsageOnSend, setContextCard, setValue],
     );
 
-    // A library file handed over from the Artifacts page: attached as-is, never uploaded again.
-    const handleHostArtifact = useCallback(
-        (ref: ArtifactAttachmentRef) => {
-            const artifactUrl = artifactContentUrl(ref.artifactId, ref.version);
-            if (attachmentsRef.current.some((attachment) => attachment.artifactUrl === artifactUrl)) {
-                return Promise.resolve();
-            }
-            return getArtifactBlob({ artifactId: ref.artifactId, latestVersion: ref.version })
-                .then(async (blob) => {
-                    if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) return;
-                    const draft: ChatAttachmentDraft = {
-                        id: crypto.randomUUID(),
-                        filename: ref.filename,
-                        mediaType: ref.mediaType,
-                        previewUrl: URL.createObjectURL(new Blob([blob], { type: ref.mediaType })),
-                        bytes: new Uint8Array(await blob.arrayBuffer()),
-                        size: blob.size,
-                        artifactUrl,
-                    };
-                    createdUrlsRef.current.add(draft.previewUrl);
-                    const next = [...attachmentsRef.current, draft];
-                    attachmentsRef.current = next;
-                    setAttachments(next);
-                    textareaRef.current?.focus();
-                })
-                .catch(() => {
-                    enqueueSnackbar(t`Could not attach that file.`, { variant: 'error' });
-                });
-        },
-        [enqueueSnackbar, t],
-    );
-    const handleHostArtifactRef = useRef(handleHostArtifact);
-    handleHostArtifactRef.current = handleHostArtifact;
+    const handleHostArtifactRef = useRef(attachArtifact);
+    handleHostArtifactRef.current = attachArtifact;
     const handleAskRecentArtifact = useCallback((artifact: Artifact) => {
         return handleHostArtifactRef.current(toArtifactAttachmentRef(artifact));
     }, []);
@@ -815,7 +639,7 @@ export function ChatSession({
             const artifact = parseArtifactAttachmentRef(data.artifact);
             if (artifact) {
                 hostComposeConsumedRef.current = true;
-                void handleHostArtifact(artifact);
+                void attachArtifact(artifact);
                 return;
             }
             const card = toUserClientToolInvocation(data.tool);
@@ -830,17 +654,6 @@ export function ChatSession({
         hostComposeConsumedRef.current = false;
         requestHostComposeReady();
     }, [acceptsHostCompose]);
-
-    // The host's file picker over this thread: the pick lands in the composer like a file from disk.
-    useHostMessage(isHostAttachArtifactMessage, (data) => {
-        const artifact = parseArtifactAttachmentRef(data.artifact);
-        if (!artifact) return;
-        if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) {
-            enqueueSnackbar(t`You can attach up to 10 files.`, { variant: 'error' });
-            return;
-        }
-        void handleHostArtifact(artifact);
-    });
 
     const handleRespond = useCallback(
         (response: { requestId: string; optionId?: string; text?: string }) => {
@@ -897,17 +710,6 @@ export function ChatSession({
         setReloadQueued(false);
         handleReloadMessage();
     }, [handleReloadMessage, isSendBlocked, isHistoryUnconfirmed, reloadQueued]);
-
-    const handleAskSelection = useCallback((text: string) => {
-        setQuote(text);
-        // Focus once the quote has rendered, with the caret after any draft.
-        requestAnimationFrame(() => {
-            const textarea = textareaRef.current;
-            if (!textarea) return;
-            textarea.focus();
-            textarea.setSelectionRange(textarea.value.length, textarea.value.length);
-        });
-    }, []);
 
     const handleSendFollowup = useCallback(
         (text: string) => {
@@ -1037,50 +839,21 @@ export function ChatSession({
 
     const openRedeem = useCallback(() => requestHostOpenSettings('redeem'), []);
 
-    const composer = (
-        <ChatInput
-            className="max-w-2xl"
+    const composerInput = (
+        <ChatComposer
             textareaRef={textareaRef}
-            autoFocus
-            filled={hasMessages}
-            dashed={isIncognito}
-            placeholder={hasMessages && !quote ? t`Ask anything, or type / for commands` : undefined}
-            value={value}
-            onChange={setValue}
+            composer={composer}
+            hasMessages={hasMessages}
+            isIncognito={isIncognito}
             disabled={quotaBlock !== null}
-            attachments={composerAttachments}
-            onRemoveAttachment={handleRemoveAttachment}
-            onRetryAttachment={handleRetryAttachment}
-            onAddFiles={handleAddFiles}
-            attachDisabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
             isBusy={isBusy}
-            sendDisabled={isSendLocked || hasUnfinishedChatAttachment(attachments)}
+            isSendLocked={isSendLocked}
             onSend={handleSend}
-            sendShortcut={enterToSend ? 'enter' : 'mod-enter'}
             onStop={handleStop}
             commands={availableCommands}
             onSelectCommand={handleSelectCommand}
-            modelSelector={
-                !IS_PRODUCTION && showModelSelector
-                    ? {
-                          options: modelMenuOptions,
-                          selectedId: selectedModelId,
-                          selectedLabel: selectedModelOption.label,
-                          onSelect: (id) => {
-                              const parsed = parseChatModelId(id);
-                              if (parsed) handleSelectModel(parsed);
-                          },
-                      }
-                    : undefined
-            }
-            contextCard={
-                contextCard ? (
-                    <ClientToolCard name={contextCard.name} payload={contextCard.payload} compact />
-                ) : undefined
-            }
-            onRemoveContextCard={() => setContextCard(null)}
-            quote={quote}
-            onRemoveQuote={() => setQuote(null)}
+            selectedModelId={selectedModelId}
+            onSelectModel={handleSelectModel}
         />
     );
 
@@ -1154,7 +927,7 @@ export function ChatSession({
                         sessionId={effectiveSessionId}
                         onSendFollowup={isReadOnly || quotaBlock || !isLatestReplyLive ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}
-                        onAskSelection={isReadOnly ? undefined : handleAskSelection}
+                        onAskSelection={isReadOnly ? undefined : askSelection}
                         onPreviewFile={embedded ? requestHostOpenFilePreview : undefined}
                         // Over quota, regenerate and question/approval answers would start a stream.
                         readOnly={isTelegram || quotaBlock !== null}
@@ -1216,7 +989,7 @@ export function ChatSession({
                                 )}
                             </ChatReadOnlyTip>
                         ) : (
-                            composer
+                            composerInput
                         )}
                         {hasMessages ? null : isIncognito ? (
                             (quotaNotice ?? (
