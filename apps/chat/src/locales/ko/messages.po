@@ -1368,6 +1368,11 @@ msgstr "Firefly {chain} 지갑으로 이 메시지에 서명할까요?"
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (테스트넷 — 실제 가치 없음)"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7BShow+%23+post%7D+other+%7BShow+%23+posts%7D%7D&pluralize_on=count
+msgid "Show # post"
+msgid_plural "Show # posts"
+msgstr[0] "게시물 #개 보기"
+
 msgid "Created {name}"
 msgstr "{name}을(를) 생성함"
 

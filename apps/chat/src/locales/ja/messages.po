@@ -1368,6 +1368,11 @@ msgstr "Firefly の {chain} ウォレットでこのメッセージに署名し�
 msgid "{0} (testnet — no real value)"
 msgstr "{0}（テストネット — 実価値なし）"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7BShow+%23+post%7D+other+%7BShow+%23+posts%7D%7D&pluralize_on=count
+msgid "Show # post"
+msgid_plural "Show # posts"
+msgstr[0] "# 件の投稿を表示"
+
 msgid "Created {name}"
 msgstr "{name} を作成しました"
 

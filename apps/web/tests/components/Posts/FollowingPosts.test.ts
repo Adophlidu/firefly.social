@@ -65,6 +65,7 @@ vi.mock('#/hooks/useCurrentProfile.js', () => ({ useCurrentProfilesAll: () => st
 vi.mock('#/hooks/useHomeFeedParams.js', () => ({
     useHomePostSourceParams: () => ({ sources: state.requestedSources }),
 }));
+vi.mock('#/hooks/usePostNewItems.js', () => ({ usePostNewItems: () => ({ count: 0, onShow: vi.fn() }) }));
 vi.mock('#/hooks/usePersistHydrated.js', () => ({
     usePersistHydrated: (store: { key: string }) => state.hydration[store.key],
 }));

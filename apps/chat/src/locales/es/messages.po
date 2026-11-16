@@ -1379,6 +1379,13 @@ msgstr "¿Firmar este mensaje con tu cartera Firefly de {chain}?"
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (testnet — sin valor real)"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7BShow+%23+post%7D+other+%7BShow+%23+posts%7D%7D&pluralize_on=count
+msgid "Show # post"
+msgid_plural "Show # posts"
+msgstr[0] "Mostrar # publicación"
+msgstr[1] "Mostrar # publicaciones"
+msgstr[2] "Mostrar # publicaciones"
+
 msgid "Created {name}"
 msgstr "Se creó {name}"
 

@@ -54,6 +54,7 @@ vi.mock('#/helpers/resolveSocialMediaProvider.js', () => ({
     resolveSocialMediaProvider: () => ({ discoverPosts }),
 }));
 vi.mock('#/hooks/useHomeFeedInitialData.js', () => ({ useHomeFeedInitialData }));
+vi.mock('#/hooks/usePostNewItems.js', () => ({ usePostNewItems: () => ({ count: 0, onShow: vi.fn() }) }));
 vi.mock('#/hooks/useRefreshDiscoverPostSources.js', () => ({
     useDiscoverPostViewerState: () => viewerState,
     useRefreshDiscoverPostSources: () => ({

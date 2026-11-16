@@ -1,6 +1,7 @@
 import type { CatalogCategory } from '#/catalog/types.js';
 import { GridListInPageDemo } from '#/components/catalog/foundation/lists/GridListInPageDemo.js';
 import { ListInPageDemo } from '#/components/catalog/foundation/lists/ListInPageDemo.js';
+import { NewItemsBarDemo } from '#/components/catalog/foundation/lists/NewItemsBarDemo.js';
 import { VirtualGridListDemo } from '#/components/catalog/foundation/lists/VirtualGridListDemo.js';
 import { VirtualListDemo } from '#/components/catalog/foundation/lists/VirtualListDemo.js';
 import { VirtualListFooterDemo } from '#/components/catalog/foundation/lists/VirtualListFooterDemo.js';
@@ -82,6 +83,28 @@ export const listsCategory: CatalogCategory = {
   noResultsMessage="No results."
   restoreStateFrom={cachedSnapshot}
   onScrollStateSnapshot={(snapshot) => saveSnapshot(snapshot)}
+  VirtualListProps={{ itemContent: (i, item) => <Row item={item} /> }}
+/>`,
+                },
+            ],
+        },
+        {
+            slug: 'new-items-bar',
+            title: 'New Items Bar',
+            description:
+                'Live @dimensiondev/ui/NewItemsBar — the full-width "Show N posts" row. Lists get it through ListInPage\'s newItems prop, which puts it at the top of the list and, on click, swaps in the new items and scrolls the list top back under the sticky header (newItemsOffsetClassName sets --list-header-offset). useNewListItems from @dimensiondev/hooks polls the list\'s head page and returns the items to show.',
+            examples: [
+                {
+                    render: <NewItemsBarDemo />,
+                    usage: `import { useNewListItems } from '@dimensiondev/hooks/useNewListItems';
+import { ListInPage } from '@dimensiondev/ui/ListInPage';
+
+const { items, apply } = useNewListItems({ queryKey, select, current: queryResult.data, getKey });
+
+<ListInPage
+  queryResult={queryResult}
+  newItems={{ count: items.length, onShow: apply }}
+  newItemsOffsetClassName="[--list-header-offset:60px]"
   VirtualListProps={{ itemContent: (i, item) => <Row item={item} /> }}
 />`,
                 },

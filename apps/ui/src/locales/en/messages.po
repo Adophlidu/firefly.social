@@ -938,6 +938,12 @@ msgstr "Sign this message with your Firefly {chain} wallet?"
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (testnet — no real value)"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7BShow+%23+post%7D+other+%7BShow+%23+posts%7D%7D&pluralize_on=count
+msgid "Show # post"
+msgid_plural "Show # posts"
+msgstr[0] "Show # post"
+msgstr[1] "Show # posts"
+
 msgid "Created {name}"
 msgstr "Created {name}"
 

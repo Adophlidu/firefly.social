@@ -4981,6 +4981,11 @@ msgstr "{0}（測試網 — 無實際價值）"
 msgid "App Store"
 msgstr "App Store"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7BShow+%23+post%7D+other+%7BShow+%23+posts%7D%7D&pluralize_on=count
+msgid "Show # post"
+msgid_plural "Show # posts"
+msgstr[0] "顯示 # 則貼文"
+
 msgid "Created {name}"
 msgstr "已建立 {name}"
 
@@ -7695,7 +7700,7 @@ msgid "If you have multiple Firefly accounts created with different social login
 msgstr "如果你使用不同的社交帳號建立了多個 Firefly 帳戶，刪除此帳戶可以幫助你整合所有社交帳戶。但如果你仍想存取綁定至另一個社交帳號的 Firefly 錢包，建議你切換帳戶，而不是刪除帳戶。"
 
 msgid "Like"
-msgstr "喜歡"
+msgstr "讚"
 
 msgid "Scan from another device"
 msgstr "從其他裝置掃碼"

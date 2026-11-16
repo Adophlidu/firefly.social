@@ -1084,6 +1084,11 @@ msgstr "使用你的 Firefly {chain} 钱包签署此消息？"
 msgid "{0} (testnet — no real value)"
 msgstr "{0}（测试网 — 无实际价值）"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7BShow+%23+post%7D+other+%7BShow+%23+posts%7D%7D&pluralize_on=count
+msgid "Show # post"
+msgid_plural "Show # posts"
+msgstr[0] "显示 # 条帖子"
+
 msgid "Created {name}"
 msgstr "已创建 {name}"
 

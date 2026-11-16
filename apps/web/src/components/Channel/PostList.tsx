@@ -3,8 +3,9 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
-import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { type InfiniteData, useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useCallback } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { OrbTimelineCell } from '#/components/Posts/OrbTimelineCell.js';
@@ -12,6 +13,7 @@ import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.
 import { isLpt1Post } from '#/helpers/lpt1.js';
 import { mergeThreadPosts } from '#/helpers/mergeThreadPosts.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { usePostNewItems } from '#/hooks/usePostNewItems.js';
 import type { Channel, Post } from '#/providers/types/SocialMedia.js';
 
 interface PostListProps {
@@ -21,8 +23,18 @@ interface PostListProps {
 
 export function PostList({ channel, source }: PostListProps) {
     const channelId = channel.id;
+    const queryKey = ['posts', source, 'posts-of', channelId];
+    const select = useCallback(
+        (data: InfiniteData<Pageable<Post, PageIndicator>>) =>
+            mergeThreadPosts(
+                source,
+                // The timeline api will not return a blocked status for the channel.
+                data.pages.flatMap((x) => x.data).map((x) => ({ ...x, channel })),
+            ),
+        [source, channel],
+    );
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['posts', source, 'posts-of', channelId],
+        queryKey,
         queryFn: async ({ pageParam }) => {
             const id = source === Source.Lens ? channel.feedId : channelId;
             if (!id) return createPageable<Post>(EMPTY_LIST, createIndicator());
@@ -34,13 +46,10 @@ export function PostList({ channel, source }: PostListProps) {
         },
         initialPageParam: '',
         getNextPageParam: (lastPage) => lastPage.nextIndicator?.id,
-        select: (data) =>
-            mergeThreadPosts(
-                source,
-                // The timeline api will not return a blocked status for the channel.
-                data.pages.flatMap((x) => x.data).map((x) => ({ ...x, channel })),
-            ),
+        select,
     });
+
+    const newItems = usePostNewItems({ queryKey, select, current: queryResult.data });
 
     const listKey = `${ScrollListKey.Channel}:${channelId}`;
 
@@ -49,6 +58,9 @@ export function PostList({ channel, source }: PostListProps) {
             source={source}
             key={source}
             queryResult={queryResult}
+            newItems={newItems}
+            // The club title bar (60px); on phones the 48px tab row is pinned under it, below the app header.
+            newItemsOffsetClassName="[--list-header-offset:calc(var(--mobile-header-offset,54px)+108px)] md:[--list-header-offset:60px]"
             VirtualListProps={{
                 listKey,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,

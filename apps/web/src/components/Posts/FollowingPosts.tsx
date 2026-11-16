@@ -1,9 +1,10 @@
 'use client';
 
-import { AsyncStatus, HomeTab, PostType, ScrollListKey, type SocialDiscoverSource, Source } from '@dimensiondev/enums';
+import { AsyncStatus, HomeTab, ScrollListKey, type SocialDiscoverSource, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
-import { createIndicator } from '@dimensiondev/utils/pageable';
+import { createIndicator, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
+import type { InfiniteData } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 import { memo } from 'react';
 
@@ -11,9 +12,11 @@ import { FollowingEmptyGuide } from '#/components/FollowingEmptyGuide/FollowingE
 import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
+import { HOME_TIMELINE_HEADER_OFFSET_CLASS } from '#/components/Posts/homeTimelineHeaderOffset.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
 import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
+import { getPostDedupeKey } from '#/helpers/getPostDedupeKey.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
 import { mergeThreadPostsWithoutSource } from '#/helpers/mergeThreadPosts.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
@@ -21,9 +24,10 @@ import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useHomePostSourceParams } from '#/hooks/useHomeFeedParams.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
+import { usePostNewItems } from '#/hooks/usePostNewItems.js';
 import { useSocialDiscoverSourcesWithWhitelist } from '#/hooks/useSocialDiscoverSourcesWithWhitelist.js';
 import type { Session } from '#/providers/types/Session.js';
-import type { Profile } from '#/providers/types/SocialMedia.js';
+import type { Post, Profile } from '#/providers/types/SocialMedia.js';
 import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';
 import { useFarcasterProfileStore } from '#/store/useProfileStore/useFarcasterProfileStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
@@ -37,6 +41,13 @@ interface FollowingPostsTimelineProps {
     sources: SocialDiscoverSource[];
 }
 
+function selectFollowingPosts(data: InfiniteData<Pageable<Post, PageIndicator>>) {
+    const posts = data.pages.flatMap((page) =>
+        page.data.concat().sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0)),
+    );
+    return mergeThreadPostsWithoutSource(uniqBy(posts, getPostDedupeKey));
+}
+
 function sourceRequiresFirefly(source: SocialDiscoverSource) {
     return source === Source.Farcaster || source === Source.Twitter;
 }
@@ -47,8 +58,9 @@ const FollowingPostsTimeline = memo(function FollowingPostsTimeline({
     sessions,
     sources,
 }: FollowingPostsTimelineProps) {
+    const queryKey = followingQueryKeys.posts(scope, sources);
     const queryResult = useMultiInfiniteQueryPageable(
-        followingQueryKeys.posts(scope, sources),
+        queryKey,
         sources.map((source) => ({
             key: source,
             // Lens has been flaky/slow lately; drop it after 3s when another source can
@@ -73,16 +85,7 @@ const FollowingPostsTimeline = memo(function FollowingPostsTimeline({
                 return provider.discoverPostsById(profile.profileId, pageParam ? indicator : undefined, signal);
             },
         })),
-        (data) => {
-            const posts = data.pages.flatMap((page) =>
-                page.data.concat().sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0)),
-            );
-            const uniqPosts = uniqBy(posts, (post) => {
-                if (post.mirrors?.length || post.type === PostType.Mirror) return `${post.postId}:mirror`;
-                return post.postId;
-            });
-            return mergeThreadPostsWithoutSource(uniqPosts);
-        },
+        selectFollowingPosts,
         {
             gcTime: 10 * 60 * 1000,
             staleTime: 5 * 60 * 1000,
@@ -90,11 +93,15 @@ const FollowingPostsTimeline = memo(function FollowingPostsTimeline({
         },
     );
 
+    const newItems = usePostNewItems({ queryKey, select: selectFollowingPosts, current: queryResult.data });
+
     return (
         <ListInPage
             source={Source.Posts}
             key={Source.Posts}
             queryResult={queryResult}
+            newItems={newItems}
+            newItemsOffsetClassName={HOME_TIMELINE_HEADER_OFFSET_CLASS}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Following}:${Source.Posts}:${scope}`,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,

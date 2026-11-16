@@ -1,25 +1,28 @@
 'use client';
 
-import {
-    PostType,
-    ScrollListKey,
-    type SocialDiscoverSource,
-    type SocialSource,
-    type Source,
-} from '@dimensiondev/enums';
+import { ScrollListKey, type SocialDiscoverSource, type SocialSource, type Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
-import { createIndicator, INITIAL_PAGEABLE_PARAM } from '@dimensiondev/utils/pageable';
+import {
+    createIndicator,
+    INITIAL_PAGEABLE_PARAM,
+    type Pageable,
+    type PageIndicator,
+} from '@dimensiondev/utils/pageable';
+import type { InfiniteData } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 import { memo, useMemo } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
+import { HOME_TIMELINE_HEADER_OFFSET_CLASS } from '#/components/Posts/homeTimelineHeaderOffset.js';
 import { StaticListInPage } from '#/components/StaticListInPage.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
 import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
 import type { DiscoverFeedInitialData } from '#/helpers/buildDiscoverFeedInitialData.js';
+import { getPostDedupeKey } from '#/helpers/getPostDedupeKey.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useHomeFeedInitialData } from '#/hooks/useHomeFeedInitialData.js';
+import { usePostNewItems } from '#/hooks/usePostNewItems.js';
 import { useDiscoverPostViewerState, useRefreshDiscoverPostSources } from '#/hooks/useRefreshDiscoverPostSources.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { HomeFeedSeed } from '#/types/HomeFeedSeed.js';
@@ -28,6 +31,13 @@ interface DiscoverPostListProps {
     source: SocialSource | Source.Posts;
     initialFeedSeed: HomeFeedSeed<DiscoverFeedInitialData | undefined>;
     sources: SocialDiscoverSource[];
+}
+
+function selectDiscoverPosts(data: InfiniteData<Pageable<Post, PageIndicator>>) {
+    const posts = data.pages.flatMap((page) =>
+        page.data.concat().sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0)),
+    );
+    return uniqBy(posts, getPostDedupeKey);
 }
 
 export function DiscoverPostListFallback({ source, initialFeedSeed, sources }: DiscoverPostListProps) {
@@ -92,15 +102,7 @@ export const DiscoverPostList = memo<DiscoverPostListProps>(function DiscoverPos
                 );
             },
         })),
-        (data) => {
-            const posts = data.pages.flatMap((page) =>
-                page.data.concat().sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0)),
-            );
-            return uniqBy(posts, (post) => {
-                if (post.mirrors?.length || post.type === PostType.Mirror) return `${post.postId}:mirror`;
-                return post.postId;
-            });
-        },
+        selectDiscoverPosts,
         {
             gcTime: 10 * 60 * 1000,
             ...initialData,
@@ -117,6 +119,13 @@ export const DiscoverPostList = memo<DiscoverPostListProps>(function DiscoverPos
 
     const visibleQueryResult = viewerRefresh.isRefreshing ? { ...queryResult, hasNextPage: false } : queryResult;
 
+    const newItems = usePostNewItems({
+        queryKey,
+        select: selectDiscoverPosts,
+        current: queryResult.data,
+        enabled: !viewerRefresh.isRefreshing,
+    });
+
     const listKey = `${ScrollListKey.Discover}:${source}:${sourcesKey}`;
 
     return (
@@ -124,6 +133,8 @@ export const DiscoverPostList = memo<DiscoverPostListProps>(function DiscoverPos
             source={source}
             key={listKey}
             queryResult={visibleQueryResult}
+            newItems={newItems}
+            newItemsOffsetClassName={HOME_TIMELINE_HEADER_OFFSET_CLASS}
             VirtualListProps={{
                 listKey,
                 initialItemCount: Math.min(queryResult.data.length, SSR_LIST_LIMIT),

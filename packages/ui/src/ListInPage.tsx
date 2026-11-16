@@ -7,6 +7,7 @@ import { useCallback, useMemo, useRef } from 'react';
 import type { Components, StateSnapshot, VirtuosoHandle } from 'react-virtuoso';
 
 import { Loading } from '#/Loading.js';
+import { NewItemsBar } from '#/NewItemsBar.js';
 import { NoResultsFallback, type NoResultsFallbackProps } from '#/NoResultsFallback.js';
 import { VirtualList, type VirtualListProps } from '#/VirtualList.js';
 import { VirtualListFooter } from '#/VirtualListFooter.js';
@@ -17,6 +18,12 @@ export interface InfiniteQueryResultLike<T> {
     fetchNextPage: () => Promise<unknown>;
     isFetchingNextPage: boolean;
     isFetching: boolean;
+}
+
+export interface ListNewItems {
+    count: number;
+    /** Puts the new items into the list; the list then scrolls back to its top. */
+    onShow: () => void;
 }
 
 export interface ListInPageProps<T = unknown, C = unknown> {
@@ -36,6 +43,13 @@ export interface ListInPageProps<T = unknown, C = unknown> {
     restoreStateFrom?: StateSnapshot;
     /** Called with a scroll-position snapshot once the list stops scrolling, for the caller to persist. */
     onScrollStateSnapshot?: (snapshot: StateSnapshot) => void;
+    /** Shows a "Show N posts" bar at the top of the list while `count` > 0. */
+    newItems?: ListNewItems;
+    /**
+     * Sets `--list-header-offset` to the height of the sticky header above the list, so tapping the bar scrolls
+     * the list top to just below it, e.g. `[--list-header-offset:calc(var(--mobile-header-offset,54px)+60px)] md:[--list-header-offset:60px]`.
+     */
+    newItemsOffsetClassName?: string;
 }
 
 export function ListInPage<T = unknown, C = unknown>({
@@ -49,9 +63,19 @@ export function ListInPage<T = unknown, C = unknown>({
     className,
     restoreStateFrom,
     onScrollStateSnapshot,
+    newItems,
+    newItemsOffsetClassName,
 }: ListInPageProps<T, C>) {
     const itemsRenderedRef = useRef(false);
     const virtuoso = useRef<VirtuosoHandle>(null);
+    const topAnchorRef = useRef<HTMLDivElement>(null);
+
+    const onShowNewItems = newItems?.onShow;
+    const showNewItems = useCallback(() => {
+        onShowNewItems?.();
+        // Wait for the new data to render, then bring the list top back under the header.
+        requestAnimationFrame(() => topAnchorRef.current?.scrollIntoView({ block: 'start' }));
+    }, [onShowNewItems]);
 
     const { data, hasNextPage, fetchNextPage, isFetchingNextPage, isFetching } = queryResult;
 
@@ -117,23 +141,34 @@ export function ListInPage<T = unknown, C = unknown>({
         );
     }
 
+    // Fixed slots in one fragment, so the bar appearing never remounts the list.
     return (
-        <List
-            useWindowScroll
-            data={data}
-            endReached={onEndReached}
-            itemSize={(el: HTMLElement) => {
-                if (!itemsRenderedRef.current) itemsRenderedRef.current = true;
-                return el.getBoundingClientRect().height;
-            }}
-            {...(VirtualListProps as VirtualListProps<T, C>)}
-            key={VirtualListProps?.listKey}
-            context={Context as C}
-            components={Components}
-            className={cn('max-md:no-scrollbar', className)}
-            isScrolling={isScrolling}
-            restoreStateFrom={restoreStateFrom}
-            virtuosoRef={virtuoso}
-        />
+        <>
+            {newItems ? (
+                <div
+                    ref={topAnchorRef}
+                    aria-hidden
+                    className={cn('scroll-mt-[var(--list-header-offset,0px)]', newItemsOffsetClassName)}
+                />
+            ) : null}
+            {newItems && newItems.count > 0 ? <NewItemsBar count={newItems.count} onClick={showNewItems} /> : null}
+            <List
+                useWindowScroll
+                data={data}
+                endReached={onEndReached}
+                itemSize={(el: HTMLElement) => {
+                    if (!itemsRenderedRef.current) itemsRenderedRef.current = true;
+                    return el.getBoundingClientRect().height;
+                }}
+                {...(VirtualListProps as VirtualListProps<T, C>)}
+                key={VirtualListProps?.listKey}
+                context={Context as C}
+                components={Components}
+                className={cn('max-md:no-scrollbar', className)}
+                isScrolling={isScrolling}
+                restoreStateFrom={restoreStateFrom}
+                virtuosoRef={virtuoso}
+            />
+        </>
     );
 }
