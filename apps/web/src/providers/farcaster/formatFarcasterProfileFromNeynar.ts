@@ -12,7 +12,7 @@ export function formatFarcasterProfileFromNeynar(user: NeynarProfile): Profile {
         fullHandle: user.username,
         profileId: user.fid.toString(),
         handle: user.username,
-        displayName: user.display_name,
+        displayName: user.display_name ?? '',
         pfp: user.pfp_url,
         bio: user.profile.bio.text,
         bioContext: {

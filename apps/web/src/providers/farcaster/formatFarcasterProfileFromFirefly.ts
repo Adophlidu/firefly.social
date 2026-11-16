@@ -24,10 +24,10 @@ export function parseFarcasterBioContext(bio: string) {
 export function formatFarcasterProfileFromFirefly(user: User): Profile {
     return {
         ...createDummyProfile(Source.Farcaster),
-        fullHandle: user.username || user.display_name,
+        fullHandle: user.username || user.display_name || '',
         profileId: user.fid.toString(),
         handle: user.username,
-        displayName: user.display_name,
+        displayName: user.display_name ?? '',
         pfp: user.pfp,
         bio: user.bio,
         bioContext: parseFarcasterBioContext(user.bio ?? ''),
@@ -46,10 +46,10 @@ export function formatFarcasterProfileFromFirefly(user: User): Profile {
 export function formatFarcasterProfileFromFireflyCache(user: FarcasterProfile): Profile {
     return {
         ...createDummyProfile(Source.Farcaster),
-        fullHandle: user.username || user.display_name,
+        fullHandle: user.username || user.display_name || '',
         profileId: user.fid.toString(),
         handle: user.username,
-        displayName: user.display_name,
+        displayName: user.display_name ?? '',
         pfp: user.avatar.url,
         bio: user.bio,
         bioContext: parseFarcasterBioContext(user.bio ?? ''),

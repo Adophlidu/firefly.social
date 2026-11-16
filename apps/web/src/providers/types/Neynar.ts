@@ -29,7 +29,8 @@ export interface Profile {
     fid: number;
     custody_address: string;
     username: string;
-    display_name: string;
+    /** null for Farcaster accounts that never set a display name */
+    display_name: string | null;
     pfp_url: string;
     profile: {
         bio: {

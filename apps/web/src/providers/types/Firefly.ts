@@ -104,7 +104,8 @@ export interface Cast {
 export interface User {
     pfp: string;
     username: string;
-    display_name: string;
+    /** null for Farcaster accounts that never set a display name */
+    display_name: string | null;
     bio?: string;
     following: number;
     followers: number;
@@ -650,7 +651,8 @@ export type MuteAllResponse = Response<Relationship[]>;
 
 export interface FarcasterSuggestedFollowUser {
     pfp: string;
-    display_name: string;
+    /** null for Farcaster accounts that never set a display name */
+    display_name: string | null;
     bio: string;
     username: string;
     following: number;

@@ -13,7 +13,7 @@ export function formatFarcasterProfileFromSuggestedFollow(user: FarcasterSuggest
         fullHandle: user.username,
         profileId: `${user.fid}`,
         handle: user.username,
-        displayName: user.display_name,
+        displayName: user.display_name ?? '',
         pfp: user.pfp,
         bio: user.bio,
         bioContext: parseFarcasterBioContext(user.bio),
