@@ -156,7 +156,7 @@ export function Tabs<T = string>(props: TabsProps<T>) {
     }, [onChange, value, variant]);
     const variantClassName = (
         {
-            solid: 'space-x-0 bg-bg p-1 rounded-full min-w-0',
+            solid: 'gap-1 bg-bg p-1 rounded-full min-w-0',
             subtle: 'space-x-2 py-1.6',
             filled: 'gap-1.5',
         } satisfies Record<Variant, string>
