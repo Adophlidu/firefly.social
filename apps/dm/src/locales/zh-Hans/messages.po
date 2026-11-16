@@ -276,6 +276,9 @@ msgstr "向 {1} 发送 {0} {symbol}"
 msgid "Copied"
 msgstr "已复制"
 
+msgid "Scroll right"
+msgstr "向右滚动"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "使用你的 Firefly 钱包签署此结构化数据？"
 
@@ -738,6 +741,9 @@ msgstr "用户名长度至少需要 {extra} 个字符"
 
 msgid "Received"
 msgstr "收到"
+
+msgid "Scroll left"
+msgstr "向左滚动"
 
 msgid "Web Fetch"
 msgstr "抓取网页"

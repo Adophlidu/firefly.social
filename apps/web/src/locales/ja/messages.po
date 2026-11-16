@@ -1244,6 +1244,9 @@ msgstr "Firefly アカウントからログアウトしますか？"
 msgid "Copied"
 msgstr "コピーしました"
 
+msgid "Scroll right"
+msgstr "右にスクロール"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Firefly ウォレットでこの構造化データに署名しますか？"
 
@@ -3418,6 +3421,9 @@ msgstr "キャンセル予定。"
 
 msgid "Received"
 msgstr "受信済み"
+
+msgid "Scroll left"
+msgstr "左にスクロール"
 
 msgid "Web Fetch"
 msgstr "ページを取得"

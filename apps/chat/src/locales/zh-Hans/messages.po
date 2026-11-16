@@ -351,6 +351,9 @@ msgstr "稳定币市场走势"
 msgid "Copied"
 msgstr "已复制"
 
+msgid "Scroll right"
+msgstr "向右滚动"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "使用你的 Firefly 钱包签署此结构化数据？"
 
@@ -891,6 +894,9 @@ msgstr "看看 Polymarket 上关于 2028 美国大选的市场。"
 
 msgid "User Name should be at least {extra} characters"
 msgstr "用户名长度至少需要 {extra} 个字符"
+
+msgid "Scroll left"
+msgstr "向左滚动"
 
 msgid "Web Fetch"
 msgstr "抓取网页"

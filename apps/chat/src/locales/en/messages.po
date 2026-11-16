@@ -355,6 +355,9 @@ msgstr "Stablecoin market trend"
 msgid "Copied"
 msgstr "Copied"
 
+msgid "Scroll right"
+msgstr "Scroll right"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Sign this structured data with your Firefly wallet?"
 
@@ -896,6 +899,9 @@ msgstr "Show me Polymarket markets about the 2028 US presidential election."
 
 msgid "User Name should be at least {extra} characters"
 msgstr "User Name should be at least {extra} characters"
+
+msgid "Scroll left"
+msgstr "Scroll left"
 
 msgid "Web Fetch"
 msgstr "Web Fetch"

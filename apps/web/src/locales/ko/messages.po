@@ -1244,6 +1244,9 @@ msgstr "Firefly 계정에서 로그아웃하시겠습니까?"
 msgid "Copied"
 msgstr "복사됨"
 
+msgid "Scroll right"
+msgstr "오른쪽으로 스크롤"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Firefly 지갑으로 이 구조화된 데이터에 서명할까요?"
 
@@ -3418,6 +3421,9 @@ msgstr "예약된 취소."
 
 msgid "Received"
 msgstr "수신됨"
+
+msgid "Scroll left"
+msgstr "왼쪽으로 스크롤"
 
 msgid "Web Fetch"
 msgstr "웹 페이지 가져오기"

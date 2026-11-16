@@ -276,6 +276,9 @@ msgstr "{1} に {0} {symbol} を送信"
 msgid "Copied"
 msgstr "コピーしました"
 
+msgid "Scroll right"
+msgstr "右にスクロール"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Firefly ウォレットでこの構造化データに署名しますか？"
 
@@ -738,6 +741,9 @@ msgstr "ユーザー名は {extra} 文字以上にしてください"
 
 msgid "Received"
 msgstr "受信済み"
+
+msgid "Scroll left"
+msgstr "左にスクロール"
 
 msgid "Web Fetch"
 msgstr "ページを取得"

@@ -1253,6 +1253,9 @@ msgstr "¿Confirmar cerrar sesión en tu cuenta de Firefly?"
 msgid "Copied"
 msgstr "Copiado"
 
+msgid "Scroll right"
+msgstr "Desplazar a la derecha"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "¿Firmar estos datos estructurados con tu cartera Firefly?"
 
@@ -3435,6 +3438,9 @@ msgstr "Cancelación programada."
 
 msgid "Received"
 msgstr "Recibido"
+
+msgid "Scroll left"
+msgstr "Desplazar a la izquierda"
 
 msgid "Web Fetch"
 msgstr "Obtener página"

@@ -351,6 +351,9 @@ msgstr "스테이블코인 시장 추이"
 msgid "Copied"
 msgstr "복사됨"
 
+msgid "Scroll right"
+msgstr "오른쪽으로 스크롤"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Firefly 지갑으로 이 구조화된 데이터에 서명할까요?"
 
@@ -891,6 +894,9 @@ msgstr "2028 미국 대선에 관한 Polymarket 마켓을 보여 주세요."
 
 msgid "User Name should be at least {extra} characters"
 msgstr "사용자 이름은 최소 {extra}자 이상이어야 합니다"
+
+msgid "Scroll left"
+msgstr "왼쪽으로 스크롤"
 
 msgid "Web Fetch"
 msgstr "웹 페이지 가져오기"

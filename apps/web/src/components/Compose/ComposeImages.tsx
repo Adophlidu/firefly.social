@@ -1,6 +1,7 @@
 'use client';
 
 import { IMAGE_KIT_ATTACHMENT } from '@dimensiondev/constants/static';
+import { ImageCarousel } from '@dimensiondev/ui/ImageCarousel';
 import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
@@ -15,22 +16,14 @@ import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 import type { MediaObject } from '#/types/compose.js';
 
+// Above this count the images scroll horizontally in one row, like X's composer
+const MAX_GRID_IMAGES = 4;
+
 const getClass = (size: number) => {
     if (size === 1) {
         return {
             aspect: 'aspect-w-16 aspect-h-10',
             row: 'grid-cols-1 grid-rows-1',
-        };
-    } else if (size >= 10) {
-        // Keep 10–20 image grids (X, Lens) compact in the editor
-        return {
-            aspect: 'aspect-square',
-            row: 'grid-cols-4',
-        };
-    } else if (size >= 5) {
-        return {
-            aspect: 'aspect-square',
-            row: 'grid-cols-3',
         };
     } else if (size === 2) {
         return {
@@ -57,8 +50,6 @@ interface ComposeImagesProps extends HTMLProps<HTMLDivElement> {
 export const ComposeImages = memo(function ComposeImages({ images, readonly = false, ...rest }: ComposeImagesProps) {
     const { removeImage } = useComposeStateStore();
     const size = images.length;
-    const moreImageCount = size - 9;
-    const showSize = Math.min(size, 9);
 
     const handleRemoveImage = useCallback(
         async (image: MediaObject) => {
@@ -109,19 +100,38 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
         );
     }
 
+    if (size > MAX_GRID_IMAGES) {
+        return (
+            <ImageCarousel
+                className={rest.className}
+                images={images.map((image) => ({
+                    id: image.id,
+                    src: formatImageUrl(sanitizeDStorageUrl(resolveMediaObjectUrl(image)), IMAGE_KIT_ATTACHMENT),
+                    alt: image.file.name,
+                }))}
+                onRemove={
+                    readonly
+                        ? undefined
+                        : (item) => {
+                              const image = images.find((x) => x.id === item.id);
+                              if (image) handleRemoveImage(image);
+                          }
+                }
+            />
+        );
+    }
+
     return (
-        <div {...rest} className={cn('grid gap-2', getClass(showSize).row, rest.className)}>
-            {images.map((image, index, list) => {
+        <div {...rest} className={cn('grid gap-2', getClass(size).row, rest.className)}>
+            {images.map((image, index) => {
                 const uri = sanitizeDStorageUrl(resolveMediaObjectUrl(image));
-                const isLast = list.length === index;
                 return (
                     <div
                         key={image.id}
-                        className={cn('relative flex items-center justify-center', getClass(showSize).aspect, {
-                            'max-h-[288px]': size === 2 || showSize === 4,
+                        className={cn('relative flex items-center justify-center', getClass(size).aspect, {
+                            'max-h-[288px]': size === 2 || size === 4,
                             'row-span-2 max-h-[288px]': size === 3 && index === 1,
                             'max-h-[138px]': size === 3 && index !== 1,
-                            relative: isLast && moreImageCount > 0,
                         })}
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -131,11 +141,6 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
                             src={formatImageUrl(uri, IMAGE_KIT_ATTACHMENT)}
                             alt={formatImageUrl(uri, IMAGE_KIT_ATTACHMENT)}
                         />
-                        {isLast && moreImageCount > 0 ? (
-                            <div className="absolute right-0 top-0 flex size-full items-center justify-center rounded-lg bg-mainLight/50 text-white">
-                                <div className={'text-2xl font-bold'}>+{moreImageCount + 1}</div>
-                            </div>
-                        ) : null}
                         {!readonly ? (
                             <RemoveButton
                                 className="absolute right-1 top-1 z-10"

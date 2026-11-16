@@ -1244,6 +1244,9 @@ msgstr "确认登出你的 Firefly 账户吗？"
 msgid "Copied"
 msgstr "已复制"
 
+msgid "Scroll right"
+msgstr "向右滚动"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "使用你的 Firefly 钱包签署此结构化数据？"
 
@@ -3418,6 +3421,9 @@ msgstr "定时撤单。"
 
 msgid "Received"
 msgstr "收到"
+
+msgid "Scroll left"
+msgstr "向左滚动"
 
 msgid "Web Fetch"
 msgstr "抓取网页"

@@ -356,6 +356,9 @@ msgstr "Tendencia del mercado de stablecoins"
 msgid "Copied"
 msgstr "Copiado"
 
+msgid "Scroll right"
+msgstr "Desplazar a la derecha"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "¿Firmar estos datos estructurados con tu cartera Firefly?"
 
@@ -897,6 +900,9 @@ msgstr "Muéstrame los mercados de Polymarket sobre las elecciones presidenciale
 
 msgid "User Name should be at least {extra} characters"
 msgstr "El nombre de usuario debe tener al menos {extra} caracteres"
+
+msgid "Scroll left"
+msgstr "Desplazar a la izquierda"
 
 msgid "Web Fetch"
 msgstr "Obtener página"

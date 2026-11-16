@@ -351,6 +351,9 @@ msgstr "ステーブルコイン市場の推移"
 msgid "Copied"
 msgstr "コピーしました"
 
+msgid "Scroll right"
+msgstr "右にスクロール"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Firefly ウォレットでこの構造化データに署名しますか？"
 
@@ -891,6 +894,9 @@ msgstr "2028 年米大統領選に関する Polymarket のマーケットを見�
 
 msgid "User Name should be at least {extra} characters"
 msgstr "ユーザー名は {extra} 文字以上にしてください"
+
+msgid "Scroll left"
+msgstr "左にスクロール"
 
 msgid "Web Fetch"
 msgstr "ページを取得"

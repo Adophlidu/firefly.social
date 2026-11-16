@@ -1252,6 +1252,9 @@ msgstr "Confirm to log out your Firefly account?"
 msgid "Copied"
 msgstr "Copied"
 
+msgid "Scroll right"
+msgstr "Scroll right"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Sign this structured data with your Firefly wallet?"
 
@@ -3434,6 +3437,9 @@ msgstr "Scheduled cancellation."
 
 msgid "Received"
 msgstr "Received"
+
+msgid "Scroll left"
+msgstr "Scroll left"
 
 msgid "Web Fetch"
 msgstr "Web Fetch"

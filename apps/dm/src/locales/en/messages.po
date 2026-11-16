@@ -280,6 +280,9 @@ msgstr "Send {0} {symbol} to {1}"
 msgid "Copied"
 msgstr "Copied"
 
+msgid "Scroll right"
+msgstr "Scroll right"
+
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Sign this structured data with your Firefly wallet?"
 
@@ -743,6 +746,9 @@ msgstr "User Name should be at least {extra} characters"
 
 msgid "Received"
 msgstr "Received"
+
+msgid "Scroll left"
+msgstr "Scroll left"
 
 msgid "Web Fetch"
 msgstr "Web Fetch"

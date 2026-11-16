@@ -21,6 +21,10 @@ import { cn } from '@dimensiondev/utils/cn';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { EventGiftIconDemo } from '#/components/catalog/foundation/media-icons/EventGiftIconDemo.js';
 import { HlsPlayerDemo } from '#/components/catalog/foundation/media-icons/HlsPlayerDemo.js';
+import {
+    ImageCarouselDemo,
+    ImageCarouselReadonlyDemo,
+} from '#/components/catalog/foundation/media-icons/ImageCarouselDemo.js';
 import { SidebarMotionIconGallery } from '#/components/catalog/foundation/media-icons/SidebarMotionIconGallery.js';
 import { SwiperIndicatorDemo } from '#/components/catalog/foundation/media-icons/SwiperIndicatorDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
@@ -545,6 +549,26 @@ import '@dimensiondev/ui/EventGiftIcon.css';
                     usage: `import { SwiperIndicator } from '@dimensiondev/ui/SwiperIndicator';
 
 <SwiperIndicator activeIndex={activeIndex} total={4} onChange={setActiveIndex} />`,
+                },
+            ],
+        },
+        {
+            slug: 'image-carousel',
+            title: 'Image Carousel',
+            description:
+                'Live @dimensiondev/ui/ImageCarousel — a single row of image tiles that scrolls horizontally, used by the Compose modal for more than 4 images (X-style). Arrows page the row and hide at each scroll edge; pass onRemove for a remove badge on each tile.',
+            examples: [
+                {
+                    label: 'Editable (20 images)',
+                    render: <ImageCarouselDemo />,
+                    usage: `import { ImageCarousel } from '@dimensiondev/ui/ImageCarousel';
+
+<ImageCarousel images={images} onRemove={(image) => removeImage(image.id)} />`,
+                },
+                {
+                    label: 'Read-only',
+                    render: <ImageCarouselReadonlyDemo />,
+                    usage: `<ImageCarousel images={images} />`,
                 },
             ],
         },
