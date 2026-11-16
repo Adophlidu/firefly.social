@@ -2385,6 +2385,8 @@ interface PerpsNotificationData {
     size?: string;
     price?: string;
     created_at?: string;
+    /** Pre-formatted sentence carrying the order details; shown verbatim. */
+    post_body?: string;
     [key: string]: unknown;
 }
 

@@ -3146,9 +3146,6 @@ msgstr "价差 {spread}¢"
 msgid "You might like"
 msgstr "你也许感兴趣"
 
-msgid "Your {side} order for {amount} {coin} filled at ${price}."
-msgstr "你的 {side} 订单已按 ${price} 成交 {amount} {coin}。"
-
 msgid "firefly.eth liked your tips"
 msgstr "firefly.eth 赞了你的打赏"
 
@@ -5928,9 +5925,6 @@ msgstr "流通供应量"
 msgid "The contract owner has no restrictions on personal slippage."
 msgstr "合约所有者对个人滑点没有限制。"
 
-msgid "Your order for {amount} {coin} filled at ${price}."
-msgstr "你的 {amount} {coin} 订单已按 ${price} 成交。"
-
 msgid "Number of winners"
 msgstr "获奖人数"
 
@@ -6199,9 +6193,6 @@ msgstr "{0} 关注"
 
 msgid "Preferences"
 msgstr "偏好设置"
-
-msgid "Your order for {amount} {coin} filled."
-msgstr "你的 {amount} {coin} 订单已成交。"
 
 msgid "Previous 30 Days"
 msgstr "过去 30 天"
@@ -7271,9 +7262,6 @@ msgstr "输入 {input} · 输出 {output} · 缓存 {cached}"
 
 msgid "Multi-device login is now turned off and all previously sessions are cleared."
 msgstr "多设备登录功能已关闭，将清除所有已加密的登录授权。"
-
-msgid "Your {side} order for {amount} {coin} filled."
-msgstr "你的 {side} 订单已成交 {amount} {coin}。"
 
 #. Unmute (unblock) a wallet — social, not audio
 #. js-lingui-explicit-id
