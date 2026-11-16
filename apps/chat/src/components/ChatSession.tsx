@@ -9,7 +9,6 @@ import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
 import { ClientToolCard, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
-import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
 import {
     type ClientToolInvocation,
@@ -39,24 +38,16 @@ import { CHAT_BASE_PATH, EVE_HOST } from '#/constants.js';
 import { useAiUsage } from '#/hooks/useAiUsage.js';
 import { useAttachmentUploads } from '#/hooks/useAttachmentUploads.js';
 import { useComposerDraft } from '#/hooks/useComposerDraft.js';
+import { useEffectiveSessionId } from '#/hooks/useEffectiveSessionId.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useHostMessage } from '#/hooks/useHostMessage.js';
 import { useMediaViewerSync } from '#/hooks/useMediaViewerSync.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSandboxFileCapture } from '#/hooks/useSandboxFileCapture.js';
+import { useSessionMetadata } from '#/hooks/useSessionMetadata.js';
+import { useShareLink } from '#/hooks/useShareLink.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
-import {
-    ApiError,
-    type ChatSessionHistory,
-    clearSession,
-    clearTurnFeedback,
-    compactSession,
-    createShare,
-    getSessionHistory,
-    setTurnFeedback,
-    supersedeTurn,
-    updateSession,
-} from '#/lib/api.js';
+import { ApiError, type ChatSessionHistory, clearSession, compactSession, supersedeTurn } from '#/lib/api.js';
 import {
     type ArtifactAttachmentRef,
     parseArtifactAttachmentRef,
@@ -89,9 +80,6 @@ import {
     isHostComposeMessage,
     isHostFocusComposerMessage,
     isHostResetChatMessage,
-    isHostSessionArchivedMessage,
-    isHostSessionRenamedMessage,
-    requestHostBookmarkSync,
     requestHostCloseMediaViewer,
     requestHostComposeReady,
     requestHostLogin,
@@ -103,8 +91,6 @@ import {
     requestHostOpenHistory,
     requestHostOpenSettings,
     requestHostSessionAction,
-    requestHostSessionsChanged,
-    requestHostSessionSync,
     requestHostStreamingStatus,
 } from '#/lib/iframeBridge.js';
 import { isCommandHiddenInIncognito, PRIVATE_SESSION_HEADER } from '#/lib/incognito.js';
@@ -122,10 +108,7 @@ import { answerFromComposer } from '#/lib/pendingQuestion.js';
 import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
 import { hasFinishedShareableTurn } from '#/lib/shareableTurns.js';
-import { buildPublicShareUrl } from '#/lib/shareUrl.js';
 import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
-
-const TITLE_REFRESH_DELAYS_MS = [1500, 5000, 15_000];
 
 const chatReducer = createChatReducer();
 
@@ -209,16 +192,8 @@ export function ChatSession({
     // The last transport failure, kept apart from `agent.error` so a stale
     // one can be cleared by the next send without touching the hook's state.
     const [streamError, setStreamError] = useState<Error | null>(null);
-    // Mirrors the `sessionId` prop until a brand-new chat's id becomes known
-    // (see the effect below); used for the history panel's active-thread
-    // highlight so it doesn't wait for the URL-driven prop it deliberately
-    // never gets.
-    const [effectiveSessionId, setEffectiveSessionId] = useState(sessionId);
-    const [isArchived, setIsArchived] = useState(initialData?.session.isArchived ?? false);
-    const [title, setTitle] = useState(initialData?.session.title ?? null);
     const [isClearConfirmOpen, setIsClearConfirmOpen] = useState(false);
     const isTelegram = isTelegramSession(initialData?.session);
-    const isReadOnly = isArchived || isTelegram;
     // A `/clear` whose `context.cleared` has not reached the store yet: hide
     // the turns it dropped and show the command in their place.
     const [localClear, setLocalClear] = useState<{ hiddenIds: ReadonlySet<string>; message: EveMessage } | null>(null);
@@ -228,38 +203,6 @@ export function ChatSession({
     const [localCompact, setLocalCompact] = useState<{ knownIds: ReadonlySet<string>; message: EveMessage } | null>(
         null,
     );
-    // `'all'` = header share; a turn id = that assistant message's share.
-    const [shareBusy, setShareBusy] = useState<'all' | string | null>(null);
-    const [isBookmarked, setIsBookmarked] = useState(initialData?.session.isBookmarked ?? false);
-    const [feedbackByTurn, setFeedbackByTurn] = useState<Readonly<Record<string, MessageFeedback>>>(
-        () => initialData?.feedback ?? {},
-    );
-    const feedbackByTurnRef = useRef(feedbackByTurn);
-    feedbackByTurnRef.current = feedbackByTurn;
-    // Fresh metadata replaces what the cache mounted with, except where the person changed it since.
-    useEffect(() => {
-        if (!latestData || !initialData) return;
-        const mounted = initialData.session;
-        setIsArchived((current) => (current === mounted.isArchived ? latestData.session.isArchived : current));
-        setTitle((current) => (current === mounted.title ? latestData.session.title : current));
-        setIsBookmarked((current) =>
-            current === (mounted.isBookmarked ?? false) ? (latestData.session.isBookmarked ?? false) : current,
-        );
-        setFeedbackByTurn((current) => {
-            const mountedFeedback = initialData.feedback ?? {};
-            const freshFeedback = latestData.feedback ?? {};
-            const updated: Record<string, MessageFeedback> = { ...current };
-            for (const turnId of new Set([...Object.keys(mountedFeedback), ...Object.keys(freshFeedback)])) {
-                if (current[turnId] !== mountedFeedback[turnId]) continue;
-                const fresh = freshFeedback[turnId];
-                if (fresh) updated[turnId] = fresh;
-                else delete updated[turnId];
-            }
-
-            return updated;
-        });
-    }, [initialData, latestData]);
-    const [bookmarkBusy, setBookmarkBusy] = useState(false);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() => {
         if (IS_PRODUCTION) return DEFAULT_CHAT_MODEL_ID;
         const preferred = resolveChatModelIdForTier(readChatPreferences().defaultModel);
@@ -303,14 +246,6 @@ export function ChatSession({
     // received a session id, so it asks this frame to drop that local state.
     useHostMessage(isHostResetChatMessage, () => {
         handleNewSessionRef.current();
-    });
-
-    useHostMessage(isHostSessionArchivedMessage, (data) => {
-        if (data.sessionId === effectiveSessionId) setIsArchived(true);
-    });
-
-    useHostMessage(isHostSessionRenamedMessage, (data) => {
-        if (data.sessionId === effectiveSessionId) setTitle(data.title);
     });
 
     const handleAgentError = useCallback(
@@ -358,6 +293,13 @@ export function ChatSession({
         onError: handleAgentError,
     });
     const isResuming = agent.status === 'resuming';
+    const effectiveSessionId = useEffectiveSessionId({
+        sessionId,
+        liveSessionId: agent.session?.sessionId,
+        isIncognito,
+        selectedModelId,
+        onSessionAssigned,
+    });
 
     // Without a resume, turns that landed elsewhere after `initialData` only show
     // up through the fresh `/history`; remount from it while nothing was sent here.
@@ -367,69 +309,6 @@ export function ChatSession({
         if (agent.session?.streamIndex !== mountedStreamIndex) return;
         if (historyStreamIndex(latestData) > mountedStreamIndex) onOutdated();
     }, [shouldResume, latestData, agent.status, agent.session?.streamIndex, mountedStreamIndex, onOutdated]);
-
-    // Turns a regenerate retired in this mount, by turn id, so a cached
-    // snapshot leaves them out the way `/history` does.
-    const supersededTurnIdsRef = useRef<ReadonlySet<string>>(new Set());
-    const cacheMetaRef = useRef({ isArchived, isBookmarked, selectedModelId, latestData });
-    cacheMetaRef.current = { isArchived, isBookmarked, selectedModelId, latestData };
-    const cachedStreamIndexRef = useRef(initialData ? historyStreamIndex(initialData) : 0);
-    // Cache each settled turn, so a reopen paints it without waiting on `/history`.
-    useEffect(() => {
-        const cursor = agent.session;
-        if (isIncognito) return;
-        if (agent.status !== 'ready' || !cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
-        cachedStreamIndexRef.current = cursor.streamIndex;
-        const meta = cacheMetaRef.current;
-        void writeCachedHistory(
-            cursor.sessionId,
-            buildHistorySnapshot({
-                sessionId: cursor.sessionId,
-                base: meta.latestData ?? initialData,
-                events: agent.events,
-                streamIndex: cursor.streamIndex,
-                supersededTurnIds: supersededTurnIdsRef.current,
-                feedback: feedbackByTurnRef.current,
-                isArchived: meta.isArchived,
-                isBookmarked: meta.isBookmarked,
-                modelId: meta.selectedModelId,
-                now: new Date().toISOString(),
-            }),
-        );
-    }, [isIncognito, agent.status, agent.session, agent.events, initialData]);
-
-    // A brand-new chat (sessionId prop null) gets its id from the first stream
-    // event, not from the route. Once it's known, mirror it into the URL so a
-    // refresh reopens this thread instead of starting over — via the raw
-    // History API, not router.push/replace: those would navigate to
-    // `[sessionId]/page.tsx` and remount this component (a new key, per
-    // ChatPage), abandoning the live `useEveAgent` store mid-conversation for
-    // no reason, since we're already looking at the right thread.
-    useEffect(() => {
-        if (sessionId !== null) return;
-        const liveSessionId = agent.session?.sessionId;
-        if (!liveSessionId || liveSessionId === effectiveSessionId) return;
-        setEffectiveSessionId(liveSessionId);
-        // Refreshing clears an incognito chat, so its id never reaches a URL.
-        if (isIncognito) return;
-        setStoredModelId(liveSessionId, selectedModelId);
-        onSessionAssigned(liveSessionId);
-        // Built from the basePath, not the current pathname: New chat leaves a
-        // mirrored id in the address bar, and appending to it stacks ids.
-        window.history.replaceState(null, '', `${CHAT_BASE_PATH}/${liveSessionId}`);
-    }, [isIncognito, sessionId, agent.session?.sessionId, effectiveSessionId, selectedModelId, onSessionAssigned]);
-
-    // Same reasoning as the effect above, but for the HOST's own top-level URL:
-    // when embedded, that's the address bar the user actually refreshes, and
-    // it's a different document than this one — a `history.replaceState` call
-    // here never touches it. Fires whenever effectiveSessionId is non-null for
-    // any reason (a brand-new chat's id just arrived above, a thread opened
-    // directly from a URL, or one picked from the history panel), so the host
-    // stays in sync regardless of how this session became the active one.
-    useEffect(() => {
-        if (!effectiveSessionId || isIncognito) return;
-        requestHostSessionSync(effectiveSessionId);
-    }, [effectiveSessionId, isIncognito]);
 
     const messages = agent.data.messages;
     const messagesRef = useRef(messages);
@@ -498,6 +377,64 @@ export function ChatSession({
     const pendingQuestionRef = useRef(pendingQuestion);
     pendingQuestionRef.current = pendingQuestion;
 
+    // Share snapshots only finished turns; sessionId alone arrives mid-stream.
+    const canShare = useMemo(
+        () => Boolean(effectiveSessionId) && hasFinishedShareableTurn(streamEvents),
+        [effectiveSessionId, streamEvents],
+    );
+    const {
+        title,
+        isArchived,
+        isBookmarked,
+        isBookmarkBusy,
+        feedbackByTurn,
+        feedbackByTurnRef,
+        markArchived,
+        rename,
+        toggleBookmark,
+        setFeedback,
+        submitFeedbackComment,
+    } = useSessionMetadata({
+        initialData,
+        latestData,
+        sessionId: effectiveSessionId,
+        isIncognito,
+        isBusy,
+        canBookmark: canShare,
+    });
+    const isReadOnly = isArchived || isTelegram;
+    const { shareBusy, shareSession, shareTurn } = useShareLink({ sessionId: effectiveSessionId, canShare });
+
+    // Turns a regenerate retired in this mount, by turn id, so a cached
+    // snapshot leaves them out the way `/history` does.
+    const supersededTurnIdsRef = useRef<ReadonlySet<string>>(new Set());
+    const cacheMetaRef = useRef({ isArchived, isBookmarked, selectedModelId, latestData });
+    cacheMetaRef.current = { isArchived, isBookmarked, selectedModelId, latestData };
+    const cachedStreamIndexRef = useRef(initialData ? historyStreamIndex(initialData) : 0);
+    // Cache each settled turn, so a reopen paints it without waiting on `/history`.
+    useEffect(() => {
+        const cursor = agent.session;
+        if (isIncognito) return;
+        if (agent.status !== 'ready' || !cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
+        cachedStreamIndexRef.current = cursor.streamIndex;
+        const meta = cacheMetaRef.current;
+        void writeCachedHistory(
+            cursor.sessionId,
+            buildHistorySnapshot({
+                sessionId: cursor.sessionId,
+                base: meta.latestData ?? initialData,
+                events: agent.events,
+                streamIndex: cursor.streamIndex,
+                supersededTurnIds: supersededTurnIdsRef.current,
+                feedback: feedbackByTurnRef.current,
+                isArchived: meta.isArchived,
+                isBookmarked: meta.isBookmarked,
+                modelId: meta.selectedModelId,
+                now: new Date().toISOString(),
+            }),
+        );
+    }, [isIncognito, agent.status, agent.session, agent.events, initialData]);
+
     // Switching threads mid-turn leaves a cache without that turn; mark it so
     // the reopen resumes and follows the turn instead of mounting settled.
     const liveSessionIdRef = useRef(agent.session?.sessionId);
@@ -537,40 +474,7 @@ export function ChatSession({
         };
     }, [embedded, effectiveSessionId, isBusy]);
 
-    // The stream never carries the title the backend gives a new thread, and the backend
-    // writes it some time after the turn, so ask a few times once a turn settles.
-    const hasTitle = title !== null;
-    useEffect(() => {
-        // The backend names no private session.
-        if (hasTitle || isBusy || !effectiveSessionId || isIncognito) return;
-        let attempt = 0;
-        let timer: number | undefined;
-        const schedule = () => {
-            const delay = TITLE_REFRESH_DELAYS_MS[attempt];
-            if (delay === undefined) return;
-            attempt += 1;
-            timer = window.setTimeout(() => {
-                getSessionHistory(effectiveSessionId)
-                    .then(({ session }) => {
-                        if (session.title) setTitle((current) => current ?? session.title);
-                        else schedule();
-                    })
-                    .catch(() => {});
-            }, delay);
-        };
-        schedule();
-        return () => {
-            attempt = TITLE_REFRESH_DELAYS_MS.length;
-            window.clearTimeout(timer);
-        };
-    }, [hasTitle, isBusy, effectiveSessionId, isIncognito]);
-
     const turnFailure = useMemo(() => findTrailingTurnFailure(streamEvents), [streamEvents]);
-    // Share snapshots only finished turns; sessionId alone arrives mid-stream.
-    const canShare = useMemo(
-        () => Boolean(effectiveSessionId) && hasFinishedShareableTurn(streamEvents),
-        [effectiveSessionId, streamEvents],
-    );
     const displayError = (agent.status === 'error' ? agent.error : undefined) ?? streamError ?? turnFailure;
     const visibleMessages = useMemo(() => {
         let next = regeneratedIds.size ? messages.filter((message) => !regeneratedIds.has(message.id)) : messages;
@@ -949,88 +853,6 @@ export function ChatSession({
         [respond],
     );
 
-    const copyShareLink = useCallback(
-        async (session: string, turnIds?: readonly string[]) => {
-            const { share } = await createShare(session, turnIds);
-            const shareUrl = buildPublicShareUrl(share.shareId);
-            try {
-                await navigator.clipboard.writeText(shareUrl);
-            } catch {
-                enqueueSnackbar(t`Could not copy the link.`, { variant: 'error' });
-                return;
-            }
-
-            enqueueSnackbar(t`Link copied to clipboard.`, {
-                variant: 'success',
-                href: shareUrl,
-            });
-        },
-        [enqueueSnackbar, t],
-    );
-
-    const handleShareMessage = useCallback(
-        (turnId: string) => {
-            const session = effectiveSessionId;
-            if (!session || shareBusy !== null) return;
-            setShareBusy(turnId);
-            void copyShareLink(session, [turnId])
-                .catch(() => {
-                    enqueueSnackbar(t`Could not create the share link.`, { variant: 'error' });
-                })
-                .finally(() => {
-                    setShareBusy(null);
-                });
-        },
-        [copyShareLink, effectiveSessionId, enqueueSnackbar, shareBusy, t],
-    );
-
-    const handleFeedback = useCallback(
-        (turnId: string, next: MessageFeedback | null) => {
-            const session = effectiveSessionId;
-            if (!session) return;
-            const previous = feedbackByTurnRef.current[turnId] ?? null;
-            const apply = (value: MessageFeedback | null) =>
-                setFeedbackByTurn((current) => {
-                    const updated: Record<string, MessageFeedback> = { ...current };
-                    if (value) updated[turnId] = value;
-                    else delete updated[turnId];
-                    return updated;
-                });
-            apply(next);
-            const request = next ? setTurnFeedback(session, turnId, next) : clearTurnFeedback(session, turnId);
-            request.catch(() => {
-                // Roll back only if no later click has changed this turn since.
-                if ((feedbackByTurnRef.current[turnId] ?? null) === next) apply(previous);
-                enqueueSnackbar(t`Could not save your feedback.`, { variant: 'error' });
-            });
-        },
-        [effectiveSessionId, enqueueSnackbar, t],
-    );
-
-    const handleFeedbackComment = useCallback(
-        (turnId: string, comment: string) => {
-            const session = effectiveSessionId;
-            if (!session) return;
-            const trimmed = comment.trim();
-            if (!trimmed) return;
-            const previous = feedbackByTurnRef.current[turnId] ?? null;
-            const apply = (value: MessageFeedback | null) =>
-                setFeedbackByTurn((current) => {
-                    const updated: Record<string, MessageFeedback> = { ...current };
-                    if (value) updated[turnId] = value;
-                    else delete updated[turnId];
-                    return updated;
-                });
-            // One PUT after the user confirms a reason — opening the menu alone does not rate.
-            apply('dislike');
-            void setTurnFeedback(session, turnId, 'dislike', trimmed).catch(() => {
-                if ((feedbackByTurnRef.current[turnId] ?? null) === 'dislike') apply(previous);
-                enqueueSnackbar(t`Could not save your feedback.`, { variant: 'error' });
-            });
-        },
-        [effectiveSessionId, enqueueSnackbar, t],
-    );
-
     // A quiet resume shows the reply as idle, so a click then waits for it to settle.
     const [reloadQueued, setReloadQueued] = useState(false);
     // Only the latest reply offers this. eve cannot replace a turn, so the user
@@ -1117,49 +939,6 @@ export function ChatSession({
     const handleSelectModel = (modelId: ChatModelId) => {
         setSelectedModelId(modelId);
         if (effectiveSessionId && !isIncognito) setStoredModelId(effectiveSessionId, modelId);
-    };
-
-    const handleShare = () => {
-        const session = effectiveSessionId;
-        if (!session || !canShare || shareBusy !== null) return;
-        setShareBusy('all');
-        void copyShareLink(session)
-            .catch(() => {
-                enqueueSnackbar(t`Could not create the share link.`, { variant: 'error' });
-            })
-            .finally(() => {
-                setShareBusy(null);
-            });
-    };
-
-    const handleBookmark = () => {
-        const session = effectiveSessionId;
-        if (!session || !canShare || bookmarkBusy) return;
-        const next = !isBookmarked;
-        setIsBookmarked(next);
-        setBookmarkBusy(true);
-        void updateSession(session, { isBookmarked: next })
-            .then(() => requestHostBookmarkSync(session))
-            .catch(() => {
-                setIsBookmarked(!next);
-                enqueueSnackbar(next ? t`Could not bookmark this chat.` : t`Could not remove the bookmark.`, {
-                    variant: 'error',
-                });
-            })
-            .finally(() => setBookmarkBusy(false));
-    };
-
-    const handleRename = (nextTitle: string) => {
-        const session = effectiveSessionId;
-        if (!session) return;
-        const previous = title;
-        setTitle(nextTitle);
-        void updateSession(session, { title: nextTitle })
-            .then(() => requestHostSessionsChanged())
-            .catch(() => {
-                setTitle(previous);
-                enqueueSnackbar(t`Could not rename this chat.`, { variant: 'error' });
-            });
     };
 
     const handleNewSession = () => {
@@ -1327,10 +1106,10 @@ export function ChatSession({
                                   canShare,
                                   isShareLoading: shareBusy === 'all',
                                   isShareBusy: shareBusy !== null,
-                                  isBookmarkBusy: bookmarkBusy,
-                                  onRename: handleRename,
-                                  onShare: handleShare,
-                                  onToggleBookmark: handleBookmark,
+                                  isBookmarkBusy,
+                                  onRename: rename,
+                                  onShare: shareSession,
+                                  onToggleBookmark: toggleBookmark,
                                   onArchive: () => requestHostSessionAction('archive', effectiveSessionId),
                                   onDelete: () => requestHostSessionAction('delete', effectiveSessionId),
                               }
@@ -1365,13 +1144,13 @@ export function ChatSession({
                         error={quotaErrorBlock ? undefined : displayError}
                         onRespond={handleRespond}
                         // The backend refuses both on a private session.
-                        onShare={isReadOnly || isIncognito ? undefined : handleShareMessage}
+                        onShare={isReadOnly || isIncognito ? undefined : shareTurn}
                         sharingTurnId={shareBusy !== null && shareBusy !== 'all' ? shareBusy : null}
                         shareDisabled={shareBusy !== null}
                         onReload={handleReloadMessage}
                         feedbackByTurn={feedbackByTurn}
-                        onFeedback={effectiveSessionId && !isIncognito ? handleFeedback : undefined}
-                        onFeedbackComment={effectiveSessionId && !isIncognito ? handleFeedbackComment : undefined}
+                        onFeedback={effectiveSessionId && !isIncognito ? setFeedback : undefined}
+                        onFeedbackComment={effectiveSessionId && !isIncognito ? submitFeedbackComment : undefined}
                         sessionId={effectiveSessionId}
                         onSendFollowup={isReadOnly || quotaBlock || !isLatestReplyLive ? undefined : handleSendFollowup}
                         onBindCredential={embedded ? handleBindCredential : undefined}
@@ -1489,9 +1268,7 @@ export function ChatSession({
                     activeSessionId={effectiveSessionId}
                     streamingSessionId={streamingSessionId}
                     onNewChat={handleNewSession}
-                    onArchive={(archivedSessionId) => {
-                        if (archivedSessionId === effectiveSessionId) setIsArchived(true);
-                    }}
+                    onArchive={markArchived}
                 />
             )}
         </RenderClientToolContext.Provider>
