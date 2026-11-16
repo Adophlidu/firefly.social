@@ -1,6 +1,7 @@
 'use client';
 
-import { Source } from '@dimensiondev/enums';
+import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
+import type { SocialSource } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -21,9 +22,6 @@ import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useFollowAllSuggested } from '#/hooks/useFollowAllSuggested.js';
 import { useSuggestedFollowProfiles } from '#/hooks/useSuggestedFollowProfiles.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
-
-/** X stays out: whitelist-gated in Following. */
-const BIND_SOURCES = [Source.Bsky, Source.Farcaster, Source.Lens] as const;
 
 function SuggestedProfileRow({ profile }: { profile: Profile }) {
     const followerCount = profile.followerCount || 0;
@@ -73,23 +71,33 @@ function SuggestedProfileRow({ profile }: { profile: Profile }) {
 }
 
 /**
- * Replaces the empty Following feed of an account without social profiles: just the platforms'
- * own suggestion list, full width. A Follow clicked while unbound opens that source's login view
- * and completes after the bind (pending follow).
+ * Replaces the empty Following feed of an account with no active source (X-only, email-only, or
+ * every source toggled off in Following settings). Suggestions match the logged-in sources, so
+ * Follow all is always actionable; email-only falls back to the default sources and the rows
+ * become a bind guide — a Follow clicked while unbound opens that source's login view and
+ * completes after the bind (pending follow).
  */
 export const FollowingEmptyGuide = memo(function FollowingEmptyGuide({ className }: { className?: string }) {
     const profilesAll = useCurrentProfilesAll();
-    const { data: suggested, isLoading } = useSuggestedFollowProfiles();
-    const followAll = useFollowAllSuggested();
 
+    // Every social source counts here: X is whitelist-gated out of the Following feed, but
+    // following X profiles works, so a logged-in X account still gets its RootData suggestions.
     const boundSources = useMemo(() => {
-        const bound = new Set<(typeof BIND_SOURCES)[number]>();
-        for (const source of BIND_SOURCES) {
+        const bound = new Set<SocialSource>();
+        for (const source of SORTED_SOCIAL_SOURCES) {
             if (profilesAll[source]?.profileId) bound.add(source);
         }
 
         return bound;
     }, [profilesAll]);
+
+    // Email-only (no social persona): keep the default sources, so the rows stay a bind guide.
+    const suggestionSources = useMemo(
+        () => (boundSources.size ? SORTED_SOCIAL_SOURCES.filter((source) => boundSources.has(source)) : undefined),
+        [boundSources],
+    );
+    const { data: suggested, isLoading } = useSuggestedFollowProfiles(suggestionSources);
+    const followAll = useFollowAllSuggested();
 
     // viewerContext is absent while signed out of a source, so rows without it stay followable.
     const partition = useMemo(
@@ -98,6 +106,12 @@ export const FollowingEmptyGuide = memo(function FollowingEmptyGuide({ className
     );
     // With no bound source nothing is followed yet, so the button must not claim completion.
     const allFollowed = partition.following.length > 0 && partition.toFollow.length === 0;
+    // Rendered only while actionable (or mid-Follow-all): the pure bind-guide mode (email-only)
+    // hides it instead of showing a permanently disabled button.
+    const showFollowAll =
+        !isLoading &&
+        (suggested?.length ?? 0) > 0 &&
+        (followAll.isPending || allFollowed || partition.toFollow.length > 0);
 
     return (
         <div className={cn('w-full', className)}>
@@ -105,7 +119,7 @@ export const FollowingEmptyGuide = memo(function FollowingEmptyGuide({ className
                 <h2 className="text-lg font-bold text-main">
                     <Trans>Suggested accounts</Trans>
                 </h2>
-                {isLoading ? null : !suggested?.length ? null : (
+                {showFollowAll ? (
                     <ActionButton
                         size="sm"
                         variant="secondary"
@@ -121,7 +135,7 @@ export const FollowingEmptyGuide = memo(function FollowingEmptyGuide({ className
                             <Trans>Follow all</Trans>
                         )}
                     </ActionButton>
-                )}
+                ) : null}
             </div>
             {isLoading ? (
                 <div className="flex items-center justify-center p-10">
