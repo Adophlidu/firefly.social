@@ -573,7 +573,10 @@ export class FireflyEndpoint extends Fetch {
         const result = await this.get<
             Response<{
                 hash: string;
-                status: 'pending' | 'success' | 'fail';
+                /** `delayed` and `refund` come only from bridge withdraws to Hypercore (chain 1337) for now. */
+                status: 'pending' | 'success' | 'fail' | 'delayed' | 'refund';
+                /** Amount received in the target token, set on a successful Hypercore withdraw. */
+                amount?: number;
             }>
         >(url);
         return resolveFireflyResponseData(result.data);
