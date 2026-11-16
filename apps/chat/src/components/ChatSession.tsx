@@ -32,7 +32,7 @@ import { ChatHeader } from '#/components/ChatHeader.js';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
-import { ChatUsageSummaryText } from '#/components/ChatUsageSummary.js';
+import { ChatUsageLine, type UsageCommandNotice } from '#/components/ChatUsageLine.js';
 import { MessageList } from '#/components/MessageList.js';
 import { RecentArtifacts } from '#/components/RecentArtifacts.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
@@ -41,6 +41,8 @@ import { CHAT_BASE_PATH, EVE_HOST } from '#/constants.js';
 import { useAttachmentUploads } from '#/hooks/useAttachmentUploads.js';
 import { useComposerDraft } from '#/hooks/useComposerDraft.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
+import { useHostMessage } from '#/hooks/useHostMessage.js';
+import { useMediaViewerSync } from '#/hooks/useMediaViewerSync.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSandboxFileCapture } from '#/hooks/useSandboxFileCapture.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
@@ -105,12 +107,10 @@ import {
     requestHostOpenFilePreview,
     requestHostOpenHistory,
     requestHostOpenSettings,
-    requestHostRefreshMediaViewer,
     requestHostSessionAction,
     requestHostSessionsChanged,
     requestHostSessionSync,
     requestHostStreamingStatus,
-    requestHostSyncMediaViewerEntries,
 } from '#/lib/iframeBridge.js';
 import { isCommandHiddenInIncognito, PRIVATE_SESSION_HEADER } from '#/lib/incognito.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
@@ -126,27 +126,16 @@ import { isAlreadyBlankChat } from '#/lib/newChat.js';
 import { answerFromComposer } from '#/lib/pendingQuestion.js';
 import { QuotaBlock, resolveQuotaBlock } from '#/lib/quotaBlock.js';
 import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.js';
-import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { isTelegramSession } from '#/lib/sessionChannel.js';
 import { hasFinishedShareableTurn } from '#/lib/shareableTurns.js';
 import { buildPublicShareUrl } from '#/lib/shareUrl.js';
 import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
 import { takeUsageWarning } from '#/lib/usageWarning.js';
 
-const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
 const TITLE_REFRESH_DELAYS_MS = [1500, 5000, 15_000];
 // How long a usage warning or `/usage` summary holds the disclaimer line before it swaps back.
 const USAGE_LINE_HOLD_MS = 8000;
 
-type UsageCommandNotice =
-    | {
-          token: number;
-          kind: 'summary';
-          usage: ReturnType<typeof resolveAiQuotaUsage>;
-          totalCredits: string;
-          remainingCredits: string;
-      }
-    | { token: number; kind: 'error' };
 const chatReducer = createChatReducer();
 
 interface ChatSessionProps {
@@ -374,32 +363,27 @@ export function ChatSession({
         [applyUsageSnapshot, warnUsage],
     );
 
+    useHostMessage(isHostAiQuotaInvalidateMessage, () => {
+        void aiQuotaClient
+            .getQuota({ force: true })
+            .then((quota) => {
+                const usage = resolveAiQuotaUsage(quota);
+                applyUsageSnapshot(usage.limitReached, usage.usedPercent);
+            })
+            .catch(() => {});
+    });
+    useHostMessage(isHostAiQuotaMessage, ({ limitReached, usedPercent }) => {
+        const actions = resolveUsageCheck('quota_push');
+        if (actions.applyLimit) applyUsageSnapshot(limitReached, usedPercent);
+        if (actions.evaluateWarning || pendingEvaluateWarningRef.current) {
+            pendingEvaluateWarningRef.current = false;
+            warnUsage();
+        }
+    });
+    // After the listeners above, so the host's reply to `requestHostAiQuota` is heard.
     useEffect(() => {
-        const listener = (event: MessageEvent) => {
-            if (event.origin !== window.location.origin || event.source !== window.parent) return;
-            if (isHostAiQuotaInvalidateMessage(event.data)) {
-                void aiQuotaClient
-                    .getQuota({ force: true })
-                    .then((quota) => {
-                        const usage = resolveAiQuotaUsage(quota);
-                        applyUsageSnapshot(usage.limitReached, usage.usedPercent);
-                    })
-                    .catch(() => {});
-                return;
-            }
-            if (!isHostAiQuotaMessage(event.data)) return;
-            const actions = resolveUsageCheck('quota_push');
-            const { limitReached, usedPercent } = event.data;
-            if (actions.applyLimit) applyUsageSnapshot(limitReached, usedPercent);
-            if (actions.evaluateWarning || pendingEvaluateWarningRef.current) {
-                pendingEvaluateWarningRef.current = false;
-                warnUsage();
-            }
-        };
-        window.addEventListener('message', listener);
         runUsageCheck('session_open');
-        return () => window.removeEventListener('message', listener);
-    }, [applyUsageSnapshot, runUsageCheck, warnUsage]);
+    }, [runUsageCheck]);
 
     useEffect(() => {
         if (usageWarningPercent === null) return;
@@ -426,48 +410,24 @@ export function ChatSession({
     // closing — Headless UI's trap would otherwise steal this first attempt.
     useEffect(() => {
         textareaRef.current?.focus();
-
-        const listener = (event: MessageEvent) => {
-            if (event.origin !== window.location.origin || event.source !== window.parent) return;
-            if (!isHostFocusComposerMessage(event.data)) return;
-            textareaRef.current?.focus();
-        };
-        window.addEventListener('message', listener);
-        return () => window.removeEventListener('message', listener);
     }, []);
+    useHostMessage(isHostFocusComposerMessage, () => {
+        textareaRef.current?.focus();
+    });
 
     // The host history drawer's New chat cannot see a thread that never
     // received a session id, so it asks this frame to drop that local state.
-    useEffect(() => {
-        const listener = (event: MessageEvent) => {
-            if (event.origin !== window.location.origin || event.source !== window.parent) return;
-            if (!isHostResetChatMessage(event.data)) return;
-            handleNewSessionRef.current();
-        };
-        window.addEventListener('message', listener);
-        return () => window.removeEventListener('message', listener);
-    }, []);
+    useHostMessage(isHostResetChatMessage, () => {
+        handleNewSessionRef.current();
+    });
 
-    useEffect(() => {
-        const listener = (event: MessageEvent) => {
-            if (event.origin !== window.location.origin || event.source !== window.parent) return;
-            if (!isHostSessionArchivedMessage(event.data)) return;
-            if (event.data.sessionId !== effectiveSessionId) return;
-            setIsArchived(true);
-        };
-        window.addEventListener('message', listener);
-        return () => window.removeEventListener('message', listener);
-    }, [effectiveSessionId]);
+    useHostMessage(isHostSessionArchivedMessage, (data) => {
+        if (data.sessionId === effectiveSessionId) setIsArchived(true);
+    });
 
-    useEffect(() => {
-        const listener = (event: MessageEvent) => {
-            if (event.origin !== window.location.origin || event.source !== window.parent) return;
-            if (!isHostSessionRenamedMessage(event.data)) return;
-            if (event.data.sessionId === effectiveSessionId) setTitle(event.data.title);
-        };
-        window.addEventListener('message', listener);
-        return () => window.removeEventListener('message', listener);
-    }, [effectiveSessionId]);
+    useHostMessage(isHostSessionRenamedMessage, (data) => {
+        if (data.sessionId === effectiveSessionId) setTitle(data.title);
+    });
 
     const handleAgentError = useCallback(
         (error: Error) => {
@@ -765,49 +725,7 @@ export function ChatSession({
         followupBaseline !== null && lastDisplayMessageId !== undefined && !followupBaseline.has(lastDisplayMessageId);
     hasMessagesRef.current = hasMessages;
 
-    const lastSyncedPreviewUrls = useRef('');
-    useEffect(() => {
-        if (!embedded) return;
-        const entries = collectSandboxPreviews(displayMessages).map((preview) => ({
-            url: preview.url,
-            title: preview.url,
-        }));
-        const key = entries.map((entry) => entry.url).join('\n');
-        if (key === lastSyncedPreviewUrls.current) return;
-        lastSyncedPreviewUrls.current = key;
-        requestHostSyncMediaViewerEntries(entries);
-    }, [displayMessages, embedded]);
-
-    const lastFileWriteSignature = useRef<string | null>(null);
-    const fileWriteRefreshTimer = useRef<number | null>(null);
-    useEffect(() => {
-        if (!embedded) return;
-        if (collectSandboxPreviews(displayMessages).length === 0) return;
-        const signature = collectFileWriteSignature(displayMessages);
-        if (lastFileWriteSignature.current === null) {
-            lastFileWriteSignature.current = signature;
-            return;
-        }
-        if (signature === lastFileWriteSignature.current) return;
-        lastFileWriteSignature.current = signature;
-        // `displayMessages` keeps churning while the turn streams, so this
-        // effect re-runs many times per second. Keep the debounced refresh on
-        // a ref instead of an effect-cleanup timer: a plain cleanup would
-        // cancel the pending refresh on every incidental re-render and the
-        // early-return above stops it from ever being rescheduled, so the
-        // media viewer would never reload after a live file write.
-        if (fileWriteRefreshTimer.current !== null) window.clearTimeout(fileWriteRefreshTimer.current);
-        fileWriteRefreshTimer.current = window.setTimeout(() => {
-            fileWriteRefreshTimer.current = null;
-            requestHostRefreshMediaViewer();
-        }, FILE_WRITE_REFRESH_DEBOUNCE_MS);
-    }, [displayMessages, embedded]);
-    useEffect(
-        () => () => {
-            if (fileWriteRefreshTimer.current !== null) window.clearTimeout(fileWriteRefreshTimer.current);
-        },
-        [],
-    );
+    useMediaViewerSync(displayMessages, embedded);
     // Blank (empty) chats hide the command button entirely.
     const availableCommands = hasMessages
         ? SESSION_COMMANDS.filter((command) => !isIncognito || !isCommandHiddenInIncognito(command.name))
@@ -1056,8 +974,6 @@ export function ChatSession({
         },
         [dispatchSend, runUsageCheck],
     );
-    const handleHostComposeRef = useRef(handleHostCompose);
-    handleHostComposeRef.current = handleHostCompose;
 
     // A library file handed over from the Artifacts page: attached as-is, never uploaded again.
     const handleHostArtifact = useCallback(
@@ -1104,44 +1020,41 @@ export function ChatSession({
     }, [sessionId, initialData, isIncognito]);
 
     // Only a blank chat takes a handoff; announce readiness once listening.
-    useEffect(() => {
-        if (sessionId !== null || initialData !== null || isIncognito) return;
-        let consumed = false;
-        const listener = (event: MessageEvent) => {
-            if (event.origin !== window.location.origin || event.source !== window.parent) return;
-            if (consumed || !isHostComposeMessage(event.data)) return;
-            const artifact = parseArtifactAttachmentRef(event.data.artifact);
+    const acceptsHostCompose = sessionId === null && initialData === null && !isIncognito;
+    const hostComposeConsumedRef = useRef(false);
+    useHostMessage(
+        isHostComposeMessage,
+        (data) => {
+            if (hostComposeConsumedRef.current) return;
+            const artifact = parseArtifactAttachmentRef(data.artifact);
             if (artifact) {
-                consumed = true;
-                void handleHostArtifactRef.current(artifact);
+                hostComposeConsumedRef.current = true;
+                void handleHostArtifact(artifact);
                 return;
             }
-            const card = toUserClientToolInvocation(event.data.tool);
+            const card = toUserClientToolInvocation(data.tool);
             if (!card) return;
-            consumed = true;
-            handleHostComposeRef.current(card, event.data.prompt?.trim() ?? '', event.data.autoSend === true);
-        };
-        window.addEventListener('message', listener);
+            hostComposeConsumedRef.current = true;
+            handleHostCompose(card, data.prompt?.trim() ?? '', data.autoSend === true);
+        },
+        acceptsHostCompose,
+    );
+    useEffect(() => {
+        if (!acceptsHostCompose) return;
+        hostComposeConsumedRef.current = false;
         requestHostComposeReady();
-        return () => window.removeEventListener('message', listener);
-    }, [sessionId, initialData, isIncognito]);
+    }, [acceptsHostCompose]);
 
     // The host's file picker over this thread: the pick lands in the composer like a file from disk.
-    useEffect(() => {
-        const listener = (event: MessageEvent) => {
-            if (event.origin !== window.location.origin || event.source !== window.parent) return;
-            if (!isHostAttachArtifactMessage(event.data)) return;
-            const artifact = parseArtifactAttachmentRef(event.data.artifact);
-            if (!artifact) return;
-            if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) {
-                enqueueSnackbar(t`You can attach up to 10 files.`, { variant: 'error' });
-                return;
-            }
-            void handleHostArtifactRef.current(artifact);
-        };
-        window.addEventListener('message', listener);
-        return () => window.removeEventListener('message', listener);
-    }, [enqueueSnackbar, t]);
+    useHostMessage(isHostAttachArtifactMessage, (data) => {
+        const artifact = parseArtifactAttachmentRef(data.artifact);
+        if (!artifact) return;
+        if (attachmentsRef.current.length >= MAX_CHAT_ATTACHMENTS) {
+            enqueueSnackbar(t`You can attach up to 10 files.`, { variant: 'error' });
+            return;
+        }
+        void handleHostArtifact(artifact);
+    });
 
     const handleRespond = useCallback(
         (response: { requestId: string; optionId?: string; text?: string }) => {
@@ -1481,6 +1394,7 @@ export function ChatSession({
         />
     ) : null;
 
+    const openRedeem = useCallback(() => requestHostOpenSettings('redeem'), []);
     const showUsageCommand = usageCommandNotice !== null && !quotaBlock;
     const showUsageWarning = usageWarningPercent !== null && !quotaBlock && !showUsageCommand;
 
@@ -1638,47 +1552,12 @@ export function ChatSession({
                         {hasMessages && quotaNotice && !isReadOnly ? (
                             <div className="mb-2 flex w-full justify-center">{quotaNotice}</div>
                         ) : hasMessages && !isArchived ? (
-                            <p
-                                className={cn(
-                                    'mb-2 max-w-2xl text-center text-caption transition-colors',
-                                    showUsageCommand || showUsageWarning ? 'text-warn' : 'text-second',
-                                )}
-                            >
-                                {showUsageCommand && usageCommandNotice ? (
-                                    usageCommandNotice.kind === 'error' ? (
-                                        <Trans>Failed to load AI usage.</Trans>
-                                    ) : (
-                                        <ChatUsageSummaryText
-                                            usage={usageCommandNotice.usage}
-                                            totalCredits={usageCommandNotice.totalCredits}
-                                            remainingCredits={usageCommandNotice.remainingCredits}
-                                        />
-                                    )
-                                ) : showUsageWarning ? (
-                                    embedded ? (
-                                        <Trans>
-                                            You've used {usageWarningPercent}% of your usage limit.{' '}
-                                            <button
-                                                type="button"
-                                                className="underline"
-                                                onClick={() => requestHostOpenSettings('redeem')}
-                                            >
-                                                Redeem a code
-                                            </button>{' '}
-                                            to claim more.
-                                        </Trans>
-                                    ) : (
-                                        <Trans>
-                                            You've used {usageWarningPercent}% of your usage limit. Redeem a code to
-                                            claim more.
-                                        </Trans>
-                                    )
-                                ) : isIncognito ? (
-                                    <Trans>No history, memory, or wallet.</Trans>
-                                ) : (
-                                    <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
-                                )}
-                            </p>
+                            <ChatUsageLine
+                                usageCommandNotice={showUsageCommand ? usageCommandNotice : null}
+                                usageWarningPercent={showUsageWarning ? usageWarningPercent : null}
+                                isIncognito={isIncognito}
+                                onRedeem={embedded ? openRedeem : undefined}
+                            />
                         ) : null}
                         {hasMessages && isReadOnly ? (
                             <ChatReadOnlyTip
