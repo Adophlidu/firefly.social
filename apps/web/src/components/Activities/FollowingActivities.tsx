@@ -5,7 +5,7 @@ import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfin
 
 import { getFollowingActivities } from '#/components/Activities/getActivities.js';
 import { getActivitiesItemContent } from '#/components/Activities/getActivitiesItemContent.js';
-import { FeedLoadingIndicator } from '#/components/FollowingFeedSkeleton.js';
+import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';

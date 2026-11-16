@@ -25,7 +25,7 @@ const state = vi.hoisted(() => ({
     },
 }));
 
-vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: createTestIdComponent('skeleton') }));
+vi.mock('#/components/FeedLoadingIndicator.js', () => ({ FeedLoadingIndicator: createTestIdComponent('skeleton') }));
 vi.mock('#/components/HomeSessionRecovery.js', () => ({
     HomeSessionRecovery: () => createElement('div', { 'data-testid': 'recovery' }),
 }));

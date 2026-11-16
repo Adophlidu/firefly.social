@@ -47,7 +47,7 @@ vi.mock('@dimensiondev/hooks/useMultiInfiniteQueryPageable', () => ({ useMultiIn
 vi.mock('#/components/FollowingEmptyGuide/FollowingEmptyGuide.js', () => ({
     FollowingEmptyGuide: fallbacks.emptyGuide,
 }));
-vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: NullComponent }));
+vi.mock('#/components/FeedLoadingIndicator.js', () => ({ FeedLoadingIndicator: NullComponent }));
 vi.mock('#/components/ListInPage.js', () => ({ ListInPage: NullComponent }));
 vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: fallbacks.notLogin }));
 vi.mock('@dimensiondev/ui/NoResultsFallback', () => ({ NoResultsFallback: fallbacks.noResults }));

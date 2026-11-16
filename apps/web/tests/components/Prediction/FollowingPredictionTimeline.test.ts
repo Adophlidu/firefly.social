@@ -19,7 +19,7 @@ const { state, useSuspenseInfiniteQuery, withDeadline } = vi.hoisted(() => ({
 
 vi.mock('@dimensiondev/ui/Loading', () => ({ Loading: () => null }));
 vi.mock('@tanstack/react-query', () => ({ useSuspenseInfiniteQuery }));
-vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: NullComponent }));
+vi.mock('#/components/FeedLoadingIndicator.js', () => ({ FeedLoadingIndicator: NullComponent }));
 vi.mock('#/components/ListInPage.js', () => ({ ListInPage: NullComponent }));
 vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: NullComponent }));
 vi.mock('#/components/Prediction/PredictionActivityItem.js', () => ({ PredictionActivityItem: () => null }));

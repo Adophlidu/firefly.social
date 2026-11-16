@@ -1,5 +1,5 @@
-import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
+import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 
 export default function LoadingPage() {
-    return <FollowingFeedSkeleton />;
+    return <FeedLoadingIndicator />;
 }
