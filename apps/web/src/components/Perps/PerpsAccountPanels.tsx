@@ -62,6 +62,7 @@ import {
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 
@@ -194,7 +195,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
         { id: 'orders' as const, label: <Trans>Open Orders</Trans> },
         { id: 'history' as const, label: <Trans>Trading History</Trans> },
         { id: 'comments' as const, label: <Trans>Comments</Trans> },
-    ];
+    ].filter((item) => FEATURE_FLAGS.comments || item.id !== 'comments');
     return (
         <TabBar value={tab} onValueChange={(value) => onChange(value as PerpsAccountTab)}>
             <TabBarList

@@ -102,6 +102,8 @@ const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_TELEMETRY: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_THIRD_PARTY_AUTH: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_TIPS: z.nativeEnum(STATUS).default(STATUS.Enabled),
+    /** Master switch for the LTP-1 trading-page comments (perps + token Comments tabs). */
+    NEXT_PUBLIC_TRADING_COMMENTS: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_WALLET_MIX: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_WORLD_CUP: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_LENS_SIGNUP: z.nativeEnum(STATUS).default(STATUS.Disabled),
@@ -187,6 +189,7 @@ export const envs = {
         NEXT_PUBLIC_TELEMETRY: process.env.NEXT_PUBLIC_TELEMETRY,
         NEXT_PUBLIC_THIRD_PARTY_AUTH: process.env.NEXT_PUBLIC_THIRD_PARTY_AUTH,
         NEXT_PUBLIC_TIPS: process.env.NEXT_PUBLIC_TIPS,
+        NEXT_PUBLIC_TRADING_COMMENTS: process.env.NEXT_PUBLIC_TRADING_COMMENTS,
         NEXT_PUBLIC_WALLET_MIX: process.env.NEXT_PUBLIC_WALLET_MIX,
         NEXT_PUBLIC_WORLD_CUP: process.env.NEXT_PUBLIC_WORLD_CUP,
         NEXT_PUBLIC_LENS_SIGNUP: process.env.NEXT_PUBLIC_LENS_SIGNUP,

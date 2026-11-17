@@ -7,6 +7,7 @@ import { compact } from 'lodash-es';
 import { useSearchParams } from 'next/navigation.js';
 import { useMemo } from 'react';
 
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { type Ltp1ResolvedTokenAsset, resolveLtp1TokenAsset } from '#/helpers/ltp1.js';
 import { resolveTokenHoldersTarget } from '#/helpers/resolveTokenHoldersTarget.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
@@ -58,7 +59,8 @@ export function useLtp1TokenAsset(token?: CoinGeckoToken | null): Ltp1ResolvedTo
  * once the client-side holders query resolves — on SSR/first paint the list
  * starts at Transactions and flips to Holders after hydration. Comments sits
  * second (right after Holders when present) and never first, so it is never the
- * default landing tab — and only when the page resolves a full LTP-1 asset identity.
+ * default landing tab — and only when trading-page comments are enabled and the page
+ * resolves a full LTP-1 asset identity.
  */
 export function useTokenPageCategories(token?: CoinGeckoToken | null) {
     const isMedium = useIsMedium();
@@ -79,7 +81,7 @@ export function useTokenPageCategories(token?: CoinGeckoToken | null) {
             : compact([isAvailable ? TokenCategory.Holders : null, ...TOKEN_CATEGORIES]);
         // Holders, when present, is always first, so index 1 lands right after it.
         const withComments = [...base];
-        if (ltp1Asset) withComments.splice(1, 0, TokenCategory.Comments);
+        if (FEATURE_FLAGS.comments && ltp1Asset) withComments.splice(1, 0, TokenCategory.Comments);
 
         return compact([...withComments, isMedium ? null : TokenCategory.About]);
     }, [isAvailable, isMedium, ltp1Asset, token]);

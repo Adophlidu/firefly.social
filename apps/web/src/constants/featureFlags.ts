@@ -8,4 +8,7 @@ export const FEATURE_FLAGS = {
     perpetuals: envs.external.NEXT_PUBLIC_PERPS_FEATURES === STATUS.Enabled,
     // Sign in or bind a Farcaster account by entering its recovery phrase.
     farcasterRecoveryPhrase: envs.external.NEXT_PUBLIC_FARCASTER_RECOVERY_PHRASE === STATUS.Enabled,
+    // LTP-1 trading-page comments (perps + token Comments tabs). Prediction event
+    // comments predate the feature and are not covered by this switch.
+    comments: envs.external.NEXT_PUBLIC_TRADING_COMMENTS === STATUS.Enabled,
 } as const;
