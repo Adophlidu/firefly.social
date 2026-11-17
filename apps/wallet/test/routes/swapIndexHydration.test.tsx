@@ -1,5 +1,6 @@
 /// @vitest-environment jsdom
 
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createStore, Provider } from 'jotai';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -45,11 +46,18 @@ const nextToAddress = '0x2222222222222222222222222222222222222222';
 
 let root: Root;
 let testStore: ReturnType<typeof createStore>;
+let queryClient: QueryClient;
 const reactTestEnvironment = globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean };
 
 async function renderPage() {
     await act(async () => {
-        root.render(createElement(Provider, { store: testStore }, createElement(SwapPage)));
+        root.render(
+            createElement(
+                QueryClientProvider,
+                { client: queryClient },
+                createElement(Provider, { store: testStore }, createElement(SwapPage)),
+            ),
+        );
     });
 }
 
@@ -70,6 +78,8 @@ beforeEach(() => {
     };
     testStore = createStore();
     testStore.set(fromAmountAtom, '42');
+    queryClient = new QueryClient();
+    vi.spyOn(queryClient, 'invalidateQueries');
     root = createRoot(document.createElement('div'));
 });
 
@@ -145,5 +155,21 @@ describe('swap URL pair hydration', () => {
 
         expectHydratedCryptoPair();
         expect(testStore.get(copyTradeContextAtom)).toEqual({ hash: '0xsource', owner: '0xowner' });
+    });
+
+    it('invalidates swap balance queries when deep-link params are present', async () => {
+        await renderPage();
+
+        expect(queryClient.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['swap-user-tokens'] });
+        expect(queryClient.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['multi-chain-token'] });
+        expect(queryClient.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['swap-panel-balances'] });
+    });
+
+    it('does not invalidate swap balance queries without deep-link params', async () => {
+        mocks.search = {};
+
+        await renderPage();
+
+        expect(queryClient.invalidateQueries).not.toHaveBeenCalled();
     });
 });

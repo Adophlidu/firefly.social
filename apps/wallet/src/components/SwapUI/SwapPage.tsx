@@ -1,10 +1,12 @@
 import type { SwapAccessPath } from '@dimensiondev/enums';
+import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
 
 import { SwapNavigationBar } from '#/components/SwapUI/SwapNavigationBar.js';
 import { SwapPanel } from '#/components/SwapUI/SwapPanel.js';
+import { invalidateSwapBalances } from '#/helpers/swap/invalidateSwapBalances.js';
 import { resolveSwapUrlPair, type SwapPairSearch } from '#/helpers/swap/resolveSwapUrlPair.js';
 import {
     accessPathAtom,
@@ -29,6 +31,7 @@ interface SwapSearch extends SwapPairSearch {
 export function SwapPage() {
     const search = useSearch({ from: '/swap/' }) as SwapSearch;
     const navigate = useNavigate();
+    const queryClient = useQueryClient();
     const [isInitialized, setIsInitialized] = useState(false);
 
     const hydrateSwapPair = useSetAtom(hydrateSwapPairAtom);
@@ -55,6 +58,8 @@ export function SwapPage() {
             search.copyOwner;
 
         if (hasParams) {
+            // Deep-link entry: drop cached balances so the panel fetches fresh ones.
+            invalidateSwapBalances(queryClient);
             const hasPairParams = !!(search.chain || search.toChain || search.from || search.to);
             const pair = resolveSwapUrlPair(search);
             if (pair) hydrateSwapPair(pair);
@@ -79,6 +84,7 @@ export function SwapPage() {
     }, [
         search,
         navigate,
+        queryClient,
         hydrateSwapPair,
         setAccessPath,
         setCopyTradeContext,

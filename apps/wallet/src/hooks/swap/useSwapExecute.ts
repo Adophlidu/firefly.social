@@ -6,6 +6,7 @@ import { useCallback } from 'react';
 
 import { buildSwapAnalyticsParams } from '#/helpers/swap/buildSwapAnalyticsParams.js';
 import { handleSwapSuccess } from '#/helpers/swap/handleSwapSuccess.js';
+import { invalidateSwapBalances } from '#/helpers/swap/invalidateSwapBalances.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
@@ -54,11 +55,7 @@ export function useSwapExecute(): UseSwapExecuteResult {
     const walletAddress = useEffectiveSwapWalletAddress('pay', fromChainId);
     const recipientAddress = useEffectiveSwapWalletAddress('receive', toChainId ?? fromChainId);
 
-    const refetchBalances = useCallback(() => {
-        queryClient.invalidateQueries({ queryKey: ['swap-user-tokens'] });
-        queryClient.invalidateQueries({ queryKey: ['multi-chain-token'] });
-        queryClient.invalidateQueries({ queryKey: ['swap-panel-balances'] });
-    }, [queryClient]);
+    const refetchBalances = useCallback(() => invalidateSwapBalances(queryClient), [queryClient]);
     const onSuccess = useCallback(
         async (params: SwapSuccessParams, eventParams: SwapAnalyticsParams) => {
             const analyticsParams = buildSwapAnalyticsParams({

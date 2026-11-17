@@ -1,16 +1,16 @@
 import type { CatalogCategory } from '#/catalog/types.js';
 import { MarkdownDemo } from '#/components/catalog/foundation/markdown/MarkdownDemo.js';
 import {
-    ArtifactFileCardBusyDemo,
-    ArtifactFileCardDemo,
-    ArtifactFileCardKindsDemo,
-} from '#/components/catalog/product/client-tools/ArtifactFileCardDemo.js';
-import {
     ArticleCardErrorDemo,
     ArticleCardNoCoverDemo,
     ArticleCardPendingDemo,
     ArticleCardWithCoverDemo,
 } from '#/components/catalog/product/client-tools/ArticleClientCardDemo.js';
+import {
+    ArtifactFileCardBusyDemo,
+    ArtifactFileCardDemo,
+    ArtifactFileCardKindsDemo,
+} from '#/components/catalog/product/client-tools/ArtifactFileCardDemo.js';
 import {
     MarketChartCardDemo,
     MarketChartCardFlowsDemo,
