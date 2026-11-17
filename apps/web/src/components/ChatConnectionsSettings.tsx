@@ -1,6 +1,8 @@
 'use client';
 
+import NotionIcon from '@dimensiondev/assets/brands/notion.svg';
 import OkxIcon from '@dimensiondev/assets/brands/okx.svg';
+import TodoistIcon from '@dimensiondev/assets/brands/todoist.svg';
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { Source, SourceInURL } from '@dimensiondev/enums';
@@ -166,6 +168,16 @@ function GenericConnectionIcon() {
     );
 }
 
+const CONNECTOR_ICONS: Record<string, typeof NotionIcon> = {
+    notion: NotionIcon,
+    todoist: TodoistIcon,
+};
+
+function ConnectorIcon({ id }: { id: string }) {
+    const Icon = CONNECTOR_ICONS[id];
+    return Icon ? <Icon width={28} height={28} className="shrink-0" aria-hidden /> : <GenericConnectionIcon />;
+}
+
 /**
  * An OAuth connector (Notion, Todoist): connecting opens the provider's consent
  * page in a new tab, whose callback stores the link; the list refetches when the
@@ -205,7 +217,7 @@ const ConnectorConnection = memo(function ConnectorConnection({ connector }: { c
 
     return (
         <ConnectionRow
-            icon={<GenericConnectionIcon />}
+            icon={<ConnectorIcon id={connector.id} />}
             title={displayName}
             description={connector.connected && accountName ? accountName : undefined}
             action={
