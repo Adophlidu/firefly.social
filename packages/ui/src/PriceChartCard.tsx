@@ -10,6 +10,8 @@ import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLAttributes, lazy, memo, type ReactNode, Suspense, useCallback, useEffect, useState } from 'react';
 
+import { CardSurface } from '#/CardSurface.js';
+import { CLIENT_CARD_SHELL, ClientCardError, ClientCardHeader } from '#/ClientCard.js';
 import type { LocalCurrencyType } from '#/localCurrency.js';
 import { LocalPrice } from '#/LocalPrice.js';
 import { NoResultsFallback } from '#/NoResultsFallback.js';
@@ -94,7 +96,7 @@ function TokenLogo({ src, ticker, pending = false }: { src?: string; ticker: str
     const loading = pending || (!!resource.src && resource.loading);
 
     return (
-        <span className="relative size-8 shrink-0">
+        <span className="relative size-10 shrink-0">
             {!resource.failed && resource.src ? (
                 // Coin logos come from CoinGecko via Firefly, not the Next image allowlist.
                 // eslint-disable-next-line @next/next/no-img-element
@@ -234,24 +236,16 @@ export const PriceChartCard = memo(function PriceChartCard({
         onRangeChange?.(next);
     };
 
+    const Shell = bordered ? CardSurface : 'div';
+
     return (
-        <div
-            {...rest}
-            className={cn(
-                bordered
-                    ? 'border-line bg-lightBg my-4 min-w-0 max-w-md overflow-hidden rounded-2xl border p-3'
-                    : 'flex w-full min-w-0 flex-col',
-                className,
-            )}
-        >
+        <Shell {...rest} className={cn(bordered ? CLIENT_CARD_SHELL : 'flex w-full min-w-0 flex-col', className)}>
             {header ?? (
-                <div className="flex items-center gap-2">
-                    <TokenLogo src={logo.url} ticker={ticker} pending={logo.pending} />
-                    <div className="min-w-0">
-                        <div className="text-main truncate text-lg font-bold uppercase leading-6">{ticker}</div>
-                        {title ? <div className="text-second truncate text-sm leading-5">{title}</div> : null}
-                    </div>
-                </div>
+                <ClientCardHeader
+                    media={<TokenLogo src={logo.url} ticker={ticker} pending={logo.pending} />}
+                    title={ticker.toUpperCase()}
+                    subtitle={title}
+                />
             )}
             <div className="mt-[18px] flex flex-col gap-2 leading-[22px]">
                 <div
@@ -303,17 +297,10 @@ export const PriceChartCard = memo(function PriceChartCard({
                 {pending ? (
                     <ChartPlaceholder />
                 ) : error ? (
-                    <div className="text-second flex size-full flex-col items-center justify-center gap-2 text-sm">
-                        <Trans>Couldn’t load price data for this token</Trans>
-                        {shouldFetch ? (
-                            <ClickableButton
-                                className="text-main border-line rounded-lg border px-3 py-1 text-sm font-bold"
-                                onClick={() => setReloadKey((key) => key + 1)}
-                            >
-                                <Trans>Retry</Trans>
-                            </ClickableButton>
-                        ) : null}
-                    </div>
+                    <ClientCardError
+                        message={<Trans>Couldn’t load price data for this token</Trans>}
+                        onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
+                    />
                 ) : empty ? (
                     <NoResultsFallback size="sm" fill message={<Trans>There is no data available to display</Trans>} />
                 ) : (
@@ -353,6 +340,6 @@ export const PriceChartCard = memo(function PriceChartCard({
                     {rangeTrailing ? <div className="ml-auto">{rangeTrailing}</div> : null}
                 </div>
             ) : null}
-        </div>
+        </Shell>
     );
 });

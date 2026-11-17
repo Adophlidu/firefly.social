@@ -2,14 +2,24 @@
 
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { CardSurface } from '@dimensiondev/ui/CardSurface';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { Trans } from '@lingui/react/macro';
-import { type HTMLAttributes, memo, type ReactNode, useEffect, useState } from 'react';
+import { type HTMLAttributes, memo, useEffect, useState } from 'react';
 
+import {
+    CLIENT_CARD_SHELL,
+    ClientCardBadge,
+    ClientCardError,
+    ClientCardFigure,
+    ClientCardHeader,
+    ClientCardHeaderSkeleton,
+    ClientCardStat,
+    ClientCardStats,
+    ClientCardStatsSkeleton,
+} from '#/ClientCard.js';
 import type { PerpsCardData, PerpsCardTarget } from '#/perpsCardData.js';
 import { fetchPerpsCard } from '#/perpsCardFetch.js';
 import { PerpsCoinIcon } from '#/PerpsCoinIcon.js';
@@ -26,15 +36,6 @@ export interface PerpsCardProps extends Omit<HTMLAttributes<HTMLElement>, 'child
     pending?: boolean;
     /** Force the error state. */
     error?: boolean;
-}
-
-function Stat({ label, value, className }: { label: ReactNode; value: string; className?: string }) {
-    return (
-        <div className="flex min-w-0 flex-col gap-0.5">
-            <span className="text-second truncate text-xs leading-4">{label}</span>
-            <span className={cn('text-main truncate text-sm font-medium leading-5', className)}>{value}</span>
-        </div>
-    );
 }
 
 function formatFunding(percent: number) {
@@ -81,21 +82,14 @@ export const PerpsCard = memo(function PerpsCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = cn('my-4 p-3', className);
+    const shellClass = cn(CLIENT_CARD_SHELL, className);
 
     if (pending) {
         return (
             <CardSurface {...rest} pending className={shellClass}>
-                <div className="flex items-center gap-2">
-                    <span className="bg-bg size-8 shrink-0 rounded-full" />
-                    <span className="bg-bg h-4 w-24 rounded" />
-                </div>
+                <ClientCardHeaderSkeleton />
                 <span className="bg-bg mt-3 block h-7 w-28 rounded" />
-                <div className="mt-3 flex gap-6">
-                    <span className="bg-bg h-8 w-20 rounded" />
-                    <span className="bg-bg h-8 w-20 rounded" />
-                    <span className="bg-bg h-8 w-20 rounded" />
-                </div>
+                <ClientCardStatsSkeleton count={3} />
             </CardSurface>
         );
     }
@@ -103,17 +97,10 @@ export const PerpsCard = memo(function PerpsCard({
     if (error || !data) {
         return (
             <CardSurface {...rest} className={shellClass}>
-                <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
-                    <Trans>Couldn’t load this market</Trans>
-                    {shouldFetch ? (
-                        <ClickableButton
-                            className="text-main border-line rounded-lg border px-3 py-1 text-sm font-bold"
-                            onClick={() => setReloadKey((key) => key + 1)}
-                        >
-                            <Trans>Retry</Trans>
-                        </ClickableButton>
-                    ) : null}
-                </div>
+                <ClientCardError
+                    message={<Trans>Couldn’t load this market</Trans>}
+                    onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
+                />
             </CardSurface>
         );
     }
@@ -123,23 +110,17 @@ export const PerpsCard = memo(function PerpsCard({
 
     return (
         <CardSurface {...rest} href={data.href} className={shellClass}>
-            <div className="flex items-center gap-2">
-                <PerpsCoinIcon coin={data.coin} name={data.name} size={32} />
-                <div className="flex min-w-0 items-baseline gap-1.5">
-                    <span className="text-main truncate text-base font-bold leading-5">{data.name}-USDC</span>
-                    {data.dex ? <span className="text-second shrink-0 text-sm leading-5">{data.dex}</span> : null}
-                </div>
-                {data.maxLeverage ? (
-                    <span className="text-second bg-bg ml-auto shrink-0 rounded-md px-1.5 py-0.5 text-xs leading-4">
-                        {data.maxLeverage}x
-                    </span>
-                ) : null}
-            </div>
+            <ClientCardHeader
+                media={<PerpsCoinIcon coin={data.coin} name={data.name} size={40} />}
+                title={`${data.name}-USDC`}
+                subtitle={data.dex}
+                trailing={data.maxLeverage ? <ClientCardBadge>{data.maxLeverage}x</ClientCardBadge> : null}
+            />
 
             <div className="mt-3 flex items-center gap-2">
-                <span className="text-main text-2xl font-bold leading-7">
+                <ClientCardFigure>
                     $<ShrankPrice shrank={price} />
-                </span>
+                </ClientCardFigure>
                 {isUp === undefined ? null : (
                     <span className={cn('flex items-center text-sm font-medium', isUp ? 'text-success' : 'text-fail')}>
                         <ChevronUpIcon width={16} height={16} className={isUp ? undefined : 'rotate-180'} />
@@ -151,30 +132,27 @@ export const PerpsCard = memo(function PerpsCard({
             {data.fundingPercent !== undefined ||
             data.openInterestUsd !== undefined ||
             data.volume24hUsd !== undefined ? (
-                <div className="mt-3 flex gap-6">
+                <ClientCardStats>
                     {data.fundingPercent !== undefined ? (
-                        <Stat
+                        <ClientCardStat
                             label={<Trans>Funding (1h)</Trans>}
                             value={formatFunding(data.fundingPercent)}
-                            className={
-                                data.fundingPercent < 0
-                                    ? 'text-fail'
-                                    : data.fundingPercent > 0
-                                      ? 'text-success'
-                                      : undefined
-                            }
+                            tone={data.fundingPercent < 0 ? 'down' : data.fundingPercent > 0 ? 'up' : undefined}
                         />
                     ) : null}
                     {data.openInterestUsd !== undefined ? (
-                        <Stat
+                        <ClientCardStat
                             label={<Trans>Open Interest</Trans>}
                             value={formatMarketCap(data.openInterestUsd, 2, '$')}
                         />
                     ) : null}
                     {data.volume24hUsd !== undefined ? (
-                        <Stat label={<Trans>24h Vol</Trans>} value={formatMarketCap(data.volume24hUsd, 2, '$')} />
+                        <ClientCardStat
+                            label={<Trans>24h Vol</Trans>}
+                            value={formatMarketCap(data.volume24hUsd, 2, '$')}
+                        />
                     ) : null}
-                </div>
+                </ClientCardStats>
             ) : null}
         </CardSurface>
     );

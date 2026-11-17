@@ -5,6 +5,7 @@ import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { lazy, memo, Suspense, useState } from 'react';
 
+import { ClientCardFigure, ClientCardHeader } from '#/ClientCard.js';
 import {
     formatMarketTime,
     formatMarketValue,
@@ -42,11 +43,8 @@ export const MarketChartCard = memo(function MarketChartCard({ chart }: { chart:
 
     return (
         <CardSurface fullWidth className="max-w-xl">
-            <div className="flex flex-col gap-3 p-4">
-                <div className="min-w-0">
-                    <div className="text-main truncate text-base font-bold">{marketChartTitle(chart.chart)}</div>
-                    {chart.about ? <div className="text-second line-clamp-2 text-xs">{chart.about}</div> : null}
-                </div>
+            <div className="flex flex-col gap-3 p-3">
+                <ClientCardHeader title={marketChartTitle(chart.chart)} subtitle={chart.about} subtitleLines={2} />
                 {options.length > 1 ? (
                     <Tabs value={series} onChange={setSelected} variant="subtle">
                         {options.map((name) => (
@@ -58,9 +56,7 @@ export const MarketChartCard = memo(function MarketChartCard({ chart }: { chart:
                 ) : null}
                 {latest ? (
                     <div className="flex items-baseline gap-2">
-                        <span className="text-main text-xl font-bold tabular-nums">
-                            {formatMarketValue(latest.value, i18n.locale)}
-                        </span>
+                        <ClientCardFigure>{formatMarketValue(latest.value, i18n.locale)}</ClientCardFigure>
                         <span className="text-second truncate text-xs">
                             {options.length > 1 ? null : `${marketSeriesLabel(series)} · `}
                             {formatMarketTime(latest.time, chart.intraday, i18n.locale)}

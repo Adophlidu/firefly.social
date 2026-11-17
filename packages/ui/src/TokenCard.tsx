@@ -3,11 +3,21 @@
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
 import { CardSurface } from '@dimensiondev/ui/CardSurface';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
-import { type HTMLAttributes, memo, type ReactNode, useEffect, useState } from 'react';
+import { type HTMLAttributes, memo, useEffect, useState } from 'react';
 
+import {
+    CLIENT_CARD_SHELL,
+    ClientCardBadge,
+    ClientCardError,
+    ClientCardFigure,
+    ClientCardHeader,
+    ClientCardHeaderSkeleton,
+    ClientCardStat,
+    ClientCardStats,
+    ClientCardStatsSkeleton,
+} from '#/ClientCard.js';
 import { LocalPrice } from '#/LocalPrice.js';
 import type { TokenCardData, TokenCardTarget } from '#/tokenCardData.js';
 import { fetchTokenCard } from '#/tokenCardFetch.js';
@@ -32,7 +42,7 @@ function TokenLogo({ src, symbol }: { src?: string; symbol: string }) {
     const loading = !!resource.src && resource.loading;
 
     return (
-        <span className="relative size-8 shrink-0">
+        <span className="relative size-10 shrink-0">
             {!resource.failed && resource.src ? (
                 // Coin logos come from CoinGecko via Firefly, not the Next image allowlist.
                 // eslint-disable-next-line @next/next/no-img-element
@@ -55,15 +65,6 @@ function TokenLogo({ src, symbol }: { src?: string; symbol: string }) {
                 </span>
             ) : null}
         </span>
-    );
-}
-
-function Stat({ label, value }: { label: ReactNode; value: ReactNode }) {
-    return (
-        <div className="flex min-w-0 flex-col gap-0.5">
-            <span className="text-second truncate text-xs leading-4">{label}</span>
-            <span className="text-main truncate text-sm font-medium leading-5">{value}</span>
-        </div>
     );
 }
 
@@ -114,20 +115,14 @@ export const TokenCard = memo(function TokenCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = cn('my-4 p-3', className);
+    const shellClass = cn(CLIENT_CARD_SHELL, className);
 
     if (pending) {
         return (
             <CardSurface {...rest} pending className={shellClass}>
-                <div className="flex items-center gap-2">
-                    <span className="bg-bg size-8 shrink-0 rounded-full" />
-                    <span className="bg-bg h-4 w-24 rounded" />
-                </div>
+                <ClientCardHeaderSkeleton />
                 <span className="bg-bg mt-3 block h-7 w-28 rounded" />
-                <div className="mt-3 flex gap-6">
-                    <span className="bg-bg h-8 w-20 rounded" />
-                    <span className="bg-bg h-8 w-20 rounded" />
-                </div>
+                <ClientCardStatsSkeleton count={2} />
             </CardSurface>
         );
     }
@@ -135,17 +130,10 @@ export const TokenCard = memo(function TokenCard({
     if (error || !data) {
         return (
             <CardSurface {...rest} className={shellClass}>
-                <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
-                    <Trans>Couldn’t load this token</Trans>
-                    {shouldFetch ? (
-                        <ClickableButton
-                            className="text-main border-line rounded-lg border px-3 py-1 text-sm font-bold"
-                            onClick={() => setReloadKey((key) => key + 1)}
-                        >
-                            <Trans>Retry</Trans>
-                        </ClickableButton>
-                    ) : null}
-                </div>
+                <ClientCardError
+                    message={<Trans>Couldn’t load this token</Trans>}
+                    onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
+                />
             </CardSurface>
         );
     }
@@ -154,25 +142,17 @@ export const TokenCard = memo(function TokenCard({
 
     return (
         <CardSurface {...rest} href={data.href} className={shellClass}>
-            <div className="flex items-center gap-2">
-                <TokenLogo src={data.logo} symbol={data.symbol} />
-                <div className="flex min-w-0 items-baseline gap-1.5">
-                    <span className="text-main truncate text-base font-bold leading-5">{data.name}</span>
-                    {data.symbol ? (
-                        <span className="text-second shrink-0 text-sm uppercase leading-5">{data.symbol}</span>
-                    ) : null}
-                </div>
-                {data.rank ? (
-                    <span className="text-second bg-bg ml-auto shrink-0 rounded-md px-1.5 py-0.5 text-xs leading-4">
-                        #{data.rank}
-                    </span>
-                ) : null}
-            </div>
+            <ClientCardHeader
+                media={<TokenLogo src={data.logo} symbol={data.symbol} />}
+                title={data.name}
+                subtitle={data.symbol ? data.symbol.toUpperCase() : undefined}
+                trailing={data.rank ? <ClientCardBadge>#{data.rank}</ClientCardBadge> : null}
+            />
 
             <div className="mt-3 flex items-center gap-2">
-                <span className="text-main text-2xl font-bold leading-7">
+                <ClientCardFigure>
                     {data.priceUsd !== undefined ? <LocalPrice usd={data.priceUsd} /> : '$-'}
-                </span>
+                </ClientCardFigure>
                 {isUp === undefined ? null : (
                     <span className={cn('flex items-center text-sm font-medium', isUp ? 'text-success' : 'text-fail')}>
                         <ChevronUpIcon width={16} height={16} className={isUp ? undefined : 'rotate-180'} />
@@ -182,19 +162,22 @@ export const TokenCard = memo(function TokenCard({
             </div>
 
             {data.marketCapUsd !== undefined || data.volume24hUsd !== undefined || data.fdvUsd !== undefined ? (
-                <div className="mt-3 flex gap-6">
+                <ClientCardStats>
                     {data.marketCapUsd !== undefined ? (
-                        <Stat
+                        <ClientCardStat
                             label={<Trans>Market Cap</Trans>}
                             value={<LocalPrice usd={data.marketCapUsd} compact />}
                         />
                     ) : data.fdvUsd !== undefined ? (
-                        <Stat label={<Trans>FDV</Trans>} value={<LocalPrice usd={data.fdvUsd} compact />} />
+                        <ClientCardStat label={<Trans>FDV</Trans>} value={<LocalPrice usd={data.fdvUsd} compact />} />
                     ) : null}
                     {data.volume24hUsd !== undefined ? (
-                        <Stat label={<Trans>24h Vol</Trans>} value={<LocalPrice usd={data.volume24hUsd} compact />} />
+                        <ClientCardStat
+                            label={<Trans>24h Vol</Trans>}
+                            value={<LocalPrice usd={data.volume24hUsd} compact />}
+                        />
                     ) : null}
-                </div>
+                </ClientCardStats>
             ) : null}
         </CardSurface>
     );

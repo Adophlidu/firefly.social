@@ -3,7 +3,6 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { CardSurface } from '@dimensiondev/ui/CardSurface';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatMarketCap } from '@dimensiondev/utils/formatMarketCap';
@@ -11,6 +10,7 @@ import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLAttributes, memo, useEffect, useState } from 'react';
 
+import { CLIENT_CARD_SHELL, ClientCardError, ClientCardHeader, ClientCardHeaderSkeleton } from '#/ClientCard.js';
 import type { PredictionEventCardData, PredictionEventTarget } from '#/predictionEventData.js';
 import { fetchPredictionEvent } from '#/predictionEventFetch.js';
 
@@ -111,18 +111,12 @@ export const PredictionEventCard = memo(function PredictionEventCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = cn('my-4 p-3', className);
+    const shellClass = cn(CLIENT_CARD_SHELL, className);
 
     if (pending) {
         return (
             <CardSurface {...rest} pending className={shellClass}>
-                <div className="flex gap-2">
-                    <span className="bg-bg size-10 shrink-0 rounded-lg" />
-                    <div className="flex min-w-0 flex-1 flex-col gap-2">
-                        <span className="bg-bg h-4 w-3/4 rounded" />
-                        <span className="bg-bg h-3 w-1/2 rounded" />
-                    </div>
-                </div>
+                <ClientCardHeaderSkeleton square />
                 <div className="mt-3 flex flex-col gap-2">
                     <span className="bg-bg h-3 w-full rounded" />
                     <span className="bg-bg h-3 w-full rounded" />
@@ -134,17 +128,10 @@ export const PredictionEventCard = memo(function PredictionEventCard({
     if (error || !data) {
         return (
             <CardSurface {...rest} className={shellClass}>
-                <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
-                    <Trans>Couldn’t load this market</Trans>
-                    {shouldFetch ? (
-                        <ClickableButton
-                            className="text-main border-line rounded-lg border px-3 py-1 text-sm font-bold"
-                            onClick={() => setReloadKey((key) => key + 1)}
-                        >
-                            <Trans>Retry</Trans>
-                        </ClickableButton>
-                    ) : null}
-                </div>
+                <ClientCardError
+                    message={<Trans>Couldn’t load this market</Trans>}
+                    onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
+                />
             </CardSurface>
         );
     }
@@ -154,11 +141,12 @@ export const PredictionEventCard = memo(function PredictionEventCard({
 
     return (
         <CardSurface {...rest} href={data.href} className={shellClass}>
-            <div className="flex gap-2">
-                <EventImage src={data.image} title={data.title} />
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="text-main line-clamp-2 text-sm font-bold leading-5">{data.title}</span>
-                    <div className="text-second flex items-center gap-1.5 text-xs leading-4">
+            <ClientCardHeader
+                media={<EventImage src={data.image} title={data.title} />}
+                title={data.title}
+                titleLines={2}
+                subtitle={
+                    <span className="flex items-center gap-1.5">
                         <PredictionPlatformIcon platform={PLATFORM_ENUM[data.platform]} size={12} />
                         {data.closed ? (
                             <span className="text-fail font-medium">
@@ -170,9 +158,9 @@ export const PredictionEventCard = memo(function PredictionEventCard({
                             </span>
                         ) : null}
                         {volumeLabel ? <span>· {volumeLabel} Vol</span> : null}
-                    </div>
-                </div>
-            </div>
+                    </span>
+                }
+            />
 
             {data.outcomes.length ? (
                 <div className="mt-3 flex flex-col gap-2">

@@ -2,7 +2,6 @@
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { CardSurface } from '@dimensiondev/ui/CardSurface';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
@@ -10,6 +9,7 @@ import { type HTMLAttributes, memo, useEffect, useState } from 'react';
 
 import type { ArticleCardData, ArticleCardTarget } from '#/articleCardData.js';
 import { fetchArticleCard } from '#/articleCardFetch.js';
+import { CLIENT_CARD_SHELL, ClientCardError } from '#/ClientCard.js';
 
 export type { ArticleCardData, ArticleCardTarget } from '#/articleCardData.js';
 export { parseArticleCardPayload } from '#/articleCardData.js';
@@ -101,7 +101,7 @@ export const ArticleClientCard = memo(function ArticleClientCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = cn('my-4 p-3', className);
+    const shellClass = cn(CLIENT_CARD_SHELL, className);
 
     if (pending) {
         return (
@@ -117,17 +117,10 @@ export const ArticleClientCard = memo(function ArticleClientCard({
     if (error || !data) {
         return (
             <CardSurface {...rest} className={shellClass}>
-                <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
-                    <Trans>Couldn’t load this article</Trans>
-                    {shouldFetch ? (
-                        <ClickableButton
-                            className="text-main border-line rounded-lg border px-3 py-1 text-sm font-bold"
-                            onClick={() => setReloadKey((key) => key + 1)}
-                        >
-                            <Trans>Retry</Trans>
-                        </ClickableButton>
-                    ) : null}
-                </div>
+                <ClientCardError
+                    message={<Trans>Couldn’t load this article</Trans>}
+                    onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
+                />
             </CardSurface>
         );
     }

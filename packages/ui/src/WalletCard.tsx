@@ -3,12 +3,12 @@
 import { type SocialSource, Source } from '@dimensiondev/enums';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { CardSurface } from '@dimensiondev/ui/CardSurface';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLAttributes, memo, useEffect, useState } from 'react';
 
+import { CLIENT_CARD_SHELL, ClientCardError, ClientCardHeader, ClientCardHeaderSkeleton } from '#/ClientCard.js';
 import { LocalPrice } from '#/LocalPrice.js';
 import type { WalletCardData, WalletCardTarget, WalletConnectionPlatform } from '#/walletCardData.js';
 import { fetchWalletCard } from '#/walletCardFetch.js';
@@ -95,18 +95,12 @@ export const WalletCard = memo(function WalletCard({
     const pending = pendingProp || (shouldFetch && state.pending);
     const error = errorProp || (shouldFetch && state.error);
 
-    const shellClass = cn('my-4 p-3', className);
+    const shellClass = cn(CLIENT_CARD_SHELL, className);
 
     if (pending) {
         return (
             <CardSurface {...rest} pending className={shellClass}>
-                <div className="flex items-center gap-2">
-                    <span className="bg-bg size-10 shrink-0 rounded-full" />
-                    <div className="flex min-w-0 flex-1 flex-col gap-2">
-                        <span className="bg-bg h-4 w-2/5 rounded" />
-                        <span className="bg-bg h-3 w-1/3 rounded" />
-                    </div>
-                </div>
+                <ClientCardHeaderSkeleton />
             </CardSurface>
         );
     }
@@ -114,40 +108,34 @@ export const WalletCard = memo(function WalletCard({
     if (error || !data) {
         return (
             <CardSurface {...rest} className={shellClass}>
-                <div className="text-second flex flex-col items-center justify-center gap-2 py-4 text-sm">
-                    <Trans>Couldn’t load this wallet</Trans>
-                    {shouldFetch ? (
-                        <ClickableButton
-                            className="text-main border-line rounded-lg border px-3 py-1 text-sm font-bold"
-                            onClick={() => setReloadKey((key) => key + 1)}
-                        >
-                            <Trans>Retry</Trans>
-                        </ClickableButton>
-                    ) : null}
-                </div>
+                <ClientCardError
+                    message={<Trans>Couldn’t load this wallet</Trans>}
+                    onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
+                />
             </CardSurface>
         );
     }
 
     return (
         <CardSurface {...rest} href={data.href} className={shellClass}>
-            <div className="flex items-center gap-2">
-                <Avatar src={data.avatar} name={data.name} />
-                <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-main truncate text-sm font-bold leading-5">{data.name}</span>
-                    <span className="text-second truncate font-mono text-xs leading-4">{data.address}</span>
-                </div>
-                {data.netWorthUsd !== undefined ? (
-                    <div className="flex shrink-0 flex-col items-end">
-                        <span className="text-second text-xs leading-4">
-                            <Trans>Net worth</Trans>
-                        </span>
-                        <span className="text-main text-sm font-medium tabular-nums leading-5">
-                            <LocalPrice usd={data.netWorthUsd} compact digits={1} />
-                        </span>
-                    </div>
-                ) : null}
-            </div>
+            <ClientCardHeader
+                media={<Avatar src={data.avatar} name={data.name} />}
+                title={data.name}
+                subtitle={data.address}
+                monoSubtitle
+                trailing={
+                    data.netWorthUsd !== undefined ? (
+                        <div className="flex shrink-0 flex-col items-end">
+                            <span className="text-second text-xs leading-4">
+                                <Trans>Net worth</Trans>
+                            </span>
+                            <span className="text-main text-sm font-medium tabular-nums leading-5">
+                                <LocalPrice usd={data.netWorthUsd} compact digits={1} />
+                            </span>
+                        </div>
+                    ) : null
+                }
+            />
 
             {data.connections.length ? (
                 <div className="text-second mt-2 flex items-center gap-2">

@@ -76,7 +76,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({
                     <KindIcon title={title} busy={busy} />
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="text-main block truncate text-sm font-medium">{title}</span>
+                    <span className="text-main block truncate text-sm font-bold leading-5">{title}</span>
                     {expired ? (
                         <span className="text-danger block truncate text-xs">
                             <Trans>This preview has expired</Trans>

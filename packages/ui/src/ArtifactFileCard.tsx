@@ -41,7 +41,7 @@ export const ArtifactFileCard = memo(function ArtifactFileCard({
                     {busy === 'open' ? <LoadingIcon size="md" /> : icon}
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="text-main block truncate text-sm font-medium">{title}</span>
+                    <span className="text-main block truncate text-sm font-bold leading-5">{title}</span>
                     <span className="text-second block truncate text-xs">{meta}</span>
                 </span>
                 <Tooltip content={<Trans>Download</Trans>} placement="top">
