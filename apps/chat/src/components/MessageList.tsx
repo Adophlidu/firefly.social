@@ -11,6 +11,7 @@ import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { MessageQuickNav } from '@dimensiondev/ui/MessageQuickNav';
 import { collectMessageSources } from '@dimensiondev/ui/messageSources';
 import { MessageSourcesPanel } from '@dimensiondev/ui/MessageSourcesPanel';
+import { minimalWindowPart } from '@dimensiondev/ui/minimalActivity';
 import { ThinkingIndicator, ThinkingShimmer } from '@dimensiondev/ui/ThinkingIndicator';
 import { hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
@@ -198,10 +199,13 @@ export const MessageList = memo(function MessageList({
     const minimal = activityDisplay === 'minimal' && !hideActivityChrome;
     // What each row renders: minimal drops reasoning and background tool calls from assistant rows.
     const visibleMessages = useMemo(() => (minimal ? projectMinimalThread(messages) : messages), [minimal, messages]);
-    // Minimal also keeps a settled reply whose content was all activity, so its actions (reload) stay reachable.
+    // Minimal also keeps a settled reply whose content was all activity, so its actions (reload) stay reachable,
+    // and a streaming one whose only content is the open run in its one-line window.
     const rendersAssistant = (message: EveMessage, visibleMessage: EveMessage | undefined) =>
         hasVisibleContent(visibleMessage) ||
-        (minimal && hasVisibleContent(message) && message.metadata?.status !== 'streaming');
+        (minimal &&
+            hasVisibleContent(message) &&
+            (message.metadata?.status !== 'streaming' || minimalWindowPart(message as ChatMessage) !== undefined));
     // Pinned inside the latest reply when it rendered, so it sits above that reply's actions.
     const failureInReply =
         streamFailure !== null &&

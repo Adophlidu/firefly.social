@@ -26,20 +26,17 @@ describe('resolveMinimalActivityPlacement', () => {
         expect(resolveMinimalActivityPlacement('streaming', [user])).toEqual({ kind: 'thinking', afterIndex: 0 });
     });
 
-    it('breathes while reasoning and spins while a tool runs', () => {
-        expect(resolveMinimalActivityPlacement('streaming', [user, assistant([reasoning])])?.kind).toBe('thinking');
-        expect(resolveMinimalActivityPlacement('streaming', [user, assistant([reasoning, runningTool])])?.kind).toBe(
-            'tool',
-        );
-        expect(resolveMinimalActivityPlacement('streaming', [user, assistant([runningTool, doneTool])])?.kind).toBe(
-            'tool',
-        );
+    it('steps aside while the reply row shows a call in its one-line window', () => {
+        expect(resolveMinimalActivityPlacement('streaming', [user, assistant([reasoning])])).toBeNull();
+        expect(resolveMinimalActivityPlacement('streaming', [user, assistant([reasoning, runningTool])])).toBeNull();
+        expect(resolveMinimalActivityPlacement('streaming', [user, assistant([doneTool])])).toBeNull();
+        expect(resolveMinimalActivityPlacement('streaming', [user, assistant([text('done'), runningTool])])).toBeNull();
     });
 
-    it('keeps the indicator under earlier reply text while a later tool runs', () => {
-        expect(resolveMinimalActivityPlacement('streaming', [user, assistant([text('done'), runningTool])])).toEqual({
-            kind: 'tool',
-            afterIndex: 1,
+    it('breathes under the row while it has nothing to show yet', () => {
+        expect(resolveMinimalActivityPlacement('streaming', [user, assistant([{ type: 'step-start' }])])).toEqual({
+            kind: 'thinking',
+            afterIndex: 0,
         });
     });
 

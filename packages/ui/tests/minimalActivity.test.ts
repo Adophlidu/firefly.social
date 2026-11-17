@@ -1,7 +1,12 @@
 import type { ChatMessage, ChatMessagePart, ChatToolPart } from '#/chatToolTypes.js';
 import { describe, expect, it } from 'vitest';
 
-import { isMinimalVisiblePart, projectMinimalMessage, resolveMinimalActivity } from '#/minimalActivity.js';
+import {
+    isMinimalVisiblePart,
+    minimalWindowPart,
+    projectMinimalMessage,
+    resolveMinimalActivity,
+} from '#/minimalActivity.js';
 
 function assistant(parts: ChatMessagePart[]): ChatMessage {
     return { id: 'a1', role: 'assistant', metadata: { status: 'streaming' }, parts };
@@ -52,5 +57,30 @@ describe('resolveMinimalActivity', () => {
         expect(resolveMinimalActivity(assistant([tool('input-available', 'ask_question')]))).toBeNull();
         expect(resolveMinimalActivity(assistant([tool('approval-requested', 'bash')]))).toBeNull();
         expect(resolveMinimalActivity(assistant([doneText]))).toBeNull();
+    });
+});
+
+describe('minimalWindowPart', () => {
+    it('features the running call, then streaming reasoning, of the open run', () => {
+        const running = tool('input-available');
+        expect(minimalWindowPart(assistant([reasoning, running]))?.part).toBe(running);
+        expect(minimalWindowPart(assistant([tool('output-available'), reasoning]))?.part).toBe(reasoning);
+    });
+
+    it('keeps the last call in the window between steps', () => {
+        const done = tool('output-available');
+        expect(minimalWindowPart(assistant([done]))?.index).toBe(0);
+    });
+
+    it('empties once reply text closes the run, a card waits, or the turn settles', () => {
+        expect(minimalWindowPart(assistant([tool('output-available'), streamingText]))).toBeUndefined();
+        expect(minimalWindowPart(assistant([tool('input-available', 'ask_question')]))).toBeUndefined();
+        expect(
+            minimalWindowPart({
+                ...assistant([reasoning, tool('output-available')]),
+                metadata: { status: 'complete' },
+            }),
+        ).toBeUndefined();
+        expect(minimalWindowPart(assistant([]))).toBeUndefined();
     });
 });

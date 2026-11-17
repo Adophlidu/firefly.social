@@ -1,5 +1,10 @@
 import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
-import { type MinimalActivity, projectMinimalMessage, resolveMinimalActivity } from '@dimensiondev/ui/minimalActivity';
+import {
+    type MinimalActivity,
+    minimalWindowPart,
+    projectMinimalMessage,
+    resolveMinimalActivity,
+} from '@dimensiondev/ui/minimalActivity';
 import type { AgentTurnStatus } from '@dimensiondev/ui/turnActivity';
 import type { EveMessage } from 'eve/client';
 
@@ -22,8 +27,8 @@ export function projectMinimalThread(messages: readonly EveMessage[]): EveMessag
 
 /**
  * The one indicator the minimal display shows for the generating turn: a breathing dot while the
- * model starts or reasons, a spinner while a tool runs. `null` once reply text streams, while a
- * card waits on the user, and when the turn is settled.
+ * model starts, before the reply row has its one-line window. `null` while that window shows a
+ * call, once reply text streams, while a card waits on the user, and when the turn is settled.
  */
 export function resolveMinimalActivityPlacement(
     status: AgentTurnStatus,
@@ -37,7 +42,7 @@ export function resolveMinimalActivityPlacement(
             // An older row left `streaming` by a stop belongs to a finished turn.
             if (message.role === 'user' && !message.metadata?.queued) break;
             if (message.role !== 'assistant' || message.metadata?.status !== 'streaming') continue;
-            const kind = resolveMinimalActivity(message);
+            const kind = minimalWindowPart(message) ? null : resolveMinimalActivity(message);
             return kind ? { kind, afterIndex: placement?.afterIndex ?? index } : null;
         }
     }

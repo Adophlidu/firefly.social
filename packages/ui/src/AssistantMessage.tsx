@@ -14,7 +14,7 @@ import { collectMarketCharts } from '#/marketChart.js';
 import { MarketChartCard } from '#/MarketChartCard.js';
 import { MessageActions, type MessageFeedback } from '#/MessageActions.js';
 import { collectMessageSources, type MessageSource } from '#/messageSources.js';
-import { isMinimalVisiblePart } from '#/minimalActivity.js';
+import { isMinimalVisiblePart, minimalWindowPart } from '#/minimalActivity.js';
 import { OpenUiReply } from '#/openui/OpenUiReply.js';
 import { isOpenUiReply, openUiCallsComponent, stripOpenUiBlocks } from '#/openui/splitOpenUiBlocks.js';
 import { previousFileContent, writeTargetPath } from '#/parseFileWrite.js';
@@ -78,8 +78,8 @@ export interface AssistantMessageProps {
      */
     hideActivityChrome?: boolean;
     /**
-     * `minimal` drops reasoning and the tool calls that do not wait on the user, so neither a live
-     * activity row nor Worked forms; the host shows its own thinking / tool indicator meanwhile.
+     * `minimal` drops reasoning and the tool calls that do not wait on the user, so no activity row
+     * or Worked forms: an open run shows its newest call in a one-line window, and a closed one goes.
      */
     activityDisplay?: ChatActivityDisplay;
     /** `window` rolls a live tool-call run through a one-line window until it folds into Worked. */
@@ -227,6 +227,10 @@ export const AssistantMessage = memo(function AssistantMessage({
     const handleViewSources = useCallback(() => onViewSources?.(sources), [onViewSources, sources]);
     const hasQuestion = displayMessage.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
     const timeline = useMemo(() => buildTurnTimeline(displayMessage, { events }), [displayMessage, events]);
+    const minimalWindow = useMemo(
+        () => (!hideActivityChrome && activityDisplay === 'minimal' ? minimalWindowPart(message) : undefined),
+        [hideActivityChrome, activityDisplay, message],
+    );
     const fileThread = thread ?? [displayMessage];
     const sandboxPreviewInline =
         partsHaveClientTool(cardParts, '@firefly/sandbox-preview') ||
@@ -414,7 +418,24 @@ export const AssistantMessage = memo(function AssistantMessage({
             }
             liveNodes = [];
         };
+        let minimalWindowPlaced = !minimalWindow;
+        const placeMinimalWindow = () => {
+            if (minimalWindowPlaced || !minimalWindow) return;
+            minimalWindowPlaced = true;
+            rendered.push(
+                <ToolFeedbackWindow
+                    key={`minimal-window:${minimalWindow.index}`}
+                    part={minimalWindow.part}
+                    interactive={interactive}
+                    isStreaming={isStreaming}
+                    previousFileContent={priorFileContent(minimalWindow.part, minimalWindow.index)}
+                    onRespond={onRespond}
+                />,
+            );
+        };
         for (const [nodeIndex, node] of timeline.entries()) {
+            // Minimal: the window sits where its run is, between the parts around it.
+            if (minimalWindow && node.type === 'standalone' && node.index > minimalWindow.index) placeMinimalWindow();
             if (toolCallDisplay === 'window' && node.type !== 'worked' && node.live) {
                 liveNodes.push([node, nodeIndex]);
                 continue;
@@ -424,6 +445,7 @@ export const AssistantMessage = memo(function AssistantMessage({
         }
 
         flushLive();
+        placeMinimalWindow();
         return rendered;
     };
 

@@ -1,7 +1,8 @@
 import { type ChatMessage, type ChatMessagePart, hasVisibleText } from '#/chatToolTypes.js';
 import { isQuestionInputPart } from '#/resolveInputAnswer.js';
+import { buildTurnTimeline, type FeaturedToolPart, featuredToolPart, type TimelinePart } from '#/turnTimeline.js';
 
-/** What the minimal activity display shows while a turn works: a breathing dot, or a spinner for a running tool. */
+/** What the minimal activity display shows while a turn works and nothing is in its window: a breathing dot, or a spinner. */
 export type MinimalActivity = 'thinking' | 'tool';
 
 function isRunningTool(part: ChatMessagePart): boolean {
@@ -71,4 +72,18 @@ export function resolveMinimalActivity(message: ChatMessage): MinimalActivity | 
         default:
             return 'thinking';
     }
+}
+
+/**
+ * The tool call or reasoning the minimal display rolls through its one-line window: the newest
+ * call of a run that is still open. `undefined` once the run closes, so a finished run leaves no trace.
+ */
+export function minimalWindowPart(message: ChatMessage): FeaturedToolPart | undefined {
+    const live: TimelinePart[] = [];
+    for (const node of buildTurnTimeline(message)) {
+        if (node.type === 'worked' || !node.live) continue;
+        if (node.type === 'group') live.push(...node.group.parts);
+        else live.push(node);
+    }
+    return featuredToolPart(live);
 }
