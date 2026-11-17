@@ -1,11 +1,22 @@
 'use client';
 
 import { ModalBody } from '@dimensiondev/ui/ModalBody';
+import { ModalEscapeContext } from '@dimensiondev/ui/ModalEscapeContext';
 import { getServerTopModal, getTopModal, pushModal, subscribeModalStack } from '@dimensiondev/ui/modalStack';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { cn } from '@dimensiondev/utils/cn';
 import { Dialog, Transition } from '@headlessui/react';
-import { Fragment, memo, type MouseEvent, type ReactNode, useEffect, useId, useRef, useSyncExternalStore } from 'react';
+import {
+    Fragment,
+    memo,
+    type MouseEvent,
+    type ReactNode,
+    useEffect,
+    useId,
+    useLayoutEffect,
+    useRef,
+    useSyncExternalStore,
+} from 'react';
 
 function stopPropagation(event: MouseEvent) {
     event.stopPropagation();
@@ -27,9 +38,8 @@ export interface ModalProps {
     enableBack?: boolean;
     enableBackdrop?: boolean;
     /**
-     * Close the `onClose` of the dialog.
-     * The `onClose` of Dialog will respond to all click events outside the `Dialog.Panel`.
-     * Problems may occur when ConfirmModal is in use. Note, this will also close all shortcut keys for close.
+     * Disable headlessui's own `onClose`, which fires on Escape and on clicks outside a `Dialog.Panel`.
+     * Escape still presses the close/back button of the modal's `ModalTitle` when it shows one.
      */
     disableDialogClose?: boolean;
     disableBackdropClose?: boolean;
@@ -79,102 +89,124 @@ export const Modal = memo(function Modal({
     const topModal = useSyncExternalStore(subscribeModalStack, getTopModal, getServerTopModal);
     const covered = hidden || (open && topModal !== undefined && topModal !== id);
 
+    // Escape presses the visible close/back button of the top modal's ModalTitle, if it has one.
+    const escapeActionRef = useRef<(() => void) | null>(null);
+    const activeRef = useRef(false);
+    activeRef.current = open && !covered;
+
+    // On window so layers inside the modal (menus, editors, the gif picker) see Escape first, and
+    // registered once at mount so it runs before the noop handler of headlessui's Dialog, which
+    // mounts later and marks every Escape as handled.
+    useLayoutEffect(() => {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            const action = escapeActionRef.current;
+            if (!activeRef.current || !action) return;
+            if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+            event.preventDefault();
+            action();
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, []);
+
     return (
-        <Transition appear show={open} as={Fragment} afterLeave={onExited}>
-            <Dialog
-                className={cn('z-modal relative', dialogClassName)}
-                onClose={disableDialogClose ? () => {} : onClose}
-                tabIndex={-1}
-            >
-                <div
-                    className={cn('fixed inset-0 transition-opacity duration-200', {
-                        'invisible opacity-0': covered,
-                    })}
+        <ModalEscapeContext.Provider value={escapeActionRef}>
+            <Transition appear show={open} as={Fragment} afterLeave={onExited}>
+                <Dialog
+                    className={cn('z-modal relative', dialogClassName)}
+                    onClose={disableDialogClose ? () => {} : onClose}
+                    tabIndex={-1}
                 >
                     <div
-                        className={cn(
-                            // Phones: a titled modal is a bottom sheet, so the container pins it to the bottom edge.
-                            'flex min-h-full items-center justify-center p-0 text-center md:p-4',
-                            { 'max-md:items-end': !!title },
-                            dialogPanelClassName,
-                        )}
-                        ref={ref}
-                        tabIndex={-1}
+                        className={cn('fixed inset-0 transition-opacity duration-200', {
+                            'invisible opacity-0': covered,
+                        })}
                     >
-                        {enableBackdrop ? (
+                        <div
+                            className={cn(
+                                // Phones: a titled modal is a bottom sheet, so the container pins it to the bottom edge.
+                                'flex min-h-full items-center justify-center p-0 text-center md:p-4',
+                                { 'max-md:items-end': !!title },
+                                dialogPanelClassName,
+                            )}
+                            ref={ref}
+                            tabIndex={-1}
+                        >
+                            {enableBackdrop ? (
+                                <Transition.Child
+                                    as="div"
+                                    className="bg-main/25 fixed inset-0"
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0"
+                                    enterTo="opacity-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100"
+                                    leaveTo="opacity-0"
+                                    onClick={(ev) => {
+                                        ev.preventDefault();
+                                        ev.stopPropagation();
+                                        if (disableBackdropClose) return;
+                                        onClose?.();
+                                    }}
+                                />
+                            ) : null}
                             <Transition.Child
                                 as="div"
-                                className="bg-main/25 fixed inset-0"
+                                className="contents"
                                 enter="ease-out duration-300"
                                 enterFrom="opacity-0"
                                 enterTo="opacity-100"
                                 leave="ease-in duration-200"
                                 leaveFrom="opacity-100"
                                 leaveTo="opacity-0"
-                                onClick={(ev) => {
-                                    ev.preventDefault();
-                                    ev.stopPropagation();
-                                    if (disableBackdropClose) return;
-                                    onClose?.();
-                                }}
-                            />
-                        ) : null}
-                        <Transition.Child
-                            as="div"
-                            className="contents"
-                            enter="ease-out duration-300"
-                            enterFrom="opacity-0"
-                            enterTo="opacity-100"
-                            leave="ease-in duration-200"
-                            leaveFrom="opacity-100"
-                            leaveTo="opacity-0"
-                        >
-                            {title ? (
-                                <div
-                                    className={cn(
-                                        'bg-bgModal relative z-10 flex flex-col rounded-md md:rounded-xl',
-                                        // Bottom sheet below md (#11852 section 6): full width, rounded top,
-                                        // at most 90% of the screen with the body scrolling under the title.
-                                        'max-md:max-h-[90dvh] max-md:w-full max-md:rounded-b-none max-md:rounded-t-2xl',
-                                        {
-                                            'w-[520px]': size === 'lg',
-                                            'w-[485px]': size === 'md',
-                                            'w-[400px]': size === 'sm',
-                                            'w-[355px]': size === 'xs',
-                                        },
-                                        className,
-                                    )}
-                                    onClick={stopPropagation}
-                                >
-                                    <span
-                                        aria-hidden
-                                        className="bg-secondaryLine mx-auto mt-2 h-1 w-10 shrink-0 rounded-full md:hidden"
-                                    />
-                                    <ModalTitle
-                                        title={title}
-                                        actions={titleActions}
-                                        enableClose={enableClose}
-                                        enableBack={enableBack}
-                                        onClose={onClose}
-                                        onBack={onBack}
-                                        className={titleClassName}
-                                    />
-                                    <ModalBody
+                            >
+                                {title ? (
+                                    <div
                                         className={cn(
-                                            'max-md:min-h-0 max-md:flex-1 max-md:overflow-y-auto max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom))]',
-                                            panelClassName,
+                                            'bg-bgModal relative z-10 flex flex-col rounded-md md:rounded-xl',
+                                            // Bottom sheet below md (#11852 section 6): full width, rounded top,
+                                            // at most 90% of the screen with the body scrolling under the title.
+                                            'max-md:max-h-[90dvh] max-md:w-full max-md:rounded-b-none max-md:rounded-t-2xl',
+                                            {
+                                                'w-[520px]': size === 'lg',
+                                                'w-[485px]': size === 'md',
+                                                'w-[400px]': size === 'sm',
+                                                'w-[355px]': size === 'xs',
+                                            },
+                                            className,
                                         )}
+                                        onClick={stopPropagation}
                                     >
-                                        {children}
-                                    </ModalBody>
-                                </div>
-                            ) : (
-                                children
-                            )}
-                        </Transition.Child>
+                                        <span
+                                            aria-hidden
+                                            className="bg-secondaryLine mx-auto mt-2 h-1 w-10 shrink-0 rounded-full md:hidden"
+                                        />
+                                        <ModalTitle
+                                            title={title}
+                                            actions={titleActions}
+                                            enableClose={enableClose}
+                                            enableBack={enableBack}
+                                            onClose={onClose}
+                                            onBack={onBack}
+                                            className={titleClassName}
+                                        />
+                                        <ModalBody
+                                            className={cn(
+                                                'max-md:min-h-0 max-md:flex-1 max-md:overflow-y-auto max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom))]',
+                                                panelClassName,
+                                            )}
+                                        >
+                                            {children}
+                                        </ModalBody>
+                                    </div>
+                                ) : (
+                                    children
+                                )}
+                            </Transition.Child>
+                        </div>
                     </div>
-                </div>
-            </Dialog>
-        </Transition>
+                </Dialog>
+            </Transition>
+        </ModalEscapeContext.Provider>
     );
 });

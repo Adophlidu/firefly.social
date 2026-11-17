@@ -3,10 +3,11 @@
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { ModalEscapeContext } from '@dimensiondev/ui/ModalEscapeContext';
 import { cn } from '@dimensiondev/utils/cn';
 import { DialogTitle } from '@headlessui/react';
 import { useLingui } from '@lingui/react/macro';
-import { memo, type ReactNode } from 'react';
+import { memo, type ReactNode, use, useLayoutEffect } from 'react';
 
 export interface ModalTitleProps {
     className?: string;
@@ -33,6 +34,17 @@ export const ModalTitle = memo(function ModalTitle({
     onClose,
 }: ModalTitleProps) {
     const { t } = useLingui();
+
+    // Escape in the enclosing Modal does what the visible button does.
+    const escapeActionRef = use(ModalEscapeContext);
+    const escapeAction = buttonDisabled ? undefined : enableClose ? onClose : enableBack ? onBack : undefined;
+    useLayoutEffect(() => {
+        if (!escapeActionRef || !escapeAction) return;
+        escapeActionRef.current = escapeAction;
+        return () => {
+            if (escapeActionRef.current === escapeAction) escapeActionRef.current = null;
+        };
+    }, [escapeActionRef, escapeAction]);
 
     return (
         <DialogTitle
