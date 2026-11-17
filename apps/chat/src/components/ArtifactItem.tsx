@@ -12,6 +12,7 @@ import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { TableIcon } from '@dimensiondev/icons/TableIcon';
+import { UploadIcon } from '@dimensiondev/icons/UploadIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuActionItem } from '@dimensiondev/ui/MenuActionItem';
@@ -26,7 +27,7 @@ import { type ComponentType, memo, useEffect, useRef, useState } from 'react';
 import { artifactKindLabel } from '#/lib/artifactKindLabel.js';
 import type { Artifact } from '#/lib/artifacts.js';
 
-export type ArtifactAction = 'open' | 'download' | 'ask' | 'delete';
+export type ArtifactAction = 'open' | 'download' | 'ask' | 'replace' | 'delete';
 
 const TITLE_MAX_LENGTH = 200;
 
@@ -188,6 +189,9 @@ export const ArtifactItem = memo(function ArtifactItem({
                 </MenuActionItem>
                 <MenuActionItem icon={<EditIcon className="size-4" />} onSelect={startRename}>
                     <Trans>Rename</Trans>
+                </MenuActionItem>
+                <MenuActionItem icon={<UploadIcon className="size-4" />} onSelect={() => onAction(artifact, 'replace')}>
+                    <Trans>Upload new version</Trans>
                 </MenuActionItem>
                 <MenuActionItem
                     danger

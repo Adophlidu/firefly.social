@@ -1427,6 +1427,9 @@ msgstr "Billetera"
 msgid "Sources"
 msgstr "Fuentes"
 
+msgid "Price History"
+msgstr "Historial de precios"
+
 msgid "You can't send a tip to yourself."
 msgstr "No puedes enviarte una propina a ti mismo."
 

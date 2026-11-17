@@ -42,6 +42,7 @@ import {
     renameArtifact,
     sortArtifacts,
     uploadArtifact,
+    uploadArtifactVersion,
 } from '#/lib/artifacts.js';
 import { ARTIFACT_VIEW_STORAGE_KEY } from '#/lib/artifactViewPreference.js';
 import { resolveAttachmentMediaType } from '#/lib/chatAttachments.js';
@@ -145,6 +146,8 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         pending: null,
     });
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const versionInputRef = useRef<HTMLInputElement>(null);
+    const versionTargetRef = useRef<Artifact | null>(null);
     const filesRef = useRef<HTMLDivElement>(null);
     const sentinelRef = useRef<HTMLDivElement>(null);
     // The cursor a filter fill already requested. Reset when the list or the filter changes
@@ -205,6 +208,12 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                 setDialog({ open: true, pending: { artifact } });
                 return;
             }
+            if (action === 'replace') {
+                if (busyId) return;
+                versionTargetRef.current = artifact;
+                versionInputRef.current?.click();
+                return;
+            }
             if (action === 'ask') {
                 const ref = toArtifactAttachmentRef(artifact);
                 if (embedded) {
@@ -224,6 +233,49 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         },
         [busyId, embedded, enqueueSnackbar, openArtifact, router, t],
     );
+
+    /** Says why a file cannot be uploaded, and returns false, before any request is made. */
+    const canUpload = useCallback(
+        (file: File) => {
+            if (!isAcceptedArtifactFile(file.name)) {
+                enqueueSnackbar(t`${file.name}: this file type isn't supported.`, { variant: 'error' });
+                return false;
+            }
+            if (file.size === 0 || file.size > MAX_ARTIFACT_BYTES) {
+                enqueueSnackbar(t`${file.name}: files must be under 25 MB and not empty.`, { variant: 'error' });
+                return false;
+            }
+            return true;
+        },
+        [enqueueSnackbar, t],
+    );
+
+    const handleVersionFile = (event: ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        const artifact = versionTargetRef.current;
+        versionTargetRef.current = null;
+        if (!file || !artifact || !canUpload(file)) return;
+        const typed = file.type ? file : new Blob([file], { type: resolveAttachmentMediaType(file) });
+        setBusyId(artifact.artifactId);
+        void uploadArtifactVersion(artifact.artifactId, typed, { filename: file.name })
+            .then(({ artifact: updated, created }) => {
+                if (!created) {
+                    enqueueSnackbar(t`That file is the same as the latest version.`, { variant: 'info' });
+                    return;
+                }
+                upsert(updated);
+            })
+            .catch((uploadError: unknown) => {
+                enqueueSnackbar(
+                    uploadError instanceof ApiError && uploadError.status === 415
+                        ? t`${file.name}: this file type isn't supported.`
+                        : t`Could not upload ${file.name}.`,
+                    { variant: 'error' },
+                );
+            })
+            .finally(() => setBusyId(null));
+    };
 
     const closeDialog = () => setDialog((current) => ({ ...current, open: false }));
 
@@ -255,15 +307,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         (files: readonly File[]) => {
             const accepted: File[] = [];
             for (const file of files) {
-                if (!isAcceptedArtifactFile(file.name)) {
-                    enqueueSnackbar(t`${file.name}: this file type isn't supported.`, { variant: 'error' });
-                    continue;
-                }
-                if (file.size === 0 || file.size > MAX_ARTIFACT_BYTES) {
-                    enqueueSnackbar(t`${file.name}: files must be under 25 MB and not empty.`, { variant: 'error' });
-                    continue;
-                }
-                accepted.push(file);
+                if (canUpload(file)) accepted.push(file);
             }
 
             if (!accepted.length) return;
@@ -316,7 +360,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                 }),
             );
         },
-        [enqueueSnackbar, t, upsert],
+        [canUpload, enqueueSnackbar, t, upsert],
     );
 
     const handleFiles = (event: ChangeEvent<HTMLInputElement>) => {
@@ -548,6 +592,13 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                             accept={ARTIFACT_ACCEPT}
                             className="hidden"
                             onChange={handleFiles}
+                        />
+                        <input
+                            ref={versionInputRef}
+                            type="file"
+                            accept={ARTIFACT_ACCEPT}
+                            className="hidden"
+                            onChange={handleVersionFile}
                         />
                     </header>
 

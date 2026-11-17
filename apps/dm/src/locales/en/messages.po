@@ -1426,6 +1426,9 @@ msgstr "Wallet"
 msgid "Sources"
 msgstr "Sources"
 
+msgid "Price History"
+msgstr "Price History"
+
 msgid "You can't send a tip to yourself."
 msgstr "You can't send a tip to yourself."
 

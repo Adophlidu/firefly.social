@@ -1610,6 +1610,9 @@ msgid "# transaction"
 msgid_plural "# transactions"
 msgstr[0] "# 筆交易"
 
+msgid "Upload new version"
+msgstr "上傳新版本"
+
 msgid "Sat"
 msgstr "六"
 
@@ -1808,6 +1811,9 @@ msgstr "錢包"
 msgid "Sources"
 msgstr "來源"
 
+msgid "Price History"
+msgstr "價格走勢"
+
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "目前帳號暫無 AI 使用資格，請聯絡管理員申請加入白名單。"
 
@@ -1941,6 +1947,9 @@ msgstr "最佳 ETH 質押池"
 msgid "Prediction Categories"
 msgstr "預測分類"
 
+msgid "That file is the same as the latest version."
+msgstr "該檔案與最新版本相同。"
+
 msgid "Settings"
 msgstr "設定"
 
@@ -2066,6 +2075,7 @@ msgstr "無法複製連結。"
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "X 上影響力前 5 的加密帳號是誰？他們投了哪些項目？"
 
+#. placeholder {0}: file.name
 #. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "無法上傳 {0}。"

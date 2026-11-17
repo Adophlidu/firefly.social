@@ -1610,6 +1610,9 @@ msgid "# transaction"
 msgid_plural "# transactions"
 msgstr[0] "# 件のトランザクション"
 
+msgid "Upload new version"
+msgstr "新しいバージョンをアップロード"
+
 msgid "Sat"
 msgstr "土"
 
@@ -1808,6 +1811,9 @@ msgstr "ウォレット"
 msgid "Sources"
 msgstr "出典"
 
+msgid "Price History"
+msgstr "価格履歴"
+
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "このアカウントにはまだ Firefly AI の利用資格がありません。ホワイトリストへの追加は管理者にお問い合わせください。"
 
@@ -1941,6 +1947,9 @@ msgstr "おすすめの ETH ステーキングプール"
 msgid "Prediction Categories"
 msgstr "予測カテゴリ"
 
+msgid "That file is the same as the latest version."
+msgstr "このファイルは最新バージョンと同じです。"
+
 msgid "Settings"
 msgstr "設定"
 
@@ -2066,6 +2075,7 @@ msgstr "リンクをコピーできませんでした。"
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "X で最も影響力のあるクリプトアカウント上位 5 つは？それぞれ何に投資している？"
 
+#. placeholder {0}: file.name
 #. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "{0} をアップロードできませんでした。"

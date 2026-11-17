@@ -31,6 +31,7 @@ const TOOL_TITLES: Record<string, () => string> = {
     write_file: () => t`Write File`,
     todo: () => t`Todo`,
     crypto_quotes_latest: () => t`Crypto Quotes`,
+    crypto_price_history: () => t`Price History`,
     get_crypto_metadata: () => t`Crypto Metadata`,
     exchange_info: () => t`Exchange Info`,
     fear_and_greed_latest: () => t`Fear and Greed`,
@@ -97,6 +98,7 @@ const TOOL_PREFIX_BRANDS: Array<{ prefix: string; brand: string }> = [
 
 const TOOL_VARIANTS: Record<string, ToolRowVariant> = {
     crypto_quotes_latest: 'market',
+    crypto_price_history: 'market',
     get_crypto_metadata: 'market',
     exchange_info: 'market',
     fear_and_greed_latest: 'market',

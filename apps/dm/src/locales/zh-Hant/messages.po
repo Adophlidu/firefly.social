@@ -1412,6 +1412,9 @@ msgstr "錢包"
 msgid "Sources"
 msgstr "來源"
 
+msgid "Price History"
+msgstr "價格走勢"
+
 msgid "You can't send a tip to yourself."
 msgstr "無法給自己發送打賞。"
 

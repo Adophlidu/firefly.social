@@ -6681,6 +6681,9 @@ msgstr "钱包"
 msgid "Sources"
 msgstr "来源"
 
+msgid "Price History"
+msgstr "价格走势"
+
 msgid "Failed to read avatar file, please try again."
 msgstr "头像读取失败，请重试"
 

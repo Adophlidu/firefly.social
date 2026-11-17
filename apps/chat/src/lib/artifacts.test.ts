@@ -16,6 +16,7 @@ import {
     parsePinnedArtifactContentUrl,
     sortArtifacts,
     uploadArtifact,
+    uploadArtifactVersion,
 } from '#/lib/artifacts.js';
 
 vi.mock('#/lib/auth.js', () => ({
@@ -380,5 +381,52 @@ describe('uploadArtifact', () => {
             }),
         ).rejects.toMatchObject({ name: 'AbortError' });
         expect(FakeXHR.latest).toBeNull();
+    });
+});
+
+describe('uploadArtifactVersion', () => {
+    afterEach(() => {
+        FakeXHR.latest = null;
+        vi.unstubAllGlobals();
+    });
+
+    it('posts the bytes to the versions route and reports whether a version was stored', async () => {
+        vi.stubGlobal('XMLHttpRequest', FakeXHR);
+        const blob = new Blob(['v2'], { type: 'text/plain' });
+        const pending = uploadArtifactVersion('a 1', blob, { filename: 'note v2.txt' });
+
+        await vi.waitFor(() => expect(FakeXHR.latest?.url).toBeTruthy());
+        const xhr = FakeXHR.latest!;
+        expect(xhr.method).toBe('POST');
+        expect(xhr.url).toBe(`${EVE_HOST}/api/artifacts/a%201/versions?filename=note+v2.txt`);
+        expect(xhr.body).toBe(blob);
+        xhr.status = 201;
+        xhr.responseText = JSON.stringify({
+            ok: true,
+            artifact: artifact({ latestVersion: 2 }),
+            version: { version: 2 },
+            created: true,
+        });
+        xhr.onload?.();
+
+        await expect(pending).resolves.toMatchObject({ artifact: { latestVersion: 2 }, created: true });
+    });
+
+    it('passes created: false through when the bytes match the latest version', async () => {
+        vi.stubGlobal('XMLHttpRequest', FakeXHR);
+        const pending = uploadArtifactVersion('a1', new Blob(['v1'], { type: 'text/plain' }), { filename: 'note.txt' });
+
+        await vi.waitFor(() => expect(FakeXHR.latest).not.toBeNull());
+        const xhr = FakeXHR.latest!;
+        xhr.status = 200;
+        xhr.responseText = JSON.stringify({
+            ok: true,
+            artifact: artifact({}),
+            version: { version: 1 },
+            created: false,
+        });
+        xhr.onload?.();
+
+        await expect(pending).resolves.toMatchObject({ created: false });
     });
 });

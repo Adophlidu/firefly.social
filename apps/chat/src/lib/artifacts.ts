@@ -121,10 +121,46 @@ export async function uploadArtifact(
     const path = `/api/artifacts?${params.toString()}`;
     const privateHeaders: Record<string, string> = options.isPrivate ? { [PRIVATE_SESSION_HEADER]: '1' } : {};
     const headers = { ...(await getAuthHeaders()), ...privateHeaders };
-    return postArtifact(path, file, headers, options.onProgress, options.signal);
+    const { artifact } = await postArtifact<{ artifact: Artifact }>(
+        path,
+        file,
+        headers,
+        options.onProgress,
+        options.signal,
+    );
+    return artifact;
 }
 
-function parseUploadedArtifact(status: number, text: string): Artifact {
+export interface ArtifactVersionUpload {
+    readonly artifact: Artifact;
+    /** False when the bytes equal the latest version's; nothing new was stored. */
+    readonly created: boolean;
+}
+
+/** Stores `file` as the artifact's next version; its title and source stay. */
+export async function uploadArtifactVersion(
+    artifactId: string,
+    file: Blob,
+    options: {
+        filename: string;
+        /** Byte progress, 0 to 1. */
+        onProgress?: (fraction: number) => void;
+        signal?: AbortSignal;
+    },
+): Promise<ArtifactVersionUpload> {
+    const params = new URLSearchParams({ filename: options.filename });
+    const path = `/api/artifacts/${encodeURIComponent(artifactId)}/versions?${params.toString()}`;
+    const { artifact, created } = await postArtifact<{ artifact: Artifact; created: boolean }>(
+        path,
+        file,
+        await getAuthHeaders(),
+        options.onProgress ?? (() => undefined),
+        options.signal,
+    );
+    return { artifact, created };
+}
+
+function parseUploadResponse<T>(status: number, text: string): T {
     let body: unknown;
     try {
         body = JSON.parse(text);
@@ -135,19 +171,19 @@ function parseUploadedArtifact(status: number, text: string): Artifact {
     if (typeof body !== 'object' || body === null || !('ok' in body)) {
         throw new Error(`Request failed (${status})`);
     }
-    const result = body as { ok: true; artifact: Artifact } | { ok: false; error: string };
+    const result = body as ({ ok: true } & T) | { ok: false; error: string };
     if (!result.ok) throw new ApiError(result.error, status);
-    return result.artifact;
+    return result;
 }
 
 /** XHR for `upload.onprogress`, which fetch does not expose. */
-function postArtifact(
+function postArtifact<T>(
     path: string,
     file: Blob,
     headers: Readonly<Record<string, string>>,
     onProgress: (fraction: number) => void,
     signal?: AbortSignal,
-): Promise<Artifact> {
+): Promise<T> {
     return new Promise((resolve, reject) => {
         if (signal?.aborted) {
             reject(new DOMException('Upload aborted', 'AbortError'));
@@ -165,7 +201,7 @@ function postArtifact(
         };
         xhr.onload = () => {
             try {
-                resolve(parseUploadedArtifact(xhr.status, xhr.responseText));
+                resolve(parseUploadResponse<T>(xhr.status, xhr.responseText));
             } catch (error) {
                 reject(error);
             }

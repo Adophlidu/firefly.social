@@ -1610,6 +1610,9 @@ msgid "# transaction"
 msgid_plural "# transactions"
 msgstr[0] "# 笔交易"
 
+msgid "Upload new version"
+msgstr "上传新版本"
+
 msgid "Sat"
 msgstr "六"
 
@@ -1808,6 +1811,9 @@ msgstr "钱包"
 msgid "Sources"
 msgstr "来源"
 
+msgid "Price History"
+msgstr "价格走势"
+
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "当前账号暂无 AI 使用资格，请联系管理员申请加入白名单。"
 
@@ -1941,6 +1947,9 @@ msgstr "最佳 ETH 质押池"
 msgid "Prediction Categories"
 msgstr "预测分类"
 
+msgid "That file is the same as the latest version."
+msgstr "该文件与最新版本相同。"
+
 msgid "Settings"
 msgstr "设置"
 
@@ -2066,6 +2075,7 @@ msgstr "无法复制链接。"
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "X 上影响力前 5 的加密账号是谁？他们投了哪些项目？"
 
+#. placeholder {0}: file.name
 #. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "无法上传 {0}。"

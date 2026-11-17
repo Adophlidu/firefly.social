@@ -1412,6 +1412,9 @@ msgstr "지갑"
 msgid "Sources"
 msgstr "출처"
 
+msgid "Price History"
+msgstr "가격 기록"
+
 msgid "You can't send a tip to yourself."
 msgstr "자신에게는 팁을 보낼 수 없습니다."
 

@@ -28,6 +28,7 @@ describe('toolRowModel', () => {
 
     it.each([
         ['market_data', 'Market Data', 'market'],
+        ['crypto_price_history', 'Price History', 'market'],
         ['okx_cex_market', 'OKX Market', 'market'],
         ['okx_cex_request', 'OKX Account', 'trade'],
         ['okx_cex_connect', 'Connect OKX', 'trade'],

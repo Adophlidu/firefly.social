@@ -1225,6 +1225,9 @@ msgstr "Wallet"
 msgid "Sources"
 msgstr "Sources"
 
+msgid "Price History"
+msgstr "Price History"
+
 msgid "Telegram"
 msgstr "Telegram"
 

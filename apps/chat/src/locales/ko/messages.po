@@ -1610,6 +1610,9 @@ msgid "# transaction"
 msgid_plural "# transactions"
 msgstr[0] "트랜잭션 #개"
 
+msgid "Upload new version"
+msgstr "새 버전 업로드"
+
 msgid "Sat"
 msgstr "토"
 
@@ -1808,6 +1811,9 @@ msgstr "지갑"
 msgid "Sources"
 msgstr "출처"
 
+msgid "Price History"
+msgstr "가격 기록"
+
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "이 계정은 아직 Firefly AI를 사용할 수 없습니다. 화이트리스트 추가는 관리자에게 문의하세요."
 
@@ -1941,6 +1947,9 @@ msgstr "최고의 ETH 스테이킹 풀"
 msgid "Prediction Categories"
 msgstr "예측 카테고리"
 
+msgid "That file is the same as the latest version."
+msgstr "이 파일은 최신 버전과 같습니다."
+
 msgid "Settings"
 msgstr "설정"
 
@@ -2066,6 +2075,7 @@ msgstr "링크를 복사하지 못했습니다."
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "X에서 가장 영향력 있는 크립토 계정 상위 5개는 누구이고, 어디에 투자했나요?"
 
+#. placeholder {0}: file.name
 #. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "{0}을(를) 업로드하지 못했습니다."

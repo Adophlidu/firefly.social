@@ -1412,6 +1412,9 @@ msgstr "ウォレット"
 msgid "Sources"
 msgstr "出典"
 
+msgid "Price History"
+msgstr "価格履歴"
+
 msgid "You can't send a tip to yourself."
 msgstr "自分自身にチップを送ることはできません。"
 

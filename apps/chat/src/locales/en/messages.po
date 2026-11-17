@@ -1624,6 +1624,9 @@ msgid_plural "# transactions"
 msgstr[0] "# transaction"
 msgstr[1] "# transactions"
 
+msgid "Upload new version"
+msgstr "Upload new version"
+
 msgid "Sat"
 msgstr "Sat"
 
@@ -1822,6 +1825,9 @@ msgstr "Wallet"
 msgid "Sources"
 msgstr "Sources"
 
+msgid "Price History"
+msgstr "Price History"
+
 msgid "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 msgstr "This account isn't eligible for Firefly AI yet. Contact an admin to join the whitelist."
 
@@ -1956,6 +1962,9 @@ msgstr "Best ETH staking pools"
 msgid "Prediction Categories"
 msgstr "Prediction Categories"
 
+msgid "That file is the same as the latest version."
+msgstr "That file is the same as the latest version."
+
 msgid "Settings"
 msgstr "Settings"
 
@@ -2081,6 +2090,7 @@ msgstr "Could not copy the link."
 msgid "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 msgstr "Who are the 5 most influential crypto accounts on X, and what have they invested in?"
 
+#. placeholder {0}: file.name
 #. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "Could not upload {0}."
