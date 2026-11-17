@@ -270,10 +270,12 @@ export const FireflyLink = memo(function FireflyLink({
     const display = displayProp !== undefined ? displayProp : state.status === 'done' ? state.display : null;
     const pending = pendingProp || (shouldFetch && state.status === 'pending');
     const fallback = resolveFireflyLinkPendingLabel(target);
+    // A tx is identified by its hash; link text like "Firefly" or "here" names nothing.
+    const writtenLabel = target.kind === 'tx' ? undefined : label;
     const platform = target.kind === 'post' ? fireflyLinkPlatformName(target.source) : '';
     const genericLabel = target.kind === 'post' ? t`${platform} post` : target.kind === 'article' ? t`Article` : '';
-    const primary = display?.primary ?? label ?? fallback?.primary ?? genericLabel;
-    const secondary: ReactNode = display ? display.secondary : label ? undefined : fallback?.secondary;
+    const primary = display?.primary ?? writtenLabel ?? fallback?.primary ?? genericLabel;
+    const secondary: ReactNode = display ? display.secondary : writtenLabel ? undefined : fallback?.secondary;
     const href = hrefProp ?? resolveFireflyLinkHref(target, SITE_URL_OFFICIAL);
 
     const anchor = (
