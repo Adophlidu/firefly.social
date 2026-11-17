@@ -108,3 +108,16 @@ export function resolveSwapDetailRefetchInterval({
     // flow — that page would otherwise render a blank owner and a missing token card until reload.
     return isSwapDetailSettled(activity, shouldPollIntent) ? false : SWAP_DETAIL_POLL_INTERVAL;
 }
+
+/**
+ * True when the poll window has closed without the detail ever becoming renderable: the query
+ * still holds the realtime placeholder the backend returns for a transaction its indexer does
+ * not know (a pending entry with no owner and no token legs, timestamped "now"). Rendering that
+ * placeholder would present made-up data — "Swapped on Firefly, Block 0" — as if it were the
+ * transaction, so the page should say it could not get the information instead.
+ */
+export function hasSwapDetailTimedOut({ activity, isIntent, elapsedMs }: SwapDetailPollingOptions): boolean {
+    if (!isPollWindowSpent(elapsedMs)) return false;
+    if (!activity) return false;
+    return !isSwapDetailSettled(activity, isSwapIntentActivity(activity, isIntent));
+}

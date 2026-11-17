@@ -330,6 +330,9 @@ msgstr "ウォレット接続中"
 msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 msgstr "サンドボックスから <0>{sandboxHost}</0> へのアクセスを許可しますか？"
 
+msgid "Failed to get information of the transaction"
+msgstr "トランザクション情報の取得に失敗しました"
+
 msgid "Thinking…"
 msgstr "考え中…"
 

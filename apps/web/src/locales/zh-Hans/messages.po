@@ -330,6 +330,9 @@ msgstr "连接中钱包"
 msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
 msgstr "允许沙箱访问 <0>{sandboxHost}</0> 吗？"
 
+msgid "Failed to get information of the transaction"
+msgstr "无法获取交易信息"
+
 msgid "Thinking…"
 msgstr "思考中…"
 

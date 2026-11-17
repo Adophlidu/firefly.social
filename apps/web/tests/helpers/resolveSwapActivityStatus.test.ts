@@ -4,6 +4,7 @@ import { createSwapActivity } from '@tests/fixtures/swapActivity.js';
 
 import type { SwapToken } from '#/providers/types/Firefly.js';
 import {
+    hasSwapDetailTimedOut,
     isSwapIntentActivity,
     resolveSwapActivityStatus,
     resolveSwapDetailRefetchInterval,
@@ -232,5 +233,50 @@ describe('resolveSwapDetailRefetchInterval', () => {
 
         expect(shouldKeepSwapDetailPending({ ...options, elapsedMs: 119_000 })).toBe(true);
         expect(shouldKeepSwapDetailPending({ ...options, elapsedMs: 120_000 })).toBe(false);
+    });
+});
+
+describe('hasSwapDetailTimedOut', () => {
+    // The realtime placeholder the backend returns for an unindexed transaction: pending, no
+    // owner, no token legs. It must not be rendered as swap data once polling has given up.
+    const placeholder = createSwapActivity({ owner: '', tx_status: 'pending', block_number: '0' });
+
+    test('flags the placeholder once the poll window is spent', () => {
+        const options = { activity: placeholder, polling: true, isIntent: false };
+
+        expect(hasSwapDetailTimedOut({ ...options, elapsedMs: 119_000 })).toBe(false);
+        expect(hasSwapDetailTimedOut({ ...options, elapsedMs: 120_000 })).toBe(true);
+    });
+
+    test('does not flag an indexed swap even after the window is spent', () => {
+        expect(
+            hasSwapDetailTimedOut({
+                activity: createSwapActivity({
+                    tx_status: 'success',
+                    from_token: createToken(),
+                    to_token: createToken(),
+                }),
+                polling: true,
+                isIntent: false,
+                elapsedMs: 120_000,
+            }),
+        ).toBe(false);
+    });
+
+    test('does not flag a failed swap that settled without token legs', () => {
+        expect(
+            hasSwapDetailTimedOut({
+                activity: createSwapActivity({ owner: '', tx_status: 'fail' }),
+                polling: true,
+                isIntent: false,
+                elapsedMs: 120_000,
+            }),
+        ).toBe(false);
+    });
+
+    test('does not flag before the window is spent even when nothing resolves', () => {
+        expect(hasSwapDetailTimedOut({ activity: placeholder, polling: true, isIntent: false, elapsedMs: 0 })).toBe(
+            false,
+        );
     });
 });

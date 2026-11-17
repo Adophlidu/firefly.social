@@ -1,6 +1,7 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
@@ -39,6 +40,7 @@ import {
     resolveSwapActivityPresentation,
 } from '#/helpers/resolveSwapActivityPresentation.js';
 import {
+    hasSwapDetailTimedOut,
     isSwapIntentActivity,
     resolveSwapActivityStatus,
     resolveSwapDetailRefetchInterval,
@@ -151,6 +153,23 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
 
     if (!activity) {
         notFound();
+    }
+
+    // The backend answers an unindexed transaction with a realtime placeholder (pending, no
+    // owner, no token legs). Once the poll window closes on that, say so instead of rendering
+    // the placeholder's made-up "Swapped on Firefly / Block 0 / time = now" as if it were data.
+    if (hasSwapDetailTimedOut({ activity, polling, isIntent, elapsedMs })) {
+        return (
+            <div className="flex flex-col">
+                <DetailHeader className="z-30" title={<Trans>Transaction</Trans>} />
+                <div className="flex flex-col items-center justify-center gap-4 py-10">
+                    <AlertCircleIcon width={40} height={40} className="text-third" />
+                    <p className="text-sm font-semibold text-third">
+                        <Trans>Failed to get information of the transaction</Trans>
+                    </p>
+                </div>
+            </div>
+        );
     }
 
     const profileUrl = activity.owner ? getProfileUrl({ source: Source.Wallet, profileId: activity.owner }) : '';
