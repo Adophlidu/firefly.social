@@ -187,9 +187,6 @@ msgstr "社区"
 msgid "Get the app"
 msgstr "下载 App"
 
-msgid "How tool calls show while a reply is working."
-msgstr "回复生成过程中工具调用的展示方式。"
-
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "删除收藏失败 {0}"
@@ -1653,6 +1650,9 @@ msgstr "已检测到 <0>Farcaster OG 徽章</0>。继续连接你的 Lens 账号
 msgid "Scroll tabs left"
 msgstr "向左滚动标签"
 
+msgid "Compact"
+msgstr "紧凑"
+
 msgid "Enter your password to confirm your identity."
 msgstr "请输入密码以验证您的身份。"
 
@@ -1760,9 +1760,6 @@ msgstr "价格 · 涨跌幅(24h)"
 #. placeholder {0}: GIF_MEDIA_SOURCE_CONFIG[source].join(', ')
 msgid "GIF source not supported. Supported sources: {0}"
 msgstr "不支持GIF来源。支持来源：{0}"
-
-msgid "Roll the latest tool call in one line"
-msgstr "在一行内滚动展示最新的工具调用"
 
 msgid "Game Lines"
 msgstr "单局盘口"
@@ -3385,9 +3382,6 @@ msgstr "代表的交易次数受限。可疑代币的交易次数可能会被限
 msgid "Time Limit"
 msgstr "时间限制"
 
-msgid "Show every tool call inline"
-msgstr "平铺展示每一次工具调用"
-
 msgid "Post removed from your Bookmarks"
 msgstr "帖子已从收藏夹移除"
 
@@ -4674,9 +4668,6 @@ msgstr "对话文字大小"
 msgid "Balanced"
 msgstr "均衡"
 
-msgid "Show only the reply, with an indicator while it works"
-msgstr "只显示回复，处理中显示指示器"
-
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上关注 {displayName} 失败。"
 
@@ -4973,9 +4964,6 @@ msgstr "价格高于 {0}"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "多空双方之间当前支付的每小时资金费率。"
 
-msgid "Feedback window"
-msgstr "反馈窗口"
-
 msgid "Vote"
 msgstr "投票"
 
@@ -5164,9 +5152,6 @@ msgstr "密码验证失败。"
 
 msgid "Any Player Rampage"
 msgstr "任意玩家狂暴"
-
-msgid "Tool call display"
-msgstr "工具调用展示方式"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -6121,9 +6106,6 @@ msgstr "未平仓权益"
 
 msgid "Ends in Daytime"
 msgstr "在白天结束"
-
-msgid "Expanded"
-msgstr "平铺展示"
 
 msgid "Dark"
 msgstr "深色"
@@ -8132,6 +8114,9 @@ msgstr "<0>{userName}</0> 跟单了你的<1>交易</1>"
 msgid "Unmuted {handleOrEnsOrAddress}."
 msgstr "已取消隐藏 {handleOrEnsOrAddress}。"
 
+msgid "Roll reasoning and tool calls in one line, folded into Worked"
+msgstr "在一行内滚动展示推理与工具调用，完成后折叠为“已完成工作”"
+
 msgid "Type filter"
 msgstr "类型筛选"
 
@@ -8546,6 +8531,9 @@ msgstr "8强"
 
 msgid "If order C is filled, cancel order B"
 msgstr "如果订单 C 成交，取消订单 B"
+
+msgid "Show only the reply, with one line of progress while it works"
+msgstr "只显示回复，处理中以一行显示进度"
 
 msgid "Tip liked."
 msgstr "已点赞。"

@@ -1,6 +1,6 @@
 'use client';
 
-import type { ChatActivityDisplay, ChatToolCallDisplay } from '@dimensiondev/utils/chatPreferences';
+import type { ChatReplyActivity } from '@dimensiondev/utils/chatPreferences';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
@@ -80,10 +80,9 @@ export interface AssistantMessageProps {
     /**
      * `minimal` drops reasoning and the tool calls that do not wait on the user, so no activity row
      * or Worked forms: an open run shows its newest call in a one-line window, and a closed one goes.
+     * `compact` rolls a live run through that window until it folds into Worked; `detailed` lists it inline.
      */
-    activityDisplay?: ChatActivityDisplay;
-    /** `window` rolls a live tool-call run through a one-line window until it folds into Worked. */
-    toolCallDisplay?: ChatToolCallDisplay;
+    replyActivity?: ChatReplyActivity;
     /** Drop the `window` line while the host's thinking indicator waits on the next step in its place. */
     yieldToolWindow?: boolean;
     /** When the reply finished; shown as the read-only first row of the ⋯ menu. */
@@ -129,8 +128,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.renderPreviewCard !== next.renderPreviewCard ||
         prev.renderFileCards !== next.renderFileCards ||
         prev.hideActivityChrome !== next.hideActivityChrome ||
-        prev.activityDisplay !== next.activityDisplay ||
-        prev.toolCallDisplay !== next.toolCallDisplay ||
+        prev.replyActivity !== next.replyActivity ||
         prev.yieldToolWindow !== next.yieldToolWindow ||
         prev.time?.label !== next.time?.label ||
         prev.time?.dateTime !== next.time?.dateTime ||
@@ -190,8 +188,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     renderPreviewCard,
     renderFileCards,
     hideActivityChrome = false,
-    activityDisplay = 'detailed',
-    toolCallDisplay = 'expanded',
+    replyActivity = 'detailed',
     yieldToolWindow = false,
     time,
     onViewSources,
@@ -203,12 +200,12 @@ export const AssistantMessage = memo(function AssistantMessage({
     // the timeline so Think / Worked / Defillama-style rows never form.
     // Minimal keeps the cards that wait on the user (questions, approvals) and drops the rest.
     const displayMessage = useMemo((): ChatMessage => {
-        if (!hideActivityChrome && activityDisplay !== 'minimal') return message;
+        if (!hideActivityChrome && replyActivity !== 'minimal') return message;
         const parts = hideActivityChrome
             ? message.parts.filter((part) => part.type !== 'reasoning' && part.type !== 'dynamic-tool')
             : message.parts.filter(isMinimalVisiblePart);
         return parts.length === message.parts.length ? message : { ...message, parts };
-    }, [hideActivityChrome, activityDisplay, message]);
+    }, [hideActivityChrome, replyActivity, message]);
     // Minimal hides the tool calls, not what they produced: previews, saved files and charts still show.
     const cardParts = hideActivityChrome ? displayMessage.parts : message.parts;
     const citationTurns = useMemo(() => citationTurnsFromParts(displayMessage.parts), [displayMessage.parts]);
@@ -232,8 +229,8 @@ export const AssistantMessage = memo(function AssistantMessage({
     const hasQuestion = displayMessage.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
     const timeline = useMemo(() => buildTurnTimeline(displayMessage, { events }), [displayMessage, events]);
     const minimalWindow = useMemo(
-        () => (!hideActivityChrome && activityDisplay === 'minimal' ? minimalWindowPart(message) : undefined),
-        [hideActivityChrome, activityDisplay, message],
+        () => (!hideActivityChrome && replyActivity === 'minimal' ? minimalWindowPart(message) : undefined),
+        [hideActivityChrome, replyActivity, message],
     );
     const fileThread = thread ?? [displayMessage];
     const sandboxPreviewInline =
@@ -396,7 +393,7 @@ export const AssistantMessage = memo(function AssistantMessage({
         }
     };
 
-    // Window mode: a still-open run shows only its newest call until it folds into Worked.
+    // Compact: a still-open run shows only its newest call until it folds into Worked.
     const renderTimeline = (): ReactNode[] => {
         const rendered: ReactNode[] = [];
         let liveNodes: Array<[TimelineNode, number]> = [];
@@ -443,7 +440,7 @@ export const AssistantMessage = memo(function AssistantMessage({
         for (const [nodeIndex, node] of timeline.entries()) {
             // Minimal: the window sits where its run is, between the parts around it.
             if (minimalWindow && node.type === 'standalone' && node.index > minimalWindow.index) placeMinimalWindow();
-            if (toolCallDisplay === 'window' && node.type !== 'worked' && node.live) {
+            if (replyActivity === 'compact' && node.type !== 'worked' && node.live) {
                 liveNodes.push([node, nodeIndex]);
                 continue;
             }

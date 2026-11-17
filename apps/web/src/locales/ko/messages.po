@@ -187,9 +187,6 @@ msgstr "커뮤니티"
 msgid "Get the app"
 msgstr "앱 받기"
 
-msgid "How tool calls show while a reply is working."
-msgstr "답변을 작성하는 동안 도구 호출을 표시하는 방식입니다."
-
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "북마크 삭제에 실패했습니다. {0}"
@@ -1653,6 +1650,9 @@ msgstr "<0>Farcaster OG 배지</0>가 감지되었습니다. Lens 계정을 연�
 msgid "Scroll tabs left"
 msgstr "탭 왼쪽으로 스크롤"
 
+msgid "Compact"
+msgstr "컴팩트"
+
 msgid "Enter your password to confirm your identity."
 msgstr "신원 확인을 위해 비밀번호를 입력하세요."
 
@@ -1760,9 +1760,6 @@ msgstr "가격 · 변동(24h)"
 #. placeholder {0}: GIF_MEDIA_SOURCE_CONFIG[source].join(', ')
 msgid "GIF source not supported. Supported sources: {0}"
 msgstr "GIF 출처가 지원되지 않습니다. 지원되는 출처: {0}"
-
-msgid "Roll the latest tool call in one line"
-msgstr "최신 도구 호출을 한 줄로 순환 표시"
 
 msgid "Game Lines"
 msgstr "게임 라인"
@@ -3385,9 +3382,6 @@ msgstr "토큰 거래 횟수가 제한되어 있습니다. 사기 토큰의 거�
 msgid "Time Limit"
 msgstr "시간 제한"
 
-msgid "Show every tool call inline"
-msgstr "모든 도구 호출을 펼쳐서 표시"
-
 msgid "Post removed from your Bookmarks"
 msgstr "게시물이 북마크에서 제거되었습니다"
 
@@ -4674,9 +4668,6 @@ msgstr "대화 글자 크기"
 msgid "Balanced"
 msgstr "균형"
 
-msgid "Show only the reply, with an indicator while it works"
-msgstr "답변만 표시하고, 작업 중에는 표시기를 보여줍니다"
-
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "{sourceName}에서 {displayName}님을 팔로우하지 못했습니다."
 
@@ -4973,9 +4964,6 @@ msgstr "가격이 {0} 초과"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "롱과 숏 포지션 간에 지급되는 현재 시간당 펀딩비율입니다."
 
-msgid "Feedback window"
-msgstr "피드백 창"
-
 msgid "Vote"
 msgstr "투표"
 
@@ -5164,9 +5152,6 @@ msgstr "비밀번호 확인에 실패했습니다."
 
 msgid "Any Player Rampage"
 msgstr "임의 선수 램페이지"
-
-msgid "Tool call display"
-msgstr "도구 호출 표시"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -6121,9 +6106,6 @@ msgstr "미결제약정"
 
 msgid "Ends in Daytime"
 msgstr "낮에 종료"
-
-msgid "Expanded"
-msgstr "펼치기"
 
 msgid "Dark"
 msgstr "다크"
@@ -8132,6 +8114,9 @@ msgstr "<0>{userName}</0>님이 회원님의 <1>거래</1>를 따라 했습니�
 msgid "Unmuted {handleOrEnsOrAddress}."
 msgstr "{handleOrEnsOrAddress} 숨김을 해제했습니다."
 
+msgid "Roll reasoning and tool calls in one line, folded into Worked"
+msgstr "추론과 도구 호출을 한 줄로 순환 표시하고 '작업함'으로 접습니다"
+
 msgid "Type filter"
 msgstr "유형 필터"
 
@@ -8546,6 +8531,9 @@ msgstr "8강"
 
 msgid "If order C is filled, cancel order B"
 msgstr "주문 C가 체결되면 주문 B 취소"
+
+msgid "Show only the reply, with one line of progress while it works"
+msgstr "답변만 표시하고, 작업 중에는 진행 상황을 한 줄로 보여줍니다"
 
 msgid "Tip liked."
 msgstr "팁에 좋아요를 눌렀습니다."

@@ -189,9 +189,6 @@ msgstr "Communities"
 msgid "Get the app"
 msgstr "Get the app"
 
-msgid "How tool calls show while a reply is working."
-msgstr "How tool calls show while a reply is working."
-
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "Failed to remove from Bookmarks. {0}"
@@ -1662,6 +1659,9 @@ msgstr "<0>Farcaster OG badge</0> detected. Continue to connect your Lens accoun
 msgid "Scroll tabs left"
 msgstr "Scroll tabs left"
 
+msgid "Compact"
+msgstr "Compact"
+
 msgid "Enter your password to confirm your identity."
 msgstr "Enter your password to confirm your identity."
 
@@ -1769,9 +1769,6 @@ msgstr "Price · Change(24h)"
 #. placeholder {0}: GIF_MEDIA_SOURCE_CONFIG[source].join(', ')
 msgid "GIF source not supported. Supported sources: {0}"
 msgstr "GIF source not supported. Supported sources: {0}"
-
-msgid "Roll the latest tool call in one line"
-msgstr "Roll the latest tool call in one line"
 
 msgid "Game Lines"
 msgstr "Game Lines"
@@ -3401,9 +3398,6 @@ msgstr "The number of token transactions is limited. The number of scam token tr
 msgid "Time Limit"
 msgstr "Time Limit"
 
-msgid "Show every tool call inline"
-msgstr "Show every tool call inline"
-
 msgid "Post removed from your Bookmarks"
 msgstr "Post removed from your Bookmarks"
 
@@ -4701,9 +4695,6 @@ msgstr "Transcript text size"
 msgid "Balanced"
 msgstr "Balanced"
 
-msgid "Show only the reply, with an indicator while it works"
-msgstr "Show only the reply, with an indicator while it works"
-
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "Failed to follow {displayName} on {sourceName}."
 
@@ -5001,9 +4992,6 @@ msgstr "Price above {0}"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "The current hourly funding rate paid between long and short positions."
 
-msgid "Feedback window"
-msgstr "Feedback window"
-
 msgid "Vote"
 msgstr "Vote"
 
@@ -5195,9 +5183,6 @@ msgstr "Failed to verify password."
 
 msgid "Any Player Rampage"
 msgstr "Any Player Rampage"
-
-msgid "Tool call display"
-msgstr "Tool call display"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -6158,9 +6143,6 @@ msgstr "Open Interest"
 
 msgid "Ends in Daytime"
 msgstr "Ends in Daytime"
-
-msgid "Expanded"
-msgstr "Expanded"
 
 msgid "Dark"
 msgstr "Dark"
@@ -8176,6 +8158,9 @@ msgstr "<0>{userName}</0> copied your <1>transaction</1>"
 msgid "Unmuted {handleOrEnsOrAddress}."
 msgstr "Unmuted {handleOrEnsOrAddress}."
 
+msgid "Roll reasoning and tool calls in one line, folded into Worked"
+msgstr "Roll reasoning and tool calls in one line, folded into Worked"
+
 msgid "Type filter"
 msgstr "Type filter"
 
@@ -8591,6 +8576,9 @@ msgstr "Quarterfinals"
 
 msgid "If order C is filled, cancel order B"
 msgstr "If order C is filled, cancel order B"
+
+msgid "Show only the reply, with one line of progress while it works"
+msgstr "Show only the reply, with one line of progress while it works"
 
 msgid "Tip liked."
 msgstr "Tip liked."

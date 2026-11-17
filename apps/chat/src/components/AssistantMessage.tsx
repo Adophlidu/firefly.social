@@ -6,7 +6,7 @@ import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensionde
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { parseSandboxPreviewPayload } from '@dimensiondev/ui/sandboxPreview';
 import type { StreamFailure } from '@dimensiondev/ui/turnActivity';
-import type { ChatActivityDisplay } from '@dimensiondev/utils/chatPreferences';
+import type { ChatReplyActivity } from '@dimensiondev/utils/chatPreferences';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
@@ -48,8 +48,8 @@ interface AssistantMessageProps {
     onBindCredential?: (name: string, resumeCallback: string | undefined) => void;
     /** Shared snapshots: hide Worked / Think chrome; keep tool result cards. */
     hideActivityChrome?: boolean;
-    /** `minimal` keeps only the reply; MessageList shows the thinking / tool indicator meanwhile. */
-    activityDisplay?: ChatActivityDisplay;
+    /** `minimal` keeps only the reply; MessageList shows the thinking indicator meanwhile. */
+    replyActivity?: ChatReplyActivity;
     /** The thinking indicator stands in for the one-line tool window while the next step starts. */
     yieldToolWindow?: boolean;
     /** When the reply finished, for the ⋯ menu. */
@@ -76,7 +76,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.onSendFollowup !== next.onSendFollowup ||
         prev.onBindCredential !== next.onBindCredential ||
         prev.hideActivityChrome !== next.hideActivityChrome ||
-        prev.activityDisplay !== next.activityDisplay ||
+        prev.replyActivity !== next.replyActivity ||
         prev.yieldToolWindow !== next.yieldToolWindow ||
         prev.time?.label !== next.time?.label ||
         prev.time?.dateTime !== next.time?.dateTime ||
@@ -109,14 +109,14 @@ export const AssistantMessage = memo(function AssistantMessage({
     onSendFollowup,
     onBindCredential,
     hideActivityChrome = false,
-    activityDisplay = 'detailed',
+    replyActivity = 'detailed',
     yieldToolWindow = false,
     time,
     onViewSources,
     failure = null,
 }: AssistantMessageProps) {
     const isStreaming = message.metadata?.status === 'streaming';
-    const { followupSuggestions: showFollowups, toolCallDisplay } = useChatPreferences();
+    const { followupSuggestions: showFollowups } = useChatPreferences();
     const followupSuggestions = useFollowupSuggestions(
         sessionId,
         message.id,
@@ -208,8 +208,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             renderPreviewCard={renderPreviewCard}
             renderFileCards={renderFileCards}
             hideActivityChrome={hideActivityChrome}
-            activityDisplay={activityDisplay}
-            toolCallDisplay={toolCallDisplay}
+            replyActivity={replyActivity}
             yieldToolWindow={yieldToolWindow}
             time={time}
             onViewSources={handleViewSources}

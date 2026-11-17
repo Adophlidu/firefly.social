@@ -195,9 +195,9 @@ export const MessageList = memo(function MessageList({
 
     const lastMessage = messages.at(-1);
     const streamFailure = useMemo(() => resolveStreamFailure(status, error, lastMessage), [status, error, lastMessage]);
-    const { activityDisplay, toolCallDisplay } = useChatPreferences();
+    const { replyActivity } = useChatPreferences();
     // Shared snapshots and archived threads already strip the activity; they never stream.
-    const minimal = activityDisplay === 'minimal' && !hideActivityChrome;
+    const minimal = replyActivity === 'minimal' && !hideActivityChrome;
     // What each row renders: minimal drops reasoning and background tool calls from assistant rows.
     const visibleMessages = useMemo(() => (minimal ? projectMinimalThread(messages) : messages), [minimal, messages]);
     // Minimal also keeps a settled reply whose content was all activity, so its actions (reload) stay reachable,
@@ -488,9 +488,9 @@ export const MessageList = memo(function MessageList({
                         // it down. Skip until something visible exists so the indicator stays put
                         // until content replaces it.
                         if (!rendersAssistant(message, visibleMessages[index])) return null;
-                        // Feedback window: while the dot waits on the next step, it stands in for the
+                        // Compact: while the dot waits on the next step, it stands in for the
                         // window's settled call. A row holding only that run would be empty, so drop it.
-                        const yieldToolWindow = showThinkingAfter && !minimal && toolCallDisplay === 'window';
+                        const yieldToolWindow = showThinkingAfter && replyActivity === 'compact';
                         if (yieldToolWindow && isOnlyLiveRun(message as ChatMessage)) {
                             return <Fragment key={message.id}>{thinkingIndicator}</Fragment>;
                         }
@@ -527,7 +527,7 @@ export const MessageList = memo(function MessageList({
                                         onSendFollowup={isLatest ? onSendFollowup : undefined}
                                         onBindCredential={onBindCredential}
                                         hideActivityChrome={hideActivityChrome}
-                                        activityDisplay={minimal ? 'minimal' : 'detailed'}
+                                        replyActivity={replyActivity}
                                         yieldToolWindow={yieldToolWindow}
                                         time={replyTime(turnId)}
                                         onViewSources={handleViewSources}

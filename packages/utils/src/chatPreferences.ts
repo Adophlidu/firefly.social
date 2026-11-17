@@ -7,15 +7,12 @@
 /** Model tier a new chat starts on; apps/chat maps it to its current backend model id. */
 export type ChatDefaultModel = 'smart' | 'balanced' | 'flash';
 
-/** How live tool calls show until the run folds into Worked: all inline, or the newest one in a one-line window. */
-export type ChatToolCallDisplay = 'expanded' | 'window';
-
 /**
- * How a reply's work shows. `minimal` hides reasoning and tool calls: a breathing dot while the
- * model thinks, a spinner while a tool runs, then only the reply. `detailed` shows the activity
- * timeline and folds it into Worked when the reply settles.
+ * How a reply's work shows. `minimal` hides reasoning: a breathing dot, then the live tool call in a
+ * one-line window, then only the reply. `compact` rolls reasoning and tool calls through that window
+ * and folds them into Worked. `detailed` lists every call inline and folds them into Worked.
  */
-export type ChatActivityDisplay = 'minimal' | 'detailed';
+export type ChatReplyActivity = 'minimal' | 'compact' | 'detailed';
 
 /**
  * The language the assistant writes a reply in. `markdown` is prose with
@@ -53,9 +50,7 @@ export interface ChatPreferences {
     enterToSend: boolean;
     /** In-app card when a reply settles while the user is elsewhere. */
     replyNotifications: boolean;
-    activityDisplay: ChatActivityDisplay;
-    /** Only applies to the `detailed` {@link activityDisplay}. */
-    toolCallDisplay: ChatToolCallDisplay;
+    replyActivity: ChatReplyActivity;
     responseFormat: ChatResponseFormat;
     /** Menus, the composer, and the user's own messages. */
     interfaceFont: ChatFont;
@@ -83,8 +78,7 @@ export const DEFAULT_CHAT_PREFERENCES: Readonly<ChatPreferences> = Object.freeze
     followupSuggestions: true,
     enterToSend: true,
     replyNotifications: true,
-    activityDisplay: 'minimal',
-    toolCallDisplay: 'expanded',
+    replyActivity: 'minimal',
     responseFormat: 'markdown',
     interfaceFont: 'system',
     responseFont: 'system',
@@ -102,8 +96,7 @@ export const CHAT_DEFAULT_CODE_FONT_STACK =
 const CHAT_MONO_FONT_FALLBACK = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
 const CHAT_DEFAULT_MODELS: readonly ChatDefaultModel[] = ['smart', 'balanced', 'flash'];
-const CHAT_ACTIVITY_DISPLAYS: readonly ChatActivityDisplay[] = ['minimal', 'detailed'];
-const CHAT_TOOL_CALL_DISPLAYS: readonly ChatToolCallDisplay[] = ['expanded', 'window'];
+const CHAT_REPLY_ACTIVITIES: readonly ChatReplyActivity[] = ['minimal', 'compact', 'detailed'];
 const CHAT_RESPONSE_FORMATS: readonly ChatResponseFormat[] = ['markdown', 'openui'];
 const CHAT_FONTS: readonly ChatFont[] = ['system', 'inter', 'serif'];
 const CHAT_TRANSCRIPT_TEXT_SIZES: readonly ChatTranscriptTextSize[] = ['small', 'medium', 'large'];
@@ -146,6 +139,15 @@ function resolveStorage(storage?: Storage): Storage | null {
     }
 }
 
+/** Before `replyActivity`, `activityDisplay` held minimal / detailed and `toolCallDisplay` split detailed in two. */
+function parseReplyActivity(record: Record<string, unknown>): ChatReplyActivity {
+    if (CHAT_REPLY_ACTIVITIES.includes(record.replyActivity as ChatReplyActivity)) {
+        return record.replyActivity as ChatReplyActivity;
+    }
+    if (record.activityDisplay === 'detailed') return record.toolCallDisplay === 'window' ? 'compact' : 'detailed';
+    return DEFAULT_CHAT_PREFERENCES.replyActivity;
+}
+
 /** Fills missing or malformed fields with defaults, so a stale or hand-edited value never breaks the UI. */
 export function parseChatPreferences(raw: string | null | undefined): ChatPreferences {
     if (!raw) return { ...DEFAULT_CHAT_PREFERENCES };
@@ -169,12 +171,7 @@ export function parseChatPreferences(raw: string | null | undefined): ChatPrefer
         followupSuggestions: pickBoolean('followupSuggestions'),
         enterToSend: pickBoolean('enterToSend'),
         replyNotifications: pickBoolean('replyNotifications'),
-        activityDisplay: pick(record.activityDisplay, CHAT_ACTIVITY_DISPLAYS, DEFAULT_CHAT_PREFERENCES.activityDisplay),
-        toolCallDisplay: pick(
-            record.toolCallDisplay,
-            CHAT_TOOL_CALL_DISPLAYS,
-            DEFAULT_CHAT_PREFERENCES.toolCallDisplay,
-        ),
+        replyActivity: parseReplyActivity(record),
         responseFormat: pick(record.responseFormat, CHAT_RESPONSE_FORMATS, DEFAULT_CHAT_PREFERENCES.responseFormat),
         interfaceFont: pick(record.interfaceFont, CHAT_FONTS, DEFAULT_CHAT_PREFERENCES.interfaceFont),
         responseFont: pick(record.responseFont, CHAT_FONTS, DEFAULT_CHAT_PREFERENCES.responseFont),

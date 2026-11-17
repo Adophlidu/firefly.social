@@ -190,9 +190,6 @@ msgstr "Comunidades"
 msgid "Get the app"
 msgstr "Descargar la app"
 
-msgid "How tool calls show while a reply is working."
-msgstr "Cómo se muestran las llamadas a herramientas mientras se genera una respuesta."
-
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "No se pudo eliminar de marcadores. {0}"
@@ -1663,6 +1660,9 @@ msgstr "Se detectó la <0>insignia Farcaster OG</0>. Conecta tu cuenta de Lens p
 msgid "Scroll tabs left"
 msgstr "Desplazar pestañas a la izquierda"
 
+msgid "Compact"
+msgstr "Compacto"
+
 msgid "Enter your password to confirm your identity."
 msgstr "Introduzca su contraseña para confirmar su identidad."
 
@@ -1770,9 +1770,6 @@ msgstr "Precio · Cambio(24h)"
 #. placeholder {0}: GIF_MEDIA_SOURCE_CONFIG[source].join(', ')
 msgid "GIF source not supported. Supported sources: {0}"
 msgstr "Origen de GIF no compatible. Orígenes compatibles: {0}"
-
-msgid "Roll the latest tool call in one line"
-msgstr "Mostrar la última llamada a herramienta en una sola línea"
 
 msgid "Game Lines"
 msgstr "Líneas de Apuestas"
@@ -3402,9 +3399,6 @@ msgstr "El número de transacciones de tokens está limitado. El número de tran
 msgid "Time Limit"
 msgstr "Límite de Tiempo"
 
-msgid "Show every tool call inline"
-msgstr "Mostrar cada llamada a herramienta en línea"
-
 msgid "Post removed from your Bookmarks"
 msgstr "Publicación eliminada de tus Marcadores"
 
@@ -4702,9 +4696,6 @@ msgstr "Tamaño del texto"
 msgid "Balanced"
 msgstr "Equilibrado"
 
-msgid "Show only the reply, with an indicator while it works"
-msgstr "Muestra solo la respuesta, con un indicador mientras trabaja"
-
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "No se pudo seguir a {displayName} en {sourceName}."
 
@@ -5002,9 +4993,6 @@ msgstr "Precio superior a {0}"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "La tasa de financiación horaria actual pagada entre las posiciones long y short."
 
-msgid "Feedback window"
-msgstr "Ventana de progreso"
-
 msgid "Vote"
 msgstr "Votar"
 
@@ -5196,9 +5184,6 @@ msgstr "No se pudo verificar la contraseña."
 
 msgid "Any Player Rampage"
 msgstr "Cualquier jugador hace Rampage"
-
-msgid "Tool call display"
-msgstr "Visualización de llamadas a herramientas"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -6159,9 +6144,6 @@ msgstr "Interés Abierto"
 
 msgid "Ends in Daytime"
 msgstr "Termina de día"
-
-msgid "Expanded"
-msgstr "Expandido"
 
 msgid "Dark"
 msgstr "Oscuro"
@@ -8177,6 +8159,9 @@ msgstr "<0>{userName}</0> copió tu <1>transacción</1>"
 msgid "Unmuted {handleOrEnsOrAddress}."
 msgstr "Dejaste de silenciar a {handleOrEnsOrAddress}."
 
+msgid "Roll reasoning and tool calls in one line, folded into Worked"
+msgstr "Muestra el razonamiento y las llamadas a herramientas en una sola línea, agrupados en «Trabajó»"
+
 msgid "Type filter"
 msgstr "Filtro de tipo"
 
@@ -8592,6 +8577,9 @@ msgstr "Cuartos de final"
 
 msgid "If order C is filled, cancel order B"
 msgstr "Si se ejecuta la orden C, cancelar la orden B"
+
+msgid "Show only the reply, with one line of progress while it works"
+msgstr "Muestra solo la respuesta, con una línea de progreso mientras trabaja"
 
 msgid "Tip liked."
 msgstr "Consejo marcado como me gusta."

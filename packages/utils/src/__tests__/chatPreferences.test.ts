@@ -79,19 +79,38 @@ describe('parseChatPreferences', () => {
     it('rejects an unknown model tier', () => {
         expect(parseChatPreferences(JSON.stringify({ defaultModel: 'gpt-6' })).defaultModel).toBe('smart');
     });
-
-    it('keeps a known tool call display and rejects an unknown one', () => {
-        expect(parseChatPreferences(JSON.stringify({ toolCallDisplay: 'window' })).toolCallDisplay).toBe('window');
-        expect(parseChatPreferences(JSON.stringify({ toolCallDisplay: 'grid' })).toolCallDisplay).toBe('expanded');
-    });
 });
 
-describe('activityDisplay', () => {
+describe('replyActivity', () => {
     it('defaults to minimal and keeps a known value', () => {
-        expect(DEFAULT_CHAT_PREFERENCES.activityDisplay).toBe('minimal');
-        expect(parseChatPreferences(JSON.stringify({ toolCallDisplay: 'window' })).activityDisplay).toBe('minimal');
-        expect(parseChatPreferences(JSON.stringify({ activityDisplay: 'detailed' })).activityDisplay).toBe('detailed');
-        expect(parseChatPreferences(JSON.stringify({ activityDisplay: 'verbose' })).activityDisplay).toBe('minimal');
+        expect(DEFAULT_CHAT_PREFERENCES.replyActivity).toBe('minimal');
+        expect(parseChatPreferences(JSON.stringify({ replyActivity: 'compact' })).replyActivity).toBe('compact');
+        expect(parseChatPreferences(JSON.stringify({ replyActivity: 'detailed' })).replyActivity).toBe('detailed');
+        expect(parseChatPreferences(JSON.stringify({ replyActivity: 'verbose' })).replyActivity).toBe('minimal');
+    });
+
+    it('carries over the older activity and tool call display fields', () => {
+        const legacy = (value: object) => parseChatPreferences(JSON.stringify(value)).replyActivity;
+        expect(legacy({ activityDisplay: 'minimal', toolCallDisplay: 'window' })).toBe('minimal');
+        expect(legacy({ activityDisplay: 'detailed', toolCallDisplay: 'window' })).toBe('compact');
+        expect(legacy({ activityDisplay: 'detailed', toolCallDisplay: 'expanded' })).toBe('detailed');
+        expect(legacy({ activityDisplay: 'detailed' })).toBe('detailed');
+        expect(legacy({ replyActivity: 'minimal', activityDisplay: 'detailed' })).toBe('minimal');
+    });
+
+    it('drops the older fields on the next write', () => {
+        const storage = createMemoryStorage();
+        storage.setItem(
+            CHAT_PREFERENCES_STORAGE_KEY,
+            JSON.stringify({ activityDisplay: 'detailed', toolCallDisplay: 'window' }),
+        );
+
+        writeChatPreferences({ enterToSend: false }, storage);
+
+        const stored = JSON.parse(storage.getItem(CHAT_PREFERENCES_STORAGE_KEY) ?? '');
+        expect(stored.replyActivity).toBe('compact');
+        expect(stored).not.toHaveProperty('activityDisplay');
+        expect(stored).not.toHaveProperty('toolCallDisplay');
     });
 });
 

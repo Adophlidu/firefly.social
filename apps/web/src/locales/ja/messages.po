@@ -187,9 +187,6 @@ msgstr "コミュニティ"
 msgid "Get the app"
 msgstr "アプリを入手"
 
-msgid "How tool calls show while a reply is working."
-msgstr "返信の作成中にツール呼び出しをどう表示するか。"
-
 #. placeholder {0}: error.message
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "ブックマークの削除に失敗しました。{0}"
@@ -1653,6 +1650,9 @@ msgstr "<0>Farcaster OG バッジ</0>を検出しました。Lens アカウン�
 msgid "Scroll tabs left"
 msgstr "タブを左にスクロール"
 
+msgid "Compact"
+msgstr "コンパクト"
+
 msgid "Enter your password to confirm your identity."
 msgstr "本人確認のためパスワードを入力してください。"
 
@@ -1760,9 +1760,6 @@ msgstr "価格・変動率（24時間）"
 #. placeholder {0}: GIF_MEDIA_SOURCE_CONFIG[source].join(', ')
 msgid "GIF source not supported. Supported sources: {0}"
 msgstr "この GIF ソースはサポートされていません。サポートされているソース: {0}"
-
-msgid "Roll the latest tool call in one line"
-msgstr "最新のツール呼び出しを1行でスクロール表示"
 
 msgid "Game Lines"
 msgstr "ゲームライン"
@@ -3385,9 +3382,6 @@ msgstr "トークン取引の回数に制限があります。詐欺トークン
 msgid "Time Limit"
 msgstr "時間制限"
 
-msgid "Show every tool call inline"
-msgstr "すべてのツール呼び出しを並べて表示"
-
 msgid "Post removed from your Bookmarks"
 msgstr "投稿がブックマークから削除されました"
 
@@ -4674,9 +4668,6 @@ msgstr "会話の文字サイズ"
 msgid "Balanced"
 msgstr "バランス"
 
-msgid "Show only the reply, with an indicator while it works"
-msgstr "返信のみを表示し、処理中はインジケーターを表示"
-
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "{sourceName} で {displayName} をフォローできませんでした。"
 
@@ -4973,9 +4964,6 @@ msgstr "価格が{0}を上回る"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "ロングとショートのポジション間で支払われる現在の1時間あたりのファンディングレートです。"
 
-msgid "Feedback window"
-msgstr "フィードバックウィンドウ"
-
 msgid "Vote"
 msgstr "投票"
 
@@ -5164,9 +5152,6 @@ msgstr "パスワードの検証に失敗しました。"
 
 msgid "Any Player Rampage"
 msgstr "いずれかの選手がランページ"
-
-msgid "Tool call display"
-msgstr "ツール呼び出しの表示"
 
 #. placeholder {0}: nFormatter(stats.likes)
 msgid "{0} likes"
@@ -6121,9 +6106,6 @@ msgstr "建玉"
 
 msgid "Ends in Daytime"
 msgstr "昼に終了"
-
-msgid "Expanded"
-msgstr "展開"
 
 msgid "Dark"
 msgstr "ダーク"
@@ -8132,6 +8114,9 @@ msgstr "<0>{userName}</0> があなたの<1>取引</1>をコピーしました"
 msgid "Unmuted {handleOrEnsOrAddress}."
 msgstr "{handleOrEnsOrAddress} のミュートを解除しました。"
 
+msgid "Roll reasoning and tool calls in one line, folded into Worked"
+msgstr "推論とツール呼び出しを1行でスクロール表示し、「作業済み」に折りたたむ"
+
 msgid "Type filter"
 msgstr "タイプフィルター"
 
@@ -8546,6 +8531,9 @@ msgstr "ベスト8"
 
 msgid "If order C is filled, cancel order B"
 msgstr "注文 C が約定した場合、注文 B をキャンセル"
+
+msgid "Show only the reply, with one line of progress while it works"
+msgstr "返信のみを表示し、処理中は進行状況を1行で表示"
 
 msgid "Tip liked."
 msgstr "チップにいいねしました。"

@@ -22,9 +22,8 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Switch } from '@dimensiondev/ui/Switch';
 import {
-    type ChatActivityDisplay,
+    type ChatReplyActivity,
     type ChatResponseFormat,
-    type ChatToolCallDisplay,
     writeChatPreferences,
 } from '@dimensiondev/utils/chatPreferences';
 import { cn } from '@dimensiondev/utils/cn';
@@ -178,14 +177,23 @@ const GeneralSettings = memo(function GeneralSettings() {
                     label={<Trans>Reply activity</Trans>}
                     description={<Trans>How reasoning and tool calls show while a reply is working.</Trans>}
                 >
-                    <SettingsSelect<ChatActivityDisplay>
+                    <SettingsSelect<ChatReplyActivity>
                         label={t`Reply activity`}
-                        value={preferences.activityDisplay}
+                        value={preferences.replyActivity}
                         options={[
                             {
                                 value: 'minimal',
                                 label: <Trans>Minimal</Trans>,
-                                description: <Trans>Show only the reply, with an indicator while it works</Trans>,
+                                description: (
+                                    <Trans>Show only the reply, with one line of progress while it works</Trans>
+                                ),
+                            },
+                            {
+                                value: 'compact',
+                                label: <Trans>Compact</Trans>,
+                                description: (
+                                    <Trans>Roll reasoning and tool calls in one line, folded into Worked</Trans>
+                                ),
                             },
                             {
                                 value: 'detailed',
@@ -193,33 +201,9 @@ const GeneralSettings = memo(function GeneralSettings() {
                                 description: <Trans>Show reasoning and tool calls, folded into Worked</Trans>,
                             },
                         ]}
-                        onChange={(activityDisplay) => writeChatPreferences({ activityDisplay })}
+                        onChange={(replyActivity) => writeChatPreferences({ replyActivity })}
                     />
                 </ChatSettingsRow>
-                {preferences.activityDisplay === 'detailed' ? (
-                    <ChatSettingsRow
-                        label={<Trans>Tool call display</Trans>}
-                        description={<Trans>How tool calls show while a reply is working.</Trans>}
-                    >
-                        <SettingsSelect<ChatToolCallDisplay>
-                            label={t`Tool call display`}
-                            value={preferences.toolCallDisplay}
-                            options={[
-                                {
-                                    value: 'expanded',
-                                    label: <Trans>Expanded</Trans>,
-                                    description: <Trans>Show every tool call inline</Trans>,
-                                },
-                                {
-                                    value: 'window',
-                                    label: <Trans>Feedback window</Trans>,
-                                    description: <Trans>Roll the latest tool call in one line</Trans>,
-                                },
-                            ]}
-                            onChange={(toolCallDisplay) => writeChatPreferences({ toolCallDisplay })}
-                        />
-                    </ChatSettingsRow>
-                ) : null}
                 <ChatSettingsRow
                     label={<Trans>Reply format</Trans>}
                     description={<Trans>How replies are laid out. Applies from your next message.</Trans>}
