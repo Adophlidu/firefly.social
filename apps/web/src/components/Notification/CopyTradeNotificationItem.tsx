@@ -10,6 +10,7 @@ import { memo, useCallback, useMemo } from 'react';
 import { SwapOperationDescription } from '#/components/Notification/SwapOperationDescription.js';
 import { UnifiedNotificationBase } from '#/components/Notification/UnifiedNotificationItem.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
 import type { CopyTradeNotification, SwapActivity, SwapToken } from '#/providers/types/Firefly.js';
 
@@ -112,9 +113,16 @@ export const CopyTradeNotificationItem = memo<CopyTradeNotificationItemProps>(fu
 
     if (!userName) return null;
 
+    // The producer never fills the avatar; resolve it through the stamp
+    // service by the account uid (real photo when set, generated otherwise),
+    // the same fallback the native apps use.
+    const displayUser = user.avatar
+        ? user
+        : { ...user, avatar: getStampAvatarByProfileId(Source.Firefly, user.account_id) };
+
     return (
         <UnifiedNotificationBase
-            user={user}
+            user={displayUser}
             userLink={getProfileUrl({ source: Source.Firefly, profileId: user.account_id })}
             timestamp={timestamp}
             icon={<TradeIcon className="text-secondary" width={24} height={24} />}
