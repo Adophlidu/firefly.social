@@ -46,10 +46,10 @@ describe('ChatRedeemCodeFromUrl', () => {
 
         expect(api.redeemAiCode).toHaveBeenCalledTimes(1);
         expect(api.redeemAiCode).toHaveBeenCalledWith('a1B2c3');
-        expect(screen.getByText('Redeeming your invite code...')).toBeTruthy();
+        expect(screen.getByText('Redeeming your code...')).toBeTruthy();
 
         await act(async () => resolve(REDEEMED));
-        expect(screen.getByText('Invite code redeemed')).toBeTruthy();
+        expect(screen.getByText('Code redeemed')).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Start chatting' }));
@@ -62,8 +62,8 @@ describe('ChatRedeemCodeFromUrl', () => {
         renderFlow('a1B2c3');
 
         await act(async () => {});
-        expect(screen.getByText('Invite code redeemed')).toBeTruthy();
-        expect(screen.queryByText('Invite code could not be redeemed')).toBeNull();
+        expect(screen.getByText('Code redeemed')).toBeTruthy();
+        expect(screen.queryByText('Code could not be redeemed')).toBeNull();
     });
 
     test('keeps a failed code until it is closed, so the gate can open the grant modal', async () => {
@@ -75,8 +75,8 @@ describe('ChatRedeemCodeFromUrl', () => {
         await act(async () => {});
         expect(onDone).not.toHaveBeenCalled();
         expect(toasts.enqueueErrorMessage).not.toHaveBeenCalled();
-        expect(screen.getByText('Invite code could not be redeemed')).toBeTruthy();
-        expect(screen.getByRole('alert').textContent).toBe('Failed to verify the invite code.');
+        expect(screen.getByText('Code could not be redeemed')).toBeTruthy();
+        expect(screen.getByRole('alert').textContent).toBe('Failed to verify the code.');
         expect(screen.queryByLabelText('Invite code')).toBeNull();
         expect(screen.queryByRole('button', { name: 'Skip for now' })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Start chatting' })).toBeNull();
@@ -91,7 +91,7 @@ describe('ChatRedeemCodeFromUrl', () => {
         expect(api.redeemAiCode).not.toHaveBeenCalled();
         expect(onDone).not.toHaveBeenCalled();
         expect(toasts.enqueueErrorMessage).not.toHaveBeenCalled();
-        expect(screen.getByRole('alert').textContent).toBe('The invite code in this link is not valid.');
+        expect(screen.getByRole('alert').textContent).toBe('The code in this link is not valid.');
         expect(screen.queryByRole('button', { name: 'Skip for now' })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Start chatting' })).toBeNull();
 

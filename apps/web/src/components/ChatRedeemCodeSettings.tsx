@@ -135,14 +135,16 @@ export const ChatRedeemCodeSettings = memo(function ChatRedeemCodeSettings({ onB
                     </h3>
                 </div>
                 <p className="pb-4 pt-1 text-sm text-second">
-                    <Trans>Enter an invite code to add more AI usage.</Trans>
+                    <Trans>Enter a code to add more AI usage.</Trans>
                 </p>
                 <ChatInviteCodeForm
                     inline
+                    inputLabel={t`Redeem code`}
+                    placeholder={t`Enter code here`}
                     submitLabel={<Trans>Redeem</Trans>}
                     onRedeemed={(result) => {
-                        if (result.alreadyRedeemed) enqueueInfoMessage(t`You have already redeemed this invite code.`);
-                        else enqueueSuccessMessage(t`Invite code redeemed.`);
+                        if (result.alreadyRedeemed) enqueueInfoMessage(t`You have already redeemed this code.`);
+                        else enqueueSuccessMessage(t`Code redeemed.`);
                     }}
                 />
                 <h4 className="pt-6 text-sm font-bold text-main">

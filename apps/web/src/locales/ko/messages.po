@@ -481,6 +481,9 @@ msgstr "{teamName} 후반 합계"
 msgid "Mute {walletHandle}"
 msgstr "{walletHandle} 숨기기"
 
+msgid "Code redeemed."
+msgstr "코드를 사용했습니다."
+
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "합계({0})"
@@ -1621,6 +1624,9 @@ msgstr "양 팀 드래곤 처치"
 msgid "Won"
 msgstr "승리"
 
+msgid "Redeem code"
+msgstr "코드 사용"
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
@@ -1646,9 +1652,6 @@ msgstr "<0>Farcaster OG 배지</0>가 감지되었습니다. Lens 계정을 연�
 
 msgid "Scroll tabs left"
 msgstr "탭 왼쪽으로 스크롤"
-
-msgid "Invite code could not be redeemed"
-msgstr "초대 코드를 사용할 수 없습니다"
 
 msgid "Enter your password to confirm your identity."
 msgstr "신원 확인을 위해 비밀번호를 입력하세요."
@@ -2240,6 +2243,9 @@ msgstr "에어드롭 사기 없음"
 msgid "Editing 1 file"
 msgstr "파일 1개 편집 중"
 
+msgid "You have already redeemed this code."
+msgstr "이미 사용한 코드입니다."
+
 msgid "Suggested accounts"
 msgstr "추천 계정"
 
@@ -2249,9 +2255,6 @@ msgstr "이 계정을 소유한 지갑{0}을 연결하고 서명하여 자동 �
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "Lens 매니저 연결에 실패했습니다. 나중에 다시 시도해 주세요."
-
-msgid "Invite code redeemed."
-msgstr "초대 코드를 사용했습니다."
 
 msgid "or"
 msgstr "또는"
@@ -2555,9 +2558,6 @@ msgid "# minute left"
 msgid_plural "# minutes left"
 msgstr[0] "# 분 남음"
 
-msgid "Invite code redeemed"
-msgstr "초대 코드를 사용했습니다"
-
 #. placeholder {0}: String(followed)
 #. placeholder {1}: String(total)
 msgid "Followed {0} of {1}. Try the rest again."
@@ -2668,6 +2668,9 @@ msgstr "취소"
 msgid "Live"
 msgstr "라이브"
 
+msgid "Redeem a code to add more AI usage."
+msgstr "코드를 사용해 AI 사용량을 늘리세요."
+
 msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 msgstr "Farcaster, Lens, Bluesky, X에서 관심 있는 게시물을 하나의 다이제스트로 모읍니다."
 
@@ -2702,17 +2705,11 @@ msgstr "Bash"
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "죄송합니다. 오늘의 무료 수집 할당량이 소진되었습니다."
 
-msgid "Failed to verify the invite code."
-msgstr "초대 코드를 확인하지 못했습니다."
-
 msgid "Failed to un-bookmark snapshot."
 msgstr "스냅샷 북마크 해제에 실패했습니다."
 
 msgid "Whitelist function"
 msgstr "화이트리스트 기능"
-
-msgid "Enter an invite code to add more AI usage."
-msgstr "초대 코드를 입력해 AI 사용량을 늘리세요."
 
 msgid "Traded"
 msgstr "거래 횟수"
@@ -3281,6 +3278,9 @@ msgstr "자리를 비운 사이 답변이 완료되면 알려 드립니다."
 msgid "Zoom out"
 msgstr "축소"
 
+msgid "The code in this link is not valid."
+msgstr "이 링크의 코드가 유효하지 않습니다."
+
 msgid "Non-contract address."
 msgstr "비컨트랙트 주소입니다."
 
@@ -3385,9 +3385,6 @@ msgstr "토큰 거래 횟수가 제한되어 있습니다. 사기 토큰의 거�
 msgid "Time Limit"
 msgstr "시간 제한"
 
-msgid "The invite code in this link is not valid."
-msgstr "이 링크의 초대 코드가 유효하지 않습니다."
-
 msgid "Show every tool call inline"
 msgstr "모든 도구 호출을 펼쳐서 표시"
 
@@ -3406,6 +3403,9 @@ msgstr "내 거래"
 
 msgid "Default · 12 px"
 msgstr "기본 · 12 px"
+
+msgid "Code could not be redeemed"
+msgstr "코드를 사용할 수 없습니다"
 
 msgid "Something went wrong. Please try again."
 msgstr "문제가 발생했습니다. 다시 시도해 주세요."
@@ -4620,9 +4620,6 @@ msgstr "사인 해독"
 msgid "Write File"
 msgstr "파일 쓰기"
 
-msgid "Redeeming your invite code..."
-msgstr "초대 코드를 사용하는 중..."
-
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -4698,6 +4695,9 @@ msgstr "호가창을 불러오는 중…"
 msgid "Replies are restricted for this post."
 msgstr "이 게시물의 답글이 제한되어 있습니다."
 
+msgid "Credits from your redeemed codes and grants."
+msgstr "사용한 코드와 지급으로 받은 크레딧입니다."
+
 msgid "Most Towers"
 msgstr "최다 타워"
 
@@ -4763,9 +4763,6 @@ msgstr "마켓"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 허용량"
-
-msgid "Usage limit reached. Redeem an invite code to keep chatting."
-msgstr "사용 한도에 도달했습니다. 계속 채팅하려면 초대 코드를 사용하세요."
 
 msgid "Executed"
 msgstr "실행됨"
@@ -5082,6 +5079,9 @@ msgstr "모두 표시"
 msgid "Stop Loss"
 msgstr "손절"
 
+msgid "Code redeemed"
+msgstr "코드를 사용했습니다"
+
 msgid "Add your first skills"
 msgstr "첫 스킬 추가하기"
 
@@ -5286,9 +5286,6 @@ msgstr "자금 세탁이 관련되어 있지 않습니다."
 
 msgid "Sign in with Orb App"
 msgstr "Orb 앱으로 로그인"
-
-msgid "You have already redeemed this invite code."
-msgstr "이미 사용한 초대 코드입니다."
 
 msgid "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
 msgstr "여러 플랫폼에 교차 게시하고, 친구 거래를 추적하며, 소셜 게시물에서 알파를 찾아보세요"
@@ -5847,6 +5844,9 @@ msgstr "BTC 선물 미결제약정"
 msgid "Full screen"
 msgstr "전체 화면"
 
+msgid "Redeeming your code..."
+msgstr "코드를 사용하는 중..."
+
 msgid "Failed to load redemption history."
 msgstr "사용 기록을 불러오지 못했습니다."
 
@@ -6206,6 +6206,9 @@ msgstr "{expiresLabel}에 만료됨"
 msgid "Uploading {filename}"
 msgstr "{filename} 업로드 중"
 
+msgid "Invalid or expired code. Please try again."
+msgstr "유효하지 않거나 만료된 코드입니다. 다시 시도해 주세요."
+
 msgid "Market added to your favorites"
 msgstr "마켓이 북마크에 추가되었습니다"
 
@@ -6238,9 +6241,6 @@ msgstr "{0} 잠금 해제"
 
 msgid "Cover background"
 msgstr "커버 배경"
-
-msgid "Credits from your redeemed invite codes and grants."
-msgstr "사용한 초대 코드와 지급으로 받은 크레딧입니다."
 
 msgid "Handle a {method} request"
 msgstr "{method} 요청 처리"
@@ -6556,9 +6556,6 @@ msgstr "할 일"
 msgid "Failed to hide token."
 msgstr "토큰을 숨기지 못했습니다."
 
-msgid "Redeem an invite code to add more AI usage."
-msgstr "초대 코드를 사용해 AI 사용량을 늘리세요."
-
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "컨트랙트 소유자에게 반고래 제한이 없습니다."
 
@@ -6662,6 +6659,9 @@ msgstr "최근 가격 변동의 원인은 무엇인가요?"
 
 msgid "Follow Back"
 msgstr "맞팔로우"
+
+msgid "Enter a code to add more AI usage."
+msgstr "코드를 입력해 AI 사용량을 늘리세요."
 
 msgid "Updating todos {count} times"
 msgstr "할 일을 {count}회 업데이트 중"
@@ -7473,6 +7473,9 @@ msgstr "인용"
 msgid "Unfollowed /{0} on {sourceName}"
 msgstr "{sourceName}에서 /{0} 팔로우를 취소했습니다"
 
+msgid "Enter code here"
+msgstr "코드를 입력하세요"
+
 msgid "End Date"
 msgstr "종료일"
 
@@ -7508,9 +7511,6 @@ msgstr "답글 대상"
 
 msgid "Switch outcome"
 msgstr "결과 전환"
-
-msgid "Invalid or expired invite code. Please try again."
-msgstr "유효하지 않거나 만료된 초대 코드입니다. 다시 시도해 주세요."
 
 msgid "Hide"
 msgstr "숨기기"
@@ -8081,6 +8081,9 @@ msgstr "로그인 중..."
 msgid "Failed to claim red packet"
 msgstr "홍바오 받기에 실패했습니다"
 
+msgid "Failed to verify the code."
+msgstr "코드를 확인하지 못했습니다."
+
 msgid "Mute successfully."
 msgstr "숨김 처리되었습니다."
 
@@ -8649,6 +8652,9 @@ msgstr "Snap 서버가 요청을 처리하지 못했습니다."
 
 msgid "Are you sure you want to report this user?"
 msgstr "이 사용자를 신고하시겠습니까?"
+
+msgid "Usage limit reached. Redeem a code to keep chatting."
+msgstr "사용 한도에 도달했습니다. 계속 채팅하려면 코드를 사용하세요."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

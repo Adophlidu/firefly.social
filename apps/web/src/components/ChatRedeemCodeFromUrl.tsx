@@ -35,7 +35,7 @@ export const ChatRedeemCodeFromUrl = memo(function ChatRedeemCodeFromUrl({ code,
     // Redeem once, also under StrictMode's double effect.
     const startedRef = useRef(false);
     const failureMessage = !isValid
-        ? t`The invite code in this link is not valid.`
+        ? t`The code in this link is not valid.`
         : outcome && !outcome.ok
           ? outcome.message
           : undefined;
@@ -53,7 +53,7 @@ export const ChatRedeemCodeFromUrl = memo(function ChatRedeemCodeFromUrl({ code,
                     <CloseCircleIcon width={28} height={28} aria-hidden />
                 </div>
                 <h2 id={titleId} className="mt-4 text-2xl font-bold leading-8 tracking-[-0.6px] text-main">
-                    <Trans>Invite code could not be redeemed</Trans>
+                    <Trans>Code could not be redeemed</Trans>
                 </h2>
                 <p
                     role="alert"
@@ -78,7 +78,7 @@ export const ChatRedeemCodeFromUrl = memo(function ChatRedeemCodeFromUrl({ code,
                     {outcome.result.alreadyRedeemed ? (
                         <Trans>Code already redeemed</Trans>
                     ) : (
-                        <Trans>Invite code redeemed</Trans>
+                        <Trans>Code redeemed</Trans>
                     )}
                 </h2>
                 <p className="mx-auto mt-2 max-w-[340px] text-sm font-medium leading-[22.75px] text-second">
@@ -95,7 +95,7 @@ export const ChatRedeemCodeFromUrl = memo(function ChatRedeemCodeFromUrl({ code,
         <div role="status" aria-busy className={CHAT_GATE_CARD_CLASS_NAME}>
             <LoadingIcon size="lg" className="mx-auto text-[#9333ea]" />
             <p className="mt-4 text-sm font-medium text-second">
-                <Trans>Redeeming your invite code...</Trans>
+                <Trans>Redeeming your code...</Trans>
             </p>
         </div>
     );

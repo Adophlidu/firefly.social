@@ -18,9 +18,7 @@ export const ChatUsageSummaryText = memo(function ChatUsageSummaryText({
     const remaining = formatCompactCount(remainingCredits);
 
     if (usage.limitReached) {
-        return (
-            <Trans>Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting.</Trans>
-        );
+        return <Trans>Claimed {claimed} credits. You've used all of them. Redeem a code to keep chatting.</Trans>;
     }
 
     return (

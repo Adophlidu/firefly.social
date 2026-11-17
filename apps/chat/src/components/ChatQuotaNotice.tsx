@@ -24,12 +24,12 @@ const QuotaMessage = memo(function QuotaMessage({ block, onRedeem }: { block: Qu
             <Trans>
                 You're out of AI credits.{' '}
                 <button type="button" className="text-highlight hover:underline" onClick={onRedeem}>
-                    Redeem an invite code
+                    Redeem a code
                 </button>{' '}
                 to keep chatting.
             </Trans>
         ) : (
-            <Trans>You're out of AI credits. Redeem an invite code to keep chatting.</Trans>
+            <Trans>You're out of AI credits. Redeem a code to keep chatting.</Trans>
         );
     }
     if (block === QuotaBlock.NotEligible) {

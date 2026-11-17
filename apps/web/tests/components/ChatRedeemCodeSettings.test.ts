@@ -31,7 +31,7 @@ afterEach(() => {
 
 describe('ChatRedeemCodeSettings', () => {
     async function submit(code: string) {
-        const input = screen.getByLabelText('Invite code') as HTMLInputElement;
+        const input = screen.getByLabelText('Redeem code') as HTMLInputElement;
         fireEvent.change(input, { target: { value: code } });
         await act(async () => fireEvent.submit(input.form!));
         return input;
@@ -44,7 +44,7 @@ describe('ChatRedeemCodeSettings', () => {
 
         const input = await submit('a1B2c3');
         expect(redeemCode).toHaveBeenCalledWith('a1B2c3');
-        expect(toasts.enqueueSuccessMessage).toHaveBeenCalledWith('Invite code redeemed.');
+        expect(toasts.enqueueSuccessMessage).toHaveBeenCalledWith('Code redeemed.');
         expect(input.value).toBe('');
         expect(onBack).not.toHaveBeenCalled();
     });
@@ -55,7 +55,7 @@ describe('ChatRedeemCodeSettings', () => {
         render(createElement(ChatRedeemCodeSettings, { onBack }));
 
         await submit('a1b2c3');
-        expect(toasts.enqueueInfoMessage).toHaveBeenCalledWith('You have already redeemed this invite code.');
+        expect(toasts.enqueueInfoMessage).toHaveBeenCalledWith('You have already redeemed this code.');
         expect(onBack).not.toHaveBeenCalled();
     });
 

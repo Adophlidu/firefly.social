@@ -484,6 +484,9 @@ msgstr "{teamName} 2H Totals"
 msgid "Mute {walletHandle}"
 msgstr "Mute {walletHandle}"
 
+msgid "Code redeemed."
+msgstr "Code redeemed."
+
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "Total ({0})"
@@ -1630,6 +1633,9 @@ msgstr "Both Teams Slay Dragon"
 msgid "Won"
 msgstr "Won"
 
+msgid "Redeem code"
+msgstr "Redeem code"
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "Approve {who} to spend {formatted} {0}"
@@ -1655,9 +1661,6 @@ msgstr "<0>Farcaster OG badge</0> detected. Continue to connect your Lens accoun
 
 msgid "Scroll tabs left"
 msgstr "Scroll tabs left"
-
-msgid "Invite code could not be redeemed"
-msgstr "Invite code could not be redeemed"
 
 msgid "Enter your password to confirm your identity."
 msgstr "Enter your password to confirm your identity."
@@ -2251,6 +2254,9 @@ msgstr "No Airdrop Scam"
 msgid "Editing 1 file"
 msgstr "Editing 1 file"
 
+msgid "You have already redeemed this code."
+msgstr "You have already redeemed this code."
+
 msgid "Suggested accounts"
 msgstr "Suggested accounts"
 
@@ -2260,9 +2266,6 @@ msgstr "Connect the wallet{0} that owns this account and sign to enable auto log
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "Failed to bind Lens manager, please try again later."
-
-msgid "Invite code redeemed."
-msgstr "Invite code redeemed."
 
 msgid "or"
 msgstr "or"
@@ -2567,9 +2570,6 @@ msgid_plural "# minutes left"
 msgstr[0] "# minute left"
 msgstr[1] "# minutes left"
 
-msgid "Invite code redeemed"
-msgstr "Invite code redeemed"
-
 #. placeholder {0}: String(followed)
 #. placeholder {1}: String(total)
 msgid "Followed {0} of {1}. Try the rest again."
@@ -2680,6 +2680,9 @@ msgstr "Cancel"
 msgid "Live"
 msgstr "Live"
 
+msgid "Redeem a code to add more AI usage."
+msgstr "Redeem a code to add more AI usage."
+
 msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 msgstr "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 
@@ -2714,17 +2717,11 @@ msgstr "Bash"
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "Sorry, today's free collect quota has been reached."
 
-msgid "Failed to verify the invite code."
-msgstr "Failed to verify the invite code."
-
 msgid "Failed to un-bookmark snapshot."
 msgstr "Failed to un-bookmark snapshot."
 
 msgid "Whitelist function"
 msgstr "Whitelist function"
-
-msgid "Enter an invite code to add more AI usage."
-msgstr "Enter an invite code to add more AI usage."
 
 msgid "Traded"
 msgstr "Traded"
@@ -3296,6 +3293,9 @@ msgstr "Notify you when a reply finishes while you are away."
 msgid "Zoom out"
 msgstr "Zoom out"
 
+msgid "The code in this link is not valid."
+msgstr "The code in this link is not valid."
+
 msgid "Non-contract address."
 msgstr "Non-contract address."
 
@@ -3401,9 +3401,6 @@ msgstr "The number of token transactions is limited. The number of scam token tr
 msgid "Time Limit"
 msgstr "Time Limit"
 
-msgid "The invite code in this link is not valid."
-msgstr "The invite code in this link is not valid."
-
 msgid "Show every tool call inline"
 msgstr "Show every tool call inline"
 
@@ -3422,6 +3419,9 @@ msgstr "My Trades"
 
 msgid "Default · 12 px"
 msgstr "Default · 12 px"
+
+msgid "Code could not be redeemed"
+msgstr "Code could not be redeemed"
 
 msgid "Something went wrong. Please try again."
 msgstr "Something went wrong. Please try again."
@@ -4645,9 +4645,6 @@ msgstr "Sign Decoded"
 msgid "Write File"
 msgstr "Write File"
 
-msgid "Redeeming your invite code..."
-msgstr "Redeeming your invite code..."
-
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -4725,6 +4722,9 @@ msgstr "Loading order book…"
 msgid "Replies are restricted for this post."
 msgstr "Replies are restricted for this post."
 
+msgid "Credits from your redeemed codes and grants."
+msgstr "Credits from your redeemed codes and grants."
+
 msgid "Most Towers"
 msgstr "Most Towers"
 
@@ -4790,9 +4790,6 @@ msgstr "Market"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 Allowance"
-
-msgid "Usage limit reached. Redeem an invite code to keep chatting."
-msgstr "Usage limit reached. Redeem an invite code to keep chatting."
 
 msgid "Executed"
 msgstr "Executed"
@@ -5111,6 +5108,9 @@ msgstr "Show all"
 msgid "Stop Loss"
 msgstr "Stop Loss"
 
+msgid "Code redeemed"
+msgstr "Code redeemed"
+
 msgid "Add your first skills"
 msgstr "Add your first skills"
 
@@ -5317,9 +5317,6 @@ msgstr "No money laundering involved."
 
 msgid "Sign in with Orb App"
 msgstr "Sign in with Orb App"
-
-msgid "You have already redeemed this invite code."
-msgstr "You have already redeemed this invite code."
 
 msgid "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
 msgstr "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
@@ -5881,6 +5878,9 @@ msgstr "BTC Futures Open Interest"
 msgid "Full screen"
 msgstr "Full screen"
 
+msgid "Redeeming your code..."
+msgstr "Redeeming your code..."
+
 msgid "Failed to load redemption history."
 msgstr "Failed to load redemption history."
 
@@ -6244,6 +6244,9 @@ msgstr "Expired {expiresLabel}"
 msgid "Uploading {filename}"
 msgstr "Uploading {filename}"
 
+msgid "Invalid or expired code. Please try again."
+msgstr "Invalid or expired code. Please try again."
+
 msgid "Market added to your favorites"
 msgstr "Market added to your favorites"
 
@@ -6276,9 +6279,6 @@ msgstr "Unlock {0}"
 
 msgid "Cover background"
 msgstr "Cover background"
-
-msgid "Credits from your redeemed invite codes and grants."
-msgstr "Credits from your redeemed invite codes and grants."
 
 msgid "Handle a {method} request"
 msgstr "Handle a {method} request"
@@ -6595,9 +6595,6 @@ msgstr "Todo"
 msgid "Failed to hide token."
 msgstr "Failed to hide token."
 
-msgid "Redeem an invite code to add more AI usage."
-msgstr "Redeem an invite code to add more AI usage."
-
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "The contract owner has no restrictions on anti whale."
 
@@ -6701,6 +6698,9 @@ msgstr "What is driving its price lately?"
 
 msgid "Follow Back"
 msgstr "Follow Back"
+
+msgid "Enter a code to add more AI usage."
+msgstr "Enter a code to add more AI usage."
 
 msgid "Updating todos {count} times"
 msgstr "Updating todos {count} times"
@@ -7514,6 +7514,9 @@ msgstr "QUOTE"
 msgid "Unfollowed /{0} on {sourceName}"
 msgstr "Unfollowed /{0} on {sourceName}"
 
+msgid "Enter code here"
+msgstr "Enter code here"
+
 msgid "End Date"
 msgstr "End Date"
 
@@ -7549,9 +7552,6 @@ msgstr "Replying to"
 
 msgid "Switch outcome"
 msgstr "Switch outcome"
-
-msgid "Invalid or expired invite code. Please try again."
-msgstr "Invalid or expired invite code. Please try again."
 
 msgid "Hide"
 msgstr "Hide"
@@ -8125,6 +8125,9 @@ msgstr "Signing in..."
 msgid "Failed to claim red packet"
 msgstr "Failed to claim red packet"
 
+msgid "Failed to verify the code."
+msgstr "Failed to verify the code."
+
 msgid "Mute successfully."
 msgstr "Mute successfully."
 
@@ -8695,6 +8698,9 @@ msgstr "The snap server failed to process the request."
 
 msgid "Are you sure you want to report this user?"
 msgstr "Are you sure you want to report this user?"
+
+msgid "Usage limit reached. Redeem a code to keep chatting."
+msgstr "Usage limit reached. Redeem a code to keep chatting."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

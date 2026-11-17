@@ -256,6 +256,9 @@ msgstr "命令"
 msgid "Stablecoin Market Cap"
 msgstr "穩定幣市值"
 
+msgid "Claimed {claimed} credits. You've used all of them. Redeem a code to keep chatting."
+msgstr "已領取 {claimed} Token，已全部用完，請使用兌換碼後繼續聊天。"
+
 msgid "Get Tweet"
 msgstr "取得推文"
 
@@ -782,6 +785,9 @@ msgstr "{0}：不支援此檔案類型。"
 msgid "Ports {list} · {path}"
 msgstr "連接埠 {list} · {path}"
 
+msgid "You're out of AI credits. <0>Redeem a code</0> to keep chatting."
+msgstr "AI Token 不足，請<0>使用兌換碼</0>後繼續聊天。"
+
 msgid "Loading {count} skills"
 msgstr "正在載入 {count} 個技能"
 
@@ -918,6 +924,9 @@ msgstr "市場數據"
 
 msgid "Conversation not found."
 msgstr "找不到該對話。"
+
+msgid "You're out of AI credits. Redeem a code to keep chatting."
+msgstr "AI Token 不足，請使用兌換碼後繼續聊天。"
 
 msgid "Next month"
 msgstr "下個月"
@@ -1220,9 +1229,6 @@ msgstr "排序和篩選"
 
 msgid "How USDC supply is distributed across chains."
 msgstr "USDC 供應量在各條鏈上的分布。"
-
-msgid "You're out of AI credits. <0>Redeem an invite code</0> to keep chatting."
-msgstr "AI Token 不足，請<0>兌換邀請碼</0>後繼續聊天。"
 
 msgid "Inside the Bybit hack"
 msgstr "拆解 Bybit 被盜事件"
@@ -1565,9 +1571,6 @@ msgstr "上傳"
 
 msgid "Scroll to bottom"
 msgstr "捲動到底部"
-
-msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
-msgstr "已領取 {claimed} Token，已全部用完，請兌換邀請碼後繼續聊天。"
 
 msgid "BTC Futures Open Interest"
 msgstr "BTC 期貨持倉量"
@@ -2302,9 +2305,6 @@ msgstr "現在 AI 加密賽道有哪些熱門項目？"
 
 msgid "Show results"
 msgstr "查看結果"
-
-msgid "You're out of AI credits. Redeem an invite code to keep chatting."
-msgstr "AI Token 不足，請兌換邀請碼後繼續聊天。"
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

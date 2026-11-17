@@ -260,6 +260,9 @@ msgstr "Commands"
 msgid "Stablecoin Market Cap"
 msgstr "Stablecoin Market Cap"
 
+msgid "Claimed {claimed} credits. You've used all of them. Redeem a code to keep chatting."
+msgstr "Claimed {claimed} credits. You've used all of them. Redeem a code to keep chatting."
+
 msgid "Get Tweet"
 msgstr "Get Tweet"
 
@@ -786,6 +789,9 @@ msgstr "{0}: this file type isn't supported."
 msgid "Ports {list} · {path}"
 msgstr "Ports {list} · {path}"
 
+msgid "You're out of AI credits. <0>Redeem a code</0> to keep chatting."
+msgstr "You're out of AI credits. <0>Redeem a code</0> to keep chatting."
+
 msgid "Loading {count} skills"
 msgstr "Loading {count} skills"
 
@@ -923,6 +929,9 @@ msgstr "Market Data"
 
 msgid "Conversation not found."
 msgstr "Conversation not found."
+
+msgid "You're out of AI credits. Redeem a code to keep chatting."
+msgstr "You're out of AI credits. Redeem a code to keep chatting."
 
 msgid "Next month"
 msgstr "Next month"
@@ -1230,9 +1239,6 @@ msgstr "Sort and filter"
 
 msgid "How USDC supply is distributed across chains."
 msgstr "How USDC supply is distributed across chains."
-
-msgid "You're out of AI credits. <0>Redeem an invite code</0> to keep chatting."
-msgstr "You're out of AI credits. <0>Redeem an invite code</0> to keep chatting."
 
 msgid "Inside the Bybit hack"
 msgstr "Inside the Bybit hack"
@@ -1578,9 +1584,6 @@ msgstr "Upload"
 
 msgid "Scroll to bottom"
 msgstr "Scroll to bottom"
-
-msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
-msgstr "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
 
 msgid "BTC Futures Open Interest"
 msgstr "BTC Futures Open Interest"
@@ -2319,9 +2322,6 @@ msgstr "What are the hottest projects in the AI crypto sector right now?"
 
 msgid "Show results"
 msgstr "Show results"
-
-msgid "You're out of AI credits. Redeem an invite code to keep chatting."
-msgstr "You're out of AI credits. Redeem an invite code to keep chatting."
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

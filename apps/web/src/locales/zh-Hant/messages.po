@@ -481,6 +481,9 @@ msgstr "{teamName} 下半場總分"
 msgid "Mute {walletHandle}"
 msgstr "隱藏 {walletHandle}"
 
+msgid "Code redeemed."
+msgstr "兌換碼已兌換。"
+
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "總計({0})"
@@ -1029,7 +1032,7 @@ msgid "Edit order size"
 msgstr "編輯委託數量"
 
 msgid "Code already redeemed"
-msgstr "邀請碼已兌換過"
+msgstr "兌換碼已兌換過"
 
 msgid "Stealing attack."
 msgstr "竊取攻擊。"
@@ -1621,6 +1624,9 @@ msgstr "雙方均擊殺小龍"
 msgid "Won"
 msgstr "獲勝"
 
+msgid "Redeem code"
+msgstr "兌換碼"
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "核准 {who} 支出 {formatted} {0}"
@@ -1646,9 +1652,6 @@ msgstr "已偵測到 <0>Farcaster OG 徽章</0>。繼續連結你的 Lens 帳號
 
 msgid "Scroll tabs left"
 msgstr "向左捲動標籤"
-
-msgid "Invite code could not be redeemed"
-msgstr "邀請碼無法兌換"
 
 msgid "Enter your password to confirm your identity."
 msgstr "請輸入密碼以驗證身份。"
@@ -1733,7 +1736,7 @@ msgid "Current Positions"
 msgstr "目前倉位"
 
 msgid "No redeemed codes yet."
-msgstr "尚無已兌換的邀請碼。"
+msgstr "尚無兌換紀錄。"
 
 msgid "Choose how Firefly looks to you."
 msgstr "選擇 Firefly 的顯示外觀。"
@@ -2240,6 +2243,9 @@ msgstr "無空投詐騙"
 msgid "Editing 1 file"
 msgstr "正在編輯 1 個檔案"
 
+msgid "You have already redeemed this code."
+msgstr "你已兌換過此兌換碼。"
+
 msgid "Suggested accounts"
 msgstr "推薦帳號"
 
@@ -2249,9 +2255,6 @@ msgstr "連接擁有此帳戶的錢包{0}並簽名以啟用自動登入。"
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "無法綁定 Lens 管理器，請稍後再試。"
-
-msgid "Invite code redeemed."
-msgstr "邀請碼已兌換。"
 
 msgid "or"
 msgstr "或"
@@ -2555,9 +2558,6 @@ msgid "# minute left"
 msgid_plural "# minutes left"
 msgstr[0] "剩餘 # 分鐘"
 
-msgid "Invite code redeemed"
-msgstr "邀請碼兌換成功"
-
 #. placeholder {0}: String(followed)
 #. placeholder {1}: String(total)
 msgid "Followed {0} of {1}. Try the rest again."
@@ -2668,6 +2668,9 @@ msgstr "取消"
 msgid "Live"
 msgstr "進行中"
 
+msgid "Redeem a code to add more AI usage."
+msgstr "使用兌換碼增加 AI 用量。"
+
 msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 msgstr "把 Farcaster、Lens、Bluesky 和 X 上你關心的貼文彙整成一份摘要。"
 
@@ -2702,17 +2705,11 @@ msgstr "Bash"
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "抱歉，今日免費鑄造收集額度已用盡。"
 
-msgid "Failed to verify the invite code."
-msgstr "邀請碼驗證失敗。"
-
 msgid "Failed to un-bookmark snapshot."
 msgstr "取消收藏投票失敗。"
 
 msgid "Whitelist function"
 msgstr "白名單功能"
-
-msgid "Enter an invite code to add more AI usage."
-msgstr "輸入邀請碼以增加 AI 用量。"
 
 msgid "Traded"
 msgstr "交易次數"
@@ -3281,6 +3278,9 @@ msgstr "離開期間回覆完成時通知你。"
 msgid "Zoom out"
 msgstr "縮小"
 
+msgid "The code in this link is not valid."
+msgstr "此連結中的兌換碼無效。"
+
 msgid "Non-contract address."
 msgstr "非合約地址。"
 
@@ -3385,9 +3385,6 @@ msgstr "代幣交易次數受限。詐騙代幣交易次數可能受限（詐騙
 msgid "Time Limit"
 msgstr "時間限制"
 
-msgid "The invite code in this link is not valid."
-msgstr "此連結中的邀請碼無效。"
-
 msgid "Show every tool call inline"
 msgstr "平鋪展示每一次工具呼叫"
 
@@ -3406,6 +3403,9 @@ msgstr "我的交易"
 
 msgid "Default · 12 px"
 msgstr "預設 · 12 px"
+
+msgid "Code could not be redeemed"
+msgstr "兌換碼無法兌換"
 
 msgid "Something went wrong. Please try again."
 msgstr "發生錯誤，請稍後再試。"
@@ -4620,9 +4620,6 @@ msgstr "卦象解讀"
 msgid "Write File"
 msgstr "寫入檔案"
 
-msgid "Redeeming your invite code..."
-msgstr "正在兌換邀請碼..."
-
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -4698,6 +4695,9 @@ msgstr "正在載入訂單簿…"
 msgid "Replies are restricted for this post."
 msgstr "此貼文的回覆已受限。"
 
+msgid "Credits from your redeemed codes and grants."
+msgstr "來自已兌換的兌換碼和平台發放的額度。"
+
 msgid "Most Towers"
 msgstr "最多防禦塔"
 
@@ -4763,9 +4763,6 @@ msgstr "市場"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 授權額度"
-
-msgid "Usage limit reached. Redeem an invite code to keep chatting."
-msgstr "已達到用量上限。兌換邀請碼即可繼續聊天。"
 
 msgid "Executed"
 msgstr "已執行"
@@ -5082,6 +5079,9 @@ msgstr "顯示全部"
 msgid "Stop Loss"
 msgstr "止損"
 
+msgid "Code redeemed"
+msgstr "兌換成功"
+
 msgid "Add your first skills"
 msgstr "新增你的第一個技能"
 
@@ -5286,9 +5286,6 @@ msgstr "未涉及洗錢行為。"
 
 msgid "Sign in with Orb App"
 msgstr "透過 Orb 登入"
-
-msgid "You have already redeemed this invite code."
-msgstr "你已兌換過此邀請碼。"
 
 msgid "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
 msgstr "支援跨平台一鍵發文，聚合好友交易動態，挖掘社交數據中的交易機會"
@@ -5847,6 +5844,9 @@ msgstr "BTC 期貨持倉量"
 msgid "Full screen"
 msgstr "全螢幕"
 
+msgid "Redeeming your code..."
+msgstr "正在兌換..."
+
 msgid "Failed to load redemption history."
 msgstr "載入兌換紀錄失敗。"
 
@@ -6206,6 +6206,9 @@ msgstr "已於 {expiresLabel} 過期"
 msgid "Uploading {filename}"
 msgstr "正在上傳 {filename}"
 
+msgid "Invalid or expired code. Please try again."
+msgstr "兌換碼無效或已過期，請重試。"
+
 msgid "Market added to your favorites"
 msgstr "已將市場加入書籤"
 
@@ -6238,9 +6241,6 @@ msgstr "解鎖 {0}"
 
 msgid "Cover background"
 msgstr "封面背景"
-
-msgid "Credits from your redeemed invite codes and grants."
-msgstr "來自已兌換邀請碼和平台發放的額度。"
 
 msgid "Handle a {method} request"
 msgstr "處理 {method} 請求"
@@ -6556,9 +6556,6 @@ msgstr "待辦"
 msgid "Failed to hide token."
 msgstr "隱藏代幣失敗。"
 
-msgid "Redeem an invite code to add more AI usage."
-msgstr "兌換邀請碼以增加 AI 用量。"
-
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "合約持有者未設反巨鯨機制。"
 
@@ -6663,6 +6660,9 @@ msgstr "最近是什麼在推動它的價格？"
 msgid "Follow Back"
 msgstr "回追"
 
+msgid "Enter a code to add more AI usage."
+msgstr "輸入兌換碼以增加 AI 用量。"
+
 msgid "Updating todos {count} times"
 msgstr "正在更新待辦 {count} 次"
 
@@ -6721,7 +6721,7 @@ msgid "Deposit submitted."
 msgstr "充值已提交。"
 
 msgid "Redeem Code"
-msgstr "兌換邀請碼"
+msgstr "兌換碼"
 
 msgid "Enter your password to verify your identity."
 msgstr "請輸入密碼以驗證您的身份。"
@@ -7473,6 +7473,9 @@ msgstr "引用"
 msgid "Unfollowed /{0} on {sourceName}"
 msgstr "在 {sourceName} 取消追蹤 /{0}"
 
+msgid "Enter code here"
+msgstr "在此輸入兌換碼"
+
 msgid "End Date"
 msgstr "結束日期"
 
@@ -7508,9 +7511,6 @@ msgstr "正在回覆"
 
 msgid "Switch outcome"
 msgstr "切換結果"
-
-msgid "Invalid or expired invite code. Please try again."
-msgstr "邀請碼無效或已過期，請重試。"
 
 msgid "Hide"
 msgstr "隱藏"
@@ -8081,6 +8081,9 @@ msgstr "登入中"
 msgid "Failed to claim red packet"
 msgstr "領取紅包失敗"
 
+msgid "Failed to verify the code."
+msgstr "兌換碼驗證失敗。"
+
 msgid "Mute successfully."
 msgstr "已隱藏成功。"
 
@@ -8649,6 +8652,9 @@ msgstr "Snap 伺服器處理請求失敗。"
 
 msgid "Are you sure you want to report this user?"
 msgstr "確定要檢舉此用戶？"
+
+msgid "Usage limit reached. Redeem a code to keep chatting."
+msgstr "已達到用量上限。使用兌換碼即可繼續聊天。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

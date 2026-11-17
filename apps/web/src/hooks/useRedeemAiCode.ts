@@ -11,7 +11,7 @@ export type RedeemAiCodeOutcome =
     | { ok: false; clearInput: boolean; message: string };
 
 /**
- * Redeems an invite code and refetches the quota. Resolves `{ ok: true, result }` on
+ * Redeems a code and refetches the quota. Resolves `{ ok: true, result }` on
  * success (first or repeat redemption). On failure, resolves `{ ok: false, clearInput, message }`
  * (`clearInput` is true for invalid/expired codes) and shows `message` as a toast unless `silent`.
  */
@@ -35,13 +35,13 @@ export function useRedeemAiCode(options?: { silent?: boolean }) {
                     case AiQuotaErrorCode.InvalidCode:
                     case AiQuotaErrorCode.ExpiredCode:
                     case AiQuotaErrorCode.BadRequest:
-                        return fail(t`Invalid or expired invite code. Please try again.`, true);
+                        return fail(t`Invalid or expired code. Please try again.`, true);
                     case AiQuotaErrorCode.RateLimited:
                         return fail(t`Too many attempts. Please wait a minute and try again.`, false);
                     case AiQuotaErrorCode.Timeout:
                         return fail(t`The request timed out. Please try again with the same code.`, false);
                     default:
-                        return fail(t`Failed to verify the invite code.`, false, true);
+                        return fail(t`Failed to verify the code.`, false, true);
                 }
             }
         },

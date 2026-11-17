@@ -80,11 +80,11 @@ describe('ChatInviteCodeModal', () => {
     });
 
     test.each([
-        [400, 2710, 'Invalid or expired invite code. Please try again.', true],
-        [400, 2717, 'Invalid or expired invite code. Please try again.', true],
+        [400, 2710, 'Invalid or expired code. Please try again.', true],
+        [400, 2717, 'Invalid or expired code. Please try again.', true],
         [429, 2712, 'Too many attempts. Please wait a minute and try again.', false],
         [408, 2711, 'The request timed out. Please try again with the same code.', false],
-        [500, 1000, 'Failed to verify the invite code.', false],
+        [500, 1000, 'Failed to verify the code.', false],
     ])('maps HTTP %i / code %i to its message', async (status, code, message, clearInput) => {
         api.redeemAiCode.mockRejectedValue(fetchError(status, code));
         const { input } = renderModal();

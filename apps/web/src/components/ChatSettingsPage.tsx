@@ -98,7 +98,7 @@ const QuotaUsage = memo(function QuotaUsage({ quota }: { quota: AiQuota }) {
         <>
             <ChatSettingsRow
                 label={<Trans>Claimed</Trans>}
-                description={<Trans>Credits from your redeemed invite codes and grants.</Trans>}
+                description={<Trans>Credits from your redeemed codes and grants.</Trans>}
             >
                 <span className="text-medium font-bold text-main">
                     <Trans>{claimed} credits</Trans>
@@ -106,9 +106,7 @@ const QuotaUsage = memo(function QuotaUsage({ quota }: { quota: AiQuota }) {
             </ChatSettingsRow>
             <ChatSettingsRow
                 label={<Trans>Used</Trans>}
-                description={
-                    limitReached ? <Trans>Usage limit reached. Redeem an invite code to keep chatting.</Trans> : null
-                }
+                description={limitReached ? <Trans>Usage limit reached. Redeem a code to keep chatting.</Trans> : null}
             >
                 <div className="flex items-center gap-3">
                     <div
@@ -383,7 +381,7 @@ const UsageLastUpdated = memo(function UsageLastUpdated({ enabled }: { enabled: 
     );
 });
 
-/** Usage: used quota and token spend, with Redeem opening the invite code form one level deeper. */
+/** Usage: used quota and token spend, with Redeem opening the code form one level deeper. */
 const UsageSettings = memo(function UsageSettings({
     enabled,
     initialRedeeming = false,
@@ -422,8 +420,8 @@ const UsageSettings = memo(function UsageSettings({
                     </ChatSettingsRow>
                 ) : null}
                 <ChatSettingsRow
-                    label={<Trans>Invite code</Trans>}
-                    description={<Trans>Redeem an invite code to add more AI usage.</Trans>}
+                    label={<Trans>Redeem code</Trans>}
+                    description={<Trans>Redeem a code to add more AI usage.</Trans>}
                 >
                     <ActionButton size="sm" variant="secondary" onClick={() => setRedeeming(true)}>
                         <Trans>Redeem</Trans>

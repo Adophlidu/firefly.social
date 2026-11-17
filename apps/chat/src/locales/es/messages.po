@@ -261,6 +261,9 @@ msgstr "Comandos"
 msgid "Stablecoin Market Cap"
 msgstr "Capitalización de stablecoins"
 
+msgid "Claimed {claimed} credits. You've used all of them. Redeem a code to keep chatting."
+msgstr "Has reclamado {claimed} créditos. Ya los usaste todos. Canjea un código para seguir chateando."
+
 msgid "Get Tweet"
 msgstr "Obtener tweet"
 
@@ -787,6 +790,9 @@ msgstr "{0}: este tipo de archivo no es compatible."
 msgid "Ports {list} · {path}"
 msgstr "Puertos {list} · {path}"
 
+msgid "You're out of AI credits. <0>Redeem a code</0> to keep chatting."
+msgstr "Te quedaste sin créditos de IA. <0>Canjea un código</0> para seguir chateando."
+
 msgid "Loading {count} skills"
 msgstr "Cargando {count} habilidades"
 
@@ -924,6 +930,9 @@ msgstr "Datos de mercado"
 
 msgid "Conversation not found."
 msgstr "Conversación no encontrada."
+
+msgid "You're out of AI credits. Redeem a code to keep chatting."
+msgstr "Te quedaste sin créditos de IA. Canjea un código para seguir chateando."
 
 msgid "Next month"
 msgstr "Mes siguiente"
@@ -1231,9 +1240,6 @@ msgstr "Ordenar y filtrar"
 
 msgid "How USDC supply is distributed across chains."
 msgstr "Cómo se distribuye el suministro de USDC entre cadenas."
-
-msgid "You're out of AI credits. <0>Redeem an invite code</0> to keep chatting."
-msgstr "Te quedaste sin créditos de IA. <0>Canjea un código de invitación</0> para seguir chateando."
 
 msgid "Inside the Bybit hack"
 msgstr "Por dentro del hackeo de Bybit"
@@ -1580,9 +1586,6 @@ msgstr "Subir"
 
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
-
-msgid "Claimed {claimed} credits. You've used all of them. Redeem an invite code to keep chatting."
-msgstr "Has reclamado {claimed} créditos. Ya los usaste todos. Canjea un código de invitación para seguir chateando."
 
 msgid "BTC Futures Open Interest"
 msgstr "Interés abierto de futuros de BTC"
@@ -2322,9 +2325,6 @@ msgstr "¿Cuáles son los proyectos más populares del sector cripto de IA ahora
 
 msgid "Show results"
 msgstr "Ver resultados"
-
-msgid "You're out of AI credits. Redeem an invite code to keep chatting."
-msgstr "Te quedaste sin créditos de IA. Canjea un código de invitación para seguir chateando."
 
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"

@@ -481,6 +481,9 @@ msgstr "{teamName} 後半合計"
 msgid "Mute {walletHandle}"
 msgstr "{walletHandle} をミュート"
 
+msgid "Code redeemed."
+msgstr "コードを引き換えました。"
+
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "合計({0})"
@@ -1621,6 +1624,9 @@ msgstr "両チームがドラゴンを討伐"
 msgid "Won"
 msgstr "勝利"
 
+msgid "Redeem code"
+msgstr "引き換えコード"
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who} が {formatted} {0} を使用することを承認"
@@ -1646,9 +1652,6 @@ msgstr "<0>Farcaster OG バッジ</0>を検出しました。Lens アカウン�
 
 msgid "Scroll tabs left"
 msgstr "タブを左にスクロール"
-
-msgid "Invite code could not be redeemed"
-msgstr "招待コードを引き換えられませんでした"
 
 msgid "Enter your password to confirm your identity."
 msgstr "本人確認のためパスワードを入力してください。"
@@ -2240,6 +2243,9 @@ msgstr "エアドロップ詐欺なし"
 msgid "Editing 1 file"
 msgstr "1 件のファイルを編集中"
 
+msgid "You have already redeemed this code."
+msgstr "このコードはすでに引き換え済みです。"
+
 msgid "Suggested accounts"
 msgstr "おすすめのアカウント"
 
@@ -2249,9 +2255,6 @@ msgstr "このアカウントを所有するウォレット{0}を接続し、署
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "Lens マネージャーのバインドに失敗しました。後でもう一度お試しください。"
-
-msgid "Invite code redeemed."
-msgstr "招待コードを引き換えました。"
 
 msgid "or"
 msgstr "または"
@@ -2555,9 +2558,6 @@ msgid "# minute left"
 msgid_plural "# minutes left"
 msgstr[0] "残り # 分"
 
-msgid "Invite code redeemed"
-msgstr "招待コードを引き換えました"
-
 #. placeholder {0}: String(followed)
 #. placeholder {1}: String(total)
 msgid "Followed {0} of {1}. Try the rest again."
@@ -2668,6 +2668,9 @@ msgstr "キャンセル"
 msgid "Live"
 msgstr "ライブ"
 
+msgid "Redeem a code to add more AI usage."
+msgstr "コードを引き換えて AI の使用量を追加します。"
+
 msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 msgstr "Farcaster、Lens、Bluesky、X から気になる投稿を 1 つのダイジェストにまとめます。"
 
@@ -2702,17 +2705,11 @@ msgstr "Bash"
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "申し訳ありません。本日の無料コレクト枠は上限に達しました。"
 
-msgid "Failed to verify the invite code."
-msgstr "招待コードを確認できませんでした。"
-
 msgid "Failed to un-bookmark snapshot."
 msgstr "Snapshot のブックマーク解除に失敗しました。"
 
 msgid "Whitelist function"
 msgstr "ホワイトリスト機能"
-
-msgid "Enter an invite code to add more AI usage."
-msgstr "招待コードを入力して AI の使用量を追加します。"
 
 msgid "Traded"
 msgstr "取引数"
@@ -3281,6 +3278,9 @@ msgstr "離れている間に返信が完了したら通知します。"
 msgid "Zoom out"
 msgstr "ズームアウト"
 
+msgid "The code in this link is not valid."
+msgstr "このリンクのコードは無効です。"
+
 msgid "Non-contract address."
 msgstr "非コントラクトアドレスです。"
 
@@ -3385,9 +3385,6 @@ msgstr "トークン取引の回数に制限があります。詐欺トークン
 msgid "Time Limit"
 msgstr "時間制限"
 
-msgid "The invite code in this link is not valid."
-msgstr "このリンクの招待コードは無効です。"
-
 msgid "Show every tool call inline"
 msgstr "すべてのツール呼び出しを並べて表示"
 
@@ -3406,6 +3403,9 @@ msgstr "自分の取引"
 
 msgid "Default · 12 px"
 msgstr "デフォルト · 12 px"
+
+msgid "Code could not be redeemed"
+msgstr "コードを引き換えられませんでした"
 
 msgid "Something went wrong. Please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
@@ -4620,9 +4620,6 @@ msgstr "サイン解読"
 msgid "Write File"
 msgstr "ファイルを書き込み"
 
-msgid "Redeeming your invite code..."
-msgstr "招待コードを引き換えています..."
-
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -4698,6 +4695,9 @@ msgstr "板情報を読み込み中…"
 msgid "Replies are restricted for this post."
 msgstr "この投稿への返信は制限されています。"
 
+msgid "Credits from your redeemed codes and grants."
+msgstr "引き換えたコードと付与によるクレジットです。"
+
 msgid "Most Towers"
 msgstr "タワー最多"
 
@@ -4763,9 +4763,6 @@ msgstr "マーケット"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 許可額"
-
-msgid "Usage limit reached. Redeem an invite code to keep chatting."
-msgstr "使用上限に達しました。チャットを続けるには招待コードを引き換えてください。"
 
 msgid "Executed"
 msgstr "実行済み"
@@ -5082,6 +5079,9 @@ msgstr "すべて表示"
 msgid "Stop Loss"
 msgstr "損切り"
 
+msgid "Code redeemed"
+msgstr "コードを引き換えました"
+
 msgid "Add your first skills"
 msgstr "最初のスキルを追加"
 
@@ -5286,9 +5286,6 @@ msgstr "マネーロンダリングは関与していません。"
 
 msgid "Sign in with Orb App"
 msgstr "Orb アプリでログイン"
-
-msgid "You have already redeemed this invite code."
-msgstr "この招待コードはすでに引き換え済みです。"
 
 msgid "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
 msgstr "複数プラットフォームにクロスポスト、友達の取引を追跡、ソーシャル投稿からアルファを発見"
@@ -5847,6 +5844,9 @@ msgstr "BTC 先物の建玉"
 msgid "Full screen"
 msgstr "全画面表示"
 
+msgid "Redeeming your code..."
+msgstr "コードを引き換えています..."
+
 msgid "Failed to load redemption history."
 msgstr "引き換え履歴の読み込みに失敗しました。"
 
@@ -6206,6 +6206,9 @@ msgstr "{expiresLabel}に期限切れ"
 msgid "Uploading {filename}"
 msgstr "{filename} をアップロード中"
 
+msgid "Invalid or expired code. Please try again."
+msgstr "コードが無効か期限切れです。もう一度お試しください。"
+
 msgid "Market added to your favorites"
 msgstr "マーケットをブックマークに追加しました"
 
@@ -6238,9 +6241,6 @@ msgstr "{0} をロック解除"
 
 msgid "Cover background"
 msgstr "カバー背景"
-
-msgid "Credits from your redeemed invite codes and grants."
-msgstr "引き換えた招待コードと付与によるクレジットです。"
 
 msgid "Handle a {method} request"
 msgstr "{method} リクエストを処理"
@@ -6556,9 +6556,6 @@ msgstr "To-do"
 msgid "Failed to hide token."
 msgstr "トークンを非表示にできませんでした。"
 
-msgid "Redeem an invite code to add more AI usage."
-msgstr "招待コードを引き換えて AI の使用量を追加します。"
-
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "コントラクトオーナーは反クジラに制限を設けていません。"
 
@@ -6662,6 +6659,9 @@ msgstr "最近の価格の動きの要因は？"
 
 msgid "Follow Back"
 msgstr "フォローバック"
+
+msgid "Enter a code to add more AI usage."
+msgstr "コードを入力して AI の使用量を追加します。"
 
 msgid "Updating todos {count} times"
 msgstr "To-do を {count} 回更新中"
@@ -7473,6 +7473,9 @@ msgstr "引用"
 msgid "Unfollowed /{0} on {sourceName}"
 msgstr "{sourceName} で /{0} のフォローを解除しました"
 
+msgid "Enter code here"
+msgstr "コードを入力してください"
+
 msgid "End Date"
 msgstr "終了日"
 
@@ -7508,9 +7511,6 @@ msgstr "返信先"
 
 msgid "Switch outcome"
 msgstr "結果を切り替える"
-
-msgid "Invalid or expired invite code. Please try again."
-msgstr "招待コードが無効か期限切れです。もう一度お試しください。"
 
 msgid "Hide"
 msgstr "非表示"
@@ -8081,6 +8081,9 @@ msgstr "サインイン中..."
 msgid "Failed to claim red packet"
 msgstr "レッドパケットの受け取りに失敗しました"
 
+msgid "Failed to verify the code."
+msgstr "コードを確認できませんでした。"
+
 msgid "Mute successfully."
 msgstr "ミュートしました。"
 
@@ -8649,6 +8652,9 @@ msgstr "Snap サーバーがリクエストの処理に失敗しました。"
 
 msgid "Are you sure you want to report this user?"
 msgstr "このユーザーを報告してもよろしいですか？"
+
+msgid "Usage limit reached. Redeem a code to keep chatting."
+msgstr "使用上限に達しました。チャットを続けるにはコードを引き換えてください。"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

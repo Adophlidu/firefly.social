@@ -21,14 +21,20 @@ interface ChatInviteCodeFormProps {
     onRedeemed: (result: AiRedeemResult) => void;
     /** Puts the submit button on the same row as the input. */
     inline?: boolean;
+    /** Accessible name of the input; defaults to the access gate's "Invite code". */
+    inputLabel?: string;
+    /** Defaults to the access gate's invite code placeholder. */
+    placeholder?: string;
     className?: string;
 }
 
-/** Invite code input with PASTE and the submit button, shared by the access gate and the settings redeem page. */
+/** Code input with PASTE and the submit button, shared by the access gate and the settings redeem page. */
 export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
     submitLabel,
     onRedeemed,
     inline = false,
+    inputLabel,
+    placeholder,
     className,
 }: ChatInviteCodeFormProps) {
     const { t } = useLingui();
@@ -86,8 +92,8 @@ export const ChatInviteCodeForm = memo(function ChatInviteCodeForm({
                     autoComplete="off"
                     autoCapitalize="off"
                     spellCheck={false}
-                    aria-label={t`Invite code`}
-                    placeholder={t`Enter invite code here`}
+                    aria-label={inputLabel ?? t`Invite code`}
+                    placeholder={placeholder ?? t`Enter invite code here`}
                     className={cn(
                         'min-w-0 flex-1 border-none bg-transparent px-0 text-sm tracking-[0.7px] text-main outline-none placeholder:text-third focus:ring-0',
                         inline ? 'py-0' : 'py-[11px]',

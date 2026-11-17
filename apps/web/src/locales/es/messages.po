@@ -485,6 +485,9 @@ msgstr "Totales 2H de {teamName}"
 msgid "Mute {walletHandle}"
 msgstr "Silenciar {walletHandle}"
 
+msgid "Code redeemed."
+msgstr "Código canjeado."
+
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "Total ({0})"
@@ -1631,6 +1634,9 @@ msgstr "Ambos Equipos Matan al Dragón"
 msgid "Won"
 msgstr "Ganado"
 
+msgid "Redeem code"
+msgstr "Código de canje"
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "Aprobar que {who} gaste {formatted} {0}"
@@ -1656,9 +1662,6 @@ msgstr "Se detectó la <0>insignia Farcaster OG</0>. Conecta tu cuenta de Lens p
 
 msgid "Scroll tabs left"
 msgstr "Desplazar pestañas a la izquierda"
-
-msgid "Invite code could not be redeemed"
-msgstr "No se pudo canjear el código de invitación"
 
 msgid "Enter your password to confirm your identity."
 msgstr "Introduzca su contraseña para confirmar su identidad."
@@ -2252,6 +2255,9 @@ msgstr "No Estafa de Airdrop"
 msgid "Editing 1 file"
 msgstr "Editando 1 archivo"
 
+msgid "You have already redeemed this code."
+msgstr "Ya has canjeado este código."
+
 msgid "Suggested accounts"
 msgstr "Cuentas sugeridas"
 
@@ -2261,9 +2267,6 @@ msgstr "Conecte la billetera{0} que posee esta cuenta y firme para habilitar el 
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "No se pudo vincular el administrador de Lens. Vuelva a intentarlo más tarde."
-
-msgid "Invite code redeemed."
-msgstr "Código de invitación canjeado."
 
 msgid "or"
 msgstr "o"
@@ -2568,9 +2571,6 @@ msgid_plural "# minutes left"
 msgstr[0] "# minuto restante"
 msgstr[1] "# minutos restantes"
 
-msgid "Invite code redeemed"
-msgstr "Código de invitación canjeado"
-
 #. placeholder {0}: String(followed)
 #. placeholder {1}: String(total)
 msgid "Followed {0} of {1}. Try the rest again."
@@ -2681,6 +2681,9 @@ msgstr "Cancelar"
 msgid "Live"
 msgstr "En vivo"
 
+msgid "Redeem a code to add more AI usage."
+msgstr "Canjea un código para añadir más uso de IA."
+
 msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 msgstr "Reúne en un resumen las publicaciones de Farcaster, Lens, Bluesky y X que te importan."
 
@@ -2715,17 +2718,11 @@ msgstr "Bash"
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "Lo sentimos, la cuota gratuita de collect de hoy se ha agotado."
 
-msgid "Failed to verify the invite code."
-msgstr "No se pudo verificar el código de invitación."
-
 msgid "Failed to un-bookmark snapshot."
 msgstr "No se pudo desmarcar la instantánea como favorita."
 
 msgid "Whitelist function"
 msgstr "Función de lista blanca"
-
-msgid "Enter an invite code to add more AI usage."
-msgstr "Introduce un código de invitación para añadir más uso de IA."
 
 msgid "Traded"
 msgstr "Operaciones"
@@ -3297,6 +3294,9 @@ msgstr "Te avisa cuando termina una respuesta mientras no estás."
 msgid "Zoom out"
 msgstr "Alejar"
 
+msgid "The code in this link is not valid."
+msgstr "El código de este enlace no es válido."
+
 msgid "Non-contract address."
 msgstr "Dirección no contractual."
 
@@ -3402,9 +3402,6 @@ msgstr "El número de transacciones de tokens está limitado. El número de tran
 msgid "Time Limit"
 msgstr "Límite de Tiempo"
 
-msgid "The invite code in this link is not valid."
-msgstr "El código de invitación de este enlace no es válido."
-
 msgid "Show every tool call inline"
 msgstr "Mostrar cada llamada a herramienta en línea"
 
@@ -3423,6 +3420,9 @@ msgstr "Mis operaciones"
 
 msgid "Default · 12 px"
 msgstr "Predeterminado · 12 px"
+
+msgid "Code could not be redeemed"
+msgstr "No se pudo canjear el código"
 
 msgid "Something went wrong. Please try again."
 msgstr "Algo salió mal. Por favor inténtalo de nuevo."
@@ -4646,9 +4646,6 @@ msgstr "Signo revelado"
 msgid "Write File"
 msgstr "Escribir archivo"
 
-msgid "Redeeming your invite code..."
-msgstr "Canjeando tu código de invitación..."
-
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -4726,6 +4723,9 @@ msgstr "Cargando libro de órdenes…"
 msgid "Replies are restricted for this post."
 msgstr "Las respuestas están restringidas para esta publicación."
 
+msgid "Credits from your redeemed codes and grants."
+msgstr "Créditos de tus códigos canjeados y asignaciones."
+
 msgid "Most Towers"
 msgstr "Más torres"
 
@@ -4791,9 +4791,6 @@ msgstr "Mercado"
 
 msgid "ERC-20 Allowance"
 msgstr "Allowance ERC-20"
-
-msgid "Usage limit reached. Redeem an invite code to keep chatting."
-msgstr "Has alcanzado el límite de uso. Canjea un código de invitación para seguir chateando."
 
 msgid "Executed"
 msgstr "Ejecutado"
@@ -5112,6 +5109,9 @@ msgstr "Mostrar todo"
 msgid "Stop Loss"
 msgstr "Límite de pérdidas"
 
+msgid "Code redeemed"
+msgstr "Código canjeado"
+
 msgid "Add your first skills"
 msgstr "Añade tus primeras habilidades"
 
@@ -5318,9 +5318,6 @@ msgstr "No hay lavado de dinero involucrado."
 
 msgid "Sign in with Orb App"
 msgstr "Iniciar sesión con Orb App"
-
-msgid "You have already redeemed this invite code."
-msgstr "Ya has canjeado este código de invitación."
 
 msgid "Cross-post to multiple platforms, track friends' trades, uncover alpha in social posts"
 msgstr "Publicar en múltiples plataformas, rastrear las operaciones de amigos, descubrir alpha en publicaciones en redes sociales"
@@ -5882,6 +5879,9 @@ msgstr "Interés abierto de futuros de BTC"
 msgid "Full screen"
 msgstr "Pantalla completa"
 
+msgid "Redeeming your code..."
+msgstr "Canjeando tu código..."
+
 msgid "Failed to load redemption history."
 msgstr "No se pudo cargar el historial de canjes."
 
@@ -6245,6 +6245,9 @@ msgstr "Caducó el {expiresLabel}"
 msgid "Uploading {filename}"
 msgstr "Subiendo {filename}"
 
+msgid "Invalid or expired code. Please try again."
+msgstr "Código no válido o caducado. Inténtalo de nuevo."
+
 msgid "Market added to your favorites"
 msgstr "Mercado añadido a tus marcadores"
 
@@ -6277,9 +6280,6 @@ msgstr "Desbloquear {0}"
 
 msgid "Cover background"
 msgstr "Fondo de portada"
-
-msgid "Credits from your redeemed invite codes and grants."
-msgstr "Créditos de tus códigos de invitación canjeados y asignaciones."
 
 msgid "Handle a {method} request"
 msgstr "Atender una solicitud {method}"
@@ -6596,9 +6596,6 @@ msgstr "Tareas"
 msgid "Failed to hide token."
 msgstr "No se pudo ocultar el token."
 
-msgid "Redeem an invite code to add more AI usage."
-msgstr "Canjea un código de invitación para añadir más uso de IA."
-
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "El propietario del contrato no tiene restricciones sobre medidas anti-ballena."
 
@@ -6702,6 +6699,9 @@ msgstr "¿Qué está impulsando su precio últimamente?"
 
 msgid "Follow Back"
 msgstr "Seguir de vuelta"
+
+msgid "Enter a code to add more AI usage."
+msgstr "Introduce un código para añadir más uso de IA."
 
 msgid "Updating todos {count} times"
 msgstr "Actualizando tareas {count} veces"
@@ -7515,6 +7515,9 @@ msgstr "COTIZACIÓN"
 msgid "Unfollowed /{0} on {sourceName}"
 msgstr "Dejaste de seguir a /{0} en {sourceName}"
 
+msgid "Enter code here"
+msgstr "Introduce aquí el código"
+
 msgid "End Date"
 msgstr "Fecha de finalización"
 
@@ -7550,9 +7553,6 @@ msgstr "Respondiendo a"
 
 msgid "Switch outcome"
 msgstr "Cambiar resultado"
-
-msgid "Invalid or expired invite code. Please try again."
-msgstr "Código de invitación no válido o caducado. Inténtalo de nuevo."
 
 msgid "Hide"
 msgstr "Ocultar"
@@ -8126,6 +8126,9 @@ msgstr "Iniciando sesión..."
 msgid "Failed to claim red packet"
 msgstr "Error al reclamar el sobre rojo"
 
+msgid "Failed to verify the code."
+msgstr "No se pudo verificar el código."
+
 msgid "Mute successfully."
 msgstr "Silenciado con éxito."
 
@@ -8696,6 +8699,9 @@ msgstr "El servidor snap no pudo procesar la solicitud."
 
 msgid "Are you sure you want to report this user?"
 msgstr "¿Está seguro de que desea denunciar a este usuario?"
+
+msgid "Usage limit reached. Redeem a code to keep chatting."
+msgstr "Has alcanzado el límite de uso. Canjea un código para seguir chateando."
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

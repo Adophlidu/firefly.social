@@ -67,7 +67,7 @@ test('an account without quota sees the invite modal; a wrong code errors, a val
     await expect(unlock).toBeEnabled();
     await page.screenshot({ path: `${SHOTS}/02-gated-filled.png` });
     await input.press('Enter');
-    await expect(page.getByText('Invalid or expired invite code. Please try again.')).toBeVisible();
+    await expect(page.getByText('Invalid or expired code. Please try again.')).toBeVisible();
     await expect(dialog).toBeVisible();
     await expect(input).toHaveValue('');
 
