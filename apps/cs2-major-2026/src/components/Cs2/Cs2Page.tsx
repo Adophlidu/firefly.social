@@ -9,7 +9,7 @@ import { Leaderboard } from '#/components/Cs2/Leaderboard.js';
 import { MyRewards } from '#/components/Cs2/MyRewards.js';
 import { RoadTitle } from '#/components/Cs2/RoadTitle.js';
 import { Rules } from '#/components/Cs2/Rules.js';
-import { TopBar } from '#/components/Cs2/TopBar.js';
+import { ArrowLeftIcon, TopBar } from '#/components/Cs2/TopBar.js';
 import { useAccountProfile } from '#/hooks/useAccountProfile.js';
 import { useHasJoined } from '#/hooks/useCampaign.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
@@ -30,14 +30,19 @@ export function Cs2Page() {
 
     if (view === 'rewards' && showPersonal) {
         return (
-            <main className="min-h-screen w-full">
-                <TopBar showRewards={false} onOpenRewards={() => {}} onBack={() => setView('event')} />
-                <div className="mx-auto flex w-full max-w-[880px] flex-col gap-6 px-4 pt-4 pb-16 sm:pt-8">
-                    <h1 className="font-display text-3xl font-medium tracking-[0.1em] text-white uppercase">
-                        {t('title')}
-                    </h1>
-                    <MyRewards />
-                </div>
+            <main className="min-h-screen w-full bg-[#f8f7f9]">
+                <header className="sticky top-0 z-10 mx-auto flex h-11 w-full max-w-[480px] items-center justify-center bg-[#f8f7f9]/80 px-4 backdrop-blur-md">
+                    <button
+                        type="button"
+                        aria-label={t('back')}
+                        onClick={() => setView('event')}
+                        className="absolute left-4 p-0.5 text-[#181818]"
+                    >
+                        <ArrowLeftIcon />
+                    </button>
+                    <h1 className="font-inter text-lg leading-6 font-semibold text-[#181818]">{t('title')}</h1>
+                </header>
+                <MyRewards />
             </main>
         );
     }

@@ -171,6 +171,24 @@ export async function fetchActivityTask(proxyAddress: string, signal?: AbortSign
     });
 }
 
+/** 0 not completed, 1 completed, 2 in progress (today), 3 locked. */
+export type DailyTaskStatus = 0 | 1 | 2 | 3;
+
+export interface DailyTask {
+    day_index: number;
+    status: DailyTaskStatus;
+}
+
+/** The match-day check-in strip (GET /v1/polymarket/activity/user_daily_task). */
+export async function fetchDailyTasks(proxyAddress: string, signal?: AbortSignal): Promise<DailyTask[]> {
+    const data = await requestFireflyApi<{ task_items?: DailyTask[] }>('/v1/polymarket/activity/user_daily_task', {
+        auth: false,
+        query: { proxy_address: proxyAddress.trim(), activity_name: CS2_ACTIVITY_NAME },
+        signal,
+    });
+    return data.task_items ?? [];
+}
+
 /** Registers the signed-in user for the campaign (POST /v1/polymarket/activity/join). */
 export async function joinActivity(signal?: AbortSignal): Promise<string> {
     return requestFireflyApi<string>('/v1/polymarket/activity/join', {

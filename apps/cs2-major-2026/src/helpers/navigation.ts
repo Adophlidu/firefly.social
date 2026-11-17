@@ -39,3 +39,17 @@ export function goBack() {
         window.history.back();
     }
 }
+
+/** Wallet route listing reward records: Prediction → History → Trading Activities. */
+const WALLET_TRADING_ACTIVITIES_PATH = '/bet/history?tab=trading-activities';
+
+/**
+ * Opens the in-app wallet at the trading history, where reward payouts are listed.
+ * Only the web embed can do this; the native app has no wallet deeplink.
+ */
+export async function openRewardHistory(): Promise<void> {
+    if (!iframeBridgeProvider.supported) throw new Error('BRIDGE_NOT_SUPPORTED');
+    await iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE, {
+        path: WALLET_TRADING_ACTIVITIES_PATH,
+    });
+}

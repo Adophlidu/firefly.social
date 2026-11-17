@@ -12,7 +12,6 @@
             "titleLead": "THE BOARD",
             "titleAccent": "IS SET.",
             "subtitle": "Firefly 預測活動 • 11月24日 - 12月13日",
-            "startsIn": "距離開始：",
             "endsIn": "距離結束：",
             "days": "天",
             "hours": "時",
@@ -70,11 +69,16 @@
                 "stage3": "瑞士輪 3",
                 "playoffs": "淘汰賽"
             },
-            "openError": "無法開啟盤口，請重試。"
+            "openError": "無法開啟盤口，請重試。",
+            "champions": "冠軍",
+            "thirdPlace": "季軍爭奪戰",
+            "seed": "瑞士輪 3 #{seed}",
+            "winnerOf": "{match} 勝者",
+            "loserOf": "{match} 敗者"
         },
         "leaderboard": {
             "title": "預測排行榜",
-            "phase1": "第一期：11月24日 – 12月6日",
+            "phase1": "第一期：11月24日 – 12月6日（瑞士輪進行中）",
             "phase2": "第二期：淘汰賽重新計算（12月10日 – 12月13日）",
             "rank": "排名",
             "predictor": "預測者",
@@ -93,14 +97,24 @@
         "rewards": {
             "title": "我的獎勵",
             "total": "累計獲得獎勵",
-            "history": "獎勵紀錄",
+            "history": "獎勵明細",
             "types": {
                 "daily_reward": "每日打卡獎勵",
                 "rank_reward": "預測排行榜獎勵"
             },
             "empty": "暫無獎勵。每個比賽日結算後會發放每日獎勵。",
             "loading": "獎勵載入中…",
-            "signIn": "登入後查看你的獎勵。"
+            "back": "返回",
+            "openHistory": "查看獎勵紀錄",
+            "openHistoryError": "請在 firefly.social 開啟本頁面查看獎勵紀錄。",
+            "dailyTitle": "每日打卡獎勵",
+            "daily": {
+                "completed": "已完成",
+                "notCompleted": "未完成",
+                "inProgress": "進行中",
+                "locked": "待解鎖",
+                "day": "第 {day} 天"
+            }
         }
     }
 }

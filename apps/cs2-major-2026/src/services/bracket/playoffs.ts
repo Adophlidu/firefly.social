@@ -6,10 +6,11 @@ export interface NamedMatch {
     match: BracketMatch;
 }
 
-/** Eight-team single elimination, all BO3. */
+/** Eight-team single elimination plus a 3rd place decider, all BO3. Matched in this order. */
 const PLAYOFF_ROUNDS: Array<{ key: PlayoffRound['key']; size: number; pattern: RegExp }> = [
     { key: 'quarterfinals', size: 4, pattern: /quarter/i },
     { key: 'semifinals', size: 2, pattern: /semi/i },
+    { key: 'thirdPlace', size: 1, pattern: /3rd|third|bronze/i },
     { key: 'final', size: 1, pattern: /final/i },
 ];
 

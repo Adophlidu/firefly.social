@@ -12,7 +12,6 @@
             "titleLead": "THE BOARD",
             "titleAccent": "IS SET.",
             "subtitle": "Firefly Prediction Campaign • 24 Nov - 13 Dec",
-            "startsIn": "Starts in:",
             "endsIn": "Ends in:",
             "days": "DAYS",
             "hours": "HOURS",
@@ -70,11 +69,16 @@
                 "stage3": "Swiss Stage 3",
                 "playoffs": "Playoffs"
             },
-            "openError": "Could not open the market. Please try again."
+            "openError": "Could not open the market. Please try again.",
+            "champions": "Champions",
+            "thirdPlace": "3rd Place Decider",
+            "seed": "Stage 3 #{seed}",
+            "winnerOf": "Winner {match}",
+            "loserOf": "Loser {match}"
         },
         "leaderboard": {
             "title": "Prediction Leaderboard",
-            "phase1": "Phase 1: Nov 24 – Dec 06",
+            "phase1": "Phase 1: Nov 24 – Dec 06 (Swiss Stage Active)",
             "phase2": "Phase 2: Playoffs reset (Dec 10 – Dec 13)",
             "rank": "Rank",
             "predictor": "Operative / Predictor",
@@ -93,14 +97,24 @@
         "rewards": {
             "title": "My Rewards",
             "total": "Total rewards earned",
-            "history": "Reward history",
+            "history": "Reward Details",
             "types": {
                 "daily_reward": "Daily Check-in Reward",
                 "rank_reward": "Prediction Leaderboard Reward"
             },
             "empty": "No rewards yet. Daily rewards land after each match day is settled.",
             "loading": "Loading rewards…",
-            "signIn": "Sign in to see your rewards."
+            "back": "Back",
+            "openHistory": "Open reward history",
+            "openHistoryError": "Open this page on firefly.social to see your reward history.",
+            "dailyTitle": "Daily Check-in Reward",
+            "daily": {
+                "completed": "Completed",
+                "notCompleted": "Not Completed",
+                "inProgress": "In Progress",
+                "locked": "Locked",
+                "day": "Day {day}"
+            }
         }
     }
 }

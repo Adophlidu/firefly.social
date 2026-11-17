@@ -23,12 +23,15 @@ describe('buildPlayoffs', () => {
         const rounds = buildPlayoffs([
             named('Quarterfinal 3: A vs B', 'q3'),
             named('Semifinal 1: A vs B', 's1'),
+            named('Third place decider: A vs B', 't'),
             named('Grand final: A vs B', 'f'),
         ]);
-        expect(rounds.map((round) => round.matches.length)).toEqual([4, 2, 1]);
+        expect(rounds.map((round) => round.key)).toEqual(['quarterfinals', 'semifinals', 'thirdPlace', 'final']);
+        expect(rounds.map((round) => round.matches.length)).toEqual([4, 2, 1, 1]);
         expect(rounds[0].matches[2].id).toBe('q3');
         expect(rounds[0].matches[0].status).toBe('tbd');
         expect(rounds[1].matches[0].id).toBe('s1');
-        expect(rounds[2].matches[0].id).toBe('f');
+        expect(rounds[2].matches[0].id).toBe('t');
+        expect(rounds[3].matches[0].id).toBe('f');
     });
 });

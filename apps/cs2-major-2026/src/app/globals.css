@@ -43,6 +43,8 @@
     --font-display: var(--font-oswald), sans-serif;
     --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
     --font-rajdhani: var(--font-rajdhani), sans-serif;
+    --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-poppins: var(--font-poppins), sans-serif;
 }
 
 body {

@@ -65,7 +65,7 @@ export const SwissMatchRow = memo(function SwissMatchRow({ match, onOpen }: Swis
             disabled={!clickable}
             onClick={() => match.slug && onOpen(match.slug)}
             className={cn(
-                'relative flex h-7 w-full items-center gap-2 border-t border-dashed border-[#334155] px-2 text-left first:border-t-0 disabled:cursor-default',
+                'relative flex h-6 w-full items-center gap-2 border-t border-dashed border-[#334155] px-2 text-left first:border-t-0 disabled:cursor-default',
                 finished && left.winner ? 'bg-linear-to-r from-[rgba(230,16,29,0.45)] to-transparent to-50%' : null,
                 finished && right.winner ? 'bg-linear-to-l from-[rgba(230,16,29,0.45)] to-transparent to-50%' : null,
                 clickable ? 'hover:bg-white/5' : null,

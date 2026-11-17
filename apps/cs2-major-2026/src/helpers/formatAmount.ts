@@ -10,8 +10,9 @@ export function formatUsd(value: number): string {
     return `$${withCommas(value, Number.isInteger(value) ? 0 : 2)}`;
 }
 
-/** Signed PnL with cents, e.g. `+$246.90` / `-$12.00`. */
+/** Signed PnL as in Figma: cents below $1,000 (`+$246.90`), whole dollars above (`+$1,213,804`). */
 export function formatPnl(value: number): string {
     const sign = value < 0 ? '-' : '+';
-    return `${sign}$${withCommas(Math.abs(value), 2)}`;
+    const abs = Math.abs(value);
+    return `${sign}$${withCommas(abs, abs >= 1000 ? 0 : 2)}`;
 }

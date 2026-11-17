@@ -8,6 +8,7 @@ import { useGlobalData } from '#/hooks/useGlobalData.js';
 import type { BracketData } from '#/services/bracket/types.js';
 import {
     fetchActivityTask,
+    fetchDailyTasks,
     fetchLeaderboardPage,
     fetchMyLeaderboardEntry,
     fetchRewards,
@@ -55,6 +56,16 @@ export function useMyRewards() {
         queryKey: [...ACCOUNT_QUERY_KEY, 'rewards', polymarketAddress],
         enabled: !!polymarketAddress,
         queryFn: ({ signal }) => fetchRewards(polymarketAddress!, undefined, signal),
+        staleTime: 1000 * 60,
+    });
+}
+
+export function useDailyTasks() {
+    const { polymarketAddress } = useGlobalData();
+    return useQuery({
+        queryKey: [...ACCOUNT_QUERY_KEY, 'daily-tasks', polymarketAddress],
+        enabled: !!polymarketAddress,
+        queryFn: ({ signal }) => fetchDailyTasks(polymarketAddress!, signal),
         staleTime: 1000 * 60,
     });
 }

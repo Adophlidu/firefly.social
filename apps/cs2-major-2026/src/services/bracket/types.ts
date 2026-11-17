@@ -48,7 +48,7 @@ export interface SwissStage {
 }
 
 export interface PlayoffRound {
-    key: 'quarterfinals' | 'semifinals' | 'final';
+    key: 'quarterfinals' | 'semifinals' | 'thirdPlace' | 'final';
     matches: BracketMatch[];
 }
 

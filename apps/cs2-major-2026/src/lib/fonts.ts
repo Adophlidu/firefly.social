@@ -1,6 +1,8 @@
 import {
+    Inter,
     JetBrains_Mono,
     Oswald,
+    Poppins,
     Rajdhani,
     Space_Grotesk, // @ts-expect-error -- TS7's NodeNext resolution can't find next/font/google's types without an exports map (see apps/hotpot/src/app/layout.tsx).
 } from 'next/font/google';
@@ -37,4 +39,19 @@ const spaceGrotesk = Space_Grotesk({
     display: 'swap',
 });
 
-export const campaignFontClassName = `${oswald.variable} ${jetbrainsMono.variable} ${rajdhani.variable} ${spaceGrotesk.variable}`;
+/** My Rewards page faces (the light, app-styled screen). */
+const inter = Inter({
+    subsets: ['latin'],
+    weight: ['400', '500', '600'],
+    variable: '--font-inter',
+    display: 'swap',
+});
+
+const poppins = Poppins({
+    subsets: ['latin'],
+    weight: '600',
+    variable: '--font-poppins',
+    display: 'swap',
+});
+
+export const campaignFontClassName = `${oswald.variable} ${jetbrainsMono.variable} ${rajdhani.variable} ${spaceGrotesk.variable} ${inter.variable} ${poppins.variable}`;

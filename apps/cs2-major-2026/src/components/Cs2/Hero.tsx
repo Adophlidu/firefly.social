@@ -9,10 +9,10 @@ import { useGlobalData } from '#/hooks/useGlobalData.js';
 
 export const Hero = memo(function Hero() {
     const t = useTranslations('cs2.hero');
-    const { activityStatus, activityStartsAt, activityEndsAt, activityInfoResolved } = useGlobalData();
+    const { activityStatus, activityEndsAt, activityInfoResolved } = useGlobalData();
 
     return (
-        <section className="relative flex flex-col items-center px-4 pt-16 pb-12 text-center sm:pt-20">
+        <section className="relative flex flex-col items-center px-4 pt-10 pb-12 text-center sm:pt-[137px]">
             <div
                 aria-hidden
                 className="pointer-events-none absolute top-10 left-1/2 h-[450px] w-full max-w-[850px] -translate-x-1/2 bg-[rgba(220,38,38,0.15)] blur-[140px]"
@@ -29,13 +29,9 @@ export const Hero = memo(function Hero() {
             <p className="font-rajdhani text-cs2-text-soft relative mt-3 mb-8 text-sm font-bold tracking-[0.1em] uppercase sm:text-lg">
                 {t('subtitle')}
             </p>
-            {activityStatus !== 'ended' ? (
+            {activityStatus === 'active' ? (
                 <div className="relative mb-8">
-                    <Countdown
-                        target={activityStatus === 'not_started' ? activityStartsAt : activityEndsAt}
-                        label={activityStatus === 'not_started' ? t('startsIn') : t('endsIn')}
-                        loading={!activityInfoResolved}
-                    />
+                    <Countdown target={activityEndsAt} label={t('endsIn')} loading={!activityInfoResolved} />
                 </div>
             ) : null}
             <div className="relative">

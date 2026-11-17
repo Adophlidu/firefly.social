@@ -2,18 +2,32 @@
 
 import { cn } from '@dimensiondev/utils/cn';
 import { useTranslations } from 'next-intl';
-import { memo } from 'react';
+import { memo, useRef } from 'react';
 
+import { BracketConnectors, type ConnectorEdge } from '#/components/Cs2/Bracket/BracketConnectors.js';
 import { SwissMatchRow } from '#/components/Cs2/Bracket/SwissMatchRow.js';
 import { TeamLogo } from '#/components/Cs2/Bracket/TeamLogo.js';
 import { useOpenMatch } from '#/components/Cs2/Bracket/useOpenMatch.js';
 import type { SwissOutcome, SwissPool, SwissStage } from '#/services/bracket/types.js';
 
+/** Each open record feeds the record its winners and its losers move to. */
+const SWISS_EDGES: ConnectorEdge[] = [
+    { from: '0-0', to: ['1-0', '0-1'] },
+    { from: '1-0', to: ['2-0', '1-1'] },
+    { from: '0-1', to: ['1-1', '0-2'] },
+    { from: '2-0', to: ['3-0', '2-1'] },
+    { from: '1-1', to: ['2-1', '1-2'] },
+    { from: '0-2', to: ['1-2', '0-3'] },
+    { from: '2-1', to: ['3-1', '2-2'] },
+    { from: '1-2', to: ['2-2', '1-3'] },
+    { from: '2-2', to: ['3-2', '2-3'] },
+];
+
 function PoolBlock({ pool, onOpen }: { pool: SwissPool; onOpen: (slug: string) => void }) {
     const t = useTranslations('cs2.bracket');
     return (
-        <div className="w-full border border-[#2b2f36] bg-black/80">
-            <div className="font-display flex items-center justify-between bg-[#d9d9d6] px-2 py-0.5 text-[11px] font-bold text-black">
+        <div data-node={pool.record} className="w-full border border-[#2b2f36] bg-black">
+            <div className="font-display flex h-[18px] items-center justify-between bg-[#d9d9d6] px-2 text-[11px] font-bold text-black">
                 <span>{t('bestOf', { count: pool.bestOf })}</span>
                 <span>{pool.record}</span>
             </div>
@@ -28,16 +42,19 @@ function OutcomeBlock({ outcome }: { outcome: SwissOutcome }) {
     const t = useTranslations('cs2.bracket');
     const qualified = outcome.kind === 'qualified';
     return (
-        <div className={cn('w-full border', qualified ? 'border-cs2-red' : 'border-[#475569]')}>
+        <div
+            data-node={outcome.record}
+            className={cn('w-full border', qualified ? 'border-cs2-red' : 'border-[#475569]')}
+        >
             <div
                 className={cn(
-                    'font-display px-2 py-1 text-center text-[11px] font-bold text-white uppercase',
+                    'font-display px-2 py-0.5 text-center text-xs font-bold tracking-[0.05em] text-white uppercase',
                     qualified ? 'bg-cs2-red' : 'bg-black',
                 )}
             >
                 {qualified ? t('qualified', { record: outcome.record }) : t('eliminated', { record: outcome.record })}
             </div>
-            <div className="flex items-center justify-center gap-2 bg-black/80 px-2 py-2">
+            <div className="flex h-7 items-center justify-center gap-2 bg-black">
                 {Array.from({ length: outcome.size }, (_, i) => {
                     const team = outcome.teams[i];
                     return (
@@ -60,15 +77,25 @@ export const SwissStageView = memo(function SwissStageView({ stage }: { stage: S
     const t = useTranslations('cs2.bracket');
     const onOpen = useOpenMatch();
 
+    const panelRef = useRef<HTMLDivElement>(null);
+
     return (
         <div className="cs2-scroll-x overflow-x-auto">
-            <div className="grid min-w-[1080px] grid-cols-6 gap-4">
-                {stage.columns.map((column, index) => (
-                    <div key={index} className="flex flex-col">
-                        <h3 className="font-display text-cs2-text mb-4 border-b border-[rgba(30,41,59,0.8)] pb-3 text-center text-base font-medium tracking-[0.1em] uppercase">
+            <div className="min-w-[1080px]">
+                <div className="mb-8 grid grid-cols-6 gap-6 border-b border-[rgba(30,41,59,0.8)] pb-3">
+                    {stage.columns.map((_, index) => (
+                        <h3
+                            key={index}
+                            className="font-display text-cs2-text text-center text-base font-medium tracking-[0.1em] uppercase"
+                        >
                             {index < stage.columns.length - 1 ? t('round', { round: index + 1 }) : t('final')}
                         </h3>
-                        <div className="flex flex-1 flex-col justify-center gap-4">
+                    ))}
+                </div>
+                <div ref={panelRef} className="relative grid grid-cols-6 gap-6 bg-[#0e0e0f] px-3 py-2">
+                    <BracketConnectors containerRef={panelRef} edges={SWISS_EDGES} color="#4b5563" />
+                    {stage.columns.map((column, index) => (
+                        <div key={index} className="relative flex flex-col justify-center gap-4">
                             {column.blocks.map((block) =>
                                 block.kind === 'pool' ? (
                                     <PoolBlock key={block.record} pool={block} onOpen={onOpen} />
@@ -77,8 +104,8 @@ export const SwissStageView = memo(function SwissStageView({ stage }: { stage: S
                                 ),
                             )}
                         </div>
-                    </div>
-                ))}
+                    ))}
+                </div>
             </div>
         </div>
     );

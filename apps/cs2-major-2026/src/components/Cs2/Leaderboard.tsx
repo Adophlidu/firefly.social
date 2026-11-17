@@ -43,11 +43,11 @@ const PODIUM = [
     },
 ];
 
-function initials(name: string) {
-    return name.replace(/^0x/i, '').slice(0, 2).toUpperCase() || '?';
+function initials(name: string, length: number) {
+    return name.replace(/^0x/i, '').slice(0, length).toUpperCase() || '?';
 }
 
-function Avatar({ entry, className }: { entry: LeaderboardEntry; className: string }) {
+function Avatar({ entry, className, letters }: { entry: LeaderboardEntry; className: string; letters: number }) {
     if (entry.avatar.url) {
         return (
             // eslint-disable-next-line @next/next/no-img-element -- remote profile avatars.
@@ -56,7 +56,7 @@ function Avatar({ entry, className }: { entry: LeaderboardEntry; className: stri
     }
     return (
         <span className={cn('flex items-center justify-center font-mono text-xs font-bold', className)}>
-            {initials(entry.nickname)}
+            {initials(entry.nickname, letters)}
         </span>
     );
 }
@@ -84,6 +84,7 @@ function Row({ entry, reward }: { entry: LeaderboardEntry; reward: number | unde
             <div className="flex min-w-0 items-center gap-3">
                 <Avatar
                     entry={entry}
+                    letters={podium ? 2 : 1}
                     className={cn(
                         'shrink-0',
                         podium
@@ -196,7 +197,7 @@ export const Leaderboard = memo(function Leaderboard({ showMyBar, nickname }: Le
                             <span
                                 key={item.id}
                                 className={cn(
-                                    'flex items-center gap-2 border px-3 py-1 font-mono text-[11px] sm:text-xs',
+                                    'flex items-center gap-2 border px-3 py-1 font-mono text-[11px] uppercase sm:text-xs',
                                     active
                                         ? 'text-cs2-red border-[rgba(230,16,29,0.6)] bg-[rgba(230,16,29,0.2)] font-bold shadow-[0_0_15px_0_rgba(230,16,29,0.2)]'
                                         : 'border-cs2-line text-cs2-muted bg-black/60',
