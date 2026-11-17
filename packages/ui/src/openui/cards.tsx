@@ -106,12 +106,14 @@ function OpenUiCard({ tool, props }: { tool: CardSchema; props: Record<string, u
     // would mount the card and fetch a token that does not exist, once per chunk.
     // The markdown format also holds a card back until its comment has closed.
     if (insideLayoutCard) return null;
-    if (streaming) return <div data-openui-card className="bg-bg h-24 w-full max-w-md animate-pulse rounded-2xl" />;
+    if (streaming) return <div data-openui-card className="bg-bg h-24 w-full animate-pulse rounded-2xl" />;
     if (budget && !budget.has(openUiCardKey(tool.name, payload))) return null;
 
     return (
-        // A parent that centres its children would shrink a card to its content; this keeps its usual width.
-        <div data-openui-card className="w-full min-w-0 max-w-md">
+        // Inside a block a card fills the width it is given instead of the markdown format's
+        // `max-w-md`: a card on its own lines up with the cards of a Row below it, and the
+        // cards of one Row stretch to the same height. Every card's root is its surface.
+        <div data-openui-card className="flex w-full min-w-0 flex-col [&>*]:w-full [&>*]:max-w-none [&>*]:flex-1">
             <ClientToolCard name={tool.name} payload={payload} />
         </div>
     );

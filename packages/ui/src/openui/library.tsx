@@ -281,6 +281,9 @@ const Row = defineComponent({
                 'flex w-full flex-row flex-wrap gap-x-6 gap-y-3 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:basis-40',
                 // A card is unreadable at the width a number is fine at: on a phone two cards stack instead.
                 '[&>*:has([data-openui-card])]:basis-64 [&>[data-openui-card]]:basis-64',
+                // Cards side by side share one height whatever `align` says, and sit as far
+                // apart as the cards a Box stacks.
+                '[&:has(>[data-openui-card])]:gap-2 [&>[data-openui-card]]:self-stretch',
                 lookup(ITEMS_ALIGN, props.align, 'start'),
             )}
         >
