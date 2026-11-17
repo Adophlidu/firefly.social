@@ -19,15 +19,32 @@ import { CredentialDetail } from '#/components/ChatCredentialsPanel.js';
 import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { formatAccountFromConnections } from '#/helpers/formatAccountFromConnections.js';
+import { invalidateChatConnectors, useChatConnectors } from '#/hooks/useChatConnectors.js';
 import { invalidateChatCredentials, useChatCredentials } from '#/hooks/useChatCredentials.js';
+import {
+    type ChatConnector,
+    connectChatConnector,
+    disconnectChatConnector,
+} from '#/providers/firefly/agent/ChatConnectorsApi.js';
 import type { CredentialProviderInfo } from '#/providers/firefly/agent/ChatCredentialsApi.js';
 import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
 import { startThirdPartyAuth } from '#/services/startThirdPartyAuth.js';
 
 /** One connection, laid out like the Privacy rows: icon and name, then the status or a Connect button. */
-function ConnectionRow({ icon, title, action }: { icon: ReactNode; title: ReactNode; action: ReactNode }) {
+function ConnectionRow({
+    icon,
+    title,
+    description,
+    action,
+}: {
+    icon: ReactNode;
+    title: ReactNode;
+    description?: ReactNode;
+    action: ReactNode;
+}) {
     return (
         <ChatSettingsRow
+            description={description}
             label={
                 <span className="flex min-w-0 items-center gap-3">
                     {icon}
@@ -119,9 +136,7 @@ const CredentialConnection = memo(function CredentialConnection({
                 info.provider === 'okx_cex' ? (
                     <OkxIcon width={28} height={28} className="shrink-0" aria-hidden />
                 ) : (
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-lightBg text-main">
-                        <KeyIcon width={16} height={16} aria-hidden />
-                    </span>
+                    <GenericConnectionIcon />
                 )
             }
             title={info.label}
@@ -143,13 +158,91 @@ const CredentialConnection = memo(function CredentialConnection({
     );
 });
 
+function GenericConnectionIcon() {
+    return (
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-lightBg text-main">
+            <KeyIcon width={16} height={16} aria-hidden />
+        </span>
+    );
+}
+
+/**
+ * An OAuth connector (Notion, Todoist): connecting opens the provider's consent
+ * page in a new tab, whose callback stores the link; the list refetches when the
+ * user comes back to this tab.
+ */
+const ConnectorConnection = memo(function ConnectorConnection({ connector }: { connector: ChatConnector }) {
+    const { t } = useLingui();
+    const { displayName } = connector;
+    const accountName = connector.account?.name;
+
+    const [{ loading: connecting }, connect] = useAsyncFn(async () => {
+        // Opened before the await so popup blockers still count it as the click's.
+        const tab = window.open('', '_blank');
+        try {
+            const url = await connectChatConnector(connector.id);
+            if (tab) {
+                tab.opener = null;
+                tab.location.href = url;
+            } else {
+                window.open(url, '_blank', 'noopener');
+            }
+        } catch (error) {
+            tab?.close();
+            enqueueMessageFromError(error, <Trans>Failed to connect {displayName}</Trans>);
+        }
+    }, [connector.id, displayName]);
+
+    const [{ loading: disconnecting }, disconnect] = useAsyncFn(async () => {
+        try {
+            await disconnectChatConnector(connector.id);
+        } catch (error) {
+            enqueueMessageFromError(error, <Trans>Failed to disconnect {displayName}</Trans>);
+        } finally {
+            invalidateChatConnectors();
+        }
+    }, [connector.id, displayName]);
+
+    return (
+        <ConnectionRow
+            icon={<GenericConnectionIcon />}
+            title={displayName}
+            description={connector.connected && accountName ? accountName : undefined}
+            action={
+                connector.connected ? (
+                    <ActionButton
+                        size="sm"
+                        variant="secondary"
+                        aria-label={t`Disconnect ${displayName}`}
+                        loading={disconnecting}
+                        onClick={disconnect}
+                    >
+                        <Trans>Disconnect</Trans>
+                    </ActionButton>
+                ) : (
+                    <ActionButton
+                        size="sm"
+                        variant="secondary"
+                        aria-label={t`Connect ${displayName}`}
+                        loading={connecting}
+                        onClick={connect}
+                    >
+                        <Trans>Connect</Trans>
+                    </ActionButton>
+                )
+            }
+        />
+    );
+});
+
 /** Telegram is hidden in production for now; preview and local builds still show it. */
 const SHOW_TELEGRAM = !IS_PRODUCTION;
 
-/** Everything Firefly AI is connected to: the Telegram bot and third-party API keys. */
+/** Everything Firefly AI is connected to: the Telegram bot, third-party API keys and OAuth connectors. */
 export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
     const { t } = useLingui();
     const { data, error, isLoading, refetch } = useChatCredentials(true);
+    const connectors = useChatConnectors();
     const telegram = useQuery({
         queryKey: ['chat-telegram-connection'],
         queryFn: ({ signal }) => getAllConnections(signal),
@@ -192,16 +285,18 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
             <p className="pt-1 text-sm text-second">
                 {SHOW_TELEGRAM ? (
                     <Trans>
-                        Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here
-                        shares your memory and usage.
+                        Chat with Firefly AI on Telegram, or connect apps and API keys so it can act for you. Everything
+                        here shares your memory and usage.
                     </Trans>
                 ) : (
-                    <Trans>Connect API keys so Firefly AI can act for you. They share your memory and usage.</Trans>
+                    <Trans>
+                        Connect apps and API keys so Firefly AI can act for you. They share your memory and usage.
+                    </Trans>
                 )}
             </p>
 
             {/* One loader for both sources, so the list appears in one piece. */}
-            {isLoading || telegram.isLoading ? (
+            {isLoading || telegram.isLoading || connectors.isLoading ? (
                 <div className="flex items-center justify-center py-4">
                     <LoadingIcon className="text-second" />
                 </div>
@@ -228,6 +323,17 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
                                 connected={credentials.some((entry) => entry.provider === info.provider)}
                                 onConnect={() => setFormProvider(info.provider)}
                             />
+                        ))
+                    )}
+                    {connectors.error ? (
+                        <ChatSettingsRow label={<Trans>Failed to load connectors.</Trans>}>
+                            <ActionButton size="sm" variant="secondary" onClick={() => void connectors.refetch()}>
+                                <Trans>Retry</Trans>
+                            </ActionButton>
+                        </ChatSettingsRow>
+                    ) : (
+                        connectors.data?.map((connector) => (
+                            <ConnectorConnection key={connector.id} connector={connector} />
                         ))
                     )}
                 </div>

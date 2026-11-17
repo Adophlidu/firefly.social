@@ -33,6 +33,17 @@ export async function eveAuthHeaders(): Promise<Record<string, string>> {
 
 type ApiResult<T> = { ok: true } & T;
 
+/** An eve `/api/*` route answered `{ ok: false }`; `status` is the HTTP status. */
+export class EveApiError extends Error {
+    constructor(
+        message: string,
+        readonly status: number,
+    ) {
+        super(message);
+        this.name = 'EveApiError';
+    }
+}
+
 /** Fetches an eve `/api/*` route as the signed-in Firefly user; `{ ok: false }` throws its `error`. */
 export async function eveApiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     const headers = await eveAuthHeaders();
@@ -42,6 +53,6 @@ export async function eveApiFetch<T>(path: string, init?: RequestInit): Promise<
     });
 
     const body = (await response.json()) as ApiResult<T> | { ok: false; error: string };
-    if (!body.ok) throw new Error(body.error);
+    if (!body.ok) throw new EveApiError(body.error, response.status);
     return body as ApiResult<T>;
 }

@@ -918,6 +918,9 @@ msgstr "從現有對話中選擇,或發起新對話。"
 msgid "Tips are not available right now."
 msgstr "打賞功能目前無法使用。"
 
+msgid "Connect"
+msgstr "連接"
+
 msgid "Payment request sent"
 msgstr "付款請求已傳送"
 
@@ -1638,9 +1641,6 @@ msgstr "訊息"
 
 msgid "Running command"
 msgstr "正在執行命令"
-
-msgid "Continue"
-msgstr "繼續"
 
 msgid "Chain"
 msgstr "鏈"

@@ -1133,6 +1133,9 @@ msgstr "취소에 실패했습니다."
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "{0}에서 이 트랜잭션에 서명할까요? 지금은 브로드캐스트되지 않지만, 서명을 가진 누구나 나중에 브로드캐스트할 수 있습니다."
 
+msgid "Connect"
+msgstr "연결"
+
 msgid "Couldn’t load this article"
 msgstr "이 글을 불러올 수 없습니다"
 
@@ -2160,9 +2163,6 @@ msgstr "텍스트"
 
 msgid "Delete file?"
 msgstr "파일을 삭제할까요?"
-
-msgid "Continue"
-msgstr "계속"
 
 msgid "Chain"
 msgstr "체인"

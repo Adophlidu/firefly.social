@@ -918,6 +918,9 @@ msgstr "既存の会話から選ぶか、新しい会話を始めましょう。
 msgid "Tips are not available right now."
 msgstr "現在チップはご利用いただけません。"
 
+msgid "Connect"
+msgstr "接続"
+
 msgid "Payment request sent"
 msgstr "支払いリクエストを送信しました"
 
@@ -1638,9 +1641,6 @@ msgstr "メッセージ"
 
 msgid "Running command"
 msgstr "コマンドを実行中"
-
-msgid "Continue"
-msgstr "続ける"
 
 msgid "Chain"
 msgstr "チェーン"

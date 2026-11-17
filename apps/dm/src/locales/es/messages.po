@@ -928,6 +928,9 @@ msgstr "Elige una de tus conversaciones existentes o inicia una nueva."
 msgid "Tips are not available right now."
 msgstr "Las propinas no están disponibles en este momento."
 
+msgid "Connect"
+msgstr "Conectar"
+
 msgid "Payment request sent"
 msgstr "Solicitud de pago enviada"
 
@@ -1655,9 +1658,6 @@ msgstr "Mensaje"
 
 msgid "Running command"
 msgstr "Ejecutando comando"
-
-msgid "Continue"
-msgstr "Continuar"
 
 msgid "Chain"
 msgstr "Cadena"

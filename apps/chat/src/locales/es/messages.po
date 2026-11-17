@@ -1144,6 +1144,9 @@ msgstr "Error al cancelar."
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquiera que tenga la firma podrá transmitirla más adelante."
 
+msgid "Connect"
+msgstr "Conectar"
+
 msgid "Couldn’t load this article"
 msgstr "No se pudo cargar este artículo"
 
@@ -2179,9 +2182,6 @@ msgstr "Texto"
 
 msgid "Delete file?"
 msgstr "¿Eliminar el archivo?"
-
-msgid "Continue"
-msgstr "Continuar"
 
 msgid "Chain"
 msgstr "Cadena"

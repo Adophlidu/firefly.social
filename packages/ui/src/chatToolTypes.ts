@@ -79,8 +79,8 @@ export interface ChatAuthorizationPart {
     readonly type: 'authorization';
     /**
      * The authorization source's stable id — `okx_cex` for a credential bind
-     * card, an OAuth connection name otherwise. eve puts it on the projected
-     * part; the card uses it to route its button to the matching form.
+     * card, a connector id (`notion`, `todoist`) otherwise. The card tells the
+     * two apart by `authorization.url`, not by this.
      */
     readonly name?: string;
     readonly displayName: string;

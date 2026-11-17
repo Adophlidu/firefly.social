@@ -1409,6 +1409,9 @@ msgstr "<0>{0}</0> が <2>{marketTitle}</2> の <1>{1} {2}</1> を <3>{3}¢</3> 
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "提案された結果: {outcomeLabel}"
 
+msgid "Connect apps and API keys so Firefly AI can act for you. They share your memory and usage."
+msgstr "アプリや API キーを接続すると、Firefly AI があなたの代わりに操作できます。メモリと使用量は共有されます。"
+
 msgid "Mutes"
 msgstr "ミュート"
 
@@ -2145,6 +2148,9 @@ msgstr "メールを追加"
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "パスワードは連続または繰り返しの数字にできません。もう一度お試しください。"
 
+msgid "Connect {displayName}"
+msgstr "{displayName} を接続"
+
 msgid "Manage shared chats"
 msgstr "共有されたチャットを管理"
 
@@ -2717,6 +2723,9 @@ msgstr "すべてのチャットをアーカイブされたチャットに移動
 msgid "Sign in via Firefly App"
 msgstr "Firefly アプリでログイン"
 
+msgid "Failed to disconnect {displayName}"
+msgstr "{displayName} の接続を解除できませんでした"
+
 msgid "<0>{userName}</0> liked your <1>transaction</1>"
 msgstr "<0>{userName}</0> があなたの<1>取引</1>にいいねしました"
 
@@ -3286,9 +3295,6 @@ msgstr "Firefly AI を使うにはログインしてください"
 
 msgid "Over"
 msgstr "オーバー"
-
-msgid "Connect API keys so Firefly AI can act for you. They share your memory and usage."
-msgstr "API キーを接続すると、Firefly AI があなたの代わりに操作できます。メモリと使用量は共有されます。"
 
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+archived%7D+other+%7B%23+chats+archived%7D%7D&pluralize_on=count
 msgid "# chat archived"
@@ -5518,9 +5524,6 @@ msgstr "パープス"
 msgid "Passed"
 msgstr "可決"
 
-msgid "Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here shares your memory and usage."
-msgstr "Telegram で Firefly AI とチャットしたり、API キーを接続して代わりに操作させたりできます。ここにあるものはすべてメモリと使用量を共有します。"
-
 msgid "Only people you follow"
 msgstr "フォローしている人のみ"
 
@@ -5550,6 +5553,9 @@ msgstr "拒否すべきでないのに拒否した"
 
 msgid "Round Handicap"
 msgstr "ラウンドハンディキャップ"
+
+msgid "Failed to load connectors."
+msgstr "コネクタを読み込めませんでした。"
 
 msgid "The account you are trying to log in with is already linked to a different Firefly account."
 msgstr "ログインしようとしているアカウントは既に別の Firefly アカウントにリンクされています。"
@@ -7660,6 +7666,9 @@ msgstr "コメントを追加"
 msgid "Session expired for {0} on {1}."
 msgstr "{1} の {0} のセッションが期限切れです。"
 
+msgid "Chat with Firefly AI on Telegram, or connect apps and API keys so it can act for you. Everything here shares your memory and usage."
+msgstr "Telegram で Firefly AI とチャットしたり、アプリや API キーを接続して代わりに操作させたりできます。ここにあるものはすべてメモリと使用量を共有します。"
+
 msgid "What's happening..."
 msgstr "いま何が起きているか..."
 
@@ -7925,6 +7934,9 @@ msgstr "Firefly アカウントを削除しました"
 msgid "<0>{0}</0> retruthed"
 msgstr "<0>{0}</0>がリツイートしました"
 
+msgid "Failed to connect {displayName}"
+msgstr "{displayName} に接続できませんでした"
+
 msgid "Graph"
 msgstr "グラフ"
 
@@ -8018,6 +8030,9 @@ msgstr "接続済みアカウントを再認証"
 
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "このアカウントの所有者が投稿を表示できるユーザーを制限しているため、この投稿を表示できません。"
+
+msgid "Disconnect {displayName}"
+msgstr "{displayName} の接続を解除"
 
 msgid "Continue"
 msgstr "続ける"

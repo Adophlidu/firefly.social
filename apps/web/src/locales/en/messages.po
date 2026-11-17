@@ -1418,6 +1418,9 @@ msgstr "<0>{0}</0> Sold <1>{1} {2}</1> for <2>{marketTitle}</2> at <3>{3}¢</3> 
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "Outcome proposed: {outcomeLabel}"
 
+msgid "Connect apps and API keys so Firefly AI can act for you. They share your memory and usage."
+msgstr "Connect apps and API keys so Firefly AI can act for you. They share your memory and usage."
+
 msgid "Mutes"
 msgstr "Mutes"
 
@@ -2155,6 +2158,9 @@ msgstr "Add email"
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "Password cannot be a sequence or repeated digits. Please try again."
 
+msgid "Connect {displayName}"
+msgstr "Connect {displayName}"
+
 msgid "Manage shared chats"
 msgstr "Manage shared chats"
 
@@ -2729,6 +2735,9 @@ msgstr "Move every chat to Archived chats."
 msgid "Sign in via Firefly App"
 msgstr "Sign in via Firefly App"
 
+msgid "Failed to disconnect {displayName}"
+msgstr "Failed to disconnect {displayName}"
+
 msgid "<0>{userName}</0> liked your <1>transaction</1>"
 msgstr "<0>{userName}</0> liked your <1>transaction</1>"
 
@@ -3301,9 +3310,6 @@ msgstr "Sign in to use Firefly AI"
 
 msgid "Over"
 msgstr "Over"
-
-msgid "Connect API keys so Firefly AI can act for you. They share your memory and usage."
-msgstr "Connect API keys so Firefly AI can act for you. They share your memory and usage."
 
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+archived%7D+other+%7B%23+chats+archived%7D%7D&pluralize_on=count
 msgid "# chat archived"
@@ -5549,9 +5555,6 @@ msgstr "Perps"
 msgid "Passed"
 msgstr "Passed"
 
-msgid "Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here shares your memory and usage."
-msgstr "Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here shares your memory and usage."
-
 msgid "Only people you follow"
 msgstr "Only people you follow"
 
@@ -5581,6 +5584,9 @@ msgstr "Refused when it shouldn't have"
 
 msgid "Round Handicap"
 msgstr "Round Handicap"
+
+msgid "Failed to load connectors."
+msgstr "Failed to load connectors."
 
 msgid "The account you are trying to log in with is already linked to a different Firefly account."
 msgstr "The account you are trying to log in with is already linked to a different Firefly account."
@@ -7702,6 +7708,9 @@ msgstr "Add a comment"
 msgid "Session expired for {0} on {1}."
 msgstr "Session expired for {0} on {1}."
 
+msgid "Chat with Firefly AI on Telegram, or connect apps and API keys so it can act for you. Everything here shares your memory and usage."
+msgstr "Chat with Firefly AI on Telegram, or connect apps and API keys so it can act for you. Everything here shares your memory and usage."
+
 msgid "What's happening..."
 msgstr "What's happening..."
 
@@ -7969,6 +7978,9 @@ msgstr "Deleted your Firefly account"
 msgid "<0>{0}</0> retruthed"
 msgstr "<0>{0}</0> retruthed"
 
+msgid "Failed to connect {displayName}"
+msgstr "Failed to connect {displayName}"
+
 msgid "Graph"
 msgstr "Graph"
 
@@ -8062,6 +8074,9 @@ msgstr "Reauthorize connected account"
 
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "You're unable to view this Post because this account owner limits who can view their Posts."
+
+msgid "Disconnect {displayName}"
+msgstr "Disconnect {displayName}"
 
 msgid "Continue"
 msgstr "Continue"

@@ -918,6 +918,9 @@ msgstr "기존 대화에서 선택하거나 새 대화를 시작하세요."
 msgid "Tips are not available right now."
 msgstr "지금은 팁을 사용할 수 없습니다."
 
+msgid "Connect"
+msgstr "연결"
+
 msgid "Payment request sent"
 msgstr "결제 요청이 전송되었습니다"
 
@@ -1638,9 +1641,6 @@ msgstr "메시지"
 
 msgid "Running command"
 msgstr "명령 실행 중"
-
-msgid "Continue"
-msgstr "계속"
 
 msgid "Chain"
 msgstr "체인"

@@ -1143,6 +1143,9 @@ msgstr "Cancel failed."
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 
+msgid "Connect"
+msgstr "Connect"
+
 msgid "Couldn’t load this article"
 msgstr "Couldn’t load this article"
 
@@ -2176,9 +2179,6 @@ msgstr "Text"
 
 msgid "Delete file?"
 msgstr "Delete file?"
-
-msgid "Continue"
-msgstr "Continue"
 
 msgid "Chain"
 msgstr "Chain"

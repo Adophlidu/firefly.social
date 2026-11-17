@@ -4,16 +4,17 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
+import { authorizationKind } from '#/authorizationKind.js';
 import { authorizationOutcomeCopy } from '#/authorizationOutcome.js';
 import type { ChatAuthorizationPart } from '#/chatToolTypes.js';
 
 interface AuthorizationCardProps {
     part: ChatAuthorizationPart;
     /**
-     * Opens the app's own credential form for a bind card (`part.name` set,
-     * `state: "required"`). `resumeCallback` is `part.authorization.url` — the
-     * parked turn's one-time resume callback, passed back verbatim on save, not
-     * a page to navigate to. Without this the card shows no bind affordance.
+     * Opens the app's own credential form for a bind card (its url is eve's
+     * resume callback). `resumeCallback` is `part.authorization.url`, passed back
+     * verbatim on save, not a page to navigate to. Without this the card shows no
+     * bind affordance.
      */
     onBindCredential?: (name: string, resumeCallback: string | undefined) => void;
 }
@@ -29,10 +30,8 @@ export const AuthorizationCard = memo(function AuthorizationCard({ part, onBindC
     const challenge = part.authorization;
     const instructions = challenge?.instructions;
     const showInstructions = Boolean(instructions && instructions !== part.description);
-    // A bind card names its provider. Its `authorization.url` is a resume
-    // callback carried as data, never a link — so route the button to the
-    // app's credential form and never render the url as an anchor.
-    const bindName = part.name;
+    const kind = authorizationKind(challenge?.url);
+    const bindName = kind === 'credential' ? part.name : undefined;
 
     if (part.state === 'completed') {
         const failed = part.outcome === 'declined' || part.outcome === 'failed' || part.outcome === 'timed-out';
@@ -63,24 +62,23 @@ export const AuthorizationCard = memo(function AuthorizationCard({ part, onBindC
                     {challenge.userCode}
                 </code>
             ) : null}
-            {bindName ? (
-                onBindCredential ? (
-                    <button
-                        type="button"
-                        onClick={() => onBindCredential(bindName, challenge?.url)}
-                        className="bg-main text-primaryBottom ml-[21px] inline-block w-fit rounded-full px-4 py-1.5 text-sm font-bold"
-                    >
-                        <Trans>Add API key</Trans>
-                    </button>
-                ) : null
-            ) : challenge?.url ? (
+            {bindName && onBindCredential ? (
+                <button
+                    type="button"
+                    onClick={() => onBindCredential(bindName, challenge?.url)}
+                    className="bg-main text-primaryBottom ml-[21px] inline-block w-fit rounded-full px-4 py-1.5 text-sm font-bold"
+                >
+                    <Trans>Add API key</Trans>
+                </button>
+            ) : kind === 'link' ? (
+                // A new tab: the parked turn is waiting in this chat, and resumes on its own.
                 <a
-                    href={challenge.url}
+                    href={challenge?.url}
                     target="_blank"
                     rel="noreferrer"
                     className="bg-main text-primaryBottom ml-[21px] inline-block w-fit rounded-full px-4 py-1.5 text-sm font-bold"
                 >
-                    <Trans>Continue</Trans>
+                    <Trans>Connect</Trans>
                 </a>
             ) : null}
         </div>

@@ -790,6 +790,9 @@ msgstr "Reply"
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 
+msgid "Connect"
+msgstr "Connect"
+
 msgid "Couldn’t load this article"
 msgstr "Couldn’t load this article"
 
@@ -1399,9 +1402,6 @@ msgstr "Clear"
 
 msgid "Running command"
 msgstr "Running command"
-
-msgid "Continue"
-msgstr "Continue"
 
 msgid "Chain"
 msgstr "Chain"

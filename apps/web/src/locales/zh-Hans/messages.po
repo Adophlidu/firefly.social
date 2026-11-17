@@ -1409,6 +1409,9 @@ msgstr "<0>{0}</0> 以 <3>{3}¢</3> 的价格卖出了 <1>{1} {2}</1>，预测�
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "已提议结果：{outcomeLabel}"
 
+msgid "Connect apps and API keys so Firefly AI can act for you. They share your memory and usage."
+msgstr "连接应用和 API 密钥，让 Firefly AI 代你操作。它们共享你的记忆和用量。"
+
 msgid "Mutes"
 msgstr "隐藏"
 
@@ -2145,6 +2148,9 @@ msgstr "添加邮箱"
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "密码不能是连续或重复的数字。请重试。"
 
+msgid "Connect {displayName}"
+msgstr "连接 {displayName}"
+
 msgid "Manage shared chats"
 msgstr "管理已分享的聊天"
 
@@ -2717,6 +2723,9 @@ msgstr "将所有聊天移至已归档的聊天。"
 msgid "Sign in via Firefly App"
 msgstr "通过 Firefly App 登录"
 
+msgid "Failed to disconnect {displayName}"
+msgstr "断开 {displayName} 失败"
+
 msgid "<0>{userName}</0> liked your <1>transaction</1>"
 msgstr "<0>{userName}</0> 点赞了你的<1>交易</1>"
 
@@ -3286,9 +3295,6 @@ msgstr "登录以使用 Firefly AI"
 
 msgid "Over"
 msgstr "大"
-
-msgid "Connect API keys so Firefly AI can act for you. They share your memory and usage."
-msgstr "连接 API 密钥，让 Firefly AI 代你操作。它们共享你的记忆和用量。"
 
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+archived%7D+other+%7B%23+chats+archived%7D%7D&pluralize_on=count
 msgid "# chat archived"
@@ -5518,9 +5524,6 @@ msgstr "永续"
 msgid "Passed"
 msgstr "已通过"
 
-msgid "Chat with Firefly AI on Telegram, or connect API keys so it can act for you. Everything here shares your memory and usage."
-msgstr "在 Telegram 上与 Firefly AI 对话，或连接 API 密钥让它替你操作。这里的所有连接共享你的记忆和用量。"
-
 msgid "Only people you follow"
 msgstr "只有你关注的人"
 
@@ -5550,6 +5553,9 @@ msgstr "不该拒绝时却拒绝了"
 
 msgid "Round Handicap"
 msgstr "回合让分"
+
+msgid "Failed to load connectors."
+msgstr "加载连接器失败。"
 
 msgid "The account you are trying to log in with is already linked to a different Firefly account."
 msgstr "你尝试登录的账户已绑定其他Firefly 账户。"
@@ -7660,6 +7666,9 @@ msgstr "添加评论"
 msgid "Session expired for {0} on {1}."
 msgstr "{0} 在 {1} 的会话已过期。"
 
+msgid "Chat with Firefly AI on Telegram, or connect apps and API keys so it can act for you. Everything here shares your memory and usage."
+msgstr "在 Telegram 上与 Firefly AI 对话，或连接应用和 API 密钥让它替你操作。这里的所有连接共享你的记忆和用量。"
+
 msgid "What's happening..."
 msgstr "正在发生..."
 
@@ -7925,6 +7934,9 @@ msgstr "你的 Firefly 账户已删除"
 msgid "<0>{0}</0> retruthed"
 msgstr "<0>{0}</0> 转发了"
 
+msgid "Failed to connect {displayName}"
+msgstr "连接 {displayName} 失败"
+
 msgid "Graph"
 msgstr "图表"
 
@@ -8018,6 +8030,9 @@ msgstr "重新授权已链接账号"
 
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "该账号的所有者限制了可查看其帖子的用户，因此你无法查看此帖子。"
+
+msgid "Disconnect {displayName}"
+msgstr "断开 {displayName}"
 
 msgid "Continue"
 msgstr "继续"
