@@ -47,11 +47,6 @@ import {
     FollowupSuggestionsDemo,
     FollowupSuggestionsEmptyDemo,
 } from '#/components/catalog/product/chat/FollowupSuggestionsDemo.js';
-import {
-    MarketChartCardDemo,
-    MarketChartCardFlowsDemo,
-    MarketChartCardStaleDemo,
-} from '#/components/catalog/product/chat/MarketChartCardDemo.js';
 import { MessageActionsDemo } from '#/components/catalog/product/chat/MessageActionsDemo.js';
 import { MessageQuickNavDemo } from '#/components/catalog/product/chat/MessageQuickNavDemo.js';
 import { QuestionOptionListDemo } from '#/components/catalog/product/chat/QuestionOptionListDemo.js';
@@ -185,36 +180,6 @@ part.type === 'authorization'  // required | completed`,
 import { TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
 import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
 // apps/chat AssistantMessage.tsx uses these same imports.`,
-                },
-            ],
-        },
-        {
-            slug: 'market-chart-card',
-            title: 'Market Chart Card',
-            description:
-                'Live @dimensiondev/ui/MarketChartCard — draws a firefly_agent market_data `chart` result from the tool call\'s own output (doc/api.md "Market charts"). AssistantMessage places one card per chart after the first text. Price series are a dashed overlay on a hidden axis; flow series are green/red bars; a series a row omits is a gap.',
-            examples: [
-                {
-                    label: 'lines',
-                    description:
-                        'Intraday rows, several exchanges as tabs, the BTC price as the overlay. bitmex stops arriving partway through.',
-                    render: <MarketChartCardDemo />,
-                    usage: `import { collectMarketCharts } from '@dimensiondev/ui/marketChart';
-import { MarketChartCard } from '@dimensiondev/ui/MarketChartCard';
-
-collectMarketCharts(message.parts).map((chart) => <MarketChartCard key={chart.chart} chart={chart} />);`,
-                },
-                {
-                    label: 'flows',
-                    description: 'Net inflow exists on trading days only and draws as bars.',
-                    render: <MarketChartCardFlowsDemo />,
-                    usage: `<MarketChartCard chart={chart} />`,
-                },
-                {
-                    label: 'stale',
-                    description: 'No price series, many tabs, and the notice shown when the result carries stale.',
-                    render: <MarketChartCardStaleDemo />,
-                    usage: `<MarketChartCard chart={chart} />`,
                 },
             ],
         },
