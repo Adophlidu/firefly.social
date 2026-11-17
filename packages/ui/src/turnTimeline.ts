@@ -216,6 +216,12 @@ export function buildTurnTimeline(
     return nodes;
 }
 
+/** True when the turn so far is only its still-open activity run: a window over that run is the whole row. */
+export function isOnlyLiveRun(message: ChatMessage): boolean {
+    const nodes = buildTurnTimeline(message);
+    return nodes.length > 0 && nodes.every((node) => node.type !== 'worked' && node.live === true);
+}
+
 /**
  * An activity run closes when HITL splits the stream, the turn is done, or
  * the agent starts non-tool content (the summary reply, or an authorization

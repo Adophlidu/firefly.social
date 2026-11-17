@@ -84,6 +84,8 @@ export interface AssistantMessageProps {
     activityDisplay?: ChatActivityDisplay;
     /** `window` rolls a live tool-call run through a one-line window until it folds into Worked. */
     toolCallDisplay?: ChatToolCallDisplay;
+    /** Drop the `window` line while the host's thinking indicator waits on the next step in its place. */
+    yieldToolWindow?: boolean;
     /** When the reply finished; shown as the read-only first row of the ⋯ menu. */
     time?: { label: string; dateTime: string };
     /** Opens the host's sources panel. The ⋯ menu offers it only when the reply has links. */
@@ -129,6 +131,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.hideActivityChrome !== next.hideActivityChrome ||
         prev.activityDisplay !== next.activityDisplay ||
         prev.toolCallDisplay !== next.toolCallDisplay ||
+        prev.yieldToolWindow !== next.yieldToolWindow ||
         prev.time?.label !== next.time?.label ||
         prev.time?.dateTime !== next.time?.dateTime ||
         prev.onViewSources !== next.onViewSources ||
@@ -189,6 +192,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     hideActivityChrome = false,
     activityDisplay = 'detailed',
     toolCallDisplay = 'expanded',
+    yieldToolWindow = false,
     time,
     onViewSources,
     failure = null,
@@ -403,16 +407,19 @@ export const AssistantMessage = memo(function AssistantMessage({
             );
             const featured = featuredToolPart(parts);
             if (featured && !hideActivityChrome) {
-                rendered.push(
-                    <ToolFeedbackWindow
-                        key={`tool-window:${liveNodes[0]![1]}`}
-                        part={featured.part}
-                        interactive={interactive}
-                        isStreaming={isStreaming}
-                        previousFileContent={priorFileContent(featured.part, featured.index)}
-                        onRespond={onRespond}
-                    />,
-                );
+                // The host's thinking indicator stands in for a run waiting on its next step.
+                if (!yieldToolWindow) {
+                    rendered.push(
+                        <ToolFeedbackWindow
+                            key={`tool-window:${liveNodes[0]![1]}`}
+                            part={featured.part}
+                            interactive={interactive}
+                            isStreaming={isStreaming}
+                            previousFileContent={priorFileContent(featured.part, featured.index)}
+                            onRespond={onRespond}
+                        />,
+                    );
+                }
             } else {
                 for (const [node, nodeIndex] of liveNodes) rendered.push(renderNode(node, nodeIndex));
             }

@@ -13,6 +13,7 @@ import { collectMessageSources } from '@dimensiondev/ui/messageSources';
 import { MessageSourcesPanel } from '@dimensiondev/ui/MessageSourcesPanel';
 import { minimalWindowPart } from '@dimensiondev/ui/minimalActivity';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
+import { isOnlyLiveRun } from '@dimensiondev/ui/turnTimeline';
 import { hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import type { UserMessage } from '@dimensiondev/ui/UserMessage';
@@ -194,7 +195,7 @@ export const MessageList = memo(function MessageList({
 
     const lastMessage = messages.at(-1);
     const streamFailure = useMemo(() => resolveStreamFailure(status, error, lastMessage), [status, error, lastMessage]);
-    const { activityDisplay } = useChatPreferences();
+    const { activityDisplay, toolCallDisplay } = useChatPreferences();
     // Shared snapshots and archived threads already strip the activity; they never stream.
     const minimal = activityDisplay === 'minimal' && !hideActivityChrome;
     // What each row renders: minimal drops reasoning and background tool calls from assistant rows.
@@ -487,6 +488,12 @@ export const MessageList = memo(function MessageList({
                         // it down. Skip until something visible exists so the indicator stays put
                         // until content replaces it.
                         if (!rendersAssistant(message, visibleMessages[index])) return null;
+                        // Feedback window: while the dot waits on the next step, it stands in for the
+                        // window's settled call. A row holding only that run would be empty, so drop it.
+                        const yieldToolWindow = showThinkingAfter && !minimal && toolCallDisplay === 'window';
+                        if (yieldToolWindow && isOnlyLiveRun(message as ChatMessage)) {
+                            return <Fragment key={message.id}>{thinkingIndicator}</Fragment>;
+                        }
                         const isLatest = index === messages.length - 1;
                         const interactive = isLatest && !readOnly;
                         const turnId = message.metadata?.turnId;
@@ -521,6 +528,7 @@ export const MessageList = memo(function MessageList({
                                         onBindCredential={onBindCredential}
                                         hideActivityChrome={hideActivityChrome}
                                         activityDisplay={minimal ? 'minimal' : 'detailed'}
+                                        yieldToolWindow={yieldToolWindow}
                                         time={replyTime(turnId)}
                                         onViewSources={handleViewSources}
                                         failure={isLatest && failureInReply ? streamFailure : null}

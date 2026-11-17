@@ -50,6 +50,8 @@ interface AssistantMessageProps {
     hideActivityChrome?: boolean;
     /** `minimal` keeps only the reply; MessageList shows the thinking / tool indicator meanwhile. */
     activityDisplay?: ChatActivityDisplay;
+    /** The thinking indicator stands in for the one-line tool window while the next step starts. */
+    yieldToolWindow?: boolean;
     /** When the reply finished, for the ⋯ menu. */
     time?: { label: string; dateTime: string };
     /** Opens the sources panel for this message. */
@@ -75,6 +77,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.onBindCredential !== next.onBindCredential ||
         prev.hideActivityChrome !== next.hideActivityChrome ||
         prev.activityDisplay !== next.activityDisplay ||
+        prev.yieldToolWindow !== next.yieldToolWindow ||
         prev.time?.label !== next.time?.label ||
         prev.time?.dateTime !== next.time?.dateTime ||
         prev.onViewSources !== next.onViewSources ||
@@ -107,6 +110,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     onBindCredential,
     hideActivityChrome = false,
     activityDisplay = 'detailed',
+    yieldToolWindow = false,
     time,
     onViewSources,
     failure = null,
@@ -206,6 +210,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             hideActivityChrome={hideActivityChrome}
             activityDisplay={activityDisplay}
             toolCallDisplay={toolCallDisplay}
+            yieldToolWindow={yieldToolWindow}
             time={time}
             onViewSources={handleViewSources}
             failure={failure}

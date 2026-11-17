@@ -9,6 +9,7 @@ import {
     featuredToolPart,
     formatDuration,
     formatVisibleDuration,
+    isOnlyLiveRun,
     isSingleToolGroup,
     isToolIncomplete,
     isToolSubgroup,
@@ -295,6 +296,30 @@ describe('featuredToolPart', () => {
             { index: 1, part: { type: 'reasoning', state: 'done', text: 'Looked it up.' } },
         ]);
         expect(featured?.part.type === 'dynamic-tool' ? featured.part.toolCallId : undefined).toBe('g1');
+    });
+});
+
+describe('isOnlyLiveRun', () => {
+    it('is true while the open run is all the turn has shown', () => {
+        expect(isOnlyLiveRun(assistant([tool('grep', 'output-available')]))).toBe(true);
+        expect(
+            isOnlyLiveRun(
+                assistant([
+                    tool('grep', 'output-available'),
+                    tool('web_search', 'output-available', { toolCallId: 'w1' }),
+                ]),
+            ),
+        ).toBe(true);
+    });
+
+    it('is false once anything outside the open run is on screen', () => {
+        expect(isOnlyLiveRun(assistant([]))).toBe(false);
+        expect(
+            isOnlyLiveRun(
+                assistant([{ type: 'text', state: 'done', text: 'Checking.' }, tool('grep', 'output-available')]),
+            ),
+        ).toBe(false);
+        expect(isOnlyLiveRun(assistant([tool('grep', 'output-available')], 'complete'))).toBe(false);
     });
 });
 
