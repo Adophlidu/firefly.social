@@ -1102,10 +1102,6 @@ msgstr "Insufficient margin."
 msgid "I understand"
 msgstr "I understand"
 
-#. placeholder {0}: info.label
-msgid "Connect {0}"
-msgstr "Connect {0}"
-
 msgid "Overview"
 msgstr "Overview"
 
@@ -1885,6 +1881,9 @@ msgstr "<0>Note:</0> If you cross-post a Lucky Drop to multiple social platforms
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "Failed to unfollow @{0} on {sourceName}."
 
+msgid "Connect {label}"
+msgstr "Connect {label}"
+
 msgid "Or select an account from your<0>current wallet</0>"
 msgstr "Or select an account from your<0>current wallet</0>"
 
@@ -1939,6 +1938,9 @@ msgstr "Couldn't load Firefly AI"
 
 msgid "Coming soon"
 msgstr "Coming soon"
+
+msgid "Failed to disconnect {label}"
+msgstr "Failed to disconnect {label}"
 
 msgid "Claim requirements"
 msgstr "Claim requirements"
@@ -2487,6 +2489,9 @@ msgstr "Drop type"
 
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>or <2>Camera app</2> to sign in instantly"
 msgstr "Scan the QR code with the <0>Firefly mobile app</0><1/>or <2>Camera app</2> to sign in instantly"
+
+msgid "Connector"
+msgstr "Connector"
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
@@ -3380,6 +3385,9 @@ msgstr "View resolved"
 msgid "Live market updates are reconnecting."
 msgstr "Live market updates are reconnecting."
 
+msgid "Chat app"
+msgstr "Chat app"
+
 msgid "Fewer social options"
 msgstr "Fewer social options"
 
@@ -4239,6 +4247,9 @@ msgstr "Posting..."
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 
+msgid "API key"
+msgstr "API key"
+
 msgid "Order update submitted."
 msgstr "Order update submitted."
 
@@ -4489,6 +4500,9 @@ msgstr "US Spot ETH ETF Flows"
 
 msgid "Connecting…"
 msgstr "Connecting…"
+
+msgid "Failed to load status."
+msgstr "Failed to load status."
 
 msgid "No GIFs found"
 msgstr "No GIFs found"
@@ -6249,6 +6263,9 @@ msgstr "Send a zero-value transaction to {0}"
 msgid "{0} following"
 msgstr "{0} following"
 
+msgid "More actions for {displayName}"
+msgstr "More actions for {displayName}"
+
 msgid "Preferences"
 msgstr "Preferences"
 
@@ -6689,6 +6706,9 @@ msgstr "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>@{2}</2> on {3}"
 
 msgid "What is driving its price lately?"
 msgstr "What is driving its price lately?"
+
+msgid "Not connected"
+msgstr "Not connected"
 
 msgid "Follow Back"
 msgstr "Follow Back"
@@ -7489,6 +7509,9 @@ msgstr "Unsupported Chain"
 msgid "Redeem"
 msgstr "Redeem"
 
+msgid "View key"
+msgstr "View key"
+
 msgid "Token unhidden."
 msgstr "Token unhidden."
 
@@ -7584,6 +7607,9 @@ msgstr "Keep it safe and do not share"
 
 msgid "If you enter it in another app, it can steal your funds and Farcaster account."
 msgstr "If you enter it in another app, it can steal your funds and Farcaster account."
+
+msgid "More actions for {label}"
+msgstr "More actions for {label}"
 
 msgid "If order A is filled, the attached order will be placed"
 msgstr "If order A is filled, the attached order will be placed"
@@ -8074,9 +8100,6 @@ msgstr "Reauthorize connected account"
 
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "You're unable to view this Post because this account owner limits who can view their Posts."
-
-msgid "Disconnect {displayName}"
-msgstr "Disconnect {displayName}"
 
 msgid "Continue"
 msgstr "Continue"

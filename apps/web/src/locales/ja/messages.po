@@ -1096,10 +1096,6 @@ msgstr "証拠金が不足しています。"
 msgid "I understand"
 msgstr "了解しました"
 
-#. placeholder {0}: info.label
-msgid "Connect {0}"
-msgstr "{0} を接続"
-
 msgid "Overview"
 msgstr "概要"
 
@@ -1876,6 +1872,9 @@ msgstr "<0>注意:</0> ラッキードロップを複数のソーシャルプラ
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} のフォロー解除に失敗しました。"
 
+msgid "Connect {label}"
+msgstr "{label} を接続"
+
 msgid "Or select an account from your<0>current wallet</0>"
 msgstr "または<0>現在のウォレット</0>からアカウントを選択してください"
 
@@ -1929,6 +1928,9 @@ msgstr "Firefly AI を読み込めませんでした"
 
 msgid "Coming soon"
 msgstr "近日公開"
+
+msgid "Failed to disconnect {label}"
+msgstr "{label} の接続を解除できませんでした"
 
 msgid "Claim requirements"
 msgstr "受け取り条件"
@@ -2476,6 +2478,9 @@ msgstr "ドロップタイプ"
 
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>or <2>Camera app</2> to sign in instantly"
 msgstr "<0>Firefly モバイルアプリ</0><1/>または <2>カメラアプリ</2>で QR コードをスキャンしてすぐにログイン"
+
+msgid "Connector"
+msgstr "コネクタ"
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "この Telegram リンクはこのブラウザからリクエストされたものではありません。Telegram を接続するには、Firefly からもう一度やり直してください。"
@@ -3364,6 +3369,9 @@ msgstr "決議済みを表示"
 msgid "Live market updates are reconnecting."
 msgstr "リアルタイム市場データを再接続しています。"
 
+msgid "Chat app"
+msgstr "チャットアプリ"
+
 msgid "Fewer social options"
 msgstr "ソーシャルの選択肢を減らす"
 
@@ -4215,6 +4223,9 @@ msgstr "投稿中..."
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "{0} でこのトランザクションに署名しますか？今はブロードキャストされませんが、署名を持つ人は後でブロードキャストできます。"
 
+msgid "API key"
+msgstr "API キー"
+
 msgid "Order update submitted."
 msgstr "注文の更新を送信しました。"
 
@@ -4464,6 +4475,9 @@ msgstr "米国現物 ETH ETF の資金フロー"
 
 msgid "Connecting…"
 msgstr "接続中…"
+
+msgid "Failed to load status."
+msgstr "ステータスを読み込めませんでした。"
 
 msgid "No GIFs found"
 msgstr "GIF が見つかりません"
@@ -6211,6 +6225,9 @@ msgstr "{0} に金額 0 のトランザクションを送信"
 msgid "{0} following"
 msgstr "{0} フォロー中"
 
+msgid "More actions for {displayName}"
+msgstr "{displayName} のその他の操作"
+
 msgid "Preferences"
 msgstr "環境設定"
 
@@ -6650,6 +6667,9 @@ msgstr "{3} で <0>@{0}</0>、<1>@{1}</1>、<2>@{2}</2> に返信中"
 
 msgid "What is driving its price lately?"
 msgstr "最近の価格の動きの要因は？"
+
+msgid "Not connected"
+msgstr "未接続"
 
 msgid "Follow Back"
 msgstr "フォローバック"
@@ -7448,6 +7468,9 @@ msgstr "サポートされていないチェーン"
 msgid "Redeem"
 msgstr "引き換える"
 
+msgid "View key"
+msgstr "キーを表示"
+
 msgid "Token unhidden."
 msgstr "トークンの非表示を解除しました。"
 
@@ -7543,6 +7566,9 @@ msgstr "大切に保管し、共有しないでください"
 
 msgid "If you enter it in another app, it can steal your funds and Farcaster account."
 msgstr "他のアプリに入力すると、資金や Farcaster アカウントが盗まれる可能性があります。"
+
+msgid "More actions for {label}"
+msgstr "{label} のその他の操作"
 
 msgid "If order A is filled, the attached order will be placed"
 msgstr "注文 A が約定すると、関連注文が発注されます"
@@ -8030,9 +8056,6 @@ msgstr "接続済みアカウントを再認証"
 
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "このアカウントの所有者が投稿を表示できるユーザーを制限しているため、この投稿を表示できません。"
-
-msgid "Disconnect {displayName}"
-msgstr "{displayName} の接続を解除"
 
 msgid "Continue"
 msgstr "続ける"

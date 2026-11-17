@@ -1096,10 +1096,6 @@ msgstr "保證金不足。"
 msgid "I understand"
 msgstr "我明白了"
 
-#. placeholder {0}: info.label
-msgid "Connect {0}"
-msgstr "連接 {0}"
-
 msgid "Overview"
 msgstr "總覽"
 
@@ -1876,6 +1872,9 @@ msgstr "<0>注意：</0> 如果你將紅包同時發布到多個社交平台，�
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "在 {sourceName} 上取消追蹤 @{0} 失敗。"
 
+msgid "Connect {label}"
+msgstr "連接 {label}"
+
 msgid "Or select an account from your<0>current wallet</0>"
 msgstr "或從您<0>當前錢包</0>中選擇賬戶"
 
@@ -1929,6 +1928,9 @@ msgstr "無法載入 Firefly AI"
 
 msgid "Coming soon"
 msgstr "即將推出"
+
+msgid "Failed to disconnect {label}"
+msgstr "中斷 {label} 失敗"
 
 msgid "Claim requirements"
 msgstr "領取條件"
@@ -2476,6 +2478,9 @@ msgstr "紅包類型"
 
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>or <2>Camera app</2> to sign in instantly"
 msgstr "使用 <0>Firefly 行動版應用</0><1/>或 <2>相機</2> 掃描二維碼以立即登入"
+
+msgid "Connector"
+msgstr "連接器"
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "此 Telegram 連結不是從目前的瀏覽器發起的。如需綁定 Telegram，請在 Firefly 中重新發起。"
@@ -3364,6 +3369,9 @@ msgstr "查看已結算"
 msgid "Live market updates are reconnecting."
 msgstr "即時行情更新正在重新連接。"
 
+msgid "Chat app"
+msgstr "聊天應用程式"
+
 msgid "Fewer social options"
 msgstr "收合社群登入方式"
 
@@ -4215,6 +4223,9 @@ msgstr "發布中..."
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "在 {0} 上簽署此交易？現在不會廣播，但持有該簽章的任何人之後都可以廣播。"
 
+msgid "API key"
+msgstr "API 金鑰"
+
 msgid "Order update submitted."
 msgstr "訂單更新已提交。"
 
@@ -4464,6 +4475,9 @@ msgstr "美國現貨 ETH ETF 資金流"
 
 msgid "Connecting…"
 msgstr "連線中…"
+
+msgid "Failed to load status."
+msgstr "載入狀態失敗。"
 
 msgid "No GIFs found"
 msgstr "未找到 GIF"
@@ -6211,6 +6225,9 @@ msgstr "向 {0} 傳送一筆金額為零的交易"
 msgid "{0} following"
 msgstr "{0} 追蹤中"
 
+msgid "More actions for {displayName}"
+msgstr "{displayName} 的更多操作"
+
 msgid "Preferences"
 msgstr "偏好設定"
 
@@ -6650,6 +6667,9 @@ msgstr "在 {3} 上回覆 <0>@{0}</0>、<1>@{1}</1> 及 <2>其他{2}人</2>"
 
 msgid "What is driving its price lately?"
 msgstr "最近是什麼在推動它的價格？"
+
+msgid "Not connected"
+msgstr "未連接"
 
 msgid "Follow Back"
 msgstr "回追"
@@ -7448,6 +7468,9 @@ msgstr "不支援的鏈"
 msgid "Redeem"
 msgstr "兌換"
 
+msgid "View key"
+msgstr "查看金鑰"
+
 msgid "Token unhidden."
 msgstr "已取消隱藏代幣。"
 
@@ -7543,6 +7566,9 @@ msgstr "請妥善保管，切勿分享"
 
 msgid "If you enter it in another app, it can steal your funds and Farcaster account."
 msgstr "如果您在其他應用程式中輸入助記詞，可能會導致您的資金和 Farcaster 帳戶被盜。"
+
+msgid "More actions for {label}"
+msgstr "{label} 的更多操作"
 
 msgid "If order A is filled, the attached order will be placed"
 msgstr "如果訂單 A 成交，將下達關聯訂單"
@@ -8030,9 +8056,6 @@ msgstr "重新授權已連結帳戶"
 
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "該帳戶的擁有者限制了可查看其貼文的使用者，因此你無法查看此貼文。"
-
-msgid "Disconnect {displayName}"
-msgstr "中斷 {displayName}"
 
 msgid "Continue"
 msgstr "繼續"

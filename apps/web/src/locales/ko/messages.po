@@ -1096,10 +1096,6 @@ msgstr "마진이 부족합니다."
 msgid "I understand"
 msgstr "이해했습니다"
 
-#. placeholder {0}: info.label
-msgid "Connect {0}"
-msgstr "{0} 연결"
-
 msgid "Overview"
 msgstr "개요"
 
@@ -1876,6 +1872,9 @@ msgstr "<0>참고:</0> 럭키 드롭을 여러 소셜 플랫폼에 교차 게시
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "{sourceName}에서 @{0} 팔로우 취소에 실패했습니다."
 
+msgid "Connect {label}"
+msgstr "{label} 연결"
+
 msgid "Or select an account from your<0>current wallet</0>"
 msgstr "또는 <0>현재 지갑</0>에서 계정을 선택하세요"
 
@@ -1929,6 +1928,9 @@ msgstr "Firefly AI를 불러올 수 없습니다"
 
 msgid "Coming soon"
 msgstr "곧 제공 예정"
+
+msgid "Failed to disconnect {label}"
+msgstr "{label} 연결 해제에 실패했습니다"
 
 msgid "Claim requirements"
 msgstr "수령 조건"
@@ -2476,6 +2478,9 @@ msgstr "드롭 유형"
 
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>or <2>Camera app</2> to sign in instantly"
 msgstr "<0>Firefly 모바일 앱</0><1/> 또는 <2>카메라 앱</2>으로 QR 코드를 스캔하여 즉시 로그인하세요"
+
+msgid "Connector"
+msgstr "커넥터"
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "이 Telegram 링크는 이 브라우저에서 요청한 것이 아닙니다. Telegram을 연결하려면 Firefly에서 다시 시작해 주세요."
@@ -3364,6 +3369,9 @@ msgstr "결산된 항목 보기"
 msgid "Live market updates are reconnecting."
 msgstr "실시간 시세 업데이트를 다시 연결하는 중입니다."
 
+msgid "Chat app"
+msgstr "채팅 앱"
+
 msgid "Fewer social options"
 msgstr "소셜 옵션 접기"
 
@@ -4215,6 +4223,9 @@ msgstr "게시 중..."
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "{0}에서 이 트랜잭션에 서명할까요? 지금은 브로드캐스트되지 않지만, 서명을 가진 누구나 나중에 브로드캐스트할 수 있습니다."
 
+msgid "API key"
+msgstr "API 키"
+
 msgid "Order update submitted."
 msgstr "주문 업데이트가 제출되었습니다."
 
@@ -4464,6 +4475,9 @@ msgstr "미국 현물 ETH ETF 자금 흐름"
 
 msgid "Connecting…"
 msgstr "연결 중…"
+
+msgid "Failed to load status."
+msgstr "상태를 불러오지 못했습니다."
 
 msgid "No GIFs found"
 msgstr "GIF를 찾을 수 없습니다"
@@ -6211,6 +6225,9 @@ msgstr "{0}에게 금액이 0인 트랜잭션 보내기"
 msgid "{0} following"
 msgstr "팔로잉 {0}"
 
+msgid "More actions for {displayName}"
+msgstr "{displayName} 추가 작업"
+
 msgid "Preferences"
 msgstr "환경설정"
 
@@ -6650,6 +6667,9 @@ msgstr "{3}에서 <0>@{0}</0>, <1>@{1}</1> 및 <2>@{2}</2>에게 답글 중"
 
 msgid "What is driving its price lately?"
 msgstr "최근 가격 변동의 원인은 무엇인가요?"
+
+msgid "Not connected"
+msgstr "연결되지 않음"
 
 msgid "Follow Back"
 msgstr "맞팔로우"
@@ -7448,6 +7468,9 @@ msgstr "지원하지 않는 체인"
 msgid "Redeem"
 msgstr "사용"
 
+msgid "View key"
+msgstr "키 보기"
+
 msgid "Token unhidden."
 msgstr "토큰 숨김이 해제되었습니다."
 
@@ -7543,6 +7566,9 @@ msgstr "안전하게 보관하고 공유하지 마세요"
 
 msgid "If you enter it in another app, it can steal your funds and Farcaster account."
 msgstr "다른 앱에 입력하면 자금과 Farcaster 계정이 도난당할 수 있습니다."
+
+msgid "More actions for {label}"
+msgstr "{label} 추가 작업"
 
 msgid "If order A is filled, the attached order will be placed"
 msgstr "주문 A가 체결되면 연결된 주문이 제출됩니다"
@@ -8030,9 +8056,6 @@ msgstr "연결된 계정 재인증"
 
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "이 계정 소유자가 게시물을 볼 수 있는 사용자를 제한하고 있어 이 게시물을 볼 수 없습니다."
-
-msgid "Disconnect {displayName}"
-msgstr "{displayName} 연결 해제"
 
 msgid "Continue"
 msgstr "계속"

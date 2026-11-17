@@ -1103,10 +1103,6 @@ msgstr "Margen insuficiente."
 msgid "I understand"
 msgstr "Entiendo"
 
-#. placeholder {0}: info.label
-msgid "Connect {0}"
-msgstr "Conectar {0}"
-
 msgid "Overview"
 msgstr "Resumen"
 
@@ -1886,6 +1882,9 @@ msgstr "<0>Nota:</0> Si publicas un Lucky Drop en varias plataformas sociales, q
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "No se pudo dejar de seguir a @{0} en {sourceName}."
 
+msgid "Connect {label}"
+msgstr "Conectar {label}"
+
 msgid "Or select an account from your<0>current wallet</0>"
 msgstr "O selecciona una cuenta de tu<0>billetera actual</0>"
 
@@ -1940,6 +1939,9 @@ msgstr "No se pudo cargar Firefly AI"
 
 msgid "Coming soon"
 msgstr "Próximamente"
+
+msgid "Failed to disconnect {label}"
+msgstr "No se pudo desconectar {label}"
 
 msgid "Claim requirements"
 msgstr "Requisitos de reclamación"
@@ -2488,6 +2490,9 @@ msgstr "Tipo de caída"
 
 msgid "Scan the QR code with the <0>Firefly mobile app</0><1/>or <2>Camera app</2> to sign in instantly"
 msgstr "Escanea el código QR con la <0>aplicación móvil Firefly</0><1/>o la <2>aplicación de la cámara</2> para iniciar sesión al instante"
+
+msgid "Connector"
+msgstr "Conector"
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "Este enlace de Telegram no se solicitó desde este navegador. Para conectar Telegram, vuelve a empezar desde Firefly."
@@ -3381,6 +3386,9 @@ msgstr "Ver resueltos"
 msgid "Live market updates are reconnecting."
 msgstr "Las actualizaciones del mercado en vivo se están reconectando."
 
+msgid "Chat app"
+msgstr "App de chat"
+
 msgid "Fewer social options"
 msgstr "Menos opciones sociales"
 
@@ -4240,6 +4248,9 @@ msgstr "Publicando..."
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquiera que tenga la firma podrá transmitirla más adelante."
 
+msgid "API key"
+msgstr "Clave API"
+
 msgid "Order update submitted."
 msgstr "Actualización de la orden enviada."
 
@@ -4490,6 +4501,9 @@ msgstr "Flujos de ETF spot de ETH en EE. UU."
 
 msgid "Connecting…"
 msgstr "Conectando…"
+
+msgid "Failed to load status."
+msgstr "No se pudo cargar el estado."
 
 msgid "No GIFs found"
 msgstr "No se encontraron GIF"
@@ -6250,6 +6264,9 @@ msgstr "Enviar una transacción de valor cero a {0}"
 msgid "{0} following"
 msgstr "{0} siguiendo"
 
+msgid "More actions for {displayName}"
+msgstr "Más acciones para {displayName}"
+
 msgid "Preferences"
 msgstr "Preferencias"
 
@@ -6690,6 +6707,9 @@ msgstr "Respondiendo a <0>@{0}</0>, <1>@{1}</1> y <2>@{2}</2> en {3}"
 
 msgid "What is driving its price lately?"
 msgstr "¿Qué está impulsando su precio últimamente?"
+
+msgid "Not connected"
+msgstr "No conectado"
 
 msgid "Follow Back"
 msgstr "Seguir de vuelta"
@@ -7490,6 +7510,9 @@ msgstr "Cadena no compatible"
 msgid "Redeem"
 msgstr "Canjear"
 
+msgid "View key"
+msgstr "Ver clave"
+
 msgid "Token unhidden."
 msgstr "Token visible de nuevo."
 
@@ -7585,6 +7608,9 @@ msgstr "Manténlo seguro y no lo compartas"
 
 msgid "If you enter it in another app, it can steal your funds and Farcaster account."
 msgstr "Si lo introduces en otra app, puede robar tus fondos y tu cuenta de Farcaster."
+
+msgid "More actions for {label}"
+msgstr "Más acciones para {label}"
 
 msgid "If order A is filled, the attached order will be placed"
 msgstr "Si se ejecuta la orden A, se colocará la orden asociada"
@@ -8075,9 +8101,6 @@ msgstr "Reautorizar cuenta conectada"
 
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "No puedes ver esta publicación porque el propietario de la cuenta limita quién puede ver sus publicaciones."
-
-msgid "Disconnect {displayName}"
-msgstr "Desconectar {displayName}"
 
 msgid "Continue"
 msgstr "Continuar"
