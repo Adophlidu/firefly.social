@@ -106,6 +106,41 @@ describe('parsePolymarketEvent', () => {
         ]);
     });
 
+    it('drops settled sub-markets while others still trade', () => {
+        const raw = {
+            data: {
+                title: 'What price will Bitcoin hit in 2026?',
+                markets: [
+                    { groupItemTitle: '↑ 85,000', active: true, closed: true, outcomePrices: '["1","0"]' },
+                    { groupItemTitle: '↑ 80,000', active: true, closed: true, outcomePrices: '["1","0"]' },
+                    { groupItemTitle: '↓ 60,000', active: true, closed: false, outcomePrices: '["0.595","0.405"]' },
+                    { groupItemTitle: '↓ 55,000', active: true, closed: false, outcomePrices: '["0.285","0.715"]' },
+                ],
+            },
+        };
+        expect(parsePolymarketEvent(raw, 'what-price-will-bitcoin-hit-before-2027', true, SITE)?.outcomes).toEqual([
+            { label: '↓ 60,000', percent: 59.5 },
+            { label: '↓ 55,000', percent: 28.5 },
+        ]);
+    });
+
+    it('keeps the settled sub-markets of an event that has fully resolved', () => {
+        const raw = {
+            data: {
+                title: 'Who won?',
+                closed: true,
+                markets: [
+                    { groupItemTitle: 'A', active: true, closed: true, outcomePrices: '["1","0"]' },
+                    { groupItemTitle: 'B', active: true, closed: true, outcomePrices: '["0","1"]' },
+                ],
+            },
+        };
+        expect(parsePolymarketEvent(raw, 'who-won', true, SITE)?.outcomes).toEqual([
+            { label: 'A', percent: 100 },
+            { label: 'B', percent: 0 },
+        ]);
+    });
+
     it('returns null for an error body or a missing title', () => {
         expect(parsePolymarketEvent({ error: 'not found' }, 'x', false, SITE)).toBeNull();
         expect(parsePolymarketEvent({ data: { markets: [] } }, 'x', false, SITE)).toBeNull();

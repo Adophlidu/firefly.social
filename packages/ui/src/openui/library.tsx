@@ -148,6 +148,8 @@ const Row = defineComponent({
         <Container
             className={cn(
                 'flex w-full flex-row flex-wrap gap-x-6 gap-y-3 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:basis-40',
+                // A card is unreadable at the width a number is fine at: on a phone two cards stack instead.
+                '[&>*:has([data-openui-card])]:basis-64 [&>[data-openui-card]]:basis-64',
                 lookup(ITEMS_ALIGN, props.align, 'start'),
             )}
         >

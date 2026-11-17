@@ -121,8 +121,11 @@ export function parsePolymarketEvent(
     if (markets.length > 1) {
         // Placeholder sub-markets (`active: false`) carry an empty-book midpoint, not a real price.
         const tradable = markets.filter((market) => market.active !== false);
+        const live = tradable.length ? tradable : markets;
+        // A settled sub-market stays at 100% or 0%: while others still trade, the settled ones would fill the card.
+        const open = live.filter((market) => market.closed !== true);
         // A candidate field: one row per sub-market, using its "Yes" price.
-        outcomes = (tradable.length ? tradable : markets).map((market) => {
+        outcomes = (open.length ? open : live).map((market) => {
             const prices = parseJsonArray(market.outcomePrices);
             return {
                 label: toStr(market.groupItemTitle) || toStr(market.question),

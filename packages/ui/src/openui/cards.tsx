@@ -104,12 +104,12 @@ function OpenUiCard({ tool, props }: { tool: CardSchema; props: Record<string, u
     // While the program streams, an argument can be half-written: `TokenCard("ethere`
     // would mount the card and fetch a token that does not exist, once per chunk.
     // The markdown format also holds a card back until its comment has closed.
-    if (streaming) return <div className="bg-bg h-24 w-full max-w-md animate-pulse rounded-2xl" />;
+    if (streaming) return <div data-openui-card className="bg-bg h-24 w-full max-w-md animate-pulse rounded-2xl" />;
     if (budget && !budget.has(openUiCardKey(tool.name, payload))) return null;
 
     return (
         // A parent that centres its children would shrink a card to its content; this keeps its usual width.
-        <div className="w-full min-w-0 max-w-md">
+        <div data-openui-card className="w-full min-w-0 max-w-md">
             <ClientToolCard name={tool.name} payload={payload} />
         </div>
     );
