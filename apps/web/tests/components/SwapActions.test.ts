@@ -65,37 +65,37 @@ afterEach(() => {
 });
 
 describe('SwapActions', () => {
-    test('labels the action as Trade and reverses same-chain sell parameters', () => {
+    test('labels the action as Trade and mirrors same-chain sell parameters', () => {
         const swapProps = renderActions({ ...baseActivity, type: 'sell' });
 
         expect(screen.getByRole('button', { name: 'Trade' })).toBeTruthy();
         expect(swapProps).toMatchObject({
             chainId: 1,
-            fromToken: '0xto',
+            fromToken: '0xfrom',
             toChainId: 1,
-            toToken: '0xfrom',
+            toToken: '0xto',
         });
     });
 
-    test('falls back to the source chain when reversing a sell without to_chain_id', () => {
+    test('omits the destination chain for a sell without to_chain_id', () => {
         const swapProps = renderActions({ ...baseActivity, to_chain_id: undefined, type: 'sell' });
 
         expect(swapProps).toMatchObject({
             chainId: 1,
-            fromToken: '0xto',
-            toChainId: 1,
-            toToken: '0xfrom',
+            fromToken: '0xfrom',
+            toChainId: undefined,
+            toToken: '0xto',
         });
     });
 
-    test('reverses the source and destination chains with sell parameters', () => {
+    test('mirrors the sell pair across chains', () => {
         const swapProps = renderActions({ ...baseActivity, to_chain_id: 137, type: 'sell' });
 
         expect(swapProps).toMatchObject({
-            chainId: 137,
-            fromToken: '0xto',
-            toChainId: 1,
-            toToken: '0xfrom',
+            chainId: 1,
+            fromToken: '0xfrom',
+            toChainId: 137,
+            toToken: '0xto',
         });
     });
 
@@ -110,7 +110,7 @@ describe('SwapActions', () => {
         });
     });
 
-    test('preserves legacy parameters when a sell response has no target token', () => {
+    test('preserves parameters when a sell response has no target token', () => {
         const swapProps = renderActions({ ...baseActivity, target_token: null, type: 'sell' });
 
         expect(swapProps).toMatchObject({

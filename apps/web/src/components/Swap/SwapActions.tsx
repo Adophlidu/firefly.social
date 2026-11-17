@@ -59,8 +59,6 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
     const swapQueryKey = isIntent
         ? ['swap-intent', activity.hash, activity.chain_id]
         : ['swap', activity.hash, activity.chain_id];
-    const shouldReverseSwap = !activity.is_cross_chain && activity.type === 'sell' && !!activity.target_token;
-    const destinationChainId = activity.to_chain_id ?? activity.chain_id;
 
     // The caller already loaded this activity and passes it down, so only subscribe to the cache
     // that the like/repost handlers write into — refetching here would duplicate that request.
@@ -127,10 +125,12 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
                         className="!ml-0 flex items-center !rounded-lg bg-transparent !p-0"
                         swapProps={{
                             entry: SwapAccessPath.CopyTrade,
-                            chainId: shouldReverseSwap ? destinationChainId : activity.chain_id,
-                            fromToken: shouldReverseSwap ? activity.to_token?.address : activity.from_token?.address,
-                            toToken: shouldReverseSwap ? activity.from_token?.address : activity.to_token?.address,
-                            toChainId: shouldReverseSwap ? activity.chain_id : activity.to_chain_id,
+                            // Mirror the recorded trade, sells included: from_token is
+                            // the token the trader paid, so it stays on the pay side.
+                            chainId: activity.chain_id,
+                            fromToken: activity.from_token?.address,
+                            toToken: activity.to_token?.address,
+                            toChainId: activity.to_chain_id,
                             // The copied swap: uploaded with the copy so the backend
                             // can attribute it to this source tx and its owner.
                             copyHash: activity.hash,
