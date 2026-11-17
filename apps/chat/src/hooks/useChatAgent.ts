@@ -1,3 +1,4 @@
+import { CHAT_RESPONSE_FORMAT_HEADER, readChatPreferences } from '@dimensiondev/utils/chatPreferences';
 import { useLingui } from '@lingui/react/macro';
 import type { EveMessageData } from 'eve/client';
 import { useEveAgent, type UseEveAgentHelpers } from 'eve/react';
@@ -47,6 +48,17 @@ interface ChatAgent extends TurnState {
 }
 
 /**
+ * Sent only for the OpenUI format, read per request so the setting applies
+ * from the next turn. Markdown is the agent's default and needs no header:
+ * a custom header has to be in the agent's CORS allowlist, so sending one an
+ * older agent build does not know would fail the preflight of every message.
+ */
+function responseFormatHeaders(): Record<string, string> {
+    const format = readChatPreferences().responseFormat;
+    return format === 'markdown' ? {} : { [CHAT_RESPONSE_FORMAT_HEADER]: format };
+}
+
+/**
  * The eve agent for this mount, hydrated from `initialData`, plus what the
  * composer and the thread make of its state.
  */
@@ -74,6 +86,7 @@ export function useChatAgent({
         async () => ({
             ...(await getAuthHeaders()),
             'x-firefly-model': selectedModelIdRef.current,
+            ...responseFormatHeaders(),
             ...(isIncognito ? { [PRIVATE_SESSION_HEADER]: '1' } : {}),
         }),
         [isIncognito],

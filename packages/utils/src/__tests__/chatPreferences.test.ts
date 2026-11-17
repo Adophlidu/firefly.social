@@ -25,6 +25,12 @@ function createMemoryStorage(): Storage {
 }
 
 describe('parseChatPreferences', () => {
+    it('keeps markdown as the reply format unless a known one is stored', () => {
+        expect(parseChatPreferences(null).responseFormat).toBe('markdown');
+        expect(parseChatPreferences(JSON.stringify({ responseFormat: 'openui' })).responseFormat).toBe('openui');
+        expect(parseChatPreferences(JSON.stringify({ responseFormat: 'html' })).responseFormat).toBe('markdown');
+    });
+
     it('returns the defaults for a missing or non-JSON value', () => {
         expect(parseChatPreferences(null)).toEqual(DEFAULT_CHAT_PREFERENCES);
         expect(parseChatPreferences('not json')).toEqual(DEFAULT_CHAT_PREFERENCES);

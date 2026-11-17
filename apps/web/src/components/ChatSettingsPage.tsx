@@ -23,6 +23,7 @@ import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Switch } from '@dimensiondev/ui/Switch';
 import {
     type ChatActivityDisplay,
+    type ChatResponseFormat,
     type ChatToolCallDisplay,
     writeChatPreferences,
 } from '@dimensiondev/utils/chatPreferences';
@@ -219,6 +220,28 @@ const GeneralSettings = memo(function GeneralSettings() {
                         />
                     </ChatSettingsRow>
                 ) : null}
+                <ChatSettingsRow
+                    label={<Trans>Reply format</Trans>}
+                    description={<Trans>How replies are laid out. Applies from your next message.</Trans>}
+                >
+                    <SettingsSelect<ChatResponseFormat>
+                        label={t`Reply format`}
+                        value={preferences.responseFormat}
+                        options={[
+                            {
+                                value: 'markdown',
+                                label: <Trans>Markdown</Trans>,
+                                description: <Trans>Text with cards</Trans>,
+                            },
+                            {
+                                value: 'openui',
+                                label: <Trans>OpenUI</Trans>,
+                                description: <Trans>Text with cards and layout blocks the assistant arranges</Trans>,
+                            },
+                        ]}
+                        onChange={(responseFormat) => writeChatPreferences({ responseFormat })}
+                    />
+                </ChatSettingsRow>
                 <ChatSettingsRow
                     label={<Trans>Follow-up suggestions</Trans>}
                     description={<Trans>Suggest what to ask next under each reply.</Trans>}

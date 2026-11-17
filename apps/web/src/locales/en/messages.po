@@ -3567,6 +3567,9 @@ msgstr "Chains"
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "Your browser does not support the Firefly Bridge."
 
+msgid "OpenUI"
+msgstr "OpenUI"
+
 msgid "Strategy"
 msgstr "Strategy"
 
@@ -6655,6 +6658,9 @@ msgstr "Most Kills"
 msgid "Volume Traded"
 msgstr "Volume Traded"
 
+msgid "How replies are laid out. Applies from your next message."
+msgstr "How replies are laid out. Applies from your next message."
+
 msgid "Clear all requirements"
 msgstr "Clear all requirements"
 
@@ -6970,6 +6976,9 @@ msgstr "Biggest Win"
 
 msgid "Cancel Recast"
 msgstr "Cancel Recast"
+
+msgid "Text with cards and layout blocks the assistant arranges"
+msgstr "Text with cards and layout blocks the assistant arranges"
 
 msgid "Remove Truth Social"
 msgstr "Remove Truth Social"
@@ -7396,6 +7405,9 @@ msgstr "Adult content"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 
+msgid "Text with cards"
+msgstr "Text with cards"
+
 msgid "Predictions"
 msgstr "Predictions"
 
@@ -7677,6 +7689,9 @@ msgstr "Cybercrime found."
 
 msgid "Games"
 msgstr "Games"
+
+msgid "Reply format"
+msgstr "Reply format"
 
 #. placeholder {0}: channel.name
 msgid "Failed to add #{0} on {sourceName}"

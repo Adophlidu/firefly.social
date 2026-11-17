@@ -16,10 +16,12 @@
         "./schemas/social-post.json": "./schemas/social-post.json",
         "./schemas/social-profile.json": "./schemas/social-profile.json",
         "./schemas/social-channel.json": "./schemas/social-channel.json",
-        "./schemas/perps-card.json": "./schemas/perps-card.json"
+        "./schemas/perps-card.json": "./schemas/perps-card.json",
+        "./openui/spec.json": "./openui/spec.json"
     },
     "files": [
         "schemas/*.json",
+        "openui/*.json",
         "README.md",
         "SKILL.md"
     ],

@@ -17,6 +17,8 @@ patches/
 
 # Ignore codegen
 *.gen.ts
+# Generated from packages/ui/src/openui/library.tsx and copied byte-for-byte to the agent repo.
+packages/ai-client-tools/openui/spec.json
 
 # Ignore agents
 .claude

@@ -3550,6 +3550,9 @@ msgstr "체인"
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "브라우저가 Firefly Bridge를 지원하지 않습니다."
 
+msgid "OpenUI"
+msgstr "OpenUI"
+
 msgid "Strategy"
 msgstr "전략"
 
@@ -6616,6 +6619,9 @@ msgstr "최다 킬"
 msgid "Volume Traded"
 msgstr "거래량"
 
+msgid "How replies are laid out. Applies from your next message."
+msgstr "답변이 표시되는 방식입니다. 다음 메시지부터 적용됩니다."
+
 msgid "Clear all requirements"
 msgstr "모든 요구 사항 지우기"
 
@@ -6930,6 +6936,9 @@ msgstr "최대 수익"
 
 msgid "Cancel Recast"
 msgstr "리포스트 취소"
+
+msgid "Text with cards and layout blocks the assistant arranges"
+msgstr "텍스트와 함께 어시스턴트가 배치하는 카드 및 레이아웃 블록"
 
 msgid "Remove Truth Social"
 msgstr "Truth Social 제거"
@@ -7355,6 +7364,9 @@ msgstr "성인 콘텐츠"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "비밀번호를 {remainTryTimes}번 더 잘못 입력하면 암호화된 로그인 세션이 모두 삭제됩니다."
 
+msgid "Text with cards"
+msgstr "텍스트와 카드"
+
 msgid "Predictions"
 msgstr "예측"
 
@@ -7635,6 +7647,9 @@ msgstr "사이버 범죄가 발견되었습니다."
 
 msgid "Games"
 msgstr "게임"
+
+msgid "Reply format"
+msgstr "답변 형식"
 
 #. placeholder {0}: channel.name
 msgid "Failed to add #{0} on {sourceName}"

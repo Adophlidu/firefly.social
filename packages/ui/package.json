@@ -120,6 +120,10 @@
             "types": "./src/articleCardFetch.ts",
             "import": "./src/articleCardFetch.ts"
         },
+        "./openui/splitOpenUiBlocks": {
+            "types": "./src/openui/splitOpenUiBlocks.ts",
+            "import": "./src/openui/splitOpenUiBlocks.ts"
+        },
         "./markdownLinkView": {
             "types": "./src/markdownLinkView.ts",
             "import": "./src/markdownLinkView.ts"
@@ -236,6 +240,7 @@
         "@headlessui/react": "^2.2.10",
         "@lingui/core": "^6.9.1",
         "@lingui/react": "^6.9.1",
+        "@openuidev/react-lang": "^1.1.0",
         "@tippyjs/react": "^4.2.6",
         "date-fns": "^2.30.0",
         "dayjs": "^1.11.23",
@@ -258,7 +263,8 @@
         "rehype-highlight": "^7.0.2",
         "remark-gfm": "^4.0.1",
         "remark-parse": "^11.0.0",
-        "unified": "^11.0.5"
+        "unified": "^11.0.5",
+        "zod": "^4.6.7"
     },
     "devDependencies": {
         "@types/lodash-es": "^4.17.12",

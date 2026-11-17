@@ -3568,6 +3568,9 @@ msgstr "Cadenas"
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "Su navegador no es compatible con Firefly Bridge."
 
+msgid "OpenUI"
+msgstr "OpenUI"
+
 msgid "Strategy"
 msgstr "Estrategia"
 
@@ -6656,6 +6659,9 @@ msgstr "Más muertes"
 msgid "Volume Traded"
 msgstr "Volumen Negociado"
 
+msgid "How replies are laid out. Applies from your next message."
+msgstr "Cómo se presentan las respuestas. Se aplica a partir de tu próximo mensaje."
+
 msgid "Clear all requirements"
 msgstr "Borrar todos los requisitos"
 
@@ -6971,6 +6977,9 @@ msgstr "Mayor ganancia"
 
 msgid "Cancel Recast"
 msgstr "Cancelar republicación"
+
+msgid "Text with cards and layout blocks the assistant arranges"
+msgstr "Texto con tarjetas y bloques de diseño que organiza el asistente"
 
 msgid "Remove Truth Social"
 msgstr "Eliminar Truth Social"
@@ -7397,6 +7406,9 @@ msgstr "Contenido para adultos"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "{remainTryTimes} intentos de contraseña incorrectos más eliminarán todas tus sesiones de inicio de sesión cifradas."
 
+msgid "Text with cards"
+msgstr "Texto con tarjetas"
+
 msgid "Predictions"
 msgstr "Predicciones"
 
@@ -7678,6 +7690,9 @@ msgstr "Ciberdelito detectado."
 
 msgid "Games"
 msgstr "Juegos"
+
+msgid "Reply format"
+msgstr "Formato de respuesta"
 
 #. placeholder {0}: channel.name
 msgid "Failed to add #{0} on {sourceName}"

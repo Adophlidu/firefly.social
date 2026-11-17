@@ -18,6 +18,27 @@ describe('extractAssistantSummary', () => {
         expect(extractAssistantSummary(message, 'en')).toBe('Hello there. How can I help?');
     });
 
+    it('leaves an OpenUI program out and keeps the prose around it', () => {
+        const message = assistant([
+            {
+                type: 'text',
+                text: [
+                    'From today:',
+                    '',
+                    '```openui-lang',
+                    'root = Box([t, c], "center")',
+                    't = Title("78 天", "2xl")',
+                    'c = Caption("约 2 个月 17 天")',
+                    '```',
+                    '',
+                    'That is the countdown.',
+                ].join('\n'),
+            },
+        ]);
+
+        expect(extractAssistantSummary(message, 'en')).toBe('From today: That is the countdown.');
+    });
+
     it('strips markdown so toast previews stay plain text', () => {
         const message = assistant([
             {

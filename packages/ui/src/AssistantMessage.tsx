@@ -15,6 +15,8 @@ import { MarketChartCard } from '#/MarketChartCard.js';
 import { MessageActions, type MessageFeedback } from '#/MessageActions.js';
 import { collectMessageSources, type MessageSource } from '#/messageSources.js';
 import { isMinimalVisiblePart } from '#/minimalActivity.js';
+import { OpenUiReply } from '#/openui/OpenUiReply.js';
+import { isOpenUiReply, openUiCallsComponent, stripOpenUiBlocks } from '#/openui/splitOpenUiBlocks.js';
 import { previousFileContent, writeTargetPath } from '#/parseFileWrite.js';
 import { ReasoningMarkdown } from '#/ReasoningMarkdown.js';
 import { isQuestionInputPart } from '#/resolveInputAnswer.js';
@@ -143,6 +145,15 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
 }
 
 /**
+ * A reply names its own format: one that carries an OpenUI program is rendered
+ * by the OpenUI pipeline, anything else by the markdown one. Reading it off the
+ * text keeps old threads right after the user switches the format setting.
+ */
+function ReplyBody(props: MarkdownProps) {
+    return isOpenUiReply(props.children, props.streaming) ? <OpenUiReply {...props} /> : <Markdown {...props} />;
+}
+
+/**
  * Renders one assistant turn as a collapsed activity timeline: reasoning and
  * tool calls stay in stream order, consecutive calls of the same kind fold
  * into Explore / Think / Edit rows. Worked wraps a closed mixed run. Under
@@ -197,14 +208,16 @@ export const AssistantMessage = memo(function AssistantMessage({
     // Minimal hides the tool calls, not what they produced: previews, saved files and charts still show.
     const cardParts = hideActivityChrome ? displayMessage.parts : message.parts;
     const citationTurns = useMemo(() => citationTurnsFromParts(displayMessage.parts), [displayMessage.parts]);
-    const copyText = stripFireflyUiComments(
-        rewriteSearchCitations(
-            displayMessage.parts
-                .filter((part) => part.type === 'text')
-                .map((part) => part.text)
-                .join('\n\n'),
-            citationTurns,
-        ).text,
+    const copyText = stripOpenUiBlocks(
+        stripFireflyUiComments(
+            rewriteSearchCitations(
+                displayMessage.parts
+                    .filter((part) => part.type === 'text')
+                    .map((part) => part.text)
+                    .join('\n\n'),
+                citationTurns,
+            ).text,
+        ),
     );
     // Raw parts, not displayMessage: shared views drop the search calls that resolve citations.
     const sources = useMemo(
@@ -215,9 +228,12 @@ export const AssistantMessage = memo(function AssistantMessage({
     const hasQuestion = displayMessage.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
     const timeline = useMemo(() => buildTurnTimeline(displayMessage, { events }), [displayMessage, events]);
     const fileThread = thread ?? [displayMessage];
-    const sandboxPreviewCard = partsHaveClientTool(cardParts, '@firefly/sandbox-preview')
-        ? undefined
-        : renderPreviewCard?.(cardParts);
+    const sandboxPreviewInline =
+        partsHaveClientTool(cardParts, '@firefly/sandbox-preview') ||
+        cardParts.some(
+            (part) => part.type === 'text' && !!part.text && openUiCallsComponent(part.text, 'SandboxPreview'),
+        );
+    const sandboxPreviewCard = sandboxPreviewInline ? undefined : renderPreviewCard?.(cardParts);
     const fileCards = renderFileCards?.(cardParts);
     const marketCharts = useMemo(() => collectMarketCharts(cardParts), [cardParts]);
     const previewCard =
@@ -247,7 +263,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                 // `data-assistant-reply` marks the reply text, the only part a host may quote.
                 return part.text ? (
                     <div key={index} data-assistant-reply="">
-                        <Markdown
+                        <ReplyBody
                             streaming={part.state === 'streaming'}
                             LinkComponent={LinkComponent}
                             citationTurns={citationTurns}
@@ -255,7 +271,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                             fireflyLinks
                         >
                             {part.text}
-                        </Markdown>
+                        </ReplyBody>
                     </div>
                 ) : null;
             case 'dynamic-tool':
@@ -406,6 +422,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             flushLive();
             rendered.push(renderNode(node, nodeIndex));
         }
+
         flushLive();
         return rendered;
     };

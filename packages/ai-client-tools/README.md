@@ -39,3 +39,15 @@ Exception: `social-post`, `social-profile` and `social-channel` cannot self-hydr
 | `schemas/social-profile.json`    | `@firefly/social-profile`    | `social_profile_lookup`     |
 | `schemas/social-channel.json`    | `@firefly/social-channel`    | `channel_lookup`            |
 | `schemas/perps-card.json`        | `@firefly/perps-card`        | `perps_markets_lookup`      |
+
+## OpenUI spec
+
+`openui/spec.json` describes the same cards, plus the layout nodes, as OpenUI components. The chat's second reply format (`responseFormat: 'openui'` in the chat preferences) has the agent write OpenUI programs in ` ```openui-lang ` fences instead of `firefly-ui` comments, and the agent backend builds that format's system prompt from this file.
+
+It is generated from the React library in `packages/ui/src/openui/library.tsx`; do not edit it by hand. After changing a component there, or a schema here, regenerate it and copy it to the agent repo's `vendor/openui/spec.json`:
+
+```bash
+UPDATE_OPENUI_SPEC=1 pnpm --filter @dimensiondev/ui exec vitest run tests/openUiSpec.test.ts
+```
+
+The same test fails in CI when the file is stale.

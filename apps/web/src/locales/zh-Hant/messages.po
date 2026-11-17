@@ -3550,6 +3550,9 @@ msgstr "鏈"
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "您的瀏覽器不支援 Firefly Bridge。"
 
+msgid "OpenUI"
+msgstr "OpenUI"
+
 msgid "Strategy"
 msgstr "策略"
 
@@ -6616,6 +6619,9 @@ msgstr "最多擊殺"
 msgid "Volume Traded"
 msgstr "成交量"
 
+msgid "How replies are laid out. Applies from your next message."
+msgstr "回覆的排版方式，從你的下一則訊息開始生效。"
+
 msgid "Clear all requirements"
 msgstr "清除所有條件"
 
@@ -6930,6 +6936,9 @@ msgstr "最大盈利"
 
 msgid "Cancel Recast"
 msgstr "取消轉發"
+
+msgid "Text with cards and layout blocks the assistant arranges"
+msgstr "文字加上由助理編排的卡片和版式區塊"
 
 msgid "Remove Truth Social"
 msgstr "移除 Truth Social"
@@ -7355,6 +7364,9 @@ msgstr "成人內容"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "剩餘{remainTryTimes}次嘗試機會，失敗將觸發安全重置。"
 
+msgid "Text with cards"
+msgstr "文字加卡片"
+
 msgid "Predictions"
 msgstr "預測"
 
@@ -7635,6 +7647,9 @@ msgstr "發現网络犯罪。"
 
 msgid "Games"
 msgstr "比賽"
+
+msgid "Reply format"
+msgstr "回覆格式"
 
 #. placeholder {0}: channel.name
 msgid "Failed to add #{0} on {sourceName}"

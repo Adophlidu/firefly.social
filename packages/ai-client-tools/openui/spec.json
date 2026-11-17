@@ -1,0 +1,850 @@
+{
+    "root": "Box",
+    "components": {
+        "Box": {
+            "signature": "Box(children: (Title | Text | Caption | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "description": "The root of every block. Stacks its children vertically; `align` places them on the horizontal axis."
+        },
+        "Row": {
+            "signature": "Row(children: (Title | Text | Caption | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values or cards."
+        },
+        "Col": {
+            "signature": "Col(children: (Title | Text | Caption | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview)[], align?: \"start\" | \"center\" | \"end\")",
+            "description": "Stacks its children vertically inside a Row: one column of a side-by-side comparison."
+        },
+        "Title": {
+            "signature": "Title(value: string, size?: \"md\" | \"lg\" | \"xl\" | \"2xl\", weight?: \"normal\" | \"medium\" | \"semibold\", textAlign?: \"start\" | \"center\" | \"end\")",
+            "description": "The headline of a block: the one number or short phrase that answers the question. Keep it under 20 characters."
+        },
+        "Text": {
+            "signature": "Text(value: string, weight?: \"normal\" | \"medium\" | \"semibold\", color?: \"primary\" | \"secondary\", textAlign?: \"start\" | \"center\" | \"end\")",
+            "description": "One line of body text inside a block, such as a label next to a value. Plain text, no markdown."
+        },
+        "Caption": {
+            "signature": "Caption(value: string, textAlign?: \"start\" | \"center\" | \"end\")",
+            "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text."
+        },
+        "TokenCard": {
+            "signature": "TokenCard(coingecko_id?: string, chain_id?: number, address?: string, symbol?: string)",
+            "description": "Token stat card: logo, name, price, 24h change, market cap, volume."
+        },
+        "PriceChart": {
+            "signature": "PriceChart(ticker: string, id: string, title?: string, range?: \"24h\" | \"7d\" | \"30d\")",
+            "description": "Token price figure: price, change and a sparkline over the chosen range."
+        },
+        "PerpsCard": {
+            "signature": "PerpsCard(coin: string)",
+            "description": "Perpetual market card: price, funding, open interest."
+        },
+        "PredictionEvent": {
+            "signature": "PredictionEvent(platform: \"polymarket\" | \"opinion\", id: string, multi?: boolean)",
+            "description": "Prediction market event card: question, outcomes and odds."
+        },
+        "PredictionTrader": {
+            "signature": "PredictionTrader(platform: \"polymarket\" | \"opinion\", address: string)",
+            "description": "Prediction market trader card: profit, volume, rank."
+        },
+        "ArticleCard": {
+            "signature": "ArticleCard(id: string)",
+            "description": "Article card: title, author, cover and excerpt."
+        },
+        "WalletCard": {
+            "signature": "WalletCard(address: string)",
+            "description": "Wallet card: address, identity and portfolio value."
+        },
+        "TransactionCard": {
+            "signature": "TransactionCard(chain_id: number, hash: string)",
+            "description": "Swap transaction card: tokens, amounts and status."
+        },
+        "SocialPost": {
+            "signature": "SocialPost(source: \"farcaster\" | \"lens\" | \"twitter\" | \"bsky\", id: string, author: {displayName: string, handle: string, avatar?: string}, text?: string, media?: {url: string, kind: \"image\" | \"video\"}[], createdAt?: number, stats?: {replies?: number, reposts?: number, likes?: number})",
+            "description": "Social post card: author, text excerpt, first image, time and engagement."
+        },
+        "SocialProfile": {
+            "signature": "SocialProfile(source: \"farcaster\" | \"lens\" | \"twitter\" | \"bsky\", handle: string, displayName: string, id?: string, avatar?: string, bio?: string, followerCount?: number, followingCount?: number, verified?: boolean)",
+            "description": "Social profile card: avatar, name, handle, bio and follower counts."
+        },
+        "SocialChannel": {
+            "signature": "SocialChannel(source: \"farcaster\" | \"lens\" | \"twitter\" | \"bsky\", id: string, name: string, image?: string, description?: string, followerCount?: number)",
+            "description": "Social channel or group card: icon, name, description and follower count."
+        },
+        "SandboxPreview": {
+            "signature": "SandboxPreview(url: string, kind: \"html\" | \"pdf\" | \"markdown\" | \"external\", title?: string)",
+            "description": "Preview card for a page or file published from the sandbox."
+        }
+    },
+    "componentGroups": [
+        {
+            "name": "Layout",
+            "components": [
+                "Box",
+                "Row",
+                "Col",
+                "Title",
+                "Text",
+                "Caption"
+            ]
+        },
+        {
+            "name": "Cards",
+            "components": [
+                "TokenCard",
+                "PriceChart",
+                "PerpsCard",
+                "PredictionEvent",
+                "PredictionTrader",
+                "ArticleCard",
+                "WalletCard",
+                "TransactionCard",
+                "SocialPost",
+                "SocialProfile",
+                "SocialChannel",
+                "SandboxPreview"
+            ],
+            "notes": [
+                "Pass only the arguments listed, each copied from a tool result."
+            ]
+        }
+    ],
+    "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+            "Box": {
+                "$ref": "#/$defs/Box"
+            },
+            "Row": {
+                "$ref": "#/$defs/Row"
+            },
+            "Col": {
+                "$ref": "#/$defs/Col"
+            },
+            "Title": {
+                "$ref": "#/$defs/Title"
+            },
+            "Text": {
+                "$ref": "#/$defs/Text"
+            },
+            "Caption": {
+                "$ref": "#/$defs/Caption"
+            },
+            "TokenCard": {
+                "$ref": "#/$defs/TokenCard"
+            },
+            "PriceChart": {
+                "$ref": "#/$defs/PriceChart"
+            },
+            "PerpsCard": {
+                "$ref": "#/$defs/PerpsCard"
+            },
+            "PredictionEvent": {
+                "$ref": "#/$defs/PredictionEvent"
+            },
+            "PredictionTrader": {
+                "$ref": "#/$defs/PredictionTrader"
+            },
+            "ArticleCard": {
+                "$ref": "#/$defs/ArticleCard"
+            },
+            "WalletCard": {
+                "$ref": "#/$defs/WalletCard"
+            },
+            "TransactionCard": {
+                "$ref": "#/$defs/TransactionCard"
+            },
+            "SocialPost": {
+                "$ref": "#/$defs/SocialPost"
+            },
+            "SocialProfile": {
+                "$ref": "#/$defs/SocialProfile"
+            },
+            "SocialChannel": {
+                "$ref": "#/$defs/SocialChannel"
+            },
+            "SandboxPreview": {
+                "$ref": "#/$defs/SandboxPreview"
+            }
+        },
+        "required": [
+            "Box",
+            "Row",
+            "Col",
+            "Title",
+            "Text",
+            "Caption",
+            "TokenCard",
+            "PriceChart",
+            "PerpsCard",
+            "PredictionEvent",
+            "PredictionTrader",
+            "ArticleCard",
+            "WalletCard",
+            "TransactionCard",
+            "SocialPost",
+            "SocialProfile",
+            "SocialChannel",
+            "SandboxPreview"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+            "Box": {
+                "type": "object",
+                "properties": {
+                    "children": {
+                        "type": "array",
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/Title"
+                                },
+                                {
+                                    "$ref": "#/$defs/Text"
+                                },
+                                {
+                                    "$ref": "#/$defs/Caption"
+                                },
+                                {
+                                    "$ref": "#/$defs/TokenCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/PriceChart"
+                                },
+                                {
+                                    "$ref": "#/$defs/PerpsCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/PredictionEvent"
+                                },
+                                {
+                                    "$ref": "#/$defs/PredictionTrader"
+                                },
+                                {
+                                    "$ref": "#/$defs/ArticleCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/WalletCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/TransactionCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialPost"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialProfile"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialChannel"
+                                },
+                                {
+                                    "$ref": "#/$defs/SandboxPreview"
+                                },
+                                {
+                                    "$ref": "#/$defs/Row"
+                                },
+                                {
+                                    "$ref": "#/$defs/Col"
+                                }
+                            ]
+                        }
+                    },
+                    "align": {
+                        "type": "string",
+                        "enum": [
+                            "start",
+                            "center",
+                            "end"
+                        ]
+                    }
+                },
+                "required": [
+                    "children"
+                ],
+                "additionalProperties": false,
+                "description": "The root of every block. Stacks its children vertically; `align` places them on the horizontal axis."
+            },
+            "Title": {
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": "string"
+                    },
+                    "size": {
+                        "type": "string",
+                        "enum": [
+                            "md",
+                            "lg",
+                            "xl",
+                            "2xl"
+                        ]
+                    },
+                    "weight": {
+                        "type": "string",
+                        "enum": [
+                            "normal",
+                            "medium",
+                            "semibold"
+                        ]
+                    },
+                    "textAlign": {
+                        "type": "string",
+                        "enum": [
+                            "start",
+                            "center",
+                            "end"
+                        ]
+                    }
+                },
+                "required": [
+                    "value"
+                ],
+                "additionalProperties": false,
+                "description": "The headline of a block: the one number or short phrase that answers the question. Keep it under 20 characters."
+            },
+            "Text": {
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": "string"
+                    },
+                    "weight": {
+                        "type": "string",
+                        "enum": [
+                            "normal",
+                            "medium",
+                            "semibold"
+                        ]
+                    },
+                    "color": {
+                        "type": "string",
+                        "enum": [
+                            "primary",
+                            "secondary"
+                        ]
+                    },
+                    "textAlign": {
+                        "type": "string",
+                        "enum": [
+                            "start",
+                            "center",
+                            "end"
+                        ]
+                    }
+                },
+                "required": [
+                    "value"
+                ],
+                "additionalProperties": false,
+                "description": "One line of body text inside a block, such as a label next to a value. Plain text, no markdown."
+            },
+            "Caption": {
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": "string"
+                    },
+                    "textAlign": {
+                        "type": "string",
+                        "enum": [
+                            "start",
+                            "center",
+                            "end"
+                        ]
+                    }
+                },
+                "required": [
+                    "value"
+                ],
+                "additionalProperties": false,
+                "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text."
+            },
+            "TokenCard": {
+                "type": "object",
+                "properties": {
+                    "coingecko_id": {
+                        "type": "string"
+                    },
+                    "chain_id": {
+                        "type": "number"
+                    },
+                    "address": {
+                        "type": "string"
+                    },
+                    "symbol": {
+                        "type": "string"
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Token stat card: logo, name, price, 24h change, market cap, volume."
+            },
+            "PriceChart": {
+                "type": "object",
+                "properties": {
+                    "ticker": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "range": {
+                        "type": "string",
+                        "enum": [
+                            "24h",
+                            "7d",
+                            "30d"
+                        ]
+                    }
+                },
+                "required": [
+                    "ticker",
+                    "id"
+                ],
+                "additionalProperties": false,
+                "description": "Token price figure: price, change and a sparkline over the chosen range."
+            },
+            "PerpsCard": {
+                "type": "object",
+                "properties": {
+                    "coin": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "coin"
+                ],
+                "additionalProperties": false,
+                "description": "Perpetual market card: price, funding, open interest."
+            },
+            "PredictionEvent": {
+                "type": "object",
+                "properties": {
+                    "platform": {
+                        "type": "string",
+                        "enum": [
+                            "polymarket",
+                            "opinion"
+                        ]
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "multi": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "platform",
+                    "id"
+                ],
+                "additionalProperties": false,
+                "description": "Prediction market event card: question, outcomes and odds."
+            },
+            "PredictionTrader": {
+                "type": "object",
+                "properties": {
+                    "platform": {
+                        "type": "string",
+                        "enum": [
+                            "polymarket",
+                            "opinion"
+                        ]
+                    },
+                    "address": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "platform",
+                    "address"
+                ],
+                "additionalProperties": false,
+                "description": "Prediction market trader card: profit, volume, rank."
+            },
+            "ArticleCard": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id"
+                ],
+                "additionalProperties": false,
+                "description": "Article card: title, author, cover and excerpt."
+            },
+            "WalletCard": {
+                "type": "object",
+                "properties": {
+                    "address": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "address"
+                ],
+                "additionalProperties": false,
+                "description": "Wallet card: address, identity and portfolio value."
+            },
+            "TransactionCard": {
+                "type": "object",
+                "properties": {
+                    "chain_id": {
+                        "type": "number"
+                    },
+                    "hash": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "chain_id",
+                    "hash"
+                ],
+                "additionalProperties": false,
+                "description": "Swap transaction card: tokens, amounts and status."
+            },
+            "SocialPost": {
+                "type": "object",
+                "properties": {
+                    "source": {
+                        "type": "string",
+                        "enum": [
+                            "farcaster",
+                            "lens",
+                            "twitter",
+                            "bsky"
+                        ]
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "author": {
+                        "type": "object",
+                        "properties": {
+                            "displayName": {
+                                "type": "string"
+                            },
+                            "handle": {
+                                "type": "string"
+                            },
+                            "avatar": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "displayName",
+                            "handle"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "text": {
+                        "type": "string"
+                    },
+                    "media": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "url": {
+                                    "type": "string"
+                                },
+                                "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                        "image",
+                                        "video"
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "url",
+                                "kind"
+                            ],
+                            "additionalProperties": false
+                        }
+                    },
+                    "createdAt": {
+                        "type": "number"
+                    },
+                    "stats": {
+                        "type": "object",
+                        "properties": {
+                            "replies": {
+                                "type": "number"
+                            },
+                            "reposts": {
+                                "type": "number"
+                            },
+                            "likes": {
+                                "type": "number"
+                            }
+                        },
+                        "additionalProperties": false
+                    }
+                },
+                "required": [
+                    "source",
+                    "id",
+                    "author"
+                ],
+                "additionalProperties": false,
+                "description": "Social post card: author, text excerpt, first image, time and engagement."
+            },
+            "SocialProfile": {
+                "type": "object",
+                "properties": {
+                    "source": {
+                        "type": "string",
+                        "enum": [
+                            "farcaster",
+                            "lens",
+                            "twitter",
+                            "bsky"
+                        ]
+                    },
+                    "handle": {
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "avatar": {
+                        "type": "string"
+                    },
+                    "bio": {
+                        "type": "string"
+                    },
+                    "followerCount": {
+                        "type": "number"
+                    },
+                    "followingCount": {
+                        "type": "number"
+                    },
+                    "verified": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "source",
+                    "handle",
+                    "displayName"
+                ],
+                "additionalProperties": false,
+                "description": "Social profile card: avatar, name, handle, bio and follower counts."
+            },
+            "SocialChannel": {
+                "type": "object",
+                "properties": {
+                    "source": {
+                        "type": "string",
+                        "enum": [
+                            "farcaster",
+                            "lens",
+                            "twitter",
+                            "bsky"
+                        ]
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "image": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "followerCount": {
+                        "type": "number"
+                    }
+                },
+                "required": [
+                    "source",
+                    "id",
+                    "name"
+                ],
+                "additionalProperties": false,
+                "description": "Social channel or group card: icon, name, description and follower count."
+            },
+            "SandboxPreview": {
+                "type": "object",
+                "properties": {
+                    "url": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "html",
+                            "pdf",
+                            "markdown",
+                            "external"
+                        ]
+                    },
+                    "title": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "url",
+                    "kind"
+                ],
+                "additionalProperties": false,
+                "description": "Preview card for a page or file published from the sandbox."
+            },
+            "Row": {
+                "type": "object",
+                "properties": {
+                    "children": {
+                        "type": "array",
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/Title"
+                                },
+                                {
+                                    "$ref": "#/$defs/Text"
+                                },
+                                {
+                                    "$ref": "#/$defs/Caption"
+                                },
+                                {
+                                    "$ref": "#/$defs/TokenCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/PriceChart"
+                                },
+                                {
+                                    "$ref": "#/$defs/PerpsCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/PredictionEvent"
+                                },
+                                {
+                                    "$ref": "#/$defs/PredictionTrader"
+                                },
+                                {
+                                    "$ref": "#/$defs/ArticleCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/WalletCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/TransactionCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialPost"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialProfile"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialChannel"
+                                },
+                                {
+                                    "$ref": "#/$defs/SandboxPreview"
+                                },
+                                {
+                                    "$ref": "#/$defs/Col"
+                                }
+                            ]
+                        }
+                    },
+                    "align": {
+                        "type": "string",
+                        "enum": [
+                            "start",
+                            "center",
+                            "end"
+                        ]
+                    }
+                },
+                "required": [
+                    "children"
+                ],
+                "additionalProperties": false,
+                "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values or cards."
+            },
+            "Col": {
+                "type": "object",
+                "properties": {
+                    "children": {
+                        "type": "array",
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/Title"
+                                },
+                                {
+                                    "$ref": "#/$defs/Text"
+                                },
+                                {
+                                    "$ref": "#/$defs/Caption"
+                                },
+                                {
+                                    "$ref": "#/$defs/TokenCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/PriceChart"
+                                },
+                                {
+                                    "$ref": "#/$defs/PerpsCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/PredictionEvent"
+                                },
+                                {
+                                    "$ref": "#/$defs/PredictionTrader"
+                                },
+                                {
+                                    "$ref": "#/$defs/ArticleCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/WalletCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/TransactionCard"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialPost"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialProfile"
+                                },
+                                {
+                                    "$ref": "#/$defs/SocialChannel"
+                                },
+                                {
+                                    "$ref": "#/$defs/SandboxPreview"
+                                }
+                            ]
+                        }
+                    },
+                    "align": {
+                        "type": "string",
+                        "enum": [
+                            "start",
+                            "center",
+                            "end"
+                        ]
+                    }
+                },
+                "required": [
+                    "children"
+                ],
+                "additionalProperties": false,
+                "description": "Stacks its children vertically inside a Row: one column of a side-by-side comparison."
+            }
+        }
+    },
+    "id": "firefly-chat"
+}

@@ -3550,6 +3550,9 @@ msgstr "チェーン"
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "お使いのブラウザは Firefly Bridge をサポートしていません。"
 
+msgid "OpenUI"
+msgstr "OpenUI"
+
 msgid "Strategy"
 msgstr "戦略"
 
@@ -6616,6 +6619,9 @@ msgstr "キル最多"
 msgid "Volume Traded"
 msgstr "取引量"
 
+msgid "How replies are laid out. Applies from your next message."
+msgstr "返信のレイアウト方法です。次のメッセージから適用されます。"
+
 msgid "Clear all requirements"
 msgstr "すべての条件をクリア"
 
@@ -6930,6 +6936,9 @@ msgstr "最大利益"
 
 msgid "Cancel Recast"
 msgstr "リキャストをキャンセル"
+
+msgid "Text with cards and layout blocks the assistant arranges"
+msgstr "テキストに加え、アシスタントが配置するカードとレイアウトブロック"
 
 msgid "Remove Truth Social"
 msgstr "Truth Social を削除"
@@ -7355,6 +7364,9 @@ msgstr "アダルトコンテンツ"
 msgid "{remainTryTimes} more incorrect password attempts will clear all your encrypted login sessions."
 msgstr "あと {remainTryTimes} 回パスワードを間違えると、暗号化されたログインセッションがすべてクリアされます。"
 
+msgid "Text with cards"
+msgstr "テキストとカード"
+
 msgid "Predictions"
 msgstr "予測"
 
@@ -7635,6 +7647,9 @@ msgstr "サイバー犯罪が検出されました。"
 
 msgid "Games"
 msgstr "ゲーム"
+
+msgid "Reply format"
+msgstr "返信の形式"
 
 #. placeholder {0}: channel.name
 msgid "Failed to add #{0} on {sourceName}"

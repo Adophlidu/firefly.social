@@ -3,7 +3,7 @@ Package Analysis
 
 Application: apps/web
 
-Total packages: 2192
+Total packages: 2197
 Packages with multiple versions: 247
 
 Legend:
@@ -671,6 +671,10 @@ Packages with Single Version
  @oozcitak/url@3.0.0
  @oozcitak/util@10.0.0
  @opentelemetry/api@1.9.1
+ @openuidev/devtools@0.3.1
+ @openuidev/lang-core@1.1.0
+ @openuidev/observability@0.0.4
+ @openuidev/react-lang@1.1.0
  @oxc-parser/binding-android-arm-eabi@0.147.0
  @oxc-parser/binding-android-arm64@0.147.0
  @oxc-parser/binding-darwin-arm64@0.147.0
@@ -1736,6 +1740,7 @@ Packages with Single Version
  loose-envify@1.4.0
  lower-case@2.0.2
  lowlight@3.3.0
+ lucide-react@0.575.0
  lz-string@1.5.0
  magic-string@0.30.21
  markdown-table@3.0.4

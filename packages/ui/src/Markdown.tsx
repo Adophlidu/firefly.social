@@ -57,6 +57,11 @@ export interface MarkdownProps {
     renderClientTool?: RenderClientTool;
     /** Render links to firefly.social pages as entity chips (agent replies). */
     fireflyLinks?: boolean;
+    /**
+     * Footnote list to append, for a host that numbered the cite tokens itself
+     * because it renders one reply as several documents.
+     */
+    sources?: readonly SearchCitationSource[];
 }
 
 const REMARK_PLUGINS = [remarkGfm, remarkCjkFriendlyStrong, remarkTimeTags, remarkPriceTags];
@@ -340,6 +345,7 @@ export const Markdown = memo(function Markdown({
     citationTurns,
     renderClientTool,
     fireflyLinks = false,
+    sources,
 }: MarkdownProps) {
     const { text, citations } = useMemo(() => {
         const rewritten = rewriteSearchCitations(children, citationTurns ?? EMPTY_TURNS);
@@ -353,6 +359,7 @@ export const Markdown = memo(function Markdown({
             fireflyLinks ? indexSocialEntityCards(splitMarkdownWithClientTools(text)) : EMPTY_SOCIAL_ENTITY_HOVER_INDEX,
         [fireflyLinks, text],
     );
+    const footnotes = sources ?? citations;
     const streamRef = useRef<StreamingMarkdownRenderer | null>(null);
     const content = useMemo(() => {
         if (!streaming) {
@@ -370,7 +377,7 @@ export const Markdown = memo(function Markdown({
                     <RenderClientToolContext.Provider value={renderClientTool}>
                         <div className={css.markdown}>
                             {content}
-                            {citations.length > 0 ? <SearchCitationFootnotes citations={citations} /> : null}
+                            {footnotes.length > 0 ? <SearchCitationFootnotes citations={footnotes} /> : null}
                         </div>
                     </RenderClientToolContext.Provider>
                 </LinkComponentContext.Provider>

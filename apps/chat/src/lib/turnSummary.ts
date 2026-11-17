@@ -1,4 +1,5 @@
 import { formatLocalTime } from '@dimensiondev/ui/formatLocalTime';
+import { stripOpenUiBlocks } from '@dimensiondev/ui/openui/splitOpenUiBlocks';
 import type { EveMessage, EveMessagePart } from 'eve/client';
 
 type TextPart = Extract<EveMessagePart, { type: 'text' }>;
@@ -108,9 +109,10 @@ export function extractAssistantSummary(message: EveMessage | undefined, locale:
     const text = message.parts
         .filter((part): part is TextPart => part.type === 'text')
         .map((part) => part.text)
-        .join(' ');
+        .join('\n\n');
 
-    const collapsed = collapseWhitespace(stripMarkdownSyntax(resolveInlineTags(text, locale)));
+    // An OpenUI program is not something to read out: only the prose around it is.
+    const collapsed = collapseWhitespace(stripMarkdownSyntax(resolveInlineTags(stripOpenUiBlocks(text), locale)));
     if (collapsed.length <= MAX_SUMMARY_LENGTH) return collapsed;
     return `${collapsed.slice(0, MAX_SUMMARY_LENGTH).trimEnd()}…`;
 }

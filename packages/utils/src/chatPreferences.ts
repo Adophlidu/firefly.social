@@ -17,6 +17,17 @@ export type ChatToolCallDisplay = 'expanded' | 'window';
  */
 export type ChatActivityDisplay = 'minimal' | 'detailed';
 
+/**
+ * The language the assistant writes a reply in. `markdown` is prose with
+ * `firefly-ui` card comments; `openui` is prose with OpenUI programs the client
+ * renders as layout blocks. It is sent with each turn, so it applies from the
+ * next reply on; earlier replies keep the format they were written in.
+ */
+export type ChatResponseFormat = 'markdown' | 'openui';
+
+/** Per-turn request header carrying {@link ChatResponseFormat} to the agent backend. */
+export const CHAT_RESPONSE_FORMAT_HEADER = 'x-firefly-response-format';
+
 /** Typeface for the chat chrome, or for assistant replies. */
 export type ChatFont = 'system' | 'inter' | 'serif';
 
@@ -45,6 +56,7 @@ export interface ChatPreferences {
     activityDisplay: ChatActivityDisplay;
     /** Only applies to the `detailed` {@link activityDisplay}. */
     toolCallDisplay: ChatToolCallDisplay;
+    responseFormat: ChatResponseFormat;
     /** Menus, the composer, and the user's own messages. */
     interfaceFont: ChatFont;
     /** Assistant replies. Independent of {@link interfaceFont}. */
@@ -73,6 +85,7 @@ export const DEFAULT_CHAT_PREFERENCES: Readonly<ChatPreferences> = Object.freeze
     replyNotifications: true,
     activityDisplay: 'minimal',
     toolCallDisplay: 'expanded',
+    responseFormat: 'markdown',
     interfaceFont: 'system',
     responseFont: 'system',
     transcriptTextSize: 'medium',
@@ -91,6 +104,7 @@ const CHAT_MONO_FONT_FALLBACK = 'ui-monospace, SFMono-Regular, Menlo, Consolas, 
 const CHAT_DEFAULT_MODELS: readonly ChatDefaultModel[] = ['smart', 'balanced', 'flash'];
 const CHAT_ACTIVITY_DISPLAYS: readonly ChatActivityDisplay[] = ['minimal', 'detailed'];
 const CHAT_TOOL_CALL_DISPLAYS: readonly ChatToolCallDisplay[] = ['expanded', 'window'];
+const CHAT_RESPONSE_FORMATS: readonly ChatResponseFormat[] = ['markdown', 'openui'];
 const CHAT_FONTS: readonly ChatFont[] = ['system', 'inter', 'serif'];
 const CHAT_TRANSCRIPT_TEXT_SIZES: readonly ChatTranscriptTextSize[] = ['small', 'medium', 'large'];
 const CHAT_MOTIONS: readonly ChatMotion[] = ['system', 'reduce', 'full'];
@@ -161,6 +175,7 @@ export function parseChatPreferences(raw: string | null | undefined): ChatPrefer
             CHAT_TOOL_CALL_DISPLAYS,
             DEFAULT_CHAT_PREFERENCES.toolCallDisplay,
         ),
+        responseFormat: pick(record.responseFormat, CHAT_RESPONSE_FORMATS, DEFAULT_CHAT_PREFERENCES.responseFormat),
         interfaceFont: pick(record.interfaceFont, CHAT_FONTS, DEFAULT_CHAT_PREFERENCES.interfaceFont),
         responseFont: pick(record.responseFont, CHAT_FONTS, DEFAULT_CHAT_PREFERENCES.responseFont),
         transcriptTextSize: pick(
