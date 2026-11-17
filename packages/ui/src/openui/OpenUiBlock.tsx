@@ -45,7 +45,8 @@ function collectCardKeys(node: unknown, keys: string[]): void {
         keys.push(openUiCardKey(toolName, props));
         return;
     }
-    collectCardKeys(props.children, keys);
+    // An entity card under a layout `Card` is not drawn, so it does not use up the budget.
+    if (element.typeName !== 'Card') collectCardKeys(props.children, keys);
 }
 
 function cardKeysOf(program: string): string[] {

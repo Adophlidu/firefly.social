@@ -142,6 +142,49 @@ describe('OpenUiBlock', () => {
         expect(render('root = Box([t])\nt = Title("70 天', { streaming: true })).toContain('70 天');
     });
 
+    it('draws a card of stats, a badge and a progress bar', () => {
+        const html = render(
+            [
+                'root = Box([card])',
+                'card = Card([name, stats, mood, share])',
+                'name = Title("Bitcoin", "md")',
+                'stats = Stats([cap, volume])',
+                'cap = Stat("Market cap", "$1.29T")',
+                'volume = Stat("24h volume", "$31.2B", "+2.8%", "up")',
+                'mood = Badge("Bearish", "danger")',
+                'share = Progress(59.2, "Dominance")',
+            ].join('\n'),
+        );
+        expect(html).toContain('data-openui-card');
+        expect(html).toContain('$1.29T');
+        expect(html).toMatch(/text-success[^>]*>\+2\.8%/);
+        expect(html).toMatch(/text-danger[^>]*>Bearish/);
+        expect(html).toContain('59.2%');
+        expect(html).toContain('width:59.2%');
+    });
+
+    it('keeps a progress bar inside its track whatever the value', () => {
+        expect(render('root = Box([p])\np = Progress(250, "Over")')).toContain('width:100%');
+        expect(render('root = Box([p])\np = Progress(-5, "Under")')).toContain('width:0%');
+    });
+
+    it('falls back to neutral colours for a half-streamed enum', () => {
+        const html = render(
+            'root = Box([b, s])\nb = Badge("Risky", "dang")\ns = Stats([x])\nx = Stat("7d", "-13.5%", "-13.5%", "do")',
+        );
+        expect(html).toMatch(/text-second[^>]*>Risky/);
+        expect(html).not.toContain('text-danger');
+    });
+
+    it('does not draw an entity card inside a layout Card, or count it against the cap', () => {
+        const nested = 'root = Box([card, a, b, c, d])\ncard = Card([t, x])\nt = Title("x")\nx = TokenCard("x")';
+        const html = render(
+            `${nested}\n${['a', 'b', 'c', 'd'].map((name) => `${name} = TokenCard("${name}")`).join('\n')}`,
+        );
+        expect(cards(html)).toBe(4);
+        expect(html).not.toContain('&quot;x&quot;');
+    });
+
     it('stops drawing containers nested past the depth limit through references', () => {
         const program = [
             'root = Box([a])',

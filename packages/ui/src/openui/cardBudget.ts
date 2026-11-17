@@ -25,3 +25,6 @@ export function openUiCardKey(toolName: string, payload: unknown): string {
  * has been worked out, and every card shows.
  */
 export const OpenUiCardBudgetContext = createContext<ReadonlySet<string> | null>(null);
+
+/** True under a layout `Card`: an entity card there would be a card inside a card, so it is not drawn. */
+export const InsideLayoutCardContext = createContext(false);

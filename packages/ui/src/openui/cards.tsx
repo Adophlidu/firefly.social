@@ -16,7 +16,7 @@ import { useContext } from 'react';
 import { z } from 'zod/v4';
 
 import { ClientToolCard } from '#/ClientToolCard.js';
-import { OpenUiCardBudgetContext, openUiCardKey, withoutNulls } from '#/openui/cardBudget.js';
+import { InsideLayoutCardContext, OpenUiCardBudgetContext, openUiCardKey, withoutNulls } from '#/openui/cardBudget.js';
 import { defineComponent, useIsStreaming } from '#/openui/reactLang.js';
 
 /**
@@ -99,11 +99,13 @@ function toZodObject(schema: JsonSchemaProperty): z.ZodObject {
 function OpenUiCard({ tool, props }: { tool: CardSchema; props: Record<string, unknown> }) {
     const streaming = useIsStreaming();
     const budget = useContext(OpenUiCardBudgetContext);
+    const insideLayoutCard = useContext(InsideLayoutCardContext);
     const payload = withoutNulls(props) as Record<string, unknown>;
 
     // While the program streams, an argument can be half-written: `TokenCard("ethere`
     // would mount the card and fetch a token that does not exist, once per chunk.
     // The markdown format also holds a card back until its comment has closed.
+    if (insideLayoutCard) return null;
     if (streaming) return <div data-openui-card className="bg-bg h-24 w-full max-w-md animate-pulse rounded-2xl" />;
     if (budget && !budget.has(openUiCardKey(tool.name, payload))) return null;
 

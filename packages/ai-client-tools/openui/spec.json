@@ -2,15 +2,15 @@
     "root": "Box",
     "components": {
         "Box": {
-            "signature": "Box(children: (Title | Text | Caption | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Stats | Card | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "The root of every block. Stacks its children vertically; `align` places them on the horizontal axis."
         },
         "Row": {
-            "signature": "Row(children: (Title | Text | Caption | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Row(children: (Title | Text | Caption | Badge | Progress | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Stats | Card | Col)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values or cards."
         },
         "Col": {
-            "signature": "Col(children: (Title | Text | Caption | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Stats)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Stacks its children vertically inside a Row: one column of a side-by-side comparison."
         },
         "Title": {
@@ -24,6 +24,26 @@
         "Caption": {
             "signature": "Caption(value: string, textAlign?: \"start\" | \"center\" | \"end\")",
             "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text."
+        },
+        "Card": {
+            "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Stats)[])",
+            "description": "A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
+        },
+        "Stats": {
+            "signature": "Stats(items: Stat[])",
+            "description": "A row of 2 to 4 Stat figures in equal columns, wrapping on narrow screens. Use it for the handful of numbers that describe one thing: market cap, volume, the 24h range."
+        },
+        "Stat": {
+            "signature": "Stat(label: string, value: string, change?: string, trend?: \"up\" | \"down\" | \"neutral\")",
+            "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `trend` colours the change: up is green, down is red."
+        },
+        "Badge": {
+            "signature": "Badge(label: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
+            "description": "A small coloured tag for a status or a verdict of one to three words, such as \"Bullish\", \"High risk\" or \"Settled\". Colour carries meaning: success is good, danger is bad, warning needs care."
+        },
+        "Progress": {
+            "signature": "Progress(value: number, label?: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
+            "description": "A bar for one share or probability from 0 to 100, with its label on the left and the percentage on the right: a market share, the odds of an outcome, how far along something is."
         },
         "TokenCard": {
             "signature": "TokenCard(coingecko_id?: string, chain_id?: number, address?: string, symbol?: string)",
@@ -83,7 +103,12 @@
                 "Col",
                 "Title",
                 "Text",
-                "Caption"
+                "Caption",
+                "Card",
+                "Stats",
+                "Stat",
+                "Badge",
+                "Progress"
             ]
         },
         {
@@ -129,6 +154,21 @@
             "Caption": {
                 "$ref": "#/$defs/Caption"
             },
+            "Card": {
+                "$ref": "#/$defs/Card"
+            },
+            "Stats": {
+                "$ref": "#/$defs/Stats"
+            },
+            "Stat": {
+                "$ref": "#/$defs/Stat"
+            },
+            "Badge": {
+                "$ref": "#/$defs/Badge"
+            },
+            "Progress": {
+                "$ref": "#/$defs/Progress"
+            },
             "TokenCard": {
                 "$ref": "#/$defs/TokenCard"
             },
@@ -173,6 +213,11 @@
             "Title",
             "Text",
             "Caption",
+            "Card",
+            "Stats",
+            "Stat",
+            "Badge",
+            "Progress",
             "TokenCard",
             "PriceChart",
             "PerpsCard",
@@ -203,6 +248,12 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Caption"
+                                },
+                                {
+                                    "$ref": "#/$defs/Badge"
+                                },
+                                {
+                                    "$ref": "#/$defs/Progress"
                                 },
                                 {
                                     "$ref": "#/$defs/TokenCard"
@@ -239,6 +290,12 @@
                                 },
                                 {
                                     "$ref": "#/$defs/SandboxPreview"
+                                },
+                                {
+                                    "$ref": "#/$defs/Stats"
+                                },
+                                {
+                                    "$ref": "#/$defs/Card"
                                 },
                                 {
                                     "$ref": "#/$defs/Row"
@@ -358,6 +415,53 @@
                 ],
                 "additionalProperties": false,
                 "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text."
+            },
+            "Badge": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string"
+                    },
+                    "color": {
+                        "type": "string",
+                        "enum": [
+                            "neutral",
+                            "success",
+                            "danger",
+                            "warning"
+                        ]
+                    }
+                },
+                "required": [
+                    "label"
+                ],
+                "additionalProperties": false,
+                "description": "A small coloured tag for a status or a verdict of one to three words, such as \"Bullish\", \"High risk\" or \"Settled\". Colour carries meaning: success is good, danger is bad, warning needs care."
+            },
+            "Progress": {
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": "number"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "color": {
+                        "type": "string",
+                        "enum": [
+                            "neutral",
+                            "success",
+                            "danger",
+                            "warning"
+                        ]
+                    }
+                },
+                "required": [
+                    "value"
+                ],
+                "additionalProperties": false,
+                "description": "A bar for one share or probability from 0 to 100, with its label on the left and the percentage on the right: a market share, the odds of an outcome, how far along something is."
             },
             "TokenCard": {
                 "type": "object",
@@ -701,6 +805,85 @@
                 "additionalProperties": false,
                 "description": "Preview card for a page or file published from the sandbox."
             },
+            "Stats": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/Stat"
+                        }
+                    }
+                },
+                "required": [
+                    "items"
+                ],
+                "additionalProperties": false,
+                "description": "A row of 2 to 4 Stat figures in equal columns, wrapping on narrow screens. Use it for the handful of numbers that describe one thing: market cap, volume, the 24h range."
+            },
+            "Stat": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string"
+                    },
+                    "value": {
+                        "type": "string"
+                    },
+                    "change": {
+                        "type": "string"
+                    },
+                    "trend": {
+                        "type": "string",
+                        "enum": [
+                            "up",
+                            "down",
+                            "neutral"
+                        ]
+                    }
+                },
+                "required": [
+                    "label",
+                    "value"
+                ],
+                "additionalProperties": false,
+                "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `trend` colours the change: up is green, down is red."
+            },
+            "Card": {
+                "type": "object",
+                "properties": {
+                    "children": {
+                        "type": "array",
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/Title"
+                                },
+                                {
+                                    "$ref": "#/$defs/Text"
+                                },
+                                {
+                                    "$ref": "#/$defs/Caption"
+                                },
+                                {
+                                    "$ref": "#/$defs/Badge"
+                                },
+                                {
+                                    "$ref": "#/$defs/Progress"
+                                },
+                                {
+                                    "$ref": "#/$defs/Stats"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "required": [
+                    "children"
+                ],
+                "additionalProperties": false,
+                "description": "A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
+            },
             "Row": {
                 "type": "object",
                 "properties": {
@@ -716,6 +899,12 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Caption"
+                                },
+                                {
+                                    "$ref": "#/$defs/Badge"
+                                },
+                                {
+                                    "$ref": "#/$defs/Progress"
                                 },
                                 {
                                     "$ref": "#/$defs/TokenCard"
@@ -752,6 +941,12 @@
                                 },
                                 {
                                     "$ref": "#/$defs/SandboxPreview"
+                                },
+                                {
+                                    "$ref": "#/$defs/Stats"
+                                },
+                                {
+                                    "$ref": "#/$defs/Card"
                                 },
                                 {
                                     "$ref": "#/$defs/Col"
@@ -791,6 +986,12 @@
                                     "$ref": "#/$defs/Caption"
                                 },
                                 {
+                                    "$ref": "#/$defs/Badge"
+                                },
+                                {
+                                    "$ref": "#/$defs/Progress"
+                                },
+                                {
                                     "$ref": "#/$defs/TokenCard"
                                 },
                                 {
@@ -825,6 +1026,9 @@
                                 },
                                 {
                                     "$ref": "#/$defs/SandboxPreview"
+                                },
+                                {
+                                    "$ref": "#/$defs/Stats"
                                 }
                             ]
                         }
