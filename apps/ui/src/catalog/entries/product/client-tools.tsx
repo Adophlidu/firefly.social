@@ -123,6 +123,47 @@ export const clientToolsCategory: CatalogCategory = {
             ],
         },
         {
+            slug: 'saved-file',
+            title: 'Saved File',
+            description:
+                "Live @dimensiondev/ui/ArtifactFileCard — one card per file the agent saved with save_artifact, drawn from that call's result ({ artifactId, version, title, kind, filename, mediaType, sizeBytes }). The agent writes nothing: apps/chat collectSavedArtifacts reads every finished call in the turn, a later save of the same file replacing the earlier card, and AssistantMessage places the cards after the first text. The overlay opens the version that call saved; the right button downloads it. apps/chat SavedArtifactCard supplies the kind icon, the meta line and the open / download actions.",
+            examples: [
+                {
+                    label: 'default',
+                    description: 'Click the card to open the file. The download button sits on the right.',
+                    render: <ArtifactFileCardDemo />,
+                    usage: `import { ArtifactFileCard } from '@dimensiondev/ui/ArtifactFileCard';
+
+collectSavedArtifacts(message.parts).map((artifact) => <SavedArtifactCard key={artifact.artifactId} artifact={artifact} />);
+
+// SavedArtifactCard renders:
+<ArtifactFileCard
+    title={artifact.title}
+    meta="PDF · 248 KB"
+    icon={<ArtifactKindIcon kind={artifact.kind} className="size-5" />}
+    busy={busy}
+    onOpen={open}
+    onDownload={download}
+/>`,
+                },
+                {
+                    label: 'kinds',
+                    description:
+                        'The icon and the first meta word follow the artifact kind. A later version adds Version N.',
+                    render: <ArtifactFileCardKindsDemo />,
+                    usage: `<ArtifactFileCard title="Stablecoin supply" meta="Spreadsheet · 31 KB · Version 3" icon={<TableIcon className="size-5" />} onOpen={open} onDownload={download} />`,
+                },
+                {
+                    label: 'busy',
+                    description:
+                        'Opening swaps the icon for a spinner; downloading spins the button. Both actions wait while one runs.',
+                    render: <ArtifactFileCardBusyDemo />,
+                    usage: `<ArtifactFileCard busy="open" {...props} />
+<ArtifactFileCard busy="download" {...props} />`,
+                },
+            ],
+        },
+        {
             slug: 'token-card',
             title: 'Token Card',
             description:
@@ -583,83 +624,33 @@ send(composeUserMessageText({ name: '@firefly/social-post', payload }, 'Summariz
                 },
             ],
         },
-    ],
-    groups: [
         {
-            slug: 'tool-results',
-            label: 'From Tool Results',
-            entries: [
+            slug: 'market-chart',
+            title: 'Market Chart',
+            description:
+                'Live @dimensiondev/ui/MarketChartCard — drawn from a market_data `chart` result (firefly_agent doc/api.md "Market charts"). The agent writes nothing: collectMarketCharts reads every finished call in the turn, a later read of the same chart replacing the earlier one, and AssistantMessage places one card per chart after the first text. Price series are a dashed overlay on a hidden axis; flow series are green/red bars; a series a row omits is a gap.',
+            examples: [
                 {
-                    slug: 'market-chart',
-                    title: 'Market Chart',
+                    label: 'lines',
                     description:
-                        'Live @dimensiondev/ui/MarketChartCard — drawn from a market_data `chart` result (firefly_agent doc/api.md "Market charts"). The agent writes nothing: collectMarketCharts reads every finished call in the turn, a later read of the same chart replacing the earlier one, and AssistantMessage places one card per chart after the first text. Price series are a dashed overlay on a hidden axis; flow series are green/red bars; a series a row omits is a gap.',
-                    examples: [
-                        {
-                            label: 'lines',
-                            description:
-                                'Intraday rows, several exchanges as tabs, the BTC price as the overlay. bitmex stops arriving partway through.',
-                            render: <MarketChartCardDemo />,
-                            usage: `import { collectMarketCharts } from '@dimensiondev/ui/marketChart';
-    import { MarketChartCard } from '@dimensiondev/ui/MarketChartCard';
+                        'Intraday rows, several exchanges as tabs, the BTC price as the overlay. bitmex stops arriving partway through.',
+                    render: <MarketChartCardDemo />,
+                    usage: `import { collectMarketCharts } from '@dimensiondev/ui/marketChart';
+import { MarketChartCard } from '@dimensiondev/ui/MarketChartCard';
 
-    collectMarketCharts(message.parts).map((chart) => <MarketChartCard key={chart.chart} chart={chart} />);`,
-                        },
-                        {
-                            label: 'flows',
-                            description: 'Net inflow exists on trading days only and draws as bars.',
-                            render: <MarketChartCardFlowsDemo />,
-                            usage: `<MarketChartCard chart={chart} />`,
-                        },
-                        {
-                            label: 'stale',
-                            description:
-                                'No price series, many tabs, and the notice shown when the result carries stale.',
-                            render: <MarketChartCardStaleDemo />,
-                            usage: `<MarketChartCard chart={chart} />`,
-                        },
-                    ],
+collectMarketCharts(message.parts).map((chart) => <MarketChartCard key={chart.chart} chart={chart} />);`,
                 },
                 {
-                    slug: 'saved-file',
-                    title: 'Saved File',
-                    description:
-                        "Live @dimensiondev/ui/ArtifactFileCard — one card per file the agent saved with save_artifact, drawn from that call's result ({ artifactId, version, title, kind, filename, mediaType, sizeBytes }). The agent writes nothing: apps/chat collectSavedArtifacts reads every finished call in the turn, a later save of the same file replacing the earlier card, and AssistantMessage places the cards after the first text. The overlay opens the version that call saved; the right button downloads it. apps/chat SavedArtifactCard supplies the kind icon, the meta line and the open / download actions.",
-                    examples: [
-                        {
-                            label: 'default',
-                            description: 'Click the card to open the file. The download button sits on the right.',
-                            render: <ArtifactFileCardDemo />,
-                            usage: `import { ArtifactFileCard } from '@dimensiondev/ui/ArtifactFileCard';
-
-    collectSavedArtifacts(message.parts).map((artifact) => <SavedArtifactCard key={artifact.artifactId} artifact={artifact} />);
-
-    // SavedArtifactCard renders:
-    <ArtifactFileCard
-        title={artifact.title}
-        meta="PDF · 248 KB"
-        icon={<ArtifactKindIcon kind={artifact.kind} className="size-5" />}
-        busy={busy}
-        onOpen={open}
-        onDownload={download}
-    />`,
-                        },
-                        {
-                            label: 'kinds',
-                            description:
-                                'The icon and the first meta word follow the artifact kind. A later version adds Version N.',
-                            render: <ArtifactFileCardKindsDemo />,
-                            usage: `<ArtifactFileCard title="Stablecoin supply" meta="Spreadsheet · 31 KB · Version 3" icon={<TableIcon className="size-5" />} onOpen={open} onDownload={download} />`,
-                        },
-                        {
-                            label: 'busy',
-                            description:
-                                'Opening swaps the icon for a spinner; downloading spins the button. Both actions wait while one runs.',
-                            render: <ArtifactFileCardBusyDemo />,
-                            usage: `<ArtifactFileCard busy="open" {...props} />
-    <ArtifactFileCard busy="download" {...props} />`,
-                        },
-                    ],
+                    label: 'flows',
+                    description: 'Net inflow exists on trading days only and draws as bars.',
+                    render: <MarketChartCardFlowsDemo />,
+                    usage: `<MarketChartCard chart={chart} />`,
+                },
+                {
+                    label: 'stale',
+                    description: 'No price series, many tabs, and the notice shown when the result carries stale.',
+                    render: <MarketChartCardStaleDemo />,
+                    usage: `<MarketChartCard chart={chart} />`,
                 },
             ],
         },
