@@ -496,6 +496,7 @@ describe('useTransferFlow — From Tokens', () => {
                 transferFrom: 'tokens',
                 transferTo: 'predictions',
             },
+            replace: true,
         });
 
         mocks.navigate.mockClear();
@@ -504,6 +505,7 @@ describe('useTransferFlow — From Tokens', () => {
         expect(mocks.navigate).toHaveBeenCalledWith({
             to: '/swap/select-token',
             search: { side: 'pay', from: 'transfer', account: 'tokens', transferFrom: 'tokens' },
+            replace: true,
         });
     });
 
@@ -637,6 +639,7 @@ describe('useTransferFlow — From Predictions', () => {
                 transferFrom: 'predictions',
                 transferTo: 'tokens',
             },
+            replace: true,
         });
     });
 

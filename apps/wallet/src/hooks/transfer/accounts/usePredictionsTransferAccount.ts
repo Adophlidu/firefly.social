@@ -152,6 +152,11 @@ export function usePredictionsTransferView({
                 transferFrom: from,
                 ...(to ? { transferTo: to } : {}),
             },
+            // Replace, like every other picker entry point (useGoToSelectToken):
+            // the return replaces the picker's entry, so a pushed entry would
+            // strand this /transfer below the returned one and back would need
+            // a second press (the first would revert the picked token).
+            replace: true,
         });
     }, [from, navigate, to]);
 
