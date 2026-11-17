@@ -13,6 +13,7 @@ import { articleCategory } from '#/catalog/entries/product/article.js';
 import { calendarCategory } from '#/catalog/entries/product/calendar.js';
 import { chatCategory } from '#/catalog/entries/product/chat.js';
 import { clientToolsCategory } from '#/catalog/entries/product/client-tools.js';
+import { openUiCategory } from '#/catalog/entries/product/openui.js';
 import { perpsCategory } from '#/catalog/entries/product/perps.js';
 import { postLinksCategory } from '#/catalog/entries/product/post-links.js';
 import { predictionCategory } from '#/catalog/entries/product/prediction.js';
@@ -40,6 +41,7 @@ export const CATALOG: CatalogCategory[] = [
     // Product
     chatCategory,
     clientToolsCategory,
+    openUiCategory,
     articleCategory,
     postLinksCategory,
     predictionCategory,
