@@ -9,6 +9,23 @@ describe('rewriteInlineFootnotes', () => {
         );
     });
 
+    it('percent-encodes spaces inside a link destination', () => {
+        expect(
+            rewriteInlineFootnotes(
+                '| 3 | [Deca Labs](https://www.rootdata.com/Projects/detail/Deca Labs?k=MjYzMjU=) | Agents |',
+            ),
+        ).toBe('| 3 | [Deca Labs](https://www.rootdata.com/Projects/detail/Deca%20Labs?k=MjYzMjU=) | Agents |');
+        expect(rewriteInlineFootnotes('[Kite](https://a.example/Kite AI Labs)')).toBe(
+            '[Kite](https://a.example/Kite%20AI%20Labs)',
+        );
+    });
+
+    it('leaves link titles, encoded links and fenced code alone', () => {
+        const source =
+            '[a](https://a.example/x "Title") [b](https://a.example/B%20C)\n\n```\n[c](https://a.example/c d)\n```\n';
+        expect(rewriteInlineFootnotes(source)).toBe(source);
+    });
+
     it('does not treat GFM [^id] refs as inline notes', () => {
         const source = '指数 4 级。[^uvcn]\n\n[^uvcn]: weathercn.com\n';
         expect(rewriteInlineFootnotes(source)).toBe(source);

@@ -10,8 +10,15 @@
  * Models also wrap a source in brackets: `[来源：… — [title](url)]`, often
  * without the outer closer or with a leftover `^`. Rewrite that before
  * stripping a trailing `]`, or the inner link renders and `[来源：…` leaks.
+ *
+ * Models also copy a tool's URL with a raw space into a link
+ * (`[Deca Labs](https://…/detail/Deca Labs?k=…)`). A space ends a CommonMark
+ * link destination, so the link falls back to text and GFM autolinks only the
+ * part before the space. Percent-encode those spaces; a space followed by a
+ * quote still starts a link title and is left alone.
  */
 
+const LINK_DESTINATION_WITH_SPACES = /\]\((https?:\/\/[^\s()<>]+(?: [^\s()<>"']+)+)\)/g;
 const CARET_MARKDOWN_LINK = /(?<!\\)\^\s*(\[[^\]]+\]\([^)]+\))/g;
 const CARET_BARE_URL = /(?<!\\)\^\s*(<?https?:\/\/[^\s<>)]+>?)/g;
 const SOURCE_BRACKET_LINK = /\^?\[来源([:：])([^\]]*)\[([^\]]+)\]\(([^)]+)\)\]?/g;
@@ -64,6 +71,7 @@ function addFootnote(body: string, original: string, used: Set<string>, defs: st
 
 function rewriteProse(prose: string, original: string, used: Set<string>, defs: string[]): string {
     return prose
+        .replace(LINK_DESTINATION_WITH_SPACES, (_all, url: string) => `](${url.replaceAll(' ', '%20')})`)
         .replace(SOURCE_BRACKET_LINK, (_all, colon: string, prefix: string, label: string, url: string) =>
             addFootnote(`来源${colon}${prefix}[${label}](${url})`, original, used, defs),
         )
