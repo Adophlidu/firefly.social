@@ -32,9 +32,12 @@ export const OpenUiStreamingDemo = memo(function OpenUiStreamingDemo({
         const timer = window.setInterval(() => {
             if (index < source.length) {
                 index = Math.min(index + CHUNK, source.length);
-            } else if (++held >= HOLD_TICKS) {
-                held = 0;
-                index = 0;
+            } else {
+                held += 1;
+                if (held >= HOLD_TICKS) {
+                    held = 0;
+                    index = 0;
+                }
             }
             setLength(index);
         }, TICK_MS);
