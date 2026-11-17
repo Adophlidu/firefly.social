@@ -1,0 +1,106 @@
+{
+    "metadata": {
+        "title": "Firefly Esports Cup: CS2 Singapore Major",
+        "description": "Predict every match, win every day. $3,250 in daily pools and PnL leaderboard prizes up for grabs."
+    },
+    "cs2": {
+        "back": "Back",
+        "myRewards": "My Rewards",
+        "hero": {
+            "league": "PGL MAJOR",
+            "location": "SINGAPORE 2026",
+            "titleLead": "THE BOARD",
+            "titleAccent": "IS SET.",
+            "subtitle": "Firefly Prediction Campaign • 24 Nov - 13 Dec",
+            "startsIn": "Starts in:",
+            "endsIn": "Ends in:",
+            "days": "DAYS",
+            "hours": "HOURS",
+            "mins": "MINS",
+            "secs": "SECS"
+        },
+        "cta": {
+            "comingSoon": "Coming Soon",
+            "joinNow": "Join Now",
+            "share": "Share Event",
+            "ended": "Event Ended",
+            "joined": "You're in! Trade CS2 markets on Firefly to start earning.",
+            "joinError": "Could not join. Please try again.",
+            "shareError": "Could not open the composer. Please try again.",
+            "shareUnsupported": "Open this page in the Firefly app or on firefly.social to share."
+        },
+        "rules": {
+            "title": "2 Ways to Win $3,000+",
+            "daily": {
+                "tag": "[01] DAILY CHALLENGE",
+                "prize": "$1,700",
+                "title": "Daily Check-in Reward",
+                "copy": "Win a share of $100 every match day! Place at least $10 on any CS2 market via Firefly—if your prediction hits, you'll split the daily $70 pool with all correct predictors, plus 3 lucky qualifying players will be drawn each day to win $10 each!"
+            },
+            "leaderboard": {
+                "tag": "[02] CHAMPIONSHIP CLIMB",
+                "prize": "$1,550",
+                "title": "Top PnL Leaderboard",
+                "copy": "Across two scoring windows, the top 5 traders with the highest profits in each round will share the cash prize pool. Round 1: Nov 24–Dec 6 for $750; Round 2: Dec 10–Dec 13 leaderboard reset for $800."
+            },
+            "eligibility": "Eligibility & Fair Play: Make sure to link a social account registered for 3+ months. Wash trading, multi-accounting, or hedging across linked accounts will result in immediate disqualification."
+        },
+        "road": {
+            "title": "Road to Checkmate",
+            "subtitle": "Three Swiss stages + one playoff"
+        },
+        "bracket": {
+            "title": "Tournament Bracket",
+            "viewGames": "View Games",
+            "round": "Round {round}",
+            "final": "Final",
+            "quarterfinals": "Quarterfinals",
+            "semifinals": "Semifinals",
+            "grandFinal": "Grand Final",
+            "qualified": "Qualified {record}",
+            "eliminated": "Eliminated {record}",
+            "bestOf": "BO{count}",
+            "tbd": "TBD",
+            "vs": "VS",
+            "live": "LIVE",
+            "loading": "Loading bracket…",
+            "stages": {
+                "stage1": "Swiss Stage 1",
+                "stage2": "Swiss Stage 2",
+                "stage3": "Swiss Stage 3",
+                "playoffs": "Playoffs"
+            },
+            "openError": "Could not open the market. Please try again."
+        },
+        "leaderboard": {
+            "title": "Prediction Leaderboard",
+            "phase1": "Phase 1: Nov 24 – Dec 06",
+            "phase2": "Phase 2: Playoffs reset (Dec 10 – Dec 13)",
+            "rank": "Rank",
+            "predictor": "Operative / Predictor",
+            "reward": "Est. Reward",
+            "pnl": "Total Event PnL",
+            "empty": "No ranked predictors yet. Trade any Polymarket market on Firefly to get on the board.",
+            "loading": "Loading leaderboard…",
+            "you": "YOU",
+            "notQualified": "Not Qualified",
+            "currentPnl": "Current PnL",
+            "update": "Update",
+            "showing": "Showing <strong>{from}-{to}</strong> of <strong>{total}</strong> users",
+            "previous": "Previous page",
+            "next": "Next page"
+        },
+        "rewards": {
+            "title": "My Rewards",
+            "total": "Total rewards earned",
+            "history": "Reward history",
+            "types": {
+                "daily_reward": "Daily Check-in Reward",
+                "rank_reward": "Prediction Leaderboard Reward"
+            },
+            "empty": "No rewards yet. Daily rewards land after each match day is settled.",
+            "loading": "Loading rewards…",
+            "signIn": "Sign in to see your rewards."
+        }
+    }
+}

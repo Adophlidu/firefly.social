@@ -1,0 +1,106 @@
+{
+    "metadata": {
+        "title": "Firefly 电竞杯：CS2 新加坡 Major",
+        "description": "每场都能预测，每天都能赢。$3,250 每日奖池与 PnL 排行榜奖金等你来拿。"
+    },
+    "cs2": {
+        "back": "返回",
+        "myRewards": "我的奖励",
+        "hero": {
+            "league": "PGL MAJOR",
+            "location": "SINGAPORE 2026",
+            "titleLead": "THE BOARD",
+            "titleAccent": "IS SET.",
+            "subtitle": "Firefly 预测活动 • 11月24日 - 12月13日",
+            "startsIn": "距离开始：",
+            "endsIn": "距离结束：",
+            "days": "天",
+            "hours": "时",
+            "mins": "分",
+            "secs": "秒"
+        },
+        "cta": {
+            "comingSoon": "即将开始",
+            "joinNow": "立即参加",
+            "share": "分享活动",
+            "ended": "活动已结束",
+            "joined": "报名成功！在 Firefly 交易 CS2 盘口即可开始赚取奖励。",
+            "joinError": "报名失败，请重试。",
+            "shareError": "无法打开发帖器，请重试。",
+            "shareUnsupported": "请在 Firefly App 或 firefly.social 中打开本页面进行分享。"
+        },
+        "rules": {
+            "title": "两种方式赢取 $3,000+",
+            "daily": {
+                "tag": "[01] 每日挑战",
+                "prize": "$1,700",
+                "title": "每日打卡奖励",
+                "copy": "每个比赛日瓜分 $100！通过 Firefly 在任意 CS2 盘口下单至少 $10——猜中比赛结果即可与所有猜中的用户平分当日 $70 奖池，另外每天还会从达标用户中抽取 3 位幸运用户，每人获得 $10！"
+            },
+            "leaderboard": {
+                "tag": "[02] 冠军之路",
+                "prize": "$1,550",
+                "title": "PnL 巅峰排行榜",
+                "copy": "共两个统计周期，每期盈利最高的前 5 名交易者瓜分现金奖池。第一期：11月24日–12月6日，奖金 $750；第二期：12月10日–12月13日，榜单清零重算，奖金 $800。"
+            },
+            "eligibility": "资格与公平规则：请绑定注册满 3 个月的社交账号。刷量、多账号或关联账号间对冲将被立即取消资格。"
+        },
+        "road": {
+            "title": "Road to Checkmate",
+            "subtitle": "三轮瑞士轮 + 淘汰赛"
+        },
+        "bracket": {
+            "title": "赛事对阵图",
+            "viewGames": "查看比赛",
+            "round": "第 {round} 轮",
+            "final": "最终",
+            "quarterfinals": "四分之一决赛",
+            "semifinals": "半决赛",
+            "grandFinal": "总决赛",
+            "qualified": "晋级 {record}",
+            "eliminated": "淘汰 {record}",
+            "bestOf": "BO{count}",
+            "tbd": "待定",
+            "vs": "VS",
+            "live": "进行中",
+            "loading": "对阵图加载中…",
+            "stages": {
+                "stage1": "瑞士轮 1",
+                "stage2": "瑞士轮 2",
+                "stage3": "瑞士轮 3",
+                "playoffs": "淘汰赛"
+            },
+            "openError": "无法打开盘口，请重试。"
+        },
+        "leaderboard": {
+            "title": "预测排行榜",
+            "phase1": "第一期：11月24日 – 12月6日",
+            "phase2": "第二期：淘汰赛重新计算（12月10日 – 12月13日）",
+            "rank": "排名",
+            "predictor": "预测者",
+            "reward": "预计奖励",
+            "pnl": "活动总盈亏",
+            "empty": "暂无上榜用户。在 Firefly 交易任意 Polymarket 盘口即可上榜。",
+            "loading": "排行榜加载中…",
+            "you": "我",
+            "notQualified": "不符合资格",
+            "currentPnl": "当前盈亏",
+            "update": "刷新",
+            "showing": "显示第 <strong>{from}-{to}</strong> 名，共 <strong>{total}</strong> 位用户",
+            "previous": "上一页",
+            "next": "下一页"
+        },
+        "rewards": {
+            "title": "我的奖励",
+            "total": "累计获得奖励",
+            "history": "奖励记录",
+            "types": {
+                "daily_reward": "每日打卡奖励",
+                "rank_reward": "预测排行榜奖励"
+            },
+            "empty": "暂无奖励。每个比赛日结算后会发放每日奖励。",
+            "loading": "奖励加载中…",
+            "signIn": "登录后查看你的奖励。"
+        }
+    }
+}
