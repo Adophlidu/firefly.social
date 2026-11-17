@@ -2389,6 +2389,8 @@ interface PerpsNotificationData {
     created_at?: string;
     /** Pre-formatted sentence carrying the order details; shown verbatim. */
     post_body?: string;
+    /** In-app destination of the event, e.g. `https://…/perpetuals/NEAR?accountTab=positions`. */
+    location_url?: string;
     [key: string]: unknown;
 }
 

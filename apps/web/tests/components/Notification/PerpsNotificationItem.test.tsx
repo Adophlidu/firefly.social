@@ -58,12 +58,38 @@ describe('resolvePerpsNotificationDisplay', () => {
     test('prefers coin for the display fallback, strips the -USDC suffix, and routes to the full pair', () => {
         expect(resolvePerpsNotificationDisplay({ coin: 'BTC-USDC' })).toMatchObject({
             coin: 'BTC',
-            clickTarget: 'BTC-USDC',
+            clickTarget: '/perpetuals/BTC',
         });
         expect(resolvePerpsNotificationDisplay({ symbol: 'ETH' })).toMatchObject({
             coin: 'ETH',
-            clickTarget: 'ETH',
+            clickTarget: '/perpetuals/ETH',
         });
+    });
+
+    test('routes via location_url, keeping its query, and preferring it over the coin', () => {
+        // Live rows carry no coin, only the pre-rendered body and location_url.
+        expect(
+            resolvePerpsNotificationDisplay({
+                post_body: 'Your Sell order for 2.8 NEAR filled at $3.6.',
+                location_url: 'https://staging.firefly.social/perpetuals/NEAR?accountTab=positions',
+            }),
+        ).toMatchObject({ clickTarget: '/perpetuals/NEAR?accountTab=positions' });
+        expect(resolvePerpsNotificationDisplay({ location_url: '/perpetuals/BTC?accountTab=orders' })).toMatchObject({
+            clickTarget: '/perpetuals/BTC?accountTab=orders',
+        });
+        expect(
+            resolvePerpsNotificationDisplay({ coin: 'BTC-USDC', location_url: 'https://x.dev/perpetuals/BTC' }),
+        ).toMatchObject({ clickTarget: '/perpetuals/BTC' });
+    });
+
+    test('ignores a location_url outside the perps pages and falls back to the coin', () => {
+        expect(resolvePerpsNotificationDisplay({ location_url: 'https://x.dev/posts/123' })).toMatchObject({
+            clickTarget: null,
+        });
+        expect(resolvePerpsNotificationDisplay({ coin: 'BTC', location_url: 'https://x.dev/posts/123' })).toMatchObject(
+            { clickTarget: '/perpetuals/BTC' },
+        );
+        expect(resolvePerpsNotificationDisplay({ location_url: 'not a url' })).toMatchObject({ clickTarget: null });
     });
 
     test('degrades an empty payload to nulls', () => {
@@ -128,5 +154,14 @@ describe('PerpsNotificationItem', () => {
         renderNotification({ post_body: 'filled' });
         fireEvent.click(screen.getByTestId('perps-row'));
         expect(mocks.push).toHaveBeenCalledTimes(2);
+    });
+
+    test('clicking a live row (body + location_url only) jumps to the location_url path', () => {
+        renderNotification({
+            post_body: 'Your Sell order for 2.8 NEAR filled at $3.6.',
+            location_url: 'https://staging.firefly.social/perpetuals/NEAR?accountTab=positions',
+        });
+        fireEvent.click(screen.getByTestId('perps-row'));
+        expect(mocks.push).toHaveBeenCalledExactlyOnceWith('/perpetuals/NEAR?accountTab=positions');
     });
 });

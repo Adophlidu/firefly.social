@@ -74,4 +74,20 @@ describe('PerpsNotificationItem click target', () => {
         expect(mocks.push).not.toHaveBeenCalled();
         view.unmount();
     });
+
+    it('routes a live row through location_url, keeping its query', () => {
+        const view = render(
+            createElement(PerpsNotificationItem, {
+                notification: perpsNotification({
+                    post_body: 'Your Sell order for 2.8 NEAR filled at $3.6.',
+                    location_url: 'https://staging.firefly.social/perpetuals/NEAR?accountTab=positions',
+                }),
+            }),
+        );
+
+        expect(getRow().dataset.clickable).toBe('true');
+        fireEvent.click(getRow());
+        expect(mocks.push).toHaveBeenCalledWith('/perpetuals/NEAR?accountTab=positions');
+        view.unmount();
+    });
 });

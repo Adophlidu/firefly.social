@@ -30,25 +30,47 @@ function firstString(...values: unknown[]): string | undefined {
     return undefined;
 }
 
+/**
+ * The in-app perps path carried by `location_url`, e.g.
+ * `https://staging.firefly.social/perpetuals/NEAR?accountTab=positions` →
+ * `/perpetuals/NEAR?accountTab=positions`. Only the path is kept (the writer's
+ * host may be any environment) and only `/perpetuals/…` destinations are
+ * accepted, so a stray URL cannot send the user somewhere unexpected.
+ */
+function resolvePerpsPathFromLocationUrl(locationUrl: string | undefined): string | null {
+    if (!locationUrl) return null;
+
+    try {
+        const url = new URL(locationUrl, 'https://firefly.social');
+        return url.pathname.startsWith('/perpetuals/') ? `${url.pathname}${url.search}` : null;
+    } catch {
+        return null;
+    }
+}
+
 export interface PerpsNotificationDisplay {
     coin: string | null;
     /** The raw `post_body` sentence, shown verbatim like the native apps do. */
     body: string | null;
-    /** Any non-empty `coin`/`symbol`; the perps route resolves a bare ticker too. */
+    /** The path the row opens: `location_url` when it carries one, else the coin's market page. */
     clickTarget: string | null;
 }
 
 /**
  * Maps the raw payload onto render inputs. Live rows carry the details only in
- * the pre-formatted `post_body` (no `coin`/`side`/`amount`/`price`), so the
- * sentence is shown as-is; the structured fields, once the writers send them,
- * only feed the coin fallback and the click target.
+ * the pre-formatted `post_body` and the `location_url` (no
+ * `coin`/`side`/`amount`/`price`), so the sentence is shown as-is and the jump
+ * follows `location_url` — which also keeps the writer's account tab. The
+ * structured fields, once the writers send them, only feed the coin fallback
+ * and the click fallback.
  */
 export function resolvePerpsNotificationDisplay(data: PerpsNotification['data']): PerpsNotificationDisplay {
+    const coin = firstString(data.coin, data.symbol);
     return {
         coin: resolvePerpsCoin(data),
         body: firstString(data.post_body) ?? null,
-        clickTarget: firstString(data.coin, data.symbol) ?? null,
+        clickTarget:
+            resolvePerpsPathFromLocationUrl(firstString(data.location_url)) ?? (coin ? toPerpsMarketPath(coin) : null),
     };
 }
 
@@ -59,7 +81,7 @@ export const PerpsNotificationItem = memo<PerpsNotificationItemProps>(function P
 
     const handleClick = useCallback(() => {
         if (!clickTarget) return;
-        router.push(toPerpsMarketPath(clickTarget));
+        router.push(clickTarget);
     }, [router, clickTarget]);
 
     // Rows without a post_body degrade to a coin sentence; the title alone carries the event.
