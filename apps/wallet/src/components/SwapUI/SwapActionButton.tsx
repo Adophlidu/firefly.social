@@ -207,14 +207,17 @@ export const SwapActionButton = memo(function SwapActionButton({
 
     const isDisabled = disabled || buttonState.disabled || loading;
 
+    // `flex-none` (not `grow-0 shrink-0`) so the merge drops the base `flex-1`
+    // (`flex: 1 1 0%`): with a 0% basis an explicit height is void on a column
+    // flex item and the button collapses to its label height. `h-12` matches the
+    // Transfer page CTA (48px).
+    const actionClassName =
+        'box-border flex-none h-12 w-full rounded-[48px] text-base font-bold leading-[32px] transition-opacity';
+
     if (isSwapBlocked) {
         return (
             <RestrictedRegionTooltip>
-                <ActionButton
-                    type="button"
-                    className="box-border h-14 w-full shrink-0 grow-0 rounded-[48px] text-base font-bold leading-[32px] transition-opacity"
-                    disabled
-                >
+                <ActionButton type="button" className={actionClassName} disabled>
                     <Trans>Restricted Region</Trans>
                 </ActionButton>
             </RestrictedRegionTooltip>
@@ -224,7 +227,7 @@ export const SwapActionButton = memo(function SwapActionButton({
     return (
         <ActionButton
             type="button"
-            className="box-border h-14 w-full shrink-0 grow-0 rounded-[48px] text-base font-bold leading-[32px] transition-opacity"
+            className={actionClassName}
             onClick={buttonState.onClick ?? onClick}
             disabled={isDisabled}
         >
