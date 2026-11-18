@@ -311,9 +311,13 @@ export const MessageList = memo(function MessageList({
         const content = contentRef.current;
         if (!container || !content || typeof ResizeObserver === 'undefined') return;
 
+        let lastScrollTop = container.scrollTop;
         const onScroll = () => {
             if (!jumpingRef.current) syncActiveTurn();
-            const distance = container.scrollHeight - container.scrollTop - container.clientHeight;
+            const scrollTop = container.scrollTop;
+            const scrolledUp = scrollTop < lastScrollTop - 1;
+            lastScrollTop = scrollTop;
+            const distance = container.scrollHeight - scrollTop - container.clientHeight;
             const nearBottom = distance <= FOLLOW_THRESHOLD_PX;
             // Instant pins fire `scroll` synchronously; ignore those so a layout
             // jump mid-stream cannot unstick follow. Smooth "jump to bottom" is
@@ -322,7 +326,9 @@ export const MessageList = memo(function MessageList({
                 if (nearBottom) programmaticScrollRef.current = false;
                 return;
             }
-            syncFollowing(nearBottom);
+            // Any upward scroll off the tail unsticks follow, even inside the threshold;
+            // otherwise small wheel steps re-follow and the next pin yanks the view back.
+            syncFollowing(scrolledUp && distance > 1 ? false : nearBottom);
             userScrollingRef.current = false;
         };
         const onUserScrollIntent = () => {
