@@ -38,6 +38,7 @@ vi.mock('#/components/ListInPage.js', () => ({ ListInPage: listInPage }));
 vi.mock('#/components/Prediction/PredictionActivityItem.js', () => ({
     PredictionActivityItem: predictionActivityItem,
 }));
+vi.mock('#/hooks/useFeedCursorRecovery.js', () => ({ useFeedCursorRecovery: vi.fn() }));
 vi.mock('#/hooks/useHomeFeedInitialData.js', () => ({ useHomeFeedInitialData }));
 vi.mock('#/hooks/useLocale.js', () => ({ useLocale: () => Locale.en }));
 vi.mock('#/hooks/usePersonalizedFeedReconciliation.js', () => ({ usePersonalizedFeedReconciliation }));
@@ -55,6 +56,7 @@ import {
     DiscoverPredictionTimeline,
     DiscoverPredictionTimelineFallback,
 } from '#/components/Prediction/DiscoverPredictionTimeline.js';
+import { FetchError } from '#/constants/error.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 interface CapturedQueryOptions {
@@ -63,6 +65,7 @@ interface CapturedQueryOptions {
     meta?: Record<string, unknown>;
     queryFn: (options: { pageParam: string; signal: AbortSignal }) => Promise<unknown>;
     queryKey: unknown[];
+    select: (data: { pageParams: string[]; pages: unknown[] }) => unknown[];
     staleTime?: number;
 }
 
@@ -182,5 +185,37 @@ describe('DiscoverPredictionTimeline', () => {
         );
         await getQueryOptions().queryFn({ pageParam: 'personalized-cursor', signal });
         expect(getDiscoverBetsFeed).toHaveBeenCalledWith(expect.objectContaining({ withSession: true }));
+    });
+
+    test('restarts from the first page when a load-more cursor expired', async () => {
+        renderToStaticMarkup(
+            createElement(DiscoverPredictionTimeline, {
+                initialFeedSeed: { data: initialData, status: 'complete' },
+            }),
+        );
+        const options = getQueryOptions();
+        getDiscoverBetsFeed.mockReset();
+        getDiscoverBetsFeed
+            .mockRejectedValueOnce(
+                new FetchError(
+                    'failed to fetch',
+                    'https://example.com/v2/feed/discover/bets',
+                    400,
+                    'Bad Request',
+                    JSON.stringify({ code: 2800, error: ['Cursor expired; refresh without cursor'] }),
+                ),
+            )
+            .mockImplementationOnce((request) => Promise.resolve(createPageable([activity], request.indicator)));
+
+        const page = await options.queryFn({ pageParam: 'expired-cursor', signal: new AbortController().signal });
+
+        expect(getDiscoverBetsFeed.mock.calls.map(([request]) => request.indicator.id)).toEqual(['expired-cursor', '']);
+        expect(page).toMatchObject({ data: [activity], restarted: true });
+        expect(
+            options.select({
+                pageParams: ['', 'expired-cursor'],
+                pages: [createPageable([{ slug: 'stale' }], createIndicator()), page],
+            }),
+        ).toEqual([activity]);
     });
 });

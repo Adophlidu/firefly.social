@@ -7724,6 +7724,9 @@ msgstr "Hándicap de Nashor"
 msgid "Connected wallet"
 msgstr "Billetera conectada"
 
+msgid "Feed refreshed"
+msgstr "Feed actualizado"
+
 msgid "Perpetuals"
 msgstr "Perpetuos"
 

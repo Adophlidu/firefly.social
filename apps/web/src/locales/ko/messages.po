@@ -7681,6 +7681,9 @@ msgstr "내셔 핸디캡"
 msgid "Connected wallet"
 msgstr "연결된 지갑"
 
+msgid "Feed refreshed"
+msgstr "피드를 새로 고쳤습니다"
+
 msgid "Perpetuals"
 msgstr "무기한 계약"
 

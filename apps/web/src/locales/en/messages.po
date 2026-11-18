@@ -7723,6 +7723,9 @@ msgstr "Nashor Handicap"
 msgid "Connected wallet"
 msgstr "Connected wallet"
 
+msgid "Feed refreshed"
+msgstr "Feed refreshed"
+
 msgid "Perpetuals"
 msgstr "Perpetuals"
 

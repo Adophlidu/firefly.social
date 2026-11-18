@@ -7681,6 +7681,9 @@ msgstr "纳什男爵让分"
 msgid "Connected wallet"
 msgstr "已关联钱包"
 
+msgid "Feed refreshed"
+msgstr "列表已更新"
+
 msgid "Perpetuals"
 msgstr "永续合约"
 
