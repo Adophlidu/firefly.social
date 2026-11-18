@@ -88,11 +88,23 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     const position = leverage ? `${leverage}x ${toDirection}` : toDirection;
     const notional = formatTokenUSD(activity.notional);
     const price = `$${formatPrice(activity.avg_px)}`;
+    const saveScrollIndex = () => {
+        if (listKey && !isUndefined(index) && !disableScrollRestore) setScrollIndex(listKey, index);
+    };
+    // The summary sits inside a ClickableArea that cancels clicks, so the chip stops
+    // propagation itself to keep its own navigation (and Cmd/middle-click) working.
     const coin = (
-        <span className="mx-0.5 inline-flex h-7 items-center gap-1 rounded-full bg-bg py-1 pl-1 pr-2 align-middle text-lightMain">
+        <Link
+            href={tradePath}
+            onClick={(event) => {
+                event.stopPropagation();
+                saveScrollIndex();
+            }}
+            className="mx-0.5 inline-flex h-7 items-center gap-1 rounded-full bg-bg py-1 pl-1 pr-2 align-middle text-lightMain hover:underline"
+        >
             <PerpsCoinIcon coin={activity.coin} name={coinName} logo={activity.coin_info?.logo} size={20} />
             {coinName}
-        </span>
+        </Link>
     );
 
     const root = useRef(null!);
@@ -107,7 +119,7 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
             onClick={() => {
                 const selection = window.getSelection();
                 if (selection && selection.toString().length !== 0) return;
-                if (listKey && !isUndefined(index) && !disableScrollRestore) setScrollIndex(listKey, index);
+                saveScrollIndex();
 
                 router.push(tradePath);
             }}
