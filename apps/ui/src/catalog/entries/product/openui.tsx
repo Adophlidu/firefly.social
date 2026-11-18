@@ -2,6 +2,24 @@ import type { CatalogCategory } from '#/catalog/types.js';
 import { OpenUiReplyDemo, OpenUiStreamingDemo } from '#/components/catalog/product/openui/OpenUiReplyDemo.js';
 import { fence, OPENUI_PROGRAMS, OPENUI_SAMPLES } from '#/components/catalog/product/openui/openUiSamples.js';
 
+type ProgramKey = keyof typeof OPENUI_PROGRAMS;
+type SampleKey = keyof typeof OPENUI_SAMPLES;
+
+/** One example: the reply rendered live, and the program it contains as Usage. */
+function demo(label: string, description: string, key: ProgramKey & SampleKey) {
+    return {
+        label,
+        description,
+        render: <OpenUiReplyDemo source={OPENUI_SAMPLES[key]} />,
+        usage: fence(OPENUI_PROGRAMS[key]),
+    };
+}
+
+/** A whole reply, several programs between prose: Usage shows the reply as the agent writes it. */
+function recipe(label: string, description: string, key: SampleKey) {
+    return { label, description, render: <OpenUiReplyDemo source={OPENUI_SAMPLES[key]} />, usage: OPENUI_SAMPLES[key] };
+}
+
 export const openUiCategory: CatalogCategory = {
     slug: 'openui',
     section: 'product',
@@ -13,7 +31,7 @@ export const openUiCategory: CatalogCategory = {
             slug: 'openui',
             title: 'Overview',
             description:
-                'Live @dimensiondev/ui/openui/OpenUiReply. When the chat preference responseFormat is "openui", the agent writes markdown prose with ```openui-lang fences between paragraphs. AssistantMessage detects such a reply and hands it to OpenUiReply, which splits it into segments: prose goes through Markdown, each program gets its own lazily loaded OpenUI Renderer with the Firefly library (Box, Row, Col, Title, Text, Caption and the client-tool cards). Arguments are positional; a statement the parser cannot read only drops its node.',
+                'Live @dimensiondev/ui/openui/OpenUiReply. When the chat preference responseFormat is "openui", the agent writes markdown prose with ```openui-lang fences between paragraphs. AssistantMessage detects such a reply and hands it to OpenUiReply, which splits it into segments: prose goes through Markdown, each program gets its own lazily loaded OpenUI Renderer with the Firefly library (layout, data, lists, actions and the client-tool cards, each on its own page here). Arguments are positional; a statement the parser cannot read only drops its node.',
             examples: [
                 {
                     description: 'A headline answer between two paragraphs.',
@@ -40,47 +58,98 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
             slug: 'openui-layout',
             title: 'Layout',
             description:
-                'Layout nodes, named after ChatKit widgets, plus KeyValue for detail lists. Box is the root of every block; Row places 2–3 children side by side in equal, wrapping columns; Col stacks children inside a Row. Title, Text and Caption are plain-text leaves. Enum props fall back to a default while half-streamed, and containers nested past depth 4 draw nothing.',
+                'Layout nodes, named after ChatKit widgets. Box is the root of every block; Row places 2–3 children side by side in equal, wrapping columns; Col stacks children inside a Row; Card groups a few nodes on a bordered surface; Divider separates groups inside it. Title, Text and Caption are plain-text leaves. Enum props fall back to a default while half-streamed, and containers nested past depth 4 draw nothing.',
             examples: [
+                demo(
+                    'text',
+                    'Title(value, size?, weight?, textAlign?), Text(value, weight?, color?, textAlign?), Caption(value, textAlign?).',
+                    'textStyles',
+                ),
+                demo('comparison', 'A Row of two Cols comparing values.', 'comparison'),
+                demo('centered', 'align = "center" on Box, Row and Col.', 'centeredRow'),
+                demo('divider', 'Divider() between the numbers and the details of a Card.', 'divider'),
+            ],
+        },
+        {
+            slug: 'openui-data',
+            title: 'Data',
+            description:
+                'Nodes that present figures and facts: Stats of Stat for 2–4 headline numbers, Badge for a one-word verdict, Progress for one share, KeyValue for a list of details, and Gauge for one reading on a 0–100 dial. Every figure is copied from a tool result.',
+            examples: [
+                demo(
+                    'stats + progress',
+                    'Stats(items) of Stat(label, value, change?, trend?), then Progress(value, label?, color?). trend colours the change.',
+                    'stats',
+                ),
+                demo('badges', 'Badge(label, color?): neutral, success, danger, warning.', 'badges'),
+                demo(
+                    'key-value',
+                    'KeyValue(items) of KeyValueItem(label, value, color?): a vertical list of 4 to 12 facts about one thing. Long values such as a contract address wrap; color tints a verdict.',
+                    'keyValue',
+                ),
+                demo(
+                    'key-value in cards',
+                    'A KeyValue inside each Card of a Row: two things compared detail by detail.',
+                    'keyValueInCards',
+                ),
                 {
-                    label: 'text',
-                    description:
-                        'Title(value, size?, weight?, textAlign?), Text(value, weight?, color?, textAlign?), Caption(value, textAlign?).',
-                    render: <OpenUiReplyDemo source={OPENUI_SAMPLES.textStyles} />,
-                    usage: fence(OPENUI_PROGRAMS.textStyles),
+                    ...recipe(
+                        'gauge',
+                        'Gauge(value, label?, zones?). zones split the dial into bands {to, label, color?}; the band holding the value is highlighted and printed. Values outside 0–100 are clamped.',
+                        'gauge',
+                    ),
+                    usage: fence(OPENUI_PROGRAMS.gauge),
                 },
-                {
-                    label: 'comparison',
-                    description: 'A Row of two Cols comparing values.',
-                    render: <OpenUiReplyDemo source={OPENUI_SAMPLES.comparison} />,
-                    usage: fence(OPENUI_PROGRAMS.comparison),
-                },
-                {
-                    label: 'key-value',
-                    description:
-                        'KeyValue(items) of KeyValueItem(label, value, color?): a vertical list of 4 to 12 facts about one thing. Long values such as a contract address wrap; color tints a verdict.',
-                    render: <OpenUiReplyDemo source={OPENUI_SAMPLES.keyValue} />,
-                    usage: fence(OPENUI_PROGRAMS.keyValue),
-                },
-                {
-                    label: 'key-value in cards',
-                    description: 'A KeyValue inside each Card of a Row: two things compared detail by detail.',
-                    render: <OpenUiReplyDemo source={OPENUI_SAMPLES.keyValueInCards} />,
-                    usage: fence(OPENUI_PROGRAMS.keyValueInCards),
-                },
-                {
-                    label: 'centered',
-                    description: 'align = "center" on Box, Row and Col.',
-                    render: <OpenUiReplyDemo source={OPENUI_SAMPLES.centeredRow} />,
-                    usage: fence(OPENUI_PROGRAMS.centeredRow),
-                },
+                demo(
+                    'gauges in a row',
+                    'Two Gauges side by side; without zones the dial fills to the value.',
+                    'gaugeRow',
+                ),
+            ],
+        },
+        {
+            slug: 'openui-lists',
+            title: 'Lists & timelines',
+            description:
+                'EntityList is a client-tool card (@firefly/entity-list) for rankings and short lists: up to ten rows of avatar or logo, name, second line, and a value with its change. It counts as one card against the reply budget however many rows it has. Timeline is a layout node for steps and dated events.',
+            examples: [
+                demo(
+                    'ranked list',
+                    'EntityList(items, title?, ranked?). Each row is {name, href?, image?, subtitle?, value?, change?, trend?}. ranked numbers the rows; a row with a firefly.social href opens that page.',
+                    'entityList',
+                ),
+                demo(
+                    'people',
+                    'Without images the row shows an initial. A link to any site other than a recognised firefly.social page is dropped, and the row stays.',
+                    'entityListPeople',
+                ),
+                demo(
+                    'steps',
+                    'Timeline(items) of TimelineItem(title, time?, caption?, state?). done is green, current is ringed and bold, upcoming is muted.',
+                    'timelineSteps',
+                ),
+                demo('history in a card', 'A dated Timeline inside a Card.', 'timelineHistory'),
+            ],
+        },
+        {
+            slug: 'openui-actions',
+            title: 'Actions',
+            description:
+                'Link(label, href, variant?) opens a firefly.social page: a token, profile, post, wallet, prediction market, perps market or search. variant is link (inline text), primary (the one main action) or secondary. Only pages the chat recognises as link chips are followed, so a prompt-injected link cannot send the viewer anywhere else.',
+            examples: [
+                demo('variants', 'A primary and a secondary Link in a Row, then an inline link.', 'links'),
+                demo(
+                    'refused',
+                    'Links to another site: the button is dropped, the inline link keeps its words as plain text.',
+                    'linkRefused',
+                ),
             ],
         },
         {
             slug: 'openui-cards',
             title: 'Cards',
             description:
-                'Every @dimensiondev/ai-client-tools card is also an OpenUI component (TokenCard, PriceChart, PerpsCard, PredictionEvent, PredictionTrader, ArticleCard, WalletCard, TransactionCard, SocialPost, SocialProfile, SocialChannel, SandboxPreview, ImageGallery, DataChart), generated from the same schema and rendered through the same ClientToolCard. Required arguments come first, then optional ones, each in schema order. A card shows a skeleton while its program streams, and a reply draws at most four cards.',
+                'Every @dimensiondev/ai-client-tools card is also an OpenUI component (TokenCard, PriceChart, PerpsCard, PredictionEvent, PredictionTrader, ArticleCard, WalletCard, TransactionCard, SocialPost, SocialProfile, SocialChannel, SandboxPreview, ImageGallery, DataChart, EntityList), generated from the same schema and rendered through the same ClientToolCard. Required arguments come first, then optional ones, each in schema order. A card shows a skeleton while its program streams, and a reply draws at most four cards.',
             examples: [
                 {
                     label: 'row',
@@ -100,6 +169,20 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     render: <OpenUiReplyDemo source={OPENUI_SAMPLES.socialCards} />,
                     usage: fence(OPENUI_PROGRAMS.socialCards),
                 },
+                {
+                    label: 'card budget',
+                    description: 'Six TokenCards in the program; only the first four render.',
+                    render: <OpenUiReplyDemo source={OPENUI_SAMPLES.budget} />,
+                    usage: fence(OPENUI_PROGRAMS.budget),
+                },
+            ],
+        },
+        {
+            slug: 'openui-media',
+            title: 'Media & charts',
+            description:
+                'Two client-tool cards that carry what they draw: ImageGallery (@firefly/image-gallery) for what something looks like, and DataChart (@firefly/data-chart) for numbers that compare or change. Both copy their content from a tool result in the same turn; the client re-validates every field.',
+            examples: [
                 {
                     label: 'image gallery',
                     description:
@@ -127,12 +210,26 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     render: <OpenUiReplyDemo source={OPENUI_SAMPLES.lineChart} />,
                     usage: fence(OPENUI_PROGRAMS.lineChart),
                 },
-                {
-                    label: 'card budget',
-                    description: 'Six TokenCards in the program; only the first four render.',
-                    render: <OpenUiReplyDemo source={OPENUI_SAMPLES.budget} />,
-                    usage: fence(OPENUI_PROGRAMS.budget),
-                },
+            ],
+        },
+        {
+            slug: 'openui-recipes',
+            title: 'Recipes',
+            description:
+                'Whole replies as the agent writes them: prose with one or more openui-lang programs between paragraphs, combining layout, data, lists, actions and cards. Use them as the reference for what a good answer looks like.',
+            examples: [
+                recipe(
+                    'token deep-dive',
+                    'A Card with headline Stats, a Divider, a KeyValue of details and two Links.',
+                    'recipeToken',
+                ),
+                recipe('how-to', 'A Timeline of steps, then a primary Link to start.', 'recipeBridge'),
+                recipe(
+                    'market mood',
+                    'A Gauge for sentiment, then a ranked EntityList: two programs in one reply.',
+                    'recipeSentiment',
+                ),
+                recipe('what it looks like', 'An ImageGallery between two paragraphs.', 'gallery'),
             ],
         },
     ],

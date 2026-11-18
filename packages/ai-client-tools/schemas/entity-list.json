@@ -1,0 +1,96 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/entity-list",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": [
+        "polymarket_traders",
+        "rootdata_hot_people",
+        "rootdata_top_projects",
+        "firefly_token_search",
+        "market_data",
+        "farcaster_get_followers",
+        "lens_get_followers"
+    ],
+    "description": "Render a compact list of up to ten people, tokens, traders, projects or accounts, one row each, inline in the reply after the sentence it supports. Use it for rankings and short lists (top traders, trending tokens, who to follow) where a full card per entity would not fit. This is a client UI tool — do not call it as a server function. Copy every field from the tool result you listed: name, image, the value and change exactly as returned. Set href to the entity's firefly.social page (built from ids in the result, see Linking Firefly pages) or leave it out; links to other sites are dropped. Set ranked when the order is a ranking.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/entity-list/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["items"],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name"],
+                    "properties": {
+                        "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80,
+                            "description": "Display name, symbol or handle."
+                        },
+                        "href": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "pattern": "^https://firefly\\.social/",
+                            "description": "The entity's firefly.social page."
+                        },
+                        "image": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "pattern": "^https://",
+                            "description": "Avatar or logo URL (https)."
+                        },
+                        "subtitle": {
+                            "type": "string",
+                            "maxLength": 80,
+                            "description": "Second line: handle, ticker or category."
+                        },
+                        "value": {
+                            "type": "string",
+                            "maxLength": 24,
+                            "description": "The figure the list is ranked by, formatted (\"$1.2M\", \"84%\")."
+                        },
+                        "change": {
+                            "type": "string",
+                            "maxLength": 16,
+                            "description": "How the value moved (\"+4.2%\")."
+                        },
+                        "trend": {
+                            "type": "string",
+                            "enum": ["up", "down", "neutral"],
+                            "description": "Colours change: up is green, down is red."
+                        }
+                    }
+                },
+                "description": "One to ten rows, in display order."
+            },
+            "ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "toolCallId the rows came from."
+            },
+            "title": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "Optional heading over the list."
+            },
+            "ranked": {
+                "type": "boolean",
+                "description": "Number the rows 1, 2, 3… when the order is a ranking."
+            }
+        }
+    }
+}

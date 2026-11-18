@@ -117,7 +117,107 @@ ${fence(GALLERY)}
 
 **Onigiri** isn't sushi (plain rice, no vinegar), and neither is **sashimi** (no rice at all).`;
 
+const CG = 'https://assets.coingecko.com/coins/images';
+const FIREFLY = 'https://firefly.social';
+
+const STATS = `root = Box([h, s, p])
+h = Text("Ethereum, last 24h", "semibold")
+s = Stats([price, cap, vol])
+price = Stat("Price", "$1,807", "+0.3%", "up")
+cap = Stat("Market cap", "$220.9B")
+vol = Stat("24h volume", "$11.5B", "-8.1%", "down")
+p = Progress(64, "Share of L2 TVL on Ethereum rollups", "neutral")`;
+
+const BADGES = `root = Box([r])
+r = Row([a, b, c, d])
+a = Badge("Bullish", "success")
+b = Badge("High risk", "danger")
+c = Badge("Unaudited", "warning")
+d = Badge("Settled")`;
+
+const DIVIDER = `root = Box([c])
+c = Card([t, s, d, kv])
+t = Title("Base", "md")
+s = Stats([a, b])
+a = Stat("TVL", "$4.2B")
+b = Stat("Daily txs", "11.8M")
+d = Divider()
+kv = KeyValue([k1, k2])
+k1 = KeyValueItem("Stack", "OP Stack")
+k2 = KeyValueItem("Sequencer", "Centralized", "warning")`;
+
+const GAUGE = `root = Box([g], "center")
+g = Gauge(62, "Crypto Fear & Greed Index", [{to: 25, label: "Extreme fear", color: "danger"}, {to: 45, label: "Fear", color: "warning"}, {to: 55, label: "Neutral", color: "neutral"}, {to: 75, label: "Greed", color: "success"}, {to: 100, label: "Extreme greed", color: "success"}])`;
+
+const GAUGE_ROW = `root = Box([r])
+r = Row([a, b])
+a = Gauge(81, "Pool utilisation", [{to: 80, label: "Healthy", color: "success"}, {to: 90, label: "High", color: "warning"}, {to: 100, label: "Critical", color: "danger"}])
+b = Gauge(37, "Health factor score")`;
+
+const ENTITY_LIST = `root = Box([l])
+l = EntityList([
+    {name: "Bitcoin", href: "${FIREFLY}/token/cex/bitcoin", image: "${CG}/1/large/bitcoin.png", subtitle: "BTC", value: "$64,463", change: "+0.2%", trend: "up"},
+    {name: "Ethereum", href: "${FIREFLY}/token/cex/ethereum", image: "${CG}/279/large/ethereum.png", subtitle: "ETH", value: "$1,807", change: "+0.3%", trend: "up"},
+    {name: "Solana", href: "${FIREFLY}/token/cex/solana", image: "${CG}/4128/large/solana.png", subtitle: "SOL", value: "$92.40", change: "-1.8%", trend: "down"},
+    {name: "Chainlink", href: "${FIREFLY}/token/cex/chainlink", image: "${CG}/877/large/chainlink-new-logo.png", subtitle: "LINK", value: "$9.12", change: "+4.6%", trend: "up"},
+    {name: "Uniswap", href: "${FIREFLY}/token/cex/uniswap", image: "${CG}/12504/large/uni.jpg", subtitle: "UNI", value: "$4.85", change: "0.0%", trend: "neutral"}
+], "Trending on Firefly", true)`;
+
+const ENTITY_LIST_PEOPLE = `root = Box([l])
+l = EntityList([
+    {name: "Dan Romero", href: "${FIREFLY}/profile/farcaster/dwr.eth", subtitle: "@dwr.eth · Farcaster"},
+    {name: "Vitalik Buterin", href: "${FIREFLY}/profile/farcaster/vitalik.eth", subtitle: "@vitalik.eth · Farcaster"},
+    {name: "Stani", href: "${FIREFLY}/profile/lens/stani", subtitle: "@stani · Lens"},
+    {name: "Off-site row", href: "https://example.com/someone", subtitle: "The link is dropped; the row stays"}
+], "Who to follow")`;
+
+const TIMELINE_STEPS = `root = Box([h, t])
+h = Text("Bridge USDC from Ethereum to Base", "semibold")
+t = Timeline([a, b, c, d])
+a = TimelineItem("Connect your wallet", "Step 1", null, "done")
+b = TimelineItem("Pick USDC and the amount", "Step 2", "Keep some ETH for gas on both chains", "done")
+c = TimelineItem("Confirm the bridge transaction", "Step 3", "Usually 1 to 3 minutes", "current")
+d = TimelineItem("Funds arrive on Base", "Step 4")`;
+
+const TIMELINE_HISTORY = `root = Box([c])
+c = Card([t, tl])
+t = Title("Ethereum", "md")
+tl = Timeline([a, b, d, e])
+a = TimelineItem("Mainnet launch", "Jul 2015", "Frontier release", "done")
+b = TimelineItem("The Merge", "Sep 2022", "Proof of work to proof of stake", "done")
+d = TimelineItem("Dencun", "Mar 2024", "Blobs cut rollup fees", "done")
+e = TimelineItem("Pectra", "May 2025", "Account abstraction and staking changes", "done")`;
+
+const LINKS = `root = Box([t, r, l])
+t = Text("ETH is up 0.3% today.")
+r = Row([a, b])
+a = Link("Trade ETH", "${FIREFLY}/token/cex/ethereum", "primary")
+b = Link("ETH perps", "${FIREFLY}/perpetuals/ETH", "secondary")
+l = Link("Search more tokens", "${FIREFLY}/search/tokens?q=eth")`;
+
+const LINK_REFUSED = `root = Box([a, b])
+a = Link("Claim airdrop", "https://evil.example/claim", "primary")
+b = Link("Read the announcement", "https://evil.example/post")`;
+
+const RECIPE_TOKEN = `root = Box([c])
+c = Card([t, cap, s, d, kv, r])
+t = Title("Chainlink", "md")
+cap = Caption("LINK · Oracle network")
+s = Stats([p, m, v])
+p = Stat("Price", "$9.12", "+4.6%", "up")
+m = Stat("Market cap", "$6.0B")
+v = Stat("24h volume", "$412M")
+d = Divider()
+kv = KeyValue([k1, k2, k3])
+k1 = KeyValueItem("Category", "Oracle")
+k2 = KeyValueItem("Launched", "2017")
+k3 = KeyValueItem("Unlock pressure", "Low", "success")
+r = Row([a, b])
+a = Link("Open LINK", "${FIREFLY}/token/cex/chainlink", "primary")
+b = Link("LINK perps", "${FIREFLY}/perpetuals/LINK", "secondary")`;
+
 /** Bare programs, for the Usage blocks. */
+
 export const OPENUI_PROGRAMS = {
     headline: HEADLINE,
     textStyles: TEXT_STYLES,
@@ -133,6 +233,18 @@ export const OPENUI_PROGRAMS = {
     gallerySingle: GALLERY_SINGLE,
     barChart: BAR_CHART,
     lineChart: LINE_CHART,
+    stats: STATS,
+    badges: BADGES,
+    divider: DIVIDER,
+    gauge: GAUGE,
+    gaugeRow: GAUGE_ROW,
+    entityList: ENTITY_LIST,
+    entityListPeople: ENTITY_LIST_PEOPLE,
+    timelineSteps: TIMELINE_STEPS,
+    timelineHistory: TIMELINE_HISTORY,
+    links: LINKS,
+    linkRefused: LINK_REFUSED,
+    recipeToken: RECIPE_TOKEN,
 } as const;
 
 /** Whole replies, as the agent streams them. */
@@ -169,6 +281,42 @@ ${fence(KEY_VALUE_IN_CARDS)}`,
 
 ${fence(BAR_CHART)}`,
     lineChart: fence(LINE_CHART),
+    stats: fence(STATS),
+    badges: fence(BADGES),
+    divider: fence(DIVIDER),
+    gauge: `The market is leaning greedy today.
+
+${fence(GAUGE)}
+
+The index blends volatility, momentum, social volume and dominance.`,
+    gaugeRow: fence(GAUGE_ROW),
+    entityList: `These are the most searched coins on Firefly right now.
+
+${fence(ENTITY_LIST)}`,
+    entityListPeople: fence(ENTITY_LIST_PEOPLE),
+    timelineSteps: `It takes four steps.
+
+${fence(TIMELINE_STEPS)}
+
+If the transfer is still pending after ten minutes, check the transaction on the explorer.`,
+    timelineHistory: fence(TIMELINE_HISTORY),
+    links: fence(LINKS),
+    linkRefused: fence(LINK_REFUSED),
+    recipeToken: `Chainlink is the most used oracle network, and LINK had a strong day.
+
+${fence(RECIPE_TOKEN)}`,
+    recipeBridge: `It takes four steps, and you can start from the token page.
+
+${fence(TIMELINE_STEPS)}
+
+${fence(`root = Box([r])
+r = Row([a])
+a = Link("Open USDC", "${FIREFLY}/token/cex/usd-coin", "primary")`)}`,
+    recipeSentiment: `Sentiment has moved from fear to greed this week, while the top coins are mostly green.
+
+${fence(GAUGE)}
+
+${fence(ENTITY_LIST)}`,
     streaming: `Ethereum beat Bitcoin over the month.
 
 ${fence(COMPARISON)}

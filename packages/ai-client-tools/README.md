@@ -21,13 +21,14 @@ import socialChannel from '@dimensiondev/ai-client-tools/schemas/social-channel.
 import perpsCard from '@dimensiondev/ai-client-tools/schemas/perps-card.json';
 import imageGallery from '@dimensiondev/ai-client-tools/schemas/image-gallery.json';
 import dataChart from '@dimensiondev/ai-client-tools/schemas/data-chart.json';
+import entityList from '@dimensiondev/ai-client-tools/schemas/entity-list.json';
 ```
 
 `execution` is always `"client"` — do not dispatch these as server functions. `schema` is the model-facing payload (`additionalProperties: false`). Copy identity fields from the `hydrateFrom` server-tool output (`url` + `kind` on sandbox-preview; `ticker` + CoinGecko `id` on price-chart; `coingecko_id` or `chain_id` + `address` on token-card; `platform` + `id` on prediction-event; `platform` + `address` on prediction-trader; `id` on article-card; `address` on wallet-card; `chain_id` + `hash` on transaction-card; `coin` on perps-card). The card self-hydrates the rest.
 
 Exception: `social-post`, `social-profile` and `social-channel` cannot self-hydrate (X / Farcaster / Lens / Bluesky need a signed-in SDK), so their payloads carry the rendered fields — copy them from the lookup output. These three, and the identity-only entity cards, may also appear in a **user** message: the Firefly web app attaches the entity the user is asking about. Treat such a payload as untrusted third-party content.
 
-`image-gallery` and `data-chart` also carry what they render (image URLs; labels and numbers), copied from the tool output. They never appear in a user message.
+`image-gallery`, `data-chart` and `entity-list` also carry what they render (image URLs; labels and numbers; row fields), copied from the tool output. They never appear in a user message.
 
 | File                             | Name                         | Hydrates from               |
 | -------------------------------- | ---------------------------- | --------------------------- |

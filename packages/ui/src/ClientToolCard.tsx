@@ -3,6 +3,7 @@
 import { ArticleClientCard } from '@dimensiondev/ui/ArticleClientCard';
 import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
 import { DataChartCard } from '@dimensiondev/ui/DataChartCard';
+import { EntityListCard } from '@dimensiondev/ui/EntityListCard';
 import { ImageGalleryCard } from '@dimensiondev/ui/ImageGalleryCard';
 import { PerpsCard } from '@dimensiondev/ui/PerpsCard';
 import { PredictionEventCard } from '@dimensiondev/ui/PredictionEventCard';
@@ -19,6 +20,7 @@ import { createContext, memo, type ReactNode, useContext } from 'react';
 
 import { parseArticleCardPayload } from '#/articleCardData.js';
 import { parseDataChartPayload } from '#/dataChartData.js';
+import { parseEntityListPayload } from '#/entityListData.js';
 import { parseImageGalleryPayload } from '#/imageGalleryData.js';
 import { parsePerpsCardPayload } from '#/perpsCardData.js';
 import { parsePredictionEventPayload } from '#/predictionEventData.js';
@@ -152,6 +154,12 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload, comp
         const data = parseDataChartPayload(payload);
         if (!data) return null;
         return <DataChartCard data={data} />;
+    }
+
+    if (name === '@firefly/entity-list') {
+        const data = parseEntityListPayload(payload);
+        if (!data) return null;
+        return <EntityListCard data={data} />;
     }
 
     return (

@@ -34,6 +34,7 @@ After `@dimensiondev/ai-client-tools` is installed, each public tool is one JSON
 | `schemas/perps-card.json`        | `@firefly/perps-card`        | `perps_markets_lookup`      |
 | `schemas/image-gallery.json`     | `@firefly/image-gallery`     | `image_search`              |
 | `schemas/data-chart.json`        | `@firefly/data-chart`        | the data tool you charted   |
+| `schemas/entity-list.json`       | `@firefly/entity-list`       | the ranking tool you listed |
 
 ```ts
 import priceChart from '@dimensiondev/ai-client-tools/schemas/price-chart.json';
@@ -50,6 +51,7 @@ import socialChannel from '@dimensiondev/ai-client-tools/schemas/social-channel.
 import perpsCard from '@dimensiondev/ai-client-tools/schemas/perps-card.json';
 import imageGallery from '@dimensiondev/ai-client-tools/schemas/image-gallery.json';
 import dataChart from '@dimensiondev/ai-client-tools/schemas/data-chart.json';
+import entityList from '@dimensiondev/ai-client-tools/schemas/entity-list.json';
 ```
 
 Envelope format: `schemas/meta.schema.json`. When listing tools, skip `package.json` and `meta.schema.json`.
@@ -320,6 +322,20 @@ Ethereum still holds most of the TVL.
 <!-- firefly-ui
 ```@firefly/data-chart
 {"kind":"bar","labels":["Ethereum","Solana","Base"],"series":[{"name":"TVL","values":[62.1,9.4,4.2]}],"unit":"B","title":"TVL by chain","ref":"<defillama_request toolCallId>"}
+```
+-->
+````
+
+### `@firefly/entity-list`
+
+A compact list of up to ten people, tokens, traders or projects, one row each: optional rank, avatar or logo, name, a second line, and a value with its change on the right. Use it for rankings and short lists where a full card per entity would not fit, and set `ranked` when the order is a ranking. Copy every field from the tool result. `href` is the entity's firefly.social page (see the table below); a link to any other site is dropped and the row stays.
+
+````markdown
+These are the most profitable Polymarket traders this month.
+
+<!-- firefly-ui
+```@firefly/entity-list
+{"items":[{"name":"<trader name>","href":"https://firefly.social/polymarket/profile/<address>","value":"<pnl as returned>","change":"<change as returned>","trend":"up"}],"ranked":true,"ref":"<polymarket_traders toolCallId>"}
 ```
 -->
 ````

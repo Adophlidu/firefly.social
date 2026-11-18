@@ -2,6 +2,7 @@
 
 import articleCard from '@dimensiondev/ai-client-tools/schemas/article-card.json' with { type: 'json' };
 import dataChart from '@dimensiondev/ai-client-tools/schemas/data-chart.json' with { type: 'json' };
+import entityList from '@dimensiondev/ai-client-tools/schemas/entity-list.json' with { type: 'json' };
 import imageGallery from '@dimensiondev/ai-client-tools/schemas/image-gallery.json' with { type: 'json' };
 import perpsCard from '@dimensiondev/ai-client-tools/schemas/perps-card.json' with { type: 'json' };
 import predictionEvent from '@dimensiondev/ai-client-tools/schemas/prediction-event.json' with { type: 'json' };
@@ -151,4 +152,5 @@ export const openUiCards = [
         dataChart,
         'Bar or line chart of numbers copied from a tool result: compare categories or show a trend.',
     ),
+    defineCard(entityList, 'Compact ranked list of up to ten people, tokens, traders or projects: one row each.'),
 ];

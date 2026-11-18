@@ -24,7 +24,7 @@ describe('OpenUI cards', () => {
     });
 
     it('covers the whole client-tool catalog', () => {
-        expect(openUiCards).toHaveLength(14);
+        expect(openUiCards).toHaveLength(15);
     });
 
     it('takes required arguments first, then optional ones', () => {
@@ -100,6 +100,7 @@ describe('OpenUI card argument order', () => {
             SandboxPreview: ['url', 'kind', 'title'],
             ImageGallery: ['images', 'title'],
             DataChart: ['kind', 'labels', 'series', 'title', 'unit'],
+            EntityList: ['items', 'title', 'ranked'],
         });
     });
 });

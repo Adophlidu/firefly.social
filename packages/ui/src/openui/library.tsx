@@ -6,13 +6,14 @@ import { z } from 'zod/v4';
 
 import { InsideLayoutCardContext } from '#/openui/cardBudget.js';
 import { openUiCards } from '#/openui/cards.js';
+import { Divider, Gauge, Link, Timeline, TimelineItem } from '#/openui/layoutExtras.js';
 import { createLibrary, defineComponent } from '#/openui/reactLang.js';
 
 /**
  * What the model may compose inside an OpenUI block: layout nodes and the
  * domain cards. Layout names and props follow ChatKit widgets (`Box`, `Row`,
  * `Col`, `Title`, `Text`, `Caption`, `Card`, `Badge`) so the vocabulary is a published one;
- * `KeyValue` is ours, for the detail lists ChatKit leaves to a table.
+ * `KeyValue`, `Timeline`, `Gauge`, `Divider` and `Link` are ours (see `layoutExtras.tsx`).
  * Arguments are positional in OpenUI Lang: the order of the keys in each
  * `props` object is the wire order, so append new props at the end and never
  * reorder.
@@ -258,7 +259,7 @@ const KeyValueItem = defineComponent({
         color: TONE.optional(),
     }),
     component: ({ props }) => (
-        <div className="border-line flex min-w-0 items-baseline justify-between gap-4 border-b py-2 text-sm leading-5 last:border-b-0">
+        <div className="border-main/10 flex min-w-0 items-baseline justify-between gap-4 border-b py-2 text-sm leading-5 last:border-b-0">
             <dt className="text-second shrink-0">{props.label}</dt>
             {/* A contract address has no break point of its own. */}
             <dd
@@ -307,15 +308,17 @@ function Container({ className, children, ...rest }: { className: string; childr
 }
 
 const cardRefs = openUiCards.map((card) => card.ref);
-const textRefs = [Title.ref, Text.ref, Caption.ref, Badge.ref, Progress.ref] as const;
+const textRefs = [Title.ref, Text.ref, Caption.ref, Badge.ref, Progress.ref, Link.ref] as const;
 const leafRefs = [...textRefs, ...cardRefs] as const;
+/** Full-width blocks: they stack in a Box, Card or Col but never sit side by side, except a Gauge. */
+const blockRefs = [Stats.ref, KeyValue.ref, Timeline.ref, Gauge.ref, Divider.ref] as const;
 
 const Card = defineComponent({
     name: 'Card',
     description:
         'A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things.',
     props: z.object({
-        children: z.array(z.union([...textRefs, Stats.ref, KeyValue.ref])),
+        children: z.array(z.union([...textRefs, ...blockRefs])),
     }),
     component: ({ props, renderNode }) => (
         // `data-openui-card`: a Row gives it a card's minimum width, not a number's.
@@ -332,7 +335,7 @@ const Col = defineComponent({
     name: 'Col',
     description: 'Stacks its children vertically inside a Row: one column of a side-by-side comparison.',
     props: z.object({
-        children: z.array(z.union([...leafRefs, Stats.ref, KeyValue.ref])),
+        children: z.array(z.union([...leafRefs, ...blockRefs])),
         align: ALIGN.optional(),
     }),
     component: ({ props, renderNode }) => (
@@ -347,7 +350,7 @@ const Row = defineComponent({
     description:
         'Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values, or 2 cards: a third card does not fit on the line.',
     props: z.object({
-        children: z.array(z.union([...leafRefs, Stats.ref, Card.ref, Col.ref])),
+        children: z.array(z.union([...leafRefs, Stats.ref, Gauge.ref, Card.ref, Col.ref])),
         align: ALIGN.optional(),
     }),
     component: ({ props, renderNode }) => (
@@ -375,7 +378,7 @@ const Box = defineComponent({
     name: 'Box',
     description: 'The root of every block. Stacks its children vertically; `align` places them on the horizontal axis.',
     props: z.object({
-        children: z.array(z.union([...leafRefs, Stats.ref, KeyValue.ref, Card.ref, Row.ref, Col.ref])),
+        children: z.array(z.union([...leafRefs, ...blockRefs, Card.ref, Row.ref, Col.ref])),
         align: ALIGN.optional(),
     }),
     component: ({ props, renderNode }) => (
@@ -402,6 +405,11 @@ export const fireflyOpenUiLibrary = createLibrary({
         Stat,
         KeyValue,
         KeyValueItem,
+        Timeline,
+        TimelineItem,
+        Gauge,
+        Divider,
+        Link,
         Badge,
         Progress,
         ...openUiCards,
@@ -421,6 +429,11 @@ export const fireflyOpenUiLibrary = createLibrary({
                 'Stat',
                 'KeyValue',
                 'KeyValueItem',
+                'Timeline',
+                'TimelineItem',
+                'Gauge',
+                'Divider',
+                'Link',
                 'Badge',
                 'Progress',
             ],

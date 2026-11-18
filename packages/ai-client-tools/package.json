@@ -19,6 +19,7 @@
         "./schemas/perps-card.json": "./schemas/perps-card.json",
         "./schemas/image-gallery.json": "./schemas/image-gallery.json",
         "./schemas/data-chart.json": "./schemas/data-chart.json",
+        "./schemas/entity-list.json": "./schemas/entity-list.json",
         "./openui/spec.json": "./openui/spec.json"
     },
     "files": [
