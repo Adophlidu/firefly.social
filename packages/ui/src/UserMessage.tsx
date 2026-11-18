@@ -46,11 +46,6 @@ export const UserMessage = memo(function UserMessage({ message, ref, onQuoteClic
             aria-busy={pending || undefined}
             className="flex w-full flex-col items-end gap-1.5"
         >
-            {invocation ? (
-                <div className={cn('w-[min(360px,82%)] [&>*]:!my-0', pending ? pulseCss.pulse : undefined)}>
-                    <ClientToolCard name={invocation.name} payload={invocation.payload} compact />
-                </div>
-            ) : null}
             {images.length > 0 ? (
                 <div
                     className={cn(
@@ -108,13 +103,28 @@ export const UserMessage = memo(function UserMessage({ message, ref, onQuoteClic
                     className={cn('max-w-[min(525px,82%)] px-1', pending ? pulseCss.pulse : undefined)}
                 />
             ) : null}
-            {text ? <UserMessageText text={text} pending={pending} /> : null}
+            {invocation ? (
+                // The attached card and the text share one bubble, the card inset on the page background.
+                <div
+                    className={cn(
+                        'bg-lightBg flex w-[min(360px,82%)] flex-col rounded-[22px] p-1',
+                        pending ? pulseCss.pulse : undefined,
+                    )}
+                >
+                    <div className="[&>*]:!bg-primaryBottom [&>*]:!my-0 [&>*]:!max-w-none [&>*]:!rounded-[18px] [&>*]:!border-transparent">
+                        <ClientToolCard name={invocation.name} payload={invocation.payload} compact />
+                    </div>
+                    {text ? <UserMessageText text={text} pending={false} inset /> : null}
+                </div>
+            ) : text ? (
+                <UserMessageText text={text} pending={pending} />
+            ) : null}
         </div>
     );
 });
 
 /** Long text is clamped to ten lines with a fade and a "Show more" toggle. */
-function UserMessageText({ text, pending }: { text: string; pending: boolean }) {
+function UserMessageText({ text, pending, inset }: { text: string; pending: boolean; inset?: boolean }) {
     const ref = useRef<HTMLDivElement>(null);
     const [expanded, setExpanded] = useState(false);
     const [overflowing, setOverflowing] = useState(false);
@@ -132,7 +142,8 @@ function UserMessageText({ text, pending }: { text: string; pending: boolean }) 
     return (
         <div
             className={cn(
-                'bg-lightBg text-main flex min-w-0 max-w-[min(525px,82%)] flex-col rounded-[22px] px-4 py-2.5',
+                'text-main flex min-w-0 flex-col',
+                inset ? 'px-3 pb-1.5 pt-2' : 'bg-lightBg max-w-[min(525px,82%)] rounded-[22px] px-4 py-2.5',
                 pending ? pulseCss.pulse : undefined,
             )}
         >

@@ -449,7 +449,8 @@ collectSavedArtifacts(message.parts).map((artifact) => <SavedArtifactCard key={a
                 },
                 {
                     label: 'in a user message',
-                    description: 'The card attached to a user turn (compact), above what the user typed.',
+                    description:
+                        'The card attached to a user turn (compact), sharing one bubble with what the user typed.',
                     render: <UserMessageWithCardDemo />,
                     usage: `import { composeUserMessageText } from '@dimensiondev/ui/userClientTools';
 
