@@ -23,10 +23,10 @@ describe('buildReportOnlyCsp', () => {
         expect(directive(csp, 'img-src')).toContain('https://*.firefly.land');
     });
 
-    it('reports to the apps/web beacon route', () => {
+    it('does not send violation reports', () => {
         const csp = buildReportOnlyCsp('https://dev-agent.firefly.land');
-        expect(directive(csp, 'report-uri')).toEqual(['/api/beacon/csp']);
-        expect(directive(csp, 'report-to')).toEqual(['csp-endpoint']);
+        expect(directive(csp, 'report-uri')).toEqual([]);
+        expect(directive(csp, 'report-to')).toEqual([]);
     });
 
     it('skips an unparseable agent host instead of emitting it', () => {

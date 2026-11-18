@@ -80,16 +80,15 @@ describe('CSP handler', () => {
         expect(policy).toContain('wss://ws-live-v2.polymarket.com');
     });
 
-    test('reports violations to the beacon route through report-uri and report-to', () => {
+    test('does not send violation reports', () => {
         const response = handleCSP(new NextRequest('https://firefly.social/'), () => NextResponse.next());
         const policy =
             response?.headers.get('Content-Security-Policy') ??
             response?.headers.get('Content-Security-Policy-Report-Only');
-        const directives = policy?.split('; ') ?? [];
 
-        expect(directives).toContain('report-uri /api/beacon/csp');
-        expect(directives).toContain('report-to csp-endpoint');
-        expect(response?.headers.get('Reporting-Endpoints')).toBe('csp-endpoint="/api/beacon/csp"');
+        expect(policy).not.toContain('report-uri');
+        expect(policy).not.toContain('report-to');
+        expect(response?.headers.has('Reporting-Endpoints')).toBe(false);
     });
 
     test('restricts embedding, base URL, plugins and form targets', () => {

@@ -16,12 +16,6 @@ const EXTRA_SOURCES = IS_DEVELOPMENT
       ]
     : [];
 
-// Violation reports go to our own beacon route (apps/web/src/app/api/beacon/csp/route.ts).
-// `report-uri` is the legacy directive every browser honours; `report-to` + the
-// Reporting-Endpoints header is the Reporting API replacement (Chromium).
-const CSP_REPORT_PATH = '/api/beacon/csp';
-const CSP_REPORT_GROUP = 'csp-endpoint';
-
 // apps/ui assetPrefix (cross-origin /_next chunks when /ui is rewritten onto firefly.social)
 const UI_CATALOG_ORIGINS = [
     'https://firefly-social-ui.firefly.social',
@@ -217,8 +211,6 @@ function buildCSP(): string {
         "base-uri 'self'",
         "object-src 'none'",
         `form-action ${formAction.join(' ')}`,
-        `report-uri ${CSP_REPORT_PATH}`,
-        `report-to ${CSP_REPORT_GROUP}`,
     ].filter(Boolean);
 
     return directives.join('; ');
@@ -238,9 +230,6 @@ export function handleCSP(_request: NextRequest, next: () => NextResponse | unde
             statusText: response.statusText,
             headers: response.headers,
         });
-
-        // Names the `report-to` group; without it browsers drop the reports silently.
-        modifiedResponse.headers.set('Reporting-Endpoints', `${CSP_REPORT_GROUP}="${CSP_REPORT_PATH}"`);
 
         if (IS_DEVELOPMENT) {
             modifiedResponse.headers.set('Content-Security-Policy', csp);
