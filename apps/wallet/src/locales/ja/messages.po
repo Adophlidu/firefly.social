@@ -1524,6 +1524,9 @@ msgstr "PIN が弱すぎます。連続した数字は避けてください。"
 msgid "Selected expiration rule is no longer available. Please select again."
 msgstr "選択した有効期限ルールは利用できなくなりました。もう一度選択してください。"
 
+msgid "Waiting for the funds to arrive..."
+msgstr "着金を待っています..."
+
 msgid "Amount exceeds the available margin"
 msgstr "金額が利用可能な証拠金を超えています"
 
@@ -1733,6 +1736,9 @@ msgstr "PIN が弱すぎます。同じ数字の繰り返しは避けてくだ�
 #. placeholder {0}: subtitle.projectName
 msgid "on {0}"
 msgstr "{0} で"
+
+msgid "Preparing your transfer..."
+msgstr "送金を準備中..."
 
 msgid "Preparing your deposit..."
 msgstr "入金を準備中..."

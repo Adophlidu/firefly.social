@@ -7,6 +7,7 @@ import { polygon } from 'viem/chains';
 import { useConnectors, useSignMessage } from 'wagmi';
 
 import { useComeback } from '#/components/useComeback.js';
+import { HYPERLIQUID_CHAIN_ID } from '#/constants/hyperliquid.js';
 import {
     closeSnackbar,
     enqueueErrorMessage,
@@ -95,7 +96,8 @@ export function usePolymarketWithdrawToWallet({
             // The signature is chain-agnostic, but Privy's modal labels it with the
             // connector's current chain — align it with the withdraw target so it
             // doesn't mislead (FW-8273). A failed switch must not block the withdraw.
-            if (connector && !isSolanaChain(targetToken.chainId)) {
+            // Hypercore (Perps USDC) is no EVM chain the connector can switch to.
+            if (connector && !isSolanaChain(targetToken.chainId) && targetToken.chainId !== HYPERLIQUID_CHAIN_ID) {
                 await switchEvmConnectorChain(connector, targetToken.chainId).catch(() => {});
             }
             const originalMessage = 'polymarket withdraw';

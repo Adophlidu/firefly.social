@@ -595,27 +595,37 @@ describe('useTransferFlow — From Predictions', () => {
         expect(result.fromToken).toMatchObject({ chainId: 8453 });
     });
 
-    it('Predictions → Perps locks the whitelisted Arbitrum USDC', async () => {
-        await render({ from: 'predictions', to: 'perps' });
-
-        expect(result.fromToken).toMatchObject({ key: `42161-${ARB_USDC}`, chainId: 42161, symbol: 'USDC' });
-        expect(result.fromToken?.polymarketTarget).toMatchObject({ id: ARB_USDC, chainId: 42161 });
-        expect(result.minUsd).toBe(5);
-        // The $0.30 bridge fee would deliver $4.70, below the Hyperliquid floor (FW-8277).
-        await type('5');
-        expect(result.minUsd).toBe(5.3);
-        expect(result.validation).toBe('below-minimum');
-        await type('5.3');
-        expect(result.validation).toBeNull();
-    });
-
-    it('Predictions → Perps is unavailable without Arbitrum USDC in the whitelist', async () => {
+    it('Predictions → Perps withdraws straight to Perps USDC on Hypercore, with a $2 floor on what leaves', async () => {
+        // The whitelist has no Hypercore entry: the direct leg names its own target.
         mocks.whitelist = [W_BASE, W_POLY];
+        mocks.getPolymarketWithdrawAmount.mockResolvedValue({ amount: 4.9, amount_usd: 4.9, fee: 0.1 });
         await render({ from: 'predictions', to: 'perps' });
 
-        expect(result.fromToken).toBeNull();
+        expect(result.fromToken).toMatchObject({ symbol: 'pUSD', chainId: 137 });
+        expect(result.fromToken?.polymarketTarget).toMatchObject({
+            id: '0x00000000000000000000000000000000',
+            chainId: 1337,
+        });
+        expect(result.canPickFromToken).toBe(false);
+        expect(result.minUsd).toBe(2);
+
         await type('5');
-        expect(result.validation).toBe('route-unavailable');
+        expect(mocks.getPolymarketWithdrawAmount).toHaveBeenCalledWith(
+            '5000000',
+            '0x00000000000000000000000000000000',
+            1337,
+        );
+        expect(result.fee).toEqual({ usd: 0.1 });
+        expect(result.receive).toEqual({ amount: '4.9', symbol: 'USDC' });
+        expect(result.validation).toBeNull();
+
+        // The floor is held against the amount sent, not what arrives after the fee.
+        mocks.getPolymarketWithdrawAmount.mockResolvedValue({ amount: 1.9, amount_usd: 1.9, fee: 0.1 });
+        await type('2');
+        expect(result.receive).toEqual({ amount: '1.9', symbol: 'USDC' });
+        expect(result.validation).toBeNull();
+        await type('1.99');
+        expect(result.validation).toBe('below-minimum');
     });
 
     it('Predictions → Perps is unavailable while Perps is geoblocked', async () => {
@@ -695,13 +705,44 @@ describe('useTransferFlow — From Perps', () => {
         expect(result.fee).toBe('free');
     });
 
-    it('Perps → Predictions takes the $3 minimum of Predictions', async () => {
+    it('Perps → Predictions quotes a withdraw into the Predictions wallet, with a $2 floor', async () => {
+        mocks.perpsWithdrawQuote.mockResolvedValue({
+            fees: { relayer: { amountUsd: '0.12' } },
+            details: {
+                currencyOut: {
+                    currency: { symbol: 'pUSD', decimals: 6 },
+                    amountFormatted: '4.88',
+                    minimumAmount: '4870000',
+                },
+            },
+        });
         await render({ from: 'perps', to: 'predictions' });
 
-        expect(result.minUsd).toBe(3);
+        expect(result.minUsd).toBe(2);
         expect(result.fromToken).toMatchObject({ key: 'perps-usdc' });
-        await type('2');
+        await type('5');
+        expect(mocks.perpsWithdrawQuote).toHaveBeenCalledWith(
+            expect.objectContaining({
+                destinationChainId: '137',
+                destinationCurrency: '0xc011a7e12a19f7b1f670d46f03b03f3342e82dfb',
+                destination: 'polymarket',
+            }),
+        );
+        expect(result.fee).toEqual({ usd: 0.12 });
+        expect(result.receive).toEqual({ amount: '4.87', symbol: 'pUSD' });
+        expect(result.validation).toBeNull();
+        await type('1.5');
         expect(result.validation).toBe('below-minimum');
+    });
+
+    it('Perps → Tokens quotes the Arbitrum USDC withdraw and shows no receive estimate', async () => {
+        await render({ from: 'perps', to: 'tokens' });
+        await type('5');
+
+        expect(mocks.perpsWithdrawQuote).toHaveBeenCalledWith(
+            expect.not.objectContaining({ destination: expect.anything() }),
+        );
+        expect(result.receive).toBeUndefined();
     });
 
     it('is unavailable while Perps is geoblocked', async () => {

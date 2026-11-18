@@ -9,13 +9,17 @@ import { isPinCodeModalOpenAtom } from '#/store/pinCode.js';
 function resolveMessage(leg: TransferLegKind, phase: TransferPhase): string {
     switch (phase) {
         case 'preparing':
+            if (leg === 'direct') return t`Preparing your transfer...`;
             return leg === 'withdraw' ? t`Preparing your withdrawal...` : t`Preparing your deposit...`;
         case 'signing':
             return t`Confirm the signature request to continue...`;
         case 'submitting':
             return t`Submitting your withdrawal...`;
         case 'bridging':
-            return t`Waiting for the funds to arrive in your Firefly wallet...`;
+            // A direct leg delivers to the other account, not to the Firefly wallet.
+            return leg === 'direct'
+                ? t`Waiting for the funds to arrive...`
+                : t`Waiting for the funds to arrive in your Firefly wallet...`;
         case 'checking-delivery':
             return t`Checking the amount that arrived...`;
         case 'confirming':

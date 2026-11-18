@@ -55,4 +55,22 @@ describe('waitForPerpsWithdrawStatus', () => {
 
         await expect(waitForPerpsWithdrawStatus('0xreq')).rejects.toThrow('refunded: stale quote');
     });
+
+    it('resolves a delayed withdraw the backend reports as pending', async () => {
+        statuses.mockReturnValue({
+            getPerpsWithdrawStatus: vi.fn().mockResolvedValue(withStatus('pending', { relayStatus: 'delayed' })),
+        } as ReturnType<typeof getFireflyEndpoint>);
+
+        await expect(waitForPerpsWithdrawStatus('0xreq')).resolves.toMatchObject({ relayStatus: 'delayed' });
+    });
+
+    it('throws on the backend fail status', async () => {
+        statuses.mockReturnValue({
+            getPerpsWithdrawStatus: vi
+                .fn()
+                .mockResolvedValue(withStatus('fail', { relayStatus: 'refund', refundFailReason: 'refunded' })),
+        } as ReturnType<typeof getFireflyEndpoint>);
+
+        await expect(waitForPerpsWithdrawStatus('0xreq')).rejects.toThrow('refunded');
+    });
 });

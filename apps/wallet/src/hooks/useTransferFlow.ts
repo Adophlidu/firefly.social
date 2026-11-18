@@ -3,7 +3,11 @@ import { useCallback, useMemo, useState } from 'react';
 
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { resolveTransferPair } from '#/components/FireflyWallet/accountActions.js';
-import { getTransferAccountDescriptor, resolveTransferAmountMode } from '#/helpers/transfer/accounts/registry.js';
+import {
+    getDirectTransferLeg,
+    getTransferAccountDescriptor,
+    resolveTransferAmountMode,
+} from '#/helpers/transfer/accounts/registry.js';
 import { resolveTransferMinUsd } from '#/helpers/transfer/minAmounts.js';
 import { isEnabledTransferAccount, isValidTransferPair, type TransferPair } from '#/helpers/transfer/routeMatrix.js';
 import { resolveTransferValidation, type TransferValidation } from '#/helpers/transfer/validation.js';
@@ -96,10 +100,13 @@ export function useTransferFlow(search: TransferSearch) {
         : 0;
 
     const receive = view.sourceReceive;
+    // A direct leg's floor is on what leaves the source (the backend checks the amount sent), so
+    // what it delivers is shown but not held against it.
+    const isDirect = Boolean(getDirectTransferLeg(from, to));
     const validation: TransferValidation = resolveTransferValidation({
         hasDestination: to !== null,
         amount: String(amountUsd),
-        receivedAmount: receive && receive !== 'loading' ? receive.amount : undefined,
+        receivedAmount: receive && receive !== 'loading' && !isDirect ? receive.amount : undefined,
         minUsd,
         availableUsd: view.availableUsd,
         routeUnavailable,

@@ -1524,6 +1524,9 @@ msgstr "PIN이 너무 약합니다. 연속된 숫자를 사용하지 마세요."
 msgid "Selected expiration rule is no longer available. Please select again."
 msgstr "선택한 만료 규칙은 더 이상 사용할 수 없습니다. 다시 선택해 주세요."
 
+msgid "Waiting for the funds to arrive..."
+msgstr "자금이 도착하기를 기다리는 중..."
+
 msgid "Amount exceeds the available margin"
 msgstr "금액이 사용 가능한 마진을 초과합니다"
 
@@ -1733,6 +1736,9 @@ msgstr "PIN이 너무 약합니다. 반복된 숫자를 사용하지 마세요."
 #. placeholder {0}: subtitle.projectName
 msgid "on {0}"
 msgstr "{0}에서"
+
+msgid "Preparing your transfer..."
+msgstr "이체 준비 중..."
 
 msgid "Preparing your deposit..."
 msgstr "입금 준비 중..."

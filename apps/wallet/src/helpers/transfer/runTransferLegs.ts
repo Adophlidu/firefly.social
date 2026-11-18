@@ -1,5 +1,5 @@
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
-import { getTransferAccountDescriptor } from '#/helpers/transfer/accounts/registry.js';
+import { getDirectTransferLeg, getTransferAccountDescriptor } from '#/helpers/transfer/accounts/registry.js';
 import type { LegResult, TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
 
 export type RunOutcome =
@@ -31,8 +31,9 @@ function missingPrimitive(account: PortfolioAccount, primitive: string) {
 }
 
 /**
- * Runs one Transfer through the hub: Tokens → X deposits, X → Tokens withdraws, and X → Y withdraws
- * to the EOA (in Y's funding token) then deposits from it.
+ * Runs one Transfer: a direct leg moves the funds in one hop; otherwise through the hub: Tokens → X
+ * deposits, X → Tokens withdraws, and X → Y withdraws to the EOA (in Y's funding token) then deposits
+ * from it.
  * Pure orchestration: no React, no toasts; it never rejects.
  */
 export async function runTransferLegs({
@@ -43,6 +44,14 @@ export async function runTransferLegs({
     amount,
     onLegADelivered,
 }: RunTransferLegsArgs): Promise<RunOutcome> {
+    if (getDirectTransferLeg(fromId, toId)) {
+        try {
+            if (!from.transferDirect) throw missingPrimitive(fromId, `transfer to ${toId}`);
+            return { kind: 'done', leg: await from.transferDirect({ amount, to: toId }) };
+        } catch (error) {
+            return { kind: 'failed', error };
+        }
+    }
     if (getTransferAccountDescriptor(fromId).isHub) {
         try {
             if (!to.depositFromEoa) throw missingPrimitive(toId, 'deposit');
@@ -69,6 +78,7 @@ export async function runTransferLegs({
     } catch (error) {
         return { kind: 'not-started', error };
     }
+
     let legA: LegResult;
     try {
         if (!from.withdrawToEoa) throw missingPrimitive(fromId, 'withdraw');
@@ -76,9 +86,11 @@ export async function runTransferLegs({
     } catch (error) {
         return { kind: 'a-failed', error };
     }
+
     if (legA.status !== 'success') return { kind: 'stopped-after-a', leg: legA };
 
     onLegADelivered?.();
+
     try {
         if (!to.depositFromEoa) throw missingPrimitive(toId, 'deposit');
         // Given the baseline, leg B deposits what leg A delivered rather than the typed amount (FW-8277).

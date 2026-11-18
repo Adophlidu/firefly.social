@@ -1,3 +1,5 @@
+import { formatUnits } from 'viem';
+
 import type { PerpsWithdrawQuote } from '#/providers/types/Firefly.js';
 
 /**
@@ -24,4 +26,24 @@ export function extractPerpsWithdrawFeeUsd(quote: PerpsWithdrawQuote | null | un
     const subsidized = Number(fees.subsidized?.amountUsd ?? 0);
     if (Number.isFinite(subsidized)) total -= subsidized;
     return Math.max(total, 0);
+}
+
+/**
+ * What a Relay perps-withdraw quote delivers, in decimal units of the token it names: the minimum
+ * after slippage when the quote has one, otherwise its estimate. Null when the quote names no token
+ * or no positive amount, so the page shows no estimate instead of a wrong one.
+ */
+export function extractPerpsWithdrawReceive(
+    quote: PerpsWithdrawQuote | null | undefined,
+): { amount: string; symbol: string } | null {
+    const out = quote?.details?.currencyOut;
+    const symbol = out?.currency?.symbol;
+    if (!out || !symbol) return null;
+    const decimals = out.currency?.decimals;
+    const amount =
+        out.minimumAmount && /^\d+$/.test(out.minimumAmount) && Number.isInteger(decimals)
+            ? formatUnits(BigInt(out.minimumAmount), decimals as number)
+            : out.amountFormatted;
+    if (!amount || !(Number(amount) > 0)) return null;
+    return { amount, symbol };
 }

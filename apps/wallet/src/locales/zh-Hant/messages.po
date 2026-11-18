@@ -1524,6 +1524,9 @@ msgstr "PIN 碼太弱。請避免使用連續數字。"
 msgid "Selected expiration rule is no longer available. Please select again."
 msgstr "所選有效期規則已不可用，請重新選擇。"
 
+msgid "Waiting for the funds to arrive..."
+msgstr "正在等待資金到帳..."
+
 msgid "Amount exceeds the available margin"
 msgstr "金額超出可用保證金"
 
@@ -1733,6 +1736,9 @@ msgstr "PIN 碼太弱。請避免使用重複數字。"
 #. placeholder {0}: subtitle.projectName
 msgid "on {0}"
 msgstr "在 {0}"
+
+msgid "Preparing your transfer..."
+msgstr "正在準備轉帳..."
 
 msgid "Preparing your deposit..."
 msgstr "正在準備儲值..."

@@ -5,7 +5,7 @@ import { resolvePerpsWithdrawFailReason, resolvePerpsWithdrawOutcome } from '#/h
 import type { PerpsWithdrawStatus } from '#/providers/types/Firefly.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
-/** Terminal withdraw failure (`failure`/`refund`), carrying the backend's reason. */
+/** Terminal withdraw failure (`fail`/`failure`/`refund`), carrying the backend's reason. */
 export class PerpsWithdrawFailedError extends Error {
     constructor(public readonly status: PerpsWithdrawStatus) {
         super(resolvePerpsWithdrawFailReason(status));
@@ -16,14 +16,14 @@ export class PerpsWithdrawFailedError extends Error {
 /**
  * Polls `GET /v1/perps/withdraw/status` until the withdraw settles.
  * `success` and `delayed` resolve (`delayed` = funds arriving later, not lost);
- * `failure`/`refund` throw `PerpsWithdrawFailedError` immediately. Relay bridges
+ * `fail`/`failure`/`refund` throw `PerpsWithdrawFailedError` immediately. Relay bridges
  * can take minutes, so this polls slower than the Polymarket helper: 100 × 3 s.
  */
 export async function waitForPerpsWithdrawStatus(requestId: string): Promise<PerpsWithdrawStatus> {
     return retry(
         async () => {
             const status = await getFireflyEndpoint().getPerpsWithdrawStatus(requestId);
-            const outcome = resolvePerpsWithdrawOutcome(status.status);
+            const outcome = resolvePerpsWithdrawOutcome(status);
             if (outcome === 'pending') throw new InvalidResultError();
             if (outcome === 'failed') throw new PerpsWithdrawFailedError(status);
             return status;

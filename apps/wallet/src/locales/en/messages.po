@@ -1525,6 +1525,9 @@ msgstr "PIN is too weak. Avoid sequential digits."
 msgid "Selected expiration rule is no longer available. Please select again."
 msgstr "Selected expiration rule is no longer available. Please select again."
 
+msgid "Waiting for the funds to arrive..."
+msgstr "Waiting for the funds to arrive..."
+
 msgid "Amount exceeds the available margin"
 msgstr "Amount exceeds the available margin"
 
@@ -1734,6 +1737,9 @@ msgstr "PIN is too weak. Avoid repeated digits."
 #. placeholder {0}: subtitle.projectName
 msgid "on {0}"
 msgstr "on {0}"
+
+msgid "Preparing your transfer..."
+msgstr "Preparing your transfer..."
 
 msgid "Preparing your deposit..."
 msgstr "Preparing your deposit..."

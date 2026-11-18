@@ -1,26 +1,29 @@
-import type { PerpsWithdrawStatus, PerpsWithdrawStatusValue } from '#/providers/types/Firefly.js';
+import type { PerpsWithdrawStatus } from '#/providers/types/Firefly.js';
 
 /** How a withdraw status drives the UI/poller. */
 export type PerpsWithdrawOutcome = 'pending' | 'success' | 'delayed' | 'failed';
 
 /**
- * Relay withdraw statuses collapse into four outcomes: `delayed` resolves like
- * success (the funds are late, not lost — the caller toasts "arriving later"),
- * `failure`/`refund` are terminal errors, everything else keeps polling.
+ * Withdraw statuses collapse into four outcomes. `delayed` resolves like success (the funds are
+ * late, not lost; the caller toasts "arriving later"): the backend reports it as `pending` with
+ * `relayStatus: 'delayed'`, older backends as `delayed`. `fail`, `failure` and `refund` are terminal
+ * errors; everything else, unknown values included, keeps polling.
  */
-export function resolvePerpsWithdrawOutcome(status: PerpsWithdrawStatusValue): PerpsWithdrawOutcome {
+export function resolvePerpsWithdrawOutcome({
+    status,
+    relayStatus,
+}: Pick<PerpsWithdrawStatus, 'status' | 'relayStatus'>): PerpsWithdrawOutcome {
     switch (status) {
         case 'success':
+            return 'success';
         case 'delayed':
-            return status;
+            return 'delayed';
+        case 'fail':
         case 'failure':
         case 'refund':
             return 'failed';
-        case 'waiting':
-        case 'depositing':
-        case 'pending':
-        case 'submitted':
-            return 'pending';
+        default:
+            return relayStatus === 'delayed' ? 'delayed' : 'pending';
     }
 }
 

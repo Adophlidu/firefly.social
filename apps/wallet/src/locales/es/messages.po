@@ -1525,6 +1525,9 @@ msgstr "El PIN es demasiado débil. Evite dígitos secuenciales."
 msgid "Selected expiration rule is no longer available. Please select again."
 msgstr "La regla de vencimiento seleccionada ya no está disponible. Selecciónala de nuevo."
 
+msgid "Waiting for the funds to arrive..."
+msgstr "Esperando a que lleguen los fondos..."
+
 msgid "Amount exceeds the available margin"
 msgstr "El importe supera el margen disponible"
 
@@ -1734,6 +1737,9 @@ msgstr "El PIN es demasiado débil. Evite dígitos repetidos."
 #. placeholder {0}: subtitle.projectName
 msgid "on {0}"
 msgstr "en {0}"
+
+msgid "Preparing your transfer..."
+msgstr "Preparando su transferencia..."
 
 msgid "Preparing your deposit..."
 msgstr "Preparando su depósito..."

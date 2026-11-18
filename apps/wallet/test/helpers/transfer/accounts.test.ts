@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS } from '#/constants/hyperliquid.js';
 import {
+    getDirectTransferLeg,
     getTransferAccountDescriptor,
     isCompositeTransferLeg,
     isTransferLeg,
@@ -81,12 +82,17 @@ describe('isTransferLeg (capabilities only, no flags)', () => {
         expect(actual).toEqual(LEGS);
     });
 
-    it('marks only Predictions ↔ Perps as composite', () => {
-        const composites = ACCOUNTS.flatMap((from) =>
-            ACCOUNTS.filter((to) => isCompositeTransferLeg(from, to)).map((to) => `${from}>${to}`),
-        );
-        expect(composites).toEqual(['predictions>perps', 'perps>predictions']);
-        expect(isCompositeTransferLeg('predictions', null)).toBe(false);
+    it('routes Predictions ↔ Perps directly, so no pair runs through the EOA', () => {
+        const pairs = ACCOUNTS.flatMap((from) => ACCOUNTS.map((to) => [from, to] as const));
+        const directs = pairs.filter(([from, to]) => getDirectTransferLeg(from, to)).map((p) => p.join('>'));
+        expect(directs).toEqual(['predictions>perps', 'perps>predictions']);
+        expect(getDirectTransferLeg('predictions', 'perps')).toEqual({ minUsd: 2 });
+        expect(getDirectTransferLeg('perps', 'predictions')).toEqual({ minUsd: 2 });
+        expect(getDirectTransferLeg('predictions', null)).toBeUndefined();
+        expect(pairs.filter(([from, to]) => isCompositeTransferLeg(from, to))).toEqual([]);
+        // A direct route is still a leg.
+        expect(isTransferLeg('predictions', 'perps')).toBe(true);
+        expect(isTransferLeg('perps', 'predictions')).toBe(true);
     });
 });
 

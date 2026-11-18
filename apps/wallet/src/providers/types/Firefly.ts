@@ -802,6 +802,12 @@ interface UserDisplayInfo {
 }
 // #region Perps withdraw (Relay) — FW-8185
 
+/**
+ * Where a perps withdraw lands besides the user's embedded wallet: `polymarket` is their own
+ * Predictions wallet, which the backend looks up; it takes Polygon pUSD only.
+ */
+export type PerpsWithdrawDestination = 'polymarket';
+
 /** Body of `POST /v1/perps/withdraw/quote` and `/submit`. */
 export interface PerpsWithdrawRequest {
     /** Relay destination chain id (the EVM chain id, or 101 for Solana). */
@@ -810,6 +816,8 @@ export interface PerpsWithdrawRequest {
     destinationCurrency: string;
     /** Perps USDC amount in raw units with Hyperliquid's 8 decimals ("1000000000" = 10 USDC). */
     amount: string;
+    /** Left out, the withdraw lands in the embedded wallet (the Solana one for chain 101). */
+    destination?: PerpsWithdrawDestination;
     slippage?: string;
     originChainId?: string;
     originCurrency?: string;
@@ -835,6 +843,14 @@ export interface PerpsWithdrawQuote {
         app?: PerpsWithdrawQuoteFee;
         subsidized?: PerpsWithdrawQuoteFee;
     };
+    /** What the withdraw delivers: `minimumAmount` (raw units, after slippage) or `amountFormatted`. */
+    details?: {
+        currencyOut?: {
+            currency?: { symbol?: string; decimals?: number };
+            amountFormatted?: string;
+            minimumAmount?: string;
+        };
+    };
     steps?: Array<{
         id?: string;
         requestId?: string;
@@ -851,6 +867,11 @@ export interface PerpsWithdrawExecuteResult {
     address: string;
 }
 
+/**
+ * `pending`, `success` and `fail` are what the backend returns now: it waits for the destination
+ * transaction before `success`, reports Relay's `delayed` as `pending` and `refund`/`failure` as
+ * `fail`. The other values are Relay's own, which older backends passed through.
+ */
 export type PerpsWithdrawStatusValue =
     | 'waiting'
     | 'depositing'
@@ -859,10 +880,13 @@ export type PerpsWithdrawStatusValue =
     | 'success'
     | 'delayed'
     | 'refund'
-    | 'failure';
+    | 'failure'
+    | 'fail';
 
 export interface PerpsWithdrawStatus {
     status: PerpsWithdrawStatusValue;
+    /** Relay's own status, untouched: `delayed` while `status` says `pending` means the funds arrive late. */
+    relayStatus?: string;
     details?: string;
     inTxHashes?: string[];
     txHashes?: string[];

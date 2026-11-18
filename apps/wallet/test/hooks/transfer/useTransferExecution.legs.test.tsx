@@ -5,7 +5,7 @@ import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FundsNotArrivedError } from '#/constants/error.js';
+import { P_USDC_POLYGON_ADDRESS } from '#/constants/ethereum.js';
 import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS, arbUsdcTokenFallback } from '#/constants/hyperliquid.js';
 import { closeSnackbar, enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { enqueueTransferProgress } from '#/helpers/transfer/enqueueTransferProgress.js';
@@ -52,6 +52,8 @@ const mocks = vi.hoisted(() => {
     const mutation = () => ({ isPending: false, mutateAsync: vi.fn() });
     return {
         navigate: vi.fn(),
+        invalidatePerpsQueries: vi.fn(async () => {}),
+        refetchPolymarketBalances: vi.fn(async () => {}),
         readTokenBalance: vi.fn(async () => 3_000_000n),
         addFunds: mutation(),
         depositToHyperliquid: mutation(),
@@ -66,6 +68,11 @@ const mocks = vi.hoisted(() => {
 });
 
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
+vi.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({}) }));
+vi.mock('#/helpers/invalidatePerpsQueries.js', () => ({ invalidatePerpsQueries: mocks.invalidatePerpsQueries }));
+vi.mock('#/queries/polymarket/refetchPolymarketBalances.js', () => ({
+    refetchPolymarketBalances: mocks.refetchPolymarketBalances,
+}));
 vi.mock('#/helpers/transfer/clampAmountToDelivered.js', () => ({ readTokenBalance: mocks.readTokenBalance }));
 vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
     useEmbeddedWalletAddresses: () => ({
@@ -453,62 +460,34 @@ describe('useTransferExecution — isPending', () => {
     });
 });
 
-describe('useTransferExecution — Predictions → Perps (composite)', () => {
+describe('useTransferExecution — Predictions → Perps (direct)', () => {
     const pair: TransferPair = { from: 'predictions', to: 'perps' };
 
-    it('runs leg A (Polymarket withdraw, no navigation) then leg B (Hyperliquid deposit of Arbitrum USDC)', async () => {
+    it('runs the Polymarket withdraw to Hypercore alone, refreshes Perps, toasts and goes home once', async () => {
         mocks.polymarketWithdraw.mutateAsync.mockResolvedValue(undefined);
-        mocks.depositToHyperliquid.mutateAsync.mockResolvedValue({ ok: true });
         await run(pair);
 
         expect(mocks.polymarketWithdraw.mutateAsync).toHaveBeenCalledWith({ amount: AMOUNT });
-        // The Arbitrum USDC balance read before leg A, so leg B spends only what leg A delivered.
-        expect(mocks.readTokenBalance).toHaveBeenCalledWith({
-            walletAddress: '0x0000000000000000000000000000000000000e0a',
-            tokenAddress: ARBITRUM_USDC_ADDRESS,
-            chainId: ARBITRUM_CHAIN_ID,
-        });
-        expect(mocks.readTokenBalance.mock.invocationCallOrder[0]).toBeLessThan(
+        expect(mocks.invalidatePerpsQueries).toHaveBeenCalledTimes(1);
+        expect(mocks.invalidatePerpsQueries.mock.invocationCallOrder[0]).toBeGreaterThan(
             mocks.polymarketWithdraw.mutateAsync.mock.invocationCallOrder[0]!,
         );
-        expect(mocks.depositToHyperliquid.mutateAsync).toHaveBeenCalledWith({ amount: AMOUNT, baseline: 3_000_000n });
-        expect(mocks.options.depositToHyperliquid.at(-1)).toEqual({
-            depositToken: arbUsdcTokenFallback,
-            amount: AMOUNT,
-            toastId: TOAST_ID,
-            settledByCaller: true,
-            onProgress: expect.any(Function),
-        });
-        expect(mocks.polymarketWithdraw.mutateAsync.mock.invocationCallOrder[0]).toBeLessThan(
-            mocks.depositToHyperliquid.mutateAsync.mock.invocationCallOrder[0]!,
-        );
-        // One toast follows both legs: it moves on to the deposit once leg A delivered, without closing.
-        expect(progress()).toEqual(['withdraw:preparing', 'deposit:preparing']);
-        expect(vi.mocked(enqueueTransferProgress).mock.invocationCallOrder[1]).toBeGreaterThan(
-            mocks.polymarketWithdraw.mutateAsync.mock.invocationCallOrder[0]!,
-        );
-        expect(vi.mocked(enqueueTransferProgress).mock.invocationCallOrder[1]).toBeLessThan(
-            mocks.depositToHyperliquid.mutateAsync.mock.invocationCallOrder[0]!,
-        );
-        // It closes once, after the deposit, and a composite keeps the executor's own completion message.
+        // No withdraw to the Tokens account, no deposit from it, no balance read for one.
+        expect(mocks.readTokenBalance).not.toHaveBeenCalled();
+        expect(mocks.depositToHyperliquid.mutateAsync).not.toHaveBeenCalled();
+        expect(mocks.perpsWithdraw.mutateAsync).not.toHaveBeenCalled();
+        expect(progress()).toEqual(['direct:preparing']);
         expect(closeSnackbar).toHaveBeenCalledTimes(1);
-        expect(vi.mocked(closeSnackbar).mock.invocationCallOrder[0]).toBeGreaterThan(
-            mocks.depositToHyperliquid.mutateAsync.mock.invocationCallOrder[0]!,
-        );
         expect(texts(enqueueSuccessMessage)).toEqual(['Transfer completed.']);
         expect(mocks.navigate).toHaveBeenCalledTimes(1);
         expect(mocks.navigate).toHaveBeenCalledWith({ to: '/' });
-        expect(mocks.perpsWithdraw.mutateAsync).not.toHaveBeenCalled();
         expect(store.set).not.toHaveBeenCalled();
     });
 
-    it('is composing (pending) from leg A until leg B settles', async () => {
-        const legA = deferred<void>();
-        const legB = deferred<unknown>();
-        mocks.polymarketWithdraw.mutateAsync.mockReturnValue(legA.promise);
-        mocks.depositToHyperliquid.mutateAsync.mockReturnValue(legB.promise);
+    it('is pending until the withdraw settles', async () => {
+        const withdraw = deferred<void>();
+        mocks.polymarketWithdraw.mutateAsync.mockReturnValue(withdraw.promise);
         await mount(pair);
-        expect(result.isPending).toBe(false);
 
         await act(async () => {
             result.execute();
@@ -516,61 +495,18 @@ describe('useTransferExecution — Predictions → Perps (composite)', () => {
         expect(result.isPending).toBe(true);
 
         await act(async () => {
-            legA.resolve();
-        });
-        expect(mocks.depositToHyperliquid.mutateAsync).toHaveBeenCalledTimes(1);
-        expect(mocks.navigate).not.toHaveBeenCalled();
-        expect(result.isPending).toBe(true);
-
-        await act(async () => {
-            legB.resolve({ ok: true });
+            withdraw.resolve();
         });
         await flush();
         expect(result.isPending).toBe(false);
         expect(mocks.navigate).toHaveBeenCalledTimes(1);
     });
 
-    it('a failing leg B raises the "funds are safe" toast and stays on the form', async () => {
-        mocks.polymarketWithdraw.mutateAsync.mockResolvedValue(undefined);
-        mocks.depositToHyperliquid.mutateAsync.mockRejectedValue(new Error('deposit failed'));
-        await run(pair);
-
-        expect(texts(enqueueSuccessMessage)).toEqual(['Your funds are safe in your Firefly Token account.']);
-        expect(vi.mocked(enqueueSuccessMessage).mock.calls[0]?.[1]).toEqual({ toastId: TOAST_ID });
-        expect(enqueueErrorMessage).not.toHaveBeenCalled();
-        expect(mocks.navigate).not.toHaveBeenCalled();
-        expect(result.isPending).toBe(false);
-    });
-
-    it('a leg B that saw nothing arrive yet says the withdrawal is late and goes home', async () => {
-        mocks.polymarketWithdraw.mutateAsync.mockResolvedValue(undefined);
-        mocks.depositToHyperliquid.mutateAsync.mockRejectedValue(new FundsNotArrivedError());
-        await run(pair);
-
-        expect(texts(enqueueSuccessMessage)).toEqual(['Your withdrawal is arriving later than usual.']);
-        expect(vi.mocked(enqueueSuccessMessage).mock.calls[0]?.[1]).toEqual({ toastId: TOAST_ID });
-        expect(mocks.navigate).toHaveBeenCalledWith({ to: '/' });
-        expect(result.isPending).toBe(false);
-    });
-
-    it('moves nothing and says so when the baseline cannot be read', async () => {
-        mocks.readTokenBalance.mockRejectedValueOnce(new Error('RPC unreachable'));
-        await run(pair);
-
-        expect(mocks.polymarketWithdraw.mutateAsync).not.toHaveBeenCalled();
-        expect(mocks.depositToHyperliquid.mutateAsync).not.toHaveBeenCalled();
-        expect(closeSnackbar).toHaveBeenCalledWith(TOAST_ID);
-        expect(texts(enqueueErrorMessage)).toEqual(['Network error. Please try again.']);
-        expect(enqueueSuccessMessage).not.toHaveBeenCalled();
-        expect(mocks.navigate).not.toHaveBeenCalled();
-        expect(result.isPending).toBe(false);
-    });
-
-    it('a failing leg A leaves its error to the Polymarket hook: no "funds are safe", no leg B', async () => {
+    it('a failing withdraw leaves its error to the Polymarket hook and stays on the form', async () => {
         mocks.polymarketWithdraw.mutateAsync.mockRejectedValue(new Error('withdraw failed'));
         await run(pair);
 
-        expect(mocks.depositToHyperliquid.mutateAsync).not.toHaveBeenCalled();
+        expect(mocks.invalidatePerpsQueries).not.toHaveBeenCalled();
         expect(closeSnackbar).toHaveBeenCalledWith(TOAST_ID);
         // The mocked hook's own "Failed to withdraw." is not visible here; the executor adds nothing.
         expect(enqueueSuccessMessage).not.toHaveBeenCalled();
@@ -580,113 +516,48 @@ describe('useTransferExecution — Predictions → Perps (composite)', () => {
     });
 });
 
-describe('useTransferExecution — Perps → Predictions (composite)', () => {
+describe('useTransferExecution — Perps → Predictions (direct)', () => {
     const pair: TransferPair = { from: 'perps', to: 'predictions' };
 
-    it('runs leg A (perps withdraw to Arbitrum USDC, no navigation) then leg B (add funds with Arbitrum USDC)', async () => {
+    it('withdraws Polygon pUSD into the Predictions wallet, refreshes it, toasts and goes home once', async () => {
         mocks.perpsWithdraw.mutateAsync.mockResolvedValue({ status: 'success' });
-        mocks.addFunds.mutateAsync.mockResolvedValue({ ok: true });
         await run(pair);
 
         expect(mocks.perpsWithdraw.mutateAsync).toHaveBeenCalledWith({
             amount: AMOUNT,
-            destinationChainId: ARBITRUM_CHAIN_ID,
-            destinationCurrency: ARBITRUM_USDC_ADDRESS,
+            destinationChainId: 137,
+            destinationCurrency: P_USDC_POLYGON_ADDRESS,
+            destination: 'polymarket',
             onDelayed: expect.any(Function),
             onProgress: expect.any(Function),
         });
-        // The Arbitrum USDC balance read before leg A, so leg B spends only what leg A delivered.
-        expect(mocks.readTokenBalance).toHaveBeenCalledWith({
-            walletAddress: '0x0000000000000000000000000000000000000e0a',
-            tokenAddress: ARBITRUM_USDC_ADDRESS,
-            chainId: ARBITRUM_CHAIN_ID,
-        });
-        expect(mocks.readTokenBalance.mock.invocationCallOrder[0]).toBeLessThan(
-            mocks.perpsWithdraw.mutateAsync.mock.invocationCallOrder[0]!,
-        );
-        expect(mocks.addFunds.mutateAsync).toHaveBeenCalledWith({ amount: AMOUNT, baseline: 3_000_000n });
-        expect(mocks.options.addFunds.at(-1)).toEqual({
-            depositToken: arbUsdcTokenFallback,
-            polymarketAddress: PROXY,
-            amount: AMOUNT,
-            toastId: TOAST_ID,
-            settledByCaller: true,
-            onProgress: expect.any(Function),
-        });
-        expect(mocks.perpsWithdraw.mutateAsync.mock.invocationCallOrder[0]).toBeLessThan(
-            mocks.addFunds.mutateAsync.mock.invocationCallOrder[0]!,
-        );
-        expect(progress()).toEqual(['withdraw:preparing', 'deposit:preparing']);
-        // Leg A leaves the toast up for the deposit: it closes once, after leg B.
+        expect(mocks.refetchPolymarketBalances).toHaveBeenCalledWith(expect.anything(), PROXY);
+        expect(mocks.readTokenBalance).not.toHaveBeenCalled();
+        expect(mocks.addFunds.mutateAsync).not.toHaveBeenCalled();
+        expect(mocks.polymarketWithdraw.mutateAsync).not.toHaveBeenCalled();
+        expect(progress()).toEqual(['direct:preparing', 'direct:settling']);
         expect(closeSnackbar).toHaveBeenCalledTimes(1);
-        expect(vi.mocked(closeSnackbar).mock.invocationCallOrder[0]).toBeGreaterThan(
-            mocks.addFunds.mutateAsync.mock.invocationCallOrder[0]!,
-        );
-        expect(texts(enqueueSuccessMessage)).toEqual(['Transfer completed.']);
-        // Leg A does not go home on its own: one navigation, after leg B.
+        expect(texts(enqueueSuccessMessage)).toEqual(['Your funds are now in your predict wallet.']);
         expect(mocks.navigate).toHaveBeenCalledTimes(1);
         expect(mocks.navigate).toHaveBeenCalledWith({ to: '/' });
-        expect(mocks.polymarketWithdraw.mutateAsync).not.toHaveBeenCalled();
     });
 
-    it('is composing (pending) from leg A until leg B settles; leg A alone does not navigate', async () => {
-        const legA = deferred<unknown>();
-        const legB = deferred<unknown>();
-        mocks.perpsWithdraw.mutateAsync.mockReturnValue(legA.promise);
-        mocks.addFunds.mutateAsync.mockReturnValue(legB.promise);
-        await mount(pair);
-
-        await act(async () => {
-            result.execute();
-        });
-        expect(result.isPending).toBe(true);
-
-        await act(async () => {
-            legA.resolve({ status: 'success' });
-        });
-        expect(mocks.addFunds.mutateAsync).toHaveBeenCalledTimes(1);
-        expect(mocks.navigate).not.toHaveBeenCalled();
-        expect(result.isPending).toBe(true);
-
-        await act(async () => {
-            legB.resolve({ ok: true });
-        });
-        await flush();
-        expect(result.isPending).toBe(false);
-    });
-
-    it('a delayed leg A toasts "arriving later", stops the chain and navigates home once', async () => {
+    it('a delayed withdraw toasts "arriving later" (not a completion) and goes home once', async () => {
         mocks.perpsWithdraw.mutateAsync.mockImplementation(delayedPerpsWithdraw);
         await run(pair);
 
-        expect(mocks.addFunds.mutateAsync).not.toHaveBeenCalled();
         expect(texts(enqueueSuccessMessage)).toEqual(['Your withdrawal is arriving later than usual.']);
-        // No deposit will follow: the progress toast goes.
-        expect(closeSnackbar).toHaveBeenCalledTimes(1);
         expect(closeSnackbar).toHaveBeenCalledWith(TOAST_ID);
         expect(enqueueErrorMessage).not.toHaveBeenCalled();
         expect(mocks.navigate).toHaveBeenCalledTimes(1);
-        expect(mocks.navigate).toHaveBeenCalledWith({ to: '/' });
         expect(result.isPending).toBe(false);
     });
 
-    it('a failing leg B raises the "funds are safe" toast and stays on the form', async () => {
-        mocks.perpsWithdraw.mutateAsync.mockResolvedValue({ status: 'success' });
-        mocks.addFunds.mutateAsync.mockRejectedValue(new Error('swap failed'));
-        await run(pair);
-
-        expect(texts(enqueueSuccessMessage)).toEqual(['Your funds are safe in your Firefly Token account.']);
-        expect(vi.mocked(enqueueSuccessMessage).mock.calls[0]?.[1]).toEqual({ toastId: TOAST_ID });
-        expect(enqueueErrorMessage).not.toHaveBeenCalled();
-        expect(mocks.navigate).not.toHaveBeenCalled();
-        expect(result.isPending).toBe(false);
-    });
-
-    it('a failing leg A reports "Withdrawal failed.", never "funds are safe"', async () => {
+    it('a failing withdraw reports "Withdrawal failed." and stays on the form', async () => {
         mocks.perpsWithdraw.mutateAsync.mockRejectedValue(new Error('bridge down'));
         await run(pair);
 
-        expect(mocks.addFunds.mutateAsync).not.toHaveBeenCalled();
+        expect(mocks.refetchPolymarketBalances).not.toHaveBeenCalled();
         expect(texts(enqueueErrorMessage)).toEqual(['Withdrawal failed.']);
         expect(enqueueSuccessMessage).not.toHaveBeenCalled();
         expect(closeSnackbar).toHaveBeenCalledWith(TOAST_ID);
@@ -712,28 +583,14 @@ describe('useTransferExecution — progress toast', () => {
         expect(progress()).toEqual(['deposit:preparing', 'deposit:confirming', 'deposit:settling']);
     });
 
-    it('follows the withdraw, then the deposit, of a composite on the same toast', async () => {
-        const legA = deferred<void>();
-        mocks.polymarketWithdraw.mutateAsync.mockReturnValue(legA.promise);
-        mocks.depositToHyperliquid.mutateAsync.mockReturnValue(new Promise(() => {}));
-        await mount({ from: 'predictions', to: 'perps' });
-        await act(async () => {
-            result.execute();
-        });
-        await flush();
+    it('follows a direct transfer on one toast', async () => {
+        mocks.polymarketWithdraw.mutateAsync.mockReturnValue(new Promise(() => {}));
+        await run({ from: 'predictions', to: 'perps' });
 
+        (mocks.options.polymarketWithdraw.at(-1) as Reporter).onProgress('signing');
         (mocks.options.polymarketWithdraw.at(-1) as Reporter).onProgress('bridging');
-        await act(async () => {
-            legA.resolve();
-        });
-        (mocks.options.depositToHyperliquid.at(-1) as Reporter).onProgress('checking-delivery');
 
-        expect(progress()).toEqual([
-            'withdraw:preparing',
-            'withdraw:bridging',
-            'deposit:preparing',
-            'deposit:checking-delivery',
-        ]);
+        expect(progress()).toEqual(['direct:preparing', 'direct:signing', 'direct:bridging']);
     });
 
     it('a phase reported before any transfer started draws nothing', async () => {

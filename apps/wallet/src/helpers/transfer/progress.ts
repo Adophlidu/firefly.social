@@ -1,5 +1,5 @@
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
-import { getTransferAccountDescriptor } from '#/helpers/transfer/accounts/registry.js';
+import { getDirectTransferLeg, getTransferAccountDescriptor } from '#/helpers/transfer/accounts/registry.js';
 
 /**
  * What a running leg is waiting on. `preparing`: before anything is sent (chain switch, simulation,
@@ -20,10 +20,14 @@ export type TransferPhase =
 
 export type TransferProgressReporter = (phase: TransferPhase) => void;
 
-/** A transfer withdraws to the Tokens account, deposits from it, or does one after the other. */
-export type TransferLegKind = 'withdraw' | 'deposit';
+/**
+ * A transfer withdraws to the Tokens account, deposits from it, does one after the other, or moves
+ * the funds straight to the other account (`direct`).
+ */
+export type TransferLegKind = 'withdraw' | 'deposit' | 'direct';
 
-/** The leg a transfer starts with: out of the hub it deposits, otherwise it withdraws. */
-export function resolveFirstTransferLeg(from: PortfolioAccount): TransferLegKind {
+/** The leg a transfer starts with: a direct route, out of the hub a deposit, otherwise a withdraw. */
+export function resolveFirstTransferLeg(from: PortfolioAccount, to: PortfolioAccount | null = null): TransferLegKind {
+    if (getDirectTransferLeg(from, to)) return 'direct';
     return getTransferAccountDescriptor(from).isHub ? 'deposit' : 'withdraw';
 }

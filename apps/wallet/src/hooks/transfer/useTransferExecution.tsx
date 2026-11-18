@@ -58,7 +58,7 @@ export function useTransferExecution(context: TransferExecutionContext) {
         };
 
         setIsRunning(true);
-        startLeg(resolveFirstTransferLeg(from));
+        startLeg(resolveFirstTransferLeg(from, to));
         void runTransferLegs({
             fromId: from,
             toId: to,

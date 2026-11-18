@@ -39,9 +39,15 @@ export function isTransferLeg(from: PortfolioAccount, to: PortfolioAccount): boo
     );
 }
 
-/** Whether a leg runs withdraw → deposit through the EOA: a leg with the hub on neither side. */
+/** The source's one-hop route to `to`, when it has one. */
+export function getDirectTransferLeg(from: PortfolioAccount, to: PortfolioAccount | null) {
+    return to === null ? undefined : DESCRIPTORS[from].directLegs?.[to];
+}
+
+/** Whether a leg runs withdraw → deposit through the EOA: a leg with the hub on neither side and no direct route. */
 export function isCompositeTransferLeg(from: PortfolioAccount, to: PortfolioAccount | null): boolean {
     if (to === null || !isTransferLeg(from, to)) return false;
+    if (getDirectTransferLeg(from, to)) return false;
     return !DESCRIPTORS[from].isHub && !DESCRIPTORS[to].isHub;
 }
 

@@ -134,6 +134,9 @@ describe('enqueueTransferProgress', () => {
         ['withdraw', 'submitting', 'Submitting your withdrawal...'],
         ['deposit', 'checking-delivery', 'Checking the amount that arrived...'],
         ['deposit', 'settling', 'Updating your balance...'],
+        ['withdraw', 'bridging', 'Waiting for the funds to arrive in your Firefly wallet...'],
+        ['direct', 'preparing', 'Preparing your transfer...'],
+        ['direct', 'bridging', 'Waiting for the funds to arrive...'],
     ] as const)('%s %s reads "%s"', (leg, phase, text) => {
         enqueueTransferProgress('toast-d', leg, phase);
         renderToast();

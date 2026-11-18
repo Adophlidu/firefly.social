@@ -5,8 +5,8 @@ import { parsePerpsUsdcAmount } from '#/helpers/perpsUsdcAmount.js';
 import { resolvePerpsWithdrawOutcome } from '#/helpers/perpsWithdrawStatus.js';
 import type { TransferProgressReporter } from '#/helpers/transfer/progress.js';
 import { waitForPerpsWithdrawStatus } from '#/helpers/waitForPerpsWithdrawStatus.js';
-import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
-import type { PerpsWithdrawStatus } from '#/providers/types/Firefly.js';
+import { withPinCodeCheck } from '#/helpers/withPinCodeCheck.js';
+import type { PerpsWithdrawDestination, PerpsWithdrawStatus } from '#/providers/types/Firefly.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export interface PerpsWithdrawParams {
@@ -16,6 +16,8 @@ export interface PerpsWithdrawParams {
     destinationChainId: number;
     /** Destination token address; the zero address means the native asset. */
     destinationCurrency: string;
+    /** `polymarket` withdraws into the user's own Predictions wallet; left out, into their embedded wallet. */
+    destination?: PerpsWithdrawDestination;
     slippage?: string;
     /** Fired when the bridge reports `delayed`: funds arriving later, not lost. */
     onDelayed?: (status: PerpsWithdrawStatus) => void;
@@ -33,30 +35,36 @@ export function usePerpsWithdraw() {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: ({
+        mutationFn: async ({
             amount,
             destinationChainId,
             destinationCurrency,
+            destination,
             slippage,
             onDelayed,
             onProgress,
-        }: PerpsWithdrawParams) =>
-            withSkipPinCodeCheck(async () => {
-                const rawAmount = parsePerpsUsdcAmount(amount);
-                if (!rawAmount) throw new Error('Invalid withdrawal amount');
+        }: PerpsWithdrawParams) => {
+            const rawAmount = parsePerpsUsdcAmount(amount);
+            if (!rawAmount) throw new Error('Invalid withdrawal amount');
 
+            // The backend checks the payment PIN on submit when the user enabled one; the check
+            // asks for it only then, and retries with it if the backend still asks.
+            const { requestId } = await withPinCodeCheck((privyCodeHash) => {
                 onProgress?.('submitting');
-                const { requestId } = await getFireflyEndpoint().perpsWithdrawExecute({
+                return getFireflyEndpoint().perpsWithdrawExecute({
                     destinationChainId: String(destinationChainId),
                     destinationCurrency,
                     amount: rawAmount,
                     slippage,
+                    ...(destination ? { destination } : {}),
+                    ...(privyCodeHash ? { privy_code_hash: privyCodeHash } : {}),
                 });
-                onProgress?.('bridging');
-                const status = await waitForPerpsWithdrawStatus(requestId);
-                if (resolvePerpsWithdrawOutcome(status.status) === 'delayed') onDelayed?.(status);
-                return status;
-            }),
+            });
+            onProgress?.('bridging');
+            const status = await waitForPerpsWithdrawStatus(requestId);
+            if (resolvePerpsWithdrawOutcome(status) === 'delayed') onDelayed?.(status);
+            return status;
+        },
         async onSuccess() {
             await Promise.all([
                 invalidatePerpsQueries(queryClient),

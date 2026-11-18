@@ -8,6 +8,9 @@ export interface TransferTokenRef {
     decimals: number;
 }
 
+/** Floor of the direct Predictions ↔ Perps legs, both ways; the backend rejects a Predictions withdraw to Hypercore below it. */
+export const DIRECT_PREDICTIONS_PERPS_MIN_USD = 2;
+
 /** Whether a Transfer amount is typed in USD or in the source token's units. */
 export type TransferAmountMode = 'usd' | 'token';
 
@@ -60,6 +63,8 @@ export interface TransferAccountLegs {
     depositFromEoa?(params: DepositFromEoaParams): Promise<LegResult>;
     /** Composite destination: the EOA funding-token balance before leg A, so leg B spends only what leg A delivered. */
     readDepositBaseline?(): Promise<bigint>;
+    /** A direct leg (the descriptor's `directLegs`): moves `amount` USD straight into `to`, skipping the EOA. */
+    transferDirect?(params: { amount: string; to: PortfolioAccount }): Promise<LegResult>;
     isPending: boolean;
 }
 
@@ -94,6 +99,9 @@ export interface TransferAccountDescriptor {
     preferredSourceChainId?: number;
     /** `none`: no fee endpoint yet (shown as "-"); `quote`: previewed per amount; `free`: the backend pays. */
     feeKind: 'free' | 'quote' | 'none';
-    /** One-hop routes to another account that skip the EOA (none yet). */
-    directLegs?: Partial<Record<PortfolioAccount, true>>;
+    /**
+     * One-hop routes to another account that skip the EOA, each with its own USD floor on what
+     * leaves; they replace the account's `minUsd` and the composite through the Tokens account.
+     */
+    directLegs?: Partial<Record<PortfolioAccount, { minUsd: number }>>;
 }

@@ -1,6 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
+import { getDirectTransferLeg, isCompositeTransferLeg } from '#/helpers/transfer/accounts/registry.js';
 import { resolveTransferMinUsd } from '#/helpers/transfer/minAmounts.js';
+
+vi.mock('#/helpers/transfer/accounts/registry.js', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('#/helpers/transfer/accounts/registry.js')>();
+    return {
+        ...actual,
+        getDirectTransferLeg: vi.fn(actual.getDirectTransferLeg),
+        isCompositeTransferLeg: vi.fn(actual.isCompositeTransferLeg),
+    };
+});
 
 describe('resolveTransferMinUsd', () => {
     it('applies the Predictions rule to both directions', () => {
@@ -13,17 +23,28 @@ describe('resolveTransferMinUsd', () => {
         expect(resolveTransferMinUsd({ from: 'perps', to: 'tokens' })).toBe(1);
     });
 
-    it('uses the stricter side when Predictions and Perps are both involved', () => {
-        expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' })).toBe(5);
-        expect(resolveTransferMinUsd({ from: 'perps', to: 'predictions' })).toBe(3);
+    it('takes the $2 floor of the direct route between Predictions and Perps, whatever the fee', () => {
+        expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' })).toBe(2);
+        expect(resolveTransferMinUsd({ from: 'perps', to: 'predictions' })).toBe(2);
+        expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' }, 0.5)).toBe(2);
     });
 
+    // No pair runs through the EOA today; this switches the direct route off to keep the composite rule covered.
     it("raises a composite's minimum by leg A's fee so the delivered amount clears the destination", () => {
-        expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' }, 0.06)).toBe(5.06);
-        expect(resolveTransferMinUsd({ from: 'perps', to: 'predictions' }, 1)).toBe(4);
-        // Rounded up to whole cents, without float noise pushing an exact cent up.
-        expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' }, 0.061)).toBe(5.07);
-        expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' }, 0.07)).toBe(5.07);
+        vi.mocked(getDirectTransferLeg).mockReturnValue(undefined);
+        vi.mocked(isCompositeTransferLeg).mockReturnValue(true);
+        try {
+            // The stricter side of the two accounts, raised by the fee.
+            expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' })).toBe(5);
+            expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' }, 0.06)).toBe(5.06);
+            expect(resolveTransferMinUsd({ from: 'perps', to: 'predictions' }, 1)).toBe(4);
+            // Rounded up to whole cents, without float noise pushing an exact cent up.
+            expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' }, 0.061)).toBe(5.07);
+            expect(resolveTransferMinUsd({ from: 'predictions', to: 'perps' }, 0.07)).toBe(5.07);
+        } finally {
+            vi.mocked(getDirectTransferLeg).mockRestore();
+            vi.mocked(isCompositeTransferLeg).mockRestore();
+        }
     });
 
     it('ignores the fee on hub legs', () => {

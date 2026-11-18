@@ -1,20 +1,22 @@
 import { SwapFromPage } from '@dimensiondev/enums';
-import { isSameEthereumAddress } from '@dimensiondev/web3/utils/isSameAddress';
 import { t } from '@lingui/core/macro';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { compact } from 'lodash-es';
 import { useCallback, useMemo } from 'react';
 
 import type { FeeValue } from '#/components/FeeRow.js';
-import { ARBITRUM_CHAIN_ID, ARBITRUM_USDC_ADDRESS } from '#/constants/hyperliquid.js';
-import { ARBITRUM_USDC_TRANSFER_TOKEN } from '#/helpers/transfer/accounts/perps.js';
+import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
+import { ARBITRUM_USDC_TRANSFER_TOKEN, PERPS_USDC_WITHDRAW_TARGET } from '#/helpers/transfer/accounts/perps.js';
+import { getDirectTransferLeg } from '#/helpers/transfer/accounts/registry.js';
 import type { TransferAccountLegs } from '#/helpers/transfer/accounts/types.js';
 import { resolvePredictionsWithdrawToken } from '#/helpers/transfer/predictionsWithdrawToken.js';
 import { readEoaFundingBalance } from '#/helpers/transfer/readEoaFundingBalance.js';
 import { resolveEoaDepositToken } from '#/helpers/transfer/resolveEoaDepositToken.js';
+import type { TransferReceive } from '#/helpers/transfer/resolveHubReceive.js';
 import type { TransferPair } from '#/helpers/transfer/routeMatrix.js';
 import { useAddFunds } from '#/hooks/bet/useAddFunds.js';
+import { pusdTokenFallback } from '#/hooks/bet/useTokenDetail.js';
 import type {
     TransferAccountView,
     TransferFromToken,
@@ -56,6 +58,19 @@ function toFromToken(supported: WithdrawSupportedToken): TransferFromToken {
     };
 }
 
+/**
+ * The From token of the direct Predictions → Perps leg: the pill shows the pUSD that leaves
+ * Predictions (Hypercore has no chain badge), the withdraw targets Perps USDC on Hypercore.
+ */
+const PERPS_DIRECT_FROM_TOKEN: TransferFromToken = {
+    key: 'predictions-perps-direct',
+    symbol: pusdTokenFallback.symbol,
+    name: pusdTokenFallback.name,
+    logoUrl: pusdTokenFallback.logoUrl,
+    chainId: pusdTokenFallback.chainId,
+    polymarketTarget: PERPS_USDC_WITHDRAW_TARGET,
+};
+
 /** The Polymarket proxy wallet: Predictions deposits land in it and withdraws leave from it. */
 export function usePolymarketProxyAddress({ from, to }: TransferPair) {
     const { data: account } = useQuery({
@@ -67,39 +82,31 @@ export function usePolymarketProxyAddress({ from, to }: TransferPair) {
 
 /**
  * The Predictions account as the From side: the Polymarket withdraw whitelist is the candidate set
- * (picked → remembered → Polygon USDC → Polygon → first), locked to Arbitrum USDC for the Perps
- * bridge leg; the withdrawable USD is the balance and the withdraw preview the fee.
+ * (picked → remembered → Polygon USDC → Polygon → first), except on the direct leg to Perps, which
+ * withdraws to Perps USDC on Hypercore; the withdrawable USD is the balance and the withdraw preview
+ * the fee, and on the direct leg also what arrives.
  */
 export function usePredictionsTransferView({
     pair: { from, to },
     picked,
     rememberedToken,
+    amount,
     debouncedAmount,
     proxyAddress,
 }: TransferViewContext): TransferAccountView {
     const navigate = useNavigate();
     const isFrom = from === 'predictions';
+    const direct = isFrom ? getDirectTransferLeg(from, to) : undefined;
+    const isDirect = Boolean(direct);
 
     const { data: withdrawWhitelist, isLoading: isWhitelistLoading } = useQuery({
         ...getPolymarketWithdrawSupportedTokensQueryOptions(),
-        enabled: isFrom,
+        enabled: isFrom && !isDirect,
     });
-    const whitelistArbUsdc = useMemo(
-        () =>
-            withdrawWhitelist?.find(
-                (token) =>
-                    token.chain_id === ARBITRUM_CHAIN_ID &&
-                    isSameEthereumAddress(token.token_address, ARBITRUM_USDC_ADDRESS),
-            ),
-        [withdrawWhitelist],
-    );
 
     const token = useMemo<TransferFromToken | null>(() => {
         if (!isFrom) return null;
-        // The Perps bridge leg locks the withdraw to Arbitrum USDC.
-        if (to === 'perps') {
-            return whitelistArbUsdc ? toFromToken(whitelistArbUsdc) : null;
-        }
+        if (isDirect) return PERPS_DIRECT_FROM_TOKEN;
         const picks: Array<{ address: string; chainId: number }> = compact([
             picked.address && picked.chainId ? { address: picked.address, chainId: picked.chainId } : null,
             rememberedToken
@@ -108,21 +115,26 @@ export function usePredictionsTransferView({
         ]);
         const target = resolvePredictionsWithdrawToken(withdrawWhitelist, picks);
         return target ? toFromToken(target) : null;
-    }, [isFrom, picked.address, picked.chainId, rememberedToken, to, whitelistArbUsdc, withdrawWhitelist]);
+    }, [isDirect, isFrom, picked.address, picked.chainId, rememberedToken, withdrawWhitelist]);
 
     const { data: withdrawableAmount, isLoading: isWithdrawableLoading } = useQuery({
         ...getPolymarketWithdrawableAmountQueryOptions(proxyAddress),
         enabled: isFrom,
     });
 
-    const { data: withdrawPreview } = useQuery({
+    const { data: withdrawPreview, isLoading: isPreviewLoading } = useQuery({
         queryKey: [
             'transfer-withdraw-preview',
             token?.polymarketTarget?.chainId,
             token?.polymarketTarget?.id,
             debouncedAmount,
         ],
-        enabled: isFrom && Number(debouncedAmount) > 0 && Boolean(token?.polymarketTarget),
+        // The backend rejects a direct withdraw under its minimum; asking anyway only waits out the retries.
+        enabled:
+            isFrom &&
+            Number(debouncedAmount) > 0 &&
+            (!direct || Number(debouncedAmount) >= direct.minUsd) &&
+            Boolean(token?.polymarketTarget),
         staleTime: 30_000,
         queryFn: async () => {
             const target = token?.polymarketTarget;
@@ -139,8 +151,18 @@ export function usePredictionsTransferView({
         return previewFee === 0 ? 'free' : { usd: previewFee };
     }, [debouncedAmount, withdrawPreview]);
 
-    // The withdraw can land in any whitelisted token, except toward Perps, which only takes Arbitrum USDC.
-    const canPickToken = isFrom && to !== 'perps';
+    // Only the direct leg shows what arrives (Perps USDC); a withdraw to the Tokens account keeps the USD value.
+    const sourceReceive = useMemo<TransferReceive | undefined>(() => {
+        if (!isDirect || !(Number(amount) > 0)) return undefined;
+        if (isPreviewLoading || amount !== debouncedAmount) return 'loading';
+        const received = Number(withdrawPreview?.amount);
+        return Number.isFinite(received) && received > 0
+            ? { amount: String(received), symbol: PERPS_USDC_WITHDRAW_TARGET.symbol }
+            : null;
+    }, [amount, debouncedAmount, isDirect, isPreviewLoading, withdrawPreview]);
+
+    // The withdraw can land in any whitelisted token, except on the direct leg, which has one target.
+    const canPickToken = isFrom && !isDirect;
     const pickToken = useCallback(() => {
         navigate({
             to: '/swap/select-token',
@@ -167,11 +189,15 @@ export function usePredictionsTransferView({
         isAvailableLoading: isWithdrawableLoading,
         availableUsd: Number(withdrawableAmount ?? 0),
         fee,
-        routeUnavailable: isFrom && to === 'perps' && !whitelistArbUsdc,
+        ...(sourceReceive === undefined ? {} : { sourceReceive }),
+        routeUnavailable: false,
     };
 }
 
-/** The Predictions legs: the Polymarket withdraw to the EOA and the add-funds deposit from it. */
+/**
+ * The Predictions legs: the Polymarket withdraw to the EOA, the add-funds deposit from it, and the
+ * Polymarket withdraw straight into Perps.
+ */
 export function usePredictionsTransferLegs({
     pair,
     amount,
@@ -181,6 +207,7 @@ export function usePredictionsTransferLegs({
     toastId,
     onProgress,
 }: TransferLegsContext): TransferAccountLegs {
+    const queryClient = useQueryClient();
     const addFunds = useAddFunds({
         depositToken: resolveEoaDepositToken(pair, fromToken),
         polymarketAddress: proxyAddress,
@@ -204,6 +231,13 @@ export function usePredictionsTransferLegs({
         withdrawToEoa: async ({ amount: usd }) => {
             await polymarketWithdraw.mutateAsync({ amount: usd });
             return { status: 'success', successMessage: t`Your funds have been withdrawn to your Firefly wallet.` };
+        },
+        // The withdraw target is the view's: Perps USDC on Hypercore on this leg.
+        transferDirect: async ({ amount: usd, to }) => {
+            if (to !== 'perps') throw new Error(`The predictions account has no direct route to ${to}`);
+            await polymarketWithdraw.mutateAsync({ amount: usd });
+            await invalidatePerpsQueries(queryClient);
+            return { status: 'success' };
         },
         depositFromEoa: async ({ amount: spend, baseline }) => {
             await addFunds.mutateAsync({ amount: spend, ...(baseline === undefined ? {} : { baseline }) });

@@ -1,7 +1,7 @@
 import { queryOptions } from '@tanstack/react-query';
 
 import { parsePerpsUsdcAmount } from '#/helpers/perpsUsdcAmount.js';
-import type { PerpsWithdrawQuote } from '#/providers/types/Firefly.js';
+import type { PerpsWithdrawDestination, PerpsWithdrawQuote } from '#/providers/types/Firefly.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 /** Validated inputs of a perps withdraw quote; null keeps the query disabled. */
@@ -12,6 +12,8 @@ export interface PerpsWithdrawQuoteInput {
     destinationChainId: number;
     /** Destination token address; the zero address means the native asset. */
     destinationCurrency: string;
+    /** `polymarket` quotes a withdraw into the user's Predictions wallet. */
+    destination?: PerpsWithdrawDestination;
     slippage?: string;
 }
 
@@ -22,6 +24,7 @@ export function getPerpsWithdrawQuoteQueryOptions(input: PerpsWithdrawQuoteInput
             'perps-withdraw-quote',
             input?.destinationChainId,
             input?.destinationCurrency,
+            input?.destination,
             rawAmount,
             input?.slippage,
         ],
@@ -32,6 +35,7 @@ export function getPerpsWithdrawQuoteQueryOptions(input: PerpsWithdrawQuoteInput
                 destinationChainId: String(input!.destinationChainId),
                 destinationCurrency: input!.destinationCurrency,
                 amount: rawAmount!,
+                ...(input!.destination ? { destination: input!.destination } : {}),
                 slippage: input!.slippage,
                 // Hyperliquid origin is implied by the endpoint; spelling it out keeps
                 // the request self-describing if the backend default ever changes.

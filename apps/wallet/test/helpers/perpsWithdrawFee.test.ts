@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { extractPerpsWithdrawFeeUsd } from '#/helpers/perpsWithdrawFee.js';
+import { extractPerpsWithdrawFeeUsd, extractPerpsWithdrawReceive } from '#/helpers/perpsWithdrawFee.js';
 import { resolvePerpsWithdrawOutcome } from '#/helpers/perpsWithdrawStatus.js';
+import type { PerpsWithdrawStatus } from '#/providers/types/Firefly.js';
 
 describe('extractPerpsWithdrawFeeUsd', () => {
     it('sums the top-level fee breakdown (gas + relayer + app)', () => {
@@ -56,14 +57,64 @@ describe('extractPerpsWithdrawFeeUsd', () => {
 });
 
 describe('resolvePerpsWithdrawOutcome', () => {
-    it('maps the eight relay statuses onto four outcomes', () => {
-        expect(resolvePerpsWithdrawOutcome('waiting')).toBe('pending');
-        expect(resolvePerpsWithdrawOutcome('depositing')).toBe('pending');
-        expect(resolvePerpsWithdrawOutcome('pending')).toBe('pending');
-        expect(resolvePerpsWithdrawOutcome('submitted')).toBe('pending');
-        expect(resolvePerpsWithdrawOutcome('success')).toBe('success');
-        expect(resolvePerpsWithdrawOutcome('delayed')).toBe('delayed');
-        expect(resolvePerpsWithdrawOutcome('refund')).toBe('failed');
-        expect(resolvePerpsWithdrawOutcome('failure')).toBe('failed');
+    it('maps the relay statuses older backends passed through onto four outcomes', () => {
+        expect(resolvePerpsWithdrawOutcome({ status: 'waiting' })).toBe('pending');
+        expect(resolvePerpsWithdrawOutcome({ status: 'depositing' })).toBe('pending');
+        expect(resolvePerpsWithdrawOutcome({ status: 'pending' })).toBe('pending');
+        expect(resolvePerpsWithdrawOutcome({ status: 'submitted' })).toBe('pending');
+        expect(resolvePerpsWithdrawOutcome({ status: 'success' })).toBe('success');
+        expect(resolvePerpsWithdrawOutcome({ status: 'delayed' })).toBe('delayed');
+        expect(resolvePerpsWithdrawOutcome({ status: 'refund' })).toBe('failed');
+        expect(resolvePerpsWithdrawOutcome({ status: 'failure' })).toBe('failed');
+    });
+
+    it('reads the mapped statuses and the raw relay status the backend returns now', () => {
+        expect(resolvePerpsWithdrawOutcome({ status: 'fail', relayStatus: 'refund' })).toBe('failed');
+        expect(resolvePerpsWithdrawOutcome({ status: 'pending', relayStatus: 'delayed' })).toBe('delayed');
+        expect(resolvePerpsWithdrawOutcome({ status: 'pending', relayStatus: 'waiting' })).toBe('pending');
+        expect(resolvePerpsWithdrawOutcome({ status: 'success', relayStatus: 'success' })).toBe('success');
+    });
+
+    it('keeps polling on a status it does not know', () => {
+        expect(resolvePerpsWithdrawOutcome({ status: 'unknown' as unknown as PerpsWithdrawStatus['status'] })).toBe(
+            'pending',
+        );
+    });
+});
+
+describe('extractPerpsWithdrawReceive', () => {
+    const currency = { symbol: 'pUSD', decimals: 6 };
+
+    it('prefers the minimum after slippage, in decimal units', () => {
+        expect(
+            extractPerpsWithdrawReceive({
+                details: { currencyOut: { currency, amountFormatted: '4.88', minimumAmount: '4870000' } },
+            }),
+        ).toEqual({ amount: '4.87', symbol: 'pUSD' });
+    });
+
+    it('falls back to the estimate without a usable minimum', () => {
+        expect(
+            extractPerpsWithdrawReceive({ details: { currencyOut: { currency, amountFormatted: '4.88' } } }),
+        ).toEqual({
+            amount: '4.88',
+            symbol: 'pUSD',
+        });
+        expect(
+            extractPerpsWithdrawReceive({
+                details: {
+                    currencyOut: { currency: { symbol: 'pUSD' }, amountFormatted: '4.88', minimumAmount: '4870000' },
+                },
+            }),
+        ).toEqual({ amount: '4.88', symbol: 'pUSD' });
+    });
+
+    it('gives no estimate without a token or a positive amount', () => {
+        expect(extractPerpsWithdrawReceive(undefined)).toBeNull();
+        expect(extractPerpsWithdrawReceive({ fees: {} })).toBeNull();
+        expect(extractPerpsWithdrawReceive({ details: { currencyOut: { amountFormatted: '4.88' } } })).toBeNull();
+        expect(
+            extractPerpsWithdrawReceive({ details: { currencyOut: { currency, amountFormatted: '0' } } }),
+        ).toBeNull();
     });
 });
