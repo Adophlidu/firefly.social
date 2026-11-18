@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Period net"
+msgstr "區間淨額"
+
 #. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
 msgid "# vote"
 msgid_plural "# votes"
@@ -102,8 +105,17 @@ msgstr "三"
 msgid "{0} members"
 msgstr "{0} 位成員"
 
+msgid "30-day average"
+msgstr "30 日均值"
+
 msgid "Expand"
 msgstr "展開"
+
+msgid "Fear"
+msgstr "恐懼"
+
+msgid "Stale"
+msgstr "未更新"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "這是一個無法閱讀的 32 位元組雜湊，不是可讀文字。無法判斷它授權的內容——可能是一筆交易或一筆授權額度。只有在你確切知道其來源時才應簽署。"
@@ -182,6 +194,9 @@ msgstr "影片串流無法使用。"
 msgid "native token"
 msgstr "原生代幣"
 
+msgid "Extreme fear"
+msgstr "極度恐懼"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "使用者名稱必須以字母或數字開頭，中間僅允許使用下劃線 (_)"
 
@@ -198,6 +213,9 @@ msgstr "命令"
 
 msgid "Stablecoin Market Cap"
 msgstr "穩定幣市值"
+
+msgid "Bottom zone"
+msgstr "抄底區間"
 
 msgid "Get Tweet"
 msgstr "取得推文"
@@ -276,6 +294,9 @@ msgstr "連線在助手完成之前已中斷。"
 msgid "Send {0} {symbol} to {1}"
 msgstr "向 {1} 傳送 {0} {symbol}"
 
+msgid "Wait zone"
+msgstr "觀望區間"
+
 msgid "Copied"
 msgstr "已複製"
 
@@ -293,6 +314,9 @@ msgstr "已取消追蹤 {displayHandle}"
 
 msgid "Checking risk"
 msgstr "正在檢查風險"
+
+msgid "Total"
+msgstr "總計"
 
 msgid "View profile"
 msgstr "查看個人資料"
@@ -400,6 +424,9 @@ msgstr "美國現貨 BTC ETF 資金流"
 msgid "Only approved followers can see these posts. To request access, click Follow."
 msgstr "只有獲得批准的追蹤者才能查看這些貼文。如需申請存取權限，請點擊「追蹤」。"
 
+msgid "ETFs"
+msgstr "ETF"
+
 msgid "Search conversation"
 msgstr "搜尋對話"
 
@@ -421,11 +448,17 @@ msgstr "ETH 質押率"
 msgid "Open in new tab"
 msgstr "在新分頁中開啟"
 
+msgid "Extreme greed"
+msgstr "極度貪婪"
+
 msgid "Recents"
 msgstr "最近使用"
 
 msgid "Used {count} tools"
 msgstr "已使用 {count} 個工具"
+
+msgid "Derivatives"
+msgstr "衍生品"
 
 msgid "User Name is not available"
 msgstr "此使用者名稱已被佔用"
@@ -487,6 +520,10 @@ msgstr "使用 Apple 繼續"
 msgid "Connect to {sourceName}"
 msgstr "連接到 {sourceName}"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} 個百分點"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 已完成"
 
@@ -504,6 +541,9 @@ msgstr "允許網域"
 
 msgid "Failed to follow {displayHandle}."
 msgstr "追蹤 {displayHandle} 失敗。"
+
+msgid "Top traders (positions)"
+msgstr "大戶（持倉）"
 
 msgid "Preview Site"
 msgstr "預覽網站"
@@ -603,6 +643,9 @@ msgstr "貼文"
 
 msgid "Log in or sign up for Firefly"
 msgstr "登入或註冊 Firefly"
+
+msgid "Net assets"
+msgstr "淨資產"
 
 msgid "User Name should not be blank"
 msgstr "用戶名稱不能為空"
@@ -754,6 +797,9 @@ msgstr "向左捲動"
 msgid "Web Fetch"
 msgstr "擷取網頁"
 
+msgid "DCA zone"
+msgstr "定投區間"
+
 msgid "Streaming…"
 msgstr "正在回覆…"
 
@@ -777,6 +823,9 @@ msgstr "更新檔案"
 
 msgid "Failed to load history."
 msgstr "載入歷史記錄失敗。"
+
+msgid "Bitcoin network"
+msgstr "比特幣網路"
 
 msgid "Hide conversation"
 msgstr "隱藏對話"
@@ -855,6 +904,9 @@ msgstr "重新產生"
 
 msgid "Try another name or start a new conversation."
 msgstr "請嘗試其他名稱或發起新對話。"
+
+msgid "Not staked"
+msgstr "未質押"
 
 msgid "Output truncated"
 msgstr "輸出已截斷"
@@ -944,6 +996,9 @@ msgstr "收起投票"
 
 msgid "Loading payment request"
 msgstr "正在載入付款請求"
+
+msgid "Stablecoins"
+msgstr "穩定幣"
 
 msgid "Etherscan Request"
 msgstr "Etherscan 請求"
@@ -1041,6 +1096,9 @@ msgstr "已探索 1 個來源"
 
 msgid "Wallet List"
 msgstr "錢包列表"
+
+msgid "Market"
+msgstr "市場"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 授權額度"
@@ -1153,6 +1211,9 @@ msgstr "移除附加的卡片"
 msgid "The reply was interrupted."
 msgstr "回覆已中斷。"
 
+msgid "7-day average"
+msgstr "7 日均值"
+
 msgid "Portfolio"
 msgstr "投資組合"
 
@@ -1167,6 +1228,9 @@ msgstr "新私訊"
 
 msgid "This preview has expired"
 msgstr "此預覽已過期"
+
+msgid "All accounts"
+msgstr "全部帳戶"
 
 msgid "Download"
 msgstr "下載"
@@ -1195,6 +1259,9 @@ msgstr "鏈 ID"
 msgid "List Memories"
 msgstr "列出記憶"
 
+msgid "About this chart"
+msgstr "關於此圖表"
+
 msgid "New messages"
 msgstr "新訊息"
 
@@ -1218,6 +1285,9 @@ msgstr "已通過"
 
 msgid "Only people you follow"
 msgstr "僅限你追蹤的人"
+
+msgid "Others"
+msgstr "其他"
 
 msgid "BTC Active Addresses"
 msgstr "BTC 活躍地址"
@@ -1252,6 +1322,9 @@ msgstr "圖像上下文"
 
 msgid "Not factually correct"
 msgstr "事實不正確"
+
+msgid "ETH staking"
+msgstr "ETH 質押"
 
 msgid "BTC Hashrate"
 msgstr "BTC 算力"
@@ -1308,6 +1381,9 @@ msgstr "你已讀完所有訊息。"
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "美國現貨 BTC 與 ETH ETF 資金流"
 
+msgid "Neutral"
+msgstr "中性"
+
 msgid "Token Search"
 msgstr "代幣搜尋"
 
@@ -1342,6 +1418,9 @@ msgstr "向 {0} 傳送一筆金額為零的交易"
 #. placeholder {0}: nFormatter(data.followingCount)
 msgid "{0} following"
 msgstr "{0} 追蹤中"
+
+msgid "Staked"
+msgstr "已質押"
 
 msgid "Previous 30 Days"
 msgstr "過去 30 天"
@@ -1511,6 +1590,9 @@ msgstr "Markdown"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Binance BTC 多空比（1 小時）"
 
+msgid "Greed"
+msgstr "貪婪"
+
 msgid "Made 1 trade lookup"
 msgstr "已查詢 1 次交易資料"
 
@@ -1531,6 +1613,9 @@ msgstr "已查詢 1 次鏈上資料"
 
 msgid "Ask Question"
 msgstr "提問"
+
+msgid "Top traders (accounts)"
+msgstr "大戶（帳戶數）"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
@@ -1569,6 +1654,9 @@ msgstr "處理中"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "您的登入流程已中斷，請重試"
 
+msgid "Sentiment"
+msgstr "情緒"
+
 msgid "Messages could not be loaded"
 msgstr "無法載入訊息"
 
@@ -1584,6 +1672,9 @@ msgstr "已取消"
 
 msgid "Streaming Error"
 msgstr "推流錯誤"
+
+msgid "Flows"
+msgstr "資金流"
 
 msgid "Get Feed"
 msgstr "取得動態"

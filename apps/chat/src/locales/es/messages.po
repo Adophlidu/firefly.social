@@ -14,6 +14,9 @@ msgstr ""
 "Plural-Forms: \n"
 "X-Generator: @lingui/cli\n"
 
+msgid "Period net"
+msgstr "Neto del periodo"
+
 #. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
 msgid "# vote"
 msgid_plural "# votes"
@@ -126,6 +129,9 @@ msgstr "Mié"
 msgid "{0} members"
 msgstr "{0} miembros"
 
+msgid "30-day average"
+msgstr "Media de 30 días"
+
 msgid "Could not remove the bookmark."
 msgstr "No se pudo quitar el marcador."
 
@@ -134,6 +140,12 @@ msgstr "Precio del perpetuo de NVDA"
 
 msgid "Expand"
 msgstr "Expandir"
+
+msgid "Fear"
+msgstr "Miedo"
+
+msgid "Stale"
+msgstr "Desactualizado"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
@@ -231,6 +243,9 @@ msgstr "token nativo"
 msgid "Find out who dwr is."
 msgstr "Descubre quién es dwr."
 
+msgid "Extreme fear"
+msgstr "Miedo extremo"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
 
@@ -260,6 +275,9 @@ msgstr "Comandos"
 
 msgid "Stablecoin Market Cap"
 msgstr "Capitalización de stablecoins"
+
+msgid "Bottom zone"
+msgstr "Zona de suelo"
 
 msgid "Claimed {claimed} credits. You've used all of them. Redeem a code to keep chatting."
 msgstr "Has reclamado {claimed} créditos. Ya los usaste todos. Canjea un código para seguir chateando."
@@ -359,6 +377,9 @@ msgstr "Cualquier momento"
 msgid "Stablecoin market trend"
 msgstr "Tendencia del mercado de stablecoins"
 
+msgid "Wait zone"
+msgstr "Zona de espera"
+
 msgid "Copied"
 msgstr "Copiado"
 
@@ -373,6 +394,9 @@ msgstr "Nombre"
 
 msgid "Checking risk"
 msgstr "Comprobando riesgo"
+
+msgid "Total"
+msgstr "Total"
 
 #. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
@@ -501,6 +525,9 @@ msgstr "Solo los seguidores aprobados pueden ver estas publicaciones. Para solic
 msgid "Recent articles by vitalik.eth."
 msgstr "Artículos recientes de vitalik.eth."
 
+msgid "ETFs"
+msgstr "ETF"
+
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "Ponme al día con Farcaster: ¿qué publicaciones, personas y canales son tendencia ahora mismo?"
 
@@ -534,6 +561,9 @@ msgstr "Busca el TVL de \"uni\"."
 msgid "Open in new tab"
 msgstr "Abrir en una pestaña nueva"
 
+msgid "Extreme greed"
+msgstr "Codicia extrema"
+
 msgid "Recents"
 msgstr "Recientes"
 
@@ -542,6 +572,9 @@ msgstr "Usó {count} herramientas"
 
 msgid "Analyze a wallet"
 msgstr "Analizar una wallet"
+
+msgid "Derivatives"
+msgstr "Derivados"
 
 msgid "User Name is not available"
 msgstr "Nombre de Usuario no está disponible"
@@ -618,6 +651,10 @@ msgstr "Muéstrame algunos casts recientes del canal de Base."
 msgid "Connect to {sourceName}"
 msgstr "Conectar con {sourceName}"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} pp"
+
 msgid "{completed} of {total} done"
 msgstr "{completed} de {total} hechas"
 
@@ -629,6 +666,9 @@ msgstr "Mañana"
 
 msgid "Allow Domain"
 msgstr "Permitir dominio"
+
+msgid "Top traders (positions)"
+msgstr "Top traders (posiciones)"
 
 msgid "Preview Site"
 msgstr "Vista previa del sitio"
@@ -750,6 +790,9 @@ msgstr "Investigar un token"
 
 msgid "Cancel"
 msgstr "Cancelar"
+
+msgid "Net assets"
+msgstr "Activos netos"
 
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
@@ -919,6 +962,9 @@ msgstr "Desplazar a la izquierda"
 msgid "Web Fetch"
 msgstr "Obtener página"
 
+msgid "DCA zone"
+msgstr "Zona DCA"
+
 msgid "Streaming…"
 msgstr "Generando…"
 
@@ -957,6 +1003,9 @@ msgstr "Gana rendimiento con USDC"
 
 msgid "Failed to load history."
 msgstr "No se pudo cargar el historial."
+
+msgid "Bitcoin network"
+msgstr "Red de Bitcoin"
 
 msgid "Could not save your feedback."
 msgstr "No se pudo guardar tu valoración."
@@ -1070,6 +1119,9 @@ msgstr "Regenerar"
 msgid "Check the TVL of \"uni\"."
 msgstr "Consulta el TVL de \"uni\"."
 
+msgid "Not staked"
+msgstr "Sin stakear"
+
 #. placeholder {0}: artifact.title
 msgid "Open {0}"
 msgstr "Abrir {0}"
@@ -1182,6 +1234,9 @@ msgstr "Ocultar votos"
 
 msgid "Explore prediction markets"
 msgstr "Explorar mercados de predicción"
+
+msgid "Stablecoins"
+msgstr "Stablecoins"
 
 msgid "Etherscan Request"
 msgstr "Solicitud de Etherscan"
@@ -1334,6 +1389,9 @@ msgstr "A cuánto cotiza el contrato perpetuo de NVDA."
 msgid "Wallet List"
 msgstr "Lista de wallets"
 
+msgid "Market"
+msgstr "Mercado"
+
 msgid "Browse the Base channel"
 msgstr "Explora el canal de Base"
 
@@ -1466,6 +1524,9 @@ msgstr "La respuesta se interrumpió."
 msgid "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
 msgstr "Crea una mini app en vivo que siga los precios de BTC, ETH y SOL, con el cambio de 24 horas de cada uno."
 
+msgid "7-day average"
+msgstr "Media de 7 días"
+
 msgid "Portfolio"
 msgstr "Portafolio"
 
@@ -1477,6 +1538,9 @@ msgstr "Dame un resumen del mercado cripto de hoy: cómo se mueven BTC y ETH, y 
 
 msgid "This preview has expired"
 msgstr "Esta vista previa ha caducado"
+
+msgid "All accounts"
+msgstr "Todas las cuentas"
 
 msgid "What PEPE is trading at right now."
 msgstr "A cuánto cotiza PEPE ahora mismo."
@@ -1511,6 +1575,9 @@ msgstr "ID de cadena"
 msgid "List Memories"
 msgstr "Listar recuerdos"
 
+msgid "About this chart"
+msgstr "Acerca de este gráfico"
+
 msgid "Unlimited"
 msgstr "Ilimitado"
 
@@ -1534,6 +1601,9 @@ msgstr "Qué stablecoins hay en Solana y cuánto de cada una."
 
 msgid "Only people you follow"
 msgstr "Solo las personas que sigues"
+
+msgid "Others"
+msgstr "Otros"
 
 msgid "BTC Active Addresses"
 msgstr "Direcciones activas de BTC"
@@ -1571,6 +1641,9 @@ msgstr "Contexto de imagen"
 
 msgid "Not factually correct"
 msgstr "No es factualmente correcto"
+
+msgid "ETH staking"
+msgstr "Staking de ETH"
 
 msgid "BTC Hashrate"
 msgstr "Tasa de hash de BTC"
@@ -1650,6 +1723,9 @@ msgstr "Este tipo de archivo no es compatible. Prueba con una imagen, PDF, archi
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "Flujos de ETF spot de BTC y ETH en EE. UU."
 
+msgid "Neutral"
+msgstr "Neutral"
+
 msgid "Token Search"
 msgstr "Búsqueda de tokens"
 
@@ -1708,6 +1784,9 @@ msgstr "{0} siguiendo"
 
 msgid "How much volume did Uniswap do yesterday, and on which chains was it highest?"
 msgstr "¿Cuánto volumen hizo Uniswap ayer y en qué cadenas fue mayor?"
+
+msgid "Staked"
+msgstr "En staking"
 
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
@@ -1992,6 +2071,9 @@ msgstr "Markdown"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Ratio long/short de BTC en Binance (1 h)"
 
+msgid "Greed"
+msgstr "Codicia"
+
 msgid "Made 1 trade lookup"
 msgstr "Consultó 1 dato de trading"
 
@@ -2030,6 +2112,9 @@ msgstr "Título del chat"
 
 msgid "Ask Question"
 msgstr "Hacer una pregunta"
+
+msgid "Top traders (accounts)"
+msgstr "Top traders (cuentas)"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
@@ -2077,6 +2162,9 @@ msgstr "¿Qué protocolos en BSC han sido hackeados recientemente?"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "Su proceso de inicio de sesión se interrumpió, por favor inténtelo de nuevo"
 
+msgid "Sentiment"
+msgstr "Sentimiento"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "Esta es una aprobación ilimitada. {0} puede retirar este token de la cartera en cualquier momento, sin más confirmación, hasta que se revoque la aprobación."
@@ -2100,6 +2188,9 @@ msgstr "¿Cuáles son las 5 cuentas cripto más influyentes en X y en qué han i
 #. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "No se pudo subir {0}."
+
+msgid "Flows"
+msgstr "Flujos"
 
 msgid "Get Feed"
 msgstr "Obtener feed"

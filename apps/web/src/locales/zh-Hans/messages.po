@@ -13,6 +13,9 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 
+msgid "Period net"
+msgstr "区间净额"
+
 msgid "Group {id} could not be found."
 msgstr "未找到圈子 {id}。"
 
@@ -402,6 +405,9 @@ msgstr "{0} 位成员"
 msgid "Blackmail activities found."
 msgstr "发现勒索行为。"
 
+msgid "30-day average"
+msgstr "30 日均值"
+
 #. placeholder {0}: formatFileSize(maxVideoSize)
 msgid "Failed to upload. Video size exceeds {0}"
 msgstr "上传失败。视频超过最大限制 {0}"
@@ -458,6 +464,12 @@ msgstr "任务仍在进行中，您可稍后在<0>此页面</0>查看"
 
 msgid "Functions that can suspend trading"
 msgstr "可以暂停交易的功能"
+
+msgid "Fear"
+msgstr "恐惧"
+
+msgid "Stale"
+msgstr "未更新"
 
 msgid "{count}s"
 msgstr "{count}秒"
@@ -818,6 +830,9 @@ msgstr "你的 {coin} 仓位已被强平。"
 msgid "Enter invite code here"
 msgstr "在此输入邀请码"
 
+msgid "Extreme fear"
+msgstr "极度恐惧"
+
 msgid "Swap liked."
 msgstr "已点赞。"
 
@@ -901,6 +916,9 @@ msgstr "DAOs"
 
 msgid "Scheduled"
 msgstr "已定时"
+
+msgid "Bottom zone"
+msgstr "抄底区间"
 
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "你领取的 {amount} {symbol} 已转入你的 <0>Firefly 钱包</0>。"
@@ -1233,6 +1251,9 @@ msgstr "跳过"
 
 msgid "Confirm to log out your Firefly account?"
 msgstr "确认登出你的 Firefly 账户吗？"
+
+msgid "Wait zone"
+msgstr "观望区间"
 
 msgid "Copied"
 msgstr "已复制"
@@ -1694,6 +1715,9 @@ msgstr "只有获得批准的关注者才能看到这些动态。如需申请访
 msgid "Trade actions"
 msgstr "交易操作"
 
+msgid "ETFs"
+msgstr "ETF"
+
 msgid "Failed to unlike tip."
 msgstr "取消点赞失败。"
 
@@ -1875,6 +1899,9 @@ msgstr "<0>注意：</0>如果你将红包同时发布到多个社交平台，�
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "在 {sourceName} 上取消关注 @{0} 失败。"
 
+msgid "Extreme greed"
+msgstr "极度贪婪"
+
 msgid "Connect {label}"
 msgstr "连接 {label}"
 
@@ -1951,6 +1978,9 @@ msgstr "过期"
 
 msgid "Go to Farcaster"
 msgstr "进入 Farcaster"
+
+msgid "Derivatives"
+msgstr "衍生品"
 
 msgid "Failed to refund red packet."
 msgstr "红包退款失败。"
@@ -2168,6 +2198,10 @@ msgstr "{claimed} 额度"
 msgid "Search skills"
 msgstr "搜索技能"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} 个百分点"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 已完成"
 
@@ -2232,6 +2266,9 @@ msgstr "买 {0}"
 
 msgid "Failed to add bookmark."
 msgstr "添加收藏失败。"
+
+msgid "Top traders (positions)"
+msgstr "大户（持仓）"
 
 msgid "Interface font"
 msgstr "界面字体"
@@ -2687,6 +2724,9 @@ msgstr "使用兑换码增加 AI 用量。"
 
 msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 msgstr "把 Farcaster、Lens、Bluesky 和 X 上你关心的帖子汇总成一份摘要。"
+
+msgid "Net assets"
+msgstr "净资产"
 
 msgid "Send on schedule"
 msgstr "按计划发布"
@@ -3457,6 +3497,9 @@ msgstr "向左滚动"
 msgid "Web Fetch"
 msgstr "抓取网页"
 
+msgid "DCA zone"
+msgstr "定投区间"
+
 msgid "Privacy and security"
 msgstr "隐私和安全"
 
@@ -3563,6 +3606,9 @@ msgstr "链"
 
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "您的浏览器不支持 Firefly Bridge。"
+
+msgid "Bitcoin network"
+msgstr "比特币网络"
 
 msgid "OpenUI"
 msgstr "OpenUI"
@@ -3956,6 +4002,9 @@ msgstr "分享自"
 
 msgid "Reload"
 msgstr "重新加载"
+
+msgid "Not staked"
+msgstr "未质押"
 
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
@@ -4369,6 +4418,9 @@ msgstr "<0><1/><2>收到</2></0><3>来自</3>{targetAccount}的打赏"
 
 msgid "No tokens"
 msgstr "暂无代币"
+
+msgid "Stablecoins"
+msgstr "稳定币"
 
 msgid "No function found that retrieves ownership"
 msgstr "没有找到检索所有权的功能"
@@ -5255,6 +5307,9 @@ msgstr "一个 Firefly 账户即可管理所有社交账号"
 msgid "Add a network"
 msgstr "添加网络"
 
+msgid "7-day average"
+msgstr "7 日均值"
+
 msgid "Disconnecting…"
 msgstr "断开连接中…"
 
@@ -5327,6 +5382,9 @@ msgstr "收藏提案失败。"
 
 msgid "Kill Totals"
 msgstr "击杀总数"
+
+msgid "All accounts"
+msgstr "全部账户"
 
 #. placeholder {0}: humanize(count)
 msgid "{0} Comments"
@@ -5443,6 +5501,9 @@ msgstr "连接所需的社交账号以进行选择"
 
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "发送红包 24 小时后可提取未领取数额。"
+
+msgid "About this chart"
+msgstr "关于此图表"
 
 msgid "Hide token"
 msgstr "隐藏代币"
@@ -5703,6 +5764,9 @@ msgstr "无黑名单"
 
 msgid "Not factually correct"
 msgstr "事实不正确"
+
+msgid "ETH staking"
+msgstr "ETH 质押"
 
 msgid "BTC Hashrate"
 msgstr "BTC 算力"
@@ -6236,6 +6300,9 @@ msgstr "{displayName} 的更多操作"
 
 msgid "Preferences"
 msgstr "偏好设置"
+
+msgid "Staked"
+msgstr "已质押"
 
 msgid "Previous 30 Days"
 msgstr "过去 30 天"
@@ -7225,6 +7292,9 @@ msgstr "所有链"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Binance BTC 多空比（1 小时）"
 
+msgid "Greed"
+msgstr "贪婪"
+
 msgid "Made 1 trade lookup"
 msgstr "已查询 1 次交易数据"
 
@@ -7413,6 +7483,9 @@ msgstr "订单簿"
 #. placeholder {2}: timeLeft.seconds
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}时: {1}分: {2}秒"
+
+msgid "Top traders (accounts)"
+msgstr "大户（账户数）"
 
 msgid "Take Profit / Stop Loss"
 msgstr "止盈 / 止损"
@@ -7636,6 +7709,9 @@ msgstr "您的登录流程已中断，请重试"
 msgid "Access Denied"
 msgstr "访问被拒绝"
 
+msgid "Sentiment"
+msgstr "情绪"
+
 #. placeholder {0}: channel.name
 msgid "Joined #{0} on {sourceName}"
 msgstr "在 {sourceName} 加入了 #{0}"
@@ -7742,6 +7818,9 @@ msgstr "归档聊天失败。"
 
 msgid "How reasoning and tool calls show while a reply is working."
 msgstr "回复生成时推理与工具调用的展示方式。"
+
+msgid "Flows"
+msgstr "资金流"
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "订单已成交：{side} {amount} {coin}，均价 ${averagePrice}"

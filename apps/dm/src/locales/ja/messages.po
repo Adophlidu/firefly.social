@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Period net"
+msgstr "期間累計"
+
 #. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
 msgid "# vote"
 msgid_plural "# votes"
@@ -102,8 +105,17 @@ msgstr "水"
 msgid "{0} members"
 msgstr "{0} メンバー"
 
+msgid "30-day average"
+msgstr "30日平均"
+
 msgid "Expand"
 msgstr "展開"
+
+msgid "Fear"
+msgstr "恐怖"
+
+msgid "Stale"
+msgstr "未更新"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
@@ -182,6 +194,9 @@ msgstr "ストリームを再生できません。"
 msgid "native token"
 msgstr "ネイティブトークン"
 
+msgid "Extreme fear"
+msgstr "極度の恐怖"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
 
@@ -198,6 +213,9 @@ msgstr "コマンド"
 
 msgid "Stablecoin Market Cap"
 msgstr "ステーブルコインの時価総額"
+
+msgid "Bottom zone"
+msgstr "底値圏"
 
 msgid "Get Tweet"
 msgstr "ツイートを取得"
@@ -276,6 +294,9 @@ msgstr "エージェントが完了する前に接続が切断されました。
 msgid "Send {0} {symbol} to {1}"
 msgstr "{1} に {0} {symbol} を送信"
 
+msgid "Wait zone"
+msgstr "様子見圏"
+
 msgid "Copied"
 msgstr "コピーしました"
 
@@ -293,6 +314,9 @@ msgstr "{displayHandle} のフォローを解除しました"
 
 msgid "Checking risk"
 msgstr "リスクを確認中"
+
+msgid "Total"
+msgstr "合計"
 
 msgid "View profile"
 msgstr "プロフィールを表示"
@@ -400,6 +424,9 @@ msgstr "米国現物 BTC ETF の資金フロー"
 msgid "Only approved followers can see these posts. To request access, click Follow."
 msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。アクセスをリクエストするには、フォローをクリックしてください。"
 
+msgid "ETFs"
+msgstr "ETF"
+
 msgid "Search conversation"
 msgstr "会話を検索"
 
@@ -421,11 +448,17 @@ msgstr "ETH ステーキング率"
 msgid "Open in new tab"
 msgstr "新しいタブで開く"
 
+msgid "Extreme greed"
+msgstr "極度の強欲"
+
 msgid "Recents"
 msgstr "最近使用"
 
 msgid "Used {count} tools"
 msgstr "ツールを {count} 件使用しました"
+
+msgid "Derivatives"
+msgstr "デリバティブ"
 
 msgid "User Name is not available"
 msgstr "ユーザー名は使用できません"
@@ -487,6 +520,10 @@ msgstr "Appleで続ける"
 msgid "Connect to {sourceName}"
 msgstr "{sourceName} に接続"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} pt"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 完了"
 
@@ -504,6 +541,9 @@ msgstr "ドメインを許可"
 
 msgid "Failed to follow {displayHandle}."
 msgstr "{displayHandle} をフォローできませんでした。"
+
+msgid "Top traders (positions)"
+msgstr "トップトレーダー（ポジション）"
 
 msgid "Preview Site"
 msgstr "サイトをプレビュー"
@@ -603,6 +643,9 @@ msgstr "フィード"
 
 msgid "Log in or sign up for Firefly"
 msgstr "Fireflyにログインまたは登録"
+
+msgid "Net assets"
+msgstr "純資産"
 
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
@@ -754,6 +797,9 @@ msgstr "左にスクロール"
 msgid "Web Fetch"
 msgstr "ページを取得"
 
+msgid "DCA zone"
+msgstr "積立圏"
+
 msgid "Streaming…"
 msgstr "応答中…"
 
@@ -777,6 +823,9 @@ msgstr "ファイルを更新"
 
 msgid "Failed to load history."
 msgstr "履歴の読み込みに失敗しました。"
+
+msgid "Bitcoin network"
+msgstr "ビットコインネットワーク"
 
 msgid "Hide conversation"
 msgstr "会話を非表示"
@@ -855,6 +904,9 @@ msgstr "再生成"
 
 msgid "Try another name or start a new conversation."
 msgstr "別の名前を試すか、新しい会話を開始してください。"
+
+msgid "Not staked"
+msgstr "未ステーキング"
 
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
@@ -944,6 +996,9 @@ msgstr "投票を隠す"
 
 msgid "Loading payment request"
 msgstr "支払いリクエストを読み込み中"
+
+msgid "Stablecoins"
+msgstr "ステーブルコイン"
 
 msgid "Etherscan Request"
 msgstr "Etherscan リクエスト"
@@ -1041,6 +1096,9 @@ msgstr "1 件のソースを探索しました"
 
 msgid "Wallet List"
 msgstr "ウォレット一覧"
+
+msgid "Market"
+msgstr "マーケット"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 許可額"
@@ -1153,6 +1211,9 @@ msgstr "添付カードを削除"
 msgid "The reply was interrupted."
 msgstr "返信が中断されました。"
 
+msgid "7-day average"
+msgstr "7日平均"
+
 msgid "Portfolio"
 msgstr "ポートフォリオ"
 
@@ -1167,6 +1228,9 @@ msgstr "新しいメッセージ"
 
 msgid "This preview has expired"
 msgstr "このプレビューは期限切れです"
+
+msgid "All accounts"
+msgstr "全アカウント"
 
 msgid "Download"
 msgstr "ダウンロード"
@@ -1195,6 +1259,9 @@ msgstr "チェーン ID"
 msgid "List Memories"
 msgstr "記憶一覧"
 
+msgid "About this chart"
+msgstr "このチャートについて"
+
 msgid "New messages"
 msgstr "新しいメッセージ"
 
@@ -1218,6 +1285,9 @@ msgstr "可決"
 
 msgid "Only people you follow"
 msgstr "フォローしている人のみ"
+
+msgid "Others"
+msgstr "その他"
 
 msgid "BTC Active Addresses"
 msgstr "BTC アクティブアドレス"
@@ -1252,6 +1322,9 @@ msgstr "画像コンテキスト"
 
 msgid "Not factually correct"
 msgstr "事実と異なる"
+
+msgid "ETH staking"
+msgstr "ETHステーキング"
 
 msgid "BTC Hashrate"
 msgstr "BTC ハッシュレート"
@@ -1308,6 +1381,9 @@ msgstr "すべて確認済みです。"
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "米国現物 BTC・ETH ETF の資金フロー"
 
+msgid "Neutral"
+msgstr "中立"
+
 msgid "Token Search"
 msgstr "トークン検索"
 
@@ -1342,6 +1418,9 @@ msgstr "{0} に金額 0 のトランザクションを送信"
 #. placeholder {0}: nFormatter(data.followingCount)
 msgid "{0} following"
 msgstr "{0} フォロー中"
+
+msgid "Staked"
+msgstr "ステーキング中"
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
@@ -1511,6 +1590,9 @@ msgstr "Markdown"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Binance BTC ロング/ショート比率（1時間）"
 
+msgid "Greed"
+msgstr "強欲"
+
 msgid "Made 1 trade lookup"
 msgstr "取引照会を 1 件実行しました"
 
@@ -1531,6 +1613,9 @@ msgstr "オンチェーン照会を 1 件実行しました"
 
 msgid "Ask Question"
 msgstr "質問する"
+
+msgid "Top traders (accounts)"
+msgstr "トップトレーダー（口座数）"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
@@ -1569,6 +1654,9 @@ msgstr "処理中"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "サインインプロセスが中断されました。もう一度お試しください"
 
+msgid "Sentiment"
+msgstr "センチメント"
+
 msgid "Messages could not be loaded"
 msgstr "メッセージを読み込めませんでした"
 
@@ -1584,6 +1672,9 @@ msgstr "キャンセル済み"
 
 msgid "Streaming Error"
 msgstr "ストリーミングエラー"
+
+msgid "Flows"
+msgstr "フロー"
 
 msgid "Get Feed"
 msgstr "フィードを取得"

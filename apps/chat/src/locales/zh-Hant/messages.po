@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Period net"
+msgstr "區間淨額"
+
 #. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
 msgid "# vote"
 msgid_plural "# votes"
@@ -123,6 +126,9 @@ msgstr "三"
 msgid "{0} members"
 msgstr "{0} 位成員"
 
+msgid "30-day average"
+msgstr "30 日均值"
+
 msgid "Could not remove the bookmark."
 msgstr "無法移除書籤。"
 
@@ -131,6 +137,12 @@ msgstr "NVDA 永續合約價格"
 
 msgid "Expand"
 msgstr "展開"
+
+msgid "Fear"
+msgstr "恐懼"
+
+msgid "Stale"
+msgstr "未更新"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "這是一個無法閱讀的 32 位元組雜湊，不是可讀文字。無法判斷它授權的內容——可能是一筆交易或一筆授權額度。只有在你確切知道其來源時才應簽署。"
@@ -227,6 +239,9 @@ msgstr "原生代幣"
 msgid "Find out who dwr is."
 msgstr "看看 dwr 是誰。"
 
+msgid "Extreme fear"
+msgstr "極度恐懼"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "使用者名稱必須以字母或數字開頭，中間僅允許使用下劃線 (_)"
 
@@ -255,6 +270,9 @@ msgstr "命令"
 
 msgid "Stablecoin Market Cap"
 msgstr "穩定幣市值"
+
+msgid "Bottom zone"
+msgstr "抄底區間"
 
 msgid "Claimed {claimed} credits. You've used all of them. Redeem a code to keep chatting."
 msgstr "已領取 {claimed} Token，已全部用完，請使用兌換碼後繼續聊天。"
@@ -354,6 +372,9 @@ msgstr "任意時間"
 msgid "Stablecoin market trend"
 msgstr "穩定幣市場走勢"
 
+msgid "Wait zone"
+msgstr "觀望區間"
+
 msgid "Copied"
 msgstr "已複製"
 
@@ -368,6 +389,9 @@ msgstr "名稱"
 
 msgid "Checking risk"
 msgstr "正在檢查風險"
+
+msgid "Total"
+msgstr "總計"
 
 #. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
@@ -496,6 +520,9 @@ msgstr "只有獲得批准的追蹤者才能查看這些貼文。如需申請存
 msgid "Recent articles by vitalik.eth."
 msgstr "vitalik.eth 最近寫的文章。"
 
+msgid "ETFs"
+msgstr "ETF"
+
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "帶我了解一下 Farcaster：現在有哪些熱門貼文、使用者和頻道？"
 
@@ -529,6 +556,9 @@ msgstr "查一下 \"uni\" 的 TVL"
 msgid "Open in new tab"
 msgstr "在新分頁中開啟"
 
+msgid "Extreme greed"
+msgstr "極度貪婪"
+
 msgid "Recents"
 msgstr "最近使用"
 
@@ -537,6 +567,9 @@ msgstr "已使用 {count} 個工具"
 
 msgid "Analyze a wallet"
 msgstr "分析一個錢包"
+
+msgid "Derivatives"
+msgstr "衍生品"
 
 msgid "User Name is not available"
 msgstr "此使用者名稱已被佔用"
@@ -613,6 +646,10 @@ msgstr "搜幾則 Base 頻道最近的 cast。"
 msgid "Connect to {sourceName}"
 msgstr "連接到 {sourceName}"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} 個百分點"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 已完成"
 
@@ -624,6 +661,9 @@ msgstr "明天"
 
 msgid "Allow Domain"
 msgstr "允許網域"
+
+msgid "Top traders (positions)"
+msgstr "大戶（持倉）"
 
 msgid "Preview Site"
 msgstr "預覽網站"
@@ -745,6 +785,9 @@ msgstr "研究一個代幣"
 
 msgid "Cancel"
 msgstr "取消"
+
+msgid "Net assets"
+msgstr "淨資產"
 
 msgid "User Name should not be blank"
 msgstr "用戶名稱不能為空"
@@ -913,6 +956,9 @@ msgstr "向左捲動"
 msgid "Web Fetch"
 msgstr "擷取網頁"
 
+msgid "DCA zone"
+msgstr "定投區間"
+
 msgid "Streaming…"
 msgstr "正在回覆…"
 
@@ -951,6 +997,9 @@ msgstr "用 USDC 賺收益"
 
 msgid "Failed to load history."
 msgstr "載入歷史記錄失敗。"
+
+msgid "Bitcoin network"
+msgstr "比特幣網路"
 
 msgid "Could not save your feedback."
 msgstr "無法儲存你的回饋。"
@@ -1060,6 +1109,9 @@ msgstr "重新產生"
 
 msgid "Check the TVL of \"uni\"."
 msgstr "查一下 \"uni\" 的 TVL。"
+
+msgid "Not staked"
+msgstr "未質押"
 
 #. placeholder {0}: artifact.title
 msgid "Open {0}"
@@ -1171,6 +1223,9 @@ msgstr "收起投票"
 
 msgid "Explore prediction markets"
 msgstr "探索預測市場"
+
+msgid "Stablecoins"
+msgstr "穩定幣"
 
 msgid "Etherscan Request"
 msgstr "Etherscan 請求"
@@ -1323,6 +1378,9 @@ msgstr "NVDA 永續合約現在的價格。"
 msgid "Wallet List"
 msgstr "錢包列表"
 
+msgid "Market"
+msgstr "市場"
+
 msgid "Browse the Base channel"
 msgstr "逛逛 Base 頻道"
 
@@ -1452,6 +1510,9 @@ msgstr "回覆已中斷。"
 msgid "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
 msgstr "幫我建立一個即時迷你應用，追蹤 BTC、ETH 和 SOL 的價格，並顯示各自的 24 小時漲跌幅。"
 
+msgid "7-day average"
+msgstr "7 日均值"
+
 msgid "Portfolio"
 msgstr "投資組合"
 
@@ -1463,6 +1524,9 @@ msgstr "給我一份今日加密市場簡報：BTC 和 ETH 的走勢如何，以
 
 msgid "This preview has expired"
 msgstr "此預覽已過期"
+
+msgid "All accounts"
+msgstr "全部帳戶"
 
 msgid "What PEPE is trading at right now."
 msgstr "PEPE 現在的價格。"
@@ -1497,6 +1561,9 @@ msgstr "鏈 ID"
 msgid "List Memories"
 msgstr "列出記憶"
 
+msgid "About this chart"
+msgstr "關於此圖表"
+
 msgid "Unlimited"
 msgstr "無限"
 
@@ -1520,6 +1587,9 @@ msgstr "Solana 上有哪些穩定幣，各有多少。"
 
 msgid "Only people you follow"
 msgstr "僅限你追蹤的人"
+
+msgid "Others"
+msgstr "其他"
 
 msgid "BTC Active Addresses"
 msgstr "BTC 活躍地址"
@@ -1557,6 +1627,9 @@ msgstr "圖像上下文"
 
 msgid "Not factually correct"
 msgstr "事實不正確"
+
+msgid "ETH staking"
+msgstr "ETH 質押"
 
 msgid "BTC Hashrate"
 msgstr "BTC 算力"
@@ -1634,6 +1707,9 @@ msgstr "不支援此檔案類型。請嘗試圖片、PDF、Office 檔案、CSV�
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "美國現貨 BTC 與 ETH ETF 資金流"
 
+msgid "Neutral"
+msgstr "中性"
+
 msgid "Token Search"
 msgstr "代幣搜尋"
 
@@ -1692,6 +1768,9 @@ msgstr "{0} 追蹤中"
 
 msgid "How much volume did Uniswap do yesterday, and on which chains was it highest?"
 msgstr "Uniswap 昨天交易量多少？在哪些鏈上最多？"
+
+msgid "Staked"
+msgstr "已質押"
 
 msgid "Previous 30 Days"
 msgstr "過去 30 天"
@@ -1974,6 +2053,9 @@ msgstr "Markdown"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Binance BTC 多空比（1 小時）"
 
+msgid "Greed"
+msgstr "貪婪"
+
 msgid "Made 1 trade lookup"
 msgstr "已查詢 1 次交易資料"
 
@@ -2012,6 +2094,9 @@ msgstr "對話標題"
 
 msgid "Ask Question"
 msgstr "提問"
+
+msgid "Top traders (accounts)"
+msgstr "大戶（帳戶數）"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
@@ -2059,6 +2144,9 @@ msgstr "BSC 上最近有哪些協議被駭？"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "您的登入流程已中斷，請重試"
 
+msgid "Sentiment"
+msgstr "情緒"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "這是無限額授權。在撤銷之前，{0} 可以隨時將此代幣轉出錢包，無需進一步確認。"
@@ -2082,6 +2170,9 @@ msgstr "X 上影響力前 5 的加密帳號是誰？他們投了哪些項目？"
 #. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "無法上傳 {0}。"
+
+msgid "Flows"
+msgstr "資金流"
 
 msgid "Get Feed"
 msgstr "取得動態"

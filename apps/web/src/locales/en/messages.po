@@ -13,6 +13,9 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 
+msgid "Period net"
+msgstr "Period net"
+
 msgid "Group {id} could not be found."
 msgstr "Group {id} could not be found."
 
@@ -405,6 +408,9 @@ msgstr "{0} members"
 msgid "Blackmail activities found."
 msgstr "Blackmail activities found."
 
+msgid "30-day average"
+msgstr "30-day average"
+
 #. placeholder {0}: formatFileSize(maxVideoSize)
 msgid "Failed to upload. Video size exceeds {0}"
 msgstr "Failed to upload. Video size exceeds {0}"
@@ -461,6 +467,12 @@ msgstr "The task is still in progress, you can check on <0>this page</0> later"
 
 msgid "Functions that can suspend trading"
 msgstr "Functions that can suspend trading"
+
+msgid "Fear"
+msgstr "Fear"
+
+msgid "Stale"
+msgstr "Stale"
 
 msgid "{count}s"
 msgstr "{count}s"
@@ -823,6 +835,9 @@ msgstr "Your {coin} position has been liquidated."
 msgid "Enter invite code here"
 msgstr "Enter invite code here"
 
+msgid "Extreme fear"
+msgstr "Extreme fear"
+
 msgid "Swap liked."
 msgstr "Swap liked."
 
@@ -907,6 +922,9 @@ msgstr "DAOs"
 
 msgid "Scheduled"
 msgstr "Scheduled"
+
+msgid "Bottom zone"
+msgstr "Bottom zone"
 
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
@@ -1241,6 +1259,9 @@ msgstr "Skip"
 
 msgid "Confirm to log out your Firefly account?"
 msgstr "Confirm to log out your Firefly account?"
+
+msgid "Wait zone"
+msgstr "Wait zone"
 
 msgid "Copied"
 msgstr "Copied"
@@ -1703,6 +1724,9 @@ msgstr "Only approved followers can see these posts. To request access, click Fo
 msgid "Trade actions"
 msgstr "Trade actions"
 
+msgid "ETFs"
+msgstr "ETFs"
+
 msgid "Failed to unlike tip."
 msgstr "Failed to unlike tip."
 
@@ -1884,6 +1908,9 @@ msgstr "<0>Note:</0> If you cross-post a Lucky Drop to multiple social platforms
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "Failed to unfollow @{0} on {sourceName}."
 
+msgid "Extreme greed"
+msgstr "Extreme greed"
+
 msgid "Connect {label}"
 msgstr "Connect {label}"
 
@@ -1961,6 +1988,9 @@ msgstr "Time Out"
 
 msgid "Go to Farcaster"
 msgstr "Go to Farcaster"
+
+msgid "Derivatives"
+msgstr "Derivatives"
 
 msgid "Failed to refund red packet."
 msgstr "Failed to refund red packet."
@@ -2178,6 +2208,10 @@ msgstr "{claimed} credits"
 msgid "Search skills"
 msgstr "Search skills"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} pp"
+
 msgid "{completed} of {total} done"
 msgstr "{completed} of {total} done"
 
@@ -2243,6 +2277,9 @@ msgstr "Buy {0}"
 
 msgid "Failed to add bookmark."
 msgstr "Failed to add bookmark."
+
+msgid "Top traders (positions)"
+msgstr "Top traders (positions)"
 
 msgid "Interface font"
 msgstr "Interface font"
@@ -2699,6 +2736,9 @@ msgstr "Redeem a code to add more AI usage."
 
 msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 msgstr "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
+
+msgid "Net assets"
+msgstr "Net assets"
 
 msgid "Send on schedule"
 msgstr "Send on schedule"
@@ -3473,6 +3513,9 @@ msgstr "Scroll left"
 msgid "Web Fetch"
 msgstr "Web Fetch"
 
+msgid "DCA zone"
+msgstr "DCA zone"
+
 msgid "Privacy and security"
 msgstr "Privacy and security"
 
@@ -3580,6 +3623,9 @@ msgstr "Chains"
 
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "Your browser does not support the Firefly Bridge."
+
+msgid "Bitcoin network"
+msgstr "Bitcoin network"
 
 msgid "OpenUI"
 msgstr "OpenUI"
@@ -3977,6 +4023,9 @@ msgstr "Share From"
 
 msgid "Reload"
 msgstr "Reload"
+
+msgid "Not staked"
+msgstr "Not staked"
 
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
@@ -4393,6 +4442,9 @@ msgstr "<0><1/><2>Received a tip</2></0><3>from</3>{targetAccount}"
 
 msgid "No tokens"
 msgstr "No tokens"
+
+msgid "Stablecoins"
+msgstr "Stablecoins"
 
 msgid "No function found that retrieves ownership"
 msgstr "No function found that retrieves ownership"
@@ -5286,6 +5338,9 @@ msgstr "One Firefly account manages all your social accounts"
 msgid "Add a network"
 msgstr "Add a network"
 
+msgid "7-day average"
+msgstr "7-day average"
+
 msgid "Disconnecting…"
 msgstr "Disconnecting…"
 
@@ -5358,6 +5413,9 @@ msgstr "Failed to bookmark snapshot."
 
 msgid "Kill Totals"
 msgstr "Kill Totals"
+
+msgid "All accounts"
+msgstr "All accounts"
 
 #. placeholder {0}: humanize(count)
 msgid "{0} Comments"
@@ -5474,6 +5532,9 @@ msgstr "Connect the required social profile to select."
 
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
+
+msgid "About this chart"
+msgstr "About this chart"
 
 msgid "Hide token"
 msgstr "Hide token"
@@ -5736,6 +5797,9 @@ msgstr "No blacklist"
 
 msgid "Not factually correct"
 msgstr "Not factually correct"
+
+msgid "ETH staking"
+msgstr "ETH staking"
 
 msgid "BTC Hashrate"
 msgstr "BTC Hashrate"
@@ -6274,6 +6338,9 @@ msgstr "More actions for {displayName}"
 
 msgid "Preferences"
 msgstr "Preferences"
+
+msgid "Staked"
+msgstr "Staked"
 
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
@@ -7266,6 +7333,9 @@ msgstr "All Chains"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Binance BTC Long/Short Ratio (1h)"
 
+msgid "Greed"
+msgstr "Greed"
+
 msgid "Made 1 trade lookup"
 msgstr "Made 1 trade lookup"
 
@@ -7454,6 +7524,9 @@ msgstr "Order Book"
 #. placeholder {2}: timeLeft.seconds
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}h: {1}m: {2}s"
+
+msgid "Top traders (accounts)"
+msgstr "Top traders (accounts)"
 
 msgid "Take Profit / Stop Loss"
 msgstr "Take Profit / Stop Loss"
@@ -7678,6 +7751,9 @@ msgstr "Your sign-in process was interrupted, please try again"
 msgid "Access Denied"
 msgstr "Access Denied"
 
+msgid "Sentiment"
+msgstr "Sentiment"
+
 #. placeholder {0}: channel.name
 msgid "Joined #{0} on {sourceName}"
 msgstr "Joined #{0} on {sourceName}"
@@ -7784,6 +7860,9 @@ msgstr "Failed to archive chats."
 
 msgid "How reasoning and tool calls show while a reply is working."
 msgstr "How reasoning and tool calls show while a reply is working."
+
+msgid "Flows"
+msgstr "Flows"
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "Order Filled: {side} {amount} {coin} @ ${averagePrice}"

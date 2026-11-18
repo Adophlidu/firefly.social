@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Period net"
+msgstr "期間累計"
+
 #. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
 msgid "# vote"
 msgid_plural "# votes"
@@ -123,6 +126,9 @@ msgstr "水"
 msgid "{0} members"
 msgstr "{0} メンバー"
 
+msgid "30-day average"
+msgstr "30日平均"
+
 msgid "Could not remove the bookmark."
 msgstr "ブックマークを解除できませんでした。"
 
@@ -131,6 +137,12 @@ msgstr "NVDA 無期限先物の価格"
 
 msgid "Expand"
 msgstr "展開"
+
+msgid "Fear"
+msgstr "恐怖"
+
+msgid "Stale"
+msgstr "未更新"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
@@ -227,6 +239,9 @@ msgstr "ネイティブトークン"
 msgid "Find out who dwr is."
 msgstr "dwr が誰なのか調べる。"
 
+msgid "Extreme fear"
+msgstr "極度の恐怖"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
 
@@ -255,6 +270,9 @@ msgstr "コマンド"
 
 msgid "Stablecoin Market Cap"
 msgstr "ステーブルコインの時価総額"
+
+msgid "Bottom zone"
+msgstr "底値圏"
 
 msgid "Claimed {claimed} credits. You've used all of them. Redeem a code to keep chatting."
 msgstr "{claimed} クレジットを受け取り済みです。すべて使い切りました。コードを引き換えてチャットを続けてください。"
@@ -354,6 +372,9 @@ msgstr "すべての期間"
 msgid "Stablecoin market trend"
 msgstr "ステーブルコイン市場の推移"
 
+msgid "Wait zone"
+msgstr "様子見圏"
+
 msgid "Copied"
 msgstr "コピーしました"
 
@@ -368,6 +389,9 @@ msgstr "名前"
 
 msgid "Checking risk"
 msgstr "リスクを確認中"
+
+msgid "Total"
+msgstr "合計"
 
 #. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
@@ -496,6 +520,9 @@ msgstr "承認されたフォロワーのみがこれらの投稿を見ること
 msgid "Recent articles by vitalik.eth."
 msgstr "vitalik.eth の最近の記事。"
 
+msgid "ETFs"
+msgstr "ETF"
+
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "Farcaster の最新動向を教えてください：今話題の投稿、ユーザー、チャンネルは？"
 
@@ -529,6 +556,9 @@ msgstr "「uni」の TVL を調べてください。"
 msgid "Open in new tab"
 msgstr "新しいタブで開く"
 
+msgid "Extreme greed"
+msgstr "極度の強欲"
+
 msgid "Recents"
 msgstr "最近使用"
 
@@ -537,6 +567,9 @@ msgstr "ツールを {count} 件使用しました"
 
 msgid "Analyze a wallet"
 msgstr "ウォレットを分析"
+
+msgid "Derivatives"
+msgstr "デリバティブ"
 
 msgid "User Name is not available"
 msgstr "ユーザー名は使用できません"
@@ -613,6 +646,10 @@ msgstr "Base チャンネルの最近のキャストをいくつか見せて。"
 msgid "Connect to {sourceName}"
 msgstr "{sourceName} に接続"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} pt"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 完了"
 
@@ -624,6 +661,9 @@ msgstr "明日"
 
 msgid "Allow Domain"
 msgstr "ドメインを許可"
+
+msgid "Top traders (positions)"
+msgstr "トップトレーダー（ポジション）"
 
 msgid "Preview Site"
 msgstr "サイトをプレビュー"
@@ -745,6 +785,9 @@ msgstr "トークンをリサーチ"
 
 msgid "Cancel"
 msgstr "キャンセル"
+
+msgid "Net assets"
+msgstr "純資産"
 
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
@@ -913,6 +956,9 @@ msgstr "左にスクロール"
 msgid "Web Fetch"
 msgstr "ページを取得"
 
+msgid "DCA zone"
+msgstr "積立圏"
+
 msgid "Streaming…"
 msgstr "応答中…"
 
@@ -951,6 +997,9 @@ msgstr "USDC で利回りを得る"
 
 msgid "Failed to load history."
 msgstr "履歴の読み込みに失敗しました。"
+
+msgid "Bitcoin network"
+msgstr "ビットコインネットワーク"
 
 msgid "Could not save your feedback."
 msgstr "フィードバックを保存できませんでした。"
@@ -1060,6 +1109,9 @@ msgstr "再生成"
 
 msgid "Check the TVL of \"uni\"."
 msgstr "「uni」の TVL を確認。"
+
+msgid "Not staked"
+msgstr "未ステーキング"
 
 #. placeholder {0}: artifact.title
 msgid "Open {0}"
@@ -1171,6 +1223,9 @@ msgstr "投票を隠す"
 
 msgid "Explore prediction markets"
 msgstr "予測市場を探索"
+
+msgid "Stablecoins"
+msgstr "ステーブルコイン"
 
 msgid "Etherscan Request"
 msgstr "Etherscan リクエスト"
@@ -1323,6 +1378,9 @@ msgstr "NVDA 無期限先物の現在の取引価格。"
 msgid "Wallet List"
 msgstr "ウォレット一覧"
 
+msgid "Market"
+msgstr "マーケット"
+
 msgid "Browse the Base channel"
 msgstr "Base チャンネルを見る"
 
@@ -1452,6 +1510,9 @@ msgstr "返信が中断されました。"
 msgid "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
 msgstr "BTC、ETH、SOL の価格をリアルタイムで追跡し、それぞれの 24 時間の変動率を表示するミニアプリを作ってください。"
 
+msgid "7-day average"
+msgstr "7日平均"
+
 msgid "Portfolio"
 msgstr "ポートフォリオ"
 
@@ -1463,6 +1524,9 @@ msgstr "今日の暗号資産マーケットの概況を教えてください：
 
 msgid "This preview has expired"
 msgstr "このプレビューは期限切れです"
+
+msgid "All accounts"
+msgstr "全アカウント"
 
 msgid "What PEPE is trading at right now."
 msgstr "PEPE の現在の価格。"
@@ -1497,6 +1561,9 @@ msgstr "チェーン ID"
 msgid "List Memories"
 msgstr "記憶一覧"
 
+msgid "About this chart"
+msgstr "このチャートについて"
+
 msgid "Unlimited"
 msgstr "無制限"
 
@@ -1520,6 +1587,9 @@ msgstr "Solana 上にあるステーブルコインとそれぞれの量。"
 
 msgid "Only people you follow"
 msgstr "フォローしている人のみ"
+
+msgid "Others"
+msgstr "その他"
 
 msgid "BTC Active Addresses"
 msgstr "BTC アクティブアドレス"
@@ -1557,6 +1627,9 @@ msgstr "画像コンテキスト"
 
 msgid "Not factually correct"
 msgstr "事実と異なる"
+
+msgid "ETH staking"
+msgstr "ETHステーキング"
 
 msgid "BTC Hashrate"
 msgstr "BTC ハッシュレート"
@@ -1634,6 +1707,9 @@ msgstr "このファイル形式には対応していません。画像、PDF、
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "米国現物 BTC・ETH ETF の資金フロー"
 
+msgid "Neutral"
+msgstr "中立"
+
 msgid "Token Search"
 msgstr "トークン検索"
 
@@ -1692,6 +1768,9 @@ msgstr "{0} フォロー中"
 
 msgid "How much volume did Uniswap do yesterday, and on which chains was it highest?"
 msgstr "Uniswap の昨日の取引高はいくらでしたか？どのチェーンで最も多かったですか？"
+
+msgid "Staked"
+msgstr "ステーキング中"
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
@@ -1974,6 +2053,9 @@ msgstr "Markdown"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Binance BTC ロング/ショート比率（1時間）"
 
+msgid "Greed"
+msgstr "強欲"
+
 msgid "Made 1 trade lookup"
 msgstr "取引照会を 1 件実行しました"
 
@@ -2012,6 +2094,9 @@ msgstr "チャットのタイトル"
 
 msgid "Ask Question"
 msgstr "質問する"
+
+msgid "Top traders (accounts)"
+msgstr "トップトレーダー（口座数）"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
@@ -2059,6 +2144,9 @@ msgstr "最近ハッキングされた BSC 上のプロトコルはどれです�
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "サインインプロセスが中断されました。もう一度お試しください"
 
+msgid "Sentiment"
+msgstr "センチメント"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
@@ -2082,6 +2170,9 @@ msgstr "X で最も影響力のあるクリプトアカウント上位 5 つは�
 #. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "{0} をアップロードできませんでした。"
+
+msgid "Flows"
+msgstr "フロー"
 
 msgid "Get Feed"
 msgstr "フィードを取得"

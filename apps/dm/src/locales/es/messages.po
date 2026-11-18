@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Period net"
+msgstr "Neto del periodo"
+
 #. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
 msgid "# vote"
 msgid_plural "# votes"
@@ -104,8 +107,17 @@ msgstr "Mié"
 msgid "{0} members"
 msgstr "{0} miembros"
 
+msgid "30-day average"
+msgstr "Media de 30 días"
+
 msgid "Expand"
 msgstr "Expandir"
+
+msgid "Fear"
+msgstr "Miedo"
+
+msgid "Stale"
+msgstr "Desactualizado"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
@@ -185,6 +197,9 @@ msgstr "Transmisión no disponible."
 msgid "native token"
 msgstr "token nativo"
 
+msgid "Extreme fear"
+msgstr "Miedo extremo"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
 
@@ -202,6 +217,9 @@ msgstr "Comandos"
 
 msgid "Stablecoin Market Cap"
 msgstr "Capitalización de stablecoins"
+
+msgid "Bottom zone"
+msgstr "Zona de suelo"
 
 msgid "Get Tweet"
 msgstr "Obtener tweet"
@@ -280,6 +298,9 @@ msgstr "La conexión se cerró antes de que el agente terminara."
 msgid "Send {0} {symbol} to {1}"
 msgstr "Enviar {0} {symbol} a {1}"
 
+msgid "Wait zone"
+msgstr "Zona de espera"
+
 msgid "Copied"
 msgstr "Copiado"
 
@@ -297,6 +318,9 @@ msgstr "Dejaste de seguir a {displayHandle}"
 
 msgid "Checking risk"
 msgstr "Comprobando riesgo"
+
+msgid "Total"
+msgstr "Total"
 
 msgid "View profile"
 msgstr "Ver perfil"
@@ -404,6 +428,9 @@ msgstr "Flujos de ETF spot de BTC en EE. UU."
 msgid "Only approved followers can see these posts. To request access, click Follow."
 msgstr "Solo los seguidores aprobados pueden ver estas publicaciones. Para solicitar acceso, haz clic en Seguir."
 
+msgid "ETFs"
+msgstr "ETF"
+
 msgid "Search conversation"
 msgstr "Buscar conversación"
 
@@ -425,11 +452,17 @@ msgstr "Ratio de staking de ETH"
 msgid "Open in new tab"
 msgstr "Abrir en una pestaña nueva"
 
+msgid "Extreme greed"
+msgstr "Codicia extrema"
+
 msgid "Recents"
 msgstr "Recientes"
 
 msgid "Used {count} tools"
 msgstr "Usó {count} herramientas"
+
+msgid "Derivatives"
+msgstr "Derivados"
 
 msgid "User Name is not available"
 msgstr "Nombre de Usuario no está disponible"
@@ -491,6 +524,10 @@ msgstr "Continuar con Apple"
 msgid "Connect to {sourceName}"
 msgstr "Conectar con {sourceName}"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} pp"
+
 msgid "{completed} of {total} done"
 msgstr "{completed} de {total} hechas"
 
@@ -508,6 +545,9 @@ msgstr "Permitir dominio"
 
 msgid "Failed to follow {displayHandle}."
 msgstr "No se pudo seguir a {displayHandle}."
+
+msgid "Top traders (positions)"
+msgstr "Top traders (posiciones)"
 
 msgid "Preview Site"
 msgstr "Vista previa del sitio"
@@ -607,6 +647,9 @@ msgstr "Noticias"
 
 msgid "Log in or sign up for Firefly"
 msgstr "Inicia sesión o regístrate en Firefly"
+
+msgid "Net assets"
+msgstr "Activos netos"
 
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
@@ -759,6 +802,9 @@ msgstr "Desplazar a la izquierda"
 msgid "Web Fetch"
 msgstr "Obtener página"
 
+msgid "DCA zone"
+msgstr "Zona DCA"
+
 msgid "Streaming…"
 msgstr "Generando…"
 
@@ -782,6 +828,9 @@ msgstr "Actualizar archivo"
 
 msgid "Failed to load history."
 msgstr "No se pudo cargar el historial."
+
+msgid "Bitcoin network"
+msgstr "Red de Bitcoin"
 
 msgid "Hide conversation"
 msgstr "Ocultar conversación"
@@ -863,6 +912,9 @@ msgstr "Regenerar"
 
 msgid "Try another name or start a new conversation."
 msgstr "Prueba con otro nombre o inicia una nueva conversación."
+
+msgid "Not staked"
+msgstr "Sin stakear"
 
 msgid "Output truncated"
 msgstr "Salida truncada"
@@ -954,6 +1006,9 @@ msgstr "Ocultar votos"
 
 msgid "Loading payment request"
 msgstr "Cargando solicitud de pago"
+
+msgid "Stablecoins"
+msgstr "Stablecoins"
 
 msgid "Etherscan Request"
 msgstr "Solicitud de Etherscan"
@@ -1051,6 +1106,9 @@ msgstr "Exploró 1 fuente"
 
 msgid "Wallet List"
 msgstr "Lista de wallets"
+
+msgid "Market"
+msgstr "Mercado"
 
 msgid "ERC-20 Allowance"
 msgstr "Allowance ERC-20"
@@ -1166,6 +1224,9 @@ msgstr "Quitar la tarjeta adjunta"
 msgid "The reply was interrupted."
 msgstr "La respuesta se interrumpió."
 
+msgid "7-day average"
+msgstr "Media de 7 días"
+
 msgid "Portfolio"
 msgstr "Portafolio"
 
@@ -1180,6 +1241,9 @@ msgstr "Nuevo mensaje"
 
 msgid "This preview has expired"
 msgstr "Esta vista previa ha caducado"
+
+msgid "All accounts"
+msgstr "Todas las cuentas"
 
 msgid "Download"
 msgstr "Descargar"
@@ -1208,6 +1272,9 @@ msgstr "ID de cadena"
 msgid "List Memories"
 msgstr "Listar recuerdos"
 
+msgid "About this chart"
+msgstr "Acerca de este gráfico"
+
 msgid "New messages"
 msgstr "Nuevos mensajes"
 
@@ -1231,6 +1298,9 @@ msgstr "Aprobado"
 
 msgid "Only people you follow"
 msgstr "Solo las personas que sigues"
+
+msgid "Others"
+msgstr "Otros"
 
 msgid "BTC Active Addresses"
 msgstr "Direcciones activas de BTC"
@@ -1265,6 +1335,9 @@ msgstr "Contexto de imagen"
 
 msgid "Not factually correct"
 msgstr "No es factualmente correcto"
+
+msgid "ETH staking"
+msgstr "Staking de ETH"
 
 msgid "BTC Hashrate"
 msgstr "Tasa de hash de BTC"
@@ -1323,6 +1396,9 @@ msgstr "Estás al día."
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "Flujos de ETF spot de BTC y ETH en EE. UU."
 
+msgid "Neutral"
+msgstr "Neutral"
+
 msgid "Token Search"
 msgstr "Búsqueda de tokens"
 
@@ -1357,6 +1433,9 @@ msgstr "Enviar una transacción de valor cero a {0}"
 #. placeholder {0}: nFormatter(data.followingCount)
 msgid "{0} following"
 msgstr "{0} siguiendo"
+
+msgid "Staked"
+msgstr "En staking"
 
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
@@ -1527,6 +1606,9 @@ msgstr "Markdown"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Ratio long/short de BTC en Binance (1 h)"
 
+msgid "Greed"
+msgstr "Codicia"
+
 msgid "Made 1 trade lookup"
 msgstr "Consultó 1 dato de trading"
 
@@ -1547,6 +1629,9 @@ msgstr "Consultó 1 dato on-chain"
 
 msgid "Ask Question"
 msgstr "Hacer una pregunta"
+
+msgid "Top traders (accounts)"
+msgstr "Top traders (cuentas)"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
@@ -1585,6 +1670,9 @@ msgstr "Procesando"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "Su proceso de inicio de sesión se interrumpió, por favor inténtelo de nuevo"
 
+msgid "Sentiment"
+msgstr "Sentimiento"
+
 msgid "Messages could not be loaded"
 msgstr "No se pudieron cargar los mensajes"
 
@@ -1600,6 +1688,9 @@ msgstr "Cancelado"
 
 msgid "Streaming Error"
 msgstr "Error de Transmisión"
+
+msgid "Flows"
+msgstr "Flujos"
 
 msgid "Get Feed"
 msgstr "Obtener feed"

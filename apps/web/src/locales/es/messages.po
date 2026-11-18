@@ -14,6 +14,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
 "X-Generator: Tolgee\n"
 
+msgid "Period net"
+msgstr "Neto del periodo"
+
 msgid "Group {id} could not be found."
 msgstr "Grupo {id} no encontrado."
 
@@ -406,6 +409,9 @@ msgstr "{0} miembros"
 msgid "Blackmail activities found."
 msgstr "Se encontraron actividades de chantaje."
 
+msgid "30-day average"
+msgstr "Media de 30 días"
+
 #. placeholder {0}: formatFileSize(maxVideoSize)
 msgid "Failed to upload. Video size exceeds {0}"
 msgstr "No se pudo subir. El tamaño del vídeo supera {0}"
@@ -462,6 +468,12 @@ msgstr "La tarea aún está en curso, puedes consultar <0>esta página</0> más 
 
 msgid "Functions that can suspend trading"
 msgstr "Funciones que pueden suspender la negociación"
+
+msgid "Fear"
+msgstr "Miedo"
+
+msgid "Stale"
+msgstr "Desactualizado"
 
 msgid "{count}s"
 msgstr "{count}s"
@@ -824,6 +836,9 @@ msgstr "Tu posición de {coin} ha sido liquidada."
 msgid "Enter invite code here"
 msgstr "Introduce aquí el código de invitación"
 
+msgid "Extreme fear"
+msgstr "Miedo extremo"
+
 msgid "Swap liked."
 msgstr "Me gustó el intercambio."
 
@@ -908,6 +923,9 @@ msgstr "DAOs"
 
 msgid "Scheduled"
 msgstr "Programado"
+
+msgid "Bottom zone"
+msgstr "Zona de suelo"
 
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "Has reclamado {amount} {symbol} a tu <0>Firefly Wallet</0>."
@@ -1242,6 +1260,9 @@ msgstr "Omitir"
 
 msgid "Confirm to log out your Firefly account?"
 msgstr "¿Confirmar cerrar sesión en tu cuenta de Firefly?"
+
+msgid "Wait zone"
+msgstr "Zona de espera"
 
 msgid "Copied"
 msgstr "Copiado"
@@ -1704,6 +1725,9 @@ msgstr "Solo los seguidores aprobados pueden ver estas publicaciones. Para solic
 msgid "Trade actions"
 msgstr "Acciones de la operación"
 
+msgid "ETFs"
+msgstr "ETF"
+
 msgid "Failed to unlike tip."
 msgstr "No se pudo quitar el me gusta de la propina."
 
@@ -1885,6 +1909,9 @@ msgstr "<0>Nota:</0> Si publicas un Lucky Drop en varias plataformas sociales, q
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "No se pudo dejar de seguir a @{0} en {sourceName}."
 
+msgid "Extreme greed"
+msgstr "Codicia extrema"
+
 msgid "Connect {label}"
 msgstr "Conectar {label}"
 
@@ -1962,6 +1989,9 @@ msgstr "Tiempo de espera"
 
 msgid "Go to Farcaster"
 msgstr "Ir a Farcaster"
+
+msgid "Derivatives"
+msgstr "Derivados"
 
 msgid "Failed to refund red packet."
 msgstr "Error al reembolsar el sobre rojo."
@@ -2179,6 +2209,10 @@ msgstr "{claimed} créditos"
 msgid "Search skills"
 msgstr "Buscar habilidades"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} pp"
+
 msgid "{completed} of {total} done"
 msgstr "{completed} de {total} hechas"
 
@@ -2244,6 +2278,9 @@ msgstr "Comprar {0}"
 
 msgid "Failed to add bookmark."
 msgstr "No se pudo añadir el marcador."
+
+msgid "Top traders (positions)"
+msgstr "Top traders (posiciones)"
 
 msgid "Interface font"
 msgstr "Fuente de la interfaz"
@@ -2700,6 +2737,9 @@ msgstr "Canjea un código para añadir más uso de IA."
 
 msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 msgstr "Reúne en un resumen las publicaciones de Farcaster, Lens, Bluesky y X que te importan."
+
+msgid "Net assets"
+msgstr "Activos netos"
 
 msgid "Send on schedule"
 msgstr "Enviar según lo programado"
@@ -3474,6 +3514,9 @@ msgstr "Desplazar a la izquierda"
 msgid "Web Fetch"
 msgstr "Obtener página"
 
+msgid "DCA zone"
+msgstr "Zona DCA"
+
 msgid "Privacy and security"
 msgstr "Privacidad y seguridad"
 
@@ -3581,6 +3624,9 @@ msgstr "Cadenas"
 
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "Su navegador no es compatible con Firefly Bridge."
+
+msgid "Bitcoin network"
+msgstr "Red de Bitcoin"
 
 msgid "OpenUI"
 msgstr "OpenUI"
@@ -3978,6 +4024,9 @@ msgstr "Compartir Desde"
 
 msgid "Reload"
 msgstr "Recargar"
+
+msgid "Not staked"
+msgstr "Sin stakear"
 
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
@@ -4394,6 +4443,9 @@ msgstr "<0><1/><2>Recibiste una propina</2></0><3>de</3>{targetAccount}"
 
 msgid "No tokens"
 msgstr "Sin tokens"
+
+msgid "Stablecoins"
+msgstr "Stablecoins"
 
 msgid "No function found that retrieves ownership"
 msgstr "No se encontró ninguna función que recupere la propiedad"
@@ -5287,6 +5339,9 @@ msgstr "Una cuenta de Firefly gestiona todas tus cuentas de redes sociales"
 msgid "Add a network"
 msgstr "Añadir una red"
 
+msgid "7-day average"
+msgstr "Media de 7 días"
+
 msgid "Disconnecting…"
 msgstr "Desconectando…"
 
@@ -5359,6 +5414,9 @@ msgstr "No se pudo marcar la instantánea como favorita."
 
 msgid "Kill Totals"
 msgstr "Total de muertes"
+
+msgid "All accounts"
+msgstr "Todas las cuentas"
 
 #. placeholder {0}: humanize(count)
 msgid "{0} Comments"
@@ -5475,6 +5533,9 @@ msgstr "Conecta el perfil social requerido para seleccionar."
 
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "Puedes retirar cualquier importe no reclamado 24 horas después de crear este lucky drop."
+
+msgid "About this chart"
+msgstr "Acerca de este gráfico"
 
 msgid "Hide token"
 msgstr "Ocultar token"
@@ -5737,6 +5798,9 @@ msgstr "Sin lista negra"
 
 msgid "Not factually correct"
 msgstr "No es factualmente correcto"
+
+msgid "ETH staking"
+msgstr "Staking de ETH"
 
 msgid "BTC Hashrate"
 msgstr "Tasa de hash de BTC"
@@ -6275,6 +6339,9 @@ msgstr "Más acciones para {displayName}"
 
 msgid "Preferences"
 msgstr "Preferencias"
+
+msgid "Staked"
+msgstr "En staking"
 
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
@@ -7267,6 +7334,9 @@ msgstr "Todas las Cadenas"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Ratio long/short de BTC en Binance (1 h)"
 
+msgid "Greed"
+msgstr "Codicia"
+
 msgid "Made 1 trade lookup"
 msgstr "Consultó 1 dato de trading"
 
@@ -7455,6 +7525,9 @@ msgstr "Libro de órdenes"
 #. placeholder {2}: timeLeft.seconds
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}h: {1}m: {2}s"
+
+msgid "Top traders (accounts)"
+msgstr "Top traders (cuentas)"
 
 msgid "Take Profit / Stop Loss"
 msgstr "Take Profit / Stop Loss"
@@ -7679,6 +7752,9 @@ msgstr "Su proceso de inicio de sesión se interrumpió, por favor inténtelo de
 msgid "Access Denied"
 msgstr "Acceso Denegado"
 
+msgid "Sentiment"
+msgstr "Sentimiento"
+
 #. placeholder {0}: channel.name
 msgid "Joined #{0} on {sourceName}"
 msgstr "Te uniste a #{0} en {sourceName}"
@@ -7785,6 +7861,9 @@ msgstr "No se pudieron archivar los chats."
 
 msgid "How reasoning and tool calls show while a reply is working."
 msgstr "Cómo se muestran el razonamiento y las llamadas a herramientas mientras se genera una respuesta."
+
+msgid "Flows"
+msgstr "Flujos"
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "Orden ejecutada: {side} {amount} {coin} @ ${averagePrice}"

@@ -12,9 +12,15 @@ import {
     ArtifactFileCardKindsDemo,
 } from '#/components/catalog/product/client-tools/ArtifactFileCardDemo.js';
 import {
+    MarketChartCardCountDemo,
     MarketChartCardDemo,
+    MarketChartCardFallbackDemo,
     MarketChartCardFlowsDemo,
+    MarketChartCardLevelDemo,
+    MarketChartCardPanelsDemo,
+    MarketChartCardShareDemo,
     MarketChartCardStaleDemo,
+    MarketChartCardZonesDemo,
 } from '#/components/catalog/product/client-tools/MarketChartCardDemo.js';
 import {
     PerpsCardBuilderDexDemo,
@@ -628,12 +634,12 @@ send(composeUserMessageText({ name: '@firefly/social-post', payload }, 'Summariz
             slug: 'market-chart',
             title: 'Market Chart',
             description:
-                'Live @dimensiondev/ui/MarketChartCard — drawn from a market_data `chart` result (firefly_agent doc/api.md "Market charts"). The agent writes nothing: collectMarketCharts reads every finished call in the turn, a later read of the same chart replacing the earlier one, and AssistantMessage places one card per chart after the first text. Price series are a dashed overlay on a hidden axis; flow series are green/red bars; a series a row omits is a gap.',
+                'Live @dimensiondev/ui/MarketChartCard — drawn from a market_data `chart` result (firefly_agent doc/api.md "Market charts"). The agent writes nothing: collectMarketCharts reads every finished call in the turn, a later read of the same chart replacing the earlier one, and AssistantMessage places one card per chart after the first text. Each chart maps to a view in marketChart.ts (level, flow, count, zones, spread, composition, share); a chart without one falls back to one tab per series. The header carries the category, row interval and date range; the about text opens from the info button. Hovering the plot moves the headline, its change and the legend values to that row.',
             examples: [
                 {
-                    label: 'lines',
+                    label: 'spread',
                     description:
-                        'Intraday rows, several exchanges as tabs, the BTC price as the overlay. bitmex stops arriving partway through.',
+                        'Funding rate: every exchange overlaid around the zero baseline; a legend chip brings its line forward and drives the headline. bitmex stops arriving partway through.',
                     render: <MarketChartCardDemo />,
                     usage: `import { collectMarketCharts } from '@dimensiondev/ui/marketChart';
 import { MarketChartCard } from '@dimensiondev/ui/MarketChartCard';
@@ -641,15 +647,55 @@ import { MarketChartCard } from '@dimensiondev/ui/MarketChartCard';
 collectMarketCharts(message.parts).map((chart) => <MarketChartCard key={chart.chart} chart={chart} />);`,
                 },
                 {
-                    label: 'flows',
-                    description: 'Net inflow exists on trading days only and draws as bars.',
+                    label: 'flow',
+                    description:
+                        'ETF flows: signed bars on trading days with total net assets as a line on its own axis; the headline adds the period net.',
                     render: <MarketChartCardFlowsDemo />,
                     usage: `<MarketChartCard chart={chart} />`,
                 },
                 {
-                    label: 'stale',
-                    description: 'No price series, many tabs, and the notice shown when the result carries stale.',
+                    label: 'composition',
+                    description:
+                        'Stablecoin supply: the four largest coins stacked with the rest as Others, shares in the legend. The result carries stale, so the header shows the badge.',
                     render: <MarketChartCardStaleDemo />,
+                    usage: `<MarketChartCard chart={chart} />`,
+                },
+                {
+                    label: 'zones',
+                    description: 'Fear and Greed: the line over its five bands, with the current band as a badge.',
+                    render: <MarketChartCardZonesDemo />,
+                    usage: `<MarketChartCard chart={chart} />`,
+                },
+                {
+                    label: 'level',
+                    description: 'Total market cap as an area with 24h volume as low bars underneath.',
+                    render: <MarketChartCardLevelDemo />,
+                    usage: `<MarketChartCard chart={chart} />`,
+                },
+                {
+                    label: 'count',
+                    description: 'Daily transactions as bars with the 30-day average line and the BTC price overlay.',
+                    render: <MarketChartCardCountDemo />,
+                    usage: `<MarketChartCard chart={chart} />`,
+                },
+                {
+                    label: 'share',
+                    description:
+                        'ETH staking ratio: a split bar and the staked share over time, with the change in points.',
+                    render: <MarketChartCardShareDemo />,
+                    usage: `<MarketChartCard chart={chart} />`,
+                },
+                {
+                    label: 'panels',
+                    description:
+                        'Hong Kong BTC ETFs: flows in BTC and net assets in USD are separate tabs, since their units differ.',
+                    render: <MarketChartCardPanelsDemo />,
+                    usage: `<MarketChartCard chart={chart} />`,
+                },
+                {
+                    label: 'fallback',
+                    description: 'A chart with no view yet gets one tab per series, the way every chart used to.',
+                    render: <MarketChartCardFallbackDemo />,
                     usage: `<MarketChartCard chart={chart} />`,
                 },
             ],

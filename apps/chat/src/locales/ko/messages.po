@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Period net"
+msgstr "기간 순유입"
+
 #. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
 msgid "# vote"
 msgid_plural "# votes"
@@ -123,6 +126,9 @@ msgstr "수"
 msgid "{0} members"
 msgstr "멤버 {0}명"
 
+msgid "30-day average"
+msgstr "30일 평균"
+
 msgid "Could not remove the bookmark."
 msgstr "북마크를 해제하지 못했습니다."
 
@@ -131,6 +137,12 @@ msgstr "NVDA 무기한 선물 가격"
 
 msgid "Expand"
 msgstr "펼치기"
+
+msgid "Fear"
+msgstr "공포"
+
+msgid "Stale"
+msgstr "오래됨"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입니다. 무엇을 승인하는지 알 수 없으며, 트랜잭션이거나 허용량일 수 있습니다. 출처를 정확히 아는 경우에만 서명하세요."
@@ -227,6 +239,9 @@ msgstr "네이티브 토큰"
 msgid "Find out who dwr is."
 msgstr "dwr가 누구인지 알아보세요."
 
+msgid "Extreme fear"
+msgstr "극단적 공포"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "사용자 이름은 문자 또는 숫자로 시작해야 하며 중간에는 밑줄(_)만 사용할 수 있습니다"
 
@@ -255,6 +270,9 @@ msgstr "명령어"
 
 msgid "Stablecoin Market Cap"
 msgstr "스테이블코인 시가총액"
+
+msgid "Bottom zone"
+msgstr "바닥 구간"
 
 msgid "Claimed {claimed} credits. You've used all of them. Redeem a code to keep chatting."
 msgstr "{claimed} 크레딧을 받았습니다. 모두 사용했습니다. 코드를 사용해 대화를 계속하세요."
@@ -354,6 +372,9 @@ msgstr "전체 기간"
 msgid "Stablecoin market trend"
 msgstr "스테이블코인 시장 추이"
 
+msgid "Wait zone"
+msgstr "관망 구간"
+
 msgid "Copied"
 msgstr "복사됨"
 
@@ -368,6 +389,9 @@ msgstr "이름"
 
 msgid "Checking risk"
 msgstr "위험 확인 중"
+
+msgid "Total"
+msgstr "합계"
 
 #. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
@@ -496,6 +520,9 @@ msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다. 접근을 
 msgid "Recent articles by vitalik.eth."
 msgstr "vitalik.eth의 최근 글."
 
+msgid "ETFs"
+msgstr "ETF"
+
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "Farcaster 소식을 알려 주세요: 지금 인기 있는 게시물, 사람, 채널은 무엇인가요?"
 
@@ -529,6 +556,9 @@ msgstr "\"uni\"의 TVL을 조회해 주세요."
 msgid "Open in new tab"
 msgstr "새 탭에서 열기"
 
+msgid "Extreme greed"
+msgstr "극단적 탐욕"
+
 msgid "Recents"
 msgstr "최근 사용"
 
@@ -537,6 +567,9 @@ msgstr "도구 {count}개를 사용함"
 
 msgid "Analyze a wallet"
 msgstr "지갑 분석"
+
+msgid "Derivatives"
+msgstr "파생상품"
 
 msgid "User Name is not available"
 msgstr "사용자 이름을 사용할 수 없습니다"
@@ -613,6 +646,10 @@ msgstr "Base 채널의 최근 캐스트 몇 개를 보여 주세요."
 msgid "Connect to {sourceName}"
 msgstr "{sourceName}에 연결"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0}%p"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 완료"
 
@@ -624,6 +661,9 @@ msgstr "내일"
 
 msgid "Allow Domain"
 msgstr "도메인 허용"
+
+msgid "Top traders (positions)"
+msgstr "상위 트레이더 (포지션)"
 
 msgid "Preview Site"
 msgstr "사이트 미리보기"
@@ -745,6 +785,9 @@ msgstr "토큰 리서치"
 
 msgid "Cancel"
 msgstr "취소"
+
+msgid "Net assets"
+msgstr "순자산"
 
 msgid "User Name should not be blank"
 msgstr "사용자 이름은 비워 둘 수 없습니다"
@@ -913,6 +956,9 @@ msgstr "왼쪽으로 스크롤"
 msgid "Web Fetch"
 msgstr "웹 페이지 가져오기"
 
+msgid "DCA zone"
+msgstr "분할 매수 구간"
+
 msgid "Streaming…"
 msgstr "응답 중…"
 
@@ -951,6 +997,9 @@ msgstr "USDC로 수익 얻기"
 
 msgid "Failed to load history."
 msgstr "기록을 불러오지 못했습니다."
+
+msgid "Bitcoin network"
+msgstr "비트코인 네트워크"
 
 msgid "Could not save your feedback."
 msgstr "피드백을 저장하지 못했습니다."
@@ -1060,6 +1109,9 @@ msgstr "다시 생성"
 
 msgid "Check the TVL of \"uni\"."
 msgstr "\"uni\"의 TVL 확인."
+
+msgid "Not staked"
+msgstr "미스테이킹"
 
 #. placeholder {0}: artifact.title
 msgid "Open {0}"
@@ -1171,6 +1223,9 @@ msgstr "투표 숨기기"
 
 msgid "Explore prediction markets"
 msgstr "예측 시장 탐색"
+
+msgid "Stablecoins"
+msgstr "스테이블코인"
 
 msgid "Etherscan Request"
 msgstr "Etherscan 요청"
@@ -1323,6 +1378,9 @@ msgstr "NVDA 무기한 선물의 현재 거래 가격."
 msgid "Wallet List"
 msgstr "지갑 목록"
 
+msgid "Market"
+msgstr "시장"
+
 msgid "Browse the Base channel"
 msgstr "Base 채널 둘러보기"
 
@@ -1452,6 +1510,9 @@ msgstr "답변이 중단되었습니다."
 msgid "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
 msgstr "BTC, ETH, SOL의 가격을 실시간으로 추적하고 각각의 24시간 변동률을 보여 주는 미니 앱을 만들어 주세요."
 
+msgid "7-day average"
+msgstr "7일 평균"
+
 msgid "Portfolio"
 msgstr "포트폴리오"
 
@@ -1463,6 +1524,9 @@ msgstr "오늘의 암호화폐 시장을 브리핑해 주세요: BTC와 ETH의 �
 
 msgid "This preview has expired"
 msgstr "이 미리보기는 만료되었습니다"
+
+msgid "All accounts"
+msgstr "전체 계정"
 
 msgid "What PEPE is trading at right now."
 msgstr "지금 PEPE의 거래 가격."
@@ -1497,6 +1561,9 @@ msgstr "체인 ID"
 msgid "List Memories"
 msgstr "기억 목록"
 
+msgid "About this chart"
+msgstr "이 차트 정보"
+
 msgid "Unlimited"
 msgstr "무제한"
 
@@ -1520,6 +1587,9 @@ msgstr "Solana에 있는 스테이블코인과 각각의 규모."
 
 msgid "Only people you follow"
 msgstr "팔로우한 사람만"
+
+msgid "Others"
+msgstr "기타"
 
 msgid "BTC Active Addresses"
 msgstr "BTC 활성 주소"
@@ -1557,6 +1627,9 @@ msgstr "이미지 컨텍스트"
 
 msgid "Not factually correct"
 msgstr "사실과 다름"
+
+msgid "ETH staking"
+msgstr "ETH 스테이킹"
 
 msgid "BTC Hashrate"
 msgstr "BTC 해시레이트"
@@ -1634,6 +1707,9 @@ msgstr "지원하지 않는 파일 형식입니다. 이미지, PDF, Office 파�
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "미국 현물 BTC·ETH ETF 자금 흐름"
 
+msgid "Neutral"
+msgstr "중립"
+
 msgid "Token Search"
 msgstr "토큰 검색"
 
@@ -1692,6 +1768,9 @@ msgstr "팔로잉 {0}"
 
 msgid "How much volume did Uniswap do yesterday, and on which chains was it highest?"
 msgstr "Uniswap의 어제 거래량은 얼마였고, 어느 체인에서 가장 많았나요?"
+
+msgid "Staked"
+msgstr "스테이킹됨"
 
 msgid "Previous 30 Days"
 msgstr "지난 30일"
@@ -1974,6 +2053,9 @@ msgstr "Markdown"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Binance BTC 롱/숏 비율 (1시간)"
 
+msgid "Greed"
+msgstr "탐욕"
+
 msgid "Made 1 trade lookup"
 msgstr "거래 조회 1회를 완료함"
 
@@ -2012,6 +2094,9 @@ msgstr "채팅 제목"
 
 msgid "Ask Question"
 msgstr "질문하기"
+
+msgid "Top traders (accounts)"
+msgstr "상위 트레이더 (계정)"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
@@ -2059,6 +2144,9 @@ msgstr "최근 해킹당한 BSC 프로토콜은 무엇인가요?"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "로그인 과정이 중단되었습니다. 다시 시도해 주세요"
 
+msgid "Sentiment"
+msgstr "심리"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "무제한 승인입니다. 승인이 철회될 때까지 {0}은(는) 추가 확인 없이 언제든지 이 토큰을 지갑에서 이동할 수 있습니다."
@@ -2082,6 +2170,9 @@ msgstr "X에서 가장 영향력 있는 크립토 계정 상위 5개는 누구�
 #. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "{0}을(를) 업로드하지 못했습니다."
+
+msgid "Flows"
+msgstr "자금 흐름"
 
 msgid "Get Feed"
 msgstr "피드 가져오기"

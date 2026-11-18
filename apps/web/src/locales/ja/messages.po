@@ -13,6 +13,9 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 
+msgid "Period net"
+msgstr "期間累計"
+
 msgid "Group {id} could not be found."
 msgstr "グループ {id} が見つかりませんでした。"
 
@@ -402,6 +405,9 @@ msgstr "{0} メンバー"
 msgid "Blackmail activities found."
 msgstr "脅迫行為が検出されました。"
 
+msgid "30-day average"
+msgstr "30日平均"
+
 #. placeholder {0}: formatFileSize(maxVideoSize)
 msgid "Failed to upload. Video size exceeds {0}"
 msgstr "アップロードに失敗しました。動画のサイズが {0} を超えています"
@@ -458,6 +464,12 @@ msgstr "タスクはまだ進行中です。後で<0>このページ</0>で確�
 
 msgid "Functions that can suspend trading"
 msgstr "取引を停止できる機能"
+
+msgid "Fear"
+msgstr "恐怖"
+
+msgid "Stale"
+msgstr "未更新"
 
 msgid "{count}s"
 msgstr "{count}秒"
@@ -818,6 +830,9 @@ msgstr "あなたの {coin} ポジションは清算されました。"
 msgid "Enter invite code here"
 msgstr "招待コードを入力してください"
 
+msgid "Extreme fear"
+msgstr "極度の恐怖"
+
 msgid "Swap liked."
 msgstr "いいねしました。"
 
@@ -901,6 +916,9 @@ msgstr "DAO"
 
 msgid "Scheduled"
 msgstr "予約済み"
+
+msgid "Bottom zone"
+msgstr "底値圏"
 
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "{amount} {symbol} を <0>Firefly ウォレット</0> に受け取りました。"
@@ -1233,6 +1251,9 @@ msgstr "スキップ"
 
 msgid "Confirm to log out your Firefly account?"
 msgstr "Firefly アカウントからログアウトしますか？"
+
+msgid "Wait zone"
+msgstr "様子見圏"
 
 msgid "Copied"
 msgstr "コピーしました"
@@ -1694,6 +1715,9 @@ msgstr "承認されたフォロワーのみがこれらの投稿を見ること
 msgid "Trade actions"
 msgstr "取引アクション"
 
+msgid "ETFs"
+msgstr "ETF"
+
 msgid "Failed to unlike tip."
 msgstr "チップのいいね取り消しに失敗しました。"
 
@@ -1875,6 +1899,9 @@ msgstr "<0>注意:</0> ラッキードロップを複数のソーシャルプラ
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} のフォロー解除に失敗しました。"
 
+msgid "Extreme greed"
+msgstr "極度の強欲"
+
 msgid "Connect {label}"
 msgstr "{label} を接続"
 
@@ -1951,6 +1978,9 @@ msgstr "タイムアウト"
 
 msgid "Go to Farcaster"
 msgstr "Farcaster へ移動"
+
+msgid "Derivatives"
+msgstr "デリバティブ"
 
 msgid "Failed to refund red packet."
 msgstr "お年玉の返金に失敗しました。"
@@ -2168,6 +2198,10 @@ msgstr "{claimed} クレジット"
 msgid "Search skills"
 msgstr "スキルを検索"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} pt"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 完了"
 
@@ -2232,6 +2266,9 @@ msgstr "{0} を購入"
 
 msgid "Failed to add bookmark."
 msgstr "ブックマークの追加に失敗しました。"
+
+msgid "Top traders (positions)"
+msgstr "トップトレーダー（ポジション）"
 
 msgid "Interface font"
 msgstr "インターフェースのフォント"
@@ -2687,6 +2724,9 @@ msgstr "コードを引き換えて AI の使用量を追加します。"
 
 msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 msgstr "Farcaster、Lens、Bluesky、X から気になる投稿を 1 つのダイジェストにまとめます。"
+
+msgid "Net assets"
+msgstr "純資産"
 
 msgid "Send on schedule"
 msgstr "予約送信"
@@ -3457,6 +3497,9 @@ msgstr "左にスクロール"
 msgid "Web Fetch"
 msgstr "ページを取得"
 
+msgid "DCA zone"
+msgstr "積立圏"
+
 msgid "Privacy and security"
 msgstr "プライバシーとセキュリティ"
 
@@ -3563,6 +3606,9 @@ msgstr "チェーン"
 
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "お使いのブラウザは Firefly Bridge をサポートしていません。"
+
+msgid "Bitcoin network"
+msgstr "ビットコインネットワーク"
 
 msgid "OpenUI"
 msgstr "OpenUI"
@@ -3956,6 +4002,9 @@ msgstr "共有元"
 
 msgid "Reload"
 msgstr "再読み込み"
+
+msgid "Not staked"
+msgstr "未ステーキング"
 
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
@@ -4369,6 +4418,9 @@ msgstr "<0><1/><2>チップを受け取りました</2></0><3>送信者</3>{targ
 
 msgid "No tokens"
 msgstr "トークンはありません"
+
+msgid "Stablecoins"
+msgstr "ステーブルコイン"
 
 msgid "No function found that retrieves ownership"
 msgstr "所有権を取得する機能が見つかりません"
@@ -5255,6 +5307,9 @@ msgstr "1 つの Firefly アカウントですべてのソーシャルアカウ�
 msgid "Add a network"
 msgstr "ネットワークを追加"
 
+msgid "7-day average"
+msgstr "7日平均"
+
 msgid "Disconnecting…"
 msgstr "切断中…"
 
@@ -5327,6 +5382,9 @@ msgstr "Snapshot のブックマークに失敗しました。"
 
 msgid "Kill Totals"
 msgstr "合計キル"
+
+msgid "All accounts"
+msgstr "全アカウント"
 
 #. placeholder {0}: humanize(count)
 msgid "{0} Comments"
@@ -5443,6 +5501,9 @@ msgstr "選択するには必要なソーシャルプロフィールを接続し
 
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "このラッキードロップを作成して 24 時間後、未受け取りの金額を引き出せます。"
+
+msgid "About this chart"
+msgstr "このチャートについて"
 
 msgid "Hide token"
 msgstr "トークンを非表示"
@@ -5703,6 +5764,9 @@ msgstr "ブラックリストなし"
 
 msgid "Not factually correct"
 msgstr "事実と異なる"
+
+msgid "ETH staking"
+msgstr "ETHステーキング"
 
 msgid "BTC Hashrate"
 msgstr "BTC ハッシュレート"
@@ -6236,6 +6300,9 @@ msgstr "{displayName} のその他の操作"
 
 msgid "Preferences"
 msgstr "環境設定"
+
+msgid "Staked"
+msgstr "ステーキング中"
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
@@ -7225,6 +7292,9 @@ msgstr "すべてのチェーン"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Binance BTC ロング/ショート比率（1時間）"
 
+msgid "Greed"
+msgstr "強欲"
+
 msgid "Made 1 trade lookup"
 msgstr "取引照会を 1 件実行しました"
 
@@ -7413,6 +7483,9 @@ msgstr "オーダーブック"
 #. placeholder {2}: timeLeft.seconds
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}時: {1}分: {2}秒"
+
+msgid "Top traders (accounts)"
+msgstr "トップトレーダー（口座数）"
 
 msgid "Take Profit / Stop Loss"
 msgstr "利確 / 損切り"
@@ -7636,6 +7709,9 @@ msgstr "サインインプロセスが中断されました。もう一度お試
 msgid "Access Denied"
 msgstr "アクセス拒否"
 
+msgid "Sentiment"
+msgstr "センチメント"
+
 #. placeholder {0}: channel.name
 msgid "Joined #{0} on {sourceName}"
 msgstr "{sourceName} で #{0} に参加しました"
@@ -7742,6 +7818,9 @@ msgstr "チャットをアーカイブできませんでした。"
 
 msgid "How reasoning and tool calls show while a reply is working."
 msgstr "返信の生成中に推論とツール呼び出しをどう表示するか。"
+
+msgid "Flows"
+msgstr "フロー"
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "注文約定：{side} {amount} {coin} @ ${averagePrice}"

@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Period net"
+msgstr "Period net"
+
 #. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
 msgid "# vote"
 msgid_plural "# votes"
@@ -125,6 +128,9 @@ msgstr "Wed"
 msgid "{0} members"
 msgstr "{0} members"
 
+msgid "30-day average"
+msgstr "30-day average"
+
 msgid "Could not remove the bookmark."
 msgstr "Could not remove the bookmark."
 
@@ -133,6 +139,12 @@ msgstr "NVDA perpetual price"
 
 msgid "Expand"
 msgstr "Expand"
+
+msgid "Fear"
+msgstr "Fear"
+
+msgid "Stale"
+msgstr "Stale"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
@@ -230,6 +242,9 @@ msgstr "native token"
 msgid "Find out who dwr is."
 msgstr "Find out who dwr is."
 
+msgid "Extreme fear"
+msgstr "Extreme fear"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "User Name must start with a letter/number, only _ allowed in between"
 
@@ -259,6 +274,9 @@ msgstr "Commands"
 
 msgid "Stablecoin Market Cap"
 msgstr "Stablecoin Market Cap"
+
+msgid "Bottom zone"
+msgstr "Bottom zone"
 
 msgid "Claimed {claimed} credits. You've used all of them. Redeem a code to keep chatting."
 msgstr "Claimed {claimed} credits. You've used all of them. Redeem a code to keep chatting."
@@ -358,6 +376,9 @@ msgstr "Any time"
 msgid "Stablecoin market trend"
 msgstr "Stablecoin market trend"
 
+msgid "Wait zone"
+msgstr "Wait zone"
+
 msgid "Copied"
 msgstr "Copied"
 
@@ -372,6 +393,9 @@ msgstr "Name"
 
 msgid "Checking risk"
 msgstr "Checking risk"
+
+msgid "Total"
+msgstr "Total"
 
 #. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
@@ -500,6 +524,9 @@ msgstr "Only approved followers can see these posts. To request access, click Fo
 msgid "Recent articles by vitalik.eth."
 msgstr "Recent articles by vitalik.eth."
 
+msgid "ETFs"
+msgstr "ETFs"
+
 msgid "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 msgstr "Catch me up on Farcaster: what posts, people and channels are trending right now?"
 
@@ -533,6 +560,9 @@ msgstr "Look up the TVL of \"uni\"."
 msgid "Open in new tab"
 msgstr "Open in new tab"
 
+msgid "Extreme greed"
+msgstr "Extreme greed"
+
 msgid "Recents"
 msgstr "Recents"
 
@@ -541,6 +571,9 @@ msgstr "Used {count} tools"
 
 msgid "Analyze a wallet"
 msgstr "Analyze a wallet"
+
+msgid "Derivatives"
+msgstr "Derivatives"
 
 msgid "User Name is not available"
 msgstr "User Name is not available"
@@ -617,6 +650,10 @@ msgstr "Show me a few recent casts from the Base channel."
 msgid "Connect to {sourceName}"
 msgstr "Connect to {sourceName}"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} pp"
+
 msgid "{completed} of {total} done"
 msgstr "{completed} of {total} done"
 
@@ -628,6 +665,9 @@ msgstr "Tomorrow"
 
 msgid "Allow Domain"
 msgstr "Allow Domain"
+
+msgid "Top traders (positions)"
+msgstr "Top traders (positions)"
 
 msgid "Preview Site"
 msgstr "Preview Site"
@@ -749,6 +789,9 @@ msgstr "Research a token"
 
 msgid "Cancel"
 msgstr "Cancel"
+
+msgid "Net assets"
+msgstr "Net assets"
 
 msgid "User Name should not be blank"
 msgstr "User Name should not be blank"
@@ -918,6 +961,9 @@ msgstr "Scroll left"
 msgid "Web Fetch"
 msgstr "Web Fetch"
 
+msgid "DCA zone"
+msgstr "DCA zone"
+
 msgid "Streaming…"
 msgstr "Streaming…"
 
@@ -956,6 +1002,9 @@ msgstr "Earn yield on USDC"
 
 msgid "Failed to load history."
 msgstr "Failed to load history."
+
+msgid "Bitcoin network"
+msgstr "Bitcoin network"
 
 msgid "Could not save your feedback."
 msgstr "Could not save your feedback."
@@ -1069,6 +1118,9 @@ msgstr "Reload"
 msgid "Check the TVL of \"uni\"."
 msgstr "Check the TVL of \"uni\"."
 
+msgid "Not staked"
+msgstr "Not staked"
+
 #. placeholder {0}: artifact.title
 msgid "Open {0}"
 msgstr "Open {0}"
@@ -1181,6 +1233,9 @@ msgstr "Hide votes"
 
 msgid "Explore prediction markets"
 msgstr "Explore prediction markets"
+
+msgid "Stablecoins"
+msgstr "Stablecoins"
 
 msgid "Etherscan Request"
 msgstr "Etherscan Request"
@@ -1333,6 +1388,9 @@ msgstr "Where the NVDA perpetual contract is trading."
 msgid "Wallet List"
 msgstr "Wallet List"
 
+msgid "Market"
+msgstr "Market"
+
 msgid "Browse the Base channel"
 msgstr "Browse the Base channel"
 
@@ -1464,6 +1522,9 @@ msgstr "The reply was interrupted."
 msgid "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
 msgstr "Build me a live mini app that tracks the prices of BTC, ETH and SOL, with a 24-hour change for each."
 
+msgid "7-day average"
+msgstr "7-day average"
+
 msgid "Portfolio"
 msgstr "Portfolio"
 
@@ -1475,6 +1536,9 @@ msgstr "Give me a brief of today's crypto market: how BTC and ETH are moving, an
 
 msgid "This preview has expired"
 msgstr "This preview has expired"
+
+msgid "All accounts"
+msgstr "All accounts"
 
 msgid "What PEPE is trading at right now."
 msgstr "What PEPE is trading at right now."
@@ -1509,6 +1573,9 @@ msgstr "Chain ID"
 msgid "List Memories"
 msgstr "List Memories"
 
+msgid "About this chart"
+msgstr "About this chart"
+
 msgid "Unlimited"
 msgstr "Unlimited"
 
@@ -1532,6 +1599,9 @@ msgstr "Which stablecoins are on Solana and how much of each."
 
 msgid "Only people you follow"
 msgstr "Only people you follow"
+
+msgid "Others"
+msgstr "Others"
 
 msgid "BTC Active Addresses"
 msgstr "BTC Active Addresses"
@@ -1569,6 +1639,9 @@ msgstr "Image Context"
 
 msgid "Not factually correct"
 msgstr "Not factually correct"
+
+msgid "ETH staking"
+msgstr "ETH staking"
 
 msgid "BTC Hashrate"
 msgstr "BTC Hashrate"
@@ -1648,6 +1721,9 @@ msgstr "This file type isn't supported. Try an image, PDF, Office file, CSV, Mar
 msgid "US Spot BTC and ETH ETF Flows"
 msgstr "US Spot BTC and ETH ETF Flows"
 
+msgid "Neutral"
+msgstr "Neutral"
+
 msgid "Token Search"
 msgstr "Token Search"
 
@@ -1706,6 +1782,9 @@ msgstr "{0} following"
 
 msgid "How much volume did Uniswap do yesterday, and on which chains was it highest?"
 msgstr "How much volume did Uniswap do yesterday, and on which chains was it highest?"
+
+msgid "Staked"
+msgstr "Staked"
 
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
@@ -1989,6 +2068,9 @@ msgstr "Markdown"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Binance BTC Long/Short Ratio (1h)"
 
+msgid "Greed"
+msgstr "Greed"
+
 msgid "Made 1 trade lookup"
 msgstr "Made 1 trade lookup"
 
@@ -2027,6 +2109,9 @@ msgstr "Chat title"
 
 msgid "Ask Question"
 msgstr "Ask Question"
+
+msgid "Top traders (accounts)"
+msgstr "Top traders (accounts)"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
@@ -2074,6 +2159,9 @@ msgstr "Which protocols on BSC have been hacked recently?"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "Your sign-in process was interrupted, please try again"
 
+msgid "Sentiment"
+msgstr "Sentiment"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
@@ -2097,6 +2185,9 @@ msgstr "Who are the 5 most influential crypto accounts on X, and what have they 
 #. placeholder {0}: job.filename
 msgid "Could not upload {0}."
 msgstr "Could not upload {0}."
+
+msgid "Flows"
+msgstr "Flows"
 
 msgid "Get Feed"
 msgstr "Get Feed"

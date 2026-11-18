@@ -13,6 +13,9 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 
+msgid "Period net"
+msgstr "기간 순유입"
+
 msgid "Group {id} could not be found."
 msgstr "그룹 {id}을(를) 찾을 수 없습니다."
 
@@ -402,6 +405,9 @@ msgstr "멤버 {0}명"
 msgid "Blackmail activities found."
 msgstr "갈취 행위가 발견되었습니다."
 
+msgid "30-day average"
+msgstr "30일 평균"
+
 #. placeholder {0}: formatFileSize(maxVideoSize)
 msgid "Failed to upload. Video size exceeds {0}"
 msgstr "업로드에 실패했습니다. 동영상 크기가 {0}을(를) 초과합니다"
@@ -458,6 +464,12 @@ msgstr "작업이 아직 진행 중입니다. 나중에 <0>이 페이지</0>에�
 
 msgid "Functions that can suspend trading"
 msgstr "거래를 중단할 수 있는 기능"
+
+msgid "Fear"
+msgstr "공포"
+
+msgid "Stale"
+msgstr "오래됨"
 
 msgid "{count}s"
 msgstr "{count}초"
@@ -818,6 +830,9 @@ msgstr "{coin} 포지션이 청산되었습니다."
 msgid "Enter invite code here"
 msgstr "초대 코드를 입력하세요"
 
+msgid "Extreme fear"
+msgstr "극단적 공포"
+
 msgid "Swap liked."
 msgstr "스왑에 좋아요를 눌렀습니다."
 
@@ -901,6 +916,9 @@ msgstr "DAOs"
 
 msgid "Scheduled"
 msgstr "예약됨"
+
+msgid "Bottom zone"
+msgstr "바닥 구간"
 
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "{amount} {symbol}이(가) <0>Firefly 지갑</0>으로 수령되었습니다."
@@ -1233,6 +1251,9 @@ msgstr "건너뛰기"
 
 msgid "Confirm to log out your Firefly account?"
 msgstr "Firefly 계정에서 로그아웃하시겠습니까?"
+
+msgid "Wait zone"
+msgstr "관망 구간"
 
 msgid "Copied"
 msgstr "복사됨"
@@ -1694,6 +1715,9 @@ msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다. 접근을 
 msgid "Trade actions"
 msgstr "거래 작업"
 
+msgid "ETFs"
+msgstr "ETF"
+
 msgid "Failed to unlike tip."
 msgstr "팁 좋아요 취소에 실패했습니다."
 
@@ -1875,6 +1899,9 @@ msgstr "<0>참고:</0> 럭키 드롭을 여러 소셜 플랫폼에 교차 게시
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "{sourceName}에서 @{0} 팔로우 취소에 실패했습니다."
 
+msgid "Extreme greed"
+msgstr "극단적 탐욕"
+
 msgid "Connect {label}"
 msgstr "{label} 연결"
 
@@ -1951,6 +1978,9 @@ msgstr "시간 초과"
 
 msgid "Go to Farcaster"
 msgstr "Farcaster로 이동"
+
+msgid "Derivatives"
+msgstr "파생상품"
 
 msgid "Failed to refund red packet."
 msgstr "럭키 드롭 환불에 실패했습니다."
@@ -2168,6 +2198,10 @@ msgstr "{claimed} 크레딧"
 msgid "Search skills"
 msgstr "스킬 검색"
 
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0}%p"
+
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 완료"
 
@@ -2232,6 +2266,9 @@ msgstr "{0} 매수"
 
 msgid "Failed to add bookmark."
 msgstr "북마크 추가에 실패했습니다."
+
+msgid "Top traders (positions)"
+msgstr "상위 트레이더 (포지션)"
 
 msgid "Interface font"
 msgstr "인터페이스 글꼴"
@@ -2687,6 +2724,9 @@ msgstr "코드를 사용해 AI 사용량을 늘리세요."
 
 msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 msgstr "Farcaster, Lens, Bluesky, X에서 관심 있는 게시물을 하나의 다이제스트로 모읍니다."
+
+msgid "Net assets"
+msgstr "순자산"
 
 msgid "Send on schedule"
 msgstr "예약 발송"
@@ -3457,6 +3497,9 @@ msgstr "왼쪽으로 스크롤"
 msgid "Web Fetch"
 msgstr "웹 페이지 가져오기"
 
+msgid "DCA zone"
+msgstr "분할 매수 구간"
+
 msgid "Privacy and security"
 msgstr "개인정보 및 보안"
 
@@ -3563,6 +3606,9 @@ msgstr "체인"
 
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "브라우저가 Firefly Bridge를 지원하지 않습니다."
+
+msgid "Bitcoin network"
+msgstr "비트코인 네트워크"
 
 msgid "OpenUI"
 msgstr "OpenUI"
@@ -3956,6 +4002,9 @@ msgstr "공유 출처"
 
 msgid "Reload"
 msgstr "새로고침"
+
+msgid "Not staked"
+msgstr "미스테이킹"
 
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
@@ -4369,6 +4418,9 @@ msgstr "<0><1/><2>팁을 받았습니다</2></0><3>보낸 사람:</3>{targetAcco
 
 msgid "No tokens"
 msgstr "토큰 없음"
+
+msgid "Stablecoins"
+msgstr "스테이블코인"
 
 msgid "No function found that retrieves ownership"
 msgstr "소유권을 조회하는 기능을 찾을 수 없습니다"
@@ -5255,6 +5307,9 @@ msgstr "하나의 Firefly 계정으로 모든 소셜 계정을 관리하세요"
 msgid "Add a network"
 msgstr "네트워크 추가"
 
+msgid "7-day average"
+msgstr "7일 평균"
+
 msgid "Disconnecting…"
 msgstr "연결 해제 중…"
 
@@ -5327,6 +5382,9 @@ msgstr "스냅샷 북마크에 실패했습니다."
 
 msgid "Kill Totals"
 msgstr "총 킬"
+
+msgid "All accounts"
+msgstr "전체 계정"
 
 #. placeholder {0}: humanize(count)
 msgid "{0} Comments"
@@ -5443,6 +5501,9 @@ msgstr "선택하려면 필요한 소셜 프로필을 연결하세요."
 
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "럭키 드롭 생성 24시간 후 미수령 금액을 출금할 수 있습니다."
+
+msgid "About this chart"
+msgstr "이 차트 정보"
 
 msgid "Hide token"
 msgstr "토큰 숨기기"
@@ -5703,6 +5764,9 @@ msgstr "블랙리스트 없음"
 
 msgid "Not factually correct"
 msgstr "사실과 다름"
+
+msgid "ETH staking"
+msgstr "ETH 스테이킹"
 
 msgid "BTC Hashrate"
 msgstr "BTC 해시레이트"
@@ -6236,6 +6300,9 @@ msgstr "{displayName} 추가 작업"
 
 msgid "Preferences"
 msgstr "환경설정"
+
+msgid "Staked"
+msgstr "스테이킹됨"
 
 msgid "Previous 30 Days"
 msgstr "지난 30일"
@@ -7225,6 +7292,9 @@ msgstr "모든 체인"
 msgid "Binance BTC Long/Short Ratio (1h)"
 msgstr "Binance BTC 롱/숏 비율 (1시간)"
 
+msgid "Greed"
+msgstr "탐욕"
+
 msgid "Made 1 trade lookup"
 msgstr "거래 조회 1회를 완료함"
 
@@ -7413,6 +7483,9 @@ msgstr "호가창"
 #. placeholder {2}: timeLeft.seconds
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}시: {1}분: {2}초"
+
+msgid "Top traders (accounts)"
+msgstr "상위 트레이더 (계정)"
 
 msgid "Take Profit / Stop Loss"
 msgstr "익절 / 손절"
@@ -7636,6 +7709,9 @@ msgstr "로그인 과정이 중단되었습니다. 다시 시도해 주세요"
 msgid "Access Denied"
 msgstr "액세스 거부됨"
 
+msgid "Sentiment"
+msgstr "심리"
+
 #. placeholder {0}: channel.name
 msgid "Joined #{0} on {sourceName}"
 msgstr "{sourceName}에서 #{0}에 참여함"
@@ -7742,6 +7818,9 @@ msgstr "채팅을 보관하지 못했습니다."
 
 msgid "How reasoning and tool calls show while a reply is working."
 msgstr "답변을 생성하는 동안 추론과 도구 호출을 표시하는 방식입니다."
+
+msgid "Flows"
+msgstr "자금 흐름"
 
 msgid "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgstr "주문 체결: {side} {amount} {coin} @ ${averagePrice}"
