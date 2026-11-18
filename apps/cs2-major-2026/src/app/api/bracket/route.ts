@@ -1,6 +1,6 @@
 import { emptyBracket, resolveBracket } from '#/services/bracket/pandascore.js';
 
-export const revalidate = 60;
+export const revalidate = 30;
 
 export async function GET() {
     try {

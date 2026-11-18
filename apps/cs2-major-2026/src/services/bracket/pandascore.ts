@@ -13,11 +13,11 @@ import type { BracketData, BracketMatch, BracketMatchStatus, BracketTeam } from 
 /**
  * PandaScore CS2 data for the PGL Major Singapore 2026 bracket. Free tier is
  * 1000 requests/hour; every call is ISR-cached for {@link REVALIDATE_SECONDS},
- * which keeps one refresh to about four upstream calls a minute.
+ * which keeps it to about eight upstream calls a minute.
  */
 
 const PANDASCORE_BASE_URL = 'https://api.pandascore.co';
-const REVALIDATE_SECONDS = 60;
+const REVALIDATE_SECONDS = 30;
 const MAJOR_SERIE = /singapore/i;
 const PAGE_SIZE = 100;
 const MAX_PAGES = 3;

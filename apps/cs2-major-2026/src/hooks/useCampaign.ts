@@ -26,8 +26,8 @@ export function useBracket() {
             if (!response.ok) throw new Error(`Bracket request failed (${response.status})`);
             return (await response.json()) as BracketData;
         },
-        staleTime: 1000 * 60,
-        refetchInterval: 1000 * 60,
+        staleTime: 1000 * 30,
+        refetchInterval: 1000 * 30,
     });
 }
 
