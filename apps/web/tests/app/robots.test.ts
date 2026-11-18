@@ -19,6 +19,10 @@ describe('robots (production)', () => {
         expect(rule.disallow).not.toContain('/search');
     });
 
+    test('keeps post, profile, polymarket and club pages out of the crawl', () => {
+        expect(rule.disallow).toEqual(expect.arrayContaining(['/post/*', '/profile/*', '/polymarket/*', '/club/*']));
+    });
+
     test('advertises the sitemap', () => {
         expect(robots().sitemap).toBe('https://firefly.social/sitemap/index.xml');
     });
