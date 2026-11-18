@@ -76,6 +76,7 @@ export const ToolFeedbackWindow = memo(function ToolFeedbackWindow({
     const busy = part.type === 'reasoning' ? part.state === 'streaming' : isToolIncomplete(part);
 
     return (
+        // h-6 matches ThinkingIndicator, which takes this window's place between steps.
         <div
             role="status"
             aria-live="polite"
