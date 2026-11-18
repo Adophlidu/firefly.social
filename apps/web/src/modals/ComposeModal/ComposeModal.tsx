@@ -168,7 +168,8 @@ function ComposeModalUI({ ref }: Props) {
 
             clear();
             resetScheduleState();
-            router.navigate({ to: '/' });
+            // The page is unlocked by now; the router's default scroll reset would jump it to the top.
+            router.navigate({ to: '/', resetScroll: false });
 
             controller.current.renew();
 

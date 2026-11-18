@@ -34,7 +34,8 @@ function WalletConnectModalRoot({ ref }: Props) {
             await delay(300);
 
             unsetNetworkType();
-            walletRouter.navigate({ to: '/main', replace: true });
+            // The page is unlocked by now; the router's default scroll reset would jump it to the top.
+            walletRouter.navigate({ to: '/main', replace: true, resetScroll: false });
         },
     });
 
