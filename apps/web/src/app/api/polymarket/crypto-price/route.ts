@@ -32,5 +32,12 @@ export const GET = compose(withRequestErrorHandler(), async (request: NextReques
     });
     const result = resolvePolymarketResponse(response);
 
-    return createSuccessResponseJson(result);
+    // Same answer for every viewer: let the CDN serve repeats. A completed window's prices are final.
+    return createSuccessResponseJson(result, {
+        headers: {
+            'Cache-Control': result.completed
+                ? 'public, s-maxage=86400'
+                : 'public, s-maxage=30, stale-while-revalidate=30',
+        },
+    });
 });
