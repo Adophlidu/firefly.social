@@ -60,6 +60,34 @@ function cardKeysOf(program: string): string[] {
     return keys;
 }
 
+const CONTAINERS = new Set(['Box', 'Row', 'Col', 'Card']);
+
+/** True when `node` puts something on screen once the cards outside `budget` are left out. */
+function drawsAnything(node: unknown, budget: ReadonlySet<string>, insideLayoutCard = false): boolean {
+    if (Array.isArray(node)) return node.some((child) => drawsAnything(child, budget, insideLayoutCard));
+    if (node === null || typeof node !== 'object') return false;
+    const element = node as ElementLike;
+    if (element.type !== 'element' || typeof element.typeName !== 'string') return false;
+    const props = (element.props ?? {}) as Record<string, unknown>;
+    const toolName = TOOL_BY_COMPONENT.get(element.typeName);
+    if (toolName) return !insideLayoutCard && budget.has(openUiCardKey(toolName, props));
+    if (!CONTAINERS.has(element.typeName)) return true;
+    return drawsAnything(props.children, budget, insideLayoutCard || element.typeName === 'Card');
+}
+
+/**
+ * True for a settled program whose cards are all past the reply's cap and that
+ * holds nothing else: its root would mount empty and still take a block's margins.
+ */
+function isEmptyBlock(program: string, budget: ReadonlySet<string>): boolean {
+    try {
+        const { root } = parser.parse(program);
+        return root ? !drawsAnything(root, budget) : false;
+    } catch {
+        return false;
+    }
+}
+
 /**
  * One OpenUI program, rendered with Firefly's component library. Loaded on
  * demand (see `OpenUiReply`): it brings the OpenUI runtime with it.
@@ -72,6 +100,9 @@ export const OpenUiBlock = memo(function OpenUiBlock({ program, streaming, prece
         const used = precedingPrograms.reduce((count, earlier) => count + cardKeysOf(earlier).length, 0);
         return new Set(cardKeysOf(program).slice(0, Math.max(0, MAX_OPENUI_CARDS_PER_REPLY - used)));
     }, [program, streaming, precedingPrograms]);
+    const empty = useMemo(() => (budget ? isEmptyBlock(program, budget) : false), [program, budget]);
+
+    if (empty) return null;
 
     return (
         <SilentErrorBoundary>

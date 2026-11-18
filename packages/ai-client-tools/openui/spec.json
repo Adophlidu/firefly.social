@@ -7,7 +7,7 @@
         },
         "Row": {
             "signature": "Row(children: (Title | Text | Caption | Badge | Progress | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Stats | Card | Col)[], align?: \"start\" | \"center\" | \"end\")",
-            "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values or cards."
+            "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values, or 2 cards: a third card does not fit on the line."
         },
         "Col": {
             "signature": "Col(children: (Title | Text | Caption | Badge | Progress | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Stats)[], align?: \"start\" | \"center\" | \"end\")",
@@ -35,7 +35,7 @@
         },
         "Stat": {
             "signature": "Stat(label: string, value: string, change?: string, trend?: \"up\" | \"down\" | \"neutral\")",
-            "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `trend` colours the change: up is green, down is red."
+            "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `change` is another quantity than the value, such as \"+2.8% 24h\" under a price: never the value again, never the word up or down. `trend` colours the change: up is green, down is red."
         },
         "Badge": {
             "signature": "Badge(label: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
@@ -847,7 +847,7 @@
                     "value"
                 ],
                 "additionalProperties": false,
-                "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `trend` colours the change: up is green, down is red."
+                "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `change` is another quantity than the value, such as \"+2.8% 24h\" under a price: never the value again, never the word up or down. `trend` colours the change: up is green, down is red."
             },
             "Card": {
                 "type": "object",
@@ -967,7 +967,7 @@
                     "children"
                 ],
                 "additionalProperties": false,
-                "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values or cards."
+                "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values, or 2 cards: a third card does not fit on the line."
             },
             "Col": {
                 "type": "object",

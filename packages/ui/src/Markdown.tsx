@@ -19,13 +19,14 @@ import {
 import ReactMarkdown, { type Components, type ExtraProps } from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
+import type { PluggableList } from 'unified';
 
 import { remarkCjkFriendlyStrong } from '#/cjkFriendlyStrong.js';
 import { ClientToolCard, type RenderClientTool, RenderClientToolContext } from '#/ClientToolCard.js';
 import { FireflyLink } from '#/FireflyLink.js';
 import { parseFireflyLinkUrl } from '#/fireflyLinkData.js';
 import { isolateFireflyUiComments, splitMarkdownWithClientTools } from '#/fireflyUi.js';
-import { IncrementalMarkdownParser } from '#/incrementalMarkdown.js';
+import { IncrementalMarkdownParser, REMARK_GFM_OPTIONS } from '#/incrementalMarkdown.js';
 import { rewriteInlineFootnotes } from '#/inlineFootnotes.js';
 import { MarkdownPrice } from '#/LocalPrice.js';
 import { LocalTime } from '#/LocalTime.js';
@@ -64,7 +65,12 @@ export interface MarkdownProps {
     sources?: readonly SearchCitationSource[];
 }
 
-const REMARK_PLUGINS = [remarkGfm, remarkCjkFriendlyStrong, remarkTimeTags, remarkPriceTags];
+const REMARK_PLUGINS: PluggableList = [
+    [remarkGfm, REMARK_GFM_OPTIONS],
+    remarkCjkFriendlyStrong,
+    remarkTimeTags,
+    remarkPriceTags,
+];
 const REHYPE_HIGHLIGHT = [rehypeHighlight];
 
 const LinkComponentContext = createContext<ComponentType<MarkdownLinkProps>>(MarkdownLink);

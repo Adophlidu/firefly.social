@@ -68,7 +68,7 @@ const Title = defineComponent({
     component: ({ props }) => (
         <div
             className={cn(
-                'text-main tabular-nums',
+                'text-main max-w-full break-words tabular-nums',
                 lookup(TITLE_SIZE, props.size, 'xl'),
                 lookup(WEIGHT, props.weight, 'semibold'),
                 lookup(TEXT_ALIGN, props.textAlign, 'start'),
@@ -91,7 +91,8 @@ const Text = defineComponent({
     component: ({ props }) => (
         <div
             className={cn(
-                'leading-6',
+                // A contract address or a URL has no break point of its own.
+                'max-w-full break-words leading-6',
                 lookup(WEIGHT, props.weight, 'normal'),
                 lookup(TEXT_COLOR, props.color, 'primary'),
                 lookup(TEXT_ALIGN, props.textAlign, 'start'),
@@ -110,7 +111,12 @@ const Caption = defineComponent({
         textAlign: ALIGN.optional(),
     }),
     component: ({ props }) => (
-        <div className={cn('text-second text-sm leading-5', lookup(TEXT_ALIGN, props.textAlign, 'start'))}>
+        <div
+            className={cn(
+                'text-second max-w-full break-words text-sm leading-5',
+                lookup(TEXT_ALIGN, props.textAlign, 'start'),
+            )}
+        >
             {props.value}
         </div>
     ),
@@ -172,27 +178,51 @@ const Progress = defineComponent({
     },
 });
 
+const TRENDS = new Set(['up', 'down', 'neutral']);
+
+/**
+ * What to print under a Stat's value. The model sometimes writes the trend
+ * word in the `change` slot, or repeats the value there: neither is a change.
+ */
+function statChange(props: { value: string; change?: string; trend?: string }): { change?: string; trend?: string } {
+    const change = props.change?.trim();
+    if (!change || change === props.value.trim()) return { trend: props.trend };
+    if (TRENDS.has(change.toLowerCase())) return { trend: props.trend ?? change.toLowerCase() };
+    return { change, trend: props.trend };
+}
+
 const Stat = defineComponent({
     name: 'Stat',
     description:
-        'One labelled figure inside Stats: a short label, its value, and optionally how it changed. `trend` colours the change: up is green, down is red.',
+        'One labelled figure inside Stats: a short label, its value, and optionally how it changed. `change` is another quantity than the value, such as "+2.8% 24h" under a price: never the value again, never the word up or down. `trend` colours the change: up is green, down is red.',
     props: z.object({
         label: z.string(),
         value: z.string(),
         change: z.string().optional(),
         trend: z.enum(['up', 'down', 'neutral']).optional(),
     }),
-    component: ({ props }) => (
-        <div className="flex min-w-0 flex-col">
-            <span className="text-second truncate text-xs leading-5">{props.label}</span>
-            <span className="text-main text-base font-semibold tabular-nums leading-6">{props.value}</span>
-            {props.change ? (
-                <span className={cn('text-xs tabular-nums leading-5', lookup(TREND_COLOR, props.trend, 'neutral'))}>
-                    {props.change}
+    component: ({ props }) => {
+        const { change, trend } = statChange(props);
+        return (
+            <div className="flex min-w-0 flex-col">
+                <span className="text-second truncate text-xs leading-5">{props.label}</span>
+                {/* A long figure wraps inside its column instead of running over the next one. */}
+                <span className="text-main break-words text-base font-semibold tabular-nums leading-6">
+                    {props.value}
                 </span>
-            ) : null}
-        </div>
-    ),
+                {change ? (
+                    <span
+                        className={cn(
+                            'break-words text-xs tabular-nums leading-5',
+                            lookup(TREND_COLOR, trend, 'neutral'),
+                        )}
+                    >
+                        {change}
+                    </span>
+                ) : null}
+            </div>
+        );
+    },
 });
 
 const Stats = defineComponent({
@@ -270,7 +300,7 @@ const Col = defineComponent({
 const Row = defineComponent({
     name: 'Row',
     description:
-        'Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values or cards.',
+        'Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values, or 2 cards: a third card does not fit on the line.',
     props: z.object({
         children: z.array(z.union([...leafRefs, Stats.ref, Card.ref, Col.ref])),
         align: ALIGN.optional(),
@@ -280,7 +310,11 @@ const Row = defineComponent({
             className={cn(
                 'flex w-full flex-row flex-wrap gap-x-6 gap-y-3 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:basis-40',
                 // A card is unreadable at the width a number is fine at: on a phone two cards stack instead.
-                '[&>*:has([data-openui-card])]:basis-64 [&>[data-openui-card]]:basis-64',
+                '[&>*:has([data-openui-card])]:basis-64',
+                // A row of cards is a grid, not a wrapping flex line: a card pushed to the next line
+                // keeps the width of the ones above it instead of stretching across the reply.
+                '[&:has(>[data-openui-card])]:grid',
+                '[&:has(>[data-openui-card])]:grid-cols-[repeat(auto-fit,minmax(min(16rem,100%),1fr))]',
                 // Cards side by side share one height whatever `align` says, and sit as far
                 // apart as the cards a Box stacks.
                 '[&:has(>[data-openui-card])]:gap-2 [&>[data-openui-card]]:self-stretch',

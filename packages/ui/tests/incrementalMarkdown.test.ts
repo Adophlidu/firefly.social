@@ -57,3 +57,17 @@ describe('IncrementalMarkdownParser', () => {
         expect(result.tail.length).toBeGreaterThan(0);
     });
 });
+
+describe('parseGfm', () => {
+    function hasDelete(text: string): boolean {
+        return JSON.stringify(parseGfm(text)).includes('"type":"delete"');
+    }
+
+    it('reads a single tilde as "about", not as strikethrough', () => {
+        expect(hasDelete('ETH is worth ~$278k and the rest ~$92k in total.')).toBe(false);
+    });
+
+    it('still strikes through a double tilde', () => {
+        expect(hasDelete('That was ~~wrong~~ right.')).toBe(true);
+    });
+});

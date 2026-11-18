@@ -29,7 +29,13 @@ interface MarkdownRoot {
 
 export type MarkdownParse = (text: string) => MarkdownRoot;
 
-const processor = unified().use(remarkParse).use(remarkGfm).use(remarkCjkFriendlyStrong);
+/**
+ * `~` is how a reply writes "about" (`~$278k … ~$92k`); with remark-gfm's default a pair of
+ * them strikes through everything in between. Strikethrough takes `~~`, as on GitHub.
+ */
+export const REMARK_GFM_OPTIONS = { singleTilde: false } as const;
+
+const processor = unified().use(remarkParse).use(remarkGfm, REMARK_GFM_OPTIONS).use(remarkCjkFriendlyStrong);
 
 export const parseGfm: MarkdownParse = (text) => processor.parse(text);
 

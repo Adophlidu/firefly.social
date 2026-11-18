@@ -4,7 +4,9 @@ import { cn } from '@dimensiondev/utils/cn';
 import { type ComponentPropsWithoutRef, memo, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import ReactMarkdown, { type Components, type ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import type { PluggableList } from 'unified';
 
+import { REMARK_GFM_OPTIONS } from '#/incrementalMarkdown.js';
 import css from '#/ReasoningMarkdown.module.css';
 
 export interface ReasoningMarkdownProps {
@@ -14,7 +16,7 @@ export interface ReasoningMarkdownProps {
     follow?: boolean;
 }
 
-const REMARK_PLUGINS = [remarkGfm];
+const REMARK_PLUGINS: PluggableList = [[remarkGfm, REMARK_GFM_OPTIONS]];
 const NEAR_BOTTOM_PX = 32;
 
 function sanitizeUrl(url: string): string {

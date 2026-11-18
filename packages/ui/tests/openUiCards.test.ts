@@ -132,6 +132,18 @@ describe('OpenUiBlock', () => {
         expect(cards(render(tokens(['e']), { preceding: [tokens(['a', 'b']), tokens(['c', 'd'])] }))).toBe(0);
     });
 
+    it('draws nothing for a program whose cards are all past the cap', () => {
+        const full = [tokens(['a', 'b']), tokens(['c', 'd'])];
+        expect(render(tokens(['e']), { preceding: full })).toBe('');
+        expect(
+            render('root = Box([r])\nr = Row([e, f])\ne = TokenCard("e")\nf = TokenCard("f")', { preceding: full }),
+        ).toBe('');
+        // A layout node beside the hidden card keeps the block.
+        expect(render('root = Box([t, e])\nt = Title("Solana")\ne = TokenCard("e")', { preceding: full })).toContain(
+            'Solana',
+        );
+    });
+
     it('holds a card back while its program streams', () => {
         const html = render('root = Box([c])\nc = TokenCard("ethere', { streaming: true });
         expect(cards(html)).toBe(0);
@@ -161,6 +173,23 @@ describe('OpenUiBlock', () => {
         expect(html).toMatch(/text-danger[^>]*>Bearish/);
         expect(html).toContain('59.2%');
         expect(html).toContain('width:59.2%');
+    });
+
+    it('does not print a trend word or the value again as a change', () => {
+        const html = render(
+            'root = Box([s])\ns = Stats([a, b, c])\na = Stat("24h", "+0.5%", "up")\nb = Stat("7d", "-27.7%", "-27.7%", "down")\nc = Stat("Price", "$64,103", "+1.2%", "up")',
+        );
+        expect(html).not.toContain('>up<');
+        expect(html.match(/-27\.7%/g)).toHaveLength(1);
+        expect(html).toMatch(/text-success[^>]*>\+1\.2%/);
+    });
+
+    it('lets a long value or line wrap inside its box', () => {
+        const html = render(
+            'root = Box([c])\nc = Card([t, s])\nt = Text("0x6982508145454Ce325dDbE47a25d4ec3d2311933")\ns = Stats([p])\np = Stat("Price", "$0.0000038377")',
+        );
+        expect(html).toMatch(/break-words[^>]*>0x6982508145454Ce325dDbE47a25d4ec3d2311933/);
+        expect(html).toMatch(/break-words[^>]*>\$0\.0000038377/);
     });
 
     it('keeps a progress bar inside its track whatever the value', () => {
