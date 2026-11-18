@@ -1,6 +1,8 @@
 'use client';
 
 import articleCard from '@dimensiondev/ai-client-tools/schemas/article-card.json' with { type: 'json' };
+import dataChart from '@dimensiondev/ai-client-tools/schemas/data-chart.json' with { type: 'json' };
+import imageGallery from '@dimensiondev/ai-client-tools/schemas/image-gallery.json' with { type: 'json' };
 import perpsCard from '@dimensiondev/ai-client-tools/schemas/perps-card.json' with { type: 'json' };
 import predictionEvent from '@dimensiondev/ai-client-tools/schemas/prediction-event.json' with { type: 'json' };
 import predictionTrader from '@dimensiondev/ai-client-tools/schemas/prediction-trader.json' with { type: 'json' };
@@ -144,4 +146,9 @@ export const openUiCards = [
     defineCard(socialProfile, 'Social profile card: avatar, name, handle, bio and follower counts.'),
     defineCard(socialChannel, 'Social channel or group card: icon, name, description and follower count.'),
     defineCard(sandboxPreview, 'Preview card for a page or file published from the sandbox.'),
+    defineCard(imageGallery, 'Grid of one to eight captioned photos from image search: what something looks like.'),
+    defineCard(
+        dataChart,
+        'Bar or line chart of numbers copied from a tool result: compare categories or show a trend.',
+    ),
 ];

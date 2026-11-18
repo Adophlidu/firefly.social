@@ -1,0 +1,64 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/image-gallery",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": ["image_search"],
+    "description": "Render a small gallery of photos inline in the reply, after the sentence it supports. Use it when the answer is about what something looks like: a dish, an animal, a place, a product, an NFT. This is a client UI tool — do not call it as a server function. After image_search succeeds, copy up to eight results: url and alt from each result, and source (the page the image is on) when the result has one. Never write an image URL that image_search did not return.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/image-gallery/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["images"],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "images": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["url", "alt"],
+                    "properties": {
+                        "url": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "pattern": "^https://",
+                            "description": "Image URL (https), copied from image_search."
+                        },
+                        "alt": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "Short caption naming what the image shows, such as \"Nigiri\". Shown under the image."
+                        },
+                        "source": {
+                            "type": "string",
+                            "maxLength": 2048,
+                            "pattern": "^https://",
+                            "description": "Page the image was found on (https). Opens when the image is clicked."
+                        }
+                    }
+                },
+                "description": "One to eight images, in the order the reply discusses them."
+            },
+            "ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "image_search toolCallId these images came from."
+            },
+            "title": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "Optional heading over the gallery."
+            }
+        }
+    }
+}

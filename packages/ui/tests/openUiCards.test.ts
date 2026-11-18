@@ -24,7 +24,7 @@ describe('OpenUI cards', () => {
     });
 
     it('covers the whole client-tool catalog', () => {
-        expect(openUiCards).toHaveLength(12);
+        expect(openUiCards).toHaveLength(14);
     });
 
     it('takes required arguments first, then optional ones', () => {
@@ -45,6 +45,15 @@ describe('OpenUI cards', () => {
             'root = Box([c])\nc = SocialPost("lens", "abc", {displayName: "What is", handle: "what_is"}, "hello")',
         );
         expect(props).toMatchObject({ author: { displayName: 'What is', handle: 'what_is' }, text: 'hello' });
+    });
+
+    it('reads arrays of objects for the gallery and the chart', () => {
+        expect(
+            propsOf('root = Box([c])\nc = ImageGallery([{url: "https://a.test/1.jpg", alt: "Nigiri"}], "Sushi")'),
+        ).toMatchObject({ images: [{ url: 'https://a.test/1.jpg', alt: 'Nigiri' }], title: 'Sushi' });
+        expect(
+            propsOf('root = Box([c])\nc = DataChart("bar", ["A", "B"], [{name: "TVL", values: [1, 2]}], null, "$")'),
+        ).toMatchObject({ kind: 'bar', labels: ['A', 'B'], series: [{ name: 'TVL', values: [1, 2] }], unit: '$' });
     });
 
     it('drops a card that misses a required argument, and keeps its siblings', () => {
@@ -89,6 +98,8 @@ describe('OpenUI card argument order', () => {
             ],
             SocialChannel: ['source', 'id', 'name', 'image', 'description', 'followerCount'],
             SandboxPreview: ['url', 'kind', 'title'],
+            ImageGallery: ['images', 'title'],
+            DataChart: ['kind', 'labels', 'series', 'title', 'unit'],
         });
     });
 });

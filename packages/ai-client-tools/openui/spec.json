@@ -2,15 +2,15 @@
     "root": "Box",
     "components": {
         "Box": {
-            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Stats | Card | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | Stats | KeyValue | Card | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "The root of every block. Stacks its children vertically; `align` places them on the horizontal axis."
         },
         "Row": {
-            "signature": "Row(children: (Title | Text | Caption | Badge | Progress | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Stats | Card | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Row(children: (Title | Text | Caption | Badge | Progress | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | Stats | Card | Col)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values, or 2 cards: a third card does not fit on the line."
         },
         "Col": {
-            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | Stats)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | Stats | KeyValue)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Stacks its children vertically inside a Row: one column of a side-by-side comparison."
         },
         "Title": {
@@ -26,7 +26,7 @@
             "description": "One small secondary line under a Title or Text: the breakdown, unit or qualifier. Plain text."
         },
         "Card": {
-            "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Stats)[])",
+            "signature": "Card(children: (Title | Text | Caption | Badge | Progress | Stats | KeyValue)[])",
             "description": "A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things."
         },
         "Stats": {
@@ -36,6 +36,14 @@
         "Stat": {
             "signature": "Stat(label: string, value: string, change?: string, trend?: \"up\" | \"down\" | \"neutral\")",
             "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `change` is another quantity than the value, such as \"+2.8% 24h\" under a price: never the value again, never the word up or down. `trend` colours the change: up is green, down is red."
+        },
+        "KeyValue": {
+            "signature": "KeyValue(items: KeyValueItem[])",
+            "description": "A vertical list of labelled facts about one thing: contract address, launch date, holders, audit status. Use it for 4 to 12 details; for 2 to 4 headline numbers use Stats."
+        },
+        "KeyValueItem": {
+            "signature": "KeyValueItem(label: string, value: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
+            "description": "One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care."
         },
         "Badge": {
             "signature": "Badge(label: string, color?: \"neutral\" | \"success\" | \"danger\" | \"warning\")",
@@ -92,6 +100,14 @@
         "SandboxPreview": {
             "signature": "SandboxPreview(url: string, kind: \"html\" | \"pdf\" | \"markdown\" | \"external\", title?: string)",
             "description": "Preview card for a page or file published from the sandbox."
+        },
+        "ImageGallery": {
+            "signature": "ImageGallery(images: {url: string, alt: string, source?: string}[], title?: string)",
+            "description": "Grid of one to eight captioned photos from image search: what something looks like."
+        },
+        "DataChart": {
+            "signature": "DataChart(kind: \"bar\" | \"line\", labels: string[], series: {name: string, values: number[]}[], title?: string, unit?: string)",
+            "description": "Bar or line chart of numbers copied from a tool result: compare categories or show a trend."
         }
     },
     "componentGroups": [
@@ -107,6 +123,8 @@
                 "Card",
                 "Stats",
                 "Stat",
+                "KeyValue",
+                "KeyValueItem",
                 "Badge",
                 "Progress"
             ]
@@ -125,7 +143,9 @@
                 "SocialPost",
                 "SocialProfile",
                 "SocialChannel",
-                "SandboxPreview"
+                "SandboxPreview",
+                "ImageGallery",
+                "DataChart"
             ],
             "notes": [
                 "Pass only the arguments listed, each copied from a tool result."
@@ -162,6 +182,12 @@
             },
             "Stat": {
                 "$ref": "#/$defs/Stat"
+            },
+            "KeyValue": {
+                "$ref": "#/$defs/KeyValue"
+            },
+            "KeyValueItem": {
+                "$ref": "#/$defs/KeyValueItem"
             },
             "Badge": {
                 "$ref": "#/$defs/Badge"
@@ -204,6 +230,12 @@
             },
             "SandboxPreview": {
                 "$ref": "#/$defs/SandboxPreview"
+            },
+            "ImageGallery": {
+                "$ref": "#/$defs/ImageGallery"
+            },
+            "DataChart": {
+                "$ref": "#/$defs/DataChart"
             }
         },
         "required": [
@@ -216,6 +248,8 @@
             "Card",
             "Stats",
             "Stat",
+            "KeyValue",
+            "KeyValueItem",
             "Badge",
             "Progress",
             "TokenCard",
@@ -229,7 +263,9 @@
             "SocialPost",
             "SocialProfile",
             "SocialChannel",
-            "SandboxPreview"
+            "SandboxPreview",
+            "ImageGallery",
+            "DataChart"
         ],
         "additionalProperties": false,
         "$defs": {
@@ -292,7 +328,16 @@
                                     "$ref": "#/$defs/SandboxPreview"
                                 },
                                 {
+                                    "$ref": "#/$defs/ImageGallery"
+                                },
+                                {
+                                    "$ref": "#/$defs/DataChart"
+                                },
+                                {
                                     "$ref": "#/$defs/Stats"
+                                },
+                                {
+                                    "$ref": "#/$defs/KeyValue"
                                 },
                                 {
                                     "$ref": "#/$defs/Card"
@@ -805,6 +850,94 @@
                 "additionalProperties": false,
                 "description": "Preview card for a page or file published from the sandbox."
             },
+            "ImageGallery": {
+                "type": "object",
+                "properties": {
+                    "images": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "url": {
+                                    "type": "string"
+                                },
+                                "alt": {
+                                    "type": "string"
+                                },
+                                "source": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "url",
+                                "alt"
+                            ],
+                            "additionalProperties": false
+                        }
+                    },
+                    "title": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "images"
+                ],
+                "additionalProperties": false,
+                "description": "Grid of one to eight captioned photos from image search: what something looks like."
+            },
+            "DataChart": {
+                "type": "object",
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "bar",
+                            "line"
+                        ]
+                    },
+                    "labels": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "series": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "values": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "number"
+                                    }
+                                }
+                            },
+                            "required": [
+                                "name",
+                                "values"
+                            ],
+                            "additionalProperties": false
+                        }
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "unit": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "kind",
+                    "labels",
+                    "series"
+                ],
+                "additionalProperties": false,
+                "description": "Bar or line chart of numbers copied from a tool result: compare categories or show a trend."
+            },
             "Stats": {
                 "type": "object",
                 "properties": {
@@ -849,6 +982,48 @@
                 "additionalProperties": false,
                 "description": "One labelled figure inside Stats: a short label, its value, and optionally how it changed. `change` is another quantity than the value, such as \"+2.8% 24h\" under a price: never the value again, never the word up or down. `trend` colours the change: up is green, down is red."
             },
+            "KeyValue": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/KeyValueItem"
+                        }
+                    }
+                },
+                "required": [
+                    "items"
+                ],
+                "additionalProperties": false,
+                "description": "A vertical list of labelled facts about one thing: contract address, launch date, holders, audit status. Use it for 4 to 12 details; for 2 to 4 headline numbers use Stats."
+            },
+            "KeyValueItem": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string"
+                    },
+                    "value": {
+                        "type": "string"
+                    },
+                    "color": {
+                        "type": "string",
+                        "enum": [
+                            "neutral",
+                            "success",
+                            "danger",
+                            "warning"
+                        ]
+                    }
+                },
+                "required": [
+                    "label",
+                    "value"
+                ],
+                "additionalProperties": false,
+                "description": "One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care."
+            },
             "Card": {
                 "type": "object",
                 "properties": {
@@ -873,6 +1048,9 @@
                                 },
                                 {
                                     "$ref": "#/$defs/Stats"
+                                },
+                                {
+                                    "$ref": "#/$defs/KeyValue"
                                 }
                             ]
                         }
@@ -941,6 +1119,12 @@
                                 },
                                 {
                                     "$ref": "#/$defs/SandboxPreview"
+                                },
+                                {
+                                    "$ref": "#/$defs/ImageGallery"
+                                },
+                                {
+                                    "$ref": "#/$defs/DataChart"
                                 },
                                 {
                                     "$ref": "#/$defs/Stats"
@@ -1028,7 +1212,16 @@
                                     "$ref": "#/$defs/SandboxPreview"
                                 },
                                 {
+                                    "$ref": "#/$defs/ImageGallery"
+                                },
+                                {
+                                    "$ref": "#/$defs/DataChart"
+                                },
+                                {
                                     "$ref": "#/$defs/Stats"
+                                },
+                                {
+                                    "$ref": "#/$defs/KeyValue"
                                 }
                             ]
                         }

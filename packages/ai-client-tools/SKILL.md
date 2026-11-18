@@ -32,6 +32,8 @@ After `@dimensiondev/ai-client-tools` is installed, each public tool is one JSON
 | `schemas/social-profile.json`    | `@firefly/social-profile`    | `social_profile_lookup`     |
 | `schemas/social-channel.json`    | `@firefly/social-channel`    | `channel_lookup`            |
 | `schemas/perps-card.json`        | `@firefly/perps-card`        | `perps_markets_lookup`      |
+| `schemas/image-gallery.json`     | `@firefly/image-gallery`     | `image_search`              |
+| `schemas/data-chart.json`        | `@firefly/data-chart`        | the data tool you charted   |
 
 ```ts
 import priceChart from '@dimensiondev/ai-client-tools/schemas/price-chart.json';
@@ -46,6 +48,8 @@ import socialPost from '@dimensiondev/ai-client-tools/schemas/social-post.json';
 import socialProfile from '@dimensiondev/ai-client-tools/schemas/social-profile.json';
 import socialChannel from '@dimensiondev/ai-client-tools/schemas/social-channel.json';
 import perpsCard from '@dimensiondev/ai-client-tools/schemas/perps-card.json';
+import imageGallery from '@dimensiondev/ai-client-tools/schemas/image-gallery.json';
+import dataChart from '@dimensiondev/ai-client-tools/schemas/data-chart.json';
 ```
 
 Envelope format: `schemas/meta.schema.json`. When listing tools, skip `package.json` and `meta.schema.json`.
@@ -288,6 +292,34 @@ This cast started the thread.
 <!-- firefly-ui
 ```@firefly/social-post
 {"source":"farcaster","id":"0x6a1b2c3d","author":{"displayName":"Vitalik Buterin","handle":"vitalik.eth"},"text":"Rollups are the scaling path.","ref":"<social_post_lookup toolCallId>"}
+```
+-->
+````
+
+### `@firefly/image-gallery`
+
+A grid of one to eight photos with a short caption under each. Use it when the answer is about what something looks like: dishes, animals, places, products. Call `image_search` first and copy `url`, `alt` and `source` from its results; never write an image URL it did not return. Each image opens its `source` page when clicked.
+
+````markdown
+These are the most common kinds of sushi.
+
+<!-- firefly-ui
+```@firefly/image-gallery
+{"images":[{"url":"https://upload.wikimedia.org/.../nigiri.jpg","alt":"Nigiri","source":"https://commons.wikimedia.org/wiki/File:Nigiri.jpg"}],"ref":"<image_search toolCallId>"}
+```
+-->
+````
+
+### `@firefly/data-chart`
+
+A bar chart (compare a handful of categories) or a line chart (values over time), with up to four series that share a unit. The payload carries the numbers, so every value must be copied from a tool result in this turn; never estimate, interpolate or round. `labels` and each series' `values` have the same length. For a single token's price use `@firefly/price-chart`.
+
+````markdown
+Ethereum still holds most of the TVL.
+
+<!-- firefly-ui
+```@firefly/data-chart
+{"kind":"bar","labels":["Ethereum","Solana","Base"],"series":[{"name":"TVL","values":[62.1,9.4,4.2]}],"unit":"B","title":"TVL by chain","ref":"<defillama_request toolCallId>"}
 ```
 -->
 ````

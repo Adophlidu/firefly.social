@@ -11,7 +11,8 @@ import { createLibrary, defineComponent } from '#/openui/reactLang.js';
 /**
  * What the model may compose inside an OpenUI block: layout nodes and the
  * domain cards. Layout names and props follow ChatKit widgets (`Box`, `Row`,
- * `Col`, `Title`, `Text`, `Caption`, `Card`, `Badge`) so the vocabulary is a published one.
+ * `Col`, `Title`, `Text`, `Caption`, `Card`, `Badge`) so the vocabulary is a published one;
+ * `KeyValue` is ours, for the detail lists ChatKit leaves to a table.
  * Arguments are positional in OpenUI Lang: the order of the keys in each
  * `props` object is the wire order, so append new props at the end and never
  * reorder.
@@ -240,6 +241,50 @@ const Stats = defineComponent({
     ),
 });
 
+const VALUE_COLOR: Record<string, string> = {
+    neutral: 'text-main',
+    success: 'text-success',
+    danger: 'text-danger',
+    warning: 'text-warn',
+};
+
+const KeyValueItem = defineComponent({
+    name: 'KeyValueItem',
+    description:
+        'One row of a KeyValue list: a short label and its value, both plain text. `color` tints the value when it is a verdict: success is good, danger is bad, warning needs care.',
+    props: z.object({
+        label: z.string(),
+        value: z.string(),
+        color: TONE.optional(),
+    }),
+    component: ({ props }) => (
+        <div className="border-line flex min-w-0 items-baseline justify-between gap-4 border-b py-2 text-sm leading-5 last:border-b-0">
+            <dt className="text-second shrink-0">{props.label}</dt>
+            {/* A contract address has no break point of its own. */}
+            <dd
+                className={cn(
+                    'min-w-0 break-all text-end font-medium tabular-nums',
+                    lookup(VALUE_COLOR, props.color, 'neutral'),
+                )}
+            >
+                {props.value}
+            </dd>
+        </div>
+    ),
+});
+
+const KeyValue = defineComponent({
+    name: 'KeyValue',
+    description:
+        'A vertical list of labelled facts about one thing: contract address, launch date, holders, audit status. Use it for 4 to 12 details; for 2 to 4 headline numbers use Stats.',
+    props: z.object({
+        items: z.array(KeyValueItem.ref),
+    }),
+    component: ({ props, renderNode }) => (
+        <dl className="m-0 flex w-full min-w-0 flex-col">{renderNode(props.items)}</dl>
+    ),
+});
+
 /**
  * The `children` unions below stop a Row inside a Row, but only for inline
  * arguments: through references a program can nest containers as deep as it
@@ -270,7 +315,7 @@ const Card = defineComponent({
     description:
         'A bordered surface that groups a few layout nodes into one unit: a title, a line of Stats, a Badge. Holds layout nodes only, never an entity card. Put two in a Row to compare two things.',
     props: z.object({
-        children: z.array(z.union([...textRefs, Stats.ref])),
+        children: z.array(z.union([...textRefs, Stats.ref, KeyValue.ref])),
     }),
     component: ({ props, renderNode }) => (
         // `data-openui-card`: a Row gives it a card's minimum width, not a number's.
@@ -287,7 +332,7 @@ const Col = defineComponent({
     name: 'Col',
     description: 'Stacks its children vertically inside a Row: one column of a side-by-side comparison.',
     props: z.object({
-        children: z.array(z.union([...leafRefs, Stats.ref])),
+        children: z.array(z.union([...leafRefs, Stats.ref, KeyValue.ref])),
         align: ALIGN.optional(),
     }),
     component: ({ props, renderNode }) => (
@@ -330,7 +375,7 @@ const Box = defineComponent({
     name: 'Box',
     description: 'The root of every block. Stacks its children vertically; `align` places them on the horizontal axis.',
     props: z.object({
-        children: z.array(z.union([...leafRefs, Stats.ref, Card.ref, Row.ref, Col.ref])),
+        children: z.array(z.union([...leafRefs, Stats.ref, KeyValue.ref, Card.ref, Row.ref, Col.ref])),
         align: ALIGN.optional(),
     }),
     component: ({ props, renderNode }) => (
@@ -345,11 +390,40 @@ const Box = defineComponent({
 export const fireflyOpenUiLibrary = createLibrary({
     id: 'firefly-chat',
     root: 'Box',
-    components: [Box, Row, Col, Title, Text, Caption, Card, Stats, Stat, Badge, Progress, ...openUiCards],
+    components: [
+        Box,
+        Row,
+        Col,
+        Title,
+        Text,
+        Caption,
+        Card,
+        Stats,
+        Stat,
+        KeyValue,
+        KeyValueItem,
+        Badge,
+        Progress,
+        ...openUiCards,
+    ],
     componentGroups: [
         {
             name: 'Layout',
-            components: ['Box', 'Row', 'Col', 'Title', 'Text', 'Caption', 'Card', 'Stats', 'Stat', 'Badge', 'Progress'],
+            components: [
+                'Box',
+                'Row',
+                'Col',
+                'Title',
+                'Text',
+                'Caption',
+                'Card',
+                'Stats',
+                'Stat',
+                'KeyValue',
+                'KeyValueItem',
+                'Badge',
+                'Progress',
+            ],
         },
         {
             name: 'Cards',

@@ -1,0 +1,81 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/data-chart",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": [
+        "crypto_price_history",
+        "defillama_request",
+        "market_data",
+        "rootdata_top_projects",
+        "polymarket_traders",
+        "perps_markets"
+    ],
+    "description": "Render a bar or line chart inline in the reply, after the sentence it supports. Use bar to compare a handful of things (TVL by chain, volume by exchange) and line for one or more values over time (monthly fees, weekly active users). This is a client UI tool — do not call it as a server function. Every number must be copied from a tool result in this turn: never estimate, interpolate or round a series you did not receive. For a single token's price over time use @firefly/price-chart instead.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/data-chart/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "labels", "series"],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "kind": {
+                "type": "string",
+                "enum": ["bar", "line"],
+                "description": "bar compares categories; line shows change over time."
+            },
+            "labels": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 24,
+                "items": { "type": "string", "minLength": 1, "maxLength": 24 },
+                "description": "X-axis labels: the categories (bar) or the points in time (line), in display order."
+            },
+            "series": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name", "values"],
+                    "properties": {
+                        "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 32,
+                            "description": "Legend name of the series."
+                        },
+                        "values": {
+                            "type": "array",
+                            "items": { "type": "number" },
+                            "description": "One number per label, in the same order. A series with a different count is not drawn."
+                        }
+                    }
+                },
+                "description": "One to four series. Use several only when they share a unit."
+            },
+            "ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "toolCallId the numbers came from."
+            },
+            "title": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "Optional heading over the chart."
+            },
+            "unit": {
+                "type": "string",
+                "maxLength": 8,
+                "description": "Unit of the values: \"$\" is written before a number, anything else (\"%\", \"ETH\", \"B\") after it."
+            }
+        }
+    }
+}

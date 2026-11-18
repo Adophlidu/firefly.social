@@ -748,13 +748,7 @@ export function formatMarketDelta(value: number, locale?: string): string {
 }
 
 /** Categorical colors for overlaid and stacked series; the first follows the theme's highlight. */
-const MARKET_SERIES_COLORS = [
-    'rgb(var(--color-highlight))',
-    '#2f80ed',
-    '#00a39a',
-    '#f2994a',
-    '#d45fa0',
-] as const;
+const MARKET_SERIES_COLORS = ['rgb(var(--color-highlight))', '#2f80ed', '#00a39a', '#f2994a', '#d45fa0'] as const;
 
 const MARKET_OTHERS_COLOR = 'var(--color-third)';
 

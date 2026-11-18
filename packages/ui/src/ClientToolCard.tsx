@@ -2,6 +2,8 @@
 
 import { ArticleClientCard } from '@dimensiondev/ui/ArticleClientCard';
 import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
+import { DataChartCard } from '@dimensiondev/ui/DataChartCard';
+import { ImageGalleryCard } from '@dimensiondev/ui/ImageGalleryCard';
 import { PerpsCard } from '@dimensiondev/ui/PerpsCard';
 import { PredictionEventCard } from '@dimensiondev/ui/PredictionEventCard';
 import { PredictionTraderCard } from '@dimensiondev/ui/PredictionTraderCard';
@@ -16,6 +18,8 @@ import { useLingui } from '@lingui/react/macro';
 import { createContext, memo, type ReactNode, useContext } from 'react';
 
 import { parseArticleCardPayload } from '#/articleCardData.js';
+import { parseDataChartPayload } from '#/dataChartData.js';
+import { parseImageGalleryPayload } from '#/imageGalleryData.js';
 import { parsePerpsCardPayload } from '#/perpsCardData.js';
 import { parsePredictionEventPayload } from '#/predictionEventData.js';
 import { parsePredictionTraderPayload } from '#/predictionTraderData.js';
@@ -136,6 +140,18 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload, comp
         const data = parseChannelCardPayload(payload);
         if (!data) return null;
         return <ChannelClientCard data={data} compact={compact} />;
+    }
+
+    if (name === '@firefly/image-gallery') {
+        const data = parseImageGalleryPayload(payload);
+        if (!data) return null;
+        return <ImageGalleryCard data={data} />;
+    }
+
+    if (name === '@firefly/data-chart') {
+        const data = parseDataChartPayload(payload);
+        if (!data) return null;
+        return <DataChartCard data={data} />;
     }
 
     return (
