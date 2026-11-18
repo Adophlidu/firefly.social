@@ -1,5 +1,6 @@
 'use client';
 
+import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { CardIcon } from '@dimensiondev/icons/CardIcon';
 import { PerpetualsIcon } from '@dimensiondev/icons/PerpetualsIcon';
 import { PredictionsIcon } from '@dimensiondev/icons/PredictionsIcon';
@@ -157,8 +158,15 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
                     loading={loading}
                     onClick={open('/perps')}
                 />
-                {/* Cards has no portfolio bucket yet (FW-8362: placeholder). */}
-                <ModuleCard icon={CardIcon} iconClassName="bg-[#f0458f]" title={<Trans>Cards</Trans>} loading={false} />
+                {/* Cards has no portfolio bucket yet (FW-8362), so it stays out of production. */}
+                {IS_PRODUCTION ? null : (
+                    <ModuleCard
+                        icon={CardIcon}
+                        iconClassName="bg-[#f0458f]"
+                        title={<Trans>Cards</Trans>}
+                        loading={false}
+                    />
+                )}
             </div>
         </div>
     );

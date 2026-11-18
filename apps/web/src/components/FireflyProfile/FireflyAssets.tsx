@@ -1,5 +1,6 @@
 'use client';
 
+import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
@@ -43,7 +44,8 @@ export const FireflyAssets = memo(function FireflyAssets() {
                     { value: 'stocks', label: <Trans>Stocks</Trans> },
                     { value: 'predictions', label: <Trans>Predictions</Trans> },
                     { value: 'perps', label: <Trans>Perps</Trans> },
-                    { value: 'collections', label: <Trans>Collections</Trans> },
+                    // Collections has no data yet (FW-8362), so it stays out of production.
+                    ...(IS_PRODUCTION ? [] : [{ value: 'collections' as const, label: <Trans>Collections</Trans> }]),
                 ]}
             />
             <AssetsContent filter={filter} />
