@@ -2073,6 +2073,9 @@ msgstr "Win rate"
 msgid "Save File"
 msgstr "Save File"
 
+msgid "No more trades"
+msgstr "No more trades"
+
 msgid "Failed to update profile."
 msgstr "Failed to update profile."
 

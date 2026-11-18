@@ -2063,6 +2063,9 @@ msgstr "勝率"
 msgid "Save File"
 msgstr "儲存檔案"
 
+msgid "No more trades"
+msgstr "沒有更多交易"
+
 msgid "Failed to update profile."
 msgstr "更新個人檔案失敗。"
 

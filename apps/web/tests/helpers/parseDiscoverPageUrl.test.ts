@@ -7,6 +7,7 @@ describe('parseDiscoverPageUrl', () => {
     test.each([
         { pathname: '/posts', source: Source.Posts },
         { pathname: '/activities', source: Source.Activities },
+        { pathname: '/trades', source: Source.Transactions },
         { pathname: '/predictions', source: Source.Prediction },
         { pathname: '/prediction', source: Source.Prediction },
     ])('resolves $pathname to $source', ({ pathname, source }) => {

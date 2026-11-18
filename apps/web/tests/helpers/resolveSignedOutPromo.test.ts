@@ -6,6 +6,7 @@ describe('resolveSignedOutPromo', () => {
     it.each([
         ['/posts', 'discover', true, true],
         ['/activities', 'discover', true, true],
+        ['/trades', 'discover', true, true],
         ['/predictions', 'discover', true, true],
         ['/predictions/leaderboard', 'predictions', true, false],
         ['/explore/channels/farcaster', 'explore', true, true],

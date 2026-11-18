@@ -18,6 +18,7 @@ vi.mock('#/components/ErrorHandler.js', () => ({ ErrorHandler: errorHandler }));
 import ActivitiesError from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/activities/error.js';
 import PostsError from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/posts/error.js';
 import PredictionError from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/predictions/error.js';
+import TradesError from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/trades/error.js';
 
 interface ErrorProps {
     error: Error;
@@ -28,6 +29,7 @@ const routes: Array<[string, ComponentType<ErrorProps>]> = [
     ['/posts', PostsError],
     ['/activities', ActivitiesError],
     ['/predictions', PredictionError],
+    ['/trades', TradesError],
 ];
 
 describe('public Home feed route errors', () => {

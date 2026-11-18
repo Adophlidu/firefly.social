@@ -2063,6 +2063,9 @@ msgstr "승률"
 msgid "Save File"
 msgstr "파일 저장"
 
+msgid "No more trades"
+msgstr "더 이상 거래가 없습니다"
+
 msgid "Failed to update profile."
 msgstr "프로필 업데이트에 실패했습니다."
 

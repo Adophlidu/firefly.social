@@ -45,6 +45,7 @@ const RULES: Rule[] = [
     { route: '/post/:source/:id', page: 'post' },
     { route: '/posts', page: 'discover', key: 'discover', loginCard: true, banner: true },
     { route: '/activities', page: 'discover', key: 'discover', loginCard: true, banner: true },
+    { route: '/trades', page: 'discover', key: 'discover', loginCard: true, banner: true },
     { route: '/predictions', exact: true, page: 'discover', key: 'discover', loginCard: true, banner: true },
     { route: '/predictions', page: 'predictions', loginCard: true },
     { route: '/explore', page: 'explore', loginCard: true, banner: true },

@@ -28,12 +28,15 @@ interface TradesTypeFilterProps {
     networkType?: NetworkType;
     /** telemetry page_source; 'home' for Following, 'profile' for the profile trades filter. */
     pageSource?: 'home' | 'profile';
+    /** Leaves the chain section out, for a feed whose endpoint cannot filter by chain. */
+    hideChainFilter?: boolean;
 }
 
 export const TradesTypeFilter = memo<TradesTypeFilterProps>(function TradesTypeFilter({
     namespace,
     networkType,
     pageSource = 'profile',
+    hideChainFilter = false,
 }) {
     const { selectedTypes, setTypes } = useTradesTypeFilterStore(namespace);
     const { selectedChainId, validChains, setSelectedChainId } = useTransactionsStateStore(networkType);
@@ -61,13 +64,15 @@ export const TradesTypeFilter = memo<TradesTypeFilterProps>(function TradesTypeF
                 transition
             >
                 <div className="flex flex-col gap-4 p-4">
-                    <ChainFilterSection
-                        selectedChainId={selectedChainId}
-                        validChains={validChains}
-                        onChainChange={setSelectedChainId}
-                        disableChainChange={chainDisabled}
-                        pageSource={pageSource}
-                    />
+                    {hideChainFilter ? null : (
+                        <ChainFilterSection
+                            selectedChainId={selectedChainId}
+                            validChains={validChains}
+                            onChainChange={setSelectedChainId}
+                            disableChainChange={chainDisabled}
+                            pageSource={pageSource}
+                        />
+                    )}
 
                     <TypeFilter
                         multiple

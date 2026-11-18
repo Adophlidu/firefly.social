@@ -7,6 +7,7 @@ import { createSelectors } from '#/helpers/createSelector.js';
 export enum TradesFilterNamespace {
     Profile = 'profile',
     Following = 'following',
+    Discover = 'discover',
 }
 
 /**
@@ -26,6 +27,7 @@ const useStateStore = create<FilterState, [['zustand/persist', unknown], ['zusta
             types: {
                 [TradesFilterNamespace.Profile]: [],
                 [TradesFilterNamespace.Following]: [],
+                [TradesFilterNamespace.Discover]: [],
             },
             setTypes: (namespace, types) =>
                 set((state) => {

@@ -19,7 +19,6 @@ import styles from '#/components/HomeTab/HomeTabs.module.css';
 import { IntentPrefetchLink, NoPrefetchLink } from '#/components/HomeTab/IntentPrefetchLink.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { SourceTabs } from '#/components/SourceTabs/index.js';
-import { ChainFilter } from '#/components/Swap/ChainFilter.js';
 import { TradesTypeFilter } from '#/components/Transactions/TradesTypeFilter.js';
 import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
@@ -34,7 +33,7 @@ import { TradesFilterNamespace } from '#/store/useTradesTypeFilterStore.js';
 import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
 
 const types = {
-    [HomeTab.Discover]: [Source.Posts, Source.Prediction, Source.Activities],
+    [HomeTab.Discover]: [Source.Posts, Source.Transactions, Source.Prediction, Source.Activities],
     [HomeTab.Following]: [Source.Posts, Source.Transactions, Source.Prediction, Source.Activities],
 };
 const tabLabels = {
@@ -297,7 +296,12 @@ export function HomeTabs({
                                 isFollowingTab ? (
                                     <TradesTypeFilter namespace={TradesFilterNamespace.Following} pageSource="home" />
                                 ) : (
-                                    <ChainFilter networkType={NetworkType.Ethereum} />
+                                    // The discover endpoints cannot filter by chain yet (FW-8418).
+                                    <TradesTypeFilter
+                                        namespace={TradesFilterNamespace.Discover}
+                                        pageSource="home"
+                                        hideChainFilter
+                                    />
                                 )
                             ) : source === Source.Activities ? (
                                 <Suspense fallback={<div className="size-10" aria-hidden />}>

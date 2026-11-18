@@ -9,6 +9,7 @@ import { HomeTabs } from '#/components/HomeTab/index.js';
 
 const SOURCE_LABEL: Partial<Record<Source, string>> = {
     [Source.Posts]: 'Posts',
+    [Source.Transactions]: 'Trades',
     [Source.Prediction]: 'Predictions',
     [Source.Activities]: 'Activities',
 };
@@ -29,7 +30,6 @@ vi.mock('#/components/HomeTab/IntentPrefetchLink.js', () => ({
     IntentPrefetchLink: ({ children, ...rest }: { children?: ReactNode }) => createElement('a', rest, children),
     NoPrefetchLink: ({ children, ...rest }: { children?: ReactNode }) => createElement('a', rest, children),
 }));
-vi.mock('#/components/Swap/ChainFilter.js', () => ({ ChainFilter: () => null }));
 vi.mock('#/components/Transactions/TradesTypeFilter.js', () => ({ TradesTypeFilter: () => null }));
 
 vi.mock('#/components/Link.js', () => ({
@@ -84,45 +84,51 @@ describe('HomeTabs', () => {
     test.each([
         {
             expectedSource: Source.Posts,
-            expectedSourceCount: '3',
+            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/posts',
         },
         {
             expectedSource: Source.Posts,
-            expectedSourceCount: '3',
+            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/zh-Hans/posts',
         },
         {
             expectedSource: Source.Prediction,
-            expectedSourceCount: '3',
+            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/predictions',
         },
         {
             expectedSource: Source.Prediction,
-            expectedSourceCount: '3',
+            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/prediction',
         },
         {
             expectedSource: Source.Prediction,
-            expectedSourceCount: '3',
+            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/zh-Hans/predictions',
         },
         {
             expectedSource: Source.Activities,
-            expectedSourceCount: '3',
+            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/activities',
         },
         {
             expectedSource: Source.Activities,
-            expectedSourceCount: '3',
+            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/zh-Hant/activities',
+        },
+        {
+            expectedSource: Source.Transactions,
+            expectedSourceCount: '4',
+            expectedTab: 'For you',
+            pathname: '/trades',
         },
         {
             expectedSource: Source.Posts,

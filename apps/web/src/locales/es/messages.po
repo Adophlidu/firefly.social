@@ -2074,6 +2074,9 @@ msgstr "Tasa de acierto"
 msgid "Save File"
 msgstr "Guardar archivo"
 
+msgid "No more trades"
+msgstr "No hay más operaciones"
+
 msgid "Failed to update profile."
 msgstr "No se pudo actualizar el perfil."
 
