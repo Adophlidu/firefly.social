@@ -33,7 +33,15 @@ function createDefaultToken(pair: DefaultSwapTokenPair, side: 'first' | 'second'
 }
 
 function resolveToken(chainId: number, address: string | undefined, defaultSide: 'first' | 'second') {
-    if (address) return { address, chainId };
+    if (address) {
+        // Deep links may record the native token as its wrapped form (e.g. OKX reports SOL as So1111...12);
+        // map any native-family address onto the chain's canonical native token so balances match.
+        if (isNativeTokenAddress(address)) {
+            const nativeAddress = getDefaultSwapToken(chainId)?.first.contractAddress;
+            if (nativeAddress) return { address: nativeAddress, chainId };
+        }
+        return { address, chainId };
+    }
     const defaults = getDefaultSwapToken(chainId);
     if (!defaults) return null;
     const token = createDefaultToken(defaults, defaultSide);

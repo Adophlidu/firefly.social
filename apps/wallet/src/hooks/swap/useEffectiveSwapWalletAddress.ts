@@ -42,22 +42,14 @@ export function useEffectiveSwapWalletAddress(side: 'pay' | 'receive', chainId: 
             return evmAddress ?? solanaAddress ?? null;
         }
 
-        // External mode: prefer external wallet matching chain > any external > embedded
+        // External mode: external wallet of the matching chain type, then the embedded wallet of that type.
+        // Never fall back to the other chain type: a wrong-type address returns no balances (FW-8415).
         const isCurrentSolanaChain = chainId && isSolanaChain(chainId);
 
-        if (isCurrentSolanaChain && externalSolanaAddress) {
-            return externalSolanaAddress;
-        }
-        if (externalEvmAddress) {
-            return externalEvmAddress;
-        }
-        if (externalSolanaAddress) {
-            return externalSolanaAddress;
-        }
         if (isCurrentSolanaChain) {
-            return solanaAddress;
+            return externalSolanaAddress ?? solanaAddress ?? null;
         }
-        return evmAddress ?? solanaAddress ?? null;
+        return externalEvmAddress ?? evmAddress ?? null;
     }, [
         side,
         selectedPayWallet,

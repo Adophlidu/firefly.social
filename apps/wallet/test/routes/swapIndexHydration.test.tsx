@@ -157,6 +157,21 @@ describe('swap URL pair hydration', () => {
         expect(testStore.get(copyTradeContextAtom)).toEqual({ hash: '0xsource', owner: '0xowner' });
     });
 
+    it('canonicalizes a wrapped-SOL pay address to the native sentinel on hydration', async () => {
+        mocks.search = {
+            chain: '501',
+            from: 'So11111111111111111111111111111111111111112',
+            to: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+        };
+
+        await renderPage();
+
+        expect(testStore.get(fromAddressAtom)).toBe('11111111111111111111111111111111');
+        expect(testStore.get(fromChainIdAtom)).toBe(501);
+        expect(testStore.get(toAddressAtom)).toBe('EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v');
+        expect(mocks.navigate).toHaveBeenCalledWith({ to: '/swap', search: {}, replace: true });
+    });
+
     it('invalidates swap balance queries when deep-link params are present', async () => {
         await renderPage();
 

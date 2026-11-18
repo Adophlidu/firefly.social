@@ -243,7 +243,8 @@ function isSuccessfulResponseCode(code: number | string | undefined): boolean {
     return code === 0 || code === '0';
 }
 
-function toRwaBackendChainId(chainId: number): number {
+// Firefly DB rows key Solana as 101 (solana.id), not the OKX-facing 501 the swap UI uses.
+function toBackendDbChainId(chainId: number): number {
     return isSolanaChain(chainId) ? 101 : chainId;
 }
 
@@ -418,7 +419,7 @@ export class SwapEndpoint extends Fetch {
         const url = urlcat('/v1/token/rwa', {
             page: params.page ?? 1,
             size: params.size ?? 20,
-            chain_id: params.chainId === undefined ? undefined : toRwaBackendChainId(params.chainId),
+            chain_id: params.chainId === undefined ? undefined : toBackendDbChainId(params.chainId),
         });
         const result = await this.get<SwapApiResponse<RawRwaTokenList>>(url);
         if (!result.ok || result.data.code !== 0) {
@@ -438,7 +439,7 @@ export class SwapEndpoint extends Fetch {
             query: params.query,
             page: params.page ?? 1,
             size: params.size ?? 20,
-            chain_id: params.chainId === undefined ? undefined : toRwaBackendChainId(params.chainId),
+            chain_id: params.chainId === undefined ? undefined : toBackendDbChainId(params.chainId),
         });
         const result = await this.get<SwapApiResponse<RawRwaTokenList>>(url);
         if (!result.ok || result.data.code !== 0) {
@@ -455,7 +456,7 @@ export class SwapEndpoint extends Fetch {
         options: { throwOnError?: boolean } = {},
     ): Promise<SwapToken[]> {
         const url = urlcat('/v1/token/rwa/tokens', {
-            chain_id: toRwaBackendChainId(params.chainId),
+            chain_id: toBackendDbChainId(params.chainId),
             address: params.address,
         });
         const result = await this.get<SwapApiResponse<RawRwaTokenList>>(url);
@@ -524,7 +525,7 @@ export class SwapEndpoint extends Fetch {
     async getStockQuote(params: GetStockQuoteParams): Promise<StockQuote | null> {
         const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0, BigNumber.ROUND_DOWN);
         const url = urlcat('/swap/dex/stock/quote', {
-            chainId: toRwaBackendChainId(params.chainId),
+            chainId: toBackendDbChainId(params.chainId),
             amount: amountInSmallest,
             fromTokenAddress: params.fromTokenAddress,
             toTokenAddress: params.toTokenAddress,
@@ -545,7 +546,7 @@ export class SwapEndpoint extends Fetch {
 
     async getStockApproveTransaction(params: GetStockApproveTransactionParams): Promise<ApproveTransaction | null> {
         const url = urlcat('/swap/dex/stock/approve-transaction', {
-            chainId: toRwaBackendChainId(params.chainId),
+            chainId: toBackendDbChainId(params.chainId),
             tokenContractAddress: params.tokenContractAddress,
             approveAmount: params.approveAmount,
         });
@@ -563,7 +564,7 @@ export class SwapEndpoint extends Fetch {
     async createStockOrder(params: GetStockSwapParams): Promise<StockSwapResult | null> {
         const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0, BigNumber.ROUND_DOWN);
         const url = urlcat('/swap/dex/stock/swap', {
-            chainId: toRwaBackendChainId(params.chainId),
+            chainId: toBackendDbChainId(params.chainId),
             amount: amountInSmallest,
             fromTokenAddress: params.fromTokenAddress,
             toTokenAddress: params.toTokenAddress,
@@ -973,7 +974,7 @@ export class SwapEndpoint extends Fetch {
     // Upload swap transaction to backend for tx detail page
     async uploadSwap(params: UploadSwapParams): Promise<boolean> {
         const result = await this.post<SwapApiResponse<string>>('/v1/swap/upload', {
-            chain_id: params.chain_id,
+            chain_id: toBackendDbChainId(params.chain_id),
             hash: params.hash,
             is_bridge: params.is_bridge,
             is_copy: params.is_copy ?? false,
@@ -990,7 +991,7 @@ export class SwapEndpoint extends Fetch {
     // Fetch swap detail by hash (is_realtime=true forces API lookup)
     async getSwapDetail(params: GetSwapDetailParams): Promise<SwapDetail | null> {
         const result = await this.post<SwapApiResponse<SwapDetail[]>>('/v1/swap/detail', {
-            list: [{ chain_id: params.chain_id, hash: params.hash }],
+            list: [{ chain_id: toBackendDbChainId(params.chain_id), hash: params.hash }],
             is_realtime: true,
             is_bridge: params.is_bridge,
             ...(params.is_intent ? { is_intent: true } : {}),

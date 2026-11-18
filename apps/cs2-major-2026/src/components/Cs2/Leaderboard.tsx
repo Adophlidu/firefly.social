@@ -2,7 +2,7 @@
 
 import { cn } from '@dimensiondev/utils/cn';
 import { useTranslations } from 'next-intl';
-import { memo, useState } from 'react';
+import { memo, type ReactNode, useState } from 'react';
 
 import CrownBronze from '#/assets/crown-bronze.svg';
 import CrownGold from '#/assets/crown-gold.svg';
@@ -45,6 +45,11 @@ const PODIUM = [
 
 function initials(name: string, length: number) {
     return name.replace(/^0x/i, '').slice(0, length).toUpperCase() || '?';
+}
+
+/** Rich-text <strong> tag for next-intl messages; module scope keeps the element type stable. */
+function renderStrong(chunks: ReactNode) {
+    return <strong className="text-white">{chunks}</strong>;
 }
 
 function Avatar({ entry, className, letters }: { entry: LeaderboardEntry; className: string; letters: number }) {
@@ -251,7 +256,7 @@ export const Leaderboard = memo(function Leaderboard({ showMyBar, nickname }: Le
                         from,
                         to,
                         total: data?.totalCount ?? 0,
-                        strong: (chunks) => <strong className="text-white">{chunks}</strong>,
+                        strong: renderStrong,
                     })}
                 </p>
                 <Pagination page={page} totalPages={data?.totalPages ?? 1} onChange={setPage} />

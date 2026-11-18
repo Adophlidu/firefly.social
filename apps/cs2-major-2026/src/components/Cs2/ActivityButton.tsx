@@ -5,10 +5,10 @@ import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 
+import { openShareCompose } from '#/helpers/share.js';
 import { useActivityTask, useJoinActivity } from '#/hooks/useCampaign.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
 import { useLogin, useLoginState } from '#/hooks/useLogin.js';
-import { openShareCompose } from '#/helpers/share.js';
 import { captureJoinClick, captureShareClick } from '#/providers/telemetry/captureCs2Event.js';
 import { ensurePolymarketProxyAddress } from '#/services/polymarket/index.js';
 

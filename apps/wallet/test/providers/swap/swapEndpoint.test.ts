@@ -600,6 +600,21 @@ describe('SwapEndpoint stock data', () => {
         });
         expect(detail).toEqual(expect.objectContaining({ intent_status: 3, is_intent: true }));
     });
+
+    it('uploads and polls Solana swaps with the DB chain id 101 instead of the UI 501', async () => {
+        fetchMock
+            .mockResolvedValueOnce(jsonResponse({ code: 0, data: 'ok' }))
+            .mockResolvedValueOnce(jsonResponse({ code: 0, data: [{ chain_id: 101, hash: 'sol-hash' }] }));
+
+        await endpoint.uploadSwap({ chain_id: 501, hash: 'sol-hash', is_bridge: false, is_copy: true });
+        const detail = await endpoint.getSwapDetail({ chain_id: 501, hash: 'sol-hash', is_bridge: false });
+
+        expect(JSON.parse(getRequest(0).init.body as string)).toMatchObject({ chain_id: 101, is_copy: true });
+        expect(JSON.parse(getRequest(1).init.body as string)).toMatchObject({
+            list: [{ chain_id: 101, hash: 'sol-hash' }],
+        });
+        expect(detail).toEqual(expect.objectContaining({ chain_id: 101 }));
+    });
 });
 
 describe('SwapEndpoint slippage defaults', () => {
