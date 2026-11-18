@@ -14,7 +14,7 @@ export async function getSwapTimelineByAddress(
     indicator?: PageIndicator,
     size = 25,
 ) {
-    const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/user/timeline/swap');
+    const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/feed/user/swaps');
     const response = await fireflySessionHolder.fetch<SwapActivityTimeline>(url, {
         method: 'POST',
         body: JSON.stringify({
