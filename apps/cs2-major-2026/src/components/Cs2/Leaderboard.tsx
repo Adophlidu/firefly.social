@@ -43,6 +43,10 @@ const PODIUM = [
     },
 ];
 
+function renderStrong(chunks: ReactNode) {
+    return <strong className="text-white">{chunks}</strong>;
+}
+
 function initials(name: string, length: number) {
     return name.replace(/^0x/i, '').slice(0, length).toUpperCase() || '?';
 }
