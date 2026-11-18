@@ -79,7 +79,7 @@ export const DEFAULT_CHAT_PREFERENCES: Readonly<ChatPreferences> = Object.freeze
     enterToSend: true,
     replyNotifications: true,
     replyActivity: 'minimal',
-    responseFormat: 'markdown',
+    responseFormat: 'openui',
     interfaceFont: 'system',
     responseFont: 'system',
     transcriptTextSize: 'medium',
