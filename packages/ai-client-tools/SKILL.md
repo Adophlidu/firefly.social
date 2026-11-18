@@ -35,6 +35,7 @@ After `@dimensiondev/ai-client-tools` is installed, each public tool is one JSON
 | `schemas/image-gallery.json`     | `@firefly/image-gallery`     | `image_search`              |
 | `schemas/data-chart.json`        | `@firefly/data-chart`        | the data tool you charted   |
 | `schemas/entity-list.json`       | `@firefly/entity-list`       | the ranking tool you listed |
+| `schemas/knowledge-card.json`    | `@firefly/knowledge-card`    | `image_search` + a lookup   |
 
 ```ts
 import priceChart from '@dimensiondev/ai-client-tools/schemas/price-chart.json';
@@ -52,6 +53,7 @@ import perpsCard from '@dimensiondev/ai-client-tools/schemas/perps-card.json';
 import imageGallery from '@dimensiondev/ai-client-tools/schemas/image-gallery.json';
 import dataChart from '@dimensiondev/ai-client-tools/schemas/data-chart.json';
 import entityList from '@dimensiondev/ai-client-tools/schemas/entity-list.json';
+import knowledgeCard from '@dimensiondev/ai-client-tools/schemas/knowledge-card.json';
 ```
 
 Envelope format: `schemas/meta.schema.json`. When listing tools, skip `package.json` and `meta.schema.json`.
@@ -336,6 +338,20 @@ These are the most profitable Polymarket traders this month.
 <!-- firefly-ui
 ```@firefly/entity-list
 {"items":[{"name":"<trader name>","href":"https://firefly.social/polymarket/profile/<address>","value":"<pnl as returned>","change":"<change as returned>","trend":"up"}],"ranked":true,"ref":"<polymarket_traders toolCallId>"}
+```
+-->
+````
+
+### `@firefly/knowledge-card`
+
+A short profile of one thing — a company, person, place, project or product: a picture on the left, its name, a one-line summary and up to eight key facts on the right. Use it once, near the top of a "what is X" / "who is X" answer. Copy the image from `image_search` and every fact from a tool result; leave out a fact you did not find. `source` is the page the facts came from.
+
+````markdown
+Nintendo is a Japanese video game company.
+
+<!-- firefly-ui
+```@firefly/knowledge-card
+{"title":"Nintendo","subtitle":"Video game company","image":{"url":"<image_search url>","alt":"Nintendo headquarters"},"facts":[{"label":"Founded","value":"<as returned>"},{"label":"Headquarters","value":"<as returned>"}],"source":"<page url>","ref":"<toolCallId>"}
 ```
 -->
 ````

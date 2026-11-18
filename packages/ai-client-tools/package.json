@@ -20,6 +20,7 @@
         "./schemas/image-gallery.json": "./schemas/image-gallery.json",
         "./schemas/data-chart.json": "./schemas/data-chart.json",
         "./schemas/entity-list.json": "./schemas/entity-list.json",
+        "./schemas/knowledge-card.json": "./schemas/knowledge-card.json",
         "./openui/spec.json": "./openui/spec.json"
     },
     "files": [

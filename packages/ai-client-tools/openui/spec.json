@@ -2,15 +2,15 @@
     "root": "Box",
     "components": {
         "Box": {
-            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | EntityList | Stats | KeyValue | Timeline | Gauge | Divider | Card | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Box(children: (Title | Text | Caption | Badge | Progress | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | KeyValue | Timeline | Gauge | Divider | Card | Row | Col)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "The root of every block. Stacks its children vertically; `align` places them on the horizontal axis."
         },
         "Row": {
-            "signature": "Row(children: (Title | Text | Caption | Badge | Progress | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | EntityList | Stats | Gauge | Card | Col)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Row(children: (Title | Text | Caption | Badge | Progress | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | Gauge | Card | Col)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Places its children side by side in equal columns, wrapping on narrow screens. Use it to compare 2 or 3 values, or 2 cards: a third card does not fit on the line."
         },
         "Col": {
-            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | EntityList | Stats | KeyValue | Timeline | Gauge | Divider)[], align?: \"start\" | \"center\" | \"end\")",
+            "signature": "Col(children: (Title | Text | Caption | Badge | Progress | Link | TokenCard | PriceChart | PerpsCard | PredictionEvent | PredictionTrader | ArticleCard | WalletCard | TransactionCard | SocialPost | SocialProfile | SocialChannel | SandboxPreview | ImageGallery | DataChart | KnowledgeCard | EntityList | Stats | KeyValue | Timeline | Gauge | Divider)[], align?: \"start\" | \"center\" | \"end\")",
             "description": "Stacks its children vertically inside a Row: one column of a side-by-side comparison."
         },
         "Title": {
@@ -129,6 +129,10 @@
             "signature": "DataChart(kind: \"bar\" | \"line\", labels: string[], series: {name: string, values: number[]}[], title?: string, unit?: string)",
             "description": "Bar or line chart of numbers copied from a tool result: compare categories or show a trend."
         },
+        "KnowledgeCard": {
+            "signature": "KnowledgeCard(title: string, subtitle?: string, image?: {url: string, alt: string}, facts?: {label: string, value: string}[], source?: string)",
+            "description": "Short profile of one company, person, place or project: picture, name, one-line summary and key facts."
+        },
         "EntityList": {
             "signature": "EntityList(items: {name: string, href?: string, image?: string, subtitle?: string, value?: string, change?: string, trend?: \"up\" | \"down\" | \"neutral\"}[], title?: string, ranked?: boolean)",
             "description": "Compact ranked list of up to ten people, tokens, traders or projects: one row each."
@@ -175,6 +179,7 @@
                 "SandboxPreview",
                 "ImageGallery",
                 "DataChart",
+                "KnowledgeCard",
                 "EntityList"
             ],
             "notes": [
@@ -282,6 +287,9 @@
             "DataChart": {
                 "$ref": "#/$defs/DataChart"
             },
+            "KnowledgeCard": {
+                "$ref": "#/$defs/KnowledgeCard"
+            },
             "EntityList": {
                 "$ref": "#/$defs/EntityList"
             }
@@ -319,6 +327,7 @@
             "SandboxPreview",
             "ImageGallery",
             "DataChart",
+            "KnowledgeCard",
             "EntityList"
         ],
         "additionalProperties": false,
@@ -389,6 +398,9 @@
                                 },
                                 {
                                     "$ref": "#/$defs/DataChart"
+                                },
+                                {
+                                    "$ref": "#/$defs/KnowledgeCard"
                                 },
                                 {
                                     "$ref": "#/$defs/EntityList"
@@ -1032,6 +1044,60 @@
                 "additionalProperties": false,
                 "description": "Bar or line chart of numbers copied from a tool result: compare categories or show a trend."
             },
+            "KnowledgeCard": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string"
+                    },
+                    "subtitle": {
+                        "type": "string"
+                    },
+                    "image": {
+                        "type": "object",
+                        "properties": {
+                            "url": {
+                                "type": "string"
+                            },
+                            "alt": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "url",
+                            "alt"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "facts": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "label": {
+                                    "type": "string"
+                                },
+                                "value": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "label",
+                                "value"
+                            ],
+                            "additionalProperties": false
+                        }
+                    },
+                    "source": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "title"
+                ],
+                "additionalProperties": false,
+                "description": "Short profile of one company, person, place or project: picture, name, one-line summary and key facts."
+            },
             "EntityList": {
                 "type": "object",
                 "properties": {
@@ -1383,6 +1449,9 @@
                                     "$ref": "#/$defs/DataChart"
                                 },
                                 {
+                                    "$ref": "#/$defs/KnowledgeCard"
+                                },
+                                {
                                     "$ref": "#/$defs/EntityList"
                                 },
                                 {
@@ -1481,6 +1550,9 @@
                                 },
                                 {
                                     "$ref": "#/$defs/DataChart"
+                                },
+                                {
+                                    "$ref": "#/$defs/KnowledgeCard"
                                 },
                                 {
                                     "$ref": "#/$defs/EntityList"

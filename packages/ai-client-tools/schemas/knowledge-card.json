@@ -1,0 +1,79 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/knowledge-card",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": ["image_search", "web_search", "rootdata_project"],
+    "description": "Render a short profile of one thing — a company, person, place, project or product — inline in the reply: a picture on the left, its name and a few key facts on the right. Use it once, near the top, when the question is \"what is X\" or \"who is X\". This is a client UI tool — do not call it as a server function. Copy the image url from image_search and every fact from a tool result in this turn; leave out a fact you did not find rather than guess it. source is the page the facts came from and opens when the name is clicked.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/knowledge-card/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title"],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "description": "The name of the thing, as it is usually written."
+            },
+            "ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "toolCallId the facts came from."
+            },
+            "subtitle": {
+                "type": "string",
+                "maxLength": 120,
+                "description": "One line saying what it is (\"Japanese board game publisher\")."
+            },
+            "image": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["url", "alt"],
+                "properties": {
+                    "url": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "pattern": "^https://",
+                        "description": "Image URL (https), copied from image_search."
+                    },
+                    "alt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "description": "What the image shows."
+                    }
+                },
+                "description": "A photo or logo of the thing."
+            },
+            "facts": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["label", "value"],
+                    "properties": {
+                        "label": { "type": "string", "minLength": 1, "maxLength": 24 },
+                        "value": { "type": "string", "minLength": 1, "maxLength": 120 }
+                    }
+                },
+                "description": "Up to eight key facts, most telling first: founded, founder, headquarters, what it does."
+            },
+            "source": {
+                "type": "string",
+                "maxLength": 2048,
+                "pattern": "^https://",
+                "description": "Page the facts came from (https). Opens when the name is clicked."
+            }
+        }
+    }
+}

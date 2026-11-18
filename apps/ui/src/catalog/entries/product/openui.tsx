@@ -149,7 +149,7 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
             slug: 'openui-cards',
             title: 'Cards',
             description:
-                'Every @dimensiondev/ai-client-tools card is also an OpenUI component (TokenCard, PriceChart, PerpsCard, PredictionEvent, PredictionTrader, ArticleCard, WalletCard, TransactionCard, SocialPost, SocialProfile, SocialChannel, SandboxPreview, ImageGallery, DataChart, EntityList), generated from the same schema and rendered through the same ClientToolCard. Required arguments come first, then optional ones, each in schema order. A card shows a skeleton while its program streams, and a reply draws at most four cards.',
+                'Every @dimensiondev/ai-client-tools card is also an OpenUI component (TokenCard, PriceChart, PerpsCard, PredictionEvent, PredictionTrader, ArticleCard, WalletCard, TransactionCard, SocialPost, SocialProfile, SocialChannel, SandboxPreview, ImageGallery, DataChart, KnowledgeCard, EntityList), generated from the same schema and rendered through the same ClientToolCard. Required arguments come first, then optional ones, each in schema order. A card shows a skeleton while its program streams, and a reply draws at most four cards.',
             examples: [
                 {
                     label: 'row',
@@ -181,8 +181,14 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
             slug: 'openui-media',
             title: 'Media & charts',
             description:
-                'Two client-tool cards that carry what they draw: ImageGallery (@firefly/image-gallery) for what something looks like, and DataChart (@firefly/data-chart) for numbers that compare or change. Both copy their content from a tool result in the same turn; the client re-validates every field.',
+                'Client-tool cards that carry what they draw: KnowledgeCard (@firefly/knowledge-card) for a short profile of one thing, ImageGallery (@firefly/image-gallery) for what something looks like, and DataChart (@firefly/data-chart) for numbers that compare or change. Each copies its content from a tool result in the same turn; the client re-validates every field.',
             examples: [
+                recipe(
+                    'knowledge card',
+                    'KnowledgeCard(title, subtitle?, image?, facts?, source?): a picture left, the name (linking to source) and up to eight facts right. At a phone width the picture stacks on top.',
+                    'knowledge',
+                ),
+                demo('with a logo', 'A square logo is cropped to the same 4:3 frame.', 'knowledgeToken'),
                 {
                     label: 'image gallery',
                     description:
@@ -230,6 +236,11 @@ ${fence(OPENUI_PROGRAMS.headline)}`,
                     'recipeSentiment',
                 ),
                 recipe('what it looks like', 'An ImageGallery between two paragraphs.', 'gallery'),
+                recipe(
+                    'what is X',
+                    'A KnowledgeCard between two paragraphs, the way an answer to "what is Nintendo" opens.',
+                    'knowledge',
+                ),
             ],
         },
     ],

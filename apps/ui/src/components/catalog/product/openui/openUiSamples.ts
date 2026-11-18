@@ -216,6 +216,22 @@ r = Row([a, b])
 a = Link("Open LINK", "${FIREFLY}/token/cex/chainlink", "primary")
 b = Link("LINK perps", "${FIREFLY}/perpetuals/LINK", "secondary")`;
 
+const KNOWLEDGE = `root = Box([k])
+k = KnowledgeCard("任天堂 Nintendo", "日本电子游戏公司", {url: "${WIKI}/1/1e/Headquarters_of_Nintendo_Co.%2C_Ltd.jpg/500px-Headquarters_of_Nintendo_Co.%2C_Ltd.jpg", alt: "任天堂京都总部"}, [
+    {label: "日本名称", value: "任天堂株式会社"},
+    {label: "成立时间", value: "1889 年 9 月 23 日"},
+    {label: "创始人", value: "山内房治郎"},
+    {label: "总部", value: "日本京都府京都市南区"},
+    {label: "主要业务", value: "游戏主机与游戏软件的开发与发行"}
+], "https://ja.wikipedia.org/wiki/任天堂")`;
+
+const KNOWLEDGE_TOKEN = `root = Box([k])
+k = KnowledgeCard("Ethereum", "Programmable proof-of-stake blockchain", {url: "${CG}/279/large/ethereum.png", alt: "Ethereum logo"}, [
+    {label: "Launched", value: "July 2015"},
+    {label: "Consensus", value: "Proof of stake since Sep 2022"},
+    {label: "Native token", value: "ETH"}
+], "https://ethereum.org")`;
+
 /** Bare programs, for the Usage blocks. */
 
 export const OPENUI_PROGRAMS = {
@@ -245,6 +261,8 @@ export const OPENUI_PROGRAMS = {
     links: LINKS,
     linkRefused: LINK_REFUSED,
     recipeToken: RECIPE_TOKEN,
+    knowledge: KNOWLEDGE,
+    knowledgeToken: KNOWLEDGE_TOKEN,
 } as const;
 
 /** Whole replies, as the agent streams them. */
@@ -317,6 +335,12 @@ a = Link("Open USDC", "${FIREFLY}/token/cex/usd-coin", "primary")`)}`,
 ${fence(GAUGE)}
 
 ${fence(ENTITY_LIST)}`,
+    knowledge: `任天堂（Nintendo）是一家日本电子游戏公司，最早以生产花札纸牌起家。
+
+${fence(KNOWLEDGE)}
+
+它旗下的马力欧、宝可梦和塞尔达系列都是全球最知名的游戏系列。`,
+    knowledgeToken: fence(KNOWLEDGE_TOKEN),
     streaming: `Ethereum beat Bitcoin over the month.
 
 ${fence(COMPARISON)}

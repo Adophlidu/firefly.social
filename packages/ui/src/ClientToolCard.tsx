@@ -5,6 +5,7 @@ import { ChannelClientCard } from '@dimensiondev/ui/ChannelClientCard';
 import { DataChartCard } from '@dimensiondev/ui/DataChartCard';
 import { EntityListCard } from '@dimensiondev/ui/EntityListCard';
 import { ImageGalleryCard } from '@dimensiondev/ui/ImageGalleryCard';
+import { KnowledgeCard } from '@dimensiondev/ui/KnowledgeCard';
 import { PerpsCard } from '@dimensiondev/ui/PerpsCard';
 import { PredictionEventCard } from '@dimensiondev/ui/PredictionEventCard';
 import { PredictionTraderCard } from '@dimensiondev/ui/PredictionTraderCard';
@@ -22,6 +23,7 @@ import { parseArticleCardPayload } from '#/articleCardData.js';
 import { parseDataChartPayload } from '#/dataChartData.js';
 import { parseEntityListPayload } from '#/entityListData.js';
 import { parseImageGalleryPayload } from '#/imageGalleryData.js';
+import { parseKnowledgeCardPayload } from '#/knowledgeCardData.js';
 import { parsePerpsCardPayload } from '#/perpsCardData.js';
 import { parsePredictionEventPayload } from '#/predictionEventData.js';
 import { parsePredictionTraderPayload } from '#/predictionTraderData.js';
@@ -154,6 +156,12 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload, comp
         const data = parseDataChartPayload(payload);
         if (!data) return null;
         return <DataChartCard data={data} />;
+    }
+
+    if (name === '@firefly/knowledge-card') {
+        const data = parseKnowledgeCardPayload(payload);
+        if (!data) return null;
+        return <KnowledgeCard data={data} />;
     }
 
     if (name === '@firefly/entity-list') {
