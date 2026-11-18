@@ -8,6 +8,7 @@ import { memo, useContext } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { BetsEventInfoTab, useBetsEventInfoTab } from '#/hooks/prediction/useBetsEventInfoTab.js';
 import {
     captureOpinionEventTabClick,
@@ -49,7 +50,7 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
 }) {
     const { platform } = useContext(PredictionContext);
     // Comments tab is Polymarket-only (not Opinion), for every event with a slug.
-    const showComments = platform === PredictionPlatform.Polymarket && !!eventSlug;
+    const showComments = FEATURE_FLAGS.comments && platform === PredictionPlatform.Polymarket && !!eventSlug;
     const [tab, setTab] = useBetsEventInfoTab(showResolution, showComments);
 
     const handleTabChange = (newTab: BetsEventInfoTab) => {

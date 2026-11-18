@@ -7,6 +7,7 @@ import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { use, useMemo } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { BetsEventInfoTab, useBetsEventInfoTab } from '#/hooks/prediction/useBetsEventInfoTab.js';
 
@@ -49,7 +50,7 @@ export function PredictionBaseInfoTabContent({
 }: PredictionBaseInfoTabContentProps) {
     const { event: detail, market } = use(PredictionContext);
     // Comments tab is Polymarket-only (not Opinion), for every event with a slug.
-    const showComments = platform === PredictionPlatform.Polymarket && !!eventSlug;
+    const showComments = FEATURE_FLAGS.comments && platform === PredictionPlatform.Polymarket && !!eventSlug;
     const [tab] = useBetsEventInfoTab(showResolution, showComments);
 
     const marketIds = useMemo(
