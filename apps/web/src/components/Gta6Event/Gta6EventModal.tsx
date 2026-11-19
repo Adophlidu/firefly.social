@@ -87,7 +87,7 @@ export const Gta6EventModal = memo(function Gta6EventModal({ period }: { period:
                     size="md"
                     onClick={onClose}
                 />
-                <div className="max-w-screen-xl relative mx-auto flex w-full flex-col gap-12 px-6 py-10 max-md:gap-8 max-md:px-4 max-md:py-6">
+                <div className="relative mx-auto flex w-full max-w-screen-lg flex-col gap-12 px-6 py-10 max-md:gap-8 max-md:px-4 max-md:py-6">
                     <div className="flex w-full flex-col gap-4">
                         <Gta6Hero period={period} />
                         <Gta6Ticker />
