@@ -49,6 +49,10 @@ vi.mock('#/hooks/perps/usePerpsWalletClient.js', () => ({ usePerpsWalletClient: 
 vi.mock('#/components/Perps/usePerpsMarketData.js', () => ({
     usePerpsMarketData: () => ({ rawCoin: 'BTC', dex: '', coinInfo: undefined }),
 }));
+const accountMode = vi.hoisted(() => ({ isChecking: false }));
+vi.mock('#/components/Perps/PerpsAccountModeGuard.js', () => ({
+    usePerpsAccountMode: () => ({ isChecking: accountMode.isChecking, requirement: 'allowed' as const }),
+}));
 vi.mock('#/components/Perps/usePerpsAccountValueStream.js', () => ({ usePerpsAccountValueStream: vi.fn() }));
 vi.mock('#/components/Perps/useUnifiedCrossMargin.js', () => ({
     useUnifiedCrossMargin: () => ({ accountValue: '100', maintenanceMargin: '0' }),

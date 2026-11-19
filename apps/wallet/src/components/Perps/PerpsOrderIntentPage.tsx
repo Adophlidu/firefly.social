@@ -45,6 +45,7 @@ import {
 import { getPerpsOrderNotificationResults } from '#/components/Perps/getPerpsOrderNotificationResults.js';
 import { isPerpsReduceOnlyOrderTooLarge } from '#/components/Perps/isPerpsReduceOnlyOrderTooLarge.js';
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '#/components/Perps/orderLiquidationPrice.js';
+import { usePerpsAccountMode } from '#/components/Perps/PerpsAccountModeGuard.js';
 import { getPerpsDirectionalAvailableMargin } from '#/components/Perps/perpsAvailableMargin.js';
 import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
 import {
@@ -113,6 +114,8 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     openId,
 }: Props) {
     const client = usePerpsClient();
+    // The guard renders this form before its checks settle; the checks gate the submit button (#11611).
+    const { isChecking: isAccountChecking } = usePerpsAccountMode();
     const { data: feeConfig } = useQuery(perpsFeeConfigQueryOptions());
     const navigate = useNavigate();
     const address = useCachedEvmAddress();
@@ -164,6 +167,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             },
             available,
         );
+
         try {
             if (perpsAddress) {
                 await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_ADD_FUNDS_OPEN_SUCCESS, {
@@ -663,6 +667,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
 
     const submitDisabled =
         orderMutation.isPending ||
+        isAccountChecking ||
         isGeoblockLoading ||
         isBlocked ||
         !coinInfo ||
@@ -915,7 +920,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     type="button"
                     disabled={
                         needsDeposit
-                            ? isDepositLanding || orderMutation.isPending || isGeoblockLoading || isBlocked
+                            ? isDepositLanding ||
+                              orderMutation.isPending ||
+                              isAccountChecking ||
+                              isGeoblockLoading ||
+                              isBlocked
                             : submitDisabled
                     }
                     className={cn(
@@ -926,6 +935,8 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 >
                     {orderMutation.isPending ? (
                         <Trans>Submitting…</Trans>
+                    ) : isAccountChecking ? (
+                        <Trans>Checking account mode…</Trans>
                     ) : isDepositLanding ? (
                         <Trans>Waiting for funds…</Trans>
                     ) : needsDeposit ? (

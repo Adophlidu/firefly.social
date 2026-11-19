@@ -14,10 +14,20 @@ import {
     perpsUserAbstractionQueryOptions,
     usePerpsClient,
 } from '@dimensiondev/perps-react';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { memo, type PropsWithChildren, useCallback, useEffect, useRef } from 'react';
+import {
+    createContext,
+    memo,
+    type PropsWithChildren,
+    useCallback,
+    useContext,
+    useEffect,
+    useMemo,
+    useRef,
+} from 'react';
 
 import { Button } from '#/components/Button.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
@@ -26,11 +36,12 @@ import {
     getPerpsAccountModeRequirement,
     isAwaitingFreshPerpsState,
     needsPerpsBalances,
+    type PerpsAccountModeRequirement,
 } from '#/components/Perps/perpsAccountMode.js';
 import { PerpsFundingGuide } from '#/components/Perps/PerpsFundingGuide.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { canBindPerpsReferral } from '#/helpers/perpsFeeConfig.js';
-import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
+import { capturePerpsWalletEvent, capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { usePerpsWalletClient } from '#/hooks/perps/usePerpsWalletClient.js';
@@ -42,15 +53,35 @@ const USDC_TOKEN_INDEX = 0;
 const DEFAULT_ACCOUNT_REFETCH_INTERVAL = 3000;
 const EMPTY_ADDRESS = '0x0000000000000000000000000000000000000000';
 
+/** What the guarded page needs to know about the account checks (#11611): gate actions, not the whole page. */
+export interface PerpsAccountModeState {
+    /** Checks (account mode, balances, fee approval) are still running. */
+    isChecking: boolean;
+    requirement: PerpsAccountModeRequirement;
+}
+
+const PerpsAccountModeContext = createContext<PerpsAccountModeState | null>(null);
+
+/** Outside a guard nothing blocks: consumers see the checks as done and passing. */
+export function usePerpsAccountMode(): PerpsAccountModeState {
+    return useContext(PerpsAccountModeContext) ?? { isChecking: false, requirement: 'allowed' };
+}
+
 interface Props extends PropsWithChildren {
     allowAccessWithoutUnified?: boolean;
     /** Render the children for an unfunded account instead of the funding guide; they gate on funds themselves. */
     allowUnfunded?: boolean;
+    /**
+     * Render the children while the checks run instead of the full-screen loader; only user-action
+     * outcomes (funding guide, switch or fee confirmation, errors) take the page over (#11611).
+     */
+    background?: boolean;
 }
 
 export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     allowAccessWithoutUnified = false,
     allowUnfunded = false,
+    background = false,
     children,
 }: Props) {
     const client = usePerpsClient();
@@ -209,7 +240,44 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         bindReferral(referralCode);
     }, [bindReferral, canBindReferral, isBuilderFeeApproved, perpsAddress, referralCode, requirement, walletClient]);
 
-    if (allowAccessWithoutUnified) return children;
+    const isLoading =
+        isWalletLoading ||
+        !perpsAddress ||
+        !walletClient ||
+        abstraction.isPending ||
+        (waitsOnBalances && (account.isPending || spotAccount.isPending)) ||
+        feeConfig.isPending ||
+        (checksBuilderFee && builderApproval.isPending) ||
+        isAwaitingFreshPerpsState(mode !== 'UNIFIED_ACCOUNT', abstraction) ||
+        (waitsOnBalances &&
+            (isAwaitingFreshPerpsState(!isFunded, account) || isAwaitingFreshPerpsState(!isFunded, spotAccount))) ||
+        (checksBuilderFee && isAwaitingFreshPerpsState(!isBuilderFeeApproved, builderApproval));
+    const isAutoSwitching = requirement === 'auto-switch' && !switchMutation.isError;
+    const isChecking = isLoading || isSwitching || isAutoSwitching;
+
+    const accountModeState = useMemo<PerpsAccountModeState>(
+        () => ({ isChecking, requirement }),
+        [isChecking, requirement],
+    );
+
+    // One report per mount of how long the checks took (#11611); the deposit page opts out, it
+    // never blocks on them.
+    const checksStartedAtRef = useRef(performance.now());
+    const checksReportedRef = useRef(false);
+    useEffect(() => {
+        if (allowAccessWithoutUnified || isChecking || requirement === 'loading' || checksReportedRef.current) return;
+        checksReportedRef.current = true;
+        capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_ACCOUNT_MODE_RESOLVED, {
+            duration_ms: Math.round(performance.now() - checksStartedAtRef.current),
+            requirement,
+        });
+    }, [allowAccessWithoutUnified, isChecking, requirement]);
+
+    const childrenWithProvider = (
+        <PerpsAccountModeContext.Provider value={accountModeState}>{children}</PerpsAccountModeContext.Provider>
+    );
+
+    if (allowAccessWithoutUnified) return childrenWithProvider;
 
     // Without this the guard would wait on `walletClient` forever.
     if (walletClientError) {
@@ -223,23 +291,23 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         );
     }
 
-    const isLoading =
-        isWalletLoading ||
-        !perpsAddress ||
-        !walletClient ||
-        abstraction.isPending ||
-        (waitsOnBalances && (account.isPending || spotAccount.isPending)) ||
-        feeConfig.isPending ||
-        (checksBuilderFee && builderApproval.isPending) ||
-        isAwaitingFreshPerpsState(mode !== 'UNIFIED_ACCOUNT', abstraction) ||
-        (waitsOnBalances &&
-            (isAwaitingFreshPerpsState(!isFunded, account) || isAwaitingFreshPerpsState(!isFunded, spotAccount))) ||
-        (checksBuilderFee && isAwaitingFreshPerpsState(!isBuilderFeeApproved, builderApproval));
-    if (isLoading || isSwitching || (requirement === 'auto-switch' && !switchMutation.isError)) {
+    if (background && isChecking) {
+        return (
+            <div className="flex min-h-0 w-full flex-1 flex-col">
+                {isSwitching || isAutoSwitching ? (
+                    <AccountModeStrip>
+                        <Trans>Switching to Unified Account…</Trans>
+                    </AccountModeStrip>
+                ) : null}
+                {childrenWithProvider}
+            </div>
+        );
+    }
+    if (isChecking) {
         return (
             <AccountModePage>
                 <LoadingPanel className="h-auto flex-1">
-                    {isSwitching || requirement === 'auto-switch' ? (
+                    {isSwitching || isAutoSwitching ? (
                         <Trans>Switching to Unified Account…</Trans>
                     ) : (
                         <Trans>Checking account mode…</Trans>
@@ -273,7 +341,7 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     }
 
     if (requirement === 'allowed') {
-        if (!builder || isBuilderFeeApproved) return children;
+        if (!builder || isBuilderFeeApproved) return childrenWithProvider;
 
         const feeRate = formatPerpsBuilderMaxFeeRate(builder.fee);
         const hasApproveError = builderFeeMutation.isError;
@@ -303,7 +371,7 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     }
 
     if (requirement === 'needs-funding') {
-        if (allowUnfunded) return children;
+        if (allowUnfunded) return childrenWithProvider;
         return <PerpsFundingGuide onBack={handleBackToWallet} onFund={handleFundPerps} />;
     }
 
@@ -332,6 +400,19 @@ function AccountModePage({ children }: PropsWithChildren) {
             <NavigationBar>
                 <Trans>Perpetuals</Trans>
             </NavigationBar>
+            {children}
+        </div>
+    );
+}
+
+/** Non-blocking stand-in for the full-page loader in background mode. */
+function AccountModeStrip({ children }: PropsWithChildren) {
+    return (
+        <div
+            role="status"
+            className="flex shrink-0 items-center justify-center gap-2 bg-lightBg px-4 py-2 text-xs text-second"
+        >
+            <LoadingIcon size="sm" />
             {children}
         </div>
     );

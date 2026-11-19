@@ -27,8 +27,10 @@ interface PerpsTradeSearch {
 function GuardedPerpsTradePage() {
     const search = useSearch({ from: '/perps/' }) as PerpsTradeSearch;
     // The order form shows before funding; its submit button leads to the deposit (#11604).
+    // The account checks run in the background: the page renders right away and the order form
+    // gates its submit button until they settle (#11611).
     return (
-        <PerpsAccountModeGuard allowUnfunded={search.kind === 'place-order'}>
+        <PerpsAccountModeGuard background allowUnfunded={search.kind === 'place-order'}>
             <PerpsTradePage />
         </PerpsAccountModeGuard>
     );

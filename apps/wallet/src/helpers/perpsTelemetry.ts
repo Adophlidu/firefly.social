@@ -105,6 +105,11 @@ interface PerpsTelemetryEventParameters {
         order_type: 'market' | 'limit';
         order_outcome: 'filled' | 'resting' | 'unknown';
     };
+    /** How long the account-mode checks kept the guarded page waiting (#11611). */
+    [WalletTelemetryEventId.PERPS_ACCOUNT_MODE_RESOLVED]: {
+        duration_ms: number;
+        requirement: 'allowed' | 'needs-funding' | 'auto-switch' | 'needs-confirmation';
+    };
 }
 
 type PerpsTelemetryEventId = keyof PerpsTelemetryEventParameters;

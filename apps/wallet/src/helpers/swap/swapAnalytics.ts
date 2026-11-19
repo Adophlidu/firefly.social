@@ -100,6 +100,7 @@ export enum WalletTelemetryEventId {
     PERPS_DEPOSIT_GATE_CLICK = 'perps_deposit_gate_click',
     PERPS_DEPOSIT_GATE_SUCCESS = 'perps_deposit_gate_success',
     PERPS_ORDER_SUCCESS = 'perps_order_success',
+    PERPS_ACCOUNT_MODE_RESOLVED = 'perps_account_mode_resolved',
 }
 
 export function captureWalletTelemetryEvent(event: WalletTelemetryEventId, params: Record<string, unknown>) {
