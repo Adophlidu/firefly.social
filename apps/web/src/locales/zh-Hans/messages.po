@@ -855,7 +855,7 @@ msgid "Avg"
 msgstr "平均"
 
 msgid "Allowance spender"
-msgstr ""
+msgstr "授权对象"
 
 msgid "Claim winnings"
 msgstr "领取奖金"
@@ -1184,7 +1184,7 @@ msgid "Your posts have published successfully."
 msgstr "您的帖子已成功发布。"
 
 msgid "Approve first"
-msgstr ""
+msgstr "先授权"
 
 msgid "Retry"
 msgstr "重试"
@@ -1714,7 +1714,7 @@ msgstr "连接新账号"
 
 #. placeholder {0}: classified.chainName
 msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
-msgstr ""
+msgstr "通过 {0} 上的 Firefly 钱包授权代币额度并发送此交易？"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "美国现货 BTC ETF 资金流"
@@ -3594,7 +3594,7 @@ msgid "Log in with your X account to view"
 msgstr "使用你的X账户登录以查看"
 
 msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
-msgstr ""
+msgstr "批准此卡片也会批准最先列出的代币授权额度。除非该授权已存在，否则它会在此交易之前作为一笔单独的交易发送，并单独支付 Gas。"
 
 msgid "Rewards have been sent to your account."
 msgstr "奖励已发送至你的账户。"
@@ -8035,7 +8035,7 @@ msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/> 和 <1/> 点赞了你的<2>交易</2>"
 
 msgid "Loading markets"
-msgstr ""
+msgstr "正在加载市场"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "一个账户畅享帖子、代币、DAO 和预测"
@@ -8859,7 +8859,7 @@ msgid "Article liked."
 msgstr "已点赞。"
 
 msgid "Allowance token"
-msgstr ""
+msgstr "授权代币"
 
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "操作无法回滚，并且定时发布任务将会被取消。"

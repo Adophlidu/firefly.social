@@ -861,7 +861,7 @@ msgid "Avg"
 msgstr "Prom"
 
 msgid "Allowance spender"
-msgstr ""
+msgstr "Gastador de la autorización"
 
 msgid "Claim winnings"
 msgstr "Reclamar ganancias"
@@ -1191,7 +1191,7 @@ msgid "Your posts have published successfully."
 msgstr "Tus publicaciones se han publicado con éxito."
 
 msgid "Approve first"
-msgstr ""
+msgstr "Aprobar primero"
 
 msgid "Retry"
 msgstr "Reintentar"
@@ -1724,7 +1724,7 @@ msgstr "Nueva Conexión"
 
 #. placeholder {0}: classified.chainName
 msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
-msgstr ""
+msgstr "¿Aprobar la autorización del token y enviar esta transacción desde tu cartera Firefly en {0}?"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "Flujos de ETF spot de BTC en EE. UU."
@@ -3612,7 +3612,7 @@ msgid "Log in with your X account to view"
 msgstr "Inicia sesión con tu cuenta de X para ver"
 
 msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
-msgstr ""
+msgstr "Aprobar esta tarjeta también aprueba la autorización del token indicada primero. Se envía como una transacción independiente, con su propio gas, antes de esta, salvo que la autorización ya exista."
 
 msgid "Rewards have been sent to your account."
 msgstr "Las recompensas se han enviado a tu cuenta."
@@ -8079,7 +8079,7 @@ msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "A <0/> y <1/> les gustó tu <2>transacción</2>"
 
 msgid "Loading markets"
-msgstr ""
+msgstr "Cargando mercados"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "Una sola cuenta para publicaciones, tokens, DAOs y predicciones"
@@ -8906,7 +8906,7 @@ msgid "Article liked."
 msgstr "Artículo marcado como Me gusta."
 
 msgid "Allowance token"
-msgstr ""
+msgstr "Token de la autorización"
 
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "Esto no se puede deshacer y el envío programado se cancelará."

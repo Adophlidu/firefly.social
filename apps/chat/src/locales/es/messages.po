@@ -247,7 +247,7 @@ msgid "Extreme fear"
 msgstr "Miedo extremo"
 
 msgid "Allowance spender"
-msgstr ""
+msgstr "Gastador de la autorización"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
@@ -340,7 +340,7 @@ msgid "Made with AI"
 msgstr "Hecho con IA"
 
 msgid "Approve first"
-msgstr ""
+msgstr "Aprobar primero"
 
 msgid "Retry"
 msgstr "Reintentar"
@@ -524,7 +524,7 @@ msgstr "Desplazar pestañas a la izquierda"
 
 #. placeholder {0}: classified.chainName
 msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
-msgstr ""
+msgstr "¿Aprobar la autorización del token y enviar esta transacción desde tu cartera Firefly en {0}?"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "Flujos de ETF spot de BTC en EE. UU."
@@ -991,7 +991,7 @@ msgid "You're out of AI credits. Redeem a code to keep chatting."
 msgstr "Te quedaste sin créditos de IA. Canjea un código para seguir chateando."
 
 msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
-msgstr ""
+msgstr "Aprobar esta tarjeta también aprueba la autorización del token indicada primero. Se envía como una transacción independiente, con su propio gas, antes de esta, salvo que la autorización ya exista."
 
 msgid "Next month"
 msgstr "Mes siguiente"
@@ -2467,7 +2467,7 @@ msgid "BTC Mining Difficulty"
 msgstr "Dificultad de minería de BTC"
 
 msgid "Allowance token"
-msgstr ""
+msgstr "Token de la autorización"
 
 msgid "Try again ({retryIn}s)"
 msgstr "Reintentar ({retryIn} s)"

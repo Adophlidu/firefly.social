@@ -855,7 +855,7 @@ msgid "Avg"
 msgstr "平均"
 
 msgid "Allowance spender"
-msgstr ""
+msgstr "アローワンスの支出者"
 
 msgid "Claim winnings"
 msgstr "賞金を受け取る"
@@ -1184,7 +1184,7 @@ msgid "Your posts have published successfully."
 msgstr "投稿が正常に公開されました。"
 
 msgid "Approve first"
-msgstr ""
+msgstr "先に承認"
 
 msgid "Retry"
 msgstr "再試行"
@@ -1714,7 +1714,7 @@ msgstr "新しい接続"
 
 #. placeholder {0}: classified.chainName
 msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
-msgstr ""
+msgstr "{0} 上の Firefly ウォレットでトークンのアローワンスを承認し、このトランザクションを送信しますか？"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "米国現物 BTC ETF の資金フロー"
@@ -3594,7 +3594,7 @@ msgid "Log in with your X account to view"
 msgstr "表示するには X アカウントでログイン"
 
 msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
-msgstr ""
+msgstr "このカードを承認すると、最初に記載されたトークンのアローワンスも承認されます。アローワンスがすでに設定されている場合を除き、このトランザクションの前に、独自のガス代がかかる別のトランザクションとして送信されます。"
 
 msgid "Rewards have been sent to your account."
 msgstr "報酬がアカウントに送金されました。"
@@ -8035,7 +8035,7 @@ msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/> と <1/> があなたの<2>取引</2>にいいねしました"
 
 msgid "Loading markets"
-msgstr ""
+msgstr "マーケットを読み込み中"
 
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "投稿・トークン・DAO・予測をひとつのアカウントで"
@@ -8859,7 +8859,7 @@ msgid "Article liked."
 msgstr "記事にいいねしました。"
 
 msgid "Allowance token"
-msgstr ""
+msgstr "アローワンスのトークン"
 
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "この操作は元に戻せず、予約送信はキャンセルされます。"

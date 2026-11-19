@@ -243,7 +243,7 @@ msgid "Extreme fear"
 msgstr "極度の恐怖"
 
 msgid "Allowance spender"
-msgstr ""
+msgstr "アローワンスの支出者"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
@@ -335,7 +335,7 @@ msgid "Made with AI"
 msgstr "AIで作成"
 
 msgid "Approve first"
-msgstr ""
+msgstr "先に承認"
 
 msgid "Retry"
 msgstr "再試行"
@@ -519,7 +519,7 @@ msgstr "タブを左にスクロール"
 
 #. placeholder {0}: classified.chainName
 msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
-msgstr ""
+msgstr "{0} 上の Firefly ウォレットでトークンのアローワンスを承認し、このトランザクションを送信しますか？"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "米国現物 BTC ETF の資金フロー"
@@ -985,7 +985,7 @@ msgid "You're out of AI credits. Redeem a code to keep chatting."
 msgstr "AI クレジットが不足しています。コードを引き換えてチャットを続けてください。"
 
 msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
-msgstr ""
+msgstr "このカードを承認すると、最初に記載されたトークンのアローワンスも承認されます。アローワンスがすでに設定されている場合を除き、このトランザクションの前に、独自のガス代がかかる別のトランザクションとして送信されます。"
 
 msgid "Next month"
 msgstr "次の月"
@@ -2447,7 +2447,7 @@ msgid "BTC Mining Difficulty"
 msgstr "BTC マイニング難易度"
 
 msgid "Allowance token"
-msgstr ""
+msgstr "アローワンスのトークン"
 
 msgid "Try again ({retryIn}s)"
 msgstr "再試行（{retryIn} 秒）"

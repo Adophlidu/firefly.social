@@ -243,7 +243,7 @@ msgid "Extreme fear"
 msgstr "極度恐懼"
 
 msgid "Allowance spender"
-msgstr ""
+msgstr "授權對象"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "使用者名稱必須以字母或數字開頭，中間僅允許使用下劃線 (_)"
@@ -335,7 +335,7 @@ msgid "Made with AI"
 msgstr "AI 創作"
 
 msgid "Approve first"
-msgstr ""
+msgstr "先授權"
 
 msgid "Retry"
 msgstr "重試"
@@ -519,7 +519,7 @@ msgstr "向左捲動標籤"
 
 #. placeholder {0}: classified.chainName
 msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
-msgstr ""
+msgstr "透過 {0} 上的 Firefly 錢包授權代幣額度並傳送此交易？"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "美國現貨 BTC ETF 資金流"
@@ -985,7 +985,7 @@ msgid "You're out of AI credits. Redeem a code to keep chatting."
 msgstr "AI Token 不足，請使用兌換碼後繼續聊天。"
 
 msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
-msgstr ""
+msgstr "核准此卡片也會核准最先列出的代幣授權額度。除非該授權已存在，否則它會在此交易之前作為一筆獨立的交易傳送，並單獨支付 Gas。"
 
 msgid "Next month"
 msgstr "下個月"
@@ -2447,7 +2447,7 @@ msgid "BTC Mining Difficulty"
 msgstr "BTC 挖礦難度"
 
 msgid "Allowance token"
-msgstr ""
+msgstr "授權代幣"
 
 msgid "Try again ({retryIn}s)"
 msgstr "重試（{retryIn} 秒）"
