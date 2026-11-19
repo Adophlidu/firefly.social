@@ -986,6 +986,9 @@ msgstr "搜索结果无法加载。"
 msgid "Club details"
 msgstr "圈子详情"
 
+msgid "Show Firefly's token, post and profile cards in replies. Off leaves the layout to OpenUI."
+msgstr "在回复中显示 Firefly 的代币、帖子和个人资料卡片。关闭后由 OpenUI 负责排版。"
+
 msgid "Your X login has expired. Please sign in to X again."
 msgstr "你的 X 登录已过期，请重新登录 X。"
 
@@ -8814,6 +8817,9 @@ msgstr "搜索市场"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "余额： {0} {1}"
+
+msgid "Firefly cards"
+msgstr "Firefly 卡片"
 
 msgid "Are traders leaning long or short?"
 msgstr "交易者更偏向做多还是做空？"

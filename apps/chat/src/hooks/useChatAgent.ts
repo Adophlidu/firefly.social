@@ -1,4 +1,8 @@
-import { CHAT_RESPONSE_FORMAT_HEADER, readChatPreferences } from '@dimensiondev/utils/chatPreferences';
+import {
+    CHAT_OPENUI_CARDS_HEADER,
+    CHAT_RESPONSE_FORMAT_HEADER,
+    readChatPreferences,
+} from '@dimensiondev/utils/chatPreferences';
 import { useLingui } from '@lingui/react/macro';
 import type { EveMessageData } from 'eve/client';
 import { useEveAgent, type UseEveAgentHelpers } from 'eve/react';
@@ -54,8 +58,11 @@ interface ChatAgent extends TurnState {
  * older agent build does not know would fail the preflight of every message.
  */
 function responseFormatHeaders(): Record<string, string> {
-    const format = readChatPreferences().responseFormat;
-    return format === 'markdown' ? {} : { [CHAT_RESPONSE_FORMAT_HEADER]: format };
+    const { responseFormat, openUiCards } = readChatPreferences();
+    if (responseFormat === 'markdown') return {};
+    return openUiCards
+        ? { [CHAT_RESPONSE_FORMAT_HEADER]: responseFormat }
+        : { [CHAT_RESPONSE_FORMAT_HEADER]: responseFormat, [CHAT_OPENUI_CARDS_HEADER]: 'off' };
 }
 
 /**

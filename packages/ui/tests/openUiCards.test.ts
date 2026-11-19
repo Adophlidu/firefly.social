@@ -111,7 +111,10 @@ describe('OpenUiBlock', () => {
     const renderClientTool = (name: string, payload: Record<string, unknown>): ReactNode =>
         createElement('i', { 'data-card': name, 'data-payload': JSON.stringify(payload) });
 
-    function render(program: string, options: { streaming?: boolean; preceding?: readonly string[] } = {}): string {
+    function render(
+        program: string,
+        options: { streaming?: boolean; preceding?: readonly string[]; cards?: boolean } = {},
+    ): string {
         return renderToStaticMarkup(
             createElement(
                 RenderClientToolContext.Provider,
@@ -120,6 +123,7 @@ describe('OpenUiBlock', () => {
                     program,
                     streaming: options.streaming ?? false,
                     precedingPrograms: options.preceding ?? [],
+                    cards: options.cards,
                 }),
             ),
         );
@@ -155,6 +159,18 @@ describe('OpenUiBlock', () => {
         expect(render('root = Box([t, e])\nt = Title("Solana")\ne = TokenCard("e")', { preceding: full })).toContain(
             'Solana',
         );
+    });
+
+    it('draws the layout around a card but not the card when cards are off', () => {
+        const html = render(
+            'root = Box([t, pair])\nt = Title("Prices")\npair = Row([btc, cap])\nbtc = TokenCard("bitcoin")\ncap = Caption("cap")',
+            {
+                cards: false,
+            },
+        );
+        expect(cards(html)).toBe(0);
+        expect(html).toContain('Prices');
+        expect(html).toContain('cap');
     });
 
     it('holds a card back while its program streams', () => {

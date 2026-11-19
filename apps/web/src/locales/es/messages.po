@@ -993,6 +993,9 @@ msgstr "No se pudieron cargar los resultados de la búsqueda."
 msgid "Club details"
 msgstr "Detalles del club"
 
+msgid "Show Firefly's token, post and profile cards in replies. Off leaves the layout to OpenUI."
+msgstr "Muestra las tarjetas de tokens, publicaciones y perfiles de Firefly en las respuestas. Si está desactivado, OpenUI se encarga del diseño."
+
 msgid "Your X login has expired. Please sign in to X again."
 msgstr "Tu sesión de X ha caducado. Vuelve a iniciar sesión en X."
 
@@ -8861,6 +8864,9 @@ msgstr "Buscar mercados"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "Saldo: {0} {1}"
+
+msgid "Firefly cards"
+msgstr "Tarjetas de Firefly"
 
 msgid "Are traders leaning long or short?"
 msgstr "¿Los traders se inclinan por largos o cortos?"

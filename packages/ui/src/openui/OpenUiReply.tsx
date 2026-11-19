@@ -3,6 +3,7 @@
 import { lazy, memo, Suspense, useMemo } from 'react';
 
 import { RenderClientToolContext } from '#/ClientToolCard.js';
+import { stripFireflyUiComments } from '#/fireflyUi.js';
 import { Markdown, type MarkdownProps } from '#/Markdown.js';
 import { type OpenUiSegment, splitOpenUiBlocks } from '#/openui/splitOpenUiBlocks.js';
 import { rewriteSearchCitations } from '#/searchCitations.js';
@@ -23,6 +24,11 @@ function precedingPrograms(segments: readonly OpenUiSegment[]): ReadonlyArray<re
     });
 }
 
+export interface OpenUiReplyProps extends MarkdownProps {
+    /** False leaves the reply to OpenUI: no Firefly cards in blocks and no `firefly-ui` cards in the prose. */
+    fireflyCards?: boolean;
+}
+
 /**
  * A reply written in the OpenUI response format: markdown prose with OpenUI
  * programs between the paragraphs. Prose goes through the same `Markdown` as
@@ -32,14 +38,15 @@ export const OpenUiReply = memo(function OpenUiReply({
     children,
     streaming = false,
     citationTurns,
+    fireflyCards = true,
     ...markdownProps
-}: MarkdownProps) {
+}: OpenUiReplyProps) {
     // Cite tokens are numbered in order of first appearance. The prose is split
     // into several documents below, so number them here, across the whole
     // reply, and list the sources once at the end.
     const { text, citations } = useMemo(
-        () => rewriteSearchCitations(children, citationTurns ?? []),
-        [children, citationTurns],
+        () => rewriteSearchCitations(fireflyCards ? children : stripFireflyUiComments(children), citationTurns ?? []),
+        [children, citationTurns, fireflyCards],
     );
     const segments = useMemo(() => splitOpenUiBlocks(text, streaming), [text, streaming]);
     const before = useMemo(() => precedingPrograms(segments), [segments]);
@@ -56,6 +63,7 @@ export const OpenUiReply = memo(function OpenUiReply({
                                 program={segment.program}
                                 streaming={streaming ? !segment.closed : false}
                                 precedingPrograms={before[index] ?? EMPTY_PROGRAMS}
+                                cards={fireflyCards}
                             />
                         </Suspense>
                     </RenderClientToolContext.Provider>

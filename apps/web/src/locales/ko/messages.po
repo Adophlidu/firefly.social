@@ -986,6 +986,9 @@ msgstr "검색 결과를 불러올 수 없습니다."
 msgid "Club details"
 msgstr "클럽 상세"
 
+msgid "Show Firefly's token, post and profile cards in replies. Off leaves the layout to OpenUI."
+msgstr "답변에 Firefly의 토큰, 게시물, 프로필 카드를 표시합니다. 끄면 레이아웃을 OpenUI에 맡깁니다."
+
 msgid "Your X login has expired. Please sign in to X again."
 msgstr "X 로그인이 만료되었습니다. 다시 X에 로그인해 주세요."
 
@@ -8814,6 +8817,9 @@ msgstr "마켓 검색"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "잔액: {0} {1}"
+
+msgid "Firefly cards"
+msgstr "Firefly 카드"
 
 msgid "Are traders leaning long or short?"
 msgstr "트레이더들은 롱과 숏 중 어느 쪽으로 기울어 있나요?"

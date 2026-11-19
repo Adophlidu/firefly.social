@@ -6,7 +6,7 @@ import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensionde
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
 import { parseSandboxPreviewPayload } from '@dimensiondev/ui/sandboxPreview';
 import type { StreamFailure } from '@dimensiondev/ui/turnActivity';
-import type { ChatReplyActivity } from '@dimensiondev/utils/chatPreferences';
+import { chatFireflyCardsShown, type ChatReplyActivity } from '@dimensiondev/utils/chatPreferences';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 
@@ -116,7 +116,10 @@ export const AssistantMessage = memo(function AssistantMessage({
     failure = null,
 }: AssistantMessageProps) {
     const isStreaming = message.metadata?.status === 'streaming';
-    const { followupSuggestions: showFollowups } = useChatPreferences();
+    const preferences = useChatPreferences();
+    const showFollowups = preferences.followupSuggestions;
+    // A shared snapshot shows the reply as it was written, whatever the viewer's setting.
+    const fireflyCards = hideActivityChrome || chatFireflyCardsShown(preferences);
     const followupSuggestions = useFollowupSuggestions(
         sessionId,
         message.id,
@@ -210,6 +213,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             hideActivityChrome={hideActivityChrome}
             replyActivity={replyActivity}
             yieldToolWindow={yieldToolWindow}
+            fireflyCards={fireflyCards}
             time={time}
             onViewSources={handleViewSources}
             failure={failure}

@@ -4,7 +4,7 @@ import { memo, useMemo } from 'react';
 
 import { MAX_OPENUI_CARDS_PER_REPLY, OpenUiCardBudgetContext, openUiCardKey } from '#/openui/cardBudget.js';
 import { openUiCards } from '#/openui/cards.js';
-import { fireflyOpenUiLibrary } from '#/openui/library.js';
+import { fireflyOpenUiLayoutLibrary, fireflyOpenUiLibrary } from '#/openui/library.js';
 import { createParser, Renderer } from '#/openui/reactLang.js';
 import { SilentErrorBoundary } from '#/SilentErrorBoundary.js';
 
@@ -14,6 +14,8 @@ export interface OpenUiBlockProps {
     streaming: boolean;
     /** The reply's earlier programs: their cards count against the reply's cap. */
     precedingPrograms: readonly string[];
+    /** False renders layout nodes only: Firefly cards in the program draw nothing. */
+    cards?: boolean;
 }
 
 // Parse errors go back to the model in OpenUI's own chat shell. Here a bad
@@ -92,7 +94,12 @@ function isEmptyBlock(program: string, budget: ReadonlySet<string>): boolean {
  * One OpenUI program, rendered with Firefly's component library. Loaded on
  * demand (see `OpenUiReply`): it brings the OpenUI runtime with it.
  */
-export const OpenUiBlock = memo(function OpenUiBlock({ program, streaming, precedingPrograms }: OpenUiBlockProps) {
+export const OpenUiBlock = memo(function OpenUiBlock({
+    program,
+    streaming,
+    precedingPrograms,
+    cards = true,
+}: OpenUiBlockProps) {
     // The model is told to show at most four cards in a reply. A reply steered
     // by third-party text (a post, a bio) could list dozens, each one a fetch.
     const budget = useMemo(() => {
@@ -115,7 +122,7 @@ export const OpenUiBlock = memo(function OpenUiBlock({ program, streaming, prece
                     }}
                 >
                     <Renderer
-                        library={fireflyOpenUiLibrary}
+                        library={cards ? fireflyOpenUiLibrary : fireflyOpenUiLayoutLibrary}
                         response={program}
                         isStreaming={streaming}
                         onError={ignoreErrors}

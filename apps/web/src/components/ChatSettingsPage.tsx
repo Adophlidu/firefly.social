@@ -226,6 +226,23 @@ const GeneralSettings = memo(function GeneralSettings() {
                         onChange={(responseFormat) => writeChatPreferences({ responseFormat })}
                     />
                 </ChatSettingsRow>
+                {preferences.responseFormat === 'openui' ? (
+                    <ChatSettingsRow
+                        label={<Trans>Firefly cards</Trans>}
+                        description={
+                            <Trans>
+                                Show Firefly's token, post and profile cards in replies. Off leaves the layout to
+                                OpenUI.
+                            </Trans>
+                        }
+                    >
+                        <Switch
+                            aria-label={t`Firefly cards`}
+                            checked={preferences.openUiCards}
+                            onChange={(openUiCards) => writeChatPreferences({ openUiCards })}
+                        />
+                    </ChatSettingsRow>
+                ) : null}
                 <ChatSettingsRow
                     label={<Trans>Follow-up suggestions</Trans>}
                     description={<Trans>Suggest what to ask next under each reply.</Trans>}

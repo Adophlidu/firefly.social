@@ -25,6 +25,9 @@ export type ChatResponseFormat = 'markdown' | 'openui';
 /** Per-turn request header carrying {@link ChatResponseFormat} to the agent backend. */
 export const CHAT_RESPONSE_FORMAT_HEADER = 'x-firefly-response-format';
 
+/** Per-turn request header, `off` when an OpenUI turn should compose layout nodes only, without Firefly cards. */
+export const CHAT_OPENUI_CARDS_HEADER = 'x-firefly-openui-cards';
+
 /** Typeface for the chat chrome, or for assistant replies. */
 export type ChatFont = 'system' | 'inter' | 'serif';
 
@@ -52,6 +55,11 @@ export interface ChatPreferences {
     replyNotifications: boolean;
     replyActivity: ChatReplyActivity;
     responseFormat: ChatResponseFormat;
+    /**
+     * OpenUI format only. Off leaves the reply to OpenUI's layout nodes: no Firefly entity cards,
+     * no `firefly-ui` comments, no chart, preview or file cards appended under the reply.
+     */
+    openUiCards: boolean;
     /** Menus, the composer, and the user's own messages. */
     interfaceFont: ChatFont;
     /** Assistant replies. Independent of {@link interfaceFont}. */
@@ -80,6 +88,7 @@ export const DEFAULT_CHAT_PREFERENCES: Readonly<ChatPreferences> = Object.freeze
     replyNotifications: true,
     replyActivity: 'minimal',
     responseFormat: 'openui',
+    openUiCards: true,
     interfaceFont: 'system',
     responseFont: 'system',
     transcriptTextSize: 'medium',
@@ -162,8 +171,9 @@ export function parseChatPreferences(raw: string | null | undefined): ChatPrefer
     if (typeof value !== 'object' || value === null) return { ...DEFAULT_CHAT_PREFERENCES };
 
     const record = value as Record<string, unknown>;
-    const pickBoolean = (key: 'showModelSelector' | 'followupSuggestions' | 'enterToSend' | 'replyNotifications') =>
-        typeof record[key] === 'boolean' ? record[key] : DEFAULT_CHAT_PREFERENCES[key];
+    const pickBoolean = (
+        key: 'showModelSelector' | 'followupSuggestions' | 'enterToSend' | 'replyNotifications' | 'openUiCards',
+    ) => (typeof record[key] === 'boolean' ? record[key] : DEFAULT_CHAT_PREFERENCES[key]);
 
     return {
         defaultModel: pick(record.defaultModel, CHAT_DEFAULT_MODELS, DEFAULT_CHAT_PREFERENCES.defaultModel),
@@ -173,6 +183,7 @@ export function parseChatPreferences(raw: string | null | undefined): ChatPrefer
         replyNotifications: pickBoolean('replyNotifications'),
         replyActivity: parseReplyActivity(record),
         responseFormat: pick(record.responseFormat, CHAT_RESPONSE_FORMATS, DEFAULT_CHAT_PREFERENCES.responseFormat),
+        openUiCards: pickBoolean('openUiCards'),
         interfaceFont: pick(record.interfaceFont, CHAT_FONTS, DEFAULT_CHAT_PREFERENCES.interfaceFont),
         responseFont: pick(record.responseFont, CHAT_FONTS, DEFAULT_CHAT_PREFERENCES.responseFont),
         transcriptTextSize: pick(
@@ -185,6 +196,14 @@ export function parseChatPreferences(raw: string | null | undefined): ChatPrefer
         codeFont: sanitizeChatCodeFont(typeof record.codeFont === 'string' ? record.codeFont : ''),
         codeFontSize: pick(record.codeFontSize, CHAT_CODE_FONT_SIZES, DEFAULT_CHAT_PREFERENCES.codeFontSize),
     };
+}
+
+/** False when Firefly cards should stay out of the way: the OpenUI format with its cards switched off. */
+export function chatFireflyCardsShown({
+    responseFormat,
+    openUiCards,
+}: Pick<ChatPreferences, 'responseFormat' | 'openUiCards'>): boolean {
+    return responseFormat !== 'openui' || openUiCards;
 }
 
 export function readChatPreferencesRaw(storage?: Storage): string | null {

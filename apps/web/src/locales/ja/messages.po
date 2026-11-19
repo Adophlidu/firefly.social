@@ -986,6 +986,9 @@ msgstr "検索結果を読み込めませんでした。"
 msgid "Club details"
 msgstr "クラブの詳細"
 
+msgid "Show Firefly's token, post and profile cards in replies. Off leaves the layout to OpenUI."
+msgstr "返信に Firefly のトークン・投稿・プロフィールのカードを表示します。オフにするとレイアウトは OpenUI に任せます。"
+
 msgid "Your X login has expired. Please sign in to X again."
 msgstr "Xのログインの有効期限が切れました。もう一度Xにログインしてください。"
 
@@ -8814,6 +8817,9 @@ msgstr "マーケットを検索"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "残高: {0} {1}"
+
+msgid "Firefly cards"
+msgstr "Firefly カード"
 
 msgid "Are traders leaning long or short?"
 msgstr "トレーダーはロングとショートのどちらに傾いていますか？"

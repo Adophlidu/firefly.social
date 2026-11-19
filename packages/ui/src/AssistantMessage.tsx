@@ -83,6 +83,11 @@ export interface AssistantMessageProps {
      * `compact` rolls a live run through that window until it folds into Worked; `detailed` lists it inline.
      */
     replyActivity?: ChatReplyActivity;
+    /**
+     * False leaves OpenUI replies to OpenUI (the OpenUI format with Firefly cards switched off):
+     * no Firefly cards in them, and no chart, preview or file cards appended under any reply.
+     */
+    fireflyCards?: boolean;
     /** Drop the `window` line while the host's thinking indicator waits on the next step in its place. */
     yieldToolWindow?: boolean;
     /** When the reply finished; shown as the read-only first row of the ⋯ menu. */
@@ -130,6 +135,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.hideActivityChrome !== next.hideActivityChrome ||
         prev.replyActivity !== next.replyActivity ||
         prev.yieldToolWindow !== next.yieldToolWindow ||
+        prev.fireflyCards !== next.fireflyCards ||
         prev.time?.label !== next.time?.label ||
         prev.time?.dateTime !== next.time?.dateTime ||
         prev.onViewSources !== next.onViewSources ||
@@ -150,8 +156,12 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
  * by the OpenUI pipeline, anything else by the markdown one. Reading it off the
  * text keeps old threads right after the user switches the format setting.
  */
-function ReplyBody(props: MarkdownProps) {
-    return isOpenUiReply(props.children, props.streaming) ? <OpenUiReply {...props} /> : <Markdown {...props} />;
+function ReplyBody({ fireflyCards, ...props }: MarkdownProps & { fireflyCards: boolean }) {
+    return isOpenUiReply(props.children, props.streaming) ? (
+        <OpenUiReply {...props} fireflyCards={fireflyCards} />
+    ) : (
+        <Markdown {...props} />
+    );
 }
 
 /**
@@ -190,6 +200,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     hideActivityChrome = false,
     replyActivity = 'detailed',
     yieldToolWindow = false,
+    fireflyCards = true,
     time,
     onViewSources,
     failure = null,
@@ -238,9 +249,9 @@ export const AssistantMessage = memo(function AssistantMessage({
         cardParts.some(
             (part) => part.type === 'text' && !!part.text && openUiCallsComponent(part.text, 'SandboxPreview'),
         );
-    const sandboxPreviewCard = sandboxPreviewInline ? undefined : renderPreviewCard?.(cardParts);
-    const fileCards = renderFileCards?.(cardParts);
-    const marketCharts = useMemo(() => collectMarketCharts(cardParts), [cardParts]);
+    const sandboxPreviewCard = sandboxPreviewInline || !fireflyCards ? undefined : renderPreviewCard?.(cardParts);
+    const fileCards = fireflyCards ? renderFileCards?.(cardParts) : undefined;
+    const marketCharts = useMemo(() => (fireflyCards ? collectMarketCharts(cardParts) : []), [fireflyCards, cardParts]);
     const previewCard =
         (sandboxPreviewCard !== null && sandboxPreviewCard !== undefined) ||
         (fileCards !== null && fileCards !== undefined) ||
@@ -273,6 +284,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                             LinkComponent={LinkComponent}
                             citationTurns={citationTurns}
                             renderClientTool={renderClientTool}
+                            fireflyCards={fireflyCards}
                             fireflyLinks
                         >
                             {part.text}

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
     chatCodeFontStack,
+    chatFireflyCardsShown,
     CHAT_PREFERENCES_STORAGE_KEY,
     DEFAULT_CHAT_PREFERENCES,
     parseChatPreferences,
@@ -29,6 +30,12 @@ describe('parseChatPreferences', () => {
         expect(parseChatPreferences(null).responseFormat).toBe('openui');
         expect(parseChatPreferences(JSON.stringify({ responseFormat: 'markdown' })).responseFormat).toBe('markdown');
         expect(parseChatPreferences(JSON.stringify({ responseFormat: 'html' })).responseFormat).toBe('openui');
+    });
+
+    it('keeps OpenUI cards on unless a boolean says otherwise', () => {
+        expect(parseChatPreferences(null).openUiCards).toBe(true);
+        expect(parseChatPreferences(JSON.stringify({ openUiCards: false })).openUiCards).toBe(false);
+        expect(parseChatPreferences(JSON.stringify({ openUiCards: 'off' })).openUiCards).toBe(true);
     });
 
     it('returns the defaults for a missing or non-JSON value', () => {
@@ -78,6 +85,14 @@ describe('parseChatPreferences', () => {
 
     it('rejects an unknown model tier', () => {
         expect(parseChatPreferences(JSON.stringify({ defaultModel: 'gpt-6' })).defaultModel).toBe('smart');
+    });
+});
+
+describe('chatFireflyCardsShown', () => {
+    it('hides Firefly cards only for the OpenUI format with its cards off', () => {
+        expect(chatFireflyCardsShown({ responseFormat: 'openui', openUiCards: false })).toBe(false);
+        expect(chatFireflyCardsShown({ responseFormat: 'openui', openUiCards: true })).toBe(true);
+        expect(chatFireflyCardsShown({ responseFormat: 'markdown', openUiCards: false })).toBe(true);
     });
 });
 

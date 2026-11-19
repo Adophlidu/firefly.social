@@ -389,59 +389,47 @@ const Box = defineComponent({
     ),
 });
 
+const LAYOUT_COMPONENTS = [
+    Box,
+    Row,
+    Col,
+    Title,
+    Text,
+    Caption,
+    Card,
+    Stats,
+    Stat,
+    KeyValue,
+    KeyValueItem,
+    Timeline,
+    TimelineItem,
+    Gauge,
+    Divider,
+    Link,
+    Badge,
+    Progress,
+];
+const LAYOUT_GROUP = { name: 'Layout', components: LAYOUT_COMPONENTS.map((component) => component.name) };
+
 /** Create at module scope: OpenUI memoizes its parser by library identity. */
 export const fireflyOpenUiLibrary = createLibrary({
     id: 'firefly-chat',
     root: 'Box',
-    components: [
-        Box,
-        Row,
-        Col,
-        Title,
-        Text,
-        Caption,
-        Card,
-        Stats,
-        Stat,
-        KeyValue,
-        KeyValueItem,
-        Timeline,
-        TimelineItem,
-        Gauge,
-        Divider,
-        Link,
-        Badge,
-        Progress,
-        ...openUiCards,
-    ],
+    components: [...LAYOUT_COMPONENTS, ...openUiCards],
     componentGroups: [
-        {
-            name: 'Layout',
-            components: [
-                'Box',
-                'Row',
-                'Col',
-                'Title',
-                'Text',
-                'Caption',
-                'Card',
-                'Stats',
-                'Stat',
-                'KeyValue',
-                'KeyValueItem',
-                'Timeline',
-                'TimelineItem',
-                'Gauge',
-                'Divider',
-                'Link',
-                'Badge',
-                'Progress',
-            ],
-        },
+        LAYOUT_GROUP,
         {
             name: 'Cards',
             components: openUiCards.map((card) => card.name),
             notes: ['Pass only the arguments listed, each copied from a tool result.'],
         },
     ],
+});
+
+/** Layout nodes only, for when Firefly cards are switched off: a card call is an unknown component and draws nothing. */
+export const fireflyOpenUiLayoutLibrary = createLibrary({
+    id: 'firefly-chat-layout',
+    root: 'Box',
+    components: LAYOUT_COMPONENTS,
+    componentGroups: [LAYOUT_GROUP],
 });

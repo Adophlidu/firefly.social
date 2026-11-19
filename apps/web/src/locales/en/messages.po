@@ -992,6 +992,9 @@ msgstr "Search results could not be loaded."
 msgid "Club details"
 msgstr "Club details"
 
+msgid "Show Firefly's token, post and profile cards in replies. Off leaves the layout to OpenUI."
+msgstr "Show Firefly's token, post and profile cards in replies. Off leaves the layout to OpenUI."
+
 msgid "Your X login has expired. Please sign in to X again."
 msgstr "Your X login has expired. Please sign in to X again."
 
@@ -8860,6 +8863,9 @@ msgstr "Search markets"
 #. placeholder {1}: token.symbol?.toUpperCase()
 msgid "Balance: {0} {1}"
 msgstr "Balance: {0} {1}"
+
+msgid "Firefly cards"
+msgstr "Firefly cards"
 
 msgid "Are traders leaning long or short?"
 msgstr "Are traders leaning long or short?"
