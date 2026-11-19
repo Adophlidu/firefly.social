@@ -17,7 +17,6 @@ import {
     useRouterState,
 } from '@tanstack/react-router';
 import { Analytics } from '@vercel/analytics/react';
-import { SpeedInsights } from '@vercel/speed-insights/react';
 import { NuqsAdapter } from 'nuqs/adapters/react';
 import type { ReactNode } from 'react';
 import { z } from 'zod/v3';
@@ -146,7 +145,6 @@ function RootDocument({ children }: { children: ReactNode }) {
                         </ClientProviders>
                     </LinguiClientProvider>
                 </div>
-                <SpeedInsights route={route} />
                 <Analytics route={route} path={route} />
                 <Scripts />
             </body>

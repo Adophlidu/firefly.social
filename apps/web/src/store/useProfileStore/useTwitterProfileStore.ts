@@ -82,6 +82,13 @@ const state = createProfileState(
                     !state.accounts.some((x) => x.session.profileId === idFromSession) &&
                     dayjs().diff(createdAt, 'minute') < 5;
 
+                // Signed out of X: /api/twitter/login can only answer null, skip it and the logout.
+                if (!session && nextSession?.type !== SessionType.Twitter) {
+                    state.clear();
+                    twitterSessionHolder.clearSession();
+                    return;
+                }
+
                 // The cookie-setting login and the first X call (the profile fetch, where a
                 // stale session stalls) run in the bounded mutation. Publishing the account
                 // can wait on the account conflict prompt and on several Firefly requests,

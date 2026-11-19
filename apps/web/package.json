@@ -90,7 +90,6 @@
         "@tippyjs/react": "^4.2.6",
         "@upstash/redis": "^1.38.4",
         "@vercel/analytics": "^2",
-        "@vercel/speed-insights": "^2",
         "@wagmi/core": "^3.6.9",
         "accounts": "~0.8.10",
         "bignumber.js": "9.3.1",

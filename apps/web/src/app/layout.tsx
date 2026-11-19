@@ -5,7 +5,6 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { THEME_COLOR_LIGHT, WEB_THEME_INIT_SCRIPT } from '@dimensiondev/utils/resolveIsDarkMode';
 import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { ReactNode } from 'react';
 
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
@@ -73,7 +72,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </head>
             <body className={`${inter.variable} notranslate font-inter`}>
                 <ErrorBoundary>{children}</ErrorBoundary>
-                {IS_PRODUCTION || envs.external.NEXT_PUBLIC_TELEMETRY === STATUS.Enabled ? <SpeedInsights /> : null}
                 {IS_PRODUCTION || envs.external.NEXT_PUBLIC_TELEMETRY === STATUS.Enabled ? <Analytics /> : null}
             </body>
         </html>

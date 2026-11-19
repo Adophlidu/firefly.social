@@ -3,7 +3,7 @@ Package Analysis
 
 Application: apps/web
 
-Total packages: 2197
+Total packages: 2196
 Packages with multiple versions: 247
 
 Legend:
@@ -1158,7 +1158,6 @@ Packages with Single Version
 *@vercel/analytics@2.0.1
  @vercel/kv@1.0.1
  @vercel/oidc@3.2.0
-*@vercel/speed-insights@2.0.0
  @vitejs/plugin-react@5.2.0
  @vitest/expect@4.1.12
  @vitest/mocker@4.1.12
