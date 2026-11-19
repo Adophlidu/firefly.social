@@ -2,17 +2,29 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { StarIcon } from '@dimensiondev/icons/StarIcon';
+import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 import { cn } from '@dimensiondev/utils/cn';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { animate, useInView, useReducedMotion } from 'framer-motion';
-import { type CSSProperties, memo, type RefObject, useEffect, useMemo, useRef, useState } from 'react';
+import {
+    type CSSProperties,
+    memo,
+    type MouseEvent,
+    type RefObject,
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
 
 import { GTA6_ACCENTS, GTA6_HEAT_THRESHOLDS, type Gta6Market } from '#/components/Gta6Event/constants.js';
 import { Gta6GetawayCar, Gta6PoliceCar } from '#/components/Gta6Event/Gta6ChaseCars.js';
 import { formatGta6Percent, gta6MarketQueryOptions } from '#/components/Gta6Event/queries.js';
 import { Link } from '#/esm/Link.js';
+import { openUrl } from '#/helpers/openUrl.js';
 import { resolveTopOutcomes, type TopOutcome } from '#/helpers/prediction/resolveTopOutcomes.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 
@@ -188,6 +200,18 @@ export const Gta6MarketCard = memo(function Gta6MarketCard({ market, index }: Pr
     const accent = GTA6_ACCENTS[market.accent];
     const lapPath = useLapPath(ref);
 
+    const href = RouteResolver.betsEventDetail(PredictionPlatform.Polymarket, market.slug);
+
+    // The Firefly app's web view does not open new tabs; hand the market to the app instead.
+    const onClick = useCallback(
+        (event: MouseEvent<HTMLAnchorElement>) => {
+            if (!nativeBridgeProvider.supported) return;
+            event.preventDefault();
+            openUrl(href);
+        },
+        [href],
+    );
+
     const { data: event, isPending } = useQuery(gta6MarketQueryOptions(market.slug));
 
     const outcomes = useMemo(() => (event ? resolveTopOutcomes(event) : []), [event]);
@@ -201,9 +225,10 @@ export const Gta6MarketCard = memo(function Gta6MarketCard({ market, index }: Pr
             style={{ '--gta6-delay': `${(index % 3) * 90}ms` } as CSSProperties}
         >
             <Link
-                href={RouteResolver.betsEventDetail(PredictionPlatform.Polymarket, market.slug)}
+                href={href}
                 target="_blank"
                 rel="noreferrer noopener"
+                onClick={onClick}
                 className="gta6-card relative flex h-full flex-col gap-1.5 rounded-[20px] border border-[#3f3266] bg-[#1d1636] p-6 shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.1),0px_4px_6px_-4px_rgba(0,0,0,0.1)] outline-none max-md:p-4"
                 style={{ '--gta6-accent': accent.color } as CSSProperties}
             >

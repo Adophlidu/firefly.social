@@ -35,7 +35,7 @@ export const Gta6EventModal = memo(function Gta6EventModal({ period }: { period:
 
     return (
         <div className="fixed inset-0 z-modal flex flex-col bg-black/50 backdrop-blur-sm">
-            <div className="hidden h-10 shrink-0 items-center justify-end md:flex">
+            <div className={cn('hidden h-10 shrink-0 items-center justify-end', { 'md:flex': !inApp })}>
                 <CloseButton
                     className="mr-2 cursor-pointer hover:opacity-80"
                     IconProps={{ className: 'text-white' }}
@@ -45,7 +45,8 @@ export const Gta6EventModal = memo(function Gta6EventModal({ period }: { period:
             </div>
             <div
                 className={cn(
-                    'gta6 relative flex-1 overflow-y-auto overflow-x-hidden overscroll-contain bg-[#120e24] font-gta6Body md:rounded-t-[32px]',
+                    'gta6 relative flex-1 overflow-y-auto overflow-x-hidden overscroll-contain bg-[#120e24] font-gta6Body',
+                    { 'md:rounded-t-[32px]': !inApp },
                     gta6Chivo.variable,
                     gta6Outfit.variable,
                 )}
