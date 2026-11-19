@@ -850,6 +850,9 @@ msgstr "Most Inhibitors"
 msgid "Avg"
 msgstr "Avg"
 
+msgid "Allowance spender"
+msgstr "Allowance spender"
+
 msgid "Claim winnings"
 msgstr "Claim winnings"
 
@@ -1167,6 +1170,9 @@ msgstr "Markets"
 
 msgid "Your posts have published successfully."
 msgstr "Your posts have published successfully."
+
+msgid "Approve first"
+msgstr "Approve first"
 
 msgid "Retry"
 msgstr "Retry"
@@ -1693,6 +1699,10 @@ msgstr "The encrypted data not found."
 
 msgid "New Connect"
 msgstr "New Connect"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "US Spot BTC ETF Flows"
@@ -3560,6 +3570,9 @@ msgstr "Stay in the loop with Firefly!"
 
 msgid "Log in with your X account to view"
 msgstr "Log in with your X account to view"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
 
 msgid "Rewards have been sent to your account."
 msgstr "Rewards have been sent to your account."
@@ -8818,6 +8831,9 @@ msgstr "Failed to create schedule thread posts."
 
 msgid "Article liked."
 msgstr "Article liked."
+
+msgid "Allowance token"
+msgstr "Allowance token"
 
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "This can’t be undone, and the scheduled send will be cancelled."

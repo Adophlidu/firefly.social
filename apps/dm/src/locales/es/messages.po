@@ -200,6 +200,9 @@ msgstr "token nativo"
 msgid "Extreme fear"
 msgstr "Miedo extremo"
 
+msgid "Allowance spender"
+msgstr ""
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
 
@@ -265,6 +268,9 @@ msgstr "Pago"
 
 msgid "Unfollow {displayHandle}"
 msgstr "Dejar de seguir a {displayHandle}"
+
+msgid "Approve first"
+msgstr ""
 
 msgid "Retry"
 msgstr "Reintentar"
@@ -421,6 +427,10 @@ msgstr "Aprobar que {who} gaste {formatted} {0}"
 
 msgid "Scroll tabs left"
 msgstr "Desplazar pestañas a la izquierda"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr ""
 
 msgid "US Spot BTC ETF Flows"
 msgstr "Flujos de ETF spot de BTC en EE. UU."
@@ -813,6 +823,9 @@ msgstr "Explorando 1 fuente"
 
 msgid "Market Data"
 msgstr "Datos de mercado"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr ""
 
 msgid "Next month"
 msgstr "Mes siguiente"
@@ -1893,6 +1906,9 @@ msgstr "Rechazado"
 
 msgid "BTC Mining Difficulty"
 msgstr "Dificultad de minería de BTC"
+
+msgid "Allowance token"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

@@ -851,6 +851,9 @@ msgstr "Más Inhibidores"
 msgid "Avg"
 msgstr "Prom"
 
+msgid "Allowance spender"
+msgstr ""
+
 msgid "Claim winnings"
 msgstr "Reclamar ganancias"
 
@@ -1168,6 +1171,9 @@ msgstr "Mercados"
 
 msgid "Your posts have published successfully."
 msgstr "Tus publicaciones se han publicado con éxito."
+
+msgid "Approve first"
+msgstr ""
 
 msgid "Retry"
 msgstr "Reintentar"
@@ -1694,6 +1700,10 @@ msgstr "Datos cifrados no encontrados."
 
 msgid "New Connect"
 msgstr "Nueva Conexión"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr ""
 
 msgid "US Spot BTC ETF Flows"
 msgstr "Flujos de ETF spot de BTC en EE. UU."
@@ -3561,6 +3571,9 @@ msgstr "Mantente al tanto con Firefly!"
 
 msgid "Log in with your X account to view"
 msgstr "Inicia sesión con tu cuenta de X para ver"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr ""
 
 msgid "Rewards have been sent to your account."
 msgstr "Las recompensas se han enviado a tu cuenta."
@@ -8819,6 +8832,9 @@ msgstr "No se pudieron crear las publicaciones del hilo programado."
 
 msgid "Article liked."
 msgstr "Artículo marcado como Me gusta."
+
+msgid "Allowance token"
+msgstr ""
 
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "Esto no se puede deshacer y el envío programado se cancelará."

@@ -306,6 +306,66 @@ describe('describeWalletApproval — transactions', () => {
         expect(view?.rows.find((row) => row.label === 'Chain')?.value).toBe('Ethereum');
     });
 
+    it('lists a bundled allowance ahead of the transaction that spends it', () => {
+        const view = describeWalletApproval(
+            txAction('firefly_wallet_send_transaction', {
+                ...SEPOLIA_SEND,
+                chain_id: 137,
+                data: '0xb80c2f09',
+                approvals: [
+                    {
+                        token: '0x3333333333333333333333333333333333333333',
+                        spender: '0x3B86917369B83a6892f553609F3c2F439C184e31',
+                        amount: '5000000',
+                    },
+                ],
+            }),
+        );
+
+        expect(view?.headline).toContain('Approve the token allowance and send this transaction');
+        expect(view?.rows[0]?.label).toBe('Approve first');
+        expect(view?.rows[0]?.value).toContain('5000000 raw units');
+        expect(view?.rows.find((row) => row.label === 'Allowance spender')?.value).toBe(
+            '0x3B86917369B83a6892f553609F3c2F439C184e31',
+        );
+        expect(view?.rows.find((row) => row.label === 'Allowance token')?.value).toBe(
+            '0x3333333333333333333333333333333333333333',
+        );
+        expect(view?.warnings[0]).toContain('also approves the token allowance');
+        expect(view?.warnings.some((warning) => warning.includes('without another confirmation'))).toBe(true);
+        expect(view?.summary).toContain(' → ');
+        // The transaction itself is still classified as what it is.
+        expect(view?.kind).toBe('contract-call');
+    });
+
+    it('warns about an unlimited bundled allowance and ignores allowances on a signature', () => {
+        const input = {
+            ...SEPOLIA_SEND,
+            data: '0xb80c2f09',
+            approvals: [
+                {
+                    token: '0x3333333333333333333333333333333333333333',
+                    spender: '0x2222222222222222222222222222222222222222',
+                    amount: (2n ** 256n - 1n).toString(),
+                },
+            ],
+        };
+        const sending = describeWalletApproval(txAction('firefly_wallet_send_transaction', input));
+        expect(sending?.rows[0]?.value).toContain('UNLIMITED');
+        expect(sending?.warnings.some((warning) => warning.includes('unlimited approval'))).toBe(true);
+
+        const signing = describeWalletApproval(txAction('firefly_wallet_sign_transaction', input));
+        expect(signing?.rows.some((row) => row.label === 'Approve first')).toBe(false);
+    });
+
+    it('leaves a send without allowances exactly as it was', () => {
+        const view = describeWalletApproval(
+            txAction('firefly_wallet_send_transaction', { ...SEPOLIA_SEND, data: '0xdeadbeef', approvals: [] }),
+        );
+        expect(view?.headline).toContain('Send this transaction from your Firefly wallet');
+        expect(view?.rows.some((row) => row.label === 'Approve first')).toBe(false);
+    });
+
     it('shows the calldata it could not decode instead of pretending there is none', () => {
         const view = describeWalletApproval(
             txAction('firefly_wallet_send_transaction', { ...SEPOLIA_SEND, data: '0xdeadbeef' }),

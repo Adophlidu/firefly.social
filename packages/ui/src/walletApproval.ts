@@ -506,6 +506,63 @@ function transactionRows(
     return rows;
 }
 
+/** The server takes at most this many allowances on one send. */
+const MAX_BUNDLED_APPROVALS = 4;
+
+interface BundledApprovals {
+    rows: WalletApprovalRow[];
+    warnings: string[];
+    /** One phrase per allowance, for the headline row. */
+    summaries: string[];
+}
+
+/**
+ * Allowances that ride on a send (`input.approvals`).
+ *
+ * One card stands for the grant and the transaction that spends it: after the
+ * person approves, the server grants what is short and then sends the main
+ * transaction. So every entry is listed ahead of the transaction, with the full
+ * spender and token addresses and the warning a stand-alone approve would get.
+ * An entry that is malformed is still listed as given; the server will refuse
+ * the call, but the card must never show less than what was asked for.
+ */
+function describeBundledApprovals(input: Record<string, unknown>, chainId: number | undefined): BundledApprovals {
+    const result: BundledApprovals = { rows: [], warnings: [], summaries: [] };
+    if (!Array.isArray(input.approvals)) return result;
+
+    for (const entry of input.approvals.slice(0, MAX_BUNDLED_APPROVALS)) {
+        const record = asRecord(entry);
+        const tokenAddress = typeof record.token === 'string' ? record.token : '';
+        const spender = typeof record.spender === 'string' ? record.spender : '';
+        const raw = typeof record.amount === 'string' ? record.amount : '';
+        const unlimited = raw === UNLIMITED;
+        const token = resolveToken(tokenAddress, chainId);
+        const display = amountDisplay(token, raw, unlimited);
+        const summary = formatApproveSummary(spender, token, display.formatted, unlimited);
+
+        result.summaries.push(summary);
+        result.rows.push(
+            { label: t`Approve first`, value: summary },
+            { label: t`Allowance token`, value: tokenAddress },
+            { label: t`Allowance spender`, value: spender },
+        );
+        result.warnings.push(
+            unlimited
+                ? t`This is an unlimited approval. ${shortAddress(spender)} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked.`
+                : t`This grants ${shortAddress(spender)} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked.`,
+        );
+        if (!unlimited && token.decimals === undefined) result.warnings.push(rawUnitsWarning());
+    }
+
+    if (result.rows.length > 0) {
+        result.warnings.unshift(
+            t`Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place.`,
+        );
+    }
+    result.warnings = [...new Set(result.warnings)];
+    return result;
+}
+
 /**
  * Re-apply ERC-20 metadata after an async lookup. Decimals, symbol, and
  * name change the amount line and the collapsed-row summary.
@@ -646,15 +703,26 @@ export function describeWalletApproval(action: ApprovalAction | undefined): Wall
             Boolean(classified.token?.address) &&
             classified.token?.decimals === undefined;
         const needsRisk = classified.kind === 'erc20-approve' || classified.kind === 'deploy';
+        // Only a send carries allowances; a signature broadcasts nothing.
+        const bundled = sending
+            ? describeBundledApprovals(input, transaction.chain_id)
+            : { rows: [], warnings: [], summaries: [] };
+        const bundles = bundled.rows.length > 0;
+        const sendHeadline = bundles
+            ? t`Approve the token allowance and send this transaction from your Firefly wallet on ${classified.chainName}?`
+            : t`Send this transaction from your Firefly wallet on ${classified.chainName}?`;
 
         return {
             kind: classified.kind,
             headline: sending
-                ? t`Send this transaction from your Firefly wallet on ${classified.chainName}?`
+                ? sendHeadline
                 : t`Sign this transaction on ${classified.chainName}? It is not broadcast now, but anyone holding the signature can broadcast it later.`,
-            summary: classified.action,
-            warnings: classified.warnings,
-            rows: transactionRows(classified, transaction, gas, chainValue),
+            summary: bundles ? [...bundled.summaries, classified.action].join(' → ') : classified.action,
+            warnings: [
+                ...bundled.warnings,
+                ...classified.warnings.filter((warning) => !bundled.warnings.includes(warning)),
+            ],
+            rows: [...bundled.rows, ...transactionRows(classified, transaction, gas, chainValue)],
             payload: classified.opaqueCalldata,
             token: classified.token,
             amount: classified.amount,

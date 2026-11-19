@@ -242,6 +242,9 @@ msgstr "dwr が誰なのか調べる。"
 msgid "Extreme fear"
 msgstr "極度の恐怖"
 
+msgid "Allowance spender"
+msgstr ""
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
 
@@ -330,6 +333,9 @@ msgstr "リスト表示"
 
 msgid "Made with AI"
 msgstr "AIで作成"
+
+msgid "Approve first"
+msgstr ""
 
 msgid "Retry"
 msgstr "再試行"
@@ -510,6 +516,10 @@ msgstr "{who} が {formatted} {0} を使用することを承認"
 
 msgid "Scroll tabs left"
 msgstr "タブを左にスクロール"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr ""
 
 msgid "US Spot BTC ETF Flows"
 msgstr "米国現物 BTC ETF の資金フロー"
@@ -973,6 +983,9 @@ msgstr "会話が見つかりません。"
 
 msgid "You're out of AI credits. Redeem a code to keep chatting."
 msgstr "AI クレジットが不足しています。コードを引き換えてチャットを続けてください。"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr ""
 
 msgid "Next month"
 msgstr "次の月"
@@ -2432,6 +2445,9 @@ msgstr "このチャットをブックマークできませんでした。"
 
 msgid "BTC Mining Difficulty"
 msgstr "BTC マイニング難易度"
+
+msgid "Allowance token"
+msgstr ""
 
 msgid "Try again ({retryIn}s)"
 msgstr "再試行（{retryIn} 秒）"

@@ -845,6 +845,9 @@ msgstr "最多抑制器"
 msgid "Avg"
 msgstr "平均"
 
+msgid "Allowance spender"
+msgstr ""
+
 msgid "Claim winnings"
 msgstr "領取獎金"
 
@@ -1161,6 +1164,9 @@ msgstr "市场"
 
 msgid "Your posts have published successfully."
 msgstr "您的貼文已成功發佈。"
+
+msgid "Approve first"
+msgstr ""
 
 msgid "Retry"
 msgstr "重試"
@@ -1684,6 +1690,10 @@ msgstr "未找到加密數據。"
 
 msgid "New Connect"
 msgstr "連接新帳號"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr ""
 
 msgid "US Spot BTC ETF Flows"
 msgstr "美國現貨 BTC ETF 資金流"
@@ -3543,6 +3553,9 @@ msgstr "透過 Firefly 掌握最新動態！"
 
 msgid "Log in with your X account to view"
 msgstr "使用你的 X 帳戶登入以查看"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr ""
 
 msgid "Rewards have been sent to your account."
 msgstr "獎勵已發送至你的帳戶。"
@@ -8772,6 +8785,9 @@ msgstr "創建預約貼文串失敗。"
 
 msgid "Article liked."
 msgstr "按赞成功。"
+
+msgid "Allowance token"
+msgstr ""
 
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "此操作無法撤銷，預約發送將被取消。"

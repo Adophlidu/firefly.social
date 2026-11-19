@@ -197,6 +197,9 @@ msgstr "네이티브 토큰"
 msgid "Extreme fear"
 msgstr "극단적 공포"
 
+msgid "Allowance spender"
+msgstr ""
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "사용자 이름은 문자 또는 숫자로 시작해야 하며 중간에는 밑줄(_)만 사용할 수 있습니다"
 
@@ -261,6 +264,9 @@ msgstr "결제"
 
 msgid "Unfollow {displayHandle}"
 msgstr "{displayHandle}님 팔로우 취소"
+
+msgid "Approve first"
+msgstr ""
 
 msgid "Retry"
 msgstr "다시 시도"
@@ -417,6 +423,10 @@ msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
 
 msgid "Scroll tabs left"
 msgstr "탭 왼쪽으로 스크롤"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr ""
 
 msgid "US Spot BTC ETF Flows"
 msgstr "미국 현물 BTC ETF 자금 흐름"
@@ -808,6 +818,9 @@ msgstr "소스 1개 탐색 중"
 
 msgid "Market Data"
 msgstr "시장 데이터"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr ""
 
 msgid "Next month"
 msgstr "다음 달"
@@ -1875,6 +1888,9 @@ msgstr "거절됨"
 
 msgid "BTC Mining Difficulty"
 msgstr "BTC 채굴 난이도"
+
+msgid "Allowance token"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

@@ -242,6 +242,9 @@ msgstr "看看 dwr 是誰。"
 msgid "Extreme fear"
 msgstr "極度恐懼"
 
+msgid "Allowance spender"
+msgstr ""
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "使用者名稱必須以字母或數字開頭，中間僅允許使用下劃線 (_)"
 
@@ -330,6 +333,9 @@ msgstr "清單檢視"
 
 msgid "Made with AI"
 msgstr "AI 創作"
+
+msgid "Approve first"
+msgstr ""
 
 msgid "Retry"
 msgstr "重試"
@@ -510,6 +516,10 @@ msgstr "核准 {who} 支出 {formatted} {0}"
 
 msgid "Scroll tabs left"
 msgstr "向左捲動標籤"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr ""
 
 msgid "US Spot BTC ETF Flows"
 msgstr "美國現貨 BTC ETF 資金流"
@@ -973,6 +983,9 @@ msgstr "找不到該對話。"
 
 msgid "You're out of AI credits. Redeem a code to keep chatting."
 msgstr "AI Token 不足，請使用兌換碼後繼續聊天。"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr ""
 
 msgid "Next month"
 msgstr "下個月"
@@ -2432,6 +2445,9 @@ msgstr "無法將此對話加入書籤。"
 
 msgid "BTC Mining Difficulty"
 msgstr "BTC 挖礦難度"
+
+msgid "Allowance token"
+msgstr ""
 
 msgid "Try again ({retryIn}s)"
 msgstr "重試（{retryIn} 秒）"

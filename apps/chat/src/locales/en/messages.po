@@ -245,6 +245,9 @@ msgstr "Find out who dwr is."
 msgid "Extreme fear"
 msgstr "Extreme fear"
 
+msgid "Allowance spender"
+msgstr "Allowance spender"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "User Name must start with a letter/number, only _ allowed in between"
 
@@ -334,6 +337,9 @@ msgstr "List view"
 
 msgid "Made with AI"
 msgstr "Made with AI"
+
+msgid "Approve first"
+msgstr "Approve first"
 
 msgid "Retry"
 msgstr "Retry"
@@ -514,6 +520,10 @@ msgstr "Approve {who} to spend {formatted} {0}"
 
 msgid "Scroll tabs left"
 msgstr "Scroll tabs left"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
 
 msgid "US Spot BTC ETF Flows"
 msgstr "US Spot BTC ETF Flows"
@@ -978,6 +988,9 @@ msgstr "Conversation not found."
 
 msgid "You're out of AI credits. Redeem a code to keep chatting."
 msgstr "You're out of AI credits. Redeem a code to keep chatting."
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
 
 msgid "Next month"
 msgstr "Next month"
@@ -2449,6 +2462,9 @@ msgstr "Could not bookmark this chat."
 
 msgid "BTC Mining Difficulty"
 msgstr "BTC Mining Difficulty"
+
+msgid "Allowance token"
+msgstr "Allowance token"
 
 msgid "Try again ({retryIn}s)"
 msgstr "Try again ({retryIn}s)"

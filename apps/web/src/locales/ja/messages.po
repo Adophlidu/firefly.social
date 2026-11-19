@@ -845,6 +845,9 @@ msgstr "インヒビター最多"
 msgid "Avg"
 msgstr "平均"
 
+msgid "Allowance spender"
+msgstr ""
+
 msgid "Claim winnings"
 msgstr "賞金を受け取る"
 
@@ -1161,6 +1164,9 @@ msgstr "マーケット"
 
 msgid "Your posts have published successfully."
 msgstr "投稿が正常に公開されました。"
+
+msgid "Approve first"
+msgstr ""
 
 msgid "Retry"
 msgstr "再試行"
@@ -1684,6 +1690,10 @@ msgstr "暗号化されたデータが見つかりませんでした。"
 
 msgid "New Connect"
 msgstr "新しい接続"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr ""
 
 msgid "US Spot BTC ETF Flows"
 msgstr "米国現物 BTC ETF の資金フロー"
@@ -3543,6 +3553,9 @@ msgstr "Firefly で最新情報をキャッチ！"
 
 msgid "Log in with your X account to view"
 msgstr "表示するには X アカウントでログイン"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr ""
 
 msgid "Rewards have been sent to your account."
 msgstr "報酬がアカウントに送金されました。"
@@ -8772,6 +8785,9 @@ msgstr "予約スレッド投稿の作成に失敗しました。"
 
 msgid "Article liked."
 msgstr "記事にいいねしました。"
+
+msgid "Allowance token"
+msgstr ""
 
 msgid "This can’t be undone, and the scheduled send will be cancelled."
 msgstr "この操作は元に戻せず、予約送信はキャンセルされます。"
