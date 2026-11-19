@@ -52,7 +52,12 @@ describe('modalStack', () => {
     it('locks body scroll only while any modal is open', () => {
         const scrollTo = vi.fn();
         vi.stubGlobal('document', { body: { style: {} } });
-        vi.stubGlobal('window', { scrollY: 120, scrollTo });
+        vi.stubGlobal('window', {
+            scrollY: 120,
+            scrollTo,
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+        });
 
         const popCompose = push('compose');
         const popGif = push('gif');
@@ -63,6 +68,32 @@ describe('modalStack', () => {
         popCompose();
         expect(document.body.style.position).toBe('');
         expect(scrollTo).toHaveBeenCalledWith(0, 120);
+
+        vi.unstubAllGlobals();
+    });
+
+    it('hides page scroll events while locked so window-scroll lists keep their rows', () => {
+        const doc = { body: { style: {} } };
+        const addEventListener = vi.fn();
+        const removeEventListener = vi.fn();
+        vi.stubGlobal('document', doc);
+        vi.stubGlobal('window', { scrollY: 120, scrollTo: vi.fn(), addEventListener, removeEventListener });
+
+        const pop = push('compose');
+        expect(addEventListener).toHaveBeenCalledWith('scroll', expect.any(Function), true);
+        const swallow = addEventListener.mock.calls[0]![1] as (event: Event) => void;
+
+        const pageScroll = { target: doc, stopImmediatePropagation: vi.fn() };
+        swallow(pageScroll as unknown as Event);
+        expect(pageScroll.stopImmediatePropagation).toHaveBeenCalled();
+
+        // Scrollable areas inside the modal keep their scroll events.
+        const elementScroll = { target: {}, stopImmediatePropagation: vi.fn() };
+        swallow(elementScroll as unknown as Event);
+        expect(elementScroll.stopImmediatePropagation).not.toHaveBeenCalled();
+
+        pop();
+        expect(removeEventListener).toHaveBeenCalledWith('scroll', swallow, true);
 
         vi.unstubAllGlobals();
     });
