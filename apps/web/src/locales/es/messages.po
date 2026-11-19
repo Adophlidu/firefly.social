@@ -3832,9 +3832,6 @@ msgstr "RESPONDER a<0><1>@{0}</1></0>"
 msgid "Total Losses"
 msgstr "Pérdidas Totales"
 
-msgid "Event Duration: Now until 2026-11-26 15:00 UTC"
-msgstr "Duración del evento: desde ahora hasta 2026-11-26 15:00 UTC"
-
 msgid "This service can't be configured here."
 msgstr "Este servicio no se puede configurar aquí."
 
@@ -7093,6 +7090,9 @@ msgstr "No se pudieron eliminar los chats."
 
 msgid "Pin {marketDisplayName}"
 msgstr "Anclar {marketDisplayName}"
+
+msgid "Event Duration: Now until {formattedEndTime} UTC"
+msgstr "Duración del evento: desde ahora hasta {formattedEndTime} UTC"
 
 msgid "Closed PNL"
 msgstr "PNL realizado"

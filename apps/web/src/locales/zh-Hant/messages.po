@@ -3812,9 +3812,6 @@ msgstr "回覆<0><1>@{0}</1></0>"
 msgid "Total Losses"
 msgstr "總損失"
 
-msgid "Event Duration: Now until 2026-11-26 15:00 UTC"
-msgstr "活動時間：即日起至 2026-11-26 15:00 UTC"
-
 msgid "This service can't be configured here."
 msgstr "該服務無法在此處設定。"
 
@@ -7052,6 +7049,9 @@ msgstr "刪除聊天失敗。"
 
 msgid "Pin {marketDisplayName}"
 msgstr "釘選 {marketDisplayName}"
+
+msgid "Event Duration: Now until {formattedEndTime} UTC"
+msgstr "活動時間：即日起至 {formattedEndTime} UTC"
 
 msgid "Closed PNL"
 msgstr "已實現盈虧"

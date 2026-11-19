@@ -3831,9 +3831,6 @@ msgstr "REPLY to<0><1>@{0}</1></0>"
 msgid "Total Losses"
 msgstr "Total Losses"
 
-msgid "Event Duration: Now until 2026-11-26 15:00 UTC"
-msgstr "Event Duration: Now until 2026-11-26 15:00 UTC"
-
 msgid "This service can't be configured here."
 msgstr "This service can't be configured here."
 
@@ -7092,6 +7089,9 @@ msgstr "Failed to delete chats."
 
 msgid "Pin {marketDisplayName}"
 msgstr "Pin {marketDisplayName}"
+
+msgid "Event Duration: Now until {formattedEndTime} UTC"
+msgstr "Event Duration: Now until {formattedEndTime} UTC"
 
 msgid "Closed PNL"
 msgstr "Closed PNL"

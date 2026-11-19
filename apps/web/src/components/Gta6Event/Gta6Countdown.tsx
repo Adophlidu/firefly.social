@@ -4,7 +4,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
-import { GTA6_EVENT_END_TIME, GTA6_EVENT_START_TIME } from '#/components/Gta6Event/constants.js';
+import type { ActivityPeriod } from '#/helpers/resolveActivityPeriod.js';
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -15,18 +15,18 @@ const DAY = 24 * HOUR;
  * Milliseconds left until the event ends, or null outside the event window.
  * Undefined before mount so SSR and hydration agree.
  */
-function useRemaining() {
+function useRemaining({ startTime, endTime }: ActivityPeriod) {
     const [remaining, setRemaining] = useState<number | null>();
 
     useEffect(() => {
         const update = () => {
             const now = Date.now();
-            setRemaining(now >= GTA6_EVENT_START_TIME && now < GTA6_EVENT_END_TIME ? GTA6_EVENT_END_TIME - now : null);
+            setRemaining(now >= startTime && now < endTime ? endTime - now : null);
         };
         update();
         const timer = setInterval(update, SECOND);
         return () => clearInterval(timer);
-    }, []);
+    }, [startTime, endTime]);
 
     return remaining;
 }
@@ -52,8 +52,13 @@ function Separator() {
     return <span className="gta6-colon pb-3 font-gta6Outfit text-[22px] font-bold leading-none text-[#ff2a85]">:</span>;
 }
 
-export const Gta6Countdown = memo(function Gta6Countdown({ className }: { className?: string }) {
-    const remaining = useRemaining();
+interface Props {
+    period: ActivityPeriod;
+    className?: string;
+}
+
+export const Gta6Countdown = memo(function Gta6Countdown({ period, className }: Props) {
+    const remaining = useRemaining(period);
 
     // Only shown while the event is running.
     if (remaining === null) return null;

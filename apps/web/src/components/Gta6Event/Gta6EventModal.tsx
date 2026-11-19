@@ -14,6 +14,7 @@ import { Gta6Markets } from '#/components/Gta6Event/Gta6Markets.js';
 import { Gta6Rules } from '#/components/Gta6Event/Gta6Rules.js';
 import { Gta6Ticker } from '#/components/Gta6Event/Gta6Ticker.js';
 import { gta6Chivo, gta6Outfit } from '#/fonts/gta6.js';
+import type { ActivityPeriod } from '#/helpers/resolveActivityPeriod.js';
 import { useComeBack } from '#/hooks/useComeback.js';
 
 /**
@@ -21,7 +22,7 @@ import { useComeBack } from '#/hooks/useComeback.js';
  * iframe campaign pages (close bar on desktop, rounded sheet below), but with
  * the campaign rendered natively.
  */
-export const Gta6EventModal = memo(function Gta6EventModal() {
+export const Gta6EventModal = memo(function Gta6EventModal({ period }: { period: ActivityPeriod }) {
     const onClose = useComeBack();
     const inApp = useAgent() === Agent.FireflyApp;
 
@@ -60,10 +61,10 @@ export const Gta6EventModal = memo(function Gta6EventModal() {
                 )}
                 <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-12 px-6 py-10 max-md:gap-8 max-md:px-4 max-md:py-6">
                     <div className="flex w-full flex-col gap-4">
-                        <Gta6Hero />
+                        <Gta6Hero period={period} />
                         <Gta6Ticker />
                     </div>
-                    <Gta6Rules />
+                    <Gta6Rules endTime={period.endTime} />
                     <Gta6Markets />
                 </div>
             </div>

@@ -3812,9 +3812,6 @@ msgstr "<0><1>@{0}</1></0>에게 답글"
 msgid "Total Losses"
 msgstr "총 손실"
 
-msgid "Event Duration: Now until 2026-11-26 15:00 UTC"
-msgstr "이벤트 기간: 지금부터 2026-11-26 15:00 UTC까지"
-
 msgid "This service can't be configured here."
 msgstr "이 서비스는 여기에서 설정할 수 없습니다."
 
@@ -7052,6 +7049,9 @@ msgstr "채팅을 삭제하지 못했습니다."
 
 msgid "Pin {marketDisplayName}"
 msgstr "{marketDisplayName} 고정"
+
+msgid "Event Duration: Now until {formattedEndTime} UTC"
+msgstr "이벤트 기간: 지금부터 {formattedEndTime} UTC까지"
 
 msgid "Closed PNL"
 msgstr "실현 손익"

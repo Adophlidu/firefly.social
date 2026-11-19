@@ -2,8 +2,11 @@ import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, memo } from 'react';
 
 import { Image } from '#/esm/Image.js';
+import { formatEventTimestamp } from '#/helpers/formatTimestamp.js';
 
-export const Gta6Rules = memo(function Gta6Rules() {
+export const Gta6Rules = memo(function Gta6Rules({ endTime }: { endTime: number }) {
+    const formattedEndTime = formatEventTimestamp(endTime, 'YYYY-MM-DD HH:mm');
+
     return (
         <section
             className="gta6-rise-in flex w-full flex-col gap-3"
@@ -24,7 +27,7 @@ export const Gta6Rules = memo(function Gta6Rules() {
 
                 <div className="relative flex">
                     <span className="rounded-[12px] border border-[rgba(255,210,63,0.3)] bg-[rgba(255,210,63,0.2)] px-2.5 py-0.5 font-gta6Outfit text-[11px] font-bold leading-4 text-[#ffd23f]">
-                        <Trans>Event Duration: Now until 2026-11-26 15:00 UTC</Trans>
+                        <Trans>Event Duration: Now until {formattedEndTime} UTC</Trans>
                     </span>
                 </div>
 

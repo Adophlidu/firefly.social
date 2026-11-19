@@ -5,12 +5,13 @@ import { type CSSProperties, memo } from 'react';
 
 import { Gta6Countdown } from '#/components/Gta6Event/Gta6Countdown.js';
 import { Image } from '#/esm/Image.js';
+import type { ActivityPeriod } from '#/helpers/resolveActivityPeriod.js';
 
 function delay(ms: number) {
     return { '--gta6-delay': `${ms}ms` } as CSSProperties;
 }
 
-export const Gta6Hero = memo(function Gta6Hero() {
+export const Gta6Hero = memo(function Gta6Hero({ period }: { period: ActivityPeriod }) {
     return (
         <section className="gta6-rise-in relative flex min-h-[340px] w-full items-center overflow-hidden rounded-[28px] border border-[#3f3266] bg-[#1d1636] py-[27.75px] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)] max-md:min-h-[260px]">
             <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -50,11 +51,11 @@ export const Gta6Hero = memo(function Gta6Hero() {
                 >
                     <Trans>Trade GTA 6 markets on Firefly for three ways to win a US PSN/Xbox gift card or USDC!</Trans>
                 </p>
-                <Gta6Countdown className="gta6-rise-in pt-2 min-[1024px]:hidden" />
+                <Gta6Countdown period={period} className="gta6-rise-in pt-2 min-[1024px]:hidden" />
             </div>
 
             {/* Bottom-right of the banner on desktop; under the copy once the banner gets narrow. */}
-            <Gta6Countdown className="gta6-rise-in absolute bottom-10 right-12 max-[1023px]:hidden" />
+            <Gta6Countdown period={period} className="gta6-rise-in absolute bottom-10 right-12 max-[1023px]:hidden" />
 
             <div aria-hidden className="gta6-strip absolute inset-x-0 top-0 h-1" />
         </section>

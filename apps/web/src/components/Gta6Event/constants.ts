@@ -1,6 +1,8 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 
+import type { ActivityPeriod } from '#/helpers/resolveActivityPeriod.js';
+
 /** Name of the backend activity that carries the page's title, description and OG image. */
 export const GTA6_EVENT_NAME = 'gta6';
 
@@ -9,11 +11,14 @@ export const GTA6_EVENT_PATHNAME = '/event/gta6';
 /** DOM id of the featured markets section, the scroll target of the live odds strip. */
 export const GTA6_MARKETS_SECTION_ID = 'gta6-markets';
 
-/** 2026-11-20 00:00 UTC. */
-export const GTA6_EVENT_START_TIME = Date.UTC(2026, 10, 20, 0, 0, 0);
-
-/** 2026-11-26 15:00 UTC. */
-export const GTA6_EVENT_END_TIME = Date.UTC(2026, 10, 26, 15, 0, 0);
+/**
+ * Used when the backend activity is missing or its times are invalid:
+ * 2026-11-20 00:00 UTC to 2026-11-26 15:00 UTC.
+ */
+export const GTA6_EVENT_FALLBACK_PERIOD: ActivityPeriod = {
+    startTime: Date.UTC(2026, 10, 20, 0, 0, 0),
+    endTime: Date.UTC(2026, 10, 26, 15, 0, 0),
+};
 
 /** Volume (USD) a market needs for 2, 3, 4 and 5 wanted stars; anything below the first gets 1. */
 export const GTA6_HEAT_THRESHOLDS = [10_000, 50_000, 100_000, 200_000];

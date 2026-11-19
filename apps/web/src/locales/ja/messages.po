@@ -3812,9 +3812,6 @@ msgstr "<0><1>@{0}</1></0> に返信"
 msgid "Total Losses"
 msgstr "総損失"
 
-msgid "Event Duration: Now until 2026-11-26 15:00 UTC"
-msgstr "開催期間：現在〜2026-11-26 15:00 UTC"
-
 msgid "This service can't be configured here."
 msgstr "このサービスはここでは設定できません。"
 
@@ -7052,6 +7049,9 @@ msgstr "チャットを削除できませんでした。"
 
 msgid "Pin {marketDisplayName}"
 msgstr "{marketDisplayName} をピン留め"
+
+msgid "Event Duration: Now until {formattedEndTime} UTC"
+msgstr "開催期間：現在〜{formattedEndTime} UTC"
 
 msgid "Closed PNL"
 msgstr "確定損益"
