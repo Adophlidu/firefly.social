@@ -1,6 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { StarIcon } from '@dimensiondev/icons/StarIcon';
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 import { cn } from '@dimensiondev/utils/cn';
@@ -28,9 +29,9 @@ import { openUrl } from '#/helpers/openUrl.js';
 import { resolveTopOutcomes, type TopOutcome } from '#/helpers/prediction/resolveTopOutcomes.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 
-/** Counts up to `value` once `active`; jumps straight there for reduced-motion users. */
-function useCountUp(value: number, active: boolean) {
-    const reducedMotion = useReducedMotion();
+/** Counts up to `value` once `active`; jumps straight there when `instant` or for reduced-motion users. */
+function useCountUp(value: number, active: boolean, instant: boolean) {
+    const reducedMotion = useReducedMotion() || instant;
     const [current, setCurrent] = useState(0);
     const currentRef = useRef(0);
 
@@ -59,11 +60,13 @@ interface OptionProps {
     rank: number;
     outcome: TopOutcome;
     active: boolean;
+    /** Show the final values at once instead of animating to them. */
+    instant: boolean;
 }
 
-const Gta6MarketOption = memo(function Gta6MarketOption({ rank, outcome, active }: OptionProps) {
+const Gta6MarketOption = memo(function Gta6MarketOption({ rank, outcome, active, instant }: OptionProps) {
     const leading = rank === 1;
-    const percent = useCountUp(outcome.percent, active);
+    const percent = useCountUp(outcome.percent, active, instant);
 
     return (
         <div className="flex w-full flex-col gap-1.5 rounded-[16px] border border-[#3f3266] bg-[#282046] p-3">
@@ -100,7 +103,8 @@ const Gta6MarketOption = memo(function Gta6MarketOption({ rank, outcome, active 
             <div className="h-2 w-full overflow-hidden rounded-full bg-[#120e24]">
                 <div
                     className={cn(
-                        'gta6-bar-fill h-full rounded-full',
+                        'h-full rounded-full',
+                        { 'gta6-bar-fill': !instant },
                         leading ? 'bg-[color:var(--gta6-accent)]' : 'bg-[#64748b]',
                     )}
                     style={{ width: active ? `${outcome.percent}%` : '0%' }}
@@ -188,6 +192,9 @@ function useLapPath(ref: RefObject<HTMLElement | null>) {
     return path;
 }
 
+/** Everything below Tailwind's `md` breakpoint (619px). */
+const COMPACT_QUERY = '(max-width: 618px)';
+
 interface Props {
     market: Gta6Market;
     index: number;
@@ -199,6 +206,9 @@ export const Gta6MarketCard = memo(function Gta6MarketCard({ market, index }: Pr
     const inView = useInView(ref, { once: true, margin: '0px 0px -8% 0px' });
     const accent = GTA6_ACCENTS[market.accent];
     const lapPath = useLapPath(ref);
+    // Below the md breakpoint the cards are simply there: no reveal on scroll, no count-up. A card
+    // that waits for the intersection observer stayed invisible in the Android app's web view.
+    const isCompact = useMediaQuery(COMPACT_QUERY);
 
     const href = RouteResolver.betsEventDetail(PredictionPlatform.Polymarket, market.slug);
 
@@ -221,7 +231,7 @@ export const Gta6MarketCard = memo(function Gta6MarketCard({ market, index }: Pr
     return (
         <div
             ref={ref}
-            className={inView ? 'gta6-rise-in' : 'opacity-0'}
+            className={inView ? 'gta6-card-reveal' : 'md:opacity-0'}
             style={{ '--gta6-delay': `${(index % 3) * 90}ms` } as CSSProperties}
         >
             <Link
@@ -278,7 +288,13 @@ export const Gta6MarketCard = memo(function Gta6MarketCard({ market, index }: Pr
                 <div className="flex w-full flex-col gap-2.5 pt-[14px]">
                     {outcomes.length ? (
                         outcomes.map((outcome, i) => (
-                            <Gta6MarketOption key={outcome.id} rank={i + 1} outcome={outcome} active={inView} />
+                            <Gta6MarketOption
+                                key={outcome.id}
+                                rank={i + 1}
+                                outcome={outcome}
+                                active={inView || isCompact}
+                                instant={isCompact}
+                            />
                         ))
                     ) : isPending ? (
                         <>

@@ -9,7 +9,15 @@ export const Gta6Markets = memo(function Gta6Markets() {
     return (
         <section id={GTA6_MARKETS_SECTION_ID} className="flex w-full scroll-mt-6 flex-col gap-5">
             <div className="flex items-center gap-2">
-                <Image src="/image/gta6/markets.svg" alt="" width={20} height={20} unoptimized className="shrink-0" />
+                <Image
+                    src="/image/gta6/markets.svg"
+                    alt=""
+                    width={20}
+                    height={20}
+                    unoptimized
+                    loading="eager"
+                    className="shrink-0"
+                />
                 <h2 className="font-gta6Chivo text-[24px] font-bold leading-[30px] tracking-[0.6px] text-white max-md:text-[20px]">
                     <Trans>GTA 6 Featured Prediction Markets</Trans>
                 </h2>

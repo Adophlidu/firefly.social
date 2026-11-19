@@ -164,6 +164,14 @@
     animation-delay: var(--gta6-delay, 0s);
 }
 
+/* Market cards rise in as they scroll into view, from the md breakpoint up only. */
+@media (min-width: 619px) {
+    .gta6-card-reveal {
+        animation: gta6-rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: var(--gta6-delay, 0s);
+    }
+}
+
 /* Rules card corner glow. */
 @keyframes gta6-corner-breathe {
     0%,
@@ -436,6 +444,7 @@
     .gta6-artwork,
     .gta6-corner-glow,
     .gta6-rise-in,
+    .gta6-card-reveal,
     .gta6-tick,
     .gta6-colon,
     .gta6-ticker-track,

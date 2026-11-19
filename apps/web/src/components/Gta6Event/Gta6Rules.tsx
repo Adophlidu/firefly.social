@@ -13,7 +13,15 @@ export const Gta6Rules = memo(function Gta6Rules({ endTime }: { endTime: number 
             style={{ '--gta6-delay': '200ms' } as CSSProperties}
         >
             <div className="flex items-center gap-2">
-                <Image src="/image/gta6/rules.svg" alt="" width={20} height={20} unoptimized className="shrink-0" />
+                <Image
+                    src="/image/gta6/rules.svg"
+                    alt=""
+                    width={20}
+                    height={20}
+                    unoptimized
+                    loading="eager"
+                    className="shrink-0"
+                />
                 <h2 className="font-gta6Chivo text-[24px] font-bold leading-[30px] tracking-[0.6px] text-white max-md:text-[20px]">
                     <Trans>Rewards & Rules</Trans>
                 </h2>
