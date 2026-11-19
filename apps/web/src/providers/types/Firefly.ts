@@ -428,6 +428,9 @@ export interface CreateLensAccountV2Response extends PublicLensAccountV2Response
     lens_refresh_token: string;
 }
 
+/** Raw response of `POST /v2/lens_account/updateName` — no session tokens. */
+export interface UpdateLensAccountV2NameResponse extends PublicLensAccountV2Response {}
+
 /**
  * Raw response of `GET /v2/lens_account/account` (an array, at most one record — the
  * caller's own). Tokens are only present when the backend's live credential refresh

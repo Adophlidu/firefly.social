@@ -22,6 +22,7 @@ import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueu
 import { updateProfile } from '#/providers/firefly/endpoint/updateProfile.js';
 import { captureEditProfileSuccessEvent } from '#/providers/telemetry/captureProfileActionEvent.js';
 import type { FireflyProfileUpdateParams } from '#/providers/types/Firefly.js';
+import { syncFireflyLensProfile } from '#/services/syncFireflyLensProfile.js';
 import { uploadToS3 } from '#/services/uploadToS3.js';
 
 export function EditFireflyProfileForm() {
@@ -45,6 +46,7 @@ export function EditFireflyProfileForm() {
             };
             if (values.avatar) params.avatar = await uploadToS3(values.avatar);
             await updateProfile(params);
+            syncFireflyLensProfile({ displayName: values.displayName, avatar: params.avatar });
             await queryClient.refetchQueries({ queryKey: ['wallet-profiles'] });
             await queryClient.refetchQueries({ queryKey: ['allConnections'] });
             await queryClient.refetchQueries({ queryKey: ['firefly-profile'] });
