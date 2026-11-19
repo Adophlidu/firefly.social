@@ -27,6 +27,7 @@ import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { PerpsPinButton } from '@dimensiondev/ui/PerpsPinButton';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
 import {
@@ -93,6 +94,8 @@ interface Props {
     markets: PerpsMarketItem[];
     selectedCoin: string;
     leverage?: string;
+    /** Market metadata is still loading: skeleton rows stand in for the market list. */
+    isLoading?: boolean;
     description?: string;
     onSelect: (coin: string) => void;
     onSelectedFavoriteChange?: (favorite: boolean) => void;
@@ -108,6 +111,7 @@ function formatChange(value: string | undefined, ratio: number | undefined, szDe
 
 const MARKET_ROW_HEIGHT = 46;
 const MARKET_LIST_MAX_HEIGHT = 294;
+const MARKET_SKELETON_KEYS = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5'] as const;
 
 function getMarketKey(_: number, market: PerpsMarketItem) {
     return market.coin;
@@ -205,6 +209,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     markets,
     selectedCoin,
     leverage,
+    isLoading,
     description,
     onSelect,
     onSelectedFavoriteChange,
@@ -598,6 +603,12 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                         computeItemKey={getMarketKey}
                                         itemContent={renderMarketRow}
                                     />
+                                ) : isLoading ? (
+                                    <div role="status" aria-label={t`Loading markets`} className="flex flex-col p-2">
+                                        {MARKET_SKELETON_KEYS.map((key) => (
+                                            <Skeleton key={key} className="h-10 w-full" />
+                                        ))}
+                                    </div>
                                 ) : (
                                     <NoResultsFallback size="sm" message={<Trans>No markets found</Trans>} />
                                 )}
@@ -635,7 +646,11 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                     >
                                         {selectedMarketDisplayName}
                                     </span>
-                                    <Badge className={styles.marketLeverage}>{leverage ?? '--'}</Badge>
+                                    {isLoading ? (
+                                        <Skeleton className="h-5 w-10 shrink-0" />
+                                    ) : (
+                                        <Badge className={styles.marketLeverage}>{leverage ?? '--'}</Badge>
+                                    )}
                                     <ChevronDownIcon
                                         className={cn(
                                             styles.marketArrow,

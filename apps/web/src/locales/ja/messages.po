@@ -7971,6 +7971,9 @@ msgstr "切断に失敗しました。"
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/> と <1/> があなたの<2>取引</2>にいいねしました"
 
+msgid "Loading markets"
+msgstr ""
+
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "投稿・トークン・DAO・予測をひとつのアカウントで"
 

@@ -3,6 +3,7 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -34,6 +35,8 @@ interface SelectOption<T extends string | number> {
     label: string;
     value: T;
 }
+
+const BOOK_SKELETON_KEYS = ['b0', 'b1', 'b2', 'b3', 'b4'] as const;
 
 interface OrderBookSelectProps<T extends string | number> {
     label: string;
@@ -256,9 +259,18 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                     </span>
                 </div>
                 {isLoading ? (
-                    <p className="flex flex-1 items-center justify-center text-sm text-second">
-                        <Trans>Loading order book…</Trans>
-                    </p>
+                    <div role="status" className="flex min-h-0 flex-1 flex-col gap-1.5 py-1">
+                        <span className="sr-only">
+                            <Trans>Loading order book…</Trans>
+                        </span>
+                        {BOOK_SKELETON_KEYS.map((key) => (
+                            <Skeleton key={`ask-${key}`} className="h-4 w-full" />
+                        ))}
+                        <Skeleton className="my-1 h-9 w-full" />
+                        {BOOK_SKELETON_KEYS.map((key) => (
+                            <Skeleton key={`bid-${key}`} className="h-4 w-full" />
+                        ))}
+                    </div>
                 ) : null}
                 {error ? (
                     <div

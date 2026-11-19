@@ -13,6 +13,7 @@ import {
 import { formatPerpsFunding, formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import { type PerpsAddress, usePerpsClient } from '@dimensiondev/perps-react';
 import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
+import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -73,7 +74,13 @@ function formatFundingCountdown(now: number) {
     return [hours, minutes, seconds].map((value) => value.toString().padStart(2, '0')).join(':');
 }
 
-const PerpsFundingMetric = memo(function PerpsFundingMetric({ funding }: { funding?: string }) {
+const PerpsFundingMetric = memo(function PerpsFundingMetric({
+    funding,
+    isLoading,
+}: {
+    funding?: string;
+    isLoading: boolean;
+}) {
     const [countdown, setCountdown] = useState('--:--:--');
 
     useEffect(() => {
@@ -92,9 +99,13 @@ const PerpsFundingMetric = memo(function PerpsFundingMetric({ funding }: { fundi
             label={<Trans>Funding/Countdown</Trans>}
             value={
                 <>
-                    <span className={hasRate ? (rate.gte(0) ? 'text-success' : 'text-fail') : undefined}>
-                        <PerpsRollingNumber value={rateText} numericValue={funding} />
-                    </span>
+                    {isLoading ? (
+                        <Skeleton className="h-5 w-12" />
+                    ) : (
+                        <span className={hasRate ? (rate.gte(0) ? 'text-success' : 'text-fail') : undefined}>
+                            <PerpsRollingNumber value={rateText} numericValue={funding} />
+                        </span>
+                    )}
                     <span>{countdown}</span>
                 </>
             }
@@ -191,7 +202,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     const searchParams = useSearchParams();
     const openFireflyWallet = useOpenFireflyWallet();
     const selectedMarketDisplayName = toPerpsMarketDisplayName(selectedCoin);
-    const { coinInfo, markets, rawCoin, error } = usePerpsMarketData(selectedCoin);
+    const { coinInfo, isLoading: isMarketsLoading, markets, rawCoin, error } = usePerpsMarketData(selectedCoin);
     const { evm: privyEvmAddress } = usePrivyAddresses();
     const accountAddress = privyEvmAddress as PerpsAddress | undefined;
     const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
@@ -318,6 +329,8 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     }, []);
 
     const change = coinInfo?.priceDiffRatio;
+    // Skeletons replace the '--' placeholders while the first price is still on its way (#11611).
+    const isMarketLoading = !coinInfo;
     const markPrice = new BigNumber(coinInfo?.assetCtx?.markPx ?? '');
     const previousPrice = new BigNumber(coinInfo?.assetCtx?.prevDayPx ?? '');
     const changeAmount = markPrice.isFinite() && previousPrice.isFinite() ? markPrice.minus(previousPrice) : undefined;
@@ -402,6 +415,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             markets={markets}
                             selectedCoin={selectedCoin}
                             leverage={metricValues.leverage}
+                            isLoading={isMarketsLoading}
                             description={annotationQuery.data?.description}
                             onSelect={handleSelectMarket}
                             onSelectedFavoriteChange={setSelectedFavorite}
@@ -422,26 +436,34 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         <div className={styles.mobileMarketSummary}>
                             <div className={styles.mobilePriceSummary}>
                                 <span className={styles.mobilePrice}>
-                                    <PerpsRollingNumber
-                                        value={metricValues.mark}
-                                        numericValue={metricValues.markNumeric}
-                                    />
-                                </span>
-                                <span
-                                    className={cn(
-                                        styles.mobileChange,
-                                        change === undefined
-                                            ? 'text-second'
-                                            : change >= 0
-                                              ? 'text-success'
-                                              : 'text-fail',
+                                    {isMarketLoading ? (
+                                        <Skeleton className="h-7 w-28" />
+                                    ) : (
+                                        <PerpsRollingNumber
+                                            value={metricValues.mark}
+                                            numericValue={metricValues.markNumeric}
+                                        />
                                     )}
-                                >
-                                    <PerpsRollingNumber
-                                        value={metricValues.change}
-                                        numericValue={metricValues.changeNumeric}
-                                    />
                                 </span>
+                                {isMarketLoading ? (
+                                    <Skeleton className="h-5 w-20" />
+                                ) : (
+                                    <span
+                                        className={cn(
+                                            styles.mobileChange,
+                                            change === undefined
+                                                ? 'text-second'
+                                                : change >= 0
+                                                  ? 'text-success'
+                                                  : 'text-fail',
+                                        )}
+                                    >
+                                        <PerpsRollingNumber
+                                            value={metricValues.change}
+                                            numericValue={metricValues.changeNumeric}
+                                        />
+                                    </span>
+                                )}
                             </div>
                         </div>
                     </div>
@@ -450,10 +472,14 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             <PerpsMetric
                                 label={<Trans>Mark</Trans>}
                                 value={
-                                    <PerpsRollingNumber
-                                        value={metricValues.mark}
-                                        numericValue={metricValues.markNumeric}
-                                    />
+                                    isMarketLoading ? (
+                                        <Skeleton className="h-5 w-20" />
+                                    ) : (
+                                        <PerpsRollingNumber
+                                            value={metricValues.mark}
+                                            numericValue={metricValues.markNumeric}
+                                        />
+                                    )
                                 }
                                 valueClassName={styles.markMetricValue}
                                 helpLabel={t`About Mark`}
@@ -465,10 +491,14 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         <PerpsMetric
                             label={<Trans>Oracle</Trans>}
                             value={
-                                <PerpsRollingNumber
-                                    value={metricValues.oracle}
-                                    numericValue={metricValues.oracleNumeric}
-                                />
+                                isMarketLoading ? (
+                                    <Skeleton className="h-5 w-16" />
+                                ) : (
+                                    <PerpsRollingNumber
+                                        value={metricValues.oracle}
+                                        numericValue={metricValues.oracleNumeric}
+                                    />
+                                )
                             }
                             valueClassName="min-w-14"
                             helpLabel={t`About Oracle`}
@@ -478,10 +508,14 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             <PerpsMetric
                                 label={<Trans>24h Change</Trans>}
                                 value={
-                                    <PerpsRollingNumber
-                                        value={metricValues.change}
-                                        numericValue={metricValues.changeNumeric}
-                                    />
+                                    isMarketLoading ? (
+                                        <Skeleton className="h-5 w-28" />
+                                    ) : (
+                                        <PerpsRollingNumber
+                                            value={metricValues.change}
+                                            numericValue={metricValues.changeNumeric}
+                                        />
+                                    )
                                 }
                                 valueClassName={cn(
                                     'min-w-28',
@@ -492,10 +526,14 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         <PerpsMetric
                             label={<Trans>24h Volume</Trans>}
                             value={
-                                <PerpsRollingNumber
-                                    value={metricValues.volume.display}
-                                    numericValue={metricValues.volumeNumeric}
-                                />
+                                isMarketLoading ? (
+                                    <Skeleton className="h-5 w-24" />
+                                ) : (
+                                    <PerpsRollingNumber
+                                        value={metricValues.volume.display}
+                                        numericValue={metricValues.volumeNumeric}
+                                    />
+                                )
                             }
                             valueClassName="min-w-24"
                             valueTitle={metricValues.volume.exact}
@@ -503,17 +541,21 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         <PerpsMetric
                             label={<Trans>Open Interest</Trans>}
                             value={
-                                <PerpsRollingNumber
-                                    value={metricValues.interest.display}
-                                    numericValue={metricValues.interestNumeric}
-                                />
+                                isMarketLoading ? (
+                                    <Skeleton className="h-5 w-24" />
+                                ) : (
+                                    <PerpsRollingNumber
+                                        value={metricValues.interest.display}
+                                        numericValue={metricValues.interestNumeric}
+                                    />
+                                )
                             }
                             valueClassName="min-w-24"
                             valueTitle={metricValues.interest.exact}
                             helpLabel={t`About Open Interest`}
                             description={<Trans>The notional value of currently open contracts.</Trans>}
                         />
-                        <PerpsFundingMetric funding={coinInfo?.assetCtx?.funding} />
+                        <PerpsFundingMetric funding={coinInfo?.assetCtx?.funding} isLoading={isMarketLoading} />
                         <span data-testid="perps-market-metric" className="sr-only">
                             <Trans>Maximum leverage</Trans>
                             <span data-testid="perps-market-metric-value">{metricValues.leverage}</span>

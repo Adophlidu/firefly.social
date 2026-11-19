@@ -7971,6 +7971,9 @@ msgstr "연결 해제에 실패했습니다."
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/>님과 <1/>님이 회원님의 <2>거래</2>에 좋아요를 눌렀습니다"
 
+msgid "Loading markets"
+msgstr ""
+
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "게시물, 토큰, DAO, 예측을 하나의 계정으로"
 

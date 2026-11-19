@@ -460,6 +460,7 @@ export enum EventId {
     PERPS_DEPOSIT_GATE_CLICK = 'perps_deposit_gate_click',
     PERPS_DEPOSIT_GATE_SUCCESS = 'perps_deposit_gate_success',
     PERPS_ORDER_SUCCESS = 'perps_order_success',
+    PERPS_FIRST_PRICE = 'perps_first_price',
 
     // SuperFortune ("fortune-telling predictions") on FIFA World Cup game detail
     BETS_SUPERFORTUNE_CLICK = 'bets_superfortune_click',
@@ -3146,6 +3147,14 @@ export interface Events extends Record<EventId, Event> {
             type: 'buy' | 'sell';
             order_type: 'market' | 'limit';
             order_outcome: 'filled' | 'resting' | 'unknown';
+        };
+    };
+    [EventId.PERPS_FIRST_PRICE]: {
+        type: EventType.Interact;
+        parameters: {
+            duration_ms: number;
+            source: 'snapshot' | 'stream';
+            token: string;
         };
     };
 }

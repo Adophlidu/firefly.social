@@ -7971,6 +7971,9 @@ msgstr "斷開綁定失敗。"
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/> 和 <1/> 按赞了你的<2>交易</2>"
 
+msgid "Loading markets"
+msgstr ""
+
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "一個帳戶暢享貼文、代幣、DAO 和預測"
 

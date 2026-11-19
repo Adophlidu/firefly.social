@@ -7,17 +7,25 @@ import {
     pickRawAssetCtxForCoin,
     resolveCoinStatic,
 } from '@dimensiondev/perps-core';
-import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
+import { perpsQueryKeys, usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
+import { useQueryClient } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { toDisplayPerpsMarketName, toRawPerpsMarketName } from '#/components/Perps/marketSelection.js';
+import { fetchPerpsMarketSnapshot } from '#/components/Perps/perpsMarketSnapshot.js';
+import { capturePerpsEvent, formatPerpsTelemetryToken } from '#/providers/telemetry/capturePerpsEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 export function usePerpsMarketData(selectedCoin: string) {
     const client = usePerpsClient();
+    const queryClient = useQueryClient();
     const marketsQuery = usePerpsMarkets();
     const [contexts, setContexts] = useState<Array<[string, PerpAssetContext[]]>>([]);
     const [subscriptionError, setSubscriptionError] = useState<Error | null>(null);
+    // Bumped on every live frame, so a late snapshot that lost the race never rolls prices back.
+    const streamVersion = useRef(0);
+    const contextsSource = useRef<'snapshot' | 'stream'>('stream');
 
     useEffect(() => {
         let disposed = false;
@@ -26,7 +34,11 @@ export function usePerpsMarketData(selectedCoin: string) {
         const connect = () => {
             client.subscriptions
                 .allDexsAssetCtxs((event) => {
-                    if (!disposed) setContexts(event.ctxs);
+                    if (!disposed) {
+                        streamVersion.current += 1;
+                        contextsSource.current = 'stream';
+                        setContexts(event.ctxs);
+                    }
                 })
                 .then((value) => {
                     if (disposed) void value.unsubscribe();
@@ -48,6 +60,27 @@ export function usePerpsMarketData(selectedCoin: string) {
             void subscription?.unsubscribe();
         };
     }, [client]);
+
+    // The snapshot seeds the markets cache and the first price while the stream connects (#11611).
+    useEffect(() => {
+        let disposed = false;
+        const version = streamVersion.current;
+        void fetchPerpsMarketSnapshot()
+            .then((snapshot) => {
+                if (disposed) return;
+                // Metadata is not price data: seed the markets cache even when the stream already won.
+                queryClient.setQueryData(perpsQueryKeys.markets(), snapshot.metas);
+                if (version !== streamVersion.current) return;
+                contextsSource.current = 'snapshot';
+                setContexts(snapshot.contexts);
+            })
+            .catch(() => {
+                // The stream remains the source of truth; a failed seed only keeps the skeleton phase longer.
+            });
+        return () => {
+            disposed = true;
+        };
+    }, [queryClient]);
 
     const marketStaticParts = useMemo(() => {
         if (!marketsQuery.data) return [];
@@ -86,7 +119,7 @@ export function usePerpsMarketData(selectedCoin: string) {
                         : undefined,
             };
         });
-        return values?.length ? values : [{ coin: 'BTC-USDC' }, { coin: 'ETH-USDC' }, { coin: 'SOL-USDC' }];
+        return values;
     }, [contexts, marketStaticParts]);
 
     const coinInfo = useMemo<PerpCoinInfo | null>(() => {
@@ -98,6 +131,25 @@ export function usePerpsMarketData(selectedCoin: string) {
             pickRawAssetCtxForCoin(contexts, staticPart.dex, staticPart.coinIndexInUniverse),
         );
     }, [contexts, marketsQuery.data, selectedCoin]);
+
+    // First-valid-price timing: one report per market view, from mount (or market switch) to the
+    // first mark price, tagged with what delivered it (#11611 acceptance metric, P90 < 2 s).
+    const firstPriceRef = useRef<{ coin: string; mountedAt: number } | null>(null);
+    useEffect(() => {
+        if (!firstPriceRef.current || firstPriceRef.current.coin !== selectedCoin) {
+            firstPriceRef.current = { coin: selectedCoin, mountedAt: performance.now() };
+        }
+        const markPx = coinInfo?.assetCtx?.markPx;
+        // `mountedAt: 0` marks the view as already reported.
+        if (!markPx || firstPriceRef.current.mountedAt === 0) return;
+        const durationMs = Math.round(performance.now() - firstPriceRef.current.mountedAt);
+        firstPriceRef.current = { coin: selectedCoin, mountedAt: 0 };
+        capturePerpsEvent(EventId.PERPS_FIRST_PRICE, {
+            duration_ms: durationMs,
+            source: contextsSource.current,
+            token: formatPerpsTelemetryToken(selectedCoin, coinInfo?.maxLeverage),
+        });
+    }, [coinInfo, selectedCoin]);
 
     return {
         coinInfo,

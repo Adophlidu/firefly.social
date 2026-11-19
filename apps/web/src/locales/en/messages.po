@@ -8014,6 +8014,9 @@ msgstr "Failed to disconnect."
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/> and <1/> liked your <2>transaction</2>"
 
+msgid "Loading markets"
+msgstr "Loading markets"
+
 msgid "One account for posts, tokens, DAOs, and predictions"
 msgstr "One account for posts, tokens, DAOs, and predictions"
 
