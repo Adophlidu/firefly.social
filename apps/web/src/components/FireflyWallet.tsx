@@ -29,6 +29,7 @@ import {
 } from 'react';
 import type { Address } from 'viem';
 
+import { GTA6_EVENT_PATHNAME } from '#/components/Gta6Event/constants.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { FIREFLY_WALLET_IFRAME_ID, FIREFLY_WALLET_IFRAME_SRC } from '#/constants/fireflyWallet.js';
 import { usePathname } from '#/esm/navigation.js';
@@ -190,7 +191,9 @@ export function FireflyWallet() {
     const isWalletDisabledPath =
         pathname.startsWith(PageRoute.Settings) ||
         pathname.startsWith(PageRoute.Messages) ||
-        pathname.startsWith(PageRoute.Chat);
+        pathname.startsWith(PageRoute.Chat) ||
+        // The GTA 6 campaign page only links out to markets, so it has no use for the wallet.
+        pathname === GTA6_EVENT_PATHNAME;
     // These paths collapse the closed drawer to a FAB instead of peeking a 56px header bar.
     const isFabOnlyPath = pathname.startsWith(PageRoute.Perpetuals) || pathname.startsWith('/event/');
 
