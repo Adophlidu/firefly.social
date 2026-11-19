@@ -15,7 +15,11 @@ export function useComeBack(path?: PageRoute) {
 
     return useCallback(() => {
         const routeChanged = useGlobalState.getState().routeChanged;
-        if (!routeChanged) {
+        // routeChanged lives in sessionStorage for the whole tab, so it can be set while this page is
+        // the first history entry (open it directly, visit another page, come back with the browser's
+        // back button). router.back() would then do nothing.
+        const canGoBack = 'navigation' in window ? window.navigation.canGoBack : true;
+        if (!routeChanged || !canGoBack) {
             router.push(defaultPath);
             return;
         }

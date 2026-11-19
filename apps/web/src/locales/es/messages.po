@@ -197,6 +197,9 @@ msgstr "Descargar la app"
 msgid "Failed to remove from Bookmarks. {0}"
 msgstr "No se pudo eliminar de marcadores. {0}"
 
+msgid "View the featured prediction markets"
+msgstr "Ver los mercados de predicción destacados"
+
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
 msgid "Follower"
 msgid_plural "Followers"
@@ -248,6 +251,9 @@ msgstr "No se pudo silenciar todas las billeteras y cuentas."
 
 msgid "News Headlines"
 msgstr "Titulares de noticias"
+
+msgid "Trade the eligible GTA 6 Polymarket markets on Firefly for three ways to win—rank #1 in valid trading volume, finish #1 in net PnL, or get randomly drawn as 1 lucky winner among users who trade <0>$10+</0> on eligible markets via Firefly. Each winner gets to choose their prize: a <1>US PSN Gift Card, US Xbox Gift Card, or the equivalent in USDC</1>!"
+msgstr "Opera en los mercados de Polymarket de GTA 6 elegibles en Firefly y gana de tres formas: sé el n.º 1 en volumen de trading válido, termina n.º 1 en PnL neto o sal elegido al azar como el único ganador entre los usuarios que operen <0>$10+</0> en los mercados elegibles a través de Firefly. Cada ganador elige su premio: una <1>tarjeta regalo de PSN de EE. UU., una tarjeta regalo de Xbox de EE. UU. o el equivalente en USDC</1>."
 
 #. placeholder {0}: notification.quote.quoteOn.type
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
@@ -379,6 +385,9 @@ msgstr "Introduzca una nueva contraseña para verificar su identidad."
 
 msgid "Funding"
 msgstr "Financiación"
+
+msgid "Trade GTA 6 markets on Firefly for three ways to win a US PSN/Xbox gift card or USDC!"
+msgstr "¡Opera en los mercados de GTA 6 en Firefly y gana de tres formas una tarjeta regalo de PSN/Xbox de EE. UU. o USDC!"
 
 msgid "Wed"
 msgstr "Mié"
@@ -1023,6 +1032,9 @@ msgstr "Transacciones"
 msgid "Report submitted on {0}"
 msgstr "Informe enviado sobre {0}"
 
+msgid "Milestone"
+msgstr "Hito"
+
 msgid "Hack / Phish"
 msgstr "Hackeo / Phishing"
 
@@ -1141,6 +1153,9 @@ msgstr "Acciones"
 
 msgid "Edit TP/SL"
 msgstr "Editar TP/SL"
+
+msgid "Rewards & Rules"
+msgstr "Recompensas y reglas"
 
 msgid "Sorry, the email you entered is invalid"
 msgstr "Lo sentimos, el correo electrónico que ingresaste no es válido"
@@ -1639,6 +1654,9 @@ msgstr "No se pudo seguir a @{0} en {sourceName}."
 msgid "Failed to decrypt post on {sourceName}."
 msgstr "No se pudo descifrar la publicación en {sourceName}."
 
+msgid "Online Release"
+msgstr "Lanzamiento online"
+
 msgid "What is this token?"
 msgstr "¿Qué es este token?"
 
@@ -1809,6 +1827,9 @@ msgstr "Origen de GIF no compatible. Orígenes compatibles: {0}"
 
 msgid "Game Lines"
 msgstr "Líneas de Apuestas"
+
+msgid "Gameplay"
+msgstr "Jugabilidad"
 
 msgid "Appearance"
 msgstr "Apariencia"
@@ -2521,6 +2542,9 @@ msgstr "Método de victoria"
 msgid "Delete"
 msgstr "Eliminar"
 
+msgid "Mission: Back to Vice City"
+msgstr "Misión: regreso a Vice City"
+
 #. placeholder {0}: post.source
 msgid "Failed to submit report on {0}."
 msgstr "No se pudo enviar la denuncia sobre {0}."
@@ -2598,6 +2622,9 @@ msgstr "No se pudo recortar la imagen."
 
 msgid "Custom amount"
 msgstr "Cantidad personalizada"
+
+msgid "Reviews"
+msgstr "Reseñas"
 
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>¡Firefly está lanzando <1>el trading de Polymarket</1>, conectando los mercados de predicción onchain con tu feed social! Te invitamos a unirte como colaborador inicial, ¡empezando por nuestras <2>tareas de recompensa de contenido</2>!</0><3>💰 Los usuarios que produzcan contenido de alta calidad pueden ganar <4>100 USDC</4> cada uno.</3><5>🧩 Crea una publicación en Firefly para compartir tu historia de trading en Polymarket. Puedes hablar de tus predicciones, estrategias de trading, ideas, éxitos o incluso fracasos en Polymarket. Las propuestas se evaluarán según la calidad del contenido, la creatividad, la profundidad, la legibilidad y el alcance. Los ganadores se anunciarán en <6>@thefireflyapp</6> y se les contactará por DM.</5><7>📌 Cómo participar:</7><8><9><10>Crea</10> un artículo o un hilo largo compartiendo tu <11>historia de trading en Polymarket</11>, y publícalo en cualquier plataforma social compatible con Firefly.</9><12><13>Sigue y menciona</13> a <14>@thefireflyapp</14>.</12><15><16>Registra</16> tu propuesta rellenando este formulario.</15></8>"
@@ -3204,6 +3231,12 @@ msgstr "Sin proxy"
 msgid "Muted @{0} on {sourceName}."
 msgstr "Silenciaste a @{0} en {sourceName}."
 
+msgid "Min"
+msgstr "Min"
+
+msgid "PC Release"
+msgstr "Lanzamiento en PC"
+
 msgid "No trading history"
 msgstr "Sin historial de operaciones"
 
@@ -3345,6 +3378,9 @@ msgstr "Ups... No se han cumplido todos los requisitos"
 
 msgid "Join our Telegram"
 msgstr "Únete a nuestro Telegram"
+
+msgid "Hrs"
+msgstr "Hrs"
 
 msgid "Method"
 msgstr "Método"
@@ -3795,6 +3831,9 @@ msgstr "RESPONDER a<0><1>@{0}</1></0>"
 
 msgid "Total Losses"
 msgstr "Pérdidas Totales"
+
+msgid "Event Duration: Now until 2026-11-26 15:00 UTC"
+msgstr "Duración del evento: desde ahora hasta 2026-11-26 15:00 UTC"
 
 msgid "This service can't be configured here."
 msgstr "Este servicio no se puede configurar aquí."
@@ -4787,6 +4826,9 @@ msgstr "Tamaño del texto"
 msgid "Balanced"
 msgstr "Equilibrado"
 
+msgid "✦ Wash trading or self-dealing will result in disqualification."
+msgstr "✦ El wash trading o las operaciones con uno mismo supondrán la descalificación."
+
 msgid "Failed to follow {displayName} on {sourceName}."
 msgstr "No se pudo seguir a {displayName} en {sourceName}."
 
@@ -4810,6 +4852,9 @@ msgstr "Las respuestas están restringidas para esta publicación."
 
 msgid "Credits from your redeemed codes and grants."
 msgstr "Créditos de tus códigos canjeados y asignaciones."
+
+msgid "GTA 6 Featured Prediction Markets"
+msgstr "Mercados de predicción destacados de GTA 6"
 
 msgid "Most Towers"
 msgstr "Más torres"
@@ -4941,6 +4986,9 @@ msgstr "Actualizar"
 
 msgid "Series Lines"
 msgstr "Líneas de la serie"
+
+msgid "{formattedVolume} Vol"
+msgstr "{formattedVolume} Vol"
 
 msgid "Avatar is required."
 msgstr "Se requiere un avatar."
@@ -5668,6 +5716,9 @@ msgstr "Este token no es emitido por el equipo que lo declara. Algunas estafas c
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "El firmante no está autorizado para realizar la operación solicitada. Por favor, apruebe de nuevo."
 
+msgid "Ends in"
+msgstr "Termina en"
+
 msgid "BTC Active Addresses"
 msgstr "Direcciones activas de BTC"
 
@@ -6146,6 +6197,9 @@ msgstr "No se pudo enviar la propina."
 msgid "Sat"
 msgstr "Sáb"
 
+msgid "✦ Final results are subject to Firefly’s official announcement."
+msgstr "✦ Los resultados finales están sujetos al anuncio oficial de Firefly."
+
 msgid "Both Teams Destroy Barracks"
 msgstr "Ambos equipos destruyen barracones"
 
@@ -6282,6 +6336,9 @@ msgstr "Confirmando..."
 
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "Si se incluye un código suspendible, el token quizá no pueda comprarse ni venderse (riesgo de honeypot)."
+
+msgid "Sec"
+msgstr "Seg"
 
 msgid "Deploy a new contract"
 msgstr "Implementar un contrato nuevo"
@@ -7316,6 +7373,9 @@ msgstr "Resultados finales"
 msgid "Original Size"
 msgstr "Tamaño original"
 
+msgid "Live odds"
+msgstr "Cuotas en vivo"
+
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "Aumenta tus seguidores y tu engagement con Lucky Drop en Firefly!"
 
@@ -8227,6 +8287,9 @@ msgstr "Cadena"
 
 msgid "Failed to unlike article."
 msgstr "No se pudo quitar el me gusta del artículo."
+
+msgid "Odds are unavailable right now. Open the market for details."
+msgstr "Las cuotas no están disponibles ahora. Abre el mercado para ver los detalles."
 
 msgid "Copy frame URL"
 msgstr "Copiar URL del marco"
