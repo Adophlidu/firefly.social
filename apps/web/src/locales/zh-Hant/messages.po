@@ -1141,6 +1141,9 @@ msgstr "AI 創作"
 msgid "Stocks"
 msgstr "股票代幣"
 
+msgid "This event has ended.<0/>Stay tuned for what's next!"
+msgstr "此活動已結束。<0/>敬請期待後續動向！"
+
 msgid "Edit TP/SL"
 msgstr "編輯 TP/SL"
 
@@ -1627,9 +1630,6 @@ msgstr "關於資金費"
 
 msgid "Retry Stream"
 msgstr "重試"
-
-msgid "This event has ended.<0/>Stay tuned for what's next!"
-msgstr "此活動已結束。<0/>敬請期待後續動向！"
 
 msgid "Top 11-20"
 msgstr "前 11-20"

@@ -1147,6 +1147,9 @@ msgstr "Made with AI"
 msgid "Stocks"
 msgstr "Stocks"
 
+msgid "This event has ended.<0/>Stay tuned for what's next!"
+msgstr "This event has ended.<0/>Stay tuned for what's next!"
+
 msgid "Edit TP/SL"
 msgstr "Edit TP/SL"
 
@@ -1636,9 +1639,6 @@ msgstr "About Funding"
 
 msgid "Retry Stream"
 msgstr "Retry Stream"
-
-msgid "This event has ended.<0/>Stay tuned for what's next!"
-msgstr "This event has ended.<0/>Stay tuned for what's next!"
 
 msgid "Top 11-20"
 msgstr "Top 11-20"
