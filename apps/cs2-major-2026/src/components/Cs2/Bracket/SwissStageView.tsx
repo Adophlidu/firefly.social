@@ -82,7 +82,7 @@ export const SwissStageView = memo(function SwissStageView({ stage }: { stage: S
 
     return (
         <div className="cs2-scroll-x overflow-x-auto">
-            <div className="min-w-[1080px]">
+            <div className="min-w-[1120px]">
                 <div className="mb-8 grid grid-cols-6 gap-6 border-b border-[rgba(30,41,59,0.8)] pb-3">
                     {stage.columns.map((_, index) => (
                         <h3
