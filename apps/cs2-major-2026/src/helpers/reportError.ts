@@ -1,5 +1,3 @@
-import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-
 /**
  * Browser fetch-failure messages (Chrome / Safari / Firefox) thrown as TypeError
  * when the network is unreachable.
@@ -30,15 +28,4 @@ export function shouldReportError(error: unknown): boolean {
     }
 
     return !EXPECTED_MESSAGE_PATTERNS.some((pattern) => error.message.includes(pattern));
-}
-
-/**
- * Reports a deliberately swallowed error (a catch that falls back to empty data).
- * The console.warn is the visible signal on Eruda while the tracker is disabled;
- * `swallowed: 1` separates these from crashes in the tracker dashboard.
- */
-export function reportSwallowedError(error: unknown, handler: string): void {
-    console.warn('[reportSwallowedError]', handler, error);
-    if (!shouldReportError(error)) return;
-    captureException(ExceptionId.NETWORK_ERROR, error, { handler, swallowed: 1 });
 }

@@ -9,11 +9,10 @@ import CrownGold from '#/assets/crown-gold.svg';
 import CrownSilver from '#/assets/crown-silver.svg';
 import { Pagination } from '#/components/Cs2/Pagination.js';
 import { SectionTitle } from '#/components/Cs2/SectionTitle.js';
-import { LEADERBOARD_PAGE_SIZE, PNL_PERIODS, resolvePnlPeriod } from '#/constants/cs2Config.js';
+import { LEADERBOARD_PAGE_SIZE } from '#/constants/cs2Config.js';
 import { formatPnl, formatUsd } from '#/helpers/formatAmount.js';
-import { useLeaderboardPage, useMyLeaderboardEntry } from '#/hooks/useCampaign.js';
-import { useNow } from '#/hooks/useNow.js';
-import type { LeaderboardEntry } from '#/services/polymarket/index.js';
+import { useLeaderboardPage } from '#/hooks/useCampaign.js';
+import type { LeaderboardEntry, LeaderboardSelf } from '#/services/cs2Major/index.js';
 
 /** Gold, silver and bronze treatments for the podium rows. */
 const PODIUM = [
@@ -66,7 +65,10 @@ function Avatar({ entry, className, letters }: { entry: LeaderboardEntry; classN
     );
 }
 
-function Row({ entry, reward }: { entry: LeaderboardEntry; reward: number | undefined }) {
+/** The two PnL periods; period 2 restarts from zero. */
+const PERIODS = [1, 2] as const;
+
+function Row({ entry }: { entry: LeaderboardEntry }) {
     const podium = PODIUM[entry.rank - 1];
     const Crown = podium?.Crown;
     return (
@@ -100,7 +102,7 @@ function Row({ entry, reward }: { entry: LeaderboardEntry; reward: number | unde
                 <span className="text-cs2-silver truncate font-mono text-xs font-bold">{entry.nickname}</span>
             </div>
             <span className={cn('text-right font-mono text-xs font-bold', podium?.reward ?? 'text-cs2-text-soft')}>
-                {reward ? formatUsd(reward) : ''}
+                {entry.reward ? formatUsd(entry.reward) : ''}
             </span>
             <span
                 className={cn(
@@ -121,14 +123,14 @@ function MyBar({
     onRefresh,
     refreshing,
 }: {
-    entry: LeaderboardEntry | null;
+    entry: LeaderboardSelf | null;
     nickname: string;
     onRefresh: () => void;
     refreshing: boolean;
 }) {
     const t = useTranslations('cs2.leaderboard');
-    const qualified = entry?.qualified ?? true;
-    const ranked = !!entry && qualified && entry.rank > 0;
+    // Unchecked joiners are pending, not failed: only a checked miss gets the badge.
+    const notQualified = !!entry?.checked && !entry.qualified;
     return (
         <div className="flex items-center justify-between gap-3 border-2 border-[rgba(230,16,29,0.8)] bg-linear-to-r from-[rgba(230,16,29,0.2)] via-black to-[rgba(230,16,29,0.1)] p-3 shadow-[0_0_25px_0_rgba(230,16,29,0.3)] sm:p-[18px]">
             <div className="flex min-w-0 items-center gap-3">
@@ -136,12 +138,12 @@ function MyBar({
                     {t('you')}
                 </span>
                 <span className="text-cs2-red font-mono text-sm font-bold tracking-[0.05em]">
-                    #{ranked ? entry.rank : '-'}
+                    #{entry?.rank ?? '-'}
                 </span>
                 <span className="font-display truncate text-base font-medium tracking-[0.025em] text-white uppercase">
                     {entry?.nickname ?? nickname}
                 </span>
-                {!qualified ? (
+                {notQualified ? (
                     <span className="text-cs2-red shrink-0 border border-[rgba(230,16,29,0.6)] bg-[rgba(230,16,29,0.2)] px-2 font-mono text-[10px] leading-4 font-bold uppercase">
                         {t('notQualified')}
                     </span>
@@ -183,10 +185,8 @@ interface LeaderboardProps {
 export const Leaderboard = memo(function Leaderboard({ showMyBar, nickname }: LeaderboardProps) {
     const t = useTranslations('cs2.leaderboard');
     const [page, setPage] = useState(1);
-    const now = useNow(60_000);
-    const period = resolvePnlPeriod(now);
-    const { data, isLoading, refetch: refetchPage, isFetching } = useLeaderboardPage(page);
-    const mine = useMyLeaderboardEntry();
+    const { data, isLoading, refetch, isFetching } = useLeaderboardPage(page);
+    const period = data?.period ?? 1;
 
     const from = data?.totalCount ? (page - 1) * LEADERBOARD_PAGE_SIZE + 1 : 0;
     const to = Math.min(page * LEADERBOARD_PAGE_SIZE, data?.totalCount ?? 0);
@@ -196,11 +196,11 @@ export const Leaderboard = memo(function Leaderboard({ showMyBar, nickname }: Le
             <div className="border-cs2-line flex flex-col gap-3 border-b pb-6">
                 <SectionTitle glow>{t('title')}</SectionTitle>
                 <div className="flex flex-wrap gap-2">
-                    {PNL_PERIODS.map((item) => {
-                        const active = item.id === period.id;
+                    {PERIODS.map((item) => {
+                        const active = item === period;
                         return (
                             <span
-                                key={item.id}
+                                key={item}
                                 className={cn(
                                     'flex items-center gap-2 border px-3 py-1 font-mono text-[11px] uppercase sm:text-xs',
                                     active
@@ -209,7 +209,7 @@ export const Leaderboard = memo(function Leaderboard({ showMyBar, nickname }: Le
                                 )}
                             >
                                 {active ? <span aria-hidden className="bg-cs2-red size-2 rounded-full" /> : null}
-                                {item.id === 1 ? t('phase1') : t('phase2')}
+                                {item === 1 ? t('phase1') : t('phase2')}
                             </span>
                         );
                     })}
@@ -227,9 +227,7 @@ export const Leaderboard = memo(function Leaderboard({ showMyBar, nickname }: Le
                     {isLoading ? (
                         <p className="text-cs2-muted py-16 text-center font-mono text-xs">{t('loading')}</p>
                     ) : data?.items.length ? (
-                        data.items.map((entry) => (
-                            <Row key={entry.id} entry={entry} reward={period.rewards[entry.rank - 1]} />
-                        ))
+                        data.items.map((entry) => <Row key={entry.id} entry={entry} />)
                     ) : (
                         <p className="text-cs2-muted px-4 py-16 text-center font-mono text-xs">{t('empty')}</p>
                     )}
@@ -239,13 +237,10 @@ export const Leaderboard = memo(function Leaderboard({ showMyBar, nickname }: Le
             {showMyBar ? (
                 <div className="sticky bottom-4 z-10">
                     <MyBar
-                        entry={mine.data ?? null}
+                        entry={data?.self ?? null}
                         nickname={nickname}
-                        refreshing={mine.isFetching || isFetching}
-                        onRefresh={() => {
-                            void mine.refetch();
-                            void refetchPage();
-                        }}
+                        refreshing={isFetching}
+                        onRefresh={() => void refetch()}
                     />
                 </div>
             ) : null}

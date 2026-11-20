@@ -20,8 +20,8 @@ export interface RequestFireflyApiOptions {
     method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
     query?: FireflyApiQuery;
     body?: unknown;
-    /** Attach Authorization Bearer token. Default true. */
-    auth?: boolean;
+    /** Attach Authorization Bearer token. Default true; `'optional'` sends it only when signed in. */
+    auth?: boolean | 'optional';
     /** Pass a JSON `null` payload through instead of throwing (absent `data` still throws). */
     allowNullData?: boolean;
     signal?: AbortSignal;
@@ -49,8 +49,8 @@ export async function requestFireflyApi<T>(path: string, options: RequestFirefly
     const headers: Record<string, string> = {};
 
     if (auth) {
-        const token = await getFireflyToken();
-        headers.Authorization = `Bearer ${token}`;
+        const token = auth === 'optional' ? await getFireflyToken().catch(() => null) : await getFireflyToken();
+        if (token) headers.Authorization = `Bearer ${token}`;
     }
 
     // The api-dev gateway rejects keyless requests; the key is shared through

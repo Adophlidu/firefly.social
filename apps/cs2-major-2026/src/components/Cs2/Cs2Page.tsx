@@ -11,7 +11,6 @@ import { RoadTitle } from '#/components/Cs2/RoadTitle.js';
 import { Rules } from '#/components/Cs2/Rules.js';
 import { ArrowLeftIcon, TopBar } from '#/components/Cs2/TopBar.js';
 import { useAccountProfile } from '#/hooks/useAccountProfile.js';
-import { useHasJoined } from '#/hooks/useCampaign.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
 
 /**
@@ -20,8 +19,7 @@ import { useGlobalData } from '#/hooks/useGlobalData.js';
  */
 export function Cs2Page() {
     const t = useTranslations('cs2.rewards');
-    const { activityStatus } = useGlobalData();
-    const joined = useHasJoined();
+    const { activityStatus, joined } = useGlobalData();
     const { data: profile } = useAccountProfile();
     const [view, setView] = useState<'event' | 'rewards'>('event');
 

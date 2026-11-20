@@ -1,21 +1,15 @@
 /**
  * PGL CS2 Major Singapore 2026 campaign config (FW-8414).
  *
- * `/v1/activity/info?name=cs2` is the source of truth for status and start/end
- * times; the dates below are fallbacks while it loads or when it fails.
+ * `/v1/cs2-major/state` is the source of truth for the phase, PnL period and
+ * end time; nothing here should duplicate them.
  */
 
-/** Activity `name` slug — resolves the campaign row and scopes every activity call. */
+/** `activity_name` for the shared Polymarket reward and check-in APIs. */
 export const CS2_ACTIVITY_NAME = 'cs2';
 
-/** Countdown target while the event has not started yet. */
-export const CS2_EVENT_STARTS_AT = '2026-11-24T00:00:00.000Z';
-
-/** Countdown target once the event is live. */
-export const CS2_EVENT_ENDS_AT = '2026-12-14T00:00:00.000Z';
-
-/** Fallback activity status until `/v1/activity/info` resolves. */
-export const CS2_FALLBACK_ACTIVITY_STATUS: 'not_started' | 'active' | 'ended' = 'not_started';
+/** Activity status until `/v1/cs2-major/state` resolves, or when it fails. */
+export const CS2_FALLBACK_ACTIVITY_STATUS = 'not_started';
 
 /** Activity URL used in compose copy and telemetry. */
 export const CS2_EVENT_ACTIVITY_URL = 'https://firefly.social/event/cs2';
@@ -28,29 +22,6 @@ export const CS2_NATIVE_CATEGORY_PATH = '/predictions/category/esports';
 
 /** Rows per leaderboard page. */
 export const LEADERBOARD_PAGE_SIZE = 10;
-
-/** PnL leaderboard periods (UTC). Period 2 restarts from zero. */
-export const PNL_PERIODS = [
-    {
-        id: 1,
-        startsAt: '2026-11-24T00:00:00.000Z',
-        endsAt: '2026-12-06T00:00:00.000Z',
-        rewards: [260, 180, 130, 100, 80],
-    },
-    {
-        id: 2,
-        startsAt: '2026-12-10T00:00:00.000Z',
-        endsAt: '2026-12-14T00:00:00.000Z',
-        rewards: [280, 190, 140, 105, 85],
-    },
-] as const;
-
-export type PnlPeriod = (typeof PNL_PERIODS)[number];
-
-/** Period 2 takes over at its start; before that period 1 is shown. */
-export function resolvePnlPeriod(now = Date.now()): PnlPeriod {
-    return now >= new Date(PNL_PERIODS[1].startsAt).getTime() ? PNL_PERIODS[1] : PNL_PERIODS[0];
-}
 
 /** Bracket stages in tab order. */
 export const BRACKET_STAGES = ['stage1', 'stage2', 'stage3', 'playoffs'] as const;

@@ -6,7 +6,7 @@ import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 
 import { openShareCompose } from '#/helpers/share.js';
-import { useActivityTask, useJoinActivity } from '#/hooks/useCampaign.js';
+import { useJoinActivity } from '#/hooks/useCampaign.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
 import { useLogin, useLoginState } from '#/hooks/useLogin.js';
 import { captureJoinClick, captureShareClick } from '#/providers/telemetry/captureCs2Event.js';
@@ -20,13 +20,12 @@ type Variant = 'comingSoon' | 'joinNow' | 'share' | 'ended';
  */
 export const ActivityButton = memo(function ActivityButton() {
     const t = useTranslations('cs2.cta');
-    const { activityStatus, isAccountResolving } = useGlobalData();
-    const { data: task, isLoading: isTaskLoading } = useActivityTask();
+    const { activityStatus, activityStateResolved, joined: hasJoined, isAccountResolving } = useGlobalData();
     const join = useJoinActivity();
     const [, login] = useLogin();
     const { data: token } = useLoginState();
 
-    const joined = join.isSuccess || !!task?.is_join;
+    const joined = join.isSuccess || hasJoined;
     const variant: Variant =
         activityStatus === 'not_started'
             ? 'comingSoon'
@@ -38,7 +37,7 @@ export const ActivityButton = memo(function ActivityButton() {
     const disabled = variant === 'comingSoon' || variant === 'ended';
 
     // Until the join flag is known, a spinner beats flashing the wrong label.
-    const resolving = variant === 'joinNow' && (isAccountResolving || (!!token && isTaskLoading));
+    const resolving = variant === 'joinNow' && (isAccountResolving || (!!token && !activityStateResolved));
 
     const [{ loading }, handleClick] = useAsyncFn(async () => {
         if (variant === 'joinNow') {

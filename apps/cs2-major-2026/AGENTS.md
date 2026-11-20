@@ -7,9 +7,9 @@ Standalone campaign microsite for the PGL CS2 Major Singapore 2026 prediction ev
 - i18n is **next-intl**, not Lingui (`src/messages/*.json`, same cookie/`Accept-Language` resolution and `LanguageSync` as lol-worlds-2026).
 - Env comes from `@dimensiondev/envs/cs2-major-2026`. Server-only `PANDASCORE_API_KEY` (and optional `PANDASCORE_CS2_SERIE_ID` to pin the serie) feed the bracket; without the key the bracket route serves an all-TBD skeleton.
 - Backend is chosen at runtime from the hostname (`src/constants/fireflyApiUrl.ts`), like lol-worlds-2026.
-- Campaign APIs are the shared Polymarket activity endpoints (`/v1/activity/info?name=cs2`, `/v2/polymarket/activity/task`, `/v1/polymarket/activity/{join,pnl/rank,pnl/profile,reward}`), scoped with `activity_name=cs2` where the backend accepts it (`src/services/polymarket/activity.ts`). `join` takes no activity param and joins the backend's latest activity.
+- Campaign APIs: `/v1/cs2-major/{state,join,leaderboard}` (`src/services/cs2Major/`) drive the phase, countdown, join flag, qualification and PnL board; state and leaderboard send the token only when signed in. Times and prizes come from these responses, never from constants. Reward history and daily check-ins stay on the shared `/v1/polymarket/activity/{reward,user_daily_task}` with `activity_name=cs2` (`src/services/polymarket/activity.ts`).
 - Bracket: `src/app/api/bracket/route.ts` → `src/services/bracket/`. PandaScore has no round field, so `swiss.ts` replays finished matches to place each one by its teams' W-L record; `playoffs.ts` sorts by match name. Polymarket links are matched by team pair from gamma `tag_slug=counter-strike-2` (`polymarketSlugs.ts`). These are pure and unit-tested (`pnpm --filter @dimensiondev/firefly-cs2-major-2026 test`).
-- Dates that drive the UI (PnL periods, default bracket stage, fallbacks) live in `src/constants/cs2Config.ts`.
+- The default bracket stage dates live in `src/constants/cs2Config.ts`.
 - Dev on :3007 (`pnpm --filter @dimensiondev/firefly-cs2-major-2026 dev`).
 - Deploys from its own Vercel project (`firefly-cs2-major-2026.firefly.social`), not the repo's main project.
 
