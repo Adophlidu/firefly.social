@@ -17,10 +17,13 @@ interface Options {
 }
 
 function formatPolymarketHolders(holder: PolymarketHolder): BetsTopHolderForUI {
+    // A holder who never picked a username gets the placeholder `<wallet>-<timestamp>`; Polymarket shows the
+    // generated pseudonym for those instead.
+    const isPlaceholderName = holder.name.toLowerCase().startsWith(`${holder.proxyWallet.toLowerCase()}-`);
     return {
         wallet: holder.proxyWallet,
         shares: holder.amount,
-        name: holder.name.toLowerCase().startsWith(`${holder.proxyWallet.toLowerCase()}-`) ? undefined : holder.name,
+        name: (isPlaceholderName ? '' : holder.name) || holder.pseudonym || undefined,
         avatar: holder.profileImageOptimized || holder.profileImage,
     };
 }
