@@ -97,4 +97,21 @@ describe('modalStack', () => {
 
         vi.unstubAllGlobals();
     });
+
+    it('skips the body scroll lock when lockScroll is false', () => {
+        vi.stubGlobal('document', { body: { style: {} } });
+        vi.stubGlobal('window', {
+            scrollY: 120,
+            scrollTo: vi.fn(),
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+        });
+
+        const pop = pushModal('ended', { lockScroll: false });
+        expect(document.body.style.position).toBeUndefined();
+        pop();
+        expect(window.scrollTo).not.toHaveBeenCalled();
+
+        vi.unstubAllGlobals();
+    });
 });

@@ -49,6 +49,11 @@ export interface ModalProps {
      * otherwise the stack uncovers it the moment the confirm closes.
      */
     hidden?: boolean;
+    /**
+     * When false, skip the body scroll lock. Needed over window-scroll virtual lists
+     * where `position: fixed` makes `scrollY` read 0 and the list flickers.
+     */
+    lockScroll?: boolean;
     dialogClassName?: string;
     dialogPanelClassName?: string;
     titleClassName?: string;
@@ -71,6 +76,7 @@ export const Modal = memo(function Modal({
     disableDialogClose = true,
     disableBackdropClose = false,
     hidden = false,
+    lockScroll = true,
     dialogClassName,
     dialogPanelClassName,
     titleClassName,
@@ -82,8 +88,8 @@ export const Modal = memo(function Modal({
 
     useEffect(() => {
         if (!open) return;
-        return pushModal(id);
-    }, [open, id]);
+        return pushModal(id, { lockScroll });
+    }, [open, id, lockScroll]);
 
     // Covered by a modal opened above it: hide this one instead of stacking a second backdrop.
     const topModal = useSyncExternalStore(subscribeModalStack, getTopModal, getServerTopModal);

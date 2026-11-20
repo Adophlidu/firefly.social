@@ -17,10 +17,6 @@ import { resolveActivityIframeSrc } from '#/helpers/normalizeActivityUrl.js';
 import { stripAgentParam } from '#/helpers/stripAgentParam.js';
 import type { ActivityListItem as TypeActivityListItem } from '#/providers/types/Firefly.js';
 
-// The FIFA Prediction Festival has ended, but its detail page (`/event/fifa`)
-// is intentionally kept accessible, so we skip the "Event Ended" gate for it.
-const ALWAYS_ACCESSIBLE_ACTIVITY_NAMES = new Set(['fifa']);
-
 // Session-level params that should ride along when navigating to the event
 // detail page (e.g. the app's ?agent launch param), not arbitrary tracking params.
 const CARRIED_URL_PARAM_KEYS = ['agent', 'locale'];
@@ -33,7 +29,7 @@ function ActivityListItem({ data }: { data: TypeActivityListItem; index?: number
     const [openActivityEndedDialog, setOpenActivityEndedDialog] = useState(false);
     // Ended activities stay enterable until their offline_time passes (leaderboard
     // and rewards remain reachable in between); only then does the gate kick in.
-    const isEnded = data.status === ActivityStatus.Ended && !ALWAYS_ACCESSIBLE_ACTIVITY_NAMES.has(data.name);
+    const isEnded = data.status === ActivityStatus.Ended;
     // Reading the clock during render is forbidden in prerendered Client
     // Components (Next unstable-value error on the statically exported /events),
     // so resolve offline expiry after mount; clicks re-check it live as a backstop.

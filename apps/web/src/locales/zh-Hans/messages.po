@@ -1628,8 +1628,8 @@ msgstr "关于资金费"
 msgid "Retry Stream"
 msgstr "重试"
 
-msgid "This event has ended. Stay tuned for what's next!"
-msgstr "本次活动已结束，敬请期待下一场！"
+msgid "This event has ended.<0/>Stay tuned for what's next!"
+msgstr "本次活动已结束，<0/>敬请期待下一场！"
 
 msgid "Top 11-20"
 msgstr "前 11-20"

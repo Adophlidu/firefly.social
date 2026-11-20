@@ -7,6 +7,8 @@ let stack: string[] = [];
 const listeners = new Set<() => void>();
 
 let lockedScrollY = 0;
+/** Whether the current stack applied `lockBodyScroll` (some modals opt out). */
+let bodyScrollLocked = false;
 
 function emit() {
     for (const listener of listeners) listener();
@@ -39,16 +41,35 @@ function unlockBodyScroll() {
     window.removeEventListener('scroll', swallowPageScroll, true);
 }
 
+export interface PushModalOptions {
+    /**
+     * When false, skip the body `position: fixed` lock. Use over window-scroll
+     * virtual lists (e.g. /events) where that lock makes `scrollY` read 0 and the list flickers.
+     */
+    lockScroll?: boolean;
+}
+
 /** Puts a modal on top of the stack and returns the function that takes it off. */
-export function pushModal(id: string) {
-    if (!stack.length) lockBodyScroll();
+export function pushModal(id: string, options?: PushModalOptions) {
+    const lockScroll = options?.lockScroll !== false;
+    if (!stack.length) {
+        if (lockScroll) {
+            lockBodyScroll();
+            bodyScrollLocked = true;
+        } else {
+            bodyScrollLocked = false;
+        }
+    }
     stack = [...stack.filter((x) => x !== id), id];
     emit();
 
     return () => {
         if (!stack.includes(id)) return;
         stack = stack.filter((x) => x !== id);
-        if (!stack.length) unlockBodyScroll();
+        if (!stack.length) {
+            if (bodyScrollLocked) unlockBodyScroll();
+            bodyScrollLocked = false;
+        }
         emit();
     };
 }

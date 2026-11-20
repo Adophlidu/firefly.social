@@ -1637,8 +1637,8 @@ msgstr "About Funding"
 msgid "Retry Stream"
 msgstr "Retry Stream"
 
-msgid "This event has ended. Stay tuned for what's next!"
-msgstr "This event has ended. Stay tuned for what's next!"
+msgid "This event has ended.<0/>Stay tuned for what's next!"
+msgstr "This event has ended.<0/>Stay tuned for what's next!"
 
 msgid "Top 11-20"
 msgstr "Top 11-20"

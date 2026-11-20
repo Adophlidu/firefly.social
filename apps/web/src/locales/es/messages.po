@@ -1638,8 +1638,8 @@ msgstr "Acerca de la financiación"
 msgid "Retry Stream"
 msgstr "Reintentar Transmisión"
 
-msgid "This event has ended. Stay tuned for what's next!"
-msgstr "Este evento ha terminado. ¡Mantente atento a lo que sigue!"
+msgid "This event has ended.<0/>Stay tuned for what's next!"
+msgstr "Este evento ha terminado.<0/>¡Mantente atento a lo que sigue!"
 
 msgid "Top 11-20"
 msgstr "Top 11-20"

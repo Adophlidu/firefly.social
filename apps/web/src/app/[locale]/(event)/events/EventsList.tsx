@@ -64,9 +64,12 @@ export function EventsList({ initialActivityListPage }: EventsListProps) {
     // observer out of the static shell while the Seed fallback remains visible.
     use(io());
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['activity-list'],
+        queryKey: ['activity-list', SSR_LIST_LIMIT],
         queryFn: async ({ pageParam }) => {
-            return getFireflyActivityList({ indicator: createIndicator(undefined, pageParam) });
+            return getFireflyActivityList({
+                indicator: createIndicator(undefined, pageParam, SSR_LIST_LIMIT),
+                size: SSR_LIST_LIMIT,
+            });
         },
         initialPageParam: '',
         getNextPageParam: (lastPage) => {
@@ -76,10 +79,6 @@ export function EventsList({ initialActivityListPage }: EventsListProps) {
         select: (data) => compact(data.pages.flatMap((x) => x?.data)),
         initialData: initialActivityListPage,
         meta: { rscSeededByProp: true },
-        // SSR page is sliced to SSR_LIST_LIMIT items but keeps the full page's cursor, so
-        // paginating from it would skip the rest of page one. Marking it stale triggers a
-        // background refetch that restores the complete first page.
-        initialDataUpdatedAt: 0,
     });
     return (
         <ListInPage

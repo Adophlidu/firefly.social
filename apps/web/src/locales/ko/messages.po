@@ -1628,8 +1628,8 @@ msgstr "펀딩비 안내"
 msgid "Retry Stream"
 msgstr "스트림 재시도"
 
-msgid "This event has ended. Stay tuned for what's next!"
-msgstr "이 이벤트가 종료되었습니다. 다음 이벤트를 기대해 주세요!"
+msgid "This event has ended.<0/>Stay tuned for what's next!"
+msgstr "이 이벤트가 종료되었습니다.<0/>다음 이벤트를 기대해 주세요!"
 
 msgid "Top 11-20"
 msgstr "11-20위"
