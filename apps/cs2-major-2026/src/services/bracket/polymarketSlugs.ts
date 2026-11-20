@@ -1,3 +1,5 @@
+import { unstable_cache } from 'next/cache.js';
+
 import type { BracketTeam } from '#/services/bracket/types.js';
 
 /**
@@ -14,6 +16,7 @@ const WINDOW_END = '2026-12-20T00:00:00Z';
 const MAJOR_TITLE = /major|singapore/i;
 const PAGE_SIZE = 100;
 const MAX_PAGES = 5;
+const REVALIDATE_SECONDS = 60;
 
 export interface GammaEvent {
     slug: string;
@@ -88,31 +91,41 @@ export function findEventSlug(
     return candidates[0]?.slug ?? null;
 }
 
+/** Keeps only the fields the matcher reads; raw gamma pages are ~5 MB each, mostly market descriptions. */
+function trimEvent(event: GammaEvent): GammaEvent {
+    return {
+        slug: event.slug,
+        title: event.title,
+        markets: event.markets?.map(({ outcomes, gameStartTime }) => ({ outcomes, gameStartTime })),
+    };
+}
+
 async function fetchPages(baseUrl: string): Promise<GammaEvent[]> {
     const events: GammaEvent[] = [];
     for (let page = 0; page < MAX_PAGES; page += 1) {
-        const response = await fetch(`${baseUrl}&limit=${PAGE_SIZE}&offset=${page * PAGE_SIZE}`, {
-            next: { revalidate: 60 },
-        });
+        // Not fetch-cached (unstable_cache forces no-store): raw pages exceed the 2 MB limit.
+        const response = await fetch(`${baseUrl}&limit=${PAGE_SIZE}&offset=${page * PAGE_SIZE}`);
         if (!response.ok) throw new Error(`gamma /events failed: ${response.status}`);
         const data: unknown = await response.json();
         if (!Array.isArray(data) || data.length === 0) break;
-        events.push(...(data as GammaEvent[]));
+        events.push(...(data as GammaEvent[]).filter((event) => !!event?.slug).map(trimEvent));
         if (data.length < PAGE_SIZE) break;
     }
     return events;
 }
 
+const fetchPagesCached = unstable_cache(fetchPages, ['cs2-gamma-events'], { revalidate: REVALIDATE_SECONDS });
+
 /** Open CS2 events plus those closed during the Major. Never throws. */
 export async function fetchCs2GammaEvents(): Promise<GammaEvent[]> {
     const base = `${GAMMA_BASE_URL}/events?tag_slug=${CS2_TAG_SLUG}`;
     const [open, closed] = await Promise.all([
-        fetchPages(`${base}&closed=false`).catch(() => []),
-        fetchPages(`${base}&closed=true&end_date_min=${WINDOW_START}&end_date_max=${WINDOW_END}`).catch(() => []),
+        fetchPagesCached(`${base}&closed=false`).catch(() => []),
+        fetchPagesCached(`${base}&closed=true&end_date_min=${WINDOW_START}&end_date_max=${WINDOW_END}`).catch(() => []),
     ]);
     const seen = new Set<string>();
     return [...open, ...closed].filter((event) => {
-        if (!event?.slug || seen.has(event.slug)) return false;
+        if (seen.has(event.slug)) return false;
         seen.add(event.slug);
         return true;
     });
