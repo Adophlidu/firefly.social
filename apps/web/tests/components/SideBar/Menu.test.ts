@@ -45,10 +45,6 @@ function menuItemMock(name: string) {
 
 vi.mock('@lingui/react/macro', () => createLinguiMacroMock());
 
-vi.mock('#/providers/firefly/agent/AiQuotaApi.js', () => ({
-    getAiQuota: vi.fn(async () => ({ totalCredits: '0', remainingCredits: '0', usedCredits: '0' })),
-}));
-
 vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({
     useIsLarge: () => true,
 }));

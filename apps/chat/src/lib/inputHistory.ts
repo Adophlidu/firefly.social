@@ -4,7 +4,7 @@ import type { EveMessage } from 'eve/client';
 import { isSessionCommandMessage } from '#/lib/clearCommand.js';
 
 /** How far ↑ in the composer reaches back through the thread's own questions. */
-export const MAX_INPUT_HISTORY = 50;
+const MAX_INPUT_HISTORY = 50;
 
 /**
  * What the person typed in this thread, newest first, for ↑/↓ recall in the composer.

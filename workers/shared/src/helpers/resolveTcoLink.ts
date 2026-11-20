@@ -25,7 +25,8 @@ async function getTitleLocation(response: Response) {
     return /^https?:\/\//i.test(title.trim()) ? title : null;
 }
 
-async function resolveLink(u: string, c: Context): Promise<string | null> {
+/** One network hop for a t.co URL (no KV). Returns null when the link is not t.co or cannot be resolved. */
+export async function resolveTcoRedirect(u: string, c: Context): Promise<string | null> {
     if (!isTcoLink(u)) return null;
     const response = await fetchWithContext(u, {
         redirect: 'manual',
@@ -65,7 +66,7 @@ export async function resolveTcoLink(link: string, c: Context): Promise<string> 
         }
     }
     if (!resolved) {
-        const result = await resolveLink(link, context);
+        const result = await resolveTcoRedirect(link, context);
         if (result && result !== link) {
             resolved = result;
             await context.env.TCO_CACHE.put(cacheKey, JSON.stringify({ resolved }), { expirationTtl: ONE_YEAR });

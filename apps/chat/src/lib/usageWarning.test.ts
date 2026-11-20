@@ -1,6 +1,5 @@
+import { resolveUsageWarningThreshold, takeUsageWarning } from '@dimensiondev/ai-quota/usageWarning';
 import { describe, expect, it } from 'vitest';
-
-import { resolveUsageWarningThreshold, takeUsageWarning } from '#/lib/usageWarning.js';
 
 class FakeStorage implements Storage {
     private readonly map = new Map<string, string>();

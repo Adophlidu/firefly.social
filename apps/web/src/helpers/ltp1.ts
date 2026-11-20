@@ -44,34 +44,30 @@ export const FIREFLY_POSITION_ATTRIBUTE_KEY = 'firefly.position';
 /** Perps market tags (Hyperliquid is currently the only perps platform). */
 export const LTP1_TYPE_HYPERLIQUID_PERP_MARKET_TAG = 'ltp1/type/hyperliquid-perp-market';
 /** `hyperliquid-mainnet` — the live protocol posts' network spelling (NOT bare `hyperliquid`). */
-export const LTP1_NETWORK_HYPERLIQUID_TAG = 'ltp1/network/hyperliquid-mainnet';
-export const LTP1_PLATFORM_HYPERLIQUID_TAG = 'ltp1/platform/hyperliquid';
-export const LTP1_CATEGORY_DERIVATIVES_TAG = 'ltp1/category/derivatives';
-export const LTP1_CATEGORY_PERPETUALS_TAG = 'ltp1/category/derivatives/perpetuals';
+const LTP1_NETWORK_HYPERLIQUID_TAG = 'ltp1/network/hyperliquid-mainnet';
+const LTP1_PLATFORM_HYPERLIQUID_TAG = 'ltp1/platform/hyperliquid';
+const LTP1_CATEGORY_DERIVATIVES_TAG = 'ltp1/category/derivatives';
+const LTP1_CATEGORY_PERPETUALS_TAG = 'ltp1/category/derivatives/perpetuals';
 
 /** Onchain-asset (token page) tags. */
 export const LTP1_TYPE_ONCHAIN_ASSET_TAG = 'ltp1/type/onchain-asset';
-export const LTP1_TYPE_ONCHAIN_ASSET_TOKEN_TAG = 'ltp1/type/onchain-asset/token';
-export const LTP1_CATEGORY_ASSET_TAG = 'ltp1/category/asset';
+const LTP1_TYPE_ONCHAIN_ASSET_TOKEN_TAG = 'ltp1/type/onchain-asset/token';
+const LTP1_CATEGORY_ASSET_TAG = 'ltp1/category/asset';
 
 /** CAIP-2 network ids of the chains the spec's native registry covers. */
-export const LTP1_ETHEREUM_NETWORK = 'eip155:1';
+const LTP1_ETHEREUM_NETWORK = 'eip155:1';
 export const LTP1_BITCOIN_NETWORK = 'bip122:000000000019d6689c085ae165831e93';
-export const LTP1_SOLANA_NETWORK = 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp';
+const LTP1_SOLANA_NETWORK = 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp';
 /** CoinGecko chain id of Solana mainnet (the only non-EVM contract chain web resolves). */
-export const LTP1_SOLANA_CHAIN_ID = 101;
+const LTP1_SOLANA_CHAIN_ID = 101;
 
 /** Max unique tags on one Lens post (spec limit). */
-export const LTP1_MAX_TAGS = 20;
+const LTP1_MAX_TAGS = 20;
 /** Max UTF-8 bytes of a complete tag (spec limit). */
 export const LTP1_MAX_TAG_BYTES = 50;
-/** `ltp1/name/…` label budget in bytes (50 − the 10-byte prefix). */
-export const LTP1_NAME_LABEL_MAX_BYTES = 40;
-/** `ltp1/ticker/…` label budget in bytes (50 − the 12-byte prefix). */
-export const LTP1_TICKER_LABEL_MAX_BYTES = 38;
 
 /** Token position pills hide dust: a USD value below this renders nothing. */
-export const LTP1_TOKEN_DUST_MIN_VISIBLE_USD = 0.01;
+const LTP1_TOKEN_DUST_MIN_VISIBLE_USD = 0.01;
 
 /** Token position visibility gate shared by the badge and the compose snapshot. */
 export function isTokenPositionVisible(usdValue: number): boolean {
@@ -81,7 +77,7 @@ export function isTokenPositionVisible(usdValue: number): boolean {
 // ---- Envelope ----------------------------------------------------------------------
 
 /** Hyperliquid perp-market context — always the FIRST of two adjacent contexts. */
-export interface Ltp1PerpsMarketContext {
+interface Ltp1PerpsMarketContext {
     type: 'hyperliquid-perp-market';
     id: string;
     platform: 'hyperliquid';
@@ -93,13 +89,13 @@ export interface Ltp1PerpsMarketContext {
  * the spec's §8.9.5 layout keeps the asset index and coin name in a second
  * object right after the market context.
  */
-export interface Ltp1PerpsMarketCompanion {
+interface Ltp1PerpsMarketCompanion {
     asset: number;
     market: { name: string };
 }
 
 /** Onchain-asset (token) context — the single context of a token comment. */
-export interface Ltp1OnchainAssetContext {
+interface Ltp1OnchainAssetContext {
     type: 'onchain-asset';
     /** CAIP-19-style asset id, e.g. `eip155:1/erc20:0x…` or `eip155:1/slip44:60`. */
     id: string;
@@ -118,17 +114,17 @@ export interface Ltp1OnchainAssetContext {
     };
 }
 
-export interface Ltp1PerpsEnvelope {
+interface Ltp1PerpsEnvelope {
     version: '1.0';
     contexts: [Ltp1PerpsMarketContext, Ltp1PerpsMarketCompanion];
 }
 
-export interface Ltp1TokenEnvelope {
+interface Ltp1TokenEnvelope {
     version: '1.0';
     contexts: [Ltp1OnchainAssetContext];
 }
 
-export type Ltp1Envelope = Ltp1PerpsEnvelope | Ltp1TokenEnvelope;
+type Ltp1Envelope = Ltp1PerpsEnvelope | Ltp1TokenEnvelope;
 
 // ---- Position side channel (firefly.position) --------------------------------------
 
@@ -159,7 +155,7 @@ export interface Ltp1TokenPosition {
 export type Ltp1FireflyPosition = Ltp1PerpsPosition | Ltp1TokenPosition;
 
 /** The `ltp1.context` attribute — ONE JSON attribute per post (spec layout). */
-export function ltp1ContextAttribute(envelope: Ltp1Envelope): MetadataAttribute {
+function ltp1ContextAttribute(envelope: Ltp1Envelope): MetadataAttribute {
     return { key: LTP1_CONTEXT_ATTRIBUTE_KEY, type: MetadataAttributeType.JSON, value: JSON.stringify(envelope) };
 }
 

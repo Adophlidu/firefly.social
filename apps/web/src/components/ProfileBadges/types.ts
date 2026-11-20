@@ -18,7 +18,7 @@ export enum ProfileBadgeSurface {
 /** Who a badge is looked up for: a social profile, or a wallet address shown without one. */
 export type ProfileBadgeTarget = { type: 'profile'; profile: Profile } | { type: 'wallet'; address: string };
 
-export interface ProfileBadgeQuery<T> {
+interface ProfileBadgeQuery<T> {
     queryKey: QueryKey;
     queryFn: () => Promise<T | null>;
 }

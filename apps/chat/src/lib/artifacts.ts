@@ -20,7 +20,7 @@ export const ARTIFACT_KINDS = [
     'data',
 ] as const;
 
-export type ArtifactKind = (typeof ARTIFACT_KINDS)[number];
+type ArtifactKind = (typeof ARTIFACT_KINDS)[number];
 
 /** Kinds the agent adds later, grouped so the type filter can still select them. */
 export const ARTIFACT_OTHER_KIND = 'other';
@@ -299,7 +299,7 @@ export function getArtifactVersionObjectUrl(ref: {
     return pending;
 }
 
-export function getArtifactObjectUrl(artifact: ArtifactFileRef): Promise<string> {
+function getArtifactObjectUrl(artifact: ArtifactFileRef): Promise<string> {
     return getArtifactVersionObjectUrl({
         artifactId: artifact.artifactId,
         version: artifact.latestVersion,
@@ -342,12 +342,12 @@ export function parsePinnedArtifactContentUrl(url: string): { artifactId: string
     return { artifactId: match[1]!, version: Number(match[2]) };
 }
 
-export function isKnownArtifactKind(kind: string): kind is ArtifactKind {
+function isKnownArtifactKind(kind: string): kind is ArtifactKind {
     return (ARTIFACT_KINDS as readonly string[]).includes(kind);
 }
 
 /** The type-filter value for a file. Unknown kinds share one bucket. */
-export function artifactFilterKind(kind: string): ArtifactKind | typeof ARTIFACT_OTHER_KIND {
+function artifactFilterKind(kind: string): ArtifactKind | typeof ARTIFACT_OTHER_KIND {
     return isKnownArtifactKind(kind) ? kind : ARTIFACT_OTHER_KIND;
 }
 

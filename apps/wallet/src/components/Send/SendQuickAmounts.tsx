@@ -3,7 +3,7 @@ import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 /** 25/50/75/Max quick-amount buttons of the send amount page (Figma 2976:2893). */
-export const QUICK_AMOUNT_RATES = [0.25, 0.5, 0.75, 1] as const;
+const QUICK_AMOUNT_RATES = [0.25, 0.5, 0.75, 1] as const;
 
 /** The four equal pills under the fee rows, shared by the tokens and composite forms. */
 export const SendQuickAmounts = memo(function SendQuickAmounts({

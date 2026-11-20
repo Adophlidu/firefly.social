@@ -3,7 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
 export const TIP_USDT_PRESETS = [1, 5, 10, 50] as const;
-export const DEFAULT_TIP_USDT = 5;
+const DEFAULT_TIP_USDT = 5;
 
 export function normalizeTipUsdtPreset(value: number) {
     return (TIP_USDT_PRESETS as readonly number[]).includes(value) ? value : DEFAULT_TIP_USDT;

@@ -28,7 +28,7 @@ const TITLE_MAX_LENGTH = 100;
 const TEXT_BUTTON_CLASS_NAME =
     'flex items-center gap-2 rounded-full p-1.5 text-medium font-bold leading-[22px] text-main hover:bg-lightBg md:px-3';
 
-export interface ChatHeaderThread {
+interface ChatHeaderThread {
     /** Null until the backend names the thread. */
     title: string | null;
     /** The thread has a session id, so the title menu has something to act on. */

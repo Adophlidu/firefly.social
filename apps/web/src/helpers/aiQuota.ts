@@ -11,7 +11,5 @@ export {
     AiQuotaErrorCode,
     type AiRedeemResult,
     type AiRedemption,
-    type AiRedemptionSource,
-    type AiWhitelist,
     AiWhitelistStatus,
 } from '@dimensiondev/ai-quota/types';

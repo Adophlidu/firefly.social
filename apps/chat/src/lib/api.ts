@@ -75,7 +75,7 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
 }
 
 /** Matches the agent's default page size for `GET /api/sessions`. */
-export const CHAT_SESSIONS_PAGE_SIZE = 40;
+const CHAT_SESSIONS_PAGE_SIZE = 40;
 
 export interface ChatSessionsPage {
     readonly sessions: ChatSessionRow[];
@@ -151,9 +151,6 @@ export function supersedeTurn(sessionId: string, turnId: string): Promise<{ turn
 function turnFeedbackPath(sessionId: string, turnId: string): string {
     return `/api/sessions/${encodeURIComponent(sessionId)}/turns/${encodeURIComponent(turnId)}/feedback`;
 }
-
-/** Sanity bound matching firefly_agent's FEEDBACK_COMMENT_MAX_LENGTH. */
-export const FEEDBACK_COMMENT_MAX_LENGTH = 2000;
 
 /** Rates one assistant reply, replacing any earlier rating of it. A dislike may carry a comment. */
 export function setTurnFeedback(

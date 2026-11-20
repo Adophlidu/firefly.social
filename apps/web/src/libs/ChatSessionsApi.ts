@@ -21,7 +21,7 @@ const fireflyAuthClient = new FireflyAuthClient({
     policy: envs.external.NEXT_PUBLIC_FIREFLY_JWT_V3 === STATUS.Enabled ? 'auto' : 'legacy',
 });
 
-export async function getChatAuthHeaders(): Promise<Record<string, string>> {
+async function getChatAuthHeaders(): Promise<Record<string, string>> {
     const token = await fireflyAuthClient.getAccessToken();
     return token ? { Authorization: `Bearer ${token}` } : {};
 }

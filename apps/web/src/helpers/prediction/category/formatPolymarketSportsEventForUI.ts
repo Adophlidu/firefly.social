@@ -68,7 +68,7 @@ export interface PredictionSportsCellViewModel {
 }
 
 /** Polymarket gamma may return JSON-encoded arrays or real arrays after parsing. */
-export function parsePolymarketStringArray(value: string | string[] | undefined | null): string[] {
+function parsePolymarketStringArray(value: string | string[] | undefined | null): string[] {
     if (!value) return [];
     if (Array.isArray(value)) {
         return value.map((item) => String(item).trim()).filter(Boolean);

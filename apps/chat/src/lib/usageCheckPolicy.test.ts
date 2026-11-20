@@ -1,6 +1,5 @@
+import { resolveUsageCheck } from '@dimensiondev/ai-quota/usageCheckPolicy';
 import { describe, expect, it } from 'vitest';
-
-import { resolveUsageCheck } from '#/lib/usageCheckPolicy.js';
 
 describe('resolveUsageCheck', () => {
     it('replays cache on session open without warning', () => {

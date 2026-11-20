@@ -1,12 +1,12 @@
 import { resolveAiQuotaUsage } from '@dimensiondev/ai-quota/helpers';
 import { resolveUsageCheck, type UsageCheckTrigger } from '@dimensiondev/ai-quota/usageCheckPolicy';
+import { takeUsageWarning } from '@dimensiondev/ai-quota/usageWarning';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useHostMessage } from '#/hooks/useHostMessage.js';
 import { aiQuotaClient } from '#/lib/aiQuotaClient.js';
 import { isHostAiQuotaInvalidateMessage, isHostAiQuotaMessage, requestHostAiQuota } from '#/lib/iframeBridge.js';
 import { QuotaBlock, resolveQuotaBlock } from '#/lib/quotaBlock.js';
-import { takeUsageWarning } from '#/lib/usageWarning.js';
 
 // How long a usage warning or `/usage` summary holds the disclaimer line before it swaps back.
 const USAGE_LINE_HOLD_MS = 8000;

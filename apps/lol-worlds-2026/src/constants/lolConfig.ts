@@ -30,7 +30,6 @@ export const LEADERBOARD_PAGE_SIZE = 10;
 
 /** Signup deposit bounds — fallbacks while `deposit-rules` has not loaded (match the backend defaults). */
 export const SIGNUP_MIN_DEPOSIT = 100;
-export const SIGNUP_MAX_DEPOSIT = 1_000_000;
 /** Stepper increment fallback; the backend's configured `stepUsd` applies once rules load. */
 export const SIGNUP_DEPOSIT_STEP = 100;
 

@@ -3,7 +3,7 @@ import { readChatPreferences } from '@dimensiondev/utils/chatPreferences';
 import { eveAuthHeaders, eveHost } from '#/providers/firefly/agent/EveApi.js';
 
 /** Same allowlisted value the agent stores as `channel: "memory"`. */
-export const MEMORY_SESSION_CHANNEL = 'memory';
+const MEMORY_SESSION_CHANNEL = 'memory';
 
 const FIREFLY_CHANNEL_HEADER = 'x-firefly-channel';
 const FIREFLY_MODEL_HEADER = 'x-firefly-model';
