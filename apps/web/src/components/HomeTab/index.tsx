@@ -32,9 +32,10 @@ import { ActivitiesFilterNamespace } from '#/store/useActivitiesFilterStore.js';
 import { TradesFilterNamespace } from '#/store/useTradesTypeFilterStore.js';
 import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
 
+// Home source pills omit Activities; /activities deep links still resolve.
 const types = {
-    [HomeTab.Discover]: [Source.Posts, Source.Transactions, Source.Prediction, Source.Activities],
-    [HomeTab.Following]: [Source.Posts, Source.Transactions, Source.Prediction, Source.Activities],
+    [HomeTab.Discover]: [Source.Posts, Source.Transactions, Source.Prediction],
+    [HomeTab.Following]: [Source.Posts, Source.Transactions, Source.Prediction],
 };
 const tabLabels = {
     [HomeTab.Discover]: <Trans>For you</Trans>,

@@ -11,7 +11,6 @@ const SOURCE_LABEL: Partial<Record<Source, string>> = {
     [Source.Posts]: 'Posts',
     [Source.Transactions]: 'Trades',
     [Source.Prediction]: 'Predictions',
-    [Source.Activities]: 'Activities',
 };
 
 const { navigationState } = vi.hoisted(() => ({
@@ -84,83 +83,55 @@ describe('HomeTabs', () => {
     test.each([
         {
             expectedSource: Source.Posts,
-            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/posts',
         },
         {
             expectedSource: Source.Posts,
-            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/zh-Hans/posts',
         },
         {
             expectedSource: Source.Prediction,
-            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/predictions',
         },
         {
             expectedSource: Source.Prediction,
-            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/prediction',
         },
         {
             expectedSource: Source.Prediction,
-            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/zh-Hans/predictions',
         },
         {
-            expectedSource: Source.Activities,
-            expectedSourceCount: '4',
-            expectedTab: 'For you',
-            pathname: '/activities',
-        },
-        {
-            expectedSource: Source.Activities,
-            expectedSourceCount: '4',
-            expectedTab: 'For you',
-            pathname: '/zh-Hant/activities',
-        },
-        {
             expectedSource: Source.Transactions,
-            expectedSourceCount: '4',
             expectedTab: 'For you',
             pathname: '/trades',
         },
         {
             expectedSource: Source.Posts,
-            expectedSourceCount: '4',
             expectedTab: 'Following',
             pathname: '/following/posts',
         },
         {
             expectedSource: Source.Posts,
-            expectedSourceCount: '4',
             expectedTab: 'Following',
             pathname: '/zh-Hans/following/posts',
         },
         {
             expectedSource: Source.Prediction,
-            expectedSourceCount: '4',
             expectedTab: 'Following',
             pathname: '/following/predictions',
         },
         {
             expectedSource: Source.Prediction,
-            expectedSourceCount: '4',
             expectedTab: 'Following',
             pathname: '/following/prediction',
         },
-        {
-            expectedSource: Source.Activities,
-            expectedSourceCount: '4',
-            expectedTab: 'Following',
-            pathname: '/following/activities',
-        },
-    ])('renders the route tab for $pathname', ({ expectedSource, expectedSourceCount, expectedTab, pathname }) => {
+    ])('renders the route tab for $pathname', ({ expectedSource, expectedTab, pathname }) => {
         navigationState.pathname = pathname;
 
         render(createElement(HomeTabs));
@@ -173,7 +144,22 @@ describe('HomeTabs', () => {
         expect(within(feedNav).getAllByRole('link')).toHaveLength(2);
         expect(feedNav.querySelector('[aria-current="page"]')?.textContent).toBe(expectedTab);
 
-        expect(within(sourceNav).getAllByRole('link')).toHaveLength(Number(expectedSourceCount));
+        expect(within(sourceNav).getAllByRole('link')).toHaveLength(3);
+        expect(within(sourceNav).queryByText('Activities')).toBeNull();
         expect(sourceNav.querySelector('[aria-current="page"]')?.textContent).toBe(SOURCE_LABEL[expectedSource]);
     });
+
+    test.each(['/activities', '/zh-Hant/activities', '/following/activities'])(
+        'hides the Activities tab on deep link %s',
+        (pathname) => {
+            navigationState.pathname = pathname;
+
+            render(createElement(HomeTabs));
+
+            const [, sourceNav] = screen.getAllByRole('navigation');
+            expect(within(sourceNav).getAllByRole('link')).toHaveLength(3);
+            expect(within(sourceNav).queryByText('Activities')).toBeNull();
+            expect(sourceNav.querySelector('[aria-current="page"]')).toBeNull();
+        },
+    );
 });
