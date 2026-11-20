@@ -1,6 +1,13 @@
 import { cn } from '@dimensiondev/utils/cn';
 
+/**
+ * PandaScore team ids whose only logo is black (the `lightmode` asset), which
+ * disappears on the dark bracket. Inverted to white. 3218 = Ninjas in Pyjamas.
+ */
+const DARK_LOGO_TEAM_IDS = new Set([3218]);
+
 interface TeamLogoProps {
+    teamId?: number | null;
     logo: string | null;
     name: string;
     size?: number;
@@ -22,7 +29,7 @@ function PlaceholderShield({ size }: { size: number }) {
     );
 }
 
-export function TeamLogo({ logo, name, size = 20, className }: TeamLogoProps) {
+export function TeamLogo({ teamId, logo, name, size = 20, className }: TeamLogoProps) {
     if (!logo) {
         return (
             <span className={cn('inline-flex shrink-0', className)}>
@@ -38,7 +45,11 @@ export function TeamLogo({ logo, name, size = 20, className }: TeamLogoProps) {
             width={size}
             height={size}
             loading="lazy"
-            className={cn('shrink-0 object-contain', className)}
+            className={cn(
+                'shrink-0 object-contain',
+                teamId && DARK_LOGO_TEAM_IDS.has(teamId) ? 'invert' : null,
+                className,
+            )}
         />
     );
 }

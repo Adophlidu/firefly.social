@@ -39,7 +39,7 @@ function ShieldTile({ team, className }: { team: BracketTeam | null; className?:
     return (
         <span className={cn('bg-cs2-red flex w-7 shrink-0 items-center justify-center', className)}>
             {team?.logo ? (
-                <TeamLogo logo={team.logo} name={team.name} size={20} />
+                <TeamLogo teamId={team.id} logo={team.logo} name={team.name} size={20} />
             ) : (
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
                     <path

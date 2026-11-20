@@ -60,6 +60,7 @@ function OutcomeBlock({ outcome }: { outcome: SwissOutcome }) {
                     return (
                         <TeamLogo
                             key={team?.id ?? `slot-${i}`}
+                            teamId={team?.id}
                             logo={team?.logo ?? null}
                             name={team?.name ?? t('tbd')}
                             size={22}

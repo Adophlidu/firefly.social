@@ -42,7 +42,13 @@ function Side({ team, finished, align }: SideProps) {
             >
                 {team.name}
             </span>
-            <TeamLogo logo={team.logo} name={team.name} size={18} className={cn(lost ? 'opacity-30' : null)} />
+            <TeamLogo
+                teamId={team.id}
+                logo={team.logo}
+                name={team.name}
+                size={18}
+                className={cn(lost ? 'opacity-30' : null)}
+            />
         </div>
     );
 }
