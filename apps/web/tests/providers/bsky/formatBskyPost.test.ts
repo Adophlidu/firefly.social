@@ -71,3 +71,27 @@ describe('formatBskyPost GIF embeds', () => {
         expect(post.metadata.content?.attachments).toEqual([{ type: AttachmentType.Image, uri }]);
     });
 });
+
+describe('formatBskyPost image embeds', () => {
+    function createImagePostView(alt: string): AppBskyFeedDefs.PostView {
+        return {
+            ...createPostView(''),
+            embed: {
+                $type: 'app.bsky.embed.images#view',
+                images: [{ $type: 'app.bsky.embed.images#viewImage', thumb: THUMB, fullsize: THUMB, alt }],
+            },
+        } as unknown as AppBskyFeedDefs.PostView;
+    }
+
+    test('keeps the author-written alt text', () => {
+        const post = formatBskyPost(createImagePostView('A cat on a keyboard'));
+
+        expect(post.metadata.content?.attachments?.[0]?.alt).toBe('A cat on a keyboard');
+    });
+
+    test('leaves alt unset when the image has no description', () => {
+        const post = formatBskyPost(createImagePostView(''));
+
+        expect(post.metadata.content?.attachments?.[0]?.alt).toBeUndefined();
+    });
+});

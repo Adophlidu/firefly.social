@@ -19,7 +19,7 @@ export const PreviewContent = memo<PreviewContentProps>(function PreviewContent(
             <Image
                 key={asset.uri}
                 src={asset.uri}
-                alt={asset.title ?? asset.uri}
+                alt={asset.alt ?? asset.title ?? ''}
                 width={1000}
                 height={1000}
                 onClick={(e) => e.stopPropagation()}

@@ -104,7 +104,7 @@ const AttachmentGridItem = memo<AttachmentGridItemProps>(function AttachmentGrid
                     }}
                     onError={handleError}
                     src={formatImageUrl(uri, IMAGE_KIT_ATTACHMENT)}
-                    alt={formatImageUrl(uri, IMAGE_KIT_ATTACHMENT)}
+                    alt={attachment.alt ?? ''}
                 />
             ) : (
                 <div className="flex size-full flex-col overflow-hidden rounded-lg">
@@ -187,7 +187,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                         knownHeight={asset.height}
                         onError={handleImageError}
                         src={formatImageUrl(asset.uri, IMAGE_KIT_ATTACHMENT)}
-                        alt={formatImageUrl(asset.uri, IMAGE_KIT_ATTACHMENT)}
+                        alt={asset.alt ?? ''}
                     />
                 </div>
             ) : asset ? (
@@ -216,7 +216,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                             height={120}
                             src={asset.coverUri}
                             className="size-[120px] max-w-none"
-                            alt={asset.coverUri}
+                            alt=""
                         />
                     </div>
                 ) : (

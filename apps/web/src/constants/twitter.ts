@@ -11,7 +11,7 @@ export const TWITTER_TIMELINE_OPTIONS: TweetV2UserTimelineParams = {
         'entities.mentions.username',
         'in_reply_to_user_id',
     ],
-    'media.fields': ['media_key', 'height', 'width', 'type', 'url', 'preview_image_url', 'variants'],
+    'media.fields': ['media_key', 'height', 'width', 'type', 'url', 'preview_image_url', 'variants', 'alt_text'],
     'tweet.fields': [
         'text',
         'note_tweet',

@@ -35,6 +35,7 @@ function formatBskyMedia(embed: unknown): Post['metadata']['content'] {
                 return {
                     type: AttachmentType.Image,
                     uri: image.thumb,
+                    alt: image.alt || undefined,
                     width: image.aspectRatio?.width,
                     height: image.aspectRatio?.height,
                 };

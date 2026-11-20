@@ -24,6 +24,7 @@ export function formatTwitterMedia(twitterMedia: MediaObjectV2): Attachment | nu
                 ? {
                       type: AttachmentType.Image,
                       uri: twitterMedia.url,
+                      alt: twitterMedia.alt_text || undefined,
                       width: twitterMedia.width,
                       height: twitterMedia.height,
                   }

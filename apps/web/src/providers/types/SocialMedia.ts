@@ -143,6 +143,8 @@ export interface Attachment {
     coverUri?: string;
     artist?: string;
     title?: string;
+    /** Image description written by the author; rendered as `<img alt>`. */
+    alt?: string;
     width?: number;
     height?: number;
 }
