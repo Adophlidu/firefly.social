@@ -458,7 +458,11 @@ export const MessageList = memo(function MessageList({
             <div ref={containerRef} className="overflow-anchor-none h-full overflow-y-auto">
                 <div
                     ref={contentRef}
-                    className="chat-transcript relative mx-auto flex w-full min-w-0 max-w-2xl flex-col gap-4"
+                    className={cn(
+                        'chat-transcript relative mx-auto flex w-full min-w-0 max-w-2xl flex-col gap-4',
+                        // Room under the last reply so the floating scroll-to-bottom button never covers its text.
+                        { 'pb-9': enableScrollToBottom },
+                    )}
                 >
                     {messages.map((message, index) => {
                         const showThinkingAfter = thinkingPlacement !== null && index === thinkingPlacement.afterIndex;
