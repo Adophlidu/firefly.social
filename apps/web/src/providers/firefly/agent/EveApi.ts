@@ -8,7 +8,6 @@ import { settings } from '#/settings/index.js';
 // src/lib/api.ts), not through an apps/web proxy route: the eve `/api/*` channel
 // allows this origin in EVE_ALLOWED_ORIGINS and echoes CORS for GET/PUT/DELETE
 // with authorization + content-type, so a direct call needs no server hop.
-const EVE_HOST = process.env.NEXT_PUBLIC_EVE_HOST ?? 'https://dev-agent.firefly.land';
 
 // A separate client instance from apps/chat's own (and from apps/web's SessionHolder),
 // same pattern already used in ChatSessionsApi: `mode: 'web'` reads the shared
@@ -22,7 +21,7 @@ const fireflyAuthClient = new FireflyAuthClient({
 
 /** Eve host the browser talks to; shared by `/api/*` and `/eve/v1/*` clients. */
 export function eveHost(): string {
-    return EVE_HOST;
+    return settings.EVE_HOST;
 }
 
 /** Bearer header for the signed-in Firefly user, or `{}` when signed out. */
@@ -47,7 +46,7 @@ export class EveApiError extends Error {
 /** Fetches an eve `/api/*` route as the signed-in Firefly user; `{ ok: false }` throws its `error`. */
 export async function eveApiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     const headers = await eveAuthHeaders();
-    const response = await fetch(`${EVE_HOST}${path}`, {
+    const response = await fetch(`${settings.EVE_HOST}${path}`, {
         ...init,
         headers: { ...headers, ...init?.headers, ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },
     });

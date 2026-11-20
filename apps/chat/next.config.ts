@@ -2,6 +2,7 @@ import { createRequire } from 'module';
 import type { NextConfig } from 'next';
 
 import { svgrOptions } from './.next-config/svgrOptions';
+import { EVE_HOST } from './src/constants';
 import { buildReportOnlyCsp } from './src/lib/reportOnlyCsp';
 
 const require = createRequire(import.meta.url);
@@ -44,7 +45,7 @@ const config: NextConfig = {
             // Report-only: violations surface in the browser console, not to a report endpoint.
             {
                 key: 'Content-Security-Policy-Report-Only',
-                value: buildReportOnlyCsp(process.env.NEXT_PUBLIC_EVE_HOST ?? 'https://dev-agent.firefly.land'),
+                value: buildReportOnlyCsp(EVE_HOST),
             },
             { key: 'X-Content-Type-Options', value: 'nosniff' },
         ];

@@ -1,8 +1,10 @@
 import { SITE_URL } from '@dimensiondev/envs/web';
 
+import { settings } from '#/settings/index.js';
+
 // Same eve-framework backend apps/chat talks to directly (see apps/chat/src/constants.ts).
 // The /api/chat/sessions routes proxy to it server-side to dodge browser CORS.
-export const EVE_HOST = process.env.NEXT_PUBLIC_EVE_HOST ?? 'https://dev-agent.firefly.land';
+export const EVE_HOST = settings.EVE_HOST;
 
 // eve only accepts the bearer token together with an allowed site Origin: a request without
 // one (as a server-side fetch sends) gets 401. Taken from the deployment's configured site URL

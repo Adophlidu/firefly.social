@@ -1,4 +1,6 @@
 import {
+    EVE_HOST_URL,
+    EVE_HOST_URL_DEV,
     FARCASTER_POLL_MINI_APP_URL,
     FARCASTER_POLL_MINI_APP_URL_DEV,
     FIREFLY_ROOT_URL,
@@ -15,6 +17,10 @@ export const settings = {
     },
     get FIREFLY_ROOT_URL() {
         return this.dev ? FIREFLY_ROOT_URL_DEV : FIREFLY_ROOT_URL;
+    },
+    /** firefly_agent (eve) backend; NEXT_PUBLIC_EVE_HOST points it at a local `eve dev`. */
+    get EVE_HOST() {
+        return process.env.NEXT_PUBLIC_EVE_HOST ?? (this.dev ? EVE_HOST_URL_DEV : EVE_HOST_URL);
     },
     get FRAME_SERVER_URL() {
         return this.dev ? FRAME_DEV_SERVER_URL : FRAME_SERVER_URL;

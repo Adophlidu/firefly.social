@@ -15,7 +15,7 @@ vi.mock('@dimensiondev/envs/web', () => ({
 }));
 
 vi.mock('#/settings/index.js', () => ({
-    settings: { FIREFLY_ROOT_URL: 'https://api-dev.firefly.land' },
+    settings: { FIREFLY_ROOT_URL: 'https://api-dev.firefly.land', EVE_HOST: 'https://dev-agent.firefly.land' },
 }));
 
 import { listChatSessions, listChatShares } from '#/libs/ChatSessionsApi.js';

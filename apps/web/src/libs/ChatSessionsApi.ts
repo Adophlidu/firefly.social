@@ -9,8 +9,6 @@ import { settings } from '#/settings/index.js';
 // usable Authorization header, which made archived/shared lists 401 while
 // usage/memories (direct) still worked.
 
-const EVE_HOST = process.env.NEXT_PUBLIC_EVE_HOST ?? 'https://dev-agent.firefly.land';
-
 // A separate client instance from apps/chat's own (and from apps/web's SessionHolder),
 // same pattern already used there: `mode: 'web'` reads the shared `firefly-state`
 // localStorage session used across every firefly.social/* sub-site on this origin.
@@ -47,7 +45,7 @@ type ApiResult<T> = { ok: true } & T;
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     const headers = await getChatAuthHeaders();
-    const response = await fetch(`${EVE_HOST}/api${path}`, {
+    const response = await fetch(`${settings.EVE_HOST}/api${path}`, {
         ...init,
         headers: { ...headers, ...init?.headers, ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },
     });
