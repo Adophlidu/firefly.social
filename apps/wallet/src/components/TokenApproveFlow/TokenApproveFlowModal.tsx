@@ -14,6 +14,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useQuery } from '@tanstack/react-query';
+import dayjs from 'dayjs';
 import { type ChangeEvent, type ReactNode, useCallback, useMemo, useState } from 'react';
 import { createCallable } from 'react-call';
 import { type Address, erc20Abi, formatEther, formatUnits, type Hex, isAddress, parseUnits } from 'viem';
@@ -36,9 +37,11 @@ import {
     encodeErc20ApproveCalldata,
     isDisplayUnlimitedAllowance,
     type Permit2SingleSession,
+    resolvePermitExpiry,
     type TokenApprovalSession,
     unlimitedApprovalAmount,
 } from '#/helpers/evm/tokenApprovalSession.js';
+import { formatDate } from '#/helpers/formatDate.js';
 import { formatTokenAmount, parseInputAmount } from '#/helpers/swap/formatSwapAmount.js';
 import { coinGeckoEndpoint } from '#/providers/coingecko/index.js';
 
@@ -82,6 +85,7 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
         // Permit-style requests carry the chain in the EIP-712 domain; the provider has
         // already rejected a mismatch, so show the chain the signature is bound to.
         const reviewChainId = session.kind === 'erc20Approve' ? chainId : (session.chainId ?? chainId);
+        const permitExpiry = session.kind === 'erc20Approve' ? null : resolvePermitExpiry(session.expiresAt);
 
         const { data: tokenMeta, isLoading: metaLoading } = useQuery({
             queryKey: ['tokenApproveMeta', chainId, tokenAddress],
@@ -322,6 +326,13 @@ export const TokenApproveFlowModal = createCallable<TokenApproveFlowModalProps, 
                                         <span className="break-all">{tokenAddress}</span>
                                     </SummaryRow>
                                     {sentLabel ? <SummaryRow label={t`Value`}>{sentLabel}</SummaryRow> : null}
+                                    {permitExpiry ? (
+                                        <SummaryRow label={t`Expiration`}>
+                                            {permitExpiry === 'never'
+                                                ? t`Never`
+                                                : formatDate(dayjs(permitExpiry), 'datetime')}
+                                        </SummaryRow>
+                                    ) : null}
                                     {isErc20Approve ? (
                                         <SummaryRow label={t`Network Fee`}>
                                             {gasLoading || priceLoading ? (

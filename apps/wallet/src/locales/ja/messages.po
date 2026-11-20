@@ -1515,6 +1515,9 @@ msgstr "推定強制決済"
 msgid "Restricted Region"
 msgstr "制限地域"
 
+msgid "Never"
+msgstr "なし"
+
 msgid "Swapped"
 msgstr "スワップ済み"
 

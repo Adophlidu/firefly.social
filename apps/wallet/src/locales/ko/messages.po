@@ -1515,6 +1515,9 @@ msgstr "예상 청산"
 msgid "Restricted Region"
 msgstr "제한 지역"
 
+msgid "Never"
+msgstr "없음"
+
 msgid "Swapped"
 msgstr "스왑됨"
 

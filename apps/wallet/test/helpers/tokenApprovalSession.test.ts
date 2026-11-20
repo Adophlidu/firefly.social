@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
     applyAmountToTypedDataSession,
     encodeErc20ApproveCalldata,
+    resolvePermitExpiry,
     tryParseErc20ApproveFromCalldata,
     tryParseErc20ApproveSession,
     tryParseErc20TransferFromCalldata,
@@ -109,6 +110,7 @@ describe('tryParseTokenApprovalTypedData', () => {
             expect(session.spender).toBe(spender);
             expect(session.amount).toBe(123456789n);
             expect(session.chainId).toBe(1);
+            expect(session.expiresAt).toBe(9999999999n);
             expect(session.typedData.primaryType).toBe('Permit');
         }
     });
@@ -165,6 +167,8 @@ describe('tryParseTokenApprovalTypedData', () => {
             expect(session.spender).toBe(spender);
             expect(session.amount).toBe(420000n);
             expect(session.chainId).toBe(1);
+            // The allowance expiry, not the signature's `sigDeadline`.
+            expect(session.expiresAt).toBe(0n);
         }
     });
 
@@ -233,5 +237,21 @@ describe('applyAmountToTypedDataSession', () => {
             const parsed = JSON.parse(next) as { message: { details: { amount: string } } };
             expect(parsed.message.details.amount).toBe('77');
         }
+    });
+});
+
+describe('resolvePermitExpiry', () => {
+    it('returns null when there is no usable expiry', () => {
+        expect(resolvePermitExpiry(undefined)).toBeNull();
+        expect(resolvePermitExpiry(0n)).toBeNull();
+    });
+
+    it('treats max-value deadlines as never', () => {
+        expect(resolvePermitExpiry(maxUint256)).toBe('never');
+        expect(resolvePermitExpiry(2n ** 48n - 1n)).toBe('never');
+    });
+
+    it('converts unix seconds to a date', () => {
+        expect(resolvePermitExpiry(1_800_000_000n)).toEqual(new Date(1_800_000_000_000));
     });
 });

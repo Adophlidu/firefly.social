@@ -1515,6 +1515,9 @@ msgstr "預計強平"
 msgid "Restricted Region"
 msgstr "受限地區"
 
+msgid "Never"
+msgstr "永不過期"
+
 msgid "Swapped"
 msgstr "已兌換"
 

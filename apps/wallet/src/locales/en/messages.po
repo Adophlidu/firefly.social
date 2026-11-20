@@ -1516,6 +1516,9 @@ msgstr "Est. Liquidation"
 msgid "Restricted Region"
 msgstr "Restricted Region"
 
+msgid "Never"
+msgstr "Never"
+
 msgid "Swapped"
 msgstr "Swapped"
 

@@ -42,6 +42,8 @@ export interface Eip2612PermitSession {
     amount: bigint;
     /** `domain.chainId` when the payload carries one. */
     chainId?: number;
+    /** Unix seconds the approval stops being usable: Permit `deadline`, PermitSingle `details.expiration`. */
+    expiresAt?: bigint;
     typedData: Eip712TypedData;
 }
 
@@ -52,6 +54,8 @@ export interface Permit2SingleSession {
     amount: bigint;
     /** `domain.chainId` when the payload carries one. */
     chainId?: number;
+    /** Unix seconds the approval stops being usable: Permit `deadline`, PermitSingle `details.expiration`. */
+    expiresAt?: bigint;
     typedData: Eip712TypedData;
 }
 
@@ -178,6 +182,7 @@ export function tryParseTokenApprovalTypedData(jsonStr: string): Eip2612PermitSe
             spender,
             amount,
             chainId,
+            expiresAt: parseBigintAmount(message.deadline) ?? undefined,
             typedData: cloneTypedData(typedData),
         };
     }
@@ -198,6 +203,7 @@ export function tryParseTokenApprovalTypedData(jsonStr: string): Eip2612PermitSe
             spender,
             amount,
             chainId,
+            expiresAt: parseBigintAmount(details.expiration) ?? undefined,
             typedData: cloneTypedData(typedData),
         };
     }
@@ -249,4 +255,14 @@ export function isDisplayUnlimitedAllowance(amount: bigint, kind: TokenApprovalK
     if (kind === 'permit2Single') return amount === maxUint160;
     if (amount === maxUint256) return true;
     return isGreaterThanOrEqualTo(amount.toString(10), MaxUint128Decimal);
+}
+
+// Year 10000: deadlines past this are "never" in practice (dapps send max uint48/uint256).
+const NEVER_EXPIRES_SECONDS = 253402300800n;
+
+/** When a permit stops being usable; null when unknown or already spent (0 = this block only). */
+export function resolvePermitExpiry(expiresAt: bigint | undefined): Date | 'never' | null {
+    if (expiresAt === undefined || expiresAt <= 0n) return null;
+    if (expiresAt >= NEVER_EXPIRES_SECONDS) return 'never';
+    return new Date(Number(expiresAt) * 1000);
 }
