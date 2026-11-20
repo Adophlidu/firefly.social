@@ -40,7 +40,10 @@ export const PredictionLeaderboardItem = memo<PredictionLeaderboardItemProps>(fu
     order,
 }) {
     const address = item.proxy || item.wallet;
-    const avatarUrl = item.displayInfo?.avatarUrl || getStampAvatarByProfileId(Source.Wallet, address, 36);
+    const avatarUrl =
+        item.polymarketAvatarUrl ||
+        item.displayInfo?.avatarUrl ||
+        getStampAvatarByProfileId(Source.Wallet, address, 36);
     const displayName =
         item.displayInfo?.fireflyName ||
         item.polymarketUserName ||

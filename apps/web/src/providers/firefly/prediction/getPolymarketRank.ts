@@ -4,11 +4,14 @@ import { createIndicator, createNextIndicator, createPageable, type PageIndicato
 import { resolveFireflyResponseData } from '@dimensiondev/utils/resolveFireflyResponseData';
 import urlcat from 'urlcat';
 
+import { resolvePolymarketLeaderboardAvatars } from '#/helpers/resolvePolymarketLeaderboardAvatars.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { settings } from '#/settings/index.js';
 
 export interface PolymarketRankItem {
     polymarketUserName?: string;
+    /** The trader's own Polymarket avatar, when they uploaded one. */
+    polymarketAvatarUrl?: string;
     owner: string;
     wallet: string;
     proxy?: string;
@@ -28,6 +31,8 @@ export interface PolymarketRankItem {
 
 interface PolymarketRankResponse {
     result: PolymarketRankItem[];
+    /** Raw official leaderboard pages, passed through as-is; may be absent or change shape. */
+    leaderboard?: unknown;
     cursor?: string;
 }
 
@@ -59,8 +64,14 @@ export async function getPolymarketRank(
 
     const data = resolveFireflyResponseData(response);
 
+    const avatars = resolvePolymarketLeaderboardAvatars(data.leaderboard);
+    const result = (data.result || []).map((item) => {
+        const polymarketAvatarUrl = avatars.get((item.proxy || item.owner || '').toLowerCase());
+        return polymarketAvatarUrl ? { ...item, polymarketAvatarUrl } : item;
+    });
+
     return createPageable(
-        data.result || [],
+        result,
         createIndicator(indicator),
         data.cursor ? createNextIndicator(indicator, data.cursor) : undefined,
     );
