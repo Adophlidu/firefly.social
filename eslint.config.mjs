@@ -2,7 +2,7 @@ import nextPlugin from '@next/eslint-plugin-next';
 import * as masknetPlugin from '@masknet/eslint-plugin';
 import typescriptEslintEslintPlugin from '@typescript-eslint/eslint-plugin';
 import { defineConfig, globalIgnores } from 'eslint/config';
-import importPlugin from 'eslint-plugin-import';
+import importPlugin from 'eslint-plugin-import-x';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import unusedImports from 'eslint-plugin-unused-imports';
 import {
@@ -113,7 +113,7 @@ export default defineConfig([
                 // as at least one directory has app/ or pages/ (see @next/next/no-html-link-for-pages).
                 rootDir: 'apps/*',
             },
-            'import/resolver': {
+            'import-x/resolver': {
                 typescript: {
                     alwaysTryTypes: true,
                     project: './apps/web/tsconfig.eslint.json',
@@ -124,6 +124,9 @@ export default defineConfig([
             tailwindcss: {
                 ...sharedReactTailwindSettings.tailwindcss,
                 config: 'apps/web/tailwind.config.cjs',
+                // Scope CSS scanning to this app. Keep the plugin's default negations
+                // (node_modules / dot dirs / dist / build) — overriding cssFiles drops them.
+                cssFiles: ['apps/web/**/*.css', '!**/node_modules', '!**/.*', '!**/dist', '!**/build'],
             },
         },
         rules: {
@@ -131,7 +134,7 @@ export default defineConfig([
             'use-client-newline/require-newline-after-use-client': 'warn',
 
             // Architectural import boundaries (see rules/eslint-import-architecture-zones.mjs).
-            'import/no-restricted-paths': [
+            'import-x/no-restricted-paths': [
                 'error',
                 {
                     zones: importArchitecturalLayerZones,
@@ -204,7 +207,7 @@ export default defineConfig([
             next: {
                 rootDir: 'apps/*',
             },
-            'import/resolver': {
+            'import-x/resolver': {
                 typescript: {
                     alwaysTryTypes: true,
                     project: './apps/ui/tsconfig.eslint.json',
@@ -215,13 +218,16 @@ export default defineConfig([
             tailwindcss: {
                 ...sharedReactTailwindSettings.tailwindcss,
                 config: 'apps/ui/tailwind.config.cjs',
+                // Scope CSS scanning to this app. Keep the plugin's default negations
+                // (node_modules / dot dirs / dist / build) — overriding cssFiles drops them.
+                cssFiles: ['apps/ui/**/*.css', '!**/node_modules', '!**/.*', '!**/dist', '!**/build'],
             },
         },
         rules: {
             ...sharedEslintRulesWithoutRelativePaths,
             'use-client-newline/require-newline-after-use-client': 'warn',
 
-            'import/no-restricted-paths': [
+            'import-x/no-restricted-paths': [
                 'error',
                 {
                     zones: importArchitecturalLayerZones,
@@ -262,7 +268,7 @@ export default defineConfig([
             next: {
                 rootDir: 'apps/*',
             },
-            'import/resolver': {
+            'import-x/resolver': {
                 typescript: {
                     alwaysTryTypes: true,
                     project: './apps/chat/tsconfig.eslint.json',
@@ -273,8 +279,9 @@ export default defineConfig([
             tailwindcss: {
                 ...sharedReactTailwindSettings.tailwindcss,
                 config: 'apps/chat/tailwind.config.cjs',
-                // Scope CSS scanning to this app; the plugin default is `**/*.css` from repo root.
-                cssFiles: ['apps/chat/**/*.css'],
+                // Scope CSS scanning to this app. Keep the plugin's default negations
+                // (node_modules / dot dirs / dist / build) — overriding cssFiles drops them.
+                cssFiles: ['apps/chat/**/*.css', '!**/node_modules', '!**/.*', '!**/dist', '!**/build'],
                 whitelist: [...sharedReactTailwindSettings.tailwindcss.whitelist, 'overflow-anchor-none', 'breath-dot'],
             },
         },
@@ -312,7 +319,7 @@ export default defineConfig([
             },
         },
         settings: {
-            'import/resolver': {
+            'import-x/resolver': {
                 typescript: {
                     alwaysTryTypes: true,
                     project: './apps/dm/tsconfig.eslint.json',
@@ -323,8 +330,9 @@ export default defineConfig([
             tailwindcss: {
                 ...sharedReactTailwindSettings.tailwindcss,
                 config: 'apps/dm/tailwind.config.cjs',
-                // Scope CSS scanning to this app; the plugin default is `**/*.css` from repo root.
-                cssFiles: ['apps/dm/**/*.css'],
+                // Scope CSS scanning to this app. Keep the plugin's default negations
+                // (node_modules / dot dirs / dist / build) — overriding cssFiles drops them.
+                cssFiles: ['apps/dm/**/*.css', '!**/node_modules', '!**/.*', '!**/dist', '!**/build'],
             },
         },
         rules: {
@@ -365,7 +373,7 @@ export default defineConfig([
             next: {
                 rootDir: 'apps/*',
             },
-            'import/resolver': {
+            'import-x/resolver': {
                 typescript: {
                     alwaysTryTypes: true,
                     project: './apps/hotpot/tsconfig.eslint.json',
@@ -423,7 +431,7 @@ export default defineConfig([
             next: {
                 rootDir: 'apps/*',
             },
-            'import/resolver': {
+            'import-x/resolver': {
                 typescript: {
                     alwaysTryTypes: true,
                     project: './apps/lol-worlds-2026/tsconfig.eslint.json',
@@ -481,7 +489,7 @@ export default defineConfig([
             next: {
                 rootDir: 'apps/*',
             },
-            'import/resolver': {
+            'import-x/resolver': {
                 typescript: {
                     alwaysTryTypes: true,
                     project: './apps/cs2-major-2026/tsconfig.eslint.json',
@@ -539,7 +547,7 @@ export default defineConfig([
             next: {
                 rootDir: 'apps/*',
             },
-            'import/resolver': {
+            'import-x/resolver': {
                 typescript: {
                     alwaysTryTypes: true,
                     project: './apps/about/tsconfig.eslint.json',
@@ -629,8 +637,11 @@ export default defineConfig([
             tailwindcss: {
                 ...sharedReactTailwindSettings.tailwindcss,
                 config: 'apps/wallet/tailwind.config.cjs',
+                // Scope CSS scanning to this app. Keep the plugin's default negations
+                // (node_modules / dot dirs / dist / build) — overriding cssFiles drops them.
+                cssFiles: ['apps/wallet/**/*.css', '!**/node_modules', '!**/.*', '!**/dist', '!**/build'],
             },
-            'import/resolver': {
+            'import-x/resolver': {
                 typescript: {
                     alwaysTryTypes: true,
                     project: './apps/wallet/tsconfig.eslint.json',
@@ -659,7 +670,7 @@ export default defineConfig([
         files: ['workers/**/*.ts'],
         plugins: {
             '@typescript-eslint': typescriptEslintEslintPlugin,
-            import: importPlugin,
+            'import-x': importPlugin,
             'simple-import-sort': simpleImportSort,
             'unused-imports': unusedImports,
         },
@@ -690,9 +701,9 @@ export default defineConfig([
             'unused-imports/no-unused-imports': 'error',
             'simple-import-sort/imports': 'error',
             'simple-import-sort/exports': 'error',
-            'import/first': 'error',
-            'import/newline-after-import': 'error',
-            'import/no-duplicates': 'error',
+            'import-x/first': 'error',
+            'import-x/newline-after-import': 'error',
+            'import-x/no-duplicates': 'error',
             '@typescript-eslint/no-unused-vars': [
                 'warn',
                 {

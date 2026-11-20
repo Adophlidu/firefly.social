@@ -5,7 +5,7 @@
  */
 import typescriptEslintEslintPlugin from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
-import importPlugin from 'eslint-plugin-import';
+import importPlugin from 'eslint-plugin-import-x';
 import noRelativeImportPaths from 'eslint-plugin-no-relative-import-paths';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -19,7 +19,7 @@ export { tsParser };
 
 /** Plugins used by both web and wallet (no Next.js-specific plugins). */
 export const sharedEslintPlugins = {
-    import: importPlugin,
+    'import-x': importPlugin,
     react,
     'react-hooks': reactHooks,
     unicorn,
@@ -52,10 +52,10 @@ export const sharedEslintRulesWithoutRelativePaths = {
     'rename-jsx/rename-jsx-import': 'warn',
     'default-case-last': 'error',
     eqeqeq: 'error',
-    'import/no-empty-named-blocks': 'warn',
-    'import/no-named-default': 'warn',
-    'import/no-useless-path-segments': 'warn',
-    'import/no-webpack-loader-syntax': 'error',
+    'import-x/no-empty-named-blocks': 'warn',
+    'import-x/no-named-default': 'warn',
+    'import-x/no-useless-path-segments': 'warn',
+    'import-x/no-webpack-loader-syntax': 'error',
     'no-bitwise': 'error',
     'no-compare-neg-zero': 'error',
     'no-cond-assign': 'error',
@@ -249,9 +249,9 @@ export const sharedEslintRulesWithoutRelativePaths = {
     '@typescript-eslint/no-misused-new': 'error',
     'simple-import-sort/imports': 'error',
     'simple-import-sort/exports': 'error',
-    'import/first': 'error',
-    'import/newline-after-import': 'error',
-    'import/no-duplicates': 'error',
+    'import-x/first': 'error',
+    'import-x/newline-after-import': 'error',
+    'import-x/no-duplicates': 'error',
     'react-hooks/rules-of-hooks': 'error',
     'react-hooks/exhaustive-deps': [
         'warn',
