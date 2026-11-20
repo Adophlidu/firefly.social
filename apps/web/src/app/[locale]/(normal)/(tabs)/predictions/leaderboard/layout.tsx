@@ -8,7 +8,7 @@ import { DetailHeader } from '#/components/DetailHeader.js';
 export default function BetsLeaderboardLayout(props: LayoutProps<{ locale: string }>) {
     return (
         <div>
-            <DetailHeader className="z-30" title={<Trans>Leaderboard</Trans>} bordered={false} />
+            <DetailHeader className="z-30" title={<Trans>Global Leaderboard</Trans>} />
             <div className="flex grow flex-col">{props.children}</div>
         </div>
     );

@@ -660,9 +660,6 @@ msgstr "パスワードを設定"
 msgid "Joined"
 msgstr "参加済み"
 
-msgid "Global"
-msgstr "グローバル"
-
 #. placeholder {0}: resolveSourceName(source)
 msgid "Your {0} login token has expired. Please sign in again."
 msgstr "{0} のログイントークンが期限切れです。再度ログインしてください。"
@@ -871,9 +868,6 @@ msgstr "マーケット"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "{sortedSourceNames} への投稿が完了しました"
-
-msgid "Year"
-msgstr "年"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1983,6 +1977,9 @@ msgstr "分"
 
 msgid "Failed to enable Multi-device login. Please try again later."
 msgstr "マルチデバイスログインの有効化に失敗しました。後でもう一度お試しください。"
+
+msgid "Global Leaderboard"
+msgstr "グローバルリーダーボード"
 
 msgid "Sanctioned address."
 msgstr "制裁対象のアドレスです。"
@@ -7166,9 +7163,6 @@ msgstr "投稿は暗号化されました"
 msgid "Select market"
 msgstr "マーケットを選択"
 
-msgid "Leaderboard"
-msgstr "リーダーボード"
-
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth が 1850 USDC を 0.5 ETH にスワップしました"
 
@@ -8181,9 +8175,6 @@ msgstr "証拠金を追加しました。"
 
 msgid "Keep motion to a minimum."
 msgstr "動きを最小限にします。"
-
-msgid "PnL%"
-msgstr "損益%"
 
 msgid "Article removed from your Bookmarks"
 msgstr "記事をブックマークから削除しました"

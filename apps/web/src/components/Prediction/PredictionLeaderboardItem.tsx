@@ -5,10 +5,8 @@ import MedalGoldIcon from '@dimensiondev/assets/medal-gold.svg';
 import MedalSilverIcon from '@dimensiondev/assets/medal-silver.svg';
 import { PolymarketRankOrder, PredictionPlatform, Source } from '@dimensiondev/enums';
 import { Avatar } from '@dimensiondev/ui/Avatar';
-import { cn } from '@dimensiondev/utils/cn';
 import { humanize } from '@dimensiondev/utils/nFormatter';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils/formatAddress';
-import { isNil } from 'lodash-es';
 import { memo } from 'react';
 
 import { Link } from '#/esm/Link.js';
@@ -21,7 +19,6 @@ interface PredictionLeaderboardItemProps {
     rank: number;
     /** The sort metric; on mobile it is the one value shown at full size. */
     order: PolymarketRankOrder;
-    showPnLRate?: boolean;
 }
 
 function getMedalIcon(rank: number) {
@@ -41,7 +38,6 @@ export const PredictionLeaderboardItem = memo<PredictionLeaderboardItemProps>(fu
     item,
     rank,
     order,
-    showPnLRate = false,
 }) {
     const address = item.proxy || item.wallet;
     const avatarUrl = item.displayInfo?.avatarUrl || getStampAvatarByProfileId(Source.Wallet, address, 36);
@@ -57,15 +53,6 @@ export const PredictionLeaderboardItem = memo<PredictionLeaderboardItemProps>(fu
     const pnlSign = pnlNumber >= 0 ? '+' : '-';
     const pnlValue = `${pnlSign}$${pnlFormatted}`;
 
-    const rateValue = !isNil(item.pnl_rate)
-        ? typeof item.pnl_rate === 'string'
-            ? Number.parseFloat(item.pnl_rate)
-            : item.pnl_rate
-        : null;
-    const rate = !isNil(rateValue) && !Number.isNaN(rateValue) ? Math.max(-100, rateValue * 100) : null;
-    const pnlRateValue = !isNil(rate) ? `${rate.toFixed(2)}%` : '-';
-    const pnlRateColorClass = !isNil(rate) ? (rate >= 0 ? 'text-success' : 'text-danger') : 'text-success';
-
     const volumeNumber = Number(item.volume);
     const volumeFormatted = humanize(Math.trunc(Math.abs(volumeNumber)));
     const volumeValue = `$${volumeFormatted}`;
@@ -75,36 +62,34 @@ export const PredictionLeaderboardItem = memo<PredictionLeaderboardItemProps>(fu
     });
 
     return (
-        <div className="flex items-center gap-2 px-0 py-3">
+        <Link
+            href={profileLink}
+            className="-mx-2 flex items-center gap-2 rounded-lg px-2 py-3 transition-colors hover:bg-bg"
+            data-disable-progress
+        >
             <div className="flex w-[30px] shrink-0 items-center justify-center">
                 <span className="text-base font-bold leading-5 text-lightMain">{rank}</span>
             </div>
-            <Link href={profileLink} className="flex min-w-0 flex-1 items-center gap-2" data-disable-progress>
+            <div className="flex min-w-0 flex-1 items-center gap-2">
                 <div className="relative shrink-0">
                     <Avatar size={36} src={avatarUrl} alt={displayName} className="rounded-full" />
                     {medal ? <div className="absolute -bottom-1 right-0">{medal}</div> : null}
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="max-w-[100px] truncate text-small font-semibold leading-5 text-lightMain">
+                    <span className="max-w-[170px] truncate text-small font-semibold leading-5 text-lightMain">
                         {displayName}
                     </span>
                     {displayName ? (
                         <span className="text-xs leading-[14px] text-second">{formatAddressEthereum(address, 4)}</span>
                     ) : null}
                 </div>
-            </Link>
+            </div>
             {/* Phones have no room for the metric columns: the sort metric at full size, volume
                 (or PnL when sorting by volume) below it. */}
             <div className="flex shrink-0 flex-col items-end md:hidden">
-                {order === PolymarketRankOrder.PnlRate ? (
-                    <span className={cn('whitespace-nowrap text-small font-medium leading-5', pnlRateColorClass)}>
-                        {pnlRateValue}
-                    </span>
-                ) : (
-                    <span className="whitespace-nowrap text-small font-medium leading-5 text-lightMain">
-                        {order === PolymarketRankOrder.Volume ? volumeValue : pnlValue}
-                    </span>
-                )}
+                <span className="whitespace-nowrap text-small font-medium leading-5 text-lightMain">
+                    {order === PolymarketRankOrder.Volume ? volumeValue : pnlValue}
+                </span>
                 <span className="whitespace-nowrap text-caption leading-4 text-second">
                     {order === PolymarketRankOrder.Volume ? pnlValue : volumeValue}
                 </span>
@@ -115,19 +100,12 @@ export const PredictionLeaderboardItem = memo<PredictionLeaderboardItemProps>(fu
                         {pnlValue}
                     </span>
                 </div>
-                {showPnLRate ? (
-                    <div className="flex w-[80px] shrink-0 flex-col items-end">
-                        <span className={cn('whitespace-nowrap text-small font-medium leading-5', pnlRateColorClass)}>
-                            {pnlRateValue}
-                        </span>
-                    </div>
-                ) : null}
                 <div className="flex w-[100px] shrink-0 flex-col items-end justify-center">
                     <span className="whitespace-nowrap text-caption font-medium leading-5 text-second">
                         {volumeValue}
                     </span>
                 </div>
             </div>
-        </div>
+        </Link>
     );
 });

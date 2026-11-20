@@ -4,7 +4,6 @@ import { PolymarketRankOrder, PolymarketRankPeriod } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
-import { compact } from 'lodash-es';
 import { memo, useMemo } from 'react';
 
 interface PredictionLeaderboardFiltersProps {
@@ -12,33 +11,26 @@ interface PredictionLeaderboardFiltersProps {
     order: PolymarketRankOrder;
     onPeriodChange: (period: PolymarketRankPeriod) => void;
     onOrderChange: (order: PolymarketRankOrder) => void;
-    isGlobal: boolean;
 }
 
 export const PredictionLeaderboardFilters = memo<PredictionLeaderboardFiltersProps>(
-    function PredictionLeaderboardFilters({ period, order, onPeriodChange, onOrderChange, isGlobal }) {
+    function PredictionLeaderboardFilters({ period, order, onPeriodChange, onOrderChange }) {
         const PERIODS = useMemo(
-            () =>
-                compact([
-                    { value: PolymarketRankPeriod.OneDay, label: <Trans>Today</Trans> },
-                    { value: PolymarketRankPeriod.OneWeek, label: <Trans>Week</Trans> },
-                    { value: PolymarketRankPeriod.OneMonth, label: <Trans>Month</Trans> },
-                    !isGlobal ? { value: PolymarketRankPeriod.OneYear, label: <Trans>Year</Trans> } : null,
-                    { value: PolymarketRankPeriod.All, label: <Trans>All</Trans> },
-                ]),
-            [isGlobal],
+            () => [
+                { value: PolymarketRankPeriod.OneDay, label: <Trans>Today</Trans> },
+                { value: PolymarketRankPeriod.OneWeek, label: <Trans>Week</Trans> },
+                { value: PolymarketRankPeriod.OneMonth, label: <Trans>Month</Trans> },
+                { value: PolymarketRankPeriod.All, label: <Trans>All</Trans> },
+            ],
+            [],
         );
 
         const ORDERS = useMemo(
-            () =>
-                compact([
-                    { value: PolymarketRankOrder.Pnl, label: <Trans>Profit/Loss</Trans>, width: 'md:w-[120px]' },
-                    !isGlobal
-                        ? { value: PolymarketRankOrder.PnlRate, label: <Trans>PnL%</Trans>, width: 'md:w-[80px]' }
-                        : null,
-                    { value: PolymarketRankOrder.Volume, label: <Trans>Volume</Trans>, width: 'md:w-[100px]' },
-                ]),
-            [isGlobal],
+            () => [
+                { value: PolymarketRankOrder.Pnl, label: <Trans>Profit/Loss</Trans>, width: 'md:w-[120px]' },
+                { value: PolymarketRankOrder.Volume, label: <Trans>Volume</Trans>, width: 'md:w-[100px]' },
+            ],
+            [],
         );
 
         return (

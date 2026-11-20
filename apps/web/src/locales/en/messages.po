@@ -664,9 +664,6 @@ msgstr "Set Password"
 msgid "Joined"
 msgstr "Joined"
 
-msgid "Global"
-msgstr "Global"
-
 #. placeholder {0}: resolveSourceName(source)
 msgid "Your {0} login token has expired. Please sign in again."
 msgstr "Your {0} login token has expired. Please sign in again."
@@ -876,9 +873,6 @@ msgstr "MARKET"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "Published successfully on {sortedSourceNames}"
-
-msgid "Year"
-msgstr "Year"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1993,6 +1987,9 @@ msgstr "D"
 
 msgid "Failed to enable Multi-device login. Please try again later."
 msgstr "Failed to enable Multi-device login. Please try again later."
+
+msgid "Global Leaderboard"
+msgstr "Global Leaderboard"
 
 msgid "Sanctioned address."
 msgstr "Sanctioned address."
@@ -7206,9 +7203,6 @@ msgstr "Post has been encrypted"
 msgid "Select market"
 msgstr "Select market"
 
-msgid "Leaderboard"
-msgstr "Leaderboard"
-
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth swapped 1850 USDC for 0.5 ETH"
 
@@ -8225,9 +8219,6 @@ msgstr "Margin added."
 
 msgid "Keep motion to a minimum."
 msgstr "Keep motion to a minimum."
-
-msgid "PnL%"
-msgstr "PnL%"
 
 msgid "Article removed from your Bookmarks"
 msgstr "Article removed from your Bookmarks"

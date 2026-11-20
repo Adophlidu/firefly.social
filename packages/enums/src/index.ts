@@ -856,11 +856,6 @@ export enum PolymarketBetType {
     Sell = 'sell',
 }
 
-export enum BetsLeaderboardTab {
-    Global = 'global',
-    Following = 'following',
-}
-
 export enum PolymarketRankPeriod {
     OneDay = '1d',
     OneWeek = '1w',

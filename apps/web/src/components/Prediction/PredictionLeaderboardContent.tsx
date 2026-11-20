@@ -1,12 +1,6 @@
 'use client';
 
-import {
-    BetsLeaderboardTab,
-    type PolymarketRankOrder,
-    type PolymarketRankPeriod,
-    ScrollListKey,
-    Source,
-} from '@dimensiondev/enums';
+import { type PolymarketRankOrder, type PolymarketRankPeriod, ScrollListKey, Source } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
@@ -18,30 +12,17 @@ import { getPolymarketRank, type PolymarketRankItem } from '#/providers/firefly/
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 
-function getPredictionLeaderboardItem(
-    index: number,
-    tab: BetsLeaderboardTab,
-    order: PolymarketRankOrder,
-    item: PolymarketRankItem,
-) {
+function getPredictionLeaderboardItem(index: number, order: PolymarketRankOrder, item: PolymarketRankItem) {
     const itemRank = item.rank ?? index + 1;
-    return (
-        <PredictionLeaderboardItem
-            item={item}
-            rank={itemRank}
-            order={order}
-            showPnLRate={tab === BetsLeaderboardTab.Following}
-        />
-    );
+    return <PredictionLeaderboardItem item={item} rank={itemRank} order={order} />;
 }
 
 interface PredictionLeaderboardContentProps {
-    tab: BetsLeaderboardTab;
     period: PolymarketRankPeriod;
     order: PolymarketRankOrder;
 }
 
-export function PredictionLeaderboardContent({ tab, period, order }: PredictionLeaderboardContentProps) {
+export function PredictionLeaderboardContent({ period, order }: PredictionLeaderboardContentProps) {
     const { data: polymarketAccount } = useQuery({
         queryKey: ['getPolymarketAccount-leaderboard'],
         queryFn: () => getPolymarketAccount(),
@@ -55,17 +36,9 @@ export function PredictionLeaderboardContent({ tab, period, order }: PredictionL
     }, [polymarketAccount]);
 
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['polymarket-rank', tab, period, order],
+        queryKey: ['polymarket-rank', period, order],
         queryFn: async ({ pageParam }) => {
-            return getPolymarketRank(
-                {
-                    is_following: tab === BetsLeaderboardTab.Following,
-                    period,
-                    order,
-                    limit: 50,
-                },
-                createIndicator(undefined, pageParam as string),
-            );
+            return getPolymarketRank({ period, order, limit: 50 }, createIndicator(undefined, pageParam as string));
         },
         initialPageParam: '',
         getNextPageParam: (lastPage) => lastPage?.nextIndicator?.id,
@@ -77,9 +50,9 @@ export function PredictionLeaderboardContent({ tab, period, order }: PredictionL
             queryResult={queryResult}
             source={Source.Prediction}
             VirtualListProps={{
-                listKey: `${ScrollListKey.BetsLeaderboard}:${tab}:${period}:${order}`,
+                listKey: `${ScrollListKey.BetsLeaderboard}:${period}:${order}`,
                 computeItemKey: (index, item) => `${item.owner || item.wallet}-${index}`,
-                itemContent: (index, item) => getPredictionLeaderboardItem(index, tab, order, item),
+                itemContent: (index, item) => getPredictionLeaderboardItem(index, order, item),
             }}
         />
     );

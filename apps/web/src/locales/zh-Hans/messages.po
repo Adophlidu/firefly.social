@@ -660,9 +660,6 @@ msgstr "设置密码"
 msgid "Joined"
 msgstr "已加入"
 
-msgid "Global"
-msgstr "总榜"
-
 #. placeholder {0}: resolveSourceName(source)
 msgid "Your {0} login token has expired. Please sign in again."
 msgstr "您的 {0} 登录令牌已过期。请重新登录。"
@@ -871,9 +868,6 @@ msgstr "市场"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "已成功发布至 {sortedSourceNames}"
-
-msgid "Year"
-msgstr "年"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1983,6 +1977,9 @@ msgstr "平"
 
 msgid "Failed to enable Multi-device login. Please try again later."
 msgstr "无法开启多设备登录功能，请稍后重试。"
+
+msgid "Global Leaderboard"
+msgstr "全球排行榜"
 
 msgid "Sanctioned address."
 msgstr "黑名单地址。"
@@ -7166,9 +7163,6 @@ msgstr "帖子已经被加密"
 msgid "Select market"
 msgstr "选择市场"
 
-msgid "Leaderboard"
-msgstr "排行榜"
-
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth 将 1850 USDC 兑换为 0.5 ETH"
 
@@ -8181,9 +8175,6 @@ msgstr "保证金已添加。"
 
 msgid "Keep motion to a minimum."
 msgstr "尽量减少动效。"
-
-msgid "PnL%"
-msgstr "盈亏%"
 
 msgid "Article removed from your Bookmarks"
 msgstr "文章已经从你的收藏中移除"

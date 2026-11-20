@@ -660,9 +660,6 @@ msgstr "비밀번호 설정"
 msgid "Joined"
 msgstr "참여됨"
 
-msgid "Global"
-msgstr "전체"
-
 #. placeholder {0}: resolveSourceName(source)
 msgid "Your {0} login token has expired. Please sign in again."
 msgstr "{0} 로그인 토큰이 만료되었습니다. 다시 로그인해 주세요."
@@ -871,9 +868,6 @@ msgstr "마켓"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "{sortedSourceNames}에 성공적으로 게시되었습니다"
-
-msgid "Year"
-msgstr "년"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1983,6 +1977,9 @@ msgstr "무"
 
 msgid "Failed to enable Multi-device login. Please try again later."
 msgstr "다중 기기 로그인을 활성화하지 못했습니다. 나중에 다시 시도해 주세요."
+
+msgid "Global Leaderboard"
+msgstr "글로벌 리더보드"
 
 msgid "Sanctioned address."
 msgstr "제재 대상 주소입니다."
@@ -7166,9 +7163,6 @@ msgstr "게시물이 암호화되었습니다"
 msgid "Select market"
 msgstr "마켓 선택"
 
-msgid "Leaderboard"
-msgstr "리더보드"
-
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth가 1850 USDC를 0.5 ETH로 스왑했습니다"
 
@@ -8181,9 +8175,6 @@ msgstr "마진이 추가되었습니다."
 
 msgid "Keep motion to a minimum."
 msgstr "움직임을 최소화합니다."
-
-msgid "PnL%"
-msgstr "손익%"
 
 msgid "Article removed from your Bookmarks"
 msgstr "아티클이 북마크에서 제거되었습니다"

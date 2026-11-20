@@ -665,9 +665,6 @@ msgstr "Establecer contraseña"
 msgid "Joined"
 msgstr "Unido"
 
-msgid "Global"
-msgstr "Global"
-
 #. placeholder {0}: resolveSourceName(source)
 msgid "Your {0} login token has expired. Please sign in again."
 msgstr "Su token de inicio de sesión de {0} ha caducado. Por favor, vuelva a iniciar sesión."
@@ -877,9 +874,6 @@ msgstr "MERCADO"
 
 msgid "Published successfully on {sortedSourceNames}"
 msgstr "Publicado correctamente en {sortedSourceNames}"
-
-msgid "Year"
-msgstr "Año"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -1994,6 +1988,9 @@ msgstr "D"
 
 msgid "Failed to enable Multi-device login. Please try again later."
 msgstr "No se pudo habilitar el inicio de sesión multidispositivo. Por favor, inténtelo de nuevo más tarde."
+
+msgid "Global Leaderboard"
+msgstr "Clasificación global"
 
 msgid "Sanctioned address."
 msgstr "Dirección sancionada."
@@ -7207,9 +7204,6 @@ msgstr "La publicación ha sido cifrada"
 msgid "Select market"
 msgstr "Seleccionar mercado"
 
-msgid "Leaderboard"
-msgstr "Clasificación"
-
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth intercambió 1850 USDC por 0.5 ETH"
 
@@ -8226,9 +8220,6 @@ msgstr "Margen añadido."
 
 msgid "Keep motion to a minimum."
 msgstr "Reducir el movimiento al mínimo."
-
-msgid "PnL%"
-msgstr "PyG%"
 
 msgid "Article removed from your Bookmarks"
 msgstr "Artículo eliminado de tus Marcadores"
