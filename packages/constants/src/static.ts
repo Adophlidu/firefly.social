@@ -49,7 +49,8 @@ export const HIDDEN_SECRET = '[HIDE_FROM_CLIENT]';
 export const NOT_DEPEND_SECRET = '[TO_BE_REPLACED_LATER]';
 
 // Lens
-export const IPFS_GATEWAY = 'https://ipfs.io/ipfs/';
+// ipfs.io no longer serves files to <img>/<video> or fetch (service-worker gateway only since 2026-09)
+export const IPFS_GATEWAY = `${HEY_IPFS_GW_URL}/`;
 export const ARWEAVE_GATEWAY = 'https://arweave.net/';
 export const LENS_MEDIA_SNAPSHOT_URL = 'https://ik.imagekit.io/lens/media-snapshot';
 export const HEY_IMAGEKIT_URL = 'https://ik.imagekit.io/lensterimg';

@@ -114,7 +114,7 @@ describe('loadFireflyLinkDisplay: Lens', () => {
         await expect(loadFireflyLinkDisplay({ kind: 'post', source: 'lens', id: 'post-1' })).resolves.toEqual({
             primary: 'lens',
             secondary: 'gm lens',
-            image: 'https://ipfs.io/ipfs/Qmabc',
+            image: 'https://gw.ipfs-lens.dev/ipfs/Qmabc',
         });
     });
 
