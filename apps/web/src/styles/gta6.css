@@ -132,6 +132,22 @@
     will-change: transform;
 }
 
+/* Cursor spotlight: a soft-edged hole in the dim wash, positioned by Gta6Hero through the two variables. */
+.gta6-spotlight {
+    opacity: 0;
+    transition: opacity 0.35s ease-out;
+    mask-image: radial-gradient(
+        circle 200px at var(--gta6-spot-x, 50%) var(--gta6-spot-y, 50%),
+        #000 0%,
+        rgba(0, 0, 0, 0.85) 40%,
+        transparent 100%
+    );
+}
+
+[data-spotlight='on'] > * > .gta6-spotlight {
+    opacity: 1;
+}
+
 @keyframes gta6-sheen {
     0%,
     55% {
