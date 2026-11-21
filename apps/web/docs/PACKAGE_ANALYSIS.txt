@@ -4,7 +4,7 @@ Package Analysis
 Application: apps/web
 
 Total packages: 2201
-Packages with multiple versions: 249
+Packages with multiple versions: 257
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -18,9 +18,9 @@ Packages with Multiple Versions
  @babel/helper-validator-identifier@7.29.7,8.0.0-rc.3,8.0.4
  @babel/parser@7.29.8,8.0.0-rc.3,8.0.5
  @babel/types@7.29.8,8.0.0-rc.3,8.0.5
- @emnapi/core@1.10.0,1.11.2,1.11.3
- @emnapi/runtime@1.10.0,1.11.2,1.11.3
- @emnapi/wasi-threads@1.2.1,1.2.2,1.2.3
+ @emnapi/core@1.10.0,1.11.2,1.11.3,2.0.0-beta.2
+ @emnapi/runtime@1.10.0,1.11.2,1.11.3,2.0.0-beta.2
+ @emnapi/wasi-threads@1.2.1,1.2.2,1.2.3,2.2.0
  @esbuild/aix-ppc64@0.25.12,0.27.3,0.28.2
  @esbuild/android-arm@0.25.12,0.27.3,0.28.2
  @esbuild/android-arm64@0.25.12,0.27.3,0.28.2
@@ -54,20 +54,21 @@ Packages with Multiple Versions
  @grpc/proto-loader@0.7.15,0.8.1
  @internationalized/date@3.12.2,3.5.4
  @internationalized/number@3.5.3,3.6.7
+ @jridgewell/sourcemap-codec@1.5.5,1.6.0
  @jridgewell/trace-mapping@0.3.31,0.3.9
- @napi-rs/wasm-runtime@1.0.7,1.2.3
- @next/env@16.4.2,16.4.5
-*@next/eslint-plugin-next@16.2.12,16.4.5
- @next/swc-darwin-arm64@16.4.2,16.4.5
- @next/swc-darwin-x64@16.4.2,16.4.5
- @next/swc-linux-arm64-gnu@16.4.2,16.4.5
- @next/swc-linux-arm64-musl@16.4.2,16.4.5
- @next/swc-linux-x64-gnu@16.4.2,16.4.5
- @next/swc-linux-x64-musl@16.4.2,16.4.5
- @next/swc-win32-arm64-msvc@16.4.2,16.4.5
- @next/swc-win32-x64-msvc@16.4.2,16.4.5
+ @napi-rs/wasm-runtime@1.0.7,1.2.3,1.2.6
+ @next/env@16.4.2,16.4.6
+*@next/eslint-plugin-next@16.2.12,16.4.6
+ @next/swc-darwin-arm64@16.4.2,16.4.6
+ @next/swc-darwin-x64@16.4.2,16.4.6
+ @next/swc-linux-arm64-gnu@16.4.2,16.4.6
+ @next/swc-linux-arm64-musl@16.4.2,16.4.6
+ @next/swc-linux-x64-gnu@16.4.2,16.4.6
+ @next/swc-linux-x64-musl@16.4.2,16.4.6
+ @next/swc-win32-arm64-msvc@16.4.2,16.4.6
+ @next/swc-win32-x64-msvc@16.4.2,16.4.6
  @noble/hashes@1.4.0,1.7.0,1.8.0,2.2.0
- @oxc-project/types@0.127.0,0.147.0,0.150.0,0.155.0
+ @oxc-project/types@0.127.0,0.147.0,0.150.0,0.156.0
  @radix-ui/react-arrow@1.1.15,1.1.16
  @radix-ui/react-dismissable-layer@1.1.19,1.1.20
  @radix-ui/react-focus-scope@1.1.16,1.2.0
@@ -78,21 +79,22 @@ Packages with Multiple Versions
  @radix-ui/react-slot@1.3.3,1.4.0,1.5.0
  @radix-ui/react-use-size@1.1.4,1.1.5
  @radix-ui/react-visually-hidden@1.2.12,1.2.13
- @rolldown/binding-android-arm-eabi@1.2.15,1.2.9
- @rolldown/binding-android-arm64@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-darwin-arm64@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-darwin-x64@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-freebsd-x64@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-linux-arm-gnueabihf@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-linux-arm64-gnu@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-linux-arm64-musl@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-linux-ppc64-gnu@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-linux-s390x-gnu@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-linux-x64-gnu@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-linux-x64-musl@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-openharmony-arm64@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-win32-arm64-msvc@1.0.0-rc.17,1.2.15,1.2.9
- @rolldown/binding-win32-x64-msvc@1.0.0-rc.17,1.2.15,1.2.9
+ @rolldown/binding-android-arm-eabi@1.2.19,1.2.9
+ @rolldown/binding-android-arm64@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-darwin-arm64@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-darwin-x64@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-freebsd-x64@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-linux-arm-gnueabihf@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-linux-arm64-gnu@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-linux-arm64-musl@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-linux-ppc64-gnu@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-linux-s390x-gnu@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-linux-x64-gnu@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-linux-x64-musl@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-openharmony-arm64@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-wasm32-wasi@1.0.0-rc.17,1.2.19
+ @rolldown/binding-win32-arm64-msvc@1.0.0-rc.17,1.2.19,1.2.9
+ @rolldown/binding-win32-x64-msvc@1.0.0-rc.17,1.2.19,1.2.9
  @rolldown/pluginutils@1.0.0-rc.17,1.0.0-rc.3,1.0.1
  @rollup/rollup-linux-x64-gnu@4.62.5,4.63.1
  @smithy/fetch-http-handler@3.2.9,4.1.3
@@ -109,6 +111,9 @@ Packages with Multiple Versions
  @solana/options@2.0.0-rc.1,5.5.1
 *@solana/spl-token@0.4.14,0.4.15
  @standard-schema/spec@1.0.0,1.1.0
+ @tanstack/router-generator@1.167.46,1.168.0
+ @tanstack/router-plugin@1.168.48,1.169.0
+ @tanstack/router-utils@1.162.4,1.163.0
 *@types/d3-shape@3.1.8,3.2.0
  @types/unist@2.0.11,3.0.3
  @types/ws@7.4.7,8.18.1
@@ -162,7 +167,7 @@ Packages with Multiple Versions
  es-module-lexer@2.3.1,3.0.4
 *esbuild@0.25.12,0.27.3,0.28.2
  escape-string-regexp@1.0.5,4.0.0,5.0.0
-*eslint-config-next@16.2.12,16.4.5
+*eslint-config-next@16.2.12,16.4.6
 *eslint-import-resolver-typescript@3.10.1,4.4.5
 *eslint-plugin-react-hooks@5.2.0,7.1.1
  eslint-scope@5.1.1,8.4.0
@@ -170,6 +175,7 @@ Packages with Multiple Versions
  estraverse@4.3.0,5.3.0
  estree-walker@2.0.2,3.0.3
  eventemitter3@4.0.7,5.0.1,5.0.4
+ exsolve@1.1.1,1.2.0
  fast-glob@3.3.1,3.3.3
 *fflate@0.7.3,0.7.5
  find-up@4.1.0,5.0.0
@@ -178,7 +184,7 @@ Packages with Multiple Versions
  globals@14.0.0,16.4.0,16.5.0
  h3@1.15.11,2.0.1-rc.32
  hash-base@3.0.5,3.1.2
- hono@4.13.14,4.13.16
+ hono@4.13.14,4.13.18
  https-proxy-agent@5.0.1,7.0.6
  idb@7.1.1,8.0.4
  idb-keyval@6.2.1,6.2.5
@@ -189,25 +195,26 @@ Packages with Multiple Versions
  jose@4.15.9,6.2.7
  json-schema-traverse@0.4.1,1.0.0
  json5@1.0.2,2.2.3
- lightningcss@1.31.1,1.32.0,1.33.0
- lightningcss-android-arm64@1.31.1,1.32.0,1.33.0
- lightningcss-darwin-arm64@1.31.1,1.32.0,1.33.0
- lightningcss-darwin-x64@1.31.1,1.32.0,1.33.0
- lightningcss-freebsd-x64@1.31.1,1.32.0,1.33.0
- lightningcss-linux-arm-gnueabihf@1.31.1,1.32.0,1.33.0
- lightningcss-linux-arm64-gnu@1.31.1,1.32.0,1.33.0
- lightningcss-linux-arm64-musl@1.31.1,1.32.0,1.33.0
- lightningcss-linux-x64-gnu@1.31.1,1.32.0,1.33.0
- lightningcss-linux-x64-musl@1.31.1,1.32.0,1.33.0
- lightningcss-win32-arm64-msvc@1.31.1,1.32.0,1.33.0
- lightningcss-win32-x64-msvc@1.31.1,1.32.0,1.33.0
+ lightningcss@1.31.1,1.33.0
+ lightningcss-android-arm64@1.31.1,1.33.0
+ lightningcss-darwin-arm64@1.31.1,1.33.0
+ lightningcss-darwin-x64@1.31.1,1.33.0
+ lightningcss-freebsd-x64@1.31.1,1.33.0
+ lightningcss-linux-arm-gnueabihf@1.31.1,1.33.0
+ lightningcss-linux-arm64-gnu@1.31.1,1.33.0
+ lightningcss-linux-arm64-musl@1.31.1,1.33.0
+ lightningcss-linux-x64-gnu@1.31.1,1.33.0
+ lightningcss-linux-x64-musl@1.31.1,1.33.0
+ lightningcss-win32-arm64-msvc@1.31.1,1.33.0
+ lightningcss-win32-x64-msvc@1.31.1,1.33.0
  locate-path@5.0.0,6.0.0
  lru-cache@11.5.1,5.1.1,6.0.0
+ magic-string@0.30.21,1.4.5
  mdn-data@2.0.14,2.0.28,2.27.1
  mime-db@1.52.0,1.54.0
  minimatch@11.0.1,3.1.5,5.1.9
  neverthrow@6.2.2,8.2.0
-*next@16.4.2,16.4.5
+*next@16.4.2,16.4.6
  nth-check@2.1.1,3.0.1
  object-hash@2.2.0,3.0.0
  ox@0.14.33,0.14.45,0.4.4,0.6.9,0.9.3
@@ -228,7 +235,7 @@ Packages with Multiple Versions
  readdirp@3.6.0,4.1.2,5.0.0
  real-require@0.2.0,1.0.0
  resolve@1.22.12,2.0.0-next.7
- rolldown@1.0.0-rc.17,1.2.15,1.2.9
+ rolldown@1.0.0-rc.17,1.2.19,1.2.9
  safe-buffer@5.1.2,5.2.1
  semver@6.3.1,7.7.2,7.8.5
  source-map@0.5.6,0.6.1,0.7.6
@@ -238,16 +245,17 @@ Packages with Multiple Versions
  strip-json-comments@3.1.1,5.0.3
  superstruct@0.15.5,2.0.2
  supports-color@10.2.2,7.2.0,8.1.1
-*tailwindcss@3.4.19,4.3.3
+*tailwindcss@3.4.19,4.3.3,4.3.5
  tr46@0.0.3,6.0.0
  ts-pattern@5.1.2,5.9.0
  tslib@1.14.1,2.8.1
 *twemoji-parser@11.0.2,14.0.0
 *typescript@6.0.3,7.0.2
  undici-types@6.21.0,7.29.0
+ unplugin@3.4.0,3.7.0
  unstorage@1.17.5,2.0.0-alpha.10
  uuid@11.1.1,14.0.0,8.3.2,9.0.1
-*vite@7.3.7,8.3.5
+*vite@7.3.8,8.3.8
  webidl-conversions@3.0.1,8.0.1
  whatwg-mimetype@4.0.0,5.0.0
  whatwg-url@15.1.0,5.0.0
@@ -567,7 +575,6 @@ Packages with Single Version
  @jridgewell/remapping@2.3.5
  @jridgewell/resolve-uri@3.1.2
  @jridgewell/source-map@0.3.11
- @jridgewell/sourcemap-codec@1.5.5
  @js-sdsl/ordered-map@4.4.2
 *@lens-chain/storage-client@1.0.6
 *@lens-protocol/client@0.0.0-canary-20250430134539
@@ -658,7 +665,7 @@ Packages with Single Version
  @napi-rs/magic-string-win32-arm64-msvc@0.3.4
  @napi-rs/magic-string-win32-ia32-msvc@0.3.4
  @napi-rs/magic-string-win32-x64-msvc@0.3.4
-*@next/third-parties@16.4.5
+*@next/third-parties@16.4.6
 *@nktkas/hyperliquid@0.32.2
  @nktkas/rews@2.1.2
  @noble/ciphers@1.3.0
@@ -674,9 +681,9 @@ Packages with Single Version
  @oozcitak/util@10.0.0
  @opentelemetry/api@1.9.1
  @openuidev/devtools@0.3.1
- @openuidev/lang-core@1.1.0
+ @openuidev/lang-core@1.1.1
  @openuidev/observability@0.0.4
- @openuidev/react-lang@1.1.0
+ @openuidev/react-lang@1.1.1
  @oxc-parser/binding-android-arm-eabi@0.147.0
  @oxc-parser/binding-android-arm64@0.147.0
  @oxc-parser/binding-darwin-arm64@0.147.0
@@ -800,7 +807,6 @@ Packages with Single Version
  @reown/appkit-ui@1.8.24
 *@reown/appkit-utils@1.8.24
  @reown/appkit-wallet@1.8.24
- @rolldown/binding-wasm32-wasi@1.0.0-rc.17
 *@rollup/plugin-commonjs@25.0.8
  @rollup/plugin-inject@5.0.5
 *@rollup/plugin-node-resolve@15.3.1
@@ -999,21 +1005,21 @@ Packages with Single Version
  @swc/helpers@0.5.23
  @swc/types@0.1.28
 *@tailwindcss/forms@0.5.11
- @tailwindcss/node@4.3.3
- @tailwindcss/oxide@4.3.3
- @tailwindcss/oxide-android-arm64@4.3.3
- @tailwindcss/oxide-darwin-arm64@4.3.3
- @tailwindcss/oxide-darwin-x64@4.3.3
- @tailwindcss/oxide-freebsd-x64@4.3.3
- @tailwindcss/oxide-linux-arm-gnueabihf@4.3.3
- @tailwindcss/oxide-linux-arm64-gnu@4.3.3
- @tailwindcss/oxide-linux-arm64-musl@4.3.3
- @tailwindcss/oxide-linux-x64-gnu@4.3.3
- @tailwindcss/oxide-linux-x64-musl@4.3.3
- @tailwindcss/oxide-wasm32-wasi@4.3.3
- @tailwindcss/oxide-win32-arm64-msvc@4.3.3
- @tailwindcss/oxide-win32-x64-msvc@4.3.3
- @tailwindcss/postcss@4.3.3
+ @tailwindcss/node@4.3.5
+ @tailwindcss/oxide@4.3.5
+ @tailwindcss/oxide-android-arm64@4.3.5
+ @tailwindcss/oxide-darwin-arm64@4.3.5
+ @tailwindcss/oxide-darwin-x64@4.3.5
+ @tailwindcss/oxide-freebsd-x64@4.3.5
+ @tailwindcss/oxide-linux-arm-gnueabihf@4.3.5
+ @tailwindcss/oxide-linux-arm64-gnu@4.3.5
+ @tailwindcss/oxide-linux-arm64-musl@4.3.5
+ @tailwindcss/oxide-linux-x64-gnu@4.3.5
+ @tailwindcss/oxide-linux-x64-musl@4.3.5
+ @tailwindcss/oxide-wasm32-wasi@4.3.5
+ @tailwindcss/oxide-win32-arm64-msvc@4.3.5
+ @tailwindcss/oxide-win32-x64-msvc@4.3.5
+ @tailwindcss/postcss@4.3.5
  @tanstack/history@1.162.5
  @tanstack/query-core@5.85.9
  @tanstack/ranger@0.0.4
@@ -1021,19 +1027,16 @@ Packages with Single Version
 *@tanstack/react-query-next-experimental@5.85.9
 *@tanstack/react-ranger@0.0.5
 *@tanstack/react-router@1.170.46
- @tanstack/react-start@1.169.4
- @tanstack/react-start-client@1.168.44
- @tanstack/react-start-rsc@0.1.65
+ @tanstack/react-start@1.169.5
+ @tanstack/react-start-client@1.168.45
+ @tanstack/react-start-rsc@0.1.66
  @tanstack/react-start-server@1.167.52
  @tanstack/react-store@0.11.2
  @tanstack/react-virtual@3.14.2
  @tanstack/router-core@1.171.39
- @tanstack/router-generator@1.167.46
- @tanstack/router-plugin@1.168.48
- @tanstack/router-utils@1.162.4
  @tanstack/start-client-core@1.170.39
  @tanstack/start-fn-stubs@1.162.0
- @tanstack/start-plugin-core@1.171.55
+ @tanstack/start-plugin-core@1.171.56
  @tanstack/start-server-core@1.169.45
  @tanstack/start-storage-context@1.167.41
  @tanstack/store@0.11.2
@@ -1511,7 +1514,6 @@ Packages with Single Version
  eventsource-parser@3.1.1
  evp_bytestokey@1.0.3
  expect-type@1.4.0
- exsolve@1.1.1
  extend@3.0.2
  eyes@0.1.8
  fast-deep-equal@3.1.3
@@ -1745,7 +1747,6 @@ Packages with Single Version
  lowlight@3.3.0
  lucide-react@0.575.0
  lz-string@1.5.0
- magic-string@0.30.21
  markdown-table@3.0.4
  math-intrinsics@1.1.0
  md5@2.3.0
@@ -1956,7 +1957,7 @@ Packages with Single Version
  react-transition-group@4.4.5
  react-universal-interface@0.6.2
  react-use@17.6.1
-*react-virtuoso@4.18.20
+*react-virtuoso@4.18.22
  read-cache@1.0.0
 *recharts@2.15.4
  recharts-scale@0.4.5
@@ -2151,7 +2152,6 @@ Packages with Single Version
  unist-util-visit@5.1.0
  unist-util-visit-parents@6.0.2
  universalify@2.0.1
- unplugin@3.4.0
  unrs-resolver@1.12.2
  unrun@0.2.39
 *unstated-next@1.1.0
