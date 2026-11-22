@@ -15,10 +15,14 @@ const ActivityEndedDialog = dynamic(
 
 const FIFA_EVENT_NAME = 'fifa';
 
+// The offline check reads Date.now(), so it runs inside the cache: a static
+// prerender aborts on an uncached current-time read.
 async function getCachedEventPageData() {
     'use cache';
     cacheLife({ revalidate: 300 });
-    return getEventPageData(FIFA_EVENT_NAME);
+    const data = await getEventPageData(FIFA_EVENT_NAME);
+    const offlineExpired = data?.status === ActivityStatus.Ended && isActivityOfflineExpired(data);
+    return { data, offlineExpired };
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -74,8 +78,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-    const data = await getCachedEventPageData();
-    if (data?.status === ActivityStatus.Ended && isActivityOfflineExpired(data)) {
+    const { data, offlineExpired } = await getCachedEventPageData();
+    if (data && offlineExpired) {
         return <ActivityEndedDialog data={data} />;
     }
 
