@@ -48,7 +48,12 @@ export const Countdown = memo(function Countdown({ target, label, loading }: Cou
                                 loading ? 'animate-pulse opacity-40' : null,
                             )}
                         >
-                            {loading ? '--' : pad(unit.value)}
+                            {/* Fixed-width cells: Oswald digits are proportional, so the box would resize every tick */}
+                            {Array.from(loading ? '--' : pad(unit.value), (char, index) => (
+                                <span key={index} className="inline-block w-[0.6em] text-center">
+                                    {char}
+                                </span>
+                            ))}
                         </span>
                         <span
                             className={cn(
