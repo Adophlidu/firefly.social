@@ -1,9 +1,9 @@
 'use client';
 
+import { GiftIcon } from '@dimensiondev/icons/GiftIcon';
 import { useTranslations } from 'next-intl';
 import { memo } from 'react';
 
-import GiftIcon from '#/assets/gift.svg';
 import { goBack } from '#/helpers/navigation.js';
 
 export function ArrowLeftIcon() {
@@ -39,11 +39,9 @@ export const TopBar = memo(function TopBar({ showRewards, onOpenRewards }: TopBa
                 <button
                     type="button"
                     onClick={onOpenRewards}
-                    className="flex items-center gap-2 rounded-full border border-[#e5e7eb] px-4 py-2 font-sans text-sm leading-5 font-medium text-[#d4af37] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)] transition-colors hover:bg-white/5"
+                    className="border-cs2-gold/50 text-cs2-gold hover:border-cs2-gold flex items-center gap-1.5 rounded-full border bg-[rgba(217,170,67,0.12)] px-4 py-2 font-sans text-sm leading-5 font-medium backdrop-blur-sm transition-colors hover:bg-[rgba(217,170,67,0.2)]"
                 >
-                    <span className="flex size-6 items-center justify-center">
-                        <GiftIcon width={20} height={22} />
-                    </span>
+                    <GiftIcon className="size-5" />
                     {t('myRewards')}
                 </button>
             ) : null}
