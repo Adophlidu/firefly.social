@@ -2,11 +2,11 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { NotImplementedError } from '@dimensiondev/utils/error';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { sendGAEvent } from '@next/third-parties/google';
 import { isHex } from 'viem';
 
 import { logger } from '#/libs/Logger.js';
 import { getPublicParameters } from '#/providers/telemetry/getPublicParameters.js';
+import { gtag } from '#/providers/telemetry/gtag.js';
 import { type Events, Provider, ProviderFilter, VersionFilter } from '#/providers/types/Telemetry.js';
 
 function formatParameter(key: string, value: unknown): [string, unknown] {
@@ -63,7 +63,7 @@ class Telemetry extends Provider<Events, never> {
         if (provider_filter === ProviderFilter.All || provider_filter === ProviderFilter.GA) {
             try {
                 logger.info('[ga] capture event:', event.eventType, event.parameters);
-                sendGAEvent('event', event.eventType, event.parameters);
+                gtag('event', event.eventType, event.parameters);
             } catch (error) {
                 logger.error('[ga] failed to capture event:', event);
             }
