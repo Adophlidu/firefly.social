@@ -2,11 +2,13 @@
 
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { useMedia } from 'react-use';
 
 import { Bracket } from '#/components/Cs2/Bracket/Bracket.js';
 import { Hero } from '#/components/Cs2/Hero.js';
 import { Leaderboard } from '#/components/Cs2/Leaderboard.js';
 import { MyRewards } from '#/components/Cs2/MyRewards.js';
+import { MyRewardsDialog } from '#/components/Cs2/MyRewardsDialog.js';
 import { RoadTitle } from '#/components/Cs2/RoadTitle.js';
 import { Rules } from '#/components/Cs2/Rules.js';
 import { ArrowLeftIcon, TopBar } from '#/components/Cs2/TopBar.js';
@@ -22,11 +24,13 @@ export function Cs2Page() {
     const { activityStatus, joined } = useGlobalData();
     const { data: profile } = useAccountProfile();
     const [view, setView] = useState<'event' | 'rewards'>('event');
+    // Same `sm` breakpoint the TopBar switches layout on: modal on desktop, full page on mobile.
+    const desktop = useMedia('(min-width: 640px)', false);
 
     const started = activityStatus !== 'not_started';
     const showPersonal = started && joined;
 
-    if (view === 'rewards' && showPersonal) {
+    if (view === 'rewards' && showPersonal && !desktop) {
         return (
             <main className="min-h-screen w-full bg-[#f8f7f9]">
                 <header className="sticky top-0 z-10 mx-auto flex h-11 w-full max-w-[480px] items-center justify-center bg-[#f8f7f9]/80 px-4 backdrop-blur-md">
@@ -61,6 +65,9 @@ export function Cs2Page() {
                     {started ? <Leaderboard showMyBar={joined} nickname={profile?.nickname ?? ''} /> : null}
                 </div>
             </div>
+            {view === 'rewards' && showPersonal && desktop ? (
+                <MyRewardsDialog onClose={() => setView('event')} />
+            ) : null}
         </main>
     );
 }

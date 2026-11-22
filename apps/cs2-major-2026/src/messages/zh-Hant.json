@@ -106,6 +106,7 @@
             "empty": "暫無獎勵。每個比賽日結算後會發放每日獎勵。",
             "loading": "獎勵載入中…",
             "back": "返回",
+            "close": "關閉",
             "openHistory": "查看獎勵紀錄",
             "openHistoryError": "請在 firefly.social 開啟本頁面查看獎勵紀錄。"
         }

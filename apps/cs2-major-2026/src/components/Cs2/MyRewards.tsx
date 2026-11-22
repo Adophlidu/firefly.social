@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from '@dimensiondev/utils/cn';
 import { useLocale, useTranslations } from 'next-intl';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
@@ -53,7 +54,7 @@ function TotalCard({ total }: { total: number }) {
 }
 
 /** Reward history, opened from the My Rewards button; the light, app-styled screen from Figma. */
-export const MyRewards = memo(function MyRewards() {
+export const MyRewards = memo(function MyRewards({ className }: { className?: string }) {
     const t = useTranslations('cs2.rewards');
     const locale = useLocale();
     const rewards = useMyRewards();
@@ -66,7 +67,7 @@ export const MyRewards = memo(function MyRewards() {
     };
 
     return (
-        <div className="font-inter mx-auto flex w-full max-w-[480px] flex-col gap-4 px-6 pt-3 pb-16">
+        <div className={cn('font-inter mx-auto flex w-full max-w-[480px] flex-col gap-4 px-6 pt-3 pb-16', className)}>
             <TotalCard total={rewards.data?.totalAmount ?? 0} />
 
             <h2 className="text-base leading-6 font-semibold text-[#171717]">{t('history')}</h2>

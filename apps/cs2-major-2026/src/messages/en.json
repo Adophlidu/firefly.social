@@ -106,6 +106,7 @@
             "empty": "No rewards yet. Daily rewards land after each match day is settled.",
             "loading": "Loading rewards…",
             "back": "Back",
+            "close": "Close",
             "openHistory": "Open reward history",
             "openHistoryError": "Open this page on firefly.social to see your reward history."
         }

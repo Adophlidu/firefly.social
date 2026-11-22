@@ -90,3 +90,8 @@ button:not(:disabled) {
         animation: none;
     }
 }
+
+/* Lock the page behind an open modal dialog. */
+html:has(dialog[open]:modal) {
+    overflow: hidden;
+}

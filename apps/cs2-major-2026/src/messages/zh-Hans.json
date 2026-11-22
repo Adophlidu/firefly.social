@@ -106,6 +106,7 @@
             "empty": "暂无奖励。每个比赛日结算后会发放每日奖励。",
             "loading": "奖励加载中…",
             "back": "返回",
+            "close": "关闭",
             "openHistory": "查看奖励记录",
             "openHistoryError": "请在 firefly.social 打开本页面查看奖励记录。"
         }
