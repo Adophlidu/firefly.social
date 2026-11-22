@@ -8,7 +8,7 @@ import { useGlobalData } from '#/hooks/useGlobalData.js';
 import { useLoginState } from '#/hooks/useLogin.js';
 import type { BracketData } from '#/services/bracket/types.js';
 import { fetchLeaderboardPage, joinCs2Major } from '#/services/cs2Major/index.js';
-import { fetchDailyTasks, fetchRewards } from '#/services/polymarket/index.js';
+import { fetchRewards } from '#/services/polymarket/index.js';
 
 /** Prefix of the `/v1/cs2-major/state` query; the provider appends the token. */
 export const CS2_STATE_QUERY_KEY = ['cs2-major', 'state'] as const;
@@ -48,16 +48,6 @@ export function useMyRewards() {
         queryKey: [...ACCOUNT_QUERY_KEY, 'rewards', polymarketAddress],
         enabled: !!polymarketAddress,
         queryFn: ({ signal }) => fetchRewards(polymarketAddress!, undefined, signal),
-        staleTime: 1000 * 60,
-    });
-}
-
-export function useDailyTasks() {
-    const { polymarketAddress } = useGlobalData();
-    return useQuery({
-        queryKey: [...ACCOUNT_QUERY_KEY, 'daily-tasks', polymarketAddress],
-        enabled: !!polymarketAddress,
-        queryFn: ({ signal }) => fetchDailyTasks(polymarketAddress!, signal),
         staleTime: 1000 * 60,
     });
 }

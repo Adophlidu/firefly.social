@@ -92,7 +92,8 @@
             "update": "重新整理",
             "showing": "顯示第 <strong>{from}-{to}</strong> 名，共 <strong>{total}</strong> 位用戶",
             "previous": "上一頁",
-            "next": "下一頁"
+            "next": "下一頁",
+            "openProfileError": "無法開啟該用戶主頁，請重試。"
         },
         "rewards": {
             "title": "我的獎勵",
@@ -106,15 +107,7 @@
             "loading": "獎勵載入中…",
             "back": "返回",
             "openHistory": "查看獎勵紀錄",
-            "openHistoryError": "請在 firefly.social 開啟本頁面查看獎勵紀錄。",
-            "dailyTitle": "每日打卡獎勵",
-            "daily": {
-                "completed": "已完成",
-                "notCompleted": "未完成",
-                "inProgress": "進行中",
-                "locked": "待解鎖",
-                "day": "第 {day} 天"
-            }
+            "openHistoryError": "請在 firefly.social 開啟本頁面查看獎勵紀錄。"
         }
     }
 }

@@ -25,3 +25,15 @@ export async function openPolymarketEventDetail(eventSlug: string): Promise<void
 
     window.open(`${getFireflyWebOrigin()}${path}`, '_blank', 'noopener,noreferrer');
 }
+
+/** Opens a predictor's Polymarket profile in a new tab; native has no tabs, so it opens the URL in the app. */
+export async function openPolymarketProfile(address: string): Promise<void> {
+    const path = `/polymarket/profile/${encodeURIComponent(address.trim())}`;
+
+    if (nativeBridgeProvider.supported) {
+        await requestNativeBridge(SupportedMethod.OPEN_URL, { url: `https://firefly.social${path}` });
+        return;
+    }
+
+    window.open(`${getFireflyWebOrigin()}${path}`, '_blank', 'noopener,noreferrer');
+}

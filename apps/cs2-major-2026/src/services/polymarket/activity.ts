@@ -1,6 +1,6 @@
 /**
- * Polymarket activity APIs still shared with other campaigns (reward history,
- * daily check-ins), scoped to CS2 by `activity_name`. Identity flows through
+ * Polymarket activity API still shared with other campaigns (reward history),
+ * scoped to CS2 by `activity_name`. Identity flows through
  * `proxy_address`, so the reads are public.
  */
 
@@ -61,22 +61,4 @@ export async function fetchRewards(
         })),
         cursor: dto.cursor || null,
     };
-}
-
-/** 0 not completed, 1 completed, 2 in progress (today), 3 locked. */
-export type DailyTaskStatus = 0 | 1 | 2 | 3;
-
-export interface DailyTask {
-    day_index: number;
-    status: DailyTaskStatus;
-}
-
-/** The match-day check-in strip (GET /v1/polymarket/activity/user_daily_task). */
-export async function fetchDailyTasks(proxyAddress: string, signal?: AbortSignal): Promise<DailyTask[]> {
-    const data = await requestFireflyApi<{ task_items?: DailyTask[] }>('/v1/polymarket/activity/user_daily_task', {
-        auth: false,
-        query: { proxy_address: proxyAddress.trim(), activity_name: CS2_ACTIVITY_NAME },
-        signal,
-    });
-    return data.task_items ?? [];
 }

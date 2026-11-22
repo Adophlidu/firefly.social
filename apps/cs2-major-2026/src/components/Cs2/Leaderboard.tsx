@@ -3,6 +3,7 @@
 import { cn } from '@dimensiondev/utils/cn';
 import { useTranslations } from 'next-intl';
 import { memo, type ReactNode, useState } from 'react';
+import { toast } from 'sonner';
 
 import CrownBronze from '#/assets/crown-bronze.svg';
 import CrownGold from '#/assets/crown-gold.svg';
@@ -11,6 +12,7 @@ import { Pagination } from '#/components/Cs2/Pagination.js';
 import { SectionTitle } from '#/components/Cs2/SectionTitle.js';
 import { LEADERBOARD_PAGE_SIZE } from '#/constants/cs2Config.js';
 import { formatPnl, formatUsd } from '#/helpers/formatAmount.js';
+import { openPolymarketProfile } from '#/helpers/openPolymarketEvent.js';
 import { useLeaderboardPage } from '#/hooks/useCampaign.js';
 import type { LeaderboardEntry, LeaderboardSelf } from '#/services/cs2Major/index.js';
 
@@ -21,7 +23,7 @@ const PODIUM = [
         row: 'border-l-4 border-b border-l-cs2-gold border-b-cs2-gold bg-[rgba(20,21,26,0.7)]',
         badge: 'border-cs2-gold bg-[rgba(217,170,67,0.2)]',
         rank: 'text-cs2-gold',
-        avatar: 'border-2 border-cs2-gold bg-[rgba(217,170,67,0.2)] text-cs2-gold',
+        avatar: 'border-cs2-gold bg-[rgba(217,170,67,0.2)] text-cs2-gold',
         reward: 'text-cs2-gold',
     },
     {
@@ -29,7 +31,7 @@ const PODIUM = [
         row: 'border-l-4 border-b border-l-cs2-silver border-b-cs2-silver bg-[rgba(20,21,26,0.5)]',
         badge: 'border-cs2-text-soft bg-[rgba(51,65,85,0.6)]',
         rank: 'text-cs2-silver',
-        avatar: 'border-2 border-cs2-text-soft bg-cs2-line text-cs2-silver',
+        avatar: 'border-cs2-text-soft bg-cs2-line text-cs2-silver',
         reward: 'text-cs2-silver',
     },
     {
@@ -37,7 +39,7 @@ const PODIUM = [
         row: 'border-l-4 border-b border-l-cs2-bronze border-b-cs2-bronze bg-[rgba(20,21,26,0.5)]',
         badge: 'border-cs2-bronze bg-[rgba(69,26,3,0.6)]',
         rank: 'text-cs2-amber',
-        avatar: 'border-2 border-cs2-bronze bg-[rgba(69,26,3,0.6)] text-cs2-amber',
+        avatar: 'border-cs2-bronze bg-[rgba(69,26,3,0.6)] text-cs2-amber',
         reward: 'text-cs2-bronze',
     },
 ];
@@ -69,6 +71,8 @@ function Avatar({ entry, className, letters }: { entry: LeaderboardEntry; classN
 const PERIODS = [1, 2] as const;
 
 function Row({ entry }: { entry: LeaderboardEntry }) {
+    const t = useTranslations('cs2.leaderboard');
+    const proxyAddress = entry.proxyAddress;
     const podium = PODIUM[entry.rank - 1];
     const Crown = podium?.Crown;
     return (
@@ -88,19 +92,25 @@ function Row({ entry }: { entry: LeaderboardEntry }) {
                     #{String(entry.rank).padStart(2, '0')}
                 </span>
             </div>
-            <div className="flex min-w-0 items-center gap-3">
+            <button
+                type="button"
+                disabled={!proxyAddress}
+                onClick={() => {
+                    if (!proxyAddress) return;
+                    openPolymarketProfile(proxyAddress).catch(() => toast.error(t('openProfileError')));
+                }}
+                className="flex min-w-0 items-center gap-3 text-left enabled:cursor-pointer enabled:hover:opacity-80"
+            >
                 <Avatar
                     entry={entry}
                     letters={podium ? 2 : 1}
                     className={cn(
-                        'shrink-0',
-                        podium
-                            ? cn('size-8 rounded-full', podium.avatar)
-                            : 'border-cs2-line-strong bg-cs2-line text-cs2-silver size-7 border',
+                        'size-8 shrink-0 border',
+                        podium?.avatar ?? 'border-cs2-line-strong bg-cs2-line text-cs2-silver',
                     )}
                 />
                 <span className="text-cs2-silver truncate font-mono text-xs font-bold">{entry.nickname}</span>
-            </div>
+            </button>
             <span className={cn('text-right font-mono text-xs font-bold', podium?.reward ?? 'text-cs2-text-soft')}>
                 {entry.reward ? formatUsd(entry.reward) : ''}
             </span>

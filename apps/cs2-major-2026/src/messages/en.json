@@ -92,7 +92,8 @@
             "update": "Update",
             "showing": "Showing <strong>{from}-{to}</strong> of <strong>{total}</strong> users",
             "previous": "Previous page",
-            "next": "Next page"
+            "next": "Next page",
+            "openProfileError": "Couldn't open this profile. Try again."
         },
         "rewards": {
             "title": "My Rewards",
@@ -106,15 +107,7 @@
             "loading": "Loading rewards…",
             "back": "Back",
             "openHistory": "Open reward history",
-            "openHistoryError": "Open this page on firefly.social to see your reward history.",
-            "dailyTitle": "Daily Check-in Reward",
-            "daily": {
-                "completed": "Completed",
-                "notCompleted": "Not Completed",
-                "inProgress": "In Progress",
-                "locked": "Locked",
-                "day": "Day {day}"
-            }
+            "openHistoryError": "Open this page on firefly.social to see your reward history."
         }
     }
 }
