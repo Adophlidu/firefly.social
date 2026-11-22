@@ -4,6 +4,8 @@ import { useTranslations } from 'next-intl';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
 
+import { delay } from '#/helpers/delay.js';
+import { isEmbedded } from '#/helpers/isEmbedded.js';
 import { openPolymarketEventDetail } from '#/helpers/openPolymarketEvent.js';
 import { capturePolymarketEventOpenSuccess } from '#/providers/telemetry/captureCs2Event.js';
 
@@ -13,6 +15,14 @@ export function useOpenMatch() {
     return useCallback(
         async (slug: string) => {
             try {
+                if (isEmbedded()) {
+                    // The host navigation tears this iframe down, so report first and let the GA hit flush.
+                    await capturePolymarketEventOpenSuccess(slug);
+                    await delay(300);
+                    await openPolymarketEventDetail(slug);
+                    return;
+                }
+                // Open before reporting: waiting on the account id would cost window.open its user activation.
                 await openPolymarketEventDetail(slug);
                 void capturePolymarketEventOpenSuccess(slug);
             } catch {
