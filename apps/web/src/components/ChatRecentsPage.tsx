@@ -152,7 +152,7 @@ export const ChatRecentsPage = memo(function ChatRecentsPage() {
     );
 
     return (
-        <div className="flex h-dvh w-full flex-col bg-primaryBottom text-left md:border-r md:border-line">
+        <div className="flex h-dvh w-full flex-col bg-primaryBottom text-left">
             <div className="flex w-full shrink-0 flex-col px-4 md:px-8">
                 <header className="flex items-center gap-2 py-6 md:py-10">
                     <IconButton

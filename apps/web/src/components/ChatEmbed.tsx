@@ -676,9 +676,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 className={cn(
                     'flex overflow-hidden [&:has([data-resizing])_iframe]:pointer-events-none',
                     // Over the app shell, whose sidebar `data-chat-lifted` hides; modals still sit above it.
-                    isLifted
-                        ? 'fixed inset-0 z-40'
-                        : 'h-dvh w-full md:border-r md:border-line lg:[&:has([data-media-viewer])]:border-r-0',
+                    isLifted ? 'fixed inset-0 z-40' : 'h-dvh w-full',
                 )}
             >
                 <div className={cn('relative min-w-0 flex-1', isMediaViewerOpen ? 'max-md:hidden' : undefined)}>

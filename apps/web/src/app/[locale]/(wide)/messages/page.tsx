@@ -6,7 +6,7 @@ import { DmEmbed } from '#/components/DmEmbed.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 
 const fallback = (
-    <div className="flex h-dvh min-h-0 w-full items-center justify-center overflow-hidden bg-primaryBottom md:border-r md:border-line">
+    <div className="flex h-dvh min-h-0 w-full items-center justify-center overflow-hidden bg-primaryBottom">
         <Loading />
     </div>
 );

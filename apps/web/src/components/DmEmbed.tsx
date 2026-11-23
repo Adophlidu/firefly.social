@@ -26,7 +26,7 @@ export const DmEmbed = memo(function DmEmbed() {
     useEffect(() => invalidateDmCounters, []);
 
     return (
-        <div className="flex h-dvh w-full overflow-hidden bg-primaryBottom md:border-r md:border-line">
+        <div className="flex h-dvh w-full overflow-hidden bg-primaryBottom">
             {/* Frame titles name the embedded app, matching ChatEmbed's "Firefly Chat". */}
             <iframe key={src} ref={frameRef} title="Firefly Messages" src={src} className="size-full border-0" />
         </div>

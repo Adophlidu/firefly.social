@@ -777,7 +777,7 @@ export const ChatSettingsPage = memo(function ChatSettingsPage({ onBack, ...cont
     const { t } = useLingui();
 
     return (
-        <div className="flex h-dvh w-full flex-col overflow-hidden bg-primaryBottom text-left md:border-r md:border-line">
+        <div className="flex h-dvh w-full flex-col overflow-hidden bg-primaryBottom text-left">
             <header className="flex shrink-0 items-center gap-2 px-4 py-6 md:px-8 md:py-10">
                 <IconButton icon={ArrowLeftIcon} label={t`Back to chat`} className="text-main" onClick={onBack} />
                 <h1 className="min-w-0 flex-1 truncate text-2xl font-bold text-main">

@@ -65,7 +65,7 @@ const QuotaErrorState = memo(function QuotaErrorState({
 /** Centers a gate dialog over the blurred chat placeholder. */
 function GateOverlay({ children }: { children: ReactNode }) {
     return (
-        <div className="relative h-dvh w-full overflow-hidden md:border-r md:border-line">
+        <div className="relative h-dvh w-full overflow-hidden">
             <ChatAccessPlaceholder />
             <div className="absolute inset-0 flex items-center justify-center overflow-y-auto bg-primaryBottom/30 px-4 py-6">
                 {children}
@@ -105,11 +105,7 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
     }
 
     const loadingState = (
-        <div
-            role="status"
-            aria-busy
-            className="flex h-dvh w-full items-center justify-center md:border-r md:border-line"
-        >
+        <div role="status" aria-busy className="flex h-dvh w-full items-center justify-center">
             <LoadingIcon size="lg" className="text-second" />
         </div>
     );
@@ -119,7 +115,7 @@ export const ChatAccessGate = memo(function ChatAccessGate({ children }: { child
 
     if (!isLogin) {
         return (
-            <div className="h-dvh min-h-0 w-full overflow-hidden bg-primaryBottom md:border-r md:border-line">
+            <div className="h-dvh min-h-0 w-full overflow-hidden bg-primaryBottom">
                 <SignedOutState />
             </div>
         );
