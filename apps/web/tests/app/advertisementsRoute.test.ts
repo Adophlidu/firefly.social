@@ -18,6 +18,6 @@ describe('GET /api/advertisements', () => {
         const response = await GET();
 
         await expect(response.json()).resolves.toEqual(advertisements);
-        expect(response.headers.get('cache-control')).toBe('public, s-maxage=3600, stale-while-revalidate=60');
+        expect(response.headers.get('cache-control')).toBe('public, s-maxage=60, stale-while-revalidate=60');
     });
 });
