@@ -152,8 +152,8 @@ export const ChatRecentsPage = memo(function ChatRecentsPage() {
     );
 
     return (
-        <div className="flex h-dvh w-full flex-col overflow-y-auto bg-primaryBottom text-left md:border-r md:border-line">
-            <div className="mx-auto flex w-full max-w-3xl flex-col px-4 md:px-8">
+        <div className="flex h-dvh w-full flex-col bg-primaryBottom text-left md:border-r md:border-line">
+            <div className="flex w-full shrink-0 flex-col px-4 md:px-8">
                 <header className="flex items-center gap-2 py-6 md:py-10">
                     <IconButton
                         icon={ArrowLeftIcon}
@@ -211,7 +211,9 @@ export const ChatRecentsPage = memo(function ChatRecentsPage() {
                         </ActionButton>
                     </div>
                 </div>
+            </div>
 
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 md:px-8">
                 <div className="pb-10">
                     {tab === 'active' ? (
                         <RecentsList
