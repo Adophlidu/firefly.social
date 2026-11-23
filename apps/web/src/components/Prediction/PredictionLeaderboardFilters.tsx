@@ -2,6 +2,7 @@
 
 import { PolymarketRankOrder, PolymarketRankPeriod } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
@@ -36,23 +37,13 @@ export const PredictionLeaderboardFilters = memo<PredictionLeaderboardFiltersPro
         return (
             // Wraps on phones: the sort buttons only line up with the metric columns from md up.
             <div className="flex flex-wrap items-center gap-2">
-                <div className="border-lightLine2 flex shrink-0 items-center gap-0 rounded-md border">
-                    {PERIODS.map((p, index) => (
-                        <ClickableButton
-                            key={p.value}
-                            onClick={() => onPeriodChange(p.value)}
-                            className={cn('px-2 py-1.5 text-xs capitalize leading-4 transition-colors', {
-                                'bg-lightBg py-[6px] font-semibold text-lightMain': period === p.value,
-                                'font-medium text-second': period !== p.value,
-                                'rounded-l-md': index === 0,
-                                'rounded-r-md': index === PERIODS.length - 1,
-                                'border-lightLine2 border-l': index > 0,
-                            })}
-                        >
+                <Tabs<PolymarketRankPeriod> value={period} variant="subtle" onChange={onPeriodChange}>
+                    {PERIODS.map((p) => (
+                        <Tab key={p.value} value={p.value}>
                             {p.label}
-                        </ClickableButton>
+                        </Tab>
                     ))}
-                </div>
+                </Tabs>
                 <div className="ml-auto flex items-center gap-3 md:gap-2">
                     {ORDERS.map((o) => (
                         <ClickableButton
