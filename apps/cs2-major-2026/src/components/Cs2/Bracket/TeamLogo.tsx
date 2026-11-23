@@ -5,11 +5,31 @@ import { useCallback, useState } from 'react';
 
 /**
  * PandaScore team ids whose only logo (the `lightmode` asset) is black or has dark
- * text, which disappears on the dark bracket. Grayscaled then inverted, so dark parts
- * turn white while inner details keep their contrast.
+ * text, which disappears on the dark bracket. Inverted before the red tint, so dark
+ * parts turn red while inner details keep their contrast.
  * 3213 = Team Liquid, 3218 = Ninjas in Pyjamas.
  */
 const DARK_LOGO_TEAM_IDS = new Set([3213, 3218]);
+
+const TINT_FILTER_ID = 'cs2-team-logo-tint';
+
+/**
+ * Grayscale each logo, then tint it #e6101d: the gray value scales the red, so white
+ * becomes full #e6101d and inner details keep their contrast. Rendered once per page.
+ */
+export function TeamLogoTintFilter() {
+    // Rows are #e6101d's channels (0.902, 0.063, 0.114) times Rec. 709 luminance.
+    const luma = [0.2126, 0.7152, 0.0722];
+    const row = (c: number) => [...luma.map((l) => +(c * l).toFixed(4)), 0, 0].join(' ');
+    const values = [row(0xe6 / 255), row(0x10 / 255), row(0x1d / 255), '0 0 0 1 0'].join(' ');
+    return (
+        <svg width="0" height="0" className="absolute" aria-hidden>
+            <filter id={TINT_FILTER_ID} colorInterpolationFilters="sRGB">
+                <feColorMatrix type="matrix" values={values} />
+            </filter>
+        </svg>
+    );
+}
 
 /**
  * Per-team scale for logos whose source image skews equal-area sizing:
@@ -103,11 +123,13 @@ export function TeamLogo({ teamId, logo, name, size = 20, className }: TeamLogoP
                 height={box.height}
                 loading="lazy"
                 onLoad={(event) => measure(event.currentTarget)}
-                className={cn(
-                    'shrink-0 object-contain',
-                    teamId && DARK_LOGO_TEAM_IDS.has(teamId) ? 'grayscale invert' : null,
-                )}
-                style={{ width: box.width, height: box.height }}
+                className="shrink-0 object-contain"
+                style={{
+                    width: box.width,
+                    height: box.height,
+                    // Dark logos are inverted first so their black ink tints red instead of staying black.
+                    filter: `${teamId && DARK_LOGO_TEAM_IDS.has(teamId) ? 'invert(1) ' : ''}url(#${TINT_FILTER_ID})`,
+                }}
             />
         </span>
     );

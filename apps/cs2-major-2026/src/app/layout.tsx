@@ -10,6 +10,7 @@ import { cookies, headers } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 
+import { TeamLogoTintFilter } from '#/components/Cs2/Bracket/TeamLogo.js';
 import { Eruda } from '#/components/Eruda.js';
 import { GlobalDataProvider } from '#/components/GlobalDataProvider.js';
 import { LanguageSync } from '#/components/LanguageSync.js';
@@ -80,6 +81,7 @@ export default async function RootLayout({
         <html lang={htmlLang}>
             <body className={cn(campaignFontClassName, 'antialiased')}>
                 {telemetryEnabled && gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+                <TeamLogoTintFilter />
                 <LanguageSync />
                 {envs.external.NEXT_PUBLIC_VERCEL_ENV !== VERCEL_ENV.Production && <Eruda />}
                 <NextIntlClientProvider locale={locale} messages={messages}>
