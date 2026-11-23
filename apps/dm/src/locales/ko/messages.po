@@ -1350,6 +1350,9 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "결과 #개"
 
+msgid "Long"
+msgstr "롱"
+
 msgid "BTC Futures Open Interest"
 msgstr "BTC 선물 미결제약정"
 
@@ -1479,6 +1482,9 @@ msgstr "{bytecodeBytes}바이트"
 
 msgid "Todo"
 msgstr "할 일"
+
+msgid "Short"
+msgstr "숏"
 
 msgid "Final review"
 msgstr "최종 검토"

@@ -10,6 +10,7 @@ import { MobileSwapButton } from '#/app/[locale]/(normal)/(token)/token/[exchang
 import { resolveTokenDetailQueryOptions } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/resolveTokenDetailQueryOptions.js';
 import { TokenAskChatButton } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/TokenAskChatButton.js';
 import { TokenHeaderMoreAction } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/TokenHeaderMoreAction.js';
+import { TokenPerpsButtons } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/TokenPerpsButtons.js';
 import { WrapTokenMarketData } from '#/app/[locale]/(normal)/(token)/token/[exchange]/[[...slug]]/WrapTokenMarketData.js';
 import { DetailHeader } from '#/components/DetailHeader.js';
 import { TokenContextProvider } from '#/contexts/TokenContext.js';
@@ -125,6 +126,7 @@ async function TokenPageLayoutContent(props: PropsWithChildren<Props>) {
                 title={<span className="uppercase">{token?.symbol || (isNewRoute ? slug : legacySymbol)}</span>}
                 actions={
                     <>
+                        <TokenPerpsButtons className="mr-1" token={token} />
                         <MobileSwapButton
                             className="mr-1 flex !gap-2 whitespace-nowrap !px-4 font-bold"
                             token={token}

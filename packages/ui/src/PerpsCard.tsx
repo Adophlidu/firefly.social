@@ -36,6 +36,8 @@ export interface PerpsCardProps extends Omit<HTMLAttributes<HTMLElement>, 'child
     pending?: boolean;
     /** Force the error state. */
     error?: boolean;
+    /** Shows Long / Short buttons that hand the market and side to the host's order form. */
+    onTrade?: (coin: string, direction: 'buy' | 'sell') => void;
 }
 
 function formatFunding(percent: number) {
@@ -47,6 +49,7 @@ export const PerpsCard = memo(function PerpsCard({
     data: dataProp,
     pending: pendingProp = false,
     error: errorProp = false,
+    onTrade,
     className,
     ...rest
 }: PerpsCardProps) {
@@ -153,6 +156,29 @@ export const PerpsCard = memo(function PerpsCard({
                         />
                     ) : null}
                 </ClientCardStats>
+            ) : null}
+
+            {onTrade ? (
+                <div className="mt-3 flex gap-2">
+                    {(['buy', 'sell'] as const).map((direction) => (
+                        <button
+                            key={direction}
+                            type="button"
+                            className={cn(
+                                'h-9 flex-1 rounded-full text-sm font-bold text-white',
+                                direction === 'buy' ? 'bg-success' : 'bg-fail',
+                            )}
+                            onClick={(event) => {
+                                // The card itself is a link to the market page.
+                                event.preventDefault();
+                                event.stopPropagation();
+                                onTrade(data.coin, direction);
+                            }}
+                        >
+                            {direction === 'buy' ? <Trans>Long</Trans> : <Trans>Short</Trans>}
+                        </button>
+                    ))}
+                </div>
             ) : null}
         </CardSurface>
     );

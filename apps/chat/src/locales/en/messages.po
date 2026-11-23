@@ -1680,6 +1680,9 @@ msgstr "Upload"
 msgid "Scroll to bottom"
 msgstr "Scroll to bottom"
 
+msgid "Long"
+msgstr "Long"
+
 msgid "BTC Futures Open Interest"
 msgstr "BTC Futures Open Interest"
 
@@ -1886,6 +1889,9 @@ msgstr "Todo"
 
 msgid "Next suggestions"
 msgstr "Next suggestions"
+
+msgid "Short"
+msgstr "Short"
 
 msgid "Final review"
 msgstr "Final review"

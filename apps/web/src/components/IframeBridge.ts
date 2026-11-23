@@ -12,6 +12,7 @@ import {
     isHttpUrl,
     isSameOriginPath,
     type RequestSender,
+    toPerpsWalletPath,
 } from '@dimensiondev/iframe-bridge';
 import { readChatPreferences } from '@dimensiondev/utils/chatPreferences';
 import { NotImplementedError } from '@dimensiondev/utils/error';
@@ -30,6 +31,7 @@ import {
     handleDmToggleMute,
 } from '#/components/dmBridgeHandlers.js';
 import { handleIsTwitterLoggedIn, handleRepostTwitter } from '#/components/hotpotBridgeHandlers.js';
+import { toDisplayPerpsMarketName } from '#/components/Perps/marketSelection.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { BRIDGE_FRAME_PERMISSIONS, MAX_CAMPAIGN_FOLLOW_ACCOUNTS } from '#/constants/bridgeFrames.js';
@@ -64,6 +66,7 @@ import { mergeMetrics } from '#/services/metrics.js';
 import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 interface FollowAccountsData {
     accounts: Array<{ source: SocialSource; handle: string; profileId: string }>;
@@ -207,6 +210,9 @@ function resolveChatSessionTitle(sessionId: string): string {
     const sessions = flattenChatSessionsPages(queryClient.getQueryData(CHAT_SESSIONS_QUERY_KEY));
     return sessions?.find((session) => session.sessionId === sessionId)?.title?.trim() || t`New chat`;
 }
+
+/** A raw Hyperliquid market name: `BTC`, or `xyz:TSLA` for a builder-deployed dex. */
+const PERPS_COIN_PATTERN = /^(?:[a-z][a-z0-9]*:)?[A-Za-z0-9]{1,32}$/;
 
 function showChatTurnNotification(params: IframeBridgeRequestArguments[IframeBridgeMethod.CHAT_NOTIFICATION]) {
     enqueueChatTurnNotification({
@@ -515,6 +521,35 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             params: IframeBridgeRequestArguments[IframeBridgeMethod.CHAT_NOTIFICATION],
         ) => {
             handleChatNotification(params);
+        },
+        [IframeBridgeMethod.CHAT_OPEN_PERPS_ORDER]: async (
+            params: IframeBridgeRequestArguments[IframeBridgeMethod.CHAT_OPEN_PERPS_ORDER],
+        ) => {
+            // The card payload comes from a model reply: accept only a market name and a side.
+            if (!PERPS_COIN_PATTERN.test(params.coin) || (params.direction !== 'buy' && params.direction !== 'sell')) {
+                throw new Error('CHAT_OPEN_PERPS_ORDER: invalid coin or direction');
+            }
+            if (!useFireflyProfileStore.getState().currentProfileSession) {
+                openLoginModalWithGuard();
+                return;
+            }
+            useGlobalState.getState().updateFireflyWalletIsOpen(true);
+            if (!useFireflyWalletStore.getState().isAuthorized) await waitForAuthorization();
+            iframeBridgeProvider.request(
+                IframeBridgeMethod.NAVIGATE,
+                {
+                    path: toPerpsWalletPath(
+                        {
+                            kind: 'place-order',
+                            coin: toDisplayPerpsMarketName(params.coin),
+                            direction: params.direction,
+                            requestId: crypto.randomUUID(),
+                        },
+                        { openId: crypto.randomUUID() },
+                    ),
+                },
+                { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+            );
         },
         [IframeBridgeMethod.FIREFLY_WALLET_CONFETTI]: async () => {
             // Render confetti from the host document so it spans the full viewport;

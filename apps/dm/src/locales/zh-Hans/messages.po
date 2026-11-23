@@ -1350,6 +1350,9 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# 条结果"
 
+msgid "Long"
+msgstr "做多"
+
 msgid "BTC Futures Open Interest"
 msgstr "BTC 期货持仓量"
 
@@ -1479,6 +1482,9 @@ msgstr "{bytecodeBytes} 字节"
 
 msgid "Todo"
 msgstr "待办"
+
+msgid "Short"
+msgstr "做空"
 
 msgid "Final review"
 msgstr "最终审核"

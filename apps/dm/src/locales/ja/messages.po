@@ -1350,6 +1350,9 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# 件の結果"
 
+msgid "Long"
+msgstr "ロング"
+
 msgid "BTC Futures Open Interest"
 msgstr "BTC 先物の建玉"
 
@@ -1479,6 +1482,9 @@ msgstr "{bytecodeBytes} バイト"
 
 msgid "Todo"
 msgstr "To-do"
+
+msgid "Short"
+msgstr "ショート"
 
 msgid "Final review"
 msgstr "最終レビュー"

@@ -9,6 +9,7 @@ import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import {
     buildPerpsOrderRequest,
     type ComputeMethod,
+    formatPerpsBuilderMaxFeeRate,
     getDefaultLeverage,
     isOpenPositionMarginError,
     type PerpsWalletClient,
@@ -48,6 +49,7 @@ import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '#/com
 import { usePerpsAccountMode } from '#/components/Perps/PerpsAccountModeGuard.js';
 import { getPerpsDirectionalAvailableMargin } from '#/components/Perps/perpsAvailableMargin.js';
 import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
+import { PerpsPoweredBy } from '#/components/Perps/PerpsPoweredBy.js';
 import {
     isPerpsAccountMissingError,
     resolvePerpsOrderErrorMessage,
@@ -947,6 +949,10 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         <Trans>Place Order</Trans>
                     )}
                 </button>
+                <PerpsPoweredBy
+                    address={perpsAddress}
+                    feeRate={feeConfig?.builder ? formatPerpsBuilderMaxFeeRate(feeConfig.builder.fee) : undefined}
+                />
             </footer>
 
             <OrderControlDrawer

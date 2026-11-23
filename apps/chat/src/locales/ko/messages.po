@@ -1667,6 +1667,9 @@ msgstr "업로드"
 msgid "Scroll to bottom"
 msgstr "맨 아래로 스크롤"
 
+msgid "Long"
+msgstr "롱"
+
 msgid "BTC Futures Open Interest"
 msgstr "BTC 선물 미결제약정"
 
@@ -1872,6 +1875,9 @@ msgstr "할 일"
 
 msgid "Next suggestions"
 msgstr "다음 제안"
+
+msgid "Short"
+msgstr "숏"
 
 msgid "Final review"
 msgstr "최종 검토"

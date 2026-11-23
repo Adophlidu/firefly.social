@@ -1,10 +1,12 @@
 'use client';
 
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
 import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
 import { createPerpsClient } from '@dimensiondev/perps-core';
 import { formatPerpsPercent, formatPerpsPnl } from '@dimensiondev/perps-core/utils';
 import { perpsAccountQueryOptions, type PerpsAddress, perpsMarketsQueryOptions } from '@dimensiondev/perps-react';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
@@ -18,6 +20,7 @@ import { useQueries, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 
+import { useOpenPerpsOrder } from '#/components/Perps/hooks/useOpenPerpsOrder.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
@@ -57,58 +60,79 @@ const PositionCard = memo(function PositionCard({ position }: { position: Positi
     const coinName = toPerpsCoinDisplayName(position.coin);
     const isLong = Number(position.szi) > 0;
     const isLoss = Number(position.unrealizedPnl) < 0;
+    const openPerpsOrder = useOpenPerpsOrder();
+    const [{ loading: tradeLoading }, handleTrade] = useAsyncFn(
+        () => openPerpsOrder(position.coin, isLong ? 'buy' : 'sell'),
+        [openPerpsOrder, position.coin, isLong],
+    );
 
     return (
-        <div className="flex items-center gap-3 rounded-2xl bg-[#F6F8FA] p-3 dark:bg-bg">
-            <PerpsCoinIcon coin={position.coin} name={coinName} size={40} />
-            <div className="flex min-w-0 flex-1 items-end justify-between gap-3">
-                <div className="flex min-w-0 flex-col">
-                    <div className="flex items-center gap-1">
-                        <span className="truncate text-[15px] font-semibold leading-[22px] text-main">{coinName}</span>
-                        <div className="flex shrink-0 items-center gap-1">
-                            <Tag
-                                className={
-                                    isLong
-                                        ? cn('bg-[#0CBB75]/[.12]', TEXT_SUCCESS)
-                                        : 'bg-[#FA4646]/[.12] text-[#FA4646]'
-                                }
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-[#F6F8FA] p-3 dark:bg-bg">
+            {/* The basis is the width the position needs; a narrower card wraps the Trade button below it. */}
+            <div className="flex min-w-0 flex-1 basis-[300px] items-center gap-3">
+                <PerpsCoinIcon coin={position.coin} name={coinName} size={40} />
+                <div className="flex min-w-0 flex-1 items-end justify-between gap-3">
+                    <div className="flex min-w-0 flex-col">
+                        {/* The tags wrap under the name on a narrow card instead of squeezing it out. */}
+                        <div className="flex flex-wrap items-center gap-x-1">
+                            <span className="text-[15px] font-semibold leading-[22px] text-main">{coinName}</span>
+                            <div className="flex shrink-0 items-center gap-1">
+                                <Tag
+                                    className={
+                                        isLong
+                                            ? cn('bg-[#0CBB75]/[.12]', TEXT_SUCCESS)
+                                            : 'bg-[#FA4646]/[.12] text-[#FA4646]'
+                                    }
+                                >
+                                    {isLong ? <Trans>Long</Trans> : <Trans>Short</Trans>}
+                                </Tag>
+                                <Tag>
+                                    {position.leverage.type === 'isolated' ? (
+                                        <Trans>Isolated</Trans>
+                                    ) : (
+                                        <Trans>Cross</Trans>
+                                    )}
+                                </Tag>
+                                <Tag>{position.leverage.value}x</Tag>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-1 text-sm leading-5">
+                            <span className={cn('font-medium', TEXT_TERTIARY)}>
+                                <Trans>Size</Trans>
+                            </span>
+                            <span className={cn('font-mono font-semibold', TEXT_SECONDARY)}>
+                                {sizeInCoin
+                                    ? `${new BigNumber(position.szi).abs().toFixed()} ${coinName}`
+                                    : `$${formatPrice(position.positionValue)}`}
+                            </span>
+                            <button
+                                type="button"
+                                aria-label={sizeInCoin ? t`Show size in USD` : t`Show size in ${coinName}`}
+                                className={cn('shrink-0', TEXT_SECONDARY)}
+                                onClick={() => setSizeInCoin((value) => !value)}
                             >
-                                {isLong ? <Trans>Long</Trans> : <Trans>Short</Trans>}
-                            </Tag>
-                            <Tag>
-                                {position.leverage.type === 'isolated' ? <Trans>Isolated</Trans> : <Trans>Cross</Trans>}
-                            </Tag>
-                            <Tag>{position.leverage.value}x</Tag>
+                                <TransferIcon width={14} height={14} />
+                            </button>
                         </div>
                     </div>
-                    <div className="flex items-center gap-1 text-sm leading-5">
-                        <span className={cn('font-medium', TEXT_TERTIARY)}>
-                            <Trans>Size</Trans>
+                    <div className="flex shrink-0 flex-col items-end gap-1 text-sm leading-5">
+                        <span className={cn('font-medium uppercase', TEXT_TERTIARY)}>
+                            <Trans>PnL</Trans>
                         </span>
-                        <span className={cn('font-mono font-semibold', TEXT_SECONDARY)}>
-                            {sizeInCoin
-                                ? `${new BigNumber(position.szi).abs().toFixed()} ${coinName}`
-                                : `$${formatPrice(position.positionValue)}`}
+                        <span className={cn('font-mono font-semibold', isLoss ? TEXT_LOSS : TEXT_SUCCESS)}>
+                            {formatPnl(position)}
                         </span>
-                        <button
-                            type="button"
-                            aria-label={sizeInCoin ? t`Show size in USD` : t`Show size in ${coinName}`}
-                            className={cn('shrink-0', TEXT_SECONDARY)}
-                            onClick={() => setSizeInCoin((value) => !value)}
-                        >
-                            <TransferIcon width={14} height={14} />
-                        </button>
                     </div>
                 </div>
-                <div className="flex shrink-0 flex-col items-end gap-1 text-sm leading-5">
-                    <span className={cn('font-medium uppercase', TEXT_TERTIARY)}>
-                        <Trans>PnL</Trans>
-                    </span>
-                    <span className={cn('font-mono font-semibold', isLoss ? TEXT_LOSS : TEXT_SUCCESS)}>
-                        {formatPnl(position)}
-                    </span>
-                </div>
             </div>
+            {/* Opens the order form on the same market and side. */}
+            <ClickableButton
+                className="ml-auto shrink-0 rounded-full bg-main px-3 py-1.5 text-xs font-bold leading-4 text-primaryBottom"
+                disabled={tradeLoading}
+                onClick={handleTrade}
+            >
+                <Trans>Trade</Trans>
+            </ClickableButton>
         </div>
     );
 });

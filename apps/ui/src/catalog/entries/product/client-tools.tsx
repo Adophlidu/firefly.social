@@ -28,6 +28,7 @@ import {
     PerpsCardErrorDemo,
     PerpsCardPendingDemo,
     PerpsCardStaticDemo,
+    PerpsCardTradeDemo,
 } from '#/components/catalog/product/client-tools/PerpsCardDemo.js';
 import {
     PredictionEventBinaryDemo,
@@ -255,6 +256,13 @@ collectSavedArtifacts(message.parts).map((artifact) => <SavedArtifactCard key={a
                     description: 'Pass data to skip the fetch (offline demo / server render).',
                     render: <PerpsCardStaticDemo />,
                     usage: `<PerpsCard target={{ coin: 'BTC' }} data={perpsCardData} />`,
+                },
+                {
+                    label: 'trade buttons',
+                    description:
+                        'With onTrade the card adds Long / Short buttons; the host opens its order form for the market and side.',
+                    render: <PerpsCardTradeDemo />,
+                    usage: `<PerpsCard target={{ coin: 'BTC' }} onTrade={(coin, direction) => openOrder(coin, direction)} />`,
                 },
                 {
                     label: 'pending',

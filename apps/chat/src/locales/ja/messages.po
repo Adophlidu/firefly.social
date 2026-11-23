@@ -1667,6 +1667,9 @@ msgstr "アップロード"
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
+msgid "Long"
+msgstr "ロング"
+
 msgid "BTC Futures Open Interest"
 msgstr "BTC 先物の建玉"
 
@@ -1872,6 +1875,9 @@ msgstr "To-do"
 
 msgid "Next suggestions"
 msgstr "次の提案"
+
+msgid "Short"
+msgstr "ショート"
 
 msgid "Final review"
 msgstr "最終レビュー"

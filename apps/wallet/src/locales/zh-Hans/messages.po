@@ -128,6 +128,10 @@ msgstr "可用于交易"
 msgid "Enter a valid limit price."
 msgstr "请输入有效的限价。"
 
+#. placeholder {0}: formatAddressEthereum(address, 4)
+msgid "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
+msgstr "Firefly 不托管你的资金。你在 Hyperliquid 的账户：<0>{0}<1/></0>"
+
 msgid "EVM & Solana"
 msgstr "EVM 和 Solana"
 
@@ -288,6 +292,9 @@ msgstr "已复制"
 msgid "Action failed."
 msgstr "操作失败。"
 
+msgid "A {feeRate} service fee per order, plus Hyperliquid's own trading fees."
+msgstr "每笔订单收取 {feeRate} 服务费，另加 Hyperliquid 自身的交易手续费。"
+
 msgid "Close order form"
 msgstr "关闭下单面板"
 
@@ -378,6 +385,9 @@ msgstr "中间价"
 
 msgid "Placing order..."
 msgstr "正在下单..."
+
+msgid "Orders are matched on Hyperliquid"
+msgstr "订单在 Hyperliquid 上撮合"
 
 msgid "Set Recovery Email"
 msgstr "设置恢复邮箱"
@@ -857,6 +867,9 @@ msgstr "复制"
 msgid "Amount"
 msgstr "数额"
 
+msgid "Same prices and liquidity as the official app."
+msgstr "价格和深度与官方应用一致。"
+
 msgid "Data"
 msgstr "数据"
 
@@ -1049,6 +1062,9 @@ msgstr "设置 PIN 码失败。请稍后再试。"
 
 msgid "Confirming…"
 msgstr "确认中…"
+
+msgid "Transparent fees"
+msgstr "费用透明"
 
 msgid "To win"
 msgstr "预期盈利"
@@ -1360,6 +1376,9 @@ msgstr "止损市价"
 msgid "Issue reported."
 msgstr "问题已上报。"
 
+msgid "Funds stay in your own wallet"
+msgstr "资金由你的钱包自托管"
+
 msgid "Loss"
 msgstr "亏损"
 
@@ -1563,6 +1582,9 @@ msgstr "只减仓"
 msgid "Minimum $2 required"
 msgstr "最低需要 $2"
 
+msgid "Firefly never holds your funds."
+msgstr "Firefly 不托管你的资金。"
+
 msgid "Close Long"
 msgstr "平多"
 
@@ -1674,6 +1696,9 @@ msgstr "排行榜"
 
 msgid "Failed to withdraw."
 msgstr "提现失败。"
+
+msgid "Powered by Hyperliquid"
+msgstr "由 Hyperliquid 提供支持"
 
 msgid "Est. fee"
 msgstr "预估费用"
@@ -1986,6 +2011,9 @@ msgstr "发布"
 
 msgid "Increase limit price"
 msgstr "提高限价"
+
+msgid "Trading on Firefly"
+msgstr "在 Firefly 交易"
 
 msgid "Switch between USD and token amount"
 msgstr "在美元和代币金额之间切换"

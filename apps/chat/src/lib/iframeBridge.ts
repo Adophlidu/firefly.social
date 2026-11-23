@@ -412,6 +412,19 @@ export function requestHostChatNotification(sessionId: string, summary: string) 
 }
 
 /**
+ * Ask the host to open the Firefly Wallet order form for a perps market. The wallet lives in
+ * the host page, so this only does something when embedded there.
+ */
+export function requestHostOpenPerpsOrder(coin: string, direction: 'buy' | 'sell') {
+    if (!isEmbedded()) return;
+    void iframeBridgeProvider.request(
+        IframeBridgeMethod.CHAT_OPEN_PERPS_ORDER,
+        { coin, direction },
+        { awaitResponse: false },
+    );
+}
+
+/**
  * Tell the host this blank chat is mounted and listening, so it can hand over
  * an entity the user picked on a Firefly detail page (the "Ask Firefly AI"
  * entry). A handshake rather than a push on iframe `load`: the child hydrates

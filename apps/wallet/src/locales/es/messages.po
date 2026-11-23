@@ -128,6 +128,10 @@ msgstr "Disponible para operar"
 msgid "Enter a valid limit price."
 msgstr "Introduce un precio límite válido."
 
+#. placeholder {0}: formatAddressEthereum(address, 4)
+msgid "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
+msgstr "Firefly nunca custodia tus fondos. Tu cuenta en Hyperliquid: <0>{0}<1/></0>"
+
 msgid "EVM & Solana"
 msgstr "EVM y Solana"
 
@@ -288,6 +292,9 @@ msgstr "Copiado"
 msgid "Action failed."
 msgstr "La acción ha fallado."
 
+msgid "A {feeRate} service fee per order, plus Hyperliquid's own trading fees."
+msgstr "Una comisión de servicio del {feeRate} por orden, más las comisiones de trading de Hyperliquid."
+
 msgid "Close order form"
 msgstr "Cerrar formulario de orden"
 
@@ -378,6 +385,9 @@ msgstr "Medio"
 
 msgid "Placing order..."
 msgstr "Colocando orden..."
+
+msgid "Orders are matched on Hyperliquid"
+msgstr "Las órdenes se ejecutan en Hyperliquid"
 
 msgid "Set Recovery Email"
 msgstr "Establecer correo de recuperación"
@@ -857,6 +867,9 @@ msgstr "Copiar"
 msgid "Amount"
 msgstr "Monto"
 
+msgid "Same prices and liquidity as the official app."
+msgstr "Los mismos precios y liquidez que la app oficial."
+
 msgid "Data"
 msgstr "Datos"
 
@@ -1050,6 +1063,9 @@ msgstr "Error al establecer el PIN. Inténtelo nuevamente más tarde."
 
 msgid "Confirming…"
 msgstr "Confirmando…"
+
+msgid "Transparent fees"
+msgstr "Comisiones transparentes"
 
 msgid "To win"
 msgstr "Para ganar"
@@ -1361,6 +1377,9 @@ msgstr "Stop Market"
 msgid "Issue reported."
 msgstr "Problema reportado."
 
+msgid "Funds stay in your own wallet"
+msgstr "Los fondos permanecen en tu wallet"
+
 msgid "Loss"
 msgstr "Pérdida"
 
@@ -1564,6 +1583,9 @@ msgstr "Solo reducir"
 msgid "Minimum $2 required"
 msgstr "Se requiere un mínimo de $2"
 
+msgid "Firefly never holds your funds."
+msgstr "Firefly nunca custodia tus fondos."
+
 msgid "Close Long"
 msgstr "Cerrar Long"
 
@@ -1675,6 +1697,9 @@ msgstr "Clasificación"
 
 msgid "Failed to withdraw."
 msgstr "Error al retirar."
+
+msgid "Powered by Hyperliquid"
+msgstr "Powered by Hyperliquid"
 
 msgid "Est. fee"
 msgstr "Comisión est."
@@ -1987,6 +2012,9 @@ msgstr "Publicar"
 
 msgid "Increase limit price"
 msgstr "Aumentar precio límite"
+
+msgid "Trading on Firefly"
+msgstr "Trading en Firefly"
 
 msgid "Switch between USD and token amount"
 msgstr "Alternar entre USD y tokens"

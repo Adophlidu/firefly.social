@@ -252,6 +252,12 @@ export enum IframeBridgeMethod {
      * Fire-and-forget — the host decides whether and when to show it.
      */
     CHAT_NOTIFICATION = 'chat_notification',
+    /**
+     * Chat iframe asks the host to open the Firefly Wallet order form for a perps market (the
+     * Long / Short buttons on a perps card). The host builds the wallet path itself, so the chat
+     * frame never gets to navigate the wallet freely.
+     */
+    CHAT_OPEN_PERPS_ORDER = 'chat_open_perps_order',
 }
 
 export interface IframeBridgeMessage {
@@ -430,6 +436,11 @@ export interface IframeBridgeRequestArguments {
         /** Session title if the iframe already knows it; the host falls back to its own lookup. */
         title?: string;
     };
+    [IframeBridgeMethod.CHAT_OPEN_PERPS_ORDER]: {
+        /** Raw Hyperliquid market name: `BTC`, or `xyz:TSLA` for a builder-deployed dex. */
+        coin: string;
+        direction: 'buy' | 'sell';
+    };
     [IframeBridgeMethod.FIREFLY_WALLET_SKIP_WALLET_AUTH]: {
         skip: boolean;
     };
@@ -511,6 +522,7 @@ export interface IframeBridgeResponseResult {
     [IframeBridgeMethod.MASKO_SHOW_TEXT]: void;
     [IframeBridgeMethod.ENABLE_SYNC_SESSION]: void;
     [IframeBridgeMethod.CHAT_NOTIFICATION]: void;
+    [IframeBridgeMethod.CHAT_OPEN_PERPS_ORDER]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_SKIP_WALLET_AUTH]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_CONFETTI]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_GENERATE_SHARE_IMAGE]: { dataUrl: string };

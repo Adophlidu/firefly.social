@@ -1363,6 +1363,9 @@ msgid_plural "# results"
 msgstr[0] "# result"
 msgstr[1] "# results"
 
+msgid "Long"
+msgstr "Long"
+
 msgid "BTC Futures Open Interest"
 msgstr "BTC Futures Open Interest"
 
@@ -1493,6 +1496,9 @@ msgstr "{bytecodeBytes} bytes"
 
 msgid "Todo"
 msgstr "Todo"
+
+msgid "Short"
+msgstr "Short"
 
 msgid "Final review"
 msgstr "Final review"

@@ -39,6 +39,14 @@ export const PerpsCardStaticDemo = memo(function PerpsCardStaticDemo() {
     );
 });
 
+export const PerpsCardTradeDemo = memo(function PerpsCardTradeDemo() {
+    return (
+        <div className="w-full max-w-lg">
+            <PerpsCard target={{ coin: 'BTC' }} data={BTC_DATA} onTrade={() => {}} />
+        </div>
+    );
+});
+
 export const PerpsCardPendingDemo = memo(function PerpsCardPendingDemo() {
     return (
         <div className="w-full max-w-lg">

@@ -128,6 +128,10 @@ msgstr "Available to Trade"
 msgid "Enter a valid limit price."
 msgstr "Enter a valid limit price."
 
+#. placeholder {0}: formatAddressEthereum(address, 4)
+msgid "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
+msgstr "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
+
 msgid "EVM & Solana"
 msgstr "EVM & Solana"
 
@@ -288,6 +292,9 @@ msgstr "Copied"
 msgid "Action failed."
 msgstr "Action failed."
 
+msgid "A {feeRate} service fee per order, plus Hyperliquid's own trading fees."
+msgstr "A {feeRate} service fee per order, plus Hyperliquid's own trading fees."
+
 msgid "Close order form"
 msgstr "Close order form"
 
@@ -378,6 +385,9 @@ msgstr "Mid"
 
 msgid "Placing order..."
 msgstr "Placing order..."
+
+msgid "Orders are matched on Hyperliquid"
+msgstr "Orders are matched on Hyperliquid"
 
 msgid "Set Recovery Email"
 msgstr "Set Recovery Email"
@@ -857,6 +867,9 @@ msgstr "Copy"
 msgid "Amount"
 msgstr "Amount"
 
+msgid "Same prices and liquidity as the official app."
+msgstr "Same prices and liquidity as the official app."
+
 msgid "Data"
 msgstr "Data"
 
@@ -1050,6 +1063,9 @@ msgstr "Failed to set PIN. Please try again later."
 
 msgid "Confirming…"
 msgstr "Confirming…"
+
+msgid "Transparent fees"
+msgstr "Transparent fees"
 
 msgid "To win"
 msgstr "To win"
@@ -1361,6 +1377,9 @@ msgstr "Stop Market"
 msgid "Issue reported."
 msgstr "Issue reported."
 
+msgid "Funds stay in your own wallet"
+msgstr "Funds stay in your own wallet"
+
 msgid "Loss"
 msgstr "Loss"
 
@@ -1564,6 +1583,9 @@ msgstr "Reduce Only"
 msgid "Minimum $2 required"
 msgstr "Minimum $2 required"
 
+msgid "Firefly never holds your funds."
+msgstr "Firefly never holds your funds."
+
 msgid "Close Long"
 msgstr "Close Long"
 
@@ -1675,6 +1697,9 @@ msgstr "Leaderboard"
 
 msgid "Failed to withdraw."
 msgstr "Failed to withdraw."
+
+msgid "Powered by Hyperliquid"
+msgstr "Powered by Hyperliquid"
 
 msgid "Est. fee"
 msgstr "Est. fee"
@@ -1987,6 +2012,9 @@ msgstr "Post"
 
 msgid "Increase limit price"
 msgstr "Increase limit price"
+
+msgid "Trading on Firefly"
+msgstr "Trading on Firefly"
 
 msgid "Switch between USD and token amount"
 msgstr "Switch between USD and token amount"

@@ -1667,6 +1667,9 @@ msgstr "上傳"
 msgid "Scroll to bottom"
 msgstr "捲動到底部"
 
+msgid "Long"
+msgstr "做多"
+
 msgid "BTC Futures Open Interest"
 msgstr "BTC 期貨持倉量"
 
@@ -1872,6 +1875,9 @@ msgstr "待辦"
 
 msgid "Next suggestions"
 msgstr "下一組建議"
+
+msgid "Short"
+msgstr "做空"
 
 msgid "Final review"
 msgstr "最終審核"

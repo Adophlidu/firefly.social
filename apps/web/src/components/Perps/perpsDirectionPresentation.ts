@@ -13,3 +13,23 @@ export function isPerpsActivityLong(activity: { dir: string; side: string }): bo
     if (dir.endsWith('Short')) return false;
     return activity.side === 'long';
 }
+
+/**
+ * The order side that follows a perps activity: the direction the trader ended up in for an
+ * Open, Increased or Flip (reversal). A Close or Reduced leaves nothing to follow, so the order
+ * form opens on its default side.
+ */
+export function resolvePerpsActivityOrderDirection(activity: {
+    action: string;
+    dir: string;
+    side: string;
+    pos_before: string;
+    net_sz: string;
+}): 'buy' | 'sell' {
+    if (activity.action === 'Close' || activity.action === 'Reduced') return 'buy';
+    const isLong =
+        activity.action === 'Flip'
+            ? Number(activity.pos_before) + Number(activity.net_sz) > 0
+            : isPerpsActivityLong(activity);
+    return isLong ? 'buy' : 'sell';
+}

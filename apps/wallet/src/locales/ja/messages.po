@@ -128,6 +128,10 @@ msgstr "取引可能額"
 msgid "Enter a valid limit price."
 msgstr "有効な指値価格を入力してください。"
 
+#. placeholder {0}: formatAddressEthereum(address, 4)
+msgid "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
+msgstr "Firefly が資金を預かることはありません。Hyperliquid 上のあなたのアカウント：<0>{0}<1/></0>"
+
 msgid "EVM & Solana"
 msgstr "EVM と Solana"
 
@@ -288,6 +292,9 @@ msgstr "コピーしました"
 msgid "Action failed."
 msgstr "操作に失敗しました。"
 
+msgid "A {feeRate} service fee per order, plus Hyperliquid's own trading fees."
+msgstr "注文ごとに {feeRate} のサービス手数料と、Hyperliquid の取引手数料がかかります。"
+
 msgid "Close order form"
 msgstr "注文フォームを閉じる"
 
@@ -378,6 +385,9 @@ msgstr "仲値"
 
 msgid "Placing order..."
 msgstr "注文中..."
+
+msgid "Orders are matched on Hyperliquid"
+msgstr "注文は Hyperliquid で約定します"
 
 msgid "Set Recovery Email"
 msgstr "リカバリーメールを設定"
@@ -857,6 +867,9 @@ msgstr "コピー"
 msgid "Amount"
 msgstr "金額"
 
+msgid "Same prices and liquidity as the official app."
+msgstr "価格と流動性は公式アプリと同じです。"
+
 msgid "Data"
 msgstr "データ"
 
@@ -1049,6 +1062,9 @@ msgstr "PIN の設定に失敗しました。後でもう一度お試しくだ�
 
 msgid "Confirming…"
 msgstr "確認中…"
+
+msgid "Transparent fees"
+msgstr "手数料は明確"
 
 msgid "To win"
 msgstr "獲得予定"
@@ -1360,6 +1376,9 @@ msgstr "ストップマーケット"
 msgid "Issue reported."
 msgstr "問題を報告しました。"
 
+msgid "Funds stay in your own wallet"
+msgstr "資金は自分のウォレットに"
+
 msgid "Loss"
 msgstr "損失"
 
@@ -1563,6 +1582,9 @@ msgstr "ポジション縮小のみ"
 msgid "Minimum $2 required"
 msgstr "最低 $2 が必要です"
 
+msgid "Firefly never holds your funds."
+msgstr "Firefly が資金を預かることはありません。"
+
 msgid "Close Long"
 msgstr "ロングを決済"
 
@@ -1674,6 +1696,9 @@ msgstr "リーダーボード"
 
 msgid "Failed to withdraw."
 msgstr "出金に失敗しました。"
+
+msgid "Powered by Hyperliquid"
+msgstr "Powered by Hyperliquid"
 
 msgid "Est. fee"
 msgstr "推定手数料"
@@ -1986,6 +2011,9 @@ msgstr "投稿"
 
 msgid "Increase limit price"
 msgstr "指値価格を上げる"
+
+msgid "Trading on Firefly"
+msgstr "Firefly での取引"
 
 msgid "Switch between USD and token amount"
 msgstr "USDとトークン金額を切り替える"

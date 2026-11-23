@@ -5,7 +5,7 @@ import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
-import { RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
+import { type RenderClientTool, RenderClientToolContext } from '@dimensiondev/ui/ClientToolCard';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import {
     type ClientToolInvocation,
@@ -27,6 +27,7 @@ import { ChatQuotaNotice } from '#/components/ChatQuotaNotice.js';
 import { ChatSessionEndedNotice } from '#/components/ChatSessionEndedNotice.js';
 import { ChatUsageLine } from '#/components/ChatUsageLine.js';
 import { MessageList } from '#/components/MessageList.js';
+import { renderPerpsClientCard } from '#/components/PerpsClientCard.js';
 import { RecentArtifacts } from '#/components/RecentArtifacts.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
@@ -120,6 +121,13 @@ interface ChatSessionProps {
     /** Merged onto the root column, e.g. ChatPage's thread crossfade. */
     className?: string;
 }
+
+/** App-level card overrides; `undefined` falls through to the shared card. */
+const renderClientCard: RenderClientTool = (name, payload, options) => {
+    // `null` hides the card and must not fall through to the next renderer.
+    const profileCard = renderSocialProfileClientCard(name, payload, options);
+    return profileCard !== undefined ? profileCard : renderPerpsClientCard(name, payload, options);
+};
 
 /**
  * A reload hydrates the durable event prefix into `useEveAgent`. Only a
@@ -723,7 +731,7 @@ export function ChatSession({
     );
 
     return (
-        <RenderClientToolContext.Provider value={renderSocialProfileClientCard}>
+        <RenderClientToolContext.Provider value={renderClientCard}>
             <div
                 className={cn(
                     'flex size-full min-h-0 flex-col overflow-hidden',

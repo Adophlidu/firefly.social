@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { isPerpsActivityLong } from '#/components/Perps/perpsDirectionPresentation.js';
+import {
+    isPerpsActivityLong,
+    resolvePerpsActivityOrderDirection,
+} from '#/components/Perps/perpsDirectionPresentation.js';
 
 describe('isPerpsActivityLong', () => {
     it('derives direction from dir for Open actions', () => {
@@ -20,5 +23,40 @@ describe('isPerpsActivityLong', () => {
         expect(isPerpsActivityLong({ dir: '', side: 'short' })).toBe(false);
         expect(isPerpsActivityLong({ dir: 'unknown', side: 'long' })).toBe(true);
         expect(isPerpsActivityLong({ dir: 'unknown', side: 'short' })).toBe(false);
+    });
+});
+
+describe('resolvePerpsActivityOrderDirection', () => {
+    const base = { side: 'long', pos_before: '0', net_sz: '0' };
+
+    it('follows the position direction of an Open or Increased', () => {
+        expect(resolvePerpsActivityOrderDirection({ ...base, action: 'Open', dir: 'Open Long' })).toBe('buy');
+        expect(resolvePerpsActivityOrderDirection({ ...base, action: 'Increased', dir: 'Open Short' })).toBe('sell');
+    });
+
+    it('follows the resulting direction of a reversal', () => {
+        expect(
+            resolvePerpsActivityOrderDirection({
+                action: 'Flip',
+                dir: 'Long > Short',
+                side: 'short',
+                pos_before: '2',
+                net_sz: '-5',
+            }),
+        ).toBe('sell');
+        expect(
+            resolvePerpsActivityOrderDirection({
+                action: 'Flip',
+                dir: 'Short > Long',
+                side: 'long',
+                pos_before: '-2',
+                net_sz: '5',
+            }),
+        ).toBe('buy');
+    });
+
+    it('opens on the default side for a Close or Reduced', () => {
+        expect(resolvePerpsActivityOrderDirection({ ...base, action: 'Close', dir: 'Close Short' })).toBe('buy');
+        expect(resolvePerpsActivityOrderDirection({ ...base, action: 'Reduced', dir: 'Close Long' })).toBe('buy');
     });
 });

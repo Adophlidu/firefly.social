@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from '@bprogress/next';
 import { Source, TxReactionType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
@@ -20,7 +19,9 @@ import { memo, useState } from 'react';
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
 import { LikeButton } from '#/components/Actions/LikeButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { useOpenPerpsOrder } from '#/components/Perps/hooks/useOpenPerpsOrder.js';
 import { toPerpsCoinDisplayName, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
+import { resolvePerpsActivityOrderDirection } from '#/components/Perps/perpsDirectionPresentation.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
@@ -38,7 +39,7 @@ interface PerpsActionsProps {
 
 export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ activity, marketSource }) {
     const isLogin = useIsLoginFirefly();
-    const router = useRouter();
+    const openPerpsOrder = useOpenPerpsOrder();
     const [isReposted, setIsReposted] = useState(false);
 
     const tradePath = toPerpsMarketPath(activity.coin, marketSource);
@@ -67,11 +68,18 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
         }
     }, [isLogin, longShareUrl, activity, coinName]);
 
+    // Opens the order form in place, on the side the trader took; the row itself still leads to the market page.
+    const [{ loading: handleTradeLoading }, handleTrade] = useAsyncFn(
+        () => openPerpsOrder(activity.coin, resolvePerpsActivityOrderDirection(activity)),
+        [openPerpsOrder, activity],
+    );
+
     return (
         <div className={cn('mt-2 flex items-center justify-between gap-2')}>
             <ClickableButton
                 className="flex items-center gap-1 rounded-lg !text-[12px] !font-normal !leading-5 !text-commonWarn"
-                onClick={() => router.push(tradePath)}
+                disabled={handleTradeLoading}
+                onClick={handleTrade}
             >
                 <LightningIcon
                     variant="filled"

@@ -191,7 +191,6 @@ export function FireflyWallet() {
     const isWalletDisabledPath =
         pathname.startsWith(PageRoute.Settings) ||
         pathname.startsWith(PageRoute.Messages) ||
-        pathname.startsWith(PageRoute.Chat) ||
         // The GTA 6 campaign page only links out to markets, so it has no use for the wallet.
         pathname === GTA6_EVENT_PATHNAME ||
         // FW-8430: the CS2 Major campaign page hides the wallet as well.
@@ -204,6 +203,13 @@ export function FireflyWallet() {
             updateFireflyWalletIsOpen(false);
         }
     }, [isWalletDisabledPath, isOpen, updateFireflyWalletIsOpen]);
+
+    // The chat page hides the closed wallet like a disabled path, but a perps card there may open
+    // the order form. So the wallet closes on arrival only, not whenever it opens.
+    const isWalletOnDemandPath = pathname.startsWith(PageRoute.Chat);
+    useUpdateEffect(() => {
+        if (isWalletOnDemandPath) updateFireflyWalletIsOpen(false);
+    }, [isWalletOnDemandPath, updateFireflyWalletIsOpen]);
 
     useUpdateEffect(() => {
         if (isOpen) {
@@ -367,7 +373,8 @@ export function FireflyWallet() {
                     'fixed bottom-0 left-1/2 h-0 w-full max-w-[1265px] -translate-x-1/2 duration-100',
                     isOpen ? 'z-50' : 'z-30',
                     {
-                        'pointer-events-none translate-y-full opacity-0': isWalletDisabledPath && !isOpen,
+                        'pointer-events-none translate-y-full opacity-0':
+                            (isWalletDisabledPath || isWalletOnDemandPath) && !isOpen,
                     },
                 )}
             >

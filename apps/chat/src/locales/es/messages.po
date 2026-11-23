@@ -1682,6 +1682,9 @@ msgstr "Subir"
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
 
+msgid "Long"
+msgstr "Long"
+
 msgid "BTC Futures Open Interest"
 msgstr "Interés abierto de futuros de BTC"
 
@@ -1888,6 +1891,9 @@ msgstr "Tareas"
 
 msgid "Next suggestions"
 msgstr "Sugerencias siguientes"
+
+msgid "Short"
+msgstr "Short"
 
 msgid "Final review"
 msgstr "Revisión final"

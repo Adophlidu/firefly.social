@@ -28,6 +28,7 @@ vi.mock('@dimensiondev/perps-react', () => ({
 }));
 vi.mock('#/hooks/perps/usePerpsWalletClient.js', () => ({ usePerpsWalletClient: () => ({ data: {} }) }));
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
+vi.mock('#/components/Perps/PerpsPoweredBy.js', () => ({ PerpsPoweredBy: () => null }));
 vi.mock('#/components/Perps/usePerpsAccountValueStream.js', () => ({ usePerpsAccountValueStream: vi.fn() }));
 vi.mock('#/components/Perps/useUnifiedCrossMargin.js', () => ({ useUnifiedCrossMargin: () => null }));
 vi.mock('#/components/Perps/usePerpsMarketData.js', () => ({
