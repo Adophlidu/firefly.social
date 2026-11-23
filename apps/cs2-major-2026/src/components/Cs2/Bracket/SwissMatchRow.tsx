@@ -29,14 +29,14 @@ function Side({ team, finished, align }: SideProps) {
     return (
         <div
             className={cn(
-                'flex min-w-0 flex-1 items-center gap-1',
+                'flex flex-1 items-center gap-1',
                 align === 'left' ? 'justify-end' : 'flex-row-reverse justify-end',
             )}
         >
             {won ? <WinnerCheck /> : null}
             <span
                 className={cn(
-                    'font-display truncate text-xs font-medium uppercase',
+                    'font-display text-xs font-medium whitespace-nowrap uppercase',
                     team.id === null ? 'text-cs2-faint' : lost ? 'text-[#4b5563]' : 'text-white',
                 )}
             >

@@ -41,7 +41,7 @@ function ShieldTile({ team, className }: { team: BracketTeam | null; className?:
             {team?.logo ? (
                 <TeamLogo teamId={team.id} logo={team.logo} name={team.name} size={20} tone="white" />
             ) : (
-                <TbdLogo size={18} className="bg-white" />
+                <TbdLogo size={18} className="text-white" />
             )}
         </span>
     );
@@ -56,7 +56,7 @@ function TeamRow({ team, placeholder, match }: { team: BracketTeam; placeholder:
             <ShieldTile team={known ? team : null} />
             <span
                 className={cn(
-                    'font-display flex min-w-0 flex-1 items-center truncate px-1.5 text-sm font-bold text-[#2a2a2a] uppercase',
+                    'font-display flex flex-1 items-center px-1.5 text-sm font-bold whitespace-nowrap text-[#2a2a2a] uppercase',
                     lost ? 'bg-[#8c8b88]' : 'bg-[#dcdbd7]',
                 )}
             >
@@ -183,7 +183,7 @@ export const PlayoffsView = memo(function PlayoffsView({ rounds }: { rounds: Pla
                     <div className="relative">
                         <div data-node="champion" className="absolute inset-x-0 top-[139px] flex h-[35px] gap-px">
                             <ShieldTile team={champion ?? null} className="w-[35px]" />
-                            <span className="font-display flex min-w-0 flex-1 items-center truncate bg-[#dcdbd7] px-2 text-base font-bold text-[#111] uppercase">
+                            <span className="font-display flex flex-1 items-center bg-[#dcdbd7] px-2 text-base font-bold whitespace-nowrap text-[#111] uppercase">
                                 {champion?.name ?? t('champions')}
                             </span>
                         </div>

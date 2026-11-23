@@ -82,8 +82,9 @@ export const SwissStageView = memo(function SwissStageView({ stage }: { stage: S
 
     return (
         <div className="cs2-scroll-x overflow-x-auto">
-            <div className="min-w-[1064px]">
-                <div className="mb-8 grid grid-cols-6 gap-4 border-b border-[rgba(30,41,59,0.8)] pb-3">
+            {/* Columns grow to fit full team names; the panel scrolls sideways when they do not fit. */}
+            <div className="w-max min-w-[max(1064px,100%)]">
+                <div className="mb-8 grid grid-cols-[repeat(6,minmax(max-content,1fr))] gap-4 border-b border-[rgba(30,41,59,0.8)] pb-3">
                     {stage.columns.map((_, index) => (
                         <h3
                             key={index}
@@ -93,7 +94,10 @@ export const SwissStageView = memo(function SwissStageView({ stage }: { stage: S
                         </h3>
                     ))}
                 </div>
-                <div ref={panelRef} className="relative grid grid-cols-6 gap-4 bg-[#0e0e0f] px-3 py-2">
+                <div
+                    ref={panelRef}
+                    className="relative grid grid-cols-[repeat(6,minmax(max-content,1fr))] gap-4 bg-[#0e0e0f] px-3 py-2"
+                >
                     <BracketConnectors containerRef={panelRef} edges={SWISS_EDGES} color="#4b5563" />
                     {stage.columns.map((column, index) => (
                         <div key={index} className="relative flex flex-col justify-center gap-4">
