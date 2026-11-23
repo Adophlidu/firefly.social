@@ -1,6 +1,5 @@
 import { Source } from '@dimensiondev/enums';
 
-import { WORLDCUP_2026_GROUP } from '#/constants/channel.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
@@ -42,13 +41,12 @@ export function openCommentCompose({
 /**
  * Open the compose modal pre-filled to publish a Polymarket event Orb (legacy
  * `lpt1/*`) comment, built by `buildOrbComposePayload` (shared with the reply
- * path in `OrbCommentCell` so a root comment and a reply can't drift). Every
- * event publishes into the WorldCup2026 Lens group (unchanged pre-LTP-1
- * behaviour); the World Cup interop tags stay FIFA-only (`fifwc*`).
+ * path in `OrbCommentCell` so a root comment and a reply can't drift). No
+ * channel is passed, so the composer defaults to #Home, which publish drops
+ * (`resolveValidChannel` in postToFireflyLens) into a plain public root post —
+ * the same as perps/token comments; the World Cup interop tags stay FIFA-only
+ * (`fifwc*`).
  */
 export function openOrbCommentCompose({ eventSlug, position }: OpenOrbCommentComposeOptions) {
-    return openCommentCompose({
-        ...buildOrbComposePayload({ eventSlug, position }),
-        channel: WORLDCUP_2026_GROUP,
-    });
+    return openCommentCompose(buildOrbComposePayload({ eventSlug, position }));
 }

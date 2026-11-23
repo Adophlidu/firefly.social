@@ -20,7 +20,7 @@ interface PredictionEventCommentsProps {
  * The Polymarket event Comments tab — the Polymarket flavour of
  * `OrbCommentsSection`: the event-scoped legacy-`lpt1` query, the prediction
  * `PositionBadge` resolved from PredictionContext, and the FIFA-only World Cup
- * channel/interop tags (via `openOrbCommentCompose`).
+ * interop tags (via `openOrbCommentCompose`).
  */
 export const PredictionEventComments = memo<PredictionEventCommentsProps>(function PredictionEventComments({
     eventSlug,
