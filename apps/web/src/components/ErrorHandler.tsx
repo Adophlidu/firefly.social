@@ -1,7 +1,6 @@
 'use client';
 
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { AuthenticationError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
@@ -30,7 +29,6 @@ export function ErrorHandler({ error, reset, className }: ErrorHandlerProps) {
                 )}
             </div>
             <ActionButton className="mt-6 w-auto flex-none whitespace-nowrap" onClick={() => reset()}>
-                <LoadingIcon size="sm" animate={false} className="mr-1 inline-block" />
                 <Trans>Refresh</Trans>
             </ActionButton>
         </div>
