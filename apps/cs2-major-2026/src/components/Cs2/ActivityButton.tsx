@@ -20,7 +20,13 @@ type Variant = 'comingSoon' | 'joinNow' | 'share' | 'ended';
  */
 export const ActivityButton = memo(function ActivityButton() {
     const t = useTranslations('cs2.cta');
-    const { activityStatus, activityStateResolved, joined: hasJoined, isAccountResolving } = useGlobalData();
+    const {
+        activityStatus,
+        activityStatusLoading,
+        activityStateResolved,
+        joined: hasJoined,
+        isAccountResolving,
+    } = useGlobalData();
     const join = useJoinActivity();
     const [, login] = useLogin();
     const { data: token } = useLoginState();
@@ -65,6 +71,15 @@ export const ActivityButton = memo(function ActivityButton() {
             }
         }
     }, [variant, token, login, join, t]);
+
+    if (activityStatusLoading) {
+        return (
+            <div
+                aria-hidden
+                className="inline-flex min-h-[60px] min-w-[200px] animate-pulse bg-white/10 px-10 py-4 align-top"
+            />
+        );
+    }
 
     return (
         <button

@@ -48,6 +48,8 @@ export function GlobalDataProvider({ children }: PropsWithChildren) {
     // Ticks every second so a live phase flips to ended right at activityEnd.
     const now = useNow();
     const activityStatus = state ? resolveActivityStatus(state, now) : CS2_FALLBACK_ACTIVITY_STATUS;
+    // No state yet: the fallback status would flash "Coming Soon" before the real phase.
+    const activityStatusLoading = !state && !stateQuery.isError;
     const activityStateResolved = stateQuery.isFetched && !stateQuery.isPlaceholderData;
 
     const isAccountResolving =
@@ -57,12 +59,13 @@ export function GlobalDataProvider({ children }: PropsWithChildren) {
         () => ({
             activityStatus,
             activityEndsAt: state?.activityEnd ?? null,
+            activityStatusLoading,
             activityStateResolved,
             joined: !!state?.joined,
             polymarketAddress: accountQuery.data?.proxyAddress ?? null,
             isAccountResolving,
         }),
-        [state, activityStatus, activityStateResolved, accountQuery.data, isAccountResolving],
+        [state, activityStatus, activityStatusLoading, activityStateResolved, accountQuery.data, isAccountResolving],
     );
 
     return <GlobalDataContext.Provider value={value}>{children}</GlobalDataContext.Provider>;
