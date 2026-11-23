@@ -894,3 +894,53 @@ describe('autoCreateLensAccount authority ownership', () => {
         expect(mocks.populateFireflyLensAccount).not.toHaveBeenCalled();
     });
 });
+
+describe('addAccount rollback when the Firefly session fails to resume', () => {
+    function setup(twitterAccounts: Account[]) {
+        const emptyState = createState(createFarcasterAccount('empty'));
+        emptyState.clear();
+        const fireflyState = createState(createAccount('unused'));
+        fireflyState.clear();
+        const twitterState = createState(createTwitterAccount('unused'));
+        twitterState.clear();
+        for (const account of twitterAccounts) twitterState.addAccount(account, true);
+        const states = new Map<Source, ProfileState>([
+            [Source.Firefly, fireflyState],
+            [Source.Twitter, twitterState],
+        ]);
+        mocks.getProfileState.mockImplementation((source: Source) => states.get(source) ?? emptyState);
+        mocks.fireflySessionHolder.session = null;
+        mocks.getAllConnections.mockRejectedValue(new Error('upstream failed'));
+        return { twitterState };
+    }
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+    });
+
+    test('drops the just-added X account instead of leaving a half-login', async () => {
+        const { twitterState } = setup([]);
+        const accountX = {
+            ...createTwitterAccount('twitter-x'),
+            fireflySession: createSession('firefly-x'),
+        } as Account;
+
+        await expect(addAccount(accountX, { skipSyncAccounts: true })).rejects.toThrow('upstream failed');
+
+        expect(twitterState.accounts).toEqual([]);
+        expect(twitterState.currentProfile).toBeNull();
+        expect(mocks.twitterSessionHolder.clearSession).toHaveBeenCalled();
+    });
+
+    test('keeps an X account that was already stored before the login', async () => {
+        const accountX = {
+            ...createTwitterAccount('twitter-x'),
+            fireflySession: createSession('firefly-x'),
+        } as Account;
+        const { twitterState } = setup([accountX]);
+
+        await expect(addAccount(accountX, { skipSyncAccounts: true })).rejects.toThrow('upstream failed');
+
+        expect(twitterState.accounts.map((x) => x.profile.profileId)).toEqual(['twitter-x']);
+    });
+});

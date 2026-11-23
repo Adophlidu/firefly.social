@@ -12,6 +12,7 @@ import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { addAccount } from '#/services/account.js';
 import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 /**
  * The first X API call after the cookie-setting login. A stale session stalls here,
@@ -43,7 +44,10 @@ export async function addTwitterAccount(
 ) {
     signal?.throwIfAborted();
     const session = TwitterSession.from(profile.profileId, sessionPayload);
-    const fireflySession = isNew ? await bindOrRestoreFireflySession(session, signal) : undefined;
+    // A returning X login without a Firefly session is a half-login left by a failed
+    // bind; restore Firefly now instead of keeping an X-only state.
+    const needsFirefly = isNew || !useFireflyProfileStore.getState().currentProfileSession;
+    const fireflySession = needsFirefly ? await bindOrRestoreFireflySession(session, signal) : undefined;
     signal?.throwIfAborted();
 
     await addAccount(
@@ -53,10 +57,10 @@ export async function addTwitterAccount(
             fireflySession,
         },
         {
-            skipBelongsToCheck: !isNew,
-            skipResumeFireflyAccounts: !isNew,
-            skipResumeFireflySession: !isNew,
-            skipSyncAccounts: !isNew,
+            skipBelongsToCheck: !needsFirefly,
+            skipResumeFireflyAccounts: !needsFirefly,
+            skipResumeFireflySession: !needsFirefly,
+            skipSyncAccounts: !needsFirefly,
             signal,
         },
     );

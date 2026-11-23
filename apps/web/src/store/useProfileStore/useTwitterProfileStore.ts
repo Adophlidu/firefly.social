@@ -31,6 +31,7 @@ import { forceTwitterSignOut } from '#/providers/twitter/forceSignOut.js';
 import { TwitterSession } from '#/providers/twitter/Session.js';
 import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
 import { createProfileState, customSelectors } from '#/store/useProfileStore/createProfileState.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 interface TwitterNextSession {
     expires: string;
@@ -117,12 +118,33 @@ const state = createProfileState(
                 });
             } catch (error) {
                 if (error instanceof TwitterAuthTransitionSupersededError) return;
-                if (error instanceof FetchError) return;
+
+                // X without a Firefly session is a dead end (Firefly APIs 401, no logout
+                // entry), so drop it and land signed out rather than half-logged-in.
+                const dropHalfLogin = () => {
+                    if (useFireflyProfileStore.getState().currentProfileSession) return;
+                    state.clear();
+                    twitterSessionHolder.clearSession();
+                    void runInSafeAsync(() => forceTwitterSignOut(), {
+                        onError: (error) =>
+                            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                                handler: 'useTwitterProfileStore',
+                                op: 'signOutHalfLogin',
+                            }),
+                    });
+                };
+
+                if (error instanceof FetchError) {
+                    dropHalfLogin();
+                    return;
+                }
                 if (error instanceof ForbiddenError) {
+                    dropHalfLogin();
                     enqueueForbiddenMessage();
                     return;
                 }
                 if (error instanceof FireflyAlreadyBoundError) {
+                    dropHalfLogin();
                     enqueueWarningMessage(
                         t`The account you are trying to log in with is already linked to a different Firefly account.`,
                     );

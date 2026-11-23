@@ -7,6 +7,7 @@ import type { ThirdPartySource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
+import { LogOutIcon } from '@dimensiondev/icons/LogOutIcon';
 import { ScanIcon } from '@dimensiondev/icons/ScanIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
@@ -18,12 +19,15 @@ import { useMemo, useState } from 'react';
 import urlcat from 'urlcat';
 
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
+import { closeLoginModal } from '#/controllers/openLoginModal.js';
+import { openLogoutModal } from '#/controllers/openLogoutModal.js';
 import { openSignInWithFireflyAppModal } from '#/controllers/openSignInWithFireflyAppModal.js';
 import { formatAccountFromConnections } from '#/helpers/formatAccountFromConnections.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { resolveSource } from '#/helpers/resolveSource.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useAllConnectionsFormattedWithProfiles } from '#/hooks/useAllConnectionsFormattedWithProfiles.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useProfileStoreAll } from '#/hooks/useProfileStore.js';
 import { CurrentProfilesCard } from '#/modals/LoginModal/CurrentProfilesCard.js';
@@ -33,6 +37,7 @@ import type { LoginModalOpenProps } from '#/modals/LoginModal/refs.js';
 import { formatThirdPartyProfileName } from '#/providers/lens/formatThirdPartyProfileName.js';
 import { captureMobileQrLoginClickEvent } from '#/providers/telemetry/captureSyncTokenEvent.js';
 import { startThirdPartyAuth } from '#/services/startThirdPartyAuth.js';
+import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 
 function FireflyAccountLoadingSkeleton() {
     return (
@@ -71,6 +76,22 @@ function FireflyLoginButton() {
     );
 }
 
+// Accounts left without a Firefly session have no Firefly card, so they need their own way out.
+function LogoutWithoutFireflyButton() {
+    return (
+        <ClickableButton
+            className="mt-2 flex h-10 w-full items-center gap-2 rounded-lg border border-secondaryLine px-2 text-sm font-bold text-danger"
+            onClick={() => {
+                closeLoginModal();
+                openLogoutModal();
+            }}
+        >
+            <LogOutIcon width={18} height={18} />
+            <Trans>Log out</Trans>
+        </ClickableButton>
+    );
+}
+
 export function MainView() {
     const router = useRouter();
     const { history } = router;
@@ -78,6 +99,9 @@ export function MainView() {
     const [isOpenFireflyAccountMenu, setIsOpenFireflyAccountMenu] = useState(false);
 
     const isLogin = useIsLoginFirefly();
+    const isLoginSocial = useIsLogin();
+    const thirdPartyAccounts = useThirdPartyProfileStore.use.accounts();
+    const hasAccountWithoutFirefly = !isLogin && (isLoginSocial || thirdPartyAccounts.length > 0);
     const profileStore = useProfileStoreAll();
     const { data: allConnections, connectionLoading, connections } = useAllConnectionsFormattedWithProfiles();
 
@@ -143,7 +167,10 @@ export function MainView() {
                                 />
                             )
                         ) : (
-                            <FireflyLoginButton />
+                            <>
+                                <FireflyLoginButton />
+                                {hasAccountWithoutFirefly ? <LogoutWithoutFireflyButton /> : null}
+                            </>
                         )}
                         <div className="my-2 text-left text-medium font-medium leading-[15px]">
                             <Trans>Social accounts</Trans>

@@ -620,6 +620,32 @@ export interface AccountOptions {
     signal?: AbortSignal;
 }
 
+/** Local-only undo of a social account added by a login whose Firefly session
+ * failed to resume: no remote revoke or metrics cleanup, the user may just retry. */
+async function rollbackAddedSocialAccount(account: Account, previousCurrent: Profile | null) {
+    const source = account.profile.profileSource;
+    const state = getProfileState(source);
+    const added = state.accounts.find((x) => isSameAccount(x, account));
+    if (!added) return;
+
+    invalidateProfileTransitions(source);
+    const restore =
+        isSameProfile(state.currentProfile, account.profile) && previousCurrent
+            ? state.accounts.find((x) => !isSameAccount(x, account) && isSameProfile(x.profile, previousCurrent))
+            : undefined;
+    state.removeAccount(added);
+    if (restore) {
+        await switchAccount(restore, { bindLensManager: false });
+    } else if (!getProfileState(source).currentProfile) {
+        if (source === Source.Twitter) twitterSessionHolder.clearSession();
+        else resolveSessionHolderFromProfileSource(source).removeSession();
+    }
+
+    if (NEXT_AUTH_SOURCES.some((x) => x === source) && !getProfileState(source).currentProfile) {
+        await runTwitterAuthCleanup(() => signOut({ redirect: false }));
+    }
+}
+
 export async function addAccount(account: Account, options?: AccountOptions) {
     const {
         setAsCurrent = true,
@@ -635,6 +661,10 @@ export async function addAccount(account: Account, options?: AccountOptions) {
     throwIfAborted(signal);
 
     const { state, sessionHolder } = getContext(account.profile.profileSource);
+    const overwriteGeneration = accountOverwriteGeneration;
+    const previousCurrent = state.currentProfile;
+    const wasStored = state.accounts.some((x) => isSameAccount(x, account));
+    let addedToStore = false;
 
     const fireflySession = getFireflySession(account);
     const currentFireflySession = getProfileState(Source.Firefly).currentProfileSession as FireflySession | null;
@@ -696,6 +726,7 @@ export async function addAccount(account: Account, options?: AccountOptions) {
     // add account to store cause it's from the same firefly session
     if (belongsTo && account.session.type !== SessionType.Firefly) {
         throwIfAborted(signal);
+        addedToStore = !wasStored;
         const requiresIsolatedTransition =
             setAsCurrentProfile &&
             (account.profile.profileSource === Source.Farcaster ||
@@ -724,6 +755,19 @@ export async function addAccount(account: Account, options?: AccountOptions) {
             logger.warn('[addAccount] resume firefly session');
             await resumeFireflySession(account, signal, replacementId);
             throwIfAborted(signal);
+        } catch (error) {
+            // Keeping the social account without its Firefly session leaves a half-login
+            // (no Firefly APIs, no logout entry), so undo it unless a logout already ran.
+            if (addedToStore && overwriteGeneration === accountOverwriteGeneration) {
+                await runInSafeAsync(() => rollbackAddedSocialAccount(account, previousCurrent), {
+                    onError: (rollbackError) =>
+                        captureException(ExceptionId.RUNTIME_ERROR, rollbackError, {
+                            handler: 'account',
+                            op: 'rollbackAddedSocialAccount',
+                        }),
+                });
+            }
+            throw error;
         } finally {
             finishFireflySessionReplacement(replacementId);
         }
