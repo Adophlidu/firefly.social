@@ -39,6 +39,7 @@ import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation
 import { PerpsOrderBook } from '#/components/Perps/PerpsOrderBook.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsRollingNumber } from '#/components/Perps/PerpsRollingNumber.js';
+import { perpsTradeParser } from '#/components/Perps/perpsTradeParam.js';
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
 import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
 import { usePerpsMutationSubscriber } from '#/components/Perps/usePerpsMutationSubscriber.js';
@@ -46,6 +47,7 @@ import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { openLoginModal } from '#/controllers/openLoginModal.js';
 import { perpsToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useMobileBottomBarInset } from '#/hooks/useMobileBottomBarInset.js';
 import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
 import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';
@@ -207,6 +209,8 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     const accountAddress = privyEvmAddress as PerpsAddress | undefined;
     const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
     const [accountTab, setAccountTab] = useQueryState('accountTab', perpsAccountTabParser);
+    const [tradeSide, setTradeSide] = useQueryState('trade', perpsTradeParser);
+    const isLogin = useIsLoginFirefly();
     const [selectedFavorite, setSelectedFavorite] = useState(false);
     const tradeBarRef = useRef<HTMLDivElement>(null);
     useMobileBottomBarInset(tradeBarRef);
@@ -384,6 +388,18 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
             }),
         [handleWalletIntent, selectedCoin, selectedFavorite],
     );
+
+    // A shared ?trade=long|short link opens the order form on that side. A signed-out visitor
+    // sees the market first; the form opens once they have signed in. The param is consumed
+    // once, so a reload or a market switch does not reopen the form.
+    const consumedTradeSideRef = useRef(false);
+    useEffect(() => {
+        if (!tradeSide || !isLogin || consumedTradeSideRef.current) return;
+        consumedTradeSideRef.current = true;
+        void setTradeSide(null);
+        if (tradeSide === 'long') buyIntent();
+        else sellIntent();
+    }, [buyIntent, isLogin, sellIntent, setTradeSide, tradeSide]);
     const handleOrderBookPriceSelect = useCallback(
         (limitPrice: string, side: 'ask' | 'bid') =>
             void handleWalletIntent(

@@ -2211,6 +2211,9 @@ msgstr "Following"
 msgid "bets-trades-global"
 msgstr "Global"
 
+msgid "Just went short ${coinName} on Firefly."
+msgstr "Just went short ${coinName} on Firefly."
+
 msgid "Add another post..."
 msgstr "Add another post..."
 
@@ -2811,6 +2814,9 @@ msgstr "Cancel"
 msgid "Live"
 msgstr "Live"
 
+msgid "You are short {coinName}. Share this trade?"
+msgstr "You are short {coinName}. Share this trade?"
+
 msgid "Redeem a code to add more AI usage."
 msgstr "Redeem a code to add more AI usage."
 
@@ -2819,6 +2825,9 @@ msgstr "Net assets"
 
 msgid "Send on schedule"
 msgstr "Send on schedule"
+
+msgid "Just went long ${coinName} on Firefly."
+msgstr "Just went long ${coinName} on Firefly."
 
 msgid "Failed to upload. Video is not supported yet."
 msgstr "Failed to upload. Video is not supported yet."
@@ -6165,6 +6174,9 @@ msgstr "NEW"
 #. placeholder {0}: resolveSourceName(Source.Lens)
 msgid "Your {0} account is now connected."
 msgstr "Your {0} account is now connected."
+
+msgid "You are long {coinName}. Share this trade?"
+msgstr "You are long {coinName}. Share this trade?"
 
 msgid "Media error. Attempting recovery..."
 msgstr "Media error. Attempting recovery..."

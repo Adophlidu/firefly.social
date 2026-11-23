@@ -2201,6 +2201,9 @@ msgstr "フォロー中"
 msgid "bets-trades-global"
 msgstr "グローバル"
 
+msgid "Just went short ${coinName} on Firefly."
+msgstr "Firefly で ${coinName} をショートしました。"
+
 msgid "Add another post..."
 msgstr "別の投稿を追加..."
 
@@ -2799,6 +2802,9 @@ msgstr "キャンセル"
 msgid "Live"
 msgstr "ライブ"
 
+msgid "You are short {coinName}. Share this trade?"
+msgstr "{coinName} をショート中です。この取引を共有しますか？"
+
 msgid "Redeem a code to add more AI usage."
 msgstr "コードを引き換えて AI の使用量を追加します。"
 
@@ -2807,6 +2813,9 @@ msgstr "純資産"
 
 msgid "Send on schedule"
 msgstr "予約送信"
+
+msgid "Just went long ${coinName} on Firefly."
+msgstr "Firefly で ${coinName} をロングしました。"
 
 msgid "Failed to upload. Video is not supported yet."
 msgstr "アップロードに失敗しました。動画はまだサポートされていません。"
@@ -6130,6 +6139,9 @@ msgstr "新着"
 #. placeholder {0}: resolveSourceName(Source.Lens)
 msgid "Your {0} account is now connected."
 msgstr "あなたの {0} アカウントが接続されました。"
+
+msgid "You are long {coinName}. Share this trade?"
+msgstr "{coinName} をロング中です。この取引を共有しますか？"
 
 msgid "Media error. Attempting recovery..."
 msgstr "メディアエラー。復旧を試みています..."

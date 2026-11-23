@@ -57,6 +57,11 @@ describe('perpetual acknowledgement notification correlation', () => {
         expect(decodePerpsMutationSettled({ ...payload, silent: 'yes' }).ok).toBe(false);
     });
 
+    it('accepts a boolean opensPosition flag only', () => {
+        expect(decodePerpsMutationSettled({ ...payload, opensPosition: true }).ok).toBe(true);
+        expect(decodePerpsMutationSettled({ ...payload, opensPosition: 'yes' }).ok).toBe(false);
+    });
+
     it('accepts child cancellation IDs and rejects invalid or non-cancellation families', () => {
         const order = { orderId: 12, status: 'canceled', childOrderIds: [13, 14] };
         expect(decodePerpsMutationSettled({ ...payload, orderNotifications: [order] }).ok).toBe(true);

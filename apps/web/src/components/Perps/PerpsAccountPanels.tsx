@@ -59,6 +59,7 @@ import {
     formatPerpsMarginUsd,
     formatPerpsPnlUsd,
 } from '#/components/Perps/perpsNumberPresentation.js';
+import { PerpsPositionShareButton } from '#/components/Perps/PerpsPositionShareButton.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
@@ -366,6 +367,7 @@ const MobileAccountCard = memo(function MobileAccountCard({
 });
 
 const MobilePositionCards = memo(function MobilePositionCards({
+    address,
     positions,
     orders,
     markPriceByCoin,
@@ -374,6 +376,7 @@ const MobilePositionCards = memo(function MobilePositionCards({
     onTabChange,
     onSelectMarket,
 }: {
+    address: string;
     positions: PerpsAccountData['assetPositions'];
     orders: PerpsOpenOrdersData;
     markPriceByCoin: ReadonlyMap<string, string>;
@@ -446,8 +449,19 @@ const MobilePositionCards = memo(function MobilePositionCards({
                         primary={
                             <div className={pnl.isNegative() ? 'text-fail' : 'text-success'}>
                                 <span className="block text-sm font-bold leading-5">{formatPerpsPnl(pnl)}</span>
-                                <span className="block text-xs leading-4">
+                                <span className="flex items-center justify-end gap-1 text-xs leading-4">
                                     {formatPositionReturnOnEquity(position.returnOnEquity)}
+                                    <PerpsPositionShareButton
+                                        className="-my-1.5"
+                                        position={position}
+                                        markPrice={getPositionMarkPrice(
+                                            markPriceByCoin.get(position.coin),
+                                            position.positionValue,
+                                            position.szi,
+                                        )}
+                                        szDecimals={szDecimals}
+                                        address={address}
+                                    />
                                 </span>
                             </div>
                         }
@@ -1352,6 +1366,7 @@ function AuthenticatedPanels({
                 positions.length ? (
                     <>
                         <MobilePositionCards
+                            address={address}
                             positions={positions}
                             orders={orders}
                             markPriceByCoin={markPriceByCoin}
@@ -1509,8 +1524,19 @@ function AuthenticatedPanels({
                                                     >
                                                         {formattedPnl.display}
                                                     </span>
-                                                    <span className="mt-1 block">
+                                                    <span className="mt-1 flex items-center gap-1">
                                                         {formatPositionReturnOnEquity(position.returnOnEquity)}
+                                                        <PerpsPositionShareButton
+                                                            className="-my-1.5"
+                                                            position={position}
+                                                            markPrice={getPositionMarkPrice(
+                                                                markPriceByCoin.get(position.coin),
+                                                                position.positionValue,
+                                                                position.szi,
+                                                            )}
+                                                            szDecimals={szDecimals}
+                                                            address={address}
+                                                        />
                                                     </span>
                                                 </td>
                                                 <td>

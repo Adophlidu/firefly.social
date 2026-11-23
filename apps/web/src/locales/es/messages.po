@@ -2212,6 +2212,9 @@ msgstr "Siguiendo"
 msgid "bets-trades-global"
 msgstr "Global"
 
+msgid "Just went short ${coinName} on Firefly."
+msgstr "Acabo de ponerme en corto en ${coinName} en Firefly."
+
 msgid "Add another post..."
 msgstr "Añadir otra publicación..."
 
@@ -2812,6 +2815,9 @@ msgstr "Cancelar"
 msgid "Live"
 msgstr "En vivo"
 
+msgid "You are short {coinName}. Share this trade?"
+msgstr "Estás en corto en {coinName}. ¿Compartir esta operación?"
+
 msgid "Redeem a code to add more AI usage."
 msgstr "Canjea un código para añadir más uso de IA."
 
@@ -2820,6 +2826,9 @@ msgstr "Activos netos"
 
 msgid "Send on schedule"
 msgstr "Enviar según lo programado"
+
+msgid "Just went long ${coinName} on Firefly."
+msgstr "Acabo de ponerme en largo en ${coinName} en Firefly."
 
 msgid "Failed to upload. Video is not supported yet."
 msgstr "No se pudo cargar. El video aún no es compatible."
@@ -6166,6 +6175,9 @@ msgstr "NUEVO"
 #. placeholder {0}: resolveSourceName(Source.Lens)
 msgid "Your {0} account is now connected."
 msgstr "Tu cuenta de {0} ahora está conectada."
+
+msgid "You are long {coinName}. Share this trade?"
+msgstr "Estás en largo en {coinName}. ¿Compartir esta operación?"
 
 msgid "Media error. Attempting recovery..."
 msgstr "Error de contenido multimedia. Intentando recuperar..."

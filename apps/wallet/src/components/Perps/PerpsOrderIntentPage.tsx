@@ -541,6 +541,9 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 orderOutcome,
                 // Attached TP/SL orders have their own later execution notifications.
                 orderNotifications,
+                // The host offers to share a trade that opened or grew a position, not one that cut it.
+                opensPosition:
+                    !reduceOnly && (!position || new BigNumber(position.szi).gt(0) === (direction === 'buy')),
             });
             const didCloseWallet = await closeFireflyWallet();
             if (!didCloseWallet) enqueueSuccessMessage(<Trans>Order submitted.</Trans>);

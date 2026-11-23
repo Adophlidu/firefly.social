@@ -74,6 +74,8 @@ export interface PerpsMutationSettled {
     silent?: boolean;
     requestId?: string;
     failedCount?: number;
+    /** A filled place-order that opened or added to a position, rather than reducing one. */
+    opensPosition?: boolean;
 }
 
 export interface PerpsFavoriteChanged {
@@ -232,6 +234,7 @@ export function decodePerpsMutationSettled(value: unknown): PerpsDecodeResult<Pe
         (candidate.keepWalletOpen !== undefined && typeof candidate.keepWalletOpen !== 'boolean') ||
         (candidate.silent !== undefined && typeof candidate.silent !== 'boolean') ||
         (candidate.requestId !== undefined && typeof candidate.requestId !== 'string') ||
+        (candidate.opensPosition !== undefined && typeof candidate.opensPosition !== 'boolean') ||
         (candidate.failedCount !== undefined &&
             (!Number.isSafeInteger(candidate.failedCount) || candidate.failedCount < 0)) ||
         (candidate.orderNotifications !== undefined &&

@@ -102,7 +102,7 @@ const EMOJI_BASELINE_NUDGE = 0.05;
 
 // @napi-rs/image 1.7.0 `fromSvg` allocates a 2x canvas but draws the SVG at 1x into its top-left
 // corner, so crop back to the SVG's own size (tests/app/api/polymarket/share-image asserts this).
-function rasterizeSvg(svg: string, width: number, height: number): Promise<Buffer> {
+export function rasterizeSvg(svg: string, width: number, height: number): Promise<Buffer> {
     return Transformer.fromSvg(svg).crop(0, 0, width, height).png();
 }
 
@@ -117,7 +117,7 @@ function fitEmojiToText(png: Buffer): Promise<Buffer> {
  * Builds satori's `graphemeImages` map (emoji grapheme → PNG data URI) for every emoji in `content`.
  * Best-effort: a failed emoji is dropped (falls back to the font → tofu box).
  */
-async function loadEmojiGraphemeImages(content: string): Promise<Record<string, string>> {
+export async function loadEmojiGraphemeImages(content: string): Promise<Record<string, string>> {
     const emojis = parseTwemoji(content).filter((token) => token.type === 'emoji' && token.url);
     const entries = await Promise.all(
         emojis.map(async (emoji): Promise<[string, string] | null> => {

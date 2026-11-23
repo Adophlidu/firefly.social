@@ -2201,6 +2201,9 @@ msgstr "追蹤中"
 msgid "bets-trades-global"
 msgstr "全球"
 
+msgid "Just went short ${coinName} on Firefly."
+msgstr "剛在 Firefly 做空了 ${coinName}。"
+
 msgid "Add another post..."
 msgstr "新增其他貼文..."
 
@@ -2799,6 +2802,9 @@ msgstr "取消"
 msgid "Live"
 msgstr "進行中"
 
+msgid "You are short {coinName}. Share this trade?"
+msgstr "你已做空 {coinName}。分享這筆交易？"
+
 msgid "Redeem a code to add more AI usage."
 msgstr "使用兌換碼增加 AI 用量。"
 
@@ -2807,6 +2813,9 @@ msgstr "淨資產"
 
 msgid "Send on schedule"
 msgstr "按計劃發布"
+
+msgid "Just went long ${coinName} on Firefly."
+msgstr "剛在 Firefly 做多了 ${coinName}。"
 
 msgid "Failed to upload. Video is not supported yet."
 msgstr "上傳失敗：尚未支援影片格式。"
@@ -6130,6 +6139,9 @@ msgstr "新增"
 #. placeholder {0}: resolveSourceName(Source.Lens)
 msgid "Your {0} account is now connected."
 msgstr "您的 {0} 帳號已連接。"
+
+msgid "You are long {coinName}. Share this trade?"
+msgstr "你已做多 {coinName}。分享這筆交易？"
 
 msgid "Media error. Attempting recovery..."
 msgstr "媒體出錯，正在嘗試復原…"

@@ -44,6 +44,7 @@ export function publishPerpsMutation(
         silent?: boolean;
         requestId?: string;
         failedCount?: number;
+        opensPosition?: boolean;
     } = {},
 ) {
     return iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NOTIFY, {

@@ -2201,6 +2201,9 @@ msgstr "팔로잉"
 msgid "bets-trades-global"
 msgstr "전체"
 
+msgid "Just went short ${coinName} on Firefly."
+msgstr "Firefly에서 ${coinName} 숏 포지션을 열었습니다."
+
 msgid "Add another post..."
 msgstr "게시물 추가..."
 
@@ -2799,6 +2802,9 @@ msgstr "취소"
 msgid "Live"
 msgstr "라이브"
 
+msgid "You are short {coinName}. Share this trade?"
+msgstr "{coinName} 숏 포지션을 열었습니다. 이 거래를 공유할까요?"
+
 msgid "Redeem a code to add more AI usage."
 msgstr "코드를 사용해 AI 사용량을 늘리세요."
 
@@ -2807,6 +2813,9 @@ msgstr "순자산"
 
 msgid "Send on schedule"
 msgstr "예약 발송"
+
+msgid "Just went long ${coinName} on Firefly."
+msgstr "Firefly에서 ${coinName} 롱 포지션을 열었습니다."
 
 msgid "Failed to upload. Video is not supported yet."
 msgstr "업로드에 실패했습니다. 아직 동영상을 지원하지 않습니다."
@@ -6130,6 +6139,9 @@ msgstr "NEW"
 #. placeholder {0}: resolveSourceName(Source.Lens)
 msgid "Your {0} account is now connected."
 msgstr "{0} 계정이 연결되었습니다."
+
+msgid "You are long {coinName}. Share this trade?"
+msgstr "{coinName} 롱 포지션을 열었습니다. 이 거래를 공유할까요?"
 
 msgid "Media error. Attempting recovery..."
 msgstr "미디어 오류. 복구를 시도하는 중..."
