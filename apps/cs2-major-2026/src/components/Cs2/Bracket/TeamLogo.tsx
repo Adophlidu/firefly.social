@@ -134,7 +134,7 @@ export function TeamLogo({ teamId, logo, name, size = 20, tone = 'red', classNam
                 className={cn('inline-flex shrink-0 items-center justify-center', className)}
                 style={{ width: Math.round(size * SLOT_WIDTH_RATIO), height: size }}
             >
-                <TbdLogo size={size} className="text-[#3a3b3a]" />
+                <TbdLogo size={size} className="text-cs2-faint" />
             </span>
         );
     }
