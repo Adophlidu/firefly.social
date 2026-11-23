@@ -236,6 +236,9 @@ msgstr "<0>{position}</0> {coin} worth {notional} at {price}"
 msgid "Please switch the wallet you want to connect"
 msgstr "Please switch the wallet you want to connect"
 
+msgid "ROI"
+msgstr "ROI"
+
 msgid "Be the first one to comment!"
 msgstr "Be the first one to comment!"
 
@@ -263,6 +266,10 @@ msgstr "{displayName} authorization failed."
 
 msgid "Hong Kong Spot ETH ETF Flows"
 msgstr "Hong Kong Spot ETH ETF Flows"
+
+#. placeholder {0}: formatPerpsFunding(market.fundingRate)
+msgid "Funding {0}"
+msgstr "Funding {0}"
 
 msgid "Making 1 Etherscan request"
 msgstr "Making 1 Etherscan request"
@@ -295,6 +302,9 @@ msgstr "Report @{0}"
 
 msgid "Muted"
 msgstr "Muted"
+
+msgid "Trades in the last hour compared with the hourly average of the past day"
+msgstr "Trades in the last hour compared with the hourly average of the past day"
 
 msgid "No bids"
 msgstr "No bids"
@@ -419,6 +429,9 @@ msgstr "Your Lens login token has expired. Please sign in again."
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} members"
 msgstr "{0} members"
+
+msgid "{surge}× trades"
+msgstr "{surge}× trades"
 
 msgid "Blackmail activities found."
 msgstr "Blackmail activities found."
@@ -570,6 +583,9 @@ msgstr "Your recovery phrase is like a password, keep it secret."
 
 msgid "X login expired"
 msgstr "X login expired"
+
+msgid "Realized PnL"
+msgstr "Realized PnL"
 
 msgid "Failed to load your account. Please try again."
 msgstr "Failed to load your account. Please try again."
@@ -900,6 +916,9 @@ msgstr "Sign a message"
 
 msgid "The token can be bought."
 msgstr "The token can be bought."
+
+msgid "Hyperliquid data is unavailable right now."
+msgstr "Hyperliquid data is unavailable right now."
 
 msgid "Failed to like swap."
 msgstr "Failed to like swap."
@@ -1373,6 +1392,10 @@ msgstr "Under"
 msgid "×{0} shares"
 msgstr "×{0} shares"
 
+#. placeholder {0}: dateFormatter.format(since)
+msgid "Based on the {fills} most recent fills since {0}. Leverage is that of the open positions."
+msgstr "Based on the {fills} most recent fills since {0}. Leverage is that of the open positions."
+
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC Long/Short Ratio (4h)"
 
@@ -1714,6 +1737,9 @@ msgstr "No chats match your search."
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "Approve {who} to spend {formatted} {0}"
 
+msgid "{closedTrades} closed trades"
+msgstr "{closedTrades} closed trades"
+
 #. placeholder {0}: formatTokenUSD(rewardAmount)
 msgid "You have <0>{0}</0> rewards sent to your Tokens Account."
 msgstr "You have <0>{0}</0> rewards sent to your Tokens Account."
@@ -1974,6 +2000,9 @@ msgstr "Failed to unfollow @{0} on {sourceName}."
 
 msgid "Extreme greed"
 msgstr "Extreme greed"
+
+msgid "Hot markets"
+msgstr "Hot markets"
 
 msgid "Connect {label}"
 msgstr "Connect {label}"
@@ -2529,6 +2558,9 @@ msgstr "Community"
 msgid "Holders"
 msgstr "Holders"
 
+msgid "30d"
+msgstr "30d"
+
 msgid "Failed to like trade."
 msgstr "Failed to like trade."
 
@@ -2773,6 +2805,9 @@ msgstr "Only club members can reply to this post."
 
 msgid "+{remainingCount} others"
 msgstr "+{remainingCount} others"
+
+msgid "Open positions"
+msgstr "Open positions"
 
 msgid "There is no data available for display."
 msgstr "There is no data available for display."
@@ -4146,6 +4181,9 @@ msgstr[1] "# shares"
 msgid "Claimed"
 msgstr "Claimed"
 
+msgid "Hourly funding rate"
+msgstr "Hourly funding rate"
+
 msgid "No phishing activities found."
 msgstr "No phishing activities found."
 
@@ -4405,6 +4443,9 @@ msgstr "Order canceled"
 msgid "Show {hiddenCount} more"
 msgstr "Show {hiddenCount} more"
 
+msgid "24h volume"
+msgstr "24h volume"
+
 msgid "Shown after {command} as a hint, such as [token] [days]."
 msgstr "Shown after {command} as a hint, such as [token] [days]."
 
@@ -4564,6 +4605,9 @@ msgstr "Unsaved draft found"
 msgid "All posts from @{0} will be hidden from you"
 msgstr "All posts from @{0} will be hidden from you"
 
+msgid "Hot"
+msgstr "Hot"
+
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "No Farcaster account? <0>Sign up</0> on Firefly"
 
@@ -4627,6 +4671,9 @@ msgstr "Sorry, the provider you entered is invalid"
 
 msgid "Your vote is in!"
 msgstr "Your vote is in!"
+
+msgid "Top Traders"
+msgstr "Top Traders"
 
 msgid "Send"
 msgstr "Send"
@@ -4703,6 +4750,9 @@ msgstr "Trading History"
 
 msgid "Loading account data…"
 msgstr "Loading account data…"
+
+msgid "Long / Short"
+msgstr "Long / Short"
 
 msgid "30D"
 msgstr "30D"
@@ -6438,6 +6488,9 @@ msgstr "All chains"
 msgid "Your email is now connected."
 msgstr "Your email is now connected."
 
+msgid "No Hyperliquid activity"
+msgstr "No Hyperliquid activity"
+
 msgid "Bookmark"
 msgstr "Bookmark"
 
@@ -6641,6 +6694,9 @@ msgstr "Loading 1 skill"
 
 msgid "Completed"
 msgstr "Completed"
+
+msgid "Accounts over $100K"
+msgstr "Accounts over $100K"
 
 msgid "Work"
 msgstr "Work"
@@ -6985,6 +7041,9 @@ msgstr "Failed to read avatar file, please try again."
 msgid "My Accounts"
 msgstr "My Accounts"
 
+msgid "Recent trades"
+msgstr "Recent trades"
+
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -6996,6 +7055,9 @@ msgstr "We do not recommend ever sharing it with any app or person."
 
 msgid "Assess the claims and risks"
 msgstr "Assess the claims and risks"
+
+msgid "Data from Hyperliquid."
+msgstr "Data from Hyperliquid."
 
 msgid "Bookmarked Token"
 msgstr "Bookmarked Token"
@@ -7216,6 +7278,10 @@ msgstr "Cryptocurrency mixer."
 
 msgid "Market categories"
 msgstr "Market categories"
+
+#. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+msgid "Vol {0}"
+msgstr "Vol {0}"
 
 #. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Follow @{0}"
@@ -7614,6 +7680,9 @@ msgstr "Search clubs"
 
 msgid "No open orders"
 msgstr "No open orders"
+
+msgid "Trader"
+msgstr "Trader"
 
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "Failed to get recovery phrase. Please try again."
@@ -8112,6 +8181,9 @@ msgstr "<0>You</0> recasted"
 msgid "The market was delisted."
 msgstr "The market was delisted."
 
+msgid "7d"
+msgstr "7d"
+
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 
@@ -8130,10 +8202,16 @@ msgstr "There is no limit to the number of token transactions. The number of sca
 msgid "Select Token"
 msgstr "Select Token"
 
+msgid "Most traded"
+msgstr "Most traded"
+
 #. placeholder {0}: formatPolymarketNumber(position.shares, { symbol: null })
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
 msgid "{0} shares"
 msgstr "{0} shares"
+
+msgid "Avg. leverage"
+msgstr "Avg. leverage"
 
 msgid "Members"
 msgstr "Members"
@@ -8370,6 +8448,9 @@ msgstr "Reauthorize connected account"
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "You're unable to view this Post because this account owner limits who can view their Posts."
 
+msgid "Account Value"
+msgstr "Account Value"
+
 msgid "Continue"
 msgstr "Continue"
 
@@ -8428,6 +8509,9 @@ msgstr "Sell"
 
 msgid "Top 21-40"
 msgstr "Top 21-40"
+
+msgid "All time"
+msgstr "All time"
 
 msgid "Terms of Service"
 msgstr "Terms of Service"
@@ -8936,6 +9020,9 @@ msgstr "Groups"
 
 msgid "Would you like to restore it?"
 msgstr "Would you like to restore it?"
+
+msgid "Top traders are unavailable right now."
+msgstr "Top traders are unavailable right now."
 
 msgid "Smart"
 msgstr "Smart"

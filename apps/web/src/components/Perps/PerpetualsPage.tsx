@@ -35,6 +35,8 @@ import {
     resolvePerpsMarketPath,
 } from '#/components/Perps/perpsAccountTab.js';
 import { PerpsChart } from '#/components/Perps/PerpsChart.js';
+import { PerpsHotMarkets } from '#/components/Perps/PerpsHotMarkets.js';
+import { fetchPerpsHotMarkets, PERPS_HOT_MARKETS_REFRESH_MS } from '#/components/Perps/perpsHotMarketsQuery.js';
 import { PerpsMarketSelector } from '#/components/Perps/PerpsMarketSelector.js';
 import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
 import { PerpsOrderBook } from '#/components/Perps/PerpsOrderBook.js';
@@ -223,6 +225,16 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
         queryFn: ({ signal }) => client.info.perpAnnotation({ coin: rawCoin }, signal),
         staleTime: Number.POSITIVE_INFINITY,
     });
+    const hotMarketsQuery = useQuery({
+        queryKey: ['perps', 'hot-markets'],
+        queryFn: fetchPerpsHotMarkets,
+        staleTime: PERPS_HOT_MARKETS_REFRESH_MS,
+        refetchInterval: PERPS_HOT_MARKETS_REFRESH_MS,
+    });
+    const hotCoins = useMemo(
+        () => new Set(hotMarketsQuery.data?.map(({ coin }) => coin.toLowerCase())),
+        [hotMarketsQuery.data],
+    );
     const markPriceByCoin = useMemo(
         () =>
             new Map(
@@ -259,8 +271,8 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
 
     useEffect(() => {
         if (!accountAddress) return;
-        // Comments has no per-tab analytics in the ticket; only the trading tabs report.
-        if (accountTab === 'comments') return;
+        // Comments and Top Traders have no per-tab analytics; only the trading tabs report.
+        if (accountTab === 'comments' || accountTab === 'traders') return;
         const eventId =
             accountTab === 'positions'
                 ? EventId.PERPS_POSITIONS_LIST_OPEN_SUCCESS
@@ -456,6 +468,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             leverage={metricValues.leverage}
                             isLoading={isMarketsLoading}
                             description={annotationQuery.data?.description}
+                            hotCoins={hotCoins}
                             onSelect={handleSelectMarket}
                             onSelectedFavoriteChange={setSelectedFavorite}
                             action={
@@ -601,6 +614,13 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         </span>
                     </div>
                 </div>
+                <PerpsHotMarkets
+                    hotMarkets={hotMarketsQuery.data}
+                    markets={markets}
+                    selectedCoin={selectedCoin}
+                    isLoading={hotMarketsQuery.isPending}
+                    onSelect={handleSelectMarket}
+                />
                 {error ? (
                     <div
                         role="status"

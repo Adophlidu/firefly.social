@@ -3,6 +3,7 @@ import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { memo } from 'react';
 
 import { ProfileActivities } from '#/components/Activities/ProfileActivities.js';
+import { ProfilePerps } from '#/components/Perps/ProfilePerps.js';
 import { ProfilePredictionTimeline } from '#/components/Prediction/ProfilePredictionTimeline.js';
 import { ProfileTransactions } from '#/components/Transactions/ProfileTransactions.js';
 
@@ -21,6 +22,8 @@ export const WalletProfileContentList = memo(function WalletProfileContentList({
         case WalletProfileCategory.Prediction:
         case WalletProfileCategory.Bets:
             return <ProfilePredictionTimeline address={address} />;
+        case WalletProfileCategory.Perps:
+            return <ProfilePerps address={address} />;
         default:
             safeUnreachable(type);
             return null;

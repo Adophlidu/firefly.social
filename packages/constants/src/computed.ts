@@ -470,6 +470,7 @@ export const WEB_WALLET_PROFILE_TAB_TYPES: Record<NetworkType, WalletProfileCate
     [NetworkType.Ethereum]: [
         WalletProfileCategory.Transactions,
         WalletProfileCategory.Prediction,
+        WalletProfileCategory.Perps,
         WalletProfileCategory.Activities,
     ],
     [NetworkType.Solana]: [WalletProfileCategory.Transactions],

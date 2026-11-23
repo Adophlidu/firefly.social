@@ -204,6 +204,57 @@
     display: none;
 }
 
+/* Hot markets strip: a marquee where a pointer can stop it, a row to swipe elsewhere. */
+.hotMarketsViewport {
+    min-width: 0;
+    flex: 1 1 0;
+    overflow-x: auto;
+}
+
+.hotMarketsTrack {
+    display: flex;
+    width: max-content;
+}
+
+.hotMarketsGroup {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.25rem;
+    /* The gap after the last chip, so both copies are the same width and the loop has no seam. */
+    padding-right: 0.25rem;
+}
+
+.hotMarketsDuplicate {
+    display: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hotMarketsScrolling {
+        overflow: hidden;
+        mask-image: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1.5rem), transparent);
+    }
+
+    .hotMarketsScrolling .hotMarketsTrack {
+        animation: hotMarketsMarquee linear infinite;
+    }
+
+    .hotMarketsScrolling:hover .hotMarketsTrack,
+    .hotMarketsScrolling:focus-within .hotMarketsTrack {
+        animation-play-state: paused;
+    }
+
+    .hotMarketsScrolling .hotMarketsDuplicate {
+        display: flex;
+    }
+}
+
+@keyframes hotMarketsMarquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
 .workspaceTabs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

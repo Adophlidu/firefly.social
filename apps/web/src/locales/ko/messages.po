@@ -233,6 +233,9 @@ msgstr "{notional} 상당의 {coin} (<0>{position}</0>), 체결가 {price}"
 msgid "Please switch the wallet you want to connect"
 msgstr "연결하려는 지갑으로 전환하세요"
 
+msgid "ROI"
+msgstr "수익률"
+
 msgid "Be the first one to comment!"
 msgstr "첫 번째 댓글을 남겨보세요!"
 
@@ -260,6 +263,10 @@ msgstr "{displayName} 인증에 실패했습니다."
 
 msgid "Hong Kong Spot ETH ETF Flows"
 msgstr "홍콩 현물 ETH ETF 자금 흐름"
+
+#. placeholder {0}: formatPerpsFunding(market.fundingRate)
+msgid "Funding {0}"
+msgstr "펀딩 비율 {0}"
 
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan 요청 1회 진행 중"
@@ -292,6 +299,9 @@ msgstr "@{0} 신고"
 
 msgid "Muted"
 msgstr "숨겨짐"
+
+msgid "Trades in the last hour compared with the hourly average of the past day"
+msgstr "최근 1시간 체결 건수와 지난 하루 시간당 평균의 비교"
 
 msgid "No bids"
 msgstr "입찰 없음"
@@ -416,6 +426,9 @@ msgstr "Lens 로그인 토큰이 만료되었습니다. 다시 로그인해 주�
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} members"
 msgstr "멤버 {0}명"
+
+msgid "{surge}× trades"
+msgstr "체결 {surge}배"
 
 msgid "Blackmail activities found."
 msgstr "갈취 행위가 발견되었습니다."
@@ -567,6 +580,9 @@ msgstr "복구 구문은 비밀번호와 같습니다. 반드시 비밀로 유�
 
 msgid "X login expired"
 msgstr "X 로그인 만료됨"
+
+msgid "Realized PnL"
+msgstr "실현 손익"
 
 msgid "Failed to load your account. Please try again."
 msgstr "계정을 불러오지 못했습니다. 다시 시도해 주세요."
@@ -894,6 +910,9 @@ msgstr "메시지 서명"
 
 msgid "The token can be bought."
 msgstr "이 토큰은 구매할 수 있습니다."
+
+msgid "Hyperliquid data is unavailable right now."
+msgstr "지금은 Hyperliquid 데이터를 불러올 수 없습니다."
 
 msgid "Failed to like swap."
 msgstr "스왑 좋아요에 실패했습니다."
@@ -1365,6 +1384,10 @@ msgstr "언더"
 msgid "×{0} shares"
 msgstr "×{0} 지분"
 
+#. placeholder {0}: dateFormatter.format(since)
+msgid "Based on the {fills} most recent fills since {0}. Leverage is that of the open positions."
+msgstr "{0} 이후 최근 체결 {fills}건을 기준으로 합니다. 레버리지는 보유 중인 포지션 기준입니다."
+
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC 롱/숏 비율 (4시간)"
 
@@ -1705,6 +1728,9 @@ msgstr "검색과 일치하는 채팅이 없습니다."
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
 
+msgid "{closedTrades} closed trades"
+msgstr "청산된 거래 {closedTrades}건"
+
 #. placeholder {0}: formatTokenUSD(rewardAmount)
 msgid "You have <0>{0}</0> rewards sent to your Tokens Account."
 msgstr "<0>{0}</0> 보상이 토큰 계정으로 전송되었습니다."
@@ -1965,6 +1991,9 @@ msgstr "{sourceName}에서 @{0} 팔로우 취소에 실패했습니다."
 
 msgid "Extreme greed"
 msgstr "극단적 탐욕"
+
+msgid "Hot markets"
+msgstr "인기 마켓"
 
 msgid "Connect {label}"
 msgstr "{label} 연결"
@@ -2518,6 +2547,9 @@ msgstr "커뮤니티"
 msgid "Holders"
 msgstr "보유자"
 
+msgid "30d"
+msgstr "30일"
+
 msgid "Failed to like trade."
 msgstr "거래 좋아요에 실패했습니다."
 
@@ -2761,6 +2793,9 @@ msgstr "클럽 회원만 이 게시물에 답글을 달 수 있습니다."
 
 msgid "+{remainingCount} others"
 msgstr "외 {remainingCount}개"
+
+msgid "Open positions"
+msgstr "보유 포지션"
 
 msgid "There is no data available for display."
 msgstr "표시할 데이터가 없습니다."
@@ -3370,7 +3405,7 @@ msgid "Failed to open miniapp"
 msgstr "미니앱을 열지 못했습니다"
 
 msgid "Saved {savedAt}"
-msgstr ""
+msgstr "{savedAt}에 저장됨"
 
 msgid "Failed to load archived chats."
 msgstr "보관된 채팅을 불러오지 못했습니다."
@@ -4124,6 +4159,9 @@ msgstr[0] "# 공유"
 msgid "Claimed"
 msgstr "수령함"
 
+msgid "Hourly funding rate"
+msgstr "시간당 펀딩 비율"
+
 msgid "No phishing activities found."
 msgstr "피싱 활동이 발견되지 않았습니다."
 
@@ -4381,6 +4419,9 @@ msgstr "주문이 취소되었습니다"
 msgid "Show {hiddenCount} more"
 msgstr "{hiddenCount}개 더 보기"
 
+msgid "24h volume"
+msgstr "24시간 거래량"
+
 msgid "Shown after {command} as a hint, such as [token] [days]."
 msgstr "{command} 뒤에 힌트로 표시됩니다(예: [token] [days])."
 
@@ -4540,6 +4581,9 @@ msgstr "저장되지 않은 임시 저장을 찾았습니다"
 msgid "All posts from @{0} will be hidden from you"
 msgstr "@{0}의 모든 게시물이 숨겨집니다"
 
+msgid "Hot"
+msgstr "인기"
+
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "Farcaster 계정이 없으신가요? Firefly에서 <0>가입</0>"
 
@@ -4602,6 +4646,9 @@ msgstr "죄송합니다. 입력한 제공자가 유효하지 않습니다"
 
 msgid "Your vote is in!"
 msgstr "투표가 완료되었습니다!"
+
+msgid "Top Traders"
+msgstr "톱 트레이더"
 
 msgid "Send"
 msgstr "보내기"
@@ -4678,6 +4725,9 @@ msgstr "거래 내역"
 
 msgid "Loading account data…"
 msgstr "계정 데이터를 불러오는 중…"
+
+msgid "Long / Short"
+msgstr "롱 / 숏"
 
 msgid "30D"
 msgstr "30일"
@@ -6400,6 +6450,9 @@ msgstr "모든 체인"
 msgid "Your email is now connected."
 msgstr "이메일이 연결되었습니다."
 
+msgid "No Hyperliquid activity"
+msgstr "Hyperliquid 거래 내역이 없습니다"
+
 msgid "Bookmark"
 msgstr "북마크"
 
@@ -6603,6 +6656,9 @@ msgstr "스킬 1개 불러오는 중"
 
 msgid "Completed"
 msgstr "완료됨"
+
+msgid "Accounts over $100K"
+msgstr "계정 가치 10만 달러 이상"
 
 msgid "Work"
 msgstr "업무"
@@ -6946,6 +7002,9 @@ msgstr "아바타 파일을 읽지 못했습니다. 다시 시도해 주세요."
 msgid "My Accounts"
 msgstr "내 계정"
 
+msgid "Recent trades"
+msgstr "최근 거래"
+
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -6957,6 +7016,9 @@ msgstr "어떤 앱이나 사람과도 공유하지 않는 것을 권장합니다
 
 msgid "Assess the claims and risks"
 msgstr "주장과 위험을 평가해 줘"
+
+msgid "Data from Hyperliquid."
+msgstr "데이터 출처: Hyperliquid."
 
 msgid "Bookmarked Token"
 msgstr "북마크한 토큰"
@@ -7176,6 +7238,10 @@ msgstr "암호화폐 믹서."
 
 msgid "Market categories"
 msgstr "마켓 카테고리"
+
+#. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+msgid "Vol {0}"
+msgstr "거래량 {0}"
 
 #. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Follow @{0}"
@@ -7573,6 +7639,9 @@ msgstr "클럽 검색"
 
 msgid "No open orders"
 msgstr "미체결 주문이 없습니다"
+
+msgid "Trader"
+msgstr "트레이더"
 
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "복구 구문을 가져오지 못했습니다. 다시 시도해 주세요."
@@ -8070,6 +8139,9 @@ msgstr "<0>회원님</0>이 리캐스트함"
 msgid "The market was delisted."
 msgstr "마켓이 상장 폐지되었습니다."
 
+msgid "7d"
+msgstr "7일"
+
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "화이트리스트 기능이 포함되어 있지 않습니다. 화이트리스트가 있으면 일부 주소는 정상적으로 거래하지 못할 수 있습니다(허니팟 위험)."
 
@@ -8088,10 +8160,16 @@ msgstr "토큰 거래 횟수에 제한이 없습니다. 사기 토큰 거래 횟
 msgid "Select Token"
 msgstr "토큰 선택"
 
+msgid "Most traded"
+msgstr "자주 거래"
+
 #. placeholder {0}: formatPolymarketNumber(position.shares, { symbol: null })
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
 msgid "{0} shares"
 msgstr "{0}주"
+
+msgid "Avg. leverage"
+msgstr "평균 레버리지"
 
 msgid "Members"
 msgstr "멤버"
@@ -8326,6 +8404,9 @@ msgstr "연결된 계정 재인증"
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "이 계정 소유자가 게시물을 볼 수 있는 사용자를 제한하고 있어 이 게시물을 볼 수 없습니다."
 
+msgid "Account Value"
+msgstr "계정 가치"
+
 msgid "Continue"
 msgstr "계속"
 
@@ -8384,6 +8465,9 @@ msgstr "판매"
 
 msgid "Top 21-40"
 msgstr "21-40위"
+
+msgid "All time"
+msgstr "전체 기간"
 
 msgid "Terms of Service"
 msgstr "서비스 약관"
@@ -8891,6 +8975,9 @@ msgstr "그룹"
 
 msgid "Would you like to restore it?"
 msgstr "복원하시겠습니까?"
+
+msgid "Top traders are unavailable right now."
+msgstr "지금은 톱 트레이더를 불러올 수 없습니다."
 
 msgid "Smart"
 msgstr "스마트"

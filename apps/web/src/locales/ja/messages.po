@@ -233,6 +233,9 @@ msgstr "{notional} 相当の {coin}（<0>{position}</0>）、約定価格 {price
 msgid "Please switch the wallet you want to connect"
 msgstr "接続するウォレットを切り替えてください"
 
+msgid "ROI"
+msgstr "ROI"
+
 msgid "Be the first one to comment!"
 msgstr "最初のコメントを投稿しましょう！"
 
@@ -260,6 +263,10 @@ msgstr "{displayName} の認証に失敗しました。"
 
 msgid "Hong Kong Spot ETH ETF Flows"
 msgstr "香港現物 ETH ETF の資金フロー"
+
+#. placeholder {0}: formatPerpsFunding(market.fundingRate)
+msgid "Funding {0}"
+msgstr "資金調達率 {0}"
 
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行中"
@@ -292,6 +299,9 @@ msgstr "@{0} を報告"
 
 msgid "Muted"
 msgstr "ミュート済み"
+
+msgid "Trades in the last hour compared with the hourly average of the past day"
+msgstr "直近1時間の取引件数と過去1日の1時間あたり平均との比較"
 
 msgid "No bids"
 msgstr "入札なし"
@@ -416,6 +426,9 @@ msgstr "Lens のログイントークンが期限切れです。再度ログイ�
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} members"
 msgstr "{0} メンバー"
+
+msgid "{surge}× trades"
+msgstr "取引 {surge}倍"
 
 msgid "Blackmail activities found."
 msgstr "脅迫行為が検出されました。"
@@ -567,6 +580,9 @@ msgstr "リカバリーフレーズはパスワードと同様です。秘密に
 
 msgid "X login expired"
 msgstr "Xのログインの有効期限切れ"
+
+msgid "Realized PnL"
+msgstr "実現損益"
 
 msgid "Failed to load your account. Please try again."
 msgstr "アカウントを読み込めませんでした。もう一度お試しください。"
@@ -894,6 +910,9 @@ msgstr "メッセージに署名"
 
 msgid "The token can be bought."
 msgstr "このトークンは購入可能です。"
+
+msgid "Hyperliquid data is unavailable right now."
+msgstr "Hyperliquid のデータを現在取得できません。"
 
 msgid "Failed to like swap."
 msgstr "スワップへのいいねに失敗しました。"
@@ -1365,6 +1384,10 @@ msgstr "アンダー"
 msgid "×{0} shares"
 msgstr "×{0} 口"
 
+#. placeholder {0}: dateFormatter.format(since)
+msgid "Based on the {fills} most recent fills since {0}. Leverage is that of the open positions."
+msgstr "{0} 以降の直近 {fills} 件の約定に基づきます。レバレッジは保有中のポジションのものです。"
+
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC ロング/ショート比率（4時間）"
 
@@ -1705,6 +1728,9 @@ msgstr "検索に一致するチャットはありません。"
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who} が {formatted} {0} を使用することを承認"
 
+msgid "{closedTrades} closed trades"
+msgstr "決済済み {closedTrades} 件"
+
 #. placeholder {0}: formatTokenUSD(rewardAmount)
 msgid "You have <0>{0}</0> rewards sent to your Tokens Account."
 msgstr "<0>{0}</0> の報酬がトークンアカウントに送金されました。"
@@ -1965,6 +1991,9 @@ msgstr "{sourceName} で @{0} のフォロー解除に失敗しました。"
 
 msgid "Extreme greed"
 msgstr "極度の強欲"
+
+msgid "Hot markets"
+msgstr "注目のマーケット"
 
 msgid "Connect {label}"
 msgstr "{label} を接続"
@@ -2518,6 +2547,9 @@ msgstr "コミュニティ"
 msgid "Holders"
 msgstr "ホルダー"
 
+msgid "30d"
+msgstr "30日"
+
 msgid "Failed to like trade."
 msgstr "取引へのいいねに失敗しました。"
 
@@ -2761,6 +2793,9 @@ msgstr "クラブメンバーのみがこの投稿に返信できます。"
 
 msgid "+{remainingCount} others"
 msgstr "他{remainingCount}件"
+
+msgid "Open positions"
+msgstr "保有ポジション"
 
 msgid "There is no data available for display."
 msgstr "表示できるデータがありません。"
@@ -3370,7 +3405,7 @@ msgid "Failed to open miniapp"
 msgstr "ミニアプリを開けませんでした"
 
 msgid "Saved {savedAt}"
-msgstr ""
+msgstr "{savedAt} に保存"
 
 msgid "Failed to load archived chats."
 msgstr "アーカイブされたチャットの読み込みに失敗しました。"
@@ -4124,6 +4159,9 @@ msgstr[0] "# シェア"
 msgid "Claimed"
 msgstr "受け取り済み"
 
+msgid "Hourly funding rate"
+msgstr "1時間あたりの資金調達率"
+
 msgid "No phishing activities found."
 msgstr "フィッシング行為は検出されませんでした。"
 
@@ -4381,6 +4419,9 @@ msgstr "注文をキャンセルしました"
 msgid "Show {hiddenCount} more"
 msgstr "さらに{hiddenCount}件を表示"
 
+msgid "24h volume"
+msgstr "24時間出来高"
+
 msgid "Shown after {command} as a hint, such as [token] [days]."
 msgstr "{command} の後にヒントとして表示されます（例: [token] [days]）。"
 
@@ -4540,6 +4581,9 @@ msgstr "未保存の下書きが見つかりました"
 msgid "All posts from @{0} will be hidden from you"
 msgstr "@{0} からの全ての投稿があなたから非表示になります"
 
+msgid "Hot"
+msgstr "注目"
+
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "Farcaster アカウントがありませんか？ Firefly で<0>登録</0>"
 
@@ -4602,6 +4646,9 @@ msgstr "申し訳ありません。入力したプロバイダーは無効です
 
 msgid "Your vote is in!"
 msgstr "投票が完了しました！"
+
+msgid "Top Traders"
+msgstr "トップトレーダー"
 
 msgid "Send"
 msgstr "送信"
@@ -4678,6 +4725,9 @@ msgstr "取引履歴"
 
 msgid "Loading account data…"
 msgstr "アカウントデータを読み込み中…"
+
+msgid "Long / Short"
+msgstr "ロング / ショート"
 
 msgid "30D"
 msgstr "30日"
@@ -6400,6 +6450,9 @@ msgstr "すべてのチェーン"
 msgid "Your email is now connected."
 msgstr "メールが接続されました。"
 
+msgid "No Hyperliquid activity"
+msgstr "Hyperliquid での取引はありません"
+
 msgid "Bookmark"
 msgstr "ブックマーク"
 
@@ -6603,6 +6656,9 @@ msgstr "スキルを 1 件読み込み中"
 
 msgid "Completed"
 msgstr "完了"
+
+msgid "Accounts over $100K"
+msgstr "口座残高10万ドル以上"
 
 msgid "Work"
 msgstr "仕事"
@@ -6946,6 +7002,9 @@ msgstr "アバターファイルの読み込みに失敗しました。もう一
 msgid "My Accounts"
 msgstr "マイアカウント"
 
+msgid "Recent trades"
+msgstr "最近の取引"
+
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -6957,6 +7016,9 @@ msgstr "いかなるアプリや人とも共有しないことをお勧めしま
 
 msgid "Assess the claims and risks"
 msgstr "主張とリスクを評価して"
+
+msgid "Data from Hyperliquid."
+msgstr "データ提供: Hyperliquid。"
 
 msgid "Bookmarked Token"
 msgstr "ブックマークしたトークン"
@@ -7176,6 +7238,10 @@ msgstr "暗号資産ミキサー。"
 
 msgid "Market categories"
 msgstr "マーケットカテゴリー"
+
+#. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+msgid "Vol {0}"
+msgstr "出来高 {0}"
 
 #. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Follow @{0}"
@@ -7573,6 +7639,9 @@ msgstr "クラブを検索"
 
 msgid "No open orders"
 msgstr "未約定注文はありません"
+
+msgid "Trader"
+msgstr "トレーダー"
 
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "リカバリーフレーズの取得に失敗しました。もう一度お試しください。"
@@ -8070,6 +8139,9 @@ msgstr "<0>あなた</0>がリキャストしました"
 msgid "The market was delisted."
 msgstr "マーケットが上場廃止されました。"
 
+msgid "7d"
+msgstr "7日"
+
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "ホワイトリスト機能は含まれていません。ホワイトリストがある場合、一部のアドレスは正常に取引できない可能性があります（ハニーポットリスク）。"
 
@@ -8088,10 +8160,16 @@ msgstr "トークン取引回数に制限はありません。詐欺トークン
 msgid "Select Token"
 msgstr "トークンを選択"
 
+msgid "Most traded"
+msgstr "よく取引する銘柄"
+
 #. placeholder {0}: formatPolymarketNumber(position.shares, { symbol: null })
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
 msgid "{0} shares"
 msgstr "{0} シェア"
+
+msgid "Avg. leverage"
+msgstr "平均レバレッジ"
 
 msgid "Members"
 msgstr "メンバー"
@@ -8326,6 +8404,9 @@ msgstr "接続済みアカウントを再認証"
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "このアカウントの所有者が投稿を表示できるユーザーを制限しているため、この投稿を表示できません。"
 
+msgid "Account Value"
+msgstr "口座残高"
+
 msgid "Continue"
 msgstr "続ける"
 
@@ -8384,6 +8465,9 @@ msgstr "売却"
 
 msgid "Top 21-40"
 msgstr "21〜40 位"
+
+msgid "All time"
+msgstr "全期間"
 
 msgid "Terms of Service"
 msgstr "利用規約"
@@ -8891,6 +8975,9 @@ msgstr "グループ"
 
 msgid "Would you like to restore it?"
 msgstr "復元しますか？"
+
+msgid "Top traders are unavailable right now."
+msgstr "トップトレーダーを現在取得できません。"
 
 msgid "Smart"
 msgstr "スマート"

@@ -233,6 +233,9 @@ msgstr "价值 {notional} 的 {coin}（<0>{position}</0>），成交价 {price}"
 msgid "Please switch the wallet you want to connect"
 msgstr "请切换你要连接的钱包"
 
+msgid "ROI"
+msgstr "收益率"
+
 msgid "Be the first one to comment!"
 msgstr "还没有人评论哦～快来抢沙发！"
 
@@ -260,6 +263,10 @@ msgstr "{displayName} 授权失败。"
 
 msgid "Hong Kong Spot ETH ETF Flows"
 msgstr "香港现货 ETH ETF 资金流"
+
+#. placeholder {0}: formatPerpsFunding(market.fundingRate)
+msgid "Funding {0}"
+msgstr "资金费率 {0}"
 
 msgid "Making 1 Etherscan request"
 msgstr "正在发起 1 次 Etherscan 请求"
@@ -292,6 +299,9 @@ msgstr "举报 @{0}"
 
 msgid "Muted"
 msgstr "已隐藏"
+
+msgid "Trades in the last hour compared with the hourly average of the past day"
+msgstr "最近一小时成交笔数与过去一天每小时平均值的对比"
 
 msgid "No bids"
 msgstr "无出价"
@@ -416,6 +426,9 @@ msgstr "你的 Lens 登录 Token 已过期，请重新登录。"
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} members"
 msgstr "{0} 位成员"
+
+msgid "{surge}× trades"
+msgstr "成交 {surge} 倍"
 
 msgid "Blackmail activities found."
 msgstr "发现勒索行为。"
@@ -567,6 +580,9 @@ msgstr "你的助记词就像密码一样，请务必妥善保管并保持私密
 
 msgid "X login expired"
 msgstr "X 登录已过期"
+
+msgid "Realized PnL"
+msgstr "已实现盈亏"
 
 msgid "Failed to load your account. Please try again."
 msgstr "加载账号失败，请重试。"
@@ -894,6 +910,9 @@ msgstr "签名消息"
 
 msgid "The token can be bought."
 msgstr "该代币可购买。"
+
+msgid "Hyperliquid data is unavailable right now."
+msgstr "暂时无法获取 Hyperliquid 数据。"
 
 msgid "Failed to like swap."
 msgstr "点赞失败。"
@@ -1365,6 +1384,10 @@ msgstr "小"
 msgid "×{0} shares"
 msgstr "×{0} 份"
 
+#. placeholder {0}: dateFormatter.format(since)
+msgid "Based on the {fills} most recent fills since {0}. Leverage is that of the open positions."
+msgstr "基于自 {0} 以来最近的 {fills} 笔成交。杠杆为当前持仓的杠杆。"
+
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC 多空比（4 小时）"
 
@@ -1705,6 +1728,9 @@ msgstr "没有与搜索匹配的对话。"
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "授权 {who} 支出 {formatted} {0}"
 
+msgid "{closedTrades} closed trades"
+msgstr "{closedTrades} 笔已平仓交易"
+
 #. placeholder {0}: formatTokenUSD(rewardAmount)
 msgid "You have <0>{0}</0> rewards sent to your Tokens Account."
 msgstr "你有 <0>{0}</0> 奖励已发送至你的代币账户。"
@@ -1965,6 +1991,9 @@ msgstr "在 {sourceName} 上取消关注 @{0} 失败。"
 
 msgid "Extreme greed"
 msgstr "极度贪婪"
+
+msgid "Hot markets"
+msgstr "热门市场"
 
 msgid "Connect {label}"
 msgstr "连接 {label}"
@@ -2518,6 +2547,9 @@ msgstr "圈子"
 msgid "Holders"
 msgstr "持有者"
 
+msgid "30d"
+msgstr "30天"
+
 msgid "Failed to like trade."
 msgstr "点赞交易动态失败。"
 
@@ -2761,6 +2793,9 @@ msgstr "只有圈子成员才能回复此帖子。"
 
 msgid "+{remainingCount} others"
 msgstr "其他 {remainingCount} 个"
+
+msgid "Open positions"
+msgstr "当前持仓"
 
 msgid "There is no data available for display."
 msgstr "没有可显示的数据。"
@@ -3370,7 +3405,7 @@ msgid "Failed to open miniapp"
 msgstr "打开 miniapp 失败"
 
 msgid "Saved {savedAt}"
-msgstr ""
+msgstr "保存于 {savedAt}"
 
 msgid "Failed to load archived chats."
 msgstr "无法加载已归档的聊天。"
@@ -4124,6 +4159,9 @@ msgstr[0] "# 份"
 msgid "Claimed"
 msgstr "已领取"
 
+msgid "Hourly funding rate"
+msgstr "每小时资金费率"
+
 msgid "No phishing activities found."
 msgstr "未发现钓鱼活动。"
 
@@ -4381,6 +4419,9 @@ msgstr "订单已取消"
 msgid "Show {hiddenCount} more"
 msgstr "再显示 {hiddenCount} 个"
 
+msgid "24h volume"
+msgstr "24小时成交量"
+
 msgid "Shown after {command} as a hint, such as [token] [days]."
 msgstr "作为提示显示在 {command} 之后，例如 [token] [days]。"
 
@@ -4540,6 +4581,9 @@ msgstr "发现未保存的草稿"
 msgid "All posts from @{0} will be hidden from you"
 msgstr "来自 @{0} 的所有帖子将对你隐藏"
 
+msgid "Hot"
+msgstr "热门"
+
 msgid "No Farcaster account? <0>Sign up</0> on Firefly"
 msgstr "还没有账号? <0>注册</0>"
 
@@ -4602,6 +4646,9 @@ msgstr "抱歉，您输入的服务提供商无效"
 
 msgid "Your vote is in!"
 msgstr "投票成功！"
+
+msgid "Top Traders"
+msgstr "顶级交易员"
 
 msgid "Send"
 msgstr "发送"
@@ -4678,6 +4725,9 @@ msgstr "交易记录"
 
 msgid "Loading account data…"
 msgstr "正在加载账户数据…"
+
+msgid "Long / Short"
+msgstr "多 / 空"
 
 msgid "30D"
 msgstr "30天"
@@ -6400,6 +6450,9 @@ msgstr "所有链"
 msgid "Your email is now connected."
 msgstr "您的邮箱已绑定。"
 
+msgid "No Hyperliquid activity"
+msgstr "暂无 Hyperliquid 交易记录"
+
 msgid "Bookmark"
 msgstr "收藏夹"
 
@@ -6603,6 +6656,9 @@ msgstr "正在加载 1 个技能"
 
 msgid "Completed"
 msgstr "已完成"
+
+msgid "Accounts over $100K"
+msgstr "账户价值超过 10 万美元"
 
 msgid "Work"
 msgstr "工作"
@@ -6946,6 +7002,9 @@ msgstr "头像读取失败，请重试"
 msgid "My Accounts"
 msgstr "我的账户"
 
+msgid "Recent trades"
+msgstr "最近交易"
+
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -6957,6 +7016,9 @@ msgstr "我们强烈不建议将其分享给任何应用或任何人。"
 
 msgid "Assess the claims and risks"
 msgstr "评估其中的观点与风险"
+
+msgid "Data from Hyperliquid."
+msgstr "数据来自 Hyperliquid。"
 
 msgid "Bookmarked Token"
 msgstr "已收藏的代币"
@@ -7176,6 +7238,10 @@ msgstr "加密货币混合器。"
 
 msgid "Market categories"
 msgstr "市场分类"
+
+#. placeholder {0}: formatPerpsMarketUsd(market.volume).display
+msgid "Vol {0}"
+msgstr "成交量 {0}"
 
 #. placeholder {0}: getProfileDisplayHandle(author)
 msgid "Follow @{0}"
@@ -7573,6 +7639,9 @@ msgstr "搜索圈子"
 
 msgid "No open orders"
 msgstr "暂无委托订单"
+
+msgid "Trader"
+msgstr "交易员"
 
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "获取助记词失败，请重试。"
@@ -8070,6 +8139,9 @@ msgstr "<0>你</0> 转发了"
 msgid "The market was delisted."
 msgstr "该市场已下架。"
 
+msgid "7d"
+msgstr "7天"
+
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "白名单功能未启用。如果存在白名单，某些地址可能无法正常交易（欺诈风险）。"
 
@@ -8088,10 +8160,16 @@ msgstr "对代币的交易次数没有限制。但诈骗代币的交易次数可
 msgid "Select Token"
 msgstr "选择代币"
 
+msgid "Most traded"
+msgstr "常交易"
+
 #. placeholder {0}: formatPolymarketNumber(position.shares, { symbol: null })
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
 msgid "{0} shares"
 msgstr "{0} 份"
+
+msgid "Avg. leverage"
+msgstr "平均杠杆"
 
 msgid "Members"
 msgstr "成员"
@@ -8326,6 +8404,9 @@ msgstr "重新授权已链接账号"
 msgid "You're unable to view this Post because this account owner limits who can view their Posts."
 msgstr "该账号的所有者限制了可查看其帖子的用户，因此你无法查看此帖子。"
 
+msgid "Account Value"
+msgstr "账户价值"
+
 msgid "Continue"
 msgstr "继续"
 
@@ -8384,6 +8465,9 @@ msgstr "卖出"
 
 msgid "Top 21-40"
 msgstr "前 21-40"
+
+msgid "All time"
+msgstr "全部"
 
 msgid "Terms of Service"
 msgstr "服务条款"
@@ -8891,6 +8975,9 @@ msgstr "小组赛"
 
 msgid "Would you like to restore it?"
 msgstr "是否恢复？"
+
+msgid "Top traders are unavailable right now."
+msgstr "暂时无法获取顶级交易员。"
 
 msgid "Smart"
 msgstr "智能"

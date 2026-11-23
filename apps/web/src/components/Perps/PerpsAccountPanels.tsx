@@ -61,6 +61,7 @@ import {
 } from '#/components/Perps/perpsNumberPresentation.js';
 import { PerpsPositionShareButton } from '#/components/Perps/PerpsPositionShareButton.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
+import { PerpsTopTraders } from '#/components/Perps/PerpsTopTraders.js';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
@@ -186,7 +187,7 @@ function formatPositionReturnOnEquity(value: string) {
 
 interface TabsProps {
     tab: PerpsAccountTab;
-    counts: Record<PerpsAccountTab, number>;
+    counts: Record<'positions' | 'orders', number>;
     onChange: (tab: PerpsAccountTab) => void;
 }
 
@@ -196,6 +197,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
         { id: 'orders' as const, label: <Trans>Open Orders</Trans> },
         { id: 'history' as const, label: <Trans>Trading History</Trans> },
         { id: 'comments' as const, label: <Trans>Comments</Trans> },
+        { id: 'traders' as const, label: <Trans>Top Traders</Trans> },
     ].filter((item) => FEATURE_FLAGS.comments || item.id !== 'comments');
     return (
         <TabBar value={tab} onValueChange={(value) => onChange(value as PerpsAccountTab)}>
@@ -214,7 +216,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
                         )}
                     >
                         {item.label}
-                        {item.id === 'history' || item.id === 'comments' ? '' : `(${counts[item.id]})`}
+                        {item.id === 'positions' || item.id === 'orders' ? `(${counts[item.id]})` : ''}
                     </TabBarItem>
                 ))}
             </TabBarList>
@@ -990,7 +992,7 @@ function AuthenticatedPanels({
         isLoading: orderQueries.some((query) => query.isLoading),
         error: orderQueries.find((query) => query.error)?.error,
     };
-    const counts = { positions: positions.length, orders: orders.length, history: tradingHistory.length, comments: 0 };
+    const counts = { positions: positions.length, orders: orders.length };
     const szDecimalsByCoin = useMemo(
         () =>
             new Map(
@@ -1000,7 +1002,7 @@ function AuthenticatedPanels({
             ),
         [markets.data],
     );
-    // Comments needs no account data (it renders without a wallet), so it has no loading/error state.
+    // Comments and Top Traders need no account data (they render without a wallet), so they have no loading/error state.
     const activeQuery =
         tab === 'positions' ? accountState : tab === 'orders' ? orderState : tab === 'history' ? fills : null;
     const tableContainerClassName = cn(
@@ -1068,6 +1070,7 @@ function AuthenticatedPanels({
                 </EmptyState>
             ) : null}
             {tab === 'comments' ? <PerpsComments coin={coin} /> : null}
+            {tab === 'traders' ? <PerpsTopTraders /> : null}
             {!activeQuery?.isLoading && !activeQuery?.error && tab === 'orders' ? (
                 orders.length ? (
                     <>
@@ -1826,19 +1829,17 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
         <section
             className={cn(
                 styles.accountPanel,
-                tab === 'comments'
+                tab === 'comments' || tab === 'traders'
                     ? 'bg-primaryBottom text-main'
                     : 'h-[209px] overflow-hidden bg-primaryBottom text-main',
             )}
         >
-            <AccountTabs
-                tab={tab}
-                counts={{ positions: 0, orders: 0, history: 0, comments: 0 }}
-                onChange={onTabChange}
-            />
+            <AccountTabs tab={tab} counts={{ positions: 0, orders: 0 }} onChange={onTabChange} />
             {tab === 'comments' ? (
-                // Comments is the one tab that works without a connected wallet.
+                // Comments and Top Traders are the tabs that work without a connected wallet.
                 <PerpsComments coin={coin} />
+            ) : tab === 'traders' ? (
+                <PerpsTopTraders />
             ) : (
                 <>
                     <div className={cn(styles.accountTable, 'overflow-auto')}>

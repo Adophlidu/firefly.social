@@ -97,6 +97,8 @@ interface Props {
     /** Market metadata is still loading: skeleton rows stand in for the market list. */
     isLoading?: boolean;
     description?: string;
+    /** Lower-cased raw names of the markets on the hot strip; they fill the Hot category. */
+    hotCoins?: ReadonlySet<string>;
     onSelect: (coin: string) => void;
     onSelectedFavoriteChange?: (favorite: boolean) => void;
     /** Rendered right after the market trigger, for actions scoped to the selected market. */
@@ -109,6 +111,8 @@ function formatChange(value: string | undefined, ratio: number | undefined, szDe
     return `${change.gte(0) ? '+' : '-'}${formatPerpsPrice(change.abs(), szDecimals)} / ${formatPerpsPercent(ratio, { signed: true })}`;
 }
 
+// Not a backend category: its members come from the hot strip's list.
+const HOT_CATEGORY = 'hot';
 const MARKET_ROW_HEIGHT = 46;
 const MARKET_LIST_MAX_HEIGHT = 294;
 const MARKET_SKELETON_KEYS = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5'] as const;
@@ -211,6 +215,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     leverage,
     isLoading,
     description,
+    hotCoins,
     onSelect,
     onSelectedFavoriteChange,
     action,
@@ -263,13 +268,14 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     const categories = useMemo(
         () => [
             { label: t`All`, value: 'all' },
+            ...(hotCoins?.size ? [{ label: t`Hot`, value: HOT_CATEGORY }] : []),
             ...(categoriesQuery.data?.length
                 ? categoriesQuery.data
                       .filter(({ name }) => name.toLowerCase() !== 'all')
                       .map(({ display_name, name }) => ({ label: display_name, value: name }))
                 : []),
         ],
-        [categoriesQuery.data],
+        [categoriesQuery.data, hotCoins?.size],
     );
 
     const tokenCategories = useMemo(() => {
@@ -360,14 +366,16 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                         ...market,
                         favorite: favorites.has(name),
                         favoritedAt: favorites.get(name),
-                        categories: tokenCategories.get(name),
+                        categories: hotCoins?.has(name)
+                            ? [...(tokenCategories.get(name) ?? []), HOT_CATEGORY]
+                            : tokenCategories.get(name),
                         isBackendListed: tokenCategories.has(name),
                     };
                 }),
                 query,
                 category,
             ),
-        [category, favorites, markets, query, tokenCategories],
+        [category, favorites, hotCoins, markets, query, tokenCategories],
     );
     const isFavoritePending = favoriteMutation.isPending;
     const renderMarketRow = useCallback(

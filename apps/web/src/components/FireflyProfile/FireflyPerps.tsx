@@ -2,37 +2,24 @@
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { TransferIcon } from '@dimensiondev/icons/TransferIcon';
-import { getPerpsDexes } from '@dimensiondev/perps/getPerpsDexes';
-import { createPerpsClient } from '@dimensiondev/perps-core';
 import { formatPerpsPercent, formatPerpsPnl } from '@dimensiondev/perps-core/utils';
-import { perpsAccountQueryOptions, type PerpsAddress, perpsMarketsQueryOptions } from '@dimensiondev/perps-react';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
-import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import type { ClearinghouseStateResponse } from '@nktkas/hyperliquid/api/info';
-import { useQueries, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
-import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
+import { memo, type ReactNode, useState } from 'react';
 
 import { useOpenPerpsOrder } from '#/components/Perps/hooks/useOpenPerpsOrder.js';
+import { type PerpsOpenPosition, usePerpsOpenPositions } from '#/components/Perps/hooks/usePerpsOpenPositions.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
-import { STALE_TIMES } from '#/constants/query.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
 
-type Position = ClearinghouseStateResponse['assetPositions'][number]['position'];
-
-/** A read-only Hyperliquid client owned by the list; the profile page has no PerpsClientProvider. */
-function useReadonlyPerpsClient() {
-    const client = useMemo(() => createPerpsClient(), []);
-    useEffect(() => () => void client.close(), [client]);
-    return client;
-}
+type Position = PerpsOpenPosition;
 
 // Figma 1773:32392 uses the new palette, which has no Tailwind tokens yet.
 const TEXT_SUCCESS = 'text-[#0CBB75]';
@@ -137,35 +124,29 @@ const PositionCard = memo(function PositionCard({ position }: { position: Positi
     );
 });
 
-/** Open positions across every Hyperliquid dex (Figma 1773:32392). */
-export const FireflyPerpsPositions = memo(function FireflyPerpsPositions() {
-    const { evmAddress } = useFireflyProfile();
-    const client = useReadonlyPerpsClient();
-    const enabled = !!evmAddress && isValidAddressEthereum(evmAddress);
-    const address = evmAddress as PerpsAddress;
+interface PerpsPositionsListProps {
+    address: string | null | undefined;
+    className?: string;
+}
 
-    const markets = useQuery({ ...perpsMarketsQueryOptions(client), enabled, staleTime: STALE_TIMES.MINUTE_5 });
-    const dexes = useMemo(() => getPerpsDexes(markets.data), [markets.data]);
-    const accounts = useQueries({
-        queries: dexes.map((dex) => ({
-            ...perpsAccountQueryOptions(client, address, dex),
-            enabled,
-            staleTime: STALE_TIMES.MINUTE_1,
-        })),
-    });
-    const positions = accounts
-        .flatMap((query) => query.data?.assetPositions ?? [])
-        .map(({ position }) => position)
-        .filter((position) => Number(position.szi) !== 0);
+/** Open positions of an address across every Hyperliquid dex (Figma 1773:32392). */
+export const PerpsPositionsList = memo(function PerpsPositionsList({ address, className }: PerpsPositionsListProps) {
+    const { positions, isLoading } = usePerpsOpenPositions(address);
 
-    if (enabled && (markets.isLoading || accounts.some((query) => query.isLoading))) return <Loading />;
+    if (isLoading) return <Loading />;
     if (!positions.length) return <NoResultsFallback size="md" message={<Trans>No open positions</Trans>} />;
 
     return (
-        <div className="flex flex-col gap-4 px-6 pb-4 pt-3">
+        <div className={cn('flex flex-col gap-4', className)}>
             {positions.map((position) => (
                 <PositionCard key={position.coin} position={position} />
             ))}
         </div>
     );
+});
+
+/** The Firefly account's open positions, on its profile's Assets tab. */
+export const FireflyPerpsPositions = memo(function FireflyPerpsPositions() {
+    const { evmAddress } = useFireflyProfile();
+    return <PerpsPositionsList address={evmAddress} className="px-6 pb-4 pt-3" />;
 });

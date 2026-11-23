@@ -94,6 +94,7 @@ export function ProfileCategoryTabs({
             [WalletProfileCategory.Activities]: <Trans>Activities</Trans>,
             [WalletProfileCategory.Transactions]: <Trans>Trades</Trans>,
             [WalletProfileCategory.Prediction]: <Trans>Predictions</Trans>,
+            [WalletProfileCategory.Perps]: <Trans>Perps</Trans>,
         }),
         [],
     );

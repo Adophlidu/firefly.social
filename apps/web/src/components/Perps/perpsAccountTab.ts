@@ -3,7 +3,7 @@ import { parseAsStringEnum } from 'nuqs';
 import { toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 
-const PERPS_ACCOUNT_TABS = ['positions', 'orders', 'history', 'comments'] as const;
+const PERPS_ACCOUNT_TABS = ['positions', 'orders', 'history', 'comments', 'traders'] as const;
 
 export type PerpsAccountTab = (typeof PERPS_ACCOUNT_TABS)[number];
 
