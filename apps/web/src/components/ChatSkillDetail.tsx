@@ -17,10 +17,10 @@ import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.
 import { skillInstallSource } from '#/helpers/chatSkills.js';
 import { invalidateChatSkills, useChatSkill } from '#/hooks/useChatSkills.js';
 import {
+    type ChatSkillVersionSummary,
     deleteChatSkill,
     publishChatSkill,
     setChatSkillMode,
-    type ChatSkillVersionSummary,
 } from '#/providers/firefly/agent/ChatSkillsApi.js';
 
 function useSkillMutation() {
