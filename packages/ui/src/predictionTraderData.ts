@@ -71,13 +71,21 @@ function shortAddress(address: string): string {
     return ADDRESS.test(address) ? `${address.slice(0, 6)}…${address.slice(-4)}` : address;
 }
 
+// Polymarket names users who never picked a username `<wallet>-<timestamp>`.
+function isPolymarketPlaceholderName(name: string, wallets: string[]): boolean {
+    const lower = name.toLowerCase();
+    return wallets.some((wallet) => !!wallet && lower.startsWith(`${wallet.toLowerCase()}-`));
+}
+
 /** Map `/v1/polymarket/profile/info` onto the compact card shape. */
 export function parsePolymarketTrader(raw: unknown, address: string, siteUrl: string): PredictionTraderCardData | null {
     const data = unwrapFireflyData(raw);
     if (!isPlainObject(data)) return null;
 
     const wallet = toStr(data.wallet) || toStr(data.proxy) || address;
-    const name = toStr(data.platform_name) || shortAddress(wallet);
+    const platformName = toStr(data.platform_name);
+    const isPlaceholder = isPolymarketPlaceholderName(platformName, [wallet, toStr(data.proxy), address]);
+    const name = (isPlaceholder ? '' : platformName) || shortAddress(wallet);
     const winRate = toNumber(data.win_rate);
 
     return {

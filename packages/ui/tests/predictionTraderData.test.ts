@@ -25,6 +25,13 @@ describe('parsePredictionTraderPayload', () => {
 });
 
 describe('parsePolymarketTrader', () => {
+    it('falls back to the short address for the `<wallet>-<timestamp>` placeholder name', () => {
+        const raw = {
+            data: { platform_name: `${ADDR.toUpperCase().replace('0X', '0x')}-1759935795465`, wallet: ADDR },
+        };
+        expect(parsePolymarketTrader(raw, ADDR, SITE)?.name).toBe('0x1234…abcd');
+    });
+
     it('maps profile/info onto the compact card shape', () => {
         const raw = {
             data: {
