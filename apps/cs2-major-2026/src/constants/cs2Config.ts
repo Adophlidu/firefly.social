@@ -14,11 +14,8 @@ export const CS2_FALLBACK_ACTIVITY_STATUS = 'not_started';
 /** Activity URL used in compose copy and telemetry. */
 export const CS2_EVENT_ACTIVITY_URL = 'https://firefly.social/event/cs2';
 
-/** View Games target on web (and in the web embed). */
-export const CS2_WEB_CATEGORY_PATH = '/predictions/category/esports/cs2';
-
-/** View Games target in the native app: the esports category. */
-export const CS2_NATIVE_CATEGORY_PATH = '/predictions/category/esports';
+/** View Games target: the CS2 prediction sub-category. */
+export const CS2_CATEGORY_PATH = '/predictions/category/esports/cs2';
 
 /** Rows per leaderboard page. */
 export const LEADERBOARD_PAGE_SIZE = 10;
