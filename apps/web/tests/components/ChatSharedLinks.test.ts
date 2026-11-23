@@ -2,7 +2,7 @@
 
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { createQueryClientWrapper, createTestQueryClient } from '@tests/fixtures/queryClient.js';
@@ -45,6 +45,15 @@ function renderLinks() {
 async function openShareActions(index = 0) {
     fireEvent.click(screen.getAllByRole('button', { name: 'More' })[index]!);
 }
+
+beforeEach(() => {
+    // Headless UI menu close() uses ResizeObserver; jsdom does not provide it.
+    globalThis.ResizeObserver = class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+    } as unknown as typeof ResizeObserver;
+});
 
 afterEach(() => {
     cleanup();
