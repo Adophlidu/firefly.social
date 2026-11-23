@@ -1644,9 +1644,6 @@ msgstr "已结算"
 msgid "24H"
 msgstr "24小时"
 
-msgid "This conversation has ended and can't take new messages. Start a new chat to continue."
-msgstr "这个对话已结束，无法继续发送消息。请新开一个对话。"
-
 msgid "PnL"
 msgstr "盈亏"
 
@@ -2141,6 +2138,9 @@ msgstr "对话标题"
 msgid "Ask Question"
 msgstr "提问"
 
+msgid "It can't take new messages. Start a new chat to continue."
+msgstr "无法接收新消息。请开始新对话以继续。"
+
 msgid "Top traders (accounts)"
 msgstr "大户（账户数）"
 
@@ -2171,6 +2171,9 @@ msgstr "兑换"
 
 msgid "Good response"
 msgstr "好的回答"
+
+msgid "This conversation has ended"
+msgstr "此对话已结束"
 
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Binance BTC 多空比（12 小时）"

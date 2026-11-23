@@ -1656,9 +1656,6 @@ msgstr "Resolved"
 msgid "24H"
 msgstr "24H"
 
-msgid "This conversation has ended and can't take new messages. Start a new chat to continue."
-msgstr "This conversation has ended and can't take new messages. Start a new chat to continue."
-
 msgid "PnL"
 msgstr "PnL"
 
@@ -2156,6 +2153,9 @@ msgstr "Chat title"
 msgid "Ask Question"
 msgstr "Ask Question"
 
+msgid "It can't take new messages. Start a new chat to continue."
+msgstr "It can't take new messages. Start a new chat to continue."
+
 msgid "Top traders (accounts)"
 msgstr "Top traders (accounts)"
 
@@ -2186,6 +2186,9 @@ msgstr "Swap"
 
 msgid "Good response"
 msgstr "Good response"
+
+msgid "This conversation has ended"
+msgstr "This conversation has ended"
 
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Binance BTC Long/Short Ratio (12h)"

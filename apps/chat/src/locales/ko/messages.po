@@ -1644,9 +1644,6 @@ msgstr "결산됨"
 msgid "24H"
 msgstr "24시간"
 
-msgid "This conversation has ended and can't take new messages. Start a new chat to continue."
-msgstr "이 대화는 종료되어 새 메시지를 보낼 수 없습니다. 계속하려면 새 채팅을 시작하세요."
-
 msgid "PnL"
 msgstr "손익"
 
@@ -2141,6 +2138,9 @@ msgstr "채팅 제목"
 msgid "Ask Question"
 msgstr "질문하기"
 
+msgid "It can't take new messages. Start a new chat to continue."
+msgstr "새 메시지를 받을 수 없습니다. 계속하려면 새 채팅을 시작하세요."
+
 msgid "Top traders (accounts)"
 msgstr "상위 트레이더 (계정)"
 
@@ -2171,6 +2171,9 @@ msgstr "스왑"
 
 msgid "Good response"
 msgstr "좋은 응답"
+
+msgid "This conversation has ended"
+msgstr "이 대화가 종료되었습니다"
 
 msgid "Binance BTC Long/Short Ratio (12h)"
 msgstr "Binance BTC 롱/숏 비율 (12시간)"
