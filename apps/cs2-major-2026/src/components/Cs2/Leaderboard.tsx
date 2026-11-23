@@ -48,6 +48,9 @@ function initials(name: string, length: number) {
     return name.replace(/^0x/i, '').slice(0, length).toUpperCase() || '?';
 }
 
+/** Keeps the text in place (so the box keeps its size) but paints it as a pulsing bar. */
+const SKELETON_TEXT = 'animate-pulse bg-white/10 text-transparent select-none';
+
 /** Rich-text <strong> tag for next-intl messages; module scope keeps the element type stable. */
 function renderStrong(chunks: ReactNode) {
     return <strong className="text-white">{chunks}</strong>;
@@ -142,18 +145,31 @@ function MyBar({
     // Unchecked joiners are pending, not failed: only a checked miss gets the badge.
     const notQualified = !!entry?.checked && !entry.qualified;
     return (
-        <div className="flex items-center justify-between gap-3 border-2 border-[rgba(230,16,29,0.8)] bg-linear-to-r from-[rgba(230,16,29,0.2)] via-black to-[rgba(230,16,29,0.1)] p-3 shadow-[0_0_25px_0_rgba(230,16,29,0.3)] sm:p-[18px]">
+        <div
+            aria-busy={refreshing}
+            className="flex items-center justify-between gap-3 border-2 border-[rgba(230,16,29,0.8)] bg-linear-to-r from-[rgba(230,16,29,0.2)] via-black to-[rgba(230,16,29,0.1)] p-3 shadow-[0_0_25px_0_rgba(230,16,29,0.3)] sm:p-[18px]"
+        >
             <div className="flex min-w-0 items-center gap-3">
                 <span className="bg-cs2-red font-display flex size-10 shrink-0 items-center justify-center text-base font-medium tracking-[0.05em] text-white">
                     {t('you')}
                 </span>
-                <span className="text-cs2-red font-mono text-sm font-bold tracking-[0.05em]">
+                <span
+                    className={cn(
+                        'font-mono text-sm font-bold tracking-[0.05em]',
+                        refreshing ? SKELETON_TEXT : 'text-cs2-red',
+                    )}
+                >
                     #{entry?.rank ?? '-'}
                 </span>
-                <span className="font-display truncate text-base font-medium tracking-[0.025em] text-white">
+                <span
+                    className={cn(
+                        'font-display truncate text-base font-medium tracking-[0.025em]',
+                        refreshing ? SKELETON_TEXT : 'text-white',
+                    )}
+                >
                     {entry?.nickname ?? nickname}
                 </span>
-                {notQualified ? (
+                {notQualified && !refreshing ? (
                     <span className="text-cs2-red shrink-0 border border-[rgba(230,16,29,0.6)] bg-[rgba(230,16,29,0.2)] px-2 font-mono text-[10px] leading-4 font-bold uppercase">
                         {t('notQualified')}
                     </span>
@@ -167,7 +183,7 @@ function MyBar({
                     <span
                         className={cn(
                             'font-mono text-sm font-bold',
-                            (entry?.pnl ?? 0) < 0 ? 'text-cs2-red-soft' : 'text-cs2-green',
+                            refreshing ? SKELETON_TEXT : (entry?.pnl ?? 0) < 0 ? 'text-cs2-red-soft' : 'text-cs2-green',
                         )}
                     >
                         {formatPnl(entry?.pnl ?? 0)}
@@ -195,7 +211,9 @@ interface LeaderboardProps {
 export const Leaderboard = memo(function Leaderboard({ showMyBar, nickname }: LeaderboardProps) {
     const t = useTranslations('cs2.leaderboard');
     const [page, setPage] = useState(1);
-    const { data, isLoading, refetch, isFetching } = useLeaderboardPage(page);
+    const { data, isLoading, refetch } = useLeaderboardPage(page);
+    // Only a click on Update skeletons the bar; page changes and background refetches don't.
+    const [refreshing, setRefreshing] = useState(false);
     const period = data?.period ?? 1;
 
     const from = data?.totalCount ? (page - 1) * LEADERBOARD_PAGE_SIZE + 1 : 0;
@@ -249,8 +267,11 @@ export const Leaderboard = memo(function Leaderboard({ showMyBar, nickname }: Le
                     <MyBar
                         entry={data?.self ?? null}
                         nickname={nickname}
-                        refreshing={isFetching}
-                        onRefresh={() => void refetch()}
+                        refreshing={refreshing || isLoading}
+                        onRefresh={() => {
+                            setRefreshing(true);
+                            void refetch().finally(() => setRefreshing(false));
+                        }}
                     />
                 </div>
             ) : null}
