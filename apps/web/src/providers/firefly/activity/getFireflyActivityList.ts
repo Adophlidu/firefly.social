@@ -25,7 +25,7 @@ export async function getFireflyActivityList({
     });
     const response = await fetchJson<ActivityListResponse>(url, {
         signal: isServer ? AbortSignal.timeout(5000) : undefined,
-        next: isServer ? { revalidate: 3600, tags: [FIREFLY_ACTIVITY_LIST_TAG] } : undefined,
+        next: isServer ? { revalidate: 60, tags: [FIREFLY_ACTIVITY_LIST_TAG] } : undefined,
     });
     const data = resolveFireflyResponseData(response);
     if (!data.list?.length) return createPageable(EMPTY_LIST, createIndicator(indicator));
