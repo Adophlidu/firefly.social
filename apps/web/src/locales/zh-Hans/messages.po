@@ -5539,9 +5539,6 @@ msgstr "你还没有交易过这个代币呢。"
 msgid "Non-sanctioned address."
 msgstr "非黑名单地址。"
 
-msgid "Disposable email addresses are not supported. Please use a different email address."
-msgstr "不支持一次性邮箱地址，请更换其他邮箱地址。"
-
 msgid "This data could not be refreshed and may be out of date."
 msgstr "这份数据未能刷新，可能已过时。"
 

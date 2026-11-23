@@ -5571,9 +5571,6 @@ msgstr "No has comerciado con este token."
 msgid "Non-sanctioned address."
 msgstr "Dirección no sancionada."
 
-msgid "Disposable email addresses are not supported. Please use a different email address."
-msgstr "Las direcciones de correo desechables no son compatibles. Utilice otra dirección de correo."
-
 msgid "This data could not be refreshed and may be out of date."
 msgstr "No se pudieron actualizar estos datos y es posible que estén desactualizados."
 

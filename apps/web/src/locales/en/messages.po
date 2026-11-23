@@ -5570,9 +5570,6 @@ msgstr "You haven't traded this token."
 msgid "Non-sanctioned address."
 msgstr "Non-sanctioned address."
 
-msgid "Disposable email addresses are not supported. Please use a different email address."
-msgstr "Disposable email addresses are not supported. Please use a different email address."
-
 msgid "This data could not be refreshed and may be out of date."
 msgstr "This data could not be refreshed and may be out of date."
 

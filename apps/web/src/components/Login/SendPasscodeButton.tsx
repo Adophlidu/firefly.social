@@ -4,12 +4,18 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useInterval } from '@dimensiondev/hooks/useInterval';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { FireflyApiError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { DisposableEmailError, OTPExceededMaximumLimit } from '#/constants/error.js';
+import { OTPExceededMaximumLimit } from '#/constants/error.js';
 import { EMAIL_REGEX } from '#/constants/regexp.js';
-import { enqueueMessageFromError, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import {
+    enqueueErrorMessage,
+    enqueueMessageFromError,
+    enqueueSuccessMessage,
+    enqueueWarningMessage,
+} from '#/helpers/enqueueMessage.js';
 import { generateEmailOTP } from '#/providers/firefly/auth/generateEmailOTP.js';
 
 interface Props {
@@ -48,10 +54,11 @@ export function SendPasscodeButton({ email, disabled, onSent }: Props) {
                 enqueueWarningMessage(
                     <Trans>You have exceeded the maximum number of attempts. Please try again later.</Trans>,
                 );
-            } else if (error instanceof DisposableEmailError) {
-                enqueueWarningMessage(
-                    <Trans>Disposable email addresses are not supported. Please use a different email address.</Trans>,
-                );
+            } else if (error instanceof FireflyApiError) {
+                // The backend refused the request (it answers a blocked address with a
+                // deliberately vague "Request failed"). Its message is the whole story,
+                // so show that instead of a client stack trace.
+                enqueueErrorMessage(<Trans>Failed to send.</Trans>, { description: error.message });
             } else {
                 enqueueMessageFromError(error, <Trans>Failed to send.</Trans>);
             }
