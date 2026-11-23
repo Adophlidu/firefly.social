@@ -46,6 +46,35 @@ function formatUsdValue(value: number, stocks: boolean) {
     return usd ? <>${renderShrankPrice(usd)}</> : '-';
 }
 
+/** The 24h price change as the design shows it: two decimals, no plus sign. Null when there is nothing to show. */
+function formatPriceChange(change: string | undefined) {
+    if (!change) return null;
+    const percent = Number(change);
+    if (!Number.isFinite(percent)) return null;
+    // Round first: a move that rounds to 0.00% (or a "0" the backend sends for no quote) says nothing.
+    const rounded = Number(percent.toFixed(2));
+    if (rounded === 0) return null;
+    return { text: `${rounded.toFixed(2)}%`, isLoss: rounded < 0 };
+}
+
+function TokenValue({ token, stocks }: { token: TokenAsset; stocks: boolean }) {
+    const change = formatPriceChange(token.tokenPriceChange24h);
+    return (
+        <div className="flex shrink-0 flex-col items-end">
+            <span className="text-[15px] font-semibold leading-[22px] text-main">
+                {formatUsdValue(getUsdValue(token), stocks)}
+            </span>
+            {change ? (
+                <span
+                    className={cn('text-sm font-medium leading-5', change.isLoss ? 'text-[#FA4646]' : 'text-[#0CBB75]')}
+                >
+                    {change.text}
+                </span>
+            ) : null}
+        </div>
+    );
+}
+
 /** Holdings of the account's Firefly EVM + Solana wallets: crypto, or tokenized stocks. */
 export const FireflyTokenList = memo(function FireflyTokenList({ stocks }: { stocks: boolean }) {
     const { evmAddress, solanaAddress } = useFireflyProfile();
@@ -100,9 +129,7 @@ export const FireflyTokenList = memo(function FireflyTokenList({ stocks }: { sto
                                 <span className="shrink-0">{token.symbol}</span>
                             </span>
                         </div>
-                        <span className="shrink-0 text-right text-[15px] font-semibold leading-[22px] text-main">
-                            {formatUsdValue(getUsdValue(token), stocks)}
-                        </span>
+                        <TokenValue token={token} stocks={stocks} />
                     </div>
                 </Link>
             ))}

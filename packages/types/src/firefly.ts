@@ -182,6 +182,8 @@ export interface TokenAsset {
     address: string;
     balance: string;
     tokenPrice: string;
+    /** 24h price change in percent units ("1.67" is +1.67%); empty when the backend has no quote. */
+    tokenPriceChange24h?: string;
     tokenType: string;
     isRiskToken: boolean;
     /** Tokenized US stock (RWA); the wallet lists these under Stocks instead of Crypto. */
