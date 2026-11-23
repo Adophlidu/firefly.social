@@ -12,7 +12,7 @@ import { Pagination } from '#/components/Cs2/Pagination.js';
 import { SectionTitle } from '#/components/Cs2/SectionTitle.js';
 import { LEADERBOARD_PAGE_SIZE } from '#/constants/cs2Config.js';
 import { formatPnl, formatUsd } from '#/helpers/formatAmount.js';
-import { openXProfile } from '#/helpers/openPolymarketEvent.js';
+import { openFireflyProfileTrades } from '#/helpers/openPolymarketEvent.js';
 import { useLeaderboardPage } from '#/hooks/useCampaign.js';
 import type { LeaderboardEntry, LeaderboardSelf } from '#/services/cs2Major/index.js';
 
@@ -75,7 +75,6 @@ const PERIODS = [1, 2] as const;
 
 function Row({ entry }: { entry: LeaderboardEntry }) {
     const t = useTranslations('cs2.leaderboard');
-    const handle = entry.handle;
     const podium = PODIUM[entry.rank - 1];
     const Crown = podium?.Crown;
     return (
@@ -97,12 +96,10 @@ function Row({ entry }: { entry: LeaderboardEntry }) {
             </div>
             <button
                 type="button"
-                disabled={!handle}
                 onClick={() => {
-                    if (!handle) return;
-                    openXProfile(handle).catch(() => toast.error(t('openProfileError')));
+                    openFireflyProfileTrades(entry.id).catch(() => toast.error(t('openProfileError')));
                 }}
-                className="flex min-w-0 items-center gap-3 text-left enabled:cursor-pointer enabled:hover:opacity-80"
+                className="flex min-w-0 cursor-pointer items-center gap-3 text-left hover:opacity-80"
             >
                 <Avatar
                     entry={entry}

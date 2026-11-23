@@ -1,4 +1,3 @@
-import { SourceInURL } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 
@@ -8,6 +7,11 @@ import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
 
 function eventDetailPath(eventSlug: string): string {
     return `/polymarket/event/${encodeURIComponent(eventSlug.trim())}`;
+}
+
+/** Firefly account prediction tab (`/profile/firefly/:uid/trades`). */
+function fireflyProfileTradesPath(accountId: string): string {
+    return `/profile/firefly/${encodeURIComponent(accountId.trim())}/trades`;
 }
 
 /** Opens a match's Polymarket event: native deeplink, host navigation in the embed, else a new tab. */
@@ -27,9 +31,9 @@ export async function openPolymarketEventDetail(eventSlug: string): Promise<void
     window.open(`${getFireflyWebOrigin()}${path}`, '_blank', 'noopener,noreferrer');
 }
 
-/** Opens a predictor's Firefly X profile in a new tab, like Hotpot; native has no tabs, so it opens the URL in the app. */
-export async function openXProfile(handle: string): Promise<void> {
-    const path = `/profile/${SourceInURL.X}/${encodeURIComponent(handle.trim())}`;
+/** Opens a predictor's Firefly prediction tab; native has no tabs, so it opens the URL in the app. */
+export async function openFireflyProfileTrades(accountId: string): Promise<void> {
+    const path = fireflyProfileTradesPath(accountId);
 
     if (nativeBridgeProvider.supported) {
         await requestNativeBridge(SupportedMethod.OPEN_URL, { url: `https://firefly.social${path}` });
