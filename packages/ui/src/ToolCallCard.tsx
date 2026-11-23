@@ -333,13 +333,17 @@ export const ToolCallCard = memo(function ToolCallCard({
                             />
                         ) : !walletApproval && options.length > 0 ? (
                             <div className="flex flex-wrap gap-2">
-                                {options.map((option) => (
+                                {options.map((option, index) => (
                                     <button
                                         key={option.id}
                                         type="button"
-                                        className={cn('rounded-full px-4 py-1.5 text-sm font-bold', {
-                                            'bg-danger text-primaryBottom': option.style === 'danger',
-                                            'bg-main text-primaryBottom': option.style !== 'danger',
+                                        className={cn('rounded-full border px-4 py-1.5 text-sm font-bold', {
+                                            'border-danger bg-danger text-primaryBottom': option.style === 'danger',
+                                            // First option is the primary action; the rest (e.g. Cancel) are outlined.
+                                            'border-main bg-main text-primaryBottom':
+                                                option.style !== 'danger' && index === 0,
+                                            'border-line text-main hover:bg-lightBg':
+                                                option.style !== 'danger' && index > 0,
                                         })}
                                         onClick={() =>
                                             inputRequest &&
