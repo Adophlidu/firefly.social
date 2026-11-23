@@ -1,23 +1,21 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 
-import { CS2_CATEGORY_PATH } from '#/constants/cs2Config.js';
+import { CS2_CATEGORY_PATH, CS2_NATIVE_CATEGORY_URL } from '#/constants/cs2Config.js';
 import { getFireflyWebOrigin } from '#/constants/fireflyApiUrl.js';
 import { isEmbedded } from '#/helpers/isEmbedded.js';
 import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
 
 /**
- * View Games opens the CS2 prediction sub-category, like LoL's openLolCategory:
- *  - native app → OPEN_URL with the web URL. The app's esports deeplink can't
- *    select a sub-category, so the full path falls back to its in-app web view.
+ * View Games opens the CS2 prediction sub-category:
+ *  - native app → the native esports tab. Neither app can deeplink to a
+ *    sub-category yet, and the web path only opens a Safari sheet on iOS.
  *  - firefly.social embed → NAVIGATE (stays in the shell)
  *  - standalone browser → new tab
  */
 export async function openCs2Games(): Promise<void> {
-    const url = `${getFireflyWebOrigin()}${CS2_CATEGORY_PATH}`;
-
     if (nativeBridgeProvider.supported) {
-        await requestNativeBridge(SupportedMethod.OPEN_URL, { url });
+        await requestNativeBridge(SupportedMethod.OPEN_URL, { url: CS2_NATIVE_CATEGORY_URL });
         return;
     }
 
@@ -26,7 +24,7 @@ export async function openCs2Games(): Promise<void> {
         return;
     }
 
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.open(`${getFireflyWebOrigin()}${CS2_CATEGORY_PATH}`, '_blank', 'noopener,noreferrer');
 }
 
 /** Goes back out of the event page, to the native screen or the host's previous route. */
