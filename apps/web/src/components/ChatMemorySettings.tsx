@@ -263,7 +263,7 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                             <NoResultsFallback
                                 size="md"
                                 icon={<BrainIcon />}
-                                message={<Trans>Firefly AI hasn&apos;t remembered anything about you yet.</Trans>}
+                                message={<Trans>No memories yet.</Trans>}
                             />
                         ) : (
                             <div className="flex flex-col pt-2">

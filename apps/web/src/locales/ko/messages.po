@@ -6465,6 +6465,9 @@ msgstr "개인 주소에 대한 세금 변경이 발견되지 않았습니다."
 msgid "@Me"
 msgstr "@Me"
 
+msgid "No memories yet."
+msgstr "아직 기억이 없습니다."
+
 msgid "View Finished"
 msgstr "종료된 항목 보기"
 
@@ -6752,9 +6755,6 @@ msgstr "개인정보"
 
 msgid "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
 msgstr "<0/>님과 <1/>님이 회원님의 <2>{itemType, select, article {아티클} betActivity {베팅 활동} daoActivity {DAO 활동} other {콘텐츠}}</2>에 좋아요를 눌렀습니다"
-
-msgid "Firefly AI hasn't remembered anything about you yet."
-msgstr "Firefly AI가 아직 기억한 내용이 없습니다."
 
 msgid "Edit 1 file"
 msgstr "파일 1개 편집"

@@ -6503,6 +6503,9 @@ msgstr "No tax changes found for personal addresses."
 msgid "@Me"
 msgstr "@Me"
 
+msgid "No memories yet."
+msgstr "No memories yet."
+
 msgid "View Finished"
 msgstr "View Finished"
 
@@ -6791,9 +6794,6 @@ msgstr "Privacy"
 
 msgid "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
 msgstr "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
-
-msgid "Firefly AI hasn't remembered anything about you yet."
-msgstr "Firefly AI hasn't remembered anything about you yet."
 
 msgid "Edit 1 file"
 msgstr "Edit 1 file"

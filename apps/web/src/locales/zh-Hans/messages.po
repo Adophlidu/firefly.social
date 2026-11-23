@@ -6465,6 +6465,9 @@ msgstr "未发现个人地址的税务变更。"
 msgid "@Me"
 msgstr "@Me"
 
+msgid "No memories yet."
+msgstr "暂无记忆。"
+
 msgid "View Finished"
 msgstr "查看已结束赛事"
 
@@ -6752,9 +6755,6 @@ msgstr "隐私"
 
 msgid "<0/> and <1/> liked your <2>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</2>"
 msgstr "<0/> 和 <1/> 点赞了你的<2>{itemType, select, article {文章} betActivity {投注动态} daoActivity {DAO 活动} other {内容}}</2>"
-
-msgid "Firefly AI hasn't remembered anything about you yet."
-msgstr "Firefly AI 还没有记住关于你的任何内容。"
 
 msgid "Edit 1 file"
 msgstr "编辑了 1 个文件"
