@@ -88,7 +88,9 @@ export const MyRewards = memo(function MyRewards({ className }: { className?: st
                     ))}
                 </ul>
             ) : (
-                <p className="rounded-2xl bg-white px-4 py-12 text-center text-sm text-[#a2a2a2]">{t('empty')}</p>
+                <p className="rounded-2xl bg-white px-4 py-12 text-center text-sm whitespace-pre-line text-[#a2a2a2]">
+                    {t('empty')}
+                </p>
             )}
         </div>
     );

@@ -103,7 +103,7 @@
                 "daily_reward": "Daily Check-in Reward",
                 "rank_reward": "Prediction Leaderboard Reward"
             },
-            "empty": "No rewards yet. Daily rewards land after each match day is settled.",
+            "empty": "No rewards yet.\nDaily rewards land after each match day is settled.",
             "loading": "Loading rewards…",
             "back": "Back",
             "close": "Close",
