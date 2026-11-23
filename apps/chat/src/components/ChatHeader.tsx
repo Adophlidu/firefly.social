@@ -211,26 +211,35 @@ function ChatHeaderTitle({ thread, embedded }: { thread: ChatHeaderThread; embed
     };
 
     if (isEditing) {
+        // The hidden mirror sizes the shared grid cell, so the input grows with its text.
         return (
-            <input
-                ref={inputRef}
-                type="text"
-                aria-label={t`Chat title`}
-                value={draftTitle}
-                maxLength={TITLE_MAX_LENGTH}
-                className="-ml-2 h-[30px] w-full min-w-0 max-w-sm rounded-lg border-0 bg-lightBg px-2 text-medium font-bold leading-[22px] text-main outline-none focus:ring-0"
-                onChange={(event) => setDraftTitle(event.target.value)}
-                onBlur={commitRename}
-                onKeyDown={(event) => {
-                    if (event.key === 'Enter') {
-                        event.preventDefault();
-                        commitRename();
-                    } else if (event.key === 'Escape') {
-                        event.preventDefault();
-                        setDraftTitle(null);
-                    }
-                }}
-            />
+            <div className="-ml-2 inline-grid min-w-16 max-w-sm">
+                <span
+                    aria-hidden
+                    className="invisible col-start-1 row-start-1 truncate whitespace-pre px-2 text-medium font-bold leading-[22px]"
+                >
+                    {draftTitle || ' '}
+                </span>
+                <input
+                    ref={inputRef}
+                    type="text"
+                    aria-label={t`Chat title`}
+                    value={draftTitle}
+                    maxLength={TITLE_MAX_LENGTH}
+                    className="col-start-1 row-start-1 h-[30px] w-full min-w-0 rounded-lg border-0 bg-lightBg px-2 text-medium font-bold leading-[22px] text-main outline-none focus:ring-0"
+                    onChange={(event) => setDraftTitle(event.target.value)}
+                    onBlur={commitRename}
+                    onKeyDown={(event) => {
+                        if (event.key === 'Enter') {
+                            event.preventDefault();
+                            commitRename();
+                        } else if (event.key === 'Escape') {
+                            event.preventDefault();
+                            setDraftTitle(null);
+                        }
+                    }}
+                />
+            </div>
         );
     }
 
