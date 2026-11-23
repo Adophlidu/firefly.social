@@ -3,7 +3,7 @@
 import NotionIcon from '@dimensiondev/assets/brands/notion.svg';
 import OkxIcon from '@dimensiondev/assets/brands/okx.svg';
 import TodoistIcon from '@dimensiondev/assets/brands/todoist.svg';
-import TelegramIcon from '@dimensiondev/assets/telegram.svg';
+import TelegramIcon from '@dimensiondev/assets/telegram-round.svg';
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
@@ -22,7 +22,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
-import { Fragment, memo, type ReactNode, useState } from 'react';
+import { Fragment, type FunctionComponent, memo, type ReactNode, type SVGAttributes, useState } from 'react';
 
 import { CredentialDetail } from '#/components/ChatCredentialsPanel.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
@@ -45,10 +45,25 @@ import { startThirdPartyAuth } from '#/services/startThirdPartyAuth.js';
 /** Telegram is hidden in production for now; preview and local builds still show it. */
 const SHOW_TELEGRAM = !IS_PRODUCTION;
 
-const CONNECTOR_ICONS: Record<string, typeof NotionIcon> = {
+/** Brand marks in this list share one size so the row logos line up. */
+const CONNECTION_ICON_SIZE = 32;
+const connectionIconClassName = 'size-8 shrink-0';
+
+const CONNECTOR_ICONS: Record<string, FunctionComponent<SVGAttributes<SVGElement>>> = {
     notion: NotionIcon,
     todoist: TodoistIcon,
 };
+
+function ConnectionBrandIcon({ Icon }: { Icon: FunctionComponent<SVGAttributes<SVGElement>> }) {
+    return (
+        <Icon
+            width={CONNECTION_ICON_SIZE}
+            height={CONNECTION_ICON_SIZE}
+            className={connectionIconClassName}
+            aria-hidden
+        />
+    );
+}
 
 function GenericConnectionIcon() {
     return (
@@ -60,7 +75,7 @@ function GenericConnectionIcon() {
 
 function ConnectorIcon({ id }: { id: string }) {
     const Icon = CONNECTOR_ICONS[id];
-    return Icon ? <Icon width={32} height={32} className="shrink-0" aria-hidden /> : <GenericConnectionIcon />;
+    return Icon ? <ConnectionBrandIcon Icon={Icon} /> : <GenericConnectionIcon />;
 }
 
 /** Joins a row's type and detail the way the subtitle reads: `Connector · Acme`. */
@@ -164,7 +179,7 @@ const TelegramRow = memo(function TelegramRow({
 
     return (
         <IntegrationRow
-            icon={<TelegramIcon width={32} height={32} className="shrink-0" />}
+            icon={<ConnectionBrandIcon Icon={TelegramIcon} />}
             title={<Trans>Telegram</Trans>}
             description={failed ? <Trans>Failed to load status.</Trans> : <Trans>Chat app</Trans>}
             trailing={
@@ -213,13 +228,7 @@ const CredentialRow = memo(function CredentialRow({
 
     return (
         <IntegrationRow
-            icon={
-                info.provider === 'okx_cex' ? (
-                    <OkxIcon width={32} height={32} className="shrink-0" aria-hidden />
-                ) : (
-                    <GenericConnectionIcon />
-                )
-            }
+            icon={info.provider === 'okx_cex' ? <ConnectionBrandIcon Icon={OkxIcon} /> : <GenericConnectionIcon />}
             title={label}
             description={subtitle(<Trans>API key</Trans>, stored?.fields.key)}
             trailing={
@@ -381,6 +390,7 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
             ),
         });
     }
+
     for (const info of providers) {
         const credential = stored.find((entry) => entry.provider === info.provider);
         entries.push({
@@ -389,6 +399,7 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
             row: <CredentialRow info={info} stored={credential} onOpen={() => setFormProvider(info.provider)} />,
         });
     }
+
     for (const connector of connectors.data ?? []) {
         entries.push({
             key: `connector:${connector.id}`,
@@ -396,6 +407,7 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
             row: <ConnectorRow connector={connector} />,
         });
     }
+
     const active = entries.filter((entry) => entry.active);
     const inactive = entries.filter((entry) => !entry.active);
 
