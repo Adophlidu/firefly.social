@@ -202,6 +202,8 @@ function ChatHeaderTitle({ thread, embedded }: { thread: ChatHeaderThread; embed
         return () => cancelAnimationFrame(frame);
     }, [isEditing]);
 
+    const startRename = () => setDraftTitle(thread.title ?? '');
+
     const commitRename = () => {
         const trimmed = draftTitle?.trim();
         setDraftTitle(null);
@@ -216,7 +218,7 @@ function ChatHeaderTitle({ thread, embedded }: { thread: ChatHeaderThread; embed
                 aria-label={t`Chat title`}
                 value={draftTitle}
                 maxLength={TITLE_MAX_LENGTH}
-                className="h-8 w-full min-w-0 max-w-sm rounded-lg border-0 bg-lightBg px-2 text-medium font-bold text-main outline-none focus:ring-0"
+                className="-ml-2 h-[30px] w-full min-w-0 max-w-sm rounded-lg border-0 bg-lightBg px-2 text-medium font-bold leading-[22px] text-main outline-none focus:ring-0"
                 onChange={(event) => setDraftTitle(event.target.value)}
                 onBlur={commitRename}
                 onKeyDown={(event) => {
@@ -237,35 +239,37 @@ function ChatHeaderTitle({ thread, embedded }: { thread: ChatHeaderThread; embed
     }
 
     return (
-        <MoreActionMenu
-            className="-ml-2 min-w-0"
-            buttonClassName="min-w-0 max-w-full shrink gap-1.5 rounded-lg px-2 py-1 text-medium font-bold leading-[22px] text-main hover:bg-lightBg"
-            buttonProps={{ 'aria-label': title }}
-            button={
-                <>
-                    <span className="min-w-0 truncate">{title}</span>
-                    <ChevronDownIcon width={14} height={14} strokeWidth={2.5} className="shrink-0 text-second" />
-                </>
-            }
-        >
-            <MenuGroup anchor={{ to: 'bottom start', gap: 4 }} className="min-w-44">
-                <MenuActionItem
-                    icon={<EditIcon className="size-4" />}
-                    onSelect={() => setDraftTitle(thread.title ?? '')}
-                >
-                    <Trans>Rename</Trans>
-                </MenuActionItem>
-                {!embedded || thread.isArchived ? null : (
-                    <MenuActionItem icon={<ArchiveIcon className="size-4" />} onSelect={thread.onArchive}>
-                        <Trans>Archive</Trans>
+        <div className="-ml-2 flex min-w-0 items-center gap-0.5">
+            <button
+                type="button"
+                title={t`Rename`}
+                className="min-w-0 truncate rounded-lg px-2 py-1 text-left text-medium font-bold leading-[22px] text-main hover:bg-lightBg"
+                onClick={startRename}
+            >
+                {title}
+            </button>
+            <MoreActionMenu
+                className="shrink-0"
+                buttonClassName="size-[30px] justify-center rounded-lg text-second hover:bg-lightBg"
+                buttonProps={{ 'aria-label': t`More` }}
+                button={<ChevronDownIcon width={14} height={14} strokeWidth={2.5} />}
+            >
+                <MenuGroup anchor={{ to: 'bottom start', gap: 4 }} className="min-w-44">
+                    <MenuActionItem icon={<EditIcon className="size-4" />} onSelect={startRename}>
+                        <Trans>Rename</Trans>
                     </MenuActionItem>
-                )}
-                {embedded ? (
-                    <MenuActionItem danger icon={<DeleteIcon className="size-4" />} onSelect={thread.onDelete}>
-                        <Trans>Delete</Trans>
-                    </MenuActionItem>
-                ) : null}
-            </MenuGroup>
-        </MoreActionMenu>
+                    {!embedded || thread.isArchived ? null : (
+                        <MenuActionItem icon={<ArchiveIcon className="size-4" />} onSelect={thread.onArchive}>
+                            <Trans>Archive</Trans>
+                        </MenuActionItem>
+                    )}
+                    {embedded ? (
+                        <MenuActionItem danger icon={<DeleteIcon className="size-4" />} onSelect={thread.onDelete}>
+                            <Trans>Delete</Trans>
+                        </MenuActionItem>
+                    ) : null}
+                </MenuGroup>
+            </MoreActionMenu>
+        </div>
     );
 }
