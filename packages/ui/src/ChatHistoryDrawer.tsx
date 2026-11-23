@@ -9,7 +9,7 @@ import { type ChatHistorySession, ChatHistorySessionRow } from '@dimensiondev/ui
 import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { type ChatHistoryTimeGroup, groupChatSessions } from '@dimensiondev/ui/sortChatSessions';
+import { type ChatHistoryTimeGroup, groupChatSessions, sortChatSessions } from '@dimensiondev/ui/sortChatSessions';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { UnderlineTab, UnderlineTabs } from '@dimensiondev/ui/UnderlineTabs';
 import { Dialog, Transition } from '@headlessui/react';
@@ -36,6 +36,9 @@ function ChatHistoryGroupLabel({ group }: { group: ChatHistoryTimeGroup }) {
 }
 
 type ChatHistoryTab = 'chats' | 'bookmarks' | 'telegram';
+
+/** Rows the Chats tab shows when it links to a full list through `onViewAll`. */
+export const CHAT_HISTORY_DRAWER_LIMIT = 20;
 
 /** One paged thread list: the Chats tab, or the Bookmarks tab. */
 export interface ChatHistorySessionsProps {
@@ -71,9 +74,16 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
     empty,
     showChannelIcon = true,
     loadMoreKey,
+    onViewAll,
     ...rowHandlers
 }: ChatHistorySessionsProps &
-    ChatHistoryRowHandlers & { empty: ReactNode; showChannelIcon?: boolean; loadMoreKey?: number }) {
+    ChatHistoryRowHandlers & {
+        empty: ReactNode;
+        showChannelIcon?: boolean;
+        loadMoreKey?: number;
+        /** Caps the list at CHAT_HISTORY_DRAWER_LIMIT rows and ends it with a View all link. */
+        onViewAll?: () => void;
+    }) {
     if (sessions === undefined && error) {
         return (
             <div className="flex flex-1 flex-col items-center justify-center gap-4">
@@ -102,10 +112,21 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
         );
     }
 
+    const viewAllButton = onViewAll ? (
+        <button
+            type="button"
+            className="text-second hover:text-main px-3 py-2 text-left text-sm font-medium transition-colors"
+            onClick={onViewAll}
+        >
+            <Trans>View all</Trans>
+        </button>
+    ) : null;
+
     if (sessions.length === 0) {
         return (
             <div className="flex flex-1 flex-col items-center justify-center">
                 {empty}
+                {viewAllButton}
                 {hasMore && onLoadMore ? (
                     <ElementAnchor
                         key={loadMoreKey}
@@ -121,9 +142,12 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
     }
 
     const { activeSessionId, streamingSessionId, ...handlers } = rowHandlers;
+    const visibleSessions = onViewAll ? sortChatSessions(sessions).slice(0, CHAT_HISTORY_DRAWER_LIMIT) : sessions;
+    // A capped list pages only until it can fill its rows.
+    const canLoadMore = hasMore && !!onLoadMore && (!onViewAll || sessions.length < CHAT_HISTORY_DRAWER_LIMIT);
     return (
         <ul className="flex flex-col p-2">
-            {groupChatSessions(sessions).map((group) => (
+            {groupChatSessions(visibleSessions).map((group) => (
                 <li key={group.key} className="flex flex-col gap-0.5 pt-3 first:pt-0">
                     <div className="text-second px-3 py-1 text-xs font-medium tracking-wide">
                         <ChatHistoryGroupLabel group={group.key} />
@@ -142,7 +166,7 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
                     </ul>
                 </li>
             ))}
-            {hasMore && onLoadMore ? (
+            {canLoadMore ? (
                 <li>
                     {/* A filtered list can stay shorter than the viewport, so the anchor never
                         leaves view and would not ask again. Remounting it per loaded page re-arms it. */}
@@ -150,13 +174,14 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
                         key={loadMoreKey}
                         className="h-8"
                         callback={() => {
-                            if (!isLoadingMore) onLoadMore();
+                            if (!isLoadingMore) onLoadMore?.();
                         }}
                     >
                         {isLoadingMore ? <LoadingIcon size="sm" className="text-second" /> : null}
                     </ElementAnchor>
                 </li>
             ) : null}
+            {viewAllButton ? <li className="flex flex-col pt-1">{viewAllButton}</li> : null}
         </ul>
     );
 });
@@ -183,6 +208,8 @@ export interface ChatHistoryDrawerProps extends ChatHistorySessionsProps {
     telegramTab?: boolean;
     /** Replaces the Telegram tab's empty placeholder text and adds an action, such as a connect prompt. */
     telegramEmpty?: { message: ReactNode; action?: ReactNode };
+    /** Caps the Chats tab at CHAT_HISTORY_DRAWER_LIMIT rows and ends it with a View all link to the full list. */
+    onViewAll?: () => void;
 }
 
 export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
@@ -206,6 +233,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     bookmarks,
     telegramTab = false,
     telegramEmpty,
+    onViewAll,
 }: ChatHistoryDrawerProps) {
     const { t } = useLingui();
     const { setRef } = useDisableScrollPassive();
@@ -352,6 +380,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                         isLoadingMore={isLoadingMore}
                                         onLoadMore={onLoadMore}
                                         loadMoreKey={telegramTab ? sessions?.length : undefined}
+                                        onViewAll={onViewAll}
                                         {...rowHandlers}
                                         empty={
                                             <NoResultsFallback

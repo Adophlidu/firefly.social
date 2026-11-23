@@ -394,6 +394,9 @@ msgstr "該空間不存在。"
 msgid "1H Totals"
 msgstr "上半場總分"
 
+msgid "Shared"
+msgstr "已分享"
+
 msgid "Failed to apply draft post."
 msgstr "套用草稿貼文失敗"
 
@@ -1668,6 +1671,9 @@ msgstr "獲勝"
 msgid "Redeem code"
 msgstr "兌換碼"
 
+msgid "No chats match your search."
+msgstr "沒有符合搜尋的對話。"
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "核准 {who} 支出 {formatted} {0}"
@@ -1779,6 +1785,9 @@ msgstr "<0>今日</0><1>${0}</1>"
 
 msgid "Insufficient Balance for Gas Fee"
 msgstr "餘額不足以支付手續費"
+
+msgid "Search chats"
+msgstr "搜尋對話"
 
 msgid "Withdrawal submitted."
 msgstr "提現已提交。"
@@ -3377,6 +3386,9 @@ msgstr "成交量 (份)"
 
 msgid "Notify you when a reply finishes while you are away."
 msgstr "離開期間回覆完成時通知你。"
+
+msgid "Chats you share will appear here."
+msgstr "你分享的對話會顯示在這裡。"
 
 msgid "Zoom out"
 msgstr "縮小"
@@ -6602,6 +6614,9 @@ msgstr "雙方都擊殺男爵"
 msgid "Unwrap"
 msgstr "不換行"
 
+msgid "No chats yet."
+msgstr "還沒有對話。"
+
 msgid "Failed to unlike the comment."
 msgstr "收回讚失敗。"
 
@@ -7132,6 +7147,9 @@ msgstr "網站不得超過 {maxWebsiteSize} 字元"
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "使用 Firefly App 掃碼登入帳戶"
+
+msgid "Archived"
+msgstr "已封存"
 
 msgctxt "GIF category"
 msgid "Sad"
@@ -8538,6 +8556,9 @@ msgstr "新增代幣"
 
 msgid "Different Account Detected"
 msgstr "檢測到帳戶衝突"
+
+msgid "New session"
+msgstr "新工作階段"
 
 msgid "Market view"
 msgstr "市場檢視"

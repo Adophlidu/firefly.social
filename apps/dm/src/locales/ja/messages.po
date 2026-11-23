@@ -1257,6 +1257,9 @@ msgstr "すべて"
 msgid "Open {title}"
 msgstr "{title} を開く"
 
+msgid "View all"
+msgstr "すべて表示"
+
 msgid "Attach files"
 msgstr "ファイルを添付"
 

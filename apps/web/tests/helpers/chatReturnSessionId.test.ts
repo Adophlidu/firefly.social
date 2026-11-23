@@ -7,7 +7,7 @@ describe('returnSessionId', () => {
         expect(returnSessionId('session-a')).toBe('session-a');
     });
 
-    test.each([undefined, '', 'a/b', 'artifacts', 'settings', 'share'])('rejects %j', (value) => {
+    test.each([undefined, '', 'a/b', 'artifacts', 'recents', 'settings', 'share'])('rejects %j', (value) => {
         expect(returnSessionId(value)).toBeNull();
     });
 });

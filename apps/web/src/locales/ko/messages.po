@@ -394,6 +394,9 @@ msgstr "이 스페이스는 존재하지 않습니다."
 msgid "1H Totals"
 msgstr "전반 합계"
 
+msgid "Shared"
+msgstr "공유됨"
+
 msgid "Failed to apply draft post."
 msgstr "임시 게시물 적용에 실패했습니다."
 
@@ -1668,6 +1671,9 @@ msgstr "승리"
 msgid "Redeem code"
 msgstr "코드 사용"
 
+msgid "No chats match your search."
+msgstr "검색과 일치하는 채팅이 없습니다."
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
@@ -1779,6 +1785,9 @@ msgstr "<0>오늘</0><1>${0}</1>"
 
 msgid "Insufficient Balance for Gas Fee"
 msgstr "가스 수수료를 위한 잔액이 부족합니다"
+
+msgid "Search chats"
+msgstr "채팅 검색"
 
 msgid "Withdrawal submitted."
 msgstr "출금이 제출되었습니다."
@@ -3377,6 +3386,9 @@ msgstr "거래량(지분)"
 
 msgid "Notify you when a reply finishes while you are away."
 msgstr "자리를 비운 사이 답변이 완료되면 알려 드립니다."
+
+msgid "Chats you share will appear here."
+msgstr "공유한 채팅이 여기에 표시됩니다."
 
 msgid "Zoom out"
 msgstr "축소"
@@ -6602,6 +6614,9 @@ msgstr "양 팀 바론 처치"
 msgid "Unwrap"
 msgstr "줄 바꿈 해제"
 
+msgid "No chats yet."
+msgstr "아직 채팅이 없습니다."
+
 msgid "Failed to unlike the comment."
 msgstr "댓글 좋아요 취소에 실패했습니다."
 
@@ -7132,6 +7147,9 @@ msgstr "웹사이트는 {maxWebsiteSize}자를 초과할 수 없습니다"
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "Firefly 앱으로 QR 코드를 스캔하여 계정에 접속하세요"
+
+msgid "Archived"
+msgstr "보관됨"
 
 msgctxt "GIF category"
 msgid "Sad"
@@ -8538,6 +8556,9 @@ msgstr "토큰 추가"
 
 msgid "Different Account Detected"
 msgstr "다른 계정이 감지되었습니다"
+
+msgid "New session"
+msgstr "새 세션"
 
 msgid "Market view"
 msgstr "마켓 보기"

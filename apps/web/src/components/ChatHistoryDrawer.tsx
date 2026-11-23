@@ -44,6 +44,8 @@ interface ChatHistoryDrawerProps {
     onNewChat: () => void;
     onArchive?: (sessionId: string) => void;
     onRename?: (sessionId: string, title: string) => void;
+    /** Opens the full list at `/chat/recents`; the Chats tab then stops at 20 rows. */
+    onViewAll?: () => void;
 }
 
 /**
@@ -63,6 +65,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onNewChat,
     onArchive,
     onRename,
+    onViewAll,
 }: ChatHistoryDrawerProps) {
     const { patchSessions, archiveSession, deleteSession } = useChatSessionActions({
         activeSessionId,
@@ -131,6 +134,14 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             onArchive={archiveSession}
             onDelete={deleteSession}
             telegramTab
+            onViewAll={
+                onViewAll
+                    ? () => {
+                          onClose();
+                          onViewAll();
+                      }
+                    : undefined
+            }
             telegramEmpty={
                 connections.isFetched && !telegramConnected
                     ? {

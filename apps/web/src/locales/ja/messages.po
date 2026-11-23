@@ -394,6 +394,9 @@ msgstr "このスペースは存在しません。"
 msgid "1H Totals"
 msgstr "前半合計"
 
+msgid "Shared"
+msgstr "共有済み"
+
 msgid "Failed to apply draft post."
 msgstr "下書き投稿の適用に失敗しました。"
 
@@ -1668,6 +1671,9 @@ msgstr "勝利"
 msgid "Redeem code"
 msgstr "引き換えコード"
 
+msgid "No chats match your search."
+msgstr "検索に一致するチャットはありません。"
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who} が {formatted} {0} を使用することを承認"
@@ -1779,6 +1785,9 @@ msgstr "<0>本日</0><1>${0}</1>"
 
 msgid "Insufficient Balance for Gas Fee"
 msgstr "ガス代の残高が不足しています"
+
+msgid "Search chats"
+msgstr "チャットを検索"
 
 msgid "Withdrawal submitted."
 msgstr "出金を送信しました。"
@@ -3377,6 +3386,9 @@ msgstr "取引量（シェア）"
 
 msgid "Notify you when a reply finishes while you are away."
 msgstr "離れている間に返信が完了したら通知します。"
+
+msgid "Chats you share will appear here."
+msgstr "共有したチャットがここに表示されます。"
 
 msgid "Zoom out"
 msgstr "ズームアウト"
@@ -6602,6 +6614,9 @@ msgstr "両チームがバロンを討伐"
 msgid "Unwrap"
 msgstr "折り返さない"
 
+msgid "No chats yet."
+msgstr "まだチャットはありません。"
+
 msgid "Failed to unlike the comment."
 msgstr "コメントのいいね取り消しに失敗しました。"
 
@@ -7132,6 +7147,9 @@ msgstr "ウェブサイトは {maxWebsiteSize} 文字以内にしてください
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "Firefly アプリで QR コードをスキャンしてアカウントにアクセス"
+
+msgid "Archived"
+msgstr "アーカイブ済み"
 
 msgctxt "GIF category"
 msgid "Sad"
@@ -8538,6 +8556,9 @@ msgstr "トークンを追加"
 
 msgid "Different Account Detected"
 msgstr "別のアカウントが検出されました"
+
+msgid "New session"
+msgstr "新しいセッション"
 
 msgid "Market view"
 msgstr "マーケットビュー"

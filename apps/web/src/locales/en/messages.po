@@ -397,6 +397,9 @@ msgstr "This space does not exist."
 msgid "1H Totals"
 msgstr "1H Totals"
 
+msgid "Shared"
+msgstr "Shared"
+
 msgid "Failed to apply draft post."
 msgstr "Failed to apply draft post."
 
@@ -1677,6 +1680,9 @@ msgstr "Won"
 msgid "Redeem code"
 msgstr "Redeem code"
 
+msgid "No chats match your search."
+msgstr "No chats match your search."
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "Approve {who} to spend {formatted} {0}"
@@ -1788,6 +1794,9 @@ msgstr "<0>today</0><1>${0}</1>"
 
 msgid "Insufficient Balance for Gas Fee"
 msgstr "Insufficient Balance for Gas Fee"
+
+msgid "Search chats"
+msgstr "Search chats"
 
 msgid "Withdrawal submitted."
 msgstr "Withdrawal submitted."
@@ -3392,6 +3401,9 @@ msgstr "Volume Traded(shares)"
 
 msgid "Notify you when a reply finishes while you are away."
 msgstr "Notify you when a reply finishes while you are away."
+
+msgid "Chats you share will appear here."
+msgstr "Chats you share will appear here."
 
 msgid "Zoom out"
 msgstr "Zoom out"
@@ -6641,6 +6653,9 @@ msgstr "Both Teams Slay Baron"
 msgid "Unwrap"
 msgstr "Unwrap"
 
+msgid "No chats yet."
+msgstr "No chats yet."
+
 msgid "Failed to unlike the comment."
 msgstr "Failed to unlike the comment."
 
@@ -7172,6 +7187,9 @@ msgstr "Website should not exceed {maxWebsiteSize} characters"
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "Scan QR code by Firefly app to access your account"
+
+msgid "Archived"
+msgstr "Archived"
 
 msgctxt "GIF category"
 msgid "Sad"
@@ -8582,6 +8600,9 @@ msgstr "Add a token"
 
 msgid "Different Account Detected"
 msgstr "Different Account Detected"
+
+msgid "New session"
+msgstr "New session"
 
 msgid "Market view"
 msgstr "Market view"

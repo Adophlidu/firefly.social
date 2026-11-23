@@ -394,6 +394,9 @@ msgstr "该空间不存在。"
 msgid "1H Totals"
 msgstr "1H 总计"
 
+msgid "Shared"
+msgstr "已分享"
+
 msgid "Failed to apply draft post."
 msgstr "应用草稿帖子失败"
 
@@ -1668,6 +1671,9 @@ msgstr "获胜"
 msgid "Redeem code"
 msgstr "兑换码"
 
+msgid "No chats match your search."
+msgstr "没有与搜索匹配的对话。"
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "授权 {who} 支出 {formatted} {0}"
@@ -1779,6 +1785,9 @@ msgstr "<0>今天</0><1>${0}</1>"
 
 msgid "Insufficient Balance for Gas Fee"
 msgstr "余额不足以支付手续费"
+
+msgid "Search chats"
+msgstr "搜索对话"
 
 msgid "Withdrawal submitted."
 msgstr "提现已提交。"
@@ -3377,6 +3386,9 @@ msgstr "成交量（份额）"
 
 msgid "Notify you when a reply finishes while you are away."
 msgstr "离开期间回复完成时通知你。"
+
+msgid "Chats you share will appear here."
+msgstr "你分享的对话会显示在这里。"
 
 msgid "Zoom out"
 msgstr "缩小"
@@ -6602,6 +6614,9 @@ msgstr "双方都击杀男爵"
 msgid "Unwrap"
 msgstr "不换行"
 
+msgid "No chats yet."
+msgstr "还没有对话。"
+
 msgid "Failed to unlike the comment."
 msgstr "评论取消点赞失败。"
 
@@ -7132,6 +7147,9 @@ msgstr "网站不可以超过 {maxWebsiteSize} 个字符"
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "使用 Firefly App 扫码登录账户"
+
+msgid "Archived"
+msgstr "已归档"
 
 msgctxt "GIF category"
 msgid "Sad"
@@ -8538,6 +8556,9 @@ msgstr "添加代币"
 
 msgid "Different Account Detected"
 msgstr "检测到账户冲突"
+
+msgid "New session"
+msgstr "新会话"
 
 msgid "Market view"
 msgstr "市场视图"

@@ -1,4 +1,4 @@
-const RESERVED_CHAT_SEGMENTS = new Set(['artifacts', 'settings', 'share']);
+const RESERVED_CHAT_SEGMENTS = new Set(['artifacts', 'recents', 'settings', 'share']);
 
 /** A thread id safe to put back into `/chat/:id`. Static chat routes are not thread ids. */
 export function returnSessionId(sessionId: string | undefined) {

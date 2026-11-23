@@ -398,6 +398,9 @@ msgstr "Este espacio no existe."
 msgid "1H Totals"
 msgstr "1H Totales"
 
+msgid "Shared"
+msgstr "Compartidos"
+
 msgid "Failed to apply draft post."
 msgstr "No se pudo aplicar el borrador de la publicación."
 
@@ -1678,6 +1681,9 @@ msgstr "Ganado"
 msgid "Redeem code"
 msgstr "Código de canje"
 
+msgid "No chats match your search."
+msgstr "Ningún chat coincide con tu búsqueda."
+
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "Aprobar que {who} gaste {formatted} {0}"
@@ -1789,6 +1795,9 @@ msgstr "<0>hoy</0><1>${0}</1>"
 
 msgid "Insufficient Balance for Gas Fee"
 msgstr "Saldo Insuficiente para la Comisión de Gas"
+
+msgid "Search chats"
+msgstr "Buscar chats"
 
 msgid "Withdrawal submitted."
 msgstr "Retiro enviado."
@@ -3393,6 +3402,9 @@ msgstr "Volumen Negociado(acciones)"
 
 msgid "Notify you when a reply finishes while you are away."
 msgstr "Te avisa cuando termina una respuesta mientras no estás."
+
+msgid "Chats you share will appear here."
+msgstr "Los chats que compartas aparecerán aquí."
 
 msgid "Zoom out"
 msgstr "Alejar"
@@ -6642,6 +6654,9 @@ msgstr "Ambos equipos matan a Barón"
 msgid "Unwrap"
 msgstr "No ajustar"
 
+msgid "No chats yet."
+msgstr "Aún no hay chats."
+
 msgid "Failed to unlike the comment."
 msgstr "No se pudo quitar el me gusta del comentario."
 
@@ -7173,6 +7188,9 @@ msgstr "El sitio web no debe exceder {maxWebsiteSize} caracteres"
 
 msgid "Scan QR code by Firefly app to access your account"
 msgstr "Escanea el código QR con la app Firefly para acceder a tu cuenta"
+
+msgid "Archived"
+msgstr "Archivados"
 
 msgctxt "GIF category"
 msgid "Sad"
@@ -8583,6 +8601,9 @@ msgstr "Añadir un token"
 
 msgid "Different Account Detected"
 msgstr "Cuenta Diferente Detectada"
+
+msgid "New session"
+msgstr "Nueva sesión"
 
 msgid "Market view"
 msgstr "Vista del mercado"

@@ -48,10 +48,10 @@ function hasIncognitoParam() {
     return new URLSearchParams(window.location.search).has('incognito');
 }
 
-/** The thread id in a `/chat/:id` address, `null` for `/chat`, `undefined` for anything else (`/chat/artifacts` too). */
+/** The thread id in a `/chat/:id` address, `null` for `/chat`, `undefined` for anything else (`/chat/artifacts`, `/chat/recents` too). */
 function chatSessionIdFromPathname(pathname: string): string | null | undefined {
     const match = /\/chat(?:\/([^/]+))?\/?$/.exec(pathname);
-    if (!match || match[1] === 'artifacts') return undefined;
+    if (!match || match[1] === 'artifacts' || match[1] === 'recents') return undefined;
     return match[1] ? decodeURIComponent(match[1]) : null;
 }
 
@@ -739,6 +739,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                         resetToNewChat();
                     }}
                     onArchive={postSessionArchived}
+                    onViewAll={() => router.push('/chat/recents')}
                     onRename={(id, title) => {
                         if (id !== frameSessionId) return;
                         iframeRef.current?.contentWindow?.postMessage(

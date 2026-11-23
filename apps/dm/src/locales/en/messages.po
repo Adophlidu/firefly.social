@@ -1269,6 +1269,9 @@ msgstr "All"
 msgid "Open {title}"
 msgstr "Open {title}"
 
+msgid "View all"
+msgstr "View all"
+
 msgid "Attach files"
 msgstr "Attach files"
 

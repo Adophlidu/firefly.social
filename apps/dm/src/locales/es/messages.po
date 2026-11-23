@@ -1270,6 +1270,9 @@ msgstr "Todos"
 msgid "Open {title}"
 msgstr "Abrir {title}"
 
+msgid "View all"
+msgstr "Ver todo"
+
 msgid "Attach files"
 msgstr "Adjuntar archivos"
 
