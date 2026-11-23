@@ -26,6 +26,8 @@ export interface ImageCarouselProps extends Omit<HTMLAttributes<HTMLDivElement>,
     onEdit?: (image: ImageCarouselItem) => void;
     /** Wraps each tile's image, e.g. in a link that opens a preview. */
     renderImage?: (img: ReactNode, image: ImageCarouselItem, index: number) => ReactNode;
+    /** Overrides the tile size; defaults to the composer's 192×240. */
+    tileClassName?: string;
 }
 
 const ARROW_CLASS_NAME =
@@ -37,6 +39,7 @@ export const ImageCarousel = memo(function ImageCarousel({
     onRemove,
     onEdit,
     renderImage,
+    tileClassName,
     className,
     ...props
 }: ImageCarouselProps) {
@@ -63,7 +66,7 @@ export const ImageCarousel = memo(function ImageCarousel({
                         />
                     );
                     return (
-                        <div key={image.id} className="relative h-[240px] w-[192px] shrink-0">
+                        <div key={image.id} className={cn('relative h-[240px] w-[192px] shrink-0', tileClassName)}>
                             {renderImage ? renderImage(img, image, index) : img}
                             {onEdit && image.editable ? (
                                 <EditMediaButton className="absolute left-1 top-1 z-10" onClick={() => onEdit(image)} />

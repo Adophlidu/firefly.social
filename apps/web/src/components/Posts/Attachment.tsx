@@ -254,6 +254,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
             {showCarousel ? (
                 <ImageCarousel
                     onClick={stopPropagation}
+                    tileClassName="h-[288px] w-[230px]"
                     images={attachmentsSnapshot.map((attachment, index) => ({
                         id: `${index}-${attachment.uri}`,
                         src: formatImageUrl(attachment.uri, IMAGE_KIT_ATTACHMENT),
