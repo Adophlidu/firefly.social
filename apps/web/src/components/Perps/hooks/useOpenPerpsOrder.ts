@@ -5,9 +5,7 @@ import { useCallback } from 'react';
 
 import { toDisplayPerpsMarketName } from '#/components/Perps/marketSelection.js';
 import { openLoginModal } from '#/controllers/openLoginModal.js';
-import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
-import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
-import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
+import { useOpenFireflyWalletWhenReady } from '#/hooks/useOpenFireflyWalletWhenReady.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 /**
@@ -17,7 +15,7 @@ import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfil
  * @returns a function taking the coin in raw ("BTC") or market ("BTC-USDC") form.
  */
 export function useOpenPerpsOrder() {
-    const openFireflyWallet = useOpenFireflyWallet();
+    const openFireflyWalletWhenReady = useOpenFireflyWalletWhenReady();
 
     return useCallback(
         async (coin: string, direction: PerpsOrderDirection) => {
@@ -25,10 +23,8 @@ export function useOpenPerpsOrder() {
                 openLoginModal();
                 return;
             }
-            // Cold start: the wallet iframe may not have finished its Privy handshake yet.
-            if (!useFireflyWalletStore.getState().isAuthorized) await waitForAuthorization();
-            openFireflyWallet({
-                path: toPerpsWalletPath(
+            await openFireflyWalletWhenReady(
+                toPerpsWalletPath(
                     {
                         kind: 'place-order',
                         coin: toDisplayPerpsMarketName(coin),
@@ -37,8 +33,8 @@ export function useOpenPerpsOrder() {
                     },
                     { openId: crypto.randomUUID() },
                 ),
-            });
+            );
         },
-        [openFireflyWallet],
+        [openFireflyWalletWhenReady],
     );
 }

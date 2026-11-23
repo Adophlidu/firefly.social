@@ -7,6 +7,7 @@ import { memo, Suspense } from 'react';
 
 import { useAgent } from '#/components/AgentProvider.js';
 import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
+import { FireflyWalletOpeningWhenRequested } from '#/components/FireflyWalletOpening.js';
 import { IfWalletStackActive } from '#/components/IfWalletStackActive.js';
 import { dynamic } from '#/esm/dynamic.js';
 
@@ -14,6 +15,7 @@ const IframeBridge = dynamic(() => import('#/components/IframeBridge.js').then((
 
 const FireflyWallet = dynamic(() => import('#/components/FireflyWallet.js').then((m) => m.FireflyWallet), {
     ssr: false,
+    loading: () => <FireflyWalletOpeningWhenRequested />,
 });
 
 const FireflyAccountChecker = dynamic(
@@ -91,9 +93,11 @@ export const AppWalletService = memo(function AppWalletService() {
     if (agent === Agent.FireflyApp || segments[0] === '(whiteboard)') return null;
 
     return (
-        <IfWalletStackActive>
+        // Until the wallet can mount, a requested open (a ?trade= link, an early click) shows the
+        // drawer as opening instead of nothing.
+        <IfWalletStackActive fallback={<FireflyWalletOpeningWhenRequested />}>
             <SilentErrorBoundary>
-                <Suspense>
+                <Suspense fallback={<FireflyWalletOpeningWhenRequested />}>
                     <FireflyWallet />
                 </Suspense>
             </SilentErrorBoundary>

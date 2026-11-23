@@ -48,6 +48,8 @@ export function useIsCreatedPrivyWallet() {
 
     return {
         isLoading,
+        /** The wallet is not known to exist yet, but the lookup (or its creation) is still running. */
+        isResolving: !isCreatedPrivyWallet && (isLoadingPrivyConnections || isLoading),
         isCreatedPrivyWallet,
         error,
     };

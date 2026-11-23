@@ -29,6 +29,7 @@ import {
 } from 'react';
 import type { Address } from 'viem';
 
+import { FireflyWalletOpening } from '#/components/FireflyWalletOpening.js';
 import { GTA6_EVENT_PATHNAME } from '#/components/Gta6Event/constants.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { FIREFLY_WALLET_IFRAME_ID, FIREFLY_WALLET_IFRAME_SRC } from '#/constants/fireflyWallet.js';
@@ -64,7 +65,7 @@ const BRIDGE_REQUEST_TIMEOUT_MS = 4_000;
 export function FireflyWallet() {
     const isLogin = useIsLoginFirefly();
     const isOpen = useGlobalState.use.fireflyWalletIsOpen();
-    const { isCreatedPrivyWallet } = useIsCreatedPrivyWallet();
+    const { isCreatedPrivyWallet, isResolving: isResolvingPrivyWallet } = useIsCreatedPrivyWallet();
     const pathname = usePathname();
     useResumePendingPrediction(pathname);
     const isAuthorized = useFireflyWalletStore((state) => state.isAuthorized);
@@ -354,6 +355,11 @@ export function FireflyWallet() {
     );
 
     const handleOpenWallet = useOpenContextualFireflyWallet();
+
+    // Asked to open before the page knows the wallet exists (a `?trade=` link, a click right after
+    // load): show the drawer as opening, so the wait is not a blank page. The real drawer, and
+    // the iframe with it, mounts once the wallet lookup settles.
+    if (isLogin && !isCreatedPrivyWallet && isOpen && isResolvingPrivyWallet) return <FireflyWalletOpening />;
 
     if (!isLogin || !isCreatedPrivyWallet) return null;
 

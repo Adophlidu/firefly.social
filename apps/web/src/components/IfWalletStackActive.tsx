@@ -6,6 +6,8 @@ import { useWalletStackStore } from '#/store/useWalletStackStore.js';
 
 interface Props {
     children: ReactNode;
+    /** Rendered while the wallet stack is not active yet. */
+    fallback?: ReactNode;
 }
 
 /**
@@ -13,8 +15,8 @@ interface Props {
  * that pull wallet-only chunks (e.g. FireflyWallet with its AppKit controllers)
  * stay unmounted — and unloaded — on read-only page views.
  */
-export function IfWalletStackActive({ children }: Props) {
+export function IfWalletStackActive({ children, fallback = null }: Props) {
     const active = useWalletStackStore((state) => state.active);
-    if (!active) return null;
+    if (!active) return fallback;
     return children;
 }

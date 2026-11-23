@@ -49,7 +49,7 @@ import { perpsToChatClientTool } from '#/helpers/toChatClientTool.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useMobileBottomBarInset } from '#/hooks/useMobileBottomBarInset.js';
-import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
+import { useOpenFireflyWalletWhenReady } from '#/hooks/useOpenFireflyWalletWhenReady.js';
 import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';
 import {
     capturePerpsEvent,
@@ -202,7 +202,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     const client = usePerpsClient();
     const router = useRouter();
     const searchParams = useSearchParams();
-    const openFireflyWallet = useOpenFireflyWallet();
+    const openFireflyWalletWhenReady = useOpenFireflyWalletWhenReady();
     const selectedMarketDisplayName = toPerpsMarketDisplayName(selectedCoin);
     const { coinInfo, isLoading: isMarketsLoading, markets, rawCoin, error } = usePerpsMarketData(selectedCoin);
     const { evm: privyEvmAddress } = usePrivyAddresses();
@@ -284,7 +284,6 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                 openLoginModal();
                 return;
             }
-            if (!useFireflyWalletStore.getState().isAuthorized) await waitForAuthorization();
             if (accountAddress) {
                 switch (intent.kind) {
                     case 'add-margin':
@@ -299,12 +298,14 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         });
                 }
             }
-            openFireflyWallet({
-                path: toPerpsWalletPath(intent, {
+            // The drawer opens at once; the wallet lands on the intent when its handshake is done.
+            const opened = await openFireflyWalletWhenReady(
+                toPerpsWalletPath(intent, {
                     openId: crypto.randomUUID(),
                     accountOpenTracked: intent.kind === 'account',
                 }),
-            });
+            );
+            if (!opened) return;
             if (intent.kind === 'account') {
                 capturePerpsEvent(EventId.PERPS_ACCOUNT_OPEN_SUCCESS, {});
             } else if (accountAddress && intent.kind === 'deposit') {
@@ -317,7 +318,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                 });
             }
         },
-        [accountAddress, openFireflyWallet],
+        [accountAddress, openFireflyWalletWhenReady],
     );
     const handleModifyOrder = useCallback(async (intent: PerpsModifyOrderIntent) => {
         if (!useFireflyProfileStore.getState().currentProfileSession) {
