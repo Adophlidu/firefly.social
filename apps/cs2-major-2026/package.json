@@ -37,6 +37,7 @@
     },
     "devDependencies": {
         "@dimensiondev/config": "workspace:*",
+        "@dimensiondev/telemetry-dictionary": "workspace:^",
         "@svgr/webpack": "^8.1.0",
         "@tailwindcss/postcss": "^4",
         "@types/react": "^19.2.18",

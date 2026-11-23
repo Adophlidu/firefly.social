@@ -58,6 +58,7 @@
         { "path": "../../packages/polymarket" },
         { "path": "../../packages/short-link" },
         { "path": "../../packages/singleton-modal" },
+        { "path": "../../packages/telemetry-dictionary" },
         { "path": "../../packages/types" },
         { "path": "../../packages/ui" },
         { "path": "../../packages/utils" },

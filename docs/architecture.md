@@ -18,6 +18,7 @@ Layer 0 (base only):
   @dimensiondev/md5
   @dimensiondev/perps          — framework-agnostic perps logic shared by web and wallet
   @dimensiondev/short-link
+  @dimensiondev/telemetry-dictionary — the telemetry event registry shared by the app contract tests
 
 Layer 1 (base + Layer 0):
   @dimensiondev/ai-quota       — AI quota types, usage helpers, cached HTTP client (web + chat)

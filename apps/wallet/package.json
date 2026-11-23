@@ -86,6 +86,7 @@
     },
     "devDependencies": {
         "@dimensiondev/config": "workspace:*",
+        "@dimensiondev/telemetry-dictionary": "workspace:^",
         "@lingui/cli": "^6.9.1",
         "@lingui/conf": "^6.9.1",
         "@lingui/core": "^6.9.1",

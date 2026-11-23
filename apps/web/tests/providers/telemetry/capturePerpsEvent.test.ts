@@ -63,6 +63,7 @@ describe('Perps telemetry parameters', () => {
             'perps_deposit_gate_success',
             'perps_order_success',
             'perps_first_price',
+            'perps_account_mode_resolved',
         ]);
     });
 

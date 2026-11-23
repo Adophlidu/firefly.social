@@ -26,6 +26,7 @@ export const LAYER_0_PACKAGES = [
     '@dimensiondev/md5',
     '@dimensiondev/perps',
     '@dimensiondev/short-link',
+    '@dimensiondev/telemetry-dictionary',
 ];
 export const LAYER_1_PACKAGES = [
     '@dimensiondev/ai-quota',

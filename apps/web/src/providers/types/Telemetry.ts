@@ -350,6 +350,8 @@ export enum EventId {
     FIREFLY_WALLET_SEND_RECIPIENT_SELECT = 'Firefly_wallet_send_recipient_select',
     FIREFLY_WALLET_SEND_RECIPIENT_CHANGE_WALLET_CLICK = 'Firefly_wallet_send_recipient_change_wallet_click',
     FIREFLY_WALLET_SEND_RECIPIENT_WALLET_CHANGE = 'Firefly_wallet_send_recipient_wallet_change',
+    // Captured by the wallet iframe and forwarded through the wallet-telemetry bridge.
+    FIREFLY_WALLET_TRANSFER_SUBMIT_CLICK = 'Firefly_wallet_transfer_submit_click',
 
     NEW_NOTIFICATION_CLICK = 'notification_update_click',
 
@@ -461,6 +463,8 @@ export enum EventId {
     PERPS_DEPOSIT_GATE_SUCCESS = 'perps_deposit_gate_success',
     PERPS_ORDER_SUCCESS = 'perps_order_success',
     PERPS_FIRST_PRICE = 'perps_first_price',
+    // Captured by the wallet iframe and forwarded through the wallet-telemetry bridge.
+    PERPS_ACCOUNT_MODE_RESOLVED = 'perps_account_mode_resolved',
 
     // SuperFortune ("fortune-telling predictions") on FIFA World Cup game detail
     BETS_SUPERFORTUNE_CLICK = 'bets_superfortune_click',
@@ -2033,6 +2037,14 @@ export interface Events extends Record<EventId, Event> {
             target_wallet_address: string;
         };
     };
+    [EventId.FIREFLY_WALLET_TRANSFER_SUBMIT_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            transfer_from: string;
+            transfer_to: string;
+            amount_usd: number;
+        };
+    };
     [EventId.FIREFLY_WALLET_TRANSACTIONS_TAB_CLICK]: {
         type: EventType.Interact;
         parameters: {
@@ -3155,6 +3167,13 @@ export interface Events extends Record<EventId, Event> {
             duration_ms: number;
             source: 'snapshot' | 'stream';
             token: string;
+        };
+    };
+    [EventId.PERPS_ACCOUNT_MODE_RESOLVED]: {
+        type: EventType.Interact;
+        parameters: {
+            duration_ms: number;
+            requirement: 'allowed' | 'needs-funding' | 'auto-switch' | 'needs-confirmation';
         };
     };
 }

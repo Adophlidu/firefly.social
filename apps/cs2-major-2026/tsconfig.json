@@ -29,6 +29,7 @@
         { "path": "../../packages/icons" },
         { "path": "../../packages/iframe-bridge" },
         { "path": "../../packages/native-bridge" },
+        { "path": "../../packages/telemetry-dictionary" },
         { "path": "../../packages/utils" }
     ]
 }

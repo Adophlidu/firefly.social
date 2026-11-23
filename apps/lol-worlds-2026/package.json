@@ -13,7 +13,8 @@
         "lint": "eslint --cache --cache-location .eslintcache .",
         "lint:fix": "eslint --fix --cache --cache-location .eslintcache .",
         "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
-        "clean": "rm -rf .next .turbo"
+        "clean": "rm -rf .next .turbo",
+        "test": "vitest run"
     },
     "dependencies": {
         "@dimensiondev/constants": "workspace:^",
@@ -42,6 +43,8 @@
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.4",
         "tailwindcss": "^4",
-        "typescript": "npm:@typescript/typescript6@^6.0.0"
+        "typescript": "npm:@typescript/typescript6@^6.0.0",
+        "vitest": "^4.1.12",
+        "@dimensiondev/telemetry-dictionary": "workspace:^"
     }
 }
