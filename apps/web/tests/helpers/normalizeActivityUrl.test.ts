@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { normalizeActivityUrl, resolveActivityIframeSrc } from '#/helpers/normalizeActivityUrl.js';
+import { normalizeActivityUrl, resolveActivityHref, resolveActivityIframeSrc } from '#/helpers/normalizeActivityUrl.js';
 
 describe('normalizeActivityUrl', () => {
     it('rewrites canary/staging/beta hosts to site-relative paths', () => {
@@ -73,5 +73,23 @@ describe('resolveActivityIframeSrc', () => {
         ).toBeNull();
         expect(resolveActivityIframeSrc({ name: 'cz', url: 'https://cz.firefly.social/' })).toBeNull();
         expect(resolveActivityIframeSrc({ iframe: 'https://example.com/x' })).toBeNull();
+    });
+});
+
+describe('resolveActivityHref', () => {
+    it('routes embeddable same-origin urls to the activity event page', () => {
+        expect(resolveActivityHref({ name: 'cs2', url: '/activity/cs2', iframe: '' })).toBe('/event/cs2');
+        expect(resolveActivityHref({ name: 'fifa', iframe: '/prophet-iframe' })).toBe('/event/fifa');
+    });
+
+    it('keeps an external url and drops the agent param', () => {
+        expect(resolveActivityHref({ name: 'x', url: 'https://example.com/p?agent=firefly_app' })).toBe(
+            'https://example.com/p',
+        );
+    });
+
+    it('falls back to the event page when nothing is configured', () => {
+        expect(resolveActivityHref({ name: 'x', url: '', iframe: null })).toBe('/event/x');
+        expect(resolveActivityHref({ name: 'x', url: '/event/x?agent=firefly_app' })).toBe('/event/x');
     });
 });

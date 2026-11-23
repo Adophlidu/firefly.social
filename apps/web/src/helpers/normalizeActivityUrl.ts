@@ -1,5 +1,7 @@
 import { isSameOriginPath } from '@dimensiondev/iframe-bridge';
 
+import { stripAgentParam } from '#/helpers/stripAgentParam.js';
+
 /**
  * Rewrite admin-configured activity URLs pointing at canary/staging/beta hosts
  * (e.g. https://staging.firefly.social/event/x) into site-relative paths
@@ -32,4 +34,14 @@ export function resolveActivityIframeSrc(activity: {
     if (activity.name && path === `/event/${activity.name}`) return null;
 
     return candidate;
+}
+
+/**
+ * Where a click on an activity (list card, sidebar banner) navigates. Embeddable
+ * content opens as a modal on the activity's own /event/{name} page; otherwise
+ * the configured url, minus the native-webview `agent` param.
+ */
+export function resolveActivityHref(activity: { name: string; url?: string | null; iframe?: string | null }): string {
+    const eventPath = `/event/${activity.name}`;
+    return stripAgentParam(resolveActivityIframeSrc(activity) ? eventPath : activity.url || eventPath);
 }

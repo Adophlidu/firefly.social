@@ -13,8 +13,7 @@ import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { formatEventTimestamp } from '#/helpers/formatTimestamp.js';
 import { isActivityOfflineExpired } from '#/helpers/isActivityOfflineExpired.js';
-import { resolveActivityIframeSrc } from '#/helpers/normalizeActivityUrl.js';
-import { stripAgentParam } from '#/helpers/stripAgentParam.js';
+import { resolveActivityHref } from '#/helpers/normalizeActivityUrl.js';
 import type { ActivityListItem as TypeActivityListItem } from '#/providers/types/Firefly.js';
 
 // Session-level params that should ride along when navigating to the event
@@ -38,13 +37,8 @@ function ActivityListItem({ data }: { data: TypeActivityListItem; index?: number
         setOfflineExpired(isEnded && isActivityOfflineExpired(data));
     }, [data, isEnded]);
     const blockNavigation = isEnded && offlineExpired;
-    // Campaign activities open their content as a fullscreen modal on their own
-    // /event/{name} page, so route the card there instead of the configured url.
-    const iframeSrc = resolveActivityIframeSrc(data);
-    // Admin-configured urls include ?agent=firefly_app for the native webview.
-    // On the web that param would flip the clicked page into agent mode, so drop
-    // it here; withLocationParams re-adds it when the current page already has it.
-    const href = stripAgentParam(iframeSrc ? `/event/${data.name}` : data.url || `/event/${data.name}`);
+    // withLocationParams re-adds ?agent when the current page already has it.
+    const href = resolveActivityHref(data);
     return (
         <>
             {blockNavigation ? (
