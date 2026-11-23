@@ -35,7 +35,7 @@ export function NotFound({ text, header, search, LinkComponent }: NotFoundProps)
                     {text ? <div className="mt-10 text-sm">{text}</div> : null}
                     {search ? (
                         <LinkComponent
-                            className="border-main text-medium text-main mt-3 flex h-10 items-center justify-center rounded-full border px-5 transition-all hover:opacity-80"
+                            className="border-main text-medium text-main mt-3 inline-flex h-10 items-center justify-center rounded-full border px-5 transition-all hover:opacity-80"
                             href={search.href}
                         >
                             {search.text}
