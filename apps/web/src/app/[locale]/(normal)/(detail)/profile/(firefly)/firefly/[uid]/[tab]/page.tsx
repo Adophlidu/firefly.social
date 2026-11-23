@@ -1,6 +1,4 @@
-import type { LayoutProps } from '@dimensiondev/types';
-import { safeUnreachable } from '@dimensiondev/utils/unreachable';
-import { notFound, redirect, RedirectType } from 'next/navigation.js';
+import { redirect, RedirectType } from 'next/navigation.js';
 
 import { FireflyAssets } from '#/components/FireflyProfile/FireflyAssets.js';
 import { FireflyTakes } from '#/components/FireflyProfile/FireflyTakes.js';
@@ -11,27 +9,34 @@ import {
     FireflyTradesFilter,
     isFireflyProfileTab,
 } from '#/constants/fireflyProfile.js';
+import { appendSearchParams, type PageSearchParams } from '#/helpers/appendSearchParams.js';
 import { getFireflyProfileUrl } from '#/helpers/getFireflyProfileUrl.js';
+import { resolveFireflyProfileRoute } from '#/helpers/resolveFireflyProfileRoute.js';
 
-interface Props extends LayoutProps<{ uid: string; tab: string }> {}
+interface Props {
+    params: Promise<{ uid: string; tab: string }>;
+    searchParams: Promise<PageSearchParams>;
+}
 
 export default async function Page(props: Props) {
     const { uid, tab } = await props.params;
-    if (!isFireflyProfileTab(tab)) notFound();
 
+    // The bare tab URL is the default sub-tab; the others live at `/:tab/:filter`.
     switch (tab) {
-        case FireflyProfileTab.Portfolio:
-            // Portfolio lives at the bare URL.
-            return redirect(getFireflyProfileUrl(uid), RedirectType.replace);
-        // The bare tab URL is the default sub-tab; the others live at `/:tab/:filter`.
         case FireflyProfileTab.Assets:
             return <FireflyAssets filter={FireflyAssetsFilter.Crypto} />;
         case FireflyProfileTab.Trades:
             return <FireflyTrades filter={FireflyTradesFilter.Tokens} />;
         case FireflyProfileTab.Takes:
-            return <FireflyTakes />;
-        default:
-            safeUnreachable(tab);
-            notFound();
+            // Hidden in production (see FIREFLY_PROFILE_TABS), where it falls back below.
+            if (isFireflyProfileTab(tab)) return <FireflyTakes />;
+            break;
     }
+
+    // Portfolio lives at the bare URL; a miscased or unknown tab falls back instead of 404ing.
+    const route = resolveFireflyProfileRoute(tab);
+    redirect(
+        appendSearchParams(getFireflyProfileUrl(uid, route.tab, route.filter), await props.searchParams),
+        RedirectType.replace,
+    );
 }
