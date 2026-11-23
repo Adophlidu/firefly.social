@@ -1,7 +1,7 @@
 /// @vitest-environment jsdom
 
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { createElement } from 'react';
+import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
@@ -25,6 +25,9 @@ vi.mock('@lingui/react/macro', () => ({
     }),
 }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => 'loading' }));
+vi.mock('@dimensiondev/ui/Tooltip', () => ({
+    Tooltip: ({ children }: { children: ReactNode }) => children,
+}));
 vi.mock('#/hooks/useCopyText.js', () => ({ useCopyText: () => [false, copy] }));
 vi.mock('#/libs/ChatSessionsApi.js', () => ({ listChatShares, revokeChatShare }));
 
@@ -36,6 +39,11 @@ function renderLinks() {
     const client = createTestQueryClient();
     render(createElement(ChatSharedLinks, { enabled: true }), { wrapper: createQueryClientWrapper(client) });
     return { client };
+}
+
+/** Opens the row's more menu so Copy / Delete are in the document. */
+async function openShareActions(index = 0) {
+    fireEvent.click(screen.getAllByRole('button', { name: 'More' })[index]!);
 }
 
 afterEach(() => {
@@ -51,7 +59,8 @@ describe('ChatSharedLinks', () => {
         expect(await screen.findByText('BTC price')).toBeTruthy();
         expect(screen.getByText('New conversation')).toBeTruthy();
 
-        fireEvent.click(screen.getAllByRole('button', { name: 'Copy link' })[0]!);
+        await openShareActions(0);
+        fireEvent.click(await screen.findByRole('button', { name: 'Copy link' }));
         expect(copy).toHaveBeenCalledWith(expect.stringMatching(/\/chat\/share\/abc$/));
     });
 
@@ -61,7 +70,8 @@ describe('ChatSharedLinks', () => {
         const { client } = renderLinks();
 
         await screen.findByText('BTC price');
-        fireEvent.click(screen.getAllByRole('button', { name: 'Delete link' })[0]!);
+        await openShareActions(0);
+        fireEvent.click(await screen.findByRole('button', { name: 'Delete link' }));
 
         expect(revokeChatShare).toHaveBeenCalledWith('abc');
         await waitFor(() => expect(screen.queryByText('BTC price')).toBeNull());
