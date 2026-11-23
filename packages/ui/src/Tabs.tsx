@@ -164,7 +164,8 @@ export function Tabs<T = string>(props: TabsProps<T>) {
 
     return (
         <TabContext.Provider value={contextValue}>
-            <div className="relative">
+            {/* min-w-0: as a flex item the wrapper must be able to shrink, or the nav never scrolls. */}
+            <div className="relative min-w-0">
                 <button
                     type="button"
                     className={cn(
