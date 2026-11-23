@@ -1,19 +1,21 @@
 import type { MessageFeedback } from '@dimensiondev/ui/MessageActions';
-import type { MessageStreamEvent } from 'eve/client';
-import type { UseEveAgentStatus } from 'eve/react';
+import type { SessionStreamEvent } from 'eve/client';
 import { type RefObject, useCallback, useEffect, useRef } from 'react';
 
 import type { ChatSessionHistory } from '#/lib/api.js';
-import { historyStreamIndex, writeCachedHistory } from '#/lib/historyCache.js';
+import { writeCachedHistory } from '#/lib/historyCache.js';
 import { buildHistorySnapshot } from '#/lib/historySnapshot.js';
 import type { ChatModelId } from '#/lib/models.js';
 
 interface UseHistoryCacheSyncOptions {
     initialData: ChatSessionHistory | null;
     latestData: ChatSessionHistory | null;
-    status: UseEveAgentStatus;
+    /** Idle with no open turn: the only state worth caching. */
+    isSettled: boolean;
+    /** The stream cursor this mount hydrated up to; nothing at or below it is rewritten. */
+    mountedStreamIndex: number;
     cursor: { sessionId: string; streamIndex: number } | undefined;
-    events: readonly MessageStreamEvent[];
+    events: readonly SessionStreamEvent[];
     isIncognito: boolean;
     isArchived: boolean;
     isBookmarked: boolean;
@@ -25,7 +27,8 @@ interface UseHistoryCacheSyncOptions {
 export function useHistoryCacheSync({
     initialData,
     latestData,
-    status,
+    isSettled,
+    mountedStreamIndex,
     cursor,
     events,
     isIncognito,
@@ -39,11 +42,11 @@ export function useHistoryCacheSync({
     const supersededTurnIdsRef = useRef<ReadonlySet<string>>(new Set());
     const cacheMetaRef = useRef({ isArchived, isBookmarked, selectedModelId, latestData });
     cacheMetaRef.current = { isArchived, isBookmarked, selectedModelId, latestData };
-    const cachedStreamIndexRef = useRef(initialData ? historyStreamIndex(initialData) : 0);
+    const cachedStreamIndexRef = useRef(mountedStreamIndex);
 
     useEffect(() => {
         if (isIncognito) return;
-        if (status !== 'ready' || !cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
+        if (!isSettled || !cursor || cursor.streamIndex <= cachedStreamIndexRef.current) return;
         cachedStreamIndexRef.current = cursor.streamIndex;
         const meta = cacheMetaRef.current;
         void writeCachedHistory(
@@ -61,7 +64,7 @@ export function useHistoryCacheSync({
                 now: new Date().toISOString(),
             }),
         );
-    }, [isIncognito, status, cursor, events, initialData, feedbackByTurnRef]);
+    }, [isIncognito, isSettled, cursor, events, initialData, feedbackByTurnRef]);
 
     /** A regenerate retired this turn; later snapshots leave it out. */
     const markSuperseded = useCallback((turnId: string) => {

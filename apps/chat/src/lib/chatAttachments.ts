@@ -1,6 +1,6 @@
 import type { ComposerAttachmentUpload } from '@dimensiondev/ui/ComposerImageStrip';
 import { compressImage } from '@dimensiondev/utils/compressImage';
-import type { SendTurnInput } from 'eve/client';
+import type { MessagePart } from 'eve/client';
 
 import {
     artifactContentUrl,
@@ -132,8 +132,8 @@ export async function uploadChatAttachment(
 export function buildAttachmentUserContent(
     text: string,
     files: readonly Pick<ChatAttachmentDraft, 'mediaType' | 'filename' | 'artifactUrl'>[],
-): Exclude<SendTurnInput['message'], string | undefined> {
-    const parts: Exclude<SendTurnInput['message'], string | undefined> = [];
+): MessagePart[] {
+    const parts: MessagePart[] = [];
     if (text) parts.push({ type: 'text', text });
 
     for (const file of files) {

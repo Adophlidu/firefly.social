@@ -6,7 +6,6 @@ import {
     resolveMinimalActivity,
 } from '@dimensiondev/ui/minimalActivity';
 import type { AgentTurnStatus } from '@dimensiondev/ui/turnActivity';
-import type { EveMessage } from 'eve/client';
 
 import { resolveThinkingPlacementAfterClear } from '#/lib/clearCommand.js';
 
@@ -17,12 +16,8 @@ export interface MinimalActivityPlacement {
 }
 
 /** The thread as the minimal display renders it: assistant rows without reasoning or background tool calls. */
-export function projectMinimalThread(messages: readonly EveMessage[]): EveMessage[] {
-    return messages.map((message) =>
-        message.role === 'assistant'
-            ? (projectMinimalMessage(message as ChatMessage) as unknown as EveMessage)
-            : message,
-    );
+export function projectMinimalThread(messages: readonly ChatMessage[]): ChatMessage[] {
+    return messages.map((message) => (message.role === 'assistant' ? projectMinimalMessage(message) : message));
 }
 
 /**
@@ -32,13 +27,13 @@ export function projectMinimalThread(messages: readonly EveMessage[]): EveMessag
  */
 export function resolveMinimalActivityPlacement(
     status: AgentTurnStatus,
-    messages: readonly EveMessage[],
+    messages: readonly ChatMessage[],
 ): MinimalActivityPlacement | null {
     const placement = resolveThinkingPlacementAfterClear(status, projectMinimalThread(messages));
 
     if (status === 'streaming') {
         for (let index = messages.length - 1; index >= 0; index -= 1) {
-            const message = messages[index] as ChatMessage;
+            const message = messages[index]!;
             // An older row left `streaming` by a stop belongs to a finished turn.
             if (message.role === 'user' && !message.metadata?.queued) break;
             if (message.role !== 'assistant' || message.metadata?.status !== 'streaming') continue;

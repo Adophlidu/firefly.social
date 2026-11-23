@@ -1,24 +1,21 @@
-import type { ConversationInput, ConversationState, InputRequest } from 'eve/client';
+import type { Interaction } from 'eve/events';
 import { describe, expect, it } from 'vitest';
 
-import { deriveTurnState, waitingInputsOf } from '#/lib/turnState.js';
+import { deriveTurnState } from '#/lib/turnState.js';
 
-function input(kind: InputRequest['kind'], requestId: string, turnId = 'turn-1'): ConversationInput {
+function input(kind: 'question' | 'approval', interactionId: string, turnId = 'turn-1'): Interaction {
     return {
-        request: {
-            kind,
-            requestId,
-            prompt: 'Pick one',
-            action: { kind: 'tool-call', callId: `call-${requestId}`, toolName: 'ask', input: {} },
-        },
+        interactionId,
         turnId,
         stepIndex: 0,
         status: 'open',
-    };
-}
-
-function conversation(overrides: Partial<ConversationState>): ConversationState {
-    return { messages: [], turns: {}, inputs: {}, tasks: {}, agents: {}, ...overrides } as ConversationState;
+        request: {
+            kind,
+            prompt: 'Pick one',
+            allowFreeform: kind === 'question',
+            options: [{ id: 'yes', label: 'Yes' }],
+        },
+    } as unknown as Interaction;
 }
 
 const settledReply = { id: 'a-1', role: 'assistant', parts: [], metadata: { status: 'complete' } };
@@ -60,11 +57,15 @@ describe('deriveTurnState', () => {
             waitingInputs: [question],
         });
         expect(state).toMatchObject({ isWaitingOnInput: true, isSendBlocked: false, isBusy: false });
-        expect(state.pendingQuestion).toBe(question.request);
+        expect(state.pendingQuestion).toEqual({
+            requestId: 'req-1',
+            allowFreeform: true,
+            options: [{ id: 'yes', label: 'Yes' }],
+        });
     });
 
     it('has no pending question for an approval or for several open inputs', () => {
-        const approval = deriveTurnState({ ...base, waitingInputs: [input('tool-approval', 'req-1')] });
+        const approval = deriveTurnState({ ...base, waitingInputs: [input('approval', 'req-1')] });
         expect(approval.pendingQuestion).toBeUndefined();
         const several = deriveTurnState({
             ...base,
@@ -93,34 +94,5 @@ describe('deriveTurnState', () => {
         expect(
             deriveTurnState({ ...base, lastMessage: streamingReply, releasedStreamingMessageId: 'other' }).isBusy,
         ).toBe(true);
-    });
-});
-
-describe('waitingInputsOf', () => {
-    it('is empty unless the active turn is parked', () => {
-        const open = input('question', 'req-1');
-        expect(waitingInputsOf(conversation({ inputs: { 'req-1': open } }))).toEqual([]);
-        expect(
-            waitingInputsOf(
-                conversation({
-                    activeTurnId: 'turn-1',
-                    turns: { 'turn-1': { turnId: 'turn-1', status: 'active' } },
-                    inputs: { 'req-1': open },
-                }),
-            ),
-        ).toEqual([]);
-    });
-
-    it("returns the parked turn's open inputs only", () => {
-        const mine = input('question', 'req-1', 'turn-2');
-        const earlier = input('question', 'req-0', 'turn-1');
-        const inputs = waitingInputsOf(
-            conversation({
-                activeTurnId: 'turn-2',
-                turns: { 'turn-2': { turnId: 'turn-2', status: 'active', waiting: true } },
-                inputs: { 'req-0': earlier, 'req-1': mine },
-            }),
-        );
-        expect(inputs.map((item) => item.request.requestId)).toEqual(['req-1']);
     });
 });

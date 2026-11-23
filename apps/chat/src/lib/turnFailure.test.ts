@@ -1,41 +1,59 @@
-import type { MessageStreamEvent } from 'eve/client';
+import { emptySessionView, foldEvents } from 'eve/events';
 import { describe, expect, it } from 'vitest';
 
-import { findTrailingTurnFailure } from '#/lib/turnFailure.js';
+import {
+    contextChange,
+    modelRun,
+    sessionStarted,
+    sessionStream,
+    turnSettled,
+    userMessage,
+} from '#/lib/testing/sessionStream.js';
+import { findTrailingTurnFailure, turnFailureError } from '#/lib/turnFailure.js';
 
-const meta = { at: '2026-10-22T02:38:38.000Z' };
+const failure = { code: 'MODEL_CALL_FAILED', message: 'This request requires more credits.' };
 
-function event(type: MessageStreamEvent['type'], data: Record<string, unknown> = {}): MessageStreamEvent {
-    return { type, data: { sequence: 0, turnId: 'turn_0', ...data }, meta } as MessageStreamEvent;
+function failedTurn() {
+    return sessionStream()
+        .commit(sessionStarted(), ...userMessage('t1', 'd1', 'hi'))
+        .commit(...modelRun('t1', 'r1'))
+        .commit(
+            {
+                type: 'model.settled',
+                scope: { turnId: 't1', runId: 'r1' },
+                data: { runId: 'r1', outcome: 'failed', error: failure },
+            },
+            ...turnSettled('t1', 'd1', 'failed', { error: failure }),
+        );
 }
 
-const failed = event('turn.failed', {
-    code: 'MODEL_CALL_FAILED',
-    message: 'This request requires more credits.',
-    terminal: false,
-});
+const view = (events: Parameters<typeof foldEvents>[1]) => foldEvents(emptySessionView(), events);
 
 describe('findTrailingTurnFailure', () => {
-    it('reports a failed turn followed by session.waiting', () => {
-        const error = findTrailingTurnFailure([
-            event('turn.started'),
-            event('step.failed', { code: 'MODEL_CALL_FAILED', message: 'x', stepIndex: 0 }),
-            failed,
-            event('session.waiting', { wait: 'next-user-message' }),
-        ]);
-
-        expect(error?.name).toBe('MODEL_CALL_FAILED');
-        expect(error?.message).toBe('This request requires more credits.');
+    it('reports the failed latest turn, named by its code', () => {
+        const found = findTrailingTurnFailure(view(failedTurn().events));
+        expect(found).toEqual({ turnId: 't1', ...failure });
+        const error = turnFailureError(found!);
+        expect(error.name).toBe('MODEL_CALL_FAILED');
+        expect(error.message).toBe('This request requires more credits.');
     });
 
     it('clears once a later turn starts', () => {
-        expect(findTrailingTurnFailure([event('turn.started'), failed, event('turn.started')])).toBeUndefined();
+        const stream = failedTurn().commit(...userMessage('t2', 'd2', 'again', { follows: 't1' }));
+        expect(findTrailingTurnFailure(view(stream.events))).toBeUndefined();
     });
 
-    it('ignores completed, cancelled and cleared tails', () => {
-        expect(findTrailingTurnFailure([failed, event('turn.completed')])).toBeUndefined();
-        expect(findTrailingTurnFailure([failed, event('turn.cancelled')])).toBeUndefined();
-        expect(findTrailingTurnFailure([failed, event('context.cleared')])).toBeUndefined();
-        expect(findTrailingTurnFailure([])).toBeUndefined();
+    it('ignores completed and cleared tails', () => {
+        const completed = sessionStream()
+            .commit(sessionStarted(), ...userMessage('t1', 'd1', 'hi'))
+            .commit(...turnSettled('t1', 'd1'));
+        expect(findTrailingTurnFailure(view(completed.events))).toBeUndefined();
+
+        const [started, settled] = contextChange('x1', 'clear', 'dc');
+        const cleared = failedTurn()
+            .commit(...started!)
+            .commit(...settled!);
+        expect(findTrailingTurnFailure(view(cleared.events))).toBeUndefined();
+        expect(findTrailingTurnFailure(view([]))).toBeUndefined();
     });
 });

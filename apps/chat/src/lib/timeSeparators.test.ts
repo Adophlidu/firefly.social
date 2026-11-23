@@ -1,6 +1,16 @@
-import type { EveMessage, MessageStreamEvent } from 'eve/client';
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { describe, expect, it } from 'vitest';
 
+import {
+    content,
+    contextChange,
+    modelRun,
+    modelSettled,
+    sessionStarted,
+    sessionStream,
+    turnSettled,
+    userMessage,
+} from '#/lib/testing/sessionStream.js';
 import {
     collectTurnEndTimes,
     collectUserMessageTimes,
@@ -14,63 +24,50 @@ const FRIDAY_NIGHT = new Date(2026, 9, 2, 23, 23).getTime();
 const FRIDAY_LATER = new Date(2026, 9, 2, 23, 50).getTime();
 const TODAY_MORNING = new Date(2026, 9, 5, 9, 0).getTime();
 
-function user(id: string, status?: 'complete' | 'submitted'): EveMessage {
+function user(id: string, status?: 'complete' | 'submitted'): ChatMessage {
     return { id, role: 'user', metadata: status ? { status } : undefined, parts: [{ type: 'text', text: id }] };
 }
 
-function assistant(id: string): EveMessage {
+function assistant(id: string): ChatMessage {
     return { id, role: 'assistant', parts: [{ type: 'text', text: id, state: 'done' }] };
 }
 
-function received(id: string | undefined, at: string, turnId = 't1', sequence = 0): MessageStreamEvent {
-    return {
-        type: 'message.received',
-        data: { message: 'hi', sequence, turnId },
-        meta: { at, id },
-    } as MessageStreamEvent;
-}
-
 describe('collectUserMessageTimes', () => {
-    it('keys message.received times by the user message id eve derives', () => {
-        const times = collectUserMessageTimes([
-            received('evt-1', '2026-10-02T15:23:49.480Z'),
-            received(undefined, '2026-10-05T03:40:23.834Z', 't2', 3),
-            { type: 'turn.completed', data: { turnId: 't1' }, meta: { at: '2026-10-02T15:24:00Z', id: 'x' } },
-        ] as MessageStreamEvent[]);
+    const stream = () =>
+        sessionStream('2026-10-02T15:23:49.000Z')
+            .commit(sessionStarted(), ...userMessage('t1', 'd1', 'hi'))
+            .commit(...turnSettled('t1', 'd1'))
+            .commit(...userMessage('t2', 'd2', 'again', { follows: 't1' }));
+
+    it('times a consumed message by its delivery, and one this tab sent by its turn', () => {
+        const { events } = stream();
+        const times = collectUserMessageTimes(events, [
+            user('d1:user', 'complete'),
+            { id: 'optimistic:sub-1:user', role: 'user', parts: [], metadata: { status: 'complete', turnId: 't2' } },
+        ]);
         expect(Object.fromEntries(times)).toEqual({
-            'evt-1:user': Date.parse('2026-10-02T15:23:49.480Z'),
-            't2:3:user': Date.parse('2026-10-05T03:40:23.834Z'),
+            'd1:user': Date.parse('2026-10-02T15:23:49.000Z'),
+            'optimistic:sub-1:user': Date.parse('2026-10-02T15:23:51.000Z'),
         });
     });
 
-    it('keys context.cleared times by the /clear command row', () => {
-        const times = collectUserMessageTimes([
-            {
-                type: 'context.cleared',
-                data: { sequence: 4, sessionId: 's1', turnId: 't3' },
-                meta: { at: '2026-10-05T03:41:00.000Z', id: 'evt-9' },
-            },
-        ] as MessageStreamEvent[]);
-        expect(Object.fromEntries(times)).toEqual({
-            'command:clear:evt-9': Date.parse('2026-10-05T03:41:00.000Z'),
-        });
+    it('times /clear and /compact rows by their context change', () => {
+        const builder = stream();
+        for (const [change, kind] of [
+            ['x1', 'clear'],
+            ['x2', 'compaction'],
+        ] as const) {
+            const [started, settled] = contextChange(change, kind, `dc-${change}`);
+            builder.commit(...started!).commit(...settled!);
+        }
+
+        const times = collectUserMessageTimes(builder.events, []);
+        expect(times.get('command:clear:x1')).toBe(Date.parse('2026-10-02T15:23:53.000Z'));
+        expect(times.get('command:compact:x2')).toBe(Date.parse('2026-10-02T15:23:55.000Z'));
     });
 
-    it('keys compaction.completed times by the /compact command row', () => {
-        const times = collectUserMessageTimes([
-            {
-                type: 'compaction.completed',
-                data: { modelId: 'm', sequence: 4, sessionId: 's1', stepIndex: 0, turnId: 't3' },
-                meta: { at: '2026-10-05T03:41:00.000Z', id: 'evt-9' },
-            },
-        ] as MessageStreamEvent[]);
-        expect(Object.fromEntries(times)).toEqual({
-            'command:compact:evt-9': Date.parse('2026-10-05T03:41:00.000Z'),
-        });
-    });
-
-    it('skips events with an unparseable time', () => {
-        expect(collectUserMessageTimes([received('evt-1', 'not a date')]).size).toBe(0);
+    it('skips a message it has no time for', () => {
+        expect(collectUserMessageTimes(undefined, [user('d9:user', 'complete')]).size).toBe(0);
     });
 });
 
@@ -163,13 +160,18 @@ describe('formatTimeSeparator', () => {
 });
 
 describe('collectTurnEndTimes', () => {
-    it('keeps the last end event per turn and ignores other events', () => {
-        const times = collectTurnEndTimes([
-            received('evt-1', '2026-10-02T15:23:49.480Z'),
-            { type: 'message.completed', data: { turnId: 't1' }, meta: { at: '2026-10-02T15:23:55Z', id: 'a' } },
-            { type: 'turn.completed', data: { turnId: 't1' }, meta: { at: '2026-10-02T15:24:00Z', id: 'b' } },
-            { type: 'turn.failed', data: { turnId: 't2' }, meta: { at: 'not a date', id: 'c' } },
-        ] as MessageStreamEvent[]);
-        expect(Object.fromEntries(times)).toEqual({ t1: Date.parse('2026-10-02T15:24:00Z') });
+    it('keeps the turn settlement, or the latest finished text while it runs', () => {
+        const { events } = sessionStream('2026-10-02T15:23:49.000Z')
+            .commit(sessionStarted(), ...userMessage('t1', 'd1', 'hi'))
+            .commit(...modelRun('t1', 'r1'))
+            .commit(content('t1', 'r1', 'p1', 'Hello'), modelSettled('t1', 'r1'))
+            .commit(...turnSettled('t1', 'd1'))
+            .commit(...userMessage('t2', 'd2', 'more', { follows: 't1' }))
+            .commit(...modelRun('t2', 'r2'))
+            .commit(content('t2', 'r2', 'p2', 'Partial', 'text', 'narration'));
+        expect(Object.fromEntries(collectTurnEndTimes(events))).toEqual({
+            t1: Date.parse('2026-10-02T15:23:52.000Z'),
+            t2: Date.parse('2026-10-02T15:23:55.000Z'),
+        });
     });
 });

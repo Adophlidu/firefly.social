@@ -13,18 +13,18 @@ import { collectMessageSources } from '@dimensiondev/ui/messageSources';
 import { MessageSourcesPanel } from '@dimensiondev/ui/MessageSourcesPanel';
 import { minimalWindowPart } from '@dimensiondev/ui/minimalActivity';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
-import { hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
+import { type AgentTurnStatus, hasVisibleContent, resolveStreamFailure } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import { isOnlyLiveRun } from '@dimensiondev/ui/turnTimeline';
 import type { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { cn } from '@dimensiondev/utils/cn';
 import { useLingui } from '@lingui/react/macro';
-import type { EveMessage, MessageStreamEvent } from 'eve/client';
-import type { UseEveAgentStatus } from 'eve/react';
+import type { SessionStreamEvent } from 'eve/client';
 import {
     type ComponentProps,
     Fragment,
     memo,
+    type ReactNode,
     useCallback,
     useEffect,
     useLayoutEffect,
@@ -38,6 +38,7 @@ import { ChatUserMessage } from '#/components/ChatUserMessage.js';
 import { SelectionAskButton } from '#/components/SelectionAskButton.js';
 import { SessionCommandMessage } from '#/components/SessionCommandMessage.js';
 import { TimeSeparator } from '#/components/TimeSeparator.js';
+import { latestConversationIndex } from '#/lib/chatMessages.js';
 import { isSessionCommandMessage, resolveThinkingPlacementAfterClear } from '#/lib/clearCommand.js';
 import { isEmbedded, requestHostOpenSources } from '#/lib/iframeBridge.js';
 import {
@@ -46,6 +47,7 @@ import {
     resolveMinimalActivityPlacement,
 } from '#/lib/minimalActivityPlacement.js';
 import { findQuoteSourceRange, getRangeLineRects, type HighlightRect } from '#/lib/quoteSource.js';
+import { toActivityEvents } from '#/lib/sessionEvents.js';
 import {
     collectTurnEndTimes,
     collectUserMessageTimes,
@@ -64,9 +66,10 @@ const FOLLOW_THRESHOLD_PX = 80;
 const ACTIVE_TURN_MARKER_PX = 96;
 
 interface MessageListProps {
-    messages: readonly EveMessage[];
-    events?: readonly MessageStreamEvent[];
-    status: UseEveAgentStatus;
+    messages: readonly ChatMessage[];
+    /** The session's raw stream events, for reply and message times and activity timing. */
+    events?: readonly SessionStreamEvent[];
+    status: AgentTurnStatus;
     /** Last agent/resume failure to pin under the thread. Ignored while a turn is in flight. */
     error?: Error;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
@@ -107,6 +110,8 @@ interface MessageListProps {
      * Lives as a MessageList overlay so scrolling message content cannot paint through it.
      */
     enableScrollToBottom?: boolean;
+    /** Pinned at the end of the thread in place of a turn failure, e.g. that the session has ended. */
+    notice?: ReactNode;
     className?: string;
 }
 
@@ -132,6 +137,7 @@ export const MessageList = memo(function MessageList({
     hideActivityChrome = false,
     showTodayTimeSeparators = false,
     enableScrollToBottom = false,
+    notice,
     className,
 }: MessageListProps) {
     const { t, i18n } = useLingui();
@@ -172,7 +178,7 @@ export const MessageList = memo(function MessageList({
             // Embedded: the host renders the drawer next to History, outside this iframe's box.
             if (isEmbedded()) {
                 const message = messagesRef.current.find((item) => item.id === messageId);
-                if (message) requestHostOpenSources(collectMessageSources(message.parts as ChatMessage['parts']));
+                if (message) requestHostOpenSources(collectMessageSources(message.parts));
                 return;
             }
             setSourcesView({ messageId, sessionId, open: true });
@@ -194,7 +200,14 @@ export const MessageList = memo(function MessageList({
     }, []);
 
     const lastMessage = messages.at(-1);
-    const streamFailure = useMemo(() => resolveStreamFailure(status, error, lastMessage), [status, error, lastMessage]);
+    // A failed send at the tail does not take the controls away from the reply above it.
+    const latestIndex = useMemo(() => latestConversationIndex(messages), [messages]);
+    const resolvedFailure = useMemo(
+        () => resolveStreamFailure(status, error, lastMessage),
+        [status, error, lastMessage],
+    );
+    // A notice explains the thread's state itself; a failure next to it would repeat it.
+    const streamFailure = notice ? null : resolvedFailure;
     const { replyActivity } = useChatPreferences();
     // Shared snapshots and archived threads already strip the activity; they never stream.
     const minimal = replyActivity === 'minimal' && !hideActivityChrome;
@@ -202,11 +215,11 @@ export const MessageList = memo(function MessageList({
     const visibleMessages = useMemo(() => (minimal ? projectMinimalThread(messages) : messages), [minimal, messages]);
     // Minimal also keeps a settled reply whose content was all activity, so its actions (reload) stay reachable,
     // and a streaming one whose only content is the open run in its one-line window.
-    const rendersAssistant = (message: EveMessage, visibleMessage: EveMessage | undefined) =>
+    const rendersAssistant = (message: ChatMessage, visibleMessage: ChatMessage | undefined) =>
         hasVisibleContent(visibleMessage) ||
         (minimal &&
             hasVisibleContent(message) &&
-            (message.metadata?.status !== 'streaming' || minimalWindowPart(message as ChatMessage) !== undefined));
+            (message.metadata?.status !== 'streaming' || minimalWindowPart(message) !== undefined));
     // Pinned inside the latest reply when it rendered, so it sits above that reply's actions.
     const failureInReply =
         streamFailure !== null &&
@@ -422,7 +435,8 @@ export const MessageList = memo(function MessageList({
         return -1;
     }, [messages]);
 
-    const userMessageTimes = useMemo(() => collectUserMessageTimes(events), [events]);
+    const userMessageTimes = useMemo(() => collectUserMessageTimes(events, messages), [events, messages]);
+    const activityEvents = useMemo(() => toActivityEvents(events, messages), [events, messages]);
     const { separators, now } = useMemo(() => {
         const now = Date.now();
         return {
@@ -446,10 +460,7 @@ export const MessageList = memo(function MessageList({
             ? messages.find((message) => message.id === sourcesView.messageId)
             : undefined;
     const sourcesParts = sourcesMessage?.parts;
-    const sources = useMemo(
-        () => (sourcesParts ? collectMessageSources(sourcesParts as ChatMessage['parts']) : []),
-        [sourcesParts],
-    );
+    const sources = useMemo(() => (sourcesParts ? collectMessageSources(sourcesParts) : []), [sourcesParts]);
 
     const clampedActiveIndex = Math.min(activeTurnIndex, Math.max(0, userMessageCount - 1));
 
@@ -501,10 +512,10 @@ export const MessageList = memo(function MessageList({
                         // Compact: while the dot waits on the next step, it stands in for the
                         // window's settled call. A row holding only that run would be empty, so drop it.
                         const yieldToolWindow = showThinkingAfter && replyActivity === 'compact';
-                        if (yieldToolWindow && isOnlyLiveRun(message as ChatMessage)) {
+                        if (yieldToolWindow && isOnlyLiveRun(message)) {
                             return <Fragment key={message.id}>{thinkingIndicator}</Fragment>;
                         }
-                        const isLatest = index === messages.length - 1;
+                        const isLatest = index === latestIndex;
                         const interactive = isLatest && !readOnly;
                         const turnId = message.metadata?.turnId;
                         return (
@@ -518,9 +529,9 @@ export const MessageList = memo(function MessageList({
                                 >
                                     <AssistantMessage
                                         message={message}
-                                        events={events}
+                                        events={activityEvents}
                                         thread={messages}
-                                        // HITL keeps the turn open (`turn.waiting`) while the tool
+                                        // HITL keeps the turn open (`turn.paused`) while the tool
                                         // stays `approval-requested`, and a reload can show it either
                                         // way. Gating on status would hide the options of a question
                                         // that is still waiting for a reply.
@@ -550,6 +561,7 @@ export const MessageList = memo(function MessageList({
                     })}
                     {thinkingPlacement?.afterIndex === -1 ? thinkingIndicator : null}
                     {streamFailure && !failureInReply ? <TurnFailureNotice failure={streamFailure} /> : null}
+                    {notice}
                     {quoteFlash ? (
                         <div
                             key={quoteFlash.id}

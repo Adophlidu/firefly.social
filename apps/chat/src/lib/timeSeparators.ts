@@ -1,53 +1,67 @@
-import type { EveMessage, MessageStreamEvent } from 'eve/client';
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
+import type { SessionStreamEvent } from 'eve/client';
 
 import { clearCommandMessageId } from '#/lib/clearCommand.js';
 import { compactCommandMessageId } from '#/lib/compactCommand.js';
 
 const DAY_MS = 86_400_000;
+const USER_ID_SUFFIX = ':user';
+const OPTIMISTIC_ID_PREFIX = 'optimistic:';
 
 /**
- * When each confirmed user message reached the server, keyed by the message id
- * eve's reducer gives it on `message.received` (or ours on a session command).
+ * When each confirmed user message reached the server, keyed by message id.
+ * eve names a consumed message `<deliveryId>:user`, but one this tab sent
+ * keeps its optimistic id, so those are timed by their turn. Session command
+ * rows are timed by their context change.
  */
-export function collectUserMessageTimes(events: readonly MessageStreamEvent[] | undefined): Map<string, number> {
+export function collectUserMessageTimes(
+    events: readonly SessionStreamEvent[] | undefined,
+    messages: readonly ChatMessage[],
+): Map<string, number> {
+    const byDelivery = new Map<string, number>();
+    const byTurn = new Map<string, number>();
     const times = new Map<string, number>();
     for (const event of events ?? []) {
-        if (
-            event.type !== 'message.received' &&
-            event.type !== 'context.cleared' &&
-            event.type !== 'compaction.completed'
-        ) {
-            continue;
-        }
+        if (event.type !== 'delivery.consumed' && event.type !== 'context.settled') continue;
         const time = Date.parse(event.meta.at);
         if (!Number.isFinite(time)) continue;
-        if (event.type === 'context.cleared') {
-            times.set(clearCommandMessageId(event), time);
+        if (event.type === 'context.settled') {
+            if (event.data.kind === 'clear') times.set(clearCommandMessageId(event.data.changeId), time);
+            else if (event.data.kind === 'compaction') times.set(compactCommandMessageId(event.data.changeId), time);
             continue;
         }
-        if (event.type === 'compaction.completed') {
-            times.set(compactCommandMessageId(event), time);
-            continue;
-        }
-        // Mirrors eve's id: events from older streams have no `meta.id`.
-        const eventId = event.meta.id ?? `${event.data.turnId}:${event.data.sequence}`;
-        times.set(`${eventId}:user`, time);
+        byDelivery.set(event.data.deliveryId, time);
+        if (!byTurn.has(event.data.turnId)) byTurn.set(event.data.turnId, time);
     }
+
+    for (const message of messages) {
+        if (message.role !== 'user' || times.has(message.id)) continue;
+        const deliveryId =
+            message.id.endsWith(USER_ID_SUFFIX) && !message.id.startsWith(OPTIMISTIC_ID_PREFIX)
+                ? message.id.slice(0, -USER_ID_SUFFIX.length)
+                : undefined;
+        const turnId = message.metadata?.turnId;
+        const time =
+            (deliveryId === undefined ? undefined : byDelivery.get(deliveryId)) ??
+            (turnId === undefined ? undefined : byTurn.get(turnId));
+        if (time !== undefined) times.set(message.id, time);
+    }
+
     return times;
 }
 
-const TURN_END = new Set(['message.completed', 'turn.completed', 'turn.failed', 'turn.cancelled']);
-
-/** When each turn's reply settled: the last end-of-text or terminal event per turn id. */
-export function collectTurnEndTimes(events: readonly MessageStreamEvent[] | undefined): Map<string, number> {
+/** When each turn's reply settled: its `turn.settled`, or its latest finished text while it runs. */
+export function collectTurnEndTimes(events: readonly SessionStreamEvent[] | undefined): Map<string, number> {
     const times = new Map<string, number>();
     for (const event of events ?? []) {
-        if (!TURN_END.has(event.type)) continue;
-        const data = event.data as { turnId?: unknown };
-        if (typeof data.turnId !== 'string') continue;
+        let turnId: string | undefined;
+        if (event.type === 'turn.settled') turnId = event.data.turnId;
+        else if (event.type === 'content.completed' && event.data.kind === 'text') turnId = event.scope?.turnId;
+        if (turnId === undefined) continue;
         const time = Date.parse(event.meta.at);
-        if (Number.isFinite(time)) times.set(data.turnId, time);
+        if (Number.isFinite(time)) times.set(turnId, time);
     }
+
     return times;
 }
 
@@ -64,7 +78,7 @@ function startOfDay(time: number): number {
  * messages have no server time yet and count as sent `now`.
  */
 export function resolveTimeSeparators(
-    messages: readonly EveMessage[],
+    messages: readonly ChatMessage[],
     times: ReadonlyMap<string, number>,
     now: number,
     options?: { includeToday?: boolean },
@@ -82,6 +96,7 @@ export function resolveTimeSeparators(
         if (includeToday || currentDay !== null || day !== today) separators.set(message.id, time);
         currentDay = day;
     }
+
     return separators;
 }
 

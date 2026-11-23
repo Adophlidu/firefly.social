@@ -1,4 +1,4 @@
-import type { EveMessage } from 'eve/client';
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { useEffect, useRef } from 'react';
 
 import { requestHostRefreshMediaViewer, requestHostSyncMediaViewerEntries } from '#/lib/iframeBridge.js';
@@ -7,7 +7,7 @@ import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandbox
 const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
 
 /** Keeps the host's media viewer in step with the thread's sandbox previews. */
-export function useMediaViewerSync(messages: readonly EveMessage[], embedded: boolean): void {
+export function useMediaViewerSync(messages: readonly ChatMessage[], embedded: boolean): void {
     const lastSyncedPreviewUrls = useRef('');
     useEffect(() => {
         if (!embedded) return;

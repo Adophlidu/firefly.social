@@ -1,5 +1,5 @@
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { getMessageText } from '@dimensiondev/ui/userMessageText';
-import type { EveMessage } from 'eve/client';
 
 import { isSessionCommandMessage } from '#/lib/clearCommand.js';
 
@@ -11,7 +11,7 @@ const MAX_INPUT_HISTORY = 50;
  * Skips `/clear` and `/compact`, turns without typed text (a card, a quote or files alone)
  * and a repeat of the entry just after it.
  */
-export function getInputHistory(messages: readonly EveMessage[], limit = MAX_INPUT_HISTORY): string[] {
+export function getInputHistory(messages: readonly ChatMessage[], limit = MAX_INPUT_HISTORY): string[] {
     const history: string[] = [];
     for (let i = messages.length - 1; i >= 0 && history.length < limit; i -= 1) {
         const message = messages[i];

@@ -1,12 +1,12 @@
-import type { EveMessage } from 'eve/client';
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { describe, expect, it } from 'vitest';
 
 import { projectMinimalThread, resolveMinimalActivityPlacement } from '#/lib/minimalActivityPlacement.js';
 
-const user: EveMessage = { id: 'u1', role: 'user', parts: [{ type: 'text', text: 'hi' }] };
+const user: ChatMessage = { id: 'u1', role: 'user', parts: [{ type: 'text', text: 'hi' }] };
 
-function assistant(parts: unknown[], status = 'streaming'): EveMessage {
-    return { id: 'a1', role: 'assistant', metadata: { status }, parts } as unknown as EveMessage;
+function assistant(parts: unknown[], status = 'streaming'): ChatMessage {
+    return { id: 'a1', role: 'assistant', metadata: { status }, parts } as unknown as ChatMessage;
 }
 
 const reasoning = { type: 'reasoning', text: 'Thinking it over', state: 'streaming' };

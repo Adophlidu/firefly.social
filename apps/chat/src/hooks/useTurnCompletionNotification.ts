@@ -1,4 +1,4 @@
-import type { EveMessage } from 'eve/client';
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { useEffect, useRef } from 'react';
 
 import { requestHostChatNotification } from '#/lib/iframeBridge.js';
@@ -6,7 +6,7 @@ import { extractAssistantSummary, shouldNotifyOnTurnEnd } from '#/lib/turnSummar
 
 interface Options {
     readonly isBusy: boolean;
-    readonly lastAssistantMessage: EveMessage | undefined;
+    readonly lastAssistantMessage: ChatMessage | undefined;
     readonly sessionId: string | null;
     readonly embedded: boolean;
     readonly locale: string;

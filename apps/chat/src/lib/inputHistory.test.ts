@@ -1,14 +1,14 @@
-import type { EveMessage } from 'eve/client';
+import type { ChatMessage } from '@dimensiondev/ui/chatToolTypes';
 import { describe, expect, it } from 'vitest';
 
 import { createClearCommandMessage } from '#/lib/clearCommand.js';
 import { getInputHistory } from '#/lib/inputHistory.js';
 
-function user(id: string, text: string, extra: EveMessage['parts'] = []): EveMessage {
+function user(id: string, text: string, extra: ChatMessage['parts'] = []): ChatMessage {
     return { id, role: 'user', parts: [...(text ? [{ type: 'text' as const, text }] : []), ...extra] };
 }
 
-function assistant(id: string, text: string): EveMessage {
+function assistant(id: string, text: string): ChatMessage {
     return { id, role: 'assistant', parts: [{ type: 'text', text }] };
 }
 
