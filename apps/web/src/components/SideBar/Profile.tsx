@@ -15,6 +15,7 @@ import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { parseProfileUrl } from '#/helpers/parseProfileUrl.js';
 import { useAllConnectionsFormattedWithProfiles } from '#/hooks/useAllConnectionsFormattedWithProfiles.js';
+import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
 import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
 import { useCurrentProfileFirstAvailable } from '#/hooks/useCurrentProfile.js';
 
@@ -59,7 +60,12 @@ export function Profile({ collapsed: sideBarCollapsed = false }: ProfileProps) {
 
     const href = primaryProfile ? getProfileUrl(primaryProfile) : profile ? getProfileUrl(profile) : PageRoute.Profile;
     const pathname = usePathname();
+    const currentUid = useCurrentFireflyAccountUID();
     const isSelected = useMemo(() => {
+        // The Firefly account page (/profile/firefly/:uid[/:tab]) is keyed by uid, which is not
+        // in the social/wallet profile list below.
+        const [, root, segment, uid] = pathname.split('/');
+        if (root === 'profile' && segment === 'firefly') return !!currentUid && uid === currentUid;
         if (profiles.length) {
             const parsedProfileUrl = parseProfileUrl(pathname);
             return parsedProfileUrl
@@ -74,7 +80,7 @@ export function Profile({ collapsed: sideBarCollapsed = false }: ProfileProps) {
                 : false;
         }
         return pathname === PageRoute.Profile || !!matchPath(`/profile/:source`, pathname, false);
-    }, [pathname, profiles]);
+    }, [pathname, profiles, currentUid]);
 
     return (
         <BaseMenuItem
