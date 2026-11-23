@@ -148,8 +148,8 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
     return (
         <ul className="flex flex-col p-2">
             {groupChatSessions(visibleSessions).map((group) => (
-                <li key={group.key} className="flex flex-col gap-0.5 pt-3 first:pt-0">
-                    <div className="text-second px-3 py-1 text-xs font-medium tracking-wide">
+                <li key={group.key} className="flex flex-col gap-0.5 pt-5 first:pt-1">
+                    <div className="text-third px-3 pb-1 text-[11px] font-semibold uppercase leading-4 tracking-wider">
                         <ChatHistoryGroupLabel group={group.key} />
                     </div>
                     <ul className="flex flex-col gap-0.5">
