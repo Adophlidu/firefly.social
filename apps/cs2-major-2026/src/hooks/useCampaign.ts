@@ -8,7 +8,7 @@ import { useGlobalData } from '#/hooks/useGlobalData.js';
 import { useLoginState } from '#/hooks/useLogin.js';
 import type { BracketData } from '#/services/bracket/types.js';
 import { fetchLeaderboardPage, joinCs2Major } from '#/services/cs2Major/index.js';
-import { fetchRewards } from '#/services/polymarket/index.js';
+import { ensurePolymarketProxyAddress, fetchRewards } from '#/services/polymarket/index.js';
 
 /** Prefix of the `/v1/cs2-major/state` query; the provider appends the token. */
 export const CS2_STATE_QUERY_KEY = ['cs2-major', 'state'] as const;
@@ -57,11 +57,13 @@ export function useJoinActivity() {
     return useMutation({
         mutationFn: () => joinCs2Major(),
         onSuccess: () => {
-            // A first-time joiner may just have been given a Polymarket account, so the
-            // address and everything keyed on it refetch.
-            void queryClient.invalidateQueries({ queryKey: ACCOUNT_QUERY_KEY });
             void queryClient.invalidateQueries({ queryKey: CS2_STATE_QUERY_KEY });
             void queryClient.invalidateQueries({ queryKey: LEADERBOARD_QUERY_KEY });
+            // Joining doesn't need a Polymarket account. Open one in the background and
+            // refetch the address; it fails until the user has Privy wallets (FW-8436).
+            ensurePolymarketProxyAddress()
+                .catch(() => null)
+                .finally(() => void queryClient.invalidateQueries({ queryKey: ACCOUNT_QUERY_KEY }));
         },
     });
 }

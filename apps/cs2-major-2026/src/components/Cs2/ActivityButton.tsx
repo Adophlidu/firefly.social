@@ -10,7 +10,6 @@ import { useJoinActivity } from '#/hooks/useCampaign.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
 import { useLogin, useLoginState } from '#/hooks/useLogin.js';
 import { captureJoinClick, captureShareClick } from '#/providers/telemetry/captureCs2Event.js';
-import { ensurePolymarketProxyAddress } from '#/services/polymarket/index.js';
 
 type Variant = 'comingSoon' | 'joinNow' | 'share' | 'ended';
 
@@ -53,7 +52,6 @@ export const ActivityButton = memo(function ActivityButton() {
                 return;
             }
             try {
-                await ensurePolymarketProxyAddress();
                 await join.mutateAsync();
                 toast.success(t('joined'));
             } catch {
