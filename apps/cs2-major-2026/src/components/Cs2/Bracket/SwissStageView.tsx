@@ -96,7 +96,7 @@ export const SwissStageView = memo(function SwissStageView({ stage }: { stage: S
                 </div>
                 <div
                     ref={panelRef}
-                    className="relative grid grid-cols-[repeat(6,minmax(max-content,1fr))] gap-4 bg-[#0e0e0f] px-3 py-2"
+                    className="relative grid grid-cols-[repeat(6,minmax(max-content,1fr))] gap-4 px-3 py-2"
                 >
                     <BracketConnectors containerRef={panelRef} edges={SWISS_EDGES} color="#4b5563" />
                     {stage.columns.map((column, index) => (
