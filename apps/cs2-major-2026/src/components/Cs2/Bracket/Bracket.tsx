@@ -26,7 +26,7 @@ export const Bracket = memo(function Bracket() {
     };
 
     return (
-        <section className="border-cs2-line flex flex-col gap-6 border bg-black/90 p-5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] sm:gap-8 sm:p-10">
+        <section className="border-cs2-line flex flex-col gap-6 border p-5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] sm:gap-8 sm:p-10">
             <div className="border-cs2-line flex items-center justify-between gap-4 border-b pb-5">
                 <SectionTitle glow>{t('title')}</SectionTitle>
                 <button

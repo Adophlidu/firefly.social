@@ -64,6 +64,8 @@ export const SwissMatchRow = memo(function SwissMatchRow({ match, onOpen }: Swis
     const finished = match.status === 'finished';
     const [left, right] = match.teams;
     const clickable = !!match.slug;
+    // Either side still TBD: the pairing is not set yet.
+    const pending = left.id === null || right.id === null;
 
     return (
         <button
@@ -81,7 +83,13 @@ export const SwissMatchRow = memo(function SwissMatchRow({ match, onOpen }: Swis
             <span
                 className={cn(
                     'font-display w-6 shrink-0 text-center text-[11px] font-bold',
-                    match.status === 'live' ? 'text-cs2-red' : finished ? 'text-white' : 'text-cs2-gold',
+                    match.status === 'live'
+                        ? 'text-cs2-red'
+                        : finished
+                          ? 'text-white'
+                          : pending
+                            ? 'text-cs2-faint'
+                            : 'text-cs2-gold',
                 )}
             >
                 {match.status === 'live' ? t('live') : finished ? '–' : t('vs')}
