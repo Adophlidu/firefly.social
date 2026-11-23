@@ -540,7 +540,8 @@ export type PolymarketActivityResponse = Response<{
 }>;
 
 /**
- * Reward record types returned by the backend for FIFA prediction campaigns.
+ * Reward record types returned by the backend for prediction campaigns
+ * (FIFA `fifa_*`, CS2 / shared Polymarket `polymarket_activity_*`).
  * `amount` is a USDC integer string with 6 decimals (1e6), same as deposit/withdraw.
  */
 export type PolymarketRewardType =
@@ -548,7 +549,9 @@ export type PolymarketRewardType =
     | 'fifa_daily_reward'
     | 'fifa_rank_reward'
     | 'fifa_position_gift_reward'
-    | 'fifa_volume_reward';
+    | 'fifa_volume_reward'
+    | 'polymarket_activity_daily_reward'
+    | 'polymarket_activity_rank_reward';
 
 export type PolymarketActivityItem =
     | {

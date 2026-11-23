@@ -829,18 +829,11 @@ function HistoryItem({ item }: { item: PolymarketActivityItem }) {
     );
 }
 
-const REWARD_ACTIVITY_TYPES: ReadonlySet<string> = new Set<PolymarketRewardType>([
-    'fifa_camp_reward',
-    'fifa_daily_reward',
-    'fifa_rank_reward',
-    'fifa_position_gift_reward',
-    'fifa_volume_reward',
-]);
-
 type PolymarketRewardActivity = Extract<PolymarketActivityItem, { type: PolymarketRewardType }>;
 
+/** FIFA (`fifa_*_reward`) and CS2 / shared (`polymarket_activity_*_reward`) payout rows. */
 function isRewardActivity(item: PolymarketActivityItem): item is PolymarketRewardActivity {
-    return REWARD_ACTIVITY_TYPES.has(item.type);
+    return item.type.endsWith('_reward');
 }
 
 function isClaimOrLostActivity(item: PolymarketActivityItem) {
