@@ -12,7 +12,7 @@ import { Pagination } from '#/components/Cs2/Pagination.js';
 import { SectionTitle } from '#/components/Cs2/SectionTitle.js';
 import { LEADERBOARD_PAGE_SIZE } from '#/constants/cs2Config.js';
 import { formatPnl, formatUsd } from '#/helpers/formatAmount.js';
-import { openFireflyProfileTrades } from '#/helpers/openPolymarketEvent.js';
+import { openPredictorProfile } from '#/helpers/openPolymarketEvent.js';
 import { useLeaderboardPage } from '#/hooks/useCampaign.js';
 import type { LeaderboardEntry, LeaderboardSelf } from '#/services/cs2Major/index.js';
 
@@ -97,7 +97,7 @@ function Row({ entry }: { entry: LeaderboardEntry }) {
             <button
                 type="button"
                 onClick={() => {
-                    openFireflyProfileTrades(entry.id).catch(() => toast.error(t('openProfileError')));
+                    openPredictorProfile(entry.id, entry.proxyAddress).catch(() => toast.error(t('openProfileError')));
                 }}
                 className="flex min-w-0 cursor-pointer items-center gap-3 text-left hover:opacity-80"
             >
