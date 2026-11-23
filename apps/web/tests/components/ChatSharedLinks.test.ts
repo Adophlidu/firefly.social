@@ -60,7 +60,7 @@ describe('ChatSharedLinks', () => {
         expect(screen.getByText('New conversation')).toBeTruthy();
 
         await openShareActions(0);
-        fireEvent.click(await screen.findByRole('button', { name: 'Copy link' }));
+        fireEvent.click(await screen.findByRole('menuitem', { name: 'Copy link', hidden: true }));
         expect(copy).toHaveBeenCalledWith(expect.stringMatching(/\/chat\/share\/abc$/));
     });
 
@@ -71,7 +71,7 @@ describe('ChatSharedLinks', () => {
 
         await screen.findByText('BTC price');
         await openShareActions(0);
-        fireEvent.click(await screen.findByRole('button', { name: 'Delete link' }));
+        fireEvent.click(await screen.findByRole('menuitem', { name: 'Delete link', hidden: true }));
 
         expect(revokeChatShare).toHaveBeenCalledWith('abc');
         await waitFor(() => expect(screen.queryByText('BTC price')).toBeNull());
