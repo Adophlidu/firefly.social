@@ -98,7 +98,7 @@ const RecentsList = memo(function RecentsList({
                         <li key={row.key}>
                             <button
                                 type="button"
-                                className="hover:bg-lightBg/50 flex w-full items-center gap-4 border-b border-line py-4 text-left transition-colors md:px-2"
+                                className="hover:bg-lightBg flex w-full items-center gap-4 border-b border-line py-4 text-left transition-colors md:px-2"
                                 onClick={() => onSelect(row.sessionId)}
                             >
                                 <span className="min-w-0 flex-1 truncate text-medium text-main">
