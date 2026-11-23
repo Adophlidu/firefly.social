@@ -16,6 +16,8 @@ export function resolvePerpsOrderErrorMessage(message: string) {
     }
 
     switch (normalizedMessage) {
+        case 'Service fee approval failed.':
+            return t`Unable to approve the service fee. Please try again.`;
         case 'Wallet is unavailable.':
             return t`Wallet is unavailable.`;
         case 'Wallet or market is unavailable.':

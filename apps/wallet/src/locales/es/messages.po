@@ -755,6 +755,9 @@ msgstr "Error al actualizar"
 msgid "Available to remove"
 msgstr "Disponible para retirar"
 
+msgid "Unable to approve the service fee. Please try again."
+msgstr "No se pudo aprobar la comisión de servicio. Inténtalo de nuevo."
+
 msgid "Unable to add funds to predictions account."
 msgstr "No se pueden agregar fondos a la cuenta de predicciones."
 
@@ -1256,6 +1259,9 @@ msgstr "Comprueba tu conexión e inténtalo de nuevo."
 
 msgid "Fee payer"
 msgstr "Pagador de la comisión"
+
+msgid "A {firstOrderFeeRate} service fee charged by Firefly"
+msgstr "Comisión de servicio del {firstOrderFeeRate} cobrada por Firefly"
 
 msgid "Deposit via Crypto"
 msgstr "Depositar con cripto"

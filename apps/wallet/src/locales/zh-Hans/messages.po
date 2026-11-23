@@ -755,6 +755,9 @@ msgstr "升级失败"
 msgid "Available to remove"
 msgstr "可移除"
 
+msgid "Unable to approve the service fee. Please try again."
+msgstr "无法批准服务费，请重试。"
+
 msgid "Unable to add funds to predictions account."
 msgstr "无法向预测账户充值。"
 
@@ -1255,6 +1258,9 @@ msgstr "请检查网络连接后重试。"
 
 msgid "Fee payer"
 msgstr "手续费支付方"
+
+msgid "A {firstOrderFeeRate} service fee charged by Firefly"
+msgstr "Firefly 收取 {firstOrderFeeRate} 服务费"
 
 msgid "Deposit via Crypto"
 msgstr "通过加密货币充值"

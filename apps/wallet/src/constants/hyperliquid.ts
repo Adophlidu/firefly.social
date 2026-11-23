@@ -44,6 +44,12 @@ export const HYPERLIQUID_DEPOSIT_ADDRESS = '0x2df1c51e09aecf9cacb7bc98cb1742757f
 /** Minimum deposit in USDC (UI convention aligned with OneKey). */
 export const MIN_HYPERLIQUID_DEPOSIT_USDC = 5;
 
+/**
+ * Hyperliquid rejects an order worth less than this. Used for a hint while typing only: the
+ * exchange stays the authority and its rejection is still handled.
+ */
+export const MIN_HYPERLIQUID_ORDER_VALUE_USDC = 10;
+
 export const arbUsdcTokenFallback: SwapToken = {
     address: ARBITRUM_USDC_ADDRESS,
     symbol: 'USDC',

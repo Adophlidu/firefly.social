@@ -58,6 +58,15 @@ export interface PerpsAccountModeState {
     /** Checks (account mode, balances, fee approval) are still running. */
     isChecking: boolean;
     requirement: PerpsAccountModeRequirement;
+    /**
+     * Set when the guard left the service fee approval to the page (`deferBuilderFee`) and the
+     * approval is still missing: the page approves as part of its own first action.
+     */
+    pendingBuilderFee?: {
+        /** The fee per order, formatted ("0.05%"). */
+        feeRate: string;
+        approve: () => Promise<void>;
+    };
 }
 
 const PerpsAccountModeContext = createContext<PerpsAccountModeState | null>(null);
@@ -76,12 +85,19 @@ interface Props extends PropsWithChildren {
      * outcomes (funding guide, switch or fee confirmation, errors) take the page over (#11611).
      */
     background?: boolean;
+    /**
+     * Do not stop at the service fee approval screen: render the children and hand them the
+     * approval through `pendingBuilderFee`. For the order form, whose first order approves the
+     * fee, so a new trader meets the form instead of a consent page.
+     */
+    deferBuilderFee?: boolean;
 }
 
 export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     allowAccessWithoutUnified = false,
     allowUnfunded = false,
     background = false,
+    deferBuilderFee = false,
     children,
 }: Props) {
     const client = usePerpsClient();
@@ -255,9 +271,21 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     const isAutoSwitching = requirement === 'auto-switch' && !switchMutation.isError;
     const isChecking = isLoading || isSwitching || isAutoSwitching;
 
+    const { mutateAsync: approveBuilderFee } = builderFeeMutation;
+    const defersBuilderFee = deferBuilderFee && requirement === 'allowed' && Boolean(builder) && !isBuilderFeeApproved;
     const accountModeState = useMemo<PerpsAccountModeState>(
-        () => ({ isChecking, requirement }),
-        [isChecking, requirement],
+        () => ({
+            isChecking,
+            requirement,
+            pendingBuilderFee:
+                defersBuilderFee && builder
+                    ? {
+                          feeRate: formatPerpsBuilderMaxFeeRate(builder.fee),
+                          approve: async () => void (await approveBuilderFee()),
+                      }
+                    : undefined,
+        }),
+        [approveBuilderFee, builder, defersBuilderFee, isChecking, requirement],
     );
 
     // One report per mount of how long the checks took (#11611); the deposit page opts out, it
@@ -341,7 +369,7 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     }
 
     if (requirement === 'allowed') {
-        if (!builder || isBuilderFeeApproved) return childrenWithProvider;
+        if (!builder || isBuilderFeeApproved || deferBuilderFee) return childrenWithProvider;
 
         const feeRate = formatPerpsBuilderMaxFeeRate(builder.fee);
         const hasApproveError = builderFeeMutation.isError;

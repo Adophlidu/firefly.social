@@ -62,6 +62,7 @@ import { usePerpsOrderIntentState } from '#/components/Perps/usePerpsOrderIntent
 import { useTpSlField } from '#/components/Perps/useTpSlField.js';
 import { useUnifiedCrossMargin } from '#/components/Perps/useUnifiedCrossMargin.js';
 import { Drawer, DrawerContent } from '#/components/ui/drawer.js';
+import { MIN_HYPERLIQUID_ORDER_VALUE_USDC } from '#/constants/hyperliquid.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
 import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { subscribeToPerpsFavoriteChanges } from '#/helpers/perpsFavoriteSync.js';
@@ -117,7 +118,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
 }: Props) {
     const client = usePerpsClient();
     // The guard renders this form before its checks settle; the checks gate the submit button (#11611).
-    const { isChecking: isAccountChecking } = usePerpsAccountMode();
+    const { isChecking: isAccountChecking, pendingBuilderFee } = usePerpsAccountMode();
     const { data: feeConfig } = useQuery(perpsFeeConfigQueryOptions());
     const navigate = useNavigate();
     const address = useCachedEvmAddress();
@@ -493,6 +494,15 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     throw new Error('Invalid take-profit or stop-loss price.');
                 }
 
+                // A first order approves the service fee on its way: the order carries the fee, so
+                // Hyperliquid would reject it without the approval. Done last, after every check
+                // that can still stop the order.
+                if (pendingBuilderFee) {
+                    await pendingBuilderFee.approve().catch(() => {
+                        throw new Error('Service fee approval failed.');
+                    });
+                }
+
                 const exchange = client.createExchangeClient(walletClient as PerpsWalletClient);
                 const response = await exchange.order(
                     withPerpsBuilderFee(
@@ -670,6 +680,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         return handleOpenDeposit();
     };
 
+    const minimumOrderValue = MIN_HYPERLIQUID_ORDER_VALUE_USDC;
+    // A hint, not a gate: Hyperliquid decides, and its rejection is reported as before.
+    const isBelowMinimumOrderValue = !reduceOnly && notional.gt(0) && notional.lt(minimumOrderValue);
+    const firstOrderFeeRate = pendingBuilderFee?.feeRate;
+
     const submitDisabled =
         orderMutation.isPending ||
         isAccountChecking ||
@@ -838,16 +853,25 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     </button>
                 </div>
 
+                {isBelowMinimumOrderValue ? (
+                    <p className="mt-1 text-xs text-warn">
+                        <Trans>Minimum order value is {minimumOrderValue} USDC.</Trans>
+                    </p>
+                ) : null}
+
                 <div className="mt-4 space-y-1">
-                    <CheckboxRow
-                        checked={reduceOnly}
-                        onChange={(checked) => {
-                            setReduceOnly(checked);
-                            if (checked) setHasTpSl(false);
-                        }}
-                    >
-                        <Trans>Reduce Only</Trans>
-                    </CheckboxRow>
+                    {/* Reduce Only means nothing without a position in this market to reduce. */}
+                    {position || reduceOnly ? (
+                        <CheckboxRow
+                            checked={reduceOnly}
+                            onChange={(checked) => {
+                                setReduceOnly(checked);
+                                if (checked) setHasTpSl(false);
+                            }}
+                        >
+                            <Trans>Reduce Only</Trans>
+                        </CheckboxRow>
+                    ) : null}
                     <CheckboxRow
                         checked={hasTpSl}
                         onChange={(checked) => {
@@ -921,6 +945,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             </main>
 
             <footer className="shrink-0 bg-primaryBottom px-4 pb-4 pt-2">
+                {pendingBuilderFee && !needsDeposit ? (
+                    <p className="mb-2 text-center text-xs leading-4 text-second">
+                        <Trans>A {firstOrderFeeRate} service fee charged by Firefly</Trans>
+                    </p>
+                ) : null}
                 <button
                     type="button"
                     disabled={

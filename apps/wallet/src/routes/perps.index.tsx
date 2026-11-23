@@ -24,13 +24,26 @@ interface PerpsTradeSearch {
     accountOpenTracked?: string;
 }
 
+/** The search that renders the order form rather than the account page. */
+function isOrderFormSearch(
+    search: PerpsTradeSearch,
+): search is PerpsTradeSearch & { coin: string; direction: 'buy' | 'sell' } {
+    return search.kind === 'place-order' && !!search.coin && !!search.direction;
+}
+
 function GuardedPerpsTradePage() {
     const search = useSearch({ from: '/perps/' }) as PerpsTradeSearch;
+    const showsOrderForm = isOrderFormSearch(search);
     // The order form shows before funding; its submit button leads to the deposit (#11604).
     // The account checks run in the background: the page renders right away and the order form
     // gates its submit button until they settle (#11611).
     return (
-        <PerpsAccountModeGuard background allowUnfunded={search.kind === 'place-order'}>
+        <PerpsAccountModeGuard
+            background
+            allowUnfunded={search.kind === 'place-order'}
+            // The first order approves the service fee itself; other actions keep the approval screen.
+            deferBuilderFee={showsOrderForm}
+        >
             <PerpsTradePage />
         </PerpsAccountModeGuard>
     );
@@ -39,7 +52,7 @@ function GuardedPerpsTradePage() {
 function PerpsTradePage() {
     const search = useSearch({ from: '/perps/' }) as PerpsTradeSearch;
 
-    if (search.kind === 'place-order' && search.coin && search.direction) {
+    if (isOrderFormSearch(search)) {
         return (
             <PerpsOrderIntentPage
                 key={search.coin}

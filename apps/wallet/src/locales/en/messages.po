@@ -755,6 +755,9 @@ msgstr "Failed to upgrade"
 msgid "Available to remove"
 msgstr "Available to remove"
 
+msgid "Unable to approve the service fee. Please try again."
+msgstr "Unable to approve the service fee. Please try again."
+
 msgid "Unable to add funds to predictions account."
 msgstr "Unable to add funds to predictions account."
 
@@ -1256,6 +1259,9 @@ msgstr "Check your connection and try again."
 
 msgid "Fee payer"
 msgstr "Fee payer"
+
+msgid "A {firstOrderFeeRate} service fee charged by Firefly"
+msgstr "A {firstOrderFeeRate} service fee charged by Firefly"
 
 msgid "Deposit via Crypto"
 msgstr "Deposit via Crypto"

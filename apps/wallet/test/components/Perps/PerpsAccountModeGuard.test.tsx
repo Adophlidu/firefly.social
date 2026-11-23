@@ -1,5 +1,6 @@
 /// @vitest-environment jsdom
 
+import { resolvePerpsBuilderFee } from '@dimensiondev/perps-core';
 import { i18n } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -15,6 +16,7 @@ const mocks = vi.hoisted(() => ({
     clearinghouseState: vi.fn(),
     spotClearinghouseState: vi.fn(),
     capturePerpsWalletEvent: vi.fn(),
+    feeConfig: vi.fn(),
 }));
 
 vi.mock('@dimensiondev/perps-react', () => ({
@@ -53,11 +55,11 @@ vi.mock('#/hooks/perps/usePrefetchPerpsAccountGate.js', () => ({ usePrefetchPerp
 vi.mock('#/hooks/useCachedWalletAddresses.js', () => ({
     useEmbeddedEvmWalletContext: () => ({ address: '0x0000000000000000000000000000000000000001', isLoading: false }),
 }));
-// No builder in the config: the builder-fee check never runs in these tests.
+// No builder in the config unless a test sets one: the builder-fee check stays off by default.
 vi.mock('#/queries/perpsFeeConfigQueryOptions.js', () => ({
     perpsFeeConfigQueryOptions: () => ({
         queryKey: ['perps', 'fee-config'],
-        queryFn: async () => ({}),
+        queryFn: async () => mocks.feeConfig(),
     }),
 }));
 
@@ -67,10 +69,11 @@ i18n.activate('en');
 const CHILDREN_MARKER = 'ACCOUNT-PAGE';
 
 function ChildrenProbe() {
-    const { isChecking, requirement } = usePerpsAccountMode();
+    const { isChecking, requirement, pendingBuilderFee } = usePerpsAccountMode();
     return (
         <main>
             {CHILDREN_MARKER}
+            {pendingBuilderFee ? <span>PENDING-FEE:{pendingBuilderFee.feeRate}</span> : null}
             <span data-testid="mode-state">
                 {isChecking ? 'checking' : 'settled'}:{requirement}
             </span>
@@ -81,12 +84,13 @@ function ChildrenProbe() {
 interface RenderOptions {
     background?: boolean;
     allowUnfunded?: boolean;
+    deferBuilderFee?: boolean;
 }
 
 let container: HTMLDivElement | null = null;
 let root: Root | null = null;
 
-async function renderGuard({ background, allowUnfunded }: RenderOptions = {}) {
+async function renderGuard({ background, allowUnfunded, deferBuilderFee }: RenderOptions = {}) {
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
@@ -95,7 +99,11 @@ async function renderGuard({ background, allowUnfunded }: RenderOptions = {}) {
         root?.render(
             <QueryClientProvider client={queryClient}>
                 <I18nProvider i18n={i18n}>
-                    <PerpsAccountModeGuard background={background} allowUnfunded={allowUnfunded}>
+                    <PerpsAccountModeGuard
+                        background={background}
+                        allowUnfunded={allowUnfunded}
+                        deferBuilderFee={deferBuilderFee}
+                    >
                         <ChildrenProbe />
                     </PerpsAccountModeGuard>
                 </I18nProvider>
@@ -128,6 +136,8 @@ describe('PerpsAccountModeGuard', () => {
         mocks.clearinghouseState.mockReset();
         mocks.spotClearinghouseState.mockReset();
         mocks.capturePerpsWalletEvent.mockReset();
+        mocks.feeConfig.mockReset();
+        mocks.feeConfig.mockResolvedValue({});
     });
 
     afterEach(() => {
@@ -191,5 +201,30 @@ describe('PerpsAccountModeGuard', () => {
             WalletTelemetryEventId.PERPS_ACCOUNT_MODE_RESOLVED,
             expect.objectContaining({ requirement: 'allowed' }),
         );
+    });
+
+    describe('with an unapproved service fee', () => {
+        beforeEach(() => {
+            mocks.userAbstraction.mockResolvedValue('unifiedAccount');
+            mocks.feeConfig.mockResolvedValue({
+                builder: resolvePerpsBuilderFee('0x0dc7de089e145ecd11f2388efac04ce54d5b054e', 50),
+            });
+        });
+
+        it('stops at the approval screen by default', async () => {
+            await renderGuard({ background: true });
+            await waitForText((content) => content.includes('Approve service fee'));
+
+            expect(text()).not.toContain(CHILDREN_MARKER);
+        });
+
+        it('renders the children and hands them the approval when deferred', async () => {
+            await renderGuard({ background: true, deferBuilderFee: true });
+            await waitForText((content) => content.includes('PENDING-FEE:'));
+
+            expect(text()).toContain(CHILDREN_MARKER);
+            expect(text()).toContain('PENDING-FEE:0.05%');
+            expect(text()).not.toContain('Approve service fee');
+        });
     });
 });

@@ -755,6 +755,9 @@ msgstr "アップグレードに失敗しました"
 msgid "Available to remove"
 msgstr "削除可能額"
 
+msgid "Unable to approve the service fee. Please try again."
+msgstr "サービス手数料を承認できませんでした。もう一度お試しください。"
+
 msgid "Unable to add funds to predictions account."
 msgstr "予測アカウントへの入金ができません。"
 
@@ -1255,6 +1258,9 @@ msgstr "接続を確認して、もう一度お試しください。"
 
 msgid "Fee payer"
 msgstr "手数料の支払者"
+
+msgid "A {firstOrderFeeRate} service fee charged by Firefly"
+msgstr "Firefly のサービス手数料 {firstOrderFeeRate}"
 
 msgid "Deposit via Crypto"
 msgstr "暗号資産で入金"

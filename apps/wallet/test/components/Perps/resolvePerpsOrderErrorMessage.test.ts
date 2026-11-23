@@ -49,4 +49,12 @@ describe('resolvePerpsOrderErrorMessage', () => {
             'Exchange temporarily unavailable.',
         );
     });
+
+    it('explains a first order stopped by the service fee approval', () => {
+        i18n.loadAndActivate({ locale: 'en', messages: {} });
+
+        expect(resolvePerpsOrderErrorMessage('Service fee approval failed.')).toBe(
+            'Unable to approve the service fee. Please try again.',
+        );
+    });
 });

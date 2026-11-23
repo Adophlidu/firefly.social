@@ -19,6 +19,11 @@ const mocks = vi.hoisted(() => {
         error: vi.fn(),
         navigate: vi.fn(),
         stale: vi.fn(() => false),
+        accountMode: {
+            isChecking: false,
+            requirement: 'allowed',
+            pendingBuilderFee: undefined as { feeRate: string; approve: () => Promise<void> } | undefined,
+        },
     };
 });
 
@@ -36,6 +41,7 @@ vi.mock('#/hooks/perps/usePerpsWalletClient.js', () => ({ usePerpsWalletClient: 
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
 vi.mock('sonner', () => ({ toast: { error: mocks.error, success: vi.fn() } }));
 vi.mock('#/components/Perps/PerpsPoweredBy.js', () => ({ PerpsPoweredBy: () => null }));
+vi.mock('#/components/Perps/PerpsAccountModeGuard.js', () => ({ usePerpsAccountMode: () => mocks.accountMode }));
 vi.mock('#/components/Perps/usePerpsAccountValueStream.js', () => ({ usePerpsAccountValueStream: vi.fn() }));
 vi.mock('#/components/Perps/useUnifiedCrossMargin.js', () => ({
     useUnifiedCrossMargin: () => ({ accountValue: '1000', maintenanceMargin: '0' }),
@@ -120,6 +126,7 @@ beforeEach(() => {
     i18n.loadAndActivate({ locale: 'en', messages: {} });
     mocks.assetCtx.midPx = '100';
     mocks.assetCtx.markPx = '110';
+    mocks.accountMode.pendingBuilderFee = undefined;
     mocks.order.mockResolvedValue({
         status: 'ok',
         response: { type: 'order', data: { statuses: [{ filled: { oid: 1, totalSz: '1', avgPx: '100' } }] } },
@@ -202,4 +209,62 @@ describe('Perpetuals market order submission', () => {
             expect(mocks.order).not.toHaveBeenCalled();
         },
     );
+});
+
+describe('Perpetuals first order', () => {
+    it('approves the service fee before sending the order', async () => {
+        const calls: string[] = [];
+        mocks.accountMode.pendingBuilderFee = {
+            feeRate: '0.05%',
+            approve: vi.fn(async () => void calls.push('approve')),
+        };
+        mocks.order.mockImplementation(async () => {
+            calls.push('order');
+            return {
+                status: 'ok',
+                response: { type: 'order', data: { statuses: [{ filled: { oid: 1, totalSz: '1', avgPx: '100' } }] } },
+            };
+        });
+        await renderOrder();
+        expect(container.textContent).toContain('A 0.05% service fee charged by Firefly');
+        enterSize('100');
+        await act(async () => submitButton().click());
+
+        expect(calls).toEqual(['approve', 'order']);
+    });
+
+    it('does not send the order when the approval fails', async () => {
+        mocks.accountMode.pendingBuilderFee = {
+            feeRate: '0.05%',
+            approve: vi.fn().mockRejectedValue(new Error('User rejected')),
+        };
+        await renderOrder();
+        enterSize('100');
+        await act(async () => submitButton().click());
+
+        expect(mocks.order).not.toHaveBeenCalled();
+    });
+
+    it('says nothing about the fee once it is approved', async () => {
+        await renderOrder();
+        expect(container.textContent).not.toContain('service fee');
+    });
+});
+
+describe('Perpetuals order form hints', () => {
+    it('warns about an order under the minimum value without blocking it', async () => {
+        await renderOrder();
+        enterSize('5');
+        expect(container.textContent).toContain('Minimum order value is 10 USDC.');
+        expect(submitButton().disabled).toBe(false);
+
+        enterSize('100');
+        expect(container.textContent).not.toContain('Minimum order value');
+    });
+
+    it('offers Reduce Only only with a position in the market', async () => {
+        await renderOrder();
+        expect(container.textContent).not.toContain('Reduce Only');
+        expect(container.textContent).toContain('Take Profit / Stop Loss');
+    });
 });
