@@ -2787,10 +2787,6 @@ msgstr "Buscar artículo"
 msgid "Log in or sign up for Firefly"
 msgstr "Inicia sesión o regístrate en Firefly"
 
-#. placeholder {0}: formatDate(version.createdAt)
-msgid "Saved {0}"
-msgstr "Guardada el {0}"
-
 msgid "Switch Done!"
 msgstr "¡Cambio realizado!"
 
@@ -3388,6 +3384,9 @@ msgstr "Cerrar Short"
 
 msgid "Failed to open miniapp"
 msgstr "No se pudo abrir la miniapp"
+
+msgid "Saved {savedAt}"
+msgstr ""
 
 msgid "Failed to load archived chats."
 msgstr "No se pudieron cargar los chats archivados."

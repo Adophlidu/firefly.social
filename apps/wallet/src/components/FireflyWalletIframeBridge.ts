@@ -3,6 +3,7 @@ import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import {
     decodePerpsFavoriteChanged,
     decodePerpsIntent,
+    decodePerpsPageMarketChanged,
     IframeBridgeMethod,
     iframeBridgeProvider,
     type IframeBridgeRequestArguments,
@@ -32,6 +33,7 @@ import { config } from '#/configs/wagmiClient.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
 import { publishPerpsFavoriteState } from '#/helpers/perpsFavoriteSync.js';
 import { publishPerpsMutation, publishPerpsMutationStarted } from '#/helpers/perpsMutation.js';
+import { publishPerpsPageMarket } from '#/helpers/perpsPageMarketSync.js';
 import { beginHostRequest } from '#/helpers/pinCodeSkipScope.js';
 import { resolveEvmConnector } from '#/helpers/resolveEvmConnector.js';
 import {
@@ -192,6 +194,12 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                 throw new Error('Not implemented');
             },
             [IframeBridgeMethod.FIREFLY_WALLET_NOTIFY]: async ({ type, data }) => {
+                if (type === 'PERPS_PAGE_MARKET_CHANGED') {
+                    const pageMarket = decodePerpsPageMarketChanged(data);
+                    if (!pageMarket.ok) throw new Error(pageMarket.error.message);
+                    publishPerpsPageMarket(pageMarket.value);
+                    return;
+                }
                 if (type !== 'PERPS_FAVORITE_CHANGED') throw new Error('Notification type is not supported');
                 const decoded = decodePerpsFavoriteChanged(data);
                 if (!decoded.ok) throw new Error(decoded.error.message);

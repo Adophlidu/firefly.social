@@ -8,6 +8,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PerpsOrderIntentPage } from '#/components/Perps/PerpsOrderIntentPage.js';
+import { publishPerpsPageMarket } from '#/helpers/perpsPageMarketSync.js';
 import { PERPS_FEE_CONFIG_FALLBACK } from '#/helpers/perpsFeeConfig.js';
 
 const mocks = vi.hoisted(() => {
@@ -266,5 +267,71 @@ describe('Perpetuals order form hints', () => {
         await renderOrder();
         expect(container.textContent).not.toContain('Reduce Only');
         expect(container.textContent).toContain('Take Profit / Stop Loss');
+    });
+});
+
+describe('Perpetuals order form and the page market', () => {
+    function pageMarket(coin: string, favorite?: boolean) {
+        act(() => publishPerpsPageMarket({ type: 'PERPS_PAGE_MARKET_CHANGED', coin, favorite }));
+    }
+
+    it('follows the page to another market, keeping the side and order type', async () => {
+        await renderOrder({ direction: 'sell', orderType: 'limit', openId: 'open-1' });
+        pageMarket('ETH-USDC', true);
+
+        expect(mocks.navigate).toHaveBeenCalledTimes(1);
+        expect(mocks.navigate).toHaveBeenCalledWith({
+            to: '/perps',
+            search: {
+                kind: 'place-order',
+                coin: 'ETH-USDC',
+                direction: 'sell',
+                orderType: 'limit',
+                requestId: expect.any(String),
+                openId: 'open-1',
+                favorite: 'true',
+            },
+            replace: true,
+        });
+    });
+
+    it('stays put when the page shows the market it is already on', async () => {
+        await renderOrder();
+        pageMarket('BTC-USDC');
+        pageMarket('BTC');
+
+        expect(mocks.navigate).not.toHaveBeenCalled();
+    });
+
+    it('does not move while an order is being submitted', async () => {
+        let finishOrder: (value: unknown) => void = () => {};
+        mocks.order.mockImplementation(() => new Promise((resolve) => (finishOrder = resolve)));
+        await renderOrder();
+        enterSize('100');
+        await act(async () => submitButton().click());
+
+        // The mutation state reaches the form through a timer; the suite runs on fake ones.
+        await act(async () => vi.advanceTimersByTimeAsync(0));
+        expect(submitButton().textContent).toBe('Submitting…');
+
+        pageMarket('ETH-USDC');
+        expect(mocks.navigate).not.toHaveBeenCalled();
+
+        await act(async () =>
+            finishOrder({
+                status: 'ok',
+                response: { type: 'order', data: { statuses: [{ filled: { oid: 1, totalSz: '1', avgPx: '100' } }] } },
+            }),
+        );
+    });
+
+    it('stops listening once it is closed', async () => {
+        await renderOrder();
+        act(() => root.unmount());
+        pageMarket('ETH-USDC');
+
+        expect(mocks.navigate).not.toHaveBeenCalled();
+        // afterEach unmounts again; give it a root to unmount.
+        root = createRoot(container);
     });
 });

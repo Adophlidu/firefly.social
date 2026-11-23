@@ -3,6 +3,7 @@ import {
     decodePerpsFavoriteChanged,
     decodePerpsIntent,
     decodePerpsMutationSettled,
+    decodePerpsPageMarketChanged,
     encodePerpsIntent,
     type PerpsIntent,
     toPerpsWalletPath,
@@ -322,5 +323,21 @@ describe('Perpetuals wallet-to-web result contract', () => {
 
         expect(decodePerpsMutationSettled(payload)).toEqual({ ok: true, value: payload }); // ASSERTION (frozen)
         expect(decodePerpsMutationSettled({ ...payload, partial: 'yes' })).toMatchObject({ ok: false }); // ASSERTION (frozen)
+    });
+});
+
+describe('perpetual page market contract', () => {
+    const payload = { type: 'PERPS_PAGE_MARKET_CHANGED', coin: 'xyz:TSLA-USDC' };
+
+    it('accepts a market with or without its pinned state', () => {
+        expect(decodePerpsPageMarketChanged(payload)).toEqual({ ok: true, value: payload });
+        expect(decodePerpsPageMarketChanged({ ...payload, favorite: true }).ok).toBe(true);
+    });
+
+    it('rejects a missing market, a non-boolean pinned state and other notifications', () => {
+        expect(decodePerpsPageMarketChanged({ ...payload, coin: '' }).ok).toBe(false);
+        expect(decodePerpsPageMarketChanged({ ...payload, favorite: 'yes' }).ok).toBe(false);
+        expect(decodePerpsPageMarketChanged({ ...payload, type: 'PERPS_FAVORITE_CHANGED' }).ok).toBe(false);
+        expect(decodePerpsPageMarketChanged(null).ok).toBe(false);
     });
 });

@@ -79,6 +79,7 @@ import {
     readPerpsOrderDraft,
     savePerpsOrderDraft,
 } from '#/helpers/perpsOrderDraft.js';
+import { subscribeToPerpsPageMarket } from '#/helpers/perpsPageMarketSync.js';
 import {
     capturePerpsWalletEvent,
     capturePerpsWalletEventAndWait,
@@ -628,6 +629,36 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         });
         setOrderType(targetOrderType);
     };
+
+    // The host's perps page moved to another market while this form was open: follow it, so the
+    // form never shows one market next to another market's chart. The side and order type carry
+    // over; the size and limit price belong to the old market and start fresh. An order that is
+    // already on its way is left alone.
+    const isSubmittingOrder = orderMutation.isPending;
+    useEffect(
+        () =>
+            subscribeToPerpsPageMarket(({ coin: pageCoin, favorite: pageFavorite }) => {
+                if (toRawPerpsCoin(pageCoin) === toRawPerpsCoin(coin)) {
+                    if (pageFavorite !== undefined) setIsFavorite(pageFavorite);
+                    return;
+                }
+                if (isSubmittingOrder) return;
+                void navigate({
+                    to: '/perps',
+                    search: {
+                        kind: 'place-order',
+                        coin: pageCoin,
+                        direction,
+                        orderType,
+                        requestId: crypto.randomUUID(),
+                        ...(openId ? { openId } : {}),
+                        ...(pageFavorite === undefined ? {} : { favorite: String(pageFavorite) }),
+                    },
+                    replace: true,
+                });
+            }),
+        [coin, direction, isSubmittingOrder, navigate, openId, orderType],
+    );
 
     const handleOrderSubmit = async () => {
         try {

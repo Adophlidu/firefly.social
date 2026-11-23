@@ -84,6 +84,19 @@ export interface PerpsFavoriteChanged {
     favorite: boolean;
 }
 
+/**
+ * The host tells the wallet which market its perps page shows. Not a navigation: only an open
+ * order form acts on it, by moving to that market, so a deposit or any other wallet page the
+ * user is on is left alone.
+ */
+export interface PerpsPageMarketChanged {
+    type: 'PERPS_PAGE_MARKET_CHANGED';
+    /** The page's market in the form the order intent uses, e.g. `BTC-USDC`. */
+    coin: string;
+    /** Whether the market is pinned, when the host already knows. */
+    favorite?: boolean;
+}
+
 export interface PerpsDecodeError {
     code: 'invalid-intent' | 'invalid-result';
     message: string;
@@ -286,6 +299,20 @@ export function decodePerpsMutationStarted(value: unknown): PerpsDecodeResult<Pe
     )
         return failure('invalid-result', 'The operation is invalid.');
     return { ok: true, value: candidate as PerpsMutationStarted };
+}
+
+export function decodePerpsPageMarketChanged(value: unknown): PerpsDecodeResult<PerpsPageMarketChanged> {
+    if (!value || typeof value !== 'object') return failure('invalid-result', 'The page market is invalid.');
+    const candidate = value as Partial<PerpsPageMarketChanged>;
+    if (
+        candidate.type !== 'PERPS_PAGE_MARKET_CHANGED' ||
+        !candidate.coin ||
+        typeof candidate.coin !== 'string' ||
+        (candidate.favorite !== undefined && typeof candidate.favorite !== 'boolean')
+    ) {
+        return failure('invalid-result', 'The page market is invalid.');
+    }
+    return { ok: true, value: candidate as PerpsPageMarketChanged };
 }
 
 export function decodePerpsFavoriteChanged(value: unknown): PerpsDecodeResult<PerpsFavoriteChanged> {

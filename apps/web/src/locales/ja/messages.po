@@ -2774,10 +2774,6 @@ msgstr "記事を検索"
 msgid "Log in or sign up for Firefly"
 msgstr "Fireflyにログインまたは登録"
 
-#. placeholder {0}: formatDate(version.createdAt)
-msgid "Saved {0}"
-msgstr "{0} に保存"
-
 msgid "Switch Done!"
 msgstr "切り替え完了！"
 
@@ -3372,6 +3368,9 @@ msgstr "ショートを決済"
 
 msgid "Failed to open miniapp"
 msgstr "ミニアプリを開けませんでした"
+
+msgid "Saved {savedAt}"
+msgstr ""
 
 msgid "Failed to load archived chats."
 msgstr "アーカイブされたチャットの読み込みに失敗しました。"

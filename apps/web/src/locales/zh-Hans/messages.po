@@ -2774,10 +2774,6 @@ msgstr "搜索文章"
 msgid "Log in or sign up for Firefly"
 msgstr "登录或注册 Firefly"
 
-#. placeholder {0}: formatDate(version.createdAt)
-msgid "Saved {0}"
-msgstr "保存于 {0}"
-
 msgid "Switch Done!"
 msgstr "已切换！"
 
@@ -3372,6 +3368,9 @@ msgstr "平空"
 
 msgid "Failed to open miniapp"
 msgstr "打开 miniapp 失败"
+
+msgid "Saved {savedAt}"
+msgstr ""
 
 msgid "Failed to load archived chats."
 msgstr "无法加载已归档的聊天。"

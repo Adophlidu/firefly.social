@@ -2786,10 +2786,6 @@ msgstr "Search article"
 msgid "Log in or sign up for Firefly"
 msgstr "Log in or sign up for Firefly"
 
-#. placeholder {0}: formatDate(version.createdAt)
-msgid "Saved {0}"
-msgstr "Saved {0}"
-
 msgid "Switch Done!"
 msgstr "Switch Done!"
 
@@ -3387,6 +3383,9 @@ msgstr "Close Short"
 
 msgid "Failed to open miniapp"
 msgstr "Failed to open miniapp"
+
+msgid "Saved {savedAt}"
+msgstr "Saved {savedAt}"
 
 msgid "Failed to load archived chats."
 msgstr "Failed to load archived chats."

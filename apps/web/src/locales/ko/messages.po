@@ -2774,10 +2774,6 @@ msgstr "아티클 검색"
 msgid "Log in or sign up for Firefly"
 msgstr "Firefly에 로그인 또는 가입하기"
 
-#. placeholder {0}: formatDate(version.createdAt)
-msgid "Saved {0}"
-msgstr "{0}에 저장됨"
-
 msgid "Switch Done!"
 msgstr "전환 완료!"
 
@@ -3372,6 +3368,9 @@ msgstr "숏 종료"
 
 msgid "Failed to open miniapp"
 msgstr "미니앱을 열지 못했습니다"
+
+msgid "Saved {savedAt}"
+msgstr ""
 
 msgid "Failed to load archived chats."
 msgstr "보관된 채팅을 불러오지 못했습니다."

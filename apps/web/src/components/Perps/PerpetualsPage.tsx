@@ -8,6 +8,7 @@ import {
     type PerpsIntent,
     type PerpsModifyOrderIntent,
     type PerpsOrderOutcome,
+    type PerpsPageMarketChanged,
     toPerpsWalletPath,
 } from '@dimensiondev/iframe-bridge';
 import { formatPerpsFunding, formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
@@ -389,6 +390,27 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
             }),
         [handleWalletIntent, selectedCoin, selectedFavorite],
     );
+
+    // Tell the wallet which market this page shows, on arrival and on every switch. An order form
+    // left open on another market follows; any other wallet page ignores it. Sent only once the
+    // wallet can receive it: before that there is no open form to correct.
+    const isWalletAuthorized = useFireflyWalletStore((state) => state.isAuthorized);
+    useEffect(() => {
+        if (!isWalletAuthorized) return;
+        const data = {
+            type: 'PERPS_PAGE_MARKET_CHANGED',
+            coin: selectedCoin,
+            favorite: selectedFavorite,
+        } satisfies PerpsPageMarketChanged;
+        iframeBridgeProvider
+            .request(
+                IframeBridgeMethod.FIREFLY_WALLET_NOTIFY,
+                { type: data.type, data },
+                { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+            )
+            // A wallet deployed before this message existed rejects it; nothing here depends on the answer.
+            .catch(() => {});
+    }, [isWalletAuthorized, selectedCoin, selectedFavorite]);
 
     // A shared ?trade=long|short link opens the order form on that side. A signed-out visitor
     // sees the market first; the form opens once they have signed in. The param is consumed
