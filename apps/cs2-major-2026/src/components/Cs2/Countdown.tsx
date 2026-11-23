@@ -44,7 +44,7 @@ export const Countdown = memo(function Countdown({ target, label, loading, skele
                 <span
                     className={cn(
                         'font-mono text-[11px] tracking-[0.1em] uppercase',
-                        skeleton ? 'bg-white/10 text-transparent' : 'text-cs2-muted',
+                        skeleton ? 'rounded-sm bg-white/10 text-transparent' : 'text-cs2-muted',
                     )}
                 >
                     {label}
@@ -62,10 +62,16 @@ export const Countdown = memo(function Countdown({ target, label, loading, skele
                         <span
                             className={cn(
                                 'font-display text-3xl leading-10 font-medium tabular-nums sm:text-4xl',
-                                skeleton ? 'bg-white/10 text-transparent' : unit.accent ? 'text-cs2-red' : 'text-white',
+                                skeleton ? 'relative text-transparent' : unit.accent ? 'text-cs2-red' : 'text-white',
                                 loading && !skeleton ? 'animate-pulse opacity-40' : null,
                             )}
                         >
+                            {skeleton ? (
+                                <span
+                                    aria-hidden
+                                    className="absolute inset-x-0.5 top-1/2 h-6 -translate-y-1/2 rounded-sm bg-white/10"
+                                />
+                            ) : null}
                             {/* Fixed-width cells: Oswald digits are proportional, so the box would resize every tick */}
                             {Array.from(loading ? '--' : pad(unit.value), (char, index) => (
                                 <span key={index} className="inline-block w-[0.6em] text-center">
@@ -76,11 +82,7 @@ export const Countdown = memo(function Countdown({ target, label, loading, skele
                         <span
                             className={cn(
                                 'font-mono text-[9px] font-bold uppercase',
-                                skeleton
-                                    ? 'bg-white/10 text-transparent'
-                                    : unit.accent
-                                      ? 'text-cs2-red'
-                                      : 'text-cs2-muted',
+                                unit.accent && !skeleton ? 'text-cs2-red' : 'text-cs2-muted',
                             )}
                         >
                             {unit.label}
