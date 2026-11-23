@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { memo, useRef } from 'react';
 
 import { BracketConnectors, type ConnectorEdge } from '#/components/Cs2/Bracket/BracketConnectors.js';
-import { TeamLogo } from '#/components/Cs2/Bracket/TeamLogo.js';
+import { TbdLogo, TeamLogo } from '#/components/Cs2/Bracket/TeamLogo.js';
 import { useOpenMatch } from '#/components/Cs2/Bracket/useOpenMatch.js';
 import type { BracketMatch, BracketTeam, PlayoffRound } from '#/services/bracket/types.js';
 
@@ -39,16 +39,9 @@ function ShieldTile({ team, className }: { team: BracketTeam | null; className?:
     return (
         <span className={cn('bg-cs2-red flex w-7 shrink-0 items-center justify-center', className)}>
             {team?.logo ? (
-                <TeamLogo teamId={team.id} logo={team.logo} name={team.name} size={20} />
+                <TeamLogo teamId={team.id} logo={team.logo} name={team.name} size={20} tone="white" />
             ) : (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    <path
-                        d="M12 2.5 4 5.5v6.2c0 4.6 3.3 8.6 8 9.8 4.7-1.2 8-5.2 8-9.8V5.5l-8-3Z"
-                        stroke="#fff"
-                        strokeWidth={1.6}
-                    />
-                    <path d="M9 9.5h6M12 7v9" stroke="#fff" strokeWidth={1.6} strokeLinecap="round" />
-                </svg>
+                <TbdLogo size={18} className="bg-white" />
             )}
         </span>
     );

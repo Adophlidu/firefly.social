@@ -3,6 +3,29 @@
 import { cn } from '@dimensiondev/utils/cn';
 import { useCallback, useState } from 'react';
 
+/**
+ * PGL's own single-color team marks (from pglesports.com), keyed by PandaScore team id.
+ * Drawn as a CSS mask over the campaign red, so cutouts stay readable.
+ */
+const PGL_LOGOS: Record<number, string> = {
+    126452: '100_thieves.svg',
+    126709: '9z_globant.webp',
+    134264: 'chinggis_warriors.svg',
+    138988: 'dendele.webp',
+    129413: 'eternal_fire.svg',
+    3212: 'faze_clan.svg',
+    134746: 'flyquest.svg',
+    139562: 'gosh.svg',
+    3246: 'heroic.webp',
+    126377: 'imperial_esports.svg',
+    3213: 'liquid.svg',
+    126439: 'lynn_vision_gaming.svg',
+    133435: 'm80.webp',
+    3218: 'ninjas_in_pyjamas.svg',
+    139565: 'pvision.svg',
+    135273: 'wildcard.svg',
+};
+
 const TINT_FILTER_ID = 'cs2-team-logo-tint';
 
 /**
@@ -22,12 +45,6 @@ export function TeamLogoTintFilter() {
         </svg>
     );
 }
-
-/**
- * Per-team scale for logos whose source image skews equal-area sizing:
- * 126452 = 100 Thieves (wide transparent margin), 139562 = GOSH (solid shield, no margin).
- */
-const LOGO_SCALE: Record<number, number> = { 126452: 1.3, 139562: 0.85 };
 
 /** Wide logos may spill past the square slot by this much so they keep the same visual weight. */
 const SLOT_WIDTH_RATIO = 1.3;
@@ -59,25 +76,28 @@ interface TeamLogoProps {
     logo: string | null;
     name: string;
     size?: number;
+    /** Mark color; `white` for logos drawn on a red tile. */
+    tone?: 'red' | 'white';
     className?: string;
 }
 
-/** Shield placeholder for a slot whose team is not decided yet. */
-function PlaceholderShield({ size }: { size: number }) {
+function maskStyle(file: string) {
+    const mask = `url(/cs2-iframe/cs2-assets/teams/${file}) center/contain no-repeat`;
+    return { mask, WebkitMask: mask };
+}
+
+/** PGL's event mark for a slot whose team is not decided yet; the background class sets its color. */
+export function TbdLogo({ size, className }: { size: number; className?: string }) {
     return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
-            <path
-                d="M12 2.5 4 5.5v6.2c0 4.6 3.3 8.6 8 9.8 4.7-1.2 8-5.2 8-9.8V5.5l-8-3Z"
-                fill="#1e293b"
-                stroke="#475569"
-                strokeWidth={1.2}
-            />
-            <path d="M12 6v11M8 9h8" stroke="#475569" strokeWidth={1.2} strokeLinecap="round" />
-        </svg>
+        <span
+            aria-hidden
+            className={cn('inline-block shrink-0', className)}
+            style={{ width: size, height: size, ...maskStyle('tbd.svg') }}
+        />
     );
 }
 
-export function TeamLogo({ teamId, logo, name, size = 20, className }: TeamLogoProps) {
+export function TeamLogo({ teamId, logo, name, size = 20, tone = 'red', className }: TeamLogoProps) {
     const [measured, setMeasured] = useState<{ src: string; aspect: number } | null>(null);
     const aspect = measured?.src === logo ? measured.aspect : null;
 
@@ -87,20 +107,35 @@ export function TeamLogo({ teamId, logo, name, size = 20, className }: TeamLogoP
             setMeasured({ src: img.currentSrc || img.src, aspect: img.naturalWidth / img.naturalHeight });
     }, []);
 
+    const pglLogo = teamId ? PGL_LOGOS[teamId] : undefined;
+    if (pglLogo) {
+        return (
+            <span
+                role="img"
+                aria-label={name}
+                className={cn(tone === 'white' ? 'bg-white' : 'bg-cs2-red', 'inline-block shrink-0', className)}
+                style={{
+                    width: Math.round(size * SLOT_WIDTH_RATIO),
+                    height: size,
+                    ...maskStyle(pglLogo),
+                }}
+            />
+        );
+    }
+
     if (!logo) {
         return (
             <span
                 className={cn('inline-flex shrink-0 items-center justify-center', className)}
                 style={{ width: Math.round(size * SLOT_WIDTH_RATIO), height: size }}
             >
-                <PlaceholderShield size={size} />
+                <TbdLogo size={size} className="bg-[#3a3b3a]" />
             </span>
         );
     }
 
+    // Teams PGL has no mark for yet fall back to the PandaScore logo filled solid red.
     const fitted = aspect ? fitLogo(aspect, size) : { width: size, height: size };
-    const scale = (teamId && LOGO_SCALE[teamId]) || 1;
-    const box = { width: Math.round(fitted.width * scale), height: Math.round(fitted.height * scale) };
     return (
         <span
             className={cn('inline-flex shrink-0 items-center justify-center', className)}
@@ -111,15 +146,15 @@ export function TeamLogo({ teamId, logo, name, size = 20, className }: TeamLogoP
                 ref={measure}
                 src={logo}
                 alt={name}
-                width={box.width}
-                height={box.height}
+                width={fitted.width}
+                height={fitted.height}
                 loading="lazy"
                 onLoad={(event) => measure(event.currentTarget)}
                 className="shrink-0 object-contain"
                 style={{
-                    width: box.width,
-                    height: box.height,
-                    filter: `url(#${TINT_FILTER_ID})`,
+                    width: fitted.width,
+                    height: fitted.height,
+                    filter: tone === 'white' ? 'brightness(0) invert(1)' : `url(#${TINT_FILTER_ID})`,
                 }}
             />
         </span>

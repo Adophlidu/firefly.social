@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@dimensiondev/utils/cn';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { memo } from 'react';
 
 import { TeamLogo } from '#/components/Cs2/Bracket/TeamLogo.js';
@@ -53,6 +53,33 @@ function Side({ team, finished, align }: SideProps) {
     );
 }
 
+interface MatchCenterProps {
+    match: BracketMatch;
+    pending: boolean;
+    locale: string;
+    liveLabel: string;
+    vsLabel: string;
+}
+
+/** Middle label: LIVE, a dash once finished, the kickoff date and time once both teams are set, else VS. */
+function MatchCenter({ match, pending, locale, liveLabel, vsLabel }: MatchCenterProps) {
+    const base = 'font-display w-8 shrink-0 text-center font-bold';
+    if (match.status === 'live') return <span className={cn(base, 'text-cs2-red text-[11px]')}>{liveLabel}</span>;
+    if (match.status === 'finished') return <span className={cn(base, 'text-[11px] text-white')}>–</span>;
+    if (pending || !match.beginAt)
+        return <span className={cn(base, 'text-[11px]', pending ? 'text-cs2-faint' : 'text-cs2-gold')}>{vsLabel}</span>;
+
+    const date = new Date(match.beginAt);
+    return (
+        <time dateTime={match.beginAt} className={cn(base, 'text-cs2-gold flex flex-col text-[9px] leading-[10px]')}>
+            <span>{new Intl.DateTimeFormat(locale, { month: 'numeric', day: 'numeric' }).format(date)}</span>
+            <span>
+                {new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hour12: false }).format(date)}
+            </span>
+        </time>
+    );
+}
+
 interface SwissMatchRowProps {
     match: BracketMatch;
     onOpen: (slug: string) => void;
@@ -61,6 +88,7 @@ interface SwissMatchRowProps {
 /** One match line in a Swiss pool: winner half tinted red and ticked once finished. */
 export const SwissMatchRow = memo(function SwissMatchRow({ match, onOpen }: SwissMatchRowProps) {
     const t = useTranslations('cs2.bracket');
+    const locale = useLocale();
     const finished = match.status === 'finished';
     const [left, right] = match.teams;
     const clickable = !!match.slug;
@@ -80,20 +108,7 @@ export const SwissMatchRow = memo(function SwissMatchRow({ match, onOpen }: Swis
             )}
         >
             <Side team={left} finished={finished} align="left" />
-            <span
-                className={cn(
-                    'font-display w-6 shrink-0 text-center text-[11px] font-bold',
-                    match.status === 'live'
-                        ? 'text-cs2-red'
-                        : finished
-                          ? 'text-white'
-                          : pending
-                            ? 'text-cs2-faint'
-                            : 'text-cs2-gold',
-                )}
-            >
-                {match.status === 'live' ? t('live') : finished ? '–' : t('vs')}
-            </span>
+            <MatchCenter match={match} pending={pending} locale={locale} liveLabel={t('live')} vsLabel={t('vs')} />
             <Side team={right} finished={finished} align="right" />
         </button>
     );
