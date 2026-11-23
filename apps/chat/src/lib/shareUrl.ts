@@ -16,6 +16,6 @@ export function buildPublicShareUrl(shareId: string): string {
  * so the host navigates in-tab. Standalone falls back to the official origin.
  */
 export function buildManageSharesUrl(sessionId: string, origin: string = SITE_URL_OFFICIAL): string {
-    const params = new URLSearchParams({ section: 'shared', from: sessionId });
-    return `${origin}/chat/settings?${params}`;
+    const params = new URLSearchParams({ from: sessionId });
+    return `${origin}/chat/settings/shared?${params}`;
 }

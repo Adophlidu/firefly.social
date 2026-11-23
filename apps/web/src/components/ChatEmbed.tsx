@@ -14,10 +14,10 @@ import { ChatArtifactPickerModal } from '#/components/ChatArtifactPickerModal.js
 import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
 import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
-import type { ChatSettingsSection } from '#/components/ChatSettingsPage.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
 import { resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import { returnSessionId } from '#/helpers/chatReturnSessionId.js';
+import { buildChatSettingsPath, type ChatSettingsSection } from '#/helpers/chatSettingsSection.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { AI_QUOTA_INVALIDATE_EVENT, refreshAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
 import { useChatSessionActions } from '#/hooks/useChatSessionActions.js';
@@ -492,7 +492,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 // A thread keeps its place under a modal; a blank chat has nothing to lose and gets the page.
                 // Incognito always takes the modal: leaving the page would end the chat.
                 if (frameSessionIdRef.current || isIncognitoRef.current) setSettingsModal({ open: true, section });
-                else routerRef.current.push(section ? `/chat/settings?section=${section}` : '/chat/settings');
+                else routerRef.current.push(buildChatSettingsPath(section));
                 return;
             }
             if (event.data.type === 'request-ai-quota') {

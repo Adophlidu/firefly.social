@@ -18,11 +18,11 @@ describe('buildPublicShareUrl', () => {
 describe('buildManageSharesUrl', () => {
     it('opens Privacy › Shared chats on the given origin and returns to the session', () => {
         expect(buildManageSharesUrl('sess_1', 'https://example.com')).toBe(
-            'https://example.com/chat/settings?section=shared&from=sess_1',
+            'https://example.com/chat/settings/shared?from=sess_1',
         );
     });
 
     it('falls back to the official origin and encodes the session id', () => {
-        expect(buildManageSharesUrl('a/b')).toBe(`${SITE_URL_OFFICIAL}/chat/settings?section=shared&from=a%2Fb`);
+        expect(buildManageSharesUrl('a/b')).toBe(`${SITE_URL_OFFICIAL}/chat/settings/shared?from=a%2Fb`);
     });
 });

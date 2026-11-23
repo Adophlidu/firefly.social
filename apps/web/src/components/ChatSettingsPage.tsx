@@ -49,6 +49,7 @@ import { ChatSkillsSettings } from '#/components/ChatSkillsSettings.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { type AiQuota, resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
 import { returnSessionId } from '#/helpers/chatReturnSessionId.js';
+import type { ChatSettingsNavSection, ChatSettingsSection } from '#/helpers/chatSettingsSection.js';
 import {
     ChatModelFamily,
     getChatUsageTotalTokens,
@@ -64,20 +65,7 @@ import { supportedLocales } from '#/i18n/core.js';
 import { archiveAllChatSessions, deleteAllChatSessions } from '#/libs/ChatSessionsApi.js';
 import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 
-const SETTINGS_SECTIONS = ['general', 'appearance', 'usage', 'memory', 'privacy', 'skills', 'connections'] as const;
-
-type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
-
-/**
- * A nav section id opens on that section; `redeem` opens on Usage with its Redeem sub-page showing;
- * `shared` opens on Privacy with the Shared chats list showing.
- */
-export type ChatSettingsSection = SettingsSection | 'redeem' | 'shared';
-
-function parseChatSettingsSection(value: string | undefined): ChatSettingsSection | undefined {
-    if (value === 'redeem' || value === 'shared') return value;
-    return SETTINGS_SECTIONS.find((section) => section === value);
-}
+type SettingsSection = ChatSettingsNavSection;
 
 function resolveSettingsSection(initialSection: ChatSettingsSection | undefined): SettingsSection {
     if (initialSection === 'shared') return 'privacy';
@@ -801,30 +789,26 @@ export const ChatSettingsPage = memo(function ChatSettingsPage({ onBack, ...cont
     );
 });
 
-function firstSearchParam(value: string | string[] | undefined) {
-    return Array.isArray(value) ? value[0] : value;
-}
-
-/** `/chat/settings` route: back returns to the thread that opened it, when one was passed. */
+/** `/chat/settings/[section]` route: back returns to the thread that opened it, when one was passed. */
 export const ChatSettingsRoute = memo(function ChatSettingsRoute({
     section,
     from,
 }: {
-    section?: string | string[];
-    from?: string | string[];
+    section?: ChatSettingsSection;
+    from?: string;
 }) {
     const router = useRouter();
-    const sessionId = returnSessionId(firstSearchParam(from));
-    const initialSection = parseChatSettingsSection(firstSearchParam(section));
+    const sessionId = returnSessionId(from);
     const backPath = sessionId ? `/chat/${sessionId}` : '/chat';
 
     return (
         <ChatSettingsPage
-            initialSection={initialSection}
+            initialSection={section}
             onSectionChange={(next) => {
                 // Shallow update: the page owns the section after mount, so no server round trip.
+                // Only the trailing segment changes, so a locale prefix and `?from=` survive.
                 const url = new URL(window.location.href);
-                url.searchParams.set('section', next);
+                url.pathname = url.pathname.replace(/\/chat\/settings(\/[^/]*)?\/?$/, `/chat/settings/${next}`);
                 window.history.replaceState(null, '', url);
             }}
             activeSessionId={sessionId}

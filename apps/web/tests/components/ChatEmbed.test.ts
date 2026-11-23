@@ -346,7 +346,7 @@ describe('ChatEmbed settings and usage', () => {
         const { frame } = renderEmbed();
 
         post(frame, { type: 'open-settings', section: 'redeem' });
-        expect(push).toHaveBeenCalledWith('/chat/settings?section=redeem');
+        expect(push).toHaveBeenCalledWith('/chat/settings/redeem');
     });
 
     test('opens settings in a modal over a thread', () => {
