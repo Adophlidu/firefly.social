@@ -4,7 +4,7 @@ import { CHANNEL_TAB_TYPE } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ChannelTabType } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
-import type { ComponentType, ReactNode } from 'react';
+import type { ComponentType, MouseEvent, ReactNode } from 'react';
 import { memo } from 'react';
 
 import { UnderlineTab, UnderlineTabs } from '#/UnderlineTabs.js';
@@ -12,6 +12,7 @@ import { UnderlineTab, UnderlineTabs } from '#/UnderlineTabs.js';
 export interface ChannelTabsLinkProps {
     href: string;
     className?: string;
+    onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
     children?: ReactNode;
 }
 

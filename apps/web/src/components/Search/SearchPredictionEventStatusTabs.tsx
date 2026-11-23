@@ -2,6 +2,7 @@
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps, ReactNode } from 'react';
 
@@ -40,7 +41,10 @@ export function SearchPredictionEventStatusTabs({ className, ...props }: HTMLPro
                             selected ? 'bg-highlight text-white' : 'bg-thirdMain text-second hover:text-highlight',
                         )}
                         aria-pressed={selected}
-                        onClick={() => void setEventStatus(option.value)}
+                        onClick={(event) => {
+                            if (selected) handleTabReselect(event);
+                            else void setEventStatus(option.value);
+                        }}
                     >
                         {option.label}
                     </ClickableButton>

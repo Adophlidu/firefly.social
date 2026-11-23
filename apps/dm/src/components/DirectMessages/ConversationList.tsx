@@ -10,9 +10,10 @@ import { IconButton } from '@dimensiondev/ui/IconButton';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { memo, useMemo, useState } from 'react';
+import { memo, useMemo, useRef, useState } from 'react';
 
 import { isConversationVisibleInTab } from '#/components/DirectMessages/conversationNavigation.js';
 import {
@@ -58,6 +59,7 @@ export const ConversationList = memo(function ConversationList({
     onTabChange,
 }: ConversationListProps) {
     const [currentTime, setCurrentTime] = useState(Date.now);
+    const listRef = useRef<HTMLDivElement>(null);
     const filteredConversations = useMemo(() => {
         const normalizedSearch = search.trim().toLowerCase();
 
@@ -139,7 +141,14 @@ export const ConversationList = memo(function ConversationList({
                                     'bg-main px-4 py-1.5 text-primaryBottom': isSelected,
                                     'text-second hover:text-main': !isSelected,
                                 })}
-                                onClick={() => onTabChange(tab.id)}
+                                onClick={(event) => {
+                                    // The list scrolls in its own box beside the header, not around the tabs.
+                                    if (isSelected)
+                                        handleTabReselect(event, () =>
+                                            listRef.current?.scrollTo({ top: 0, behavior: 'instant' }),
+                                        );
+                                    else onTabChange(tab.id);
+                                }}
                             >
                                 {tab.label}
                             </button>
@@ -148,7 +157,7 @@ export const ConversationList = memo(function ConversationList({
                 </div>
             </header>
 
-            <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto pb-4">
+            <div ref={listRef} className="no-scrollbar min-h-0 flex-1 overflow-y-auto pb-4">
                 {isLoading ? (
                     <div className="space-y-2 px-3 py-2">
                         {Array.from({ length: 5 }, (_, index) => (

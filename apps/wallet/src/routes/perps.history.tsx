@@ -9,6 +9,7 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { PerpsCoinIcon } from '@dimensiondev/ui/PerpsCoinIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
@@ -245,7 +246,10 @@ function HistoryTab({
             role="tab"
             aria-selected={selected}
             className="h-9 flex-1 border-b-[2.5px] border-transparent px-1 text-base font-semibold leading-6 text-second aria-selected:border-lightTextMain aria-selected:text-lightTextMain dark:aria-selected:border-neutral-50 dark:aria-selected:text-neutral-50"
-            onClick={onClick}
+            onClick={(event) => {
+                if (selected) handleTabReselect(event);
+                else onClick();
+            }}
         >
             {children}
         </button>

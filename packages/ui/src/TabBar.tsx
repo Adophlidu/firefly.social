@@ -1,5 +1,6 @@
 'use client';
 
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import {
     type ComponentPropsWithoutRef,
     createContext,
@@ -196,6 +197,8 @@ export type TabBarItemProps<E extends ElementType = 'button'> = {
     disabled?: boolean;
     className?: string;
     children?: ReactNode;
+    /** Runs when the selected tab is clicked again; defaults to scrolling its list to the top. */
+    onReselect?: () => void;
 } & Omit<ComponentPropsWithoutRef<E>, 'as' | 'value' | 'disabled' | 'className' | 'children'>;
 
 export function TabBarItem<E extends ElementType = 'button'>({
@@ -204,12 +207,15 @@ export function TabBarItem<E extends ElementType = 'button'>({
     disabled,
     className,
     children,
+    onReselect,
     ...rest
 }: TabBarItemProps<E>) {
     const { value: selectedValue, onValueChange, registerItem } = useTabBarContext('TabBarItem');
     const Component = (as ?? 'button') as ElementType;
     const props = rest as ComponentPropsWithoutRef<'button'>;
     const selected = value === selectedValue;
+    // Selection happens on mousedown, so by the click the tab always looks selected.
+    const selectedOnMouseDownRef = useRef(false);
 
     // Lets `TabBarList` tell "no tab is selected" from "the selected tab is elsewhere".
     useEffect(() => registerItem(value), [registerItem, value]);
@@ -233,8 +239,16 @@ export function TabBarItem<E extends ElementType = 'button'>({
             className={className}
             onMouseDown={(event: MouseEvent<HTMLElement>) => {
                 props.onMouseDown?.(event as MouseEvent<HTMLButtonElement>);
+                selectedOnMouseDownRef.current = selected;
                 if (!disabled && event.button === 0 && !event.ctrlKey) onValueChange(value);
                 else event.preventDefault();
+            }}
+            onClick={(event: MouseEvent<HTMLElement>) => {
+                props.onClick?.(event as MouseEvent<HTMLButtonElement>);
+                // `detail` is 0 for a keyboard-triggered click, which has no mousedown.
+                const reselected = event.detail === 0 ? selected : selectedOnMouseDownRef.current;
+                selectedOnMouseDownRef.current = false;
+                if (reselected && !disabled) handleTabReselect(event, onReselect);
             }}
             onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
                 props.onKeyDown?.(event as KeyboardEvent<HTMLButtonElement>);

@@ -30,6 +30,7 @@ import { PerpsPinButton } from '@dimensiondev/ui/PerpsPinButton';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { cn } from '@dimensiondev/utils/cn';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import {
     Dialog,
     MenuButton as HeadlessMenuButton,
@@ -47,6 +48,7 @@ import {
     Fragment,
     type KeyboardEvent,
     memo,
+    type MouseEvent,
     type ReactNode,
     useCallback,
     useEffect,
@@ -54,6 +56,7 @@ import {
     useRef,
     useState,
 } from 'react';
+import type { VirtuosoHandle } from 'react-virtuoso';
 
 import {
     filterAndOrderPerpsMarkets,
@@ -348,6 +351,18 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     );
     // Set from the Popover render prop so the memoized rows get a stable select handler.
     const closeRef = useRef<() => void>(undefined);
+    const marketListRef = useRef<VirtuosoHandle>(null);
+    const selectCategory = useCallback(
+        (value: PerpsMarketCategory, active: boolean, event: MouseEvent<HTMLButtonElement>) => {
+            if (!active) {
+                setCategory(value);
+                return;
+            }
+            // The market list scrolls in its own viewport below the tabs.
+            handleTabReselect(event, () => marketListRef.current?.scrollToIndex(0));
+        },
+        [],
+    );
     const selectMarket = useCallback(
         (coin: string) => {
             onSelect(coin);
@@ -484,7 +499,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                         className={cn(styles.mobileMarketCategoryButton, {
                                             [styles.mobileMarketCategoryButtonActive]: category === value,
                                         })}
-                                        onClick={() => setCategory(value)}
+                                        onClick={(event) => selectCategory(value, category === value, event)}
                                     >
                                         <span className="truncate">{label}</span>
                                     </button>
@@ -547,7 +562,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                             'relative px-1 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-highlight',
                                             category === value ? 'text-highlight' : 'text-second',
                                         )}
-                                        onClick={() => setCategory(value)}
+                                        onClick={(event) => selectCategory(value, category === value, event)}
                                     >
                                         {label}
                                         {category === value ? (
@@ -593,6 +608,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
 
                                 {orderedMarkets.length ? (
                                     <VirtualList
+                                        virtuosoRef={marketListRef}
                                         role="listbox"
                                         className={cn('no-scrollbar pr-2', { [styles.mobileMarketList]: isMobile })}
                                         style={

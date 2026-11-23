@@ -3,6 +3,7 @@
 import { ClubType, SearchType } from '@dimensiondev/enums';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
 
@@ -29,6 +30,7 @@ export function ClubTypeTab(props: HTMLProps<HTMLDivElement>) {
                             : 'bg-thirdMain text-second hover:text-highlight',
                     )}
                     aria-current={value === clubType ? 'page' : undefined}
+                    onClick={value === clubType ? (event) => handleTabReselect(event) : undefined}
                 >
                     {{
                         [ClubType.BskyFeed]: <Trans>Bluesky</Trans>,

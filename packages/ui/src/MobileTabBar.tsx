@@ -2,7 +2,8 @@
 
 import type { IconComponent } from '@dimensiondev/icons/createIcon';
 import { cn } from '@dimensiondev/utils/cn';
-import { type ComponentType, memo, type ReactNode } from 'react';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
+import { type ComponentType, memo, type MouseEvent, type ReactNode } from 'react';
 
 import { CountBadge } from '#/CountBadge.js';
 
@@ -11,6 +12,7 @@ export interface MobileTabBarLinkProps {
     className?: string;
     'aria-label'?: string;
     'aria-current'?: 'page';
+    onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
     children?: ReactNode;
 }
 
@@ -76,6 +78,8 @@ export const MobileTabBar = memo(function MobileTabBar({
                             href={item.href}
                             aria-label={item.label}
                             aria-current={active ? 'page' : undefined}
+                            // Tapping the current destination again jumps the page back to the top.
+                            onClick={active ? (event) => handleTabReselect(event) : undefined}
                             className={cn(CELL_CLASS_NAME, 'group')}
                         >
                             {content}

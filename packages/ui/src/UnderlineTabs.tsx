@@ -3,12 +3,14 @@
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { cn } from '@dimensiondev/utils/cn';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { t } from '@lingui/core/macro';
 import {
     type ComponentPropsWithoutRef,
     createContext,
     type ElementType,
     type HTMLProps,
+    type MouseEvent,
     type PropsWithChildren,
     type ReactNode,
     type Ref,
@@ -195,6 +197,8 @@ export type UnderlineTabProps<E extends ElementType = 'button'> = {
     className?: string;
     children?: ReactNode;
     ref?: Ref<HTMLElement>;
+    /** Runs when the active tab is clicked again; defaults to scrolling its list to the top. */
+    onReselect?: () => void;
 } & Omit<ComponentPropsWithoutRef<E>, 'component' | 'className' | 'children' | 'ref'>;
 
 export function UnderlineTab<E extends ElementType = 'button'>({
@@ -203,6 +207,7 @@ export function UnderlineTab<E extends ElementType = 'button'>({
     className,
     children,
     ref,
+    onReselect,
     ...rest
 }: UnderlineTabProps<E>) {
     const { branded, size } = useUnderlineTabs();
@@ -236,6 +241,10 @@ export function UnderlineTab<E extends ElementType = 'button'>({
                 innerRef.current = node;
                 if (typeof ref === 'function') ref(node);
                 else if (ref) ref.current = node;
+            }}
+            onClick={(event: MouseEvent<HTMLElement>) => {
+                (rest as { onClick?: (event: MouseEvent<HTMLElement>) => void }).onClick?.(event);
+                if (active) handleTabReselect(event, onReselect);
             }}
             aria-current={active ? 'page' : undefined}
             className={cn(getUnderlineTabClassName({ active, branded, size }), className)}

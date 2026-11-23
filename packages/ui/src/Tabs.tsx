@@ -4,6 +4,7 @@ import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ChevronLeftIcon } from '@dimensiondev/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { cn } from '@dimensiondev/utils/cn';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import {
     createContext,
     type HTMLProps,
@@ -210,9 +211,11 @@ export function Tabs<T = string>(props: TabsProps<T>) {
 interface TabProps extends HTMLProps<HTMLLIElement> {
     value: string;
     disabled?: boolean;
+    /** Runs when the active tab is clicked again; defaults to scrolling its list to the top. */
+    onReselect?: () => void;
 }
 
-export function Tab({ children, value, className, disabled, ...props }: TabProps) {
+export function Tab({ children, value, className, disabled, onReselect, ...props }: TabProps) {
     const { value: currentTab, onChange, variant } = useContext(TabContext);
     const liVariantClassName = (
         {
@@ -256,9 +259,10 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
             <a
                 className={cn(variantClassName, 'whitespace-nowrap')}
                 aria-current={currentTab === value ? 'page' : undefined}
-                onClick={() => {
+                onClick={(event) => {
                     if (disabled) return;
-                    onChange?.(value);
+                    if (currentTab === value) handleTabReselect(event, onReselect);
+                    else onChange?.(value);
                 }}
             >
                 {children}

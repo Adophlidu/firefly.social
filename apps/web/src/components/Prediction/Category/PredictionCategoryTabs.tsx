@@ -2,6 +2,7 @@
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -33,7 +34,11 @@ export const PredictionCategoryTabs = memo<Props>(function PredictionCategoryTab
         <div className="flex h-9 shrink-0 rounded-lg bg-bg p-0.5">
             {availableTabs.includes(PREDICTION_CATEGORY_GAMES_TAB) ? (
                 <ClickableButton
-                    onClick={() => {
+                    onClick={(event) => {
+                        if (tab === PREDICTION_CATEGORY_GAMES_TAB) {
+                            handleTabReselect(event);
+                            return;
+                        }
                         if (categorySlug) capturePolymarketHomeSportTypeClick('games', categorySlug);
                         onTabChange(PREDICTION_CATEGORY_GAMES_TAB);
                     }}
@@ -47,7 +52,11 @@ export const PredictionCategoryTabs = memo<Props>(function PredictionCategoryTab
             ) : null}
             {availableTabs.includes(PREDICTION_CATEGORY_PROPS_TAB) ? (
                 <ClickableButton
-                    onClick={() => {
+                    onClick={(event) => {
+                        if (tab === PREDICTION_CATEGORY_PROPS_TAB) {
+                            handleTabReselect(event);
+                            return;
+                        }
                         if (categorySlug) capturePolymarketHomeSportTypeClick('props', categorySlug);
                         onTabChange(PREDICTION_CATEGORY_PROPS_TAB);
                     }}
@@ -61,7 +70,11 @@ export const PredictionCategoryTabs = memo<Props>(function PredictionCategoryTab
             ) : null}
             {availableTabs.includes(PREDICTION_CATEGORY_BRACKET_TAB) ? (
                 <ClickableButton
-                    onClick={() => {
+                    onClick={(event) => {
+                        if (tab === PREDICTION_CATEGORY_BRACKET_TAB) {
+                            handleTabReselect(event);
+                            return;
+                        }
                         if (categorySlug) capturePolymarketHomeSportTypeClick('bracket', categorySlug);
                         onTabChange(PREDICTION_CATEGORY_BRACKET_TAB);
                     }}
@@ -77,7 +90,11 @@ export const PredictionCategoryTabs = memo<Props>(function PredictionCategoryTab
             ) : null}
             {availableTabs.includes(PREDICTION_CATEGORY_GROUPS_TAB) ? (
                 <ClickableButton
-                    onClick={() => {
+                    onClick={(event) => {
+                        if (tab === PREDICTION_CATEGORY_GROUPS_TAB) {
+                            handleTabReselect(event);
+                            return;
+                        }
                         if (categorySlug) capturePolymarketHomeSportTypeClick('groups', categorySlug);
                         onTabChange(PREDICTION_CATEGORY_GROUPS_TAB);
                     }}
