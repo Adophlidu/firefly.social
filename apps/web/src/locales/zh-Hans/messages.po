@@ -366,6 +366,9 @@ msgstr "关闭多设备登录功能将清除所有已加密的登录授权。重
 msgid "Limit order placed successfully"
 msgstr "限价单挂单成功"
 
+msgid "Type your answer below."
+msgstr "请在下方输入你的回答。"
+
 msgid "History"
 msgstr "历史"
 
@@ -777,6 +780,9 @@ msgstr "<0> 你 </0> 和 {0} 人都转发了"
 
 msgid "Activities"
 msgstr "活动"
+
+msgid "Could not update your skills. Try again."
+msgstr "无法更新你的技能，请重试。"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
@@ -1664,6 +1670,9 @@ msgstr "无法解密 {sourceName} 上的帖子。"
 
 msgid "Online Release"
 msgstr "Online 玩家聚焦"
+
+msgid "Working on your skill"
+msgstr "正在处理你的技能"
 
 msgid "What is this token?"
 msgstr "这是什么代币？"
@@ -3692,6 +3701,9 @@ msgstr "您的浏览器不支持 Firefly Bridge。"
 
 msgid "Bitcoin network"
 msgstr "比特币网络"
+
+msgid "Skills teach Firefly AI how you work. Describe one or paste a skill link below, or write it yourself with +."
+msgstr "技能让 Firefly AI 了解你的工作方式。在下方描述一个技能或粘贴技能链接，或点 + 自己编写。"
 
 msgid "OpenUI"
 msgstr "OpenUI"
@@ -6239,9 +6251,6 @@ msgstr "切换失败。"
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ 选择 · Enter 确认"
 
-msgid "Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it."
-msgstr "技能教 Firefly AI 按你的方式做事。在这里编写一个，或在对话中粘贴技能链接来安装。"
-
 msgid "Fee"
 msgstr "手续费"
 
@@ -6854,6 +6863,9 @@ msgstr "清除所有任务"
 
 msgid "please <0>change</0> to another wallet."
 msgstr "请 <0>切换</0> 其他钱包。"
+
+msgid "Describe a skill or paste a skill link"
+msgstr "描述一个技能或粘贴技能链接"
 
 msgid "What do funding and open interest say?"
 msgstr "资金费率和未平仓权益说明了什么？"
@@ -8093,6 +8105,9 @@ msgstr[0] "显示 # 笔远离价格的挂单"
 msgid "Super Follow"
 msgstr "超级关注"
 
+msgid "Type your answer"
+msgstr "输入你的回答"
+
 #. placeholder {0}: collectModule.amount
 #. placeholder {1}: collectModule.currency
 msgid "Collect for {0} {1}"
@@ -8868,6 +8883,9 @@ msgstr "是否恢复？"
 
 msgid "Smart"
 msgstr "智能"
+
+msgid "Working on your skill…"
+msgstr "正在处理你的技能…"
 
 msgid "OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key created under Demo Trading, as live trading keys do not work here."
 msgstr "目前 OKX 交易运行在 OKX 模拟盘上，使用的是模拟资金。请使用在模拟盘中创建的 API Key，实盘交易的 Key 在这里无法使用。"

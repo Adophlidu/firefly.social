@@ -16,6 +16,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useState } from 'react';
 
 import { ChatSkillDetail } from '#/components/ChatSkillDetail.js';
+import { ChatSkillsAgentInput } from '#/components/ChatSkillsAgentInput.js';
 import { isValidSkillName, skillInstallSource } from '#/helpers/chatSkills.js';
 import { invalidateChatSkills, useChatSkills } from '#/hooks/useChatSkills.js';
 import { type ChatSkill, createChatSkill } from '#/providers/firefly/agent/ChatSkillsApi.js';
@@ -217,8 +218,8 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
     );
 
     return (
-        <>
-            <div className="flex items-center gap-3">
+        <div className="flex h-full min-h-0 flex-col">
+            <div className="flex shrink-0 items-center gap-3">
                 <h3 className="shrink-0 text-base font-bold text-main">
                     <Trans>Skills</Trans>
                 </h3>
@@ -235,63 +236,68 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
                 </div>
                 <IconButton icon={AddIcon} label={t`New skill`} onClick={() => setView({ kind: 'create' })} />
             </div>
-            <p className="pt-1 text-sm text-second">
+            <p className="shrink-0 pt-1 text-sm text-second">
                 <Trans>
-                    Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it.
+                    Skills teach Firefly AI how you work. Describe one or paste a skill link below, or write it yourself
+                    with +.
                 </Trans>
             </p>
 
-            {skills.isLoading ? (
-                <div className="flex justify-center py-10">
-                    <LoadingIcon size="md" />
-                </div>
-            ) : skills.error ? (
-                <div className="flex flex-col items-center gap-3 py-10">
-                    <p className="text-sm text-danger">{skills.error.message}</p>
-                    <ActionButton size="sm" variant="secondary" onClick={() => void skills.refetch()}>
-                        <Trans>Retry</Trans>
-                    </ActionButton>
-                </div>
-            ) : !all.length ? (
-                <NoResultsFallback
-                    size="md"
-                    icon={<DocumentTextIcon />}
-                    message={<Trans>Add your first skill</Trans>}
-                    description={
-                        <Trans>
-                            Write the steps you want Firefly AI to follow, or ask it in a chat to save what you just did
-                            as a skill.
-                        </Trans>
-                    }
-                    action={
-                        <ActionButton size="sm" variant="secondary" onClick={() => setView({ kind: 'create' })}>
-                            <Trans>New skill</Trans>
-                        </ActionButton>
-                    }
-                />
-            ) : (
-                <>
-                    <div className="mt-5 flex items-center gap-2">
-                        <span className="text-medium font-bold text-main">
-                            <Trans>Your skills</Trans>
-                        </span>
-                        <Badge>{all.length}</Badge>
+            {/* Vertical scroll only, like Memory: the composer stays pinned below the list. */}
+            <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+                {skills.isLoading ? (
+                    <div className="flex justify-center py-10">
+                        <LoadingIcon size="md" />
                     </div>
-                    {visible.length ? (
-                        <ul className="flex flex-col divide-y divide-line">
-                            {visible.map((skill) => (
-                                <SkillRow
-                                    key={skill.id}
-                                    skill={skill}
-                                    onOpen={() => setView({ kind: 'skill', name: skill.name })}
-                                />
-                            ))}
-                        </ul>
-                    ) : (
-                        <NoResultsFallback size="md" icon={<SearchIcon />} message={t`No skills found.`} />
-                    )}
-                </>
-            )}
-        </>
+                ) : skills.error ? (
+                    <div className="flex flex-col items-center gap-3 py-10">
+                        <p className="text-sm text-danger">{skills.error.message}</p>
+                        <ActionButton size="sm" variant="secondary" onClick={() => void skills.refetch()}>
+                            <Trans>Retry</Trans>
+                        </ActionButton>
+                    </div>
+                ) : !all.length ? (
+                    <NoResultsFallback
+                        size="md"
+                        icon={<DocumentTextIcon />}
+                        message={<Trans>Add your first skill</Trans>}
+                        description={
+                            <Trans>
+                                Write the steps you want Firefly AI to follow, or ask it in a chat to save what you just
+                                did as a skill.
+                            </Trans>
+                        }
+                        action={
+                            <ActionButton size="sm" variant="secondary" onClick={() => setView({ kind: 'create' })}>
+                                <Trans>New skill</Trans>
+                            </ActionButton>
+                        }
+                    />
+                ) : (
+                    <>
+                        <div className="mt-5 flex items-center gap-2">
+                            <span className="text-medium font-bold text-main">
+                                <Trans>Your skills</Trans>
+                            </span>
+                            <Badge>{all.length}</Badge>
+                        </div>
+                        {visible.length ? (
+                            <ul className="flex flex-col divide-y divide-line">
+                                {visible.map((skill) => (
+                                    <SkillRow
+                                        key={skill.id}
+                                        skill={skill}
+                                        onOpen={() => setView({ kind: 'skill', name: skill.name })}
+                                    />
+                                ))}
+                            </ul>
+                        ) : (
+                            <NoResultsFallback size="md" icon={<SearchIcon />} message={t`No skills found.`} />
+                        )}
+                    </>
+                )}
+            </div>
+            <ChatSkillsAgentInput />
+        </div>
     );
 });

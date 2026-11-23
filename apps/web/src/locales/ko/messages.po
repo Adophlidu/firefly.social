@@ -366,6 +366,9 @@ msgstr "다중 기기 로그인을 끄면 기존의 암호화된 로그인 세�
 msgid "Limit order placed successfully"
 msgstr "지정가 주문이 성공적으로 접수되었습니다"
 
+msgid "Type your answer below."
+msgstr "아래에 답변을 입력하세요."
+
 msgid "History"
 msgstr "기록"
 
@@ -777,6 +780,9 @@ msgstr "<0>회원님</0>과 {0}명이 리포스트했습니다"
 
 msgid "Activities"
 msgstr "활동"
+
+msgid "Could not update your skills. Try again."
+msgstr "스킬을 업데이트하지 못했습니다. 다시 시도하세요."
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
@@ -1664,6 +1670,9 @@ msgstr "{sourceName}의 게시물 복호화에 실패했습니다."
 
 msgid "Online Release"
 msgstr "온라인 출시"
+
+msgid "Working on your skill"
+msgstr "스킬 작업 중"
 
 msgid "What is this token?"
 msgstr "이 토큰은 무엇인가요?"
@@ -3692,6 +3701,9 @@ msgstr "브라우저가 Firefly Bridge를 지원하지 않습니다."
 
 msgid "Bitcoin network"
 msgstr "비트코인 네트워크"
+
+msgid "Skills teach Firefly AI how you work. Describe one or paste a skill link below, or write it yourself with +."
+msgstr "스킬은 Firefly AI에게 당신의 작업 방식을 알려 줍니다. 아래에 스킬을 설명하거나 스킬 링크를 붙여 넣거나, +로 직접 작성하세요."
 
 msgid "OpenUI"
 msgstr "OpenUI"
@@ -6239,9 +6251,6 @@ msgstr "전환에 실패했습니다."
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓로 선택 · Enter로 확인"
 
-msgid "Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it."
-msgstr "스킬은 Firefly AI에게 당신의 작업 방식을 알려 줍니다. 여기서 작성하거나 채팅에 스킬 링크를 붙여 넣어 설치하세요."
-
 msgid "Fee"
 msgstr "수수료"
 
@@ -6854,6 +6863,9 @@ msgstr "모든 요구 사항 지우기"
 
 msgid "please <0>change</0> to another wallet."
 msgstr "다른 지갑으로 <0>전환</0>해 주세요."
+
+msgid "Describe a skill or paste a skill link"
+msgstr "스킬을 설명하거나 스킬 링크를 붙여 넣으세요"
 
 msgid "What do funding and open interest say?"
 msgstr "펀딩 비율과 미결제약정은 무엇을 말해 주나요?"
@@ -8093,6 +8105,9 @@ msgstr[0] "가격에서 먼 주문 #건 보기"
 msgid "Super Follow"
 msgstr "슈퍼 팔로우"
 
+msgid "Type your answer"
+msgstr "답변 입력"
+
 #. placeholder {0}: collectModule.amount
 #. placeholder {1}: collectModule.currency
 msgid "Collect for {0} {1}"
@@ -8868,6 +8883,9 @@ msgstr "복원하시겠습니까?"
 
 msgid "Smart"
 msgstr "스마트"
+
+msgid "Working on your skill…"
+msgstr "스킬 작업 중…"
 
 msgid "OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key created under Demo Trading, as live trading keys do not work here."
 msgstr "현재 OKX 거래는 모의 자금을 사용하는 OKX 데모 트레이딩에서 실행됩니다. 데모 트레이딩에서 만든 API 키를 사용하세요. 실거래 키는 여기서 작동하지 않습니다."

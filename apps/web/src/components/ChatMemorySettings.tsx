@@ -1,6 +1,5 @@
 'use client';
 
-import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
 import { BrainIcon } from '@dimensiondev/icons/BrainIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
@@ -10,9 +9,9 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { AnimatePresence, motion } from 'framer-motion';
 import { memo, useEffect, useRef, useState } from 'react';
 
+import { ChatSettingsAgentComposer } from '#/components/ChatSettingsAgentComposer.js';
 import { ChatSettingsRow } from '#/components/ChatSettingsRow.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { downloadChatMemoriesZip } from '#/helpers/exportChatMemories.js';
@@ -73,7 +72,6 @@ const MemoryAgentInput = memo(function MemoryAgentInput({
     }, []);
 
     const trimmed = value.trim();
-    const canSend = !busy && !disabled && trimmed.length > 0;
 
     const send = async () => {
         if (busyRef.current || disabled || !trimmed) return;
@@ -100,54 +98,18 @@ const MemoryAgentInput = memo(function MemoryAgentInput({
     };
 
     return (
-        <div className="relative shrink-0 pt-3">
-            {/* Floated above the composer so show/hide never shifts the list layout. */}
-            <AnimatePresence>
-                {busy ? (
-                    <motion.p
-                        key="updating-memory"
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 8 }}
-                        transition={{ duration: 0.18, ease: 'easeOut' }}
-                        className="pointer-events-none absolute inset-x-0 bottom-full mb-1 text-xs text-second"
-                    >
-                        <Trans>Updating memory…</Trans>
-                    </motion.p>
-                ) : null}
-            </AnimatePresence>
-            <div
-                className={cn('flex items-end gap-2 rounded-2xl bg-lightBg px-3 py-2', {
-                    'opacity-80': busy,
-                })}
-            >
-                <textarea
-                    rows={1}
-                    value={value}
-                    disabled={busy || disabled}
-                    placeholder={placeholder}
-                    aria-label={placeholder}
-                    onChange={(event) => setValue(event.target.value)}
-                    onKeyDown={(event) => {
-                        if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
-                        event.preventDefault();
-                        void send();
-                    }}
-                    className="max-h-28 min-h-6 flex-1 resize-none border-0 bg-transparent px-0 py-1.5 text-sm text-main outline-none placeholder:text-third focus:ring-0 disabled:cursor-not-allowed"
-                />
-                <IconButton
-                    icon={ArrowUpIcon}
-                    label={busy ? t`Updating memory` : t`Send`}
-                    size="md"
-                    shape="circle"
-                    loading={busy}
-                    disabled={!canSend}
-                    className="shrink-0 bg-main text-primaryBottom hover:bg-main/90 active:bg-main/90 disabled:opacity-40"
-                    onClick={() => void send()}
-                />
-            </div>
-            {error ? <p className="pt-2 text-xs text-danger">{error}</p> : null}
-        </div>
+        <ChatSettingsAgentComposer
+            value={value}
+            onChange={setValue}
+            onSend={() => void send()}
+            placeholder={placeholder}
+            busy={busy}
+            busyHint={<Trans>Updating memory…</Trans>}
+            busyLabel={t`Updating memory`}
+            sendLabel={t`Send`}
+            disabled={disabled}
+            error={error}
+        />
     );
 });
 

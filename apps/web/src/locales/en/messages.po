@@ -369,6 +369,9 @@ msgstr "Turning off Multi-device login will clear all previously encrypted login
 msgid "Limit order placed successfully"
 msgstr "Limit order placed successfully"
 
+msgid "Type your answer below."
+msgstr "Type your answer below."
+
 msgid "History"
 msgstr "History"
 
@@ -782,6 +785,9 @@ msgstr "<0>You</0> and {0} others recasted"
 
 msgid "Activities"
 msgstr "Activities"
+
+msgid "Could not update your skills. Try again."
+msgstr "Could not update your skills. Try again."
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
@@ -1673,6 +1679,9 @@ msgstr "Failed to decrypt post on {sourceName}."
 
 msgid "Online Release"
 msgstr "Online Release"
+
+msgid "Working on your skill"
+msgstr "Working on your skill"
 
 msgid "What is this token?"
 msgstr "What is this token?"
@@ -3709,6 +3718,9 @@ msgstr "Your browser does not support the Firefly Bridge."
 
 msgid "Bitcoin network"
 msgstr "Bitcoin network"
+
+msgid "Skills teach Firefly AI how you work. Describe one or paste a skill link below, or write it yourself with +."
+msgstr "Skills teach Firefly AI how you work. Describe one or paste a skill link below, or write it yourself with +."
 
 msgid "OpenUI"
 msgstr "OpenUI"
@@ -6275,9 +6287,6 @@ msgstr "Failed to switch."
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ to choose · Enter to confirm"
 
-msgid "Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it."
-msgstr "Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it."
-
 msgid "Fee"
 msgstr "Fee"
 
@@ -6893,6 +6902,9 @@ msgstr "Clear all requirements"
 
 msgid "please <0>change</0> to another wallet."
 msgstr "please <0>change</0> to another wallet."
+
+msgid "Describe a skill or paste a skill link"
+msgstr "Describe a skill or paste a skill link"
 
 msgid "What do funding and open interest say?"
 msgstr "What do funding and open interest say?"
@@ -8136,6 +8148,9 @@ msgstr[1] "Show # far orders"
 msgid "Super Follow"
 msgstr "Super Follow"
 
+msgid "Type your answer"
+msgstr "Type your answer"
+
 #. placeholder {0}: collectModule.amount
 #. placeholder {1}: collectModule.currency
 msgid "Collect for {0} {1}"
@@ -8913,6 +8928,9 @@ msgstr "Would you like to restore it?"
 
 msgid "Smart"
 msgstr "Smart"
+
+msgid "Working on your skill…"
+msgstr "Working on your skill…"
 
 msgid "OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key created under Demo Trading, as live trading keys do not work here."
 msgstr "OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key created under Demo Trading, as live trading keys do not work here."

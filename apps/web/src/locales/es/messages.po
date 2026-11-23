@@ -370,6 +370,9 @@ msgstr "Desactivar el inicio de sesión multidispositivo borrará todas las sesi
 msgid "Limit order placed successfully"
 msgstr "Orden límite colocada correctamente"
 
+msgid "Type your answer below."
+msgstr "Escribe tu respuesta abajo."
+
 msgid "History"
 msgstr "Historial"
 
@@ -783,6 +786,9 @@ msgstr "<0>Tú</0> y {0} otras personas recompartieron"
 
 msgid "Activities"
 msgstr "Actividades"
+
+msgid "Could not update your skills. Try again."
+msgstr "No se pudieron actualizar tus habilidades. Inténtalo de nuevo."
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
@@ -1674,6 +1680,9 @@ msgstr "No se pudo descifrar la publicación en {sourceName}."
 
 msgid "Online Release"
 msgstr "Lanzamiento online"
+
+msgid "Working on your skill"
+msgstr "Trabajando en tu habilidad"
 
 msgid "What is this token?"
 msgstr "¿Qué es este token?"
@@ -3710,6 +3719,9 @@ msgstr "Su navegador no es compatible con Firefly Bridge."
 
 msgid "Bitcoin network"
 msgstr "Red de Bitcoin"
+
+msgid "Skills teach Firefly AI how you work. Describe one or paste a skill link below, or write it yourself with +."
+msgstr "Las habilidades enseñan a Firefly AI cómo trabajas. Describe una o pega un enlace de habilidad abajo, o escríbela tú mismo con +."
 
 msgid "OpenUI"
 msgstr "OpenUI"
@@ -6276,9 +6288,6 @@ msgstr "No se pudo cambiar."
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ para elegir · Enter para confirmar"
 
-msgid "Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it."
-msgstr "Las habilidades enseñan a Firefly AI cómo trabajas. Escribe una aquí o pega el enlace de una habilidad en un chat para instalarla."
-
 msgid "Fee"
 msgstr "Comisión"
 
@@ -6894,6 +6903,9 @@ msgstr "Borrar todos los requisitos"
 
 msgid "please <0>change</0> to another wallet."
 msgstr "por favor <0>cambie</0> a otra billetera."
+
+msgid "Describe a skill or paste a skill link"
+msgstr "Describe una habilidad o pega un enlace de habilidad"
 
 msgid "What do funding and open interest say?"
 msgstr "¿Qué indican la financiación y el interés abierto?"
@@ -8137,6 +8149,9 @@ msgstr[1] "Mostrar # órdenes lejanas"
 msgid "Super Follow"
 msgstr "Súper Seguimiento"
 
+msgid "Type your answer"
+msgstr "Escribe tu respuesta"
+
 #. placeholder {0}: collectModule.amount
 #. placeholder {1}: collectModule.currency
 msgid "Collect for {0} {1}"
@@ -8914,6 +8929,9 @@ msgstr "¿Desea restaurarlo?"
 
 msgid "Smart"
 msgstr "Inteligente"
+
+msgid "Working on your skill…"
+msgstr "Trabajando en tu habilidad…"
 
 msgid "OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key created under Demo Trading, as live trading keys do not work here."
 msgstr "Por ahora, el trading de OKX funciona en OKX Demo Trading con fondos simulados. Usa una clave API creada en Demo Trading, ya que las claves de trading real no funcionan aquí."

@@ -366,6 +366,9 @@ msgstr "マルチデバイスログインをオフにすると、既存の暗号
 msgid "Limit order placed successfully"
 msgstr "指値注文が正常に発注されました"
 
+msgid "Type your answer below."
+msgstr "下に回答を入力してください。"
+
 msgid "History"
 msgstr "履歴"
 
@@ -777,6 +780,9 @@ msgstr "<0>あなた</0> と他 {0} 人がリポストしました"
 
 msgid "Activities"
 msgstr "アクティビティ"
+
+msgid "Could not update your skills. Try again."
+msgstr "スキルを更新できませんでした。もう一度お試しください。"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "{0} profile created."
@@ -1664,6 +1670,9 @@ msgstr "{sourceName} の投稿の復号化に失敗しました。"
 
 msgid "Online Release"
 msgstr "オンライン版リリース"
+
+msgid "Working on your skill"
+msgstr "スキルを作成中"
 
 msgid "What is this token?"
 msgstr "このトークンは何ですか？"
@@ -3692,6 +3701,9 @@ msgstr "お使いのブラウザは Firefly Bridge をサポートしていま�
 
 msgid "Bitcoin network"
 msgstr "ビットコインネットワーク"
+
+msgid "Skills teach Firefly AI how you work. Describe one or paste a skill link below, or write it yourself with +."
+msgstr "スキルは Firefly AI にあなたの仕事の進め方を教えます。下でスキルを説明するかスキルのリンクを貼り付けるか、+ から自分で書いてください。"
 
 msgid "OpenUI"
 msgstr "OpenUI"
@@ -6239,9 +6251,6 @@ msgstr "切り替えに失敗しました。"
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ で選択 · Enter で確定"
 
-msgid "Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it."
-msgstr "スキルは Firefly AI にあなたのやり方を教えます。ここで作成するか、チャットにスキルのリンクを貼ってインストールしてください。"
-
 msgid "Fee"
 msgstr "手数料"
 
@@ -6854,6 +6863,9 @@ msgstr "すべての条件をクリア"
 
 msgid "please <0>change</0> to another wallet."
 msgstr "別のウォレットに<0>切り替え</0>てください。"
+
+msgid "Describe a skill or paste a skill link"
+msgstr "スキルを説明するか、スキルのリンクを貼り付け"
 
 msgid "What do funding and open interest say?"
 msgstr "資金調達率と建玉から何が読み取れますか？"
@@ -8093,6 +8105,9 @@ msgstr[0] "価格から離れた注文を表示（#件）"
 msgid "Super Follow"
 msgstr "スーパーフォロー"
 
+msgid "Type your answer"
+msgstr "回答を入力"
+
 #. placeholder {0}: collectModule.amount
 #. placeholder {1}: collectModule.currency
 msgid "Collect for {0} {1}"
@@ -8868,6 +8883,9 @@ msgstr "復元しますか？"
 
 msgid "Smart"
 msgstr "スマート"
+
+msgid "Working on your skill…"
+msgstr "スキルを作成中…"
 
 msgid "OKX trading currently runs on OKX Demo Trading with simulated funds. Use an API key created under Demo Trading, as live trading keys do not work here."
 msgstr "現在、OKX の取引は OKX デモトレードの模擬資金で行われます。デモトレードで作成した API キーを使用してください。本番取引のキーはここでは使えません。"
