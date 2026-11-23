@@ -156,6 +156,9 @@ msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede s
 msgid "Couldn’t load this trader"
 msgstr "No se pudo cargar este trader"
 
+msgid "Save Skill"
+msgstr "Guardar habilidad"
+
 msgid "Archive chat?"
 msgstr "¿Archivar chat?"
 
@@ -465,6 +468,9 @@ msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
 
 msgid "Forget"
 msgstr "Olvidar"
+
+msgid "List Skills"
+msgstr "Listar habilidades"
 
 msgid "Rank the chains by TVL and show each one's share of the total."
 msgstr "Ordena las cadenas por TVL y muestra la participación de cada una en el total."
@@ -1138,6 +1144,9 @@ msgstr "Consulta el TVL de \"uni\"."
 msgid "Not staked"
 msgstr "Sin stakear"
 
+msgid "Skill Mode"
+msgstr "Modo de la habilidad"
+
 #. placeholder {0}: artifact.title
 msgid "Open {0}"
 msgstr "Abrir {0}"
@@ -1718,6 +1727,9 @@ msgstr "Bytecode"
 msgid "Firefly AI can't use your wallet, memory, or history here."
 msgstr "Aquí Firefly AI no puede usar tu billetera, memoria ni historial."
 
+msgid "Install Skill"
+msgstr "Instalar habilidad"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1789,6 +1801,9 @@ msgstr "{formattedVol} vol."
 
 msgid "Shared conversation not found."
 msgstr "Conversación compartida no encontrada."
+
+msgid "Publish Skill"
+msgstr "Publicar habilidad"
 
 msgid "Yours"
 msgstr "Tuyos"
@@ -1910,6 +1925,9 @@ msgstr "Ajuste de línea"
 msgid "Display Name should not be blank"
 msgstr "Nombre para mostrar no debe estar vacío"
 
+msgid "Delete Skill"
+msgstr "Eliminar habilidad"
+
 msgid "Get Following"
 msgstr "Obtener seguidos"
 
@@ -1918,6 +1936,9 @@ msgstr "Continuar con correo electrónico"
 
 msgid "Could not rename this chat."
 msgstr "No se pudo cambiar el nombre de este chat."
+
+msgid "Skill Files"
+msgstr "Archivos de la habilidad"
 
 msgid "File name"
 msgstr "Nombre del archivo"
@@ -2352,6 +2373,9 @@ msgstr "Ayer"
 
 msgid "Opening {count} site previews"
 msgstr "Abriendo {count} vistas previas"
+
+msgid "Read Skill"
+msgstr "Leer habilidad"
 
 msgid "BTC Block Reward"
 msgstr "Recompensa por bloque de BTC"

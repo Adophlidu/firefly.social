@@ -49,6 +49,7 @@ vi.mock('#/components/ChatRedeemCodeSettings.js', () => ({
         createElement('button', { type: 'button', onClick: onBack }, 'redeem-back'),
 }));
 vi.mock('#/components/ChatMemorySettings.js', () => ({ ChatMemorySettings: () => 'memory-section' }));
+vi.mock('#/components/ChatSkillsSettings.js', () => ({ ChatSkillsSettings: () => 'skills-section' }));
 vi.mock('#/components/ChatConnectionsSettings.js', () => ({
     ChatConnectionsSettings: () => 'connections-section',
 }));

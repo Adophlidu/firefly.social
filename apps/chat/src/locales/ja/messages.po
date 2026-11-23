@@ -153,6 +153,9 @@ msgstr "これは読み取り可能なテキストではなく、生の 32 バ�
 msgid "Couldn’t load this trader"
 msgstr "このトレーダーを読み込めませんでした"
 
+msgid "Save Skill"
+msgstr "スキルを保存"
+
 msgid "Archive chat?"
 msgstr "チャットをアーカイブしますか？"
 
@@ -460,6 +463,9 @@ msgstr "{who} が {0} のトークンを {formatted} 使用することを承認
 
 msgid "Forget"
 msgstr "忘れる"
+
+msgid "List Skills"
+msgstr "スキル一覧"
 
 msgid "Rank the chains by TVL and show each one's share of the total."
 msgstr "チェーンを TVL 順に並べ、それぞれの全体に占める割合を示してください。"
@@ -1129,6 +1135,9 @@ msgstr "「uni」の TVL を確認。"
 msgid "Not staked"
 msgstr "未ステーキング"
 
+msgid "Skill Mode"
+msgstr "スキルのモード"
+
 #. placeholder {0}: artifact.title
 msgid "Open {0}"
 msgstr "{0} を開く"
@@ -1703,6 +1712,9 @@ msgstr "バイトコード"
 msgid "Firefly AI can't use your wallet, memory, or history here."
 msgstr "ここでは Firefly AI はウォレット、メモリ、履歴を使用できません。"
 
+msgid "Install Skill"
+msgstr "スキルをインストール"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1773,6 +1785,9 @@ msgstr "{formattedVol} 取引量"
 
 msgid "Shared conversation not found."
 msgstr "共有された会話が見つかりません。"
+
+msgid "Publish Skill"
+msgstr "スキルを公開"
 
 msgid "Yours"
 msgstr "自分のファイル"
@@ -1894,6 +1909,9 @@ msgstr "折り返し"
 msgid "Display Name should not be blank"
 msgstr "表示名を空にすることはできません"
 
+msgid "Delete Skill"
+msgstr "スキルを削除"
+
 msgid "Get Following"
 msgstr "フォロー中を取得"
 
@@ -1902,6 +1920,9 @@ msgstr "メールで続ける"
 
 msgid "Could not rename this chat."
 msgstr "このチャットの名前を変更できませんでした。"
+
+msgid "Skill Files"
+msgstr "スキルのファイル"
 
 msgid "File name"
 msgstr "ファイル名"
@@ -2333,6 +2354,9 @@ msgstr "昨日"
 
 msgid "Opening {count} site previews"
 msgstr "サイトプレビューを {count} 件開いています"
+
+msgid "Read Skill"
+msgstr "スキルを読み取り"
 
 msgid "BTC Block Reward"
 msgstr "BTC ブロック報酬"

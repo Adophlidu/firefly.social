@@ -502,6 +502,9 @@ msgstr "순위 #{0}"
 msgid "{teamName} 2H Totals"
 msgstr "{teamName} 후반 합계"
 
+msgid "Save Skill"
+msgstr "스킬 저장"
+
 msgid "Mute {walletHandle}"
 msgstr "{walletHandle} 숨기기"
 
@@ -511,9 +514,6 @@ msgstr "코드를 사용했습니다."
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "합계({0})"
-
-msgid "Draft posts in your voice and adapt them to each network's length and format."
-msgstr "내 말투로 게시물 초안을 작성하고 각 네트워크의 길이와 형식에 맞게 조정합니다."
 
 msgid "1H Moneyline"
 msgstr "전반 머니라인"
@@ -577,6 +577,9 @@ msgstr "거래 좋아요 취소에 실패했습니다."
 msgid "No"
 msgstr "아니요"
 
+msgid "Write the steps you want Firefly AI to follow, or ask it in a chat to save what you just did as a skill."
+msgstr "Firefly AI가 따를 단계를 작성하거나, 채팅에서 방금 한 작업을 스킬로 저장해 달라고 요청하세요."
+
 msgid "People"
 msgstr "사람"
 
@@ -613,6 +616,9 @@ msgstr "🙌 방금 '{0}'에서 '{choice}'에 투표했습니다."
 
 msgid "Ended"
 msgstr "종료됨"
+
+msgid "When I ask for a weekly report."
+msgstr "주간 보고서를 요청할 때."
 
 msgid "Profit/Loss"
 msgstr "손익"
@@ -922,6 +928,9 @@ msgstr "토큰 사용량을 불러오지 못했습니다."
 
 msgid "DAOs"
 msgstr "DAOs"
+
+msgid "What Firefly AI should do, step by step. Markdown works."
+msgstr "Firefly AI가 할 일을 단계별로 적어 주세요. Markdown을 쓸 수 있습니다."
 
 msgid "Scheduled"
 msgstr "예약됨"
@@ -1291,6 +1300,9 @@ msgstr "Firefly 지갑으로 이 구조화된 데이터에 서명할까요?"
 msgid "Liquidity"
 msgstr "유동성"
 
+msgid "Name"
+msgstr "이름"
+
 msgid "Checking risk"
 msgstr "위험 확인 중"
 
@@ -1423,6 +1435,9 @@ msgstr "불러오기에 실패했습니다."
 msgid "Token usage"
 msgstr "토큰 사용량"
 
+msgid "Every version of this skill is deleted. This can't be undone."
+msgstr "이 스킬의 모든 버전이 삭제됩니다. 되돌릴 수 없습니다."
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} 숨겨진 채널"
@@ -1490,6 +1505,9 @@ msgstr "예약 게시물은 {0}에서만 사용할 수 있습니다"
 
 msgid "Bought"
 msgstr "구매됨"
+
+msgid "List Skills"
+msgstr "스킬 목록"
 
 msgid "Page not found"
 msgstr "페이지를 찾을 수 없습니다"
@@ -2177,6 +2195,9 @@ msgstr "전체"
 msgid "Add another post..."
 msgstr "게시물 추가..."
 
+msgid "When on, Firefly AI loads this skill whenever a request matches it. When off, it only finds it by searching, or when you type /{name}."
+msgstr "켜면 요청이 일치할 때마다 Firefly AI가 이 스킬을 불러옵니다. 끄면 검색으로 찾거나 /{name}을 입력할 때만 사용합니다."
+
 msgid "Who are the notable members?"
 msgstr "주목할 만한 멤버는 누구인가요?"
 
@@ -2312,6 +2333,9 @@ msgstr "상위 트레이더 (포지션)"
 
 msgid "Interface font"
 msgstr "인터페이스 글꼴"
+
+msgid "Save skill"
+msgstr "스킬 저장"
 
 msgid "Preview Site"
 msgstr "사이트 미리보기"
@@ -2460,9 +2484,6 @@ msgstr "토너먼트"
 
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
-
-msgid "from Firefly"
-msgstr "Firefly 제공"
 
 msgid "Cross"
 msgstr "교차"
@@ -2741,6 +2762,10 @@ msgstr "아티클 검색"
 msgid "Log in or sign up for Firefly"
 msgstr "Firefly에 로그인 또는 가입하기"
 
+#. placeholder {0}: formatDate(version.createdAt)
+msgid "Saved {0}"
+msgstr "{0}에 저장됨"
+
 msgid "Switch Done!"
 msgstr "전환 완료!"
 
@@ -2767,9 +2792,6 @@ msgstr "라이브"
 
 msgid "Redeem a code to add more AI usage."
 msgstr "코드를 사용해 AI 사용량을 늘리세요."
-
-msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
-msgstr "Farcaster, Lens, Bluesky, X에서 관심 있는 게시물을 하나의 다이제스트로 모읍니다."
 
 msgid "Net assets"
 msgstr "순자산"
@@ -2843,6 +2865,9 @@ msgstr "컬렉션"
 
 msgid "Sign to Authorize"
 msgstr "서명하여 승인"
+
+msgid "Use lowercase letters, digits and hyphens, up to 40 characters."
+msgstr "소문자, 숫자, 하이픈만 사용해 40자 이내로 입력하세요."
 
 msgid "Done"
 msgstr "완료"
@@ -2923,9 +2948,6 @@ msgstr "이 주문을 수정하려면 로그인하세요"
 
 msgid "Market close"
 msgstr "시장가 청산"
-
-msgid "Skills are still in the works. Stay tuned."
-msgstr "스킬은 아직 준비 중입니다. 기대해 주세요."
 
 msgid "Failed to add to favorites"
 msgstr "북마크에 추가하지 못했습니다"
@@ -3360,9 +3382,6 @@ msgstr "소유자가 잔액을 변경할 수 없음"
 msgid "Search predictions"
 msgstr "예측 검색"
 
-msgid "Skills teach Firefly AI how you work. Add them from Discover, or create your own."
-msgstr "스킬은 Firefly AI에게 내가 일하는 방식을 알려줍니다. 둘러보기에서 추가하거나 직접 만들어 보세요."
-
 msgid "Post Restriction"
 msgstr "게시 제한"
 
@@ -3439,6 +3458,9 @@ msgstr "타입 데이터 서명"
 
 msgid "Set as primary wallet"
 msgstr "기본 지갑으로 설정"
+
+msgid "Written by you"
+msgstr "직접 작성"
 
 msgid "Self-trade prevention."
 msgstr "자기거래 방지."
@@ -3951,6 +3973,9 @@ msgstr "라이브 마켓 URL을 가져오지 못했습니다. 나중에 다시 �
 msgid "Image"
 msgstr "이미지"
 
+msgid "Arguments (optional)"
+msgstr "인수(선택)"
+
 msgid "Failed to delete post."
 msgstr "게시물 삭제에 실패했습니다."
 
@@ -4101,6 +4126,9 @@ msgstr "미결제약정 안내"
 msgid "Days"
 msgstr "일"
 
+msgid "Skill Mode"
+msgstr "스킬 모드"
+
 msgid "TBD"
 msgstr "미정"
 
@@ -4230,6 +4258,10 @@ msgstr "비밀번호 변경에 실패했습니다."
 msgid "Firefly AI"
 msgstr "Firefly AI"
 
+#. placeholder {0}: version.version
+msgid "Roll back to v{0}"
+msgstr "v{0}(으)로 되돌리기"
+
 msgid "Failed to prepare the share image."
 msgstr "공유 이미지 준비에 실패했습니다."
 
@@ -4326,6 +4358,9 @@ msgstr "주문이 취소되었습니다"
 msgid "Show {hiddenCount} more"
 msgstr "{hiddenCount}개 더 보기"
 
+msgid "Shown after {command} as a hint, such as [token] [days]."
+msgstr "{command} 뒤에 힌트로 표시됩니다(예: [token] [days])."
+
 msgid "Article collected successfully!"
 msgstr "아티클 수집에 성공했습니다!"
 
@@ -4382,6 +4417,10 @@ msgstr "미국 달러 (USD)"
 msgid "Couldn’t load this article"
 msgstr "이 글을 불러올 수 없습니다"
 
+#. placeholder {0}: skill.argumentHint
+msgid "Use it with <0>/{name} {0}</0>"
+msgstr "사용법 <0>/{name} {0}</0>"
+
 msgid "Take Profit Market"
 msgstr "테이크 프로핏 마켓"
 
@@ -4401,6 +4440,9 @@ msgstr "{outcome}(으)로 결산됨"
 
 msgid "Select model"
 msgstr "모델 선택"
+
+msgid "Versions"
+msgstr "버전"
 
 msgid "Scroll categories left"
 msgstr "카테고리 왼쪽으로 스크롤"
@@ -4454,6 +4496,10 @@ msgstr "클럽"
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Your post will be sent on {0} at {1} <0>View</0>"
 msgstr "게시물이 {0} {1}에 전송됩니다 <0>보기</0>"
+
+#. placeholder {0}: version.version
+msgid "Publish v{0}"
+msgstr "v{0} 게시"
 
 msgid "GIF count limit reached"
 msgstr "GIF 개수 한도에 도달했습니다"
@@ -4695,9 +4741,6 @@ msgstr "최근 체결가"
 msgid "Collect Post"
 msgstr "게시물 수집"
 
-msgid "Read a wallet's balances, recent transfers and PnL before answering questions about it."
-msgstr "지갑에 대한 질문에 답하기 전에 잔액, 최근 전송, 손익을 확인합니다."
-
 msgid "No tokens found"
 msgstr "토큰을 찾을 수 없습니다"
 
@@ -4848,6 +4891,9 @@ msgstr "동기화 가능한 로그인이 감지되었습니다."
 
 msgid "More sign-in options"
 msgstr "다른 로그인 방법"
+
+msgid "Delete skill “{name}”?"
+msgstr "스킬 “{name}”을(를) 삭제할까요?"
 
 msgid "RootData Project"
 msgstr "RootData 프로젝트"
@@ -5221,9 +5267,6 @@ msgstr "손절"
 msgid "Code redeemed"
 msgstr "코드를 사용했습니다"
 
-msgid "Add your first skills"
-msgstr "첫 스킬 추가하기"
-
 msgid "Add"
 msgstr "추가"
 
@@ -5291,6 +5334,9 @@ msgstr "금융 범죄가 관련되어 있지 않습니다."
 
 msgid "OKX API FAQ"
 msgstr "OKX API 자주 묻는 질문"
+
+msgid "New skill"
+msgstr "새 스킬"
 
 msgid "Sign Up"
 msgstr "가입"
@@ -5613,6 +5659,9 @@ msgstr "아직 거래가 없어요"
 msgid "Only people you mention"
 msgstr "멘션한 사람만"
 
+msgid "When to use it"
+msgstr "사용 시점"
+
 msgid "1M"
 msgstr "1개월"
 
@@ -5730,6 +5779,9 @@ msgstr "Telegram 채팅이 여기에 표시됩니다."
 msgid "Added #{0} on {sourceName}"
 msgstr "{sourceName}에서 #{0} 추가함"
 
+msgid "Instructions"
+msgstr "지침"
+
 msgid "Failed to switch chain"
 msgstr "체인 전환에 실패했습니다"
 
@@ -5741,9 +5793,6 @@ msgstr "Firefly 둘러보기"
 
 msgid "Muted wallets"
 msgstr "숨긴 지갑"
-
-msgid "Summarize the market moves, top movers and news for the tokens you hold."
-msgstr "보유한 토큰의 시장 동향, 상위 변동 종목, 뉴스를 요약합니다."
 
 msgid "Create time:"
 msgstr "생성 시간:"
@@ -5765,6 +5814,9 @@ msgstr "Web3 네이티브를 위한 올인원 앱"
 msgid "collect"
 msgid_plural "collects"
 msgstr[0] "수집"
+
+msgid "Delete skill"
+msgstr "스킬 삭제"
 
 msgid "All wallets and accounts are muted."
 msgstr "모든 지갑과 계정이 숨겨졌습니다."
@@ -6067,6 +6119,9 @@ msgstr "{0} 계정이 연결되었습니다."
 msgid "Media error. Attempting recovery..."
 msgstr "미디어 오류. 복구를 시도하는 중..."
 
+msgid "Firefly AI reads this to decide when the skill applies."
+msgstr "Firefly AI는 이 설명을 읽고 스킬을 언제 쓸지 판단합니다."
+
 msgid "Not Found"
 msgstr "찾을 수 없음"
 
@@ -6134,6 +6189,9 @@ msgstr "감소됨"
 msgid "perps.feed.action.reversed"
 msgstr "반전됨"
 
+msgid "Install Skill"
+msgstr "스킬 설치"
+
 msgid "ALL"
 msgstr "전체"
 
@@ -6177,6 +6235,9 @@ msgstr "전환에 실패했습니다."
 
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓로 선택 · Enter로 확인"
+
+msgid "Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it."
+msgstr "스킬은 Firefly AI에게 당신의 작업 방식을 알려 줍니다. 여기서 작성하거나 채팅에 스킬 링크를 붙여 넣어 설치하세요."
 
 msgid "Fee"
 msgstr "수수료"
@@ -6350,6 +6411,9 @@ msgstr "통화"
 
 msgid "Custom amount is required for this token"
 msgstr "이 토큰에는 사용자 지정 금액이 필요합니다"
+
+msgid "Publish Skill"
+msgstr "스킬 게시"
 
 msgid "Expired {expiresLabel}"
 msgstr "{expiresLabel}에 만료됨"
@@ -6567,9 +6631,6 @@ msgstr "소액 잔액 토큰 숨기기"
 msgid "Welcome back to Firefly!"
 msgstr "Firefly에 다시 오신 것을 환영합니다!"
 
-msgid "Check which airdrops your wallets qualify for and what is left to claim."
-msgstr "지갑이 받을 수 있는 에어드롭과 아직 청구하지 않은 항목을 확인합니다."
-
 msgid "Scan QR code by Orb app to access your account"
 msgstr "Orb 앱으로 QR 코드를 스캔하여 계정에 접속하세요"
 
@@ -6749,6 +6810,9 @@ msgstr "표시 이름은 비워 둘 수 없습니다"
 msgid "Clear All"
 msgstr "모두 지우기"
 
+msgid "Delete Skill"
+msgstr "스킬 삭제"
+
 msgid "Get Following"
 msgstr "팔로잉 가져오기"
 
@@ -6770,6 +6834,9 @@ msgstr "축하합니다!"
 msgid "Post added to your Bookmarks"
 msgstr "게시물이 북마크에 추가되었습니다"
 
+msgid "Skill Files"
+msgstr "스킬 파일"
+
 msgid "Most Kills"
 msgstr "최다 킬"
 
@@ -6784,9 +6851,6 @@ msgstr "모든 요구 사항 지우기"
 
 msgid "please <0>change</0> to another wallet."
 msgstr "다른 지갑으로 <0>전환</0>해 주세요."
-
-msgid "Discover skills"
-msgstr "스킬 둘러보기"
 
 msgid "What do funding and open interest say?"
 msgstr "펀딩 비율과 미결제약정은 무엇을 말해 주나요?"
@@ -7632,6 +7696,9 @@ msgstr "지원하지 않는 체인"
 msgid "Redeem"
 msgstr "사용"
 
+msgid "Your skills"
+msgstr "내 스킬"
+
 msgid "View key"
 msgstr "키 보기"
 
@@ -8179,12 +8246,6 @@ msgstr "채널 검색"
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "이 작업은 취소할 수 없으며 초안이 사라집니다."
 
-msgid "From Firefly"
-msgstr "Firefly 제공"
-
-msgid "Research a token across on-chain data, holders, social mentions and audits."
-msgstr "온체인 데이터, 보유자, 소셜 언급, 감사 보고서로 토큰을 조사합니다."
-
 msgid "Margin added."
 msgstr "마진이 추가되었습니다."
 
@@ -8206,6 +8267,9 @@ msgstr "지우기"
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "이 지갑을 Firefly에서 연결 해제하시겠습니까?"
 
+msgid "You can call it in a chat with {command}."
+msgstr "채팅에서 {command}(으)로 호출할 수 있습니다."
+
 msgid "Message"
 msgstr "메시지"
 
@@ -8223,6 +8287,9 @@ msgstr "월드컵"
 
 msgid "Text"
 msgstr "텍스트"
+
+msgid "Add your first skill"
+msgstr "첫 스킬 추가"
 
 msgid "Reauthorize connected account"
 msgstr "연결된 계정 재인증"
@@ -8279,6 +8346,9 @@ msgstr "파일 {files}개 편집 중"
 
 msgid "Display"
 msgstr "표시"
+
+msgid "name"
+msgstr "이름"
 
 msgid "Sell"
 msgstr "판매"
@@ -8406,6 +8476,9 @@ msgstr "키워드 또는 링크로 <0>게시물</0>, <1>사용자</1>, <2>예측
 
 msgid "Opening {count} site previews"
 msgstr "사이트 미리보기 {count}개 여는 중"
+
+msgid "Read Skill"
+msgstr "스킬 읽기"
 
 msgid "Sorry, we are not able to find a wallet for {displayName}."
 msgstr "죄송합니다. {displayName}의 지갑을 찾을 수 없습니다."
@@ -8643,8 +8716,15 @@ msgstr "스프레드"
 msgid "What has this wallet been doing on-chain lately?"
 msgstr "이 지갑의 최근 온체인 활동은 무엇인가요?"
 
+msgid "Use automatically"
+msgstr "자동으로 사용"
+
 msgid "Hours"
 msgstr "시간"
+
+#. placeholder {0}: entry.version
+msgid "v{0}"
+msgstr "v{0}"
 
 msgid "Choose or set the handles for cross at."
 msgstr "크로스 @에 사용할 핸들을 선택하거나 설정하세요."
@@ -8707,6 +8787,9 @@ msgstr "공유"
 
 msgid "New order price"
 msgstr "새 주문 가격"
+
+msgid "Installed from <0>{source}</0>"
+msgstr "설치 출처 <0>{source}</0>"
 
 msgid "Fake KYC found."
 msgstr "가짜 KYC가 발견되었습니다."

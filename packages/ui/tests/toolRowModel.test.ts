@@ -130,6 +130,21 @@ describe('toolRowModel', () => {
         }
     });
 
+    it('titles the skill install and management tools and names the skill', () => {
+        const install = toolRowModel(
+            'skill_install',
+            { source: 'npx skills add anthropics/skills --skill pdf' },
+            { installed: true, skill: { id: 's1', name: 'pdf' } },
+            undefined,
+        );
+        expect(install.title).toBe('Install Skill');
+        expect(install.summary).toBe('pdf');
+
+        const publish = toolRowModel('skills__publish', { name: 'weekly-report' }, undefined, undefined);
+        expect(publish.title).toBe('Publish Skill');
+        expect(publish.summary).toBe('weekly-report');
+    });
+
     it('uses a translated title for ask_question', () => {
         expect(toolRowModel('ask_question', undefined, undefined, undefined).title).toBe('Ask Question');
     });

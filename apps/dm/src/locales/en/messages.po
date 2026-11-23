@@ -125,6 +125,9 @@ msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it 
 msgid "Couldn’t load this trader"
 msgstr "Couldn’t load this trader"
 
+msgid "Save Skill"
+msgstr "Save Skill"
+
 msgid "Previous 7 Days"
 msgstr "Previous 7 Days"
 
@@ -377,6 +380,9 @@ msgstr "Approve {who} to spend {formatted} of the token at {0}"
 
 msgid "Forget"
 msgstr "Forget"
+
+msgid "List Skills"
+msgstr "List Skills"
 
 msgid "Type something here..."
 msgstr "Type something here..."
@@ -929,6 +935,9 @@ msgstr "Try another name or start a new conversation."
 msgid "Not staked"
 msgstr "Not staked"
 
+msgid "Skill Mode"
+msgstr "Skill Mode"
+
 msgid "Output truncated"
 msgstr "Output truncated"
 
@@ -1387,6 +1396,9 @@ msgstr "Edit {files} files"
 msgid "Bytecode"
 msgstr "Bytecode"
 
+msgid "Install Skill"
+msgstr "Install Skill"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1440,6 +1452,9 @@ msgstr "Deploy a new contract"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
+
+msgid "Publish Skill"
+msgstr "Publish Skill"
 
 msgid "Uploading {filename}"
 msgstr "Uploading {filename}"
@@ -1512,11 +1527,17 @@ msgstr "Line wrap"
 msgid "Display Name should not be blank"
 msgstr "Display Name should not be blank"
 
+msgid "Delete Skill"
+msgstr "Delete Skill"
+
 msgid "Get Following"
 msgstr "Get Following"
 
 msgid "Continue with Email"
 msgstr "Continue with Email"
+
+msgid "Skill Files"
+msgstr "Skill Files"
 
 msgid "No hidden conversations"
 msgstr "No hidden conversations"
@@ -1817,6 +1838,9 @@ msgstr "Yesterday"
 
 msgid "Opening {count} site previews"
 msgstr "Opening {count} site previews"
+
+msgid "Read Skill"
+msgstr "Read Skill"
 
 msgid "BTC Block Reward"
 msgstr "BTC Block Reward"

@@ -123,6 +123,9 @@ msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无�
 msgid "Couldn’t load this trader"
 msgstr "无法加载此交易者"
 
+msgid "Save Skill"
+msgstr "保存技能"
+
 msgid "Previous 7 Days"
 msgstr "过去 7 天"
 
@@ -373,6 +376,9 @@ msgstr "授权 {who} 支出位于 {0} 的代币 {formatted}"
 
 msgid "Forget"
 msgstr "忘记"
+
+msgid "List Skills"
+msgstr "技能列表"
 
 msgid "Type something here..."
 msgstr "从这里开始..."
@@ -921,6 +927,9 @@ msgstr "请尝试其他名称或发起新会话。"
 msgid "Not staked"
 msgstr "未质押"
 
+msgid "Skill Mode"
+msgstr "技能模式"
+
 msgid "Output truncated"
 msgstr "输出已截断"
 
@@ -1374,6 +1383,9 @@ msgstr "编辑了 {files} 个文件"
 msgid "Bytecode"
 msgstr "字节码"
 
+msgid "Install Skill"
+msgstr "安装技能"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1426,6 +1438,9 @@ msgstr "部署新合约"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 交易量"
+
+msgid "Publish Skill"
+msgstr "发布技能"
 
 msgid "Uploading {filename}"
 msgstr "正在上传 {filename}"
@@ -1498,11 +1513,17 @@ msgstr "自动换行"
 msgid "Display Name should not be blank"
 msgstr "全名不可以为空"
 
+msgid "Delete Skill"
+msgstr "删除技能"
+
 msgid "Get Following"
 msgstr "获取关注中"
 
 msgid "Continue with Email"
 msgstr "使用邮箱继续"
+
+msgid "Skill Files"
+msgstr "技能文件"
 
 msgid "No hidden conversations"
 msgstr "暂无隐藏的对话"
@@ -1801,6 +1822,9 @@ msgstr "昨天"
 
 msgid "Opening {count} site previews"
 msgstr "正在打开 {count} 个站点预览"
+
+msgid "Read Skill"
+msgstr "读取技能"
 
 msgid "BTC Block Reward"
 msgstr "BTC 区块奖励"

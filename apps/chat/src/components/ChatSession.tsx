@@ -43,6 +43,7 @@ import { useMediaViewerSync } from '#/hooks/useMediaViewerSync.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSandboxFileCapture } from '#/hooks/useSandboxFileCapture.js';
 import { useSessionMetadata } from '#/hooks/useSessionMetadata.js';
+import { useSkillCommands } from '#/hooks/useSkillCommands.js';
 import { useShareLink } from '#/hooks/useShareLink.js';
 import { useThreadProjection } from '#/hooks/useThreadProjection.js';
 import { useTurnCompletionNotification } from '#/hooks/useTurnCompletionNotification.js';
@@ -344,6 +345,7 @@ export function ChatSession({
     const displayThread = useRafCoalescedValue(liveThread, isBusy);
     const displayMessages = displayThread.messages;
     const hasMessages = visibleMessages.length > 0;
+    const skills = useSkillCommands();
     const inputHistory = useMemo(() => getInputHistory(visibleMessages), [visibleMessages]);
     const lastDisplayMessageId = displayMessages.at(-1)?.id;
     const isLatestReplyLive =
@@ -363,9 +365,12 @@ export function ChatSession({
 
     useMediaViewerSync(displayMessages, embedded);
     // Blank (empty) chats hide the command button entirely.
-    const availableCommands = hasMessages
+    const sessionCommands = hasMessages
         ? SESSION_COMMANDS.filter((command) => !isIncognito || !isCommandHiddenInIncognito(command.name))
         : [];
+    // The user's skills load from `/name` in any chat, a blank one included; a built-in command keeps its name.
+    const skillCommands = skills.filter(({ name }) => !SESSION_COMMANDS.some((command) => command.name === name));
+    const availableCommands = [...sessionCommands, ...skillCommands];
     // Embedded defers to the host's own drawer (rendered outside the iframe
     // so it can truly slide in from the screen edge — see
     // requestHostOpenHistory's doc comment). A standalone (non-embedded) load
@@ -687,6 +692,12 @@ export function ChatSession({
     };
 
     const handleSelectCommand = (name: string) => {
+        if (skillCommands.some((command) => command.name === name)) {
+            // A skill takes the rest of the message as its request, so it is completed, not run.
+            setValue(`/${name} `);
+            textareaRef.current?.focus();
+            return;
+        }
         setValue('');
         if (name === 'usage') showUsageSummary();
         else if (name === 'new') handleNewSession();

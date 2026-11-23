@@ -505,6 +505,9 @@ msgstr "Rank #{0}"
 msgid "{teamName} 2H Totals"
 msgstr "{teamName} 2H Totals"
 
+msgid "Save Skill"
+msgstr "Save Skill"
+
 msgid "Mute {walletHandle}"
 msgstr "Mute {walletHandle}"
 
@@ -514,9 +517,6 @@ msgstr "Code redeemed."
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "Total ({0})"
-
-msgid "Draft posts in your voice and adapt them to each network's length and format."
-msgstr "Draft posts in your voice and adapt them to each network's length and format."
 
 msgid "1H Moneyline"
 msgstr "1H Moneyline"
@@ -580,6 +580,9 @@ msgstr "Failed to unlike trade."
 msgid "No"
 msgstr "No"
 
+msgid "Write the steps you want Firefly AI to follow, or ask it in a chat to save what you just did as a skill."
+msgstr "Write the steps you want Firefly AI to follow, or ask it in a chat to save what you just did as a skill."
+
 msgid "People"
 msgstr "People"
 
@@ -617,6 +620,9 @@ msgstr "🙌 Just voted “{choice}” on “{0}”"
 
 msgid "Ended"
 msgstr "Ended"
+
+msgid "When I ask for a weekly report."
+msgstr "When I ask for a weekly report."
 
 msgid "Profit/Loss"
 msgstr "Profit/Loss"
@@ -928,6 +934,9 @@ msgstr "Failed to load token usage."
 
 msgid "DAOs"
 msgstr "DAOs"
+
+msgid "What Firefly AI should do, step by step. Markdown works."
+msgstr "What Firefly AI should do, step by step. Markdown works."
 
 msgid "Scheduled"
 msgstr "Scheduled"
@@ -1299,6 +1308,9 @@ msgstr "Sign this structured data with your Firefly wallet?"
 msgid "Liquidity"
 msgstr "Liquidity"
 
+msgid "Name"
+msgstr "Name"
+
 msgid "Checking risk"
 msgstr "Checking risk"
 
@@ -1432,6 +1444,9 @@ msgstr "Failed to load."
 msgid "Token usage"
 msgstr "Token usage"
 
+msgid "Every version of this skill is deleted. This can't be undone."
+msgstr "Every version of this skill is deleted. This can't be undone."
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} muted channels"
@@ -1499,6 +1514,9 @@ msgstr "Scheduled posts are only available on {0}"
 
 msgid "Bought"
 msgstr "Bought"
+
+msgid "List Skills"
+msgstr "List Skills"
 
 msgid "Page not found"
 msgstr "Page not found"
@@ -2187,6 +2205,9 @@ msgstr "Global"
 msgid "Add another post..."
 msgstr "Add another post..."
 
+msgid "When on, Firefly AI loads this skill whenever a request matches it. When off, it only finds it by searching, or when you type /{name}."
+msgstr "When on, Firefly AI loads this skill whenever a request matches it. When off, it only finds it by searching, or when you type /{name}."
+
 msgid "Who are the notable members?"
 msgstr "Who are the notable members?"
 
@@ -2323,6 +2344,9 @@ msgstr "Top traders (positions)"
 
 msgid "Interface font"
 msgstr "Interface font"
+
+msgid "Save skill"
+msgstr "Save skill"
 
 msgid "Preview Site"
 msgstr "Preview Site"
@@ -2471,9 +2495,6 @@ msgstr "Bracket"
 
 msgid "Making 1 wallet lookup"
 msgstr "Making 1 wallet lookup"
-
-msgid "from Firefly"
-msgstr "from Firefly"
 
 msgid "Cross"
 msgstr "Cross"
@@ -2753,6 +2774,10 @@ msgstr "Search article"
 msgid "Log in or sign up for Firefly"
 msgstr "Log in or sign up for Firefly"
 
+#. placeholder {0}: formatDate(version.createdAt)
+msgid "Saved {0}"
+msgstr "Saved {0}"
+
 msgid "Switch Done!"
 msgstr "Switch Done!"
 
@@ -2779,9 +2804,6 @@ msgstr "Live"
 
 msgid "Redeem a code to add more AI usage."
 msgstr "Redeem a code to add more AI usage."
-
-msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
-msgstr "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
 
 msgid "Net assets"
 msgstr "Net assets"
@@ -2855,6 +2877,9 @@ msgstr "Collections"
 
 msgid "Sign to Authorize"
 msgstr "Sign to Authorize"
+
+msgid "Use lowercase letters, digits and hyphens, up to 40 characters."
+msgstr "Use lowercase letters, digits and hyphens, up to 40 characters."
 
 msgid "Done"
 msgstr "Done"
@@ -2935,9 +2960,6 @@ msgstr "Sign in to modify this order"
 
 msgid "Market close"
 msgstr "Market close"
-
-msgid "Skills are still in the works. Stay tuned."
-msgstr "Skills are still in the works. Stay tuned."
 
 msgid "Failed to add to favorites"
 msgstr "Failed to add to favorites"
@@ -3375,9 +3397,6 @@ msgstr "Owner can't change balance"
 msgid "Search predictions"
 msgstr "Search predictions"
 
-msgid "Skills teach Firefly AI how you work. Add them from Discover, or create your own."
-msgstr "Skills teach Firefly AI how you work. Add them from Discover, or create your own."
-
 msgid "Post Restriction"
 msgstr "Post Restriction"
 
@@ -3455,6 +3474,9 @@ msgstr "Sign Typed Data"
 
 msgid "Set as primary wallet"
 msgstr "Set as primary wallet"
+
+msgid "Written by you"
+msgstr "Written by you"
 
 msgid "Self-trade prevention."
 msgstr "Self-trade prevention."
@@ -3971,6 +3993,9 @@ msgstr "Failed to get live market URL. Please try again later."
 msgid "Image"
 msgstr "Image"
 
+msgid "Arguments (optional)"
+msgstr "Arguments (optional)"
+
 msgid "Failed to delete post."
 msgstr "Failed to delete post."
 
@@ -4123,6 +4148,9 @@ msgstr "About Open Interest"
 msgid "Days"
 msgstr "Days"
 
+msgid "Skill Mode"
+msgstr "Skill Mode"
+
 msgid "TBD"
 msgstr "TBD"
 
@@ -4253,6 +4281,10 @@ msgstr "Failed to change password."
 msgid "Firefly AI"
 msgstr "Firefly AI"
 
+#. placeholder {0}: version.version
+msgid "Roll back to v{0}"
+msgstr "Roll back to v{0}"
+
 msgid "Failed to prepare the share image."
 msgstr "Failed to prepare the share image."
 
@@ -4350,6 +4382,9 @@ msgstr "Order canceled"
 msgid "Show {hiddenCount} more"
 msgstr "Show {hiddenCount} more"
 
+msgid "Shown after {command} as a hint, such as [token] [days]."
+msgstr "Shown after {command} as a hint, such as [token] [days]."
+
 msgid "Article collected successfully!"
 msgstr "Article collected successfully!"
 
@@ -4406,6 +4441,10 @@ msgstr "US Dollar (USD)"
 msgid "Couldn’t load this article"
 msgstr "Couldn’t load this article"
 
+#. placeholder {0}: skill.argumentHint
+msgid "Use it with <0>/{name} {0}</0>"
+msgstr "Use it with <0>/{name} {0}</0>"
+
 msgid "Take Profit Market"
 msgstr "Take Profit Market"
 
@@ -4425,6 +4464,9 @@ msgstr "Settled as {outcome}"
 
 msgid "Select model"
 msgstr "Select model"
+
+msgid "Versions"
+msgstr "Versions"
 
 msgid "Scroll categories left"
 msgstr "Scroll categories left"
@@ -4478,6 +4520,10 @@ msgstr "Clubs"
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Your post will be sent on {0} at {1} <0>View</0>"
 msgstr "Your post will be sent on {0} at {1} <0>View</0>"
+
+#. placeholder {0}: version.version
+msgid "Publish v{0}"
+msgstr "Publish v{0}"
 
 msgid "GIF count limit reached"
 msgstr "GIF count limit reached"
@@ -4720,9 +4766,6 @@ msgstr "Last Price"
 msgid "Collect Post"
 msgstr "Collect Post"
 
-msgid "Read a wallet's balances, recent transfers and PnL before answering questions about it."
-msgstr "Read a wallet's balances, recent transfers and PnL before answering questions about it."
-
 msgid "No tokens found"
 msgstr "No tokens found"
 
@@ -4875,6 +4918,9 @@ msgstr "We've detected logins available for sync."
 
 msgid "More sign-in options"
 msgstr "More sign-in options"
+
+msgid "Delete skill “{name}”?"
+msgstr "Delete skill “{name}”?"
 
 msgid "RootData Project"
 msgstr "RootData Project"
@@ -5250,9 +5296,6 @@ msgstr "Stop Loss"
 msgid "Code redeemed"
 msgstr "Code redeemed"
 
-msgid "Add your first skills"
-msgstr "Add your first skills"
-
 msgid "Add"
 msgstr "Add"
 
@@ -5322,6 +5365,9 @@ msgstr "No financial crime involved."
 
 msgid "OKX API FAQ"
 msgstr "OKX API FAQ"
+
+msgid "New skill"
+msgstr "New skill"
 
 msgid "Sign Up"
 msgstr "Sign Up"
@@ -5644,6 +5690,9 @@ msgstr "No trades yet"
 msgid "Only people you mention"
 msgstr "Only people you mention"
 
+msgid "When to use it"
+msgstr "When to use it"
+
 msgid "1M"
 msgstr "1M"
 
@@ -5761,6 +5810,9 @@ msgstr "Telegram chats will appear here."
 msgid "Added #{0} on {sourceName}"
 msgstr "Added #{0} on {sourceName}"
 
+msgid "Instructions"
+msgstr "Instructions"
+
 msgid "Failed to switch chain"
 msgstr "Failed to switch chain"
 
@@ -5772,9 +5824,6 @@ msgstr "Browse Firefly"
 
 msgid "Muted wallets"
 msgstr "Muted wallets"
-
-msgid "Summarize the market moves, top movers and news for the tokens you hold."
-msgstr "Summarize the market moves, top movers and news for the tokens you hold."
 
 msgid "Create time:"
 msgstr "Create time:"
@@ -5797,6 +5846,9 @@ msgid "collect"
 msgid_plural "collects"
 msgstr[0] "collect"
 msgstr[1] "collects"
+
+msgid "Delete skill"
+msgstr "Delete skill"
 
 msgid "All wallets and accounts are muted."
 msgstr "All wallets and accounts are muted."
@@ -6102,6 +6154,9 @@ msgstr "Your {0} account is now connected."
 msgid "Media error. Attempting recovery..."
 msgstr "Media error. Attempting recovery..."
 
+msgid "Firefly AI reads this to decide when the skill applies."
+msgstr "Firefly AI reads this to decide when the skill applies."
+
 msgid "Not Found"
 msgstr "Not Found"
 
@@ -6169,6 +6224,9 @@ msgstr "Reduced"
 msgid "perps.feed.action.reversed"
 msgstr "Reversed"
 
+msgid "Install Skill"
+msgstr "Install Skill"
+
 msgid "ALL"
 msgstr "ALL"
 
@@ -6213,6 +6271,9 @@ msgstr "Failed to switch."
 
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ to choose · Enter to confirm"
+
+msgid "Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it."
+msgstr "Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it."
 
 msgid "Fee"
 msgstr "Fee"
@@ -6388,6 +6449,9 @@ msgstr "Currency"
 
 msgid "Custom amount is required for this token"
 msgstr "Custom amount is required for this token"
+
+msgid "Publish Skill"
+msgstr "Publish Skill"
 
 msgid "Expired {expiresLabel}"
 msgstr "Expired {expiresLabel}"
@@ -6605,9 +6669,6 @@ msgstr "Hide tokens with small balances"
 msgid "Welcome back to Firefly!"
 msgstr "Welcome back to Firefly!"
 
-msgid "Check which airdrops your wallets qualify for and what is left to claim."
-msgstr "Check which airdrops your wallets qualify for and what is left to claim."
-
 msgid "Scan QR code by Orb app to access your account"
 msgstr "Scan QR code by Orb app to access your account"
 
@@ -6788,6 +6849,9 @@ msgstr "Display Name should not be blank"
 msgid "Clear All"
 msgstr "Clear All"
 
+msgid "Delete Skill"
+msgstr "Delete Skill"
+
 msgid "Get Following"
 msgstr "Get Following"
 
@@ -6809,6 +6873,9 @@ msgstr "Congratulations!"
 msgid "Post added to your Bookmarks"
 msgstr "Post added to your Bookmarks"
 
+msgid "Skill Files"
+msgstr "Skill Files"
+
 msgid "Most Kills"
 msgstr "Most Kills"
 
@@ -6823,9 +6890,6 @@ msgstr "Clear all requirements"
 
 msgid "please <0>change</0> to another wallet."
 msgstr "please <0>change</0> to another wallet."
-
-msgid "Discover skills"
-msgstr "Discover skills"
 
 msgid "What do funding and open interest say?"
 msgstr "What do funding and open interest say?"
@@ -7673,6 +7737,9 @@ msgstr "Unsupported Chain"
 msgid "Redeem"
 msgstr "Redeem"
 
+msgid "Your skills"
+msgstr "Your skills"
+
 msgid "View key"
 msgstr "View key"
 
@@ -8223,12 +8290,6 @@ msgstr "Search channel"
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "This can’t be undone and you’ll lose your draft."
 
-msgid "From Firefly"
-msgstr "From Firefly"
-
-msgid "Research a token across on-chain data, holders, social mentions and audits."
-msgstr "Research a token across on-chain data, holders, social mentions and audits."
-
 msgid "Margin added."
 msgstr "Margin added."
 
@@ -8250,6 +8311,9 @@ msgstr "Clear"
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "Confirm to disconnect this wallet from Firefly?"
 
+msgid "You can call it in a chat with {command}."
+msgstr "You can call it in a chat with {command}."
+
 msgid "Message"
 msgstr "Message"
 
@@ -8267,6 +8331,9 @@ msgstr "World Cup"
 
 msgid "Text"
 msgstr "Text"
+
+msgid "Add your first skill"
+msgstr "Add your first skill"
 
 msgid "Reauthorize connected account"
 msgstr "Reauthorize connected account"
@@ -8323,6 +8390,9 @@ msgstr "Editing {files} files"
 
 msgid "Display"
 msgstr "Display"
+
+msgid "name"
+msgstr "name"
 
 msgid "Sell"
 msgstr "Sell"
@@ -8450,6 +8520,9 @@ msgstr "Search <0>posts</0>, <1>users</1>, <2>predictions</2> and <3>tokens</3> 
 
 msgid "Opening {count} site previews"
 msgstr "Opening {count} site previews"
+
+msgid "Read Skill"
+msgstr "Read Skill"
 
 msgid "Sorry, we are not able to find a wallet for {displayName}."
 msgstr "Sorry, we are not able to find a wallet for {displayName}."
@@ -8687,8 +8760,15 @@ msgstr "Spread"
 msgid "What has this wallet been doing on-chain lately?"
 msgstr "What has this wallet been doing on-chain lately?"
 
+msgid "Use automatically"
+msgstr "Use automatically"
+
 msgid "Hours"
 msgstr "Hours"
+
+#. placeholder {0}: entry.version
+msgid "v{0}"
+msgstr "v{0}"
 
 msgid "Choose or set the handles for cross at."
 msgstr "Choose or set the handles for cross at."
@@ -8752,6 +8832,9 @@ msgstr "Share"
 
 msgid "New order price"
 msgstr "New order price"
+
+msgid "Installed from <0>{source}</0>"
+msgstr "Installed from <0>{source}</0>"
 
 msgid "Fake KYC found."
 msgstr "Fake KYC found."

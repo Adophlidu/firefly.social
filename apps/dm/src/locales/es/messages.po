@@ -125,6 +125,9 @@ msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede s
 msgid "Couldn’t load this trader"
 msgstr "No se pudo cargar este trader"
 
+msgid "Save Skill"
+msgstr "Guardar habilidad"
+
 msgid "Previous 7 Days"
 msgstr "Últimos 7 días"
 
@@ -377,6 +380,9 @@ msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
 
 msgid "Forget"
 msgstr "Olvidar"
+
+msgid "List Skills"
+msgstr "Listar habilidades"
 
 msgid "Type something here..."
 msgstr "Escribe algo aquí..."
@@ -929,6 +935,9 @@ msgstr "Prueba con otro nombre o inicia una nueva conversación."
 msgid "Not staked"
 msgstr "Sin stakear"
 
+msgid "Skill Mode"
+msgstr "Modo de la habilidad"
+
 msgid "Output truncated"
 msgstr "Salida truncada"
 
@@ -1388,6 +1397,9 @@ msgstr "Editar {files} archivos"
 msgid "Bytecode"
 msgstr "Bytecode"
 
+msgid "Install Skill"
+msgstr "Instalar habilidad"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1441,6 +1453,9 @@ msgstr "Implementar un contrato nuevo"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} vol."
+
+msgid "Publish Skill"
+msgstr "Publicar habilidad"
 
 msgid "Uploading {filename}"
 msgstr "Subiendo {filename}"
@@ -1513,11 +1528,17 @@ msgstr "Ajuste de línea"
 msgid "Display Name should not be blank"
 msgstr "Nombre para mostrar no debe estar vacío"
 
+msgid "Delete Skill"
+msgstr "Eliminar habilidad"
+
 msgid "Get Following"
 msgstr "Obtener seguidos"
 
 msgid "Continue with Email"
 msgstr "Continuar con correo electrónico"
+
+msgid "Skill Files"
+msgstr "Archivos de la habilidad"
 
 msgid "No hidden conversations"
 msgstr "No hay conversaciones ocultas"
@@ -1818,6 +1839,9 @@ msgstr "Ayer"
 
 msgid "Opening {count} site previews"
 msgstr "Abriendo {count} vistas previas"
+
+msgid "Read Skill"
+msgstr "Leer habilidad"
 
 msgid "BTC Block Reward"
 msgstr "Recompensa por bloque de BTC"

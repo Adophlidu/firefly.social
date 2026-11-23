@@ -2,115 +2,226 @@
 
 import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { DocumentTextIcon } from '@dimensiondev/icons/DocumentTextIcon';
-import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useState } from 'react';
 
-import { enqueueInfoMessage } from '#/helpers/enqueueMessage.js';
+import { ChatSkillDetail } from '#/components/ChatSkillDetail.js';
+import { isValidSkillName, skillInstallSource } from '#/helpers/chatSkills.js';
+import { invalidateChatSkills, useChatSkills } from '#/hooks/useChatSkills.js';
+import { type ChatSkill, createChatSkill } from '#/providers/firefly/agent/ChatSkillsApi.js';
 
-type SkillsTab = 'yours' | 'discover';
+/** `list`, the create form, or one skill by name. */
+type SkillsView = { kind: 'list' } | { kind: 'create' } | { kind: 'skill'; name: string };
 
-interface MockSkill {
-    name: string;
-    description: string;
-    updatedAt: string;
+const fieldClassName =
+    'rounded-lg border border-main border-opacity-40 bg-primaryBottom px-3 py-2 text-sm text-main outline-none focus:border-main';
+
+function Field({ label, hint, children }: { label: ReactNode; hint?: ReactNode; children: ReactNode }) {
+    return (
+        <label className="flex flex-col gap-1">
+            <span className="text-xs text-second">{label}</span>
+            {children}
+            {hint ? <span className="text-xs text-second">{hint}</span> : null}
+        </label>
+    );
 }
 
-// Mock data until the agent exposes skills.
-function useMockSkills() {
+const SkillForm = memo(function SkillForm({
+    onBack,
+    onCreated,
+}: {
+    onBack: () => void;
+    onCreated: (name: string) => void;
+}) {
     const { t } = useLingui();
-    const yours: MockSkill[] = [
-        {
-            name: 'market-brief',
-            description: t`Summarize the market moves, top movers and news for the tokens you hold.`,
-            updatedAt: '2026-10-21',
-        },
-        {
-            name: 'wallet-insights',
-            description: t`Read a wallet's balances, recent transfers and PnL before answering questions about it.`,
-            updatedAt: '2026-10-14',
-        },
-        {
-            name: 'social-digest',
-            description: t`Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest.`,
-            updatedAt: '2026-09-15',
-        },
-    ];
-    const discover: MockSkill[] = [
-        {
-            name: 'token-research',
-            description: t`Research a token across on-chain data, holders, social mentions and audits.`,
-            updatedAt: '2026-10-02',
-        },
-        {
-            name: 'post-writer',
-            description: t`Draft posts in your voice and adapt them to each network's length and format.`,
-            updatedAt: '2026-09-28',
-        },
-        {
-            name: 'airdrop-tracker',
-            description: t`Check which airdrops your wallets qualify for and what is left to claim.`,
-            updatedAt: '2026-09-15',
-        },
-    ];
-    return { yours, discover };
-}
+    const [name, setName] = useState('');
+    const [description, setDescription] = useState('');
+    const [instructions, setInstructions] = useState('');
+    const [argumentHint, setArgumentHint] = useState('');
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
-function SkillRow({ skill, action }: { skill: MockSkill; action: ReactNode }) {
+    const trimmedName = name.trim();
+    const command = `/${trimmedName || t`name`}`;
+    const nameInvalid = trimmedName.length > 0 && !isValidSkillName(trimmedName);
+    const canSave =
+        !busy && isValidSkillName(trimmedName) && description.trim().length > 0 && instructions.trim().length > 0;
+
+    const save = async () => {
+        if (!canSave) return;
+        setBusy(true);
+        setError(null);
+
+        try {
+            const hint = argumentHint.trim();
+            const created = await createChatSkill({
+                name: trimmedName,
+                description: description.trim(),
+                instructions: instructions.trim(),
+                ...(hint ? { argumentHint: hint } : {}),
+            });
+            await invalidateChatSkills();
+            onCreated(created.name);
+        } catch (cause: unknown) {
+            setError(cause instanceof Error ? cause.message : t`Could not save. Try again.`);
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    return (
+        <div className="flex flex-col">
+            <div className="-ml-2 flex items-center gap-1">
+                <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={onBack} />
+                <h3 className="text-base font-bold text-main">
+                    <Trans>New skill</Trans>
+                </h3>
+            </div>
+            <form
+                className="mt-3 flex flex-col gap-4"
+                onSubmit={(event) => {
+                    event.preventDefault();
+                    void save();
+                }}
+            >
+                <Field
+                    label={<Trans>Name</Trans>}
+                    hint={
+                        nameInvalid ? (
+                            <span className="text-danger">
+                                <Trans>Use lowercase letters, digits and hyphens, up to 40 characters.</Trans>
+                            </span>
+                        ) : (
+                            <Trans>You can call it in a chat with {command}.</Trans>
+                        )
+                    }
+                >
+                    <input
+                        value={name}
+                        maxLength={40}
+                        autoComplete="off"
+                        spellCheck={false}
+                        placeholder="weekly-report"
+                        onChange={(event) => setName(event.target.value.toLowerCase())}
+                        className={fieldClassName}
+                    />
+                </Field>
+                <Field
+                    label={<Trans>When to use it</Trans>}
+                    hint={<Trans>Firefly AI reads this to decide when the skill applies.</Trans>}
+                >
+                    <input
+                        value={description}
+                        placeholder={t`When I ask for a weekly report.`}
+                        onChange={(event) => setDescription(event.target.value)}
+                        className={fieldClassName}
+                    />
+                </Field>
+                <Field label={<Trans>Instructions</Trans>}>
+                    <textarea
+                        value={instructions}
+                        rows={10}
+                        placeholder={t`What Firefly AI should do, step by step. Markdown works.`}
+                        onChange={(event) => setInstructions(event.target.value)}
+                        className={cn(fieldClassName, 'resize-y font-mono text-xs leading-5')}
+                    />
+                </Field>
+                <Field
+                    label={<Trans>Arguments (optional)</Trans>}
+                    hint={<Trans>Shown after {command} as a hint, such as [token] [days].</Trans>}
+                >
+                    <input
+                        value={argumentHint}
+                        maxLength={100}
+                        autoComplete="off"
+                        placeholder="[token] [days]"
+                        onChange={(event) => setArgumentHint(event.target.value)}
+                        className={fieldClassName}
+                    />
+                </Field>
+                {error ? <p className="text-xs text-danger">{error}</p> : null}
+                <ActionButton type="submit" size="sm" className="self-start" disabled={!canSave} loading={busy}>
+                    <Trans>Save skill</Trans>
+                </ActionButton>
+            </form>
+        </div>
+    );
+});
+
+function SkillRow({ skill, onOpen }: { skill: ChatSkill; onOpen: () => void }) {
     const { i18n } = useLingui();
     const date = new Intl.DateTimeFormat(i18n.locale, { month: 'short', day: 'numeric' }).format(
         new Date(skill.updatedAt),
     );
+    const source = skillInstallSource(skill);
 
     return (
-        <li className="flex items-center gap-3 py-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-lightBg text-main">
-                <DocumentTextIcon width={20} height={20} aria-hidden />
-            </span>
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="truncate text-medium font-medium text-main">{skill.name}</span>
-                <span className="truncate text-sm text-second">
-                    <Trans>from Firefly</Trans> · {skill.description}
+        <li>
+            <button type="button" className="flex w-full items-center gap-3 py-3 text-left" onClick={onOpen}>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-lightBg text-main">
+                    <DocumentTextIcon width={20} height={20} aria-hidden />
                 </span>
-            </div>
-            <span className="hidden shrink-0 text-sm text-second sm:block">{date}</span>
-            <div className="flex shrink-0 items-center">{action}</div>
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span className="flex items-center gap-2">
+                        <span className="truncate text-medium font-medium text-main">{skill.name}</span>
+                        {skill.status === 'draft' ? (
+                            <Badge tone="warn">
+                                <Trans>Draft</Trans>
+                            </Badge>
+                        ) : null}
+                    </span>
+                    <span className="truncate text-sm text-second">
+                        {source ? <Trans>Installed</Trans> : <Trans>Written by you</Trans>} · {skill.description}
+                    </span>
+                </div>
+                <span className="hidden shrink-0 text-sm text-second sm:block">{date}</span>
+                <ChevronRightIcon width={18} height={18} className="shrink-0 text-second" aria-hidden />
+            </button>
         </li>
     );
 }
 
-/** Skills settings: a mock of the Yours / Discover views until the agent supports skills. */
+/** The user's own skills: list, write one, and open one to publish, switch mode or delete it. */
 export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
     const { t } = useLingui();
-    const { yours, discover } = useMockSkills();
-    const [tab, setTab] = useState<SkillsTab>('yours');
+    const skills = useChatSkills();
+    const [view, setView] = useState<SkillsView>({ kind: 'list' });
     const [query, setQuery] = useState('');
 
+    if (view.kind === 'create') {
+        return (
+            <SkillForm
+                onBack={() => setView({ kind: 'list' })}
+                onCreated={(name) => setView({ kind: 'skill', name })}
+            />
+        );
+    }
+    if (view.kind === 'skill') {
+        return <ChatSkillDetail name={view.name} onBack={() => setView({ kind: 'list' })} />;
+    }
+
+    const all = skills.data?.skills ?? [];
     const keyword = query.trim().toLowerCase();
-    const skills = (tab === 'yours' ? yours : discover).filter(
+    const visible = all.filter(
         ({ name, description }) => !keyword || name.includes(keyword) || description.toLowerCase().includes(keyword),
     );
-    const comingSoon = t`Skills are still in the works. Stay tuned.`;
 
     return (
         <>
             <div className="flex items-center gap-3">
-                <div className={cn('flex shrink-0 items-center', { '-ml-2 gap-1': tab === 'discover' })}>
-                    {tab === 'discover' ? (
-                        <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={() => setTab('yours')} />
-                    ) : null}
-                    <h3 className="text-base font-bold text-main">
-                        {tab === 'discover' ? <Trans>Discover skills</Trans> : <Trans>Skills</Trans>}
-                    </h3>
-                </div>
+                <h3 className="shrink-0 text-base font-bold text-main">
+                    <Trans>Skills</Trans>
+                </h3>
                 <div className="flex h-9 min-w-0 flex-1 items-center rounded-xl bg-lightBg px-3 text-main">
                     <SearchIcon width={18} height={18} className="shrink-0" />
                     <SearchInput
@@ -122,65 +233,66 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
                         onClear={() => setQuery('')}
                     />
                 </div>
-                <IconButton icon={AddIcon} label={t`Add`} onClick={() => enqueueInfoMessage(comingSoon)} />
+                <IconButton icon={AddIcon} label={t`New skill`} onClick={() => setView({ kind: 'create' })} />
             </div>
+            <p className="pt-1 text-sm text-second">
+                <Trans>
+                    Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it.
+                </Trans>
+            </p>
 
-            {tab === 'yours' && !keyword ? (
+            {skills.isLoading ? (
+                <div className="flex justify-center py-10">
+                    <LoadingIcon size="md" />
+                </div>
+            ) : skills.error ? (
+                <div className="flex flex-col items-center gap-3 py-10">
+                    <p className="text-sm text-danger">{skills.error.message}</p>
+                    <ActionButton size="sm" variant="secondary" onClick={() => void skills.refetch()}>
+                        <Trans>Retry</Trans>
+                    </ActionButton>
+                </div>
+            ) : !all.length ? (
                 <div className="mt-4 flex flex-col items-start gap-3 rounded-2xl bg-lightBg p-5">
                     <div className="flex flex-col gap-1">
                         <span className="text-medium font-bold text-main">
-                            <Trans>Add your first skills</Trans>
+                            <Trans>Add your first skill</Trans>
                         </span>
                         <span className="text-sm text-second">
                             <Trans>
-                                Skills teach Firefly AI how you work. Add them from Discover, or create your own.
+                                Write the steps you want Firefly AI to follow, or ask it in a chat to save what you just
+                                did as a skill.
                             </Trans>
                         </span>
                     </div>
-                    <ActionButton size="sm" variant="secondary" onClick={() => setTab('discover')}>
-                        <Trans>Discover skills</Trans>
+                    <ActionButton size="sm" variant="secondary" onClick={() => setView({ kind: 'create' })}>
+                        <Trans>New skill</Trans>
                     </ActionButton>
                 </div>
-            ) : null}
-
-            <div className="mt-5 flex items-center gap-2">
-                <span className="text-medium font-bold text-main">
-                    <Trans>From Firefly</Trans>
-                </span>
-                <Badge>{skills.length}</Badge>
-            </div>
-
-            {skills.length ? (
-                <ul className="flex flex-col divide-y divide-line">
-                    {skills.map((skill) => (
-                        <SkillRow
-                            key={skill.name}
-                            skill={skill}
-                            action={
-                                tab === 'yours' ? (
-                                    <IconButton
-                                        icon={MoreIcon}
-                                        label={t`More`}
-                                        className="text-second"
-                                        onClick={() => enqueueInfoMessage(comingSoon)}
-                                    />
-                                ) : (
-                                    <ActionButton
-                                        size="sm"
-                                        variant="secondary"
-                                        onClick={() => enqueueInfoMessage(comingSoon)}
-                                    >
-                                        <Trans>Add</Trans>
-                                    </ActionButton>
-                                )
-                            }
-                        />
-                    ))}
-                </ul>
             ) : (
-                <div className="flex items-center justify-center py-10">
-                    <NoResultsFallback size="sm" message={t`No skills found.`} />
-                </div>
+                <>
+                    <div className="mt-5 flex items-center gap-2">
+                        <span className="text-medium font-bold text-main">
+                            <Trans>Your skills</Trans>
+                        </span>
+                        <Badge>{all.length}</Badge>
+                    </div>
+                    {visible.length ? (
+                        <ul className="flex flex-col divide-y divide-line">
+                            {visible.map((skill) => (
+                                <SkillRow
+                                    key={skill.id}
+                                    skill={skill}
+                                    onOpen={() => setView({ kind: 'skill', name: skill.name })}
+                                />
+                            ))}
+                        </ul>
+                    ) : (
+                        <div className="flex items-center justify-center py-10">
+                            <NoResultsFallback size="sm" message={t`No skills found.`} />
+                        </div>
+                    )}
+                </>
             )}
         </>
     );

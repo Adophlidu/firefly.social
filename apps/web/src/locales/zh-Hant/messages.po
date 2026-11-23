@@ -502,6 +502,9 @@ msgstr "排名 #{0}"
 msgid "{teamName} 2H Totals"
 msgstr "{teamName} 下半場總分"
 
+msgid "Save Skill"
+msgstr "儲存技能"
+
 msgid "Mute {walletHandle}"
 msgstr "隱藏 {walletHandle}"
 
@@ -511,9 +514,6 @@ msgstr "兌換碼已兌換。"
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "總計({0})"
-
-msgid "Draft posts in your voice and adapt them to each network's length and format."
-msgstr "以你的風格起草貼文，並配合各網路的長度與格式。"
 
 msgid "1H Moneyline"
 msgstr "上半場獨贏"
@@ -577,6 +577,9 @@ msgstr "取消按讚交易動態失敗。"
 msgid "No"
 msgstr "否"
 
+msgid "Write the steps you want Firefly AI to follow, or ask it in a chat to save what you just did as a skill."
+msgstr "寫下你希望 Firefly AI 遵循的步驟，或在對話中讓它把剛才做的事儲存為技能。"
+
 msgid "People"
 msgstr "人物"
 
@@ -613,6 +616,9 @@ msgstr "🙌 剛在「{0}」投了「{choice}」"
 
 msgid "Ended"
 msgstr "已結束"
+
+msgid "When I ask for a weekly report."
+msgstr "當我要週報時。"
 
 msgid "Profit/Loss"
 msgstr "盈虧"
@@ -922,6 +928,9 @@ msgstr "無法載入 Token 用量。"
 
 msgid "DAOs"
 msgstr "DAOs"
+
+msgid "What Firefly AI should do, step by step. Markdown works."
+msgstr "Firefly AI 應該做什麼，一步一步寫清楚。支援 Markdown。"
 
 msgid "Scheduled"
 msgstr "已預約"
@@ -1291,6 +1300,9 @@ msgstr "使用你的 Firefly 錢包簽署此結構化資料？"
 msgid "Liquidity"
 msgstr "流動性"
 
+msgid "Name"
+msgstr "名稱"
+
 msgid "Checking risk"
 msgstr "正在檢查風險"
 
@@ -1423,6 +1435,9 @@ msgstr "載入失敗。"
 msgid "Token usage"
 msgstr "Token 用量"
 
+msgid "Every version of this skill is deleted. This can't be undone."
+msgstr "這個技能的所有版本都會被刪除，且無法復原。"
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} 已隱藏群組"
@@ -1490,6 +1505,9 @@ msgstr "預約發佈僅支援 {0}"
 
 msgid "Bought"
 msgstr "已購買"
+
+msgid "List Skills"
+msgstr "技能列表"
 
 msgid "Page not found"
 msgstr "頁面不存在"
@@ -2177,6 +2195,9 @@ msgstr "全球"
 msgid "Add another post..."
 msgstr "新增其他貼文..."
 
+msgid "When on, Firefly AI loads this skill whenever a request matches it. When off, it only finds it by searching, or when you type /{name}."
+msgstr "開啟後，只要請求相符，Firefly AI 就會載入這個技能。關閉後，它只會透過搜尋找到它，或在你輸入 /{name} 時使用。"
+
 msgid "Who are the notable members?"
 msgstr "有哪些值得關注的成員？"
 
@@ -2312,6 +2333,9 @@ msgstr "大戶（持倉）"
 
 msgid "Interface font"
 msgstr "介面字體"
+
+msgid "Save skill"
+msgstr "儲存技能"
 
 msgid "Preview Site"
 msgstr "預覽網站"
@@ -2460,9 +2484,6 @@ msgstr "淘汰賽"
 
 msgid "Making 1 wallet lookup"
 msgstr "正在查詢 1 個錢包"
-
-msgid "from Firefly"
-msgstr "來自 Firefly"
 
 msgid "Cross"
 msgstr "全倉"
@@ -2741,6 +2762,10 @@ msgstr "搜尋文章"
 msgid "Log in or sign up for Firefly"
 msgstr "登入或註冊 Firefly"
 
+#. placeholder {0}: formatDate(version.createdAt)
+msgid "Saved {0}"
+msgstr "儲存於 {0}"
+
 msgid "Switch Done!"
 msgstr "已切換！"
 
@@ -2767,9 +2792,6 @@ msgstr "進行中"
 
 msgid "Redeem a code to add more AI usage."
 msgstr "使用兌換碼增加 AI 用量。"
-
-msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
-msgstr "把 Farcaster、Lens、Bluesky 和 X 上你關心的貼文彙整成一份摘要。"
 
 msgid "Net assets"
 msgstr "淨資產"
@@ -2843,6 +2865,9 @@ msgstr "收藏"
 
 msgid "Sign to Authorize"
 msgstr "簽署以授權"
+
+msgid "Use lowercase letters, digits and hyphens, up to 40 characters."
+msgstr "請使用小寫字母、數字和連字號，最多 40 個字元。"
 
 msgid "Done"
 msgstr "完成"
@@ -2923,9 +2948,6 @@ msgstr "登入以修改此訂單"
 
 msgid "Market close"
 msgstr "市價平倉"
-
-msgid "Skills are still in the works. Stay tuned."
-msgstr "技能功能仍在開發中，敬請期待。"
 
 msgid "Failed to add to favorites"
 msgstr "加入書籤失敗"
@@ -3360,9 +3382,6 @@ msgstr "擁有者無法變更餘額"
 msgid "Search predictions"
 msgstr "搜尋預測"
 
-msgid "Skills teach Firefly AI how you work. Add them from Discover, or create your own."
-msgstr "技能讓 Firefly AI 了解你的工作方式。可從「探索」中新增，或自行建立。"
-
 msgid "Post Restriction"
 msgstr "發文限制"
 
@@ -3439,6 +3458,9 @@ msgstr "簽署類型化資料"
 
 msgid "Set as primary wallet"
 msgstr "設為主要錢包"
+
+msgid "Written by you"
+msgstr "由你撰寫"
 
 msgid "Self-trade prevention."
 msgstr "自成交保護。"
@@ -3951,6 +3973,9 @@ msgstr "無法取得即時市場連結。請稍後再試。"
 msgid "Image"
 msgstr "圖片"
 
+msgid "Arguments (optional)"
+msgstr "參數（選填）"
+
 msgid "Failed to delete post."
 msgstr "刪除貼文失敗。"
 
@@ -4101,6 +4126,9 @@ msgstr "關於持倉量"
 msgid "Days"
 msgstr "日"
 
+msgid "Skill Mode"
+msgstr "技能模式"
+
 msgid "TBD"
 msgstr "待定"
 
@@ -4230,6 +4258,10 @@ msgstr "變更密碼失敗。"
 msgid "Firefly AI"
 msgstr "Firefly AI"
 
+#. placeholder {0}: version.version
+msgid "Roll back to v{0}"
+msgstr "回復到 v{0}"
+
 msgid "Failed to prepare the share image."
 msgstr "分享圖片準備失敗。"
 
@@ -4326,6 +4358,9 @@ msgstr "訂單已取消"
 msgid "Show {hiddenCount} more"
 msgstr "再顯示 {hiddenCount} 個"
 
+msgid "Shown after {command} as a hint, such as [token] [days]."
+msgstr "作為提示顯示在 {command} 之後，例如 [token] [days]。"
+
 msgid "Article collected successfully!"
 msgstr "文章鑄造收集成功！"
 
@@ -4382,6 +4417,10 @@ msgstr "美元 (USD)"
 msgid "Couldn’t load this article"
 msgstr "無法載入此文章"
 
+#. placeholder {0}: skill.argumentHint
+msgid "Use it with <0>/{name} {0}</0>"
+msgstr "用法 <0>/{name} {0}</0>"
+
 msgid "Take Profit Market"
 msgstr "止盈市價"
 
@@ -4401,6 +4440,9 @@ msgstr "已結算為 {outcome}"
 
 msgid "Select model"
 msgstr "選擇模型"
+
+msgid "Versions"
+msgstr "版本"
 
 msgid "Scroll categories left"
 msgstr "向左滾動分類"
@@ -4454,6 +4496,10 @@ msgstr "群組"
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Your post will be sent on {0} at {1} <0>View</0>"
 msgstr "貼文將於 {0} {1} 發布 <0>查看</0>"
+
+#. placeholder {0}: version.version
+msgid "Publish v{0}"
+msgstr "發佈 v{0}"
 
 msgid "GIF count limit reached"
 msgstr "達到 GIF 數量上限"
@@ -4695,9 +4741,6 @@ msgstr "最新價格"
 msgid "Collect Post"
 msgstr "鑄造收集貼文"
 
-msgid "Read a wallet's balances, recent transfers and PnL before answering questions about it."
-msgstr "在回答有關錢包的問題前，先讀取其餘額、近期轉帳和損益。"
-
 msgid "No tokens found"
 msgstr "未發現代幣"
 
@@ -4848,6 +4891,9 @@ msgstr "我們偵測到有可同步的登入帳戶。"
 
 msgid "More sign-in options"
 msgstr "更多登入方式"
+
+msgid "Delete skill “{name}”?"
+msgstr "刪除技能「{name}」？"
 
 msgid "RootData Project"
 msgstr "RootData 項目"
@@ -5221,9 +5267,6 @@ msgstr "止損"
 msgid "Code redeemed"
 msgstr "兌換成功"
 
-msgid "Add your first skills"
-msgstr "新增你的第一個技能"
-
 msgid "Add"
 msgstr "新增"
 
@@ -5291,6 +5334,9 @@ msgstr "未涉及金融犯罪"
 
 msgid "OKX API FAQ"
 msgstr "OKX API 常見問題"
+
+msgid "New skill"
+msgstr "新增技能"
 
 msgid "Sign Up"
 msgstr "註冊"
@@ -5613,6 +5659,9 @@ msgstr "暫無交易"
 msgid "Only people you mention"
 msgstr "僅您提及的人"
 
+msgid "When to use it"
+msgstr "何時使用"
+
 msgid "1M"
 msgstr "1月"
 
@@ -5730,6 +5779,9 @@ msgstr "Telegram 對話會顯示在這裡。"
 msgid "Added #{0} on {sourceName}"
 msgstr "在 {sourceName} 新增了 #{0}"
 
+msgid "Instructions"
+msgstr "指令"
+
 msgid "Failed to switch chain"
 msgstr "切換鏈失敗"
 
@@ -5741,9 +5793,6 @@ msgstr "瀏覽 Firefly"
 
 msgid "Muted wallets"
 msgstr "已隱藏錢包"
-
-msgid "Summarize the market moves, top movers and news for the tokens you hold."
-msgstr "總結你持有代幣的市場動態、漲跌榜和新聞。"
 
 msgid "Create time:"
 msgstr "建立時間："
@@ -5765,6 +5814,9 @@ msgstr "Web3 原住民的萬能應用"
 msgid "collect"
 msgid_plural "collects"
 msgstr[0] "收集"
+
+msgid "Delete skill"
+msgstr "刪除技能"
 
 msgid "All wallets and accounts are muted."
 msgstr "已隱藏所有錢包與帳號。"
@@ -6067,6 +6119,9 @@ msgstr "您的 {0} 帳號已連接。"
 msgid "Media error. Attempting recovery..."
 msgstr "媒體出錯，正在嘗試復原…"
 
+msgid "Firefly AI reads this to decide when the skill applies."
+msgstr "Firefly AI 會依據這段描述判斷何時使用該技能。"
+
 msgid "Not Found"
 msgstr "找不到內容"
 
@@ -6134,6 +6189,9 @@ msgstr "已減倉"
 msgid "perps.feed.action.reversed"
 msgstr "已反向開倉"
 
+msgid "Install Skill"
+msgstr "安裝技能"
+
 msgid "ALL"
 msgstr "全部"
 
@@ -6177,6 +6235,9 @@ msgstr "切換失敗"
 
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ 選擇 · Enter 確認"
+
+msgid "Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it."
+msgstr "技能教 Firefly AI 照你的方式做事。在這裡撰寫一個，或在對話中貼上技能連結來安裝。"
 
 msgid "Fee"
 msgstr "手續費"
@@ -6350,6 +6411,9 @@ msgstr "貨幣"
 
 msgid "Custom amount is required for this token"
 msgstr "此代幣需要自訂數額"
+
+msgid "Publish Skill"
+msgstr "發佈技能"
 
 msgid "Expired {expiresLabel}"
 msgstr "已於 {expiresLabel} 過期"
@@ -6567,9 +6631,6 @@ msgstr "隱藏小額代幣"
 msgid "Welcome back to Firefly!"
 msgstr "歡迎回到 Firefly！"
 
-msgid "Check which airdrops your wallets qualify for and what is left to claim."
-msgstr "檢查你的錢包符合哪些空投資格，以及還有哪些尚未領取。"
-
 msgid "Scan QR code by Orb app to access your account"
 msgstr "使用 Orb App 掃碼登入帳戶"
 
@@ -6749,6 +6810,9 @@ msgstr "名稱不得為空"
 msgid "Clear All"
 msgstr "全部清除"
 
+msgid "Delete Skill"
+msgstr "刪除技能"
+
 msgid "Get Following"
 msgstr "取得追蹤中"
 
@@ -6770,6 +6834,9 @@ msgstr "恭喜！"
 msgid "Post added to your Bookmarks"
 msgstr "貼文已加入書籤"
 
+msgid "Skill Files"
+msgstr "技能檔案"
+
 msgid "Most Kills"
 msgstr "最多擊殺"
 
@@ -6784,9 +6851,6 @@ msgstr "清除所有條件"
 
 msgid "please <0>change</0> to another wallet."
 msgstr "請 <0>切換</0> 到其他錢包。"
-
-msgid "Discover skills"
-msgstr "探索技能"
 
 msgid "What do funding and open interest say?"
 msgstr "資金費率和未平倉總量說明了什麼？"
@@ -7632,6 +7696,9 @@ msgstr "不支援的鏈"
 msgid "Redeem"
 msgstr "兌換"
 
+msgid "Your skills"
+msgstr "你的技能"
+
 msgid "View key"
 msgstr "查看金鑰"
 
@@ -8179,12 +8246,6 @@ msgstr "搜尋群組"
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "該行為無法撤銷，您會失去這份草稿"
 
-msgid "From Firefly"
-msgstr "來自 Firefly"
-
-msgid "Research a token across on-chain data, holders, social mentions and audits."
-msgstr "從鏈上資料、持有者、社群提及和稽核報告多方面研究一個代幣。"
-
 msgid "Margin added."
 msgstr "保證金已添加。"
 
@@ -8206,6 +8267,9 @@ msgstr "清除"
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "確認要斷開該錢包與 Firefly 社交圖譜的綁定嗎？"
 
+msgid "You can call it in a chat with {command}."
+msgstr "你可以在對話中用 {command} 呼叫它。"
+
 msgid "Message"
 msgstr "訊息"
 
@@ -8223,6 +8287,9 @@ msgstr "世界盃"
 
 msgid "Text"
 msgstr "純文字"
+
+msgid "Add your first skill"
+msgstr "新增你的第一個技能"
 
 msgid "Reauthorize connected account"
 msgstr "重新授權已連結帳戶"
@@ -8279,6 +8346,9 @@ msgstr "正在編輯 {files} 個檔案"
 
 msgid "Display"
 msgstr "外觀"
+
+msgid "name"
+msgstr "名稱"
 
 msgid "Sell"
 msgstr "賣出"
@@ -8406,6 +8476,9 @@ msgstr "透過關鍵字或連結搜尋 <0>貼文</0>、<1>用戶</1>、<2>預測
 
 msgid "Opening {count} site previews"
 msgstr "正在開啟 {count} 個網站預覽"
+
+msgid "Read Skill"
+msgstr "讀取技能"
 
 msgid "Sorry, we are not able to find a wallet for {displayName}."
 msgstr "抱歉，我們無法找到 {displayName} 的錢包。"
@@ -8643,8 +8716,15 @@ msgstr "價差"
 msgid "What has this wallet been doing on-chain lately?"
 msgstr "這個錢包最近有哪些鏈上活動？"
 
+msgid "Use automatically"
+msgstr "自動使用"
+
 msgid "Hours"
 msgstr "小時"
+
+#. placeholder {0}: entry.version
+msgid "v{0}"
+msgstr "v{0}"
 
 msgid "Choose or set the handles for cross at."
 msgstr "選擇或設定跨平台@所使用的用戶名稱。"
@@ -8707,6 +8787,9 @@ msgstr "分享"
 
 msgid "New order price"
 msgstr "新委託價格"
+
+msgid "Installed from <0>{source}</0>"
+msgstr "安裝自 <0>{source}</0>"
 
 msgid "Fake KYC found."
 msgstr "檢測到偽造 KYC。"

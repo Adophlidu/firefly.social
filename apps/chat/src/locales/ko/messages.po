@@ -153,6 +153,9 @@ msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입
 msgid "Couldn’t load this trader"
 msgstr "이 트레이더를 불러올 수 없습니다"
 
+msgid "Save Skill"
+msgstr "스킬 저장"
+
 msgid "Archive chat?"
 msgstr "채팅을 보관할까요?"
 
@@ -460,6 +463,9 @@ msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도�
 
 msgid "Forget"
 msgstr "잊기"
+
+msgid "List Skills"
+msgstr "스킬 목록"
 
 msgid "Rank the chains by TVL and show each one's share of the total."
 msgstr "체인을 TVL 순으로 정렬하고 각 체인의 전체 대비 비중을 보여주세요."
@@ -1129,6 +1135,9 @@ msgstr "\"uni\"의 TVL 확인."
 msgid "Not staked"
 msgstr "미스테이킹"
 
+msgid "Skill Mode"
+msgstr "스킬 모드"
+
 #. placeholder {0}: artifact.title
 msgid "Open {0}"
 msgstr "{0} 열기"
@@ -1703,6 +1712,9 @@ msgstr "바이트코드"
 msgid "Firefly AI can't use your wallet, memory, or history here."
 msgstr "여기서는 Firefly AI가 지갑, 메모리, 기록을 사용할 수 없습니다."
 
+msgid "Install Skill"
+msgstr "스킬 설치"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1773,6 +1785,9 @@ msgstr "{formattedVol} 거래량"
 
 msgid "Shared conversation not found."
 msgstr "공유된 대화를 찾을 수 없습니다."
+
+msgid "Publish Skill"
+msgstr "스킬 게시"
 
 msgid "Yours"
 msgstr "내 파일"
@@ -1894,6 +1909,9 @@ msgstr "줄 바꿈"
 msgid "Display Name should not be blank"
 msgstr "표시 이름은 비워 둘 수 없습니다"
 
+msgid "Delete Skill"
+msgstr "스킬 삭제"
+
 msgid "Get Following"
 msgstr "팔로잉 가져오기"
 
@@ -1902,6 +1920,9 @@ msgstr "이메일로 계속하기"
 
 msgid "Could not rename this chat."
 msgstr "이 채팅의 이름을 변경하지 못했습니다."
+
+msgid "Skill Files"
+msgstr "스킬 파일"
 
 msgid "File name"
 msgstr "파일 이름"
@@ -2333,6 +2354,9 @@ msgstr "어제"
 
 msgid "Opening {count} site previews"
 msgstr "사이트 미리보기 {count}개 여는 중"
+
+msgid "Read Skill"
+msgstr "스킬 읽기"
 
 msgid "BTC Block Reward"
 msgstr "BTC 블록 보상"

@@ -11,6 +11,7 @@ import {
     getCredentials,
     getSessionHistory,
     getShare,
+    listSkillCommands,
     putCredential,
     ShareNotFoundError,
     waitForSessionTitle,
@@ -348,5 +349,28 @@ describe('waitForSessionTitle', () => {
 
         await expect(waitForSessionTitle('s1', controller.signal)).rejects.toThrow('Aborted');
         expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('listSkillCommands', () => {
+    it('keeps only live skills, with their argument hint when they have one', async () => {
+        const body = JSON.stringify({
+            ok: true,
+            skills: [
+                { name: 'pdf', description: 'Work with PDFs', status: 'active', argumentHint: '[file] [pages]' },
+                { name: 'weekly-report', description: 'Weekly report', status: 'active' },
+                { name: 'draft-only', description: 'Not live yet', status: 'draft' },
+            ],
+            installs: [],
+        });
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => new Response(body, { status: 200 })),
+        );
+
+        await expect(listSkillCommands()).resolves.toEqual([
+            { name: 'pdf', description: 'Work with PDFs', argumentHint: '[file] [pages]' },
+            { name: 'weekly-report', description: 'Weekly report' },
+        ]);
     });
 });

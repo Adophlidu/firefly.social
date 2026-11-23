@@ -155,6 +155,9 @@ msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it 
 msgid "Couldn’t load this trader"
 msgstr "Couldn’t load this trader"
 
+msgid "Save Skill"
+msgstr "Save Skill"
+
 msgid "Archive chat?"
 msgstr "Archive chat?"
 
@@ -464,6 +467,9 @@ msgstr "Approve {who} to spend {formatted} of the token at {0}"
 
 msgid "Forget"
 msgstr "Forget"
+
+msgid "List Skills"
+msgstr "List Skills"
 
 msgid "Rank the chains by TVL and show each one's share of the total."
 msgstr "Rank the chains by TVL and show each one's share of the total."
@@ -1137,6 +1143,9 @@ msgstr "Check the TVL of \"uni\"."
 msgid "Not staked"
 msgstr "Not staked"
 
+msgid "Skill Mode"
+msgstr "Skill Mode"
+
 #. placeholder {0}: artifact.title
 msgid "Open {0}"
 msgstr "Open {0}"
@@ -1716,6 +1725,9 @@ msgstr "Bytecode"
 msgid "Firefly AI can't use your wallet, memory, or history here."
 msgstr "Firefly AI can't use your wallet, memory, or history here."
 
+msgid "Install Skill"
+msgstr "Install Skill"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1787,6 +1799,9 @@ msgstr "{formattedVol} Vol."
 
 msgid "Shared conversation not found."
 msgstr "Shared conversation not found."
+
+msgid "Publish Skill"
+msgstr "Publish Skill"
 
 msgid "Yours"
 msgstr "Yours"
@@ -1908,6 +1923,9 @@ msgstr "Line wrap"
 msgid "Display Name should not be blank"
 msgstr "Display Name should not be blank"
 
+msgid "Delete Skill"
+msgstr "Delete Skill"
+
 msgid "Get Following"
 msgstr "Get Following"
 
@@ -1916,6 +1934,9 @@ msgstr "Continue with Email"
 
 msgid "Could not rename this chat."
 msgstr "Could not rename this chat."
+
+msgid "Skill Files"
+msgstr "Skill Files"
 
 msgid "File name"
 msgstr "File name"
@@ -2349,6 +2370,9 @@ msgstr "Yesterday"
 
 msgid "Opening {count} site previews"
 msgstr "Opening {count} site previews"
+
+msgid "Read Skill"
+msgstr "Read Skill"
 
 msgid "BTC Block Reward"
 msgstr "BTC Block Reward"

@@ -123,6 +123,9 @@ msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입
 msgid "Couldn’t load this trader"
 msgstr "이 트레이더를 불러올 수 없습니다"
 
+msgid "Save Skill"
+msgstr "스킬 저장"
+
 msgid "Previous 7 Days"
 msgstr "지난 7일"
 
@@ -373,6 +376,9 @@ msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도�
 
 msgid "Forget"
 msgstr "잊기"
+
+msgid "List Skills"
+msgstr "스킬 목록"
 
 msgid "Type something here..."
 msgstr "여기에 입력하세요..."
@@ -921,6 +927,9 @@ msgstr "다른 이름을 시도하거나 새 대화를 시작하세요."
 msgid "Not staked"
 msgstr "미스테이킹"
 
+msgid "Skill Mode"
+msgstr "스킬 모드"
+
 msgid "Output truncated"
 msgstr "출력이 잘림"
 
@@ -1374,6 +1383,9 @@ msgstr "파일 {files}개 편집"
 msgid "Bytecode"
 msgstr "바이트코드"
 
+msgid "Install Skill"
+msgstr "스킬 설치"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1426,6 +1438,9 @@ msgstr "새 컨트랙트 배포"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 거래량"
+
+msgid "Publish Skill"
+msgstr "스킬 게시"
 
 msgid "Uploading {filename}"
 msgstr "{filename} 업로드 중"
@@ -1498,11 +1513,17 @@ msgstr "줄 바꿈"
 msgid "Display Name should not be blank"
 msgstr "표시 이름은 비워 둘 수 없습니다"
 
+msgid "Delete Skill"
+msgstr "스킬 삭제"
+
 msgid "Get Following"
 msgstr "팔로잉 가져오기"
 
 msgid "Continue with Email"
 msgstr "이메일로 계속하기"
+
+msgid "Skill Files"
+msgstr "스킬 파일"
 
 msgid "No hidden conversations"
 msgstr "숨긴 대화가 없습니다"
@@ -1801,6 +1822,9 @@ msgstr "어제"
 
 msgid "Opening {count} site previews"
 msgstr "사이트 미리보기 {count}개 여는 중"
+
+msgid "Read Skill"
+msgstr "스킬 읽기"
 
 msgid "BTC Block Reward"
 msgstr "BTC 블록 보상"

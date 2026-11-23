@@ -87,6 +87,14 @@ const TOOL_TITLES: Record<string, () => string> = {
     forget: () => t`Forget`,
     list_memories: () => t`List Memories`,
     save_artifact: () => t`Save File`,
+    skill_install: () => t`Install Skill`,
+    skill_files: () => t`Skill Files`,
+    skills__create: () => t`Save Skill`,
+    skills__publish: () => t`Publish Skill`,
+    skills__remove: () => t`Delete Skill`,
+    skills__set_mode: () => t`Skill Mode`,
+    skills__read: () => t`Read Skill`,
+    skills__list: () => t`List Skills`,
 };
 
 const TOOL_PREFIX_BRANDS: Array<{ prefix: string; brand: string }> = [

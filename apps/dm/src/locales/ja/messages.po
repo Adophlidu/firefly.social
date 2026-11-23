@@ -123,6 +123,9 @@ msgstr "これは読み取り可能なテキストではなく、生の 32 バ�
 msgid "Couldn’t load this trader"
 msgstr "このトレーダーを読み込めませんでした"
 
+msgid "Save Skill"
+msgstr "スキルを保存"
+
 msgid "Previous 7 Days"
 msgstr "過去7日間"
 
@@ -373,6 +376,9 @@ msgstr "{who} が {0} のトークンを {formatted} 使用することを承認
 
 msgid "Forget"
 msgstr "忘れる"
+
+msgid "List Skills"
+msgstr "スキル一覧"
 
 msgid "Type something here..."
 msgstr "ここに入力してください..."
@@ -921,6 +927,9 @@ msgstr "別の名前を試すか、新しい会話を開始してください。
 msgid "Not staked"
 msgstr "未ステーキング"
 
+msgid "Skill Mode"
+msgstr "スキルのモード"
+
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
 
@@ -1374,6 +1383,9 @@ msgstr "{files} 件のファイルを編集"
 msgid "Bytecode"
 msgstr "バイトコード"
 
+msgid "Install Skill"
+msgstr "スキルをインストール"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1426,6 +1438,9 @@ msgstr "新しいコントラクトをデプロイ"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 取引量"
+
+msgid "Publish Skill"
+msgstr "スキルを公開"
 
 msgid "Uploading {filename}"
 msgstr "{filename} をアップロード中"
@@ -1498,11 +1513,17 @@ msgstr "折り返し"
 msgid "Display Name should not be blank"
 msgstr "表示名を空にすることはできません"
 
+msgid "Delete Skill"
+msgstr "スキルを削除"
+
 msgid "Get Following"
 msgstr "フォロー中を取得"
 
 msgid "Continue with Email"
 msgstr "メールで続ける"
+
+msgid "Skill Files"
+msgstr "スキルのファイル"
 
 msgid "No hidden conversations"
 msgstr "非表示の会話はありません"
@@ -1801,6 +1822,9 @@ msgstr "昨日"
 
 msgid "Opening {count} site previews"
 msgstr "サイトプレビューを {count} 件開いています"
+
+msgid "Read Skill"
+msgstr "スキルを読み取り"
 
 msgid "BTC Block Reward"
 msgstr "BTC ブロック報酬"

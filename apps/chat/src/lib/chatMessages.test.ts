@@ -161,6 +161,15 @@ describe('toChatMessage', () => {
         });
     });
 
+    it('names a user skill load by its bare name', () => {
+        const stream = sessionStream()
+            .commit(sessionStarted(), ...userMessage('t1', 'd1', 'split this pdf'))
+            .commit(...modelRun('t1', 'r1'))
+            .commit(callRequested('t1', 'r1', 'c1', 'skills__pdf', {}, 'skill'), callStarted('t1', 'c1'));
+        const part = toolPart(chatMessages(stream.events));
+        expect(part).toMatchObject({ toolName: 'eve__skill', input: { name: 'pdf' } });
+    });
+
     it('reads a sign-in the person stopped as declined, not as completed', () => {
         const stream = sessionStream()
             .commit(sessionStarted(), ...userMessage('t1', 'd1', 'my todoist tasks'))

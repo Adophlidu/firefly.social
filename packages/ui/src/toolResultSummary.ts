@@ -357,6 +357,14 @@ function summarizeLoadSkill(input: unknown, _output: unknown): string | null {
     return pickString(recordOf(input), ['name', 'skill', 'id']);
 }
 
+function summarizeSkillInstall(input: unknown, output: unknown): string | null {
+    return pickString(recordOf(recordOf(output)?.skill), ['name']) ?? pickString(recordOf(input), ['source']);
+}
+
+function summarizeSkillByName(input: unknown, _output: unknown): string | null {
+    return pickString(recordOf(input), ['name', 'skill']);
+}
+
 function summarizeSandboxPreview(input: unknown, output: unknown): string | null {
     const url = readPreviewUrl(output) ?? readPreviewUrl(input);
     const urlLabel = url ? previewUrlLabel(url) : null;
@@ -744,6 +752,13 @@ const SUMMARIZERS: Record<string, (input: unknown, output: unknown) => string | 
     web_search: summarizeWebSearch,
     todo: summarizeTodo,
     [SKILL_TOOL_NAME]: summarizeLoadSkill,
+    skill_install: summarizeSkillInstall,
+    skill_files: summarizeSkillByName,
+    skills__create: summarizeSkillByName,
+    skills__publish: summarizeSkillByName,
+    skills__remove: summarizeSkillByName,
+    skills__set_mode: summarizeSkillByName,
+    skills__read: summarizeSkillByName,
     sandbox_preview: summarizeSandboxPreview,
     search_identity: summarizeSearchIdentity,
     etherscan_request: summarizeEtherscan,

@@ -205,6 +205,10 @@ export const ChatInput = memo(function ChatInput({
             ? commands.filter((command) => command.name.startsWith(commandQuery))
             : [];
     const showCommandMenu = visibleCommands.length > 0;
+    // After a completed `/name `, keep that command's argument hint in view while the arguments are typed.
+    const hintedCommand = showCommandMenu
+        ? undefined
+        : commands.find((command) => command.argumentHint && value.startsWith(`/${command.name} `));
     const resolvedPlaceholder = placeholder ?? (quote ? t`Ask about this excerpt` : t`Ask anything`);
 
     const handleAddDroppedFiles = (incoming: readonly File[]) => {
@@ -285,6 +289,12 @@ export const ChatInput = memo(function ChatInput({
                         onHover={setHighlightedCommandIndex}
                         onSelect={handleSelectCommand}
                     />
+                ) : null}
+                {hintedCommand ? (
+                    <div className="border-line bg-primaryBottom shadow-popover pointer-events-none absolute bottom-full left-0 mb-2 max-w-md truncate rounded-xl border px-3 py-1.5 text-xs">
+                        <span className="text-main font-bold">/{hintedCommand.name}</span>{' '}
+                        <span className="text-second font-mono">{hintedCommand.argumentHint}</span>
+                    </div>
                 ) : null}
 
                 {contextCard ? (

@@ -153,6 +153,9 @@ msgstr "這是一個無法閱讀的 32 位元組雜湊，不是可讀文字。�
 msgid "Couldn’t load this trader"
 msgstr "無法載入此交易者"
 
+msgid "Save Skill"
+msgstr "儲存技能"
+
 msgid "Archive chat?"
 msgstr "封存此聊天？"
 
@@ -460,6 +463,9 @@ msgstr "核准 {who} 支出位於 {0} 代幣中的 {formatted}"
 
 msgid "Forget"
 msgstr "忘記"
+
+msgid "List Skills"
+msgstr "技能列表"
 
 msgid "Rank the chains by TVL and show each one's share of the total."
 msgstr "各條鏈的 TVL 排名和佔比"
@@ -1129,6 +1135,9 @@ msgstr "查一下 \"uni\" 的 TVL。"
 msgid "Not staked"
 msgstr "未質押"
 
+msgid "Skill Mode"
+msgstr "技能模式"
+
 #. placeholder {0}: artifact.title
 msgid "Open {0}"
 msgstr "開啟 {0}"
@@ -1703,6 +1712,9 @@ msgstr "位元組碼"
 msgid "Firefly AI can't use your wallet, memory, or history here."
 msgstr "在這裡，Firefly AI 無法使用你的錢包、記憶或歷史記錄。"
 
+msgid "Install Skill"
+msgstr "安裝技能"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
@@ -1773,6 +1785,9 @@ msgstr "{formattedVol} 交易量"
 
 msgid "Shared conversation not found."
 msgstr "找不到分享的對話。"
+
+msgid "Publish Skill"
+msgstr "發佈技能"
 
 msgid "Yours"
 msgstr "我的"
@@ -1894,6 +1909,9 @@ msgstr "自動換行"
 msgid "Display Name should not be blank"
 msgstr "名稱不得為空"
 
+msgid "Delete Skill"
+msgstr "刪除技能"
+
 msgid "Get Following"
 msgstr "取得追蹤中"
 
@@ -1902,6 +1920,9 @@ msgstr "使用電子郵件繼續"
 
 msgid "Could not rename this chat."
 msgstr "無法重新命名此對話。"
+
+msgid "Skill Files"
+msgstr "技能檔案"
 
 msgid "File name"
 msgstr "檔案名稱"
@@ -2333,6 +2354,9 @@ msgstr "昨天"
 
 msgid "Opening {count} site previews"
 msgstr "正在開啟 {count} 個網站預覽"
+
+msgid "Read Skill"
+msgstr "讀取技能"
 
 msgid "BTC Block Reward"
 msgstr "BTC 區塊獎勵"

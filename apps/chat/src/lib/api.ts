@@ -304,3 +304,25 @@ export async function getShare(shareId: string): Promise<ChatShare> {
     if (!result.ok) throw new Error(result.error);
     return result;
 }
+
+/** A published skill the composer offers as a `/name` completion. */
+export interface SkillCommand {
+    readonly name: string;
+    readonly description: string;
+    /** What the skill expects after `/name`; absent when it has none. Plain text. */
+    readonly argumentHint?: string;
+}
+
+/** The caller's live skills; only `active` ones load from `/name`. */
+export async function listSkillCommands(): Promise<SkillCommand[]> {
+    const { skills } = await apiFetch<{
+        skills: ReadonlyArray<SkillCommand & { readonly status: string }>;
+    }>('/api/skills');
+    return skills
+        .filter((skill) => skill.status === 'active')
+        .map(({ name, description, argumentHint }) => ({
+            name,
+            description,
+            ...(argumentHint ? { argumentHint } : {}),
+        }));
+}

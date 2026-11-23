@@ -51,11 +51,16 @@ function metadataKind(part: EveToolPart): string {
     }
 }
 
+/** The user's own skills load as `skills__<name>`; show them by their bare name. */
+const USER_SKILL_PREFIX = 'skills__';
+
 /** A skill load renders under one canonical tool name with the skill named in its input. */
 function toolIdentity(part: EveToolPart): { toolName: string; input: unknown } {
     if (part.kind !== 'skill') return { toolName: part.name, input: part.input };
     const input = isRecord(part.input) ? part.input : {};
-    return { toolName: SKILL_TOOL_NAME, input: 'name' in input ? input : { ...input, name: part.name } };
+    const name = typeof input.name === 'string' ? input.name : part.name;
+    const bare = name.startsWith(USER_SKILL_PREFIX) ? name.slice(USER_SKILL_PREFIX.length) : name;
+    return { toolName: SKILL_TOOL_NAME, input: { ...input, name: bare } };
 }
 
 /** The `inputRequest` shape the cards read: approvals are `tool-approval`, keyed by the interaction id. */

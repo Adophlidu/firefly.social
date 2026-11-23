@@ -502,6 +502,9 @@ msgstr "ランキング #{0}"
 msgid "{teamName} 2H Totals"
 msgstr "{teamName} 後半合計"
 
+msgid "Save Skill"
+msgstr "スキルを保存"
+
 msgid "Mute {walletHandle}"
 msgstr "{walletHandle} をミュート"
 
@@ -511,9 +514,6 @@ msgstr "コードを引き換えました。"
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "合計({0})"
-
-msgid "Draft posts in your voice and adapt them to each network's length and format."
-msgstr "あなたの文体で投稿を下書きし、各ネットワークの長さと形式に合わせます。"
 
 msgid "1H Moneyline"
 msgstr "前半マネーライン"
@@ -577,6 +577,9 @@ msgstr "取引のいいね取り消しに失敗しました。"
 msgid "No"
 msgstr "いいえ"
 
+msgid "Write the steps you want Firefly AI to follow, or ask it in a chat to save what you just did as a skill."
+msgstr "Firefly AI に従ってほしい手順を書くか、チャットで今の作業をスキルとして保存するよう頼んでください。"
+
 msgid "People"
 msgstr "人物"
 
@@ -613,6 +616,9 @@ msgstr "🙌 「{0}」で「{choice}」に投票しました"
 
 msgid "Ended"
 msgstr "終了"
+
+msgid "When I ask for a weekly report."
+msgstr "週次レポートを頼んだとき。"
 
 msgid "Profit/Loss"
 msgstr "損益"
@@ -922,6 +928,9 @@ msgstr "トークン使用量を読み込めませんでした。"
 
 msgid "DAOs"
 msgstr "DAO"
+
+msgid "What Firefly AI should do, step by step. Markdown works."
+msgstr "Firefly AI がすべきことを順を追って書いてください。Markdown が使えます。"
 
 msgid "Scheduled"
 msgstr "予約済み"
@@ -1291,6 +1300,9 @@ msgstr "Firefly ウォレットでこの構造化データに署名しますか�
 msgid "Liquidity"
 msgstr "流動性"
 
+msgid "Name"
+msgstr "名前"
+
 msgid "Checking risk"
 msgstr "リスクを確認中"
 
@@ -1423,6 +1435,9 @@ msgstr "読み込みに失敗しました。"
 msgid "Token usage"
 msgstr "トークン使用量"
 
+msgid "Every version of this skill is deleted. This can't be undone."
+msgstr "このスキルのすべてのバージョンが削除されます。元に戻せません。"
+
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
 msgid "{0} muted channels"
 msgstr "{0} のチャンネルをミュートしました"
@@ -1490,6 +1505,9 @@ msgstr "予約投稿は {0} でのみ利用可能です"
 
 msgid "Bought"
 msgstr "購入済み"
+
+msgid "List Skills"
+msgstr "スキル一覧"
 
 msgid "Page not found"
 msgstr "ページが見つかりません"
@@ -2177,6 +2195,9 @@ msgstr "グローバル"
 msgid "Add another post..."
 msgstr "別の投稿を追加..."
 
+msgid "When on, Firefly AI loads this skill whenever a request matches it. When off, it only finds it by searching, or when you type /{name}."
+msgstr "オンにすると、リクエストが一致したときに Firefly AI がこのスキルを読み込みます。オフにすると、検索で見つけたときか、/{name} と入力したときだけ使います。"
+
 msgid "Who are the notable members?"
 msgstr "注目のメンバーは誰ですか？"
 
@@ -2312,6 +2333,9 @@ msgstr "トップトレーダー（ポジション）"
 
 msgid "Interface font"
 msgstr "インターフェースのフォント"
+
+msgid "Save skill"
+msgstr "スキルを保存"
 
 msgid "Preview Site"
 msgstr "サイトをプレビュー"
@@ -2460,9 +2484,6 @@ msgstr "トーナメント"
 
 msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
-
-msgid "from Firefly"
-msgstr "Firefly 提供"
 
 msgid "Cross"
 msgstr "クロス"
@@ -2741,6 +2762,10 @@ msgstr "記事を検索"
 msgid "Log in or sign up for Firefly"
 msgstr "Fireflyにログインまたは登録"
 
+#. placeholder {0}: formatDate(version.createdAt)
+msgid "Saved {0}"
+msgstr "{0} に保存"
+
 msgid "Switch Done!"
 msgstr "切り替え完了！"
 
@@ -2767,9 +2792,6 @@ msgstr "ライブ"
 
 msgid "Redeem a code to add more AI usage."
 msgstr "コードを引き換えて AI の使用量を追加します。"
-
-msgid "Collect the posts from Farcaster, Lens, Bluesky and X that matter to you into one digest."
-msgstr "Farcaster、Lens、Bluesky、X から気になる投稿を 1 つのダイジェストにまとめます。"
 
 msgid "Net assets"
 msgstr "純資産"
@@ -2843,6 +2865,9 @@ msgstr "コレクション"
 
 msgid "Sign to Authorize"
 msgstr "署名して承認"
+
+msgid "Use lowercase letters, digits and hyphens, up to 40 characters."
+msgstr "小文字の英字、数字、ハイフンで 40 文字以内にしてください。"
 
 msgid "Done"
 msgstr "完了"
@@ -2923,9 +2948,6 @@ msgstr "この注文を変更するにはログインしてください"
 
 msgid "Market close"
 msgstr "成行決済"
-
-msgid "Skills are still in the works. Stay tuned."
-msgstr "スキルは現在開発中です。お楽しみに。"
 
 msgid "Failed to add to favorites"
 msgstr "ブックマークに追加できませんでした"
@@ -3360,9 +3382,6 @@ msgstr "オーナーは残高を変更できません"
 msgid "Search predictions"
 msgstr "予測を検索"
 
-msgid "Skills teach Firefly AI how you work. Add them from Discover, or create your own."
-msgstr "スキルは Firefly AI にあなたの仕事の進め方を教えます。「見つける」から追加するか、自分で作成しましょう。"
-
 msgid "Post Restriction"
 msgstr "投稿制限"
 
@@ -3439,6 +3458,9 @@ msgstr "型付きデータに署名"
 
 msgid "Set as primary wallet"
 msgstr "プライマリウォレットに設定"
+
+msgid "Written by you"
+msgstr "自分で作成"
 
 msgid "Self-trade prevention."
 msgstr "自己取引防止。"
@@ -3951,6 +3973,9 @@ msgstr "ライブマーケット URL の取得に失敗しました。後でも�
 msgid "Image"
 msgstr "画像"
 
+msgid "Arguments (optional)"
+msgstr "引数（任意）"
+
 msgid "Failed to delete post."
 msgstr "投稿の削除に失敗しました。"
 
@@ -4101,6 +4126,9 @@ msgstr "建玉について"
 msgid "Days"
 msgstr "日"
 
+msgid "Skill Mode"
+msgstr "スキルのモード"
+
 msgid "TBD"
 msgstr "未定"
 
@@ -4230,6 +4258,10 @@ msgstr "パスワードの変更に失敗しました。"
 msgid "Firefly AI"
 msgstr "Firefly AI"
 
+#. placeholder {0}: version.version
+msgid "Roll back to v{0}"
+msgstr "v{0} に戻す"
+
 msgid "Failed to prepare the share image."
 msgstr "共有画像の準備に失敗しました。"
 
@@ -4326,6 +4358,9 @@ msgstr "注文をキャンセルしました"
 msgid "Show {hiddenCount} more"
 msgstr "さらに{hiddenCount}件を表示"
 
+msgid "Shown after {command} as a hint, such as [token] [days]."
+msgstr "{command} の後にヒントとして表示されます（例: [token] [days]）。"
+
 msgid "Article collected successfully!"
 msgstr "記事のコレクトに成功しました！"
 
@@ -4382,6 +4417,10 @@ msgstr "米ドル (USD)"
 msgid "Couldn’t load this article"
 msgstr "この記事を読み込めませんでした"
 
+#. placeholder {0}: skill.argumentHint
+msgid "Use it with <0>/{name} {0}</0>"
+msgstr "使い方 <0>/{name} {0}</0>"
+
 msgid "Take Profit Market"
 msgstr "テイクプロフィットマーケット"
 
@@ -4401,6 +4440,9 @@ msgstr "{outcome} で決議"
 
 msgid "Select model"
 msgstr "モデルを選択"
+
+msgid "Versions"
+msgstr "バージョン"
 
 msgid "Scroll categories left"
 msgstr "カテゴリを左にスクロール"
@@ -4454,6 +4496,10 @@ msgstr "クラブ"
 #. placeholder {1}: dayjs(scheduleTime).format('hh:mm A')
 msgid "Your post will be sent on {0} at {1} <0>View</0>"
 msgstr "投稿は {0} {1} に送信されます <0>表示</0>"
+
+#. placeholder {0}: version.version
+msgid "Publish v{0}"
+msgstr "v{0} を公開"
 
 msgid "GIF count limit reached"
 msgstr "GIF 数の上限に達しました"
@@ -4695,9 +4741,6 @@ msgstr "最終価格"
 msgid "Collect Post"
 msgstr "投稿をコレクト"
 
-msgid "Read a wallet's balances, recent transfers and PnL before answering questions about it."
-msgstr "ウォレットについて答える前に、残高、最近の送金、損益を読み取ります。"
-
 msgid "No tokens found"
 msgstr "トークンが見つかりません"
 
@@ -4848,6 +4891,9 @@ msgstr "同期可能なログインが検出されました。"
 
 msgid "More sign-in options"
 msgstr "その他のログイン方法"
+
+msgid "Delete skill “{name}”?"
+msgstr "スキル「{name}」を削除しますか？"
 
 msgid "RootData Project"
 msgstr "RootData プロジェクト"
@@ -5221,9 +5267,6 @@ msgstr "損切り"
 msgid "Code redeemed"
 msgstr "コードを引き換えました"
 
-msgid "Add your first skills"
-msgstr "最初のスキルを追加"
-
 msgid "Add"
 msgstr "追加"
 
@@ -5291,6 +5334,9 @@ msgstr "金融犯罪は関与していません。"
 
 msgid "OKX API FAQ"
 msgstr "OKX API よくある質問"
+
+msgid "New skill"
+msgstr "新しいスキル"
 
 msgid "Sign Up"
 msgstr "登録"
@@ -5613,6 +5659,9 @@ msgstr "取引はまだありません"
 msgid "Only people you mention"
 msgstr "メンションした人のみ"
 
+msgid "When to use it"
+msgstr "使うタイミング"
+
 msgid "1M"
 msgstr "1ヶ月"
 
@@ -5730,6 +5779,9 @@ msgstr "Telegram のチャットがここに表示されます。"
 msgid "Added #{0} on {sourceName}"
 msgstr "{sourceName} で #{0} を追加しました"
 
+msgid "Instructions"
+msgstr "指示"
+
 msgid "Failed to switch chain"
 msgstr "チェーンの切り替えに失敗しました"
 
@@ -5741,9 +5793,6 @@ msgstr "Fireflyを見る"
 
 msgid "Muted wallets"
 msgstr "ミュートしたウォレット"
-
-msgid "Summarize the market moves, top movers and news for the tokens you hold."
-msgstr "保有トークンの相場の動き、値動きの大きい銘柄、ニュースをまとめます。"
 
 msgid "Create time:"
 msgstr "作成時刻:"
@@ -5765,6 +5814,9 @@ msgstr "Web3 ネイティブ向けのオールインワンアプリ"
 msgid "collect"
 msgid_plural "collects"
 msgstr[0] "コレクション"
+
+msgid "Delete skill"
+msgstr "スキルを削除"
 
 msgid "All wallets and accounts are muted."
 msgstr "すべてのウォレットとアカウントがミュートされています。"
@@ -6067,6 +6119,9 @@ msgstr "あなたの {0} アカウントが接続されました。"
 msgid "Media error. Attempting recovery..."
 msgstr "メディアエラー。復旧を試みています..."
 
+msgid "Firefly AI reads this to decide when the skill applies."
+msgstr "Firefly AI はこの説明を読んで、スキルを使うタイミングを判断します。"
+
 msgid "Not Found"
 msgstr "見つかりません"
 
@@ -6134,6 +6189,9 @@ msgstr "減少"
 msgid "perps.feed.action.reversed"
 msgstr "反転"
 
+msgid "Install Skill"
+msgstr "スキルをインストール"
+
 msgid "ALL"
 msgstr "すべて"
 
@@ -6177,6 +6235,9 @@ msgstr "切り替えに失敗しました。"
 
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ で選択 · Enter で確定"
+
+msgid "Skills teach Firefly AI how you work. Write one here, or paste a skill link in a chat to install it."
+msgstr "スキルは Firefly AI にあなたのやり方を教えます。ここで作成するか、チャットにスキルのリンクを貼ってインストールしてください。"
 
 msgid "Fee"
 msgstr "手数料"
@@ -6350,6 +6411,9 @@ msgstr "通貨"
 
 msgid "Custom amount is required for this token"
 msgstr "このトークンにはカスタム金額が必要です"
+
+msgid "Publish Skill"
+msgstr "スキルを公開"
 
 msgid "Expired {expiresLabel}"
 msgstr "{expiresLabel}に期限切れ"
@@ -6567,9 +6631,6 @@ msgstr "少額残高のトークンを非表示"
 msgid "Welcome back to Firefly!"
 msgstr "Firefly へようこそ！"
 
-msgid "Check which airdrops your wallets qualify for and what is left to claim."
-msgstr "ウォレットが対象となるエアドロップと、未請求の分を確認します。"
-
 msgid "Scan QR code by Orb app to access your account"
 msgstr "Orb アプリで QR コードをスキャンしてアカウントにアクセス"
 
@@ -6749,6 +6810,9 @@ msgstr "表示名を空にすることはできません"
 msgid "Clear All"
 msgstr "すべてクリア"
 
+msgid "Delete Skill"
+msgstr "スキルを削除"
+
 msgid "Get Following"
 msgstr "フォロー中を取得"
 
@@ -6770,6 +6834,9 @@ msgstr "おめでとうございます！"
 msgid "Post added to your Bookmarks"
 msgstr "投稿がブックマークに追加されました"
 
+msgid "Skill Files"
+msgstr "スキルのファイル"
+
 msgid "Most Kills"
 msgstr "キル最多"
 
@@ -6784,9 +6851,6 @@ msgstr "すべての条件をクリア"
 
 msgid "please <0>change</0> to another wallet."
 msgstr "別のウォレットに<0>切り替え</0>てください。"
-
-msgid "Discover skills"
-msgstr "スキルを見つける"
 
 msgid "What do funding and open interest say?"
 msgstr "資金調達率と建玉から何が読み取れますか？"
@@ -7632,6 +7696,9 @@ msgstr "サポートされていないチェーン"
 msgid "Redeem"
 msgstr "引き換える"
 
+msgid "Your skills"
+msgstr "あなたのスキル"
+
 msgid "View key"
 msgstr "キーを表示"
 
@@ -8179,12 +8246,6 @@ msgstr "チャンネルを検索"
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "この操作は元に戻せず、下書きが失われます。"
 
-msgid "From Firefly"
-msgstr "Firefly 提供"
-
-msgid "Research a token across on-chain data, holders, social mentions and audits."
-msgstr "オンチェーンデータ、保有者、SNS での言及、監査からトークンを調査します。"
-
 msgid "Margin added."
 msgstr "証拠金を追加しました。"
 
@@ -8206,6 +8267,9 @@ msgstr "クリア"
 msgid "Confirm to disconnect this wallet from Firefly?"
 msgstr "このウォレットを Firefly から切断しますか？"
 
+msgid "You can call it in a chat with {command}."
+msgstr "チャットで {command} と入力すると呼び出せます。"
+
 msgid "Message"
 msgstr "メッセージ"
 
@@ -8223,6 +8287,9 @@ msgstr "ワールドカップ"
 
 msgid "Text"
 msgstr "テキスト"
+
+msgid "Add your first skill"
+msgstr "最初のスキルを追加"
 
 msgid "Reauthorize connected account"
 msgstr "接続済みアカウントを再認証"
@@ -8279,6 +8346,9 @@ msgstr "{files} 件のファイルを編集中"
 
 msgid "Display"
 msgstr "表示"
+
+msgid "name"
+msgstr "名前"
 
 msgid "Sell"
 msgstr "売却"
@@ -8406,6 +8476,9 @@ msgstr "キーワードまたはリンクで <0>投稿</0>、<1>ユーザー</1>
 
 msgid "Opening {count} site previews"
 msgstr "サイトプレビューを {count} 件開いています"
+
+msgid "Read Skill"
+msgstr "スキルを読み取り"
 
 msgid "Sorry, we are not able to find a wallet for {displayName}."
 msgstr "{displayName} のウォレットが見つかりませんでした。"
@@ -8643,8 +8716,15 @@ msgstr "スプレッド"
 msgid "What has this wallet been doing on-chain lately?"
 msgstr "このウォレットの最近のオンチェーン活動は？"
 
+msgid "Use automatically"
+msgstr "自動で使う"
+
 msgid "Hours"
 msgstr "時間"
+
+#. placeholder {0}: entry.version
+msgid "v{0}"
+msgstr "v{0}"
 
 msgid "Choose or set the handles for cross at."
 msgstr "クロス @ に使用するハンドルを選択または設定"
@@ -8707,6 +8787,9 @@ msgstr "共有"
 
 msgid "New order price"
 msgstr "新しい注文価格"
+
+msgid "Installed from <0>{source}</0>"
+msgstr "インストール元 <0>{source}</0>"
 
 msgid "Fake KYC found."
 msgstr "偽の KYC が検出されました。"
