@@ -1,9 +1,22 @@
 import urlcat from 'urlcat';
 
-import { FireflyProfileTab } from '#/constants/fireflyProfile.js';
+import { FireflyAssetsFilter, FireflyProfileTab, FireflyTradesFilter } from '#/constants/fireflyProfile.js';
 
-/** `/profile/firefly/:uid[/:tab]`; Portfolio is the bare URL. */
-export function getFireflyProfileUrl(uid: string, tab?: FireflyProfileTab) {
+const DEFAULT_FILTERS: ReadonlyArray<FireflyAssetsFilter | FireflyTradesFilter> = [
+    FireflyAssetsFilter.Crypto,
+    FireflyTradesFilter.Tokens,
+];
+
+/**
+ * `/profile/firefly/:uid[/:tab[/:filter]]`. Portfolio is the bare URL; the default sub-tab of Assets
+ * (crypto) and Trades (tokens) is the bare tab URL.
+ */
+export function getFireflyProfileUrl(
+    uid: string,
+    tab?: FireflyProfileTab,
+    filter?: FireflyAssetsFilter | FireflyTradesFilter,
+) {
     if (!tab || tab === FireflyProfileTab.Portfolio) return urlcat('/profile/firefly/:uid', { uid });
-    return urlcat('/profile/firefly/:uid/:tab', { uid, tab });
+    if (!filter || DEFAULT_FILTERS.includes(filter)) return urlcat('/profile/firefly/:uid/:tab', { uid, tab });
+    return urlcat('/profile/firefly/:uid/:tab/:filter', { uid, tab, filter });
 }

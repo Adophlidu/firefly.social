@@ -5,15 +5,15 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
-import { memo, Suspense, useState } from 'react';
+import { memo, Suspense } from 'react';
 
 import { FireflyPillTabs } from '#/components/FireflyProfile/FireflyPillTabs.js';
+import { useFireflyProfileFilter } from '#/components/FireflyProfile/hooks/useFireflyProfileFilter.js';
 import { ProfilePredictionTimeline } from '#/components/Prediction/ProfilePredictionTimeline.js';
 import { ChainFilter } from '#/components/Swap/ChainFilter.js';
 import { ProfileTransactions } from '#/components/Transactions/ProfileTransactions.js';
+import { FireflyProfileTab, FireflyTradesFilter } from '#/constants/fireflyProfile.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
-
-type TradesFilter = 'tokens' | 'predictions' | 'perps';
 
 const SWAP_SOURCES: Array<Source.Swap | Source.Perps> = [Source.Swap];
 const PERPS_SOURCES: Array<Source.Swap | Source.Perps> = [Source.Perps];
@@ -38,13 +38,13 @@ function PerpsTrades() {
     return <ProfileTransactions address={evmAddress} sources={PERPS_SOURCES} fallbackSize="md" />;
 }
 
-function TradesContent({ filter }: { filter: TradesFilter }) {
+function TradesContent({ filter }: { filter: FireflyTradesFilter }) {
     switch (filter) {
-        case 'tokens':
+        case FireflyTradesFilter.Tokens:
             return <TokenTrades />;
-        case 'predictions':
+        case FireflyTradesFilter.Predictions:
             return <PredictionTrades />;
-        case 'perps':
+        case FireflyTradesFilter.Perps:
             return <PerpsTrades />;
         default:
             safeUnreachable(filter);
@@ -52,22 +52,26 @@ function TradesContent({ filter }: { filter: TradesFilter }) {
     }
 }
 
-export const FireflyTrades = memo(function FireflyTrades() {
-    const [filter, setFilter] = useState<TradesFilter>('tokens');
+export const FireflyTrades = memo(function FireflyTrades({ filter: routeFilter }: { filter: FireflyTradesFilter }) {
+    const [filter, setFilter] = useFireflyProfileFilter(FireflyProfileTab.Trades, routeFilter);
     const { evmAddress } = useFireflyProfile();
     return (
         <>
-            <FireflyPillTabs<TradesFilter>
+            <FireflyPillTabs<FireflyTradesFilter>
                 value={filter}
                 onChange={setFilter}
                 options={[
-                    { value: 'tokens', label: <Trans>Tokens</Trans> },
-                    { value: 'predictions', label: <Trans>Predictions</Trans> },
-                    { value: 'perps', label: <Trans>Perps</Trans> },
+                    { value: FireflyTradesFilter.Tokens, label: <Trans>Tokens</Trans> },
+                    { value: FireflyTradesFilter.Predictions, label: <Trans>Predictions</Trans> },
+                    { value: FireflyTradesFilter.Perps, label: <Trans>Perps</Trans> },
                 ]}
                 // Token swaps are listed from the EVM wallet, so the chain filter only applies there; the
                 // sub-tabs replace the wallet profile's Token / Hyperliquid type filter.
-                actions={filter === 'tokens' && evmAddress ? <ChainFilter networkType={NetworkType.Ethereum} /> : null}
+                actions={
+                    filter === FireflyTradesFilter.Tokens && evmAddress ? (
+                        <ChainFilter networkType={NetworkType.Ethereum} />
+                    ) : null
+                }
             />
             {/* Every sub-tab list suspends on a new query key (sub-tab or chain filter change); without a
                 boundary here the suspension reaches the route's loading.tsx and blanks the whole profile. */}

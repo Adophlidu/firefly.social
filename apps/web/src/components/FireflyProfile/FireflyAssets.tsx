@@ -1,29 +1,36 @@
 'use client';
 
-import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
-import { memo, useState } from 'react';
+import { memo, type ReactNode } from 'react';
 
 import { FireflyPerpsPositions } from '#/components/FireflyProfile/FireflyPerps.js';
 import { FireflyPillTabs } from '#/components/FireflyProfile/FireflyPillTabs.js';
 import { FireflyPredictions } from '#/components/FireflyProfile/FireflyPredictions.js';
 import { FireflyTokenList } from '#/components/FireflyProfile/FireflyTokenList.js';
+import { useFireflyProfileFilter } from '#/components/FireflyProfile/hooks/useFireflyProfileFilter.js';
+import { FIREFLY_ASSETS_FILTERS, FireflyAssetsFilter, FireflyProfileTab } from '#/constants/fireflyProfile.js';
 
-type AssetsFilter = 'crypto' | 'stocks' | 'predictions' | 'perps' | 'collections';
+const FILTER_LABELS: Record<FireflyAssetsFilter, ReactNode> = {
+    [FireflyAssetsFilter.Crypto]: <Trans>Crypto</Trans>,
+    [FireflyAssetsFilter.Stocks]: <Trans>Stocks</Trans>,
+    [FireflyAssetsFilter.Predictions]: <Trans>Predictions</Trans>,
+    [FireflyAssetsFilter.Perps]: <Trans>Perps</Trans>,
+    [FireflyAssetsFilter.Collections]: <Trans>Collections</Trans>,
+};
 
-function AssetsContent({ filter }: { filter: AssetsFilter }) {
+function AssetsContent({ filter }: { filter: FireflyAssetsFilter }) {
     switch (filter) {
-        case 'crypto':
+        case FireflyAssetsFilter.Crypto:
             return <FireflyTokenList stocks={false} />;
-        case 'stocks':
+        case FireflyAssetsFilter.Stocks:
             return <FireflyTokenList stocks />;
-        case 'predictions':
+        case FireflyAssetsFilter.Predictions:
             return <FireflyPredictions />;
-        case 'perps':
+        case FireflyAssetsFilter.Perps:
             return <FireflyPerpsPositions />;
-        case 'collections':
+        case FireflyAssetsFilter.Collections:
             // Renaiss card holdings have no endpoint yet (FW-8362: placeholder).
             return <NoResultsFallback size="md" message={<Trans>Coming soon</Trans>} />;
         default:
@@ -32,21 +39,14 @@ function AssetsContent({ filter }: { filter: AssetsFilter }) {
     }
 }
 
-export const FireflyAssets = memo(function FireflyAssets() {
-    const [filter, setFilter] = useState<AssetsFilter>('crypto');
+export const FireflyAssets = memo(function FireflyAssets({ filter: routeFilter }: { filter: FireflyAssetsFilter }) {
+    const [filter, setFilter] = useFireflyProfileFilter(FireflyProfileTab.Assets, routeFilter);
     return (
         <>
-            <FireflyPillTabs<AssetsFilter>
+            <FireflyPillTabs<FireflyAssetsFilter>
                 value={filter}
                 onChange={setFilter}
-                options={[
-                    { value: 'crypto', label: <Trans>Crypto</Trans> },
-                    { value: 'stocks', label: <Trans>Stocks</Trans> },
-                    { value: 'predictions', label: <Trans>Predictions</Trans> },
-                    { value: 'perps', label: <Trans>Perps</Trans> },
-                    // Collections has no data yet (FW-8362), so it stays out of production.
-                    ...(IS_PRODUCTION ? [] : [{ value: 'collections' as const, label: <Trans>Collections</Trans> }]),
-                ]}
+                options={FIREFLY_ASSETS_FILTERS.map((value) => ({ value, label: FILTER_LABELS[value] }))}
             />
             <AssetsContent filter={filter} />
         </>
