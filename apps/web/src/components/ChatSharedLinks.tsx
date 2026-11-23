@@ -8,14 +8,12 @@ import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuActionItem } from '@dimensiondev/ui/MenuActionItem';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
-import { MenuButton as HeadlessMenuButton } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import { memo } from 'react';
@@ -36,7 +34,11 @@ const ShareLinkActions = memo(function ShareLinkActions({ url, onRevoke }: { url
     return (
         <MoreActionMenu
             className="shrink-0"
-            menuButton={<HeadlessMenuButton as={IconButton} icon={MoreIcon} label={t`More`} className="text-second" />}
+            tooltip={t`More`}
+            button={<MoreIcon width={20} height={20} className="text-second" />}
+            buttonProps={{
+                className: 'flex size-8 items-center justify-center rounded-lg hover:bg-lightBg data-[open]:bg-lightBg',
+            }}
         >
             <MenuGroup className="mt-1 min-w-44">
                 <MenuActionItem icon={<CopyIcon width={18} height={18} />} onSelect={() => copy(url)}>
