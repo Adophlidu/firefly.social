@@ -1,9 +1,8 @@
 'use client';
 
+import { getPaginationPages } from '@dimensiondev/campaign/helpers/getPaginationPages';
 import { cn } from '@dimensiondev/utils/cn';
 import { useTranslations } from 'next-intl';
-
-import { getPaginationPages } from '#/helpers/getPaginationPages.js';
 
 interface PaginationProps {
     page: number;

@@ -16,7 +16,7 @@ Firefly is a multi-chain Web3 social platform for Farcaster, Bluesky, Lens and E
 | `apps/lol-worlds-2026` | LoL Worlds 2026 prediction-campaign microsite, embedded via `/event/lol-worlds`                                       | `apps/lol-worlds-2026/AGENTS.md` |
 | `apps/cs2-major-2026`  | CS2 Major Singapore 2026 prediction-campaign microsite, embedded via `/event/cs2`                                     | `apps/cs2-major-2026/AGENTS.md`  |
 | `apps/about`           | Static marketing site at `/about`: Next.js + Panda CSS                                                                | `apps/about/AGENTS.md`           |
-| `packages/*`           | 27 `@dimensiondev/*` packages in an ESLint-enforced layer hierarchy                                                   | `packages/AGENTS.md`             |
+| `packages/*`           | 28 `@dimensiondev/*` packages in an ESLint-enforced layer hierarchy                                                   | `packages/AGENTS.md`             |
 | `workers/*`            | 20 Cloudflare Workers (bsky, farcaster, lens, x, ens, link-preview, og, ...) plus the `shared` and `client` libraries | `workers/AGENTS.md`              |
 | `e2e/`                 | Playwright: hermetic CI suite plus a CDP-attached local suite                                                         | `e2e/AGENTS.md`                  |
 

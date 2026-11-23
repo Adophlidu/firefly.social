@@ -12,7 +12,7 @@ import { MyRewardsDialog } from '#/components/Cs2/MyRewardsDialog.js';
 import { RoadTitle } from '#/components/Cs2/RoadTitle.js';
 import { Rules } from '#/components/Cs2/Rules.js';
 import { ArrowLeftIcon, TopBar } from '#/components/Cs2/TopBar.js';
-import { useAccountProfile } from '#/hooks/useAccountProfile.js';
+import { useAccountProfile } from '#/hooks/campaignHooks.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
 
 /**

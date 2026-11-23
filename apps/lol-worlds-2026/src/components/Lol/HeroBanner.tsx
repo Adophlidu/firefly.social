@@ -1,12 +1,12 @@
 'use client';
 
+import { useCountdown } from '@dimensiondev/campaign/time/useCountdown';
 import { useTranslations } from 'next-intl';
 import { memo } from 'react';
 
+import { useLogin, useLoginState } from '#/hooks/campaignHooks.js';
 import { useContestProfile } from '#/hooks/useContestProfile.js';
-import { useCountdown } from '#/hooks/useCountdown.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
-import { useLogin, useLoginState } from '#/hooks/useLogin.js';
 import { captureJoinClick } from '#/providers/telemetry/captureLolEvent.js';
 
 function pad(value: number) {

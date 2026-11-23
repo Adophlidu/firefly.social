@@ -10,7 +10,7 @@
  */
 
 import { LEADERBOARD_PAGE_SIZE } from '#/constants/lolConfig.js';
-import { requestFireflyApi } from '#/helpers/fireflyApi.js';
+import { requestFireflyApi } from '#/configs/campaign.js';
 import type {
     ContestProfile,
     ContestStatus,

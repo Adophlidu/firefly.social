@@ -1,6 +1,7 @@
+import { reportSwallowedError } from '@dimensiondev/campaign/observability/reportError';
+
+import { requestFireflyApi } from '#/configs/campaign.js';
 import { LOL_ACTIVITY_NAME } from '#/constants/lolConfig.js';
-import { requestFireflyApi } from '#/helpers/fireflyApi.js';
-import { reportSwallowedError } from '#/helpers/reportError.js';
 import type { LolActivityStatus } from '#/services/activity/types.js';
 
 /**

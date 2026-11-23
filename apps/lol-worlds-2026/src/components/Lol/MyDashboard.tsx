@@ -1,5 +1,6 @@
 'use client';
 
+import { useNativeApp } from '@dimensiondev/campaign/bridge/useNativeApp';
 import { cn } from '@dimensiondev/utils/cn';
 import { useTranslations } from 'next-intl';
 import { memo, type ReactNode } from 'react';
@@ -11,11 +12,9 @@ import { formatAmount, formatSignedUsd } from '#/helpers/formatAmount.js';
 import { openLolCategory } from '#/helpers/openLolCategory.js';
 import { openMyPositions } from '#/helpers/openMyPositions.js';
 import { shortenAddress } from '#/helpers/shortenAddress.js';
-import { useAccountProfile } from '#/hooks/useAccountProfile.js';
+import { useAccountProfile, useLoginState } from '#/hooks/campaignHooks.js';
 import { useContestProfile } from '#/hooks/useContestProfile.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
-import { useLoginState } from '#/hooks/useLogin.js';
-import { useNativeApp } from '#/hooks/useNativeApp.js';
 import { captureClimbClick, captureRedirectClick } from '#/providers/telemetry/captureLolEvent.js';
 
 function KpiCard({ children, className = '' }: { children: ReactNode; className?: string }) {

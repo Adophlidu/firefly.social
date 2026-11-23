@@ -6,9 +6,9 @@ import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 
 import { openShareCompose } from '#/helpers/share.js';
+import { useLogin, useLoginState } from '#/hooks/campaignHooks.js';
 import { useJoinActivity } from '#/hooks/useCampaign.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
-import { useLogin, useLoginState } from '#/hooks/useLogin.js';
 import { captureJoinClick, captureShareClick } from '#/providers/telemetry/captureCs2Event.js';
 
 type Variant = 'comingSoon' | 'joinNow' | 'share' | 'ended';

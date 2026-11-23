@@ -1,5 +1,7 @@
 'use client';
 
+import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
+import { requestNativeBridge } from '@dimensiondev/campaign/bridge/requestNativeBridge';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 import { useTranslations } from 'next-intl';
@@ -7,8 +9,6 @@ import { memo } from 'react';
 import { toast } from 'sonner';
 
 import { LOL_EVENT_ACTIVITY_URL } from '#/constants/lolConfig.js';
-import { isEmbedded } from '#/helpers/isEmbedded.js';
-import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
 
 function ArrowLeftIcon() {
     return (

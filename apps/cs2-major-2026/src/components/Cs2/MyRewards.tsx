@@ -1,5 +1,6 @@
 'use client';
 
+import { useNativeApp } from '@dimensiondev/campaign/bridge/useNativeApp';
 import { cn } from '@dimensiondev/utils/cn';
 import { useLocale, useTranslations } from 'next-intl';
 import { memo } from 'react';
@@ -9,7 +10,6 @@ import { toast } from 'sonner';
 import ArrowRightIcon from '#/assets/arrow-right.svg';
 import { openRewardHistory } from '#/helpers/navigation.js';
 import { useMyRewards } from '#/hooks/useCampaign.js';
-import { useNativeApp } from '#/hooks/useNativeApp.js';
 
 function formatTotal(value: number) {
     return `$${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

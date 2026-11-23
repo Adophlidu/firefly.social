@@ -2,8 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query';
 
-import { ACCOUNT_QUERY_KEY } from '#/hooks/useAccountQuerySync.js';
-import { useLoginState } from '#/hooks/useLogin.js';
+import { ACCOUNT_QUERY_KEY } from '#/configs/campaign.js';
+import { useLoginState } from '#/hooks/campaignHooks.js';
 import { fetchContestMe, fetchLeaderboardSelf } from '#/services/points/index.js';
 
 export const CONTEST_PROFILE_QUERY_KEY = [...ACCOUNT_QUERY_KEY, 'contest-me'];

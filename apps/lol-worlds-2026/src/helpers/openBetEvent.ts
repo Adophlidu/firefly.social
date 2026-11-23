@@ -1,7 +1,7 @@
+import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 
-import { isEmbedded } from '#/helpers/isEmbedded.js';
 import { getPolymarketEventDetailUrl, openPolymarketEventDetail } from '#/helpers/openPolymarketEvent.js';
 
 export interface BetEventQuery {

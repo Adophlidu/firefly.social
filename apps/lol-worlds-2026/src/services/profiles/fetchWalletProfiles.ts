@@ -4,8 +4,8 @@
  * unauthenticated). The leaderboard only exposes Polymarket trading
  * addresses; this resolves them to the owner's social identity.
  */
-import { requestFireflyApi } from '#/helpers/fireflyApi.js';
-import { reportSwallowedError } from '#/helpers/reportError.js';
+import { requestFireflyApi } from '#/configs/campaign.js';
+import { reportSwallowedError } from '@dimensiondev/campaign/observability/reportError';
 
 export interface WalletProfile {
     displayName: string | null;

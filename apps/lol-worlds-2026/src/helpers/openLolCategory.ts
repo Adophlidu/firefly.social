@@ -1,10 +1,10 @@
+import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
+import { requestNativeBridge } from '@dimensiondev/campaign/bridge/requestNativeBridge';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 
-import { getFireflyWebOrigin } from '#/constants/fireflyApiUrl.js';
+import { getFireflyWebOrigin } from '#/configs/campaign.js';
 import { LOL_CATEGORY_PATH } from '#/constants/lolConfig.js';
-import { isEmbedded } from '#/helpers/isEmbedded.js';
-import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
 
 /**
  * Opens the League of Legends prediction category (Climb / Keep climbing):

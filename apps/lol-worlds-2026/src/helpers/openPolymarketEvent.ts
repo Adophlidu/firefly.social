@@ -1,8 +1,7 @@
+import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
+import { requestNativeBridge } from '@dimensiondev/campaign/bridge/requestNativeBridge';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
-
-import { isEmbedded } from '#/helpers/isEmbedded.js';
-import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
 
 const FIREFLY_ORIGIN = 'https://firefly.social';
 

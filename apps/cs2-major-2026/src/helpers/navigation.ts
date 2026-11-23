@@ -1,10 +1,10 @@
+import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
+import { requestNativeBridge } from '@dimensiondev/campaign/bridge/requestNativeBridge';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 
+import { getFireflyWebOrigin } from '#/configs/campaign.js';
 import { CS2_CATEGORY_PATH, CS2_NATIVE_CATEGORY_URL } from '#/constants/cs2Config.js';
-import { getFireflyWebOrigin } from '#/constants/fireflyApiUrl.js';
-import { isEmbedded } from '#/helpers/isEmbedded.js';
-import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
 
 /**
  * View Games opens the CS2 prediction sub-category:

@@ -5,7 +5,7 @@
  */
 
 import { CS2_ACTIVITY_NAME } from '#/constants/cs2Config.js';
-import { requestFireflyApi } from '#/helpers/fireflyApi.js';
+import { requestFireflyApi } from '#/configs/campaign.js';
 
 interface RewardItemDto {
     /** `daily_reward` | `rank_reward` */

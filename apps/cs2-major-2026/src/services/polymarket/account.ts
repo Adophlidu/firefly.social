@@ -1,4 +1,4 @@
-import { requestFireflyApi } from '#/helpers/fireflyApi.js';
+import { requestFireflyApi } from '#/configs/campaign.js';
 import type { PolymarketAccount } from '#/services/polymarket/types.js';
 
 function assertProxyAddress(data: PolymarketAccount): PolymarketAccount {

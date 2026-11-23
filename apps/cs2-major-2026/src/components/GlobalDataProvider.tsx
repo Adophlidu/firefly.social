@@ -1,15 +1,16 @@
 'use client';
 
+import { useNow } from '@dimensiondev/campaign/time/useNow';
 import { useQuery } from '@tanstack/react-query';
 import type { PropsWithChildren } from 'react';
 import { useMemo } from 'react';
 
+import { ACCOUNT_QUERY_KEY } from '#/configs/campaign.js';
 import { CS2_FALLBACK_ACTIVITY_STATUS } from '#/constants/cs2Config.js';
 import { GlobalDataContext } from '#/contexts/GlobalDataContext.js';
-import { ACCOUNT_QUERY_KEY, useAccountQuerySync } from '#/hooks/useAccountQuerySync.js';
+import { useAccountQuerySync, useLoginState } from '#/hooks/campaignHooks.js';
 import { CS2_STATE_QUERY_KEY } from '#/hooks/useCampaign.js';
-import { useLoginState } from '#/hooks/useLogin.js';
-import { useNow } from '#/hooks/useNow.js';
+import { resetTelemetryAccountId } from '#/providers/telemetry/captureCs2Event.js';
 import { fetchCs2State, resolveActivityStatus } from '#/services/cs2Major/index.js';
 import { fetchPolymarketAccount } from '#/services/polymarket/index.js';
 
@@ -21,7 +22,7 @@ import { fetchPolymarketAccount } from '#/services/polymarket/index.js';
 export function GlobalDataProvider({ children }: PropsWithChildren) {
     const loginState = useLoginState();
     const token = loginState.data;
-    useAccountQuerySync(token);
+    useAccountQuerySync(token, resetTelemetryAccountId);
 
     const stateQuery = useQuery({
         queryKey: [...CS2_STATE_QUERY_KEY, token ?? null],

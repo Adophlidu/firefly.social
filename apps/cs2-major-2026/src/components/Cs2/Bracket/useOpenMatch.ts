@@ -1,11 +1,11 @@
 'use client';
 
+import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
+import { delay } from '@dimensiondev/utils/delay';
 import { useTranslations } from 'next-intl';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
 
-import { delay } from '#/helpers/delay.js';
-import { isEmbedded } from '#/helpers/isEmbedded.js';
 import { openPolymarketEventDetail } from '#/helpers/openPolymarketEvent.js';
 import { capturePolymarketEventOpenSuccess } from '#/providers/telemetry/captureCs2Event.js';
 

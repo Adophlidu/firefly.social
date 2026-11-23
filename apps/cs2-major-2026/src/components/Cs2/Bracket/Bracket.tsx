@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@dimensiondev/utils/cn';
+import { delay } from '@dimensiondev/utils/delay';
 import { useTranslations } from 'next-intl';
 import { memo, useState } from 'react';
 
@@ -8,7 +9,6 @@ import { PlayoffsView } from '#/components/Cs2/Bracket/PlayoffsView.js';
 import { SwissStageView } from '#/components/Cs2/Bracket/SwissStageView.js';
 import { SectionTitle } from '#/components/Cs2/SectionTitle.js';
 import { BRACKET_STAGES, type BracketStageId, resolveDefaultStage } from '#/constants/cs2Config.js';
-import { delay } from '#/helpers/delay.js';
 import { openCs2Games } from '#/helpers/navigation.js';
 import { useBracket } from '#/hooks/useCampaign.js';
 import { captureRedirectClick } from '#/providers/telemetry/captureCs2Event.js';

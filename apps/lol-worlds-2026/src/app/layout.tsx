@@ -1,5 +1,9 @@
 import '#/app/globals.css';
 
+import { Eruda } from '@dimensiondev/campaign/components/Eruda';
+import { Toaster } from '@dimensiondev/campaign/components/Toaster';
+import { LanguageSync } from '@dimensiondev/campaign/i18n/LanguageSync';
+import { localeToHtmlLang, localeToOgLocale, resolveLocaleFromCookie } from '@dimensiondev/campaign/i18n/locale';
 import { VERCEL_ENV } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/lol-worlds-2026';
 import { cn } from '@dimensiondev/utils/cn';
@@ -10,12 +14,7 @@ import { cookies, headers } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 
-import { Eruda } from '#/components/Eruda.js';
-import { GlobalDataProvider } from '#/components/GlobalDataProvider.js';
-import { LanguageSync } from '#/components/LanguageSync.js';
-import { QueryClientProviders } from '#/components/QueryClientProviders.js';
-import { Toaster } from '#/components/Toaster.js';
-import { localeToHtmlLang, localeToOgLocale, resolveActivityLocaleFromCookie } from '#/i18n/locale.js';
+import { Providers } from '#/components/Providers.js';
 import { lolFontClassName } from '#/lib/fonts.js';
 
 // Telemetry is on by default in every environment; set NEXT_PUBLIC_TELEMETRY=disabled
@@ -28,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata');
     const cookieStore = await cookies();
     const headersList = await headers();
-    const locale = resolveActivityLocaleFromCookie(
+    const locale = resolveLocaleFromCookie(
         cookieStore.get('locale')?.value,
         headersList.get('Accept-Language') ?? undefined,
     );
@@ -70,7 +69,7 @@ export default async function RootLayout({
     const messages = await getMessages();
     const cookieStore = await cookies();
     const headersList = await headers();
-    const locale = resolveActivityLocaleFromCookie(
+    const locale = resolveLocaleFromCookie(
         cookieStore.get('locale')?.value,
         headersList.get('Accept-Language') ?? undefined,
     );
@@ -85,9 +84,7 @@ export default async function RootLayout({
                 <NextIntlClientProvider locale={locale} messages={messages}>
                     <>
                         <Toaster />
-                        <QueryClientProviders>
-                            <GlobalDataProvider>{children}</GlobalDataProvider>
-                        </QueryClientProviders>
+                        <Providers>{children}</Providers>
                     </>
                 </NextIntlClientProvider>
             </body>

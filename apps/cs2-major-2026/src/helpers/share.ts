@@ -1,3 +1,4 @@
+import { requestNativeBridge } from '@dimensiondev/campaign/bridge/requestNativeBridge';
 import {
     FIREFLY_BSKY_PROFILE,
     FIREFLY_FARCASTER_PROFILE,
@@ -7,10 +8,9 @@ import {
 } from '@dimensiondev/constants/mentions';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { type Mention, type MentionProfile, nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
+import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 
 import { CS2_EVENT_ACTIVITY_URL } from '#/constants/cs2Config.js';
-import { getMobileDevice } from '#/helpers/getMobileDevice.js';
-import { requestNativeBridge } from '#/helpers/requestNativeBridge.js';
 
 const FIREFLY_MENTION_CONTENT = '@Firefly';
 

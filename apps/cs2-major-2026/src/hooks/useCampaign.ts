@@ -2,10 +2,10 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { ACCOUNT_QUERY_KEY } from '#/configs/campaign.js';
 import { LEADERBOARD_PAGE_SIZE } from '#/constants/cs2Config.js';
-import { ACCOUNT_QUERY_KEY } from '#/hooks/useAccountQuerySync.js';
+import { useLoginState } from '#/hooks/campaignHooks.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
-import { useLoginState } from '#/hooks/useLogin.js';
 import type { BracketData } from '#/services/bracket/types.js';
 import { fetchLeaderboardPage, joinCs2Major } from '#/services/cs2Major/index.js';
 import { ensurePolymarketProxyAddress, fetchRewards } from '#/services/polymarket/index.js';

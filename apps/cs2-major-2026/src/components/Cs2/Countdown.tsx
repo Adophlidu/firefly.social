@@ -1,10 +1,9 @@
 'use client';
 
+import { useCountdown } from '@dimensiondev/campaign/time/useCountdown';
 import { cn } from '@dimensiondev/utils/cn';
 import { useTranslations } from 'next-intl';
 import { memo } from 'react';
-
-import { useCountdown } from '#/hooks/useCountdown.js';
 
 interface CountdownProps {
     target: string | null;

@@ -1,5 +1,6 @@
 'use client';
 
+import { useNativeApp } from '@dimensiondev/campaign/bridge/useNativeApp';
 import { useTranslations } from 'next-intl';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
@@ -8,11 +9,10 @@ import { formatAmount } from '#/helpers/formatAmount.js';
 import { openBetEventPage } from '#/helpers/openBetEvent.js';
 import { openLolCategory } from '#/helpers/openLolCategory.js';
 import { openPolymarketEventDetail } from '#/helpers/openPolymarketEvent.js';
+import { useLogin, useLoginState } from '#/hooks/campaignHooks.js';
 import { useContestProfile } from '#/hooks/useContestProfile.js';
 import { useLiveMatchPrices } from '#/hooks/useLiveMatchPrices.js';
-import { useLogin, useLoginState } from '#/hooks/useLogin.js';
 import { useLolMatches } from '#/hooks/useLolMatches.js';
-import { useNativeApp } from '#/hooks/useNativeApp.js';
 import {
     captureBetClick,
     captureMarketViewClick,

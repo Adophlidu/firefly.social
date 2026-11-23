@@ -1,5 +1,6 @@
 'use client';
 
+import { useNativeApp } from '@dimensiondev/campaign/bridge/useNativeApp';
 import { cn } from '@dimensiondev/utils/cn';
 import { useTranslations } from 'next-intl';
 import { memo, useState } from 'react';
@@ -12,12 +13,11 @@ import { formatAmount, formatSignedUsd } from '#/helpers/formatAmount.js';
 import { openLolCategory } from '#/helpers/openLolCategory.js';
 import { openPolymarketProfileDetail } from '#/helpers/openPolymarketEvent.js';
 import { shortenAddress } from '#/helpers/shortenAddress.js';
-import { useAccountProfile } from '#/hooks/useAccountProfile.js';
+import { useAccountProfile } from '#/hooks/campaignHooks.js';
 import { useContestProfile } from '#/hooks/useContestProfile.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
 import { useLeaderboardPage } from '#/hooks/useLeaderboard.js';
 import { useLeaderboardProfiles } from '#/hooks/useLeaderboardProfiles.js';
-import { useNativeApp } from '#/hooks/useNativeApp.js';
 import { captureClimbClick, captureProfileClick } from '#/providers/telemetry/captureLolEvent.js';
 import type { LeaderboardEntry } from '#/services/points/types.js';
 

@@ -6,8 +6,8 @@
  * (FW-8311). Gamma events carry prop markets too; the moneyline market
  * provides team names, prices, colors and clob token ids.
  */
-import { requestFireflyApi } from '#/helpers/fireflyApi.js';
-import { reportSwallowedError } from '#/helpers/reportError.js';
+import { requestFireflyApi } from '#/configs/campaign.js';
+import { reportSwallowedError } from '@dimensiondev/campaign/observability/reportError';
 import type { LolMatch, LolMatchBucket } from '#/services/markets/types.js';
 
 /** Polymarket tag for the LoL Worlds 2026 campaign. */
