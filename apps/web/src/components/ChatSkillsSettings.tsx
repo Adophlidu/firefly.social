@@ -161,9 +161,10 @@ const SkillForm = memo(function SkillForm({
 
 function SkillRow({ skill, onOpen }: { skill: ChatSkill; onOpen: () => void }) {
     const { i18n } = useLingui();
-    const date = new Intl.DateTimeFormat(i18n.locale, { month: 'short', day: 'numeric' }).format(
-        new Date(skill.updatedAt),
-    );
+    const updatedAt = Date.parse(skill.updatedAt);
+    const date = Number.isFinite(updatedAt)
+        ? new Intl.DateTimeFormat(i18n.locale, { month: 'short', day: 'numeric' }).format(updatedAt)
+        : null;
     const source = skillInstallSource(skill);
 
     return (
@@ -185,7 +186,7 @@ function SkillRow({ skill, onOpen }: { skill: ChatSkill; onOpen: () => void }) {
                         {source ? <Trans>Installed</Trans> : <Trans>Written by you</Trans>} · {skill.description}
                     </span>
                 </div>
-                <span className="hidden shrink-0 text-sm text-second sm:block">{date}</span>
+                {date ? <span className="hidden shrink-0 text-sm text-second sm:block">{date}</span> : null}
                 <ChevronRightIcon width={18} height={18} className="shrink-0 text-second" aria-hidden />
             </button>
         </li>

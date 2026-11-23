@@ -99,8 +99,12 @@ export const ChatSkillDetail = memo(function ChatSkillDetail({ name, onBack }: {
 
     const { skill, versions, version } = detail.data;
     const source = skillInstallSource(skill);
-    const formatDate = (value: string) =>
-        new Intl.DateTimeFormat(i18n.locale, { dateStyle: 'medium' }).format(new Date(value));
+    // Agent may omit or send a non-ISO createdAt; Intl.format throws RangeError on Invalid Date.
+    const savedAt = (() => {
+        const time = Date.parse(version.createdAt);
+        if (!Number.isFinite(time)) return null;
+        return new Intl.DateTimeFormat(i18n.locale, { dateStyle: 'medium' }).format(time);
+    })();
 
     const confirmDelete = async () => {
         const confirmed = await openAndWaitForCloseConfirmModal({
@@ -180,9 +184,11 @@ export const ChatSkillDetail = memo(function ChatSkillDetail({ name, onBack }: {
                         </li>
                     ))}
                 </ul>
-                <p className="text-xs text-second">
-                    <Trans>Saved {formatDate(version.createdAt)}</Trans>
-                </p>
+                {savedAt ? (
+                    <p className="text-xs text-second">
+                        <Trans>Saved {savedAt}</Trans>
+                    </p>
+                ) : null}
 
                 {version.warnings.length ? (
                     <Alert variant="warn">
