@@ -193,7 +193,9 @@ export function FireflyWallet() {
         pathname.startsWith(PageRoute.Messages) ||
         pathname.startsWith(PageRoute.Chat) ||
         // The GTA 6 campaign page only links out to markets, so it has no use for the wallet.
-        pathname === GTA6_EVENT_PATHNAME;
+        pathname === GTA6_EVENT_PATHNAME ||
+        // FW-8430: the CS2 Major campaign page hides the wallet as well.
+        pathname === '/event/cs2';
     // These paths collapse the closed drawer to a FAB instead of peeking a 56px header bar.
     const isFabOnlyPath = pathname.startsWith(PageRoute.Perpetuals) || pathname.startsWith('/event/');
 
