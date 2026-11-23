@@ -39,6 +39,6 @@ jobs:
                   - Run the \`audit-agent-docs\` skill (Claude Code: \`/audit-agent-docs\`, Codex: \`\$audit-agent-docs\`). It verifies every concrete claim in \`AGENTS.md\`, the nested guides, \`docs/\` and \`.agents/skills\` against the tree and runs the fresh-eyes review.
                   - Open a PR with the corrections and a new entry in \`docs/agent-docs-audit.md\`, then close this issue with a link to it.
 
-                  The structural validator (\`node .github/scripts/validate-agent-config.mjs\`) runs in CI on every push; this audit covers what it cannot see.
+                  The structural validator (\`node .github/scripts/validate-agent-config.mjs\`) runs in CI on push to \`main\`; this audit covers what it cannot see.
                   EOF
                   gh issue create --title "Run audit-agent-docs ($(date -u +%Y-%m))" --label agent-docs-audit --assignee "$AUDIT_ASSIGNEE" --body-file /tmp/body.md

@@ -9,14 +9,7 @@ name: Code Checks
 on:
     push:
         branches:
-            # main is included on purpose even though every commit on it has
-            # already passed CI on its branch: GitHub Actions caches are only
-            # shared from the default branch (and the current branch) to a
-            # workflow run, so a run on main is what lets every new feature
-            # branch start with a warm pnpm store, .eslintcache and
-            # .turbo/cache instead of downloading and building everything cold.
-            - '**'
-            - '!released'
+            - main
     workflow_dispatch:
 
 # The job only installs (GitHub Packages) and runs checks; it never writes to the repo.
