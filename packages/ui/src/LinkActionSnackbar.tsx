@@ -13,6 +13,8 @@ export interface LinkActionSnackbarProps {
     href: string;
     openLabel: string;
     variant?: 'default' | 'success' | 'error' | 'warning' | 'info';
+    /** Replaces the default new-tab open, e.g. to navigate in-app. */
+    onOpen?: (href: string) => void;
 }
 
 /**
@@ -26,6 +28,7 @@ export const LinkActionSnackbar = memo(function LinkActionSnackbar({
     href,
     openLabel,
     variant = 'success',
+    onOpen,
 }: LinkActionSnackbarProps) {
     const { closeSnackbar } = useSnackbar();
 
@@ -37,6 +40,11 @@ export const LinkActionSnackbar = memo(function LinkActionSnackbar({
                 <ClickableButton
                     className={SNACKBAR_ACTION_CLASS}
                     onClick={() => {
+                        if (onOpen) {
+                            closeSnackbar(id);
+                            onOpen(href);
+                            return;
+                        }
                         window.open(href, '_blank', 'noopener,noreferrer');
                     }}
                 >

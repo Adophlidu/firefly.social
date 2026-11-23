@@ -98,6 +98,9 @@ msgstr "新对话"
 msgid "Made {count} wallet lookups"
 msgstr "已查询 {count} 个钱包"
 
+msgid "Manage chats"
+msgstr "管理聊天"
+
 msgid "Yesterday's Uniswap volume and the chains it came from."
 msgstr "Uniswap 昨天的交易量及其来自哪些链。"
 

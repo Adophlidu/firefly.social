@@ -98,6 +98,9 @@ msgstr "新しい会話"
 msgid "Made {count} wallet lookups"
 msgstr "ウォレット照会を {count} 件実行しました"
 
+msgid "Manage chats"
+msgstr "チャットを管理"
+
 msgid "Yesterday's Uniswap volume and the chains it came from."
 msgstr "昨日の Uniswap の取引高とチェーン別の内訳。"
 

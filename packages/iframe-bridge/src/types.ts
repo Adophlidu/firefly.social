@@ -317,6 +317,11 @@ export interface IframeBridgeRequestArguments {
          * Optional and additive: a host that predates it simply ignores it.
          */
         href?: string;
+        /**
+         * Localized label for the `href` action; the host falls back to "Open link".
+         * A same-origin `href` opens in the current tab, any other in a new one.
+         */
+        actionLabel?: string;
     };
     [IframeBridgeMethod.LOGIN]: {
         source?: string;

@@ -11,6 +11,8 @@ export interface EnqueueSnackbarOptions {
     description?: string;
     /** When set, the toast shows an open-link control for this URL. */
     href?: string;
+    /** Label for the `href` control; defaults to "Open link". */
+    actionLabel?: string;
 }
 
 /**
@@ -32,6 +34,7 @@ export function useEnqueueSnackbar() {
                 requestHostEnqueueMessage(variant, message, {
                     description: options.description,
                     href: options.href,
+                    actionLabel: options.actionLabel,
                 });
                 return;
             }
@@ -44,7 +47,7 @@ export function useEnqueueSnackbar() {
                             message={message}
                             description={options.description}
                             href={options.href!}
-                            openLabel={t`Open link`}
+                            openLabel={options.actionLabel ?? t`Open link`}
                             variant={variant}
                         />
                     ),

@@ -32,6 +32,8 @@ export type HostSnackbarType = IframeBridgeRequestArguments[IframeBridgeMethod.E
 export interface HostEnqueueMessageOptions {
     description?: string;
     href?: string;
+    /** Localized label for the `href` action; the host defaults to "Open link". */
+    actionLabel?: string;
     duration?: number;
 }
 
@@ -53,6 +55,7 @@ export function requestHostEnqueueMessage(
         message,
         ...(options.description ? { description: options.description } : {}),
         ...(options.href ? { href: options.href } : {}),
+        ...(options.actionLabel ? { actionLabel: options.actionLabel } : {}),
         ...(options.duration !== undefined ? { duration: options.duration } : {}),
     });
 }

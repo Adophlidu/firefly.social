@@ -101,6 +101,9 @@ msgstr "Nueva conversación"
 msgid "Made {count} wallet lookups"
 msgstr "Consultó {count} wallets"
 
+msgid "Manage chats"
+msgstr "Gestionar chats"
+
 msgid "Yesterday's Uniswap volume and the chains it came from."
 msgstr "El volumen de Uniswap de ayer y de qué cadenas vino."
 

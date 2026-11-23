@@ -64,8 +64,11 @@ import { supportedLocales } from '#/i18n/core.js';
 import { archiveAllChatSessions, deleteAllChatSessions } from '#/libs/ChatSessionsApi.js';
 import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 
-/** `usage` opens on Usage; `redeem` opens on Usage with its Redeem sub-page showing. */
-export type ChatSettingsSection = 'usage' | 'redeem';
+/**
+ * `usage` opens on Usage; `redeem` opens on Usage with its Redeem sub-page showing;
+ * `shared` opens on Privacy with the Shared chats list showing.
+ */
+export type ChatSettingsSection = 'usage' | 'redeem' | 'shared';
 
 interface ChatSettingsContentProps {
     initialSection?: ChatSettingsSection;
@@ -469,6 +472,7 @@ interface PrivacySettingsProps {
     onDeleteSession: (sessionId: string) => void;
     onArchiveAllSessions?: () => void;
     onDeleteAllSessions: () => void;
+    initialList?: PrivacyList;
 }
 
 /** Privacy: one row per list of chats, each opening that list one level deeper with a back button. */
@@ -479,10 +483,11 @@ const PrivacySettings = memo(function PrivacySettings({
     onDeleteSession,
     onArchiveAllSessions,
     onDeleteAllSessions,
+    initialList,
 }: PrivacySettingsProps) {
     const { t } = useLingui();
     const queryClient = useQueryClient();
-    const [list, setList] = useState<PrivacyList | null>(null);
+    const [list, setList] = useState<PrivacyList | null>(initialList ?? null);
     const [clearing, setClearing] = useState<ClearChatsAction | null>(null);
 
     const handleClearChats = async (action: ClearChatsAction) => {
@@ -649,7 +654,9 @@ export const ChatSettingsContent = memo(function ChatSettingsContent({
     className,
 }: ChatSettingsContentProps) {
     const { t } = useLingui();
-    const [section, setSection] = useState<SettingsSection>(initialSection ? 'usage' : 'general');
+    const [section, setSection] = useState<SettingsSection>(
+        initialSection === 'shared' ? 'privacy' : initialSection ? 'usage' : 'general',
+    );
     const [query, setQuery] = useState('');
 
     useEffect(() => {
@@ -732,6 +739,7 @@ export const ChatSettingsContent = memo(function ChatSettingsContent({
                         onDeleteSession={onDeleteSession}
                         onArchiveAllSessions={onArchiveAllSessions}
                         onDeleteAllSessions={onDeleteAllSessions}
+                        initialList={initialSection === 'shared' ? 'shared' : undefined}
                     />
                 </ChatSettingsPanel>
             ) : section === 'memory' ? (
@@ -788,7 +796,7 @@ export const ChatSettingsRoute = memo(function ChatSettingsRoute({
     const router = useRouter();
     const sessionId = returnSessionId(firstSearchParam(from));
     const initial = firstSearchParam(section);
-    const initialSection = initial === 'usage' || initial === 'redeem' ? initial : undefined;
+    const initialSection = initial === 'usage' || initial === 'redeem' || initial === 'shared' ? initial : undefined;
     const backPath = sessionId ? `/chat/${sessionId}` : '/chat';
 
     return (

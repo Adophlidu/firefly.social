@@ -3,7 +3,8 @@ import { useCallback, useState } from 'react';
 
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { createShare } from '#/lib/api.js';
-import { buildPublicShareUrl } from '#/lib/shareUrl.js';
+import { isEmbedded } from '#/lib/iframeBridge.js';
+import { buildManageSharesUrl, buildPublicShareUrl } from '#/lib/shareUrl.js';
 
 interface UseShareLinkOptions {
     sessionId: string | null;
@@ -31,7 +32,8 @@ export function useShareLink({ sessionId, canShare }: UseShareLinkOptions) {
 
             enqueueSnackbar(t`Link copied to clipboard.`, {
                 variant: 'success',
-                href: shareUrl,
+                href: buildManageSharesUrl(session, isEmbedded() ? window.location.origin : undefined),
+                actionLabel: t`Manage chats`,
             });
         },
         [enqueueSnackbar, t],

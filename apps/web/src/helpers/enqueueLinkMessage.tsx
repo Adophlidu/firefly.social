@@ -7,6 +7,10 @@ import { enqueueInfoMessage, enqueueSuccessMessage, type MessageOptions } from '
 interface LinkMessageOptions extends MessageOptions {
     href: string;
     description?: string;
+    /** Defaults to "Open link". */
+    actionLabel?: string;
+    /** Replaces the default new-tab open. */
+    onOpen?: (href: string) => void;
 }
 
 /**
@@ -14,7 +18,7 @@ interface LinkMessageOptions extends MessageOptions {
  * written to the clipboard (e.g. a chat share link from the iframe bridge).
  */
 export function enqueueLinkSuccessMessage(message: SnackbarMessage, options: LinkMessageOptions) {
-    const { href, description, ...rest } = options;
+    const { href, description, actionLabel, onOpen, ...rest } = options;
     enqueueSuccessMessage(message, {
         ...rest,
         content: (key) => (
@@ -23,15 +27,16 @@ export function enqueueLinkSuccessMessage(message: SnackbarMessage, options: Lin
                 message={message}
                 description={description}
                 href={href}
-                openLabel={t`Open link`}
+                openLabel={actionLabel ?? t`Open link`}
                 variant="success"
+                onOpen={onOpen}
             />
         ),
     });
 }
 
 export function enqueueLinkInfoMessage(message: SnackbarMessage, options: LinkMessageOptions) {
-    const { href, description, ...rest } = options;
+    const { href, description, actionLabel, onOpen, ...rest } = options;
     enqueueInfoMessage(message, {
         ...rest,
         content: (key) => (
@@ -40,8 +45,9 @@ export function enqueueLinkInfoMessage(message: SnackbarMessage, options: LinkMe
                 message={message}
                 description={description}
                 href={href}
-                openLabel={t`Open link`}
+                openLabel={actionLabel ?? t`Open link`}
                 variant="info"
+                onOpen={onOpen}
             />
         ),
     });

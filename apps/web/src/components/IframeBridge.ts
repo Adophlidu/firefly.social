@@ -251,6 +251,13 @@ function requireEnqueueHref(href: string, sender: RequestSender) {
     return href;
 }
 
+// A same-origin action link (e.g. chat settings) navigates in this tab instead of opening a new one.
+function sameOriginNavigate(href: string, router: ReturnType<typeof useRouter>) {
+    const url = new URL(href);
+    if (url.origin !== window.location.origin) return undefined;
+    return () => router.push(`${url.pathname}${url.search}${url.hash}`);
+}
+
 const createAllEvents = (router: ReturnType<typeof useRouter>) => {
     const allEvents: {
         [K in IframeBridgeMethod]: (
@@ -359,6 +366,8 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                             duration: params.duration,
                             href: requireEnqueueHref(params.href, sender),
                             description: params.description,
+                            actionLabel: params.actionLabel,
+                            onOpen: sameOriginNavigate(params.href, router),
                         });
                     } else {
                         enqueueSuccessMessage(params.message, { duration: params.duration });
@@ -375,6 +384,8 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                             duration: params.duration,
                             href: requireEnqueueHref(params.href, sender),
                             description: params.description,
+                            actionLabel: params.actionLabel,
+                            onOpen: sameOriginNavigate(params.href, router),
                         });
                     } else {
                         enqueueInfoMessage(params.message, { duration: params.duration });
