@@ -150,7 +150,7 @@ function MyBar({
                 <span className="text-cs2-red font-mono text-sm font-bold tracking-[0.05em]">
                     #{entry?.rank ?? '-'}
                 </span>
-                <span className="font-display truncate text-base font-medium tracking-[0.025em] text-white uppercase">
+                <span className="font-display truncate text-base font-medium tracking-[0.025em] text-white">
                     {entry?.nickname ?? nickname}
                 </span>
                 {notQualified ? (
