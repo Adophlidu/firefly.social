@@ -107,11 +107,7 @@ export const ChatArchivedSessions = memo(function ChatArchivedSessions({
     }
 
     if (sessions.length === 0) {
-        return (
-            <div className="flex items-center justify-center py-10">
-                <NoResultsFallback size="md" icon={<ArchiveIcon />} message={t`No archived chats.`} />
-            </div>
-        );
+        return <NoResultsFallback size="md" icon={<ArchiveIcon />} message={t`No archived chats.`} />;
     }
 
     return (

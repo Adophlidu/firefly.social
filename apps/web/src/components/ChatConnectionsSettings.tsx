@@ -9,6 +9,7 @@ import { Source, SourceInURL } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { KeyIcon } from '@dimensiondev/icons/KeyIcon';
+import { LinkIcon } from '@dimensiondev/icons/LinkIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
@@ -16,6 +17,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -440,6 +442,13 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
                                 <Fragment key={entry.key}>{entry.row}</Fragment>
                             ))}
                         </Section>
+                    ) : null}
+                    {!entries.length && !failures.length ? (
+                        <NoResultsFallback
+                            size="md"
+                            icon={<LinkIcon />}
+                            message={<Trans>No connections available.</Trans>}
+                        />
                     ) : null}
                     {failures.map((failure) => (
                         <div key={failure.key} className="flex items-center justify-between gap-4 pt-4">

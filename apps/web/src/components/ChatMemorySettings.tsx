@@ -1,10 +1,12 @@
 'use client';
 
 import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
+import { BrainIcon } from '@dimensiondev/icons/BrainIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -296,9 +298,11 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                             </ChatSettingsRow>
                         </div>
                         {memories.length === 0 ? (
-                            <p className="py-6 text-center text-sm text-second">
-                                <Trans>Firefly AI hasn&apos;t remembered anything about you yet.</Trans>
-                            </p>
+                            <NoResultsFallback
+                                size="md"
+                                icon={<BrainIcon />}
+                                message={<Trans>Firefly AI hasn&apos;t remembered anything about you yet.</Trans>}
+                            />
                         ) : (
                             <div className="flex flex-col pt-2">
                                 {groups.map((group, index) => (

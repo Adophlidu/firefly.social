@@ -79,11 +79,7 @@ export const ChatSharedLinks = memo(function ChatSharedLinks({ enabled }: { enab
     }
 
     if (shares.length === 0) {
-        return (
-            <div className="flex items-center justify-center py-10">
-                <NoResultsFallback size="md" icon={<ShareIcon />} message={t`No shared chats.`} />
-            </div>
-        );
+        return <NoResultsFallback size="md" icon={<ShareIcon />} message={t`No shared chats.`} />;
     }
 
     return (

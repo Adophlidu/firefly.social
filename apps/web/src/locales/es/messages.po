@@ -3847,6 +3847,9 @@ msgstr "Seguido por {0} y {1}"
 msgid "Ends {endLabel}"
 msgstr "Finaliza {endLabel}"
 
+msgid "No connections available."
+msgstr "No hay conexiones disponibles."
+
 msgid "Unlock Access"
 msgstr "Desbloquear acceso"
 

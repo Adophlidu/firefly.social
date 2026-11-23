@@ -3828,6 +3828,9 @@ msgstr "{0} と {1} にフォローされています"
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 終了"
 
+msgid "No connections available."
+msgstr "利用できる接続はありません。"
+
 msgid "Unlock Access"
 msgstr "アクセスを解除"
 

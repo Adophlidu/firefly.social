@@ -3828,6 +3828,9 @@ msgstr "被 {0} 和 {1} 关注中"
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 截止"
 
+msgid "No connections available."
+msgstr "暂无可用连接。"
+
 msgid "Unlock Access"
 msgstr "解锁访问"
 

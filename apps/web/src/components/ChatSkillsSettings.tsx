@@ -253,22 +253,22 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
                     </ActionButton>
                 </div>
             ) : !all.length ? (
-                <div className="mt-4 flex flex-col items-start gap-3 rounded-2xl bg-lightBg p-5">
-                    <div className="flex flex-col gap-1">
-                        <span className="text-medium font-bold text-main">
-                            <Trans>Add your first skill</Trans>
-                        </span>
-                        <span className="text-sm text-second">
-                            <Trans>
-                                Write the steps you want Firefly AI to follow, or ask it in a chat to save what you just
-                                did as a skill.
-                            </Trans>
-                        </span>
-                    </div>
-                    <ActionButton size="sm" variant="secondary" onClick={() => setView({ kind: 'create' })}>
-                        <Trans>New skill</Trans>
-                    </ActionButton>
-                </div>
+                <NoResultsFallback
+                    size="md"
+                    icon={<DocumentTextIcon />}
+                    message={<Trans>Add your first skill</Trans>}
+                    description={
+                        <Trans>
+                            Write the steps you want Firefly AI to follow, or ask it in a chat to save what you just did
+                            as a skill.
+                        </Trans>
+                    }
+                    action={
+                        <ActionButton size="sm" variant="secondary" onClick={() => setView({ kind: 'create' })}>
+                            <Trans>New skill</Trans>
+                        </ActionButton>
+                    }
+                />
             ) : (
                 <>
                     <div className="mt-5 flex items-center gap-2">
@@ -288,9 +288,7 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
                             ))}
                         </ul>
                     ) : (
-                        <div className="flex items-center justify-center py-10">
-                            <NoResultsFallback size="sm" message={t`No skills found.`} />
-                        </div>
+                        <NoResultsFallback size="md" icon={<SearchIcon />} message={t`No skills found.`} />
                     )}
                 </>
             )}

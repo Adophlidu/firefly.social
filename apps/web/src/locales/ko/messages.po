@@ -3828,6 +3828,9 @@ msgstr "{0} 및 {1}님이 팔로우함"
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 종료"
 
+msgid "No connections available."
+msgstr "사용 가능한 연결이 없습니다."
+
 msgid "Unlock Access"
 msgstr "액세스 잠금 해제"
 

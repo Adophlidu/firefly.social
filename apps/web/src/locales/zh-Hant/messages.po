@@ -3828,6 +3828,9 @@ msgstr "被 {0} 和 {1} 追蹤中"
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 截止"
 
+msgid "No connections available."
+msgstr "暫無可用連接。"
+
 msgid "Unlock Access"
 msgstr "解鎖存取"
 

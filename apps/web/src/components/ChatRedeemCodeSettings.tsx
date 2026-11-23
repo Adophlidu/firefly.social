@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { GiftIcon } from '@dimensiondev/icons/GiftIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
@@ -105,11 +106,7 @@ const RedemptionHistory = memo(function RedemptionHistory() {
     }
 
     if (!data?.length) {
-        return (
-            <div className="flex items-center justify-center py-6">
-                <NoResultsFallback size="sm" message={t`No redeemed codes yet.`} />
-            </div>
-        );
+        return <NoResultsFallback size="md" icon={<GiftIcon />} message={t`No redeemed codes yet.`} />;
     }
 
     return (
