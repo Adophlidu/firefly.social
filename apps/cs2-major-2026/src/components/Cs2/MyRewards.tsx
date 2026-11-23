@@ -37,7 +37,7 @@ function TotalCard({ total }: { total: number }) {
                 <p className="font-poppins text-[32px] leading-10 font-semibold text-white tabular-nums">
                     {formatTotal(total)}
                 </p>
-                {native ? null : (
+                {native || total <= 0 ? null : (
                     <button
                         type="button"
                         aria-label={t('openHistory')}
