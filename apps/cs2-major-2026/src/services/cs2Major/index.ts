@@ -33,8 +33,8 @@ export interface Cs2State {
 interface LeaderboardItemDto {
     rank: number;
     accountId: string;
-    /** Polymarket proxy address; links the row to the predictor's profile. */
-    proxyAddress?: string | null;
+    /** Bound X handle; links the row to the predictor's Firefly profile. */
+    handle?: string | null;
     displayName: string | null;
     avatar: string | null;
     pnl: string;
@@ -64,8 +64,8 @@ export interface LeaderboardEntry {
     rank: number;
     nickname: string;
     avatar: Avatar;
-    /** Null until the backend sends it; the row is then not clickable. */
-    proxyAddress: string | null;
+    /** Bound X handle without `@`; null (no X bound) leaves the row inert. */
+    handle: string | null;
     pnl: number;
     /** Display prize in USD; null from rank 6 on. */
     reward: number | null;
@@ -120,7 +120,7 @@ export function mapLeaderboard(dto: LeaderboardDto, size: number): LeaderboardPa
                 rank: item.rank,
                 nickname,
                 avatar: toAvatar(item.avatar, nickname),
-                proxyAddress: item.proxyAddress?.trim() || null,
+                handle: item.handle?.trim().replace(/^@/, '') || null,
                 pnl: parsePnl(item.pnl),
                 reward: item.rewardUsd,
             };

@@ -1,3 +1,4 @@
+import { SourceInURL } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 
@@ -26,9 +27,9 @@ export async function openPolymarketEventDetail(eventSlug: string): Promise<void
     window.open(`${getFireflyWebOrigin()}${path}`, '_blank', 'noopener,noreferrer');
 }
 
-/** Opens a predictor's Polymarket profile in a new tab; native has no tabs, so it opens the URL in the app. */
-export async function openPolymarketProfile(address: string): Promise<void> {
-    const path = `/polymarket/profile/${encodeURIComponent(address.trim())}`;
+/** Opens a predictor's Firefly X profile in a new tab, like Hotpot; native has no tabs, so it opens the URL in the app. */
+export async function openXProfile(handle: string): Promise<void> {
+    const path = `/profile/${SourceInURL.X}/${encodeURIComponent(handle.trim())}`;
 
     if (nativeBridgeProvider.supported) {
         await requestNativeBridge(SupportedMethod.OPEN_URL, { url: `https://firefly.social${path}` });

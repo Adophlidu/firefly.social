@@ -12,7 +12,7 @@ import { Pagination } from '#/components/Cs2/Pagination.js';
 import { SectionTitle } from '#/components/Cs2/SectionTitle.js';
 import { LEADERBOARD_PAGE_SIZE } from '#/constants/cs2Config.js';
 import { formatPnl, formatUsd } from '#/helpers/formatAmount.js';
-import { openPolymarketProfile } from '#/helpers/openPolymarketEvent.js';
+import { openXProfile } from '#/helpers/openPolymarketEvent.js';
 import { useLeaderboardPage } from '#/hooks/useCampaign.js';
 import type { LeaderboardEntry, LeaderboardSelf } from '#/services/cs2Major/index.js';
 
@@ -75,7 +75,7 @@ const PERIODS = [1, 2] as const;
 
 function Row({ entry }: { entry: LeaderboardEntry }) {
     const t = useTranslations('cs2.leaderboard');
-    const proxyAddress = entry.proxyAddress;
+    const handle = entry.handle;
     const podium = PODIUM[entry.rank - 1];
     const Crown = podium?.Crown;
     return (
@@ -97,10 +97,10 @@ function Row({ entry }: { entry: LeaderboardEntry }) {
             </div>
             <button
                 type="button"
-                disabled={!proxyAddress}
+                disabled={!handle}
                 onClick={() => {
-                    if (!proxyAddress) return;
-                    openPolymarketProfile(proxyAddress).catch(() => toast.error(t('openProfileError')));
+                    if (!handle) return;
+                    openXProfile(handle).catch(() => toast.error(t('openProfileError')));
                 }}
                 className="flex min-w-0 items-center gap-3 text-left enabled:cursor-pointer enabled:hover:opacity-80"
             >

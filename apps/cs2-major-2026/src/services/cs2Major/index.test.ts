@@ -36,7 +36,7 @@ describe('mapLeaderboard', () => {
                     {
                         rank: 1,
                         accountId: 'a1',
-                        proxyAddress: ' 0xAbC ',
+                        handle: ' @brian ',
                         displayName: 'brian',
                         avatar: null,
                         pnl: '12.34000000',
@@ -50,8 +50,8 @@ describe('mapLeaderboard', () => {
         );
         expect(page.period).toBe(2);
         expect(page.totalPages).toBe(3);
-        expect(page.items[0]).toMatchObject({ pnl: 12.34, reward: 350, nickname: 'brian', proxyAddress: '0xAbC' });
-        expect(page.items[1]).toMatchObject({ pnl: -1.5, reward: null, nickname: 'abcdefgh', proxyAddress: null });
+        expect(page.items[0]).toMatchObject({ pnl: 12.34, reward: 350, nickname: 'brian', handle: 'brian' });
+        expect(page.items[1]).toMatchObject({ pnl: -1.5, reward: null, nickname: 'abcdefgh', handle: null });
         expect(page.self).toBeNull();
     });
 
