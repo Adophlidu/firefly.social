@@ -199,28 +199,40 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
         { id: 'comments' as const, label: <Trans>Comments</Trans> },
         { id: 'traders' as const, label: <Trans>Top Traders</Trans> },
     ].filter((item) => FEATURE_FLAGS.comments || item.id !== 'comments');
+    // On a phone the tabs scroll sideways; a tab selected from a link or by an order must not start out of view.
+    // Only the list is scrolled: scrollIntoView would also pull the page down to the panel on load.
+    const containerRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const active = containerRef.current?.querySelector<HTMLElement>('[data-state="active"]');
+        const list = active?.parentElement;
+        if (!active || !list) return;
+        const offset = active.getBoundingClientRect().left - list.getBoundingClientRect().left;
+        list.scrollLeft += offset - (list.clientWidth - active.offsetWidth) / 2;
+    }, [tab]);
     return (
-        <TabBar value={tab} onValueChange={(value) => onChange(value as PerpsAccountTab)}>
-            <TabBarList
-                aria-label={t`Perpetuals account`}
-                className={cn(styles.accountTabs, 'h-12 items-start border-b border-line')}
-            >
-                {tabs.map((item) => (
-                    <TabBarItem
-                        key={item.id}
-                        value={item.id}
-                        className={cn(
-                            getUnderlineTabClassName({ active: 'data-state', branded: false, size: 'md' }),
-                            styles.accountTab,
-                            'outline-none focus-visible:ring-2 focus-visible:ring-highlight',
-                        )}
-                    >
-                        {item.label}
-                        {item.id === 'positions' || item.id === 'orders' ? `(${counts[item.id]})` : ''}
-                    </TabBarItem>
-                ))}
-            </TabBarList>
-        </TabBar>
+        <div ref={containerRef} className="contents">
+            <TabBar value={tab} onValueChange={(value) => onChange(value as PerpsAccountTab)}>
+                <TabBarList
+                    aria-label={t`Perpetuals account`}
+                    className={cn(styles.accountTabs, 'h-12 items-start border-b border-line')}
+                >
+                    {tabs.map((item) => (
+                        <TabBarItem
+                            key={item.id}
+                            value={item.id}
+                            className={cn(
+                                getUnderlineTabClassName({ active: 'data-state', branded: false, size: 'md' }),
+                                styles.accountTab,
+                                'outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+                            )}
+                        >
+                            {item.label}
+                            {item.id === 'positions' || item.id === 'orders' ? `(${counts[item.id]})` : ''}
+                        </TabBarItem>
+                    ))}
+                </TabBarList>
+            </TabBar>
+        </div>
     );
 }
 
