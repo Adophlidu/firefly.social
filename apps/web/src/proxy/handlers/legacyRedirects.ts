@@ -13,6 +13,10 @@ import { parseOldFollowingUrl } from '#/helpers/parseOldFollowingUrl.js';
 import { parseOldNotification } from '#/helpers/parseOldNotification.js';
 import { parseOldSettingsUrl } from '#/helpers/parseOldSettingsUrl.js';
 import { parseOldSwapUrl } from '#/helpers/parseOldSwapUrl.js';
+import {
+    isPredictionCategoryPathTab,
+    splitPredictionCategoryTab,
+} from '#/helpers/prediction/category/splitPredictionCategoryTab.js';
 import { parseOldPostUrl } from '#/helpers/parsePostUrl.js';
 import { parseOldProfileUrl } from '#/helpers/parseProfileUrl.js';
 import { resolveBookmarkUrl } from '#/helpers/resolveBookmarkUrl.js';
@@ -24,6 +28,7 @@ import { resolveFollowingUrl } from '#/helpers/resolveFollowingUrl.js';
 import { NOTIFICATION_TAB_LEGACY_SEGMENTS } from '#/helpers/resolveNotificationTab.js';
 import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
 
 export function handleLegacyRedirects(request: NextRequest, next: () => NextResponse | undefined) {
@@ -37,6 +42,20 @@ export function handleLegacyRedirects(request: NextRequest, next: () => NextResp
         const hint = parseHomeSessionHint(request.cookies.get(HOME_SESSION_HINT_COOKIE)?.value);
         destination.pathname = hint === '1' ? PageRoute.FollowingPosts : PageRoute.DiscoverPosts;
         return NextResponse.redirect(destination);
+    }
+
+    // FW-8439: the category tab moved from `?tab=props` to a trailing `/props` segment.
+    if (pathname.startsWith('/predictions/category/') && request.nextUrl.searchParams.has('tab')) {
+        const destination = request.nextUrl.clone();
+        const tab = destination.searchParams.get('tab');
+        destination.searchParams.delete('tab');
+        const { slugs } = splitPredictionCategoryTab(pathname.split('/').slice(3).filter(Boolean));
+        destination.pathname = RouteResolver.predictionCategory({
+            slugs,
+            tab: isPredictionCategoryPathTab(tab) ? tab : undefined,
+            appendRoot: false,
+        });
+        return NextResponse.redirect(destination, { status: 301 });
     }
 
     if (isRoutePathname(pathname, '/polymarket/profile/:address/:type', true)) {

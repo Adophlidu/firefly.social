@@ -8,7 +8,6 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { cn } from '@dimensiondev/utils/cn';
 import { useQuery } from '@tanstack/react-query';
 import { notFound } from 'next/navigation.js';
-import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { Suspense, useCallback, useEffect, useMemo } from 'react';
 
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
@@ -26,6 +25,7 @@ import { PredictionCategorySecondaryNav } from '#/components/Prediction/Category
 import { PredictionCategoryToolbar } from '#/components/Prediction/Category/PredictionCategoryToolbar.js';
 import { FIFA_SLUG } from '#/constants/bets.js';
 import { STALE_TIMES } from '#/constants/query.js';
+import { usePathname } from '#/esm/navigation.js';
 import type { PredictionCategoryPropsInitialData } from '#/helpers/buildPredictionCategoryPropsInitialData.js';
 import { buildPredictionCategoryHref } from '#/helpers/prediction/category/buildPredictionCategoryHref.js';
 import {
@@ -51,6 +51,8 @@ import {
 } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
 import { resolvePredictionCategoryLabel } from '#/helpers/prediction/category/resolvePredictionCategoryLabel.js';
 import { shouldShowGamesPropsTabs, shouldShowGamesTab } from '#/helpers/prediction/category/shouldShowGamesTab.js';
+import { splitPredictionCategoryTab } from '#/helpers/prediction/category/splitPredictionCategoryTab.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useCategoryGamesPropsAvailability } from '#/hooks/prediction/useCategoryGamesPropsAvailability.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { getEventSlugList } from '#/providers/firefly/prediction/getEventSlugList.js';
@@ -153,17 +155,9 @@ export function PredictionCategoryPage({ slugs, slugList: initialSlugList, initi
     const showGamesList = shouldShowGamesTab(context?.activeItem);
     const isLiveGamesOnly = context ? isSportsLiveCategoryContext(context) : false;
 
-    const [tab, setTab] = useQueryState(
-        'tab',
-        parseAsStringEnum<PredictionCategoryTab>([
-            PREDICTION_CATEGORY_GAMES_TAB,
-            PREDICTION_CATEGORY_PROPS_TAB,
-            PREDICTION_CATEGORY_GROUPS_TAB,
-            PREDICTION_CATEGORY_BRACKET_TAB,
-        ])
-            .withDefault(PREDICTION_CATEGORY_GAMES_TAB)
-            .withOptions({ clearOnDefault: true, history: 'replace' }),
-    );
+    // The tab is the trailing path segment (`/props`); usePathname follows history.replaceState below.
+    const pathname = usePathname();
+    const { tab } = splitPredictionCategoryTab(pathname.split('/').filter(Boolean));
 
     const tabAvailability = useCategoryGamesPropsAvailability({
         context,
@@ -186,9 +180,11 @@ export function PredictionCategoryPage({ slugs, slugList: initialSlugList, initi
 
     const handleTabChange = useCallback(
         (nextTab: PredictionCategoryTab) => {
-            void setTab(nextTab);
+            // Switching tabs stays client-side: the data doesn't depend on the tab, so no navigation.
+            const href = RouteResolver.predictionCategory({ slugs, tab: nextTab, appendRoot: false });
+            window.history.replaceState(null, '', `${href}${window.location.search}`);
         },
-        [setTab],
+        [slugs],
     );
 
     if (shouldRedirectToDefaultSecondary || shouldRedirectToDefaultPeriod) {

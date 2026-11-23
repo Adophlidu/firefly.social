@@ -10,6 +10,8 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import urlcat from 'urlcat';
 
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import type { PredictionCategoryTab } from '#/helpers/prediction/category/constants.js';
+import { isPredictionCategoryPathTab } from '#/helpers/prediction/category/splitPredictionCategoryTab.js';
 
 export class RouteResolver {
     static tx(chainId: number | string, hash: string, view?: TipsDetailViewType) {
@@ -95,13 +97,13 @@ export class RouteResolver {
         // normalized to a one-segment path. Slugs are joined verbatim (no encoding) so the
         // multi-segment catch-all route receives a real `/primary/secondary/tertiary` path.
         slugs: string | string[];
-        tab?: 'games' | 'props';
+        /** Games is the bare URL; the other tabs are a trailing segment (FW-8439). */
+        tab?: PredictionCategoryTab;
         appendRoot?: boolean;
     }) {
         const segments = (Array.isArray(slugs) ? slugs : [slugs]).filter(Boolean);
         const path = segments.join('/') || 'trending';
-        return urlcat(appendRoot ? SITE_URL : '', `/predictions/category/${path}`, {
-            tab: tab && tab !== 'games' ? tab : undefined,
-        });
+        const tabSegment = isPredictionCategoryPathTab(tab) ? `/${tab}` : '';
+        return urlcat(appendRoot ? SITE_URL : '', `/predictions/category/${path}${tabSegment}`);
     }
 }

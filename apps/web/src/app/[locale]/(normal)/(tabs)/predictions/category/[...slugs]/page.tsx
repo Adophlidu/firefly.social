@@ -2,6 +2,7 @@ import type { LayoutProps } from '@dimensiondev/types';
 
 import { getCachedPredictionCategoryPageData } from '#/app/[locale]/(normal)/(tabs)/predictions/category/[...slugs]/getPredictionCategoryPageData.js';
 import { PredictionCategoryPage } from '#/components/Prediction/Category/PredictionCategoryPage.js';
+import { splitPredictionCategoryTab } from '#/helpers/prediction/category/splitPredictionCategoryTab.js';
 
 interface Props extends LayoutProps<{ slugs: string[]; locale: string }> {}
 
@@ -18,7 +19,9 @@ export function generateStaticParams() {
 }
 
 export default async function Page({ params }: Props) {
-    const { slugs, locale } = await params;
+    const { slugs: segments, locale } = await params;
+    // The trailing tab segment (`/props`) is client state; the data only depends on the category.
+    const { slugs } = splitPredictionCategoryTab(segments);
     const { slugList, initialPropsListPage } = await getCachedPredictionCategoryPageData(slugs, locale);
 
     return <PredictionCategoryPage slugs={slugs} slugList={slugList} initialPropsListPage={initialPropsListPage} />;

@@ -37,3 +37,32 @@ describe('legacy redirects — root path', () => {
         expect(handleLegacyRedirects(request('/', { method: 'POST' }), next)).toBeUndefined();
     });
 });
+
+describe('legacy redirects — prediction category tab', () => {
+    test('moves ?tab=props into the path and keeps other params', () => {
+        const response = handleLegacyRedirects(request('/predictions/category/esports/lol?tab=props&ref=abc'), next);
+
+        expect(response?.status).toBe(301);
+        expect(response?.headers.get('location')).toBe(
+            'https://firefly.social/predictions/category/esports/lol/props?ref=abc',
+        );
+    });
+
+    test('drops ?tab=games, the bare URL', () => {
+        const response = handleLegacyRedirects(request('/predictions/category/sports/nba?tab=games'), next);
+
+        expect(response?.headers.get('location')).toBe('https://firefly.social/predictions/category/sports/nba');
+    });
+
+    test('the query tab wins over a path tab', () => {
+        const response = handleLegacyRedirects(request('/predictions/category/esports/lol/props?tab=bracket'), next);
+
+        expect(response?.headers.get('location')).toBe(
+            'https://firefly.social/predictions/category/esports/lol/bracket',
+        );
+    });
+
+    test('leaves category URLs without ?tab alone', () => {
+        expect(handleLegacyRedirects(request('/predictions/category/esports/lol/props'), next)).toBeUndefined();
+    });
+});

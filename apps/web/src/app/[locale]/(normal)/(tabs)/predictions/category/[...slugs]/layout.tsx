@@ -6,6 +6,7 @@ import { getCachedPredictionSlugList } from '#/app/[locale]/(normal)/(tabs)/pred
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isKnownPredictionCategory } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { splitPredictionCategoryTab } from '#/helpers/prediction/category/splitPredictionCategoryTab.js';
 
 interface Props extends LayoutProps<{ slugs: string[]; locale: string }> {}
 
@@ -16,7 +17,7 @@ export async function generateMetadata() {
 }
 
 export default async function PredictionCategoryLayout({ children, params }: Props) {
-    const { slugs } = await params;
+    const { slugs } = splitPredictionCategoryTab((await params).slugs);
     const slugList = await getCachedPredictionSlugList();
 
     if (!isKnownPredictionCategory(slugList, slugs)) notFound();
