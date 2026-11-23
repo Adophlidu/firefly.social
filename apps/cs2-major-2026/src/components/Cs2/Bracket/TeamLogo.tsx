@@ -4,10 +4,11 @@ import { cn } from '@dimensiondev/utils/cn';
 import { useCallback, useState } from 'react';
 
 /**
- * PandaScore team ids whose only logo is black (the `lightmode` asset), which
- * disappears on the dark bracket. Inverted to white. 3218 = Ninjas in Pyjamas.
+ * PandaScore team ids whose only logo (the `lightmode` asset) is black or has dark
+ * text, which disappears on the dark bracket. Filled solid white.
+ * 3213 = Team Liquid, 3218 = Ninjas in Pyjamas.
  */
-const DARK_LOGO_TEAM_IDS = new Set([3218]);
+const DARK_LOGO_TEAM_IDS = new Set([3213, 3218]);
 
 /**
  * Per-team scale for logos whose source image skews equal-area sizing:
@@ -101,7 +102,10 @@ export function TeamLogo({ teamId, logo, name, size = 20, className }: TeamLogoP
                 height={box.height}
                 loading="lazy"
                 onLoad={(event) => measure(event.currentTarget)}
-                className={cn('shrink-0 object-contain', teamId && DARK_LOGO_TEAM_IDS.has(teamId) ? 'invert' : null)}
+                className={cn(
+                    'shrink-0 object-contain',
+                    teamId && DARK_LOGO_TEAM_IDS.has(teamId) ? 'brightness-0 invert' : null,
+                )}
                 style={{ width: box.width, height: box.height }}
             />
         </span>
