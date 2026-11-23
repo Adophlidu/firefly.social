@@ -64,14 +64,33 @@ import { supportedLocales } from '#/i18n/core.js';
 import { archiveAllChatSessions, deleteAllChatSessions } from '#/libs/ChatSessionsApi.js';
 import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 
+const SETTINGS_SECTIONS = ['general', 'appearance', 'usage', 'memory', 'privacy', 'skills', 'connections'] as const;
+
+type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
+
 /**
- * `usage` opens on Usage; `redeem` opens on Usage with its Redeem sub-page showing;
+ * A nav section id opens on that section; `redeem` opens on Usage with its Redeem sub-page showing;
  * `shared` opens on Privacy with the Shared chats list showing.
  */
-export type ChatSettingsSection = 'usage' | 'redeem' | 'shared';
+export type ChatSettingsSection = SettingsSection | 'redeem' | 'shared';
+
+function parseChatSettingsSection(value: string | undefined): ChatSettingsSection | undefined {
+    if (value === 'redeem' || value === 'shared') return value;
+    return SETTINGS_SECTIONS.find((section) => section === value);
+}
+
+function resolveSettingsSection(initialSection: ChatSettingsSection | undefined): SettingsSection {
+    if (initialSection === 'shared') return 'privacy';
+    if (initialSection === 'redeem') return 'usage';
+    // Skills is hidden in production until it's ready to ship.
+    if (!initialSection || (IS_PRODUCTION && initialSection === 'skills')) return 'general';
+    return initialSection;
+}
 
 interface ChatSettingsContentProps {
     initialSection?: ChatSettingsSection;
+    /** Called when the user picks another section from the nav. */
+    onSectionChange?: (section: SettingsSection) => void;
     activeSessionId: string | null;
     onOpenSession: (sessionId: string) => void;
     onDeleteSession: (sessionId: string) => void;
@@ -83,8 +102,6 @@ interface ChatSettingsContentProps {
 interface ChatSettingsPageProps extends Omit<ChatSettingsContentProps, 'className'> {
     onBack: () => void;
 }
-
-type SettingsSection = 'general' | 'appearance' | 'usage' | 'memory' | 'privacy' | 'skills' | 'connections';
 
 type PrivacyList = 'archived' | 'shared';
 
@@ -646,6 +663,7 @@ const PrivacySettings = memo(function PrivacySettings({
 /** A section nav on the left and that section's rows on the right; shared by the settings page and modal. */
 export const ChatSettingsContent = memo(function ChatSettingsContent({
     initialSection,
+    onSectionChange,
     activeSessionId,
     onOpenSession,
     onDeleteSession,
@@ -654,9 +672,7 @@ export const ChatSettingsContent = memo(function ChatSettingsContent({
     className,
 }: ChatSettingsContentProps) {
     const { t } = useLingui();
-    const [section, setSection] = useState<SettingsSection>(
-        initialSection === 'shared' ? 'privacy' : initialSection ? 'usage' : 'general',
-    );
+    const [section, setSection] = useState<SettingsSection>(() => resolveSettingsSection(initialSection));
     const [query, setQuery] = useState('');
 
     useEffect(() => {
@@ -716,7 +732,11 @@ export const ChatSettingsContent = memo(function ChatSettingsContent({
                                 type="button"
                                 aria-current={section === id ? 'page' : undefined}
                                 className={cn(navItemClassName, { 'bg-lightBg': section === id })}
-                                onClick={() => setSection(id)}
+                                onClick={() => {
+                                    if (id === section) return;
+                                    setSection(id);
+                                    onSectionChange?.(id);
+                                }}
                             >
                                 <Icon width={18} height={18} aria-hidden />
                                 {label}
@@ -795,13 +815,18 @@ export const ChatSettingsRoute = memo(function ChatSettingsRoute({
 }) {
     const router = useRouter();
     const sessionId = returnSessionId(firstSearchParam(from));
-    const initial = firstSearchParam(section);
-    const initialSection = initial === 'usage' || initial === 'redeem' || initial === 'shared' ? initial : undefined;
+    const initialSection = parseChatSettingsSection(firstSearchParam(section));
     const backPath = sessionId ? `/chat/${sessionId}` : '/chat';
 
     return (
         <ChatSettingsPage
             initialSection={initialSection}
+            onSectionChange={(next) => {
+                // Shallow update: the page owns the section after mount, so no server round trip.
+                const url = new URL(window.location.href);
+                url.searchParams.set('section', next);
+                window.history.replaceState(null, '', url);
+            }}
             activeSessionId={sessionId}
             onBack={() => router.push(backPath)}
             onOpenSession={(id) => router.push(`/chat/${id}`)}
