@@ -51,5 +51,7 @@ export async function openRewardHistory(): Promise<void> {
     if (!iframeBridgeProvider.supported) throw new Error('BRIDGE_NOT_SUPPORTED');
     await iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE, {
         path: WALLET_TRADING_ACTIVITIES_PATH,
+        // The wallet iframe may mount on this click; the host drops the path until it authorizes.
+        waitForAuthorization: true,
     });
 }
