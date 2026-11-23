@@ -1,9 +1,8 @@
 'use client';
 
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { cn } from '@dimensiondev/utils/cn';
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -91,40 +90,29 @@ export const PredictionTradeTimeline = memo<Props>(function PredictionTradeTimel
     return (
         <div className="min-h-[512px] space-y-4">
             {isLogin ? (
-                <div className="m-4 mb-0 inline-flex h-7 rounded-md border border-secondaryLine text-xs">
-                    <ClickableButton
-                        className={cn(
-                            'px-2',
-                            !isFollowing ? 'bg-lightBg font-semibold text-main' : 'font-medium text-second',
-                        )}
-                        onClick={() => {
-                            if (platform === PredictionPlatform.Polymarket && eventSlug) {
-                                capturePolymarketEventTradesTabClick(eventSlug, 'Global');
-                            }
-                            setIsFollowing(false);
-                        }}
-                    >
+                <Tabs
+                    className="m-4 mb-0"
+                    value={isFollowing ? 'following' : 'global'}
+                    variant="subtle"
+                    onChange={(value) => {
+                        const nextFollowing = value === 'following';
+                        if (platform === PredictionPlatform.Polymarket && eventSlug) {
+                            capturePolymarketEventTradesTabClick(eventSlug, nextFollowing ? 'Following' : 'Global');
+                        }
+                        setIsFollowing(nextFollowing);
+                    }}
+                >
+                    <Tab value="global">
                         <Trans id="bets-trades-global" comment="Global">
                             Global
                         </Trans>
-                    </ClickableButton>
-                    <ClickableButton
-                        className={cn(
-                            'px-2',
-                            isFollowing ? 'bg-lightBg font-semibold text-main' : 'font-medium text-second',
-                        )}
-                        onClick={() => {
-                            if (platform === PredictionPlatform.Polymarket && eventSlug) {
-                                capturePolymarketEventTradesTabClick(eventSlug, 'Following');
-                            }
-                            setIsFollowing(true);
-                        }}
-                    >
+                    </Tab>
+                    <Tab value="following">
                         <Trans id="bets-trades-following" comment="Following">
                             Following
                         </Trans>
-                    </ClickableButton>
-                </div>
+                    </Tab>
+                </Tabs>
             ) : null}
             <ErrorBoundary>
                 <Suspense fallback={<Loading />}>
