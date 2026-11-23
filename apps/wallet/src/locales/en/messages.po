@@ -602,6 +602,9 @@ msgstr "Token categories"
 msgid "Connect Wallet"
 msgstr "Connect Wallet"
 
+msgid "Wallet addresses"
+msgstr "Wallet addresses"
+
 msgid "Not supported route"
 msgstr "Not supported route"
 
@@ -1798,6 +1801,9 @@ msgstr "Must be a 6-digit number."
 
 msgid "Predictions"
 msgstr "Predictions"
+
+msgid "Address copied"
+msgstr "Address copied"
 
 msgid "Your transaction failed."
 msgstr "Your transaction failed."

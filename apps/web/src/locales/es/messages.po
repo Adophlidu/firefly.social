@@ -2691,6 +2691,9 @@ msgstr "Conectar billetera"
 msgid "Both Teams To Score - 1st Half"
 msgstr "Ambos equipos marcan - 1.ª parte"
 
+msgid "Wallet addresses"
+msgstr "Direcciones de billetera"
+
 msgid "Failed to crop the image."
 msgstr "No se pudo recortar la imagen."
 
@@ -7739,6 +7742,9 @@ msgstr "Texto con tarjetas"
 
 msgid "Predictions"
 msgstr "Predicciones"
+
+msgid "Address copied"
+msgstr "Dirección copiada"
 
 msgid "Ask Question"
 msgstr "Hacer una pregunta"

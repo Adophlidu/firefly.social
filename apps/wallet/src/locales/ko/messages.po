@@ -602,6 +602,9 @@ msgstr "토큰 카테고리"
 msgid "Connect Wallet"
 msgstr "지갑 연결"
 
+msgid "Wallet addresses"
+msgstr "지갑 주소"
+
 msgid "Not supported route"
 msgstr "지원되지 않는 경로입니다"
 
@@ -1797,6 +1800,9 @@ msgstr "6자리 숫자여야 합니다."
 
 msgid "Predictions"
 msgstr "예측 마켓"
+
+msgid "Address copied"
+msgstr "주소가 복사되었습니다"
 
 msgid "Your transaction failed."
 msgstr "트랜잭션이 실패했습니다."

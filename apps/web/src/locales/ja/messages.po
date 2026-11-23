@@ -2679,6 +2679,9 @@ msgstr "ウォレットを接続"
 msgid "Both Teams To Score - 1st Half"
 msgstr "両チーム得点 - 前半"
 
+msgid "Wallet addresses"
+msgstr "ウォレットアドレス"
+
 msgid "Failed to crop the image."
 msgstr "画像の切り抜きに失敗しました。"
 
@@ -7697,6 +7700,9 @@ msgstr "テキストとカード"
 
 msgid "Predictions"
 msgstr "予測"
+
+msgid "Address copied"
+msgstr "アドレスをコピーしました"
 
 msgid "Ask Question"
 msgstr "質問する"

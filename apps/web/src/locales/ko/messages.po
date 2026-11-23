@@ -2679,6 +2679,9 @@ msgstr "지갑 연결"
 msgid "Both Teams To Score - 1st Half"
 msgstr "양 팀 득점 - 전반"
 
+msgid "Wallet addresses"
+msgstr "지갑 주소"
+
 msgid "Failed to crop the image."
 msgstr "이미지를 자르지 못했습니다."
 
@@ -7697,6 +7700,9 @@ msgstr "텍스트와 카드"
 
 msgid "Predictions"
 msgstr "예측"
+
+msgid "Address copied"
+msgstr "주소가 복사되었습니다"
 
 msgid "Ask Question"
 msgstr "질문하기"

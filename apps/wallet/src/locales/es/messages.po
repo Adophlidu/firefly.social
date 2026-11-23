@@ -602,6 +602,9 @@ msgstr "Categorías de tokens"
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
 
+msgid "Wallet addresses"
+msgstr "Direcciones de billetera"
+
 msgid "Not supported route"
 msgstr "Ruta no compatible"
 
@@ -1798,6 +1801,9 @@ msgstr "Debe ser un número de 6 dígitos."
 
 msgid "Predictions"
 msgstr "Predicciones"
+
+msgid "Address copied"
+msgstr "Dirección copiada"
 
 msgid "Your transaction failed."
 msgstr "Su transacción falló."

@@ -1,6 +1,8 @@
 import { TabBar, TabBarItem, TabBarList } from '@dimensiondev/ui/TabBar';
+import { WalletAddressesHoverCard } from '@dimensiondev/ui/WalletAddressesHoverCard';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Outlet, useLocation, useNavigate } from '@tanstack/react-router';
@@ -10,6 +12,7 @@ import { PortfolioCard } from '#/components/FireflyWallet/PortfolioCard.js';
 import { TransferExploreButtons } from '#/components/FireflyWallet/TransferExploreButtons.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { UNDERLINE_TAB_ITEM_CLASS_NAME, UNDERLINE_TAB_LIST_CLASS_NAME } from '#/components/tabBarClassNames.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { useCachedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { useTotalBalance } from '#/hooks/useTotalBalance.js';
@@ -47,6 +50,14 @@ function TokensLayout() {
                     isLoading={isLoading}
                     address={portfolioAddress}
                     accountType="tokens"
+                    labelExtra={
+                        <WalletAddressesHoverCard
+                            evmAddress={evmAddress}
+                            solanaAddress={solanaAddress}
+                            label={t`Wallet addresses`}
+                            onCopied={() => enqueueSuccessMessage(t`Address copied`)}
+                        />
+                    }
                     actions={<TransferExploreButtons account="tokens" explorePath="/explore/tokens" />}
                 >
                     {tokensAccount ? (

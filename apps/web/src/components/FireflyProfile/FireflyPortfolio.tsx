@@ -7,7 +7,9 @@ import { PredictionsIcon } from '@dimensiondev/icons/PredictionsIcon';
 import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+import { WalletAddressesHoverCard } from '@dimensiondev/ui/WalletAddressesHoverCard';
 import { cn } from '@dimensiondev/utils/cn';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { type ComponentType, memo, type ReactNode, type SVGProps, useState } from 'react';
@@ -17,6 +19,7 @@ import { PortfolioChart } from '#/components/FireflyProfile/PortfolioChart.js';
 import { PortfolioPercent, PortfolioValue } from '#/components/FireflyProfile/PortfolioValue.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
 import { getWalletPortfolioChart, getWalletPortfolioSummary } from '#/providers/firefly/endpoint/getWalletPortfolio.js';
 import { PORTFOLIO_RANGES, type PortfolioRange, type WalletPortfolioAccount } from '#/providers/types/Firefly.js';
@@ -32,6 +35,8 @@ interface ModuleCardProps {
     loading: boolean;
     /** Owner only: opens this module in the Firefly Wallet drawer. */
     onClick?: () => void;
+    /** Controls at the right of the title row, outside the card's click target. */
+    actions?: ReactNode;
 }
 
 const ModuleCard = memo(function ModuleCard({
@@ -42,10 +47,11 @@ const ModuleCard = memo(function ModuleCard({
     account,
     loading,
     onClick,
+    actions,
 }: ModuleCardProps) {
     const content = (
         <>
-            <span className="flex items-center gap-1.5 text-sm text-second">
+            <span className="flex h-7 items-center gap-1.5 text-sm text-second">
                 <span className={cn('flex size-6 items-center justify-center rounded-full text-white', iconClassName)}>
                     <Icon width={14} height={14} />
                 </span>
@@ -66,12 +72,20 @@ const ModuleCard = memo(function ModuleCard({
         </>
     );
     const className = 'flex flex-col rounded-xl bg-bg p-3 text-left';
-    return onClick ? (
-        <button type="button" onClick={onClick} className={cn(className, 'hover:bg-lightBg')}>
+    const card = onClick ? (
+        <button type="button" onClick={onClick} className={cn(className, 'w-full hover:bg-lightBg')}>
             {content}
         </button>
     ) : (
         <div className={className}>{content}</div>
+    );
+    if (!actions) return card;
+    // A button can't hold the actions' own buttons, so they sit over the card's top-right corner.
+    return (
+        <div className="relative">
+            {card}
+            <div className="absolute right-3 top-3 flex items-center">{actions}</div>
+        </div>
     );
 });
 
@@ -139,6 +153,14 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
                     account={summary?.tokens}
                     loading={loading}
                     onClick={open('/tokens')}
+                    actions={
+                        <WalletAddressesHoverCard
+                            evmAddress={evmAddress}
+                            solanaAddress={solanaAddress}
+                            label={t`Wallet addresses`}
+                            onCopied={() => enqueueSuccessMessage(t`Address copied`)}
+                        />
+                    }
                 />
                 <ModuleCard
                     icon={PredictionsIcon}

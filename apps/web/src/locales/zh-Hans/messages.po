@@ -2679,6 +2679,9 @@ msgstr "连接钱包"
 msgid "Both Teams To Score - 1st Half"
 msgstr "双方球队均得分 - 上半场"
 
+msgid "Wallet addresses"
+msgstr "钱包地址"
+
 msgid "Failed to crop the image."
 msgstr "裁剪图片失败。"
 
@@ -7697,6 +7700,9 @@ msgstr "文字加卡片"
 
 msgid "Predictions"
 msgstr "预测"
+
+msgid "Address copied"
+msgstr "地址已复制"
 
 msgid "Ask Question"
 msgstr "提问"

@@ -602,6 +602,9 @@ msgstr "代幣類別"
 msgid "Connect Wallet"
 msgstr "連接錢包"
 
+msgid "Wallet addresses"
+msgstr "錢包地址"
+
 msgid "Not supported route"
 msgstr "不支援該路徑"
 
@@ -1797,6 +1800,9 @@ msgstr "必須是 6 位數字。"
 
 msgid "Predictions"
 msgstr "預測市場"
+
+msgid "Address copied"
+msgstr "地址已複製"
 
 msgid "Your transaction failed."
 msgstr "您的交易失敗。"

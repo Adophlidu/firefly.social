@@ -602,6 +602,9 @@ msgstr "トークンカテゴリー"
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
 
+msgid "Wallet addresses"
+msgstr "ウォレットアドレス"
+
 msgid "Not supported route"
 msgstr "サポートされていないルートです"
 
@@ -1797,6 +1800,9 @@ msgstr "6桁の数字である必要があります。"
 
 msgid "Predictions"
 msgstr "予測市場"
+
+msgid "Address copied"
+msgstr "アドレスをコピーしました"
 
 msgid "Your transaction failed."
 msgstr "トランザクションが失敗しました。"

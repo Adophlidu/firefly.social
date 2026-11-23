@@ -2690,6 +2690,9 @@ msgstr "Connect Wallet"
 msgid "Both Teams To Score - 1st Half"
 msgstr "Both Teams To Score - 1st Half"
 
+msgid "Wallet addresses"
+msgstr "Wallet addresses"
+
 msgid "Failed to crop the image."
 msgstr "Failed to crop the image."
 
@@ -7738,6 +7741,9 @@ msgstr "Text with cards"
 
 msgid "Predictions"
 msgstr "Predictions"
+
+msgid "Address copied"
+msgstr "Address copied"
 
 msgid "Ask Question"
 msgstr "Ask Question"
