@@ -2,16 +2,20 @@
 
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
-import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
+import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuActionItem } from '@dimensiondev/ui/MenuActionItem';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
+import { MenuButton as HeadlessMenuButton } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import { memo } from 'react';
@@ -25,18 +29,30 @@ function buildShareUrl(shareId: string) {
     return `${SITE_URL_OFFICIAL}/chat/share/${encodeURIComponent(shareId)}`;
 }
 
-/** Each row holds its own copied state, so only the clicked link shows the check. */
-const CopyShareLinkButton = memo(function CopyShareLinkButton({ url }: { url: string }) {
+/** Copy, open or revoke one share link from a more menu. */
+const ShareLinkActions = memo(function ShareLinkActions({ url, onRevoke }: { url: string; onRevoke: () => void }) {
     const { t } = useLingui();
-    const [copied, copy] = useCopyText('');
+    const [, copy] = useCopyText('');
     return (
-        <IconButton
-            icon={copied ? CheckIcon : CopyIcon}
-            label={copied ? t`Copied` : t`Copy link`}
-            iconProps={copied ? { className: 'text-success' } : undefined}
-            className="text-second"
-            onClick={() => copy(url)}
-        />
+        <MoreActionMenu
+            className="shrink-0"
+            menuButton={<HeadlessMenuButton as={IconButton} icon={MoreIcon} label={t`More`} className="text-second" />}
+        >
+            <MenuGroup className="mt-1 min-w-44">
+                <MenuActionItem icon={<CopyIcon width={18} height={18} />} onSelect={() => copy(url)}>
+                    <Trans>Copy link</Trans>
+                </MenuActionItem>
+                <MenuActionItem
+                    icon={<ExternalLinkIcon width={18} height={18} />}
+                    onSelect={() => window.open(url, '_blank', 'noopener,noreferrer')}
+                >
+                    <Trans>Open link</Trans>
+                </MenuActionItem>
+                <MenuActionItem icon={<DeleteIcon width={18} height={18} />} danger onSelect={onRevoke}>
+                    <Trans>Delete link</Trans>
+                </MenuActionItem>
+            </MenuGroup>
+        </MoreActionMenu>
     );
 });
 
@@ -97,21 +113,7 @@ export const ChatSharedLinks = memo(function ChatSharedLinks({ enabled }: { enab
                         <span className="shrink-0 whitespace-nowrap text-xs text-second">
                             {formatRelativeTime(share.createdAt, { locale: i18n.locale })}
                         </span>
-                        <div className="flex shrink-0 items-center">
-                            <CopyShareLinkButton url={url} />
-                            <IconButton
-                                icon={ExternalLinkIcon}
-                                label={t`Open link`}
-                                className="text-second"
-                                onClick={() => window.open(url, '_blank', 'noopener,noreferrer')}
-                            />
-                            <IconButton
-                                icon={DeleteIcon}
-                                label={t`Delete link`}
-                                className="text-second"
-                                onClick={() => handleRevoke(share.shareId)}
-                            />
-                        </div>
+                        <ShareLinkActions url={url} onRevoke={() => handleRevoke(share.shareId)} />
                     </li>
                 );
             })}
