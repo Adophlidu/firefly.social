@@ -9,6 +9,12 @@ import { useCallback, useState } from 'react';
  */
 const DARK_LOGO_TEAM_IDS = new Set([3218]);
 
+/**
+ * Per-team scale for logos whose source image skews equal-area sizing:
+ * 126452 = 100 Thieves (wide transparent margin), 139562 = GOSH (solid shield, no margin).
+ */
+const LOGO_SCALE: Record<number, number> = { 126452: 1.3, 139562: 0.85 };
+
 /** Wide logos may spill past the square slot by this much so they keep the same visual weight. */
 const SLOT_WIDTH_RATIO = 1.3;
 /** Side of the square every logo's area is normalized to, relative to `size`. */
@@ -78,7 +84,9 @@ export function TeamLogo({ teamId, logo, name, size = 20, className }: TeamLogoP
         );
     }
 
-    const box = aspect ? fitLogo(aspect, size) : { width: size, height: size };
+    const fitted = aspect ? fitLogo(aspect, size) : { width: size, height: size };
+    const scale = (teamId && LOGO_SCALE[teamId]) || 1;
+    const box = { width: Math.round(fitted.width * scale), height: Math.round(fitted.height * scale) };
     return (
         <span
             className={cn('inline-flex shrink-0 items-center justify-center', className)}
@@ -93,7 +101,7 @@ export function TeamLogo({ teamId, logo, name, size = 20, className }: TeamLogoP
                 height={box.height}
                 loading="lazy"
                 onLoad={(event) => measure(event.currentTarget)}
-                className={cn('object-contain', teamId && DARK_LOGO_TEAM_IDS.has(teamId) ? 'invert' : null)}
+                className={cn('shrink-0 object-contain', teamId && DARK_LOGO_TEAM_IDS.has(teamId) ? 'invert' : null)}
                 style={{ width: box.width, height: box.height }}
             />
         </span>
