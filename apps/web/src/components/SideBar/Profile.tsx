@@ -11,6 +11,7 @@ import { useMemo } from 'react';
 import { Link } from '#/components/Link.js';
 import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
 import { usePathname } from '#/esm/navigation.js';
+import { getFireflyProfileUrl } from '#/helpers/getFireflyProfileUrl.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { parseProfileUrl } from '#/helpers/parseProfileUrl.js';
@@ -58,9 +59,16 @@ export function Profile({ collapsed: sideBarCollapsed = false }: ProfileProps) {
         return null;
     }, [connections]);
 
-    const href = primaryProfile ? getProfileUrl(primaryProfile) : profile ? getProfileUrl(profile) : PageRoute.Profile;
     const pathname = usePathname();
     const currentUid = useCurrentFireflyAccountUID();
+    // An account with a Firefly profile lands on it; otherwise fall back to the primary social profile.
+    const href = currentUid
+        ? getFireflyProfileUrl(currentUid)
+        : primaryProfile
+          ? getProfileUrl(primaryProfile)
+          : profile
+            ? getProfileUrl(profile)
+            : PageRoute.Profile;
     const isSelected = useMemo(() => {
         // The Firefly account page (/profile/firefly/:uid[/:tab]) is keyed by uid, which is not
         // in the social/wallet profile list below.
