@@ -24,15 +24,18 @@ export const ChannelAnchor = memo<ChannelAnchorProps>(function ChannelAnchor({
     ...rest
 }) {
     const { id, source } = propChannel;
+    // A lazy channel from a post already has its name and icon; only counts and the owner are
+    // missing, and ChannelTippy loads those on hover. Fetch up front only when the name is missing.
+    const needsFetch = !!propChannel.__lazy__ && !propChannel.name;
     const { data } = useQuery({
-        enabled: !!propChannel.__lazy__,
+        enabled: needsFetch,
         queryKey: ['channel', source, id],
         staleTime: STALE_TIMES.MINUTE_5,
         queryFn: () => resolveSocialMediaProvider(source).getChannelById(id),
         select: (channel) => channel ?? propChannel,
     });
 
-    const channel = propChannel.__lazy__ ? data : propChannel;
+    const channel = needsFetch ? data : propChannel;
     if (!channel) return null;
 
     return (
