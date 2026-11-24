@@ -7,6 +7,7 @@ import {
 import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
+import { FeedLinkPrefetchContext } from '#/contexts/FeedLinkPrefetchContext.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
@@ -34,11 +35,15 @@ export function GridListInPage<T = unknown, C = unknown>({
     const initialTopMostItemIndex = listKey && scrollIndex[listKey] ? Math.max(scrollIndex[listKey] - 2, 0) : 0;
 
     return (
-        <GenericGridListInPage
-            {...rest}
-            queryResult={queryResult}
-            loginFallback={loginRequired && !isLogin ? <NotLoginFallback source={currentSocialSource} /> : undefined}
-            VirtualGridListProps={{ initialTopMostItemIndex, ...VirtualGridListProps }}
-        />
+        <FeedLinkPrefetchContext.Provider value>
+            <GenericGridListInPage
+                {...rest}
+                queryResult={queryResult}
+                loginFallback={
+                    loginRequired && !isLogin ? <NotLoginFallback source={currentSocialSource} /> : undefined
+                }
+                VirtualGridListProps={{ initialTopMostItemIndex, ...VirtualGridListProps }}
+            />
+        </FeedLinkPrefetchContext.Provider>
     );
 }

@@ -11,6 +11,7 @@ import {
 import type { StateSnapshot } from 'react-virtuoso';
 
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
+import { FeedLinkPrefetchContext } from '#/contexts/FeedLinkPrefetchContext.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsSignedIn } from '#/hooks/useIsSignedIn.js';
@@ -64,22 +65,24 @@ export function ListInPage<T = unknown, C = unknown>({
     const listKey = VirtualListProps?.listKey;
 
     return (
-        <GenericListInPage
-            {...rest}
-            queryResult={queryResult}
-            VirtualListProps={VirtualListProps}
-            loadingFallback={rest.loadingFallback ?? (isFeed ? <FeedSkeleton /> : undefined)}
-            loginFallback={
-                loginRequired && !isLogin ? (
-                    <NotLoginFallback
-                        source={isNotSocialSource ? (source as LoginFallbackSource) : currentSocialSource}
-                    />
-                ) : undefined
-            }
-            restoreStateFrom={listKey ? virtuosoState.cached[listKey] : undefined}
-            onScrollStateSnapshot={
-                listKey ? (snapshot: StateSnapshot) => setVirtuosoState('temporary', listKey, snapshot) : undefined
-            }
-        />
+        <FeedLinkPrefetchContext.Provider value>
+            <GenericListInPage
+                {...rest}
+                queryResult={queryResult}
+                VirtualListProps={VirtualListProps}
+                loadingFallback={rest.loadingFallback ?? (isFeed ? <FeedSkeleton /> : undefined)}
+                loginFallback={
+                    loginRequired && !isLogin ? (
+                        <NotLoginFallback
+                            source={isNotSocialSource ? (source as LoginFallbackSource) : currentSocialSource}
+                        />
+                    ) : undefined
+                }
+                restoreStateFrom={listKey ? virtuosoState.cached[listKey] : undefined}
+                onScrollStateSnapshot={
+                    listKey ? (snapshot: StateSnapshot) => setVirtuosoState('temporary', listKey, snapshot) : undefined
+                }
+            />
+        </FeedLinkPrefetchContext.Provider>
     );
 }
