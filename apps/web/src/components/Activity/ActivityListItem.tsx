@@ -51,6 +51,9 @@ function ActivityListItem({ data }: { data: TypeActivityListItem; index?: number
             ) : null}
             <Link
                 href={withLocationParams(href, CARRIED_URL_PARAM_KEYS)}
+                // Ended activities are rarely opened, and some still point at rewritten
+                // iframe hosts (e.g. /prophet-iframe) that 404 as an RSC prefetch.
+                prefetch={isEnded ? false : undefined}
                 // bprogress reads data-prevent-progress at click time; data-disable-progress
                 // is only checked when the anchor is inserted, before offlineExpired resolves.
                 data-prevent-progress={blockNavigation}
