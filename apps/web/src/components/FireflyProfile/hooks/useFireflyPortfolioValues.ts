@@ -4,7 +4,7 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { chains, visibleChains } from '@dimensiondev/web3/chains/eth';
 import { solana } from '@dimensiondev/web3/chains/sol';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
-import { queryOptions, useQuery } from '@tanstack/react-query';
+import { queryOptions, skipToken, useQuery } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 import { compact } from 'lodash-es';
 
@@ -15,6 +15,7 @@ import { getMultiChainTokenList } from '#/providers/firefly/endpoint/getMultiCha
 import { fetchPredictionProfile } from '#/providers/firefly/prediction/fetchPredictionProfile.js';
 import { getPolymarketAccount } from '#/providers/firefly/prediction/getPolymarketAccount.js';
 import { getPolymarketProfileBalance } from '#/providers/firefly/prediction/getPolymarketProfileBalance.js';
+import { getPredictionPortfolio } from '#/providers/firefly/prediction/getPredictionPortfolio.js';
 
 /** The wallet lists holdings on its visible chains but totals them over every chain. */
 const LIST_CHAIN_IDS = [...visibleChains.map((chain) => chain.id), solana.id];
@@ -36,9 +37,8 @@ export function fireflyProfileTokensQueryOptions(addresses: string[]) {
 }
 
 /**
- * Proxy (Safe) of the viewer's own Polymarket account, as the wallet reads it. The account is
- * backend-managed and not derivable from the Firefly EVM wallet, and getAccount is
- * session-scoped, so other viewers get null.
+ * Proxy (Safe) of the viewer's own Polymarket account, as the wallet reads it. getAccount is
+ * session-scoped, so other viewers get null; useFireflyProfilePredictionsProxy covers them.
  */
 export function useFireflyProfilePolymarketProxy() {
     const { uid, isOwner } = useFireflyProfile();
@@ -50,6 +50,27 @@ export function useFireflyProfilePolymarketProxy() {
         queryFn: async () => (await getPolymarketAccount())?.proxyAddress ?? null,
     });
     return { proxy: isOwner ? (data ?? null) : null, isLoading: isOwner && isLoading };
+}
+
+/**
+ * Polymarket proxy of the profile's Firefly account for any viewer. The owner reads it from
+ * getAccount; other viewers ask the public /v1/bets/portfolio, which maps the Firefly EVM wallet
+ * to the same proxy (the deposit wallet when one exists). The EVM wallet itself is never the
+ * proxy, so it can't be used in its place.
+ */
+export function useFireflyProfilePredictionsProxy() {
+    const { evmAddress, isOwner } = useFireflyProfile();
+    const own = useFireflyProfilePolymarketProxy();
+    const evm = !isOwner && evmAddress && isValidAddressEthereum(evmAddress) ? evmAddress : null;
+    const lookup = useQuery({
+        // Shares the cache with the wallet profile's PredictionProfilesCard.
+        queryKey: ['bets', 'profiles', evm?.toLowerCase()],
+        staleTime: STALE_TIMES.MINUTE_5,
+        queryFn: evm ? () => getPredictionPortfolio([evm], { platform: PREDICTION_PLATFORM }) : skipToken,
+        select: (data) => data?.result?.find((item) => item.platform === PREDICTION_PLATFORM)?.proxy || null,
+    });
+    if (isOwner) return own;
+    return { proxy: lookup.data ?? null, isLoading: lookup.isLoading };
 }
 
 /** The Polymarket profile behind a proxy address; shared with the Predictions list. */

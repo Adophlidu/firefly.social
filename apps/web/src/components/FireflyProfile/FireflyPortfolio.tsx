@@ -1,6 +1,7 @@
 'use client';
 
 import { IS_PRODUCTION } from '@dimensiondev/constants';
+import { PredictionPlatform } from '@dimensiondev/enums';
 import { CardIcon } from '@dimensiondev/icons/CardIcon';
 import { PerpetualsIcon } from '@dimensiondev/icons/PerpetualsIcon';
 import { PredictionsIcon } from '@dimensiondev/icons/PredictionsIcon';
@@ -14,12 +15,17 @@ import { Trans } from '@lingui/react/macro';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { type ComponentType, memo, type ReactNode, type SVGProps, useState } from 'react';
 
-import { useFireflyPortfolioValues } from '#/components/FireflyProfile/hooks/useFireflyPortfolioValues.js';
+import {
+    useFireflyPortfolioValues,
+    useFireflyProfilePredictionsProxy,
+} from '#/components/FireflyProfile/hooks/useFireflyPortfolioValues.js';
 import { PortfolioChart } from '#/components/FireflyProfile/PortfolioChart.js';
 import { PortfolioPercent, PortfolioValue } from '#/components/FireflyProfile/PortfolioValue.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
+import { Link } from '#/esm/Link.js';
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
 import { getWalletPortfolioChart, getWalletPortfolioSummary } from '#/providers/firefly/endpoint/getWalletPortfolio.js';
 import { PORTFOLIO_RANGES, type PortfolioRange, type WalletPortfolioAccount } from '#/providers/types/Firefly.js';
@@ -33,6 +39,8 @@ interface ModuleCardProps {
     /** 24h change from the portfolio summary. */
     account?: WalletPortfolioAccount;
     loading: boolean;
+    /** Page the card links to; takes precedence over onClick. */
+    href?: string;
     /** Owner only: opens this module in the Firefly Wallet drawer. */
     onClick?: () => void;
     /** Controls at the right of the title row, outside the card's click target. */
@@ -46,6 +54,7 @@ const ModuleCard = memo(function ModuleCard({
     value,
     account,
     loading,
+    href,
     onClick,
     actions,
 }: ModuleCardProps) {
@@ -72,7 +81,11 @@ const ModuleCard = memo(function ModuleCard({
         </>
     );
     const className = 'flex flex-col rounded-xl bg-bg p-3 text-left';
-    const card = onClick ? (
+    const card = href ? (
+        <Link href={href} className={cn(className, 'w-full hover:bg-lightBg')}>
+            {content}
+        </Link>
+    ) : onClick ? (
         <button type="button" onClick={onClick} className={cn(className, 'w-full hover:bg-lightBg')}>
             {content}
         </button>
@@ -113,6 +126,8 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
     const loading = !!address && (isSummaryLoading || values.isLoading);
     const total = summary?.total_assets;
     const open = (path: string) => (isOwner ? () => openFireflyWallet({ path }) : undefined);
+
+    const { proxy: predictionsProxy } = useFireflyProfilePredictionsProxy();
 
     return (
         <div className="flex flex-col gap-4 px-6 py-4">
@@ -169,6 +184,11 @@ export const FireflyPortfolio = memo(function FireflyPortfolio() {
                     value={address ? values.predictions : undefined}
                     account={summary?.predictions}
                     loading={loading}
+                    href={
+                        predictionsProxy
+                            ? RouteResolver.betsProfile(predictionsProxy, { platform: PredictionPlatform.Polymarket })
+                            : undefined
+                    }
                     onClick={open('/bet')}
                 />
                 <ModuleCard

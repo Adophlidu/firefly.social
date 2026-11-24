@@ -9,16 +9,14 @@ import { memo, Suspense } from 'react';
 import { FireflyPredictionPositions } from '#/components/FireflyProfile/FireflyPredictionPositions.js';
 import {
     fireflyProfilePredictionQueryOptions,
-    useFireflyProfilePolymarketProxy,
+    useFireflyProfilePredictionsProxy,
 } from '#/components/FireflyProfile/hooks/useFireflyPortfolioValues.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
 
 /** Open positions of the Polymarket account behind the Firefly EVM wallet. */
 export const FireflyPredictions = memo(function FireflyPredictions() {
-    const { uid, evmAddress, isOwner } = useFireflyProfile();
-    const { proxy: ownProxy, isLoading: isProxyLoading } = useFireflyProfilePolymarketProxy();
-    // Only the owner can resolve the real proxy; other viewers keep the EVM wallet lookup.
-    const proxy = isOwner ? ownProxy : evmAddress;
+    const { uid, evmAddress } = useFireflyProfile();
+    const { proxy, isLoading: isProxyLoading } = useFireflyProfilePredictionsProxy();
     const { data: predictionProfile, isLoading } = useQuery(fireflyProfilePredictionQueryOptions(proxy));
 
     if (isProxyLoading || isLoading) return <Loading />;
