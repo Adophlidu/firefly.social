@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
+import { BackButton } from '@dimensiondev/ui/BackButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
@@ -13,5 +13,6 @@ interface ComebackProps {
 export const Comeback = memo<ComebackProps>(function Comeback({ className }) {
     const comeback = useComeBack();
 
-    return <ArrowLeftIcon width={24} height={24} className={cn('cursor-pointer', className)} onClick={comeback} />;
+    // The negative margin keeps the 36px hover box from shifting the header layout.
+    return <BackButton className={cn('-m-1.5', className)} onClick={comeback} />;
 });

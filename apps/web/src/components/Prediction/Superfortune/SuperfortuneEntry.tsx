@@ -4,11 +4,13 @@ import { FileMimeType, type Locale } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
+import { cn } from '@dimensiondev/utils/cn';
 import { downloadImage } from '@dimensiondev/utils/downloadImage';
 import { fetchImageAsPNG } from '@dimensiondev/utils/fetchImageAsPNG';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback, useMemo, useState } from 'react';
 
+import { DETAIL_HEADER_ACTION_CLASS_NAME } from '#/components/DetailHeader.js';
 import { SuperfortuneModal } from '#/components/Prediction/Superfortune/SuperfortuneModal.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
@@ -80,7 +82,11 @@ export const SuperfortuneEntry = memo(function SuperfortuneEntry({ matchKey, loc
 
     return (
         <>
-            <ClickableButton className="shrink-0 cursor-pointer" aria-label={t`Sign Decoded`} onClick={onEntryClick}>
+            <ClickableButton
+                className={cn('inline-flex cursor-pointer items-center', DETAIL_HEADER_ACTION_CLASS_NAME)}
+                aria-label={t`Sign Decoded`}
+                onClick={onEntryClick}
+            >
                 <SuperfortuneSpinningIcon size={24} />
             </ClickableButton>
             <SuperfortuneModal
