@@ -1,0 +1,19 @@
+diff --git a/dist/utils/active-element-history.d.ts b/dist/utils/active-element-history.d.ts
+--- a/dist/utils/active-element-history.d.ts
++++ b/dist/utils/active-element-history.d.ts
+@@ -1 +1,4 @@
+-export declare let history: (HTMLOrSVGElement & Element)[];
++export declare let history: {
++    slice(): (HTMLOrSVGElement & Element)[];
++    find(predicate: (element: HTMLOrSVGElement & Element) => boolean): (HTMLOrSVGElement & Element) | undefined;
++};
+diff --git a/dist/utils/active-element-history.js b/dist/utils/active-element-history.js
+--- a/dist/utils/active-element-history.js
++++ b/dist/utils/active-element-history.js
+@@ -1 +1,5 @@
+-import{onDocumentReady as d}from'./document-ready.js';import*as u from'./dom.js';import{focusableSelector as i}from'./focus-management.js';let n=[];d(()=>{function e(t){if(!u.isHTMLorSVGElement(t.target)||t.target===document.body||n[0]===t.target)return;let r=t.target;r=r.closest(i),n.unshift(r!=null?r:t.target),n=n.filter(o=>o!=null&&o.isConnected),n.splice(10)}window.addEventListener("click",e,{capture:!0}),window.addEventListener("mousedown",e,{capture:!0}),window.addEventListener("focus",e,{capture:!0}),document.body.addEventListener("click",e,{capture:!0}),document.body.addEventListener("mousedown",e,{capture:!0}),document.body.addEventListener("focus",e,{capture:!0})});export{n as history};
++import{onDocumentReady as d}from'./document-ready.js';import*as u from'./dom.js';import{focusableSelector as i}from'./focus-management.js';
++// Firefly patch: keep WeakRefs instead of elements. The array was only pruned on the next
++// click/focus, so elements unmounted by client-side navigation kept whole detached page
++// subtrees alive. Consumers (FocusTrap, Combobox) only call `slice()` and `find()`.
++let refs=[];function l(){return refs.map(r=>r.deref()).filter(o=>o!=null&&o.isConnected)}let n={slice:l,find(f){return l().find(f)}};d(()=>{function e(t){if(!u.isHTMLorSVGElement(t.target)||t.target===document.body)return;let h=l();if(h[0]===t.target){refs=h.map(o=>new WeakRef(o));return}let r=t.target;r=r.closest(i),h.unshift(r!=null?r:t.target),refs=h.slice(0,10).map(o=>new WeakRef(o))}window.addEventListener("click",e,{capture:!0}),window.addEventListener("mousedown",e,{capture:!0}),window.addEventListener("focus",e,{capture:!0}),document.body.addEventListener("click",e,{capture:!0}),document.body.addEventListener("mousedown",e,{capture:!0}),document.body.addEventListener("focus",e,{capture:!0})});export{n as history};

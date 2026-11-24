@@ -265,6 +265,7 @@ packageExtensionsChecksum: sha256-fsZHABXPJcYmzClzTUJQvF0HDyOcjPjuQfy4BB4u4sg=
 
 patchedDependencies:
   '@bprogress/react@1.2.7': 3d93bf2b4bd75698aeb8a72bc0809137aee2279d0441437dd5650bb18831d402
+  '@headlessui/react@2.2.10': 510f0858903eb2ba88686357158d754e20b9f9241589c9e64632b19c8d97ac4b
   '@lens-protocol/client@0.0.0-canary-20250430134539': fbddbb1cb15cf186d59a2b3a579f1fd95abc62664e0bf8215d31f1ffc4eec81d
   '@lexical/react@0.18.0': 5345a2ee428bf9e42532162c2bfc30b0abbd2ddbe25163f76cbfea27db754379
   '@safe-global/safe-apps-sdk@9.1.0': 7e7f6df192e16a316ac56300668b43c67faf259fb23cbdd8658f57463fb46249
@@ -635,7 +636,7 @@ importers:
         version: link:../../workers/client
       '@headlessui/react':
         specifier: ^2.2.10
-        version: 2.2.10(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+        version: 2.2.10(patch_hash=510f0858903eb2ba88686357158d754e20b9f9241589c9e64632b19c8d97ac4b)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@supabase/realtime-js':
         specifier: ^2.110.9
         version: 2.110.9
@@ -950,7 +951,7 @@ importers:
         version: link:../../workers/snap
       '@headlessui/react':
         specifier: ^2.2.10
-        version: 2.2.10(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+        version: 2.2.10(patch_hash=510f0858903eb2ba88686357158d754e20b9f9241589c9e64632b19c8d97ac4b)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@lingui/core':
         specifier: 6.9.1
         version: 6.9.1(@babel/core@7.29.7(supports-color@10.2.2))(babel-plugin-macros@3.1.0)
@@ -1438,7 +1439,7 @@ importers:
         version: 0.2.16(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(react@19.2.9)(zod@4.6.6)
       '@headlessui/react':
         specifier: ^2.2.10
-        version: 2.2.10(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+        version: 2.2.10(patch_hash=510f0858903eb2ba88686357158d754e20b9f9241589c9e64632b19c8d97ac4b)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@lens-chain/storage-client':
         specifier: ^1.0.6
         version: 1.0.6
@@ -2236,7 +2237,7 @@ importers:
         version: link:../../workers/snap
       '@headlessui/react':
         specifier: ^2.2.10
-        version: 2.2.10(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+        version: 2.2.10(patch_hash=510f0858903eb2ba88686357158d754e20b9f9241589c9e64632b19c8d97ac4b)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@lingui/core':
         specifier: 6.9.1
         version: 6.9.1(@babel/core@7.29.7(supports-color@10.2.2))(babel-plugin-macros@3.1.0)
@@ -18347,7 +18348,7 @@ snapshots:
       protobufjs: 7.6.6
       yargs: 17.7.2
 
-  '@headlessui/react@2.2.10(react-dom@19.2.9(react@19.2.9))(react@19.2.9)':
+  '@headlessui/react@2.2.10(patch_hash=510f0858903eb2ba88686357158d754e20b9f9241589c9e64632b19c8d97ac4b)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)':
     dependencies:
       '@floating-ui/react': 0.26.28(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@react-aria/focus': 3.22.1(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
@@ -24040,7 +24041,7 @@ snapshots:
     optionalDependencies:
       vite: 7.3.8(@types/node@22.19.21)(jiti@1.21.7)(lightningcss@1.33.0)(terser@5.48.0)(yaml@2.9.0)
 
-  '@vitest/mocker@4.1.12(vite@8.3.8(@types/node@22.19.21)(jiti@1.21.7)(yaml@2.9.0))':
+  '@vitest/mocker@4.1.12(vite@8.3.8(@types/node@22.19.21)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.48.0)(yaml@2.9.0))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
@@ -32082,7 +32083,7 @@ snapshots:
   vitest@4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.19.21)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(supports-color@10.2.2))(vite@8.3.8(@types/node@22.19.21)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.48.0)(yaml@2.9.0)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.3.8(@types/node@22.19.21)(jiti@1.21.7)(yaml@2.9.0))
+      '@vitest/mocker': 4.1.12(vite@8.3.8(@types/node@22.19.21)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.48.0)(yaml@2.9.0))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
