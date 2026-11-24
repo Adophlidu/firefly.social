@@ -28,7 +28,7 @@ describe('optimizeCDNImageSize', () => {
         it('adds width/height (scaled by dpr) with sharpen for small images', () => {
             const url = 'https://imagedelivery.net/abc123/xyz-456/original';
             expect(optimizeCDNImageSize(url, 40, 40, 2)).toBe(
-                'https://imagedelivery.net/abc123/xyz-456/w=80,h=80,sharpen=3,onerror=redirect',
+                'https://imagedelivery.net/abc123/xyz-456/w=80,h=80,sharpen=3,f=webp,onerror=redirect',
             );
         });
     });

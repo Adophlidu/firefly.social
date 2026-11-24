@@ -79,6 +79,9 @@ export const Avatar = memo(function Avatar({
 
     const resource = useResourceFallback(fallbacks);
     const imageSrc = resource.src;
+    // A src that already loaded once is decoded in the same frame, so a remount (e.g. a page
+    // switch) does not flash the empty circle. Matters most for async-decoded AVIF.
+    const isLoaded = !!imageSrc && !resource.loading;
 
     // Nothing ever loaded (every candidate failed). Keep the slot's size without
     // a network request: a CSS circle placeholder. In practice the success cache
@@ -96,7 +99,8 @@ export const Avatar = memo(function Avatar({
         // eslint-disable-next-line @next/next/no-img-element
         <img
             {...rest}
-            loading="lazy"
+            loading={isLoaded ? 'eager' : 'lazy'}
+            decoding={isLoaded ? 'sync' : 'async'}
             className={cn('bg-secondary max-w-none rounded-full object-cover', className)}
             style={{
                 height: size,
@@ -108,6 +112,10 @@ export const Avatar = memo(function Avatar({
             height={size}
             alt={rest.alt}
             onError={resource.onError}
+            onLoad={(event) => {
+                resource.onLoad();
+                rest.onLoad?.(event);
+            }}
         />
     );
 });

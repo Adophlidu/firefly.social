@@ -24,11 +24,12 @@ const coinGecko = /https:\/\/coin-images\.coingecko\.com\/coins\/images\/(\d+)\/
 export function optimizeCDNImageSize(url: string, width: number, height = width, dpr = 2) {
     // CloudFlare: https://developers.cloudflare.com/images/transform-images/
     if (cloudflare.test(url)) {
+        // f=webp: the default AVIF decodes asynchronously, so a remounted <img> flashes empty.
         // when the image is too small, the result is very blurry.
         if (width < 100 || height < 100) {
-            return url.replace(/original$/, `w=${width * dpr},h=${height * dpr},sharpen=3,onerror=redirect`);
+            return url.replace(/original$/, `w=${width * dpr},h=${height * dpr},sharpen=3,f=webp,onerror=redirect`);
         }
-        return url.replace(/original$/, `w=${width * dpr},h=${height * dpr},onerror=redirect`);
+        return url.replace(/original$/, `w=${width * dpr},h=${height * dpr},f=webp,onerror=redirect`);
     }
     /**
      * Imgur: https://www.reddit.com/r/YouShouldKnow/comments/2r6fyo/ysk_that_adding_a_lowercase_l_before_the_jpg_in/
