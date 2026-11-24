@@ -17,12 +17,12 @@ const TAB_TITLES: Record<FireflyProfileTab, ReactNode> = {
     [FireflyProfileTab.Trades]: <Trans>Trades</Trans>,
 };
 
-/** Same sticky shell as ProfileCategoryTabs, docked under the 64px outlined title bar. */
+/** Same sticky shell as ProfileCategoryTabs, docked under the 60px title bar. */
 export const FireflyProfileTabs = memo(function FireflyProfileTabs({ uid }: { uid: string }) {
     const segment = useSelectedLayoutSegment();
     const tab = segment && isFireflyProfileTab(segment) ? segment : FireflyProfileTab.Portfolio;
     return (
-        <div className="sticky top-0 z-20 mt-[-64px] flex h-[112px] items-center border-b border-lightLineSecond bg-primaryBottom px-6 pt-[64px] dark:border-line">
+        <div className="sticky top-0 z-20 mt-[-60px] flex h-[108px] items-center border-b border-lightLineSecond bg-primaryBottom px-6 pt-[60px] dark:border-line">
             <UnderlineTabs
                 size="md"
                 sticky={false}

@@ -13,7 +13,8 @@ export const DETAIL_HEADER_ACTION_CLASS_NAME =
 
 /** The same box for menus that default to a filled button (the More menus): ghost, background on hover only. */
 export const DETAIL_HEADER_GHOST_ACTION_CLASS_NAME = cn(
-    'bg-transparent dark:bg-transparent',
+    // dark:bg-transparent outranks hover:bg-lightBg, so dark mode restates the hover background.
+    'bg-transparent dark:bg-transparent dark:hover:bg-lightBg dark:active:bg-lightBg',
     DETAIL_HEADER_ACTION_CLASS_NAME,
 );
 
