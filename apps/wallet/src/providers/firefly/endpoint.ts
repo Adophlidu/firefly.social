@@ -50,6 +50,10 @@ import {
     type PerpsWithdrawStatusResponse,
     type PolymarketAccount,
     type PolymarketActivityResponse,
+    type PolymarketAutoRedeemAction,
+    type PolymarketAutoRedeemBody,
+    type PolymarketAutoRedeemChallengeResponse,
+    type PolymarketAutoRedeemResponse,
     type PolymarketBatchClaimV2Body,
     type PolymarketClaimV2Response,
     type PolymarketDepositAddressesResponse,
@@ -438,6 +442,27 @@ export class FireflyEndpoint extends Fetch {
             throw new Error(resolvedData.error_message || 'Failed to claim');
         }
         return { ...resolvedData, hash: resolvedData.hash };
+    }
+
+    async polymarketAutoRedeemChallenge(action: PolymarketAutoRedeemAction) {
+        const result = await this.post<PolymarketAutoRedeemChallengeResponse>(
+            '/polymarket/v2/polymarket/auto-redeem/challenge',
+            { action },
+        );
+        return resolveFireflyResponseData(result.data);
+    }
+
+    async polymarketSetAutoRedeem(action: PolymarketAutoRedeemAction, body: PolymarketAutoRedeemBody) {
+        const result = await this.post<PolymarketAutoRedeemResponse>(
+            `/polymarket/v2/polymarket/auto-redeem/${action}`,
+            body,
+        );
+        const resolvedData = resolveFireflyResponseData(result.data);
+        // An empty hash with status 'success' means the chain is already in the target state — still a success.
+        if (resolvedData.status !== 'success') {
+            throw new Error(resolvedData.error_message || 'auto redeem update failed');
+        }
+        return resolvedData;
     }
 
     async getPolymarketToWinAmount(

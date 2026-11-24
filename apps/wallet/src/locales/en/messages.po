@@ -107,6 +107,9 @@ msgstr "Positions"
 msgid "Alphabetically"
 msgstr "Alphabetically"
 
+msgid "Automatically claim your winnings and close resolved markets. Once enabled, resolved positions will be settled into your balance without manual actions."
+msgstr "Automatically claim your winnings and close resolved markets. Once enabled, resolved positions will be settled into your balance without manual actions."
+
 msgid "in your Firefly wallet"
 msgstr "in your Firefly wallet"
 
@@ -210,6 +213,9 @@ msgstr "Failed to deposit."
 
 msgid "Pay"
 msgstr "Pay"
+
+msgid "Turn On"
+msgstr "Turn On"
 
 msgid "MAX"
 msgstr "MAX"
@@ -398,6 +404,9 @@ msgstr "Close lost position"
 msgid "More wallets"
 msgstr "More wallets"
 
+msgid "Enable Auto Redeem"
+msgstr "Enable Auto Redeem"
+
 msgid "Market not found"
 msgstr "Market not found"
 
@@ -529,6 +538,9 @@ msgstr "Are you sure you want to cancel this order?<0/>Once cancelled, it cannot
 
 msgid "Avg. Price"
 msgstr "Avg. Price"
+
+msgid "Failed to disable Auto Redeem"
+msgstr "Failed to disable Auto Redeem"
 
 msgid "Margin Required"
 msgstr "Margin Required"
@@ -1007,6 +1019,9 @@ msgstr "Enter no more than 2 decimal places"
 msgid "No tokens available"
 msgstr "No tokens available"
 
+msgid "Failed to enable Auto Redeem"
+msgstr "Failed to enable Auto Redeem"
+
 msgid "Send"
 msgstr "Send"
 
@@ -1045,6 +1060,9 @@ msgstr "Migrate to Polymarket V2"
 
 msgid "Hide balances"
 msgstr "Hide balances"
+
+msgid "Disable Auto Redeem"
+msgstr "Disable Auto Redeem"
 
 msgid "Network error. Please try again."
 msgstr "Network error. Please try again."
@@ -1205,6 +1223,9 @@ msgstr "TP Price"
 msgid "Enter an order size."
 msgstr "Enter an order size."
 
+msgid "Polymarket auto redeem"
+msgstr "Polymarket auto redeem"
+
 msgid "The position is no longer available."
 msgstr "The position is no longer available."
 
@@ -1290,6 +1311,9 @@ msgstr "With <0>{0}</0>"
 msgid "You need {0} more to place this order."
 msgstr "You need {0} more to place this order."
 
+msgid "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
+msgstr "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
+
 msgid "Some token data could not be loaded."
 msgstr "Some token data could not be loaded."
 
@@ -1367,6 +1391,9 @@ msgstr "Something went wrong"
 
 msgid "Instructions"
 msgstr "Instructions"
+
+msgid "🎉 Auto Redeem enabled. All pending positions settled."
+msgstr "🎉 Auto Redeem enabled. All pending positions settled."
 
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
@@ -1577,6 +1604,9 @@ msgstr "Auto"
 msgid "Liq. Price"
 msgstr "Liq. Price"
 
+msgid "Show Polymarket private key"
+msgstr "Show Polymarket private key"
+
 msgid "Select"
 msgstr "Select"
 
@@ -1660,6 +1690,9 @@ msgstr "Entry Price"
 
 msgid "View on Explorer"
 msgstr "View on Explorer"
+
+msgid "Turn Off"
+msgstr "Turn Off"
 
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
@@ -1917,6 +1950,9 @@ msgstr "Value"
 
 msgid "Quick Buy"
 msgstr "Quick Buy"
+
+msgid "Auto Redeem disabled."
+msgstr "Auto Redeem disabled."
 
 msgid "Your tokens"
 msgstr "Your tokens"

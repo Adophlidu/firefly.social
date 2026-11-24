@@ -107,6 +107,9 @@ msgstr "Posiciones"
 msgid "Alphabetically"
 msgstr "Alfabéticamente"
 
+msgid "Automatically claim your winnings and close resolved markets. Once enabled, resolved positions will be settled into your balance without manual actions."
+msgstr "Reclama automáticamente tus ganancias y cierra los mercados resueltos. Una vez activado, las posiciones resueltas se liquidarán en tu saldo sin acciones manuales."
+
 msgid "in your Firefly wallet"
 msgstr "en su billetera Firefly"
 
@@ -210,6 +213,9 @@ msgstr "No se pudo depositar."
 
 msgid "Pay"
 msgstr "Pagar"
+
+msgid "Turn On"
+msgstr "Activar"
 
 msgid "MAX"
 msgstr "MÁX"
@@ -398,6 +404,9 @@ msgstr "Cerrar posición con pérdida"
 msgid "More wallets"
 msgstr "Más billeteras"
 
+msgid "Enable Auto Redeem"
+msgstr "Activar el canje automático"
+
 msgid "Market not found"
 msgstr "Mercado no encontrado"
 
@@ -529,6 +538,9 @@ msgstr "¿Está seguro de que desea cancelar esta orden?<0/>Una vez cancelada, n
 
 msgid "Avg. Price"
 msgstr "Precio prom."
+
+msgid "Failed to disable Auto Redeem"
+msgstr "No se pudo desactivar el canje automático"
 
 msgid "Margin Required"
 msgstr "Margen requerido"
@@ -1007,6 +1019,9 @@ msgstr "Introduce como máximo 2 decimales"
 msgid "No tokens available"
 msgstr "No hay tokens disponibles"
 
+msgid "Failed to enable Auto Redeem"
+msgstr "No se pudo activar el canje automático"
+
 msgid "Send"
 msgstr "Enviar"
 
@@ -1045,6 +1060,9 @@ msgstr "Migrar a Polymarket V2"
 
 msgid "Hide balances"
 msgstr "Ocultar saldos"
+
+msgid "Disable Auto Redeem"
+msgstr "Desactivar el canje automático"
 
 msgid "Network error. Please try again."
 msgstr "Error de red. Inténtelo nuevamente."
@@ -1205,6 +1223,9 @@ msgstr "Precio de TP"
 msgid "Enter an order size."
 msgstr "Introduce una cantidad de orden."
 
+msgid "Polymarket auto redeem"
+msgstr "Canje automático de Polymarket"
+
 msgid "The position is no longer available."
 msgstr "La posición ya no está disponible."
 
@@ -1290,6 +1311,9 @@ msgstr "Con <0>{0}</0>"
 msgid "You need {0} more to place this order."
 msgstr "Necesitas {0} más para colocar esta orden."
 
+msgid "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
+msgstr "¿Seguro que quieres desactivar el canje automático? Tendrás que reclamar las ganancias y cerrar los mercados resueltos manualmente."
+
 msgid "Some token data could not be loaded."
 msgstr "No se pudieron cargar algunos datos del token."
 
@@ -1367,6 +1391,9 @@ msgstr "Algo salió mal"
 
 msgid "Instructions"
 msgstr "Instrucciones"
+
+msgid "🎉 Auto Redeem enabled. All pending positions settled."
+msgstr "🎉 Canje automático activado. Todas las posiciones pendientes han sido liquidadas."
 
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "Ingrese una dirección de correo válida. Si desea restablecer su PIN, se enviará un código de verificación a este correo."
@@ -1577,6 +1604,9 @@ msgstr "Automático"
 msgid "Liq. Price"
 msgstr "Precio Liq."
 
+msgid "Show Polymarket private key"
+msgstr "Mostrar la clave privada de Polymarket"
+
 msgid "Select"
 msgstr "Seleccionar"
 
@@ -1660,6 +1690,9 @@ msgstr "Precio de entrada"
 
 msgid "View on Explorer"
 msgstr "Ver en el explorador"
+
+msgid "Turn Off"
+msgstr "Desactivar"
 
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
@@ -1917,6 +1950,9 @@ msgstr "Valor"
 
 msgid "Quick Buy"
 msgstr "Compra rápida"
+
+msgid "Auto Redeem disabled."
+msgstr "Canje automático desactivado."
 
 msgid "Your tokens"
 msgstr "Sus tokens"

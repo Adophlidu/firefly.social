@@ -42,6 +42,8 @@ export enum WalletTelemetryEventId {
     BETS_POSITION_CLOSE_CLICK = 'bets_position_close_click',
     BETS_CLAIM_PROCEEDS_OPEN_SUCCESS = 'bets_claim_proceeds_open_success',
     BETS_CLAIM_PROCEEDS_CLICK = 'bets_claim_proceeds_click',
+    BETS_AUTO_REDEEM_OPEN_SUCCESS = 'bets_auto_redeem_open_success',
+    BETS_AUTO_REDEEM_CLICK = 'bets_auto_redeem_click',
     BETS_EXPLORE_BETS_OPEN_SUCCESS = 'bets_explore_bets_open_success',
     BETS_RECENT_ACTIVITY_OPEN_SUCCESS = 'bets_recent_activity_open_success',
     BETS_MARKET_BUY_OPEN_SUCCESS = 'bets_market_buy_open_success',

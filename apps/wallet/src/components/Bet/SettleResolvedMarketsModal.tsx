@@ -5,13 +5,14 @@ import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-b
 import { formatPercentRateMin } from '@dimensiondev/utils/formatPercentRate';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
 import { Trans } from '@lingui/react/macro';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 import { useMemo, useState } from 'react';
 import type { Address, Hash } from 'viem';
 import { polygon } from 'viem/chains';
 import { useConfig } from 'wagmi';
 
+import { AutoRedeemDialog } from '#/components/Bet/AutoRedeemDialog.js';
 import { PositionShareSheet } from '#/components/Bet/PositionShare.js';
 import { Button } from '#/components/Button.js';
 import { DialogOrDrawerContent, DialogOrDrawerHeader, DialogOrDrawerTitle } from '#/components/DialogOrDrawer.js';
@@ -24,6 +25,7 @@ import { getWinningsShareImagePayload } from '#/helpers/polymarketShareImage.js'
 import { usePolymarketShareIdentity } from '#/hooks/usePolymarketShareIdentity.js';
 import { useSignMessageWithPrivy } from '#/hooks/useSignMessageWithPrivy.js';
 import type { PolymarketClaimV2Item, PolymarketPosition } from '#/providers/types/Firefly.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getPolymarketWithdrawableAmountQueryOptions } from '#/queries/firefly/getPolymarketWithdrawableAmountQueryOptions.js';
 import { getPolymarketUserValueQueryOptions } from '#/queries/polymarket/getPolymarketUserValueQueryOptions.js';
 import { showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';
@@ -55,6 +57,10 @@ export function SettleResolvedMarketsModal({
     const queryClient = useQueryClient();
     const signMessage = useSignMessageWithPrivy();
     const [open, setOpen] = useState(false);
+    const [autoRedeemOpen, setAutoRedeemOpen] = useState(false);
+    // Absent field = backend has not shipped auto-redeem yet; the opt-in link stays hidden.
+    const { data: polymarketAccount } = useQuery(getPolymarketAccountQueryOptions());
+    const autoRedeemEnabled = polymarketAccount?.auto_redeem_enabled;
 
     // Build claim items for batch API (only winning items)
     const claimItems = useMemo(() => {
@@ -155,6 +161,18 @@ export function SettleResolvedMarketsModal({
                             <Trans>Great job predicting the future!</Trans>
                         </div>
                     </div>
+                    {autoRedeemEnabled === false ? (
+                        <>
+                            <button
+                                type="button"
+                                className="mx-auto flex h-9 shrink-0 items-center rounded-full bg-highlight/10 px-4 text-sm font-semibold text-highlight"
+                                onClick={() => setAutoRedeemOpen(true)}
+                            >
+                                <Trans>Enable Auto Redeem</Trans>
+                            </button>
+                            <AutoRedeemDialog action="enable" open={autoRedeemOpen} onOpenChange={setAutoRedeemOpen} />
+                        </>
+                    ) : null}
                     {winningItems.map((x) => {
                         const betUsd = BigNumber(x.shares ?? 0).times(x.avg_price ?? 0);
                         const betText = formatPnlUSD(betUsd.toString());

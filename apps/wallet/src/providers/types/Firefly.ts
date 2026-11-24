@@ -137,10 +137,17 @@ export interface SearchTokenInfo {
 
 export type SearchTokenInfosResponse = Response<SearchTokenInfo[]>;
 
-export type PolymarketAccount = Response<{
+export interface PolymarketAccountData {
+    /** MPC wallet bound to the account; auto-redeem challenges must be signed with it. */
     address: Address;
     proxyAddress: Address;
-}>;
+    /** Deposit wallet; "" on legacy Safe accounts — still supports auto-redeem, never a reason to hide entries. */
+    depositAddress: string;
+    /** True only when all 3 on-chain operator approvals are on. Absent = old backend or chain read failed; hide all auto-redeem UI. */
+    auto_redeem_enabled?: boolean;
+}
+
+export type PolymarketAccount = Response<PolymarketAccountData>;
 
 export type PolymarketUpgradeTaskResponse = Response<{
     is_approved: boolean;
@@ -351,6 +358,19 @@ export interface PolymarketBatchClaimV2Body {
 }
 
 export type PolymarketClaimV2Response = Response<PolymarketClaimResult>;
+
+export type PolymarketAutoRedeemAction = 'enable' | 'disable';
+
+/** Challenge from `POST /polymarket/v2/polymarket/auto-redeem/challenge`; `message` must be signed verbatim. */
+export type PolymarketAutoRedeemChallengeResponse = Response<{ message: string; expires_at: number }>;
+
+/** Body of `POST /polymarket/v2/polymarket/auto-redeem/{enable,disable}`; `original_message` is the challenge message. */
+export interface PolymarketAutoRedeemBody {
+    original_message: string;
+    signature_message: string;
+}
+
+export type PolymarketAutoRedeemResponse = Response<PolymarketClaimResult>;
 
 export interface PolymarketPosition {
     is_closed: boolean;

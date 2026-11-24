@@ -107,6 +107,9 @@ msgstr "포지션"
 msgid "Alphabetically"
 msgstr "알파벳순"
 
+msgid "Automatically claim your winnings and close resolved markets. Once enabled, resolved positions will be settled into your balance without manual actions."
+msgstr "당첨 상금을 자동으로 수령하고 정산된 마켓을 정리합니다. 활성화하면 정산된 포지션이 수동 작업 없이 잔액에 자동 정산됩니다."
+
 msgid "in your Firefly wallet"
 msgstr "Firefly 지갑에서"
 
@@ -210,6 +213,9 @@ msgstr "입금하지 못했습니다."
 
 msgid "Pay"
 msgstr "결제"
+
+msgid "Turn On"
+msgstr "켜기"
 
 msgid "MAX"
 msgstr "최대"
@@ -398,6 +404,9 @@ msgstr "손실 포지션 종료"
 msgid "More wallets"
 msgstr "더 많은 지갑"
 
+msgid "Enable Auto Redeem"
+msgstr "자동 상환 활성화"
+
 msgid "Market not found"
 msgstr "마켓을 찾을 수 없음"
 
@@ -529,6 +538,9 @@ msgstr "이 주문을 취소하시겠습니까?<0/>취소하면 복구할 수 �
 
 msgid "Avg. Price"
 msgstr "평균 체결가"
+
+msgid "Failed to disable Auto Redeem"
+msgstr "자동 상환 비활성화 실패"
 
 msgid "Margin Required"
 msgstr "필요 마진"
@@ -1006,6 +1018,9 @@ msgstr "소수점 이하 2자리까지 입력하세요"
 msgid "No tokens available"
 msgstr "사용 가능한 토큰 없음"
 
+msgid "Failed to enable Auto Redeem"
+msgstr "자동 상환 활성화 실패"
+
 msgid "Send"
 msgstr "전송"
 
@@ -1044,6 +1059,9 @@ msgstr "Polymarket V2로 이전"
 
 msgid "Hide balances"
 msgstr "잔액 숨기기"
+
+msgid "Disable Auto Redeem"
+msgstr "자동 상환 비활성화"
 
 msgid "Network error. Please try again."
 msgstr "네트워크 오류입니다. 다시 시도해 주세요."
@@ -1204,6 +1222,9 @@ msgstr "익절 가격"
 msgid "Enter an order size."
 msgstr "주문 수량을 입력하세요."
 
+msgid "Polymarket auto redeem"
+msgstr "Polymarket 자동 상환"
+
 msgid "The position is no longer available."
 msgstr "포지션을 더 이상 사용할 수 없습니다."
 
@@ -1289,6 +1310,9 @@ msgstr "<0>{0}</0> 사용"
 msgid "You need {0} more to place this order."
 msgstr "이 주문을 하려면 {0}이(가) 더 필요합니다."
 
+msgid "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
+msgstr "자동 상환을 비활성화하시겠습니까? 비활성화하면 당첨 상금을 직접 수령하고 정산된 마켓을 직접 닫아야 합니다."
+
 msgid "Some token data could not be loaded."
 msgstr "일부 토큰 데이터를 불러오지 못했습니다."
 
@@ -1366,6 +1390,9 @@ msgstr "오류가 발생했습니다"
 
 msgid "Instructions"
 msgstr "명령어"
+
+msgid "🎉 Auto Redeem enabled. All pending positions settled."
+msgstr "🎉 자동 상환이 활성화되었습니다. 보류 중인 포지션이 모두 정산되었습니다."
 
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "유효한 이메일 주소를 입력해 주세요. PIN 코드를 재설정하려면 인증 코드가 이 이메일로 전송됩니다."
@@ -1576,6 +1603,9 @@ msgstr "자동"
 msgid "Liq. Price"
 msgstr "청산가"
 
+msgid "Show Polymarket private key"
+msgstr "Polymarket 개인 키 보기"
+
 msgid "Select"
 msgstr "선택"
 
@@ -1659,6 +1689,9 @@ msgstr "진입 가격"
 
 msgid "View on Explorer"
 msgstr "블록 탐색기에서 보기"
+
+msgid "Turn Off"
+msgstr "끄기"
 
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
@@ -1916,6 +1949,9 @@ msgstr "금액"
 
 msgid "Quick Buy"
 msgstr "빠른 매수"
+
+msgid "Auto Redeem disabled."
+msgstr "자동 상환이 비활성화되었습니다."
 
 msgid "Your tokens"
 msgstr "내 토큰"

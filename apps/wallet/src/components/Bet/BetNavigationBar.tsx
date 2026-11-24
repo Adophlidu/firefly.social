@@ -1,5 +1,4 @@
 import { LeaderboardIcon } from '@dimensiondev/icons/LeaderboardIcon';
-import { SettingsIcon } from '@dimensiondev/icons/SettingsIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { cn } from '@dimensiondev/utils/cn';
@@ -9,6 +8,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useLocation, useNavigate } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 
+import { BetSettingsMenu } from '#/components/Bet/BetSettingsMenu.js';
 import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
 import { ModalType } from '#/configs/modalRoutes.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
@@ -32,6 +32,8 @@ export function BetNavigationBar({ hideActions, hideExportKey, title, onBack, cl
     });
 
     const showExportKey = !hideExportKey && !!account && setting?.export_privatekey !== false;
+    // Absent auto_redeem_enabled = old backend → the gear keeps today's export-only behavior.
+    const showSettings = showExportKey || typeof account?.auto_redeem_enabled === 'boolean';
 
     const openExportKeyModal = () => {
         navigate({
@@ -65,8 +67,12 @@ export function BetNavigationBar({ hideActions, hideExportKey, title, onBack, cl
                             });
                         }}
                     />
-                    {showExportKey ? (
-                        <IconButton icon={SettingsIcon} label={t`Settings`} size="lg" onClick={openExportKeyModal} />
+                    {showSettings ? (
+                        <BetSettingsMenu
+                            showExportKey={showExportKey}
+                            autoRedeemEnabled={account?.auto_redeem_enabled}
+                            onExportKey={openExportKeyModal}
+                        />
                     ) : null}
                 </NavigationBarRight>
             ) : null}

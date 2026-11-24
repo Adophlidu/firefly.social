@@ -1,6 +1,6 @@
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { lazy, Suspense, useState } from 'react';
 import type { Address } from 'viem';
 
@@ -9,6 +9,7 @@ import { Image } from '#/components/Image.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { useLocale } from '#/helpers/getCookies.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getPolymarketClaimableProceedsQueryOptions } from '#/queries/firefly/getPolymarketClaimableProceedsQueryOptions.js';
 
 const SettleResolvedMarketsModal = lazy(() =>
@@ -21,9 +22,10 @@ export function SettleResolvedMarketsSection({ proxyAddress }: { proxyAddress: A
     const locale = useLocale();
     const { data } = useSuspenseQuery(getPolymarketClaimableProceedsQueryOptions(proxyAddress, locale));
     const { items: winningItems, totalWon: totalWinAmount } = data;
+    const { data: account } = useQuery(getPolymarketAccountQueryOptions());
 
-    // Only render if there are winning positions to claim
-    if (winningItems.length === 0) return null;
+    // Only render if there are winning positions to claim; auto-redeem settles them without a manual Claim All.
+    if (winningItems.length === 0 || account?.auto_redeem_enabled === true) return null;
 
     // Get up to 3 avatars from winning positions
     const previewItems = winningItems.slice(0, 3);

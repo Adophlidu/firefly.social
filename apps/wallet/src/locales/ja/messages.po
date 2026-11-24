@@ -107,6 +107,9 @@ msgstr "ポジション"
 msgid "Alphabetically"
 msgstr "アルファベット順"
 
+msgid "Automatically claim your winnings and close resolved markets. Once enabled, resolved positions will be settled into your balance without manual actions."
+msgstr "当選賞金を自動的に受け取り、決済済みマーケットを清算します。有効にすると、決済済みポジションは手動操作なしで残高に清算されます。"
+
 msgid "in your Firefly wallet"
 msgstr "Firefly ウォレット内"
 
@@ -210,6 +213,9 @@ msgstr "入金できませんでした。"
 
 msgid "Pay"
 msgstr "支払い"
+
+msgid "Turn On"
+msgstr "オンにする"
 
 msgid "MAX"
 msgstr "最大"
@@ -398,6 +404,9 @@ msgstr "損失ポジションをクローズ"
 msgid "More wallets"
 msgstr "その他のウォレット"
 
+msgid "Enable Auto Redeem"
+msgstr "自動清算を有効にする"
+
 msgid "Market not found"
 msgstr "マーケットが見つかりません"
 
@@ -529,6 +538,9 @@ msgstr "この注文をキャンセルしてよろしいですか？<0/>キャ�
 
 msgid "Avg. Price"
 msgstr "平均約定価格"
+
+msgid "Failed to disable Auto Redeem"
+msgstr "自動清算を無効にできませんでした"
 
 msgid "Margin Required"
 msgstr "必要証拠金"
@@ -1006,6 +1018,9 @@ msgstr "小数点以下2桁までで入力してください"
 msgid "No tokens available"
 msgstr "利用可能なトークンがありません"
 
+msgid "Failed to enable Auto Redeem"
+msgstr "自動清算を有効にできませんでした"
+
 msgid "Send"
 msgstr "送金"
 
@@ -1044,6 +1059,9 @@ msgstr "Polymarket V2 に移行"
 
 msgid "Hide balances"
 msgstr "残高を非表示"
+
+msgid "Disable Auto Redeem"
+msgstr "自動清算を無効にする"
 
 msgid "Network error. Please try again."
 msgstr "ネットワークエラーです。再試行してください。"
@@ -1204,6 +1222,9 @@ msgstr "TP 価格"
 msgid "Enter an order size."
 msgstr "注文数量を入力してください。"
 
+msgid "Polymarket auto redeem"
+msgstr "Polymarket 自動清算"
+
 msgid "The position is no longer available."
 msgstr "ポジションは利用できなくなりました。"
 
@@ -1289,6 +1310,9 @@ msgstr "<0>{0}</0> で"
 msgid "You need {0} more to place this order."
 msgstr "この注文にはあと {0} 必要です。"
 
+msgid "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
+msgstr "自動清算を無効にしてもよろしいですか？無効にすると、当選賞金の受取と決済済みマーケットの清算を手動で行う必要があります。"
+
 msgid "Some token data could not be loaded."
 msgstr "一部のトークンデータを読み込めませんでした。"
 
@@ -1366,6 +1390,9 @@ msgstr "エラーが発生しました"
 
 msgid "Instructions"
 msgstr "インストラクション"
+
+msgid "🎉 Auto Redeem enabled. All pending positions settled."
+msgstr "🎉 自動清算が有効になりました。保留中のポジションはすべて清算されました。"
 
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "有効なメールアドレスを入力してください。PIN コードをリセットする場合は、確認コードがこのメールに送信されます。"
@@ -1576,6 +1603,9 @@ msgstr "自動"
 msgid "Liq. Price"
 msgstr "強制決済価格"
 
+msgid "Show Polymarket private key"
+msgstr "Polymarketの秘密鍵を表示"
+
 msgid "Select"
 msgstr "選択"
 
@@ -1659,6 +1689,9 @@ msgstr "建値"
 
 msgid "View on Explorer"
 msgstr "エクスプローラーで表示"
+
+msgid "Turn Off"
+msgstr "オフにする"
 
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
@@ -1916,6 +1949,9 @@ msgstr "金額"
 
 msgid "Quick Buy"
 msgstr "クイック購入"
+
+msgid "Auto Redeem disabled."
+msgstr "自動清算が無効になりました。"
 
 msgid "Your tokens"
 msgstr "保有トークン"

@@ -44,6 +44,7 @@
         "@dimensiondev/utils": "workspace:^",
         "@dimensiondev/web3": "workspace:^",
         "@dimensiondev/workers-client": "workspace:^",
+        "@headlessui/react": "^2.2.10",
         "@nktkas/hyperliquid": "^0.32.2",
         "@radix-ui/react-dialog": "^1.1.23",
         "@radix-ui/react-select": "^2.3.8",

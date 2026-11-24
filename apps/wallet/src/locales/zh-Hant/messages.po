@@ -107,6 +107,9 @@ msgstr "倉位"
 msgid "Alphabetically"
 msgstr "按字母順序"
 
+msgid "Automatically claim your winnings and close resolved markets. Once enabled, resolved positions will be settled into your balance without manual actions."
+msgstr "自動領取中獎收益並關閉已結算市場。開啟後，已結束的市場將自動結算至帳戶餘額，無需手動操作。"
+
 msgid "in your Firefly wallet"
 msgstr "在您的 Firefly 錢包中"
 
@@ -210,6 +213,9 @@ msgstr "充值失敗。"
 
 msgid "Pay"
 msgstr "支付"
+
+msgid "Turn On"
+msgstr "開啟"
 
 msgid "MAX"
 msgstr "最大"
@@ -398,6 +404,9 @@ msgstr "關閉虧損部位"
 msgid "More wallets"
 msgstr "更多錢包"
 
+msgid "Enable Auto Redeem"
+msgstr "開啟自動兌付"
+
 msgid "Market not found"
 msgstr "未找到相關市場"
 
@@ -529,6 +538,9 @@ msgstr "確定要取消此訂單嗎？<0/>一旦取消將無法恢復。"
 
 msgid "Avg. Price"
 msgstr "平均成交價"
+
+msgid "Failed to disable Auto Redeem"
+msgstr "關閉自動兌付失敗"
 
 msgid "Margin Required"
 msgstr "所需保證金"
@@ -1006,6 +1018,9 @@ msgstr "最多輸入2位小數"
 msgid "No tokens available"
 msgstr "沒有可用代幣"
 
+msgid "Failed to enable Auto Redeem"
+msgstr "開啟自動兌付失敗"
+
 msgid "Send"
 msgstr "發送"
 
@@ -1044,6 +1059,9 @@ msgstr "遷移至 Polymarket V2"
 
 msgid "Hide balances"
 msgstr "隱藏餘額"
+
+msgid "Disable Auto Redeem"
+msgstr "關閉自動兌付"
 
 msgid "Network error. Please try again."
 msgstr "網路錯誤，請重試。"
@@ -1204,6 +1222,9 @@ msgstr "止盈價格"
 msgid "Enter an order size."
 msgstr "請輸入委託數量。"
 
+msgid "Polymarket auto redeem"
+msgstr "Polymarket 自動兌付"
+
 msgid "The position is no longer available."
 msgstr "該倉位已不存在。"
 
@@ -1289,6 +1310,9 @@ msgstr "使用 <0>{0}</0>"
 msgid "You need {0} more to place this order."
 msgstr "還差 {0} 才能下這筆訂單。"
 
+msgid "Are you sure you want to disable Auto Redeem? You will need to manually claim winnings and close resolved markets."
+msgstr "確定要關閉自動兌付嗎？關閉後，您需要手動領取中獎收益並關閉已結算的市場。"
+
 msgid "Some token data could not be loaded."
 msgstr "部分代幣資料無法載入。"
 
@@ -1366,6 +1390,9 @@ msgstr "出錯了"
 
 msgid "Instructions"
 msgstr "指令"
+
+msgid "🎉 Auto Redeem enabled. All pending positions settled."
+msgstr "🎉 自動兌付已開啟。所有待結算倉位已結算。"
 
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "請輸入有效的信箱地址。如果您想重設 PIN 碼，驗證碼將發送到此信箱。"
@@ -1576,6 +1603,9 @@ msgstr "自動"
 msgid "Liq. Price"
 msgstr "強平價格"
 
+msgid "Show Polymarket private key"
+msgstr "查看 Polymarket 私鑰"
+
 msgid "Select"
 msgstr "選擇"
 
@@ -1659,6 +1689,9 @@ msgstr "開倉價格"
 
 msgid "View on Explorer"
 msgstr "在區塊瀏覽器上查看"
+
+msgid "Turn Off"
+msgstr "關閉"
 
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
@@ -1916,6 +1949,9 @@ msgstr "金額"
 
 msgid "Quick Buy"
 msgstr "快捷買入"
+
+msgid "Auto Redeem disabled."
+msgstr "自動兌付已關閉。"
 
 msgid "Your tokens"
 msgstr "您的代幣資產"

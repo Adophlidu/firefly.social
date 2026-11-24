@@ -391,6 +391,8 @@ export const telemetryEventDictionary: readonly TelemetryEventDefinition[] = [
     { name: 'bets_position_close_click', platforms: ['web', 'wallet'], type: 'interact' },
     { name: 'bets_claim_proceeds_open_success', platforms: ['web', 'wallet'], type: 'interact' },
     { name: 'bets_claim_proceeds_click', platforms: ['web', 'wallet'], type: 'interact' },
+    { name: 'bets_auto_redeem_open_success', platforms: ['web', 'wallet'], type: 'interact' },
+    { name: 'bets_auto_redeem_click', platforms: ['web', 'wallet'], type: 'interact' },
     { name: 'bets_explore_bets_open_success', platforms: ['web', 'wallet'], type: 'interact' },
     { name: 'bets_recent_activity_open_success', platforms: ['web', 'wallet'], type: 'interact' },
     { name: 'bets_market_buy_open_success', platforms: ['web', 'wallet'], type: 'interact' },

@@ -33,6 +33,7 @@ import { type Address, formatUnits, type Hash, parseUnits } from 'viem';
 import { polygon } from 'viem/chains';
 import { useConfig } from 'wagmi';
 
+import { AutoRedeemDialog } from '#/components/Bet/AutoRedeemDialog.js';
 import { BetExploreMarketsButton } from '#/components/Bet/BetExploreMarketsButton.js';
 import { PositionShareSheet } from '#/components/Bet/PositionShare.js';
 import { PositionShareEntrance } from '#/components/Bet/PositionShareEntrance.js';
@@ -119,6 +120,8 @@ function ClosedPositionsHistory() {
     const [sortBy, setSortBy] = useState<ClosedPositionSortBy>('TIMESTAMP');
     const proxyAddress = account.proxyAddress;
     const proxy = proxyAddress.toLowerCase();
+    // Auto-redeem closes resolved markets server-side; the manual close-all entry stays hidden while it is on.
+    const autoRedeemEnabled = account.auto_redeem_enabled === true;
 
     // Keyed on proxy only — changing sortBy won't trigger a re-fetch of these 200 items
     const { data: redeemablePositions = EMPTY_LIST } = useSuspenseQuery({
@@ -186,8 +189,8 @@ function ClosedPositionsHistory() {
         <div className="w-full pb-8">
             {positions.length ? (
                 <div className="flex items-center justify-between gap-3 px-4 pt-4">
-                    {closeableLosses.length ? (
-                        <CloseLossesDialog proxyAddress={proxyAddress} positions={closeableLosses}>
+                    {closeableLosses.length && !autoRedeemEnabled ? (
+                        <CloseLossesDialog proxyAddress={proxyAddress} positions={closeableLosses} showAutoRedeemEntry>
                             <button
                                 type="button"
                                 className="flex h-9 items-center gap-1 rounded-full bg-ui-v2-surface-base px-4 text-sm font-medium leading-[18px] text-main"
@@ -473,13 +476,16 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
 function CloseLossesDialog({
     proxyAddress,
     positions,
+    showAutoRedeemEntry,
     children,
 }: {
     proxyAddress: Address;
     positions: PolymarketPosition[];
+    showAutoRedeemEntry?: boolean;
     children: React.ReactNode;
 }) {
     const [open, setOpen] = useState(false);
+    const [autoRedeemOpen, setAutoRedeemOpen] = useState(false);
     const config = useConfig();
     const queryClient = useQueryClient();
     const signMessage = useSignMessageWithPrivy();
@@ -562,6 +568,19 @@ function CloseLossesDialog({
                             <Trans>Better luck on the next prediction.</Trans>
                         </div>
                     </div>
+
+                    {showAutoRedeemEntry ? (
+                        <>
+                            <button
+                                type="button"
+                                className="mx-auto flex h-9 shrink-0 items-center rounded-full bg-highlight/10 px-4 text-sm font-semibold text-highlight"
+                                onClick={() => setAutoRedeemOpen(true)}
+                            >
+                                <Trans>Enable Auto Redeem</Trans>
+                            </button>
+                            <AutoRedeemDialog action="enable" open={autoRedeemOpen} onOpenChange={setAutoRedeemOpen} />
+                        </>
+                    ) : null}
 
                     <div className="no-scrollbar flex max-h-[280px] min-h-0 w-full flex-col gap-3 overflow-auto px-2">
                         {positions.map((position) => (

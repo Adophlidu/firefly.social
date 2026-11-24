@@ -42,3 +42,94 @@ describe('FireflyEndpoint token identity search', () => {
         ]);
     });
 });
+
+describe('FireflyEndpoint polymarket auto-redeem', () => {
+    beforeEach(() => {
+        fetchMock.mockReset();
+        vi.stubGlobal('fetch', fetchMock);
+    });
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    function lastRequestBody(): Record<string, unknown> {
+        const [, input] = fetchMock.mock.calls.at(-1) as [string, RequestInit];
+        return JSON.parse(String(input.body)) as Record<string, unknown>;
+    }
+
+    it('requests a challenge for the given action', async () => {
+        fetchMock.mockResolvedValueOnce(
+            Response.json({
+                code: 0,
+                data: { message: 'Polymarket auto-redeem authorization\nAction: enable', expires_at: 1760000300 },
+            }),
+        );
+        const endpoint = new FireflyEndpoint({ baseURL: 'https://api.example.com' });
+
+        const result = await endpoint.polymarketAutoRedeemChallenge('enable');
+        const [input] = fetchMock.mock.calls[0] as [string, RequestInit];
+
+        expect(new URL(input).pathname).toBe('/polymarket/v2/polymarket/auto-redeem/challenge');
+        expect(lastRequestBody()).toEqual({ action: 'enable' });
+        expect(result.message).toContain('Action: enable');
+        expect(result.expires_at).toBe(1760000300);
+    });
+
+    it.each(['enable', 'disable'] as const)('submits the signed challenge to the %s endpoint', async (action) => {
+        fetchMock.mockResolvedValueOnce(
+            Response.json({ code: 0, data: { hash: '0xabc', status: 'success', error_message: null } }),
+        );
+        const endpoint = new FireflyEndpoint({ baseURL: 'https://api.example.com' });
+
+        const result = await endpoint.polymarketSetAutoRedeem(action, {
+            original_message: 'challenge message',
+            signature_message: '0xdef',
+        });
+        const [input] = fetchMock.mock.calls[0] as [string, RequestInit];
+
+        expect(new URL(input).pathname).toBe(`/polymarket/v2/polymarket/auto-redeem/${action}`);
+        expect(lastRequestBody()).toEqual({ original_message: 'challenge message', signature_message: '0xdef' });
+        expect(result.status).toBe('success');
+        expect(result.hash).toBe('0xabc');
+    });
+
+    it('treats success with an empty hash as success (already in the target state)', async () => {
+        fetchMock.mockResolvedValueOnce(
+            Response.json({ code: 0, data: { hash: '', status: 'success', error_message: null } }),
+        );
+        const endpoint = new FireflyEndpoint({ baseURL: 'https://api.example.com' });
+
+        await expect(
+            endpoint.polymarketSetAutoRedeem('disable', {
+                original_message: 'challenge message',
+                signature_message: '0xdef',
+            }),
+        ).resolves.toMatchObject({ status: 'success', hash: '' });
+    });
+
+    it('throws the backend error_message when the update fails', async () => {
+        fetchMock.mockResolvedValueOnce(
+            Response.json({
+                code: 0,
+                data: { hash: '', status: 'failed', error_message: 'auto redeem update failed' },
+            }),
+        );
+        const endpoint = new FireflyEndpoint({ baseURL: 'https://api.example.com' });
+
+        await expect(
+            endpoint.polymarketSetAutoRedeem('enable', { original_message: 'm', signature_message: '0x1' }),
+        ).rejects.toThrow('auto redeem update failed');
+    });
+
+    it('surfaces the error envelope of a rate-limited request', async () => {
+        fetchMock.mockResolvedValueOnce(
+            Response.json({ code: 429, error: ['24-hour auto redeem update limit reached'] }, { status: 429 }),
+        );
+        const endpoint = new FireflyEndpoint({ baseURL: 'https://api.example.com' });
+
+        await expect(
+            endpoint.polymarketSetAutoRedeem('enable', { original_message: 'm', signature_message: '0x1' }),
+        ).rejects.toThrow('24-hour auto redeem update limit reached');
+    });
+});
