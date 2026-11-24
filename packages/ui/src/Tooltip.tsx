@@ -4,13 +4,10 @@ import '#/Tooltip.css';
 
 import { cn } from '@dimensiondev/utils/cn';
 import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
-import TippyComponent, { type TippyProps } from '@tippyjs/react';
-import { type ForwardRefExoticComponent, memo, type ReactElement, type ReactNode } from 'react';
+import type { TippyProps } from '@tippyjs/react';
+import { memo, type ReactElement, type ReactNode } from 'react';
 
-// TippyComponent's inferred type differs depending on the consuming app's moduleResolution
-// setting (bundler vs node here) -- cast to the concrete component type explicitly rather
-// than deriving it from a `.default` property that only exists under some resolutions.
-const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>;
+import { LazyTippy } from '#/LazyTippy.js';
 
 const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
 
@@ -54,7 +51,7 @@ export const Tooltip = memo<TooltipProps>(function Tooltip({
     if (!content) return children;
 
     return (
-        <Tippy
+        <LazyTippy
             placement={placement}
             duration={0}
             delay={[withDelay ? 500 : 0, 0]}
@@ -64,6 +61,6 @@ export const Tooltip = memo<TooltipProps>(function Tooltip({
             className={cn(alwaysVisible ? undefined : DEFAULT_BOX_CLASS, props.className)}
         >
             {children}
-        </Tippy>
+        </LazyTippy>
     );
 });

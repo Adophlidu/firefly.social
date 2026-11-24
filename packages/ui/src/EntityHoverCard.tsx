@@ -6,12 +6,12 @@ import '#/EntityHoverCard.css';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { cn } from '@dimensiondev/utils/cn';
 import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
-import TippyComponent, { type TippyProps } from '@tippyjs/react';
-import { type ForwardRefExoticComponent, memo } from 'react';
+import type { TippyProps } from '@tippyjs/react';
+import { memo } from 'react';
 
 import { entityHoverDelays, entityHoverSession, wheelScrollsInside } from '#/entityHover.js';
+import { LazyTippy } from '#/LazyTippy.js';
 
-const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>;
 const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
 
 const cleanups = new WeakMap<object, () => void>();
@@ -39,7 +39,7 @@ export const EntityHoverCard = memo(function EntityHoverCard({
     if (!isMounted || IS_MOBILE_DEVICE || !children) return children ?? null;
 
     return (
-        <Tippy
+        <LazyTippy
             placement="bottom-start"
             maxWidth={360}
             // Before `rest` so a badge inside another card can pass interactive={false}.
@@ -99,6 +99,6 @@ export const EntityHoverCard = memo(function EntityHoverCard({
             content={content}
         >
             {children}
-        </Tippy>
+        </LazyTippy>
     );
 });

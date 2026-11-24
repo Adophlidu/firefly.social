@@ -1,18 +1,15 @@
 'use client';
 
-import TippyComponent, { type TippyProps } from '@tippyjs/react';
-import { type ForwardRefExoticComponent, memo } from 'react';
+import type { TippyProps } from '@tippyjs/react';
+import { memo } from 'react';
 
-// TippyComponent's inferred type differs depending on the consuming app's moduleResolution
-// setting (bundler vs node here) -- cast to the concrete component type explicitly rather
-// than deriving it from a `.default` property that only exists under some resolutions.
-const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>;
+import { LazyTippy } from '#/LazyTippy.js';
 
 export type InteractiveTippyProps = TippyProps;
 
 export const InteractiveTippy = memo<InteractiveTippyProps>(function InteractiveTippy({ children, ...rest }) {
     return (
-        <Tippy
+        <LazyTippy
             appendTo={() => document.body}
             duration={300}
             delay={1000}
@@ -23,6 +20,6 @@ export const InteractiveTippy = memo<InteractiveTippyProps>(function Interactive
             {...rest}
         >
             {children}
-        </Tippy>
+        </LazyTippy>
     );
 });

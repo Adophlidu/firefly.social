@@ -2,13 +2,10 @@
 
 import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
 import { cn } from '@dimensiondev/utils/cn';
-import TippyComponent, { type TippyProps } from '@tippyjs/react';
-import { cloneElement, type ForwardRefExoticComponent, memo, type ReactElement, type ReactNode } from 'react';
+import type { TippyProps } from '@tippyjs/react';
+import { cloneElement, memo, type ReactElement, type ReactNode } from 'react';
 
-// TippyComponent's inferred type differs depending on the consuming app's moduleResolution
-// setting (bundler vs node here) -- cast to the concrete component type explicitly rather
-// than deriving it from a `.default` property that only exists under some resolutions.
-const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>;
+import { LazyTippy } from '#/LazyTippy.js';
 
 type ChildrenRenderProps = (ref: (node: HTMLDivElement | null) => void) => ReactElement;
 
@@ -29,7 +26,7 @@ export const TextOverflowTooltip = memo(function TextOverflowTooltip({
     const isRenderProp = typeof children === 'function';
 
     return (
-        <Tippy
+        <LazyTippy
             content={rest.content}
             className={cn(
                 'hidden !rounded-lg !text-xs !leading-6 tracking-wide',
@@ -47,6 +44,6 @@ export const TextOverflowTooltip = memo(function TextOverflowTooltip({
                       ref,
                       'data-overflow': overflow,
                   })}
-        </Tippy>
+        </LazyTippy>
     );
 });

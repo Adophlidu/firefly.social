@@ -3,22 +3,14 @@
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
-import TippyComponent, { type TippyProps } from '@tippyjs/react';
-import {
-    type ComponentPropsWithoutRef,
-    type ForwardRefExoticComponent,
-    memo,
-    type MouseEvent,
-    type ReactNode,
-    useEffect,
-    useRef,
-} from 'react';
+import type { TippyProps } from '@tippyjs/react';
+import { type ComponentPropsWithoutRef, memo, type MouseEvent, type ReactNode, useEffect, useRef } from 'react';
 
+import { LazyTippy } from '#/LazyTippy.js';
 import { handleMarkdownFragmentClick } from '#/markdownFragmentScroll.js';
 import css from '#/MarkdownLink.module.css';
 import { chipFaviconUrl, type MarkdownLinkView, markdownLinkView } from '#/markdownLinkView.js';
 
-const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>;
 const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
 
 export interface MarkdownLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, 'href' | 'title'> {
@@ -134,7 +126,7 @@ export const MarkdownLink = memo(function MarkdownLink({
     if (!preview || IS_MOBILE_DEVICE) return anchor;
 
     return (
-        <Tippy
+        <LazyTippy
             placement="top"
             duration={0}
             delay={[120, 0]}
@@ -158,6 +150,6 @@ export const MarkdownLink = memo(function MarkdownLink({
             className={css.previewBox}
         >
             {anchor}
-        </Tippy>
+        </LazyTippy>
     );
 });
