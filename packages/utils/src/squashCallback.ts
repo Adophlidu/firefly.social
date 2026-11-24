@@ -1,10 +1,14 @@
-const CACHE = new Map<
-    string,
-    {
-        timestamp: number;
-        result: Promise<unknown>;
-    }
->();
+type Entry = {
+    timestamp: number;
+    result: Promise<unknown>;
+};
+
+const CACHE = new Map<string, Entry>();
+
+function evict(key: string, entry: Entry) {
+    // A newer call may have replaced the entry under the same key.
+    if (CACHE.get(key) === entry) CACHE.delete(key);
+}
 
 export function squashCallback<T extends (...args: unknown[]) => Promise<unknown>>(
     callback: T,
@@ -18,18 +22,15 @@ export function squashCallback<T extends (...args: unknown[]) => Promise<unknown
 
         const key = resolver(...args);
         const hit = CACHE.get(key);
-
-        try {
-            if (hit && hit.timestamp + expiration > Date.now()) return hit.result as ReturnType<T>;
-        } catch {
-            CACHE.delete(key);
-        }
+        if (hit && hit.timestamp + expiration > Date.now()) return hit.result as ReturnType<T>;
 
         const result = callback(...args);
-        CACHE.set(key, {
-            timestamp: Date.now(),
-            result,
-        });
+        const entry: Entry = { timestamp: Date.now(), result };
+        CACHE.set(key, entry);
+
+        // Drop the entry once it expires or rejects so the map cannot grow with stale keys.
+        setTimeout(() => evict(key, entry), expiration);
+        result.catch(() => evict(key, entry));
 
         return result as ReturnType<T>;
     };

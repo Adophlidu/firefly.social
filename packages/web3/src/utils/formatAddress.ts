@@ -12,10 +12,6 @@ type Offset = 0 | 2;
 
 type Formatter = (address: string, size?: number, offset?: Offset, strict?: boolean) => string;
 
-const solanaCache = new Map<string, string>();
-const ethereumCache = new Map<string, string>();
-const tronCache = new Map<string, string>();
-
 export function formatAddress(address: string, size?: number, offset?: Offset, strict = true) {
     if (isValidAddressTron(address)) return formatAddressTron(address, size);
     if (isValidAddressSolana(address, strict)) return formatAddressSolana(address, size, offset, strict);
@@ -31,49 +27,27 @@ export function formatTokenAddress(address: string, formatSize = 4, strict = tru
 }
 
 export const formatAddressSolana: Formatter = function format(address, size = 0, offset = 0, strict = true) {
-    const cacheKey = `${address}.${size}.${offset}.${strict}`;
-    const cached = solanaCache.get(cacheKey);
-    if (cached) return cached;
-
-    const result = isValidAddressSolana(address, strict)
+    return isValidAddressSolana(address, strict)
         ? size === 0 || size >= 22
             ? address
             : `${address.slice(0, Math.max(0, offset + size))}...${address.slice(-size)}`
         : address;
-
-    solanaCache.set(cacheKey, result);
-    return result;
 };
 
 export const formatAddressEthereum: Formatter = function formatEthereumAddress(address: string, size = 0, offset = 2) {
-    const cacheKey = `${address}.${size}`;
-    const cached = ethereumCache.get(cacheKey);
-    if (cached) return cached;
-
-    const result = isValidAddressEthereum(address)
+    return isValidAddressEthereum(address)
         ? (() => {
               const address_ = checksumAddress(address);
               if (size === 0 || size >= 20) return address_;
               return `${address_.slice(0, Math.max(0, offset + size))}...${address_.slice(-size)}`;
           })()
         : address;
-
-    ethereumCache.set(cacheKey, result);
-    return result;
 };
 
 export const formatAddressTron: Formatter = function formatTronAddress(address: string, size = 0) {
-    const cacheKey = `${address}.${size}`;
-    const cached = tronCache.get(cacheKey);
-    if (cached) return cached;
-
-    const result =
-        isValidAddressTron(address) && size > 0 && size < 17
-            ? `${address.slice(0, size)}...${address.slice(-size)}`
-            : address;
-
-    tronCache.set(cacheKey, result);
-    return result;
+    return isValidAddressTron(address) && size > 0 && size < 17
+        ? `${address.slice(0, size)}...${address.slice(-size)}`
+        : address;
 };
 
 export function formatTokenAddressSui(address: string): string {
