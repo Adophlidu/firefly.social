@@ -1098,6 +1098,9 @@ msgstr "Ir a la pregunta"
 msgid "Narrow"
 msgstr "Estrecho"
 
+msgid "Failed to open Mini App"
+msgstr "No se pudo abrir la Mini App"
+
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
 msgstr "<0>{0}</0> republicó"
@@ -1289,6 +1292,9 @@ msgstr "Predicción"
 
 msgid "DefiLlama Request"
 msgstr "Solicitud de DefiLlama"
+
+msgid "Mini App"
+msgstr "Mini App"
 
 msgid "Tokens"
 msgstr "Tokens"
@@ -3420,9 +3426,6 @@ msgstr "Derrotas"
 msgid "Close Short"
 msgstr "Cerrar Short"
 
-msgid "Failed to open miniapp"
-msgstr "No se pudo abrir la miniapp"
-
 msgid "Saved {savedAt}"
 msgstr "Guardada el {savedAt}"
 
@@ -4725,9 +4728,6 @@ msgstr "Firmar datos tipados"
 msgid "Collected"
 msgstr "Coleccionado"
 
-msgid "Only continue if you trust this mini app."
-msgstr "Continúa solo si confías en esta mini app."
-
 msgid "Failed to modify order"
 msgstr "No se pudo modificar la orden"
 
@@ -5985,6 +5985,13 @@ msgstr[1] "# Elementos de atención"
 msgid "Open Firefly App"
 msgstr "Abrir la app de Firefly"
 
+#. placeholder {0}: apps.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
+msgid "# Mini App"
+msgid_plural "# Mini Apps"
+msgstr[0] "# Mini App"
+msgstr[1] "# Mini Apps"
+
 msgid "No chart data available"
 msgstr "No hay datos disponibles para el gráfico"
 
@@ -6734,6 +6741,9 @@ msgstr "Miembro de <0>/{0}</0>"
 msgid "24h Vol"
 msgstr "Vol 24h"
 
+msgid "This Mini App works only inside Farcaster. Open it there to check it out."
+msgstr "Esta Mini App funciona solo dentro de Farcaster. Ábrela allí para verla."
+
 msgid "Requirements"
 msgstr "Requisitos"
 
@@ -6820,6 +6830,9 @@ msgstr "Estadística"
 
 msgid "Liq. Price"
 msgstr "Precio Liq."
+
+msgid "Only continue if you trust this Mini App."
+msgstr "Continúa solo si confías en esta Mini App."
 
 msgid "Menus, the composer, and your messages."
 msgstr "Menús, el cuadro de escritura y tus mensajes."
@@ -7383,9 +7396,6 @@ msgstr "firefly.eth intercambió 1850 USDC por 0.5 ETH"
 
 msgid "Updated profile successfully"
 msgstr "Perfil actualizado correctamente"
-
-msgid "This mini app works only inside Farcaster. Open it there to check it out."
-msgstr "Esta mini app funciona solo dentro de Farcaster. Ábrela allí para verla."
 
 msgid "Standard"
 msgstr "Estándar"

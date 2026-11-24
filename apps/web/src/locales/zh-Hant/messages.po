@@ -1091,6 +1091,9 @@ msgstr "跳轉到問題"
 msgid "Narrow"
 msgstr "較窄"
 
+msgid "Failed to open Mini App"
+msgstr "打開 miniapp 失敗"
+
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
 msgstr "<0>{0}</0> 轉發了"
@@ -1281,6 +1284,9 @@ msgstr "預測"
 
 msgid "DefiLlama Request"
 msgstr "DefiLlama 請求"
+
+msgid "Mini App"
+msgstr "小程式"
 
 msgid "Tokens"
 msgstr "代幣"
@@ -3404,9 +3410,6 @@ msgstr "負場"
 msgid "Close Short"
 msgstr "平空"
 
-msgid "Failed to open miniapp"
-msgstr "打開 miniapp 失敗"
-
 msgid "Saved {savedAt}"
 msgstr "儲存於 {savedAt}"
 
@@ -4699,9 +4702,6 @@ msgstr "簽署型別化資料"
 msgid "Collected"
 msgstr "已收集"
 
-msgid "Only continue if you trust this mini app."
-msgstr "僅在你信任此小程式時繼續。"
-
 msgid "Failed to modify order"
 msgstr "修改訂單失敗"
 
@@ -5951,6 +5951,12 @@ msgstr[0] "# 中風險項"
 msgid "Open Firefly App"
 msgstr "開啟 Firefly 應用程式"
 
+#. placeholder {0}: apps.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
+msgid "# Mini App"
+msgid_plural "# Mini Apps"
+msgstr[0] "# 個小程式"
+
 msgid "No chart data available"
 msgstr "暫無圖表數據"
 
@@ -6695,6 +6701,9 @@ msgstr "<0>/{0}</0> 成員"
 msgid "24h Vol"
 msgstr "24 小時交易量"
 
+msgid "This Mini App works only inside Farcaster. Open it there to check it out."
+msgstr "此迷你應用程式僅限在 Farcaster 內運行。請在該處開啟以查看詳情。"
+
 msgid "Requirements"
 msgstr "要求"
 
@@ -6780,6 +6789,9 @@ msgstr "統計數據"
 
 msgid "Liq. Price"
 msgstr "強平價格"
+
+msgid "Only continue if you trust this Mini App."
+msgstr "僅在你信任此小程式時繼續。"
 
 msgid "Menus, the composer, and your messages."
 msgstr "用於選單、輸入框和你傳送的訊息。"
@@ -7342,9 +7354,6 @@ msgstr "firefly.eth 將 1850 USDC 兌換為 0.5 ETH"
 
 msgid "Updated profile successfully"
 msgstr "成功更新個人檔案"
-
-msgid "This mini app works only inside Farcaster. Open it there to check it out."
-msgstr "此迷你應用程式僅限在 Farcaster 內運行。請在該處開啟以查看詳情。"
 
 msgid "Standard"
 msgstr "標準"

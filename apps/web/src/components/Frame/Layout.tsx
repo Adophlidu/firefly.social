@@ -14,6 +14,13 @@ interface FrameLayoutProps {
     children?: ReactNode;
 }
 
+/** Whether the frame's version is switched on by env, i.e. FrameLayout will render it. */
+export function isFrameEnabled(frame: Frame) {
+    if (isFrameV2(frame)) return envs.external.NEXT_PUBLIC_FRAME_V2 === STATUS.Enabled;
+    if (isFrameV1(frame)) return envs.external.NEXT_PUBLIC_FRAME_V1 === STATUS.Enabled;
+    return false;
+}
+
 export function FrameLayout({ frame, post, children }: FrameLayoutProps) {
     if (isFrameV2(frame) && envs.external.NEXT_PUBLIC_FRAME_V2 === STATUS.Enabled) {
         return <FrameLayoutV2 frame={frame} post={post} />;

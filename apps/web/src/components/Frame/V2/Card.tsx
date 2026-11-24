@@ -3,7 +3,7 @@ import { SITE_NAME } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { MiniAppCard } from '@dimensiondev/ui/post-links/MiniAppCard';
 import type { Context, SetPrimaryButton } from '@farcaster/miniapp-host';
-import { memo, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import type { z } from 'zod/v3';
 
 import { frameComposeCast } from '#/components/Frame/V2/frameComposeCast.js';
@@ -128,20 +128,18 @@ interface CardProps {
     frame: FrameV2;
 }
 
-export const Card = memo<CardProps>(function Card({ post, frame }) {
+/** Returns the click handler that launches a mini app in the viewer modal, gated by Farcaster login. */
+export function useOpenMiniApp(post: Post, frame: FrameV2, setPrimaryButton?: SetPrimaryButton) {
     const router = useRouter();
-    const isDarkMode = useIsDarkMode();
-
-    const [primaryButton, setPrimaryButton] = useState<Parameters<SetPrimaryButton>[0] | null>(null);
 
     const frameHost = useMemo(() => {
         return createFrameHost(frame, post, router, {
             setPrimaryButton,
             profile: getCurrentProfileFromStorage(Source.Farcaster),
         });
-    }, [frame, post, router]);
+    }, [frame, post, router, setPrimaryButton]);
 
-    const onClick = () => {
+    return useCallback(() => {
         const session = getSessionFromStorage(SessionType.Farcaster);
         if (!session) {
             openLoginModalWithGuard({
@@ -157,7 +155,14 @@ export const Card = memo<CardProps>(function Card({ post, frame }) {
             frame,
             frameHost,
         });
-    };
+    }, [frame, frameHost]);
+}
+
+export const Card = memo<CardProps>(function Card({ post, frame }) {
+    const isDarkMode = useIsDarkMode();
+
+    const [primaryButton, setPrimaryButton] = useState<Parameters<SetPrimaryButton>[0] | null>(null);
+    const onClick = useOpenMiniApp(post, frame, setPrimaryButton);
 
     return (
         <MiniAppCard

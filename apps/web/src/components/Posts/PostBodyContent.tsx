@@ -195,6 +195,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
                 disableAnimate={disableAnimate}
                 hasRpPayload={!!hasEncryptedPayload}
                 hasPoll={!!pollId}
+                isDetail={isDetail}
                 post={post}
             />
         ) : null;

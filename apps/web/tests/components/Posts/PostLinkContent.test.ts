@@ -21,6 +21,7 @@ vi.mock('#/components/EmbedCards/TokenCard.js', () => ({ TokenCard: () => null }
 vi.mock('#/components/ErrorBoundary/index.js', () => ({
     ErrorBoundary: ({ children }: { children?: ReactNode }) => children,
 }));
+vi.mock('#/components/Frame/CollapsedFrames.js', () => ({ CollapsedFrames: () => null }));
 vi.mock('#/components/Frame/Layout.js', () => ({ FrameLayout: () => null }));
 vi.mock('#/components/Markup/NakedMarkup.js', () => ({ NakedMarkup: () => null }));
 vi.mock('#/components/Markup/PostMarkup.js', () => ({ PostMarkup: () => null }));

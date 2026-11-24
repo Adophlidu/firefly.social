@@ -1091,6 +1091,9 @@ msgstr "질문으로 이동"
 msgid "Narrow"
 msgstr "좁게"
 
+msgid "Failed to open Mini App"
+msgstr "미니앱을 열지 못했습니다"
+
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
 msgstr "<0>{0}</0>님이 리포스트했습니다"
@@ -1281,6 +1284,9 @@ msgstr "예측"
 
 msgid "DefiLlama Request"
 msgstr "DefiLlama 요청"
+
+msgid "Mini App"
+msgstr "미니 앱"
 
 msgid "Tokens"
 msgstr "토큰"
@@ -3404,9 +3410,6 @@ msgstr "패"
 msgid "Close Short"
 msgstr "숏 종료"
 
-msgid "Failed to open miniapp"
-msgstr "미니앱을 열지 못했습니다"
-
 msgid "Saved {savedAt}"
 msgstr "{savedAt}에 저장됨"
 
@@ -4699,9 +4702,6 @@ msgstr "타입 데이터 서명"
 msgid "Collected"
 msgstr "수집함"
 
-msgid "Only continue if you trust this mini app."
-msgstr "이 미니 앱을 신뢰하는 경우에만 계속하세요."
-
 msgid "Failed to modify order"
 msgstr "주문 수정에 실패했습니다"
 
@@ -5951,6 +5951,12 @@ msgstr[0] "# 주의 항목"
 msgid "Open Firefly App"
 msgstr "Firefly 앱 열기"
 
+#. placeholder {0}: apps.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
+msgid "# Mini App"
+msgid_plural "# Mini Apps"
+msgstr[0] "미니 앱 #개"
+
 msgid "No chart data available"
 msgstr "사용 가능한 차트 데이터가 없습니다"
 
@@ -6695,6 +6701,9 @@ msgstr "<0>/{0}</0> 멤버"
 msgid "24h Vol"
 msgstr "24시간 거래량"
 
+msgid "This Mini App works only inside Farcaster. Open it there to check it out."
+msgstr "이 미니 앱은 Farcaster 내에서만 작동합니다. Farcaster에서 열어 확인하세요."
+
 msgid "Requirements"
 msgstr "요구 사항"
 
@@ -6780,6 +6789,9 @@ msgstr "통계"
 
 msgid "Liq. Price"
 msgstr "청산가"
+
+msgid "Only continue if you trust this Mini App."
+msgstr "이 미니 앱을 신뢰하는 경우에만 계속하세요."
 
 msgid "Menus, the composer, and your messages."
 msgstr "메뉴, 입력창, 내가 보낸 메시지에 사용합니다."
@@ -7342,9 +7354,6 @@ msgstr "firefly.eth가 1850 USDC를 0.5 ETH로 스왑했습니다"
 
 msgid "Updated profile successfully"
 msgstr "프로필이 업데이트되었습니다"
-
-msgid "This mini app works only inside Farcaster. Open it there to check it out."
-msgstr "이 미니 앱은 Farcaster 내에서만 작동합니다. Farcaster에서 열어 확인하세요."
 
 msgid "Standard"
 msgstr "표준"

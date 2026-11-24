@@ -207,7 +207,7 @@ export default function FrameViewerModalContent({ open, props }: Props) {
             {machine.is('blocking') ? (
                 <div className="absolute inset-0 top-[60px] flex min-h-0 grow flex-col items-center justify-center bg-bgModal">
                     <p className="p-2 text-sm font-bold">
-                        <Trans>This mini app works only inside Farcaster. Open it there to check it out.</Trans>
+                        <Trans>This Mini App works only inside Farcaster. Open it there to check it out.</Trans>
                     </p>
                     <a
                         href={`https://farcaster.xyz/?launchFrameUrl=${frame.button.action.url}`}

@@ -104,7 +104,7 @@ export const MiniAppRequestSummaryContent = memo(function MiniAppRequestSummaryC
                 <Details summary={summary} />
             </dl>
             <p className="text-xs text-secondary">
-                <Trans>Only continue if you trust this mini app.</Trans>
+                <Trans>Only continue if you trust this Mini App.</Trans>
             </p>
         </div>
     );

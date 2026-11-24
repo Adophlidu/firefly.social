@@ -132,6 +132,9 @@ msgstr "過去7日間"
 msgid "Being lazy"
 msgstr "手を抜いている"
 
+msgid "Open"
+msgstr "開く"
+
 msgid "Previous month"
 msgstr "前の月"
 
@@ -294,6 +297,9 @@ msgstr "会話を非表示"
 
 msgid "DefiLlama Request"
 msgstr "DefiLlama リクエスト"
+
+msgid "Mini App"
+msgstr "ミニアプリ"
 
 msgid "The connection closed before the agent finished."
 msgstr "エージェントが完了する前に接続が切断されました。"
@@ -1034,6 +1040,9 @@ msgstr "送信"
 msgid "You've hit rock bottom."
 msgstr "最下部に到達しました。"
 
+msgid "View"
+msgstr "表示"
+
 msgid "US Spot ETH ETF Flows"
 msgstr "米国現物 ETH ETF の資金フロー"
 
@@ -1344,6 +1353,12 @@ msgstr "損益"
 
 msgid "Image Context"
 msgstr "画像コンテキスト"
+
+#. placeholder {0}: apps.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
+msgid "# Mini App"
+msgid_plural "# Mini Apps"
+msgstr[0] "# 個のミニアプリ"
 
 msgid "Not factually correct"
 msgstr "事実と異なる"

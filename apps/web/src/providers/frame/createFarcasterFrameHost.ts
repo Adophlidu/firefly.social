@@ -35,7 +35,7 @@ const deps: FarcasterFrameHostDeps<Profile> = {
     messages: {
         // read at call time so the i18n catalog is loaded
         get failedToOpenMiniApp() {
-            return t`Failed to open miniapp`;
+            return t`Failed to open Mini App`;
         },
         get noProfileFound() {
             return t`No profile found`;

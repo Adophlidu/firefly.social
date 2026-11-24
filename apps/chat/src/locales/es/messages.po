@@ -177,6 +177,9 @@ msgstr "Es perezosa"
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "¿Cuáles son las noticias más importantes de hoy sobre Web3 y cripto, y por qué importan?"
 
+msgid "Open"
+msgstr "Abrir"
+
 msgid "Previous month"
 msgstr "Mes anterior"
 
@@ -374,6 +377,9 @@ msgstr "Personas destacadas de RootData"
 
 msgid "DefiLlama Request"
 msgstr "Solicitud de DefiLlama"
+
+msgid "Mini App"
+msgstr "Mini App"
 
 msgid "The connection closed before the agent finished."
 msgstr "La conexión se cerró antes de que el agente terminara."
@@ -1284,6 +1290,9 @@ msgstr "El más capaz"
 msgid "You've hit rock bottom."
 msgstr "Has tocado fondo."
 
+msgid "View"
+msgstr "Ver"
+
 msgid "Show credit usage"
 msgstr "Mostrar el uso de créditos"
 
@@ -1663,6 +1672,13 @@ msgstr "PyG"
 
 msgid "Image Context"
 msgstr "Contexto de imagen"
+
+#. placeholder {0}: apps.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
+msgid "# Mini App"
+msgid_plural "# Mini Apps"
+msgstr[0] "# Mini App"
+msgstr[1] "# Mini Apps"
 
 msgid "Not factually correct"
 msgstr "No es factualmente correcto"

@@ -6,6 +6,7 @@ import { removeAtEnd } from '@dimensiondev/utils/removeAtEnd';
 import { compact, last, uniq } from 'lodash-es';
 import { memo, useEffect, useMemo } from 'react';
 
+import { CollapsedFrames } from '#/components/Frame/CollapsedFrames.js';
 import { FrameSwiper } from '#/components/Posts/FrameSwiper.js';
 import { PostLinkContent } from '#/components/Posts/PostLinkContent.js';
 import { LINK_MARK_RE } from '#/constants/linkRegExp.js';
@@ -54,9 +55,11 @@ interface Props {
     disableAnimate?: boolean;
     hasRpPayload?: boolean;
     hasPoll?: boolean;
+    /** Post detail page: frames render as full cards instead of collapsed chips. */
+    isDetail?: boolean;
 }
 
-function PostLinksSingle({ post, isInCompose = false, disableAnimate = false }: Props) {
+function PostLinksSingle({ post, isInCompose = false, disableAnimate = false, isDetail = false }: Props) {
     const url = resolveOembedUrl(post);
     const { isLoading, error, data = null } = useClassifyPostLink(url);
 
@@ -87,11 +90,24 @@ function PostLinksSingle({ post, isInCompose = false, disableAnimate = false }: 
     if (!url || isLoading || error) return null;
 
     return (
-        <PostLinkContent data={data} url={url} post={post} isInCompose={isInCompose} disableAnimate={disableAnimate} />
+        <PostLinkContent
+            data={data}
+            url={url}
+            post={post}
+            isInCompose={isInCompose}
+            disableAnimate={disableAnimate}
+            collapseFrames={!isInCompose && !isDetail}
+        />
     );
 }
 
-function PostLinksMultiple({ post, isInCompose = false, disableAnimate = false, hasRpPayload = false }: Props) {
+function PostLinksMultiple({
+    post,
+    isInCompose = false,
+    disableAnimate = false,
+    hasRpPayload = false,
+    isDetail = false,
+}: Props) {
     // Stabilize the URL array so it doesn't thrash memo dependencies on every render.
     const urls = useMemo(() => resolveAllOembedUrls(post), [post]);
     const { isLoading, data: rawData } = useClassifyPostLinks(urls);
@@ -181,10 +197,17 @@ function PostLinksMultiple({ post, isInCompose = false, disableAnimate = false, 
     if (isLoading || !processed) return null;
 
     const { frames, otherLinks, lastOpenGraph, minimizeLastOpenGraph } = processed;
+    const collapseFrames = !isInCompose && !isDetail;
 
     return (
         <>
-            {frames.length > 1 && frameSwiperFrames ? <FrameSwiper frames={frameSwiperFrames} post={post} /> : null}
+            {frames.length > 1 && frameSwiperFrames ? (
+                collapseFrames ? (
+                    <CollapsedFrames frames={frameSwiperFrames} post={post} />
+                ) : (
+                    <FrameSwiper frames={frameSwiperFrames} post={post} />
+                )
+            ) : null}
             {compact([...otherLinks, lastOpenGraph]).map((x) => (
                 <PostLinkContent
                     key={x.url}
@@ -194,6 +217,7 @@ function PostLinksMultiple({ post, isInCompose = false, disableAnimate = false, 
                     isInCompose={isInCompose}
                     disableAnimate={disableAnimate}
                     forceMinimizedOembed={x === lastOpenGraph ? minimizeLastOpenGraph : undefined}
+                    collapseFrames={collapseFrames}
                 />
             ))}
         </>
@@ -206,6 +230,7 @@ export const PostLinks = memo(function PostLinks({
     disableAnimate = false,
     hasRpPayload,
     hasPoll,
+    isDetail,
 }: Props) {
     const urls = resolveAllOembedUrls(post);
     if (urls.length > 1 && SUPPORTED_MULTIPLE_EMBED_SOURCES.includes(post.source)) {
@@ -215,12 +240,13 @@ export const PostLinks = memo(function PostLinks({
                 isInCompose={isInCompose}
                 disableAnimate={disableAnimate}
                 hasRpPayload={hasRpPayload}
+                isDetail={isDetail}
             />
         );
     }
 
     return hasRpPayload || hasPoll ? null : (
-        <PostLinksSingle post={post} isInCompose={isInCompose} disableAnimate={disableAnimate} />
+        <PostLinksSingle post={post} isInCompose={isInCompose} disableAnimate={disableAnimate} isDetail={isDetail} />
     );
 });
 

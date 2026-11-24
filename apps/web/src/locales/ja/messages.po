@@ -1091,6 +1091,9 @@ msgstr "質問に移動"
 msgid "Narrow"
 msgstr "狭め"
 
+msgid "Failed to open Mini App"
+msgstr "ミニアプリを開けませんでした"
+
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
 msgstr "<0>{0}</0> がリポストしました"
@@ -1281,6 +1284,9 @@ msgstr "予測"
 
 msgid "DefiLlama Request"
 msgstr "DefiLlama リクエスト"
+
+msgid "Mini App"
+msgstr "ミニアプリ"
 
 msgid "Tokens"
 msgstr "トークン"
@@ -3404,9 +3410,6 @@ msgstr "敗北"
 msgid "Close Short"
 msgstr "ショートを決済"
 
-msgid "Failed to open miniapp"
-msgstr "ミニアプリを開けませんでした"
-
 msgid "Saved {savedAt}"
 msgstr "{savedAt} に保存"
 
@@ -4699,9 +4702,6 @@ msgstr "型付きデータに署名"
 msgid "Collected"
 msgstr "コレクト済み"
 
-msgid "Only continue if you trust this mini app."
-msgstr "このミニアプリを信頼できる場合のみ続行してください。"
-
 msgid "Failed to modify order"
 msgstr "注文の変更に失敗しました"
 
@@ -5951,6 +5951,12 @@ msgstr[0] "# 注意項目"
 msgid "Open Firefly App"
 msgstr "Fireflyアプリを開く"
 
+#. placeholder {0}: apps.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
+msgid "# Mini App"
+msgid_plural "# Mini Apps"
+msgstr[0] "# 個のミニアプリ"
+
 msgid "No chart data available"
 msgstr "利用可能なチャートデータがありません"
 
@@ -6695,6 +6701,9 @@ msgstr "<0>/{0}</0> のメンバー"
 msgid "24h Vol"
 msgstr "24時間取引量"
 
+msgid "This Mini App works only inside Farcaster. Open it there to check it out."
+msgstr "このミニアプリは Farcaster 内でのみ動作します。確認するには Farcaster で開いてください。"
+
 msgid "Requirements"
 msgstr "条件"
 
@@ -6780,6 +6789,9 @@ msgstr "統計"
 
 msgid "Liq. Price"
 msgstr "強制決済価格"
+
+msgid "Only continue if you trust this Mini App."
+msgstr "このミニアプリを信頼できる場合のみ続行してください。"
 
 msgid "Menus, the composer, and your messages."
 msgstr "メニュー、入力欄、あなたのメッセージに使います。"
@@ -7342,9 +7354,6 @@ msgstr "firefly.eth が 1850 USDC を 0.5 ETH にスワップしました"
 
 msgid "Updated profile successfully"
 msgstr "プロフィールを正常に更新しました"
-
-msgid "This mini app works only inside Farcaster. Open it there to check it out."
-msgstr "このミニアプリは Farcaster 内でのみ動作します。確認するには Farcaster で開いてください。"
 
 msgid "Standard"
 msgstr "標準"

@@ -1097,6 +1097,9 @@ msgstr "Jump to question"
 msgid "Narrow"
 msgstr "Narrow"
 
+msgid "Failed to open Mini App"
+msgstr "Failed to open Mini App"
+
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> reposted"
 msgstr "<0>{0}</0> reposted"
@@ -1288,6 +1291,9 @@ msgstr "Prediction"
 
 msgid "DefiLlama Request"
 msgstr "DefiLlama Request"
+
+msgid "Mini App"
+msgstr "Mini App"
 
 msgid "Tokens"
 msgstr "Tokens"
@@ -3419,9 +3425,6 @@ msgstr "Losses"
 msgid "Close Short"
 msgstr "Close Short"
 
-msgid "Failed to open miniapp"
-msgstr "Failed to open miniapp"
-
 msgid "Saved {savedAt}"
 msgstr "Saved {savedAt}"
 
@@ -4724,9 +4727,6 @@ msgstr "Sign typed data"
 msgid "Collected"
 msgstr "Collected"
 
-msgid "Only continue if you trust this mini app."
-msgstr "Only continue if you trust this mini app."
-
 msgid "Failed to modify order"
 msgstr "Failed to modify order"
 
@@ -5984,6 +5984,13 @@ msgstr[1] "# Attention items"
 msgid "Open Firefly App"
 msgstr "Open Firefly App"
 
+#. placeholder {0}: apps.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
+msgid "# Mini App"
+msgid_plural "# Mini Apps"
+msgstr[0] "# Mini App"
+msgstr[1] "# Mini Apps"
+
 msgid "No chart data available"
 msgstr "No chart data available"
 
@@ -6733,6 +6740,9 @@ msgstr "Member of <0>/{0}</0>"
 msgid "24h Vol"
 msgstr "24h Vol"
 
+msgid "This Mini App works only inside Farcaster. Open it there to check it out."
+msgstr "This Mini App works only inside Farcaster. Open it there to check it out."
+
 msgid "Requirements"
 msgstr "Requirements"
 
@@ -6819,6 +6829,9 @@ msgstr "Statistic"
 
 msgid "Liq. Price"
 msgstr "Liq. Price"
+
+msgid "Only continue if you trust this Mini App."
+msgstr "Only continue if you trust this Mini App."
 
 msgid "Menus, the composer, and your messages."
 msgstr "Menus, the composer, and your messages."
@@ -7382,9 +7395,6 @@ msgstr "firefly.eth swapped 1850 USDC for 0.5 ETH"
 
 msgid "Updated profile successfully"
 msgstr "Updated profile successfully"
-
-msgid "This mini app works only inside Farcaster. Open it there to check it out."
-msgstr "This mini app works only inside Farcaster. Open it there to check it out."
 
 msgid "Standard"
 msgstr "Standard"

@@ -7,6 +7,7 @@ import { memo, useMemo } from 'react';
 import { ArticleBody } from '#/components/Article/ArticleBody.js';
 import { TwitterArticleBody } from '#/components/Article/TwitterArticleBody.js';
 import { TokenCard } from '#/components/EmbedCards/TokenCard.js';
+import { CollapsedFrames } from '#/components/Frame/CollapsedFrames.js';
 import { FrameLayout } from '#/components/Frame/Layout.js';
 import { OembedLayout } from '#/components/Oembed/index.js';
 import { checkIfHasRedPacket } from '#/components/Posts/PostBodyContent.js';
@@ -32,6 +33,8 @@ interface PostLinkContentProps {
     /** Forces a large OG card into the minimized layout; set by PostLinksMultiple
      *  when frames or other rich embeds share the post. */
     forceMinimizedOembed?: boolean;
+    /** Shows frames / mini apps as a one-line chip instead of the full card. */
+    collapseFrames?: boolean;
 }
 
 export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkContent({
@@ -41,6 +44,7 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
     isInCompose,
     disableAnimate = false,
     forceMinimizedOembed,
+    collapseFrames = false,
 }) {
     const router = useRouter();
 
@@ -61,6 +65,11 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
         if (data.quote.postId === post.postId || data.quote.postId === post.quoteOn?.postId) return null;
         return data.quote;
     }, [data?.quote, post]);
+
+    const collapsedFrames = useMemo(
+        () => (collapseFrames && data?.frame ? [{ frame: data.frame, url }] : null),
+        [collapseFrames, data?.frame, url],
+    );
 
     // If the url occurs in the content, it might be rendered as an embed card as well.
     const isInContent = !!post.metadata.content?.content?.includes(url);
@@ -112,7 +121,11 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
                 <Player html={data.html} isSpotify={isLinkMatchingHost(url, 'open.spotify.com', false)} />
             ) : null}
             {data.snap ? <SnapLayout snap={data.snap} post={post} /> : null}
-            {data.frame ? <FrameLayout frame={data.frame} post={post} /> : null}
+            {collapsedFrames ? (
+                <CollapsedFrames frames={collapsedFrames} post={post} />
+            ) : data.frame ? (
+                <FrameLayout frame={data.frame} post={post} />
+            ) : null}
             {data.prediction_event ? <PredictionEventCard event={data.prediction_event} /> : null}
             {data.prediction_profile ? <PredictionProfileCard profile={data.prediction_profile} /> : null}
             {data.oembed && !post.quoteOn && !isTwitterArticleUrl ? (
