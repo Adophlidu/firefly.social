@@ -13,8 +13,9 @@ import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
-import { useMemo } from 'react';
-import { Autoplay, EffectCoverflow } from 'swiper/modules';
+import { useMemo, useState } from 'react';
+import type { Swiper as SwiperClass } from 'swiper';
+import { EffectCoverflow } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { queryMutedProfiles } from '#/batches/queryMutedProfiles.js';
@@ -27,6 +28,7 @@ import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { useSwiperAutoAdvance } from '#/hooks/useSwiperAutoAdvance.js';
 import { getSuggestedFollowsInCard } from '#/services/getSuggestedFollows.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';
@@ -39,6 +41,8 @@ const CARD_SOURCES = SORTED_SOCIAL_SOURCES.filter((source) => source !== Source.
 
 export function SuggestedFollowsCard() {
     const isLarge = useIsLarge('min');
+    const [swiper, setSwiper] = useState<SwiperClass | null>(null);
+    useSwiperAutoAdvance(swiper, 5000, { pauseOnHover: true });
     const currentSource = useGlobalState.use.currentSource();
     const profileAll = useCurrentProfilesAll();
     // The viewer's sessions resume asynchronously after first paint and can flip between
@@ -180,8 +184,8 @@ export function SuggestedFollowsCard() {
                     updateOnWindowResize={false}
                     resizeObserver={false}
                     wrapperClass="!box-border"
-                    autoplay={{ delay: 5000, pauseOnMouseEnter: true, disableOnInteraction: false }}
-                    modules={IS_FIREFOX ? [Autoplay] : [Autoplay, EffectCoverflow]}
+                    modules={IS_FIREFOX ? [] : [EffectCoverflow]}
+                    onSwiper={setSwiper}
                 >
                     {suggestedFollowsWithStats.map((profile, key) => (
                         <SwiperSlide className="!h-[208px] !w-[164px]" key={key}>
