@@ -69,6 +69,9 @@ const LIVE_RETRY_BASE_MS = 2000;
 const LIVE_RETRY_MAX_MS = 15_000;
 const MAX_STALE_END_RELOADS = 5;
 
+// Emitted as a static asset by the bundler; hls.js shares one worker across players.
+const HLS_WORKER_URL = new URL('hls.js/dist/hls.worker.js', import.meta.url).href;
+
 function formatTime(seconds: number) {
     if (isNaN(seconds)) return '00:00';
 
@@ -147,6 +150,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         if (isM3U8 && Hls.isSupported()) {
             const hls = new Hls({
                 enableWorker: true,
+                // The ESM build has no inlined worker, so without a path hls.js demuxes on the main thread.
+                workerPath: HLS_WORKER_URL,
                 // Low-latency mode chases the live edge aggressively, which hammers a
                 // flaky CDN; disable it so we keep a small cushion and tolerate gaps.
                 lowLatencyMode: false,

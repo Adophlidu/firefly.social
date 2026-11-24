@@ -9,6 +9,7 @@ import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { isFireflyPostUrl } from '#/helpers/fireflyPostUrl.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { parseKlipyGifUri } from '#/helpers/klipyGif.js';
+import { resolveBskyVideoThumbnail } from '#/helpers/resolveBskyVideoThumbnail.js';
 import { PostAtUri } from '#/providers/bsky/AtUri.js';
 import { BskyType } from '#/providers/bsky/bskyEnums.js';
 import { BskyRichText as RichText } from '#/providers/bsky/BskyRichText.js';
@@ -73,7 +74,7 @@ function formatBskyMedia(embed: unknown): Post['metadata']['content'] {
         attachments.push({
             type: AttachmentType.Video,
             uri: embed.playlist,
-            coverUri: embed.thumbnail,
+            coverUri: resolveBskyVideoThumbnail(embed.thumbnail),
             width: embed.aspectRatio?.width,
             height: embed.aspectRatio?.height,
         });
