@@ -1,5 +1,6 @@
 'use client';
 
+import { polymarketEventPath } from '@dimensiondev/campaign/polymarket/paths';
 import { cn } from '@dimensiondev/utils/cn';
 import { useTranslations } from 'next-intl';
 import { memo, useRef } from 'react';
@@ -7,6 +8,7 @@ import { memo, useRef } from 'react';
 import { BracketConnectors, type ConnectorEdge } from '#/components/Cs2/Bracket/BracketConnectors.js';
 import { TbdLogo, TeamLogo } from '#/components/Cs2/Bracket/TeamLogo.js';
 import { useOpenMatch } from '#/components/Cs2/Bracket/useOpenMatch.js';
+import { FireflyLink } from '#/components/Cs2/FireflyLink.js';
 import type { BracketMatch, BracketTeam, PlayoffRound } from '#/services/bracket/types.js';
 
 /** Stage 3 seeds per quarterfinal, top slot first. */
@@ -84,17 +86,19 @@ interface MatchProps {
 
 function PlayoffMatch({ node, match, placeholders, top, onOpen }: MatchProps) {
     return (
-        <button
-            type="button"
+        <FireflyLink
             data-node={node}
-            disabled={!match.slug}
-            onClick={() => match.slug && onOpen(match.slug)}
+            path={match.slug ? polymarketEventPath(match.slug) : null}
+            onOpen={() => match.slug && onOpen(match.slug)}
             style={{ top }}
-            className="absolute inset-x-0 flex flex-col gap-[3px] text-left enabled:hover:opacity-90 disabled:cursor-default"
+            className={cn(
+                'absolute inset-x-0 flex flex-col gap-[3px] text-left',
+                match.slug ? 'hover:opacity-90' : null,
+            )}
         >
             <TeamRow team={match.teams[0]} placeholder={placeholders[0]} match={match} />
             <TeamRow team={match.teams[1]} placeholder={placeholders[1]} match={match} />
-        </button>
+        </FireflyLink>
     );
 }
 

@@ -8,11 +8,12 @@ import { toast } from 'sonner';
 import CrownBronze from '#/assets/crown-bronze.svg';
 import CrownGold from '#/assets/crown-gold.svg';
 import CrownSilver from '#/assets/crown-silver.svg';
+import { FireflyLink } from '#/components/Cs2/FireflyLink.js';
 import { Pagination } from '#/components/Cs2/Pagination.js';
 import { SectionTitle } from '#/components/Cs2/SectionTitle.js';
 import { LEADERBOARD_PAGE_SIZE } from '#/constants/cs2Config.js';
 import { formatPnl, formatUsd } from '#/helpers/formatAmount.js';
-import { openPredictorProfile } from '#/helpers/navigation.js';
+import { openPredictorProfile, predictorProfilePath } from '#/helpers/navigation.js';
 import { useLeaderboardPage } from '#/hooks/useCampaign.js';
 import type { LeaderboardEntry, LeaderboardSelf } from '#/services/cs2Major/index.js';
 
@@ -94,9 +95,9 @@ function Row({ entry }: { entry: LeaderboardEntry }) {
                     #{String(entry.rank).padStart(2, '0')}
                 </span>
             </div>
-            <button
-                type="button"
-                onClick={() => {
+            <FireflyLink
+                path={predictorProfilePath(entry.id)}
+                onOpen={() => {
                     openPredictorProfile(entry.id, entry.proxyAddress).catch(() => toast.error(t('openProfileError')));
                 }}
                 className="flex min-w-0 cursor-pointer items-center gap-3 text-left hover:opacity-80"
@@ -110,7 +111,7 @@ function Row({ entry }: { entry: LeaderboardEntry }) {
                     )}
                 />
                 <span className="text-cs2-silver truncate font-mono text-xs font-bold">{entry.nickname}</span>
-            </button>
+            </FireflyLink>
             <span className={cn('text-right font-mono text-xs font-bold', podium?.reward ?? 'text-cs2-text-soft')}>
                 {entry.reward ? formatUsd(entry.reward) : ''}
             </span>

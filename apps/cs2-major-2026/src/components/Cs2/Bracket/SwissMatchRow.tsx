@@ -1,10 +1,12 @@
 'use client';
 
+import { polymarketEventPath } from '@dimensiondev/campaign/polymarket/paths';
 import { cn } from '@dimensiondev/utils/cn';
 import { useLocale, useTranslations } from 'next-intl';
 import { memo } from 'react';
 
 import { TeamLogo } from '#/components/Cs2/Bracket/TeamLogo.js';
+import { FireflyLink } from '#/components/Cs2/FireflyLink.js';
 import type { BracketMatch, BracketTeam } from '#/services/bracket/types.js';
 
 function WinnerCheck() {
@@ -93,12 +95,11 @@ export const SwissMatchRow = memo(function SwissMatchRow({ match, onOpen }: Swis
     const pending = left.id === null || right.id === null;
 
     return (
-        <button
-            type="button"
-            disabled={!clickable}
-            onClick={() => match.slug && onOpen(match.slug)}
+        <FireflyLink
+            path={match.slug ? polymarketEventPath(match.slug) : null}
+            onOpen={() => match.slug && onOpen(match.slug)}
             className={cn(
-                'relative grid h-6 w-full grid-cols-[1fr_auto_1fr] items-center gap-1.5 border-t border-dashed border-[#334155] px-2 text-left first-of-type:border-t-0 disabled:cursor-default',
+                'relative grid h-6 w-full grid-cols-[1fr_auto_1fr] items-center gap-1.5 border-t border-dashed border-[#334155] px-2 text-left first-of-type:border-t-0',
                 finished && left.winner ? 'bg-linear-to-r from-[rgba(230,16,29,0.45)] to-transparent to-50%' : null,
                 finished && right.winner ? 'bg-linear-to-l from-[rgba(230,16,29,0.45)] to-transparent to-50%' : null,
                 clickable ? 'hover:bg-white/5' : null,
@@ -107,6 +108,6 @@ export const SwissMatchRow = memo(function SwissMatchRow({ match, onOpen }: Swis
             <Side team={left} finished={finished} align="left" />
             <MatchCenter match={match} pending={pending} locale={locale} liveLabel={t('live')} vsLabel={t('vs')} />
             <Side team={right} finished={finished} align="right" />
-        </button>
+        </FireflyLink>
     );
 });

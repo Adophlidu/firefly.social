@@ -14,12 +14,17 @@ export function openCs2Games(): Promise<void> {
     return openFireflyPage(CS2_CATEGORY_PATH, { nativePath: CS2_NATIVE_CATEGORY_PATH });
 }
 
+/** Web path of a predictor's prediction profile: the predictions tab of their Firefly account. */
+export function predictorProfilePath(accountId: string) {
+    return `/profile/firefly/${encodeURIComponent(accountId.trim())}/trades/predictions`;
+}
+
 /**
  * Opens a predictor's prediction profile: the predictions tab of their Firefly account on the web,
  * and the Polymarket profile deeplink in the native app when the proxy address is known.
  */
 export function openPredictorProfile(accountId: string, proxyAddress: string | null): Promise<void> {
-    return openFireflyPage(`/profile/firefly/${encodeURIComponent(accountId.trim())}/trades/predictions`, {
+    return openFireflyPage(predictorProfilePath(accountId), {
         nativePath: proxyAddress ? polymarketProfilePath(proxyAddress) : undefined,
     });
 }

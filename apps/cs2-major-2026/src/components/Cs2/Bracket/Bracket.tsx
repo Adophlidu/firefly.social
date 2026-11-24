@@ -8,7 +8,8 @@ import { memo, useState } from 'react';
 import { PlayoffsView } from '#/components/Cs2/Bracket/PlayoffsView.js';
 import { SwissStageView } from '#/components/Cs2/Bracket/SwissStageView.js';
 import { SectionTitle } from '#/components/Cs2/SectionTitle.js';
-import { BRACKET_STAGES, type BracketStageId, resolveDefaultStage } from '#/constants/cs2Config.js';
+import { FireflyLink } from '#/components/Cs2/FireflyLink.js';
+import { BRACKET_STAGES, type BracketStageId, CS2_CATEGORY_PATH, resolveDefaultStage } from '#/constants/cs2Config.js';
 import { openCs2Games } from '#/helpers/navigation.js';
 import { useBracket } from '#/hooks/useCampaign.js';
 import { captureRedirectClick } from '#/providers/telemetry/captureCs2Event.js';
@@ -29,13 +30,13 @@ export const Bracket = memo(function Bracket() {
         <section className="border-cs2-line flex flex-col gap-6 border p-5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] sm:gap-8 sm:p-10">
             <div className="border-cs2-line flex items-center justify-between gap-4 border-b pb-5">
                 <SectionTitle glow>{t('title')}</SectionTitle>
-                <button
-                    type="button"
-                    onClick={handleViewGames}
+                <FireflyLink
+                    path={CS2_CATEGORY_PATH}
+                    onOpen={() => void handleViewGames()}
                     className="font-display text-cs2-muted shrink-0 text-base font-medium tracking-[0.12em] uppercase transition-colors hover:text-white sm:text-2xl"
                 >
                     {t('viewGames')}
-                </button>
+                </FireflyLink>
             </div>
 
             <div className="min-h-[360px]">
