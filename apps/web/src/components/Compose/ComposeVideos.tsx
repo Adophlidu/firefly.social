@@ -1,8 +1,9 @@
 import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { first } from 'lodash-es';
-import { type HTMLProps, memo, useMemo } from 'react';
+import { type HTMLProps, memo } from 'react';
 
+import { useObjectUrl } from '#/hooks/useObjectUrl.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 import type { MediaObject } from '#/types/compose.js';
 
@@ -12,11 +13,11 @@ interface ComposeVideoProps extends HTMLProps<HTMLDivElement> {
 
 function ComposeVideo({ video, ...rest }: ComposeVideoProps) {
     const { removeVideo } = useComposeStateStore();
-    const blobURL = useMemo(() => (video?.file ? URL.createObjectURL(video.file) : ''), [video?.file]);
+    const blobURL = useObjectUrl(video?.file);
 
     return (
         <div {...rest} className={cn('relative overflow-hidden rounded-2xl', rest.className)}>
-            <video className="w-full" controls src={blobURL} />
+            <video className="w-full" controls src={blobURL ?? undefined} />
             <RemoveButton className="absolute right-1 top-1 z-10" size="md" onClick={() => removeVideo(video)} />
         </div>
     );

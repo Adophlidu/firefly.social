@@ -2,7 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SORTED_POLL_SOURCES, SORTED_SOCIAL_SOURCES, SUPPORTED_FRAME_SOURCES } from '@dimensiondev/constants/computed';
 import { MAX_FRAME_SIZE_PER_POST } from '@dimensiondev/constants/static';
 import type { SocialSource } from '@dimensiondev/enums';
-import { CharTag, RestrictionType, Source } from '@dimensiondev/enums';
+import { CharTag, MediaSource, RestrictionType, Source } from '@dimensiondev/enums';
 import { clone, difference, uniq } from 'lodash-es';
 import type { SetStateAction } from 'react';
 import { create } from 'zustand';
@@ -182,6 +182,16 @@ const next = (s: ComposeState, _: (post: CompositePost) => CompositePost, cursor
     ...s,
     posts: s.posts.map((x) => (x.id === cursor ? _(x) : x)),
 });
+
+// A blob URL pins its File in memory until revoked; release it once no post shows the media.
+function revokeOrphanedLocalUrl(posts: CompositePost[], media: MediaObject) {
+    const url = media.urls?.[MediaSource.Local];
+    if (!url?.startsWith('blob:')) return;
+    const inUse = posts.some((post) =>
+        [...post.images, ...post.videos].some((x) => x.urls?.[MediaSource.Local] === url),
+    );
+    if (!inUse) URL.revokeObjectURL(url);
+}
 
 const initialPostCursor = crypto.randomUUID();
 
@@ -427,7 +437,7 @@ const useComposeStateBase = create<ComposeState, [['zustand/immer', unknown]]>(
                     cursor,
                 ),
             ),
-        removeVideo: (target, cursor) =>
+        removeVideo: (target, cursor) => {
             set((state) =>
                 next(
                     state,
@@ -440,7 +450,9 @@ const useComposeStateBase = create<ComposeState, [['zustand/immer', unknown]]>(
                     },
                     cursor,
                 ),
-            ),
+            );
+            revokeOrphanedLocalUrl(get().posts, target);
+        },
         updateImages: (imagesOrUpdater, cursor) =>
             set((state) =>
                 next(
@@ -484,7 +496,7 @@ const useComposeStateBase = create<ComposeState, [['zustand/immer', unknown]]>(
                     cursor,
                 ),
             ),
-        removeImage: (target, cursor) =>
+        removeImage: (target, cursor) => {
             set((state) =>
                 next(
                     state,
@@ -498,7 +510,9 @@ const useComposeStateBase = create<ComposeState, [['zustand/immer', unknown]]>(
                     },
                     cursor,
                 ),
-            ),
+            );
+            revokeOrphanedLocalUrl(get().posts, target);
+        },
         addFrame: (frame, cursor) =>
             set((state) =>
                 next(
