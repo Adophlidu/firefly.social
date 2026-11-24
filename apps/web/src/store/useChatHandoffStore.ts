@@ -3,7 +3,7 @@ import { create } from 'zustand';
 
 import { createSelectors } from '#/helpers/createSelector.js';
 
-type ChatHandoff =
+export type ChatHandoff =
     | { tool: ClientToolInvocation; prompt?: string; autoSend: boolean }
     /** A library file from the chat's Artifacts page; the chat iframe validates it. */
     | { artifact: Record<string, unknown> };

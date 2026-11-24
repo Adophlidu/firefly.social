@@ -824,6 +824,9 @@ msgstr "{0} 프로필이 생성되었습니다."
 msgid "on {platform}"
 msgstr "({platform} 경유)"
 
+msgid "Replying…"
+msgstr "답변 중…"
+
 msgid "Open Firefly Wallet"
 msgstr "Firefly 지갑 열기"
 
@@ -7471,6 +7474,9 @@ msgstr "마켓 선택"
 
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth가 1850 USDC를 0.5 ETH로 스왑했습니다"
+
+msgid "Open full chat"
+msgstr "전체 채팅 열기"
 
 msgid "Updated profile successfully"
 msgstr "프로필이 업데이트되었습니다"

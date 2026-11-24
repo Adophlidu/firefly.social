@@ -1,0 +1,303 @@
+/// @vitest-environment jsdom
+
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { createElement, type ReactNode } from 'react';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+
+import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
+
+const { push, refreshAiQuota, invalidateChatSessions, invalidateBookmarkedChatSessions } = vi.hoisted(() => ({
+    push: vi.fn(),
+    refreshAiQuota: vi.fn(),
+    invalidateChatSessions: vi.fn(),
+    invalidateBookmarkedChatSessions: vi.fn(),
+}));
+
+vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push }) }));
+vi.mock('@dimensiondev/ui/Tooltip', () => ({
+    Tooltip: ({ children }: { children: ReactNode }) => children,
+}));
+vi.mock('@dimensiondev/ui/MessageSourcesPanel', () => ({
+    MessageSourcesPanel: ({ open, sources }: { open: boolean; sources: Array<{ url: string }> }) =>
+        open ? createElement('div', { 'data-testid': 'sources' }, sources.length) : null,
+}));
+vi.mock('#/components/ChatCredentialsModal.js', () => ({
+    ChatCredentialsModal: ({ open, provider }: { open: boolean; provider?: string }) =>
+        open ? createElement('div', { 'data-testid': 'credentials' }, provider) : null,
+}));
+vi.mock('#/hooks/useChatSessions.js', () => ({ invalidateChatSessions, invalidateBookmarkedChatSessions }));
+vi.mock('#/hooks/useChatAccess.js', () => ({
+    AI_QUOTA_INVALIDATE_EVENT: 'firefly-ai-quota-invalidate',
+    refreshAiQuota,
+    useAiQuota: () => ({ data: undefined }),
+}));
+
+import { ChatMiniPanel } from '#/components/ChatMiniPanel.js';
+import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
+
+const visible: DockPlacement = { type: 'panel', column: 1 };
+const launcher: DockPlacement = { type: 'launcher', index: 0, right: 397, bottom: 16 };
+const tool = { name: '@firefly/social-post', payload: { id: '1' } };
+
+interface PanelOverrides {
+    placement?: DockPlacement;
+    onRestore?: () => void;
+    onClose?: () => void;
+}
+
+function panel(overrides: PanelOverrides = {}) {
+    return createElement(ChatMiniPanel, {
+        placement: visible,
+        onMinimize: vi.fn(),
+        onRestore: vi.fn(),
+        onClose: vi.fn(),
+        ...overrides,
+    });
+}
+
+function frame() {
+    return screen.getByTitle<HTMLIFrameElement>('Firefly Chat');
+}
+
+function spyOnFramePostMessage(target = frame()) {
+    return vi.spyOn(target.contentWindow as Window, 'postMessage').mockImplementation(() => undefined);
+}
+
+function post(data: Record<string, unknown>, source: Window | null = frame().contentWindow) {
+    act(() => {
+        window.dispatchEvent(
+            new MessageEvent('message', {
+                data: { source: 'firefly-chat', ...data },
+                origin: window.location.origin,
+                source,
+            }),
+        );
+    });
+}
+
+afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+    push.mockClear();
+    refreshAiQuota.mockClear();
+    invalidateChatSessions.mockClear();
+    invalidateBookmarkedChatSessions.mockClear();
+    useChatHandoffStore.setState({ handoff: null });
+});
+
+describe('ChatMiniPanel', () => {
+    test('embeds the compact chat with a spinner until it paints', () => {
+        render(panel());
+
+        expect(frame().getAttribute('src')).toBe('/chat-iframe?embedded=1&mini=1');
+        expect(screen.getByRole('status')).toBeTruthy();
+
+        post({ type: 'painted' });
+        expect(screen.queryByRole('status')).toBeNull();
+    });
+
+    test('hands the pending Ask Firefly AI pick to the frame on compose-ready, once', () => {
+        useChatHandoffStore.getState().set({ tool, prompt: 'Summarize this post', autoSend: true });
+        render(panel());
+        const postMessage = spyOnFramePostMessage();
+
+        post({ type: 'compose-ready' });
+
+        expect(postMessage).toHaveBeenCalledWith(
+            { source: 'firefly-web', type: 'compose', tool, prompt: 'Summarize this post', autoSend: true },
+            window.location.origin,
+        );
+        expect(useChatHandoffStore.getState().handoff).toBeNull();
+    });
+
+    test('remounts the frame for a handoff that arrives after compose-ready', () => {
+        render(panel());
+        const first = frame();
+        post({ type: 'compose-ready' });
+        post({ type: 'session', sessionId: 'old-thread' });
+
+        act(() => useChatHandoffStore.getState().set({ tool, autoSend: false }));
+
+        const second = frame();
+        expect(second).not.toBe(first);
+        // The fresh frame takes it on its own compose-ready; the stale one is ignored.
+        expect(useChatHandoffStore.getState().handoff).not.toBeNull();
+        const postMessage = spyOnFramePostMessage(second);
+        post({ type: 'compose-ready' }, second.contentWindow);
+        expect(postMessage).toHaveBeenCalledWith(
+            expect.objectContaining({ type: 'compose', tool }),
+            window.location.origin,
+        );
+
+        // The old thread is gone: Open full chat lands on a blank chat.
+        fireEvent.click(screen.getByRole('button', { name: 'Open full chat' }));
+        expect(push).toHaveBeenCalledWith('/chat');
+    });
+
+    test('leaves a still-loading frame to take a new handoff itself', () => {
+        render(panel());
+        const first = frame();
+
+        act(() => useChatHandoffStore.getState().set({ tool, autoSend: false }));
+
+        expect(frame()).toBe(first);
+    });
+
+    test('opens the full chat on the thread the frame reported, then closes', () => {
+        const onClose = vi.fn();
+        render(panel({ onClose }));
+
+        post({ type: 'session', sessionId: 'thread/1' });
+        expect(invalidateChatSessions).toHaveBeenCalledOnce();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Open full chat' }));
+
+        expect(push).toHaveBeenCalledWith('/chat/thread%2F1');
+        expect(onClose).toHaveBeenCalledOnce();
+    });
+
+    test('forgets the thread on new-chat and on the New chat button', () => {
+        render(panel());
+        const first = frame();
+
+        post({ type: 'session', sessionId: 'thread-1' });
+        post({ type: 'new-chat' });
+        fireEvent.click(screen.getByRole('button', { name: 'Open full chat' }));
+        expect(push).toHaveBeenLastCalledWith('/chat');
+
+        post({ type: 'session', sessionId: 'thread-2' });
+        fireEvent.click(screen.getByRole('button', { name: 'New chat' }));
+        expect(frame()).not.toBe(first);
+        fireEvent.click(screen.getByRole('button', { name: 'Open full chat' }));
+        expect(push).toHaveBeenLastCalledWith('/chat');
+    });
+
+    test('ignores messages from a frame it no longer shows, or from another origin', () => {
+        render(panel());
+        const stale = frame().contentWindow;
+        fireEvent.click(screen.getByRole('button', { name: 'New chat' }));
+
+        post({ type: 'session', sessionId: 'stale' }, stale);
+        act(() => {
+            window.dispatchEvent(
+                new MessageEvent('message', {
+                    data: { source: 'firefly-chat', type: 'session', sessionId: 'foreign' },
+                    origin: 'https://evil.example',
+                    source: frame().contentWindow,
+                }),
+            );
+        });
+
+        expect(invalidateChatSessions).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByRole('button', { name: 'Open full chat' }));
+        expect(push).toHaveBeenCalledWith('/chat');
+    });
+
+    test.each(['open-media-viewer', 'open-file-preview', 'open-artifacts', 'open-artifact-picker', 'open-history'])(
+        'expands %s into the full chat at the same thread',
+        (type) => {
+            const onClose = vi.fn();
+            render(panel({ onClose }));
+            post({ type: 'session', sessionId: 'thread-1' });
+
+            post({ type, url: 'https://example.com' });
+
+            expect(push).toHaveBeenCalledWith('/chat/thread-1');
+            expect(onClose).toHaveBeenCalledOnce();
+        },
+    );
+
+    test('ignores requests that belong to the full page', () => {
+        const onClose = vi.fn();
+        render(panel({ onClose }));
+
+        for (const type of ['fullscreen', 'incognito', 'session-action', 'sync-media-viewer-entries']) {
+            post({ type, enabled: true });
+        }
+
+        expect(push).not.toHaveBeenCalled();
+        expect(onClose).not.toHaveBeenCalled();
+    });
+
+    test('opens settings on its page, sources and credentials over the window', () => {
+        render(panel());
+
+        post({ type: 'open-settings', section: 'redeem' });
+        expect(push).toHaveBeenCalledWith('/chat/settings/redeem');
+
+        post({ type: 'open-sources', sources: [{ url: 'https://example.com/a', title: 'A' }] });
+        expect(screen.getByTestId('sources').textContent).toBe('1');
+
+        post({ type: 'open-credentials', provider: 'github' });
+        expect(screen.getByTestId('credentials').textContent).toBe('github');
+    });
+
+    test('shows a streaming indicator on the launcher and refreshes quota when the turn ends', () => {
+        render(panel({ placement: launcher }));
+        const postMessage = spyOnFramePostMessage();
+
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
+        expect(screen.getByLabelText('Replying…')).toBeTruthy();
+
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
+        expect(screen.queryByLabelText('Replying…')).toBeNull();
+        expect(refreshAiQuota).toHaveBeenCalledWith({ force: true });
+        expect(postMessage).toHaveBeenCalledWith(
+            { source: 'firefly-web', type: 'ai-quota-invalidate' },
+            window.location.origin,
+        );
+    });
+
+    test('restores from the launcher button, named after the app', () => {
+        const onRestore = vi.fn();
+        render(panel({ placement: launcher, onRestore }));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Firefly AI' }));
+
+        expect(onRestore).toHaveBeenCalledOnce();
+    });
+
+    test('offers Close in the expanded title bar', () => {
+        const onClose = vi.fn();
+        render(panel({ onClose }));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+        expect(onClose).toHaveBeenCalledOnce();
+    });
+
+    test('invalidates the session lists the frame changed', () => {
+        render(panel());
+
+        post({ type: 'sessions-changed' });
+        post({ type: 'session-bookmarked' });
+
+        expect(invalidateChatSessions).toHaveBeenCalledOnce();
+        expect(invalidateBookmarkedChatSessions).toHaveBeenCalledTimes(2);
+    });
+
+    test('focuses the composer when restored', () => {
+        const { rerender } = render(panel({ placement: launcher }));
+        const postMessage = spyOnFramePostMessage();
+
+        rerender(panel());
+
+        expect(postMessage).toHaveBeenCalledWith(
+            { source: 'firefly-web', type: 'focus-composer' },
+            window.location.origin,
+        );
+    });
+
+    test('keeps the frame mounted as a launcher or hidden', () => {
+        const { rerender } = render(panel());
+        const before = frame();
+
+        rerender(panel({ placement: launcher }));
+        expect(frame()).toBe(before);
+        expect(frame().tabIndex).toBe(-1);
+
+        rerender(panel({ placement: { type: 'hidden' } }));
+        expect(frame()).toBe(before);
+        expect(screen.queryByRole('button', { name: 'Firefly AI' })).toBeNull();
+    });
+});

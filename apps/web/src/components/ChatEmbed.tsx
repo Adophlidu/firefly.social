@@ -15,11 +15,12 @@ import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
 import { ChatSettingsModal } from '#/components/ChatSettingsModal.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
-import { resolveAiQuotaUsage } from '#/helpers/aiQuota.js';
+import { isChatBridgeMessage, toChatSettingsOpenSection } from '#/helpers/chatBridgeMessage.js';
 import { returnSessionId } from '#/helpers/chatReturnSessionId.js';
 import { buildChatSettingsPath, type ChatSettingsSection } from '#/helpers/chatSettingsSection.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
-import { AI_QUOTA_INVALIDATE_EVENT, refreshAiQuota, useAiQuota } from '#/hooks/useChatAccess.js';
+import { refreshAiQuota } from '#/hooks/useChatAccess.js';
+import { useChatFrameAiQuota } from '#/hooks/useChatFrameAiQuota.js';
 import { useChatSessionActions } from '#/hooks/useChatSessionActions.js';
 import { invalidateBookmarkedChatSessions, invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useChatFullscreenStore } from '#/store/useChatFullscreenStore.js';
@@ -55,80 +56,8 @@ function chatSessionIdFromPathname(pathname: string): string | null | undefined 
     return match[1] ? decodeURIComponent(match[1]) : null;
 }
 
-// Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
-// requestHostSessionSync / requestHostBookmarkSync / requestHostSessionsChanged / requestHostSessionAction / requestHostNewChat / requestHostOpenHistory /
-// requestHostOpenSources /
-// requestHostStreamingStatus / requestHostOpenMediaViewer /
-// requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
-// requestHostCloseMediaViewer / requestHostOpenCredentials / requestHostOpenSettings /
-// requestHostAiQuota / requestHostComposeReady / requestHostSessionSwitchReady /
-// requestHostOpenArtifacts / requestHostOpenArtifactPicker / requestHostOpenChat / requestHostIncognito /
-// requestHostFullscreen / inbound fullscreen /
-// the layout's inline `painted` script / inbound focus-composer / inbound
-// session-archived / inbound session-renamed / inbound compose / inbound attach-artifact / inbound open-session
-// / outbound reset-chat / outbound ai-quota). Not part of
-// @dimensiondev/iframe-bridge: that package's request/response RPC is shared
-// by every iframe host, including the wallet, which has no stake in this —
-// these are fire-and-forget signals specific to this one wrapper.
-interface ChatBridgeMessage {
-    source: 'firefly-chat';
-    type:
-        | 'session'
-        | 'session-bookmarked'
-        | 'sessions-changed'
-        | 'session-action'
-        | 'new-chat'
-        | 'incognito'
-        | 'fullscreen'
-        | 'open-artifacts'
-        | 'open-artifact-picker'
-        | 'open-chat'
-        | 'open-history'
-        | 'open-sources'
-        | 'open-credentials'
-        | 'open-settings'
-        | 'request-ai-quota'
-        | 'compose-ready'
-        | 'painted'
-        | 'session-switch-ready'
-        | 'streaming'
-        | 'open-media-viewer'
-        | 'open-file-preview'
-        | 'close-media-viewer'
-        | 'refresh-media-viewer'
-        | 'sync-media-viewer-entries';
-    sessionId?: string;
-    /** session-action: what the thread title menu asked for; validated, never trusted as a type. */
-    action?: unknown;
-    /** incognito, fullscreen: the frame entered (`true`) or left it. */
-    enabled?: boolean;
-    streaming?: boolean;
-    url?: string;
-    title?: string;
-    entries?: Array<{ url: string; title?: string }>;
-    /** open-sources: the reply's links; re-validated, never trusted as-is. */
-    sources?: unknown;
-    /** open-media-viewer: render the copy saved in this browser instead of the stopped sandbox. */
-    offline?: unknown;
-    /** open-file-preview: how to render the attachment; validated, never trusted as a type. */
-    kind?: unknown;
-    /** open-credentials: the bind card's provider id and one-time resume callback. */
-    provider?: string;
-    resumeCallback?: string;
-    /** open-settings: `usage` opens the Usage section; `redeem` opens Usage on Redeem. */
-    section?: unknown;
-    /** request-ai-quota: `true` soft-refetch; `'force'` bypasses the client TTL. */
-    refresh?: boolean | 'force';
-    /** open-chat: a library file to attach to the new chat's composer; validated by the iframe. */
-    artifact?: unknown;
-}
-
 function artifactsPagePath(fromSessionId: string | null) {
     return fromSessionId ? `/chat/artifacts?from=${encodeURIComponent(fromSessionId)}` : '/chat/artifacts';
-}
-
-function isChatBridgeMessage(data: unknown): data is ChatBridgeMessage {
-    return typeof data === 'object' && data !== null && (data as { source?: unknown }).source === 'firefly-chat';
 }
 
 // The media viewer frames whatever URL the chat iframe names, and that URL comes out of the
@@ -309,40 +238,12 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
     };
 
     // Host mirrors quota into the iframe (instant lock) and can ask it to force-refresh its own client.
-    const { data: aiQuota } = useAiQuota();
-    const { limitReached, usedPercent } = aiQuota ? resolveAiQuotaUsage(aiQuota) : {};
-    const postAiQuota = () => {
-        if (limitReached === undefined) return;
-        iframeRef.current?.contentWindow?.postMessage(
-            { source: 'firefly-web', type: 'ai-quota', limitReached, usedPercent },
-            window.location.origin,
-        );
-    };
-    const postAiQuotaInvalidate = () => {
-        iframeRef.current?.contentWindow?.postMessage(
-            { source: 'firefly-web', type: 'ai-quota-invalidate' },
-            window.location.origin,
-        );
-    };
-    const postAiQuotaRef = useRef(postAiQuota);
-    postAiQuotaRef.current = postAiQuota;
-    const postAiQuotaInvalidateRef = useRef(postAiQuotaInvalidate);
-    postAiQuotaInvalidateRef.current = postAiQuotaInvalidate;
-
-    useEffect(() => {
-        postAiQuotaRef.current();
-    }, [limitReached, usedPercent]);
+    const { postAiQuota, postAiQuotaInvalidate } = useChatFrameAiQuota(iframeRef);
 
     // Also re-runs when Next re-shows a kept-alive /chat, whose frame missed any change made elsewhere.
     useEffect(() => {
         postFullscreen(iframeRef.current?.contentWindow);
     }, [isFullscreen]);
-
-    useEffect(() => {
-        const listener = () => postAiQuotaInvalidateRef.current();
-        window.addEventListener(AI_QUOTA_INVALIDATE_EVENT, listener);
-        return () => window.removeEventListener(AI_QUOTA_INVALIDATE_EVENT, listener);
-    }, []);
 
     // pendingComposerFocus is deliberately NOT set here: it exists only to
     // survive the history drawer's close transition (see onExited below), and
@@ -487,8 +388,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 return;
             }
             if (event.data.type === 'open-settings') {
-                const section =
-                    event.data.section === 'usage' || event.data.section === 'redeem' ? event.data.section : undefined;
+                const section = toChatSettingsOpenSection(event.data.section);
                 // A thread keeps its place under a modal; a blank chat has nothing to lose and gets the page.
                 // Incognito always takes the modal: leaving the page would end the chat.
                 if (frameSessionIdRef.current || isIncognitoRef.current) setSettingsModal({ open: true, section });
@@ -499,7 +399,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 // The refetched value is pushed by the effect above once it lands.
                 if (event.data.refresh === 'force') refreshAiQuota({ force: true });
                 else if (event.data.refresh === true) refreshAiQuota();
-                postAiQuotaRef.current();
+                postAiQuota();
                 return;
             }
             if (event.data.type === 'open-credentials') {
@@ -517,7 +417,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 // agent_turn_complete: force-refresh host cache and tell the iframe to do the same.
                 if (!streaming) {
                     refreshAiQuota({ force: true });
-                    postAiQuotaInvalidateRef.current();
+                    postAiQuotaInvalidate();
                 }
                 return;
             }
@@ -598,7 +498,15 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
         };
         window.addEventListener('message', listener);
         return () => window.removeEventListener('message', listener);
-    }, [openMediaViewer, closeMediaViewer, resetMediaViewer, refreshMediaViewer, setMediaViewerEntries]);
+    }, [
+        openMediaViewer,
+        closeMediaViewer,
+        resetMediaViewer,
+        refreshMediaViewer,
+        setMediaViewerEntries,
+        postAiQuota,
+        postAiQuotaInvalidate,
+    ]);
 
     // With cacheComponents, Next keeps a visited /chat alive (React Activity), so
     // coming back re-shows an iframe that already sent its one-time

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { CHAT_BASE_PATH } from '#/constants.js';
+import { threadPath } from '#/lib/framePath.js';
 import { requestHostSessionSync } from '#/lib/iframeBridge.js';
 import { setStoredModelId } from '#/lib/modelPreference.js';
 import type { ChatModelId } from '#/lib/models.js';
@@ -12,6 +13,8 @@ interface UseEffectiveSessionIdOptions {
     liveSessionId: string | undefined;
     isIncognito: boolean;
     selectedModelId: ChatModelId;
+    /** The host's mini window: the mirrored URL keeps `?mini=1` so a reload stays mini. */
+    mini: boolean;
     /** A blank chat got its id from the first stream; called before the URL mirrors it. */
     onSessionAssigned: (sessionId: string) => void;
 }
@@ -26,6 +29,7 @@ export function useEffectiveSessionId({
     liveSessionId,
     isIncognito,
     selectedModelId,
+    mini,
     onSessionAssigned,
 }: UseEffectiveSessionIdOptions): string | null {
     const [effectiveSessionId, setEffectiveSessionId] = useState(sessionId);
@@ -46,9 +50,10 @@ export function useEffectiveSessionId({
         setStoredModelId(liveSessionId, selectedModelId);
         onSessionAssigned(liveSessionId);
         // Built from the basePath, not the current pathname: New chat leaves a
-        // mirrored id in the address bar, and appending to it stacks ids.
-        window.history.replaceState(null, '', `${CHAT_BASE_PATH}/${liveSessionId}`);
-    }, [isIncognito, sessionId, liveSessionId, effectiveSessionId, selectedModelId, onSessionAssigned]);
+        // mirrored id in the address bar, and appending to it stacks ids. Only
+        // mini keeps its query (with `embedded=1`); the full page never did.
+        window.history.replaceState(null, '', threadPath(CHAT_BASE_PATH, liveSessionId, { embedded: false, mini }));
+    }, [isIncognito, sessionId, liveSessionId, effectiveSessionId, selectedModelId, mini, onSessionAssigned]);
 
     // Same reasoning as the effect above, but for the HOST's own top-level URL:
     // when embedded, that's the address bar the user actually refreshes, and

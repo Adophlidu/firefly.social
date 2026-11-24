@@ -42,4 +42,13 @@ describe('blankChatPath', () => {
             '/chat-iframe?embedded=1&incognito',
         );
     });
+
+    it('keeps the mini hint, with embedded, before incognito', () => {
+        expect(blankChatPath('/chat-iframe', { embedded: true, mini: true, incognito: false })).toBe(
+            '/chat-iframe?embedded=1&mini=1',
+        );
+        expect(blankChatPath('/chat-iframe', { embedded: false, mini: true, incognito: true })).toBe(
+            '/chat-iframe?embedded=1&mini=1&incognito',
+        );
+    });
 });

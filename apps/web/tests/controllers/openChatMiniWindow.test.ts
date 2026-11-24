@@ -1,0 +1,93 @@
+/// @vitest-environment jsdom
+
+import { STATUS } from '@dimensiondev/enums';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+
+const { envState } = vi.hoisted(() => ({ envState: { NEXT_PUBLIC_IFRAME_BRIDGE: 'enabled' } }));
+
+vi.mock('@dimensiondev/envs/web', () => ({ envs: { external: envState } }));
+
+import { openChatMiniWindow } from '#/controllers/openChatMiniWindow.js';
+import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
+import { useDockStore } from '#/store/useDockStore.js';
+
+const handoff = { tool: { name: '@firefly/social-post', payload: {} }, prompt: 'Summarize', autoSend: true };
+const realLocation = window.location;
+
+function mockViewport(isDesktop: boolean) {
+    Object.defineProperty(window, 'matchMedia', {
+        configurable: true,
+        value: vi.fn().mockReturnValue({ matches: isDesktop }),
+    });
+}
+
+function visit(url: string) {
+    const { pathname, search } = new URL(url, 'https://firefly.social');
+    Object.defineProperty(window, 'location', {
+        configurable: true,
+        writable: true,
+        value: { pathname, search, href: '' },
+    });
+}
+
+function expectUntouched() {
+    expect(useChatHandoffStore.getState().handoff).toBeNull();
+    expect(useDockStore.getState().companions.chat).toBe('closed');
+}
+
+beforeEach(() => {
+    mockViewport(true);
+    envState.NEXT_PUBLIC_IFRAME_BRIDGE = STATUS.Enabled;
+    visit('/post/farcaster/0x1');
+});
+
+afterEach(() => {
+    Object.defineProperty(window, 'location', { configurable: true, writable: true, value: realLocation });
+    useChatHandoffStore.setState({ handoff: null });
+    useDockStore.setState({ companions: { dm: 'closed', chat: 'closed' }, order: [] });
+});
+
+describe('openChatMiniWindow', () => {
+    test('hands the pick to the docked window and expands it', () => {
+        expect(openChatMiniWindow(handoff)).toBe(true);
+
+        expect(useChatHandoffStore.getState().handoff).toBe(handoff);
+        expect(useDockStore.getState().companions.chat).toBe('expanded');
+    });
+
+    test('expands a minimized window for a new pick', () => {
+        useDockStore.setState({ companions: { dm: 'closed', chat: 'minimized' }, order: ['chat'] });
+
+        expect(openChatMiniWindow(handoff)).toBe(true);
+
+        expect(useDockStore.getState().companions.chat).toBe('expanded');
+    });
+
+    test('falls back below the floating-window breakpoint', () => {
+        mockViewport(false);
+
+        expect(openChatMiniWindow(handoff)).toBe(false);
+        expectUntouched();
+    });
+
+    test('falls back while the iframe bridge is disabled', () => {
+        envState.NEXT_PUBLIC_IFRAME_BRIDGE = STATUS.Disabled;
+
+        expect(openChatMiniWindow(handoff)).toBe(false);
+        expectUntouched();
+    });
+
+    test.each([
+        ['the native app webview', '/post/farcaster/0x1?agent=firefly_app'],
+        ['a frame route', '/frame/foo'],
+        ['a whiteboard route', '/signup'],
+        ['the full chat', '/chat'],
+        ['a thread on the full chat', '/chat/abc'],
+        ['a locale-prefixed full chat', '/zh-Hans/chat/abc'],
+    ])('falls back on %s', (_label, url) => {
+        visit(url);
+
+        expect(openChatMiniWindow(handoff)).toBe(false);
+        expectUntouched();
+    });
+});

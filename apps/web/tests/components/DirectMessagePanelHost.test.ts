@@ -6,37 +6,51 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';
 import { OPEN_DIRECT_MESSAGE_PANEL_EVENT } from '#/controllers/openDirectMessagePanel.js';
+import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
 
 interface PanelProps {
     openRequestId: number;
     target: DirectMessagePanelTarget;
-    isHidden: boolean;
-    isMinimized: boolean;
-    onMinimizedChange: (isMinimized: boolean) => void;
+    placement: DockPlacement;
+    onMinimize: () => void;
+    onRestore: () => void;
     onClose: () => void;
+}
+
+interface WalletPresence {
+    isPresent: boolean;
+    isOpen: boolean;
+    closedAffordance: 'button' | 'peek' | 'none';
 }
 
 // The host is memoized and takes no props, so a re-render can only come from inside it — which is
 // how the real thing behaves too. Every ambient input below is state-backed for that reason, and
 // the setters let a test change one and let the host react.
-const { globalState, invalidateDmCounters, pathnameState, panelProps, panelSpy, viewportState } = vi.hoisted(() => {
-    const panelProps: { current: PanelProps | undefined } = { current: undefined };
-    return {
-        panelProps,
-        panelSpy: vi.fn((props: PanelProps) => {
-            panelProps.current = props;
-            return null;
-        }),
-        invalidateDmCounters: vi.fn(),
-        pathnameState: { set: (_value: string) => {}, initial: '/profile/lens/alice' },
-        viewportState: { set: (_value: boolean) => {} },
-        globalState: {
-            set: (_value: boolean) => {},
-            updateDirectMessagePanelIsOpen: vi.fn(),
-            updateFireflyWalletIsOpen: vi.fn(),
-        },
-    };
-});
+const { globalState, invalidateDmCounters, pathnameState, panelProps, panelSpy, viewportState, walletState } =
+    vi.hoisted(() => {
+        const panelProps: { current: PanelProps | undefined } = { current: undefined };
+        const walletState = {
+            current: { isPresent: true, isOpen: false, closedAffordance: 'peek' } as WalletPresence,
+            set: (_value: WalletPresence) => {},
+        };
+        return {
+            panelProps,
+            panelSpy: vi.fn((props: PanelProps) => {
+                panelProps.current = props;
+                return null;
+            }),
+            invalidateDmCounters: vi.fn(),
+            pathnameState: { set: (_value: string) => {}, initial: '/profile/lens/alice' },
+            viewportState: { set: (_value: boolean) => {} },
+            walletState,
+            globalState: {
+                updateDirectMessagePanelIsOpen: vi.fn(),
+                updateFireflyWalletIsOpen: vi.fn((isOpen: boolean) =>
+                    walletState.set({ ...walletState.current, isOpen }),
+                ),
+            },
+        };
+    });
 
 vi.mock('#/esm/dynamic.js', () => ({
     dynamic: () => (props: PanelProps) => {
@@ -65,25 +79,42 @@ vi.mock('@dimensiondev/hooks/useMediaQuery', async () => {
     };
 });
 vi.mock('#/hooks/useDmSession.js', () => ({ invalidateDmCounters }));
-vi.mock('#/store/useGlobalStore.js', async () => {
+vi.mock('#/store/useGlobalStore.js', () => ({
+    useGlobalState: Object.assign(() => globalState, {
+        getState: () => ({
+            fireflyWalletIsOpen: walletState.current.isOpen,
+            updateFireflyWalletIsOpen: globalState.updateFireflyWalletIsOpen,
+        }),
+    }),
+}));
+// The wallet drawer's presence on the page and its open state, as the dock reads them.
+vi.mock('#/hooks/useWalletDockPresence.js', async () => {
     const { useState } = await import('react');
     return {
-        useGlobalState: Object.assign(() => globalState, {
-            use: {
-                fireflyWalletIsOpen: () => {
-                    const [value, setValue] = useState(false);
-                    globalState.set = setValue;
-                    return value;
-                },
-            },
-        }),
+        useWalletDockPresence: () => {
+            const [value, setValue] = useState(walletState.current);
+            walletState.set = (next) => {
+                walletState.current = next;
+                setValue(next);
+            };
+            return value;
+        },
     };
 });
 
 import { DirectMessagePanelHost } from '#/components/DirectMessagePanelHost.js';
+import { useDockStore } from '#/store/useDockStore.js';
 
 const alice: DirectMessagePanelTarget = { targetUserId: '0xa11ce', name: 'Alice', handle: 'alice' };
 const bob: DirectMessagePanelTarget = { targetUserId: '0xb0b', name: 'Bob', handle: 'bob' };
+
+/** jsdom has no layout; the dock reads its column count from `innerWidth`. */
+function setViewportWidth(width: number) {
+    act(() => {
+        Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
+        window.dispatchEvent(new Event('resize'));
+    });
+}
 
 function renderHost() {
     return render(createElement(DirectMessagePanelHost));
@@ -104,6 +135,9 @@ afterEach(() => {
     vi.clearAllMocks();
     panelProps.current = undefined;
     pathnameState.initial = '/profile/lens/alice';
+    walletState.current = { isPresent: true, isOpen: false, closedAffordance: 'peek' };
+    useDockStore.setState({ companions: { dm: 'closed', chat: 'closed' }, order: [] });
+    setViewportWidth(1280);
 });
 
 describe('DirectMessagePanelHost', () => {
@@ -115,7 +149,6 @@ describe('DirectMessagePanelHost', () => {
 
         expect(isPanelMounted()).toBe(true);
         expect(panelProps.current?.target).toEqual(alice);
-        expect(globalState.updateFireflyWalletIsOpen).toHaveBeenCalledWith(false);
     });
 
     test('bumps the request id so a new target remounts the app', () => {
@@ -133,23 +166,34 @@ describe('DirectMessagePanelHost', () => {
         renderHost();
         openPanel();
 
-        act(() => panelProps.current?.onMinimizedChange(true));
-        expect(panelProps.current?.isMinimized).toBe(true);
+        act(() => panelProps.current?.onMinimize());
+        expect(panelProps.current?.placement.type).toBe('launcher');
 
         openPanel();
-        expect(panelProps.current?.isMinimized).toBe(false);
+        expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 0 });
     });
 
-    // The badge suppresses unread counts while the window is open; minimized is not "open".
+    test('restores a minimized window from its launcher', () => {
+        renderHost();
+        openPanel();
+        act(() => panelProps.current?.onMinimize());
+
+        act(() => panelProps.current?.onRestore());
+
+        expect(useDockStore.getState().companions.dm).toBe('expanded');
+        expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 0 });
+    });
+
+    // The badge suppresses unread counts while the window is open; a launcher is not "open".
     test('lets the sidebar badge count again while the window is minimized', () => {
         renderHost();
         openPanel();
         expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(true);
 
-        act(() => panelProps.current?.onMinimizedChange(true));
+        act(() => panelProps.current?.onMinimize());
         expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(false);
 
-        act(() => panelProps.current?.onMinimizedChange(false));
+        act(() => panelProps.current?.onRestore());
         expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(true);
     });
 
@@ -195,35 +239,105 @@ describe('DirectMessagePanelHost', () => {
         expect(invalidateDmCounters).toHaveBeenCalledOnce();
     });
 
-    // The wallet drawer takes the same slot; the window hides underneath and returns as it was.
-    test('hides the window while the wallet is open and restores it afterwards', () => {
-        renderHost();
-        openPanel();
-        expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(true);
+    describe('with two or more columns', () => {
+        test('docks left of an open wallet and leaves it open', () => {
+            walletState.current = { isPresent: true, isOpen: true, closedAffordance: 'peek' };
+            renderHost();
+            openPanel();
 
-        act(() => globalState.set(true));
+            expect(globalState.updateFireflyWalletIsOpen).not.toHaveBeenCalled();
+            expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 1 });
+            expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(true);
+        });
 
-        expect(isPanelMounted()).toBe(true);
-        expect(panelProps.current?.isHidden).toBe(true);
-        expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(false);
-        expect(invalidateDmCounters).not.toHaveBeenCalled();
+        test('hugs the right edge while the wallet is closed and slides left while it is open', () => {
+            renderHost();
+            openPanel();
+            expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 0 });
 
-        act(() => globalState.set(false));
+            act(() => walletState.set({ isPresent: true, isOpen: true, closedAffordance: 'peek' }));
+            expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 1 });
+            expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(true);
 
-        expect(panelProps.current?.isHidden).toBe(false);
-        expect(panelProps.current?.target).toEqual(alice);
-        expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(true);
+            act(() => walletState.set({ isPresent: true, isOpen: false, closedAffordance: 'peek' }));
+            expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 0 });
+        });
+
+        test('takes the right edge when the page has no wallet drawer', () => {
+            walletState.current = { isPresent: false, isOpen: false, closedAffordance: 'none' };
+            renderHost();
+            openPanel();
+
+            expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 0 });
+        });
+
+        test('becomes a launcher, not closed, when another companion takes the only free column', () => {
+            setViewportWidth(1024);
+            walletState.current = { isPresent: true, isOpen: true, closedAffordance: 'button' };
+            renderHost();
+            openPanel();
+            expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 1 });
+
+            act(() => useDockStore.getState().open('chat'));
+
+            expect(isPanelMounted()).toBe(true);
+            expect(panelProps.current?.placement).toEqual({ type: 'launcher', index: 0, right: 794, bottom: 16 });
+            expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(false);
+
+            // Its launcher brings it back to the front, and the chat window becomes the launcher.
+            act(() => panelProps.current?.onRestore());
+            expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 1 });
+            expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(true);
+
+            act(() => useDockStore.getState().close('chat'));
+            expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 1 });
+        });
     });
 
-    test('brings a minimized window back minimized after the wallet closes', () => {
-        renderHost();
-        openPanel();
-        act(() => panelProps.current?.onMinimizedChange(true));
+    describe('on a single-column viewport', () => {
+        test('closes the wallet when the window opens', () => {
+            setViewportWidth(700);
+            walletState.current = { isPresent: true, isOpen: true, closedAffordance: 'button' };
+            renderHost();
+            openPanel();
 
-        act(() => globalState.set(true));
-        act(() => globalState.set(false));
+            expect(globalState.updateFireflyWalletIsOpen).toHaveBeenCalledWith(false);
+            expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 0 });
+        });
 
-        expect(panelProps.current?.isHidden).toBe(false);
-        expect(panelProps.current?.isMinimized).toBe(true);
+        // The wallet drawer covers the corner; the window hides underneath and returns as it was.
+        test('hides the window while the wallet is open and restores it afterwards', () => {
+            setViewportWidth(700);
+            renderHost();
+            openPanel();
+            expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(true);
+
+            act(() => walletState.set({ isPresent: true, isOpen: true, closedAffordance: 'button' }));
+
+            expect(isPanelMounted()).toBe(true);
+            expect(panelProps.current?.placement).toEqual({ type: 'hidden' });
+            expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(false);
+            expect(invalidateDmCounters).not.toHaveBeenCalled();
+
+            act(() => walletState.set({ isPresent: true, isOpen: false, closedAffordance: 'button' }));
+
+            expect(panelProps.current?.placement).toEqual({ type: 'panel', column: 0 });
+            expect(panelProps.current?.target).toEqual(alice);
+            expect(globalState.updateDirectMessagePanelIsOpen).toHaveBeenLastCalledWith(true);
+        });
+
+        test('brings a minimized window back as a launcher above the wallet button after the wallet closes', () => {
+            setViewportWidth(700);
+            walletState.current = { isPresent: true, isOpen: false, closedAffordance: 'button' };
+            renderHost();
+            openPanel();
+            act(() => panelProps.current?.onMinimize());
+
+            act(() => walletState.set({ isPresent: true, isOpen: true, closedAffordance: 'button' }));
+            expect(panelProps.current?.placement).toEqual({ type: 'hidden' });
+            act(() => walletState.set({ isPresent: true, isOpen: false, closedAffordance: 'button' }));
+
+            expect(panelProps.current?.placement).toEqual({ type: 'launcher', index: 0, right: 0, bottom: 76 });
+        });
     });
 });

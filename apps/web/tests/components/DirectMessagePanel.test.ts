@@ -5,6 +5,7 @@ import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';
+import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
 
 vi.mock('@dimensiondev/ui/Tooltip', () => ({
     Tooltip: ({ children }: { children: ReactNode }) => children,
@@ -18,13 +19,15 @@ const alice: DirectMessagePanelTarget = {
     handle: 'alice',
 };
 const bob: DirectMessagePanelTarget = { targetUserId: '0xb0b', name: 'Bob', handle: 'bob' };
+const hidden: DockPlacement = { type: 'hidden' };
+const launcher: DockPlacement = { type: 'launcher', index: 0, right: 397, bottom: 16 };
 
 interface PanelOverrides {
     openRequestId?: number;
     target?: DirectMessagePanelTarget;
-    isHidden?: boolean;
-    isMinimized?: boolean;
-    onMinimizedChange?: (isMinimized: boolean) => void;
+    placement?: DockPlacement;
+    onMinimize?: () => void;
+    onRestore?: () => void;
     onClose?: () => void;
 }
 
@@ -32,9 +35,9 @@ function panel(overrides: PanelOverrides = {}) {
     return createElement(DirectMessagePanel, {
         openRequestId: 1,
         target: alice,
-        isHidden: false,
-        isMinimized: false,
-        onMinimizedChange: vi.fn(),
+        placement: { type: 'panel', column: 0 },
+        onMinimize: vi.fn(),
+        onRestore: vi.fn(),
         onClose: vi.fn(),
         ...overrides,
     });
@@ -80,42 +83,43 @@ describe('DirectMessagePanel', () => {
         expect(after).not.toBe(before);
     });
 
-    test('keeps the iframe mounted while minimized, so restoring costs no reload', () => {
+    test('keeps the iframe mounted as a launcher, so restoring costs no reload', () => {
         const { rerender } = render(panel());
         const before = frame();
 
-        rerender(panel({ isMinimized: true }));
+        rerender(panel({ placement: launcher }));
 
-        expect(screen.getByText('Alice')).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Conversation with Alice' })).toBeTruthy();
         expect(frame()).toBe(before);
     });
 
-    // The collapsed frame still renders, so without this the DM app would go on marking the
+    // The hidden frame still runs, so without this the DM app would go on marking the
     // conversation read while the user is looking at something else entirely.
-    test('tells the embedded app when the window is minimized and restored', () => {
+    test('tells the embedded app when the window becomes a launcher and a panel again', () => {
         const { rerender } = render(panel());
         const target = spyOnFramePostMessage();
 
-        rerender(panel({ isMinimized: true }));
-        rerender(panel({ isMinimized: false }));
+        rerender(panel({ placement: launcher }));
+        rerender(panel());
 
         expect(visibilityMessages(target).map((message) => message.visible)).toEqual([false, true]);
         expect(visibilityMessages(target)[0]?.type).toBe('dm-panel-visibility');
     });
 
-    // Covered by the wallet drawer: same deal as minimized, but the window itself is not shown.
-    test('hides under the wallet without unmounting, and tells the app it is not visible', () => {
+    // Hidden by the dock layout: same deal as a launcher, but nothing is shown at all.
+    test('hides without unmounting when the dock has no room for it, and tells the app', () => {
         const { rerender } = render(panel());
         const before = frame();
         const target = spyOnFramePostMessage();
 
-        rerender(panel({ isHidden: true }));
+        rerender(panel({ placement: hidden }));
 
         expect(frame()).toBe(before);
         expect(screen.getByRole('region', { hidden: true }).classList.contains('hidden')).toBe(true);
+        expect(screen.queryByRole('button', { name: 'Conversation with Alice' })).toBeNull();
         expect(frame().tabIndex).toBe(-1);
 
-        rerender(panel({ isHidden: false }));
+        rerender(panel());
 
         expect(screen.getByRole('region').classList.contains('hidden')).toBe(false);
         expect(frame().tabIndex).toBe(0);
@@ -123,7 +127,7 @@ describe('DirectMessagePanel', () => {
     });
 
     test('repeats the current visibility once the frame has loaded', () => {
-        render(panel({ isMinimized: true }));
+        render(panel({ placement: launcher }));
         const target = spyOnFramePostMessage();
 
         fireEvent.load(target);
@@ -131,31 +135,49 @@ describe('DirectMessagePanel', () => {
         expect(visibilityMessages(target).map((message) => message.visible)).toEqual([false]);
     });
 
-    test('reports minimize and restore to the host, which owns the window state', () => {
-        const onMinimizedChange = vi.fn();
-        const { rerender } = render(panel({ onMinimizedChange }));
+    test('reports minimize, launcher restore and close to the host, which owns the window state', () => {
+        const onMinimize = vi.fn();
+        const onRestore = vi.fn();
+        const onClose = vi.fn();
+        const { rerender } = render(panel({ onMinimize, onRestore, onClose }));
 
         fireEvent.click(screen.getByRole('button', { name: 'Minimize' }));
-        expect(onMinimizedChange).toHaveBeenCalledWith(true);
+        expect(onMinimize).toHaveBeenCalledOnce();
 
-        rerender(panel({ isMinimized: true, onMinimizedChange }));
-        fireEvent.click(screen.getByText('Alice'));
-        expect(onMinimizedChange).toHaveBeenCalledWith(false);
+        // Close now lives in the expanded title bar: the launcher has none.
+        fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+        expect(onClose).toHaveBeenCalledOnce();
+
+        rerender(panel({ placement: launcher, onMinimize, onRestore, onClose }));
+        const restoreButton = screen.getByRole('button', { name: 'Conversation with Alice' });
+        expect(restoreButton.parentElement?.querySelector('[aria-label="Close"]')).toBeNull();
+        fireEvent.click(restoreButton);
+        expect(onRestore).toHaveBeenCalledOnce();
     });
 
     test('names the embedded app in the expanded header, like the wallet drawer', () => {
         render(panel());
 
         expect(screen.getByText('Firefly Message')).toBeTruthy();
-        expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Conversation with Alice' })).toBeNull();
     });
 
-    test('closes the window from the minimized bar', () => {
-        const onClose = vi.fn();
-        render(panel({ isMinimized: true, onClose }));
+    test('sits in the column the dock resolved', () => {
+        const { rerender } = render(panel({ placement: { type: 'panel', column: 1 } }));
 
-        fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+        expect(screen.getByRole('region').style.right).toBe('calc(var(--dock-inset) + 397px)');
 
-        expect(onClose).toHaveBeenCalledOnce();
+        rerender(panel({ placement: { type: 'panel', column: 0 } }));
+        expect(screen.getByRole('region').style.right).toBe('calc(var(--dock-inset) + 0px)');
+    });
+
+    test('puts the launcher at the stack position the dock resolved, with the peer avatar', () => {
+        render(panel({ placement: { type: 'launcher', index: 1, right: 0, bottom: 136 } }));
+
+        const button = screen.getByRole('button', { name: 'Conversation with Alice' });
+        const item = button.parentElement as HTMLElement;
+        expect(item.style.right).toBe('calc(var(--dock-inset) + 0px)');
+        expect(item.style.bottom).toBe('calc(var(--mobile-bottom-bar-height, 0px) + 136px)');
+        expect(button.textContent).toBe('A');
     });
 });

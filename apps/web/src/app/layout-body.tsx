@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 
 import { AppServices, AppWalletService } from '#/components/AppServices.js';
 import { AppShell } from '#/components/AppShell.js';
+import { ChatMiniPanelHost } from '#/components/ChatMiniPanelHost.js';
 import { DirectMessagePanelHost } from '#/components/DirectMessagePanelHost.js';
 import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { HomeSessionCoordinator } from '#/components/HomeSessionCoordinator.js';
@@ -70,9 +71,13 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                             <SilentErrorBoundary>
                                 <Modals />
                             </SilentErrorBoundary>
-                            <DirectMessagePanelHost />
                             <AppServices />
                         </div>
+                        {/* The docked windows sit outside the z-10 wrapper: in column 0 they cover the
+                            closed wallet's button or peek bar (z-30), so they need a root-level z-index
+                            above it (see DockPanel). */}
+                        <DirectMessagePanelHost />
+                        <ChatMiniPanelHost />
                         <AppWalletService />
                     </HomeSessionCoordinator>
                 </Providers>

@@ -11,6 +11,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChatSession } from '#/components/ChatSession.js';
 import { CHAT_BASE_PATH } from '#/constants.js';
 import { ApiError, type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
+import { threadPath } from '#/lib/framePath.js';
 import {
     deleteCachedHistory,
     freshHistoryReplacesCache,
@@ -72,8 +73,20 @@ interface LoadedSession {
  *
  * Incognito lives in this mount and `?incognito`, never in a thread URL: both
  * directions remount a blank chat, so a reload or a second tab cannot reopen one.
+ *
+ * `mini` is the host's mini window (`?mini=1`). It comes from the server render
+ * and is kept for this mount's lifetime; every URL this frame writes carries it
+ * again, so a reload stays mini.
  */
-export function ChatPage({ embedded, initialIncognito = false }: { embedded: boolean; initialIncognito?: boolean }) {
+export function ChatPage({
+    embedded,
+    mini = false,
+    initialIncognito = false,
+}: {
+    embedded: boolean;
+    mini?: boolean;
+    initialIncognito?: boolean;
+}) {
     const sessionId = sessionIdFromPathname(usePathname());
     const [loaded, setLoaded] = useState<LoadedSession | null>(sessionId ? null : { sessionId: null, history: null });
     const [notFound, setNotFound] = useState(false);
@@ -89,10 +102,10 @@ export function ChatPage({ embedded, initialIncognito = false }: { embedded: boo
         (incognito: boolean) => {
             setIncognitoMode(incognito);
             setBlankChatNonce((n) => n + 1);
-            window.history.replaceState(null, '', blankChatPath(CHAT_BASE_PATH, { embedded, incognito }));
+            window.history.replaceState(null, '', blankChatPath(CHAT_BASE_PATH, { embedded, mini, incognito }));
             requestHostIncognito(incognito);
         },
-        [embedded],
+        [embedded, mini],
     );
 
     // Back or Forward over this frame's own entries: the address decides the mode.
@@ -128,12 +141,12 @@ export function ChatPage({ embedded, initialIncognito = false }: { embedded: boo
             }
             if (!isHostOpenSessionMessage(event.data)) return;
             const nextId = event.data.sessionId;
-            window.history.replaceState(null, '', `${CHAT_BASE_PATH}/${nextId}${embedded ? '?embedded=1' : ''}`);
+            window.history.replaceState(null, '', threadPath(CHAT_BASE_PATH, nextId, { embedded, mini }));
         };
         window.addEventListener('message', listener);
         requestHostSessionSwitchReady();
         return () => window.removeEventListener('message', listener);
-    }, [embedded]);
+    }, [embedded, mini]);
 
     useEffect(() => {
         if (!sessionId) {
@@ -260,7 +273,10 @@ export function ChatPage({ embedded, initialIncognito = false }: { embedded: boo
                 <div className="flex size-full flex-col">
                     <NotFound
                         text={t`Conversation not found.`}
-                        search={{ text: t`Start a new chat`, href: '/' }}
+                        search={{
+                            text: t`Start a new chat`,
+                            href: mini ? blankChatPath('/', { embedded, mini, incognito: false }) : '/',
+                        }}
                         LinkComponent={Link}
                     />
                 </div>
@@ -276,6 +292,7 @@ export function ChatPage({ embedded, initialIncognito = false }: { embedded: boo
                     latestData={shown.latest ?? null}
                     isHistoryUnconfirmed={shown.unconfirmed === true}
                     initialEmbedded={embedded}
+                    mini={mini}
                     isIncognito={isIncognito}
                     onEnterIncognito={() => switchIncognito(true)}
                     onExitIncognito={() => switchIncognito(false)}

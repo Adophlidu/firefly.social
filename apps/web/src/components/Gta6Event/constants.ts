@@ -1,12 +1,13 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 
+import { GTA6_EVENT_PATHNAME } from '#/constants/gta6Event.js';
 import type { ActivityPeriod } from '#/helpers/resolveActivityPeriod.js';
+
+export { GTA6_EVENT_PATHNAME };
 
 /** Name of the backend activity that carries the page's title, description and OG image. */
 export const GTA6_EVENT_NAME = 'gta6';
-
-export const GTA6_EVENT_PATHNAME = '/event/gta6';
 
 /** DOM id of the featured markets section, the scroll target of the live odds strip. */
 export const GTA6_MARKETS_SECTION_ID = 'gta6-markets';

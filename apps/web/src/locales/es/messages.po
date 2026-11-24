@@ -830,6 +830,9 @@ msgstr "Perfil de {0} creado."
 msgid "on {platform}"
 msgstr "en {platform}"
 
+msgid "Replying…"
+msgstr "Respondiendo…"
+
 msgid "Open Firefly Wallet"
 msgstr "Abrir Cartera Firefly"
 
@@ -7513,6 +7516,9 @@ msgstr "Seleccionar mercado"
 
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth intercambió 1850 USDC por 0.5 ETH"
+
+msgid "Open full chat"
+msgstr "Abrir chat completo"
 
 msgid "Updated profile successfully"
 msgstr "Perfil actualizado correctamente"

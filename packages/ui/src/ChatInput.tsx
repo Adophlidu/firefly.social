@@ -22,7 +22,7 @@ const MAX_INPUT_HEIGHT_PX = 200;
 const STOP_ARM_DELAY_MS = 500;
 
 const composerActionClassName =
-    'flex size-10 items-center justify-center rounded-full bg-black/5 text-[#374151] hover:bg-black/10 dark:bg-white/10 dark:text-main dark:hover:bg-white/15';
+    'flex items-center justify-center rounded-full bg-black/5 text-[#374151] hover:bg-black/10 dark:bg-white/10 dark:text-main dark:hover:bg-white/15';
 
 function filesFromDataTransfer(data: DataTransfer | null): File[] {
     if (!data) return [];
@@ -94,6 +94,8 @@ export interface ChatInputProps {
      */
     toolbar?: ReactNode;
 
+    /** Smaller controls and padding, for a narrow host such as a docked window. */
+    compact?: boolean;
     /** Fade in the light fill. Off keeps the empty-state composer transparent. */
     filled?: boolean;
     /** Dashed outline, for a composer whose chat is not kept (incognito). */
@@ -139,6 +141,7 @@ export const ChatInput = memo(function ChatInput({
     onSelectCommand,
     modelSelector,
     toolbar,
+    compact = false,
     filled = true,
     dashed = false,
     contextCard,
@@ -218,6 +221,8 @@ export const ChatInput = memo(function ChatInput({
     const hasToolbar = toolbar !== undefined && toolbar !== null;
     // A toolbar needs its own row under the field, the same shape as a wrapped draft.
     const isStacked = isExpanded || hasToolbar;
+    const actionSizeClassName = compact ? 'size-8' : 'size-10';
+    const actionIconSize = compact ? 16 : 20;
 
     const handleAddDroppedFiles = (incoming: readonly File[]) => {
         const files = acceptFile ? incoming.filter(acceptFile) : incoming;
@@ -240,8 +245,15 @@ export const ChatInput = memo(function ChatInput({
         <div className={cn('w-full', className)}>
             <div
                 className={cn(
-                    'relative isolate flex w-full flex-col gap-3 border bg-white/[0.58] px-4 shadow-[0_4px_20px_-2px_rgba(180,160,200,0.08),0_2px_6px_-1px_rgba(0,0,0,0.02)] backdrop-blur-[8px] dark:bg-white/5',
-                    isStacked ? 'rounded-3xl py-4' : 'rounded-[36px] py-2.5',
+                    'relative isolate flex w-full flex-col border bg-white/[0.58] shadow-[0_4px_20px_-2px_rgba(180,160,200,0.08),0_2px_6px_-1px_rgba(0,0,0,0.02)] backdrop-blur-[8px] dark:bg-white/5',
+                    compact ? 'gap-2 px-3' : 'gap-3 px-4',
+                    isStacked
+                        ? compact
+                            ? 'rounded-2xl py-3'
+                            : 'rounded-3xl py-4'
+                        : compact
+                          ? 'rounded-[28px] py-2'
+                          : 'rounded-[36px] py-2.5',
                     { 'border-dashed': dashed },
                     isDraggingOver ? 'border-main' : dashed ? 'border-second' : 'dark:border-line border-white/85',
                 )}
@@ -436,10 +448,10 @@ export const ChatInput = memo(function ChatInput({
                                     type="button"
                                     aria-label={t`Attach`}
                                     disabled={attachDisabled}
-                                    className={cn(composerActionClassName, 'disabled:opacity-40')}
+                                    className={cn(composerActionClassName, actionSizeClassName, 'disabled:opacity-40')}
                                     onClick={() => fileInputRef.current?.click()}
                                 >
-                                    <AttachmentIcon width={20} height={20} />
+                                    <AttachmentIcon width={actionIconSize} height={actionIconSize} />
                                 </button>
                             </Tooltip>
                         ) : null}
@@ -484,7 +496,10 @@ export const ChatInput = memo(function ChatInput({
                                 <button
                                     type="button"
                                     aria-label={t`Stop`}
-                                    className="bg-main text-primaryBottom flex size-10 shrink-0 items-center justify-center rounded-full"
+                                    className={cn(
+                                        'bg-main text-primaryBottom flex shrink-0 items-center justify-center rounded-full',
+                                        actionSizeClassName,
+                                    )}
                                     onKeyDown={(event) => {
                                         if (event.key === 'Enter' || event.key === ' ') event.preventDefault();
                                     }}
@@ -498,7 +513,7 @@ export const ChatInput = memo(function ChatInput({
                                         onStop?.();
                                     }}
                                 >
-                                    <StopIcon variant="filled" width={18} height={18} />
+                                    <StopIcon variant="filled" width={actionIconSize - 2} height={actionIconSize - 2} />
                                 </button>
                             </Tooltip>
                         ) : (
@@ -507,10 +522,13 @@ export const ChatInput = memo(function ChatInput({
                                     type="button"
                                     disabled={!canSend || disabled || sendDisabled}
                                     aria-label={t`Send`}
-                                    className="bg-main text-primaryBottom flex size-10 shrink-0 items-center justify-center rounded-full disabled:opacity-40"
+                                    className={cn(
+                                        'bg-main text-primaryBottom flex shrink-0 items-center justify-center rounded-full disabled:opacity-40',
+                                        actionSizeClassName,
+                                    )}
                                     onClick={handleSend}
                                 >
-                                    <ArrowUpIcon width={20} height={20} />
+                                    <ArrowUpIcon width={actionIconSize} height={actionIconSize} />
                                 </button>
                             </Tooltip>
                         )}

@@ -12,6 +12,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { openChatMiniWindow } from '#/controllers/openChatMiniWindow.js';
 import { useHasChatAccess } from '#/hooks/useChatAccess.js';
 import { captureChatEntryClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
@@ -40,8 +41,9 @@ interface AskChatButtonProps {
 /**
  * "Ask Firefly AI" on a detail page: a sparkle button with preset questions.
  * Picking one opens a new chat with the entity attached as a card — a preset
- * is sent right away, "Ask anything" only attaches the card (see ChatEmbed's
- * `compose-ready` handoff).
+ * is sent right away, "Ask anything" only attaches the card (see the
+ * `compose-ready` handoff in ChatEmbed and ChatMiniPanel). The chat opens in
+ * the docked Firefly AI window when the page can host it, on /chat otherwise.
  */
 export const AskChatButton = memo(function AskChatButton({
     kind,
@@ -84,7 +86,10 @@ export const AskChatButton = memo(function AskChatButton({
     const ask = (prompt: string | undefined, preset: string) => {
         const tool = getTool();
         captureChatEntryClickEvent(tool.name, preset);
-        setHandoff({ tool, prompt, autoSend: !!prompt });
+        const handoff = { tool, prompt, autoSend: !!prompt };
+        // Docked beside the page where there is room for it; the full chat page otherwise.
+        if (openChatMiniWindow(handoff)) return;
+        setHandoff(handoff);
         router.push(PageRoute.Chat);
     };
 

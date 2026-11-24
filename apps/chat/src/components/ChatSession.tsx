@@ -78,7 +78,7 @@ import {
     requestHostSessionAction,
     requestHostStreamingStatus,
 } from '#/lib/iframeBridge.js';
-import { isCommandHiddenInIncognito } from '#/lib/incognito.js';
+import { blankChatPath, isCommandHiddenInIncognito } from '#/lib/incognito.js';
 import { getInputHistory } from '#/lib/inputHistory.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, resolveChatModelIdForTier } from '#/lib/models.js';
@@ -103,6 +103,13 @@ interface ChatSessionProps {
     isHistoryUnconfirmed: boolean;
     /** The host's `?embedded=1` hint, so SSR already renders the embedded-only chrome. */
     initialEmbedded: boolean;
+    /**
+     * The host's mini window (`?mini=1`): only the thread, the composer and its
+     * notices. The host's own title bar replaces `ChatHeader`, and everything
+     * that needs room or the artifact library (history, incognito, share,
+     * recent artifacts) stays out.
+     */
+    mini: boolean;
     /**
      * A private session: the backend keeps it out of lists and memory, and this
      * mount keeps it out of the URL and every browser store.
@@ -133,6 +140,7 @@ export function ChatSession({
     latestData,
     isHistoryUnconfirmed,
     initialEmbedded,
+    mini,
     isIncognito,
     onEnterIncognito,
     onExitIncognito,
@@ -240,6 +248,7 @@ export function ChatSession({
         liveSessionId: agent.session?.sessionId,
         isIncognito,
         selectedModelId,
+        mini,
         onSessionAssigned,
     });
 
@@ -303,12 +312,16 @@ export function ChatSession({
     useSandboxFileCapture(isIncognito ? null : effectiveSessionId, messages, isBusy);
 
     useEffect(() => {
-        if (!embedded || !effectiveSessionId) return;
-        requestHostStreamingStatus(effectiveSessionId, isBusy);
+        if (!embedded) return;
+        // The full page marks a history row, so it needs the thread's id. The mini window only
+        // shows "replying" on its own launcher, and a new chat's first turn has no id yet.
+        const streamingSessionId = effectiveSessionId ?? (mini ? '' : null);
+        if (streamingSessionId === null) return;
+        requestHostStreamingStatus(streamingSessionId, isBusy);
         return () => {
-            requestHostStreamingStatus(effectiveSessionId, false);
+            requestHostStreamingStatus(streamingSessionId, false);
         };
-    }, [embedded, effectiveSessionId, isBusy]);
+    }, [embedded, effectiveSessionId, isBusy, mini]);
 
     // Keyed by the failed turn, so the error keeps its identity while the view moves on.
     const trailingFailure = findTrailingTurnFailure(view);
@@ -660,16 +673,18 @@ export function ChatSession({
             return;
         }
         requestHostNewChat();
+        // Mini keeps its query so a reload stays mini; the full page writes the bare base path.
+        const blankPath = blankChatPath(CHAT_BASE_PATH, { embedded: false, mini, incognito: false });
         // Already a blank chat (its id at most mirrored into the URL): bump
         // ChatPage's key so this remounts empty.
         if (sessionId === null) {
-            window.history.replaceState(null, '', CHAT_BASE_PATH);
+            window.history.replaceState(null, '', blankPath);
             onResetBlankChat();
             return;
         }
         // Not router.push('/'): the root layout is dynamic, so that waits on a
         // server render. ChatPage follows the pathname and swaps in a blank chat.
-        window.history.pushState(null, '', CHAT_BASE_PATH);
+        window.history.pushState(null, '', blankPath);
     };
     handleNewSessionRef.current = handleNewSession;
 
@@ -732,6 +747,7 @@ export function ChatSession({
             onSelectCommand={handleSelectCommand}
             selectedModelId={selectedModelId}
             onSelectModel={handleSelectModel}
+            mini={mini}
         />
     );
 
@@ -744,39 +760,42 @@ export function ChatSession({
                     className,
                 )}
             >
-                <ChatHeader
-                    isIncognito={isIncognito}
-                    thread={
-                        hasMessages
-                            ? {
-                                  title,
-                                  hasSession: effectiveSessionId !== null,
-                                  isReadOnly,
-                                  isArchived,
-                                  isBookmarked,
-                                  canShare,
-                                  isShareLoading: shareBusy === 'all',
-                                  isShareBusy: shareBusy !== null,
-                                  isBookmarkBusy,
-                                  onRename: rename,
-                                  onShare: shareSession,
-                                  onToggleBookmark: toggleBookmark,
-                                  onArchive: () => requestHostSessionAction('archive', effectiveSessionId),
-                                  onDelete: () => requestHostSessionAction('delete', effectiveSessionId),
-                              }
-                            : null
-                    }
-                    embedded={embedded}
-                    isFullscreen={isFullscreen}
-                    onNewChat={handleNewSession}
-                    onOpenHistory={openHistory}
-                    onOpenArtifacts={
-                        embedded && hasMessages && !isReadOnly ? requestHostOpenArtifactPicker : openArtifacts
-                    }
-                    onOpenSettings={() => requestHostOpenSettings()}
-                    onEnterIncognito={onEnterIncognito}
-                    onExitIncognito={onExitIncognito}
-                />
+                {/* Mini: the host's title bar has New chat, open full chat, minimize and close. */}
+                {mini ? null : (
+                    <ChatHeader
+                        isIncognito={isIncognito}
+                        thread={
+                            hasMessages
+                                ? {
+                                      title,
+                                      hasSession: effectiveSessionId !== null,
+                                      isReadOnly,
+                                      isArchived,
+                                      isBookmarked,
+                                      canShare,
+                                      isShareLoading: shareBusy === 'all',
+                                      isShareBusy: shareBusy !== null,
+                                      isBookmarkBusy,
+                                      onRename: rename,
+                                      onShare: shareSession,
+                                      onToggleBookmark: toggleBookmark,
+                                      onArchive: () => requestHostSessionAction('archive', effectiveSessionId),
+                                      onDelete: () => requestHostSessionAction('delete', effectiveSessionId),
+                                  }
+                                : null
+                        }
+                        embedded={embedded}
+                        isFullscreen={isFullscreen}
+                        onNewChat={handleNewSession}
+                        onOpenHistory={openHistory}
+                        onOpenArtifacts={
+                            embedded && hasMessages && !isReadOnly ? requestHostOpenArtifactPicker : openArtifacts
+                        }
+                        onOpenSettings={() => requestHostOpenSettings()}
+                        onEnterIncognito={onEnterIncognito}
+                        onExitIncognito={onExitIncognito}
+                    />
+                )}
 
                 {isArchived && hasMessages ? (
                     <div className="flex flex-col items-center gap-1 px-4 pb-2 md:px-6">
@@ -800,7 +819,7 @@ export function ChatSession({
                         }
                         onRespond={handleRespond}
                         // The backend refuses both on a private session.
-                        onShare={isReadOnly || isIncognito ? undefined : shareTurn}
+                        onShare={isReadOnly || isIncognito || mini ? undefined : shareTurn}
                         sharingTurnId={shareBusy !== null && shareBusy !== 'all' ? shareBusy : null}
                         shareDisabled={shareBusy !== null}
                         onReload={handleReloadMessage}
@@ -822,7 +841,8 @@ export function ChatSession({
                         hideActivityChrome={isArchived}
                         showTodayTimeSeparators={isArchived}
                         enableScrollToBottom={!isReadOnly}
-                        className="min-h-0 flex-1 px-4 pb-4 md:px-6"
+                        // Mini has no header above the thread, so the first message keeps a gap from the edge.
+                        className={cn('min-h-0 flex-1 px-4 pb-4 md:px-6', { 'pt-3': mini })}
                     />
                 ) : null}
 
@@ -832,6 +852,7 @@ export function ChatSession({
                         // Size containment gives the blank frame a definite height so the padding below
                         // can use cqh. Recent artifacts and starter prompts then scroll inside this frame.
                         'flex min-h-0 flex-1 flex-col overflow-y-auto px-4 [container-type:size]': !hasMessages,
+                        'pb-3': hasMessages && mini,
                     })}
                 >
                     <div
@@ -840,11 +861,20 @@ export function ChatSession({
                             // block (8rem mobile, 9rem desktop), not the panels under the input, so
                             // opening or closing those panels grows downward and the input stays put.
                             'gap-6 pb-24 pt-[max(2rem,calc(50cqh_-_8rem))] md:pt-[max(2rem,calc(50cqh_-_9rem))]':
-                                !hasMessages,
+                                !hasMessages && !mini,
+                            // Mini's frame is ~544px tall: a smaller title and less room under the panels.
+                            'gap-4 pb-6 pt-[max(1.5rem,calc(50cqh_-_6rem))]': !hasMessages && mini,
                         })}
                     >
                         {hasMessages ? null : (
-                            <h1 className="mb-5 text-center font-inter text-[32px] font-bold leading-tight -tracking-wide text-main md:text-[44px]">
+                            <h1
+                                className={cn(
+                                    'text-center font-inter font-bold -tracking-wide text-main',
+                                    mini ? 'mb-2 text-2xl' : 'mb-5 text-[32px] md:text-[44px]',
+                                    // After the sizes: cn drops a line height that precedes a font size.
+                                    'leading-tight',
+                                )}
+                            >
                                 {isIncognito ? <Trans>You're incognito</Trans> : <Trans>Web3, answered.</Trans>}
                             </h1>
                         )}
@@ -886,15 +916,18 @@ export function ChatSession({
                             ))
                         ) : (
                             <>
-                                <RecentArtifacts
-                                    className="w-full max-w-2xl"
-                                    embedded={embedded}
-                                    onViewAll={openArtifacts}
-                                    onAsk={handleAskRecentArtifact}
-                                    onHasItems={handleRecentArtifacts}
-                                />
+                                {/* Mini has no artifact library, so starter prompts show without waiting on it. */}
+                                {mini ? null : (
+                                    <RecentArtifacts
+                                        className="w-full max-w-2xl"
+                                        embedded={embedded}
+                                        onViewAll={openArtifacts}
+                                        onAsk={handleAskRecentArtifact}
+                                        onHasItems={handleRecentArtifacts}
+                                    />
+                                )}
                                 {quotaNotice ??
-                                    (hasRecentArtifacts === false ? (
+                                    (mini || hasRecentArtifacts === false ? (
                                         <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />
                                     ) : null)}
                             </>
@@ -918,7 +951,7 @@ export function ChatSession({
                 confirmLabel={<Trans>Clear</Trans>}
             />
 
-            {embedded || isIncognito ? null : (
+            {embedded || mini || isIncognito ? null : (
                 <ChatHistoryPanel
                     open={isHistoryOpen}
                     onClose={() => setIsHistoryOpen(false)}

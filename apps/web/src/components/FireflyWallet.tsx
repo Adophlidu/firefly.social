@@ -1,6 +1,6 @@
 'use client';
 
-import { NetworkType, PageRoute, STATUS, WalletSource } from '@dimensiondev/enums';
+import { NetworkType, STATUS, WalletSource } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
@@ -30,11 +30,15 @@ import {
 import type { Address } from 'viem';
 
 import { FireflyWalletOpening } from '#/components/FireflyWalletOpening.js';
-import { GTA6_EVENT_PATHNAME } from '#/components/Gta6Event/constants.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { FIREFLY_WALLET_IFRAME_ID, FIREFLY_WALLET_IFRAME_SRC } from '#/constants/fireflyWallet.js';
 import { usePathname } from '#/esm/navigation.js';
 import { reconnectPrivyWallet } from '#/helpers/reconnectPrivyWallet.js';
+import {
+    isWalletDisabledPath as isWalletDisabledPathname,
+    isWalletFabOnlyPath,
+    isWalletOnDemandPath as isWalletOnDemandPathname,
+} from '#/helpers/walletDockPaths.js';
 import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { useAppKitAccounts } from '#/hooks/useAppKitAccounts.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
@@ -189,13 +193,9 @@ export function FireflyWallet() {
         void reconnectPrivyWallet();
     }, [isLogin, isCreatedPrivyWallet]);
 
-    const isWalletDisabledPath =
-        pathname.startsWith(PageRoute.Settings) ||
-        pathname.startsWith(PageRoute.Messages) ||
-        // The GTA 6 campaign page only links out to markets, so it has no use for the wallet.
-        pathname === GTA6_EVENT_PATHNAME;
+    const isWalletDisabledPath = isWalletDisabledPathname(pathname);
     // These paths collapse the closed drawer to a FAB instead of peeking a 56px header bar.
-    const isFabOnlyPath = pathname.startsWith(PageRoute.Perpetuals) || pathname.startsWith('/event/');
+    const isFabOnlyPath = isWalletFabOnlyPath(pathname);
 
     useUpdateEffect(() => {
         if (isWalletDisabledPath && isOpen) {
@@ -206,7 +206,7 @@ export function FireflyWallet() {
     // These pages hide the closed wallet like a disabled path, but may open it on demand: a perps
     // card on chat opens the order form, CS2 My Rewards opens the reward history (FW-8430, FW-8437).
     // So the wallet closes on arrival only, not whenever it opens.
-    const isWalletOnDemandPath = pathname.startsWith(PageRoute.Chat) || pathname === '/event/cs2';
+    const isWalletOnDemandPath = isWalletOnDemandPathname(pathname);
     useUpdateEffect(() => {
         if (isWalletOnDemandPath) updateFireflyWalletIsOpen(false);
     }, [isWalletOnDemandPath, updateFireflyWalletIsOpen]);

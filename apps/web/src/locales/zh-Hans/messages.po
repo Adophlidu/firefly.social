@@ -824,6 +824,9 @@ msgstr "已创建 {0} 个人账号。"
 msgid "on {platform}"
 msgstr "（经由 {platform}）"
 
+msgid "Replying…"
+msgstr "回复中…"
+
 msgid "Open Firefly Wallet"
 msgstr "打开 Firefly 钱包"
 
@@ -7471,6 +7474,9 @@ msgstr "选择市场"
 
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth 将 1850 USDC 兑换为 0.5 ETH"
+
+msgid "Open full chat"
+msgstr "打开完整聊天"
 
 msgid "Updated profile successfully"
 msgstr "成功更新个人资料"

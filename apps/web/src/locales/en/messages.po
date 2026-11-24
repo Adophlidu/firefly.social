@@ -829,6 +829,9 @@ msgstr "{0} profile created."
 msgid "on {platform}"
 msgstr "on {platform}"
 
+msgid "Replying…"
+msgstr "Replying…"
+
 msgid "Open Firefly Wallet"
 msgstr "Open Firefly Wallet"
 
@@ -7512,6 +7515,9 @@ msgstr "Select market"
 
 msgid "firefly.eth swapped 1850 USDC for 0.5 ETH"
 msgstr "firefly.eth swapped 1850 USDC for 0.5 ETH"
+
+msgid "Open full chat"
+msgstr "Open full chat"
 
 msgid "Updated profile successfully"
 msgstr "Updated profile successfully"

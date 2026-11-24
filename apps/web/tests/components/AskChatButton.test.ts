@@ -1,6 +1,6 @@
 /// @vitest-environment jsdom
 
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
@@ -8,6 +8,13 @@ import { createLinguiMacroMock } from '@tests/fixtures/lingui.js';
 import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
 
 import { AskChatButton } from '#/components/AskChatButton.js';
+import { captureChatEntryClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
+
+const { push, openChatMiniWindow } = vi.hoisted(() => ({
+    push: vi.fn(),
+    openChatMiniWindow: vi.fn((_handoff: unknown) => true),
+}));
 
 const { state, getQuota, listeners, getSnapshot, resetSnapshot } = vi.hoisted(() => {
     const state = {
@@ -84,7 +91,9 @@ vi.mock('@dimensiondev/envs/web', () => ({
     },
 }));
 
-vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push }) }));
+
+vi.mock('#/controllers/openChatMiniWindow.js', () => ({ openChatMiniWindow }));
 
 vi.mock('#/hooks/useCurrentFireflyAccountUID.js', () => ({
     useCurrentFireflyAccountUID: () => (state.isLogin ? '42' : undefined),
@@ -94,9 +103,37 @@ vi.mock('#/hooks/useIsLoginFirefly.js', () => ({
     useIsLoginFirefly: () => state.isLogin,
 }));
 
+// The menu renders its items inline so a test can pick one.
 vi.mock('#/components/MoreActionMenu.js', () => ({
-    MoreActionMenu: ({ button, buttonProps }: { button?: ReactNode; buttonProps?: Record<string, unknown> }) =>
-        createElement('button', { type: 'button', 'data-testid': 'ask-chat', ...buttonProps }, button),
+    MoreActionMenu: ({
+        button,
+        buttonProps,
+        children,
+    }: {
+        button?: ReactNode;
+        buttonProps?: Record<string, unknown>;
+        children?: ReactNode;
+    }) =>
+        createElement(
+            'div',
+            null,
+            createElement('button', { type: 'button', 'data-testid': 'ask-chat', ...buttonProps }, button),
+            children,
+        ),
+}));
+
+vi.mock('@headlessui/react', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@headlessui/react')>()),
+    MenuItem: ({ children }: { children: (bag: { close: () => void }) => ReactNode }) => children({ close: () => {} }),
+}));
+
+vi.mock('@dimensiondev/ui/MenuGroup', () => ({
+    MenuGroup: ({ children }: { children?: ReactNode }) => createElement('div', null, children),
+}));
+
+vi.mock('@dimensiondev/ui/MenuButton', () => ({
+    MenuButton: ({ children, onClick }: { children?: ReactNode; onClick?: () => void }) =>
+        createElement('button', { type: 'button', onClick }, children),
 }));
 
 vi.mock('#/providers/telemetry/captureClickEvent.js', () => ({ captureChatEntryClickEvent: vi.fn() }));
@@ -135,6 +172,8 @@ afterEach(() => {
     state.chat = 'enabled';
     state.isLogin = false;
     state.totalCredits = '0';
+    openChatMiniWindow.mockImplementation(() => true);
+    useChatHandoffStore.setState({ handoff: null });
 });
 
 describe('AskChatButton visibility', () => {
@@ -174,5 +213,34 @@ describe('AskChatButton visibility', () => {
         renderButton();
         expect(screen.queryByTestId('ask-chat')).toBeNull();
         expect(getQuota).not.toHaveBeenCalled();
+    });
+});
+
+describe('AskChatButton picks', () => {
+    const tool = { name: '@firefly/social-post', payload: {} };
+
+    async function pick(name: string) {
+        state.isLogin = true;
+        state.totalCredits = '100';
+        renderButton();
+        fireEvent.click(await screen.findByRole('button', { name }));
+    }
+
+    test('opens a preset in the docked window and stays on the page', async () => {
+        await pick('Summarize this post');
+
+        expect(openChatMiniWindow).toHaveBeenCalledWith({ tool, prompt: 'Summarize this post', autoSend: true });
+        expect(push).not.toHaveBeenCalled();
+        expect(captureChatEntryClickEvent).toHaveBeenCalledWith(tool.name, '0');
+    });
+
+    test('falls back to the full chat page where the window cannot open', async () => {
+        openChatMiniWindow.mockImplementation(() => false);
+
+        await pick('Ask anything…');
+
+        expect(useChatHandoffStore.getState().handoff).toEqual({ tool, prompt: undefined, autoSend: false });
+        expect(push).toHaveBeenCalledWith('/chat');
+        expect(captureChatEntryClickEvent).toHaveBeenCalledWith(tool.name, 'custom');
     });
 });

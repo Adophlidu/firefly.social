@@ -33,6 +33,8 @@ interface ChatComposerProps {
     onSelectCommand: (name: string) => void;
     selectedModelId: ChatModelId;
     onSelectModel: (modelId: ChatModelId) => void;
+    /** The host's mini window: smaller controls, and the model switch moves into the input's own row. */
+    mini?: boolean;
 }
 
 /** The chat's `ChatInput`, wired to the composer state, with the model switch under it. */
@@ -51,6 +53,7 @@ export const ChatComposer = memo(function ChatComposer({
     onSelectCommand,
     selectedModelId,
     onSelectModel,
+    mini = false,
 }: ChatComposerProps) {
     const { t } = useLingui();
     const { enterToSend, showModelSelector } = useChatPreferences();
@@ -81,6 +84,25 @@ export const ChatComposer = memo(function ChatComposer({
             </p>
         ) : null;
 
+    const modelSwitch = modelSelector ? null : (
+        <ChatModelSwitch
+            className={mini || !disclaimer ? 'ml-auto' : 'shrink-0'}
+            selectedModelId={selectedModelId}
+            onSelectModel={onSelectModel}
+            placement={hasMessages ? 'top' : 'bottom'}
+        />
+    );
+    // The window is too narrow for the disclaimer and the switch to share a line under the input.
+    const toolbar = mini ? modelSwitch : modelSelector ? disclaimer : null;
+    const footer = mini ? (
+        disclaimer
+    ) : modelSwitch ? (
+        <>
+            {disclaimer}
+            {modelSwitch}
+        </>
+    ) : null;
+
     return (
         <div className="flex w-full max-w-2xl flex-col gap-1">
             <ChatInput
@@ -105,7 +127,8 @@ export const ChatComposer = memo(function ChatComposer({
                 commands={commands}
                 onSelectCommand={onSelectCommand}
                 modelSelector={modelSelector}
-                toolbar={modelSelector ? (disclaimer ?? undefined) : undefined}
+                toolbar={toolbar ?? undefined}
+                compact={mini}
                 contextCard={
                     contextCard ? (
                         <ClientToolCard name={contextCard.name} payload={contextCard.payload} compact />
@@ -116,17 +139,7 @@ export const ChatComposer = memo(function ChatComposer({
                 onRemoveQuote={() => composer.setQuote(null)}
                 history={inputHistory}
             />
-            {modelSelector ? null : (
-                <div className="flex items-center gap-2 px-2">
-                    {disclaimer}
-                    <ChatModelSwitch
-                        className={disclaimer ? 'shrink-0' : 'ml-auto'}
-                        selectedModelId={selectedModelId}
-                        onSelectModel={onSelectModel}
-                        placement={hasMessages ? 'top' : 'bottom'}
-                    />
-                </div>
-            )}
+            {footer ? <div className="flex items-center gap-2 px-2">{footer}</div> : null}
         </div>
     );
 });
