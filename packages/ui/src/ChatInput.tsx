@@ -3,7 +3,6 @@
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
 import { AttachmentIcon } from '@dimensiondev/icons/AttachmentIcon';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { StopIcon } from '@dimensiondev/icons/StopIcon';
 import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
@@ -89,6 +88,11 @@ export interface ChatInputProps {
 
     /** Omit to hide the model selector. */
     modelSelector?: ChatInputModelSelector;
+    /**
+     * Content in the model row, before the switcher. When set, that row sits under the field.
+     * Later controls share this slot.
+     */
+    toolbar?: ReactNode;
 
     /** Fade in the light fill. Off keeps the empty-state composer transparent. */
     filled?: boolean;
@@ -134,6 +138,7 @@ export const ChatInput = memo(function ChatInput({
     commands = [],
     onSelectCommand,
     modelSelector,
+    toolbar,
     filled = true,
     dashed = false,
     contextCard,
@@ -210,6 +215,9 @@ export const ChatInput = memo(function ChatInput({
         ? undefined
         : commands.find((command) => command.argumentHint && value.startsWith(`/${command.name} `));
     const resolvedPlaceholder = placeholder ?? (quote ? t`Ask about this excerpt` : t`Ask anything`);
+    const hasToolbar = toolbar !== undefined && toolbar !== null;
+    // A toolbar needs its own row under the field, the same shape as a wrapped draft.
+    const isStacked = isExpanded || hasToolbar;
 
     const handleAddDroppedFiles = (incoming: readonly File[]) => {
         const files = acceptFile ? incoming.filter(acceptFile) : incoming;
@@ -233,7 +241,7 @@ export const ChatInput = memo(function ChatInput({
             <div
                 className={cn(
                     'relative isolate flex w-full flex-col gap-3 border bg-white/[0.58] px-4 shadow-[0_4px_20px_-2px_rgba(180,160,200,0.08),0_2px_6px_-1px_rgba(0,0,0,0.02)] backdrop-blur-[8px] dark:bg-white/5',
-                    isExpanded ? 'rounded-3xl py-4' : 'rounded-[36px] py-2.5',
+                    isStacked ? 'rounded-3xl py-4' : 'rounded-[36px] py-2.5',
                     { 'border-dashed': dashed },
                     isDraggingOver ? 'border-main' : dashed ? 'border-second' : 'dark:border-line border-white/85',
                 )}
@@ -326,7 +334,7 @@ export const ChatInput = memo(function ChatInput({
                 <div
                     inert={disabled}
                     className={cn('flex flex-wrap items-center gap-x-2', {
-                        'gap-y-3': isExpanded,
+                        'gap-y-3': isStacked,
                         'opacity-60': disabled,
                     })}
                 >
@@ -337,7 +345,7 @@ export const ChatInput = memo(function ChatInput({
                         rows={1}
                         className={cn(
                             'text-main placeholder:text-second max-h-[200px] min-h-6 min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-base leading-6 outline-none focus:border-0 focus:outline-none focus:ring-0',
-                            isExpanded ? 'order-first basis-full' : 'order-2',
+                            isStacked ? 'order-first basis-full' : 'order-2',
                         )}
                         placeholder={resolvedPlaceholder}
                         value={value}
@@ -437,25 +445,23 @@ export const ChatInput = memo(function ChatInput({
                         ) : null}
                     </div>
 
-                    <div className="order-3 ml-auto flex items-center gap-2">
+                    <div
+                        className={cn('flex items-center gap-2 px-2 empty:hidden', {
+                            'order-2 min-w-0 flex-1': hasToolbar,
+                            'order-3': !hasToolbar,
+                        })}
+                    >
+                        {toolbar}
                         {modelSelector ? (
-                            <div ref={modelButtonRef} className="relative">
+                            <div ref={modelButtonRef} className="relative shrink-0">
                                 <button
                                     type="button"
                                     aria-label={t`Select model`}
                                     aria-expanded={isModelMenuOpen}
-                                    className="text-main hover:bg-line flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs"
+                                    className="text-main hover:bg-line flex items-center rounded-full px-2.5 py-1.5 text-xs"
                                     onClick={() => setIsModelMenuOpen((current) => !current)}
                                 >
                                     {modelSelector.selectedLabel}
-                                    <ChevronDownIcon
-                                        width={12}
-                                        height={12}
-                                        strokeWidth={2.5}
-                                        className={cn('text-second transition-transform', {
-                                            'rotate-180': isModelMenuOpen,
-                                        })}
-                                    />
                                 </button>
                                 {isModelMenuOpen ? (
                                     <ChatModelMenu
@@ -470,7 +476,9 @@ export const ChatInput = memo(function ChatInput({
                                 ) : null}
                             </div>
                         ) : null}
+                    </div>
 
+                    <div className="order-3 ml-auto flex items-center">
                         {isBusy ? (
                             <Tooltip content={t`Stop`} placement="top">
                                 <button

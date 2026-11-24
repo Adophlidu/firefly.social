@@ -5,7 +5,7 @@ import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type RefObject } from 'react';
 
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
@@ -74,6 +74,13 @@ export const ChatComposer = memo(function ChatComposer({
               }
             : undefined;
 
+    const disclaimer =
+        hasMessages && !isIncognito ? (
+            <p className="min-w-0 flex-1 text-center text-caption text-second">
+                <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
+            </p>
+        ) : null;
+
     return (
         <div className="flex w-full max-w-2xl flex-col gap-1">
             <ChatInput
@@ -98,6 +105,7 @@ export const ChatComposer = memo(function ChatComposer({
                 commands={commands}
                 onSelectCommand={onSelectCommand}
                 modelSelector={modelSelector}
+                toolbar={modelSelector ? (disclaimer ?? undefined) : undefined}
                 contextCard={
                     contextCard ? (
                         <ClientToolCard name={contextCard.name} payload={contextCard.payload} compact />
@@ -109,12 +117,15 @@ export const ChatComposer = memo(function ChatComposer({
                 history={inputHistory}
             />
             {modelSelector ? null : (
-                <ChatModelSwitch
-                    className="self-end"
-                    selectedModelId={selectedModelId}
-                    onSelectModel={onSelectModel}
-                    placement={hasMessages ? 'top' : 'bottom'}
-                />
+                <div className="flex items-center gap-2 px-2">
+                    {disclaimer}
+                    <ChatModelSwitch
+                        className={disclaimer ? 'shrink-0' : 'ml-auto'}
+                        selectedModelId={selectedModelId}
+                        onSelectModel={onSelectModel}
+                        placement={hasMessages ? 'top' : 'bottom'}
+                    />
+                </div>
             )}
         </div>
     );

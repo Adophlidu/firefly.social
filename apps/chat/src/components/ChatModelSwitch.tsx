@@ -1,7 +1,6 @@
 'use client';
 
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
-import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { ChatModelMenu } from '@dimensiondev/ui/ChatModelMenu';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -52,18 +51,12 @@ export const ChatModelSwitch = memo(function ChatModelSwitch({
                 aria-label={t`Select model`}
                 aria-haspopup="menu"
                 aria-expanded={isOpen}
-                className={cn('flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm text-main hover:bg-line', {
+                className={cn('flex items-center rounded-lg px-2.5 py-1.5 text-sm text-main hover:bg-line', {
                     'bg-line': isOpen,
                 })}
                 onClick={() => setIsOpen((current) => !current)}
             >
                 {selected.label}
-                <ChevronDownIcon
-                    width={12}
-                    height={12}
-                    strokeWidth={2.5}
-                    className={cn('text-second transition-transform', { 'rotate-180': isOpen })}
-                />
             </button>
             {isOpen ? (
                 <ChatModelMenu

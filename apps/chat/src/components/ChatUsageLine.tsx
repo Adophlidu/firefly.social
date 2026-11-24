@@ -17,7 +17,7 @@ interface ChatUsageLineProps {
     onRedeem?: () => void;
 }
 
-/** The line under a thread: the disclaimer, or briefly a usage warning or `/usage` summary in its place. */
+/** A usage warning or `/usage` summary above the composer. The standing disclaimer lives in the composer. */
 export const ChatUsageLine = memo(function ChatUsageLine({
     usageCommandNotice,
     usageWarningPercent,
@@ -25,6 +25,7 @@ export const ChatUsageLine = memo(function ChatUsageLine({
     onRedeem,
 }: ChatUsageLineProps) {
     const isWarning = usageCommandNotice !== null || usageWarningPercent !== null;
+    if (!isWarning && !isIncognito) return null;
 
     return (
         <p
@@ -55,10 +56,8 @@ export const ChatUsageLine = memo(function ChatUsageLine({
                 ) : (
                     <Trans>You've used {usageWarningPercent}% of your usage limit. Redeem a code to claim more.</Trans>
                 )
-            ) : isIncognito ? (
-                <Trans>No history, memory, or wallet.</Trans>
             ) : (
-                <Trans>Firefly AI can make mistakes. Always do your own research.</Trans>
+                <Trans>No history, memory, or wallet.</Trans>
             )}
         </p>
     );
