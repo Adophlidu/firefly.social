@@ -12,3 +12,7 @@ export function getPostPreviewAttachments(post: Post): Attachment[] {
 export function hasPostPreviewAttachments(post: Post): boolean {
     return getPostPreviewAttachments(post).length > 0;
 }
+
+export function hasPostImageAttachments(post: Post): boolean {
+    return !!post.metadata.content?.attachments?.some((x) => SUPPORTED_PREVIEW_MEDIA_TYPES.includes(x.type));
+}

@@ -20,6 +20,7 @@ import { SnapLayout } from '#/components/Snap/Layout.js';
 import { SnapshotBody } from '#/components/Snapshot/SnapshotBody.js';
 import { TWITTER_ARTICLE_REGEX } from '#/constants/regexp.js';
 import { getArticleUrl } from '#/helpers/getArticleUrl.js';
+import { hasPostImageAttachments } from '#/helpers/getPostPreviewAttachments.js';
 import { parseFarcasterTokenUrl } from '#/helpers/parseFarcasterTokenUrl.js';
 import type { ClassifyPostLinkResult } from '#/providers/firefly/worker/getClassifyPostLinks.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -74,6 +75,8 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
     // If the url occurs in the content, it might be rendered as an embed card as well.
     const isInContent = !!post.metadata.content?.content?.includes(url);
     const isTwitterArticleUrl = TWITTER_ARTICLE_REGEX.test(url);
+    // Images already carry the post visually; skip the OG card.
+    const hasImages = hasPostImageAttachments(post);
 
     // TwitterArticleBody already renders the article this tweet publishes.
     if (isTwitterArticleUrl && post.metadata.article) return null;
@@ -128,7 +131,7 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
             ) : null}
             {data.prediction_event ? <PredictionEventCard event={data.prediction_event} /> : null}
             {data.prediction_profile ? <PredictionProfileCard profile={data.prediction_profile} /> : null}
-            {data.oembed && !post.quoteOn && !isTwitterArticleUrl ? (
+            {data.oembed && !post.quoteOn && !isTwitterArticleUrl && !hasImages ? (
                 <OembedLayout data={data.oembed} minimized={isMinimizedLargeOembed} />
             ) : null}
             {data.spaceId ? <TweetSpace spaceId={data.spaceId} /> : null}

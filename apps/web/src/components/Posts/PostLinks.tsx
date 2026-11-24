@@ -12,6 +12,7 @@ import { PostLinkContent } from '#/components/Posts/PostLinkContent.js';
 import { LINK_MARK_RE } from '#/constants/linkRegExp.js';
 import { readChars } from '#/helpers/chars.js';
 import { createDummyPost } from '#/helpers/createDummyPost.js';
+import { hasPostImageAttachments } from '#/helpers/getPostPreviewAttachments.js';
 import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
 import { resolveAllOembedUrls, resolveOembedUrl } from '#/helpers/resolveOembedUrl.js';
 import { useClassifyPostLink, useClassifyPostLinks } from '#/hooks/useClassifyPostLink.js';
@@ -64,13 +65,18 @@ function PostLinksSingle({ post, isInCompose = false, disableAnimate = false, is
     const { isLoading, error, data = null } = useClassifyPostLink(url);
 
     const content = post.metadata.content?.content;
+    const hasImages = hasPostImageAttachments(post);
     useEffect(() => {
         if (!url || !content) return;
+        // With images the OG card may be hidden, so keep the link in the text until we know.
+        if (isLoading && hasImages) return;
 
         const og = data?.oembed?.og;
         const isEmptyOg = !!og && !og.image && !og.title && !og.description;
+        // An OG-only result renders nothing when the post has images; keep the link in the text.
+        const isHiddenOg = hasImages && !!data?.oembed && !getResultDedupeKey(data) && !data.html;
 
-        if (isLoading || (data && !isEmptyOg)) {
+        if (isLoading || (data && !isEmptyOg && !isHiddenOg)) {
             patchPostQueryData(post.source, post.postId, (draft) => {
                 if (draft.metadata.content?.content) {
                     draft.metadata.content.truncatedContent = removeAtEnd(draft.metadata.content.content, url);
@@ -78,14 +84,12 @@ function PostLinksSingle({ post, isInCompose = false, disableAnimate = false, is
             });
             return;
         }
-        if (!data || isEmptyOg) {
-            patchPostQueryData(post.source, post.postId, (draft) => {
-                if (draft.metadata.content?.content) {
-                    draft.metadata.content.truncatedContent = draft.metadata.content.content;
-                }
-            });
-        }
-    }, [data, url, content, post.source, post.postId, isLoading]);
+        patchPostQueryData(post.source, post.postId, (draft) => {
+            if (draft.metadata.content?.content) {
+                draft.metadata.content.truncatedContent = draft.metadata.content.content;
+            }
+        });
+    }, [data, url, content, post.source, post.postId, isLoading, hasImages]);
 
     if (!url || isLoading || error) return null;
 
@@ -110,6 +114,7 @@ function PostLinksMultiple({
 }: Props) {
     // Stabilize the URL array so it doesn't thrash memo dependencies on every render.
     const urls = useMemo(() => resolveAllOembedUrls(post), [post]);
+    const hasImages = hasPostImageAttachments(post);
     const { isLoading, data: rawData } = useClassifyPostLinks(urls);
 
     const processed = useMemo(() => {
@@ -174,7 +179,9 @@ function PostLinksMultiple({
 
         // Suppress the oembed link preview when a snap from the same host is already
         // shown — the snap card is a superset of what a plain link preview shows.
-        let lastOpenGraph: (typeof openGraphs)[number] | null = hasRpPayload ? null : (last(openGraphs) ?? null);
+        // Images already carry the post visually, so the OG card is dropped too.
+        let lastOpenGraph: (typeof openGraphs)[number] | null =
+            hasRpPayload || hasImages ? null : (last(openGraphs) ?? null);
         if (lastOpenGraph) {
             try {
                 if (richContentHostnames.has(new URL(lastOpenGraph.url).hostname)) lastOpenGraph = null;
@@ -185,7 +192,7 @@ function PostLinksMultiple({
         const minimizeLastOpenGraph = !!lastOpenGraph && (frames.length >= 1 || otherLinks.length >= 1);
 
         return { data, frames, otherLinks, lastOpenGraph, minimizeLastOpenGraph };
-    }, [rawData, urls, hasRpPayload]);
+    }, [rawData, urls, hasRpPayload, hasImages]);
 
     // Stabilize the mapped frame list so FrameSwiper's memo() isn't defeated by a
     // freshly-mapped array on every render when `processed` hasn't changed.
