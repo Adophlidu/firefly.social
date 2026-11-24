@@ -128,6 +128,8 @@ interface MarketRowProps extends PerpsMarketItem {
     favorite: boolean;
     selected: boolean;
     favoriteDisabled: boolean;
+    /** The Hot tab lists markets without the pin toggle. */
+    hidePin: boolean;
     onSelect: (coin: string) => void;
     onToggleFavorite: (coin: string) => void;
 }
@@ -146,6 +148,7 @@ const MarketRow = memo(function MarketRow({
     favorite,
     selected,
     favoriteDisabled,
+    hidePin,
     onSelect,
     onToggleFavorite,
 }: MarketRowProps) {
@@ -173,16 +176,18 @@ const MarketRow = memo(function MarketRow({
             onKeyDown={handleKeyDown}
         >
             <span className="flex min-w-0 items-center gap-1.5">
-                <PerpsPinButton
-                    pinned={favorite}
-                    label={favorite ? t`Unpin ${marketDisplayName}` : t`Pin ${marketDisplayName}`}
-                    className="size-[18px]"
-                    disabled={favoriteDisabled}
-                    onClick={(event) => {
-                        event.stopPropagation();
-                        onToggleFavorite(coin);
-                    }}
-                />
+                {hidePin ? null : (
+                    <PerpsPinButton
+                        pinned={favorite}
+                        label={favorite ? t`Unpin ${marketDisplayName}` : t`Pin ${marketDisplayName}`}
+                        className="size-[18px]"
+                        disabled={favoriteDisabled}
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            onToggleFavorite(coin);
+                        }}
+                    />
+                )}
                 <span className="truncate text-main">{marketDisplayName}</span>
                 <Badge tone="success">{maxLeverage ? `${maxLeverage}x` : '--'}</Badge>
             </span>
@@ -408,11 +413,12 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                 favorite={market.favorite}
                 selected={market.coin === selectedCoin}
                 favoriteDisabled={isFavoritePending}
+                hidePin={category === HOT_CATEGORY}
                 onSelect={selectMarket}
                 onToggleFavorite={toggleFavorite}
             />
         ),
-        [isFavoritePending, selectMarket, selectedCoin, toggleFavorite],
+        [category, isFavoritePending, selectMarket, selectedCoin, toggleFavorite],
     );
     const mobilePrimaryCategories = useMemo(() => {
         const preferredValues = new Set(['all', 'crypto', 'stocks']);
