@@ -1,14 +1,15 @@
-import { PageRoute } from '@dimensiondev/enums';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { Menu } from '#/components/SideBar/Menu.js';
 import { SideBarLogo } from '#/components/SideBar/SidebarLogo.js';
+import { useHomeUrl } from '#/hooks/useHomeUrl.js';
 
 export const SideBarForDesktop = memo(function SideBarForDesktop({ compact = false }: { compact?: boolean }) {
     // Entrance fades in SidebarMode.css are gated on this attribute so the first paint never fades.
     const mounted = useMounted();
+    const homeUrl = useHomeUrl();
 
     // The width comes from the app shell's `--sidebar-width`, which the content column also
     // reads for its left padding, and animates between the modes (globals.css, while the shell
@@ -27,7 +28,7 @@ export const SideBarForDesktop = memo(function SideBarForDesktop({ compact = fal
             <div className="flex w-[var(--sidebar-expanded-width)] grow flex-col gap-y-4 px-3 lg:px-6">
                 {/* 19px puts the 31px flame's centre on the icon axis (8px row inset + 16px cell padding + 10px). */}
                 <header className="flex h-16 shrink-0 items-center pl-[19px]">
-                    <Link href={PageRoute.Home} aria-label="Firefly">
+                    <Link href={homeUrl} aria-label="Firefly">
                         <SideBarLogo />
                     </Link>
                 </header>

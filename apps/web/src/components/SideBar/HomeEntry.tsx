@@ -1,6 +1,5 @@
 'use client';
 
-import { DEFAULT_SOCIAL_SOURCE } from '@dimensiondev/constants/computed';
 import { PageRoute, SourceInURL } from '@dimensiondev/enums';
 import { HomeIcon } from '@dimensiondev/icons/HomeIcon';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
@@ -10,9 +9,7 @@ import { Link } from '#/components/Link.js';
 import { MenuIcon } from '#/components/SideBar/MenuIcon.js';
 import { usePathname } from '#/esm/navigation.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
-import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
-import { resolveFollowingUrl } from '#/helpers/resolveFollowingUrl.js';
-import { useIsLoginDiscoverSource } from '#/hooks/useIsLogin.js';
+import { useHomeUrl } from '#/hooks/useHomeUrl.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 
 interface HomeEntryProps {
@@ -32,10 +29,9 @@ export function isHomePathname(pathname: string) {
 
 export function HomeEntry({ collapsed }: HomeEntryProps) {
     const pathname = usePathname();
-    const isLogin = useIsLoginDiscoverSource();
     const { updateSidebarOpen } = useNavigatorState();
 
-    const homeUrl = isLogin ? resolveFollowingUrl(DEFAULT_SOCIAL_SOURCE) : resolveDiscoverUrl(DEFAULT_SOCIAL_SOURCE);
+    const homeUrl = useHomeUrl();
 
     const isSelected = isHomePathname(pathname);
 
