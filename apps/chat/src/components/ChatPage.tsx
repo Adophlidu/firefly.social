@@ -1,7 +1,7 @@
 'use client';
 
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
