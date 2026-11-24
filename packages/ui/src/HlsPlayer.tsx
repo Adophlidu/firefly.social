@@ -100,9 +100,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     const retryTimerRef = useRef<number | null>(null);
     const staleEndReloadsRef = useRef(0);
     const wasLiveRef = useRef(false);
-    const inViewRef = useRef(false);
-    const manifestReadyRef = useRef(false);
-    const loadingFragmentsRef = useRef(false);
+    // Where to resume after the player was torn down off-screen.
+    const resumeAtRef = useRef(0);
     const reloadOnStaleEndRef = useRef(reloadOnStaleEnd);
     reloadOnStaleEndRef.current = reloadOnStaleEnd;
     const onFatalErrorRef = useRef(onFatalError);
@@ -119,11 +118,13 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     const [showControls, setShowControls] = useState(false);
     const [hasInteracted, setHasInteracted] = useState(false);
     const [isFullscreen, setIsFullscreen] = useState(false);
+    // Non-live players exist only near the viewport: no manifest fetch or hls timers for off-screen rows.
+    const [nearView, setNearView] = useState(mode === 'live');
     const controlsTimeoutRef = useRef<number | null>(null);
 
     const initPlayer = useCallback(() => {
         const video = videoRef.current;
-        if (!video) return;
+        if (!video || !nearView) return;
 
         if (hlsRef.current) {
             hlsRef.current.destroy();
@@ -139,8 +140,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         if (retryTimerRef.current) window.clearTimeout(retryTimerRef.current);
         staleEndReloadsRef.current = 0;
         wasLiveRef.current = false;
-        manifestReadyRef.current = false;
-        loadingFragmentsRef.current = mode === 'live';
+        const startPosition = mode === 'live' ? -1 : resumeAtRef.current || -1;
 
         const isM3U8 = src.toLowerCase().includes('.m3u8');
 
@@ -150,8 +150,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 // Low-latency mode chases the live edge aggressively, which hammers a
                 // flaky CDN; disable it so we keep a small cushion and tolerate gaps.
                 lowLatencyMode: false,
-                // Non-live players fetch segments only near the viewport (see the observer below).
-                autoStartLoad: mode === 'live',
+                startPosition,
                 ...(mode === 'live'
                     ? { backBufferLength: 90 }
                     : { backBufferLength: 10, maxBufferLength: 10, maxMaxBufferLength: 30 }),
@@ -186,10 +185,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 },
             });
             hlsRef.current = hls;
-            const destroyHls = () => {
-                manifestReadyRef.current = false;
-                hls.destroy();
-            };
+            const destroyHls = () => hls.destroy();
 
             hls.loadSource(src);
             hls.attachMedia(video);
@@ -198,11 +194,6 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 setLoading(false);
                 networkRetriesRef.current = 0;
                 wasLiveRef.current = data.levels.some((level: any) => level.details?.live);
-                manifestReadyRef.current = true;
-                if (!loadingFragmentsRef.current && inViewRef.current) {
-                    loadingFragmentsRef.current = true;
-                    hls.startLoad();
-                }
 
                 if (autoPlay && !enableViewportAutoPlay) {
                     video.muted = true;
@@ -305,6 +296,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 
             const onLoadedMetadata = () => {
                 setLoading(false);
+                if (resumeAtRef.current) video.currentTime = resumeAtRef.current;
                 if (autoPlay && !enableViewportAutoPlay) {
                     video.muted = true;
                     video.play()?.catch(() => setIsPlaying(false));
@@ -322,13 +314,19 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
             return () => {
                 video.removeEventListener('loadedmetadata', onLoadedMetadata);
                 video.removeEventListener('error', onVideoError);
+                video.removeAttribute('src');
+                video.load();
             };
         }
-    }, [src, autoPlay, enableViewportAutoPlay, mode]);
+    }, [src, autoPlay, enableViewportAutoPlay, mode, nearView]);
+
+    useEffect(() => {
+        resumeAtRef.current = 0;
+        setHasInteracted(false);
+    }, [src]);
 
     useEffect(() => {
         const cleanup = initPlayer();
-        setHasInteracted(false);
         return () => {
             if (typeof cleanup === 'function') cleanup();
             if (retryTimerRef.current) window.clearTimeout(retryTimerRef.current);
@@ -362,34 +360,25 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         return () => observer.disconnect();
     }, [enableViewportAutoPlay, hasInteracted]);
 
-    // A feed of videos would otherwise buffer every one of them; load only those near the viewport.
+    // A feed of videos would otherwise load every one of them; create players only near the viewport.
     useEffect(() => {
         const container = containerRef.current;
         if (!container || mode === 'live') return;
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                inViewRef.current = entry.isIntersecting;
-                const hls = hlsRef.current;
-                const video = videoRef.current;
-                if (!hls || !manifestReadyRef.current) return;
-
-                if (entry.isIntersecting && !loadingFragmentsRef.current) {
-                    loadingFragmentsRef.current = true;
-                    hls.startLoad();
-                    if (mode === 'gif' && autoPlay) video?.play()?.catch(() => {});
-                } else if (!entry.isIntersecting && loadingFragmentsRef.current) {
-                    loadingFragmentsRef.current = false;
-                    video?.pause();
-                    hls.stopLoad();
+                if (!entry.isIntersecting) {
+                    const video = videoRef.current;
+                    if (video?.currentTime) resumeAtRef.current = video.currentTime;
                 }
+                setNearView(entry.isIntersecting);
             },
             { rootMargin: '200px 0px' },
         );
 
         observer.observe(container);
         return () => observer.disconnect();
-    }, [mode, autoPlay]);
+    }, [mode]);
 
     useEffect(() => {
         if (mode === 'gif') return;
