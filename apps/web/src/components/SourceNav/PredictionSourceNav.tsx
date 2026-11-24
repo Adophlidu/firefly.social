@@ -3,6 +3,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { cn } from '@dimensiondev/utils/cn';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
@@ -139,8 +140,9 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                                         ? 'bg-highlight text-white'
                                         : 'bg-thirdMain text-second hover:text-highlight',
                                 )}
-                                onClick={() => {
+                                onClick={(event) => {
                                     captureExplorePredictionsCategoryClick(slug.slug, slug.label);
+                                    if (isActive) handleTabReselect(event);
                                 }}
                             >
                                 <SlugLabel slug={slug.slug} label={slug.label} />

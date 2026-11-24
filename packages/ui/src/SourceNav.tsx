@@ -1,11 +1,13 @@
 import { cn } from '@dimensiondev/utils/cn';
-import type { ComponentType, HTMLProps, JSX, ReactNode } from 'react';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
+import type { ComponentType, HTMLProps, JSX, MouseEvent, ReactNode } from 'react';
 
 export interface SourceNavLinkProps {
     href: string;
     replace?: boolean;
     className?: string;
     'aria-current'?: 'page' | undefined;
+    onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
     children?: ReactNode;
 }
 
@@ -39,6 +41,7 @@ export function SourceNav<T>({
                         source === x ? 'bg-highlight text-white' : 'bg-thirdMain text-second hover:text-highlight',
                     )}
                     aria-current={source === x ? 'page' : undefined}
+                    onClick={source === x ? (event) => handleTabReselect(event) : undefined}
                 >
                     {nameResolver(x)}
                 </LinkComponent>
