@@ -17,6 +17,8 @@ Two Playwright tiers. Use Tier 1 unless the flow needs the real wallet or real O
 
 Hotpot has an isolated hermetic suite: `pnpm exec playwright test --config=playwright.hotpot.config.ts` starts apps/hotpot on :3004, seeds a fake session and mocks the host bridge + backend. Specs live in `e2e/hotpot/`; no real X actions or env files are needed.
 
+Feed performance measurements (listeners, idle rAF, video bytes, RSC prefetch) live in `e2e/perf/`: `pnpm perf:measure` against a running apps/web, never in CI; see `e2e/perf/README.md`.
+
 Both tiers above boot and target apps/web on :3000. There is no hermetic setup for apps/wallet, apps/dm or apps/chat yet: verify changes there with their vitest suites and, for UI flows, a Tier 2 walk, and say so in the report.
 
 Relative imports are allowed in this directory; `e2e/**` is excluded from the ESLint `#/` rule.

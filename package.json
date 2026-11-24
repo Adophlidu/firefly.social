@@ -16,6 +16,7 @@
         "test": "turbo test",
         "test:e2e": "playwright test",
         "test:e2e:ci": "playwright test --config=playwright.hermetic.config.ts",
+        "perf:measure": "node e2e/perf/measure.mjs",
         "knip": "knip --no-config-hints",
         "jscpd": "jscpd .",
         "code-health": "pnpm run knip && pnpm run jscpd",
