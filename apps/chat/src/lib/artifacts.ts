@@ -236,26 +236,41 @@ export function artifactContentUrl(artifactId: string, version?: number): string
 
 const CACHE_NAME = 'firefly-artifacts';
 // Cache Storage is missing outside secure contexts; the page's lifetime is the next best thing.
+// Capped (least recently used out) so a long session does not hold every artifact it opened.
+const MEMORY_CACHE_MAX_ENTRIES = 20;
 const memoryCache = new Map<string, Blob>();
+
+function rememberBlob(url: string, blob: Blob) {
+    memoryCache.delete(url);
+    memoryCache.set(url, blob);
+    while (memoryCache.size > MEMORY_CACHE_MAX_ENTRIES) {
+        const oldest = memoryCache.keys().next().value;
+        if (oldest === undefined) break;
+        memoryCache.delete(oldest);
+    }
+}
 
 /** A version's bytes never change, so each one is fetched once and kept in this browser. */
 export async function getArtifactBlob(artifact: Pick<Artifact, 'artifactId' | 'latestVersion'>): Promise<Blob> {
     const url = artifactContentUrl(artifact.artifactId, artifact.latestVersion);
     const remembered = memoryCache.get(url);
-    if (remembered) return remembered;
+    if (remembered) {
+        rememberBlob(url, remembered);
+        return remembered;
+    }
 
     const cache = typeof caches === 'undefined' ? null : await caches.open(CACHE_NAME).catch(() => null);
     const cached = await cache?.match(url);
     if (cached) {
         const blob = await cached.blob();
-        memoryCache.set(url, blob);
+        rememberBlob(url, blob);
         return blob;
     }
 
     const response = await fetch(url, { headers: await getAuthHeaders() });
     if (!response.ok) throw new Error(`Request failed (${response.status})`);
     const blob = await response.blob();
-    memoryCache.set(url, blob);
+    rememberBlob(url, blob);
     // Over quota or private mode: the memory copy still serves this page.
     void cache?.put(url, new Response(blob, { headers: { 'content-type': blob.type } })).catch(() => undefined);
     return blob;

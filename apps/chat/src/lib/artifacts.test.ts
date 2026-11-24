@@ -10,6 +10,7 @@ import {
     artifactPreviewKind,
     countArtifactKinds,
     filterArtifacts,
+    getArtifactBlob,
     isAcceptedArtifactFile,
     listArtifacts,
     orderArtifactsWithUploads,
@@ -428,5 +429,26 @@ describe('uploadArtifactVersion', () => {
         xhr.onload?.();
 
         await expect(pending).resolves.toMatchObject({ created: false });
+    });
+});
+
+describe('getArtifactBlob', () => {
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    it('keeps recent blobs in memory and drops the least recently used past the cap', async () => {
+        const fetchMock = vi.fn(async () => new Response('bytes'));
+        vi.stubGlobal('fetch', fetchMock);
+        const ids = Array.from({ length: 21 }, (_, i) => `lru-${i}`);
+
+        for (const id of ids) await getArtifactBlob({ artifactId: id, latestVersion: 1 });
+        expect(fetchMock).toHaveBeenCalledTimes(21);
+
+        await getArtifactBlob({ artifactId: 'lru-20', latestVersion: 1 });
+        expect(fetchMock).toHaveBeenCalledTimes(21);
+
+        await getArtifactBlob({ artifactId: 'lru-0', latestVersion: 1 });
+        expect(fetchMock).toHaveBeenCalledTimes(22);
     });
 });
