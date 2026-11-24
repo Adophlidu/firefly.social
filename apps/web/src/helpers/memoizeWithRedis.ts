@@ -3,7 +3,9 @@ import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { sha256, stringToHex } from 'viem';
 
 import { logger } from '#/libs/Logger.js';
-import { redisReader, redisWriter } from '#/libs/Redis.js';
+
+// Imported lazily so the Redis client stays out of client bundles; the browser never reaches it.
+const loadRedis = () => import('#/libs/Redis.js');
 
 interface MemoizedFunction {
     cache: {
@@ -61,6 +63,7 @@ export function memoizeWithRedis<T extends (...args: any) => Promise<any>>(
     const cache = {
         async get(fieldKey: string) {
             const redisKey = resolveRedisKey(key, fieldKey);
+            const { redisReader, redisWriter } = await loadRedis();
             const fieldValue = await redisReader.hget(redisKey, fieldKey);
             const fieldValueWithTTL = fieldValue as { expiresAt: number; ttl: number; value: unknown } | null;
 
@@ -86,6 +89,7 @@ export function memoizeWithRedis<T extends (...args: any) => Promise<any>>(
             }
 
             const redisKey = resolveRedisKey(key, fieldKey);
+            const { redisWriter } = await loadRedis();
             try {
                 await redisWriter.hset(redisKey, {
                     [fieldKey]: {
@@ -112,11 +116,16 @@ export function memoizeWithRedis<T extends (...args: any) => Promise<any>>(
             return fieldValue !== null;
         },
         async delete(fieldKey: string) {
+            const { redisWriter } = await loadRedis();
             return (await redisWriter.hdel(resolveRedisKey(key, fieldKey), fieldKey)) === 1;
         },
     } satisfies MemoizedFunction['cache'];
 
     const memoized = async (...args: any) => {
+        // Redis credentials only exist on the server. In the browser the client would post to a
+        // relative `/pipeline` (405) and log parse errors, so call through instead.
+        if (typeof window !== 'undefined') return func.apply(null, args);
+
         const fieldKey = resolver ? resolver.apply(null, args) : resolveRedisFieldKey(...args);
         const redisKey = resolveRedisKey(key, fieldKey);
 
