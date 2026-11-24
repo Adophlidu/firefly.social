@@ -1,10 +1,10 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { NotFound, type NotFoundLinkProps } from '@dimensiondev/ui/NotFound';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
-import NextLink from 'next/link.js';
 import { usePathname } from 'next/navigation.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -22,7 +22,9 @@ import { isOpenTurnHistory, wasLeftMidTurn } from '#/lib/historyNeedsResume.js';
 import {
     isHostFullscreenMessage,
     isHostOpenSessionMessage,
+    requestHostCloseMediaViewer,
     requestHostIncognito,
+    requestHostNewChat,
     requestHostSessionSwitchReady,
 } from '#/lib/iframeBridge.js';
 import { blankChatPath, hasIncognitoParam } from '#/lib/incognito.js';
@@ -31,20 +33,6 @@ import { blankChatPath, hasIncognitoParam } from '#/lib/incognito.js';
 const CONFIRM_TIMEOUT_MS = 10_000;
 // Matches the `duration-150` fade-out and the 150ms `chat-thread-fade-in`.
 const THREAD_FADE_MS = 150;
-
-// next/link has no `exports` map entry for this subpath, so nodenext-style
-// resolution needs the explicit `.js` — which then resolves to the CJS
-// interop shape, not the plain default export. Same pattern as apps/web's
-// src/esm/Link.ts.
-const Link = NextLink as unknown as typeof NextLink.default;
-
-/**
- * The host's mini window replaces instead of pushing: a same-origin frame's pushed entry lands in
- * the host tab's history, and the tab's Back button would only step this frame back.
- */
-function ReplaceLink(props: NotFoundLinkProps) {
-    return <Link {...props} replace />;
-}
 
 interface LoadedSession {
     sessionId: string | null;
@@ -115,6 +103,17 @@ export function ChatPage({
         },
         [embedded, mini],
     );
+
+    // Same as the header's New chat: no router navigation (the dynamic root layout waits on a
+    // server render), the host is told, and the pathname change swaps in a blank chat. Mini
+    // replaces: a same-origin frame's pushed entry lands in the host tab's history.
+    const startNewChat = useCallback(() => {
+        requestHostCloseMediaViewer();
+        requestHostNewChat();
+        const blankPath = blankChatPath(CHAT_BASE_PATH, { embedded: false, mini, incognito: false });
+        if (mini) window.history.replaceState(null, '', blankPath);
+        else window.history.pushState(null, '', blankPath);
+    }, [mini]);
 
     // Back or Forward over this frame's own entries: the address decides the mode.
     useEffect(() => {
@@ -278,16 +277,15 @@ export function ChatPage({
     return (
         <div className="chat-shell relative h-dvh w-full bg-primaryBottom">
             {notFound ? (
-                <div className="flex size-full flex-col">
-                    <NotFound
-                        text={t`Conversation not found.`}
-                        search={{
-                            text: t`Start a new chat`,
-                            href: mini ? blankChatPath('/', { embedded, mini, incognito: false }) : '/',
-                        }}
-                        LinkComponent={mini ? ReplaceLink : Link}
-                    />
-                </div>
+                <NoResultsFallback
+                    fill
+                    message={t`Conversation not found.`}
+                    action={
+                        <ActionButton size="sm" onClick={startNewChat}>
+                            {t`Start a new chat`}
+                        </ActionButton>
+                    }
+                />
             ) : shown ? (
                 <ChatSession
                     key={
