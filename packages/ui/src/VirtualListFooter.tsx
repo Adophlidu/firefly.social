@@ -109,7 +109,8 @@ export const VirtualListFooter = memo<VirtualListFooterProps>(function VirtualLi
 
     return (
         <div className="flex items-center justify-center p-2" ref={observe}>
-            <LoadingIcon size="sm" />
+            {/* Spin only on screen: off-screen it still recalcs style every frame. */}
+            <LoadingIcon size="sm" animate={inView} />
         </div>
     );
 });
