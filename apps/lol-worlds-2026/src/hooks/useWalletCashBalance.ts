@@ -2,9 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query';
 
-import { ACCOUNT_QUERY_KEY } from '#/configs/campaign.js';
+import { ACCOUNT_QUERY_KEY, fetchPolymarketWalletBalance } from '#/configs/campaign.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
-import { fetchPolymarketWalletBalance } from '#/services/polymarket/index.js';
 
 /** Predict-wallet USDC cash balance — signup eligibility + stepper ceiling. */
 export function useWalletCashBalance(enabled: boolean) {

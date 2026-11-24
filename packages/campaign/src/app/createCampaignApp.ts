@@ -6,6 +6,8 @@ import { createAccountConnectionApi } from '#/app/account.js';
 import { type CampaignTokenSource, createRequestFireflyApi } from '#/app/fireflyApi.js';
 import { type CampaignHostsOptions, createCampaignHosts } from '#/app/hosts.js';
 import { createNativeTokenSource } from '#/bridge/nativeTokenSource.js';
+import { createOpenFireflyPage } from '#/bridge/openFireflyPage.js';
+import { createPolymarketAccountApi } from '#/polymarket/account.js';
 
 export interface CampaignAppOptions extends CampaignHostsOptions {
     /** Next.js `basePath` of the microsite, e.g. `/cs2-iframe`. */
@@ -44,6 +46,8 @@ export function createCampaignApp(options: CampaignAppOptions) {
     return {
         ...hosts,
         ...createAccountConnectionApi(requestFireflyApi),
+        ...createPolymarketAccountApi(requestFireflyApi),
+        openFireflyPage: createOpenFireflyPage(hosts.getFireflyWebOrigin),
         basePath: options.basePath,
         serviceName: options.serviceName,
         vercelEnv: options.vercelEnv,

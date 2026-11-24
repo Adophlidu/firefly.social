@@ -1,30 +1,27 @@
-import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
+import { openFireflyWallet } from '@dimensiondev/campaign/bridge/openFireflyPage';
 import { requestNativeBridge } from '@dimensiondev/campaign/bridge/requestNativeBridge';
-import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { polymarketProfilePath } from '@dimensiondev/campaign/polymarket/paths';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 
-import { getFireflyWebOrigin } from '#/configs/campaign.js';
-import { CS2_CATEGORY_PATH, CS2_NATIVE_CATEGORY_URL } from '#/constants/cs2Config.js';
+import { openFireflyPage } from '#/configs/campaign.js';
+import { CS2_CATEGORY_PATH, CS2_NATIVE_CATEGORY_PATH } from '#/constants/cs2Config.js';
 
 /**
- * View Games opens the CS2 prediction sub-category:
- *  - native app → the native esports tab. Neither app can deeplink to a
- *    sub-category yet, and the web path only opens a Safari sheet on iOS.
- *  - firefly.social embed → NAVIGATE (stays in the shell)
- *  - standalone browser → new tab
+ * View Games opens the CS2 prediction sub-category. The native app gets the esports tab instead:
+ * neither app can deeplink to a sub-category yet, and the web path only opens a Safari sheet on iOS.
  */
-export async function openCs2Games(): Promise<void> {
-    if (nativeBridgeProvider.supported) {
-        await requestNativeBridge(SupportedMethod.OPEN_URL, { url: CS2_NATIVE_CATEGORY_URL });
-        return;
-    }
+export function openCs2Games(): Promise<void> {
+    return openFireflyPage(CS2_CATEGORY_PATH, { nativePath: CS2_NATIVE_CATEGORY_PATH });
+}
 
-    if (isEmbedded()) {
-        await iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, { path: CS2_CATEGORY_PATH });
-        return;
-    }
-
-    window.open(`${getFireflyWebOrigin()}${CS2_CATEGORY_PATH}`, '_blank', 'noopener,noreferrer');
+/**
+ * Opens a predictor's prediction profile: the predictions tab of their Firefly account on the web,
+ * and the Polymarket profile deeplink in the native app when the proxy address is known.
+ */
+export function openPredictorProfile(accountId: string, proxyAddress: string | null): Promise<void> {
+    return openFireflyPage(`/profile/firefly/${encodeURIComponent(accountId.trim())}/trades/predictions`, {
+        nativePath: proxyAddress ? polymarketProfilePath(proxyAddress) : undefined,
+    });
 }
 
 /** Goes back out of the event page, to the native screen or the host's previous route. */
@@ -41,18 +38,10 @@ export function goBack() {
     }
 }
 
-/** Wallet route listing reward records: Prediction → History → Trading Activities. */
-const WALLET_TRADING_ACTIVITIES_PATH = '/bet/history?tab=trading-activities';
-
 /**
- * Opens the in-app wallet at the trading history, where reward payouts are listed.
- * Only the web embed can do this; the native app has no wallet deeplink.
+ * Opens the in-app wallet at Prediction → History → Trading Activities, where reward payouts are
+ * listed. Only the web embed can do this; the native app has no wallet deeplink.
  */
-export async function openRewardHistory(): Promise<void> {
-    if (!iframeBridgeProvider.supported) throw new Error('BRIDGE_NOT_SUPPORTED');
-    await iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE, {
-        path: WALLET_TRADING_ACTIVITIES_PATH,
-        // The wallet iframe may mount on this click; the host drops the path until it authorizes.
-        waitForAuthorization: true,
-    });
+export function openRewardHistory(): Promise<void> {
+    return openFireflyWallet('/bet/history?tab=trading-activities');
 }

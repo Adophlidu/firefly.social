@@ -18,7 +18,7 @@ export const CS2_EVENT_ACTIVITY_URL = 'https://firefly.social/event/cs2';
 export const CS2_CATEGORY_PATH = '/predictions/category/esports/cs2';
 
 /** View Games target in the native app: the esports tab (no sub-category deeplink yet). */
-export const CS2_NATIVE_CATEGORY_URL = 'https://firefly.social/polymarket/home?tab=esports';
+export const CS2_NATIVE_CATEGORY_PATH = '/polymarket/home?tab=esports';
 
 /** Rows per leaderboard page. */
 export const LEADERBOARD_PAGE_SIZE = 10;

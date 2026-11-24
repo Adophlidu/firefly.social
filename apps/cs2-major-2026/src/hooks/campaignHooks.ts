@@ -2,4 +2,5 @@ import { createCampaignHooks } from '@dimensiondev/campaign/app/createCampaignHo
 
 import { campaign } from '#/configs/campaign.js';
 
-export const { useLoginState, useLogin, useAccountQuerySync, useAccountProfile } = createCampaignHooks(campaign);
+export const { useLoginState, useLogin, useAccountQuerySync, useAccountProfile, usePolymarketAccount } =
+    createCampaignHooks(campaign);

@@ -1,14 +1,15 @@
 'use client';
 
 import { useNativeApp } from '@dimensiondev/campaign/bridge/useNativeApp';
+import { polymarketEventPath } from '@dimensiondev/campaign/polymarket/paths';
 import { useTranslations } from 'next-intl';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
+import { openFireflyPage } from '#/configs/campaign.js';
+import { LOL_CATEGORY_PATH } from '#/constants/lolConfig.js';
 import { formatAmount } from '#/helpers/formatAmount.js';
 import { openBetEventPage } from '#/helpers/openBetEvent.js';
-import { openLolCategory } from '#/helpers/openLolCategory.js';
-import { openPolymarketEventDetail } from '#/helpers/openPolymarketEvent.js';
 import { useLogin, useLoginState } from '#/hooks/campaignHooks.js';
 import { useContestProfile } from '#/hooks/useContestProfile.js';
 import { useLiveMatchPrices } from '#/hooks/useLiveMatchPrices.js';
@@ -160,7 +161,7 @@ const MatchCard = memo(function MatchCard({ match, prices, joined, isLoggedIn, o
         await captureMarketViewClick(match.slug, match.isLive);
 
         try {
-            await openPolymarketEventDetail(match.slug);
+            await openFireflyPage(polymarketEventPath(match.slug));
         } catch {
             toast.error(t('bridgeError'));
         }
@@ -292,7 +293,7 @@ export const ActiveMarkets = memo(function ActiveMarkets({ onSignup }: ActiveMar
         await captureRedirectClick('view_all_markets');
 
         try {
-            await openLolCategory();
+            await openFireflyPage(LOL_CATEGORY_PATH);
         } catch {
             toast.error(t('bridgeError'));
         }

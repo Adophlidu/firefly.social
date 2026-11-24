@@ -23,6 +23,7 @@
     "exclude": ["node_modules"],
     "references": [
         { "path": "../../packages/auth" },
+        { "path": "../../packages/campaign" },
         { "path": "../../packages/constants" },
         { "path": "../../packages/enums" },
         { "path": "../../packages/envs" },

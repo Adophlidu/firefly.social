@@ -12,7 +12,7 @@ Firefly is a multi-chain Web3 social platform for Farcaster, Bluesky, Lens and E
 | `apps/wallet`          | Wallet and perps trading: TanStack Start on Vite, shadcn/ui + `@dimensiondev/ui`                                      | `apps/wallet/AGENTS.md`          |
 | `apps/dm`              | Direct messages: browser-only Vite SPA embedded through an iframe bridge                                              | `apps/dm/AGENTS.md`              |
 | `apps/chat`, `apps/ui` | Small Next.js apps: AI chat on the `eve` agent backend; the design catalog                                            | their `AGENTS.md`                |
-| `apps/hotpot`          | Standalone promo microsite (Web3 Hotpot Giveaway), no shared deps                                                     | `apps/hotpot/AGENTS.md`          |
+| `apps/hotpot`          | Standalone promo microsite (Web3 Hotpot Giveaway); Lingui, shares only bridge helpers with the campaign apps          | `apps/hotpot/AGENTS.md`          |
 | `apps/lol-worlds-2026` | LoL Worlds 2026 prediction-campaign microsite, embedded via `/event/lol-worlds`                                       | `apps/lol-worlds-2026/AGENTS.md` |
 | `apps/cs2-major-2026`  | CS2 Major Singapore 2026 prediction-campaign microsite, embedded via `/event/cs2`                                     | `apps/cs2-major-2026/AGENTS.md`  |
 | `apps/about`           | Static marketing site at `/about`: Next.js + Panda CSS                                                                | `apps/about/AGENTS.md`           |

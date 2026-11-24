@@ -9,6 +9,7 @@ import { useAsyncFn } from 'react-use';
 import type { CampaignApp } from '#/app/createCampaignApp.js';
 import { isEmbedded } from '#/bridge/isEmbedded.js';
 import { DOWNLOAD_APP_URL, tryOpenFireflyApp } from '#/bridge/tryOpenFireflyApp.js';
+import { POLYMARKET_ACCOUNT_NOT_FOUND } from '#/polymarket/account.js';
 
 const LOGIN_STATE_QUERY_KEY = ['loginState'] as const;
 
@@ -90,5 +91,17 @@ export function createCampaignHooks(app: CampaignApp) {
         });
     }
 
-    return { useLoginState, useLogin, useAccountQuerySync, useAccountProfile };
+    /** The signed-in user's Polymarket account (proxy address); idle while signed out. */
+    function usePolymarketAccount() {
+        const loginState = useLoginState();
+        return useQuery({
+            queryKey: [...app.accountQueryKey, 'polymarket-account'],
+            enabled: !!loginState.data,
+            queryFn: ({ signal }) => app.fetchPolymarketAccount(signal),
+            // A user without an account is an answer, not a failure worth retrying.
+            retry: (failureCount, error) => error.message !== POLYMARKET_ACCOUNT_NOT_FOUND && failureCount < 2,
+        });
+    }
+
+    return { useLoginState, useLogin, useAccountQuerySync, useAccountProfile, usePolymarketAccount };
 }

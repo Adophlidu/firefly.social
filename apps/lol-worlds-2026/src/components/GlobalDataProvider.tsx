@@ -5,14 +5,12 @@ import { useQuery } from '@tanstack/react-query';
 import type { PropsWithChildren } from 'react';
 import { useMemo } from 'react';
 
-import { ACCOUNT_QUERY_KEY } from '#/configs/campaign.js';
 import { LOL_EVENT_ENDS_AT, LOL_EVENT_STARTS_AT, LOL_MOCK_ACTIVITY_STATUS } from '#/constants/lolConfig.js';
 import { GlobalDataContext } from '#/contexts/GlobalDataContext.js';
-import { useAccountQuerySync, useLoginState } from '#/hooks/campaignHooks.js';
+import { useAccountQuerySync, useLoginState, usePolymarketAccount } from '#/hooks/campaignHooks.js';
 import { resetTelemetryAccountId } from '#/providers/telemetry/captureLolEvent.js';
 import { fetchLolActivityInfo, normalizeIsoTime, resolveActivityStatus } from '#/services/activity/index.js';
 import { fetchDepositRules } from '#/services/points/index.js';
-import { fetchPolymarketAccount } from '#/services/polymarket/index.js';
 
 type GlobalDataProviderProps = PropsWithChildren;
 
@@ -52,11 +50,7 @@ export function GlobalDataProvider({ children }: GlobalDataProviderProps) {
     const token = loginState.data;
     useAccountQuerySync(token, resetTelemetryAccountId);
 
-    const accountQuery = useQuery({
-        queryKey: [...ACCOUNT_QUERY_KEY, 'polymarket-account'],
-        enabled: !!token,
-        queryFn: ({ signal }) => fetchPolymarketAccount(signal),
-    });
+    const accountQuery = usePolymarketAccount();
 
     const info = infoQuery.data ?? null;
 

@@ -20,6 +20,7 @@
     },
     "dependencies": {
         "@dimensiondev/auth": "workspace:^",
+        "@dimensiondev/campaign": "workspace:^",
         "@dimensiondev/constants": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/envs": "workspace:^",

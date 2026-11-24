@@ -8,8 +8,9 @@ import { toast } from 'sonner';
 
 import { LolAvatar } from '#/components/Lol/Avatar.js';
 import { SectionHeader } from '#/components/Lol/SectionHeader.js';
+import { openFireflyPage } from '#/configs/campaign.js';
+import { LOL_CATEGORY_PATH } from '#/constants/lolConfig.js';
 import { formatAmount, formatSignedUsd } from '#/helpers/formatAmount.js';
-import { openLolCategory } from '#/helpers/openLolCategory.js';
 import { openMyPositions } from '#/helpers/openMyPositions.js';
 import { shortenAddress } from '#/helpers/shortenAddress.js';
 import { useAccountProfile, useLoginState } from '#/hooks/campaignHooks.js';
@@ -70,7 +71,7 @@ export const MyDashboard = memo(function MyDashboard() {
         await captureClimbClick('dashboard');
 
         try {
-            await openLolCategory();
+            await openFireflyPage(LOL_CATEGORY_PATH);
         } catch {
             toast.error(t('bridgeError'));
         }

@@ -14,4 +14,4 @@ export const campaign = createCampaignApp({
 /** Prefix of every query whose data belongs to the signed-in account. */
 export const ACCOUNT_QUERY_KEY = campaign.accountQueryKey;
 
-export const { requestFireflyApi, getFireflyWebOrigin, fetchFireflyAccountId } = campaign;
+export const { requestFireflyApi, fetchFireflyAccountId, ensurePolymarketProxyAddress, openFireflyPage } = campaign;

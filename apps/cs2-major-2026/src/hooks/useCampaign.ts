@@ -2,13 +2,13 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { ACCOUNT_QUERY_KEY } from '#/configs/campaign.js';
+import { ACCOUNT_QUERY_KEY, ensurePolymarketProxyAddress } from '#/configs/campaign.js';
 import { LEADERBOARD_PAGE_SIZE } from '#/constants/cs2Config.js';
 import { useLoginState } from '#/hooks/campaignHooks.js';
 import { useGlobalData } from '#/hooks/useGlobalData.js';
 import type { BracketData } from '#/services/bracket/types.js';
 import { fetchLeaderboardPage, joinCs2Major } from '#/services/cs2Major/index.js';
-import { ensurePolymarketProxyAddress, fetchRewards } from '#/services/polymarket/index.js';
+import { fetchRewards } from '#/services/polymarket/activity.js';
 
 /** Prefix of the `/v1/cs2-major/state` query; the provider appends the token. */
 export const CS2_STATE_QUERY_KEY = ['cs2-major', 'state'] as const;

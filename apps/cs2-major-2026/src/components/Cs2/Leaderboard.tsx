@@ -12,7 +12,7 @@ import { Pagination } from '#/components/Cs2/Pagination.js';
 import { SectionTitle } from '#/components/Cs2/SectionTitle.js';
 import { LEADERBOARD_PAGE_SIZE } from '#/constants/cs2Config.js';
 import { formatPnl, formatUsd } from '#/helpers/formatAmount.js';
-import { openPredictorProfile } from '#/helpers/openPolymarketEvent.js';
+import { openPredictorProfile } from '#/helpers/navigation.js';
 import { useLeaderboardPage } from '#/hooks/useCampaign.js';
 import type { LeaderboardEntry, LeaderboardSelf } from '#/services/cs2Major/index.js';
 

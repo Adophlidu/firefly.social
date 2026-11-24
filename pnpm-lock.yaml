@@ -751,6 +751,9 @@ importers:
       '@dimensiondev/auth':
         specifier: workspace:^
         version: link:../../packages/auth
+      '@dimensiondev/campaign':
+        specifier: workspace:^
+        version: link:../../packages/campaign
       '@dimensiondev/constants':
         specifier: workspace:^
         version: link:../../packages/constants
@@ -1903,6 +1906,9 @@ importers:
       '@types/react':
         specifier: ^19.2.18
         version: 19.2.18
+      next:
+        specifier: 16.4.6
+        version: 16.4.6(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       react:
         specifier: 19.2.9
         version: 19.2.9

@@ -1,20 +1,13 @@
+import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
+import { formatAndroidMentions } from '@dimensiondev/campaign/bridge/shareMentions';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { PageRoute, Source, SourceInURL } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { type Mention, nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
+import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import { timeout } from '@dimensiondev/utils/timeout';
 
 import { fireflyAuthClient } from '#/lib/auth.js';
-import { formatAndroidMentions } from '#/lib/mentions.js';
-
-/** True when mounted inside a same-origin iframe (embedded via /firefly-hotpot-iframe). */
-function isEmbedded(): boolean {
-    try {
-        return window.self !== window.top;
-    } catch {
-        return true;
-    }
-}
 
 /**
  * True when this page is the top-level page of the Firefly app WebView (Android / iOS). An
@@ -22,10 +15,6 @@ function isEmbedded(): boolean {
  */
 function isNative(): boolean {
     return !isEmbedded() && nativeBridgeProvider.supported;
-}
-
-function isAndroid(): boolean {
-    return /android/i.test(navigator.userAgent);
 }
 
 /** True when a host (web iframe or native app) can run X actions for the user. */
@@ -184,7 +173,7 @@ export async function requestCompose(text: string, fallbackUrl: string, mentions
     if (isNative()) {
         try {
             await nativeBridgeProvider.request(SupportedMethod.COMPOSE, {
-                text: mentions && isAndroid() ? formatAndroidMentions(text, mentions) : text,
+                text: mentions && getMobileDevice() === 'Android' ? formatAndroidMentions(text, mentions) : text,
                 mentions,
             });
             return true;

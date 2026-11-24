@@ -1,6 +1,7 @@
 'use client';
 
 import { useNativeApp } from '@dimensiondev/campaign/bridge/useNativeApp';
+import { polymarketProfilePath } from '@dimensiondev/campaign/polymarket/paths';
 import { cn } from '@dimensiondev/utils/cn';
 import { useTranslations } from 'next-intl';
 import { memo, useState } from 'react';
@@ -9,9 +10,9 @@ import { toast } from 'sonner';
 import { LolAvatar } from '#/components/Lol/Avatar.js';
 import { Pagination } from '#/components/Lol/Pagination.js';
 import { SectionHeader } from '#/components/Lol/SectionHeader.js';
+import { openFireflyPage } from '#/configs/campaign.js';
+import { LOL_CATEGORY_PATH } from '#/constants/lolConfig.js';
 import { formatAmount, formatSignedUsd } from '#/helpers/formatAmount.js';
-import { openLolCategory } from '#/helpers/openLolCategory.js';
-import { openPolymarketProfileDetail } from '#/helpers/openPolymarketEvent.js';
 import { shortenAddress } from '#/helpers/shortenAddress.js';
 import { useAccountProfile } from '#/hooks/campaignHooks.js';
 import { useContestProfile } from '#/hooks/useContestProfile.js';
@@ -121,7 +122,7 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry, showAction }: Leade
         await captureProfileClick(entry.depositAddress);
 
         try {
-            await openPolymarketProfileDetail(entry.depositAddress);
+            await openFireflyPage(polymarketProfilePath(entry.depositAddress));
         } catch {
             toast.error(t('bridgeError'));
         }
@@ -131,7 +132,7 @@ const LeaderboardRow = memo(function LeaderboardRow({ entry, showAction }: Leade
         await captureClimbClick('leaderboard');
 
         try {
-            await openLolCategory();
+            await openFireflyPage(LOL_CATEGORY_PATH);
         } catch {
             toast.error(t('bridgeError'));
         }

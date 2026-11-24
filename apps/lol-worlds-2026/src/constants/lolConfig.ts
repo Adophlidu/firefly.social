@@ -22,7 +22,10 @@ export const LOL_MOCK_ACTIVITY_STATUS: 'not_started' | 'active' | 'ended' = 'act
 /** Activity URL used in compose copy and telemetry. */
 export const LOL_EVENT_ACTIVITY_URL = 'https://firefly.social/event/lol-worlds';
 
-/** Firefly prediction category page for League of Legends (Climb / Keep climbing). */
+/**
+ * Firefly prediction category page for League of Legends (Climb / Keep climbing). The native app
+ * opens it as a web page too: the `/polymarket/home?tab=` deeplink can only select a top-level tab.
+ */
 export const LOL_CATEGORY_PATH = '/predictions/category/esports/lol';
 
 /** Rows per leaderboard page. */

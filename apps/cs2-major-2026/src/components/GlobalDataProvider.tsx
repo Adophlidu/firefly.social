@@ -5,14 +5,12 @@ import { useQuery } from '@tanstack/react-query';
 import type { PropsWithChildren } from 'react';
 import { useMemo } from 'react';
 
-import { ACCOUNT_QUERY_KEY } from '#/configs/campaign.js';
 import { CS2_FALLBACK_ACTIVITY_STATUS } from '#/constants/cs2Config.js';
 import { GlobalDataContext } from '#/contexts/GlobalDataContext.js';
-import { useAccountQuerySync, useLoginState } from '#/hooks/campaignHooks.js';
+import { useAccountQuerySync, useLoginState, usePolymarketAccount } from '#/hooks/campaignHooks.js';
 import { CS2_STATE_QUERY_KEY } from '#/hooks/useCampaign.js';
 import { resetTelemetryAccountId } from '#/providers/telemetry/captureCs2Event.js';
 import { fetchCs2State, resolveActivityStatus } from '#/services/cs2Major/index.js';
-import { fetchPolymarketAccount } from '#/services/polymarket/index.js';
 
 /**
  * Provides the campaign state from `/v1/cs2-major/state` (public, personalised
@@ -37,12 +35,7 @@ export function GlobalDataProvider({ children }: PropsWithChildren) {
         retry: 1,
     });
 
-    const accountQuery = useQuery({
-        queryKey: [...ACCOUNT_QUERY_KEY, 'polymarket-account'],
-        enabled: !!token,
-        queryFn: ({ signal }) => fetchPolymarketAccount(signal),
-        retry: false,
-    });
+    const accountQuery = usePolymarketAccount();
 
     const state = stateQuery.data ?? null;
 

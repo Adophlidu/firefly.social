@@ -1,43 +1,29 @@
 import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
-import { requestNativeBridge } from '@dimensiondev/campaign/bridge/requestNativeBridge';
-import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
+import { openFireflyWallet } from '@dimensiondev/campaign/bridge/openFireflyPage';
+import { polymarketProfilePath } from '@dimensiondev/campaign/polymarket/paths';
+import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 
-import { openPolymarketProfileDetail } from '#/helpers/openPolymarketEvent.js';
-
-const FIREFLY_ORIGIN = 'https://firefly.social';
-
-/** Wallet-iframe route (no `/wallet-iframe` prefix) for the predict positions page. */
-const PREDICTIONS_WALLET_PATH = '/bet';
+import { openFireflyPage } from '#/configs/campaign.js';
 
 /**
  * Opens the signed-in user's positions:
  *  - native Firefly app → Polymarket portfolio screen
  *    (`/polymarket/bets` is the deep link both native apps intercept)
- *  - firefly.social iframe embed → opens the Firefly Wallet on the
- *    predictions page
+ *  - firefly.social iframe embed → the Firefly Wallet on the predictions page
  *  - standalone browser → web prediction profile in a new tab
  */
 export async function openMyPositions(address: string): Promise<void> {
-    const trimmed = address.trim();
-    if (!trimmed) throw new Error('PROFILE_ADDRESS_REQUIRED');
+    const profilePath = polymarketProfilePath(address);
 
     if (nativeBridgeProvider.supported) {
-        await requestNativeBridge(SupportedMethod.OPEN_URL, {
-            url: `${FIREFLY_ORIGIN}/polymarket/bets`,
-        });
+        await openFireflyPage(profilePath, { nativePath: '/polymarket/bets' });
         return;
     }
 
     if (isEmbedded()) {
-        // The host opens the wallet panel and forwards the path to the wallet
-        // iframe; waiting for its authorization matters when it just mounted.
-        await iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE, {
-            path: PREDICTIONS_WALLET_PATH,
-            waitForAuthorization: true,
-        });
+        await openFireflyWallet('/bet');
         return;
     }
 
-    await openPolymarketProfileDetail(trimmed);
+    await openFireflyPage(profilePath);
 }

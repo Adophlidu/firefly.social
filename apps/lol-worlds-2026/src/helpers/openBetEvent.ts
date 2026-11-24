@@ -1,8 +1,9 @@
 import { isEmbedded } from '@dimensiondev/campaign/bridge/isEmbedded';
-import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import { openFireflyWallet } from '@dimensiondev/campaign/bridge/openFireflyPage';
+import { polymarketEventPath } from '@dimensiondev/campaign/polymarket/paths';
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 
-import { getPolymarketEventDetailUrl, openPolymarketEventDetail } from '#/helpers/openPolymarketEvent.js';
+import { openFireflyPage } from '#/configs/campaign.js';
 
 export interface BetEventQuery {
     /** Moneyline outcome index (0 = home, 1 = away). */
@@ -34,22 +35,12 @@ function createBetEventPath(eventIdOrSlug: string, query: BetEventQuery = {}): s
  * back to the event detail; the preselected outcome query is dropped there.
  */
 export async function openBetEventPage(slug: string, query: BetEventQuery = {}): Promise<void> {
-    const trimmed = slug.trim();
-    if (!trimmed) throw new Error('EVENT_SLUG_REQUIRED');
+    const eventPath = polymarketEventPath(slug);
 
-    if (nativeBridgeProvider.supported) {
-        await openPolymarketEventDetail(trimmed);
+    if (!nativeBridgeProvider.supported && isEmbedded()) {
+        await openFireflyWallet(createBetEventPath(slug.trim(), query));
         return;
     }
 
-    if (isEmbedded()) {
-        await iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE, {
-            path: createBetEventPath(trimmed, query),
-            // The wallet iframe may just have mounted on the host event page.
-            waitForAuthorization: true,
-        });
-        return;
-    }
-
-    window.open(getPolymarketEventDetailUrl(trimmed), '_blank', 'noopener,noreferrer');
+    await openFireflyPage(eventPath);
 }
