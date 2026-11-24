@@ -1,6 +1,5 @@
 'use client';
 
-import { GoogleAnalytics } from '@next/third-parties/google';
 import { memo } from 'react';
 
 import { usePathname } from '#/esm/navigation.js';
@@ -16,13 +15,16 @@ interface TelemetryGoogleAnalyticsProps {
  * owns the page_view, so the shell loads GA without one and only sends its own events
  * (e.g. the compose `*_send_success` after a campaign share).
  *
- * The script ids match `GoogleAnalytics`, so whichever renders first is the only init.
+ * The inline init queues `js`/`config` on `dataLayer` right after hydration, and `gtag()`
+ * calls keep queueing there; gtag.js itself (~170 kB) loads on idle and drains the queue.
  */
 export const TelemetryGoogleAnalytics = memo(function TelemetryGoogleAnalytics({
     gaId,
 }: TelemetryGoogleAnalyticsProps) {
     const pathname = usePathname();
-    if (!isEventIframeShellPath(pathname)) return <GoogleAnalytics gaId={gaId} />;
+    const config = isEventIframeShellPath(pathname)
+        ? `${JSON.stringify(gaId)}, { send_page_view: false }`
+        : JSON.stringify(gaId);
 
     return (
         <>
@@ -34,10 +36,14 @@ export const TelemetryGoogleAnalytics = memo(function TelemetryGoogleAnalytics({
           function gtag(){window['dataLayer'].push(arguments);}
           gtag('js', new Date());
 
-          gtag('config', ${JSON.stringify(gaId)}, { send_page_view: false });`,
+          gtag('config', ${config});`,
                 }}
             />
-            <Script id="_next-ga" src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`} />
+            <Script
+                id="_next-ga"
+                strategy="lazyOnload"
+                src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}
+            />
         </>
     );
 });

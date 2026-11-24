@@ -43,7 +43,8 @@ export function configureErrorCapture(): void {
             getBom: () => ({
                 navigator: bom.navigator,
                 location: bom.location,
-                window: bom.window as Window & Record<string, unknown>,
+                // Window no longer carries an index signature (it came from @next/third-parties' globals).
+                window: bom.window as unknown as Window & Record<string, unknown>,
             }),
             getUrls: () => ({
                 rootUrl: settings.FIREFLY_ROOT_URL,
