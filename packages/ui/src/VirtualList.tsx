@@ -10,6 +10,8 @@ export interface VirtualListProps<ItemData = unknown, Context = unknown> extends
     virtuosoRef?: React.RefObject<VirtuosoHandle | null>;
 }
 
+const DESKTOP_OVERSCAN_PX = 300;
+
 export function VirtualList<ItemData = unknown, Context = unknown>({
     listKey: _listKey,
     virtuosoRef,
@@ -26,7 +28,8 @@ export function VirtualList<ItemData = unknown, Context = unknown>({
             // Disable overscan on mobile to avoid react-virtuoso's urx signal loop
             // that causes "Maximum call stack size exceeded" on iOS.
             // See: https://github.com/petyosi/react-virtuoso/issues/946
-            overscan={isMedium ? height : 0}
+            // A small overscan keeps each scroll-triggered flushSync render to a few rows.
+            overscan={isMedium ? DESKTOP_OVERSCAN_PX : 0}
             increaseViewportBy={height}
             id={listId}
             {...rest}
