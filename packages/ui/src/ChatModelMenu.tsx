@@ -19,6 +19,8 @@ export interface ChatModelMenuProps {
     title?: ReactNode;
     /** Which side of the trigger the menu opens on. */
     placement?: 'top' | 'bottom';
+    /** Which edge of the trigger the menu lines up with. */
+    align?: 'start' | 'end';
     className?: string;
     ref?: Ref<HTMLDivElement>;
 }
@@ -29,6 +31,7 @@ export const ChatModelMenu = memo(function ChatModelMenu({
     onSelect,
     title,
     placement = 'top',
+    align = 'end',
     className,
     ref,
 }: ChatModelMenuProps) {
@@ -37,8 +40,9 @@ export const ChatModelMenu = memo(function ChatModelMenu({
             ref={ref}
             role="menu"
             className={cn(
-                'border-line bg-primaryBottom shadow-popover absolute right-0 z-10 w-56 overflow-hidden rounded-2xl border',
+                'border-line bg-primaryBottom shadow-popover absolute z-10 w-56 overflow-hidden rounded-2xl border',
                 placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2',
+                align === 'end' ? 'right-0' : 'left-0',
                 className,
             )}
         >

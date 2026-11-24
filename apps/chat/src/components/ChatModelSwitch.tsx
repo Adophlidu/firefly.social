@@ -13,6 +13,8 @@ interface ChatModelSwitchProps {
     onSelectModel: (modelId: ChatModelId) => void;
     /** Opens upward when the composer sits at the bottom of a conversation. */
     placement: 'top' | 'bottom';
+    /** Which edge of the button the menu lines up with; `start` when the switch sits at the left. */
+    align?: 'start' | 'end';
     className?: string;
 }
 
@@ -21,6 +23,7 @@ export const ChatModelSwitch = memo(function ChatModelSwitch({
     selectedModelId,
     onSelectModel,
     placement,
+    align = 'end',
     className,
 }: ChatModelSwitchProps) {
     const { t } = useLingui();
@@ -63,6 +66,7 @@ export const ChatModelSwitch = memo(function ChatModelSwitch({
                     ref={menuRef}
                     className="w-72"
                     placement={placement}
+                    align={align}
                     title={<Trans>Model</Trans>}
                     options={options}
                     selectedId={selectedId}

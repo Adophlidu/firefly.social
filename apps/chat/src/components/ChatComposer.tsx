@@ -94,6 +94,8 @@ export const ChatComposer = memo(function ChatComposer({
             // blank chat would sit under the starter prompts; the window's blank chat leaves room
             // above the centered composer.
             placement={mini || hasMessages ? 'top' : 'bottom'}
+            // Mini left-aligns the switch, so a right-anchored menu would overflow the window's left edge.
+            align={mini ? 'start' : 'end'}
         />
     );
     const attachButton = (
