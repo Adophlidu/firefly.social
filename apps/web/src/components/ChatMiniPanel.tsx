@@ -46,8 +46,6 @@ interface ChatMiniPanelProps {
     onMinimize: () => void;
     /** The launcher was clicked. */
     onRestore: () => void;
-    /** Close button: the window goes away and nothing takes its place. */
-    onClose: () => void;
     /** The window navigated to the full chat, which takes over; called right after the navigation starts. */
     onOpenFullChat: () => void;
 }
@@ -68,14 +66,14 @@ interface ChatMiniPanelProps {
  * The frame always starts as a blank chat and takes the "Ask Firefly AI" handoff on its one-time
  * `compose-ready`. A handoff arriving after that starts a fresh chat by remounting the frame, as
  * `ChatEmbed` does. Minimizing, or being turned into a launcher or hidden by the dock layout,
- * keeps the frame mounted, so a reply keeps streaming (the launcher shows a spinner meanwhile);
- * closing the window unmounts it.
+ * keeps the frame mounted, so a reply keeps streaming (the launcher shows a spinner meanwhile).
+ * There is no Close button: the dock's Firefly AI launcher is always there to come back to, and
+ * only the host tears the window down (see `ChatMiniPanelHost`), which unmounts the frame.
  */
 export const ChatMiniPanel = memo(function ChatMiniPanel({
     placement,
     onMinimize,
     onRestore,
-    onClose,
     onOpenFullChat,
 }: ChatMiniPanelProps) {
     const router = useRouter();
@@ -319,7 +317,6 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                     requestFocus();
                     onRestore();
                 }}
-                onClose={onClose}
             >
                 <div className="relative min-h-0 flex-1">
                     <iframe

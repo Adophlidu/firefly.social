@@ -255,4 +255,49 @@ describe('resolveDockLayout', () => {
             expect(layout(ONE_COLUMN, walletAbsent, [chatMinimized])).toEqual({ chat: launcher(0, 0, 16) });
         });
     });
+
+    describe('idle launchers (the persistent Firefly AI launcher)', () => {
+        function withIdle(viewportWidth: number, wallet: Wallet, companions: DockCompanion[]) {
+            return resolveDockLayout({ viewportWidth, ...wallet, companions, idleLaunchers: ['chat'] });
+        }
+
+        test('stand alone above the closed wallet when nothing is open', () => {
+            expect(withIdle(THREE_COLUMNS, walletPeek, [])).toEqual({ chat: launcher(0, 0, 68) });
+            expect(withIdle(THREE_COLUMNS, walletButton, [])).toEqual({ chat: launcher(0, 0, 76) });
+            expect(withIdle(ONE_COLUMN, walletAbsent, [])).toEqual({ chat: launcher(0, 0, 16) });
+        });
+
+        test('go on top of the open companions launchers', () => {
+            expect(withIdle(THREE_COLUMNS, walletButton, [dmMinimized])).toEqual({
+                dm: launcher(0, 0, 76),
+                chat: launcher(1, 0, 136),
+            });
+        });
+
+        test('sit at the first free column, left of the open wallet and expanded panels', () => {
+            expect(withIdle(THREE_COLUMNS, walletOpen, [])).toEqual({ chat: launcher(0, 397, 16) });
+            expect(withIdle(THREE_COLUMNS, walletOpen, [dmExpanded])).toEqual({
+                dm: panel(1),
+                chat: launcher(0, 794, 16),
+            });
+        });
+
+        test('are hidden when there is no room, like any launcher', () => {
+            expect(withIdle(830, walletOpen, [dmExpanded])).toEqual({ dm: panel(1), chat: hidden });
+            expect(withIdle(ONE_COLUMN, walletButton, [dmExpanded])).toEqual({ dm: panel(0), chat: hidden });
+        });
+
+        test('are hidden under an open single-column wallet', () => {
+            expect(withIdle(ONE_COLUMN, walletOpen, [])).toEqual({ chat: hidden });
+            expect(withIdle(ONE_COLUMN, walletOpen, [dmMinimized])).toEqual({ dm: hidden, chat: hidden });
+        });
+
+        test('give way to the same companion once it is open', () => {
+            expect(withIdle(THREE_COLUMNS, walletPeek, [chatExpanded])).toEqual({ chat: panel(0) });
+            expect(withIdle(THREE_COLUMNS, walletPeek, [chatMinimized, dmMinimized])).toEqual({
+                chat: launcher(0, 0, 68),
+                dm: launcher(1, 0, 128),
+            });
+        });
+    });
 });

@@ -31,8 +31,9 @@ function useViewportWidth() {
 
 /**
  * Placement of one dock companion, derived from the dock store, the wallet drawer's presence and
- * the viewport: a panel column, a launcher in the stack, or hidden (also for a closed companion).
- * It re-renders on every resize, so call it only while the companion is open.
+ * the viewport: a panel column, a launcher in the stack, or hidden (also for a closed companion
+ * without an idle launcher). It re-renders on every resize, so call it only while the companion
+ * is open or shows its idle launcher.
  *
  * `isWalletMountable`: whether the layout mounts the wallet on this page (`canMountFireflyWallet`).
  */
@@ -41,6 +42,7 @@ export function useDockPlacement(id: DockCompanionId, isWalletMountable: boolean
     const wallet = useWalletDockPresence(isWalletMountable);
     const companions = useDockStore.use.companions();
     const order = useDockStore.use.order();
+    const idleLaunchers = useDockStore.use.idleLaunchers();
 
     return useMemo(() => {
         const open: DockCompanion[] = [];
@@ -54,7 +56,8 @@ export function useDockPlacement(id: DockCompanionId, isWalletMountable: boolean
             walletOpen: wallet.isOpen,
             walletAffordance: wallet.closedAffordance,
             companions: open,
+            idleLaunchers,
         });
         return layout[id] ?? HIDDEN_DOCK_PLACEMENT;
-    }, [companions, id, order, viewportWidth, wallet.closedAffordance, wallet.isOpen]);
+    }, [companions, id, idleLaunchers, order, viewportWidth, wallet.closedAffordance, wallet.isOpen]);
 }

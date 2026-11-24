@@ -47,6 +47,46 @@ afterEach(() => {
     useDockStore.setState({ companions: { dm: 'closed', chat: 'closed' }, order: [] });
 });
 
+describe('openChatMiniWindow without a handoff (the dock launcher)', () => {
+    test('opens a closed window on a blank chat', () => {
+        expect(openChatMiniWindow()).toBe(true);
+
+        expect(useDockStore.getState().companions.chat).toBe('expanded');
+        expect(useChatHandoffStore.getState().handoff).toBeNull();
+    });
+
+    test('restores a minimized conversation without a handoff', () => {
+        useDockStore.setState({ companions: { dm: 'closed', chat: 'minimized' }, order: ['chat'] });
+
+        expect(openChatMiniWindow()).toBe(true);
+
+        expect(useDockStore.getState().companions.chat).toBe('expanded');
+        expect(useChatHandoffStore.getState().handoff).toBeNull();
+    });
+
+    test('leaves an expanded window and its pending handoff alone', () => {
+        useDockStore.setState({ companions: { dm: 'expanded', chat: 'expanded' }, order: ['dm', 'chat'] });
+        useChatHandoffStore.setState({ handoff });
+
+        expect(openChatMiniWindow()).toBe(true);
+
+        expect(useDockStore.getState().order).toEqual(['dm', 'chat']);
+        expect(useChatHandoffStore.getState().handoff).toBe(handoff);
+    });
+
+    test.each([
+        ['below the floating-window breakpoint', () => mockViewport(false)],
+        ['while the iframe bridge is disabled', () => (envState.NEXT_PUBLIC_IFRAME_BRIDGE = STATUS.Disabled)],
+        ['on the full chat', () => visit('/zh-Hans/chat/abc')],
+        ['on a whiteboard route', () => visit('/signup')],
+    ])('does nothing %s', (_label, arrange) => {
+        arrange();
+
+        expect(openChatMiniWindow()).toBe(false);
+        expectUntouched();
+    });
+});
+
 describe('openChatMiniWindow', () => {
     test('hands the pick to the docked window and expands it', () => {
         expect(openChatMiniWindow(handoff)).toBe(true);

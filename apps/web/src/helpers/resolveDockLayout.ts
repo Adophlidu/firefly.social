@@ -85,6 +85,11 @@ interface ResolveDockLayoutOptions {
     walletAffordance: DockWalletAffordance;
     /** Open companions in column order, nearest the right edge first (the dock store's `order`). */
     companions: DockCompanion[];
+    /**
+     * Closed companions that still keep a launcher in the stack (the persistent Firefly AI
+     * launcher), placed after the open companions' launchers. An id that is also open is ignored.
+     */
+    idleLaunchers?: DockCompanionId[];
 }
 
 /**
@@ -97,18 +102,24 @@ interface ResolveDockLayoutOptions {
  * With a single column an open wallet covers the corner, so every companion is hidden; with it
  * closed, the first expanded companion takes column 0 and the others are hidden too, since the
  * panel leaves no column for their launchers. Launchers show only when nothing is expanded.
+ *
+ * An idle launcher (a closed companion's persistent launcher) follows the same rules as a
+ * minimized one; it only goes on top of the stack.
  */
 export function resolveDockLayout({
     viewportWidth,
     walletOpen,
     walletAffordance,
     companions,
+    idleLaunchers = [],
 }: ResolveDockLayoutOptions): Partial<Record<DockCompanionId, DockPlacement>> {
     const layout: Partial<Record<DockCompanionId, DockPlacement>> = {};
     const columns = resolveDockColumns(viewportWidth);
 
+    const idle = idleLaunchers.filter((id) => !companions.some((companion) => companion.id === id));
+
     if (columns <= 1 && walletOpen) {
-        for (const companion of companions) layout[companion.id] = HIDDEN_DOCK_PLACEMENT;
+        for (const id of [...companions.map((companion) => companion.id), ...idle]) layout[id] = HIDDEN_DOCK_PLACEMENT;
 
         return layout;
     }
@@ -123,6 +134,9 @@ export function resolveDockLayout({
             launchers.push(companion.id);
         }
     }
+
+    // Idle launchers go on top of the open companions' launchers.
+    launchers.push(...idle);
 
     const right = resolveDockColumnOffset(usedColumns);
     const hasRoom =

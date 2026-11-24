@@ -11,7 +11,7 @@ function setViewportWidth(width: number) {
 const { open, minimize, restore, close } = useDockStore.getState();
 
 beforeEach(() => {
-    useDockStore.setState({ companions: { dm: 'closed', chat: 'closed' }, order: [] });
+    useDockStore.setState({ companions: { dm: 'closed', chat: 'closed' }, order: [], idleLaunchers: [] });
     useGlobalState.getState().updateFireflyWalletIsOpen(false);
     setViewportWidth(1280);
 });
@@ -131,5 +131,20 @@ describe('useDockStore', () => {
         open('dm');
 
         expect(useGlobalState.getState().fireflyWalletIsOpen).toBe(false);
+    });
+
+    test('registers an idle launcher once, independent of the companion opening or closing', () => {
+        const { setIdleLauncher } = useDockStore.getState();
+
+        setIdleLauncher('chat', true);
+        setIdleLauncher('chat', true);
+        expect(useDockStore.getState().idleLaunchers).toEqual(['chat']);
+
+        open('chat');
+        close('chat');
+        expect(useDockStore.getState().idleLaunchers).toEqual(['chat']);
+
+        setIdleLauncher('chat', false);
+        expect(useDockStore.getState().idleLaunchers).toEqual([]);
     });
 });

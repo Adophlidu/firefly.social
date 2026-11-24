@@ -3,11 +3,11 @@
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { memo, type ReactNode, useEffect, useRef } from 'react';
 
+import { DockContainer, DockLauncher } from '#/components/DockLauncher.js';
 import { type DockPlacement, resolveDockColumnOffset } from '#/helpers/resolveDockLayout.js';
 
 interface DockPanelProps {
@@ -18,7 +18,7 @@ interface DockPanelProps {
     /** Expanded title bar: icon and app title, on the left. */
     icon: ReactNode;
     title: ReactNode;
-    /** Extra expanded title-bar buttons, placed before Minimize and Close. */
+    /** Extra expanded title-bar buttons, placed before Minimize (and Close). */
     actions?: ReactNode;
     /** Inside the round launcher button: an icon or avatar. */
     launcherContent: ReactNode;
@@ -27,7 +27,8 @@ interface DockPanelProps {
     onMinimize: () => void;
     /** The launcher was clicked: expand the window and bring it to the front. */
     onRestore: () => void;
-    onClose: () => void;
+    /** Close button in the title bar; a window without it (Firefly AI) has no Close. */
+    onClose?: () => void;
     /** The embedded app; stays mounted while shown as a launcher or hidden. */
     children: ReactNode;
 }
@@ -39,11 +40,7 @@ const TITLE_BUTTON_CLASS = 'border border-secondaryLine bg-bg';
  * the wallet's container, a 385px section with the wallet-style 56px title bar at the column the
  * dock layout resolved, and — when minimized or out of columns — a 48px launcher button styled
  * like the wallet's floating button. The section is only hidden, never unmounted, so an embedded
- * iframe keeps its state while the launcher stands in for it.
- *
- * z-[39]: mounted outside the page's `relative z-10` wrapper (see `app/layout-body.tsx`), so this
- * paints above the closed wallet (z-30) and page chrome, below modals (z-40) and the open wallet
- * (z-50).
+ * iframe keeps its state while the launcher stands in for it. Stacking: see `DockContainer`.
  */
 export const DockPanel = memo(function DockPanel({
     placement,
@@ -83,8 +80,7 @@ export const DockPanel = memo(function DockPanel({
     };
 
     return (
-        // --dock-inset mirrors the wallet drawer's `right-4 lg:right-0`.
-        <div className="pointer-events-none fixed bottom-0 left-1/2 z-[39] h-0 w-full max-w-[1265px] -translate-x-1/2 [--dock-inset:16px] max-md:hidden lg:[--dock-inset:0px]">
+        <DockContainer>
             <section
                 ref={sectionRef}
                 aria-label={label}
@@ -112,14 +108,16 @@ export const DockPanel = memo(function DockPanel({
                             className={TITLE_BUTTON_CLASS}
                             onClick={handleMinimize}
                         />
-                        <IconButton
-                            icon={CloseIcon}
-                            label={t`Close`}
-                            size="md"
-                            shape="circle"
-                            className={TITLE_BUTTON_CLASS}
-                            onClick={onClose}
-                        />
+                        {onClose ? (
+                            <IconButton
+                                icon={CloseIcon}
+                                label={t`Close`}
+                                size="md"
+                                shape="circle"
+                                className={TITLE_BUTTON_CLASS}
+                                onClick={onClose}
+                            />
+                        ) : null}
                     </div>
                 </div>
 
@@ -127,30 +125,16 @@ export const DockPanel = memo(function DockPanel({
             </section>
 
             {placement.type === 'launcher' ? (
-                <div
-                    className="pointer-events-auto absolute size-12 transition-[right,bottom] duration-300"
-                    style={{
-                        right: `calc(var(--dock-inset) + ${placement.right}px)`,
-                        // Above a page's fixed bottom action bar, like the wallet's floating button.
-                        bottom: `calc(var(--mobile-bottom-bar-height, 0px) + ${placement.bottom}px)`,
-                    }}
+                <DockLauncher
+                    placement={placement}
+                    label={label}
+                    badge={launcherBadge}
+                    buttonRef={launcherRef}
+                    onClick={handleRestore}
                 >
-                    <Tooltip content={label} placement="left">
-                        <button
-                            ref={launcherRef}
-                            type="button"
-                            aria-label={label}
-                            className="flex size-12 items-center justify-center overflow-hidden rounded-2xl bg-lightBg text-main shadow-lg"
-                            onClick={handleRestore}
-                        >
-                            {launcherContent}
-                        </button>
-                    </Tooltip>
-                    {launcherBadge ? (
-                        <span className="pointer-events-none absolute -right-1 -top-1 flex">{launcherBadge}</span>
-                    ) : null}
-                </div>
+                    {launcherContent}
+                </DockLauncher>
             ) : null}
-        </div>
+        </DockContainer>
     );
 });

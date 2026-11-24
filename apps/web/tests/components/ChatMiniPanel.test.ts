@@ -43,7 +43,6 @@ interface PanelOverrides {
     placement?: DockPlacement;
     onMinimize?: () => void;
     onRestore?: () => void;
-    onClose?: () => void;
     onOpenFullChat?: () => void;
 }
 
@@ -52,7 +51,6 @@ function panel(overrides: PanelOverrides = {}) {
         placement: visible,
         onMinimize: vi.fn(),
         onRestore: vi.fn(),
-        onClose: vi.fn(),
         onOpenFullChat: vi.fn(),
         ...overrides,
     });
@@ -151,9 +149,8 @@ describe('ChatMiniPanel', () => {
     });
 
     test('opens the full chat on the thread the frame reported, then hands over to it', () => {
-        const onClose = vi.fn();
         const onOpenFullChat = vi.fn();
-        render(panel({ onClose, onOpenFullChat }));
+        render(panel({ onOpenFullChat }));
 
         post({ type: 'session', sessionId: 'thread/1' });
         expect(invalidateChatSessions).toHaveBeenCalledOnce();
@@ -162,8 +159,6 @@ describe('ChatMiniPanel', () => {
 
         expect(push).toHaveBeenCalledWith('/chat/thread%2F1');
         expect(onOpenFullChat).toHaveBeenCalledOnce();
-        // Not a plain close: the full chat is the one to take a pending handoff.
-        expect(onClose).not.toHaveBeenCalled();
     });
 
     test('disables Open full chat while a first turn streams without a thread id', () => {
@@ -229,8 +224,8 @@ describe('ChatMiniPanel', () => {
     );
 
     test('ignores requests that belong to the full page', () => {
-        const onClose = vi.fn();
-        render(panel({ onClose }));
+        const onOpenFullChat = vi.fn();
+        render(panel({ onOpenFullChat }));
 
         for (const type of [
             'fullscreen',
@@ -244,7 +239,7 @@ describe('ChatMiniPanel', () => {
         }
 
         expect(push).not.toHaveBeenCalled();
-        expect(onClose).not.toHaveBeenCalled();
+        expect(onOpenFullChat).not.toHaveBeenCalled();
     });
 
     test('opens settings on its page, sources and credentials over the window', () => {
@@ -305,13 +300,13 @@ describe('ChatMiniPanel', () => {
         expect(onRestore).toHaveBeenCalledOnce();
     });
 
-    test('offers Close in the expanded title bar', () => {
-        const onClose = vi.fn();
-        render(panel({ onClose }));
+    test('has no Close in the expanded title bar, only New chat, Open full chat and Minimize', () => {
+        render(panel());
 
-        fireEvent.click(screen.getByRole('button', { name: 'Close' }));
-
-        expect(onClose).toHaveBeenCalledOnce();
+        expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
+        expect(screen.getByRole('button', { name: 'New chat' })).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Open full chat' })).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Minimize' })).toBeTruthy();
     });
 
     test('invalidates the session lists the frame changed', () => {

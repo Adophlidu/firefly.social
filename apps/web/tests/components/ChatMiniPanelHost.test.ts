@@ -1,8 +1,8 @@
 /// @vitest-environment jsdom
 
-import { act, cleanup, render, screen } from '@testing-library/react';
-import { createElement } from 'react';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { createElement, type ReactNode } from 'react';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
 
@@ -10,35 +10,35 @@ interface PanelProps {
     placement: DockPlacement;
     onMinimize: () => void;
     onRestore: () => void;
-    onClose: () => void;
     onOpenFullChat: () => void;
-}
-
-interface AccessState {
-    isLogin: boolean;
-    hasAccess: boolean;
-    isLoading: boolean;
 }
 
 // The host is memoized and takes no props, so every ambient input below is state-backed and the
 // setters let a test change one and let the host react (as in DirectMessagePanelHost.test.ts).
-const { accessState, canHostState, panelProps, pathnameState, useChatAccessSpy, viewportState } = vi.hoisted(() => ({
-    panelProps: { current: undefined as PanelProps | undefined },
-    pathnameState: { set: (_value: string) => {}, initial: '/post/farcaster/0x1' },
-    viewportState: { set: (_value: boolean) => {} },
-    accessState: {
-        current: { isLogin: true, hasAccess: true, isLoading: false } as AccessState,
-        set: (_value: AccessState) => {},
-    },
-    canHostState: { current: true },
-    useChatAccessSpy: vi.fn(),
-}));
+const { accessState, canHostState, chunkState, panelProps, pathnameState, viewportState, walletPresenceSpy } =
+    vi.hoisted(() => ({
+        panelProps: { current: undefined as PanelProps | undefined },
+        pathnameState: { set: (_value: string) => {}, initial: '/post/farcaster/0x1' },
+        viewportState: { set: (_value: boolean) => {}, current: true },
+        accessState: { current: true, set: (_value: boolean) => {} },
+        canHostState: { current: true },
+        chunkState: { loaded: false },
+        walletPresenceSpy: vi.fn(),
+    }));
 
+// The real loader is never called: the window's chunk loads only through the host's own import().
 vi.mock('#/esm/dynamic.js', () => ({
     dynamic: () => (props: PanelProps) => {
         panelProps.current = props;
         return createElement('div', { 'data-testid': 'chat-panel' });
     },
+}));
+vi.mock('#/components/ChatMiniPanel.js', () => {
+    chunkState.loaded = true;
+    return { ChatMiniPanel: () => null };
+});
+vi.mock('@dimensiondev/ui/Tooltip', () => ({
+    Tooltip: ({ children }: { children: ReactNode }) => children,
 }));
 vi.mock('next/navigation.js', async () => {
     const { useState } = await import('react');
@@ -55,17 +55,19 @@ vi.mock('@dimensiondev/hooks/useMediaQuery', async () => {
     const { useState } = await import('react');
     return {
         useMediaQuery: () => {
-            const [value, setValue] = useState(true);
-            viewportState.set = setValue;
+            const [value, setValue] = useState(viewportState.current);
+            viewportState.set = (next) => {
+                viewportState.current = next;
+                setValue(next);
+            };
             return value;
         },
     };
 });
-vi.mock('#/hooks/useChatAccess.js', async () => {
+vi.mock('#/hooks/useChatLauncherAccess.js', async () => {
     const { useState } = await import('react');
     return {
-        useChatAccess: () => {
-            useChatAccessSpy();
+        useChatLauncherAccess: () => {
             const [value, setValue] = useState(accessState.current);
             accessState.set = (next) => {
                 accessState.current = next;
@@ -80,7 +82,10 @@ vi.mock('#/helpers/canHostFloatingWindow.js', () => ({
     canHostFloatingWindow: () => canHostState.current,
 }));
 vi.mock('#/hooks/useWalletDockPresence.js', () => ({
-    useWalletDockPresence: () => ({ isPresent: true, isOpen: false, closedAffordance: 'peek' }),
+    useWalletDockPresence: () => {
+        walletPresenceSpy();
+        return { isPresent: true, isOpen: false, closedAffordance: 'peek' };
+    },
 }));
 
 import { ChatMiniPanelHost } from '#/components/ChatMiniPanelHost.js';
@@ -101,136 +106,209 @@ function isPanelMounted() {
     return screen.queryByTestId('chat-panel') !== null;
 }
 
+function launcherButton() {
+    return screen.queryByRole('button', { name: 'Firefly AI' });
+}
+
 function chatState() {
     return useDockStore.getState().companions.chat;
 }
+
+beforeEach(() => {
+    // openChatMiniWindow checks the viewport itself; jsdom has no matchMedia.
+    Object.defineProperty(window, 'matchMedia', {
+        configurable: true,
+        value: vi.fn(() => ({ matches: viewportState.current })),
+    });
+});
 
 afterEach(() => {
     cleanup();
     vi.clearAllMocks();
     panelProps.current = undefined;
     pathnameState.initial = '/post/farcaster/0x1';
-    accessState.current = { isLogin: true, hasAccess: true, isLoading: false };
-    useChatHandoffStore.setState({ handoff: null });
+    viewportState.current = true;
+    accessState.current = true;
     canHostState.current = true;
-    useDockStore.setState({ companions: { dm: 'closed', chat: 'closed' }, order: [] });
+    useChatHandoffStore.setState({ handoff: null });
+    useDockStore.setState({ companions: { dm: 'closed', chat: 'closed' }, order: [], idleLaunchers: [] });
 });
 
 describe('ChatMiniPanelHost', () => {
-    test('renders nothing, and asks for no quota, until the window is first opened', () => {
-        renderHost();
+    describe('the persistent launcher', () => {
+        test('shows without loading the window: no panel, no chunk', () => {
+            renderHost();
 
-        expect(isPanelMounted()).toBe(false);
-        expect(useChatAccessSpy).not.toHaveBeenCalled();
+            expect(launcherButton()).not.toBeNull();
+            expect(isPanelMounted()).toBe(false);
+            expect(chunkState.loaded).toBe(false);
+            expect(useDockStore.getState().idleLaunchers).toEqual(['chat']);
+        });
 
-        openWindow();
+        test('warms up the window chunk on hover or focus, without mounting the window', async () => {
+            renderHost();
 
-        expect(isPanelMounted()).toBe(true);
-        expect(panelProps.current?.placement.type).toBe('panel');
+            await act(async () => {
+                fireEvent.pointerEnter(launcherButton() as HTMLElement);
+            });
+
+            expect(chunkState.loaded).toBe(true);
+            expect(isPanelMounted()).toBe(false);
+            expect(chatState()).toBe('closed');
+        });
+
+        test('opens the window on a blank chat', () => {
+            renderHost();
+
+            act(() => fireEvent.click(launcherButton() as HTMLElement));
+
+            expect(chatState()).toBe('expanded');
+            expect(isPanelMounted()).toBe(true);
+            expect(panelProps.current?.placement.type).toBe('panel');
+            expect(useChatHandoffStore.getState().handoff).toBeNull();
+            // The window's own launcher stands in for it from now on.
+            expect(launcherButton()).toBeNull();
+        });
+
+        test('the window it opens restores from minimized, through its own launcher', () => {
+            renderHost();
+            act(() => fireEvent.click(launcherButton() as HTMLElement));
+
+            act(() => panelProps.current?.onMinimize());
+            expect(chatState()).toBe('minimized');
+            expect(panelProps.current?.placement.type).toBe('launcher');
+            expect(launcherButton()).toBeNull();
+
+            act(() => panelProps.current?.onRestore());
+            expect(chatState()).toBe('expanded');
+            expect(panelProps.current?.placement.type).toBe('panel');
+        });
+
+        test.each([
+            ['on the full chat', () => (pathnameState.initial = '/chat')],
+            ['on a locale-prefixed thread of the full chat', () => (pathnameState.initial = '/en/chat/abc')],
+            ['below the floating-window cutoff', () => (viewportState.current = false)],
+            ['on a page that cannot host floating windows', () => (canHostState.current = false)],
+            ['without AI access (or signed out, or chat disabled)', () => (accessState.current = false)],
+        ])('is not shown %s', (_label, arrange) => {
+            arrange();
+            renderHost();
+
+            expect(launcherButton()).toBeNull();
+            expect(useDockStore.getState().idleLaunchers).toEqual([]);
+        });
+
+        test('is shown on routes that merely start with the same text', () => {
+            pathnameState.initial = '/chatter';
+            renderHost();
+
+            expect(launcherButton()).not.toBeNull();
+        });
+
+        test('reads no dock layout where it is not shown', () => {
+            accessState.current = false;
+            renderHost();
+
+            act(() => window.dispatchEvent(new Event('resize')));
+
+            expect(walletPresenceSpy).not.toHaveBeenCalled();
+        });
+
+        test('leaves the dock when the host unmounts', () => {
+            const { unmount } = renderHost();
+
+            unmount();
+
+            expect(useDockStore.getState().idleLaunchers).toEqual([]);
+        });
     });
 
-    test('minimizes, restores and closes through the dock store', () => {
-        renderHost();
-        openWindow();
-
-        act(() => panelProps.current?.onMinimize());
-        expect(chatState()).toBe('minimized');
-        expect(panelProps.current?.placement.type).toBe('launcher');
-        expect(isPanelMounted()).toBe(true);
-
-        act(() => panelProps.current?.onRestore());
-        expect(chatState()).toBe('expanded');
-        expect(panelProps.current?.placement.type).toBe('panel');
-
-        act(() => panelProps.current?.onClose());
-        expect(chatState()).toBe('closed');
-        expect(isPanelMounted()).toBe(false);
-    });
-
-    test('closes on the full chat, whose embed takes the handoff', () => {
-        renderHost();
-        openWindow();
-
-        act(() => pathnameState.set('/en/chat/abc'));
-
-        expect(chatState()).toBe('closed');
-        expect(isPanelMounted()).toBe(false);
-    });
-
-    test('stays open on routes that merely start with the same text', () => {
-        renderHost();
-        openWindow();
-
-        act(() => pathnameState.set('/chatter'));
-
-        expect(isPanelMounted()).toBe(true);
-    });
-
-    test('closes when the viewport drops below the floating-window breakpoint', () => {
-        renderHost();
-        openWindow();
-
-        act(() => viewportState.set(false));
-
-        expect(chatState()).toBe('closed');
-    });
-
-    test('closes on a page that cannot host floating windows', () => {
-        renderHost();
-        openWindow();
-
-        canHostState.current = false;
-        act(() => pathnameState.set('/signup'));
-
-        expect(chatState()).toBe('closed');
-    });
-
-    test('closes when the account loses chat access, not while access is loading', () => {
-        renderHost();
-        openWindow();
-
-        act(() => accessState.set({ isLogin: true, hasAccess: false, isLoading: true }));
-        expect(chatState()).toBe('expanded');
-
-        act(() => accessState.set({ isLogin: true, hasAccess: false, isLoading: false }));
-        expect(chatState()).toBe('closed');
-        expect(isPanelMounted()).toBe(false);
-    });
-
-    // The quota snapshot outlives a logout, so access alone would keep the last account's thread up.
-    test('closes on sign-out even while the old quota still grants access', () => {
-        renderHost();
-        openWindow();
-
-        act(() => accessState.set({ isLogin: false, hasAccess: true, isLoading: false }));
-
-        expect(chatState()).toBe('closed');
-        expect(isPanelMounted()).toBe(false);
-    });
-
-    test('hands the panel stable callbacks', () => {
+    test('hands the window no Close callback, and stable ones for the rest', () => {
         renderHost();
         openWindow();
         const first = panelProps.current;
+
+        expect(first).not.toHaveProperty('onClose');
 
         act(() => panelProps.current?.onMinimize());
 
         expect(panelProps.current?.onMinimize).toBe(first?.onMinimize);
         expect(panelProps.current?.onRestore).toBe(first?.onRestore);
-        expect(panelProps.current?.onClose).toBe(first?.onClose);
         expect(panelProps.current?.onOpenFullChat).toBe(first?.onOpenFullChat);
     });
 
-    test('does not ask for the quota once the window is closed again', () => {
-        renderHost();
-        openWindow();
-        act(() => panelProps.current?.onClose());
-        useChatAccessSpy.mockClear();
+    describe('tears the window down by itself, then shows the launcher again where it may', () => {
+        test('on the full chat, whose embed takes the handoff', () => {
+            renderHost();
+            openWindow();
 
-        act(() => window.dispatchEvent(new Event('resize')));
-        act(() => pathnameState.set('/home'));
+            act(() => pathnameState.set('/en/chat/abc'));
 
-        expect(useChatAccessSpy).not.toHaveBeenCalled();
+            expect(chatState()).toBe('closed');
+            expect(isPanelMounted()).toBe(false);
+            expect(launcherButton()).toBeNull();
+
+            act(() => pathnameState.set('/home'));
+            expect(launcherButton()).not.toBeNull();
+        });
+
+        test('when the viewport drops below the floating-window breakpoint', () => {
+            renderHost();
+            openWindow();
+
+            act(() => viewportState.set(false));
+
+            expect(chatState()).toBe('closed');
+            expect(launcherButton()).toBeNull();
+
+            act(() => viewportState.set(true));
+            expect(launcherButton()).not.toBeNull();
+            expect(isPanelMounted()).toBe(false);
+        });
+
+        test('on a page that cannot host floating windows', () => {
+            renderHost();
+            openWindow();
+
+            canHostState.current = false;
+            act(() => pathnameState.set('/signup'));
+
+            expect(chatState()).toBe('closed');
+            expect(launcherButton()).toBeNull();
+
+            canHostState.current = true;
+            act(() => pathnameState.set('/home'));
+            expect(launcherButton()).not.toBeNull();
+        });
+
+        test('when the account signs out or loses its AI access', () => {
+            renderHost();
+            openWindow();
+
+            act(() => accessState.set(false));
+
+            expect(chatState()).toBe('closed');
+            expect(isPanelMounted()).toBe(false);
+            expect(launcherButton()).toBeNull();
+        });
+
+        test('when the host unmounts', () => {
+            const { unmount } = renderHost();
+            openWindow();
+
+            unmount();
+
+            expect(chatState()).toBe('closed');
+        });
+
+        test('stays open on routes that merely start with the same text', () => {
+            renderHost();
+            openWindow();
+
+            act(() => pathnameState.set('/chatter'));
+
+            expect(isPanelMounted()).toBe(true);
+        });
     });
 
     describe('a handoff the frame has not taken', () => {
@@ -245,14 +323,6 @@ describe('ChatMiniPanelHost', () => {
         function pendingHandoff() {
             return useChatHandoffStore.getState().handoff;
         }
-
-        test('is dropped when the user closes the window', () => {
-            openWithHandoff();
-
-            act(() => panelProps.current?.onClose());
-
-            expect(pendingHandoff()).toBeNull();
-        });
 
         test('is dropped when the viewport drops below the breakpoint', () => {
             openWithHandoff();
@@ -273,13 +343,9 @@ describe('ChatMiniPanelHost', () => {
 
         test('is dropped when the account signs out or loses access', () => {
             openWithHandoff();
-            act(() => accessState.set({ isLogin: false, hasAccess: false, isLoading: false }));
-            expect(pendingHandoff()).toBeNull();
 
-            cleanup();
-            accessState.current = { isLogin: true, hasAccess: true, isLoading: false };
-            openWithHandoff();
-            act(() => accessState.set({ isLogin: true, hasAccess: false, isLoading: false }));
+            act(() => accessState.set(false));
+
             expect(pendingHandoff()).toBeNull();
         });
 
@@ -301,14 +367,12 @@ describe('ChatMiniPanelHost', () => {
             expect(chatState()).toBe('closed');
             expect(pendingHandoff()).toEqual(handoff);
         });
-    });
 
-    test('closes the window when the host unmounts', () => {
-        const { unmount } = renderHost();
-        openWindow();
+        test('is not touched by the launcher while the window is open', () => {
+            openWithHandoff();
 
-        unmount();
-
-        expect(chatState()).toBe('closed');
+            expect(launcherButton()).toBeNull();
+            expect(pendingHandoff()).toEqual(handoff);
+        });
     });
 });

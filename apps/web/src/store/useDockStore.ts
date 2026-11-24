@@ -14,6 +14,12 @@ interface DockState {
     /** Expand a minimized companion (same ordering rule as `open`); a closed one stays closed. */
     restore: (id: DockCompanionId) => void;
     close: (id: DockCompanionId) => void;
+    /**
+     * Closed companions that keep a launcher in the stack anyway (the persistent Firefly AI
+     * launcher); `resolveDockLayout` stacks them like minimized ones. Set by the companion's host.
+     */
+    idleLaunchers: DockCompanionId[];
+    setIdleLauncher: (id: DockCompanionId, shown: boolean) => void;
 }
 
 /**
@@ -73,6 +79,13 @@ const useDockStoreBase = create<DockState>((set, get) => ({
         set((state) => ({
             companions: { ...state.companions, [id]: 'closed' },
             order: state.order.filter((entry) => entry !== id),
+        }));
+    },
+    idleLaunchers: [],
+    setIdleLauncher: (id, shown) => {
+        if (get().idleLaunchers.includes(id) === shown) return;
+        set((state) => ({
+            idleLaunchers: shown ? [...state.idleLaunchers, id] : state.idleLaunchers.filter((entry) => entry !== id),
         }));
     },
 }));

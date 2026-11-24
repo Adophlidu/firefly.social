@@ -85,4 +85,26 @@ describe('DockPanel', () => {
 
         expect(document.activeElement).toBe(document.body);
     });
+
+    test('offers Close only to a window that handles it', () => {
+        const props = {
+            placement: panel,
+            label: 'Firefly AI',
+            icon: null,
+            title: 'Firefly AI',
+            launcherContent: null,
+            onMinimize: vi.fn(),
+            onRestore: vi.fn(),
+            children: null,
+        };
+        const onClose = vi.fn();
+        const { rerender } = render(createElement(DockPanel, { ...props, onClose }));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+        expect(onClose).toHaveBeenCalledOnce();
+
+        rerender(createElement(DockPanel, props));
+        expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
+        expect(screen.getByRole('button', { name: 'Minimize' })).toBeTruthy();
+    });
 });
