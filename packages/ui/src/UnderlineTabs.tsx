@@ -106,9 +106,7 @@ export function UnderlineTabs({
                         onClick={() => scrollBy('left')}
                     >
                         <span className="to-primaryBottom absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
-                        <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
-                            <ChevronLeftIcon className="relative h-2 w-auto shrink-0" />
-                        </span>
+                        <ChevronLeftIcon className="relative size-5 shrink-0" />
                     </button>
                     <button
                         type="button"
@@ -120,9 +118,7 @@ export function UnderlineTabs({
                         onClick={() => scrollBy('right')}
                     >
                         <span className="to-primaryBottom absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
-                        <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
-                            <ChevronRightIcon className="relative h-2 w-auto shrink-0" />
-                        </span>
+                        <ChevronRightIcon className="relative size-5 shrink-0" />
                     </button>
                     <nav
                         ref={navRef}
