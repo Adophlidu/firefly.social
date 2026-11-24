@@ -2,6 +2,7 @@
 
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { useChatPreferences } from '@dimensiondev/hooks/useChatPreferences';
+import { ChatAttachButton } from '@dimensiondev/ui/ChatAttachButton';
 import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatInput } from '@dimensiondev/ui/ChatInput';
 import { ClientToolCard } from '@dimensiondev/ui/ClientToolCard';
@@ -37,7 +38,7 @@ interface ChatComposerProps {
     mini?: boolean;
 }
 
-/** The chat's `ChatInput`, wired to the composer state, with the model switch under it. */
+/** The chat's `ChatInput`, wired to the composer state, with the attach button and model switch under it. */
 export const ChatComposer = memo(function ChatComposer({
     textareaRef,
     composer,
@@ -92,12 +93,32 @@ export const ChatComposer = memo(function ChatComposer({
             placement={hasMessages ? 'top' : 'bottom'}
         />
     );
-    // The window is too narrow for the disclaimer and the switch to share a line under the input.
-    const toolbar = mini ? modelSwitch : modelSelector ? disclaimer : null;
+    const attachButton = (
+        <ChatAttachButton
+            onAddFiles={composer.addFiles}
+            disabled={disabled || attachments.length >= MAX_CHAT_ATTACHMENTS}
+            iconSize={mini ? 16 : 20}
+            className="size-8 text-main hover:bg-line"
+        />
+    );
+    // The "+" sits at the left of the model switch's row. The mini window is too narrow for the disclaimer
+    // and the switch to share a line under the input, so that row moves into the input.
+    const toolbar = mini ? (
+        <>
+            {attachButton}
+            {modelSwitch}
+        </>
+    ) : modelSelector ? (
+        <>
+            {attachButton}
+            {disclaimer}
+        </>
+    ) : null;
     const footer = mini ? (
         disclaimer
     ) : modelSwitch ? (
         <>
+            {attachButton}
             {disclaimer}
             {modelSwitch}
         </>
@@ -118,7 +139,7 @@ export const ChatComposer = memo(function ChatComposer({
                 onRemoveAttachment={composer.removeAttachment}
                 onRetryAttachment={composer.retryAttachment}
                 onAddFiles={composer.addFiles}
-                attachDisabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
+                hideAttachButton
                 isBusy={isBusy}
                 sendDisabled={isSendLocked || hasUnfinishedChatAttachment(attachments)}
                 onSend={onSend}
@@ -139,7 +160,7 @@ export const ChatComposer = memo(function ChatComposer({
                 onRemoveQuote={() => composer.setQuote(null)}
                 history={inputHistory}
             />
-            {footer ? <div className="flex items-center gap-2 px-2">{footer}</div> : null}
+            {footer ? <div className="flex items-center gap-2 px-4">{footer}</div> : null}
         </div>
     );
 });

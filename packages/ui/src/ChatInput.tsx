@@ -2,9 +2,9 @@
 
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { ArrowUpIcon } from '@dimensiondev/icons/ArrowUpIcon';
-import { AttachmentIcon } from '@dimensiondev/icons/AttachmentIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { StopIcon } from '@dimensiondev/icons/StopIcon';
+import { ChatAttachButton } from '@dimensiondev/ui/ChatAttachButton';
 import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatModelMenu, type ChatModelMenuOption } from '@dimensiondev/ui/ChatModelMenu';
 import { ChatQuote } from '@dimensiondev/ui/ChatQuote';
@@ -70,6 +70,8 @@ export interface ChatInputProps {
     /** Filters dropped, picked and pasted files. Omit to accept every file. */
     acceptFile?: (file: File) => boolean;
     attachDisabled?: boolean;
+    /** Leaves out the "+" button (drop and paste still add files), for a host that renders `ChatAttachButton` itself. */
+    hideAttachButton?: boolean;
 
     /**
      * A turn is in flight. The action is Stop, and only a click runs `onStop`.
@@ -132,6 +134,7 @@ export const ChatInput = memo(function ChatInput({
     fileAccept,
     acceptFile,
     attachDisabled = false,
+    hideAttachButton = false,
     isBusy = false,
     sendDisabled = false,
     onSend,
@@ -152,7 +155,6 @@ export const ChatInput = memo(function ChatInput({
 }: ChatInputProps) {
     const { t } = useLingui();
     const innerTextareaRef = useRef<HTMLTextAreaElement>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
     const commandMenuRef = useRef<HTMLDivElement>(null);
     const modelMenuRef = useRef<HTMLDivElement>(null);
     const modelButtonRef = useRef<HTMLDivElement>(null);
@@ -284,21 +286,6 @@ export const ChatInput = memo(function ChatInput({
                         filled ? 'opacity-100' : 'opacity-0',
                     )}
                 />
-                {onAddFiles ? (
-                    <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept={fileAccept}
-                        multiple
-                        className="hidden"
-                        aria-label={t`Attach files`}
-                        onChange={(event) => {
-                            const files = Array.from(event.target.files ?? []);
-                            event.target.value = '';
-                            handleAddDroppedFiles(files);
-                        }}
-                    />
-                ) : null}
                 {showCommandMenu ? (
                     <ChatCommandMenu
                         ref={commandMenuRef}
@@ -442,18 +429,15 @@ export const ChatInput = memo(function ChatInput({
                     />
 
                     <div className="order-1 flex items-center gap-2 empty:hidden">
-                        {onAddFiles ? (
-                            <Tooltip content={t`Attach`} placement="top">
-                                <button
-                                    type="button"
-                                    aria-label={t`Attach`}
-                                    disabled={attachDisabled}
-                                    className={cn(composerActionClassName, actionSizeClassName, 'disabled:opacity-40')}
-                                    onClick={() => fileInputRef.current?.click()}
-                                >
-                                    <AttachmentIcon width={actionIconSize} height={actionIconSize} />
-                                </button>
-                            </Tooltip>
+                        {onAddFiles && !hideAttachButton ? (
+                            <ChatAttachButton
+                                onAddFiles={onAddFiles}
+                                fileAccept={fileAccept}
+                                acceptFile={acceptFile}
+                                disabled={disabled || attachDisabled}
+                                iconSize={actionIconSize}
+                                className={cn(composerActionClassName, actionSizeClassName)}
+                            />
                         ) : null}
                     </div>
 
