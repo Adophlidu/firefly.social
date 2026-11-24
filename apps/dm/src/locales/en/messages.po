@@ -1731,6 +1731,9 @@ msgstr "Cancelled"
 msgid "Streaming Error"
 msgstr "Streaming Error"
 
+msgid "24h"
+msgstr "24h"
+
 msgid "Flows"
 msgstr "Flows"
 
@@ -1795,10 +1798,6 @@ msgstr "Running command"
 msgid "Chain"
 msgstr "Chain"
 
-#. placeholder {0}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
-msgid "<0>{marketCap}</0><1>MC</1>{0}"
-msgstr "<0>{marketCap}</0><1>MC</1>{0}"
-
 msgid "Working…"
 msgstr "Working…"
 
@@ -1817,10 +1816,6 @@ msgstr "Fri"
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 msgstr "Approve {who} to spend an UNLIMITED amount of the token at {0}"
-
-#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
-msgid "<0/>{0}<1>today</1><2>${price}</2>"
-msgstr "<0/>{0}<1>today</1><2>${price}</2>"
 
 msgid "No dispute"
 msgstr "No dispute"

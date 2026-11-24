@@ -8441,10 +8441,6 @@ msgstr "지금은 배당률을 불러올 수 없습니다. 마켓을 열어 자�
 msgid "Copy frame URL"
 msgstr "Frame URL 복사"
 
-#. placeholder {0}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
-msgid "<0>{marketCap}</0><1>MC</1>{0}"
-msgstr "<0>{marketCap}</0><1>시가총액</1>{0}"
-
 msgid "Sell/Short"
 msgstr "매도/숏"
 
@@ -8547,10 +8543,6 @@ msgstr "이 기능이 존재하면 프로젝트 소유자가 소유권을 포기
 
 msgid "Risk"
 msgstr "위험"
-
-#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
-msgid "<0/>{0}<1>today</1><2>${price}</2>"
-msgstr "<0/>{0}<1>오늘</1><2>${price}</2>"
 
 msgid "Refund successfully."
 msgstr "환불되었습니다."

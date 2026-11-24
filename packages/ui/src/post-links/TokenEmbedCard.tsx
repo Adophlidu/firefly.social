@@ -1,7 +1,5 @@
 import { ChevronUpIcon } from '@dimensiondev/icons/ChevronUpIcon';
-import { Badge } from '@dimensiondev/ui/Badge';
 import { cn } from '@dimensiondev/utils/cn';
-import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type ComponentType, type HTMLAttributes, memo, type MouseEvent, type ReactNode } from 'react';
 
@@ -29,7 +27,7 @@ export interface TokenEmbedCardProps extends Omit<HTMLAttributes<HTMLDivElement>
     changePercent?: number | null;
     /** Fully formatted price node (incl. shrank sub-zeros), rendered after a `$`. */
     price?: ReactNode;
-    /** Up when true (or undefined while the series loads); down when explicitly false. */
+    /** Direction fallback when `changePercent` is missing: up unless explicitly false. */
     isUp?: boolean;
     /** Pulses the chart slot while the price series is loading. */
     isChartLoading?: boolean;
@@ -73,68 +71,66 @@ export const TokenEmbedCard = memo<TokenEmbedCardProps>(function TokenEmbedCard(
     className,
     ...rest
 }) {
+    // The 24h change is shown unsigned, so its own sign decides the direction.
+    const up = typeof changePercent === 'number' ? changePercent >= 0 : isUp !== false;
     return (
         <div
             {...rest}
             className={cn(
-                'border-line bg-lightBg flex cursor-default flex-col rounded-2xl border px-3 py-[7px]',
+                'border-line bg-lightBg flex cursor-default flex-col gap-3 rounded-2xl border p-3',
                 className,
             )}
             onClick={(event) => event.stopPropagation()}
         >
-            <div className="flex h-[47.5px] items-center">
-                <div className="text-second flex items-center gap-2 whitespace-nowrap">
-                    <LinkComponent href={tokenPageUrl}>{icon}</LinkComponent>
+            <div className="flex min-h-8 items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2 whitespace-nowrap">
+                    <LinkComponent className="shrink-0" href={tokenPageUrl}>
+                        {icon}
+                    </LinkComponent>
                     <LinkComponent
-                        className="text-main ml-[2px] text-lg font-bold uppercase hover:underline"
+                        className="text-main text-lg font-bold uppercase hover:underline"
                         href={tokenPageUrl}
                     >
                         {symbol}
                     </LinkComponent>
                     {securityBadge}
-                    <span className="text-third font-inter max-w-28 truncate text-sm font-bold">{addressLabel}</span>
-                    <CopyTextButton text={address} />
+                    <span className="text-third font-inter flex min-w-0 items-center text-xs">
+                        <span className="hidden truncate md:block">{addressLabel}</span>
+                        <CopyTextButton text={address} />
+                    </span>
                 </div>
-                {swapButton}
+                {swapButton ? <div className="ml-auto shrink-0">{swapButton}</div> : null}
             </div>
-            <div className="flex">
-                <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-3">
+                <div className="flex min-w-0 flex-col gap-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                        <strong className="text-main text-xl font-bold leading-6">${price}</strong>
+                        <span
+                            className={cn(
+                                'text-medium inline-flex h-5 items-center gap-0.5 rounded px-1 font-bold',
+                                up ? 'bg-success/10 text-success' : 'bg-danger/10 text-danger',
+                            )}
+                        >
+                            <ChevronUpIcon
+                                width={14}
+                                height={14}
+                                className={cn('shrink-0', up ? null : 'rotate-180')}
+                            />
+                            {typeof changePercent === 'number' ? `${Math.abs(changePercent).toFixed(2)}%` : null}
+                            <span className="font-normal opacity-70">
+                                <Trans>24h</Trans>
+                            </span>
+                        </span>
+                    </div>
                     {marketCap ? (
-                        <div className="flex min-h-[22px] items-center gap-1 leading-[22px]">
-                            <Trans>
-                                <strong className="text-2xl font-bold leading-[22px]">{marketCap}</strong>
-                                <span className="text-medium text-secondary" title={t`Market Cap`}>
-                                    MC
-                                </span>
-                                {rank ? (
-                                    <Badge tone="highlight" variant="solid" size="sm">
-                                        Rank #{rank}
-                                    </Badge>
-                                ) : null}
-                            </Trans>
+                        <div className="text-medium text-secondary flex flex-wrap items-center gap-x-1">
+                            <Trans>Market Cap</Trans>
+                            <span className="text-main whitespace-nowrap font-bold">{marketCap}</span>
+                            {rank ? <span className="whitespace-nowrap">· #{rank}</span> : null}
                         </div>
                     ) : null}
-                    <div className="text-medium flex items-center gap-1">
-                        <Trans>
-                            <ChevronUpIcon
-                                width={16}
-                                height={16}
-                                className={isUp ? 'text-success shrink-0' : 'text-fail shrink-0 rotate-180'}
-                            />
-                            {typeof changePercent === 'number' ? (
-                                <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span>
-                            ) : null}
-                            <span className="text-medium text-secondary">today</span>
-                            <strong className="font-bold">${price}</strong>
-                        </Trans>
-                    </div>
                 </div>
-                <div
-                    className={cn(
-                        'ml-auto max-h-[48px] max-w-[180px] overflow-auto',
-                        isChartLoading ? 'animate-pulse' : null,
-                    )}
-                >
+                <div className={cn('ml-auto h-10 w-20 shrink-0 md:w-[120px]', isChartLoading ? 'animate-pulse' : null)}>
                     {chart}
                 </div>
             </div>

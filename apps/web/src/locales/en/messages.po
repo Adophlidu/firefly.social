@@ -8485,10 +8485,6 @@ msgstr "Odds are unavailable right now. Open the market for details."
 msgid "Copy frame URL"
 msgstr "Copy frame URL"
 
-#. placeholder {0}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
-msgid "<0>{marketCap}</0><1>MC</1>{0}"
-msgstr "<0>{marketCap}</0><1>MC</1>{0}"
-
 msgid "Sell/Short"
 msgstr "Sell/Short"
 
@@ -8591,10 +8587,6 @@ msgstr "If this function exists, it is possible for the project owner to regain 
 
 msgid "Risk"
 msgstr "Risk"
-
-#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
-msgid "<0/>{0}<1>today</1><2>${price}</2>"
-msgstr "<0/>{0}<1>today</1><2>${price}</2>"
 
 msgid "Refund successfully."
 msgstr "Refund successfully."

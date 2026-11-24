@@ -1716,6 +1716,9 @@ msgstr "已取消"
 msgid "Streaming Error"
 msgstr "推流错误"
 
+msgid "24h"
+msgstr "24 小时"
+
 msgid "Flows"
 msgstr "资金流"
 
@@ -1779,10 +1782,6 @@ msgstr "正在运行命令"
 msgid "Chain"
 msgstr "链"
 
-#. placeholder {0}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
-msgid "<0>{marketCap}</0><1>MC</1>{0}"
-msgstr "<0>{marketCap}</0><1>市值</1>{0}"
-
 msgid "Working…"
 msgstr "工作中…"
 
@@ -1801,10 +1800,6 @@ msgstr "五"
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 msgstr "授权 {who} 支出位于 {0} 的代币的无限额度"
-
-#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
-msgid "<0/>{0}<1>today</1><2>${price}</2>"
-msgstr "<0/>{0}<1>今日</1><2>${price}</2>"
 
 msgid "No dispute"
 msgstr "无争议"

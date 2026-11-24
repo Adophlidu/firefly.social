@@ -2220,6 +2220,9 @@ msgstr "X で最も影響力のあるクリプトアカウント上位 5 つは�
 msgid "Could not upload {0}."
 msgstr "{0} をアップロードできませんでした。"
 
+msgid "24h"
+msgstr "24時間"
+
 msgid "Flows"
 msgstr "フロー"
 
@@ -2307,10 +2310,6 @@ msgstr "ファイルを削除しますか？"
 msgid "Chain"
 msgstr "チェーン"
 
-#. placeholder {0}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
-msgid "<0>{marketCap}</0><1>MC</1>{0}"
-msgstr "<0>{marketCap}</0><1>時価総額</1>{0}"
-
 msgid "Working…"
 msgstr "作業中…"
 
@@ -2336,10 +2335,6 @@ msgstr "金"
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 msgstr "{who} が {0} のトークンを無制限に使用することを承認"
-
-#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
-msgid "<0/>{0}<1>today</1><2>${price}</2>"
-msgstr "<0/>{0}<1>本日</1><2>${price}</2>"
 
 msgid "No dispute"
 msgstr "異議なし"

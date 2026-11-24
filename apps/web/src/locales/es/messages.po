@@ -8486,10 +8486,6 @@ msgstr "Las cuotas no están disponibles ahora. Abre el mercado para ver los det
 msgid "Copy frame URL"
 msgstr "Copiar URL del marco"
 
-#. placeholder {0}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
-msgid "<0>{marketCap}</0><1>MC</1>{0}"
-msgstr "<0>{marketCap}</0><1>CM</1>{0}"
-
 msgid "Sell/Short"
 msgstr "Vender/Short"
 
@@ -8592,10 +8588,6 @@ msgstr "Si esta función existe, es posible que el propietario del proyecto recu
 
 msgid "Risk"
 msgstr "Riesgo"
-
-#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
-msgid "<0/>{0}<1>today</1><2>${price}</2>"
-msgstr "<0/>{0}<1>hoy</1><2>${price}</2>"
 
 msgid "Refund successfully."
 msgstr "Reembolso realizado con éxito."

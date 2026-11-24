@@ -8441,10 +8441,6 @@ msgstr "現在オッズを取得できません。マーケットを開いて詳
 msgid "Copy frame URL"
 msgstr "Frame URL をコピー"
 
-#. placeholder {0}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
-msgid "<0>{marketCap}</0><1>MC</1>{0}"
-msgstr "<0>{marketCap}</0><1>時価総額</1>{0}"
-
 msgid "Sell/Short"
 msgstr "売り/ショート"
 
@@ -8547,10 +8543,6 @@ msgstr "この機能が存在する場合、プロジェクトオーナーは所
 
 msgid "Risk"
 msgstr "リスク"
-
-#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
-msgid "<0/>{0}<1>today</1><2>${price}</2>"
-msgstr "<0/>{0}<1>本日</1><2>${price}</2>"
 
 msgid "Refund successfully."
 msgstr "返金に成功しました。"

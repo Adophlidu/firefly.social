@@ -98,7 +98,7 @@ export const TokenCard = memo<TokenCardProps>(function TokenCard({
             swapButton={
                 attributes?.address && tradeInfo.tradable && detected?.type === 'eth' ? (
                     <SwapButton
-                        className="flex shrink-0 grow-0 flex-row-reverse !gap-1 !px-3 !py-2"
+                        className="inline-flex h-8 items-center gap-1 px-3 py-0"
                         swapProps={
                             detected?.chain_id
                                 ? { chainId: +detected.chain_id, toToken: attributes.address }

@@ -1716,6 +1716,9 @@ msgstr "취소됨"
 msgid "Streaming Error"
 msgstr "스트리밍 오류"
 
+msgid "24h"
+msgstr "24시간"
+
 msgid "Flows"
 msgstr "자금 흐름"
 
@@ -1779,10 +1782,6 @@ msgstr "명령 실행 중"
 msgid "Chain"
 msgstr "체인"
 
-#. placeholder {0}: rank ? ( <Badge tone="highlight" variant="solid" size="sm"> Rank #{rank} </Badge> ) : null
-msgid "<0>{marketCap}</0><1>MC</1>{0}"
-msgstr "<0>{marketCap}</0><1>시가총액</1>{0}"
-
 msgid "Working…"
 msgstr "작업 중…"
 
@@ -1801,10 +1800,6 @@ msgstr "금"
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 msgstr "{who}이(가) {0} 주소의 토큰을 무제한으로 사용하도록 승인"
-
-#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
-msgid "<0/>{0}<1>today</1><2>${price}</2>"
-msgstr "<0/>{0}<1>오늘</1><2>${price}</2>"
 
 msgid "No dispute"
 msgstr "분쟁 없음"
