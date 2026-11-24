@@ -14,7 +14,9 @@ async function getProfileNeedToLogin(profileId: string) {
     const privyEvmWallet = (await ensureCreatedFireflyWallet('eth'))?.address;
     if (!privyEvmWallet) throw new SeverityError('No privy evm wallet found.');
 
-    const profiles = await getProfilesByAddress(privyEvmWallet);
+    // This runs inside the Lens token refresh (refreshLensSession's fallback), when the stored
+    // token is already expired: sending it would wait on that same refresh.
+    const profiles = await getProfilesByAddress(privyEvmWallet, { withSession: false });
     if (!profiles.length) throw new SeverityError('The privy wallet does not have managed or owned lens profile.');
 
     const profileToLogin = profiles.find((x) => isSameEthereumAddress(x.profileId, profileId));

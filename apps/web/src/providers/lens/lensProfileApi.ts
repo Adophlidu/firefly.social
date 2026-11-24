@@ -345,7 +345,11 @@ export function fetchLensAccountRecommendations(request: LensAccountRecommendati
     ).then(({ mlAccountRecommendations }) => mlAccountRecommendations);
 }
 
-export function fetchLensAccountsAvailable(request: LensAccountsAvailableRequest, signal?: AbortSignal) {
+export function fetchLensAccountsAvailable(
+    request: LensAccountsAvailableRequest,
+    signal?: AbortSignal,
+    options?: { withSession?: boolean },
+) {
     return queryLensGraphQL<
         {
             accountsAvailable: {
@@ -359,6 +363,7 @@ export function fetchLensAccountsAvailable(request: LensAccountsAvailableRequest
         LENS_ACCOUNTS_AVAILABLE_QUERY,
         { request, proGroupId: LENS_PRO_GROUP_ID },
         signal,
+        options,
     ).then(({ accountsAvailable }) => accountsAvailable);
 }
 
