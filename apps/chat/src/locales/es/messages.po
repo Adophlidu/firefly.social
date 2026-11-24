@@ -447,6 +447,9 @@ msgstr "Incógnito"
 msgid "Only people who follow you"
 msgstr "Solo las personas que te siguen"
 
+msgid "Fewer refusals, 5× credits"
+msgstr "Menos rechazos, 5× créditos"
+
 msgid "{platform} post"
 msgstr "Publicación de {platform}"
 
@@ -1305,6 +1308,9 @@ msgstr "Contexto compactado"
 msgid "No GIFs found"
 msgstr "No se encontraron GIF"
 
+msgid "Uncensored"
+msgstr "Sin censura"
+
 msgid "Denied"
 msgstr "Denegado"
 
@@ -1785,6 +1791,9 @@ msgstr "EVM RPC"
 msgid "Open Interest"
 msgstr "Interés Abierto"
 
+msgid "Answers with fewer refusals. Uses 5× credits and can't search the web yet."
+msgstr "Responde con menos rechazos. Usa 5× créditos y aún no puede buscar en la web."
+
 msgid "Look up a Farcaster user"
 msgstr "Busca un usuario de Farcaster"
 
@@ -1880,6 +1889,9 @@ msgstr "No ajustar"
 
 msgid "Get today's crypto market brief"
 msgstr "Resumen del mercado cripto de hoy"
+
+msgid "Auto"
+msgstr "Auto"
 
 msgid "Checking {count} markets"
 msgstr "Consultando {count} mercados"
@@ -1977,8 +1989,14 @@ msgstr "Esta cuenta aún no puede usar Firefly AI. Contacta con un administrador
 msgid "Telegram"
 msgstr "Telegram"
 
+msgid "Model"
+msgstr "Modelo"
+
 msgid "Could not open that file. Try again."
 msgstr "No se pudo abrir ese archivo. Inténtalo de nuevo."
+
+msgid "Firefly AI picks the model for each question and can search the web."
+msgstr "Firefly AI elige el modelo para cada pregunta y puede buscar en la web."
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "Protocolos cuyo TVL más subió hoy."

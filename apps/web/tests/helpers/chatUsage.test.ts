@@ -15,6 +15,7 @@ describe('resolveChatModelFamily', () => {
         expect(resolveChatModelFamily('smart')).toBe(ChatModelFamily.Smart);
         expect(resolveChatModelFamily('balanced')).toBe(ChatModelFamily.Balanced);
         expect(resolveChatModelFamily('flash')).toBe(ChatModelFamily.Flash);
+        expect(resolveChatModelFamily('uncensored')).toBe(ChatModelFamily.Uncensored);
     });
 
     it('uses Smart for default, unknown or missing ids', () => {

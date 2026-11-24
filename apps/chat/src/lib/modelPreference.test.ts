@@ -32,8 +32,8 @@ class FakeStorage implements Storage {
 }
 
 describe('modelPreference', () => {
-    it('defaults to Smart when nothing was stored for the session', () => {
-        expect(getStoredModelId('session-a', new FakeStorage())).toBe(CHAT_MODEL_IDS.smart);
+    it('defaults to Flash when nothing was stored for the session', () => {
+        expect(getStoredModelId('session-a', new FakeStorage())).toBe(CHAT_MODEL_IDS.flash);
     });
 
     it('restores the model previously picked for that session', () => {
@@ -45,25 +45,25 @@ describe('modelPreference', () => {
     it('keeps each session isolated', () => {
         const storage = new FakeStorage();
         setStoredModelId('session-a', CHAT_MODEL_IDS.balanced, storage);
-        setStoredModelId('session-b', CHAT_MODEL_IDS.flash, storage);
+        setStoredModelId('session-b', CHAT_MODEL_IDS.uncensored, storage);
         expect(getStoredModelId('session-a', storage)).toBe(CHAT_MODEL_IDS.balanced);
-        expect(getStoredModelId('session-b', storage)).toBe(CHAT_MODEL_IDS.flash);
+        expect(getStoredModelId('session-b', storage)).toBe(CHAT_MODEL_IDS.uncensored);
     });
 
     it('falls back to the default for unrecognized stored values', () => {
         const storage = new FakeStorage();
         storage.setItem('firefly-chat:model:session-a', 'not-a-real-model');
-        expect(getStoredModelId('session-a', storage)).toBe(CHAT_MODEL_IDS.smart);
+        expect(getStoredModelId('session-a', storage)).toBe(CHAT_MODEL_IDS.flash);
     });
 
     it('falls back to the given model when nothing was stored for the session', () => {
         expect(getStoredModelId('session-a', new FakeStorage(), CHAT_MODEL_IDS.balanced)).toBe(CHAT_MODEL_IDS.balanced);
     });
 
-    it('resets obsolete provider preferences to Smart', () => {
+    it('resets obsolete provider preferences to Flash', () => {
         const storage = new FakeStorage();
         storage.setItem('firefly-chat:model:session-a', 'retired-provider/model');
-        expect(getStoredModelId('session-a', storage, CHAT_MODEL_IDS.balanced)).toBe(CHAT_MODEL_IDS.smart);
-        expect(storage.getItem('firefly-chat:model:session-a')).toBe(CHAT_MODEL_IDS.smart);
+        expect(getStoredModelId('session-a', storage, CHAT_MODEL_IDS.balanced)).toBe(CHAT_MODEL_IDS.flash);
+        expect(storage.getItem('firefly-chat:model:session-a')).toBe(CHAT_MODEL_IDS.flash);
     });
 });

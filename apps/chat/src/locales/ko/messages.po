@@ -442,6 +442,9 @@ msgstr "시크릿"
 msgid "Only people who follow you"
 msgstr "나를 팔로우하는 사람만"
 
+msgid "Fewer refusals, 5× credits"
+msgstr "거절 감소, 크레딧 5배"
+
 msgid "{platform} post"
 msgstr "{platform} 게시물"
 
@@ -1294,6 +1297,9 @@ msgstr "컨텍스트를 압축했습니다"
 msgid "No GIFs found"
 msgstr "GIF를 찾을 수 없습니다"
 
+msgid "Uncensored"
+msgstr "무검열"
+
 msgid "Denied"
 msgstr "거부됨"
 
@@ -1768,6 +1774,9 @@ msgstr "EVM RPC"
 msgid "Open Interest"
 msgstr "미결제약정"
 
+msgid "Answers with fewer refusals. Uses 5× credits and can't search the web yet."
+msgstr "거절을 줄여 답변합니다. 크레딧을 5배 사용하며 아직 웹 검색은 할 수 없습니다."
+
 msgid "Look up a Farcaster user"
 msgstr "Farcaster 사용자 찾아보기"
 
@@ -1863,6 +1872,9 @@ msgstr "줄 바꿈 해제"
 
 msgid "Get today's crypto market brief"
 msgstr "오늘의 암호화폐 시장 브리핑"
+
+msgid "Auto"
+msgstr "자동"
 
 msgid "Checking {count} markets"
 msgstr "마켓 {count}개 확인 중"
@@ -1960,8 +1972,14 @@ msgstr "이 계정은 아직 Firefly AI를 사용할 수 없습니다. 화이트
 msgid "Telegram"
 msgstr "Telegram"
 
+msgid "Model"
+msgstr "모델"
+
 msgid "Could not open that file. Try again."
 msgstr "파일을 열지 못했습니다. 다시 시도해 주세요."
+
+msgid "Firefly AI picks the model for each question and can search the web."
+msgstr "Firefly AI가 질문마다 모델을 고르고 웹 검색도 할 수 있습니다."
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "오늘 TVL이 가장 많이 오른 프로토콜."

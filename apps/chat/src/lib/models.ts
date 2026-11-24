@@ -9,6 +9,7 @@ export const CHAT_MODEL_IDS = {
     smart: 'smart',
     balanced: 'balanced',
     flash: 'flash',
+    uncensored: 'uncensored',
 } as const;
 
 export type ChatModelId = (typeof CHAT_MODEL_IDS)[keyof typeof CHAT_MODEL_IDS];
@@ -19,7 +20,7 @@ export interface ChatModelOption {
     readonly description: string;
 }
 
-export const DEFAULT_CHAT_MODEL_ID: ChatModelId = CHAT_MODEL_IDS.smart;
+export const DEFAULT_CHAT_MODEL_ID: ChatModelId = CHAT_MODEL_IDS.flash;
 
 /** The model behind each tier the host settings store as the default for new chats. */
 const CHAT_MODEL_ID_BY_TIER: Readonly<Record<ChatDefaultModel, ChatModelId>> = {
@@ -36,6 +37,7 @@ const CHAT_MODEL_ID_LIST: readonly ChatModelId[] = [
     CHAT_MODEL_IDS.smart,
     CHAT_MODEL_IDS.balanced,
     CHAT_MODEL_IDS.flash,
+    CHAT_MODEL_IDS.uncensored,
 ];
 
 /**
@@ -49,6 +51,26 @@ export function getChatModelOptions(): readonly ChatModelOption[] {
         { id: CHAT_MODEL_IDS.smart, label: t`Smart`, description: t`Most capable` },
         { id: CHAT_MODEL_IDS.balanced, label: t`Balanced`, description: t`Speed and quality` },
         { id: CHAT_MODEL_IDS.flash, label: t`Flash`, description: t`Fastest responses` },
+        { id: CHAT_MODEL_IDS.uncensored, label: t`Uncensored`, description: t`Fewer refusals, 5× credits` },
+    ];
+}
+
+/**
+ * The two choices the switch under the composer offers; same call-time rule as above.
+ * Auto sends `flash` and leaves routing to the server.
+ */
+export function getChatModelSwitchOptions(): readonly ChatModelOption[] {
+    return [
+        {
+            id: CHAT_MODEL_IDS.flash,
+            label: t`Auto`,
+            description: t`Firefly AI picks the model for each question and can search the web.`,
+        },
+        {
+            id: CHAT_MODEL_IDS.uncensored,
+            label: t`Uncensored`,
+            description: t`Answers with fewer refusals. Uses 5× credits and can't search the web yet.`,
+        },
     ];
 }
 
@@ -56,10 +78,10 @@ export function isChatModelId(value: string): value is ChatModelId {
     return CHAT_MODEL_ID_LIST.includes(value as ChatModelId);
 }
 
-/** Accepts public tiers and the default alias; other preferences fall back to Smart. */
+/** Accepts public tiers and the default alias, which means Flash like on the server. */
 export function parseChatModelId(value: string): ChatModelId | null {
     if (isChatModelId(value)) return value;
-    return value === 'default' ? CHAT_MODEL_IDS.smart : null;
+    return value === 'default' ? DEFAULT_CHAT_MODEL_ID : null;
 }
 
 export function getChatModelOption(modelId: ChatModelId): ChatModelOption {

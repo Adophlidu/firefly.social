@@ -309,6 +309,8 @@ export async function getShare(shareId: string): Promise<ChatShare> {
 export interface SkillCommand {
     readonly name: string;
     readonly description: string;
+    /** Display name from the skill text's opening `# Heading`; absent without one. Plain text. */
+    readonly title?: string;
     /** What the skill expects after `/name`; absent when it has none. Plain text. */
     readonly argumentHint?: string;
 }
@@ -320,9 +322,10 @@ export async function listSkillCommands(): Promise<SkillCommand[]> {
     }>('/api/skills');
     return skills
         .filter((skill) => skill.status === 'active')
-        .map(({ name, description, argumentHint }) => ({
+        .map(({ name, description, title, argumentHint }) => ({
             name,
             description,
+            ...(title ? { title } : {}),
             ...(argumentHint ? { argumentHint } : {}),
         }));
 }

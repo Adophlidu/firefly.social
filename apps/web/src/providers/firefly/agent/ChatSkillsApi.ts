@@ -18,6 +18,8 @@ export interface ChatSkill {
     readonly applicationMode: ChatSkillApplicationMode;
     /** What the skill expects after `/name`; absent when it has none. Plain text. */
     readonly argumentHint?: string;
+    /** Display name from the skill text's opening `# Heading`; absent without one. Plain text. */
+    readonly title?: string;
     readonly updatedAt: string;
 }
 
@@ -48,6 +50,7 @@ export interface ChatSkillVersionSummary {
 interface ChatSkillVersion extends ChatSkillVersionSummary {
     readonly applicationMode: ChatSkillApplicationMode;
     readonly argumentHint?: string;
+    readonly title?: string;
     /** SKILL.md's body without frontmatter; only with `full`. */
     readonly instructions?: string;
     readonly files: ReadonlyArray<{ readonly path: string; readonly size: number }>;
@@ -59,10 +62,14 @@ export interface ChatSkillDetail {
     readonly version: ChatSkillVersion;
 }
 
+/**
+ * `instructions` is the SKILL.md text and may open with `description:` / `argument-hint:` frontmatter;
+ * `description` and `argumentHint` beside it win over that frontmatter. One of the two must give a description.
+ */
 export interface ChatSkillDraft {
     readonly name: string;
-    readonly description: string;
     readonly instructions: string;
+    readonly description?: string;
     readonly argumentHint?: string;
 }
 

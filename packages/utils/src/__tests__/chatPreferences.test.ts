@@ -84,7 +84,7 @@ describe('parseChatPreferences', () => {
     });
 
     it('rejects an unknown model tier', () => {
-        expect(parseChatPreferences(JSON.stringify({ defaultModel: 'gpt-6' })).defaultModel).toBe('smart');
+        expect(parseChatPreferences(JSON.stringify({ defaultModel: 'gpt-6' })).defaultModel).toBe('flash');
     });
 });
 

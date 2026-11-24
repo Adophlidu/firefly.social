@@ -81,7 +81,7 @@ export const CHAT_PREFERENCES_STORAGE_KEY = 'firefly-chat:preferences';
 export const CHAT_PREFERENCES_CHANGE_EVENT = 'firefly-chat-preferences';
 
 export const DEFAULT_CHAT_PREFERENCES: Readonly<ChatPreferences> = Object.freeze({
-    defaultModel: 'smart',
+    defaultModel: 'flash',
     showModelSelector: false,
     followupSuggestions: true,
     enterToSend: true,

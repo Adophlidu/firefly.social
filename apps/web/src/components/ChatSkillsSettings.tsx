@@ -17,7 +17,7 @@ import { memo, type ReactNode, useState } from 'react';
 
 import { ChatSkillDetail } from '#/components/ChatSkillDetail.js';
 import { ChatSkillsAgentInput } from '#/components/ChatSkillsAgentInput.js';
-import { isValidSkillName, skillInstallSource } from '#/helpers/chatSkills.js';
+import { isValidSkillName, skillFrontmatterDescription, skillInstallSource } from '#/helpers/chatSkills.js';
 import { invalidateChatSkills, useChatSkills } from '#/hooks/useChatSkills.js';
 import { type ChatSkill, createChatSkill } from '#/providers/firefly/agent/ChatSkillsApi.js';
 
@@ -55,8 +55,13 @@ const SkillForm = memo(function SkillForm({
     const trimmedName = name.trim();
     const command = `/${trimmedName || t`name`}`;
     const nameInvalid = trimmedName.length > 0 && !isValidSkillName(trimmedName);
+    // A pasted SKILL.md may carry its own `description:`; the field then only overrides it.
+    const frontmatterDescription = skillFrontmatterDescription(instructions);
     const canSave =
-        !busy && isValidSkillName(trimmedName) && description.trim().length > 0 && instructions.trim().length > 0;
+        !busy &&
+        isValidSkillName(trimmedName) &&
+        (description.trim().length > 0 || frontmatterDescription !== null) &&
+        instructions.trim().length > 0;
 
     const save = async () => {
         if (!canSave) return;
@@ -64,11 +69,12 @@ const SkillForm = memo(function SkillForm({
         setError(null);
 
         try {
+            const summary = description.trim();
             const hint = argumentHint.trim();
             const created = await createChatSkill({
                 name: trimmedName,
-                description: description.trim(),
                 instructions: instructions.trim(),
+                ...(summary ? { description: summary } : {}),
                 ...(hint ? { argumentHint: hint } : {}),
             });
             await invalidateChatSkills();
@@ -119,16 +125,30 @@ const SkillForm = memo(function SkillForm({
                 </Field>
                 <Field
                     label={<Trans>When to use it</Trans>}
-                    hint={<Trans>Firefly AI reads this to decide when the skill applies.</Trans>}
+                    hint={
+                        frontmatterDescription && !description.trim() ? (
+                            <Trans>Taken from the instructions' frontmatter. Type here to override it.</Trans>
+                        ) : (
+                            <Trans>Firefly AI reads this to decide when the skill applies.</Trans>
+                        )
+                    }
                 >
                     <input
                         value={description}
-                        placeholder={t`When I ask for a weekly report.`}
+                        placeholder={frontmatterDescription ?? t`When I ask for a weekly report.`}
                         onChange={(event) => setDescription(event.target.value)}
                         className={fieldClassName}
                     />
                 </Field>
-                <Field label={<Trans>Instructions</Trans>}>
+                <Field
+                    label={<Trans>Instructions</Trans>}
+                    hint={
+                        <Trans>
+                            You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the
+                            fields here, and a # heading becomes the skill's display name.
+                        </Trans>
+                    }
+                >
                     <textarea
                         value={instructions}
                         rows={10}
@@ -175,7 +195,10 @@ function SkillRow({ skill, onOpen }: { skill: ChatSkill; onOpen: () => void }) {
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex items-center gap-2">
-                        <span className="truncate text-medium font-medium text-main">{skill.name}</span>
+                        <span className="truncate text-medium font-medium text-main">{skill.title ?? skill.name}</span>
+                        {skill.title ? (
+                            <span className="shrink-0 font-mono text-xs text-second">/{skill.name}</span>
+                        ) : null}
                         {skill.status === 'draft' ? (
                             <Badge tone="warn">
                                 <Trans>Draft</Trans>
@@ -215,7 +238,11 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
     const all = skills.data?.skills ?? [];
     const keyword = query.trim().toLowerCase();
     const visible = all.filter(
-        ({ name, description }) => !keyword || name.includes(keyword) || description.toLowerCase().includes(keyword),
+        ({ name, title, description }) =>
+            !keyword ||
+            name.includes(keyword) ||
+            !!title?.toLowerCase().includes(keyword) ||
+            description.toLowerCase().includes(keyword),
     );
 
     return (

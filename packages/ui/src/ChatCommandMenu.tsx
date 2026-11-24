@@ -6,6 +6,8 @@ import { memo, type Ref } from 'react';
 export interface ChatCommand {
     name: string;
     description: string;
+    /** Display name in any language, shown after `/name`. Plain text. */
+    title?: string;
     /** What the command expects after `/name`, such as `[file] [pages]`. Plain text. */
     argumentHint?: string;
 }
@@ -48,6 +50,7 @@ export const ChatCommandMenu = memo(function ChatCommandMenu({
                         onClick={() => onSelect(command.name)}
                     >
                         <span className="text-main text-sm font-bold">/{command.name}</span>
+                        {command.title ? <span className="text-main text-sm">{command.title}</span> : null}
                         {command.argumentHint ? (
                             <span className="text-second font-mono text-xs">{command.argumentHint}</span>
                         ) : null}

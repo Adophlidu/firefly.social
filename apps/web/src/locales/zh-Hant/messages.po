@@ -989,6 +989,9 @@ msgstr "保證金使用率"
 msgid "Rewards"
 msgstr "獎勵"
 
+msgid "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
+msgstr "可以直接貼上整個 SKILL.md。其 frontmatter 中的 description 和 argument-hint 會填入這裡的欄位，# 標題會成為技能的顯示名稱。"
+
 msgid "Get Tweet"
 msgstr "取得推文"
 
@@ -1061,6 +1064,9 @@ msgstr "你已在候補名單中。"
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth 向您發送了 100 USDC 打賞"
+
+msgid "Taken from the instructions' frontmatter. Type here to override it."
+msgstr "取自指令的 frontmatter。在此輸入可覆寫。"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授權已被拒絕。"
@@ -4800,6 +4806,9 @@ msgstr "載入狀態失敗。"
 
 msgid "No GIFs found"
 msgstr "未找到 GIF"
+
+msgid "Uncensored"
+msgstr "無審查"
 
 msgid "Denied"
 msgstr "已拒絕"

@@ -996,6 +996,9 @@ msgstr "Uso de margen"
 msgid "Rewards"
 msgstr "Recompensas"
 
+msgid "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
+msgstr "Puedes pegar un SKILL.md completo. Su frontmatter description y argument-hint rellena los campos de aquí, y un encabezado # se convierte en el nombre visible de la skill."
+
 msgid "Get Tweet"
 msgstr "Obtener tweet"
 
@@ -1068,6 +1071,9 @@ msgstr "Ya estás en la lista de espera."
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth te dio 100 USDC"
+
+msgid "Taken from the instructions' frontmatter. Type here to override it."
+msgstr "Tomado del frontmatter de las instrucciones. Escribe aquí para reemplazarlo."
 
 msgid "{displayName} authorization declined."
 msgstr "Autorización de {displayName} rechazada."
@@ -4826,6 +4832,9 @@ msgstr "No se pudo cargar el estado."
 
 msgid "No GIFs found"
 msgstr "No se encontraron GIF"
+
+msgid "Uncensored"
+msgstr "Sin censura"
 
 msgid "Denied"
 msgstr "Denegado"

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isValidSkillName, skillInstallSource } from '#/helpers/chatSkills.js';
+import { isValidSkillName, skillFrontmatterDescription, skillInstallSource } from '#/helpers/chatSkills.js';
 
 describe('isValidSkillName', () => {
     it('accepts lowercase letters, digits and hyphens', () => {
@@ -32,5 +32,21 @@ describe('skillInstallSource', () => {
         expect(skillInstallSource({ source: { kind: 'user' } })).toBeNull();
         expect(skillInstallSource({ source: { kind: 'marketplace' } })).toBeNull();
         expect(skillInstallSource({})).toBeNull();
+    });
+});
+
+describe('skillFrontmatterDescription', () => {
+    it('reads the description of an opening frontmatter block', () => {
+        expect(skillFrontmatterDescription('---\ndescription: When I ask for a report.\n---\n# Report')).toBe(
+            'When I ask for a report.',
+        );
+        expect(skillFrontmatterDescription('---\nargument-hint: [days]\ndescription: "Quoted"\n---\n')).toBe('Quoted');
+    });
+
+    it('returns null without frontmatter, without a description or with an empty one', () => {
+        expect(skillFrontmatterDescription('# Report\ndescription: not frontmatter')).toBeNull();
+        expect(skillFrontmatterDescription('---\nargument-hint: [days]\n---\nbody')).toBeNull();
+        expect(skillFrontmatterDescription('---\ndescription:\n---\nbody')).toBeNull();
+        expect(skillFrontmatterDescription('---\ndescription: unclosed')).toBeNull();
     });
 });

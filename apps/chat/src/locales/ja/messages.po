@@ -442,6 +442,9 @@ msgstr "シークレット"
 msgid "Only people who follow you"
 msgstr "あなたをフォローしている人のみ"
 
+msgid "Fewer refusals, 5× credits"
+msgstr "拒否が少ない、5倍のクレジット"
+
 msgid "{platform} post"
 msgstr "{platform} の投稿"
 
@@ -1294,6 +1297,9 @@ msgstr "コンテキストを圧縮しました"
 msgid "No GIFs found"
 msgstr "GIF が見つかりません"
 
+msgid "Uncensored"
+msgstr "無検閲"
+
 msgid "Denied"
 msgstr "拒否されました"
 
@@ -1768,6 +1774,9 @@ msgstr "EVM RPC"
 msgid "Open Interest"
 msgstr "建玉"
 
+msgid "Answers with fewer refusals. Uses 5× credits and can't search the web yet."
+msgstr "拒否の少ない回答をします。クレジットを5倍消費し、まだウェブ検索はできません。"
+
 msgid "Look up a Farcaster user"
 msgstr "Farcaster ユーザーを調べる"
 
@@ -1863,6 +1872,9 @@ msgstr "折り返さない"
 
 msgid "Get today's crypto market brief"
 msgstr "今日の暗号資産マーケット概況"
+
+msgid "Auto"
+msgstr "自動"
 
 msgid "Checking {count} markets"
 msgstr "{count} 件のマーケットを確認中"
@@ -1960,8 +1972,14 @@ msgstr "このアカウントにはまだ Firefly AI の利用資格がありま
 msgid "Telegram"
 msgstr "Telegram"
 
+msgid "Model"
+msgstr "モデル"
+
 msgid "Could not open that file. Try again."
 msgstr "ファイルを開けませんでした。もう一度お試しください。"
+
+msgid "Firefly AI picks the model for each question and can search the web."
+msgstr "Firefly AI が質問ごとにモデルを選び、ウェブ検索もできます。"
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "今日 TVL が最も伸びたプロトコル。"

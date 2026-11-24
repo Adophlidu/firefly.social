@@ -165,8 +165,10 @@ export function ChatSession({
     const [isClearConfirmOpen, setIsClearConfirmOpen] = useState(false);
     const isTelegram = isTelegramSession(initialData?.session);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() => {
-        if (IS_PRODUCTION) return DEFAULT_CHAT_MODEL_ID;
-        const preferred = resolveChatModelIdForTier(readChatPreferences().defaultModel);
+        // Production has no default-model setting, so a thread starts on Flash until switched.
+        const preferred = IS_PRODUCTION
+            ? DEFAULT_CHAT_MODEL_ID
+            : resolveChatModelIdForTier(readChatPreferences().defaultModel);
         return sessionId ? getStoredModelId(sessionId, undefined, preferred) : preferred;
     });
     const textareaRef = useRef<HTMLTextAreaElement>(null);

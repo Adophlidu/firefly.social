@@ -23,3 +23,16 @@ export function skillInstallSource(skill: Pick<ChatSkill, 'source'>): string | n
     const source = skill.source;
     return source?.kind === 'link' && 'url' in source ? source.url : null;
 }
+
+/** The `description:` of a SKILL.md text's opening `---` frontmatter, or null. The agent parses it again. */
+export function skillFrontmatterDescription(text: string): string | null {
+    const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text.trimStart());
+    if (!match) return null;
+    const line = match[1].split(/\r?\n/).find((entry) => /^description\s*:/.test(entry));
+    const value = line
+        ?.replace(/^description\s*:/, '')
+        .trim()
+        .replace(/^(['"])(.*)\1$/, '$2')
+        .trim();
+    return value || null;
+}

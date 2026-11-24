@@ -353,12 +353,12 @@ describe('waitForSessionTitle', () => {
 });
 
 describe('listSkillCommands', () => {
-    it('keeps only live skills, with their argument hint when they have one', async () => {
+    it('keeps only live skills, with their title and argument hint when they have them', async () => {
         const body = JSON.stringify({
             ok: true,
             skills: [
                 { name: 'pdf', description: 'Work with PDFs', status: 'active', argumentHint: '[file] [pages]' },
-                { name: 'weekly-report', description: 'Weekly report', status: 'active' },
+                { name: 'weekly-report', description: 'Weekly report', status: 'active', title: '周报助手' },
                 { name: 'draft-only', description: 'Not live yet', status: 'draft' },
             ],
             installs: [],
@@ -370,7 +370,7 @@ describe('listSkillCommands', () => {
 
         await expect(listSkillCommands()).resolves.toEqual([
             { name: 'pdf', description: 'Work with PDFs', argumentHint: '[file] [pages]' },
-            { name: 'weekly-report', description: 'Weekly report' },
+            { name: 'weekly-report', description: 'Weekly report', title: '周报助手' },
         ]);
     });
 });

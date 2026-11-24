@@ -989,6 +989,9 @@ msgstr "증거금 사용률"
 msgid "Rewards"
 msgstr "보상"
 
+msgid "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
+msgstr "SKILL.md 전체를 붙여 넣을 수 있습니다. 프런트매터의 description과 argument-hint가 이곳 항목을 채우고, # 제목은 스킬의 표시 이름이 됩니다."
+
 msgid "Get Tweet"
 msgstr "트윗 가져오기"
 
@@ -1061,6 +1064,9 @@ msgstr "이미 대기자 명단에 등록되어 있습니다."
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth가 회원님에게 100 USDC를 팁으로 보냈습니다"
+
+msgid "Taken from the instructions' frontmatter. Type here to override it."
+msgstr "지침의 프런트매터에서 가져왔습니다. 여기에 입력하면 덮어씁니다."
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 인증이 거부되었습니다."
@@ -4800,6 +4806,9 @@ msgstr "상태를 불러오지 못했습니다."
 
 msgid "No GIFs found"
 msgstr "GIF를 찾을 수 없습니다"
+
+msgid "Uncensored"
+msgstr "무검열"
 
 msgid "Denied"
 msgstr "거부됨"

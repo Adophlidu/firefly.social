@@ -10,19 +10,24 @@ import {
 
 describe('models', () => {
     it('sends stable product tiers without provider identities', () => {
-        expect(CHAT_MODEL_IDS).toEqual({ smart: 'smart', balanced: 'balanced', flash: 'flash' });
-        expect(DEFAULT_CHAT_MODEL_ID).toBe('smart');
+        expect(CHAT_MODEL_IDS).toEqual({
+            smart: 'smart',
+            balanced: 'balanced',
+            flash: 'flash',
+            uncensored: 'uncensored',
+        });
+        expect(DEFAULT_CHAT_MODEL_ID).toBe('flash');
     });
 
-    it('accepts only the three tiers as current ids', () => {
-        for (const tier of ['smart', 'balanced', 'flash']) expect(isChatModelId(tier)).toBe(true);
+    it('accepts only the four tiers as current ids', () => {
+        for (const tier of ['smart', 'balanced', 'flash', 'uncensored']) expect(isChatModelId(tier)).toBe(true);
 
         expect(isChatModelId('unknown')).toBe(false);
         expect(isChatModelId('default')).toBe(false);
     });
 
-    it('uses Smart for default and rejects obsolete preferences', () => {
-        expect(parseChatModelId('default')).toBe('smart');
+    it('uses Flash for default and rejects obsolete preferences', () => {
+        expect(parseChatModelId('default')).toBe('flash');
         expect(parseChatModelId('balanced')).toBe('balanced');
         expect(parseChatModelId('retired-provider/model')).toBeNull();
     });

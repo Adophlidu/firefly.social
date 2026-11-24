@@ -989,6 +989,9 @@ msgstr "証拠金使用率"
 msgid "Rewards"
 msgstr "報酬"
 
+msgid "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
+msgstr "SKILL.md をそのまま貼り付けられます。フロントマターの description と argument-hint がここの項目に入り、# 見出しがスキルの表示名になります。"
+
 msgid "Get Tweet"
 msgstr "ツイートを取得"
 
@@ -1061,6 +1064,9 @@ msgstr "すでにウェイトリストに登録されています。"
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth があなたに 100 USDC のチップを送りました"
+
+msgid "Taken from the instructions' frontmatter. Type here to override it."
+msgstr "指示のフロントマターから取得しました。ここに入力すると上書きされます。"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} の認証が拒否されました。"
@@ -4800,6 +4806,9 @@ msgstr "ステータスを読み込めませんでした。"
 
 msgid "No GIFs found"
 msgstr "GIF が見つかりません"
+
+msgid "Uncensored"
+msgstr "無検閲"
 
 msgid "Denied"
 msgstr "拒否されました"

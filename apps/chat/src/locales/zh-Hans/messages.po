@@ -442,6 +442,9 @@ msgstr "无痕模式"
 msgid "Only people who follow you"
 msgstr "仅限关注您的人"
 
+msgid "Fewer refusals, 5× credits"
+msgstr "更少拒答，5 倍额度"
+
 msgid "{platform} post"
 msgstr "{platform} 帖子"
 
@@ -1294,6 +1297,9 @@ msgstr "上下文已压缩"
 msgid "No GIFs found"
 msgstr "未找到 GIF"
 
+msgid "Uncensored"
+msgstr "无审查"
+
 msgid "Denied"
 msgstr "已拒绝"
 
@@ -1768,6 +1774,9 @@ msgstr "EVM RPC"
 msgid "Open Interest"
 msgstr "未平仓权益"
 
+msgid "Answers with fewer refusals. Uses 5× credits and can't search the web yet."
+msgstr "回答时更少拒答。消耗 5 倍额度，暂不支持联网搜索。"
+
 msgid "Look up a Farcaster user"
 msgstr "查一位 Farcaster 用户"
 
@@ -1863,6 +1872,9 @@ msgstr "不换行"
 
 msgid "Get today's crypto market brief"
 msgstr "获取今日加密市场简报"
+
+msgid "Auto"
+msgstr "自动"
 
 msgid "Checking {count} markets"
 msgstr "正在查看 {count} 个市场"
@@ -1960,8 +1972,14 @@ msgstr "当前账号暂无 AI 使用资格，请联系管理员申请加入白�
 msgid "Telegram"
 msgstr "Telegram"
 
+msgid "Model"
+msgstr "模型"
+
 msgid "Could not open that file. Try again."
 msgstr "无法打开该文件，请重试。"
+
+msgid "Firefly AI picks the model for each question and can search the web."
+msgstr "Firefly AI 为每个问题自动选择模型，并可联网搜索。"
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "今天 TVL 涨幅最大的协议。"

@@ -995,6 +995,9 @@ msgstr "Margin usage"
 msgid "Rewards"
 msgstr "Rewards"
 
+msgid "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
+msgstr "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
+
 msgid "Get Tweet"
 msgstr "Get Tweet"
 
@@ -1067,6 +1070,9 @@ msgstr "You are on the waitlist."
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth tipped you 100 USDC"
+
+msgid "Taken from the instructions' frontmatter. Type here to override it."
+msgstr "Taken from the instructions' frontmatter. Type here to override it."
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} authorization declined."
@@ -4825,6 +4831,9 @@ msgstr "Failed to load status."
 
 msgid "No GIFs found"
 msgstr "No GIFs found"
+
+msgid "Uncensored"
+msgstr "Uncensored"
 
 msgid "Denied"
 msgstr "Denied"

@@ -9,6 +9,7 @@ import { useLingui } from '@lingui/react/macro';
 import { memo, type RefObject } from 'react';
 
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
+import { ChatModelSwitch } from '#/components/ChatModelSwitch.js';
 import type { useComposerState } from '#/hooks/useComposerState.js';
 import { hasUnfinishedChatAttachment, MAX_CHAT_ATTACHMENTS } from '#/lib/chatAttachments.js';
 import { type ChatModelId, getChatModelOption, getChatModelOptions, parseChatModelId } from '#/lib/models.js';
@@ -34,7 +35,7 @@ interface ChatComposerProps {
     onSelectModel: (modelId: ChatModelId) => void;
 }
 
-/** The chat's `ChatInput`, wired to the composer state and the model selector. */
+/** The chat's `ChatInput`, wired to the composer state, with the model switch under it. */
 export const ChatComposer = memo(function ChatComposer({
     textareaRef,
     composer,
@@ -74,38 +75,47 @@ export const ChatComposer = memo(function ChatComposer({
             : undefined;
 
     return (
-        <ChatInput
-            className="max-w-2xl"
-            textareaRef={textareaRef}
-            autoFocus
-            filled={hasMessages}
-            dashed={isIncognito}
-            placeholder={hasMessages && !quote ? t`Ask anything, or type / for commands` : undefined}
-            value={value}
-            onChange={composer.setValue}
-            disabled={disabled}
-            attachments={composer.composerAttachments}
-            onRemoveAttachment={composer.removeAttachment}
-            onRetryAttachment={composer.retryAttachment}
-            onAddFiles={composer.addFiles}
-            attachDisabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
-            isBusy={isBusy}
-            sendDisabled={isSendLocked || hasUnfinishedChatAttachment(attachments)}
-            onSend={onSend}
-            sendShortcut={enterToSend ? 'enter' : 'mod-enter'}
-            onStop={onStop}
-            commands={commands}
-            onSelectCommand={onSelectCommand}
-            modelSelector={modelSelector}
-            contextCard={
-                contextCard ? (
-                    <ClientToolCard name={contextCard.name} payload={contextCard.payload} compact />
-                ) : undefined
-            }
-            onRemoveContextCard={() => composer.setContextCard(null)}
-            quote={quote}
-            onRemoveQuote={() => composer.setQuote(null)}
-            history={inputHistory}
-        />
+        <div className="flex w-full max-w-2xl flex-col gap-1">
+            <ChatInput
+                textareaRef={textareaRef}
+                autoFocus
+                filled={hasMessages}
+                dashed={isIncognito}
+                placeholder={hasMessages && !quote ? t`Ask anything, or type / for commands` : undefined}
+                value={value}
+                onChange={composer.setValue}
+                disabled={disabled}
+                attachments={composer.composerAttachments}
+                onRemoveAttachment={composer.removeAttachment}
+                onRetryAttachment={composer.retryAttachment}
+                onAddFiles={composer.addFiles}
+                attachDisabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
+                isBusy={isBusy}
+                sendDisabled={isSendLocked || hasUnfinishedChatAttachment(attachments)}
+                onSend={onSend}
+                sendShortcut={enterToSend ? 'enter' : 'mod-enter'}
+                onStop={onStop}
+                commands={commands}
+                onSelectCommand={onSelectCommand}
+                modelSelector={modelSelector}
+                contextCard={
+                    contextCard ? (
+                        <ClientToolCard name={contextCard.name} payload={contextCard.payload} compact />
+                    ) : undefined
+                }
+                onRemoveContextCard={() => composer.setContextCard(null)}
+                quote={quote}
+                onRemoveQuote={() => composer.setQuote(null)}
+                history={inputHistory}
+            />
+            {modelSelector ? null : (
+                <ChatModelSwitch
+                    className="self-end"
+                    selectedModelId={selectedModelId}
+                    onSelectModel={onSelectModel}
+                    placement={hasMessages ? 'top' : 'bottom'}
+                />
+            )}
+        </div>
     );
 });

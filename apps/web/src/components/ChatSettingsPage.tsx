@@ -308,6 +308,8 @@ function ChatModelName({ modelId }: { modelId: string | null }) {
             return <Trans>Balanced</Trans>;
         case ChatModelFamily.Flash:
             return <Trans>Flash</Trans>;
+        case ChatModelFamily.Uncensored:
+            return <Trans>Uncensored</Trans>;
         default:
             return <Trans>Smart</Trans>;
     }

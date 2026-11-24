@@ -69,11 +69,14 @@ export const ChatSkillDetail = memo(function ChatSkillDetail({ name, onBack }: {
     const [selected, setSelected] = useState<number | undefined>(undefined);
     const detail = useChatSkill(name, selected);
     const { busy, error, run } = useSkillMutation();
+    // The heading of the version on screen, which may not be the live one.
+    const title = detail.data?.version.title;
 
     const header = (
         <div className="-ml-2 flex items-center gap-1">
             <IconButton icon={ArrowLeftIcon} label={t`Back`} onClick={onBack} />
-            <h3 className="min-w-0 truncate text-base font-bold text-main">{name}</h3>
+            <h3 className="min-w-0 truncate text-base font-bold text-main">{title ?? name}</h3>
+            {title ? <span className="shrink-0 font-mono text-xs text-second">/{name}</span> : null}
             {detail.data?.skill.status === 'draft' ? (
                 <Badge tone="warn">
                     <Trans>Draft</Trans>

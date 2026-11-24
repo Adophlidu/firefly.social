@@ -446,6 +446,9 @@ msgstr "Incognito"
 msgid "Only people who follow you"
 msgstr "Only people who follow you"
 
+msgid "Fewer refusals, 5× credits"
+msgstr "Fewer refusals, 5× credits"
+
 msgid "{platform} post"
 msgstr "{platform} post"
 
@@ -1304,6 +1307,9 @@ msgstr "Context compacted"
 msgid "No GIFs found"
 msgstr "No GIFs found"
 
+msgid "Uncensored"
+msgstr "Uncensored"
+
 msgid "Denied"
 msgstr "Denied"
 
@@ -1783,6 +1789,9 @@ msgstr "EVM RPC"
 msgid "Open Interest"
 msgstr "Open Interest"
 
+msgid "Answers with fewer refusals. Uses 5× credits and can't search the web yet."
+msgstr "Answers with fewer refusals. Uses 5× credits and can't search the web yet."
+
 msgid "Look up a Farcaster user"
 msgstr "Look up a Farcaster user"
 
@@ -1878,6 +1887,9 @@ msgstr "Unwrap"
 
 msgid "Get today's crypto market brief"
 msgstr "Get today's crypto market brief"
+
+msgid "Auto"
+msgstr "Auto"
 
 msgid "Checking {count} markets"
 msgstr "Checking {count} markets"
@@ -1975,8 +1987,14 @@ msgstr "This account isn't eligible for Firefly AI yet. Contact an admin to join
 msgid "Telegram"
 msgstr "Telegram"
 
+msgid "Model"
+msgstr "Model"
+
 msgid "Could not open that file. Try again."
 msgstr "Could not open that file. Try again."
+
+msgid "Firefly AI picks the model for each question and can search the web."
+msgstr "Firefly AI picks the model for each question and can search the web."
 
 msgid "Protocols whose TVL climbed the most today."
 msgstr "Protocols whose TVL climbed the most today."

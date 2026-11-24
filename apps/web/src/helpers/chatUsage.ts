@@ -4,12 +4,14 @@ export enum ChatModelFamily {
     Smart = 'smart',
     Balanced = 'balanced',
     Flash = 'flash',
+    Uncensored = 'uncensored',
 }
 
 /** The Agent returns stable tiers; unrecognized historical rows use Smart. */
 export function resolveChatModelFamily(modelId: string | null): ChatModelFamily {
     if (modelId === ChatModelFamily.Balanced) return ChatModelFamily.Balanced;
     if (modelId === ChatModelFamily.Flash) return ChatModelFamily.Flash;
+    if (modelId === ChatModelFamily.Uncensored) return ChatModelFamily.Uncensored;
     return ChatModelFamily.Smart;
 }
 
