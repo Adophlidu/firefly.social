@@ -1,10 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 
-import { GTA6_EVENT_PATHNAME } from '#/constants/gta6Event.js';
 import type { ActivityPeriod } from '#/helpers/resolveActivityPeriod.js';
-
-export { GTA6_EVENT_PATHNAME };
 
 /** Name of the backend activity that carries the page's title, description and OG image. */
 export const GTA6_EVENT_NAME = 'gta6';

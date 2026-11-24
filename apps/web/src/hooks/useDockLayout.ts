@@ -17,22 +17,28 @@ function subscribeToResize(onChange: () => void) {
     return () => window.removeEventListener('resize', onChange);
 }
 
-/** Viewport width the dock lays out against; 0 (a single column) on the server. */
+function readViewportWidth() {
+    return document.documentElement.clientWidth;
+}
+
+/**
+ * Viewport width the dock lays out against; 0 (a single column) on the server. The root's client
+ * width, not `innerWidth`: it leaves out the scrollbar, like the dock's fixed `w-full` container.
+ */
 function useViewportWidth() {
-    return useSyncExternalStore(
-        subscribeToResize,
-        () => window.innerWidth,
-        () => 0,
-    );
+    return useSyncExternalStore(subscribeToResize, readViewportWidth, () => 0);
 }
 
 /**
  * Placement of one dock companion, derived from the dock store, the wallet drawer's presence and
  * the viewport: a panel column, a launcher in the stack, or hidden (also for a closed companion).
+ * It re-renders on every resize, so call it only while the companion is open.
+ *
+ * `isWalletMountable`: whether the layout mounts the wallet on this page (`canMountFireflyWallet`).
  */
-export function useDockPlacement(id: DockCompanionId): DockPlacement {
+export function useDockPlacement(id: DockCompanionId, isWalletMountable: boolean): DockPlacement {
     const viewportWidth = useViewportWidth();
-    const wallet = useWalletDockPresence();
+    const wallet = useWalletDockPresence(isWalletMountable);
     const companions = useDockStore.use.companions();
     const order = useDockStore.use.order();
 

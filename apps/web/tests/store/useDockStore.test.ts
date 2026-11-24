@@ -5,7 +5,7 @@ import { useDockStore } from '#/store/useDockStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
 function setViewportWidth(width: number) {
-    Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
+    Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: width });
 }
 
 const { open, minimize, restore, close } = useDockStore.getState();
@@ -119,6 +119,17 @@ describe('useDockStore', () => {
         minimize('dm');
         useGlobalState.getState().updateFireflyWalletIsOpen(true);
         restore('dm');
+        expect(useGlobalState.getState().fireflyWalletIsOpen).toBe(false);
+    });
+
+    // A 15px scrollbar takes 814px down to one column; the fixed `w-full` dock excludes it too.
+    test('counts columns without the scrollbar', () => {
+        Object.defineProperty(window, 'innerWidth', { configurable: true, value: 814 });
+        setViewportWidth(799);
+        useGlobalState.getState().updateFireflyWalletIsOpen(true);
+
+        open('dm');
+
         expect(useGlobalState.getState().fireflyWalletIsOpen).toBe(false);
     });
 });

@@ -26,31 +26,40 @@ interface WalletPresence {
 // The host is memoized and takes no props, so a re-render can only come from inside it — which is
 // how the real thing behaves too. Every ambient input below is state-backed for that reason, and
 // the setters let a test change one and let the host react.
-const { globalState, invalidateDmCounters, pathnameState, panelProps, panelSpy, viewportState, walletState } =
-    vi.hoisted(() => {
-        const panelProps: { current: PanelProps | undefined } = { current: undefined };
-        const walletState = {
-            current: { isPresent: true, isOpen: false, closedAffordance: 'peek' } as WalletPresence,
-            set: (_value: WalletPresence) => {},
-        };
-        return {
-            panelProps,
-            panelSpy: vi.fn((props: PanelProps) => {
-                panelProps.current = props;
-                return null;
-            }),
-            invalidateDmCounters: vi.fn(),
-            pathnameState: { set: (_value: string) => {}, initial: '/profile/lens/alice' },
-            viewportState: { set: (_value: boolean) => {} },
-            walletState,
-            globalState: {
-                updateDirectMessagePanelIsOpen: vi.fn(),
-                updateFireflyWalletIsOpen: vi.fn((isOpen: boolean) =>
-                    walletState.set({ ...walletState.current, isOpen }),
-                ),
-            },
-        };
-    });
+const {
+    canHostState,
+    dockPresenceSpy,
+    globalState,
+    invalidateDmCounters,
+    pathnameState,
+    panelProps,
+    panelSpy,
+    viewportState,
+    walletState,
+} = vi.hoisted(() => {
+    const panelProps: { current: PanelProps | undefined } = { current: undefined };
+    const walletState = {
+        current: { isPresent: true, isOpen: false, closedAffordance: 'peek' } as WalletPresence,
+        set: (_value: WalletPresence) => {},
+    };
+    return {
+        canHostState: { current: true },
+        dockPresenceSpy: vi.fn(),
+        panelProps,
+        panelSpy: vi.fn((props: PanelProps) => {
+            panelProps.current = props;
+            return null;
+        }),
+        invalidateDmCounters: vi.fn(),
+        pathnameState: { set: (_value: string) => {}, initial: '/profile/lens/alice' },
+        viewportState: { set: (_value: boolean) => {} },
+        walletState,
+        globalState: {
+            updateDirectMessagePanelIsOpen: vi.fn(),
+            updateFireflyWalletIsOpen: vi.fn((isOpen: boolean) => walletState.set({ ...walletState.current, isOpen })),
+        },
+    };
+});
 
 vi.mock('#/esm/dynamic.js', () => ({
     dynamic: () => (props: PanelProps) => {
@@ -66,8 +75,13 @@ vi.mock('next/navigation.js', async () => {
             pathnameState.set = setValue;
             return value;
         },
+        useSelectedLayoutSegments: () => ['(normal)'],
     };
 });
+vi.mock('#/helpers/canHostFloatingWindow.js', () => ({
+    FLOATING_WINDOW_MEDIA_QUERY: '(min-width: 619px)',
+    canHostFloatingWindow: () => canHostState.current,
+}));
 vi.mock('@dimensiondev/hooks/useMediaQuery', async () => {
     const { useState } = await import('react');
     return {
@@ -84,6 +98,7 @@ vi.mock('#/store/useGlobalStore.js', () => ({
         getState: () => ({
             fireflyWalletIsOpen: walletState.current.isOpen,
             updateFireflyWalletIsOpen: globalState.updateFireflyWalletIsOpen,
+            updateDirectMessagePanelIsOpen: globalState.updateDirectMessagePanelIsOpen,
         }),
     }),
 }));
@@ -92,6 +107,7 @@ vi.mock('#/hooks/useWalletDockPresence.js', async () => {
     const { useState } = await import('react');
     return {
         useWalletDockPresence: () => {
+            dockPresenceSpy();
             const [value, setValue] = useState(walletState.current);
             walletState.set = (next) => {
                 walletState.current = next;
@@ -108,10 +124,10 @@ import { useDockStore } from '#/store/useDockStore.js';
 const alice: DirectMessagePanelTarget = { targetUserId: '0xa11ce', name: 'Alice', handle: 'alice' };
 const bob: DirectMessagePanelTarget = { targetUserId: '0xb0b', name: 'Bob', handle: 'bob' };
 
-/** jsdom has no layout; the dock reads its column count from `innerWidth`. */
+/** jsdom has no layout; the dock reads its column count from the root's `clientWidth`. */
 function setViewportWidth(width: number) {
     act(() => {
-        Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
+        Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: width });
         window.dispatchEvent(new Event('resize'));
     });
 }
@@ -135,6 +151,7 @@ afterEach(() => {
     vi.clearAllMocks();
     panelProps.current = undefined;
     pathnameState.initial = '/profile/lens/alice';
+    canHostState.current = true;
     walletState.current = { isPresent: true, isOpen: false, closedAffordance: 'peek' };
     useDockStore.setState({ companions: { dm: 'closed', chat: 'closed' }, order: [] });
     setViewportWidth(1280);
@@ -225,6 +242,44 @@ describe('DirectMessagePanelHost', () => {
         act(() => pathnameState.set('/messages-archive'));
 
         expect(isPanelMounted()).toBe(true);
+    });
+
+    test('reads no dock placement, and ignores resizes, until a window is requested', () => {
+        renderHost();
+        setViewportWidth(1024);
+
+        expect(dockPresenceSpy).not.toHaveBeenCalled();
+
+        openPanel();
+        expect(dockPresenceSpy).toHaveBeenCalled();
+
+        act(() => panelProps.current?.onClose());
+        dockPresenceSpy.mockClear();
+        setViewportWidth(1280);
+        expect(dockPresenceSpy).not.toHaveBeenCalled();
+    });
+
+    test('hands the panel stable callbacks', () => {
+        renderHost();
+        openPanel();
+        const first = panelProps.current;
+
+        act(() => panelProps.current?.onMinimize());
+
+        expect(panelProps.current?.onMinimize).toBe(first?.onMinimize);
+        expect(panelProps.current?.onRestore).toBe(first?.onRestore);
+        expect(panelProps.current?.onClose).toBe(first?.onClose);
+    });
+
+    test('closes the window on a page that cannot host it after a route change', () => {
+        renderHost();
+        openPanel();
+
+        canHostState.current = false;
+        act(() => pathnameState.set('/signup'));
+
+        expect(useDockStore.getState().companions.dm).toBe('closed');
+        expect(isPanelMounted()).toBe(false);
     });
 
     test('closes the window when the viewport drops below the panel breakpoint', () => {

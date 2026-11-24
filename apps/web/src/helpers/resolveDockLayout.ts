@@ -6,7 +6,9 @@
 const DOCK_PANEL_WIDTH = 385;
 const DOCK_PANEL_GAP = 12;
 const DOCK_CONTAINER_MAX_WIDTH = 1265;
+
 export const DOCK_LG_BREAKPOINT = 1280;
+
 const DOCK_SMALL_INSET = 16;
 /** Launchers copy the wallet's floating button: 48px, 16px off the bottom edge, 12px apart. */
 const DOCK_LAUNCHER_SIZE = 48;

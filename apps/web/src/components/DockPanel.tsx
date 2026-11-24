@@ -6,7 +6,7 @@ import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
-import { memo, type ReactNode } from 'react';
+import { memo, type ReactNode, useEffect, useRef } from 'react';
 
 import { type DockPlacement, resolveDockColumnOffset } from '#/helpers/resolveDockLayout.js';
 
@@ -59,15 +59,40 @@ export const DockPanel = memo(function DockPanel({
     children,
 }: DockPanelProps) {
     const column = placement.type === 'panel' ? placement.column : 0;
+    const sectionRef = useRef<HTMLElement>(null);
+    const launcherRef = useRef<HTMLButtonElement>(null);
+    // Minimize hides the section holding the focused button, and restoring unmounts the focused
+    // launcher; either would drop keyboard focus to <body>. Hand it to what takes their place.
+    const focusTargetRef = useRef<'launcher' | 'panel' | null>(null);
+
+    useEffect(() => {
+        const target = focusTargetRef.current;
+        if (!target) return;
+        focusTargetRef.current = null;
+        if (target === 'launcher' && placement.type === 'launcher') launcherRef.current?.focus();
+        if (target === 'panel' && placement.type === 'panel') sectionRef.current?.focus();
+    }, [placement.type]);
+
+    const handleMinimize = () => {
+        focusTargetRef.current = 'launcher';
+        onMinimize();
+    };
+    const handleRestore = () => {
+        focusTargetRef.current = 'panel';
+        onRestore();
+    };
 
     return (
         // --dock-inset mirrors the wallet drawer's `right-4 lg:right-0`.
         <div className="pointer-events-none fixed bottom-0 left-1/2 z-[39] h-0 w-full max-w-[1265px] -translate-x-1/2 [--dock-inset:16px] max-md:hidden lg:[--dock-inset:0px]">
             <section
+                ref={sectionRef}
                 aria-label={label}
+                // Focus target on restore; not in the tab order itself.
+                tabIndex={-1}
                 style={{ right: `calc(var(--dock-inset) + ${resolveDockColumnOffset(column)}px)` }}
                 className={cn(
-                    'pointer-events-auto absolute bottom-0 flex h-[min(600px,calc(100dvh-32px))] w-[385px] origin-bottom-right flex-col overflow-hidden rounded-xl border border-line bg-lightBottom text-main shadow-lg transition-[right] duration-300 dark:bg-darkBottom',
+                    'pointer-events-auto absolute bottom-0 flex h-[min(600px,calc(100dvh-32px))] w-[385px] origin-bottom-right flex-col overflow-hidden rounded-xl border border-line bg-lightBottom text-main shadow-lg outline-none transition-[right] duration-300 dark:bg-darkBottom',
                     { hidden: placement.type !== 'panel' },
                 )}
             >
@@ -85,7 +110,7 @@ export const DockPanel = memo(function DockPanel({
                             size="md"
                             shape="circle"
                             className={TITLE_BUTTON_CLASS}
-                            onClick={onMinimize}
+                            onClick={handleMinimize}
                         />
                         <IconButton
                             icon={CloseIcon}
@@ -112,10 +137,11 @@ export const DockPanel = memo(function DockPanel({
                 >
                     <Tooltip content={label} placement="left">
                         <button
+                            ref={launcherRef}
                             type="button"
                             aria-label={label}
                             className="flex size-12 items-center justify-center overflow-hidden rounded-2xl bg-lightBg text-main shadow-lg"
-                            onClick={onRestore}
+                            onClick={handleRestore}
                         >
                             {launcherContent}
                         </button>

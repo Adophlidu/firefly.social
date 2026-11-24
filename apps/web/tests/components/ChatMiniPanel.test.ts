@@ -1,7 +1,7 @@
 /// @vitest-environment jsdom
 
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
+import { createElement, type ReactNode, useState } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
@@ -41,8 +41,10 @@ const tool = { name: '@firefly/social-post', payload: { id: '1' } };
 
 interface PanelOverrides {
     placement?: DockPlacement;
+    onMinimize?: () => void;
     onRestore?: () => void;
     onClose?: () => void;
+    onOpenFullChat?: () => void;
 }
 
 function panel(overrides: PanelOverrides = {}) {
@@ -51,8 +53,13 @@ function panel(overrides: PanelOverrides = {}) {
         onMinimize: vi.fn(),
         onRestore: vi.fn(),
         onClose: vi.fn(),
+        onOpenFullChat: vi.fn(),
         ...overrides,
     });
+}
+
+function isFocusComposer(call: unknown[]) {
+    return (call[0] as { type?: string } | undefined)?.type === 'focus-composer';
 }
 
 function frame() {
@@ -143,9 +150,10 @@ describe('ChatMiniPanel', () => {
         expect(frame()).toBe(first);
     });
 
-    test('opens the full chat on the thread the frame reported, then closes', () => {
+    test('opens the full chat on the thread the frame reported, then hands over to it', () => {
         const onClose = vi.fn();
-        render(panel({ onClose }));
+        const onOpenFullChat = vi.fn();
+        render(panel({ onClose, onOpenFullChat }));
 
         post({ type: 'session', sessionId: 'thread/1' });
         expect(invalidateChatSessions).toHaveBeenCalledOnce();
@@ -153,7 +161,20 @@ describe('ChatMiniPanel', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Open full chat' }));
 
         expect(push).toHaveBeenCalledWith('/chat/thread%2F1');
-        expect(onClose).toHaveBeenCalledOnce();
+        expect(onOpenFullChat).toHaveBeenCalledOnce();
+        // Not a plain close: the full chat is the one to take a pending handoff.
+        expect(onClose).not.toHaveBeenCalled();
+    });
+
+    test('disables Open full chat while a first turn streams without a thread id', () => {
+        render(panel());
+        const button = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Open full chat' });
+
+        post({ type: 'streaming', sessionId: '', streaming: true });
+        expect(button().disabled).toBe(true);
+
+        post({ type: 'session', sessionId: 'thread-1' });
+        expect(button().disabled).toBe(false);
     });
 
     test('forgets the thread on new-chat and on the New chat button', () => {
@@ -196,14 +217,14 @@ describe('ChatMiniPanel', () => {
     test.each(['open-media-viewer', 'open-file-preview', 'open-artifacts', 'open-artifact-picker', 'open-history'])(
         'expands %s into the full chat at the same thread',
         (type) => {
-            const onClose = vi.fn();
-            render(panel({ onClose }));
+            const onOpenFullChat = vi.fn();
+            render(panel({ onOpenFullChat }));
             post({ type: 'session', sessionId: 'thread-1' });
 
             post({ type, url: 'https://example.com' });
 
             expect(push).toHaveBeenCalledWith('/chat/thread-1');
-            expect(onClose).toHaveBeenCalledOnce();
+            expect(onOpenFullChat).toHaveBeenCalledOnce();
         },
     );
 
@@ -211,7 +232,14 @@ describe('ChatMiniPanel', () => {
         const onClose = vi.fn();
         render(panel({ onClose }));
 
-        for (const type of ['fullscreen', 'incognito', 'session-action', 'sync-media-viewer-entries']) {
+        for (const type of [
+            'fullscreen',
+            'incognito',
+            'session-action',
+            'sync-media-viewer-entries',
+            'refresh-media-viewer',
+            'close-media-viewer',
+        ]) {
             post({ type, enabled: true });
         }
 
@@ -248,6 +276,26 @@ describe('ChatMiniPanel', () => {
         );
     });
 
+    test('takes a streaming false with no turn before it for no finished turn', () => {
+        render(panel({ placement: launcher }));
+        const postMessage = spyOnFramePostMessage();
+
+        post({ type: 'streaming', sessionId: '', streaming: false });
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
+
+        expect(refreshAiQuota).not.toHaveBeenCalled();
+        expect(postMessage).not.toHaveBeenCalledWith(
+            { source: 'firefly-web', type: 'ai-quota-invalidate' },
+            window.location.origin,
+        );
+
+        // A real turn still ends once.
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
+        expect(refreshAiQuota).toHaveBeenCalledOnce();
+    });
+
     test('restores from the launcher button, named after the app', () => {
         const onRestore = vi.fn();
         render(panel({ placement: launcher, onRestore }));
@@ -276,16 +324,63 @@ describe('ChatMiniPanel', () => {
         expect(invalidateBookmarkedChatSessions).toHaveBeenCalledTimes(2);
     });
 
-    test('focuses the composer when restored', () => {
-        const { rerender } = render(panel({ placement: launcher }));
+    test('focuses the composer once the frame loads after an open', () => {
+        render(panel());
         const postMessage = spyOnFramePostMessage();
 
-        rerender(panel());
+        fireEvent.load(frame());
 
         expect(postMessage).toHaveBeenCalledWith(
             { source: 'firefly-web', type: 'focus-composer' },
             window.location.origin,
         );
+        expect(document.activeElement).toBe(frame());
+    });
+
+    test('focuses the composer when the user restores it from the launcher', () => {
+        // Like the host: the launcher's restore re-renders the window as a panel in the same update.
+        function Host() {
+            const [placement, setPlacement] = useState<DockPlacement>(launcher);
+            return panel({ placement, onRestore: () => setPlacement(visible) });
+        }
+        render(createElement(Host));
+        fireEvent.load(frame());
+        const postMessage = spyOnFramePostMessage();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Firefly AI' }));
+
+        expect(postMessage).toHaveBeenCalledWith(
+            { source: 'firefly-web', type: 'focus-composer' },
+            window.location.origin,
+        );
+    });
+
+    test('leaves focus alone when only the layout shows the window again', () => {
+        const input = document.createElement('input');
+        document.body.append(input);
+        const { rerender } = render(panel());
+        fireEvent.load(frame());
+        // E.g. the wallet opened over it on a single-column viewport, and closed again.
+        rerender(panel({ placement: { type: 'hidden' } }));
+        input.focus();
+        const postMessage = spyOnFramePostMessage();
+
+        rerender(panel());
+
+        expect(postMessage.mock.calls.some(isFocusComposer)).toBe(false);
+        expect(document.activeElement).toBe(input);
+        input.remove();
+    });
+
+    test('does not focus a frame that finishes loading while the window is out of sight', () => {
+        const { rerender } = render(panel());
+        rerender(panel({ placement: launcher }));
+        const postMessage = spyOnFramePostMessage();
+
+        fireEvent.load(frame());
+        rerender(panel());
+
+        expect(postMessage.mock.calls.some(isFocusComposer)).toBe(false);
     });
 
     test('keeps the frame mounted as a launcher or hidden', () => {

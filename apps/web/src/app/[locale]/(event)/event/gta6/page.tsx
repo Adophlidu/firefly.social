@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { cacheLife } from 'next/cache.js';
 
-import { GTA6_EVENT_FALLBACK_PERIOD, GTA6_EVENT_NAME, GTA6_EVENT_PATHNAME } from '#/components/Gta6Event/constants.js';
+import { GTA6_EVENT_FALLBACK_PERIOD, GTA6_EVENT_NAME } from '#/components/Gta6Event/constants.js';
 import { Gta6EventModal } from '#/components/Gta6Event/Gta6EventModal.js';
+import { GTA6_EVENT_PATHNAME } from '#/constants/gta6Event.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { resolveActivityPeriod } from '#/helpers/resolveActivityPeriod.js';
 import { createEventMetadataFromActivity } from '#/providers/firefly/metadata/createEventMetadataFromActivity.js';

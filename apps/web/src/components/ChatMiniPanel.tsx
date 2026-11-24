@@ -46,7 +46,10 @@ interface ChatMiniPanelProps {
     onMinimize: () => void;
     /** The launcher was clicked. */
     onRestore: () => void;
+    /** Close button: the window goes away and nothing takes its place. */
     onClose: () => void;
+    /** The window navigated to the full chat, which takes over; called right after the navigation starts. */
+    onOpenFullChat: () => void;
 }
 
 /**
@@ -73,13 +76,14 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
     onMinimize,
     onRestore,
     onClose,
+    onOpenFullChat,
 }: ChatMiniPanelProps) {
     const router = useRouter();
     // The message listener below subscribes once; it reads the latest props through refs.
     const routerRef = useRef(router);
     routerRef.current = router;
-    const onCloseRef = useRef(onClose);
-    onCloseRef.current = onClose;
+    const onOpenFullChatRef = useRef(onOpenFullChat);
+    onOpenFullChatRef.current = onOpenFullChat;
 
     const iframeRef = useRef<HTMLIFrameElement>(null);
     const bridgeFrameRef = useBridgeFrameRef('chat', iframeRef);
@@ -90,8 +94,14 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
     const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null);
     // The frame that already sent its one-time `compose-ready`; a later handoff needs a fresh one.
     const composeReadyIframeKeyRef = useRef<string | null>(null);
-    const sessionIdRef = useRef<string | null>(null);
+    // State for the title bar, mirrored into a ref for the once-subscribed listener.
+    const [sessionId, setSessionId] = useState<string | null>(null);
+    const sessionIdRef = useRef(sessionId);
+    sessionIdRef.current = sessionId;
     const [isStreaming, setIsStreaming] = useState(false);
+    // The frame reports streaming transitions; a `false` with no `true` before it is no finished turn.
+    const isStreamingRef = useRef(isStreaming);
+    isStreamingRef.current = isStreaming;
     // Kept through the drawer's exit transition so the list doesn't empty mid-slide.
     const [sourcesDrawer, setSourcesDrawer] = useState<{ open: boolean; sources: MessageSource[] }>({
         open: false,
@@ -116,16 +126,44 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
         frame.contentWindow?.postMessage({ source: 'firefly-web', type: 'focus-composer' }, window.location.origin);
     };
 
+    // The composer takes focus only after the user asked for the window (mounting means an open,
+    // then the launcher, a handoff, New chat), never because the layout showed it again (e.g. the
+    // wallet closing), which would pull focus away from what the user is typing on the page.
+    const pendingFocusRef = useRef(true);
+    const frameLoadedRef = useRef(false);
+    const [focusRequest, setFocusRequest] = useState(0);
+    const requestFocus = () => {
+        pendingFocusRef.current = true;
+        setFocusRequest((request) => request + 1);
+    };
+
+    useEffect(() => {
+        if (!pendingFocusRef.current) return;
+        // Not shown as a panel right after the request: a later layout change must not focus it.
+        if (!isVisible) {
+            pendingFocusRef.current = false;
+            return;
+        }
+        // A frame still loading takes it on load.
+        if (!frameLoadedRef.current) return;
+        pendingFocusRef.current = false;
+        focusComposer();
+    }, [focusRequest, isVisible]);
+
     const startNewChat = () => {
+        setSessionId(null);
         sessionIdRef.current = null;
         composeReadyIframeKeyRef.current = null;
+        frameLoadedRef.current = false;
         setIsStreaming(false);
+        isStreamingRef.current = false;
         setFrameNonce((nonce) => nonce + 1);
+        requestFocus();
     };
 
     const openFullChat = () => {
         routerRef.current.push(resolveFullChatPath(sessionIdRef.current));
-        onCloseRef.current();
+        onOpenFullChatRef.current();
     };
     const openFullChatRef = useRef(openFullChat);
     openFullChatRef.current = openFullChat;
@@ -161,15 +199,20 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                 case 'session':
                     if (!data.sessionId || data.sessionId === sessionIdRef.current) return;
                     sessionIdRef.current = data.sessionId;
+                    setSessionId(data.sessionId);
                     invalidateChatSessions();
                     return;
                 case 'new-chat':
                     sessionIdRef.current = null;
+                    setSessionId(null);
+                    isStreamingRef.current = false;
                     setIsStreaming(false);
                     invalidateChatSessions();
                     return;
                 case 'streaming': {
                     const streaming = data.streaming === true;
+                    if (streaming === isStreamingRef.current) return;
+                    isStreamingRef.current = streaming;
                     setIsStreaming(streaming);
                     // agent_turn_complete: force-refresh host cache and tell the iframe to do the same.
                     if (!streaming) {
@@ -219,19 +262,14 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
         () =>
             useChatHandoffStore.subscribe((state, prevState) => {
                 if (!state.handoff || state.handoff === prevState.handoff) return;
-                if (composeReadyIframeKeyRef.current !== iframeKeyRef.current) return;
+                if (composeReadyIframeKeyRef.current !== iframeKeyRef.current) {
+                    requestFocus();
+                    return;
+                }
                 startNewChat();
             }),
         [],
     );
-
-    // Back from a launcher (or out from under the wallet): land in the composer.
-    const wasVisibleRef = useRef(isVisible);
-    useEffect(() => {
-        const wasVisible = wasVisibleRef.current;
-        wasVisibleRef.current = isVisible;
-        if (isVisible && !wasVisible) focusComposer();
-    }, [isVisible]);
 
     return (
         <>
@@ -256,6 +294,9 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                             size="md"
                             shape="circle"
                             className="border border-secondaryLine bg-bg"
+                            // A first turn still streaming has no thread to continue yet, and the
+                            // blank full chat would unmount this frame mid-reply.
+                            disabled={isStreaming ? sessionId === null : false}
                             onClick={openFullChat}
                         />
                     </>
@@ -274,7 +315,10 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                     ) : null
                 }
                 onMinimize={onMinimize}
-                onRestore={onRestore}
+                onRestore={() => {
+                    requestFocus();
+                    onRestore();
+                }}
                 onClose={onClose}
             >
                 <div className="relative min-h-0 flex-1">
@@ -287,8 +331,11 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                         className="chat-embed-frame size-full border-0 bg-transparent"
                         onLoad={() => {
                             setLoadedIframeKey(iframeKey);
-                            // Move keyboard focus into the frame so the composer takes it; not
-                            // while the window is out of sight (restoring focuses it then).
+                            frameLoadedRef.current = true;
+                            // Move keyboard focus into the frame so the composer takes it, when
+                            // the user asked for the window and it is still in sight.
+                            if (!pendingFocusRef.current) return;
+                            pendingFocusRef.current = false;
                             if (isVisibleRef.current) focusComposer();
                         }}
                     />

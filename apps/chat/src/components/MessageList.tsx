@@ -101,6 +101,11 @@ interface MessageListProps {
     /** Shared snapshots: hide Worked / Think chrome on assistant turns. */
     hideActivityChrome?: boolean;
     /**
+     * A streaming reply's preview opens the host's media viewer by itself. Off in the host's mini
+     * window, which can only show it by leaving for the full chat; a click on the card still opens it.
+     */
+    autoOpenPreviews?: boolean;
+    /**
      * Shared snapshots: label the first calendar day even when it is today.
      * Later days still get a separator when the calendar day changes (same as live chat).
      */
@@ -135,6 +140,7 @@ export const MessageList = memo(function MessageList({
     onPreviewFile,
     readOnly = false,
     hideActivityChrome = false,
+    autoOpenPreviews = true,
     showTodayTimeSeparators = false,
     enableScrollToBottom = false,
     notice,
@@ -548,6 +554,7 @@ export const MessageList = memo(function MessageList({
                                         onSendFollowup={isLatest ? onSendFollowup : undefined}
                                         onBindCredential={onBindCredential}
                                         hideActivityChrome={hideActivityChrome}
+                                        autoOpenPreviews={autoOpenPreviews}
                                         replyActivity={replyActivity}
                                         yieldToolWindow={yieldToolWindow}
                                         time={replyTime(turnId)}

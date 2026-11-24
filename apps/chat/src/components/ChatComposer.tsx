@@ -90,7 +90,10 @@ export const ChatComposer = memo(function ChatComposer({
             className={mini || !disclaimer ? 'ml-auto' : 'shrink-0'}
             selectedModelId={selectedModelId}
             onSelectModel={onSelectModel}
-            placement={hasMessages ? 'top' : 'bottom'}
+            // Mini puts the switch in the input's own (isolated) row, where a downward menu on a
+            // blank chat would sit under the starter prompts; the window's blank chat leaves room
+            // above the centered composer.
+            placement={mini || hasMessages ? 'top' : 'bottom'}
         />
     );
     const attachButton = (

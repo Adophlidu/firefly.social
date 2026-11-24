@@ -88,6 +88,7 @@ import { getRegenerateTurn, REGENERATE_CLIENT_CONTEXT } from '#/lib/regenerate.j
 import { isTelegramSession } from '#/lib/sessionChannel.js';
 import { isSessionEndedError } from '#/lib/sessionEnded.js';
 import { hasFinishedShareableTurn } from '#/lib/shareableTurns.js';
+import { createStreamingTransitionReporter } from '#/lib/streamingTransitions.js';
 import { findTrailingTurnFailure, turnFailureError } from '#/lib/turnFailure.js';
 
 interface ChatSessionProps {
@@ -311,17 +312,23 @@ export function ChatSession({
     });
     useSandboxFileCapture(isIncognito ? null : effectiveSessionId, messages, isBusy);
 
+    // The full page marks a history row, so it needs the thread's id.
     useEffect(() => {
-        if (!embedded) return;
-        // The full page marks a history row, so it needs the thread's id. The mini window only
-        // shows "replying" on its own launcher, and a new chat's first turn has no id yet.
-        const streamingSessionId = effectiveSessionId ?? (mini ? '' : null);
-        if (streamingSessionId === null) return;
-        requestHostStreamingStatus(streamingSessionId, isBusy);
+        if (!embedded || mini || !effectiveSessionId) return;
+        requestHostStreamingStatus(effectiveSessionId, isBusy);
         return () => {
-            requestHostStreamingStatus(streamingSessionId, false);
+            requestHostStreamingStatus(effectiveSessionId, false);
         };
     }, [embedded, effectiveSessionId, isBusy, mini]);
+
+    // The mini window only shows "replying" on its launcher and takes every `false` for a finished
+    // turn, so it hears real transitions only; a new chat's first turn has no id yet.
+    const [miniStreamingReporter] = useState(() => createStreamingTransitionReporter(requestHostStreamingStatus));
+    useEffect(() => {
+        if (!embedded || !mini) return;
+        miniStreamingReporter.update(effectiveSessionId ?? '', isBusy);
+    }, [embedded, effectiveSessionId, isBusy, mini, miniStreamingReporter]);
+    useEffect(() => () => miniStreamingReporter.dispose(), [miniStreamingReporter]);
 
     // Keyed by the failed turn, so the error keeps its identity while the view moves on.
     const trailingFailure = findTrailingTurnFailure(view);
@@ -684,7 +691,10 @@ export function ChatSession({
         }
         // Not router.push('/'): the root layout is dynamic, so that waits on a
         // server render. ChatPage follows the pathname and swaps in a blank chat.
-        window.history.pushState(null, '', blankPath);
+        // Mini replaces: a same-origin frame's pushed entry lands in the host tab's
+        // history, and the tab's Back button would only step this frame back.
+        if (mini) window.history.replaceState(null, '', blankPath);
+        else window.history.pushState(null, '', blankPath);
     };
     handleNewSessionRef.current = handleNewSession;
 
@@ -839,6 +849,8 @@ export function ChatSession({
                         readOnly={isTelegram || quotaBlock !== null || isSessionEnded}
                         // Match shared snapshots: no tool/reasoning chrome, day labels even for today.
                         hideActivityChrome={isArchived}
+                        // Mini would leave for the full chat to show it, closing the window mid-reply.
+                        autoOpenPreviews={!mini}
                         showTodayTimeSeparators={isArchived}
                         enableScrollToBottom={!isReadOnly}
                         // Mini has no header above the thread, so the first message keeps a gap from the edge.

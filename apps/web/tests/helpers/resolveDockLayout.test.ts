@@ -62,6 +62,59 @@ describe('resolveDockColumns', () => {
     });
 });
 
+describe('column thresholds', () => {
+    // n columns need n * 385 + (n - 1) * 12px between the insets (16px each below 1280px).
+    test.each([
+        [813, 1],
+        [814, 2],
+        [1210, 2],
+        [1211, 3],
+        [1279, 3],
+        [1280, 3],
+    ])('fits %ipx into %i columns', (width, columns) => {
+        expect(resolveDockColumns(width)).toBe(columns);
+    });
+
+    test('813px shows one window, 814px both side by side', () => {
+        const companions = [dmExpanded, chatExpanded];
+
+        expect(resolveDockLayout({ viewportWidth: 813, ...walletPeek, companions })).toEqual({
+            dm: panel(0),
+            chat: hidden,
+        });
+        expect(resolveDockLayout({ viewportWidth: 814, ...walletPeek, companions })).toEqual({
+            dm: panel(0),
+            chat: panel(1),
+        });
+    });
+
+    test('beside an open wallet, 1210px leaves one panel and a launcher, 1211px two panels', () => {
+        const companions = [dmExpanded, chatExpanded];
+
+        expect(resolveDockLayout({ viewportWidth: 1210, ...walletOpen, companions })).toEqual({
+            dm: panel(1),
+            chat: launcher(0, 794, 16),
+        });
+        expect(resolveDockLayout({ viewportWidth: 1211, ...walletOpen, companions })).toEqual({
+            dm: panel(1),
+            chat: panel(2),
+        });
+    });
+
+    test('1279px and 1280px keep three columns while the inset drops to 0', () => {
+        const companions = [dmExpanded, chatExpanded];
+
+        for (const viewportWidth of [1279, 1280]) {
+            expect(resolveDockLayout({ viewportWidth, ...walletOpen, companions })).toEqual({
+                dm: panel(1),
+                chat: panel(2),
+            });
+        }
+        expect(resolveDockInset(1279)).toBe(16);
+        expect(resolveDockInset(1280)).toBe(0);
+    });
+});
+
 describe('resolveDockInset', () => {
     test("matches the wallet drawer: 16px below Tailwind's lg (1280px), flush from lg up", () => {
         expect(resolveDockInset(1279)).toBe(16);

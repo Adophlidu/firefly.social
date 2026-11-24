@@ -62,4 +62,23 @@ describe('ChatInput', () => {
     it('leaves an unlocked composer interactive', () => {
         expect(render({})).not.toContain('inert');
     });
+
+    it('shrinks the controls and padding in compact mode, and keeps the defaults otherwise', () => {
+        const actionButton = (html: string, label: string) =>
+            html.match(new RegExp(`<button[^>]*aria-label="${label}"[^>]*>`))?.[0] ?? '';
+
+        const regular = render({ value: 'hi' });
+        expect(actionButton(regular, 'Send')).toContain('size-10');
+        expect(actionButton(regular, 'Attach')).toContain('size-10');
+        expect(regular).toContain('gap-3 px-4');
+        expect(regular).toContain('width="20"');
+        expect(regular).not.toContain('size-8');
+
+        const compact = render({ value: 'hi', compact: true });
+        expect(actionButton(compact, 'Send')).toContain('size-8');
+        expect(actionButton(compact, 'Attach')).toContain('size-8');
+        expect(compact).toContain('gap-2 px-3');
+        expect(compact).toContain('width="16"');
+        expect(compact).not.toContain('size-10');
+    });
 });

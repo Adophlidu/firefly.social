@@ -21,7 +21,7 @@ interface DockState {
  * wallet (it would hide underneath otherwise). With two or more there is room for both.
  */
 function makeRoomForCompanion() {
-    if (resolveDockColumns(window.innerWidth) > 1) return;
+    if (resolveDockColumns(document.documentElement.clientWidth) > 1) return;
     const { fireflyWalletIsOpen, updateFireflyWalletIsOpen } = useGlobalState.getState();
     if (fireflyWalletIsOpen) updateFireflyWalletIsOpen(false);
 }
@@ -36,7 +36,7 @@ function focus(order: DockCompanionId[], id: DockCompanionId) {
     const index = order.indexOf(id);
     // The wallet takes column 0 only while it is open (see `resolveDockLayout`).
     const walletColumns = useGlobalState.getState().fireflyWalletIsOpen ? 1 : 0;
-    const visibleCompanions = Math.max(1, resolveDockColumns(window.innerWidth) - walletColumns);
+    const visibleCompanions = Math.max(1, resolveDockColumns(document.documentElement.clientWidth) - walletColumns);
     if (index !== -1 && index < visibleCompanions) return order;
     const others = order.filter((entry) => entry !== id);
     return others.length < visibleCompanions ? [...others, id] : [id, ...others];

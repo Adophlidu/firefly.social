@@ -23,16 +23,22 @@ const autoOpenedUrls = new Set<string>();
 
 interface SandboxPreviewCardProps {
     preview: SandboxPreview;
+    /** The turn is still streaming; the card probes whether the sandbox is alive only once it settles. */
+    streaming: boolean;
     /** Auto-open the host media viewer once while the turn is still streaming. */
     autoOpen: boolean;
 }
 
-export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, autoOpen }: SandboxPreviewCardProps) {
+export const SandboxPreviewCard = memo(function SandboxPreviewCard({
+    preview,
+    streaming,
+    autoOpen,
+}: SandboxPreviewCardProps) {
     const { t } = useLingui();
     const [clickedExpired, setClickedExpired] = useState(false);
     const [isOpeningPreview, setIsOpeningPreview] = useState(false);
     const [isDownloading, setIsDownloading] = useState(false);
-    const probedExpired = useSandboxPreviewExpired(preview, !autoOpen);
+    const probedExpired = useSandboxPreviewExpired(preview, !streaming);
     const previewExpired = clickedExpired || probedExpired;
     const url = preview.url;
     // A stopped sandbox still opens from the copy this browser kept.
@@ -43,7 +49,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
     const autoOpenedRef = useRef(autoOpenedUrls.has(url));
 
     useEffect(() => {
-        if (!autoOpen || previewExpired || autoOpenedRef.current || autoOpenedUrls.has(url)) return;
+        if (!streaming || !autoOpen || previewExpired || autoOpenedRef.current || autoOpenedUrls.has(url)) return;
         if (!sandboxPreviewOpensInPane(kind)) return;
         autoOpenedRef.current = true;
         autoOpenedUrls.add(url);
@@ -56,7 +62,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
         void fetchSandboxPreviewIsDirectoryListing(url).then((listing) => {
             if (!listing) requestHostOpenMediaViewer(url, pageName);
         });
-    }, [autoOpen, kind, pageName, previewExpired, url]);
+    }, [autoOpen, kind, pageName, previewExpired, streaming, url]);
 
     const openOffline = async () => {
         if (isEmbedded() && sandboxPreviewOpensInPane(kind)) {

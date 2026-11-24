@@ -3,44 +3,72 @@
 import { PageRoute } from '@dimensiondev/enums';
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { memo, useEffect, useState } from 'react';
+import { useSelectedLayoutSegments } from 'next/navigation.js';
+import { memo, useEffect } from 'react';
 
+import { useAgent } from '#/components/AgentProvider.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { usePathname } from '#/esm/navigation.js';
 import { canHostFloatingWindow, FLOATING_WINDOW_MEDIA_QUERY } from '#/helpers/canHostFloatingWindow.js';
+import { canMountFireflyWallet } from '#/helpers/canMountFireflyWallet.js';
 import { useChatAccess } from '#/hooks/useChatAccess.js';
 import { useDockPlacement } from '#/hooks/useDockLayout.js';
+import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useDockStore } from '#/store/useDockStore.js';
 
 const ChatMiniPanel = dynamic(() => import('#/components/ChatMiniPanel.js').then((module) => module.ChatMiniPanel), {
     ssr: false,
 });
 
-function closeChatCompanion() {
+/** The full chat takes over: a handoff the window has not taken yet is the full page's to take. */
+function closeForFullChat() {
     useDockStore.getState().close('chat');
 }
 
-/** Mounted once the window was first opened, so a page that never opens it never asks for the AI quota. */
+/**
+ * The window goes away with no full chat taking over: a handoff its frame never took must not be
+ * sent by surprise the next time the user opens /chat.
+ */
+function dismissChatCompanion() {
+    useChatHandoffStore.getState().clear();
+    useDockStore.getState().close('chat');
+}
+
+function minimizeChatCompanion() {
+    useDockStore.getState().minimize('chat');
+}
+
+/** Minimized or overflowed: `open` expands it and brings it to the front either way. */
+function restoreChatCompanion() {
+    useDockStore.getState().open('chat');
+}
+
+/**
+ * Mounted only while the window is open, so a page without it neither asks for the AI quota nor
+ * re-renders on resize (the dock placement follows the viewport).
+ */
 const ChatMiniPanelSlot = memo(function ChatMiniPanelSlot() {
-    const dockState = useDockStore.use.companions().chat;
-    const placement = useDockPlacement('chat');
-    const { hasAccess, isLoading } = useChatAccess();
-    const hasNoAccess = !hasAccess && !isLoading;
+    const agent = useAgent();
+    const segments = useSelectedLayoutSegments();
+    const placement = useDockPlacement('chat', canMountFireflyWallet(agent, segments));
+    const { isLogin, hasAccess, isLoading } = useChatAccess();
+    // Signed out (the quota snapshot may still hold the previous account's), or the account lost
+    // its AI access: the frame would show another account's thread, or only the gate.
+    const shouldClose = !isLogin || (!hasAccess && !isLoading);
 
-    // Signed out, or the account lost its AI access: the frame would only show the gate.
     useEffect(() => {
-        if (hasNoAccess) closeChatCompanion();
-    }, [hasNoAccess]);
+        if (shouldClose) dismissChatCompanion();
+    }, [shouldClose]);
 
-    if (dockState === 'closed' || !hasAccess) return null;
+    if (!isLogin || !hasAccess) return null;
 
     return (
         <ChatMiniPanel
             placement={placement}
-            onMinimize={() => useDockStore.getState().minimize('chat')}
-            // Minimized or overflowed: `open` expands it and brings it to the front either way.
-            onRestore={() => useDockStore.getState().open('chat')}
-            onClose={closeChatCompanion}
+            onMinimize={minimizeChatCompanion}
+            onRestore={restoreChatCompanion}
+            onClose={dismissChatCompanion}
+            onOpenFullChat={closeForFullChat}
         />
     );
 });
@@ -57,21 +85,15 @@ export const ChatMiniPanelHost = memo(function ChatMiniPanelHost() {
     const pathname = usePathname();
     const dockState = useDockStore.use.companions().chat;
     const isWideEnough = useMediaQuery(FLOATING_WINDOW_MEDIA_QUERY, true);
-    const [hasOpened, setHasOpened] = useState(false);
 
     useEffect(() => {
-        if (dockState !== 'closed') setHasOpened(true);
-    }, [dockState]);
-
-    useEffect(() => {
-        if (isRoutePathname(pathname, PageRoute.Chat) || !isWideEnough || !canHostFloatingWindow()) {
-            closeChatCompanion();
-        }
+        if (isRoutePathname(pathname, PageRoute.Chat)) closeForFullChat();
+        else if (!isWideEnough || !canHostFloatingWindow()) dismissChatCompanion();
     }, [isWideEnough, pathname]);
 
-    useEffect(() => closeChatCompanion, []);
+    useEffect(() => dismissChatCompanion, []);
 
-    if (!hasOpened) return null;
+    if (dockState === 'closed') return null;
 
     return <ChatMiniPanelSlot />;
 });

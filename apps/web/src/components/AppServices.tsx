@@ -10,6 +10,7 @@ import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { FireflyWalletOpeningWhenRequested } from '#/components/FireflyWalletOpening.js';
 import { IfWalletStackActive } from '#/components/IfWalletStackActive.js';
 import { dynamic } from '#/esm/dynamic.js';
+import { canMountFireflyWallet } from '#/helpers/canMountFireflyWallet.js';
 
 const IframeBridge = dynamic(() => import('#/components/IframeBridge.js').then((m) => m.IframeBridge), { ssr: false });
 
@@ -90,7 +91,8 @@ export const AppServices = memo(function AppServices() {
 export const AppWalletService = memo(function AppWalletService() {
     const agent = useAgent();
     const segments = useSelectedLayoutSegments();
-    if (agent === Agent.FireflyApp || segments[0] === '(whiteboard)') return null;
+    // The dock reads the same condition (useWalletDockPresence) to know whether the wallet is here.
+    if (!canMountFireflyWallet(agent, segments)) return null;
 
     return (
         // Until the wallet can mount, a requested open (a ?trade= link, an early click) shows the

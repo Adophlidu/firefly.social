@@ -83,7 +83,8 @@ describe('openChatMiniWindow', () => {
         ['a whiteboard route', '/signup'],
         ['the full chat', '/chat'],
         ['a thread on the full chat', '/chat/abc'],
-        ['a locale-prefixed full chat', '/zh-Hans/chat/abc'],
+        ['a locale-prefixed full chat', '/zh-Hans/chat'],
+        ['a locale-prefixed thread on the full chat', '/zh-Hans/chat/abc'],
     ])('falls back on %s', (_label, url) => {
         visit(url);
 

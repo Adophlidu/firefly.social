@@ -13,6 +13,8 @@ interface ChatHandoffState {
     set: (handoff: ChatHandoff) => void;
     /** Read and clear in one step, so a handoff is delivered at most once. */
     take: () => ChatHandoff | null;
+    /** Drop a handoff no chat took, e.g. the docked window closed before its frame was ready. */
+    clear: () => void;
 }
 
 /**
@@ -27,6 +29,9 @@ const useChatHandoffStoreBase = create<ChatHandoffState>((set, get) => ({
         const { handoff } = get();
         if (handoff) set({ handoff: null });
         return handoff;
+    },
+    clear: () => {
+        if (get().handoff) set({ handoff: null });
     },
 }));
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { NotFound } from '@dimensiondev/ui/NotFound';
+import { NotFound, type NotFoundLinkProps } from '@dimensiondev/ui/NotFound';
 import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import NextLink from 'next/link.js';
@@ -37,6 +37,14 @@ const THREAD_FADE_MS = 150;
 // interop shape, not the plain default export. Same pattern as apps/web's
 // src/esm/Link.ts.
 const Link = NextLink as unknown as typeof NextLink.default;
+
+/**
+ * The host's mini window replaces instead of pushing: a same-origin frame's pushed entry lands in
+ * the host tab's history, and the tab's Back button would only step this frame back.
+ */
+function ReplaceLink(props: NotFoundLinkProps) {
+    return <Link {...props} replace />;
+}
 
 interface LoadedSession {
     sessionId: string | null;
@@ -277,7 +285,7 @@ export function ChatPage({
                             text: t`Start a new chat`,
                             href: mini ? blankChatPath('/', { embedded, mini, incognito: false }) : '/',
                         }}
-                        LinkComponent={Link}
+                        LinkComponent={mini ? ReplaceLink : Link}
                     />
                 </div>
             ) : shown ? (

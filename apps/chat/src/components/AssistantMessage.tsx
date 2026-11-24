@@ -49,6 +49,8 @@ interface AssistantMessageProps {
     onBindCredential?: (name: string, resumeCallback: string | undefined) => void;
     /** Shared snapshots: hide Worked / Think chrome; keep tool result cards. */
     hideActivityChrome?: boolean;
+    /** Let a preview card open the host's media viewer by itself while the reply streams. */
+    autoOpenPreviews?: boolean;
     /** `minimal` keeps only the reply; MessageList shows the thinking indicator meanwhile. */
     replyActivity?: ChatReplyActivity;
     /** The thinking indicator stands in for the one-line tool window while the next step starts. */
@@ -77,6 +79,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.onSendFollowup !== next.onSendFollowup ||
         prev.onBindCredential !== next.onBindCredential ||
         prev.hideActivityChrome !== next.hideActivityChrome ||
+        prev.autoOpenPreviews !== next.autoOpenPreviews ||
         prev.replyActivity !== next.replyActivity ||
         prev.yieldToolWindow !== next.yieldToolWindow ||
         prev.time?.label !== next.time?.label ||
@@ -110,6 +113,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     onSendFollowup,
     onBindCredential,
     hideActivityChrome = false,
+    autoOpenPreviews = true,
     replyActivity = 'detailed',
     yieldToolWindow = false,
     time,
@@ -148,9 +152,9 @@ export const AssistantMessage = memo(function AssistantMessage({
         (parts: Iterable<ChatMessagePart>): ReactNode => {
             const preview = latestSandboxPreview(parts);
             if (!preview) return undefined;
-            return <SandboxPreviewCard preview={preview} autoOpen={isStreaming} />;
+            return <SandboxPreviewCard preview={preview} streaming={isStreaming} autoOpen={autoOpenPreviews} />;
         },
-        [isStreaming],
+        [autoOpenPreviews, isStreaming],
     );
 
     const renderFileCards = useCallback((parts: Iterable<ChatMessagePart>): ReactNode => {
@@ -185,11 +189,12 @@ export const AssistantMessage = memo(function AssistantMessage({
                         title: parsed.title,
                         kind: parsed.kind,
                     }}
-                    autoOpen={isStreaming}
+                    streaming={isStreaming}
+                    autoOpen={autoOpenPreviews}
                 />
             );
         },
-        [isStreaming, message.parts],
+        [autoOpenPreviews, isStreaming, message.parts],
     );
 
     return (
