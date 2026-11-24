@@ -105,6 +105,9 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     const wasLiveRef = useRef(false);
     // Where to resume after the player was torn down off-screen.
     const resumeAtRef = useRef(0);
+    // Non-live players load the level playlist and segments only while playing (`resumeLoading`).
+    const startPositionRef = useRef(-1);
+    const loadStartedRef = useRef(false);
     const reloadOnStaleEndRef = useRef(reloadOnStaleEnd);
     reloadOnStaleEndRef.current = reloadOnStaleEnd;
     const onFatalErrorRef = useRef(onFatalError);
@@ -144,6 +147,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         staleEndReloadsRef.current = 0;
         wasLiveRef.current = false;
         const startPosition = mode === 'live' ? -1 : resumeAtRef.current || -1;
+        startPositionRef.current = startPosition;
+        loadStartedRef.current = false;
 
         const isM3U8 = src.toLowerCase().includes('.m3u8');
 
@@ -156,6 +161,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 // flaky CDN; disable it so we keep a small cushion and tolerate gaps.
                 lowLatencyMode: false,
                 startPosition,
+                // A feed video fetches only its master playlist until it plays.
+                autoStartLoad: mode === 'live',
                 ...(mode === 'live'
                     ? { backBufferLength: 90 }
                     : { backBufferLength: 10, maxBufferLength: 10, maxMaxBufferLength: 30 }),
@@ -330,6 +337,24 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         setHasInteracted(false);
     }, [src]);
 
+    const resumeLoading = useCallback(
+        (position?: number) => {
+            const hls = hlsRef.current;
+            if (!hls || mode === 'live' || hls.loadingEnabled) return;
+            const startPosition = loadStartedRef.current ? -1 : startPositionRef.current;
+            loadStartedRef.current = true;
+            hls.startLoad(position ?? startPosition);
+        },
+        [mode],
+    );
+
+    // A paused video keeps its buffer; stop fetching more and the hls.js stream timers.
+    const pauseLoading = useCallback(() => {
+        const hls = hlsRef.current;
+        if (!hls || mode === 'live' || !hls.loadingEnabled) return;
+        hls.stopLoad();
+    }, [mode]);
+
     useEffect(() => {
         const cleanup = initPlayer();
         return () => {
@@ -342,27 +367,38 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     useEffect(() => {
         if (!enableViewportAutoPlay || !containerRef.current) return;
 
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const [entry] = entries;
-                const video = videoRef.current;
-                if (!video) return;
+        let inView = false;
+        const autoPlay = () => {
+            const video = videoRef.current;
+            if (!video || hasInteracted || !inView || document.hidden) return;
+            video.muted = true;
+            video.play()?.catch(() => {
+                video.muted = true;
+                video.play()?.catch(() => {});
+            });
+        };
 
-                if (entry.isIntersecting && !hasInteracted) {
-                    video.muted = true;
-                    video.play()?.catch(() => {
-                        video.muted = true;
-                        video.play()?.catch(() => {});
-                    });
-                } else if (!entry.isIntersecting) {
-                    video.pause();
-                }
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                inView = entry.isIntersecting;
+                if (inView) autoPlay();
+                else videoRef.current?.pause();
             },
             { threshold: 1 },
         );
 
+        // Muted autoplay is decoration: pause it while the tab is hidden so hls.js stops loading.
+        const onVisibilityChange = () => {
+            if (!document.hidden) autoPlay();
+            else if (!hasInteracted) videoRef.current?.pause();
+        };
+
         observer.observe(containerRef.current);
-        return () => observer.disconnect();
+        document.addEventListener('visibilitychange', onVisibilityChange);
+        return () => {
+            observer.disconnect();
+            document.removeEventListener('visibilitychange', onVisibilityChange);
+        };
     }, [enableViewportAutoPlay, hasInteracted]);
 
     // A feed of videos would otherwise load every one of them; create players only near the viewport.
@@ -543,12 +579,14 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 onTimeUpdate={handleTimeUpdate}
                 onLoadedMetadata={handleLoadedMetadata}
                 onPlay={() => {
+                    resumeLoading();
                     setIsPlaying(true);
                     if (mode !== 'gif' && videoRef.current) {
                         dispatchHlsPlayerPlay(videoRef.current);
                     }
                 }}
                 onPause={() => {
+                    pauseLoading();
                     setIsPlaying(false);
                     setShowControls(true);
                 }}
@@ -556,8 +594,15 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 onEnded={handleEnded}
                 onWaiting={() => setIsBuffering(true)}
                 onStalled={() => setIsBuffering(true)}
-                onSeeking={() => setIsBuffering(true)}
-                onSeeked={() => setIsBuffering(false)}
+                onSeeking={() => {
+                    // Seeking a paused video still needs the target segment.
+                    resumeLoading(videoRef.current?.currentTime);
+                    setIsBuffering(true);
+                }}
+                onSeeked={() => {
+                    if (videoRef.current?.paused) pauseLoading();
+                    setIsBuffering(false);
+                }}
                 onCanPlay={() => setIsBuffering(false)}
                 onPlaying={() => setIsBuffering(false)}
                 className="size-full"
