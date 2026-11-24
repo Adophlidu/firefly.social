@@ -9,6 +9,7 @@ import { MenuListItem } from '@dimensiondev/ui/MenuListItem';
 import { centerTabInStrip } from '@dimensiondev/ui/UnderlineTabs';
 import { cn } from '@dimensiondev/utils/cn';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
+import { handleTabReselect } from '@dimensiondev/utils/scrollTabListToTop';
 import { MenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
@@ -227,6 +228,7 @@ export function HomeTabs({
                                                 ? 'border-highlight text-highlight'
                                                 : 'border-transparent text-third',
                                         )}
+                                        onClick={isActive ? (event) => handleTabReselect(event) : undefined}
                                     >
                                         {tabLabels[tab]}
                                     </TabLink>
@@ -263,7 +265,11 @@ export function HomeTabs({
                                                 ? 'bg-highlight text-white'
                                                 : 'bg-thirdMain text-second hover:text-highlight',
                                         )}
-                                        onClick={() => {
+                                        onClick={(event) => {
+                                            if (isActive) {
+                                                handleTabReselect(event);
+                                                return;
+                                            }
                                             const eventId = resolveHomeTabEventId(currentTab, x);
                                             if (eventId) {
                                                 TelemetryProvider.captureEvent(eventId, {} as never);
