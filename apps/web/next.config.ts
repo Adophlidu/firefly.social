@@ -119,10 +119,13 @@ const config: NextConfig = {
         // the id at build time; skew protection (x-nextjs-deployment-id) is unaffected.
         runtimeServerDeploymentId: false,
         // Production builds with Turbopack (Next 16 default bundler). These former
-        // webpack-only tunings (cssChunking/inlineCss/esmExternals/webpackBuildWorker/
+        // webpack-only tunings (inlineCss/esmExternals/webpackBuildWorker/
         // webpackMemoryOptimizations) were already ignored by Turbopack; Next 16.3+ rejects
         // them at build time, so they're removed. webpack: webpackConfig below stays (harmless
         // under Turbopack; only consulted for a `--webpack` build).
+        // The default merge put the perps CSS module in the share button's chunk, so every
+        // feed page blocked on it; `graph` weighs unused bytes per route against requests (#12308).
+        cssChunking: 'graph',
         scrollRestoration: true,
         serverSourceMaps: false,
         // @lingui/swc-plugin 6.7.x is the line built for the swc_core Next 16.4 bundles (6.6 and
