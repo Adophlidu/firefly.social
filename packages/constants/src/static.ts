@@ -16,6 +16,7 @@ export const FIREFLY_ROOT_URL_DEV = 'https://api-dev.firefly.land';
 // firefly_agent (eve) backend.
 export const EVE_HOST_URL = 'https://agent.firefly.land';
 export const EVE_HOST_URL_DEV = 'https://dev-agent.firefly.land';
+export const EVE_HOST_URL_STAGING = 'https://staging-agent.firefly.land';
 export const FIREFLY_S3_URL = 'https://media.firefly.land';
 export const FIREFLY_STAMP_URL = 'https://stamp.firefly.land/avatar';
 export const FIREFLY_STAMP_DEV_URL = 'https://stamp-dev.firefly.land/avatar';
