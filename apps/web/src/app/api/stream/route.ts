@@ -12,7 +12,24 @@ const STALE_END_PLAYLIST_RETRY_DELAY_MS = 600;
 // Serve the last good playlist when the origin flickers to its stale-end
 // fallback, so a transient glitch doesn't 502 the player. Tokens stay valid ~1-2min.
 const PLAYLIST_CACHE_TTL = 20_000;
+// Keys carry rotating stream tokens, so entries must be evicted or the map grows for the instance's life.
+const PLAYLIST_CACHE_MAX_ENTRIES = 200;
 const lastGoodPlaylist = new Map<string, { body: string; expiresAt: number }>();
+
+function rememberPlaylist(key: string, body: string) {
+    const now = Date.now();
+    for (const [k, entry] of lastGoodPlaylist) {
+        if (entry.expiresAt <= now) lastGoodPlaylist.delete(k);
+    }
+    // Map keeps insertion order: drop the oldest when still over the cap.
+    lastGoodPlaylist.delete(key);
+    while (lastGoodPlaylist.size >= PLAYLIST_CACHE_MAX_ENTRIES) {
+        const oldest = lastGoodPlaylist.keys().next().value;
+        if (oldest === undefined) break;
+        lastGoodPlaylist.delete(oldest);
+    }
+    lastGoodPlaylist.set(key, { body, expiresAt: now + PLAYLIST_CACHE_TTL });
+}
 
 // Origins we'll proxy, derived from config (not a hard-coded IP) to block SSRF.
 let allowedOriginsCache: { origins: Set<string>; expiresAt: number } | null = null;
@@ -195,7 +212,7 @@ export async function GET(request: NextRequest) {
         }
 
         const rewritten = rewritePlaylist(playlistBody, upstreamUrl);
-        lastGoodPlaylist.set(cacheKey, { body: rewritten, expiresAt: Date.now() + PLAYLIST_CACHE_TTL });
+        rememberPlaylist(cacheKey, rewritten);
         return new Response(rewritten, {
             status: upstreamResponse.status,
             headers: {
