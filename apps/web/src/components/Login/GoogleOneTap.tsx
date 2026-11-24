@@ -53,6 +53,24 @@ async function signInWithCredential(credential: string) {
     }
 }
 
+// One prompt per page load.
+let promptedClientId: string | null = null;
+let pendingCancel: number | null = null;
+
+/** Effect cleanup that dismisses the prompt on the next tick, unless the effect remounts first. */
+function cancelLater(accountsId: GoogleAccountsId) {
+    return () => {
+        pendingCancel = window.setTimeout(() => {
+            pendingCancel = null;
+            try {
+                accountsId.cancel();
+            } catch (error) {
+                logger.error('[GoogleOneTap] failed to cancel the prompt', error);
+            }
+        }, 0);
+    };
+}
+
 interface GoogleOneTapProps {
     clientId: string;
 }
@@ -76,6 +94,18 @@ export const GoogleOneTap = memo(function GoogleOneTap({ clientId }: GoogleOneTa
         const accountsId = getGoogleAccountsId();
         if (!accountsId) return;
 
+        // Re-prompting on every visit to the page re-runs FedCM (NetworkError / AbortError noise)
+        // and GSI warns when initialize() is called more than once.
+        if (promptedClientId === clientId) {
+            // An immediate remount (Strict Mode) keeps the open prompt.
+            if (pendingCancel !== null) {
+                window.clearTimeout(pendingCancel);
+                pendingCancel = null;
+                return cancelLater(accountsId);
+            }
+            return;
+        }
+
         // GSI is third-party code: a throw here must not reach the page's error boundary.
         try {
             accountsId.initialize({
@@ -88,18 +118,13 @@ export const GoogleOneTap = memo(function GoogleOneTap({ clientId }: GoogleOneTa
                 use_fedcm_for_prompt: true,
             });
             accountsId.prompt();
+            promptedClientId = clientId;
         } catch (error) {
             logger.error('[GoogleOneTap] failed to show the prompt', error);
             return;
         }
 
-        return () => {
-            try {
-                accountsId.cancel();
-            } catch (error) {
-                logger.error('[GoogleOneTap] failed to cancel the prompt', error);
-            }
-        };
+        return cancelLater(accountsId);
     }, [clientId, signedOut, scriptReady]);
 
     if (!clientId || !signedOut) return null;
