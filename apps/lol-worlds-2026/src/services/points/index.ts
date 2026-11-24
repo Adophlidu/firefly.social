@@ -9,8 +9,8 @@
  * Polymarket account and funds move through the regular Polymarket flows.
  */
 
-import { LEADERBOARD_PAGE_SIZE } from '#/constants/lolConfig.js';
 import { requestFireflyApi } from '#/configs/campaign.js';
+import { LEADERBOARD_PAGE_SIZE } from '#/constants/lolConfig.js';
 import type {
     ContestProfile,
     ContestStatus,

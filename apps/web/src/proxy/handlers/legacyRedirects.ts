@@ -13,12 +13,12 @@ import { parseOldFollowingUrl } from '#/helpers/parseOldFollowingUrl.js';
 import { parseOldNotification } from '#/helpers/parseOldNotification.js';
 import { parseOldSettingsUrl } from '#/helpers/parseOldSettingsUrl.js';
 import { parseOldSwapUrl } from '#/helpers/parseOldSwapUrl.js';
+import { parseOldPostUrl } from '#/helpers/parsePostUrl.js';
+import { parseOldProfileUrl } from '#/helpers/parseProfileUrl.js';
 import {
     isPredictionCategoryPathTab,
     splitPredictionCategoryTab,
 } from '#/helpers/prediction/category/splitPredictionCategoryTab.js';
-import { parseOldPostUrl } from '#/helpers/parsePostUrl.js';
-import { parseOldProfileUrl } from '#/helpers/parseProfileUrl.js';
 import { resolveBookmarkUrl } from '#/helpers/resolveBookmarkUrl.js';
 import { resolveChannelUrl } from '#/helpers/resolveChannelUrl.js';
 import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
@@ -28,8 +28,8 @@ import { resolveFollowingUrl } from '#/helpers/resolveFollowingUrl.js';
 import { NOTIFICATION_TAB_LEGACY_SEGMENTS } from '#/helpers/resolveNotificationTab.js';
 import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
-import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
 
 export function handleLegacyRedirects(request: NextRequest, next: () => NextResponse | undefined) {
     const pathname = request.nextUrl.pathname;

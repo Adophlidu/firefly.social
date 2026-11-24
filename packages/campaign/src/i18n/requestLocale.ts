@@ -1,6 +1,6 @@
 import { cookies, headers } from 'next/headers';
 
-import { LOCALE_COOKIE, type Locale, resolveLocaleFromCookie } from '#/i18n/locale.js';
+import { type Locale, LOCALE_COOKIE, resolveLocaleFromCookie } from '#/i18n/locale.js';
 
 /** Server only: the request locale from apps/web's `locale` cookie, else `Accept-Language`. */
 export async function getRequestLocale(): Promise<Locale> {

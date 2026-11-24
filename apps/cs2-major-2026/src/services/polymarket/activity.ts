@@ -4,8 +4,8 @@
  * `proxy_address`, so the reads are public.
  */
 
-import { CS2_ACTIVITY_NAME } from '#/constants/cs2Config.js';
 import { requestFireflyApi } from '#/configs/campaign.js';
+import { CS2_ACTIVITY_NAME } from '#/constants/cs2Config.js';
 
 interface RewardItemDto {
     /** `daily_reward` | `rank_reward` */

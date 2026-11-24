@@ -4,13 +4,14 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 describe('PredictionCategoryPage', () => {
-    it('uses a stable games query-state default while category context is loading', () => {
+    it('keeps the path tab while category tab availability is loading', () => {
         const source = readFileSync(
             resolve(process.cwd(), 'src/components/Prediction/Category/PredictionCategoryPage.tsx'),
             'utf8',
         );
 
-        expect(source).toContain('.withDefault(PREDICTION_CATEGORY_GAMES_TAB)');
-        expect(source).not.toContain('.withDefault(defaultTab)');
+        expect(source).toMatch(/isTabAvailabilityPending\s*\?\s*tab\b/);
+        expect(source).not.toContain('useQueryState');
+        expect(source).not.toContain('.withDefault(');
     });
 });

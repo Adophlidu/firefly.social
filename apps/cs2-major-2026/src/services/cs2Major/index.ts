@@ -4,8 +4,9 @@
  * Times always come from the backend.
  */
 
-import { requestFireflyApi } from '#/configs/campaign.js';
 import type { Avatar } from '@dimensiondev/campaign/app/account';
+
+import { requestFireflyApi } from '#/configs/campaign.js';
 
 export type CampaignActivityStatus = 'not_started' | 'active' | 'ended';
 
