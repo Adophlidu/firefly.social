@@ -57,6 +57,9 @@ msgstr "Reembolsado"
 msgid "Code font size"
 msgstr "Tamaño de la fuente del código"
 
+msgid "See what the crowd is betting on"
+msgstr "Mira en qué está apostando la gente"
+
 msgid "Volume"
 msgstr "Volumen"
 
@@ -3435,6 +3438,9 @@ msgstr "No se pudieron cargar los chats archivados."
 msgid "Theme"
 msgstr "Tema"
 
+msgid "Join the conversation"
+msgstr "Únete a la conversación"
+
 msgid "Past"
 msgstr "Pasado"
 
@@ -6311,6 +6317,9 @@ msgstr "Reducido"
 msgid "perps.feed.action.reversed"
 msgstr "Invertido"
 
+msgid "Browse predictions"
+msgstr "Explorar predicciones"
+
 msgid "Install Skill"
 msgstr "Instalar habilidad"
 
@@ -8134,6 +8143,9 @@ msgstr "Orden ejecutada: {side} {amount} {coin} @ ${averagePrice}"
 msgid "Open the app to access your account"
 msgstr "Abre la app para acceder a tu cuenta"
 
+msgid "Explore a prediction"
+msgstr "Explora una predicción"
+
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "Si tienes varias cuentas de Firefly creadas con distintos inicios de sesión sociales, eliminar esta cuenta te ayudará a consolidar tus cuentas sociales en una sola. Sin embargo, si intentas acceder a otra cartera de Firefly vinculada a otra cuenta social, considera cambiar de cuenta en lugar de eliminarla."
 
@@ -8856,6 +8868,9 @@ msgstr "Objetivo"
 msgid "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 msgstr "Estás intentando conectar una cuenta diferente de la que está actualmente activa en Firefly. Por favor, inténtalo de nuevo."
 
+msgid "Post, like, or comment on anything"
+msgstr "Publica, dale a me gusta o comenta lo que quieras"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
 msgstr "No se pudo bloquear a @{0} en {sourceName}."
@@ -8984,6 +8999,9 @@ msgstr "Mostrar tamaño en {coinName}"
 
 msgid "You are about to open:"
 msgstr "Estás a punto de abrir:"
+
+msgid "Get started"
+msgstr "Primeros pasos"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

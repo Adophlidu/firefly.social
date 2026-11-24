@@ -71,6 +71,8 @@ const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_TRUTH_SOCIAL_AVATAR_ORIGINAL: z.string().optional(),
 
     // features
+    /** Master switch for the first-session activation guide (right-rail card, signup seeding and events). */
+    NEXT_PUBLIC_ACTIVATION_GUIDE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_ACTIVITY_PARTICLE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_CHAT: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_COMPOSE_GIF: z.nativeEnum(STATUS).default(STATUS.Enabled),
@@ -163,6 +165,7 @@ export const envs = {
         NEXT_PUBLIC_TRUTH_SOCIAL_AVATAR_ORIGINAL: process.env.NEXT_PUBLIC_TRUTH_SOCIAL_AVATAR_ORIGINAL,
 
         // features
+        NEXT_PUBLIC_ACTIVATION_GUIDE: process.env.NEXT_PUBLIC_ACTIVATION_GUIDE,
         NEXT_PUBLIC_ACTIVITY_PARTICLE: process.env.NEXT_PUBLIC_ACTIVITY_PARTICLE,
         NEXT_PUBLIC_CHAT: process.env.NEXT_PUBLIC_CHAT,
         NEXT_PUBLIC_COMPOSE_GIF: process.env.NEXT_PUBLIC_COMPOSE_GIF,

@@ -92,6 +92,12 @@ export enum EventId {
     EMAIL_REMINDER_EXPOSE = 'email_reminder_expose',
     EMAIL_REMINDER_CLICK = 'email_reminder_click',
 
+    // first-session activation guide
+    ACTIVATION_GUIDE_EXPOSE = 'activation_guide_expose',
+    ACTIVATION_GUIDE_STEP_COMPLETE = 'activation_guide_step_complete',
+    ACTIVATION_GUIDE_COMPLETE = 'activation_guide_complete',
+    ACTIVATION_GUIDE_DISMISS = 'activation_guide_dismiss',
+
     // poll
     CREATE_ORB_POLL_SUCCESS = 'orb_poll_create_success',
     CREATE_X_POLL_SUCCESS = 'x_poll_create_success',
@@ -762,6 +768,38 @@ export interface Events extends Record<EventId, Event> {
     [EventId.EMAIL_REMINDER_CLICK]: {
         type: EventType.Interact;
         parameters: {};
+    };
+    [EventId.ACTIVATION_GUIDE_EXPOSE]: {
+        type: EventType.Access;
+        parameters: {
+            /** Whether the engage step (post, like or comment) was already done when the card showed. */
+            step_engage_done: boolean;
+            /** Whether the prediction step (a market detail opened) was already done when the card showed. */
+            step_prediction_done: boolean;
+        };
+    };
+    [EventId.ACTIVATION_GUIDE_STEP_COMPLETE]: {
+        type: EventType.Interact;
+        parameters: {
+            /** Which step of the guide was completed. */
+            step: 'engage' | 'prediction';
+        };
+    };
+    [EventId.ACTIVATION_GUIDE_COMPLETE]: {
+        type: EventType.Interact;
+        parameters: {
+            /** Milliseconds from signup seeding the guide to both steps being done. */
+            duration_ms: number;
+        };
+    };
+    [EventId.ACTIVATION_GUIDE_DISMISS]: {
+        type: EventType.Interact;
+        parameters: {
+            /** Whether the engage step was done when the visitor closed the card. */
+            step_engage_done: boolean;
+            /** Whether the prediction step was done when the visitor closed the card. */
+            step_prediction_done: boolean;
+        };
     };
     [EventId.SHARE_ICON_CLICK]: {
         type: EventType.Interact;

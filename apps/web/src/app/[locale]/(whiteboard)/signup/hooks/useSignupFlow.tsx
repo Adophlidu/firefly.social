@@ -12,6 +12,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { playSignupAudio, preloadSignupAudio } from '#/app/[locale]/(whiteboard)/signup/pages/audio.js';
 import { queryClient } from '#/configs/queryClient.js';
+import { seedActivationGuide } from '#/helpers/activationGuide.js';
 import { enqueueErrorMessage, enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { getAllAccounts } from '#/helpers/getAllProfiles.js';
 import { getSignupRedirectPath } from '#/helpers/getSignupRedirectPath.js';
@@ -210,6 +211,9 @@ export function useSignupFlow() {
         if (flow.completed) return;
         flow.markCompleted();
         captureSignupFlowCompleteEvent(outcome, flow);
+        // Accounts this browser just created get the first-session activation guide (#11610);
+        // returning accounts are never seeded, so they never see the card.
+        if (flow.isNew && flow.accountId) seedActivationGuide(flow.accountId);
     }, []);
 
     // The post-login checks: wait for the metrics sync, read the account's connections and move

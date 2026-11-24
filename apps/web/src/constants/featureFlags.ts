@@ -11,4 +11,7 @@ export const FEATURE_FLAGS = {
     // LTP-1 comments: every surface with a Comments tab — perps, token, and
     // prediction (Polymarket event) pages.
     comments: envs.external.NEXT_PUBLIC_TRADING_COMMENTS === STATUS.Enabled,
+    // First-session activation guide: the signup seeding, the right-rail card and its
+    // activation_guide_* events.
+    activationGuide: envs.external.NEXT_PUBLIC_ACTIVATION_GUIDE === STATUS.Enabled,
 } as const;

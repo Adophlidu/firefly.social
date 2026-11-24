@@ -56,6 +56,9 @@ msgstr "Refunded"
 msgid "Code font size"
 msgstr "Code font size"
 
+msgid "See what the crowd is betting on"
+msgstr "See what the crowd is betting on"
+
 msgid "Volume"
 msgstr "Volume"
 
@@ -3434,6 +3437,9 @@ msgstr "Failed to load archived chats."
 msgid "Theme"
 msgstr "Theme"
 
+msgid "Join the conversation"
+msgstr "Join the conversation"
+
 msgid "Past"
 msgstr "Past"
 
@@ -6310,6 +6316,9 @@ msgstr "Reduced"
 msgid "perps.feed.action.reversed"
 msgstr "Reversed"
 
+msgid "Browse predictions"
+msgstr "Browse predictions"
+
 msgid "Install Skill"
 msgstr "Install Skill"
 
@@ -8133,6 +8142,9 @@ msgstr "Order Filled: {side} {amount} {coin} @ ${averagePrice}"
 msgid "Open the app to access your account"
 msgstr "Open the app to access your account"
 
+msgid "Explore a prediction"
+msgstr "Explore a prediction"
+
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 
@@ -8855,6 +8867,9 @@ msgstr "Target"
 msgid "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 msgstr "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 
+msgid "Post, like, or comment on anything"
+msgstr "Post, like, or comment on anything"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
 msgstr "Failed to block @{0} on {sourceName}."
@@ -8983,6 +8998,9 @@ msgstr "Show size in {coinName}"
 
 msgid "You are about to open:"
 msgstr "You are about to open:"
+
+msgid "Get started"
+msgstr "Get started"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

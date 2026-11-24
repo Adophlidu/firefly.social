@@ -4,6 +4,7 @@ import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTable
 import { UnreachableError } from '@dimensiondev/utils/error';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
+import { completeActivationStep } from '#/providers/telemetry/captureActivationGuideEvent.js';
 import { getPostEventParameters, getSelfPostEventParameters } from '#/providers/telemetry/getPostEventParameters.js';
 import { getWalletEventParameters } from '#/providers/telemetry/getWalletEventParameters.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
@@ -97,6 +98,10 @@ export function capturePostActionEvent(
         const eventIds = resolvePostActionEventIds(post.source);
         const eventId = eventIds[action];
         if (!eventId) return;
+
+        // A like, reply or quote completes the activation guide's first step (#11610); an unlike
+        // or undo does not (the step never un-completes once done).
+        if (action === 'like' || action === 'reply' || action === 'quote') completeActivationStep('engage');
 
         return TelemetryProvider.captureEvent(eventId, {
             ...(action === 'delete' ? getSelfPostEventParameters(post) : getPostEventParameters(post)),

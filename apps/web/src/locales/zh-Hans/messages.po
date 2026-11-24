@@ -55,6 +55,9 @@ msgstr "已退款"
 msgid "Code font size"
 msgstr "代码字号"
 
+msgid "See what the crowd is betting on"
+msgstr "看看大家都在押注什么"
+
 msgid "Volume"
 msgstr "交易量"
 
@@ -3419,6 +3422,9 @@ msgstr "无法加载已归档的聊天。"
 msgid "Theme"
 msgstr "主题"
 
+msgid "Join the conversation"
+msgstr "加入对话"
+
 msgid "Past"
 msgstr "过去"
 
@@ -6274,6 +6280,9 @@ msgstr "已减仓"
 msgid "perps.feed.action.reversed"
 msgstr "已反向开仓"
 
+msgid "Browse predictions"
+msgstr "浏览预测"
+
 msgid "Install Skill"
 msgstr "安装技能"
 
@@ -8090,6 +8099,9 @@ msgstr "订单已成交：{side} {amount} {coin}，均价 ${averagePrice}"
 msgid "Open the app to access your account"
 msgstr "打开应用以访问你的账号"
 
+msgid "Explore a prediction"
+msgstr "探索预测市场"
+
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "如果你使用不同的社交账号创建了多个 Firefly 账户，删除此账户可以帮助你整合社交账号。但如果你仍想访问另一个社交账号绑定的 Firefly 钱包，建议你切换账户，而不是删除账户。"
 
@@ -8810,6 +8822,9 @@ msgstr "目标"
 msgid "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 msgstr "你正在尝试连接与当前Firefly活跃账户不一致的其他账户。请重试。"
 
+msgid "Post, like, or comment on anything"
+msgstr "发布、点赞或评论任意内容"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
 msgstr "在 {sourceName} 上屏蔽 @{0} 失败。"
@@ -8937,6 +8952,9 @@ msgstr "以 {coinName} 显示数量"
 
 msgid "You are about to open:"
 msgstr "你即将打开："
+
+msgid "Get started"
+msgstr "开始使用"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

@@ -3,6 +3,7 @@ import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import dayjs from 'dayjs';
 
+import { completeActivationStep } from '#/providers/telemetry/captureActivationGuideEvent.js';
 import { getComposeEventParameters, type Options } from '#/providers/telemetry/getComposeEventParameters.js';
 import { getPostEventId, getPostEventParameters } from '#/providers/telemetry/getPostEventParameters.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
@@ -84,6 +85,9 @@ export function captureComposeSchedulePostEvent(
 export function captureComposeEvent(type: ComposeType, post: CompositePost, options: Options = {}) {
     const capture = async () => {
         const size = post.availableSources.length;
+
+        // A published post, reply or quote completes the activation guide's first step (#11610).
+        completeActivationStep('engage');
 
         // post created
         {

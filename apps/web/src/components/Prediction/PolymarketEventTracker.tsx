@@ -3,6 +3,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useEffect } from 'react';
 
+import { completeActivationStep } from '#/providers/telemetry/captureActivationGuideEvent.js';
 import {
     captureOpinionEventOpenSuccess,
     capturePolymarketCategoryView,
@@ -18,6 +19,10 @@ interface PolymarketEventTrackerProps {
 
 export function PolymarketEventTracker({ platform, eventSlug, tags }: PolymarketEventTrackerProps) {
     useEffect(() => {
+        // Opening a market detail (Polymarket or Opinion) completes the activation guide's
+        // second step (#11610); the /predictions list page does not mount this tracker.
+        completeActivationStep('prediction');
+
         if (platform === PredictionPlatform.Polymarket) {
             capturePolymarketEventOpenSuccess(eventSlug);
         } else if (platform === PredictionPlatform.Opinion) {

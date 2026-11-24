@@ -55,6 +55,9 @@ msgstr "返金済み"
 msgid "Code font size"
 msgstr "コードの文字サイズ"
 
+msgid "See what the crowd is betting on"
+msgstr "みんなが何に賭けているか見てみましょう"
+
 msgid "Volume"
 msgstr "取引量"
 
@@ -3419,6 +3422,9 @@ msgstr "アーカイブされたチャットの読み込みに失敗しました
 msgid "Theme"
 msgstr "テーマ"
 
+msgid "Join the conversation"
+msgstr "会話に参加する"
+
 msgid "Past"
 msgstr "過去"
 
@@ -6274,6 +6280,9 @@ msgstr "減少"
 msgid "perps.feed.action.reversed"
 msgstr "反転"
 
+msgid "Browse predictions"
+msgstr "予測を見る"
+
 msgid "Install Skill"
 msgstr "スキルをインストール"
 
@@ -8090,6 +8099,9 @@ msgstr "注文約定：{side} {amount} {coin} @ ${averagePrice}"
 msgid "Open the app to access your account"
 msgstr "アプリを開いてアカウントにアクセス"
 
+msgid "Explore a prediction"
+msgstr "予測市場をのぞいてみよう"
+
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "異なるソーシャルログインで複数の Firefly アカウントを作成している場合、このアカウントを削除するとソーシャルアカウントを1つに統合できます。ただし、別のソーシャルアカウントにリンクされた別の Firefly ウォレットにアクセスしたい場合は、削除ではなくアカウントの切り替えを検討してください。"
 
@@ -8810,6 +8822,9 @@ msgstr "ターゲット"
 msgid "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 msgstr "Firefly で現在アクティブなアカウントとは異なるアカウントを接続しようとしています。もう一度お試しください。"
 
+msgid "Post, like, or comment on anything"
+msgstr "投稿・いいね・コメントをしてみましょう"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} のブロックに失敗しました。"
@@ -8937,6 +8952,9 @@ msgstr "サイズを{coinName}で表示"
 
 msgid "You are about to open:"
 msgstr "次のサイトを開こうとしています："
+
+msgid "Get started"
+msgstr "はじめに"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."

@@ -74,6 +74,12 @@ export const telemetryEventDictionary: readonly TelemetryEventDefinition[] = [
     { name: 'email_reminder_expose', platforms: ['web'], type: 'access' },
     { name: 'email_reminder_click', platforms: ['web'], type: 'interact' },
 
+    // first-session activation guide
+    { name: 'activation_guide_expose', platforms: ['web'], type: 'access' },
+    { name: 'activation_guide_step_complete', platforms: ['web'], type: 'interact' },
+    { name: 'activation_guide_complete', platforms: ['web'], type: 'interact' },
+    { name: 'activation_guide_dismiss', platforms: ['web'], type: 'interact' },
+
     // poll
     { name: 'orb_poll_create_success', platforms: ['web'], type: 'interact' },
     { name: 'x_poll_create_success', platforms: ['web'], type: 'interact' },

@@ -6,6 +6,7 @@ import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { Section } from '@dimensiondev/ui/Section';
 import { memo, type ReactNode } from 'react';
 
+import { ActivationGuideCard } from '#/components/ActivationGuide/ActivationGuideCard.js';
 import { AsideAdvertisement } from '#/components/AsideAdvertisement.js';
 import { Calendar } from '#/components/Calendar/Calendar.js';
 import { SignedInSlot } from '#/components/SignedInSlot.js';
@@ -43,6 +44,8 @@ export const DefaultRightSidebarRecommendations = memo(function DefaultRightSide
         <>
             <AsideAdvertisement />
             {afterAd}
+            {/* The activation guide renders itself only for accounts this browser signed up (#11610). */}
+            <ActivationGuideCard />
             <WithinDiscover
                 otherwise={
                     <SignedInSlot signedIn={signedIn} placeholder={suggestionsSkeleton}>

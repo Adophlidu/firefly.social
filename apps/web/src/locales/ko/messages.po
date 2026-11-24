@@ -55,6 +55,9 @@ msgstr "환불됨"
 msgid "Code font size"
 msgstr "코드 글자 크기"
 
+msgid "See what the crowd is betting on"
+msgstr "사람들이 무엇에 베팅하는지 살펴보세요"
+
 msgid "Volume"
 msgstr "거래량"
 
@@ -3419,6 +3422,9 @@ msgstr "보관된 채팅을 불러오지 못했습니다."
 msgid "Theme"
 msgstr "테마"
 
+msgid "Join the conversation"
+msgstr "대화에 참여하세요"
+
 msgid "Past"
 msgstr "과거"
 
@@ -6274,6 +6280,9 @@ msgstr "감소됨"
 msgid "perps.feed.action.reversed"
 msgstr "반전됨"
 
+msgid "Browse predictions"
+msgstr "예측 둘러보기"
+
 msgid "Install Skill"
 msgstr "스킬 설치"
 
@@ -8090,6 +8099,9 @@ msgstr "주문 체결: {side} {amount} {coin} @ ${averagePrice}"
 msgid "Open the app to access your account"
 msgstr "앱을 열어 계정에 접근하세요"
 
+msgid "Explore a prediction"
+msgstr "예측 시장을 둘러보세요"
+
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "다른 소셜 로그인으로 여러 Firefly 계정을 만든 경우 이 계정을 삭제하면 소셜 계정을 하나로 통합하는 데 도움이 됩니다. 그러나 다른 소셜 계정에 연결된 다른 Firefly 지갑에 액세스하려는 경우 삭제 대신 계정 전환을 고려하세요."
 
@@ -8810,6 +8822,9 @@ msgstr "대상"
 msgid "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 msgstr "Firefly에서 현재 활성화된 계정과 다른 계정을 연결하려고 합니다. 다시 시도해 주세요."
 
+msgid "Post, like, or comment on anything"
+msgstr "무엇이든 게시하거나 좋아요·댓글을 남겨 보세요"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
 msgstr "{sourceName}에서 @{0} 차단에 실패했습니다."
@@ -8937,6 +8952,9 @@ msgstr "수량을 {coinName}(으)로 표시"
 
 msgid "You are about to open:"
 msgstr "다음 사이트를 열려고 합니다:"
+
+msgid "Get started"
+msgstr "시작하기"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "Failed to send your post to {0}."
