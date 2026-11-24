@@ -25,6 +25,11 @@ function createMutedProfileResultKey(payload: MutedProfilePayload) {
     return `${payload.viewerProfileId ?? 'anonymous'}:${payload.source}:${payload.profileId}`;
 }
 
+// Wallet addresses may come back checksummed; match them case-insensitively.
+function createRelationKey(source: Source, snsId: string) {
+    return `${source}:${source === Source.Wallet ? snsId.toLowerCase() : snsId}`;
+}
+
 interface MutedProfileResult {
     source: Source;
     profileId: string;
@@ -104,11 +109,11 @@ async function fetcher(
             const relationMap = new Map<string, boolean>();
             relations.forEach((relation) => {
                 const source = resolveSourceFromFireflyPlatform(relation.snsPlatform);
-                relationMap.set(`${source}:${relation.snsId}`, relation.blocked);
+                relationMap.set(createRelationKey(source, relation.snsId), relation.blocked);
             });
 
             fireflyPayloads.forEach((payload) => {
-                const key = `${payload.source}:${payload.profileId}`;
+                const key = createRelationKey(payload.source, payload.profileId);
                 const blocked = relationMap.get(key) ?? false;
 
                 results[createMutedProfileResultKey(payload)] = {

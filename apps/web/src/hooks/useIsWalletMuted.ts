@@ -1,8 +1,8 @@
-import { FireflyPlatform } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils/isValidAddress';
 import { useQuery } from '@tanstack/react-query';
 
-import { isProfileMuted } from '#/providers/firefly/endpoint/isProfileMuted.js';
+import { queryMutedProfile } from '#/batches/queryMutedProfiles.js';
 
 export function useIsWalletMuted(address: string, enabled = true) {
     const lowerAddress = address.toLowerCase();
@@ -10,6 +10,10 @@ export function useIsWalletMuted(address: string, enabled = true) {
     return useQuery({
         enabled,
         queryKey: ['address-is-muted', lowerAddress],
-        queryFn: () => isProfileMuted(FireflyPlatform.Wallet, isValidAddressEthereum(address) ? lowerAddress : address),
+        // Feeds mount one of these per wallet row and remount them while scrolling.
+        staleTime: 600_000,
+        // Batched with the other mute lookups instead of one muteRelation request per row.
+        queryFn: async () =>
+            (await queryMutedProfile(Source.Wallet, isValidAddressEthereum(address) ? lowerAddress : address)) ?? false,
     });
 }
