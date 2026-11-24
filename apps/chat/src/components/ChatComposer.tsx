@@ -98,7 +98,7 @@ export const ChatComposer = memo(function ChatComposer({
             onAddFiles={composer.addFiles}
             disabled={disabled || attachments.length >= MAX_CHAT_ATTACHMENTS}
             iconSize={mini ? 16 : 20}
-            className="size-8 text-main hover:bg-line"
+            className="size-8 rounded-lg text-main hover:bg-line"
         />
     );
     // The "+" sits at the left of the model switch's row. The mini window is too narrow for the disclaimer

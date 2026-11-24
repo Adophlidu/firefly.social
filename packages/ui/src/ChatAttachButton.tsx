@@ -50,10 +50,7 @@ export const ChatAttachButton = memo(function ChatAttachButton({
                     type="button"
                     aria-label={t`Attach`}
                     disabled={disabled}
-                    className={cn(
-                        'flex shrink-0 items-center justify-center rounded-full disabled:opacity-40',
-                        className,
-                    )}
+                    className={cn('flex shrink-0 items-center justify-center disabled:opacity-40', className)}
                     onClick={() => fileInputRef.current?.click()}
                 >
                     <AddIcon width={iconSize} height={iconSize} />
