@@ -87,7 +87,7 @@ export const ChatComposer = memo(function ChatComposer({
 
     const modelSwitch = modelSelector ? null : (
         <ChatModelSwitch
-            className={mini || !disclaimer ? 'ml-auto' : 'shrink-0'}
+            className={!mini && !disclaimer ? 'ml-auto' : 'shrink-0'}
             selectedModelId={selectedModelId}
             onSelectModel={onSelectModel}
             // Mini puts the switch in the input's own (isolated) row, where a downward menu on a

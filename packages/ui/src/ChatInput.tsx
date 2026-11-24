@@ -442,7 +442,8 @@ export const ChatInput = memo(function ChatInput({
                     </div>
 
                     <div
-                        className={cn('flex items-center gap-2 px-2 empty:hidden', {
+                        className={cn('flex items-center gap-2 empty:hidden', {
+                            'px-2': !compact,
                             'order-2 min-w-0 flex-1': hasToolbar,
                             'order-3': !hasToolbar,
                         })}
