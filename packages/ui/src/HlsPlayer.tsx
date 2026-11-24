@@ -100,6 +100,9 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     const retryTimerRef = useRef<number | null>(null);
     const staleEndReloadsRef = useRef(0);
     const wasLiveRef = useRef(false);
+    const inViewRef = useRef(false);
+    const manifestReadyRef = useRef(false);
+    const loadingFragmentsRef = useRef(false);
     const reloadOnStaleEndRef = useRef(reloadOnStaleEnd);
     reloadOnStaleEndRef.current = reloadOnStaleEnd;
     const onFatalErrorRef = useRef(onFatalError);
@@ -136,6 +139,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         if (retryTimerRef.current) window.clearTimeout(retryTimerRef.current);
         staleEndReloadsRef.current = 0;
         wasLiveRef.current = false;
+        manifestReadyRef.current = false;
+        loadingFragmentsRef.current = mode === 'live';
 
         const isM3U8 = src.toLowerCase().includes('.m3u8');
 
@@ -145,7 +150,11 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 // Low-latency mode chases the live edge aggressively, which hammers a
                 // flaky CDN; disable it so we keep a small cushion and tolerate gaps.
                 lowLatencyMode: false,
-                backBufferLength: 90,
+                // Non-live players fetch segments only near the viewport (see the observer below).
+                autoStartLoad: mode === 'live',
+                ...(mode === 'live'
+                    ? { backBufferLength: 90 }
+                    : { backBufferLength: 10, maxBufferLength: 10, maxMaxBufferLength: 30 }),
                 // The upstream CDN intermittently 403s tokens. Back off exponentially on
                 // segment errors instead of hammering the same dead URL — the live
                 // playlist refresh will hand out fresh tokens to recover with.
@@ -177,6 +186,10 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 },
             });
             hlsRef.current = hls;
+            const destroyHls = () => {
+                manifestReadyRef.current = false;
+                hls.destroy();
+            };
 
             hls.loadSource(src);
             hls.attachMedia(video);
@@ -185,6 +198,11 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 setLoading(false);
                 networkRetriesRef.current = 0;
                 wasLiveRef.current = data.levels.some((level: any) => level.details?.live);
+                manifestReadyRef.current = true;
+                if (!loadingFragmentsRef.current && inViewRef.current) {
+                    loadingFragmentsRef.current = true;
+                    hls.startLoad();
+                }
 
                 if (autoPlay && !enableViewportAutoPlay) {
                     video.muted = true;
@@ -249,7 +267,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                     break;
                                 }
                                 setError('unavailable');
-                                hls.destroy();
+                                destroyHls();
                                 onFatalErrorRef.current?.();
                                 break;
                             }
@@ -262,7 +280,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                             } else {
                                 // Source is unreachable; stop retrying so we don't flood requests.
                                 setError('unavailable');
-                                hls.destroy();
+                                destroyHls();
                                 onFatalErrorRef.current?.();
                             }
                             break;
@@ -273,7 +291,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                             break;
                         default:
                             setError('unrecoverable');
-                            hls.destroy();
+                            destroyHls();
                             onFatalErrorRef.current?.();
                             break;
                     }
@@ -343,6 +361,35 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         observer.observe(containerRef.current);
         return () => observer.disconnect();
     }, [enableViewportAutoPlay, hasInteracted]);
+
+    // A feed of videos would otherwise buffer every one of them; load only those near the viewport.
+    useEffect(() => {
+        const container = containerRef.current;
+        if (!container || mode === 'live') return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                inViewRef.current = entry.isIntersecting;
+                const hls = hlsRef.current;
+                const video = videoRef.current;
+                if (!hls || !manifestReadyRef.current) return;
+
+                if (entry.isIntersecting && !loadingFragmentsRef.current) {
+                    loadingFragmentsRef.current = true;
+                    hls.startLoad();
+                    if (mode === 'gif' && autoPlay) video?.play()?.catch(() => {});
+                } else if (!entry.isIntersecting && loadingFragmentsRef.current) {
+                    loadingFragmentsRef.current = false;
+                    video?.pause();
+                    hls.stopLoad();
+                }
+            },
+            { rootMargin: '200px 0px' },
+        );
+
+        observer.observe(container);
+        return () => observer.disconnect();
+    }, [mode, autoPlay]);
 
     useEffect(() => {
         if (mode === 'gif') return;
@@ -521,6 +568,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 onPlaying={() => setIsBuffering(false)}
                 className="size-full"
                 playsInline
+                preload="metadata"
                 loop={mode === 'gif'}
                 muted={mode === 'gif'}
                 poster={poster}
