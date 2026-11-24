@@ -1,7 +1,6 @@
 'use client';
 
-import type { PredictionPlatform } from '@dimensiondev/enums';
-import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
@@ -10,7 +9,8 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { ListInPage } from '#/components/ListInPage.js';
 import { PredictionTradeItem } from '#/components/Prediction/PredictionTradeItem.js';
 import { useLocale } from '#/hooks/useLocale.js';
-import { getPredictionTimelineByAddress } from '#/providers/firefly/prediction/getPredictionTimelineByAddress.js';
+import { getPolymarketUserActivity } from '#/providers/firefly/prediction/getPolymarketUserActivity.js';
+import { getProfile } from '#/providers/firefly/prediction/getProfile.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
@@ -59,15 +59,20 @@ export function PredictionTradeList({
 
     const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['bets', 'trades', address.toLowerCase(), locale],
-        queryFn: async ({ pageParam }) => {
+        queryFn: async ({ pageParam, signal }) => {
             const indicator = createIndicator(undefined, pageParam);
             try {
-                return await getPredictionTimelineByAddress({
-                    walletAddresses: [address],
-                    platforms: [platform],
+                // Only Polymarket has a data source here; the legacy timeline always returned
+                // an empty list for Opinion, so keep that behavior without a request.
+                if (platform !== PredictionPlatform.Polymarket) return createPageable([], indicator);
+                const proxyWallet = proxyAddress ?? (await getProfile(address))?.proxy;
+                if (!proxyWallet) return createPageable([], indicator);
+                return await getPolymarketUserActivity({
+                    owner: address,
+                    proxyWallet,
                     indicator,
-                    size: 15,
                     locale,
+                    signal,
                 });
             } catch {
                 return createPageable([], indicator);

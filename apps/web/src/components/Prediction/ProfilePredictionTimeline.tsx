@@ -1,6 +1,6 @@
 'use client';
 
-import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
+import { ScrollListKey, Source } from '@dimensiondev/enums';
 import type { NoResultsFallbackSize } from '@dimensiondev/ui/NoResultsFallback';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
@@ -12,11 +12,9 @@ import { PredictionActivityItem } from '#/components/Prediction/PredictionActivi
 import { enrichActivityWithFifa } from '#/helpers/prediction/fifaMatchResults.js';
 import { useFifaMatchResults } from '#/hooks/prediction/useFifaMatchResults.js';
 import { useLocale } from '#/hooks/useLocale.js';
-import { getPredictionTimelineByAddress } from '#/providers/firefly/prediction/getPredictionTimelineByAddress.js';
+import { getPolymarketActivityTimelineByAddress } from '#/providers/firefly/prediction/getPolymarketUserActivity.js';
 import { captureProfilePolymarketLinkClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
-
-const PLATFORMS: PredictionPlatform[] = [PredictionPlatform.Polymarket];
 
 interface ProfilePredictionTimelineProps {
     address: string;
@@ -36,14 +34,9 @@ export const ProfilePredictionTimeline = memo<ProfilePredictionTimelineProps>(fu
 
     const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['bets', 'list', 'profile', address.toLowerCase(), locale],
-        queryFn: async ({ pageParam }) => {
+        queryFn: async ({ pageParam, signal }) => {
             const indicator = createIndicator(undefined, pageParam);
-            return getPredictionTimelineByAddress({
-                walletAddresses: [address],
-                indicator,
-                platforms: PLATFORMS,
-                locale,
-            });
+            return getPolymarketActivityTimelineByAddress({ address, indicator, locale, signal });
         },
         initialPageParam: '',
         getNextPageParam: (lastPage) => lastPage.nextIndicator?.id,
