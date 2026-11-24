@@ -16,7 +16,8 @@ import type { Profile } from '#/providers/types/SocialMedia.js';
 export function Mutuals({ profile }: { profile: Profile }) {
     const myProfile = useCurrentProfile(profile.source);
 
-    const enabledMutuals = !isSameProfile(myProfile, profile);
+    // Mutuals are relative to the viewer, so there are none to show while signed out of this source.
+    const enabledMutuals = !!myProfile && !isSameProfile(myProfile, profile);
     const profileId = profile.profileId;
     const source = profile.source;
 

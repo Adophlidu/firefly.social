@@ -29,7 +29,10 @@ export async function getBskyCommentsById(
     if (!AppBskyFeed.isThreadViewPost(data.thread)) {
         return createPageable(EMPTY_LIST, createIndicator(indicator));
     }
-    const preferences = await runInSafeAsync(() => bskySessionHolder.agent.getPreferences({ signal }), { signal });
+    // Preferences belong to a signed-in account; the public AppView answers 501 without one.
+    const preferences = did
+        ? await runInSafeAsync(() => bskySessionHolder.agent.getPreferences({ signal }), { signal })
+        : null;
     const replies = compact(
         data.thread.replies?.map((x) => {
             if (!AppBskyFeed.isThreadViewPost(x)) return null;

@@ -15,6 +15,9 @@ export async function getBskyMutualFollowers(
     indicator?: PageIndicator,
     signal?: AbortSignal,
 ): Promise<Pageable<Profile, PageIndicator>> {
+    // Known followers are relative to the viewer; the public AppView answers 401 without a session.
+    if (!bskySessionHolder.session) return createPageable([], createIndicator(indicator));
+
     const response = await bskySessionHolder.agent.app.bsky.graph.getKnownFollowers(
         {
             actor: profileId,
