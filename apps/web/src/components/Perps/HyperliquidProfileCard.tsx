@@ -10,13 +10,15 @@ import { memo } from 'react';
 
 import { formatPerpsAccountBalance } from '#/components/Perps/formatPerpsAccountBalance.js';
 import { useHyperliquidProfileAccount } from '#/components/Perps/useHyperliquidProfileAccount.js';
+import { Link } from '#/esm/Link.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
 
 interface HyperliquidProfileCardProps {
     address: string;
 }
 
 /**
- * Non-clickable profile card showing a wallet's Hyperliquid Portfolio and
+ * Profile card, linking to the Perps profile page, showing a wallet's Hyperliquid Portfolio and
  * unrealized PnL. Reads directly from Hyperliquid's public endpoints via
  * {@link useHyperliquidProfileAccount}, so it needs no auth or
  * PerpsClientProvider. Values match the perps account page in apps/wallet;
@@ -34,7 +36,10 @@ export const HyperliquidProfileCard = memo<HyperliquidProfileCardProps>(function
     if (isLoading || !hasActivity) return null;
 
     return (
-        <div className="flex flex-col gap-3 rounded-xl bg-bg p-3 md:flex-row">
+        <Link
+            href={RouteResolver.perpsProfile(address)}
+            className="flex flex-col gap-3 rounded-xl bg-bg p-3 transition-colors hover:bg-lightBg md:flex-row"
+        >
             <div className="flex min-w-0 flex-1 shrink-0 items-center gap-2 text-main">
                 <HypeliquidIcon width={32} height={32} className="shrink-0 text-[#00C2A8]" />
                 <div className="flex h-9 min-w-0 flex-1 flex-col items-start">
@@ -43,7 +48,16 @@ export const HyperliquidProfileCard = memo<HyperliquidProfileCardProps>(function
                     </div>
                     <div className="flex items-center text-small font-medium text-second">
                         {formatAddressEthereum(address, 4, 2)}
-                        <CopyTextButton className="ml-2 text-second" text={address} />
+                        <CopyTextButton
+                            className="ml-2 text-second"
+                            text={address}
+                            data-prevent-progress
+                            onClick={(event) => {
+                                // The card is a link; copying must not open the Perps profile.
+                                event.preventDefault();
+                                event.stopPropagation();
+                            }}
+                        />
                     </div>
                 </div>
             </div>
@@ -67,6 +81,6 @@ export const HyperliquidProfileCard = memo<HyperliquidProfileCardProps>(function
                     </div>
                 </div>
             </div>
-        </div>
+        </Link>
     );
 });

@@ -487,6 +487,10 @@ msgstr "{0}명이 듣는 중"
 msgid "No trades found"
 msgstr "거래 내역 없음"
 
+#. placeholder {0}: order.triggerPx
+msgid "Trigger {0}"
+msgstr "트리거 {0}"
+
 msgid "Expand"
 msgstr "펼치기"
 
@@ -533,6 +537,9 @@ msgstr "코드를 사용했습니다."
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "합계({0})"
+
+msgid "Orders"
+msgstr "주문"
 
 msgid "1H Moneyline"
 msgstr "전반 머니라인"
@@ -620,6 +627,9 @@ msgstr "최대 시도 횟수를 초과했습니다. 나중에 다시 시도해 �
 
 msgid "FDV"
 msgstr "FDV"
+
+msgid "Very bearish"
+msgstr "강한 약세"
 
 msgid "To enhance your account security and ensure you receive critical notifications."
 msgstr "계정 보안을 강화하고 중요한 알림을 놓치지 않도록 하기 위해서입니다."
@@ -789,6 +799,10 @@ msgstr "연결된 지갑에서 가져온 연관 계정입니다. 기본 계정�
 msgid "Member"
 msgid_plural "Members"
 msgstr[0] "멤버"
+
+#. placeholder {0}: presentation.price
+msgid "Price {0}"
+msgstr "가격 {0}"
 
 msgid "Scroll tabs right"
 msgstr "탭 오른쪽으로 스크롤"
@@ -969,6 +983,9 @@ msgstr "바닥 구간"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "{amount} {symbol}이(가) <0>Firefly 지갑</0>으로 수령되었습니다."
 
+msgid "Margin usage"
+msgstr "증거금 사용률"
+
 msgid "Rewards"
 msgstr "보상"
 
@@ -1112,6 +1129,9 @@ msgstr "탈취 공격."
 
 msgid "{displayCoin} price chart"
 msgstr "{displayCoin} 가격 차트"
+
+msgid "7d PnL"
+msgstr "7일 손익"
 
 msgid "Failed to like snapshot."
 msgstr "스냅샷 좋아요에 실패했습니다."
@@ -1393,10 +1413,6 @@ msgstr "언더"
 msgid "×{0} shares"
 msgstr "×{0} 지분"
 
-#. placeholder {0}: dateFormatter.format(since)
-msgid "Based on the {fills} most recent fills since {0}. Leverage is that of the open positions."
-msgstr "{0} 이후 최근 체결 {fills}건을 기준으로 합니다. 레버리지는 보유 중인 포지션 기준입니다."
-
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC 롱/숏 비율 (4시간)"
 
@@ -1454,6 +1470,9 @@ msgstr "자신에 대해 소개해 주세요!"
 
 msgid "Connect Telegram?"
 msgstr "Telegram을 연결하시겠습니까?"
+
+msgid "Trading stats"
+msgstr "거래 통계"
 
 #. placeholder {0}: post.stats.quotes
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bquote%7D+other+%7Bquotes%7D%7D&pluralize_on=0
@@ -1876,6 +1895,9 @@ msgstr "다른 계정"
 msgid "Followed by {0}"
 msgstr "{0}이(가) 팔로우합니다"
 
+msgid "No history in this period"
+msgstr "이 기간에는 기록이 없습니다"
+
 msgid "Price · Change(24h)"
 msgstr "가격 · 변동(24h)"
 
@@ -2167,6 +2189,9 @@ msgstr "Cast 가져오기"
 
 msgid "Mark"
 msgstr "마크"
+
+msgid "Bullish"
+msgstr "강세"
 
 msgid "It is wallet retrieved from public verifiable data registries or our entity algorithm. Please add this wallet to set as primary wallet."
 msgstr "공개 검증 데이터 레지스트리 또는 당사 알고리즘에서 가져온 지갑입니다. 기본 지갑으로 설정하려면 이 지갑을 추가하세요."
@@ -2523,6 +2548,9 @@ msgstr "대화 너비"
 msgid "No polymarket event found."
 msgstr "Polymarket 이벤트를 찾을 수 없습니다."
 
+msgid "{payments} payments"
+msgstr "{payments}건"
+
 msgid "No order-book data."
 msgstr "호가창 데이터가 없습니다."
 
@@ -2641,6 +2669,9 @@ msgstr "<0>Firefly 모바일 앱</0><1/> 또는 <2>카메라 앱</2>으로 QR �
 
 msgid "Connector"
 msgstr "커넥터"
+
+msgid "Bearish"
+msgstr "약세"
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "이 Telegram 링크는 이 브라우저에서 요청한 것이 아닙니다. Telegram을 연결하려면 Firefly에서 다시 시작해 주세요."
@@ -2779,6 +2810,10 @@ msgstr "모바일 QR 로그인이 중단되었습니다. 다시 시도해 주세
 msgid "Wallet added successfully"
 msgstr "지갑이 추가되었습니다"
 
+#. placeholder {0}: recentResults.length
+msgid "Latest {0} closed trades, oldest first"
+msgstr "최근 {0}건의 청산, 왼쪽이 오래된 순"
+
 msgid "Send Transaction"
 msgstr "트랜잭션 전송"
 
@@ -2805,9 +2840,6 @@ msgstr "클럽 회원만 이 게시물에 답글을 달 수 있습니다."
 
 msgid "+{remainingCount} others"
 msgstr "외 {remainingCount}개"
-
-msgid "Open positions"
-msgstr "보유 포지션"
 
 msgid "There is no data available for display."
 msgstr "표시할 데이터가 없습니다."
@@ -2900,6 +2932,11 @@ msgstr "거래 횟수"
 msgid "Move every chat to Archived chats."
 msgstr "모든 채팅을 보관된 채팅으로 이동합니다."
 
+#. placeholder {0}: formatPerpsMarketUsd(longNotional).display
+#. placeholder {1}: formatPerpsMarketUsd(shortNotional).display
+msgid "{0} long · {1} short"
+msgstr "롱 {0} · 숏 {1}"
+
 msgid "Sign in via Firefly App"
 msgstr "Firefly 앱으로 로그인"
 
@@ -2951,11 +2988,18 @@ msgstr "럭키 드롭은 {0}에서만 사용할 수 있습니다"
 msgid "Your account is requesting to sign in to mobile. Please confirm that the device is with you and that it is you who is signing in"
 msgstr "계정이 모바일 로그인을 요청하고 있습니다. 해당 기기가 회원님과 함께 있는지, 본인이 로그인하는지 확인해 주세요"
 
+msgid "Liquidation"
+msgstr "청산"
+
 msgid "Failed to like the post."
 msgstr "게시물 좋아요에 실패했습니다."
 
 msgid "Failed to remove draft. Please try again."
 msgstr "임시 저장 삭제에 실패했습니다. 다시 시도해 주세요."
+
+#. placeholder {0}: formatPerpsMarketUsd(freeMargin).display
+msgid "{0} free"
+msgstr "여유 {0}"
 
 msgid "Profile details"
 msgstr "프로필 상세"
@@ -2996,6 +3040,9 @@ msgstr "사용자 이름은 {extra}자를 초과할 수 없습니다"
 
 msgid "No archived chats."
 msgstr "보관된 채팅이 없습니다."
+
+msgid "Open orders"
+msgstr "미체결 주문"
 
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "Firefly에서 {handleOrEnsOrAddress} 팔로우 취소에 실패했습니다."
@@ -3499,6 +3546,9 @@ msgstr "다크웹 거래."
 msgid "Don't have an invite code? <0>Join the waitlist</0>"
 msgstr "초대 코드가 없으신가요? <0>대기자 명단에 등록하기</0>"
 
+msgid "Transfers"
+msgstr "이체"
+
 msgid "Resolution"
 msgstr "결산"
 
@@ -3703,6 +3753,9 @@ msgstr "익명 모드에서 이 페이지를 떠나면 콘텐츠가 사라집니
 msgid "Perpetuals account"
 msgstr "무기한 계약 계정"
 
+msgid "Entire position"
+msgstr "전체 포지션"
+
 msgid "Apple ID"
 msgstr "Apple ID"
 
@@ -3744,6 +3797,9 @@ msgstr "다시 연결"
 
 msgid "No suspected malicious behavior found."
 msgstr "악성 행위가 의심되지 않습니다."
+
+msgid "24h PnL"
+msgstr "24시간 손익"
 
 msgid "Failed to load history."
 msgstr "기록을 불러오지 못했습니다."
@@ -3943,6 +3999,9 @@ msgstr "내부 서버 오류입니다. 나중에 다시 시도해 주세요."
 msgid "Some search results could not be loaded."
 msgstr "일부 검색 결과를 불러올 수 없습니다."
 
+msgid "Vault deposit"
+msgstr "볼트 예치"
+
 msgid "No cybercrime involved."
 msgstr "사이버 범죄가 관련되어 있지 않습니다."
 
@@ -3970,6 +4029,9 @@ msgstr "{0}용 커넥터를 찾을 수 없습니다"
 #. placeholder {0}: channel.id
 msgid "Unmute /{0}"
 msgstr "/{0} 숨김 해제"
+
+msgid "Sent"
+msgstr "보냄"
 
 msgid "Reply notifications"
 msgstr "답변 알림"
@@ -4048,6 +4110,9 @@ msgstr "인수(선택)"
 
 msgid "Failed to delete post."
 msgstr "게시물 삭제에 실패했습니다."
+
+msgid "No funding in the last 24 hours"
+msgstr "지난 24시간 동안 펀딩비가 없습니다"
 
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "숨겨진 소유자 기능이 포함되어 있지 않습니다. 숨겨진 소유자가 있으면 프로젝트 소유자가 컨트랙트를 제어할 수 있습니다."
@@ -4162,6 +4227,9 @@ msgstr "새로고침"
 msgid "Not staked"
 msgstr "미스테이킹"
 
+msgid "Last {fills} fills since {date}"
+msgstr "{date} 이후 최근 {fills}건 체결"
+
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -4216,6 +4284,10 @@ msgstr "다음"
 
 msgid "Failed to send."
 msgstr "전송에 실패했습니다."
+
+#. placeholder {0}: formatPerpsMarketUsd(longNotional + shortNotional).display
+msgid "{0} notional"
+msgstr "명목가치 {0}"
 
 msgid "Matters article"
 msgstr "Matters 아티클"
@@ -4559,6 +4631,9 @@ msgstr "제한: <0>하루 {0}게시물</0>, {1}초 간격(게시물, 답글, 인
 msgid "Platform fee"
 msgstr "플랫폼 수수료"
 
+msgid "Vault withdrawal"
+msgstr "볼트 인출"
+
 msgid "Asset-Backed Stablecoins"
 msgstr "자산 담보 스테이블코인"
 
@@ -4735,9 +4810,6 @@ msgstr "거래 내역"
 msgid "Loading account data…"
 msgstr "계정 데이터를 불러오는 중…"
 
-msgid "Long / Short"
-msgstr "롱 / 숏"
-
 msgid "30D"
 msgstr "30일"
 
@@ -4795,6 +4867,9 @@ msgstr "리포스트가 취소되었습니다"
 
 msgid "<0>You</0> retruthed"
 msgstr "<0>회원님</0>이 리포스트했습니다"
+
+msgid "Hyperliquid PnL leaderboard"
+msgstr "Hyperliquid 손익 순위"
 
 msgctxt "GIF category"
 msgid "Love"
@@ -4880,6 +4955,9 @@ msgstr "사인 해독"
 
 msgid "Write File"
 msgstr "파일 쓰기"
+
+msgid "Leverage"
+msgstr "레버리지"
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
@@ -5355,6 +5433,9 @@ msgstr "추가"
 msgid "Expired"
 msgstr "만료됨"
 
+msgid "Funding, last 24 hours"
+msgstr "지난 24시간 펀딩비"
+
 #. placeholder {0}: formatFileSize(maxGifSize)
 msgid "Failed to upload. Gif size exceeds {0}"
 msgstr "업로드에 실패했습니다. GIF 크기가 {0}을(를) 초과합니다"
@@ -5764,6 +5845,9 @@ msgstr "지갑 잔액"
 msgid "Saved on {0}"
 msgstr "{0}에 저장됨"
 
+msgid "All-time PnL"
+msgstr "누적 손익"
+
 msgid "No Farcaster notifications yet"
 msgstr "아직 Farcaster 알림이 없습니다"
 
@@ -5940,6 +6024,9 @@ msgstr "거래를 중단할 수 있는 코드가 발견되지 않았습니다."
 msgid "PnL"
 msgstr "손익"
 
+msgid "Trade history"
+msgstr "거래 내역"
+
 msgid "Show size in USD"
 msgstr "수량을 USD로 표시"
 
@@ -6091,8 +6178,14 @@ msgstr "{0} 게임"
 msgid "Failed to load memories."
 msgstr "메모리를 불러오지 못했습니다."
 
+msgid "After fees"
+msgstr "수수료 차감 후"
+
 msgid "Firefly Rewards"
 msgstr "Firefly 리워드"
+
+msgid "Withdraw"
+msgstr "출금"
 
 msgid "The external reference price reported to Hyperliquid."
 msgstr "Hyperliquid에 보고되는 외부 참조 가격입니다."
@@ -6213,6 +6306,9 @@ msgstr "미디어 오류. 복구를 시도하는 중..."
 msgid "Firefly AI reads this to decide when the skill applies."
 msgstr "Firefly AI는 이 설명을 읽고 스킬을 언제 쓸지 판단합니다."
 
+msgid "Very bullish"
+msgstr "강한 강세"
+
 msgid "Not Found"
 msgstr "찾을 수 없음"
 
@@ -6321,6 +6417,9 @@ msgstr "토"
 msgid "✦ Final results are subject to Firefly’s official announcement."
 msgstr "✦ 최종 결과는 Firefly 공식 발표를 따릅니다."
 
+msgid "Perps to Spot"
+msgstr "선물에서 현물로"
+
 msgid "Both Teams Destroy Barracks"
 msgstr "양 팀 막사 파괴"
 
@@ -6359,6 +6458,9 @@ msgstr "이 게시물의 리포스트가 제한되어 있습니다."
 
 msgid "This article is no longer available"
 msgstr "이 아티클은 더 이상 이용할 수 없습니다"
+
+msgid "30d PnL"
+msgstr "30일 손익"
 
 msgid "Connecting Wallet"
 msgstr "지갑 연결 중"
@@ -7026,9 +7128,6 @@ msgstr "아바타 파일을 읽지 못했습니다. 다시 시도해 주세요."
 msgid "My Accounts"
 msgstr "내 계정"
 
-msgid "Recent trades"
-msgstr "최근 거래"
-
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -7294,6 +7393,9 @@ msgstr "연결 시간이 초과되었습니다. 나중에 다시 시도해 주�
 
 msgid "Updating todos"
 msgstr "할 일 업데이트 중"
+
+msgid "* Only the earliest payments of the period could be read."
+msgstr "* 이 기간의 앞부분 기록만 읽을 수 있었습니다."
 
 msgid "Failed to disconnect"
 msgstr "연결 해제에 실패했습니다"
@@ -7977,6 +8079,9 @@ msgstr "Firefly 지갑"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "로그인 과정이 중단되었습니다. 다시 시도해 주세요"
 
+msgid "Reward"
+msgstr "보상"
+
 msgid "Access Denied"
 msgstr "액세스 거부됨"
 
@@ -8195,9 +8300,6 @@ msgstr "자주 거래"
 msgid "{0} shares"
 msgstr "{0}주"
 
-msgid "Avg. leverage"
-msgstr "평균 레버리지"
-
 msgid "Members"
 msgstr "멤버"
 
@@ -8379,6 +8481,9 @@ msgstr "채널 검색"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "이 작업은 취소할 수 없으며 초안이 사라집니다."
+
+msgid "No Hyperliquid trader found."
+msgstr "Hyperliquid 트레이더를 찾을 수 없습니다."
 
 msgid "Margin added."
 msgstr "마진이 추가되었습니다."
@@ -8825,6 +8930,9 @@ msgstr "Firefly에서 현재 활성화된 계정과 다른 계정을 연결하�
 msgid "Post, like, or comment on anything"
 msgstr "무엇이든 게시하거나 좋아요·댓글을 남겨 보세요"
 
+msgid "No transfers in the last 90 days"
+msgstr "지난 90일 동안 이체가 없습니다"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
 msgstr "{sourceName}에서 @{0} 차단에 실패했습니다."
@@ -8899,6 +9007,9 @@ msgstr "로딩 중..."
 
 msgid "Your session has expired. Please sign in again."
 msgstr "세션이 만료되었습니다. 다시 로그인해 주세요."
+
+msgid "Spot to Perps"
+msgstr "현물에서 선물로"
 
 msgid "Connections"
 msgstr "연결"

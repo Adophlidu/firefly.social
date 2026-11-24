@@ -47,11 +47,7 @@ import {
     isValidOpenOrderEdit,
     normalizeOpenOrderEditInput,
 } from '#/components/Perps/openOrderEdit.js';
-import {
-    getOpenOrderPresentation,
-    getOpenOrderTpslChildren,
-    type OpenOrderDirection,
-} from '#/components/Perps/openOrderPresentation.js';
+import { getOpenOrderPresentation, getOpenOrderTpslChildren } from '#/components/Perps/openOrderPresentation.js';
 import type { PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
 import { PerpsComments } from '#/components/Perps/PerpsComments.js';
 import {
@@ -59,6 +55,7 @@ import {
     formatPerpsMarginUsd,
     formatPerpsPnlUsd,
 } from '#/components/Perps/perpsNumberPresentation.js';
+import { FillDirectionLabel, OrderDirectionLabel, OrderTypeLabel } from '#/components/Perps/PerpsOrderLabels.js';
 import { PerpsPositionShareButton } from '#/components/Perps/PerpsPositionShareButton.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsTopTraders } from '#/components/Perps/PerpsTopTraders.js';
@@ -109,53 +106,6 @@ function formatDateTime(timestamp: number) {
 
 function EmptyState({ children }: { children: React.ReactNode }) {
     return <NoResultsFallback size="sm" fill className="h-[120px]" message={children} />;
-}
-
-function OrderDirectionLabel({ direction }: { direction: OpenOrderDirection }) {
-    switch (direction) {
-        case 'long':
-            return <Trans>Long</Trans>;
-        case 'short':
-            return <Trans>Short</Trans>;
-        case 'close-long':
-            return <Trans>Close Long</Trans>;
-        case 'close-short':
-            return <Trans>Close Short</Trans>;
-    }
-}
-
-function OrderTypeLabel({ orderType }: { orderType: string }) {
-    switch (orderType) {
-        case 'Market':
-            return <Trans>Market</Trans>;
-        case 'Limit':
-            return <Trans>Limit</Trans>;
-        case 'Stop Market':
-            return <Trans>Stop Market</Trans>;
-        case 'Stop Limit':
-            return <Trans>Stop Limit</Trans>;
-        case 'Take Profit Market':
-            return <Trans>Take Profit Market</Trans>;
-        case 'Take Profit Limit':
-            return <Trans>Take Profit Limit</Trans>;
-        default:
-            return orderType;
-    }
-}
-
-function FillDirectionLabel({ direction }: { direction: string }) {
-    switch (direction) {
-        case 'Open Long':
-            return <Trans>Open Long</Trans>;
-        case 'Close Long':
-            return <Trans>Close Long</Trans>;
-        case 'Open Short':
-            return <Trans>Open Short</Trans>;
-        case 'Close Short':
-            return <Trans>Close Short</Trans>;
-        default:
-            return direction;
-    }
 }
 
 function TriggerConditionLabel({ condition }: { condition: string }) {

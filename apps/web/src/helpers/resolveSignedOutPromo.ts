@@ -56,6 +56,7 @@ const RULES: Rule[] = [
     { route: '/article/:id', page: 'article', loginCard: true, banner: true },
     { route: '/polymarket/profile/:address', page: 'wallet-profile', loginCard: true },
     { route: '/opinion/profile/:address', page: 'wallet-profile', loginCard: true },
+    { route: '/perps/profile/:address', page: 'wallet-profile', loginCard: true },
     { route: '/polymarket/event/:id', page: 'prediction-event' },
     { route: '/opinion/event/:id', page: 'prediction-event' },
     { route: '/token/:exchange', page: 'token' },

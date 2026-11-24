@@ -490,6 +490,10 @@ msgstr "{0} listening"
 msgid "No trades found"
 msgstr "No trades found"
 
+#. placeholder {0}: order.triggerPx
+msgid "Trigger {0}"
+msgstr "Trigger {0}"
+
 msgid "Expand"
 msgstr "Expand"
 
@@ -536,6 +540,9 @@ msgstr "Code redeemed."
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "Total ({0})"
+
+msgid "Orders"
+msgstr "Orders"
 
 msgid "1H Moneyline"
 msgstr "1H Moneyline"
@@ -623,6 +630,9 @@ msgstr "You have exceeded the maximum number of attempts. Please try again later
 
 msgid "FDV"
 msgstr "FDV"
+
+msgid "Very bearish"
+msgstr "Very bearish"
 
 msgid "To enhance your account security and ensure you receive critical notifications."
 msgstr "To enhance your account security and ensure you receive critical notifications."
@@ -794,6 +804,10 @@ msgid "Member"
 msgid_plural "Members"
 msgstr[0] "Member"
 msgstr[1] "Members"
+
+#. placeholder {0}: presentation.price
+msgid "Price {0}"
+msgstr "Price {0}"
 
 msgid "Scroll tabs right"
 msgstr "Scroll tabs right"
@@ -975,6 +989,9 @@ msgstr "Bottom zone"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 
+msgid "Margin usage"
+msgstr "Margin usage"
+
 msgid "Rewards"
 msgstr "Rewards"
 
@@ -1118,6 +1135,9 @@ msgstr "Stealing attack."
 
 msgid "{displayCoin} price chart"
 msgstr "{displayCoin} price chart"
+
+msgid "7d PnL"
+msgstr "7d PnL"
 
 msgid "Failed to like snapshot."
 msgstr "Failed to like snapshot."
@@ -1401,10 +1421,6 @@ msgstr "Under"
 msgid "×{0} shares"
 msgstr "×{0} shares"
 
-#. placeholder {0}: dateFormatter.format(since)
-msgid "Based on the {fills} most recent fills since {0}. Leverage is that of the open positions."
-msgstr "Based on the {fills} most recent fills since {0}. Leverage is that of the open positions."
-
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC Long/Short Ratio (4h)"
 
@@ -1462,6 +1478,9 @@ msgstr "Tell us something about you!"
 
 msgid "Connect Telegram?"
 msgstr "Connect Telegram?"
+
+msgid "Trading stats"
+msgstr "Trading stats"
 
 #. placeholder {0}: post.stats.quotes
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bquote%7D+other+%7Bquotes%7D%7D&pluralize_on=0
@@ -1885,6 +1904,9 @@ msgstr "Other accounts"
 msgid "Followed by {0}"
 msgstr "Followed by {0}"
 
+msgid "No history in this period"
+msgstr "No history in this period"
+
 msgid "Price · Change(24h)"
 msgstr "Price · Change(24h)"
 
@@ -2177,6 +2199,9 @@ msgstr "Get Cast"
 
 msgid "Mark"
 msgstr "Mark"
+
+msgid "Bullish"
+msgstr "Bullish"
 
 msgid "It is wallet retrieved from public verifiable data registries or our entity algorithm. Please add this wallet to set as primary wallet."
 msgstr "It is wallet retrieved from public verifiable data registries or our entity algorithm. Please add this wallet to set as primary wallet."
@@ -2534,6 +2559,9 @@ msgstr "Transcript width"
 msgid "No polymarket event found."
 msgstr "No polymarket event found."
 
+msgid "{payments} payments"
+msgstr "{payments} payments"
+
 msgid "No order-book data."
 msgstr "No order-book data."
 
@@ -2652,6 +2680,9 @@ msgstr "Scan the QR code with the <0>Firefly mobile app</0><1/>or <2>Camera app<
 
 msgid "Connector"
 msgstr "Connector"
+
+msgid "Bearish"
+msgstr "Bearish"
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
@@ -2791,6 +2822,10 @@ msgstr "Mobile QR login is interrupted. Please try again."
 msgid "Wallet added successfully"
 msgstr "Wallet added successfully"
 
+#. placeholder {0}: recentResults.length
+msgid "Latest {0} closed trades, oldest first"
+msgstr "Latest {0} closed trades, oldest first"
+
 msgid "Send Transaction"
 msgstr "Send Transaction"
 
@@ -2817,9 +2852,6 @@ msgstr "Only club members can reply to this post."
 
 msgid "+{remainingCount} others"
 msgstr "+{remainingCount} others"
-
-msgid "Open positions"
-msgstr "Open positions"
 
 msgid "There is no data available for display."
 msgstr "There is no data available for display."
@@ -2912,6 +2944,11 @@ msgstr "Traded"
 msgid "Move every chat to Archived chats."
 msgstr "Move every chat to Archived chats."
 
+#. placeholder {0}: formatPerpsMarketUsd(longNotional).display
+#. placeholder {1}: formatPerpsMarketUsd(shortNotional).display
+msgid "{0} long · {1} short"
+msgstr "{0} long · {1} short"
+
 msgid "Sign in via Firefly App"
 msgstr "Sign in via Firefly App"
 
@@ -2963,11 +3000,18 @@ msgstr "Lucky drop is only available on {0}"
 msgid "Your account is requesting to sign in to mobile. Please confirm that the device is with you and that it is you who is signing in"
 msgstr "Your account is requesting to sign in to mobile. Please confirm that the device is with you and that it is you who is signing in"
 
+msgid "Liquidation"
+msgstr "Liquidation"
+
 msgid "Failed to like the post."
 msgstr "Failed to like the post."
 
 msgid "Failed to remove draft. Please try again."
 msgstr "Failed to remove draft. Please try again."
+
+#. placeholder {0}: formatPerpsMarketUsd(freeMargin).display
+msgid "{0} free"
+msgstr "{0} free"
 
 msgid "Profile details"
 msgstr "Profile details"
@@ -3008,6 +3052,9 @@ msgstr "User Name should not exceed {extra} characters"
 
 msgid "No archived chats."
 msgstr "No archived chats."
+
+msgid "Open orders"
+msgstr "Open orders"
 
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
@@ -3515,6 +3562,9 @@ msgstr "Darkweb transactions."
 msgid "Don't have an invite code? <0>Join the waitlist</0>"
 msgstr "Don't have an invite code? <0>Join the waitlist</0>"
 
+msgid "Transfers"
+msgstr "Transfers"
+
 msgid "Resolution"
 msgstr "Resolution"
 
@@ -3720,6 +3770,9 @@ msgstr "Content will be lost when leaving this page in anonymous mode."
 msgid "Perpetuals account"
 msgstr "Perpetuals account"
 
+msgid "Entire position"
+msgstr "Entire position"
+
 msgid "Apple ID"
 msgstr "Apple ID"
 
@@ -3761,6 +3814,9 @@ msgstr "Reconnect"
 
 msgid "No suspected malicious behavior found."
 msgstr "No suspected malicious behavior found."
+
+msgid "24h PnL"
+msgstr "24h PnL"
 
 msgid "Failed to load history."
 msgstr "Failed to load history."
@@ -3962,6 +4018,9 @@ msgstr "Internal Server Error. Please try again later."
 msgid "Some search results could not be loaded."
 msgstr "Some search results could not be loaded."
 
+msgid "Vault deposit"
+msgstr "Vault deposit"
+
 msgid "No cybercrime involved."
 msgstr "No cybercrime involved."
 
@@ -3990,6 +4049,9 @@ msgstr "No connector found for {0}"
 #. placeholder {0}: channel.id
 msgid "Unmute /{0}"
 msgstr "Unmute /{0}"
+
+msgid "Sent"
+msgstr "Sent"
 
 msgid "Reply notifications"
 msgstr "Reply notifications"
@@ -4068,6 +4130,9 @@ msgstr "Arguments (optional)"
 
 msgid "Failed to delete post."
 msgstr "Failed to delete post."
+
+msgid "No funding in the last 24 hours"
+msgstr "No funding in the last 24 hours"
 
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
@@ -4183,6 +4248,9 @@ msgstr "Reload"
 msgid "Not staked"
 msgstr "Not staked"
 
+msgid "Last {fills} fills since {date}"
+msgstr "Last {fills} fills since {date}"
+
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -4238,6 +4306,10 @@ msgstr "Next"
 
 msgid "Failed to send."
 msgstr "Failed to send."
+
+#. placeholder {0}: formatPerpsMarketUsd(longNotional + shortNotional).display
+msgid "{0} notional"
+msgstr "{0} notional"
 
 msgid "Matters article"
 msgstr "Matters article"
@@ -4583,6 +4655,9 @@ msgstr "Limits: <0>{0} posts/day</0> with {1}-second intervals (applies to posts
 msgid "Platform fee"
 msgstr "Platform fee"
 
+msgid "Vault withdrawal"
+msgstr "Vault withdrawal"
+
 msgid "Asset-Backed Stablecoins"
 msgstr "Asset-Backed Stablecoins"
 
@@ -4760,9 +4835,6 @@ msgstr "Trading History"
 msgid "Loading account data…"
 msgstr "Loading account data…"
 
-msgid "Long / Short"
-msgstr "Long / Short"
-
 msgid "30D"
 msgstr "30D"
 
@@ -4820,6 +4892,9 @@ msgstr "Cancel repost successfully"
 
 msgid "<0>You</0> retruthed"
 msgstr "<0>You</0> retruthed"
+
+msgid "Hyperliquid PnL leaderboard"
+msgstr "Hyperliquid PnL leaderboard"
 
 msgctxt "GIF category"
 msgid "Love"
@@ -4905,6 +4980,9 @@ msgstr "Sign Decoded"
 
 msgid "Write File"
 msgstr "Write File"
+
+msgid "Leverage"
+msgstr "Leverage"
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
@@ -5384,6 +5462,9 @@ msgstr "Add"
 msgid "Expired"
 msgstr "Expired"
 
+msgid "Funding, last 24 hours"
+msgstr "Funding, last 24 hours"
+
 #. placeholder {0}: formatFileSize(maxGifSize)
 msgid "Failed to upload. Gif size exceeds {0}"
 msgstr "Failed to upload. Gif size exceeds {0}"
@@ -5795,6 +5876,9 @@ msgstr "Wallet Balance"
 msgid "Saved on {0}"
 msgstr "Saved on {0}"
 
+msgid "All-time PnL"
+msgstr "All-time PnL"
+
 msgid "No Farcaster notifications yet"
 msgstr "No Farcaster notifications yet"
 
@@ -5972,6 +6056,9 @@ msgstr "No codes found to suspend trading."
 msgid "PnL"
 msgstr "PnL"
 
+msgid "Trade history"
+msgstr "Trade history"
+
 msgid "Show size in USD"
 msgstr "Show size in USD"
 
@@ -6126,8 +6213,14 @@ msgstr "Game {0}"
 msgid "Failed to load memories."
 msgstr "Failed to load memories."
 
+msgid "After fees"
+msgstr "After fees"
+
 msgid "Firefly Rewards"
 msgstr "Firefly Rewards"
+
+msgid "Withdraw"
+msgstr "Withdraw"
 
 msgid "The external reference price reported to Hyperliquid."
 msgstr "The external reference price reported to Hyperliquid."
@@ -6249,6 +6342,9 @@ msgstr "Media error. Attempting recovery..."
 msgid "Firefly AI reads this to decide when the skill applies."
 msgstr "Firefly AI reads this to decide when the skill applies."
 
+msgid "Very bullish"
+msgstr "Very bullish"
+
 msgid "Not Found"
 msgstr "Not Found"
 
@@ -6358,6 +6454,9 @@ msgstr "Sat"
 msgid "✦ Final results are subject to Firefly’s official announcement."
 msgstr "✦ Final results are subject to Firefly’s official announcement."
 
+msgid "Perps to Spot"
+msgstr "Perps to Spot"
+
 msgid "Both Teams Destroy Barracks"
 msgstr "Both Teams Destroy Barracks"
 
@@ -6397,6 +6496,9 @@ msgstr "Reposts are restricted for this post."
 
 msgid "This article is no longer available"
 msgstr "This article is no longer available"
+
+msgid "30d PnL"
+msgstr "30d PnL"
 
 msgid "Connecting Wallet"
 msgstr "Connecting Wallet"
@@ -7066,9 +7168,6 @@ msgstr "Failed to read avatar file, please try again."
 msgid "My Accounts"
 msgstr "My Accounts"
 
-msgid "Recent trades"
-msgstr "Recent trades"
-
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -7335,6 +7434,9 @@ msgstr "The connection has timed out. Please try again later."
 
 msgid "Updating todos"
 msgstr "Updating todos"
+
+msgid "* Only the earliest payments of the period could be read."
+msgstr "* Only the earliest payments of the period could be read."
 
 msgid "Failed to disconnect"
 msgstr "Failed to disconnect"
@@ -8020,6 +8122,9 @@ msgstr "Firefly Wallet"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "Your sign-in process was interrupted, please try again"
 
+msgid "Reward"
+msgstr "Reward"
+
 msgid "Access Denied"
 msgstr "Access Denied"
 
@@ -8238,9 +8343,6 @@ msgstr "Most traded"
 msgid "{0} shares"
 msgstr "{0} shares"
 
-msgid "Avg. leverage"
-msgstr "Avg. leverage"
-
 msgid "Members"
 msgstr "Members"
 
@@ -8424,6 +8526,9 @@ msgstr "Search channel"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "This can’t be undone and you’ll lose your draft."
+
+msgid "No Hyperliquid trader found."
+msgstr "No Hyperliquid trader found."
 
 msgid "Margin added."
 msgstr "Margin added."
@@ -8870,6 +8975,9 @@ msgstr "You're trying to connect a different account than the one currently acti
 msgid "Post, like, or comment on anything"
 msgstr "Post, like, or comment on anything"
 
+msgid "No transfers in the last 90 days"
+msgstr "No transfers in the last 90 days"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
 msgstr "Failed to block @{0} on {sourceName}."
@@ -8945,6 +9053,9 @@ msgstr "Loading..."
 
 msgid "Your session has expired. Please sign in again."
 msgstr "Your session has expired. Please sign in again."
+
+msgid "Spot to Perps"
+msgstr "Spot to Perps"
 
 msgid "Connections"
 msgstr "Connections"

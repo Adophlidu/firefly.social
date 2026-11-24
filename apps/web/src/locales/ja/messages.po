@@ -487,6 +487,10 @@ msgstr "{0} 人が聴いています"
 msgid "No trades found"
 msgstr "取引が見つかりません"
 
+#. placeholder {0}: order.triggerPx
+msgid "Trigger {0}"
+msgstr "トリガー {0}"
+
 msgid "Expand"
 msgstr "展開"
 
@@ -533,6 +537,9 @@ msgstr "コードを引き換えました。"
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "合計({0})"
+
+msgid "Orders"
+msgstr "注文"
 
 msgid "1H Moneyline"
 msgstr "前半マネーライン"
@@ -620,6 +627,9 @@ msgstr "最大試行回数を超えました。後でもう一度お試しくだ
 
 msgid "FDV"
 msgstr "FDV"
+
+msgid "Very bearish"
+msgstr "強い弱気"
 
 msgid "To enhance your account security and ensure you receive critical notifications."
 msgstr "アカウントの安全性を高め、重要な通知を確実に受け取るためです。"
@@ -789,6 +799,10 @@ msgstr "接続されたウォレットから取得した関連アカウントで
 msgid "Member"
 msgid_plural "Members"
 msgstr[0] "メンバー"
+
+#. placeholder {0}: presentation.price
+msgid "Price {0}"
+msgstr "価格 {0}"
 
 msgid "Scroll tabs right"
 msgstr "タブを右にスクロール"
@@ -969,6 +983,9 @@ msgstr "底値圏"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "{amount} {symbol} を <0>Firefly ウォレット</0> に受け取りました。"
 
+msgid "Margin usage"
+msgstr "証拠金使用率"
+
 msgid "Rewards"
 msgstr "報酬"
 
@@ -1112,6 +1129,9 @@ msgstr "窃取攻撃。"
 
 msgid "{displayCoin} price chart"
 msgstr "{displayCoin}の価格チャート"
+
+msgid "7d PnL"
+msgstr "7日間損益"
 
 msgid "Failed to like snapshot."
 msgstr "スナップショットへのいいねに失敗しました。"
@@ -1393,10 +1413,6 @@ msgstr "アンダー"
 msgid "×{0} shares"
 msgstr "×{0} 口"
 
-#. placeholder {0}: dateFormatter.format(since)
-msgid "Based on the {fills} most recent fills since {0}. Leverage is that of the open positions."
-msgstr "{0} 以降の直近 {fills} 件の約定に基づきます。レバレッジは保有中のポジションのものです。"
-
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC ロング/ショート比率（4時間）"
 
@@ -1454,6 +1470,9 @@ msgstr "自己紹介をしてください！"
 
 msgid "Connect Telegram?"
 msgstr "Telegram を接続しますか？"
+
+msgid "Trading stats"
+msgstr "取引統計"
 
 #. placeholder {0}: post.stats.quotes
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bquote%7D+other+%7Bquotes%7D%7D&pluralize_on=0
@@ -1876,6 +1895,9 @@ msgstr "他のアカウント"
 msgid "Followed by {0}"
 msgstr "{0} にフォローされています"
 
+msgid "No history in this period"
+msgstr "この期間の履歴はありません"
+
 msgid "Price · Change(24h)"
 msgstr "価格・変動率（24時間）"
 
@@ -2167,6 +2189,9 @@ msgstr "Cast を取得"
 
 msgid "Mark"
 msgstr "マーク"
+
+msgid "Bullish"
+msgstr "強気"
 
 msgid "It is wallet retrieved from public verifiable data registries or our entity algorithm. Please add this wallet to set as primary wallet."
 msgstr "公開されている検証可能なデータレジストリまたは当社のアルゴリズムから取得したウォレットです。プライマリウォレットとして設定するには、このウォレットを追加してください。"
@@ -2523,6 +2548,9 @@ msgstr "会話の幅"
 msgid "No polymarket event found."
 msgstr "Polymarket イベントが見つかりません。"
 
+msgid "{payments} payments"
+msgstr "{payments} 件"
+
 msgid "No order-book data."
 msgstr "板情報のデータがありません。"
 
@@ -2641,6 +2669,9 @@ msgstr "<0>Firefly モバイルアプリ</0><1/>または <2>カメラアプリ<
 
 msgid "Connector"
 msgstr "コネクタ"
+
+msgid "Bearish"
+msgstr "弱気"
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "この Telegram リンクはこのブラウザからリクエストされたものではありません。Telegram を接続するには、Firefly からもう一度やり直してください。"
@@ -2779,6 +2810,10 @@ msgstr "モバイル QR ログインが中断されました。もう一度お�
 msgid "Wallet added successfully"
 msgstr "ウォレットが正常に追加されました"
 
+#. placeholder {0}: recentResults.length
+msgid "Latest {0} closed trades, oldest first"
+msgstr "直近 {0} 件の決済（左が古い順）"
+
 msgid "Send Transaction"
 msgstr "トランザクションを送信"
 
@@ -2805,9 +2840,6 @@ msgstr "クラブメンバーのみがこの投稿に返信できます。"
 
 msgid "+{remainingCount} others"
 msgstr "他{remainingCount}件"
-
-msgid "Open positions"
-msgstr "保有ポジション"
 
 msgid "There is no data available for display."
 msgstr "表示できるデータがありません。"
@@ -2900,6 +2932,11 @@ msgstr "取引数"
 msgid "Move every chat to Archived chats."
 msgstr "すべてのチャットをアーカイブされたチャットに移動します。"
 
+#. placeholder {0}: formatPerpsMarketUsd(longNotional).display
+#. placeholder {1}: formatPerpsMarketUsd(shortNotional).display
+msgid "{0} long · {1} short"
+msgstr "ロング {0} · ショート {1}"
+
 msgid "Sign in via Firefly App"
 msgstr "Firefly アプリでログイン"
 
@@ -2951,11 +2988,18 @@ msgstr "ラッキードロップは {0} でのみ利用可能です"
 msgid "Your account is requesting to sign in to mobile. Please confirm that the device is with you and that it is you who is signing in"
 msgstr "あなたのアカウントがモバイルへのログインをリクエストしています。デバイスが手元にあり、本人によるログインであることを確認してください"
 
+msgid "Liquidation"
+msgstr "清算"
+
 msgid "Failed to like the post."
 msgstr "投稿へのいいねに失敗しました。"
 
 msgid "Failed to remove draft. Please try again."
 msgstr "下書きの削除に失敗しました。もう一度お試しください。"
+
+#. placeholder {0}: formatPerpsMarketUsd(freeMargin).display
+msgid "{0} free"
+msgstr "空き {0}"
 
 msgid "Profile details"
 msgstr "プロフィール詳細"
@@ -2996,6 +3040,9 @@ msgstr "ユーザー名は {extra} 文字以内にしてください"
 
 msgid "No archived chats."
 msgstr "アーカイブされたチャットはありません。"
+
+msgid "Open orders"
+msgstr "未約定注文"
 
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "Firefly で {handleOrEnsOrAddress} のフォロー解除に失敗しました。"
@@ -3499,6 +3546,9 @@ msgstr "ダークウェブ取引。"
 msgid "Don't have an invite code? <0>Join the waitlist</0>"
 msgstr "招待コードをお持ちでない方は<0>ウェイトリストに登録</0>"
 
+msgid "Transfers"
+msgstr "送金"
+
 msgid "Resolution"
 msgstr "決議"
 
@@ -3703,6 +3753,9 @@ msgstr "匿名モードでこのページを離れると、コンテンツは失
 msgid "Perpetuals account"
 msgstr "無期限契約アカウント"
 
+msgid "Entire position"
+msgstr "ポジション全体"
+
 msgid "Apple ID"
 msgstr "Apple ID"
 
@@ -3744,6 +3797,9 @@ msgstr "再接続"
 
 msgid "No suspected malicious behavior found."
 msgstr "疑わしい悪意のある行為は検出されませんでした。"
+
+msgid "24h PnL"
+msgstr "24時間損益"
 
 msgid "Failed to load history."
 msgstr "履歴の読み込みに失敗しました。"
@@ -3943,6 +3999,9 @@ msgstr "内部サーバーエラー。後でもう一度お試しください。
 msgid "Some search results could not be loaded."
 msgstr "一部の検索結果を読み込めませんでした。"
 
+msgid "Vault deposit"
+msgstr "Vault 入金"
+
 msgid "No cybercrime involved."
 msgstr "サイバー犯罪は関与していません。"
 
@@ -3970,6 +4029,9 @@ msgstr "{0} のコネクターが見つかりません"
 #. placeholder {0}: channel.id
 msgid "Unmute /{0}"
 msgstr "/{0} のミュートを解除"
+
+msgid "Sent"
+msgstr "送金済み"
 
 msgid "Reply notifications"
 msgstr "返信の通知"
@@ -4048,6 +4110,9 @@ msgstr "引数（任意）"
 
 msgid "Failed to delete post."
 msgstr "投稿の削除に失敗しました。"
+
+msgid "No funding in the last 24 hours"
+msgstr "過去24時間の資金調達料はありません"
 
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "隠しオーナー機能は含まれていません。隠しオーナーがいる場合、プロジェクトオーナーがコントラクトを制御できる可能性があります。"
@@ -4162,6 +4227,9 @@ msgstr "再読み込み"
 msgid "Not staked"
 msgstr "未ステーキング"
 
+msgid "Last {fills} fills since {date}"
+msgstr "{date} 以降の直近 {fills} 件の約定"
+
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -4216,6 +4284,10 @@ msgstr "次へ"
 
 msgid "Failed to send."
 msgstr "送信に失敗しました。"
+
+#. placeholder {0}: formatPerpsMarketUsd(longNotional + shortNotional).display
+msgid "{0} notional"
+msgstr "想定元本 {0}"
 
 msgid "Matters article"
 msgstr "Matters 記事"
@@ -4559,6 +4631,9 @@ msgstr "制限: <0>1日 {0} 投稿</0>、{1} 秒間隔（投稿、返信、引�
 msgid "Platform fee"
 msgstr "プラットフォーム手数料"
 
+msgid "Vault withdrawal"
+msgstr "Vault 出金"
+
 msgid "Asset-Backed Stablecoins"
 msgstr "資産担保型ステーブルコイン"
 
@@ -4735,9 +4810,6 @@ msgstr "取引履歴"
 msgid "Loading account data…"
 msgstr "アカウントデータを読み込み中…"
 
-msgid "Long / Short"
-msgstr "ロング / ショート"
-
 msgid "30D"
 msgstr "30日"
 
@@ -4795,6 +4867,9 @@ msgstr "リポストのキャンセルに成功しました"
 
 msgid "<0>You</0> retruthed"
 msgstr "<0>あなた</0> がリトゥルースしました"
+
+msgid "Hyperliquid PnL leaderboard"
+msgstr "Hyperliquid 損益ランキング"
 
 msgctxt "GIF category"
 msgid "Love"
@@ -4880,6 +4955,9 @@ msgstr "サイン解読"
 
 msgid "Write File"
 msgstr "ファイルを書き込み"
+
+msgid "Leverage"
+msgstr "レバレッジ"
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
@@ -5355,6 +5433,9 @@ msgstr "追加"
 msgid "Expired"
 msgstr "期限切れ"
 
+msgid "Funding, last 24 hours"
+msgstr "過去24時間の資金調達料"
+
 #. placeholder {0}: formatFileSize(maxGifSize)
 msgid "Failed to upload. Gif size exceeds {0}"
 msgstr "アップロードに失敗しました。GIF のサイズが {0} を超えています"
@@ -5764,6 +5845,9 @@ msgstr "ウォレット残高"
 msgid "Saved on {0}"
 msgstr "{0} に保存"
 
+msgid "All-time PnL"
+msgstr "累計損益"
+
 msgid "No Farcaster notifications yet"
 msgstr "まだ Farcaster の通知はありません"
 
@@ -5940,6 +6024,9 @@ msgstr "取引を停止するコードは見つかりませんでした。"
 msgid "PnL"
 msgstr "損益"
 
+msgid "Trade history"
+msgstr "取引履歴"
+
 msgid "Show size in USD"
 msgstr "サイズをUSDで表示"
 
@@ -6091,8 +6178,14 @@ msgstr "ゲーム {0}"
 msgid "Failed to load memories."
 msgstr "メモリを読み込めませんでした。"
 
+msgid "After fees"
+msgstr "手数料控除後"
+
 msgid "Firefly Rewards"
 msgstr "Firefly リワード"
+
+msgid "Withdraw"
+msgstr "出金"
 
 msgid "The external reference price reported to Hyperliquid."
 msgstr "Hyperliquidに報告される外部参照価格です。"
@@ -6213,6 +6306,9 @@ msgstr "メディアエラー。復旧を試みています..."
 msgid "Firefly AI reads this to decide when the skill applies."
 msgstr "Firefly AI はこの説明を読んで、スキルを使うタイミングを判断します。"
 
+msgid "Very bullish"
+msgstr "強い強気"
+
 msgid "Not Found"
 msgstr "見つかりません"
 
@@ -6321,6 +6417,9 @@ msgstr "土"
 msgid "✦ Final results are subject to Firefly’s official announcement."
 msgstr "✦ 最終結果は Firefly の公式発表に準じます。"
 
+msgid "Perps to Spot"
+msgstr "パーペチュアルから現物へ"
+
 msgid "Both Teams Destroy Barracks"
 msgstr "両チームが兵舎を破壊"
 
@@ -6359,6 +6458,9 @@ msgstr "この投稿のリポストは制限されています。"
 
 msgid "This article is no longer available"
 msgstr "この記事は利用できなくなりました"
+
+msgid "30d PnL"
+msgstr "30日間損益"
 
 msgid "Connecting Wallet"
 msgstr "ウォレットを接続中"
@@ -7026,9 +7128,6 @@ msgstr "アバターファイルの読み込みに失敗しました。もう一
 msgid "My Accounts"
 msgstr "マイアカウント"
 
-msgid "Recent trades"
-msgstr "最近の取引"
-
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -7294,6 +7393,9 @@ msgstr "接続がタイムアウトしました。後でもう一度お試しく
 
 msgid "Updating todos"
 msgstr "To-do を更新中"
+
+msgid "* Only the earliest payments of the period could be read."
+msgstr "* この期間の最初の一部の記録のみ読み取れました。"
 
 msgid "Failed to disconnect"
 msgstr "切断に失敗しました"
@@ -7977,6 +8079,9 @@ msgstr "Firefly ウォレット"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "サインインプロセスが中断されました。もう一度お試しください"
 
+msgid "Reward"
+msgstr "報酬"
+
 msgid "Access Denied"
 msgstr "アクセス拒否"
 
@@ -8195,9 +8300,6 @@ msgstr "よく取引する銘柄"
 msgid "{0} shares"
 msgstr "{0} シェア"
 
-msgid "Avg. leverage"
-msgstr "平均レバレッジ"
-
 msgid "Members"
 msgstr "メンバー"
 
@@ -8379,6 +8481,9 @@ msgstr "チャンネルを検索"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "この操作は元に戻せず、下書きが失われます。"
+
+msgid "No Hyperliquid trader found."
+msgstr "Hyperliquid トレーダーが見つかりません。"
 
 msgid "Margin added."
 msgstr "証拠金を追加しました。"
@@ -8825,6 +8930,9 @@ msgstr "Firefly で現在アクティブなアカウントとは異なるアカ�
 msgid "Post, like, or comment on anything"
 msgstr "投稿・いいね・コメントをしてみましょう"
 
+msgid "No transfers in the last 90 days"
+msgstr "過去90日間の送金はありません"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} のブロックに失敗しました。"
@@ -8899,6 +9007,9 @@ msgstr "読み込み中..."
 
 msgid "Your session has expired. Please sign in again."
 msgstr "セッションの有効期限が切れました。もう一度サインインしてください。"
+
+msgid "Spot to Perps"
+msgstr "現物からパーペチュアルへ"
 
 msgid "Connections"
 msgstr "接続"

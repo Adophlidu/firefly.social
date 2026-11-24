@@ -391,7 +391,6 @@ export enum WalletProfileCategory {
     Transactions = 'transactions',
     Bets = 'bets',
     Prediction = 'prediction',
-    Perps = 'perps',
 }
 
 export type ProfileCategory = FollowCategory | SocialProfileCategory | WalletProfileCategory;

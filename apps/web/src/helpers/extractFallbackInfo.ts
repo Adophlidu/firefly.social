@@ -7,7 +7,8 @@ import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.j
 import type { WalletProfileInfo } from '#/providers/types/Firefly.js';
 
 type FallbackInfoSource = Source.Firefly | Source.Wallet | SocialSource;
-interface FallbackInfo {
+
+export interface FallbackInfo {
     name?: string;
     avatar?: string;
     profileId?: string;

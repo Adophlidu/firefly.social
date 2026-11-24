@@ -487,6 +487,10 @@ msgstr "{0} 位正在收听"
 msgid "No trades found"
 msgstr "暂无成交"
 
+#. placeholder {0}: order.triggerPx
+msgid "Trigger {0}"
+msgstr "触发价 {0}"
+
 msgid "Expand"
 msgstr "展开"
 
@@ -533,6 +537,9 @@ msgstr "兑换码已兑换。"
 #. placeholder {0}: unit === 'USDC' ? 'USDC' : coinDisplayName
 msgid "Total ({0})"
 msgstr "总计({0})"
+
+msgid "Orders"
+msgstr "委托"
 
 msgid "1H Moneyline"
 msgstr "1H 独赢"
@@ -620,6 +627,9 @@ msgstr "你已超过最大尝试次数，请稍后再试。"
 
 msgid "FDV"
 msgstr "FDV"
+
+msgid "Very bearish"
+msgstr "强烈看空"
 
 msgid "To enhance your account security and ensure you receive critical notifications."
 msgstr "提升账号安全性，确保你能收到重要通知。"
@@ -789,6 +799,10 @@ msgstr "这是从连接的钱包中检索到的关联账户。请登录以设置
 msgid "Member"
 msgid_plural "Members"
 msgstr[0] "成员"
+
+#. placeholder {0}: presentation.price
+msgid "Price {0}"
+msgstr "价格 {0}"
 
 msgid "Scroll tabs right"
 msgstr "向右滚动标签"
@@ -969,6 +983,9 @@ msgstr "抄底区间"
 msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "你领取的 {amount} {symbol} 已转入你的 <0>Firefly 钱包</0>。"
 
+msgid "Margin usage"
+msgstr "保证金使用率"
+
 msgid "Rewards"
 msgstr "奖励"
 
@@ -1112,6 +1129,9 @@ msgstr "窃取攻击。"
 
 msgid "{displayCoin} price chart"
 msgstr "{displayCoin} 价格图表"
+
+msgid "7d PnL"
+msgstr "7 日盈亏"
 
 msgid "Failed to like snapshot."
 msgstr "取消点赞失败。"
@@ -1393,10 +1413,6 @@ msgstr "小"
 msgid "×{0} shares"
 msgstr "×{0} 份"
 
-#. placeholder {0}: dateFormatter.format(since)
-msgid "Based on the {fills} most recent fills since {0}. Leverage is that of the open positions."
-msgstr "基于自 {0} 以来最近的 {fills} 笔成交。杠杆为当前持仓的杠杆。"
-
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC 多空比（4 小时）"
 
@@ -1454,6 +1470,9 @@ msgstr "说点关于你自己的事吧！"
 
 msgid "Connect Telegram?"
 msgstr "绑定 Telegram？"
+
+msgid "Trading stats"
+msgstr "交易统计"
 
 #. placeholder {0}: post.stats.quotes
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bquote%7D+other+%7Bquotes%7D%7D&pluralize_on=0
@@ -1876,6 +1895,9 @@ msgstr "其他账号"
 msgid "Followed by {0}"
 msgstr "已被 {0} 关注"
 
+msgid "No history in this period"
+msgstr "该时段没有记录"
+
 msgid "Price · Change(24h)"
 msgstr "价格 · 涨跌幅(24h)"
 
@@ -2167,6 +2189,9 @@ msgstr "获取 Cast"
 
 msgid "Mark"
 msgstr "标记"
+
+msgid "Bullish"
+msgstr "看多"
 
 msgid "It is wallet retrieved from public verifiable data registries or our entity algorithm. Please add this wallet to set as primary wallet."
 msgstr "这是从公开数据库或我们的算法中检索到的钱包。请先添加此钱包再设置为主钱包。"
@@ -2523,6 +2548,9 @@ msgstr "对话宽度"
 msgid "No polymarket event found."
 msgstr "未找到相关的 Polymarket 事件。"
 
+msgid "{payments} payments"
+msgstr "{payments} 笔"
+
 msgid "No order-book data."
 msgstr "暂无订单簿数据。"
 
@@ -2641,6 +2669,9 @@ msgstr "使用 <0>Firefly 移动端应用</0><1/>或 <2>相机</2> 扫描二维�
 
 msgid "Connector"
 msgstr "连接器"
+
+msgid "Bearish"
+msgstr "看空"
 
 msgid "This Telegram link was not requested from this browser. To connect Telegram, start again from Firefly."
 msgstr "此 Telegram 链接不是从当前浏览器发起的。如需绑定 Telegram，请在 Firefly 中重新发起。"
@@ -2779,6 +2810,10 @@ msgstr "移动端二维码登录已中断。请重试。"
 msgid "Wallet added successfully"
 msgstr "添加钱包成功"
 
+#. placeholder {0}: recentResults.length
+msgid "Latest {0} closed trades, oldest first"
+msgstr "最近 {0} 笔平仓，从左到右由旧到新"
+
 msgid "Send Transaction"
 msgstr "发送交易"
 
@@ -2805,9 +2840,6 @@ msgstr "只有圈子成员才能回复此帖子。"
 
 msgid "+{remainingCount} others"
 msgstr "其他 {remainingCount} 个"
-
-msgid "Open positions"
-msgstr "当前持仓"
 
 msgid "There is no data available for display."
 msgstr "没有可显示的数据。"
@@ -2900,6 +2932,11 @@ msgstr "交易次数"
 msgid "Move every chat to Archived chats."
 msgstr "将所有聊天移至已归档的聊天。"
 
+#. placeholder {0}: formatPerpsMarketUsd(longNotional).display
+#. placeholder {1}: formatPerpsMarketUsd(shortNotional).display
+msgid "{0} long · {1} short"
+msgstr "多 {0} · 空 {1}"
+
 msgid "Sign in via Firefly App"
 msgstr "通过 Firefly App 登录"
 
@@ -2951,11 +2988,18 @@ msgstr "红包仅支持 {0}"
 msgid "Your account is requesting to sign in to mobile. Please confirm that the device is with you and that it is you who is signing in"
 msgstr "您的账户正请求登录移动端。请确认该设备就在您身边，且为您本人正在进行登录操作"
 
+msgid "Liquidation"
+msgstr "强平"
+
 msgid "Failed to like the post."
 msgstr "点赞失败。"
 
 msgid "Failed to remove draft. Please try again."
 msgstr "删除草稿失败。请重试。"
+
+#. placeholder {0}: formatPerpsMarketUsd(freeMargin).display
+msgid "{0} free"
+msgstr "可用 {0}"
 
 msgid "Profile details"
 msgstr "个人资料详情"
@@ -2996,6 +3040,9 @@ msgstr "用户名长度不能超过 {extra} 个字符"
 
 msgid "No archived chats."
 msgstr "没有已归档的聊天。"
+
+msgid "Open orders"
+msgstr "当前委托"
 
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "未能在 Firefly 上取消关注 @{handleOrEnsOrAddress}。"
@@ -3499,6 +3546,9 @@ msgstr "暗网交易。"
 msgid "Don't have an invite code? <0>Join the waitlist</0>"
 msgstr "没有邀请码？<0>加入候补名单</0>"
 
+msgid "Transfers"
+msgstr "转账"
+
 msgid "Resolution"
 msgstr "结算结果"
 
@@ -3703,6 +3753,9 @@ msgstr "匿名模式下离开此页面内容将丢失。"
 msgid "Perpetuals account"
 msgstr "永续合约账户"
 
+msgid "Entire position"
+msgstr "全部仓位"
+
 msgid "Apple ID"
 msgstr "Apple ID"
 
@@ -3744,6 +3797,9 @@ msgstr "重新连接"
 
 msgid "No suspected malicious behavior found."
 msgstr "未发现疑似恶意行为。"
+
+msgid "24h PnL"
+msgstr "24 小时盈亏"
 
 msgid "Failed to load history."
 msgstr "加载历史记录失败。"
@@ -3943,6 +3999,9 @@ msgstr "内部服务错误。请稍后重试。"
 msgid "Some search results could not be loaded."
 msgstr "部分搜索结果无法加载。"
 
+msgid "Vault deposit"
+msgstr "金库存入"
+
 msgid "No cybercrime involved."
 msgstr "不涉及网络犯罪。"
 
@@ -3970,6 +4029,9 @@ msgstr "未找到 {0} 的连接器"
 #. placeholder {0}: channel.id
 msgid "Unmute /{0}"
 msgstr "取消隐藏 /{0}"
+
+msgid "Sent"
+msgstr "转出"
 
 msgid "Reply notifications"
 msgstr "回复通知"
@@ -4048,6 +4110,9 @@ msgstr "参数（可选）"
 
 msgid "Failed to delete post."
 msgstr "删除帖子失败。"
+
+msgid "No funding in the last 24 hours"
+msgstr "过去 24 小时没有资金费"
 
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "未包含隐藏所有者功能。如果存在隐藏所有者，项目所有者可能有能力控制合约。"
@@ -4162,6 +4227,9 @@ msgstr "重新加载"
 msgid "Not staked"
 msgstr "未质押"
 
+msgid "Last {fills} fills since {date}"
+msgstr "自 {date} 以来最近 {fills} 笔成交"
+
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
 msgid "# share"
@@ -4216,6 +4284,10 @@ msgstr "下一步"
 
 msgid "Failed to send."
 msgstr "发布失败。"
+
+#. placeholder {0}: formatPerpsMarketUsd(longNotional + shortNotional).display
+msgid "{0} notional"
+msgstr "名义价值 {0}"
 
 msgid "Matters article"
 msgstr "Matters 文章"
@@ -4559,6 +4631,9 @@ msgstr "限制：<0>每日 {0} 帖</0>，间隔 {1} 秒（适用于帖子、回�
 msgid "Platform fee"
 msgstr "平台费用"
 
+msgid "Vault withdrawal"
+msgstr "金库取出"
+
 msgid "Asset-Backed Stablecoins"
 msgstr "资产抵押稳定币"
 
@@ -4735,9 +4810,6 @@ msgstr "交易记录"
 msgid "Loading account data…"
 msgstr "正在加载账户数据…"
 
-msgid "Long / Short"
-msgstr "多 / 空"
-
 msgid "30D"
 msgstr "30天"
 
@@ -4795,6 +4867,9 @@ msgstr "取消转发成功"
 
 msgid "<0>You</0> retruthed"
 msgstr "<0>你</0> 已转发"
+
+msgid "Hyperliquid PnL leaderboard"
+msgstr "Hyperliquid 盈亏排行榜"
 
 msgctxt "GIF category"
 msgid "Love"
@@ -4880,6 +4955,9 @@ msgstr "卦象解读"
 
 msgid "Write File"
 msgstr "写入文件"
+
+msgid "Leverage"
+msgstr "杠杆"
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
@@ -5355,6 +5433,9 @@ msgstr "添加"
 msgid "Expired"
 msgstr "已过期"
 
+msgid "Funding, last 24 hours"
+msgstr "过去 24 小时资金费"
+
 #. placeholder {0}: formatFileSize(maxGifSize)
 msgid "Failed to upload. Gif size exceeds {0}"
 msgstr "上传失败。动图超过最大限制 {0}"
@@ -5764,6 +5845,9 @@ msgstr "钱包余额"
 msgid "Saved on {0}"
 msgstr "已保存在 {0}"
 
+msgid "All-time PnL"
+msgstr "历史盈亏"
+
 msgid "No Farcaster notifications yet"
 msgstr "暂无 Farcaster 通知"
 
@@ -5940,6 +6024,9 @@ msgstr "没有发现可以暂停交易的代码。"
 msgid "PnL"
 msgstr "盈亏"
 
+msgid "Trade history"
+msgstr "交易历史"
+
 msgid "Show size in USD"
 msgstr "以 USD 显示数量"
 
@@ -6091,8 +6178,14 @@ msgstr "第 {0} 局"
 msgid "Failed to load memories."
 msgstr "无法加载记忆。"
 
+msgid "After fees"
+msgstr "已扣手续费"
+
 msgid "Firefly Rewards"
 msgstr "Firefly 奖励"
+
+msgid "Withdraw"
+msgstr "提现"
 
 msgid "The external reference price reported to Hyperliquid."
 msgstr "报告给 Hyperliquid 的外部参考价格。"
@@ -6213,6 +6306,9 @@ msgstr "媒体出错，正在尝试恢复…"
 msgid "Firefly AI reads this to decide when the skill applies."
 msgstr "Firefly AI 会根据这段描述判断何时使用该技能。"
 
+msgid "Very bullish"
+msgstr "强烈看多"
+
 msgid "Not Found"
 msgstr "未发现内容"
 
@@ -6321,6 +6417,9 @@ msgstr "六"
 msgid "✦ Final results are subject to Firefly’s official announcement."
 msgstr "✦ 最终结果以 Firefly 官方公告为准"
 
+msgid "Perps to Spot"
+msgstr "合约转现货"
+
 msgid "Both Teams Destroy Barracks"
 msgstr "双方均摧毁兵营"
 
@@ -6359,6 +6458,9 @@ msgstr "此帖子的转发已受限。"
 
 msgid "This article is no longer available"
 msgstr "文章已不存在"
+
+msgid "30d PnL"
+msgstr "30 日盈亏"
 
 msgid "Connecting Wallet"
 msgstr "连接中钱包"
@@ -7026,9 +7128,6 @@ msgstr "头像读取失败，请重试"
 msgid "My Accounts"
 msgstr "我的账户"
 
-msgid "Recent trades"
-msgstr "最近交易"
-
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -7294,6 +7393,9 @@ msgstr "连接已经超时。请稍后重试。"
 
 msgid "Updating todos"
 msgstr "正在更新待办"
+
+msgid "* Only the earliest payments of the period could be read."
+msgstr "* 仅读取到该时段最早的部分记录。"
 
 msgid "Failed to disconnect"
 msgstr "断开绑定失败"
@@ -7977,6 +8079,9 @@ msgstr "Firefly 钱包"
 msgid "Your sign-in process was interrupted, please try again"
 msgstr "您的登录流程已中断，请重试"
 
+msgid "Reward"
+msgstr "奖励"
+
 msgid "Access Denied"
 msgstr "访问被拒绝"
 
@@ -8195,9 +8300,6 @@ msgstr "常交易"
 msgid "{0} shares"
 msgstr "{0} 份"
 
-msgid "Avg. leverage"
-msgstr "平均杠杆"
-
 msgid "Members"
 msgstr "成员"
 
@@ -8379,6 +8481,9 @@ msgstr "搜索圈子"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "此操作无法撤销，您将丢失您的草稿。"
+
+msgid "No Hyperliquid trader found."
+msgstr "未找到该 Hyperliquid 交易员。"
 
 msgid "Margin added."
 msgstr "保证金已添加。"
@@ -8825,6 +8930,9 @@ msgstr "你正在尝试连接与当前Firefly活跃账户不一致的其他账�
 msgid "Post, like, or comment on anything"
 msgstr "发布、点赞或评论任意内容"
 
+msgid "No transfers in the last 90 days"
+msgstr "过去 90 天没有转账"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
 msgstr "在 {sourceName} 上屏蔽 @{0} 失败。"
@@ -8899,6 +9007,9 @@ msgstr "加载中..."
 
 msgid "Your session has expired. Please sign in again."
 msgstr "您的会话已过期。请重新登录。"
+
+msgid "Spot to Perps"
+msgstr "现货转合约"
 
 msgid "Connections"
 msgstr "连接"

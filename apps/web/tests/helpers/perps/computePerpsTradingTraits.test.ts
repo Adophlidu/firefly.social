@@ -57,6 +57,16 @@ describe('computePerpsTradingTraits', () => {
         expect(traits.realizedPnl).toBe(15);
     });
 
+    test('lists the results of the latest 20 closing orders, oldest first', () => {
+        const fills = Array.from({ length: 22 }, (_, index) => close(index % 2 ? 5 : -5, { time: 1_000 + index }));
+        // Hyperliquid sends the newest fill first.
+        const traits = computePerpsTradingTraits(fills.toReversed());
+
+        expect(traits.recentResults).toHaveLength(20);
+        expect(traits.recentResults.slice(0, 3)).toEqual([false, true, false]);
+        expect(traits.recentResults.at(-1)).toBe(true);
+    });
+
     test('gives no win rate for fewer than five closed trades', () => {
         const traits = computePerpsTradingTraits([close(10), close(10), close(10), close(10)]);
 
@@ -64,31 +74,24 @@ describe('computePerpsTradingTraits', () => {
         expect(traits.winRate).toBeUndefined();
     });
 
-    test('measures long bias on opened notional, flips included', () => {
+    test('lists the five most traded markets by notional share, with their realized PnL', () => {
         const traits = computePerpsTradingTraits([
-            fill({ dir: 'Open Long', px: '100', sz: '6' }),
-            fill({ dir: 'Short > Long', px: '100', sz: '1' }),
-            fill({ dir: 'Open Short', px: '100', sz: '2' }),
-            fill({ dir: 'Long > Short', px: '100', sz: '1' }),
-            // Closing does not say which way the trader leans.
-            close(0, { px: '100', sz: '50' }),
-        ]);
-
-        expect(traits.longShare).toBe(0.7);
-    });
-
-    test('lists the three most traded markets by notional share', () => {
-        const traits = computePerpsTradingTraits([
-            fill({ coin: 'BTC', px: '100', sz: '5' }),
-            fill({ coin: 'ETH', px: '100', sz: '3' }),
-            fill({ coin: 'xyz:TSLA', px: '100', sz: '1.5' }),
+            fill({ coin: 'BTC', px: '100', sz: '4' }),
+            close(30, { coin: 'BTC', px: '100', sz: '1', fee: '1' }),
+            fill({ coin: 'ETH', px: '100', sz: '2' }),
+            close(-12, { coin: 'ETH', px: '100', sz: '1' }),
+            fill({ coin: 'xyz:TSLA', px: '100', sz: '1' }),
             fill({ coin: 'SOL', px: '100', sz: '0.5' }),
+            fill({ coin: 'DOGE', px: '100', sz: '0.3' }),
+            fill({ coin: 'PEPE', px: '100', sz: '0.2' }),
         ]);
 
         expect(traits.topCoins).toEqual([
-            { coin: 'BTC', share: 0.5 },
-            { coin: 'ETH', share: 0.3 },
-            { coin: 'xyz:TSLA', share: 0.15 },
+            { coin: 'BTC', share: 0.5, realizedPnl: 29 },
+            { coin: 'ETH', share: 0.3, realizedPnl: -12 },
+            { coin: 'xyz:TSLA', share: 0.1, realizedPnl: 0 },
+            { coin: 'SOL', share: 0.05, realizedPnl: 0 },
+            { coin: 'DOGE', share: 0.03, realizedPnl: 0 },
         ]);
     });
 
@@ -103,7 +106,7 @@ describe('computePerpsTradingTraits', () => {
         expect(traits.fills).toBe(2);
         expect(traits.since).toBe(2_000);
         expect(traits.realizedPnl).toBe(0);
-        expect(traits.topCoins).toEqual([{ coin: 'BTC', share: 1 }]);
+        expect(traits.topCoins).toEqual([{ coin: 'BTC', share: 1, realizedPnl: 0 }]);
     });
 
     test('has nothing to say about an account without perps fills', () => {
@@ -113,7 +116,7 @@ describe('computePerpsTradingTraits', () => {
             closedTrades: 0,
             winRate: undefined,
             realizedPnl: 0,
-            longShare: undefined,
+            recentResults: [],
             topCoins: [],
         });
     });

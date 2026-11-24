@@ -60,6 +60,10 @@ export class RouteResolver {
             tab: subPath,
         });
     }
+    /** A Hyperliquid trader's page: trading stats, open positions and trade history. */
+    static perpsProfile(address: string, tab?: 'positions' | 'trades') {
+        return urlcat('/perps/profile/:address', { address, tab });
+    }
     static betsEventDetail(
         platform: PredictionPlatform,
         eventId: string,

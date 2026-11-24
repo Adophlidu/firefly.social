@@ -61,6 +61,7 @@ function toTrader(row: HyperliquidLeaderboardRow): PerpsLeaderboardTrader | null
         // Whole dollars and a hundredth of a percent are all the table shows.
         performances[window] = { pnl: round(pnl, 0), roi: round(roi, 4), volume: round(volume, 0) };
     }
+
     const displayName = row.displayName?.trim().slice(0, MAX_DISPLAY_NAME_LENGTH);
     return {
         address: row.ethAddress.toLowerCase(),
@@ -110,5 +111,6 @@ export function buildPerpsLeaderboard(rows: HyperliquidLeaderboardRow[]): PerpsL
             volume: rank('volume'),
         };
     }
+
     return { traders, rankings };
 }

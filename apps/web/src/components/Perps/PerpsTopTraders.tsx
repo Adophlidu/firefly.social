@@ -1,6 +1,5 @@
 'use client';
 
-import { Source, WalletProfileCategory } from '@dimensiondev/enums';
 import { ArrowDownIcon } from '@dimensiondev/icons/ArrowDownIcon';
 import { formatPerpsPercent } from '@dimensiondev/perps-core/utils';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -17,12 +16,12 @@ import { fetchPerpsLeaderboard, PERPS_LEADERBOARD_STALE_MS } from '#/components/
 import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { Link } from '#/esm/Link.js';
-import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import type {
     PerpsLeaderboardSort,
     PerpsLeaderboardTrader,
     PerpsLeaderboardWindow,
 } from '#/helpers/perps/buildPerpsLeaderboard.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
 
 const SKELETON_KEYS = ['t0', 't1', 't2', 't3', 't4', 't5'] as const;
 
@@ -78,12 +77,9 @@ const TraderRow = memo(function TraderRow({ rank, trader, window }: TraderRowPro
         <tr className="relative h-12 border-b border-line text-sm hover:bg-lightBg">
             <td className="pl-4 pr-1 text-second">{rank}</td>
             <td className="truncate pr-3">
-                {/* The link covers the row, so the whole row opens the trader's wallet profile. */}
+                {/* The link covers the row, so the whole row opens the trader's Perps profile. */}
                 <Link
-                    href={getProfileUrl(
-                        { source: Source.Wallet, profileId: trader.address },
-                        WalletProfileCategory.Perps,
-                    )}
+                    href={RouteResolver.perpsProfile(trader.address)}
                     title={trader.address}
                     className="font-bold outline-none after:absolute after:inset-0 focus-visible:underline"
                 >
@@ -103,7 +99,7 @@ const TraderRow = memo(function TraderRow({ rank, trader, window }: TraderRowPro
 /**
  * The Top Traders tab: Hyperliquid's leaderboard, cut to the top 100 of the chosen
  * window and ranking by `api/perps/leaderboard`. Needs no account, so it renders
- * signed out too. A row opens the trader's wallet profile.
+ * signed out too. A row opens the trader's Perps profile.
  */
 export const PerpsTopTraders = memo(function PerpsTopTraders() {
     const [window, setWindow] = useState<PerpsLeaderboardWindow>('week');

@@ -28,6 +28,7 @@ export interface PerpsTradeCandle {
 
 const HOUR_MS = 60 * 60 * 1000;
 const CANDLE_MS = 15 * 60 * 1000;
+
 /** How far back the candles of one market must reach: the last hour plus a day of baseline. */
 export const PERPS_TRADE_SURGE_WINDOW_MS = 25 * HOUR_MS + CANDLE_MS;
 
@@ -93,6 +94,7 @@ export function computePerpsTradeSurge(candles: PerpsTradeCandle[], now: number)
         if (t >= recentStart && t < end) recent += n;
         else if (t >= baselineStart && t < recentStart) baseline += n;
     }
+
     const hourlyBaseline = baseline / 24;
     if (hourlyBaseline < MIN_BASELINE_TRADES_PER_HOUR) return undefined;
     return recent / hourlyBaseline;

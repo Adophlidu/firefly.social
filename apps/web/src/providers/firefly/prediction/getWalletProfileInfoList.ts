@@ -5,7 +5,8 @@ import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { WalletProfileInfoListResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
-export async function getWalletProfileInfoList(address: string, platform: PredictionPlatform, isProxyAddress = false) {
+/** Social profiles linked to a wallet. `platform` is only needed for a prediction-market proxy wallet. */
+export async function getWalletProfileInfoList(address: string, platform?: PredictionPlatform, isProxyAddress = false) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/wallet/profileinfo/list');
     const response = await fireflySessionHolder.fetch<WalletProfileInfoListResponse>(url, {
         method: 'POST',

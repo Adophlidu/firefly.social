@@ -44,6 +44,8 @@ interface Props {
     szDecimals?: number;
     /** The trader's address, shown when the profile has no name. */
     address?: string;
+    /** Whose position this is, when it is not the viewer's own: their name and avatar go on the card. */
+    owner?: { displayName: string; avatarUrl?: string };
     className?: string;
 }
 
@@ -55,7 +57,7 @@ function formatDollarPrice(value: string, szDecimals: number) {
 let lastObjectUrl: string | null = null;
 
 /**
- * The share entry on one of the user's own open positions. One click renders the card and opens
+ * The share entry on an open position: the user's own, or someone else's when `owner` is given. One click renders the card and opens
  * its preview, which offers Copy, Download and Post. The card shows the return in percent only:
  * a dollar amount would give away the size of the account.
  */
@@ -64,6 +66,7 @@ export const PerpsPositionShareButton = memo(function PerpsPositionShareButton({
     markPrice,
     szDecimals,
     address,
+    owner,
     className,
 }: Props) {
     // The name and avatar the user sees on their own Firefly profile.
@@ -72,7 +75,11 @@ export const PerpsPositionShareButton = memo(function PerpsPositionShareButton({
 
     const side = new BigNumber(position.szi).gte(0) ? 'long' : 'short';
     const coin = toRawPerpsMarketName(position.coin);
-    const displayName = connections?.fireflyAccount?.displayName || (address ? formatAddressEthereum(address, 4) : '');
+    const displayName =
+        owner?.displayName ||
+        connections?.fireflyAccount?.displayName ||
+        (address ? formatAddressEthereum(address, 4) : '');
+    const cardAvatarUrl = owner ? owner.avatarUrl : avatarUrl || undefined;
 
     const [{ loading }, openPreview] = useAsyncFn(async () => {
         if (!markPrice || szDecimals === undefined) return;
@@ -85,7 +92,7 @@ export const PerpsPositionShareButton = memo(function PerpsPositionShareButton({
                 roe: new BigNumber(position.returnOnEquity).times(100).toNumber(),
                 entryPrice: formatDollarPrice(position.entryPx, szDecimals),
                 markPrice: formatDollarPrice(markPrice, szDecimals),
-                identity: { displayName, avatarUrl: avatarUrl || undefined },
+                identity: { displayName, avatarUrl: cardAvatarUrl },
             });
             if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
             lastObjectUrl = URL.createObjectURL(blob);
@@ -108,7 +115,7 @@ export const PerpsPositionShareButton = memo(function PerpsPositionShareButton({
         } catch {
             enqueueErrorMessage(t`Failed to generate the share image. Please try again.`);
         }
-    }, [avatarUrl, coin, displayName, markPrice, position, side, szDecimals]);
+    }, [cardAvatarUrl, coin, displayName, markPrice, position, side, szDecimals]);
 
     if (!markPrice || szDecimals === undefined || !displayName) return null;
 

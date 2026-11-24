@@ -17,6 +17,24 @@ describe('perpetuals routes handler', () => {
         );
     });
 
+    test.each([
+        ['/profile/wallet/0xabc/perps', '/perps/profile/0xabc'],
+        ['/profile/wallet/0xabc/perps/', '/perps/profile/0xabc'],
+        ['/zh-Hans/profile/wallet/0xabc/perps', '/zh-Hans/perps/profile/0xabc'],
+    ])('redirects the old wallet profile Perps tab %s to %s', (pathname, destinationPathname) => {
+        const response = handlePerpsRoutes(new NextRequest(`https://firefly.social${pathname}`));
+
+        expect(response?.status).toBe(308);
+        expect(response?.headers.get('location')).toBe(`https://firefly.social${destinationPathname}`);
+    });
+
+    test.each(['/profile/wallet/0xabc', '/profile/wallet/0xabc/prediction', '/perps/profile/0xabc'])(
+        'leaves %s alone',
+        (pathname) => {
+            expect(handlePerpsRoutes(new NextRequest(`https://firefly.social${pathname}`))).toBeUndefined();
+        },
+    );
+
     test.each(['/perpetuals/BTC', '/zh-Hans/perpetuals/ETH', '/perpetuals/xyz%3ATSLA'])(
         'allows raw market route %s to continue',
         (pathname) => {
