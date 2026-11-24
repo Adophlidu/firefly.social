@@ -7,8 +7,8 @@ import { memo, useState } from 'react';
 
 import { PlayoffsView } from '#/components/Cs2/Bracket/PlayoffsView.js';
 import { SwissStageView } from '#/components/Cs2/Bracket/SwissStageView.js';
-import { SectionTitle } from '#/components/Cs2/SectionTitle.js';
 import { FireflyLink } from '#/components/Cs2/FireflyLink.js';
+import { SectionTitle } from '#/components/Cs2/SectionTitle.js';
 import { BRACKET_STAGES, type BracketStageId, CS2_CATEGORY_PATH, resolveDefaultStage } from '#/constants/cs2Config.js';
 import { openCs2Games } from '#/helpers/navigation.js';
 import { useBracket } from '#/hooks/useCampaign.js';

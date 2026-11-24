@@ -1084,7 +1084,7 @@ importers:
         version: link:../../workers/client
       '@headlessui/react':
         specifier: ^2.2.10
-        version: 2.2.10(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+        version: 2.2.10(patch_hash=510f0858903eb2ba88686357158d754e20b9f9241589c9e64632b19c8d97ac4b)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@nktkas/hyperliquid':
         specifier: ^0.32.2
         version: 0.32.2(@typescript/typescript6@6.0.2)
