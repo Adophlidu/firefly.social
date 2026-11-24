@@ -20,7 +20,8 @@ export default async function PredictionCategoryLayout({ children, params }: Pro
     const { slugs } = splitPredictionCategoryTab((await params).slugs);
     const slugList = await getCachedPredictionSlugList();
 
-    if (!isKnownPredictionCategory(slugList, slugs)) notFound();
+    // An empty list means the slug-list fetch failed; don't 404 real categories then.
+    if (slugList.length && !isKnownPredictionCategory(slugList, slugs)) notFound();
 
     return children;
 }

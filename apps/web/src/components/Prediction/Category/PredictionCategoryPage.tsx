@@ -92,12 +92,14 @@ function PredictionCategoryStickyNav({
 export function PredictionCategoryPage({ slugs, slugList: initialSlugList, initialPropsListPage }: Props) {
     const router = useRouter();
     const locale = useLocale();
-    const { data: slugList = initialSlugList } = useQuery({
+    // An empty server list means its fetch failed; refetch on the client instead of seeding it.
+    const hasInitialSlugList = initialSlugList.length > 0;
+    const { data: slugList, isPending: isSlugListPending } = useQuery({
         queryKey: ['prediction', 'category', 'slugs-list'],
         queryFn: () => getEventSlugList(),
         staleTime: STALE_TIMES.INFINITY,
         select: (data) => data?.filter((x) => x.slug !== FIFA_SLUG),
-        initialData: initialSlugList,
+        initialData: hasInitialSlugList ? initialSlugList : undefined,
     });
 
     const context = useMemo(() => {
@@ -187,7 +189,7 @@ export function PredictionCategoryPage({ slugs, slugList: initialSlugList, initi
         [slugs],
     );
 
-    if (shouldRedirectToDefaultSecondary || shouldRedirectToDefaultPeriod) {
+    if (shouldRedirectToDefaultSecondary || shouldRedirectToDefaultPeriod || isSlugListPending) {
         return (
             <div className="flex flex-col">
                 <PredictionCategoryStickyNav />

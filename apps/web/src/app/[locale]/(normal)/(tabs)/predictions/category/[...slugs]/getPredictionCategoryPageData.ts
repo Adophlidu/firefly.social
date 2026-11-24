@@ -32,8 +32,11 @@ const URL_DERIVABLE_PRIMARY_SLUGS = new Set(['trending', 'new']);
 
 export async function getCachedPredictionSlugList() {
     'use cache';
-    cacheLife({ revalidate: 60 });
     const slugListRaw = await runInSafeAsync(() => getEventSlugList());
+    // Retry a failed fetch soon. `expire` stays at 5 minutes so this is not a short-lived cache,
+    // which prerendering would turn into a dynamic hole.
+    if (slugListRaw?.length) cacheLife({ revalidate: 60 });
+    else cacheLife({ revalidate: 5, expire: 300 });
     // Graft the frontend-defined Crypto tab tree so crypto/quick-buy/1h etc. resolve on SSR.
     return enrichSlugListWithCryptoTree((slugListRaw ?? []).filter((item) => item.slug !== FIFA_SLUG));
 }
