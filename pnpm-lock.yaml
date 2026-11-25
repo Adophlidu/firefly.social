@@ -413,6 +413,9 @@ importers:
       '@dimensiondev/ai-quota':
         specifier: workspace:^
         version: link:../../packages/ai-quota
+      '@dimensiondev/assets':
+        specifier: workspace:^
+        version: link:../../packages/assets
       '@dimensiondev/auth':
         specifier: workspace:^
         version: link:../../packages/auth

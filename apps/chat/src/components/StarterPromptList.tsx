@@ -8,6 +8,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useId, useRef, useState } from 'react';
 
+import { StarterPromptIcon } from '#/components/StarterPromptIcon.js';
 import { useStarterPrompts } from '#/hooks/useStarterPrompts.js';
 import type { HostPageContext } from '#/lib/iframeBridge.js';
 import { pickStarterPromptPage } from '#/lib/starterPrompts.js';
@@ -113,9 +114,15 @@ export const StarterPromptList = memo(function StarterPromptList({
                             />
                         ) : null}
                     </div>
-                    {general.map(({ id, title, prompt }) => (
-                        <button key={id} type="button" className={rowClassName} onClick={guard(() => onSelect(prompt))}>
-                            <span className="truncate">{title}</span>
+                    {general.map(({ id, icon, title, prompt }) => (
+                        <button
+                            key={id}
+                            type="button"
+                            className={cn(rowClassName, 'gap-2')}
+                            onClick={guard(() => onSelect(prompt))}
+                        >
+                            <StarterPromptIcon icon={icon} />
+                            <span className="min-w-0 truncate">{title}</span>
                         </button>
                     ))}
                 </section>
@@ -131,7 +138,8 @@ const StarterPromptListSkeleton = memo(function StarterPromptListSkeleton({ clas
                 <Skeleton className="h-3.5 w-40 rounded-full" />
             </div>
             {[0, 1, 2, 3].map((index) => (
-                <div key={index} className={cn(rowClassName, 'pointer-events-none')}>
+                <div key={index} className={cn(rowClassName, 'pointer-events-none gap-2')}>
+                    <Skeleton className="size-4 shrink-0 rounded" />
                     <Skeleton className="h-3.5 w-3/5 rounded-full" />
                 </div>
             ))}

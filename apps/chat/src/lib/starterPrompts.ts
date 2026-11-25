@@ -3,7 +3,7 @@ import type { MessageDescriptor } from '@lingui/core';
 /**
  * One blank-chat suggestion, already localized. Plain JSON so the server can
  * decide per user what to recommend. `icon` is a key the client maps to a
- * glyph; unknown keys get a fallback.
+ * Firefly glyph, a chain tile or a brand mark. Unknown keys get a fallback.
  */
 export interface StarterPrompt {
     readonly id: string;

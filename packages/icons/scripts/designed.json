@@ -189,6 +189,11 @@
         "category": "status",
         "keywords": ["alert", "caution"]
     },
+    "siren": {
+        "source": "firefly",
+        "category": "status",
+        "keywords": ["alarm", "emergency", "hack", "police", "alert"]
+    },
     "lock": {
         "source": "firefly",
         "category": "security",

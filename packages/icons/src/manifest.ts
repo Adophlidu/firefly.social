@@ -153,6 +153,7 @@ import { ShareIcon } from '#/ShareIcon.js';
 import { ShieldCheckIcon } from '#/ShieldCheckIcon.js';
 import { ShieldIcon } from '#/ShieldIcon.js';
 import { ShuffleIcon } from '#/ShuffleIcon.js';
+import { SirenIcon } from '#/SirenIcon.js';
 import { SortIcon } from '#/SortIcon.js';
 import { StarIcon } from '#/StarIcon.js';
 import { StopIcon } from '#/StopIcon.js';
@@ -1113,6 +1114,13 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         keywords: ['secure', 'trusted', 'verified'],
     },
     { name: 'shuffle', component: ShuffleIcon, source: 'firefly', category: 'arrows', keywords: ['toggle', 'random'] },
+    {
+        name: 'siren',
+        component: SirenIcon,
+        source: 'firefly',
+        category: 'status',
+        keywords: ['alarm', 'emergency', 'hack', 'police', 'alert'],
+    },
     { name: 'sort', component: SortIcon, source: 'firefly', category: 'arrows', keywords: ['ascending', 'order'] },
     {
         name: 'star',

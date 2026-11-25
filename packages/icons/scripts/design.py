@@ -279,6 +279,18 @@ def _():
     return [shape('M12 3.25L21.5 20H2.5Z'), mark('M12 9V14M12 17.25V15.5')]
 
 
+@icon('siren', 'status', ['alarm', 'emergency', 'hack', 'police', 'alert'])
+def _():
+    # A beacon: dome on a notched base, with three rays kept clear of the dome.
+    return [
+        shape('M5 14.25A7 7 0 0 1 19 14.25Z'),
+        box(5, 14.25, 19, 20.5, notch='bl'),
+        mark('M12 2.5V4.75'),
+        mark('M3 6.25L5 8.25'),
+        mark('M21 6.25L19 8.25'),
+    ]
+
+
 @icon('lock', 'security', ['private', 'protected'])
 def _():
     return [link('M8 10.5V7A4 4 0 0 1 16 7V10.5'), box(4.5, 10.5, 19.5, 20.5), mark('M12 14V17')]

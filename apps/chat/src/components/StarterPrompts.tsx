@@ -9,6 +9,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
 
+import { StarterPromptIcon } from '#/components/StarterPromptIcon.js';
 import { useStarterPrompts } from '#/hooks/useStarterPrompts.js';
 
 const controlClassName = 'text-second hover:text-main disabled:pointer-events-none disabled:opacity-30 max-md:hidden';
@@ -97,7 +98,7 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                 onScroll={updateScrollState}
                 className="no-scrollbar flex snap-x snap-mandatory scroll-px-1 gap-2 overflow-x-auto scroll-smooth px-1 py-0.5"
             >
-                {prompts.map(({ id, title, description, prompt }) => (
+                {prompts.map(({ id, icon, title, description, prompt }) => (
                     <button
                         key={id}
                         type="button"
@@ -108,7 +109,10 @@ export const StarterPrompts = memo(function StarterPrompts({ onSelect, className
                         onClick={() => onSelect(prompt)}
                     >
                         <span className="flex flex-col gap-0.5 leading-5">
-                            <span className="line-clamp-1 text-sm font-medium text-main">{title}</span>
+                            <span className="flex h-5 min-w-0 items-center gap-1.5">
+                                <StarterPromptIcon icon={icon} />
+                                <span className="line-clamp-1 min-w-0 text-sm font-medium text-main">{title}</span>
+                            </span>
                             {/* Reserve two lines so every card matches the skeleton height. */}
                             <span className="line-clamp-2 min-h-8 text-xs leading-4 text-second">{description}</span>
                         </span>
@@ -130,8 +134,9 @@ const StarterPromptsSkeleton = memo(function StarterPromptsSkeleton({ className 
                     <div key={index} className={cardClassName}>
                         {/* Mirrors the loaded card: a 20px title line, 2px gap, two 16px description lines. */}
                         <div className="flex flex-col gap-0.5">
-                            <div className="flex h-5 items-center">
-                                <Skeleton className="h-3.5 w-3/5 rounded-full" />
+                            <div className="flex h-5 items-center gap-1.5">
+                                <Skeleton className="size-4 shrink-0 rounded" />
+                                <Skeleton className="h-3.5 w-3/5 min-w-0 rounded-full" />
                             </div>
                             <div className="flex h-8 flex-col justify-around">
                                 <Skeleton className="h-3 w-full rounded-full" />

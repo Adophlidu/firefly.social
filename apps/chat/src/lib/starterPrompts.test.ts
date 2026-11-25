@@ -2,6 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_STARTER_PROMPTS } from '#/lib/defaultStarterPrompts.js';
+import { isStarterPromptIconName } from '#/lib/starterPromptIcons.js';
 import {
     getStarterPromptsRotationTtl,
     localizeStarterPrompts,
@@ -26,6 +27,12 @@ describe('localizeStarterPrompts', () => {
 
     it('keeps built-in ids unique', () => {
         expect(new Set(DEFAULT_STARTER_PROMPTS.map((prompt) => prompt.id)).size).toBe(DEFAULT_STARTER_PROMPTS.length);
+    });
+
+    it('gives every built-in prompt an icon the client can draw', () => {
+        for (const prompt of DEFAULT_STARTER_PROMPTS) {
+            expect(isStarterPromptIconName(prompt.icon)).toBe(true);
+        }
     });
 });
 
