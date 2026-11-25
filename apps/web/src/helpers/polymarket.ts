@@ -1,8 +1,4 @@
-import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
-import { runInSafe } from '@dimensiondev/utils/runInSafe';
-
-import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 const tailZero = /\.0+$|(\.\d*[1-9])0+$/;
 
@@ -44,18 +40,4 @@ export function toFixedTrimmed(num: number, fixed: number) {
 export function formatHolderShares(shares: number) {
     if (shares > 0 && shares < 0.1) return '<0.1';
     return toFixedTrimmed(shares, 1);
-}
-
-export function computeVolume(activity: BetsActivity, index: number) {
-    const ratio = runInSafe(
-        () => {
-            const total = activity.conditionOutcomePrices.reduce((acc, price) => acc + Number.parseFloat(price), 0);
-            return Math.min(parseFloat(activity.conditionOutcomePrices[index]) / total, 1);
-        },
-        {
-            defaultValue: 0.5,
-        },
-    ) as number;
-
-    return nFormatter(parseFloat(activity.volume) * ratio, 2);
 }

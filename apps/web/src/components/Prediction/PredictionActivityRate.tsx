@@ -1,16 +1,11 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
-import { isZero } from '@dimensiondev/web3/numbers';
-import { Trans } from '@lingui/react/macro';
-import { useMemo } from 'react';
 
-import { bedStead } from '#/fonts/bedStead/index.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
-import { computeVolume, toFixedTrimmed } from '#/helpers/polymarket.js';
+import { formatOutcomePriceCents } from '#/helpers/prediction/predictionMarketDisplay.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 export const BUTTON_COLORS = {
@@ -28,116 +23,35 @@ interface ActivityRateProps {
     activity: BetsActivity;
 }
 
+/** The buy buttons of an open market in a prediction activity, each with its current price. */
 export function PredictionActivityRate({ activity }: ActivityRateProps) {
     const conditionOutcomes = activity.conditionOutcomes ?? EMPTY_LIST;
     const conditionOutcomePrices = activity.conditionOutcomePrices ?? EMPTY_LIST;
-    const totalPrice = conditionOutcomePrices.reduce(
-        (sum, price) => (!Number.isNaN(+price) ? sum + Number(price) : sum),
-        0,
-    );
-    const isZeroPrice = isZero(totalPrice);
-    const firstOutcome = conditionOutcomes[0] || 'Yes';
-    const secondOutcome = conditionOutcomes[1] || 'No';
-
-    const computedOutcomes = useMemo(() => {
-        return conditionOutcomes.map((outcome, index) => {
-            const price = conditionOutcomePrices[index] || '0';
-            const rate = totalPrice > 0 ? Number(price) / totalPrice : 0;
-            const isLast = index === conditionOutcomes.length - 1;
-
-            return {
-                outcome,
-                rate,
-                isLast,
-                price,
-            };
-        });
-    }, [conditionOutcomes, conditionOutcomePrices, totalPrice]);
+    const slug = activity.rawData?.slug;
 
     return (
-        <div className="mt-3">
-            <div className="flex items-end justify-between gap-1">
-                {computedOutcomes.map((outcomeData) => {
-                    return (
-                        <div
-                            key={outcomeData.outcome}
-                            className={cn(
-                                'flex min-w-0 flex-1 shrink-0 break-all text-sm',
-                                outcomeData.isLast ? 'justify-end text-right text-danger' : 'text-left text-success',
-                            )}
-                        >
-                            <span className={`min-w-0 truncate font-bold ${bedStead.className}`}>
-                                {outcomeData.outcome}
-                            </span>
-                            <span className="ml-1 shrink-0 font-semibold">
-                                {toFixedTrimmed(+outcomeData.price * 100, 2)}¢
-                            </span>
-                        </div>
-                    );
-                })}
-            </div>
-            {!isZeroPrice ? (
-                <div className="flex items-center gap-1">
-                    {computedOutcomes.map((outcomeData) => {
-                        return (
-                            <div
-                                key={outcomeData.outcome}
-                                className={cn('h-1 min-w-2', outcomeData.isLast ? 'bg-danger' : 'bg-success')}
-                                style={{
-                                    flex: outcomeData.rate,
-                                }}
-                            />
-                        );
-                    })}
-                </div>
-            ) : null}
-            {activity.platform === PredictionPlatform.Polymarket ? (
-                <div className="mt-3 flex gap-2">
-                    {firstOutcome ? (
-                        <ClickableButton
-                            className={cn(
-                                'flex-1 rounded-lg px-4 py-2 text-sm font-bold leading-6',
-                                BUTTON_COLORS.success.bg,
-                                BUTTON_COLORS.success.text,
-                            )}
-                            data-prevent-progress
-                            onClick={() => {
-                                if (activity.rawData?.slug) openPredictionPage(activity.rawData.slug, { outcome: 0 });
-                            }}
-                        >
-                            <Trans>Buy {firstOutcome}</Trans>
-                        </ClickableButton>
-                    ) : null}
-                    {secondOutcome ? (
-                        <ClickableButton
-                            className={cn(
-                                'flex-1 rounded-lg px-4 py-2 text-sm font-bold leading-6',
-                                BUTTON_COLORS.danger.bg,
-                                BUTTON_COLORS.danger.text,
-                            )}
-                            data-prevent-progress
-                            onClick={() => {
-                                if (activity.rawData?.slug) openPredictionPage(activity.rawData.slug, { outcome: 1 });
-                            }}
-                        >
-                            <Trans>Buy {secondOutcome}</Trans>
-                        </ClickableButton>
-                    ) : null}
-                </div>
-            ) : null}
-            <div className="mt-3 flex items-center justify-between">
-                {conditionOutcomes.map((outcome, index) => {
-                    const isLast = index === conditionOutcomes.length - 1;
-                    return (
-                        <div
-                            key={outcome}
-                            className={cn('text-small text-second', isLast ? 'text-right' : 'text-left')}
-                        >
-                            ${computeVolume(activity, index)}
-                        </div>
-                    );
-                })}
-            </div>
+        <div className="flex gap-2">
+            {conditionOutcomes.slice(0, 2).map((outcome, index) => {
+                const colors = index === 0 ? BUTTON_COLORS.success : BUTTON_COLORS.danger;
+                return (
+                    <ClickableButton
+                        key={outcome}
+                        className={cn(
+                            'min-w-0 flex-1 overflow-hidden rounded-lg px-4 py-1.5 text-sm font-bold leading-6',
+                            colors.bg,
+                            colors.text,
+                        )}
+                        data-prevent-progress
+                        onClick={() => {
+                            if (slug) openPredictionPage(slug, { outcome: index });
+                        }}
+                    >
+                        <span className="block truncate">
+                            {outcome} {formatOutcomePriceCents(conditionOutcomePrices[index])}
+                        </span>
+                    </ClickableButton>
+                );
+            })}
         </div>
     );
 }

@@ -81,8 +81,8 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     const fromIsLong = Number(activity.pos_before) > 0;
     const toIsLong = isReversed ? Number(activity.pos_before) + Number(activity.net_sz) > 0 : isLong;
 
-    // Pieces of the summary sentence. The sentence itself is one Lingui message so a
-    // locale can reorder them ("价值 $500 的 BTC（10x 做多），成交价 $62,331").
+    // Pieces of the summary sentence ("$500 BTC 10x Long at $62,331"). The sentence itself
+    // is one Lingui message so a locale can reorder them.
     const fromDirection = fromIsLong ? t`Long` : t`Short`;
     const toDirection = toIsLong ? t`Long` : t`Short`;
     const position = leverage ? `${leverage}x ${toDirection}` : toDirection;
@@ -171,16 +171,18 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
                             </span>
                             {isReversed ? (
                                 <Trans>
+                                    {notional} {coin}{' '}
                                     <span className={cn(fromIsLong ? 'text-success' : 'text-fail')}>
                                         {fromDirection}
                                     </span>
-                                    →<span className={cn(toIsLong ? 'text-success' : 'text-fail')}>{position}</span>{' '}
-                                    {coin} worth {notional} at {price}
+                                    →<span className={cn(toIsLong ? 'text-success' : 'text-fail')}>{position}</span> at{' '}
+                                    {price}
                                 </Trans>
                             ) : (
                                 <Trans>
-                                    <span className={cn(toIsLong ? 'text-success' : 'text-fail')}>{position}</span>{' '}
-                                    {coin} worth {notional} at {price}
+                                    {notional} {coin}{' '}
+                                    <span className={cn(toIsLong ? 'text-success' : 'text-fail')}>{position}</span> at{' '}
+                                    {price}
                                 </Trans>
                             )}
                         </div>

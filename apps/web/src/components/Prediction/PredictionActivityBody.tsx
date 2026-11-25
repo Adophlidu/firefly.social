@@ -2,25 +2,20 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { type CSSProperties, memo, type ReactNode } from 'react';
 
 import { PredictionActivityRate } from '#/components/Prediction/PredictionActivityRate.js';
-import { PredictionActivityResult } from '#/components/Prediction/PredictionActivityResult.js';
 import { PredictionActivityTxType } from '#/components/Prediction/PredictionActivityTxType.js';
 import { PredictionEventImage } from '#/components/Prediction/PredictionEventImage.js';
-import { SportBetInfoPills } from '#/components/Prediction/Sport/SportBetInfoPills.js';
+import { type PredictionEndedOutcome, PredictionMarketMeta } from '#/components/Prediction/PredictionMarketMeta.js';
+import { SportOutcomePill } from '#/components/Prediction/Sport/SportOutcomePill.js';
 import { SportTimelineActivityCard } from '#/components/Prediction/Sport/SportTimelineActivityCard.js';
-import { toFixedTrimmed } from '#/helpers/polymarket.js';
+import { isNewPredictionMarket } from '#/helpers/prediction/predictionMarketDisplay.js';
 import { inferRenderAs } from '#/helpers/prediction/sportMarketTabs.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import type { BetsActivity, PolymarketSportsMarketData } from '#/providers/types/Firefly.js';
 import { SportMarketGroupType } from '#/types/prediction.js';
-
-function floor(num: number | string) {
-    return Number.isNaN(+num) ? 0 : Math.floor(+num);
-}
 
 /** Find the moneyline market within gameData that matches this bet's conditionId. */
 function findMatchedMarket(activity: BetsActivity) {
@@ -54,6 +49,16 @@ function resolveSportDisplayStyle(activity: BetsActivity): 'game-cell' | 'compac
     return (activity.outcomeIndex ?? 0) === 0 ? 'game-cell' : 'compact';
 }
 
+/** The settled result of a resolved market; null while it is open or has no outcomes. */
+function resolveEndedOutcome(activity: BetsActivity): PredictionEndedOutcome | null {
+    const conditionOutcomes = activity.conditionOutcomes ?? [];
+    if (activity.umaResolutionStatus !== 'resolved' || !conditionOutcomes.length) return null;
+
+    // The first outcome won when the resolver says so or its price settled at 1.
+    const isFirst = activity.resolvedResult === 0 || activity.conditionOutcomePrices?.[0] === '1';
+    return { outcome: conditionOutcomes[isFirst ? 0 : 1], isFirst };
+}
+
 interface PredictionActivityBodyProps {
     activity: BetsActivity;
     className?: string;
@@ -83,43 +88,56 @@ export const PredictionActivityBody = memo<PredictionActivityBodyProps>(function
             ? compact([activity.parent_title, activity.title]).join(' - ')
             : activity.title;
 
+    const isResolved = activity.umaResolutionStatus === 'resolved';
+    const ended = resolveEndedOutcome(activity);
+
+    const outcomePill = (
+        <span
+            className={cn('inline-flex h-6 items-center rounded-lg px-2 align-middle text-sm font-medium', {
+                'bg-success/20 text-success': isLeft,
+                'bg-danger/20 text-danger': !isLeft,
+            })}
+        >
+            {outcome}
+        </span>
+    );
+
     // Compact card — shared by non-sport activities and sport activities that aren't a
     // moneyline-team "Yes" bet (Moneyline "No", Spread, Totals, Other).
     const compactCard = (
         <>
-            <PredictionActivityTxType type={activity.side} usdcSize={activity.usdcSize} platform={activity.platform} />
-            <div className="mt-2 rounded-2xl border border-line p-4">
-                <div className="flex gap-x-2">
+            <PredictionActivityTxType
+                type={activity.side}
+                usdcSize={activity.usdcSize}
+                price={activity.price}
+                outcome={outcomePill}
+            />
+            <div className="mt-2 flex flex-col gap-3 rounded-2xl border border-line p-4">
+                <div className="flex items-center gap-x-2">
                     <PredictionEventImage
                         platform={activity.platform}
                         alt={activity.title}
-                        width={24}
-                        height={24}
+                        width={40}
+                        height={40}
                         className="shrink-0"
                         src={activity.image}
                     />
-                    <span className="line-clamp-2 text-sm font-semibold leading-6 text-lightMain">{displayTitle}</span>
-                </div>
-                <div className="mt-3 flex items-center gap-x-1 text-sm font-medium">
-                    <span
-                        className={cn('rounded-lg px-2 leading-6', {
-                            'bg-success/20 text-success': isLeft,
-                            'bg-danger/20 text-danger': !isLeft,
-                        })}
-                    >
-                        {outcome} - {floor(+activity.price * 100)}¢
-                    </span>
-                    <span className="min-h-6 rounded-lg bg-lightBg px-2 leading-6 text-lightMain">
-                        <Trans>×{toFixedTrimmed(+activity.size, 2)} shares</Trans>
-                    </span>
+                    <div className="flex min-w-0 flex-1 flex-col gap-1">
+                        <span className="line-clamp-1 text-base font-semibold leading-5 text-lightMain">
+                            {displayTitle}
+                        </span>
+                        <PredictionMarketMeta
+                            endTime={new Date(activity.endDate || activity.rawData?.endDate || '').getTime()}
+                            isNew={isNewPredictionMarket(activity.rawData?.startDate)}
+                            ended={ended}
+                        />
+                    </div>
                 </div>
                 {/* A trade the backend has not linked to a market yet carries no outcomes or
-                    prices, so there is no rate or settlement to show. */}
-                {!conditionOutcomes.length ? null : activity.umaResolutionStatus === 'resolved' ? (
-                    <PredictionActivityResult activity={activity} />
-                ) : (
+                    prices, so there is nothing to buy; a settled market shows its result above. */}
+                {conditionOutcomes.length > 0 && !isResolved && activity.platform === PredictionPlatform.Polymarket ? (
                     <PredictionActivityRate activity={activity} />
-                )}
+                ) : null}
             </div>
         </>
     );
@@ -131,9 +149,9 @@ export const PredictionActivityBody = memo<PredictionActivityBodyProps>(function
                 <PredictionActivityTxType
                     type={activity.side}
                     usdcSize={activity.usdcSize}
-                    platform={activity.platform}
+                    price={activity.price}
+                    outcome={<SportOutcomePill activity={activity} />}
                 />
-                <SportBetInfoPills activity={activity} />
                 <SportTimelineActivityCard activity={activity} />
             </>
         ) : (

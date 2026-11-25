@@ -3,43 +3,27 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { ClockIcon } from '@dimensiondev/icons/ClockIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
-import { nFormatter } from '@dimensiondev/utils/nFormatter';
-import { Trans } from '@lingui/react/macro';
-import dayjs from 'dayjs';
-import { capitalize, first } from 'lodash-es';
+import { first } from 'lodash-es';
 import { memo, type ReactNode, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { BUTTON_COLORS } from '#/components/Prediction/PredictionActivityRate.js';
 import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
 import { PredictionEventImage } from '#/components/Prediction/PredictionEventImage.js';
+import { PredictionMarketMeta } from '#/components/Prediction/PredictionMarketMeta.js';
 import { SportBetItem } from '#/components/Prediction/Sport/SportBetItem.js';
-import { Timer } from '#/components/RedPacket/Timer.js';
 import { SSR_POLYMARKET_LIST_MARKETS_LIMIT } from '#/constants/ssr.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
+import { formatOutcomePriceCents, isNewPredictionMarket } from '#/helpers/prediction/predictionMarketDisplay.js';
 import {
     selectPolymarketListMarketsForDisplay,
     sortMarkets,
 } from '#/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import type { BetsEventDataForUI, BetsMarketDataForUI } from '#/types/prediction.js';
-
-const formatPriceCents = (price: string | null): string => {
-    if (!price) return '50¢';
-
-    const numPrice = Number.parseFloat(price);
-
-    if (Number.isNaN(numPrice) || numPrice < 0 || numPrice > 1) {
-        return '50¢';
-    }
-
-    const cents = (Math.floor(numPrice * 1000) / 10).toFixed(1);
-    return `${cents}¢`;
-};
 
 const formatWinRate = (percentage: number): string => {
     if (percentage < 1) return '<1%';
@@ -139,7 +123,6 @@ export const BetItem = memo(function BetItem({
     const eventSlug = event.slug || event.id;
     const eventClosed = !!event.closed || event.status === 'ended';
     const eventArchived = !!event.archived;
-    const eventVolume = typeof event.volume === 'string' ? Number(event.volume) : event.volume;
 
     const sortedMarkets = useMemo(() => {
         if (!event.markets || event.markets.length === 0) return EMPTY_LIST;
@@ -160,9 +143,6 @@ export const BetItem = memo(function BetItem({
     const [firstOutcome, secondOutcome] = primaryOutcomes;
     const [firstPrice, secondPrice] = primaryPrices;
 
-    const firstPercentage = firstPrice ? Number.parseFloat(firstPrice) * 100 : 0;
-    const secondPercentage = secondPrice ? Number.parseFloat(secondPrice) * 100 : 0;
-
     const isMultiMarket = event.markets.length > 1;
 
     const isResolved = useMemo(() => {
@@ -180,56 +160,15 @@ export const BetItem = memo(function BetItem({
         return { outcome: primaryOutcomes[1], isFirst: false };
     }, [isResolved, isMultiMarket, primaryMarket, primaryPrices, primaryOutcomes]);
 
-    const formattedTime = useMemo(() => {
-        if (isResolved) return null;
-        // Open-ended events arrive with no end date (empty/missing endDate → NaN/0).
-        // Hide the row instead of rendering "Invalid Date" from dayjs(NaN).format(...). See FW-7857.
-        if (!endTime || Number.isNaN(endTime)) return null;
-
-        const now = Date.now();
-        const isExpired = dayjs(now).isAfter(endTime);
-
-        if (isMultiMarket || eventClosed || eventArchived || isExpired) {
-            return null;
-        }
-
-        const hoursUntilEnd = dayjs(endTime).diff(dayjs(now), 'hour', true);
-        if (hoursUntilEnd > 0 && hoursUntilEnd <= 24) {
-            return (
-                <div className="flex items-center gap-1">
-                    <Timer
-                        icon={<ClockIcon className="shrink-0 text-second" width={12} height={12} />}
-                        endTime={endTime}
-                        className="!bg-inherit !p-0 text-xs leading-[14px] text-second"
-                    />
-                </div>
-            );
-        }
-
-        return (
-            <div className="flex items-center gap-1">
-                <ClockIcon className="shrink-0 text-second" width={12} height={12} />
-                <span className="text-xs leading-[14px] text-second">{dayjs(endTime).format('MMM D, YYYY')}</span>
-            </div>
-        );
-    }, [isResolved, isMultiMarket, eventClosed, eventArchived, endTime]);
+    // Multi-market events have no single end time; closed and archived events have ended.
+    const showEndTime = !isResolved && !isMultiMarket && !eventClosed && !eventArchived;
 
     // Shared with the SSR compaction helper so the server-rendered markets match what hydrates here.
     const displayedMarkets = useMemo(
         () => selectPolymarketListMarketsForDisplay(event.markets, event.sortBy, SSR_POLYMARKET_LIST_MARKETS_LIMIT),
         [event.markets, event.sortBy],
     );
-    const activeMarkets = sortedMarkets.filter((market) => market.active ?? (!market.isClosed && !market.isResolved));
-    const remainingCount = Math.max(0, activeMarkets.length - SSR_POLYMARKET_LIST_MARKETS_LIMIT);
     const series = event.series ? first(event.series) : undefined;
-
-    const isNew = useMemo(() => {
-        if (!event.startDate) return false;
-        const startTime = new Date(event.startDate).getTime();
-        const now = Date.now();
-        const hoursSinceStart = dayjs(now).diff(dayjs(startTime), 'hour', true);
-        return hoursSinceStart >= 0 && hoursSinceStart < 24;
-    }, [event.startDate]);
 
     if (event.sportData) {
         return (
@@ -269,8 +208,12 @@ export const BetItem = memo(function BetItem({
                         <h3 className="line-clamp-1 text-left text-base font-semibold leading-5 text-lightMain">
                             {event.title}
                         </h3>
-
-                        {formattedTime}
+                        <PredictionMarketMeta
+                            endTime={showEndTime ? endTime : undefined}
+                            isNew={isNewPredictionMarket(event.startDate)}
+                            recurrence={series?.recurrence}
+                            ended={resolvedOutcome}
+                        />
                     </div>
                 </div>
 
@@ -363,127 +306,43 @@ export const BetItem = memo(function BetItem({
                                     </div>
                                 );
                             })}
-                            {remainingCount > 0 && (
-                                <div className="flex items-center">
-                                    <p className="text-sm leading-5 text-second">
-                                        <Trans>+{remainingCount} others</Trans>
-                                    </p>
-                                </div>
-                            )}
                         </div>
-                    ) : (
-                        <>
-                            {isResolved && resolvedOutcome ? (
-                                <div
-                                    className={cn('flex items-center rounded-lg text-sm font-bold leading-6', {
-                                        'text-success': resolvedOutcome.isFirst,
-                                        'text-danger': !resolvedOutcome.isFirst,
-                                    })}
-                                >
-                                    <Trans>Settled as {resolvedOutcome.outcome}</Trans>
-                                </div>
-                            ) : (
-                                <div className="flex items-center gap-2">
-                                    {firstOutcome ? (
-                                        <div className="flex flex-1 items-center gap-1">
-                                            <span className="max-w-[64px] truncate text-sm font-bold leading-5 text-success">
-                                                {firstOutcome}
-                                            </span>
-                                            <span className="text-sm font-semibold leading-5 text-success">
-                                                {formatPriceCents(firstPrice)}
-                                            </span>
-                                        </div>
-                                    ) : null}
-                                    {secondOutcome ? (
-                                        <div className="flex flex-1 items-center justify-end gap-1">
-                                            <span className="max-w-[64px] truncate text-sm font-bold leading-5 text-danger">
-                                                {secondOutcome}
-                                            </span>
-                                            <span className="text-sm font-semibold leading-5 text-danger">
-                                                {formatPriceCents(secondPrice)}
-                                            </span>
-                                        </div>
-                                    ) : null}
-                                </div>
-                            )}
-
-                            {isResolved && resolvedOutcome ? (
-                                <div className="flex h-1 overflow-hidden">
-                                    <div
-                                        className={cn('size-full', {
-                                            'bg-success': resolvedOutcome.isFirst,
-                                            'bg-danger': !resolvedOutcome.isFirst,
-                                        })}
-                                    />
-                                </div>
-                            ) : (
-                                primaryOutcomes.length === 2 && (
-                                    <div className="flex h-1 overflow-hidden">
-                                        <div className="h-full bg-success" style={{ width: `${firstPercentage}%` }} />
-                                        <div className="h-full bg-danger" style={{ width: `${secondPercentage}%` }} />
-                                    </div>
-                                )
-                            )}
-
-                            {!isResolved || !resolvedOutcome ? (
-                                platform !== PredictionPlatform.Opinion ? (
-                                    <div className="flex min-w-0 gap-2">
-                                        {firstOutcome ? (
-                                            <PredictionOutcomeButton
-                                                className={cn(
-                                                    'min-w-0 flex-1 overflow-hidden rounded-lg px-4 py-2 text-sm font-bold leading-6',
-                                                    BUTTON_COLORS.success.bg,
-                                                    BUTTON_COLORS.success.text,
-                                                )}
-                                                slug={primaryMarket?.slug}
-                                                outcome={0}
-                                            >
-                                                <span className="block truncate">
-                                                    <Trans>Buy {firstOutcome}</Trans>
-                                                </span>
-                                            </PredictionOutcomeButton>
-                                        ) : null}
-                                        {secondOutcome ? (
-                                            <PredictionOutcomeButton
-                                                className={cn(
-                                                    'min-w-0 flex-1 overflow-hidden rounded-lg px-4 py-2 text-sm font-bold leading-6',
-                                                    BUTTON_COLORS.danger.bg,
-                                                    BUTTON_COLORS.danger.text,
-                                                )}
-                                                slug={primaryMarket?.slug}
-                                                outcome={1}
-                                            >
-                                                <span className="block truncate">
-                                                    <Trans>Buy {secondOutcome}</Trans>
-                                                </span>
-                                            </PredictionOutcomeButton>
-                                        ) : null}
-                                    </div>
-                                ) : null
-                            ) : null}
-                        </>
-                    )}
-
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-sm leading-[17px] text-second">
-                            <span>
-                                <Trans>${nFormatter(eventVolume, 2, true)} Vol.</Trans>
-                            </span>
-                            {series?.recurrence ? <span>{capitalize(series.recurrence)}</span> : null}
-                        </div>
-                        {isNew ? (
-                            <div className="flex justify-center rounded bg-[#ffedce] px-1.5 py-[2px]">
-                                <span
+                    ) : !resolvedOutcome && platform !== PredictionPlatform.Opinion ? (
+                        // A settled single market shows its result under the title, so only an
+                        // open one gets the buy buttons.
+                        <div className="flex min-w-0 gap-2">
+                            {firstOutcome ? (
+                                <PredictionOutcomeButton
                                     className={cn(
-                                        bedStead.className,
-                                        'text-xs font-bold leading-[14px] text-[#d98c09]',
+                                        'min-w-0 flex-1 overflow-hidden rounded-lg px-4 py-1.5 text-sm font-bold leading-6',
+                                        BUTTON_COLORS.success.bg,
+                                        BUTTON_COLORS.success.text,
                                     )}
+                                    slug={primaryMarket?.slug}
+                                    outcome={0}
                                 >
-                                    <Trans>NEW</Trans>
-                                </span>
-                            </div>
-                        ) : null}
-                    </div>
+                                    <span className="block truncate">
+                                        {firstOutcome} {formatOutcomePriceCents(firstPrice)}
+                                    </span>
+                                </PredictionOutcomeButton>
+                            ) : null}
+                            {secondOutcome ? (
+                                <PredictionOutcomeButton
+                                    className={cn(
+                                        'min-w-0 flex-1 overflow-hidden rounded-lg px-4 py-1.5 text-sm font-bold leading-6',
+                                        BUTTON_COLORS.danger.bg,
+                                        BUTTON_COLORS.danger.text,
+                                    )}
+                                    slug={primaryMarket?.slug}
+                                    outcome={1}
+                                >
+                                    <span className="block truncate">
+                                        {secondOutcome} {formatOutcomePriceCents(secondPrice)}
+                                    </span>
+                                </PredictionOutcomeButton>
+                            ) : null}
+                        </div>
+                    ) : null}
                 </div>
             </Link>
             {platform === PredictionPlatform.Polymarket ? (

@@ -240,9 +240,6 @@ msgstr "Billeteras conectadas"
 msgid "Stealing attack found."
 msgstr "Ataque de robo detectado."
 
-msgid "<0>{position}</0> {coin} worth {notional} at {price}"
-msgstr "<0>{position}</0> {coin} por valor de {notional} a {price}"
-
 msgid "Please switch the wallet you want to connect"
 msgstr "Por favor, cambie la cartera que desea conectar"
 
@@ -1192,7 +1189,6 @@ msgid "Search Users"
 msgstr "Buscar usuarios"
 
 #. placeholder {0}: nFormatter(+market.volume, 2)
-#. placeholder {0}: nFormatter(eventVolume, 2, true)
 msgid "${0} Vol."
 msgstr "Vol. ${0}"
 
@@ -1444,10 +1440,6 @@ msgstr "Marcadores"
 
 msgid "Under"
 msgstr "Menos"
-
-#. placeholder {0}: toFixedTrimmed(+activity.size, 2)
-msgid "×{0} shares"
-msgstr "×{0} acciones"
 
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Ratio long/short de BTC en Binance (4 h)"
@@ -2003,9 +1995,6 @@ msgstr "Obtener perfil"
 msgid "Conversation with {panelTitle}"
 msgstr "Conversación con {panelTitle}"
 
-msgid "Buy {firstOutcome}"
-msgstr "Comprar {firstOutcome}"
-
 msgid "Failed to remove from favorites"
 msgstr "No se pudo eliminar de tus marcadores"
 
@@ -2224,9 +2213,6 @@ msgstr "Direcciones verificadas"
 
 msgid "Upload failed"
 msgstr "Error al subir"
-
-msgid "Buy {secondOutcome}"
-msgstr "Comprar {secondOutcome}"
 
 msgid "Archive"
 msgstr "Archivar"
@@ -2841,6 +2827,9 @@ msgstr "Aún no hay operaciones de las personas que sigues"
 msgid "Open Long"
 msgstr "Abrir Long"
 
+msgid "{notional} {coin} <0>{position}</0> at {price}"
+msgstr "<0>{position}</0> {coin} por valor de {notional} a {price}"
+
 #. placeholder {0}: channel.id
 msgid "All posts from /{0} will be hidden from you"
 msgstr "Todas las publicaciones de /{0} se ocultarán para ti"
@@ -2908,8 +2897,9 @@ msgstr "Anónimo"
 msgid "Only club members can reply to this post."
 msgstr "Solo los miembros del club pueden responder a esta publicación."
 
-msgid "+{remainingCount} others"
-msgstr "+{remainingCount} más"
+#. placeholder {0}: ended.outcome
+msgid "Ended: <0>{0}</0> won"
+msgstr "Finalizado: ganó <0>{0}</0>"
 
 msgid "There is no data available for display."
 msgstr "No hay datos disponibles para mostrar."
@@ -3235,9 +3225,6 @@ msgid_plural "# identities"
 msgstr[0] "# identidad"
 msgstr[1] "# identidades"
 
-msgid "<0>{fromDirection}</0>→<1>{position}</1> {coin} worth {notional} at {price}"
-msgstr "<0>{fromDirection}</0>→<1>{position}</1> {coin} por valor de {notional} a {price}"
-
 msgid "Follow System"
 msgstr "Usar la configuración del sistema"
 
@@ -3454,6 +3441,9 @@ msgstr "Código"
 
 msgid "View game"
 msgstr "Ver partido"
+
+msgid "{notional} {coin} <0>{fromDirection}</0>→<1>{position}</1> at {price}"
+msgstr "<0>{fromDirection}</0>→<1>{position}</1> {coin} por valor de {notional} a {price}"
 
 msgid "Send Solana Transaction"
 msgstr "Enviar transacción de Solana"
@@ -3782,6 +3772,9 @@ msgstr "Privacidad y seguridad"
 
 msgid "Rebounds"
 msgstr "Rebotes"
+
+msgid "<0>Sold</0>{amount} {outcome} at {cents}"
+msgstr "<0>Vendió</0>{amount} en {outcome} a {cents}"
 
 msgid "Esports Live"
 msgstr "Esports en vivo"
@@ -4267,10 +4260,6 @@ msgstr[1] "# resultados de {query}"
 msgid "View Source"
 msgstr "Ver código fuente"
 
-#. placeholder {0}: resolvedOutcome.outcome
-msgid "Settled as {0}"
-msgstr "Resuelto como {0}"
-
 msgid "Financial crime found."
 msgstr "Delito financiero detectado."
 
@@ -4673,9 +4662,6 @@ msgstr "🤑 ¡Mira esto #FireflyLuckyDrop 🧧💰✨ en {postUrl}!"
 #. placeholder {1}: dayjs(createdAt).format('hh:mm A')
 msgid "Saved on {0} at {1}"
 msgstr "Guardado el {0} a las {1}"
-
-msgid "Settled as {outcome}"
-msgstr "Resuelto como {outcome}"
 
 msgid "Select model"
 msgstr "Seleccionar modelo"
@@ -5918,10 +5904,6 @@ msgstr "Esta dirección ya está verificada"
 
 msgid "Set {setNum} Total Games"
 msgstr "Total de juegos del set {setNum}"
-
-#. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
-msgid "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
-msgstr "<0>Hizo una predicción</0><1>por valor de ${0} en <2/></1>"
 
 msgid "If order B is filled, cancel order C"
 msgstr "Si se ejecuta la orden B, cancelar la orden C"
@@ -7667,10 +7649,6 @@ msgstr "Eliminar todos los chats"
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "¿Confirmar la desconexión de este monedero y su cuenta asociada de Firefly?"
 
-#. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
-msgid "<0>Sold a position</0><1>worth ${0} at <2/></1>"
-msgstr "<0>Vendió una posición</0><1>por valor de ${0} en <2/></1>"
-
 msgid "Token"
 msgstr "Token"
 
@@ -7830,6 +7808,9 @@ msgstr "Codicia"
 
 msgid "Made 1 trade lookup"
 msgstr "Consultó 1 dato de trading"
+
+msgid "<0>Bought</0>{amount} {outcome} at {cents}"
+msgstr "<0>Compró</0>{amount} en {outcome} a {cents}"
 
 msgid "Advances"
 msgstr "Avanza"

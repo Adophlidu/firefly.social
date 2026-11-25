@@ -32,6 +32,15 @@ export const isMarketDecided = (market: BetsMarketDataForUI): boolean => {
     });
 };
 
+/**
+ * A market quoted at 0% for its first outcome has been priced out; the list only shows contested
+ * ones. A market without a quote is not priced out: its prices are just unknown.
+ */
+const isMarketPricedOut = (market: BetsMarketDataForUI): boolean => {
+    const price = Number.parseFloat(market.outcomes[0]?.price ?? '');
+    return !Number.isNaN(price) && price <= 0;
+};
+
 const tryParseIntOrMax = (value: string | null | undefined): number => {
     const parsed = value ? Number.parseInt(value, 10) : NaN;
     return Number.isNaN(parsed) ? Number.MAX_SAFE_INTEGER : parsed;
@@ -85,7 +94,11 @@ export function selectPolymarketListMarketsForDisplay(
     if (!isMultiMarket) return sortedMarkets.slice(0, limit);
 
     const isEligible = (market: BetsMarketDataForUI) =>
-        !market.isResolved && !market.isClosed && !isMarketDecided(market) && market.active !== false;
+        !market.isResolved &&
+        !market.isClosed &&
+        !isMarketDecided(market) &&
+        !isMarketPricedOut(market) &&
+        market.active !== false;
 
     const eligible = sortedMarkets.filter(isEligible);
     const sorted = [...eligible].sort((a, b) => calculateRatio(b) - calculateRatio(a));
@@ -95,9 +108,14 @@ export function selectPolymarketListMarketsForDisplay(
     }
 
     const usedIds = new Set(sorted.map((market) => market.id));
-    // Fallback must also skip decided markets, else a cell backfills a 100% resolved row.
+    // Fallback must also skip decided (100%) and priced-out (0%) markets, else a cell backfills
+    // a row that is no longer contested.
     const fallback = sortedMarkets.filter(
-        (market) => !usedIds.has(market.id) && market.active !== false && !isMarketDecided(market),
+        (market) =>
+            !usedIds.has(market.id) &&
+            market.active !== false &&
+            !isMarketDecided(market) &&
+            !isMarketPricedOut(market),
     );
     return [...sorted, ...fallback].slice(0, limit);
 }

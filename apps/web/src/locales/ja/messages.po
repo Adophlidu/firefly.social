@@ -236,9 +236,6 @@ msgstr "接続済みウォレット"
 msgid "Stealing attack found."
 msgstr "窃取攻撃が検出されました。"
 
-msgid "<0>{position}</0> {coin} worth {notional} at {price}"
-msgstr "{notional} 相当の {coin}（<0>{position}</0>）、約定価格 {price}"
-
 msgid "Please switch the wallet you want to connect"
 msgstr "接続するウォレットを切り替えてください"
 
@@ -1185,7 +1182,6 @@ msgid "Search Users"
 msgstr "ユーザーを検索"
 
 #. placeholder {0}: nFormatter(+market.volume, 2)
-#. placeholder {0}: nFormatter(eventVolume, 2, true)
 msgid "${0} Vol."
 msgstr "${0} 取引量"
 
@@ -1435,10 +1431,6 @@ msgstr "ブックマーク"
 
 msgid "Under"
 msgstr "アンダー"
-
-#. placeholder {0}: toFixedTrimmed(+activity.size, 2)
-msgid "×{0} shares"
-msgstr "×{0} 口"
 
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC ロング/ショート比率（4時間）"
@@ -1993,9 +1985,6 @@ msgstr "プロフィールを取得"
 msgid "Conversation with {panelTitle}"
 msgstr "{panelTitle}との会話"
 
-msgid "Buy {firstOutcome}"
-msgstr "{firstOutcome} を購入"
-
 msgid "Failed to remove from favorites"
 msgstr "ブックマークから削除できませんでした"
 
@@ -2213,9 +2202,6 @@ msgstr "認証済みアドレス"
 
 msgid "Upload failed"
 msgstr "アップロードに失敗しました"
-
-msgid "Buy {secondOutcome}"
-msgstr "{secondOutcome} を購入"
 
 msgid "Archive"
 msgstr "アーカイブ"
@@ -2828,6 +2814,9 @@ msgstr "フォロー中のユーザーの取引はまだありません"
 msgid "Open Long"
 msgstr "ロングを建てる"
 
+msgid "{notional} {coin} <0>{position}</0> at {price}"
+msgstr "{notional} 相当の {coin}（<0>{position}</0>）、約定価格 {price}"
+
 #. placeholder {0}: channel.id
 msgid "All posts from /{0} will be hidden from you"
 msgstr "/{0} からの全ての投稿があなたから非表示になります"
@@ -2895,8 +2884,9 @@ msgstr "匿名"
 msgid "Only club members can reply to this post."
 msgstr "クラブメンバーのみがこの投稿に返信できます。"
 
-msgid "+{remainingCount} others"
-msgstr "他{remainingCount}件"
+#. placeholder {0}: ended.outcome
+msgid "Ended: <0>{0}</0> won"
+msgstr "終了: <0>{0}</0> の勝利"
 
 msgid "There is no data available for display."
 msgstr "表示できるデータがありません。"
@@ -3220,9 +3210,6 @@ msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# 件のアイデンティティ"
 
-msgid "<0>{fromDirection}</0>→<1>{position}</1> {coin} worth {notional} at {price}"
-msgstr "{notional} 相当の {coin}（<0>{fromDirection}</0> → <1>{position}</1>）、約定価格 {price}"
-
 msgid "Follow System"
 msgstr "システムに従う"
 
@@ -3438,6 +3425,9 @@ msgstr "コード"
 
 msgid "View game"
 msgstr "試合を表示"
+
+msgid "{notional} {coin} <0>{fromDirection}</0>→<1>{position}</1> at {price}"
+msgstr "{notional} 相当の {coin}（<0>{fromDirection}</0> → <1>{position}</1>）、約定価格 {price}"
 
 msgid "Send Solana Transaction"
 msgstr "Solana トランザクションを送信"
@@ -3765,6 +3755,9 @@ msgstr "プライバシーとセキュリティ"
 
 msgid "Rebounds"
 msgstr "リバウンド"
+
+msgid "<0>Sold</0>{amount} {outcome} at {cents}"
+msgstr "<0>売却</0>{outcome} を {amount} 分、価格 {cents}"
 
 msgid "Esports Live"
 msgstr "eスポーツライブ"
@@ -4245,10 +4238,6 @@ msgstr[0] "{query} の結果 # 件"
 msgid "View Source"
 msgstr "ソースを表示"
 
-#. placeholder {0}: resolvedOutcome.outcome
-msgid "Settled as {0}"
-msgstr "{0} で決議"
-
 msgid "Financial crime found."
 msgstr "金融犯罪が検出されました。"
 
@@ -4648,9 +4637,6 @@ msgstr "🤑 {postUrl} でこの #FireflyLuckyDrop 🧧💰✨ をチェック�
 #. placeholder {1}: dayjs(createdAt).format('hh:mm A')
 msgid "Saved on {0} at {1}"
 msgstr "{0} {1} に保存"
-
-msgid "Settled as {outcome}"
-msgstr "{outcome} で決議"
 
 msgid "Select model"
 msgstr "モデルを選択"
@@ -5886,10 +5872,6 @@ msgstr "このアドレスは既に認証済みです"
 
 msgid "Set {setNum} Total Games"
 msgstr "第{setNum}セットの合計ゲーム"
-
-#. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
-msgid "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
-msgstr "<0>予測しました</0><1><2/> で ${0} の価値</1>"
 
 msgid "If order B is filled, cancel order C"
 msgstr "注文 B が約定した場合、注文 C をキャンセル"
@@ -7624,10 +7606,6 @@ msgstr "すべてのチャットを削除"
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "このウォレットと関連アカウントを Firefly から切断しますか？"
 
-#. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
-msgid "<0>Sold a position</0><1>worth ${0} at <2/></1>"
-msgstr "<0>ポジションを売却</0><1><2/> で ${0} の価値</1>"
-
 msgid "Token"
 msgstr "トークン"
 
@@ -7787,6 +7765,9 @@ msgstr "強欲"
 
 msgid "Made 1 trade lookup"
 msgstr "取引照会を 1 件実行しました"
+
+msgid "<0>Bought</0>{amount} {outcome} at {cents}"
+msgstr "<0>購入</0>{outcome} を {amount} 分、価格 {cents}"
 
 msgid "Advances"
 msgstr "勝ち上がり"

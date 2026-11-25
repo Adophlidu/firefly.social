@@ -60,6 +60,22 @@ describe('selectPolymarketListMarketsForDisplay', () => {
         expect(selected).not.toContain(decided2);
     });
 
+    // FW-8380: the card shows only the two most contested options, so 0% rows are skipped too.
+    it('excludes a priced-out (0%) market and picks the next contested one', () => {
+        const a = market({ id: 'a', prices: ['0.6', '0.4'] });
+        const pricedOut = market({ id: 'pricedOut', prices: ['0', '0.99'] });
+        const c = market({ id: 'c', prices: ['0.02', '0.98'] });
+        const selected = selectPolymarketListMarketsForDisplay([a, pricedOut, c], undefined, 2);
+        expect(selected.map((m) => m.id)).toEqual(['a', 'c']);
+    });
+
+    it('fallback never backfills with a priced-out (0%) market', () => {
+        const a = market({ id: 'a', prices: ['0.6', '0.4'] });
+        const pricedOut = market({ id: 'pricedOut', prices: ['0', '0.99'] });
+        const selected = selectPolymarketListMarketsForDisplay([a, pricedOut], undefined, 2);
+        expect(selected.map((m) => m.id)).toEqual(['a']);
+    });
+
     it('fallback can backfill with a still-tradable (non-decided) market when eligible is short', () => {
         const a = market({ id: 'a', prices: ['0.6', '0.4'] }); // eligible
         const b = market({ id: 'b', prices: ['0.45', '0.55'] }); // eligible too — but forces multi path

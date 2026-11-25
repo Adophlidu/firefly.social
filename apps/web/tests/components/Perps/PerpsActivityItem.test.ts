@@ -110,20 +110,20 @@ describe('PerpsActivityItem', () => {
         const row = renderRow(createActivity({ action, dir }));
 
         expect(screen.getByText(label)).toBeTruthy();
-        expect(row.textContent).toBe(`${label}${position} BTC worth $500.20 at $62,331`);
+        expect(row.textContent).toBe(`${label}$500.20 BTC ${position} at $62,331`);
     });
 
     test('renders a reversal with the from and to directions', () => {
         const row = renderRow(createActivity({ action: 'Flip', dir: 'Open Long', pos_before: '-1', net_sz: '3' }));
 
         expect(screen.getByText('Reversed')).toBeTruthy();
-        expect(row.textContent).toBe('ReversedShort→10x Long BTC worth $500.20 at $62,331');
+        expect(row.textContent).toBe('Reversed$500.20 BTC Short→10x Long at $62,331');
     });
 
     test('omits the leverage prefix when the setting is unavailable', () => {
         const row = renderRow(createActivity({ leverage_setting: '' }));
 
-        expect(row.textContent).toBe('OpenedLong BTC worth $500.20 at $62,331');
+        expect(row.textContent).toBe('Opened$500.20 BTC Long at $62,331');
     });
 
     test('uses regular weight and the main text colour for every piece of the sentence', () => {

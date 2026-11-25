@@ -118,34 +118,32 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
     return (
         <div className={cn('mt-2 flex items-center justify-between gap-2')}>
             {showTrade ? (
-                <Tooltip placement="top" content={<Trans>Trade</Trans>}>
-                    <SwapButton
-                        loginRequired
-                        aria-label={t`Trade`}
-                        className="!ml-0 flex items-center !rounded-lg bg-transparent !p-0"
-                        swapProps={{
-                            entry: SwapAccessPath.CopyTrade,
-                            // Mirror the recorded trade, sells included: from_token is
-                            // the token the trader paid, so it stays on the pay side.
-                            chainId: activity.chain_id,
-                            fromToken: activity.from_token?.address,
-                            toToken: activity.to_token?.address,
-                            toChainId: activity.to_chain_id,
-                            // The copied swap: uploaded with the copy so the backend
-                            // can attribute it to this source tx and its owner.
-                            copyHash: activity.hash,
-                            copyOwner: activity.owner,
-                        }}
-                    >
-                        <LightningIcon
-                            variant="filled"
-                            color="#ffb100"
-                            width="28px"
-                            height="28px"
-                            className="rounded-full p-1 hover:bg-commonWarn/30"
-                        />
-                    </SwapButton>
-                </Tooltip>
+                <SwapButton
+                    loginRequired
+                    className="!ml-0 flex items-center gap-1 !rounded-lg bg-transparent !p-0 !text-[12px] !font-normal !leading-5 !text-commonWarn"
+                    swapProps={{
+                        entry: SwapAccessPath.CopyTrade,
+                        // Mirror the recorded trade, sells included: from_token is
+                        // the token the trader paid, so it stays on the pay side.
+                        chainId: activity.chain_id,
+                        fromToken: activity.from_token?.address,
+                        toToken: activity.to_token?.address,
+                        toChainId: activity.to_chain_id,
+                        // The copied swap: uploaded with the copy so the backend
+                        // can attribute it to this source tx and its owner.
+                        copyHash: activity.hash,
+                        copyOwner: activity.owner,
+                    }}
+                >
+                    <LightningIcon
+                        variant="filled"
+                        color="#ffb100"
+                        width="28px"
+                        height="28px"
+                        className="rounded-full p-1 hover:bg-commonWarn/30"
+                    />
+                    <Trans>Trade</Trans>
+                </SwapButton>
             ) : null}
             <div className={cn('flex items-center gap-5', { 'w-full justify-between': !showTrade })}>
                 {!isIntent ? (

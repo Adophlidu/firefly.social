@@ -236,9 +236,6 @@ msgstr "연결된 지갑"
 msgid "Stealing attack found."
 msgstr "탈취 공격이 발견되었습니다."
 
-msgid "<0>{position}</0> {coin} worth {notional} at {price}"
-msgstr "{notional} 상당의 {coin} (<0>{position}</0>), 체결가 {price}"
-
 msgid "Please switch the wallet you want to connect"
 msgstr "연결하려는 지갑으로 전환하세요"
 
@@ -1185,7 +1182,6 @@ msgid "Search Users"
 msgstr "사용자 검색"
 
 #. placeholder {0}: nFormatter(+market.volume, 2)
-#. placeholder {0}: nFormatter(eventVolume, 2, true)
 msgid "${0} Vol."
 msgstr "${0} 거래량"
 
@@ -1435,10 +1431,6 @@ msgstr "북마크"
 
 msgid "Under"
 msgstr "언더"
-
-#. placeholder {0}: toFixedTrimmed(+activity.size, 2)
-msgid "×{0} shares"
-msgstr "×{0} 지분"
 
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC 롱/숏 비율 (4시간)"
@@ -1993,9 +1985,6 @@ msgstr "프로필 가져오기"
 msgid "Conversation with {panelTitle}"
 msgstr "{panelTitle}님과의 대화"
 
-msgid "Buy {firstOutcome}"
-msgstr "{firstOutcome} 매수"
-
 msgid "Failed to remove from favorites"
 msgstr "북마크에서 삭제하지 못했습니다"
 
@@ -2213,9 +2202,6 @@ msgstr "인증된 주소"
 
 msgid "Upload failed"
 msgstr "업로드 실패"
-
-msgid "Buy {secondOutcome}"
-msgstr "{secondOutcome} 매수"
 
 msgid "Archive"
 msgstr "보관"
@@ -2828,6 +2814,9 @@ msgstr "아직 팔로우한 사람의 거래가 없어요"
 msgid "Open Long"
 msgstr "롱 진입"
 
+msgid "{notional} {coin} <0>{position}</0> at {price}"
+msgstr "{notional} 상당의 {coin} (<0>{position}</0>), 체결가 {price}"
+
 #. placeholder {0}: channel.id
 msgid "All posts from /{0} will be hidden from you"
 msgstr "/{0}의 모든 게시물이 숨겨집니다"
@@ -2895,8 +2884,9 @@ msgstr "익명"
 msgid "Only club members can reply to this post."
 msgstr "클럽 회원만 이 게시물에 답글을 달 수 있습니다."
 
-msgid "+{remainingCount} others"
-msgstr "외 {remainingCount}개"
+#. placeholder {0}: ended.outcome
+msgid "Ended: <0>{0}</0> won"
+msgstr "종료: <0>{0}</0> 승리"
 
 msgid "There is no data available for display."
 msgstr "표시할 데이터가 없습니다."
@@ -3220,9 +3210,6 @@ msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "신원 #개"
 
-msgid "<0>{fromDirection}</0>→<1>{position}</1> {coin} worth {notional} at {price}"
-msgstr "{notional} 상당의 {coin} (<0>{fromDirection}</0> → <1>{position}</1>), 체결가 {price}"
-
 msgid "Follow System"
 msgstr "시스템 설정 따르기"
 
@@ -3438,6 +3425,9 @@ msgstr "코드"
 
 msgid "View game"
 msgstr "경기 보기"
+
+msgid "{notional} {coin} <0>{fromDirection}</0>→<1>{position}</1> at {price}"
+msgstr "{notional} 상당의 {coin} (<0>{fromDirection}</0> → <1>{position}</1>), 체결가 {price}"
 
 msgid "Send Solana Transaction"
 msgstr "Solana 트랜잭션 전송"
@@ -3765,6 +3755,9 @@ msgstr "개인정보 및 보안"
 
 msgid "Rebounds"
 msgstr "리바운드"
+
+msgid "<0>Sold</0>{amount} {outcome} at {cents}"
+msgstr "<0>매도함</0>{amount} 상당의 {outcome}, 가격 {cents}"
 
 msgid "Esports Live"
 msgstr "e스포츠 라이브"
@@ -4245,10 +4238,6 @@ msgstr[0] "{query}의 결과 #개"
 msgid "View Source"
 msgstr "원문 보기"
 
-#. placeholder {0}: resolvedOutcome.outcome
-msgid "Settled as {0}"
-msgstr "{0}(으)로 결산됨"
-
 msgid "Financial crime found."
 msgstr "금융 범죄가 발견되었습니다."
 
@@ -4648,9 +4637,6 @@ msgstr "🤑 {postUrl}에서 이 #FireflyLuckyDrop 🧧💰✨을(를) 확인하
 #. placeholder {1}: dayjs(createdAt).format('hh:mm A')
 msgid "Saved on {0} at {1}"
 msgstr "{0} {1}에 저장됨"
-
-msgid "Settled as {outcome}"
-msgstr "{outcome}(으)로 결산됨"
 
 msgid "Select model"
 msgstr "모델 선택"
@@ -5886,10 +5872,6 @@ msgstr "이 주소는 이미 인증되었습니다"
 
 msgid "Set {setNum} Total Games"
 msgstr "{setNum}세트 총 게임"
-
-#. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
-msgid "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
-msgstr "<2/>에서 <1>${0} 상당의</1> <0>예측을 함</0>"
 
 msgid "If order B is filled, cancel order C"
 msgstr "주문 B가 체결되면 주문 C 취소"
@@ -7624,10 +7606,6 @@ msgstr "모든 채팅 삭제"
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "이 지갑 및 연결된 계정을 Firefly에서 연결 해제하시겠습니까?"
 
-#. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
-msgid "<0>Sold a position</0><1>worth ${0} at <2/></1>"
-msgstr "<2/>에서 <1>${0} 상당의</1> <0>포지션을 매도함</0>"
-
 msgid "Token"
 msgstr "토큰"
 
@@ -7787,6 +7765,9 @@ msgstr "탐욕"
 
 msgid "Made 1 trade lookup"
 msgstr "거래 조회 1회를 완료함"
+
+msgid "<0>Bought</0>{amount} {outcome} at {cents}"
+msgstr "<0>매수함</0>{amount} 상당의 {outcome}, 가격 {cents}"
 
 msgid "Advances"
 msgstr "진출"

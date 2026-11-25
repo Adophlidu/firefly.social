@@ -5,7 +5,7 @@ import { expect, test } from './fixtures';
 /**
  * FW-8334: the Perps and Swap rows of the trades feed read as one sentence per locale.
  *
- * English keeps the design's order ("Opened 10x Long BTC worth $500.20 at $62,331"); Chinese
+ * English keeps the design's order ("Opened $500.20 BTC 10x Long at $62,331", FW-8380); Chinese
  * needs a different word order ("已开仓 价值 $500.20 的 BTC（10x 做多），成交价 $62,331"), which is
  * why each row is a single Lingui message instead of translated word fragments. The feed is
  * stubbed with one activity per action so every sentence shape is on the page at once.
@@ -131,11 +131,11 @@ const CASES = [
         locale: 'en',
         path: '/following/trades',
         expected: [
-            'Opened10x Long BTC worth $500.20 at $62,331',
-            'Closed10x Short BTC worth $500.20 at $62,331',
-            'Increased10x Long BTC worth $500.20 at $62,331',
-            'Reduced10x Short BTC worth $500.20 at $62,331',
-            'ReversedShort→10x Long BTC worth $500.20 at $62,331',
+            'Opened$500.20 BTC 10x Long at $62,331',
+            'Closed$500.20 BTC 10x Short at $62,331',
+            'Increased$500.20 BTC 10x Long at $62,331',
+            'Reduced$500.20 BTC 10x Short at $62,331',
+            'Reversed$500.20 BTC Short→10x Long at $62,331',
             'Bought$500.20 PEPE at $2.50 on Uniswap',
             'Sold$500.20 MASK at $2.50 on Uniswap',
             'Swapped$500.20 MASK to PEPE on Uniswap',

@@ -2,10 +2,8 @@
 
 import { hexToRGBA } from '@dimensiondev/utils/hexToRGBA';
 import { t } from '@lingui/core/macro';
-import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { toFixedTrimmed } from '#/helpers/polymarket.js';
 import { abbreviateOutcomeLabel } from '#/helpers/prediction/sportScoreUtils.js';
 import type { BetsActivity, SportActivityTeam } from '#/providers/types/Firefly.js';
 
@@ -13,10 +11,6 @@ const HOME_FALLBACK_COLOR = '#3DC233';
 const AWAY_FALLBACK_COLOR = '#FF3545';
 const DRAW_YES_COLOR = '#48ad3c';
 const DRAW_NO_COLOR = '#ff564d';
-
-function floor(num: number | string) {
-    return Number.isNaN(+num) ? 0 : Math.floor(+num);
-}
 
 function resolveBetTeam(activity: BetsActivity): { label: string; color: string } | null {
     const sport = activity.sportData;
@@ -68,30 +62,24 @@ function resolveBetTeam(activity: BetsActivity): { label: string; color: string 
     };
 }
 
-interface SportBetInfoPillsProps {
+interface SportOutcomePillProps {
     activity: BetsActivity;
 }
 
-export const SportBetInfoPills = memo<SportBetInfoPillsProps>(function SportBetInfoPills({ activity }) {
+/** The team (or Draw) a sport bet backed, as a pill in the team's color. */
+export const SportOutcomePill = memo<SportOutcomePillProps>(function SportOutcomePill({ activity }) {
     const resolved = resolveBetTeam(activity);
     if (!resolved) return null;
 
-    const priceCents = floor(+activity.price * 100);
-
     return (
-        <div className="mt-1.5 flex items-center gap-x-1 text-sm font-medium">
-            <span
-                className="rounded-lg px-2 uppercase leading-6"
-                style={{
-                    backgroundColor: hexToRGBA(resolved.color, 0.12),
-                    color: resolved.color,
-                }}
-            >
-                {abbreviateOutcomeLabel(resolved.label)} - {priceCents}¢
-            </span>
-            <span className="min-h-6 rounded-lg bg-lightBg px-2 leading-6 text-lightMain">
-                <Trans>×{toFixedTrimmed(+activity.size, 2)} shares</Trans>
-            </span>
-        </div>
+        <span
+            className="inline-flex h-6 items-center rounded-lg px-2 align-middle text-sm font-medium uppercase"
+            style={{
+                backgroundColor: hexToRGBA(resolved.color, 0.12),
+                color: resolved.color,
+            }}
+        >
+            {abbreviateOutcomeLabel(resolved.label)}
+        </span>
     );
 });

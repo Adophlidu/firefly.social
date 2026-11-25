@@ -236,9 +236,6 @@ msgstr "已绑定的钱包"
 msgid "Stealing attack found."
 msgstr "发现盗窃攻击。"
 
-msgid "<0>{position}</0> {coin} worth {notional} at {price}"
-msgstr "价值 {notional} 的 {coin}（<0>{position}</0>），成交价 {price}"
-
 msgid "Please switch the wallet you want to connect"
 msgstr "请切换你要连接的钱包"
 
@@ -1185,7 +1182,6 @@ msgid "Search Users"
 msgstr "搜索用户"
 
 #. placeholder {0}: nFormatter(+market.volume, 2)
-#. placeholder {0}: nFormatter(eventVolume, 2, true)
 msgid "${0} Vol."
 msgstr "${0} 交易量"
 
@@ -1435,10 +1431,6 @@ msgstr "收藏夹"
 
 msgid "Under"
 msgstr "小"
-
-#. placeholder {0}: toFixedTrimmed(+activity.size, 2)
-msgid "×{0} shares"
-msgstr "×{0} 份"
 
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC 多空比（4 小时）"
@@ -1993,9 +1985,6 @@ msgstr "获取资料"
 msgid "Conversation with {panelTitle}"
 msgstr "与 {panelTitle} 的对话"
 
-msgid "Buy {firstOutcome}"
-msgstr "买入 {firstOutcome}"
-
 msgid "Failed to remove from favorites"
 msgstr "从收藏夹移除失败"
 
@@ -2213,9 +2202,6 @@ msgstr "已验证地址"
 
 msgid "Upload failed"
 msgstr "上传失败"
-
-msgid "Buy {secondOutcome}"
-msgstr "买入 {secondOutcome}"
 
 msgid "Archive"
 msgstr "归档"
@@ -2828,6 +2814,9 @@ msgstr "暂无你关注的人的交易"
 msgid "Open Long"
 msgstr "开多"
 
+msgid "{notional} {coin} <0>{position}</0> at {price}"
+msgstr "价值 {notional} 的 {coin}（<0>{position}</0>），成交价 {price}"
+
 #. placeholder {0}: channel.id
 msgid "All posts from /{0} will be hidden from you"
 msgstr "来自 /{0} 的所有帖子将对你隐藏"
@@ -2895,8 +2884,9 @@ msgstr "匿名"
 msgid "Only club members can reply to this post."
 msgstr "只有圈子成员才能回复此帖子。"
 
-msgid "+{remainingCount} others"
-msgstr "其他 {remainingCount} 个"
+#. placeholder {0}: ended.outcome
+msgid "Ended: <0>{0}</0> won"
+msgstr "已结束：<0>{0}</0> 胜出"
 
 msgid "There is no data available for display."
 msgstr "没有可显示的数据。"
@@ -3220,9 +3210,6 @@ msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# 个身份"
 
-msgid "<0>{fromDirection}</0>→<1>{position}</1> {coin} worth {notional} at {price}"
-msgstr "价值 {notional} 的 {coin}（<0>{fromDirection}</0> → <1>{position}</1>），成交价 {price}"
-
 msgid "Follow System"
 msgstr "跟随系统"
 
@@ -3438,6 +3425,9 @@ msgstr "代码"
 
 msgid "View game"
 msgstr "查看比赛"
+
+msgid "{notional} {coin} <0>{fromDirection}</0>→<1>{position}</1> at {price}"
+msgstr "价值 {notional} 的 {coin}（<0>{fromDirection}</0> → <1>{position}</1>），成交价 {price}"
 
 msgid "Send Solana Transaction"
 msgstr "发送 Solana 交易"
@@ -3765,6 +3755,9 @@ msgstr "隐私和安全"
 
 msgid "Rebounds"
 msgstr "篮板"
+
+msgid "<0>Sold</0>{amount} {outcome} at {cents}"
+msgstr "<0>已卖出</0>价值 {amount} 的 {outcome}，价格 {cents}"
 
 msgid "Esports Live"
 msgstr "电竞直播"
@@ -4245,10 +4238,6 @@ msgstr[0] "# 条结果：{query}"
 msgid "View Source"
 msgstr "查看原文"
 
-#. placeholder {0}: resolvedOutcome.outcome
-msgid "Settled as {0}"
-msgstr "已结算为 {0}"
-
 msgid "Financial crime found."
 msgstr "识别为金融犯罪。"
 
@@ -4648,9 +4637,6 @@ msgstr "🤑 快来看看这个红包 #FireflyLuckyDrop 🧧💰✨ {postUrl}"
 #. placeholder {1}: dayjs(createdAt).format('hh:mm A')
 msgid "Saved on {0} at {1}"
 msgstr "保存于 {1} {0}"
-
-msgid "Settled as {outcome}"
-msgstr "已结算为 {outcome}"
 
 msgid "Select model"
 msgstr "选择模型"
@@ -5886,10 +5872,6 @@ msgstr "此地址已验证"
 
 msgid "Set {setNum} Total Games"
 msgstr "第 {setNum} 盘总局数"
-
-#. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
-msgid "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
-msgstr "<0>已买入</0><1>价值 ${0} 的预测份额（经由 <2/>）</1>"
 
 msgid "If order B is filled, cancel order C"
 msgstr "如果订单 B 成交，取消订单 C"
@@ -7624,10 +7606,6 @@ msgstr "删除全部聊天"
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "确认断开此钱包及相关账户与 Firefly 社交图谱的绑定吗？"
 
-#. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
-msgid "<0>Sold a position</0><1>worth ${0} at <2/></1>"
-msgstr "<0>已卖出</0><1>价值 ${0} 的预测仓位（经由 <2/>）</1>"
-
 msgid "Token"
 msgstr "代币"
 
@@ -7787,6 +7765,9 @@ msgstr "贪婪"
 
 msgid "Made 1 trade lookup"
 msgstr "已查询 1 次交易数据"
+
+msgid "<0>Bought</0>{amount} {outcome} at {cents}"
+msgstr "<0>已买入</0>价值 {amount} 的 {outcome}，价格 {cents}"
 
 msgid "Advances"
 msgstr "晋级"

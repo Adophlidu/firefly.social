@@ -239,9 +239,6 @@ msgstr "Connected wallets"
 msgid "Stealing attack found."
 msgstr "Stealing attack found."
 
-msgid "<0>{position}</0> {coin} worth {notional} at {price}"
-msgstr "<0>{position}</0> {coin} worth {notional} at {price}"
-
 msgid "Please switch the wallet you want to connect"
 msgstr "Please switch the wallet you want to connect"
 
@@ -1191,7 +1188,6 @@ msgid "Search Users"
 msgstr "Search Users"
 
 #. placeholder {0}: nFormatter(+market.volume, 2)
-#. placeholder {0}: nFormatter(eventVolume, 2, true)
 msgid "${0} Vol."
 msgstr "${0} Vol."
 
@@ -1443,10 +1439,6 @@ msgstr "Bookmarks"
 
 msgid "Under"
 msgstr "Under"
-
-#. placeholder {0}: toFixedTrimmed(+activity.size, 2)
-msgid "×{0} shares"
-msgstr "×{0} shares"
 
 msgid "Binance BTC Long/Short Ratio (4h)"
 msgstr "Binance BTC Long/Short Ratio (4h)"
@@ -2002,9 +1994,6 @@ msgstr "Get Profile"
 msgid "Conversation with {panelTitle}"
 msgstr "Conversation with {panelTitle}"
 
-msgid "Buy {firstOutcome}"
-msgstr "Buy {firstOutcome}"
-
 msgid "Failed to remove from favorites"
 msgstr "Failed to remove from favorites"
 
@@ -2223,9 +2212,6 @@ msgstr "Verified addresses"
 
 msgid "Upload failed"
 msgstr "Upload failed"
-
-msgid "Buy {secondOutcome}"
-msgstr "Buy {secondOutcome}"
 
 msgid "Archive"
 msgstr "Archive"
@@ -2840,6 +2826,9 @@ msgstr "No trades from people you follow yet"
 msgid "Open Long"
 msgstr "Open Long"
 
+msgid "{notional} {coin} <0>{position}</0> at {price}"
+msgstr "{notional} {coin} <0>{position}</0> at {price}"
+
 #. placeholder {0}: channel.id
 msgid "All posts from /{0} will be hidden from you"
 msgstr "All posts from /{0} will be hidden from you"
@@ -2907,8 +2896,9 @@ msgstr "Anonymous"
 msgid "Only club members can reply to this post."
 msgstr "Only club members can reply to this post."
 
-msgid "+{remainingCount} others"
-msgstr "+{remainingCount} others"
+#. placeholder {0}: ended.outcome
+msgid "Ended: <0>{0}</0> won"
+msgstr "Ended: <0>{0}</0> won"
 
 msgid "There is no data available for display."
 msgstr "There is no data available for display."
@@ -3234,9 +3224,6 @@ msgid_plural "# identities"
 msgstr[0] "# identity"
 msgstr[1] "# identities"
 
-msgid "<0>{fromDirection}</0>→<1>{position}</1> {coin} worth {notional} at {price}"
-msgstr "<0>{fromDirection}</0>→<1>{position}</1> {coin} worth {notional} at {price}"
-
 msgid "Follow System"
 msgstr "Follow System"
 
@@ -3453,6 +3440,9 @@ msgstr "Code"
 
 msgid "View game"
 msgstr "View game"
+
+msgid "{notional} {coin} <0>{fromDirection}</0>→<1>{position}</1> at {price}"
+msgstr "{notional} {coin} <0>{fromDirection}</0>→<1>{position}</1> at {price}"
 
 msgid "Send Solana Transaction"
 msgstr "Send Solana Transaction"
@@ -3781,6 +3771,9 @@ msgstr "Privacy and security"
 
 msgid "Rebounds"
 msgstr "Rebounds"
+
+msgid "<0>Sold</0>{amount} {outcome} at {cents}"
+msgstr "<0>Sold</0>{amount} {outcome} at {cents}"
 
 msgid "Esports Live"
 msgstr "Esports Live"
@@ -4266,10 +4259,6 @@ msgstr[1] "# results for {query}"
 msgid "View Source"
 msgstr "View Source"
 
-#. placeholder {0}: resolvedOutcome.outcome
-msgid "Settled as {0}"
-msgstr "Settled as {0}"
-
 msgid "Financial crime found."
 msgstr "Financial crime found."
 
@@ -4672,9 +4661,6 @@ msgstr "🤑 Check this #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 #. placeholder {1}: dayjs(createdAt).format('hh:mm A')
 msgid "Saved on {0} at {1}"
 msgstr "Saved on {0} at {1}"
-
-msgid "Settled as {outcome}"
-msgstr "Settled as {outcome}"
 
 msgid "Select model"
 msgstr "Select model"
@@ -5917,10 +5903,6 @@ msgstr "This address is already verified"
 
 msgid "Set {setNum} Total Games"
 msgstr "Set {setNum} Total Games"
-
-#. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
-msgid "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
-msgstr "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
 
 msgid "If order B is filled, cancel order C"
 msgstr "If order B is filled, cancel order C"
@@ -7666,10 +7648,6 @@ msgstr "Delete all chats"
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "Confirm to disconnect this wallet and its associated account from Firefly?"
 
-#. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
-msgid "<0>Sold a position</0><1>worth ${0} at <2/></1>"
-msgstr "<0>Sold a position</0><1>worth ${0} at <2/></1>"
-
 msgid "Token"
 msgstr "Token"
 
@@ -7829,6 +7807,9 @@ msgstr "Greed"
 
 msgid "Made 1 trade lookup"
 msgstr "Made 1 trade lookup"
+
+msgid "<0>Bought</0>{amount} {outcome} at {cents}"
+msgstr "<0>Bought</0>{amount} {outcome} at {cents}"
 
 msgid "Advances"
 msgstr "Advances"

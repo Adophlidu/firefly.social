@@ -1,51 +1,54 @@
 'use client';
 
-import type { PredictionPlatform } from '@dimensiondev/enums';
 import { PolymarketBetType } from '@dimensiondev/enums';
 import { DiceIcon } from '@dimensiondev/icons/DiceIcon';
 import { TagIcon } from '@dimensiondev/icons/TagIcon';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
-import { PredictionPlatformName } from '@dimensiondev/ui/PredictionPlatformName';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
-import type { PropsWithChildren } from 'react';
+import type { ReactNode } from 'react';
 
 import { toFixedTrimmed } from '#/helpers/polymarket.js';
 
 interface Props {
     type: PolymarketBetType;
     usdcSize: string;
-    platform: PredictionPlatform;
+    /** Price per share, 0–1. */
+    price: string;
+    /** The outcome pill, e.g. a green "Yes" or a team-colored "CLE". */
+    outcome: ReactNode;
 }
 
-export function PredictionActivityTxType({ type, platform, children, usdcSize }: PropsWithChildren<Props>) {
+function floor(num: number) {
+    return Number.isNaN(num) ? 0 : Math.floor(num);
+}
+
+/** The action sentence of a prediction activity: "[Bought] $500.20 [Yes] at 50¢". */
+export function PredictionActivityTxType({ type, usdcSize, price, outcome }: Props) {
+    const amount = `$${toFixedTrimmed(+usdcSize, 2)}`;
+    const cents = `${floor(+price * 100)}¢`;
+
     switch (type) {
         case PolymarketBetType.Buy:
             return (
-                <div className="text-sm font-normal">
+                <div className="text-sm font-normal leading-7 text-lightMain">
                     <Trans>
                         <ActivityCellActionTag className="mr-1 !inline-flex" icon={<DiceIcon width={12} height={12} />}>
-                            Made a prediction
+                            Bought
                         </ActivityCellActionTag>
-                        <span>
-                            worth ${toFixedTrimmed(+usdcSize, 2)} at <PredictionPlatformName platform={platform} />
-                        </span>
+                        {amount} {outcome} at {cents}
                     </Trans>
-                    {children}
                 </div>
             );
         case PolymarketBetType.Sell:
             return (
-                <div className="text-sm font-normal">
+                <div className="text-sm font-normal leading-7 text-lightMain">
                     <Trans>
                         <ActivityCellActionTag className="mr-1 !inline-flex" icon={<TagIcon width={12} height={12} />}>
-                            Sold a position
+                            Sold
                         </ActivityCellActionTag>
-                        <span>
-                            worth ${toFixedTrimmed(+usdcSize, 2)} at <PredictionPlatformName platform={platform} />
-                        </span>
+                        {amount} {outcome} at {cents}
                     </Trans>
-                    {children}
                 </div>
             );
         default:

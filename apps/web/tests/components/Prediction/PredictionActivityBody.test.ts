@@ -8,7 +8,8 @@ vi.mock('@dimensiondev/ui/ClickableButton', () => ({
 }));
 vi.mock('#/components/Prediction/PredictionActivityTxType.js', () => ({ PredictionActivityTxType: () => null }));
 vi.mock('#/components/Prediction/PredictionEventImage.js', () => ({ PredictionEventImage: () => null }));
-vi.mock('#/components/Prediction/Sport/SportBetInfoPills.js', () => ({ SportBetInfoPills: () => null }));
+vi.mock('#/components/Prediction/Sport/SportOutcomePill.js', () => ({ SportOutcomePill: () => null }));
+vi.mock('#/components/RedPacket/Timer.js', () => ({ Timer: () => null }));
 vi.mock('#/components/Prediction/Sport/SportTimelineActivityCard.js', () => ({
     SportTimelineActivityCard: () => null,
 }));
@@ -44,7 +45,7 @@ function render(activity: BetsActivity) {
 }
 
 describe('PredictionActivityBody', () => {
-    test('renders the outcome rate for a trade linked to a market', () => {
+    test('renders the market with a priced buy button per outcome and no volume or rate bar', () => {
         const html = render(
             createActivity({
                 topicId: 'bitcoin-up-or-down',
@@ -56,9 +57,26 @@ describe('PredictionActivityBody', () => {
         );
 
         expect(html).toContain('Bitcoin Up or Down');
-        expect(html).toContain('Up - 78¢');
-        expect(html).toContain('60¢');
-        expect(html).toContain('40¢');
+        expect(html).toContain('Up 60.0¢');
+        expect(html).toContain('Down 40.0¢');
+        // FW-8380: the trade's shares pill, the ratio bar and the volume are gone.
+        expect(html).not.toContain('shares');
+        expect(html).not.toContain('h-1');
+        expect(html).not.toContain('$100');
+    });
+
+    test('shows the settled result under the title instead of buy buttons', () => {
+        const html = render(
+            createActivity({
+                title: 'Bitcoin Up or Down',
+                conditionOutcomes: ['Up', 'Down'],
+                conditionOutcomePrices: ['0', '1'],
+                umaResolutionStatus: 'resolved',
+            }),
+        );
+
+        expect(html).toMatch(/Ended:.*Down.*won/);
+        expect(html).not.toContain('Up 0.0¢');
     });
 
     test('renders a trade without outcomes instead of crashing', () => {
@@ -67,13 +85,13 @@ describe('PredictionActivityBody', () => {
         // over the missing prices and unmounted the whole profile tab.
         const html = render(createActivity());
 
-        expect(html).toContain('2.5');
-        expect(html).not.toContain('Buy ');
+        expect(html).not.toContain('<button');
+        expect(html).not.toMatch(/>0</);
     });
 
     test('renders a resolved trade without outcomes instead of crashing', () => {
         const html = render(createActivity({ umaResolutionStatus: 'resolved' }));
 
-        expect(html).not.toContain('Settled as');
+        expect(html).not.toContain('Ended');
     });
 });
