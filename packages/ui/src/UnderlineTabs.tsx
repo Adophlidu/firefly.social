@@ -99,7 +99,7 @@ export function UnderlineTabs({
                     <button
                         type="button"
                         className={cn(
-                            'hover:text-highlight absolute left-0 top-0 z-10 flex h-full transform-gpu cursor-pointer items-center pr-4 duration-100',
+                            'text-third hover:text-highlight absolute left-0 top-0 z-10 flex h-full transform-gpu cursor-pointer items-center pr-4 duration-100',
                             hiddenLeft ? 'pointer-events-none opacity-0' : '',
                         )}
                         aria-label={t`Scroll tabs left`}
@@ -111,7 +111,7 @@ export function UnderlineTabs({
                     <button
                         type="button"
                         className={cn(
-                            'hover:text-highlight absolute right-0 top-0 z-10 flex h-full transform-gpu cursor-pointer items-center pl-4 duration-100',
+                            'text-third hover:text-highlight absolute right-0 top-0 z-10 flex h-full transform-gpu cursor-pointer items-center pl-4 duration-100',
                             hiddenRight ? 'pointer-events-none opacity-0' : '',
                         )}
                         aria-label={t`Scroll tabs right`}
