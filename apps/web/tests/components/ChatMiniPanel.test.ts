@@ -300,6 +300,56 @@ describe('ChatMiniPanel', () => {
         );
     });
 
+    test('marks a reply that ended while minimized with a dot until the window is shown again', () => {
+        const { rerender } = renderPanel(panel({ placement: launcher }));
+        spyOnFramePostMessage();
+
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
+        // The spinner stays while the reply streams.
+        expect(screen.getByLabelText('Replying…')).toBeTruthy();
+        expect(screen.queryByLabelText('New reply')).toBeNull();
+
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
+        expect(screen.queryByLabelText('Replying…')).toBeNull();
+        expect(screen.getByLabelText('New reply')).toBeTruthy();
+
+        // A follow-up turn shows the spinner again, then the dot.
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
+        expect(screen.getByLabelText('Replying…')).toBeTruthy();
+        expect(screen.queryByLabelText('New reply')).toBeNull();
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
+        expect(screen.getByLabelText('New reply')).toBeTruthy();
+
+        rerender(panel({ placement: visible }));
+        expect(screen.queryByLabelText('New reply')).toBeNull();
+
+        rerender(panel({ placement: launcher }));
+        expect(screen.queryByLabelText('New reply')).toBeNull();
+    });
+
+    test('shows no dot for a reply that ended while the window was open', () => {
+        const { rerender } = renderPanel(panel());
+        spyOnFramePostMessage();
+
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
+        rerender(panel({ placement: launcher }));
+
+        expect(screen.queryByLabelText('New reply')).toBeNull();
+    });
+
+    test('drops the dot when the frame starts a new chat', () => {
+        renderPanel(panel({ placement: launcher }));
+        spyOnFramePostMessage();
+
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
+        post({ type: 'streaming', sessionId: 'thread-1', streaming: false });
+        expect(screen.getByLabelText('New reply')).toBeTruthy();
+
+        post({ type: 'new-chat' });
+        expect(screen.queryByLabelText('New reply')).toBeNull();
+    });
+
     test('takes a streaming false with no turn before it for no finished turn', () => {
         renderPanel(panel({ placement: launcher }));
         const postMessage = spyOnFramePostMessage();

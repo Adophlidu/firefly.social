@@ -75,7 +75,8 @@ interface ChatMiniPanelProps {
  * The frame always starts as a blank chat and takes the "Ask Firefly AI" handoff on its one-time
  * `compose-ready`. A handoff arriving after that starts a fresh chat by remounting the frame, as
  * `ChatEmbed` does. Minimizing, or being turned into a launcher or hidden by the dock layout,
- * keeps the frame mounted, so a reply keeps streaming (the launcher shows a spinner meanwhile).
+ * keeps the frame mounted, so a reply keeps streaming: the launcher shows a spinner meanwhile, then
+ * a red dot until the window is shown again.
  * There is no Close button: the dock's Firefly AI launcher is always there to come back to, and
  * only the host tears the window down (see `ChatMiniPanelHost`), which unmounts the frame.
  */
@@ -125,6 +126,10 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
     }>({ open: false });
 
     const isVisible = placement.type === 'panel';
+
+    // A turn that ended while the window was a launcher or hidden; seen once the window is back.
+    const [hasUnreadReply, setHasUnreadReply] = useState(false);
+    if (isVisible && hasUnreadReply) setHasUnreadReply(false);
 
     // The frame is same-origin, so its page loads on this main thread: loading it during the
     // window's slide-in drops frames. It starts once the slide is over (the spinner shows
@@ -182,6 +187,7 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
         frameLoadedRef.current = false;
         setIsStreaming(false);
         isStreamingRef.current = false;
+        setHasUnreadReply(false);
         setFrameNonce((nonce) => nonce + 1);
         requestFocus();
     };
@@ -238,6 +244,7 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                     setSessionId(null);
                     isStreamingRef.current = false;
                     setIsStreaming(false);
+                    setHasUnreadReply(false);
                     invalidateChatSessions();
                     return;
                 case 'streaming': {
@@ -247,6 +254,7 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                     setIsStreaming(streaming);
                     // agent_turn_complete: force-refresh host cache and tell the iframe to do the same.
                     if (!streaming) {
+                        if (!isVisibleRef.current) setHasUnreadReply(true);
                         refreshAiQuota({ force: true });
                         postAiQuotaInvalidate();
                     }
@@ -344,6 +352,12 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                         >
                             <LoadingIcon size="sm" aria-hidden />
                         </span>
+                    ) : hasUnreadReply ? (
+                        <span
+                            role="status"
+                            aria-label={t`New reply`}
+                            className="m-0.5 size-2.5 rounded-full bg-danger ring-2 ring-lightBottom dark:ring-darkBottom"
+                        />
                     ) : null
                 }
                 onMinimize={onMinimize}

@@ -120,6 +120,9 @@ msgstr "To"
 msgid "Template"
 msgstr "Template"
 
+msgid "New reply"
+msgstr "New reply"
+
 msgid "Please be cautious when connecting your wallet, as malicious websites may attempt to access your funds."
 msgstr "Please be cautious when connecting your wallet, as malicious websites may attempt to access your funds."
 

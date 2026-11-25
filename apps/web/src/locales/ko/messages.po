@@ -118,6 +118,9 @@ msgstr "수신"
 msgid "Template"
 msgstr "템플릿"
 
+msgid "New reply"
+msgstr "새 답변"
+
 msgid "Please be cautious when connecting your wallet, as malicious websites may attempt to access your funds."
 msgstr "지갑을 연결할 때 주의하세요. 악성 웹사이트가 자산에 접근을 시도할 수 있습니다."
 
