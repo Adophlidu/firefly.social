@@ -81,33 +81,25 @@ export const SwissStageView = memo(function SwissStageView({ stage }: { stage: S
     const panelRef = useRef<HTMLDivElement>(null);
 
     return (
-        <div className="cs2-scroll-x overflow-x-auto">
+        <div className="cs2-scroll-x snap-x snap-mandatory scroll-pl-3 overflow-x-auto">
             {/* Columns grow to fit full team names; the panel scrolls sideways when they do not fit. */}
             <div className="w-max min-w-[max(1064px,100%)]">
-                <div className="mb-8 grid grid-cols-[repeat(6,minmax(max-content,1fr))] gap-4 border-b border-[rgba(30,41,59,0.8)] pb-3">
-                    {stage.columns.map((_, index) => (
-                        <h3
-                            key={index}
-                            className="font-display text-cs2-text text-center text-base font-medium tracking-[0.1em] uppercase"
-                        >
-                            {index < stage.columns.length - 1 ? t('round', { round: index + 1 }) : t('final')}
-                        </h3>
-                    ))}
-                </div>
-                <div
-                    ref={panelRef}
-                    className="relative grid grid-cols-[repeat(6,minmax(max-content,1fr))] gap-4 px-3 py-2"
-                >
+                <div ref={panelRef} className="relative grid grid-cols-[repeat(6,minmax(max-content,1fr))] gap-4 px-3">
                     <BracketConnectors containerRef={panelRef} edges={SWISS_EDGES} color="#4b5563" />
                     {stage.columns.map((column, index) => (
-                        <div key={index} className="relative flex flex-col justify-center gap-4">
-                            {column.blocks.map((block) =>
-                                block.kind === 'pool' ? (
-                                    <PoolBlock key={block.record} pool={block} onOpen={onOpen} />
-                                ) : (
-                                    <OutcomeBlock key={block.record} outcome={block} />
-                                ),
-                            )}
+                        <div key={index} className="relative flex snap-start snap-always flex-col">
+                            <h3 className="font-display text-cs2-text -mx-3 mb-8 border-b border-[rgba(30,41,59,0.8)] px-3 pb-3 text-center text-base font-medium tracking-[0.1em] uppercase">
+                                {index < stage.columns.length - 1 ? t('round', { round: index + 1 }) : t('final')}
+                            </h3>
+                            <div className="flex flex-1 flex-col justify-center gap-4 py-2">
+                                {column.blocks.map((block) =>
+                                    block.kind === 'pool' ? (
+                                        <PoolBlock key={block.record} pool={block} onOpen={onOpen} />
+                                    ) : (
+                                        <OutcomeBlock key={block.record} outcome={block} />
+                                    ),
+                                )}
+                            </div>
                         </div>
                     ))}
                 </div>

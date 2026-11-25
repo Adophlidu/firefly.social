@@ -242,13 +242,13 @@ export const Leaderboard = memo(function Leaderboard({ showMyBar, nickname }: Le
                 </div>
             </div>
 
-            <div className="cs2-scroll-x border-cs2-line overflow-x-auto border bg-[rgba(20,21,26,0.4)]">
+            <div className="cs2-scroll-x border-cs2-line snap-x snap-mandatory scroll-pl-4 overflow-x-auto border bg-[rgba(20,21,26,0.4)]">
                 <div className="min-w-[560px]">
                     <div className="border-cs2-line text-cs2-muted grid grid-cols-[64px_minmax(0,1fr)_88px_120px] gap-2 border-b bg-black/90 px-4 py-3 font-mono text-xs font-bold tracking-[0.05em] uppercase sm:grid-cols-[96px_minmax(0,1fr)_120px_160px]">
-                        <span>{t('rank')}</span>
-                        <span>{t('predictor')}</span>
-                        <span className="text-right">{t('reward')}</span>
-                        <span className="text-right">{t('pnl')}</span>
+                        <span className="snap-start snap-always">{t('rank')}</span>
+                        <span className="snap-start snap-always">{t('predictor')}</span>
+                        <span className="snap-start snap-always text-right">{t('reward')}</span>
+                        <span className="snap-start snap-always text-right">{t('pnl')}</span>
                     </div>
                     {isLoading ? (
                         <p className="text-cs2-muted py-16 text-center font-mono text-xs">{t('loading')}</p>

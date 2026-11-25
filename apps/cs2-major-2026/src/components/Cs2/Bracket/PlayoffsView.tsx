@@ -115,21 +115,23 @@ export const PlayoffsView = memo(function PlayoffsView({ rounds }: { rounds: Pla
     const headers = [t('quarterfinals'), t('semifinals'), t('grandFinal'), t('champions')];
 
     return (
-        <div className="cs2-scroll-x overflow-x-auto">
+        <div className="cs2-scroll-x snap-x snap-mandatory scroll-pl-3 overflow-x-auto">
             <div className="min-w-[1080px]">
-                <div className="mb-8 grid grid-cols-4 gap-[30px] border-b border-[rgba(30,41,59,0.8)] pb-3">
-                    {headers.map((header) => (
-                        <h3
-                            key={header}
-                            className="font-display text-cs2-text text-center text-base font-medium tracking-[0.1em] uppercase"
-                        >
-                            {header}
-                        </h3>
-                    ))}
+                <div className="mb-8 border-b border-[rgba(30,41,59,0.8)] pb-3">
+                    <div className="grid grid-cols-4 gap-[30px] px-3">
+                        {headers.map((header) => (
+                            <h3
+                                key={header}
+                                className="font-display text-cs2-text text-center text-base font-medium tracking-[0.1em] uppercase"
+                            >
+                                {header}
+                            </h3>
+                        ))}
+                    </div>
                 </div>
                 <div ref={panelRef} className="relative grid h-[326px] grid-cols-4 gap-[30px] bg-[#0e0e0f] px-3">
                     <BracketConnectors containerRef={panelRef} edges={EDGES} color="#e6101d" strokeWidth={1.5} />
-                    <div className="relative">
+                    <div className="relative snap-start snap-always">
                         {round('quarterfinals').map((match, i) => (
                             <PlayoffMatch
                                 key={match.id}
@@ -144,7 +146,7 @@ export const PlayoffsView = memo(function PlayoffsView({ rounds }: { rounds: Pla
                             />
                         ))}
                     </div>
-                    <div className="relative">
+                    <div className="relative snap-start snap-always">
                         {round('semifinals').map((match, i) => (
                             <PlayoffMatch
                                 key={match.id}
@@ -159,7 +161,7 @@ export const PlayoffsView = memo(function PlayoffsView({ rounds }: { rounds: Pla
                             />
                         ))}
                     </div>
-                    <div className="relative">
+                    <div className="relative snap-start snap-always">
                         {finalMatch ? (
                             <PlayoffMatch
                                 node="final-0"
@@ -184,7 +186,7 @@ export const PlayoffsView = memo(function PlayoffsView({ rounds }: { rounds: Pla
                             />
                         ))}
                     </div>
-                    <div className="relative">
+                    <div className="relative snap-start snap-always">
                         <div data-node="champion" className="absolute inset-x-0 top-[139px] flex h-[35px] gap-px">
                             <ShieldTile team={champion ?? null} className="w-[35px]" />
                             <span className="font-display flex flex-1 items-center bg-[#dcdbd7] px-2 text-base font-bold whitespace-nowrap text-[#111] uppercase">
