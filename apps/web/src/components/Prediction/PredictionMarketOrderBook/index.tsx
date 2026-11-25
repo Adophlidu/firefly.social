@@ -3,7 +3,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { type MarketMessage, MarketsWebSocketProvider } from '@dimensiondev/polymarket/MarketsWebSocketProvider';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import { skipToken, useQuery } from '@tanstack/react-query';
@@ -144,14 +144,7 @@ export const PredictionMarketOrderBook = memo<PredictionMarketOrderBookProps>(fu
             {isLoading || (isPending && !liveBook) ? (
                 <Loading minHeight={110} />
             ) : error ? (
-                <div className="flex h-[110px] items-center justify-center">
-                    <ClickableButton
-                        className="text-sm font-medium text-second hover:underline"
-                        onClick={() => refetch()}
-                    >
-                        <Trans>Retry</Trans>
-                    </ClickableButton>
-                </div>
+                <LoadErrorFallback size="sm" fill className="h-[110px]" onRetry={() => void refetch()} />
             ) : (
                 <OrderBookUI
                     bids={bids}

@@ -1,6 +1,7 @@
 'use client';
 
 import type { PerpsAddress } from '@dimensiondev/perps-react';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { cn } from '@dimensiondev/utils/cn';
@@ -85,9 +86,12 @@ export const PerpsPnlChart = memo(function PerpsPnlChart({ address }: { address:
                     />
                 </>
             ) : (
-                <p className="flex h-[216px] items-center justify-center text-sm text-second">
-                    <Trans>No history in this period</Trans>
-                </p>
+                <NoResultsFallback
+                    size="sm"
+                    fill
+                    className="h-[216px]"
+                    message={<Trans>No history in this period</Trans>}
+                />
             )}
         </section>
     );

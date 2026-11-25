@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains/sol';
@@ -137,12 +137,12 @@ export const Holders = memo<Props>(function Holders({ chainId, address, ...props
             {isPending ? (
                 <TokenPageLoading />
             ) : isError ? (
-                <div className="flex grow flex-col items-center justify-center gap-2 p-8 text-sm text-second">
-                    <Trans>Failed to load holders</Trans>
-                    <ClickableButton className="font-bold text-highlight" onClick={() => refetch()}>
-                        <Trans>Retry</Trans>
-                    </ClickableButton>
-                </div>
+                <LoadErrorFallback
+                    size="md"
+                    fill
+                    message={<Trans>Failed to load holders</Trans>}
+                    onRetry={() => void refetch()}
+                />
             ) : (
                 <>
                     {rows.length ? (

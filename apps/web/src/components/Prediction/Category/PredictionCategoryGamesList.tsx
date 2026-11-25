@@ -4,6 +4,7 @@ import '@dimensiondev/ui/FootballLoading.css';
 
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
@@ -80,7 +81,7 @@ export const PredictionCategoryGamesList = memo<Props>(function PredictionCatego
     const locale = useLocale();
     const fireflyAccountId = useFireflyAccountId();
 
-    const { data, isPending, isError } = useQuery({
+    const { data, isPending, isError, refetch } = useQuery({
         queryKey: ['prediction', 'category', 'sports-list', sportsRequest, locale, fireflyAccountId],
         queryFn: () =>
             getSportsEventList({
@@ -146,11 +147,7 @@ export const PredictionCategoryGamesList = memo<Props>(function PredictionCatego
     }
 
     if (isError) {
-        return (
-            <p className="px-4 py-12 text-center text-sm text-second">
-                <Trans>Failed to load games</Trans>
-            </p>
-        );
+        return <LoadErrorFallback message={<Trans>Failed to load games</Trans>} onRetry={() => void refetch()} />;
     }
 
     if (!hasVisibleContent) {

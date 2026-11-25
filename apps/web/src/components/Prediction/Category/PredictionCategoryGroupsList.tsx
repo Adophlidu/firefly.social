@@ -4,6 +4,7 @@ import '@dimensiondev/ui/FootballLoading.css';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
@@ -182,7 +183,7 @@ function DesktopGroupCard({ group }: { group: FifaGroupScoreGroup }) {
 
 export const PredictionCategoryGroupsList = memo(function PredictionCategoryGroupsList() {
     const locale = useLocale();
-    const { data, isPending, isError } = useQuery({
+    const { data, isPending, isError, refetch } = useQuery({
         queryKey: ['prediction', 'category', 'fifa-groups-score'],
         queryFn: () => getFifaGroupScores(locale),
     });
@@ -196,11 +197,7 @@ export const PredictionCategoryGroupsList = memo(function PredictionCategoryGrou
     }
 
     if (isError) {
-        return (
-            <p className="px-4 py-12 text-center text-sm text-second">
-                <Trans>Failed to load groups</Trans>
-            </p>
-        );
+        return <LoadErrorFallback message={<Trans>Failed to load groups</Trans>} onRetry={() => void refetch()} />;
     }
 
     const groups = data?.groups ?? [];

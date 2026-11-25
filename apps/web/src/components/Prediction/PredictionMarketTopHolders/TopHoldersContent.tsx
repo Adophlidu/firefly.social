@@ -1,7 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { anySignal } from '@dimensiondev/utils/anySignal';
 import { Trans } from '@lingui/react/macro';
@@ -32,16 +32,7 @@ export const TopHoldersContent = memo<TopHoldersContentProps>(function TopHolder
 
     if (isLoading || isRefetchError || isPending) return <Loading minHeight={112} />;
     if (error) {
-        return (
-            <div className="flex h-28 w-full items-center justify-center">
-                <ClickableButton
-                    onClick={() => refetch()}
-                    className="text-sm font-semibold text-second hover:underline"
-                >
-                    <Trans>Retry</Trans>
-                </ClickableButton>
-            </div>
-        );
+        return <LoadErrorFallback size="sm" fill className="h-28" onRetry={() => void refetch()} />;
     }
 
     const allHolders = market.outcomes.map((x) => {

@@ -2,7 +2,7 @@
 
 import type { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
 import { ChartTooltip } from '@dimensiondev/ui/ChartTooltip';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
@@ -221,13 +221,8 @@ const PriceHistoryChartContent = memo<PriceHistoryChartProps>(function PriceHist
     if (isLoading || isRefetching || isRefetchError || isPending) return <Loading minHeight={chartHeight} />;
     if (error)
         return (
-            <div
-                style={{ height: chartHeight }}
-                className="flex w-full items-center justify-center text-sm text-second"
-            >
-                <ClickableButton className="px-3 hover:underline" onClick={() => refetch()}>
-                    <Trans>Retry</Trans>
-                </ClickableButton>
+            <div style={{ height: chartHeight }} className="flex w-full">
+                <LoadErrorFallback size="sm" fill onRetry={() => void refetch()} />
             </div>
         );
     if (!data?.length || !selectedMarkets.length)

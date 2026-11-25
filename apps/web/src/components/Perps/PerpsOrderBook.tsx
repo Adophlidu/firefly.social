@@ -2,6 +2,7 @@
 
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
@@ -273,21 +274,13 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                     </div>
                 ) : null}
                 {error ? (
-                    <div
+                    <LoadErrorFallback
                         role="alert"
-                        className="flex flex-1 flex-col items-center justify-center gap-2 text-sm text-fail"
-                    >
-                        <p>
-                            <Trans>Order book is unavailable.</Trans>
-                        </p>
-                        <button
-                            type="button"
-                            className="font-semibold text-highlight outline-none focus-visible:ring-2 focus-visible:ring-highlight"
-                            onClick={onRetry}
-                        >
-                            <Trans>Retry</Trans>
-                        </button>
-                    </div>
+                        size="sm"
+                        fill
+                        message={<Trans>Order book is unavailable.</Trans>}
+                        onRetry={onRetry}
+                    />
                 ) : null}
                 {!isLoading && !error ? (
                     <>
