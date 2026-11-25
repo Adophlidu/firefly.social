@@ -193,7 +193,10 @@ const SportBuyButton = memo(function SportBuyButton({
                         variant === 'solid'
                             ? compact
                                 ? cn('w-[120px] flex-none', { 'max-md:w-auto max-md:flex-1': !!responsiveFullWidth })
-                                : cn('min-w-32 max-w-44', { 'max-md:max-w-none': !!responsiveFullWidth })
+                                : cn('min-w-32 max-w-44', {
+                                      // Below md the row splits the full width; let narrow phones shrink and truncate.
+                                      'max-md:min-w-0 max-md:max-w-none': !!responsiveFullWidth,
+                                  })
                             : '',
                         variant === 'soft' ? (compact ? 'max-w-[120px] flex-none' : 'flex-1') : '',
                     )}
