@@ -48,6 +48,26 @@ export function createEntityHoverSession() {
 
 export const entityHoverSession = createEntityHoverSession();
 
+/**
+ * When the pointer last really moved. Chrome replays mouseenter when a page switch puts a new
+ * trigger under a still cursor; those replays carry no movement, so they never count as intent.
+ */
+export function createPointerIntent() {
+    let lastMoveAt = Number.NEGATIVE_INFINITY;
+
+    return {
+        move(now: number, movementX: number, movementY: number): void {
+            if (movementX || movementY) lastMoveAt = now;
+        },
+        /** Whether the pointer moved after `since`, i.e. the user hovered the trigger on purpose. */
+        movedSince(since: number): boolean {
+            return lastMoveAt > since;
+        },
+    };
+}
+
+export const pointerIntent = createPointerIntent();
+
 interface ScrollNode {
     parentElement: ScrollNode | null;
     scrollTop: number;

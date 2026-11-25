@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import {
     createEntityHoverSession,
+    createPointerIntent,
     ENTITY_HOVER_HIDE_DELAY,
     ENTITY_HOVER_SHOW_DELAY,
     ENTITY_HOVER_WARM_MS,
@@ -109,5 +110,25 @@ describe('wheelScrollsInside', () => {
         const page = node(null, { scrollHeight: 3000, overflowY: 'auto' });
         const card = node(page);
         expect(wheelScrollsInside(card, card, 10, overflow)).toBe(false);
+    });
+});
+
+describe('createPointerIntent', () => {
+    it('ignores a trigger that appeared under a still pointer', () => {
+        const intent = createPointerIntent();
+        intent.move(100, 3, 0);
+        expect(intent.movedSince(200)).toBe(false);
+    });
+
+    it('does not count replayed moves without movement', () => {
+        const intent = createPointerIntent();
+        intent.move(300, 0, 0);
+        expect(intent.movedSince(200)).toBe(false);
+    });
+
+    it('counts a real move after the trigger mounted', () => {
+        const intent = createPointerIntent();
+        intent.move(300, 0, -2);
+        expect(intent.movedSince(200)).toBe(true);
     });
 });

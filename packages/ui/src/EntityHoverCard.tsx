@@ -7,14 +7,24 @@ import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { cn } from '@dimensiondev/utils/cn';
 import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import type { TippyProps } from '@tippyjs/react';
-import { memo } from 'react';
+import { memo, useState } from 'react';
 
-import { entityHoverDelays, entityHoverSession, wheelScrollsInside } from '#/entityHover.js';
+import { entityHoverDelays, entityHoverSession, pointerIntent, wheelScrollsInside } from '#/entityHover.js';
 import { LazyTippy } from '#/LazyTippy.js';
 
 const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
 
 const cleanups = new WeakMap<object, () => void>();
+// Hover triggers that fired without the pointer moving since the trigger mounted.
+const unintended = new WeakSet<object>();
+
+if (typeof window !== 'undefined') {
+    window.addEventListener(
+        'pointermove',
+        (event) => pointerIntent.move(performance.now(), event.movementX, event.movementY),
+        { capture: true, passive: true },
+    );
+}
 
 /** Opaque surface for a CardSurface-based card shown in a hover card: its own bg-lightBg is translucent in dark mode and its border-line is too faint without a shadow. */
 export const ENTITY_HOVER_CARD_CLASS = 'border-secondaryLine bg-primaryBottom my-0';
@@ -36,6 +46,7 @@ export const EntityHoverCard = memo(function EntityHoverCard({
     ...rest
 }: EntityHoverCardProps) {
     const isMounted = useMounted();
+    const [mountedAt] = useState(() => performance.now());
     if (!isMounted || IS_MOBILE_DEVICE || !children) return children ?? null;
 
     return (
@@ -58,6 +69,12 @@ export const EntityHoverCard = memo(function EntityHoverCard({
             className={cn('tippy-card', className)}
             onTrigger={(instance, event) => {
                 onTrigger?.(instance, event);
+                // A page switch can put a fresh trigger under a still cursor; only a real move opens it.
+                if (event.type === 'mouseenter' && !pointerIntent.movedSince(mountedAt)) {
+                    unintended.add(instance);
+                    return;
+                }
+                unintended.delete(instance);
                 onOpen?.();
                 // Tippy reads `delay` after this hook returns. Write it last so a
                 // content update inside `onOpen` cannot reset the warm delay, and
@@ -65,6 +82,7 @@ export const EntityHoverCard = memo(function EntityHoverCard({
                 instance.props.delay = entityHoverDelays(entityHoverSession.isWarm(Date.now()));
             }}
             onShow={(instance) => {
+                if (unintended.has(instance)) return false;
                 // Re-showing during the hide animation fires onShow without onHidden in between.
                 cleanups.get(instance)?.();
                 const { popper } = instance;
