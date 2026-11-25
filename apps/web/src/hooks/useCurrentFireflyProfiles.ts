@@ -4,8 +4,9 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import type { FireflyProfile } from '@dimensiondev/types/firefly';
 import { compact, first, uniqBy } from 'lodash-es';
-import { useMemo } from 'react';
+import { useContext, useMemo } from 'react';
 
+import { CurrentFireflyProfilesContext } from '#/contexts/AccountScopedQueriesContext.js';
 import { toFireflyIdentityId } from '#/helpers/isSameProfile.js';
 import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
 import { useAllProfiles } from '#/hooks/useAllProfiles.js';
@@ -74,7 +75,13 @@ function useCurrentFireflyProfiles() {
     }, [profilesAll]);
 }
 
+/** Reads the root subscription; see AccountScopedQueriesProvider. */
 export function useCurrentFireflyProfilesAll() {
+    return useContext(CurrentFireflyProfilesContext);
+}
+
+/** The signed-in social profiles plus their linked profiles. Mounted once, by AccountScopedQueriesProvider. */
+export function useCurrentFireflyProfilesAllQuery() {
     const profilesAll = useCurrentProfilesAll();
     const fireflyProfiles = useCurrentFireflyProfiles();
 

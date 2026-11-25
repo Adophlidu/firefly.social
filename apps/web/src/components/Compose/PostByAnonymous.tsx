@@ -13,7 +13,7 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
-import { useAnonymousPostAvailability } from '#/hooks/useAnonymousPostAvailability.js';
+import { useAnonymousPostAvailabilityQuery } from '#/hooks/useAnonymousPostAvailability.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
@@ -23,7 +23,7 @@ interface PostByAnonymousProps {
 }
 
 export const PostByAnonymous = memo<PostByAnonymousProps>(function PostByAnonymous({ disabled = false }) {
-    const { loading, data, canPost, sources } = useAnonymousPostAvailability();
+    const { loading, data, canPost, sources } = useAnonymousPostAvailabilityQuery();
 
     const { scheduleTime } = useComposeScheduleStateStore();
     const { availableSources, isAnonymous, poll, rpPayload } = useCompositePost();
