@@ -34,8 +34,8 @@ export interface Cs2State {
 interface LeaderboardItemDto {
     rank: number;
     accountId: string;
-    /** Polymarket proxy address; the native app opens its prediction profile from it. */
-    proxyAddress?: string | null;
+    /** Polymarket trading address; empty when unknown. The native app opens its prediction profile from it. */
+    walletAddress?: string | null;
     displayName: string | null;
     avatar: string | null;
     pnl: string;
@@ -63,8 +63,8 @@ interface LeaderboardDto {
 export interface LeaderboardEntry {
     /** Firefly account id; opens `/profile/firefly/:id/trades/predictions` on the web. */
     id: string;
-    /** Polymarket proxy address; null makes the native app fall back to the web profile. */
-    proxyAddress: string | null;
+    /** Polymarket trading address; null makes the native app fall back to the web profile. */
+    walletAddress: string | null;
     rank: number;
     nickname: string;
     avatar: Avatar;
@@ -119,7 +119,7 @@ export function mapLeaderboard(dto: LeaderboardDto, size: number): LeaderboardPa
             const nickname = item.displayName?.trim() || item.accountId.slice(0, 8);
             return {
                 id: item.accountId,
-                proxyAddress: item.proxyAddress?.trim() || null,
+                walletAddress: item.walletAddress?.trim() || null,
                 rank: item.rank,
                 nickname,
                 avatar: toAvatar(item.avatar, nickname),

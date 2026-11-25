@@ -98,7 +98,7 @@ function Row({ entry }: { entry: LeaderboardEntry }) {
             <FireflyLink
                 path={predictorProfilePath(entry.id)}
                 onOpen={() => {
-                    openPredictorProfile(entry.id, entry.proxyAddress).catch(() => toast.error(t('openProfileError')));
+                    openPredictorProfile(entry.id, entry.walletAddress).catch(() => toast.error(t('openProfileError')));
                 }}
                 className="flex min-w-0 cursor-pointer items-center gap-3 text-left hover:opacity-80"
             >

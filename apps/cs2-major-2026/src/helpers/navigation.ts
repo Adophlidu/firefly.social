@@ -1,6 +1,5 @@
 import { openFireflyWallet } from '@dimensiondev/campaign/bridge/openFireflyPage';
 import { requestNativeBridge } from '@dimensiondev/campaign/bridge/requestNativeBridge';
-import { polymarketProfilePath } from '@dimensiondev/campaign/polymarket/paths';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 
 import { openFireflyPage } from '#/configs/campaign.js';
@@ -19,13 +18,18 @@ export function predictorProfilePath(accountId: string) {
     return `/profile/firefly/${encodeURIComponent(accountId.trim())}/trades/predictions`;
 }
 
+/** Native deeplink to a wallet's profile, opened on its prediction tab. */
+export function walletPredictionProfilePath(address: string) {
+    return `/profile/wallet/${encodeURIComponent(address.trim())}/prediction`;
+}
+
 /**
  * Opens a predictor's prediction profile: the predictions tab of their Firefly account on the web,
- * and the Polymarket profile deeplink in the native app when the proxy address is known.
+ * and the wallet profile's prediction tab in the native app when the wallet address is known.
  */
-export function openPredictorProfile(accountId: string, proxyAddress: string | null): Promise<void> {
+export function openPredictorProfile(accountId: string, walletAddress: string | null): Promise<void> {
     return openFireflyPage(predictorProfilePath(accountId), {
-        nativePath: proxyAddress ? polymarketProfilePath(proxyAddress) : undefined,
+        nativePath: walletAddress ? walletPredictionProfilePath(walletAddress) : undefined,
     });
 }
 
