@@ -10,6 +10,7 @@ import { ImageIcon } from '@dimensiondev/icons/ImageIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { TableIcon } from '@dimensiondev/icons/TableIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -115,19 +116,10 @@ const ArtifactPicker = memo(function ArtifactPicker({ onPick, onViewAll }: Artif
     const renderList = () => {
         if (isError) {
             return (
-                <NoResultsFallback
+                <LoadErrorFallback
                     size="md"
                     message={<Trans>Could not load your files.</Trans>}
-                    action={
-                        <ActionButton
-                            variant="secondary"
-                            size="sm"
-                            className="w-auto flex-none"
-                            onClick={() => void refetch()}
-                        >
-                            <Trans>Retry</Trans>
-                        </ActionButton>
-                    }
+                    onRetry={() => void refetch()}
                 />
             );
         }

@@ -1495,9 +1495,6 @@ msgstr "No hidden owner."
 msgid "Confirm"
 msgstr "Confirm"
 
-msgid "Failed to load."
-msgstr "Failed to load."
-
 msgid "Token usage"
 msgstr "Token usage"
 

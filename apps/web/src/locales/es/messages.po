@@ -1496,9 +1496,6 @@ msgstr "Sin propietario oculto."
 msgid "Confirm"
 msgstr "Confirmar"
 
-msgid "Failed to load."
-msgstr "Error al cargar."
-
 msgid "Token usage"
 msgstr "Uso de tokens"
 

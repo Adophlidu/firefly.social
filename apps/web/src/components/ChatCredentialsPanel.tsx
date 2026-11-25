@@ -4,6 +4,7 @@ import { ChevronRightIcon } from '@dimensiondev/icons/ChevronRightIcon';
 import { WarningTriangleIcon } from '@dimensiondev/icons/WarningTriangleIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Alert, AlertDescription } from '@dimensiondev/ui/Alert';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -49,7 +50,7 @@ export const ChatCredentialsPanel = memo(function ChatCredentialsPanel({
     bodyClassName,
 }: ChatCredentialsPanelProps) {
     const { t } = useLingui();
-    const { data, error, isLoading } = useChatCredentials(active);
+    const { data, error, isLoading, isFetching, refetch } = useChatCredentials(active);
 
     // `null` is the list view; a provider id is that provider's detail view.
     const [detailProvider, setDetailProvider] = useState<string | null>(provider ?? null);
@@ -82,7 +83,12 @@ export const ChatCredentialsPanel = memo(function ChatCredentialsPanel({
                         <LoadingIcon size="lg" className="text-second" />
                     </div>
                 ) : error ? (
-                    <p className="text-sm text-danger">{error instanceof Error ? error.message : t`Failed to load.`}</p>
+                    <LoadErrorFallback
+                        size="md"
+                        description={error.message}
+                        retrying={isFetching}
+                        onRetry={() => void refetch()}
+                    />
                 ) : detailProvider ? (
                     <CredentialDetail
                         key={detailProvider}

@@ -1,13 +1,12 @@
 'use client';
 
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { MoreIcon } from '@dimensiondev/icons/MoreIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
-import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuActionItem } from '@dimensiondev/ui/MenuActionItem';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -76,15 +75,11 @@ export const ChatSharedLinks = memo(function ChatSharedLinks({ enabled }: { enab
 
     if (shares === undefined && isError && !isFetching) {
         return (
-            <div className="flex flex-col items-center justify-center gap-4 py-10">
-                <AlertCircleIcon width={40} height={40} className="text-third" />
-                <p className="text-sm font-semibold text-third">
-                    <Trans>Failed to load shared chats.</Trans>
-                </p>
-                <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
-                    <Trans>Retry</Trans>
-                </ActionButton>
-            </div>
+            <LoadErrorFallback
+                size="md"
+                message={<Trans>Failed to load shared chats.</Trans>}
+                onRetry={() => void refetch()}
+            />
         );
     }
 

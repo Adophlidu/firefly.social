@@ -1486,9 +1486,6 @@ msgstr "无隐藏的所有者。"
 msgid "Confirm"
 msgstr "确认"
 
-msgid "Failed to load."
-msgstr "加载失败。"
-
 msgid "Token usage"
 msgstr "Token 用量"
 

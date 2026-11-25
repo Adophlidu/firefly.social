@@ -6,8 +6,8 @@ import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Alert, AlertDescription } from '@dimensiondev/ui/Alert';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Switch } from '@dimensiondev/ui/Switch';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -91,15 +91,11 @@ export const ChatSkillDetail = memo(function ChatSkillDetail({ name, onBack }: {
             <div className="flex flex-col">
                 {header}
                 {detail.error ? (
-                    <NoResultsFallback
+                    <LoadErrorFallback
                         size="md"
                         message={<Trans>Failed to load this skill.</Trans>}
                         description={detail.error.message}
-                        action={
-                            <ActionButton size="sm" variant="secondary" onClick={() => void detail.refetch()}>
-                                <Trans>Retry</Trans>
-                            </ActionButton>
-                        }
+                        onRetry={() => void detail.refetch()}
                     />
                 ) : (
                     <div className="flex justify-center py-10">

@@ -4,6 +4,7 @@ import { BrainIcon } from '@dimensiondev/icons/BrainIcon';
 import { DeleteIcon } from '@dimensiondev/icons/DeleteIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
@@ -231,14 +232,12 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                     <LoadingIcon size="lg" className="text-second" />
                 </div>
             ) : error ? (
-                <div className="flex flex-1 items-center justify-between gap-4 py-4">
-                    <span className="text-medium text-main">
-                        <Trans>Failed to load memories.</Trans>
-                    </span>
-                    <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
-                        <Trans>Retry</Trans>
-                    </ActionButton>
-                </div>
+                <LoadErrorFallback
+                    size="md"
+                    fill
+                    message={<Trans>Failed to load memories.</Trans>}
+                    onRetry={() => void refetch()}
+                />
             ) : (
                 <>
                     {/* Vertical scroll only: a row wider than the list must never add a horizontal scrollbar. */}

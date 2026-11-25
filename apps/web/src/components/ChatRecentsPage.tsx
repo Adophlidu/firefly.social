@@ -2,12 +2,12 @@
 
 import { useRouter } from '@bprogress/next';
 import ChatHistoryEmptyIcon from '@dimensiondev/assets/chat-history-empty.svg';
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
@@ -53,17 +53,7 @@ const RecentsList = memo(function RecentsList({
     const { t, i18n } = useLingui();
 
     if (rows === undefined && error) {
-        return (
-            <div className="flex flex-col items-center justify-center gap-4 py-16">
-                <AlertCircleIcon width={40} height={40} className="text-third" />
-                <p className="text-sm font-semibold text-third">
-                    <Trans>Failed to load history.</Trans>
-                </p>
-                <ActionButton size="sm" variant="secondary" onClick={onRetry}>
-                    <Trans>Retry</Trans>
-                </ActionButton>
-            </div>
-        );
+        return <LoadErrorFallback size="md" message={<Trans>Failed to load history.</Trans>} onRetry={onRetry} />;
     }
 
     if (rows === undefined) {

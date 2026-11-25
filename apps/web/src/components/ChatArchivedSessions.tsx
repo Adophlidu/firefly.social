@@ -1,10 +1,9 @@
 'use client';
 
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
-import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
 import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -86,15 +85,11 @@ export const ChatArchivedSessions = memo(function ChatArchivedSessions({
 
     if (sessions === undefined && isError && !isFetching) {
         return (
-            <div className="flex flex-col items-center justify-center gap-4 py-10">
-                <AlertCircleIcon width={40} height={40} className="text-third" />
-                <p className="text-sm font-semibold text-third">
-                    <Trans>Failed to load archived chats.</Trans>
-                </p>
-                <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
-                    <Trans>Retry</Trans>
-                </ActionButton>
-            </div>
+            <LoadErrorFallback
+                size="md"
+                message={<Trans>Failed to load archived chats.</Trans>}
+                onRetry={() => void refetch()}
+            />
         );
     }
 

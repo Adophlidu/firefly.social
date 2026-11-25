@@ -2,9 +2,9 @@
 
 import { ArrowLeftIcon } from '@dimensiondev/icons/ArrowLeftIcon';
 import { GiftIcon } from '@dimensiondev/icons/GiftIcon';
-import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
@@ -94,14 +94,11 @@ const RedemptionHistory = memo(function RedemptionHistory() {
 
     if (error && data === undefined) {
         return (
-            <div className="flex flex-col items-center justify-center gap-3 py-6">
-                <p className="text-sm text-second">
-                    <Trans>Failed to load redemption history.</Trans>
-                </p>
-                <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
-                    <Trans>Retry</Trans>
-                </ActionButton>
-            </div>
+            <LoadErrorFallback
+                size="sm"
+                message={<Trans>Failed to load redemption history.</Trans>}
+                onRetry={() => void refetch()}
+            />
         );
     }
 

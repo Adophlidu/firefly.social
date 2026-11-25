@@ -8,6 +8,7 @@ import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
@@ -245,15 +246,11 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
                         <LoadingIcon size="md" />
                     </div>
                 ) : skills.error ? (
-                    <NoResultsFallback
+                    <LoadErrorFallback
                         size="md"
                         message={<Trans>Failed to load skills.</Trans>}
                         description={skills.error.message}
-                        action={
-                            <ActionButton size="sm" variant="secondary" onClick={() => void skills.refetch()}>
-                                <Trans>Retry</Trans>
-                            </ActionButton>
-                        }
+                        onRetry={() => void skills.refetch()}
                     />
                 ) : !all.length ? (
                     <NoResultsFallback

@@ -1486,9 +1486,6 @@ msgstr "숨겨진 소유자가 없습니다."
 msgid "Confirm"
 msgstr "확인"
 
-msgid "Failed to load."
-msgstr "불러오기에 실패했습니다."
-
 msgid "Token usage"
 msgstr "토큰 사용량"
 

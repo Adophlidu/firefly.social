@@ -1486,9 +1486,6 @@ msgstr "隠されたオーナーはいません。"
 msgid "Confirm"
 msgstr "確認"
 
-msgid "Failed to load."
-msgstr "読み込みに失敗しました。"
-
 msgid "Token usage"
 msgstr "トークン使用量"
 
