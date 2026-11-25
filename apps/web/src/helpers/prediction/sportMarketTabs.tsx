@@ -366,7 +366,10 @@ function getSectionConfig(type: string): SectionConfig {
         case 'total_rounds':
             return { title: <Trans>Total Rounds</Trans>, renderAs: SportMarketGroupType.Total, mergeByLine: true };
         case 'round_handicap':
-            return { title: <Trans>Round Handicap</Trans>, renderAs: SportMarketGroupType.Spread };
+            // Polymarket lists both directions of a map's handicap ("FlyQuest (-3.5)" and
+            // "Imperial (-3.5)") with the same line, so line auto-detection sees one line and
+            // would render only the first market. Always merge so both get a switcher pill.
+            return { title: <Trans>Round Handicap</Trans>, renderAs: SportMarketGroupType.Spread, mergeByLine: true };
 
         // CS2 series-level types
         case 'cs2_odd_even_total_kills':

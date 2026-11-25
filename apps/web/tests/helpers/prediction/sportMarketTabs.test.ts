@@ -353,3 +353,34 @@ describe('getSportMarketTabs — line-agnostic title for mergeByLine sections', 
         expect(titleText(section.title)).toBe('First Blood in Game 1?');
     });
 });
+
+describe('getSportMarketTabs — CS2 per-map rounds handicap', () => {
+    const imperial: SportTeam = { name: 'Imperial', abbreviation: 'imp11', color: '#F2C200' };
+    const flyQuest: SportTeam = { name: 'FlyQuest', abbreviation: 'fly', color: '#0B8A3A' };
+
+    it('keeps both handicap directions of a map behind a line switcher, even with the same line', () => {
+        // cs2-imp11-fly-2026-11-25: each map lists FlyQuest (-3.5) and Imperial (-3.5), both line -3.5.
+        const markets = [
+            mk({
+                id: 'fly-minus',
+                sportsMarketType: 'round_handicap_game_1',
+                line: -3.5,
+                groupItemTitle: 'Map 1 Rounds Handicap: FlyQuest (-3.5) vs Imperial (+3.5)',
+                outcomes: [],
+            }),
+            mk({
+                id: 'imp-minus',
+                sportsMarketType: 'round_handicap_game_1',
+                line: -3.5,
+                groupItemTitle: 'Map 1 Rounds Handicap: Imperial (-3.5) vs FlyQuest (+3.5)',
+                outcomes: [],
+            }),
+            mk({ id: 'total', sportsMarketType: 'round_over_under_game_1', line: 21.5 }),
+        ];
+        const mapTab = getSportMarketTabs(markets, imperial, flyQuest).find((t) => t.key === 'map-1')!;
+        const handicap = mapTab.sections.find((s) => s.sportsMarketType === 'round_handicap')!;
+        expect(handicap.mergeByLine).toBe(true);
+        expect(handicap.markets.map((m) => m.id)).toEqual(['fly-minus', 'imp-minus']);
+        expect(titleText(handicap.title)).toBe('Round Handicap');
+    });
+});

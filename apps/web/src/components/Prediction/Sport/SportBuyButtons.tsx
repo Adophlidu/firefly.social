@@ -105,10 +105,15 @@ export const SportBuyButtons = memo(function SportBuyButtons({
 
     return (
         <div
-            className={cn('flex gap-2', {
-                'justify-center': compact,
-                'max-md:w-full': !!responsiveFullWidth,
-            })}
+            className={cn(
+                // Solid buttons size to their label (spread labels like "IMP11 +3.5 67.0¢" outgrow a
+                // fixed width); auto-cols-fr keeps the buttons of a row equally wide.
+                variant === 'solid' && !compact ? 'grid auto-cols-fr grid-flow-col gap-2' : 'flex gap-2',
+                {
+                    'justify-center': compact,
+                    'max-md:w-full': !!responsiveFullWidth,
+                },
+            )}
         >
             {renderIndices.map((index) => {
                 const isDrawOutcome = index === 2;
@@ -186,9 +191,9 @@ const SportBuyButton = memo(function SportBuyButton({
                     className={cn(
                         'flex min-w-0 items-center justify-center gap-1 overflow-hidden rounded-lg px-2 py-1.5 text-sm font-bold leading-6',
                         variant === 'solid'
-                            ? cn(compact ? 'w-[120px] flex-none' : 'w-32 flex-none', {
-                                  'max-md:w-auto max-md:flex-1': !!responsiveFullWidth,
-                              })
+                            ? compact
+                                ? cn('w-[120px] flex-none', { 'max-md:w-auto max-md:flex-1': !!responsiveFullWidth })
+                                : cn('min-w-32 max-w-44', { 'max-md:max-w-none': !!responsiveFullWidth })
                             : '',
                         variant === 'soft' ? (compact ? 'max-w-[120px] flex-none' : 'flex-1') : '',
                     )}
