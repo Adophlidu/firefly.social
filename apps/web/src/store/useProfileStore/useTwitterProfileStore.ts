@@ -59,15 +59,23 @@ const state = createProfileState(
             const transition = beginTwitterAuthTransition();
 
             try {
-                // show indicator if the session is from the server
-                state.__setStatus__(AsyncStatus.Pending);
-
                 const session = state.currentProfileSession as TwitterSession | null;
+                // A persisted session can already render (the streamed Following feed stays
+                // mounted); Pending here tears that feed down for the whole revalidation.
+                // Only a restore from the server cookie alone has nothing to show yet.
+                if (!session) state.__setStatus__(AsyncStatus.Pending);
+
                 // clean the local store if the consumer secret is not hidden
                 if (session?.payload.consumerSecret && session.payload.consumerSecret !== HIDDEN_SECRET) {
                     state.clear();
                     return;
                 }
+
+                // Consumers no longer wait out the revalidation below, and a fetch without a
+                // resumed holder falls back to anonymous: resume the persisted session up
+                // front. A newer cookie login replaces it below; a dead one is cleared with
+                // the store.
+                if (session) await twitterSessionHolder.resumeSession(session);
 
                 const nextSession = (await runInSafeAsync(() => getSession(), {
                     onError: (error) =>

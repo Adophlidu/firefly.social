@@ -25,12 +25,21 @@ const state = createProfileState(
             state.upgrade();
 
             try {
-                state.__setStatus__(AsyncStatus.Pending);
+                const persistedSession = state.currentProfileSession as BskySession | null;
+                // Keep Idle while a persisted session revalidates so mounted feeds stay
+                // mounted; only a cookie-only restore shows the loading indicator.
+                if (!persistedSession) state.__setStatus__(AsyncStatus.Pending);
+                // The holder's agent is the public one until resume, and consumers no longer
+                // wait out the validation above: resume the persisted session up front, then
+                // again with the validated (possibly refreshed) session once it settles.
+                if (persistedSession) await bskySessionHolder.resumeSession(persistedSession);
                 await ensureProfileSessionInStore(Source.Bsky, state);
 
                 const bskySession = state.currentProfileSession as BskySession | null;
                 if (bskySession) {
                     await bskySessionHolder.resumeSession(bskySession);
+                } else if (persistedSession) {
+                    bskySessionHolder.removeSession();
                 }
             } catch (error) {
                 logger.error('[bsky store] failed to restore profile session');

@@ -23,10 +23,12 @@ const state = createProfileState(
             state.upgrade();
 
             try {
-                state.__setStatus__(AsyncStatus.Pending);
-                if (state.currentProfileSession) {
-                    const farcasterSession = state.currentProfileSession as FarcasterSession;
-                    await farcasterSessionHolder.resumeSession(farcasterSession);
+                const persistedSession = state.currentProfileSession as FarcasterSession | null;
+                // Keep Idle while a persisted session revalidates so mounted feeds stay
+                // mounted; only a cookie-only restore shows the loading indicator.
+                if (!persistedSession) state.__setStatus__(AsyncStatus.Pending);
+                if (persistedSession) {
+                    await farcasterSessionHolder.resumeSession(persistedSession);
                 }
                 if (state.currentProfile && state.currentProfile.isProUser === undefined) {
                     await state.refreshCurrentAccount();

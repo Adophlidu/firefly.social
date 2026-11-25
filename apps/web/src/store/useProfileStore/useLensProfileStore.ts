@@ -59,7 +59,9 @@ const state = createProfileState(
             const isTransitionCurrent = () => lensSessionHolder.transitionGeneration === expectedTransition;
 
             try {
-                state.__setStatus__(AsyncStatus.Pending);
+                // Keep Idle while a persisted session revalidates so mounted feeds stay
+                // mounted; only a cookie-only restore shows the loading indicator.
+                if (!state.currentProfileSession) state.__setStatus__(AsyncStatus.Pending);
                 // Lens has been flaky/slow lately; cap the session bootstrap at 3s so a
                 // stuck Lens API doesn't hold the whole app on the loading screen (see
                 // useAsyncStatusAll, which every page's login gate reads from).

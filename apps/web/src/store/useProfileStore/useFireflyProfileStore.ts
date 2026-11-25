@@ -17,11 +17,12 @@ const state = createProfileState(
         onRehydrateStorage: () => async (state) => {
             if (!bom.window || !state) return;
 
-            state.__setStatus__(AsyncStatus.Pending);
+            const session = state.currentProfileSession;
+            // Keep Idle while revalidating a persisted session so mounted feeds stay on
+            // their streamed data; only a cookie-only restore shows the loading indicator.
+            if (!session) state.__setStatus__(AsyncStatus.Pending);
 
             try {
-                const session = state.currentProfileSession;
-
                 if (session) {
                     await fireflySessionHolder.resumeSession(session as FireflySession);
 

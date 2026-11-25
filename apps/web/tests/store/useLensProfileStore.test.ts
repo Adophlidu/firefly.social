@@ -89,6 +89,11 @@ beforeEach(() => {
     mocks.lensSessionHolder.removeSession.mockImplementation(() => {
         mocks.lensSessionHolder.transitionGeneration += 1;
     });
+    // Mirrors the real holder, whose resumeSession bumps the generation the store
+    // matches against in its finally block.
+    mocks.lensSessionHolder.resumeSession.mockImplementation(() => {
+        mocks.lensSessionHolder.transitionGeneration += 1;
+    });
 });
 
 test('does not let hydration overwrite a newer interactive account switch', async () => {
@@ -136,6 +141,25 @@ test('keeps persisted accounts after a transient SDK resume failure', async () =
     expect(mocks.lensSessionHolder.removeSession).toHaveBeenCalledOnce();
     expect(mocks.captureException).toHaveBeenCalledOnce();
     expect(state.status).toBe(AsyncStatus.Idle);
+});
+
+test('keeps status Idle while a persisted session revalidates', async () => {
+    const accountA = createAccount('lens-a');
+    const state = createState(accountA);
+    const statuses: AsyncStatus[] = [];
+    const setStatus = state.__setStatus__;
+    state.__setStatus__ = (status: AsyncStatus) => {
+        statuses.push(status);
+        setStatus(status);
+    };
+    mocks.ensureProfileSessionInStore.mockResolvedValue(undefined);
+    mocks.lensSessionHolder.resumeSession.mockResolvedValue(undefined);
+
+    await mocks.rehydrate!(state);
+
+    expect(statuses).not.toContain(AsyncStatus.Pending);
+    expect(state.status).toBe(AsyncStatus.Idle);
+    expect(mocks.lensSessionHolder.resumeSession).toHaveBeenCalledWith(accountA.session);
 });
 
 test('does not clear the newer account when hydration resume is superseded', async () => {
