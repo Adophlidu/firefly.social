@@ -8,7 +8,9 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { memo, type ReactNode, useState } from 'react';
 
 import { OrbCommentCell } from '#/components/Posts/OrbCommentCell.js';
+import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
 import { STALE_TIMES } from '#/constants/query.js';
+import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -25,6 +27,11 @@ export interface OrbRepliesProps {
      * omitted, replies fall back to the default Polymarket `PositionBadge`.
      */
     renderBadge?: (post: Post) => ReactNode;
+    /**
+     * The parent Take's context. Replies under a Take show the live author
+     * badge for the Take's target in their header, like the Take itself.
+     */
+    takeContext?: Ltp1Context | null;
 }
 
 const REPLIES_PAGE_INCREMENT = 10;
@@ -39,7 +46,7 @@ const REPLIES_PAGE_INCREMENT = 10;
  * Clicks are stopped from bubbling so toggling/expanding doesn't trigger the
  * parent comment's navigate-on-click.
  */
-export const OrbReplies = memo(function OrbReplies({ post, teams, renderBadge }: OrbRepliesProps) {
+export const OrbReplies = memo(function OrbReplies({ post, teams, renderBadge, takeContext }: OrbRepliesProps) {
     const [expanded, setExpanded] = useState(false);
     const [visibleCount, setVisibleCount] = useState(REPLIES_PAGE_INCREMENT);
 
@@ -94,7 +101,11 @@ export const OrbReplies = memo(function OrbReplies({ post, teams, renderBadge }:
                     post={reply}
                     teams={teams}
                     hideCommentAction
-                    badge={renderBadge?.(reply)}
+                    {...(takeContext
+                        ? {
+                              headerBadge: <TakeAuthorBadge post={reply} context={takeContext} />,
+                          }
+                        : { badge: renderBadge?.(reply) })}
                 />
             ))}
 

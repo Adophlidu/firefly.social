@@ -4,7 +4,7 @@ import { VerifiedIcon } from '@dimensiondev/icons/VerifiedIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { Time } from '@dimensiondev/ui/Time';
 import { cn } from '@dimensiondev/utils/cn';
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 
 import { MoreAction } from '#/components/Actions/More.js';
 import { AskChatButton } from '#/components/AskChatButton.js';
@@ -43,6 +43,8 @@ interface PostHeaderProps {
     hideNonFireflySourceIcon?: boolean;
     /** Show the "Ask Firefly AI" entry left of the more menu (the post detail page only). */
     showAskChat?: boolean;
+    /** Rendered after the name, before the time (the Take cell's position badge). */
+    badge?: ReactNode;
 }
 
 export const PostHeader = memo<PostHeaderProps>(function PostHeader({
@@ -55,6 +57,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
     hideMoreMenu = false,
     hideNonFireflySourceIcon = false,
     showAskChat = false,
+    badge,
 }) {
     const author = post.author;
     const profileLink = getProfileUrl(author);
@@ -133,6 +136,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                     {!isQuote && !hideHeaderHandle
                         ? renderHandle(shouldAlwaysBreakHandleLine ? 'hidden' : 'hidden min-[620px]:block')
                         : null}
+                    {badge}
                     {post.timestamp && (isComment || isQuote || !isDetailPage || showDate) ? (
                         <>
                             <span className="mx-1 leading-5 text-secondary">·</span>

@@ -159,7 +159,7 @@ export const Editor = memo(function Editor({ post, replying }: EditorProps) {
                                 post.poll ? (
                                     <Trans>Ask a question</Trans>
                                 ) : post.useFireflyLensAccount ? (
-                                    <Trans>Add a comment</Trans>
+                                    <Trans>Share your take…</Trans>
                                 ) : index === 0 ? (
                                     <Trans>What&apos;s happening...</Trans>
                                 ) : (
@@ -167,7 +167,7 @@ export const Editor = memo(function Editor({ post, replying }: EditorProps) {
                                 )
                             }
                             _quote="Add a comment"
-                            _reply="Post your reply"
+                            _reply={<Trans>Post your reply</Trans>}
                             other={
                                 index === 0 ? (
                                     <Trans>What&apos;s happening...</Trans>

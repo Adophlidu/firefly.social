@@ -609,6 +609,7 @@ msgstr "已实现盈亏"
 msgid "Failed to load your account. Please try again."
 msgstr "加载账号失败，请重试。"
 
+#. Opens the perps trading page of a market
 msgid "Open"
 msgstr "打开"
 
@@ -784,6 +785,9 @@ msgstr "关闭"
 
 msgid "Price to beat"
 msgstr "目標價格"
+
+msgid "Share your take…"
+msgstr "分享你的观点…"
 
 #. placeholder {0}: publishedByFirefly ? ( <FireflyMonochromeIcon fontSize={15} width={15} height={15} className="mb-1 inline" /> ) : null
 msgid "Posted via {0} <0>{platformName}</0>"
@@ -1033,6 +1037,9 @@ msgstr "你可以先保存发布失败的帖子，稍后在草稿箱发布。"
 
 msgid "{formatted} raw units"
 msgstr "{formatted}（原始单位）"
+
+msgid "All outcomes"
+msgstr "全部结果"
 
 msgid "Failed to add wallet"
 msgstr "添加钱包失败"
@@ -1301,6 +1308,9 @@ msgstr[0] "你关注的人中有 # 人交易过"
 
 msgid "Show less"
 msgstr "收起"
+
+msgid "Only users with positions"
+msgstr "仅看持仓用户"
 
 msgid "Remove quote"
 msgstr "移除引用"
@@ -2384,6 +2394,9 @@ msgstr "等待关注请求通过"
 msgid "Failed to unlike the post."
 msgstr "取消点赞失败。"
 
+msgid "Outcome filter"
+msgstr "结果筛选"
+
 msgid "1m left"
 msgstr "剩余 1 分钟"
 
@@ -2404,7 +2417,7 @@ msgstr "未知交易方法：{method}。"
 msgid "Connect Ethereum Wallet"
 msgstr "连接 EVM 兼容钱包"
 
-#. placeholder {0}: post.poll ? ( <Trans>Ask a question</Trans> ) : post.useFireflyLensAccount ? ( <Trans>Add a comment</Trans> ) : index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
+#. placeholder {0}: post.poll ? ( <Trans>Ask a question</Trans> ) : post.useFireflyLensAccount ? ( <Trans>Share your take…</Trans> ) : index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 #. placeholder {1}: index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {添加评论} reply {发布你的评论} other {{1}}}"
@@ -2479,6 +2492,9 @@ msgstr "连接拥有此账户的钱包{0}并签名以启用自动登录。"
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "绑定 Lens 管理员失败，请稍后重试。"
+
+msgid "Share your take"
+msgstr "分享你的观点"
 
 msgid "or"
 msgstr "或"
@@ -3564,6 +3580,9 @@ msgstr "方法"
 msgid "Show only"
 msgstr "仅显示"
 
+msgid "All positions"
+msgstr "全部仓位"
+
 msgid "Volume Traded(shares)"
 msgstr "成交量（份额）"
 
@@ -4127,6 +4146,10 @@ msgstr "取消收藏帖子失败。"
 
 msgid "No notifications yet"
 msgstr "暂无通知"
+
+#. Before the current mark price of a perps market
+msgid "today Mark"
+msgstr "今日 标记价格"
 
 msgid "Previous date"
 msgstr "上一个日期"
@@ -6001,6 +6024,9 @@ msgstr "你尝试登录的账户已绑定其他Firefly 账户。"
 msgid "Unpin"
 msgstr "取消置顶"
 
+msgid "Be the first to share your take!"
+msgstr "来第一个分享你的观点吧！"
+
 msgid "Something went wrong"
 msgstr "发生未知错误。"
 
@@ -6946,6 +6972,9 @@ msgstr "{teamName} 总分"
 msgid "The password you entered is incorrect. Please try again."
 msgstr "您输入的密码不正确，请重试。"
 
+msgid "{leverage}x Short - {amount}"
+msgstr "{leverage}x 做空 - {amount}"
+
 msgid "The self-destruct function is included. The project owner may have the ability to destroy the contract."
 msgstr "包含自毁功能。项目所有者可能有能力销毁合约。"
 
@@ -7359,6 +7388,9 @@ msgstr "永续合约市场"
 msgid "Retry sign in"
 msgstr "重试登录"
 
+msgid "{leverage}x Long - {amount}"
+msgstr "{leverage}x 做多 - {amount}"
+
 msgid "Shared chats"
 msgstr "已分享的聊天"
 
@@ -7410,6 +7442,9 @@ msgstr "推送通知"
 
 msgid "Using 1 tool"
 msgstr "正在使用 1 个工具"
+
+msgid "View Details"
+msgstr "查看详情"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
@@ -8018,9 +8053,6 @@ msgstr "恐惧贪婪指数"
 msgid "👀 Firefly notifications are off. "
 msgstr "👀 Firefly 通知未开启！"
 
-msgid "Comments"
-msgstr "评论"
-
 msgid "Unsupported Chain"
 msgstr "未支持的链"
 
@@ -8258,9 +8290,6 @@ msgstr "永续合约"
 msgid "Please confirm the login with X."
 msgstr "请在 X 确认登录。"
 
-msgid "Add a comment"
-msgstr "添加评论"
-
 #. placeholder {0}: expiredAccounts.map((x) => `@${x.profile.handle}`).join(', ')
 #. placeholder {1}: resolveSourceName(source)
 msgid "Session expired for {0} on {1}."
@@ -8392,6 +8421,9 @@ msgstr "白名单功能未启用。如果存在白名单，某些地址可能无
 
 msgid "No traders on the leaderboard yet"
 msgstr "排行榜暂无交易者"
+
+msgid "No Takes from people you follow yet"
+msgstr "暂无你关注的人的观点"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 授权已超时。"
@@ -8933,6 +8965,9 @@ msgstr "{direction}：{0}，价格 {1}"
 msgid "Campaign Event"
 msgstr "专题活动"
 
+msgid "No Takes yet"
+msgstr "暂无观点"
+
 msgid "Display Name should not exceed {extra} characters"
 msgstr "全名不可以超过 {extra} 个字"
 
@@ -9114,6 +9149,9 @@ msgstr "正在运行 {count} 条命令"
 
 msgid "No files match “{trimmedQuery}”."
 msgstr "没有与“{trimmedQuery}”匹配的文件。"
+
+msgid "New Take"
+msgstr "新观点"
 
 msgid "Login"
 msgstr "登录"

@@ -16,7 +16,7 @@ export interface TokenEmbedCardProps extends Omit<HTMLAttributes<HTMLDivElement>
     symbol: string;
     /** Firefly token detail page for the icon + ticker links. */
     tokenPageUrl: string;
-    /** Raw contract address — copied verbatim by the copy button. */
+    /** Raw contract address — copied verbatim by the copy button; empty for a native coin (no address row). */
     address: string;
     /** Shortened address for display, e.g. `0x1234…ab`. */
     addressLabel: ReactNode;
@@ -94,10 +94,12 @@ export const TokenEmbedCard = memo<TokenEmbedCardProps>(function TokenEmbedCard(
                         {symbol}
                     </LinkComponent>
                     {securityBadge}
-                    <span className="text-third font-inter flex min-w-0 items-center text-xs">
-                        <span className="hidden truncate md:block">{addressLabel}</span>
-                        <CopyTextButton text={address} />
-                    </span>
+                    {address ? (
+                        <span className="text-third font-inter flex min-w-0 items-center text-xs">
+                            <span className="hidden truncate md:block">{addressLabel}</span>
+                            <CopyTextButton text={address} />
+                        </span>
+                    ) : null}
                 </div>
                 {swapButton ? <div className="ml-auto shrink-0">{swapButton}</div> : null}
             </div>

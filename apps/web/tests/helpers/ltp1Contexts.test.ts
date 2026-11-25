@@ -275,6 +275,23 @@ describe('spec and Android layouts', () => {
         expect(parsed).not.toHaveProperty('executionPlatform');
     });
 
+    test('perps trade `action` (Android, outside the spec) reads as a normalised enum; unknown is absent', () => {
+        const read = (action: unknown) => {
+            const trade = structuredClone(LTP1_SPEC_EXAMPLES.s8_9_8.envelope);
+            Object.assign(trade.contexts[0].data, { action });
+            return readLtp1Context(contextAttribute(trade));
+        };
+        expect(read('Open')).toMatchObject({ action: 'open' });
+        expect(read(' CLOSE ')).toMatchObject({ action: 'close' });
+        expect(read('increased')).toMatchObject({ action: 'increased' });
+        expect(read('Reduced')).toMatchObject({ action: 'reduced' });
+        expect(read('Flip')).toMatchObject({ action: 'reversed' });
+        expect(read('reversed')).toMatchObject({ action: 'reversed' });
+        expect(read('liquidated')).not.toHaveProperty('action');
+        expect(read(3)).not.toHaveProperty('action');
+        expect(readLtp1Context(contextAttribute(LTP1_SPEC_EXAMPLES.s8_9_8.envelope))).not.toHaveProperty('action');
+    });
+
     test('Android identity spelling: `twitter` reads as `x`, a leading @ is dropped', () => {
         const swap = structuredClone(LTP1_SPEC_EXAMPLES.s8_9_18.envelope);
         Object.assign(swap.contexts[0].creatorIdentities, {

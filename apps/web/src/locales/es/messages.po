@@ -613,6 +613,7 @@ msgstr "PnL realizado"
 msgid "Failed to load your account. Please try again."
 msgstr "No se pudo cargar tu cuenta. Inténtalo de nuevo."
 
+#. Opens the perps trading page of a market
 msgid "Open"
 msgstr "Abrir"
 
@@ -789,6 +790,9 @@ msgstr "Apagar"
 
 msgid "Price to beat"
 msgstr "Precio a batir"
+
+msgid "Share your take…"
+msgstr "Comparte tu opinión…"
 
 #. placeholder {0}: publishedByFirefly ? ( <FireflyMonochromeIcon fontSize={15} width={15} height={15} className="mb-1 inline" /> ) : null
 msgid "Posted via {0} <0>{platformName}</0>"
@@ -1040,6 +1044,9 @@ msgstr "Puedes guardar las partes fallidas de las publicaciones y enviarlas más
 
 msgid "{formatted} raw units"
 msgstr "{formatted} unidades base"
+
+msgid "All outcomes"
+msgstr "Todos los resultados"
 
 msgid "Failed to add wallet"
 msgstr "No se pudo agregar el monedero"
@@ -1309,6 +1316,9 @@ msgstr[1] "Operado por # personas que sigues"
 
 msgid "Show less"
 msgstr "Mostrar menos"
+
+msgid "Only users with positions"
+msgstr "Solo usuarios con posiciones"
 
 msgid "Remove quote"
 msgstr "Quitar cita"
@@ -2395,6 +2405,9 @@ msgstr "Solicitud de seguimiento pendiente"
 msgid "Failed to unlike the post."
 msgstr "No se pudo quitar el Me gusta a la publicación."
 
+msgid "Outcome filter"
+msgstr "Filtro de resultado"
+
 msgid "1m left"
 msgstr "1m restante"
 
@@ -2416,7 +2429,7 @@ msgstr "Método de transacción desconocido: {method}."
 msgid "Connect Ethereum Wallet"
 msgstr "Conectar cartera de Ethereum"
 
-#. placeholder {0}: post.poll ? ( <Trans>Ask a question</Trans> ) : post.useFireflyLensAccount ? ( <Trans>Add a comment</Trans> ) : index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
+#. placeholder {0}: post.poll ? ( <Trans>Ask a question</Trans> ) : post.useFireflyLensAccount ? ( <Trans>Share your take…</Trans> ) : index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 #. placeholder {1}: index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {Añadir un comentario} reply {Publicar tu respuesta} other {{1}}}"
@@ -2491,6 +2504,9 @@ msgstr "Conecte la billetera{0} que posee esta cuenta y firme para habilitar el 
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "No se pudo vincular el administrador de Lens. Vuelva a intentarlo más tarde."
+
+msgid "Share your take"
+msgstr "Comparte tu opinión"
 
 msgid "or"
 msgstr "o"
@@ -3580,6 +3596,9 @@ msgstr "Método"
 msgid "Show only"
 msgstr "Mostrar solo"
 
+msgid "All positions"
+msgstr "Todas las posiciones"
+
 msgid "Volume Traded(shares)"
 msgstr "Volumen Negociado(acciones)"
 
@@ -4148,6 +4167,10 @@ msgstr "No se pudo desmarcar la publicación como favorita."
 
 msgid "No notifications yet"
 msgstr "Aún no hay notificaciones"
+
+#. Before the current mark price of a perps market
+msgid "today Mark"
+msgstr "hoy · Precio de marca"
 
 msgid "Previous date"
 msgstr "Fecha anterior"
@@ -6033,6 +6056,9 @@ msgstr "La cuenta con la que intentas iniciar sesión ya está vinculada a otra 
 msgid "Unpin"
 msgstr "Desanclar"
 
+msgid "Be the first to share your take!"
+msgstr "¡Sé el primero en compartir tu opinión!"
+
 msgid "Something went wrong"
 msgstr "Algo salió mal"
 
@@ -6987,6 +7013,9 @@ msgstr "Totales de {teamName}"
 msgid "The password you entered is incorrect. Please try again."
 msgstr "La contraseña que ingresaste es incorrecta. Por favor, inténtalo de nuevo."
 
+msgid "{leverage}x Short - {amount}"
+msgstr "{leverage}x Short - {amount}"
+
 msgid "The self-destruct function is included. The project owner may have the ability to destroy the contract."
 msgstr "La función de autodestrucción está incluida. El propietario del proyecto puede tener la capacidad de destruir el contrato."
 
@@ -7401,6 +7430,9 @@ msgstr "Mercados de perpetuos"
 msgid "Retry sign in"
 msgstr "Reintentar inicio de sesión"
 
+msgid "{leverage}x Long - {amount}"
+msgstr "{leverage}x Long - {amount}"
+
 msgid "Shared chats"
 msgstr "Chats compartidos"
 
@@ -7452,6 +7484,9 @@ msgstr "Notificaciones push"
 
 msgid "Using 1 tool"
 msgstr "Usando 1 herramienta"
+
+msgid "View Details"
+msgstr "Ver detalles"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
@@ -8061,9 +8096,6 @@ msgstr "Miedo y avaricia"
 msgid "👀 Firefly notifications are off. "
 msgstr "👀 Las notificaciones de Firefly están desactivadas."
 
-msgid "Comments"
-msgstr "Comentarios"
-
 msgid "Unsupported Chain"
 msgstr "Cadena no compatible"
 
@@ -8302,9 +8334,6 @@ msgstr "Perpetuos"
 msgid "Please confirm the login with X."
 msgstr "Por favor confirma el inicio de sesión con X."
 
-msgid "Add a comment"
-msgstr "Añadir un comentario"
-
 #. placeholder {0}: expiredAccounts.map((x) => `@${x.profile.handle}`).join(', ')
 #. placeholder {1}: resolveSourceName(source)
 msgid "Session expired for {0} on {1}."
@@ -8436,6 +8465,9 @@ msgstr "La función de lista blanca no está incluida. Si existe una lista blanc
 
 msgid "No traders on the leaderboard yet"
 msgstr "Aún no hay traders en la clasificación"
+
+msgid "No Takes from people you follow yet"
+msgstr "Aún no hay opiniones de las personas que sigues"
 
 msgid "{displayName} authorization timed out."
 msgstr "La autorización de {displayName} expiró."
@@ -8979,6 +9011,9 @@ msgstr "{direction}: {0} a {1}"
 msgid "Campaign Event"
 msgstr "Evento de campaña"
 
+msgid "No Takes yet"
+msgstr "Aún no hay opiniones"
+
 msgid "Display Name should not exceed {extra} characters"
 msgstr "El nombre para mostrar no debe exceder {extra} caracteres"
 
@@ -9161,6 +9196,9 @@ msgstr "Ejecutando {count} comandos"
 
 msgid "No files match “{trimmedQuery}”."
 msgstr "Ningún archivo coincide con “{trimmedQuery}”."
+
+msgid "New Take"
+msgstr "Nueva opinión"
 
 msgid "Login"
 msgstr "Iniciar sesión"

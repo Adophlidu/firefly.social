@@ -32,25 +32,34 @@ const SimplePriceChart = dynamic(
 interface TokenCardProps extends AddressCardProps {
     /** The chain of a `chain:address` smart tag — resolves the token by address+chain instead of backend detection. */
     chainId?: number;
+    /**
+     * CoinGecko id of a native coin (ETH, BTC, SOL), which has no contract
+     * address to detect; `address` is ignored. Resolved like the token page's
+     * coin-id route; the swap side comes from `useTradeInfo`.
+     */
+    coingeckoId?: string;
 }
 
 export const TokenCard = memo<TokenCardProps>(function TokenCard({
     address,
     chainId: taggedChainId,
+    coingeckoId: nativeCoinId,
     domain: _domain,
     ...rest
 }) {
-    const { data: detected } = useDetectToken(address, taggedChainId === undefined);
+    const { data: detected } = useDetectToken(address, !nativeCoinId && taggedChainId === undefined);
     const attributes = detected?.contract_info?.attributes;
     const coingecko_coin_id = attributes?.coingecko_coin_id;
 
     const { data: token } = useTokenInfo(
-        taggedChainId === undefined
-            ? { coingecko_id: coingecko_coin_id, address }
-            : { address, chain_id: taggedChainId },
+        nativeCoinId
+            ? { coingecko_id: nativeCoinId }
+            : taggedChainId === undefined
+              ? { coingecko_id: coingecko_coin_id, address }
+              : { address, chain_id: taggedChainId },
     );
     const { data: trending } = useCoinTrending(token?.id);
-    const tradeInfo = useTradeInfo(token, taggedChainId, address);
+    const tradeInfo = useTradeInfo(token, taggedChainId, nativeCoinId ? undefined : address);
 
     const market = trending?.market;
 
@@ -58,12 +67,14 @@ export const TokenCard = memo<TokenCardProps>(function TokenCard({
     const { data: coin } = useSingleCoin(token?.id, chainId, address);
     const { priceStats, isPending, isUp } = useCoinPrice24hStats(coingecko_coin_id || token?.id, chainId, address);
 
-    const { data: tokenSecurity } = useTokenSecurity(chainId, address);
+    const { data: tokenSecurity } = useTokenSecurity(chainId, nativeCoinId ? undefined : address);
 
     if (!token) return null;
     const price = attributes?.price_usd ?? coin?.market_data?.token_price_usd;
     const market_cap = attributes?.market_cap_usd ?? coin?.market_data?.market_cap_usd;
-    const tokenPageUrl = resolveTokenPageUrl({ identity: token.symbol, address, chainId });
+    const tokenPageUrl = nativeCoinId
+        ? resolveTokenPageUrl({ identity: nativeCoinId, isCoinId: true })
+        : resolveTokenPageUrl({ identity: token.symbol, address, chainId });
 
     const rank = token.rank || coin?.market_cap_rank || trending?.coin.market_cap_rank;
 
@@ -72,8 +83,8 @@ export const TokenCard = memo<TokenCardProps>(function TokenCard({
             {...rest}
             symbol={token.symbol}
             tokenPageUrl={tokenPageUrl}
-            address={address}
-            addressLabel={formatAddress(address, 4)}
+            address={nativeCoinId ? '' : address}
+            addressLabel={nativeCoinId ? null : formatAddress(address, 4)}
             marketCap={market_cap ? `$${formatMarketCap(market_cap)}` : undefined}
             rank={rank}
             changePercent={
@@ -96,7 +107,12 @@ export const TokenCard = memo<TokenCardProps>(function TokenCard({
             }
             securityBadge={tokenSecurity ? <SecurityBadge security={tokenSecurity} /> : undefined}
             swapButton={
-                attributes?.address && tradeInfo.tradable && detected?.type === 'eth' ? (
+                nativeCoinId && tradeInfo.tradable ? (
+                    <SwapButton
+                        className="inline-flex h-8 items-center gap-1 px-3 py-0"
+                        swapProps={{ chainId: tradeInfo.chainId, toToken: tradeInfo.address }}
+                    />
+                ) : attributes?.address && tradeInfo.tradable && detected?.type === 'eth' ? (
                     <SwapButton
                         className="inline-flex h-8 items-center gap-1 px-3 py-0"
                         swapProps={

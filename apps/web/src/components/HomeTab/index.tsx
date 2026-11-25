@@ -21,6 +21,7 @@ import { IntentPrefetchLink, NoPrefetchLink } from '#/components/HomeTab/IntentP
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { SourceTabs } from '#/components/SourceTabs/index.js';
 import { TradesTypeFilter } from '#/components/Transactions/TradesTypeFilter.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
 import { resolveHomeUrl } from '#/helpers/resolveHomeUrl.js';
@@ -34,9 +35,10 @@ import { TradesFilterNamespace } from '#/store/useTradesTypeFilterStore.js';
 import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
 
 // Home source pills omit Activities; /activities deep links still resolve.
+const takes = FEATURE_FLAGS.comments ? [Source.Takes] : [];
 const types = {
-    [HomeTab.Discover]: [Source.Posts, Source.Transactions, Source.Prediction],
-    [HomeTab.Following]: [Source.Posts, Source.Transactions, Source.Prediction],
+    [HomeTab.Discover]: [Source.Posts, ...takes, Source.Transactions, Source.Prediction],
+    [HomeTab.Following]: [Source.Posts, ...takes, Source.Transactions, Source.Prediction],
 };
 const tabLabels = {
     [HomeTab.Discover]: <Trans>For you</Trans>,

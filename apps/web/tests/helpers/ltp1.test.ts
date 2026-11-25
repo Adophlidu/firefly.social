@@ -23,6 +23,7 @@ import {
     ltp1TokenEnvelope,
     LTP1_ROOT_TAG,
     readFireflyPosition,
+    resolveLtp1NativeCoinGeckoId,
     resolveLtp1TokenAsset,
     type Ltp1PerpsPosition,
     type Ltp1TokenPosition,
@@ -149,6 +150,19 @@ describe('label slugs (spec §4.2)', () => {
         expect(() => ltp1NameTag(' ')).toThrow();
         expect(() => ltp1TickerTag('')).toThrow();
         expect(ltp1NameTag('令')).toBe('ltp1/name/令'); // a single CJK char fits
+    });
+});
+
+describe('resolveLtp1NativeCoinGeckoId', () => {
+    test('maps the registry natives back to their CoinGecko ids', () => {
+        expect(resolveLtp1NativeCoinGeckoId('eip155:1/slip44:60')).toBe('ethereum');
+        expect(resolveLtp1NativeCoinGeckoId(`${LTP1_BITCOIN_NETWORK}/slip44:0`)).toBe('bitcoin');
+        expect(resolveLtp1NativeCoinGeckoId('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp/slip44:501')).toBe('solana');
+    });
+
+    test('anything else is null', () => {
+        expect(resolveLtp1NativeCoinGeckoId('eip155:8453/slip44:60')).toBeNull();
+        expect(resolveLtp1NativeCoinGeckoId('eip155:1/erc20:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48')).toBeNull();
     });
 });
 

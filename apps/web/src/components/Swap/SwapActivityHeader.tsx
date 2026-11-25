@@ -13,8 +13,11 @@ import type { SwapActivityPresentation } from '#/helpers/resolveSwapActivityPres
 import { getSafeSwapDisplayLabel } from '#/helpers/resolveSwapActivityPresentation.js';
 import type { SwapActivity, SwapToken } from '#/providers/types/Firefly.js';
 
+/** The fields the sentence reads; a Take builds them from its token-swap context. */
+type SwapSentenceActivity = Pick<SwapActivity, 'from_token' | 'to_token' | 'dex_name' | 'dex_logo' | 'router_address'>;
+
 interface SwapActivityHeaderProps {
-    activity: SwapActivity;
+    activity: SwapSentenceActivity;
     presentation: SwapActivityPresentation;
     className?: string;
 }
@@ -82,7 +85,7 @@ function SwapTokenTag({ token }: { token: SwapToken | null | undefined }) {
     );
 }
 
-function SwapPlatformTag({ activity }: { activity: SwapActivity }) {
+function SwapPlatformTag({ activity }: { activity: SwapSentenceActivity }) {
     const platformName = getSafeSwapDisplayLabel(activity.dex_name);
     if (!platformName) return null;
 

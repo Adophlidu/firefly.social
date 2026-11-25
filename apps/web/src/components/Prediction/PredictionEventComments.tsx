@@ -101,6 +101,8 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
             renderBadge={renderBadge}
             replyComposeOptions={() => replyComposeOptions}
             teams={teams}
+            target={eventId ? { type: 'polymarket-event', eventId } : undefined}
+            filterSurface="prediction"
         />
     );
 });

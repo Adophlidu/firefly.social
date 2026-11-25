@@ -57,6 +57,8 @@ export interface SinglePostProps extends HTMLProps<HTMLDivElement> {
     showLikeCount?: boolean;
     /** Reply-compose overrides forwarded to the Comment action (e.g. Orb reply position). */
     commentComposeOptions?: CommentComposeOptions;
+    /** Rendered in the header after the name (the Take cell's position badge). */
+    headerBadge?: ReactNode;
 }
 export const SinglePost = memo<SinglePostProps>(function SinglePost({
     post,
@@ -81,6 +83,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
     actionsMask,
     showLikeCount,
     commentComposeOptions,
+    headerBadge,
 }) {
     const router = useRouter();
     const pathname = usePathname();
@@ -187,6 +190,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                     hideMoreMenu={hideMoreMenu}
                     hideNonFireflySourceIcon={hideNonFireflySourceIcon}
                     showAskChat={showAskChat}
+                    badge={headerBadge}
                     onClickProfileLink={() => {
                         if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
                     }}

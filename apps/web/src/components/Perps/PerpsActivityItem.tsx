@@ -17,11 +17,12 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
-import { memo, type ReactNode, useRef } from 'react';
+import { memo, useRef } from 'react';
 import type { Address } from 'viem';
 
 import { Link } from '#/components/Link.js';
 import { toPerpsCoinDisplayName, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
+import { resolvePerpsActionLabel } from '#/components/Perps/perpsActionLabel.js';
 import { PerpsActions } from '#/components/Perps/PerpsActions.js';
 import { isPerpsActivityLong } from '#/components/Perps/perpsDirectionPresentation.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
@@ -40,23 +41,6 @@ interface PerpsActivityItemProps {
     index?: number;
 }
 
-function resolveActionLabel(action: string): ReactNode {
-    switch (action) {
-        case 'Open':
-            return <Trans id="perps.feed.action.opened">Opened</Trans>;
-        case 'Close':
-            return <Trans id="perps.feed.action.closed">Closed</Trans>;
-        case 'Increased':
-            return <Trans id="perps.feed.action.increased">Increased</Trans>;
-        case 'Reduced':
-            return <Trans id="perps.feed.action.reduced">Reduced</Trans>;
-        case 'Flip':
-            return <Trans id="perps.feed.action.reversed">Reversed</Trans>;
-        default:
-            return action;
-    }
-}
-
 export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActivityItem({ activity, listKey, index }) {
     const setScrollIndex = useGlobalState.use.setScrollIndex();
     const router = useRouter();
@@ -69,7 +53,7 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     const tradePath = toPerpsMarketPath(activity.coin, marketSource);
 
     const isLong = isPerpsActivityLong(activity);
-    const actionLabel = resolveActionLabel(activity.action);
+    const actionLabel = resolvePerpsActionLabel(activity.action);
     const leverage = activity.leverage_setting ? removeTrailingZeros(activity.leverage_setting) : '';
     const coinName = toPerpsCoinDisplayName(activity.coin);
 

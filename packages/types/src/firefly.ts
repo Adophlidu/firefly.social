@@ -70,6 +70,8 @@ export interface WalletProfiles {
     fireflyAccountId?: string;
     bskyProfiles: BskyProfile[];
     account?: FireflyAccountProfile;
+    /** Lens accounts Firefly created for this Firefly account (ADR 0003); absent from older responses. */
+    fireflyLens?: LensV3Profile[];
 }
 
 export type WalletProfileResponse = Response<WalletProfiles | null>;

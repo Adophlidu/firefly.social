@@ -61,6 +61,7 @@ import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { PerpsTopTraders } from '#/components/Perps/PerpsTopTraders.js';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
+import { TakesFilterButton } from '#/components/Takes/TakesFilterButton.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
@@ -146,7 +147,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
         { id: 'positions' as const, label: <Trans>Positions</Trans> },
         { id: 'orders' as const, label: <Trans>Open Orders</Trans> },
         { id: 'history' as const, label: <Trans>Trading History</Trans> },
-        { id: 'comments' as const, label: <Trans>Comments</Trans> },
+        { id: 'comments' as const, label: <Trans>Takes</Trans> },
         { id: 'traders' as const, label: <Trans>Top Traders</Trans> },
     ].filter((item) => FEATURE_FLAGS.comments || item.id !== 'comments');
     // On a phone the tabs scroll sideways; a tab selected from a link or by an order must not start out of view.
@@ -161,10 +162,14 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
     }, [tab]);
     return (
         <div ref={containerRef} className="contents">
-            <TabBar value={tab} onValueChange={(value) => onChange(value as PerpsAccountTab)}>
+            <TabBar
+                value={tab}
+                onValueChange={(value) => onChange(value as PerpsAccountTab)}
+                className="flex items-start"
+            >
                 <TabBarList
                     aria-label={t`Perpetuals account`}
-                    className={cn(styles.accountTabs, 'h-12 items-start border-b border-line')}
+                    className={cn(styles.accountTabs, 'h-12 min-w-0 flex-1 items-start border-b border-line')}
                 >
                     {tabs.map((item) => (
                         <TabBarItem
@@ -181,6 +186,11 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
                         </TabBarItem>
                     ))}
                 </TabBarList>
+                {tab === 'comments' ? (
+                    <div className="flex h-12 shrink-0 items-center border-b border-line pr-2">
+                        <TakesFilterButton surface="perps" />
+                    </div>
+                ) : null}
             </TabBar>
         </div>
     );

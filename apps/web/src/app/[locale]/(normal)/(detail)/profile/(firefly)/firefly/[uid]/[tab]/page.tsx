@@ -28,7 +28,7 @@ export default async function Page(props: Props) {
         case FireflyProfileTab.Trades:
             return <FireflyTrades filter={FireflyTradesFilter.Tokens} />;
         case FireflyProfileTab.Takes:
-            // Hidden in production (see FIREFLY_PROFILE_TABS), where it falls back below.
+            // Absent while the comments switch is off (see FIREFLY_PROFILE_TABS); it then falls back below.
             if (isFireflyProfileTab(tab)) return <FireflyTakes />;
             break;
     }

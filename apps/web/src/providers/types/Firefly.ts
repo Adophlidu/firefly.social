@@ -1708,6 +1708,8 @@ export interface PerpsActivity {
     owner: string;
     wallet: string;
     coin: string;
+    /** Hyperliquid global perp asset index as a decimal string (BTC "0"; HIP-3 100000 + dex * 10000 + index) */
+    asset?: string;
     coin_info?: PerpsCoinInfo;
     /** 'long' | 'short' */
     side: string;
@@ -1728,6 +1730,12 @@ export interface PerpsActivity {
     leverage_setting?: string;
     fee: string;
     closed_pnl: string;
+    /** fee currency, "USDC" for perps */
+    fee_token?: string;
+    /** order ids aggregated into this row, numeric strings in ascending order */
+    oids?: string[];
+    /** fill (trade) ids aggregated into this row, numeric strings in ascending order */
+    tids?: string[];
     fill_count: number;
     order_count: number;
     /** event time, unix seconds */

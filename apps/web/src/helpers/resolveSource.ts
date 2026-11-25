@@ -34,6 +34,7 @@ export const resolveSource = createLookupTableResolver<SourceInURL, Source>(
         [SourceInURL.X]: Source.Twitter,
         [SourceInURL.Transactions]: Source.Transactions,
         [SourceInURL.Activities]: Source.Activities,
+        [SourceInURL.Takes]: Source.Takes,
     },
     (sourceInUrl) => {
         throw new UnreachableError('sourceInUrl', sourceInUrl);

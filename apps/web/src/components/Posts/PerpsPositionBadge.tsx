@@ -22,6 +22,7 @@ function formatUsdNoDecimals(value: number): string {
 
 export interface PerpsPositionBadgeProps {
     post: Post;
+    className?: string;
 }
 
 /**
@@ -31,14 +32,14 @@ export interface PerpsPositionBadgeProps {
  * notional at comment time). Returns null when the post carries no perps
  * position snapshot.
  */
-export const PerpsPositionBadge = memo(function PerpsPositionBadge({ post }: PerpsPositionBadgeProps) {
+export const PerpsPositionBadge = memo(function PerpsPositionBadge({ post, className }: PerpsPositionBadgeProps) {
     const position = readFireflyPosition(post.metadata.attributes);
     if (position?.kind !== 'perps') return null;
 
     const isLong = position.side === 'long';
 
     return (
-        <span className="mb-1 mr-auto inline-flex max-w-full items-center gap-1">
+        <span className={cn('mb-1 mr-auto inline-flex max-w-full items-center gap-1', className)}>
             <span className="inline-flex h-6 min-w-0 items-center truncate rounded-lg bg-lightBg px-2 text-sm font-semibold text-main">
                 {position.coin}-USDC
             </span>

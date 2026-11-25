@@ -1,14 +1,21 @@
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
+import { useQueryClient } from '@tanstack/react-query';
 import { memo, useCallback, useMemo } from 'react';
 import type { Address } from 'viem';
 
 import { Bookmark } from '#/components/Actions/Bookmark.js';
 import { LikeButton } from '#/components/Actions/LikeButton.js';
 import { ShareAction } from '#/components/Actions/ShareAction.js';
+import { TakeButton } from '#/components/Actions/TakeButton.js';
 import { getActivityShareImagePayload } from '#/components/Prediction/getPolymarketSharePayload.js';
 import { Tips } from '#/components/Tips/index.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
+import { resolvePredictionTakeEventSlug, toLtp1PolymarketTradeInput } from '#/helpers/ltp1ActivityTakes.js';
+import { buildLtp1PolymarketTradePayload } from '#/helpers/ltp1Producers.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { betsEventBySlugQueryOptions } from '#/hooks/prediction/useBetsEventBySlug.js';
 import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
+import { useLocale } from '#/hooks/useLocale.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 import { useTogglePredictionBookmark } from '#/hooks/useTogglePredictionBookmark.js';
@@ -45,9 +52,21 @@ export const PredictionActivityAction = memo<PredictionActivityActionProps>(func
         toggleBookmark(activity);
     }, [toggleBookmark, activity]);
 
+    const queryClient = useQueryClient();
+    const locale = useLocale();
+    const takeEventSlug = FEATURE_FLAGS.comments ? resolvePredictionTakeEventSlug(activity) : null;
+    // The feed item has the event slug but not the numeric event id the Take context needs.
+    const buildTakePayload = useCallback(async () => {
+        const event = await queryClient.fetchQuery(betsEventBySlugQueryOptions(takeEventSlug ?? undefined, locale));
+        const input = event ? toLtp1PolymarketTradeInput(activity, event) : null;
+        if (!input) throw new Error(`No Polymarket event resolved for "${takeEventSlug}"`);
+        return buildLtp1PolymarketTradePayload(input);
+    }, [queryClient, takeEventSlug, locale, activity]);
+
     return (
         <div className="mt-3 flex items-center justify-between text-second">
-            <div className="flex items-center">
+            <div className="flex items-center gap-1">
+                {takeEventSlug ? <TakeButton buildPayload={buildTakePayload} /> : null}
                 <LikeButton type={Source.Prediction} data={activity} />
             </div>
 

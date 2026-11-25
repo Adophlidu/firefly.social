@@ -29,6 +29,7 @@ export const narrowToSocialSource = createLookupTableResolver<Source, SocialSour
         [Source.Transactions]: Source.Farcaster,
         [Source.Activities]: Source.Farcaster,
         [Source.Perps]: Source.Farcaster,
+        [Source.Takes]: Source.Farcaster,
     },
     (source) => {
         throw new UnreachableError('source', source);
@@ -63,6 +64,7 @@ export const narrowToSocialSourceInURL = createLookupTableResolver<SourceInURL, 
         [SourceInURL.Swap]: SourceInURL.Farcaster,
         [SourceInURL.Transactions]: SourceInURL.Farcaster,
         [SourceInURL.Activities]: SourceInURL.Farcaster,
+        [SourceInURL.Takes]: SourceInURL.Farcaster,
     },
     (sourceInUrl) => {
         throw new UnreachableError('sourceInUrl', sourceInUrl);

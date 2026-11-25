@@ -18,17 +18,21 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
-import { memo } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 import urlcat from 'urlcat';
 
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
 import { LikeButton } from '#/components/Actions/LikeButton.js';
+import { TakeButton } from '#/components/Actions/TakeButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { SwapButton } from '#/components/TokenProfile/SwapButton.js';
 import { queryClient } from '#/configs/queryClient.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { openShareImageModal } from '#/controllers/openShareImageModal.js';
+import { toLtp1TokenSwapInput } from '#/helpers/ltp1ActivityTakes.js';
+import { buildLtp1TokenSwapPayload } from '#/helpers/ltp1Producers.js';
 import { patchTransactionsQuery } from '#/helpers/patchTransactionsQuery.js';
 import { isSwapIntentActivity } from '#/helpers/resolveSwapActivityStatus.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
@@ -115,6 +119,15 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
         }
     }, [isLogin, longShareUrl, activity, isIntent]);
 
+    const takeInput = useMemo(
+        () => (FEATURE_FLAGS.comments && !isIntent ? toLtp1TokenSwapInput(activity) : null),
+        [activity, isIntent],
+    );
+    const buildTakePayload = useCallback(async () => {
+        if (!takeInput) throw new Error('The swap has no LTP-1 context');
+        return buildLtp1TokenSwapPayload(takeInput);
+    }, [takeInput]);
+
     return (
         <div className={cn('mt-2 flex items-center justify-between gap-2')}>
             {showTrade ? (
@@ -146,6 +159,7 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
                 </SwapButton>
             ) : null}
             <div className={cn('flex items-center gap-5', { 'w-full justify-between': !showTrade })}>
+                {takeInput ? <TakeButton buildPayload={buildTakePayload} /> : null}
                 {!isIntent ? (
                     <div
                         className={cn('flex items-center gap-1 text-sm text-second', {

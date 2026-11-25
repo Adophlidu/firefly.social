@@ -19,6 +19,16 @@ describe('following query keys', () => {
         expect(resolveFollowingQueryScope(identity)).toBe(scope);
     });
 
+    test('drops the followed Lens accounts behind the Following Takes on logout', async () => {
+        const client = new QueryClient();
+        const scope = resolveFollowingQueryScope('takes-viewer');
+        client.setQueryData(followingQueryKeys.takesAuthors(scope), ['0xabc']);
+
+        await cancelAndRemoveFollowingQueries(client);
+
+        expect(client.getQueryData(followingQueryKeys.takesAuthors(scope))).toBeUndefined();
+    });
+
     test('distinguishes unfiltered activities from an explicit full selection', () => {
         const active = [ActivitiesPlatform.Snapshot, ActivitiesPlatform.Paragraph];
         expect(followingQueryKeys.activities('scope', active, [])).not.toEqual(

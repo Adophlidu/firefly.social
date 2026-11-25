@@ -44,6 +44,11 @@ export interface OrbCommentCellProps {
      */
     badge?: ReactNode;
     /**
+     * Badge after the author's name (replies under a Take). When set, the cell
+     * renders no position pill in its body.
+     */
+    headerBadge?: ReactNode;
+    /**
      * Reply-compose override. Defaults to the Polymarket reply payload
      * (`buildOrbComposePayload({ eventSlug, position, scope: 'reply' })`);
      * non-Polymarket surfaces pass their own surface's reply payload.
@@ -75,6 +80,7 @@ export const OrbCommentCell = memo(function OrbCommentCell({
     eventSlug,
     position,
     badge,
+    headerBadge,
     replyComposeOptions,
 }: OrbCommentCellProps) {
     const { event } = useContext(PredictionContext);
@@ -127,8 +133,10 @@ export const OrbCommentCell = memo(function OrbCommentCell({
             commentComposeOptions={commentComposeOptions}
             listKey={listKey}
             index={index}
+            headerBadge={headerBadge}
             bodyFooter={
-                bodyFooter ?? (
+                bodyFooter ??
+                (headerBadge ? null : (
                     <div className="ml-[52px]">
                         {badge ?? (
                             <PositionBadge
@@ -139,7 +147,7 @@ export const OrbCommentCell = memo(function OrbCommentCell({
                             />
                         )}
                     </div>
-                )
+                ))
             }
             footer={footer}
         />

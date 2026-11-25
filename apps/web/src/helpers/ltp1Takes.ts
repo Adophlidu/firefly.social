@@ -1,0 +1,195 @@
+import { Source } from '@dimensiondev/enums';
+import { BigNumber } from 'bignumber.js';
+
+import { type Ltp1Context, type Ltp1PerpTradeAction, readLtp1Context } from '#/helpers/ltp1Contexts.js';
+import type { SwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
+import type { SwapToken } from '#/providers/types/Firefly.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import type { PriceRecord } from '#/types/token.js';
+
+/**
+ * Take helpers: a Take is a Lens post published from the Firefly app that
+ * carries a readable LTP-1 context (FW-8380). These pure functions turn the
+ * parsed context into what the Take cell and its quoted cards render.
+ */
+
+/** The Firefly app's Lens app address; Lens posts carry it as `post.app.address`. */
+export const FIREFLY_LENS_APP_ADDRESS = '0x2f205d5bbdb60c170adf81fb6c0f2f79331f3fae';
+
+export function isFireflyLensAppPost(post: Pick<Post, 'source' | 'sendFrom'>): boolean {
+    return post.source === Source.Lens && post.sendFrom?.id?.toLowerCase() === FIREFLY_LENS_APP_ADDRESS;
+}
+
+/** The post's LTP-1 context when it is a Take; null for any other post. */
+export function readTakeContext(post: Pick<Post, 'source' | 'sendFrom' | 'metadata'>): Ltp1Context | null {
+    if (!isFireflyLensAppPost(post)) return null;
+    return readLtp1Context(post.metadata.attributes);
+}
+
+/** The page a detail-page Takes tab belongs to; Takes about it drop their market/asset card. */
+export type TakeTarget =
+    | { type: 'polymarket-event'; eventId: string }
+    | { type: 'perps-market'; coin: string }
+    | { type: 'token'; assetId: string };
+
+/**
+ * Whether the context's card would repeat the page it is shown on. Only the
+ * market and asset cards can; trade Takes always keep their trade row.
+ */
+export function isTakeAboutTarget(context: Ltp1Context, target: TakeTarget | undefined): boolean {
+    if (!target) return false;
+
+    switch (context.type) {
+        case 'polymarket-market':
+            return target.type === 'polymarket-event' && context.market.id === target.eventId;
+        case 'hyperliquid-perp-market':
+            return target.type === 'perps-market' && context.coin === target.coin;
+        case 'onchain-asset':
+            return target.type === 'token' && context.asset.assetId === target.assetId;
+        default:
+            return false;
+    }
+}
+
+/**
+ * Hyperliquid `dir` ("Open Long", "Close Short", "Long > Short"): the last word
+ * is the resulting direction, as the Android reader reads it.
+ */
+export function resolvePerpsTradeDirection(dir: string): 'long' | 'short' | null {
+    const last = dir.trim().split(/\s+/).at(-1)?.toLowerCase();
+    return last === 'long' || last === 'short' ? last : null;
+}
+
+/** The perps activity feed's action values, so the Take sentence shares its labels. */
+export type PerpsTradeActionLabel = 'Open' | 'Close' | 'Increased' | 'Reduced' | 'Flip';
+
+const ACTION_LABELS: Record<Ltp1PerpTradeAction, PerpsTradeActionLabel> = {
+    open: 'Open',
+    close: 'Close',
+    increased: 'Increased',
+    reduced: 'Reduced',
+    reversed: 'Flip',
+};
+
+/**
+ * The trade's action: the context's `action` when present, otherwise `dir`'s
+ * first word, which can only tell an open from a close.
+ */
+export function resolvePerpsTradeAction(trade: {
+    action?: Ltp1PerpTradeAction;
+    dir: string;
+}): PerpsTradeActionLabel | null {
+    if (trade.action) return ACTION_LABELS[trade.action];
+    const first = trade.dir.trim().split(/\s+/)[0]?.toLowerCase();
+    if (first === 'open') return 'Open';
+    if (first === 'close') return 'Close';
+    return null;
+}
+
+/** The direction before a reversal: `dir` "Long > Short" gives `long`; null for any other `dir`. */
+export function resolvePerpsTradeFromDirection(dir: string): 'long' | 'short' | null {
+    const match = /^(long|short)\s*>\s*(?:long|short)$/i.exec(dir.trim());
+    return match ? (match[1].toLowerCase() as 'long' | 'short') : null;
+}
+
+/** Fill notional in USD: `px × |sz|`, or null when either is not a number. */
+export function resolvePerpsTradeNotional(px: string, sz: string): string | null {
+    const notional = new BigNumber(px).multipliedBy(new BigNumber(sz).abs());
+    return notional.isFinite() ? notional.toFixed() : null;
+}
+
+type Ltp1TokenSwapContext = Extract<Ltp1Context, { type: 'token-swap' }>;
+type Ltp1SwapAsset = Ltp1TokenSwapContext['fromAsset'];
+
+/** `eip155:<chainId>/…` → chain id; null for non-EVM asset ids. */
+export function resolveLtp1EvmChainId(assetId: string): number | null {
+    const match = /^eip155:([1-9][0-9]*)\//.exec(assetId);
+    return match ? Number(match[1]) : null;
+}
+
+/** The contract / mint address of an asset id; null for natives (`slip44`). */
+export function resolveLtp1AssetAddress(assetId: string): string | null {
+    const match = /\/(?:erc20|erc721|erc1155|token):([^/]+)$/.exec(assetId);
+    return match?.[1] ?? null;
+}
+
+/** The shape `SwapActivityHeader` renders, built from a token-swap context. */
+export interface Ltp1SwapSentence {
+    activity: {
+        from_token: SwapToken;
+        to_token: SwapToken;
+        dex_name: string;
+        dex_logo: string;
+        router_address: string;
+    };
+    presentation: SwapActivityPresentation;
+}
+
+function toSwapToken(asset: Ltp1SwapAsset, usdValue: string | undefined): SwapToken {
+    const amount = new BigNumber(asset.quantity.display || 0);
+    const value = usdValue ? new BigNumber(usdValue) : null;
+    const price = value && amount.isGreaterThan(0) ? value.dividedBy(amount) : null;
+    return {
+        logo: '',
+        symbol: asset.symbol,
+        name: asset.name,
+        decimal: asset.decimals,
+        amount_num: asset.quantity.display,
+        amount_str: asset.quantity.display,
+        amount_usd: usdValue ?? '',
+        price: price?.isFinite() ? price.toFixed() : '',
+        history_price: price?.isFinite() ? price.toFixed() : null,
+        address: resolveLtp1AssetAddress(asset.assetId) ?? '',
+    };
+}
+
+/** `side` decides buy / sell like Android; a `bridge` txType is a bridge whatever the side. */
+export function resolveLtp1SwapKind(context: Pick<Ltp1TokenSwapContext, 'side' | 'txType'>) {
+    if (context.txType.toLowerCase() === 'bridge') return 'bridge' as const;
+    const side = context.side.toLowerCase();
+    if (side === 'buy') return 'buy' as const;
+    if (side === 'sell') return 'sell' as const;
+    return 'swap' as const;
+}
+
+/** Human DEX label from the context `platform` slug (`uniswap-v3` → `Uniswap V3`). */
+export function formatLtp1PlatformName(platform: string | undefined): string {
+    if (!platform) return '';
+    return platform
+        .split('-')
+        .filter(Boolean)
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+}
+
+export function toLtp1SwapSentence(context: Ltp1TokenSwapContext): Ltp1SwapSentence {
+    const kind = resolveLtp1SwapKind(context);
+    const from = toSwapToken(context.fromAsset, context.usdValue);
+    const to = toSwapToken(context.toAsset, context.usdValue);
+    const targetToken = kind === 'sell' ? from : to;
+    return {
+        activity: {
+            from_token: from,
+            to_token: to,
+            dex_name: formatLtp1PlatformName(context.platform),
+            dex_logo: '',
+            router_address: context.executionPlatform?.address ?? '',
+        },
+        presentation: {
+            kind,
+            isLegacy: false,
+            targetToken,
+            targetChainId:
+                resolveLtp1EvmChainId(targetToken === from ? context.fromAsset.assetId : context.toAsset.assetId) ?? 0,
+            cardMode: 'none',
+            showTrade: true,
+        },
+    };
+}
+
+/** Hyperliquid candles (`t` open time ms, `c` close) → the sparkline's price records; bad rows dropped. */
+export function toPerpsSparklineRecords(candles: Array<{ t: number; c: string }>): PriceRecord[] {
+    return candles
+        .map((candle) => ({ date: candle.t, value: Number(candle.c) }))
+        .filter((record) => Number.isFinite(record.date) && Number.isFinite(record.value));
+}

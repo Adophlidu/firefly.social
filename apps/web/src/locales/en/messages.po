@@ -612,6 +612,7 @@ msgstr "Realized PnL"
 msgid "Failed to load your account. Please try again."
 msgstr "Failed to load your account. Please try again."
 
+#. Opens the perps trading page of a market
 msgid "Open"
 msgstr "Open"
 
@@ -788,6 +789,9 @@ msgstr "Turn off"
 
 msgid "Price to beat"
 msgstr "Price to beat"
+
+msgid "Share your take…"
+msgstr "Share your take…"
 
 #. placeholder {0}: publishedByFirefly ? ( <FireflyMonochromeIcon fontSize={15} width={15} height={15} className="mb-1 inline" /> ) : null
 msgid "Posted via {0} <0>{platformName}</0>"
@@ -1039,6 +1043,9 @@ msgstr "You can save the failed parts of posts and send them later from your Dra
 
 msgid "{formatted} raw units"
 msgstr "{formatted} raw units"
+
+msgid "All outcomes"
+msgstr "All outcomes"
 
 msgid "Failed to add wallet"
 msgstr "Failed to add wallet"
@@ -1308,6 +1315,9 @@ msgstr[1] "Traded by # people you follow"
 
 msgid "Show less"
 msgstr "Show less"
+
+msgid "Only users with positions"
+msgstr "Only users with positions"
 
 msgid "Remove quote"
 msgstr "Remove quote"
@@ -2394,6 +2404,9 @@ msgstr "Follow Pending"
 msgid "Failed to unlike the post."
 msgstr "Failed to unlike the post."
 
+msgid "Outcome filter"
+msgstr "Outcome filter"
+
 msgid "1m left"
 msgstr "1m left"
 
@@ -2415,7 +2428,7 @@ msgstr "Unknown transaction method: {method}."
 msgid "Connect Ethereum Wallet"
 msgstr "Connect Ethereum Wallet"
 
-#. placeholder {0}: post.poll ? ( <Trans>Ask a question</Trans> ) : post.useFireflyLensAccount ? ( <Trans>Add a comment</Trans> ) : index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
+#. placeholder {0}: post.poll ? ( <Trans>Ask a question</Trans> ) : post.useFireflyLensAccount ? ( <Trans>Share your take…</Trans> ) : index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 #. placeholder {1}: index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
@@ -2490,6 +2503,9 @@ msgstr "Connect the wallet{0} that owns this account and sign to enable auto log
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "Failed to bind Lens manager, please try again later."
+
+msgid "Share your take"
+msgstr "Share your take"
 
 msgid "or"
 msgstr "or"
@@ -3579,6 +3595,9 @@ msgstr "Method"
 msgid "Show only"
 msgstr "Show only"
 
+msgid "All positions"
+msgstr "All positions"
+
 msgid "Volume Traded(shares)"
 msgstr "Volume Traded(shares)"
 
@@ -4147,6 +4166,10 @@ msgstr "Failed to un-bookmark post."
 
 msgid "No notifications yet"
 msgstr "No notifications yet"
+
+#. Before the current mark price of a perps market
+msgid "today Mark"
+msgstr "today Mark"
 
 msgid "Previous date"
 msgstr "Previous date"
@@ -6032,6 +6055,9 @@ msgstr "The account you are trying to log in with is already linked to a differe
 msgid "Unpin"
 msgstr "Unpin"
 
+msgid "Be the first to share your take!"
+msgstr "Be the first to share your take!"
+
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
@@ -6986,6 +7012,9 @@ msgstr "{teamName} Totals"
 msgid "The password you entered is incorrect. Please try again."
 msgstr "The password you entered is incorrect. Please try again."
 
+msgid "{leverage}x Short - {amount}"
+msgstr "{leverage}x Short - {amount}"
+
 msgid "The self-destruct function is included. The project owner may have the ability to destroy the contract."
 msgstr "The self-destruct function is included. The project owner may have the ability to destroy the contract."
 
@@ -7400,6 +7429,9 @@ msgstr "Perps Markets"
 msgid "Retry sign in"
 msgstr "Retry sign in"
 
+msgid "{leverage}x Long - {amount}"
+msgstr "{leverage}x Long - {amount}"
+
 msgid "Shared chats"
 msgstr "Shared chats"
 
@@ -7451,6 +7483,9 @@ msgstr "Push notifications"
 
 msgid "Using 1 tool"
 msgstr "Using 1 tool"
+
+msgid "View Details"
+msgstr "View Details"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
@@ -8060,9 +8095,6 @@ msgstr "Fear and Greed"
 msgid "👀 Firefly notifications are off. "
 msgstr "👀 Firefly notifications are off. "
 
-msgid "Comments"
-msgstr "Comments"
-
 msgid "Unsupported Chain"
 msgstr "Unsupported Chain"
 
@@ -8301,9 +8333,6 @@ msgstr "Perpetuals"
 msgid "Please confirm the login with X."
 msgstr "Please confirm the login with X."
 
-msgid "Add a comment"
-msgstr "Add a comment"
-
 #. placeholder {0}: expiredAccounts.map((x) => `@${x.profile.handle}`).join(', ')
 #. placeholder {1}: resolveSourceName(source)
 msgid "Session expired for {0} on {1}."
@@ -8435,6 +8464,9 @@ msgstr "The whitelist function is not included. If there is a whitelist, some ad
 
 msgid "No traders on the leaderboard yet"
 msgstr "No traders on the leaderboard yet"
+
+msgid "No Takes from people you follow yet"
+msgstr "No Takes from people you follow yet"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} authorization timed out."
@@ -8978,6 +9010,9 @@ msgstr "{direction}: {0} at {1}"
 msgid "Campaign Event"
 msgstr "Campaign Event"
 
+msgid "No Takes yet"
+msgstr "No Takes yet"
+
 msgid "Display Name should not exceed {extra} characters"
 msgstr "Display Name should not exceed {extra} characters"
 
@@ -9160,6 +9195,9 @@ msgstr "Running {count} commands"
 
 msgid "No files match “{trimmedQuery}”."
 msgstr "No files match “{trimmedQuery}”."
+
+msgid "New Take"
+msgstr "New Take"
 
 msgid "Login"
 msgstr "Login"

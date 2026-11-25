@@ -100,6 +100,22 @@ interface Ltp1HyperliquidPerpMarketContext {
     coin: string;
 }
 
+/**
+ * The position change a perps fill made. Not in the LTP-1 spec (its validator
+ * accepts the extra field); Android and web write it so readers need not guess
+ * from `dir`, which cannot tell an increase or reduction from an open or close.
+ */
+export type Ltp1PerpTradeAction = 'open' | 'close' | 'increased' | 'reduced' | 'reversed';
+
+const PERP_TRADE_ACTIONS: Readonly<Record<string, Ltp1PerpTradeAction>> = {
+    open: 'open',
+    close: 'close',
+    increased: 'increased',
+    reduced: 'reduced',
+    reversed: 'reversed',
+    flip: 'reversed',
+};
+
 interface Ltp1HyperliquidPerpTradeContext {
     type: 'hyperliquid-perp-trade';
     /** `hyperliquid:<env>:trade:<txHash>` */
@@ -123,6 +139,8 @@ interface Ltp1HyperliquidPerpTradeContext {
     /** Unix seconds. */
     time: number;
     leverage?: number;
+    /** Normalised `data.action`; absent when missing or unknown. */
+    action?: Ltp1PerpTradeAction;
     txHash: string;
     creatorIdentities?: Ltp1CreatorIdentities;
 }
@@ -370,6 +388,7 @@ function parseHyperliquidPerpTrade(context: JsonRecord): Ltp1HyperliquidPerpTrad
     // Android writes `leverage: 0` when unknown; the spec only allows positive values.
     const leverage = isFiniteNumber(data.leverage) && data.leverage > 0 ? data.leverage : undefined;
     const creatorIdentities = parseCreatorIdentities(context.creatorIdentities);
+    const action = typeof data.action === 'string' ? PERP_TRADE_ACTIONS[data.action.trim().toLowerCase()] : undefined;
     return {
         type: 'hyperliquid-perp-trade',
         id: context.id,
@@ -389,6 +408,7 @@ function parseHyperliquidPerpTrade(context: JsonRecord): Ltp1HyperliquidPerpTrad
         priceQuote: optionalString(data.priceQuote),
         time,
         ...(leverage !== undefined ? { leverage } : {}),
+        ...(action ? { action } : {}),
         txHash: data.txHash.toLowerCase(),
         ...(creatorIdentities ? { creatorIdentities } : {}),
     };

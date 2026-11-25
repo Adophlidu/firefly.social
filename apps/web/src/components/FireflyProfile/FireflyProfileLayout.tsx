@@ -38,7 +38,12 @@ export const FireflyProfileLayout = memo(function FireflyProfileLayout({
         [relatedProfile],
     );
     const contextValue = useMemo(
-        () => ({ uid, ...getFireflyAccountWallets(relatedProfile), isOwner: !!currentUid && currentUid === uid }),
+        () => ({
+            uid,
+            ...getFireflyAccountWallets(relatedProfile),
+            lensAccount: relatedProfile.fireflyLens?.[0]?.id ?? null,
+            isOwner: !!currentUid && currentUid === uid,
+        }),
         [uid, relatedProfile, currentUid],
     );
 

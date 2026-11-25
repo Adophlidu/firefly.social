@@ -1,10 +1,31 @@
 'use client';
 
+import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 
-/** Placeholder until the backend serves the account's LCP takes (FW-8362). */
+import { TakesList } from '#/components/Takes/TakesList.js';
+import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
+import { useFireflyLensProfileStore } from '#/store/useProfileStore/useFireflyLensProfileStore.js';
+
+/** The Takes this Firefly account published through its Firefly Lens account. */
 export const FireflyTakes = memo(function FireflyTakes() {
-    return <NoResultsFallback size="md" message={<Trans>Coming soon</Trans>} />;
+    const { lensAccount: profileLensAccount, isOwner } = useFireflyProfile();
+    // The profile response can miss an account the owner already has a session for.
+    const ownLensAccount = useFireflyLensProfileStore.use.currentProfile()?.profileId;
+    const account = (profileLensAccount ?? (isOwner ? ownLensAccount : null))?.toLowerCase();
+    const query = useMemo(() => (account ? ({ kind: 'authors', authors: [account] } as const) : null), [account]);
+
+    const emptyMessage = <Trans>No Takes yet</Trans>;
+    if (!account || !query) return <NoResultsFallback message={emptyMessage} />;
+
+    return (
+        <TakesList
+            queryKey={['posts', Source.Lens, 'orb-comments', 'takes', 'author', account]}
+            query={query}
+            listKey={`${ScrollListKey.Takes}:author:${account}`}
+            emptyMessage={emptyMessage}
+        />
+    );
 });

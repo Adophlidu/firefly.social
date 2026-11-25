@@ -40,5 +40,10 @@ export default defineConfig({
               url: 'http://localhost:3000',
               reuseExistingServer: !process.env.CI,
               timeout: 180_000,
+              // The Takes specs need these surfaces on; the shared env files leave them unset.
+              env: {
+                  NEXT_PUBLIC_TRADING_COMMENTS: 'enabled',
+                  NEXT_PUBLIC_PERPS_FEATURES: 'enabled',
+              },
           },
 });

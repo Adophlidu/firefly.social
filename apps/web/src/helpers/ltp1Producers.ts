@@ -23,6 +23,7 @@ import {
 import type {
     Ltp1CreatorIdentities,
     Ltp1IdentityPlatform,
+    Ltp1PerpTradeAction,
     Ltp1PolymarketMarketInfo,
     Ltp1PolymarketTrade,
 } from '#/helpers/ltp1Contexts.js';
@@ -338,6 +339,8 @@ export async function buildPolymarketEventCommentPayload({
 
 // ---- hyperliquid-perp-trade (spec §4.6–§4.8, §8.9.8) -------------------------------
 
+const PERP_TRADE_ACTIONS: readonly Ltp1PerpTradeAction[] = ['open', 'close', 'increased', 'reduced', 'reversed'];
+
 export interface Ltp1PerpTradeInput {
     /** Raw Hyperliquid coin name, e.g. `BTC` or `xyz:XYZ100`. */
     coin: string;
@@ -358,6 +361,8 @@ export interface Ltp1PerpTradeInput {
     closedPnl: string;
     /** Leverage configured at trade time; omit when unknown. */
     leverage?: number;
+    /** The position change (Android's `action`, outside the spec); omit when unknown. */
+    action?: Ltp1PerpTradeAction;
     /** Complete nonzero backend transaction hash. */
     txHash: string;
     creatorIdentities?: Ltp1CreatorIdentities;
@@ -389,6 +394,9 @@ export async function buildLtp1PerpTradePayload(input: Ltp1PerpTradeInput): Prom
     assertUnixSeconds(input.time, 'time');
     if (input.leverage !== undefined && (!isFiniteNumber(input.leverage) || input.leverage <= 0)) {
         fail('leverage must be a finite number greater than 0');
+    }
+    if (input.action !== undefined && !PERP_TRADE_ACTIONS.includes(input.action)) {
+        fail(`action must be one of ${PERP_TRADE_ACTIONS.join(', ')}`);
     }
     const identities = input.creatorIdentities ? buildCreatorIdentities(input.creatorIdentities) : undefined;
     if (identities && identities.wallet.senderWallet !== user) {
@@ -438,6 +446,7 @@ export async function buildLtp1PerpTradePayload(input: Ltp1PerpTradeInput): Prom
                             ...(input.leverage !== undefined && Number.isInteger(input.leverage)
                                 ? { leverage: input.leverage }
                                 : {}),
+                            ...(input.action ? { action: input.action } : {}),
                             txHash,
                         },
                         ...(identities ? { creatorIdentities: identities } : {}),

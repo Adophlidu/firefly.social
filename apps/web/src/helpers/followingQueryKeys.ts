@@ -46,6 +46,7 @@ export const followingQueryKeys = {
         ...types,
     ],
     prediction: (scope: string, locale: string) => [FOLLOWING_QUERY_ROOT, 'prediction', scope, locale],
+    takesAuthors: (scope: string) => [FOLLOWING_QUERY_ROOT, 'takes-authors', scope],
 };
 
 const FOLLOWING_QUERY_PREFIXES: QueryKey[] = [

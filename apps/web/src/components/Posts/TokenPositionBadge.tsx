@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { isTokenPositionVisible, readFireflyPosition } from '#/helpers/ltp1.js';
@@ -20,6 +21,7 @@ function formatUsdBadgeValue(value: number): string {
 
 export interface TokenPositionBadgeProps {
     post: Post;
+    className?: string;
 }
 
 /**
@@ -29,13 +31,13 @@ export interface TokenPositionBadgeProps {
  * the LTP-1 tags carry none). Renders nothing when the post carries no token
  * position snapshot or the value is dust (< $0.01).
  */
-export const TokenPositionBadge = memo(function TokenPositionBadge({ post }: TokenPositionBadgeProps) {
+export const TokenPositionBadge = memo(function TokenPositionBadge({ post, className }: TokenPositionBadgeProps) {
     const position = readFireflyPosition(post.metadata.attributes);
     if (position?.kind !== 'token') return null;
     if (!isTokenPositionVisible(position.usdValue)) return null;
 
     return (
-        <span className="mb-1 mr-auto inline-flex max-w-full items-center gap-1">
+        <span className={cn('mb-1 mr-auto inline-flex max-w-full items-center gap-1', className)}>
             <span className="inline-flex h-6 min-w-0 items-center truncate rounded-lg bg-lightBg px-2 text-sm font-semibold text-main">
                 {position.amount} {position.symbol}
             </span>

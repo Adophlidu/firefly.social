@@ -19,12 +19,19 @@ import type {
 import { Source } from '@dimensiondev/enums';
 import { resolveSourceInUrl, resolveSourceInUrlForApi } from '@dimensiondev/web3/resolvers/sourceInUrl';
 
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
+
 export function isDiscoverSource(source: string): source is DiscoverSource {
     return (DISCOVER_SOURCES as string[]).includes(source);
 }
 
 export function isFollowingSource(source: string): source is FollowingSource {
     return FOLLOWING_SOURCES.includes(source as FollowingSource);
+}
+
+/** The Home Takes tab exists only while the LTP-1 comments switch is on. */
+export function isHomeTakesSource(source: string): source is Source.Takes {
+    return FEATURE_FLAGS.comments && source === Source.Takes;
 }
 
 export function isSocialDiscoverSource(source: string): source is SocialDiscoverSource {

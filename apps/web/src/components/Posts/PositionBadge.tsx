@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { parseLpt1Tags, readLpt1Position, readLpt1PositionFromTags } from '#/helpers/lpt1.js';
@@ -9,6 +10,7 @@ import type { SportTeam } from '#/types/prediction.js';
 
 export interface PositionBadgeProps {
     post: Post;
+    className?: string;
     /**
      * Optional sport teams [home (index 0), away (index 1)] used to resolve the
      * held side's team color. When the outcome label matches a team, the badge
@@ -58,6 +60,7 @@ export const PositionBadge = memo(function PositionBadge({
     teams,
     marketTitle,
     outcomeLabel,
+    className,
 }: PositionBadgeProps) {
     const parsed = parseLpt1Tags(post.metadata.tags);
     if (!parsed.hasPosition) return null;
@@ -93,7 +96,7 @@ export const PositionBadge = memo(function PositionBadge({
     const backgroundColor = teamColor ? `${teamColor}1a` : isYesSide ? 'rgba(61,194,51,0.1)' : 'rgba(210,61,123,0.12)';
 
     return (
-        <span className="mb-1 mr-auto inline-flex max-w-full items-center gap-1">
+        <span className={cn('mb-1 mr-auto inline-flex max-w-full items-center gap-1', className)}>
             {marketTitle && !collapseToMarket ? (
                 <span
                     className="inline-flex h-6 min-w-0 items-center truncate rounded-lg px-2 text-sm font-semibold"

@@ -43,6 +43,7 @@ export const FIREFLY_POSITION_ATTRIBUTE_KEY = 'firefly.position';
 
 /** Perps market tags (Hyperliquid is currently the only perps platform). */
 const LTP1_TYPE_HYPERLIQUID_PERP_MARKET_TAG = 'ltp1/type/hyperliquid-perp-market';
+
 /**
  * Perps posts carry BOTH network spellings: the spec (§3) and the Android app
  * write `hyperliquid`, while web's earlier comments wrote `hyperliquid-mainnet`.
@@ -59,6 +60,7 @@ const LTP1_CATEGORY_ASSET_TAG = 'ltp1/category/asset';
 
 /** CAIP-2 network ids of the chains the spec's native registry covers. */
 const LTP1_ETHEREUM_NETWORK = 'eip155:1';
+
 export const LTP1_BITCOIN_NETWORK = 'bip122:000000000019d6689c085ae165831e93';
 /** Solana mainnet namespace inside asset ids (`solana:5eyk…/token:<mint>`). */
 export const LTP1_SOLANA_ASSET_NAMESPACE = 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp';
@@ -451,6 +453,12 @@ const LTP1_NATIVE_REGISTRY: Readonly<Record<string, Ltp1ResolvedTokenAsset>> = {
         decimals: 9,
     },
 };
+
+/** The CoinGecko coin id of a native (`slip44`) asset id in the registry, e.g. `ethereum`; null otherwise. */
+export function resolveLtp1NativeCoinGeckoId(assetId: string): string | null {
+    const entry = Object.entries(LTP1_NATIVE_REGISTRY).find(([, asset]) => asset.assetId === assetId);
+    return entry?.[0] ?? null;
+}
 
 /**
  * Resolve a token page's `{token, chainId?, address?}` onto the LTP-1 asset

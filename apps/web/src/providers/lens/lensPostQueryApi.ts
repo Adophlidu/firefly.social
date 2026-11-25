@@ -25,6 +25,7 @@ const LENS_ANY_POST_FRAGMENT = String.raw`
             isDeleted
             timestamp
             app {
+                address
                 metadata {
                     name
                 }
@@ -88,6 +89,7 @@ const POST_FRAGMENTS = String.raw`
             }
         }
         app {
+            address
             metadata {
                 name
             }
@@ -555,6 +557,7 @@ const LENS_TIMELINE_QUERY = `
                         isDeleted
                         timestamp
                         app {
+                            address
                             metadata {
                                 name
                             }
@@ -587,6 +590,7 @@ export interface LensPostPage {
 
 export interface LensPostsFilter {
     accountScore?: { atLeast: number } | { lessThan: number };
+    apps?: Array<`0x${string}`>;
     authors?: Array<`0x${string}`>;
     collectedBy?: { account: `0x${string}` };
     feeds?: Array<{ feed: `0x${string}` }>;

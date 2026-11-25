@@ -88,6 +88,8 @@ export enum Source {
     Prediction = 'Prediction',
     Polymarket = 'Polymarket',
     Perps = 'Perps',
+    /** Feed pseudo-source: Lens posts the Firefly app published with an LTP-1 context. */
+    Takes = 'Takes',
 }
 
 export enum SourceInURL {
@@ -119,6 +121,7 @@ export enum SourceInURL {
     Prediction = 'prediction',
     Predictions = 'predictions',
     Polymarket = 'polymarket',
+    Takes = 'takes',
 }
 
 export type SocialSource = Source.Farcaster | Source.Lens | Source.Twitter | Source.Bsky;
@@ -608,6 +611,7 @@ export enum ScrollListKey {
     Transactions = 'transactions-list',
     Activities = 'activities-list',
     Prediction = 'prediction-list',
+    Takes = 'takes-list',
     BetsLeaderboard = 'prediction-leaderboard',
     DraftList = 'draft-list',
 }

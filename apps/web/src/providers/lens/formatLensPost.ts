@@ -343,6 +343,7 @@ export function formatLensQuoteOrCommentV3(
             ? {
                   displayName: result.app.metadata.name,
                   name: result.app.metadata.name,
+                  id: result.app.address,
               }
             : undefined,
     };
@@ -471,6 +472,7 @@ export function formatLensPostV3(result: AnyPost): Post {
                 ? {
                       displayName: mirrorOn.app.metadata.name,
                       name: mirrorOn.app.metadata.name,
+                      id: mirrorOn.app.address,
                   }
                 : undefined,
             momoka: undefined,
@@ -523,6 +525,7 @@ export function formatLensPostV3(result: AnyPost): Post {
                 ? {
                       displayName: result.app.metadata.name,
                       name: result.app.metadata.name,
+                      id: result.app.address,
                   }
                 : undefined,
             channel,
@@ -565,6 +568,7 @@ export function formatLensPostV3(result: AnyPost): Post {
                 ? {
                       displayName: result.app.metadata.name,
                       name: result.app.metadata.name,
+                      id: result.app.address,
                   }
                 : undefined,
             channel,
@@ -601,6 +605,7 @@ export function formatLensPostV3(result: AnyPost): Post {
                 ? {
                       displayName: result.app.metadata.name,
                       name: result.app.metadata.name,
+                      id: result.app.address,
                   }
                 : undefined,
             channel,

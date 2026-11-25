@@ -1,5 +1,7 @@
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
+
 /** Sub-tabs of the Firefly account profile (`/profile/firefly/:uid/:tab`); Portfolio is the bare URL. */
 export enum FireflyProfileTab {
     Portfolio = 'portfolio',
@@ -8,12 +10,12 @@ export enum FireflyProfileTab {
     Trades = 'trades',
 }
 
-// Takes has no data yet (FW-8362), so it stays out of production; its URL 404s there too.
+// Takes ships behind the LTP-1 comments switch; with it off the tab and its URL do not exist.
 export const FIREFLY_PROFILE_TABS: readonly FireflyProfileTab[] = [
     FireflyProfileTab.Portfolio,
     FireflyProfileTab.Assets,
-    ...(IS_PRODUCTION ? [] : [FireflyProfileTab.Takes]),
     FireflyProfileTab.Trades,
+    ...(FEATURE_FLAGS.comments ? [FireflyProfileTab.Takes] : []),
 ];
 
 export function isFireflyProfileTab(value: string): value is FireflyProfileTab {

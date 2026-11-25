@@ -29,11 +29,12 @@ import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export function Title() {
-    const { type } = useComposeStateStore();
+    const { type, posts } = useComposeStateStore();
 
     switch (type) {
         case 'compose':
-            return <Trans>Compose</Trans>;
+            // Only the Takes tabs compose through the Firefly Lens account.
+            return posts[0]?.useFireflyLensAccount ? <Trans>New Take</Trans> : <Trans>Compose</Trans>;
         case 'quote':
             return (
                 <Trans id="action-quote" comment="Compose dialog title: a social quote-post (not a price quote)">

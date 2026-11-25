@@ -33,6 +33,8 @@ export interface UnderlineTabsProps extends PropsWithChildren<Omit<HTMLProps<HTM
     branded?: boolean;
     /** `lg` for page-level navigation, `md` for tabs inside content. */
     size?: UnderlineTabsSize;
+    /** Rendered after the tabs, outside the scrolling strip (e.g. a filter button for the active tab). */
+    trailing?: ReactNode;
 }
 
 interface UnderlineTabsContextValue {
@@ -59,6 +61,7 @@ export function UnderlineTabs({
     sticky = true,
     branded = true,
     size = 'lg',
+    trailing,
 }: UnderlineTabsProps) {
     const navRef = useRef<HTMLElement>(null);
     const { hiddenLeft, hiddenRight, scrollBy, onScroll, refresh } = useScrollArrows(navRef);
@@ -132,6 +135,7 @@ export function UnderlineTabs({
                         {children}
                     </nav>
                 </div>
+                {trailing}
             </div>
         </UnderlineTabsContext.Provider>
     );

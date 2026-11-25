@@ -52,6 +52,7 @@ export function getStampAvatarByProfileId(source: Source, profileId: string, siz
         case Source.Transactions:
         case Source.Activities:
         case Source.Perps:
+        case Source.Takes:
             return '';
         default:
             safeUnreachable(source);

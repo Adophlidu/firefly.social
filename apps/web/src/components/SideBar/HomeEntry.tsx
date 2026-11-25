@@ -17,9 +17,13 @@ interface HomeEntryProps {
 }
 
 function isDiscoverPath(pathname: string) {
-    return [SourceInURL.Posts, SourceInURL.Prediction, SourceInURL.Predictions, SourceInURL.Activities].some(
-        (p) => pathname === `/${p}`,
-    );
+    return [
+        SourceInURL.Posts,
+        SourceInURL.Takes,
+        SourceInURL.Prediction,
+        SourceInURL.Predictions,
+        SourceInURL.Activities,
+    ].some((p) => pathname === `/${p}`);
 }
 
 /** Whether a locale-stripped pathname is one of the home feeds. */

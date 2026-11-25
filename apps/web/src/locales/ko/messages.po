@@ -609,6 +609,7 @@ msgstr "실현 손익"
 msgid "Failed to load your account. Please try again."
 msgstr "계정을 불러오지 못했습니다. 다시 시도해 주세요."
 
+#. Opens the perps trading page of a market
 msgid "Open"
 msgstr "열기"
 
@@ -784,6 +785,9 @@ msgstr "끄기"
 
 msgid "Price to beat"
 msgstr "넘어야 할 가격"
+
+msgid "Share your take…"
+msgstr "테이크를 공유하세요…"
 
 #. placeholder {0}: publishedByFirefly ? ( <FireflyMonochromeIcon fontSize={15} width={15} height={15} className="mb-1 inline" /> ) : null
 msgid "Posted via {0} <0>{platformName}</0>"
@@ -1033,6 +1037,9 @@ msgstr "게시에 실패한 부분을 저장하고 나중에 임시 보관함에
 
 msgid "{formatted} raw units"
 msgstr "{formatted} (최소 단위)"
+
+msgid "All outcomes"
+msgstr "모든 결과"
 
 msgid "Failed to add wallet"
 msgstr "지갑 추가에 실패했습니다"
@@ -1301,6 +1308,9 @@ msgstr[0] "팔로우 중인 사람 #명이 거래함"
 
 msgid "Show less"
 msgstr "접기"
+
+msgid "Only users with positions"
+msgstr "포지션 보유자만"
 
 msgid "Remove quote"
 msgstr "인용 삭제"
@@ -2384,6 +2394,9 @@ msgstr "팔로우 대기 중"
 msgid "Failed to unlike the post."
 msgstr "게시물 좋아요 취소에 실패했습니다."
 
+msgid "Outcome filter"
+msgstr "결과 필터"
+
 msgid "1m left"
 msgstr "1분 남음"
 
@@ -2404,7 +2417,7 @@ msgstr "알 수 없는 거래 방법: {method}."
 msgid "Connect Ethereum Wallet"
 msgstr "이더리움 지갑 연결"
 
-#. placeholder {0}: post.poll ? ( <Trans>Ask a question</Trans> ) : post.useFireflyLensAccount ? ( <Trans>Add a comment</Trans> ) : index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
+#. placeholder {0}: post.poll ? ( <Trans>Ask a question</Trans> ) : post.useFireflyLensAccount ? ( <Trans>Share your take…</Trans> ) : index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 #. placeholder {1}: index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {댓글 추가} reply {답글 게시} other {{1}}}"
@@ -2479,6 +2492,9 @@ msgstr "이 계정을 소유한 지갑{0}을 연결하고 서명하여 자동 �
 
 msgid "Failed to bind Lens manager, please try again later."
 msgstr "Lens 매니저 연결에 실패했습니다. 나중에 다시 시도해 주세요."
+
+msgid "Share your take"
+msgstr "테이크 공유하기"
 
 msgid "or"
 msgstr "또는"
@@ -3564,6 +3580,9 @@ msgstr "메서드"
 msgid "Show only"
 msgstr "표시할 유형"
 
+msgid "All positions"
+msgstr "모든 포지션"
+
 msgid "Volume Traded(shares)"
 msgstr "거래량(지분)"
 
@@ -4127,6 +4146,10 @@ msgstr "게시물 북마크 해제에 실패했습니다."
 
 msgid "No notifications yet"
 msgstr "아직 알림이 없습니다"
+
+#. Before the current mark price of a perps market
+msgid "today Mark"
+msgstr "오늘 마크 가격"
 
 msgid "Previous date"
 msgstr "이전 날짜"
@@ -6001,6 +6024,9 @@ msgstr "로그인하려는 계정은 이미 다른 Firefly 계정에 연결되�
 msgid "Unpin"
 msgstr "고정 해제"
 
+msgid "Be the first to share your take!"
+msgstr "가장 먼저 테이크를 공유해 보세요!"
+
 msgid "Something went wrong"
 msgstr "문제가 발생했습니다"
 
@@ -6946,6 +6972,9 @@ msgstr "{teamName} 합계"
 msgid "The password you entered is incorrect. Please try again."
 msgstr "입력한 비밀번호가 올바르지 않습니다. 다시 시도해 주세요."
 
+msgid "{leverage}x Short - {amount}"
+msgstr "{leverage}x 숏 - {amount}"
+
 msgid "The self-destruct function is included. The project owner may have the ability to destroy the contract."
 msgstr "자기 파괴 기능이 포함되어 있습니다. 프로젝트 소유자가 컨트랙트를 파괴할 수 있습니다."
 
@@ -7359,6 +7388,9 @@ msgstr "무기한 선물 마켓"
 msgid "Retry sign in"
 msgstr "로그인 다시 시도"
 
+msgid "{leverage}x Long - {amount}"
+msgstr "{leverage}x 롱 - {amount}"
+
 msgid "Shared chats"
 msgstr "공유된 채팅"
 
@@ -7410,6 +7442,9 @@ msgstr "푸시 알림"
 
 msgid "Using 1 tool"
 msgstr "도구 1개 사용 중"
+
+msgid "View Details"
+msgstr "자세히 보기"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
@@ -8018,9 +8053,6 @@ msgstr "공포와 탐욕 지수"
 msgid "👀 Firefly notifications are off. "
 msgstr "👀 Firefly 알림이 꺼져 있습니다. "
 
-msgid "Comments"
-msgstr "댓글"
-
 msgid "Unsupported Chain"
 msgstr "지원하지 않는 체인"
 
@@ -8258,9 +8290,6 @@ msgstr "무기한 계약"
 msgid "Please confirm the login with X."
 msgstr "X에서 로그인을 확인해 주세요."
 
-msgid "Add a comment"
-msgstr "댓글 추가"
-
 #. placeholder {0}: expiredAccounts.map((x) => `@${x.profile.handle}`).join(', ')
 #. placeholder {1}: resolveSourceName(source)
 msgid "Session expired for {0} on {1}."
@@ -8392,6 +8421,9 @@ msgstr "화이트리스트 기능이 포함되어 있지 않습니다. 화이트
 
 msgid "No traders on the leaderboard yet"
 msgstr "아직 리더보드에 트레이더가 없어요"
+
+msgid "No Takes from people you follow yet"
+msgstr "아직 팔로우한 사람의 테이크가 없어요"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 인증 시간이 초과되었습니다."
@@ -8933,6 +8965,9 @@ msgstr "{direction}: {0}, 가격 {1}"
 msgid "Campaign Event"
 msgstr "캠페인 이벤트"
 
+msgid "No Takes yet"
+msgstr "아직 테이크가 없어요"
+
 msgid "Display Name should not exceed {extra} characters"
 msgstr "표시 이름은 {extra}자를 초과할 수 없습니다"
 
@@ -9114,6 +9149,9 @@ msgstr "명령 {count}개 실행 중"
 
 msgid "No files match “{trimmedQuery}”."
 msgstr "“{trimmedQuery}”과(와) 일치하는 파일이 없습니다."
+
+msgid "New Take"
+msgstr "새 테이크"
 
 msgid "Login"
 msgstr "로그인"

@@ -7,6 +7,7 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useContext } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { TakesFilterButton } from '#/components/Takes/TakesFilterButton.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { BetsEventInfoTab, useBetsEventInfoTab } from '#/hooks/prediction/useBetsEventInfoTab.js';
@@ -16,7 +17,7 @@ import {
 } from '#/providers/telemetry/capturePolymarketEvent.js';
 
 const tabs = [
-    { value: BetsEventInfoTab.Comments, label: <Trans>Comments</Trans> },
+    { value: BetsEventInfoTab.Comments, label: <Trans>Takes</Trans> },
     { value: BetsEventInfoTab.TopHolders, label: <Trans>Top Holders</Trans> },
     { value: BetsEventInfoTab.Trades, label: <Trans>Trades</Trans> },
     { value: BetsEventInfoTab.Info, label: <Trans>Info</Trans> },
@@ -71,6 +72,9 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
         <UnderlineTabs
             sticky={false}
             size="md"
+            trailing={
+                showComments && tab === BetsEventInfoTab.Comments ? <TakesFilterButton surface="prediction" /> : null
+            }
             className={cn(
                 'sticky z-30 mt-4 px-4',
                 IS_APPLE && IS_SAFARI

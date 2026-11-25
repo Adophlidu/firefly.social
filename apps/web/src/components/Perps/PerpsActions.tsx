@@ -14,16 +14,20 @@ import { MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
-import { memo, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
 import { LikeButton } from '#/components/Actions/LikeButton.js';
+import { TakeButton } from '#/components/Actions/TakeButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { useOpenPerpsOrder } from '#/components/Perps/hooks/useOpenPerpsOrder.js';
 import { toPerpsCoinDisplayName, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
 import { resolvePerpsActivityOrderDirection } from '#/components/Perps/perpsDirectionPresentation.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { toLtp1PerpTradeInput } from '#/helpers/ltp1ActivityTakes.js';
+import { buildLtp1PerpTradePayload } from '#/helpers/ltp1Producers.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
@@ -74,6 +78,12 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
         [openPerpsOrder, activity],
     );
 
+    const takeInput = useMemo(() => (FEATURE_FLAGS.comments ? toLtp1PerpTradeInput(activity) : null), [activity]);
+    const buildTakePayload = useCallback(async () => {
+        if (!takeInput) throw new Error('The perps trade has no LTP-1 context');
+        return buildLtp1PerpTradePayload(takeInput);
+    }, [takeInput]);
+
     return (
         <div className={cn('mt-2 flex items-center justify-between gap-2')}>
             <ClickableButton
@@ -91,6 +101,7 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
                 <Trans>Trade</Trans>
             </ClickableButton>
             <div className="flex items-center gap-5">
+                {takeInput ? <TakeButton buildPayload={buildTakePayload} /> : null}
                 <div
                     className={cn('flex items-center gap-1 text-sm text-second', {
                         '!text-secondarySuccess': isReposted,

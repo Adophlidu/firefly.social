@@ -89,6 +89,8 @@ const PerpsCommentsSection = memo(function PerpsCommentsSection({
                 });
             }}
             renderBadge={(post) => <PerpsPositionBadge post={post} />}
+            target={{ type: 'perps-market', coin }}
+            filterSurface="perps"
             replyComposeOptions={() => replyComposeOptions}
         />
     );

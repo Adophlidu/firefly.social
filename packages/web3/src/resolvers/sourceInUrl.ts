@@ -36,6 +36,7 @@ export const resolveSourceInUrlForApi = createLookupTableResolver<Source, Source
         [Source.Transactions]: SourceInURL.Transactions,
         [Source.Activities]: SourceInURL.Activities,
         [Source.Perps]: SourceInURL.Transactions,
+        [Source.Takes]: SourceInURL.Takes,
     },
     (source) => {
         throw new UnreachableError('source', source);

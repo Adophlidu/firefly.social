@@ -10,6 +10,7 @@ import urlcat from 'urlcat';
 
 import { SourceTabs } from '#/components/SourceTabs/index.js';
 import { SourceTab } from '#/components/SourceTabs/SourceTab.js';
+import { TakesFilterButton } from '#/components/Takes/TakesFilterButton.js';
 import { usePathname } from '#/esm/navigation.js';
 import { formatHolderCount } from '#/helpers/formatHolderMetrics.js';
 import { useTokenHolders } from '#/hooks/useTokenHolders.js';
@@ -48,17 +49,20 @@ export const CategoryTabs = memo<Props>(function CategoryTabs({ token, ...rest }
         ) : (
             <Trans>Holders</Trans>
         ),
-        [TokenCategory.Comments]: <Trans>Comments</Trans>,
+        [TokenCategory.Comments]: <Trans>Takes</Trans>,
     };
 
     const current = search.get('category');
     const category = current && categories.includes(current as TokenCategory) ? current : categories[0];
 
     return (
-        <SourceTabs {...rest}>
+        <SourceTabs
+            {...rest}
+            trailing={category === TokenCategory.Comments ? <TakesFilterButton surface="token" /> : null}
+        >
             {categories.map((x) => (
                 <SourceTab
-                    className="group flex !h-12 items-center whitespace-nowrap !px-0 !py-0 text-base !leading-6 active:!bg-transparent"
+                    className="group flex !h-12 items-center whitespace-nowrap !p-0 text-base !leading-6 active:!bg-transparent"
                     key={x}
                     href={resolveTab(pathname, x, search)}
                     isActive={x === category}

@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest';
 
 import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
 import { LTP1_CONTEXT_ATTRIBUTE_KEY, type OrbCommentMetadataPayload } from '#/helpers/ltp1.js';
-import type { Ltp1CreatorIdentities } from '#/helpers/ltp1Contexts.js';
+import { type Ltp1CreatorIdentities, readLtp1Context } from '#/helpers/ltp1Contexts.js';
 import {
     buildLtp1PerpTradePayload,
     buildLtp1PolymarketMarketPayload,
@@ -261,8 +261,17 @@ describe('hyperliquid-perp-trade (spec §4.6–§4.8, §8.9.8)', () => {
         expect(envelope.contexts[0].data).not.toHaveProperty('leverage');
     });
 
+    test('writes the optional action, and reads it back', async () => {
+        const payload = await buildLtp1PerpTradePayload({ ...input, action: 'increased' });
+        const envelope = envelopeOf(payload) as { contexts: Array<{ data: Record<string, unknown> }> };
+        expect(envelope.contexts[0].data.action).toBe('increased');
+        expect(readLtp1Context(payload.lpt1Attributes)).toMatchObject({ action: 'increased' });
+        expect(envelopeOf(await buildLtp1PerpTradePayload(input))).toEqual(example.envelope);
+    });
+
     test('throws on a zero, truncated or missing hash, bad numbers, bad leverage and a mismatched sender', async () => {
         const bad: Array<Partial<Ltp1PerpTradeInput>> = [
+            { action: 'liquidated' as Ltp1PerpTradeInput['action'] },
             { txHash: `0x${'0'.repeat(64)}` },
             { txHash: `0x${'1'.repeat(63)}` },
             { txHash: '' },

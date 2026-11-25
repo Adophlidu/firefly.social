@@ -85,6 +85,8 @@ const CommentsSection = memo(function CommentsSection({
                         .catch((error) => enqueueErrorMessage(t`Something went wrong. Please try again.`, { error }));
                 }}
                 renderBadge={(post) => <TokenPositionBadge post={post} />}
+                target={{ type: 'token', assetId: asset.assetId }}
+                filterSurface="token"
                 replyComposeOptions={() => replyComposeOptions}
             />
         </Suspense>
