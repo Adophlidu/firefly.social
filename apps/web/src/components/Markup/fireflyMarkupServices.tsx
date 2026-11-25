@@ -101,16 +101,14 @@ function FireflyMention({ mention, post }: { mention: MentionInline; post?: Post
             ? getProfileUrl({ ...createDummyProfile(Source.Lens), handle })
             : getProfileUrl({ source, handle });
 
+    // Same component as the unresolved branch, so a refreshed profile flipping `resolved` does not remount it.
     return (
-        <ProfileTippy identity={{ source, id: handle }}>
-            <MentionLink
-                handle={handle}
-                displayHandle={displayHandle ?? undefined}
-                href={href}
-                className="inline-block"
-                LinkComponent={Link}
-            />
-        </ProfileTippy>
+        <MentionLinkWithQueryProfile
+            source={source}
+            handle={mention.handle}
+            fallback={mention.raw}
+            resolved={{ id: handle, handle, displayHandle: displayHandle ?? undefined, href }}
+        />
     );
 }
 

@@ -12,18 +12,32 @@ import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { convertBskyHandleToDid } from '#/providers/bsky/convertBskyHandleToDid.js';
 
+/** A mention the source already resolved; skips the lookup. */
+export interface ResolvedMention {
+    id: string;
+    handle: string;
+    displayHandle?: string;
+    href: string;
+}
+
 interface Props {
     handle: string;
     className?: string;
     source: SocialSource;
     fallback?: ReactNode;
+    resolved?: ResolvedMention;
 }
 
+/**
+ * Renders both resolved and looked-up mentions, so the chip keeps the same element type when a
+ * refreshed profile flips a bio mention between the two; a remount would close an open hover card.
+ */
 export const MentionLinkWithQueryProfile = memo<Props>(function MentionLinkWithQueryProfile({
     handle,
     className,
     source,
     fallback = null,
+    resolved,
 }) {
     const profile = useQueries({
         queries: [
@@ -34,7 +48,7 @@ export const MentionLinkWithQueryProfile = memo<Props>(function MentionLinkWithQ
                     if (!did) return null;
                     return { source: Source.Bsky, profileId: did, handle } as const;
                 },
-                enabled: source === Source.Bsky && !!handle,
+                enabled: !resolved && source === Source.Bsky && !!handle,
                 staleTime: STALE_TIMES.HOUR_1,
                 refetchOnReconnect: false,
                 refetchOnWindowFocus: false,
@@ -45,7 +59,7 @@ export const MentionLinkWithQueryProfile = memo<Props>(function MentionLinkWithQ
                 async queryFn() {
                     return resolveSocialMediaProvider(source).getProfileByIdOrHandle(handle);
                 },
-                enabled: !!handle && source !== Source.Bsky,
+                enabled: !resolved && !!handle && source !== Source.Bsky,
                 retry: false,
                 staleTime: STALE_TIMES.HOUR_1,
                 refetchOnReconnect: false,
@@ -57,17 +71,15 @@ export const MentionLinkWithQueryProfile = memo<Props>(function MentionLinkWithQ
             return first(compact(queries.map((query) => query.data)));
         },
     });
-    if (!profile) return fallback;
+    const target =
+        resolved ?? (profile ? { id: profile.profileId, handle: profile.handle, href: getProfileUrl(profile) } : null);
+    if (!target) return fallback;
     return (
-        <ProfileTippy
-            identity={{
-                source,
-                id: profile.profileId,
-            }}
-        >
+        <ProfileTippy identity={{ source, id: target.id }}>
             <MentionLink
-                handle={profile.handle}
-                href={getProfileUrl(profile)}
+                handle={target.handle}
+                displayHandle={target.displayHandle}
+                href={target.href}
                 className="inline-block"
                 LinkComponent={Link}
             />
