@@ -6370,6 +6370,9 @@ msgstr "Bytecode"
 msgid "Inhibitor Handicap"
 msgstr "Hándicap de inhibidores"
 
+msgid "Failed to load skills."
+msgstr "No se pudieron cargar las habilidades."
+
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "Lo sentimos, el código que ingresaste no es válido"
 
@@ -7162,6 +7165,9 @@ msgstr "No se pudo conectar con {name}"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "Esta cartera ha sido marcada como comprometida. Por favor, no confíes ni interactúes con ella. Evita realizar cualquier transacción o compartir información sensible. ¡Mantente a salvo!"
+
+msgid "Failed to load this skill."
+msgstr "No se pudo cargar esta habilidad."
 
 msgid "Sold"
 msgstr "Vendido"

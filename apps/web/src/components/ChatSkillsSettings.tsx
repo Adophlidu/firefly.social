@@ -278,12 +278,16 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
                         <LoadingIcon size="md" />
                     </div>
                 ) : skills.error ? (
-                    <div className="flex flex-col items-center gap-3 py-10">
-                        <p className="text-sm text-danger">{skills.error.message}</p>
-                        <ActionButton size="sm" variant="secondary" onClick={() => void skills.refetch()}>
-                            <Trans>Retry</Trans>
-                        </ActionButton>
-                    </div>
+                    <NoResultsFallback
+                        size="md"
+                        message={<Trans>Failed to load skills.</Trans>}
+                        description={skills.error.message}
+                        action={
+                            <ActionButton size="sm" variant="secondary" onClick={() => void skills.refetch()}>
+                                <Trans>Retry</Trans>
+                            </ActionButton>
+                        }
+                    />
                 ) : !all.length ? (
                     <NoResultsFallback
                         size="md"

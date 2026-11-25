@@ -6333,6 +6333,9 @@ msgstr "바이트코드"
 msgid "Inhibitor Handicap"
 msgstr "억제기 핸디캡"
 
+msgid "Failed to load skills."
+msgstr "스킬을 불러오지 못했습니다."
+
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "죄송합니다. 입력한 인증 코드가 유효하지 않습니다"
 
@@ -7121,6 +7124,9 @@ msgstr "{name} 연결에 실패했습니다"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "이 지갑은 손상된 것으로 표시되었습니다. 신뢰하거나 상호작용하지 마세요. 거래나 민감한 정보 공유를 피하세요. 안전에 유의하세요!"
+
+msgid "Failed to load this skill."
+msgstr "이 스킬을 불러오지 못했습니다."
 
 msgid "Sold"
 msgstr "매도함"

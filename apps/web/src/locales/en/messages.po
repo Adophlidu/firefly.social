@@ -6369,6 +6369,9 @@ msgstr "Bytecode"
 msgid "Inhibitor Handicap"
 msgstr "Inhibitor Handicap"
 
+msgid "Failed to load skills."
+msgstr "Failed to load skills."
+
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "Sorry, the passcode you entered is invalid"
 
@@ -7161,6 +7164,9 @@ msgstr "Failed to connect on {name}"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
+
+msgid "Failed to load this skill."
+msgstr "Failed to load this skill."
 
 msgid "Sold"
 msgstr "Sold"
