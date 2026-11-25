@@ -29,7 +29,7 @@ const CountdownButton = memo(function CountdownButton() {
             variant="danger"
             disabled={count > 0}
             onClick={() => closeConfirmModal(true)}
-            className="overflow-hidden"
+            className="flex-none"
         >
             {count > 0 ? <Trans>{count}s</Trans> : <Trans>Confirm</Trans>}
         </ActionButton>
@@ -48,7 +48,7 @@ export function useDeleteFireflyAccount() {
             modalClass: 'max-w-[455px]',
             content: (
                 <>
-                    <div>
+                    <div className="min-h-0 overflow-y-auto">
                         <p className="mb-4">
                             <Trans>
                                 Deleting your account will permanently disconnect your linked social accounts and remove

@@ -3,9 +3,9 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { AddIcon } from '@dimensiondev/icons/AddIcon';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { UnlinkIcon } from '@dimensiondev/icons/UnlinkIcon';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -214,12 +214,9 @@ export function AccountCards() {
                 query={query}
                 onQueryChange={setQuery}
                 action={
-                    <IconButton
-                        icon={AddIcon}
-                        label={t`Add account`}
-                        className="text-main"
-                        onClick={() => openLoginModalWithGuard()}
-                    />
+                    <ActionButton size="sm" onClick={() => openLoginModalWithGuard()}>
+                        <Trans>Add account</Trans>
+                    </ActionButton>
                 }
                 filterLabel={t`Filter by platform`}
                 filterOptions={groups.map(({ key, items }) => ({
