@@ -654,9 +654,6 @@ msgstr "🙌 Acabo de votar “{choice}” en “{0}”"
 msgid "Ended"
 msgstr "Finalizado"
 
-msgid "When I ask for a weekly report."
-msgstr "Cuando pida un informe semanal."
-
 msgid "Profit/Loss"
 msgstr "Ganancias/Pérdidas"
 
@@ -999,9 +996,6 @@ msgstr "Uso de margen"
 msgid "Rewards"
 msgstr "Recompensas"
 
-msgid "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
-msgstr "Puedes pegar un SKILL.md completo. Su frontmatter description y argument-hint rellena los campos de aquí, y un encabezado # se convierte en el nombre visible de la skill."
-
 msgid "Get Tweet"
 msgstr "Obtener tweet"
 
@@ -1074,9 +1068,6 @@ msgstr "Ya estás en la lista de espera."
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth te dio 100 USDC"
-
-msgid "Taken from the instructions' frontmatter. Type here to override it."
-msgstr "Tomado del frontmatter de las instrucciones. Escribe aquí para reemplazarlo."
 
 msgid "{displayName} authorization declined."
 msgstr "Autorización de {displayName} rechazada."
@@ -4075,6 +4066,9 @@ msgstr "No se encontraron órdenes abiertas."
 msgid "Fiat-Backed Stablecoins"
 msgstr "Stablecoins respaldadas por fiat"
 
+msgid "You can paste a whole SKILL.md. Firefly AI decides when to use the skill from it, and a # heading becomes the skill's display name."
+msgstr "Puedes pegar un SKILL.md completo. Firefly AI decide a partir de él cuándo usar la habilidad, y un encabezado # se convierte en su nombre visible."
+
 msgid "No trades found in this wallet"
 msgstr "No se encontraron operaciones en esta cartera"
 
@@ -4134,9 +4128,6 @@ msgstr "No se pudo obtener la URL del mercado en vivo. Vuelva a intentarlo más 
 
 msgid "Image"
 msgstr "Imagen"
-
-msgid "Arguments (optional)"
-msgstr "Argumentos (opcional)"
 
 msgid "Failed to delete post."
 msgstr "No se pudo eliminar la publicación."
@@ -4539,9 +4530,6 @@ msgstr "Mostrar {hiddenCount} más"
 
 msgid "24h volume"
 msgstr "Volumen 24h"
-
-msgid "Shown after {command} as a hint, such as [token] [days]."
-msgstr "Se muestra después de {command} como pista, por ejemplo [token] [days]."
 
 msgid "Article collected successfully!"
 msgstr "¡Artículo recogido con éxito!"
@@ -5866,9 +5854,6 @@ msgstr "Aún no hay operaciones"
 msgid "Only people you mention"
 msgstr "Solo las personas que mencionas"
 
-msgid "When to use it"
-msgstr "Cuándo usarla"
-
 msgid "1M"
 msgstr "1M"
 
@@ -6351,9 +6336,6 @@ msgstr "Estás en largo en {coinName}. ¿Compartir esta operación?"
 
 msgid "Media error. Attempting recovery..."
 msgstr "Error de contenido multimedia. Intentando recuperar..."
-
-msgid "Firefly AI reads this to decide when the skill applies."
-msgstr "Firefly AI lee esto para decidir cuándo se aplica la habilidad."
 
 msgid "Very bullish"
 msgstr "Muy alcista"

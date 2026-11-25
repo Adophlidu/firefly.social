@@ -653,9 +653,6 @@ msgstr "🙌 Just voted “{choice}” on “{0}”"
 msgid "Ended"
 msgstr "Ended"
 
-msgid "When I ask for a weekly report."
-msgstr "When I ask for a weekly report."
-
 msgid "Profit/Loss"
 msgstr "Profit/Loss"
 
@@ -998,9 +995,6 @@ msgstr "Margin usage"
 msgid "Rewards"
 msgstr "Rewards"
 
-msgid "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
-msgstr "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
-
 msgid "Get Tweet"
 msgstr "Get Tweet"
 
@@ -1073,9 +1067,6 @@ msgstr "You are on the waitlist."
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth tipped you 100 USDC"
-
-msgid "Taken from the instructions' frontmatter. Type here to override it."
-msgstr "Taken from the instructions' frontmatter. Type here to override it."
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} authorization declined."
@@ -4074,6 +4065,9 @@ msgstr "No open orders found."
 msgid "Fiat-Backed Stablecoins"
 msgstr "Fiat-Backed Stablecoins"
 
+msgid "You can paste a whole SKILL.md. Firefly AI decides when to use the skill from it, and a # heading becomes the skill's display name."
+msgstr "You can paste a whole SKILL.md. Firefly AI decides when to use the skill from it, and a # heading becomes the skill's display name."
+
 msgid "No trades found in this wallet"
 msgstr "No trades found in this wallet"
 
@@ -4133,9 +4127,6 @@ msgstr "Failed to get live market URL. Please try again later."
 
 msgid "Image"
 msgstr "Image"
-
-msgid "Arguments (optional)"
-msgstr "Arguments (optional)"
 
 msgid "Failed to delete post."
 msgstr "Failed to delete post."
@@ -4538,9 +4529,6 @@ msgstr "Show {hiddenCount} more"
 
 msgid "24h volume"
 msgstr "24h volume"
-
-msgid "Shown after {command} as a hint, such as [token] [days]."
-msgstr "Shown after {command} as a hint, such as [token] [days]."
 
 msgid "Article collected successfully!"
 msgstr "Article collected successfully!"
@@ -5865,9 +5853,6 @@ msgstr "No trades yet"
 msgid "Only people you mention"
 msgstr "Only people you mention"
 
-msgid "When to use it"
-msgstr "When to use it"
-
 msgid "1M"
 msgstr "1M"
 
@@ -6350,9 +6335,6 @@ msgstr "You are long {coinName}. Share this trade?"
 
 msgid "Media error. Attempting recovery..."
 msgstr "Media error. Attempting recovery..."
-
-msgid "Firefly AI reads this to decide when the skill applies."
-msgstr "Firefly AI reads this to decide when the skill applies."
 
 msgid "Very bullish"
 msgstr "Very bullish"

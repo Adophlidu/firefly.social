@@ -17,7 +17,12 @@ import { memo, type ReactNode, useState } from 'react';
 
 import { ChatSkillDetail } from '#/components/ChatSkillDetail.js';
 import { ChatSkillsAgentInput } from '#/components/ChatSkillsAgentInput.js';
-import { isValidSkillName, skillFrontmatterDescription, skillInstallSource } from '#/helpers/chatSkills.js';
+import {
+    isValidSkillName,
+    skillDescriptionFromInstructions,
+    skillFrontmatterDescription,
+    skillInstallSource,
+} from '#/helpers/chatSkills.js';
 import { invalidateChatSkills, useChatSkills } from '#/hooks/useChatSkills.js';
 import { type ChatSkill, createChatSkill } from '#/providers/firefly/agent/ChatSkillsApi.js';
 
@@ -46,22 +51,14 @@ const SkillForm = memo(function SkillForm({
 }) {
     const { t } = useLingui();
     const [name, setName] = useState('');
-    const [description, setDescription] = useState('');
     const [instructions, setInstructions] = useState('');
-    const [argumentHint, setArgumentHint] = useState('');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
     const trimmedName = name.trim();
     const command = `/${trimmedName || t`name`}`;
     const nameInvalid = trimmedName.length > 0 && !isValidSkillName(trimmedName);
-    // A pasted SKILL.md may carry its own `description:`; the field then only overrides it.
-    const frontmatterDescription = skillFrontmatterDescription(instructions);
-    const canSave =
-        !busy &&
-        isValidSkillName(trimmedName) &&
-        (description.trim().length > 0 || frontmatterDescription !== null) &&
-        instructions.trim().length > 0;
+    const canSave = !busy && isValidSkillName(trimmedName) && instructions.trim().length > 0;
 
     const save = async () => {
         if (!canSave) return;
@@ -69,13 +66,13 @@ const SkillForm = memo(function SkillForm({
         setError(null);
 
         try {
-            const summary = description.trim();
-            const hint = argumentHint.trim();
+            const text = instructions.trim();
+            // The agent requires a description; a pasted SKILL.md's own one wins, else the opening paragraph.
+            const description = skillFrontmatterDescription(text) ? null : skillDescriptionFromInstructions(text);
             const created = await createChatSkill({
                 name: trimmedName,
-                instructions: instructions.trim(),
-                ...(summary ? { description: summary } : {}),
-                ...(hint ? { argumentHint: hint } : {}),
+                instructions: text,
+                ...(description ? { description } : {}),
             });
             await invalidateChatSkills();
             onCreated(created.name);
@@ -124,28 +121,11 @@ const SkillForm = memo(function SkillForm({
                     />
                 </Field>
                 <Field
-                    label={<Trans>When to use it</Trans>}
-                    hint={
-                        frontmatterDescription && !description.trim() ? (
-                            <Trans>Taken from the instructions' frontmatter. Type here to override it.</Trans>
-                        ) : (
-                            <Trans>Firefly AI reads this to decide when the skill applies.</Trans>
-                        )
-                    }
-                >
-                    <input
-                        value={description}
-                        placeholder={frontmatterDescription ?? t`When I ask for a weekly report.`}
-                        onChange={(event) => setDescription(event.target.value)}
-                        className={fieldClassName}
-                    />
-                </Field>
-                <Field
                     label={<Trans>Instructions</Trans>}
                     hint={
                         <Trans>
-                            You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the
-                            fields here, and a # heading becomes the skill's display name.
+                            You can paste a whole SKILL.md. Firefly AI decides when to use the skill from it, and a #
+                            heading becomes the skill's display name.
                         </Trans>
                     }
                 >
@@ -155,19 +135,6 @@ const SkillForm = memo(function SkillForm({
                         placeholder={t`What Firefly AI should do, step by step. Markdown works.`}
                         onChange={(event) => setInstructions(event.target.value)}
                         className={cn(fieldClassName, 'resize-y font-mono text-xs leading-5')}
-                    />
-                </Field>
-                <Field
-                    label={<Trans>Arguments (optional)</Trans>}
-                    hint={<Trans>Shown after {command} as a hint, such as [token] [days].</Trans>}
-                >
-                    <input
-                        value={argumentHint}
-                        maxLength={100}
-                        autoComplete="off"
-                        placeholder="[token] [days]"
-                        onChange={(event) => setArgumentHint(event.target.value)}
-                        className={fieldClassName}
                     />
                 </Field>
                 {error ? <p className="text-xs text-danger">{error}</p> : null}

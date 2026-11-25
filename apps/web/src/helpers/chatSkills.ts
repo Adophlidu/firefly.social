@@ -36,3 +36,23 @@ export function skillFrontmatterDescription(text: string): string | null {
         .trim();
     return value || null;
 }
+
+const MAX_DERIVED_DESCRIPTION_LENGTH = 200;
+
+/**
+ * A description taken from a skill's instructions, for when they carry no frontmatter one:
+ * the first paragraph that is not a heading (or the first heading), on one line and capped.
+ */
+export function skillDescriptionFromInstructions(text: string): string | null {
+    const body = text.trimStart().replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, '');
+    const blocks = body
+        .split(/\r?\n\s*\r?\n/)
+        .map((block) => block.replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+    const block = blocks.find((entry) => !entry.startsWith('#')) ?? blocks[0];
+    const value = block?.replace(/^#+\s*/, '').trim();
+    if (!value) return null;
+    return value.length > MAX_DERIVED_DESCRIPTION_LENGTH
+        ? `${value.slice(0, MAX_DERIVED_DESCRIPTION_LENGTH - 1).trimEnd()}…`
+        : value;
+}

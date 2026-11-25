@@ -649,9 +649,6 @@ msgstr "🙌 剛在「{0}」投了「{choice}」"
 msgid "Ended"
 msgstr "已結束"
 
-msgid "When I ask for a weekly report."
-msgstr "當我要週報時。"
-
 msgid "Profit/Loss"
 msgstr "盈虧"
 
@@ -992,9 +989,6 @@ msgstr "保證金使用率"
 msgid "Rewards"
 msgstr "獎勵"
 
-msgid "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
-msgstr "可以直接貼上整個 SKILL.md。其 frontmatter 中的 description 和 argument-hint 會填入這裡的欄位，# 標題會成為技能的顯示名稱。"
-
 msgid "Get Tweet"
 msgstr "取得推文"
 
@@ -1067,9 +1061,6 @@ msgstr "你已在候補名單中。"
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth 向您發送了 100 USDC 打賞"
-
-msgid "Taken from the instructions' frontmatter. Type here to override it."
-msgstr "取自指令的 frontmatter。在此輸入可覆寫。"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 授權已被拒絕。"
@@ -4054,6 +4045,9 @@ msgstr "未發現掛單"
 msgid "Fiat-Backed Stablecoins"
 msgstr "法幣抵押穩定幣"
 
+msgid "You can paste a whole SKILL.md. Firefly AI decides when to use the skill from it, and a # heading becomes the skill's display name."
+msgstr "可以直接貼上完整的 SKILL.md。Firefly AI 會據此判斷何時使用該技能，# 標題會成為技能的顯示名稱。"
+
 msgid "No trades found in this wallet"
 msgstr "此錢包中未發現交易記錄"
 
@@ -4113,9 +4107,6 @@ msgstr "無法取得即時市場連結。請稍後再試。"
 
 msgid "Image"
 msgstr "圖片"
-
-msgid "Arguments (optional)"
-msgstr "參數（選填）"
 
 msgid "Failed to delete post."
 msgstr "刪除貼文失敗。"
@@ -4514,9 +4505,6 @@ msgstr "再顯示 {hiddenCount} 個"
 
 msgid "24h volume"
 msgstr "24小時成交量"
-
-msgid "Shown after {command} as a hint, such as [token] [days]."
-msgstr "作為提示顯示在 {command} 之後，例如 [token] [days]。"
 
 msgid "Article collected successfully!"
 msgstr "文章鑄造收集成功！"
@@ -5834,9 +5822,6 @@ msgstr "暫無交易"
 msgid "Only people you mention"
 msgstr "僅您提及的人"
 
-msgid "When to use it"
-msgstr "何時使用"
-
 msgid "1M"
 msgstr "1月"
 
@@ -6314,9 +6299,6 @@ msgstr "你已做多 {coinName}。分享這筆交易？"
 
 msgid "Media error. Attempting recovery..."
 msgstr "媒體出錯，正在嘗試復原…"
-
-msgid "Firefly AI reads this to decide when the skill applies."
-msgstr "Firefly AI 會依據這段描述判斷何時使用該技能。"
 
 msgid "Very bullish"
 msgstr "強烈看多"

@@ -649,9 +649,6 @@ msgstr "🙌 「{0}」で「{choice}」に投票しました"
 msgid "Ended"
 msgstr "終了"
 
-msgid "When I ask for a weekly report."
-msgstr "週次レポートを頼んだとき。"
-
 msgid "Profit/Loss"
 msgstr "損益"
 
@@ -992,9 +989,6 @@ msgstr "証拠金使用率"
 msgid "Rewards"
 msgstr "報酬"
 
-msgid "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
-msgstr "SKILL.md をそのまま貼り付けられます。フロントマターの description と argument-hint がここの項目に入り、# 見出しがスキルの表示名になります。"
-
 msgid "Get Tweet"
 msgstr "ツイートを取得"
 
@@ -1067,9 +1061,6 @@ msgstr "すでにウェイトリストに登録されています。"
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth があなたに 100 USDC のチップを送りました"
-
-msgid "Taken from the instructions' frontmatter. Type here to override it."
-msgstr "指示のフロントマターから取得しました。ここに入力すると上書きされます。"
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} の認証が拒否されました。"
@@ -4054,6 +4045,9 @@ msgstr "未約定注文が見つかりません。"
 msgid "Fiat-Backed Stablecoins"
 msgstr "法定通貨担保型ステーブルコイン"
 
+msgid "You can paste a whole SKILL.md. Firefly AI decides when to use the skill from it, and a # heading becomes the skill's display name."
+msgstr "SKILL.md をそのまま貼り付けられます。Firefly AI はその内容からスキルを使うタイミングを判断し、# 見出しがスキルの表示名になります。"
+
 msgid "No trades found in this wallet"
 msgstr "このウォレットに取引は見つかりません"
 
@@ -4113,9 +4107,6 @@ msgstr "ライブマーケット URL の取得に失敗しました。後でも�
 
 msgid "Image"
 msgstr "画像"
-
-msgid "Arguments (optional)"
-msgstr "引数（任意）"
 
 msgid "Failed to delete post."
 msgstr "投稿の削除に失敗しました。"
@@ -4514,9 +4505,6 @@ msgstr "さらに{hiddenCount}件を表示"
 
 msgid "24h volume"
 msgstr "24時間出来高"
-
-msgid "Shown after {command} as a hint, such as [token] [days]."
-msgstr "{command} の後にヒントとして表示されます（例: [token] [days]）。"
 
 msgid "Article collected successfully!"
 msgstr "記事のコレクトに成功しました！"
@@ -5834,9 +5822,6 @@ msgstr "取引はまだありません"
 msgid "Only people you mention"
 msgstr "メンションした人のみ"
 
-msgid "When to use it"
-msgstr "使うタイミング"
-
 msgid "1M"
 msgstr "1ヶ月"
 
@@ -6314,9 +6299,6 @@ msgstr "{coinName} をロング中です。この取引を共有しますか？"
 
 msgid "Media error. Attempting recovery..."
 msgstr "メディアエラー。復旧を試みています..."
-
-msgid "Firefly AI reads this to decide when the skill applies."
-msgstr "Firefly AI はこの説明を読んで、スキルを使うタイミングを判断します。"
 
 msgid "Very bullish"
 msgstr "強い強気"

@@ -649,9 +649,6 @@ msgstr "🙌 방금 '{0}'에서 '{choice}'에 투표했습니다."
 msgid "Ended"
 msgstr "종료됨"
 
-msgid "When I ask for a weekly report."
-msgstr "주간 보고서를 요청할 때."
-
 msgid "Profit/Loss"
 msgstr "손익"
 
@@ -992,9 +989,6 @@ msgstr "증거금 사용률"
 msgid "Rewards"
 msgstr "보상"
 
-msgid "You can paste a whole SKILL.md. Its description and argument-hint frontmatter fill the fields here, and a # heading becomes the skill's display name."
-msgstr "SKILL.md 전체를 붙여 넣을 수 있습니다. 프런트매터의 description과 argument-hint가 이곳 항목을 채우고, # 제목은 스킬의 표시 이름이 됩니다."
-
 msgid "Get Tweet"
 msgstr "트윗 가져오기"
 
@@ -1067,9 +1061,6 @@ msgstr "이미 대기자 명단에 등록되어 있습니다."
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth가 회원님에게 100 USDC를 팁으로 보냈습니다"
-
-msgid "Taken from the instructions' frontmatter. Type here to override it."
-msgstr "지침의 프런트매터에서 가져왔습니다. 여기에 입력하면 덮어씁니다."
 
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 인증이 거부되었습니다."
@@ -4054,6 +4045,9 @@ msgstr "미체결 주문이 없습니다."
 msgid "Fiat-Backed Stablecoins"
 msgstr "법정화폐 담보 스테이블코인"
 
+msgid "You can paste a whole SKILL.md. Firefly AI decides when to use the skill from it, and a # heading becomes the skill's display name."
+msgstr "SKILL.md 전체를 붙여 넣을 수 있습니다. Firefly AI가 이를 바탕으로 스킬을 언제 사용할지 판단하며, # 제목은 스킬의 표시 이름이 됩니다."
+
 msgid "No trades found in this wallet"
 msgstr "이 지갑에서 거래를 찾을 수 없습니다"
 
@@ -4113,9 +4107,6 @@ msgstr "라이브 마켓 URL을 가져오지 못했습니다. 나중에 다시 �
 
 msgid "Image"
 msgstr "이미지"
-
-msgid "Arguments (optional)"
-msgstr "인수(선택)"
 
 msgid "Failed to delete post."
 msgstr "게시물 삭제에 실패했습니다."
@@ -4514,9 +4505,6 @@ msgstr "{hiddenCount}개 더 보기"
 
 msgid "24h volume"
 msgstr "24시간 거래량"
-
-msgid "Shown after {command} as a hint, such as [token] [days]."
-msgstr "{command} 뒤에 힌트로 표시됩니다(예: [token] [days])."
 
 msgid "Article collected successfully!"
 msgstr "아티클 수집에 성공했습니다!"
@@ -5834,9 +5822,6 @@ msgstr "아직 거래가 없어요"
 msgid "Only people you mention"
 msgstr "멘션한 사람만"
 
-msgid "When to use it"
-msgstr "사용 시점"
-
 msgid "1M"
 msgstr "1개월"
 
@@ -6314,9 +6299,6 @@ msgstr "{coinName} 롱 포지션을 열었습니다. 이 거래를 공유할까�
 
 msgid "Media error. Attempting recovery..."
 msgstr "미디어 오류. 복구를 시도하는 중..."
-
-msgid "Firefly AI reads this to decide when the skill applies."
-msgstr "Firefly AI는 이 설명을 읽고 스킬을 언제 쓸지 판단합니다."
 
 msgid "Very bullish"
 msgstr "강한 강세"
