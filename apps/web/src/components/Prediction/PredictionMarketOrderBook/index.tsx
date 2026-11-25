@@ -5,7 +5,6 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { type MarketMessage, MarketsWebSocketProvider } from '@dimensiondev/polymarket/MarketsWebSocketProvider';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { Trans } from '@lingui/react/macro';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 

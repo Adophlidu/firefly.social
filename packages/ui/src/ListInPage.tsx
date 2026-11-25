@@ -6,9 +6,9 @@ import type { ReactNode } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
 import type { Components, StateSnapshot, VirtuosoHandle } from 'react-virtuoso';
 
+import { LoadErrorFallback } from '#/LoadErrorFallback.js';
 import { Loading } from '#/Loading.js';
 import { NewItemsBar } from '#/NewItemsBar.js';
-import { LoadErrorFallback } from '#/LoadErrorFallback.js';
 import { NoResultsFallback, type NoResultsFallbackProps } from '#/NoResultsFallback.js';
 import { VirtualList, type VirtualListProps } from '#/VirtualList.js';
 import { VirtualListFooter } from '#/VirtualListFooter.js';

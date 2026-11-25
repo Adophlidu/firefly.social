@@ -4,7 +4,6 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { anySignal } from '@dimensiondev/utils/anySignal';
-import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
