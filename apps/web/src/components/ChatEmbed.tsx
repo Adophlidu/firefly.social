@@ -21,6 +21,7 @@ import { buildChatSettingsPath, type ChatSettingsSection } from '#/helpers/chatS
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { refreshAiQuota } from '#/hooks/useChatAccess.js';
 import { useChatFrameAiQuota } from '#/hooks/useChatFrameAiQuota.js';
+import { useChatHandoffCover } from '#/hooks/useChatHandoffCover.js';
 import { useChatSessionActions } from '#/hooks/useChatSessionActions.js';
 import { invalidateBookmarkedChatSessions, invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useChatFullscreenStore } from '#/store/useChatFullscreenStore.js';
@@ -191,6 +192,8 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
     const iframeSrcRef = useRef({ iframeKey, src: nextIframeSrc });
     if (iframeSrcRef.current.iframeKey !== iframeKey) iframeSrcRef.current = { iframeKey, src: nextIframeSrc };
     const iframeSrc = iframeSrcRef.current.src;
+    // The blank chat stays hidden until it has taken an "Ask Firefly AI" handoff.
+    const { isCovered: isHandoffCovered, release: releaseHandoffCover } = useChatHandoffCover(iframeKey);
     const isIframeLoaded = loadedIframeKey === iframeKey;
     const iframeKeyRef = useRef(iframeKey);
     iframeKeyRef.current = iframeKey;
@@ -351,11 +354,18 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                 // A blank chat is listening: hand over the entity an "Ask
                 // Firefly AI" entry picked, once.
                 const handoff = useChatHandoffStore.getState().take();
-                if (!handoff) return;
+                if (!handoff) {
+                    releaseHandoffCover();
+                    return;
+                }
                 iframeRef.current?.contentWindow?.postMessage(
                     { source: 'firefly-web', type: 'compose', ...handoff },
                     window.location.origin,
                 );
+                return;
+            }
+            if (event.data.type === 'compose-applied') {
+                releaseHandoffCover();
                 return;
             }
             if (event.data.type === 'open-artifacts') {
@@ -506,6 +516,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
         setMediaViewerEntries,
         postAiQuota,
         postAiQuotaInvalidate,
+        releaseHandoffCover,
     ]);
 
     // With cacheComponents, Next keeps a visited /chat alive (React Activity), so
@@ -593,7 +604,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                         key={iframeKey}
                         title="Firefly Chat"
                         src={iframeSrc}
-                        className="chat-embed-frame size-full border-0 bg-transparent"
+                        className={cn(
+                            'chat-embed-frame size-full border-0 bg-transparent',
+                            isHandoffCovered ? 'opacity-0' : undefined,
+                        )}
                         onLoad={() => {
                             setLoadedIframeKey(iframeKey);
                             // Share snapshots have no composer; skip the focus ping.
@@ -615,7 +629,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId, shareId, view }: C
                             );
                         }}
                     />
-                    {isIframeLoaded ? null : (
+                    {isIframeLoaded && !isHandoffCovered ? null : (
                         <div
                             role="status"
                             aria-busy

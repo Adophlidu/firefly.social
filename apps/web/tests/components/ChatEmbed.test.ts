@@ -127,6 +127,36 @@ describe('ChatEmbed loading state', () => {
         fireEvent.load(nextFrame);
         expect(screen.queryByRole('status')).toBeNull();
     });
+
+    test('keeps the blank chat hidden until the frame has applied an Ask Firefly AI handoff', () => {
+        useChatHandoffStore.getState().set({
+            tool: { name: '@firefly/social-post', payload: { id: '1' } },
+            prompt: 'Summarize this post',
+            autoSend: true,
+        });
+        const { frame } = renderEmbed();
+        vi.spyOn(frame.contentWindow as Window, 'postMessage').mockImplementation(() => undefined);
+        const post = (type: string) =>
+            act(() => {
+                window.dispatchEvent(
+                    new MessageEvent('message', {
+                        data: { source: 'firefly-chat', type },
+                        origin: window.location.origin,
+                        source: frame.contentWindow,
+                    }),
+                );
+            });
+
+        fireEvent.load(frame);
+        post('compose-ready');
+        expect(useChatHandoffStore.getState().handoff).toBeNull();
+        expect(screen.getByRole('status')).toBeTruthy();
+        expect(frame.className).toContain('opacity-0');
+
+        post('compose-applied');
+        expect(screen.queryByRole('status')).toBeNull();
+        expect(frame.className).not.toContain('opacity-0');
+    });
 });
 
 describe('ChatEmbed title menu', () => {

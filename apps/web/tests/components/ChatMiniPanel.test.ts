@@ -115,6 +115,21 @@ describe('ChatMiniPanel', () => {
         expect(useChatHandoffStore.getState().handoff).toBeNull();
     });
 
+    test('keeps the blank chat hidden until the frame has applied the handoff', () => {
+        useChatHandoffStore.getState().set({ tool, prompt: 'Summarize this post', autoSend: true });
+        render(panel());
+        spyOnFramePostMessage();
+
+        post({ type: 'painted' });
+        post({ type: 'compose-ready' });
+        expect(screen.getByRole('status')).toBeTruthy();
+        expect(frame().className).toContain('opacity-0');
+
+        post({ type: 'compose-applied' });
+        expect(screen.queryByRole('status')).toBeNull();
+        expect(frame().className).not.toContain('opacity-0');
+    });
+
     test('remounts the frame for a handoff that arrives after compose-ready', () => {
         render(panel());
         const first = frame();

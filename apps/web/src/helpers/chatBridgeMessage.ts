@@ -4,7 +4,7 @@
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
 // requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
 // requestHostCloseMediaViewer / requestHostOpenCredentials / requestHostOpenSettings /
-// requestHostAiQuota / requestHostComposeReady / requestHostSessionSwitchReady /
+// requestHostAiQuota / requestHostComposeReady / requestHostComposeApplied / requestHostSessionSwitchReady /
 // requestHostOpenArtifacts / requestHostOpenArtifactPicker / requestHostOpenChat / requestHostIncognito /
 // requestHostFullscreen / inbound fullscreen /
 // the layout's inline `painted` script / inbound focus-composer / inbound
@@ -33,6 +33,7 @@ export interface ChatBridgeMessage {
         | 'open-settings'
         | 'request-ai-quota'
         | 'compose-ready'
+        | 'compose-applied'
         | 'painted'
         | 'session-switch-ready'
         | 'streaming'

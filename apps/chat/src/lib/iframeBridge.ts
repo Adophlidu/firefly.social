@@ -435,6 +435,20 @@ export function requestHostComposeReady() {
     window.parent.postMessage({ source: 'firefly-chat', type: 'compose-ready' }, window.location.origin);
 }
 
+/**
+ * Tell the host the handoff from `compose` is on screen, so it can reveal the frame it kept
+ * hidden meanwhile (the blank chat would otherwise flash first). Waits two frames so the
+ * composed state has painted.
+ */
+export function requestHostComposeApplied() {
+    if (!isEmbedded()) return;
+    requestAnimationFrame(() =>
+        requestAnimationFrame(() =>
+            window.parent.postMessage({ source: 'firefly-chat', type: 'compose-applied' }, window.location.origin),
+        ),
+    );
+}
+
 export interface HostComposeMessage {
     source: 'firefly-web';
     type: 'compose';

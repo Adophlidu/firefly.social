@@ -66,6 +66,7 @@ import {
     isHostFocusComposerMessage,
     isHostResetChatMessage,
     requestHostCloseMediaViewer,
+    requestHostComposeApplied,
     requestHostComposeReady,
     requestHostLogin,
     requestHostNewChat,
@@ -541,12 +542,16 @@ export function ChatSession({
             if (artifact) {
                 hostComposeConsumedRef.current = true;
                 void attachArtifact(artifact);
+                requestHostComposeApplied();
                 return;
             }
             const card = toUserClientToolInvocation(data.tool);
-            if (!card) return;
-            hostComposeConsumedRef.current = true;
-            handleHostCompose(card, data.prompt?.trim() ?? '', data.autoSend === true);
+            // An unusable card leaves the blank chat, which the host can show now.
+            if (card) {
+                hostComposeConsumedRef.current = true;
+                handleHostCompose(card, data.prompt?.trim() ?? '', data.autoSend === true);
+            }
+            requestHostComposeApplied();
         },
         acceptsHostCompose,
     );

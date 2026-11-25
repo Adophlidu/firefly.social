@@ -8,6 +8,7 @@ import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { type MessageSource, parseMessageSources } from '@dimensiondev/ui/messageSources';
 import { MessageSourcesPanel } from '@dimensiondev/ui/MessageSourcesPanel';
+import { cn } from '@dimensiondev/utils/cn';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
@@ -20,6 +21,7 @@ import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { refreshAiQuota } from '#/hooks/useChatAccess.js';
 import { useChatFrameAiQuota } from '#/hooks/useChatFrameAiQuota.js';
+import { useChatHandoffCover } from '#/hooks/useChatHandoffCover.js';
 import { invalidateBookmarkedChatSessions, invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 
@@ -90,6 +92,8 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
     const iframeKeyRef = useRef(iframeKey);
     iframeKeyRef.current = iframeKey;
     const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null);
+    // The blank chat stays hidden until it has taken an "Ask Firefly AI" handoff.
+    const { isCovered: isHandoffCovered, release: releaseHandoffCover } = useChatHandoffCover(iframeKey);
     // The frame that already sent its one-time `compose-ready`; a later handoff needs a fresh one.
     const composeReadyIframeKeyRef = useRef<string | null>(null);
     // State for the title bar, mirrored into a ref for the once-subscribed listener.
@@ -187,13 +191,19 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                 case 'compose-ready': {
                     composeReadyIframeKeyRef.current = iframeKeyRef.current;
                     const handoff = useChatHandoffStore.getState().take();
-                    if (!handoff) return;
+                    if (!handoff) {
+                        releaseHandoffCover();
+                        return;
+                    }
                     iframeRef.current?.contentWindow?.postMessage(
                         { source: 'firefly-web', type: 'compose', ...handoff },
                         window.location.origin,
                     );
                     return;
                 }
+                case 'compose-applied':
+                    releaseHandoffCover();
+                    return;
                 case 'session':
                     if (!data.sessionId || data.sessionId === sessionIdRef.current) return;
                     sessionIdRef.current = data.sessionId;
@@ -252,7 +262,7 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
         };
         window.addEventListener('message', listener);
         return () => window.removeEventListener('message', listener);
-    }, [postAiQuota, postAiQuotaInvalidate]);
+    }, [postAiQuota, postAiQuotaInvalidate, releaseHandoffCover]);
 
     // Another "Ask Firefly AI" pick while the window is open or minimized. A frame still loading
     // takes it on its own `compose-ready`; one that already sent it would never hear about it.
@@ -325,7 +335,10 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                         title="Firefly Chat"
                         src={MINI_CHAT_IFRAME_SRC}
                         tabIndex={isVisible ? 0 : -1}
-                        className="chat-embed-frame size-full border-0 bg-transparent"
+                        className={cn(
+                            'chat-embed-frame size-full border-0 bg-transparent',
+                            isHandoffCovered ? 'opacity-0' : undefined,
+                        )}
                         onLoad={() => {
                             setLoadedIframeKey(iframeKey);
                             frameLoadedRef.current = true;
@@ -336,7 +349,7 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                             if (isVisibleRef.current) focusComposer();
                         }}
                     />
-                    {loadedIframeKey === iframeKey ? null : (
+                    {loadedIframeKey === iframeKey && !isHandoffCovered ? null : (
                         <div
                             role="status"
                             aria-busy
