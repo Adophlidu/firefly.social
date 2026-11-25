@@ -36,7 +36,7 @@ const TOP_COINS = 5;
 const RECENT_RESULTS = 20;
 
 /** Spot fills come through the same endpoint: pairs like `PURR/USDC`, `@107`, or a plain Buy/Sell. */
-function isPerpsFill({ coin, dir }: PerpsTraitFill) {
+export function isPerpsFill({ coin, dir }: PerpsTraitFill) {
     return dir !== 'Buy' && dir !== 'Sell' && !coin.startsWith('@') && !coin.includes('/');
 }
 
