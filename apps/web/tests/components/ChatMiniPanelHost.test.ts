@@ -205,6 +205,8 @@ describe('ChatMiniPanelHost', () => {
         test.each([
             ['on the full chat', () => (pathnameState.initial = '/chat')],
             ['on a locale-prefixed thread of the full chat', () => (pathnameState.initial = '/en/chat/abc')],
+            ['on a campaign event page', () => (pathnameState.initial = '/event/cs2')],
+            ['on a locale-prefixed campaign event page', () => (pathnameState.initial = '/zh-Hans/event/lol-worlds')],
             ['below the floating-window cutoff', () => (viewportState.current = false)],
             ['on a page that cannot host floating windows', () => (canHostState.current = false)],
             ['without AI access (or signed out, or chat disabled)', () => (accessState.current = false)],
@@ -218,6 +220,13 @@ describe('ChatMiniPanelHost', () => {
 
         test('is shown on routes that merely start with the same text', () => {
             pathnameState.initial = '/chatter';
+            renderHost();
+
+            expect(launcherButton()).not.toBeNull();
+        });
+
+        test('is shown on the events list', () => {
+            pathnameState.initial = '/events';
             renderHost();
 
             expect(launcherButton()).not.toBeNull();
@@ -299,6 +308,19 @@ describe('ChatMiniPanelHost', () => {
             expect(launcherButton()).not.toBeNull();
         });
 
+        test('on a campaign event page, whose fullscreen iframe the dock would cover', () => {
+            renderHost();
+            openWindow();
+
+            act(() => pathnameState.set('/event/cs2'));
+
+            expect(chatState()).toBe('closed');
+            expect(launcherButton()).toBeNull();
+
+            act(() => pathnameState.set('/home'));
+            expect(launcherButton()).not.toBeNull();
+        });
+
         test('when the account signs out or loses its AI access', () => {
             renderHost();
             openWindow();
@@ -366,6 +388,14 @@ describe('ChatMiniPanelHost', () => {
 
             canHostState.current = false;
             act(() => pathnameState.set('/signup'));
+
+            expect(pendingHandoff()).toBeNull();
+        });
+
+        test('is dropped on a campaign event page', () => {
+            openWithHandoff();
+
+            act(() => pathnameState.set('/event/cs2'));
 
             expect(pendingHandoff()).toBeNull();
         });

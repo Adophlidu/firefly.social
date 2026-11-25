@@ -78,6 +78,7 @@ describe('openChatMiniWindow without a handoff (the dock launcher)', () => {
         ['below the floating-window breakpoint', () => mockViewport(false)],
         ['while the iframe bridge is disabled', () => (envState.NEXT_PUBLIC_IFRAME_BRIDGE = STATUS.Disabled)],
         ['on the full chat', () => visit('/zh-Hans/chat/abc')],
+        ['on a campaign event page', () => visit('/event/cs2')],
         ['on a whiteboard route', () => visit('/signup')],
     ])('does nothing %s', (_label, arrange) => {
         arrange();
@@ -122,6 +123,8 @@ describe('openChatMiniWindow', () => {
         ['a frame route', '/frame/foo'],
         ['a whiteboard route', '/signup'],
         ['the full chat', '/chat'],
+        ['a campaign event page', '/event/cs2'],
+        ['a locale-prefixed campaign event page', '/zh-Hans/event/lol-worlds'],
         ['a thread on the full chat', '/chat/abc'],
         ['a locale-prefixed full chat', '/zh-Hans/chat'],
         ['a locale-prefixed thread on the full chat', '/zh-Hans/chat/abc'],
