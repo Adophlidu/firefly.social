@@ -8,7 +8,9 @@ import { memo, useRef } from 'react';
 import { BracketConnectors, type ConnectorEdge } from '#/components/Cs2/Bracket/BracketConnectors.js';
 import { TbdLogo, TeamLogo } from '#/components/Cs2/Bracket/TeamLogo.js';
 import { useOpenMatch } from '#/components/Cs2/Bracket/useOpenMatch.js';
+import { useScrollColumnIntoView } from '#/components/Cs2/Bracket/useScrollColumnIntoView.js';
 import { FireflyLink } from '#/components/Cs2/FireflyLink.js';
+import { resolvePlayoffFocusColumn } from '#/services/bracket/focus.js';
 import type { BracketMatch, BracketTeam, PlayoffRound } from '#/services/bracket/types.js';
 
 /** Stage 3 seeds per quarterfinal, top slot first. */
@@ -106,6 +108,8 @@ function PlayoffMatch({ node, match, placeholders, top, onOpen }: MatchProps) {
 export const PlayoffsView = memo(function PlayoffsView({ rounds }: { rounds: PlayoffRound[] }) {
     const t = useTranslations('cs2.bracket');
     const onOpen = useOpenMatch();
+    const focus = resolvePlayoffFocusColumn(rounds);
+    const scrollerRef = useScrollColumnIntoView(focus);
     const panelRef = useRef<HTMLDivElement>(null);
 
     const round = (key: PlayoffRound['key']) => rounds.find((item) => item.key === key)?.matches ?? [];
@@ -115,14 +119,17 @@ export const PlayoffsView = memo(function PlayoffsView({ rounds }: { rounds: Pla
     const headers = [t('quarterfinals'), t('semifinals'), t('grandFinal'), t('champions')];
 
     return (
-        <div className="cs2-scroll-x snap-x snap-mandatory scroll-pl-3 overflow-x-auto">
+        <div ref={scrollerRef} className="cs2-scroll-x snap-x snap-mandatory scroll-pl-3 overflow-x-auto">
             <div className="min-w-[1080px]">
                 <div className="mb-8 border-b border-[rgba(30,41,59,0.8)] pb-3">
                     <div className="grid grid-cols-4 gap-[30px] px-3">
-                        {headers.map((header) => (
+                        {headers.map((header, index) => (
                             <h3
                                 key={header}
-                                className="font-display text-cs2-text text-center text-base font-medium tracking-[0.1em] uppercase"
+                                className={cn(
+                                    'font-display text-center text-base font-medium tracking-[0.1em] uppercase',
+                                    index === focus ? 'text-cs2-red' : 'text-cs2-text',
+                                )}
                             >
                                 {header}
                             </h3>
@@ -131,7 +138,7 @@ export const PlayoffsView = memo(function PlayoffsView({ rounds }: { rounds: Pla
                 </div>
                 <div ref={panelRef} className="relative grid h-[326px] grid-cols-4 gap-[30px] bg-[#0e0e0f] px-3">
                     <BracketConnectors containerRef={panelRef} edges={EDGES} color="#e6101d" strokeWidth={1.5} />
-                    <div className="relative snap-start snap-always">
+                    <div data-focus-column={0} className="relative snap-start snap-always">
                         {round('quarterfinals').map((match, i) => (
                             <PlayoffMatch
                                 key={match.id}
@@ -146,7 +153,7 @@ export const PlayoffsView = memo(function PlayoffsView({ rounds }: { rounds: Pla
                             />
                         ))}
                     </div>
-                    <div className="relative snap-start snap-always">
+                    <div data-focus-column={1} className="relative snap-start snap-always">
                         {round('semifinals').map((match, i) => (
                             <PlayoffMatch
                                 key={match.id}
@@ -161,7 +168,7 @@ export const PlayoffsView = memo(function PlayoffsView({ rounds }: { rounds: Pla
                             />
                         ))}
                     </div>
-                    <div className="relative snap-start snap-always">
+                    <div data-focus-column={2} className="relative snap-start snap-always">
                         {finalMatch ? (
                             <PlayoffMatch
                                 node="final-0"
@@ -186,7 +193,7 @@ export const PlayoffsView = memo(function PlayoffsView({ rounds }: { rounds: Pla
                             />
                         ))}
                     </div>
-                    <div className="relative snap-start snap-always">
+                    <div data-focus-column={3} className="relative snap-start snap-always">
                         <div data-node="champion" className="absolute inset-x-0 top-[139px] flex h-[35px] gap-px">
                             <ShieldTile team={champion ?? null} className="w-[35px]" />
                             <span className="font-display flex flex-1 items-center bg-[#dcdbd7] px-2 text-base font-bold whitespace-nowrap text-[#111] uppercase">

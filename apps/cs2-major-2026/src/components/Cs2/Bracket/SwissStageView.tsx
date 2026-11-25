@@ -8,6 +8,8 @@ import { BracketConnectors, type ConnectorEdge } from '#/components/Cs2/Bracket/
 import { SwissMatchRow } from '#/components/Cs2/Bracket/SwissMatchRow.js';
 import { TeamLogo } from '#/components/Cs2/Bracket/TeamLogo.js';
 import { useOpenMatch } from '#/components/Cs2/Bracket/useOpenMatch.js';
+import { useScrollColumnIntoView } from '#/components/Cs2/Bracket/useScrollColumnIntoView.js';
+import { resolveSwissFocusColumn } from '#/services/bracket/focus.js';
 import type { SwissOutcome, SwissPool, SwissStage } from '#/services/bracket/types.js';
 
 /** Each open record feeds the record its winners and its losers move to. */
@@ -77,18 +79,29 @@ function OutcomeBlock({ outcome }: { outcome: SwissOutcome }) {
 export const SwissStageView = memo(function SwissStageView({ stage }: { stage: SwissStage }) {
     const t = useTranslations('cs2.bracket');
     const onOpen = useOpenMatch();
+    const focus = resolveSwissFocusColumn(stage.columns);
+    const scrollerRef = useScrollColumnIntoView(focus);
 
     const panelRef = useRef<HTMLDivElement>(null);
 
     return (
-        <div className="cs2-scroll-x snap-x snap-mandatory scroll-pl-3 overflow-x-auto">
+        <div ref={scrollerRef} className="cs2-scroll-x snap-x snap-mandatory scroll-pl-3 overflow-x-auto">
             {/* Columns grow to fit full team names; the panel scrolls sideways when they do not fit. */}
             <div className="w-max min-w-[max(1064px,100%)]">
                 <div ref={panelRef} className="relative grid grid-cols-[repeat(6,minmax(max-content,1fr))] gap-4 px-3">
                     <BracketConnectors containerRef={panelRef} edges={SWISS_EDGES} color="#4b5563" />
                     {stage.columns.map((column, index) => (
-                        <div key={index} className="relative flex snap-start snap-always flex-col">
-                            <h3 className="font-display text-cs2-text -mx-3 mb-8 border-b border-[rgba(30,41,59,0.8)] px-3 pb-3 text-center text-base font-medium tracking-[0.1em] uppercase">
+                        <div
+                            key={index}
+                            data-focus-column={index}
+                            className="relative flex snap-start snap-always flex-col"
+                        >
+                            <h3
+                                className={cn(
+                                    'font-display -mx-3 mb-8 border-b border-[rgba(30,41,59,0.8)] px-3 pb-3 text-center text-base font-medium tracking-[0.1em] uppercase',
+                                    index === focus ? 'text-cs2-red' : 'text-cs2-text',
+                                )}
+                            >
                                 {index < stage.columns.length - 1 ? t('round', { round: index + 1 }) : t('final')}
                             </h3>
                             <div className="flex flex-1 flex-col justify-center gap-4 py-2">

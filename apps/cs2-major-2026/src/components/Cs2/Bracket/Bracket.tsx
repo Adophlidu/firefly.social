@@ -13,11 +13,14 @@ import { BRACKET_STAGES, type BracketStageId, CS2_CATEGORY_PATH, resolveDefaultS
 import { openCs2Games } from '#/helpers/navigation.js';
 import { useBracket } from '#/hooks/useCampaign.js';
 import { captureRedirectClick } from '#/providers/telemetry/captureCs2Event.js';
+import { resolveFocusStage } from '#/services/bracket/focus.js';
 
 export const Bracket = memo(function Bracket() {
     const t = useTranslations('cs2.bracket');
-    const [stage, setStage] = useState<BracketStageId>(() => resolveDefaultStage());
+    // Null until the visitor picks a tab, so a refetch can follow the live round.
+    const [pickedStage, setPickedStage] = useState<BracketStageId | null>(null);
     const { data, isLoading } = useBracket();
+    const stage = pickedStage ?? (data?.live ? resolveFocusStage(data) : resolveDefaultStage());
 
     const handleViewGames = async () => {
         await captureRedirectClick();
@@ -45,7 +48,7 @@ export const Bracket = memo(function Bracket() {
                 ) : stage === 'playoffs' ? (
                     <PlayoffsView rounds={data.playoffs} />
                 ) : (
-                    <SwissStageView stage={data[stage]} />
+                    <SwissStageView key={stage} stage={data[stage]} />
                 )}
             </div>
 
@@ -59,7 +62,7 @@ export const Bracket = memo(function Bracket() {
                         type="button"
                         role="tab"
                         aria-selected={stage === id}
-                        onClick={() => setStage(id)}
+                        onClick={() => setPickedStage(id)}
                         className={cn(
                             'shrink-0 px-5 py-2 font-mono text-xs tracking-[0.05em] uppercase sm:px-10',
                             stage === id
