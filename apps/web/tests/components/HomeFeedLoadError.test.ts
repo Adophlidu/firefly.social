@@ -34,14 +34,14 @@ describe('HomeFeedLoadError', () => {
         const html = renderToStaticMarkup(createElement(HomeFeedLoadError));
 
         expect(html).toContain('Something went wrong. Please try again.');
-        expect(html).toContain('Refresh');
+        expect(html).toContain('Retry');
         expect(html).toContain('min-h-80');
     });
 
-    test('reloads the page from the refresh button', () => {
+    test('reloads the page from the Retry button', () => {
         render(createElement(HomeFeedLoadError));
 
-        fireEvent.click(screen.getByRole('button', { name: /refresh/i }));
+        fireEvent.click(screen.getByRole('button', { name: /retry/i }));
 
         expect(reload).toHaveBeenCalledOnce();
     });

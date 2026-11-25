@@ -41,7 +41,7 @@ import PredictionPage from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/pre
 function expectFeedLoadError(element: ReactNode) {
     const html = renderToStaticMarkup(element);
     expect(html).toContain('Something went wrong. Please try again.');
-    expect(html).toContain('Refresh');
+    expect(html).toContain('Retry');
 }
 
 describe('public Home feed page errors', () => {
