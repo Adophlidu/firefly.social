@@ -75,7 +75,7 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
     // If the url occurs in the content, it might be rendered as an embed card as well.
     const isInContent = !!post.metadata.content?.content?.includes(url);
     const isTwitterArticleUrl = TWITTER_ARTICLE_REGEX.test(url);
-    // Images already carry the post visually; skip the OG card.
+    // Images already carry the post visually; skip the OG and plain link cards.
     const hasImages = hasPostImageAttachments(post);
 
     // TwitterArticleBody already renders the article this tweet publishes.
@@ -86,7 +86,7 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
     }
 
     if (!data) {
-        if (isInContent) return <PureLink url={url} className="mt-2" />;
+        if (isInContent && !hasImages) return <PureLink url={url} className="mt-2" />;
         return null;
     }
 
