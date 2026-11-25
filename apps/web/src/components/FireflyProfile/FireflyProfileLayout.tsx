@@ -15,7 +15,10 @@ import { ProfileContextProvider } from '#/contexts/ProfileContext.js';
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
 import { getFireflyAccountWallets } from '#/helpers/getFireflyAccountWallets.js';
 import { getFireflyProfileUrl } from '#/helpers/getFireflyProfileUrl.js';
+import { useChatPageContext } from '#/hooks/useChatPageContext.js';
 import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
+
+const OWN_PROFILE_CONTEXT = { kind: 'ownProfile' } as const;
 
 export const FireflyProfileLayout = memo(function FireflyProfileLayout({
     account,
@@ -38,6 +41,10 @@ export const FireflyProfileLayout = memo(function FireflyProfileLayout({
         () => ({ uid, ...getFireflyAccountWallets(relatedProfile), isOwner: !!currentUid && currentUid === uid }),
         [uid, relatedProfile, currentUid],
     );
+
+    // The Firefly tab has no "Ask Firefly AI" entity of its own. The owner gets questions about their
+    // own account, which need no card. A visitor gets none: no card stands for a whole Firefly account.
+    useChatPageContext(contextValue.isOwner ? OWN_PROFILE_CONTEXT : null);
 
     return (
         <ProfileContextProvider

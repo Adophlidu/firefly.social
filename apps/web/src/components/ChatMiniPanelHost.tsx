@@ -6,7 +6,7 @@ import { FireflyAiIcon } from '@dimensiondev/icons/FireflyAiIcon';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { t } from '@lingui/core/macro';
 import { useSelectedLayoutSegments } from 'next/navigation.js';
-import { memo, useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { useAgent } from '#/components/AgentProvider.js';
 import { DockContainer, DockLauncher } from '#/components/DockLauncher.js';
@@ -17,6 +17,7 @@ import { canHostFloatingWindow, FLOATING_WINDOW_MEDIA_QUERY } from '#/helpers/ca
 import { canMountFireflyWallet } from '#/helpers/canMountFireflyWallet.js';
 import type { DockLauncherPlacement } from '#/helpers/resolveDockLayout.js';
 import { useChatLauncherAccess } from '#/hooks/useChatLauncherAccess.js';
+import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
 import { useDockPlacement } from '#/hooks/useDockLayout.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 import { useDockStore } from '#/store/useDockStore.js';
@@ -135,6 +136,16 @@ const ChatMiniPanelSlot = memo(function ChatMiniPanelSlot({
     useEffect(() => {
         if (!hasAccess) dismissChatCompanion();
     }, [hasAccess]);
+
+    // Another Firefly account with AI access: the frame was loaded for the previous one, and its
+    // thread and "my portfolio" answers would be theirs. Close it; reopening loads a fresh frame.
+    const uid = useCurrentFireflyAccountUID();
+    const uidRef = useRef(uid);
+    useEffect(() => {
+        const previous = uidRef.current;
+        uidRef.current = uid;
+        if (previous && uid && previous !== uid) dismissChatCompanion();
+    }, [uid]);
 
     if (!hasAccess) return null;
 

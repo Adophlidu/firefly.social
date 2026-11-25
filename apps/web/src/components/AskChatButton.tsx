@@ -13,20 +13,11 @@ import { memo, type ReactNode } from 'react';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { openChatMiniWindow } from '#/controllers/openChatMiniWindow.js';
+import { type AskChatKind, getAskChatPresets } from '#/helpers/getAskChatPresets.js';
 import { useHasChatAccess } from '#/hooks/useChatAccess.js';
+import { useChatPageContext } from '#/hooks/useChatPageContext.js';
 import { captureChatEntryClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
-
-type AskChatKind =
-    | 'post'
-    | 'profile'
-    | 'channel'
-    | 'token'
-    | 'wallet'
-    | 'predictionEvent'
-    | 'predictionTrader'
-    | 'article'
-    | 'perps';
 
 interface AskChatButtonProps {
     kind: AskChatKind;
@@ -36,6 +27,11 @@ interface AskChatButtonProps {
     buttonClassName?: string;
     /** Visible text next to the sparkle; icon-only when omitted. */
     label?: ReactNode;
+    /**
+     * The entity is the page's primary one (not a feed row or a quote): offer it as the docked
+     * Firefly AI window's starter prompts while the button is mounted.
+     */
+    pageContext?: boolean;
 }
 
 /**
@@ -51,37 +47,15 @@ export const AskChatButton = memo(function AskChatButton({
     className,
     buttonClassName,
     label,
+    pageContext = false,
 }: AskChatButtonProps) {
     const { t } = useLingui();
     const router = useRouter();
     const isChatEnabled = useHasChatAccess();
     const setHandoff = useChatHandoffStore.use.set();
+    useChatPageContext(pageContext ? { kind, getTool } : null);
 
     if (!isChatEnabled) return null;
-
-    const presets: Record<AskChatKind, string[]> = {
-        post: [t`Summarize this post`, t`Explain the context behind this post`, t`Assess the claims and risks`],
-        profile: [t`Who is this?`, t`What have they been focused on lately?`, t`Show their on-chain activity`],
-        channel: [
-            t`What is this channel about?`,
-            t`What are the recent hot topics here?`,
-            t`Who are the notable members?`,
-        ],
-        token: [t`What is this token?`, t`What is driving its price lately?`, t`What are the risks?`],
-        wallet: [t`Who owns this wallet?`, t`What has this wallet been doing on-chain lately?`, t`What does it hold?`],
-        predictionEvent: [t`Explain this market`, t`What could move the odds?`, t`What is the latest news on this?`],
-        predictionTrader: [
-            t`Who is this trader?`,
-            t`How have they been trading lately?`,
-            t`What are their open positions?`,
-        ],
-        article: [t`Summarize this article`, t`What are the key takeaways?`, t`Assess the claims and risks`],
-        perps: [
-            t`Give me an overview of this market`,
-            t`What do funding and open interest say?`,
-            t`Are traders leaning long or short?`,
-        ],
-    };
 
     const ask = (prompt: string | undefined, preset: string) => {
         const tool = getTool();
@@ -109,7 +83,7 @@ export const AskChatButton = memo(function AskChatButton({
             buttonClassName={cn('size-8 justify-center rounded-lg text-main', buttonClassName)}
         >
             <MenuGroup>
-                {presets[kind].map((prompt, index) => (
+                {getAskChatPresets(kind).map((prompt, index) => (
                     <MenuItem key={prompt}>
                         {({ close }) => (
                             <MenuButton

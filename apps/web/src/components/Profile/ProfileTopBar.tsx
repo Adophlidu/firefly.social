@@ -173,12 +173,14 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
                             {socialProfile && canAskChatAboutProfile(socialProfile) ? (
                                 <AskChatButton
                                     kind="profile"
+                                    pageContext
                                     getTool={() => profileToChatClientTool(socialProfile)}
                                     buttonClassName={DETAIL_HEADER_GHOST_ACTION_CLASS_NAME}
                                 />
                             ) : walletProfile && !isHackedWallet ? (
                                 <AskChatButton
                                     kind="wallet"
+                                    pageContext
                                     getTool={() => walletToChatClientTool(walletProfile.address)}
                                     buttonClassName={DETAIL_HEADER_GHOST_ACTION_CLASS_NAME}
                                 />

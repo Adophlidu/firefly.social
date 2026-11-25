@@ -63,6 +63,8 @@ export function ChannelInfoAction({
             {showAskChat ? (
                 <AskChatButton
                     kind="channel"
+                    // `showAskChat` is set only by the channel page header.
+                    pageContext
                     getTool={() => channelToChatClientTool(data || defaultChannel)}
                     buttonClassName={
                         ghost ? DETAIL_HEADER_GHOST_ACTION_CLASS_NAME : 'border border-lightLineSecond text-lightMain'

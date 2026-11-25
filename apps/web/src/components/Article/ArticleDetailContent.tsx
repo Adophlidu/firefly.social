@@ -57,6 +57,7 @@ export function ArticleDetailContent({ article, cover }: ArticleDetailContentPro
                     !isMuted ? (
                         <AskChatButton
                             kind="article"
+                            pageContext
                             getTool={() => articleToChatClientTool(article.id)}
                             buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
                         />

@@ -1858,6 +1858,9 @@ msgstr "完了"
 msgid "24h Vol"
 msgstr "24時間取引量"
 
+msgid "Show other suggestions"
+msgstr "他の提案を表示"
+
 msgid "Pin"
 msgstr "ピン留め"
 
@@ -2149,6 +2152,9 @@ msgstr "Aave の現在の TVL はいくらですか？どのチェーンに分�
 
 msgid "Perpetual futures DEXs ranked by open interest."
 msgstr "建玉（OI）順に並べたパーペチュアル先物 DEX。"
+
+msgid "More ideas"
+msgstr "その他のアイデア"
 
 msgid "Which traders have made the most on Polymarket this month?"
 msgstr "今月 Polymarket で最も稼いだトレーダーは誰？"

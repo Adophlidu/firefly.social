@@ -172,6 +172,8 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                     post.metadata.content?.content !== TweetUnavailableError.message ? (
                         <AskChatButton
                             kind="post"
+                            // `showAskChat` marks the detail page's main post only.
+                            pageContext
                             getTool={() => postToChatClientTool(post)}
                             buttonClassName="size-auto text-secondary"
                         />

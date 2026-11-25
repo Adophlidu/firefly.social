@@ -334,6 +334,9 @@ msgstr "Sell Tax: {0}%"
 msgid "Coins"
 msgstr "Coins"
 
+msgid "Review my recent trades"
+msgstr "Review my recent trades"
+
 msgid "No clubs found"
 msgstr "No clubs found"
 
@@ -2393,6 +2396,9 @@ msgstr "{0} pp"
 msgid "{completed} of {total} done"
 msgstr "{completed} of {total} done"
 
+msgid "Ask about this wallet"
+msgstr "Ask about this wallet"
+
 msgid "<0>{userName}</0> liked your <1>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</1>"
 msgstr "<0>{userName}</0> liked your <1>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</1>"
 
@@ -2945,6 +2951,9 @@ msgstr "You are short {coinName}. Share this trade?"
 
 msgid "Redeem a code to add more AI usage."
 msgstr "Redeem a code to add more AI usage."
+
+msgid "Ask about this post"
+msgstr "Ask about this post"
 
 msgid "Net assets"
 msgstr "Net assets"
@@ -5233,6 +5242,9 @@ msgstr "Group"
 msgid "Set {formattedAddress} as primary Solana wallet"
 msgstr "Set {formattedAddress} as primary Solana wallet"
 
+msgid "What changed in my assets this week?"
+msgstr "What changed in my assets this week?"
+
 #. placeholder {0}: post.stats.mirrors
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Brecast%7D+other+%7Brecasts%7D%7D&pluralize_on=0
 msgid "recast"
@@ -5817,6 +5829,9 @@ msgstr "Insufficient Balance"
 
 msgid "Empty"
 msgstr "Empty"
+
+msgid "Ask about {subject}"
+msgstr "Ask about {subject}"
 
 msgid "All"
 msgstr "All"
@@ -6862,6 +6877,9 @@ msgstr "Buy at {displayPrice}"
 msgid "OR"
 msgstr "OR"
 
+msgid "Analyze my portfolio"
+msgstr "Analyze my portfolio"
+
 msgid "The whitelist function is included. Some addresses may not be able to trade normally (honeypot risk)."
 msgstr "The whitelist function is included. Some addresses may not be able to trade normally (honeypot risk)."
 
@@ -6988,6 +7006,9 @@ msgstr "The password you entered is incorrect. Please try again."
 
 msgid "The self-destruct function is included. The project owner may have the ability to destroy the contract."
 msgstr "The self-destruct function is included. The project owner may have the ability to destroy the contract."
+
+msgid "Ask about this profile"
+msgstr "Ask about this profile"
 
 msgid "Total Sets"
 msgstr "Total Sets"
@@ -7263,6 +7284,9 @@ msgstr "Champion"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "We do not recommend ever sharing it with any app or person."
+
+msgid "Ask about this market"
+msgstr "Ask about this market"
 
 msgid "Assess the claims and risks"
 msgstr "Assess the claims and risks"
@@ -7702,6 +7726,9 @@ msgstr "Failed to follow /{0} on {sourceName}"
 msgid "Unblock"
 msgstr "Unblock"
 
+msgid "Ask about this article"
+msgstr "Ask about this article"
+
 msgid "Bad Request. Please check your request."
 msgstr "Bad Request. Please check your request."
 
@@ -7847,6 +7874,9 @@ msgstr "Suspected malicious address found."
 
 msgid "Recasted"
 msgstr "Recasted"
+
+msgid "Ask about this trader"
+msgstr "Ask about this trader"
 
 msgid "Holders can not sell all of the token."
 msgstr "Holders can not sell all of the token."
@@ -8118,6 +8148,9 @@ msgstr "Change Password"
 
 msgid "Good response"
 msgstr "Good response"
+
+msgid "Ask about this token"
+msgstr "Ask about this token"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "The contract owner has restrictions on trading cooldown."
@@ -8702,6 +8735,9 @@ msgstr "Message @{0}"
 msgid "Top 11-30"
 msgstr "Top 11-30"
 
+msgid "Ask about this channel"
+msgstr "Ask about this channel"
+
 msgid "Chain"
 msgstr "Chain"
 
@@ -8752,6 +8788,9 @@ msgstr "Signing in..."
 
 msgid "Failed to claim red packet"
 msgstr "Failed to claim red packet"
+
+msgid "Ask about your portfolio"
+msgstr "Ask about your portfolio"
 
 msgid "Failed to verify the code."
 msgstr "Failed to verify the code."

@@ -331,6 +331,9 @@ msgstr "売却税率: {0}%"
 msgid "Coins"
 msgstr "コイン"
 
+msgid "Review my recent trades"
+msgstr "最近の取引を振り返って"
+
 msgid "No clubs found"
 msgstr "クラブが見つかりません"
 
@@ -2383,6 +2386,9 @@ msgstr "{0} pt"
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 完了"
 
+msgid "Ask about this wallet"
+msgstr "このウォレットについて質問"
+
 msgid "<0>{userName}</0> liked your <1>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</1>"
 msgstr "<0>{userName}</0> があなたの<1>{itemType, select, article {記事} betActivity {ベット活動} daoActivity {DAOアクティビティ} other {コンテンツ}}</1>にいいねしました"
 
@@ -2933,6 +2939,9 @@ msgstr "{coinName} をショート中です。この取引を共有しますか�
 
 msgid "Redeem a code to add more AI usage."
 msgstr "コードを引き換えて AI の使用量を追加します。"
+
+msgid "Ask about this post"
+msgstr "この投稿について質問"
 
 msgid "Net assets"
 msgstr "純資産"
@@ -5206,6 +5215,9 @@ msgstr "グループ"
 msgid "Set {formattedAddress} as primary Solana wallet"
 msgstr "{formattedAddress} をプライマリ Solana ウォレットに設定"
 
+msgid "What changed in my assets this week?"
+msgstr "今週、私の資産はどう変わった？"
+
 #. placeholder {0}: post.stats.mirrors
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Brecast%7D+other+%7Brecasts%7D%7D&pluralize_on=0
 msgid "recast"
@@ -5786,6 +5798,9 @@ msgstr "残高不足"
 
 msgid "Empty"
 msgstr "空"
+
+msgid "Ask about {subject}"
+msgstr "{subject}について質問"
 
 msgid "All"
 msgstr "すべて"
@@ -6823,6 +6838,9 @@ msgstr "{displayPrice} で買い"
 msgid "OR"
 msgstr "または"
 
+msgid "Analyze my portfolio"
+msgstr "ポートフォリオを分析して"
+
 msgid "The whitelist function is included. Some addresses may not be able to trade normally (honeypot risk)."
 msgstr "ホワイトリスト機能が含まれています。一部のアドレスは正常に取引できない可能性があります（ハニーポットのリスク）。"
 
@@ -6948,6 +6966,9 @@ msgstr "入力したパスワードが正しくありません。もう一度お
 
 msgid "The self-destruct function is included. The project owner may have the ability to destroy the contract."
 msgstr "自己破壊機能が含まれています。プロジェクトオーナーがコントラクトを破壊できる可能性があります。"
+
+msgid "Ask about this profile"
+msgstr "このプロフィールについて質問"
 
 msgid "Total Sets"
 msgstr "合計セット"
@@ -7223,6 +7244,9 @@ msgstr "優勝"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "いかなるアプリや人とも共有しないことをお勧めします。"
+
+msgid "Ask about this market"
+msgstr "このマーケットについて質問"
 
 msgid "Assess the claims and risks"
 msgstr "主張とリスクを評価して"
@@ -7660,6 +7684,9 @@ msgstr "{sourceName} で /{0} のフォローに失敗しました"
 msgid "Unblock"
 msgstr "ブロック解除"
 
+msgid "Ask about this article"
+msgstr "この記事について質問"
+
 msgid "Bad Request. Please check your request."
 msgstr "不正なリクエストです。リクエストを確認してください。"
 
@@ -7805,6 +7832,9 @@ msgstr "疑わしい悪意のあるアドレスが検出されました。"
 
 msgid "Recasted"
 msgstr "リキャストしました"
+
+msgid "Ask about this trader"
+msgstr "このトレーダーについて質問"
 
 msgid "Holders can not sell all of the token."
 msgstr "ホルダーは全てのトークンを売却できません。"
@@ -8076,6 +8106,9 @@ msgstr "パスワードを変更"
 
 msgid "Good response"
 msgstr "良い回答"
+
+msgid "Ask about this token"
+msgstr "このトークンについて質問"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "コントラクトオーナーは取引クールダウンに制限を設けています。"
@@ -8657,6 +8690,9 @@ msgstr "@{0} にメッセージ"
 msgid "Top 11-30"
 msgstr "11〜30 位"
 
+msgid "Ask about this channel"
+msgstr "このチャンネルについて質問"
+
 msgid "Chain"
 msgstr "チェーン"
 
@@ -8707,6 +8743,9 @@ msgstr "サインイン中..."
 
 msgid "Failed to claim red packet"
 msgstr "レッドパケットの受け取りに失敗しました"
+
+msgid "Ask about your portfolio"
+msgstr "あなたのポートフォリオについて質問"
 
 msgid "Failed to verify the code."
 msgstr "コードを確認できませんでした。"

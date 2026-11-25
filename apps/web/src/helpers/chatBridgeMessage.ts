@@ -9,7 +9,8 @@
 // requestHostFullscreen / inbound fullscreen /
 // the layout's inline `painted` script / inbound focus-composer / inbound
 // session-archived / inbound session-renamed / inbound compose / inbound attach-artifact / inbound open-session
-// / outbound reset-chat / outbound ai-quota). Not part of
+// / outbound reset-chat / outbound ai-quota / request-page-context + page-prompt-selected and outbound
+// page-context, the docked window's starter prompts). Not part of
 // @dimensiondev/iframe-bridge: that package's request/response RPC is shared
 // by every iframe host, including the wallet, which has no stake in this —
 // these are fire-and-forget signals specific to the chat wrappers (the full
@@ -32,6 +33,8 @@ export interface ChatBridgeMessage {
         | 'open-credentials'
         | 'open-settings'
         | 'request-ai-quota'
+        | 'request-page-context'
+        | 'page-prompt-selected'
         | 'compose-ready'
         | 'compose-applied'
         | 'painted'
@@ -64,6 +67,8 @@ export interface ChatBridgeMessage {
     section?: unknown;
     /** request-ai-quota: `true` soft-refetch; `'force'` bypasses the client TTL. */
     refresh?: boolean | 'force';
+    /** page-prompt-selected: which starter prompt was picked; validated, never trusted as a number. */
+    index?: unknown;
     /** open-chat: a library file to attach to the new chat's composer; validated by the iframe. */
     artifact?: unknown;
 }

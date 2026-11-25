@@ -474,6 +474,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             action={
                                 <AskChatButton
                                     kind="perps"
+                                    pageContext
                                     getTool={() => perpsToChatClientTool(toRawPerpsMarketName(selectedCoin))}
                                     className={styles.marketAskAi}
                                     buttonClassName={cn(styles.marketAskAiButton, 'text-main')}

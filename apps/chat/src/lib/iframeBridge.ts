@@ -5,6 +5,7 @@ import {
 } from '@dimensiondev/iframe-bridge';
 import type { ChatFilePreviewKind } from '@dimensiondev/ui/chatFilePreview';
 import type { MessageSource } from '@dimensiondev/ui/messageSources';
+import { type ClientToolInvocation, toUserClientToolInvocation } from '@dimensiondev/ui/userClientTools';
 
 import type { ArtifactAttachmentRef } from '#/lib/artifactHandoff.js';
 
@@ -470,6 +471,77 @@ export function isHostComposeMessage(data: unknown): data is HostComposeMessage 
         (message.prompt === undefined || typeof message.prompt === 'string') &&
         (message.autoSend === undefined || typeof message.autoSend === 'boolean')
     );
+}
+
+/**
+ * Ask the host which entity (post, profile, token, perps market, ...) its page
+ * shows, so the blank chat's starter prompts can lead with questions about it.
+ * Sent once the blank chat is listening, like `requestHostComposeReady`. Only
+ * the host's mini window answers; no reply leaves the generic prompts alone.
+ */
+export function requestHostPageContext() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'request-page-context' }, window.location.origin);
+}
+
+/** Tell the host a page question was picked (its index in `prompts`), for telemetry. Fire-and-forget. */
+export function requestHostPagePromptSelected(index: number) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'page-prompt-selected', index }, window.location.origin);
+}
+
+/** At most this many page questions lead the starter prompts. */
+const HOST_PAGE_PROMPTS_MAX = 6;
+
+/** The entity on the host page, validated: every string is already localized by the host. */
+export interface HostPageContext {
+    kind: string;
+    /** Heads the page's questions, e.g. "Ask about BTC" or "Ask about this post". */
+    heading: string;
+    /** The entity card a picked question is sent with; `null` when the questions stand on their own. */
+    card: ClientToolInvocation | null;
+    prompts: string[];
+}
+
+interface HostPageContextMessage {
+    source: 'firefly-web';
+    type: 'page-context';
+    /** Parse with `parseHostPageContext`; `null` means the page has no entity. */
+    context?: unknown;
+}
+
+/**
+ * Host → iframe: the entity on the host page, as the reply to
+ * `request-page-context` and again whenever the host navigates.
+ */
+export function isHostPageContextMessage(data: unknown): data is HostPageContextMessage {
+    if (typeof data !== 'object' || data === null) return false;
+    const message = data as { source?: unknown; type?: unknown };
+    return message.source === 'firefly-web' && message.type === 'page-context';
+}
+
+function nonEmptyString(value: unknown): string | null {
+    return typeof value === 'string' && value.trim() ? value.trim() : null;
+}
+
+/**
+ * Validates the untrusted `context` of a `page-context` message. A context
+ * with an unusable card or no question is treated as no context at all.
+ */
+export function parseHostPageContext(context: unknown): HostPageContext | null {
+    if (typeof context !== 'object' || context === null) return null;
+    const record = context as Record<string, unknown>;
+    const kind = nonEmptyString(record.kind);
+    const heading = nonEmptyString(record.heading);
+    if (!kind || !heading) return null;
+    // A card is optional, but one that is sent has to be usable.
+    const card = record.tool === undefined ? null : toUserClientToolInvocation(record.tool);
+    if ((record.tool !== undefined && !card) || !Array.isArray(record.prompts)) return null;
+    const prompts = [
+        ...new Set(record.prompts.map(nonEmptyString).filter((prompt): prompt is string => prompt !== null)),
+    ].slice(0, HOST_PAGE_PROMPTS_MAX);
+    if (!prompts.length) return null;
+    return { kind, heading, card, prompts };
 }
 
 /** Host → iframe: attach a library file to the open thread's composer, validated with `parseArtifactAttachmentRef`. */

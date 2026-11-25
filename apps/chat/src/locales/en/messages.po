@@ -1873,6 +1873,9 @@ msgstr "Completed"
 msgid "24h Vol"
 msgstr "24h Vol"
 
+msgid "Show other suggestions"
+msgstr "Show other suggestions"
+
 msgid "Pin"
 msgstr "Pin"
 
@@ -2165,6 +2168,9 @@ msgstr "What is Aave's TVL right now, and which chains is it spread across?"
 
 msgid "Perpetual futures DEXs ranked by open interest."
 msgstr "Perpetual futures DEXs ranked by open interest."
+
+msgid "More ideas"
+msgstr "More ideas"
 
 msgid "Which traders have made the most on Polymarket this month?"
 msgstr "Which traders have made the most on Polymarket this month?"

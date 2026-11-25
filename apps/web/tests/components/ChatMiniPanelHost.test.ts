@@ -16,12 +16,13 @@ interface PanelProps {
 
 // The host is memoized and takes no props, so every ambient input below is state-backed and the
 // setters let a test change one and let the host react (as in DirectMessagePanelHost.test.ts).
-const { accessState, canHostState, chunkState, panelProps, pathnameState, viewportState, walletPresenceSpy } =
+const { accessState, canHostState, chunkState, panelProps, pathnameState, uidState, viewportState, walletPresenceSpy } =
     vi.hoisted(() => ({
         panelProps: { current: undefined as PanelProps | undefined },
         pathnameState: { set: (_value: string) => {}, initial: '/post/farcaster/0x1' },
         viewportState: { set: (_value: boolean) => {}, current: true },
         accessState: { current: true, set: (_value: boolean) => {} },
+        uidState: { set: (_value: string) => {} },
         canHostState: { current: true },
         chunkState: { loaded: false },
         walletPresenceSpy: vi.fn(),
@@ -80,6 +81,16 @@ vi.mock('#/hooks/useChatLauncherAccess.js', async () => {
                 accessState.current = next;
                 setValue(next);
             };
+            return value;
+        },
+    };
+});
+vi.mock('#/hooks/useCurrentFireflyAccountUID.js', async () => {
+    const { useState } = await import('react');
+    return {
+        useCurrentFireflyAccountUID: () => {
+            const [value, setValue] = useState('uid-1');
+            uidState.set = setValue;
             return value;
         },
     };
@@ -297,6 +308,17 @@ describe('ChatMiniPanelHost', () => {
             expect(chatState()).toBe('closed');
             expect(isPanelMounted()).toBe(false);
             expect(launcherButton()).toBeNull();
+        });
+
+        test('when the user switches to another Firefly account', () => {
+            renderHost();
+            openWindow();
+
+            act(() => uidState.set('uid-2'));
+
+            expect(chatState()).toBe('closed');
+            expect(isPanelMounted()).toBe(false);
+            expect(launcherButton()).not.toBeNull();
         });
 
         test('when the host unmounts', () => {

@@ -10,10 +10,14 @@ import {
     isHostFocusComposerMessage,
     isHostFullscreenMessage,
     isHostOpenSessionMessage,
+    isHostPageContextMessage,
     isHostResetChatMessage,
     isHostSessionArchivedMessage,
     isHostSessionRenamedMessage,
+    parseHostPageContext,
     requestHostEnqueueMessage,
+    requestHostPageContext,
+    requestHostPagePromptSelected,
 } from '#/lib/iframeBridge.js';
 
 const { request } = vi.hoisted(() => ({ request: vi.fn() }));
@@ -215,5 +219,122 @@ describe('isHostAiQuotaInvalidateMessage', () => {
         expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-web', type: 'ai-quota-invalidate' })).toBe(true);
         expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-chat', type: 'ai-quota-invalidate' })).toBe(false);
         expect(isHostAiQuotaInvalidateMessage({ source: 'firefly-web', type: 'ai-quota' })).toBe(false);
+    });
+});
+
+const PROFILE_TOOL = {
+    name: '@firefly/social-profile',
+    payload: { source: 'farcaster', id: '3', displayName: 'Dan', handle: 'dwr' },
+};
+
+const PAGE_CONTEXT = {
+    kind: 'profile',
+    heading: 'Ask about this profile',
+    tool: PROFILE_TOOL,
+    prompts: ['Who is this?', 'What do they post about?', 'Are they active?'],
+};
+
+describe('isHostPageContextMessage', () => {
+    it('accepts only the host page-context message', () => {
+        expect(isHostPageContextMessage({ source: 'firefly-web', type: 'page-context', context: null })).toBe(true);
+        expect(isHostPageContextMessage({ source: 'firefly-chat', type: 'page-context' })).toBe(false);
+        expect(isHostPageContextMessage({ source: 'firefly-web', type: 'compose' })).toBe(false);
+        expect(isHostPageContextMessage('page-context')).toBe(false);
+        expect(isHostPageContextMessage(null)).toBe(false);
+    });
+});
+
+describe('parseHostPageContext', () => {
+    it('keeps a well-formed context with its validated card', () => {
+        const context = parseHostPageContext(PAGE_CONTEXT);
+        expect(context).toMatchObject({
+            kind: 'profile',
+            heading: 'Ask about this profile',
+            prompts: PAGE_CONTEXT.prompts,
+        });
+        expect(context?.card?.name).toBe('@firefly/social-profile');
+    });
+
+    it('keeps a context that needs no card', () => {
+        const { tool: _tool, ...withoutCard } = PAGE_CONTEXT;
+        expect(parseHostPageContext(withoutCard)).toMatchObject({ kind: 'profile', card: null });
+    });
+
+    it('treats a missing context as none', () => {
+        expect(parseHostPageContext(null)).toBeNull();
+        expect(parseHostPageContext(undefined)).toBeNull();
+        expect(parseHostPageContext('profile')).toBeNull();
+    });
+
+    it('rejects a context with an unusable card', () => {
+        expect(parseHostPageContext({ ...PAGE_CONTEXT, tool: null })).toBeNull();
+        expect(parseHostPageContext({ ...PAGE_CONTEXT, tool: { name: '@firefly/unknown', payload: {} } })).toBeNull();
+        expect(parseHostPageContext({ ...PAGE_CONTEXT, tool: { name: PROFILE_TOOL.name, payload: [] } })).toBeNull();
+    });
+
+    it('rejects malformed text fields', () => {
+        expect(parseHostPageContext({ ...PAGE_CONTEXT, kind: '' })).toBeNull();
+        expect(parseHostPageContext({ ...PAGE_CONTEXT, heading: '  ' })).toBeNull();
+        expect(parseHostPageContext({ ...PAGE_CONTEXT, heading: 1 })).toBeNull();
+    });
+
+    it('drops unusable prompts, trims, and caps the list', () => {
+        expect(parseHostPageContext({ ...PAGE_CONTEXT, prompts: [' A ', '', 2, null, '   ', 'B'] })?.prompts).toEqual([
+            'A',
+            'B',
+        ]);
+        expect(
+            parseHostPageContext({ ...PAGE_CONTEXT, prompts: Array.from({ length: 10 }, (_, index) => `Q${index}`) })
+                ?.prompts,
+        ).toHaveLength(6);
+    });
+
+    it('treats a context without a usable prompt as none', () => {
+        expect(parseHostPageContext({ ...PAGE_CONTEXT, prompts: ['A', ' A', 'B'] })?.prompts).toEqual(['A', 'B']);
+        expect(parseHostPageContext({ ...PAGE_CONTEXT, prompts: [] })).toBeNull();
+        expect(parseHostPageContext({ ...PAGE_CONTEXT, prompts: ['', 3] })).toBeNull();
+        expect(parseHostPageContext({ ...PAGE_CONTEXT, prompts: 'Who is this?' })).toBeNull();
+    });
+});
+
+describe('page context requests', () => {
+    function stubEmbeddedWindow() {
+        const postMessage = vi.fn();
+        const self = {};
+        vi.stubGlobal('window', {
+            self,
+            top: {},
+            parent: { postMessage },
+            location: { origin: 'https://firefly.social' },
+        });
+        return postMessage;
+    }
+
+    it('asks the host for its page context and reports a picked question', () => {
+        const postMessage = stubEmbeddedWindow();
+
+        requestHostPageContext();
+        requestHostPagePromptSelected(2);
+
+        expect(postMessage).toHaveBeenNthCalledWith(
+            1,
+            { source: 'firefly-chat', type: 'request-page-context' },
+            'https://firefly.social',
+        );
+        expect(postMessage).toHaveBeenNthCalledWith(
+            2,
+            { source: 'firefly-chat', type: 'page-prompt-selected', index: 2 },
+            'https://firefly.social',
+        );
+    });
+
+    it('stays silent outside an iframe', () => {
+        const self = { parent: { postMessage: vi.fn() } };
+        vi.stubGlobal('window', { self, top: self, parent: self.parent });
+
+        requestHostPageContext();
+        requestHostPagePromptSelected(0);
+
+        expect(self.parent.postMessage).not.toHaveBeenCalled();
     });
 });

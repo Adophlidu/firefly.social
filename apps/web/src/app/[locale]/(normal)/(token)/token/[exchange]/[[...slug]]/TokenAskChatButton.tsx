@@ -10,6 +10,7 @@ export const TokenAskChatButton = memo(function TokenAskChatButton(props: ChatTo
     return (
         <AskChatButton
             kind="token"
+            pageContext
             getTool={() => tokenToChatClientTool(props)}
             buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
         />

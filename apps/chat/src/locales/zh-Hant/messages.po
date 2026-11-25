@@ -1858,6 +1858,9 @@ msgstr "已完成"
 msgid "24h Vol"
 msgstr "24 小時交易量"
 
+msgid "Show other suggestions"
+msgstr "換一批"
+
 msgid "Pin"
 msgstr "置頂"
 
@@ -2149,6 +2152,9 @@ msgstr "Aave 現在的 TVL 是多少？分布在哪些鏈上？"
 
 msgid "Perpetual futures DEXs ranked by open interest."
 msgstr "依持倉量（OI）排序的永續合約 DEX。"
+
+msgid "More ideas"
+msgstr "更多靈感"
 
 msgid "Which traders have made the most on Polymarket this month?"
 msgstr "Polymarket 這個月賺最多的交易員是誰？"

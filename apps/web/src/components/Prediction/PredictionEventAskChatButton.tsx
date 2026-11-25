@@ -21,6 +21,7 @@ export const PredictionEventAskChatButton = memo(function PredictionEventAskChat
     return (
         <AskChatButton
             kind="predictionEvent"
+            pageContext
             getTool={() => predictionEventToChatClientTool(platform, eventId, isMulti)}
             buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
         />

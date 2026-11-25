@@ -15,15 +15,19 @@ import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { DockPanel } from '#/components/DockPanel.js';
+import { buildChatPageContextMessage, toChatPagePromptIndex } from '#/helpers/buildChatPageContextMessage.js';
 import { isChatBridgeMessage, toChatSettingsOpenSection } from '#/helpers/chatBridgeMessage.js';
 import { buildChatSettingsPath } from '#/helpers/chatSettingsSection.js';
+import { getAskChatPresets } from '#/helpers/getAskChatPresets.js';
 import type { DockLauncherPlacement, DockPlacement } from '#/helpers/resolveDockLayout.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { refreshAiQuota } from '#/hooks/useChatAccess.js';
 import { useChatFrameAiQuota } from '#/hooks/useChatFrameAiQuota.js';
 import { useChatHandoffCover } from '#/hooks/useChatHandoffCover.js';
 import { invalidateBookmarkedChatSessions, invalidateChatSessions } from '#/hooks/useChatSessions.js';
+import { captureChatEntryClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
+import { useChatPageContextStore } from '#/store/useChatPageContextStore.js';
 
 /** The chat app's compact mode: no history, settings, artifacts, share, incognito or fullscreen. */
 const MINI_CHAT_IFRAME_SRC = '/chat-iframe?embedded=1&mini=1';
@@ -77,6 +81,9 @@ interface ChatMiniPanelProps {
  * `ChatEmbed` does. Minimizing, or being turned into a launcher or hidden by the dock layout,
  * keeps the frame mounted, so a reply keeps streaming: the launcher shows a spinner meanwhile, then
  * a red dot until the window is shown again.
+ * The blank chat leads its starter prompts with the page's entity: the frame asks for it with
+ * `request-page-context`, and the window pushes it again whenever the page changes it
+ * (`useChatPageContextStore`).
  * There is no Close button: the dock's Firefly AI launcher is always there to come back to, and
  * only the host tears the window down (see `ChatMiniPanelHost`), which unmounts the frame.
  */
@@ -148,6 +155,13 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
     isVisibleRef.current = isVisible;
 
     const { postAiQuota, postAiQuotaInvalidate } = useChatFrameAiQuota(iframeRef);
+
+    const postPageContext = () => {
+        const context = useChatPageContextStore.getState().context;
+        iframeRef.current?.contentWindow?.postMessage(buildChatPageContextMessage(context), window.location.origin);
+    };
+    const postPageContextRef = useRef(postPageContext);
+    postPageContextRef.current = postPageContext;
 
     const focusComposer = () => {
         const frame = iframeRef.current;
@@ -273,6 +287,26 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                     else if (data.refresh === true) refreshAiQuota();
                     postAiQuota();
                     return;
+                case 'request-page-context':
+                    postPageContextRef.current();
+                    return;
+                case 'page-prompt-selected': {
+                    const index = toChatPagePromptIndex(data.index);
+                    const context = useChatPageContextStore.getState().context;
+                    if (index === null || !context) return;
+                    if (index >= getAskChatPresets(context.kind).length) return;
+                    // The kind tells a Firefly profile's wallet card from a wallet page's, and names
+                    // the user's own profile, which sends no card.
+                    let toolName: string;
+                    try {
+                        toolName = context.getTool?.().name ?? 'none';
+                    } catch {
+                        return;
+                    }
+
+                    captureChatEntryClickEvent(toolName, `starter:${context.kind}:${index}`);
+                    return;
+                }
                 case 'open-sources': {
                     const sources = parseMessageSources(data.sources);
                     if (sources.length) setSourcesDrawer({ open: true, sources });
@@ -309,6 +343,27 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
             }),
         [],
     );
+
+    // The page's entity or its card changed (navigation, a page without one): refresh the blank chat's prompts.
+    // A route change unregisters the old page and registers the new one in the same commit; one
+    // push per tick keeps the frame from seeing "no entity" in between.
+    useEffect(() => {
+        let scheduled = false;
+        let disposed = false;
+        const unsubscribe = useChatPageContextStore.subscribe((state, prevState) => {
+            if (state.context === prevState.context && state.revision === prevState.revision) return;
+            if (scheduled) return;
+            scheduled = true;
+            queueMicrotask(() => {
+                scheduled = false;
+                if (!disposed) postPageContextRef.current();
+            });
+        });
+        return () => {
+            disposed = true;
+            unsubscribe();
+        };
+    }, []);
 
     return (
         <>

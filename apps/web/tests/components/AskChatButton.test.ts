@@ -10,6 +10,7 @@ import { createQueryClientWrapper } from '@tests/fixtures/queryClient.js';
 import { AskChatButton } from '#/components/AskChatButton.js';
 import { captureChatEntryClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
+import { useChatPageContextStore } from '#/store/useChatPageContextStore.js';
 
 const { push, openChatMiniWindow } = vi.hoisted(() => ({
     push: vi.fn(),
@@ -153,11 +154,12 @@ vi.mock('#/providers/firefly/agent/aiQuotaClient.js', () => ({
     },
 }));
 
-function renderButton() {
+function renderButton(props: { pageContext?: boolean; getTool?: () => { name: string; payload: object } } = {}) {
     return render(
         createElement(AskChatButton, {
             kind: 'post',
             getTool: () => ({ name: '@firefly/social-post', payload: {} }),
+            ...props,
         }),
         { wrapper: createQueryClientWrapper() },
     );
@@ -174,6 +176,7 @@ afterEach(() => {
     state.totalCredits = '0';
     openChatMiniWindow.mockImplementation(() => true);
     useChatHandoffStore.setState({ handoff: null });
+    useChatPageContextStore.setState({ context: null, entries: [] });
 });
 
 describe('AskChatButton visibility', () => {
@@ -242,5 +245,68 @@ describe('AskChatButton picks', () => {
         expect(useChatHandoffStore.getState().handoff).toEqual({ tool, prompt: undefined, autoSend: false });
         expect(push).toHaveBeenCalledWith('/chat');
         expect(captureChatEntryClickEvent).toHaveBeenCalledWith(tool.name, 'custom');
+    });
+});
+
+describe('AskChatButton page context', () => {
+    test('registers the page entity while mounted, with the latest card', async () => {
+        state.isLogin = true;
+        state.totalCredits = '100';
+        const { rerender, unmount } = renderButton({ pageContext: true });
+        await screen.findByTestId('ask-chat');
+
+        expect(useChatPageContextStore.getState().context?.kind).toBe('post');
+
+        rerender(
+            createElement(AskChatButton, {
+                kind: 'post',
+                pageContext: true,
+                getTool: () => ({ name: '@firefly/social-post', payload: { id: '2' } }),
+            }),
+        );
+        expect(useChatPageContextStore.getState().context?.getTool?.().payload).toEqual({ id: '2' });
+        expect(useChatPageContextStore.getState().entries).toHaveLength(1);
+
+        unmount();
+        expect(useChatPageContextStore.getState().context).toBeNull();
+    });
+
+    test('signals a changed card without registering again', async () => {
+        state.isLogin = true;
+        state.totalCredits = '100';
+        const tool = { name: '@firefly/social-post', payload: { id: '1' } };
+        const { rerender } = renderButton({ pageContext: true, getTool: () => tool });
+        await screen.findByTestId('ask-chat');
+        const { revision, context } = useChatPageContextStore.getState();
+
+        // Same card, new closure: nothing to tell the window.
+        rerender(createElement(AskChatButton, { kind: 'post', pageContext: true, getTool: () => ({ ...tool }) }));
+        expect(useChatPageContextStore.getState().revision).toBe(revision);
+
+        rerender(
+            createElement(AskChatButton, {
+                kind: 'post',
+                pageContext: true,
+                getTool: () => ({ name: '@firefly/social-post', payload: { id: 'another' } }),
+            }),
+        );
+        expect(useChatPageContextStore.getState().revision).toBe(revision + 1);
+        expect(useChatPageContextStore.getState().context).toBe(context);
+    });
+
+    test('registers nothing without opting in', async () => {
+        state.isLogin = true;
+        state.totalCredits = '100';
+        renderButton();
+        await screen.findByTestId('ask-chat');
+
+        expect(useChatPageContextStore.getState().context).toBeNull();
+    });
+
+    test('registers nothing without chat access', () => {
+        state.chat = 'disabled';
+        renderButton({ pageContext: true });
+
+        expect(useChatPageContextStore.getState().context).toBeNull();
     });
 });

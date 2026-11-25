@@ -29,6 +29,7 @@ import { ChatUsageLine } from '#/components/ChatUsageLine.js';
 import { MessageList } from '#/components/MessageList.js';
 import { RecentArtifacts } from '#/components/RecentArtifacts.js';
 import { renderSocialProfileClientCard } from '#/components/SocialProfileClientCard.js';
+import { StarterPromptList } from '#/components/StarterPromptList.js';
 import { StarterPrompts } from '#/components/StarterPrompts.js';
 import { CHAT_BASE_PATH } from '#/constants.js';
 import { useAiUsage } from '#/hooks/useAiUsage.js';
@@ -38,6 +39,7 @@ import { useEffectiveSessionId } from '#/hooks/useEffectiveSessionId.js';
 import { useEnqueueSnackbar } from '#/hooks/useEnqueueSnackbar.js';
 import { useHistoryCacheSync } from '#/hooks/useHistoryCacheSync.js';
 import { useHostMessage } from '#/hooks/useHostMessage.js';
+import { useHostPageContext } from '#/hooks/useHostPageContext.js';
 import { useMediaViewerSync } from '#/hooks/useMediaViewerSync.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useSandboxFileCapture } from '#/hooks/useSandboxFileCapture.js';
@@ -76,6 +78,7 @@ import {
     requestHostOpenFilePreview,
     requestHostOpenHistory,
     requestHostOpenSettings,
+    requestHostPagePromptSelected,
     requestHostSessionAction,
     requestHostStreamingStatus,
 } from '#/lib/iframeBridge.js';
@@ -503,10 +506,11 @@ export function ChatSession({
     // A card handed over by the host ("Ask Firefly AI" on a detail page): a
     // preset prompt goes out right away, "ask anything" just attaches it.
     const handleHostCompose = useCallback(
-        (card: ClientToolInvocation, prompt: string, autoSend: boolean) => {
+        (card: ClientToolInvocation, prompt: string, autoSend: boolean, keepDraft = false) => {
             if (autoSend && prompt && !isBusyRef.current && !quotaBlockRef.current && !isSessionEndedRef.current) {
                 // A card restored from the draft belongs to an earlier entity; this turn carries its own.
-                setContextCard(null);
+                // `keepDraft` (a starter prompt) leaves what the user attached or typed where it is.
+                if (!keepDraft) setContextCard(null);
                 checkUsageOnSend();
                 dispatchSend(composeUserMessageText(card, prompt), []);
                 return;
@@ -560,6 +564,23 @@ export function ChatSession({
         hostComposeConsumedRef.current = false;
         requestHostComposeReady();
     }, [acceptsHostCompose]);
+
+    // Questions about the host page's entity lead the mini window's starter prompts; one goes out with its card
+    // like a handoff.
+    const pageContext = useHostPageContext(mini && !isIncognito && !hasMessages);
+    const handleSelectPagePrompt = useCallback(
+        (index: number) => {
+            const prompt = pageContext?.prompts[index];
+            if (!pageContext || !prompt) return;
+            // A second click while the first is going out would only overwrite the composer.
+            if (isBusyRef.current) return;
+            // Until `/history` confirms a cached thread, a send could land before its running turn: fill instead.
+            if (pageContext.card) handleHostCompose(pageContext.card, prompt, !isHistoryUnconfirmedRef.current, true);
+            else handleSendFollowupRef.current(prompt);
+            requestHostPagePromptSelected(index);
+        },
+        [handleHostCompose, pageContext],
+    );
 
     // The cards key a request by `requestId`; eve 1.0 calls it the interaction id.
     const handleRespond = useCallback(
@@ -879,8 +900,9 @@ export function ChatSession({
                             // opening or closing those panels grows downward and the input stays put.
                             'gap-6 pb-24 pt-[max(2rem,calc(50cqh_-_8rem))] md:pt-[max(2rem,calc(50cqh_-_9rem))]':
                                 !hasMessages && !mini,
-                            // Mini's frame is ~544px tall: a smaller title and less room under the panels.
-                            'gap-4 pb-6 pt-[max(1.5rem,calc(50cqh_-_6rem))]': !hasMessages && mini,
+                            // Mini's frame is ~544px tall: a smaller title, and the input sits higher so the
+                            // starter prompt list under it fits without scrolling.
+                            'gap-4 pb-6 pt-[max(1.5rem,calc(50cqh_-_11rem))]': !hasMessages && mini,
                         })}
                     >
                         {hasMessages ? null : (
@@ -944,7 +966,14 @@ export function ChatSession({
                                     />
                                 )}
                                 {quotaNotice ??
-                                    (mini || hasRecentArtifacts === false ? (
+                                    (mini ? (
+                                        <StarterPromptList
+                                            className="max-w-2xl"
+                                            onSelect={handleSendFollowup}
+                                            pageContext={pageContext}
+                                            onSelectPagePrompt={handleSelectPagePrompt}
+                                        />
+                                    ) : hasRecentArtifacts === false ? (
                                         <StarterPrompts className="max-w-2xl" onSelect={handleSendFollowup} />
                                     ) : null)}
                             </>

@@ -6,12 +6,14 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
 
-const { push, refreshAiQuota, invalidateChatSessions, invalidateBookmarkedChatSessions } = vi.hoisted(() => ({
-    push: vi.fn(),
-    refreshAiQuota: vi.fn(),
-    invalidateChatSessions: vi.fn(),
-    invalidateBookmarkedChatSessions: vi.fn(),
-}));
+const { push, refreshAiQuota, invalidateChatSessions, invalidateBookmarkedChatSessions, captureChatEntryClickEvent } =
+    vi.hoisted(() => ({
+        captureChatEntryClickEvent: vi.fn(),
+        push: vi.fn(),
+        refreshAiQuota: vi.fn(),
+        invalidateChatSessions: vi.fn(),
+        invalidateBookmarkedChatSessions: vi.fn(),
+    }));
 
 vi.mock('@bprogress/next', () => ({ useRouter: () => ({ push }) }));
 vi.mock('@dimensiondev/ui/Tooltip', () => ({
@@ -27,6 +29,7 @@ vi.mock('#/components/ChatCredentialsModal.js', () => ({
 }));
 // The window shows on its first render instead of one painted frame later.
 vi.mock('#/hooks/useHasPainted.js', () => ({ useHasPainted: () => true }));
+vi.mock('#/providers/telemetry/captureClickEvent.js', () => ({ captureChatEntryClickEvent }));
 vi.mock('#/hooks/useChatSessions.js', () => ({ invalidateChatSessions, invalidateBookmarkedChatSessions }));
 vi.mock('#/hooks/useChatAccess.js', () => ({
     AI_QUOTA_INVALIDATE_EVENT: 'firefly-ai-quota-invalidate',
@@ -36,6 +39,7 @@ vi.mock('#/hooks/useChatAccess.js', () => ({
 
 import { ChatMiniPanel } from '#/components/ChatMiniPanel.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
+import { useChatPageContextStore } from '#/store/useChatPageContextStore.js';
 
 const visible: DockPlacement = { type: 'panel', column: 1 };
 const launcher: DockPlacement = { type: 'launcher', index: 0, right: 397, bottom: 16 };
@@ -101,7 +105,9 @@ afterEach(() => {
     refreshAiQuota.mockClear();
     invalidateChatSessions.mockClear();
     invalidateBookmarkedChatSessions.mockClear();
+    captureChatEntryClickEvent.mockClear();
     useChatHandoffStore.setState({ handoff: null });
+    useChatPageContextStore.setState({ context: null, entries: [] });
 });
 
 describe('ChatMiniPanel', () => {
@@ -468,5 +474,126 @@ describe('ChatMiniPanel', () => {
         rerender(panel({ placement: { type: 'hidden' } }));
         expect(frame()).toBe(before);
         expect(screen.queryByRole('button', { name: 'Firefly AI' })).toBeNull();
+    });
+
+    describe('page context', () => {
+        const tokenTool = { name: '@firefly/token-card', payload: { coingecko_id: 'ethereum', symbol: 'ETH' } };
+
+        function isPageContext(call: unknown[]) {
+            return (call[0] as { type?: string } | undefined)?.type === 'page-context';
+        }
+
+        test('answers the frame with the page entity', () => {
+            useChatPageContextStore.getState().register({ kind: 'token', getTool: () => tokenTool });
+            renderPanel(panel());
+            const postMessage = spyOnFramePostMessage();
+
+            post({ type: 'request-page-context' });
+
+            expect(postMessage).toHaveBeenCalledWith(
+                {
+                    source: 'firefly-web',
+                    type: 'page-context',
+                    context: expect.objectContaining({
+                        kind: 'token',
+                        heading: 'Ask about ETH',
+                        tool: tokenTool,
+                    }),
+                },
+                window.location.origin,
+            );
+        });
+
+        test('answers with no context on a page without an entity', () => {
+            renderPanel(panel());
+            const postMessage = spyOnFramePostMessage();
+
+            post({ type: 'request-page-context' });
+
+            expect(postMessage).toHaveBeenCalledWith(
+                { source: 'firefly-web', type: 'page-context', context: null },
+                window.location.origin,
+            );
+        });
+
+        test('pushes the entity again when the page changes it, and null when it leaves', async () => {
+            renderPanel(panel());
+            const postMessage = spyOnFramePostMessage();
+
+            let unregister = () => {};
+            await act(async () => {
+                unregister = useChatPageContextStore.getState().register({ kind: 'token', getTool: () => tokenTool });
+            });
+            expect(postMessage.mock.calls.filter(isPageContext).at(-1)?.[0]).toMatchObject({
+                context: { kind: 'token' },
+            });
+
+            await act(async () => unregister());
+            expect(postMessage.mock.calls.filter(isPageContext).at(-1)?.[0]).toEqual({
+                source: 'firefly-web',
+                type: 'page-context',
+                context: null,
+            });
+        });
+
+        test('pushes once for a route change, without an empty state in between', async () => {
+            const unregister = useChatPageContextStore.getState().register({ kind: 'token', getTool: () => tokenTool });
+            renderPanel(panel());
+            const postMessage = spyOnFramePostMessage();
+
+            // The old page's effects clean up before the new page's run, in the same commit.
+            await act(async () => {
+                unregister();
+                useChatPageContextStore.getState().register({ kind: 'ownProfile' });
+            });
+
+            const pushes = postMessage.mock.calls.filter(isPageContext);
+            expect(pushes).toHaveLength(1);
+            expect(pushes[0][0]).toMatchObject({ context: { kind: 'ownProfile' } });
+        });
+
+        test('pushes a fresh card when the registered entity changes in place', async () => {
+            let current = tokenTool;
+            useChatPageContextStore.getState().register({ kind: 'token', getTool: () => current });
+            renderPanel(panel());
+            const postMessage = spyOnFramePostMessage();
+
+            current = { name: '@firefly/token-card', payload: { coingecko_id: 'solana', symbol: 'SOL' } };
+            await act(async () => useChatPageContextStore.getState().touch());
+
+            expect(postMessage.mock.calls.filter(isPageContext).at(-1)?.[0]).toMatchObject({
+                context: { kind: 'token', tool: current },
+            });
+        });
+
+        test('records a picked starter prompt against the page entity', () => {
+            useChatPageContextStore.getState().register({ kind: 'token', getTool: () => tokenTool });
+            renderPanel(panel());
+
+            post({ type: 'page-prompt-selected', index: 1 });
+            expect(captureChatEntryClickEvent).toHaveBeenCalledWith('@firefly/token-card', 'starter:token:1');
+
+            post({ type: 'page-prompt-selected', index: -1 });
+            post({ type: 'page-prompt-selected', index: '2' });
+            post({ type: 'page-prompt-selected', index: 3 });
+            expect(captureChatEntryClickEvent).toHaveBeenCalledOnce();
+        });
+
+        test('records a card-less pick by its kind', () => {
+            useChatPageContextStore.getState().register({ kind: 'ownProfile' });
+            renderPanel(panel());
+
+            post({ type: 'page-prompt-selected', index: 0 });
+
+            expect(captureChatEntryClickEvent).toHaveBeenCalledWith('none', 'starter:ownProfile:0');
+        });
+
+        test('records nothing without a page entity', () => {
+            renderPanel(panel());
+
+            post({ type: 'page-prompt-selected', index: 0 });
+
+            expect(captureChatEntryClickEvent).not.toHaveBeenCalled();
+        });
     });
 });

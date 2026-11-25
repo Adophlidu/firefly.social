@@ -1858,6 +1858,9 @@ msgstr "완료됨"
 msgid "24h Vol"
 msgstr "24시간 거래량"
 
+msgid "Show other suggestions"
+msgstr "다른 제안 보기"
+
 msgid "Pin"
 msgstr "고정"
 
@@ -2149,6 +2152,9 @@ msgstr "Aave의 현재 TVL은 얼마이며, 어떤 체인에 분포되어 있나
 
 msgid "Perpetual futures DEXs ranked by open interest."
 msgstr "미결제약정(OI) 기준 무기한 선물 DEX 순위."
+
+msgid "More ideas"
+msgstr "더 많은 아이디어"
 
 msgid "Which traders have made the most on Polymarket this month?"
 msgstr "이번 달 Polymarket에서 가장 많이 번 트레이더는 누구인가요?"

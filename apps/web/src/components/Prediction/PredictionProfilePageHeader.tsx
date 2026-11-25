@@ -54,6 +54,7 @@ export function PredictionProfilePageHeader({
                     </div>
                     <AskChatButton
                         kind="predictionTrader"
+                        pageContext
                         getTool={() => predictionTraderToChatClientTool(platform, address)}
                         buttonClassName={DETAIL_HEADER_ACTION_CLASS_NAME}
                     />

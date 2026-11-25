@@ -335,6 +335,9 @@ msgstr "Impuesto De Venta: {0}%"
 msgid "Coins"
 msgstr "Monedas"
 
+msgid "Review my recent trades"
+msgstr "Revisa mis operaciones recientes"
+
 msgid "No clubs found"
 msgstr "No se encontraron clubes"
 
@@ -2394,6 +2397,9 @@ msgstr "{0} pp"
 msgid "{completed} of {total} done"
 msgstr "{completed} de {total} hechas"
 
+msgid "Ask about this wallet"
+msgstr "Pregunta sobre esta billetera"
+
 msgid "<0>{userName}</0> liked your <1>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</1>"
 msgstr "<0>{userName}</0> le gustó tu <1>{itemType, select, article {artículo} betActivity {actividad de apuestas} daoActivity {actividad de DAO} other {contenido}}</1>"
 
@@ -2946,6 +2952,9 @@ msgstr "Estás en corto en {coinName}. ¿Compartir esta operación?"
 
 msgid "Redeem a code to add more AI usage."
 msgstr "Canjea un código para añadir más uso de IA."
+
+msgid "Ask about this post"
+msgstr "Pregunta sobre esta publicación"
 
 msgid "Net assets"
 msgstr "Activos netos"
@@ -5234,6 +5243,9 @@ msgstr "Grupo"
 msgid "Set {formattedAddress} as primary Solana wallet"
 msgstr "Establecer {formattedAddress} como cartera Solana principal"
 
+msgid "What changed in my assets this week?"
+msgstr "¿Qué cambió en mis activos esta semana?"
+
 #. placeholder {0}: post.stats.mirrors
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Brecast%7D+other+%7Brecasts%7D%7D&pluralize_on=0
 msgid "recast"
@@ -5818,6 +5830,9 @@ msgstr "Saldo Insuficiente"
 
 msgid "Empty"
 msgstr "Vacío"
+
+msgid "Ask about {subject}"
+msgstr "Pregunta sobre {subject}"
 
 msgid "All"
 msgstr "Todos"
@@ -6863,6 +6878,9 @@ msgstr "Comprar a {displayPrice}"
 msgid "OR"
 msgstr "O"
 
+msgid "Analyze my portfolio"
+msgstr "Analiza mi portafolio"
+
 msgid "The whitelist function is included. Some addresses may not be able to trade normally (honeypot risk)."
 msgstr "La función de lista blanca está incluida. Algunas direcciones pueden no poder operar con normalidad (riesgo de honeypot)."
 
@@ -6989,6 +7007,9 @@ msgstr "La contraseña que ingresaste es incorrecta. Por favor, inténtalo de nu
 
 msgid "The self-destruct function is included. The project owner may have the ability to destroy the contract."
 msgstr "La función de autodestrucción está incluida. El propietario del proyecto puede tener la capacidad de destruir el contrato."
+
+msgid "Ask about this profile"
+msgstr "Pregunta sobre este perfil"
 
 msgid "Total Sets"
 msgstr "Sets totales"
@@ -7264,6 +7285,9 @@ msgstr "Campeón"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "No recomendamos compartirlo nunca con ninguna aplicación o persona."
+
+msgid "Ask about this market"
+msgstr "Pregunta sobre este mercado"
 
 msgid "Assess the claims and risks"
 msgstr "Evalúa las afirmaciones y los riesgos"
@@ -7703,6 +7727,9 @@ msgstr "No se pudo seguir /{0} en {sourceName}"
 msgid "Unblock"
 msgstr "Desbloquear"
 
+msgid "Ask about this article"
+msgstr "Pregunta sobre este artículo"
+
 msgid "Bad Request. Please check your request."
 msgstr "Solicitud incorrecta. Por favor, compruebe su solicitud."
 
@@ -7848,6 +7875,9 @@ msgstr "Se ha detectado una dirección posiblemente maliciosa."
 
 msgid "Recasted"
 msgstr "Recompartido"
+
+msgid "Ask about this trader"
+msgstr "Pregunta sobre este trader"
 
 msgid "Holders can not sell all of the token."
 msgstr "Los tenedores no pueden vender todo el token."
@@ -8119,6 +8149,9 @@ msgstr "Cambiar contraseña"
 
 msgid "Good response"
 msgstr "Buena respuesta"
+
+msgid "Ask about this token"
+msgstr "Pregunta sobre este token"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "El propietario del contrato tiene restricciones sobre el periodo de enfriamiento de negociación."
@@ -8703,6 +8736,9 @@ msgstr "Mensaje a @{0}"
 msgid "Top 11-30"
 msgstr "Top 11-30"
 
+msgid "Ask about this channel"
+msgstr "Pregunta sobre este canal"
+
 msgid "Chain"
 msgstr "Cadena"
 
@@ -8753,6 +8789,9 @@ msgstr "Iniciando sesión..."
 
 msgid "Failed to claim red packet"
 msgstr "Error al reclamar el sobre rojo"
+
+msgid "Ask about your portfolio"
+msgstr "Pregunta sobre tu portafolio"
 
 msgid "Failed to verify the code."
 msgstr "No se pudo verificar el código."

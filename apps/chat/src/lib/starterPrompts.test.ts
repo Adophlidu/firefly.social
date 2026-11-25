@@ -6,6 +6,7 @@ import {
     getStarterPromptsRotationTtl,
     localizeStarterPrompts,
     parseStarterPrompts,
+    pickStarterPromptPage,
     rotateStarterPrompts,
     STARTER_PROMPTS_ROTATION_MS,
 } from '#/lib/starterPrompts.js';
@@ -74,5 +75,21 @@ describe('getStarterPromptsRotationTtl', () => {
         expect(getStarterPromptsRotationTtl(windowStart)).toBe(600);
         expect(getStarterPromptsRotationTtl(windowStart + 9 * 60 * 1000 + 30_500)).toBe(30);
         expect(getStarterPromptsRotationTtl(windowStart + STARTER_PROMPTS_ROTATION_MS - 1)).toBe(1);
+    });
+});
+
+describe('pickStarterPromptPage', () => {
+    const items = ['a', 'b', 'c', 'd', 'e'];
+
+    it('returns everything when it fits one page', () => {
+        expect(pickStarterPromptPage(items, 3, 5)).toEqual(items);
+        expect(pickStarterPromptPage([], 0, 2)).toEqual([]);
+    });
+
+    it('walks the list page by page and wraps around', () => {
+        expect(pickStarterPromptPage(items, 0, 2)).toEqual(['a', 'b']);
+        expect(pickStarterPromptPage(items, 1, 2)).toEqual(['c', 'd']);
+        expect(pickStarterPromptPage(items, 2, 2)).toEqual(['e', 'a']);
+        expect(pickStarterPromptPage(items, 3, 2)).toEqual(['b', 'c']);
     });
 });

@@ -97,3 +97,13 @@ export async function fetchStarterPrompts(locale: string, signal?: AbortSignal):
     if (!response.ok) throw new Error(`Failed to load starter prompts: ${response.status}`);
     return parseStarterPrompts(await response.json());
 }
+
+/**
+ * One page of `size` suggestions for the mini window's list, which swaps pages instead of
+ * scrolling. `page` wraps around, and a short last page is topped up from the start.
+ */
+export function pickStarterPromptPage<T>(items: readonly T[], page: number, size: number): T[] {
+    if (items.length <= size) return [...items];
+    const start = (page * size) % items.length;
+    return Array.from({ length: size }, (_, offset) => items[(start + offset) % items.length]);
+}

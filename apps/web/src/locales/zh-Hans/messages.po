@@ -331,6 +331,9 @@ msgstr "卖出税率: {0}%"
 msgid "Coins"
 msgstr "代币"
 
+msgid "Review my recent trades"
+msgstr "复盘我最近的交易"
+
 msgid "No clubs found"
 msgstr "未找到圈子"
 
@@ -2383,6 +2386,9 @@ msgstr "{0} 个百分点"
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 已完成"
 
+msgid "Ask about this wallet"
+msgstr "询问这个钱包"
+
 msgid "<0>{userName}</0> liked your <1>{itemType, select, article {article} betActivity {bet activity} daoActivity {DAO activity} other {content}}</1>"
 msgstr "<0>{userName}</0> 点赞了你的<1>{itemType, select, article {文章} betActivity {投注动态} daoActivity {DAO 活动} other {内容}}</1>"
 
@@ -2933,6 +2939,9 @@ msgstr "你已做空 {coinName}。分享这笔交易？"
 
 msgid "Redeem a code to add more AI usage."
 msgstr "使用兑换码增加 AI 用量。"
+
+msgid "Ask about this post"
+msgstr "询问这条帖子"
 
 msgid "Net assets"
 msgstr "净资产"
@@ -5206,6 +5215,9 @@ msgstr "小组"
 msgid "Set {formattedAddress} as primary Solana wallet"
 msgstr "将 {formattedAddress} 设为 Solana 主钱包"
 
+msgid "What changed in my assets this week?"
+msgstr "我的资产这周有什么变化？"
+
 #. placeholder {0}: post.stats.mirrors
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Brecast%7D+other+%7Brecasts%7D%7D&pluralize_on=0
 msgid "recast"
@@ -5786,6 +5798,9 @@ msgstr "余额不足"
 
 msgid "Empty"
 msgstr "空的"
+
+msgid "Ask about {subject}"
+msgstr "关于 {subject}"
 
 msgid "All"
 msgstr "所有"
@@ -6823,6 +6838,9 @@ msgstr "以 {displayPrice} 买入"
 msgid "OR"
 msgstr "或"
 
+msgid "Analyze my portfolio"
+msgstr "分析我的持仓"
+
 msgid "The whitelist function is included. Some addresses may not be able to trade normally (honeypot risk)."
 msgstr "白名单功能已启用。有些地址可能无法正常交易（欺诈风险）。"
 
@@ -6948,6 +6966,9 @@ msgstr "您输入的密码不正确，请重试。"
 
 msgid "The self-destruct function is included. The project owner may have the ability to destroy the contract."
 msgstr "包含自毁功能。项目所有者可能有能力销毁合约。"
+
+msgid "Ask about this profile"
+msgstr "询问这份个人资料"
 
 msgid "Total Sets"
 msgstr "总盘数"
@@ -7223,6 +7244,9 @@ msgstr "冠军"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "我们强烈不建议将其分享给任何应用或任何人。"
+
+msgid "Ask about this market"
+msgstr "询问这个市场"
 
 msgid "Assess the claims and risks"
 msgstr "评估其中的观点与风险"
@@ -7660,6 +7684,9 @@ msgstr "在 {sourceName} 关注 /{0} 失败"
 msgid "Unblock"
 msgstr "解除屏蔽"
 
+msgid "Ask about this article"
+msgstr "询问这篇文章"
+
 msgid "Bad Request. Please check your request."
 msgstr "请求错误。请检查你的请求。"
 
@@ -7805,6 +7832,9 @@ msgstr "发现疑似恶意地址。"
 
 msgid "Recasted"
 msgstr "已转发"
+
+msgid "Ask about this trader"
+msgstr "询问这位交易者"
 
 msgid "Holders can not sell all of the token."
 msgstr "持有者无法出售所有代币。"
@@ -8076,6 +8106,9 @@ msgstr "修改密码"
 
 msgid "Good response"
 msgstr "回答很好"
+
+msgid "Ask about this token"
+msgstr "询问这个代币"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "合约所有者对交易冷却时间有限制。"
@@ -8657,6 +8690,9 @@ msgstr "给 @{0} 发消息"
 msgid "Top 11-30"
 msgstr "前 11-30"
 
+msgid "Ask about this channel"
+msgstr "询问这个频道"
+
 msgid "Chain"
 msgstr "链"
 
@@ -8707,6 +8743,9 @@ msgstr "登录中..."
 
 msgid "Failed to claim red packet"
 msgstr "领取红包失败"
+
+msgid "Ask about your portfolio"
+msgstr "关于你的持仓"
 
 msgid "Failed to verify the code."
 msgstr "兑换码验证失败。"
