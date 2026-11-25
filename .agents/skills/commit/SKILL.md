@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 1. `git branch --show-current`. On `main` or `released`, stop and create a branch first (`feat/`, `fix/`, `chore/`, `refactor/`, `docs/` + short description derived from the change).
 2. `git status`. If nothing is staged, stage the modified files with `git add -u`.
-3. Run `npx prettier --write` on the staged files (otherwise the maintenance bot adds a formatting commit), then `pnpm typecheck` and `pnpm lint`. If a check fails, fix the cause or ask the user; never bypass with `--no-verify`.
+3. Run `npx prettier --write` on the staged files (the maintenance bot only formats `main` and `released`, not PR branches), then `pnpm typecheck` and `pnpm lint`. If a check fails, fix the cause or ask the user; never bypass with `--no-verify`.
 4. `git diff --staged` to read the change. If it mixes unrelated concerns, propose splitting it into separate commits.
 5. Commit as `type(scope): description`.
 

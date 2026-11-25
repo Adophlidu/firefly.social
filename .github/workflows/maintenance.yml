@@ -1,10 +1,9 @@
 name: Maintenance
 
 # Formats source and extracts i18n catalogs, then pushes the result back to
-# the PR branch. Its output only matters once a branch is up for review, so it
-# runs on pull requests rather than on every push, and a newer push cancels
-# the run for the previous commit so two runs never race to push to the same
-# branch.
+# the branch. It runs only on pushes to main and released; feature branches
+# and pull requests no longer get a bot commit. A newer push cancels the run
+# for the previous commit so two runs never race to push to the same branch.
 #
 # ESLint --fix is deliberately not part of this job. CI already fails on
 # ESLint errors, so a fix pass here can only touch warnings, and an uncached
@@ -12,13 +11,10 @@ name: Maintenance
 # one-line commits a year. Prettier covers formatting.
 
 on:
-    pull_request:
+    push:
         branches:
             - main
-        types:
-            - opened
-            - synchronize
-            - reopened
+            - released
     workflow_dispatch:
 
 permissions:
@@ -26,45 +22,32 @@ permissions:
     # Explicit permissions reset everything else to none; the install step
     # still needs to read @dimensiondev/* packages from GitHub Packages.
     packages: read
-    # A push made with GITHUB_TOKEN triggers the PR's pull_request workflows
-    # but not push workflows, so CI would never run on the bot commit;
-    # `actions: write` lets this job dispatch it explicitly.
+    # A push made with GITHUB_TOKEN does not trigger push workflows, so CI
+    # would never run on the bot commit; `actions: write` lets this job
+    # dispatch it explicitly.
     actions: write
 
 concurrency:
-    group: maintenance-${{ github.head_ref || github.ref }}
+    group: maintenance-${{ github.ref }}
     cancel-in-progress: true
 
 jobs:
     maintenance:
         runs-on: ubuntu-latest
-        # Pushing back requires the head branch to live in this repository.
-        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        # A manual dispatch may pick any ref; only main and released get bot commits.
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/released'
 
         steps:
-            # The bot's own push re-triggers this workflow through pull_request
-            # (synchronize). Running again on that commit is at best three wasted
-            # minutes and at worst, if two formatters ever disagree, an endless
-            # chain of bot commits. Look at the head commit's author first; every
-            # later step is conditional on the answer.
-            #
-            # The same step also checks that the branch still exists. A PR that is
-            # merged within seconds of its last push has its branch deleted
-            # before Checkout runs, and Checkout fails on a branch it cannot
-            # fetch; there is nothing to push back to in that case anyway.
-            - name: Skip when the branch is gone or the head commit is this workflow's own
+            # Never run on the bot's own commit (e.g. a manual dispatch right after
+            # it): if two formatters ever disagree that would chain bot commits.
+            # Every later step is conditional on the answer.
+            - name: Skip when the head commit is this workflow's own
               id: gate
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  BRANCH: ${{ github.head_ref || github.ref_name }}
-                  SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+                  SHA: ${{ github.sha }}
               run: |
                   set -euo pipefail
-                  if ! gh api "repos/${{ github.repository }}/git/ref/heads/$BRANCH" --silent 2>/dev/null; then
-                    echo "Branch $BRANCH no longer exists (PR merged or closed); nothing to do."
-                    echo "run=false" >> "$GITHUB_OUTPUT"
-                    exit 0
-                  fi
                   author="$(gh api "repos/${{ github.repository }}/commits/$SHA" --jq .commit.author.name)"
                   if [ "$author" = "github-actions[bot]" ]; then
                     echo "Head commit $SHA is the maintenance bot's own; nothing to do."
@@ -77,9 +60,7 @@ jobs:
               if: steps.gate.outputs.run == 'true'
               uses: actions/checkout@v7
               with:
-                  # Check out the PR head branch itself rather than the synthetic
-                  # merge commit, so the bot commit can be pushed back to it.
-                  ref: ${{ github.head_ref || github.ref_name }}
+                  ref: ${{ github.ref_name }}
 
             - name: Install pnpm
               if: steps.gate.outputs.run == 'true'
@@ -122,7 +103,7 @@ jobs:
               if: steps.gate.outputs.run == 'true'
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  BRANCH: ${{ github.head_ref || github.ref_name }}
+                  BRANCH: ${{ github.ref_name }}
               run: |
                   set -euo pipefail
 
@@ -138,15 +119,15 @@ jobs:
                   git commit -m "chore: code maintenance [bot]"
 
                   # The lease makes the server reject the push unless the branch
-                  # still points at the commit this run checked out. That covers
-                  # both a newer push (which has its own Maintenance run) and a
-                  # PR merged meanwhile, whose branch is usually deleted: a plain
-                  # push would silently recreate it with only the bot commit.
+                  # still points at the commit this run checked out; a newer push
+                  # has its own Maintenance run.
                   if ! git push --force-with-lease="refs/heads/$BRANCH:$base_head" origin "HEAD:refs/heads/$BRANCH"; then
-                    echo "Branch $BRANCH moved or was deleted since checkout; not pushing."
+                    echo "Branch $BRANCH moved since checkout; not pushing."
                     exit 0
                   fi
 
                   # A GITHUB_TOKEN push does not trigger push workflows, so run
-                  # CI on the new head explicitly.
-                  gh workflow run ci.yml --ref "$BRANCH"
+                  # CI on the new main head explicitly (ci.yml only runs on main).
+                  if [ "$BRANCH" = "main" ]; then
+                    gh workflow run ci.yml --ref "$BRANCH"
+                  fi

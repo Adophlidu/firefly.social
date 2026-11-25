@@ -9,7 +9,7 @@ Firefly CI check names, the workflow each comes from, and where to start when on
 
 A rerun can expose a different failure in the same check once the first error is fixed. Treat every new failed-check result as a fresh item until no failed checks remain.
 
-`maintenance.yml` also runs on every push to an open PR: it applies `pnpm lingui` and prettier and commits the result as the bot, then dispatches a `code-checks` run on that commit (a `GITHUB_TOKEN` push triggers the PR workflows but not `push` ones). It does not run again on its own commit. The push is rejected (and skipped) if the branch moved or was deleted while it ran. Pull before pushing a fix so you don't race that commit.
+`maintenance.yml` runs only on pushes to `main` and `released`, not on PR branches: a PR gets no bot commit, so run `npx prettier --write` and `pnpm lingui` yourself before pushing.
 
 ## code-checks: Validate agent config step
 
