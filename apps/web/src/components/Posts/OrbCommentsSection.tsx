@@ -11,14 +11,15 @@ import { memo, type ReactNode } from 'react';
 import { ListInPage } from '#/components/ListInPage.js';
 import { OrbCommentCell } from '#/components/Posts/OrbCommentCell.js';
 import { OrbReplies } from '#/components/Posts/OrbReplies.js';
+import type { Ltp1TagsFilter } from '#/helpers/ltp1Queries.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import { getLensPostsByLpt1Tags } from '#/providers/lens/getLensPostsByLpt1Tags.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { SportTeam } from '#/types/prediction.js';
 
 export interface OrbCommentsSectionProps {
-    /** `tags.all` query set for the surface (event / perps / token builders). */
-    queryTags: string[];
+    /** Lens tag filter for the surface (`helpers/ltp1Queries.ts`). */
+    queryFilter: Ltp1TagsFilter;
     /**
      * Scope discriminator for the infinite-query key and the scroll-list key —
      * the query key stays prefixed `['posts', Source.Lens, 'orb-comments', …]`
@@ -39,12 +40,12 @@ export interface OrbCommentsSectionProps {
  * The generic Comments tab body shared by every Orb comment surface: an
  * "Add a comment" entry, the tag-scoped infinite comment list (trimmed Lens
  * cells + one level of collapsed replies), and the empty fallback. Polymarket
- * events (`lpt1/*`), perps and token pages (`ltp1/*`) each wrap it with their
- * own query tags, badge, and compose payload; publishing always goes through
+ * events, perps and token pages each wrap it with their own tag filter, badge,
+ * and compose payload; publishing always goes through
  * the internal Firefly Lens account (see `openCommentCompose` / `crossPost`).
  */
 export const OrbCommentsSection = memo(function OrbCommentsSection({
-    queryTags,
+    queryFilter,
     queryScopeKey,
     openCompose,
     renderBadge,
@@ -55,7 +56,7 @@ export const OrbCommentsSection = memo(function OrbCommentsSection({
 
     const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['posts', Source.Lens, 'orb-comments', queryScopeKey],
-        queryFn: ({ pageParam }) => getLensPostsByLpt1Tags(queryTags, createIndicator(undefined, pageParam)),
+        queryFn: ({ pageParam }) => getLensPostsByLpt1Tags(queryFilter, createIndicator(undefined, pageParam)),
         initialPageParam: '',
         getNextPageParam: (lastPage) => lastPage.nextIndicator?.id,
         select: (data) => data.pages.flatMap((x) => x.data),

@@ -13,10 +13,10 @@ import { openCommentCompose } from '#/controllers/openOrbCommentCompose.js';
 import {
     buildLtp1PerpsCommentPayload,
     fireflyPositionAttribute,
-    LTP1_TYPE_HYPERLIQUID_PERP_MARKET_TAG,
     ltp1PerpsEntityTag,
     type Ltp1PerpsPosition,
 } from '#/helpers/ltp1.js';
+import { ltp1PerpsQueryFilter } from '#/helpers/ltp1Queries.js';
 
 interface PerpsCommentsProps {
     /** Raw Hyperliquid coin name ("BTC") — names the market in the envelope + position pill. */
@@ -25,7 +25,7 @@ interface PerpsCommentsProps {
 
 /**
  * The perps Comments tab: the market-scoped Orb (LTP-1) feed — the market
- * entity digest + `ltp1/type/hyperliquid-perp-market` — plus the perps position
+ * entity digest or the raw coin entity tag Android writes — plus the perps position
  * pill on comments whose author holds the market. Renders with or without a
  * connected wallet; only the position badge needs one. Both the entity digest
  * and the envelope's market id need the coin's global asset index, so the section
@@ -80,7 +80,7 @@ const PerpsCommentsSection = memo(function PerpsCommentsSection({
 
     return (
         <OrbCommentsSection
-            queryTags={[entityTag, LTP1_TYPE_HYPERLIQUID_PERP_MARKET_TAG]}
+            queryFilter={ltp1PerpsQueryFilter(entityTag, coin)}
             queryScopeKey={`perps:${coin}`}
             openCompose={() => {
                 openCommentCompose({

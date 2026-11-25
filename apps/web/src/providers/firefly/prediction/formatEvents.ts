@@ -374,6 +374,7 @@ export function formatPolymarketEvent(detail: PolymarketEvent): BetsEventDataFor
             closedTime: market.closedTime
                 ? new Date(market.closedTime.replace(' ', 'T').replace(/\+\d+$/, '') + 'Z').getTime()
                 : undefined,
+            version: market.version,
         };
     });
 

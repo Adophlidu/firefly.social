@@ -7,6 +7,7 @@ vi.mock('#/controllers/openComposeModal.js', () => ({ openComposeModal }));
 
 import { openOrbCommentCompose } from '#/controllers/openOrbCommentCompose.js';
 import { buildOrbComposePayload, WORLD_CUP_TAG } from '#/helpers/lpt1.js';
+import { buildPolymarketEventCommentPayload } from '#/helpers/ltp1Producers.js';
 import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 
 function lastProps(): ComposeModalOpenProps {
@@ -20,10 +21,10 @@ beforeEach(() => {
 });
 
 describe('openOrbCommentCompose', () => {
-    test('a non-FIFA event comment opens the composer on #Home (channel: null), not the worldcup group', () => {
+    test('a non-FIFA event comment opens the composer on #Home (channel: null), not the worldcup group', async () => {
         const eventSlug = 'jensen-huang-rejoins-nvidia-byptptpt';
 
-        openOrbCommentCompose({ eventSlug });
+        await openOrbCommentCompose({ eventSlug });
 
         expect(openComposeModal).toHaveBeenCalledOnce();
         expect(openComposeModal).toHaveBeenCalledWith({
@@ -37,15 +38,35 @@ describe('openOrbCommentCompose', () => {
         expect(lastProps().lpt1Tags).not.toContain(WORLD_CUP_TAG);
     });
 
-    test('a FIFA event still emits the worldcup interop tag (tag-based discovery) while defaulting to #Home', () => {
+    test('a FIFA event still emits the worldcup interop tag (tag-based discovery) while defaulting to #Home', async () => {
         const eventSlug = 'fifwc-arg-egy-2026-07-07';
 
-        openOrbCommentCompose({ eventSlug });
+        await openOrbCommentCompose({ eventSlug });
 
         expect(openComposeModal).toHaveBeenCalledOnce();
         const props = lastProps();
         expect(props.channel).toBe(null);
         expect(props.lpt1Tags).toEqual(buildOrbComposePayload({ eventSlug }).lpt1Tags);
         expect(props.lpt1Tags).toContain(WORLD_CUP_TAG);
+    });
+
+    test('with the event identity it publishes the LTP-1 polymarket-market post plus the legacy tags', async () => {
+        const eventSlug = 'fifwc-arg-egy-2026-07-07';
+        const event = {
+            eventId: '31552',
+            slug: eventSlug,
+            title: 'Argentina vs Egypt',
+            icon: '',
+            version: 'v1',
+            gameId: '',
+        };
+
+        await openOrbCommentCompose({ eventSlug, event });
+
+        const props = lastProps();
+        expect(props.lpt1Tags).toEqual((await buildPolymarketEventCommentPayload({ eventSlug, event })).lpt1Tags);
+        expect(props.lpt1Tags).toContain('ltp1/entity/gbqlsexqzmehmy3fjmjzvb6k5vorv6kr');
+        expect(props.lpt1Tags).toContain('lpt1/item/fifwc-arg-egy-2026-07-07');
+        expect(props.lpt1Attributes?.map((attribute) => attribute.key)).toEqual(['ltp1.context']);
     });
 });

@@ -7,13 +7,13 @@ import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
 
 /**
- * Lens Tag Protocol 1.0 (LTP-1, spec v1.0 2026-11-06) producer/consumer helpers
- * for the perps and token Comments tabs (FW-8341).
+ * Lens Tag Protocol 1.0 (LTP-1, spec v1.0 2026-11-06) shared primitives plus the
+ * perps and token producers (FW-8341). The other context types live in
+ * `ltp1Producers.ts`, the reader in `ltp1Contexts.ts`, query filters in `ltp1Queries.ts`.
  *
  * NOT to be confused with `helpers/lpt1.ts` (one-letter transposition): that is
- * the legacy "Lens Post Tag Protocol" (`lpt1/*`) scheme the shipped Polymarket
- * event comments use. Prediction comments keep the legacy scheme; perps and
- * token comments speak LTP-1:
+ * the legacy "Lens Post Tag Protocol" (`lpt1/*`) scheme of the earlier
+ * Polymarket event comments, still written alongside LTP-1 for iOS/Orb. LTP-1:
  *
  * - `tags[]` — the sorted derived tag set (queryable); a pure asset post's tags
  *   MUST exactly equal the derived set (`ltp1` + type/network/category/entity or
@@ -42,27 +42,34 @@ export const LTP1_CONTEXT_ATTRIBUTE_KEY = 'ltp1.context';
 export const FIREFLY_POSITION_ATTRIBUTE_KEY = 'firefly.position';
 
 /** Perps market tags (Hyperliquid is currently the only perps platform). */
-export const LTP1_TYPE_HYPERLIQUID_PERP_MARKET_TAG = 'ltp1/type/hyperliquid-perp-market';
-/** `hyperliquid-mainnet` — the live protocol posts' network spelling (NOT bare `hyperliquid`). */
-const LTP1_NETWORK_HYPERLIQUID_TAG = 'ltp1/network/hyperliquid-mainnet';
-const LTP1_PLATFORM_HYPERLIQUID_TAG = 'ltp1/platform/hyperliquid';
-const LTP1_CATEGORY_DERIVATIVES_TAG = 'ltp1/category/derivatives';
-const LTP1_CATEGORY_PERPETUALS_TAG = 'ltp1/category/derivatives/perpetuals';
+const LTP1_TYPE_HYPERLIQUID_PERP_MARKET_TAG = 'ltp1/type/hyperliquid-perp-market';
+/**
+ * Perps posts carry BOTH network spellings: the spec (§3) and the Android app
+ * write `hyperliquid`, while web's earlier comments wrote `hyperliquid-mainnet`.
+ */
+export const LTP1_NETWORK_HYPERLIQUID_TAGS = ['ltp1/network/hyperliquid', 'ltp1/network/hyperliquid-mainnet'] as const;
+export const LTP1_PLATFORM_HYPERLIQUID_TAG = 'ltp1/platform/hyperliquid';
+export const LTP1_CATEGORY_DERIVATIVES_TAG = 'ltp1/category/derivatives';
+export const LTP1_CATEGORY_PERPETUALS_TAG = 'ltp1/category/derivatives/perpetuals';
 
 /** Onchain-asset (token page) tags. */
-export const LTP1_TYPE_ONCHAIN_ASSET_TAG = 'ltp1/type/onchain-asset';
+const LTP1_TYPE_ONCHAIN_ASSET_TAG = 'ltp1/type/onchain-asset';
 const LTP1_TYPE_ONCHAIN_ASSET_TOKEN_TAG = 'ltp1/type/onchain-asset/token';
 const LTP1_CATEGORY_ASSET_TAG = 'ltp1/category/asset';
 
 /** CAIP-2 network ids of the chains the spec's native registry covers. */
 const LTP1_ETHEREUM_NETWORK = 'eip155:1';
 export const LTP1_BITCOIN_NETWORK = 'bip122:000000000019d6689c085ae165831e93';
-const LTP1_SOLANA_NETWORK = 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp';
+/** Solana mainnet namespace inside asset ids (`solana:5eyk…/token:<mint>`). */
+export const LTP1_SOLANA_ASSET_NAMESPACE = 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp';
+/** Solana's context `network` marker (spec §4.1): the bare chain name, not the CAIP-2 id. */
+export const LTP1_SOLANA_NETWORK = 'solana';
+
 /** CoinGecko chain id of Solana mainnet (the only non-EVM contract chain web resolves). */
 const LTP1_SOLANA_CHAIN_ID = 101;
 
 /** Max unique tags on one Lens post (spec limit). */
-const LTP1_MAX_TAGS = 20;
+export const LTP1_MAX_TAGS = 20;
 /** Max UTF-8 bytes of a complete tag (spec limit). */
 export const LTP1_MAX_TAG_BYTES = 50;
 
@@ -76,12 +83,18 @@ export function isTokenPositionVisible(usdValue: number): boolean {
 
 // ---- Envelope ----------------------------------------------------------------------
 
-/** Hyperliquid perp-market context — always the FIRST of two adjacent contexts. */
+/**
+ * Hyperliquid perp-market context — always the FIRST of two adjacent contexts.
+ * `asset` + `market` repeat the companion's values because the Android reader
+ * only looks at the typed object; the spec's validator accepts the extra fields.
+ */
 interface Ltp1PerpsMarketContext {
     type: 'hyperliquid-perp-market';
     id: string;
     platform: 'hyperliquid';
     categories: ['derivatives/perpetuals'];
+    asset: number;
+    market: { name: string };
 }
 
 /**
@@ -100,7 +113,6 @@ interface Ltp1OnchainAssetContext {
     /** CAIP-19-style asset id, e.g. `eip155:1/erc20:0x…` or `eip155:1/slip44:60`. */
     id: string;
     categories: [`asset/${'native' | 'fungible-token'}`];
-    /** CAIP-2 network id. */
     network: string;
     data: {
         asset: {
@@ -124,7 +136,11 @@ interface Ltp1TokenEnvelope {
     contexts: [Ltp1OnchainAssetContext];
 }
 
-type Ltp1Envelope = Ltp1PerpsEnvelope | Ltp1TokenEnvelope;
+/** Any `{version, contexts}` envelope a producer stringifies into `ltp1.context`. */
+export interface Ltp1Envelope {
+    version: '1.0';
+    contexts: readonly object[];
+}
 
 // ---- Position side channel (firefly.position) --------------------------------------
 
@@ -155,7 +171,7 @@ export interface Ltp1TokenPosition {
 export type Ltp1FireflyPosition = Ltp1PerpsPosition | Ltp1TokenPosition;
 
 /** The `ltp1.context` attribute — ONE JSON attribute per post (spec layout). */
-function ltp1ContextAttribute(envelope: Ltp1Envelope): MetadataAttribute {
+export function ltp1ContextAttribute(envelope: Ltp1Envelope): MetadataAttribute {
     return { key: LTP1_CONTEXT_ATTRIBUTE_KEY, type: MetadataAttributeType.JSON, value: JSON.stringify(envelope) };
 }
 
@@ -164,7 +180,7 @@ export function fireflyPositionAttribute(position: Ltp1FireflyPosition): Metadat
     return { key: FIREFLY_POSITION_ATTRIBUTE_KEY, type: MetadataAttributeType.JSON, value: JSON.stringify(position) };
 }
 
-function isFiniteNumber(value: unknown): value is number {
+export function isFiniteNumber(value: unknown): value is number {
     return typeof value === 'number' && Number.isFinite(value);
 }
 
@@ -220,8 +236,11 @@ function utf8Bytes(text: string): number {
 /** Bytes of the SHA-256 prefix a digest uses: 160 bits → exactly 32 unpadded Base32 chars. */
 const LTP1_DIGEST_BYTES = 20;
 
+/** The digest namespaces of spec §4.1, §4.6 and §5.2 (the hash input is `ltp1:<kind>:<id>`). */
+export type Ltp1DigestKind = 'asset' | 'collection' | 'entity' | 'trade' | 'transaction';
+
 /** Raw digest body: SHA-256(`"ltp1:<kind>:<id>"`), first 20 bytes, lowercase unpadded Base32. */
-async function ltp1Digest(kind: 'asset' | 'entity', id: string): Promise<string> {
+export async function ltp1Digest(kind: Ltp1DigestKind, id: string): Promise<string> {
     const digest = new Uint8Array(
         await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`ltp1:${kind}:${id}`)),
     );
@@ -246,12 +265,11 @@ export function ltp1SlugLabel(text: string): string {
 }
 
 /**
- * `ltp1/{name|ticker}/<slug>` with the label truncated on UTF-8 character
+ * `<prefix><slug>` with the slugged label truncated on UTF-8 character
  * boundaries to the 50-byte tag ceiling. Throws when the label truncates to an
  * empty string (a producer MUST NOT publish a bare prefix tag).
  */
-function ltp1LabelTag(field: 'name' | 'ticker', label: string): string {
-    const prefix = `ltp1/${field}/`;
+export function ltp1LabelTag(prefix: string, label: string): string {
     const budget = LTP1_MAX_TAG_BYTES - utf8Bytes(prefix);
     let output = '';
     let bytes = 0;
@@ -263,18 +281,18 @@ function ltp1LabelTag(field: 'name' | 'ticker', label: string): string {
         bytes += size;
     }
 
-    if (!output) throw new Error(`LTP-1 ${field} label "${label}" truncates to an empty tag`);
+    if (!output) throw new Error(`LTP-1 label "${label}" truncates to an empty ${prefix} tag`);
     return prefix + output;
 }
 
 /** `ltp1/name/<slug(name)>` — label budget 40 bytes. */
 export function ltp1NameTag(name: string): string {
-    return ltp1LabelTag('name', name);
+    return ltp1LabelTag('ltp1/name/', name);
 }
 
 /** `ltp1/ticker/<slug(symbol)>` — label budget 38 bytes. */
 export function ltp1TickerTag(symbol: string): string {
-    return ltp1LabelTag('ticker', symbol);
+    return ltp1LabelTag('ltp1/ticker/', symbol);
 }
 
 // ---- Tag assembly ------------------------------------------------------------------
@@ -284,7 +302,7 @@ export function ltp1TickerTag(symbol: string): string {
  * bytes). A producer MUST NOT publish an invalid set — throw beats a post that
  * the protocol's validators reject after it is on-chain.
  */
-function assembleLtp1Tags(tags: string[]): string[] {
+export function assembleLtp1Tags(tags: string[]): string[] {
     const unique = [...new Set(tags)].sort();
     if (unique.length > LTP1_MAX_TAGS) {
         throw new Error(`LTP-1 tag count ${unique.length} exceeds limit of ${LTP1_MAX_TAGS}`);
@@ -313,29 +331,44 @@ export function ltp1PerpsMarketId(assetIndex: number): string {
 }
 
 /**
- * The perps entity tag: `ltp1/entity/<digest>` where digest =
- * SHA-256(`"ltp1:entity:<marketId>"`), first 20 bytes, lowercase Base32 — the
- * layout of the live protocol posts (read back from the spec's own §8.9.5
- * example post, slug `38chr90hd3fj33p42ds`). The v1.0 spec's §8.9 edited
- * examples keep the `xyz:<COIN>` spelling, but a `:` inside a tag is invalid
- * PostgreSQL tsquery syntax, so the Lens API rejects any filter containing it
- * (verified live: `PgError db error: syntax error in tsquery`) — the digest is
- * the only queryable form. Async (Web Crypto); callers cache per assetIndex.
+ * The perps entity DIGEST tag: `ltp1/entity/<digest>` where digest =
+ * SHA-256(`"ltp1:entity:<marketId>"`), first 20 bytes, lowercase Base32 —
+ * what web has written since FW-8341 (read back from the protocol's own §8.9.5
+ * post, slug `38chr90hd3fj33p42ds`). Async (Web Crypto); callers cache per assetIndex.
  */
 export async function ltp1PerpsEntityTag(assetIndex: number): Promise<string> {
     return `ltp1/entity/${await ltp1Digest('entity', ltp1PerpsMarketId(assetIndex))}`;
 }
 
+/** Characters a coin may contain for its raw entity tag to be usable in a Lens tag filter. */
+const LTP1_QUERYABLE_COIN_PATTERN = /^[A-Za-z0-9]+$/;
+
 /**
- * Per-market Comments query (`tags.all`): the entity digest alone could
- * theoretically collide across kinds, so the perp-market type tag scopes the
- * feed to this market family.
+ * The RAW perps entity tag `ltp1/entity/<coin>` (spec §3/§5.2 and the Android
+ * app, e.g. `ltp1/entity/BTC`), or null when the coin cannot be queried: the
+ * Lens API feeds tag filters to PostgreSQL `to_tsquery`, and a `:` (HIP-3 names
+ * such as `xyz:XYZ100`) or other tsquery operators make it reject the whole
+ * filter (verified live: `PgError db error: syntax error in tsquery`).
  */
-export async function ltp1PerpsQueryTags(assetIndex: number): Promise<string[]> {
-    return [await ltp1PerpsEntityTag(assetIndex), LTP1_TYPE_HYPERLIQUID_PERP_MARKET_TAG];
+export function ltp1PerpsRawEntityTag(coin: string): string | null {
+    if (!LTP1_QUERYABLE_COIN_PATTERN.test(coin)) return null;
+    const tag = `ltp1/entity/${coin}`;
+    return utf8Bytes(tag) <= LTP1_MAX_TAG_BYTES ? tag : null;
 }
 
-/** Perps envelope: market context + its untyped companion (spec §8.9.5 layout). */
+/**
+ * Both entity tags of a perps market: the digest always, the raw coin tag when
+ * it is queryable — so web reads Android's posts and Android reads web's.
+ */
+export function ltp1PerpsEntityTags(entityDigestTag: string, coin: string): string[] {
+    const raw = ltp1PerpsRawEntityTag(coin);
+    return raw ? [entityDigestTag, raw] : [entityDigestTag];
+}
+
+/**
+ * Perps envelope: the spec's §8.9.5 market context + untyped companion, with
+ * `asset`/`market` also on the typed object for the Android reader.
+ */
 export function ltp1PerpsEnvelope({ coin, assetIndex }: { coin: string; assetIndex: number }): Ltp1PerpsEnvelope {
     return {
         version: '1.0',
@@ -345,23 +378,29 @@ export function ltp1PerpsEnvelope({ coin, assetIndex }: { coin: string; assetInd
                 id: ltp1PerpsMarketId(assetIndex),
                 platform: 'hyperliquid',
                 categories: ['derivatives/perpetuals'],
+                asset: assetIndex,
+                market: { name: coin },
             },
             { asset: assetIndex, market: { name: coin } },
         ],
     };
 }
 
-/** The full 7-tag perps set — byte-identical to the live protocol post's tags (asset 0 = BTC). */
-export async function buildLtp1PerpsTags(assetIndex: number): Promise<string[]> {
+function perpsMarketTags(entityDigestTag: string, coin: string): string[] {
     return assembleLtp1Tags([
         LTP1_ROOT_TAG,
         LTP1_CATEGORY_DERIVATIVES_TAG,
         LTP1_CATEGORY_PERPETUALS_TAG,
-        await ltp1PerpsEntityTag(assetIndex),
-        LTP1_NETWORK_HYPERLIQUID_TAG,
+        ...ltp1PerpsEntityTags(entityDigestTag, coin),
+        ...LTP1_NETWORK_HYPERLIQUID_TAGS,
         LTP1_PLATFORM_HYPERLIQUID_TAG,
         LTP1_TYPE_HYPERLIQUID_PERP_MARKET_TAG,
     ]);
+}
+
+/** The full perps market tag set (both entity spellings, both network spellings). */
+export async function buildLtp1PerpsTags(assetIndex: number, coin: string): Promise<string[]> {
+    return perpsMarketTags(await ltp1PerpsEntityTag(assetIndex), coin);
 }
 
 // ---- Token family ------------------------------------------------------------------
@@ -370,7 +409,7 @@ export async function buildLtp1PerpsTags(assetIndex: number): Promise<string[]> 
 export interface Ltp1ResolvedTokenAsset {
     /** CAIP-19-style asset id, e.g. `eip155:1/erc20:0x…` or `eip155:1/slip44:60`. */
     assetId: string;
-    /** CAIP-2 network id. */
+    /** Context network: CAIP-2 for EVM/Bitcoin, the bare `solana` marker for Solana. */
     network: string;
     kind: 'native' | 'fungible-token';
     standard: 'slip44' | 'erc20' | 'spl-token';
@@ -403,7 +442,7 @@ const LTP1_NATIVE_REGISTRY: Readonly<Record<string, Ltp1ResolvedTokenAsset>> = {
         decimals: 8,
     },
     solana: {
-        assetId: `${LTP1_SOLANA_NETWORK}/slip44:501`,
+        assetId: `${LTP1_SOLANA_ASSET_NAMESPACE}/slip44:501`,
         network: LTP1_SOLANA_NETWORK,
         kind: 'native',
         standard: 'slip44',
@@ -455,7 +494,7 @@ export function resolveLtp1TokenAsset({
     if (resolvedChainId === LTP1_SOLANA_CHAIN_ID) {
         if (!isValidAddressSolana(resolvedAddress)) return null;
         return {
-            assetId: `${LTP1_SOLANA_NETWORK}/token:${resolvedAddress}`,
+            assetId: `${LTP1_SOLANA_ASSET_NAMESPACE}/token:${resolvedAddress}`,
             network: LTP1_SOLANA_NETWORK,
             kind: 'fungible-token',
             standard: 'spl-token',
@@ -478,20 +517,12 @@ export function resolveLtp1TokenAsset({
     return null;
 }
 
-/** CAIP-2 network id → `ltp1/network/…` tag segment (the registry's three spellings). */
-function ltp1NetworkTagSegment(network: string): string {
-    if (network.startsWith('eip155:')) return network.slice('eip155:'.length);
-    if (network === LTP1_BITCOIN_NETWORK) return 'bitcoin-mainnet';
-    if (network === LTP1_SOLANA_NETWORK) return 'solana-mainnet';
+/** Context network → `ltp1/network/…` tag (spec §4.1: EVM chain id, `bitcoin-mainnet`, `solana`). */
+export function ltp1NetworkTag(network: string): string {
+    if (/^eip155:[1-9][0-9]*$/.test(network)) return `ltp1/network/${network.slice('eip155:'.length)}`;
+    if (network === LTP1_BITCOIN_NETWORK) return 'ltp1/network/bitcoin-mainnet';
+    if (network === LTP1_SOLANA_NETWORK) return 'ltp1/network/solana';
     throw new Error(`LTP-1 unsupported asset network: ${network}`);
-}
-
-/**
- * Token-scoped Comments query (`tags.all`): the asset digest is globally unique
- * (SHA-256 of the asset id); the type tag keeps the query honest about intent.
- */
-export function ltp1TokenQueryTags(digestTag: string): string[] {
-    return [digestTag, LTP1_TYPE_ONCHAIN_ASSET_TAG];
 }
 
 /** Token envelope: the single onchain-asset context (no snapshot needed). */
@@ -529,7 +560,7 @@ export function buildLtp1TokenTags(asset: Ltp1ResolvedTokenAsset, digestTag: str
         LTP1_ROOT_TAG,
         LTP1_TYPE_ONCHAIN_ASSET_TAG,
         LTP1_TYPE_ONCHAIN_ASSET_TOKEN_TAG,
-        `ltp1/network/${ltp1NetworkTagSegment(asset.network)}`,
+        ltp1NetworkTag(asset.network),
         LTP1_CATEGORY_ASSET_TAG,
         `ltp1/category/asset/${asset.kind}`,
         digestTag,
@@ -552,7 +583,7 @@ export interface OrbCommentMetadataPayload {
 }
 
 /**
- * Perps comment payload: the 7-tag set + the market envelope (+ position
+ * Perps comment payload: the market tag set + the market envelope (+ position
  * snapshot). The entity digest is Web Crypto–async, so it comes in
  * pre-computed (the page caches it per assetIndex) — with it supplied, this
  * builder is synchronous.
@@ -570,15 +601,7 @@ export function buildLtp1PerpsCommentPayload({
     entityTag: string;
 }): OrbCommentMetadataPayload {
     return {
-        lpt1Tags: assembleLtp1Tags([
-            LTP1_ROOT_TAG,
-            LTP1_CATEGORY_DERIVATIVES_TAG,
-            LTP1_CATEGORY_PERPETUALS_TAG,
-            entityTag,
-            LTP1_NETWORK_HYPERLIQUID_TAG,
-            LTP1_PLATFORM_HYPERLIQUID_TAG,
-            LTP1_TYPE_HYPERLIQUID_PERP_MARKET_TAG,
-        ]),
+        lpt1Tags: perpsMarketTags(entityTag, coin),
         lpt1Attributes: [
             ltp1ContextAttribute(ltp1PerpsEnvelope({ coin, assetIndex })),
             ...(position ? [fireflyPositionAttribute(position)] : []),

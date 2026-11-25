@@ -17,13 +17,11 @@ import {
     ltp1PerpsEntityTag,
     ltp1PerpsEnvelope,
     ltp1PerpsMarketId,
-    ltp1PerpsQueryTags,
+    ltp1PerpsRawEntityTag,
     ltp1SlugLabel,
     ltp1TickerTag,
     ltp1TokenEnvelope,
-    ltp1TokenQueryTags,
     LTP1_ROOT_TAG,
-    LTP1_TYPE_ONCHAIN_ASSET_TAG,
     readFireflyPosition,
     resolveLtp1TokenAsset,
     type Ltp1PerpsPosition,
@@ -38,10 +36,7 @@ const BONK_MINT = 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263';
 const utf8Bytes = (text: string) => new TextEncoder().encode(text).length;
 
 describe('perps family (LTP-1 §8.9.5)', () => {
-    test('entity tag digests the canonical market id (live post 38chr90hd3fj33p42ds, asset 0 = BTC)', async () => {
-        // The spec sheet's `xyz:<COIN>` spelling cannot be queried: a `:` in a
-        // tag is invalid PostgreSQL tsquery syntax and the Lens API rejects the
-        // filter (verified live). The protocol's own posts digest the market id.
+    test('entity digest tag hashes the canonical market id (live post 38chr90hd3fj33p42ds, asset 0 = BTC)', async () => {
         expect(await ltp1PerpsEntityTag(0)).toBe('ltp1/entity/xzittrbuu6hab2ym4tnyxoxwtwdmy4an');
         expect(await ltp1PerpsEntityTag(1)).not.toBe(await ltp1PerpsEntityTag(0));
     });
@@ -52,26 +47,34 @@ describe('perps family (LTP-1 §8.9.5)', () => {
         expect(await ltp1PerpsEntityTag(110000)).not.toBe(await ltp1PerpsEntityTag(0));
     });
 
-    test('query tags scope per market: entity digest + perp-market type', async () => {
-        expect(await ltp1PerpsQueryTags(0)).toEqual([
-            'ltp1/entity/xzittrbuu6hab2ym4tnyxoxwtwdmy4an',
-            'ltp1/type/hyperliquid-perp-market',
-        ]);
+    test('raw entity tag is the spec/Android `ltp1/entity/<coin>` form, null when the Lens filter would reject it', () => {
+        expect(ltp1PerpsRawEntityTag('BTC')).toBe('ltp1/entity/BTC');
+        expect(ltp1PerpsRawEntityTag('kPEPE')).toBe('ltp1/entity/kPEPE');
+        expect(ltp1PerpsRawEntityTag('xyz:XYZ100')).toBeNull(); // `:` breaks to_tsquery
+        expect(ltp1PerpsRawEntityTag('A B')).toBeNull();
+        expect(ltp1PerpsRawEntityTag('A'.repeat(39))).toBeNull(); // 12 + 39 > 50 bytes
     });
 
-    test('tag set is byte-identical to the live protocol post, sorted, 7 tags', async () => {
-        expect(await buildLtp1PerpsTags(0)).toEqual([
+    test("tag set: the §8.9.5 tags (raw coin entity, `hyperliquid` network) plus web's digest + `hyperliquid-mainnet`", async () => {
+        expect(await buildLtp1PerpsTags(0, 'BTC')).toEqual([
             'ltp1',
             'ltp1/category/derivatives',
             'ltp1/category/derivatives/perpetuals',
+            'ltp1/entity/BTC',
             'ltp1/entity/xzittrbuu6hab2ym4tnyxoxwtwdmy4an',
+            'ltp1/network/hyperliquid',
             'ltp1/network/hyperliquid-mainnet',
             'ltp1/platform/hyperliquid',
             'ltp1/type/hyperliquid-perp-market',
         ]);
     });
 
-    test('envelope deep-equals the §8.9.5 layout (market context + untyped companion)', () => {
+    test('a HIP-3 coin keeps only the digest entity tag', async () => {
+        const tags = await buildLtp1PerpsTags(110000, 'xyz:XYZ100');
+        expect(tags.filter((tag) => tag.startsWith('ltp1/entity/'))).toEqual([await ltp1PerpsEntityTag(110000)]);
+    });
+
+    test('envelope keeps the §8.9.5 companion and repeats asset/market on the typed object for Android', () => {
         expect(ltp1PerpsEnvelope({ coin: 'BTC', assetIndex: 0 })).toEqual({
             version: '1.0',
             contexts: [
@@ -80,16 +83,12 @@ describe('perps family (LTP-1 §8.9.5)', () => {
                     id: 'hyperliquid:mainnet:perp:0',
                     platform: 'hyperliquid',
                     categories: ['derivatives/perpetuals'],
+                    asset: 0,
+                    market: { name: 'BTC' },
                 },
                 { asset: 0, market: { name: 'BTC' } },
             ],
         });
-    });
-
-    test('envelope serializes to the exact spec JSON (key order included)', () => {
-        expect(JSON.stringify(ltp1PerpsEnvelope({ coin: 'BTC', assetIndex: 0 }))).toBe(
-            '{"version":"1.0","contexts":[{"type":"hyperliquid-perp-market","id":"hyperliquid:mainnet:perp:0","platform":"hyperliquid","categories":["derivatives/perpetuals"]},{"asset":0,"market":{"name":"BTC"}}]}',
-        );
     });
 });
 
@@ -259,6 +258,8 @@ describe('resolveLtp1TokenAsset', () => {
         });
         expect(asset).toMatchObject({
             assetId: `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp/token:${BONK_MINT}`,
+            // spec §4.1: the context network is the bare `solana` marker, not the CAIP-2 id
+            network: 'solana',
             standard: 'spl-token',
             decimals: 5,
         });
@@ -368,10 +369,28 @@ describe('token family tags + envelope (verified against published posts)', () =
         });
     });
 
-    test('query tags are digest + the onchain-asset type tag', () => {
-        expect(ltp1TokenQueryTags('ltp1/asset/q2wnpihv5g7kpnmozxryor5sao2l7vpr')).toEqual([
-            'ltp1/asset/q2wnpihv5g7kpnmozxryor5sao2l7vpr',
-            LTP1_TYPE_ONCHAIN_ASSET_TAG,
+    test('Solana USDC tag set matches the spec asset example (network tag `ltp1/network/solana`)', async () => {
+        const usdcMint = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
+        const usdc = resolveLtp1TokenAsset({
+            token: {
+                id: 'usd-coin',
+                name: 'USD Coin',
+                symbol: 'USDC',
+                chainId: 101,
+                address: usdcMint,
+                platform_info: [{ chain_name: 'solana', token_address: usdcMint, decimals: 6, swap: 1, chain_id: 101 }],
+            },
+        })!;
+        expect(buildLtp1TokenTags(usdc, await ltp1AssetDigestTag(usdc.assetId))).toEqual([
+            'ltp1',
+            'ltp1/asset/og42y7pyjqtvkyvnchfaato7yvzb7ody',
+            'ltp1/category/asset',
+            'ltp1/category/asset/fungible-token',
+            'ltp1/name/usd-coin',
+            'ltp1/network/solana',
+            'ltp1/ticker/usdc',
+            'ltp1/type/onchain-asset',
+            'ltp1/type/onchain-asset/token',
         ]);
     });
 });
@@ -460,7 +479,7 @@ describe('compose payloads', () => {
     test('perps payload: tag set + ltp1.context envelope + firefly.position snapshot', async () => {
         const entityTag = await ltp1PerpsEntityTag(0);
         const payload = buildLtp1PerpsCommentPayload({ coin: 'BTC', assetIndex: 0, position: perps, entityTag });
-        expect(payload.lpt1Tags).toEqual(await buildLtp1PerpsTags(0));
+        expect(payload.lpt1Tags).toEqual(await buildLtp1PerpsTags(0, 'BTC'));
         expect(payload.lpt1Attributes).toEqual([
             {
                 key: LTP1_CONTEXT_ATTRIBUTE_KEY,

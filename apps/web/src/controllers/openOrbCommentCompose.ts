@@ -1,7 +1,8 @@
 import { Source } from '@dimensiondev/enums';
 
 import { openComposeModal } from '#/controllers/openComposeModal.js';
-import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
+import type { Lpt1PositionInput } from '#/helpers/lpt1.js';
+import { buildPolymarketEventCommentPayload, type Ltp1PolymarketEventInput } from '#/helpers/ltp1Producers.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 
@@ -10,6 +11,8 @@ export interface OpenOrbCommentComposeOptions {
     eventSlug: string;
     /** The author's position in the event, if any (emits position signal + data tags + attributes). */
     position?: Lpt1PositionInput;
+    /** The event's LTP-1 identity; null when it has no canonical Polymarket event id (legacy tags only). */
+    event?: Ltp1PolymarketEventInput | null;
 }
 
 /**
@@ -39,14 +42,15 @@ export function openCommentCompose({
 }
 
 /**
- * Open the compose modal pre-filled to publish a Polymarket event Orb (legacy
- * `lpt1/*`) comment, built by `buildOrbComposePayload` (shared with the reply
- * path in `OrbCommentCell` so a root comment and a reply can't drift). No
+ * Open the compose modal pre-filled to publish a Polymarket event comment: an
+ * LTP-1 `polymarket-market` post that also carries the legacy `lpt1/*` tags
+ * (`buildPolymarketEventCommentPayload`; the legacy half is shared with the
+ * reply path in `OrbCommentCell` so a root comment and a reply can't drift). No
  * channel is passed, so the composer defaults to #Home, which publish drops
  * (`resolveValidChannel` in postToFireflyLens) into a plain public root post —
  * the same as perps/token comments; the World Cup interop tags stay FIFA-only
  * (`fifwc*`).
  */
-export function openOrbCommentCompose({ eventSlug, position }: OpenOrbCommentComposeOptions) {
-    return openCommentCompose(buildOrbComposePayload({ eventSlug, position }));
+export async function openOrbCommentCompose({ eventSlug, position, event }: OpenOrbCommentComposeOptions) {
+    return openCommentCompose(await buildPolymarketEventCommentPayload({ eventSlug, event, position }));
 }

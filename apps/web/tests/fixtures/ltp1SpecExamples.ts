@@ -1,0 +1,462 @@
+/**
+ * LTP-1 v1.0 spec §8.9 examples, copied verbatim from DimensionDev/Lens_Tag_Protocol
+ * (`examples/approved-section-8.9.json`, `swap-posts.json`, `creator-posts.json`).
+ * §8.9.2/§8.9.4/§8.9.8 are structural: some values are placeholders.
+ */
+export const LTP1_SPEC_EXAMPLES = {
+    s8_9_1: {
+        tags: [
+            'ltp1',
+            'ltp1/category/prediction-market',
+            'ltp1/category/sports',
+            'ltp1/category/sports/basketball',
+            'ltp1/entity/gbqlsexqzmehmy3fjmjzvb6k5vorv6kr',
+            'ltp1/platform/polymarket',
+            'ltp1/type/polymarket-market',
+        ],
+        envelope: {
+            version: '1.0',
+            contexts: [
+                {
+                    type: 'polymarket-market',
+                    id: 'polymarket:event:31552',
+                    platform: 'polymarket',
+                    categories: ['prediction-market', 'sports/basketball'],
+                    data: {
+                        market: {
+                            id: '31552',
+                            slug: 'presidential-election-winner-2028',
+                            title: 'Presidential Election Winner 2028',
+                            icon: 'https://polymarket-upload.s3.us-east-2.amazonaws.com/presidential-election-winner-2024-afdda358-219d-448a-abb5-ba4d14118d71.png',
+                            version: 'v1',
+                            gameId: '',
+                        },
+                    },
+                },
+            ],
+        },
+    },
+    s8_9_2: {
+        tags: [
+            'ltp1',
+            'ltp1/category/prediction-market',
+            'ltp1/category/sports',
+            'ltp1/category/sports/basketball',
+            'ltp1/entity/gbqlsexqzmehmy3fjmjzvb6k5vorv6kr',
+            'ltp1/network/137',
+            'ltp1/platform/polymarket',
+            'ltp1/trade/7yozkqlu4b2n7kswctho6xdfbqx3774y',
+            'ltp1/transaction/oxej6spldbzseeidvjdbxbmunm7ibwbg',
+            'ltp1/type/polymarket-trade',
+        ],
+        envelope: {
+            version: '1.0',
+            contexts: [
+                {
+                    type: 'polymarket-trade',
+                    id: 'polymarket:trade:0xc906b71b7ba8fc38bf7f289396f90627c4a86e7ba69ce95394c2635f15cd05d0',
+                    platform: 'polymarket',
+                    categories: ['prediction-market', 'sports/basketball'],
+                    data: {
+                        market: {
+                            id: '31552',
+                            slug: 'presidential-election-winner-2028',
+                            title: 'Presidential Election Winner 2028',
+                            icon: 'https://polymarket-upload.s3.us-east-2.amazonaws.com/presidential-election-winner-2024-afdda358-219d-448a-abb5-ba4d14118d71.png',
+                            version: 'v1',
+                            gameId: '',
+                        },
+                        trade: {
+                            condition_id: '<string>',
+                            icon: '<string>',
+                            outcome: '<string>',
+                            outcome_index: 123,
+                            price: 123,
+                            proxy_wallet: '<string>',
+                            side: '<string>',
+                            size: 123,
+                            timestamp: 123,
+                            title: '<string>',
+                            token_id: '<string>',
+                            transaction_hash: '<string>',
+                        },
+                    },
+                },
+            ],
+        },
+    },
+    s8_9_4: {
+        tags: [
+            'ltp1',
+            'ltp1/category/defi',
+            'ltp1/category/defi/swap',
+            'ltp1/fromAsset/name/wrapped-ether',
+            'ltp1/fromAsset/rf2wrqpgtyqa24lmb5hy2m5wu55p5swq',
+            'ltp1/fromAsset/symbol/weth',
+            'ltp1/network/1',
+            'ltp1/platform/uniswap-v3',
+            'ltp1/toAsset/name/wrapped-ether',
+            'ltp1/toAsset/rf2wrqpgtyqa24lmb5hy2m5wu55p5swq',
+            'ltp1/toAsset/symbol/weth',
+            'ltp1/transaction/6cuzcjar4am7chh5ndxhb72rkspbdynj',
+            'ltp1/type/token-swap',
+        ],
+        envelope: {
+            version: '1.0',
+            contexts: [
+                {
+                    type: 'token-swap',
+                    id: 'eip155:1/tx:0xeb70c19d52295b339b3e5d95aadbb49972a18190c924f076ba4f65aa40e7e15d',
+                    platform: 'uniswap-v3',
+                    categories: ['defi/swap'],
+                    network: 'eip155:1',
+                    data: {
+                        fromAsset: {
+                            assetId: 'eip155:1/erc20:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
+                            name: 'Wrapped Ether',
+                            symbol: 'WETH',
+                            decimals: 18,
+                            quantity: {
+                                raw: '1259130852100000000',
+                                decimals: 18,
+                                display: '1.2591308521',
+                            },
+                        },
+                        toAsset: {
+                            assetId: 'eip155:1/erc20:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
+                            name: 'Wrapped Ether',
+                            symbol: 'WETH',
+                            decimals: 18,
+                            quantity: {
+                                raw: '1259130852100000000',
+                                decimals: 18,
+                                display: '1.2591308521',
+                            },
+                        },
+                        side: '[buy/sell/swap]',
+                        txType: 'swap/bridge/xxxxxx',
+                        txHash: 'xxxxx',
+                        usd_value: '2500.00',
+                        timestamp: 1793856076,
+                        platform: {
+                            chain: '1',
+                            address: '0xe592427a0aece92de3edee1f18e0157c05861564',
+                        },
+                    },
+                },
+            ],
+        },
+    },
+    s8_9_5: {
+        tags: [
+            'ltp1',
+            'ltp1/category/derivatives',
+            'ltp1/category/derivatives/perpetuals',
+            'ltp1/entity/xyz:BTC',
+            'ltp1/network/hyperliquid',
+            'ltp1/platform/hyperliquid',
+            'ltp1/type/hyperliquid-perp-market',
+        ],
+        envelope: {
+            version: '1.0',
+            contexts: [
+                {
+                    type: 'hyperliquid-perp-market',
+                    id: 'hyperliquid:mainnet:perp:0',
+                    platform: 'hyperliquid',
+                    categories: ['derivatives/perpetuals'],
+                },
+                {
+                    asset: 0,
+                    market: {
+                        name: 'BTC',
+                    },
+                },
+            ],
+        },
+    },
+    s8_9_8: {
+        tags: [
+            'ltp1',
+            'ltp1/category/derivatives',
+            'ltp1/category/derivatives/perpetuals',
+            'ltp1/entity/xyz:BTC',
+            'ltp1/network/hyperliquid',
+            'ltp1/platform/hyperliquid',
+            'ltp1/trade/trda23f4ykqrylzn4rcvtxke2rimqtsq',
+            'ltp1/type/hyperliquid-perp-trade',
+        ],
+        envelope: {
+            version: '1.0',
+            contexts: [
+                {
+                    type: 'hyperliquid-perp-trade',
+                    id: 'hyperliquid:mainnet:trade:0x1111111111111111111111111111111111111111111111111111111111111111',
+                    platform: 'hyperliquid',
+                    categories: ['derivatives/perpetuals'],
+                    data: {
+                        marketId: 'hyperliquid:mainnet:perp:0',
+                        asset: '0',
+                        coin: 'BTC',
+                        user: '0x368a9c423d0ce3d9887950125b1db4bb306c1b7d',
+                        tid: '639964898189202',
+                        oid: '595226986632',
+                        side: 'B',
+                        dir: 'Open Long',
+                        px: '80394.0',
+                        sz: '0.00018',
+                        time: '1793856076',
+                        priceQuote: 'iso4217:USD',
+                        fee: '0.000463',
+                        feeToken: 'USDC',
+                        closedPnl: '0.0',
+                        leverage: 10,
+                        txHash: '0x1111111111111111111111111111111111111111111111111111111111111111',
+                    },
+                },
+            ],
+        },
+    },
+    s8_9_15: {
+        tags: [
+            'ltp1',
+            'ltp1/category/defi',
+            'ltp1/category/defi/swap',
+            'ltp1/fromAsset/name/wrapped-ether',
+            'ltp1/fromAsset/rf2wrqpgtyqa24lmb5hy2m5wu55p5swq',
+            'ltp1/fromAsset/symbol/weth',
+            'ltp1/network/1',
+            'ltp1/platform/uniswap-v3',
+            'ltp1/toAsset/name/usd-coin',
+            'ltp1/toAsset/symbol/usdc',
+            'ltp1/toAsset/tgn3suithzdny6ep4kc7rum3tl7giaek',
+            'ltp1/transaction/khcihacarltnepvfqbbcpw6aklyr42k4',
+            'ltp1/type/token-swap',
+        ],
+        envelope: {
+            version: '1.0',
+            contexts: [
+                {
+                    type: 'token-swap',
+                    id: 'eip155:1/tx:0x1de2c07344c1fe77a29df0989fdb4e822e1aa7263df1a94d77ab66951277568d',
+                    platform: 'uniswap-v3',
+                    categories: ['defi/swap'],
+                    network: 'eip155:1',
+                    data: {
+                        fromAsset: {
+                            assetId: 'eip155:1/erc20:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
+                            name: 'Wrapped Ether',
+                            symbol: 'WETH',
+                            decimals: 18,
+                            quantity: {
+                                raw: '4758962583157761065',
+                                decimals: 18,
+                                display: '4.758962583157761065',
+                            },
+                        },
+                        toAsset: {
+                            assetId: 'eip155:1/erc20:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
+                            name: 'USD Coin',
+                            symbol: 'USDC',
+                            decimals: 6,
+                            quantity: {
+                                raw: '11518554763',
+                                decimals: 6,
+                                display: '11518.554763',
+                            },
+                        },
+                        side: 'sell',
+                        txType: 'swap',
+                        txHash: '0x1de2c07344c1fe77a29df0989fdb4e822e1aa7263df1a94d77ab66951277568d',
+                    },
+                },
+            ],
+        },
+    },
+    s8_9_16: {
+        tags: [
+            'ltp1',
+            'ltp1/category/defi',
+            'ltp1/category/defi/bridge',
+            'ltp1/fromAsset/name/usd-coin',
+            'ltp1/fromAsset/symbol/usdc',
+            'ltp1/fromAsset/tgn3suithzdny6ep4kc7rum3tl7giaek',
+            'ltp1/network/1',
+            'ltp1/network/8453',
+            'ltp1/platform/across',
+            'ltp1/toAsset/6neq2ftv36uautckdevb6zqtpvquabve',
+            'ltp1/toAsset/name/usd-coin',
+            'ltp1/toAsset/symbol/usdc',
+            'ltp1/transaction/v7t2xshdvbaxyfnrllaz4uupcrg7jx44',
+            'ltp1/type/token-swap',
+        ],
+        envelope: {
+            version: '1.0',
+            contexts: [
+                {
+                    type: 'token-swap',
+                    id: 'eip155:1/tx:0x4a4c53bc561d17a94c393fbd6ccdba0c755758e2ded4746997ddff881212e8a1',
+                    platform: 'across',
+                    categories: ['defi/bridge'],
+                    network: 'eip155:1',
+                    data: {
+                        fromAsset: {
+                            assetId: 'eip155:1/erc20:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
+                            name: 'USD Coin',
+                            symbol: 'USDC',
+                            decimals: 6,
+                            quantity: {
+                                raw: '105000000',
+                                decimals: 6,
+                                display: '105',
+                            },
+                        },
+                        toAsset: {
+                            assetId: 'eip155:8453/erc20:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913',
+                            name: 'USD Coin',
+                            symbol: 'USDC',
+                            decimals: 6,
+                            quantity: {
+                                raw: '105000000',
+                                decimals: 6,
+                                display: '105',
+                            },
+                        },
+                        side: 'swap',
+                        txType: 'bridge',
+                        txHash: '0x4a4c53bc561d17a94c393fbd6ccdba0c755758e2ded4746997ddff881212e8a1',
+                    },
+                },
+            ],
+        },
+    },
+    s8_9_17: {
+        tags: [
+            'ltp1',
+            'ltp1/category/defi',
+            'ltp1/category/defi/swap',
+            'ltp1/fromAsset/name/wrapped-ether',
+            'ltp1/fromAsset/rf2wrqpgtyqa24lmb5hy2m5wu55p5swq',
+            'ltp1/fromAsset/symbol/weth',
+            'ltp1/network/1',
+            'ltp1/platform/uniswap-v3',
+            'ltp1/toAsset/name/usd-coin',
+            'ltp1/toAsset/symbol/usdc',
+            'ltp1/toAsset/tgn3suithzdny6ep4kc7rum3tl7giaek',
+            'ltp1/transaction/khcihacarltnepvfqbbcpw6aklyr42k4',
+            'ltp1/type/token-swap',
+        ],
+        envelope: {
+            version: '1.0',
+            contexts: [
+                {
+                    type: 'token-swap',
+                    id: 'eip155:1/tx:0x1de2c07344c1fe77a29df0989fdb4e822e1aa7263df1a94d77ab66951277568d',
+                    platform: 'uniswap-v3',
+                    categories: ['defi/swap'],
+                    network: 'eip155:1',
+                    data: {
+                        fromAsset: {
+                            assetId: 'eip155:1/erc20:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
+                            name: 'Wrapped Ether',
+                            symbol: 'WETH',
+                            decimals: 18,
+                            quantity: {
+                                raw: '4758962583157761065',
+                                decimals: 18,
+                                display: '4.758962583157761065',
+                            },
+                        },
+                        toAsset: {
+                            assetId: 'eip155:1/erc20:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
+                            name: 'USD Coin',
+                            symbol: 'USDC',
+                            decimals: 6,
+                            quantity: {
+                                raw: '11518554763',
+                                decimals: 6,
+                                display: '11518.554763',
+                            },
+                        },
+                        side: 'sell',
+                        txType: 'swap',
+                        txHash: '0x1de2c07344c1fe77a29df0989fdb4e822e1aa7263df1a94d77ab66951277568d',
+                    },
+                    creatorIdentities: {
+                        wallet: {
+                            senderWallet: '0xb1056bf4c1dfe45e627d027f498e5338b73f206b',
+                        },
+                        identities: {
+                            platform: 'firefly',
+                            id: '123e4567-e89b-42d3-a456-426614174000',
+                            name: 'Illustrative creator',
+                            handle: 'example_creator',
+                        },
+                    },
+                },
+            ],
+        },
+    },
+    s8_9_18: {
+        tags: [
+            'ltp1',
+            'ltp1/category/defi',
+            'ltp1/category/defi/bridge',
+            'ltp1/fromAsset/name/usd-coin',
+            'ltp1/fromAsset/symbol/usdc',
+            'ltp1/fromAsset/tgn3suithzdny6ep4kc7rum3tl7giaek',
+            'ltp1/network/1',
+            'ltp1/network/8453',
+            'ltp1/platform/across',
+            'ltp1/toAsset/6neq2ftv36uautckdevb6zqtpvquabve',
+            'ltp1/toAsset/name/usd-coin',
+            'ltp1/toAsset/symbol/usdc',
+            'ltp1/transaction/v7t2xshdvbaxyfnrllaz4uupcrg7jx44',
+            'ltp1/type/token-swap',
+        ],
+        envelope: {
+            version: '1.0',
+            contexts: [
+                {
+                    type: 'token-swap',
+                    id: 'eip155:1/tx:0x4a4c53bc561d17a94c393fbd6ccdba0c755758e2ded4746997ddff881212e8a1',
+                    platform: 'across',
+                    categories: ['defi/bridge'],
+                    network: 'eip155:1',
+                    data: {
+                        fromAsset: {
+                            assetId: 'eip155:1/erc20:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
+                            name: 'USD Coin',
+                            symbol: 'USDC',
+                            decimals: 6,
+                            quantity: {
+                                raw: '105000000',
+                                decimals: 6,
+                                display: '105',
+                            },
+                        },
+                        toAsset: {
+                            assetId: 'eip155:8453/erc20:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913',
+                            name: 'USD Coin',
+                            symbol: 'USDC',
+                            decimals: 6,
+                            quantity: {
+                                raw: '105000000',
+                                decimals: 6,
+                                display: '105',
+                            },
+                        },
+                        side: 'swap',
+                        txType: 'bridge',
+                        txHash: '0x4a4c53bc561d17a94c393fbd6ccdba0c755758e2ded4746997ddff881212e8a1',
+                    },
+                    creatorIdentities: {
+                        wallet: {
+                            senderWallet: '0xd01644b971cbf9f4577894b4f3207b79f301b67a',
+                        },
+                    },
+                },
+            ],
+        },
+    },
+};

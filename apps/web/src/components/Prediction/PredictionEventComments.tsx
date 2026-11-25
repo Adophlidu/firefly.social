@@ -1,12 +1,22 @@
 'use client';
 
+import { PredictionPlatform } from '@dimensiondev/enums';
+import { t } from '@lingui/core/macro';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { memo, useContext, useMemo } from 'react';
 
 import { OrbCommentsSection } from '#/components/Posts/OrbCommentsSection.js';
 import { PositionBadge } from '#/components/Posts/PositionBadge.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { openOrbCommentCompose } from '#/controllers/openOrbCommentCompose.js';
-import { buildOrbComposePayload, lpt1EventQueryTags } from '#/helpers/lpt1.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { buildOrbComposePayload } from '#/helpers/lpt1.js';
+import {
+    isLtp1PolymarketEventId,
+    ltp1PolymarketEventEntityTag,
+    type Ltp1PolymarketEventInput,
+} from '#/helpers/ltp1Producers.js';
+import { ltp1PolymarketEventQueryFilter } from '#/helpers/ltp1Queries.js';
 import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
 import { useOrbReplyPosition } from '#/hooks/prediction/useOrbReplyPosition.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -18,9 +28,9 @@ interface PredictionEventCommentsProps {
 
 /**
  * The Polymarket event Comments tab — the Polymarket flavour of
- * `OrbCommentsSection`: the event-scoped legacy-`lpt1` query, the prediction
- * `PositionBadge` resolved from PredictionContext, and the FIFA-only World Cup
- * interop tags (via `openOrbCommentCompose`).
+ * `OrbCommentsSection`: one query for the event's LTP-1 entity tag or its legacy
+ * `lpt1` item tag, the prediction `PositionBadge` resolved from PredictionContext,
+ * and the FIFA-only World Cup interop tags (via `openOrbCommentCompose`).
  */
 export const PredictionEventComments = memo<PredictionEventCommentsProps>(function PredictionEventComments({
     eventSlug,
@@ -37,6 +47,27 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
     // which also keeps the position fresh right after a trade via the wallet
     // `position-operation` event (stale-cache fix).
     const lpt1Position = useOrbReplyPosition({ eventSlug, event });
+
+    const ltp1Event = useMemo<Ltp1PolymarketEventInput | null>(() => {
+        if (event?.platform !== PredictionPlatform.Polymarket || !isLtp1PolymarketEventId(event.id)) return null;
+        return {
+            eventId: event.id,
+            slug: event.slug ?? eventSlug,
+            title: event.title,
+            icon: event.icon ?? event.image ?? '',
+            version: event.markets[0]?.version ?? 'v1',
+            gameId: event.sportData?.gameId ? String(event.sportData.gameId) : '',
+        };
+    }, [event, eventSlug]);
+
+    // SHA-256 via Web Crypto; deterministic per event, so cache it forever.
+    const eventId = ltp1Event?.eventId ?? null;
+    const { data: entityTag } = useSuspenseQuery({
+        queryKey: ['ltp1-polymarket-event-entity', eventId],
+        queryFn: () => (eventId ? ltp1PolymarketEventEntityTag(eventId) : null),
+        staleTime: Number.POSITIVE_INFINITY,
+        gcTime: Number.POSITIVE_INFINITY,
+    });
 
     // The badge resolves its market title + outcome label from the event's markets.
     const renderBadge = (post: Post) => {
@@ -57,12 +88,15 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
 
     return (
         <OrbCommentsSection
-            queryTags={lpt1EventQueryTags(eventSlug)}
+            queryFilter={ltp1PolymarketEventQueryFilter(entityTag, eventSlug)}
             queryScopeKey={eventSlug}
             openCompose={() => {
                 // Always publishes as the Firefly Social Account (postToFireflyLens,
                 // dispatched from crossPost.ts on useFireflyLensAccount) — no account setup needed here.
-                openOrbCommentCompose({ eventSlug, position: lpt1Position ?? undefined });
+                // The payload re-hashes the event id (one Web Crypto call), so the composer still opens at once.
+                openOrbCommentCompose({ eventSlug, event: ltp1Event, position: lpt1Position ?? undefined }).catch(
+                    (error) => enqueueErrorMessage(t`Something went wrong. Please try again.`, { error }),
+                );
             }}
             renderBadge={renderBadge}
             replyComposeOptions={() => replyComposeOptions}

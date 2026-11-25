@@ -112,6 +112,8 @@ export interface BetsMarketDataForUI {
     groupTypeFF?: SportMarketGroupType;
     closedTime?: number;
     originalMoneylineMarkets?: BetsMarketDataForUI[];
+    /** Polymarket market protocol version (`v1` / `v2`). */
+    version?: string;
 }
 
 export interface BetsEventTagForUI {

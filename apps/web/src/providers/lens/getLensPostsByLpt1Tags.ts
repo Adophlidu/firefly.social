@@ -7,6 +7,7 @@ import {
 } from '@dimensiondev/utils/pageable';
 import { compact } from 'lodash-es';
 
+import type { Ltp1TagsFilter } from '#/helpers/ltp1Queries.js';
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { filterFeedsV3, formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
 import { PageSize } from '#/providers/lens/lensEnums.js';
@@ -14,22 +15,20 @@ import { fetchLensPosts } from '#/providers/lens/lensPostQueryApi.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 /**
- * Fetch Firefly Orb comments matching ALL of `tags`, in reverse-chronological
+ * Fetch posts matching a tag filter (`all` or `oneOf`), in reverse-chronological
  * order (SDK default). The Comments-tab query behind every Orb comment surface
- * (Polymarket event, perps, token) — the per-surface tag sets come from
- * `helpers/lpt1.ts` (Polymarket) and `helpers/ltp1.ts` (perps, token).
+ * (Polymarket event, perps, token) — the per-surface filters come from
+ * `helpers/ltp1Queries.ts`.
  */
 export async function getLensPostsByLpt1Tags(
-    tags: string[],
+    tags: Ltp1TagsFilter,
     indicator?: PageIndicator,
 ): Promise<Pageable<Post, PageIndicator>> {
     const result = await fetchLensPosts({
         cursor: ensureCursor(indicator),
         pageSize: PageSize.Fifty,
         filter: {
-            metadata: {
-                tags: { all: tags },
-            },
+            metadata: { tags },
         },
     });
 

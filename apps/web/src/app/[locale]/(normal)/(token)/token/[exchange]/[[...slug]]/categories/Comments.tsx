@@ -14,8 +14,8 @@ import {
     fireflyPositionAttribute,
     ltp1AssetDigestTag,
     type Ltp1ResolvedTokenAsset,
-    ltp1TokenQueryTags,
 } from '#/helpers/ltp1.js';
+import { ltp1TokenQueryFilter } from '#/helpers/ltp1Queries.js';
 import { useLtp1TokenAsset } from '#/hooks/useTokenPageCategories.js';
 import { useTokenReplyPosition } from '#/hooks/useTokenReplyPosition.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
@@ -25,8 +25,8 @@ interface Props {
 }
 
 /**
- * The token page Comments tab: the asset-scoped Orb (LTP-1) feed — the asset's
- * `ltp1/asset/<digest>` tag — plus the token holding pill on comments whose
+ * The token page Comments tab: the asset-scoped Orb (LTP-1) feed — asset posts
+ * plus swaps on either side of the token — plus the token holding pill on comments whose
  * author holds the token. The FF wallet's balance is snapshotted at comment
  * time (see `useTokenReplyPosition`); the tab itself only renders when the
  * page resolves a full LTP-1 asset identity (see `useTokenPageCategories`).
@@ -74,7 +74,7 @@ const CommentsSection = memo(function CommentsSection({
     return (
         <Suspense fallback={<Loading />}>
             <OrbCommentsSection
-                queryTags={ltp1TokenQueryTags(digestTag)}
+                queryFilter={ltp1TokenQueryFilter(digestTag)}
                 queryScopeKey={`token:${asset.assetId}`}
                 openCompose={() => {
                     // The digest comes from the cached query, so this promise
