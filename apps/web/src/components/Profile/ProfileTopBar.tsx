@@ -99,9 +99,16 @@ export function ProfileTopBar({ identity, walletProfile, title: titleOverride, s
         const element = Array.from(document.querySelectorAll<HTMLElement>(PROFILE_ACTION_SELECTOR)).find(
             (x) => x.offsetParent !== null,
         );
-        if (element) profileActionRef(element);
+        if (!element) return;
+        profileActionRef(element);
+        // Stop observing while Activity hides this page; a display:none card would report "scrolled away".
+        return () => {
+            profileActionRef(null);
+        };
     }, [profileActionRef, socialProfile, walletProfile]);
-    const collapsed = !!profileActionEntry && !profileActionEntry.isIntersecting;
+    // A zero-size rect is an entry recorded while the page was hidden; it would flash the name and follow button on back.
+    const collapsed =
+        !!profileActionEntry && !profileActionEntry.isIntersecting && profileActionEntry.boundingClientRect.height > 0;
 
     const profileAction =
         identity.source === Source.Wallet && walletProfile ? (
