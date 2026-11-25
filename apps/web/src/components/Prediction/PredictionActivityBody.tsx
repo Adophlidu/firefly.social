@@ -11,7 +11,6 @@ import { PredictionEventImage } from '#/components/Prediction/PredictionEventIma
 import { type PredictionEndedOutcome, PredictionMarketMeta } from '#/components/Prediction/PredictionMarketMeta.js';
 import { SportOutcomePill } from '#/components/Prediction/Sport/SportOutcomePill.js';
 import { SportTimelineActivityCard } from '#/components/Prediction/Sport/SportTimelineActivityCard.js';
-import { isNewPredictionMarket } from '#/helpers/prediction/predictionMarketDisplay.js';
 import { inferRenderAs } from '#/helpers/prediction/sportMarketTabs.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import type { BetsActivity, PolymarketSportsMarketData } from '#/providers/types/Firefly.js';
@@ -128,7 +127,7 @@ export const PredictionActivityBody = memo<PredictionActivityBodyProps>(function
                         </span>
                         <PredictionMarketMeta
                             endTime={new Date(activity.endDate || activity.rawData?.endDate || '').getTime()}
-                            isNew={isNewPredictionMarket(activity.rawData?.startDate)}
+                            startDate={activity.rawData?.startDate}
                             ended={ended}
                         />
                     </div>

@@ -60,10 +60,11 @@ function render(data: BetsEventDataForUI) {
 }
 
 describe('BetItem (FW-8380)', () => {
-    test('a single market shows NEW under the title and priced buttons, without volume or a rate bar', () => {
+    test('a single market shows priced buttons, without volume or a rate bar', () => {
         const html = render(event([market('m', ['0.899', '0.101'])]));
 
-        expect(html).toContain('NEW');
+        // NEW is decided from the clock after mount; the prerendered shell omits it.
+        expect(html).not.toContain('NEW');
         expect(html).toContain('Yes 89.9¢');
         expect(html).toContain('No 10.1¢');
         expect(html).not.toContain('Vol.');

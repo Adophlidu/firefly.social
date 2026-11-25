@@ -17,7 +17,7 @@ import { SportBetItem } from '#/components/Prediction/Sport/SportBetItem.js';
 import { SSR_POLYMARKET_LIST_MARKETS_LIMIT } from '#/constants/ssr.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
-import { formatOutcomePriceCents, isNewPredictionMarket } from '#/helpers/prediction/predictionMarketDisplay.js';
+import { formatOutcomePriceCents } from '#/helpers/prediction/predictionMarketDisplay.js';
 import {
     selectPolymarketListMarketsForDisplay,
     sortMarkets,
@@ -210,7 +210,7 @@ export const BetItem = memo(function BetItem({
                         </h3>
                         <PredictionMarketMeta
                             endTime={showEndTime ? endTime : undefined}
-                            isNew={isNewPredictionMarket(event.startDate)}
+                            startDate={event.startDate}
                             recurrence={series?.recurrence}
                             ended={resolvedOutcome}
                         />

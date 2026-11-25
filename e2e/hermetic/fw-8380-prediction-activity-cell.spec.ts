@@ -91,6 +91,7 @@ test('prediction activity cells use the slim layout', async ({ page, baseURL }) 
     await expect(open).toBeVisible({ timeout: 60_000 });
     await expect(settled).toBeVisible();
 
+    await expect(open).toContainText('NEW');
     const openText = normalize(await open.textContent());
     expect(openText).toContain('Bought$500.2 Yes at 50¢');
     expect(openText).toContain('NEW');
