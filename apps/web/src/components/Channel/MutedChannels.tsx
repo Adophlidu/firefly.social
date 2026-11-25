@@ -1,6 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { ChannelInList } from '#/components/ChannelInList.js';
@@ -34,6 +35,7 @@ export function MutedChannels({ source }: MutedChannelsProps) {
             source={source}
             key={source}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No muted clubs</Trans> }}
             className="no-scrollbar"
             VirtualListProps={{
                 useWindowScroll: false,

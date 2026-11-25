@@ -187,6 +187,9 @@ msgstr "{sourceName}에서 @{0}을(를) 팔로우했습니다"
 msgid "Unpin {marketDisplayName}"
 msgstr "{marketDisplayName} 고정 해제"
 
+msgid "No quotes yet"
+msgstr "아직 인용이 없어요"
+
 msgid "Communities"
 msgstr "커뮤니티"
 
@@ -324,6 +327,9 @@ msgstr "매도세: {0}%"
 
 msgid "Coins"
 msgstr "코인"
+
+msgid "No clubs found"
+msgstr "클럽을 찾을 수 없어요"
 
 msgid "Failed to translate post. Please retry later."
 msgstr "게시물 번역에 실패했습니다. 나중에 다시 시도해 주세요."
@@ -491,6 +497,9 @@ msgstr "거래 내역 없음"
 msgid "Trigger {0}"
 msgstr "트리거 {0}"
 
+msgid "No muted accounts"
+msgstr "숨긴 계정이 없어요"
+
 msgid "Expand"
 msgstr "펼치기"
 
@@ -637,6 +646,9 @@ msgstr "계정 보안을 강화하고 중요한 알림을 놓치지 않도록 �
 msgid "Crypto Quotes"
 msgstr "암호화폐 시세"
 
+msgid "No bookmarked posts yet"
+msgstr "아직 북마크한 게시물이 없어요"
+
 #. js-lingui:icu=%7Bhours%2C+plural%2C+one+%7B%23+hour+left%7D+other+%7B%23+hours+left%7D%7D&pluralize_on=hours
 msgid "# hour left"
 msgid_plural "# hours left"
@@ -663,6 +675,9 @@ msgstr "X 로그인이 완료되지 않았습니다."
 
 msgid "Comment on X always"
 msgstr "X에 항상 댓글 달기"
+
+msgid "No reposts yet"
+msgstr "아직 리포스트가 없어요"
 
 msgid "No cryptocurrency mixer found."
 msgstr "암호화폐 믹서가 발견되지 않았습니다."
@@ -1004,6 +1019,9 @@ msgstr "닉네임"
 msgid "MAX"
 msgstr "최대"
 
+msgid "No posts yet"
+msgstr "아직 게시물이 없어요"
+
 msgid "Shown on your profile. Up to 20 characters."
 msgstr "프로필에 표시됩니다. 최대 20자."
 
@@ -1267,6 +1285,9 @@ msgstr "{0} 받기"
 
 msgid "2nd Half Result"
 msgstr "후반 결과"
+
+msgid "No votes yet"
+msgstr "아직 투표가 없어요"
 
 msgid "Invite code"
 msgstr "초대 코드"
@@ -1569,6 +1590,9 @@ msgstr "페이지를 찾을 수 없습니다"
 msgid "Trade liked."
 msgstr "거래에 좋아요를 눌렀습니다."
 
+msgid "No bookmarked predictions yet"
+msgstr "아직 북마크한 예측이 없어요"
+
 msgid "Minimal"
 msgstr "간단히"
 
@@ -1658,6 +1682,9 @@ msgstr "X에서 리포스트"
 
 msgid "Show Less"
 msgstr "접기"
+
+msgid "No events yet"
+msgstr "아직 이벤트가 없어요"
 
 msgid "Remember"
 msgstr "기억"
@@ -1929,6 +1956,9 @@ msgstr "UID: {uid}"
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "<0>Rootdata</0> 기반 상위 200개 Web3 프로필"
 
+msgid "No notification settings"
+msgstr "알림 설정이 없어요"
+
 msgid "Failed to bookmark post."
 msgstr "게시물 북마크에 실패했습니다."
 
@@ -2016,6 +2046,9 @@ msgstr "<0>참고:</0> 럭키 드롭을 여러 소셜 플랫폼에 교차 게시
 #. placeholder {0}: profile.handle
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "{sourceName}에서 @{0} 팔로우 취소에 실패했습니다."
+
+msgid "No followers yet"
+msgstr "아직 팔로워가 없어요"
 
 msgid "Extreme greed"
 msgstr "극단적 탐욕"
@@ -2205,6 +2238,9 @@ msgstr "mask.io 방문"
 msgid "Queried 1 social network"
 msgstr "소셜 네트워크 1개를 조회함"
 
+msgid "No bookmarked proposals yet"
+msgstr "아직 북마크한 제안이 없어요"
+
 msgid "Failed to mute {displayName} on {sourceName}."
 msgstr "{sourceName}에서 {displayName}님을 숨기지 못했습니다."
 
@@ -2286,6 +2322,9 @@ msgstr "7일"
 msgid "POST"
 msgstr "게시"
 
+msgid "No scheduled posts"
+msgstr "예약된 게시물이 없어요"
+
 msgid "No opinion profile found."
 msgstr "Opinion 프로필을 찾을 수 없습니다."
 
@@ -2324,6 +2363,9 @@ msgstr "{displayName} 연결"
 
 msgid "Manage shared chats"
 msgstr "공유된 채팅 관리"
+
+msgid "No clubs yet"
+msgstr "아직 클럽이 없어요"
 
 msgid "{claimed} credits"
 msgstr "{claimed} 크레딧"
@@ -2374,6 +2416,9 @@ msgstr "{type, select, compose {{0}} quote {댓글 추가} reply {답글 게시}
 
 msgid "Accounts"
 msgstr "계정"
+
+msgid "No mutual followers"
+msgstr "공통 팔로워가 없어요"
 
 msgid "{addressName} is already connected."
 msgstr "{addressName}이(가) 이미 연결되어 있습니다."
@@ -2623,6 +2668,9 @@ msgstr "소셜 네트워크 {networks}개 조회 중"
 msgid "Swap unliked."
 msgstr "스왑 좋아요가 취소되었습니다."
 
+msgid "Not following anyone yet"
+msgstr "아직 아무도 팔로우하지 않았어요"
+
 msgid "Bio should not exceed {extra} characters"
 msgstr "소개는 {extra}자를 초과할 수 없습니다"
 
@@ -2764,6 +2812,9 @@ msgstr[0] "# 분 남음"
 #. placeholder {1}: String(total)
 msgid "Followed {0} of {1}. Try the rest again."
 msgstr "{1}개 중 {0}개를 팔로우했습니다. 나머지는 다시 시도해 주세요."
+
+msgid "No trades from people you follow yet"
+msgstr "아직 팔로우한 사람의 거래가 없어요"
 
 msgid "Open Long"
 msgstr "롱 진입"
@@ -3397,6 +3448,9 @@ msgstr "지갑"
 msgid "Spread {spread}¢"
 msgstr "스프레드 {spread}¢"
 
+msgid "No members yet"
+msgstr "아직 멤버가 없어요"
+
 msgid "You might like"
 msgstr "추천"
 
@@ -3587,6 +3641,9 @@ msgstr "월"
 
 msgid "LIVE"
 msgstr "LIVE"
+
+msgid "No predictions from people you follow yet"
+msgstr "아직 팔로우한 사람의 예측이 없어요"
 
 msgid "RootData Top Projects"
 msgstr "RootData 인기 프로젝트"
@@ -4649,6 +4706,9 @@ msgstr "게시물이 {0} {1}에 전송됩니다 <0>보기</0>"
 msgid "Publish v{0}"
 msgstr "v{0} 게시"
 
+msgid "No trending projects"
+msgstr "트렌딩 프로젝트가 없어요"
+
 msgid "GIF count limit reached"
 msgstr "GIF 개수 한도에 도달했습니다"
 
@@ -5124,6 +5184,9 @@ msgstr "이 이메일은 이미 연결되어 있습니다"
 msgid "Yes"
 msgstr "예"
 
+msgid "No muted clubs"
+msgstr "숨긴 클럽이 없어요"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "가격이 {0} 미만"
@@ -5215,6 +5278,9 @@ msgstr "{0} {symbol} 럭키 드롭을 성공적으로 수령했습니다"
 
 msgid "For a failed scheduled post, only the text content can be restored. Please redo the<0/>cross @, media uploads, and other actions."
 msgstr "실패한 예약 게시물은 텍스트만 복원할 수 있습니다. <0/>교차 @, 미디어 업로드 등을 다시 진행해 주세요."
+
+msgid "No likes yet"
+msgstr "아직 좋아요가 없어요"
 
 msgid "Side"
 msgstr "포지션 방향"
@@ -5534,6 +5600,9 @@ msgstr "리포스트 또는 인용"
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "리포스트 또는 인용"
 
+msgid "No drafts"
+msgstr "임시 저장된 글이 없어요"
+
 msgid "e.g. JetBrains Mono"
 msgstr "예: JetBrains Mono"
 
@@ -5807,6 +5876,9 @@ msgstr "<2/>에서 <1>${0} 상당의</1> <0>예측을 함</0>"
 msgid "If order B is filled, cancel order C"
 msgstr "주문 B가 체결되면 주문 C 취소"
 
+msgid "No liked posts yet"
+msgstr "아직 좋아요한 게시물이 없어요"
+
 msgid "Linked to your Firefly account. Sign in again to use it here."
 msgstr "Firefly 계정에 연결되어 있습니다. 여기서 사용하려면 다시 로그인하세요."
 
@@ -5895,6 +5967,9 @@ msgstr "차트"
 
 msgid "Others"
 msgstr "기타"
+
+msgid "No collected posts yet"
+msgstr "아직 수집한 게시물이 없어요"
 
 msgid "This token is not issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "이 토큰은 선언된 팀이 발행하지 않았습니다. 일부 사기는 동일한 이름의 유명 토큰을 만들어 사용자 자산을 사취합니다."
@@ -6318,6 +6393,9 @@ msgstr "억제기 핸디캡"
 msgid "Failed to load skills."
 msgstr "스킬을 불러오지 못했습니다."
 
+msgid "No price history yet"
+msgstr "아직 가격 기록이 없어요"
+
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "죄송합니다. 입력한 인증 코드가 유효하지 않습니다"
 
@@ -6425,6 +6503,9 @@ msgstr "전환에 실패했습니다."
 
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓로 선택 · Enter로 확인"
+
+msgid "No LuckyDrop history yet"
+msgstr "아직 LuckyDrop 기록이 없어요"
 
 msgid "Fee"
 msgstr "수수료"
@@ -6833,6 +6914,9 @@ msgstr "소액 잔액 토큰 숨기기"
 msgid "Welcome back to Firefly!"
 msgstr "Firefly에 다시 오신 것을 환영합니다!"
 
+msgid "No suggested accounts"
+msgstr "추천 계정이 없어요"
+
 msgid "Scan QR code by Orb app to access your account"
 msgstr "Orb 앱으로 QR 코드를 스캔하여 계정에 접속하세요"
 
@@ -7143,6 +7227,9 @@ msgstr "주장과 위험을 평가해 줘"
 msgid "Data from Hyperliquid."
 msgstr "데이터 출처: Hyperliquid."
 
+msgid "No bookmarked articles yet"
+msgstr "아직 북마크한 아티클이 없어요"
+
 msgid "Bookmarked Token"
 msgstr "북마크한 토큰"
 
@@ -7176,6 +7263,9 @@ msgstr "@{0} 숨김 해제"
 
 msgid "Are you sure you want to report this article?"
 msgstr "이 아티클을 신고하시겠습니까?"
+
+msgid "No muted wallets"
+msgstr "숨긴 지갑이 없어요"
 
 msgid "Failed to create Firefly profile."
 msgstr "Firefly 프로필 생성에 실패했습니다."
@@ -7476,6 +7566,9 @@ msgstr "표준"
 msgid "View # reply"
 msgid_plural "View # replies"
 msgstr[0] "답글 #개 보기"
+
+msgid "No posts in this club yet"
+msgstr "아직 이 클럽에 게시물이 없어요"
 
 msgid "Emoji"
 msgstr "이모지"
@@ -8279,6 +8372,9 @@ msgstr "7일"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "화이트리스트 기능이 포함되어 있지 않습니다. 화이트리스트가 있으면 일부 주소는 정상적으로 거래하지 못할 수 있습니다(허니팟 위험)."
+
+msgid "No traders on the leaderboard yet"
+msgstr "아직 리더보드에 트레이더가 없어요"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 인증 시간이 초과되었습니다."
@@ -9147,6 +9243,9 @@ msgstr "채팅 설정은 이 기기에 저장됩니다."
 msgid "like"
 msgid_plural "likes"
 msgstr[0] "좋아요"
+
+msgid "No activities from people you follow yet"
+msgstr "아직 팔로우한 사람의 활동이 없어요"
 
 msgid "Posts from Trump on Truth Social (Explore, profile)"
 msgstr "Truth Social의 Trump 게시물(탐색, 프로필)"

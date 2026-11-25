@@ -4,6 +4,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { getFollowInList } from '#/components/FollowInList.js';
@@ -31,6 +32,7 @@ export function MutualFollowersList({ profileId, source }: { profileId: string; 
             source={source}
             key={source}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No mutual followers</Trans> }}
             VirtualListProps={{
                 key: `${ScrollListKey.MutualFollowers}:${source}:${profileId}`,
                 computeItemKey: (index, item: Profile) => `${item.profileId}-${index}`,

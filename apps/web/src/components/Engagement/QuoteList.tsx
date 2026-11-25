@@ -1,4 +1,5 @@
 import { EngagementType, ScrollListKey } from '@dimensiondev/enums';
+import { Trans } from '@lingui/react/macro';
 
 import type { PostEngagementListProps } from '#/components/Engagement/type.js';
 import { useEngagementList } from '#/components/Engagement/useEngagementList.js';
@@ -24,6 +25,7 @@ export function QuoteList({ postId, type, source }: PostEngagementListProps) {
             source={source}
             key={type}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No quotes yet</Trans> }}
             VirtualListProps={{
                 listKey,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,

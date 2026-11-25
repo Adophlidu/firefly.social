@@ -2,6 +2,7 @@
 
 import { ExploreSwitchType, ScrollListKey, SocialProfileCategory, Source } from '@dimensiondev/enums';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { ListInPage } from '#/components/ListInPage.js';
@@ -34,6 +35,7 @@ export function TrumpTruthSocialPosts() {
             source={Source.Twitter}
             key={SocialProfileCategory.TruthSocial}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No posts yet</Trans> }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Profile}:${SocialProfileCategory.TruthSocial}`,
                 computeItemKey: (index, post) => `${post.publicationId}-${post.postId}-${index}`,

@@ -7,6 +7,7 @@ import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { UserIcon } from '@dimensiondev/icons/UserIcon';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
@@ -76,11 +77,9 @@ export function ChannelSearchPanel({ onSelected, className, source, ...rest }: C
                     <LoadingIcon />
                 </div>
             ) : isError ? (
-                <p className="m-auto flex h-[100px] items-center justify-center text-center text-sm text-main">
-                    <Trans>Something went wrong. Please try again.</Trans>
-                </p>
+                <LoadErrorFallback size="sm" />
             ) : !data?.length ? (
-                <NoResultsFallback size="sm" message={<Trans>There is no data available for display.</Trans>} />
+                <NoResultsFallback size="sm" message={<Trans>No clubs found</Trans>} />
             ) : (
                 data.map((channel) => {
                     const isSelected = isSameChannel(channel, selectedChannel[channel.source]);

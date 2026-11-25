@@ -2,6 +2,7 @@
 
 import { AsyncStatus, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
+import { Trans } from '@lingui/react/macro';
 
 import { getFollowingActivities } from '#/components/Activities/getActivities.js';
 import { getActivitiesItemContent } from '#/components/Activities/getActivitiesItemContent.js';
@@ -42,6 +43,7 @@ function FollowingActivitiesTimeline({ scope }: { scope: string }) {
         <ListInPage
             source={Source.Wallet}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No activities from people you follow yet</Trans> }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Activities}:following:${scope}`,
                 computeItemKey: (index, item) => `${item.id}-${index}`,

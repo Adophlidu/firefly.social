@@ -1655,6 +1655,9 @@ msgstr "十六进制数据"
 msgid "Cancelled."
 msgstr "已取消。"
 
+msgid "No transactions yet"
+msgstr "暂无交易记录"
+
 msgid "Modify Order"
 msgstr "修改订单"
 

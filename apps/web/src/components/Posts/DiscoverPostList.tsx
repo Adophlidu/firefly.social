@@ -8,6 +8,7 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import type { InfiniteData } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 import { memo, useMemo } from 'react';
@@ -133,6 +134,7 @@ export const DiscoverPostList = memo<DiscoverPostListProps>(function DiscoverPos
             source={source}
             key={listKey}
             queryResult={visibleQueryResult}
+            NoResultsFallbackProps={{ message: <Trans>No posts yet</Trans> }}
             newItems={newItems}
             newItemsOffsetClassName={HOME_TIMELINE_HEADER_OFFSET_CLASS}
             VirtualListProps={{

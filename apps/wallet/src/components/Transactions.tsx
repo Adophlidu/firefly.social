@@ -42,6 +42,7 @@ export function TransactionHistory({ chains, address, onSelectTransaction, filte
     return (
         <ListInPage
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No transactions yet</Trans> }}
             VirtualListProps={{
                 computeItemKey: (index, item) => `${item.hash}-${index}`,
                 itemContent: (index, item) => getTransactionHistoryItem(index, item, onSelectTransaction),

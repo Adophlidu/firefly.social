@@ -84,6 +84,7 @@ export function EventsList({ initialActivityListPage }: EventsListProps) {
         <ListInPage
             source={Source.Wallet}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No events yet</Trans> }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Activity}`,
                 initialItemCount: Math.min(queryResult.data.length, SSR_LIST_LIMIT),

@@ -2,6 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey } from '@dimensiondev/enums';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { ListInPage } from '#/components/ListInPage.js';
@@ -39,6 +40,7 @@ export function CollectedList({ profileId, source }: CollectedListProps) {
             source={source}
             key={source}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No collected posts yet</Trans> }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Collected}:${profileId}`,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,

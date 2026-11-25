@@ -246,7 +246,7 @@ export function ScheduleTaskList() {
                 size="md"
                 fill
                 className="md:h-[478px] md:grow-0"
-                message={<Trans>There is no data available for display.</Trans>}
+                message={<Trans>No scheduled posts</Trans>}
             />
         );
     }

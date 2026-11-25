@@ -1,6 +1,7 @@
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import type { WalletProfile } from '@dimensiondev/types/firefly';
 import { createIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { ListInPage } from '#/components/ListInPage.js';
@@ -29,6 +30,7 @@ export function MutedWallets() {
             source={Source.Wallet}
             key={Source.Wallet}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No muted wallets</Trans> }}
             className="no-scrollbar"
             VirtualListProps={{
                 useWindowScroll: false,

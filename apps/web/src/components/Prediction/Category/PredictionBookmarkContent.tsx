@@ -95,6 +95,7 @@ export const PredictionBookmarkContent = memo(function PredictionBookmarkContent
                 loginRequired
                 key="bookmark-events"
                 queryResult={query}
+                NoResultsFallbackProps={{ message: <Trans>No bookmarked predictions yet</Trans> }}
                 VirtualListProps={{
                     listKey: `${ScrollListKey.Bookmark}:events`,
                     computeItemKey: (index, item) => `${item.slug}-${index}`,

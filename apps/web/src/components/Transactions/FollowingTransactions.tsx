@@ -3,6 +3,7 @@
 import { AsyncStatus, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useEffect, useMemo } from 'react';
 
 import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
@@ -63,6 +64,7 @@ function FollowingTransactionsTimeline({ scope }: { scope: string }) {
         <ListInPage
             source={Source.Wallet}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No trades from people you follow yet</Trans> }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Transactions}:following:${scope}`,
                 computeItemKey: (index, item) => `${item.id}-${index}`,

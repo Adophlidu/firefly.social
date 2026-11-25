@@ -187,6 +187,9 @@ msgstr "已在 {sourceName} 上关注 @{0}"
 msgid "Unpin {marketDisplayName}"
 msgstr "取消置顶 {marketDisplayName}"
 
+msgid "No quotes yet"
+msgstr "暂无引用"
+
 msgid "Communities"
 msgstr "社区"
 
@@ -324,6 +327,9 @@ msgstr "卖出税率: {0}%"
 
 msgid "Coins"
 msgstr "代币"
+
+msgid "No clubs found"
+msgstr "未找到圈子"
 
 msgid "Failed to translate post. Please retry later."
 msgstr "翻译失败。请稍后重试。"
@@ -491,6 +497,9 @@ msgstr "暂无成交"
 msgid "Trigger {0}"
 msgstr "触发价 {0}"
 
+msgid "No muted accounts"
+msgstr "暂无已隐藏的账号"
+
 msgid "Expand"
 msgstr "展开"
 
@@ -637,6 +646,9 @@ msgstr "提升账号安全性，确保你能收到重要通知。"
 msgid "Crypto Quotes"
 msgstr "加密行情"
 
+msgid "No bookmarked posts yet"
+msgstr "暂无收藏的帖子"
+
 #. js-lingui:icu=%7Bhours%2C+plural%2C+one+%7B%23+hour+left%7D+other+%7B%23+hours+left%7D%7D&pluralize_on=hours
 msgid "# hour left"
 msgid_plural "# hours left"
@@ -663,6 +675,9 @@ msgstr "X 登录未完成。"
 
 msgid "Comment on X always"
 msgstr "始终在 X 上评论"
+
+msgid "No reposts yet"
+msgstr "暂无转发"
 
 msgid "No cryptocurrency mixer found."
 msgstr "未涉及加密货币混合器。"
@@ -1004,6 +1019,9 @@ msgstr "昵称"
 msgid "MAX"
 msgstr "最大"
 
+msgid "No posts yet"
+msgstr "暂无帖子"
+
 msgid "Shown on your profile. Up to 20 characters."
 msgstr "将显示在你的个人主页上，最多 20 个字符。"
 
@@ -1267,6 +1285,9 @@ msgstr "获取{0}"
 
 msgid "2nd Half Result"
 msgstr "下半场结果"
+
+msgid "No votes yet"
+msgstr "暂无投票"
 
 msgid "Invite code"
 msgstr "邀请码"
@@ -1569,6 +1590,9 @@ msgstr "找不到网页"
 msgid "Trade liked."
 msgstr "已点赞交易动态。"
 
+msgid "No bookmarked predictions yet"
+msgstr "暂无收藏的预测"
+
 msgid "Minimal"
 msgstr "简洁"
 
@@ -1658,6 +1682,9 @@ msgstr "在 X 上转发"
 
 msgid "Show Less"
 msgstr "收起"
+
+msgid "No events yet"
+msgstr "暂无活动"
 
 msgid "Remember"
 msgstr "记住"
@@ -1929,6 +1956,9 @@ msgstr "UID: {uid}"
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "热门前 200 榜单｜数据来源：<0> Rootdata </0>"
 
+msgid "No notification settings"
+msgstr "暂无通知设置"
+
 msgid "Failed to bookmark post."
 msgstr "收藏帖子失败。"
 
@@ -2016,6 +2046,9 @@ msgstr "<0>注意：</0>如果你将红包同时发布到多个社交平台，�
 #. placeholder {0}: profile.handle
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "在 {sourceName} 上取消关注 @{0} 失败。"
+
+msgid "No followers yet"
+msgstr "暂无关注者"
 
 msgid "Extreme greed"
 msgstr "极度贪婪"
@@ -2205,6 +2238,9 @@ msgstr "访问 mask.io"
 msgid "Queried 1 social network"
 msgstr "已查询 1 个社交网络"
 
+msgid "No bookmarked proposals yet"
+msgstr "暂无收藏的提案"
+
 msgid "Failed to mute {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上隐藏 {displayName} 失败。"
 
@@ -2286,6 +2322,9 @@ msgstr "7天"
 msgid "POST"
 msgstr "发帖"
 
+msgid "No scheduled posts"
+msgstr "暂无定时帖子"
+
 msgid "No opinion profile found."
 msgstr "未找到 Opinion 个人资料。"
 
@@ -2324,6 +2363,9 @@ msgstr "连接 {displayName}"
 
 msgid "Manage shared chats"
 msgstr "管理已分享的聊天"
+
+msgid "No clubs yet"
+msgstr "暂无圈子"
 
 msgid "{claimed} credits"
 msgstr "{claimed} 额度"
@@ -2374,6 +2416,9 @@ msgstr "{type, select, compose {{0}} quote {添加评论} reply {发布你的评
 
 msgid "Accounts"
 msgstr "账户"
+
+msgid "No mutual followers"
+msgstr "暂无共同关注者"
 
 msgid "{addressName} is already connected."
 msgstr "{addressName} 已经绑定了。"
@@ -2623,6 +2668,9 @@ msgstr "正在查询 {networks} 个社交网络"
 msgid "Swap unliked."
 msgstr "已取消点赞。"
 
+msgid "Not following anyone yet"
+msgstr "暂未关注任何人"
+
 msgid "Bio should not exceed {extra} characters"
 msgstr "个人简介不可以超过 {extra} 个字符"
 
@@ -2764,6 +2812,9 @@ msgstr[0] "剩余 # 分钟"
 #. placeholder {1}: String(total)
 msgid "Followed {0} of {1}. Try the rest again."
 msgstr "已关注 {1} 个中的 {0} 个，其余请重试。"
+
+msgid "No trades from people you follow yet"
+msgstr "暂无你关注的人的交易"
 
 msgid "Open Long"
 msgstr "开多"
@@ -3397,6 +3448,9 @@ msgstr "钱包"
 msgid "Spread {spread}¢"
 msgstr "价差 {spread}¢"
 
+msgid "No members yet"
+msgstr "暂无成员"
+
 msgid "You might like"
 msgstr "你也许感兴趣"
 
@@ -3587,6 +3641,9 @@ msgstr "一"
 
 msgid "LIVE"
 msgstr "进行中"
+
+msgid "No predictions from people you follow yet"
+msgstr "暂无你关注的人的预测"
 
 msgid "RootData Top Projects"
 msgstr "RootData 热门项目"
@@ -4649,6 +4706,9 @@ msgstr "帖子将在 {1} {0} 发布 <0>查看</0>"
 msgid "Publish v{0}"
 msgstr "发布 v{0}"
 
+msgid "No trending projects"
+msgstr "暂无热门项目"
+
 msgid "GIF count limit reached"
 msgstr "达到 GIF 数量上限"
 
@@ -5124,6 +5184,9 @@ msgstr "此邮箱已绑定"
 msgid "Yes"
 msgstr "是"
 
+msgid "No muted clubs"
+msgstr "暂无已隐藏的圈子"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "价格低于 {0}"
@@ -5215,6 +5278,9 @@ msgstr "成功领取 {0}{symbol} 红包"
 
 msgid "For a failed scheduled post, only the text content can be restored. Please redo the<0/>cross @, media uploads, and other actions."
 msgstr "发布失败的定时帖，仅可恢复文本内容。请重新进行<0/>跨平台 @、媒体上传等操作。"
+
+msgid "No likes yet"
+msgstr "暂无点赞"
 
 msgid "Side"
 msgstr "方向"
@@ -5534,6 +5600,9 @@ msgstr "转发或引用"
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "转发或者引用"
 
+msgid "No drafts"
+msgstr "暂无草稿"
+
 msgid "e.g. JetBrains Mono"
 msgstr "例如 JetBrains Mono"
 
@@ -5807,6 +5876,9 @@ msgstr "<0>已买入</0><1>价值 ${0} 的预测份额（经由 <2/>）</1>"
 msgid "If order B is filled, cancel order C"
 msgstr "如果订单 B 成交，取消订单 C"
 
+msgid "No liked posts yet"
+msgstr "暂无点赞的帖子"
+
 msgid "Linked to your Firefly account. Sign in again to use it here."
 msgstr "已关联到你的 Firefly 账号。重新登录后即可在此使用。"
 
@@ -5895,6 +5967,9 @@ msgstr "图表"
 
 msgid "Others"
 msgstr "其他"
+
+msgid "No collected posts yet"
+msgstr "暂无收集的帖子"
 
 msgid "This token is not issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "此代币不是由其声明的团队发布的。某些骗子将创建一个相同名称的代币来欺诈用户。"
@@ -6318,6 +6393,9 @@ msgstr "抑制器让分"
 msgid "Failed to load skills."
 msgstr "无法加载技能。"
 
+msgid "No price history yet"
+msgstr "暂无价格历史"
+
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "抱歉，您输入的验证码无效"
 
@@ -6425,6 +6503,9 @@ msgstr "切换失败。"
 
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ 选择 · Enter 确认"
+
+msgid "No LuckyDrop history yet"
+msgstr "暂无 LuckyDrop 记录"
 
 msgid "Fee"
 msgstr "手续费"
@@ -6833,6 +6914,9 @@ msgstr "隐藏小额代币"
 msgid "Welcome back to Firefly!"
 msgstr "欢迎回到 Firefly！"
 
+msgid "No suggested accounts"
+msgstr "暂无推荐账号"
+
 msgid "Scan QR code by Orb app to access your account"
 msgstr "使用 Orb App 扫码登录账户"
 
@@ -7143,6 +7227,9 @@ msgstr "评估其中的观点与风险"
 msgid "Data from Hyperliquid."
 msgstr "数据来自 Hyperliquid。"
 
+msgid "No bookmarked articles yet"
+msgstr "暂无收藏的文章"
+
 msgid "Bookmarked Token"
 msgstr "已收藏的代币"
 
@@ -7176,6 +7263,9 @@ msgstr "取消隐藏 @{0}"
 
 msgid "Are you sure you want to report this article?"
 msgstr "你确定要举报这篇文章吗？"
+
+msgid "No muted wallets"
+msgstr "暂无已隐藏的钱包"
 
 msgid "Failed to create Firefly profile."
 msgstr "Firefly 个人档案创建失败。"
@@ -7476,6 +7566,9 @@ msgstr "标准"
 msgid "View # reply"
 msgid_plural "View # replies"
 msgstr[0] "查看#条评论"
+
+msgid "No posts in this club yet"
+msgstr "这个圈子暂无帖子"
 
 msgid "Emoji"
 msgstr "表情"
@@ -8279,6 +8372,9 @@ msgstr "7天"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "白名单功能未启用。如果存在白名单，某些地址可能无法正常交易（欺诈风险）。"
+
+msgid "No traders on the leaderboard yet"
+msgstr "排行榜暂无交易者"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 授权已超时。"
@@ -9147,6 +9243,9 @@ msgstr "对话偏好保存在此设备上。"
 msgid "like"
 msgid_plural "likes"
 msgstr[0] "点赞"
+
+msgid "No activities from people you follow yet"
+msgstr "暂无你关注的人的动态"
 
 msgid "Posts from Trump on Truth Social (Explore, profile)"
 msgstr "来自特朗普的 Truth Social 帖子（探索、个人资料）"

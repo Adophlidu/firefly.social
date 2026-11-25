@@ -86,6 +86,7 @@ const SuggestedFollowers = memo<Props>(function SuggestedFollowers({ source }) {
             source={source}
             key={source}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No suggested accounts</Trans> }}
             VirtualListProps={{
                 key: `${ScrollListKey.SuggestedUsers}:${source}`,
                 computeItemKey: (index, item) => `${item.profileId}-${index}`,

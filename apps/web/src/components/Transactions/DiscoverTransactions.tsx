@@ -71,6 +71,7 @@ function DiscoverTransactionsTimeline({ scope }: { scope: string }) {
         <ListInPage
             source={Source.Wallet}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No trades yet</Trans> }}
             VirtualListProps={{
                 listKey,
                 context: LIST_CONTEXT,

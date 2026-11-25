@@ -1655,6 +1655,9 @@ msgstr "十六進位資料"
 msgid "Cancelled."
 msgstr "已取消。"
 
+msgid "No transactions yet"
+msgstr "暫無交易紀錄"
+
 msgid "Modify Order"
 msgstr "修改訂單"
 

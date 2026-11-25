@@ -1655,6 +1655,9 @@ msgstr "16進数データ"
 msgid "Cancelled."
 msgstr "キャンセルしました。"
 
+msgid "No transactions yet"
+msgstr "取引履歴はまだありません"
+
 msgid "Modify Order"
 msgstr "注文を変更"
 

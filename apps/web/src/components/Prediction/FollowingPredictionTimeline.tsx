@@ -3,6 +3,7 @@
 import { AsyncStatus, PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
@@ -60,6 +61,7 @@ function FollowingPredictionTimelineContent({ scope }: { scope: string }) {
             source={Source.Prediction}
             key={Source.Prediction}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No predictions from people you follow yet</Trans> }}
             VirtualListProps={{
                 useWindowScroll: true,
                 listKey: `${ScrollListKey.Prediction}:following:${scope}`,

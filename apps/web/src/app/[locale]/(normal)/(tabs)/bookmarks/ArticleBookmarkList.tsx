@@ -2,6 +2,7 @@
 
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 
@@ -35,6 +36,7 @@ export function ArticleBookmarkList() {
             loginRequired
             key="article"
             queryResult={query}
+            NoResultsFallbackProps={{ message: <Trans>No bookmarked articles yet</Trans> }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Bookmark}:${Source.Article}`,
                 computeItemKey: (index, article) => `${article.id}-${article.hash}-${index}`,

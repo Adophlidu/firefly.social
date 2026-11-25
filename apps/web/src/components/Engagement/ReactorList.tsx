@@ -1,4 +1,5 @@
 import { EngagementType, ScrollListKey } from '@dimensiondev/enums';
+import { Trans } from '@lingui/react/macro';
 
 import type { PostEngagementListProps } from '#/components/Engagement/type.js';
 import { useEngagementList } from '#/components/Engagement/useEngagementList.js';
@@ -31,6 +32,9 @@ export function ReactorList({ postId, type, source }: PostEngagementListProps) {
             source={source}
             key={type}
             queryResult={queryResult}
+            NoResultsFallbackProps={{
+                message: type === EngagementType.Likes ? <Trans>No likes yet</Trans> : <Trans>No reposts yet</Trans>,
+            }}
             VirtualListProps={{
                 listKey,
                 computeItemKey: (index, profile) => `${profile.profileId}-${index}`,

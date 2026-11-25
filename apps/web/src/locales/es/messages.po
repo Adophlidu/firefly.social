@@ -190,6 +190,9 @@ msgstr "Seguiste a @{0} en {sourceName}"
 msgid "Unpin {marketDisplayName}"
 msgstr "Desanclar {marketDisplayName}"
 
+msgid "No quotes yet"
+msgstr "Aún no hay citas"
+
 msgid "Communities"
 msgstr "Comunidades"
 
@@ -328,6 +331,9 @@ msgstr "Impuesto De Venta: {0}%"
 
 msgid "Coins"
 msgstr "Monedas"
+
+msgid "No clubs found"
+msgstr "No se encontraron clubes"
 
 msgid "Failed to translate post. Please retry later."
 msgstr "No se pudo traducir la publicación. Vuelva a intentarlo más tarde."
@@ -495,6 +501,9 @@ msgstr "No se encontraron operaciones"
 msgid "Trigger {0}"
 msgstr "Activación {0}"
 
+msgid "No muted accounts"
+msgstr "No hay cuentas silenciadas"
+
 msgid "Expand"
 msgstr "Expandir"
 
@@ -641,6 +650,9 @@ msgstr "Para reforzar la seguridad de tu cuenta y asegurarte de recibir las noti
 msgid "Crypto Quotes"
 msgstr "Cotizaciones cripto"
 
+msgid "No bookmarked posts yet"
+msgstr "Aún no hay publicaciones guardadas"
+
 #. js-lingui:icu=%7Bhours%2C+plural%2C+one+%7B%23+hour+left%7D+other+%7B%23+hours+left%7D%7D&pluralize_on=hours
 msgid "# hour left"
 msgid_plural "# hours left"
@@ -668,6 +680,9 @@ msgstr "El inicio de sesión con X no se completó."
 
 msgid "Comment on X always"
 msgstr "Comentar siempre en X"
+
+msgid "No reposts yet"
+msgstr "Aún no hay republicaciones"
 
 msgid "No cryptocurrency mixer found."
 msgstr "No se encontró ningún mezclador de criptomonedas."
@@ -1011,6 +1026,9 @@ msgstr "Apodo"
 msgid "MAX"
 msgstr "MÁX"
 
+msgid "No posts yet"
+msgstr "Aún no hay publicaciones"
+
 msgid "Shown on your profile. Up to 20 characters."
 msgstr "Se muestra en tu perfil. Hasta 20 caracteres."
 
@@ -1274,6 +1292,9 @@ msgstr "Obtener {0}"
 
 msgid "2nd Half Result"
 msgstr "Resultado del segundo tiempo"
+
+msgid "No votes yet"
+msgstr "Aún no hay votos"
 
 msgid "Invite code"
 msgstr "Código de invitación"
@@ -1579,6 +1600,9 @@ msgstr "Página no encontrada"
 msgid "Trade liked."
 msgstr "Operación marcada con Me gusta."
 
+msgid "No bookmarked predictions yet"
+msgstr "Aún no hay predicciones guardadas"
+
 msgid "Minimal"
 msgstr "Mínimo"
 
@@ -1668,6 +1692,9 @@ msgstr "Republicar en X"
 
 msgid "Show Less"
 msgstr "Mostrar Menos"
+
+msgid "No events yet"
+msgstr "Aún no hay eventos"
 
 msgid "Remember"
 msgstr "Recordar"
@@ -1939,6 +1966,9 @@ msgstr "UID: {uid}"
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "Top 200 perfiles Web3 impulsados por <0>Rootdata</0>"
 
+msgid "No notification settings"
+msgstr "No hay ajustes de notificaciones"
+
 msgid "Failed to bookmark post."
 msgstr "No se pudo marcar la publicación como favorita."
 
@@ -2026,6 +2056,9 @@ msgstr "<0>Nota:</0> Si publicas un Lucky Drop en varias plataformas sociales, q
 #. placeholder {0}: profile.handle
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "No se pudo dejar de seguir a @{0} en {sourceName}."
+
+msgid "No followers yet"
+msgstr "Aún no hay seguidores"
 
 msgid "Extreme greed"
 msgstr "Codicia extrema"
@@ -2216,6 +2249,9 @@ msgstr "Visitar mask.io"
 msgid "Queried 1 social network"
 msgstr "Consultó 1 red social"
 
+msgid "No bookmarked proposals yet"
+msgstr "Aún no hay propuestas guardadas"
+
 msgid "Failed to mute {displayName} on {sourceName}."
 msgstr "No se pudo silenciar a {displayName} en {sourceName}."
 
@@ -2297,6 +2333,9 @@ msgstr "7D"
 msgid "POST"
 msgstr "PUBLICAR"
 
+msgid "No scheduled posts"
+msgstr "No hay publicaciones programadas"
+
 msgid "No opinion profile found."
 msgstr "No se encontró perfil de opinión."
 
@@ -2335,6 +2374,9 @@ msgstr "Conectar {displayName}"
 
 msgid "Manage shared chats"
 msgstr "Gestionar chats compartidos"
+
+msgid "No clubs yet"
+msgstr "Aún no hay clubes"
 
 msgid "{claimed} credits"
 msgstr "{claimed} créditos"
@@ -2386,6 +2428,9 @@ msgstr "{type, select, compose {{0}} quote {Añadir un comentario} reply {Public
 
 msgid "Accounts"
 msgstr "Cuentas"
+
+msgid "No mutual followers"
+msgstr "No hay seguidores en común"
 
 msgid "{addressName} is already connected."
 msgstr "{addressName} ya está conectado."
@@ -2635,6 +2680,9 @@ msgstr "Consultando {networks} redes sociales"
 msgid "Swap unliked."
 msgstr "Ya no me gusta el intercambio."
 
+msgid "Not following anyone yet"
+msgstr "Aún no sigue a nadie"
+
 msgid "Bio should not exceed {extra} characters"
 msgstr "La biografía no debe exceder {extra} caracteres"
 
@@ -2777,6 +2825,9 @@ msgstr[1] "# minutos restantes"
 #. placeholder {1}: String(total)
 msgid "Followed {0} of {1}. Try the rest again."
 msgstr "Has seguido a {0} de {1}. Vuelve a intentarlo con el resto."
+
+msgid "No trades from people you follow yet"
+msgstr "Aún no hay operaciones de las personas que sigues"
 
 msgid "Open Long"
 msgstr "Abrir Long"
@@ -3413,6 +3464,9 @@ msgstr "Billeteras"
 msgid "Spread {spread}¢"
 msgstr "Diferencial {spread}¢"
 
+msgid "No members yet"
+msgstr "Aún no hay miembros"
+
 msgid "You might like"
 msgstr "Te puede gustar"
 
@@ -3604,6 +3658,9 @@ msgstr "Lun"
 
 msgid "LIVE"
 msgstr "EN VIVO"
+
+msgid "No predictions from people you follow yet"
+msgstr "Aún no hay predicciones de las personas que sigues"
 
 msgid "RootData Top Projects"
 msgstr "Proyectos destacados de RootData"
@@ -4674,6 +4731,9 @@ msgstr "Tu publicación se enviará el {0} a las {1} <0>Ver</0>"
 msgid "Publish v{0}"
 msgstr "Publicar v{0}"
 
+msgid "No trending projects"
+msgstr "No hay proyectos en tendencia"
+
 msgid "GIF count limit reached"
 msgstr "Límite de GIF alcanzado"
 
@@ -5152,6 +5212,9 @@ msgstr "Este correo electrónico ya está vinculado"
 msgid "Yes"
 msgstr "Sí"
 
+msgid "No muted clubs"
+msgstr "No hay clubes silenciados"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "Precio inferior a {0}"
@@ -5244,6 +5307,9 @@ msgstr "Reclamado botín de la suerte con {0} {symbol} con éxito"
 
 msgid "For a failed scheduled post, only the text content can be restored. Please redo the<0/>cross @, media uploads, and other actions."
 msgstr "Para una publicación programada fallida, solo se puede restaurar el contenido de texto. Por favor vuelva a hacer el<0/>cruce de @, las subidas de medios y otras acciones."
+
+msgid "No likes yet"
+msgstr "Aún no hay me gusta"
 
 msgid "Side"
 msgstr "Lado"
@@ -5566,6 +5632,9 @@ msgstr "Recompartir o Citar"
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "Recompartir o Citar"
 
+msgid "No drafts"
+msgstr "No hay borradores"
+
 msgid "e.g. JetBrains Mono"
 msgstr "p. ej. JetBrains Mono"
 
@@ -5839,6 +5908,9 @@ msgstr "<0>Hizo una predicción</0><1>por valor de ${0} en <2/></1>"
 msgid "If order B is filled, cancel order C"
 msgstr "Si se ejecuta la orden B, cancelar la orden C"
 
+msgid "No liked posts yet"
+msgstr "Aún no hay publicaciones que te gusten"
+
 msgid "Linked to your Firefly account. Sign in again to use it here."
 msgstr "Vinculada a tu cuenta de Firefly. Vuelve a iniciar sesión para usarla aquí."
 
@@ -5927,6 +5999,9 @@ msgstr "Gráfico"
 
 msgid "Others"
 msgstr "Otros"
+
+msgid "No collected posts yet"
+msgstr "Aún no hay publicaciones coleccionadas"
 
 msgid "This token is not issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "Este token no es emitido por el equipo que lo declara. Algunas estafas crearán un token conocido con el mismo nombre para defraudar a sus usuarios y apropiarse de sus activos."
@@ -6355,6 +6430,9 @@ msgstr "Hándicap de inhibidores"
 msgid "Failed to load skills."
 msgstr "No se pudieron cargar las habilidades."
 
+msgid "No price history yet"
+msgstr "Aún no hay historial de precios"
+
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "Lo sentimos, el código que ingresaste no es válido"
 
@@ -6463,6 +6541,9 @@ msgstr "No se pudo cambiar."
 
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ para elegir · Enter para confirmar"
+
+msgid "No LuckyDrop history yet"
+msgstr "Aún no hay historial de LuckyDrop"
 
 msgid "Fee"
 msgstr "Comisión"
@@ -6873,6 +6954,9 @@ msgstr "Ocultar tokens con saldos pequeños"
 msgid "Welcome back to Firefly!"
 msgstr "¡Bienvenido de nuevo a Firefly!"
 
+msgid "No suggested accounts"
+msgstr "No hay cuentas sugeridas"
+
 msgid "Scan QR code by Orb app to access your account"
 msgstr "Escanea el código QR con la app Orb para acceder a tu cuenta"
 
@@ -7184,6 +7268,9 @@ msgstr "Evalúa las afirmaciones y los riesgos"
 msgid "Data from Hyperliquid."
 msgstr "Datos de Hyperliquid."
 
+msgid "No bookmarked articles yet"
+msgstr "Aún no hay artículos guardados"
+
 msgid "Bookmarked Token"
 msgstr "Token Marcado Como Favorito"
 
@@ -7217,6 +7304,9 @@ msgstr "Dejar de silenciar @{0}"
 
 msgid "Are you sure you want to report this article?"
 msgstr "¿Está seguro de que desea denunciar este artículo?"
+
+msgid "No muted wallets"
+msgstr "No hay billeteras silenciadas"
 
 msgid "Failed to create Firefly profile."
 msgstr "No se pudo crear el perfil de Firefly."
@@ -7519,6 +7609,9 @@ msgid "View # reply"
 msgid_plural "View # replies"
 msgstr[0] "Ver # respuesta"
 msgstr[1] "Ver # respuestas"
+
+msgid "No posts in this club yet"
+msgstr "Aún no hay publicaciones en este club"
 
 msgid "Emoji"
 msgstr "Emoji"
@@ -8323,6 +8416,9 @@ msgstr "7d"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "La función de lista blanca no está incluida. Si existe una lista blanca, algunas direcciones pueden no poder operar con normalidad (riesgo de honeypot)."
+
+msgid "No traders on the leaderboard yet"
+msgstr "Aún no hay traders en la clasificación"
 
 msgid "{displayName} authorization timed out."
 msgstr "La autorización de {displayName} expiró."
@@ -9195,6 +9291,9 @@ msgid "like"
 msgid_plural "likes"
 msgstr[0] "me gusta"
 msgstr[1] "me gusta"
+
+msgid "No activities from people you follow yet"
+msgstr "Aún no hay actividad de las personas que sigues"
 
 msgid "Posts from Trump on Truth Social (Explore, profile)"
 msgstr "Publicaciones de Trump en Truth Social (Explorar, perfil)"

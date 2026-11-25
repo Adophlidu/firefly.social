@@ -4,6 +4,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { type InfiniteData, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useCallback } from 'react';
 
@@ -58,6 +59,7 @@ export function PostList({ channel, source }: PostListProps) {
             source={source}
             key={source}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No posts in this club yet</Trans> }}
             newItems={newItems}
             // The club title bar (60px); on phones the 48px tab row is pinned under it, below the app header.
             newItemsOffsetClassName="[--list-header-offset:calc(var(--mobile-header-offset,54px)+108px)] md:[--list-header-offset:60px]"

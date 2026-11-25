@@ -4,6 +4,7 @@ import { ActivitiesPlatform, AsyncStatus, ScrollListKey, Source } from '@dimensi
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import { createIndicator, INITIAL_PAGEABLE_PARAM } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useCallback, useMemo } from 'react';
 
 import type { DiscoverActivitiesInitialData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js';
@@ -146,6 +147,7 @@ export function ForYouActivities({
         <ListInPage
             source={Source.Wallet}
             queryResult={visibleQueryResult}
+            NoResultsFallbackProps={{ message: <Trans>No activities yet</Trans> }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Activities}:for-you`,
                 initialItemCount: Math.min(queryResult.data.length, SSR_LIST_LIMIT),

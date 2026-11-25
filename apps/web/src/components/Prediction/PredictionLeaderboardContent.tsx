@@ -2,6 +2,7 @@
 
 import { type PolymarketRankOrder, type PolymarketRankPeriod, ScrollListKey, Source } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
@@ -48,6 +49,7 @@ export function PredictionLeaderboardContent({ period, order }: PredictionLeader
     return (
         <ListInPage
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No traders on the leaderboard yet</Trans> }}
             source={Source.Prediction}
             VirtualListProps={{
                 listKey: `${ScrollListKey.BetsLeaderboard}:${period}:${order}`,

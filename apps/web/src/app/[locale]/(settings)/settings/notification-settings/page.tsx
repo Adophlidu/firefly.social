@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
@@ -47,6 +48,8 @@ export default function NotificationPage() {
         data: rawData,
         isLoading,
         isRefetching,
+        isError,
+        refetch,
     } = useQuery({
         queryKey: ['notification-settings', 'config'],
         queryFn: async () => {
@@ -73,7 +76,11 @@ export default function NotificationPage() {
                 ) : null}
                 <div className="space-y-6">
                     {!data && !isLoading && !isRefetching ? (
-                        <NoResultsFallback message={<Trans>There is no data available for display.</Trans>} />
+                        isError ? (
+                            <LoadErrorFallback onRetry={() => void refetch()} />
+                        ) : (
+                            <NoResultsFallback message={<Trans>No notification settings</Trans>} />
+                        )
                     ) : (
                         data?.map(({ list, groupName }) =>
                             !list.length ? null : (

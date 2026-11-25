@@ -3,6 +3,7 @@
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
 
@@ -152,6 +153,7 @@ export function DiscoverPredictionTimeline({
             source={Source.Prediction}
             key={Source.Prediction}
             queryResult={visibleQueryResult}
+            NoResultsFallbackProps={{ message: <Trans>No predictions yet</Trans> }}
             VirtualListProps={{
                 useWindowScroll: true,
                 listKey: `${ScrollListKey.Prediction}:discover`,

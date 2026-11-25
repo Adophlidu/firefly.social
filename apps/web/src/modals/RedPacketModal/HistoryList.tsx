@@ -30,12 +30,7 @@ export function HistoryList({ data, onEndReached }: HistoryListProps) {
 
     if (!data?.length) {
         return (
-            <NoResultsFallback
-                size="md"
-                fill
-                className="h-[478px]"
-                message={<Trans>There is no data available for display.</Trans>}
-            />
+            <NoResultsFallback size="md" fill className="h-[478px]" message={<Trans>No LuckyDrop history yet</Trans>} />
         );
     }
 

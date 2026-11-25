@@ -2,6 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { ListInPage } from '#/components/ListInPage.js';
@@ -35,6 +36,7 @@ export function ChannelFollowerList({ channelId, source }: ChannelFollowerListPr
             source={source}
             key={source}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>No followers yet</Trans> }}
             VirtualListProps={{
                 key: `${ScrollListKey.ChannelFollowers}:${source}:${channelId}`,
                 computeItemKey: (index, item: Profile) => `${item.profileId}-${index}`,

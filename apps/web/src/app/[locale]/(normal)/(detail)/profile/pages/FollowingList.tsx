@@ -3,6 +3,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey } from '@dimensiondev/enums';
 import { createIndicator, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { getFollowInList } from '#/components/FollowInList.js';
@@ -27,6 +28,7 @@ export function FollowingList({ profileId, source }: { profileId: string; source
             source={source}
             key={source}
             queryResult={queryResult}
+            NoResultsFallbackProps={{ message: <Trans>Not following anyone yet</Trans> }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Following}:${source}:${profileId}`,
                 key: `${ScrollListKey.Following}:${source}:${profileId}`,

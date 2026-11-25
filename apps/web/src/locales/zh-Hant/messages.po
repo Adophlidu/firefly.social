@@ -187,6 +187,9 @@ msgstr "已在 {sourceName} 上追蹤 @{0}"
 msgid "Unpin {marketDisplayName}"
 msgstr "取消釘選 {marketDisplayName}"
 
+msgid "No quotes yet"
+msgstr "暫無引用"
+
 msgid "Communities"
 msgstr "群組"
 
@@ -324,6 +327,9 @@ msgstr "賣出稅率: {0}%"
 
 msgid "Coins"
 msgstr "代幣"
+
+msgid "No clubs found"
+msgstr "找不到群組"
 
 msgid "Failed to translate post. Please retry later."
 msgstr "無法翻譯貼文。請稍候再嘗試"
@@ -491,6 +497,9 @@ msgstr "未找到交易紀錄"
 msgid "Trigger {0}"
 msgstr "觸發價 {0}"
 
+msgid "No muted accounts"
+msgstr "暫無已隱藏的帳號"
+
 msgid "Expand"
 msgstr "展開"
 
@@ -637,6 +646,9 @@ msgstr "提升帳號安全性，確保你能收到重要通知。"
 msgid "Crypto Quotes"
 msgstr "加密行情"
 
+msgid "No bookmarked posts yet"
+msgstr "暫無收藏的貼文"
+
 #. js-lingui:icu=%7Bhours%2C+plural%2C+one+%7B%23+hour+left%7D+other+%7B%23+hours+left%7D%7D&pluralize_on=hours
 msgid "# hour left"
 msgid_plural "# hours left"
@@ -663,6 +675,9 @@ msgstr "X 登入未完成。"
 
 msgid "Comment on X always"
 msgstr "始終在 X 上留言"
+
+msgid "No reposts yet"
+msgstr "暫無轉發"
 
 msgid "No cryptocurrency mixer found."
 msgstr "未發現加密貨幣混幣器。"
@@ -1004,6 +1019,9 @@ msgstr "暱稱"
 msgid "MAX"
 msgstr "最大"
 
+msgid "No posts yet"
+msgstr "暫無貼文"
+
 msgid "Shown on your profile. Up to 20 characters."
 msgstr "將顯示在你的個人主頁上，最多 20 個字元。"
 
@@ -1267,6 +1285,9 @@ msgstr "獲取 {0}"
 
 msgid "2nd Half Result"
 msgstr "下半場結果"
+
+msgid "No votes yet"
+msgstr "暫無投票"
 
 msgid "Invite code"
 msgstr "邀請碼"
@@ -1569,6 +1590,9 @@ msgstr "頁面不存在"
 msgid "Trade liked."
 msgstr "已按讚交易動態。"
 
+msgid "No bookmarked predictions yet"
+msgstr "暫無收藏的預測"
+
 msgid "Minimal"
 msgstr "簡潔"
 
@@ -1658,6 +1682,9 @@ msgstr "在 X 上轉發"
 
 msgid "Show Less"
 msgstr "折疊"
+
+msgid "No events yet"
+msgstr "暫無活動"
 
 msgid "Remember"
 msgstr "記住"
@@ -1929,6 +1956,9 @@ msgstr "UID: {uid}"
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "Web3 前 200 大個人檔案（由 <0>Rootdata</0> 提供技術支持）"
 
+msgid "No notification settings"
+msgstr "暫無通知設定"
+
 msgid "Failed to bookmark post."
 msgstr "收藏貼文失敗。"
 
@@ -2016,6 +2046,9 @@ msgstr "<0>注意：</0> 如果你將紅包同時發布到多個社交平台，�
 #. placeholder {0}: profile.handle
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "在 {sourceName} 上取消追蹤 @{0} 失敗。"
+
+msgid "No followers yet"
+msgstr "暫無追蹤者"
 
 msgid "Extreme greed"
 msgstr "極度貪婪"
@@ -2205,6 +2238,9 @@ msgstr "訪問 mask.io"
 msgid "Queried 1 social network"
 msgstr "已查詢 1 個社交網路"
 
+msgid "No bookmarked proposals yet"
+msgstr "暫無收藏的提案"
+
 msgid "Failed to mute {displayName} on {sourceName}."
 msgstr "在 {sourceName} 上隱藏 {displayName} 失敗。"
 
@@ -2286,6 +2322,9 @@ msgstr "7日"
 msgid "POST"
 msgstr "貼文"
 
+msgid "No scheduled posts"
+msgstr "暫無排程貼文"
+
 msgid "No opinion profile found."
 msgstr "未發現觀點個人檔案。"
 
@@ -2324,6 +2363,9 @@ msgstr "連接 {displayName}"
 
 msgid "Manage shared chats"
 msgstr "管理已分享的聊天"
+
+msgid "No clubs yet"
+msgstr "暫無群組"
 
 msgid "{claimed} credits"
 msgstr "{claimed} 額度"
@@ -2374,6 +2416,9 @@ msgstr "{type, select, compose {{0}} quote {新增留言} reply {發佈你的留
 
 msgid "Accounts"
 msgstr "帳戶"
+
+msgid "No mutual followers"
+msgstr "暫無共同追蹤者"
 
 msgid "{addressName} is already connected."
 msgstr "{addressName} 已經綁定了。"
@@ -2623,6 +2668,9 @@ msgstr "正在查詢 {networks} 個社交網路"
 msgid "Swap unliked."
 msgstr "已取消按赞。"
 
+msgid "Not following anyone yet"
+msgstr "尚未追蹤任何人"
+
 msgid "Bio should not exceed {extra} characters"
 msgstr "個人簡介不能超過 {extra} 個字元"
 
@@ -2764,6 +2812,9 @@ msgstr[0] "剩餘 # 分鐘"
 #. placeholder {1}: String(total)
 msgid "Followed {0} of {1}. Try the rest again."
 msgstr "已追蹤 {1} 個中的 {0} 個，其餘請重試。"
+
+msgid "No trades from people you follow yet"
+msgstr "暫無你追蹤的人的交易"
 
 msgid "Open Long"
 msgstr "開多"
@@ -3397,6 +3448,9 @@ msgstr "錢包"
 msgid "Spread {spread}¢"
 msgstr "價差 {spread}¢"
 
+msgid "No members yet"
+msgstr "暫無成員"
+
 msgid "You might like"
 msgstr "你可能會喜歡"
 
@@ -3587,6 +3641,9 @@ msgstr "一"
 
 msgid "LIVE"
 msgstr "進行中"
+
+msgid "No predictions from people you follow yet"
+msgstr "暫無你追蹤的人的預測"
 
 msgid "RootData Top Projects"
 msgstr "RootData 熱門項目"
@@ -4649,6 +4706,9 @@ msgstr "貼文將於 {0} {1} 發布 <0>查看</0>"
 msgid "Publish v{0}"
 msgstr "發佈 v{0}"
 
+msgid "No trending projects"
+msgstr "暫無熱門項目"
+
 msgid "GIF count limit reached"
 msgstr "達到 GIF 數量上限"
 
@@ -5124,6 +5184,9 @@ msgstr "此電子郵件已綁定"
 msgid "Yes"
 msgstr "是"
 
+msgid "No muted clubs"
+msgstr "暫無已隱藏的群組"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "價格低於 {0}"
@@ -5215,6 +5278,9 @@ msgstr "成功領取 {0} {symbol} 紅包"
 
 msgid "For a failed scheduled post, only the text content can be restored. Please redo the<0/>cross @, media uploads, and other actions."
 msgstr "發布失敗的預約貼文，僅可恢復文字內容。請重新進行<0/>跨平台 @、媒體上傳等操作。"
+
+msgid "No likes yet"
+msgstr "暫無按讚"
 
 msgid "Side"
 msgstr "方向"
@@ -5534,6 +5600,9 @@ msgstr "轉發或引用"
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "轉發或引用"
 
+msgid "No drafts"
+msgstr "暫無草稿"
+
 msgid "e.g. JetBrains Mono"
 msgstr "例如 JetBrains Mono"
 
@@ -5807,6 +5876,9 @@ msgstr "<0>已買入</0><1>價值 ${0} 的預測份額（經由 <2/>）</1>"
 msgid "If order B is filled, cancel order C"
 msgstr "如果訂單 B 成交，取消訂單 C"
 
+msgid "No liked posts yet"
+msgstr "暫無按讚的貼文"
+
 msgid "Linked to your Firefly account. Sign in again to use it here."
 msgstr "已連結到你的 Firefly 帳號。重新登入後即可在此使用。"
 
@@ -5895,6 +5967,9 @@ msgstr "圖表"
 
 msgid "Others"
 msgstr "其他"
+
+msgid "No collected posts yet"
+msgstr "暫無收集的貼文"
 
 msgid "This token is not issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "此代幣非聲明團隊發行，可能是同名詐騙代幣。"
@@ -6318,6 +6393,9 @@ msgstr "抑制器讓分"
 msgid "Failed to load skills."
 msgstr "無法載入技能。"
 
+msgid "No price history yet"
+msgstr "暫無價格歷史"
+
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "抱歉，您輸入的驗證碼無效"
 
@@ -6425,6 +6503,9 @@ msgstr "切換失敗"
 
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ 選擇 · Enter 確認"
+
+msgid "No LuckyDrop history yet"
+msgstr "暫無 LuckyDrop 紀錄"
 
 msgid "Fee"
 msgstr "手續費"
@@ -6833,6 +6914,9 @@ msgstr "隱藏小額代幣"
 msgid "Welcome back to Firefly!"
 msgstr "歡迎回到 Firefly！"
 
+msgid "No suggested accounts"
+msgstr "暫無推薦帳號"
+
 msgid "Scan QR code by Orb app to access your account"
 msgstr "使用 Orb App 掃碼登入帳戶"
 
@@ -7143,6 +7227,9 @@ msgstr "評估其中的觀點與風險"
 msgid "Data from Hyperliquid."
 msgstr "資料來自 Hyperliquid。"
 
+msgid "No bookmarked articles yet"
+msgstr "暫無收藏的文章"
+
 msgid "Bookmarked Token"
 msgstr "已收藏代幣"
 
@@ -7176,6 +7263,9 @@ msgstr "取消隱藏 @{0}"
 
 msgid "Are you sure you want to report this article?"
 msgstr "是否確定要檢舉這篇文章？"
+
+msgid "No muted wallets"
+msgstr "暫無已隱藏的錢包"
 
 msgid "Failed to create Firefly profile."
 msgstr "Firefly 個人檔案建立失敗。"
@@ -7476,6 +7566,9 @@ msgstr "標準"
 msgid "View # reply"
 msgid_plural "View # replies"
 msgstr[0] "查看#則留言"
+
+msgid "No posts in this club yet"
+msgstr "這個群組暫無貼文"
 
 msgid "Emoji"
 msgstr "表情"
@@ -8279,6 +8372,9 @@ msgstr "7天"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "白名單功能未啟用。如果存在白名單，某些地址可能無法正常交易（詐騙風險）。"
+
+msgid "No traders on the leaderboard yet"
+msgstr "排行榜暫無交易者"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 授權已逾時。"
@@ -9147,6 +9243,9 @@ msgstr "對話偏好儲存在此裝置上。"
 msgid "like"
 msgid_plural "likes"
 msgstr[0] "讚"
+
+msgid "No activities from people you follow yet"
+msgstr "暫無你追蹤的人的動態"
 
 msgid "Posts from Trump on Truth Social (Explore, profile)"
 msgstr "來自特朗普的 Truth Social 貼文（探索、個人檔案）"

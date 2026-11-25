@@ -187,6 +187,9 @@ msgstr "{sourceName} で @{0} をフォローしました"
 msgid "Unpin {marketDisplayName}"
 msgstr "{marketDisplayName} のピン留めを解除"
 
+msgid "No quotes yet"
+msgstr "引用はまだありません"
+
 msgid "Communities"
 msgstr "コミュニティ"
 
@@ -324,6 +327,9 @@ msgstr "売却税率: {0}%"
 
 msgid "Coins"
 msgstr "コイン"
+
+msgid "No clubs found"
+msgstr "クラブが見つかりません"
 
 msgid "Failed to translate post. Please retry later."
 msgstr "投稿の翻訳に失敗しました。後でもう一度お試しください。"
@@ -491,6 +497,9 @@ msgstr "取引が見つかりません"
 msgid "Trigger {0}"
 msgstr "トリガー {0}"
 
+msgid "No muted accounts"
+msgstr "ミュート中のアカウントはありません"
+
 msgid "Expand"
 msgstr "展開"
 
@@ -637,6 +646,9 @@ msgstr "アカウントの安全性を高め、重要な通知を確実に受け
 msgid "Crypto Quotes"
 msgstr "暗号資産相場"
 
+msgid "No bookmarked posts yet"
+msgstr "ブックマークした投稿はまだありません"
+
 #. js-lingui:icu=%7Bhours%2C+plural%2C+one+%7B%23+hour+left%7D+other+%7B%23+hours+left%7D%7D&pluralize_on=hours
 msgid "# hour left"
 msgid_plural "# hours left"
@@ -663,6 +675,9 @@ msgstr "Xでのサインインが完了しませんでした。"
 
 msgid "Comment on X always"
 msgstr "Xに常にコメントする"
+
+msgid "No reposts yet"
+msgstr "リポストはまだありません"
 
 msgid "No cryptocurrency mixer found."
 msgstr "暗号資産ミキサーは検出されませんでした。"
@@ -1004,6 +1019,9 @@ msgstr "ニックネーム"
 msgid "MAX"
 msgstr "最大"
 
+msgid "No posts yet"
+msgstr "投稿はまだありません"
+
 msgid "Shown on your profile. Up to 20 characters."
 msgstr "プロフィールに表示されます。20文字以内。"
 
@@ -1267,6 +1285,9 @@ msgstr "{0} を入手"
 
 msgid "2nd Half Result"
 msgstr "後半の結果"
+
+msgid "No votes yet"
+msgstr "投票はまだありません"
 
 msgid "Invite code"
 msgstr "招待コード"
@@ -1569,6 +1590,9 @@ msgstr "ページが見つかりません"
 msgid "Trade liked."
 msgstr "取引にいいねしました。"
 
+msgid "No bookmarked predictions yet"
+msgstr "ブックマークした予測はまだありません"
+
 msgid "Minimal"
 msgstr "シンプル"
 
@@ -1658,6 +1682,9 @@ msgstr "Xでリポスト"
 
 msgid "Show Less"
 msgstr "表示を減らす"
+
+msgid "No events yet"
+msgstr "イベントはまだありません"
 
 msgid "Remember"
 msgstr "記憶"
@@ -1929,6 +1956,9 @@ msgstr "UID: {uid}"
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "<0>Rootdata</0> が提供するトップ 200 Web3 プロフィール"
 
+msgid "No notification settings"
+msgstr "通知設定はありません"
+
 msgid "Failed to bookmark post."
 msgstr "投稿のブックマークに失敗しました。"
 
@@ -2016,6 +2046,9 @@ msgstr "<0>注意:</0> ラッキードロップを複数のソーシャルプラ
 #. placeholder {0}: profile.handle
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} のフォロー解除に失敗しました。"
+
+msgid "No followers yet"
+msgstr "フォロワーはまだいません"
 
 msgid "Extreme greed"
 msgstr "極度の強欲"
@@ -2205,6 +2238,9 @@ msgstr "mask.io を開く"
 msgid "Queried 1 social network"
 msgstr "ソーシャルネットワークを 1 件照会しました"
 
+msgid "No bookmarked proposals yet"
+msgstr "ブックマークした提案はまだありません"
+
 msgid "Failed to mute {displayName} on {sourceName}."
 msgstr "{sourceName} で {displayName} をミュートできませんでした。"
 
@@ -2286,6 +2322,9 @@ msgstr "7日"
 msgid "POST"
 msgstr "投稿"
 
+msgid "No scheduled posts"
+msgstr "予約投稿はありません"
+
 msgid "No opinion profile found."
 msgstr "Opinion プロフィールが見つかりません。"
 
@@ -2324,6 +2363,9 @@ msgstr "{displayName} を接続"
 
 msgid "Manage shared chats"
 msgstr "共有されたチャットを管理"
+
+msgid "No clubs yet"
+msgstr "クラブはまだありません"
 
 msgid "{claimed} credits"
 msgstr "{claimed} クレジット"
@@ -2374,6 +2416,9 @@ msgstr "{type, select, compose {{0}} quote {コメントを追加} reply {返信
 
 msgid "Accounts"
 msgstr "アカウント"
+
+msgid "No mutual followers"
+msgstr "共通のフォロワーはいません"
 
 msgid "{addressName} is already connected."
 msgstr "{addressName} は既に接続されています。"
@@ -2623,6 +2668,9 @@ msgstr "ソーシャルネットワークを {networks} 件照会中"
 msgid "Swap unliked."
 msgstr "いいねを取り消しました。"
 
+msgid "Not following anyone yet"
+msgstr "まだ誰もフォローしていません"
+
 msgid "Bio should not exceed {extra} characters"
 msgstr "自己紹介は {extra} 文字以内にしてください"
 
@@ -2764,6 +2812,9 @@ msgstr[0] "残り # 分"
 #. placeholder {1}: String(total)
 msgid "Followed {0} of {1}. Try the rest again."
 msgstr "{1} 件中 {0} 件をフォローしました。残りはもう一度お試しください。"
+
+msgid "No trades from people you follow yet"
+msgstr "フォロー中のユーザーの取引はまだありません"
 
 msgid "Open Long"
 msgstr "ロングを建てる"
@@ -3397,6 +3448,9 @@ msgstr "ウォレット"
 msgid "Spread {spread}¢"
 msgstr "スプレッド {spread}¢"
 
+msgid "No members yet"
+msgstr "メンバーはまだいません"
+
 msgid "You might like"
 msgstr "おすすめ"
 
@@ -3587,6 +3641,9 @@ msgstr "月"
 
 msgid "LIVE"
 msgstr "LIVE"
+
+msgid "No predictions from people you follow yet"
+msgstr "フォロー中のユーザーの予測はまだありません"
 
 msgid "RootData Top Projects"
 msgstr "RootData 注目プロジェクト"
@@ -4649,6 +4706,9 @@ msgstr "投稿は {0} {1} に送信されます <0>表示</0>"
 msgid "Publish v{0}"
 msgstr "v{0} を公開"
 
+msgid "No trending projects"
+msgstr "トレンドのプロジェクトはありません"
+
 msgid "GIF count limit reached"
 msgstr "GIF 数の上限に達しました"
 
@@ -5124,6 +5184,9 @@ msgstr "このメールは既にリンクされています"
 msgid "Yes"
 msgstr "はい"
 
+msgid "No muted clubs"
+msgstr "ミュート中のクラブはありません"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "価格が{0}を下回る"
@@ -5215,6 +5278,9 @@ msgstr "{0} {symbol} のラッキードロップの受け取りに成功しま�
 
 msgid "For a failed scheduled post, only the text content can be restored. Please redo the<0/>cross @, media uploads, and other actions."
 msgstr "失敗した予約投稿では、テキストコンテンツのみ復元できます。<0/>クロス @、メディアのアップロードなどを再度行ってください。"
+
+msgid "No likes yet"
+msgstr "いいねはまだありません"
 
 msgid "Side"
 msgstr "売買方向"
@@ -5534,6 +5600,9 @@ msgstr "リキャストまたは引用"
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "リポストまたは引用"
 
+msgid "No drafts"
+msgstr "下書きはありません"
+
 msgid "e.g. JetBrains Mono"
 msgstr "例: JetBrains Mono"
 
@@ -5807,6 +5876,9 @@ msgstr "<0>予測しました</0><1><2/> で ${0} の価値</1>"
 msgid "If order B is filled, cancel order C"
 msgstr "注文 B が約定した場合、注文 C をキャンセル"
 
+msgid "No liked posts yet"
+msgstr "いいねした投稿はまだありません"
+
 msgid "Linked to your Firefly account. Sign in again to use it here."
 msgstr "Firefly アカウントに連携済みです。ここで使うには再度サインインしてください。"
 
@@ -5895,6 +5967,9 @@ msgstr "チャート"
 
 msgid "Others"
 msgstr "その他"
+
+msgid "No collected posts yet"
+msgstr "コレクトした投稿はまだありません"
 
 msgid "This token is not issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "このトークンは宣言されたチームによって発行されていません。詐欺では同名の有名トークンを作成してユーザーの資産を詐取することがあります。"
@@ -6318,6 +6393,9 @@ msgstr "インヒビターハンディキャップ"
 msgid "Failed to load skills."
 msgstr "スキルを読み込めませんでした。"
 
+msgid "No price history yet"
+msgstr "価格履歴はまだありません"
+
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "申し訳ありません。入力したパスコードは無効です"
 
@@ -6425,6 +6503,9 @@ msgstr "切り替えに失敗しました。"
 
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ で選択 · Enter で確定"
+
+msgid "No LuckyDrop history yet"
+msgstr "LuckyDrop の履歴はまだありません"
 
 msgid "Fee"
 msgstr "手数料"
@@ -6833,6 +6914,9 @@ msgstr "少額残高のトークンを非表示"
 msgid "Welcome back to Firefly!"
 msgstr "Firefly へようこそ！"
 
+msgid "No suggested accounts"
+msgstr "おすすめのアカウントはありません"
+
 msgid "Scan QR code by Orb app to access your account"
 msgstr "Orb アプリで QR コードをスキャンしてアカウントにアクセス"
 
@@ -7143,6 +7227,9 @@ msgstr "主張とリスクを評価して"
 msgid "Data from Hyperliquid."
 msgstr "データ提供: Hyperliquid。"
 
+msgid "No bookmarked articles yet"
+msgstr "ブックマークした記事はまだありません"
+
 msgid "Bookmarked Token"
 msgstr "ブックマークしたトークン"
 
@@ -7176,6 +7263,9 @@ msgstr "@{0} のミュートを解除"
 
 msgid "Are you sure you want to report this article?"
 msgstr "この記事を報告してもよろしいですか？"
+
+msgid "No muted wallets"
+msgstr "ミュート中のウォレットはありません"
 
 msgid "Failed to create Firefly profile."
 msgstr "Firefly プロフィールの作成に失敗しました。"
@@ -7476,6 +7566,9 @@ msgstr "標準"
 msgid "View # reply"
 msgid_plural "View # replies"
 msgstr[0] "#件の返信を表示"
+
+msgid "No posts in this club yet"
+msgstr "このクラブにはまだ投稿がありません"
 
 msgid "Emoji"
 msgstr "絵文字"
@@ -8279,6 +8372,9 @@ msgstr "7日"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "ホワイトリスト機能は含まれていません。ホワイトリストがある場合、一部のアドレスは正常に取引できない可能性があります（ハニーポットリスク）。"
+
+msgid "No traders on the leaderboard yet"
+msgstr "ランキングにはまだトレーダーがいません"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} の認証がタイムアウトしました。"
@@ -9147,6 +9243,9 @@ msgstr "チャットの設定はこのデバイスに保存されます。"
 msgid "like"
 msgid_plural "likes"
 msgstr[0] "いいね"
+
+msgid "No activities from people you follow yet"
+msgstr "フォロー中のユーザーのアクティビティはまだありません"
 
 msgid "Posts from Trump on Truth Social (Explore, profile)"
 msgstr "Truth Social の Trump の投稿（探索、プロフィール）"

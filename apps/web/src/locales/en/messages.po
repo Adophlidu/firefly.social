@@ -189,6 +189,9 @@ msgstr "Followed @{0} on {sourceName}"
 msgid "Unpin {marketDisplayName}"
 msgstr "Unpin {marketDisplayName}"
 
+msgid "No quotes yet"
+msgstr "No quotes yet"
+
 msgid "Communities"
 msgstr "Communities"
 
@@ -327,6 +330,9 @@ msgstr "Sell Tax: {0}%"
 
 msgid "Coins"
 msgstr "Coins"
+
+msgid "No clubs found"
+msgstr "No clubs found"
 
 msgid "Failed to translate post. Please retry later."
 msgstr "Failed to translate post. Please retry later."
@@ -494,6 +500,9 @@ msgstr "No trades found"
 msgid "Trigger {0}"
 msgstr "Trigger {0}"
 
+msgid "No muted accounts"
+msgstr "No muted accounts"
+
 msgid "Expand"
 msgstr "Expand"
 
@@ -640,6 +649,9 @@ msgstr "To enhance your account security and ensure you receive critical notific
 msgid "Crypto Quotes"
 msgstr "Crypto Quotes"
 
+msgid "No bookmarked posts yet"
+msgstr "No bookmarked posts yet"
+
 #. js-lingui:icu=%7Bhours%2C+plural%2C+one+%7B%23+hour+left%7D+other+%7B%23+hours+left%7D%7D&pluralize_on=hours
 msgid "# hour left"
 msgid_plural "# hours left"
@@ -667,6 +679,9 @@ msgstr "The sign-in with X did not complete."
 
 msgid "Comment on X always"
 msgstr "Comment on X always"
+
+msgid "No reposts yet"
+msgstr "No reposts yet"
 
 msgid "No cryptocurrency mixer found."
 msgstr "No cryptocurrency mixer found."
@@ -1010,6 +1025,9 @@ msgstr "Nickname"
 msgid "MAX"
 msgstr "MAX"
 
+msgid "No posts yet"
+msgstr "No posts yet"
+
 msgid "Shown on your profile. Up to 20 characters."
 msgstr "Shown on your profile. Up to 20 characters."
 
@@ -1273,6 +1291,9 @@ msgstr "Get {0}"
 
 msgid "2nd Half Result"
 msgstr "2nd Half Result"
+
+msgid "No votes yet"
+msgstr "No votes yet"
 
 msgid "Invite code"
 msgstr "Invite code"
@@ -1578,6 +1599,9 @@ msgstr "Page not found"
 msgid "Trade liked."
 msgstr "Trade liked."
 
+msgid "No bookmarked predictions yet"
+msgstr "No bookmarked predictions yet"
+
 msgid "Minimal"
 msgstr "Minimal"
 
@@ -1667,6 +1691,9 @@ msgstr "Repost on X"
 
 msgid "Show Less"
 msgstr "Show Less"
+
+msgid "No events yet"
+msgstr "No events yet"
 
 msgid "Remember"
 msgstr "Remember"
@@ -1938,6 +1965,9 @@ msgstr "UID: {uid}"
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 
+msgid "No notification settings"
+msgstr "No notification settings"
+
 msgid "Failed to bookmark post."
 msgstr "Failed to bookmark post."
 
@@ -2025,6 +2055,9 @@ msgstr "<0>Note:</0> If you cross-post a Lucky Drop to multiple social platforms
 #. placeholder {0}: profile.handle
 msgid "Failed to unfollow @{0} on {sourceName}."
 msgstr "Failed to unfollow @{0} on {sourceName}."
+
+msgid "No followers yet"
+msgstr "No followers yet"
 
 msgid "Extreme greed"
 msgstr "Extreme greed"
@@ -2215,6 +2248,9 @@ msgstr "Visit mask.io"
 msgid "Queried 1 social network"
 msgstr "Queried 1 social network"
 
+msgid "No bookmarked proposals yet"
+msgstr "No bookmarked proposals yet"
+
 msgid "Failed to mute {displayName} on {sourceName}."
 msgstr "Failed to mute {displayName} on {sourceName}."
 
@@ -2296,6 +2332,9 @@ msgstr "7D"
 msgid "POST"
 msgstr "POST"
 
+msgid "No scheduled posts"
+msgstr "No scheduled posts"
+
 msgid "No opinion profile found."
 msgstr "No opinion profile found."
 
@@ -2334,6 +2373,9 @@ msgstr "Connect {displayName}"
 
 msgid "Manage shared chats"
 msgstr "Manage shared chats"
+
+msgid "No clubs yet"
+msgstr "No clubs yet"
 
 msgid "{claimed} credits"
 msgstr "{claimed} credits"
@@ -2385,6 +2427,9 @@ msgstr "{type, select, compose {{0}} quote {Add a comment} reply {Post your repl
 
 msgid "Accounts"
 msgstr "Accounts"
+
+msgid "No mutual followers"
+msgstr "No mutual followers"
 
 msgid "{addressName} is already connected."
 msgstr "{addressName} is already connected."
@@ -2634,6 +2679,9 @@ msgstr "Querying {networks} social networks"
 msgid "Swap unliked."
 msgstr "Swap unliked."
 
+msgid "Not following anyone yet"
+msgstr "Not following anyone yet"
+
 msgid "Bio should not exceed {extra} characters"
 msgstr "Bio should not exceed {extra} characters"
 
@@ -2776,6 +2824,9 @@ msgstr[1] "# minutes left"
 #. placeholder {1}: String(total)
 msgid "Followed {0} of {1}. Try the rest again."
 msgstr "Followed {0} of {1}. Try the rest again."
+
+msgid "No trades from people you follow yet"
+msgstr "No trades from people you follow yet"
 
 msgid "Open Long"
 msgstr "Open Long"
@@ -3412,6 +3463,9 @@ msgstr "Wallets"
 msgid "Spread {spread}¢"
 msgstr "Spread {spread}¢"
 
+msgid "No members yet"
+msgstr "No members yet"
+
 msgid "You might like"
 msgstr "You might like"
 
@@ -3603,6 +3657,9 @@ msgstr "Mon"
 
 msgid "LIVE"
 msgstr "LIVE"
+
+msgid "No predictions from people you follow yet"
+msgstr "No predictions from people you follow yet"
 
 msgid "RootData Top Projects"
 msgstr "RootData Top Projects"
@@ -4673,6 +4730,9 @@ msgstr "Your post will be sent on {0} at {1} <0>View</0>"
 msgid "Publish v{0}"
 msgstr "Publish v{0}"
 
+msgid "No trending projects"
+msgstr "No trending projects"
+
 msgid "GIF count limit reached"
 msgstr "GIF count limit reached"
 
@@ -5151,6 +5211,9 @@ msgstr "This Email is already linked"
 msgid "Yes"
 msgstr "Yes"
 
+msgid "No muted clubs"
+msgstr "No muted clubs"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "Price below {0}"
@@ -5243,6 +5306,9 @@ msgstr "Claimed lucky drop with {0} {symbol} successfully"
 
 msgid "For a failed scheduled post, only the text content can be restored. Please redo the<0/>cross @, media uploads, and other actions."
 msgstr "For a failed scheduled post, only the text content can be restored. Please redo the<0/>cross @, media uploads, and other actions."
+
+msgid "No likes yet"
+msgstr "No likes yet"
 
 msgid "Side"
 msgstr "Side"
@@ -5565,6 +5631,9 @@ msgstr "Recast or Quote"
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "Repost or Quote"
 
+msgid "No drafts"
+msgstr "No drafts"
+
 msgid "e.g. JetBrains Mono"
 msgstr "e.g. JetBrains Mono"
 
@@ -5838,6 +5907,9 @@ msgstr "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
 msgid "If order B is filled, cancel order C"
 msgstr "If order B is filled, cancel order C"
 
+msgid "No liked posts yet"
+msgstr "No liked posts yet"
+
 msgid "Linked to your Firefly account. Sign in again to use it here."
 msgstr "Linked to your Firefly account. Sign in again to use it here."
 
@@ -5926,6 +5998,9 @@ msgstr "Chart"
 
 msgid "Others"
 msgstr "Others"
+
+msgid "No collected posts yet"
+msgstr "No collected posts yet"
 
 msgid "This token is not issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "This token is not issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
@@ -6354,6 +6429,9 @@ msgstr "Inhibitor Handicap"
 msgid "Failed to load skills."
 msgstr "Failed to load skills."
 
+msgid "No price history yet"
+msgstr "No price history yet"
+
 msgid "Sorry, the passcode you entered is invalid"
 msgstr "Sorry, the passcode you entered is invalid"
 
@@ -6462,6 +6540,9 @@ msgstr "Failed to switch."
 
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ to choose · Enter to confirm"
+
+msgid "No LuckyDrop history yet"
+msgstr "No LuckyDrop history yet"
 
 msgid "Fee"
 msgstr "Fee"
@@ -6872,6 +6953,9 @@ msgstr "Hide tokens with small balances"
 msgid "Welcome back to Firefly!"
 msgstr "Welcome back to Firefly!"
 
+msgid "No suggested accounts"
+msgstr "No suggested accounts"
+
 msgid "Scan QR code by Orb app to access your account"
 msgstr "Scan QR code by Orb app to access your account"
 
@@ -7183,6 +7267,9 @@ msgstr "Assess the claims and risks"
 msgid "Data from Hyperliquid."
 msgstr "Data from Hyperliquid."
 
+msgid "No bookmarked articles yet"
+msgstr "No bookmarked articles yet"
+
 msgid "Bookmarked Token"
 msgstr "Bookmarked Token"
 
@@ -7216,6 +7303,9 @@ msgstr "Unmute @{0}"
 
 msgid "Are you sure you want to report this article?"
 msgstr "Are you sure you want to report this article?"
+
+msgid "No muted wallets"
+msgstr "No muted wallets"
 
 msgid "Failed to create Firefly profile."
 msgstr "Failed to create Firefly profile."
@@ -7518,6 +7608,9 @@ msgid "View # reply"
 msgid_plural "View # replies"
 msgstr[0] "View # reply"
 msgstr[1] "View # replies"
+
+msgid "No posts in this club yet"
+msgstr "No posts in this club yet"
 
 msgid "Emoji"
 msgstr "Emoji"
@@ -8322,6 +8415,9 @@ msgstr "7d"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
+
+msgid "No traders on the leaderboard yet"
+msgstr "No traders on the leaderboard yet"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} authorization timed out."
@@ -9194,6 +9290,9 @@ msgid "like"
 msgid_plural "likes"
 msgstr[0] "like"
 msgstr[1] "likes"
+
+msgid "No activities from people you follow yet"
+msgstr "No activities from people you follow yet"
 
 msgid "Posts from Trump on Truth Social (Explore, profile)"
 msgstr "Posts from Trump on Truth Social (Explore, profile)"

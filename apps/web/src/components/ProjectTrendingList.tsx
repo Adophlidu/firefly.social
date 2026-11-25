@@ -19,7 +19,7 @@ export function ProjectTrendingList() {
     });
 
     if (!data.length && isFetching) {
-        return <NoResultsFallback message={<Trans>There is no data available for display.</Trans>} />;
+        return <NoResultsFallback message={<Trans>No trending projects</Trans>} />;
     }
 
     return (

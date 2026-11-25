@@ -118,9 +118,7 @@ export const FollowingEmptyGuide = memo(function FollowingEmptyGuide({ className
 
     // No suggestions: the same standard empty state the other Following tabs show.
     if (!suggested?.length) {
-        return (
-            <NoResultsFallback className={className} message={<Trans>There is no data available for display.</Trans>} />
-        );
+        return <NoResultsFallback className={className} message={<Trans>No suggested accounts</Trans>} />;
     }
 
     // Rendered only while actionable (or mid-Follow-all): the pure bind-guide mode (email-only)

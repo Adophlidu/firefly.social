@@ -228,7 +228,7 @@ const PriceHistoryChartContent = memo<PriceHistoryChartProps>(function PriceHist
     if (!data?.length || !selectedMarkets.length)
         return (
             <div style={{ height: chartHeight }} className="flex w-full">
-                <NoResultsFallback size="sm" fill message={<Trans>There is no data available for display.</Trans>} />
+                <NoResultsFallback size="sm" fill message={<Trans>No price history yet</Trans>} />
             </div>
         );
 
