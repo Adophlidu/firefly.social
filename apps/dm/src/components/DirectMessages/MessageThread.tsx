@@ -4,6 +4,7 @@ import type { UserMetadata } from '@dimensiondev/orb-chat';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -436,18 +437,11 @@ export const MessageThread = memo(function MessageThread({
                                 <Skeleton className="h-16 w-3/4 rounded-xl" />
                             </div>
                         ) : messagesQuery.error ? (
-                            <div className="py-8 text-center">
-                                <p className="text-sm font-bold text-main">
-                                    <Trans>Messages could not be loaded</Trans>
-                                </p>
-                                <button
-                                    type="button"
-                                    className="mt-3 rounded-md bg-lightBg px-4 py-2 text-xs font-bold text-main"
-                                    onClick={() => void messagesQuery.refetch()}
-                                >
-                                    <Trans>Retry</Trans>
-                                </button>
-                            </div>
+                            <LoadErrorFallback
+                                size="md"
+                                message={<Trans>Messages could not be loaded</Trans>}
+                                onRetry={() => void messagesQuery.refetch()}
+                            />
                         ) : messages.length ? (
                             <div>
                                 {messages.map((item, index) => {

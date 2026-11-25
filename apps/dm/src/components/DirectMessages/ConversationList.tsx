@@ -3,10 +3,10 @@ import { ChatAddIcon } from '@dimensiondev/icons/ChatAddIcon';
 import { PinIcon } from '@dimensiondev/icons/PinIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { VolumeOffIcon } from '@dimensiondev/icons/VolumeOffIcon';
-import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { CountBadge } from '@dimensiondev/ui/CountBadge';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
 import { cn } from '@dimensiondev/utils/cn';
@@ -165,16 +165,12 @@ export const ConversationList = memo(function ConversationList({
                         ))}
                     </div>
                 ) : error ? (
-                    <NoResultsFallback
+                    <LoadErrorFallback
                         size="md"
                         className="px-3"
                         message={<Trans>Messages could not be loaded</Trans>}
                         description={<Trans>Check your connection and try again.</Trans>}
-                        action={
-                            <ActionButton size="sm" onClick={onRetry}>
-                                <Trans>Retry</Trans>
-                            </ActionButton>
-                        }
+                        onRetry={onRetry}
                     />
                 ) : filteredConversations.length ? (
                     <div>

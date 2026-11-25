@@ -7,6 +7,7 @@ import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { UploadIcon } from '@dimensiondev/icons/UploadIcon';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -469,16 +470,7 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
             );
         }
         if (error) {
-            return (
-                <NoResultsFallback
-                    message={<Trans>Could not load your files.</Trans>}
-                    action={
-                        <ActionButton variant="secondary" size="sm" className="w-auto flex-none" onClick={retry}>
-                            <Trans>Retry</Trans>
-                        </ActionButton>
-                    }
-                />
-            );
+            return <LoadErrorFallback message={<Trans>Could not load your files.</Trans>} onRetry={retry} />;
         }
         if (!showLibrary || !sorted) {
             // Both shapes are in the SSR shell; CSS shows the saved one.
