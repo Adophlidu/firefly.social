@@ -1,5 +1,6 @@
-import GhostHoleIcon from '@dimensiondev/assets/ghost.svg';
 import type { ComponentType, ReactNode } from 'react';
+
+import { NoResultsFallback } from '#/NoResultsFallback.js';
 
 export interface NotFoundLinkProps {
     href: string;
@@ -29,20 +30,21 @@ export function NotFound({ text, header, search, LinkComponent }: NotFoundProps)
                     </div>
                 </div>
             ) : null}
-            <div className="text-secondary flex grow flex-col items-center justify-center py-12">
-                <GhostHoleIcon width={160} height={128} className="text-third" />
-                <div className="mt-3 max-w-sm break-words px-4 text-center font-bold">
-                    {text ? <div className="mt-10 text-sm">{text}</div> : null}
-                    {search ? (
+            <NoResultsFallback
+                fill
+                className="px-4 py-12"
+                message={text}
+                action={
+                    search ? (
                         <LinkComponent
-                            className="border-main text-medium text-main mt-3 inline-flex h-10 items-center justify-center rounded-full border px-5 transition-all hover:opacity-80"
+                            className="border-main text-medium text-main inline-flex h-10 items-center justify-center rounded-full border px-5 font-bold transition-all hover:opacity-80"
                             href={search.href}
                         >
                             {search.text}
                         </LinkComponent>
-                    ) : null}
-                </div>
-            </div>
+                    ) : undefined
+                }
+            />
         </div>
     );
 }

@@ -181,7 +181,7 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Empty list"
                     file="packages/assets/ghost.svg"
-                    used="NoResultsFallback, sized by size: lg 160×128, md 120×96, none at sm unless passed (80×64). The same drawing is NotFound and GhostError, at lg. illustration={false} drops it."
+                    used="NoResultsFallback, sized by size: lg 160×128, md 120×96, none at sm unless passed (80×64). The same drawing is NotFound, NotFoundView and GhostError, at lg. illustration={false} drops it."
                 >
                     <Still src="/ui/placeholders/ghost.svg" alt="Empty inbox" className="h-24 w-[120px]" />
                 </Card>
@@ -242,7 +242,7 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Page error"
                     file="packages/assets/radar.png"
-                    used="apps/web NotFoundView and ErrorHandler, and apps/wallet BaseNotFound. lg (160×128). A blank browser window under a magnifier. One file for both themes: gray ink, translucent secondary tones. The same file sits in packages/assets."
+                    used="apps/wallet BaseNotFound only. lg (160×128). apps/web pages use the empty inbox for not found and the LoadErrorFallback badge for a crash. A blank browser window under a magnifier. One file for both themes: gray ink, translucent secondary tones. The same file sits in packages/assets."
                 >
                     <Still src="/ui/placeholders/radar.png" alt="Page error" className="h-24 w-[120px]" />
                 </Card>
