@@ -107,4 +107,35 @@ describe('DockPanel', () => {
         expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
         expect(screen.getByRole('button', { name: 'Minimize' })).toBeTruthy();
     });
+
+    test('a window hidden below the edge goes straight into its launcher, unanimated', () => {
+        const props = {
+            label: 'Firefly AI',
+            icon: null,
+            title: 'Firefly AI',
+            launcherContent: null,
+            onMinimize: vi.fn(),
+            onRestore: vi.fn(),
+            children: null,
+        };
+        const { rerender } = render(createElement(DockPanel, { ...props, placement: panel }));
+        // Covered by an open single-column wallet: slides below the bottom edge, opaque.
+        rerender(createElement(DockPanel, { ...props, placement: { type: 'hidden' } }));
+        const section = screen.getByRole('region', { hidden: true });
+        expect(section.style.transform).toBe('translateY(100%)');
+
+        // The layout gained a column and made it a launcher.
+        rerender(createElement(DockPanel, { ...props, placement: launcher }));
+        expect(section.style.transition).toBe('none');
+        expect(section.style.opacity).toBe('0');
+        expect(section.style.transform).toContain('scale(');
+    });
+
+    test('a minimized window still animates into its launcher', () => {
+        render(createElement(Host, { initial: panel }));
+        fireEvent.click(screen.getByRole('button', { name: 'Minimize' }));
+        const section = screen.getByRole('region', { hidden: true });
+        expect(section.style.transition).not.toBe('none');
+        expect(section.style.transform).toContain('scale(');
+    });
 });

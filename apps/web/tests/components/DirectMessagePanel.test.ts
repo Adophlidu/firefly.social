@@ -7,6 +7,8 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';
 import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
 
+// The window shows on its first render instead of one painted frame later.
+vi.mock('#/hooks/useHasPainted.js', () => ({ useHasPainted: () => true }));
 vi.mock('@dimensiondev/ui/Tooltip', () => ({
     Tooltip: ({ children }: { children: ReactNode }) => children,
 }));
@@ -115,13 +117,14 @@ describe('DirectMessagePanel', () => {
         rerender(panel({ placement: hidden }));
 
         expect(frame()).toBe(before);
-        expect(screen.getByRole('region', { hidden: true }).classList.contains('hidden')).toBe(true);
+        // Slid away and inert, still mounted (jsdom runs no transition).
+        expect(screen.getByRole('region', { hidden: true }).hasAttribute('inert')).toBe(true);
         expect(screen.queryByRole('button', { name: 'Conversation with Alice' })).toBeNull();
         expect(frame().tabIndex).toBe(-1);
 
         rerender(panel());
 
-        expect(screen.getByRole('region').classList.contains('hidden')).toBe(false);
+        expect(screen.getByRole('region').hasAttribute('inert')).toBe(false);
         expect(frame().tabIndex).toBe(0);
         expect(visibilityMessages(target).map((message) => message.visible)).toEqual([false, true]);
     });
@@ -165,10 +168,11 @@ describe('DirectMessagePanel', () => {
     test('sits in the column the dock resolved', () => {
         const { rerender } = render(panel({ placement: { type: 'panel', column: 1 } }));
 
-        expect(screen.getByRole('region').style.right).toBe('calc(var(--dock-inset) + 397px)');
+        // The window's column is moved into place by transform, from the dock's inset edge.
+        expect(screen.getByRole('region').parentElement?.style.transform).toBe('translateX(-397px)');
 
         rerender(panel({ placement: { type: 'panel', column: 0 } }));
-        expect(screen.getByRole('region').style.right).toBe('calc(var(--dock-inset) + 0px)');
+        expect(screen.getByRole('region').parentElement?.style.transform).toBe('translateX(0px)');
     });
 
     test('puts the launcher at the stack position the dock resolved, with the peer avatar', () => {
@@ -176,8 +180,8 @@ describe('DirectMessagePanel', () => {
 
         const button = screen.getByRole('button', { name: 'Conversation with Alice' });
         const item = button.parentElement as HTMLElement;
-        expect(item.style.right).toBe('calc(var(--dock-inset) + 0px)');
-        expect(item.style.bottom).toBe('calc(var(--mobile-bottom-bar-height, 0px) + 136px)');
+        // Moved from the stack's corner (above a page's bottom bar) by transform.
+        expect(item.style.transform).toBe('translate(0px, -136px)');
         expect(button.textContent).toBe('A');
     });
 });

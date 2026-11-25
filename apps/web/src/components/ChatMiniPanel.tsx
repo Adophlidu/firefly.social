@@ -17,7 +17,7 @@ import { ChatCredentialsModal } from '#/components/ChatCredentialsModal.js';
 import { DockPanel } from '#/components/DockPanel.js';
 import { isChatBridgeMessage, toChatSettingsOpenSection } from '#/helpers/chatBridgeMessage.js';
 import { buildChatSettingsPath } from '#/helpers/chatSettingsSection.js';
-import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
+import type { DockLauncherPlacement, DockPlacement } from '#/helpers/resolveDockLayout.js';
 import { useBridgeFrameRef } from '#/hooks/useBridgeFrameRef.js';
 import { refreshAiQuota } from '#/hooks/useChatAccess.js';
 import { useChatFrameAiQuota } from '#/hooks/useChatFrameAiQuota.js';
@@ -27,6 +27,9 @@ import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
 
 /** The chat app's compact mode: no history, settings, artifacts, share, incognito or fullscreen. */
 const MINI_CHAT_IFRAME_SRC = '/chat-iframe?embedded=1&mini=1';
+
+/** Loads the frame anyway when the window's expand never reports its end (e.g. a background tab). */
+const FRAME_LOAD_FALLBACK_MS = 1000;
 
 /** Frame requests the window has no room for; the full chat at the same thread handles them. */
 const FULL_CHAT_REQUESTS = new Set<string>([
@@ -45,11 +48,15 @@ function resolveFullChatPath(sessionId: string | null) {
 interface ChatMiniPanelProps {
     /** Dock slot; only a panel is visible, a launcher or hidden placement keeps the frame mounted. */
     placement: DockPlacement;
+    /** Where the launcher that opened the window stood; see `DockPanel`. */
+    initialLauncherPlacement?: DockLauncherPlacement | null;
     onMinimize: () => void;
     /** The launcher was clicked. */
     onRestore: () => void;
     /** The window navigated to the full chat, which takes over; called right after the navigation starts. */
     onOpenFullChat: () => void;
+    /** The window is mounted (its chunk loaded), so a stand-in launcher can step aside. */
+    onMounted?: () => void;
 }
 
 /**
@@ -74,9 +81,11 @@ interface ChatMiniPanelProps {
  */
 export const ChatMiniPanel = memo(function ChatMiniPanel({
     placement,
+    initialLauncherPlacement,
     onMinimize,
     onRestore,
     onOpenFullChat,
+    onMounted,
 }: ChatMiniPanelProps) {
     const router = useRouter();
     // The message listener below subscribes once; it reads the latest props through refs.
@@ -116,6 +125,20 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
     }>({ open: false });
 
     const isVisible = placement.type === 'panel';
+
+    // The frame is same-origin, so its page loads on this main thread: loading it during the
+    // window's slide-in drops frames. It starts once the slide is over (the spinner shows
+    // meanwhile), or right away when the window mounts as a launcher or hidden.
+    const [canLoadFrame, setCanLoadFrame] = useState(!isVisible);
+    useEffect(() => {
+        const timer = setTimeout(() => setCanLoadFrame(true), FRAME_LOAD_FALLBACK_MS);
+        return () => clearTimeout(timer);
+    }, []);
+
+    const onMountedRef = useRef(onMounted);
+    useEffect(() => {
+        onMountedRef.current?.();
+    }, []);
     const isVisibleRef = useRef(isVisible);
     isVisibleRef.current = isVisible;
 
@@ -283,6 +306,7 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
         <>
             <DockPanel
                 placement={placement}
+                initialLauncherPlacement={initialLauncherPlacement}
                 label={t`Firefly AI`}
                 icon={<FireflyAiIcon width={20} height={20} className="mr-2" />}
                 title={<Trans>Firefly AI</Trans>}
@@ -323,32 +347,35 @@ export const ChatMiniPanel = memo(function ChatMiniPanel({
                     ) : null
                 }
                 onMinimize={onMinimize}
+                onShown={() => setCanLoadFrame(true)}
                 onRestore={() => {
                     requestFocus();
                     onRestore();
                 }}
             >
                 <div className="relative min-h-0 flex-1">
-                    <iframe
-                        key={iframeKey}
-                        ref={bridgeFrameRef}
-                        title="Firefly Chat"
-                        src={MINI_CHAT_IFRAME_SRC}
-                        tabIndex={isVisible ? 0 : -1}
-                        className={cn(
-                            'chat-embed-frame size-full border-0 bg-transparent',
-                            isHandoffCovered ? 'opacity-0' : undefined,
-                        )}
-                        onLoad={() => {
-                            setLoadedIframeKey(iframeKey);
-                            frameLoadedRef.current = true;
-                            // Move keyboard focus into the frame so the composer takes it, when
-                            // the user asked for the window and it is still in sight.
-                            if (!pendingFocusRef.current) return;
-                            pendingFocusRef.current = false;
-                            if (isVisibleRef.current) focusComposer();
-                        }}
-                    />
+                    {canLoadFrame ? (
+                        <iframe
+                            key={iframeKey}
+                            ref={bridgeFrameRef}
+                            title="Firefly Chat"
+                            src={MINI_CHAT_IFRAME_SRC}
+                            tabIndex={isVisible ? 0 : -1}
+                            className={cn(
+                                'chat-embed-frame size-full border-0 bg-transparent',
+                                isHandoffCovered ? 'opacity-0' : undefined,
+                            )}
+                            onLoad={() => {
+                                setLoadedIframeKey(iframeKey);
+                                frameLoadedRef.current = true;
+                                // Move keyboard focus into the frame so the composer takes it, when
+                                // the user asked for the window and it is still in sight.
+                                if (!pendingFocusRef.current) return;
+                                pendingFocusRef.current = false;
+                                if (isVisibleRef.current) focusComposer();
+                            }}
+                        />
+                    ) : null}
                     {loadedIframeKey === iframeKey && !isHandoffCovered ? null : (
                         <div
                             role="status"

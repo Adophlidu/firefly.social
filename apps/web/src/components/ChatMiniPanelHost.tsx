@@ -6,7 +6,7 @@ import { FireflyAiIcon } from '@dimensiondev/icons/FireflyAiIcon';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { t } from '@lingui/core/macro';
 import { useSelectedLayoutSegments } from 'next/navigation.js';
-import { memo, useEffect, useSyncExternalStore } from 'react';
+import { memo, useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 
 import { useAgent } from '#/components/AgentProvider.js';
 import { DockContainer, DockLauncher } from '#/components/DockLauncher.js';
@@ -15,6 +15,7 @@ import { dynamic } from '#/esm/dynamic.js';
 import { usePathname } from '#/esm/navigation.js';
 import { canHostFloatingWindow, FLOATING_WINDOW_MEDIA_QUERY } from '#/helpers/canHostFloatingWindow.js';
 import { canMountFireflyWallet } from '#/helpers/canMountFireflyWallet.js';
+import type { DockLauncherPlacement } from '#/helpers/resolveDockLayout.js';
 import { useChatLauncherAccess } from '#/hooks/useChatLauncherAccess.js';
 import { useDockPlacement } from '#/hooks/useDockLayout.js';
 import { useChatHandoffStore } from '#/store/useChatHandoffStore.js';
@@ -37,6 +38,9 @@ function warmUpChatMiniPanel() {
 function openChatFromLauncher() {
     openChatMiniWindow();
 }
+
+/** The stand-in launcher's window is already opening. */
+function noop() {}
 
 function setChatIdleLauncher(shown: boolean) {
     useDockStore.getState().setIdleLauncher('chat', shown);
@@ -79,17 +83,27 @@ function restoreChatCompanion() {
  * presence) only while it is shown, and never loads the window's chunk until it is hovered,
  * focused or clicked.
  */
-const ChatLauncherSlot = memo(function ChatLauncherSlot() {
+const ChatLauncherSlot = memo(function ChatLauncherSlot({
+    onPlacement,
+}: {
+    /** Where the launcher stands, so the window opened from it can grow the launcher away from there. */
+    onPlacement: (placement: DockLauncherPlacement | null) => void;
+}) {
     const agent = useAgent();
     const segments = useSelectedLayoutSegments();
     const placement = useDockPlacement('chat', canMountFireflyWallet(agent, segments));
+    const launcherPlacement = placement.type === 'launcher' ? placement : null;
 
-    if (placement.type !== 'launcher') return null;
+    useEffect(() => {
+        onPlacement(launcherPlacement);
+    }, [launcherPlacement, onPlacement]);
+
+    if (!launcherPlacement) return null;
 
     return (
         <DockContainer>
             <DockLauncher
-                placement={placement}
+                placement={launcherPlacement}
                 label={t`Firefly AI`}
                 onClick={openChatFromLauncher}
                 onIntent={warmUpChatMiniPanel}
@@ -101,10 +115,20 @@ const ChatLauncherSlot = memo(function ChatLauncherSlot() {
 });
 
 /** Mounted only while the window is open, so only then does the page load the window's chunk. */
-const ChatMiniPanelSlot = memo(function ChatMiniPanelSlot({ hasAccess }: { hasAccess: boolean }) {
+const ChatMiniPanelSlot = memo(function ChatMiniPanelSlot({
+    hasAccess,
+    initialLauncherPlacement,
+}: {
+    hasAccess: boolean;
+    initialLauncherPlacement: DockLauncherPlacement | null;
+}) {
     const agent = useAgent();
     const segments = useSelectedLayoutSegments();
     const placement = useDockPlacement('chat', canMountFireflyWallet(agent, segments));
+    // The clicked launcher stays in sight while the window's chunk loads and mounts; the window
+    // then shows the same launcher and grows it away.
+    const [isPanelMounted, setIsPanelMounted] = useState(false);
+    const markPanelMounted = useCallback(() => setIsPanelMounted(true), []);
 
     // Signed out, chat disabled, or the account lost its AI access: the frame would show another
     // account's thread, or only the gate.
@@ -115,12 +139,23 @@ const ChatMiniPanelSlot = memo(function ChatMiniPanelSlot({ hasAccess }: { hasAc
     if (!hasAccess) return null;
 
     return (
-        <ChatMiniPanel
-            placement={placement}
-            onMinimize={minimizeChatCompanion}
-            onRestore={restoreChatCompanion}
-            onOpenFullChat={closeForFullChat}
-        />
+        <>
+            {!isPanelMounted && initialLauncherPlacement ? (
+                <DockContainer>
+                    <DockLauncher placement={initialLauncherPlacement} label={t`Firefly AI`} onClick={noop}>
+                        <FireflyAiIcon width={24} height={24} />
+                    </DockLauncher>
+                </DockContainer>
+            ) : null}
+            <ChatMiniPanel
+                placement={placement}
+                initialLauncherPlacement={initialLauncherPlacement}
+                onMinimize={minimizeChatCompanion}
+                onRestore={restoreChatCompanion}
+                onOpenFullChat={closeForFullChat}
+                onMounted={markPanelMounted}
+            />
+        </>
     );
 });
 
@@ -144,6 +179,8 @@ export const ChatMiniPanelHost = memo(function ChatMiniPanelHost() {
     const canHost = useSyncExternalStore(subscribeToNothing, canHostFloatingWindow, canHostFloatingWindowOnServer);
     const isFullChat = isRoutePathname(pathname, PageRoute.Chat);
     const showLauncher = hasAccess && isWideEnough && canHost && !isFullChat;
+    // Last place of the closed window's launcher; the window takes it over when it opens.
+    const [launcherPlacement, setLauncherPlacement] = useState<DockLauncherPlacement | null>(null);
 
     useEffect(() => {
         if (isFullChat) closeForFullChat();
@@ -164,7 +201,7 @@ export const ChatMiniPanelHost = memo(function ChatMiniPanelHost() {
         [],
     );
 
-    if (dockState === 'closed') return showLauncher ? <ChatLauncherSlot /> : null;
+    if (dockState === 'closed') return showLauncher ? <ChatLauncherSlot onPlacement={setLauncherPlacement} /> : null;
 
-    return <ChatMiniPanelSlot hasAccess={hasAccess} />;
+    return <ChatMiniPanelSlot hasAccess={hasAccess} initialLauncherPlacement={launcherPlacement} />;
 });

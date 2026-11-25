@@ -26,6 +26,7 @@ import {
     useEffect,
     useMemo,
     useRef,
+    useState,
 } from 'react';
 import type { Address } from 'viem';
 
@@ -34,6 +35,13 @@ import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { FIREFLY_WALLET_IFRAME_ID, FIREFLY_WALLET_IFRAME_SRC } from '#/constants/fireflyWallet.js';
 import { usePathname } from '#/esm/navigation.js';
 import { reconnectPrivyWallet } from '#/helpers/reconnectPrivyWallet.js';
+import { DOCK_LG_BREAKPOINT } from '#/helpers/resolveDockLayout.js';
+import {
+    DOCK_MOTION_MS,
+    type DockMotionTarget,
+    resolveDockLauncherMotion,
+    resolveDockWindowMotion,
+} from '#/helpers/resolveDockMotion.js';
 import {
     isWalletDisabledPath as isWalletDisabledPathname,
     isWalletFabOnlyPath,
@@ -48,6 +56,7 @@ import { useOpenContextualFireflyWallet } from '#/hooks/useOpenContextualFirefly
 import { useResumePendingPrediction } from '#/hooks/useResumePendingPrediction.js';
 import { captureFireflyWalletEvent } from '#/providers/telemetry/captureFireflyWalletEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
+import { useDockStore } from '#/store/useDockStore.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
@@ -55,6 +64,17 @@ import { useGlobalState } from '#/store/useGlobalStore.js';
 // crashing on load can't trigger an infinite reload loop.
 const AUTO_RELOAD_COOLDOWN = 10_000;
 const MOBILE_WALLET_QUERY = '(max-width: 618px)';
+/** The drawer is a docked window (not the bottom sheet) from Tailwind's `md` up. */
+const DOCKED_WALLET_QUERY = '(min-width: 768px)';
+const LG_WALLET_QUERY = `(min-width: ${DOCK_LG_BREAKPOINT}px)`;
+/** The floating button, as `resolveDockMotion` sees it: column 0's corner, 16px off the bottom. */
+const WALLET_BUTTON_TARGET: DockMotionTarget = {
+    type: 'launcher',
+    panelOffset: 0,
+    right: 0,
+    bottom: 16,
+    panelHeight: '600px',
+};
 const DRAWER_DISMISS_OFFSET = 96;
 const DRAWER_DISMISS_VELOCITY = 0.5;
 // Reload the wallet iframe when returning after the tab was backgrounded long enough for the
@@ -79,6 +99,8 @@ export function FireflyWallet() {
     const allConnectionsQuery = useAllConnections();
     const appKitAccounts = useAppKitAccounts();
     const isMobile = useMediaQuery(MOBILE_WALLET_QUERY);
+    const isDocked = useMediaQuery(DOCKED_WALLET_QUERY);
+    const isLg = useMediaQuery(LG_WALLET_QUERY);
     const walletPanelRef = useRef<HTMLDivElement>(null);
     const walletFrameRef = useBridgeFrameRef('wallet');
     const dragStartYRef = useRef<number | null>(null);
@@ -356,6 +378,28 @@ export function FireflyWallet() {
 
     const handleOpenWallet = useOpenContextualFireflyWallet();
 
+    // Where the closed drawer shows its floating button as a docked window (FAB-only pages, and
+    // every page below `lg`), it collapses into that button and expands out of it, like the
+    // Firefly AI and DM windows into their launchers (`resolveDockMotion`). The peek bar and the
+    // mobile bottom sheet keep their slide, from the classes below.
+    const collapsesIntoButton = isDocked && (isFabOnlyPath || !isLg);
+    const dockCompanions = useDockStore.use.companions();
+    const hasExpandedCompanion = Object.values(dockCompanions).includes('expanded');
+    // True for the length of the drawer's close motion.
+    const [wasOpen, setWasOpen] = useState(isOpen);
+    const [isClosing, setIsClosing] = useState(false);
+    if (wasOpen !== isOpen) {
+        setWasOpen(isOpen);
+        setIsClosing(!isOpen);
+    }
+    useEffect(() => {
+        if (!isClosing) return;
+        const timer = setTimeout(() => setIsClosing(false), DOCK_MOTION_MS);
+        return () => clearTimeout(timer);
+    }, [isClosing]);
+    const drawerMotion = collapsesIntoButton ? resolveDockWindowMotion(isOpen, WALLET_BUTTON_TARGET) : null;
+    const buttonMotion = collapsesIntoButton ? resolveDockLauncherMotion(0, 0, !isOpen).button : null;
+
     // Asked to open before the page knows the wallet exists (a `?trade=` link, a click right after
     // load): show the drawer as opening, so the wait is not a blank page. The real drawer, and
     // the iframe with it, mounts once the wallet lookup settles.
@@ -374,9 +418,16 @@ export function FireflyWallet() {
                 />
             ) : null}
             <div
+                // The layer switches at once, never eased through the values in between.
+                style={{ transition: 'all 100ms ease, z-index 0s' }}
                 className={cn(
                     'fixed bottom-0 left-1/2 h-0 w-full max-w-[1265px] -translate-x-1/2 duration-100',
-                    isOpen ? 'z-50' : 'z-30',
+                    // While a closing drawer is still moving it sits at the dock's own z-39: mounted
+                    // after the dock, it paints over the launchers gliding back, and stays below
+                    // modals (z-40) opened in the same click (the composer closes the wallet). An
+                    // expanded dock window about to take column 0 slides over it instead, so then
+                    // it goes straight to z-30 with its button coming back underneath.
+                    isOpen ? 'z-50' : isClosing && !hasExpandedCompanion ? 'z-[39]' : 'z-30',
                     {
                         'pointer-events-none translate-y-full opacity-0':
                             (isWalletDisabledPath || isWalletOnDemandPath) && !isOpen,
@@ -390,6 +441,12 @@ export function FireflyWallet() {
                     aria-modal={isMobile || undefined}
                     aria-hidden={isMobile ? !isOpen : undefined}
                     onTransitionEnd={handleDrawerTransitionEnd}
+                    // Collapsed into its button it is invisible, yet its title-bar buttons stayed
+                    // in the tab order (a 3px "Open Firefly Wallet" stop beside the real button).
+                    inert={!isOpen && collapsesIntoButton}
+                    style={
+                        drawerMotion ? { ...drawerMotion.shell, pointerEvents: isOpen ? undefined : 'none' } : undefined
+                    }
                     className={cn(
                         'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-lightBottom bg-bottom pt-14 text-main shadow-lg duration-300 dark:bg-darkBottom max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-16 lg:right-0',
                         {
@@ -526,6 +583,7 @@ export function FireflyWallet() {
                         className={cn('size-full duration-100', {
                             'opacity-0': !isOpen,
                         })}
+                        style={drawerMotion?.content}
                     />
                 </div>
                 <button
@@ -540,6 +598,8 @@ export function FireflyWallet() {
                         'max-md:[body:has([data-mobile-tab-bar])_&]:hidden',
                         { 'lg:hidden': !isFabOnlyPath },
                     )}
+                    // Docked, it hands over to the drawer growing out of it instead of growing away.
+                    style={buttonMotion ? { ...buttonMotion, transform: 'none' } : undefined}
                     onClick={() => void handleOpenWallet()}
                 >
                     <WalletIcon width={24} height={20.6} />

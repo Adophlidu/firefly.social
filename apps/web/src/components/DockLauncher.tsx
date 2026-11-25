@@ -1,18 +1,32 @@
 'use client';
 
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { cn } from '@dimensiondev/utils/cn';
 import { memo, type ReactNode, type Ref } from 'react';
 
-import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
+import type { DockLauncherPlacement } from '#/helpers/resolveDockLayout.js';
+import { resolveDockLauncherMotion } from '#/helpers/resolveDockMotion.js';
+import { useHasPainted } from '#/hooks/useHasPainted.js';
 
 interface DockLauncherProps {
     /** Where the dock layout put this launcher in the stack. */
-    placement: Extract<DockPlacement, { type: 'launcher' }>;
+    placement: DockLauncherPlacement;
     /** Accessible name of the button, also its tooltip. */
     label: string;
     /** Small indicator pinned to the top-right corner (e.g. a streaming spinner). */
     badge?: ReactNode;
     buttonRef?: Ref<HTMLButtonElement>;
+    /**
+     * False while its window is expanded: the window has grown out of it, so it hands over to the
+     * window at once and comes back only when the collapsing window lands on it (`resolveDockMotion`).
+     */
+    isActive?: boolean;
+    /**
+     * Shown on the first frame after mount; from the next frame on it follows `isActive`. True with
+     * an inactive launcher hands over from a launcher that just stood here (the one the user clicked
+     * to open the window). Defaults to `isActive`: no animation on mount, as on page load.
+     */
+    initiallyShown?: boolean;
     onClick: () => void;
     /** The pointer or keyboard focus reached the button, e.g. to warm up what a click loads. */
     onIntent?: () => void;
@@ -32,25 +46,38 @@ export const DockLauncher = memo(function DockLauncher({
     label,
     badge,
     buttonRef,
+    isActive = true,
+    initiallyShown = isActive,
     onClick,
     onIntent,
     children,
 }: DockLauncherProps) {
+    const hasPainted = useHasPainted();
+    const isShown = hasPainted ? isActive : initiallyShown;
+    const motion = resolveDockLauncherMotion(placement.right, placement.bottom, isShown);
+
     return (
         <div
-            className="pointer-events-auto absolute size-12 transition-[right,bottom] duration-300"
-            style={{
-                right: `calc(var(--dock-inset) + ${placement.right}px)`,
-                // Above a page's fixed bottom action bar, like the wallet's floating button.
-                bottom: `calc(var(--mobile-bottom-bar-height, 0px) + ${placement.bottom}px)`,
-            }}
+            // Out of reach and out of the accessibility tree while its window is expanded.
+            inert={!isActive}
+            aria-hidden={isActive ? undefined : true}
+            // Anchored at the stack's corner (above a page's fixed bottom action bar, like the wallet's
+            // floating button) and moved to its place by transform, so the stack can rearrange
+            // while windows open and close without a layout per frame.
+            className="pointer-events-auto absolute bottom-[var(--mobile-bottom-bar-height,0px)] right-[var(--dock-inset)] size-12"
+            style={motion.slot}
         >
             <Tooltip content={label} placement="left">
                 <button
                     ref={buttonRef}
                     type="button"
                     aria-label={label}
-                    className="flex size-12 items-center justify-center overflow-hidden rounded-2xl bg-lightBg text-main shadow-lg"
+                    // Styled like the Firefly Wallet's floating button.
+                    className={cn(
+                        'flex size-12 items-center justify-center overflow-hidden rounded-2xl bg-lightBg text-main shadow-lg',
+                        { 'pointer-events-none': !isShown },
+                    )}
+                    style={motion.button}
                     onClick={onClick}
                     onPointerEnter={onIntent}
                     onFocus={onIntent}
@@ -58,7 +85,13 @@ export const DockLauncher = memo(function DockLauncher({
                     {children}
                 </button>
             </Tooltip>
-            {badge ? <span className="pointer-events-none absolute -right-1 -top-1 flex">{badge}</span> : null}
+            {badge ? (
+                // Fades with the button, so it neither arrives before a collapsing window lands nor
+                // lingers after the launcher hands over to it.
+                <span className="pointer-events-none absolute -right-1 -top-1 flex" style={motion.button}>
+                    {badge}
+                </span>
+            ) : null}
         </div>
     );
 });

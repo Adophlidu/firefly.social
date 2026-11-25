@@ -3,15 +3,18 @@
  * (DM, mini chat). All of them use the wallet's container: centered, at most 1265px wide, inset
  * 16px from its right edge below `lg` (1280px, the web app's Tailwind breakpoint).
  */
-const DOCK_PANEL_WIDTH = 385;
+export const DOCK_PANEL_WIDTH = 385;
+
 const DOCK_PANEL_GAP = 12;
 const DOCK_CONTAINER_MAX_WIDTH = 1265;
 
 export const DOCK_LG_BREAKPOINT = 1280;
 
 const DOCK_SMALL_INSET = 16;
+
 /** Launchers copy the wallet's floating button: 48px, 16px off the bottom edge, 12px apart. */
-const DOCK_LAUNCHER_SIZE = 48;
+export const DOCK_LAUNCHER_SIZE = 48;
+
 const DOCK_LAUNCHER_GAP = 12;
 const DOCK_LAUNCHER_BOTTOM = 16;
 /** Height of the closed wallet's peek bar (`lg`+, except on FAB-only pages). */
@@ -41,6 +44,15 @@ export type DockPlacement =
     | { type: 'launcher'; index: number; right: number; bottom: number }
     /** Mounted but not shown at all: under an open single-column wallet, or no room for the stack. */
     | { type: 'hidden' };
+
+export type DockLauncherPlacement = Extract<DockPlacement, { type: 'launcher' }>;
+
+/** Same spot in the launcher stack; placements are recomputed objects, so compare by value. */
+export function isSameLauncherPlacement(a: DockLauncherPlacement, b: DockLauncherPlacement | null) {
+    return !!b && a.index === b.index && a.right === b.right && a.bottom === b.bottom;
+}
+
+export type DockPanelPlacement = Extract<DockPlacement, { type: 'panel' }>;
 
 export const HIDDEN_DOCK_PLACEMENT: DockPlacement = { type: 'hidden' };
 

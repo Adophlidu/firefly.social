@@ -11,6 +11,7 @@ interface PanelProps {
     onMinimize: () => void;
     onRestore: () => void;
     onOpenFullChat: () => void;
+    onMounted?: () => void;
 }
 
 // The host is memoized and takes no props, so every ambient input below is state-backed and the
@@ -27,12 +28,18 @@ const { accessState, canHostState, chunkState, panelProps, pathnameState, viewpo
     }));
 
 // The real loader is never called: the window's chunk loads only through the host's own import().
-vi.mock('#/esm/dynamic.js', () => ({
-    dynamic: () => (props: PanelProps) => {
-        panelProps.current = props;
-        return createElement('div', { 'data-testid': 'chat-panel' });
-    },
-}));
+vi.mock('#/esm/dynamic.js', async () => {
+    const { useEffect } = await import('react');
+    return {
+        dynamic: () =>
+            function ChatMiniPanel(props: PanelProps) {
+                panelProps.current = props;
+                // Like the real window: the host's stand-in launcher steps aside once it mounts.
+                useEffect(() => props.onMounted?.(), [props]);
+                return createElement('div', { 'data-testid': 'chat-panel' });
+            },
+    };
+});
 vi.mock('#/components/ChatMiniPanel.js', () => {
     chunkState.loaded = true;
     return { ChatMiniPanel: () => null };

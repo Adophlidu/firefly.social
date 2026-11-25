@@ -1,7 +1,7 @@
 /// @vitest-environment jsdom
 
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createElement, type ReactNode, useState } from 'react';
+import { createElement, type ReactElement, type ReactNode, useState } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import type { DockPlacement } from '#/helpers/resolveDockLayout.js';
@@ -25,6 +25,8 @@ vi.mock('#/components/ChatCredentialsModal.js', () => ({
     ChatCredentialsModal: ({ open, provider }: { open: boolean; provider?: string }) =>
         open ? createElement('div', { 'data-testid': 'credentials' }, provider) : null,
 }));
+// The window shows on its first render instead of one painted frame later.
+vi.mock('#/hooks/useHasPainted.js', () => ({ useHasPainted: () => true }));
 vi.mock('#/hooks/useChatSessions.js', () => ({ invalidateChatSessions, invalidateBookmarkedChatSessions }));
 vi.mock('#/hooks/useChatAccess.js', () => ({
     AI_QUOTA_INVALIDATE_EVENT: 'firefly-ai-quota-invalidate',
@@ -54,6 +56,18 @@ function panel(overrides: PanelOverrides = {}) {
         onOpenFullChat: vi.fn(),
         ...overrides,
     });
+}
+
+/** jsdom runs no CSS transitions: end the window's slide-in, after which its frame loads. */
+function finishSlideIn() {
+    const section = document.querySelector('section');
+    if (section) fireEvent.transitionEnd(section, { propertyName: 'transform' });
+}
+
+function renderPanel(element: ReactElement) {
+    const result = render(element);
+    finishSlideIn();
+    return result;
 }
 
 function isFocusComposer(call: unknown[]) {
@@ -92,7 +106,7 @@ afterEach(() => {
 
 describe('ChatMiniPanel', () => {
     test('embeds the compact chat with a spinner until it paints', () => {
-        render(panel());
+        renderPanel(panel());
 
         expect(frame().getAttribute('src')).toBe('/chat-iframe?embedded=1&mini=1');
         expect(screen.getByRole('status')).toBeTruthy();
@@ -103,7 +117,7 @@ describe('ChatMiniPanel', () => {
 
     test('hands the pending Ask Firefly AI pick to the frame on compose-ready, once', () => {
         useChatHandoffStore.getState().set({ tool, prompt: 'Summarize this post', autoSend: true });
-        render(panel());
+        renderPanel(panel());
         const postMessage = spyOnFramePostMessage();
 
         post({ type: 'compose-ready' });
@@ -117,7 +131,7 @@ describe('ChatMiniPanel', () => {
 
     test('keeps the blank chat hidden until the frame has applied the handoff', () => {
         useChatHandoffStore.getState().set({ tool, prompt: 'Summarize this post', autoSend: true });
-        render(panel());
+        renderPanel(panel());
         spyOnFramePostMessage();
 
         post({ type: 'painted' });
@@ -131,7 +145,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('remounts the frame for a handoff that arrives after compose-ready', () => {
-        render(panel());
+        renderPanel(panel());
         const first = frame();
         post({ type: 'compose-ready' });
         post({ type: 'session', sessionId: 'old-thread' });
@@ -155,7 +169,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('leaves a still-loading frame to take a new handoff itself', () => {
-        render(panel());
+        renderPanel(panel());
         const first = frame();
 
         act(() => useChatHandoffStore.getState().set({ tool, autoSend: false }));
@@ -165,7 +179,7 @@ describe('ChatMiniPanel', () => {
 
     test('opens the full chat on the thread the frame reported, then hands over to it', () => {
         const onOpenFullChat = vi.fn();
-        render(panel({ onOpenFullChat }));
+        renderPanel(panel({ onOpenFullChat }));
 
         post({ type: 'session', sessionId: 'thread/1' });
         expect(invalidateChatSessions).toHaveBeenCalledOnce();
@@ -177,7 +191,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('disables Open full chat while a first turn streams without a thread id', () => {
-        render(panel());
+        renderPanel(panel());
         const button = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Open full chat' });
 
         post({ type: 'streaming', sessionId: '', streaming: true });
@@ -188,7 +202,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('forgets the thread on new-chat and on the New chat button', () => {
-        render(panel());
+        renderPanel(panel());
         const first = frame();
 
         post({ type: 'session', sessionId: 'thread-1' });
@@ -204,7 +218,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('ignores messages from a frame it no longer shows, or from another origin', () => {
-        render(panel());
+        renderPanel(panel());
         const stale = frame().contentWindow;
         fireEvent.click(screen.getByRole('button', { name: 'New chat' }));
 
@@ -228,7 +242,7 @@ describe('ChatMiniPanel', () => {
         'expands %s into the full chat at the same thread',
         (type) => {
             const onOpenFullChat = vi.fn();
-            render(panel({ onOpenFullChat }));
+            renderPanel(panel({ onOpenFullChat }));
             post({ type: 'session', sessionId: 'thread-1' });
 
             post({ type, url: 'https://example.com' });
@@ -240,7 +254,7 @@ describe('ChatMiniPanel', () => {
 
     test('ignores requests that belong to the full page', () => {
         const onOpenFullChat = vi.fn();
-        render(panel({ onOpenFullChat }));
+        renderPanel(panel({ onOpenFullChat }));
 
         for (const type of [
             'fullscreen',
@@ -258,7 +272,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('opens settings on its page, sources and credentials over the window', () => {
-        render(panel());
+        renderPanel(panel());
 
         post({ type: 'open-settings', section: 'redeem' });
         expect(push).toHaveBeenCalledWith('/chat/settings/redeem');
@@ -271,7 +285,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('shows a streaming indicator on the launcher and refreshes quota when the turn ends', () => {
-        render(panel({ placement: launcher }));
+        renderPanel(panel({ placement: launcher }));
         const postMessage = spyOnFramePostMessage();
 
         post({ type: 'streaming', sessionId: 'thread-1', streaming: true });
@@ -287,7 +301,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('takes a streaming false with no turn before it for no finished turn', () => {
-        render(panel({ placement: launcher }));
+        renderPanel(panel({ placement: launcher }));
         const postMessage = spyOnFramePostMessage();
 
         post({ type: 'streaming', sessionId: '', streaming: false });
@@ -308,7 +322,7 @@ describe('ChatMiniPanel', () => {
 
     test('restores from the launcher button, named after the app', () => {
         const onRestore = vi.fn();
-        render(panel({ placement: launcher, onRestore }));
+        renderPanel(panel({ placement: launcher, onRestore }));
 
         fireEvent.click(screen.getByRole('button', { name: 'Firefly AI' }));
 
@@ -316,7 +330,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('has no Close in the expanded title bar, only New chat, Open full chat and Minimize', () => {
-        render(panel());
+        renderPanel(panel());
 
         expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
         expect(screen.getByRole('button', { name: 'New chat' })).toBeTruthy();
@@ -325,7 +339,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('invalidates the session lists the frame changed', () => {
-        render(panel());
+        renderPanel(panel());
 
         post({ type: 'sessions-changed' });
         post({ type: 'session-bookmarked' });
@@ -335,7 +349,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('focuses the composer once the frame loads after an open', () => {
-        render(panel());
+        renderPanel(panel());
         const postMessage = spyOnFramePostMessage();
 
         fireEvent.load(frame());
@@ -368,7 +382,7 @@ describe('ChatMiniPanel', () => {
     test('leaves focus alone when only the layout shows the window again', () => {
         const input = document.createElement('input');
         document.body.append(input);
-        const { rerender } = render(panel());
+        const { rerender } = renderPanel(panel());
         fireEvent.load(frame());
         // E.g. the wallet opened over it on a single-column viewport, and closed again.
         rerender(panel({ placement: { type: 'hidden' } }));
@@ -383,7 +397,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('does not focus a frame that finishes loading while the window is out of sight', () => {
-        const { rerender } = render(panel());
+        const { rerender } = renderPanel(panel());
         rerender(panel({ placement: launcher }));
         const postMessage = spyOnFramePostMessage();
 
@@ -394,7 +408,7 @@ describe('ChatMiniPanel', () => {
     });
 
     test('keeps the frame mounted as a launcher or hidden', () => {
-        const { rerender } = render(panel());
+        const { rerender } = renderPanel(panel());
         const before = frame();
 
         rerender(panel({ placement: launcher }));
