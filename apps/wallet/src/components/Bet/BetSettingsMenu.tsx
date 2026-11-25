@@ -43,7 +43,7 @@ export function BetSettingsMenu({ showExportKey, autoRedeemEnabled, onExportKey 
                         <MenuItem>
                             {({ close }) => (
                                 <MenuListItem
-                                    icon={<KeyIcon className="size-4" />}
+                                    icon={<KeyIcon className="size-6 shrink-0" />}
                                     title={<Trans>Show Polymarket private key</Trans>}
                                     onClick={() => {
                                         close();
@@ -57,7 +57,7 @@ export function BetSettingsMenu({ showExportKey, autoRedeemEnabled, onExportKey 
                         <MenuItem>
                             {({ close }) => (
                                 <MenuListItem
-                                    icon={<WalletIcon className="size-4" />}
+                                    icon={<WalletIcon className="size-6 shrink-0" />}
                                     title={<Trans>Polymarket auto redeem</Trans>}
                                     onClick={() => {
                                         close();

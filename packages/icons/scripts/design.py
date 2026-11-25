@@ -289,11 +289,6 @@ def _():
     return [link('M8 10.5V7A4 4 0 0 1 16 7'), box(4.5, 10.5, 19.5, 20.5), mark('M12 14V17')]
 
 
-@icon('key', 'security', ['password', 'private key'])
-def _():
-    return [circle(7.6, 16.4, 4.675), link('M10.9 13.1L20.25 3.75M17.225 6.775L19.975 9.525M14.475 9.525L16.675 11.725')]
-
-
 @icon('shield', 'security', ['security', 'protection'])
 def _():
     return [shape('M12 2.75L19.75 5.5V11.5C19.75 16.1 16.4 19.6 12 21.25C7.6 19.6 4.25 16.1 4.25 11.5V5.5Z')]

@@ -245,6 +245,12 @@
         "category": "navigation",
         "keywords": []
     },
+    "key": {
+        "source": "figma",
+        "figma": "icon/key",
+        "category": "security",
+        "keywords": ["password", "private key"]
+    },
     "home": {
         "source": "figma",
         "figma": "icon/home",

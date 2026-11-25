@@ -1352,9 +1352,6 @@ msgstr "入金に失敗しました。"
 msgid "Transfer completed."
 msgstr "送金が完了しました。"
 
-msgid "Claim all the winnings"
-msgstr "すべての賞金を受け取る"
-
 msgid "Unlimited"
 msgstr "無制限"
 

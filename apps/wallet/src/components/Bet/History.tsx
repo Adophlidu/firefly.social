@@ -573,7 +573,7 @@ function CloseLossesDialog({
                         <>
                             <button
                                 type="button"
-                                className="mx-auto flex h-9 shrink-0 items-center rounded-full bg-highlight/10 px-4 text-sm font-semibold text-highlight"
+                                className="ui-v2 mx-auto flex h-8 shrink-0 items-center rounded-full bg-ui-v2-action-primary/[0.12] px-3 text-small font-medium leading-4 text-ui-v2-action-primary"
                                 onClick={() => setAutoRedeemOpen(true)}
                             >
                                 <Trans>Enable Auto Redeem</Trans>

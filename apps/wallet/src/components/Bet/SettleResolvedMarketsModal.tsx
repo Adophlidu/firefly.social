@@ -1,9 +1,11 @@
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
-import ClaimProceedsSuccessIcon from '@dimensiondev/assets/claim-proceeds-success.svg';
-import { SendIcon } from '@dimensiondev/icons/SendIcon';
+import ClaimWinningsSuccessIcon from '@dimensiondev/assets/claim-winnings-success.svg';
+import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
+import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { formatPercentRateMin } from '@dimensiondev/utils/formatPercentRate';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions/waitForEthereumTransaction';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
@@ -15,7 +17,12 @@ import { useConfig } from 'wagmi';
 import { AutoRedeemDialog } from '#/components/Bet/AutoRedeemDialog.js';
 import { PositionShareSheet } from '#/components/Bet/PositionShare.js';
 import { Button } from '#/components/Button.js';
-import { DialogOrDrawerContent, DialogOrDrawerHeader, DialogOrDrawerTitle } from '#/components/DialogOrDrawer.js';
+import {
+    DialogOrDrawerClose,
+    DialogOrDrawerContent,
+    DialogOrDrawerHeader,
+    DialogOrDrawerTitle,
+} from '#/components/DialogOrDrawer.js';
 import { Image } from '#/components/Image.js';
 import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
@@ -140,24 +147,41 @@ export function SettleResolvedMarketsModal({
     const sharePayload = getWinningsShareImagePayload(winningItems, totalWinAmount, proxyAddress, shareIdentity);
 
     return (
-        <DialogOrDrawerContent className="w-full gap-4 rounded-t-2xl">
-            <DialogOrDrawerHeader className="shrink-0 !flex-row items-center py-5">
-                <DialogOrDrawerTitle className="flex justify-start">
-                    <Trans>Claim all the winnings</Trans>
+        // `ui-v2` scopes the UI v2 tokens (surface, text, action colours) the sheet is drawn with.
+        <DialogOrDrawerContent
+            className="ui-v2 w-full gap-2 rounded-t-3xl bg-ui-v2-surface-base px-4 pb-6 text-ui-v2-text-primary sm:rounded-t-3xl"
+            bodyClassName="gap-2 p-0"
+        >
+            <DialogOrDrawerHeader
+                closeButton={false}
+                className="shrink-0 !flex-row items-center justify-between gap-4 bg-ui-v2-surface-base px-0 py-4"
+            >
+                <DialogOrDrawerTitle className="flex grow justify-start text-base font-semibold leading-6 first:mr-0">
+                    <Trans>Claim winnings</Trans>
                 </DialogOrDrawerTitle>
+                {/* The 20px glyph is the design's; the pseudo-element keeps a 44px tap target. */}
+                <DialogOrDrawerClose asChild>
+                    <button
+                        type="button"
+                        aria-label={t`Close`}
+                        className="dark:hover:bg-darkBg relative flex size-6 shrink-0 items-center justify-center rounded text-ui-v2-text-primary outline-none transition after:absolute after:-inset-2.5 after:content-[''] hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2"
+                    >
+                        <CloseIcon className="size-5" />
+                    </button>
+                </DialogOrDrawerClose>
             </DialogOrDrawerHeader>
 
-            <div className="flex flex-col gap-6">
-                <div className="no-scrollbar flex max-h-[320px] min-h-0 w-full flex-col gap-4 overflow-auto px-2">
-                    <div className="flex flex-col items-center gap-2">
-                        <ClaimProceedsSuccessIcon width={64} height={64} />
-                        <div className="flex flex-col items-center leading-6">
-                            <div className="text-base font-semibold text-main">
-                                <Trans>You won</Trans>
-                            </div>
-                            <div className="text-lg font-bold text-success">{formatPnlUSD(totalWinAmount)}</div>
+            <div className="flex w-full flex-col gap-6 px-2">
+                <div className="flex flex-col items-center gap-3">
+                    <ClaimWinningsSuccessIcon width={64} height={64} />
+                    <div className="flex flex-col items-center">
+                        <div className="text-sm font-medium leading-5">
+                            <Trans>You won</Trans>
                         </div>
-                        <div className="text-center text-sm font-medium leading-[18px] text-second">
+                        <div className="font-mono text-[22px] font-semibold leading-[30px] text-ui-v2-text-success">
+                            {formatPnlUSD(totalWinAmount)}
+                        </div>
+                        <div className="text-[13px] font-medium leading-4 text-ui-v2-text-tertiary">
                             <Trans>Great job predicting the future!</Trans>
                         </div>
                     </div>
@@ -165,7 +189,7 @@ export function SettleResolvedMarketsModal({
                         <>
                             <button
                                 type="button"
-                                className="mx-auto flex h-9 shrink-0 items-center rounded-full bg-highlight/10 px-4 text-sm font-semibold text-highlight"
+                                className="ui-v2 mx-auto flex h-8 shrink-0 items-center rounded-full bg-ui-v2-action-primary/[0.12] px-3 text-small font-medium leading-4 text-ui-v2-action-primary"
                                 onClick={() => setAutoRedeemOpen(true)}
                             >
                                 <Trans>Enable Auto Redeem</Trans>
@@ -173,6 +197,9 @@ export function SettleResolvedMarketsModal({
                             <AutoRedeemDialog action="enable" open={autoRedeemOpen} onOpenChange={setAutoRedeemOpen} />
                         </>
                     ) : null}
+                </div>
+
+                <div className="no-scrollbar flex max-h-[200px] min-h-0 w-full flex-col gap-4 overflow-y-auto">
                     {winningItems.map((x) => {
                         const betUsd = BigNumber(x.shares ?? 0).times(x.avg_price ?? 0);
                         const betText = formatPnlUSD(betUsd.toString());
@@ -182,24 +209,24 @@ export function SettleResolvedMarketsModal({
 
                         return (
                             <div key={x.conditionId} className="flex w-full items-center gap-2">
-                                <div className="size-10 overflow-hidden rounded-lg bg-lightBg">
+                                <div className="size-11 overflow-hidden rounded-[10px] bg-lightBg">
                                     <Image
                                         src={x.image}
                                         alt={x.conditionId}
-                                        width={40}
-                                        height={40}
+                                        width={44}
+                                        height={44}
                                         fallback={betImageFallback}
                                         className="size-full object-cover"
                                     />
                                 </div>
-                                <div className="flex flex-1 flex-col justify-center">
-                                    <div className="line-clamp-1 text-sm font-semibold leading-5 text-second">
+                                <div className="flex min-w-0 flex-1 flex-col justify-center">
+                                    <div className="line-clamp-1 text-sm font-medium leading-5 text-ui-v2-text-tertiary">
                                         {x.title}
                                     </div>
-                                    <div className="text-base font-semibold leading-6 text-main">
+                                    <div className="text-base font-semibold leading-6">
                                         <Trans>
                                             {betText} • Won{' '}
-                                            <span className="text-success">
+                                            <span className="font-mono text-ui-v2-text-success">
                                                 {wonText}({pctText})
                                             </span>
                                         </Trans>
@@ -210,12 +237,12 @@ export function SettleResolvedMarketsModal({
                     })}
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3">
                     <Button
                         type="button"
                         size="lg"
                         variant="primary"
-                        className="h-10 flex-1 rounded-full font-bold"
+                        className="h-10 flex-1 rounded-full bg-ui-v2-action-neutral text-ui-v2-text-on-primary shadow-none hover:bg-ui-v2-action-neutral/90"
                         loading={isPending}
                         disabled={!claimItems.length}
                         onClick={() => mutate()}
@@ -226,9 +253,9 @@ export function SettleResolvedMarketsModal({
                         <>
                             <button
                                 onClick={() => setOpen(true)}
-                                className="flex h-10 w-14 shrink-0 items-center justify-center rounded-full border border-secondaryLine"
+                                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ui-v2-surface-elevated text-ui-v2-text-primary"
                             >
-                                <SendIcon className="text-main" width={20} height={20} />
+                                <ShareIcon width={16} height={16} />
                             </button>
                             <PositionShareSheet payload={sharePayload} open={open} onOpenChange={setOpen} />
                         </>

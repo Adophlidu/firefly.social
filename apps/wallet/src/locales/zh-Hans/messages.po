@@ -1352,9 +1352,6 @@ msgstr "充值失败。"
 msgid "Transfer completed."
 msgstr "转账已完成。"
 
-msgid "Claim all the winnings"
-msgstr "领取所有奖金"
-
 msgid "Unlimited"
 msgstr "无限量"
 

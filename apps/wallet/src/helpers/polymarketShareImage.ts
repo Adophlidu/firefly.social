@@ -139,7 +139,7 @@ export function getPositionShareImagePayload(
 }
 
 /**
- * Builds the share payload for the "Claim all the winnings" dialog. A single winning renders the
+ * Builds the share payload for the "Claim winnings" dialog. A single winning renders the
  * closed-position card; multiple render the TOTAL WON summary card.
  */
 export function getWinningsShareImagePayload(

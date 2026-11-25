@@ -1353,9 +1353,6 @@ msgstr "Error al agregar fondos."
 msgid "Transfer completed."
 msgstr "Transferencia completada."
 
-msgid "Claim all the winnings"
-msgstr "Reclamar todas las ganancias"
-
 msgid "Unlimited"
 msgstr "Ilimitado"
 

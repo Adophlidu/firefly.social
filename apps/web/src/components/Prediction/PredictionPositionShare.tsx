@@ -5,6 +5,7 @@ import { SendIcon } from '@dimensiondev/icons/SendIcon';
 import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -38,7 +39,7 @@ export const PredictionPositionShareButton = memo(function PredictionPositionSha
                     data-testid="prediction-position-share"
                     className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-link/[0.2] hover:text-link"
                 >
-                    <SendIcon variant="filled" width={16} height={16} className="text-[#8E96FF]" />
+                    <ShareButtonWithAnimation />
                 </span>
             }
         >

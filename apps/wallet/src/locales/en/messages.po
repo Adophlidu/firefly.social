@@ -1353,9 +1353,6 @@ msgstr "Failed to add funds."
 msgid "Transfer completed."
 msgstr "Transfer completed."
 
-msgid "Claim all the winnings"
-msgstr "Claim all the winnings"
-
 msgid "Unlimited"
 msgstr "Unlimited"
 

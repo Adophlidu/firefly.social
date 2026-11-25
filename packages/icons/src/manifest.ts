@@ -829,7 +829,14 @@ export const ICON_MANIFEST: IconManifestEntry[] = [
         category: 'status',
         keywords: ['information', 'about'],
     },
-    { name: 'key', component: KeyIcon, source: 'firefly', category: 'security', keywords: ['password', 'private key'] },
+    {
+        name: 'key',
+        component: KeyIcon,
+        source: 'figma',
+        figma: 'icon/key',
+        category: 'security',
+        keywords: ['password', 'private key'],
+    },
     {
         name: 'layers',
         component: LayersIcon,

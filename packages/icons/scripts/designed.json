@@ -199,11 +199,6 @@
         "category": "security",
         "keywords": ["unlocked", "public"]
     },
-    "key": {
-        "source": "firefly",
-        "category": "security",
-        "keywords": ["password", "private key"]
-    },
     "shield": {
         "source": "firefly",
         "category": "security",

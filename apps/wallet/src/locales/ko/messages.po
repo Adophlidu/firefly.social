@@ -1352,9 +1352,6 @@ msgstr "자금 추가 실패."
 msgid "Transfer completed."
 msgstr "이체가 완료되었습니다."
 
-msgid "Claim all the winnings"
-msgstr "모든 상금 수령"
-
 msgid "Unlimited"
 msgstr "무제한"
 

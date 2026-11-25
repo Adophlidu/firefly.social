@@ -85,19 +85,24 @@ async function openAutoRedeemDialog() {
     expect(dialogContent()).not.toBeNull();
 }
 
-/** Dialog title, then the text of every button inside it. */
+/** The icon-only close button is named by its aria-label; the others by their text. */
+function buttonName(button: HTMLElement) {
+    return button.getAttribute('aria-label') ?? button.textContent;
+}
+
+/** Dialog title, then the name of every button inside it. */
 function dialogContent() {
     const dialog = document.body.querySelector<HTMLElement>('[role="dialog"]');
     if (!dialog) return null;
     return [
         dialog.querySelector('h2')?.textContent,
-        ...Array.from(dialog.querySelectorAll('button')).map((x) => x.textContent),
+        ...Array.from(dialog.querySelectorAll('button')).map((x) => buttonName(x)),
     ];
 }
 
 function clickDialogButton(text: string) {
     const button = Array.from(document.body.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')).find(
-        (x) => x.textContent === text,
+        (x) => buttonName(x) === text,
     );
     expect(button).not.toBeUndefined();
     return interact(() => button!.click());
