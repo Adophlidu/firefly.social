@@ -23,6 +23,7 @@ import type { CatalogCategory } from '#/catalog/types.js';
 import { AlertDemo } from '#/components/catalog/foundation/feedback/AlertDemo.js';
 import { ElementAnchorDemo } from '#/components/catalog/foundation/feedback/ElementAnchorDemo.js';
 import { ErrorBoundaryDemo } from '#/components/catalog/foundation/feedback/ErrorBoundaryDemo.js';
+import { LoadErrorFallbackDemo } from '#/components/catalog/foundation/feedback/LoadErrorFallbackDemo.js';
 import { NotFoundDemo } from '#/components/catalog/foundation/feedback/NotFoundDemo.js';
 import { NotLoginFallbackDemo } from '#/components/catalog/foundation/feedback/NotLoginFallbackDemo.js';
 import { SilentErrorBoundaryDemo } from '#/components/catalog/foundation/feedback/SilentErrorBoundaryDemo.js';
@@ -289,6 +290,49 @@ import { Link } from '#/components/Link.js';
   description="Orders you place show up here."
   action={<ActionButton size="sm">Explore markets</ActionButton>}
 />`,
+                        },
+                    ],
+                },
+                {
+                    slug: 'load-error-fallback',
+                    title: 'Load Error Fallback',
+                    description:
+                        'Live @dimensiondev/ui/LoadErrorFallback — the one placeholder for a list, panel or page whose request failed: alert badge, message, optional description and a Retry button. Same sizes, spacing and fill as NoResultsFallback. ListInPage and GridListInPage render it when queryResult.isError is set and the list is empty. The rules are on /ui/guidelines/empty-state.',
+                    examples: [
+                        {
+                            label: 'Default',
+                            render: <LoadErrorFallbackDemo />,
+                            usage: `
+<LoadErrorFallback onRetry={() => void query.refetch()} />`,
+                        },
+                        {
+                            label: 'Medium, with a specific message',
+                            description: 'size="md" inside modals, drawers, settings panels and pickers.',
+                            render: (
+                                <LoadErrorFallbackDemo
+                                    size="md"
+                                    message="Failed to load memories."
+                                    description="Check your connection and try again."
+                                />
+                            ),
+                            usage: `<LoadErrorFallback
+  size="md"
+  message={<Trans>Failed to load memories.</Trans>}
+  description={<Trans>Check your connection and try again.</Trans>}
+  onRetry={() => void memories.refetch()}
+/>`,
+                        },
+                        {
+                            label: 'Small',
+                            description: 'size="sm" drops the badge, for cards, charts and order books.',
+                            render: <LoadErrorFallbackDemo size="sm" message="Failed to load holders" />,
+                            usage: `<LoadErrorFallback size="sm" message={<Trans>Failed to load holders</Trans>} onRetry={() => void refetch()} />`,
+                        },
+                        {
+                            label: 'Retrying',
+                            description: 'retrying puts the button in its loading state while the refetch runs.',
+                            render: <LoadErrorFallbackDemo size="md" retrying />,
+                            usage: `<LoadErrorFallback size="md" retrying={query.isFetching} onRetry={() => void query.refetch()} />`,
                         },
                     ],
                 },

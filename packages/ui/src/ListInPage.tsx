@@ -8,6 +8,7 @@ import type { Components, StateSnapshot, VirtuosoHandle } from 'react-virtuoso';
 
 import { Loading } from '#/Loading.js';
 import { NewItemsBar } from '#/NewItemsBar.js';
+import { LoadErrorFallback } from '#/LoadErrorFallback.js';
 import { NoResultsFallback, type NoResultsFallbackProps } from '#/NoResultsFallback.js';
 import { VirtualList, type VirtualListProps } from '#/VirtualList.js';
 import { VirtualListFooter } from '#/VirtualListFooter.js';
@@ -18,6 +19,10 @@ export interface InfiniteQueryResultLike<T> {
     fetchNextPage: () => Promise<unknown>;
     isFetchingNextPage: boolean;
     isFetching: boolean;
+    /** With an empty list, shows LoadErrorFallback instead of the empty message. */
+    isError?: boolean;
+    /** Retries the failed first page from LoadErrorFallback. */
+    refetch?: () => Promise<unknown>;
 }
 
 export interface ListNewItems {
@@ -77,7 +82,7 @@ export function ListInPage<T = unknown, C = unknown>({
         requestAnimationFrame(() => topAnchorRef.current?.scrollIntoView({ block: 'start' }));
     }, [onShowNewItems]);
 
-    const { data, hasNextPage, fetchNextPage, isFetchingNextPage, isFetching } = queryResult;
+    const { data, hasNextPage, fetchNextPage, isFetchingNextPage, isFetching, isError, refetch } = queryResult;
 
     const onEndReached = useCallback(async () => {
         if (!hasNextPage || isFetching || isFetchingNextPage) {
@@ -129,6 +134,15 @@ export function ListInPage<T = unknown, C = unknown>({
         // otherwise RSC partial seeds flash the empty message before the client refill.
         if (isFetching) {
             return loadingFallback ?? <Loading />;
+        }
+        if (isError) {
+            return (
+                <LoadErrorFallback
+                    size={NoResultsFallbackProps?.size}
+                    fill={NoResultsFallbackProps?.fill}
+                    onRetry={refetch ? () => void refetch() : undefined}
+                />
+            );
         }
         return (
             <NoResultsFallback

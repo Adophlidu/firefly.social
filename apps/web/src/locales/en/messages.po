@@ -3858,6 +3858,9 @@ msgstr "Mobile App"
 msgid "Scan this QR code and confirm on your Farcaster mobile app to start using your public profile."
 msgstr "Scan this QR code and confirm on your Farcaster mobile app to start using your public profile."
 
+msgid "Failed to load"
+msgstr "Failed to load"
+
 msgid "The frame server failed to process the request."
 msgstr "The frame server failed to process the request."
 

@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { useCallback, useMemo } from 'react';
 import type { GridComponents } from 'react-virtuoso';
 
+import { LoadErrorFallback } from '#/LoadErrorFallback.js';
 import { NoResultsFallback, type NoResultsFallbackProps } from '#/NoResultsFallback.js';
 import { VirtualGridList, type VirtualGridListProps } from '#/VirtualGridList.js';
 import { VirtualListFooter } from '#/VirtualListFooter.js';
@@ -18,6 +19,10 @@ export interface InfiniteQueryResultLike<T> {
     fetchNextPage: () => Promise<unknown>;
     isFetchingNextPage: boolean;
     isFetching: boolean;
+    /** With an empty list, shows LoadErrorFallback instead of the empty message. */
+    isError?: boolean;
+    /** Retries the failed first page from LoadErrorFallback. */
+    refetch?: () => Promise<unknown>;
 }
 
 export interface GridListInPageProps<T = unknown, C = unknown> {
@@ -44,7 +49,7 @@ export function GridListInPage<T = unknown, C = unknown>({
     hiddenFooter = false,
     className,
 }: GridListInPageProps<T, C>) {
-    const { data, hasNextPage, fetchNextPage, isFetchingNextPage, isFetching } = queryResult;
+    const { data, hasNextPage, fetchNextPage, isFetchingNextPage, isFetching, isError, refetch } = queryResult;
 
     const onEndReached = useCallback(async () => {
         if (!hasNextPage || isFetching || isFetchingNextPage) {
@@ -71,6 +76,16 @@ export function GridListInPage<T = unknown, C = unknown>({
     }
 
     if (noResultsFallbackRequired && !data.length) {
+        if (isError) {
+            return (
+                <LoadErrorFallback
+                    size={NoResultsFallbackProps?.size}
+                    fill={NoResultsFallbackProps?.fill}
+                    onRetry={refetch ? () => void refetch() : undefined}
+                    retrying={isFetching}
+                />
+            );
+        }
         return (
             <NoResultsFallback
                 {...NoResultsFallbackProps}

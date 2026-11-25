@@ -852,6 +852,9 @@ msgstr "履歴の読み込みに失敗しました。"
 msgid "Bitcoin network"
 msgstr "ビットコインネットワーク"
 
+msgid "Failed to load"
+msgstr "読み込みに失敗しました"
+
 msgid "Hide conversation"
 msgstr "会話を非表示"
 

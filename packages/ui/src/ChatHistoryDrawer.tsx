@@ -2,11 +2,11 @@
 
 import ChatHistoryEmptyIcon from '@dimensiondev/assets/chat-history-empty.svg';
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { EditSquareIcon } from '@dimensiondev/icons/EditSquareIcon';
 import { type ChatHistorySession, ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
 import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { type ChatHistoryTimeGroup, groupChatSessions, sortChatSessions } from '@dimensiondev/ui/sortChatSessions';
@@ -85,23 +85,7 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
         onViewAll?: () => void;
     }) {
     if (sessions === undefined && error) {
-        return (
-            <div className="flex flex-1 flex-col items-center justify-center gap-4">
-                <AlertCircleIcon width={40} height={40} className="text-third" />
-                <p className="text-third text-sm font-semibold">
-                    <Trans>Failed to load history.</Trans>
-                </p>
-                {onRetry ? (
-                    <button
-                        type="button"
-                        className="bg-lightBg text-main rounded-full px-5 py-1 text-sm font-bold"
-                        onClick={onRetry}
-                    >
-                        <Trans>Retry</Trans>
-                    </button>
-                ) : null}
-            </div>
-        );
+        return <LoadErrorFallback size="md" fill message={<Trans>Failed to load history.</Trans>} onRetry={onRetry} />;
     }
 
     if (sessions === undefined) {

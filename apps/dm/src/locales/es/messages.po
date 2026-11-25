@@ -857,6 +857,9 @@ msgstr "No se pudo cargar el historial."
 msgid "Bitcoin network"
 msgstr "Red de Bitcoin"
 
+msgid "Failed to load"
+msgstr "Error al cargar"
+
 msgid "Hide conversation"
 msgstr "Ocultar conversación"
 

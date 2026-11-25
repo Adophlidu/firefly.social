@@ -852,6 +852,9 @@ msgstr "載入歷史記錄失敗。"
 msgid "Bitcoin network"
 msgstr "比特幣網路"
 
+msgid "Failed to load"
+msgstr "載入失敗"
+
 msgid "Hide conversation"
 msgstr "隱藏對話"
 

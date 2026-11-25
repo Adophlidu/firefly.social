@@ -2,6 +2,7 @@ import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 
 import { type GuidelineRule, RuleList, Specimen } from '#/app/guidelines/RuleList.js';
+import { LoadErrorFallbackDemo } from '#/components/catalog/foundation/feedback/LoadErrorFallbackDemo.js';
 import { PageHeading } from '#/components/chrome/PageHeading.js';
 import { Section } from '#/components/chrome/Section.js';
 
@@ -59,6 +60,29 @@ const RULES: readonly GuidelineRule[] = [
         ),
     },
     {
+        title: 'A failed request is LoadErrorFallback, never an empty list',
+        detail: (
+            <>
+                When the data could not be loaded, render <code>@dimensiondev/ui/LoadErrorFallback</code> with{' '}
+                <code>onRetry</code>. Do not show the empty message for a failed request: the viewer reads it as
+                &quot;there is nothing here&quot;. Pass <code>isError</code> and <code>refetch</code> in the{' '}
+                <code>queryResult</code> of <code>ListInPage</code> or <code>GridListInPage</code> and they do it for
+                you. Sizes and <code>fill</code> follow the same rules as NoResultsFallback.
+            </>
+        ),
+    },
+    {
+        title: 'Say what failed; keep the Retry button',
+        detail: (
+            <>
+                <code>message</code> names what failed (&quot;Failed to load holders&quot;) or is left to the default
+                &quot;Failed to load&quot;. Put a hint or the server message in <code>description</code>. The Retry
+                button comes from <code>onRetry</code>; do not build one, and do not swap it for a text link. A failed
+                action (save, send, delete) is a snackbar or <code>FormErrorText</code>, not this placeholder.
+            </>
+        ),
+    },
+    {
         title: 'What is not an empty state',
         detail: (
             <>
@@ -75,7 +99,7 @@ export default function EmptyStateGuidelinePage() {
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Empty state"
-                description="What to show when a list or panel has no data. Live component: /ui/feedback/no-results-fallback. Every placeholder picture is listed on /ui/guidelines/placeholders."
+                description="What to show when a list or panel has no data, or when its request failed. Live components: /ui/feedback/load-error-fallback and /ui/feedback/no-results-fallback. Every placeholder picture is listed on /ui/guidelines/placeholders."
             />
             <RuleList rules={RULES} />
             <Section title="Do and don't" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
@@ -119,6 +143,12 @@ export default function EmptyStateGuidelinePage() {
                             </div>
                         }
                     />
+                </Specimen>
+                <Specimen verdict="do" caption="A failed request: say what failed and offer Retry.">
+                    <LoadErrorFallbackDemo size="sm" message="Failed to load holders" />
+                </Specimen>
+                <Specimen verdict="dont" caption="A failed request shown as an empty list.">
+                    <NoResultsFallback size="sm" message="No holders yet" />
                 </Specimen>
             </Section>
         </main>

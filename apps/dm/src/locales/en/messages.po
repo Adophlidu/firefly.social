@@ -857,6 +857,9 @@ msgstr "Failed to load history."
 msgid "Bitcoin network"
 msgstr "Bitcoin network"
 
+msgid "Failed to load"
+msgstr "Failed to load"
+
 msgid "Hide conversation"
 msgstr "Hide conversation"
 

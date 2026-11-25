@@ -3841,6 +3841,9 @@ msgstr "모바일 앱"
 msgid "Scan this QR code and confirm on your Farcaster mobile app to start using your public profile."
 msgstr "QR 코드를 스캔하고 Farcaster 모바일 앱에서 확인하여 공개 프로필을 사용하세요."
 
+msgid "Failed to load"
+msgstr "불러오지 못했습니다"
+
 msgid "The frame server failed to process the request."
 msgstr "frame 서버가 요청을 처리하지 못했습니다."
 

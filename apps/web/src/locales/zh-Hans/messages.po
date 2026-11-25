@@ -3841,6 +3841,9 @@ msgstr "移动端应用"
 msgid "Scan this QR code and confirm on your Farcaster mobile app to start using your public profile."
 msgstr "扫描此二维码，并在 Farcaster 移动端应用中确认，即可开始使用你的账户。"
 
+msgid "Failed to load"
+msgstr "加载失败"
+
 msgid "The frame server failed to process the request."
 msgstr "Frame 服务器未能处理请求"
 

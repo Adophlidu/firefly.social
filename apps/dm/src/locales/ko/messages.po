@@ -852,6 +852,9 @@ msgstr "기록을 불러오지 못했습니다."
 msgid "Bitcoin network"
 msgstr "비트코인 네트워크"
 
+msgid "Failed to load"
+msgstr "불러오지 못했습니다"
+
 msgid "Hide conversation"
 msgstr "대화 숨기기"
 

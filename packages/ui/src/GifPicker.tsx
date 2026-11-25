@@ -17,6 +17,7 @@ import {
     shouldShowGifPickerTabs,
 } from '@dimensiondev/ui/gifPickerTypes';
 import { GridListInPage } from '@dimensiondev/ui/GridListInPage';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
@@ -300,18 +301,7 @@ function GifPickerInner<T>({
             ) : null}
 
             {view === 'error' ? (
-                <div className="text-second flex flex-1 flex-col items-center justify-center gap-3 text-sm">
-                    {errorText}
-                    {onRetry ? (
-                        <button
-                            type="button"
-                            className="bg-lightBg text-main rounded-xl px-4 py-2 font-bold"
-                            onClick={onRetry}
-                        >
-                            <Trans>Retry</Trans>
-                        </button>
-                    ) : null}
-                </div>
+                <LoadErrorFallback size="md" fill message={errorText} onRetry={onRetry} />
             ) : view === 'loading' ? (
                 <div className="flex flex-1 items-center justify-center">
                     <Loading minHeight={0} />
