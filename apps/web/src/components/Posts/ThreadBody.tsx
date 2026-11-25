@@ -17,9 +17,14 @@ import { NoSSR } from '#/components/NoSSR.js';
 import { FeedActionType } from '#/components/Posts/ActionType.js';
 import { PostBody } from '#/components/Posts/PostBody.js';
 import { PostHeader } from '#/components/Posts/PostHeader.js';
+import { TAKE_ACTIONS_MASK, TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
+import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
+import { TakeQuotedCard } from '#/components/Takes/TakeQuotedCard.js';
 import { queryClient } from '#/configs/queryClient.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { usePathname } from '#/esm/navigation.js';
 import { getPostUrl } from '#/helpers/getPostUrl.js';
+import { readTakeDetailContext } from '#/helpers/ltp1Takes.js';
 import { setPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -60,6 +65,8 @@ export const ThreadBody = memo(
         const showAction = !post.isHidden && !muted;
 
         const isSamePost = isDetailPage && link.includes(pathname);
+        // A Take above a reply (its parent or thread root) keeps the Take cell's badge, card and actions.
+        const takeContext = readTakeDetailContext(post, FEATURE_FLAGS.comments);
 
         const hoverRef = useRef<HTMLElement>(null!);
         const isHover = useHover(hoverRef);
@@ -102,6 +109,9 @@ export const ThreadBody = memo(
                         showDate={!!isDetail && !isLast}
                         showAskChat={!!isDetail && isSamePost}
                         post={post}
+                        hideHeaderHandle={!!takeContext}
+                        hideNonFireflySourceIcon={!!takeContext}
+                        badge={takeContext ? <TakeAuthorBadge post={post} context={takeContext} /> : undefined}
                         onClickProfileLink={() => {
                             if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
                         }}
@@ -131,6 +141,11 @@ export const ThreadBody = memo(
                                 hideAttachments={hideAttachments}
                                 fireflyArticleToggle={!!isDetail && !isLast && !isSamePost}
                             />
+                            {takeContext ? (
+                                <div className="mb-2 empty:hidden" data-testid="take-quoted-card">
+                                    <TakeQuotedCard context={takeContext} />
+                                </div>
+                            ) : null}
                             <NoSSR mode="mounted">
                                 {showAction ? (
                                     isDetail && isLast ? null : (
@@ -139,6 +154,9 @@ export const ThreadBody = memo(
                                             post={post}
                                             disabled={post.isHidden}
                                             disablePadding
+                                            actionsMask={takeContext ? TAKE_ACTIONS_MASK : undefined}
+                                            showLikeCount={!!takeContext}
+                                            commentComposeOptions={takeContext ? TAKE_REPLY_COMPOSE_OPTIONS : undefined}
                                             onSetScrollIndex={() => {
                                                 if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
                                             }}

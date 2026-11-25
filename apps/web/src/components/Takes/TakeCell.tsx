@@ -2,22 +2,14 @@
 
 import { memo, type ReactNode } from 'react';
 
-import type { PostActionsMask } from '#/components/Actions/PostActions.js';
 import { SinglePost } from '#/components/Posts/SinglePost.js';
+import { TAKE_ACTIONS_MASK } from '#/components/Takes/takeActions.js';
 import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
 import { TakeQuotedCard } from '#/components/Takes/TakeQuotedCard.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import { isTakeAboutTarget, type TakeTarget } from '#/helpers/ltp1Takes.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
-
-/** A Take shows exactly Comment, Like (with count), Tips and Share. */
-const TAKE_ACTIONS_MASK: PostActionsMask = {
-    mirror: true,
-    collect: true,
-    bookmark: true,
-    statistics: true,
-};
 
 export interface TakeCellProps {
     post: Post;

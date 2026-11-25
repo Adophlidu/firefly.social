@@ -11,10 +11,12 @@ import { Collect } from '#/components/Actions/Collect.js';
 import { Comment } from '#/components/Actions/Comment.js';
 import { Like } from '#/components/Actions/Like.js';
 import { Mirror } from '#/components/Actions/Mirror.js';
+import type { PostActionsMask } from '#/components/Actions/PostActions.js';
 import { PostBookmark } from '#/components/Actions/PostBookmark.js';
 import { Share } from '#/components/Actions/Share.js';
 import { Tips } from '#/components/Tips/index.js';
 import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
+import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import { useDetailPostForActions } from '#/hooks/useDetailPostForActions.js';
 import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -23,6 +25,10 @@ interface PostActionsWithGridProps extends HTMLProps<HTMLDivElement> {
     disablePadding?: boolean;
     post: Post;
     isDetail?: boolean;
+    /** Drop selected actions (the Take detail page keeps Comment, Like, Tips and Share). */
+    actionsMask?: PostActionsMask;
+    /** Reply-compose overrides forwarded to the Comment action. */
+    commentComposeOptions?: CommentComposeOptions;
 }
 
 export const PostActionsWithGrid = memo<PostActionsWithGridProps>(function PostActionsWithGrid({
@@ -31,26 +37,32 @@ export const PostActionsWithGrid = memo<PostActionsWithGridProps>(function PostA
     isDetail = false,
     disabled = false,
     disablePadding = false,
+    actionsMask,
+    commentComposeOptions,
 }) {
     const { data: post = initialPost } = useDetailPostForActions(initialPost, isDetail);
 
     const isComment = post.type === PostType.Comment;
     const identity = useFireflyIdentity(post.source, resolveFireflyProfileId(post.author) ?? '');
     const actions = compact([
-        <div key="comment">
-            <Comment post={post} hiddenCount disabled={disabled} />
-        </div>,
-        <div key="mirror">
-            <Mirror
-                disabled={disabled}
-                shares={(post.stats?.mirrors || 0) + (post.stats?.quotes || 0)}
-                source={post.source}
-                postId={post.postId}
-                post={post}
-            />
-        </div>,
+        actionsMask?.comment ? null : (
+            <div key="comment">
+                <Comment post={post} hiddenCount disabled={disabled} commentComposeOptions={commentComposeOptions} />
+            </div>
+        ),
+        actionsMask?.mirror ? null : (
+            <div key="mirror">
+                <Mirror
+                    disabled={disabled}
+                    shares={(post.stats?.mirrors || 0) + (post.stats?.quotes || 0)}
+                    source={post.source}
+                    postId={post.postId}
+                    post={post}
+                />
+            </div>
+        ),
 
-        post.source !== Source.Farcaster && post.canAct ? (
+        post.source !== Source.Farcaster && post.canAct && !actionsMask?.collect ? (
             <div key="collect">
                 <Collect
                     count={post.stats?.countOpenActions}
@@ -67,7 +79,7 @@ export const PostActionsWithGrid = memo<PostActionsWithGridProps>(function PostA
         identity.id ? (
             <Tips key="tips" post={post} identity={identity} disabled={disabled} handle={post.author.handle} />
         ) : null,
-        ENABLED_BOOKMARK_SOURCES.includes(post.source) ? (
+        ENABLED_BOOKMARK_SOURCES.includes(post.source) && !actionsMask?.bookmark ? (
             <PostBookmark key="bookmark" post={post} disabled={disabled} />
         ) : null,
         <Share key="share" className="!flex-none" post={post} disabled={disabled} />,

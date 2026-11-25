@@ -26,6 +26,18 @@ export function readTakeContext(post: Pick<Post, 'source' | 'sendFrom' | 'metada
     return readLtp1Context(post.metadata.attributes);
 }
 
+/**
+ * The context the post detail page presents the post as a Take with. Behind the
+ * Takes switch (`FEATURE_FLAGS.comments`): with it off, a Take reached by URL is
+ * shown as the plain Lens post it is.
+ */
+export function readTakeDetailContext(
+    post: Pick<Post, 'source' | 'sendFrom' | 'metadata'>,
+    takesEnabled: boolean,
+): Ltp1Context | null {
+    return takesEnabled ? readTakeContext(post) : null;
+}
+
 /** The page a detail-page Takes tab belongs to; Takes about it drop their market/asset card. */
 export type TakeTarget =
     | { type: 'polymarket-event'; eventId: string }

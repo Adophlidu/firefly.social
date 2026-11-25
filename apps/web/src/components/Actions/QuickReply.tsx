@@ -9,22 +9,37 @@ import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { useCommentPost } from '#/hooks/useCommentPost.js';
+import { type CommentComposeOptions, useCommentPost } from '#/hooks/useCommentPost.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { useDetailPostForActions } from '#/hooks/useDetailPostForActions.js';
+import { useFireflyAccountAvatar } from '#/hooks/useFireflyAccountAvatar.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface QuickReplyProps {
     source: SocialSource;
     post: Post;
+    /** Reply-compose overrides; replies through the Firefly Lens account need only a Firefly login. */
+    commentComposeOptions?: CommentComposeOptions;
 }
 
-export const QuickReply = memo<QuickReplyProps>(function QuickReply({ source, post: initialPost }) {
+export const QuickReply = memo<QuickReplyProps>(function QuickReply({
+    source,
+    post: initialPost,
+    commentComposeOptions,
+}) {
     const currentProfile = useCurrentProfile(source);
+    const isLoginFirefly = useIsLoginFirefly();
+    const fireflyAvatar = useFireflyAccountAvatar();
     const { data: post = initialPost } = useDetailPostForActions(initialPost);
-    const { visuallyDisabled: commentDisabled, onComment } = useCommentPost(post, !currentProfile);
 
-    if (!currentProfile) return null;
+    const viaFireflyAccount = !!commentComposeOptions?.useFireflyLensAccount;
+    const canReply = viaFireflyAccount ? isLoginFirefly : !!currentProfile;
+    const avatar = viaFireflyAccount ? fireflyAvatar : currentProfile?.pfp;
+
+    const { visuallyDisabled: commentDisabled, onComment } = useCommentPost(post, !canReply, commentComposeOptions);
+
+    if (!canReply) return null;
 
     return (
         <ClickableArea
@@ -34,7 +49,7 @@ export const QuickReply = memo<QuickReplyProps>(function QuickReply({ source, po
             )}
             onClick={onComment}
         >
-            <Avatar src={currentProfile.pfp} size={40} alt={currentProfile.profileId} />
+            <Avatar src={avatar} size={40} alt={currentProfile?.profileId ?? 'avatar'} />
             <div className="flex-1 p-3 text-[20px] text-secondary">
                 <Trans>Post your reply</Trans>
             </div>

@@ -9,6 +9,7 @@ import { useHover } from '@dimensiondev/hooks/useHover';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
+import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { noSSR } from 'foxact/no-ssr';
@@ -30,10 +31,13 @@ import { PostDetailEffect } from '#/components/PostDetailEffect.js';
 import { PostDetailChannel } from '#/components/Posts/PostDetailChannel.js';
 import { PostDetailPost } from '#/components/Posts/PostDetailPost.js';
 import { ThreadBody } from '#/components/Posts/ThreadBody.js';
+import { TAKE_ACTIONS_MASK, TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { TweetUnavailableError } from '#/constants/error.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { readTakeDetailContext } from '#/helpers/ltp1Takes.js';
 import { mergePostDetailCache } from '#/helpers/mergePostDetailCache.js';
 import { clearPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { resolvePostDetailAllPosts } from '#/helpers/resolvePostDetailAllPosts.js';
@@ -125,7 +129,9 @@ export function PageDetail({ id: postId, source, initialPost, clientOnly }: Prop
             .catch(() => {});
     }, [post?.source, postHasMedia, isUnavailableTweet, source, postId]);
 
-    const allPosts = post ? resolvePostDetailAllPosts(post, threads) : EMPTY_LIST;
+    const isTake = !!post && !!readTakeDetailContext(post, FEATURE_FLAGS.comments);
+    // A Take keeps its own presentation; the author's follow-ups stay in the comment list.
+    const allPosts = post && !isTake ? resolvePostDetailAllPosts(post, threads) : EMPTY_LIST;
     const lastThread = last(allPosts)?.postId;
 
     // Check for null after queries - useSuspenseQuery handles loading states
@@ -176,14 +182,23 @@ export function PageDetail({ id: postId, source, initialPost, clientOnly }: Prop
                         <NoSSR>
                             <div ref={actionsRootRef}>
                                 <ShareButtonWithAnimationContext value={isActionsHovered}>
-                                    <PostStatistics post={post} className="mb-1.5 px-3" />
+                                    <PostStatistics
+                                        post={post}
+                                        isTake={isTake}
+                                        className={isTake ? 'mb-1.5 px-4' : 'mb-1.5 px-3'}
+                                    />
                                     {!post.isHidden ? (
                                         <PostActionsWithGrid
                                             disablePadding
                                             post={post}
                                             isDetail
                                             disabled={post.isHidden}
-                                            className="mt-0 border-y border-line py-3 pl-2 pr-4"
+                                            actionsMask={isTake ? TAKE_ACTIONS_MASK : undefined}
+                                            commentComposeOptions={isTake ? TAKE_REPLY_COMPOSE_OPTIONS : undefined}
+                                            className={cn(
+                                                'mt-0 border-y border-line',
+                                                isTake ? 'px-4 py-1.5' : 'py-3 pl-2 pr-4',
+                                            )}
                                         />
                                     ) : null}
                                 </ShareButtonWithAnimationContext>
@@ -192,7 +207,11 @@ export function PageDetail({ id: postId, source, initialPost, clientOnly }: Prop
                     </Section>
                     <Section title="Reply Post">
                         <NoSSR>
-                            <QuickReply source={source} post={post} />
+                            <QuickReply
+                                source={source}
+                                post={post}
+                                commentComposeOptions={isTake ? TAKE_REPLY_COMPOSE_OPTIONS : undefined}
+                            />
                         </NoSSR>
                     </Section>
                 </>

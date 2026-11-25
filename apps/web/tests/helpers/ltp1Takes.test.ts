@@ -9,6 +9,7 @@ import {
     isFireflyLensAppPost,
     isTakeAboutTarget,
     readTakeContext,
+    readTakeDetailContext,
     resolveLtp1AssetAddress,
     resolveLtp1EvmChainId,
     resolveLtp1SwapKind,
@@ -63,6 +64,18 @@ describe('readTakeContext', () => {
         expect(readTakeContext(post(LTP1_SPEC_EXAMPLES.s8_9_1.envelope, FIREFLY_APP, Source.Farcaster))).toBeNull();
         expect(readTakeContext(post({ version: '1.0', contexts: [{ type: 'unknown' }] }))).toBeNull();
         expect(isFireflyLensAppPost({ source: Source.Lens, sendFrom: undefined })).toBe(false);
+    });
+});
+
+describe('readTakeDetailContext', () => {
+    test('presents a Take only while the Takes switch is on', () => {
+        expect(readTakeDetailContext(post(LTP1_SPEC_EXAMPLES.s8_9_1.envelope), true)?.type).toBe('polymarket-market');
+        expect(readTakeDetailContext(post(LTP1_SPEC_EXAMPLES.s8_9_1.envelope), false)).toBeNull();
+    });
+
+    test('a plain Lens post (no context, or another app) stays a normal post', () => {
+        expect(readTakeDetailContext(post(LTP1_SPEC_EXAMPLES.s8_9_1.envelope, '0x' + '2'.repeat(40)), true)).toBeNull();
+        expect(readTakeDetailContext(post({ version: '1.0', contexts: [] }), true)).toBeNull();
     });
 });
 

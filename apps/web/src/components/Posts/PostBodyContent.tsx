@@ -53,6 +53,8 @@ export interface PostBodyContentProps {
     isQuote?: boolean;
     isReply?: boolean;
     isDetail?: boolean;
+    /** Keep the timeline cell's left indent on the detail page. */
+    indentDetailBody?: boolean;
     isComment?: boolean;
     isInCompose?: boolean;
     showMore?: boolean;
@@ -79,6 +81,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
         isQuote = false,
         isReply = false,
         isDetail = false,
+        indentDetailBody = false,
         isComment = false,
         showMore = !isDetail,
         disablePadding = false,
@@ -161,7 +164,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
     const showAttachments =
         (availableAttachments.length > 0 || !!metadata.content?.asset) && (!hasRedpacket || !isParsingRedPacket);
 
-    const noLeftPadding = isDetail || isMedium || disablePadding;
+    const noLeftPadding = (isDetail && !indentDetailBody) || isMedium || disablePadding;
 
     const oembedUrl = resolveOembedUrl(post);
     const pollId = oembedUrl ? getPollIdFromLink(oembedUrl, post.source) : undefined;

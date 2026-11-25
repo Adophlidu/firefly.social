@@ -59,6 +59,10 @@ export interface SinglePostProps extends HTMLProps<HTMLDivElement> {
     commentComposeOptions?: CommentComposeOptions;
     /** Rendered in the header after the name (the Take cell's position badge). */
     headerBadge?: ReactNode;
+    /** Show the relative time in the header on the post detail page too (the Take detail post). */
+    showHeaderDate?: boolean;
+    /** Keep the body under the name column on the post detail page, like a timeline cell (the Take detail post). */
+    indentDetailBody?: boolean;
 }
 export const SinglePost = memo<SinglePostProps>(function SinglePost({
     post,
@@ -84,6 +88,8 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
     showLikeCount,
     commentComposeOptions,
     headerBadge,
+    showHeaderDate,
+    indentDetailBody,
 }) {
     const router = useRouter();
     const pathname = usePathname();
@@ -191,6 +197,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                     hideNonFireflySourceIcon={hideNonFireflySourceIcon}
                     showAskChat={showAskChat}
                     badge={headerBadge}
+                    showDate={showHeaderDate}
                     onClickProfileLink={() => {
                         if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
                     }}
@@ -202,6 +209,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                     showMore={showMore}
                     showTranslate={showTranslate}
                     isDetail={isDetail}
+                    indentDetailBody={indentDetailBody}
                     isComment={isComment}
                     hideAttachments={hideAttachments}
                     fireflyArticleToggle={!!isPostPage && !postLink.includes(pathname)}
