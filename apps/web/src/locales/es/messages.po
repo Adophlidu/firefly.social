@@ -7321,6 +7321,42 @@ msgstr "Dejaste de seguir a {handleOrEnsOrAddress} en Firefly"
 msgid "Size/Value"
 msgstr "Tamaño/Valor"
 
+#. js-lingui-explicit-id
+msgid "settings.developer"
+msgstr "Desarrollador"
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists"
+msgstr "Datos de las listas"
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.description"
+msgstr "Muestra cada lista como si la solicitud no devolviera elementos o hubiera fallado. Inicia sesión antes si la lista lo pide."
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.empty"
+msgstr "Vacío"
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.empty.description"
+msgstr "Las listas muestran su estado vacío."
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.error"
+msgstr "Error"
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.error.description"
+msgstr "Las listas muestran su estado de error."
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.live"
+msgstr "Datos reales"
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.live.description"
+msgstr "Las listas muestran lo que devuelven las API."
+
 msgid "Glob"
 msgstr "Glob"
 
@@ -9451,48 +9487,3 @@ msgstr "Me gusta"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Por favor confirma el inicio de sesión con Farcaster."
-
-#. Developer settings tab
-#. js-lingui-explicit-id
-msgid "settings.developer"
-msgstr "Desarrollador"
-
-#. Developer settings: shared list fixture
-#. js-lingui-explicit-id
-msgid "settings.developer.lists"
-msgstr "Datos de las listas"
-
-#. Developer settings: shared list fixture
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.description"
-msgstr "Muestra cada lista como si la solicitud no devolviera elementos o hubiera fallado. Inicia sesión antes si la lista lo pide."
-
-#. Developer settings: lists show real API data
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.live"
-msgstr "Datos reales"
-
-#. Developer settings: lists show real API data
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.live.description"
-msgstr "Las listas muestran lo que devuelven las API."
-
-#. Developer settings: lists show the empty placeholder
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.empty"
-msgstr "Vacío"
-
-#. Developer settings: lists show the empty placeholder
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.empty.description"
-msgstr "Las listas muestran su estado vacío."
-
-#. Developer settings: lists show the error placeholder
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.error"
-msgstr "Error"
-
-#. Developer settings: lists show the error placeholder
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.error.description"
-msgstr "Las listas muestran su estado de error."

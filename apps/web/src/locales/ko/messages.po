@@ -7280,6 +7280,42 @@ msgstr "Firefly에서 {handleOrEnsOrAddress} 팔로우를 취소했습니다"
 msgid "Size/Value"
 msgstr "수량/금액"
 
+#. js-lingui-explicit-id
+msgid "settings.developer"
+msgstr "개발자"
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists"
+msgstr "목록 데이터"
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.description"
+msgstr "모든 목록을 요청이 빈 결과를 반환했거나 실패한 것처럼 표시합니다. 로그인이 필요한 목록은 먼저 로그인하세요."
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.empty"
+msgstr "비어 있음"
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.empty.description"
+msgstr "목록에 빈 상태가 표시됩니다."
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.error"
+msgstr "오류"
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.error.description"
+msgstr "목록에 오류 상태가 표시됩니다."
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.live"
+msgstr "실제 데이터"
+
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.live.description"
+msgstr "목록에 API가 반환한 내용이 표시됩니다."
+
 msgid "Glob"
 msgstr "Glob"
 
@@ -9402,48 +9438,3 @@ msgstr "좋아요"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Farcaster로 로그인을 확인해 주세요."
-
-#. Developer settings tab
-#. js-lingui-explicit-id
-msgid "settings.developer"
-msgstr "개발자"
-
-#. Developer settings: shared list fixture
-#. js-lingui-explicit-id
-msgid "settings.developer.lists"
-msgstr "목록 데이터"
-
-#. Developer settings: shared list fixture
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.description"
-msgstr "모든 목록을 요청이 빈 결과를 반환했거나 실패한 것처럼 표시합니다. 로그인이 필요한 목록은 먼저 로그인하세요."
-
-#. Developer settings: lists show real API data
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.live"
-msgstr "실제 데이터"
-
-#. Developer settings: lists show real API data
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.live.description"
-msgstr "목록에 API가 반환한 내용이 표시됩니다."
-
-#. Developer settings: lists show the empty placeholder
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.empty"
-msgstr "비어 있음"
-
-#. Developer settings: lists show the empty placeholder
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.empty.description"
-msgstr "목록에 빈 상태가 표시됩니다."
-
-#. Developer settings: lists show the error placeholder
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.error"
-msgstr "오류"
-
-#. Developer settings: lists show the error placeholder
-#. js-lingui-explicit-id
-msgid "settings.developer.lists.error.description"
-msgstr "목록에 오류 상태가 표시됩니다."
