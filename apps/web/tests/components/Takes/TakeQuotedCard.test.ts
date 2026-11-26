@@ -2,11 +2,10 @@
 
 import { MetadataAttributeType } from '@dimensiondev/enums';
 import { cleanup, render, screen } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-
 import { NullComponent } from '@tests/fixtures/components.js';
 import { LTP1_SPEC_EXAMPLES } from '@tests/fixtures/ltp1SpecExamples.js';
+import { createElement, type ReactNode } from 'react';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     event: undefined as unknown,
@@ -56,8 +55,10 @@ vi.mock('#/components/Takes/hooks/useTakeSwapAssetSymbol.js', () => ({
 }));
 
 import { TakeQuotedCard } from '#/components/Takes/TakeQuotedCard.js';
-import { LTP1_CONTEXT_ATTRIBUTE_KEY, ltp1TokenEnvelope, resolveLtp1EvmNativeAsset } from '#/helpers/ltp1.js';
-import { type Ltp1Context, readLtp1Context } from '#/helpers/ltp1Contexts.js';
+import { type Ltp1Context, readLtp1Context } from '#/helpers/ltp1/contexts.js';
+import { resolveLtp1EvmNativeAsset } from '#/helpers/ltp1/interop.js';
+import { ltp1TokenEnvelope } from '#/helpers/ltp1/producers/token.js';
+import { LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1/protocol.js';
 
 function parse(envelope: unknown): Ltp1Context {
     const context = readLtp1Context([

@@ -14,7 +14,7 @@ import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useContext, useMemo } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
-import { isTakesFilterActive, listTakeOutcomeOptions } from '#/helpers/ltp1TakesFilter.js';
+import { isTakesFilterActive, listTakeOutcomeOptions } from '#/helpers/takes/takesFilter.js';
 import { type TakesFilterSurface, useTakesFilterStore } from '#/store/useTakesFilterStore.js';
 
 interface SelectorOption {

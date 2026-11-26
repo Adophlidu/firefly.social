@@ -16,14 +16,14 @@ import { toPerpsCoinDisplayName, toPerpsMarketPath } from '#/components/Perps/ma
 import { resolvePerpsActionLabel } from '#/components/Perps/perpsActionLabel.js';
 import { resolvePerpsActivityOrderDirection } from '#/components/Perps/perpsDirectionPresentation.js';
 import { TakeTradeAction, TakeTraderRow } from '#/components/Takes/TakeTraderRow.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
 import {
     resolvePerpsTradeAction,
     resolvePerpsTradeDirection,
     resolvePerpsTradeFromDirection,
     resolvePerpsTradeNotional,
-} from '#/helpers/ltp1Takes.js';
-import { stopPropagation } from '#/helpers/stopEvent.js';
+} from '#/helpers/takes/take.js';
 
 type PerpsTradeContext = Extract<Ltp1Context, { type: 'hyperliquid-perp-trade' }>;
 

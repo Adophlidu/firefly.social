@@ -2,21 +2,17 @@ import { MetadataAttributeType } from '@dimensiondev/enums';
 import { LTP1_SPEC_EXAMPLES } from '@tests/fixtures/ltp1SpecExamples.js';
 import { describe, expect, test } from 'vitest';
 
+import { resolveLtp1TokenAsset } from '#/helpers/ltp1/assets.js';
+import { type Ltp1CreatorIdentities, readLtp1Context } from '#/helpers/ltp1/contexts.js';
+import { buildLtp1PerpTradePayload, ltp1PerpsEntityTag } from '#/helpers/ltp1/producers/perps.js';
 import {
-    buildLtp1PerpsTakePayload,
-    buildLtp1TokenTakePayload,
-    fireflyPositionAttribute,
-    LTP1_CONTEXT_ATTRIBUTE_KEY,
-    ltp1PerpsEntityTag,
-    resolveLtp1TokenAsset,
-} from '#/helpers/ltp1.js';
-import { type Ltp1CreatorIdentities, readLtp1Context } from '#/helpers/ltp1Contexts.js';
-import {
-    buildLtp1PerpTradePayload,
     buildLtp1PolymarketMarketPayload,
     buildLtp1PolymarketTradePayload,
-    buildLtp1TokenSwapPayload,
-} from '#/helpers/ltp1Producers.js';
+} from '#/helpers/ltp1/producers/polymarket.js';
+import { buildLtp1TokenSwapPayload } from '#/helpers/ltp1/producers/token.js';
+import { LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1/protocol.js';
+import { fireflyPositionAttribute } from '#/helpers/takes/fireflyPosition.js';
+import { buildLtp1PerpsTakePayload, buildLtp1TokenTakePayload } from '#/helpers/takes/takePayloads.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 
 function contextAttribute(value: unknown): MetadataAttribute[] {

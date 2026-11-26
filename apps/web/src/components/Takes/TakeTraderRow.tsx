@@ -10,7 +10,7 @@ import { memo, type ReactNode } from 'react';
 import { Link } from '#/components/Link.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
-import type { Ltp1CreatorIdentities } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1CreatorIdentities } from '#/helpers/ltp1/contexts.js';
 import { resolveTraderIdentity } from '#/helpers/resolveTraderIdentity.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useWalletSocialIdentity } from '#/hooks/useWalletSocialIdentity.js';

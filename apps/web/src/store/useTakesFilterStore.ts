@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-import { EMPTY_TAKES_FILTER, type TakesFilter } from '#/helpers/ltp1TakesFilter.js';
+import { EMPTY_TAKES_FILTER, type TakesFilter } from '#/helpers/takes/takesFilter.js';
 
 /** The detail pages with a Takes tab; one Takes list is mounted per page at a time. */
 export type TakesFilterSurface = 'prediction' | 'perps' | 'token';

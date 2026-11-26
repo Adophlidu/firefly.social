@@ -5,14 +5,14 @@ import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { BigNumber } from 'bignumber.js';
 
 import { parseLpt1Tags, readLpt1Position, readLpt1PositionFromTags } from '#/helpers/lpt1.js';
+import { resolveLtp1AssetAddress, resolveLtp1EvmChainId } from '#/helpers/ltp1/assets.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import { LTP1_SOLANA_ASSET_NAMESPACE } from '#/helpers/ltp1/protocol.js';
 import {
     isTokenPositionVisible,
-    LTP1_SOLANA_ASSET_NAMESPACE,
     LTP1_TOKEN_DUST_MIN_VISIBLE_USD,
     readFireflyPosition,
-} from '#/helpers/ltp1.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import { resolveLtp1AssetAddress, resolveLtp1EvmChainId } from '#/helpers/ltp1Takes.js';
+} from '#/helpers/takes/fireflyPosition.js';
 import type { PolymarketPositionV2Data, WalletProfileInfo } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 

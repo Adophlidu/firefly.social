@@ -1,5 +1,6 @@
 import { isValidDirectItemKey, lpt1EventQueryTags, lpt1ItemTag } from '#/helpers/lpt1.js';
-import { ltp1LabelTag, ltp1PerpsEntityTags } from '#/helpers/ltp1.js';
+import { androidLabelSlug, ltp1PerpsEntityTags } from '#/helpers/ltp1/interop.js';
+import { ltp1LabelTag } from '#/helpers/ltp1/protocol.js';
 
 /**
  * Lens tag filters for every LTP-1 surface. The Lens API accepts exactly one
@@ -58,14 +59,6 @@ export function ltp1TokenQueryFilter(assetDigestTag: string): Ltp1TagsFilter {
 
 /** Lens joins `oneOf` values into one tsquery, so one value with an operator fails the whole query (verified live). */
 const TSQUERY_OPERATOR_PATTERN = /[&|!():*<>'\\\s]/u;
-
-/** Android's label slug: lowercase, every run of non `[a-z0-9]` characters becomes one `-`. */
-function androidLabelSlug(label: string): string {
-    return label
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '');
-}
 
 /**
  * A multi-chain coin's feed: every Take labelled with its symbol (`ltp1/ticker/…`

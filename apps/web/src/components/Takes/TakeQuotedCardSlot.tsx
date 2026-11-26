@@ -5,7 +5,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { TakeQuotedCard } from '#/components/Takes/TakeQuotedCard.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 
 interface TakeQuotedCardSlotProps {
     context: Ltp1Context;

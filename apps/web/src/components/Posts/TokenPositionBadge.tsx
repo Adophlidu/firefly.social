@@ -5,7 +5,7 @@ import { BigNumber } from 'bignumber.js';
 import { memo } from 'react';
 
 import { TakeTokenPositionPill } from '#/components/Takes/TakePositionPill.js';
-import { isTokenPositionVisible, readFireflyPosition } from '#/helpers/ltp1.js';
+import { isTokenPositionVisible, readFireflyPosition } from '#/helpers/takes/fireflyPosition.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 export interface TokenPositionBadgeProps {

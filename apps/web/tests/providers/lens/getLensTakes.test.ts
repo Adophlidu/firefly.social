@@ -3,8 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 const { fetchLensPosts } = vi.hoisted(() => ({ fetchLensPosts: vi.fn() }));
 vi.mock('#/providers/lens/lensPostQueryApi.js', () => ({ fetchLensPosts }));
 
-import { LTP1_TAKES_FILTER } from '#/helpers/ltp1Queries.js';
-import { FIREFLY_LENS_APP_ADDRESS } from '#/helpers/ltp1Takes.js';
+import { LTP1_TAKES_FILTER } from '#/helpers/ltp1/queries.js';
+import { FIREFLY_LENS_APP_ADDRESS } from '#/helpers/takes/take.js';
 import { buildTakesPostsFilter, getLensTakes } from '#/providers/lens/getLensTakes.js';
 import { PostType } from '#/providers/lens/lensEnums.js';
 

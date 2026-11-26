@@ -7,7 +7,7 @@ import {
 } from '@dimensiondev/utils/pageable';
 import { compact } from 'lodash-es';
 
-import type { Ltp1TagsFilter } from '#/helpers/ltp1Queries.js';
+import type { Ltp1TagsFilter } from '#/helpers/ltp1/queries.js';
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { filterFeedsV3, formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
 import { PageSize, PostType } from '#/providers/lens/lensEnums.js';
@@ -18,7 +18,7 @@ import type { Post } from '#/providers/types/SocialMedia.js';
  * Fetch posts matching a tag filter (`all` or `oneOf`), in reverse-chronological
  * order (SDK default), top-level posts and quotes only. The query behind every Takes surface
  * (Polymarket event, perps, token) — the per-surface filters come from
- * `helpers/ltp1Queries.ts`.
+ * `helpers/ltp1/queries.ts`.
  */
 export async function getLensTakesByTags(
     tags: Ltp1TagsFilter,

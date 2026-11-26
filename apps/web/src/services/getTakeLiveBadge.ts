@@ -5,6 +5,7 @@ import { getTakeAuthorWallets } from '#/batches/getTakeAuthorWallets.js';
 import { getWalletTokenAssets } from '#/batches/getWalletTokenAssets.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { STALE_TIMES } from '#/constants/query.js';
+import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import {
     type HyperliquidAssetPosition,
     matchTakePerpsPosition,
@@ -15,8 +16,7 @@ import {
     type TakePerpsPosition,
     type TakePolymarketPosition,
     type TakeTokenHolding,
-} from '#/helpers/ltp1TakeBadges.js';
-import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
+} from '#/helpers/takes/takeBadges.js';
 import { getPositionsV3 } from '#/providers/firefly/prediction/getPositionsV3.js';
 import { postHyperliquidInfo } from '#/services/postHyperliquidInfo.js';
 

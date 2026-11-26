@@ -11,11 +11,11 @@ import { BetItem } from '#/components/BetItem.js';
 import { PredictionActivityTxType } from '#/components/Prediction/PredictionActivityTxType.js';
 import { PredictionEventImage } from '#/components/Prediction/PredictionEventImage.js';
 import { TakeTradeAction, TakeTraderRow } from '#/components/Takes/TakeTraderRow.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import { resolveTakePolymarketTradeView } from '#/helpers/ltp1Takes.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
+import { resolveTakePolymarketTradeView } from '#/helpers/takes/take.js';
 import { useBetsEventBySlug } from '#/hooks/prediction/useBetsEventBySlug.js';
 
 type PolymarketMarketContext = Extract<Ltp1Context, { type: 'polymarket-market' }>;

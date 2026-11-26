@@ -2,8 +2,8 @@ import { Source } from '@dimensiondev/enums';
 import { queryOptions, useQuery, type UseQueryResult } from '@tanstack/react-query';
 
 import { STALE_TIMES } from '#/constants/query.js';
-import { type TakeBadgeTarget, takeBadgeTargetKey, type TakeLiveBadgeState } from '#/helpers/ltp1TakeBadges.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
+import { type TakeBadgeTarget, takeBadgeTargetKey, type TakeLiveBadgeState } from '#/helpers/takes/takeBadges.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { getTakeLiveBadge, type TakeLiveBadgeData, type TakeLiveBadgeResult } from '#/services/getTakeLiveBadge.js';
 

@@ -2,7 +2,8 @@ import { Source } from '@dimensiondev/enums';
 
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import type { Lpt1PositionInput } from '#/helpers/lpt1.js';
-import { buildPolymarketEventTakePayload, type Ltp1PolymarketEventInput } from '#/helpers/ltp1Producers.js';
+import type { Ltp1PolymarketEventInput } from '#/helpers/ltp1/producers/polymarket.js';
+import { buildPolymarketEventTakePayload } from '#/helpers/takes/takePayloads.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 
@@ -52,10 +53,6 @@ export function openTakeCompose({
  * the same as perps/token Takes; the World Cup interop tags stay FIFA-only
  * (`fifwc*`).
  */
-export async function openPolymarketEventTakeCompose({
-    eventSlug,
-    position,
-    event,
-}: OpenPolymarketEventTakeComposeOptions) {
-    return openTakeCompose(await buildPolymarketEventTakePayload({ eventSlug, event, position }));
+export function openPolymarketEventTakeCompose({ eventSlug, position, event }: OpenPolymarketEventTakeComposeOptions) {
+    return openTakeCompose(buildPolymarketEventTakePayload({ eventSlug, event, position }));
 }

@@ -19,10 +19,10 @@ import {
 } from '#/components/Perps/marketSelection.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { dynamic } from '#/esm/dynamic.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import { toPerpsSparklineRecords } from '#/helpers/ltp1Takes.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
+import { toPerpsSparklineRecords } from '#/helpers/takes/take.js';
 import { postHyperliquidInfo } from '#/services/postHyperliquidInfo.js';
 
 // Same lazy recharts split as the token embed card.

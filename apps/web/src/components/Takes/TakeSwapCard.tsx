@@ -10,9 +10,10 @@ import { SwapActivityHeader } from '#/components/Swap/SwapActivityHeader.js';
 import { useTakeSwapAssetSymbol } from '#/components/Takes/hooks/useTakeSwapAssetSymbol.js';
 import { TakeTraderRow } from '#/components/Takes/TakeTraderRow.js';
 import { SwapButton } from '#/components/TokenProfile/SwapButton.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import { resolveLtp1EvmChainId, resolveTakeSwapView } from '#/helpers/ltp1Takes.js';
+import { resolveLtp1EvmChainId } from '#/helpers/ltp1/assets.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
+import { resolveTakeSwapView } from '#/helpers/takes/take.js';
 
 type TokenSwapContext = Extract<Ltp1Context, { type: 'token-swap' }>;
 

@@ -7,7 +7,7 @@ import { PerpsPositionBadge } from '#/components/Posts/PerpsPositionBadge.js';
 import { PositionBadge } from '#/components/Posts/PositionBadge.js';
 import { TokenPositionBadge } from '#/components/Posts/TokenPositionBadge.js';
 import { buildLpt1PositionAttributes, buildLpt1ReplyTags } from '#/helpers/lpt1.js';
-import { fireflyPositionAttribute, type Ltp1FireflyPosition } from '#/helpers/ltp1.js';
+import { fireflyPositionAttribute, type Ltp1FireflyPosition } from '#/helpers/takes/fireflyPosition.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 function postWith(position: Ltp1FireflyPosition): Post {

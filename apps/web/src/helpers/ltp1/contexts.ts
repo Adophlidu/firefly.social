@@ -1,4 +1,4 @@
-import { isFiniteNumber, LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1.js';
+import { isFiniteNumber, LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1/protocol.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 
 /**
@@ -221,6 +221,7 @@ function parseWalletAddress(value: unknown): string | null {
 
 function parseIdentity(value: unknown): Ltp1CreatorIdentities['identities'] | undefined {
     if (!isRecord(value) || typeof value.platform !== 'string' || !isNonEmptyString(value.id)) return undefined;
+    // Android interop (ADR 0012 §4): Android writes `twitter`; the spec (§4.4) says `x`.
     const platform = value.platform === 'twitter' ? 'x' : value.platform;
     if (!IDENTITY_PLATFORMS.includes(platform as Ltp1IdentityPlatform)) return undefined;
     const handle = isNonEmptyString(value.handle) ? value.handle.replace(/^@/, '') : undefined;
@@ -302,7 +303,7 @@ function parseSwapAsset(value: unknown): Ltp1SwapAsset | null {
     if (typeof value.name !== 'string' || typeof value.symbol !== 'string') return null;
     if (!isRecord(value.quantity) || typeof value.quantity.raw !== 'string') return null;
     if (!UNSIGNED_INTEGER_STRING_PATTERN.test(value.quantity.raw)) return null;
-    // Android writes `decimals: 0` on the asset when unknown and keeps the real value on the quantity.
+    // Android interop (ADR 0012 §4): Android writes `decimals: 0` on the asset when unknown and keeps the real value on the quantity.
     const quantityDecimals = value.quantity.decimals;
     const decimals = Number.isInteger(value.decimals) && value.decimals !== 0 ? value.decimals : quantityDecimals;
     if (!Number.isInteger(decimals) || (decimals as number) < 0 || (decimals as number) > 255) return null;
@@ -325,7 +326,7 @@ function parseTokenSwap(context: JsonRecord): Ltp1TokenSwapContext | null {
     const fromAsset = parseSwapAsset(data.fromAsset);
     const toAsset = parseSwapAsset(data.toAsset);
     if (!fromAsset || !toAsset) return null;
-    // Android writes `timestamp: 0` and `platform: {}` when unknown; both mean "absent".
+    // Android interop (ADR 0012 §4): Android writes `timestamp: 0` and `platform: {}` when unknown; both mean "absent".
     const timestamp =
         Number.isSafeInteger(data.timestamp) && (data.timestamp as number) > 0 ? data.timestamp : undefined;
     const executionPlatform =
@@ -362,6 +363,7 @@ function parsePerpsMarketFields(value: unknown): { assetIndex: number; coin: str
 /**
  * The spec puts `asset`/`market` in an untyped companion right after the typed
  * object (§8.9.5); Android puts them on the typed object. The companion wins.
+ * Android interop (ADR 0012 §4): the typed-object fallback reads Android's layout.
  */
 function parseHyperliquidPerpMarket(context: JsonRecord, companion: unknown): Ltp1HyperliquidPerpMarketContext | null {
     if (!isNonEmptyString(context.id)) return null;
@@ -385,7 +387,7 @@ function parseHyperliquidPerpTrade(context: JsonRecord): Ltp1HyperliquidPerpTrad
     if (typeof data.time !== 'string' || !UNSIGNED_INTEGER_STRING_PATTERN.test(data.time)) return null;
     const time = Number(data.time);
     if (!Number.isSafeInteger(time)) return null;
-    // Android writes `leverage: 0` when unknown; the spec only allows positive values.
+    // Android interop (ADR 0012 §4): Android writes `leverage: 0` when unknown; the spec only allows positive values.
     const leverage = isFiniteNumber(data.leverage) && data.leverage > 0 ? data.leverage : undefined;
     const creatorIdentities = parseCreatorIdentities(context.creatorIdentities);
     const action = typeof data.action === 'string' ? PERP_TRADE_ACTIONS[data.action.trim().toLowerCase()] : undefined;
@@ -464,6 +466,15 @@ function parseFirstContext(contexts: unknown[]): Ltp1Context | null {
         default:
             return null;
     }
+}
+
+/** `side` decides buy / sell like Android; a `bridge` txType is a bridge whatever the side. */
+export function resolveLtp1SwapKind(context: Pick<Ltp1TokenSwapContext, 'side' | 'txType'>) {
+    if (context.txType.toLowerCase() === 'bridge') return 'bridge' as const;
+    const side = context.side.toLowerCase();
+    if (side === 'buy') return 'buy' as const;
+    if (side === 'sell') return 'sell' as const;
+    return 'swap' as const;
 }
 
 /**

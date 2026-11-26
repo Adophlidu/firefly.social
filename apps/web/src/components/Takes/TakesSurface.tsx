@@ -15,10 +15,10 @@ import { useFilteredTakes } from '#/components/Takes/hooks/useFilteredTakes.js';
 import { TakeCell } from '#/components/Takes/TakeCell.js';
 import { TakeReplies } from '#/components/Takes/TakeReplies.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import type { Ltp1TagsFilter } from '#/helpers/ltp1Queries.js';
-import { readTakeContext, type TakeTarget } from '#/helpers/ltp1Takes.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import type { Ltp1TagsFilter } from '#/helpers/ltp1/queries.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
+import { readTakeContext, type TakeTarget } from '#/helpers/takes/take.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { getLensTakesByTags } from '#/providers/lens/getLensTakesByTags.js';
@@ -27,7 +27,7 @@ import type { TakesFilterSurface } from '#/store/useTakesFilterStore.js';
 import type { SportTeam } from '#/types/prediction.js';
 
 export interface TakesSurfaceProps {
-    /** Lens tag filter for the surface (`helpers/ltp1Queries.ts`). */
+    /** Lens tag filter for the surface (`helpers/ltp1/queries.ts`). */
     queryFilter: Ltp1TagsFilter;
     /**
      * Scope discriminator for the infinite-query key and the scroll-list key —

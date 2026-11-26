@@ -7,7 +7,7 @@ import { TakePerpsTradeCard } from '#/components/Takes/TakePerpsTradeCard.js';
 import { TakePolymarketMarketCard, TakePolymarketTradeCard } from '#/components/Takes/TakePolymarketCards.js';
 import { TakeSwapCard } from '#/components/Takes/TakeSwapCard.js';
 import { TakeTokenCard } from '#/components/Takes/TakeTokenCard.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 
 interface TakeQuotedCardProps {
     context: Ltp1Context;

@@ -1,7 +1,7 @@
 import type { TokenAsset } from '@dimensiondev/types/firefly';
 import { describe, expect, test } from 'vitest';
 
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import {
     formatTakeBadgeUsd,
     hasTakeBadgeSnapshot,
@@ -13,7 +13,7 @@ import {
     resolveTakeBadgeTarget,
     resolveTakeTokenBadge,
     selectTakePolymarketPositions,
-} from '#/helpers/ltp1TakeBadges.js';
+} from '#/helpers/takes/takeBadges.js';
 import type { WalletProfileInfo } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 

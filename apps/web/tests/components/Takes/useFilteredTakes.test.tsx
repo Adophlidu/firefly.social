@@ -8,9 +8,11 @@ import { createElement, type ReactNode } from 'react';
 import { describe, expect, test, vi } from 'vitest';
 
 import { useFilteredTakes } from '#/components/Takes/hooks/useFilteredTakes.js';
-import { LTP1_CONTEXT_ATTRIBUTE_KEY, ltp1TokenEnvelope, type Ltp1ResolvedTokenAsset } from '#/helpers/ltp1.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import { isTakeAboutTokenAssets } from '#/helpers/ltp1Takes.js';
+import type { Ltp1ResolvedTokenAsset } from '#/helpers/ltp1/assets.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import { ltp1TokenEnvelope } from '#/helpers/ltp1/producers/token.js';
+import { LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1/protocol.js';
+import { isTakeAboutTokenAssets } from '#/helpers/takes/take.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 vi.mock('#/services/getTakeLiveBadge.js', () => ({ getTakeLiveBadge: vi.fn() }));

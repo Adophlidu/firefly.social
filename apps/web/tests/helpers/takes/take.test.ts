@@ -2,8 +2,10 @@ import { MetadataAttributeType, Source } from '@dimensiondev/enums';
 import { LTP1_SPEC_EXAMPLES } from '@tests/fixtures/ltp1SpecExamples.js';
 import { describe, expect, test } from 'vitest';
 
-import { LTP1_CONTEXT_ATTRIBUTE_KEY, ltp1TokenEnvelope } from '#/helpers/ltp1.js';
-import { type Ltp1Context, readLtp1Context } from '#/helpers/ltp1Contexts.js';
+import { resolveLtp1AssetAddress, resolveLtp1EvmChainId } from '#/helpers/ltp1/assets.js';
+import { type Ltp1Context, readLtp1Context, resolveLtp1SwapKind } from '#/helpers/ltp1/contexts.js';
+import { ltp1TokenEnvelope } from '#/helpers/ltp1/producers/token.js';
+import { LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1/protocol.js';
 import {
     FIREFLY_LENS_APP_ADDRESS,
     formatLtp1PlatformName,
@@ -12,9 +14,6 @@ import {
     isTakeAboutTokenAssets,
     readTakeContext,
     readTakeDetailContext,
-    resolveLtp1AssetAddress,
-    resolveLtp1EvmChainId,
-    resolveLtp1SwapKind,
     resolvePerpsTradeAction,
     resolvePerpsTradeDirection,
     resolvePerpsTradeFromDirection,
@@ -23,7 +22,7 @@ import {
     resolveTakeSwapView,
     toLtp1SwapSentence,
     toPerpsSparklineRecords,
-} from '#/helpers/ltp1Takes.js';
+} from '#/helpers/takes/take.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';

@@ -2,11 +2,10 @@
 
 import { MetadataAttributeType, Source } from '@dimensiondev/enums';
 import { cleanup, render, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-
 import { NullComponent, PassthroughComponent } from '@tests/fixtures/components.js';
 import { LTP1_SPEC_EXAMPLES } from '@tests/fixtures/ltp1SpecExamples.js';
+import type { ReactNode } from 'react';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     flags: { takes: true },
@@ -47,7 +46,7 @@ vi.mock('#/components/Takes/TakeQuotedCard.js', () => ({
 
 import { ThreadBody } from '#/components/Posts/ThreadBody.js';
 import { TAKE_ACTIONS_MASK, TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
-import { LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1.js';
+import { LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1/protocol.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 function lensPost(envelope: unknown | null): Post {

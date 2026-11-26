@@ -3,7 +3,7 @@
 import { Locale, PredictionPlatform } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { t } from '@lingui/core/macro';
-import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { memo, useContext, useMemo } from 'react';
 
 import { PositionBadge } from '#/components/Posts/PositionBadge.js';
@@ -17,10 +17,9 @@ import {
     isLtp1PolymarketEventId,
     ltp1PolymarketEventEntityTag,
     type Ltp1PolymarketEventInput,
-} from '#/helpers/ltp1Producers.js';
-import { ltp1PolymarketEventQueryFilter } from '#/helpers/ltp1Queries.js';
+} from '#/helpers/ltp1/producers/polymarket.js';
+import { ltp1PolymarketEventQueryFilter } from '#/helpers/ltp1/queries.js';
 import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
-import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import { canonicalBetsEventBySlugQueryOptions } from '#/hooks/prediction/useBetsEventBySlug.js';
 import { usePredictionReplyPosition } from '#/hooks/prediction/usePredictionReplyPosition.js';
 import { useLocale } from '#/hooks/useLocale.js';
@@ -75,14 +74,8 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
         return { ...ltp1Event, title: source.title, icon: source.icon ?? source.image ?? ltp1Event.icon };
     };
 
-    // SHA-256 via Web Crypto; deterministic per event, so cache it forever.
     const eventId = ltp1Event?.eventId ?? null;
-    const { data: entityTag } = useSuspenseQuery({
-        queryKey: takeQueryKeys.polymarketEventEntityTag(eventId),
-        queryFn: () => (eventId ? ltp1PolymarketEventEntityTag(eventId) : null),
-        staleTime: Number.POSITIVE_INFINITY,
-        gcTime: Number.POSITIVE_INFINITY,
-    });
+    const entityTag = useMemo(() => (eventId ? ltp1PolymarketEventEntityTag(eventId) : null), [eventId]);
 
     // The badge resolves its market title + outcome label from the event's markets.
     const renderBadge = (post: Post) => {
@@ -107,7 +100,6 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
             openCompose={() => {
                 // Always publishes as the Firefly Social Account (postToFireflyLens,
                 // dispatched from crossPost.ts on useFireflyLensAccount) — no account setup needed here.
-                // The payload re-hashes the event id (one Web Crypto call), so the composer still opens at once.
                 resolvePublishedEvent()
                     .then((publishedEvent) =>
                         openPolymarketEventTakeCompose({

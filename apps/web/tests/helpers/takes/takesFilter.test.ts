@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import {
     EMPTY_TAKES_FILTER,
     isTakesFilterActive,
@@ -10,7 +10,7 @@ import {
     resolveTakeFilterVerdict,
     selectFilteredTakes,
     type TakesFilter,
-} from '#/helpers/ltp1TakesFilter.js';
+} from '#/helpers/takes/takesFilter.js';
 
 const MARKET = { id: '1', slug: 's', title: 't', icon: '', version: 'v1', gameId: '' };
 const marketTake: Ltp1Context = { type: 'polymarket-market', id: 'x', categories: [], market: MARKET };

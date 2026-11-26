@@ -6,8 +6,8 @@ import { SinglePost } from '#/components/Posts/SinglePost.js';
 import { TAKE_ACTIONS_MASK } from '#/components/Takes/takeActions.js';
 import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
 import { TakeQuotedCardSlot } from '#/components/Takes/TakeQuotedCardSlot.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import { isTakeAboutTarget, type TakeTarget } from '#/helpers/ltp1Takes.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import { isTakeAboutTarget, type TakeTarget } from '#/helpers/takes/take.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 

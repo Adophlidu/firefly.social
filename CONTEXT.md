@@ -64,7 +64,7 @@ A page tab that lists Takes about one target: the prediction event, perps market
 _Avoid_: Comments tab
 
 **LTP-1** (Lens Tag Protocol 1):
-The shared protocol (private repo `DimensionDev/Lens_Tag_Protocol`) web and Android use for Takes: tag grammar, the six context types and the `ltp1.context` envelope. Code: `apps/web/src/helpers/ltp1*.ts`.
+The shared protocol (private repo `DimensionDev/Lens_Tag_Protocol`) web and Android use for Takes: tag grammar, the six context types and the `ltp1.context` envelope. Code: `apps/web/src/helpers/ltp1/` (the protocol); Firefly's Take logic on top of it is in `apps/web/src/helpers/takes/`.
 _Avoid_: LPT-1, lpt1 (the legacy scheme below; one-letter transposition)
 
 **`lpt1`**:

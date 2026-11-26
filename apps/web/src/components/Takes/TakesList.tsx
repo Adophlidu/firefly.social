@@ -9,8 +9,8 @@ import { ListInPage } from '#/components/ListInPage.js';
 import { LoadMoreFallback } from '#/components/LoadMoreFallback.js';
 import { TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
 import { TakeCell } from '#/components/Takes/TakeCell.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import { readTakeContext } from '#/helpers/ltp1Takes.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import { readTakeContext } from '#/helpers/takes/take.js';
 import { getLensTakes, type TakesQuery } from '#/providers/lens/getLensTakes.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 

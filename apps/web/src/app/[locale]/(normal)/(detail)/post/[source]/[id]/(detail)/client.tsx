@@ -37,10 +37,10 @@ import { TweetUnavailableError } from '#/constants/error.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
-import { readTakeDetailContext } from '#/helpers/ltp1Takes.js';
 import { mergePostDetailCache } from '#/helpers/mergePostDetailCache.js';
 import { clearPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { resolvePostDetailAllPosts } from '#/helpers/resolvePostDetailAllPosts.js';
+import { readTakeDetailContext } from '#/helpers/takes/take.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { getPostById } from '#/services/getPostById.js';
 

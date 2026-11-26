@@ -11,7 +11,7 @@ import { memo } from 'react';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { openTakeCompose } from '#/controllers/openTakeCompose.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import type { TakeMetadataPayload } from '#/helpers/ltp1.js';
+import type { TakeMetadataPayload } from '#/helpers/ltp1/producers/common.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 
 interface TakeButtonProps {

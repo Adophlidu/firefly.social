@@ -4,8 +4,8 @@ import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { parseLpt1Tags, readLpt1Position, readLpt1PositionFromTags } from '#/helpers/lpt1.js';
-import { formatTakeBadgeUsd } from '#/helpers/ltp1TakeBadges.js';
 import { resolveOutcomeTeam } from '#/helpers/prediction/sportScoreUtils.js';
+import { formatTakeBadgeUsd } from '#/helpers/takes/takeBadges.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { SportTeam } from '#/types/prediction.js';
 

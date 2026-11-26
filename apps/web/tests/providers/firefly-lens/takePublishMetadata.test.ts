@@ -51,8 +51,9 @@ vi.mock('#/services/createPostTo.js', () => ({
 const { openTakeCompose, openPolymarketEventTakeCompose } = await import('#/controllers/openTakeCompose.js');
 const { buildTakeReplyOptions, TAKE_REPLY_COMPOSE_OPTIONS } = await import('#/components/Takes/takeActions.js');
 const { buildOrbComposePayload } = await import('#/helpers/lpt1.js');
-const { buildLtp1PerpsTakePayload, buildLtp1TokenTakePayload, ltp1PerpsEntityTag } = await import('#/helpers/ltp1.js');
-const { resolveLtp1TokenAsset } = await import('#/helpers/ltp1.js');
+const { buildLtp1PerpsTakePayload, buildLtp1TokenTakePayload } = await import('#/helpers/takes/takePayloads.js');
+const { ltp1PerpsEntityTag } = await import('#/helpers/ltp1/producers/perps.js');
+const { resolveLtp1TokenAsset } = await import('#/helpers/ltp1/assets.js');
 const { postToFireflyLens } = await import('#/providers/firefly-lens/postToFireflyLens.js');
 const { useComposeStateStore } = await import('#/store/useComposeStore.js');
 

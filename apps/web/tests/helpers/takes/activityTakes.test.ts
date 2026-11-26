@@ -1,6 +1,10 @@
 import { PolymarketBetType, PredictionPlatform, WatchType } from '@dimensiondev/enums';
 import { describe, expect, test } from 'vitest';
 
+import { readLtp1Context } from '#/helpers/ltp1/contexts.js';
+import { buildLtp1PerpTradePayload } from '#/helpers/ltp1/producers/perps.js';
+import { buildLtp1PolymarketTradePayload } from '#/helpers/ltp1/producers/polymarket.js';
+import { buildLtp1TokenSwapPayload } from '#/helpers/ltp1/producers/token.js';
 import {
     resolveLtp1CreatorIdentity,
     resolvePredictionTakeEventSlug,
@@ -8,13 +12,7 @@ import {
     toLtp1PlatformSlug,
     toLtp1PolymarketTradeInput,
     toLtp1TokenSwapInput,
-} from '#/helpers/ltp1ActivityTakes.js';
-import { readLtp1Context } from '#/helpers/ltp1Contexts.js';
-import {
-    buildLtp1PerpTradePayload,
-    buildLtp1PolymarketTradePayload,
-    buildLtp1TokenSwapPayload,
-} from '#/helpers/ltp1Producers.js';
+} from '#/helpers/takes/activityTakes.js';
 import type {
     BetsActivity,
     FireflyDisplayInfo,

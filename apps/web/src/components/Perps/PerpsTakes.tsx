@@ -3,7 +3,6 @@
 import { resolveCoinStatic } from '@dimensiondev/perps-core';
 import { usePerpsMarkets } from '@dimensiondev/perps-react';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { useSuspenseQuery } from '@tanstack/react-query';
 import { memo, Suspense, useMemo } from 'react';
 
 import { usePerpsReplyPosition } from '#/components/Perps/hooks/usePerpsReplyPosition.js';
@@ -11,9 +10,10 @@ import { PerpsPositionBadge } from '#/components/Posts/PerpsPositionBadge.js';
 import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { TakesSurface } from '#/components/Takes/TakesSurface.js';
 import { openTakeCompose } from '#/controllers/openTakeCompose.js';
-import { buildLtp1PerpsTakePayload, ltp1PerpsEntityTag, type Ltp1PerpsPosition } from '#/helpers/ltp1.js';
-import { ltp1PerpsQueryFilter } from '#/helpers/ltp1Queries.js';
-import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
+import { ltp1PerpsEntityTag } from '#/helpers/ltp1/producers/perps.js';
+import { ltp1PerpsQueryFilter } from '#/helpers/ltp1/queries.js';
+import type { Ltp1PerpsPosition } from '#/helpers/takes/fireflyPosition.js';
+import { buildLtp1PerpsTakePayload } from '#/helpers/takes/takePayloads.js';
 
 interface PerpsTakesProps {
     /** Raw Hyperliquid coin name ("BTC") — names the market in the envelope + position pill. */
@@ -54,14 +54,7 @@ const PerpsTakesSection = memo(function PerpsTakesSection({
     assetIndex: number;
     position: Ltp1PerpsPosition | null;
 }) {
-    // SHA-256 via Web Crypto; the digest is deterministic per market, so cache
-    // it forever instead of re-hashing on every visit.
-    const { data: entityTag } = useSuspenseQuery({
-        queryKey: takeQueryKeys.perpsEntityDigest(assetIndex),
-        queryFn: () => ltp1PerpsEntityTag(assetIndex),
-        staleTime: Number.POSITIVE_INFINITY,
-        gcTime: Number.POSITIVE_INFINITY,
-    });
+    const entityTag = useMemo(() => ltp1PerpsEntityTag(assetIndex), [assetIndex]);
 
     // Replies carry the replier's position snapshot only — no LTP-1 tags — so a
     // reply never matches the market's tag query and always nests under its parent.

@@ -2,11 +2,10 @@
 
 import { MetadataAttributeType, Source } from '@dimensiondev/enums';
 import { cleanup, render, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-
 import { AnchorLink } from '@tests/fixtures/components.js';
 import { LTP1_SPEC_EXAMPLES } from '@tests/fixtures/ltp1SpecExamples.js';
+import type { ReactNode } from 'react';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     flags: { takes: true },
@@ -66,12 +65,12 @@ vi.mock('@lingui/react/macro', () => ({
 }));
 vi.mock('#/components/Actions/PostPublishPlatform.js', () => ({ PostPublishPlatform: () => 'Posted via Firefly' }));
 
-import { QuickReply } from '#/components/Actions/QuickReply.js';
 import { PostActionsWithGrid } from '#/components/Actions/PostActionsWithGrid.js';
 import { PostStatistics } from '#/components/Actions/PostStatistics.js';
+import { QuickReply } from '#/components/Actions/QuickReply.js';
 import { PostDetailPost } from '#/components/Posts/PostDetailPost.js';
 import { TAKE_ACTIONS_MASK, TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
-import { LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1.js';
+import { LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1/protocol.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 const FIREFLY_APP = '0x2F205D5bbDB60c170adF81Fb6C0F2F79331f3fAE';

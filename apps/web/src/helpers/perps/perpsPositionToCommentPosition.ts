@@ -1,6 +1,6 @@
 import BigNumber from 'bignumber.js';
 
-import type { Ltp1PerpsPosition } from '#/helpers/ltp1.js';
+import type { Ltp1PerpsPosition } from '#/helpers/takes/fireflyPosition.js';
 
 /**
  * Structural slice of a dex account's `assetPositions` entry — the fields the

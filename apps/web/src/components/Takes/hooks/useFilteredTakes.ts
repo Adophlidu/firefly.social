@@ -7,9 +7,9 @@ import {
     takeLiveBadgeQueryOptions,
     toTakeLiveBadgeState,
 } from '#/components/Takes/hooks/useTakeLiveBadge.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import { hasTakeBadgeSnapshot, resolveTakeBadgeTarget } from '#/helpers/ltp1TakeBadges.js';
-import { readTakeContext, type TakeTarget } from '#/helpers/ltp1Takes.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import { readTakeContext, type TakeTarget } from '#/helpers/takes/take.js';
+import { hasTakeBadgeSnapshot, resolveTakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
 import {
     EMPTY_TAKES_FILTER,
     isTakesFilterActive,
@@ -17,7 +17,7 @@ import {
     resolvePageBadgeTarget,
     resolveTakeFilterVerdict,
     selectFilteredTakes,
-} from '#/helpers/ltp1TakesFilter.js';
+} from '#/helpers/takes/takesFilter.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { type TakesFilterSurface, useTakesFilterStore } from '#/store/useTakesFilterStore.js';
 

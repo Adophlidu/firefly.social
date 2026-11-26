@@ -1,7 +1,13 @@
 import { Source } from '@dimensiondev/enums';
 import { BigNumber } from 'bignumber.js';
 
-import { type Ltp1Context, type Ltp1PerpTradeAction, readLtp1Context } from '#/helpers/ltp1Contexts.js';
+import { resolveLtp1AssetAddress, resolveLtp1EvmChainId } from '#/helpers/ltp1/assets.js';
+import {
+    type Ltp1Context,
+    type Ltp1PerpTradeAction,
+    readLtp1Context,
+    resolveLtp1SwapKind,
+} from '#/helpers/ltp1/contexts.js';
 import type { SwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
 import type { SwapToken } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -147,18 +153,6 @@ export function resolvePerpsTradeNotional(px: string, sz: string): string | null
 type Ltp1TokenSwapContext = Extract<Ltp1Context, { type: 'token-swap' }>;
 type Ltp1SwapAsset = Ltp1TokenSwapContext['fromAsset'];
 
-/** `eip155:<chainId>/…` → chain id; null for non-EVM asset ids. */
-export function resolveLtp1EvmChainId(assetId: string): number | null {
-    const match = /^eip155:([1-9][0-9]*)\//.exec(assetId);
-    return match ? Number(match[1]) : null;
-}
-
-/** The contract / mint address of an asset id; null for natives (`slip44`). */
-export function resolveLtp1AssetAddress(assetId: string): string | null {
-    const match = /\/(?:erc20|erc721|erc1155|token):([^/]+)$/.exec(assetId);
-    return match?.[1] ?? null;
-}
-
 /** The shape `SwapActivityHeader` renders, built from a token-swap context. */
 export interface Ltp1SwapSentence {
     activity: {
@@ -187,15 +181,6 @@ function toSwapToken(asset: Ltp1SwapAsset, usdValue: string | undefined): SwapTo
         history_price: price?.isFinite() ? price.toFixed() : null,
         address: resolveLtp1AssetAddress(asset.assetId) ?? '',
     };
-}
-
-/** `side` decides buy / sell like Android; a `bridge` txType is a bridge whatever the side. */
-export function resolveLtp1SwapKind(context: Pick<Ltp1TokenSwapContext, 'side' | 'txType'>) {
-    if (context.txType.toLowerCase() === 'bridge') return 'bridge' as const;
-    const side = context.side.toLowerCase();
-    if (side === 'buy') return 'buy' as const;
-    if (side === 'sell') return 'sell' as const;
-    return 'swap' as const;
 }
 
 /** Human DEX label from the context `platform` slug (`uniswap-v3` → `Uniswap V3`). */

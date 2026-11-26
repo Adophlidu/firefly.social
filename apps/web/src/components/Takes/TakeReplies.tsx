@@ -12,7 +12,7 @@ import { memo, type ReactNode, useState } from 'react';
 import { PlainCommentCell } from '#/components/Posts/PlainCommentCell.js';
 import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
 import { STALE_TIMES } from '#/constants/query.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';

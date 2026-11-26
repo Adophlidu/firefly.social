@@ -1,4 +1,5 @@
 import { MetadataAttributeType } from '@dimensiondev/enums';
+import { sha256 } from 'viem';
 
 import { FIFA_SLUG } from '#/constants/bets.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
@@ -163,8 +164,8 @@ export function lpt1ItemTag(eventSlug: string): string {
 
 /**
  * Lowercase unpadded RFC-4648 Base32 encoding (spec §7). No new dependency —
- * Web Crypto gives us the SHA-256 bytes; this turns them into the Base32 alphabet.
- * Also reused by the LTP-1 asset digest (`helpers/ltp1.ts`).
+ * viem's `sha256` gives us the SHA-256 bytes; this turns them into the Base32 alphabet.
+ * Also reused by the LTP-1 asset digest (`helpers/ltp1/protocol.ts`).
  */
 export function encodeBase32Unpadded(bytes: Uint8Array): string {
     // Bitwise ops are required to repack 8-bit bytes into 5-bit Base32 groups.
@@ -196,13 +197,13 @@ export function encodeBase32Unpadded(bytes: Uint8Array): string {
  * RFC-4648 Base32 → first 26 chars → `lpt1/item/h/…`. The source slug is part of
  * the hash input, so the same id from different sources hashes differently.
  *
- * Async (Web Crypto `crypto.subtle.digest`). Use this when a canonical id is too
- * long or otherwise fails the direct item-key grammar; producers with a valid
- * ≤40-char direct key should use `lpt1ItemTag()` instead. `buildLpt1Tags` stays
- * synchronous and direct-key-only by design — this primitive is exported so it is
- * available and conformance-tested, and so the consumer recognizes `h/` hashed tags.
+ * Use this when a canonical id is too long or otherwise fails the direct
+ * item-key grammar; producers with a valid ≤40-char direct key should use
+ * `lpt1ItemTag()` instead. `buildLpt1Tags` is direct-key-only by design — this
+ * primitive is exported so it is available and conformance-tested, and so the
+ * consumer recognizes `h/` hashed tags.
  */
-export async function hashItemKey(sourceSlug: string, canonicalId: string): Promise<string> {
+export function hashItemKey(sourceSlug: string, canonicalId: string): string {
     const sourceBytes = new TextEncoder().encode(sourceSlug);
     const idBytes = new TextEncoder().encode(canonicalId);
     const input = new Uint8Array(sourceBytes.length + 1 + idBytes.length);
@@ -210,7 +211,7 @@ export async function hashItemKey(sourceSlug: string, canonicalId: string): Prom
     input[sourceBytes.length] = 0x00; // null separator (spec §14)
     input.set(idBytes, sourceBytes.length + 1);
 
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', input));
+    const digest = sha256(input, 'bytes');
     const encoded = encodeBase32Unpadded(digest).slice(0, LPT1_HASHED_KEY_LENGTH);
     return `${LPT1_PREFIX}item/h/${encoded}`;
 }

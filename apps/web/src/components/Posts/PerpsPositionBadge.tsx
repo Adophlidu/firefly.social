@@ -4,7 +4,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { TakePerpsPositionPill } from '#/components/Takes/TakePositionPill.js';
-import { readFireflyPosition } from '#/helpers/ltp1.js';
+import { readFireflyPosition } from '#/helpers/takes/fireflyPosition.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 export interface PerpsPositionBadgeProps {

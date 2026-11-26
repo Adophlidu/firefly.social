@@ -2,7 +2,6 @@
 
 import { Loading } from '@dimensiondev/ui/Loading';
 import { t } from '@lingui/core/macro';
-import { useSuspenseQuery } from '@tanstack/react-query';
 import { memo, Suspense, useCallback, useMemo } from 'react';
 
 import { TokenPositionBadge } from '#/components/Posts/TokenPositionBadge.js';
@@ -10,11 +9,12 @@ import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { TakesSurface } from '#/components/Takes/TakesSurface.js';
 import { openTakeCompose } from '#/controllers/openTakeCompose.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import { buildLtp1TokenTakePayload, ltp1AssetDigestTag, type Ltp1TokenPageAssets } from '#/helpers/ltp1.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import { ltp1TokenDigestTags, ltp1TokenQueryFilter, ltp1TokenSymbolQueryFilter } from '#/helpers/ltp1Queries.js';
-import { isTakeAboutTokenAssets } from '#/helpers/ltp1Takes.js';
-import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
+import type { Ltp1TokenPageAssets } from '#/helpers/ltp1/assets.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import { ltp1AssetDigestTag } from '#/helpers/ltp1/protocol.js';
+import { ltp1TokenDigestTags, ltp1TokenQueryFilter, ltp1TokenSymbolQueryFilter } from '#/helpers/ltp1/queries.js';
+import { isTakeAboutTokenAssets } from '#/helpers/takes/take.js';
+import { buildLtp1TokenTakePayload } from '#/helpers/takes/takePayloads.js';
 import { useLtp1TokenPageAssets } from '#/hooks/useTokenPageCategories.js';
 import { useTokenReplyPosition } from '#/hooks/useTokenReplyPosition.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
@@ -53,14 +53,7 @@ const TakesSection = memo(function TakesSection({
     const { asset, assets } = pageAssets;
     const position = useTokenReplyPosition(token, asset);
 
-    // SHA-256 via Web Crypto; the digest is deterministic per assetId, so cache
-    // it forever instead of re-hashing on every visit.
-    const { data: digestTag } = useSuspenseQuery({
-        queryKey: takeQueryKeys.assetDigest(asset.assetId),
-        queryFn: () => ltp1AssetDigestTag(asset.assetId),
-        staleTime: Number.POSITIVE_INFINITY,
-        gcTime: Number.POSITIVE_INFINITY,
-    });
+    const digestTag = useMemo(() => ltp1AssetDigestTag(asset.assetId), [asset.assetId]);
 
     // Replies carry the replier's position snapshot only — no LTP-1 tags — so a
     // reply never matches the asset's tag query and always nests under its parent.
@@ -89,12 +82,15 @@ const TakesSection = memo(function TakesSection({
                 }
                 queryScopeKey={isMultiAsset ? `token:${token.id}:all` : `token:${asset.assetId}`}
                 openCompose={() => {
-                    // The digest comes from the cached query, so this promise
-                    // resolves immediately — kept async for the builder's shape.
                     // The builder throws on tag sets the protocol would reject.
-                    buildLtp1TokenTakePayload({ asset, position, digestTag })
-                        .then((payload) => openTakeCompose({ ...payload, channel: null }))
-                        .catch((error) => enqueueErrorMessage(t`Something went wrong. Please try again.`, { error }));
+                    try {
+                        openTakeCompose({
+                            ...buildLtp1TokenTakePayload({ asset, position, digestTag }),
+                            channel: null,
+                        });
+                    } catch (error) {
+                        enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });
+                    }
                 }}
                 renderBadge={(post) => <TokenPositionBadge post={post} />}
                 target={target}

@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { SinglePost } from '#/components/Posts/SinglePost.js';
 import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
 import { TakeQuotedCardSlot } from '#/components/Takes/TakeQuotedCardSlot.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface TakeDetailPostProps {

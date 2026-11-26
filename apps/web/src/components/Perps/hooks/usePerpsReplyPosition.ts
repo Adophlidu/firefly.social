@@ -10,11 +10,11 @@ import {
 import { useQueries } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import type { Ltp1PerpsPosition } from '#/helpers/ltp1.js';
 import {
     mapPerpsPositionToCommentPosition,
     pickPerpsPosition,
 } from '#/helpers/perps/perpsPositionToCommentPosition.js';
+import type { Ltp1PerpsPosition } from '#/helpers/takes/fireflyPosition.js';
 import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';
 
 /**

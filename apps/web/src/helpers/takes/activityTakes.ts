@@ -3,16 +3,15 @@ import { isNativeTokenAddress, isZeroAddressEthereum } from '@dimensiondev/web3/
 import { BigNumber } from 'bignumber.js';
 
 import { isCrossChainSwap } from '#/helpers/isCrossChainSwap.js';
-import { resolveLtp1EvmNativeAsset } from '#/helpers/ltp1.js';
-import type { Ltp1CreatorIdentities, Ltp1IdentityPlatform, Ltp1PerpTradeAction } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1CreatorIdentities, Ltp1IdentityPlatform, Ltp1PerpTradeAction } from '#/helpers/ltp1/contexts.js';
+import { resolveLtp1EvmNativeAsset } from '#/helpers/ltp1/interop.js';
+import type { Ltp1PerpTradeInput } from '#/helpers/ltp1/producers/perps.js';
 import {
     isLtp1PolymarketEventId,
-    type Ltp1PerpTradeInput,
     type Ltp1PolymarketEventInput,
     type Ltp1PolymarketTradeInput,
-    type Ltp1SwapAssetInput,
-    type Ltp1TokenSwapInput,
-} from '#/helpers/ltp1Producers.js';
+} from '#/helpers/ltp1/producers/polymarket.js';
+import type { Ltp1SwapAssetInput, Ltp1TokenSwapInput } from '#/helpers/ltp1/producers/token.js';
 import { getSafeSwapDisplayLabel } from '#/helpers/resolveSwapActivityPresentation.js';
 import { resolveSwapActivityStatus } from '#/helpers/resolveSwapActivityStatus.js';
 import type {

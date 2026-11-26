@@ -1,6 +1,6 @@
 import { createBatcher } from '@dimensiondev/utils/createBatcher';
 
-import { pickTakeAuthorWallets, type TakeAuthorWallets } from '#/helpers/ltp1TakeBadges.js';
+import { pickTakeAuthorWallets, type TakeAuthorWallets } from '#/helpers/takes/takeBadges.js';
 import { getWalletProfilesByLensAccounts } from '#/providers/firefly/endpoint/getWalletProfilesByLensAccounts.js';
 
 interface LensAccountPayload {

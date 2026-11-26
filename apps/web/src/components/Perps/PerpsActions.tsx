@@ -26,8 +26,8 @@ import { resolvePerpsActivityOrderDirection } from '#/components/Perps/perpsDire
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import { toLtp1PerpTradeInput } from '#/helpers/ltp1ActivityTakes.js';
-import { buildLtp1PerpTradePayload } from '#/helpers/ltp1Producers.js';
+import { buildLtp1PerpTradePayload } from '#/helpers/ltp1/producers/perps.js';
+import { toLtp1PerpTradeInput } from '#/helpers/takes/activityTakes.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';

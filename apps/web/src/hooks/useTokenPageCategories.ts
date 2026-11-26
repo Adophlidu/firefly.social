@@ -8,7 +8,7 @@ import { useSearchParams } from 'next/navigation.js';
 import { useMemo } from 'react';
 
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
-import { type Ltp1TokenPageAssets, resolveLtp1TokenPageAssets } from '#/helpers/ltp1.js';
+import { type Ltp1TokenPageAssets, resolveLtp1TokenPageAssets } from '#/helpers/ltp1/assets.js';
 import { resolveTokenHoldersTarget } from '#/helpers/resolveTokenHoldersTarget.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
 import { useTokenHolders } from '#/hooks/useTokenHolders.js';

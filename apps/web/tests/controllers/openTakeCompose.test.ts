@@ -7,7 +7,7 @@ vi.mock('#/controllers/openComposeModal.js', () => ({ openComposeModal }));
 
 import { openPolymarketEventTakeCompose } from '#/controllers/openTakeCompose.js';
 import { buildOrbComposePayload, WORLD_CUP_TAG } from '#/helpers/lpt1.js';
-import { buildPolymarketEventTakePayload } from '#/helpers/ltp1Producers.js';
+import { buildPolymarketEventTakePayload } from '#/helpers/takes/takePayloads.js';
 import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 
 function lastProps(): ComposeModalOpenProps {

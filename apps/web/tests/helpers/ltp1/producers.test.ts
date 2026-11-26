@@ -1,24 +1,26 @@
 import { createHash } from 'node:crypto';
 
+import { LTP1_SPEC_EXAMPLES } from '@tests/fixtures/ltp1SpecExamples.js';
 import { describe, expect, test } from 'vitest';
 
 import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
-import { LTP1_CONTEXT_ATTRIBUTE_KEY, type TakeMetadataPayload } from '#/helpers/ltp1.js';
-import { type Ltp1CreatorIdentities, readLtp1Context } from '#/helpers/ltp1Contexts.js';
+import { type Ltp1CreatorIdentities, readLtp1Context } from '#/helpers/ltp1/contexts.js';
+import type { TakeMetadataPayload } from '#/helpers/ltp1/producers/common.js';
+import { buildLtp1PerpTradePayload, type Ltp1PerpTradeInput } from '#/helpers/ltp1/producers/perps.js';
 import {
-    buildLtp1PerpTradePayload,
     buildLtp1PolymarketMarketPayload,
     buildLtp1PolymarketTradePayload,
-    buildLtp1TokenSwapPayload,
-    buildPolymarketEventTakePayload,
     isLtp1PolymarketEventId,
-    type Ltp1PerpTradeInput,
     ltp1PolymarketEventEntityTag,
     type Ltp1PolymarketEventInput,
+} from '#/helpers/ltp1/producers/polymarket.js';
+import {
+    buildLtp1TokenSwapPayload,
     type Ltp1SwapAssetInput,
     type Ltp1TokenSwapInput,
-} from '#/helpers/ltp1Producers.js';
-import { LTP1_SPEC_EXAMPLES } from '@tests/fixtures/ltp1SpecExamples.js';
+} from '#/helpers/ltp1/producers/token.js';
+import { LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1/protocol.js';
+import { buildPolymarketEventTakePayload } from '#/helpers/takes/takePayloads.js';
 
 /** Spec §5.3 reference digest (node:crypto), independent of the implementation under test. */
 function specDigest(kind: string, id: string): string {
@@ -64,7 +66,7 @@ describe('Polymarket event entity (spec §5.2–§5.3)', () => {
         expect(isLtp1PolymarketEventId('31552')).toBe(true);
         for (const id of ['', '0', '031552', '31552.0', '-1', ' 31552', '0x1f']) {
             expect(isLtp1PolymarketEventId(id)).toBe(false);
-            await expect(ltp1PolymarketEventEntityTag(id)).rejects.toThrow();
+            expect(() => ltp1PolymarketEventEntityTag(id)).toThrow();
         }
     });
 });
@@ -89,10 +91,10 @@ describe('polymarket-market (spec §8.9.1)', () => {
     });
 
     test('a non-canonical event id, invalid category or more than 20 tags throws', async () => {
-        await expect(buildLtp1PolymarketMarketPayload({ ...EVENT_31552, eventId: '031552' })).rejects.toThrow();
-        await expect(buildLtp1PolymarketMarketPayload({ ...EVENT_31552, categories: ['Sports'] })).rejects.toThrow();
+        expect(() => buildLtp1PolymarketMarketPayload({ ...EVENT_31552, eventId: '031552' })).toThrow();
+        expect(() => buildLtp1PolymarketMarketPayload({ ...EVENT_31552, categories: ['Sports'] })).toThrow();
         const categories = Array.from({ length: 17 }, (_, index) => `topic-${index}`); // 17 + 4 = 21 tags
-        await expect(buildLtp1PolymarketMarketPayload({ ...EVENT_31552, categories })).rejects.toThrow(/exceeds/);
+        expect(() => buildLtp1PolymarketMarketPayload({ ...EVENT_31552, categories })).toThrow(/exceeds/);
     });
 });
 
@@ -187,13 +189,13 @@ describe('polymarket-trade (spec §8.9.2)', () => {
         ).toEqual({
             wallet: { senderWallet: proxyWallet },
         });
-        await expect(
+        expect(() =>
             buildLtp1PolymarketTradePayload({
                 event: EVENT_31552,
                 trade,
                 creatorIdentities: { wallet: { senderWallet: '0x2222222222222222222222222222222222222222' } },
             }),
-        ).rejects.toThrow(/senderWallet/);
+        ).toThrow(/senderWallet/);
     });
 
     test('rejects zero/short hashes, bad wallets, non-integer timestamps, NaN numbers and non-canonical events', async () => {
@@ -206,7 +208,7 @@ describe('polymarket-trade (spec §8.9.2)', () => {
             { event: { ...EVENT_31552, eventId: '1e5' } },
         ];
         for (const override of bad) {
-            await expect(buildLtp1PolymarketTradePayload({ event: EVENT_31552, trade, ...override })).rejects.toThrow();
+            expect(() => buildLtp1PolymarketTradePayload({ event: EVENT_31552, trade, ...override })).toThrow();
         }
     });
 });
@@ -285,7 +287,7 @@ describe('hyperliquid-perp-trade (spec §4.6–§4.8, §8.9.8)', () => {
             { creatorIdentities: { wallet: { senderWallet: '0x2222222222222222222222222222222222222222' } } },
         ];
         for (const override of bad) {
-            await expect(buildLtp1PerpTradePayload({ ...input, ...override })).rejects.toThrow();
+            expect(() => buildLtp1PerpTradePayload({ ...input, ...override })).toThrow();
         }
     });
 });
@@ -377,9 +379,7 @@ describe('token-swap (spec §4.3, §4.5, §8.9.4, §8.9.15–§8.9.18)', () => {
         const base = inputFor(LTP1_SPEC_EXAMPLES.s8_9_15);
         const payload = await buildLtp1TokenSwapPayload({ ...base, toAsset: { ...base.toAsset, symbol: '$USDC' } });
         expect(payload.takeTags).toContain('ltp1/toAsset/symbol/usdc');
-        await expect(
-            buildLtp1TokenSwapPayload({ ...base, toAsset: { ...base.toAsset, symbol: '$$' } }),
-        ).rejects.toThrow();
+        expect(() => buildLtp1TokenSwapPayload({ ...base, toAsset: { ...base.toAsset, symbol: '$$' } })).toThrow();
     });
 
     test('directional labels truncate on UTF-8 boundaries within 50 bytes', async () => {
@@ -408,7 +408,7 @@ describe('token-swap (spec §4.3, §4.5, §8.9.4, §8.9.15–§8.9.18)', () => {
             { platform: 'Uniswap V3' },
         ];
         for (const override of bad) {
-            await expect(buildLtp1TokenSwapPayload({ ...base, ...override })).rejects.toThrow();
+            expect(() => buildLtp1TokenSwapPayload({ ...base, ...override })).toThrow();
         }
     });
 });

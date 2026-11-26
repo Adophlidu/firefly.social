@@ -1,12 +1,12 @@
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import type { TakeTarget } from '#/helpers/takes/take.js';
 import {
     resolveTakeBadgeSource,
     resolveTakeBadgeTarget,
     type TakeBadgeTarget,
     type TakeLiveBadgeState,
     type TakePolymarketPosition,
-} from '#/helpers/ltp1TakeBadges.js';
-import type { TakeTarget } from '#/helpers/ltp1Takes.js';
+} from '#/helpers/takes/takeBadges.js';
 
 /**
  * The Takes tab filter (FW-8380): "Only users with positions" plus a market

@@ -43,9 +43,4 @@ export const takeQueryKeys = {
     hyperliquidClearinghouseState: (evm: string, dex: string) => ['hyperliquid-clearinghouse-state', evm, dex],
     walletTokenAssets: (address: string, chainId: number) => ['wallet-token-assets', address, chainId],
     perpsSparkline: (coin: string) => ['take-perps-sparkline', coin],
-
-    /** SHA-256 tag digests (Web Crypto); deterministic, so cached for the session. */
-    perpsEntityDigest: (assetIndex: number) => ['ltp1-perps-entity-digest', assetIndex],
-    assetDigest: (assetId: string) => ['ltp1-asset-digest', assetId],
-    polymarketEventEntityTag: (eventId: string | null) => ['ltp1-polymarket-event-entity', eventId],
 };

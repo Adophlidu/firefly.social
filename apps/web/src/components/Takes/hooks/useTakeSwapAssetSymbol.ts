@@ -1,5 +1,5 @@
-import { resolveLtp1EvmNativeAsset, resolveLtp1EvmNativeChainId } from '#/helpers/ltp1.js';
-import { resolveLtp1AssetAddress, resolveLtp1EvmChainId } from '#/helpers/ltp1Takes.js';
+import { resolveLtp1AssetAddress, resolveLtp1EvmChainId } from '#/helpers/ltp1/assets.js';
+import { resolveLtp1EvmNativeAsset, resolveLtp1EvmNativeChainId } from '#/helpers/ltp1/interop.js';
 import { useTokenInfo } from '#/hooks/useTokenInfo.js';
 
 /**

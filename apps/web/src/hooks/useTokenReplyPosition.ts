@@ -3,7 +3,8 @@
 import BigNumber from 'bignumber.js';
 import { useMemo } from 'react';
 
-import type { Ltp1ResolvedTokenAsset, Ltp1TokenPosition } from '#/helpers/ltp1.js';
+import type { Ltp1ResolvedTokenAsset } from '#/helpers/ltp1/assets.js';
+import type { Ltp1TokenPosition } from '#/helpers/takes/fireflyPosition.js';
 import { useBalanceOf } from '#/hooks/useBalanceOf.js';
 import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';

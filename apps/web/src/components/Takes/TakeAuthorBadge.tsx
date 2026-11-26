@@ -10,14 +10,14 @@ import { PredictionContext } from '#/components/Prediction/PredictionContext.js'
 import { useTakeLiveBadge } from '#/components/Takes/hooks/useTakeLiveBadge.js';
 import { TakePolymarketBadge } from '#/components/Takes/TakePolymarketBadge.js';
 import { TakePerpsPositionPill, TakeTokenPositionPill } from '#/components/Takes/TakePositionPill.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
 import {
     hasTakeBadgeSnapshot,
     resolveTakeBadgeSource,
     resolveTakeBadgeTarget,
     type TakeBadgeTarget,
-} from '#/helpers/ltp1TakeBadges.js';
-import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
+} from '#/helpers/takes/takeBadges.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { TakeLiveBadgeData } from '#/services/getTakeLiveBadge.js';
 

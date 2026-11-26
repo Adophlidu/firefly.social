@@ -9,7 +9,7 @@ import {
     resolveTakeTokenBadge,
     type TakePerpsPosition,
     type TakeTokenHolding,
-} from '#/helpers/ltp1TakeBadges.js';
+} from '#/helpers/takes/takeBadges.js';
 
 type TakePositionPillTone = 'success' | 'danger' | 'neutral';
 

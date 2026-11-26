@@ -11,10 +11,10 @@ import { memo, useContext } from 'react';
 import { Image } from '#/components/Image.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { TakePositionPill } from '#/components/Takes/TakePositionPill.js';
-import { formatTakeBadgeUsd, type TakePolymarketPosition } from '#/helpers/ltp1TakeBadges.js';
 import { resolvePositionMarketContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
 import { resolveOutcomeTeam } from '#/helpers/prediction/sportScoreUtils.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
+import { formatTakeBadgeUsd, type TakePolymarketPosition } from '#/helpers/takes/takeBadges.js';
 
 /** Same fallback shades as the snapshot `PositionBadge`: first outcome green, second magenta. */
 const FIRST_OUTCOME_COLOR = '#3dc233';

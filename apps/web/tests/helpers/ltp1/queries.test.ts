@@ -1,15 +1,16 @@
 import { describe, expect, test } from 'vitest';
 
-import { ltp1AssetDigestTag, ltp1PerpsEntityTag } from '#/helpers/ltp1.js';
-import { ltp1PolymarketEventEntityTag } from '#/helpers/ltp1Producers.js';
+import { ltp1PerpsEntityTag } from '#/helpers/ltp1/producers/perps.js';
+import { ltp1PolymarketEventEntityTag } from '#/helpers/ltp1/producers/polymarket.js';
+import { ltp1AssetDigestTag } from '#/helpers/ltp1/protocol.js';
 import {
     LTP1_TAKES_FILTER,
-    type Ltp1TagsFilter,
     ltp1PerpsQueryFilter,
     ltp1PolymarketEventQueryFilter,
+    type Ltp1TagsFilter,
     ltp1TokenQueryFilter,
     ltp1TokenSymbolQueryFilter,
-} from '#/helpers/ltp1Queries.js';
+} from '#/helpers/ltp1/queries.js';
 
 /** Spec §2: exactly one mode, 1–10 values. */
 function expectValidFilter(filter: Ltp1TagsFilter) {

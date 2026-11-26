@@ -4,7 +4,7 @@ import { LegacyCommentBodyFooter } from '#/components/Posts/LegacyCommentBodyFoo
 import { SinglePost } from '#/components/Posts/SinglePost.js';
 import { TakeDetailPost } from '#/components/Takes/TakeDetailPost.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
-import { readTakeDetailContext } from '#/helpers/ltp1Takes.js';
+import { readTakeDetailContext } from '#/helpers/takes/take.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface PostDetailPostProps {

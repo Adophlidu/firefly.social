@@ -8,8 +8,8 @@ import {
 } from '@dimensiondev/utils/pageable';
 import { compact } from 'lodash-es';
 
-import { LTP1_TAKES_FILTER } from '#/helpers/ltp1Queries.js';
-import { FIREFLY_LENS_APP_ADDRESS } from '#/helpers/ltp1Takes.js';
+import { LTP1_TAKES_FILTER } from '#/helpers/ltp1/queries.js';
+import { FIREFLY_LENS_APP_ADDRESS } from '#/helpers/takes/take.js';
 import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { filterFeedsV3, formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
 import { PageSize, PostType } from '#/providers/lens/lensEnums.js';

@@ -3,9 +3,9 @@
 import { memo } from 'react';
 
 import { TokenCard } from '#/components/EmbedCards/TokenCard.js';
-import { resolveLtp1EvmNativeChainId, resolveLtp1NativeCoinGeckoId } from '#/helpers/ltp1.js';
-import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import { resolveLtp1AssetAddress } from '#/helpers/ltp1Takes.js';
+import { resolveLtp1AssetAddress, resolveLtp1NativeCoinGeckoId } from '#/helpers/ltp1/assets.js';
+import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import { resolveLtp1EvmNativeChainId } from '#/helpers/ltp1/interop.js';
 import { getCoinGeckoConstants } from '#/providers/coingecko/getCoinGeckoConstants.js';
 
 type OnchainAssetContext = Extract<Ltp1Context, { type: 'onchain-asset' }>;

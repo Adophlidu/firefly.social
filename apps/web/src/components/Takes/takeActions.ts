@@ -1,5 +1,5 @@
 import type { PostActionsMask } from '#/components/Actions/PostActions.js';
-import { fireflyPositionAttribute, type Ltp1FireflyPosition } from '#/helpers/ltp1.js';
+import { fireflyPositionAttribute, type Ltp1FireflyPosition } from '#/helpers/takes/fireflyPosition.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 
 /** A Take shows exactly Comment, Like, Tips and Share. */
