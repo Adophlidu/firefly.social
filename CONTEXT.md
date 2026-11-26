@@ -9,7 +9,7 @@ The connected X (Twitter) account's session payload carrying a `consumerKey` (de
 _Avoid_: expired session, invalid token (those describe token expiry/auth failure, a different condition from a developer-account mismatch). Note: the `accounts: []` remark is X-specific; for Farcaster, Lens and Bluesky the array is the live multi-account mechanism.
 
 **Firefly Social Account**:
-The Lens account the backend auto-creates in the background for every Firefly user (`POST /v2/lens_account/create`, backfilled for old users via a server-side job), independent of whatever Lens account a user may separately connect themselves. Modeled in code as `Source.FireflyLens`, its own store/session holder, and its own session-client pair — deliberately decoupled from `Source.Lens`/`useLensProfileStore` so it can't be swapped in as the user's "current" Lens account. Used today to author Orb/FIFA comments; planned as the platform's own identity for DMs/Tips, and eventually a full social provider with its own posts/feed. Registered in `ProfileSource` (reachable via the generic dispatchers) but not in `SocialSource` (never shown in the connect/picker UI) until that provider work happens — see `docs/adr/0003-standalone-firefly-lens-account.md`.
+The Lens account the backend auto-creates in the background for every Firefly user (`POST /v2/lens_account/create`, backfilled for old users via a server-side job), independent of whatever Lens account a user may separately connect themselves. Modeled in code as `Source.FireflyLens`, its own store/session holder, and its own session-client pair — deliberately decoupled from `Source.Lens`/`useLensProfileStore` so it can't be swapped in as the user's "current" Lens account. Used today to publish **Takes** and their replies (and the earlier Orb/FIFA comments); planned as the platform's own identity for DMs/Tips, and eventually a full social provider with its own posts/feed. Registered in `ProfileSource` (reachable via the generic dispatchers) but not in `SocialSource` (never shown in the connect/picker UI) until that provider work happens — see `docs/adr/0003-standalone-firefly-lens-account.md`.
 _Avoid_: internal Lens account, managed Lens account, ff-\<uid\> account (prior ad hoc naming, identified only by handle-string convention before this account got its own store), Firefly account (see below — different concept)
 
 **Firefly account**:
@@ -46,6 +46,34 @@ _Avoid_: bet wallet, Polymarket account
 
 **Red Packet / Lucky Drop**:
 The same feature: an on-chain gift attached to a post (`RedPacketModal`, `rpPayload`). Code says red packet (`rp`), some UI and analytics say Lucky Drop.
+
+**Take**:
+A top-level Lens post (root or quote) published by the Firefly Lens app through the user's Firefly Social Account, carrying LTP-1 data: a sorted `tags[]` set plus one `ltp1.context` attribute about a prediction market, prediction trade, perps market, perps trade, on-chain asset or token swap. Web shows a post as a Take only when it comes from the Firefly Lens app and its context parses (`readTakeContext`). No Firefly backend index exists; every Takes list is a Lens tag query (`docs/adr/0012-takes-on-lens-tag-protocol.md`).
+_Avoid_: comment, Orb comment, trading comment (older names still in code, flags and URLs)
+
+**Take reply**:
+A plain Lens comment on a Take, published through the same Firefly Social Account with no LTP-1 tags, so it nests under its Take and never appears in a tag query on its own.
+_Avoid_: Take (a reply is not one), comment without qualification
+
+**Legacy comment**:
+A post on a Takes surface that is not a Take: an Orb comment written with the `lpt1` scheme before LTP-1, or another app's post that carries matching tags. Rendered as a plain comment cell.
+_Avoid_: Take
+
+**Takes surface**:
+A page tab that lists Takes about one target: the prediction event, perps market and token pages (URL values `comments` for compatibility). Home (For you, Following) and the Firefly profile list Takes too but are not about one target.
+_Avoid_: Comments tab
+
+**LTP-1** (Lens Tag Protocol 1):
+The shared protocol (private repo `DimensionDev/Lens_Tag_Protocol`) web and Android use for Takes: tag grammar, the six context types and the `ltp1.context` envelope. Code: `apps/web/src/helpers/ltp1*.ts`.
+_Avoid_: LPT-1, lpt1 (the legacy scheme below; one-letter transposition)
+
+**`lpt1`**:
+The earlier Firefly "Lens Post Tag Protocol" of Polymarket Orb comments (`apps/web/src/helpers/lpt1.ts`), still read for old comments and dual-written on prediction-event Takes for iOS/Orb.
+_Avoid_: confusing with LTP-1; using it for new data (the compose fields `lpt1Tags`/`lpt1Attributes` carry LTP-1 data despite the name)
+
+**`firefly.position`**:
+A Firefly-only JSON attribute on a Take holding the author's position snapshot at publish time; outside LTP-1, which forbids position data in contexts. Shown only while the live position lookup is pending or failed.
+_Avoid_: position context, live position
 
 **Tier** (deployment):
 `production`, `canary` (a `bump-version-*` release branch) or `staging` (any other deployment), decided in `apps/web/.next-config/rewrites.config.ts`; each tier rewrites the iframe paths to the matching wallet/dm/chat deployment.
