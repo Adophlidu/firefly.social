@@ -1,11 +1,9 @@
 'use client';
 
-import { memo, type ReactNode, useMemo } from 'react';
+import { memo, type ReactNode } from 'react';
 
 import { SinglePost } from '#/components/Posts/SinglePost.js';
-import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { getTakePresentation } from '#/components/Takes/takePresentation.js';
-import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
 import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import type { TakeBadgeFamily } from '#/helpers/takes/takeBadges.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
@@ -28,16 +26,6 @@ export interface PlainCommentCellProps {
     /** Extra content rendered below the action bar, at the bottom of the cell (e.g. the replies toggle). */
     footer?: ReactNode;
     /**
-     * Event slug for the reply compose path. When this cell exposes a reply action
-     * (`!nested`) and an `eventSlug` is given, the reply carries the
-     * replier's own LPT-1 position (same as a legacy root comment) so its position
-     * pill renders. Omit on feed cells / replies (`nested`) — those keep
-     * the default position-less reply composer.
-     */
-    eventSlug?: string;
-    /** The replier's own position in the event, pre-fetched by the page (largest holding). */
-    position?: Lpt1PositionInput | null;
-    /**
      * Which position snapshot the body pill shows (`TakeSnapshotBadge`): the
      * family of the Takes surface the cell is on. Defaults to Polymarket, whose
      * pill reads its event from PredictionContext.
@@ -49,9 +37,8 @@ export interface PlainCommentCellProps {
      */
     parentTakeContext?: Ltp1Context | null;
     /**
-     * Reply-compose override. Defaults to the Polymarket reply payload
-     * (`buildOrbComposePayload({ eventSlug, position, scope: 'reply' })`);
-     * non-Polymarket surfaces pass their own surface's reply payload.
+     * The reply-compose payload of the cell's Comment action: the Takes surface's
+     * reply payload (`TakesList`). Left out in the legacy timeline.
      */
     replyComposeOptions?: CommentComposeOptions;
 }
@@ -79,30 +66,10 @@ export const PlainCommentCell = memo(function PlainCommentCell({
     index,
     bodyFooter,
     footer,
-    eventSlug,
-    position,
     badgeFamily = 'polymarket',
     parentTakeContext,
     replyComposeOptions,
 }: PlainCommentCellProps) {
-    // Only the top-level comment cell (reply action visible) on the event
-    // detail page threads the replier's LPT-1 position onto its replies. Reply
-    // cells (`nested`) and feed cells (no `eventSlug`) stay default.
-    // `scope: 'reply'` emits the position block only (no event/worldcup
-    // discovery tags) so the reply nests under its parent via TakeReplies instead
-    // of surfacing as a standalone root post in the event/World Cup feeds.
-    // Non-Polymarket surfaces (perps, token) pass their own `replyComposeOptions`.
-    const defaultCommentComposeOptions = useMemo(
-        () =>
-            !nested && eventSlug
-                ? {
-                      ...buildTakeReplyOptions(),
-                      ...buildOrbComposePayload({ eventSlug, position, scope: 'reply' }),
-                  }
-                : undefined,
-        [nested, eventSlug, position],
-    );
-
     const { presentation, bodyFooter: presentationBodyFooter } = nested
         ? parentTakeContext
             ? getTakePresentation({ variant: 'reply', post, context: parentTakeContext })
@@ -111,7 +78,7 @@ export const PlainCommentCell = memo(function PlainCommentCell({
               variant: 'comment',
               post,
               badgeFamily,
-              commentComposeOptions: replyComposeOptions ?? defaultCommentComposeOptions,
+              commentComposeOptions: replyComposeOptions,
               bodyFooter,
           });
 

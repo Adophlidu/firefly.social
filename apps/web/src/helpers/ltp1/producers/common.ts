@@ -1,5 +1,13 @@
 import type { Ltp1CreatorIdentities, Ltp1IdentityPlatform } from '#/helpers/ltp1/contexts.js';
-import { ltp1Digest, type Ltp1DigestKind } from '#/helpers/ltp1/protocol.js';
+import {
+    DECIMAL_STRING_PATTERN,
+    EVM_ADDRESS_PATTERN,
+    FIREFLY_UUID_V4_PATTERN,
+    ltp1Digest,
+    type Ltp1DigestKind,
+    TX_HASH_PATTERN,
+    ZERO_TX_HASH_PATTERN,
+} from '#/helpers/ltp1/protocol.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 
 /**
@@ -20,17 +28,12 @@ export interface TakeMetadataPayload {
     takeAttributes?: MetadataAttribute[];
 }
 
-const TX_HASH_PATTERN = /^0x[0-9a-fA-F]{64}$/;
-const ZERO_TX_HASH_PATTERN = /^0x0{64}$/;
-const EVM_ADDRESS_PATTERN = /^0x[0-9a-fA-F]{40}$/;
 const CHAIN_ID_PATTERN = /^[1-9][0-9]*$/;
-const DECIMAL_STRING_PATTERN = /^-?(0|[1-9][0-9]*)(\.[0-9]+)?$/;
 
 export const UNSIGNED_INTEGER_STRING_PATTERN = /^(0|[1-9][0-9]*)$/;
 
 const CATEGORY_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const FIREFLY_UUID_V4_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const IDENTITY_PLATFORMS: readonly Ltp1IdentityPlatform[] = ['firefly', 'lens', 'farcaster', 'bluesky', 'ens', 'x'];
 
 export function fail(message: string): never {

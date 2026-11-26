@@ -462,7 +462,7 @@ export function buildLpt1PositionAttributes(pos: Lpt1PositionInput): MetadataAtt
 /**
  * Build the `{ takeTags, takeAttributes }` payload for any Orb (LPT-1) compose
  * surface — root comments (`openPolymarketEventTakeCompose`) and replies
- * (`PlainCommentCell` → reply action). Centralizing the position encoding keeps
+ * (`PredictionEventTakes` reply payload). Centralizing the position encoding keeps
  * the two surfaces from drifting.
  *
  * `scope`:

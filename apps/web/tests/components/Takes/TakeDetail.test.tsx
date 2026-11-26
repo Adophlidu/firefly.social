@@ -71,6 +71,7 @@ import { QuickReply } from '#/components/Actions/QuickReply.js';
 import { PostDetailPost } from '#/components/Posts/PostDetailPost.js';
 import { TAKE_ACTIONS_MASK, TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
 import { LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1/protocol.js';
+import { readTakeDetailContext } from '#/helpers/takes/take.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 const FIREFLY_APP = '0x2F205D5bbDB60c170adF81Fb6C0F2F79331f3fAE';
@@ -100,6 +101,11 @@ function lensPost(envelope: unknown | null, app = FIREFLY_APP): Post {
 
 const take = lensPost(LTP1_SPEC_EXAMPLES.s8_9_8.envelope);
 
+/** The detail page parses the context once and hands it to `PostDetailPost`. */
+function renderDetailPost(post: Post) {
+    return render(<PostDetailPost post={post} takeContext={readTakeDetailContext(post, mocks.flags.takes)} />);
+}
+
 beforeEach(() => {
     mocks.flags.takes = true;
     mocks.singlePostProps.length = 0;
@@ -112,7 +118,7 @@ afterEach(cleanup);
 
 describe('PostDetailPost', () => {
     test('a Take renders the Take cell layout: badge slot, card, indented body, header time', () => {
-        render(<PostDetailPost post={take} />);
+        renderDetailPost(take);
         expect(screen.getByText('take-badge')).toBeTruthy();
         expect(screen.getByTestId('take-quoted-card').textContent).toBe('card:hyperliquid-perp-trade');
         expect(screen.queryByText('orb-footer')).toBeNull();
@@ -129,14 +135,14 @@ describe('PostDetailPost', () => {
 
     test('with the Takes switch off, a Take falls back to the normal Lens post', () => {
         mocks.flags.takes = false;
-        render(<PostDetailPost post={take} />);
+        renderDetailPost(take);
         expect(screen.queryByText('take-badge')).toBeNull();
         expect(screen.getByText('orb-footer')).toBeTruthy();
         expect(mocks.singlePostProps[0].presentation).toBeUndefined();
     });
 
     test('a Lens post without a context (e.g. a reply to a Take) is a normal post', () => {
-        render(<PostDetailPost post={lensPost(null)} />);
+        renderDetailPost(lensPost(null));
         expect(screen.queryByText('take-badge')).toBeNull();
         expect(screen.getByText('orb-footer')).toBeTruthy();
     });

@@ -6,7 +6,9 @@ import { useLayoutEffect } from 'react';
 
 import { PostDetailChannel } from '#/components/Posts/PostDetailChannel.js';
 import { PostDetailPost } from '#/components/Posts/PostDetailPost.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { getPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
+import { readTakeDetailContext } from '#/helpers/takes/take.js';
 
 export default function LoadingPage() {
     const post = getPostNavigationSnapshot();
@@ -20,7 +22,7 @@ export default function LoadingPage() {
         return (
             <article className="min-h-svh pb-20 md:pb-0">
                 <PostDetailChannel post={post} />
-                <PostDetailPost post={post} />
+                <PostDetailPost post={post} takeContext={readTakeDetailContext(post, FEATURE_FLAGS.takes)} />
             </article>
         );
     }

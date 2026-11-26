@@ -30,7 +30,7 @@ export type TakePresentationRequest =
           target?: TakeTarget;
           commentComposeOptions?: CommentComposeOptions;
       }
-    /** The main post of a Take's detail page (`TakeDetailPost`) and the meta line under it. */
+    /** The main post of a Take's detail page (`PostDetailPost`) and the meta line under it. */
     | { variant: 'detail'; post: Post; context: Ltp1Context }
     /** A Take above a reply in the detail page's thread (`ThreadBody`). */
     | { variant: 'thread'; post: Post; context: Ltp1Context }

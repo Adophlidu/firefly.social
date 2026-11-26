@@ -70,8 +70,8 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
     const queryFilter = useMemo(() => ltp1PolymarketEventQueryFilter(entityTag, eventSlug), [entityTag, eventSlug]);
     const target = useMemo(() => (eventId ? { type: 'polymarket-event' as const, eventId } : undefined), [eventId]);
 
-    // Same reply payload the cell built internally before the section extraction,
-    // so a root comment and a reply from the same author/event can't drift.
+    // The legacy position payload shared with the Take compose path, so a root
+    // comment and a reply from the same author/event can't drift.
     const replyComposeOptions = useMemo(
         () => ({
             ...buildTakeReplyOptions(),

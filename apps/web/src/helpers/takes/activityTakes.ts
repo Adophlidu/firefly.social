@@ -12,6 +12,13 @@ import {
     type Ltp1PolymarketTradeInput,
 } from '#/helpers/ltp1/producers/polymarket.js';
 import type { Ltp1SwapAssetInput, Ltp1TokenSwapInput } from '#/helpers/ltp1/producers/token.js';
+import {
+    DECIMAL_STRING_PATTERN,
+    EVM_ADDRESS_PATTERN,
+    FIREFLY_UUID_V4_PATTERN,
+    TX_HASH_PATTERN,
+    ZERO_TX_HASH_PATTERN,
+} from '#/helpers/ltp1/protocol.js';
 import { getSafeSwapDisplayLabel } from '#/helpers/resolveSwapActivityPresentation.js';
 import { resolveSwapActivityStatus } from '#/helpers/resolveSwapActivityStatus.js';
 import type {
@@ -30,13 +37,8 @@ import type { BetsEventDataForUI } from '#/types/prediction.js';
  * readers accept; the cell then hides its Take button.
  */
 
-const EVM_ADDRESS_PATTERN = /^0x[0-9a-fA-F]{40}$/;
-const TX_HASH_PATTERN = /^0x[0-9a-fA-F]{64}$/;
-const ZERO_TX_HASH_PATTERN = /^0x0{64}$/;
-const DECIMAL_STRING_PATTERN = /^-?(0|[1-9][0-9]*)(\.[0-9]+)?$/;
 const UNSIGNED_INTEGER_STRING_PATTERN = /^(0|[1-9][0-9]*)$/;
 const POSITIVE_INTEGER_STRING_PATTERN = /^[1-9][0-9]*$/;
-const FIREFLY_UUID_V4_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const ENS_NAME_PATTERN = /^[^\s/]+\.eth$/i;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

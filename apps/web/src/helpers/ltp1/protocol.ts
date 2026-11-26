@@ -47,6 +47,19 @@ export const LTP1_MAX_TAGS = 20;
 /** Max UTF-8 bytes of a complete tag (spec limit). */
 export const LTP1_MAX_TAG_BYTES = 50;
 
+// ---- Value patterns ----------------------------------------------------------------
+
+/** A 0x-prefixed EVM address in any case; readers that need the spec's lowercase form check it on top. */
+export const EVM_ADDRESS_PATTERN = /^0x[0-9a-fA-F]{40}$/;
+/** A complete 0x-prefixed 32-byte transaction hash. */
+export const TX_HASH_PATTERN = /^0x[0-9a-fA-F]{64}$/;
+/** The all-zero hash, which no real transaction has. */
+export const ZERO_TX_HASH_PATTERN = /^0x0{64}$/;
+/** A plain decimal string: optional sign, no leading zeros, no exponent, no grouping. */
+export const DECIMAL_STRING_PATTERN = /^-?(0|[1-9][0-9]*)(\.[0-9]+)?$/;
+/** A Firefly account id (UUID v4). */
+export const FIREFLY_UUID_V4_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
 // ---- Envelope ----------------------------------------------------------------------
 
 /** Any `{version, contexts}` envelope a producer stringifies into `ltp1.context`. */

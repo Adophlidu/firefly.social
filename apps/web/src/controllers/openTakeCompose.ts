@@ -47,7 +47,7 @@ export function openTakeCompose({
  * Open the compose modal pre-filled to publish a Polymarket event Take: an
  * LTP-1 `polymarket-market` post that also carries the legacy `lpt1/*` tags
  * (`buildPolymarketEventTakePayload`; the legacy half is shared with the
- * reply path in `PlainCommentCell` so a Take and a reply can't drift). No
+ * reply payload in `PredictionEventTakes` so a Take and a reply can't drift). No
  * channel is passed, so the composer defaults to #Home, which publish drops
  * (`resolveValidChannel` in postToFireflyLens) into a plain public root post —
  * the same as perps/token Takes; the World Cup interop tags stay FIFA-only

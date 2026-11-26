@@ -1,4 +1,11 @@
-import { isFiniteNumber, LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1/protocol.js';
+import {
+    DECIMAL_STRING_PATTERN,
+    EVM_ADDRESS_PATTERN,
+    isFiniteNumber,
+    LTP1_CONTEXT_ATTRIBUTE_KEY,
+    TX_HASH_PATTERN,
+    ZERO_TX_HASH_PATTERN,
+} from '#/helpers/ltp1/protocol.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 
 /**
@@ -171,12 +178,8 @@ export type Ltp1Context =
 
 type JsonRecord = Record<string, unknown>;
 
-const EVM_ADDRESS_PATTERN = /^0x[0-9a-fA-F]{40}$/;
 const LOWERCASE_EVM_ADDRESS_PATTERN = /^0x[0-9a-f]{40}$/;
-const TX_HASH_PATTERN = /^0x[0-9a-fA-F]{64}$/;
-const ZERO_TX_HASH_PATTERN = /^0x0{64}$/;
 const POLYMARKET_EVENT_ID_PATTERN = /^[1-9][0-9]*$/;
-const DECIMAL_STRING_PATTERN = /^-?(0|[1-9][0-9]*)(\.[0-9]+)?$/;
 const USD_VALUE_PATTERN = /^(0|[1-9][0-9]*)(\.[0-9]+)?$/;
 const UNSIGNED_INTEGER_STRING_PATTERN = /^(0|[1-9][0-9]*)$/;
 /** EVM address component of an asset id (`eip155:<chain>/erc20:<address>`, also erc721/erc1155). */

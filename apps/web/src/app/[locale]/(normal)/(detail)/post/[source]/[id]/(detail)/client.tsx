@@ -179,7 +179,7 @@ export function PageDetail({ id: postId, source, initialPost, clientOnly }: Prop
                 </article>
             ) : (
                 <>
-                    <PostDetailPost post={post} />
+                    <PostDetailPost post={post} takeContext={takeContext} />
 
                     <Section title="Post Statistics And Actions">
                         <NoSSR>

@@ -51,7 +51,6 @@ vi.mock('next/navigation.js', () => ({
     usePathname: () => '/posts',
 }));
 vi.mock('#/helpers/getPostUrl.js', () => ({ getPostUrl: () => '/post/Farcaster/post-1' }));
-vi.mock('#/helpers/lpt1.js', () => ({ buildOrbComposePayload: vi.fn() }));
 vi.mock('#/hooks/useIsProfileMuted.js', () => ({ useIsProfileMuted: () => false }));
 vi.mock('#/store/useGlobalStore.js', () => {
     const setScrollIndex = vi.fn();
