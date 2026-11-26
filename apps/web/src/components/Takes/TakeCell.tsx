@@ -3,11 +3,9 @@
 import { memo, type ReactNode } from 'react';
 
 import { SinglePost } from '#/components/Posts/SinglePost.js';
-import { TAKE_ACTIONS_MASK } from '#/components/Takes/takeActions.js';
-import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
-import { TakeQuotedCardSlot } from '#/components/Takes/TakeQuotedCardSlot.js';
+import { getTakePresentation } from '#/components/Takes/takePresentation.js';
 import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
-import { isTakeAboutTarget, type TakeTarget } from '#/helpers/takes/take.js';
+import type { TakeTarget } from '#/helpers/takes/take.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
@@ -27,8 +25,7 @@ export interface TakeCellProps {
 
 /**
  * The Take timeline cell (FW-8380): a Lens post from the Firefly app with an
- * LTP-1 context. Header with the author's live position badge after the name, the Lens more
- * menu, the post text, the context's quoted card and the four Take actions.
+ * LTP-1 context, in its `cell` presentation (`getTakePresentation`).
  */
 export const TakeCell = memo(function TakeCell({
     post,
@@ -39,24 +36,20 @@ export const TakeCell = memo(function TakeCell({
     replyComposeOptions,
     footer,
 }: TakeCellProps) {
+    const { presentation, bodyFooter } = getTakePresentation({
+        variant: 'cell',
+        post,
+        context,
+        target,
+        commentComposeOptions: replyComposeOptions,
+    });
     return (
         <SinglePost
             post={post}
-            hideHeaderHandle
-            hideNonFireflySourceIcon
-            showLikeCount
-            headerBadge={<TakeAuthorBadge post={post} context={context} />}
-            actionsMask={TAKE_ACTIONS_MASK}
-            commentComposeOptions={replyComposeOptions}
+            presentation={presentation}
             listKey={listKey}
             index={index}
-            bodyFooter={
-                <TakeQuotedCardSlot
-                    context={context}
-                    showTargetCard={!isTakeAboutTarget(context, target)}
-                    className="mt-2"
-                />
-            }
+            bodyFooter={bodyFooter}
             footer={footer}
         />
     );

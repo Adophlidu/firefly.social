@@ -13,11 +13,12 @@ import { isUndefined } from 'lodash-es';
 import { type HTMLProps, memo, type ReactNode, useMemo, useRef } from 'react';
 import urlcat from 'urlcat';
 
-import { PostActions, type PostActionsMask } from '#/components/Actions/PostActions.js';
+import { PostActions } from '#/components/Actions/PostActions.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { FeedActionType } from '#/components/Posts/ActionType.js';
 import { PostBody } from '#/components/Posts/PostBody.js';
 import { PostHeader } from '#/components/Posts/PostHeader.js';
+import type { PostPresentation } from '#/components/Posts/postPresentation.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { usePathname } from '#/esm/navigation.js';
 import { isFireflyPostUrl } from '#/helpers/fireflyPostUrl.js';
@@ -25,7 +26,6 @@ import { getPostUrl } from '#/helpers/getPostUrl.js';
 import { matchUrls } from '#/helpers/matchUrls.js';
 import { openWindow } from '#/helpers/openWindow.js';
 import { setPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
-import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
@@ -47,24 +47,10 @@ export interface SinglePostProps extends HTMLProps<HTMLDivElement> {
     bodyFooter?: ReactNode;
     /** Extra content rendered below the action bar, at the bottom of the cell. */
     footer?: ReactNode;
-    /** Take / plain comment cell flags — forwarded to PostHeader / PostActions. */
-    hideHeaderHandle?: boolean;
-    hideMoreMenu?: boolean;
-    hideNonFireflySourceIcon?: boolean;
     /** Show the "Ask Firefly AI" entry in the header (the post detail page only). */
     showAskChat?: boolean;
-    actionsMask?: PostActionsMask;
-    showLikeCount?: boolean;
-    /** Reply-compose overrides forwarded to the Comment action (e.g. a Take reply's position). */
-    commentComposeOptions?: CommentComposeOptions;
-    /** Rendered in the header after the name (the Take cell's position badge). */
-    headerBadge?: ReactNode;
-    /** Show the relative time in the header on the post detail page too (the Take detail post). */
-    showHeaderDate?: boolean;
-    /** Keep the body under the name column on the post detail page, like a timeline cell (the Take detail post). */
-    indentDetailBody?: boolean;
-    /** A reply inside another cell (`TakeReplies`): 32px avatar, 40px text indent, no padding, rule or hover fill. */
-    compact?: boolean;
+    /** Changes to the default cell (header, body indent, action bar); see `PostPresentation`. */
+    presentation?: PostPresentation;
 }
 export const SinglePost = memo<SinglePostProps>(function SinglePost({
     post,
@@ -82,18 +68,21 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
     hideAttachments,
     bodyFooter,
     footer,
-    hideHeaderHandle,
-    hideMoreMenu,
-    hideNonFireflySourceIcon,
     showAskChat = false,
-    actionsMask,
-    showLikeCount,
-    commentComposeOptions,
-    headerBadge,
-    showHeaderDate,
-    indentDetailBody,
-    compact = false,
+    presentation,
 }) {
+    const {
+        hideHeaderHandle,
+        hideMoreMenu,
+        hideNonFireflySourceIcon,
+        headerBadge,
+        showHeaderDate,
+        indentDetailBody,
+        compact = false,
+        actionsMask,
+        showLikeCount,
+        commentComposeOptions,
+    } = presentation ?? {};
     const router = useRouter();
     const pathname = usePathname();
     const { setScrollIndex } = useGlobalState();

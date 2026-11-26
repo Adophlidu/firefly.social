@@ -30,8 +30,9 @@ import { NotFound } from '#/components/NotFound.js';
 import { PostDetailEffect } from '#/components/PostDetailEffect.js';
 import { PostDetailChannel } from '#/components/Posts/PostDetailChannel.js';
 import { PostDetailPost } from '#/components/Posts/PostDetailPost.js';
+import { DEFAULT_POST_DETAIL_META } from '#/components/Posts/postPresentation.js';
 import { ThreadBody } from '#/components/Posts/ThreadBody.js';
-import { TAKE_ACTIONS_MASK, TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
+import { getTakePresentation } from '#/components/Takes/takePresentation.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { TweetUnavailableError } from '#/constants/error.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
@@ -129,9 +130,11 @@ export function PageDetail({ id: postId, source, initialPost, clientOnly }: Prop
             .catch(() => {});
     }, [post?.source, postHasMedia, isUnavailableTweet, source, postId]);
 
-    const isTake = !!post && !!readTakeDetailContext(post, FEATURE_FLAGS.takes);
+    const takeContext = post ? readTakeDetailContext(post, FEATURE_FLAGS.takes) : null;
+    const take = post && takeContext ? getTakePresentation({ variant: 'detail', post, context: takeContext }) : null;
+    const detailMeta = take?.detailMeta ?? DEFAULT_POST_DETAIL_META;
     // A Take keeps its own presentation; the author's follow-ups stay in the comment list.
-    const allPosts = post && !isTake ? resolvePostDetailAllPosts(post, threads) : EMPTY_LIST;
+    const allPosts = post && !takeContext ? resolvePostDetailAllPosts(post, threads) : EMPTY_LIST;
     const lastThread = last(allPosts)?.postId;
 
     // Check for null after queries - useSuspenseQuery handles loading states
@@ -184,8 +187,8 @@ export function PageDetail({ id: postId, source, initialPost, clientOnly }: Prop
                                 <ShareButtonWithAnimationContext value={isActionsHovered}>
                                     <PostStatistics
                                         post={post}
-                                        isTake={isTake}
-                                        className={isTake ? 'mb-1.5 px-4' : 'mb-1.5 px-3'}
+                                        condensed={detailMeta.condensedStatistics}
+                                        className={detailMeta.statisticsClassName}
                                     />
                                     {!post.isHidden ? (
                                         <PostActionsWithGrid
@@ -193,12 +196,9 @@ export function PageDetail({ id: postId, source, initialPost, clientOnly }: Prop
                                             post={post}
                                             isDetail
                                             disabled={post.isHidden}
-                                            actionsMask={isTake ? TAKE_ACTIONS_MASK : undefined}
-                                            commentComposeOptions={isTake ? TAKE_REPLY_COMPOSE_OPTIONS : undefined}
-                                            className={cn(
-                                                'mt-0 border-y border-line',
-                                                isTake ? 'px-4 py-1.5' : 'py-3 pl-2 pr-4',
-                                            )}
+                                            actionsMask={detailMeta.actionsMask}
+                                            commentComposeOptions={detailMeta.commentComposeOptions}
+                                            className={cn('mt-0 border-y border-line', detailMeta.actionsClassName)}
                                         />
                                     ) : null}
                                 </ShareButtonWithAnimationContext>
@@ -210,7 +210,7 @@ export function PageDetail({ id: postId, source, initialPost, clientOnly }: Prop
                             <QuickReply
                                 source={source}
                                 post={post}
-                                commentComposeOptions={isTake ? TAKE_REPLY_COMPOSE_OPTIONS : undefined}
+                                commentComposeOptions={detailMeta.commentComposeOptions}
                             />
                         </NoSSR>
                     </Section>

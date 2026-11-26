@@ -26,8 +26,8 @@ interface Props extends HTMLProps<HTMLDivElement> {
     isComment?: boolean;
     hideDate?: boolean;
     hideSource?: boolean;
-    /** The Take detail meta line: date, comments, likes and the publishing app only. */
-    isTake?: boolean;
+    /** On the post detail page: only the date, comments, likes and the publishing app, in that order. */
+    condensed?: boolean;
     onSetScrollIndex?: () => void;
 }
 
@@ -107,7 +107,7 @@ export const PostStatistics = memo<Props>(function PostStatistics({
     isComment = false,
     hideDate = false,
     hideSource = false,
-    isTake = false,
+    condensed = false,
     onSetScrollIndex,
 }: Props) {
     const pathname = usePathname();
@@ -191,7 +191,7 @@ export const PostStatistics = memo<Props>(function PostStatistics({
                           <span>{formatLocalizedDate(post.timestamp, locale)}</span>
                       </Time>
                   ) : null,
-                  ...(isTake
+                  ...(condensed
                       ? [comments, likes, !hideSource ? <PostPublishPlatform post={post} /> : null]
                       : [
                             views,

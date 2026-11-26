@@ -35,7 +35,7 @@ interface PostHeaderProps {
     isComment?: boolean;
     showDate?: boolean;
     onClickProfileLink?: () => void;
-    /** Hide the @handle (used by the stripped-down Take and plain comment cells). */
+    /** Hide the @handle (`PostPresentation.hideHeaderHandle`). */
     hideHeaderHandle?: boolean;
     /** Hide the more (…) menu. */
     hideMoreMenu?: boolean;
@@ -43,9 +43,9 @@ interface PostHeaderProps {
     hideNonFireflySourceIcon?: boolean;
     /** Show the "Ask Firefly AI" entry left of the more menu (the post detail page only). */
     showAskChat?: boolean;
-    /** Rendered after the name, before the time (the Take cell's position badge). */
+    /** Rendered after the name, before the time (`PostPresentation.headerBadge`). */
     badge?: ReactNode;
-    /** A 32px avatar with an 8px gap (`SinglePost`'s `compact`). */
+    /** A 32px avatar with an 8px gap (`PostPresentation.compact`). */
     compact?: boolean;
 }
 

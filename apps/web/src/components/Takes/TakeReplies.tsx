@@ -10,7 +10,6 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { memo, useState } from 'react';
 
 import { PlainCommentCell } from '#/components/Posts/PlainCommentCell.js';
-import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
@@ -96,13 +95,9 @@ export const TakeReplies = memo(function TakeReplies({ post, badgeFamily, takeCo
                 <PlainCommentCell
                     key={reply.postId}
                     post={reply}
-                    hideCommentAction
-                    compact
-                    {...(takeContext
-                        ? {
-                              headerBadge: <TakeAuthorBadge post={reply} context={takeContext} />,
-                          }
-                        : { badgeFamily })}
+                    nested
+                    parentTakeContext={takeContext}
+                    badgeFamily={badgeFamily}
                 />
             ))}
 

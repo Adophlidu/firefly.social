@@ -21,7 +21,7 @@ vi.mock('#/components/Posts/SinglePost.js', () => ({
         mocks.singlePostProps.push(props);
         return (
             <div data-testid="single-post">
-                {props.headerBadge as ReactNode}
+                {(props.presentation as { headerBadge?: ReactNode } | undefined)?.headerBadge}
                 {props.bodyFooter as ReactNode}
             </div>
         );
@@ -118,10 +118,12 @@ describe('PostDetailPost', () => {
         expect(screen.queryByText('orb-footer')).toBeNull();
         expect(mocks.singlePostProps[0]).toMatchObject({
             isDetail: true,
-            indentDetailBody: true,
-            showHeaderDate: true,
-            hideHeaderHandle: true,
-            hideNonFireflySourceIcon: true,
+            presentation: {
+                indentDetailBody: true,
+                showHeaderDate: true,
+                hideHeaderHandle: true,
+                hideNonFireflySourceIcon: true,
+            },
         });
     });
 
@@ -130,7 +132,7 @@ describe('PostDetailPost', () => {
         render(<PostDetailPost post={take} />);
         expect(screen.queryByText('take-badge')).toBeNull();
         expect(screen.getByText('orb-footer')).toBeTruthy();
-        expect(mocks.singlePostProps[0].indentDetailBody).toBeUndefined();
+        expect(mocks.singlePostProps[0].presentation).toBeUndefined();
     });
 
     test('a Lens post without a context (e.g. a reply to a Take) is a normal post', () => {
@@ -209,7 +211,7 @@ describe('PostStatistics', () => {
         Array.from(container.querySelectorAll('span.whitespace-nowrap')).map((item) => item.textContent);
 
     test('the Take meta line is date, comments, likes and the publishing app', () => {
-        const { container } = render(<PostStatistics post={{ ...take, timestamp }} isTake />);
+        const { container } = render(<PostStatistics post={{ ...take, timestamp }} condensed />);
         const line = items(container);
         expect(line).toHaveLength(4);
         expect(line.slice(1)).toEqual(['2comments', '3likes', 'Posted via Firefly']);

@@ -17,9 +17,7 @@ import { NoSSR } from '#/components/NoSSR.js';
 import { FeedActionType } from '#/components/Posts/ActionType.js';
 import { PostBody } from '#/components/Posts/PostBody.js';
 import { PostHeader } from '#/components/Posts/PostHeader.js';
-import { TAKE_ACTIONS_MASK, TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
-import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
-import { TakeQuotedCardSlot } from '#/components/Takes/TakeQuotedCardSlot.js';
+import { getTakePresentation } from '#/components/Takes/takePresentation.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { usePathname } from '#/esm/navigation.js';
@@ -67,6 +65,8 @@ export const ThreadBody = memo(
         const isSamePost = isDetailPage && link.includes(pathname);
         // A Take above a reply (its parent or thread root) keeps the Take cell's badge, card and actions.
         const takeContext = readTakeDetailContext(post, FEATURE_FLAGS.takes);
+        const take = takeContext ? getTakePresentation({ variant: 'thread', post, context: takeContext }) : null;
+        const presentation = take?.presentation;
 
         const hoverRef = useRef<HTMLElement>(null!);
         const isHover = useHover(hoverRef);
@@ -109,9 +109,10 @@ export const ThreadBody = memo(
                         showDate={!!isDetail && !isLast}
                         showAskChat={!!isDetail && isSamePost}
                         post={post}
-                        hideHeaderHandle={!!takeContext}
-                        hideNonFireflySourceIcon={!!takeContext}
-                        badge={takeContext ? <TakeAuthorBadge post={post} context={takeContext} /> : undefined}
+                        hideHeaderHandle={presentation?.hideHeaderHandle}
+                        hideMoreMenu={presentation?.hideMoreMenu}
+                        hideNonFireflySourceIcon={presentation?.hideNonFireflySourceIcon}
+                        badge={presentation?.headerBadge}
                         onClickProfileLink={() => {
                             if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
                         }}
@@ -141,9 +142,7 @@ export const ThreadBody = memo(
                                 hideAttachments={hideAttachments}
                                 fireflyArticleToggle={!!isDetail && !isLast && !isSamePost}
                             />
-                            {takeContext ? (
-                                <TakeQuotedCardSlot context={takeContext} indent={false} className="mb-2" />
-                            ) : null}
+                            {take?.bodyFooter}
                             <NoSSR mode="mounted">
                                 {showAction ? (
                                     isDetail && isLast ? null : (
@@ -152,9 +151,9 @@ export const ThreadBody = memo(
                                             post={post}
                                             disabled={post.isHidden}
                                             disablePadding
-                                            actionsMask={takeContext ? TAKE_ACTIONS_MASK : undefined}
-                                            showLikeCount={!!takeContext}
-                                            commentComposeOptions={takeContext ? TAKE_REPLY_COMPOSE_OPTIONS : undefined}
+                                            actionsMask={presentation?.actionsMask}
+                                            showLikeCount={presentation?.showLikeCount}
+                                            commentComposeOptions={presentation?.commentComposeOptions}
                                             onSetScrollIndex={() => {
                                                 if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
                                             }}
