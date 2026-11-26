@@ -20,6 +20,7 @@ vi.mock('#/components/EmbedCards/index.js', () => ({ EmbedCards: () => null }));
 vi.mock('#/components/EmbedCards/TokenCard.js', () => ({ TokenCard: () => null }));
 vi.mock('#/components/ErrorBoundary/index.js', () => ({
     ErrorBoundary: ({ children }: { children?: ReactNode }) => children,
+    SilentErrorBoundary: ({ children }: { children?: ReactNode }) => children,
 }));
 vi.mock('#/components/Frame/CollapsedFrames.js', () => ({ CollapsedFrames: () => null }));
 vi.mock('#/components/Frame/Layout.js', () => ({ FrameLayout: () => null }));

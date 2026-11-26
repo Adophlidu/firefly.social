@@ -16,6 +16,7 @@ vi.mock('#/components/Article/TwitterArticleBody.js', () => ({ TwitterArticleBod
 vi.mock('#/components/EmbedCards/index.js', () => ({ EmbedCards: () => null }));
 vi.mock('#/components/ErrorBoundary/index.js', () => ({
     ErrorBoundary: ({ children }: { children?: ReactNode }) => children,
+    SilentErrorBoundary: ({ children }: { children?: ReactNode }) => children,
 }));
 vi.mock('#/components/Markup/NakedMarkup.js', () => ({
     NakedMarkup: ({ children }: { children?: ReactNode }) => createElement('span', null, children),
