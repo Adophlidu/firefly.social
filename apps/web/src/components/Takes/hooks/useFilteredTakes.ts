@@ -7,8 +7,7 @@ import {
     takeLiveBadgeQueryOptions,
     toTakeLiveBadgeState,
 } from '#/components/Takes/hooks/useTakeLiveBadge.js';
-import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
-import { readTakeContext, type TakeTarget } from '#/helpers/takes/take.js';
+import { getTakeListItemContext, type TakeListItem, type TakeTarget } from '#/helpers/takes/take.js';
 import { hasTakeBadgeSnapshot, resolveTakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
 import {
     EMPTY_TAKES_FILTER,
@@ -18,7 +17,6 @@ import {
     resolveTakeFilterVerdict,
     selectFilteredTakes,
 } from '#/helpers/takes/takesFilter.js';
-import type { Post } from '#/providers/types/SocialMedia.js';
 import { type TakesFilterSurface, useTakesFilterStore } from '#/store/useTakesFilterStore.js';
 
 /** Below this many matches the filtered list keeps loading pages on its own... */
@@ -26,39 +24,42 @@ const MIN_VISIBLE_TAKES = 10;
 /** ...but at most this many pages per filter change or Load more; scrolling to the end loads more. */
 const MAX_AUTO_PAGES = 5;
 
-interface UseFilteredTakesOptions {
+export interface TakesNarrowing {
     surface?: TakesFilterSurface;
     /** Resets the filter when the list is mounted for another page. */
     scopeKey: string;
     target?: TakeTarget;
-    /** Drops posts the query matched but the page does not list (e.g. a same-symbol token on a symbol query). */
-    acceptPost?: (post: Post, context: Ltp1Context | null) => boolean;
-    queryResult: InfiniteQueryResultLike<Post>;
+    /** Drops items the query matched but the page does not list (e.g. a same-symbol token on a symbol query). */
+    acceptItem?: (item: TakeListItem) => boolean;
+}
+
+interface UseFilteredTakesOptions extends Partial<TakesNarrowing> {
+    queryResult: InfiniteQueryResultLike<TakeListItem>;
 }
 
 /**
- * Applies `acceptPost` and the Takes tab filter to the loaded posts on the
+ * Applies `acceptItem` and the Takes tab filter to the loaded items on the
  * client, reusing the live badge queries for "Only users with positions".
- * Posts after the first undecided one stay hidden until it resolves, and sparse
+ * Items after the first undecided one stay hidden until it resolves, and sparse
  * matches pull further pages (bounded) while the list shows its loading state.
+ * Without a surface or `acceptItem` (the feeds) the query result passes through.
  */
 export function useFilteredTakes({
     surface,
-    scopeKey,
+    scopeKey = '',
     target,
-    acceptPost,
+    acceptItem,
     queryResult,
-}: UseFilteredTakesOptions): InfiniteQueryResultLike<Post> {
+}: UseFilteredTakesOptions): InfiniteQueryResultLike<TakeListItem> {
     const filter = useTakesFilterStore((state) => (surface ? state.filters[surface] : EMPTY_TAKES_FILTER));
     const resetFilter = useTakesFilterStore((state) => state.resetFilter);
     const isActive = isTakesFilterActive(filter);
 
-    const { posts, contexts } = useMemo(() => {
-        const all = queryResult.data.map((post) => ({ post, context: readTakeContext(post) }));
-        const accepted = acceptPost ? all.filter(({ post, context }) => acceptPost(post, context)) : all;
-        return { posts: accepted.map(({ post }) => post), contexts: accepted.map(({ context }) => context) };
-    }, [queryResult.data, acceptPost]);
-    const isNarrowed = isActive || !!acceptPost;
+    const items = useMemo(
+        () => (acceptItem ? queryResult.data.filter(acceptItem) : queryResult.data),
+        [queryResult.data, acceptItem],
+    );
+    const isNarrowed = isActive || !!acceptItem;
 
     useEffect(() => {
         if (!surface) return;
@@ -66,18 +67,19 @@ export function useFilteredTakes({
         return () => resetFilter(surface);
     }, [surface, scopeKey, resetFilter]);
 
+    // The live lookups only decide the filter; with it off (and on every feed) none are needed.
     const lookups = useMemo(
         () =>
-            posts.map((post, index) => {
-                const context = contexts[index];
+            (isActive ? items : []).map((item) => {
+                const context = getTakeListItemContext(item);
                 const badgeTarget = context ? resolveTakeBadgeTarget(context) : resolvePageBadgeTarget(target);
                 return {
-                    author: resolveTakeAuthorAccount(post),
+                    author: resolveTakeAuthorAccount(item.post),
                     target: badgeTarget,
-                    needsLive: isActive && needsTakeLiveState(filter, context),
+                    needsLive: needsTakeLiveState(filter, context),
                 };
             }),
-        [posts, contexts, target, filter, isActive],
+        [items, target, filter, isActive],
     );
 
     const live = useQueries({
@@ -88,21 +90,21 @@ export function useFilteredTakes({
     });
 
     const { visible, pending } = useMemo(() => {
-        if (!isActive) return { visible: posts, pending: false };
-        const verdicts = posts.map((post, index) => {
+        if (!isActive) return { visible: items, pending: false };
+        const verdicts = items.map((item, index) => {
             const { author, target: badgeTarget } = lookups[index];
             // An author or target that cannot be looked up resolves like an author without a wallet.
             const state =
                 author && badgeTarget ? toTakeLiveBadgeState(live[index]) : ({ status: 'no-wallet' } as const);
             return resolveTakeFilterVerdict({
                 filter,
-                context: contexts[index],
+                context: getTakeListItemContext(item),
                 live: state,
-                hasSnapshot: !!badgeTarget && hasTakeBadgeSnapshot(post, badgeTarget.family),
+                hasSnapshot: !!badgeTarget && hasTakeBadgeSnapshot(item.post, badgeTarget.family),
             });
         });
-        return selectFilteredTakes(posts, verdicts);
-    }, [isActive, posts, lookups, live, filter, contexts]);
+        return selectFilteredTakes(items, verdicts);
+    }, [isActive, items, lookups, live, filter]);
 
     const { hasNextPage, isFetching, isFetchingNextPage, fetchNextPage } = queryResult;
     const autoPages = useRef(0);

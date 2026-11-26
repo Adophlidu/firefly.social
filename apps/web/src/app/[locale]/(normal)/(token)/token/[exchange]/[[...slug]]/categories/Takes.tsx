@@ -10,15 +10,13 @@ import { TakesSurface } from '#/components/Takes/TakesSurface.js';
 import { openTakeCompose } from '#/controllers/openTakeCompose.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import type { Ltp1TokenPageAssets } from '#/helpers/ltp1/assets.js';
-import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import { ltp1AssetDigestTag } from '#/helpers/ltp1/protocol.js';
 import { ltp1TokenDigestTags, ltp1TokenQueryFilter, ltp1TokenSymbolQueryFilter } from '#/helpers/ltp1/queries.js';
-import { isTakeAboutTokenAssets } from '#/helpers/takes/take.js';
+import { isTakeAboutTokenAssets, type TakeListItem } from '#/helpers/takes/take.js';
 import { buildLtp1TokenTakePayload } from '#/helpers/takes/takePayloads.js';
 import { useLtp1TokenPageAssets } from '#/hooks/useTokenPageCategories.js';
 import { useTokenReplyPosition } from '#/hooks/useTokenReplyPosition.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
-import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface Props {
     token: CoinGeckoToken;
@@ -64,11 +62,11 @@ const TakesSection = memo(function TakesSection({
     const target = useMemo(() => ({ type: 'token' as const, assetId: asset.assetId, assetIds }), [asset, assetIds]);
     // A symbol label is not an identity: keep Takes naming one of the page's assets,
     // and other posts only when they carry the publishing asset's digest tags.
-    const acceptPost = useCallback(
-        (post: Post, context: Ltp1Context | null) =>
-            context
-                ? isTakeAboutTokenAssets(context, assetIds)
-                : !!post.metadata.tags?.some((tag) => ltp1TokenDigestTags(digestTag).includes(tag)),
+    const acceptItem = useCallback(
+        (item: TakeListItem) =>
+            item.kind === 'take'
+                ? isTakeAboutTokenAssets(item.context, assetIds)
+                : !!item.post.metadata.tags?.some((tag) => ltp1TokenDigestTags(digestTag).includes(tag)),
         [assetIds, digestTag],
     );
 
@@ -94,7 +92,7 @@ const TakesSection = memo(function TakesSection({
                 }}
                 renderBadge={(post) => <TokenPositionBadge post={post} />}
                 target={target}
-                acceptPost={isMultiAsset ? acceptPost : undefined}
+                acceptItem={isMultiAsset ? acceptItem : undefined}
                 filterSurface="token"
                 replyComposeOptions={() => replyComposeOptions}
             />

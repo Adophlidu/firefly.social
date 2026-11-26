@@ -9,10 +9,9 @@ import { describe, expect, test, vi } from 'vitest';
 
 import { useFilteredTakes } from '#/components/Takes/hooks/useFilteredTakes.js';
 import type { Ltp1ResolvedTokenAsset } from '#/helpers/ltp1/assets.js';
-import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import { ltp1TokenEnvelope } from '#/helpers/ltp1/producers/token.js';
 import { LTP1_CONTEXT_ATTRIBUTE_KEY } from '#/helpers/ltp1/protocol.js';
-import { isTakeAboutTokenAssets } from '#/helpers/takes/take.js';
+import { isTakeAboutTokenAssets, type TakeListItem, toTakeListItem } from '#/helpers/takes/take.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 vi.mock('#/services/getTakeLiveBadge.js', () => ({ getTakeLiveBadge: vi.fn() }));
@@ -34,8 +33,8 @@ function asset(assetId: string): Ltp1ResolvedTokenAsset {
     };
 }
 
-function take(postId: string, assetId: string): Post {
-    return {
+function take(postId: string, assetId: string): TakeListItem {
+    return toTakeListItem({
         postId,
         source: Source.Lens,
         sendFrom: { id: '0x2F205D5bbDB60c170adF81Fb6C0F2F79331f3fAE' },
@@ -50,17 +49,17 @@ function take(postId: string, assetId: string): Post {
                 },
             ],
         },
-    } as unknown as Post;
+    } as unknown as Post);
 }
 
-function queryResult(posts: Post[]) {
+function queryResult(items: TakeListItem[]) {
     return {
-        data: posts,
+        data: items,
         hasNextPage: true,
         isFetching: false,
         isFetchingNextPage: false,
         fetchNextPage: vi.fn(() => Promise.resolve()),
-    } as unknown as InfiniteQueryResultLike<Post> & { fetchNextPage: ReturnType<typeof vi.fn> };
+    } as unknown as InfiniteQueryResultLike<TakeListItem> & { fetchNextPage: ReturnType<typeof vi.fn> };
 }
 
 function wrapper({ children }: { children: ReactNode }) {
@@ -68,28 +67,27 @@ function wrapper({ children }: { children: ReactNode }) {
 }
 
 const pageAssetIds = [USDC_MAINNET, USDC_BASE];
-const acceptPost = (_post: Post, context: Ltp1Context | null) =>
-    !!context && isTakeAboutTokenAssets(context, pageAssetIds);
+const acceptItem = (item: TakeListItem) => item.kind === 'take' && isTakeAboutTokenAssets(item.context, pageAssetIds);
 
-describe('useFilteredTakes acceptPost', () => {
+describe('useFilteredTakes acceptItem', () => {
     test('drops same-symbol impostors and keeps loading pages while the list is sparse', () => {
         const result = queryResult([take('1', USDC_MAINNET), take('2', IMPOSTOR), take('3', USDC_BASE)]);
         const { result: hook } = renderHook(
-            () => useFilteredTakes({ scopeKey: 'token:usd-coin:all', acceptPost, queryResult: result }),
+            () => useFilteredTakes({ scopeKey: 'token:usd-coin:all', acceptItem, queryResult: result }),
             { wrapper },
         );
-        expect(hook.current.data.map((post) => post.postId)).toEqual(['1', '3']);
+        expect(hook.current.data.map((item) => item.post.postId)).toEqual(['1', '3']);
         expect(result.fetchNextPage).toHaveBeenCalledTimes(1);
         expect(hook.current.isFetching).toBe(true);
     });
 
-    test('without acceptPost the list is the query result as is', () => {
+    test('without acceptItem the list is the query result as is', () => {
         const result = queryResult([take('1', USDC_MAINNET), take('2', IMPOSTOR)]);
         const { result: hook } = renderHook(
             () => useFilteredTakes({ scopeKey: `token:${USDC_MAINNET}`, queryResult: result }),
             { wrapper },
         );
-        expect(hook.current.data.map((post) => post.postId)).toEqual(['1', '2']);
+        expect(hook.current.data.map((item) => item.post.postId)).toEqual(['1', '2']);
         expect(result.fetchNextPage).not.toHaveBeenCalled();
     });
 });

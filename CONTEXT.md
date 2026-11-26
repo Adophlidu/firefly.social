@@ -48,7 +48,7 @@ _Avoid_: bet wallet, Polymarket account
 The same feature: an on-chain gift attached to a post (`RedPacketModal`, `rpPayload`). Code says red packet (`rp`), some UI and analytics say Lucky Drop.
 
 **Take**:
-A top-level Lens post (root or quote) published by the Firefly Lens app through the user's Firefly Social Account, carrying LTP-1 data: a sorted `tags[]` set plus one `ltp1.context` attribute about a prediction market, prediction trade, perps market, perps trade, on-chain asset or token swap. Web shows a post as a Take only when it comes from the Firefly Lens app and its context parses (`readTakeContext`). No Firefly backend index exists; every Takes list is a Lens tag query (`docs/adr/0012-takes-on-lens-tag-protocol.md`).
+A top-level Lens post (root or quote) published by the Firefly Lens app through the user's Firefly Social Account, carrying LTP-1 data: a sorted `tags[]` set plus one `ltp1.context` attribute about a prediction market, prediction trade, perps market, perps trade, on-chain asset or token swap. Web shows a post as a Take only when it comes from the Firefly Lens app and its context parses (`readTakeContext`); every Takes list sorts its posts into Takes and plain comments with `toTakeListItem`. No Firefly backend index exists; every Takes list is a Lens tag query (`docs/adr/0012-takes-on-lens-tag-protocol.md`).
 _Avoid_: comment, Orb comment, trading comment (older names kept only in the env var `NEXT_PUBLIC_TRADING_COMMENTS` and the URL value `comments`)
 
 **Take reply**:

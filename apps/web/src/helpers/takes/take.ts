@@ -45,6 +45,31 @@ export function readTakeContext(post: Pick<Post, 'source' | 'sendFrom' | 'metada
 }
 
 /**
+ * A row of a Takes list: a Take with its parsed context, or a post the list
+ * may show only as a plain comment.
+ */
+export type TakeListItem = { kind: 'take'; post: Post; context: Ltp1Context } | { kind: 'comment'; post: Post };
+
+/**
+ * The trust rule every Takes list applies, in one place: a post is a Take only
+ * when the Firefly Lens app published it and its LTP-1 context parses
+ * (`readTakeContext`). Anything else is at most a plain comment: a legacy `lpt1`
+ * comment, a Firefly-app post whose context does not parse, or another app's
+ * post that carries LTP-1 tags. Feeds keep only the Takes; a surface lists the
+ * comments too. The context is parsed here once and carried to the filter and
+ * the cell.
+ */
+export function toTakeListItem(post: Post): TakeListItem {
+    const context = readTakeContext(post);
+    return context ? { kind: 'take', post, context } : { kind: 'comment', post };
+}
+
+/** The item's context when it is a Take; null for a plain comment. */
+export function getTakeListItemContext(item: TakeListItem): Ltp1Context | null {
+    return item.kind === 'take' ? item.context : null;
+}
+
+/**
  * The context the post detail page presents the post as a Take with. Behind the
  * Takes switch (`FEATURE_FLAGS.takes`): with it off, a Take reached by URL is
  * shown as the plain Lens post it is.

@@ -74,7 +74,7 @@ async function publish(type: ComposeType, props: ComposeModalOpenProps) {
     await postToFireflyLens({ type, compositePost });
     expect(uploaded.metadata).toHaveLength(1);
     // The metadata id is a random UUID per publish.
-    return JSON.stringify(
+    const json = JSON.stringify(
         {
             ...(uploaded.metadata[0] as { lens: object }),
             lens: { ...(uploaded.metadata[0] as { lens: object }).lens, id: 'id' },
@@ -82,6 +82,8 @@ async function publish(type: ComposeType, props: ComposeModalOpenProps) {
         null,
         4,
     );
+    // Prettier ends the fixture files with a newline.
+    return `${json}\n`;
 }
 
 function lastOpened() {

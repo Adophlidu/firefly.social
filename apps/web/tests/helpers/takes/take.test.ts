@@ -22,6 +22,7 @@ import {
     resolveTakeSwapView,
     toLtp1SwapSentence,
     toPerpsSparklineRecords,
+    toTakeListItem,
 } from '#/helpers/takes/take.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -68,6 +69,35 @@ describe('readTakeContext', () => {
         expect(readTakeContext(post(LTP1_SPEC_EXAMPLES.s8_9_1.envelope, FIREFLY_APP, Source.Farcaster))).toBeNull();
         expect(readTakeContext(post({ version: '1.0', contexts: [{ type: 'unknown' }] }))).toBeNull();
         expect(isFireflyLensAppPost({ source: Source.Lens, sendFrom: undefined })).toBe(false);
+    });
+});
+
+describe('toTakeListItem', () => {
+    const OTHER_APP = '0x8a5cc311' + '0'.repeat(32);
+
+    test('a Firefly-app post with a readable context is a Take, context parsed once and carried', () => {
+        const item = toTakeListItem(post(LTP1_SPEC_EXAMPLES.s8_9_1.envelope));
+        expect(item.kind).toBe('take');
+        expect(item.kind === 'take' && item.context.type).toBe('polymarket-market');
+    });
+
+    test('a Firefly-app post whose context does not parse is a plain comment', () => {
+        expect(toTakeListItem(post({ version: '1.0', contexts: [{ type: 'unknown' }] })).kind).toBe('comment');
+    });
+
+    test("another app's post with a valid LTP-1 context and type tags is a plain comment", () => {
+        const other = post(LTP1_SPEC_EXAMPLES.s8_9_1.envelope, OTHER_APP);
+        other.metadata.tags = ['ltp1/type/polymarket-market'];
+        expect(toTakeListItem(other)).toEqual({ kind: 'comment', post: other });
+    });
+
+    test('a legacy lpt1 comment (no LTP-1 context) is a plain comment', () => {
+        const legacy = {
+            source: Source.Lens,
+            sendFrom: { id: '0x3c8029ff' + '0'.repeat(32) },
+            metadata: { attributes: [], tags: ['lpt1/item/some-event'], content: null },
+        } as unknown as Post;
+        expect(toTakeListItem(legacy)).toEqual({ kind: 'comment', post: legacy });
     });
 });
 

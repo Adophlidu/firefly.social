@@ -20,19 +20,19 @@ import {
 
 const PEPE_ADDRESS = '0x6982508145454ce325ddbe47a25d4ec3d2311933';
 
-/** `crypto.subtle` is async, so byte lengths are asserted through TextEncoder here. */
+/** Tag limits are in UTF-8 bytes, not string length. */
 const utf8Bytes = (text: string) => new TextEncoder().encode(text).length;
 
 describe('perps family (LTP-1 §8.9.5)', () => {
-    test('entity digest tag hashes the canonical market id (live post 38chr90hd3fj33p42ds, asset 0 = BTC)', async () => {
-        expect(await ltp1PerpsEntityTag(0)).toBe('ltp1/entity/xzittrbuu6hab2ym4tnyxoxwtwdmy4an');
-        expect(await ltp1PerpsEntityTag(1)).not.toBe(await ltp1PerpsEntityTag(0));
+    test('entity digest tag hashes the canonical market id (live post 38chr90hd3fj33p42ds, asset 0 = BTC)', () => {
+        expect(ltp1PerpsEntityTag(0)).toBe('ltp1/entity/xzittrbuu6hab2ym4tnyxoxwtwdmy4an');
+        expect(ltp1PerpsEntityTag(1)).not.toBe(ltp1PerpsEntityTag(0));
     });
 
-    test('HIP-3 markets get their own entity tag (global asset index, not the per-dex universe index)', async () => {
+    test('HIP-3 markets get their own entity tag (global asset index, not the per-dex universe index)', () => {
         // Dex 1 universe index 0 → global asset 110000; must not share BTC's (asset 0) feed.
         expect(ltp1PerpsMarketId(110000)).toBe('hyperliquid:mainnet:perp:110000');
-        expect(await ltp1PerpsEntityTag(110000)).not.toBe(await ltp1PerpsEntityTag(0));
+        expect(ltp1PerpsEntityTag(110000)).not.toBe(ltp1PerpsEntityTag(0));
     });
 
     test('raw entity tag is the spec/Android `ltp1/entity/<coin>` form, null when the Lens filter would reject it', () => {
@@ -43,8 +43,8 @@ describe('perps family (LTP-1 §8.9.5)', () => {
         expect(ltp1PerpsRawEntityTag('A'.repeat(39))).toBeNull(); // 12 + 39 > 50 bytes
     });
 
-    test("tag set: the §8.9.5 tags (raw coin entity, `hyperliquid` network) plus web's digest + `hyperliquid-mainnet`", async () => {
-        expect(await buildLtp1PerpsTags(0, 'BTC')).toEqual([
+    test("tag set: the §8.9.5 tags (raw coin entity, `hyperliquid` network) plus web's digest + `hyperliquid-mainnet`", () => {
+        expect(buildLtp1PerpsTags(0, 'BTC')).toEqual([
             'ltp1',
             'ltp1/category/derivatives',
             'ltp1/category/derivatives/perpetuals',
@@ -57,9 +57,9 @@ describe('perps family (LTP-1 §8.9.5)', () => {
         ]);
     });
 
-    test('a HIP-3 coin keeps only the digest entity tag', async () => {
-        const tags = await buildLtp1PerpsTags(110000, 'xyz:XYZ100');
-        expect(tags.filter((tag) => tag.startsWith('ltp1/entity/'))).toEqual([await ltp1PerpsEntityTag(110000)]);
+    test('a HIP-3 coin keeps only the digest entity tag', () => {
+        const tags = buildLtp1PerpsTags(110000, 'xyz:XYZ100');
+        expect(tags.filter((tag) => tag.startsWith('ltp1/entity/'))).toEqual([ltp1PerpsEntityTag(110000)]);
     });
 
     test('envelope keeps the §8.9.5 companion and repeats asset/market on the typed object for Android', () => {
@@ -81,26 +81,26 @@ describe('perps family (LTP-1 §8.9.5)', () => {
 });
 
 describe('asset digest (verified against published LTP-1 posts)', () => {
-    test('BTC native → q2wnpihv… (live post 2e1cb1xzfzwsmn46jzt)', async () => {
-        expect(await ltp1AssetDigestTag(`${LTP1_BITCOIN_NETWORK}/slip44:0`)).toBe(
+    test('BTC native → q2wnpihv… (live post 2e1cb1xzfzwsmn46jzt)', () => {
+        expect(ltp1AssetDigestTag(`${LTP1_BITCOIN_NETWORK}/slip44:0`)).toBe(
             'ltp1/asset/q2wnpihv5g7kpnmozxryor5sao2l7vpr',
         );
     });
 
-    test('ETH native → 5paurb32… (published asset example)', async () => {
-        expect(await ltp1AssetDigestTag('eip155:1/slip44:60')).toBe('ltp1/asset/5paurb32b6ust5hvniypcqxjuuhpoukk');
+    test('ETH native → 5paurb32… (published asset example)', () => {
+        expect(ltp1AssetDigestTag('eip155:1/slip44:60')).toBe('ltp1/asset/5paurb32b6ust5hvniypcqxjuuhpoukk');
     });
 
-    test('Pepe erc20 → 43bqgqxi… (live post)', async () => {
-        expect(await ltp1AssetDigestTag(`eip155:1/erc20:${PEPE_ADDRESS}`)).toBe(
+    test('Pepe erc20 → 43bqgqxi… (live post)', () => {
+        expect(ltp1AssetDigestTag(`eip155:1/erc20:${PEPE_ADDRESS}`)).toBe(
             'ltp1/asset/43bqgqxibz3j2pjzgd736nbrur6mtmxg',
         );
     });
 
-    test('output is always the 32-char unpadded lowercase Base32 form and deterministic', async () => {
-        const tag = await ltp1AssetDigestTag('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp/slip44:501');
+    test('output is always the 32-char unpadded lowercase Base32 form and deterministic', () => {
+        const tag = ltp1AssetDigestTag('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp/slip44:501');
         expect(tag).toMatch(/^ltp1\/asset\/[a-z2-7]{32}$/u);
-        expect(await ltp1AssetDigestTag('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp/slip44:501')).toBe(tag);
+        expect(ltp1AssetDigestTag('solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp/slip44:501')).toBe(tag);
     });
 });
 
@@ -155,8 +155,8 @@ describe('token family tags + envelope (verified against published posts)', () =
         },
     })!;
 
-    test('BTC native full sorted 9-tag set matches the live post', async () => {
-        expect(buildLtp1TokenTags(bitcoin, await ltp1AssetDigestTag(bitcoin.assetId))).toEqual([
+    test('BTC native full sorted 9-tag set matches the live post', () => {
+        expect(buildLtp1TokenTags(bitcoin, ltp1AssetDigestTag(bitcoin.assetId))).toEqual([
             'ltp1',
             'ltp1/asset/q2wnpihv5g7kpnmozxryor5sao2l7vpr',
             'ltp1/category/asset',
@@ -169,8 +169,8 @@ describe('token family tags + envelope (verified against published posts)', () =
         ]);
     });
 
-    test('Pepe erc20 set carries the digest, network 1 and both label tags', async () => {
-        expect(buildLtp1TokenTags(pepe, await ltp1AssetDigestTag(pepe.assetId))).toEqual([
+    test('Pepe erc20 set carries the digest, network 1 and both label tags', () => {
+        expect(buildLtp1TokenTags(pepe, ltp1AssetDigestTag(pepe.assetId))).toEqual([
             'ltp1',
             'ltp1/asset/43bqgqxibz3j2pjzgd736nbrur6mtmxg',
             'ltp1/category/asset',
@@ -207,7 +207,7 @@ describe('token family tags + envelope (verified against published posts)', () =
         });
     });
 
-    test('Solana USDC tag set matches the spec asset example (network tag `ltp1/network/solana`)', async () => {
+    test('Solana USDC tag set matches the spec asset example (network tag `ltp1/network/solana`)', () => {
         const usdcMint = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
         const usdc = resolveLtp1TokenAsset({
             token: {
@@ -219,7 +219,7 @@ describe('token family tags + envelope (verified against published posts)', () =
                 platform_info: [{ chain_name: 'solana', token_address: usdcMint, decimals: 6, swap: 1, chain_id: 101 }],
             },
         })!;
-        expect(buildLtp1TokenTags(usdc, await ltp1AssetDigestTag(usdc.assetId))).toEqual([
+        expect(buildLtp1TokenTags(usdc, ltp1AssetDigestTag(usdc.assetId))).toEqual([
             'ltp1',
             'ltp1/asset/og42y7pyjqtvkyvnchfaato7yvzb7ody',
             'ltp1/category/asset',

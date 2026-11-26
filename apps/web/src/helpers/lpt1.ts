@@ -521,8 +521,8 @@ export function buildOrbComposePayload({
  * `lpt1/source/polymarket`, `lpt1/item/{eventSlug}`) and the `worldcup`
  * interop tag. A reply is scoped to its event through its parent (`commentOn`)
  * and is nested under that parent by `TakeReplies` (parent-child fetch), so
- * carrying the discovery tags would make it match `getLensTakesByTags`
- * (event Comments) and render as a standalone root post. The position block
+ * carrying the discovery tags would make it match the event Takes surface query
+ * (`getLensTakes`) and render as a standalone root post. The position block
  * alone is all iOS/Orb and web need to render the reply's pill.
  */
 export function buildLpt1ReplyTags(position: Lpt1PositionInput): string[] {

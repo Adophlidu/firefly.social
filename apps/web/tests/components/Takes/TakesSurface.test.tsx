@@ -9,18 +9,12 @@ const mocks = vi.hoisted(() => ({
     openLoginModalWithGuard: vi.fn(),
 }));
 
-vi.mock('@tanstack/react-query', () => ({ useSuspenseInfiniteQuery: () => ({ data: [] }) }));
 vi.mock('@dimensiondev/ui/ClickableButton', () => ({
     ClickableButton: ({ children, onClick }: { children: ReactNode; onClick: () => void }) => (
         <button onClick={onClick}>{children}</button>
     ),
 }));
-vi.mock('#/components/ListInPage.js', () => ({ ListInPage: () => null }));
-vi.mock('#/components/Posts/PlainCommentCell.js', () => ({ PlainCommentCell: () => null }));
-vi.mock('#/components/Takes/TakeReplies.js', () => ({ TakeReplies: () => null }));
-vi.mock('#/components/Takes/TakeCell.js', () => ({ TakeCell: () => null }));
-vi.mock('#/components/Takes/hooks/useFilteredTakes.js', () => ({ useFilteredTakes: () => ({ data: [] }) }));
-vi.mock('#/providers/lens/getLensTakesByTags.js', () => ({ getLensTakesByTags: vi.fn() }));
+vi.mock('#/components/Takes/TakesList.js', () => ({ TakesList: () => null }));
 vi.mock('#/controllers/openLoginModal.js', () => ({ openLoginModalWithGuard: mocks.openLoginModalWithGuard }));
 vi.mock('#/hooks/useIsLoginFirefly.js', () => ({ useIsLoginFirefly: () => mocks.isLogin }));
 

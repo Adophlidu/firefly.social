@@ -1,90 +1,113 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
-import { createIndicator } from '@dimensiondev/utils/pageable';
-import { type QueryKey, useInfiniteQuery } from '@tanstack/react-query';
-import { memo, type ReactNode, useMemo } from 'react';
+import { MailIcon } from '@dimensiondev/icons/MailIcon';
+import { memo, type ReactNode } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { LoadMoreFallback } from '#/components/LoadMoreFallback.js';
+import { PlainCommentCell } from '#/components/Posts/PlainCommentCell.js';
+import type { TakesNarrowing } from '#/components/Takes/hooks/useFilteredTakes.js';
+import { useTakes, type UseTakesOptions } from '#/components/Takes/hooks/useTakes.js';
 import { TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
 import { TakeCell } from '#/components/Takes/TakeCell.js';
-import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
-import { readTakeContext } from '#/helpers/takes/take.js';
-import { getLensTakes, type TakesQuery } from '#/providers/lens/getLensTakes.js';
+import { TakeReplies } from '#/components/Takes/TakeReplies.js';
+import { getTakeListItemContext, type TakeListItem } from '#/helpers/takes/take.js';
+import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
+import type { SportTeam } from '#/types/prediction.js';
 
-interface TakeItem {
-    post: Post;
-    context: Ltp1Context;
+/** What a Takes surface adds to the list (see `TakesSurface`). */
+export interface TakesListSurface extends TakesNarrowing {
+    /**
+     * Position pill for each plain comment cell and its replies. Takes and their
+     * replies render the live `TakeAuthorBadge` instead.
+     */
+    renderBadge: (post: Post) => ReactNode;
+    /** Optional sport teams [home (index 0), away (index 1)] forwarded to badges (Polymarket only). */
+    teams?: [SportTeam?, SportTeam?];
 }
 
-function toTakeItems(posts: Post[]): TakeItem[] {
-    return posts.flatMap((post) => {
-        const context = readTakeContext(post);
-        return context ? [{ post, context }] : [];
-    });
+export interface TakesListProps extends Pick<UseTakesOptions, 'queryKey' | 'query' | 'viewerScoped'> {
+    listKey: string;
+    emptyMessage: ReactNode;
+    /** The reply-compose payload of every row; a surface carries the replier's own position. */
+    replyComposeOptions?: CommentComposeOptions;
+    /**
+     * Set on a Takes surface: posts that are not Takes list as plain comments,
+     * every row shows its replies, Takes about the page's own target drop their
+     * card, and the list suspends on its first page. Left out on the feeds (Home,
+     * profile): Takes only, replies stay on the post page.
+     */
+    surface?: TakesListSurface;
 }
 
-function renderTakeItem(index: number, { post, context }: TakeItem, listKey: string) {
+function renderItem(
+    index: number,
+    item: TakeListItem,
+    listKey: string,
+    replyComposeOptions: CommentComposeOptions,
+    surface: TakesListSurface | undefined,
+) {
+    const { post } = item;
+    const context = getTakeListItemContext(item);
+    const footer = surface ? (
+        <TakeReplies post={post} teams={surface.teams} renderBadge={surface.renderBadge} takeContext={context} />
+    ) : undefined;
+
+    if (context) {
+        return (
+            <TakeCell
+                key={post.postId}
+                post={post}
+                context={context}
+                target={surface?.target}
+                listKey={listKey}
+                index={index}
+                replyComposeOptions={replyComposeOptions}
+                footer={footer}
+            />
+        );
+    }
+    // Only a surface keeps plain comments (`useTakes` `withComments`).
+    if (!surface) return null;
     return (
-        <TakeCell
+        <PlainCommentCell
             key={post.postId}
             post={post}
-            context={context}
+            teams={surface.teams}
             listKey={listKey}
             index={index}
-            replyComposeOptions={TAKE_REPLY_COMPOSE_OPTIONS}
+            badge={surface.renderBadge(post)}
+            // Thread the replier's own position onto replies opened
+            // from this top-level comment so the reply renders a pill too.
+            replyComposeOptions={replyComposeOptions}
+            footer={footer}
         />
     );
 }
 
-export interface TakesListProps {
-    /**
-     * A `takeQueryKeys` feed key: publishing a Take invalidates `takeQueryKeys.lists()`
-     * (`refreshTakeQueries`), so the list refreshes.
-     */
-    queryKey: QueryKey;
-    query: TakesQuery;
-    listKey: string;
-    /** Private to the signed-in viewer: dropped with the Following caches on logout. */
-    viewerScoped?: boolean;
-    emptyMessage: ReactNode;
-}
-
 /**
- * A flat, newest-first list of Takes for Home and the Firefly profile: every
- * Take shows its card, and replies stay on the post page.
+ * Every Takes list, newest first: Home "For you" and "Following", the Firefly
+ * profile, and (inside `TakesSurface`) the prediction event, perps and token tabs.
  */
 export const TakesList = memo(function TakesList({
     queryKey,
     query,
+    viewerScoped,
     listKey,
-    viewerScoped = false,
     emptyMessage,
+    replyComposeOptions = TAKE_REPLY_COMPOSE_OPTIONS,
+    surface,
 }: TakesListProps) {
-    const { data, hasNextPage, fetchNextPage, isFetchingNextPage, isFetching, isError, refetch } = useInfiniteQuery({
+    const queryResult = useTakes({
         queryKey,
-        queryFn: ({ pageParam, signal }) => getLensTakes(query, createIndicator(undefined, pageParam), signal),
-        initialPageParam: '',
-        getNextPageParam: (lastPage) => lastPage.nextIndicator?.id,
-        // A Firefly-app post with the type tags but an unreadable context is not a Take.
-        select: (result) => toTakeItems(result.pages.flatMap((page) => page.data)),
-        meta: viewerScoped ? { viewerScoped: true } : undefined,
+        query,
+        viewerScoped,
+        withComments: !!surface,
+        suspense: !!surface,
+        narrowing: surface,
     });
-
-    const queryResult = useMemo(
-        () => ({
-            data: data ?? [],
-            hasNextPage,
-            fetchNextPage,
-            isFetchingNextPage,
-            isFetching,
-            isError,
-            refetch,
-        }),
-        [data, hasNextPage, fetchNextPage, isFetchingNextPage, isFetching, isError, refetch],
-    );
 
     return (
         <ListInPage
@@ -94,11 +117,14 @@ export const TakesList = memo(function TakesList({
                 listKey,
                 useWindowScroll: true,
                 computeItemKey: (index, item) => `${item.post.postId}-${index}`,
-                itemContent: (index, item) => renderTakeItem(index, item, listKey),
+                itemContent: (index, item) => renderItem(index, item, listKey, replyComposeOptions, surface),
             }}
-            NoResultsFallbackProps={{ message: emptyMessage }}
-            // `select` drops posts without a readable context, so a loaded page can show nothing.
-            loadMoreFallback={<LoadMoreFallback fetchNextPage={fetchNextPage} />}
+            NoResultsFallbackProps={
+                surface ? { size: 'md', icon: <MailIcon />, message: emptyMessage } : { message: emptyMessage }
+            }
+            // The list drops posts on the client (comments on a feed, the surface filter), so a
+            // loaded page can show nothing.
+            loadMoreFallback={<LoadMoreFallback fetchNextPage={queryResult.fetchNextPage} />}
         />
     );
 });

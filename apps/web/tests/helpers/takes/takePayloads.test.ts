@@ -19,7 +19,7 @@ import { buildLtp1PerpsTakePayload, buildLtp1TokenTakePayload } from '#/helpers/
 
 const PEPE_ADDRESS = '0x6982508145454ce325ddbe47a25d4ec3d2311933';
 
-/** `crypto.subtle` is async, so byte lengths are asserted through TextEncoder here. */
+/** Tag limits are in UTF-8 bytes, not string length. */
 const utf8Bytes = (text: string) => new TextEncoder().encode(text).length;
 
 describe('compose payloads', () => {
@@ -45,10 +45,10 @@ describe('compose payloads', () => {
         },
     })!;
 
-    test('perps payload: tag set + ltp1.context envelope + firefly.position snapshot', async () => {
-        const entityTag = await ltp1PerpsEntityTag(0);
+    test('perps payload: tag set + ltp1.context envelope + firefly.position snapshot', () => {
+        const entityTag = ltp1PerpsEntityTag(0);
         const payload = buildLtp1PerpsTakePayload({ coin: 'BTC', assetIndex: 0, position: perps, entityTag });
-        expect(payload.takeTags).toEqual(await buildLtp1PerpsTags(0, 'BTC'));
+        expect(payload.takeTags).toEqual(buildLtp1PerpsTags(0, 'BTC'));
         expect(payload.takeAttributes).toEqual([
             {
                 key: LTP1_CONTEXT_ATTRIBUTE_KEY,
@@ -61,37 +61,37 @@ describe('compose payloads', () => {
         expect(JSON.parse(payload.takeAttributes![0].value)).toEqual(ltp1PerpsEnvelope({ coin: 'BTC', assetIndex: 0 }));
     });
 
-    test('perps payload without a position carries the context attribute only', async () => {
+    test('perps payload without a position carries the context attribute only', () => {
         const payload = buildLtp1PerpsTakePayload({
             coin: 'BTC',
             assetIndex: 0,
             position: null,
-            entityTag: await ltp1PerpsEntityTag(0),
+            entityTag: ltp1PerpsEntityTag(0),
         });
         expect(payload.takeAttributes).toHaveLength(1);
         expect(payload.takeAttributes![0].key).toBe(LTP1_CONTEXT_ATTRIBUTE_KEY);
     });
 
-    test('token payload with a pre-computed digest stays sync-shaped and complete', async () => {
-        const digestTag = await ltp1AssetDigestTag(pepeAsset.assetId);
-        const payload = await buildLtp1TokenTakePayload({ asset: pepeAsset, position: token, digestTag });
+    test('token payload with a pre-computed digest stays sync-shaped and complete', () => {
+        const digestTag = ltp1AssetDigestTag(pepeAsset.assetId);
+        const payload = buildLtp1TokenTakePayload({ asset: pepeAsset, position: token, digestTag });
         expect(payload.takeTags).toEqual(buildLtp1TokenTags(pepeAsset, digestTag));
         expect(payload.takeAttributes).toHaveLength(2);
         expect(payload.takeAttributes![0].key).toBe(LTP1_CONTEXT_ATTRIBUTE_KEY);
         expect(payload.takeAttributes![1]).toEqual(fireflyPositionAttribute(token));
     });
 
-    test('token payload computes the same digest when it is not supplied', async () => {
-        const digestTag = await ltp1AssetDigestTag(pepeAsset.assetId);
-        expect(await buildLtp1TokenTakePayload({ asset: pepeAsset })).toEqual(
-            await buildLtp1TokenTakePayload({ asset: pepeAsset, digestTag }),
+    test('token payload computes the same digest when it is not supplied', () => {
+        const digestTag = ltp1AssetDigestTag(pepeAsset.assetId);
+        expect(buildLtp1TokenTakePayload({ asset: pepeAsset })).toEqual(
+            buildLtp1TokenTakePayload({ asset: pepeAsset, digestTag }),
         );
     });
 
-    test('every produced tag stays within the ≤20 count / ≤50-byte limits', async () => {
-        const tokenPayload = await buildLtp1TokenTakePayload({ asset: pepeAsset });
+    test('every produced tag stays within the ≤20 count / ≤50-byte limits', () => {
+        const tokenPayload = buildLtp1TokenTakePayload({ asset: pepeAsset });
         for (const tags of [
-            buildLtp1PerpsTakePayload({ coin: 'HYPE', assetIndex: 3, entityTag: await ltp1PerpsEntityTag(3) }).takeTags,
+            buildLtp1PerpsTakePayload({ coin: 'HYPE', assetIndex: 3, entityTag: ltp1PerpsEntityTag(3) }).takeTags,
             tokenPayload.takeTags,
         ]) {
             expect(new Set(tags).size).toBe(tags.length);
