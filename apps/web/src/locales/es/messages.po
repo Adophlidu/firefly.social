@@ -5611,9 +5611,6 @@ msgstr "Ir al mercado en vivo"
 msgid "Failed to like prediction."
 msgstr "No se pudo poner Me gusta en la predicción."
 
-msgid "Failed to load games"
-msgstr "No se pudieron cargar los juegos"
-
 msgid "No financial crime involved."
 msgstr "No hay delitos financieros involucrados."
 

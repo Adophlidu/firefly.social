@@ -5579,9 +5579,6 @@ msgstr "前往实时市场"
 msgid "Failed to like prediction."
 msgstr "点赞失败。"
 
-msgid "Failed to load games"
-msgstr "比赛加载失败"
-
 msgid "No financial crime involved."
 msgstr "未识别到金融犯罪。"
 

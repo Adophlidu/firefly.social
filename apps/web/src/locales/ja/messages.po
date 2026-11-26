@@ -5579,9 +5579,6 @@ msgstr "ライブマーケットへ移動"
 msgid "Failed to like prediction."
 msgstr "予測へのいいねに失敗しました。"
 
-msgid "Failed to load games"
-msgstr "ゲームの読み込みに失敗しました"
-
 msgid "No financial crime involved."
 msgstr "金融犯罪は関与していません。"
 

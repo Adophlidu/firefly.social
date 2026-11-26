@@ -5579,9 +5579,6 @@ msgstr "라이브 마켓으로 이동"
 msgid "Failed to like prediction."
 msgstr "예측 좋아요에 실패했습니다."
 
-msgid "Failed to load games"
-msgstr "게임을 불러오지 못했습니다"
-
 msgid "No financial crime involved."
 msgstr "금융 범죄가 관련되어 있지 않습니다."
 

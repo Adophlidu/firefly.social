@@ -5610,9 +5610,6 @@ msgstr "Go to live market"
 msgid "Failed to like prediction."
 msgstr "Failed to like prediction."
 
-msgid "Failed to load games"
-msgstr "Failed to load games"
-
 msgid "No financial crime involved."
 msgstr "No financial crime involved."
 
