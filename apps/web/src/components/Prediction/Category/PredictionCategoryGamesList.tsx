@@ -2,25 +2,25 @@
 
 import '@dimensiondev/ui/FootballLoading.css';
 
+import { Source } from '@dimensiondev/enums';
 import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
-import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo, useState } from 'react';
 
+import { ListInPage } from '#/components/ListInPage.js';
 import { PredictionSportsCell } from '#/components/Prediction/Category/PredictionSportsCell.js';
 import { FIFA_SLUG } from '#/constants/bets.js';
-import { categoryHasGamesDisplayContent } from '#/helpers/prediction/category/categoryGamesPropsTabAvailability.js';
 import { ESPORTS_PRIMARY_SLUG, SPORTS_PRIMARY_SLUG } from '#/helpers/prediction/category/constants.js';
 import { formatPolymarketSportsEventForUI } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import {
     groupLiveSportsListForDisplay,
     groupSportsEventsForDisplay,
-    liveSportsListHasDisplayContent,
+    type LiveSportsListDisplay,
+    type SportsEventDisplaySection,
 } from '#/helpers/prediction/category/groupSportsEventsForDisplay.js';
 import { excludeEsportEvents } from '#/helpers/prediction/category/isEsportSportsEvent.js';
 import { isSportsLiveCategoryContext } from '#/helpers/prediction/category/isSportsLiveCategoryContext.js';
@@ -67,6 +67,117 @@ function enrichSportsListWithFifa(
         afterThreeDays: response.afterThreeDays ? enrichBucket(response.afterThreeDays) : undefined,
         closed: enrichBucket(response.closed),
     };
+}
+
+const fetchNextPage = () => Promise.resolve();
+
+type GamesListRow =
+    | { kind: 'heading'; id: string; title: string; level: 'time' | 'section' | 'sport' }
+    | { kind: 'event'; id: string; event: PolymarketSportsEvent }
+    | { kind: 'finished'; id: 'finished' };
+
+interface GamesListItemContext {
+    liveMarketPrices: Record<string, string>;
+    onToggleFinished: () => void;
+    showFinishedClosed: boolean;
+}
+
+function getGamesListItemContent(_index: number, row: GamesListRow, context: GamesListItemContext) {
+    if (row.kind === 'finished') {
+        return (
+            <div className="flex justify-center p-4">
+                <button
+                    type="button"
+                    className="mx-auto flex h-9 items-center justify-center gap-2 rounded-[20px] bg-bg px-6 py-2 text-sm font-semibold text-main"
+                    onClick={context.onToggleFinished}
+                >
+                    <Trans>View Finished</Trans>
+                    <ChevronDownIcon
+                        width={14}
+                        height={14}
+                        className={cn('shrink-0 transition-transform', context.showFinishedClosed ? 'rotate-180' : '')}
+                    />
+                </button>
+            </div>
+        );
+    }
+    if (row.kind === 'heading') {
+        if (row.level === 'sport') {
+            return <h3 className="px-4 pb-3 text-sm font-bold text-main">{row.title}</h3>;
+        }
+        return (
+            <h2 className={cn('px-4 pb-3 font-black text-main', row.level === 'time' ? 'text-2xl' : 'text-base')}>
+                {row.title}
+            </h2>
+        );
+    }
+    const model = formatPolymarketSportsEventForUI(row.event);
+    if (!model) return null;
+    return (
+        <div className="px-4 pb-3">
+            <PredictionSportsCell model={applySportsMarketPriceOverrides(model, context.liveMarketPrices)} />
+        </div>
+    );
+}
+
+function buildGamesListRows({
+    closedEvents,
+    isLiveCategory,
+    liveDisplay,
+    sections,
+    showFinishedClosed,
+}: {
+    closedEvents: PolymarketSportsEvent[];
+    isLiveCategory: boolean;
+    liveDisplay: LiveSportsListDisplay | null;
+    sections: SportsEventDisplaySection[];
+    showFinishedClosed: boolean;
+}): GamesListRow[] {
+    if (isLiveCategory && liveDisplay) {
+        return liveDisplay.timeSections
+            .filter((timeSection) => timeSection.sportSections.length > 0)
+            .flatMap((timeSection) => [
+                { kind: 'heading' as const, id: timeSection.id, title: timeSection.title, level: 'time' as const },
+                ...timeSection.sportSections.flatMap((sportSection) => {
+                    const sectionKey = `${timeSection.id}-${sportSection.id}`;
+                    return [
+                        {
+                            kind: 'heading' as const,
+                            id: sectionKey,
+                            title: sportSection.title,
+                            level: 'sport' as const,
+                        },
+                        ...sportSection.events.map(
+                            (event): GamesListRow => ({
+                                kind: 'event',
+                                id: `${sectionKey}-${event.id}`,
+                                event,
+                            }),
+                        ),
+                    ];
+                }),
+            ]);
+    }
+
+    const rows: GamesListRow[] = sections.flatMap((section) => [
+        { kind: 'heading', id: section.id, title: section.title, level: 'section' },
+        ...section.events.map(
+            (event): GamesListRow => ({
+                kind: 'event',
+                id: `${section.id}-${event.id}`,
+                event,
+            }),
+        ),
+    ]);
+    if (closedEvents.length === 0) return rows;
+
+    rows.push({ kind: 'finished', id: 'finished' });
+    if (showFinishedClosed) {
+        for (const event of closedEvents) {
+            rows.push({ kind: 'event', id: `closed-${event.id}`, event });
+        }
+    }
+    return rows;
 }
 
 export const PredictionCategoryGamesList = memo<Props>(function PredictionCategoryGamesList({ context }) {
@@ -120,10 +231,6 @@ export const PredictionCategoryGamesList = memo<Props>(function PredictionCatego
         return groupSportsEventsForDisplay(displayData);
     }, [displayData, isLiveCategory]);
 
-    const hasVisibleContent = isLiveCategory
-        ? liveSportsListHasDisplayContent(displayData, { esport: isEsportPrimary })
-        : categoryHasGamesDisplayContent(displayData);
-
     const liveEventsForPrices = useMemo(() => {
         if (isLiveCategory && liveDisplay) {
             return liveDisplay.timeSections.flatMap((timeSection) =>
@@ -135,84 +242,48 @@ export const PredictionCategoryGamesList = memo<Props>(function PredictionCatego
 
     const liveMarketPrices = useLiveSportsMarketPrices(liveEventsForPrices);
 
-    const renderSportsCell = (event: PolymarketSportsEvent) => {
-        const model = formatPolymarketSportsEventForUI(event);
-        if (!model) return null;
-        const displayModel = applySportsMarketPriceOverrides(model, liveMarketPrices);
-        return <PredictionSportsCell key={event.id} model={displayModel} />;
-    };
+    const rows = useMemo(() => {
+        if (isPending || isError) return [];
+        return buildGamesListRows({
+            closedEvents,
+            isLiveCategory,
+            liveDisplay,
+            sections,
+            showFinishedClosed,
+        });
+    }, [closedEvents, isError, isLiveCategory, isPending, liveDisplay, sections, showFinishedClosed]);
 
-    if (isPending) {
-        return <div className="flex justify-center py-12">{isFifa ? <FootballLoading /> : <Loading />}</div>;
-    }
-
-    if (isError) {
-        return <LoadErrorFallback message={<Trans>Failed to load games</Trans>} onRetry={() => void refetch()} />;
-    }
-
-    if (!hasVisibleContent) {
-        return (
-            <div>
-                <NoResultsFallback message={<Trans>No predictions found</Trans>} />
-            </div>
-        );
-    }
-
-    if (isLiveCategory && liveDisplay) {
-        return (
-            <div className="flex flex-col gap-3 px-4 pb-8">
-                {liveDisplay.timeSections
-                    .filter((timeSection) => timeSection.sportSections.length > 0)
-                    .map((timeSection) => (
-                        <section key={timeSection.id} className="flex flex-col gap-3">
-                            <h2 className="text-2xl font-black text-main">{timeSection.title}</h2>
-                            {timeSection.sportSections.map((sportSection) => {
-                                const sectionKey = `${timeSection.id}-${sportSection.id}`;
-
-                                return (
-                                    <div key={sectionKey} className="flex flex-col gap-3">
-                                        <h3 className="text-sm font-bold text-main">{sportSection.title}</h3>
-                                        <div className="flex flex-col gap-3">
-                                            {sportSection.events.map((event) => renderSportsCell(event))}
-                                        </div>
-                                    </div>
-                                );
-                            })}
-                        </section>
-                    ))}
-            </div>
-        );
-    }
+    const listKey = `prediction-category-games:${context.primaryItem.slug}:${context.activeItem.slug}:${locale}`;
 
     return (
-        <div className="flex flex-col gap-3 px-4 pb-8">
-            {sections.map((section) => (
-                <section key={section.id} className="flex flex-col gap-3">
-                    <h2 className="text-base font-black text-main">{section.title}</h2>
-                    <div className="flex flex-col gap-3">{section.events.map((event) => renderSportsCell(event))}</div>
-                </section>
-            ))}
-            {closedEvents.length > 0 ? (
-                <div className="flex flex-col items-center gap-3 py-4">
-                    <button
-                        type="button"
-                        className="mx-auto flex h-9 items-center justify-center gap-2 rounded-[20px] bg-bg px-6 py-2 text-sm font-semibold text-main"
-                        onClick={() => setShowFinishedClosed((prev) => !prev)}
-                    >
-                        <Trans>View Finished</Trans>
-                        <ChevronDownIcon
-                            width={14}
-                            height={14}
-                            className={cn('shrink-0 transition-transform', showFinishedClosed ? 'rotate-180' : '')}
-                        />
-                    </button>
-                    {showFinishedClosed ? (
-                        <div className="flex w-full flex-col gap-3">
-                            {closedEvents.map((event) => renderSportsCell(event))}
-                        </div>
-                    ) : null}
-                </div>
-            ) : null}
-        </div>
+        <ListInPage
+            source={Source.Prediction}
+            className="pb-8"
+            queryResult={{
+                data: rows,
+                fetchNextPage,
+                hasNextPage: false,
+                isError,
+                isFetching: isPending,
+                isFetchingNextPage: false,
+                refetch,
+            }}
+            loadingFallback={
+                <div className="flex justify-center py-12">{isFifa ? <FootballLoading /> : <Loading />}</div>
+            }
+            NoResultsFallbackProps={{
+                message: <Trans>No predictions found</Trans>,
+            }}
+            VirtualListProps={{
+                listKey,
+                computeItemKey: (_index, row) => row.id,
+                context: {
+                    liveMarketPrices,
+                    showFinishedClosed,
+                    onToggleFinished: () => setShowFinishedClosed((previous) => !previous),
+                },
+                itemContent: getGamesListItemContent,
+            }}
+        />
     );
 });
