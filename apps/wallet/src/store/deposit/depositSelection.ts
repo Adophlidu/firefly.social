@@ -18,8 +18,8 @@ const atomsByKey = new Map<string, PrimitiveAtom<RememberedDepositSelection | nu
 
 /**
  * Remembered deposit selection per account (`firefly-deposit-selection:<account>`):
- * tokens remembers its network, predictions/perps remember token + network, so the
- * second entry can skip straight to the QR page.
+ * tokens remembers its network, the whitelist accounts (predictions/perps)
+ * remember token + network, so the second entry can skip straight to the QR page.
  */
 export function depositSelectionAtom(account: PortfolioAccount) {
     const key = `firefly-deposit-selection:${account}`;

@@ -2,13 +2,13 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { DepositTokenList } from '#/components/Deposit/DepositTokenList.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { PERPS_DEPOSIT_TRANSFER_SEARCH } from '#/helpers/deposit/depositEntry.js';
+import { filterWhitelistDepositChains, type WhitelistDepositAccount } from '#/helpers/deposit/depositAccounts.js';
 import { depositSearchSchema } from '#/helpers/deposit/depositSearch.js';
 import { aggregateDepositTokens } from '#/helpers/deposit/depositSupportedTokens.js';
 import { getPolymarketDepositAllSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketDepositAllSupportedTokensQueryOptions.js';
@@ -18,25 +18,27 @@ export const Route = createFileRoute('/deposit/token')({
     component: DepositTokenPage,
 });
 
-/** "Select Token" of the Predictions deposit flow (Figma 2290:5367). */
+/**
+ * "Select Token" of the shared whitelist deposit flow (Figma 2290:5367):
+ * predictions and perps both draw from the same deposit whitelist, each
+ * narrowed to the chain families its deposit address covers (FW-8386). A
+ * single-network token skips straight to the QR — there is nothing to pick.
+ */
 function DepositTokenPage() {
     const search = Route.useSearch();
     const navigate = useNavigate();
-    // The picker itself is predictions-only; a perps deep link bounces to the Transfer (FW-8271).
-    const isPerps = search.account === 'perps';
+    // Only whitelist accounts route here; a bare or tokens deep link runs the
+    // predictions list this picker was built for.
+    const account: WhitelistDepositAccount = search.account === 'perps' ? search.account : 'predictions';
     // Deposits draw from the deposit whitelist (`supported_tokens/all`), not the
     // withdraw one — the two sets are maintained independently per direction.
     const { data: depositChains, isLoading } = useQuery(getPolymarketDepositAllSupportedTokensQueryOptions());
+    // Filter before aggregating so tokens whose every chain was dropped vanish.
     const whitelist = useMemo(
-        () => (depositChains ? aggregateDepositTokens(depositChains) : undefined),
-        [depositChains],
+        () =>
+            depositChains ? aggregateDepositTokens(filterWhitelistDepositChains(account, depositChains)) : undefined,
+        [account, depositChains],
     );
-
-    useEffect(() => {
-        if (isPerps) navigate({ to: '/transfer', search: PERPS_DEPOSIT_TRANSFER_SEARCH, replace: true });
-    }, [isPerps, navigate]);
-
-    if (isPerps) return <LoadingPanel />;
 
     return (
         <>
@@ -50,10 +52,14 @@ function DepositTokenPage() {
                     <DepositTokenList
                         tokens={whitelist}
                         onSelect={(token) =>
-                            navigate({
-                                to: '/deposit/network',
-                                search: { account: 'predictions', token: token.token_address },
-                            })
+                            navigate(
+                                token.chain_ids.length === 1
+                                    ? {
+                                          to: '/deposit/qr',
+                                          search: { account, chain: token.chain_ids[0], token: token.token_address },
+                                      }
+                                    : { to: '/deposit/network', search: { account, token: token.token_address } },
+                            )
                         }
                     />
                 ) : (

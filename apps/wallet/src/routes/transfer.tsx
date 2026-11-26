@@ -119,19 +119,18 @@ function TransferPage() {
                 its state); a Transfer opened directly falls back to home. */}
             <NavigationBar onBack={() => (canGoBack ? router.history.back() : navigate({ to: '/', replace: true }))}>
                 <Trans>Transfer</Trans>
-                {/* Perps cannot receive external deposits — its deposit entry is this Transfer itself
-                    (FW-8271), so the deposit shortcut would round-trip back here (FW-8280). */}
-                {flow.to !== 'perps' && (
-                    <NavigationBarRight>
-                        <IconButton
-                            icon={QrcodeIcon}
-                            label={t`Deposit`}
-                            size="lg"
-                            className="text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated active:bg-ui-v2-surface-elevated"
-                            onClick={() => navigate({ to: '/deposit', search: { account: flow.to ?? 'tokens' } })}
-                        />
-                    </NavigationBarRight>
-                )}
+                {/* Every destination account has a QR deposit flow of its own (the
+                    whitelist one for predictions/perps, FW-8386), so the shortcut
+                    no longer round-trips back here (reverses FW-8280). */}
+                <NavigationBarRight>
+                    <IconButton
+                        icon={QrcodeIcon}
+                        label={t`Deposit`}
+                        size="lg"
+                        className="text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated active:bg-ui-v2-surface-elevated"
+                        onClick={() => navigate({ to: '/deposit', search: { account: flow.to ?? 'tokens' } })}
+                    />
+                </NavigationBarRight>
             </NavigationBar>
 
             <div className="flex w-full flex-1 flex-col justify-between gap-4 px-4 pb-4 pt-2">

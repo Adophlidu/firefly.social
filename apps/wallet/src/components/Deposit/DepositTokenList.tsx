@@ -23,10 +23,11 @@ function TokenLogo({ icon, symbol }: { icon: string; symbol: string }) {
 }
 
 /**
- * "Select Token" list of the Predictions/Perps deposit flow (Figma 2290:5367):
- * a pill search field over flat, uncarded rows. A token whitelisted on several
- * networks carries a Multichain tag; a single-network one carries its chain
- * badge on the logo. Reads the ui-v2 tokens — mount inside a `.ui-v2` scope.
+ * "Select Token" list of the whitelist deposit flow (predictions/perps,
+ * Figma 2290:5367): a pill search field over flat, uncarded rows. A token
+ * whitelisted on several networks carries a Multichain tag; a single-network
+ * one carries its chain badge on the logo. Reads the ui-v2 tokens — mount
+ * inside a `.ui-v2` scope.
  */
 export const DepositTokenList = memo(function DepositTokenList({
     tokens,

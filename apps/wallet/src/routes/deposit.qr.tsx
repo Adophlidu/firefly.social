@@ -18,11 +18,16 @@ import {
 import { type DepositQrChain, DepositQrPanel } from '#/components/Deposit/DepositQrPanel.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { PERPS_DEPOSIT_TRANSFER_SEARCH } from '#/helpers/deposit/depositEntry.js';
+import {
+    filterWhitelistDepositChains,
+    getWhitelistDepositPolicy,
+    isWhitelistDepositAccount,
+    type WhitelistDepositAccount,
+} from '#/helpers/deposit/depositAccounts.js';
 import { depositSearchSchema } from '#/helpers/deposit/depositSearch.js';
 import { findDepositChainToken, resolveDepositTokenSymbol } from '#/helpers/deposit/depositSupportedTokens.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
-import type { DepositAllSupportedTokensChain, PolymarketDepositAddresses } from '#/providers/types/Firefly.js';
+import type { DepositAllSupportedTokensChain } from '#/providers/types/Firefly.js';
 import { getPolymarketDepositAddressQueryOptions } from '#/queries/firefly/getPolymarketDepositAddressQueryOptions.js';
 import { getPolymarketDepositAllSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketDepositAllSupportedTokensQueryOptions.js';
 import { depositSelectionAtom } from '#/store/deposit/depositSelection.js';
@@ -41,12 +46,15 @@ const TOKENS_QR_CHAINS: DepositQrChain[] = [
     { chainId: solana.id, chainName: 'Solana' },
 ];
 
+/** The chain family an address resolution is asked about. */
+type DepositChainType = DepositAllSupportedTokensChain['chain_type'];
+
 /**
  * The deposit QR (Figma 2930:3010 / 2290:4433). Tokens shows the embedded
- * wallet's own address on the picked network; Predictions shows its bridge
- * deposit address with a token dropdown and minimum; Perps has no external
- * address yet (backend FW-8185 gap 4) and never reaches this page — its flow
- * collapses into the Transfer (FW-8271).
+ * wallet's own address on the picked network; a whitelist account
+ * (predictions/perps, FW-8386) shows the address its funds land on —
+ * predictions its bridge deposit address, perps the Privy embedded wallet
+ * (evmAddress, or solanaAddress on Solana).
  */
 function DepositQrPage() {
     const search = Route.useSearch();
@@ -54,10 +62,12 @@ function DepositQrPage() {
     const account = search.account ?? 'tokens';
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();
 
+    const isWhitelist = isWhitelistDepositAccount(account);
     const { data: depositChains } = useQuery({
         ...getPolymarketDepositAllSupportedTokensQueryOptions(),
-        enabled: account === 'predictions',
+        enabled: isWhitelist,
     });
+    // Only predictions has bridge deposit addresses; perps resolves its own.
     const {
         data: depositAddresses,
         isError: isDepositAddressError,
@@ -77,21 +87,12 @@ function DepositQrPage() {
         });
     }, [account, search.chain, search.token]);
 
-    // A deep link straight to the perps QR lands on the Transfer the flow ends in (FW-8271).
-    useEffect(() => {
-        if (account === 'perps') {
-            navigate({ to: '/transfer', search: PERPS_DEPOSIT_TRANSFER_SEARCH, replace: true });
-        }
-    }, [account, navigate]);
-
     // The QR page's close exits the whole deposit flow (back only returns one step).
     const exitDeposit = () => navigate({ to: '/', replace: true });
 
-    if (account === 'perps') return <LoadingPanel />;
-
     if (account === 'tokens') {
         const chainId = search.chain ?? TOKENS_QR_CHAINS[0].chainId;
-        const address = isSolanaChain(chainId) ? (solanaAddress ?? null) : (evmAddress ?? null);
+        const address = isSolanaChain(chainId) ? solanaAddress : evmAddress;
         return (
             <>
                 <NavigationBar onClose={exitDeposit}>
@@ -116,46 +117,66 @@ function DepositQrPage() {
         );
     }
 
+    // Where the picked chain's deposits land, per account (FW-8386): predictions
+    // = its bridge deposit address; perps = the Privy embedded wallet.
+    const resolveAddress: (chainType: DepositChainType) => string | null =
+        account === 'perps'
+            ? (chainType) => (chainType === 'svm' ? solanaAddress : evmAddress)
+            : (chainType) => depositAddresses?.[chainType] ?? null;
+
     return (
-        <PredictionsQr
-            account="predictions"
+        <WhitelistQr
+            account={account}
             search={search}
             depositChains={depositChains}
-            depositAddresses={depositAddresses}
-            isDepositAddressError={isDepositAddressError}
-            onRetryDepositAddress={() => refetchDepositAddress()}
+            resolveAddress={resolveAddress}
+            isAddressError={isDepositAddressError}
+            onRetryAddress={() => refetchDepositAddress()}
         />
     );
 }
 
-function PredictionsQr({
+function WhitelistQr({
     account,
     search,
     depositChains,
-    depositAddresses,
-    isDepositAddressError,
-    onRetryDepositAddress,
+    resolveAddress,
+    isAddressError,
+    onRetryAddress,
 }: {
-    account: 'predictions';
+    account: WhitelistDepositAccount;
     search: { chain?: number; token?: string };
     depositChains?: DepositAllSupportedTokensChain[];
-    depositAddresses?: PolymarketDepositAddresses;
-    isDepositAddressError: boolean;
-    onRetryDepositAddress: () => void;
+    resolveAddress: (chainType: DepositChainType) => string | null;
+    isAddressError: boolean;
+    onRetryAddress: () => void;
 }) {
     const navigate = useNavigate();
+    const policy = getWhitelistDepositPolicy(account);
 
-    const chains: DepositQrChain[] = (depositChains ?? []).map((chain) => ({
+    // The dropdown only offers chains this account's address covers — switching
+    // to, say, Tron on perps would send the funds nowhere.
+    const whitelistChains = filterWhitelistDepositChains(account, depositChains ?? []);
+    const chains: DepositQrChain[] = whitelistChains.map((chain) => ({
         chainId: chain.chain_id,
         chainName: chain.chain_name ?? '',
         icon: chain.chain_type === 'tron' ? TRON_CHAIN_INFO?.icon : undefined,
     }));
-    const selectedChain = depositChains?.find((chain) => chain.chain_id === search.chain) ?? null;
-    const address = selectedChain ? (depositAddresses?.[selectedChain.chain_type] ?? null) : null;
+    const selectedChain = whitelistChains.find((chain) => chain.chain_id === search.chain) ?? null;
+    // A pick whose chain this account cannot receive on (a remembered pick from
+    // another whitelist state, or an entry that vanished server-side) would
+    // never resolve an address — restart the flow instead of spinning forever.
+    const chainIsMissing = depositChains !== undefined && !selectedChain;
+    useEffect(() => {
+        if (chainIsMissing) navigate({ to: '/deposit/token', search: { account }, replace: true });
+    }, [account, chainIsMissing, navigate]);
+    if (chainIsMissing) return <LoadingPanel />;
+
+    const address = selectedChain ? resolveAddress(selectedChain.chain_type) : null;
     // The `token` search param may carry another chain's variant of the token
     // (Select Token passes a representative address), so match it by symbol.
     const pickedSymbol = search.token
-        ? (resolveDepositTokenSymbol(depositChains ?? [], search.token) ?? search.token)
+        ? (resolveDepositTokenSymbol(whitelistChains, search.token) ?? search.token)
         : undefined;
     const tokens = (selectedChain?.tokens ?? []).map((token) => ({
         address: token.token_address,
@@ -171,10 +192,10 @@ function PredictionsQr({
                 <Trans>Deposit via Crypto</Trans>
             </NavigationBar>
             <div className="no-scrollbar flex w-full flex-1 flex-col gap-4 overflow-y-auto p-4">
-                {isDepositAddressError ? (
+                {isAddressError ? (
                     // Without an address the QR is pointless; offer a retry instead of the
                     // eternal spinners (FW-8270).
-                    <DepositAddressError onRetry={onRetryDepositAddress} />
+                    <DepositAddressError onRetry={onRetryAddress} />
                 ) : (
                     <DepositQrPanel
                         chains={chains}
@@ -200,10 +221,10 @@ function PredictionsQr({
                     />
                 )}
                 <div className="flex w-full flex-col px-2">
-                    {isDepositAddressError ? null : <DepositAddressBlock address={address} />}
-                    <DepositAccountRow account="predictions" />
+                    {isAddressError ? null : <DepositAddressBlock address={address} />}
+                    <DepositAccountRow account={account} />
                     {selectedToken ? <TokenContractRow address={selectedToken.token_address} /> : null}
-                    <DepositMinRow usd={selectedChain?.min_checkout_usd ?? 3} />
+                    <DepositMinRow usd={policy.minUsd(selectedChain)} />
                     <DepositWarningBanner />
                 </div>
             </div>
