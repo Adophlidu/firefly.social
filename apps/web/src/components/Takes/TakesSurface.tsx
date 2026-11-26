@@ -3,18 +3,17 @@
 import { ScrollListKey } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode, useCallback, useMemo } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 
 import { TakesList, type TakesListSurface } from '#/components/Takes/TakesList.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import type { Ltp1TagsFilter } from '#/helpers/ltp1/queries.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import type { TakeListItem, TakeTarget } from '#/helpers/takes/take.js';
+import type { TakeBadgeFamily } from '#/helpers/takes/takeBadges.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import type { Post } from '#/providers/types/SocialMedia.js';
 import type { TakesFilterSurface } from '#/store/useTakesFilterStore.js';
-import type { SportTeam } from '#/types/prediction.js';
 
 export interface TakesSurfaceProps {
     /** Lens tag filter for the surface (`helpers/ltp1/queries.ts`). */
@@ -28,18 +27,17 @@ export interface TakesSurfaceProps {
     /** Opens the surface's comment compose (always publishes via the Firefly Lens account). */
     openCompose: () => void;
     /**
-     * Position pill for each plain (non-Take) comment cell and its replies.
-     * Takes and their replies render the live `TakeAuthorBadge` instead.
+     * The surface's badge family: each plain (non-Take) comment cell and its
+     * replies show the post's snapshot of it. Takes and their replies render
+     * the live `TakeAuthorBadge` instead.
      */
-    renderBadge: (post: Post) => ReactNode;
+    badgeFamily: TakeBadgeFamily;
     /** The page's own market / token: Takes about it render without their card. */
     target?: TakeTarget;
     /** Drops matched posts the page does not list (see `useFilteredTakes`). */
     acceptItem?: (item: TakeListItem) => boolean;
     /** Reply-compose payload carrying the replier's own position (surface-specific). */
-    replyComposeOptions: () => CommentComposeOptions;
-    /** Optional sport teams [home (index 0), away (index 1)] forwarded to badges (Polymarket only). */
-    teams?: [SportTeam?, SportTeam?];
+    replyComposeOptions: CommentComposeOptions;
     /** The page whose tab-row funnel filters this list (`TakesFilterButton`). */
     filterSurface?: TakesFilterSurface;
 }
@@ -48,17 +46,16 @@ export interface TakesSurfaceProps {
  * The Takes tab body shared by every Takes surface: a "Share your take"
  * entry above the surface flavour of `TakesList` (Take cells, plain cells for
  * legacy comments, one level of collapsed replies, the tab filter). Polymarket
- * events, perps and token pages each wrap it with their own tag filter, badge,
- * and compose payload; publishing always goes through
+ * events, perps and token pages each wrap it with their own tag filter, badge
+ * family and compose payload; publishing always goes through
  * the internal Firefly Lens account (see `openTakeCompose` / `crossPost`).
  */
 export const TakesSurface = memo(function TakesSurface({
     queryFilter,
     queryScopeKey,
     openCompose,
-    renderBadge,
+    badgeFamily,
     replyComposeOptions,
-    teams,
     target,
     acceptItem,
     filterSurface,
@@ -75,9 +72,11 @@ export const TakesSurface = memo(function TakesSurface({
 
     const query = useMemo(() => ({ kind: 'surface', tags: queryFilter }) as const, [queryFilter]);
     const surface = useMemo<TakesListSurface>(
-        () => ({ surface: filterSurface, scopeKey: queryScopeKey, target, acceptItem, renderBadge, teams }),
-        [filterSurface, queryScopeKey, target, acceptItem, renderBadge, teams],
+        () => ({ surface: filterSurface, scopeKey: queryScopeKey, target, acceptItem, badgeFamily }),
+        [filterSurface, queryScopeKey, target, acceptItem, badgeFamily],
     );
+    const queryKey = useMemo(() => takeQueryKeys.surface(queryScopeKey), [queryScopeKey]);
+    const emptyMessage = useMemo(() => <Trans>Be the first to share your take!</Trans>, []);
 
     return (
         <div className="px-4 pt-4">
@@ -89,11 +88,11 @@ export const TakesSurface = memo(function TakesSurface({
             </ClickableButton>
 
             <TakesList
-                queryKey={takeQueryKeys.surface(queryScopeKey)}
+                queryKey={queryKey}
                 query={query}
                 listKey={`${ScrollListKey.Takes}:surface:${queryScopeKey}`}
-                emptyMessage={<Trans>Be the first to share your take!</Trans>}
-                replyComposeOptions={replyComposeOptions()}
+                emptyMessage={emptyMessage}
+                replyComposeOptions={replyComposeOptions}
                 surface={surface}
             />
         </div>

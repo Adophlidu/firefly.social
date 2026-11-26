@@ -1,13 +1,14 @@
 import type { TokenAsset } from '@dimensiondev/types/firefly';
 import { describe, expect, test } from 'vitest';
 
+import { buildLpt1PositionAttributes, buildLpt1ReplyTags } from '#/helpers/lpt1.js';
 import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import {
     formatTakeBadgeUsd,
-    hasTakeBadgeSnapshot,
     matchTakePerpsPosition,
     matchTakeTokenHolding,
     pickTakeAuthorWallets,
+    readTakeBadgeSnapshot,
     resolveHyperliquidDex,
     resolveTakeBadgeSource,
     resolveTakeBadgeTarget,
@@ -235,28 +236,79 @@ describe('resolveTakeBadgeSource', () => {
     });
 });
 
-describe('hasTakeBadgeSnapshot', () => {
+describe('readTakeBadgeSnapshot', () => {
+    function post(attributes: Array<{ key: string; value: string }>, tags: string[] = []) {
+        return { metadata: { tags, attributes } } as unknown as Pick<Post, 'metadata'>;
+    }
+    function fireflyPosition(value: object) {
+        return { key: 'firefly.position', value: JSON.stringify(value) };
+    }
+    const PERPS = { schema: 1, kind: 'perps', coin: 'BTC', leverage: 10, side: 'long', usdValue: 7000 };
+    const TOKEN = { schema: 1, kind: 'token', symbol: 'usdc', amount: 8000, usdValue: 7996 };
+    const POLYMARKET = { conditionId: '0xabc', outcome: 'Over', outcomeIndex: 0, shares: 2, price: 0.2 };
+
     test('reads the firefly.position snapshot per family', () => {
-        const post = {
-            metadata: {
-                tags: [],
-                attributes: [
-                    {
-                        key: 'firefly.position',
-                        value: JSON.stringify({
-                            schema: 1,
-                            kind: 'perps',
-                            coin: 'BTC',
-                            leverage: 10,
-                            side: 'long',
-                            usdValue: 7000,
-                        }),
-                    },
-                ],
-            },
-        } as unknown as Pick<Post, 'metadata'>;
-        expect(hasTakeBadgeSnapshot(post, 'perps')).toBe(true);
-        expect(hasTakeBadgeSnapshot(post, 'token')).toBe(false);
-        expect(hasTakeBadgeSnapshot(post, 'polymarket')).toBe(false);
+        // No `type` on the attributes: the Lens API returns them without one.
+        const perps = post([fireflyPosition(PERPS)]);
+        expect(readTakeBadgeSnapshot(perps, 'perps')).toEqual({
+            family: 'perps',
+            position: { side: 'long', leverage: 10, value: 7000 },
+        });
+        expect(readTakeBadgeSnapshot(perps, 'token')).toBeNull();
+        expect(readTakeBadgeSnapshot(perps, 'polymarket')).toBeNull();
+
+        const token = post([fireflyPosition(TOKEN)]);
+        expect(readTakeBadgeSnapshot(token, 'token')).toEqual({
+            family: 'token',
+            holding: { amount: '8000', symbol: 'usdc', usdValue: 7996 },
+        });
+        expect(readTakeBadgeSnapshot(token, 'perps')).toBeNull();
+    });
+
+    test('a token amount is a plain decimal string, never exponent notation', () => {
+        const snapshot = readTakeBadgeSnapshot(
+            post([fireflyPosition({ ...TOKEN, amount: 1e-7, usdValue: 0.5 })]),
+            'token',
+        );
+        expect(snapshot).toEqual({ family: 'token', holding: { amount: '0.0000001', symbol: 'usdc', usdValue: 0.5 } });
+    });
+
+    test('a dust or zero token holding is no snapshot', () => {
+        expect(readTakeBadgeSnapshot(post([fireflyPosition({ ...TOKEN, usdValue: 0.001 })]), 'token')).toBeNull();
+        expect(
+            readTakeBadgeSnapshot(post([fireflyPosition({ ...TOKEN, amount: 0, usdValue: 0 })]), 'token'),
+        ).toBeNull();
+        // The threshold itself is visible.
+        expect(readTakeBadgeSnapshot(post([fireflyPosition({ ...TOKEN, usdValue: 0.01 })]), 'token')).not.toBeNull();
+    });
+
+    test('a malformed or kind-less firefly.position is no snapshot', () => {
+        const { kind: _kind, ...withoutKind } = PERPS;
+        expect(readTakeBadgeSnapshot(post([fireflyPosition(withoutKind)]), 'perps')).toBeNull();
+        expect(readTakeBadgeSnapshot(post([{ key: 'firefly.position', value: '{not json' }]), 'perps')).toBeNull();
+        expect(readTakeBadgeSnapshot(post([]), 'perps')).toBeNull();
+    });
+
+    test('reads a legacy Polymarket position from attributes or tags', () => {
+        const tags = buildLpt1ReplyTags(POLYMARKET);
+        expect(readTakeBadgeSnapshot(post(buildLpt1PositionAttributes(POLYMARKET), tags), 'polymarket')).toEqual({
+            family: 'polymarket',
+            position: expect.objectContaining({ conditionId: '0xabc', outcome: 'Over', outcomeIndex: 0 }),
+        });
+        // Tag-encoded positions carry the index, shares and price only.
+        expect(readTakeBadgeSnapshot(post([], tags), 'polymarket')).toEqual({
+            family: 'polymarket',
+            position: expect.objectContaining({ outcomeIndex: 0, shares: 2, price: 0.2 }),
+        });
+        expect(readTakeBadgeSnapshot(post(buildLpt1PositionAttributes(POLYMARKET), tags), 'perps')).toBeNull();
+    });
+
+    test('a Polymarket post without the position signal is no snapshot', () => {
+        const attributes = buildLpt1PositionAttributes(POLYMARKET);
+        expect(readTakeBadgeSnapshot(post(attributes, ['lpt1', 'lpt1/app/firefly']), 'polymarket')).toBeNull();
+        expect(readTakeBadgeSnapshot(post(attributes), 'polymarket')).toBeNull();
+        // The signal without any position data is no snapshot either.
+        const signal = ['lpt1', 'lpt1/topic/polymarket', 'lpt1/topic/polymarket/position'];
+        expect(readTakeBadgeSnapshot(post([], signal), 'polymarket')).toBeNull();
     });
 });

@@ -3,9 +3,8 @@
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, test } from 'vitest';
 
-import { PerpsPositionBadge } from '#/components/Posts/PerpsPositionBadge.js';
-import { PositionBadge } from '#/components/Posts/PositionBadge.js';
-import { TokenPositionBadge } from '#/components/Posts/TokenPositionBadge.js';
+import type { TakePolymarketBadgeEvent } from '#/components/Takes/TakePolymarketSnapshotPill.js';
+import { TakeSnapshotBadge } from '#/components/Takes/TakeSnapshotBadge.js';
 import { buildLpt1PositionAttributes, buildLpt1ReplyTags } from '#/helpers/lpt1.js';
 import { fireflyPositionAttribute, type Ltp1FireflyPosition } from '#/helpers/takes/fireflyPosition.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -24,7 +23,8 @@ afterEach(cleanup);
 describe('snapshot badges use the live badge format', () => {
     test('a perps snapshot is one `{leverage}x Long|Short - $value` pill', () => {
         const long = render(
-            <PerpsPositionBadge
+            <TakeSnapshotBadge
+                family="perps"
                 post={postWith({ schema: 1, kind: 'perps', coin: 'BTC', leverage: 10, side: 'long', usdValue: 5000.4 })}
             />,
         );
@@ -32,7 +32,8 @@ describe('snapshot badges use the live badge format', () => {
         cleanup();
 
         const short = render(
-            <PerpsPositionBadge
+            <TakeSnapshotBadge
+                family="perps"
                 post={postWith({ schema: 1, kind: 'perps', coin: 'ETH', leverage: 3, side: 'short', usdValue: 0.456 })}
             />,
         );
@@ -41,7 +42,8 @@ describe('snapshot badges use the live badge format', () => {
 
     test('a token snapshot worth $1+ is one `$value` pill', () => {
         const { container } = render(
-            <TokenPositionBadge
+            <TakeSnapshotBadge
+                family="token"
                 post={postWith({ schema: 1, kind: 'token', symbol: 'usdc', amount: 8000, usdValue: 8000 })}
             />,
         );
@@ -50,7 +52,8 @@ describe('snapshot badges use the live badge format', () => {
 
     test('a token snapshot under $1 is one rounded `{amount} {SYMBOL}` pill', () => {
         const { container } = render(
-            <TokenPositionBadge
+            <TakeSnapshotBadge
+                family="token"
                 post={postWith({
                     schema: 1,
                     kind: 'token',
@@ -66,7 +69,8 @@ describe('snapshot badges use the live badge format', () => {
 
     test('a dust token snapshot renders nothing', () => {
         const { container } = render(
-            <TokenPositionBadge
+            <TakeSnapshotBadge
+                family="token"
                 post={postWith({ schema: 1, kind: 'token', symbol: 'X', amount: 1, usdValue: 0.001 })}
             />,
         );
@@ -81,8 +85,32 @@ describe('snapshot badges use the live badge format', () => {
                 attributes: buildLpt1PositionAttributes(position),
             },
         } as unknown as Post;
-        const { container } = render(<PositionBadge post={post} />);
+        const { container } = render(<TakeSnapshotBadge post={post} family="polymarket" />);
         expect(container.textContent).toBe('Over - $0.40');
         expect(container.querySelector<HTMLElement>('[style]')?.style.color).toBe('rgb(61, 194, 51)');
+    });
+
+    test('a snapshot of another family renders nothing', () => {
+        const post = postWith({ schema: 1, kind: 'perps', coin: 'BTC', leverage: 10, side: 'long', usdValue: 5000 });
+        for (const family of ['token', 'polymarket'] as const) {
+            const { container } = render(<TakeSnapshotBadge post={post} family={family} />);
+            expect(container.textContent, family).toBe('');
+            cleanup();
+        }
+    });
+
+    test('a Polymarket snapshot names its market from the event it is given', () => {
+        const position = { conditionId: '0xabc', outcome: 'Yes', outcomeIndex: 0, shares: 10, price: 0.5 };
+        const post = {
+            metadata: {
+                tags: buildLpt1ReplyTags(position),
+                attributes: buildLpt1PositionAttributes(position),
+            },
+        } as unknown as Post;
+        const event = {
+            markets: [{ id: '1', conditionId: '0xabc', title: 'Will it rain?', outcomes: [{ label: 'Yes' }] }],
+        } as unknown as TakePolymarketBadgeEvent;
+        const { container } = render(<TakeSnapshotBadge post={post} family="polymarket" event={event} />);
+        expect(pills(container.firstElementChild as HTMLElement)).toEqual(['Will it rain?', 'Yes - $5']);
     });
 });

@@ -16,7 +16,7 @@ import { resolveOutcomeTeam } from '#/helpers/prediction/sportScoreUtils.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { formatTakeBadgeUsd, type TakePolymarketPosition } from '#/helpers/takes/takeBadges.js';
 
-/** Same fallback shades as the snapshot `PositionBadge`: first outcome green, second magenta. */
+/** Same fallback shades as the snapshot `TakePolymarketSnapshotPill`: first outcome green, second magenta. */
 const FIRST_OUTCOME_COLOR = '#3dc233';
 const SECOND_OUTCOME_COLOR = '#d23d7b';
 

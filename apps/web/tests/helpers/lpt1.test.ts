@@ -286,7 +286,7 @@ describe('buildOrbComposePayload (root comment + reply composition)', () => {
         expect(payload.takeTags).toContain('lpt1/item/shares/2.8169');
         expect(payload.takeTags).toContain('lpt1/item/price/35.49');
         expect(payload.takeTags).toContain('lpt1/item/outcome/0');
-        // attributes carry the namespaced lpt1_* keys (web's PositionBadge reads these first).
+        // attributes carry the namespaced lpt1_* keys (web's readTakeBadgeSnapshot reads these first).
         const keys = payload.takeAttributes?.map((a) => a.key) ?? [];
         expect(keys).toEqual(
             expect.arrayContaining([
@@ -341,7 +341,7 @@ describe('buildOrbComposePayload (root comment + reply composition)', () => {
         expect(payload.takeTags).toContain(LPT1_SOURCE_POLYMARKET_POSITION);
         expect(payload.takeTags).toContain('lpt1/item/shares/2.8169');
         expect(payload.takeTags).toContain('lpt1/item/outcome/0');
-        // attributes still carry the full position (web's PositionBadge reads these first)
+        // attributes still carry the full position (web's readTakeBadgeSnapshot reads these first)
         expect(payload.takeAttributes?.map((a) => a.key)).toEqual(
             expect.arrayContaining(['lpt1_conditionId', 'lpt1_outcome', 'lpt1_shares', 'lpt1_price']),
         );
@@ -409,7 +409,7 @@ describe('buildLpt1ReplyTags (position-only reply tag set)', () => {
     });
 
     test('is discoverable as having a position via parseLpt1Tags (pill gate)', () => {
-        // PositionBadge renders only when parseLpt1Tags().hasPosition is true.
+        // The Polymarket snapshot (readTakeBadgeSnapshot) exists only when parseLpt1Tags().hasPosition is true.
         expect(parseLpt1Tags(buildLpt1ReplyTags(position)).hasPosition).toBe(true);
     });
 });

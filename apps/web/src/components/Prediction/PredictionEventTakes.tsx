@@ -6,7 +6,6 @@ import { t } from '@lingui/core/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { memo, useContext, useMemo } from 'react';
 
-import { PositionBadge } from '#/components/Posts/PositionBadge.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { TakesSurface } from '#/components/Takes/TakesSurface.js';
@@ -19,12 +18,9 @@ import {
     type Ltp1PolymarketEventInput,
 } from '#/helpers/ltp1/producers/polymarket.js';
 import { ltp1PolymarketEventQueryFilter } from '#/helpers/ltp1/queries.js';
-import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
 import { canonicalBetsEventBySlugQueryOptions } from '#/hooks/prediction/useBetsEventBySlug.js';
 import { usePredictionReplyPosition } from '#/hooks/prediction/usePredictionReplyPosition.js';
 import { useLocale } from '#/hooks/useLocale.js';
-import type { Post } from '#/providers/types/SocialMedia.js';
-import type { SportTeam } from '#/types/prediction.js';
 
 interface PredictionEventTakesProps {
     eventSlug: string;
@@ -33,16 +29,11 @@ interface PredictionEventTakesProps {
 /**
  * The Polymarket event Takes surface — the Polymarket flavour of
  * `TakesSurface`: one query for the event's LTP-1 entity tag or its legacy
- * `lpt1` item tag, the prediction `PositionBadge` resolved from PredictionContext,
- * and the FIFA-only World Cup interop tags (via `openPolymarketEventTakeCompose`).
+ * `lpt1` item tag, the Polymarket badge family (whose pills read the event from
+ * PredictionContext), and the FIFA-only World Cup interop tags (via `openPolymarketEventTakeCompose`).
  */
 export const PredictionEventTakes = memo<PredictionEventTakesProps>(function PredictionEventTakes({ eventSlug }) {
     const { event } = useContext(PredictionContext);
-    const teams = useMemo<[SportTeam?, SportTeam?]>(
-        () => [event?.sportData?.homeTeam, event?.sportData?.awayTeam],
-        [event?.sportData?.homeTeam, event?.sportData?.awayTeam],
-    );
-
     // Pre-fetch the commenter's largest position in this event (NOT on click —
     // click must stay instant) so it can be attached to the published Take.
     // Shared with the post-detail page via `usePredictionReplyPosition`,
@@ -76,12 +67,8 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
 
     const eventId = ltp1Event?.eventId ?? null;
     const entityTag = useMemo(() => (eventId ? ltp1PolymarketEventEntityTag(eventId) : null), [eventId]);
-
-    // The badge resolves its market title + outcome label from the event's markets.
-    const renderBadge = (post: Post) => {
-        const { marketTitle, outcomeLabel } = resolvePositionDisplayContext(post, event?.markets);
-        return <PositionBadge post={post} teams={teams} marketTitle={marketTitle} outcomeLabel={outcomeLabel} />;
-    };
+    const queryFilter = useMemo(() => ltp1PolymarketEventQueryFilter(entityTag, eventSlug), [entityTag, eventSlug]);
+    const target = useMemo(() => (eventId ? { type: 'polymarket-event' as const, eventId } : undefined), [eventId]);
 
     // Same reply payload the cell built internally before the section extraction,
     // so a root comment and a reply from the same author/event can't drift.
@@ -95,7 +82,7 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
 
     return (
         <TakesSurface
-            queryFilter={ltp1PolymarketEventQueryFilter(entityTag, eventSlug)}
+            queryFilter={queryFilter}
             queryScopeKey={eventSlug}
             openCompose={() => {
                 // Always publishes as the Firefly Social Account (postToFireflyLens,
@@ -116,10 +103,9 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
                         enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });
                     });
             }}
-            renderBadge={renderBadge}
-            replyComposeOptions={() => replyComposeOptions}
-            teams={teams}
-            target={eventId ? { type: 'polymarket-event', eventId } : undefined}
+            badgeFamily="polymarket"
+            replyComposeOptions={replyComposeOptions}
+            target={target}
             filterSurface="prediction"
         />
     );

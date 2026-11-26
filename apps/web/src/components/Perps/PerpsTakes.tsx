@@ -6,7 +6,6 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { memo, Suspense, useMemo } from 'react';
 
 import { usePerpsReplyPosition } from '#/components/Perps/hooks/usePerpsReplyPosition.js';
-import { PerpsPositionBadge } from '#/components/Posts/PerpsPositionBadge.js';
 import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { TakesSurface } from '#/components/Takes/TakesSurface.js';
 import { openTakeCompose } from '#/controllers/openTakeCompose.js';
@@ -55,6 +54,8 @@ const PerpsTakesSection = memo(function PerpsTakesSection({
     position: Ltp1PerpsPosition | null;
 }) {
     const entityTag = useMemo(() => ltp1PerpsEntityTag(assetIndex), [assetIndex]);
+    const queryFilter = useMemo(() => ltp1PerpsQueryFilter(entityTag, coin), [entityTag, coin]);
+    const target = useMemo(() => ({ type: 'perps-market' as const, coin }), [coin]);
 
     // Replies carry the replier's position snapshot only — no LTP-1 tags — so a
     // reply never matches the market's tag query and always nests under its parent.
@@ -62,7 +63,7 @@ const PerpsTakesSection = memo(function PerpsTakesSection({
 
     return (
         <TakesSurface
-            queryFilter={ltp1PerpsQueryFilter(entityTag, coin)}
+            queryFilter={queryFilter}
             queryScopeKey={`perps:${coin}`}
             openCompose={() => {
                 openTakeCompose({
@@ -70,10 +71,10 @@ const PerpsTakesSection = memo(function PerpsTakesSection({
                     channel: null,
                 });
             }}
-            renderBadge={(post) => <PerpsPositionBadge post={post} />}
-            target={{ type: 'perps-market', coin }}
+            badgeFamily="perps"
+            target={target}
             filterSurface="perps"
-            replyComposeOptions={() => replyComposeOptions}
+            replyComposeOptions={replyComposeOptions}
         />
     );
 });

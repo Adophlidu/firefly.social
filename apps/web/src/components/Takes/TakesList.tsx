@@ -13,19 +13,17 @@ import { TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
 import { TakeCell } from '#/components/Takes/TakeCell.js';
 import { TakeReplies } from '#/components/Takes/TakeReplies.js';
 import { getTakeListItemContext, type TakeListItem } from '#/helpers/takes/take.js';
+import type { TakeBadgeFamily } from '#/helpers/takes/takeBadges.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
-import type { Post } from '#/providers/types/SocialMedia.js';
-import type { SportTeam } from '#/types/prediction.js';
 
 /** What a Takes surface adds to the list (see `TakesSurface`). */
 export interface TakesListSurface extends TakesNarrowing {
     /**
-     * Position pill for each plain comment cell and its replies. Takes and their
-     * replies render the live `TakeAuthorBadge` instead.
+     * The surface's badge family: plain comments and their replies show the
+     * post's snapshot of it (`TakeSnapshotBadge`). Takes and their replies
+     * render the live `TakeAuthorBadge` instead.
      */
-    renderBadge: (post: Post) => ReactNode;
-    /** Optional sport teams [home (index 0), away (index 1)] forwarded to badges (Polymarket only). */
-    teams?: [SportTeam?, SportTeam?];
+    badgeFamily: TakeBadgeFamily;
 }
 
 export interface TakesListProps extends Pick<UseTakesOptions, 'queryKey' | 'query' | 'viewerScoped'> {
@@ -52,7 +50,7 @@ function renderItem(
     const { post } = item;
     const context = getTakeListItemContext(item);
     const footer = surface ? (
-        <TakeReplies post={post} teams={surface.teams} renderBadge={surface.renderBadge} takeContext={context} />
+        <TakeReplies post={post} badgeFamily={surface.badgeFamily} takeContext={context} />
     ) : undefined;
 
     if (context) {
@@ -75,10 +73,9 @@ function renderItem(
         <PlainCommentCell
             key={post.postId}
             post={post}
-            teams={surface.teams}
             listKey={listKey}
             index={index}
-            badge={surface.renderBadge(post)}
+            badgeFamily={surface.badgeFamily}
             // Thread the replier's own position onto replies opened
             // from this top-level comment so the reply renders a pill too.
             replyComposeOptions={replyComposeOptions}

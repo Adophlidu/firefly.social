@@ -7,7 +7,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Plural, Trans } from '@lingui/react/macro';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { memo, type ReactNode, useState } from 'react';
+import { memo, useState } from 'react';
 
 import { PlainCommentCell } from '#/components/Posts/PlainCommentCell.js';
 import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
@@ -16,20 +16,17 @@ import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
+import type { TakeBadgeFamily } from '#/helpers/takes/takeBadges.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
-import type { SportTeam } from '#/types/prediction.js';
 
 export interface TakeRepliesProps {
     /** The parent post whose Lens comments (replies) are rendered. */
     post: Post;
-    /** Optional sport teams [home (index 0), away (index 1)] forwarded to each reply's PositionBadge. */
-    teams?: [SportTeam?, SportTeam?];
     /**
-     * Position-pill override for each reply, mirroring `PlainCommentCell.badge`.
-     * Non-Polymarket surfaces (perps, token) pass their own badge renderer;
-     * omitted, replies fall back to the default Polymarket `PositionBadge`.
+     * The snapshot family of each reply's body pill under a plain comment,
+     * forwarded to `PlainCommentCell.badgeFamily` (default Polymarket).
      */
-    renderBadge?: (post: Post) => ReactNode;
+    badgeFamily?: TakeBadgeFamily;
     /**
      * The parent Take's context. Replies under a Take show the live author
      * badge for the Take's target in their header, like the Take itself.
@@ -49,7 +46,7 @@ const REPLIES_PAGE_INCREMENT = 10;
  * Clicks are stopped from bubbling so toggling/expanding doesn't trigger the
  * parent comment's navigate-on-click.
  */
-export const TakeReplies = memo(function TakeReplies({ post, teams, renderBadge, takeContext }: TakeRepliesProps) {
+export const TakeReplies = memo(function TakeReplies({ post, badgeFamily, takeContext }: TakeRepliesProps) {
     const [expanded, setExpanded] = useState(false);
     const [visibleCount, setVisibleCount] = useState(REPLIES_PAGE_INCREMENT);
 
@@ -99,14 +96,13 @@ export const TakeReplies = memo(function TakeReplies({ post, teams, renderBadge,
                 <PlainCommentCell
                     key={reply.postId}
                     post={reply}
-                    teams={teams}
                     hideCommentAction
                     compact
                     {...(takeContext
                         ? {
                               headerBadge: <TakeAuthorBadge post={reply} context={takeContext} />,
                           }
-                        : { badge: renderBadge?.(reply) })}
+                        : { badgeFamily })}
                 />
             ))}
 

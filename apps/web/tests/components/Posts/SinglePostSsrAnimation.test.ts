@@ -33,7 +33,7 @@ vi.mock('#/components/Posts/PostBodyReplyContent.js', () => ({ PostBodyReplyCont
 vi.mock('#/components/Posts/PostHeader.js', () => ({ PostHeader: () => null }));
 vi.mock('#/components/Posts/PostLinks.js', () => ({ PostLinks: () => null }));
 vi.mock('#/components/Posts/LegacyCommentBodyFooter.js', () => ({ LegacyCommentBodyFooter: () => null }));
-vi.mock('#/components/Posts/PositionBadge.js', () => ({ PositionBadge: () => null }));
+vi.mock('#/components/Takes/TakeSnapshotBadge.js', () => ({ TakeSnapshotBadge: () => null }));
 vi.mock('#/components/RedPacket/hooks/useParseRedPacket.js', () => ({
     useParseRedPacket: () => ({ isLoading: false, payloadImage: undefined, metadata: undefined }),
 }));
@@ -52,9 +52,6 @@ vi.mock('next/navigation.js', () => ({
 }));
 vi.mock('#/helpers/getPostUrl.js', () => ({ getPostUrl: () => '/post/Farcaster/post-1' }));
 vi.mock('#/helpers/lpt1.js', () => ({ buildOrbComposePayload: vi.fn() }));
-vi.mock('#/helpers/prediction/lpt1PositionDisplay.js', () => ({
-    resolvePositionDisplayContext: () => ({ marketTitle: undefined, outcomeLabel: undefined }),
-}));
 vi.mock('#/hooks/useIsProfileMuted.js', () => ({ useIsProfileMuted: () => false }));
 vi.mock('#/store/useGlobalStore.js', () => {
     const setScrollIndex = vi.fn();

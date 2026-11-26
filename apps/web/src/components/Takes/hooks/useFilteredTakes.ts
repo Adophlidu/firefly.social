@@ -8,7 +8,7 @@ import {
     toTakeLiveBadgeState,
 } from '#/components/Takes/hooks/useTakeLiveBadge.js';
 import { getTakeListItemContext, type TakeListItem, type TakeTarget } from '#/helpers/takes/take.js';
-import { hasTakeBadgeSnapshot, resolveTakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
+import { readTakeBadgeSnapshot, resolveTakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
 import {
     EMPTY_TAKES_FILTER,
     isTakesFilterActive,
@@ -100,7 +100,7 @@ export function useFilteredTakes({
                 filter,
                 context: getTakeListItemContext(item),
                 live: state,
-                hasSnapshot: !!badgeTarget && hasTakeBadgeSnapshot(item.post, badgeTarget.family),
+                hasSnapshot: !!badgeTarget && !!readTakeBadgeSnapshot(item.post, badgeTarget.family),
             });
         });
         return selectFilteredTakes(items, verdicts);

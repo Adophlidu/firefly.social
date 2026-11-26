@@ -1,5 +1,4 @@
-import { type Lpt1PositionOutput, readLpt1Position, readLpt1PositionFromTags } from '#/helpers/lpt1.js';
-import type { Post } from '#/providers/types/SocialMedia.js';
+import type { Lpt1PositionOutput } from '#/helpers/lpt1.js';
 
 /**
  * Resolved display context for an Orb comment's position pill: the market title
@@ -56,19 +55,4 @@ export function resolvePositionMarketContext(
         marketTitle: shortMarketTitle(market),
         outcomeLabel: market.outcomes[position.outcomeIndex]?.label,
     };
-}
-
-/**
- * Read the position off a post (attributes, then the tag fallback) and resolve
- * its market title + outcome label. Returns empty context for a post with no
- * position, or whose market isn't resolvable (e.g. the World Cup feed before
- * the event loads, or a market id absent from the event).
- */
-export function resolvePositionDisplayContext(
-    post: Post,
-    markets: PositionMarketLike[] | undefined,
-): PositionDisplayContext {
-    const position = readLpt1Position(post.metadata.attributes) ?? readLpt1PositionFromTags(post.metadata.tags);
-    if (!position) return {};
-    return resolvePositionMarketContext(position, markets);
 }

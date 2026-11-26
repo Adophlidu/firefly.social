@@ -1,23 +1,14 @@
 'use client';
 
 import { cn } from '@dimensiondev/utils/cn';
-import { memo, useContext, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 
-import { PerpsPositionBadge } from '#/components/Posts/PerpsPositionBadge.js';
-import { PositionBadge } from '#/components/Posts/PositionBadge.js';
-import { TokenPositionBadge } from '#/components/Posts/TokenPositionBadge.js';
-import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { useTakeLiveBadge } from '#/components/Takes/hooks/useTakeLiveBadge.js';
 import { TakePolymarketBadge } from '#/components/Takes/TakePolymarketBadge.js';
 import { TakePerpsPositionPill, TakeTokenPositionPill } from '#/components/Takes/TakePositionPill.js';
+import { TakeSnapshotPill } from '#/components/Takes/TakeSnapshotBadge.js';
 import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
-import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
-import {
-    hasTakeBadgeSnapshot,
-    resolveTakeBadgeSource,
-    resolveTakeBadgeTarget,
-    type TakeBadgeTarget,
-} from '#/helpers/takes/takeBadges.js';
+import { readTakeBadgeSnapshot, resolveTakeBadgeSource, resolveTakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { TakeLiveBadgeData } from '#/services/getTakeLiveBadge.js';
 
@@ -40,38 +31,6 @@ const LiveBadge = memo(function LiveBadge({ data, className }: { data: TakeLiveB
     }
 });
 
-const SnapshotBadge = memo(function SnapshotBadge({
-    post,
-    target,
-    className,
-}: {
-    post: Post;
-    target: TakeBadgeTarget;
-    className?: string;
-}) {
-    const { event } = useContext(PredictionContext);
-    const display = useMemo(() => resolvePositionDisplayContext(post, event?.markets), [post, event?.markets]);
-    // The snapshot pills are laid out for a cell body; in the header row they lose their own margins.
-    const pillClassName = cn('mb-0 mr-0 shrink', className);
-
-    switch (target.family) {
-        case 'polymarket':
-            return (
-                <PositionBadge
-                    post={post}
-                    teams={[event?.sportData?.homeTeam, event?.sportData?.awayTeam]}
-                    marketTitle={display.marketTitle}
-                    outcomeLabel={display.outcomeLabel}
-                    className={pillClassName}
-                />
-            );
-        case 'perps':
-            return <PerpsPositionBadge post={post} className={pillClassName} />;
-        case 'token':
-            return <TokenPositionBadge post={post} className={pillClassName} />;
-    }
-});
-
 /**
  * The author's position badge on a Take cell (FW-8380), driven by the Take's
  * context and the post's author: the live position when it has loaded, else
@@ -81,13 +40,18 @@ const SnapshotBadge = memo(function SnapshotBadge({
 export const TakeAuthorBadge = memo(function TakeAuthorBadge({ post, context, className }: TakeAuthorBadgeProps) {
     const target = useMemo(() => resolveTakeBadgeTarget(context), [context]);
     const live = useTakeLiveBadge(post, target);
+    const family = target?.family;
+    const snapshot = useMemo(() => (family ? readTakeBadgeSnapshot(post, family) : null), [post, family]);
     if (!target) return null;
 
-    switch (resolveTakeBadgeSource(live, hasTakeBadgeSnapshot(post, target.family))) {
+    switch (resolveTakeBadgeSource(live, !!snapshot)) {
         case 'live':
             return live.status === 'loaded' && live.data ? <LiveBadge data={live.data} className={className} /> : null;
         case 'snapshot':
-            return <SnapshotBadge post={post} target={target} className={className} />;
+            // The snapshot pills are laid out for a cell body; in the header row they lose their own margins.
+            return snapshot ? (
+                <TakeSnapshotPill snapshot={snapshot} className={cn('mb-0 mr-0 shrink', className)} />
+            ) : null;
         case 'none':
             return null;
     }

@@ -1,23 +1,19 @@
 'use client';
 
-import { memo, type ReactNode, useContext, useMemo } from 'react';
+import { memo, type ReactNode, useMemo } from 'react';
 
 import type { PostActionsMask } from '#/components/Actions/PostActions.js';
-import { PositionBadge } from '#/components/Posts/PositionBadge.js';
 import { SinglePost } from '#/components/Posts/SinglePost.js';
-import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
+import { TakeSnapshotBadge } from '#/components/Takes/TakeSnapshotBadge.js';
 import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
-import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
+import type { TakeBadgeFamily } from '#/helpers/takes/takeBadges.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
-import type { SportTeam } from '#/types/prediction.js';
 
 export interface PlainCommentCellProps {
     disableAnimate?: boolean;
     post: Post;
-    /** Optional sport teams [home (index 0), away (index 1)] for the position badge. */
-    teams?: [SportTeam?, SportTeam?];
     /** Drop the comment action (used for replies, which have no deeper nesting). */
     hideCommentAction?: boolean;
     /** Feed list key — forwarded to SinglePost so the scroll position is saved on navigation. */
@@ -39,11 +35,11 @@ export interface PlainCommentCellProps {
     /** The replier's own position in the event, pre-fetched by the page (largest holding). */
     position?: Lpt1PositionInput | null;
     /**
-     * Position pill override. Defaults to the Polymarket `PositionBadge` (resolved
-     * from PredictionContext); non-Polymarket surfaces (perps, token) pass their
-     * own badge built from the post's position side channel.
+     * Which position snapshot the body pill shows (`TakeSnapshotBadge`): the
+     * family of the Takes surface the cell is on. Defaults to Polymarket, whose
+     * pill reads its event from PredictionContext.
      */
-    badge?: ReactNode;
+    badgeFamily?: TakeBadgeFamily;
     /**
      * Badge after the author's name (replies under a Take). When set, the cell
      * renders no position pill in its body.
@@ -64,11 +60,11 @@ export interface PlainCommentCellProps {
  * legacy comments (`lpt1` posts, or another app's tagged posts) and every reply,
  * Take replies included — and the legacy World Cup timeline: no @handle, no more
  * menu, no non-Firefly source icon, only Comment / Like (with count) / Tips /
- * Share actions, plus an optional PositionBadge.
+ * Share actions, plus the author's position snapshot pill.
  *
- * The badge renders inside the post body, just above the action bar. It
- * resolves its market title + outcome label from the PredictionContext event
- * (event-detail Takes tab). In the legacy timeline the parent
+ * The badge renders inside the post body, just above the action bar. A
+ * Polymarket pill resolves its market title + outcome label from the
+ * PredictionContext event (event-detail Takes tab). In the legacy timeline the parent
  * (`LegacyCommentTimelineCell`) resolves them from its own event and supplies its own
  * `bodyFooter` (badge + match card), which takes precedence so the badge isn't
  * duplicated.
@@ -76,7 +72,6 @@ export interface PlainCommentCellProps {
 export const PlainCommentCell = memo(function PlainCommentCell({
     disableAnimate,
     post,
-    teams,
     hideCommentAction = false,
     listKey,
     index,
@@ -84,17 +79,11 @@ export const PlainCommentCell = memo(function PlainCommentCell({
     footer,
     eventSlug,
     position,
-    badge,
+    badgeFamily = 'polymarket',
     headerBadge,
     replyComposeOptions,
     compact = false,
 }: PlainCommentCellProps) {
-    const { event } = useContext(PredictionContext);
-    const { marketTitle, outcomeLabel } = useMemo(
-        () => resolvePositionDisplayContext(post, event?.markets),
-        [post, event?.markets],
-    );
-
     const actionsMask: PostActionsMask = {
         mirror: true,
         collect: true,
@@ -144,14 +133,7 @@ export const PlainCommentCell = memo(function PlainCommentCell({
                 bodyFooter ??
                 (headerBadge ? null : (
                     <div className={compact ? 'ml-10' : 'ml-[52px]'}>
-                        {badge ?? (
-                            <PositionBadge
-                                post={post}
-                                teams={teams}
-                                marketTitle={marketTitle}
-                                outcomeLabel={outcomeLabel}
-                            />
-                        )}
+                        <TakeSnapshotBadge post={post} family={badgeFamily} />
                     </div>
                 ))
             }

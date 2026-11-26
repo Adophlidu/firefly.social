@@ -1,59 +1,50 @@
 'use client';
 
 import { cn } from '@dimensiondev/utils/cn';
-import { memo } from 'react';
+import { memo, useContext, useMemo } from 'react';
 
-import { parseLpt1Tags, readLpt1Position, readLpt1PositionFromTags } from '#/helpers/lpt1.js';
+import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import type { Lpt1PositionOutput } from '#/helpers/lpt1.js';
+import { resolvePositionMarketContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
 import { resolveOutcomeTeam } from '#/helpers/prediction/sportScoreUtils.js';
 import { formatTakeBadgeUsd } from '#/helpers/takes/takeBadges.js';
-import type { Post } from '#/providers/types/SocialMedia.js';
-import type { SportTeam } from '#/types/prediction.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
-export interface PositionBadgeProps {
-    post: Post;
+/** The slice of a Polymarket event the pill reads: markets name the position, teams colour it. */
+export type TakePolymarketBadgeEvent = Pick<BetsEventDataForUI, 'markets' | 'sportData'>;
+
+export interface TakePolymarketSnapshotPillProps {
+    /** The post's legacy position (`readTakeBadgeSnapshot`). */
+    position: Lpt1PositionOutput;
+    /**
+     * The event the position is in. Left out, the pill reads the event page's
+     * PredictionContext; `null` means no event (the market is not resolvable yet).
+     * The legacy comment footer passes the event it loads from the post's tags.
+     */
+    event?: TakePolymarketBadgeEvent | null;
     className?: string;
-    /**
-     * Optional sport teams [home (index 0), away (index 1)] used to resolve the
-     * held side's team color. When the outcome label matches a team, the badge
-     * uses that team's color; otherwise it falls back to the default
-     * green (index 0) / magenta (index 1) by outcomeIndex.
-     */
-    teams?: [SportTeam?, SportTeam?];
-    /**
-     * Optional market title rendered as a gray pill before the outcome pill
-     * (spec: market-name pill + colored Outcome). Resolved by the parent from
-     * the event's markets; omitted on surfaces without event context (e.g. the
-     * World Cup feed).
-     */
-    marketTitle?: string;
-    /**
-     * Optional outcome label resolved from the market's outcomes, used when the
-     * position carries no label of its own — i.e. tag-encoded positions
-     * (`lpt1/item/outcome/<index>`), which only store the 0/1 index. Lets the
-     * pill show the real option ("Argentina", "ENG", …) instead of a bare
-     * Yes/No, and drives team-color resolution.
-     */
-    outcomeLabel?: string;
 }
 
 /**
- * Renders the author's Polymarket position as two Figma-fidelity pills, read
- * from the post's LPT-1 tags + attributes: an optional gray market-title pill +
- * a colored `{outcome} − ${cost}` pill (cost = shares × entry price). Returns
- * null when the post carries no position.
+ * The author's publish-time Polymarket position as two Figma-fidelity pills:
+ * an optional gray market-title pill + a colored `{outcome} − ${cost}` pill
+ * (cost = shares × entry price). The market title and the outcome label
+ * (tag-encoded positions carry only the 0/1 index) are resolved here, from the
+ * event's markets, so the pill shows the real option ("Argentina", "ENG", …)
+ * instead of a bare Yes/No; the held side's team colour comes from the event's
+ * sport teams, else green (index 0) / magenta (index 1).
  */
-export const PositionBadge = memo(function PositionBadge({
-    post,
-    teams,
-    marketTitle,
-    outcomeLabel,
+export const TakePolymarketSnapshotPill = memo(function TakePolymarketSnapshotPill({
+    position,
+    event: eventProp,
     className,
-}: PositionBadgeProps) {
-    const parsed = parseLpt1Tags(post.metadata.tags);
-    if (!parsed.hasPosition) return null;
-
-    const position = readLpt1Position(post.metadata.attributes) ?? readLpt1PositionFromTags(post.metadata.tags);
-    if (!position) return null;
+}: TakePolymarketSnapshotPillProps) {
+    const { event: contextEvent } = useContext(PredictionContext);
+    const event = eventProp === undefined ? contextEvent : eventProp;
+    const { marketTitle, outcomeLabel } = useMemo(
+        () => resolvePositionMarketContext(position, event?.markets),
+        [position, event?.markets],
+    );
 
     const isYesSide = position.outcomeIndex === 0;
     // Prefer the position's own label, then the market-resolved label (tag-
@@ -77,7 +68,7 @@ export const PositionBadge = memo(function PositionBadge({
     // Resolve the held side's team color from the displayed selection; fall back
     // to the default green (Yes/home) / magenta (No/away) shades by outcomeIndex
     // when it isn't a team (Draw, O/U, or the team has no color).
-    const team = resolveOutcomeTeam(displayOutcome, teams?.[0], teams?.[1]);
+    const team = resolveOutcomeTeam(displayOutcome, event?.sportData?.homeTeam, event?.sportData?.awayTeam);
     const teamColor = team?.color;
     const color = teamColor ?? (isYesSide ? '#3dc233' : '#d23d7b');
     const backgroundColor = teamColor ? `${teamColor}1a` : isYesSide ? 'rgba(61,194,51,0.1)' : 'rgba(210,61,123,0.12)';

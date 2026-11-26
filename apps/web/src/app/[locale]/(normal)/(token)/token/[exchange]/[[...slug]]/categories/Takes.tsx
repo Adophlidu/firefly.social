@@ -4,7 +4,6 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { t } from '@lingui/core/macro';
 import { memo, Suspense, useCallback, useMemo } from 'react';
 
-import { TokenPositionBadge } from '#/components/Posts/TokenPositionBadge.js';
 import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { TakesSurface } from '#/components/Takes/TakesSurface.js';
 import { openTakeCompose } from '#/controllers/openTakeCompose.js';
@@ -70,14 +69,18 @@ const TakesSection = memo(function TakesSection({
         [assetIds, digestTag],
     );
 
+    const queryFilter = useMemo(
+        () =>
+            isMultiAsset && token.symbol
+                ? ltp1TokenSymbolQueryFilter(token.symbol, digestTag)
+                : ltp1TokenQueryFilter(digestTag),
+        [isMultiAsset, token.symbol, digestTag],
+    );
+
     return (
         <Suspense fallback={<Loading />}>
             <TakesSurface
-                queryFilter={
-                    isMultiAsset && token.symbol
-                        ? ltp1TokenSymbolQueryFilter(token.symbol, digestTag)
-                        : ltp1TokenQueryFilter(digestTag)
-                }
+                queryFilter={queryFilter}
                 queryScopeKey={isMultiAsset ? `token:${token.id}:all` : `token:${asset.assetId}`}
                 openCompose={() => {
                     // The builder throws on tag sets the protocol would reject.
@@ -90,11 +93,11 @@ const TakesSection = memo(function TakesSection({
                         enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });
                     }
                 }}
-                renderBadge={(post) => <TokenPositionBadge post={post} />}
+                badgeFamily="token"
                 target={target}
                 acceptItem={isMultiAsset ? acceptItem : undefined}
                 filterSurface="token"
-                replyComposeOptions={() => replyComposeOptions}
+                replyComposeOptions={replyComposeOptions}
             />
         </Suspense>
     );

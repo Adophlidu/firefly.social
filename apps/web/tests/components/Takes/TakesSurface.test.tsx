@@ -26,8 +26,8 @@ function renderSection(openCompose: () => void) {
             queryFilter={{ oneOf: ['ltp1'] }}
             queryScopeKey="scope"
             openCompose={openCompose}
-            renderBadge={() => null}
-            replyComposeOptions={() => ({})}
+            badgeFamily="perps"
+            replyComposeOptions={{}}
         />,
     );
     fireEvent.click(screen.getByText('Share your take…'));

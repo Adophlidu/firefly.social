@@ -12,7 +12,7 @@ import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
  * are queryable; position data lives in BOTH the tags (iOS-style data-bearing
  * `lpt1/item/{field}/{value}` tags, so iOS/Orb can render the position pill) and
  * `attributes[]` (which also carries `conditionId` the tag format cannot encode,
- * and which web's `PositionBadge` reads first as a fast path).
+ * and which web's `readTakeBadgeSnapshot` reads first as a fast path).
  *
  * Spec: "Lens Post Tag Protocol Specification" (draft 0.1). Position data tags
  * follow the spec's §4 example and the iOS/Orb producer exactly, so posts are
@@ -477,7 +477,7 @@ export function buildLpt1PositionAttributes(pos: Lpt1PositionInput): MetadataAtt
  *   the event Comments query / the World Cup feed and renders as a standalone
  *   root post instead of nesting.
  *
- * `takeAttributes` (read first by web's `PositionBadge`) is `undefined` when
+ * `takeAttributes` (read first by web's `readTakeBadgeSnapshot`) is `undefined` when
  * there is no position.
  */
 export function buildOrbComposePayload({
@@ -561,7 +561,7 @@ export function buildLpt1ReplyTags(position: Lpt1PositionInput): string[] {
  *
  * Each value tag is clamped to the spec's 50-char ceiling (iOS `{truncate:!0}`).
  * The consumer `readLpt1PositionFromTags` reads these back; web's own
- * `PositionBadge` reads `attributes` first (unchanged), so emitting both is harmless.
+ * `readTakeBadgeSnapshot` reads `attributes` first (unchanged), so emitting both is harmless.
  */
 export function buildLpt1PositionTags(pos: Lpt1PositionInput): string[] {
     const outcome = pos.outcomeIndex === 0 ? '0' : '1'; // iOS collapses to 0|1

@@ -4,7 +4,7 @@ import { ETH_NATIVE_TOKEN_ADDRESS, SOL_NATIVE_TOKEN_ADDRESS } from '@dimensionde
 import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { BigNumber } from 'bignumber.js';
 
-import { parseLpt1Tags, readLpt1Position, readLpt1PositionFromTags } from '#/helpers/lpt1.js';
+import { type Lpt1PositionOutput, parseLpt1Tags, readLpt1Position, readLpt1PositionFromTags } from '#/helpers/lpt1.js';
 import { resolveLtp1AssetAddress, resolveLtp1EvmChainId } from '#/helpers/ltp1/assets.js';
 import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import { LTP1_SOLANA_ASSET_NAMESPACE } from '#/helpers/ltp1/protocol.js';
@@ -29,6 +29,9 @@ export type TakeBadgeTarget =
     | { family: 'perps'; coin: string }
     /** `address` is null for the chain's native coin; `chainId` is the swap backend's (Solana = 501). */
     | { family: 'token'; chainId: number; address: string | null };
+
+/** The three badge families: Polymarket position, Hyperliquid perps position, token holding. */
+export type TakeBadgeFamily = TakeBadgeTarget['family'];
 
 export function resolveTakeBadgeTarget(context: Ltp1Context): TakeBadgeTarget | null {
     switch (context.type) {
@@ -267,19 +270,54 @@ export function resolveTakeBadgeSource(live: TakeLiveBadgeState<unknown>, hasSna
     }
 }
 
-/** Whether the post carries the publish-time position snapshot the family's legacy badge reads. */
-export function hasTakeBadgeSnapshot(post: Pick<Post, 'metadata'>, family: TakeBadgeTarget['family']): boolean {
+/**
+ * The publish-time position snapshot a post carries for one badge family, in
+ * the shape its pill renders. Written by the author's client, so a Take shows it
+ * only as the live badge's stand-in (`resolveTakeBadgeSource`).
+ */
+export type TakeBadgeSnapshot =
+    /** Legacy `lpt1` position: the `lpt1_*` attributes, else the position tags. */
+    | { family: 'polymarket'; position: Lpt1PositionOutput }
+    /** `firefly.position` perps snapshot; `value` is the notional at publish time. */
+    | { family: 'perps'; position: TakePerpsPosition }
+    /** `firefly.position` token snapshot, above the dust threshold. */
+    | { family: 'token'; holding: TakeTokenHolding };
+
+/**
+ * The one reader of a post's position snapshot for a family; every visibility
+ * rule lives here, so "has a snapshot" and "renders a snapshot" cannot disagree.
+ * Null when the post carries none for that family: a Polymarket post without
+ * the `polymarket/position` topic tag, a `firefly.position` of another kind, a
+ * dust or zero token holding, or a malformed payload.
+ */
+export function readTakeBadgeSnapshot(post: Pick<Post, 'metadata'>, family: TakeBadgeFamily): TakeBadgeSnapshot | null {
     const { attributes, tags } = post.metadata;
     switch (family) {
-        case 'polymarket':
-            return (
-                parseLpt1Tags(tags).hasPosition && !!(readLpt1Position(attributes) ?? readLpt1PositionFromTags(tags))
-            );
-        case 'perps':
-            return readFireflyPosition(attributes)?.kind === 'perps';
+        case 'polymarket': {
+            if (!parseLpt1Tags(tags).hasPosition) return null;
+            const position = readLpt1Position(attributes) ?? readLpt1PositionFromTags(tags);
+            return position ? { family, position } : null;
+        }
+        case 'perps': {
+            const position = readFireflyPosition(attributes);
+            if (position?.kind !== 'perps') return null;
+            return {
+                family,
+                position: { side: position.side, leverage: position.leverage, value: position.usdValue },
+            };
+        }
         case 'token': {
             const position = readFireflyPosition(attributes);
-            return position?.kind === 'token' && isTokenPositionVisible(position.usdValue);
+            if (position?.kind !== 'token' || !isTokenPositionVisible(position.usdValue)) return null;
+            return {
+                family,
+                holding: {
+                    // toFixed: a float like 1e-7 would otherwise reach the formatter in exponent notation.
+                    amount: new BigNumber(position.amount).toFixed(),
+                    symbol: position.symbol,
+                    usdValue: position.usdValue,
+                },
+            };
         }
     }
 }
