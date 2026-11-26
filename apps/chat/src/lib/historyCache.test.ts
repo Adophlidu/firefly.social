@@ -3,11 +3,13 @@ import { describe, expect, it, vi } from 'vitest';
 import type { ChatSessionHistory } from '#/lib/api.js';
 import {
     accountIdFromToken,
+    cachedHistoryCursor,
     freshHistoryReplacesCache,
     getHistoryCacheKey,
     historyStreamIndex,
     isAtLeastAsNew,
     isHistoryPrefix,
+    mergeHistoryPage,
 } from '#/lib/historyCache.js';
 import {
     content,
@@ -129,5 +131,70 @@ describe('freshHistoryReplacesCache', () => {
     it('replaces a rewritten history', () => {
         const longer = firstTurn().commit(...userMessage('t2', 'd2', 'more', { follows: 't1' }));
         expect(freshHistoryReplacesCache(asHistory(longer), asHistory(firstTurn()))).toBe(true);
+    });
+
+    it('keeps a settled cache when the fresh page has no new events', () => {
+        const cached = asHistory(firstTurn());
+        expect(freshHistoryReplacesCache(cached, { ...cached, streamIndex: 99 })).toBe(false);
+    });
+});
+
+describe('cachedHistoryCursor', () => {
+    const history = (streamIndex?: number) =>
+        ({ session: {}, events: [], streamIndex }) as unknown as ChatSessionHistory;
+
+    it('is the stored stream line', () => {
+        expect(cachedHistoryCursor(history(42))).toBe(42);
+    });
+
+    it('is absent when the cache has no line to continue from', () => {
+        expect(cachedHistoryCursor(history())).toBeUndefined();
+        expect(cachedHistoryCursor(history(0))).toBeUndefined();
+        expect(cachedHistoryCursor(history(1.5))).toBeUndefined();
+    });
+});
+
+describe('mergeHistoryPage', () => {
+    const history = (events: string[], extra?: Record<string, unknown>) =>
+        ({
+            session: { title: events.join('') },
+            events: events.map((id) => ({ id })),
+            streamIndex: 4,
+            ...extra,
+        }) as unknown as ChatSessionHistory;
+
+    it('appends when the page echoes the cursor', () => {
+        const cached = history(['a', 'b'], { streamIndex: 4, session: { title: 'old' } });
+        const page = history(['c'], { from: 4, streamIndex: 6, session: { title: 'new' }, feedback: { t1: 'like' } });
+
+        expect(mergeHistoryPage(cached, page, 4)).toMatchObject({
+            session: { title: 'new' },
+            events: [{ id: 'a' }, { id: 'b' }, { id: 'c' }],
+            streamIndex: 6,
+            feedback: { t1: 'like' },
+        });
+    });
+
+    it('keeps the cached events when the page is caught up', () => {
+        const cached = history(['a'], { streamIndex: 4 });
+        const page = history([], { from: 4, streamIndex: 4, session: { title: 'renamed' } });
+
+        const merged = mergeHistoryPage(cached, page, 4);
+        expect(merged.events).toBe(cached.events);
+        expect(merged.session).toMatchObject({ title: 'renamed' });
+    });
+
+    it('replaces the cache when the page is the whole thread', () => {
+        const cached = history(['a', 'b']);
+        const page = history(['a'], { from: 0, streamIndex: 2 });
+
+        expect(mergeHistoryPage(cached, page, 4)).toBe(page);
+    });
+
+    it('replaces the cache when an older agent omits from', () => {
+        const cached = history(['a']);
+        const page = history(['a', 'b', 'c']);
+
+        expect(mergeHistoryPage(cached, page, 4)).toEqual(page);
     });
 });

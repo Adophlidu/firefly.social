@@ -13,8 +13,10 @@ import { CHAT_BASE_PATH } from '#/constants.js';
 import { ApiError, type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
 import { threadPath } from '#/lib/framePath.js';
 import {
+    cachedHistoryCursor,
     deleteCachedHistory,
     freshHistoryReplacesCache,
+    mergeHistoryPage,
     readCachedHistory,
     writeCachedHistory,
 } from '#/lib/historyCache.js';
@@ -58,10 +60,11 @@ interface LoadedSession {
  * is still loading (not cached), a spinner holds until it fades in.
  *
  * A thread opened before mounts live from its cached history. The fresh
- * `/history` then refreshes metadata, and remounts the session when it no
- * longer extends the cache or reaches past a settled one (see
+ * `/history` asks only for lines after that cache's stream cursor, then
+ * refreshes metadata, and remounts the session when the answer no longer
+ * extends the cache or reaches past a settled one (see
  * `freshHistoryReplacesCache`); sends wait for it. A thread this tab left
- * mid-turn skips the cache.
+ * mid-turn skips painting the cache, but still asks from its cursor.
  *
  * The thread comes from the pathname, not the route param: New chat and a
  * brand-new chat's id mirror both use the raw History API (no server round
@@ -165,35 +168,33 @@ export function ChatPage({
         if (sessionId === adoptedSessionIdRef.current) return;
         adoptedSessionIdRef.current = null;
         let cancelled = false;
-        let settled = false;
         let shownFromCache = false;
-        let fetchFailed = false;
         let confirmTimer: number | undefined;
         setNotFound(false);
         const releaseUnconfirmed = () =>
             setLoaded((prev) =>
                 prev?.sessionId === sessionId && prev.unconfirmed ? { ...prev, unconfirmed: false } : prev,
             );
-        // Left mid-turn: the cache predates that turn, so wait for `/history`.
+        // Left mid-turn: the cache predates that turn, so don't paint it. Its
+        // cursor is still the line the new turn continues from.
         const skipCache = wasLeftMidTurn(sessionId);
-        const showCached = () =>
-            readCachedHistory(sessionId).then((cached) => {
-                if (cancelled || settled || !cached) return;
-                if (isOpenTurnHistory(cached)) {
-                    void deleteCachedHistory(sessionId);
-                    return;
-                }
+        void (async () => {
+            const cached = await readCachedHistory(sessionId);
+            if (cancelled) return;
+            const reusable = cached && !isOpenTurnHistory(cached) ? cached : null;
+            if (cached && !reusable) void deleteCachedHistory(sessionId);
+            if (!skipCache && reusable) {
                 shownFromCache = true;
-                // A failed fetch may have landed first; the cached thread still stands.
                 setNotFound(false);
-                setLoaded({ sessionId, history: cached, fromCache: true, unconfirmed: !fetchFailed });
-                if (!fetchFailed) confirmTimer = window.setTimeout(releaseUnconfirmed, CONFIRM_TIMEOUT_MS);
-            });
-        if (!skipCache) void showCached();
-        getSessionHistory(sessionId)
-            .then((data) => {
-                settled = true;
+                setLoaded({ sessionId, history: reusable, fromCache: true, unconfirmed: true });
+                confirmTimer = window.setTimeout(releaseUnconfirmed, CONFIRM_TIMEOUT_MS);
+            }
+            const requestedFrom = reusable ? cachedHistoryCursor(reusable) : undefined;
+            try {
+                const page = await getSessionHistory(sessionId, requestedFrom);
                 window.clearTimeout(confirmTimer);
+                const data =
+                    reusable && requestedFrom !== undefined ? mergeHistoryPage(reusable, page, requestedFrom) : page;
                 void writeCachedHistory(sessionId, data);
                 if (cancelled) return;
                 setLoaded((prev) => {
@@ -204,33 +205,30 @@ export function ChatPage({
                         ? { sessionId, history: data, replaced: true }
                         : { ...prev, latest: data, unconfirmed: false };
                 });
-            })
-            .catch((error: unknown) => {
+            } catch (error: unknown) {
+                window.clearTimeout(confirmTimer);
                 // Only a 404 says the thread is gone. A network error, timeout or 5xx
                 // keeps the cached copy on screen and on disk for the next open.
                 const isMissing = error instanceof ApiError && error.status === 404;
-                fetchFailed = true;
-                if (isMissing) {
-                    settled = true;
-                    void deleteCachedHistory(sessionId);
-                }
+                if (isMissing) void deleteCachedHistory(sessionId);
                 if (cancelled) return;
                 // No `/history` is coming, so the cached mount stops holding sends.
                 if (!isMissing && shownFromCache) {
                     releaseUnconfirmed();
                     return;
                 }
-                // The fetch failed, so a stale cache beats nothing.
-                if (!isMissing && skipCache) {
-                    void showCached().then(() => {
-                        if (!cancelled && !shownFromCache) setNotFound(true);
-                    });
+                // The fetch failed, so a stale cache beats nothing. A mid-turn
+                // reopen did not paint it, but it is still the settled prefix.
+                if (!isMissing && reusable) {
+                    setNotFound(false);
+                    setLoaded({ sessionId, history: reusable, fromCache: true, unconfirmed: false });
                     return;
                 }
                 // Without a cache, a failed fetch lands on the friendly empty state,
                 // not a raw "Failed to fetch".
                 setNotFound(true);
-            });
+            }
+        })();
         return () => {
             cancelled = true;
             window.clearTimeout(confirmTimer);

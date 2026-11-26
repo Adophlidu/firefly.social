@@ -3,6 +3,7 @@ import { ClientError, type SessionStreamEvent } from 'eve/client';
 
 import { EVE_HOST } from '#/constants.js';
 import { getAuthHeaders } from '#/lib/auth.js';
+import { installAuthUnavailableRetry } from '#/lib/authUnavailable.js';
 
 export interface ChatSessionRow {
     readonly sessionId: string;
@@ -34,6 +35,12 @@ export interface ChatSessionHistory {
      * histories reaches further. Optional until every agent deploy serves it.
      */
     readonly streamIndex?: number;
+    /**
+     * The line `events` starts at. `0` is the whole thread. When it echoes the
+     * `?from=` cursor, `events` continues a cache; optional until every agent
+     * deploy sends it.
+     */
+    readonly from?: number;
 }
 
 /** A request the agent answered with an error; `status` is its HTTP status. */
@@ -98,8 +105,14 @@ export function listSessions(options?: {
     return apiFetch(`/api/sessions${query ? `?${query}` : ''}`);
 }
 
-export function getSessionHistory(sessionId: string): Promise<ChatSessionHistory> {
-    return apiFetch(`/api/sessions/${sessionId}/history`);
+/**
+ * One thread. `from` is the cached `streamIndex`: the answer then carries only
+ * the lines after it. Omit it (or pass a cursor this deploy would not accept)
+ * to read the whole thread, which is also what an older agent returns.
+ */
+export function getSessionHistory(sessionId: string, from?: number): Promise<ChatSessionHistory> {
+    const query = from !== undefined && Number.isInteger(from) && from > 0 ? `?from=${from}` : '';
+    return apiFetch(`/api/sessions/${sessionId}/history${query}`);
 }
 
 /**
@@ -329,3 +342,8 @@ export async function listSkillCommands(): Promise<SkillCommand[]> {
             ...(argumentHint ? { argumentHint } : {}),
         }));
 }
+
+// eve's client calls `fetch` itself. A 503 `auth_unavailable` is Firefly
+// failing to check the login, not a rejected token, so retry it before eve
+// treats the response as a hard failure. Same-origin tests have no `window`.
+if (typeof window !== 'undefined') installAuthUnavailableRetry();

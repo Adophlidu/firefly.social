@@ -128,6 +128,17 @@ export function historyStreamIndex(history: ChatSessionHistory): number {
     return history.streamIndex ?? coveredStreamIndex(history.events);
 }
 
+/**
+ * The `?from=` cursor for a cached thread: the `streamIndex` the cache was
+ * built from. A line, never an event count, so a cache that never stored one
+ * is read in full instead of asking for a line its events may already hold.
+ */
+export function cachedHistoryCursor(history: ChatSessionHistory): number | undefined {
+    const cursor = history.streamIndex;
+    if (typeof cursor !== 'number' || !Number.isInteger(cursor) || cursor <= 0) return undefined;
+    return cursor;
+}
+
 /** Whether `next` reaches at least as far into the stream as `current`. */
 export function isAtLeastAsNew(next: ChatSessionHistory, current: ChatSessionHistory): boolean {
     return historyStreamIndex(next) >= historyStreamIndex(current);
@@ -153,5 +164,25 @@ export function isHistoryPrefix(cached: ChatSessionHistory, fresh: ChatSessionHi
  */
 export function freshHistoryReplacesCache(cached: ChatSessionHistory, fresh: ChatSessionHistory): boolean {
     if (!isHistoryPrefix(cached, fresh)) return true;
+    // An echoed `?from=` with no new lines only refreshes metadata. Remounting
+    // would flash the same events.
+    if (fresh.events.length === cached.events.length) return false;
     return !historyNeedsResume(cached.events) && historyStreamIndex(fresh) > historyStreamIndex(cached);
+}
+
+/**
+ * Joins a `/history` page onto the cache it was requested from.
+ * `from` echoing `requestedFrom` means `page.events` continues the cache.
+ * `0`, or a body with no `from` (an older agent), is the whole thread.
+ */
+export function mergeHistoryPage(
+    cached: ChatSessionHistory,
+    page: ChatSessionHistory,
+    requestedFrom: number,
+): ChatSessionHistory {
+    if (requestedFrom <= 0 || page.from !== requestedFrom) return page;
+    return {
+        ...page,
+        events: page.events.length === 0 ? cached.events : [...cached.events, ...page.events],
+    };
 }

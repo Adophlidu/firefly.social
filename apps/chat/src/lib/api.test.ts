@@ -296,6 +296,35 @@ describe('getSessionHistory', () => {
         expect(history.streamIndex).toBe(3);
     });
 
+    it('asks for the lines after a cached stream cursor', async () => {
+        const fetchMock = vi.fn(async () => ({
+            status: 200,
+            json: async () => ({ ok: true, session: {}, from: 42, events: [], streamIndex: 42 }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        const history = await getSessionHistory('wrun_1', 42);
+
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/sessions/wrun_1/history?from=42`, {
+            headers: { Authorization: 'Bearer t' },
+        });
+        expect(history.from).toBe(42);
+    });
+
+    it('omits a cursor that would ask for the whole thread', async () => {
+        const fetchMock = vi.fn(async () => ({
+            status: 200,
+            json: async () => ({ ok: true, session: {}, events: [] }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        await getSessionHistory('wrun_1', 0);
+
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/sessions/wrun_1/history`, {
+            headers: { Authorization: 'Bearer t' },
+        });
+    });
+
     it('rejects with the HTTP status so a 404 can be told apart', async () => {
         vi.stubGlobal(
             'fetch',
