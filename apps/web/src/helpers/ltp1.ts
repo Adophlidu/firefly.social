@@ -567,9 +567,10 @@ export interface Ltp1TokenPageAssets {
  *
  * - With the `?chainId=&address=` switcher params, the page is that one
  *   `platform_info` entry.
- * - Without them, the page lists every resolvable entry and publishes about one:
- *   the backend's default chain when the coin is that chain's native coin (BNB
- *   on BSC, POL on Polygon), else the Ethereum mainnet entry, else the default
+ * - Without them, the page lists every resolvable entry and publishes about one.
+ *   A coin that is a chain's native coin publishes as that native coin (the
+ *   default chain's, else Ethereum's, else the first: BNB on BSC, ETH on
+ *   mainnet); any other coin as its Ethereum mainnet entry, else the default
  *   chain's entry, else the first resolvable one.
  * - A coin without `platform_info` falls back to the spec's native registry
  *   (Bitcoin, Solana, Ether on mainnet).
@@ -612,8 +613,13 @@ export function resolveLtp1TokenPageAssets({
     const defaultAddress = token.address ?? '';
     const isDefaultEntry = ({ entry }: (typeof resolved)[number]) =>
         entry.chain_id === token.chainId && isSamePlatformAddress(entry.token_address.trim(), defaultAddress);
+    // The token of a coin-id page often carries no chain of its own, so a coin that is a
+    // chain's gas token is recognised from its entries, not from the default chain.
+    const natives = resolved.filter(({ asset }) => asset.kind === 'native');
     const primary =
-        resolved.find((item) => isDefaultEntry(item) && item.asset.kind === 'native') ??
+        natives.find(isDefaultEntry) ??
+        natives.find(({ entry }) => entry.chain_id === LTP1_ETHEREUM_CHAIN_ID) ??
+        natives[0] ??
         resolved.find(({ entry }) => entry.chain_id === LTP1_ETHEREUM_CHAIN_ID) ??
         resolved.find(isDefaultEntry) ??
         resolved[0];

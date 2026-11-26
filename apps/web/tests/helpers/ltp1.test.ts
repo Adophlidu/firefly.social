@@ -397,6 +397,20 @@ describe('resolveLtp1TokenPageAssets (backend single_token shapes, 2026-11-26)',
         ],
     };
 
+    test('a coin-id page without a chain of its own still publishes about the native coin', () => {
+        // The token worker returns no chainId/address for `/token/cex/<coin id>`.
+        const { chainId: _chainId, address: _address, ...bnb } = binancecoin;
+        expect(resolveLtp1TokenPageAssets({ token: bnb })?.asset.assetId).toBe('eip155:56/slip44:60');
+
+        const { chainId: _ethChainId, address: _ethAddress, ...eth } = ethereum;
+        expect(resolveLtp1TokenPageAssets({ token: eth })?.asset.assetId).toBe('eip155:1/slip44:60');
+
+        const { chainId: _usdcChainId, address: _usdcAddress, ...usdcCoin } = usdc;
+        expect(resolveLtp1TokenPageAssets({ token: usdcCoin })?.asset.assetId).toBe(
+            `eip155:1/erc20:${USDC_MAINNET.toLowerCase()}`,
+        );
+    });
+
     test('BNB default page: publishes about BSC BNB, lists the mainnet ERC-20 too', () => {
         const page = resolveLtp1TokenPageAssets({ token: binancecoin })!;
         expect(page.asset).toMatchObject({ assetId: 'eip155:56/slip44:60', name: 'BNB', symbol: 'BNB', decimals: 18 });
