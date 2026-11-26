@@ -13,6 +13,7 @@ import type { StateSnapshot } from 'react-virtuoso';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { FeedLinkPrefetchContext } from '#/contexts/FeedLinkPrefetchContext.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { useForcedListQueryResult } from '#/hooks/useForcedListQueryResult.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsSignedIn } from '#/hooks/useIsSignedIn.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
@@ -63,12 +64,13 @@ export function ListInPage<T = unknown, C = unknown>({
     const isLogin = isNotSocialSource ? isSignedIn : isLoginSocial;
 
     const listKey = VirtualListProps?.listKey;
+    const forcedQueryResult = useForcedListQueryResult(queryResult);
 
     return (
         <FeedLinkPrefetchContext.Provider value>
             <GenericListInPage
                 {...rest}
-                queryResult={queryResult}
+                queryResult={forcedQueryResult}
                 VirtualListProps={VirtualListProps}
                 loadingFallback={rest.loadingFallback ?? (isFeed ? <FeedSkeleton /> : undefined)}
                 loginFallback={

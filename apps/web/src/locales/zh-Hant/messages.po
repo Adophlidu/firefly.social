@@ -9402,3 +9402,48 @@ msgstr "讚"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "請透過 Farcaster 確認登入。"
+
+#. Developer settings tab
+#. js-lingui-explicit-id
+msgid "settings.developer"
+msgstr "開發者"
+
+#. Developer settings: shared list fixture
+#. js-lingui-explicit-id
+msgid "settings.developer.lists"
+msgstr "列表資料"
+
+#. Developer settings: shared list fixture
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.description"
+msgstr "讓所有列表顯示成請求沒有回傳內容，或請求失敗。需要登入的列表請先登入。"
+
+#. Developer settings: lists show real API data
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.live"
+msgstr "真實資料"
+
+#. Developer settings: lists show real API data
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.live.description"
+msgstr "列表顯示介面回傳的內容。"
+
+#. Developer settings: lists show the empty placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.empty"
+msgstr "空資料"
+
+#. Developer settings: lists show the empty placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.empty.description"
+msgstr "列表顯示空狀態。"
+
+#. Developer settings: lists show the error placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.error"
+msgstr "錯誤"
+
+#. Developer settings: lists show the error placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.error.description"
+msgstr "列表顯示錯誤狀態。"

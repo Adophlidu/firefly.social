@@ -9402,3 +9402,48 @@ msgstr "いいね"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Farcaster でログインを確認してください。"
+
+#. Developer settings tab
+#. js-lingui-explicit-id
+msgid "settings.developer"
+msgstr "開発者"
+
+#. Developer settings: shared list fixture
+#. js-lingui-explicit-id
+msgid "settings.developer.lists"
+msgstr "リストデータ"
+
+#. Developer settings: shared list fixture
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.description"
+msgstr "すべてのリストを、リクエストが空を返したか失敗したかのように表示します。ログインが必要なリストは、先にログインしてください。"
+
+#. Developer settings: lists show real API data
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.live"
+msgstr "実際のデータ"
+
+#. Developer settings: lists show real API data
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.live.description"
+msgstr "リストには API が返した内容が表示されます。"
+
+#. Developer settings: lists show the empty placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.empty"
+msgstr "空"
+
+#. Developer settings: lists show the empty placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.empty.description"
+msgstr "リストは空の状態を表示します。"
+
+#. Developer settings: lists show the error placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.error"
+msgstr "エラー"
+
+#. Developer settings: lists show the error placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.error.description"
+msgstr "リストはエラー状態を表示します。"

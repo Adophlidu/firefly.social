@@ -4,6 +4,7 @@ import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
 import { TextLink } from '#/app/[locale]/(settings)/components/TextLink.js';
+import { isProductionDeployment } from '#/helpers/isProductionDeployment.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 
 interface SettingLink {
@@ -29,6 +30,11 @@ export function SettingsList() {
             relatedLinks: ['/settings/mutes'],
         },
         { name: <Trans>More</Trans>, link: '/more' },
+        {
+            name: <Trans id="settings.developer">Developer</Trans>,
+            link: '/developer',
+            isHidden: isProductionDeployment(),
+        },
     ];
 
     return (

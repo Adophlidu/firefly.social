@@ -9450,3 +9450,48 @@ msgstr "Likes"
 
 msgid "Please confirm the login with Farcaster."
 msgstr "Please confirm the login with Farcaster."
+
+#. Developer settings tab
+#. js-lingui-explicit-id
+msgid "settings.developer"
+msgstr "Developer"
+
+#. Developer settings: shared list fixture
+#. js-lingui-explicit-id
+msgid "settings.developer.lists"
+msgstr "List data"
+
+#. Developer settings: shared list fixture
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.description"
+msgstr "Show every list as if its request returned no items, or failed. Sign in first when a list asks you to."
+
+#. Developer settings: lists show real API data
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.live"
+msgstr "Live data"
+
+#. Developer settings: lists show real API data
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.live.description"
+msgstr "Lists show what the APIs return."
+
+#. Developer settings: lists show the empty placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.empty"
+msgstr "Empty"
+
+#. Developer settings: lists show the empty placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.empty.description"
+msgstr "Lists show their empty placeholder."
+
+#. Developer settings: lists show the error placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.error"
+msgstr "Error"
+
+#. Developer settings: lists show the error placeholder
+#. js-lingui-explicit-id
+msgid "settings.developer.lists.error.description"
+msgstr "Lists show their error placeholder."
