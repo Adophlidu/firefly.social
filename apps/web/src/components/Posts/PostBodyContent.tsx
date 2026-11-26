@@ -23,7 +23,7 @@ import { memo, useMemo, useState } from 'react';
 
 import { TwitterArticleBody } from '#/components/Article/TwitterArticleBody.js';
 import { EmbedCards } from '#/components/EmbedCards/index.js';
-import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
+import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { NakedMarkup } from '#/components/Markup/NakedMarkup.js';
 import { PostMarkup } from '#/components/Markup/PostMarkup.js';
 import { FramePoll } from '#/components/Poll/FramePoll.js';
@@ -304,9 +304,9 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
             ) : null}
 
             {!isTokenPage ? (
-                <ErrorBoundary message="Failed to render embeds cards.">
+                <SilentErrorBoundary>
                     <EmbedCards post={post} />
-                </ErrorBoundary>
+                </SilentErrorBoundary>
             ) : null}
             {EncryptedContent}
 

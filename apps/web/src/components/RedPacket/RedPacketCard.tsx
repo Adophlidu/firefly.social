@@ -4,7 +4,7 @@ import { RedPacketIcon } from '@dimensiondev/icons/RedPacketIcon';
 import { Trans } from '@lingui/react/macro';
 import { Suspense } from 'react';
 
-import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
+import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { dynamic } from '#/esm/dynamic.js';
 import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -46,11 +46,11 @@ export function RedPacketCard(props: Props) {
                     </strong>
                 </div>
             </div>
-            <ErrorBoundary>
+            <SilentErrorBoundary>
                 <Suspense fallback={null}>
                     <RedPacketCardContent {...props} />
                 </Suspense>
-            </ErrorBoundary>
+            </SilentErrorBoundary>
         </div>
     );
 }
