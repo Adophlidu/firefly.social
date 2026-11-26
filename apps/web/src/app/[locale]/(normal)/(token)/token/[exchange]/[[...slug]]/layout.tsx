@@ -128,7 +128,7 @@ async function TokenPageLayoutContent(props: PropsWithChildren<Props>) {
                     <>
                         <TokenPerpsButtons className="mr-1" token={token} />
                         <MobileSwapButton
-                            className="mr-1 flex !gap-2 whitespace-nowrap !px-4 font-bold"
+                            className="mr-1 flex !gap-2 whitespace-nowrap !px-4 font-bold max-md:size-8 max-md:justify-center max-md:!px-0"
                             token={token}
                         />
                         <TokenAskChatButton
