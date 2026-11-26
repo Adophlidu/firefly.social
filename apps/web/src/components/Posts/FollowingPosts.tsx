@@ -2,6 +2,8 @@
 
 import { AsyncStatus, HomeTab, ScrollListKey, type SocialDiscoverSource, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { createIndicator, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import type { InfiniteData } from '@tanstack/react-query';
@@ -18,16 +20,19 @@ import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
 import { getPostDedupeKey } from '#/helpers/getPostDedupeKey.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
+import { developerListFixturesEnabled } from '#/helpers/isProductionDeployment.js';
 import { mergeThreadPostsWithoutSource } from '#/helpers/mergeThreadPosts.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { useListFixture } from '#/hooks/useForcedListQueryResult.js';
 import { useHomePostSourceParams } from '#/hooks/useHomeFeedParams.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { usePostNewItems } from '#/hooks/usePostNewItems.js';
 import { useSocialDiscoverSourcesWithWhitelist } from '#/hooks/useSocialDiscoverSourcesWithWhitelist.js';
 import type { Session } from '#/providers/types/Session.js';
 import type { Post, Profile } from '#/providers/types/SocialMedia.js';
+import type { ListFixture } from '#/store/useListFixtureStore.js';
 import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';
 import { useFarcasterProfileStore } from '#/store/useProfileStore/useFarcasterProfileStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
@@ -50,6 +55,22 @@ function selectFollowingPosts(data: InfiniteData<Pageable<Post, PageIndicator>>)
 
 function sourceRequiresFirefly(source: SocialDiscoverSource) {
     return source === Source.Farcaster || source === Source.Twitter;
+}
+
+function FollowingPostsEmptyMessage() {
+    return <Trans>Follow more friends to continue exploring on {resolveSourceName(Source.Posts)}.</Trans>;
+}
+
+function FollowingPostsFixtureView({ listFixture }: { listFixture: Exclude<ListFixture, 'live'> }) {
+    if (listFixture === 'error') return <LoadErrorFallback />;
+    return <NoResultsFallback message={<FollowingPostsEmptyMessage />} />;
+}
+
+/** Mounts only when developer fixtures are on, so production never subscribes to that store. */
+function FollowingSignedInEmpty() {
+    const listFixture = useListFixture();
+    if (listFixture === 'live') return <FollowingEmptyGuide />;
+    return <FollowingPostsFixtureView listFixture={listFixture} />;
 }
 
 const FollowingPostsTimeline = memo(function FollowingPostsTimeline({
@@ -109,11 +130,21 @@ const FollowingPostsTimeline = memo(function FollowingPostsTimeline({
                     getPostItemContent(index, post, `${ScrollListKey.Following}:${Source.Posts}:${scope}`),
             }}
             NoResultsFallbackProps={{
-                message: <Trans>Follow more friends to continue exploring on {resolveSourceName(Source.Posts)}.</Trans>,
+                message: <FollowingPostsEmptyMessage />,
             }}
         />
     );
 });
+
+/**
+ * Rewriting this timeline's query result still leaves its rows on screen.
+ * Unmount the timeline while a developer fixture is on.
+ */
+function FollowingPostsTimelineGate(props: FollowingPostsTimelineProps) {
+    const listFixture = useListFixture();
+    if (listFixture !== 'live') return <FollowingPostsFixtureView listFixture={listFixture} />;
+    return <FollowingPostsTimeline {...props} />;
+}
 
 export const FollowingPosts = memo(function FollowingPosts() {
     const profiles = useCurrentProfilesAll();
@@ -167,7 +198,8 @@ export const FollowingPosts = memo(function FollowingPosts() {
         // guide to bind or pick follows; the sign-in prompt is for the genuinely signed-out.
         const signedIn = !!fireflySession || Object.values(sessions).some(Boolean);
         if (!signedIn) return <NotLoginFallback source={Source.Posts} />;
-        return <FollowingEmptyGuide />;
+        if (!developerListFixturesEnabled) return <FollowingEmptyGuide />;
+        return <FollowingSignedInEmpty />;
     }
 
     const identity = [
@@ -176,5 +208,8 @@ export const FollowingPosts = memo(function FollowingPosts() {
     ].join('|');
     const scope = resolveFollowingQueryScope(identity);
 
-    return <FollowingPostsTimeline profiles={profiles} scope={scope} sessions={sessions} sources={activeSources} />;
+    if (!developerListFixturesEnabled) {
+        return <FollowingPostsTimeline profiles={profiles} scope={scope} sessions={sessions} sources={activeSources} />;
+    }
+    return <FollowingPostsTimelineGate profiles={profiles} scope={scope} sessions={sessions} sources={activeSources} />;
 });
