@@ -28,6 +28,12 @@ overrides:
     '@types/node': 22.19.21
     '@types/react': ^19.2.18
     '@types/react-dom': ^19.2.4
+    # GHSA-qxc2-j82w-r537: helpers.fake RCE. @farcaster/core@0.18.11 only calls
+    # faker from test factories, which this repo does not invoke.
+    '@faker-js/faker@<10.5.0': 10.5.0
+    # GHSA-6475-r3vj-m8vf: region values must be a valid hostname label.
+    # resolveRegionConfig's signature matches 3.0.13; 4.4.0 brings its own @smithy/* 4 deps.
+    '@smithy/config-resolver@<4.4.0': 4.4.0
     '@walletconnect/logger': 3.0.2
     '@walletconnect/universal-provider': 2.23.9
     axios: '>=1.20.0'
@@ -39,16 +45,33 @@ overrides:
     browserslist: '>=4.28.7 <5.0.0'
     core-js-compat: 3.49.0
     crypto-js@<4.2.0: '>=4.2.0'
+    # GHSA-g7r4-m6w7-qqqr: wrangler 4.100.0 pins esbuild 0.27.3. 0.28.2 is already
+    # the esbuild apps/web depends on directly.
+    esbuild@>=0.27.3 <0.28.1: 0.28.2
+    # GHSA-848j-6mx2-7j84 has no patched release. The copy comes from
+    # vite-plugin-node-polyfills → crypto-browserify. 6.6.1 is the latest.
     elliptic: '>=6.6.1'
     fast-uri: '>=4.2.3 <5.0.0'
-    fast-xml-parser@>=4.1.3 <4.5.4: 4.5.6
+    # GHSA-gh4j-gqv2-49f6 and GHSA-474x-hrwr-fgx4. @aws-sdk/core@3.658.1 pins
+    # fast-xml-parser 4.4.1. 5.12 keeps XMLParser, addEntity, and the options
+    # that parser passes (attributeNamePrefix, htmlEntities, tagValueProcessor).
+    fast-xml-parser: '>=5.12.0 <6'
+    # GHSA-px8p-9vwx-vf98: satori pins fflate 0.7.3. The direct dependency is already 0.7.5.
+    fflate@>=0.7.0 <0.7.5: 0.7.5
     flatted: '>=3.4.2'
     follow-redirects: '>=1.16.2 <2.0.0'
     glob@10: '>=10.5.0'
     glob@11: '>=11.1.0'
+    # GHSA-h7mg-cq63-vhpq and the other Hono advisories fixed in 4.13.16.
+    # accounts and mppx still resolve 4.13.14. Direct dependencies are ^4.13.18.
+    hono@>=4.0.0 <4.13.16: 4.13.18
     h3@1: '>=1.15.6'
     isows: 1.0.7
     js-cookie: '>=3.0.7'
+    # GHSA-hqr4-qq8f-hg3x, GHSA-mjw6-4jj6-33hc, GHSA-528h-pc64-c93x (stream-json)
+    # and the uuid 8 copy: @solana/web3.js loads jayson only as
+    # jayson/lib/client/browser. jayson 5 keeps that client and drops both deps.
+    jayson@<5: 5.0.0
     jotai: 2.19.1
     lodash: 4.18.1
     lodash-es: 4.18.1
@@ -57,6 +80,9 @@ overrides:
     # and access lists. 0.8.2 is additive on the surface accounts@0.8.10 uses
     # (`Mppx`, callable `tempo`).
     mppx: '>=0.8.2 <0.9.0'
+    # GHSA-7qx7-33qx-rqx2 and the other Next.js advisories through 16.4.4.
+    # Apps pin 16.4.6; nuqs and @vercel/analytics were still peer-installing 16.4.2.
+    next@>=16.0.0 <16.4.5: 16.4.6
     nodemailer: '>=10.1.4 <11.0.0'
     pbkdf2: '>=3.1.7 <4.0.0'
     picomatch@2: '>=2.3.2'
@@ -87,6 +113,8 @@ overrides:
     rolldown-plugin-dts>typescript: npm:@typescript/typescript6@^6.0.0
     tsdown>typescript: npm:@typescript/typescript6@^6.0.0
     typescript: npm:@typescript/typescript6@^6.0.0
+    # GHSA-w5hq-g745-h8pq: @smithy/middleware-retry imports { v4 } from 'uuid'.
+    uuid@<11.1.1: 11.1.1
     uint8arrays: 3.1.1
     # Cap below 8: undici 8 removed `connect.socketPath` support, which Nitro's
     # dev worker uses to fetch over its Unix socket. With 8.x, every dev request
@@ -95,9 +123,14 @@ overrides:
     undici: '>=7.30.1 <8'
     use-sync-external-store: 1.5.0
     valibot: '>=1.4.2 <2.0.0'
-    # GHSA-mrhx-c7xc-m3w5 / CVE-2023-54404: zod 4.x through 4.6.5 OOMs on
-    # oversized constrained arrays. Floor the 4.x line at the patched release.
-    # Apps still on the v3 API import from 'zod/v3' under the same package.
+    # GHSA-fg4m-w35q-vfg2: deepMerge prototype pollution. @park-ui/panda-preset
+    # only reads anatomy objects. Sibling @zag-js 0.58 packages import
+    # createMachine and guards, which 0.82.2 still exports.
+    '@zag-js/core@<0.82.2': 0.82.2
+    # GHSA-mrhx-c7xc-m3w5: zod 4.x through 4.6.5 OOMs on oversized constrained
+    # arrays ($ZodArray). Floor the 4.x line at the patched release. zod 3 is
+    # still required by @reown/appkit, @atproto, abitype and @lens-protocol;
+    # replacing it with zod 4 changes the default import those packages call.
     zod@4: '>=4.6.6 <5.0.0'
     ws@8: '>=8.21.3'
     wrangler: '>=4.59.1'
