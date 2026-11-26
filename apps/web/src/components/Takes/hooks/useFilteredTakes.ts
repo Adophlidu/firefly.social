@@ -7,6 +7,7 @@ import {
     takeLiveBadgeQueryOptions,
     toTakeLiveBadgeState,
 } from '#/components/Takes/hooks/useTakeLiveBadge.js';
+import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import { hasTakeBadgeSnapshot, resolveTakeBadgeTarget } from '#/helpers/ltp1TakeBadges.js';
 import { readTakeContext, type TakeTarget } from '#/helpers/ltp1Takes.js';
 import {
@@ -30,27 +31,34 @@ interface UseFilteredTakesOptions {
     /** Resets the filter when the list is mounted for another page. */
     scopeKey: string;
     target?: TakeTarget;
+    /** Drops posts the query matched but the page does not list (e.g. a same-symbol token on a symbol query). */
+    acceptPost?: (post: Post, context: Ltp1Context | null) => boolean;
     queryResult: InfiniteQueryResultLike<Post>;
 }
 
 /**
- * Applies the Takes tab filter to the loaded posts on the client, reusing the
- * live badge queries for "Only users with positions". Posts after the first
- * undecided one stay hidden until it resolves, and sparse matches pull further
- * pages (bounded) while the list shows its loading state.
+ * Applies `acceptPost` and the Takes tab filter to the loaded posts on the
+ * client, reusing the live badge queries for "Only users with positions".
+ * Posts after the first undecided one stay hidden until it resolves, and sparse
+ * matches pull further pages (bounded) while the list shows its loading state.
  */
 export function useFilteredTakes({
     surface,
     scopeKey,
     target,
+    acceptPost,
     queryResult,
 }: UseFilteredTakesOptions): InfiniteQueryResultLike<Post> {
     const filter = useTakesFilterStore((state) => (surface ? state.filters[surface] : EMPTY_TAKES_FILTER));
     const resetFilter = useTakesFilterStore((state) => state.resetFilter);
     const isActive = isTakesFilterActive(filter);
 
-    const posts = queryResult.data;
-    const contexts = useMemo(() => posts.map((post) => readTakeContext(post)), [posts]);
+    const { posts, contexts } = useMemo(() => {
+        const all = queryResult.data.map((post) => ({ post, context: readTakeContext(post) }));
+        const accepted = acceptPost ? all.filter(({ post, context }) => acceptPost(post, context)) : all;
+        return { posts: accepted.map(({ post }) => post), contexts: accepted.map(({ context }) => context) };
+    }, [queryResult.data, acceptPost]);
+    const isNarrowed = isActive || !!acceptPost;
 
     useEffect(() => {
         if (!surface) return;
@@ -100,10 +108,14 @@ export function useFilteredTakes({
     const autoPages = useRef(0);
     useEffect(() => {
         autoPages.current = 0;
-    }, [filter]);
+    }, [filter, scopeKey]);
 
     const shouldFetchMore =
-        isActive && !pending && visible.length < MIN_VISIBLE_TAKES && hasNextPage && autoPages.current < MAX_AUTO_PAGES;
+        isNarrowed &&
+        !pending &&
+        visible.length < MIN_VISIBLE_TAKES &&
+        hasNextPage &&
+        autoPages.current < MAX_AUTO_PAGES;
     useEffect(() => {
         if (!shouldFetchMore || isFetching || isFetchingNextPage) return;
         autoPages.current += 1;
@@ -113,9 +125,9 @@ export function useFilteredTakes({
     return useMemo(
         () => ({
             ...queryResult,
-            data: isActive ? visible : posts,
-            isFetching: isFetching || (isActive && (pending || shouldFetchMore)),
+            data: visible,
+            isFetching: isFetching || (isNarrowed && (pending || shouldFetchMore)),
         }),
-        [queryResult, isActive, visible, posts, isFetching, pending, shouldFetchMore],
+        [queryResult, isNarrowed, visible, isFetching, pending, shouldFetchMore],
     );
 }

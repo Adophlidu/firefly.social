@@ -8,6 +8,7 @@ import {
     ltp1PerpsQueryFilter,
     ltp1PolymarketEventQueryFilter,
     ltp1TokenQueryFilter,
+    ltp1TokenSymbolQueryFilter,
 } from '#/helpers/ltp1Queries.js';
 
 /** Spec §2: exactly one mode, 1–10 values. */
@@ -72,5 +73,44 @@ describe('LTP-1 query filters', () => {
         });
         expectValidFilter(filter);
         expect(() => ltp1TokenQueryFilter('ltp1/entity/abc')).toThrow();
+    });
+
+    test('multi-chain token: symbol labels of asset and swap Takes plus the publishing asset digest, in one query', async () => {
+        const tag = await ltp1AssetDigestTag('eip155:1/slip44:60');
+        const filter = ltp1TokenSymbolQueryFilter('ETH', tag);
+        expect(filter).toEqual({
+            oneOf: [
+                'ltp1/ticker/eth',
+                'ltp1/fromAsset/symbol/eth',
+                'ltp1/toAsset/symbol/eth',
+                'ltp1/asset/5paurb32b6ust5hvniypcqxjuuhpoukk',
+                'ltp1/fromAsset/5paurb32b6ust5hvniypcqxjuuhpoukk',
+                'ltp1/toAsset/5paurb32b6ust5hvniypcqxjuuhpoukk',
+            ],
+        });
+        expectValidFilter(filter);
+    });
+
+    test("multi-chain token: web's and Android's slugs both, never a value that breaks the Lens tsquery", async () => {
+        const tag = await ltp1AssetDigestTag('eip155:1/slip44:60');
+        const dotted = ltp1TokenSymbolQueryFilter('USDC.e', tag);
+        expect('oneOf' in dotted && dotted.oneOf.slice(0, 6)).toEqual([
+            'ltp1/ticker/usdc.e',
+            'ltp1/ticker/usdc-e',
+            'ltp1/fromAsset/symbol/usdc.e',
+            'ltp1/fromAsset/symbol/usdc-e',
+            'ltp1/toAsset/symbol/usdc.e',
+            'ltp1/toAsset/symbol/usdc-e',
+        ]);
+        expectValidFilter(dotted);
+
+        const operators = ltp1TokenSymbolQueryFilter('A&B', tag);
+        expect('oneOf' in operators && operators.oneOf.filter((value) => !value.includes('5paurb'))).toEqual([
+            'ltp1/ticker/a-b',
+            'ltp1/fromAsset/symbol/a-b',
+            'ltp1/toAsset/symbol/a-b',
+        ]);
+        // A symbol with nothing slug-able still queries the digest.
+        expect(ltp1TokenSymbolQueryFilter('  ', tag)).toEqual(ltp1TokenQueryFilter(tag));
     });
 });

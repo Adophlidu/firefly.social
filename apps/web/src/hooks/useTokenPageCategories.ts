@@ -8,7 +8,7 @@ import { useSearchParams } from 'next/navigation.js';
 import { useMemo } from 'react';
 
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
-import { type Ltp1ResolvedTokenAsset, resolveLtp1TokenAsset } from '#/helpers/ltp1.js';
+import { type Ltp1TokenPageAssets, resolveLtp1TokenPageAssets } from '#/helpers/ltp1.js';
 import { resolveTokenHoldersTarget } from '#/helpers/resolveTokenHoldersTarget.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
 import { useTokenHolders } from '#/hooks/useTokenHolders.js';
@@ -34,18 +34,18 @@ export function useTokenHoldersTarget(token?: CoinGeckoToken | null) {
 }
 
 /**
- * Resolve the page's active LTP-1 asset identity (honouring the `?chainId=&address=`
+ * Resolve the page's LTP-1 asset identities (honouring the `?chainId=&address=`
  * switcher params; NO trending-contracts fallback — a wrong contract would publish
- * wrong on-chain metadata). Null ⇒ the page hides the Comments tab (cex coins,
- * contracts without known decimals).
+ * wrong on-chain metadata). Null ⇒ the page hides the Takes tab (cex coins,
+ * unknown chains, contracts without known decimals).
  */
-export function useLtp1TokenAsset(token?: CoinGeckoToken | null): Ltp1ResolvedTokenAsset | null {
+export function useLtp1TokenPageAssets(token?: CoinGeckoToken | null): Ltp1TokenPageAssets | null {
     const search = useSearchParams();
     const paramChainId = search.get('chainId');
     const paramAddress = search.get('address');
     return useMemo(
         () =>
-            resolveLtp1TokenAsset({
+            resolveLtp1TokenPageAssets({
                 token,
                 chainId: paramChainId ? Number(paramChainId) : undefined,
                 address: paramAddress || undefined,
@@ -66,7 +66,7 @@ export function useTokenPageCategories(token?: CoinGeckoToken | null) {
     const isMedium = useIsMedium();
     const target = useTokenHoldersTarget(token);
     const { isAvailable } = useTokenHolders(target);
-    const ltp1Asset = useLtp1TokenAsset(token);
+    const ltp1Assets = useLtp1TokenPageAssets(token);
 
     return useMemo(() => {
         const tokenId = token?.id;
@@ -81,8 +81,8 @@ export function useTokenPageCategories(token?: CoinGeckoToken | null) {
             : compact([isAvailable ? TokenCategory.Holders : null, ...TOKEN_CATEGORIES]);
         // Holders, when present, is always first, so index 1 lands right after it.
         const withComments = [...base];
-        if (FEATURE_FLAGS.comments && ltp1Asset) withComments.splice(1, 0, TokenCategory.Comments);
+        if (FEATURE_FLAGS.comments && ltp1Assets) withComments.splice(1, 0, TokenCategory.Comments);
 
         return compact([...withComments, isMedium ? null : TokenCategory.About]);
-    }, [isAvailable, isMedium, ltp1Asset, token]);
+    }, [isAvailable, isMedium, ltp1Assets, token]);
 }

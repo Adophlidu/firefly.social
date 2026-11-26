@@ -51,7 +51,7 @@ vi.mock('#/hooks/prediction/useBetsEventBySlug.js', () => ({ useBetsEventBySlug:
 vi.mock('#/services/postHyperliquidInfo.js', () => ({ postHyperliquidInfo: vi.fn() }));
 
 import { TakeQuotedCard } from '#/components/Takes/TakeQuotedCard.js';
-import { LTP1_CONTEXT_ATTRIBUTE_KEY, ltp1TokenEnvelope } from '#/helpers/ltp1.js';
+import { LTP1_CONTEXT_ATTRIBUTE_KEY, ltp1TokenEnvelope, resolveLtp1EvmNativeAsset } from '#/helpers/ltp1.js';
 import { type Ltp1Context, readLtp1Context } from '#/helpers/ltp1Contexts.js';
 
 function parse(envelope: unknown): Ltp1Context {
@@ -263,6 +263,24 @@ describe('onchain-asset', () => {
             }),
         );
         expect(screen.getByText('TokenCard coin:ethereum')).toBeTruthy();
+    });
+
+    test.each([
+        [56, 'binancecoin'],
+        [8453, 'ethereum'],
+        [137, 'polygon-ecosystem-token'],
+        [43114, 'avalanche-2'],
+    ])("chain %i's native coin renders the %s card", (chainId, coingeckoId) => {
+        const native = resolveLtp1EvmNativeAsset(chainId)!;
+        render(createElement(TakeQuotedCard, { context: parse(ltp1TokenEnvelope(native)) }));
+        expect(screen.getByText(`TokenCard coin:${coingeckoId}`)).toBeTruthy();
+    });
+
+    test('a native coin of a chain without a CoinGecko coin renders no card', () => {
+        const { container } = render(
+            createElement(TakeQuotedCard, { context: parse(ltp1TokenEnvelope(resolveLtp1EvmNativeAsset(4663)!)) }),
+        );
+        expect(container.querySelector('[data-testid="take-card-onchain-asset"]')).toBeNull();
     });
 
     test('hidden on its own token page', () => {

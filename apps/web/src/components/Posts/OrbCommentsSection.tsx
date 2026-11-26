@@ -13,6 +13,7 @@ import { OrbCommentCell } from '#/components/Posts/OrbCommentCell.js';
 import { OrbReplies } from '#/components/Posts/OrbReplies.js';
 import { useFilteredTakes } from '#/components/Takes/hooks/useFilteredTakes.js';
 import { TakeCell } from '#/components/Takes/TakeCell.js';
+import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import type { Ltp1TagsFilter } from '#/helpers/ltp1Queries.js';
 import { readTakeContext, type TakeTarget } from '#/helpers/ltp1Takes.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
@@ -39,6 +40,8 @@ export interface OrbCommentsSectionProps {
     renderBadge: (post: Post) => ReactNode;
     /** The page's own market / token: Takes about it render without their card. */
     target?: TakeTarget;
+    /** Drops matched posts the page does not list (see `useFilteredTakes`). */
+    acceptPost?: (post: Post, context: Ltp1Context | null) => boolean;
     /** Reply-compose payload carrying the replier's own position (surface-specific). */
     replyComposeOptions: () => CommentComposeOptions;
     /** Optional sport teams [home (index 0), away (index 1)] forwarded to badges (Polymarket only). */
@@ -63,6 +66,7 @@ export const OrbCommentsSection = memo(function OrbCommentsSection({
     replyComposeOptions,
     teams,
     target,
+    acceptPost,
     filterSurface,
 }: OrbCommentsSectionProps) {
     const listKey = `${ScrollListKey.Comment}:orb:${queryScopeKey}`;
@@ -74,7 +78,13 @@ export const OrbCommentsSection = memo(function OrbCommentsSection({
         getNextPageParam: (lastPage) => lastPage.nextIndicator?.id,
         select: (data) => data.pages.flatMap((x) => x.data),
     });
-    const filteredResult = useFilteredTakes({ surface: filterSurface, scopeKey: queryScopeKey, target, queryResult });
+    const filteredResult = useFilteredTakes({
+        surface: filterSurface,
+        scopeKey: queryScopeKey,
+        target,
+        acceptPost,
+        queryResult,
+    });
 
     return (
         <div className="px-4 pt-4">

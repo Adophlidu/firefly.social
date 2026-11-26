@@ -1,6 +1,7 @@
 import { MetadataAttributeType } from '@dimensiondev/enums';
-import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
+import { EthChainResolver } from '@dimensiondev/web3/resolvers/eth';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 
 import { encodeBase32Unpadded } from '#/helpers/lpt1.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
@@ -66,6 +67,8 @@ export const LTP1_BITCOIN_NETWORK = 'bip122:000000000019d6689c085ae165831e93';
 export const LTP1_SOLANA_ASSET_NAMESPACE = 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp';
 /** Solana's context `network` marker (spec §4.1): the bare chain name, not the CAIP-2 id. */
 export const LTP1_SOLANA_NETWORK = 'solana';
+
+const LTP1_ETHEREUM_CHAIN_ID = 1;
 
 /** CoinGecko chain id of Solana mainnet (the only non-EVM contract chain web resolves). */
 const LTP1_SOLANA_CHAIN_ID = 101;
@@ -461,21 +464,117 @@ export function resolveLtp1NativeCoinGeckoId(assetId: string): string | null {
 }
 
 /**
- * Resolve a token page's `{token, chainId?, address?}` onto the LTP-1 asset
- * identity, or null when the page cannot be encoded (⇒ the surface hides the
- * Comments tab):
- *
- * - Natives are checked BEFORE contracts, so the ETH `0xeee…` placeholder can
- *   never parse as an ERC-20 contract; only pages without a real contract
- *   address resolve to the native registry (an explicit contract param wins).
- * - Contracts need `platform_info` carrying decimals for the exact chain +
- *   address (the `?chainId=&address=` switcher params win) — decimals decide the
- *   asset id, so a missing value resolves to null instead of guessing.
- * - EVM contracts lowercase into `eip155:<chain>/erc20:<address>`; Solana mints
- *   keep their Base58 casing; anything else (cex coins, untracked chains,
- *   invalid addresses) is null.
+ * The native coin of an EVM chain web knows (viem chain metadata) as
+ * `eip155:<chain>/slip44:60`, or null for chains it does not know. Coin type 60
+ * on every chain (BNB and POL included) is outside the spec registry, but it is
+ * what the Android app writes on swap Takes and token pages, so web uses the
+ * same id to keep both apps' Takes on one token page.
  */
-export function resolveLtp1TokenAsset({
+export function resolveLtp1EvmNativeAsset(chainId: number): Ltp1ResolvedTokenAsset | null {
+    if (!Number.isSafeInteger(chainId) || chainId <= 0) return null;
+    let native: { name: string; symbol: string; decimals: number };
+    try {
+        native = EthChainResolver.nativeCurrency(chainId);
+    } catch {
+        return null;
+    }
+
+    return {
+        assetId: `eip155:${chainId}/slip44:60`,
+        network: `eip155:${chainId}`,
+        kind: 'native',
+        standard: 'slip44',
+        name: native.name,
+        symbol: native.symbol,
+        decimals: native.decimals,
+    };
+}
+
+/** The chain of an EVM native asset id (`eip155:<chain>/slip44:60`); null for anything else. */
+export function resolveLtp1EvmNativeChainId(assetId: string): number | null {
+    const match = /^eip155:([1-9][0-9]*)\/slip44:60$/.exec(assetId);
+    return match ? Number(match[1]) : null;
+}
+
+type Ltp1PlatformEntry = NonNullable<Ltp1TokenSource['platform_info']>[number];
+
+/**
+ * A chain's native coin as this token, or null. The coin's symbol must match
+ * the chain's native symbol so a platform entry without an address on a chain
+ * where the coin is not the gas token never becomes that chain's native asset.
+ */
+function resolveNativeEntry(token: Ltp1TokenSource, chainId: number, decimals: number): Ltp1ResolvedTokenAsset | null {
+    if (chainId === LTP1_SOLANA_CHAIN_ID) return token.id === 'solana' ? LTP1_NATIVE_REGISTRY.solana : null;
+    const native = resolveLtp1EvmNativeAsset(chainId);
+    if (!native || native.symbol?.toLowerCase() !== token.symbol?.toLowerCase()) return null;
+    return decimals === native.decimals ? native : null;
+}
+
+/**
+ * One `platform_info` entry as an LTP-1 asset. Natives (empty or placeholder
+ * address) are checked BEFORE contracts, so the ETH `0xeee…` placeholder can
+ * never parse as an ERC-20 contract. Contracts need integer decimals (they
+ * decide the asset id); EVM contracts lowercase into `eip155:<chain>/erc20:…`,
+ * Solana mints keep their Base58 casing; anything else is null.
+ */
+function resolvePlatformEntry(token: Ltp1TokenSource & { name: string }, entry: Ltp1PlatformEntry) {
+    const address = entry.token_address.trim();
+    if (!Number.isInteger(entry.decimals) || entry.decimals < 0) return null;
+    if (isNativeTokenAddress(address)) return resolveNativeEntry(token, entry.chain_id, entry.decimals);
+
+    if (entry.chain_id === LTP1_SOLANA_CHAIN_ID) {
+        if (!isValidAddressSolana(address)) return null;
+        return {
+            assetId: `${LTP1_SOLANA_ASSET_NAMESPACE}/token:${address}`,
+            network: LTP1_SOLANA_NETWORK,
+            kind: 'fungible-token',
+            standard: 'spl-token',
+            name: token.name,
+            symbol: token.symbol,
+            decimals: entry.decimals,
+        } satisfies Ltp1ResolvedTokenAsset;
+    }
+    if (isValidAddressEthereum(address)) {
+        return {
+            assetId: `eip155:${entry.chain_id}/erc20:${address.toLowerCase()}`,
+            network: `eip155:${entry.chain_id}`,
+            kind: 'fungible-token',
+            standard: 'erc20',
+            name: token.name,
+            symbol: token.symbol,
+            decimals: entry.decimals,
+        } satisfies Ltp1ResolvedTokenAsset;
+    }
+    return null;
+}
+
+function isSamePlatformAddress(a: string, b: string): boolean {
+    return isNativeTokenAddress(a) ? isNativeTokenAddress(b) : a.toLowerCase() === b.toLowerCase();
+}
+
+/** The assets a token page shows Takes about, and the one a Take published from it is about. */
+export interface Ltp1TokenPageAssets {
+    /** The asset a Take published from the page is about. */
+    asset: Ltp1ResolvedTokenAsset;
+    /** Every asset whose Takes the page lists, `asset` first; only `asset` when a chain is selected. */
+    assets: Ltp1ResolvedTokenAsset[];
+}
+
+/**
+ * Resolve a token page's `{token, chainId?, address?}` onto LTP-1 asset
+ * identities, or null when nothing can be encoded (⇒ the surface hides the
+ * Takes tab: cex coins, unknown chains, contracts without decimals).
+ *
+ * - With the `?chainId=&address=` switcher params, the page is that one
+ *   `platform_info` entry.
+ * - Without them, the page lists every resolvable entry and publishes about one:
+ *   the backend's default chain when the coin is that chain's native coin (BNB
+ *   on BSC, POL on Polygon), else the Ethereum mainnet entry, else the default
+ *   chain's entry, else the first resolvable one.
+ * - A coin without `platform_info` falls back to the spec's native registry
+ *   (Bitcoin, Solana, Ether on mainnet).
+ */
+export function resolveLtp1TokenPageAssets({
     token,
     chainId,
     address,
@@ -483,46 +582,57 @@ export function resolveLtp1TokenAsset({
     token?: Ltp1TokenSource | null;
     chainId?: number;
     address?: string;
-}): Ltp1ResolvedTokenAsset | null {
+}): Ltp1TokenPageAssets | null {
     if (!token?.id || !token.name) return null;
-    const resolvedChainId = chainId ?? token.chainId;
-    const resolvedAddress = address ?? token.address;
+    const source = { ...token, name: token.name };
+    const entries = token.platform_info ?? [];
 
-    const native = LTP1_NATIVE_REGISTRY[token.id];
-    const isEthPlaceholder = resolvedAddress?.toLowerCase() === ETH_NATIVE_TOKEN_ADDRESS;
-    if (native && (!resolvedAddress || isEthPlaceholder)) return native;
-
-    if (!resolvedAddress || !resolvedChainId) return null;
-    const platform = (token.platform_info ?? []).find(
-        (entry) =>
-            entry.chain_id === resolvedChainId && entry.token_address.toLowerCase() === resolvedAddress.toLowerCase(),
-    );
-    if (!platform || !Number.isInteger(platform.decimals) || platform.decimals < 0) return null;
-
-    if (resolvedChainId === LTP1_SOLANA_CHAIN_ID) {
-        if (!isValidAddressSolana(resolvedAddress)) return null;
-        return {
-            assetId: `${LTP1_SOLANA_ASSET_NAMESPACE}/token:${resolvedAddress}`,
-            network: LTP1_SOLANA_NETWORK,
-            kind: 'fungible-token',
-            standard: 'spl-token',
-            name: token.name,
-            symbol: token.symbol,
-            decimals: platform.decimals,
-        };
+    if (!entries.length) {
+        const native = LTP1_NATIVE_REGISTRY[token.id];
+        return native ? { asset: native, assets: [native] } : null;
     }
-    if (isValidAddressEthereum(resolvedAddress)) {
-        return {
-            assetId: `eip155:${resolvedChainId}/erc20:${resolvedAddress.toLowerCase()}`,
-            network: `eip155:${resolvedChainId}`,
-            kind: 'fungible-token',
-            standard: 'erc20',
-            name: token.name,
-            symbol: token.symbol,
-            decimals: platform.decimals,
-        };
+
+    if (chainId !== undefined || address !== undefined) {
+        const selectedChainId = chainId ?? token.chainId;
+        const selectedAddress = address ?? token.address ?? '';
+        const entry = entries.find(
+            (item) =>
+                item.chain_id === selectedChainId && isSamePlatformAddress(item.token_address.trim(), selectedAddress),
+        );
+        const asset = entry ? resolvePlatformEntry(source, entry) : null;
+        return asset ? { asset, assets: [asset] } : null;
     }
-    return null;
+
+    const resolved = entries.flatMap((entry) => {
+        const asset = resolvePlatformEntry(source, entry);
+        return asset ? [{ entry, asset }] : [];
+    });
+    if (!resolved.length) return null;
+
+    const defaultAddress = token.address ?? '';
+    const isDefaultEntry = ({ entry }: (typeof resolved)[number]) =>
+        entry.chain_id === token.chainId && isSamePlatformAddress(entry.token_address.trim(), defaultAddress);
+    const primary =
+        resolved.find((item) => isDefaultEntry(item) && item.asset.kind === 'native') ??
+        resolved.find(({ entry }) => entry.chain_id === LTP1_ETHEREUM_CHAIN_ID) ??
+        resolved.find(isDefaultEntry) ??
+        resolved[0];
+
+    const assets = [primary.asset];
+    for (const { asset } of resolved) {
+        if (!assets.some((item) => item.assetId === asset.assetId)) assets.push(asset);
+    }
+
+    return { asset: primary.asset, assets };
+}
+
+/** The asset a Take published from the token page is about (see `resolveLtp1TokenPageAssets`). */
+export function resolveLtp1TokenAsset(options: {
+    token?: Ltp1TokenSource | null;
+    chainId?: number;
+    address?: string;
+}): Ltp1ResolvedTokenAsset | null {
+    return resolveLtp1TokenPageAssets(options)?.asset ?? null;
 }
 
 /** Context network → `ltp1/network/…` tag (spec §4.1: EVM chain id, `bitcoin-mainnet`, `solana`). */

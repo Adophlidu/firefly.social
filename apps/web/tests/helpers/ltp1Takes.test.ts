@@ -8,6 +8,7 @@ import {
     formatLtp1PlatformName,
     isFireflyLensAppPost,
     isTakeAboutTarget,
+    isTakeAboutTokenAssets,
     readTakeContext,
     readTakeDetailContext,
     resolveLtp1AssetAddress,
@@ -79,6 +80,43 @@ describe('readTakeDetailContext', () => {
     });
 });
 
+describe('isTakeAboutTokenAssets', () => {
+    const USDC_MAINNET = 'eip155:1/erc20:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48';
+    const USDC_BASE = 'eip155:8453/erc20:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913';
+    const WETH = 'eip155:1/erc20:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2';
+    const usdcPage = [USDC_MAINNET, USDC_BASE];
+    const swap = context(LTP1_SPEC_EXAMPLES.s8_9_15.envelope, 'token-swap'); // WETH -> USDC mainnet
+
+    test('keeps asset Takes about any of the page assets and swaps with one on either side', () => {
+        expect(isTakeAboutTokenAssets(context(TOKEN_ENVELOPE, 'onchain-asset'), usdcPage)).toBe(true);
+        expect(isTakeAboutTokenAssets(swap, usdcPage)).toBe(true); // toAsset
+        expect(isTakeAboutTokenAssets(swap, [WETH])).toBe(true); // fromAsset
+    });
+
+    test('drops a same-symbol impostor: the label matched, the asset id does not', () => {
+        const impostor = context(
+            ltp1TokenEnvelope({
+                assetId: 'eip155:8453/erc20:0x1111111111111111111111111111111111111111',
+                network: 'eip155:8453',
+                kind: 'fungible-token',
+                standard: 'erc20',
+                name: 'USD Coin',
+                symbol: 'USDC',
+                decimals: 6,
+            }),
+            'onchain-asset',
+        );
+        expect(isTakeAboutTokenAssets(impostor, usdcPage)).toBe(false);
+        expect(isTakeAboutTokenAssets(swap, [USDC_BASE])).toBe(false);
+    });
+
+    test('other Take types are never about a token page', () => {
+        expect(
+            isTakeAboutTokenAssets(context(LTP1_SPEC_EXAMPLES.s8_9_5.envelope, 'hyperliquid-perp-market'), usdcPage),
+        ).toBe(false);
+    });
+});
+
 describe('isTakeAboutTarget', () => {
     const market = context(LTP1_SPEC_EXAMPLES.s8_9_1.envelope, 'polymarket-market');
     const perps = context(LTP1_SPEC_EXAMPLES.s8_9_5.envelope, 'hyperliquid-perp-market');
@@ -89,13 +127,21 @@ describe('isTakeAboutTarget', () => {
         expect(isTakeAboutTarget(market, { type: 'polymarket-event', eventId: '31552' })).toBe(true);
         expect(isTakeAboutTarget(market, { type: 'polymarket-event', eventId: '1' })).toBe(false);
         expect(isTakeAboutTarget(perps, { type: 'perps-market', coin: 'BTC' })).toBe(true);
-        expect(isTakeAboutTarget(perps, { type: 'token', assetId: 'BTC' })).toBe(false);
-        expect(isTakeAboutTarget(token, { type: 'token', assetId: token.asset.assetId })).toBe(true);
+        expect(isTakeAboutTarget(perps, { type: 'token', assetId: 'BTC', assetIds: ['BTC'] })).toBe(false);
+        expect(
+            isTakeAboutTarget(token, { type: 'token', assetId: token.asset.assetId, assetIds: [token.asset.assetId] }),
+        ).toBe(true);
         expect(isTakeAboutTarget(market, undefined)).toBe(false);
     });
 
     test('trade Takes always keep their trade row', () => {
         expect(isTakeAboutTarget(trade, { type: 'perps-market', coin: 'BTC' })).toBe(false);
+    });
+
+    test('a multi-chain token page drops the card of a Take about any of its assets, publishing or not', () => {
+        const assetIds = ['eip155:1/erc20:0xother', token.asset.assetId];
+        expect(isTakeAboutTarget(token, { type: 'token', assetId: assetIds[0], assetIds })).toBe(true);
+        expect(isTakeAboutTarget(token, { type: 'token', assetId: assetIds[0], assetIds: [assetIds[0]] })).toBe(false);
     });
 });
 

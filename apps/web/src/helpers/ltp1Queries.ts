@@ -1,5 +1,5 @@
 import { lpt1EventQueryTags, lpt1ItemTag } from '#/helpers/lpt1.js';
-import { ltp1PerpsEntityTags } from '#/helpers/ltp1.js';
+import { ltp1LabelTag, ltp1PerpsEntityTags } from '#/helpers/ltp1.js';
 
 /**
  * Lens tag filters for every LTP-1 surface. The Lens API accepts exactly one
@@ -37,14 +37,58 @@ export function ltp1PerpsQueryFilter(entityDigestTag: string, coin: string): Ltp
     return { oneOf: ltp1PerpsEntityTags(entityDigestTag, coin) };
 }
 
+/** The three tags of one asset digest: asset commentary and swaps on either side. */
+export function ltp1TokenDigestTags(assetDigestTag: string): string[] {
+    const prefix = 'ltp1/asset/';
+    if (!assetDigestTag.startsWith(prefix)) throw new Error(`Not an LTP-1 asset tag: "${assetDigestTag}"`);
+    const digest = assetDigestTag.slice(prefix.length);
+    return [assetDigestTag, `ltp1/fromAsset/${digest}`, `ltp1/toAsset/${digest}`];
+}
+
 /**
  * A token's feed: asset commentary (`ltp1/asset/<d>`) and swaps on either side
  * (`ltp1/fromAsset/<d>`, `ltp1/toAsset/<d>`). The three tags share one digest
  * (`ltp1:asset:<assetId>`), so this takes the `ltp1/asset/…` tag the page caches.
  */
 export function ltp1TokenQueryFilter(assetDigestTag: string): Ltp1TagsFilter {
-    const prefix = 'ltp1/asset/';
-    if (!assetDigestTag.startsWith(prefix)) throw new Error(`Not an LTP-1 asset tag: "${assetDigestTag}"`);
-    const digest = assetDigestTag.slice(prefix.length);
-    return { oneOf: [assetDigestTag, `ltp1/fromAsset/${digest}`, `ltp1/toAsset/${digest}`] };
+    return { oneOf: ltp1TokenDigestTags(assetDigestTag) };
+}
+
+/** Lens joins `oneOf` values into one tsquery, so one value with an operator fails the whole query (verified live). */
+const TSQUERY_OPERATOR_PATTERN = /[&|!():*<>'\\\s]/u;
+
+/** Android's label slug: lowercase, every run of non `[a-z0-9]` characters becomes one `-`. */
+function androidLabelSlug(label: string): string {
+    return label
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
+/**
+ * A multi-chain coin's feed: every Take labelled with its symbol (`ltp1/ticker/…`
+ * on asset Takes, `ltp1/{from,to}Asset/symbol/…` on swaps, in web's and
+ * Android's slug spellings) plus the publishing asset's digest tags. A symbol
+ * is not an identity, so the page keeps only Takes whose context names one of
+ * its assets (`isTakeAboutTokenAssets`).
+ */
+export function ltp1TokenSymbolQueryFilter(symbol: string, assetDigestTag: string): Ltp1TagsFilter {
+    // Spec §4.3: swap symbol labels drop every `$`.
+    const swapSymbol = symbol.replaceAll('$', '');
+    const labels = [
+        ['ltp1/ticker/', symbol],
+        ['ltp1/ticker/', androidLabelSlug(symbol)],
+        ...(['fromAsset', 'toAsset'] as const).flatMap((role) => [
+            [`ltp1/${role}/symbol/`, swapSymbol],
+            [`ltp1/${role}/symbol/`, androidLabelSlug(symbol)],
+        ]),
+    ].flatMap(([prefix, label]) => {
+        try {
+            const tag = ltp1LabelTag(prefix, label);
+            return TSQUERY_OPERATOR_PATTERN.test(tag) ? [] : [tag];
+        } catch {
+            return []; // the label slugs to nothing
+        }
+    });
+    return { oneOf: [...new Set([...labels, ...ltp1TokenDigestTags(assetDigestTag)])] };
 }

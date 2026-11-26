@@ -96,7 +96,13 @@ describe('selector options', () => {
 
     test('turns the page target into a badge target for legacy comments', () => {
         expect(resolvePageBadgeTarget({ type: 'perps-market', coin: 'BTC' })).toEqual({ family: 'perps', coin: 'BTC' });
-        expect(resolvePageBadgeTarget({ type: 'token', assetId: 'eip155:1/slip44:60' })).toEqual({
+        expect(
+            resolvePageBadgeTarget({
+                type: 'token',
+                assetId: 'eip155:1/slip44:60',
+                assetIds: ['eip155:1/slip44:60', 'eip155:8453/slip44:60'],
+            }),
+        ).toEqual({
             family: 'token',
             chainId: 1,
             address: null,

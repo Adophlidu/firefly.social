@@ -1,9 +1,9 @@
 import { PolymarketBetType, PredictionPlatform } from '@dimensiondev/enums';
-import { EthChainResolver } from '@dimensiondev/web3/resolvers/eth';
 import { isNativeTokenAddress, isZeroAddressEthereum } from '@dimensiondev/web3/utils/isZeroAddress';
 import { BigNumber } from 'bignumber.js';
 
 import { isCrossChainSwap } from '#/helpers/isCrossChainSwap.js';
+import { resolveLtp1EvmNativeAsset } from '#/helpers/ltp1.js';
 import type { Ltp1CreatorIdentities, Ltp1IdentityPlatform } from '#/helpers/ltp1Contexts.js';
 import {
     isLtp1PolymarketEventId,
@@ -251,24 +251,11 @@ export function toLtp1PerpTradeInput(activity: PerpsActivity): Ltp1PerpTradeInpu
 
 // ---- Swap activity → token-swap ----------------------------------------------------
 
-/** The native coin of a chain web supports (viem chain metadata), or null for chains it does not know. */
-function getEvmNativeCurrency(chainId: number): { name: string; symbol: string; decimals: number } | null {
-    try {
-        const { name, symbol, decimals } = EthChainResolver.nativeCurrency(chainId);
-        return { name, symbol, decimals };
-    } catch {
-        return null;
-    }
-}
-
 /**
  * A swap token as an LTP-1 asset: ERC-20 contracts by chain + lowercased
  * address, and a chain's native coin (any native placeholder address) as
- * `eip155:<chain>/slip44:60` with that chain's native name / symbol / decimals.
- * The Android app writes `slip44:60` for the native coin of every EVM chain
- * (BNB and POL included) on both swap Takes and token pages, so the same id
- * keeps the two apps' Takes on one token page. Natives of chains web does not
- * know (non-EVM legs included) resolve to null.
+ * the id token pages use (`resolveLtp1EvmNativeAsset`). Natives of chains web
+ * does not know (non-EVM legs included) resolve to null.
  */
 function resolveSwapAsset(
     token: SwapToken,
@@ -276,10 +263,7 @@ function resolveSwapAsset(
 ): { assetId: string; name?: string; symbol?: string; decimals?: number } | null {
     if (!Number.isSafeInteger(chainId) || chainId <= 0) return null;
     const address = token.address?.trim() ?? '';
-    if (isNativeTokenAddress(address)) {
-        const native = getEvmNativeCurrency(chainId);
-        return native ? { assetId: `eip155:${chainId}/slip44:60`, ...native } : null;
-    }
+    if (isNativeTokenAddress(address)) return resolveLtp1EvmNativeAsset(chainId);
     return isEvmAddress(address) ? { assetId: `eip155:${chainId}/erc20:${address.toLowerCase()}` } : null;
 }
 

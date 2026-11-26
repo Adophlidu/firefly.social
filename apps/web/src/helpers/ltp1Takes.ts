@@ -42,7 +42,13 @@ export function readTakeDetailContext(
 export type TakeTarget =
     | { type: 'polymarket-event'; eventId: string }
     | { type: 'perps-market'; coin: string }
-    | { type: 'token'; assetId: string };
+    | {
+          type: 'token';
+          /** The asset a Take published from the page is about. */
+          assetId: string;
+          /** Every asset the page lists Takes about (one per chain of a multi-chain coin). */
+          assetIds: readonly string[];
+      };
 
 /**
  * Whether the context's card would repeat the page it is shown on. Only the
@@ -57,7 +63,23 @@ export function isTakeAboutTarget(context: Ltp1Context, target: TakeTarget | und
         case 'hyperliquid-perp-market':
             return target.type === 'perps-market' && context.coin === target.coin;
         case 'onchain-asset':
-            return target.type === 'token' && context.asset.assetId === target.assetId;
+            return target.type === 'token' && target.assetIds.includes(context.asset.assetId);
+        default:
+            return false;
+    }
+}
+
+/**
+ * Whether a Take is about one of a token page's assets: an asset Take about it,
+ * or a swap with it on either side. Label tags (`ltp1/ticker/…`) only name a
+ * symbol, so the page checks the context's asset id before showing a Take.
+ */
+export function isTakeAboutTokenAssets(context: Ltp1Context, assetIds: readonly string[]): boolean {
+    switch (context.type) {
+        case 'onchain-asset':
+            return assetIds.includes(context.asset.assetId);
+        case 'token-swap':
+            return assetIds.includes(context.fromAsset.assetId) || assetIds.includes(context.toAsset.assetId);
         default:
             return false;
     }
