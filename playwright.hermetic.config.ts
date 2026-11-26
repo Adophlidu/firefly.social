@@ -1,3 +1,5 @@
+import path from 'node:path';
+
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -13,15 +15,27 @@ import { defineConfig, devices } from '@playwright/test';
  * Note: this suite spawns a browser, so CI must run `npx playwright install chromium` first
  * (the repo's `.npmrc` has `ignore-scripts=true`, so browsers are not auto-downloaded).
  *
- * Set `FF_E2E_EXTERNAL_SERVER=1` to skip the managed dev server and run against one you've already
- * started yourself (point at it with `FF_E2E_BASE_URL` if not on :3000). Handy in CI where the
- * server is booted as a separate step, and locally to avoid a slow cold compile on every run.
+ * The server contract. Whatever server the suite runs against needs:
+ * - `NEXT_PUBLIC_TRADING_COMMENTS=enabled` and `NEXT_PUBLIC_PERPS_FEATURES=enabled` (the Takes specs);
+ * - `NODE_OPTIONS=--import=<repo>/e2e/hermetic/server-mock/register.mjs`, the server-side fetch mock
+ *   behind the specs of pages that load their data on the server (profile, Take detail, event, token).
+ * The managed server below gets all three. `e2e/hermetic/globalSetup.ts` probes the server before
+ * any test and fails the run with the exact command line when one is missing, which matters for a
+ * server this config does not start: `FF_E2E_EXTERNAL_SERVER=1` (point at it with `FF_E2E_BASE_URL`
+ * if not on :3000), or an already-running :3000 that `reuseExistingServer` picks up locally.
+ * `FF_E2E_ALLOW_TAKES_DISABLED=1` / `FF_E2E_ALLOW_NO_SERVER_MOCK=1` skip the affected specs instead.
+ * Start a matching server by hand with:
+ *   cd apps/web && NEXT_PUBLIC_TRADING_COMMENTS=enabled NEXT_PUBLIC_PERPS_FEATURES=enabled \
+ *     NODE_OPTIONS=--import=$PWD/../../e2e/hermetic/server-mock/register.mjs \
+ *     RECOVERY_PHRASE_PRIVATE_KEY=local-placeholder ./node_modules/.bin/next dev -p 3180
  */
 const useExternalServer = !!process.env.FF_E2E_EXTERNAL_SERVER;
+const serverMock = path.resolve(__dirname, 'e2e/hermetic/server-mock/register.mjs');
 
 export default defineConfig({
     testDir: './e2e/hermetic',
     testMatch: '**/*.spec.ts',
+    globalSetup: './e2e/hermetic/globalSetup.ts',
     fullyParallel: true,
     workers: process.env.CI ? 2 : undefined,
     timeout: 60_000,
@@ -40,10 +54,10 @@ export default defineConfig({
               url: 'http://localhost:3000',
               reuseExistingServer: !process.env.CI,
               timeout: 180_000,
-              // The Takes specs need these surfaces on; the shared env files leave them unset.
               env: {
                   NEXT_PUBLIC_TRADING_COMMENTS: 'enabled',
                   NEXT_PUBLIC_PERPS_FEATURES: 'enabled',
+                  NODE_OPTIONS: [process.env.NODE_OPTIONS, `--import=${serverMock}`].filter(Boolean).join(' '),
               },
           },
 });

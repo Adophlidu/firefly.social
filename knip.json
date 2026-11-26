@@ -35,7 +35,9 @@
                 // tooling, never imported from source.
                 "eslint.shared.mjs",
                 "rules/*.mjs",
-                "setups/index.ts"
+                "setups/index.ts",
+                // Loaded into the hermetic e2e dev server through NODE_OPTIONS=--import.
+                "e2e/hermetic/server-mock/register.mjs"
             ],
             "playwright": {
                 // The hermetic suites pass their configs explicitly.

@@ -1,13 +1,13 @@
 import { type Locator, type Page, type Route } from '@playwright/test';
 
 import { expect, test } from './fixtures';
+import { closeComposer, openNewTakeComposer, requireTakes } from './takes';
 
 /**
  * FW-8380: the comment ("Share your take") entry on the Prediction, Perps and Swap activity cells.
  * Clicking it opens the composer titled "New Take" with the trade's LTP-1 context attached. The
  * Prediction cell first resolves its Polymarket event by slug (stubbed here). Nothing is published:
- * the composer is closed again. Needs NEXT_PUBLIC_TRADING_COMMENTS enabled on the dev server; the
- * test skips when the entry is not rendered.
+ * the composer is closed again. Needs a server with Takes on (`requireTakes`); a missing entry fails.
  */
 
 const WALLET = '0x1111111111111111111111111111111111111111';
@@ -188,25 +188,16 @@ async function stubFeeds(page: Page, baseURL: string | undefined) {
 
 const TAKE_BUTTON = { name: 'Share your take' } as const;
 
-/**
- * Opens the composer from the cell's Take entry, checks its title and that the bottom row has no
- * channel chip (a Take never publishes into a club), then closes it without posting.
- */
+/** Opens the composer from the cell's Take entry, then closes it without posting. */
 async function expectNewTakeComposer(page: Page, cell: Locator, screenshotPath?: string) {
-    await cell.getByRole('button', TAKE_BUTTON).click();
-    // The headlessui dialog root has no box of its own; its title is what is visible.
-    const dialog = page.getByRole('dialog');
-    const title = dialog.getByText('New Take', { exact: true });
-    await expect(title).toBeVisible({ timeout: 30_000 });
-    await expect(dialog.getByText('Everyone can reply', { exact: true })).toBeVisible();
+    const dialog = await openNewTakeComposer(page, cell.getByRole('button', TAKE_BUTTON));
     if (screenshotPath) await page.screenshot({ path: screenshotPath });
-    await expect(dialog.getByText('#Home', { exact: true })).toHaveCount(0);
-    await page.keyboard.press('Escape');
-    await expect(title).toBeHidden();
+    await closeComposer(page, dialog);
 }
 
 // Tall enough for the virtual lists to mount every row at once.
 test.use({ viewport: { width: 1280, height: 2000 } });
+test.beforeEach(requireTakes);
 
 test('the trade cells open the New Take composer from their comment entry', async ({ page, baseURL }) => {
     test.setTimeout(180_000);
@@ -219,11 +210,11 @@ test('the trade cells open the New Take composer from their comment entry', asyn
         timeout: 120_000,
     });
     await page.goto('/following/predictions');
-    await modalsChunk.catch(() => undefined);
+    await modalsChunk;
 
     const prediction = page.locator('div.border-b', { hasText: TITLE }).first();
     await expect(prediction).toBeVisible({ timeout: 60_000 });
-    test.skip(!(await prediction.getByRole('button', TAKE_BUTTON).count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS');
+    await expect(prediction.getByRole('button', TAKE_BUTTON)).toBeVisible();
     await prediction.screenshot({ path: '.ff-task/FW-8380/verification/take-button-prediction.png' });
     await expectNewTakeComposer(page, prediction, '.ff-task/FW-8380/verification/new-take-composer.png');
 

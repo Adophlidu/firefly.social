@@ -1,0 +1,211 @@
+/**
+ * Fixtures the hermetic server mock (`register.mjs`) answers on the dev server, and that the specs
+ * assert against. Every id here is made up and does not exist on the real backends, so the mock
+ * only ever answers for requests the specs make; anything else passes through untouched.
+ *
+ * Plain ESM (not TypeScript) because Node loads it through `--import` inside the Next dev server.
+ */
+
+const IMAGE =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+const FIREFLY_APP = '0x2F205D5bbDB60c170adF81Fb6C0F2F79331f3fAE';
+const HOUR = 3600 * 1000;
+
+/** A Firefly account whose `profileinfo` lists a Firefly Lens account. */
+export const PROFILE_WITH_LENS_UID = '990000000001';
+/** A Firefly account whose `profileinfo` lists no Firefly Lens account. */
+export const PROFILE_WITHOUT_LENS_UID = '990000000002';
+export const PROFILE_LENS_ACCOUNT = `0x${'e2'.repeat(20)}`;
+/**
+ * Uids with this prefix all exist in the mock. The server probe asks for a fresh one per run: the
+ * profile page caches `profileinfo` (`'use cache'`, 5 min) across dev-server restarts, so a fixed
+ * uid could still answer from a server that loaded the mock earlier.
+ */
+export const PROBE_UID_PREFIX = '991';
+export const PROBE_DISPLAY_NAME = 'Hermetic probe';
+
+/** A Take on Lens, served to the post detail page (server render and client refetch). */
+export const TAKE_POST_ID = '990000000000000001';
+export const TAKE_POST_CONTENT = 'Hermetic Take on the ETH perps market.';
+
+/** A Polymarket event whose slug is longer than an `lpt1/item/` key allows (40 characters). */
+export const LONG_EVENT_SLUG = 'will-the-hermetic-e2e-suite-run-in-ci-before-the-end-of-2026';
+export const LONG_EVENT_ID = '990001';
+export const LONG_EVENT_TITLE = 'Will the hermetic e2e suite run in CI before the end of 2026?';
+const LONG_EVENT_CONDITION_ID = `0x${'d'.repeat(64)}`;
+
+/** A coin page (`/token/cex/<id>`) for an ERC-20 on Ethereum, served by the token worker's search. */
+export const TOKEN_COIN_ID = 'ff-e2e-hermetic-coin';
+export const TOKEN_ADDRESS = `0x${'e2e0'.repeat(10)}`;
+export const TOKEN_SYMBOL = 'HRMT';
+export const TOKEN_NAME = 'Hermetic Coin';
+
+/** `GET firefly.r2d2.to/token/search?coingecko_id=…` body, or null for any other coin. */
+export function tokenSearchResponse(coingeckoId) {
+    if (coingeckoId !== TOKEN_COIN_ID) return null;
+    return {
+        success: true,
+        data: {
+            id: TOKEN_COIN_ID,
+            chainId: 1,
+            address: TOKEN_ADDRESS,
+            symbol: TOKEN_SYMBOL,
+            name: TOKEN_NAME,
+            price: 1.25,
+            type: 'FungibleToken',
+            logoURL: IMAGE,
+            rank: 999,
+            platform_info: [
+                { chain_name: 'ethereum', token_address: TOKEN_ADDRESS, decimals: 18, swap: 1, chain_id: 1 },
+            ],
+        },
+    };
+}
+
+function account(uid, displayName) {
+    return { uid, displayName, avatar: IMAGE };
+}
+
+/** `GET /v2/wallet/profileinfo?uid=…` body, or null for any uid that is not a fixture. */
+export function profileInfoResponse(uid) {
+    const base = {
+        walletProfiles: [],
+        solanaWalletProfiles: [],
+        lensProfilesV3: [],
+        farcasterProfiles: [],
+        twitterProfiles: [],
+        bskyProfiles: [],
+    };
+    if (uid === PROFILE_WITH_LENS_UID) {
+        return {
+            code: 0,
+            data: {
+                ...base,
+                fireflyAccountId: uid,
+                account: account(uid, 'Hermetic taker'),
+                fireflyLens: [
+                    {
+                        id: PROFILE_LENS_ACCOUNT,
+                        ownedBy: PROFILE_LENS_ACCOUNT,
+                        nameSpace: 'lens',
+                        localName: 'hermetic-taker',
+                        fullHandle: 'lens/hermetic-taker',
+                    },
+                ],
+            },
+        };
+    }
+    if (uid?.startsWith(PROBE_UID_PREFIX)) {
+        return { code: 0, data: { ...base, fireflyAccountId: uid, account: account(uid, PROBE_DISPLAY_NAME) } };
+    }
+    if (uid === PROFILE_WITHOUT_LENS_UID) {
+        return { code: 0, data: { ...base, fireflyAccountId: uid, account: account(uid, 'Hermetic lurker') } };
+    }
+    return null;
+}
+
+/** A Lens post in the shape of the `FireflyLensPost(s)` queries, carrying an ETH perps-market context. */
+export function takePost() {
+    return {
+        __typename: 'Post',
+        id: TAKE_POST_ID,
+        author: {
+            address: PROFILE_LENS_ACCOUNT,
+            owner: PROFILE_LENS_ACCOUNT,
+            username: {
+                localName: 'hermetic-taker',
+                namespace: '0x1aA55B9042f08f45825dC4b651B64c9F98Af4615',
+                value: 'lens/hermetic-taker',
+            },
+            metadata: { name: 'Hermetic taker', bio: null, picture: IMAGE, attributes: [] },
+            operations: null,
+            hasSubscribed: false,
+        },
+        slug: TAKE_POST_ID,
+        isEdited: false,
+        isDeleted: false,
+        timestamp: new Date(Date.now() - HOUR).toISOString(),
+        contentUri: '',
+        feed: { address: '0xcB5E109FFC0E15565082d78E68dDDf2573703580', group: null },
+        app: { address: FIREFLY_APP, metadata: { name: 'Firefly' } },
+        metadata: {
+            __typename: 'TextOnlyMetadata',
+            content: TAKE_POST_CONTENT,
+            locale: 'en-US',
+            tags: ['ltp1', 'ltp1/type/hyperliquid-perp-market', 'ltp1/entity/ETH'],
+            attributes: [
+                {
+                    key: 'ltp1.context',
+                    value: JSON.stringify({
+                        version: '1.0',
+                        contexts: [
+                            {
+                                type: 'hyperliquid-perp-market',
+                                id: 'hyperliquid:mainnet:perp:1',
+                                platform: 'hyperliquid',
+                                categories: ['derivatives/perpetuals'],
+                                asset: 1,
+                                market: { name: 'ETH' },
+                            },
+                        ],
+                    }),
+                },
+            ],
+        },
+        mentions: [],
+        stats: { bookmarks: 0, comments: 0, reposts: 0, quotes: 0, collects: 0, upvotes: 1 },
+        operations: null,
+        actions: [],
+        root: null,
+        quoteOf: null,
+        commentOn: null,
+    };
+}
+
+/** `GET /v1/polymarket/event/detail?slug=…` body for the long-slug event, or null for any other slug. */
+export function polymarketEventResponse(slug) {
+    if (slug !== LONG_EVENT_SLUG) return null;
+    const start = new Date(Date.now() - 2 * HOUR).toISOString();
+    const end = new Date(Date.now() + 30 * 24 * HOUR).toISOString();
+    return {
+        code: 0,
+        data: {
+            id: LONG_EVENT_ID,
+            ticker: LONG_EVENT_SLUG,
+            slug: LONG_EVENT_SLUG,
+            title: LONG_EVENT_TITLE,
+            description: '',
+            startDate: start,
+            creationDate: start,
+            endDate: end,
+            image: IMAGE,
+            icon: IMAGE,
+            active: true,
+            closed: false,
+            archived: false,
+            new: false,
+            volume: 1000,
+            markets: [
+                {
+                    id: '1',
+                    question: LONG_EVENT_TITLE,
+                    conditionId: LONG_EVENT_CONDITION_ID,
+                    slug: LONG_EVENT_SLUG,
+                    endDate: end,
+                    startDate: start,
+                    image: IMAGE,
+                    icon: IMAGE,
+                    outcomes: '["Yes","No"]',
+                    outcomePrices: '["0.42","0.58"]',
+                    clobTokenIds: '["11","12"]',
+                    active: true,
+                    closed: false,
+                    archived: false,
+                    volume: '1000',
+                    umaResolutionStatuses: '[]',
+                    version: 'v1',
+                },
+            ],
+        },
+    };
+}

@@ -7,7 +7,8 @@ Two Playwright tiers. Use Tier 1 unless the flow needs the real wallet or real O
 - `pnpm test:e2e:ci` → `playwright.hermetic.config.ts`, specs in `e2e/hermetic/*.spec.ts`.
 - Spawns its own Chromium, seeds a logged-in and wallet-connected state through localStorage (`e2e/hermetic/fixtures.ts`, `seedFireflySession.ts`) and stubs the Firefly backend with route handlers. Deterministic, no secrets.
 - Needs `npx playwright install chromium` once (install does not download browsers), `pnpm packages:build`, and the dev-server env files (`.env.local`, `apps/web/.env.local`; not in the repo). Without them the managed dev server never answers and Playwright times out after 180 s. Set `FF_E2E_EXTERNAL_SERVER=1` (and `FF_E2E_BASE_URL` if not :3000) to reuse a dev server you already started instead of the managed one.
-- New regression tests go here. Import `test` and `expect` from `./fixtures`; follow the existing specs for the stubbing pattern.
+- The server under test needs `NEXT_PUBLIC_TRADING_COMMENTS=enabled`, `NEXT_PUBLIC_PERPS_FEATURES=enabled` and `NODE_OPTIONS=--import=<repo>/e2e/hermetic/server-mock/register.mjs` (a fetch mock that serves fixture data to pages that load on the server: profile, post detail, event, token). The managed server gets them; for an external one, `globalSetup.ts` probes the server first and fails the run with the exact start command when one is missing (`FF_E2E_ALLOW_TAKES_DISABLED=1` / `FF_E2E_ALLOW_NO_SERVER_MOCK=1` skip the affected specs instead). It also warms up every route, so cold compiles do not eat the test timeout (`FF_E2E_SKIP_WARMUP=1` to skip).
+- New regression tests go here. Import `test` and `expect` from `./fixtures`; follow the existing specs for the stubbing pattern. Assert that the surface under test is there; never `test.skip` because it is missing (gate on a server precondition with `requireTakes` / `requireServerMock` from `./takes` instead).
 
 ## Tier 2: CDP-attached (local only)
 

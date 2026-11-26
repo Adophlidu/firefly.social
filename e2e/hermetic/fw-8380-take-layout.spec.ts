@@ -1,6 +1,7 @@
 import { type Locator, type Page, type Route } from '@playwright/test';
 
 import { expect, test } from './fixtures';
+import { requireTakes } from './takes';
 
 /**
  * FW-8380 phone layout and list behaviour of Take cells, at a 390px viewport:
@@ -8,8 +9,8 @@ import { expect, test } from './fixtures';
  * - the quoted card starts at the body text's left edge;
  * - a list whose loaded pages show no Take offers "Load more" instead of the empty state;
  * - a reply that carries LTP-1 tags does not bring its parent Take into the list twice.
- * Needs NEXT_PUBLIC_TRADING_COMMENTS and NEXT_PUBLIC_PERPS_FEATURES enabled on the dev server; the
- * tests skip when the Takes surfaces are not there.
+ * Needs NEXT_PUBLIC_TRADING_COMMENTS and NEXT_PUBLIC_PERPS_FEATURES on the server
+ * (`requireTakes`); a missing Takes surface fails the test.
  */
 
 const FIREFLY_APP = '0x2F205D5bbDB60c170adF81Fb6C0F2F79331f3fAE';
@@ -246,8 +247,7 @@ async function stubTakes(
 async function openPerpsTakes(page: Page) {
     await page.goto('/perpetuals/BTC');
     const tab = page.getByRole('tab', { name: 'Takes' });
-    await tab.waitFor({ timeout: 60_000 }).catch(() => undefined);
-    test.skip(!(await tab.count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS + NEXT_PUBLIC_PERPS_FEATURES enabled');
+    await expect(tab).toBeVisible({ timeout: 30_000 });
     await tab.click();
 }
 
@@ -274,6 +274,7 @@ async function expectReadableBeside(name: Locator, other: Locator, minWidth: num
 const cell = (page: Page, text: string) => page.locator('article[data-href]', { hasText: text });
 
 test.use({ viewport: { width: 390, height: 1600 } });
+test.beforeEach(requireTakes);
 
 test('at 390px the author and trader names stay readable and the card lines up with the text', async ({ page }) => {
     await stubTakes(page, {
@@ -364,11 +365,7 @@ test('a Takes list whose loaded page shows nothing offers Load more instead of t
     });
     await page.goto('/takes');
     const pill = page.getByRole('link', { name: 'Takes', exact: true });
-    await pill
-        .first()
-        .waitFor({ timeout: 60_000 })
-        .catch(() => undefined);
-    test.skip(!(await pill.count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS enabled');
+    await expect(pill.first()).toBeVisible({ timeout: 30_000 });
 
     const loadMore = page.getByRole('button', { name: 'Load more' });
     await expect(loadMore).toBeVisible({ timeout: 30_000 });

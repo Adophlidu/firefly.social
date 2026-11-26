@@ -1,0 +1,74 @@
+/**
+ * Hermetic server mock: answers the handful of backend reads the Next dev server makes for the
+ * fixtures in `./fixtures.mjs` (Firefly profile, Take detail, long-slug Polymarket event), so specs
+ * for server-rendered pages do not need real backend data. Browser route stubs cannot reach these
+ * requests: they run in the Node process.
+ *
+ * Load it into the dev server with `NODE_OPTIONS=--import=<absolute path to this file>`;
+ * `playwright.hermetic.config.ts` does that for the managed server. It wraps `globalThis.fetch`
+ * before Next patches it, answers only requests that name a fixture id, and passes everything else
+ * through, so the server behaves normally otherwise. No product code knows about it.
+ */
+
+import {
+    polymarketEventResponse,
+    profileInfoResponse,
+    TAKE_POST_ID,
+    takePost,
+    tokenSearchResponse,
+} from './fixtures.mjs';
+
+const FIREFLY_API = /^https:\/\/api(-dev)?\.firefly\.land$/;
+const FIREFLY_WORKER = 'https://firefly.r2d2.to';
+const LENS_API = 'https://api.lens.xyz';
+
+const originalFetch = globalThis.fetch;
+
+function requestUrl(input) {
+    if (typeof input === 'string') return new URL(input);
+    if (input instanceof URL) return input;
+    return new URL(input.url);
+}
+
+async function requestBody(input, init) {
+    if (typeof init?.body === 'string') return init.body;
+    if (input instanceof Request) return input.clone().text();
+    return '';
+}
+
+async function resolveMock(input, init) {
+    let url;
+    try {
+        url = requestUrl(input);
+    } catch {
+        return null;
+    }
+
+    if (FIREFLY_API.test(url.origin)) {
+        if (url.pathname === '/v2/wallet/profileinfo') return profileInfoResponse(url.searchParams.get('uid'));
+        if (url.pathname === '/v1/polymarket/event/detail')
+            return polymarketEventResponse(url.searchParams.get('slug'));
+        return null;
+    }
+
+    if (url.origin === FIREFLY_WORKER && url.pathname === '/token/search') {
+        return tokenSearchResponse(url.searchParams.get('coingecko_id'));
+    }
+
+    if (url.origin === LENS_API && url.pathname === '/graphql') {
+        const body = await requestBody(input, init);
+        if (!body.includes(TAKE_POST_ID)) return null;
+        const { operationName } = JSON.parse(body);
+        if (operationName === 'FireflyLensPost') return { data: { value: takePost() } };
+        if (operationName === 'FireflyLensPostReferences') {
+            return { data: { postReferences: { items: [], pageInfo: { next: null, prev: null } } } };
+        }
+    }
+    return null;
+}
+
+globalThis.fetch = async function hermeticServerFetch(input, init) {
+    const mocked = await resolveMock(input, init);
+    if (mocked) return Response.json(mocked);
+    return originalFetch(input, init);
+};

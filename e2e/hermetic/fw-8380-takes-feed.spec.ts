@@ -1,6 +1,8 @@
 import { type Page, type Route } from '@playwright/test';
 
 import { expect, test } from './fixtures';
+import { PROFILE_LENS_ACCOUNT, PROFILE_WITH_LENS_UID, PROFILE_WITHOUT_LENS_UID } from './server-mock/fixtures.mjs';
+import { requireServerMock, requireTakes } from './takes';
 
 /**
  * FW-8380: the Takes tab on Home (For you and Following) and on the Firefly profile. The Lens
@@ -8,10 +10,9 @@ import { expect, test } from './fixtures';
  * app, six type tags, top-level and quotes, the list's author or score filter) and the cells (one
  * per context type, each with its card). The live badge sources are stubbed and counted.
  *
- * Needs NEXT_PUBLIC_TRADING_COMMENTS (the tests skip when the tab is not there). The profile
- * layout reads `/v2/wallet/profileinfo` on the server, which the browser cannot stub: those tests
- * need a dev server that can reach the Firefly API (`NEXT_PUBLIC_FIREFLY_DEV_API=disabled` uses the
- * public production API) and skip when the profile 404s.
+ * Needs a server with Takes on (`requireTakes`, see `serverProbe.ts`). The profile layout reads
+ * `/v2/wallet/profileinfo` on the server, which the browser cannot stub: those tests open fixture
+ * accounts that the hermetic server mock (`server-mock/register.mjs`) answers for.
  */
 
 const FIREFLY_APP = '0x2F205D5bbDB60c170adF81Fb6C0F2F79331f3fAE';
@@ -26,12 +27,6 @@ const WETH = '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2';
 const TX = '0x' + '1'.repeat(64);
 const TX2 = '0x' + '2'.repeat(64);
 const TX3 = '0x' + '3'.repeat(64);
-
-/** A Firefly account with a Firefly Lens account in production `profileinfo` (`ff-3076814404`). */
-const PROFILE_UID = '3076814404';
-const PROFILE_LENS_ACCOUNT = '0xb140c7ff799a928bb82d4bcbb67277c23497c40e';
-/** A Firefly account whose production `profileinfo` lists no Firefly Lens account. */
-const PROFILE_WITHOUT_LENS_UID = '1690690505';
 
 const TAKE_TYPE_TAGS = [
     'ltp1/type/polymarket-market',
@@ -576,6 +571,7 @@ async function signIn(page: Page, baseURL: string | undefined) {
 }
 
 test.use({ viewport: { width: 1280, height: 2400 } });
+test.beforeEach(requireTakes);
 
 test.describe('Home Takes', () => {
     test('For you lists Takes by high-score authors, one cell per context type', async ({ page }) => {
@@ -585,11 +581,7 @@ test.describe('Home Takes', () => {
         await page.goto('/takes');
 
         const pill = page.getByRole('link', { name: 'Takes', exact: true });
-        await pill
-            .first()
-            .waitFor({ timeout: 60_000 })
-            .catch(() => undefined);
-        test.skip(!(await pill.count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS enabled');
+        await expect(pill.first()).toBeVisible({ timeout: 30_000 });
         await expect(pill.first()).toHaveAttribute('aria-current', 'page');
 
         await expectSixTakeCells(page, 'Discover', 'home-discover');
@@ -606,11 +598,7 @@ test.describe('Home Takes', () => {
         await stubTakes(page, recorder, { posts: () => [] });
         await page.goto('/takes');
         const pill = page.getByRole('link', { name: 'Takes', exact: true });
-        await pill
-            .first()
-            .waitFor({ timeout: 60_000 })
-            .catch(() => undefined);
-        test.skip(!(await pill.count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS enabled');
+        await expect(pill.first()).toBeVisible({ timeout: 30_000 });
 
         await expect(page.getByText('No Takes yet')).toBeVisible({ timeout: 30_000 });
         await page.screenshot({ path: '.ff-task/FW-8380/verification/home-discover-takes-empty.png' });
@@ -625,11 +613,7 @@ test.describe('Home Takes', () => {
         await page.goto('/following/takes');
 
         const pill = page.getByRole('link', { name: 'Takes', exact: true });
-        await pill
-            .first()
-            .waitFor({ timeout: 60_000 })
-            .catch(() => undefined);
-        test.skip(!(await pill.count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS enabled');
+        await expect(pill.first()).toBeVisible({ timeout: 30_000 });
         await expect(pill.first()).toHaveAttribute('aria-current', 'page');
 
         await expectSixTakeCells(page, 'Following', 'home-following');
@@ -648,11 +632,7 @@ test.describe('Home Takes', () => {
         await signIn(page, baseURL);
         await page.goto('/following/takes');
         const pill = page.getByRole('link', { name: 'Takes', exact: true });
-        await pill
-            .first()
-            .waitFor({ timeout: 60_000 })
-            .catch(() => undefined);
-        test.skip(!(await pill.count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS enabled');
+        await expect(pill.first()).toBeVisible({ timeout: 30_000 });
 
         await expect(page.getByText('No Takes from people you follow yet')).toBeVisible({ timeout: 30_000 });
         expect(recorder.filters).toHaveLength(0);
@@ -674,11 +654,7 @@ test.describe('Home Takes', () => {
         await stubTakes(page, recorder, { posts: () => mixedTakes('Mixed') });
         await page.goto('/takes');
         const pill = page.getByRole('link', { name: 'Takes', exact: true });
-        await pill
-            .first()
-            .waitFor({ timeout: 60_000 })
-            .catch(() => undefined);
-        test.skip(!(await pill.count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS enabled');
+        await expect(pill.first()).toBeVisible({ timeout: 30_000 });
 
         await expect(page.locator('article[data-href]', { hasText: 'Mixed' })).toHaveCount(20, { timeout: 30_000 });
         await page.waitForLoadState('networkidle');
@@ -694,19 +670,17 @@ test.describe('Home Takes', () => {
 });
 
 test.describe('Firefly profile Takes', () => {
+    test.beforeEach(requireServerMock);
+
     test("lists the Takes of the account's Firefly Lens account", async ({ page }) => {
         const errors = collectPageErrors(page);
         const recorder = createRecorder();
         await stubTakes(page, recorder, { posts: () => sixTakes('Profile') });
-        const response = await page.goto(`/profile/firefly/${PROFILE_UID}/takes`);
-        test.skip(response?.status() === 404, 'the dev server cannot reach the Firefly profile API');
+        const response = await page.goto(`/profile/firefly/${PROFILE_WITH_LENS_UID}/takes`);
+        expect(response?.status()).toBe(200);
 
         const tab = page.getByRole('link', { name: 'Takes', exact: true });
-        await tab
-            .first()
-            .waitFor({ timeout: 60_000 })
-            .catch(() => undefined);
-        test.skip(!(await tab.count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS enabled');
+        await expect(tab.first()).toBeVisible({ timeout: 30_000 });
         await expect(tab.first()).toHaveAttribute('aria-current', 'page');
 
         await expectSixTakeCells(page, 'Profile', 'profile');
@@ -722,13 +696,9 @@ test.describe('Firefly profile Takes', () => {
         const recorder = createRecorder();
         await stubTakes(page, recorder, { posts: () => sixTakes('Unexpected') });
         const response = await page.goto(`/profile/firefly/${PROFILE_WITHOUT_LENS_UID}/takes`);
-        test.skip(response?.status() === 404, 'the dev server cannot reach the Firefly profile API');
+        expect(response?.status()).toBe(200);
         const tab = page.getByRole('link', { name: 'Takes', exact: true });
-        await tab
-            .first()
-            .waitFor({ timeout: 60_000 })
-            .catch(() => undefined);
-        test.skip(!(await tab.count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS enabled');
+        await expect(tab.first()).toBeVisible({ timeout: 30_000 });
 
         await expect(page.getByText('No Takes yet')).toBeVisible({ timeout: 30_000 });
         expect(recorder.filters).toHaveLength(0);

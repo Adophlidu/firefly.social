@@ -1,13 +1,14 @@
 import { type Page, type Route } from '@playwright/test';
 
 import { expect, test } from './fixtures';
+import { requireTakes } from './takes';
 
 /**
  * FW-8380: the live author badge on Take cells. The perps page's Takes tab is stubbed with Takes
  * of each family by different authors; the four live sources (Firefly wallet lookup, Polymarket
  * proxy + positions, Hyperliquid clearinghouse state, muti-chain balances) are stubbed per author.
- * Needs NEXT_PUBLIC_TRADING_COMMENTS and NEXT_PUBLIC_PERPS_FEATURES enabled on the dev server; the
- * test skips when the Takes tab is not there.
+ * Needs NEXT_PUBLIC_TRADING_COMMENTS and NEXT_PUBLIC_PERPS_FEATURES on the server
+ * (`requireTakes`); a missing Takes tab fails the test.
  */
 
 const FIREFLY_APP = '0x2F205D5bbDB60c170adF81Fb6C0F2F79331f3fAE';
@@ -355,6 +356,7 @@ async function stubTakes(page: Page, counts: SourceCounts) {
 }
 
 test.use({ viewport: { width: 1280, height: 2400 } });
+test.beforeEach(requireTakes);
 
 test('Take cells show the author live position badge', async ({ page }) => {
     const counts: SourceCounts = {
@@ -369,8 +371,7 @@ test('Take cells show the author live position badge', async ({ page }) => {
     await page.goto('/perpetuals/BTC');
 
     const tab = page.getByRole('tab', { name: 'Takes' });
-    await tab.waitFor({ timeout: 60_000 }).catch(() => undefined);
-    test.skip(!(await tab.count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS + NEXT_PUBLIC_PERPS_FEATURES enabled');
+    await expect(tab).toBeVisible({ timeout: 30_000 });
     await tab.click();
 
     const cell = (label: string) => page.locator('article[data-href]', { hasText: `Badge take ${label}.` });
@@ -443,8 +444,7 @@ test('the Takes filter keeps only authors with a position', async ({ page }) => 
     await page.goto('/perpetuals/BTC');
 
     const tab = page.getByRole('tab', { name: 'Takes' });
-    await tab.waitFor({ timeout: 60_000 }).catch(() => undefined);
-    test.skip(!(await tab.count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS + NEXT_PUBLIC_PERPS_FEATURES enabled');
+    await expect(tab).toBeVisible({ timeout: 30_000 });
     await tab.click();
 
     const cell = (label: string) => page.locator('article[data-href]', { hasText: `Badge take ${label}.` });
