@@ -9,6 +9,7 @@ import {
     resolveLtp1SwapKind,
 } from '#/helpers/ltp1/contexts.js';
 import type { SwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
+import type { TakeBadgeEventMarket } from '#/helpers/takes/takeBadges.js';
 import type { SwapToken } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { BetsEventDataForUI, BetsMarketDataForUI } from '#/types/prediction.js';
@@ -83,7 +84,12 @@ export function readTakeDetailContext(
 
 /** The page a detail-page Takes tab belongs to; Takes about it drop their market/asset card. */
 export type TakeTarget =
-    | { type: 'polymarket-event'; eventId: string }
+    | {
+          type: 'polymarket-event';
+          eventId: string;
+          /** The event's markets: a legacy position snapshot must name one (`readTakeBadgeSnapshot`). */
+          markets?: readonly TakeBadgeEventMarket[];
+      }
     | { type: 'perps-market'; coin: string }
     | {
           type: 'token';
@@ -91,6 +97,8 @@ export type TakeTarget =
           assetId: string;
           /** Every asset the page lists Takes about (one per chain of a multi-chain coin). */
           assetIds: readonly string[];
+          /** The page token's symbol: a token position snapshot must carry it (`readTakeBadgeSnapshot`). */
+          symbol?: string;
       };
 
 /**

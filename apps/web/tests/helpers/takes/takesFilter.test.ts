@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest';
 
 import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
+import { readTakeBadgeSnapshot, type TakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 import {
     EMPTY_TAKES_FILTER,
     isTakesFilterActive,
@@ -8,6 +10,7 @@ import {
     needsTakeLiveState,
     resolvePageBadgeTarget,
     resolveTakeFilterVerdict,
+    resolveTakeSnapshotTarget,
     selectFilteredTakes,
     type TakesFilter,
 } from '#/helpers/takes/takesFilter.js';
@@ -45,6 +48,38 @@ describe('resolveTakeFilterVerdict', () => {
         expect(verdict({ status: 'no-wallet' })).toBe('drop');
         expect(verdict({ status: 'error' }, true)).toBe('keep');
         expect(verdict({ status: 'error' })).toBe('drop');
+    });
+
+    test('a snapshot about another coin does not keep a post whose lookup failed', () => {
+        const post = (coin: string) =>
+            ({
+                metadata: {
+                    tags: [],
+                    attributes: [
+                        {
+                            key: 'firefly.position',
+                            value: JSON.stringify({
+                                schema: 1,
+                                kind: 'perps',
+                                coin,
+                                leverage: 40,
+                                side: 'long',
+                                usdValue: 9,
+                            }),
+                        },
+                    ],
+                },
+            }) as unknown as Pick<Post, 'metadata'>;
+        const eth: TakeBadgeTarget = { family: 'perps', coin: 'ETH' };
+        const verdict = (coin: string) =>
+            resolveTakeFilterVerdict({
+                filter: withPositions,
+                context: null,
+                live: { status: 'error' },
+                hasSnapshot: !!readTakeBadgeSnapshot(post(coin), eth),
+            });
+        expect(verdict('ETH')).toBe('keep');
+        expect(verdict('BTC')).toBe('drop');
     });
 
     test('the outcome filter matches trade Takes by condition id and others by what the author holds', () => {
@@ -109,6 +144,34 @@ describe('selector options', () => {
             chainId: 1,
             address: null,
         });
+        expect(
+            resolvePageBadgeTarget({ type: 'token', assetId: 'eip155:1/slip44:60', assetIds: [], symbol: 'ETH' }),
+        ).toEqual({ family: 'token', chainId: 1, address: null, symbol: 'ETH' });
+        const markets = [{ id: '1', conditionId: '0xabc' }];
+        expect(resolvePageBadgeTarget({ type: 'polymarket-event', eventId: '7', markets })).toEqual({
+            family: 'polymarket',
+            eventId: '7',
+            markets,
+        });
         expect(resolvePageBadgeTarget(undefined)).toBeNull();
+    });
+
+    test("a Take's snapshot target takes the markets of the page's event when it is the Take's", () => {
+        const markets = [{ id: '1', conditionId: '0xabc' }];
+        const page: TakeBadgeTarget = { family: 'polymarket', eventId: '7', markets };
+        expect(resolveTakeSnapshotTarget({ family: 'polymarket', eventId: '7' }, page)).toEqual(page);
+        // Another event keeps the Take's own target: its snapshot cannot be checked.
+        expect(resolveTakeSnapshotTarget({ family: 'polymarket', eventId: '8' }, page)).toEqual({
+            family: 'polymarket',
+            eventId: '8',
+        });
+        // A token Take is checked against its own context's symbol only, as its cell does.
+        const token: TakeBadgeTarget = { family: 'token', chainId: 1, address: null };
+        expect(resolveTakeSnapshotTarget(token, { ...token, symbol: 'ETH' })).toEqual(token);
+        expect(resolveTakeSnapshotTarget({ family: 'perps', coin: 'BTC' }, null)).toEqual({
+            family: 'perps',
+            coin: 'BTC',
+        });
+        expect(resolveTakeSnapshotTarget(null, page)).toBeNull();
     });
 });

@@ -8,7 +8,7 @@ import {
     TakePolymarketSnapshotPill,
 } from '#/components/Takes/TakePolymarketSnapshotPill.js';
 import { TakePerpsPositionPill, TakeTokenPositionPill } from '#/components/Takes/TakePositionPill.js';
-import { readTakeBadgeSnapshot, type TakeBadgeFamily, type TakeBadgeSnapshot } from '#/helpers/takes/takeBadges.js';
+import { readTakeBadgeSnapshot, type TakeBadgeSnapshot, type TakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface TakeSnapshotPillProps {
@@ -46,8 +46,8 @@ export const TakeSnapshotPill = memo(function TakeSnapshotPill({ snapshot, event
 
 export interface TakeSnapshotBadgeProps {
     post: Post;
-    /** The family of the surface the post is listed on. */
-    family: TakeBadgeFamily;
+    /** What the page the post is listed on is about; null when unknown (no badge). */
+    target: TakeBadgeTarget | null;
     /** The Polymarket event the position is in; see `TakePolymarketSnapshotPill`. */
     event?: TakePolymarketBadgeEvent | null;
     className?: string;
@@ -55,17 +55,17 @@ export interface TakeSnapshotBadgeProps {
 
 /**
  * The publish-time position badge of a plain (non-Take) comment or reply, and
- * of a legacy `lpt1` comment: the snapshot the post carries for the family
+ * of a legacy `lpt1` comment: the snapshot the post carries about the target
  * (`readTakeBadgeSnapshot`), or nothing. Takes and the replies under them show
  * `TakeAuthorBadge` instead.
  */
 export const TakeSnapshotBadge = memo(function TakeSnapshotBadge({
     post,
-    family,
+    target,
     event,
     className,
 }: TakeSnapshotBadgeProps) {
-    const snapshot = useMemo(() => readTakeBadgeSnapshot(post, family), [post, family]);
+    const snapshot = useMemo(() => (target ? readTakeBadgeSnapshot(post, target) : null), [post, target]);
     if (!snapshot) return null;
     return <TakeSnapshotPill snapshot={snapshot} event={event} className={className} />;
 });

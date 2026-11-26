@@ -68,7 +68,11 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
     const eventId = ltp1Event?.eventId ?? null;
     const entityTag = useMemo(() => (eventId ? ltp1PolymarketEventEntityTag(eventId) : null), [eventId]);
     const queryFilter = useMemo(() => ltp1PolymarketEventQueryFilter(entityTag, eventSlug), [entityTag, eventSlug]);
-    const target = useMemo(() => (eventId ? { type: 'polymarket-event' as const, eventId } : undefined), [eventId]);
+    const markets = event?.markets;
+    const target = useMemo(
+        () => (eventId ? { type: 'polymarket-event' as const, eventId, markets } : undefined),
+        [eventId, markets],
+    );
 
     // The legacy position payload shared with the Take compose path, so a root
     // comment and a reply from the same author/event can't drift.
@@ -103,7 +107,6 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
                         enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });
                     });
             }}
-            badgeFamily="polymarket"
             replyComposeOptions={replyComposeOptions}
             target={target}
             filterSurface="prediction"

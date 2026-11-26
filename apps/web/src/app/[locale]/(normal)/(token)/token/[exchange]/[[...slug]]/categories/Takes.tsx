@@ -58,7 +58,10 @@ const TakesSection = memo(function TakesSection({
 
     const assetIds = useMemo(() => assets.map((item) => item.assetId), [assets]);
     const isMultiAsset = assetIds.length > 1;
-    const target = useMemo(() => ({ type: 'token' as const, assetId: asset.assetId, assetIds }), [asset, assetIds]);
+    const target = useMemo(
+        () => ({ type: 'token' as const, assetId: asset.assetId, assetIds, symbol: asset.symbol }),
+        [asset, assetIds],
+    );
     // A symbol label is not an identity: keep Takes naming one of the page's assets,
     // and other posts only when they carry the publishing asset's digest tags.
     const acceptItem = useCallback(
@@ -93,7 +96,6 @@ const TakesSection = memo(function TakesSection({
                         enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });
                     }
                 }}
-                badgeFamily="token"
                 target={target}
                 acceptItem={isMultiAsset ? acceptItem : undefined}
                 filterSurface="token"

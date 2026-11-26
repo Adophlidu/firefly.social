@@ -14,11 +14,14 @@ import { TAKE_ACTIONS_MASK, TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Take
 import { getTakePresentation, type TakePresentation } from '#/components/Takes/takePresentation.js';
 import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import type { TakeTarget } from '#/helpers/takes/take.js';
+import type { TakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 const TARGET = { kind: 'perps', coin: 'ETH' } as unknown as TakeTarget;
 const post = { postId: 'post-1' } as Post;
+const PERPS_TARGET: TakeBadgeTarget = { family: 'perps', coin: 'ETH' };
+const TOKEN_TARGET: TakeBadgeTarget = { family: 'token', chainId: 1, address: null, symbol: 'ETH' };
 const context = { type: 'hyperliquid-perp-market' } as Ltp1Context;
 const surfaceReply = { composeKind: 'take-reply', takeTags: [] } as CommentComposeOptions;
 
@@ -125,7 +128,7 @@ describe('getTakePresentation', () => {
                 getTakePresentation({
                     variant: 'comment',
                     post,
-                    badgeFamily: 'perps',
+                    badgeTarget: PERPS_TARGET,
                     commentComposeOptions: surfaceReply,
                 }),
             ),
@@ -142,19 +145,19 @@ describe('getTakePresentation', () => {
             bodyFooter: {
                 type: 'div',
                 props: { className: 'ml-[52px]' },
-                children: { type: 'TakeSnapshotBadge', props: { post, family: 'perps' } },
+                children: { type: 'TakeSnapshotBadge', props: { post, target: PERPS_TARGET } },
             },
         });
     });
 
     test("comment: a caller's body footer replaces the snapshot pill", () => {
         const footer = <i>legacy footer</i>;
-        const result = getTakePresentation({ variant: 'comment', post, badgeFamily: 'polymarket', bodyFooter: footer });
+        const result = getTakePresentation({ variant: 'comment', post, badgeTarget: null, bodyFooter: footer });
         expect(result.bodyFooter).toBe(footer);
     });
 
     test('comment-reply: a compact plain comment without the Comment action, snapshot pill at 40px', () => {
-        expect(normalize(getTakePresentation({ variant: 'comment-reply', post, badgeFamily: 'token' }))).toEqual({
+        expect(normalize(getTakePresentation({ variant: 'comment-reply', post, badgeTarget: TOKEN_TARGET }))).toEqual({
             presentation: {
                 hideHeaderHandle: true,
                 hideNonFireflySourceIcon: true,
@@ -167,7 +170,7 @@ describe('getTakePresentation', () => {
             bodyFooter: {
                 type: 'div',
                 props: { className: 'ml-10' },
-                children: { type: 'TakeSnapshotBadge', props: { post, family: 'token' } },
+                children: { type: 'TakeSnapshotBadge', props: { post, target: TOKEN_TARGET } },
             },
         });
     });

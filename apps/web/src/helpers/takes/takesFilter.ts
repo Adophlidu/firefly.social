@@ -45,7 +45,9 @@ export function resolvePageBadgeTarget(target: TakeTarget | undefined): TakeBadg
 
     switch (target.type) {
         case 'polymarket-event':
-            return { family: 'polymarket', eventId: target.eventId };
+            return target.markets
+                ? { family: 'polymarket', eventId: target.eventId, markets: target.markets }
+                : { family: 'polymarket', eventId: target.eventId };
         case 'perps-market':
             return { family: 'perps', coin: target.coin };
         case 'token':
@@ -54,9 +56,31 @@ export function resolvePageBadgeTarget(target: TakeTarget | undefined): TakeBadg
                 id: target.assetId,
                 categories: [],
                 network: '',
-                asset: { kind: 'fungible-token', standard: '', assetId: target.assetId, name: '' },
+                asset: {
+                    kind: 'fungible-token',
+                    standard: '',
+                    assetId: target.assetId,
+                    name: '',
+                    ...(target.symbol ? { symbol: target.symbol } : {}),
+                },
             });
     }
+}
+
+/**
+ * The target a Take's snapshot is checked against on a page: the Take's own,
+ * with the event's markets taken from the page's target when both name the same
+ * Polymarket event (what `TakeAuthorBadge` reads from the event page).
+ */
+export function resolveTakeSnapshotTarget(
+    takeTarget: TakeBadgeTarget | null,
+    pageTarget: TakeBadgeTarget | null,
+): TakeBadgeTarget | null {
+    if (takeTarget?.family !== 'polymarket' || takeTarget.markets) return takeTarget;
+    if (pageTarget?.family !== 'polymarket' || pageTarget.eventId !== takeTarget.eventId || !pageTarget.markets) {
+        return takeTarget;
+    }
+    return { ...takeTarget, markets: pageTarget.markets };
 }
 
 export type TakeFilterVerdict = 'keep' | 'drop' | 'pending';

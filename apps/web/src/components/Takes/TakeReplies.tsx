@@ -15,17 +15,17 @@ import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
-import type { TakeBadgeFamily } from '#/helpers/takes/takeBadges.js';
+import type { TakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 export interface TakeRepliesProps {
     /** The parent post whose Lens comments (replies) are rendered. */
     post: Post;
     /**
-     * The snapshot family of each reply's body pill under a plain comment,
-     * forwarded to `PlainCommentCell.badgeFamily` (default Polymarket).
+     * The page's badge target for each reply's body pill under a plain comment,
+     * forwarded to `PlainCommentCell.badgeTarget`.
      */
-    badgeFamily?: TakeBadgeFamily;
+    badgeTarget?: TakeBadgeTarget | null;
     /**
      * The parent Take's context. Replies under a Take show the live author
      * badge for the Take's target in their header, like the Take itself.
@@ -45,7 +45,7 @@ const REPLIES_PAGE_INCREMENT = 10;
  * Clicks are stopped from bubbling so toggling/expanding doesn't trigger the
  * parent comment's navigate-on-click.
  */
-export const TakeReplies = memo(function TakeReplies({ post, badgeFamily, takeContext }: TakeRepliesProps) {
+export const TakeReplies = memo(function TakeReplies({ post, badgeTarget, takeContext }: TakeRepliesProps) {
     const [expanded, setExpanded] = useState(false);
     const [visibleCount, setVisibleCount] = useState(REPLIES_PAGE_INCREMENT);
 
@@ -97,7 +97,7 @@ export const TakeReplies = memo(function TakeReplies({ post, badgeFamily, takeCo
                     post={reply}
                     nested
                     parentTakeContext={takeContext}
-                    badgeFamily={badgeFamily}
+                    badgeTarget={badgeTarget}
                 />
             ))}
 

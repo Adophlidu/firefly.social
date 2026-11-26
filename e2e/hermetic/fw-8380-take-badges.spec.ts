@@ -115,6 +115,8 @@ const TAKES: Array<[string, ContextKey, AuthorKey, boolean]> = [
     ['token-dust', 'native', 'dust', false],
     ['snapshot', 'perpsShort', 'snapshot', true],
     ['snapshot-error', 'perpsShort', 'failing', true],
+    // An ETH snapshot on a BTC Take: about another coin, so it never stands in.
+    ['snapshot-mismatch', 'perpsLong', 'failing', true],
     ['no-position', 'perpsLong', 'empty', false],
 ];
 const REPLY_PARENT = 'token-holder';
@@ -392,6 +394,10 @@ test('Take cells show the author live position badge', async ({ page }) => {
     // A failed lookup: the publish-time snapshot stands in, in the live badge's single-pill format.
     await expect(header('snapshot-error')).toContainText('5x Short - $1,200', { timeout: 30_000 });
     await shoot('snapshot-error', 'snapshot-fallback');
+    // The same failed lookup with a snapshot about another coin: no badge.
+    await expect(cell('snapshot-mismatch')).toBeVisible();
+    await expect(header('snapshot-mismatch')).not.toContainText('Short');
+    await shoot('snapshot-mismatch', 'snapshot-mismatch');
     // No Firefly wallet is a resolved answer: no badge, whatever the post's snapshot claims.
     await expect(cell('snapshot')).toBeVisible();
     await expect(header('snapshot')).not.toContainText('Short');
@@ -462,6 +468,8 @@ test('the Takes filter keeps only authors with a position', async ({ page }) => 
     await expect(cell('no-position')).toBeHidden();
     // An author without a Firefly wallet has no position, even with a snapshot on the post.
     await expect(cell('snapshot')).toBeHidden();
+    // A failed lookup keeps a post only on a snapshot about the Take's own coin.
+    await expect(cell('snapshot-mismatch')).toBeHidden();
     for (const label of ['perps-long', 'perps-short', 'prediction', 'token-holder', 'token-dust', 'snapshot-error']) {
         await expect(cell(label), label).toBeVisible();
     }

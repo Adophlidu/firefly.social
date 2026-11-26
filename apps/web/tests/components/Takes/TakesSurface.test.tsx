@@ -26,7 +26,6 @@ function renderSection(openCompose: () => void) {
             queryFilter={{ oneOf: ['ltp1'] }}
             queryScopeKey="scope"
             openCompose={openCompose}
-            badgeFamily="perps"
             replyComposeOptions={{}}
         />,
     );

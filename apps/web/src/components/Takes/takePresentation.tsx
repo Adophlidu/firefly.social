@@ -7,7 +7,7 @@ import { TakeQuotedCardSlot } from '#/components/Takes/TakeQuotedCardSlot.js';
 import { TakeSnapshotBadge } from '#/components/Takes/TakeSnapshotBadge.js';
 import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
 import { isTakeAboutTarget, type TakeTarget } from '#/helpers/takes/take.js';
-import type { TakeBadgeFamily } from '#/helpers/takes/takeBadges.js';
+import type { TakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
@@ -40,13 +40,14 @@ export type TakePresentationRequest =
     | {
           variant: 'comment';
           post: Post;
-          badgeFamily: TakeBadgeFamily;
+          /** The page's badge target: the snapshot pill shows only a snapshot about it. */
+          badgeTarget: TakeBadgeTarget | null;
           commentComposeOptions?: CommentComposeOptions;
           /** Replaces the snapshot pill (the legacy timeline's pill + match card). */
           bodyFooter?: ReactNode;
       }
     /** A reply under a plain comment (`TakeReplies`). */
-    | { variant: 'comment-reply'; post: Post; badgeFamily: TakeBadgeFamily };
+    | { variant: 'comment-reply'; post: Post; badgeTarget: TakeBadgeTarget | null };
 
 export interface TakePresentation {
     /** For `SinglePost` / `ThreadBody`. */
@@ -127,23 +128,23 @@ export function getTakePresentation(request: TakePresentationRequest): TakePrese
             };
         }
         case 'comment': {
-            const { post, badgeFamily, commentComposeOptions, bodyFooter } = request;
+            const { post, badgeTarget, commentComposeOptions, bodyFooter } = request;
             return {
                 presentation: { ...PLAIN_COMMENT, actionsMask: TAKE_ACTIONS_MASK, commentComposeOptions },
                 bodyFooter: bodyFooter ?? (
                     <div className="ml-[52px]">
-                        <TakeSnapshotBadge post={post} family={badgeFamily} />
+                        <TakeSnapshotBadge post={post} target={badgeTarget} />
                     </div>
                 ),
             };
         }
         case 'comment-reply': {
-            const { post, badgeFamily } = request;
+            const { post, badgeTarget } = request;
             return {
                 presentation: { ...PLAIN_COMMENT, compact: true, actionsMask: REPLY_ACTIONS_MASK },
                 bodyFooter: (
                     <div className="ml-10">
-                        <TakeSnapshotBadge post={post} family={badgeFamily} />
+                        <TakeSnapshotBadge post={post} target={badgeTarget} />
                     </div>
                 ),
             };

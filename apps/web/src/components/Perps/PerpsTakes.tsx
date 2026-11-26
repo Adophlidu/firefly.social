@@ -71,7 +71,6 @@ const PerpsTakesSection = memo(function PerpsTakesSection({
                     channel: null,
                 });
             }}
-            badgeFamily="perps"
             target={target}
             filterSurface="perps"
             replyComposeOptions={replyComposeOptions}

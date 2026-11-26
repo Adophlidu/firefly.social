@@ -23,15 +23,35 @@ import type { Post } from '#/providers/types/SocialMedia.js';
  * wallet, match the live rows to the Take and format the badge text.
  */
 
-/** What a Take's badge is about; null for contexts without a badge (token swaps). */
+/** A market of a Polymarket event, as far as a legacy position snapshot can name it. */
+export interface TakeBadgeEventMarket {
+    id: string;
+    conditionId: string;
+    /** 2-way legs merged into a 3-way moneyline; a snapshot may name a leg. */
+    originalMoneylineMarkets?: TakeBadgeEventMarket[];
+}
+
+/**
+ * What a Take's badge is about; null for contexts without a badge (token swaps).
+ * The optional fields identify the target for the post's snapshot
+ * (`readTakeBadgeSnapshot`) and stay out of the live lookup's query key.
+ */
 export type TakeBadgeTarget =
-    | { family: 'polymarket'; eventId: string }
+    | {
+          family: 'polymarket';
+          eventId: string;
+          /** The event's markets once loaded; a legacy snapshot must name one of them. */
+          markets?: readonly TakeBadgeEventMarket[];
+      }
     | { family: 'perps'; coin: string }
     /** `address` is null for the chain's native coin; `chainId` is the swap backend's (Solana = 501). */
-    | { family: 'token'; chainId: number; address: string | null };
-
-/** The three badge families: Polymarket position, Hyperliquid perps position, token holding. */
-export type TakeBadgeFamily = TakeBadgeTarget['family'];
+    | {
+          family: 'token';
+          chainId: number;
+          address: string | null;
+          /** The asset's symbol, the only identity a `firefly.position` token snapshot carries. */
+          symbol?: string;
+      };
 
 export function resolveTakeBadgeTarget(context: Ltp1Context): TakeBadgeTarget | null {
     switch (context.type) {
@@ -49,7 +69,8 @@ export function resolveTakeBadgeTarget(context: Ltp1Context): TakeBadgeTarget | 
             if (!chainId) return null;
             const address = resolveLtp1AssetAddress(assetId);
             if (!address && !/\/slip44:\d+$/.test(assetId)) return null;
-            return { family: 'token', chainId, address };
+            const { symbol } = context.asset;
+            return symbol ? { family: 'token', chainId, address, symbol } : { family: 'token', chainId, address };
         }
         default:
             return null;
@@ -283,34 +304,78 @@ export type TakeBadgeSnapshot =
     /** `firefly.position` token snapshot, above the dust threshold. */
     | { family: 'token'; holding: TakeTokenHolding };
 
+/** Lowercase, trimmed: how Hyperliquid coin names and token symbols compare. */
+function normalizeIdentity(value: string): string {
+    return value.trim().toLowerCase();
+}
+
 /**
- * The one reader of a post's position snapshot for a family; every visibility
- * rule lives here, so "has a snapshot" and "renders a snapshot" cannot disagree.
- * Null when the post carries none for that family: a Polymarket post without
- * the `polymarket/position` topic tag, a `firefly.position` of another kind, a
- * dust or zero token holding, or a malformed payload.
+ * Whether a perps snapshot's coin is the target's. Case-insensitive like the
+ * live match (`matchTakePerpsPosition`). Web writes the base symbol
+ * (`mapPerpsPositionToCommentPosition`), so a HIP-3 `xyz:XYZ100` position
+ * snapshots as `XYZ100`: a snapshot without a dex prefix matches the target's
+ * symbol after its prefix; one with a prefix must match in full.
  */
-export function readTakeBadgeSnapshot(post: Pick<Post, 'metadata'>, family: TakeBadgeFamily): TakeBadgeSnapshot | null {
+function isTakeSnapshotPerpsCoin(snapshotCoin: string, targetCoin: string): boolean {
+    const snapshot = normalizeIdentity(snapshotCoin);
+    const target = normalizeIdentity(targetCoin);
+    if (!snapshot) return false;
+    if (snapshot === target) return true;
+    return !snapshot.includes(':') && target.slice(target.lastIndexOf(':') + 1) === snapshot;
+}
+
+/**
+ * Whether a legacy Polymarket position is in the target event: its
+ * `conditionId`, else its `marketId`, names one of the event's markets (or a
+ * leg of a merged moneyline). False while the markets are unknown and for a
+ * position that names neither.
+ */
+function isTakeSnapshotInEvent(
+    position: Pick<Lpt1PositionOutput, 'conditionId' | 'marketId'>,
+    markets: readonly TakeBadgeEventMarket[] | undefined,
+): boolean {
+    if (!markets?.length) return false;
+    const flat = markets.flatMap((market) => [market, ...(market.originalMoneylineMarkets ?? [])]);
+    if (position.conditionId) return flat.some((market) => market.conditionId === position.conditionId);
+    if (position.marketId) return flat.some((market) => market.id === position.marketId);
+    return false;
+}
+
+/**
+ * The one reader of a post's position snapshot for a badge target; every
+ * visibility rule lives here, so "has a snapshot" and "renders a snapshot"
+ * cannot disagree. The snapshot is author-written, so it counts only when it is
+ * about the target: the same perps coin (`isTakeSnapshotPerpsCoin`), the
+ * target token's symbol (case-insensitive; a target without a symbol cannot be
+ * checked and shows none), or a market of the target event
+ * (`isTakeSnapshotInEvent`; none while the event's markets are unknown).
+ * Null as well when the post carries none for the family: a Polymarket post
+ * without the `polymarket/position` topic tag, a `firefly.position` of another
+ * kind, a dust or zero token holding, or a malformed payload.
+ */
+export function readTakeBadgeSnapshot(post: Pick<Post, 'metadata'>, target: TakeBadgeTarget): TakeBadgeSnapshot | null {
     const { attributes, tags } = post.metadata;
-    switch (family) {
+    switch (target.family) {
         case 'polymarket': {
             if (!parseLpt1Tags(tags).hasPosition) return null;
             const position = readLpt1Position(attributes) ?? readLpt1PositionFromTags(tags);
-            return position ? { family, position } : null;
+            if (!position || !isTakeSnapshotInEvent(position, target.markets)) return null;
+            return { family: 'polymarket', position };
         }
         case 'perps': {
             const position = readFireflyPosition(attributes);
-            if (position?.kind !== 'perps') return null;
+            if (position?.kind !== 'perps' || !isTakeSnapshotPerpsCoin(position.coin, target.coin)) return null;
             return {
-                family,
+                family: 'perps',
                 position: { side: position.side, leverage: position.leverage, value: position.usdValue },
             };
         }
         case 'token': {
             const position = readFireflyPosition(attributes);
             if (position?.kind !== 'token' || !isTokenPositionVisible(position.usdValue)) return null;
+            if (!target.symbol || normalizeIdentity(position.symbol) !== normalizeIdentity(target.symbol)) return null;
             return {
-                family,
+                family: 'token',
                 holding: {
                     // toFixed: a float like 1e-7 would otherwise reach the formatter in exponent notation.
                     amount: new BigNumber(position.amount).toFixed(),

@@ -5,7 +5,7 @@ import { memo, type ReactNode } from 'react';
 import { SinglePost } from '#/components/Posts/SinglePost.js';
 import { getTakePresentation } from '#/components/Takes/takePresentation.js';
 import type { Ltp1Context } from '#/helpers/ltp1/contexts.js';
-import type { TakeBadgeFamily } from '#/helpers/takes/takeBadges.js';
+import type { TakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
@@ -26,11 +26,11 @@ export interface PlainCommentCellProps {
     /** Extra content rendered below the action bar, at the bottom of the cell (e.g. the replies toggle). */
     footer?: ReactNode;
     /**
-     * Which position snapshot the body pill shows (`TakeSnapshotBadge`): the
-     * family of the Takes surface the cell is on. Defaults to Polymarket, whose
-     * pill reads its event from PredictionContext.
+     * What the Takes surface the cell is on is about: the body pill
+     * (`TakeSnapshotBadge`) shows the post's snapshot only when it is about this
+     * target. Left out (the legacy timeline supplies its own `bodyFooter`), no pill.
      */
-    badgeFamily?: TakeBadgeFamily;
+    badgeTarget?: TakeBadgeTarget | null;
     /**
      * The parent Take of a nested reply: the reply shows the Take's live author badge
      * after its name and no position pill in its body.
@@ -66,18 +66,18 @@ export const PlainCommentCell = memo(function PlainCommentCell({
     index,
     bodyFooter,
     footer,
-    badgeFamily = 'polymarket',
+    badgeTarget = null,
     parentTakeContext,
     replyComposeOptions,
 }: PlainCommentCellProps) {
     const { presentation, bodyFooter: presentationBodyFooter } = nested
         ? parentTakeContext
             ? getTakePresentation({ variant: 'reply', post, context: parentTakeContext })
-            : getTakePresentation({ variant: 'comment-reply', post, badgeFamily })
+            : getTakePresentation({ variant: 'comment-reply', post, badgeTarget })
         : getTakePresentation({
               variant: 'comment',
               post,
-              badgeFamily,
+              badgeTarget,
               commentComposeOptions: replyComposeOptions,
               bodyFooter,
           });

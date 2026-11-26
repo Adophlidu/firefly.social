@@ -10,7 +10,6 @@ import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import type { Ltp1TagsFilter } from '#/helpers/ltp1/queries.js';
 import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import type { TakeListItem, TakeTarget } from '#/helpers/takes/take.js';
-import type { TakeBadgeFamily } from '#/helpers/takes/takeBadges.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import type { TakesFilterSurface } from '#/store/useTakesFilterStore.js';
@@ -27,12 +26,9 @@ export interface TakesSurfaceProps {
     /** Opens the surface's comment compose (always publishes via the Firefly Lens account). */
     openCompose: () => void;
     /**
-     * The surface's badge family: each plain (non-Take) comment cell and its
-     * replies show the post's snapshot of it. Takes and their replies render
-     * the live `TakeAuthorBadge` instead.
+     * The page's own market / token: Takes about it render without their card,
+     * and plain comments and their replies show only a snapshot about it.
      */
-    badgeFamily: TakeBadgeFamily;
-    /** The page's own market / token: Takes about it render without their card. */
     target?: TakeTarget;
     /** Drops matched posts the page does not list (see `useFilteredTakes`). */
     acceptItem?: (item: TakeListItem) => boolean;
@@ -46,15 +42,14 @@ export interface TakesSurfaceProps {
  * The Takes tab body shared by every Takes surface: a "Share your take"
  * entry above the surface flavour of `TakesList` (Take cells, plain cells for
  * legacy comments, one level of collapsed replies, the tab filter). Polymarket
- * events, perps and token pages each wrap it with their own tag filter, badge
- * family and compose payload; publishing always goes through
+ * events, perps and token pages each wrap it with their own tag filter, target
+ * and compose payload; publishing always goes through
  * the internal Firefly Lens account (see `openTakeCompose` / `crossPost`).
  */
 export const TakesSurface = memo(function TakesSurface({
     queryFilter,
     queryScopeKey,
     openCompose,
-    badgeFamily,
     replyComposeOptions,
     target,
     acceptItem,
@@ -72,8 +67,8 @@ export const TakesSurface = memo(function TakesSurface({
 
     const query = useMemo(() => ({ kind: 'surface', tags: queryFilter }) as const, [queryFilter]);
     const surface = useMemo<TakesListSurface>(
-        () => ({ surface: filterSurface, scopeKey: queryScopeKey, target, acceptItem, badgeFamily }),
-        [filterSurface, queryScopeKey, target, acceptItem, badgeFamily],
+        () => ({ surface: filterSurface, scopeKey: queryScopeKey, target, acceptItem }),
+        [filterSurface, queryScopeKey, target, acceptItem],
     );
     const queryKey = useMemo(() => takeQueryKeys.surface(queryScopeKey), [queryScopeKey]);
     const emptyMessage = useMemo(() => <Trans>Be the first to share your take!</Trans>, []);

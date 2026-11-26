@@ -3,7 +3,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { PredictionEventCard } from '#/components/Posts/PredictionEventCard.js';
@@ -12,6 +12,7 @@ import { TakeSnapshotBadge } from '#/components/Takes/TakeSnapshotBadge.js';
 import { parseLpt1Tags } from '#/helpers/lpt1.js';
 import { betsEventDataToSportTimelineActivity } from '#/helpers/prediction/betsEventDataToSportTimelineActivity.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
+import type { TakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
 import { useBetsEventBySlug } from '#/hooks/prediction/useBetsEventBySlug.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
@@ -30,7 +31,8 @@ export interface LegacyCommentBodyFooterProps {
  * The event slug is parsed from the post's own LPT-1 item tag and resolved
  * client-side via `useBetsEventBySlug` (no `PredictionContext` needed); the
  * position's market title + outcome label are resolved from that event. The pill
- * (`TakeSnapshotBadge`) is null unless the post carries the LPT-1 position signal,
+ * (`TakeSnapshotBadge`) is null unless the post carries the LPT-1 position signal
+ * and the position names a market of that event,
  * and this footer is null when no event/slug is present — so it is safe to
  * attach as the `bodyFooter` of any `SinglePost` (posts without `lpt1` tags render nothing).
  */
@@ -54,7 +56,12 @@ export const LegacyCommentBodyFooter = memo(function LegacyCommentBodyFooter({
     // Figma sport card; fall back to the generic event card when the event isn't
     // a convertible sport game; a "View game" deep link is the last resort when
     // the slug is present but the event can't be resolved.
-    const badge = <TakeSnapshotBadge post={post} family="polymarket" event={event ?? null} />;
+    // The position must be in this event: no badge until it loads, nor for a market outside it.
+    const target = useMemo<TakeBadgeTarget | null>(
+        () => (event ? { family: 'polymarket', eventId: event.id, markets: event.markets } : null),
+        [event],
+    );
+    const badge = <TakeSnapshotBadge post={post} target={target} event={event ?? null} />;
 
     if (event) {
         const activity = betsEventDataToSportTimelineActivity(event);

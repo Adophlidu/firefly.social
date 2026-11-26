@@ -7,6 +7,7 @@ import type { TakePolymarketBadgeEvent } from '#/components/Takes/TakePolymarket
 import { TakeSnapshotBadge } from '#/components/Takes/TakeSnapshotBadge.js';
 import { buildLpt1PositionAttributes, buildLpt1ReplyTags } from '#/helpers/lpt1.js';
 import { fireflyPositionAttribute, type Ltp1FireflyPosition } from '#/helpers/takes/fireflyPosition.js';
+import type { TakeBadgeTarget } from '#/helpers/takes/takeBadges.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 function postWith(position: Ltp1FireflyPosition): Post {
@@ -18,13 +19,18 @@ function pills(container: HTMLElement) {
     return Array.from(container.querySelectorAll(':scope > span')).map((pill) => pill.textContent);
 }
 
+const BTC: TakeBadgeTarget = { family: 'perps', coin: 'BTC' };
+const ETH: TakeBadgeTarget = { family: 'perps', coin: 'ETH' };
+const token = (symbol: string): TakeBadgeTarget => ({ family: 'token', chainId: 1, address: null, symbol });
+const EVENT: TakeBadgeTarget = { family: 'polymarket', eventId: '1', markets: [{ id: '1', conditionId: '0xabc' }] };
+
 afterEach(cleanup);
 
 describe('snapshot badges use the live badge format', () => {
     test('a perps snapshot is one `{leverage}x Long|Short - $value` pill', () => {
         const long = render(
             <TakeSnapshotBadge
-                family="perps"
+                target={BTC}
                 post={postWith({ schema: 1, kind: 'perps', coin: 'BTC', leverage: 10, side: 'long', usdValue: 5000.4 })}
             />,
         );
@@ -33,7 +39,7 @@ describe('snapshot badges use the live badge format', () => {
 
         const short = render(
             <TakeSnapshotBadge
-                family="perps"
+                target={ETH}
                 post={postWith({ schema: 1, kind: 'perps', coin: 'ETH', leverage: 3, side: 'short', usdValue: 0.456 })}
             />,
         );
@@ -43,7 +49,7 @@ describe('snapshot badges use the live badge format', () => {
     test('a token snapshot worth $1+ is one `$value` pill', () => {
         const { container } = render(
             <TakeSnapshotBadge
-                family="token"
+                target={token('USDC')}
                 post={postWith({ schema: 1, kind: 'token', symbol: 'usdc', amount: 8000, usdValue: 8000 })}
             />,
         );
@@ -53,7 +59,7 @@ describe('snapshot badges use the live badge format', () => {
     test('a token snapshot under $1 is one rounded `{amount} {SYMBOL}` pill', () => {
         const { container } = render(
             <TakeSnapshotBadge
-                family="token"
+                target={token('BNB')}
                 post={postWith({
                     schema: 1,
                     kind: 'token',
@@ -70,7 +76,7 @@ describe('snapshot badges use the live badge format', () => {
     test('a dust token snapshot renders nothing', () => {
         const { container } = render(
             <TakeSnapshotBadge
-                family="token"
+                target={token('X')}
                 post={postWith({ schema: 1, kind: 'token', symbol: 'X', amount: 1, usdValue: 0.001 })}
             />,
         );
@@ -85,16 +91,16 @@ describe('snapshot badges use the live badge format', () => {
                 attributes: buildLpt1PositionAttributes(position),
             },
         } as unknown as Post;
-        const { container } = render(<TakeSnapshotBadge post={post} family="polymarket" />);
+        const { container } = render(<TakeSnapshotBadge post={post} target={EVENT} />);
         expect(container.textContent).toBe('Over - $0.40');
         expect(container.querySelector<HTMLElement>('[style]')?.style.color).toBe('rgb(61, 194, 51)');
     });
 
-    test('a snapshot of another family renders nothing', () => {
+    test('a snapshot of another family, or about something else, renders nothing', () => {
         const post = postWith({ schema: 1, kind: 'perps', coin: 'BTC', leverage: 10, side: 'long', usdValue: 5000 });
-        for (const family of ['token', 'polymarket'] as const) {
-            const { container } = render(<TakeSnapshotBadge post={post} family={family} />);
-            expect(container.textContent, family).toBe('');
+        for (const target of [token('BTC'), EVENT, ETH, null]) {
+            const { container } = render(<TakeSnapshotBadge post={post} target={target} />);
+            expect(container.textContent, JSON.stringify(target)).toBe('');
             cleanup();
         }
     });
@@ -110,7 +116,7 @@ describe('snapshot badges use the live badge format', () => {
         const event = {
             markets: [{ id: '1', conditionId: '0xabc', title: 'Will it rain?', outcomes: [{ label: 'Yes' }] }],
         } as unknown as TakePolymarketBadgeEvent;
-        const { container } = render(<TakeSnapshotBadge post={post} family="polymarket" event={event} />);
+        const { container } = render(<TakeSnapshotBadge post={post} target={EVENT} event={event} />);
         expect(pills(container.firstElementChild as HTMLElement)).toEqual(['Will it rain?', 'Yes - $5']);
     });
 });

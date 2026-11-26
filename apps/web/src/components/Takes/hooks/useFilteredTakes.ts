@@ -15,6 +15,7 @@ import {
     needsTakeLiveState,
     resolvePageBadgeTarget,
     resolveTakeFilterVerdict,
+    resolveTakeSnapshotTarget,
     selectFilteredTakes,
 } from '#/helpers/takes/takesFilter.js';
 import { type TakesFilterSurface, useTakesFilterStore } from '#/store/useTakesFilterStore.js';
@@ -68,19 +69,20 @@ export function useFilteredTakes({
     }, [surface, scopeKey, resetFilter]);
 
     // The live lookups only decide the filter; with it off (and on every feed) none are needed.
-    const lookups = useMemo(
-        () =>
-            (isActive ? items : []).map((item) => {
-                const context = getTakeListItemContext(item);
-                const badgeTarget = context ? resolveTakeBadgeTarget(context) : resolvePageBadgeTarget(target);
-                return {
-                    author: resolveTakeAuthorAccount(item.post),
-                    target: badgeTarget,
-                    needsLive: needsTakeLiveState(filter, context),
-                };
-            }),
-        [items, target, filter, isActive],
-    );
+    const lookups = useMemo(() => {
+        const pageTarget = resolvePageBadgeTarget(target);
+        return (isActive ? items : []).map((item) => {
+            const context = getTakeListItemContext(item);
+            const badgeTarget = context ? resolveTakeBadgeTarget(context) : pageTarget;
+            return {
+                author: resolveTakeAuthorAccount(item.post),
+                target: badgeTarget,
+                // What the cell checks the post's snapshot against (`TakeAuthorBadge`, `TakeSnapshotBadge`).
+                snapshotTarget: context ? resolveTakeSnapshotTarget(badgeTarget, pageTarget) : pageTarget,
+                needsLive: needsTakeLiveState(filter, context),
+            };
+        });
+    }, [items, target, filter, isActive]);
 
     const live = useQueries({
         queries: lookups.map(({ author, target: badgeTarget, needsLive }) => {
@@ -92,7 +94,7 @@ export function useFilteredTakes({
     const { visible, pending } = useMemo(() => {
         if (!isActive) return { visible: items, pending: false };
         const verdicts = items.map((item, index) => {
-            const { author, target: badgeTarget } = lookups[index];
+            const { author, target: badgeTarget, snapshotTarget } = lookups[index];
             // An author or target that cannot be looked up resolves like an author without a wallet.
             const state =
                 author && badgeTarget ? toTakeLiveBadgeState(live[index]) : ({ status: 'no-wallet' } as const);
@@ -100,7 +102,7 @@ export function useFilteredTakes({
                 filter,
                 context: getTakeListItemContext(item),
                 live: state,
-                hasSnapshot: !!badgeTarget && !!readTakeBadgeSnapshot(item.post, badgeTarget.family),
+                hasSnapshot: !!snapshotTarget && !!readTakeBadgeSnapshot(item.post, snapshotTarget),
             });
         });
         return selectFilteredTakes(items, verdicts);
