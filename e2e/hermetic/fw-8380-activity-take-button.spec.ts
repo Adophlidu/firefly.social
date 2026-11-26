@@ -188,12 +188,19 @@ async function stubFeeds(page: Page, baseURL: string | undefined) {
 
 const TAKE_BUTTON = { name: 'Share your take' } as const;
 
-/** Opens the composer from the cell's Take entry, checks its title, then closes it without posting. */
-async function expectNewTakeComposer(page: Page, cell: Locator) {
+/**
+ * Opens the composer from the cell's Take entry, checks its title and that the bottom row has no
+ * channel chip (a Take never publishes into a club), then closes it without posting.
+ */
+async function expectNewTakeComposer(page: Page, cell: Locator, screenshotPath?: string) {
     await cell.getByRole('button', TAKE_BUTTON).click();
     // The headlessui dialog root has no box of its own; its title is what is visible.
-    const title = page.getByRole('dialog').getByText('New Take', { exact: true });
+    const dialog = page.getByRole('dialog');
+    const title = dialog.getByText('New Take', { exact: true });
     await expect(title).toBeVisible({ timeout: 30_000 });
+    await expect(dialog.getByText('Everyone can reply', { exact: true })).toBeVisible();
+    if (screenshotPath) await page.screenshot({ path: screenshotPath });
+    await expect(dialog.getByText('#Home', { exact: true })).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(title).toBeHidden();
 }
@@ -218,7 +225,7 @@ test('the trade cells open the New Take composer from their comment entry', asyn
     await expect(prediction).toBeVisible({ timeout: 60_000 });
     test.skip(!(await prediction.getByRole('button', TAKE_BUTTON).count()), 'Takes need NEXT_PUBLIC_TRADING_COMMENTS');
     await prediction.screenshot({ path: '.ff-task/FW-8380/verification/take-button-prediction.png' });
-    await expectNewTakeComposer(page, prediction);
+    await expectNewTakeComposer(page, prediction, '.ff-task/FW-8380/verification/new-take-composer.png');
 
     await page.goto('/following/trades');
     const perps = page.locator('article', { has: page.getByTestId('perps-activity-summary') }).first();

@@ -27,6 +27,7 @@ import {
     getCurrentPostImageLimits,
     getCurrentPostVideoLimits,
 } from '#/helpers/getCurrentPostImageLimits.js';
+import { isTakeCompose } from '#/helpers/isTakeCompose.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
@@ -42,7 +43,8 @@ export function ComposeActions() {
     const isMedium = useIsMedium();
     const { type, posts, lockThread, updateRestriction } = useComposeStateStore();
     const { scheduleTime, disableSchedule } = useComposeScheduleStateStore();
-    const { availableSources, images, videos, poll, rpPayload, isAnonymous, restriction } = useCompositePost();
+    const compositePost = useCompositePost();
+    const { availableSources, images, videos, poll, rpPayload, isAnonymous, restriction } = compositePost;
 
     // Desktop only: the pills share one popover so switching between them morphs instead of swapping.
     const rowRef = useRef<HTMLDivElement>(null);
@@ -65,7 +67,9 @@ export function ComposeActions() {
     const mediaDisabled = videos.length >= maxVideoCount || !!poll || !!rpPayload || images.length >= maxImageCount;
     const showFarcasterChannel =
         availableSources.includes(Source.Farcaster) && (type === 'compose' || type === 'quote');
-    const showLensChannel = availableSources.includes(Source.Lens) && type === 'compose';
+    // A Take always publishes as a plain public root post, so there is no club to pick.
+    const showLensChannel =
+        availableSources.includes(Source.Lens) && type === 'compose' && !isTakeCompose(compositePost);
     const showReplyScope = type !== 'reply' && !(type === 'quote' && availableSources.includes(Source.Farcaster));
     const showRestrictionAction = showReplyScope && !isAnonymous;
     const showFarcasterChannelAction = showFarcasterChannel && !isAnonymous;

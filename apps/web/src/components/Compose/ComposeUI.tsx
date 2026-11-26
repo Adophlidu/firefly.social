@@ -22,6 +22,7 @@ import { useUpdateImages } from '#/components/Compose/useUpdateImages.js';
 import { useUpdateVideos } from '#/components/Compose/useUpdateVideos.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { isImageFileType, isMediaFileType, isVideoFileType } from '#/helpers/isMediaFileType.js';
+import { isTakeCompose } from '#/helpers/isTakeCompose.js';
 import { isValidPostImage } from '#/helpers/validatePostFile.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
@@ -33,8 +34,7 @@ export function Title() {
 
     switch (type) {
         case 'compose':
-            // Only the Takes tabs compose through the Firefly Lens account.
-            return posts[0]?.useFireflyLensAccount ? <Trans>New Take</Trans> : <Trans>Compose</Trans>;
+            return isTakeCompose(posts[0]) ? <Trans>New Take</Trans> : <Trans>Compose</Trans>;
         case 'quote':
             return (
                 <Trans id="action-quote" comment="Compose dialog title: a social quote-post (not a price quote)">

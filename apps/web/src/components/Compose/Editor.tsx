@@ -18,6 +18,7 @@ import { MentionsPlugin } from '#/components/Lexical/plugins/AtMentionsPlugin.js
 import { LexicalAutoLinkPlugin } from '#/components/Lexical/plugins/AutoLinkPlugin.js';
 import { SharerLinkPastePlugin } from '#/components/Lexical/plugins/SharerLinkPastePlugin.js';
 import { writeChars } from '#/helpers/chars.js';
+import { isTakeCompose } from '#/helpers/isTakeCompose.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 import type { Chars, ComplexChars } from '#/types/chars.js';
 import type { CompositePost } from '#/types/compose.js';
@@ -158,7 +159,7 @@ export const Editor = memo(function Editor({ post, replying }: EditorProps) {
                             _compose={
                                 post.poll ? (
                                     <Trans>Ask a question</Trans>
-                                ) : post.useFireflyLensAccount ? (
+                                ) : isTakeCompose(post) ? (
                                     <Trans>Share your take…</Trans>
                                 ) : index === 0 ? (
                                     <Trans>What&apos;s happening...</Trans>
