@@ -17,7 +17,7 @@ const SPOTS = [
     { src: '/ui/placeholders/wallet-no-data.svg', label: 'Wallet empty · landscape' },
     { src: '/ui/placeholders/swap-empty.svg', label: 'Swap history · square' },
     { src: '/ui/placeholders/bet-history-empty.svg', label: 'Bet history · portrait' },
-    { src: '/ui/placeholders/radar.png', label: 'Page error · landscape' },
+    { src: '/ui/placeholders/radar.svg', label: 'Page error · landscape' },
 ] as const;
 
 const KINDS = [

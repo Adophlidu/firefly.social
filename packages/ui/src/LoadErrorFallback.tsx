@@ -1,6 +1,6 @@
 'use client';
 
-import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
+import PageErrorIcon from '@dimensiondev/assets/radar.svg';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
@@ -25,8 +25,7 @@ export function LoadErrorFallback({ message, onRetry, retrying, size = 'lg', ...
         <NoResultsFallback
             {...rest}
             size={size}
-            icon={size === 'sm' ? undefined : <AlertCircleIcon />}
-            illustration={false}
+            illustration={size === 'sm' ? false : PageErrorIcon}
             message={message ?? <Trans>Failed to load</Trans>}
             action={
                 onRetry ? (

@@ -241,10 +241,10 @@ export default function PlaceholdersPage() {
                 </Card>
                 <Card
                     title="Page error"
-                    file="packages/assets/radar.png"
-                    used="apps/wallet BaseNotFound only. lg (160×128). apps/web pages use the empty inbox for not found and the LoadErrorFallback badge for a crash. A blank browser window under a magnifier. One file for both themes: gray ink, translucent secondary tones. The same file sits in packages/assets."
+                    file="packages/assets/radar.svg"
+                    used="LoadErrorFallback for a failed page or panel (lg 160×128, md 120×96; sm stays text only) and apps/wallet BaseNotFound at lg. apps/web not-found pages keep the empty inbox. A blank browser window under a magnifier. currentColor, text-third, same tones as the other spots."
                 >
-                    <Still src="/ui/placeholders/radar.png" alt="Page error" className="h-24 w-[120px]" />
+                    <Still src="/ui/placeholders/radar.svg" alt="Page error" className="h-24 w-[120px]" />
                 </Card>
             </Group>
 

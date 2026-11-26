@@ -297,7 +297,7 @@ import { Link } from '#/components/Link.js';
                     slug: 'load-error-fallback',
                     title: 'Load Error Fallback',
                     description:
-                        'Live @dimensiondev/ui/LoadErrorFallback — the one placeholder for a list, panel or page whose request failed: alert badge, message, optional description and a Retry button. Same sizes, spacing and fill as NoResultsFallback. ListInPage and GridListInPage render it when queryResult.isError is set and the list is empty. The rules are on /ui/guidelines/empty-state.',
+                        'Live @dimensiondev/ui/LoadErrorFallback — the one placeholder for a list, panel or page whose request failed: the page-error illustration, message, optional description and a Retry button. Same sizes, spacing and fill as NoResultsFallback. ListInPage and GridListInPage render it when queryResult.isError is set and the list is empty. The rules are on /ui/guidelines/empty-state.',
                     examples: [
                         {
                             label: 'Default',
@@ -324,7 +324,7 @@ import { Link } from '#/components/Link.js';
                         },
                         {
                             label: 'Small',
-                            description: 'size="sm" drops the badge, for cards, charts and order books.',
+                            description: 'size="sm" drops the illustration, for cards, charts and order books.',
                             render: <LoadErrorFallbackDemo size="sm" message="Failed to load holders" />,
                             usage: `<LoadErrorFallback size="sm" message={<Trans>Failed to load holders</Trans>} onRetry={() => void refetch()} />`,
                         },

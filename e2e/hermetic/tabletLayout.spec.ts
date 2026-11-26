@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.removeItem('firefly-state'));
     await page.route('**/api/advertisements', (route) =>
         route.fulfill({
-            json: [{ sort: 0, image: '/image/radar.png', link: '/tablet-layout-test-ad', type: 'link' }],
+            json: [{ sort: 0, image: '/image/radar.svg', link: '/tablet-layout-test-ad', type: 'link' }],
         }),
     );
 });
