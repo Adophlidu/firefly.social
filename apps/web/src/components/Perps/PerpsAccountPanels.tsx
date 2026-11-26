@@ -48,7 +48,7 @@ import {
     normalizeOpenOrderEditInput,
 } from '#/components/Perps/openOrderEdit.js';
 import { getOpenOrderPresentation, getOpenOrderTpslChildren } from '#/components/Perps/openOrderPresentation.js';
-import { PERPS_TAKES_TAB,type PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
+import { PERPS_TAKES_TAB, type PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
 import {
     formatPerpsFundingPaymentUsd,
     formatPerpsMarginUsd,
