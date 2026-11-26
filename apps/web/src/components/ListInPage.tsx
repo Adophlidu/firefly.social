@@ -12,6 +12,7 @@ import type { StateSnapshot } from 'react-virtuoso';
 
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { FeedLinkPrefetchContext } from '#/contexts/FeedLinkPrefetchContext.js';
+import { developerListFixturesEnabled } from '#/helpers/isProductionDeployment.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { useForcedListQueryResult } from '#/hooks/useForcedListQueryResult.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
@@ -37,7 +38,18 @@ const FEED_SOURCES: Source[] = [
     Source.Activities,
 ];
 
-export function ListInPage<T = unknown, C = unknown>({
+export function ListInPage<T = unknown, C = unknown>(props: ListInPageProps<T, C>) {
+    // Production builds fold this to false, so the fixture hook never mounts.
+    if (!developerListFixturesEnabled) return <ListInPageContent {...props} />;
+    return <ListInPageWithFixture {...props} />;
+}
+
+function ListInPageWithFixture<T = unknown, C = unknown>(props: ListInPageProps<T, C>) {
+    const queryResult = useForcedListQueryResult(props.queryResult);
+    return <ListInPageContent {...props} queryResult={queryResult} />;
+}
+
+function ListInPageContent<T = unknown, C = unknown>({
     queryResult,
     loginRequired = false,
     VirtualListProps,
@@ -64,13 +76,12 @@ export function ListInPage<T = unknown, C = unknown>({
     const isLogin = isNotSocialSource ? isSignedIn : isLoginSocial;
 
     const listKey = VirtualListProps?.listKey;
-    const forcedQueryResult = useForcedListQueryResult(queryResult);
 
     return (
         <FeedLinkPrefetchContext.Provider value>
             <GenericListInPage
                 {...rest}
-                queryResult={forcedQueryResult}
+                queryResult={queryResult}
                 VirtualListProps={VirtualListProps}
                 loadingFallback={rest.loadingFallback ?? (isFeed ? <FeedSkeleton /> : undefined)}
                 loginFallback={

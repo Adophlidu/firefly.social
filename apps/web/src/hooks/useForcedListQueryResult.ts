@@ -2,15 +2,16 @@
 
 import type { InfiniteQueryResultLike } from '@dimensiondev/ui/ListInPage';
 
-import { isProductionDeployment } from '#/helpers/isProductionDeployment.js';
+import { developerListFixturesEnabled } from '#/helpers/isProductionDeployment.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
-import { type ListFixture, useDeveloperSettingsState } from '#/store/useDeveloperSettingsStore.js';
+import { getListFixtureStore, type ListFixture } from '#/store/useListFixtureStore.js';
 
 export function useListFixture(): ListFixture {
-    const hydrated = usePersistHydrated(useDeveloperSettingsState);
-    const listFixture = useDeveloperSettingsState.use.listFixture();
+    const store = getListFixtureStore();
+    const hydrated = usePersistHydrated(store);
+    const listFixture = store.use.listFixture();
     // Persist rehydrates after the server render. Wait so the first paint matches SSR.
-    if (!hydrated || isProductionDeployment()) return 'live';
+    if (!developerListFixturesEnabled || !hydrated) return 'live';
     return listFixture;
 }
 

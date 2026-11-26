@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
 
 import { SettingsSection } from '#/app/[locale]/(settings)/components/Section.js';
 import { useListFixture } from '#/hooks/useForcedListQueryResult.js';
-import { type ListFixture, useDeveloperSettingsState } from '#/store/useDeveloperSettingsStore.js';
+import { getListFixtureStore, type ListFixture } from '#/store/useListFixtureStore.js';
 
 function GroupHeader({ title, description }: { title: ReactNode; description: ReactNode }) {
     return (
@@ -39,7 +39,7 @@ const LIST_FIXTURE_OPTIONS: Array<{ value: ListFixture; label: ReactNode; descri
 
 export default function DeveloperSettingsPage() {
     const listFixture = useListFixture();
-    const updateListFixture = useDeveloperSettingsState.use.updateListFixture();
+    const updateListFixture = getListFixtureStore().use.updateListFixture();
 
     return (
         <SettingsSection title={<Trans id="settings.developer">Developer</Trans>}>
