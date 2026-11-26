@@ -1,4 +1,4 @@
-import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
+import { buildOrbComposePayload, isValidDirectItemKey, type Lpt1PositionInput } from '#/helpers/lpt1.js';
 import {
     assembleLtp1Tags,
     isFiniteNumber,
@@ -315,6 +315,11 @@ export async function buildLtp1PolymarketTradePayload({
  * legacy block keeps its own order because the iOS reader needs its position
  * tags contiguous. Without an `event` (no canonical event id) only the legacy
  * payload is produced.
+ *
+ * The legacy half is best effort: a slug longer than an `lpt1` item key allows
+ * (40 chars) has no legacy tags at all, and when the combined set would pass the
+ * 20-tag budget the position block goes first, then the whole legacy block. The
+ * LTP-1 post alone is still a valid Take, so neither case stops the publish.
  */
 export async function buildPolymarketEventCommentPayload({
     eventSlug,
@@ -325,16 +330,23 @@ export async function buildPolymarketEventCommentPayload({
     event?: Ltp1PolymarketEventInput | null;
     position?: Lpt1PositionInput | null;
 }): Promise<OrbCommentMetadataPayload> {
-    const legacy = buildOrbComposePayload({ eventSlug, position });
-    if (!event) return legacy;
+    if (!event) return buildOrbComposePayload({ eventSlug, position });
 
     const ltp1 = await buildLtp1PolymarketMarketPayload(event);
-    const lpt1Tags = [...ltp1.lpt1Tags, ...legacy.lpt1Tags];
-    if (lpt1Tags.length > LTP1_MAX_TAGS) fail(`tag count ${lpt1Tags.length} exceeds limit of ${LTP1_MAX_TAGS}`);
-    return {
-        lpt1Tags,
-        lpt1Attributes: [...(ltp1.lpt1Attributes ?? []), ...(legacy.lpt1Attributes ?? [])],
-    };
+    if (!isValidDirectItemKey(eventSlug)) return ltp1;
+
+    const legacyCandidates = position ? [position, null] : [null];
+    for (const candidate of legacyCandidates) {
+        const legacy = buildOrbComposePayload({ eventSlug, position: candidate });
+        const lpt1Tags = [...ltp1.lpt1Tags, ...legacy.lpt1Tags];
+        if (lpt1Tags.length > LTP1_MAX_TAGS) continue;
+        return {
+            lpt1Tags,
+            lpt1Attributes: [...(ltp1.lpt1Attributes ?? []), ...(legacy.lpt1Attributes ?? [])],
+        };
+    }
+
+    return ltp1;
 }
 
 // ---- hyperliquid-perp-trade (spec §4.6–§4.8, §8.9.8) -------------------------------

@@ -12,6 +12,7 @@ import { PredictionActivityTxType } from '#/components/Prediction/PredictionActi
 import { PredictionEventImage } from '#/components/Prediction/PredictionEventImage.js';
 import { TakeTradeAction, TakeTraderRow } from '#/components/Takes/TakeTraderRow.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
+import { resolveTakePolymarketTradeView } from '#/helpers/ltp1Takes.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
@@ -41,7 +42,7 @@ export const TakePolymarketMarketCard = memo(function TakePolymarketMarketCard({
     );
 });
 
-/** A quoted Polymarket trade: trader row, "[Bought] $500.20 [Yes] at 50¢" and the market title chip. */
+/** A quoted Polymarket trade: trader row, "[Bought] $500.20 [Yes] at 50¢" and the title chip of the market `Trade` opens. */
 export const TakePolymarketTradeCard = memo(function TakePolymarketTradeCard({
     context,
 }: {
@@ -50,7 +51,8 @@ export const TakePolymarketTradeCard = memo(function TakePolymarketTradeCard({
     const { market, trade } = context;
     const slug = eventKey(market);
     const event = useBetsEventBySlug(slug);
-    const tradedMarket = event?.markets.find((item) => item.conditionId === trade.conditionId);
+    const view = resolveTakePolymarketTradeView(context, event);
+    const tradedMarket = view.market;
     const isResolved = !!tradedMarket?.isResolved;
     const eventHref = RouteResolver.betsEventDetail(PredictionPlatform.Polymarket, slug);
 
@@ -73,7 +75,7 @@ export const TakePolymarketTradeCard = memo(function TakePolymarketTradeCard({
             <Trans>Trade</Trans>
         </TakeTradeAction>
     ) : (
-        // The live market has not loaded (or no longer lists this condition): open the event.
+        // The event has not loaded, or does not list this condition: open the event, never an order.
         <TakeTradeAction href={eventHref} testId="take-card-action">
             <Trans>Trade</Trans>
         </TakeTradeAction>
@@ -99,21 +101,21 @@ export const TakePolymarketTradeCard = memo(function TakePolymarketTradeCard({
                             isYes ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger',
                         )}
                     >
-                        {trade.outcome}
+                        {view.outcome}
                     </span>
                 }
             />
-            {market.title ? (
-                <span className="inline-flex h-7 max-w-full items-center gap-1 self-start rounded-full bg-bg py-1 pl-1 pr-2 text-sm text-lightMain">
+            {view.title ? (
+                <span className="inline-flex h-6 max-w-full items-center gap-1 self-start rounded-lg bg-lightBg px-2 text-sm text-lightMain">
                     <PredictionEventImage
                         platform={PredictionPlatform.Polymarket}
-                        src={market.icon || trade.icon}
-                        alt={market.title}
-                        width={20}
-                        height={20}
-                        className="size-5 shrink-0 rounded-full"
+                        src={view.icon}
+                        alt={view.title}
+                        width={18}
+                        height={18}
+                        className="size-[18px] shrink-0 rounded-lg"
                     />
-                    <span className="truncate">{market.title}</span>
+                    <span className="truncate">{view.title}</span>
                 </span>
             ) : null}
         </div>

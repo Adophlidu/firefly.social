@@ -45,6 +45,8 @@ interface PostHeaderProps {
     showAskChat?: boolean;
     /** Rendered after the name, before the time (the Take cell's position badge). */
     badge?: ReactNode;
+    /** A 32px avatar with an 8px gap (`SinglePost`'s `compact`). */
+    compact?: boolean;
 }
 
 export const PostHeader = memo<PostHeaderProps>(function PostHeader({
@@ -58,12 +60,13 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
     hideNonFireflySourceIcon = false,
     showAskChat = false,
     badge,
+    compact = false,
 }) {
     const author = post.author;
     const profileLink = getProfileUrl(author);
 
     const isDetailPage = useIsPostDetailPage();
-    const avatarSize = isQuote ? 24 : 40;
+    const avatarSize = isQuote ? 24 : compact ? 32 : 40;
 
     const identity = resolveFireflyIdentity(author);
     const shouldAlwaysBreakHandleLine = !isQuote && isDetailPage && !isComment && !showDate;
@@ -83,7 +86,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
     );
 
     return (
-        <header className={cn('flex gap-3', isQuote ? 'items-center' : 'items-start')}>
+        <header className={cn('flex', compact ? 'gap-2' : 'gap-3', isQuote ? 'items-center' : 'items-start')}>
             <ProfileTippy identity={identity} disabled={post.isTruthSocial}>
                 <Link
                     href={profileLink}
@@ -95,7 +98,8 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                 >
                     <Avatar
                         className={cn({
-                            'size-10': !isQuote,
+                            'size-10': !isQuote && !compact,
+                            'size-8': !isQuote && compact,
                             'size-6': isQuote,
                         })}
                         src={author.pfp || getStampAvatarByProfileId(author.source, author.profileId)}
@@ -107,15 +111,24 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
 
             <address
                 className={cn('min-w-0 not-italic', {
-                    'w-[calc(100%-40px-20px-24px)]': !isQuote,
+                    'w-[calc(100%-40px-20px-24px)]': !isQuote && !compact,
+                    'w-[calc(100%-32px-8px-24px)]': !isQuote && compact,
                     'w-[calc(100%-24px-24px)]': isQuote,
                 })}
             >
-                <div className="flex max-w-full flex-1 items-center overflow-hidden">
+                {/* With a badge, the name keeps priority: below 620px the badge and time wrap under it
+                    when they do not fit, from 620px they share the row and the badge truncates. */}
+                <div
+                    className={cn('flex max-w-full flex-1 items-center overflow-hidden', {
+                        'max-[619px]:flex-wrap': !!badge,
+                    })}
+                >
                     <ProfileTippy identity={identity} disabled={post.isTruthSocial}>
                         <Link
                             href={profileLink}
-                            className="mr-1 truncate text-medium font-bold leading-5 text-main hover:underline"
+                            className={cn('mr-1 truncate text-medium font-bold leading-5 text-main hover:underline', {
+                                'max-w-full shrink-0 min-[620px]:max-w-[60%]': !!badge,
+                            })}
                             onClick={stopPropagation}
                         >
                             {author.displayName}
@@ -136,33 +149,37 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                     {!isQuote && !hideHeaderHandle
                         ? renderHandle(shouldAlwaysBreakHandleLine ? 'hidden' : 'hidden min-[620px]:block')
                         : null}
-                    {badge}
-                    {post.timestamp && (isComment || isQuote || !isDetailPage || showDate) ? (
-                        <>
-                            <span className="mx-1 leading-5 text-secondary">·</span>
-                            <Time
-                                dateTime={post.timestamp}
-                                className="whitespace-nowrap text-medium leading-5 text-secondary"
-                            >
-                                <TimestampFormatter time={post.timestamp} />
-                            </Time>
-                            <span className="mx-1 leading-5 text-secondary">·</span>
-                        </>
-                    ) : null}
-                    {isSendFromFirefly(post) ? (
-                        <FireflyMonochromeIcon
-                            fontSize={15}
-                            width={15}
-                            height={15}
-                            className="mr-1 inline shrink-0 text-second"
-                        />
-                    ) : null}
-                    {hideNonFireflySourceIcon ? null : post.isTruthSocial ? (
-                        <TruthSocialIcon width={15} height={15} className="shrink-0 text-second" />
-                    ) : (
-                        <SocialSourceIcon mono className="shrink-0 text-second" source={post.source} size={15} />
-                    )}
-                    {post.isAd ? <span className="ml-1 shrink-0 text-medium leading-5 text-secondary">Ad</span> : null}
+                    <div className={badge ? 'flex min-w-0 max-w-full items-center' : 'contents'}>
+                        {badge ? <div className="flex min-w-0 overflow-hidden">{badge}</div> : null}
+                        {post.timestamp && (isComment || isQuote || !isDetailPage || showDate) ? (
+                            <>
+                                <span className="mx-1 leading-5 text-secondary">·</span>
+                                <Time
+                                    dateTime={post.timestamp}
+                                    className="whitespace-nowrap text-medium leading-5 text-secondary"
+                                >
+                                    <TimestampFormatter time={post.timestamp} />
+                                </Time>
+                                <span className="mx-1 leading-5 text-secondary">·</span>
+                            </>
+                        ) : null}
+                        {isSendFromFirefly(post) ? (
+                            <FireflyMonochromeIcon
+                                fontSize={15}
+                                width={15}
+                                height={15}
+                                className="mr-1 inline shrink-0 text-second"
+                            />
+                        ) : null}
+                        {hideNonFireflySourceIcon ? null : post.isTruthSocial ? (
+                            <TruthSocialIcon width={15} height={15} className="shrink-0 text-second" />
+                        ) : (
+                            <SocialSourceIcon mono className="shrink-0 text-second" source={post.source} size={15} />
+                        )}
+                        {post.isAd ? (
+                            <span className="ml-1 shrink-0 text-medium leading-5 text-secondary">Ad</span>
+                        ) : null}
+                    </div>
                 </div>
                 {!isQuote && !hideHeaderHandle ? (
                     <div className={shouldAlwaysBreakHandleLine ? '' : 'min-[620px]:hidden'}>{renderHandle()}</div>

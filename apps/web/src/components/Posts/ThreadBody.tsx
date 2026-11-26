@@ -19,7 +19,7 @@ import { PostBody } from '#/components/Posts/PostBody.js';
 import { PostHeader } from '#/components/Posts/PostHeader.js';
 import { TAKE_ACTIONS_MASK, TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
 import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
-import { TakeQuotedCard } from '#/components/Takes/TakeQuotedCard.js';
+import { TakeQuotedCardSlot } from '#/components/Takes/TakeQuotedCardSlot.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { usePathname } from '#/esm/navigation.js';
@@ -142,9 +142,7 @@ export const ThreadBody = memo(
                                 fireflyArticleToggle={!!isDetail && !isLast && !isSamePost}
                             />
                             {takeContext ? (
-                                <div className="mb-2 empty:hidden" data-testid="take-quoted-card">
-                                    <TakeQuotedCard context={takeContext} />
-                                </div>
+                                <TakeQuotedCardSlot context={takeContext} indent={false} className="mb-2" />
                             ) : null}
                             <NoSSR mode="mounted">
                                 {showAction ? (

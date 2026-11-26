@@ -5,6 +5,7 @@ import { type Ltp1Context, type Ltp1PerpTradeAction, readLtp1Context } from '#/h
 import type { SwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
 import type { SwapToken } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
+import type { BetsEventDataForUI, BetsMarketDataForUI } from '#/types/prediction.js';
 import type { PriceRecord } from '#/types/token.js';
 
 /**
@@ -226,4 +227,60 @@ export function toPerpsSparklineRecords(candles: Array<{ t: number; c: string }>
     return candles
         .map((candle) => ({ date: candle.t, value: Number(candle.c) }))
         .filter((record) => Number.isFinite(record.date) && Number.isFinite(record.value));
+}
+
+type Ltp1PolymarketTradeContext = Extract<Ltp1Context, { type: 'polymarket-trade' }>;
+
+/** What a prediction trade card shows and whether its `Trade` may place an order. */
+export interface TakePolymarketTradeView {
+    title: string;
+    icon: string;
+    outcome: string;
+    /** The live market `Trade` opens; null keeps the card to an event link. */
+    market: BetsMarketDataForUI | null;
+}
+
+/**
+ * The context's title and outcome are written by the author's client, so once
+ * the event has loaded the card shows the live market `Trade` opens instead.
+ * A condition id or outcome the event does not list gets no order action.
+ */
+export function resolveTakePolymarketTradeView(
+    context: Pick<Ltp1PolymarketTradeContext, 'market' | 'trade'>,
+    event: Pick<BetsEventDataForUI, 'markets' | 'image'> | null | undefined,
+): TakePolymarketTradeView {
+    const { market, trade } = context;
+    const fallback = { title: market.title, icon: market.icon || trade.icon, outcome: trade.outcome, market: null };
+    if (!event) return fallback;
+
+    const live = event.markets.find((item) => item.conditionId === trade.conditionId);
+    const outcome = live?.outcomes[trade.outcomeIndex]?.label;
+    if (!live || !outcome) return fallback;
+
+    return { title: live.title, icon: live.image || event.image || fallback.icon, outcome, market: live };
+}
+
+/**
+ * The swap sentence with the assets' looked-up symbols (`undefined` loading,
+ * `null` unresolved) in place of the context's text where known. `Trade`
+ * preselects the context's addresses, so it is offered only once both assets
+ * resolved: the sentence then names the tokens the swap opens with.
+ */
+export function resolveTakeSwapView(
+    context: Ltp1TokenSwapContext,
+    symbols: { from: string | null | undefined; to: string | null | undefined },
+): { sentence: Ltp1SwapSentence; canTrade: boolean } {
+    const sentence = toLtp1SwapSentence(context);
+    const from = symbols.from
+        ? { ...sentence.activity.from_token, symbol: symbols.from }
+        : sentence.activity.from_token;
+    const to = symbols.to ? { ...sentence.activity.to_token, symbol: symbols.to } : sentence.activity.to_token;
+    const targetToken = sentence.presentation.targetToken === sentence.activity.from_token ? from : to;
+    return {
+        sentence: {
+            activity: { ...sentence.activity, from_token: from, to_token: to },
+            presentation: { ...sentence.presentation, targetToken },
+        },
+        canTrade: !!symbols.from && !!symbols.to,
+    };
 }

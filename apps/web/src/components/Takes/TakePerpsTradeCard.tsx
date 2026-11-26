@@ -65,9 +65,9 @@ export const TakePerpsTradeCard = memo(function TakePerpsTradeCard({ context }: 
         <Link
             href={tradePath}
             onClick={stopPropagation}
-            className="mx-0.5 inline-flex h-7 items-center gap-1 rounded-full bg-bg py-1 pl-1 pr-2 align-middle text-lightMain hover:underline"
+            className="mx-0.5 inline-flex h-6 items-center gap-1 rounded-lg bg-lightBg px-2 align-middle text-sm leading-[18px] text-lightMain hover:underline"
         >
-            <PerpsCoinIcon coin={context.coin} name={coinName} size={20} />
+            <PerpsCoinIcon coin={context.coin} name={coinName} size={18} />
             {coinName}
         </Link>
     );
@@ -85,9 +85,9 @@ export const TakePerpsTradeCard = memo(function TakePerpsTradeCard({ context }: 
                     </TakeTradeAction>
                 }
             />
-            <div className="text-sm leading-8 text-lightMain">
+            <div className="text-medium leading-7 text-lightMain">
                 {action ? (
-                    <span className="me-1 inline-flex h-[22px] items-center whitespace-nowrap rounded-lg border border-main px-2 align-middle font-normal leading-[22px]">
+                    <span className="me-1 inline-flex h-6 items-center whitespace-nowrap rounded-lg border border-main px-2 align-middle font-normal">
                         {resolvePerpsActionLabel(action)}
                     </span>
                 ) : null}

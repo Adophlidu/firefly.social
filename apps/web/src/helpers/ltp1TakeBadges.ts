@@ -5,7 +5,12 @@ import { formatTokenAmount } from '@dimensiondev/web3/utils/formatTokenAmount';
 import { BigNumber } from 'bignumber.js';
 
 import { parseLpt1Tags, readLpt1Position, readLpt1PositionFromTags } from '#/helpers/lpt1.js';
-import { isTokenPositionVisible, LTP1_SOLANA_ASSET_NAMESPACE, readFireflyPosition } from '#/helpers/ltp1.js';
+import {
+    isTokenPositionVisible,
+    LTP1_SOLANA_ASSET_NAMESPACE,
+    LTP1_TOKEN_DUST_MIN_VISIBLE_USD,
+    readFireflyPosition,
+} from '#/helpers/ltp1.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import { resolveLtp1AssetAddress, resolveLtp1EvmChainId } from '#/helpers/ltp1Takes.js';
 import type { PolymarketPositionV2Data, WalletProfileInfo } from '#/providers/types/Firefly.js';
@@ -96,22 +101,30 @@ export interface TakePolymarketPosition {
     title: string;
 }
 
-/** The author's open positions in the event, largest first; redeemable (resolved) rows dropped. */
+/** The author's open positions in the event, largest first; redeemable (resolved) and dust rows dropped. */
 export function selectTakePolymarketPositions(
     rows: PolymarketPositionV2Data[],
     eventId: string,
 ): TakePolymarketPosition[] {
-    return rows
-        .filter((row) => !row.redeemable && String(row.eventId ?? '') === eventId)
-        .map((row) => ({
-            conditionId: row.conditionId ?? '',
-            outcome: row.outcome ?? '',
-            outcomeIndex: row.outcomeIndex ?? 0,
-            currentValue: Number(row.currentValue ?? 0),
-            title: row.title ?? '',
-        }))
-        .filter((position) => position.outcome && Number.isFinite(position.currentValue))
-        .sort((a, b) => b.currentValue - a.currentValue);
+    return (
+        rows
+            .filter((row) => !row.redeemable && String(row.eventId ?? '') === eventId)
+            .map((row) => ({
+                conditionId: row.conditionId ?? '',
+                outcome: row.outcome ?? '',
+                outcomeIndex: row.outcomeIndex ?? 0,
+                currentValue: Number(row.currentValue ?? 0),
+                title: row.title ?? '',
+            }))
+            // A position worth nothing (lost side, sold out) would otherwise show `$0` and pass the positions filter.
+            .filter(
+                (position) =>
+                    position.outcome &&
+                    Number.isFinite(position.currentValue) &&
+                    position.currentValue > LTP1_TOKEN_DUST_MIN_VISIBLE_USD,
+            )
+            .sort((a, b) => b.currentValue - a.currentValue)
+    );
 }
 
 /** Slice of a Hyperliquid `clearinghouseState` asset position. */
@@ -197,13 +210,14 @@ export function matchTakeTokenHolding(
     };
 }
 
-const MIN_DISPLAY_USD = 0.01;
-
-/** Badge dollars: whole dollars from $1, cents below, `<$0.01` for dust. */
+/**
+ * Badge dollars, live and snapshot alike: whole dollars from $1, cents below,
+ * `<$0.01` for dust.
+ */
 export function formatTakeBadgeUsd(value: number): string {
     if (!Number.isFinite(value) || value <= 0) return '$0';
-    if (value < MIN_DISPLAY_USD) return '<$0.01';
-    // en-US on purpose: the badge reads `$5,000` in every locale, as the snapshot pills do.
+    if (value < LTP1_TOKEN_DUST_MIN_VISIBLE_USD) return '<$0.01';
+    // en-US on purpose: the badge reads `$5,000` in every locale.
     return new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: 'USD',
@@ -236,13 +250,21 @@ export type TakeLiveBadgeState<T> =
 export type TakeBadgeSource = 'live' | 'snapshot' | 'none';
 
 /**
- * Live wins once it has loaded; "holds nothing" hides the badge even when the
- * post carries a snapshot (it is stale by then). While loading, on a failed
- * lookup or for an author without a Firefly wallet, the snapshot stands in.
+ * Live wins once it has loaded; "holds nothing" and "no Firefly wallet" hide
+ * the badge even when the post carries a snapshot. The snapshot is written by
+ * the author's client, so it only stands in while the lookup is pending or
+ * after it failed, never in place of a resolved answer.
  */
 export function resolveTakeBadgeSource(live: TakeLiveBadgeState<unknown>, hasSnapshot: boolean): TakeBadgeSource {
-    if (live.status === 'loaded') return live.data ? 'live' : 'none';
-    return hasSnapshot ? 'snapshot' : 'none';
+    switch (live.status) {
+        case 'loaded':
+            return live.data ? 'live' : 'none';
+        case 'no-wallet':
+            return 'none';
+        case 'pending':
+        case 'error':
+            return hasSnapshot ? 'snapshot' : 'none';
+    }
 }
 
 /** Whether the post carries the publish-time position snapshot the family's legacy badge reads. */

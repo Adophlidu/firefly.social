@@ -26,6 +26,8 @@ const AUTHORS = {
     dust: { account: `0x${'d'.repeat(40)}`, wallet: `0x${'4'.repeat(40)}` },
     snapshot: { account: `0x${'e'.repeat(40)}`, wallet: null },
     empty: { account: `0x${'f'.repeat(40)}`, wallet: `0x${'6'.repeat(40)}` },
+    /** Has a wallet, but its live lookup fails: the only case the snapshot stands in for. */
+    failing: { account: `0x${'9'.repeat(40)}`, wallet: `0x${'7'.repeat(40)}` },
 } as const;
 type AuthorKey = keyof typeof AUTHORS;
 const PROXY = `0x${'5'.repeat(40)}`;
@@ -111,6 +113,7 @@ const TAKES: Array<[string, ContextKey, AuthorKey, boolean]> = [
     ['token-holder', 'token', 'holder', false],
     ['token-dust', 'native', 'dust', false],
     ['snapshot', 'perpsShort', 'snapshot', true],
+    ['snapshot-error', 'perpsShort', 'failing', true],
     ['no-position', 'perpsLong', 'empty', false],
 ];
 const REPLY_PARENT = 'token-holder';
@@ -325,6 +328,9 @@ async function stubTakes(page: Page, counts: SourceCounts) {
     });
     await page.route('https://api.hyperliquid.xyz/info', (route) => {
         const body = (route.request().postDataJSON() ?? {}) as { type?: string; user?: string };
+        if (body.type === 'clearinghouseState' && body.user === AUTHORS.failing.wallet) {
+            return route.fulfill({ status: 500, json: { error: 'hermetic: failing lookup' } });
+        }
         const authorWallets: Array<string | null> = Object.values(AUTHORS).map((a) => a.wallet);
         if (body.type === 'clearinghouseState' && authorWallets.includes(body.user ?? '')) counts.clearinghouse += 1;
         return route.fulfill({ json: hyperliquidInfo(body) });
@@ -382,10 +388,13 @@ test('Take cells show the author live position badge', async ({ page }) => {
     await expect(header('token-dust')).toContainText('0.0001 ETH');
     await shoot('token-dust', 'token-dust');
 
-    // No Firefly wallet: the publish-time snapshot stands in (the legacy perps pills).
-    await expect(header('snapshot')).toContainText('5x Short');
-    await expect(header('snapshot')).toContainText('$1,200');
-    await shoot('snapshot', 'snapshot-fallback');
+    // A failed lookup: the publish-time snapshot stands in, in the live badge's single-pill format.
+    await expect(header('snapshot-error')).toContainText('5x Short - $1,200', { timeout: 30_000 });
+    await shoot('snapshot-error', 'snapshot-fallback');
+    // No Firefly wallet is a resolved answer: no badge, whatever the post's snapshot claims.
+    await expect(cell('snapshot')).toBeVisible();
+    await expect(header('snapshot')).not.toContainText('Short');
+    await shoot('snapshot', 'snapshot-no-wallet');
 
     // Two positions: the largest shows, the ▾ opens all of them, and clicking does not navigate.
     const prediction = header('prediction').getByRole('button', { name: 'All positions' });
@@ -404,9 +413,7 @@ test('Take cells show the author live position badge', async ({ page }) => {
     await expect(menu).toBeHidden();
 
     // A reply under a Take shows the same badge in its header.
-    await cell(REPLY_PARENT)
-        .getByRole('button', { name: /View 1 reply/ })
-        .click();
+    await cell(REPLY_PARENT).getByRole('button', { name: '1 Reply' }).click();
     const reply = page.locator('article[data-href]', { hasText: 'Badge reply under the holder take.' });
     await expect(reply.locator('address').first()).toContainText('$7,996');
     await reply.locator('address').first().screenshot({ path: '.ff-task/FW-8380/verification/badge-reply.png' });
@@ -453,7 +460,9 @@ test('the Takes filter keeps only authors with a position', async ({ page }) => 
     await panel.screenshot({ path: '.ff-task/FW-8380/verification/filter-perps-popover.png' });
 
     await expect(cell('no-position')).toBeHidden();
-    for (const label of ['perps-long', 'perps-short', 'prediction', 'token-holder', 'token-dust', 'snapshot']) {
+    // An author without a Firefly wallet has no position, even with a snapshot on the post.
+    await expect(cell('snapshot')).toBeHidden();
+    for (const label of ['perps-long', 'perps-short', 'prediction', 'token-holder', 'token-dust', 'snapshot-error']) {
         await expect(cell(label), label).toBeVisible();
     }
 

@@ -54,6 +54,8 @@ export interface OrbCommentCellProps {
      * non-Polymarket surfaces pass their own surface's reply payload.
      */
     replyComposeOptions?: CommentComposeOptions;
+    /** A reply inside another cell: see `SinglePost`'s `compact`. */
+    compact?: boolean;
 }
 
 /**
@@ -82,6 +84,7 @@ export const OrbCommentCell = memo(function OrbCommentCell({
     badge,
     headerBadge,
     replyComposeOptions,
+    compact = false,
 }: OrbCommentCellProps) {
     const { event } = useContext(PredictionContext);
     const { marketTitle, outcomeLabel } = useMemo(
@@ -134,10 +137,11 @@ export const OrbCommentCell = memo(function OrbCommentCell({
             listKey={listKey}
             index={index}
             headerBadge={headerBadge}
+            compact={compact}
             bodyFooter={
                 bodyFooter ??
                 (headerBadge ? null : (
-                    <div className="ml-[52px]">
+                    <div className={compact ? 'ml-10' : 'ml-[52px]'}>
                         {badge ?? (
                             <PositionBadge
                                 post={post}

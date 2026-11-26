@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
     event: undefined as unknown,
     perpsMarket: undefined as unknown,
     openPerpsOrder: vi.fn(() => Promise.resolve()),
+    symbols: {} as Record<string, string | null | undefined>,
 }));
 
 vi.mock('@dimensiondev/assets/brands/hyperliquid.svg', () => ({ default: NullComponent }));
@@ -49,6 +50,10 @@ vi.mock('#/helpers/getProfileUrl.js', () => ({ getProfileUrl: () => '/profile' }
 vi.mock('#/helpers/openPredictionPage.js', () => ({ openPredictionPage: vi.fn() }));
 vi.mock('#/hooks/prediction/useBetsEventBySlug.js', () => ({ useBetsEventBySlug: () => mocks.event }));
 vi.mock('#/services/postHyperliquidInfo.js', () => ({ postHyperliquidInfo: vi.fn() }));
+vi.mock('#/hooks/useWalletSocialIdentity.js', () => ({ useWalletSocialIdentity: () => ({ data: null }) }));
+vi.mock('#/components/Takes/hooks/useTakeSwapAssetSymbol.js', () => ({
+    useTakeSwapAssetSymbol: (assetId: string) => mocks.symbols[assetId],
+}));
 
 import { TakeQuotedCard } from '#/components/Takes/TakeQuotedCard.js';
 import { LTP1_CONTEXT_ATTRIBUTE_KEY, ltp1TokenEnvelope, resolveLtp1EvmNativeAsset } from '#/helpers/ltp1.js';
@@ -95,12 +100,24 @@ const event = {
     title: 'Presidential Election Winner 2028',
     slug: 'presidential-election-winner-2028',
     platform: 'polymarket',
-    markets: [{ conditionId: '0xcond', slug: 'market-slug', isResolved: false }],
+    markets: [
+        {
+            conditionId: '0xcond',
+            slug: 'market-slug',
+            isResolved: false,
+            title: 'Live market title',
+            outcomes: [{ label: 'Up' }, { label: 'Down' }],
+        },
+    ],
 };
 
 beforeEach(() => {
     mocks.event = undefined;
     mocks.perpsMarket = undefined;
+    mocks.symbols = {
+        'eip155:1/erc20:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2': 'WETH',
+        'eip155:1/erc20:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48': 'USDC',
+    };
 });
 afterEach(cleanup);
 
@@ -132,8 +149,30 @@ describe('polymarket-trade', () => {
         expect(card.textContent).toContain('Bought');
         expect(card.textContent).toContain('$500.2');
         expect(card.textContent).toContain('50¢');
+        // The chip and outcome follow the live market Trade opens, not the context's text.
+        expect(card.textContent).toContain('Live market title');
+        expect(card.textContent).toContain('Up');
+        expect(card.textContent).not.toContain('Presidential Election Winner 2028');
+        const action = screen.getByTestId('take-card-action');
+        expect(action.textContent).toContain('Trade');
+        expect(action.getAttribute('href')).toBeNull();
+    });
+
+    test('before the event loads, the context text and only an event link', () => {
+        render(createElement(TakeQuotedCard, { context: polymarketTrade, showTargetCard: false }));
+        const card = screen.getByTestId('take-card-polymarket-trade');
         expect(card.textContent).toContain('Presidential Election Winner 2028');
-        expect(screen.getByTestId('take-card-action').textContent).toContain('Trade');
+        expect(screen.getByTestId('take-card-action').getAttribute('href')).toBe(
+            '/polymarket/event/presidential-election-winner-2028',
+        );
+    });
+
+    test('a condition id the event does not list keeps Trade to an event link', () => {
+        mocks.event = { ...event, markets: [{ ...event.markets[0], conditionId: '0xother' }] };
+        render(createElement(TakeQuotedCard, { context: polymarketTrade, showTargetCard: false }));
+        const action = screen.getByTestId('take-card-action');
+        expect(action.textContent).toContain('Trade');
+        expect(action.getAttribute('href')).toBe('/polymarket/event/presidential-election-winner-2028');
     });
 
     test('View Details once the market resolved', () => {
@@ -237,6 +276,16 @@ describe('token-swap', () => {
             fromToken: '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
             toToken: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
         });
+    });
+
+    test('an asset whose symbol cannot be resolved by address keeps the sentence but offers no Trade', () => {
+        const envelope = structuredClone(LTP1_SPEC_EXAMPLES.s8_9_15.envelope);
+        Object.assign(envelope.contexts[0], { creatorIdentities: { wallet: { senderWallet: WALLET } } });
+        mocks.symbols['eip155:1/erc20:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48'] = null;
+        render(createElement(TakeQuotedCard, { context: parse(envelope) }));
+        const card = screen.getByTestId('take-card-token-swap');
+        expect(card.textContent).toContain('WETH');
+        expect(card.querySelector('[data-swap]')).toBeNull();
     });
 });
 

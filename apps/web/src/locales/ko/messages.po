@@ -4916,6 +4916,11 @@ msgstr "이 게시물을 요약해 줘"
 msgid "chain {0}"
 msgstr "체인 {0}"
 
+#. js-lingui:icu=%7BreplyCount%2C+plural%2C+one+%7B%23+Reply%7D+other+%7B%23+Replies%7D%7D&pluralize_on=replyCount
+msgid "# Reply"
+msgid_plural "# Replies"
+msgstr[0] "답글 #개"
+
 msgid "Oops... Something went wrong. Please try again"
 msgstr "앗... 문제가 발생했습니다. 다시 시도해 주세요"
 
@@ -7639,11 +7644,6 @@ msgstr "프로필이 업데이트되었습니다"
 msgid "Standard"
 msgstr "표준"
 
-#. js-lingui:icu=%7BreplyCount%2C+plural%2C+one+%7BView+%23+reply%7D+other+%7BView+%23+replies%7D%7D&pluralize_on=replyCount
-msgid "View # reply"
-msgid_plural "View # replies"
-msgstr[0] "답글 #개 보기"
-
 msgid "No posts in this club yet"
 msgstr "아직 이 클럽에 게시물이 없어요"
 
@@ -9092,6 +9092,9 @@ msgstr "Solana 지갑 연결"
 
 msgid "Failed to unlike snapshot."
 msgstr "스냅샷 좋아요 취소에 실패했습니다."
+
+msgid "Load more"
+msgstr "더 불러오기"
 
 msgid "Unexpected step for verifying password: {step}."
 msgstr "비밀번호 확인 중 예기치 않은 단계: {step}."

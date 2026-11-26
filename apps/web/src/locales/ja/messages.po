@@ -4916,6 +4916,11 @@ msgstr "この投稿を要約して"
 msgid "chain {0}"
 msgstr "チェーン {0}"
 
+#. js-lingui:icu=%7BreplyCount%2C+plural%2C+one+%7B%23+Reply%7D+other+%7B%23+Replies%7D%7D&pluralize_on=replyCount
+msgid "# Reply"
+msgid_plural "# Replies"
+msgstr[0] "#件の返信"
+
 msgid "Oops... Something went wrong. Please try again"
 msgstr "おっと... 問題が発生しました。もう一度お試しください"
 
@@ -7639,11 +7644,6 @@ msgstr "プロフィールを正常に更新しました"
 msgid "Standard"
 msgstr "標準"
 
-#. js-lingui:icu=%7BreplyCount%2C+plural%2C+one+%7BView+%23+reply%7D+other+%7BView+%23+replies%7D%7D&pluralize_on=replyCount
-msgid "View # reply"
-msgid_plural "View # replies"
-msgstr[0] "#件の返信を表示"
-
 msgid "No posts in this club yet"
 msgstr "このクラブにはまだ投稿がありません"
 
@@ -9092,6 +9092,9 @@ msgstr "Solana ウォレットを接続"
 
 msgid "Failed to unlike snapshot."
 msgstr "スナップショットのいいね取り消しに失敗しました。"
+
+msgid "Load more"
+msgstr "さらに読み込む"
 
 msgid "Unexpected step for verifying password: {step}."
 msgstr "パスワード確認の予期しないステップ: {step}。"

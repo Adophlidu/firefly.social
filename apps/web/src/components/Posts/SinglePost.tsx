@@ -63,6 +63,8 @@ export interface SinglePostProps extends HTMLProps<HTMLDivElement> {
     showHeaderDate?: boolean;
     /** Keep the body under the name column on the post detail page, like a timeline cell (the Take detail post). */
     indentDetailBody?: boolean;
+    /** A reply inside another cell (`OrbReplies`): 32px avatar, 40px text indent, no padding, rule or hover fill. */
+    compact?: boolean;
 }
 export const SinglePost = memo<SinglePostProps>(function SinglePost({
     post,
@@ -90,6 +92,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
     headerBadge,
     showHeaderDate,
     indentDetailBody,
+    compact = false,
 }) {
     const router = useRouter();
     const pathname = usePathname();
@@ -172,9 +175,10 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className={cn(
-                'cursor-pointer border-b border-line bg-bottom px-3 py-2 md:px-4 md:py-3',
+                'cursor-pointer',
+                compact ? 'p-0' : 'border-b border-line bg-bottom px-3 py-2 md:px-4 md:py-3',
                 {
-                    'hover:bg-bg': !isDetail,
+                    'hover:bg-bg': !isDetail && !compact,
                 },
                 className,
             )}
@@ -197,6 +201,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                     hideNonFireflySourceIcon={hideNonFireflySourceIcon}
                     showAskChat={showAskChat}
                     badge={headerBadge}
+                    compact={compact}
                     showDate={showHeaderDate}
                     onClickProfileLink={() => {
                         if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
@@ -210,6 +215,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                     showTranslate={showTranslate}
                     isDetail={isDetail}
                     indentDetailBody={indentDetailBody}
+                    compact={compact}
                     isComment={isComment}
                     hideAttachments={hideAttachments}
                     fireflyArticleToggle={!!isPostPage && !postLink.includes(pathname)}
@@ -226,6 +232,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
                             actionsMask={actionsMask}
                             showLikeCount={showLikeCount}
                             commentComposeOptions={commentComposeOptions}
+                            compact={compact}
                             onSetScrollIndex={() => {
                                 if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
                             }}

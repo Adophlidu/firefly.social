@@ -13,9 +13,8 @@ import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { resolvePredictionTakeEventSlug, toLtp1PolymarketTradeInput } from '#/helpers/ltp1ActivityTakes.js';
 import { buildLtp1PolymarketTradePayload } from '#/helpers/ltp1Producers.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
-import { betsEventBySlugQueryOptions } from '#/hooks/prediction/useBetsEventBySlug.js';
+import { canonicalBetsEventBySlugQueryOptions } from '#/hooks/prediction/useBetsEventBySlug.js';
 import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
-import { useLocale } from '#/hooks/useLocale.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 import { useTogglePredictionBookmark } from '#/hooks/useTogglePredictionBookmark.js';
@@ -53,15 +52,15 @@ export const PredictionActivityAction = memo<PredictionActivityActionProps>(func
     }, [toggleBookmark, activity]);
 
     const queryClient = useQueryClient();
-    const locale = useLocale();
     const takeEventSlug = FEATURE_FLAGS.comments ? resolvePredictionTakeEventSlug(activity) : null;
     // The feed item has the event slug but not the numeric event id the Take context needs.
     const buildTakePayload = useCallback(async () => {
-        const event = await queryClient.fetchQuery(betsEventBySlugQueryOptions(takeEventSlug ?? undefined, locale));
+        // The source-language event: its title is written on-chain and read in every language.
+        const event = await queryClient.fetchQuery(canonicalBetsEventBySlugQueryOptions(takeEventSlug ?? undefined));
         const input = event ? toLtp1PolymarketTradeInput(activity, event) : null;
         if (!input) throw new Error(`No Polymarket event resolved for "${takeEventSlug}"`);
         return buildLtp1PolymarketTradePayload(input);
-    }, [queryClient, takeEventSlug, locale, activity]);
+    }, [queryClient, takeEventSlug, activity]);
 
     return (
         <div className="mt-3 flex items-center justify-between text-second">

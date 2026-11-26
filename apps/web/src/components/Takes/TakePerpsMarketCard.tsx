@@ -86,8 +86,9 @@ export const TakePerpsMarketCard = memo(function TakePerpsMarketCard({ context }
                 </span>
             </div>
             <div className="flex items-center gap-4">
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <div className="flex items-center gap-1 leading-[22px]">
+                {/* The figures never wrap; the chart gives way on narrow cards. */}
+                <div className="flex flex-1 flex-col gap-1">
+                    <div className="flex items-center gap-1 whitespace-nowrap leading-[22px]">
                         <span className="text-2xl font-bold text-main">
                             {market.volume24hUsd !== undefined ? `$${formatMarketCap(market.volume24hUsd)}` : '--'}
                         </span>
@@ -112,7 +113,7 @@ export const TakePerpsMarketCard = memo(function TakePerpsMarketCard({ context }
                         </span>
                     </div>
                 </div>
-                <div className="h-12 w-[120px] shrink-0 md:w-[180px]">
+                <div className="h-12 w-[120px] min-w-0 md:w-[180px]">
                     {records?.length ? <SimplePriceChart records={records} className="size-full" /> : null}
                 </div>
             </div>

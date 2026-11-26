@@ -76,8 +76,9 @@ function holdsOutcome(live: TakeLiveBadgeState<TakeLiveDataLike>, outcome: Takes
 
 /**
  * Keep, drop, or wait for the author lookup. "Only users with positions" keeps
- * what shows a badge (`resolveTakeBadgeSource`), but waits while the lookup is
- * pending so a post never shows up and then disappears.
+ * what shows a badge (`resolveTakeBadgeSource`: an author without a Firefly
+ * wallet has none, whatever the post's snapshot says), but waits while the
+ * lookup is pending so a post never shows up and then disappears.
  */
 export function resolveTakeFilterVerdict({
     filter,

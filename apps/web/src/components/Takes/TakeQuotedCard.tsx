@@ -20,7 +20,7 @@ interface TakeQuotedCardProps {
 
 /** A trade row sits in the bordered quote box of the timeline cells. */
 function TradeQuote({ children }: { children: ReactNode }) {
-    return <div className="rounded-2xl border border-line p-3">{children}</div>;
+    return <div className="rounded-2xl border border-secondaryLine p-3">{children}</div>;
 }
 
 /** The quoted card under a Take's text, chosen by its LTP-1 context type. */

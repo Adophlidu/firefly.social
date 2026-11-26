@@ -18,11 +18,14 @@ import {
     resolvePerpsTradeDirection,
     resolvePerpsTradeFromDirection,
     resolvePerpsTradeNotional,
+    resolveTakePolymarketTradeView,
+    resolveTakeSwapView,
     toLtp1SwapSentence,
     toPerpsSparklineRecords,
 } from '#/helpers/ltp1Takes.js';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 const FIREFLY_APP = '0x2F205D5bbDB60c170adF81Fb6C0F2F79331f3fAE';
 
@@ -225,4 +228,72 @@ test('toPerpsSparklineRecords drops unparsable candles', () => {
             { t: 2, c: 'x' },
         ]),
     ).toEqual([{ date: 1, value: 10.5 }]);
+});
+
+describe('prediction trade card shows the market Trade opens', () => {
+    // The author's client wrote a title and outcome the live market does not have.
+    const lying = {
+        market: { id: '1', slug: 'fed', title: 'Will BTC hit $1M tomorrow?', icon: '', version: 'v2', gameId: '' },
+        trade: {
+            conditionId: '0xcondition',
+            icon: 'https://context/icon.png',
+            outcome: 'Yes',
+            outcomeIndex: 1,
+            price: 0.5,
+            proxyWallet: '0xwallet',
+            side: 'BUY',
+            size: 10,
+            timestamp: 1,
+            title: '',
+            tokenId: '',
+            transactionHash: '',
+        },
+    };
+    const trade = lying;
+    const liveMarket = {
+        conditionId: trade.trade.conditionId,
+        title: 'Fed cuts 25 bps?',
+        image: 'https://live/icon.png',
+        outcomes: [{ label: 'Up' }, { label: 'Down' }],
+    } as unknown as BetsMarketDataForUI;
+
+    test('before the event loads: the context text, no order action', () => {
+        const view = resolveTakePolymarketTradeView(lying, undefined);
+        expect(view).toMatchObject({ title: 'Will BTC hit $1M tomorrow?', outcome: 'Yes', market: null });
+    });
+
+    test('once loaded: the live market title and outcome label, with the market to open', () => {
+        const view = resolveTakePolymarketTradeView(lying, { markets: [liveMarket], image: '' });
+        expect(view.title).toBe('Fed cuts 25 bps?');
+        expect(view.outcome).toBe('Down');
+        expect(view.icon).toBe('https://live/icon.png');
+        expect(view.market).toBe(liveMarket);
+    });
+
+    test('a condition id or outcome index the event does not list gets no order action', () => {
+        const otherMarket = { ...liveMarket, conditionId: '0xother' } as BetsMarketDataForUI;
+        expect(resolveTakePolymarketTradeView(lying, { markets: [otherMarket], image: '' }).market).toBeNull();
+        const noOutcome = { ...lying, trade: { ...lying.trade, outcomeIndex: 5 } };
+        expect(resolveTakePolymarketTradeView(noOutcome, { markets: [liveMarket], image: '' }).market).toBeNull();
+    });
+});
+
+describe('swap card shows the tokens Trade preselects', () => {
+    const swap = context(LTP1_SPEC_EXAMPLES.s8_9_15.envelope, 'token-swap');
+    const lying = { ...swap, toAsset: { ...swap.toAsset, symbol: 'PEPE' } };
+
+    test('resolved symbols replace the context text and allow Trade', () => {
+        const { sentence, canTrade } = resolveTakeSwapView(lying, { from: 'WETH', to: 'USDC' });
+        expect(sentence.activity.to_token.symbol).toBe('USDC');
+        expect(sentence.activity.to_token.address).toBe('0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48');
+        expect(sentence.presentation.targetToken?.symbol).toBe('WETH');
+        expect(canTrade).toBe(true);
+    });
+
+    test('an unresolved or still-loading asset keeps the context symbol and withholds Trade', () => {
+        const unresolved = resolveTakeSwapView(lying, { from: 'WETH', to: null });
+        expect(unresolved.sentence.activity.to_token.symbol).toBe('PEPE');
+        expect(unresolved.canTrade).toBe(false);
+        expect(resolveTakeSwapView(lying, { from: undefined, to: 'USDC' }).canTrade).toBe(false);
+    });
 });

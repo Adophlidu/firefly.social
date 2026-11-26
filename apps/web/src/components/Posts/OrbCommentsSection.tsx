@@ -6,17 +6,20 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
-import { memo, type ReactNode } from 'react';
+import { memo, type ReactNode, useCallback } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
+import { LoadMoreFallback } from '#/components/LoadMoreFallback.js';
 import { OrbCommentCell } from '#/components/Posts/OrbCommentCell.js';
 import { OrbReplies } from '#/components/Posts/OrbReplies.js';
 import { useFilteredTakes } from '#/components/Takes/hooks/useFilteredTakes.js';
 import { TakeCell } from '#/components/Takes/TakeCell.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import type { Ltp1TagsFilter } from '#/helpers/ltp1Queries.js';
 import { readTakeContext, type TakeTarget } from '#/helpers/ltp1Takes.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { getLensPostsByLpt1Tags } from '#/providers/lens/getLensPostsByLpt1Tags.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { TakesFilterSurface } from '#/store/useTakesFilterStore.js';
@@ -70,6 +73,15 @@ export const OrbCommentsSection = memo(function OrbCommentsSection({
     filterSurface,
 }: OrbCommentsSectionProps) {
     const listKey = `${ScrollListKey.Comment}:orb:${queryScopeKey}`;
+    const isLogin = useIsLoginFirefly();
+    // Takes publish through the Firefly Lens account, so signed-out users sign in first, as with `TakeButton`.
+    const handleCompose = useCallback(() => {
+        if (!isLogin) {
+            openLoginModalWithGuard();
+            return;
+        }
+        openCompose();
+    }, [isLogin, openCompose]);
 
     const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['posts', Source.Lens, 'orb-comments', queryScopeKey],
@@ -90,7 +102,7 @@ export const OrbCommentsSection = memo(function OrbCommentsSection({
         <div className="px-4 pt-4">
             <ClickableButton
                 className="mb-3 flex h-10 w-full items-center rounded-full border border-line bg-primaryBottom px-4 text-left text-medium text-second"
-                onClick={openCompose}
+                onClick={handleCompose}
             >
                 <Trans>Share your take…</Trans>
             </ClickableButton>
@@ -137,6 +149,7 @@ export const OrbCommentsSection = memo(function OrbCommentsSection({
                         );
                     },
                 }}
+                loadMoreFallback={<LoadMoreFallback fetchNextPage={filteredResult.fetchNextPage} />}
                 NoResultsFallbackProps={{
                     size: 'md',
                     icon: <MailIcon />,

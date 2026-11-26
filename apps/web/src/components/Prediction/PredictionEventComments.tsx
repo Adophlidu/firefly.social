@@ -1,8 +1,9 @@
 'use client';
 
-import { PredictionPlatform } from '@dimensiondev/enums';
+import { Locale, PredictionPlatform } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { t } from '@lingui/core/macro';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { memo, useContext, useMemo } from 'react';
 
 import { OrbCommentsSection } from '#/components/Posts/OrbCommentsSection.js';
@@ -18,7 +19,9 @@ import {
 } from '#/helpers/ltp1Producers.js';
 import { ltp1PolymarketEventQueryFilter } from '#/helpers/ltp1Queries.js';
 import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
+import { canonicalBetsEventBySlugQueryOptions } from '#/hooks/prediction/useBetsEventBySlug.js';
 import { useOrbReplyPosition } from '#/hooks/prediction/useOrbReplyPosition.js';
+import { useLocale } from '#/hooks/useLocale.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { SportTeam } from '#/types/prediction.js';
 
@@ -60,6 +63,18 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
         };
     }, [event, eventSlug]);
 
+    // The page's event is in the viewer's language; the Take writes the source-language title and icon,
+    // which every reader shows. Prefetched so the click stays instant; English pages already have it.
+    const queryClient = useQueryClient();
+    const isSourceLocale = useLocale() === Locale.en;
+    useQuery({ ...canonicalBetsEventBySlugQueryOptions(eventSlug), enabled: !!ltp1Event && !isSourceLocale });
+    const resolvePublishedEvent = async (): Promise<Ltp1PolymarketEventInput | null> => {
+        if (!ltp1Event || isSourceLocale) return ltp1Event;
+        const source = await queryClient.fetchQuery(canonicalBetsEventBySlugQueryOptions(eventSlug));
+        if (source?.id !== ltp1Event.eventId) return ltp1Event;
+        return { ...ltp1Event, title: source.title, icon: source.icon ?? source.image ?? ltp1Event.icon };
+    };
+
     // SHA-256 via Web Crypto; deterministic per event, so cache it forever.
     const eventId = ltp1Event?.eventId ?? null;
     const { data: entityTag } = useSuspenseQuery({
@@ -94,9 +109,21 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
                 // Always publishes as the Firefly Social Account (postToFireflyLens,
                 // dispatched from crossPost.ts on useFireflyLensAccount) — no account setup needed here.
                 // The payload re-hashes the event id (one Web Crypto call), so the composer still opens at once.
-                openOrbCommentCompose({ eventSlug, event: ltp1Event, position: lpt1Position ?? undefined }).catch(
-                    (error) => enqueueErrorMessage(t`Something went wrong. Please try again.`, { error }),
-                );
+                resolvePublishedEvent()
+                    .then((publishedEvent) =>
+                        openOrbCommentCompose({
+                            eventSlug,
+                            event: publishedEvent,
+                            position: lpt1Position ?? undefined,
+                        }),
+                    )
+                    .catch((error) => {
+                        captureException(ExceptionId.RUNTIME_ERROR, error, {
+                            handler: 'PredictionEventComments.openCompose',
+                            eventSlug,
+                        });
+                        enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });
+                    });
             }}
             renderBadge={renderBadge}
             replyComposeOptions={() => replyComposeOptions}

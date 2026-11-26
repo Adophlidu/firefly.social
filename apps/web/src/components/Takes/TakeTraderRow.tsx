@@ -13,6 +13,7 @@ import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import type { Ltp1CreatorIdentities } from '#/helpers/ltp1Contexts.js';
 import { resolveTraderIdentity } from '#/helpers/resolveTraderIdentity.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
+import { useWalletSocialIdentity } from '#/hooks/useWalletSocialIdentity.js';
 
 interface TakeTraderRowProps {
     /** The trading wallet; `creatorIdentities.wallet.senderWallet` wins when present. */
@@ -35,7 +36,9 @@ export const TakeTraderRow = memo(function TakeTraderRow({
     action,
 }: TakeTraderRowProps) {
     const address = creatorIdentities?.wallet.senderWallet ?? wallet;
-    const name = creatorIdentities?.identities?.name;
+    // The context's `identities.name` is written by the Take's author; only a name Firefly links to this address shows.
+    const { data: identity } = useWalletSocialIdentity(address);
+    const name = identity?.name;
     const { avatarUrl } = resolveTraderIdentity(address, null);
     const profileUrl = getProfileUrl({ source: Source.Wallet, profileId: address });
 
@@ -48,7 +51,7 @@ export const TakeTraderRow = memo(function TakeTraderRow({
             >
                 <Avatar src={avatarUrl} alt={address} size={24} className="size-6 shrink-0 rounded-full" />
                 {name ? <span className="min-w-0 truncate font-bold text-main">{name}</span> : null}
-                <span className="shrink-0 text-second">{formatAddress(address, 4)}</span>
+                <span className="min-w-0 shrink-[100] truncate text-second">{formatAddress(address, 4)}</span>
                 <span className="flex shrink-0 items-center gap-1 text-second">
                     {time ? (
                         <>

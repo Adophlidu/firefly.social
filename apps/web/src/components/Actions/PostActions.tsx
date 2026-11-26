@@ -42,6 +42,8 @@ interface PostActionsProps extends HTMLProps<HTMLDivElement> {
     showLikeCount?: boolean;
     /** Reply-compose overrides forwarded to the Comment action (e.g. Orb reply position). */
     commentComposeOptions?: CommentComposeOptions;
+    /** Indent 40px for a 32px header avatar (`SinglePost`'s `compact`). */
+    compact?: boolean;
 }
 
 export const PostActions = memo<PostActionsProps>(function PostActions({
@@ -55,6 +57,7 @@ export const PostActions = memo<PostActionsProps>(function PostActions({
     actionsMask,
     showLikeCount = false,
     commentComposeOptions,
+    compact = false,
     ...rest
 }) {
     const isMedium = useIsMedium('max');
@@ -70,7 +73,8 @@ export const PostActions = memo<PostActionsProps>(function PostActions({
             className={cn(
                 'mt-2 text-xs text-second',
                 {
-                    'pl-[52px]': !noLeftPadding,
+                    'pl-[52px]': !noLeftPadding && !compact,
+                    'pl-10': !noLeftPadding && compact,
                 },
                 className,
             )}

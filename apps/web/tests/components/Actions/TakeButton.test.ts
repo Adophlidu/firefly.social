@@ -231,7 +231,8 @@ describe('TakeButton', () => {
         fireEvent.click(queryTakeButton()!);
         await waitFor(() => expect(enqueueErrorMessage).toHaveBeenCalled());
         expect(fetchQuery).toHaveBeenCalledWith(
-            expect.objectContaining({ queryKey: ['Prediction', 'event', 'polymarket', 'israel-iraq'] }),
+            // The source-language event, whatever the viewer's locale: its title is written on-chain.
+            expect.objectContaining({ queryKey: ['Prediction', 'event', 'polymarket:canonical', 'israel-iraq'] }),
         );
         expect(openCommentCompose).not.toHaveBeenCalled();
 

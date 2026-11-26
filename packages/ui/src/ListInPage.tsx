@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
 import type { Components, StateSnapshot, VirtuosoHandle } from 'react-virtuoso';
 
+import { resolveListPlaceholder } from '#/listPlaceholder.js';
 import { LoadErrorFallback } from '#/LoadErrorFallback.js';
 import { Loading } from '#/Loading.js';
 import { NewItemsBar } from '#/NewItemsBar.js';
@@ -37,6 +38,12 @@ export interface ListInPageProps<T = unknown, C = unknown> {
     loginFallback?: ReactNode;
     noResultsFallbackRequired?: boolean;
     noResultsMessage?: ReactNode;
+    /**
+     * Rendered instead of the empty message while the empty list still has a next page, for lists that
+     * filter their pages on the client (its button calls `fetchNextPage`). Without it such a list shows
+     * the empty state and cannot load further.
+     */
+    loadMoreFallback?: ReactNode;
     /** Shown while the first page loads; a skeleton when the row layout is known, a spinner by default. */
     loadingFallback?: ReactNode;
     VirtualListProps?: Omit<VirtualListProps<T, C>, 'context'> & {
@@ -62,6 +69,7 @@ export function ListInPage<T = unknown, C = unknown>({
     loginFallback,
     noResultsFallbackRequired = true,
     noResultsMessage,
+    loadMoreFallback,
     loadingFallback,
     VirtualListProps,
     NoResultsFallbackProps,
@@ -129,13 +137,19 @@ export function ListInPage<T = unknown, C = unknown>({
         return loginFallback;
     }
 
-    if (noResultsFallbackRequired && !data.length) {
-        // An empty list that is still fetching is not a settled "no results" state —
-        // otherwise RSC partial seeds flash the empty message before the client refill.
-        if (isFetching) {
+    const placeholder = noResultsFallbackRequired
+        ? resolveListPlaceholder({
+              itemCount: data.length,
+              isFetching,
+              isError: !!isError,
+              hasNextPage,
+              canLoadMore: !!loadMoreFallback,
+          })
+        : 'list';
+    switch (placeholder) {
+        case 'loading':
             return loadingFallback ?? <Loading />;
-        }
-        if (isError) {
+        case 'error':
             return (
                 <LoadErrorFallback
                     size={NoResultsFallbackProps?.size}
@@ -143,16 +157,20 @@ export function ListInPage<T = unknown, C = unknown>({
                     onRetry={refetch ? () => void refetch() : undefined}
                 />
             );
-        }
-        return (
-            <NoResultsFallback
-                {...NoResultsFallbackProps}
-                message={
-                    NoResultsFallbackProps?.message ??
-                    noResultsMessage ?? <Trans>There is no data available for display.</Trans>
-                }
-            />
-        );
+        case 'load-more':
+            return loadMoreFallback;
+        case 'empty':
+            return (
+                <NoResultsFallback
+                    {...NoResultsFallbackProps}
+                    message={
+                        NoResultsFallbackProps?.message ??
+                        noResultsMessage ?? <Trans>There is no data available for display.</Trans>
+                    }
+                />
+            );
+        case 'list':
+            break;
     }
 
     // Fixed slots in one fragment, so the bar appearing never remounts the list.

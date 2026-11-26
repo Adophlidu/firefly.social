@@ -39,6 +39,8 @@ vi.mock('#/components/Actions/PostActions.js', () => ({
 vi.mock('#/components/Actions/PostActionsWithGrid.js', () => ({ PostActionsWithGrid: NullComponent }));
 vi.mock('#/components/Actions/PostStatistics.js', () => ({ PostStatistics: NullComponent }));
 vi.mock('#/components/Takes/TakeAuthorBadge.js', () => ({ TakeAuthorBadge: () => <i>take-badge</i> }));
+// jsdom has no matchMedia; the quoted card's indent follows the phone breakpoint.
+vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({ useIsMedium: () => false }));
 vi.mock('#/components/Takes/TakeQuotedCard.js', () => ({
     TakeQuotedCard: ({ context }: { context: { type: string } }) => <i>{`card:${context.type}`}</i>,
 }));

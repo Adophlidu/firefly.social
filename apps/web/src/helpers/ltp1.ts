@@ -78,8 +78,8 @@ export const LTP1_MAX_TAGS = 20;
 /** Max UTF-8 bytes of a complete tag (spec limit). */
 export const LTP1_MAX_TAG_BYTES = 50;
 
-/** Token position pills hide dust: a USD value below this renders nothing. */
-const LTP1_TOKEN_DUST_MIN_VISIBLE_USD = 0.01;
+/** Position badges treat a USD value below this as dust: hidden snapshots, `<$0.01` text, dropped positions. */
+export const LTP1_TOKEN_DUST_MIN_VISIBLE_USD = 0.01;
 
 /** Token position visibility gate shared by the badge and the compose snapshot. */
 export function isTokenPositionVisible(usdValue: number): boolean {

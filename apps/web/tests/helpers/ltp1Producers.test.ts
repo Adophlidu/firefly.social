@@ -434,6 +434,65 @@ describe('Polymarket event comment (LTP-1 + legacy lpt1)', () => {
         expect(payload.lpt1Attributes).toEqual([...ltp1.lpt1Attributes!, ...legacy.lpt1Attributes!]);
     });
 
+    // The real event from `/v1/polymarket/event/detail` whose entry failed on staging: a 42-character slug
+    // (the legacy item key allows 40) and the publisher's real position in it.
+    const FED_EVENT: Ltp1PolymarketEventInput = {
+        eventId: '770450',
+        slug: 'fed-decision-in-december-20260729232808632',
+        title: 'Fed Decision in December?',
+        icon: 'https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg',
+        version: 'v1',
+        gameId: '',
+    };
+    const FED_POSITION: Lpt1PositionInput = {
+        conditionId: '0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e',
+        outcome: 'Yes',
+        outcomeIndex: 0,
+        shares: '17.027',
+        price: '0.1109',
+        marketId: '3215009',
+    };
+
+    test('a slug too long for a legacy item key publishes the LTP-1 Take alone', async () => {
+        const ltp1 = await buildLtp1PolymarketMarketPayload(FED_EVENT);
+        for (const position of [FED_POSITION, null]) {
+            const payload = await buildPolymarketEventCommentPayload({
+                eventSlug: FED_EVENT.slug,
+                event: FED_EVENT,
+                position,
+            });
+            expect(payload).toEqual(ltp1);
+            expect(payload.lpt1Tags.every((tag) => !tag.startsWith('lpt1'))).toBe(true);
+            expect(readLtp1Context(payload.lpt1Attributes)).toMatchObject({
+                type: 'polymarket-market',
+                market: { id: '770450', slug: FED_EVENT.slug },
+            });
+        }
+    });
+
+    test('past the 20-tag budget the legacy position block goes first, then the whole legacy block', async () => {
+        // 11 LTP-1 tags: 11 + 14 (legacy with position) is over budget, 11 + 8 (legacy without) fits.
+        const deep = {
+            ...fifaEvent,
+            categories: ['prediction-market', 'sports/soccer/world-cup', 'politics/us', 'crypto'],
+        };
+        const ltp1 = await buildLtp1PolymarketMarketPayload(deep);
+        expect(ltp1.lpt1Tags).toHaveLength(11);
+        const payload = await buildPolymarketEventCommentPayload({ eventSlug: fifaSlug, event: deep, position });
+        expect(payload.lpt1Tags).toEqual([
+            ...ltp1.lpt1Tags,
+            ...buildOrbComposePayload({ eventSlug: fifaSlug }).lpt1Tags,
+        ]);
+        expect(payload.lpt1Attributes).toEqual(ltp1.lpt1Attributes);
+
+        const deeper = { ...deep, categories: [...deep.categories, 'economy/fed/rates', 'finance/macro/us'] };
+        const ltp1Only = await buildLtp1PolymarketMarketPayload(deeper);
+        expect(ltp1Only.lpt1Tags.length + 8).toBeGreaterThan(20);
+        expect(await buildPolymarketEventCommentPayload({ eventSlug: fifaSlug, event: deeper, position })).toEqual(
+            ltp1Only,
+        );
+    });
+
     test('without an event identity only the legacy payload is produced', async () => {
         expect(await buildPolymarketEventCommentPayload({ eventSlug: fifaSlug, event: null, position })).toEqual(
             buildOrbComposePayload({ eventSlug: fifaSlug, position }),

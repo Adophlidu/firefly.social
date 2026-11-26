@@ -4,7 +4,7 @@ import { memo } from 'react';
 
 import { SinglePost } from '#/components/Posts/SinglePost.js';
 import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
-import { TakeQuotedCard } from '#/components/Takes/TakeQuotedCard.js';
+import { TakeQuotedCardSlot } from '#/components/Takes/TakeQuotedCardSlot.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
@@ -35,11 +35,7 @@ export const TakeDetailPost = memo(function TakeDetailPost({ post, context }: Ta
             hideNonFireflySourceIcon
             showHeaderDate
             headerBadge={<TakeAuthorBadge post={post} context={context} />}
-            bodyFooter={
-                <div className="ml-[52px] mt-2 empty:hidden" data-testid="take-quoted-card">
-                    <TakeQuotedCard context={context} />
-                </div>
-            }
+            bodyFooter={<TakeQuotedCardSlot context={context} className="mt-2" />}
         />
     );
 });

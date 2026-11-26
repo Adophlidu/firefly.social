@@ -124,6 +124,19 @@ describe('selectTakePolymarketPositions', () => {
         );
         expect(positions.map((p) => p.outcome)).toEqual(['ENG', 'Over']);
     });
+
+    test('drops positions worth nothing or dust, so they show no badge and fail the positions filter', () => {
+        const positions = selectTakePolymarketPositions(
+            [
+                { eventId: '1', outcome: 'Yes', outcomeIndex: 0, currentValue: 0, conditionId: 'a' },
+                { eventId: '1', outcome: 'No', outcomeIndex: 1, currentValue: 0.005, conditionId: 'b' },
+                { eventId: '1', outcome: 'Over', outcomeIndex: 0, currentValue: 0.02, conditionId: 'c' },
+            ],
+            '1',
+        );
+        expect(positions.map((p) => p.conditionId)).toEqual(['c']);
+        expect(selectTakePolymarketPositions([{ eventId: '1', outcome: 'Yes', currentValue: 0 }], '1')).toEqual([]);
+    });
 });
 
 describe('matchTakePerpsPosition', () => {
@@ -209,11 +222,16 @@ describe('resolveTakeBadgeSource', () => {
         expect(resolveTakeBadgeSource({ status: 'loaded', data: null }, true)).toBe('none');
     });
 
-    test('the snapshot stands in while pending, on error and without a wallet', () => {
-        for (const status of ['pending', 'error', 'no-wallet'] as const) {
+    test('the snapshot stands in only while pending or after a failed lookup', () => {
+        for (const status of ['pending', 'error'] as const) {
             expect(resolveTakeBadgeSource({ status }, true)).toBe('snapshot');
             expect(resolveTakeBadgeSource({ status }, false)).toBe('none');
         }
+    });
+
+    test('an author without a Firefly wallet gets no badge, whatever the snapshot claims', () => {
+        expect(resolveTakeBadgeSource({ status: 'no-wallet' }, true)).toBe('none');
+        expect(resolveTakeBadgeSource({ status: 'no-wallet' }, false)).toBe('none');
     });
 });
 

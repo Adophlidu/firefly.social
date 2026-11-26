@@ -4,7 +4,7 @@ import { BigNumber } from 'bignumber.js';
 
 import { isCrossChainSwap } from '#/helpers/isCrossChainSwap.js';
 import { resolveLtp1EvmNativeAsset } from '#/helpers/ltp1.js';
-import type { Ltp1CreatorIdentities, Ltp1IdentityPlatform } from '#/helpers/ltp1Contexts.js';
+import type { Ltp1CreatorIdentities, Ltp1IdentityPlatform, Ltp1PerpTradeAction } from '#/helpers/ltp1Contexts.js';
 import {
     isLtp1PolymarketEventId,
     type Ltp1PerpTradeInput,
@@ -202,6 +202,15 @@ export function toLtp1PolymarketTradeInput(
 
 // ---- Perps activity → hyperliquid-perp-trade ---------------------------------------
 
+/** The perps feed's `action` labels as the LTP-1 context's (Android's) values. */
+const PERP_ACTIVITY_ACTIONS: Readonly<Record<string, Ltp1PerpTradeAction>> = {
+    Open: 'open',
+    Close: 'close',
+    Increased: 'increased',
+    Reduced: 'reduced',
+    Flip: 'reversed',
+};
+
 export function toLtp1PerpTradeInput(activity: PerpsActivity): Ltp1PerpTradeInput | null {
     // `tx_key` is `tid:<tid>` when Hyperliquid reports an all-zero hash; those rows have no trade id.
     if (!isNonzeroTxHash(activity.hash)) return null;
@@ -217,7 +226,11 @@ export function toLtp1PerpTradeInput(activity: PerpsActivity): Ltp1PerpTradeInpu
     const feeToken = nonEmpty(activity.fee_token);
     if (!tid || !oid || !feeToken) return null;
 
+    // The feed's `side` is the fill's direction, not the position's: a "Close Long" row says `short`
+    // (checked against the live feed, where it always matches the sign of `net_sz`), so it maps
+    // straight to Hyperliquid's fill side, `B` buy / `A` sell.
     const side = activity.side === 'long' ? 'B' : activity.side === 'short' ? 'A' : null;
+    const action = PERP_ACTIVITY_ACTIONS[activity.action];
     const px = toDecimalString(activity.avg_px);
     const sz = toDecimalString(activity.total_sz);
     const fee = toDecimalString(activity.fee);
@@ -243,6 +256,7 @@ export function toLtp1PerpTradeInput(activity: PerpsActivity): Ltp1PerpTradeInpu
         feeToken,
         closedPnl,
         ...(Number.isSafeInteger(leverage) && leverage > 0 ? { leverage } : {}),
+        ...(action ? { action } : {}),
         txHash: activity.hash,
         // Spec §4.4: the Hyperliquid sender is `data.user`.
         creatorIdentities: buildCreatorIdentities(user, undefined, activity.displayInfo),

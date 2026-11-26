@@ -2,6 +2,8 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
+import { ChevronDownIcon } from '@dimensiondev/icons/ChevronDownIcon';
+import { cn } from '@dimensiondev/utils/cn';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Plural, Trans } from '@lingui/react/macro';
 import { useInfiniteQuery } from '@tanstack/react-query';
@@ -41,8 +43,8 @@ const REPLIES_PAGE_INCREMENT = 10;
  * hierarchy: one indented reply level only). Rendered as the comment cell's
  * footer, below the action bar and inside the cell border. Each reply hides its
  * comment action (Like / Tip / Share only) so no deeper nesting is possible.
- * The list starts collapsed behind a "View N replies" toggle and pages 10 at a
- * time via "Show more". Reply compose is left to the top-level comment cell.
+ * The list starts collapsed behind an "N Replies" pill that also collapses it,
+ * and pages 10 at a time via "Show More". Reply compose is left to the top-level comment cell.
  * Clicks are stopped from bubbling so toggling/expanding doesn't trigger the
  * parent comment's navigate-on-click.
  */
@@ -53,7 +55,7 @@ export const OrbReplies = memo(function OrbReplies({ post, teams, renderBadge, t
     // Eagerly fetch the first page of replies. Lens's denormalized
     // `stats.comments` undercounts Orb reply threads — a post can carry real
     // replies while `stats.comments === 0` (verified against postReferences),
-    // so the stat can't gate the "View N replies" toggle. The reply graph
+    // so the stat can't gate the "N Replies" toggle. The reply graph
     // (getCommentsById) is the only reliable existence/count signal here. One
     // cached request per comment; expanding later reuses the same cache.
     const queryResult = useInfiniteQuery({
@@ -75,32 +77,30 @@ export const OrbReplies = memo(function OrbReplies({ post, teams, renderBadge, t
     // count we've actually verified.
     const replyCount = Math.max(post.stats?.comments ?? 0, replies.length);
 
-    if (!expanded) {
-        if (replyCount <= 0) return null;
-        return (
-            <div className="ml-[52px] flex flex-col gap-2" onClick={stopPropagation}>
-                <button
-                    type="button"
-                    className="w-fit text-medium font-bold text-highlight"
-                    onClick={() => setExpanded(true)}
-                >
-                    <Plural value={replyCount} one="View # reply" other="View # replies" />
-                </button>
-            </div>
-        );
-    }
+    if (replyCount <= 0) return null;
 
-    const visible = replies.slice(0, visibleCount);
+    const visible = expanded ? replies.slice(0, visibleCount) : EMPTY_LIST;
     const hasMore = visibleCount < replies.length || !!queryResult.hasNextPage;
 
     return (
-        <div className="ml-[52px] flex flex-col gap-2 border-l border-line pl-3" onClick={stopPropagation}>
+        <div className="ml-[52px] mt-1 flex flex-col gap-3" onClick={stopPropagation}>
+            <button
+                type="button"
+                aria-expanded={expanded}
+                className="flex items-center gap-1 self-start rounded-[20px] bg-bg px-3 py-2 text-xs font-medium leading-[14px] text-second hover:bg-lightBg"
+                onClick={() => setExpanded((value) => !value)}
+            >
+                <Plural value={replyCount} one="# Reply" other="# Replies" />
+                <ChevronDownIcon width={14} height={14} className={cn('shrink-0', { 'rotate-180': expanded })} />
+            </button>
+
             {visible.map((reply) => (
                 <OrbCommentCell
                     key={reply.postId}
                     post={reply}
                     teams={teams}
                     hideCommentAction
+                    compact
                     {...(takeContext
                         ? {
                               headerBadge: <TakeAuthorBadge post={reply} context={takeContext} />,
@@ -109,22 +109,18 @@ export const OrbReplies = memo(function OrbReplies({ post, teams, renderBadge, t
                 />
             ))}
 
-            <div className="flex items-center gap-4 pt-1 text-medium font-bold text-highlight">
-                <button type="button" onClick={() => setExpanded(false)}>
-                    <Trans>Hide</Trans>
+            {expanded && hasMore ? (
+                <button
+                    type="button"
+                    className="w-full text-center text-xs font-medium leading-[14px] text-second hover:text-main"
+                    onClick={() => {
+                        if (visibleCount < replies.length) setVisibleCount((c) => c + REPLIES_PAGE_INCREMENT);
+                        else if (!queryResult.isFetchingNextPage) queryResult.fetchNextPage();
+                    }}
+                >
+                    <Trans>Show More</Trans>
                 </button>
-                {hasMore ? (
-                    <button
-                        type="button"
-                        onClick={() => {
-                            if (visibleCount < replies.length) setVisibleCount((c) => c + REPLIES_PAGE_INCREMENT);
-                            else if (!queryResult.isFetchingNextPage) queryResult.fetchNextPage();
-                        }}
-                    >
-                        <Trans>Show more</Trans>
-                    </button>
-                ) : null}
-            </div>
+            ) : null}
         </div>
     );
 });

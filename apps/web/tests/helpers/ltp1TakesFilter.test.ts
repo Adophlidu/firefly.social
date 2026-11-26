@@ -40,8 +40,10 @@ describe('resolveTakeFilterVerdict', () => {
         expect(verdict(positions('a', 0))).toBe('keep');
         expect(verdict({ status: 'loaded', data: null }, true)).toBe('drop');
         expect(verdict({ status: 'pending' }, true)).toBe('pending');
-        expect(verdict({ status: 'no-wallet' }, true)).toBe('keep');
+        // A resolved "no Firefly wallet" drops the post even with a snapshot; only a failed lookup falls back to it.
+        expect(verdict({ status: 'no-wallet' }, true)).toBe('drop');
         expect(verdict({ status: 'no-wallet' })).toBe('drop');
+        expect(verdict({ status: 'error' }, true)).toBe('keep');
         expect(verdict({ status: 'error' })).toBe('drop');
     });
 

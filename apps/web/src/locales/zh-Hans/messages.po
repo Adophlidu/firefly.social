@@ -4916,6 +4916,11 @@ msgstr "总结这条帖子"
 msgid "chain {0}"
 msgstr "链 {0}"
 
+#. js-lingui:icu=%7BreplyCount%2C+plural%2C+one+%7B%23+Reply%7D+other+%7B%23+Replies%7D%7D&pluralize_on=replyCount
+msgid "# Reply"
+msgid_plural "# Replies"
+msgstr[0] "# 条回复"
+
 msgid "Oops... Something went wrong. Please try again"
 msgstr "哎呀！出错了。 请再试一次"
 
@@ -7639,11 +7644,6 @@ msgstr "成功更新个人资料"
 msgid "Standard"
 msgstr "标准"
 
-#. js-lingui:icu=%7BreplyCount%2C+plural%2C+one+%7BView+%23+reply%7D+other+%7BView+%23+replies%7D%7D&pluralize_on=replyCount
-msgid "View # reply"
-msgid_plural "View # replies"
-msgstr[0] "查看#条评论"
-
 msgid "No posts in this club yet"
 msgstr "这个圈子暂无帖子"
 
@@ -9092,6 +9092,9 @@ msgstr "连接Solana钱包"
 
 msgid "Failed to unlike snapshot."
 msgstr "取消点赞失败。"
+
+msgid "Load more"
+msgstr "加载更多"
 
 msgid "Unexpected step for verifying password: {step}."
 msgstr "验证密码时出现意外步骤：{step}。"

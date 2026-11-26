@@ -1,4 +1,4 @@
-import { lpt1EventQueryTags, lpt1ItemTag } from '#/helpers/lpt1.js';
+import { isValidDirectItemKey, lpt1EventQueryTags, lpt1ItemTag } from '#/helpers/lpt1.js';
 import { ltp1LabelTag, ltp1PerpsEntityTags } from '#/helpers/ltp1.js';
 
 /**
@@ -29,6 +29,8 @@ export const LTP1_TAKES_FILTER: Ltp1TagsFilter = { oneOf: [...LTP1_TAKE_TYPE_TAG
  */
 export function ltp1PolymarketEventQueryFilter(entityTag: string | null, eventSlug: string): Ltp1TagsFilter {
     if (!entityTag) return { all: lpt1EventQueryTags(eventSlug) };
+    // A slug too long for an `lpt1` item key has no legacy posts to find (nobody can publish that tag).
+    if (!isValidDirectItemKey(eventSlug)) return { oneOf: [entityTag] };
     return { oneOf: [entityTag, lpt1ItemTag(eventSlug)] };
 }
 

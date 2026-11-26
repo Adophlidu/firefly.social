@@ -22,6 +22,9 @@ export function takeLiveBadgeQueryOptions(author: string | null, target: TakeBad
         enabled: !!author && !!target,
         staleTime: STALE_TIMES.MINUTE_1,
         retry: 1,
+        // A failed lookup must stay failed while cells mount: a refetch on mount turns the query back to
+        // pending, the Takes filter hides the cell, the cell remounts when it fails again, and so on.
+        retryOnMount: false,
     });
 }
 
@@ -34,6 +37,9 @@ export function toTakeLiveBadgeState(
 
 /** The author's live position in `target`; pending until it loads, `error` when a lookup failed. */
 export function useTakeLiveBadge(post: Pick<Post, 'source' | 'author'>, target: TakeBadgeTarget | null) {
-    const query = useQuery(takeLiveBadgeQueryOptions(resolveTakeAuthorAccount(post), target));
+    const author = resolveTakeAuthorAccount(post);
+    const query = useQuery(takeLiveBadgeQueryOptions(author, target));
+    // Without a Lens author the query never runs; resolve like the Takes filter does instead of pending forever.
+    if (!author) return { status: 'no-wallet' } as const;
     return toTakeLiveBadgeState(query);
 }

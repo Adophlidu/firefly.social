@@ -258,6 +258,7 @@ describe('Perps activity → hyperliquid-perp-trade', () => {
             // seconds, read back from the context's decimal string
             time: 1_793_856_076,
             leverage: 10,
+            action: 'open',
             txHash: TX_HASH.toLowerCase(),
             creatorIdentities: {
                 wallet: { senderWallet: '0x368a9c423d0ce3d9887950125b1db4bb306c1b7d' },
@@ -265,6 +266,29 @@ describe('Perps activity → hyperliquid-perp-trade', () => {
             },
         });
         expect(payload.lpt1Tags).toContain('ltp1/entity/BTC');
+    });
+
+    // Rows as the live feed returns them: `side` is the fill direction, so a close or reduction of a long is a sell.
+    test.each([
+        ['Open', 'long', 'Open Long', 'open', 'B'],
+        ['Increased', 'long', 'Open Long', 'increased', 'B'],
+        ['Reduced', 'short', 'Close Long', 'reduced', 'A'],
+        ['Close', 'short', 'Close Long', 'close', 'A'],
+        ['Flip', 'short', 'Long > Short', 'reversed', 'A'],
+        ['Open', 'short', 'Open Short', 'open', 'A'],
+        ['Increased', 'short', 'Open Short', 'increased', 'A'],
+        ['Reduced', 'long', 'Close Short', 'reduced', 'B'],
+        ['Close', 'long', 'Close Short', 'close', 'B'],
+        ['Flip', 'long', 'Short > Long', 'reversed', 'B'],
+    ])('%s with fill side %s (%s) publishes action %s and side %s', async (action, side, dir, ltp1Action, fillSide) => {
+        const input = toLtp1PerpTradeInput(perps({ action, side, dir }));
+        expect(input).toMatchObject({ action: ltp1Action, side: fillSide, dir });
+        const context = readLtp1Context((await buildLtp1PerpTradePayload(input!)).lpt1Attributes);
+        expect(context).toMatchObject({ action: ltp1Action, side: fillSide, dir });
+    });
+
+    test('an unknown action is left out rather than guessed', () => {
+        expect(toLtp1PerpTradeInput(perps({ action: 'Liquidated' }))).not.toHaveProperty('action');
     });
 
     test('maps the executed direction onto the Hyperliquid fill side', () => {

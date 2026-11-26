@@ -55,6 +55,8 @@ export interface PostBodyContentProps {
     isDetail?: boolean;
     /** Keep the timeline cell's left indent on the detail page. */
     indentDetailBody?: boolean;
+    /** Indent the text 40px for a 32px header avatar (`SinglePost`'s `compact`). */
+    compact?: boolean;
     isComment?: boolean;
     isInCompose?: boolean;
     showMore?: boolean;
@@ -82,6 +84,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
         isReply = false,
         isDetail = false,
         indentDetailBody = false,
+        compact = false,
         isComment = false,
         showMore = !isDetail,
         disablePadding = false,
@@ -182,7 +185,9 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
                 className={cn({
                     'mb-2': !isQuote,
                     'mt-2': !isQuote && noLeftPadding,
-                    '-mt-3 pl-[52px]': !noLeftPadding,
+                    '-mt-3': !noLeftPadding,
+                    'pl-[52px]': !noLeftPadding && !compact,
+                    'pl-10': !noLeftPadding && compact,
                 })}
                 ref={ref}
                 authorMuted={muted}
@@ -232,7 +237,9 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
     return (
         <article
             className={cn('mb-1.5 overflow-hidden break-words text-base text-main', {
-                '-mt-2 pl-[52px]': !noLeftPadding,
+                '-mt-2': !noLeftPadding,
+                'pl-[52px]': !noLeftPadding && !compact,
+                'pl-10': !noLeftPadding && compact,
                 'mt-1.5': noLeftPadding,
             })}
             ref={mergedRef}

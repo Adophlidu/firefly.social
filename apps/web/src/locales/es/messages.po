@@ -4942,6 +4942,12 @@ msgstr "Resume esta publicación"
 msgid "chain {0}"
 msgstr "cadena {0}"
 
+#. js-lingui:icu=%7BreplyCount%2C+plural%2C+one+%7B%23+Reply%7D+other+%7B%23+Replies%7D%7D&pluralize_on=replyCount
+msgid "# Reply"
+msgid_plural "# Replies"
+msgstr[0] "# respuesta"
+msgstr[1] "# respuestas"
+
 msgid "Oops... Something went wrong. Please try again"
 msgstr "Ups... Algo salió mal. Por favor inténtalo de nuevo"
 
@@ -7681,12 +7687,6 @@ msgstr "Perfil actualizado correctamente"
 msgid "Standard"
 msgstr "Estándar"
 
-#. js-lingui:icu=%7BreplyCount%2C+plural%2C+one+%7BView+%23+reply%7D+other+%7BView+%23+replies%7D%7D&pluralize_on=replyCount
-msgid "View # reply"
-msgid_plural "View # replies"
-msgstr[0] "Ver # respuesta"
-msgstr[1] "Ver # respuestas"
-
 msgid "No posts in this club yet"
 msgstr "Aún no hay publicaciones en este club"
 
@@ -9138,6 +9138,9 @@ msgstr "Conectar billetera de Solana"
 
 msgid "Failed to unlike snapshot."
 msgstr "No se pudo quitar el Me gusta de la instantánea."
+
+msgid "Load more"
+msgstr "Cargar más"
 
 msgid "Unexpected step for verifying password: {step}."
 msgstr "Paso inesperado para verificar la contraseña: {step}."

@@ -4,6 +4,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { memo } from 'react';
 
 import { parseLpt1Tags, readLpt1Position, readLpt1PositionFromTags } from '#/helpers/lpt1.js';
+import { formatTakeBadgeUsd } from '#/helpers/ltp1TakeBadges.js';
 import { resolveOutcomeTeam } from '#/helpers/prediction/sportScoreUtils.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { SportTeam } from '#/types/prediction.js';
@@ -33,20 +34,6 @@ export interface PositionBadgeProps {
      * Yes/No, and drives team-color resolution.
      */
     outcomeLabel?: string;
-}
-
-/**
- * `$value` = cost basis = shares × avg entry price, formatted as a whole-dollar
- * en-US string (e.g. `$5,000`). Hardcoded `en-US` so a Lingui locale never
- * renders `$5.000`; routed inline rather than through `helpers/formatCurrency`
- * (which adds decimals/boundary logic that breaks the `$5,000` spec).
- */
-function formatUsdNoDecimals(value: number): string {
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD',
-        maximumFractionDigits: 0,
-    }).format(Math.round(value));
 }
 
 /**
@@ -109,7 +96,7 @@ export const PositionBadge = memo(function PositionBadge({
                 className="inline-flex h-6 shrink-0 items-center rounded-lg px-2 text-sm font-medium"
                 style={{ color, backgroundColor }}
             >
-                {displayOutcome} - {formatUsdNoDecimals(position.shares * position.price)}
+                {displayOutcome} - {formatTakeBadgeUsd(position.shares * position.price)}
             </span>
         </span>
     );

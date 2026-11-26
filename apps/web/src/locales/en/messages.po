@@ -4941,6 +4941,12 @@ msgstr "Summarize this post"
 msgid "chain {0}"
 msgstr "chain {0}"
 
+#. js-lingui:icu=%7BreplyCount%2C+plural%2C+one+%7B%23+Reply%7D+other+%7B%23+Replies%7D%7D&pluralize_on=replyCount
+msgid "# Reply"
+msgid_plural "# Replies"
+msgstr[0] "# Reply"
+msgstr[1] "# Replies"
+
 msgid "Oops... Something went wrong. Please try again"
 msgstr "Oops... Something went wrong. Please try again"
 
@@ -7680,12 +7686,6 @@ msgstr "Updated profile successfully"
 msgid "Standard"
 msgstr "Standard"
 
-#. js-lingui:icu=%7BreplyCount%2C+plural%2C+one+%7BView+%23+reply%7D+other+%7BView+%23+replies%7D%7D&pluralize_on=replyCount
-msgid "View # reply"
-msgid_plural "View # replies"
-msgstr[0] "View # reply"
-msgstr[1] "View # replies"
-
 msgid "No posts in this club yet"
 msgstr "No posts in this club yet"
 
@@ -9137,6 +9137,9 @@ msgstr "Connect Solana Wallet"
 
 msgid "Failed to unlike snapshot."
 msgstr "Failed to unlike snapshot."
+
+msgid "Load more"
+msgstr "Load more"
 
 msgid "Unexpected step for verifying password: {step}."
 msgstr "Unexpected step for verifying password: {step}."

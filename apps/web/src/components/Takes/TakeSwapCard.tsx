@@ -7,24 +7,31 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
 import { SwapActivityHeader } from '#/components/Swap/SwapActivityHeader.js';
+import { useTakeSwapAssetSymbol } from '#/components/Takes/hooks/useTakeSwapAssetSymbol.js';
 import { TakeTraderRow } from '#/components/Takes/TakeTraderRow.js';
 import { SwapButton } from '#/components/TokenProfile/SwapButton.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
-import { resolveLtp1EvmChainId, toLtp1SwapSentence } from '#/helpers/ltp1Takes.js';
+import { resolveLtp1EvmChainId, resolveTakeSwapView } from '#/helpers/ltp1Takes.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 
 type TokenSwapContext = Extract<Ltp1Context, { type: 'token-swap' }>;
 
-/** A quoted swap: trader row and the swap activity sentence, `Trade` opening the swap with the same pair. */
+/** A quoted swap: trader row and the swap activity sentence, `Trade` opening the swap with the same, verified pair. */
 export const TakeSwapCard = memo(function TakeSwapCard({ context }: { context: TokenSwapContext }) {
-    const sentence = useMemo(() => toLtp1SwapSentence(context), [context]);
+    const fromSymbol = useTakeSwapAssetSymbol(context.fromAsset.assetId);
+    const toSymbol = useTakeSwapAssetSymbol(context.toAsset.assetId);
+    const { sentence, canTrade } = useMemo(
+        () => resolveTakeSwapView(context, { from: fromSymbol, to: toSymbol }),
+        [context, fromSymbol, toSymbol],
+    );
     const fromChainId = resolveLtp1EvmChainId(context.fromAsset.assetId);
     const toChainId = resolveLtp1EvmChainId(context.toAsset.assetId);
     const wallet = context.creatorIdentities?.wallet.senderWallet ?? '';
 
-    // The swap widget only takes EVM chains here; other networks keep the sentence without Trade.
+    // The swap widget only takes EVM chains here; other networks, and assets whose
+    // symbol could not be confirmed by address, keep the sentence without Trade.
     const action =
-        fromChainId && toChainId ? (
+        fromChainId && toChainId && canTrade ? (
             <div onClick={stopPropagation}>
                 <SwapButton
                     loginRequired

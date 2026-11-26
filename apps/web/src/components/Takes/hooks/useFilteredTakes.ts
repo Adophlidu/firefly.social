@@ -1,6 +1,6 @@
 import type { InfiniteQueryResultLike } from '@dimensiondev/ui/ListInPage';
 import { useQueries } from '@tanstack/react-query';
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 
 import {
     resolveTakeAuthorAccount,
@@ -23,7 +23,7 @@ import { type TakesFilterSurface, useTakesFilterStore } from '#/store/useTakesFi
 
 /** Below this many matches the filtered list keeps loading pages on its own... */
 const MIN_VISIBLE_TAKES = 10;
-/** ...but at most this many pages per filter change; scrolling to the end loads more. */
+/** ...but at most this many pages per filter change or Load more; scrolling to the end loads more. */
 const MAX_AUTO_PAGES = 5;
 
 interface UseFilteredTakesOptions {
@@ -122,12 +122,19 @@ export function useFilteredTakes({
         void fetchNextPage();
     }, [shouldFetchMore, isFetching, isFetchingNextPage, fetchNextPage]);
 
+    // Loading more by hand (the list's Load more or its footer) grants another round of auto pages.
+    const fetchMore = useCallback(() => {
+        autoPages.current = 0;
+        return fetchNextPage();
+    }, [fetchNextPage]);
+
     return useMemo(
         () => ({
             ...queryResult,
             data: visible,
+            fetchNextPage: fetchMore,
             isFetching: isFetching || (isNarrowed && (pending || shouldFetchMore)),
         }),
-        [queryResult, isNarrowed, visible, isFetching, pending, shouldFetchMore],
+        [queryResult, isNarrowed, visible, fetchMore, isFetching, pending, shouldFetchMore],
     );
 }

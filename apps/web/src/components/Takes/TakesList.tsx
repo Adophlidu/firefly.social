@@ -6,6 +6,7 @@ import { type QueryKey, useInfiniteQuery } from '@tanstack/react-query';
 import { memo, type ReactNode, useMemo } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
+import { LoadMoreFallback } from '#/components/LoadMoreFallback.js';
 import { TakeCell } from '#/components/Takes/TakeCell.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import { readTakeContext } from '#/helpers/ltp1Takes.js';
@@ -106,6 +107,8 @@ export const TakesList = memo(function TakesList({
                 itemContent: (index, item) => renderTakeItem(index, item, listKey),
             }}
             NoResultsFallbackProps={{ message: emptyMessage }}
+            // `select` drops posts without a readable context, so a loaded page can show nothing.
+            loadMoreFallback={<LoadMoreFallback fetchNextPage={fetchNextPage} />}
         />
     );
 });

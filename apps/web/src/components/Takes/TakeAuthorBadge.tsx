@@ -1,7 +1,6 @@
 'use client';
 
 import { cn } from '@dimensiondev/utils/cn';
-import { Trans } from '@lingui/react/macro';
 import { memo, useContext, useMemo } from 'react';
 
 import { PerpsPositionBadge } from '#/components/Posts/PerpsPositionBadge.js';
@@ -10,14 +9,12 @@ import { TokenPositionBadge } from '#/components/Posts/TokenPositionBadge.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { useTakeLiveBadge } from '#/components/Takes/hooks/useTakeLiveBadge.js';
 import { TakePolymarketBadge } from '#/components/Takes/TakePolymarketBadge.js';
-import { TakePositionPill } from '#/components/Takes/TakePositionPill.js';
+import { TakePerpsPositionPill, TakeTokenPositionPill } from '#/components/Takes/TakePositionPill.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import {
-    formatTakeBadgeUsd,
     hasTakeBadgeSnapshot,
     resolveTakeBadgeSource,
     resolveTakeBadgeTarget,
-    resolveTakeTokenBadge,
     type TakeBadgeTarget,
 } from '#/helpers/ltp1TakeBadges.js';
 import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
@@ -36,31 +33,10 @@ const LiveBadge = memo(function LiveBadge({ data, className }: { data: TakeLiveB
     switch (data.family) {
         case 'polymarket':
             return <TakePolymarketBadge positions={data.positions} className={className} />;
-        case 'perps': {
-            const { side, leverage, value } = data.position;
-            const amount = formatTakeBadgeUsd(value);
-            return (
-                <TakePositionPill tone={side === 'long' ? 'success' : 'danger'} className={className}>
-                    {side === 'long' ? (
-                        <Trans>
-                            {leverage}x Long - {amount}
-                        </Trans>
-                    ) : (
-                        <Trans>
-                            {leverage}x Short - {amount}
-                        </Trans>
-                    )}
-                </TakePositionPill>
-            );
-        }
-        case 'token': {
-            const badge = resolveTakeTokenBadge(data.holding);
-            return (
-                <TakePositionPill tone={badge.tone === 'positive' ? 'success' : 'neutral'} className={className}>
-                    {badge.text}
-                </TakePositionPill>
-            );
-        }
+        case 'perps':
+            return <TakePerpsPositionPill position={data.position} className={className} />;
+        case 'token':
+            return <TakeTokenPositionPill holding={data.holding} className={className} />;
     }
 });
 
@@ -76,7 +52,7 @@ const SnapshotBadge = memo(function SnapshotBadge({
     const { event } = useContext(PredictionContext);
     const display = useMemo(() => resolvePositionDisplayContext(post, event?.markets), [post, event?.markets]);
     // The snapshot pills are laid out for a cell body; in the header row they lose their own margins.
-    const pillClassName = cn('mb-0 mr-0 shrink-0', className);
+    const pillClassName = cn('mb-0 mr-0 shrink', className);
 
     switch (target.family) {
         case 'polymarket':
@@ -99,8 +75,8 @@ const SnapshotBadge = memo(function SnapshotBadge({
 /**
  * The author's position badge on a Take cell (FW-8380), driven by the Take's
  * context and the post's author: the live position when it has loaded, else
- * the publish-time snapshot the post carries (while loading, on a failed
- * lookup, or for an author without a Firefly wallet). Token swaps get none.
+ * the publish-time snapshot the post carries while the lookup is pending or
+ * after it failed. Token swaps get none.
  */
 export const TakeAuthorBadge = memo(function TakeAuthorBadge({ post, context, className }: TakeAuthorBadgeProps) {
     const target = useMemo(() => resolveTakeBadgeTarget(context), [context]);

@@ -5,7 +5,7 @@ import { memo, type ReactNode } from 'react';
 import { SinglePost } from '#/components/Posts/SinglePost.js';
 import { TAKE_ACTIONS_MASK } from '#/components/Takes/takeActions.js';
 import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
-import { TakeQuotedCard } from '#/components/Takes/TakeQuotedCard.js';
+import { TakeQuotedCardSlot } from '#/components/Takes/TakeQuotedCardSlot.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import { isTakeAboutTarget, type TakeTarget } from '#/helpers/ltp1Takes.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
@@ -51,9 +51,11 @@ export const TakeCell = memo(function TakeCell({
             listKey={listKey}
             index={index}
             bodyFooter={
-                <div className="ml-[52px] mt-2 empty:hidden" data-testid="take-quoted-card">
-                    <TakeQuotedCard context={context} showTargetCard={!isTakeAboutTarget(context, target)} />
-                </div>
+                <TakeQuotedCardSlot
+                    context={context}
+                    showTargetCard={!isTakeAboutTarget(context, target)}
+                    className="mt-2"
+                />
             }
             footer={footer}
         />

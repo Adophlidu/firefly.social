@@ -44,6 +44,12 @@ describe('LTP-1 query filters', () => {
     });
 
     test('Polymarket event without a canonical id falls back to the legacy all-of query', () => {
+        expect(
+            ltp1PolymarketEventQueryFilter(
+                'ltp1/entity/gbqlsexqzmehmy3fjmjzvb6k5vorv6kr',
+                'fed-decision-in-december-20260729232808632',
+            ),
+        ).toEqual({ oneOf: ['ltp1/entity/gbqlsexqzmehmy3fjmjzvb6k5vorv6kr'] });
         expect(ltp1PolymarketEventQueryFilter(null, 'fifwc-arg-egy-2026-07-07')).toEqual({
             all: ['lpt1/topic/polymarket/event', 'lpt1/source/polymarket', 'lpt1/item/fifwc-arg-egy-2026-07-07'],
         });
