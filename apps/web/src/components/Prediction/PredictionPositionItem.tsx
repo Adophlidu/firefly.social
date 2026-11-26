@@ -105,10 +105,15 @@ export function PredictionPositionItem({
     const eventUrl = resolveEventUrl(platform, position);
 
     const shareEntry = sharePayload ? (
-        <PredictionPositionShareButton
-            payload={sharePayload}
-            className="shrink-0 max-md:hidden md:opacity-0 md:group-hover:opacity-100"
-        />
+        // Zero-height slot: the 28px control must not stretch the gap under the title.
+        <div className="relative z-10 h-0 min-h-0 w-7 shrink-0 max-md:hidden">
+            <div className="absolute right-0 top-0">
+                <PredictionPositionShareButton
+                    payload={sharePayload}
+                    className="md:opacity-0 md:group-hover:opacity-100"
+                />
+            </div>
+        </div>
     ) : null;
     const shareSheet = sharePayload ? (
         <PredictionPositionShareSheet
