@@ -1,10 +1,37 @@
+import { createRequire } from 'node:module';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
+import type { Plugin } from 'vite';
 import { configDefaults, defineConfig } from 'vitest/config';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+// Resolve from this app. A bare `react` import emitted next to `packages/assets/*.svg` cannot see it.
+const reactEntry = createRequire(resolve(__dirname, 'package.json')).resolve('react');
+
+// Next compiles `*.svg` with SVGR. Vitest's asset plugin serves the file as a data URL, and
+// rendering that string as a component throws InvalidCharacterError ("did not match the Name
+// production") in jsdom. `*.svg?url` stays an asset URL, matching the webpack rule.
+function svgComponentPlugin(): Plugin {
+    return {
+        name: 'svg-component',
+        enforce: 'pre',
+        load(id) {
+            const [filepath, query = ''] = id.split('?', 2);
+            if (!filepath.endsWith('.svg') || filepath.includes('/node_modules/') || /(^|&)url($|&)/.test(query)) {
+                return null;
+            }
+            return [
+                `import { createElement } from ${JSON.stringify(reactEntry)};`,
+                'export default function SvgAsset(props) {',
+                "    return createElement('svg', props);",
+                '}',
+            ].join('\n');
+        },
+    };
+}
 
 export default defineConfig({
+    plugins: [svgComponentPlugin()],
     // Transform .tsx with the automatic JSX runtime, matching the production SWC
     // setup (tsconfig "jsx": "preserve" + @lingui/swc-plugin). Without this, esbuild
     // falls back to the classic runtime (React.createElement), so any test that calls
