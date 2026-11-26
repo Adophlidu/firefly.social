@@ -16,11 +16,11 @@ import type { Post } from '#/providers/types/SocialMedia.js';
 
 /**
  * Fetch posts matching a tag filter (`all` or `oneOf`), in reverse-chronological
- * order (SDK default), top-level posts and quotes only. The Comments-tab query behind every Orb comment surface
+ * order (SDK default), top-level posts and quotes only. The query behind every Takes surface
  * (Polymarket event, perps, token) — the per-surface filters come from
  * `helpers/ltp1Queries.ts`.
  */
-export async function getLensPostsByLpt1Tags(
+export async function getLensTakesByTags(
     tags: Ltp1TagsFilter,
     indicator?: PageIndicator,
 ): Promise<Pageable<Post, PageIndicator>> {
@@ -28,7 +28,7 @@ export async function getLensPostsByLpt1Tags(
         cursor: ensureCursor(indicator),
         pageSize: PageSize.Fifty,
         filter: {
-            // Replies nest under their parent (`OrbReplies`); a reply that carries LTP-1 tags would
+            // Replies nest under their parent (`TakeReplies`); a reply that carries LTP-1 tags would
             // otherwise come back as its own item and render its parent a second time.
             postTypes: [PostType.Root, PostType.Quote],
             metadata: { tags },

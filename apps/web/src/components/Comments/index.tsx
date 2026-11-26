@@ -12,7 +12,7 @@ import { memo, useMemo } from 'react';
 import { CommentsFooter, type CommentsFooterProps } from '#/components/Comments/CommentsFooter.js';
 import { HideComments } from '#/components/HideComments.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { OrbPostBodyFooter } from '#/components/Posts/OrbPostBodyFooter.js';
+import { LegacyCommentBodyFooter } from '#/components/Posts/LegacyCommentBodyFooter.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
 import { hasNotFoundError } from '#/helpers/hasNotFoundError.js';
 import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
@@ -89,7 +89,7 @@ export const CommentList = memo<CommentListProps>(function CommentList({
                     itemContent: (index, post) =>
                         getPostItemContent(index, post, `${ScrollListKey.Comment}:${postId}`, {
                             isComment: true,
-                            bodyFooter: <OrbPostBodyFooter post={post} />,
+                            bodyFooter: <LegacyCommentBodyFooter post={post} />,
                         }),
                     context,
                     components: CommentListComponents,

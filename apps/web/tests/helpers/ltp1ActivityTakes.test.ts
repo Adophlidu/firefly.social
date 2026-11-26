@@ -143,7 +143,7 @@ describe('Prediction activity → polymarket-trade', () => {
         const input = toLtp1PolymarketTradeInput(bet(), event());
         expect(input).not.toBeNull();
         const payload = await buildLtp1PolymarketTradePayload(input!);
-        const context = readLtp1Context(payload.lpt1Attributes);
+        const context = readLtp1Context(payload.takeAttributes);
 
         expect(context).toEqual({
             type: 'polymarket-trade',
@@ -177,8 +177,8 @@ describe('Prediction activity → polymarket-trade', () => {
                 identities: { platform: 'farcaster', id: '5650', handle: 'vitalik.eth' },
             },
         });
-        expect(payload.lpt1Tags).toContain('ltp1/entity/gbqlsexqzmehmy3fjmjzvb6k5vorv6kr');
-        expect(payload.lpt1Tags).toContain('ltp1/type/polymarket-trade');
+        expect(payload.takeTags).toContain('ltp1/entity/gbqlsexqzmehmy3fjmjzvb6k5vorv6kr');
+        expect(payload.takeTags).toContain('ltp1/type/polymarket-trade');
     });
 
     test('a proxy that is its own owner carries no ownerWallet', async () => {
@@ -238,7 +238,7 @@ describe('Perps activity → hyperliquid-perp-trade', () => {
         expect(input).not.toBeNull();
         const payload = await buildLtp1PerpTradePayload(input!);
 
-        expect(readLtp1Context(payload.lpt1Attributes)).toEqual({
+        expect(readLtp1Context(payload.takeAttributes)).toEqual({
             type: 'hyperliquid-perp-trade',
             id: `hyperliquid:mainnet:trade:${TX_HASH.toLowerCase()}`,
             categories: ['derivatives/perpetuals'],
@@ -265,7 +265,7 @@ describe('Perps activity → hyperliquid-perp-trade', () => {
                 identities: { platform: 'firefly', id: FIREFLY_UID, name: 'Firefly' },
             },
         });
-        expect(payload.lpt1Tags).toContain('ltp1/entity/BTC');
+        expect(payload.takeTags).toContain('ltp1/entity/BTC');
     });
 
     // Rows as the live feed returns them: `side` is the fill direction, so a close or reduction of a long is a sell.
@@ -283,7 +283,7 @@ describe('Perps activity → hyperliquid-perp-trade', () => {
     ])('%s with fill side %s (%s) publishes action %s and side %s', async (action, side, dir, ltp1Action, fillSide) => {
         const input = toLtp1PerpTradeInput(perps({ action, side, dir }));
         expect(input).toMatchObject({ action: ltp1Action, side: fillSide, dir });
-        const context = readLtp1Context((await buildLtp1PerpTradePayload(input!)).lpt1Attributes);
+        const context = readLtp1Context((await buildLtp1PerpTradePayload(input!)).takeAttributes);
         expect(context).toMatchObject({ action: ltp1Action, side: fillSide, dir });
     });
 
@@ -385,7 +385,7 @@ describe('Swap activity → token-swap', () => {
         expect(input).not.toBeNull();
         const payload = await buildLtp1TokenSwapPayload(input!);
 
-        expect(readLtp1Context(payload.lpt1Attributes)).toEqual({
+        expect(readLtp1Context(payload.takeAttributes)).toEqual({
             type: 'token-swap',
             id: `eip155:1/tx:${TX_HASH.toLowerCase()}`,
             platform: 'uniswap-v3',
@@ -417,7 +417,7 @@ describe('Swap activity → token-swap', () => {
                 identities: { platform: 'ens', id: 'thefireflyapp.eth' },
             },
         });
-        expect(payload.lpt1Tags).toEqual(
+        expect(payload.takeTags).toEqual(
             expect.arrayContaining([
                 'ltp1/fromAsset/symbol/weth',
                 'ltp1/toAsset/symbol/usdc',
@@ -447,8 +447,8 @@ describe('Swap activity → token-swap', () => {
         expect(input).toMatchObject({ category: 'bridge', txType: 'bridge', side: 'swap', chainId: 1 });
         expect(input?.toAsset.assetId).toBe('eip155:8453/erc20:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913');
         const payload = await buildLtp1TokenSwapPayload(input!);
-        expect(payload.lpt1Tags).toEqual(expect.arrayContaining(['ltp1/network/1', 'ltp1/network/8453']));
-        expect(readLtp1Context(payload.lpt1Attributes)?.type).toBe('token-swap');
+        expect(payload.takeTags).toEqual(expect.arrayContaining(['ltp1/network/1', 'ltp1/network/8453']));
+        expect(readLtp1Context(payload.takeAttributes)?.type).toBe('token-swap');
     });
 
     describe('native coins (eip155:<chain>/slip44:60, as Android writes them)', () => {
@@ -476,7 +476,7 @@ describe('Swap activity → token-swap', () => {
                 displayQuantity: '1.5',
             });
             const payload = await buildLtp1TokenSwapPayload(input!);
-            const context = readLtp1Context(payload.lpt1Attributes);
+            const context = readLtp1Context(payload.takeAttributes);
             expect(context?.type === 'token-swap' && context.fromAsset.assetId).toBe('eip155:1/slip44:60');
         });
 
@@ -494,9 +494,9 @@ describe('Swap activity → token-swap', () => {
                 decimals: 18,
             });
             const payload = await buildLtp1TokenSwapPayload(input!);
-            const context = readLtp1Context(payload.lpt1Attributes);
+            const context = readLtp1Context(payload.takeAttributes);
             expect(context?.type === 'token-swap' && context.toAsset.assetId).toBe(`eip155:${chainId}/slip44:60`);
-            expect(payload.lpt1Tags).toContain(`ltp1/network/${chainId}`);
+            expect(payload.takeTags).toContain(`ltp1/network/${chainId}`);
         });
 
         test('a bridge with the native coin on both sides keeps each chain', async () => {
@@ -514,7 +514,7 @@ describe('Swap activity → token-swap', () => {
             expect(input?.fromAsset).toMatchObject({ assetId: 'eip155:1/slip44:60', symbol: 'ETH' });
             expect(input?.toAsset).toMatchObject({ assetId: 'eip155:56/slip44:60', symbol: 'BNB' });
             const payload = await buildLtp1TokenSwapPayload(input!);
-            expect(payload.lpt1Tags).toEqual(
+            expect(payload.takeTags).toEqual(
                 expect.arrayContaining([
                     'ltp1/fromAsset/symbol/eth',
                     'ltp1/toAsset/symbol/bnb',
@@ -522,7 +522,7 @@ describe('Swap activity → token-swap', () => {
                     'ltp1/network/56',
                 ]),
             );
-            expect(readLtp1Context(payload.lpt1Attributes)?.type).toBe('token-swap');
+            expect(readLtp1Context(payload.takeAttributes)?.type).toBe('token-swap');
         });
 
         test('hidden on a chain web does not know, or when the amount is not in the native decimals', () => {

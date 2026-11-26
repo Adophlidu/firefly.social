@@ -21,7 +21,7 @@ import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
-/** Drop selected actions from the PostActions row (used by the Orb comment cell). */
+/** Drop selected actions from the PostActions row (used by the Take and plain comment cells). */
 export interface PostActionsMask {
     mirror?: boolean;
     collect?: boolean;
@@ -40,7 +40,7 @@ interface PostActionsProps extends HTMLProps<HTMLDivElement> {
     actionsMask?: PostActionsMask;
     /** Show the Like count (default hides it). */
     showLikeCount?: boolean;
-    /** Reply-compose overrides forwarded to the Comment action (e.g. Orb reply position). */
+    /** Reply-compose overrides forwarded to the Comment action (e.g. a Take reply's position). */
     commentComposeOptions?: CommentComposeOptions;
     /** Indent 40px for a 32px header avatar (`SinglePost`'s `compact`). */
     compact?: boolean;

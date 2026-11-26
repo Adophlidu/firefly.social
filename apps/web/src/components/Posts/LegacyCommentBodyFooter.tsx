@@ -17,16 +17,16 @@ import { useBetsEventBySlug } from '#/hooks/prediction/useBetsEventBySlug.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { SportTeam } from '#/types/prediction.js';
 
-export interface OrbPostBodyFooterProps {
+export interface LegacyCommentBodyFooterProps {
     post: Post;
     /** Drop the 52px indent so the card fills the detail page's full-width body. */
     fullWidth?: boolean;
 }
 
 /**
- * The Orb (LPT-1) position pill + sport/event card rendered between a post body
- * and its action bar — the same footer the Orb timeline cell
- * (`OrbTimelineCell`) attaches to its cells, extracted so the feed and the
+ * The legacy comment (`lpt1`) position pill + sport/event card rendered between a post body
+ * and its action bar — the same footer the legacy timeline cell
+ * (`LegacyCommentTimelineCell`) attaches to its cells, extracted so the feed and the
  * post-detail page render identically and can't drift.
  *
  * The event slug is parsed from the post's own LPT-1 item tag and resolved
@@ -34,9 +34,12 @@ export interface OrbPostBodyFooterProps {
  * position's market title + outcome label are resolved from that event. The pill
  * (`PositionBadge`) is null unless the post carries the LPT-1 position signal,
  * and this footer is null when no event/slug is present — so it is safe to
- * attach as the `bodyFooter` of any `SinglePost` (non-Orb posts render nothing).
+ * attach as the `bodyFooter` of any `SinglePost` (posts without `lpt1` tags render nothing).
  */
-export const OrbPostBodyFooter = memo(function OrbPostBodyFooter({ post, fullWidth }: OrbPostBodyFooterProps) {
+export const LegacyCommentBodyFooter = memo(function LegacyCommentBodyFooter({
+    post,
+    fullWidth,
+}: LegacyCommentBodyFooterProps) {
     const { eventSlug } = parseLpt1Tags(post.metadata.tags);
     const event = useBetsEventBySlug(eventSlug);
 

@@ -49,7 +49,7 @@ The same feature: an on-chain gift attached to a post (`RedPacketModal`, `rpPayl
 
 **Take**:
 A top-level Lens post (root or quote) published by the Firefly Lens app through the user's Firefly Social Account, carrying LTP-1 data: a sorted `tags[]` set plus one `ltp1.context` attribute about a prediction market, prediction trade, perps market, perps trade, on-chain asset or token swap. Web shows a post as a Take only when it comes from the Firefly Lens app and its context parses (`readTakeContext`). No Firefly backend index exists; every Takes list is a Lens tag query (`docs/adr/0012-takes-on-lens-tag-protocol.md`).
-_Avoid_: comment, Orb comment, trading comment (older names still in code, flags and URLs)
+_Avoid_: comment, Orb comment, trading comment (older names kept only in the env var `NEXT_PUBLIC_TRADING_COMMENTS` and the URL value `comments`)
 
 **Take reply**:
 A plain Lens comment on a Take, published through the same Firefly Social Account with no LTP-1 tags, so it nests under its Take and never appears in a tag query on its own.
@@ -69,7 +69,7 @@ _Avoid_: LPT-1, lpt1 (the legacy scheme below; one-letter transposition)
 
 **`lpt1`**:
 The earlier Firefly "Lens Post Tag Protocol" of Polymarket Orb comments (`apps/web/src/helpers/lpt1.ts`), still read for old comments and dual-written on prediction-event Takes for iOS/Orb.
-_Avoid_: confusing with LTP-1; using it for new data (the compose fields `lpt1Tags`/`lpt1Attributes` carry LTP-1 data despite the name)
+_Avoid_: confusing with LTP-1; using it for new data (the compose fields that carry Take data are `takeTags`/`takeAttributes`)
 
 **`firefly.position`**:
 A Firefly-only JSON attribute on a Take holding the author's position snapshot at publish time; outside LTP-1, which forbids position data in contexts. Shown only while the live position lookup is pending or failed.

@@ -3,6 +3,7 @@ import { queryOptions, useQuery, type UseQueryResult } from '@tanstack/react-que
 
 import { STALE_TIMES } from '#/constants/query.js';
 import { type TakeBadgeTarget, takeBadgeTargetKey, type TakeLiveBadgeState } from '#/helpers/ltp1TakeBadges.js';
+import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { getTakeLiveBadge, type TakeLiveBadgeData, type TakeLiveBadgeResult } from '#/services/getTakeLiveBadge.js';
 
@@ -14,7 +15,7 @@ export function resolveTakeAuthorAccount(post: Pick<Post, 'source' | 'author'>):
 /** One query per author and target; the Takes filter reads the same cache. */
 export function takeLiveBadgeQueryOptions(author: string | null, target: TakeBadgeTarget | null) {
     return queryOptions({
-        queryKey: ['take-live-badge', author, target ? takeBadgeTargetKey(target) : null],
+        queryKey: takeQueryKeys.liveBadge(author, target ? takeBadgeTargetKey(target) : null),
         queryFn: () => {
             if (!author || !target) throw new Error('Unreachable: the query is disabled without an author and target');
             return getTakeLiveBadge(author, target);

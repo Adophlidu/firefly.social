@@ -32,7 +32,7 @@ vi.mock('#/components/Posts/PostBodyModeration.js', () => ({ PostBodyModeration:
 vi.mock('#/components/Posts/PostBodyReplyContent.js', () => ({ PostBodyReplyContent: () => null }));
 vi.mock('#/components/Posts/PostHeader.js', () => ({ PostHeader: () => null }));
 vi.mock('#/components/Posts/PostLinks.js', () => ({ PostLinks: () => null }));
-vi.mock('#/components/Posts/OrbPostBodyFooter.js', () => ({ OrbPostBodyFooter: () => null }));
+vi.mock('#/components/Posts/LegacyCommentBodyFooter.js', () => ({ LegacyCommentBodyFooter: () => null }));
 vi.mock('#/components/Posts/PositionBadge.js', () => ({ PositionBadge: () => null }));
 vi.mock('#/components/RedPacket/hooks/useParseRedPacket.js', () => ({
     useParseRedPacket: () => ({ isLoading: false, payloadImage: undefined, metadata: undefined }),
@@ -64,7 +64,7 @@ vi.mock('#/store/useGlobalStore.js', () => {
 });
 
 import { SinglePost } from '#/components/Posts/SinglePost.js';
-import { OrbTimelineCell } from '#/components/Posts/OrbTimelineCell.js';
+import { LegacyCommentTimelineCell } from '#/components/Posts/LegacyCommentTimelineCell.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 const post = {
@@ -115,7 +115,7 @@ describe('SinglePost SSR animation', () => {
     });
 
     test('keeps a server-seeded World Cup post visible through the Orb cell chain', () => {
-        const html = renderToStaticMarkup(createElement(OrbTimelineCell, { disableAnimate: true, post }));
+        const html = renderToStaticMarkup(createElement(LegacyCommentTimelineCell, { disableAnimate: true, post }));
 
         expect(html).toContain('style="opacity:1"');
         expect(html).not.toContain('style="opacity:0"');

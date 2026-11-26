@@ -48,8 +48,7 @@ import {
     normalizeOpenOrderEditInput,
 } from '#/components/Perps/openOrderEdit.js';
 import { getOpenOrderPresentation, getOpenOrderTpslChildren } from '#/components/Perps/openOrderPresentation.js';
-import type { PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
-import { PerpsComments } from '#/components/Perps/PerpsComments.js';
+import { PERPS_TAKES_TAB,type PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
 import {
     formatPerpsFundingPaymentUsd,
     formatPerpsMarginUsd,
@@ -58,6 +57,7 @@ import {
 import { FillDirectionLabel, OrderDirectionLabel, OrderTypeLabel } from '#/components/Perps/PerpsOrderLabels.js';
 import { PerpsPositionShareButton } from '#/components/Perps/PerpsPositionShareButton.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
+import { PerpsTakes } from '#/components/Perps/PerpsTakes.js';
 import { PerpsTopTraders } from '#/components/Perps/PerpsTopTraders.js';
 import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
 import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
@@ -147,9 +147,9 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
         { id: 'positions' as const, label: <Trans>Positions</Trans> },
         { id: 'orders' as const, label: <Trans>Open Orders</Trans> },
         { id: 'history' as const, label: <Trans>Trading History</Trans> },
-        { id: 'comments' as const, label: <Trans>Takes</Trans> },
+        { id: PERPS_TAKES_TAB, label: <Trans>Takes</Trans> },
         { id: 'traders' as const, label: <Trans>Top Traders</Trans> },
-    ].filter((item) => FEATURE_FLAGS.comments || item.id !== 'comments');
+    ].filter((item) => FEATURE_FLAGS.takes || item.id !== PERPS_TAKES_TAB);
     // On a phone the tabs scroll sideways; a tab selected from a link or by an order must not start out of view.
     // Only the list is scrolled: scrollIntoView would also pull the page down to the panel on load.
     const containerRef = useRef<HTMLDivElement>(null);
@@ -186,7 +186,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
                         </TabBarItem>
                     ))}
                 </TabBarList>
-                {tab === 'comments' ? (
+                {tab === PERPS_TAKES_TAB ? (
                     <div className="flex h-12 shrink-0 items-center border-b border-line pr-2">
                         <TakesFilterButton surface="perps" />
                     </div>
@@ -1041,7 +1041,7 @@ function AuthenticatedPanels({
                     </span>
                 </EmptyState>
             ) : null}
-            {tab === 'comments' ? <PerpsComments coin={coin} /> : null}
+            {tab === PERPS_TAKES_TAB ? <PerpsTakes coin={coin} /> : null}
             {tab === 'traders' ? <PerpsTopTraders /> : null}
             {!activeQuery?.isLoading && !activeQuery?.error && tab === 'orders' ? (
                 orders.length ? (
@@ -1801,15 +1801,15 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
         <section
             className={cn(
                 styles.accountPanel,
-                tab === 'comments' || tab === 'traders'
+                tab === PERPS_TAKES_TAB || tab === 'traders'
                     ? 'bg-primaryBottom text-main'
                     : 'h-[209px] overflow-hidden bg-primaryBottom text-main',
             )}
         >
             <AccountTabs tab={tab} counts={{ positions: 0, orders: 0 }} onChange={onTabChange} />
-            {tab === 'comments' ? (
+            {tab === PERPS_TAKES_TAB ? (
                 // Comments and Top Traders are the tabs that work without a connected wallet.
-                <PerpsComments coin={coin} />
+                <PerpsTakes coin={coin} />
             ) : tab === 'traders' ? (
                 <PerpsTopTraders />
             ) : (

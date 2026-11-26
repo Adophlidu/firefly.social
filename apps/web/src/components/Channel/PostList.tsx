@@ -9,7 +9,7 @@ import { type InfiniteData, useSuspenseInfiniteQuery } from '@tanstack/react-que
 import { useCallback } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
-import { OrbTimelineCell } from '#/components/Posts/OrbTimelineCell.js';
+import { LegacyCommentTimelineCell } from '#/components/Posts/LegacyCommentTimelineCell.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
 import { isLpt1Post } from '#/helpers/lpt1.js';
 import { mergeThreadPosts } from '#/helpers/mergeThreadPosts.js';
@@ -66,12 +66,12 @@ export function PostList({ channel, source }: PostListProps) {
             VirtualListProps={{
                 listKey,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
-                // Orb (LPT-1) posts render via OrbTimelineCell so the position pill +
+                // Legacy comments (`lpt1` posts) render via LegacyCommentTimelineCell so the position pill +
                 // sport/match card show up; everything else stays on the generic cell.
                 // eslint-disable-next-line react/no-unstable-nested-components -- render prop, not a component
                 itemContent: (index, post) =>
                     isLpt1Post(post.metadata.tags) ? (
-                        <OrbTimelineCell key={post.postId} post={post} listKey={listKey} index={index} />
+                        <LegacyCommentTimelineCell key={post.postId} post={post} listKey={listKey} index={index} />
                     ) : (
                         getPostItemContent(index, post, listKey)
                     ),

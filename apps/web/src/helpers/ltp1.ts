@@ -696,14 +696,14 @@ export function buildLtp1TokenTags(asset: Ltp1ResolvedTokenAsset, digestTag: str
 // ---- Compose payloads --------------------------------------------------------------
 
 /**
- * `{ lpt1Tags, lpt1Attributes }` every LTP-1 comment surface opens the compose
+ * `{ takeTags, takeAttributes }` every Take opener opens the compose
  * modal with (the store's carrier names are the generic ones — see
  * `ComposeModalOpenProps`). Replies omit them entirely: they carry only the
  * position attribute, so they never match any surface's tag query.
  */
-export interface OrbCommentMetadataPayload {
-    lpt1Tags: string[];
-    lpt1Attributes?: MetadataAttribute[];
+export interface TakeMetadataPayload {
+    takeTags: string[];
+    takeAttributes?: MetadataAttribute[];
 }
 
 /**
@@ -712,7 +712,7 @@ export interface OrbCommentMetadataPayload {
  * pre-computed (the page caches it per assetIndex) — with it supplied, this
  * builder is synchronous.
  */
-export function buildLtp1PerpsCommentPayload({
+export function buildLtp1PerpsTakePayload({
     coin,
     assetIndex,
     position,
@@ -723,10 +723,10 @@ export function buildLtp1PerpsCommentPayload({
     position?: Ltp1PerpsPosition | null;
     /** Pre-computed `ltp1/entity/…` tag (`ltp1PerpsEntityTag`), cached per assetIndex. */
     entityTag: string;
-}): OrbCommentMetadataPayload {
+}): TakeMetadataPayload {
     return {
-        lpt1Tags: perpsMarketTags(entityTag, coin),
-        lpt1Attributes: [
+        takeTags: perpsMarketTags(entityTag, coin),
+        takeAttributes: [
             ltp1ContextAttribute(ltp1PerpsEnvelope({ coin, assetIndex })),
             ...(position ? [fireflyPositionAttribute(position)] : []),
         ],
@@ -738,7 +738,7 @@ export function buildLtp1PerpsCommentPayload({
  * snapshot). Async because the digest needs Web Crypto — pass a pre-computed
  * `digestTag` (the page caches it per assetId) to keep this instant.
  */
-export async function buildLtp1TokenCommentPayload({
+export async function buildLtp1TokenTakePayload({
     asset,
     position,
     digestTag,
@@ -747,11 +747,11 @@ export async function buildLtp1TokenCommentPayload({
     position?: Ltp1TokenPosition | null;
     /** Pre-computed `ltp1/asset/…` tag; computed from `asset.assetId` when omitted. */
     digestTag?: string;
-}): Promise<OrbCommentMetadataPayload> {
+}): Promise<TakeMetadataPayload> {
     const resolvedDigestTag = digestTag ?? (await ltp1AssetDigestTag(asset.assetId));
     return {
-        lpt1Tags: buildLtp1TokenTags(asset, resolvedDigestTag),
-        lpt1Attributes: [
+        takeTags: buildLtp1TokenTags(asset, resolvedDigestTag),
+        takeAttributes: [
             ltp1ContextAttribute(ltp1TokenEnvelope(asset)),
             ...(position ? [fireflyPositionAttribute(position)] : []),
         ],

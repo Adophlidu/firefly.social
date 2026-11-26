@@ -21,7 +21,7 @@ import { OpenGraphLoader } from '#/providers/og/Loader.js';
 import type { CompositePoll } from '#/providers/types/Poll.js';
 import type { Channel, Post } from '#/providers/types/SocialMedia.js';
 import type { Chars } from '#/types/chars.js';
-import type { ComposeType, CompositePost, MediaObject } from '#/types/compose.js';
+import type { ComposeKind, ComposeType, CompositePost, MediaObject } from '#/types/compose.js';
 import type { Frame } from '#/types/frame.js';
 import type { OpenGraph } from '#/types/og.js';
 import type { RedPacketPayload } from '#/types/rp.js';
@@ -55,7 +55,7 @@ interface ComposeBaseState {
      * When true, lock the compose to a plain single root post: hide the thread "+",
      * poll, schedule, and red-packet actions (media / GIF / emoji are kept), and
      * hide the draft-restore prompt + drafts button (auto-save and save-on-close
-     * are kept). Used for Orb (LPT-1) comments.
+     * are kept). Used for Takes and Take replies.
      */
     lockThread?: boolean;
 }
@@ -98,10 +98,11 @@ interface ComposeState extends ComposeBaseState {
     updateChannel: (channel: Channel) => void;
     toggleAnonymous: (isAnonymous: boolean) => void;
 
-    // LPT-1 Orb-comment fields (thread-wide, like channel/restriction)
+    // Take fields (thread-wide, like channel/restriction)
     updateUseFireflyLensAccount: (enabled: boolean) => void;
-    updateLpt1Tags: (tags: string[]) => void;
-    updateLpt1Attributes: (attributes: MetadataAttribute[]) => void;
+    updateComposeKind: (composeKind: ComposeKind | undefined) => void;
+    updateTakeTags: (tags: string[]) => void;
+    updateTakeAttributes: (attributes: MetadataAttribute[]) => void;
     updateLockThread: (lockThread: boolean) => void;
 
     // operations upon the current editable post
@@ -170,8 +171,8 @@ export function createInitSinglePostState(cursor: Cursor): CompositePost {
         },
         poll: null,
         useFireflyLensAccount: false,
-        lpt1Tags: EMPTY_LIST,
-        lpt1Attributes: EMPTY_LIST,
+        takeTags: EMPTY_LIST,
+        takeAttributes: EMPTY_LIST,
     };
 }
 
@@ -401,15 +402,20 @@ const useComposeStateBase = create<ComposeState, [['zustand/immer', unknown]]>(
                 ...state,
                 posts: state.posts.map((x) => ({ ...x, useFireflyLensAccount: enabled })),
             })),
-        updateLpt1Tags: (tags) =>
+        updateComposeKind: (composeKind) =>
             set((state) => ({
                 ...state,
-                posts: state.posts.map((x) => ({ ...x, lpt1Tags: tags })),
+                posts: state.posts.map((x) => ({ ...x, composeKind })),
             })),
-        updateLpt1Attributes: (attributes) =>
+        updateTakeTags: (tags) =>
             set((state) => ({
                 ...state,
-                posts: state.posts.map((x) => ({ ...x, lpt1Attributes: attributes })),
+                posts: state.posts.map((x) => ({ ...x, takeTags: tags })),
+            })),
+        updateTakeAttributes: (attributes) =>
+            set((state) => ({
+                ...state,
+                posts: state.posts.map((x) => ({ ...x, takeAttributes: attributes })),
             })),
         updateLockThread: (lockThread) =>
             set((state) => {

@@ -1,0 +1,9 @@
+{
+    "$schema": "https://json-schemas.lens.dev/posts/text-only/3.0.0.json",
+    "lens": {
+        "id": "id",
+        "locale": "en",
+        "mainContentFocus": "TEXT_ONLY",
+        "content": "My take"
+    }
+}

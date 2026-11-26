@@ -10,28 +10,29 @@ import { memo, type ReactNode, useCallback } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { LoadMoreFallback } from '#/components/LoadMoreFallback.js';
-import { OrbCommentCell } from '#/components/Posts/OrbCommentCell.js';
-import { OrbReplies } from '#/components/Posts/OrbReplies.js';
+import { PlainCommentCell } from '#/components/Posts/PlainCommentCell.js';
 import { useFilteredTakes } from '#/components/Takes/hooks/useFilteredTakes.js';
 import { TakeCell } from '#/components/Takes/TakeCell.js';
+import { TakeReplies } from '#/components/Takes/TakeReplies.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import type { Ltp1TagsFilter } from '#/helpers/ltp1Queries.js';
 import { readTakeContext, type TakeTarget } from '#/helpers/ltp1Takes.js';
+import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import { getLensPostsByLpt1Tags } from '#/providers/lens/getLensPostsByLpt1Tags.js';
+import { getLensTakesByTags } from '#/providers/lens/getLensTakesByTags.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { TakesFilterSurface } from '#/store/useTakesFilterStore.js';
 import type { SportTeam } from '#/types/prediction.js';
 
-export interface OrbCommentsSectionProps {
+export interface TakesSurfaceProps {
     /** Lens tag filter for the surface (`helpers/ltp1Queries.ts`). */
     queryFilter: Ltp1TagsFilter;
     /**
      * Scope discriminator for the infinite-query key and the scroll-list key —
-     * the query key stays prefixed `['posts', Source.Lens, 'orb-comments', …]`
-     * so crossPost's prefix invalidation keeps refreshing every surface.
+     * the query key comes from `takeQueryKeys.surface`, under the prefix
+     * crossPost invalidates after a publish, so every surface refreshes.
      */
     queryScopeKey: string;
     /** Opens the surface's comment compose (always publishes via the Firefly Lens account). */
@@ -54,14 +55,14 @@ export interface OrbCommentsSectionProps {
 }
 
 /**
- * The generic Comments tab body shared by every Orb comment surface: an
- * "Add a comment" entry, the tag-scoped infinite comment list (trimmed Lens
- * cells + one level of collapsed replies), and the empty fallback. Polymarket
+ * The Takes tab body shared by every Takes surface: a "Share your take"
+ * entry, the tag-scoped infinite list (Take cells, plain cells for legacy
+ * comments, one level of collapsed replies), and the empty fallback. Polymarket
  * events, perps and token pages each wrap it with their own tag filter, badge,
  * and compose payload; publishing always goes through
- * the internal Firefly Lens account (see `openCommentCompose` / `crossPost`).
+ * the internal Firefly Lens account (see `openTakeCompose` / `crossPost`).
  */
-export const OrbCommentsSection = memo(function OrbCommentsSection({
+export const TakesSurface = memo(function TakesSurface({
     queryFilter,
     queryScopeKey,
     openCompose,
@@ -71,7 +72,7 @@ export const OrbCommentsSection = memo(function OrbCommentsSection({
     target,
     acceptPost,
     filterSurface,
-}: OrbCommentsSectionProps) {
+}: TakesSurfaceProps) {
     const listKey = `${ScrollListKey.Comment}:orb:${queryScopeKey}`;
     const isLogin = useIsLoginFirefly();
     // Takes publish through the Firefly Lens account, so signed-out users sign in first, as with `TakeButton`.
@@ -84,8 +85,8 @@ export const OrbCommentsSection = memo(function OrbCommentsSection({
     }, [isLogin, openCompose]);
 
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['posts', Source.Lens, 'orb-comments', queryScopeKey],
-        queryFn: ({ pageParam }) => getLensPostsByLpt1Tags(queryFilter, createIndicator(undefined, pageParam)),
+        queryKey: takeQueryKeys.surface(queryScopeKey),
+        queryFn: ({ pageParam }) => getLensTakesByTags(queryFilter, createIndicator(undefined, pageParam)),
         initialPageParam: '',
         getNextPageParam: (lastPage) => lastPage.nextIndicator?.id,
         select: (data) => data.pages.flatMap((x) => x.data),
@@ -117,7 +118,7 @@ export const OrbCommentsSection = memo(function OrbCommentsSection({
                     itemContent: (index, post) => {
                         const context = readTakeContext(post);
                         const footer = (
-                            <OrbReplies post={post} teams={teams} renderBadge={renderBadge} takeContext={context} />
+                            <TakeReplies post={post} teams={teams} renderBadge={renderBadge} takeContext={context} />
                         );
                         if (context) {
                             return (
@@ -134,7 +135,7 @@ export const OrbCommentsSection = memo(function OrbCommentsSection({
                             );
                         }
                         return (
-                            <OrbCommentCell
+                            <PlainCommentCell
                                 key={post.postId}
                                 post={post}
                                 teams={teams}

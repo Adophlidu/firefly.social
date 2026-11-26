@@ -6,10 +6,11 @@ import { t } from '@lingui/core/macro';
 import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { memo, useContext, useMemo } from 'react';
 
-import { OrbCommentsSection } from '#/components/Posts/OrbCommentsSection.js';
 import { PositionBadge } from '#/components/Posts/PositionBadge.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
-import { openOrbCommentCompose } from '#/controllers/openOrbCommentCompose.js';
+import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
+import { TakesSurface } from '#/components/Takes/TakesSurface.js';
+import { openPolymarketEventTakeCompose } from '#/controllers/openTakeCompose.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { buildOrbComposePayload } from '#/helpers/lpt1.js';
 import {
@@ -19,25 +20,24 @@ import {
 } from '#/helpers/ltp1Producers.js';
 import { ltp1PolymarketEventQueryFilter } from '#/helpers/ltp1Queries.js';
 import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
+import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import { canonicalBetsEventBySlugQueryOptions } from '#/hooks/prediction/useBetsEventBySlug.js';
-import { useOrbReplyPosition } from '#/hooks/prediction/useOrbReplyPosition.js';
+import { usePredictionReplyPosition } from '#/hooks/prediction/usePredictionReplyPosition.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { SportTeam } from '#/types/prediction.js';
 
-interface PredictionEventCommentsProps {
+interface PredictionEventTakesProps {
     eventSlug: string;
 }
 
 /**
- * The Polymarket event Comments tab — the Polymarket flavour of
- * `OrbCommentsSection`: one query for the event's LTP-1 entity tag or its legacy
+ * The Polymarket event Takes surface — the Polymarket flavour of
+ * `TakesSurface`: one query for the event's LTP-1 entity tag or its legacy
  * `lpt1` item tag, the prediction `PositionBadge` resolved from PredictionContext,
- * and the FIFA-only World Cup interop tags (via `openOrbCommentCompose`).
+ * and the FIFA-only World Cup interop tags (via `openPolymarketEventTakeCompose`).
  */
-export const PredictionEventComments = memo<PredictionEventCommentsProps>(function PredictionEventComments({
-    eventSlug,
-}) {
+export const PredictionEventTakes = memo<PredictionEventTakesProps>(function PredictionEventTakes({ eventSlug }) {
     const { event } = useContext(PredictionContext);
     const teams = useMemo<[SportTeam?, SportTeam?]>(
         () => [event?.sportData?.homeTeam, event?.sportData?.awayTeam],
@@ -45,11 +45,11 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
     );
 
     // Pre-fetch the commenter's largest position in this event (NOT on click —
-    // click must stay instant) so it can be attached to the published Orb comment.
-    // Shared with the post-detail page via `useOrbReplyPosition`,
+    // click must stay instant) so it can be attached to the published Take.
+    // Shared with the post-detail page via `usePredictionReplyPosition`,
     // which also keeps the position fresh right after a trade via the wallet
     // `position-operation` event (stale-cache fix).
-    const lpt1Position = useOrbReplyPosition({ eventSlug, event });
+    const lpt1Position = usePredictionReplyPosition({ eventSlug, event });
 
     const ltp1Event = useMemo<Ltp1PolymarketEventInput | null>(() => {
         if (event?.platform !== PredictionPlatform.Polymarket || !isLtp1PolymarketEventId(event.id)) return null;
@@ -78,7 +78,7 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
     // SHA-256 via Web Crypto; deterministic per event, so cache it forever.
     const eventId = ltp1Event?.eventId ?? null;
     const { data: entityTag } = useSuspenseQuery({
-        queryKey: ['ltp1-polymarket-event-entity', eventId],
+        queryKey: takeQueryKeys.polymarketEventEntityTag(eventId),
         queryFn: () => (eventId ? ltp1PolymarketEventEntityTag(eventId) : null),
         staleTime: Number.POSITIVE_INFINITY,
         gcTime: Number.POSITIVE_INFINITY,
@@ -94,15 +94,14 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
     // so a root comment and a reply from the same author/event can't drift.
     const replyComposeOptions = useMemo(
         () => ({
+            ...buildTakeReplyOptions(),
             ...buildOrbComposePayload({ eventSlug, position: lpt1Position, scope: 'reply' }),
-            lockThread: true,
-            useFireflyLensAccount: true,
         }),
         [eventSlug, lpt1Position],
     );
 
     return (
-        <OrbCommentsSection
+        <TakesSurface
             queryFilter={ltp1PolymarketEventQueryFilter(entityTag, eventSlug)}
             queryScopeKey={eventSlug}
             openCompose={() => {
@@ -111,7 +110,7 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
                 // The payload re-hashes the event id (one Web Crypto call), so the composer still opens at once.
                 resolvePublishedEvent()
                     .then((publishedEvent) =>
-                        openOrbCommentCompose({
+                        openPolymarketEventTakeCompose({
                             eventSlug,
                             event: publishedEvent,
                             position: lpt1Position ?? undefined,
@@ -119,7 +118,7 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
                     )
                     .catch((error) => {
                         captureException(ExceptionId.RUNTIME_ERROR, error, {
-                            handler: 'PredictionEventComments.openCompose',
+                            handler: 'PredictionEventTakes.openCompose',
                             eventSlug,
                         });
                         enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });

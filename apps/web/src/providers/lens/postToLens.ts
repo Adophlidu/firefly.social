@@ -141,7 +141,7 @@ export function createLensPostMetadata(metadata: BaseMetadata, attachments?: Att
         // The Lens schema requires `attributes` to be non-empty when present
         // (`.array().min(1).optional()`); an empty array fails validation, so
         // coerce empty tags/attributes to undefined (omit) — this also covers
-        // normal posts whose `lpt1Tags`/`lpt1Attributes` seed to EMPTY_LIST.
+        // normal posts whose `takeTags`/`takeAttributes` seed to EMPTY_LIST.
         tags: metadata.tags?.length ? metadata.tags : undefined,
         attributes: metadata.attributes?.length ? metadata.attributes : undefined,
     };
@@ -308,7 +308,7 @@ async function quotePostForLens(
 }
 
 export async function postToLens({ type, compositePost, keepPostLinks, signal }: PostFunctionParams) {
-    const { chars, images, postId, parentPost, videos, poll, channel, restriction, lpt1Tags, lpt1Attributes } =
+    const { chars, images, postId, parentPost, videos, poll, channel, restriction, takeTags, takeAttributes } =
         compositePost;
 
     const lensPostId = postId.Lens;
@@ -373,8 +373,8 @@ export async function postToLens({ type, compositePost, keepPostLinks, signal }:
                 lensChannel,
                 poll,
                 [restriction],
-                lpt1Tags,
-                lpt1Attributes,
+                takeTags,
+                takeAttributes,
             );
         },
         reply(images, videos) {
@@ -387,8 +387,8 @@ export async function postToLens({ type, compositePost, keepPostLinks, signal }:
                 images,
                 video,
                 channel[Source.Lens],
-                lpt1Tags,
-                lpt1Attributes,
+                takeTags,
+                takeAttributes,
             );
         },
         quote(images, videos) {
@@ -402,8 +402,8 @@ export async function postToLens({ type, compositePost, keepPostLinks, signal }:
                 video,
                 channel[Source.Lens],
                 [restriction],
-                lpt1Tags,
-                lpt1Attributes,
+                takeTags,
+                takeAttributes,
             );
         },
     });

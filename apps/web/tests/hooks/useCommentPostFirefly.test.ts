@@ -35,7 +35,7 @@ import { useCommentPost } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 const post = { source: Source.Lens, postId: 'post', author: { handle: 'author' }, canComment: false } as Post;
-const options = { useFireflyLensAccount: true, lpt1Tags: [] };
+const options = { useFireflyLensAccount: true, takeTags: [] };
 
 beforeEach(() => {
     vi.resetAllMocks();
@@ -61,7 +61,7 @@ describe('Firefly reply composer', () => {
     });
 
     it('keeps ordinary Lens replies on the ordinary login path', async () => {
-        await useCommentPost(post, false, { lpt1Tags: ['lpt1', 'lpt1/app/firefly'] }).onComment();
+        await useCommentPost(post, false, { takeTags: ['lpt1', 'lpt1/app/firefly'] }).onComment();
         expect(mocks.permission).not.toHaveBeenCalled();
         expect(mocks.login).toHaveBeenCalled();
     });

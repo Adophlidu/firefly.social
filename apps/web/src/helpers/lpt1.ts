@@ -22,10 +22,12 @@ import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 
 /** Max characters in a complete tag (spec §5, §11). */
 export const LPT1_MAX_TAG_LENGTH = 50;
+
 /** Max unique tags in one post's metadata (spec §5). */
 const LPT1_MAX_TAGS = 20;
 /** Max length of a direct item key (spec §9 — prefix `lpt1/item/` is 10 chars). */
 const LPT1_DIRECT_ITEM_KEY_MAX_LENGTH = 40;
+
 /** Max length of an app slug (spec §9 — prefix `lpt1/app/` is 9 chars: 50−9). */
 export const LPT1_APP_SLUG_MAX_LENGTH = 41;
 /** Max length of a source slug (spec §9 — prefix `lpt1/source/` is 12 chars: 50−12). */
@@ -47,15 +49,20 @@ const BASE32_ALPHABET = 'abcdefghijklmnopqrstuvwxyz234567';
 /** Bare protocol version marker. */
 const LPT1_ROOT_TAG = 'lpt1';
 const LPT1_PREFIX = 'lpt1/';
+
 export const LPT1_APP_TAG = 'lpt1/app/firefly';
 /** FIFA World Cup topic. Matches iOS/Orb (`lpt1/topic/worldcup`); the Home World Cup feed queries the bare `worldcup` tag, not this namespaced topic. */
 export const LPT1_TOPIC_WORLDCUP = 'lpt1/topic/worldcup';
 export const LPT1_TOPIC_POLYMARKET = 'lpt1/topic/polymarket';
+
 /** Topic path used by the event-scoped Comments query (`lpt1/topic/` prefix omitted). */
 const LPT1_EVENT_TOPIC = 'polymarket/event';
+
 export const LPT1_TOPIC_POLYMARKET_EVENT = `lpt1/topic/${LPT1_EVENT_TOPIC}`;
+
 /** Signal flag: the author holds a position in the event. */
 const LPT1_POSITION_TOPIC = 'polymarket/position';
+
 export const LPT1_TOPIC_POLYMARKET_POSITION = `lpt1/topic/${LPT1_POSITION_TOPIC}`;
 export const LPT1_SOURCE_POLYMARKET = 'lpt1/source/polymarket';
 /**
@@ -452,9 +459,9 @@ export function buildLpt1PositionAttributes(pos: Lpt1PositionInput): MetadataAtt
 }
 
 /**
- * Build the `{ lpt1Tags, lpt1Attributes }` payload for any Orb (LPT-1) compose
- * surface — root comments (`openOrbCommentCompose`) and replies
- * (`OrbCommentCell` → reply action). Centralizing the position encoding keeps
+ * Build the `{ takeTags, takeAttributes }` payload for any Orb (LPT-1) compose
+ * surface — root comments (`openPolymarketEventTakeCompose`) and replies
+ * (`PlainCommentCell` → reply action). Centralizing the position encoding keeps
  * the two surfaces from drifting.
  *
  * `scope`:
@@ -464,12 +471,12 @@ export function buildLpt1PositionAttributes(pos: Lpt1PositionInput): MetadataAtt
  *   and the Home World Cup feed.
  * - `'reply'` — a comment-of-comment: the position block ONLY (see
  *   `buildLpt1ReplyTags`). A reply inherits event scoping from its parent (Lens
- *   `commentOn`) and is nested under it by `OrbReplies` (parent-child fetch), so
+ *   `commentOn`) and is nested under it by `TakeReplies` (parent-child fetch), so
  *   it must NOT carry the event/worldcup discovery tags — otherwise it matches
  *   the event Comments query / the World Cup feed and renders as a standalone
  *   root post instead of nesting.
  *
- * `lpt1Attributes` (read first by web's `PositionBadge`) is `undefined` when
+ * `takeAttributes` (read first by web's `PositionBadge`) is `undefined` when
  * there is no position.
  */
 export function buildOrbComposePayload({
@@ -481,24 +488,24 @@ export function buildOrbComposePayload({
     position?: Lpt1PositionInput | null;
     scope?: 'root' | 'reply';
 }): {
-    lpt1Tags: string[];
-    lpt1Attributes: MetadataAttribute[] | undefined;
+    takeTags: string[];
+    takeAttributes: MetadataAttribute[] | undefined;
 } {
-    const lpt1Attributes = position ? buildLpt1PositionAttributes(position) : undefined;
+    const takeAttributes = position ? buildLpt1PositionAttributes(position) : undefined;
     if (scope === 'reply') {
         return {
-            lpt1Tags: position ? buildLpt1ReplyTags(position) : [],
-            lpt1Attributes,
+            takeTags: position ? buildLpt1ReplyTags(position) : [],
+            takeAttributes,
         };
     }
     return {
-        lpt1Tags: buildLpt1Tags({
+        takeTags: buildLpt1Tags({
             eventSlug,
             hasPosition: !!position,
             position: position ?? undefined,
             includeWorldCup: eventSlug.startsWith(FIFA_SLUG),
         }),
-        lpt1Attributes,
+        takeAttributes,
     };
 }
 
@@ -512,8 +519,8 @@ export function buildOrbComposePayload({
  * Deliberately OMITS the event-discovery tags (`lpt1/topic/polymarket/event`,
  * `lpt1/source/polymarket`, `lpt1/item/{eventSlug}`) and the `worldcup`
  * interop tag. A reply is scoped to its event through its parent (`commentOn`)
- * and is nested under that parent by `OrbReplies` (parent-child fetch), so
- * carrying the discovery tags would make it match `getLensPostsByLpt1Tags`
+ * and is nested under that parent by `TakeReplies` (parent-child fetch), so
+ * carrying the discovery tags would make it match `getLensTakesByTags`
  * (event Comments) and render as a standalone root post. The position block
  * alone is all iOS/Orb and web need to render the reply's pill.
  */

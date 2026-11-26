@@ -13,6 +13,6 @@ export async function generateMetadata() {
 }
 
 export default function FollowingTakesPage() {
-    if (!FEATURE_FLAGS.comments) notFound();
+    if (!FEATURE_FLAGS.takes) notFound();
     return <FollowingTakes />;
 }

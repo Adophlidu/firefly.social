@@ -84,8 +84,9 @@ function ComposeModalUI({ ref }: Props) {
         updateIsFailedSchedulePost,
         updateDisabledSources,
         updateUseFireflyLensAccount,
-        updateLpt1Tags,
-        updateLpt1Attributes,
+        updateComposeKind,
+        updateTakeTags,
+        updateTakeAttributes,
         updateLockThread,
     } = useComposeStateStore();
     const { clearScheduleTime, resetScheduleState, updateDisableSchedule } = useComposeScheduleStateStore();
@@ -113,8 +114,9 @@ function ComposeModalUI({ ref }: Props) {
             disabledSources,
             disableSchedule,
             useFireflyLensAccount,
-            lpt1Tags,
-            lpt1Attributes,
+            composeKind,
+            takeTags,
+            takeAttributes,
             lockThread,
         }) => {
             setHideWhileConfirming(false);
@@ -142,8 +144,9 @@ function ComposeModalUI({ ref }: Props) {
             if (channel) updateChannel(channel);
             if (isAnonymous) toggleAnonymous(true);
             updateUseFireflyLensAccount(useFireflyLensAccount ?? false);
-            if (lpt1Tags) updateLpt1Tags(lpt1Tags);
-            if (lpt1Attributes) updateLpt1Attributes(lpt1Attributes);
+            updateComposeKind(composeKind);
+            if (takeTags) updateTakeTags(takeTags);
+            if (takeAttributes) updateTakeAttributes(takeAttributes);
             if (lockThread) updateLockThread(true);
             if (initialPath) router.navigate({ to: initialPath });
             embeds?.forEach((embedUrl) => addUrl(embedUrl));
@@ -154,7 +157,7 @@ function ComposeModalUI({ ref }: Props) {
                 updateDisableSchedule(true);
             }
 
-            // Orb comments (lockThread) are ephemeral — skip the "Unsaved draft
+            // Takes and Take replies (lockThread) are ephemeral — skip the "Unsaved draft
             // found?" restore prompt. Auto-save + save-on-close are preserved (FW-7894).
             if (!lockThread) {
                 setTimeout(() => {

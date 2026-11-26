@@ -1,7 +1,7 @@
 import { HomeTab, Source } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-const flagState = vi.hoisted(() => ({ comments: true }));
+const flagState = vi.hoisted(() => ({ takes: true }));
 vi.mock('#/constants/featureFlags.js', () => ({ FEATURE_FLAGS: flagState }));
 
 import { isHomeTakesSource } from '#/helpers/isSource.js';
@@ -11,7 +11,7 @@ import { resolveHomeUrl } from '#/helpers/resolveHomeUrl.js';
 
 describe('Home Takes source', () => {
     beforeEach(() => {
-        flagState.comments = true;
+        flagState.takes = true;
     });
 
     test('resolves /takes and /following/takes while the comments switch is on', () => {
@@ -26,7 +26,7 @@ describe('Home Takes source', () => {
     });
 
     test('does not exist while the comments switch is off', () => {
-        flagState.comments = false;
+        flagState.takes = false;
         expect(isHomeTakesSource(Source.Takes)).toBe(false);
         expect(parseDiscoverPageUrl('/takes')).toBeNull();
         expect(parseFollowingPageUrl('/following/takes')).toBeNull();

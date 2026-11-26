@@ -738,7 +738,8 @@ export enum TokenCategory {
     Feeds = 'feeds',
     About = 'about',
     Holders = 'holders',
-    Comments = 'comments',
+    // The URL value stays `comments` (`?category=comments`) so old links keep working.
+    Takes = 'comments',
 }
 
 export enum TokenPlatformType {

@@ -3,8 +3,8 @@ import { LTP1_SPEC_EXAMPLES } from '@tests/fixtures/ltp1SpecExamples.js';
 import { describe, expect, test } from 'vitest';
 
 import {
-    buildLtp1PerpsCommentPayload,
-    buildLtp1TokenCommentPayload,
+    buildLtp1PerpsTakePayload,
+    buildLtp1TokenTakePayload,
     fireflyPositionAttribute,
     LTP1_CONTEXT_ATTRIBUTE_KEY,
     ltp1PerpsEntityTag,
@@ -47,7 +47,7 @@ const TX_HASH = `0x${'ab'.repeat(32)}`;
 describe('round trip: every producer output parses back into its typed context', () => {
     test('polymarket-market', async () => {
         const payload = await buildLtp1PolymarketMarketPayload(event);
-        expect(readLtp1Context(payload.lpt1Attributes)).toEqual({
+        expect(readLtp1Context(payload.takeAttributes)).toEqual({
             type: 'polymarket-market',
             id: 'polymarket:event:31552',
             categories: ['prediction-market'],
@@ -77,7 +77,7 @@ describe('round trip: every producer output parses back into its typed context',
                 identities: { platform: 'farcaster', id: '5650', name: 'Vitalik Buterin', handle: 'vitalik.eth' },
             },
         });
-        expect(readLtp1Context(payload.lpt1Attributes)).toMatchObject({
+        expect(readLtp1Context(payload.takeAttributes)).toMatchObject({
             type: 'polymarket-trade',
             id: `polymarket:trade:${TX_HASH}`,
             market: { id: '31552' },
@@ -113,7 +113,7 @@ describe('round trip: every producer output parses back into its typed context',
             executionPlatform: { address: '0xe592427a0aece92de3edee1f18e0157c05861564' },
             creatorIdentities: context.creatorIdentities as Ltp1CreatorIdentities,
         });
-        expect(readLtp1Context(payload.lpt1Attributes)).toEqual({
+        expect(readLtp1Context(payload.takeAttributes)).toEqual({
             type: 'token-swap',
             id: context.id,
             platform: 'uniswap-v3',
@@ -132,13 +132,13 @@ describe('round trip: every producer output parses back into its typed context',
     });
 
     test('hyperliquid-perp-market (web producer, dual layout)', async () => {
-        const payload = buildLtp1PerpsCommentPayload({
+        const payload = buildLtp1PerpsTakePayload({
             coin: 'BTC',
             assetIndex: 0,
             entityTag: await ltp1PerpsEntityTag(0),
             position: { schema: 1, kind: 'perps', coin: 'BTC', leverage: 5, side: 'long', usdValue: 100 },
         });
-        expect(readLtp1Context(payload.lpt1Attributes)).toEqual({
+        expect(readLtp1Context(payload.takeAttributes)).toEqual({
             type: 'hyperliquid-perp-market',
             id: 'hyperliquid:mainnet:perp:0',
             categories: ['derivatives/perpetuals'],
@@ -166,7 +166,7 @@ describe('round trip: every producer output parses back into its typed context',
             txHash: TX_HASH,
             creatorIdentities: { wallet: { senderWallet: USER } },
         });
-        expect(readLtp1Context(payload.lpt1Attributes)).toEqual({
+        expect(readLtp1Context(payload.takeAttributes)).toEqual({
             type: 'hyperliquid-perp-trade',
             id: `hyperliquid:mainnet:trade:${TX_HASH}`,
             categories: ['derivatives/perpetuals'],
@@ -192,11 +192,11 @@ describe('round trip: every producer output parses back into its typed context',
 
     test('onchain-asset (with the firefly.position side channel present)', async () => {
         const asset = resolveLtp1TokenAsset({ token: { id: 'bitcoin', name: 'Bitcoin', symbol: 'BTC' } })!;
-        const payload = await buildLtp1TokenCommentPayload({
+        const payload = await buildLtp1TokenTakePayload({
             asset,
             position: { schema: 1, kind: 'token', symbol: 'BTC', amount: 1, usdValue: 1 },
         });
-        expect(readLtp1Context(payload.lpt1Attributes)).toEqual({
+        expect(readLtp1Context(payload.takeAttributes)).toEqual({
             type: 'onchain-asset',
             id: 'bip122:000000000019d6689c085ae165831e93/slip44:0',
             categories: ['asset/native'],

@@ -3,7 +3,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { Channel, Post } from '#/providers/types/SocialMedia.js';
 import type { Chars } from '#/types/chars.js';
-import type { ComposeType, CompositePost, MediaObject } from '#/types/compose.js';
+import type { ComposeKind, ComposeType, CompositePost, MediaObject } from '#/types/compose.js';
 
 export interface ComposeModalOpenProps {
     type?: ComposeType;
@@ -18,20 +18,21 @@ export interface ComposeModalOpenProps {
     isAnonymous?: boolean;
     disabledSources?: SocialSource[];
     disableSchedule?: boolean;
-    /** Marks an Orb comment (published through the Firefly Lens account). */
+    /** Publish through the Firefly Lens account (a Take or a Take reply today). */
     useFireflyLensAccount?: boolean;
+    /** Marks a Take or a Take reply for the composer's presentation (`isTakeCompose`). */
+    composeKind?: ComposeKind;
     /**
-     * Orb comment metadata (Lens root post): machine-readable tags + protocol/
-     * position attributes. The carrier names say `lpt1` for historical reasons
-     * but are protocol-generic — see `types/compose.ts`.
+     * Take metadata: machine-readable tags + protocol/position attributes —
+     * see `types/compose.ts`.
      */
-    lpt1Tags?: string[];
-    lpt1Attributes?: MetadataAttribute[];
+    takeTags?: string[];
+    takeAttributes?: MetadataAttribute[];
     /**
      * Lock the compose to a plain single root post: hide the thread "+", poll,
      * schedule, and red-packet actions (media / GIF / emoji are kept), and hide
      * the draft-restore prompt + drafts button (auto-save and save-on-close are
-     * kept). Used for Orb (LPT-1) comments.
+     * kept). Used for Takes and Take replies.
      */
     lockThread?: boolean;
 }

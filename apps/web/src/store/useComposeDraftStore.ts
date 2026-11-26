@@ -9,6 +9,7 @@ import { immer } from 'zustand/middleware/immer';
 
 import { createPersistStorage } from '#/helpers/createPersistStorage.js';
 import { createSelectors } from '#/helpers/createSelector.js';
+import { migrateComposeDraftPost } from '#/helpers/migrateComposeDraftPost.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
@@ -82,10 +83,20 @@ const useComposeStateBase = create<ComposeDraftState, [['zustand/persist', unkno
             storage: createPersistStorage<{ drafts: Draft[] }>('firefly-compose-state'),
             partialize: (state) => ({ drafts: state.drafts }),
             name: 'firefly-compose-state',
-            version: 1,
+            version: 2,
             migrate(persistedState, version) {
                 if (!persistedState) return { drafts: EMPTY_LIST };
-                return persistedState as { drafts: Draft[] };
+                const state = persistedState as { drafts: Draft[] };
+                // Version 2 renamed the Take carrier fields of each compose post and added its kind.
+                if (version < 2) {
+                    return {
+                        drafts: (state.drafts ?? EMPTY_LIST).map((draft) => ({
+                            ...draft,
+                            posts: draft.posts.map((post) => migrateComposeDraftPost(post, draft.type)),
+                        })),
+                    };
+                }
+                return state;
             },
         },
     ),

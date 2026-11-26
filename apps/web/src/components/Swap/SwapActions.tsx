@@ -120,7 +120,7 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
     }, [isLogin, longShareUrl, activity, isIntent]);
 
     const takeInput = useMemo(
-        () => (FEATURE_FLAGS.comments && !isIntent ? toLtp1TokenSwapInput(activity) : null),
+        () => (FEATURE_FLAGS.takes && !isIntent ? toLtp1TokenSwapInput(activity) : null),
         [activity, isIntent],
     );
     const buildTakePayload = useCallback(async () => {

@@ -27,8 +27,8 @@ const PredictionEventInfo = dynamic(
         loading: () => <Loading />,
     },
 );
-const PredictionEventComments = dynamic(
-    () => import('#/components/Prediction/PredictionEventComments.js').then((m) => m.PredictionEventComments),
+const PredictionEventTakes = dynamic(
+    () => import('#/components/Prediction/PredictionEventTakes.js').then((m) => m.PredictionEventTakes),
     {
         ssr: false,
         loading: () => <Loading />,
@@ -50,8 +50,8 @@ export function PredictionBaseInfoTabContent({
 }: PredictionBaseInfoTabContentProps) {
     const { event: detail, market } = use(PredictionContext);
     // Comments tab is Polymarket-only (not Opinion), for every event with a slug.
-    const showComments = FEATURE_FLAGS.comments && platform === PredictionPlatform.Polymarket && !!eventSlug;
-    const [tab] = useBetsEventInfoTab(showResolution, showComments);
+    const showTakes = FEATURE_FLAGS.takes && platform === PredictionPlatform.Polymarket && !!eventSlug;
+    const [tab] = useBetsEventInfoTab(showResolution, showTakes);
 
     const marketIds = useMemo(
         () => detail?.markets.map((x) => (platform === PredictionPlatform.Opinion ? x.questionId : x.conditionId)),
@@ -61,9 +61,9 @@ export function PredictionBaseInfoTabContent({
     if (!detail || !marketIds) return null;
 
     switch (tab) {
-        case BetsEventInfoTab.Comments:
-            if (!showComments || !eventSlug) return null;
-            return <PredictionEventComments eventSlug={eventSlug} />;
+        case BetsEventInfoTab.Takes:
+            if (!showTakes || !eventSlug) return null;
+            return <PredictionEventTakes eventSlug={eventSlug} />;
         case BetsEventInfoTab.TopHolders:
             return (
                 <PredictionMarketTopHolders

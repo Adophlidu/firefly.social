@@ -1,6 +1,6 @@
 import { memo } from 'react';
 
-import { OrbPostBodyFooter } from '#/components/Posts/OrbPostBodyFooter.js';
+import { LegacyCommentBodyFooter } from '#/components/Posts/LegacyCommentBodyFooter.js';
 import { SinglePost } from '#/components/Posts/SinglePost.js';
 import { TakeDetailPost } from '#/components/Takes/TakeDetailPost.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
@@ -12,7 +12,7 @@ interface PostDetailPostProps {
 }
 
 export const PostDetailPost = memo<PostDetailPostProps>(function PostDetailPost({ post }) {
-    const takeContext = readTakeDetailContext(post, FEATURE_FLAGS.comments);
+    const takeContext = readTakeDetailContext(post, FEATURE_FLAGS.takes);
     if (takeContext) return <TakeDetailPost post={post} context={takeContext} />;
 
     return (
@@ -23,7 +23,7 @@ export const PostDetailPost = memo<PostDetailPostProps>(function PostDetailPost(
             isDetail
             showAskChat
             showTranslate
-            bodyFooter={<OrbPostBodyFooter post={post} fullWidth />}
+            bodyFooter={<LegacyCommentBodyFooter post={post} fullWidth />}
         />
     );
 });

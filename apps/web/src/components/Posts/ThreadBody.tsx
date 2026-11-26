@@ -66,7 +66,7 @@ export const ThreadBody = memo(
 
         const isSamePost = isDetailPage && link.includes(pathname);
         // A Take above a reply (its parent or thread root) keeps the Take cell's badge, card and actions.
-        const takeContext = readTakeDetailContext(post, FEATURE_FLAGS.comments);
+        const takeContext = readTakeDetailContext(post, FEATURE_FLAGS.takes);
 
         const hoverRef = useRef<HTMLElement>(null!);
         const isHover = useHover(hoverRef);

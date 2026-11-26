@@ -9,7 +9,7 @@ import { NullComponent, PassthroughComponent } from '@tests/fixtures/components.
 import { LTP1_SPEC_EXAMPLES } from '@tests/fixtures/ltp1SpecExamples.js';
 
 const mocks = vi.hoisted(() => ({
-    flags: { comments: true },
+    flags: { takes: true },
     actionsProps: [] as Array<Record<string, unknown>>,
     headerProps: [] as Array<Record<string, unknown>>,
 }));
@@ -72,7 +72,7 @@ function lensPost(envelope: unknown | null): Post {
 }
 
 beforeEach(() => {
-    mocks.flags.comments = true;
+    mocks.flags.takes = true;
     mocks.actionsProps.length = 0;
     mocks.headerProps.length = 0;
 });
@@ -93,7 +93,7 @@ describe('ThreadBody above a reply', () => {
 
     test('a plain parent, or any parent with the Takes switch off, stays a plain thread post', () => {
         render(<ThreadBody post={lensPost(null)} isDetail />);
-        mocks.flags.comments = false;
+        mocks.flags.takes = false;
         render(<ThreadBody post={lensPost(LTP1_SPEC_EXAMPLES.s8_9_8.envelope)} isDetail />);
         expect(screen.queryByText('take-badge')).toBeNull();
         expect(screen.queryByTestId('take-quoted-card')).toBeNull();

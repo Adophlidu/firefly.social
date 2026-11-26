@@ -9,22 +9,23 @@ import { Plural, Trans } from '@lingui/react/macro';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { memo, type ReactNode, useState } from 'react';
 
-import { OrbCommentCell } from '#/components/Posts/OrbCommentCell.js';
+import { PlainCommentCell } from '#/components/Posts/PlainCommentCell.js';
 import { TakeAuthorBadge } from '#/components/Takes/TakeAuthorBadge.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
+import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { SportTeam } from '#/types/prediction.js';
 
-export interface OrbRepliesProps {
+export interface TakeRepliesProps {
     /** The parent post whose Lens comments (replies) are rendered. */
     post: Post;
     /** Optional sport teams [home (index 0), away (index 1)] forwarded to each reply's PositionBadge. */
     teams?: [SportTeam?, SportTeam?];
     /**
-     * Position-pill override for each reply, mirroring `OrbCommentCell.badge`.
+     * Position-pill override for each reply, mirroring `PlainCommentCell.badge`.
      * Non-Polymarket surfaces (perps, token) pass their own badge renderer;
      * omitted, replies fall back to the default Polymarket `PositionBadge`.
      */
@@ -39,7 +40,7 @@ export interface OrbRepliesProps {
 const REPLIES_PAGE_INCREMENT = 10;
 
 /**
- * A single level of replies under an Orb comment (FW-7875 — matches the Figma
+ * A single level of replies under a Take or a legacy comment (FW-7875 — matches the Figma
  * hierarchy: one indented reply level only). Rendered as the comment cell's
  * footer, below the action bar and inside the cell border. Each reply hides its
  * comment action (Like / Tip / Share only) so no deeper nesting is possible.
@@ -48,18 +49,18 @@ const REPLIES_PAGE_INCREMENT = 10;
  * Clicks are stopped from bubbling so toggling/expanding doesn't trigger the
  * parent comment's navigate-on-click.
  */
-export const OrbReplies = memo(function OrbReplies({ post, teams, renderBadge, takeContext }: OrbRepliesProps) {
+export const TakeReplies = memo(function TakeReplies({ post, teams, renderBadge, takeContext }: TakeRepliesProps) {
     const [expanded, setExpanded] = useState(false);
     const [visibleCount, setVisibleCount] = useState(REPLIES_PAGE_INCREMENT);
 
     // Eagerly fetch the first page of replies. Lens's denormalized
-    // `stats.comments` undercounts Orb reply threads — a post can carry real
+    // `stats.comments` undercounts reply threads on these surfaces — a post can carry real
     // replies while `stats.comments === 0` (verified against postReferences),
     // so the stat can't gate the "N Replies" toggle. The reply graph
     // (getCommentsById) is the only reliable existence/count signal here. One
     // cached request per comment; expanding later reuses the same cache.
     const queryResult = useInfiniteQuery({
-        queryKey: ['posts', Source.Lens, 'orb-replies', post.postId],
+        queryKey: takeQueryKeys.repliesOf(post.postId),
         queryFn: async ({ pageParam }) => {
             const provider = resolveSocialMediaProvider(Source.Lens, resolveProviderOptions(Source.Lens, pageParam));
             return provider.getCommentsById(post.postId, createIndicator(undefined, pageParam));
@@ -71,7 +72,7 @@ export const OrbReplies = memo(function OrbReplies({ post, teams, renderBadge, t
     });
 
     const replies = queryResult.data ?? EMPTY_LIST;
-    // `stats.comments` is the claimed total but unreliable for Orb threads;
+    // `stats.comments` is the claimed total but unreliable for these threads;
     // `replies.length` is the verified floor (fetched first page). Take the max
     // so the toggle shows whenever replies exist and never under-displays a
     // count we've actually verified.
@@ -95,7 +96,7 @@ export const OrbReplies = memo(function OrbReplies({ post, teams, renderBadge, t
             </button>
 
             {visible.map((reply) => (
-                <OrbCommentCell
+                <PlainCommentCell
                     key={reply.postId}
                     post={reply}
                     teams={teams}

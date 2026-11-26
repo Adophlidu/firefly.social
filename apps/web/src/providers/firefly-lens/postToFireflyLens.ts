@@ -29,19 +29,19 @@ function resolveValidChannel(channel: Channel | null) {
 }
 
 /**
- * Publish Orb/FIFA comments as the Firefly Social Account — a standalone
+ * Publish Takes and Take replies as the Firefly Social Account — a standalone
  * counterpart to `postToLens.ts` sharing only the account-agnostic "fundamental
  * facilities" (metadata building, media upload). It never reads or writes
  * `useLensProfileStore`/`lensSessionHolder`; the session is fetched fresh from
  * `GET /v2/lens_account/account` every call (same simple request the Firefly
  * Lens store itself hydrates from), never a Privy-managed recovery.
  *
- * Only `compose` (root Orb comment) and `reply` (nested reply) are supported —
- * the two Orb/FIFA entry points (`openOrbCommentCompose`, `OrbCommentCell`'s
- * reply flow). Quoting/polling an Orb comment isn't a product surface.
+ * Only `compose` (a Take) and `reply` (a Take reply) are supported — the two
+ * entry points (`openTakeCompose`, the reply action of a Take or plain comment
+ * cell). Quoting or polling a Take isn't a product surface.
  */
 export async function postToFireflyLens({ type, compositePost, keepPostLinks, signal }: PostFunctionParams) {
-    const { chars, images, postId, parentPost, videos, channel, restriction, lpt1Tags, lpt1Attributes } = compositePost;
+    const { chars, images, postId, parentPost, videos, channel, restriction, takeTags, takeAttributes } = compositePost;
 
     const lensPostId = postId.Lens;
     const lensParentPost = parentPost.Lens;
@@ -95,8 +95,8 @@ export async function postToFireflyLens({ type, compositePost, keepPostLinks, si
                 {
                     title,
                     content: readChars({ chars: newChars, strategy: 'both', source: Source.Lens, keepPostLinks }),
-                    tags: lpt1Tags,
-                    attributes: lpt1Attributes,
+                    tags: takeTags,
+                    attributes: takeAttributes,
                 },
                 await createPayloadAttachments(images, video),
             );
@@ -124,8 +124,8 @@ export async function postToFireflyLens({ type, compositePost, keepPostLinks, si
                 {
                     title,
                     content: readChars({ chars: newChars, strategy: 'both', source: Source.Lens, keepPostLinks }),
-                    tags: lpt1Tags,
-                    attributes: lpt1Attributes,
+                    tags: takeTags,
+                    attributes: takeAttributes,
                 },
                 await createPayloadAttachments(images, video),
             );

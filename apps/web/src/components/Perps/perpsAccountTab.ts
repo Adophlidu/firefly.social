@@ -3,15 +3,18 @@ import { parseAsStringEnum } from 'nuqs';
 import { toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 
-const PERPS_ACCOUNT_TABS = ['positions', 'orders', 'history', 'comments', 'traders'] as const;
+/** The Takes tab; its `?accountTab=` value stays `comments` so old links keep opening it. */
+export const PERPS_TAKES_TAB = 'comments';
+
+const PERPS_ACCOUNT_TABS = ['positions', 'orders', 'history', PERPS_TAKES_TAB, 'traders'] as const;
 
 export type PerpsAccountTab = (typeof PERPS_ACCOUNT_TABS)[number];
 
-// With trading-page comments disabled the parser rejects the value, so a deep link
+// With Takes disabled the parser rejects the value, so a deep link
 // to ?accountTab=comments falls back to the default tab.
-const selectableTabs = FEATURE_FLAGS.comments
+const selectableTabs = FEATURE_FLAGS.takes
     ? [...PERPS_ACCOUNT_TABS]
-    : PERPS_ACCOUNT_TABS.filter((tab) => tab !== 'comments');
+    : PERPS_ACCOUNT_TABS.filter((tab) => tab !== PERPS_TAKES_TAB);
 
 export const perpsAccountTabParser = parseAsStringEnum<PerpsAccountTab>(selectableTabs)
     .withDefault('orders')

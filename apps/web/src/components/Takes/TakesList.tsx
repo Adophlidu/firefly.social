@@ -7,10 +7,10 @@ import { memo, type ReactNode, useMemo } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { LoadMoreFallback } from '#/components/LoadMoreFallback.js';
+import { TAKE_REPLY_COMPOSE_OPTIONS } from '#/components/Takes/takeActions.js';
 import { TakeCell } from '#/components/Takes/TakeCell.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import { readTakeContext } from '#/helpers/ltp1Takes.js';
-import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import { getLensTakes, type TakesQuery } from '#/providers/lens/getLensTakes.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
@@ -18,16 +18,6 @@ interface TakeItem {
     post: Post;
     context: Ltp1Context;
 }
-
-/**
- * Replies publish through the Firefly Lens account without LTP-1 tags, so they nest
- * under the Take. A feed has no market of its own, so no position snapshot rides along.
- */
-const REPLY_COMPOSE_OPTIONS: CommentComposeOptions = {
-    lpt1Tags: [],
-    lockThread: true,
-    useFireflyLensAccount: true,
-};
 
 function toTakeItems(posts: Post[]): TakeItem[] {
     return posts.flatMap((post) => {
@@ -44,15 +34,15 @@ function renderTakeItem(index: number, { post, context }: TakeItem, listKey: str
             context={context}
             listKey={listKey}
             index={index}
-            replyComposeOptions={REPLY_COMPOSE_OPTIONS}
+            replyComposeOptions={TAKE_REPLY_COMPOSE_OPTIONS}
         />
     );
 }
 
 export interface TakesListProps {
     /**
-     * Must start with `['posts', Source.Lens, 'orb-comments']`: publishing a Take
-     * invalidates that prefix (`refreshOrbCommentQueries`), so the list refreshes.
+     * A `takeQueryKeys` feed key: publishing a Take invalidates `takeQueryKeys.lists()`
+     * (`refreshTakeQueries`), so the list refreshes.
      */
     queryKey: QueryKey;
     query: TakesQuery;

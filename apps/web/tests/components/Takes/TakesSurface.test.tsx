@@ -16,19 +16,19 @@ vi.mock('@dimensiondev/ui/ClickableButton', () => ({
     ),
 }));
 vi.mock('#/components/ListInPage.js', () => ({ ListInPage: () => null }));
-vi.mock('#/components/Posts/OrbCommentCell.js', () => ({ OrbCommentCell: () => null }));
-vi.mock('#/components/Posts/OrbReplies.js', () => ({ OrbReplies: () => null }));
+vi.mock('#/components/Posts/PlainCommentCell.js', () => ({ PlainCommentCell: () => null }));
+vi.mock('#/components/Takes/TakeReplies.js', () => ({ TakeReplies: () => null }));
 vi.mock('#/components/Takes/TakeCell.js', () => ({ TakeCell: () => null }));
 vi.mock('#/components/Takes/hooks/useFilteredTakes.js', () => ({ useFilteredTakes: () => ({ data: [] }) }));
-vi.mock('#/providers/lens/getLensPostsByLpt1Tags.js', () => ({ getLensPostsByLpt1Tags: vi.fn() }));
+vi.mock('#/providers/lens/getLensTakesByTags.js', () => ({ getLensTakesByTags: vi.fn() }));
 vi.mock('#/controllers/openLoginModal.js', () => ({ openLoginModalWithGuard: mocks.openLoginModalWithGuard }));
 vi.mock('#/hooks/useIsLoginFirefly.js', () => ({ useIsLoginFirefly: () => mocks.isLogin }));
 
-const { OrbCommentsSection } = await import('#/components/Posts/OrbCommentsSection.js');
+const { TakesSurface } = await import('#/components/Takes/TakesSurface.js');
 
 function renderSection(openCompose: () => void) {
     render(
-        <OrbCommentsSection
+        <TakesSurface
             queryFilter={{ oneOf: ['ltp1'] }}
             queryScopeKey="scope"
             openCompose={openCompose}
@@ -44,7 +44,7 @@ afterEach(() => {
     mocks.openLoginModalWithGuard.mockReset();
 });
 
-describe('OrbCommentsSection "Share your take…"', () => {
+describe('TakesSurface "Share your take…"', () => {
     test('signed out: opens the login modal, not the composer', () => {
         mocks.isLogin = false;
         const openCompose = vi.fn();

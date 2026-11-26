@@ -19,19 +19,20 @@ import { canReplyToFireflyLensPost } from '#/providers/firefly-lens/canReplyToFi
 import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { useHasJoinedChannel } from '#/store/useJoinedChannelStore.js';
+import type { ComposeKind } from '#/types/compose.js';
 
 /**
  * Reply-compose overrides merged into the reply's `openComposeModal` call.
- * Structurally the Orb-comment subset of `ComposeModalOpenProps` (defined
+ * Structurally the Take subset of `ComposeModalOpenProps` (defined
  * inline here because hooks must not import from `#/modals` — layer rule).
- * Used by the Orb comment cell to carry the replier's own position onto a
- * reply; the carrier names say `lpt1` for historical reasons but are
- * protocol-generic (see `types/compose.ts`).
+ * Used by Takes surfaces to carry the replier's own position onto a Take
+ * reply (see `types/compose.ts`).
  */
 export interface CommentComposeOptions {
     useFireflyLensAccount?: boolean;
-    lpt1Tags?: string[];
-    lpt1Attributes?: MetadataAttribute[];
+    composeKind?: ComposeKind;
+    takeTags?: string[];
+    takeAttributes?: MetadataAttribute[];
     lockThread?: boolean;
 }
 
@@ -109,8 +110,8 @@ export function useCommentPost(post: Post, disabled = false, commentComposeOptio
                 source,
                 channel: post.channel,
                 isAnonymous: anonymousPostEnabled,
-                // Spread last so a caller (e.g. the Orb comment cell) can carry the
-                // replier's own LPT-1 position / lockThread onto the reply. Defaults
+                // Spread last so a caller (e.g. a Takes surface) can carry the
+                // replier's own position / lockThread onto the reply. Defaults
                 // to undefined for normal replies — the composer stays position-less.
                 ...commentComposeOptions,
             });

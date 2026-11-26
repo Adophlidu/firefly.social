@@ -49,7 +49,7 @@ export const CategoryTabs = memo<Props>(function CategoryTabs({ token, ...rest }
         ) : (
             <Trans>Holders</Trans>
         ),
-        [TokenCategory.Comments]: <Trans>Takes</Trans>,
+        [TokenCategory.Takes]: <Trans>Takes</Trans>,
     };
 
     const current = search.get('category');
@@ -58,7 +58,7 @@ export const CategoryTabs = memo<Props>(function CategoryTabs({ token, ...rest }
     return (
         <SourceTabs
             {...rest}
-            trailing={category === TokenCategory.Comments ? <TakesFilterButton surface="token" /> : null}
+            trailing={category === TokenCategory.Takes ? <TakesFilterButton surface="token" /> : null}
         >
             {categories.map((x) => (
                 <SourceTab

@@ -24,7 +24,7 @@ export async function getLensPostRestrictionChannel(
 ): Promise<Channel | undefined> {
     for (const { channel, enabled, useFireflyLensAccount } of channels) {
         if (!enabled) continue;
-        // Orb comments publish as the Firefly Social Account, which ensures its own membership.
+        // Takes and Take replies publish as the Firefly Social Account, which ensures its own membership.
         if (useFireflyLensAccount) continue;
         if (!channel || isSameChannel(channel, HOME_CLUB)) continue;
         if (resolveChannelMembershipStatus(channel) === 'joined') continue;

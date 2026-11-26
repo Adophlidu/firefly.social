@@ -35,7 +35,7 @@ interface PostHeaderProps {
     isComment?: boolean;
     showDate?: boolean;
     onClickProfileLink?: () => void;
-    /** Hide the @handle (used by the stripped-down Orb comment cell). */
+    /** Hide the @handle (used by the stripped-down Take and plain comment cells). */
     hideHeaderHandle?: boolean;
     /** Hide the more (…) menu. */
     hideMoreMenu?: boolean;

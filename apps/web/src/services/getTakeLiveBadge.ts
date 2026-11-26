@@ -16,6 +16,7 @@ import {
     type TakePolymarketPosition,
     type TakeTokenHolding,
 } from '#/helpers/ltp1TakeBadges.js';
+import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import { getPositionsV3 } from '#/providers/firefly/prediction/getPositionsV3.js';
 import { postHyperliquidInfo } from '#/services/postHyperliquidInfo.js';
 
@@ -35,7 +36,7 @@ const POSITIONS_LIMIT = 100;
  */
 function fetchAuthorWallets(lensAccount: string) {
     return queryClient.fetchQuery({
-        queryKey: ['take-author-wallets', lensAccount.toLowerCase()],
+        queryKey: takeQueryKeys.authorWallets(lensAccount.toLowerCase()),
         queryFn: () => getTakeAuthorWallets(lensAccount),
         staleTime: STALE_TIMES.MINUTE_30,
     });
@@ -43,7 +44,7 @@ function fetchAuthorWallets(lensAccount: string) {
 
 async function fetchPolymarketPositions(evm: string, eventId: string): Promise<TakeLiveBadgeResult> {
     const proxy = await queryClient.fetchQuery({
-        queryKey: ['polymarket-proxy-wallet', evm],
+        queryKey: takeQueryKeys.polymarketProxyWallet(evm),
         queryFn: () => getPolymarketProxyWallet(evm),
         staleTime: STALE_TIMES.MINUTE_30,
     });
@@ -66,7 +67,7 @@ async function fetchPerpsPosition(evm: string, coin: string): Promise<TakeLiveBa
     const dex = resolveHyperliquidDex(coin);
     // One clearinghouse read per author and dex, shared by every Take on that dex.
     const state = await queryClient.fetchQuery({
-        queryKey: ['hyperliquid-clearinghouse-state', evm, dex],
+        queryKey: takeQueryKeys.hyperliquidClearinghouseState(evm, dex),
         queryFn: () =>
             postHyperliquidInfo<{ assetPositions?: HyperliquidAssetPosition[] }>({
                 type: 'clearinghouseState',
@@ -84,7 +85,7 @@ async function fetchTokenHolding(
     target: Extract<TakeBadgeTarget, { family: 'token' }>,
 ): Promise<TakeLiveBadgeResult> {
     const assets = await queryClient.fetchQuery({
-        queryKey: ['wallet-token-assets', address, target.chainId],
+        queryKey: takeQueryKeys.walletTokenAssets(address, target.chainId),
         queryFn: () => getWalletTokenAssets(address, target.chainId),
         staleTime: STALE_TIMES.MINUTE_1,
     });

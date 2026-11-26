@@ -78,7 +78,7 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
         [openPerpsOrder, activity],
     );
 
-    const takeInput = useMemo(() => (FEATURE_FLAGS.comments ? toLtp1PerpTradeInput(activity) : null), [activity]);
+    const takeInput = useMemo(() => (FEATURE_FLAGS.takes ? toLtp1PerpTradeInput(activity) : null), [activity]);
     const buildTakePayload = useCallback(async () => {
         if (!takeInput) throw new Error('The perps trade has no LTP-1 context');
         return buildLtp1PerpTradePayload(takeInput);

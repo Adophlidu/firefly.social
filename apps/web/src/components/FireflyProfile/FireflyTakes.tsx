@@ -1,12 +1,13 @@
 'use client';
 
-import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { ScrollListKey } from '@dimensiondev/enums';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
 import { TakesList } from '#/components/Takes/TakesList.js';
 import { useFireflyProfile } from '#/contexts/FireflyProfileContext.js';
+import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import { useFireflyLensProfileStore } from '#/store/useProfileStore/useFireflyLensProfileStore.js';
 
 /** The Takes this Firefly account published through its Firefly Lens account. */
@@ -22,7 +23,7 @@ export const FireflyTakes = memo(function FireflyTakes() {
 
     return (
         <TakesList
-            queryKey={['posts', Source.Lens, 'orb-comments', 'takes', 'author', account]}
+            queryKey={takeQueryKeys.author(account)}
             query={query}
             listKey={`${ScrollListKey.Takes}:author:${account}`}
             emptyMessage={emptyMessage}

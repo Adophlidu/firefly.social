@@ -8,11 +8,11 @@ import { NullComponent } from '@tests/fixtures/components.js';
 
 import type { BetsActivity, PerpsActivity, SwapActivity } from '#/providers/types/Firefly.js';
 
-const { flags, session, openCommentCompose, openLoginModalWithGuard, enqueueErrorMessage, fetchQuery } = vi.hoisted(
+const { flags, session, openTakeCompose, openLoginModalWithGuard, enqueueErrorMessage, fetchQuery } = vi.hoisted(
     () => ({
-        flags: { comments: true },
+        flags: { takes: true },
         session: { isLogin: true },
-        openCommentCompose: vi.fn(),
+        openTakeCompose: vi.fn(),
         openLoginModalWithGuard: vi.fn(),
         enqueueErrorMessage: vi.fn(),
         fetchQuery: vi.fn(),
@@ -20,7 +20,7 @@ const { flags, session, openCommentCompose, openLoginModalWithGuard, enqueueErro
 );
 
 vi.mock('#/constants/featureFlags.js', () => ({ FEATURE_FLAGS: flags }));
-vi.mock('#/controllers/openOrbCommentCompose.js', () => ({ openCommentCompose }));
+vi.mock('#/controllers/openTakeCompose.js', () => ({ openTakeCompose }));
 vi.mock('#/controllers/openLoginModal.js', () => ({ openLoginModalWithGuard }));
 vi.mock('#/helpers/enqueueMessage.js', () => ({ enqueueErrorMessage }));
 vi.mock('#/hooks/useIsLoginFirefly.js', () => ({ useIsLoginFirefly: () => session.isLogin }));
@@ -130,7 +130,7 @@ const SWAP = {
 const queryTakeButton = () => screen.queryByRole('button', { name: 'Share your take' });
 
 beforeEach(() => {
-    flags.comments = true;
+    flags.takes = true;
     session.isLogin = true;
 });
 
@@ -154,7 +154,7 @@ describe('Take button visibility on the trade cells', () => {
         ['Perps', () => createElement(PerpsActions, { activity: PERPS })],
         ['Swap', () => createElement(SwapActions, { activity: SWAP })],
     ])('%s cell hides it while Takes are disabled', (_name, element) => {
-        flags.comments = false;
+        flags.takes = false;
         render(element());
         expect(queryTakeButton()).toBeNull();
     });
@@ -197,13 +197,13 @@ describe('Take button visibility on the trade cells', () => {
 });
 
 describe('TakeButton', () => {
-    const payload = { lpt1Tags: ['ltp1'], lpt1Attributes: [] };
+    const payload = { takeTags: ['ltp1'], takeAttributes: [] };
 
     test('opens the Take composer with the built payload', async () => {
         const buildPayload = vi.fn().mockResolvedValue(payload);
         render(createElement(TakeButton, { buildPayload }));
         fireEvent.click(queryTakeButton()!);
-        await waitFor(() => expect(openCommentCompose).toHaveBeenCalledWith(payload));
+        await waitFor(() => expect(openTakeCompose).toHaveBeenCalledWith(payload));
         expect(openLoginModalWithGuard).not.toHaveBeenCalled();
     });
 
@@ -214,7 +214,7 @@ describe('TakeButton', () => {
         fireEvent.click(queryTakeButton()!);
         await waitFor(() => expect(openLoginModalWithGuard).toHaveBeenCalled());
         expect(buildPayload).not.toHaveBeenCalled();
-        expect(openCommentCompose).not.toHaveBeenCalled();
+        expect(openTakeCompose).not.toHaveBeenCalled();
     });
 
     test('shows the error toast and keeps the composer closed when the payload fails', async () => {
@@ -222,7 +222,7 @@ describe('TakeButton', () => {
         render(createElement(TakeButton, { buildPayload }));
         fireEvent.click(queryTakeButton()!);
         await waitFor(() => expect(enqueueErrorMessage).toHaveBeenCalled());
-        expect(openCommentCompose).not.toHaveBeenCalled();
+        expect(openTakeCompose).not.toHaveBeenCalled();
     });
 
     test('a prediction Take resolves the event before composing; an unresolved event is an error', async () => {
@@ -234,7 +234,7 @@ describe('TakeButton', () => {
             // The source-language event, whatever the viewer's locale: its title is written on-chain.
             expect.objectContaining({ queryKey: ['Prediction', 'event', 'polymarket:canonical', 'israel-iraq'] }),
         );
-        expect(openCommentCompose).not.toHaveBeenCalled();
+        expect(openTakeCompose).not.toHaveBeenCalled();
 
         fetchQuery.mockResolvedValueOnce({
             id: '31552',
@@ -244,7 +244,7 @@ describe('TakeButton', () => {
             markets: [{ conditionId: '0xc0ffee', version: 'v1' }],
         });
         fireEvent.click(queryTakeButton()!);
-        await waitFor(() => expect(openCommentCompose).toHaveBeenCalledTimes(1));
-        expect(openCommentCompose.mock.lastCall?.[0].lpt1Tags).toContain('ltp1/type/polymarket-trade');
+        await waitFor(() => expect(openTakeCompose).toHaveBeenCalledTimes(1));
+        expect(openTakeCompose.mock.lastCall?.[0].takeTags).toContain('ltp1/type/polymarket-trade');
     });
 });

@@ -47,7 +47,7 @@ export interface SinglePostProps extends HTMLProps<HTMLDivElement> {
     bodyFooter?: ReactNode;
     /** Extra content rendered below the action bar, at the bottom of the cell. */
     footer?: ReactNode;
-    /** Orb-comment cell flags — forwarded to PostHeader / PostActions. */
+    /** Take / plain comment cell flags — forwarded to PostHeader / PostActions. */
     hideHeaderHandle?: boolean;
     hideMoreMenu?: boolean;
     hideNonFireflySourceIcon?: boolean;
@@ -55,7 +55,7 @@ export interface SinglePostProps extends HTMLProps<HTMLDivElement> {
     showAskChat?: boolean;
     actionsMask?: PostActionsMask;
     showLikeCount?: boolean;
-    /** Reply-compose overrides forwarded to the Comment action (e.g. Orb reply position). */
+    /** Reply-compose overrides forwarded to the Comment action (e.g. a Take reply's position). */
     commentComposeOptions?: CommentComposeOptions;
     /** Rendered in the header after the name (the Take cell's position badge). */
     headerBadge?: ReactNode;
@@ -63,7 +63,7 @@ export interface SinglePostProps extends HTMLProps<HTMLDivElement> {
     showHeaderDate?: boolean;
     /** Keep the body under the name column on the post detail page, like a timeline cell (the Take detail post). */
     indentDetailBody?: boolean;
-    /** A reply inside another cell (`OrbReplies`): 32px avatar, 40px text indent, no padding, rule or hover fill. */
+    /** A reply inside another cell (`TakeReplies`): 32px avatar, 40px text indent, no padding, rule or hover fill. */
     compact?: boolean;
 }
 export const SinglePost = memo<SinglePostProps>(function SinglePost({

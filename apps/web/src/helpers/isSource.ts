@@ -31,7 +31,7 @@ export function isFollowingSource(source: string): source is FollowingSource {
 
 /** The Home Takes tab exists only while the LTP-1 comments switch is on. */
 export function isHomeTakesSource(source: string): source is Source.Takes {
-    return FEATURE_FLAGS.comments && source === Source.Takes;
+    return FEATURE_FLAGS.takes && source === Source.Takes;
 }
 
 export function isSocialDiscoverSource(source: string): source is SocialDiscoverSource {

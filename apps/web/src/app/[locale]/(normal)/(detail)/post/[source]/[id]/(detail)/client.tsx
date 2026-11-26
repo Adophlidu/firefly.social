@@ -129,7 +129,7 @@ export function PageDetail({ id: postId, source, initialPost, clientOnly }: Prop
             .catch(() => {});
     }, [post?.source, postHasMedia, isUnavailableTweet, source, postId]);
 
-    const isTake = !!post && !!readTakeDetailContext(post, FEATURE_FLAGS.comments);
+    const isTake = !!post && !!readTakeDetailContext(post, FEATURE_FLAGS.takes);
     // A Take keeps its own presentation; the author's follow-ups stay in the comment list.
     const allPosts = post && !isTake ? resolvePostDetailAllPosts(post, threads) : EMPTY_LIST;
     const lastThread = last(allPosts)?.postId;

@@ -12,6 +12,7 @@ import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { TakesList } from '#/components/Takes/TakesList.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
+import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { getFollowingLensAccounts } from '#/providers/firefly/endpoint/getFollowingLensAccounts.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
@@ -36,7 +37,7 @@ const FollowingTakesContent = memo(function FollowingTakesContent({ scope }: { s
 
     return (
         <TakesList
-            queryKey={['posts', Source.Lens, 'orb-comments', 'takes', 'following', scope]}
+            queryKey={takeQueryKeys.following(scope)}
             query={query}
             listKey={`${ScrollListKey.Takes}:following:${scope}`}
             viewerScoped

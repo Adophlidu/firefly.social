@@ -2,9 +2,9 @@ import { MetadataAttributeType } from '@dimensiondev/enums';
 import { describe, expect, test } from 'vitest';
 
 import {
-    buildLtp1PerpsCommentPayload,
+    buildLtp1PerpsTakePayload,
     buildLtp1PerpsTags,
-    buildLtp1TokenCommentPayload,
+    buildLtp1TokenTakePayload,
     buildLtp1TokenTags,
     FIREFLY_POSITION_ATTRIBUTE_KEY,
     fireflyPositionAttribute,
@@ -727,9 +727,9 @@ describe('compose payloads', () => {
 
     test('perps payload: tag set + ltp1.context envelope + firefly.position snapshot', async () => {
         const entityTag = await ltp1PerpsEntityTag(0);
-        const payload = buildLtp1PerpsCommentPayload({ coin: 'BTC', assetIndex: 0, position: perps, entityTag });
-        expect(payload.lpt1Tags).toEqual(await buildLtp1PerpsTags(0, 'BTC'));
-        expect(payload.lpt1Attributes).toEqual([
+        const payload = buildLtp1PerpsTakePayload({ coin: 'BTC', assetIndex: 0, position: perps, entityTag });
+        expect(payload.takeTags).toEqual(await buildLtp1PerpsTags(0, 'BTC'));
+        expect(payload.takeAttributes).toEqual([
             {
                 key: LTP1_CONTEXT_ATTRIBUTE_KEY,
                 type: MetadataAttributeType.JSON,
@@ -738,42 +738,41 @@ describe('compose payloads', () => {
             fireflyPositionAttribute(perps),
         ]);
         // the envelope attribute re-parses into the exact spec layout
-        expect(JSON.parse(payload.lpt1Attributes![0].value)).toEqual(ltp1PerpsEnvelope({ coin: 'BTC', assetIndex: 0 }));
+        expect(JSON.parse(payload.takeAttributes![0].value)).toEqual(ltp1PerpsEnvelope({ coin: 'BTC', assetIndex: 0 }));
     });
 
     test('perps payload without a position carries the context attribute only', async () => {
-        const payload = buildLtp1PerpsCommentPayload({
+        const payload = buildLtp1PerpsTakePayload({
             coin: 'BTC',
             assetIndex: 0,
             position: null,
             entityTag: await ltp1PerpsEntityTag(0),
         });
-        expect(payload.lpt1Attributes).toHaveLength(1);
-        expect(payload.lpt1Attributes![0].key).toBe(LTP1_CONTEXT_ATTRIBUTE_KEY);
+        expect(payload.takeAttributes).toHaveLength(1);
+        expect(payload.takeAttributes![0].key).toBe(LTP1_CONTEXT_ATTRIBUTE_KEY);
     });
 
     test('token payload with a pre-computed digest stays sync-shaped and complete', async () => {
         const digestTag = await ltp1AssetDigestTag(pepeAsset.assetId);
-        const payload = await buildLtp1TokenCommentPayload({ asset: pepeAsset, position: token, digestTag });
-        expect(payload.lpt1Tags).toEqual(buildLtp1TokenTags(pepeAsset, digestTag));
-        expect(payload.lpt1Attributes).toHaveLength(2);
-        expect(payload.lpt1Attributes![0].key).toBe(LTP1_CONTEXT_ATTRIBUTE_KEY);
-        expect(payload.lpt1Attributes![1]).toEqual(fireflyPositionAttribute(token));
+        const payload = await buildLtp1TokenTakePayload({ asset: pepeAsset, position: token, digestTag });
+        expect(payload.takeTags).toEqual(buildLtp1TokenTags(pepeAsset, digestTag));
+        expect(payload.takeAttributes).toHaveLength(2);
+        expect(payload.takeAttributes![0].key).toBe(LTP1_CONTEXT_ATTRIBUTE_KEY);
+        expect(payload.takeAttributes![1]).toEqual(fireflyPositionAttribute(token));
     });
 
     test('token payload computes the same digest when it is not supplied', async () => {
         const digestTag = await ltp1AssetDigestTag(pepeAsset.assetId);
-        expect(await buildLtp1TokenCommentPayload({ asset: pepeAsset })).toEqual(
-            await buildLtp1TokenCommentPayload({ asset: pepeAsset, digestTag }),
+        expect(await buildLtp1TokenTakePayload({ asset: pepeAsset })).toEqual(
+            await buildLtp1TokenTakePayload({ asset: pepeAsset, digestTag }),
         );
     });
 
     test('every produced tag stays within the ≤20 count / ≤50-byte limits', async () => {
-        const tokenPayload = await buildLtp1TokenCommentPayload({ asset: pepeAsset });
+        const tokenPayload = await buildLtp1TokenTakePayload({ asset: pepeAsset });
         for (const tags of [
-            buildLtp1PerpsCommentPayload({ coin: 'HYPE', assetIndex: 3, entityTag: await ltp1PerpsEntityTag(3) })
-                .lpt1Tags,
-            tokenPayload.lpt1Tags,
+            buildLtp1PerpsTakePayload({ coin: 'HYPE', assetIndex: 3, entityTag: await ltp1PerpsEntityTag(3) }).takeTags,
+            tokenPayload.takeTags,
         ]) {
             expect(new Set(tags).size).toBe(tags.length);
             expect(tags.length).toBeLessThanOrEqual(20);

@@ -18,7 +18,7 @@ import {
     ltp1PerpsEntityTag,
     ltp1PerpsEntityTags,
     ltp1PerpsMarketId,
-    type OrbCommentMetadataPayload,
+    type TakeMetadataPayload,
 } from '#/helpers/ltp1.js';
 import type {
     Ltp1CreatorIdentities,
@@ -193,20 +193,18 @@ function polymarketMarketInfo(event: Ltp1PolymarketEventInput): Ltp1PolymarketMa
 }
 
 /** Polymarket event post: entity + type + category/platform tags, one `polymarket-market` context. */
-export async function buildLtp1PolymarketMarketPayload(
-    event: Ltp1PolymarketEventInput,
-): Promise<OrbCommentMetadataPayload> {
+export async function buildLtp1PolymarketMarketPayload(event: Ltp1PolymarketEventInput): Promise<TakeMetadataPayload> {
     const market = polymarketMarketInfo(event);
     const categories = event.categories ?? ['prediction-market'];
     return {
-        lpt1Tags: assembleLtp1Tags([
+        takeTags: assembleLtp1Tags([
             LTP1_ROOT_TAG,
             ...ltp1CategoryTags(categories),
             await ltp1PolymarketEventEntityTag(market.id),
             LTP1_PLATFORM_POLYMARKET_TAG,
             LTP1_TYPE_POLYMARKET_MARKET_TAG,
         ]),
-        lpt1Attributes: [
+        takeAttributes: [
             ltp1ContextAttribute({
                 version: '1.0',
                 contexts: [
@@ -239,7 +237,7 @@ export async function buildLtp1PolymarketTradePayload({
     event,
     trade,
     creatorIdentities,
-}: Ltp1PolymarketTradeInput): Promise<OrbCommentMetadataPayload> {
+}: Ltp1PolymarketTradeInput): Promise<TakeMetadataPayload> {
     const market = polymarketMarketInfo(event);
     const categories = event.categories ?? ['prediction-market'];
     const transactionHash = normalizeTxHash(trade.transactionHash, 'trade.transactionHash');
@@ -260,7 +258,7 @@ export async function buildLtp1PolymarketTradePayload({
 
     const id = `polymarket:trade:${transactionHash}`;
     return {
-        lpt1Tags: assembleLtp1Tags([
+        takeTags: assembleLtp1Tags([
             LTP1_ROOT_TAG,
             ...ltp1CategoryTags(categories),
             await ltp1PolymarketEventEntityTag(market.id),
@@ -274,7 +272,7 @@ export async function buildLtp1PolymarketTradePayload({
             ),
             LTP1_TYPE_POLYMARKET_TRADE_TAG,
         ]),
-        lpt1Attributes: [
+        takeAttributes: [
             ltp1ContextAttribute({
                 version: '1.0',
                 contexts: [
@@ -321,7 +319,7 @@ export async function buildLtp1PolymarketTradePayload({
  * 20-tag budget the position block goes first, then the whole legacy block. The
  * LTP-1 post alone is still a valid Take, so neither case stops the publish.
  */
-export async function buildPolymarketEventCommentPayload({
+export async function buildPolymarketEventTakePayload({
     eventSlug,
     event,
     position,
@@ -329,7 +327,7 @@ export async function buildPolymarketEventCommentPayload({
     eventSlug: string;
     event?: Ltp1PolymarketEventInput | null;
     position?: Lpt1PositionInput | null;
-}): Promise<OrbCommentMetadataPayload> {
+}): Promise<TakeMetadataPayload> {
     if (!event) return buildOrbComposePayload({ eventSlug, position });
 
     const ltp1 = await buildLtp1PolymarketMarketPayload(event);
@@ -338,11 +336,11 @@ export async function buildPolymarketEventCommentPayload({
     const legacyCandidates = position ? [position, null] : [null];
     for (const candidate of legacyCandidates) {
         const legacy = buildOrbComposePayload({ eventSlug, position: candidate });
-        const lpt1Tags = [...ltp1.lpt1Tags, ...legacy.lpt1Tags];
-        if (lpt1Tags.length > LTP1_MAX_TAGS) continue;
+        const takeTags = [...ltp1.takeTags, ...legacy.takeTags];
+        if (takeTags.length > LTP1_MAX_TAGS) continue;
         return {
-            lpt1Tags,
-            lpt1Attributes: [...(ltp1.lpt1Attributes ?? []), ...(legacy.lpt1Attributes ?? [])],
+            takeTags,
+            takeAttributes: [...(ltp1.takeAttributes ?? []), ...(legacy.takeAttributes ?? [])],
         };
     }
 
@@ -384,7 +382,7 @@ export interface Ltp1PerpTradeInput {
  * Perps execution post: trade digest + both perps entity tags (digest and raw
  * coin) + both network spellings, so it lands in the market's feed on web and Android.
  */
-export async function buildLtp1PerpTradePayload(input: Ltp1PerpTradeInput): Promise<OrbCommentMetadataPayload> {
+export async function buildLtp1PerpTradePayload(input: Ltp1PerpTradeInput): Promise<TakeMetadataPayload> {
     if (!Number.isSafeInteger(input.assetIndex) || input.assetIndex < 0)
         fail('assetIndex must be a non-negative integer');
     assertNonEmpty(input.coin, 'coin');
@@ -418,7 +416,7 @@ export async function buildLtp1PerpTradePayload(input: Ltp1PerpTradeInput): Prom
     const id = `hyperliquid:mainnet:trade:${txHash}`;
     const entityDigestTag = await ltp1PerpsEntityTag(input.assetIndex);
     return {
-        lpt1Tags: assembleLtp1Tags([
+        takeTags: assembleLtp1Tags([
             LTP1_ROOT_TAG,
             LTP1_CATEGORY_DERIVATIVES_TAG,
             LTP1_CATEGORY_PERPETUALS_TAG,
@@ -428,7 +426,7 @@ export async function buildLtp1PerpTradePayload(input: Ltp1PerpTradeInput): Prom
             await ltp1DigestTag('ltp1/trade/', 'trade', id),
             LTP1_TYPE_HYPERLIQUID_PERP_TRADE_TAG,
         ]),
-        lpt1Attributes: [
+        takeAttributes: [
             ltp1ContextAttribute({
                 version: '1.0',
                 contexts: [
@@ -556,7 +554,7 @@ async function swapAssetTags(role: 'fromAsset' | 'toAsset', asset: { assetId: st
  * Swap / bridge post: transaction digest, directional asset digests and the four
  * directional name/symbol labels, plus one network tag per chain the assets touch.
  */
-export async function buildLtp1TokenSwapPayload(input: Ltp1TokenSwapInput): Promise<OrbCommentMetadataPayload> {
+export async function buildLtp1TokenSwapPayload(input: Ltp1TokenSwapInput): Promise<TakeMetadataPayload> {
     if (!Number.isSafeInteger(input.chainId) || input.chainId <= 0) fail('chainId must be a positive integer');
     const network = `eip155:${input.chainId}`;
     const txHash = normalizeTxHash(input.txHash, 'txHash');
@@ -577,7 +575,7 @@ export async function buildLtp1TokenSwapPayload(input: Ltp1TokenSwapInput): Prom
     const id = `${network}/tx:${txHash}`;
     const categories = [`defi/${input.category}`];
     return {
-        lpt1Tags: assembleLtp1Tags([
+        takeTags: assembleLtp1Tags([
             LTP1_ROOT_TAG,
             ...ltp1CategoryTags(categories),
             ...new Set([network, from.network, to.network].map(ltp1NetworkTag)),
@@ -587,7 +585,7 @@ export async function buildLtp1TokenSwapPayload(input: Ltp1TokenSwapInput): Prom
             await ltp1DigestTag('ltp1/transaction/', 'transaction', id),
             LTP1_TYPE_TOKEN_SWAP_TAG,
         ]),
-        lpt1Attributes: [
+        takeAttributes: [
             ltp1ContextAttribute({
                 version: '1.0',
                 contexts: [

@@ -1,0 +1,46 @@
+{
+    "$schema": "https://json-schemas.lens.dev/posts/text-only/3.0.0.json",
+    "lens": {
+        "id": "id",
+        "attributes": [
+            {
+                "type": "String",
+                "key": "lpt1_conditionId",
+                "value": "0xcondition"
+            },
+            {
+                "type": "String",
+                "key": "lpt1_outcome",
+                "value": "Argentina"
+            },
+            {
+                "type": "Number",
+                "key": "lpt1_outcomeIndex",
+                "value": "0"
+            },
+            {
+                "type": "Number",
+                "key": "lpt1_shares",
+                "value": "2.8169"
+            },
+            {
+                "type": "Number",
+                "key": "lpt1_price",
+                "value": "0.3549"
+            }
+        ],
+        "locale": "en",
+        "tags": [
+            "lpt1",
+            "lpt1/app/firefly",
+            "lpt1/topic/polymarket",
+            "lpt1/topic/polymarket/position",
+            "lpt1/source/polymarket/position",
+            "lpt1/item/shares/2.8169",
+            "lpt1/item/price/35.49",
+            "lpt1/item/outcome/0"
+        ],
+        "mainContentFocus": "TEXT_ONLY",
+        "content": "My take"
+    }
+}

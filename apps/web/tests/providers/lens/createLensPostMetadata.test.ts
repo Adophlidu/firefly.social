@@ -14,7 +14,7 @@ describe('createLensPostMetadata', () => {
     });
 
     test('coerces an empty attributes array to undefined (FW-7852: [] failed .min(1))', () => {
-        // An Orb comment without a position seeds lpt1Attributes to EMPTY_LIST ([]).
+        // An Orb comment without a position seeds takeAttributes to EMPTY_LIST ([]).
         // The Lens schema rejects attributes: [] (min 1), so it must be omitted.
         const meta = createLensPostMetadata({
             title: 'Post by #foo',

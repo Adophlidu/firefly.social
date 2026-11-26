@@ -5,9 +5,9 @@ const { openComposeModal } = vi.hoisted(() => ({ openComposeModal: vi.fn() }));
 
 vi.mock('#/controllers/openComposeModal.js', () => ({ openComposeModal }));
 
-import { openOrbCommentCompose } from '#/controllers/openOrbCommentCompose.js';
+import { openPolymarketEventTakeCompose } from '#/controllers/openTakeCompose.js';
 import { buildOrbComposePayload, WORLD_CUP_TAG } from '#/helpers/lpt1.js';
-import { buildPolymarketEventCommentPayload } from '#/helpers/ltp1Producers.js';
+import { buildPolymarketEventTakePayload } from '#/helpers/ltp1Producers.js';
 import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 
 function lastProps(): ComposeModalOpenProps {
@@ -20,11 +20,11 @@ beforeEach(() => {
     openComposeModal.mockClear();
 });
 
-describe('openOrbCommentCompose', () => {
+describe('openPolymarketEventTakeCompose', () => {
     test('a non-FIFA event comment opens the composer on #Home (channel: null), not the worldcup group', async () => {
         const eventSlug = 'jensen-huang-rejoins-nvidia-byptptpt';
 
-        await openOrbCommentCompose({ eventSlug });
+        await openPolymarketEventTakeCompose({ eventSlug });
 
         expect(openComposeModal).toHaveBeenCalledOnce();
         expect(openComposeModal).toHaveBeenCalledWith({
@@ -32,22 +32,23 @@ describe('openOrbCommentCompose', () => {
             channel: null,
             lockThread: true,
             useFireflyLensAccount: true,
-            lpt1Tags: buildOrbComposePayload({ eventSlug }).lpt1Tags,
-            lpt1Attributes: undefined,
+            composeKind: 'take',
+            takeTags: buildOrbComposePayload({ eventSlug }).takeTags,
+            takeAttributes: undefined,
         });
-        expect(lastProps().lpt1Tags).not.toContain(WORLD_CUP_TAG);
+        expect(lastProps().takeTags).not.toContain(WORLD_CUP_TAG);
     });
 
     test('a FIFA event still emits the worldcup interop tag (tag-based discovery) while defaulting to #Home', async () => {
         const eventSlug = 'fifwc-arg-egy-2026-07-07';
 
-        await openOrbCommentCompose({ eventSlug });
+        await openPolymarketEventTakeCompose({ eventSlug });
 
         expect(openComposeModal).toHaveBeenCalledOnce();
         const props = lastProps();
         expect(props.channel).toBe(null);
-        expect(props.lpt1Tags).toEqual(buildOrbComposePayload({ eventSlug }).lpt1Tags);
-        expect(props.lpt1Tags).toContain(WORLD_CUP_TAG);
+        expect(props.takeTags).toEqual(buildOrbComposePayload({ eventSlug }).takeTags);
+        expect(props.takeTags).toContain(WORLD_CUP_TAG);
     });
 
     test('with the event identity it publishes the LTP-1 polymarket-market post plus the legacy tags', async () => {
@@ -61,12 +62,12 @@ describe('openOrbCommentCompose', () => {
             gameId: '',
         };
 
-        await openOrbCommentCompose({ eventSlug, event });
+        await openPolymarketEventTakeCompose({ eventSlug, event });
 
         const props = lastProps();
-        expect(props.lpt1Tags).toEqual((await buildPolymarketEventCommentPayload({ eventSlug, event })).lpt1Tags);
-        expect(props.lpt1Tags).toContain('ltp1/entity/gbqlsexqzmehmy3fjmjzvb6k5vorv6kr');
-        expect(props.lpt1Tags).toContain('lpt1/item/fifwc-arg-egy-2026-07-07');
-        expect(props.lpt1Attributes?.map((attribute) => attribute.key)).toEqual(['ltp1.context']);
+        expect(props.takeTags).toEqual((await buildPolymarketEventTakePayload({ eventSlug, event })).takeTags);
+        expect(props.takeTags).toContain('ltp1/entity/gbqlsexqzmehmy3fjmjzvb6k5vorv6kr');
+        expect(props.takeTags).toContain('lpt1/item/fifwc-arg-egy-2026-07-07');
+        expect(props.takeAttributes?.map((attribute) => attribute.key)).toEqual(['ltp1.context']);
     });
 });

@@ -1,0 +1,32 @@
+{
+    "$schema": "https://json-schemas.lens.dev/posts/text-only/3.0.0.json",
+    "lens": {
+        "id": "id",
+        "attributes": [
+            {
+                "type": "JSON",
+                "key": "ltp1.context",
+                "value": "{\"version\":\"1.0\",\"contexts\":[{\"type\":\"onchain-asset\",\"id\":\"eip155:1/erc20:0x6982508145454ce325ddbe47a25d4ec3d2311933\",\"categories\":[\"asset/fungible-token\"],\"network\":\"eip155:1\",\"data\":{\"asset\":{\"kind\":\"fungible-token\",\"standard\":\"erc20\",\"assetId\":\"eip155:1/erc20:0x6982508145454ce325ddbe47a25d4ec3d2311933\",\"name\":\"Pepe\",\"symbol\":\"PEPE\",\"decimals\":18}}}]}"
+            },
+            {
+                "type": "JSON",
+                "key": "firefly.position",
+                "value": "{\"schema\":1,\"kind\":\"token\",\"symbol\":\"PEPE\",\"amount\":12.5,\"usdValue\":0.05}"
+            }
+        ],
+        "locale": "en",
+        "tags": [
+            "ltp1",
+            "ltp1/asset/43bqgqxibz3j2pjzgd736nbrur6mtmxg",
+            "ltp1/category/asset",
+            "ltp1/category/asset/fungible-token",
+            "ltp1/name/pepe",
+            "ltp1/network/1",
+            "ltp1/ticker/pepe",
+            "ltp1/type/onchain-asset",
+            "ltp1/type/onchain-asset/token"
+        ],
+        "mainContentFocus": "TEXT_ONLY",
+        "content": "My take"
+    }
+}

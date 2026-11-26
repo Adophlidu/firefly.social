@@ -1,0 +1,67 @@
+{
+    "$schema": "https://json-schemas.lens.dev/posts/text-only/3.0.0.json",
+    "lens": {
+        "id": "id",
+        "attributes": [
+            {
+                "type": "JSON",
+                "key": "ltp1.context",
+                "value": "{\"version\":\"1.0\",\"contexts\":[{\"type\":\"polymarket-market\",\"id\":\"polymarket:event:12345\",\"platform\":\"polymarket\",\"categories\":[\"prediction-market\"],\"data\":{\"market\":{\"id\":\"12345\",\"slug\":\"fifwc-arg-egy-2026-07-07\",\"title\":\"Argentina vs. Egypt\",\"icon\":\"https://example.com/icon.png\",\"version\":\"v1\",\"gameId\":\"\"}}}]}"
+            },
+            {
+                "type": "String",
+                "key": "lpt1_conditionId",
+                "value": "0xcondition"
+            },
+            {
+                "type": "String",
+                "key": "lpt1_outcome",
+                "value": "Argentina"
+            },
+            {
+                "type": "Number",
+                "key": "lpt1_outcomeIndex",
+                "value": "0"
+            },
+            {
+                "type": "Number",
+                "key": "lpt1_shares",
+                "value": "2.8169"
+            },
+            {
+                "type": "Number",
+                "key": "lpt1_price",
+                "value": "0.3549"
+            },
+            {
+                "type": "String",
+                "key": "lpt1_marketId",
+                "value": "0xmarket"
+            }
+        ],
+        "locale": "en",
+        "tags": [
+            "ltp1",
+            "ltp1/category/prediction-market",
+            "ltp1/entity/6ubq6jqpis3h5dsyzuwoqrwpmc7dh5ej",
+            "ltp1/platform/polymarket",
+            "ltp1/type/polymarket-market",
+            "lpt1",
+            "lpt1/app/firefly",
+            "lpt1/topic/worldcup",
+            "lpt1/topic/polymarket",
+            "lpt1/topic/polymarket/event",
+            "lpt1/source/polymarket",
+            "lpt1/item/fifwc-arg-egy-2026-07-07",
+            "lpt1/topic/polymarket/position",
+            "lpt1/source/polymarket/position",
+            "lpt1/item/marketId/0xmarket",
+            "lpt1/item/shares/2.8169",
+            "lpt1/item/price/35.49",
+            "lpt1/item/outcome/0",
+            "worldcup"
+        ],
+        "mainContentFocus": "TEXT_ONLY",
+        "content": "My take"
+    }
+}

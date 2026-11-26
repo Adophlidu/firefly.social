@@ -3,14 +3,14 @@ import { createHash } from 'node:crypto';
 import { describe, expect, test } from 'vitest';
 
 import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
-import { LTP1_CONTEXT_ATTRIBUTE_KEY, type OrbCommentMetadataPayload } from '#/helpers/ltp1.js';
+import { LTP1_CONTEXT_ATTRIBUTE_KEY, type TakeMetadataPayload } from '#/helpers/ltp1.js';
 import { type Ltp1CreatorIdentities, readLtp1Context } from '#/helpers/ltp1Contexts.js';
 import {
     buildLtp1PerpTradePayload,
     buildLtp1PolymarketMarketPayload,
     buildLtp1PolymarketTradePayload,
     buildLtp1TokenSwapPayload,
-    buildPolymarketEventCommentPayload,
+    buildPolymarketEventTakePayload,
     isLtp1PolymarketEventId,
     type Ltp1PerpTradeInput,
     ltp1PolymarketEventEntityTag,
@@ -39,8 +39,8 @@ function specDigest(kind: string, id: string): string {
     return encoded;
 }
 
-function envelopeOf(payload: OrbCommentMetadataPayload): unknown {
-    const attribute = payload.lpt1Attributes?.find((item) => item.key === LTP1_CONTEXT_ATTRIBUTE_KEY);
+function envelopeOf(payload: TakeMetadataPayload): unknown {
+    const attribute = payload.takeAttributes?.find((item) => item.key === LTP1_CONTEXT_ATTRIBUTE_KEY);
     if (!attribute) throw new Error('missing ltp1.context');
     return JSON.parse(attribute.value);
 }
@@ -72,14 +72,14 @@ describe('Polymarket event entity (spec §5.2–§5.3)', () => {
 describe('polymarket-market (spec §8.9.1)', () => {
     test('tags and envelope equal the spec example', async () => {
         const payload = await buildLtp1PolymarketMarketPayload(EVENT_31552);
-        expect(payload.lpt1Tags).toEqual(LTP1_SPEC_EXAMPLES.s8_9_1.tags);
+        expect(payload.takeTags).toEqual(LTP1_SPEC_EXAMPLES.s8_9_1.tags);
         expect(envelopeOf(payload)).toEqual(LTP1_SPEC_EXAMPLES.s8_9_1.envelope);
     });
 
     test('categories default to prediction-market (what Android publishes)', async () => {
         const { categories: _, ...event } = EVENT_31552;
         const payload = await buildLtp1PolymarketMarketPayload(event);
-        expect(payload.lpt1Tags).toEqual([
+        expect(payload.takeTags).toEqual([
             'ltp1',
             'ltp1/category/prediction-market',
             'ltp1/entity/gbqlsexqzmehmy3fjmjzvb6k5vorv6kr',
@@ -121,7 +121,7 @@ describe('polymarket-trade (spec §8.9.2)', () => {
         const specTags = LTP1_SPEC_EXAMPLES.s8_9_2.tags.filter(
             (tag) => !tag.startsWith('ltp1/trade/') && !tag.startsWith('ltp1/transaction/'),
         );
-        expect(payload.lpt1Tags).toEqual(
+        expect(payload.takeTags).toEqual(
             [
                 ...specTags,
                 `ltp1/trade/${specDigest('trade', `polymarket:trade:${txHash}`)}`,
@@ -234,7 +234,7 @@ describe('hyperliquid-perp-trade (spec §4.6–§4.8, §8.9.8)', () => {
 
     test('§4.6 vector: the trade tag of txHash 0x11…11 is ltp1/trade/trda23f4ykqrylzn4rcvtxke2rimqtsq', async () => {
         const payload = await buildLtp1PerpTradePayload(input);
-        expect(payload.lpt1Tags.filter((tag) => tag.startsWith('ltp1/trade/'))).toEqual([
+        expect(payload.takeTags.filter((tag) => tag.startsWith('ltp1/trade/'))).toEqual([
             'ltp1/trade/trda23f4ykqrylzn4rcvtxke2rimqtsq',
         ]);
     });
@@ -251,7 +251,7 @@ describe('hyperliquid-perp-trade (spec §4.6–§4.8, §8.9.8)', () => {
             `ltp1/entity/${specDigest('entity', 'hyperliquid:mainnet:perp:0')}`,
             'ltp1/network/hyperliquid-mainnet',
         ].sort();
-        expect(payload.lpt1Tags).toEqual(expected);
+        expect(payload.takeTags).toEqual(expected);
     });
 
     test('fractional leverage is left out (Android decodes leverage as an Int)', async () => {
@@ -265,7 +265,7 @@ describe('hyperliquid-perp-trade (spec §4.6–§4.8, §8.9.8)', () => {
         const payload = await buildLtp1PerpTradePayload({ ...input, action: 'increased' });
         const envelope = envelopeOf(payload) as { contexts: Array<{ data: Record<string, unknown> }> };
         expect(envelope.contexts[0].data.action).toBe('increased');
-        expect(readLtp1Context(payload.lpt1Attributes)).toMatchObject({ action: 'increased' });
+        expect(readLtp1Context(payload.takeAttributes)).toMatchObject({ action: 'increased' });
         expect(envelopeOf(await buildLtp1PerpTradePayload(input))).toEqual(example.envelope);
     });
 
@@ -320,13 +320,13 @@ describe('token-swap (spec §4.3, §4.5, §8.9.4, §8.9.15–§8.9.18)', () => {
 
     test('§8.9.15 Uniswap v3 swap: tags and envelope', async () => {
         const payload = await buildLtp1TokenSwapPayload(inputFor(LTP1_SPEC_EXAMPLES.s8_9_15));
-        expect(payload.lpt1Tags).toEqual(LTP1_SPEC_EXAMPLES.s8_9_15.tags);
+        expect(payload.takeTags).toEqual(LTP1_SPEC_EXAMPLES.s8_9_15.tags);
         expect(envelopeOf(payload)).toEqual(LTP1_SPEC_EXAMPLES.s8_9_15.envelope);
     });
 
     test('§8.9.16 Across bridge: both chains get a network tag, same-symbol sides stay separate', async () => {
         const payload = await buildLtp1TokenSwapPayload(inputFor(LTP1_SPEC_EXAMPLES.s8_9_16));
-        expect(payload.lpt1Tags).toEqual(LTP1_SPEC_EXAMPLES.s8_9_16.tags);
+        expect(payload.takeTags).toEqual(LTP1_SPEC_EXAMPLES.s8_9_16.tags);
         expect(envelopeOf(payload)).toEqual(LTP1_SPEC_EXAMPLES.s8_9_16.envelope);
     });
 
@@ -336,7 +336,7 @@ describe('token-swap (spec §4.3, §4.5, §8.9.4, §8.9.15–§8.9.18)', () => {
             ...inputFor(example),
             creatorIdentities: example.envelope.contexts[0].creatorIdentities as Ltp1CreatorIdentities,
         });
-        expect(payload.lpt1Tags).toEqual(example.tags);
+        expect(payload.takeTags).toEqual(example.tags);
         expect(envelopeOf(payload)).toEqual(example.envelope);
     });
 
@@ -346,7 +346,7 @@ describe('token-swap (spec §4.3, §4.5, §8.9.4, §8.9.15–§8.9.18)', () => {
             ...inputFor(example),
             creatorIdentities: example.envelope.contexts[0].creatorIdentities,
         });
-        expect(payload.lpt1Tags).toEqual(example.tags);
+        expect(payload.takeTags).toEqual(example.tags);
         expect(envelopeOf(payload)).toEqual(example.envelope);
     });
 
@@ -366,7 +366,7 @@ describe('token-swap (spec §4.3, §4.5, §8.9.4, §8.9.15–§8.9.18)', () => {
             timestamp: context.data.timestamp,
             executionPlatform: { address: context.data.platform.address },
         });
-        expect(payload.lpt1Tags).toEqual(example.tags);
+        expect(payload.takeTags).toEqual(example.tags);
         expect(envelopeOf(payload)).toEqual({
             version: '1.0',
             contexts: [{ ...context, data: { ...context.data, txHash: context.id.split('/tx:')[1] } }],
@@ -376,7 +376,7 @@ describe('token-swap (spec §4.3, §4.5, §8.9.4, §8.9.15–§8.9.18)', () => {
     test('symbol tags drop `$`; a symbol that is only `$` throws', async () => {
         const base = inputFor(LTP1_SPEC_EXAMPLES.s8_9_15);
         const payload = await buildLtp1TokenSwapPayload({ ...base, toAsset: { ...base.toAsset, symbol: '$USDC' } });
-        expect(payload.lpt1Tags).toContain('ltp1/toAsset/symbol/usdc');
+        expect(payload.takeTags).toContain('ltp1/toAsset/symbol/usdc');
         await expect(
             buildLtp1TokenSwapPayload({ ...base, toAsset: { ...base.toAsset, symbol: '$$' } }),
         ).rejects.toThrow();
@@ -388,7 +388,7 @@ describe('token-swap (spec §4.3, §4.5, §8.9.4, §8.9.15–§8.9.18)', () => {
             ...base,
             fromAsset: { ...base.fromAsset, name: '中'.repeat(30) },
         });
-        const tag = payload.lpt1Tags.find((item) => item.startsWith('ltp1/fromAsset/name/'))!;
+        const tag = payload.takeTags.find((item) => item.startsWith('ltp1/fromAsset/name/'))!;
         expect(new TextEncoder().encode(tag).length).toBeLessThanOrEqual(50);
         expect(tag).toBe(`ltp1/fromAsset/name/${'中'.repeat(10)}`); // 20-byte prefix + 10 × 3 bytes
     });
@@ -426,12 +426,12 @@ describe('Polymarket event comment (LTP-1 + legacy lpt1)', () => {
     const fifaEvent: Ltp1PolymarketEventInput = { ...EVENT_31552, slug: fifaSlug, categories: undefined };
 
     test('LTP-1 tags first (sorted), then the legacy block in its own order, within 20 tags', async () => {
-        const payload = await buildPolymarketEventCommentPayload({ eventSlug: fifaSlug, event: fifaEvent, position });
+        const payload = await buildPolymarketEventTakePayload({ eventSlug: fifaSlug, event: fifaEvent, position });
         const ltp1 = await buildLtp1PolymarketMarketPayload(fifaEvent);
         const legacy = buildOrbComposePayload({ eventSlug: fifaSlug, position });
-        expect(payload.lpt1Tags).toEqual([...ltp1.lpt1Tags, ...legacy.lpt1Tags]);
-        expect(payload.lpt1Tags.length).toBeLessThanOrEqual(20);
-        expect(payload.lpt1Attributes).toEqual([...ltp1.lpt1Attributes!, ...legacy.lpt1Attributes!]);
+        expect(payload.takeTags).toEqual([...ltp1.takeTags, ...legacy.takeTags]);
+        expect(payload.takeTags.length).toBeLessThanOrEqual(20);
+        expect(payload.takeAttributes).toEqual([...ltp1.takeAttributes!, ...legacy.takeAttributes!]);
     });
 
     // The real event from `/v1/polymarket/event/detail` whose entry failed on staging: a 42-character slug
@@ -456,14 +456,14 @@ describe('Polymarket event comment (LTP-1 + legacy lpt1)', () => {
     test('a slug too long for a legacy item key publishes the LTP-1 Take alone', async () => {
         const ltp1 = await buildLtp1PolymarketMarketPayload(FED_EVENT);
         for (const position of [FED_POSITION, null]) {
-            const payload = await buildPolymarketEventCommentPayload({
+            const payload = await buildPolymarketEventTakePayload({
                 eventSlug: FED_EVENT.slug,
                 event: FED_EVENT,
                 position,
             });
             expect(payload).toEqual(ltp1);
-            expect(payload.lpt1Tags.every((tag) => !tag.startsWith('lpt1'))).toBe(true);
-            expect(readLtp1Context(payload.lpt1Attributes)).toMatchObject({
+            expect(payload.takeTags.every((tag) => !tag.startsWith('lpt1'))).toBe(true);
+            expect(readLtp1Context(payload.takeAttributes)).toMatchObject({
                 type: 'polymarket-market',
                 market: { id: '770450', slug: FED_EVENT.slug },
             });
@@ -477,24 +477,24 @@ describe('Polymarket event comment (LTP-1 + legacy lpt1)', () => {
             categories: ['prediction-market', 'sports/soccer/world-cup', 'politics/us', 'crypto'],
         };
         const ltp1 = await buildLtp1PolymarketMarketPayload(deep);
-        expect(ltp1.lpt1Tags).toHaveLength(11);
-        const payload = await buildPolymarketEventCommentPayload({ eventSlug: fifaSlug, event: deep, position });
-        expect(payload.lpt1Tags).toEqual([
-            ...ltp1.lpt1Tags,
-            ...buildOrbComposePayload({ eventSlug: fifaSlug }).lpt1Tags,
+        expect(ltp1.takeTags).toHaveLength(11);
+        const payload = await buildPolymarketEventTakePayload({ eventSlug: fifaSlug, event: deep, position });
+        expect(payload.takeTags).toEqual([
+            ...ltp1.takeTags,
+            ...buildOrbComposePayload({ eventSlug: fifaSlug }).takeTags,
         ]);
-        expect(payload.lpt1Attributes).toEqual(ltp1.lpt1Attributes);
+        expect(payload.takeAttributes).toEqual(ltp1.takeAttributes);
 
         const deeper = { ...deep, categories: [...deep.categories, 'economy/fed/rates', 'finance/macro/us'] };
         const ltp1Only = await buildLtp1PolymarketMarketPayload(deeper);
-        expect(ltp1Only.lpt1Tags.length + 8).toBeGreaterThan(20);
-        expect(await buildPolymarketEventCommentPayload({ eventSlug: fifaSlug, event: deeper, position })).toEqual(
+        expect(ltp1Only.takeTags.length + 8).toBeGreaterThan(20);
+        expect(await buildPolymarketEventTakePayload({ eventSlug: fifaSlug, event: deeper, position })).toEqual(
             ltp1Only,
         );
     });
 
     test('without an event identity only the legacy payload is produced', async () => {
-        expect(await buildPolymarketEventCommentPayload({ eventSlug: fifaSlug, event: null, position })).toEqual(
+        expect(await buildPolymarketEventTakePayload({ eventSlug: fifaSlug, event: null, position })).toEqual(
             buildOrbComposePayload({ eventSlug: fifaSlug, position }),
         );
     });

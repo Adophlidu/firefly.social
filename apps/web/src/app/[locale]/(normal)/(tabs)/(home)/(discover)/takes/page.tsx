@@ -7,6 +7,6 @@ import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 export const metadata = createSiteMetadata('/takes');
 
 export default function DiscoverTakesPage() {
-    if (!FEATURE_FLAGS.comments) notFound();
+    if (!FEATURE_FLAGS.takes) notFound();
     return <DiscoverTakes />;
 }

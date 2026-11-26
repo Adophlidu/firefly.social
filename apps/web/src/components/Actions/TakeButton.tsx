@@ -9,14 +9,14 @@ import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import { openCommentCompose } from '#/controllers/openOrbCommentCompose.js';
+import { openTakeCompose } from '#/controllers/openTakeCompose.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import type { OrbCommentMetadataPayload } from '#/helpers/ltp1.js';
+import type { TakeMetadataPayload } from '#/helpers/ltp1.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 
 interface TakeButtonProps {
     /** Builds the Take's LTP-1 tags + context; may fetch (e.g. the Polymarket event). Throws when it cannot. */
-    buildPayload: () => Promise<OrbCommentMetadataPayload>;
+    buildPayload: () => Promise<TakeMetadataPayload>;
 }
 
 /**
@@ -34,7 +34,7 @@ export const TakeButton = memo<TakeButtonProps>(function TakeButton({ buildPaylo
         }
 
         try {
-            openCommentCompose(await buildPayload());
+            openTakeCompose(await buildPayload());
         } catch (error) {
             enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });
         }

@@ -14,7 +14,18 @@ import type { PriceRecord } from '#/types/token.js';
  * parsed context into what the Take cell and its quoted cards render.
  */
 
-/** The Firefly app's Lens app address; Lens posts carry it as `post.app.address`. */
+/**
+ * The Firefly app's Lens app address; Lens posts carry it as `post.app.address`.
+ *
+ * Deliberately a constant, not `NEXT_PUBLIC_LENS_APP_ADDRESS`. That env value is
+ * the app web signs the user's own Lens account into (`loginLensProfile`,
+ * `createLensAccount`); it is optional with no default. Takes are published by
+ * the Firefly Lens account, whose session the backend issues
+ * (`fetchFireflyLensSession`), so the app on a Take is set by the backend, not by
+ * this deployment's env. Both name this app where the env value is set today; a
+ * deployment that changes or leaves out the env value must still recognise Takes.
+ * Lower-case: the check below lower-cases the post's address.
+ */
 export const FIREFLY_LENS_APP_ADDRESS = '0x2f205d5bbdb60c170adf81fb6c0f2f79331f3fae';
 
 export function isFireflyLensAppPost(post: Pick<Post, 'source' | 'sendFrom'>): boolean {
@@ -29,7 +40,7 @@ export function readTakeContext(post: Pick<Post, 'source' | 'sendFrom' | 'metada
 
 /**
  * The context the post detail page presents the post as a Take with. Behind the
- * Takes switch (`FEATURE_FLAGS.comments`): with it off, a Take reached by URL is
+ * Takes switch (`FEATURE_FLAGS.takes`): with it off, a Take reached by URL is
  * shown as the plain Lens post it is.
  */
 export function readTakeDetailContext(

@@ -22,6 +22,7 @@ import { dynamic } from '#/esm/dynamic.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import { toPerpsSparklineRecords } from '#/helpers/ltp1Takes.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
+import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import { postHyperliquidInfo } from '#/services/postHyperliquidInfo.js';
 
 // Same lazy recharts split as the token embed card.
@@ -48,7 +49,7 @@ export const TakePerpsMarketCard = memo(function TakePerpsMarketCard({ context }
         staleTime: STALE_TIMES.MINUTE_5,
     });
     const { data: records } = useQuery({
-        queryKey: ['take-perps-sparkline', coin],
+        queryKey: takeQueryKeys.perpsSparkline(coin),
         queryFn: async () => {
             const now = Date.now();
             const candles = await postHyperliquidInfo<Array<{ t: number; c: string }>>({

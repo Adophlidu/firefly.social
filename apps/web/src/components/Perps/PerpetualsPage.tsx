@@ -30,6 +30,7 @@ import { createPerpsOrderBookIntent } from '#/components/Perps/orderBookIntent.j
 import { PerpsAccountHeader } from '#/components/Perps/PerpsAccountHeader.js';
 import { PerpsAccountPanels } from '#/components/Perps/PerpsAccountPanels.js';
 import {
+    PERPS_TAKES_TAB,
     type PerpsAccountTab,
     perpsAccountTabParser,
     resolvePerpsMarketPath,
@@ -272,7 +273,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     useEffect(() => {
         if (!accountAddress) return;
         // Comments and Top Traders have no per-tab analytics; only the trading tabs report.
-        if (accountTab === 'comments' || accountTab === 'traders') return;
+        if (accountTab === PERPS_TAKES_TAB || accountTab === 'traders') return;
         const eventId =
             accountTab === 'positions'
                 ? EventId.PERPS_POSITIONS_LIST_OPEN_SUCCESS

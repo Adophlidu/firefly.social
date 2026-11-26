@@ -26,6 +26,7 @@ import { resolveClubGatedMessage } from '#/helpers/resolveClubGatedMessage.js';
 import { resolvePostTo } from '#/helpers/resolvePostTo.js';
 import { resolveRedPacketPlatformType } from '#/helpers/resolveRedPacketPlatformType.js';
 import { resolveSourceName, resolveSourcesName } from '#/helpers/resolveSourceName.js';
+import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import { logger } from '#/libs/Logger.js';
 import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';
 import { updateClaimStrategy } from '#/providers/firefly/red-packet/updateClaimStrategy.js';
@@ -52,15 +53,12 @@ async function refreshProfileFeed(source: SocialSource) {
 }
 
 /**
- * Invalidate the Orb (LPT-1) Lens comment queries so a freshly published Orb
- * comment appears in the event Comments tab and the World Cup feed without a
- * manual reload. Prefix-matched (no eventSlug) so the active list refetches.
+ * Invalidate every Takes list so a freshly published Take or Take reply appears
+ * on its Takes surface and the Home / profile feeds without a manual reload.
+ * Prefix-matched (no scope) so the active list refetches.
  */
-async function refreshOrbCommentQueries() {
-    await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['posts', Source.Lens, 'orb-comments'] }),
-        queryClient.invalidateQueries({ queryKey: ['posts', Source.Lens, 'orb-timeline'] }),
-    ]);
+async function refreshTakeQueries() {
+    await queryClient.invalidateQueries({ queryKey: takeQueryKeys.lists() });
 }
 
 async function updateRpClaimStrategy(compositePost: CompositePost) {
@@ -125,8 +123,8 @@ async function setQueryDataForComment(post: CompositePost, updatedPost: Composit
      */
     const mockPost = createDummyCommentPost(source, updatedPost);
     const queryKey = ['posts', source, 'comments', parentPost.postId];
-    // Orb nested replies use a distinct query key from the generic comments list.
-    const orbRepliesQueryKey = ['posts', Source.Lens, 'orb-replies', parentPost.postId];
+    // Replies on a Takes surface use a distinct query key from the generic comments list.
+    const takeRepliesQueryKey = takeQueryKeys.repliesOf(parentPost.postId);
 
     if (mockPost) {
         const prependMock = (data: { pages: Array<{ data: Post[] }> } | undefined) => {
@@ -138,7 +136,7 @@ async function setQueryDataForComment(post: CompositePost, updatedPost: Composit
         queryClient.setQueriesData<{ pages: Array<{ data: Post[] }> }>({ queryKey }, prependMock);
         if (source === Source.Lens) {
             queryClient.setQueriesData<{ pages: Array<{ data: Post[] }> }>(
-                { queryKey: orbRepliesQueryKey },
+                { queryKey: takeRepliesQueryKey },
                 prependMock,
             );
         }
@@ -146,7 +144,7 @@ async function setQueryDataForComment(post: CompositePost, updatedPost: Composit
     queryClient.invalidateQueries({ queryKey, refetchType: 'none' });
 
     if (source === Source.Lens) {
-        // Bump the parent's declared comment count in the Orb comment / reply lists so
+        // Bump the parent's declared comment count in the Takes / reply lists so
         // the collapsed "View N replies" toggle stays accurate, and refresh the reply
         // list so a freshly posted reply appears without a manual reload.
         const bumpParentCommentCount = (data: { pages: Array<{ data: Post[] }> } | undefined) => {
@@ -168,14 +166,14 @@ async function setQueryDataForComment(post: CompositePost, updatedPost: Composit
             });
         };
         queryClient.setQueriesData<{ pages: Array<{ data: Post[] }> }>(
-            { queryKey: ['posts', Source.Lens, 'orb-comments'] },
+            { queryKey: takeQueryKeys.lists() },
             bumpParentCommentCount,
         );
         queryClient.setQueriesData<{ pages: Array<{ data: Post[] }> }>(
-            { queryKey: ['posts', Source.Lens, 'orb-replies'] },
+            { queryKey: takeQueryKeys.replies() },
             bumpParentCommentCount,
         );
-        await queryClient.invalidateQueries({ queryKey: orbRepliesQueryKey });
+        await queryClient.invalidateQueries({ queryKey: takeRepliesQueryKey });
     }
 }
 
@@ -269,7 +267,7 @@ export async function crossPost(
 
                 const shouldFixType =
                     type === 'quote' && !!parentPost && (parentPost.source !== source || !canQuotePost(parentPost));
-                // Orb/FIFA comments explicitly select the Firefly Social
+                // Takes and Take replies explicitly select the Firefly Social
                 // Account via its own standalone provider — never the user's own connected
                 // Lens account — instead of the generic per-source dispatch.
                 const postFn =
@@ -434,11 +432,11 @@ export async function crossPost(
         logger.error(`[cross post]: failed to set query data: ${error}`);
     }
 
-    // refresh Orb (LPT-1) comment lists so the new comment shows without a manual reload
+    // refresh the Takes lists so the new Take or reply shows without a manual reload
     try {
-        if (updatedCompositePost.useFireflyLensAccount) await refreshOrbCommentQueries();
+        if (updatedCompositePost.useFireflyLensAccount) await refreshTakeQueries();
     } catch (error) {
-        logger.error(`[cross post]: failed to refresh Orb comment queries: ${error}`);
+        logger.error(`[cross post]: failed to refresh Take queries: ${error}`);
     }
 
     return updatedCompositePost;

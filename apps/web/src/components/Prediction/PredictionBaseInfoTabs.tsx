@@ -17,7 +17,7 @@ import {
 } from '#/providers/telemetry/capturePolymarketEvent.js';
 
 const tabs = [
-    { value: BetsEventInfoTab.Comments, label: <Trans>Takes</Trans> },
+    { value: BetsEventInfoTab.Takes, label: <Trans>Takes</Trans> },
     { value: BetsEventInfoTab.TopHolders, label: <Trans>Top Holders</Trans> },
     { value: BetsEventInfoTab.Trades, label: <Trans>Trades</Trans> },
     { value: BetsEventInfoTab.Info, label: <Trans>Info</Trans> },
@@ -51,8 +51,8 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
 }) {
     const { platform } = useContext(PredictionContext);
     // Comments tab is Polymarket-only (not Opinion), for every event with a slug.
-    const showComments = FEATURE_FLAGS.comments && platform === PredictionPlatform.Polymarket && !!eventSlug;
-    const [tab, setTab] = useBetsEventInfoTab(showResolution, showComments);
+    const showTakes = FEATURE_FLAGS.takes && platform === PredictionPlatform.Polymarket && !!eventSlug;
+    const [tab, setTab] = useBetsEventInfoTab(showResolution, showTakes);
 
     const handleTabChange = (newTab: BetsEventInfoTab) => {
         setTab(newTab);
@@ -72,9 +72,7 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
         <UnderlineTabs
             sticky={false}
             size="md"
-            trailing={
-                showComments && tab === BetsEventInfoTab.Comments ? <TakesFilterButton surface="prediction" /> : null
-            }
+            trailing={showTakes && tab === BetsEventInfoTab.Takes ? <TakesFilterButton surface="prediction" /> : null}
             className={cn(
                 'sticky z-30 mt-4 px-4',
                 IS_APPLE && IS_SAFARI
@@ -85,7 +83,7 @@ export const PredictionBaseInfoTabs = memo<PredictionBaseInfoTabsProps>(function
             {tabs
                 .filter((tab) => {
                     if (!showResolution && tab.value === BetsEventInfoTab.Resolution) return false;
-                    if (!showComments && tab.value === BetsEventInfoTab.Comments) return false;
+                    if (!showTakes && tab.value === BetsEventInfoTab.Takes) return false;
                     return true;
                 })
                 .map((item) => (

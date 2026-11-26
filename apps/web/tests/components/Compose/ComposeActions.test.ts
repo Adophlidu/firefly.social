@@ -13,6 +13,7 @@ const { composeState } = vi.hoisted(() => ({
         // Filled in by beforeEach; enum members are not available this early.
         availableSources: [] as string[],
         useFireflyLensAccount: false,
+        composeKind: undefined as 'take' | 'take-reply' | undefined,
     },
 }));
 
@@ -59,6 +60,7 @@ vi.mock('#/hooks/useCompositePost.js', () => ({
         isAnonymous: false,
         restriction: 'Everyone',
         useFireflyLensAccount: composeState.useFireflyLensAccount,
+        composeKind: composeState.composeKind,
     }),
 }));
 vi.mock('#/store/useComposeStore.js', () => ({
@@ -80,6 +82,7 @@ describe('ComposeActions channel chip', () => {
         composeState.type = 'compose';
         composeState.availableSources = [Source.Lens];
         composeState.useFireflyLensAccount = false;
+        composeState.composeKind = undefined;
     });
 
     test('an ordinary Lens compose shows the Lens channel chip', () => {
@@ -90,10 +93,18 @@ describe('ComposeActions channel chip', () => {
 
     test('a Take compose hides the Lens channel chip but keeps Share to and the reply scope', () => {
         composeState.useFireflyLensAccount = true;
+        composeState.composeKind = 'take';
         render(createElement(ComposeActions));
 
         expect(screen.queryByTestId(`channel-action-${Source.Lens}`)).toBeNull();
         expect(screen.queryByTestId('platform-action')).not.toBeNull();
         expect(screen.queryByTestId('restriction-action')).not.toBeNull();
+    });
+
+    test('a compose through the Firefly Lens account that is not a Take keeps the Lens channel chip', () => {
+        composeState.useFireflyLensAccount = true;
+        render(createElement(ComposeActions));
+
+        expect(screen.queryByTestId(`channel-action-${Source.Lens}`)).not.toBeNull();
     });
 });

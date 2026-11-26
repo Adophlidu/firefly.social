@@ -26,7 +26,7 @@ export function ComposeRouteRoot() {
     const { onClose } = useComposeModalContext();
     const { removeTempDrafts } = useComposeDraftState();
     const [, saveDraftInCompose] = useSaveDraftInCompose(DraftPostType.LocalTemp);
-    // Orb comments (lockThread) are ephemeral — hide the drafts button (FW-7894).
+    // Takes and Take replies (lockThread) are ephemeral — hide the drafts button (FW-7894).
     // Plain selector (not `.use.lockThread`): `lockThread` is absent from the
     // store's initial state, so createSelectors never registers it under `.use`.
     const lockThread = useComposeStateStore((state) => state.lockThread);

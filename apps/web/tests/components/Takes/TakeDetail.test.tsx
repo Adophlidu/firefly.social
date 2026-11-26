@@ -9,7 +9,7 @@ import { AnchorLink } from '@tests/fixtures/components.js';
 import { LTP1_SPEC_EXAMPLES } from '@tests/fixtures/ltp1SpecExamples.js';
 
 const mocks = vi.hoisted(() => ({
-    flags: { comments: true },
+    flags: { takes: true },
     singlePostProps: [] as Array<Record<string, unknown>>,
     fireflyLogin: false,
     lensProfile: null as null | { profileId: string; pfp: string },
@@ -28,7 +28,7 @@ vi.mock('#/components/Posts/SinglePost.js', () => ({
         );
     },
 }));
-vi.mock('#/components/Posts/OrbPostBodyFooter.js', () => ({ OrbPostBodyFooter: () => <i>orb-footer</i> }));
+vi.mock('#/components/Posts/LegacyCommentBodyFooter.js', () => ({ LegacyCommentBodyFooter: () => <i>orb-footer</i> }));
 vi.mock('#/components/Takes/TakeAuthorBadge.js', () => ({ TakeAuthorBadge: () => <i>take-badge</i> }));
 // jsdom has no matchMedia; the quoted card's indent follows the phone breakpoint.
 vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({ useIsMedium: () => false }));
@@ -102,7 +102,7 @@ function lensPost(envelope: unknown | null, app = FIREFLY_APP): Post {
 const take = lensPost(LTP1_SPEC_EXAMPLES.s8_9_8.envelope);
 
 beforeEach(() => {
-    mocks.flags.comments = true;
+    mocks.flags.takes = true;
     mocks.singlePostProps.length = 0;
     mocks.fireflyLogin = false;
     mocks.lensProfile = null;
@@ -127,7 +127,7 @@ describe('PostDetailPost', () => {
     });
 
     test('with the Takes switch off, a Take falls back to the normal Lens post', () => {
-        mocks.flags.comments = false;
+        mocks.flags.takes = false;
         render(<PostDetailPost post={take} />);
         expect(screen.queryByText('take-badge')).toBeNull();
         expect(screen.getByText('orb-footer')).toBeTruthy();

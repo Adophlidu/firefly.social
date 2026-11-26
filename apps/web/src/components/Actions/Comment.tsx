@@ -18,7 +18,7 @@ interface CommentProps {
     post: Post;
     disabled?: boolean;
     hiddenCount?: boolean;
-    /** Reply-compose overrides (e.g. LPT-1 position for an Orb comment reply). */
+    /** Reply-compose overrides (e.g. the replier's position on a Take reply). */
     commentComposeOptions?: CommentComposeOptions;
 }
 

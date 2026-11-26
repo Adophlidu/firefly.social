@@ -6,13 +6,14 @@ import type { PostActionsMask } from '#/components/Actions/PostActions.js';
 import { PositionBadge } from '#/components/Posts/PositionBadge.js';
 import { SinglePost } from '#/components/Posts/SinglePost.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
 import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { SportTeam } from '#/types/prediction.js';
 
-export interface OrbCommentCellProps {
+export interface PlainCommentCellProps {
     disableAnimate?: boolean;
     post: Post;
     /** Optional sport teams [home (index 0), away (index 1)] for the position badge. */
@@ -30,7 +31,7 @@ export interface OrbCommentCellProps {
     /**
      * Event slug for the reply compose path. When this cell exposes a reply action
      * (`!hideCommentAction`) and an `eventSlug` is given, the reply carries the
-     * replier's own LPT-1 position (same as a root Orb comment) so its position
+     * replier's own LPT-1 position (same as a legacy root comment) so its position
      * pill renders. Omit on feed cells / replies (`hideCommentAction`) — those keep
      * the default position-less reply composer.
      */
@@ -59,18 +60,20 @@ export interface OrbCommentCellProps {
 }
 
 /**
- * A stripped-down Lens post cell for Orb (LPT-1) comments: no @handle, no more
+ * A stripped-down Lens post cell for the plain comments on a Takes surface —
+ * legacy comments (`lpt1` posts, or another app's tagged posts) and every reply,
+ * Take replies included — and the legacy World Cup timeline: no @handle, no more
  * menu, no non-Firefly source icon, only Comment / Like (with count) / Tips /
  * Share actions, plus an optional PositionBadge.
  *
  * The badge renders inside the post body, just above the action bar. It
  * resolves its market title + outcome label from the PredictionContext event
- * (event-detail Comments tab). In an Orb timeline the parent
- * (`OrbTimelineCell`) resolves them from its own event and supplies its own
+ * (event-detail Takes tab). In the legacy timeline the parent
+ * (`LegacyCommentTimelineCell`) resolves them from its own event and supplies its own
  * `bodyFooter` (badge + match card), which takes precedence so the badge isn't
  * duplicated.
  */
-export const OrbCommentCell = memo(function OrbCommentCell({
+export const PlainCommentCell = memo(function PlainCommentCell({
     disableAnimate,
     post,
     teams,
@@ -85,7 +88,7 @@ export const OrbCommentCell = memo(function OrbCommentCell({
     headerBadge,
     replyComposeOptions,
     compact = false,
-}: OrbCommentCellProps) {
+}: PlainCommentCellProps) {
     const { event } = useContext(PredictionContext);
     const { marketTitle, outcomeLabel } = useMemo(
         () => resolvePositionDisplayContext(post, event?.markets),
@@ -100,20 +103,19 @@ export const OrbCommentCell = memo(function OrbCommentCell({
         statistics: true,
     };
 
-    // Only the top-level Orb comment cell (reply action visible) on the event
+    // Only the top-level comment cell (reply action visible) on the event
     // detail page threads the replier's LPT-1 position onto its replies. Reply
     // cells (`hideCommentAction`) and feed cells (no `eventSlug`) stay default.
     // `scope: 'reply'` emits the position block only (no event/worldcup
-    // discovery tags) so the reply nests under its parent via OrbReplies instead
+    // discovery tags) so the reply nests under its parent via TakeReplies instead
     // of surfacing as a standalone root post in the event/World Cup feeds.
     // Non-Polymarket surfaces (perps, token) pass their own `replyComposeOptions`.
     const defaultCommentComposeOptions = useMemo(
         () =>
             !hideCommentAction && eventSlug
                 ? {
+                      ...buildTakeReplyOptions(),
                       ...buildOrbComposePayload({ eventSlug, position, scope: 'reply' }),
-                      lockThread: true,
-                      useFireflyLensAccount: true,
                   }
                 : undefined,
         [hideCommentAction, eventSlug, position],
@@ -124,7 +126,7 @@ export const OrbCommentCell = memo(function OrbCommentCell({
         <SinglePost
             disableAnimate={disableAnimate}
             post={post}
-            // Replies are Lens Comments whose `commentOn` is the top-level Orb comment.
+            // Replies are Lens Comments whose `commentOn` is the top-level comment.
             // Render them as comments so SinglePost skips FeedActionType — otherwise
             // PostParent re-renders the parent as a thread above each reply (FW-7875).
             isComment={hideCommentAction}

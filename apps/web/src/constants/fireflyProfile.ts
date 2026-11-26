@@ -15,7 +15,7 @@ export const FIREFLY_PROFILE_TABS: readonly FireflyProfileTab[] = [
     FireflyProfileTab.Portfolio,
     FireflyProfileTab.Assets,
     FireflyProfileTab.Trades,
-    ...(FEATURE_FLAGS.comments ? [FireflyProfileTab.Takes] : []),
+    ...(FEATURE_FLAGS.takes ? [FireflyProfileTab.Takes] : []),
 ];
 
 export function isFireflyProfileTab(value: string): value is FireflyProfileTab {

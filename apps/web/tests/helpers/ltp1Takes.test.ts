@@ -5,6 +5,7 @@ import { describe, expect, test } from 'vitest';
 import { LTP1_CONTEXT_ATTRIBUTE_KEY, ltp1TokenEnvelope } from '#/helpers/ltp1.js';
 import { type Ltp1Context, readLtp1Context } from '#/helpers/ltp1Contexts.js';
 import {
+    FIREFLY_LENS_APP_ADDRESS,
     formatLtp1PlatformName,
     isFireflyLensAppPost,
     isTakeAboutTarget,
@@ -68,6 +69,19 @@ describe('readTakeContext', () => {
         expect(readTakeContext(post(LTP1_SPEC_EXAMPLES.s8_9_1.envelope, FIREFLY_APP, Source.Farcaster))).toBeNull();
         expect(readTakeContext(post({ version: '1.0', contexts: [{ type: 'unknown' }] }))).toBeNull();
         expect(isFireflyLensAppPost({ source: Source.Lens, sendFrom: undefined })).toBe(false);
+    });
+});
+
+describe('FIREFLY_LENS_APP_ADDRESS', () => {
+    // A constant, not NEXT_PUBLIC_LENS_APP_ADDRESS: the backend's Firefly Lens account sets the app on a Take.
+    test('is the lower-cased Firefly app address the Take check compares against', () => {
+        expect(FIREFLY_LENS_APP_ADDRESS).toBe(FIREFLY_APP.toLowerCase());
+        expect(
+            isFireflyLensAppPost({
+                source: Source.Lens,
+                sendFrom: { displayName: 'Firefly', name: 'Firefly', id: FIREFLY_APP },
+            }),
+        ).toBe(true);
     });
 });
 

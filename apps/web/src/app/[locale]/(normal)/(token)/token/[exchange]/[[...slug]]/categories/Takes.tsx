@@ -5,19 +5,16 @@ import { t } from '@lingui/core/macro';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { memo, Suspense, useCallback, useMemo } from 'react';
 
-import { OrbCommentsSection } from '#/components/Posts/OrbCommentsSection.js';
 import { TokenPositionBadge } from '#/components/Posts/TokenPositionBadge.js';
-import { openCommentCompose } from '#/controllers/openOrbCommentCompose.js';
+import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
+import { TakesSurface } from '#/components/Takes/TakesSurface.js';
+import { openTakeCompose } from '#/controllers/openTakeCompose.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import {
-    buildLtp1TokenCommentPayload,
-    fireflyPositionAttribute,
-    ltp1AssetDigestTag,
-    type Ltp1TokenPageAssets,
-} from '#/helpers/ltp1.js';
+import { buildLtp1TokenTakePayload, ltp1AssetDigestTag, type Ltp1TokenPageAssets } from '#/helpers/ltp1.js';
 import type { Ltp1Context } from '#/helpers/ltp1Contexts.js';
 import { ltp1TokenDigestTags, ltp1TokenQueryFilter, ltp1TokenSymbolQueryFilter } from '#/helpers/ltp1Queries.js';
 import { isTakeAboutTokenAssets } from '#/helpers/ltp1Takes.js';
+import { takeQueryKeys } from '#/helpers/takeQueryKeys.js';
 import { useLtp1TokenPageAssets } from '#/hooks/useTokenPageCategories.js';
 import { useTokenReplyPosition } from '#/hooks/useTokenReplyPosition.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
@@ -28,7 +25,7 @@ interface Props {
 }
 
 /**
- * The token page Comments tab: the asset-scoped Orb (LTP-1) feed — asset posts
+ * The token page Takes surface: the asset-scoped Take (LTP-1) feed — asset posts
  * plus swaps on either side of the token — plus the token holding pill on comments whose
  * author holds the token. The FF wallet's balance is snapshotted at comment
  * time (see `useTokenReplyPosition`); the tab itself only renders when the
@@ -36,17 +33,17 @@ interface Props {
  * Without a selected chain a multi-chain coin lists the Takes about it on every
  * chain, through its symbol labels plus an asset id check.
  */
-export const Comments = memo<Props>(function Comments({ token }) {
+export const Takes = memo<Props>(function Takes({ token }) {
     const pageAssets = useLtp1TokenPageAssets(token);
     if (!pageAssets) return null; // the tab list gated on this; a param flip can unresolve it
     return (
         <Suspense fallback={<Loading />}>
-            <CommentsSection token={token} pageAssets={pageAssets} />
+            <TakesSection token={token} pageAssets={pageAssets} />
         </Suspense>
     );
 });
 
-const CommentsSection = memo(function CommentsSection({
+const TakesSection = memo(function TakesSection({
     token,
     pageAssets,
 }: {
@@ -59,7 +56,7 @@ const CommentsSection = memo(function CommentsSection({
     // SHA-256 via Web Crypto; the digest is deterministic per assetId, so cache
     // it forever instead of re-hashing on every visit.
     const { data: digestTag } = useSuspenseQuery({
-        queryKey: ['ltp1-asset-digest', asset.assetId],
+        queryKey: takeQueryKeys.assetDigest(asset.assetId),
         queryFn: () => ltp1AssetDigestTag(asset.assetId),
         staleTime: Number.POSITIVE_INFINITY,
         gcTime: Number.POSITIVE_INFINITY,
@@ -67,15 +64,7 @@ const CommentsSection = memo(function CommentsSection({
 
     // Replies carry the replier's position snapshot only — no LTP-1 tags — so a
     // reply never matches the asset's tag query and always nests under its parent.
-    const replyComposeOptions = useMemo(
-        () => ({
-            lpt1Tags: [],
-            lpt1Attributes: position ? [fireflyPositionAttribute(position)] : undefined,
-            lockThread: true,
-            useFireflyLensAccount: true,
-        }),
-        [position],
-    );
+    const replyComposeOptions = useMemo(() => buildTakeReplyOptions(position), [position]);
 
     const assetIds = useMemo(() => assets.map((item) => item.assetId), [assets]);
     const isMultiAsset = assetIds.length > 1;
@@ -92,7 +81,7 @@ const CommentsSection = memo(function CommentsSection({
 
     return (
         <Suspense fallback={<Loading />}>
-            <OrbCommentsSection
+            <TakesSurface
                 queryFilter={
                     isMultiAsset && token.symbol
                         ? ltp1TokenSymbolQueryFilter(token.symbol, digestTag)
@@ -103,8 +92,8 @@ const CommentsSection = memo(function CommentsSection({
                     // The digest comes from the cached query, so this promise
                     // resolves immediately — kept async for the builder's shape.
                     // The builder throws on tag sets the protocol would reject.
-                    buildLtp1TokenCommentPayload({ asset, position, digestTag })
-                        .then((payload) => openCommentCompose({ ...payload, channel: null }))
+                    buildLtp1TokenTakePayload({ asset, position, digestTag })
+                        .then((payload) => openTakeCompose({ ...payload, channel: null }))
                         .catch((error) => enqueueErrorMessage(t`Something went wrong. Please try again.`, { error }));
                 }}
                 renderBadge={(post) => <TokenPositionBadge post={post} />}

@@ -279,15 +279,15 @@ describe('buildOrbComposePayload (root comment + reply composition)', () => {
     test('with a position emits the position-topic tag + iOS data tags + lpt1_* attributes', () => {
         const payload = buildOrbComposePayload({ eventSlug: 'fifwc-arg-egy-2026-07-07', position });
         // signal topic emits ...
-        expect(payload.lpt1Tags).toContain(LPT1_TOPIC_POLYMARKET_POSITION);
+        expect(payload.takeTags).toContain(LPT1_TOPIC_POLYMARKET_POSITION);
         // ... and so do the iOS-style data-bearing position tags (parity with a root
         // Orb comment — these are what iOS/Orb read to render the position pill).
-        expect(payload.lpt1Tags).toContain(LPT1_SOURCE_POLYMARKET_POSITION);
-        expect(payload.lpt1Tags).toContain('lpt1/item/shares/2.8169');
-        expect(payload.lpt1Tags).toContain('lpt1/item/price/35.49');
-        expect(payload.lpt1Tags).toContain('lpt1/item/outcome/0');
+        expect(payload.takeTags).toContain(LPT1_SOURCE_POLYMARKET_POSITION);
+        expect(payload.takeTags).toContain('lpt1/item/shares/2.8169');
+        expect(payload.takeTags).toContain('lpt1/item/price/35.49');
+        expect(payload.takeTags).toContain('lpt1/item/outcome/0');
         // attributes carry the namespaced lpt1_* keys (web's PositionBadge reads these first).
-        const keys = payload.lpt1Attributes?.map((a) => a.key) ?? [];
+        const keys = payload.takeAttributes?.map((a) => a.key) ?? [];
         expect(keys).toEqual(
             expect.arrayContaining([
                 'lpt1_conditionId',
@@ -300,34 +300,34 @@ describe('buildOrbComposePayload (root comment + reply composition)', () => {
         );
     });
 
-    test('without a position emits the event tags but lpt1Attributes === undefined', () => {
+    test('without a position emits the event tags but takeAttributes === undefined', () => {
         const payload = buildOrbComposePayload({ eventSlug: 'fifwc-arg-egy-2026-07-07', position: null });
         // event-scoped base tags still present ...
-        expect(payload.lpt1Tags).toContain(LPT1_TOPIC_POLYMARKET_EVENT);
-        expect(payload.lpt1Tags).toContain(lpt1ItemTag('fifwc-arg-egy-2026-07-07'));
+        expect(payload.takeTags).toContain(LPT1_TOPIC_POLYMARKET_EVENT);
+        expect(payload.takeTags).toContain(lpt1ItemTag('fifwc-arg-egy-2026-07-07'));
         // ... with no position signal and no data tags.
-        expect(payload.lpt1Tags).not.toContain(LPT1_TOPIC_POLYMARKET_POSITION);
-        expect(payload.lpt1Tags).not.toContain(LPT1_SOURCE_POLYMARKET_POSITION);
-        expect(payload.lpt1Attributes).toBeUndefined();
+        expect(payload.takeTags).not.toContain(LPT1_TOPIC_POLYMARKET_POSITION);
+        expect(payload.takeTags).not.toContain(LPT1_SOURCE_POLYMARKET_POSITION);
+        expect(payload.takeAttributes).toBeUndefined();
     });
 
     test('FIFA slug adds the World Cup interop tags; non-FIFA does not', () => {
         const fifa = buildOrbComposePayload({ eventSlug: 'fifwc-arg-egy-2026-07-07' });
-        expect(fifa.lpt1Tags).toContain(LPT1_TOPIC_WORLDCUP);
-        expect(fifa.lpt1Tags).toContain(WORLD_CUP_TAG);
+        expect(fifa.takeTags).toContain(LPT1_TOPIC_WORLDCUP);
+        expect(fifa.takeTags).toContain(WORLD_CUP_TAG);
 
         const nonFifa = buildOrbComposePayload({ eventSlug: 'btc-updown-5m-1780540200' });
-        expect(nonFifa.lpt1Tags).not.toContain(LPT1_TOPIC_WORLDCUP);
-        expect(nonFifa.lpt1Tags).not.toContain(WORLD_CUP_TAG);
+        expect(nonFifa.takeTags).not.toContain(LPT1_TOPIC_WORLDCUP);
+        expect(nonFifa.takeTags).not.toContain(WORLD_CUP_TAG);
         // non-FIFA still emits the polymarket event topic + item tag.
-        expect(nonFifa.lpt1Tags).toContain(LPT1_TOPIC_POLYMARKET_EVENT);
-        expect(nonFifa.lpt1Tags).toContain(lpt1ItemTag('btc-updown-5m-1780540200'));
+        expect(nonFifa.takeTags).toContain(LPT1_TOPIC_POLYMARKET_EVENT);
+        expect(nonFifa.takeTags).toContain(lpt1ItemTag('btc-updown-5m-1780540200'));
     });
 
-    test('lpt1Tags is always a defined array (even without a position)', () => {
+    test('takeTags is always a defined array (even without a position)', () => {
         const payload = buildOrbComposePayload({ eventSlug: 'btc-updown-5m-1780540200' });
-        expect(Array.isArray(payload.lpt1Tags)).toBe(true);
-        expect(payload.lpt1Tags.length).toBeGreaterThan(0);
+        expect(Array.isArray(payload.takeTags)).toBe(true);
+        expect(payload.takeTags.length).toBeGreaterThan(0);
     });
 
     test('reply scope emits the position block but NOT the event/worldcup discovery tags', () => {
@@ -337,21 +337,21 @@ describe('buildOrbComposePayload (root comment + reply composition)', () => {
             scope: 'reply',
         });
         // position signal + iOS data block present (pill renders, iOS/Orb can read it)
-        expect(payload.lpt1Tags).toContain(LPT1_TOPIC_POLYMARKET_POSITION);
-        expect(payload.lpt1Tags).toContain(LPT1_SOURCE_POLYMARKET_POSITION);
-        expect(payload.lpt1Tags).toContain('lpt1/item/shares/2.8169');
-        expect(payload.lpt1Tags).toContain('lpt1/item/outcome/0');
+        expect(payload.takeTags).toContain(LPT1_TOPIC_POLYMARKET_POSITION);
+        expect(payload.takeTags).toContain(LPT1_SOURCE_POLYMARKET_POSITION);
+        expect(payload.takeTags).toContain('lpt1/item/shares/2.8169');
+        expect(payload.takeTags).toContain('lpt1/item/outcome/0');
         // attributes still carry the full position (web's PositionBadge reads these first)
-        expect(payload.lpt1Attributes?.map((a) => a.key)).toEqual(
+        expect(payload.takeAttributes?.map((a) => a.key)).toEqual(
             expect.arrayContaining(['lpt1_conditionId', 'lpt1_outcome', 'lpt1_shares', 'lpt1_price']),
         );
         // event-discovery tags OMITTED so the reply doesn't match the event Comments
         // query (`getLensPostsByLpt1Item`) and render as a standalone root post.
-        expect(payload.lpt1Tags).not.toContain(LPT1_TOPIC_POLYMARKET_EVENT);
-        expect(payload.lpt1Tags).not.toContain(LPT1_SOURCE_POLYMARKET);
-        expect(payload.lpt1Tags).not.toContain(lpt1ItemTag('fifwc-fra-esp-2026-07-14'));
-        expect(payload.lpt1Tags).not.toContain(LPT1_TOPIC_WORLDCUP);
-        expect(payload.lpt1Tags).not.toContain(WORLD_CUP_TAG);
+        expect(payload.takeTags).not.toContain(LPT1_TOPIC_POLYMARKET_EVENT);
+        expect(payload.takeTags).not.toContain(LPT1_SOURCE_POLYMARKET);
+        expect(payload.takeTags).not.toContain(lpt1ItemTag('fifwc-fra-esp-2026-07-14'));
+        expect(payload.takeTags).not.toContain(LPT1_TOPIC_WORLDCUP);
+        expect(payload.takeTags).not.toContain(WORLD_CUP_TAG);
     });
 
     test('reply scope without a position emits no tags and undefined attributes', () => {
@@ -360,8 +360,8 @@ describe('buildOrbComposePayload (root comment + reply composition)', () => {
             position: null,
             scope: 'reply',
         });
-        expect(payload.lpt1Tags).toEqual([]);
-        expect(payload.lpt1Attributes).toBeUndefined();
+        expect(payload.takeTags).toEqual([]);
+        expect(payload.takeAttributes).toBeUndefined();
     });
 });
 

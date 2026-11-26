@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-async function loadTabs(comments: boolean) {
+async function loadTabs(takes: boolean) {
     vi.resetModules();
-    vi.doMock('#/constants/featureFlags.js', () => ({ FEATURE_FLAGS: { comments } }));
+    vi.doMock('#/constants/featureFlags.js', () => ({ FEATURE_FLAGS: { takes } }));
     return import('#/constants/fireflyProfile.js');
 }
 

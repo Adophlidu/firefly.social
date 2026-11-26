@@ -52,7 +52,7 @@ export const PredictionActivityAction = memo<PredictionActivityActionProps>(func
     }, [toggleBookmark, activity]);
 
     const queryClient = useQueryClient();
-    const takeEventSlug = FEATURE_FLAGS.comments ? resolvePredictionTakeEventSlug(activity) : null;
+    const takeEventSlug = FEATURE_FLAGS.takes ? resolvePredictionTakeEventSlug(activity) : null;
     // The feed item has the event slug but not the numeric event id the Take context needs.
     const buildTakePayload = useCallback(async () => {
         // The source-language event: its title is written on-chain and read in every language.

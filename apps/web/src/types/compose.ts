@@ -36,6 +36,14 @@ export type { VideoMetadata };
 
 export type ComposeType = 'compose' | 'quote' | 'reply';
 
+/**
+ * What the composer is writing, for presentation only (title, placeholder,
+ * club picker). Who publishes is `useFireflyLensAccount`, which ADR 0003 plans
+ * as a general identity, so it must not double as "this is a Take". Unset for
+ * an ordinary post.
+ */
+export type ComposeKind = 'take' | 'take-reply';
+
 // A recursive version of Post will cause typescript failed to infer the type of the final exports.
 export type OrphanPost = Omit<
     Post,
@@ -78,13 +86,17 @@ export interface CompositePost {
     // Local publishing identity; never included in Lens post metadata.
     useFireflyLensAccount?: boolean;
 
-    // Orb comment metadata — set when composing an Orb comment so the published
-    // Lens root post carries machine-readable tags + protocol/position attributes.
-    // The carrier names say `lpt1` for historical reasons but are protocol-
-    // generic: Polymarket events send legacy `lpt1/*` tags, perps and token
-    // pages send LTP-1 tags plus `ltp1.context` / `firefly.position` attributes.
-    lpt1Tags?: string[];
-    lpt1Attributes?: MetadataAttribute[];
+    // Set by the Take openers; see `ComposeKind`.
+    composeKind?: ComposeKind;
+
+    // Take metadata — set when composing a Take or a Take reply so the published
+    // Lens post carries machine-readable tags + protocol/position attributes:
+    // LTP-1 tags plus `ltp1.context` / `firefly.position` attributes, and on
+    // prediction-event Takes and replies the legacy `lpt1/*` tags and attributes.
+    // Drafts saved before the rename stored these as `lpt1Tags` / `lpt1Attributes`
+    // (see `migrateComposeDraftPost`).
+    takeTags?: string[];
+    takeAttributes?: MetadataAttribute[];
 }
 
 export interface PostFunctionParams {

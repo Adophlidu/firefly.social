@@ -80,9 +80,9 @@ export function useTokenPageCategories(token?: CoinGeckoToken | null) {
             ? [TokenCategory.Feeds]
             : compact([isAvailable ? TokenCategory.Holders : null, ...TOKEN_CATEGORIES]);
         // Holders, when present, is always first, so index 1 lands right after it.
-        const withComments = [...base];
-        if (FEATURE_FLAGS.comments && ltp1Assets) withComments.splice(1, 0, TokenCategory.Comments);
+        const withTakes = [...base];
+        if (FEATURE_FLAGS.takes && ltp1Assets) withTakes.splice(1, 0, TokenCategory.Takes);
 
-        return compact([...withComments, isMedium ? null : TokenCategory.About]);
+        return compact([...withTakes, isMedium ? null : TokenCategory.About]);
     }, [isAvailable, isMedium, ltp1Assets, token]);
 }
