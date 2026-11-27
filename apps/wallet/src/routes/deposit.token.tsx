@@ -11,6 +11,7 @@ import { NavigationBar } from '#/components/NavigationBar.js';
 import { filterWhitelistDepositChains, type WhitelistDepositAccount } from '#/helpers/deposit/depositAccounts.js';
 import { depositSearchSchema } from '#/helpers/deposit/depositSearch.js';
 import { aggregateDepositTokens } from '#/helpers/deposit/depositSupportedTokens.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { getPolymarketDepositAllSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketDepositAllSupportedTokensQueryOptions.js';
 
 export const Route = createFileRoute('/deposit/token')({
@@ -51,7 +52,16 @@ function DepositTokenPage() {
                 ) : whitelist?.length ? (
                     <DepositTokenList
                         tokens={whitelist}
-                        onSelect={(token) =>
+                        onSelect={(token) => {
+                            if (account === 'perps') {
+                                captureWalletTelemetryEvent(
+                                    WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN,
+                                    {
+                                        chain_id: token.chain_ids.length === 1 ? String(token.chain_ids[0]) : '',
+                                        token_symbol: token.token_symbol,
+                                    },
+                                );
+                            }
                             navigate(
                                 token.chain_ids.length === 1
                                     ? {
@@ -59,8 +69,8 @@ function DepositTokenPage() {
                                           search: { account, chain: token.chain_ids[0], token: token.token_address },
                                       }
                                     : { to: '/deposit/network', search: { account, token: token.token_address } },
-                            )
-                        }
+                            );
+                        }}
                     />
                 ) : (
                     <NoResultsFallback

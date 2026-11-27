@@ -103,6 +103,10 @@ export enum WalletTelemetryEventId {
     PERPS_DEPOSIT_GATE_SUCCESS = 'perps_deposit_gate_success',
     PERPS_ORDER_SUCCESS = 'perps_order_success',
     PERPS_ACCOUNT_MODE_RESOLVED = 'perps_account_mode_resolved',
+    // crypto-address deposit entries on the funding gate and the shared QR flow (#11606)
+    PERPS_DEPOSIT_VIA_CRYPTO_CLICK = 'perps_deposit_via_crypto_click',
+    PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_CHAIN = 'perps_deposit_via_crypto_change_chain',
+    PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN = 'perps_deposit_via_crypto_change_token',
 }
 
 export function captureWalletTelemetryEvent(event: WalletTelemetryEventId, params: Record<string, unknown>) {

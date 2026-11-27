@@ -440,6 +440,9 @@ export enum EventId {
     PERPS_CHART_CHANGE = 'perps_chart_change',
     PERPS_ADD_FUNDS_OPEN_SUCCESS = 'perps_add_funds_open_success',
     PERPS_ADD_FUNDS_CLICK = 'perps_add_funds_click',
+    PERPS_DEPOSIT_VIA_CRYPTO_CLICK = 'perps_deposit_via_crypto_click',
+    PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_CHAIN = 'perps_deposit_via_crypto_change_chain',
+    PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN = 'perps_deposit_via_crypto_change_token',
     PERPS_WITHDRAW_FUNDS_OPEN_SUCCESS = 'perps_withdraw_funds_open_success',
     PERPS_WITHDRAW_FUNDS_CLICK = 'perps_withdraw_funds_click',
     PERPS_POSITIONS_LIST_OPEN_SUCCESS = 'perps_positions_list_open_success',
@@ -2987,6 +2990,25 @@ export interface Events extends Record<EventId, Event> {
             token_name: string;
             token_amount: number;
             amount_usd: number;
+        };
+    };
+    [EventId.PERPS_DEPOSIT_VIA_CRYPTO_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            chain_id?: string;
+        };
+    };
+    [EventId.PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_CHAIN]: {
+        type: EventType.Interact;
+        parameters: {
+            chain_id: string;
+        };
+    };
+    [EventId.PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN]: {
+        type: EventType.Interact;
+        parameters: {
+            chain_id: string;
+            token_symbol: string;
         };
     };
     [EventId.PERPS_WITHDRAW_FUNDS_OPEN_SUCCESS]: {

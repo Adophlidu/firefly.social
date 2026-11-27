@@ -211,6 +211,11 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
             await navigate({ to: '/perps/deposit' });
         }
     }, [navigate, perpsAddress]);
+    const handleDepositViaCrypto = useCallback(() => {
+        // Explicit QR entry, so telemetry fires (the Quick Actions picker stays silent).
+        capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CLICK, {});
+        navigate({ to: '/deposit', search: { account: 'perps' } });
+    }, [navigate]);
     const handleWithdraw = useCallback(async () => {
         try {
             if (perpsAddress) {
@@ -400,7 +405,13 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
 
     if (requirement === 'needs-funding') {
         if (allowUnfunded) return childrenWithProvider;
-        return <PerpsFundingGuide onBack={handleBackToWallet} onFund={handleFundPerps} />;
+        return (
+            <PerpsFundingGuide
+                onBack={handleBackToWallet}
+                onFund={handleFundPerps}
+                onDepositViaCrypto={handleDepositViaCrypto}
+            />
+        );
     }
 
     const hasSwitchError = switchMutation.isError;

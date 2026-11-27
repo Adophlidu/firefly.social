@@ -26,6 +26,7 @@ import {
 } from '#/helpers/deposit/depositAccounts.js';
 import { depositSearchSchema } from '#/helpers/deposit/depositSearch.js';
 import { findDepositChainToken, resolveDepositTokenSymbol } from '#/helpers/deposit/depositSupportedTokens.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import type { DepositAllSupportedTokensChain } from '#/providers/types/Firefly.js';
 import { getPolymarketDepositAddressQueryOptions } from '#/queries/firefly/getPolymarketDepositAddressQueryOptions.js';
@@ -200,22 +201,40 @@ function WhitelistQr({
                     <DepositQrPanel
                         chains={chains}
                         selectedChainId={search.chain ?? null}
-                        onChangeChain={(chainId) =>
+                        onChangeChain={(chainId) => {
+                            if (account === 'perps') {
+                                captureWalletTelemetryEvent(
+                                    WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_CHAIN,
+                                    {
+                                        chain_id: String(chainId),
+                                    },
+                                );
+                            }
                             navigate({
                                 to: '/deposit/qr',
                                 search: { account, chain: chainId, token: search.token },
                                 replace: true,
-                            })
-                        }
+                            });
+                        }}
                         tokens={tokens}
                         selectedTokenAddress={selectedToken?.token_address ?? null}
-                        onChangeToken={(tokenAddress) =>
+                        onChangeToken={(tokenAddress) => {
+                            if (account === 'perps') {
+                                captureWalletTelemetryEvent(
+                                    WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN,
+                                    {
+                                        chain_id: String(selectedChain?.chain_id ?? ''),
+                                        token_symbol:
+                                            tokens.find((token) => token.address === tokenAddress)?.symbol ?? '',
+                                    },
+                                );
+                            }
                             navigate({
                                 to: '/deposit/qr',
                                 search: { account, chain: search.chain, token: tokenAddress },
                                 replace: true,
-                            })
-                        }
+                            });
+                        }}
                         address={address}
                         tokenSymbol={selectedToken?.token_symbol}
                     />

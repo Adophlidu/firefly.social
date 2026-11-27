@@ -101,6 +101,17 @@ interface PerpsTelemetryEventParameters {
         firefly_wallet_address?: string;
         amount_usd: number;
     };
+    /** Crypto-address deposit on the funding gate and the shared QR flow (#11606). */
+    [WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CLICK]: {
+        chain_id?: string;
+    };
+    [WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_CHAIN]: {
+        chain_id: string;
+    };
+    [WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN]: {
+        chain_id: string;
+        token_symbol: string;
+    };
     [WalletTelemetryEventId.PERPS_ORDER_SUCCESS]: OrderFormParameters & {
         order_type: 'market' | 'limit';
         order_outcome: 'filled' | 'resting' | 'unknown';

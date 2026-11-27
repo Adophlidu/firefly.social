@@ -128,7 +128,13 @@ function TransferPage() {
                         label={t`Deposit`}
                         size="lg"
                         className="text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated active:bg-ui-v2-surface-elevated"
-                        onClick={() => navigate({ to: '/deposit', search: { account: flow.to ?? 'tokens' } })}
+                        onClick={() => {
+                            // Explicit QR entry for perps, so its funnel telemetry fires (#11606).
+                            if (flow.to === 'perps') {
+                                captureWalletTelemetryEvent(WalletTelemetryEventId.PERPS_DEPOSIT_VIA_CRYPTO_CLICK, {});
+                            }
+                            navigate({ to: '/deposit', search: { account: flow.to ?? 'tokens' } });
+                        }}
                     />
                 </NavigationBarRight>
             </NavigationBar>

@@ -98,6 +98,9 @@ export const WALLET_TELEMETRY_EVENTS = [
     EventId.PERPS_DEPOSIT_GATE_SUCCESS,
     EventId.PERPS_ORDER_SUCCESS,
     EventId.PERPS_ACCOUNT_MODE_RESOLVED,
+    EventId.PERPS_DEPOSIT_VIA_CRYPTO_CLICK,
+    EventId.PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_CHAIN,
+    EventId.PERPS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN,
 ] as const satisfies readonly EventId[];
 
 export type WalletTelemetryEvent = (typeof WALLET_TELEMETRY_EVENTS)[number];
