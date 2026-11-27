@@ -12,7 +12,7 @@ const {
     state,
     useHomeFeedInitialData,
     usePersonalizedFeedReconciliation,
-    useSuspenseInfiniteQuery,
+    useInfiniteQuery,
 } = vi.hoisted(() => ({
     getDiscoverBetsFeed: vi.fn(),
     listInPage: vi.fn(),
@@ -25,14 +25,14 @@ const {
     },
     useHomeFeedInitialData: vi.fn(({ initialData }) => (initialData ? { initialData, initialDataUpdatedAt: 42 } : {})),
     usePersonalizedFeedReconciliation: vi.fn(() => state.refresh),
-    useSuspenseInfiniteQuery: vi.fn(() => ({ data: [], isFetchedAfterMount: false, isFetching: false })),
+    useInfiniteQuery: vi.fn(() => ({ data: [], isFetchedAfterMount: false, isFetching: false })),
 }));
 
 vi.mock('#/hooks/usePersistHydrated.js', () => ({ usePersistHydrated: () => state.hydrated }));
 vi.mock('@dimensiondev/ui/Loading', () => ({ Loading: loading }));
 vi.mock('@tanstack/react-query', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@tanstack/react-query')>()),
-    useSuspenseInfiniteQuery,
+    useInfiniteQuery,
 }));
 vi.mock('#/components/ListInPage.js', () => ({ ListInPage: listInPage }));
 vi.mock('#/components/Prediction/PredictionActivityItem.js', () => ({
@@ -80,7 +80,7 @@ const fallbackInitialData = {
 };
 
 function getQueryOptions() {
-    return (useSuspenseInfiniteQuery.mock.calls as unknown as Array<[CapturedQueryOptions]>)[0]![0];
+    return (useInfiniteQuery.mock.calls as unknown as Array<[CapturedQueryOptions]>)[0]![0];
 }
 
 describe('DiscoverPredictionTimeline', () => {
@@ -99,7 +99,7 @@ describe('DiscoverPredictionTimeline', () => {
             }),
         );
 
-        expect(useSuspenseInfiniteQuery).not.toHaveBeenCalled();
+        expect(useInfiniteQuery).not.toHaveBeenCalled();
         const props = listInPage.mock.calls[0]?.[0];
         expect(props.queryResult).toMatchObject({ data: [activity], hasNextPage: false });
         renderToStaticMarkup(props.VirtualListProps.itemContent(0, activity));

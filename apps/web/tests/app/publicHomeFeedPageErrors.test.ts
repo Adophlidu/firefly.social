@@ -67,10 +67,13 @@ describe('public Home feed page errors', () => {
         );
     });
 
-    test('renders the Home feed fallback when the Prediction seed loader fails', async () => {
+    test('renders the empty state when the Prediction seed loader fails', async () => {
         loaders.prediction.mockRejectedValueOnce(new Error('all providers failed'));
 
-        expectFeedLoadError(await PredictionPage({ params: Promise.resolve({ locale: 'en' }) }));
+        const html = renderToStaticMarkup(await PredictionPage({ params: Promise.resolve({ locale: 'en' }) }));
+
+        expect(html).toContain('No predictions yet');
+        expect(html).not.toContain('Retry');
     });
 
     test('does not turn URL resolution failures into feed load failures', async () => {

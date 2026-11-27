@@ -1,8 +1,9 @@
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { Trans } from '@lingui/react/macro';
 import { unstable_rethrow } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js';
-import { HomeFeedLoadError } from '#/components/HomeFeedLoadError.js';
 import {
     DiscoverPredictionTimeline,
     DiscoverPredictionTimelineFallback,
@@ -24,7 +25,7 @@ export default async function DiscoverBets({ params }: { params: Promise<{ local
         initialFeedSeed = await getDiscoverPredictionPageData(locale);
     } catch (error) {
         unstable_rethrow(error);
-        return <HomeFeedLoadError />;
+        return <NoResultsFallback message={<Trans>No predictions yet</Trans>} />;
     }
 
     return (

@@ -4,7 +4,7 @@ import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
 
 import type { DiscoverPredictionInitialData } from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js';
@@ -105,7 +105,7 @@ export function DiscoverPredictionTimeline({
         refreshQueryKey,
     });
 
-    const queryResult = useSuspenseInfiniteQuery({
+    const queryResult = useInfiniteQuery({
         queryKey,
         queryFn: ({ pageParam, signal }) =>
             // Each attempt gets its own deadline: the recovery request is a fresh first-page load.
@@ -139,12 +139,16 @@ export function DiscoverPredictionTimeline({
         staleTime: fireflyAccountId ? Infinity : initialFeedSeed?.status === 'partial' ? 0 : 60_000,
     });
     useFeedCursorRecovery(queryKey, queryResult.dataUpdatedAt);
+    const activities = queryResult.data ?? [];
     const awaitingPartialRefetch =
-        initialFeedSeed?.status === 'partial' && queryResult.data.length === 0 && !queryResult.isFetchedAfterMount;
-    const awaitingViewerRefresh = viewerRefresh.isRefreshing && queryResult.data.length === 0;
+        initialFeedSeed?.status === 'partial' && activities.length === 0 && !queryResult.isFetchedAfterMount;
+    const awaitingViewerRefresh = viewerRefresh.isRefreshing && activities.length === 0;
+    // A failed or timed-out feed reads as an empty list.
     const visibleQueryResult = {
         ...queryResult,
+        data: activities,
         hasNextPage: viewerRefresh.isRefreshing ? false : queryResult.hasNextPage,
+        isError: false,
         isFetching: queryResult.isFetching || awaitingPartialRefetch || awaitingViewerRefresh,
     };
 
@@ -157,7 +161,7 @@ export function DiscoverPredictionTimeline({
             VirtualListProps={{
                 useWindowScroll: true,
                 listKey: `${ScrollListKey.Prediction}:discover`,
-                initialItemCount: Math.min(queryResult.data.length, SSR_LIST_LIMIT),
+                initialItemCount: Math.min(activities.length, SSR_LIST_LIMIT),
                 computeItemKey: (index, activity) => `${activity.slug}-${index}`,
                 itemContent: (index, activity) => getPredictionActivityItem(index, activity),
             }}

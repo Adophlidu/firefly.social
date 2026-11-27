@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { NullComponent } from '@tests/fixtures/components.js';
 
-const { fireflyStore, getDiscoverTransactions, listInPage, state, useFeedCursorRecovery, useSuspenseInfiniteQuery } =
+const { fireflyStore, getDiscoverTransactions, listInPage, state, useFeedCursorRecovery, useInfiniteQuery } =
     vi.hoisted(() => {
         const state = {
             hydrated: true,
@@ -24,13 +24,13 @@ const { fireflyStore, getDiscoverTransactions, listInPage, state, useFeedCursorR
             listInPage: vi.fn((_props: Record<string, unknown>) => null),
             state,
             useFeedCursorRecovery: vi.fn(),
-            useSuspenseInfiniteQuery: vi.fn((_options: Record<string, unknown>) => ({ data: [], dataUpdatedAt: 7 })),
+            useInfiniteQuery: vi.fn((_options: Record<string, unknown>) => ({ data: [], dataUpdatedAt: 7 })),
         };
     });
 
 vi.mock('@tanstack/react-query', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@tanstack/react-query')>()),
-    useSuspenseInfiniteQuery,
+    useInfiniteQuery,
 }));
 vi.mock('#/components/FeedLoadingIndicator.js', () => ({ FeedLoadingIndicator: NullComponent }));
 vi.mock('#/components/ListInPage.js', () => ({ ListInPage: listInPage }));
@@ -56,7 +56,7 @@ interface CapturedQueryOptions {
 }
 
 function getQueryOptions() {
-    return useSuspenseInfiniteQuery.mock.lastCall![0] as unknown as CapturedQueryOptions;
+    return useInfiniteQuery.mock.lastCall![0] as unknown as CapturedQueryOptions;
 }
 
 describe('DiscoverTransactions', () => {
@@ -76,7 +76,7 @@ describe('DiscoverTransactions', () => {
         state.hydrated = false;
         render(createElement(DiscoverTransactions));
 
-        expect(useSuspenseInfiniteQuery).not.toHaveBeenCalled();
+        expect(useInfiniteQuery).not.toHaveBeenCalled();
     });
 
     test('loads both sources for signed-out visitors and keeps the account out of the query key', () => {

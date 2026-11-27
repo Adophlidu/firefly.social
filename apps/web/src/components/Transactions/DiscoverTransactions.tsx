@@ -2,7 +2,7 @@
 
 import { AsyncStatus, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { useEffect, useMemo } from 'react';
 
 import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
@@ -33,7 +33,7 @@ function DiscoverTransactionsTimeline({ scope }: { scope: string }) {
     }, [selectedTypes]);
     const queryKey = useMemo(() => ['transactions', 'discover', scope, ...sources], [scope, sources]);
 
-    const queryResult = useSuspenseInfiniteQuery({
+    const queryResult = useInfiniteQuery({
         queryKey,
         queryFn: ({ pageParam, signal }) =>
             // Each attempt gets its own deadline: the recovery request is a fresh first-batch load.
@@ -56,7 +56,8 @@ function DiscoverTransactionsTimeline({ scope }: { scope: string }) {
     });
     useFeedCursorRecovery(queryKey, queryResult.dataUpdatedAt);
 
-    const { data: transactions, fetchNextPage, hasNextPage, isFetching, isFetchNextPageError } = queryResult;
+    const transactions = queryResult.data ?? [];
+    const { fetchNextPage, hasNextPage, isFetching, isFetchNextPageError } = queryResult;
 
     // A batch can hold only swaps that are not renderable; keep going until something shows.
     useEffect(() => {
@@ -67,10 +68,12 @@ function DiscoverTransactionsTimeline({ scope }: { scope: string }) {
 
     const listKey = `${ScrollListKey.Transactions}:discover:${scope}`;
 
+    if (!queryResult.data && isFetching) return <FeedLoadingIndicator />;
+
     return (
         <ListInPage
             source={Source.Wallet}
-            queryResult={queryResult}
+            queryResult={{ ...queryResult, data: transactions, isError: false }}
             NoResultsFallbackProps={{ message: <Trans>No trades yet</Trans> }}
             VirtualListProps={{
                 listKey,
