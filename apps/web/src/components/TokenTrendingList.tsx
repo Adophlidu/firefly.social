@@ -2,10 +2,11 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ScrollListKey, Source, TrendingType } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { type TokenTrendingData, TokenTrendingListItem } from '#/components/TokenTrendingListItem.js';
@@ -30,7 +31,7 @@ export function TokenTrendingList(props: Props) {
     const { selectedChainId, selectedTimeRange } = useExploreTrendingFilterStore();
     const { hiddenKeys } = useHiddenTokens();
 
-    const queryResult = useSuspenseInfiniteQuery({
+    const queryResult = useInfiniteQuery({
         queryKey: ['explore-trending', props.type, selectedChainId, selectedTimeRange],
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
@@ -80,6 +81,8 @@ export function TokenTrendingList(props: Props) {
 
     const listKey = `${ScrollListKey.TokenTrending}:${props.type}:${selectedChainId}:${selectedTimeRange}`;
 
+    if (!queryResult.data && queryResult.isFetching) return <Loading />;
+
     return (
         <div>
             <div className="mt-3 flex px-4">
@@ -93,7 +96,7 @@ export function TokenTrendingList(props: Props) {
 
             <ListInPage
                 source={Source.Tokens}
-                queryResult={queryResult}
+                queryResult={{ ...queryResult, data: queryResult.data ?? [], isError: false }}
                 VirtualListProps={{
                     listKey,
                     computeItemKey: (index, item) => `${item.address}-${item.chainId}-${index}`,

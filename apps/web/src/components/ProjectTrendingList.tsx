@@ -1,8 +1,9 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { Image } from '#/components/Image.js';
 import { ListInPage } from '#/components/ListInPage.js';
@@ -28,25 +29,26 @@ function ProjectListFooter() {
 
 export function ProjectTrendingList() {
     const locale = useLocale();
-    const { data, isFetching, isError, refetch } = useSuspenseQuery({
+    const { data, isFetching } = useQuery({
         queryKey: ['explore-projects', locale],
         queryFn: async () => {
             return getTopProjects(locale);
         },
     });
 
+    if (!data && isFetching) return <Loading />;
+
     return (
         <ListInPage
             // Not a post feed, so the first load uses the spinner rather than the post skeleton.
             source={Source.Wallet}
             queryResult={{
-                data: data.slice(0, 40),
+                data: (data ?? []).slice(0, 40),
                 fetchNextPage,
                 hasNextPage: false,
-                isError,
+                isError: false,
                 isFetching,
                 isFetchingNextPage: false,
-                refetch,
             }}
             NoResultsFallbackProps={{
                 message: <Trans>No trending projects</Trans>,

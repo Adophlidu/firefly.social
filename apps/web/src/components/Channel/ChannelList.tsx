@@ -2,9 +2,10 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 
 import { ChannelInList } from '#/components/ChannelInList.js';
 import { useExploreChannelsContext } from '#/components/Explores/ExploreChannelsContext.js';
@@ -29,7 +30,7 @@ export function ChannelList({ source, useWindowScroll = true }: ChannelListProps
     const currentProfile = useCurrentProfile(source);
     const { initialChannelsPage } = useExploreChannelsContext();
 
-    const queryResult = useSuspenseInfiniteQuery({
+    const queryResult = useInfiniteQuery({
         queryKey: ['channels', source, 'trending', currentProfile?.profileId],
         queryFn: async ({ pageParam }) => {
             const provider = resolveSocialMediaProvider(source);
@@ -46,12 +47,15 @@ export function ChannelList({ source, useWindowScroll = true }: ChannelListProps
         // background refetch that restores the complete first page.
         initialDataUpdatedAt: 0,
     });
+    const channels = queryResult.data ?? [];
+
+    if (!queryResult.data && queryResult.isFetching) return <Loading />;
 
     return (
         <ListInPage
             source={source}
             key={source}
-            queryResult={queryResult}
+            queryResult={{ ...queryResult, data: channels, isError: false }}
             NoResultsFallbackProps={{ message: <Trans>No clubs found</Trans> }}
             className="no-scrollbar"
             VirtualListProps={{
@@ -59,7 +63,7 @@ export function ChannelList({ source, useWindowScroll = true }: ChannelListProps
                 listKey: `${ScrollListKey.Channel}:trending`,
                 // Render the first screen during SSR; without it react-virtuoso emits an
                 // empty list on the server and the prefetched channels never reach the HTML.
-                initialItemCount: Math.min(queryResult.data.length, SSR_LIST_LIMIT),
+                initialItemCount: Math.min(channels.length, SSR_LIST_LIMIT),
                 computeItemKey: (index, channel) => `${channel.id}-${index}`,
                 itemContent: (index, channel) =>
                     getChannelItemContent(index, channel, `${ScrollListKey.Channel}:trending`),

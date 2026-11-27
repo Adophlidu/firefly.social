@@ -6,7 +6,7 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { sum, uniqBy } from 'lodash-es';
 import { memo, useMemo } from 'react';
 
@@ -30,7 +30,7 @@ function getSuggestedFollowUserInList(index: number, profile: Profile) {
 
 const SuggestedFollowers = memo<Props>(function SuggestedFollowers({ source }) {
     const profile = useCurrentProfile(source);
-    const queryResult = useSuspenseInfiniteQuery({
+    const queryResult = useInfiniteQuery({
         queryKey: ['suggested-follows', source, profile?.profileId],
         queryFn: async ({ pageParam }) => {
             const result = await getSuggestedFollowsInPage(source, {
@@ -81,11 +81,14 @@ const SuggestedFollowers = memo<Props>(function SuggestedFollowers({ source }) {
         }),
         [source],
     );
+
+    if (!queryResult.data && queryResult.isFetching) return <Loading />;
+
     return (
         <ListInPage
             source={source}
             key={source}
-            queryResult={queryResult}
+            queryResult={{ ...queryResult, data: queryResult.data ?? [], isError: false }}
             NoResultsFallbackProps={{ message: <Trans>No suggested accounts</Trans> }}
             VirtualListProps={{
                 key: `${ScrollListKey.SuggestedUsers}:${source}`,

@@ -1,9 +1,10 @@
 'use client';
 
 import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 import { useSearchParams } from 'next/navigation.js';
 import { useCallback } from 'react';
@@ -27,7 +28,7 @@ export function PredictionList({ source }: Props) {
     const searchParams = useSearchParams();
 
     const subSlug = searchParams.get('subSlug') || undefined;
-    const queryResult = useSuspenseInfiniteQuery({
+    const queryResult = useInfiniteQuery({
         queryKey: ['explore', 'bets', source, subSlug, locale, fireflyAccountId],
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
@@ -49,7 +50,7 @@ export function PredictionList({ source }: Props) {
             ),
     });
 
-    const items = queryResult.data;
+    const items = queryResult.data ?? [];
     const liveMarketPrices = usePolymarketListSportsPrices(items);
 
     const itemContent = useCallback(
@@ -66,10 +67,12 @@ export function PredictionList({ source }: Props) {
         [liveMarketPrices],
     );
 
+    if (!queryResult.data && queryResult.isFetching) return <Loading />;
+
     return (
         <div className="px-4 py-2">
             <ListInPage
-                queryResult={queryResult}
+                queryResult={{ ...queryResult, data: items, isError: false }}
                 source={Source.Prediction}
                 VirtualListProps={{
                     listKey: `${ScrollListKey.Prediction}:explore:${source}`,
