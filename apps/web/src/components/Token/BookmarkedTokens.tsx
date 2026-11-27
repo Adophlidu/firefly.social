@@ -11,7 +11,6 @@ import { type HTMLProps, memo } from 'react';
 import { AsideTokensSkeleton } from '#/components/Token/AsideTokensSkeleton.js';
 import { BookmarkedTokenItem } from '#/components/Token/BookmarkedTokenItem.js';
 import { Link } from '#/esm/Link.js';
-import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { getTokenBookmarks } from '#/providers/firefly/endpoint/getTokenBookmarks.js';
@@ -26,13 +25,8 @@ export default memo(function BookmarkedTokens(props: HTMLProps<HTMLDivElement>) 
         queryFn: async () => {
             if (!isLogin) return EMPTY_LIST;
 
-            try {
-                const page = await getTokenBookmarks(undefined, 5);
-                return page.data;
-            } catch (error) {
-                enqueueMessageFromError(error, <Trans>Failed to fetch bookmarks.</Trans>);
-                throw error;
-            }
+            const page = await getTokenBookmarks(undefined, 5);
+            return page.data;
         },
     });
 

@@ -8,7 +8,6 @@ import { compact } from 'lodash-es';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { BookmarkedTokenItem } from '#/components/Token/BookmarkedTokenItem.js';
-import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { getTokenBookmarks } from '#/providers/firefly/endpoint/getTokenBookmarks.js';
@@ -44,12 +43,7 @@ export function TokenBookmarkList() {
         queryFn: async ({ pageParam }) => {
             if (!isLogin) return;
 
-            try {
-                return await getTokenBookmarks(createIndicator(undefined, pageParam));
-            } catch (error) {
-                enqueueMessageFromError(error, <Trans>Failed to fetch bookmarks.</Trans>);
-                throw error;
-            }
+            return getTokenBookmarks(createIndicator(undefined, pageParam));
         },
         initialPageParam: '',
         getNextPageParam: (lastPage) => {

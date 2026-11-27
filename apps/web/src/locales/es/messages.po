@@ -7229,9 +7229,6 @@ msgstr "Sugiere qué preguntar a continuación debajo de cada respuesta."
 msgid "Claim Requirements"
 msgstr "Requisitos de reclamación"
 
-msgid "Failed to fetch bookmarks."
-msgstr "No se pudieron obtener los marcadores."
-
 msgid "Web3, answered."
 msgstr "Web3, respondida."
 

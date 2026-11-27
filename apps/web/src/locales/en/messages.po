@@ -7228,9 +7228,6 @@ msgstr "Suggest what to ask next under each reply."
 msgid "Claim Requirements"
 msgstr "Claim Requirements"
 
-msgid "Failed to fetch bookmarks."
-msgstr "Failed to fetch bookmarks."
-
 msgid "Web3, answered."
 msgstr "Web3, answered."
 
