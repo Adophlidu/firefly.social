@@ -1,7 +1,6 @@
 'use client';
 
 import { AsyncStatus, ScrollListKey, Source } from '@dimensiondev/enums';
-import { FeedSkeleton } from '@dimensiondev/ui/FeedSkeleton';
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -32,7 +31,7 @@ const FollowingTakesContent = memo(function FollowingTakesContent({ scope }: { s
 
     if (!query) {
         if (isError) return <LoadErrorFallback onRetry={() => void refetch()} retrying={isRefetching} />;
-        return <FeedSkeleton />;
+        return <FeedLoadingIndicator />;
     }
 
     return (

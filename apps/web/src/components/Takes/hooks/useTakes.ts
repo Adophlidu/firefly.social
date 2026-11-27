@@ -54,7 +54,7 @@ export interface UseTakesOptions {
      * Suspend until the first page has loaded, and throw a first-page error to the
      * nearest error boundary. The surfaces do: their parents show `<Loading />` in
      * place of the whole tab, compose entry included. A feed renders its own
-     * skeleton and inline error instead. Must not change while the list is mounted.
+     * spinner and inline error instead. Must not change while the list is mounted.
      */
     suspense?: boolean;
     /** A surface's client-side narrowing: its tab filter and `acceptItem` (`useFilteredTakes`). */

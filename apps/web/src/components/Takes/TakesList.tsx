@@ -4,6 +4,7 @@ import { Source } from '@dimensiondev/enums';
 import { MailIcon } from '@dimensiondev/icons/MailIcon';
 import { memo, type ReactNode, useMemo } from 'react';
 
+import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { LoadMoreFallback } from '#/components/LoadMoreFallback.js';
 import { PlainCommentCell } from '#/components/Posts/PlainCommentCell.js';
@@ -109,6 +110,9 @@ export const TakesList = memo(function TakesList({
         <ListInPage
             source={Source.Lens}
             queryResult={queryResult}
+            // A Takes feed (Home, profile) first loads behind the same spinner as the other Home
+            // tabs, not ListInPage's post-shaped skeleton. Surfaces suspend before this renders.
+            loadingFallback={<FeedLoadingIndicator />}
             VirtualListProps={{
                 listKey,
                 useWindowScroll: true,
