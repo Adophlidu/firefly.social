@@ -1,3 +1,4 @@
+import NoDataIllustration from '@dimensiondev/assets/wallet-empty.svg';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
@@ -6,7 +7,6 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
-import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { sendChainName } from '#/helpers/send/sendChainName.js';
 import type { Token } from '#/providers/types/Transfer.js';

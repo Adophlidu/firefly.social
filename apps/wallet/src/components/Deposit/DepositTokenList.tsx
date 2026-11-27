@@ -1,3 +1,4 @@
+import NoDataIllustration from '@dimensiondev/assets/wallet-empty.svg';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { Badge } from '@dimensiondev/ui/Badge';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -5,7 +6,6 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
-import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { Image } from '#/components/Image.js';
 import type { AggregatedDepositToken } from '#/helpers/deposit/depositSupportedTokens.js';

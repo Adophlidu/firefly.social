@@ -1,3 +1,4 @@
+import NoDataIllustration from '@dimensiondev/assets/wallet-empty.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
@@ -6,7 +7,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { z } from 'zod/v3';
 
-import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { FlowStepper } from '#/components/FlowStepper.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { buildSendFlowSteps } from '#/components/Send/SendFlowSteps.js';

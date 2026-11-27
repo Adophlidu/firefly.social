@@ -1,3 +1,4 @@
+import NoDataIllustration from '@dimensiondev/assets/wallet-empty.svg';
 import { useWindowSize } from '@dimensiondev/hooks/useWindowSize';
 import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
 import { VirtualList, type VirtualListProps } from '@dimensiondev/ui/VirtualList';
@@ -7,7 +8,6 @@ import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Components, VirtuosoHandle } from 'react-virtuoso';
 
-import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
 
 export interface ListInPageProps<T = unknown, C = unknown> {

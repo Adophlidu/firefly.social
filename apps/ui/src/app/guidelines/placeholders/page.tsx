@@ -3,6 +3,7 @@ import ChatHistoryEmptyIcon from '@dimensiondev/assets/chat-history-empty.svg';
 import EmptyStatusIcon from '@dimensiondev/assets/empty-status.svg';
 import PageErrorIcon from '@dimensiondev/assets/radar.svg';
 import SwapEmptyIcon from '@dimensiondev/assets/swap-empty.svg';
+import WalletEmptyIcon from '@dimensiondev/assets/wallet-empty.svg';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import type { ComponentType, ReactNode, SVGAttributes } from 'react';
@@ -33,20 +34,6 @@ function ThemePair({ light, dark, alt }: { light: string; dark: string; alt: str
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={dark} alt={alt} className="hidden max-h-28 max-w-44 object-contain dark:block" />
         </>
-    );
-}
-
-/** The wallet drawing lives in apps/wallet, so the catalog uses its public copy. */
-function WalletNoData({ width, height, className }: SVGAttributes<SVGElement>) {
-    return (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-            src="/ui/placeholders/wallet-no-data.svg"
-            alt=""
-            width={typeof width === 'number' ? width : undefined}
-            height={typeof height === 'number' ? height : undefined}
-            className={className}
-        />
     );
 }
 
@@ -238,10 +225,10 @@ export default function PlaceholdersPage() {
                 </Card>
                 <Card
                     title="Wallet empty list"
-                    file="apps/wallet/src/assets/firefly-wallet/no-data.svg"
+                    file="packages/assets/wallet-empty.svg"
                     used="Passed as the NoResultsFallback icon for wallet send, deposit, and token lists. md (120×96), text-third."
                 >
-                    <EmptySpot illustration={WalletNoData} message="No data" />
+                    <EmptySpot illustration={WalletEmptyIcon} message="No data" />
                 </Card>
                 <Card
                     title="Swap history"

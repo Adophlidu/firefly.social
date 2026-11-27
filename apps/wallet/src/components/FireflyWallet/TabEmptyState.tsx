@@ -1,9 +1,8 @@
+import NoDataIllustration from '@dimensiondev/assets/wallet-empty.svg';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
-
-import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 
 interface Props {
     message?: ReactNode;

@@ -1,3 +1,4 @@
+import NoDataIllustration from '@dimensiondev/assets/wallet-empty.svg';
 import { SwapFromPage } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { CheckCircleIcon } from '@dimensiondev/icons/CheckCircleIcon';
@@ -20,7 +21,6 @@ import { createFileRoute, useLocation, useNavigate, useSearch } from '@tanstack/
 import { useAtomValue, useSetAtom } from 'jotai';
 import { type CSSProperties, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import NoDataIllustration from '#/assets/firefly-wallet/no-data.svg';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
 import {
