@@ -1,9 +1,6 @@
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { Loading } from '@dimensiondev/ui/Loading';
 
+/** Centered list spinner, same placement as other pages' `Loading`. */
 export function FeedLoadingIndicator() {
-    return (
-        <div className="flex items-center justify-center p-10">
-            <LoadingIcon size="lg" />
-        </div>
-    );
+    return <Loading />;
 }
