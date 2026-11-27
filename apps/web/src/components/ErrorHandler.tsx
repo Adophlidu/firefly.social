@@ -3,6 +3,7 @@
 import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { AuthenticationError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
+import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 
 import { FetchError } from '#/constants/error.js';
 import { getErrorMessageFromFetchError } from '#/helpers/getErrorMessageFromFetchError.js';
@@ -14,6 +15,8 @@ interface ErrorHandlerProps {
 }
 
 export function ErrorHandler({ error, reset, className }: ErrorHandlerProps) {
+    const queryErrorResetBoundary = useQueryErrorResetBoundary();
+
     return (
         <LoadErrorFallback
             className={className}
@@ -26,7 +29,13 @@ export function ErrorHandler({ error, reset, className }: ErrorHandlerProps) {
                     <Trans>Please try again.</Trans>
                 )
             }
-            onRetry={reset}
+            onRetry={() => {
+                // A suspense query keeps its error in the cache and rethrows it on remount without refetching,
+                // so a bare reset() shows this fallback again with no request. Resetting the query boundary
+                // first lets the remounted query fetch again.
+                queryErrorResetBoundary.reset();
+                reset();
+            }}
         />
     );
 }
