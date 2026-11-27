@@ -1,6 +1,7 @@
 import { type AppRouterProgressInstance, useRouter } from '@bprogress/next';
 import { SITE_NAME } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
+import { FALLBACK_MINIAPP_DARK, FALLBACK_MINIAPP_LIGHT } from '@dimensiondev/ui/fallbackImages';
 import { MiniAppCard } from '@dimensiondev/ui/post-links/MiniAppCard';
 import type { Context, SetPrimaryButton } from '@farcaster/miniapp-host';
 import { memo, useCallback, useMemo, useState } from 'react';
@@ -169,7 +170,7 @@ export const Card = memo<CardProps>(function Card({ post, frame }) {
             frame={frame}
             primaryButton={primaryButton}
             onOpen={onClick}
-            fallbackSrc={isDarkMode ? '/image/miniapps-fallback-dark.png' : '/image/miniapps-fallback-light.png'}
+            fallbackSrc={isDarkMode ? FALLBACK_MINIAPP_DARK : FALLBACK_MINIAPP_LIGHT}
             LinkComponent={Link}
         />
     );

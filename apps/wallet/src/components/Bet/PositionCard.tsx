@@ -1,4 +1,3 @@
-import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
 import { getPolymarketOutcomeIds } from '@dimensiondev/polymarket/outcomeIds';
 import { Skeleton } from '@dimensiondev/ui/Skeleton';
@@ -130,7 +129,6 @@ export function PositionCard({ position, showAction = true }: { position: Polyma
                             height={44}
                             src={position.image}
                             alt={position.title}
-                            fallback={betImageFallback}
                             className="size-full object-cover"
                         />
                     </div>

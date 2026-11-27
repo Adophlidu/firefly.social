@@ -1,4 +1,10 @@
-import type { ReactNode } from 'react';
+import BetHistoryEmptyIcon from '@dimensiondev/assets/bet-history-empty.svg';
+import EmptyStatusIcon from '@dimensiondev/assets/empty-status.svg';
+import GhostIcon from '@dimensiondev/assets/ghost.svg';
+import PageErrorIcon from '@dimensiondev/assets/radar.svg';
+import SwapEmptyIcon from '@dimensiondev/assets/swap-empty.svg';
+import WalletEmptyIcon from '@dimensiondev/assets/wallet-empty.svg';
+import type { ComponentType, ReactNode, SVGAttributes } from 'react';
 
 import { PageHeading } from '#/components/chrome/PageHeading.js';
 import { Section } from '#/components/chrome/Section.js';
@@ -11,14 +17,16 @@ const SPOT_SIZES = [
     { name: 'sm', width: 80, height: 64, use: 'Compact rows and small popovers.' },
 ] as const;
 
-const SPOTS = [
-    { src: '/ui/placeholders/ghost.svg', label: 'Empty list · square' },
-    { src: '/ui/placeholders/empty-status.svg', label: 'Missing space · circle' },
-    { src: '/ui/placeholders/wallet-no-data.svg', label: 'Wallet empty · landscape' },
-    { src: '/ui/placeholders/swap-empty.svg', label: 'Swap history · square' },
-    { src: '/ui/placeholders/bet-history-empty.svg', label: 'Bet history · portrait' },
-    { src: '/ui/placeholders/radar.svg', label: 'Page error · landscape' },
-] as const;
+type SpotComponent = ComponentType<SVGAttributes<SVGElement>>;
+
+const SPOTS: ReadonlyArray<{ Icon: SpotComponent; label: string }> = [
+    { Icon: GhostIcon, label: 'Empty list · square' },
+    { Icon: EmptyStatusIcon, label: 'Missing space · circle' },
+    { Icon: WalletEmptyIcon, label: 'Wallet empty · landscape' },
+    { Icon: SwapEmptyIcon, label: 'Swap history · square' },
+    { Icon: BetHistoryEmptyIcon, label: 'Bet history · portrait' },
+    { Icon: PageErrorIcon, label: 'Page error · landscape' },
+];
 
 const KINDS = [
     {
@@ -97,8 +105,8 @@ const RULES = [
         body: 'Inline SVGs use currentColor only, and callers set text-third. One file then works in both themes. No baked hex in an inline SVG.',
     },
     {
-        title: 'PNGs when the caller needs a URL',
-        body: 'An img URL cannot follow currentColor, so those ship as PNG at 2× or 3×. Light: ink #b1b1b1 on #f2f2f2. Dark: white at 44% (the dark --color-third) on #262626. A light/dark pair keeps the same drawing.',
+        title: 'Data-URI SVGs when the caller needs an img src',
+        body: 'An img src cannot follow currentColor, so failed-picture and avatar fallbacks live as SVG data URIs in @dimensiondev/ui/fallbackImages. Light: ink #b1b1b1 on #f2f2f2. Dark: white at 44% (the dark --color-third) on #262626. A light/dark pair keeps the same drawing.',
     },
     {
         title: 'Color only at sign-in',
@@ -125,7 +133,7 @@ const PROPORTIONS = [
     },
     {
         title: 'Watermark',
-        body: 'Drawn on an 80 grid with a 12px margin and a 2px stroke, in the same ink and tones as a spot: outlines at 100%, a 12% surface. Shipped as a PNG pair at 2×.',
+        body: 'Drawn on an 80 grid with a 12px margin and a 2px stroke, in the same ink and tones as a spot: outlines at 100%, a 12% surface. Uses currentColor in a single SVG.',
     },
 ] as const;
 
@@ -142,8 +150,8 @@ const ADDING = [
     'Pick the kind. Most new drawings are spots.',
     'Name the object for the job, then pick its keyline shape.',
     'Draw it on the 160×128 canvas: 2px round strokes, the four tones, the radius rules, decorations in the drawing’s own empty space.',
-    'Export inline SVG with currentColor and non-scaling strokes. Only export PNG when the caller needs a URL.',
-    'Put it in packages/assets (or the app’s own assets if one app owns it), add the catalog copy to apps/ui/public/placeholders, and add a card to the Placeholders page.',
+    'Export inline SVG with currentColor and non-scaling strokes. Put img-src fallbacks in @dimensiondev/ui/fallbackImages so every app shares one source.',
+    'Put the SVG in packages/assets and add a card to the Placeholders page importing it directly.',
     'Check it at lg, md and sm next to the other spots, in both themes.',
 ];
 
@@ -210,12 +218,8 @@ function SpotFrame({
     );
 }
 
-function Spot({ src, width, height }: { src: string; width: number; height: number }) {
-    return (
-        // Catalog copies of product assets. next/image cannot serve this folder.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" width={width} height={height} className="absolute inset-0" />
-    );
+function Spot({ Icon, width, height }: { Icon: SpotComponent; width: number; height: number }) {
+    return <Icon width={width} height={height} className="absolute inset-0 text-third" aria-hidden />;
 }
 
 function RuleRows({ rules }: { rules: ReadonlyArray<{ title: string; body: string }> }) {
@@ -284,7 +288,7 @@ export default function IllustrationPage() {
                 <div className="flex flex-wrap items-end justify-center gap-8">
                     {SPOT_SIZES.map(({ name, width, height }) => (
                         <SpotFrame key={name} width={width} height={height} label={`${name} · ${width}×${height}`}>
-                            <Spot src="/ui/placeholders/ghost.svg" width={width} height={height} />
+                            <Spot Icon={GhostIcon} width={width} height={height} />
                         </SpotFrame>
                     ))}
                 </div>
@@ -313,9 +317,9 @@ export default function IllustrationPage() {
                     </div>
                 </div>
                 <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
-                    {SPOTS.map(({ src, label }) => (
-                        <SpotFrame key={src} width={160} height={128} label={label}>
-                            <Spot src={src} width={160} height={128} />
+                    {SPOTS.map(({ Icon, label }) => (
+                        <SpotFrame key={label} width={160} height={128} label={label}>
+                            <Spot Icon={Icon} width={160} height={128} />
                         </SpotFrame>
                     ))}
                 </div>

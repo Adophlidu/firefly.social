@@ -9,13 +9,14 @@
 // succeeded candidate before giving up — so once the fallback has failed, a
 // second instance renders nothing (no re-request) rather than pausing on it.
 
+import { FALLBACK_RECTANGLE_LIGHT } from '@dimensiondev/ui/fallbackImages';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { Image } from '#/components/Image.js';
 
-const FALLBACK_URL = '/image/fallback-light.png';
+const FALLBACK_URL = FALLBACK_RECTANGLE_LIGHT;
 
 // Light mode → resolveFallbackImageUrl('rectangle') returns the light fallback.
 vi.mock('#/hooks/useIsDarkMode.js', () => ({

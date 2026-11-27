@@ -1,29 +1,212 @@
 'use client';
 
+import BskyFillIcon from '@dimensiondev/assets/bsky-fill.svg';
+import FarcasterFillIcon from '@dimensiondev/assets/farcaster-fill.svg';
+import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
+import LensFillIcon from '@dimensiondev/assets/lens-fill.svg';
+import XFillIcon from '@dimensiondev/assets/x-fill.svg';
 import { type LoginFallbackSource, Source } from '@dimensiondev/enums';
+import { WalletIcon } from '@dimensiondev/icons/WalletIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { cn } from '@dimensiondev/utils/cn';
 import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import { Trans } from '@lingui/react/macro';
-import { type HTMLProps, memo, type ReactNode } from 'react';
+import { type HTMLProps, memo, type ReactNode, useId } from 'react';
 
-const resolveFallbackImageUrl = createLookupTableResolver<LoginFallbackSource, string>(
+interface SceneSpec {
+    color: string;
+    wide?: boolean;
+    badge: ReactNode;
+    decorations: ReactNode;
+}
+
+const FIREFLY_SCENE: SceneSpec = {
+    color: '#ad7bff',
+    wide: true,
+    badge: <FireflyMonochromeIcon x={143} y={33} width={18} height={18} className="text-white" />,
+    decorations: (
+        <>
+            <path d="M42 31v10M37 36h10" stroke="#ad7bff" strokeWidth={2} strokeLinecap="round" />
+            <circle cx={262} cy={30} r={3} stroke="#ad7bff" strokeWidth={2} />
+            <circle cx={150} cy={190} r={2.5} fill="#ad7bff" />
+            <circle cx={286} cy={186} r={1.5} fill="#ad7bff" />
+        </>
+    ),
+};
+
+const resolveScene = createLookupTableResolver<LoginFallbackSource, SceneSpec>(
     {
-        [Source.Farcaster]: '/image/farcaster-fallback.png',
-        [Source.Lens]: '/image/lens-fallback.png',
-        [Source.Twitter]: '/image/x-fallback.png',
-        [Source.Wallet]: '/image/wallet-fallback.png',
-        [Source.Bsky]: '/image/bsky-fallback.png',
-        [Source.Article]: '/image/firefly-fallback.png',
-        [Source.DAOs]: '/image/firefly-fallback.png',
-        [Source.Prediction]: '/image/firefly-fallback.png',
-        [Source.Tokens]: '/image/firefly-fallback.png',
-        [Source.Posts]: '/image/firefly-fallback.png',
-        [Source.Notifications]: '/image/firefly-fallback.png',
-        [Source.Swap]: '/image/firefly-fallback.png',
+        [Source.Farcaster]: {
+            color: '#8a63d2',
+            badge: <FarcasterFillIcon x={143} y={33} width={18} height={18} className="text-white" />,
+            decorations: (
+                <>
+                    <path d="M22 41v10M17 46h10" stroke="#8a63d2" strokeWidth={2} strokeLinecap="round" />
+                    <circle cx={180} cy={148} r={3} stroke="#8a63d2" strokeWidth={2} />
+                    <circle cx={112} cy={184} r={2} fill="#8a63d2" />
+                </>
+            ),
+        },
+        [Source.Lens]: {
+            color: '#7ac41e',
+            badge: <LensFillIcon x={143} y={33} width={18} height={18} className="text-white" />,
+            decorations: (
+                <>
+                    <circle cx={24} cy={36} r={4} stroke="#7ac41e" strokeWidth={2} />
+                    <path d="M182 94v8M178 98h8" stroke="#7ac41e" strokeWidth={2} strokeLinecap="round" />
+                    <circle cx={26} cy={160} r={2.5} fill="#7ac41e" />
+                </>
+            ),
+        },
+        [Source.Twitter]: {
+            color: '#8c8c8c',
+            badge: <XFillIcon x={144} y={34} width={16} height={16} className="text-white" />,
+            decorations: (
+                <>
+                    <circle cx={90} cy={18} r={2.5} fill="#8c8c8c" />
+                    <circle cx={20} cy={120} r={3} stroke="#8c8c8c" strokeWidth={2} />
+                    <path d="M178 168v8M174 172h8" stroke="#8c8c8c" strokeWidth={2} strokeLinecap="round" />
+                </>
+            ),
+        },
+        [Source.Wallet]: {
+            color: '#8c8c8c',
+            badge: <WalletIcon x={142} y={32} width={20} height={20} className="text-white" />,
+            decorations: (
+                <>
+                    <circle cx={24} cy={70} r={3} stroke="#8c8c8c" strokeWidth={2} />
+                    <path d="M182 82v8M178 86h8" stroke="#8c8c8c" strokeWidth={2} strokeLinecap="round" />
+                    <circle cx={20} cy={172} r={1.5} fill="#8c8c8c" />
+                    <circle cx={62} cy={184} r={2} fill="#8c8c8c" />
+                </>
+            ),
+        },
+        [Source.Bsky]: {
+            color: '#0a7aff',
+            badge: <BskyFillIcon x={143.5} y={33} width={17} height={18} className="text-white" />,
+            decorations: (
+                <>
+                    <circle cx={100} cy={18} r={3} stroke="#0a7aff" strokeWidth={2} />
+                    <circle cx={182} cy={122} r={2} fill="#0a7aff" />
+                    <path d="M22 145v10M17 150h10" stroke="#0a7aff" strokeWidth={2} strokeLinecap="round" />
+                </>
+            ),
+        },
+        [Source.Article]: FIREFLY_SCENE,
+        [Source.DAOs]: FIREFLY_SCENE,
+        [Source.Prediction]: FIREFLY_SCENE,
+        [Source.Tokens]: FIREFLY_SCENE,
+        [Source.Posts]: FIREFLY_SCENE,
+        [Source.Notifications]: FIREFLY_SCENE,
+        [Source.Swap]: FIREFLY_SCENE,
     },
-    '',
+    FIREFLY_SCENE,
 );
+
+export interface NotLoginIllustrationProps {
+    source: LoginFallbackSource;
+    label?: string;
+    className?: string;
+}
+
+export const NotLoginIllustration = memo<NotLoginIllustrationProps>(function NotLoginIllustration({
+    source,
+    label,
+    className,
+}) {
+    const clipId = useId();
+    const scene = resolveScene(source);
+    const { color, wide } = scene;
+    const width = wide ? 302 : 200;
+    const height = wide ? 208 : 200;
+
+    return (
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={width}
+            height={height}
+            viewBox={`0 0 ${width} ${height}`}
+            fill="none"
+            className={className}
+            role={label ? 'img' : undefined}
+            aria-label={label}
+            aria-hidden={label ? undefined : true}
+        >
+            <defs>
+                <clipPath id={clipId}>
+                    <circle cx={100} cy={78} r={20} />
+                </clipPath>
+            </defs>
+            {wide ? (
+                <>
+                    <rect
+                        x={14}
+                        y={69}
+                        width={68}
+                        height={98}
+                        rx={12}
+                        fill={color}
+                        fillOpacity={0.06}
+                        stroke={color}
+                        strokeOpacity={0.4}
+                        strokeWidth={2}
+                    />
+                    <circle cx={31} cy={86} r={7} fill={color} fillOpacity={0.25} />
+                    <rect x={43} y={82} width={26} height={6} rx={3} fill={color} fillOpacity={0.25} />
+                    <rect x={25} y={102} width={46} height={34} rx={6} fill={color} fillOpacity={0.16} />
+                    <rect x={25} y={144} width={40} height={6} rx={3} fill={color} fillOpacity={0.2} />
+                    <rect
+                        x={220}
+                        y={69}
+                        width={68}
+                        height={98}
+                        rx={12}
+                        fill={color}
+                        fillOpacity={0.06}
+                        stroke={color}
+                        strokeOpacity={0.4}
+                        strokeWidth={2}
+                    />
+                    <rect x={231} y={82} width={30} height={6} rx={3} fill={color} fillOpacity={0.25} />
+                    <path
+                        d="M231 138l12-12 9 6 22-20"
+                        stroke={color}
+                        strokeOpacity={0.5}
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    />
+                    <rect x={231} y={148} width={24} height={8} rx={4} fill={color} fillOpacity={0.25} />
+                    <rect x={259} y={148} width={18} height={8} rx={4} fill={color} fillOpacity={0.16} />
+                </>
+            ) : null}
+            <g transform={wide ? 'translate(51 4)' : undefined}>
+                <rect
+                    x={41}
+                    y={35}
+                    width={118}
+                    height={130}
+                    rx={16}
+                    fill={color}
+                    fillOpacity={0.08}
+                    stroke={color}
+                    strokeWidth={2}
+                />
+                <circle cx={100} cy={78} r={20} fill={color} fillOpacity={0.2} />
+                <g clipPath={`url(#${clipId})`} fill={color} fillOpacity={0.55}>
+                    <circle cx={100} cy={74} r={7} />
+                    <circle cx={100} cy={100} r={16} />
+                </g>
+                <rect x={70} y={110} width={60} height={8} rx={4} fill={color} fillOpacity={0.3} />
+                <rect x={80} y={124} width={40} height={6} rx={3} fill={color} fillOpacity={0.2} />
+                <rect x={64} y={140} width={72} height={16} rx={8} fill={color} />
+                <circle cx={152} cy={42} r={18} fill={color} />
+                {scene.badge}
+            </g>
+            <g opacity={0.5}>{scene.decorations}</g>
+        </svg>
+    );
+});
 
 const MAIN_CONNECT_BUTTON = 'text-main ring-main hover:bg-main/20 hover:shadow-[rgba(101,119,134,0.20)]';
 
@@ -101,14 +284,7 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
             {...rest}
             className={cn('flex grow flex-col items-center justify-start space-y-9 pb-12 pt-[12vh]', className)}
         >
-            {/* Fallback illustration is a static app-served asset, no CDN optimization needed. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-                src={resolveFallbackImageUrl(source)}
-                width={isNotSocialSource ? 302 : 200}
-                height={isNotSocialSource ? 208 : 200}
-                alt={`${sourceName} login`}
-            />
+            <NotLoginIllustration source={source} label={`${sourceName} login`} />
             <span className="text-secondary leading-3.5 px-6 text-center text-base">
                 {message ??
                     (isNotSocialSource ? (

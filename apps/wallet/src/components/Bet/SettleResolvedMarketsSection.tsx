@@ -1,4 +1,3 @@
-import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { lazy, Suspense, useState } from 'react';
@@ -55,7 +54,6 @@ export function SettleResolvedMarketsSection({ proxyAddress }: { proxyAddress: A
                                         alt=""
                                         width={40}
                                         height={40}
-                                        fallback={betImageFallback}
                                         className="size-full object-cover"
                                     />
                                 </span>

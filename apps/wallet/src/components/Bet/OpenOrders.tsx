@@ -1,5 +1,4 @@
 import BetHistoryEmptyIcon from '@dimensiondev/assets/bet-history-empty.svg';
-import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { cn } from '@dimensiondev/utils/cn';
@@ -226,7 +225,6 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
                             height={24}
                             src={item.icon}
                             alt={item.title}
-                            fallback={betImageFallback}
                             className="size-full object-cover"
                         />
                     </div>

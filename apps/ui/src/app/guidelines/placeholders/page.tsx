@@ -1,10 +1,25 @@
 import BetHistoryEmptyIcon from '@dimensiondev/assets/bet-history-empty.svg';
 import ChatHistoryEmptyIcon from '@dimensiondev/assets/chat-history-empty.svg';
 import EmptyStatusIcon from '@dimensiondev/assets/empty-status.svg';
+import FireflyAvatarFallbackIcon from '@dimensiondev/assets/firefly-avatar-fallback.svg';
+import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
+import GhostAnonymousIcon from '@dimensiondev/assets/ghost-anonymous.svg';
 import PageErrorIcon from '@dimensiondev/assets/radar.svg';
 import SwapEmptyIcon from '@dimensiondev/assets/swap-empty.svg';
 import WalletEmptyIcon from '@dimensiondev/assets/wallet-empty.svg';
+import { Source } from '@dimensiondev/enums';
+import {
+    FALLBACK_AVATAR_DARK,
+    FALLBACK_AVATAR_LIGHT,
+    FALLBACK_MINIAPP_DARK,
+    FALLBACK_MINIAPP_LIGHT,
+    FALLBACK_RECTANGLE_DARK,
+    FALLBACK_RECTANGLE_LIGHT,
+    FALLBACK_SQUARE_DARK,
+    FALLBACK_SQUARE_LIGHT,
+} from '@dimensiondev/ui/fallbackImages';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { NotLoginIllustration } from '@dimensiondev/ui/NotLoginFallback';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
 import type { ComponentType, ReactNode, SVGAttributes } from 'react';
 
@@ -24,11 +39,10 @@ function Card({ title, file, used, children }: { title: string; file: string; us
     );
 }
 
-/** Shows the file for the active theme; the app's theme toggle switches between them. */
+/** Shows the data URI for the active theme; the app's theme toggle switches between them. */
 function ThemePair({ light, dark, alt }: { light: string; dark: string; alt: string }) {
     return (
         <>
-            {/* Catalog copies of product assets. next/image cannot serve this folder. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={light} alt={alt} className="max-h-28 max-w-44 object-contain dark:hidden" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -48,13 +62,6 @@ function EmptySpot({
     return <NoResultsFallback size="md" illustration={illustration} message={message} />;
 }
 
-function Still({ src, alt, className }: { src: string; alt: string; className?: string }) {
-    return (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} className={className ?? 'max-h-28 max-w-full object-contain'} />
-    );
-}
-
 function Group({ title, description, children }: { title: string; description: string; children: ReactNode }) {
     return (
         <section className="mb-14">
@@ -66,11 +73,11 @@ function Group({ title, description, children }: { title: string; description: s
 }
 
 const SIGN_IN = [
-    ['Farcaster', '/ui/placeholders/farcaster-fallback.png'],
-    ['Lens', '/ui/placeholders/lens-fallback.png'],
-    ['X', '/ui/placeholders/x-fallback.png'],
-    ['Wallet', '/ui/placeholders/wallet-fallback.png'],
-    ['Bluesky', '/ui/placeholders/bsky-fallback.png'],
+    ['Farcaster', Source.Farcaster],
+    ['Lens', Source.Lens],
+    ['X', Source.Twitter],
+    ['Wallet', Source.Wallet],
+    ['Bluesky', Source.Bsky],
 ] as const;
 
 export default function PlaceholdersPage() {
@@ -78,7 +85,7 @@ export default function PlaceholdersPage() {
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Placeholders"
-                description="Every picture the product shows when an image fails or a screen has nothing to display. Loading is a skeleton or a spinner, not one of these. The file on each card is the source. Copies live in apps/ui/public/placeholders so this page can show them. SVGs that use currentColor are tinted #b1b1b1 in the copy."
+                description="Every picture the product shows when an image fails or a screen has nothing to display. Loading is a skeleton or a spinner, not one of these. Each card renders the live source asset directly."
             />
 
             <p className="-mt-6 mb-14 text-sm text-second">
@@ -91,38 +98,34 @@ export default function PlaceholdersPage() {
 
             <Group
                 title="Failed pictures"
-                description="apps/web Image picks one of three files after a URL fails. The default is the wide rectangle. Square is only requested explicitly. apps/wallet Image always uses the square pair unless the caller passes its own fallback URL."
+                description="apps/web Image picks one of three data URIs from @dimensiondev/ui/fallbackImages after a URL fails. The default is the wide rectangle. Square is requested explicitly in apps/web and is the default in apps/wallet Image (including bet position, history, and settle images)."
             >
                 <Card
                     title="Wide rectangle"
-                    file="apps/web/public/image/fallback-light.png, fallback-dark.png"
+                    file="@dimensiondev/ui/fallbackImages (FALLBACK_RECTANGLE_LIGHT / DARK)"
                     used="Default for apps/web Image: post grids, article images, compose uploads, banners, video thumbnails. The framed picture stays small so it reads as a gap, not as content."
                 >
                     <ThemePair
-                        light="/ui/placeholders/fallback-light.png"
-                        dark="/ui/placeholders/fallback-dark.png"
+                        light={FALLBACK_RECTANGLE_LIGHT}
+                        dark={FALLBACK_RECTANGLE_DARK}
                         alt="Wide rectangle placeholder"
                     />
                 </Card>
                 <Card
                     title="Square"
-                    file="packages/assets/img-fallback-light.png, img-fallback-dark.png (apps/web/public/image keeps the same pair)"
-                    used='apps/web Image fallback="square" (a sport logo URL that fails). Also the default failed image in apps/wallet Image.'
+                    file="@dimensiondev/ui/fallbackImages (FALLBACK_SQUARE_LIGHT / DARK)"
+                    used='apps/web Image fallback="square" (a sport logo URL that fails). Also the default failed image in apps/wallet Image, including bet event, position, history, and settle thumbnails.'
                 >
-                    <ThemePair
-                        light="/ui/placeholders/img-fallback-light.png"
-                        dark="/ui/placeholders/img-fallback-dark.png"
-                        alt="Square placeholder"
-                    />
+                    <ThemePair light={FALLBACK_SQUARE_LIGHT} dark={FALLBACK_SQUARE_DARK} alt="Square placeholder" />
                 </Card>
                 <Card
                     title="Mini app cover"
-                    file="apps/web/public/image/miniapps-fallback-light.png, miniapps-fallback-dark.png"
+                    file="@dimensiondev/ui/fallbackImages (FALLBACK_MINIAPP_LIGHT / DARK)"
                     used="Frame V2 card, passed as fallbackSrc. Shown when the mini app image fails."
                 >
                     <ThemePair
-                        light="/ui/placeholders/miniapps-fallback-light.png"
-                        dark="/ui/placeholders/miniapps-fallback-dark.png"
+                        light={FALLBACK_MINIAPP_LIGHT}
+                        dark={FALLBACK_MINIAPP_DARK}
                         alt="Mini app cover placeholder"
                     />
                 </Card>
@@ -132,23 +135,8 @@ export default function PlaceholdersPage() {
                     used="Replaces the event image on error, on a #f2f2f2 ground in both themes. The same glyph at 15px is the product mark in the post header and next to notification times; those are not placeholders."
                 >
                     <span className="flex size-16 items-center justify-center rounded-lg bg-[#f2f2f2]">
-                        <Still
-                            src="/ui/placeholders/firefly-monochrome.svg"
-                            alt="Firefly mark"
-                            className="size-8 opacity-60"
-                        />
+                        <FireflyMonochromeIcon className="size-8 text-[#bdbdbd]" aria-hidden />
                     </span>
-                </Card>
-                <Card
-                    title="Wallet bet image"
-                    file="packages/assets/bet-image-fallback.svg"
-                    used="Passed as the fallback URL for bet position, history, and settle images in apps/wallet. The square picture on its light ground, since an img URL cannot follow the theme."
-                >
-                    <Still
-                        src="/ui/placeholders/bet-image-fallback.svg"
-                        alt="Bet image fallback"
-                        className="size-[72px]"
-                    />
                 </Card>
             </Group>
 
@@ -158,15 +146,15 @@ export default function PlaceholdersPage() {
             >
                 <Card
                     title="Profile avatar"
-                    file="apps/web/public/image/firefly-light-avatar.svg, firefly-dark-avatar.svg"
+                    file="@dimensiondev/ui/fallbackImages (FALLBACK_AVATAR_LIGHT / DARK); apps/web/public/image/firefly-light-avatar.svg for OG"
                     used={
                         'Avatar, TraderAvatar, Image fallback="avatar", and the Open Graph fallback. AppKit uses the app icon, not this file.'
                     }
                 >
                     <span className="inline-flex overflow-hidden rounded-full">
                         <ThemePair
-                            light="/ui/placeholders/firefly-light-avatar.svg"
-                            dark="/ui/placeholders/firefly-dark-avatar.svg"
+                            light={FALLBACK_AVATAR_LIGHT}
+                            dark={FALLBACK_AVATAR_DARK}
                             alt="Firefly avatar placeholder"
                         />
                     </span>
@@ -176,11 +164,7 @@ export default function PlaceholdersPage() {
                     file="packages/assets/firefly-avatar-fallback.svg"
                     used="EditProfileAvatar, when the saved picture is a stamp.fyi identicon. The same person as the profile avatar, painted with --color-third on --color-light-bg."
                 >
-                    <Still
-                        src="/ui/placeholders/firefly-avatar-fallback.svg"
-                        alt="Stamp avatar fallback"
-                        className="size-24"
-                    />
+                    <FireflyAvatarFallbackIcon className="size-24" aria-hidden />
                 </Card>
                 <Card
                     title="Token letter"
@@ -196,7 +180,7 @@ export default function PlaceholdersPage() {
 
             <Group
                 title="Empty, missing, and broken screens"
-                description="An empty list or panel is NoResultsFallback: the drawing, then one message under it. The ghost is the default; a screen passes its own drawing when the moment is specific. These cards are that component at md (120×96). The anonymous composer is a background image, not this component."
+                description="An empty list or panel is NoResultsFallback: the drawing, then one message under it. The ghost is the default; a screen passes its own drawing when the moment is specific. These cards are that component at md (120×96). The anonymous composer is a centered watermark, not this component."
             >
                 <Card
                     title="Empty list"
@@ -214,14 +198,10 @@ export default function PlaceholdersPage() {
                 </Card>
                 <Card
                     title="Anonymous composer"
-                    file="apps/web/public/image/ghost-light.png, ghost-dark.png"
-                    used="ComposeUI background, centered at 80px, while the draft is anonymous. An incognito hat and glasses, outlined in the same ink as the other spots."
+                    file="packages/assets/ghost-anonymous.svg"
+                    used="ComposeUI watermark, centered at 80px in text-third while the draft is anonymous. An incognito hat and glasses, outlined in the same ink as the other spots."
                 >
-                    <ThemePair
-                        light="/ui/placeholders/ghost-light.png"
-                        dark="/ui/placeholders/ghost-dark.png"
-                        alt="Anonymous composer ghost"
-                    />
+                    <GhostAnonymousIcon width={80} height={80} className="text-third" aria-hidden />
                 </Card>
                 <Card
                     title="Wallet empty list"
@@ -262,17 +242,17 @@ export default function PlaceholdersPage() {
 
             <Group
                 title="Signed out"
-                description="NotLoginFallback picks the picture from the source. Every source gets the same drawing: a profile card waiting to be connected, with the source logo on its corner. Only the color and the logo change. X and Wallet use gray because their button is black or white. Article, DAOs, Prediction, Posts, Notifications, Swap, and Tokens share the wider Firefly scene, where a post card and a chart card sit beside the profile."
+                description="NotLoginFallback renders NotLoginIllustration for the source. Every source gets the same drawing: a profile card waiting to be connected, with the source logo on its corner. Only the color and the logo change. X and Wallet use gray because their button is black or white. Article, DAOs, Prediction, Posts, Notifications, Swap, and Tokens share the wider Firefly scene, where a post card and a chart card sit beside the profile."
             >
                 <Card
                     title="Per-network sign-in"
-                    file="apps/web/public/image/{farcaster,lens,x,wallet,bsky}-fallback.png"
+                    file="@dimensiondev/ui/NotLoginFallback (NotLoginIllustration)"
                     used="NotLoginFallback for that source."
                 >
                     <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
-                        {SIGN_IN.map(([name, src]) => (
+                        {SIGN_IN.map(([name, source]) => (
                             <span key={name} className="flex flex-col items-center gap-1">
-                                <Still src={src} alt={name} className="size-20 object-contain" />
+                                <NotLoginIllustration source={source} className="size-20" />
                                 <span className="text-[10px] text-third">{name}</span>
                             </span>
                         ))}
@@ -280,13 +260,12 @@ export default function PlaceholdersPage() {
                 </Card>
                 <Card
                     title="Firefly product sign-in"
-                    file="apps/web/public/image/firefly-fallback.png"
+                    file="@dimensiondev/ui/NotLoginFallback (NotLoginIllustration)"
                     used="NotLoginFallback for posts, predictions, tokens, swap, DAOs, articles, and notifications."
                 >
-                    <Still
-                        src="/ui/placeholders/firefly-fallback.png"
-                        alt="Firefly sign-in"
-                        className="max-h-36 max-w-full object-contain"
+                    <NotLoginIllustration
+                        source={Source.Posts}
+                        className="aspect-[302/208] max-h-36 w-auto max-w-full"
                     />
                 </Card>
             </Group>

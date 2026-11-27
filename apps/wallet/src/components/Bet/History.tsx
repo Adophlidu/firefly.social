@@ -1,5 +1,4 @@
 import BetHistoryEmptyIcon from '@dimensiondev/assets/bet-history-empty.svg';
-import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import WarnIcon from '@dimensiondev/assets/warn.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
@@ -390,7 +389,6 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
                         height={44}
                         src={position.image}
                         alt={position.title}
-                        fallback={betImageFallback}
                         className="size-full object-cover"
                     />
                 </div>
@@ -591,7 +589,6 @@ function CloseLossesDialog({
                                         height={40}
                                         src={position.image}
                                         alt={position.title}
-                                        fallback={betImageFallback}
                                         className="size-full object-cover"
                                     />
                                 </div>
@@ -905,14 +902,7 @@ function MarketHeader({ image, title }: { image?: string; title?: string }) {
     return (
         <div className="grid grid-cols-[44px_1fr] gap-2">
             <div className="size-11 overflow-hidden rounded-xl bg-ui-v2-surface-elevated">
-                <Image
-                    width={44}
-                    height={44}
-                    src={image}
-                    alt={title ?? ''}
-                    fallback={betImageFallback}
-                    className="size-full object-cover"
-                />
+                <Image width={44} height={44} src={image} alt={title ?? ''} className="size-full object-cover" />
             </div>
             <div className="min-w-0">
                 <div className="line-clamp-2 text-base font-medium leading-6 text-ui-v2-text-secondary">

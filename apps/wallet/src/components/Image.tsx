@@ -1,5 +1,4 @@
-import FallbackDarkImage from '@dimensiondev/assets/img-fallback-dark.png';
-import FallbackLightImage from '@dimensiondev/assets/img-fallback-light.png';
+import { FALLBACK_SQUARE_DARK, FALLBACK_SQUARE_LIGHT } from '@dimensiondev/ui/fallbackImages';
 import { cn } from '@dimensiondev/utils/cn';
 import { type ComponentPropsWithRef, memo, type SyntheticEvent, useCallback, useEffect, useState } from 'react';
 
@@ -57,7 +56,7 @@ export const Image = memo(function Image({
     }, [props.src]);
 
     const isFailed = imageLoadFailed || !props.src;
-    const fallbackSrc = fallback || (isDarkMode ? FallbackDarkImage : FallbackLightImage);
+    const fallbackSrc = fallback || (isDarkMode ? FALLBACK_SQUARE_DARK : FALLBACK_SQUARE_LIGHT);
     const imageSrc = isFailed ? fallbackSrc : props.src;
 
     // Handle fill prop (similar to Next.js Image fill behavior)

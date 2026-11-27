@@ -1,6 +1,14 @@
 'use client';
 
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
+import {
+    FALLBACK_AVATAR_DARK,
+    FALLBACK_AVATAR_LIGHT,
+    FALLBACK_RECTANGLE_DARK,
+    FALLBACK_RECTANGLE_LIGHT,
+    FALLBACK_SQUARE_DARK,
+    FALLBACK_SQUARE_LIGHT,
+} from '@dimensiondev/ui/fallbackImages';
 import { cn } from '@dimensiondev/utils/cn';
 import type { ImageProps as NextImageProps } from 'next/image.js';
 import { memo, type SyntheticEvent } from 'react';
@@ -11,13 +19,13 @@ import type { LiteralOrString } from '#/types/utility.js';
 
 const resolveFallbackImageUrl = (fallback: LiteralOrString<'avatar' | 'square' | 'rectangle'>, isDarkMode: boolean) => {
     if (fallback === 'avatar') {
-        return isDarkMode ? '/image/firefly-dark-avatar.svg' : '/image/firefly-light-avatar.svg';
+        return isDarkMode ? FALLBACK_AVATAR_DARK : FALLBACK_AVATAR_LIGHT;
     }
     if (fallback === 'square') {
-        return isDarkMode ? '/image/img-fallback-dark.png' : '/image/img-fallback-light.png';
+        return isDarkMode ? FALLBACK_SQUARE_DARK : FALLBACK_SQUARE_LIGHT;
     }
     if (fallback === 'rectangle') {
-        return isDarkMode ? '/image/fallback-dark.png' : '/image/fallback-light.png';
+        return isDarkMode ? FALLBACK_RECTANGLE_DARK : FALLBACK_RECTANGLE_LIGHT;
     }
     return fallback as string;
 };

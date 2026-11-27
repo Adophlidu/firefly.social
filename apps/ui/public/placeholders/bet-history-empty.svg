@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" fill="none" viewBox="0 0 160 128">
-<path d="M50 16h60a6 6 0 0 1 6 6v84l-6 6-6-6l-6 6-6-6l-6 6-6-6l-6 6-6-6l-6 6-6-6l-6 6-6-6V22a6 6 0 0 1 6-6z" fill="#b1b1b1" fill-opacity="0.12" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-<path d="M56 34h30" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-<path d="M56 48h48M56 60h32" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35" vector-effect="non-scaling-stroke"/>
-<path d="M56 94l14-12 10 6 22-18" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/>
-<circle cx="102" cy="70" r="3" fill="#b1b1b1"/>
-<circle cx="30" cy="40" r="3" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/><path d="M136 79v10M131 84h10" stroke="#b1b1b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" vector-effect="non-scaling-stroke"/><circle cx="132" cy="30" r="2" fill="#b1b1b1" fill-opacity="0.5"/></svg>

@@ -8,13 +8,12 @@ import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { type ImgHTMLAttributes, memo, useMemo } from 'react';
 
+import { FALLBACK_AVATAR_DARK, FALLBACK_AVATAR_LIGHT } from '#/fallbackImages.js';
+
 // Inlined rather than imported from @dimensiondev/utils/resolveIsDarkMode: that
 // module reads an enum at module scope, which crashes in apps/web unit tests
 // that partially mock @dimensiondev/enums and transitively load this component.
 const PREFERS_DARK_QUERY = '(prefers-color-scheme: dark)';
-
-const DARK_FALLBACK_AVATAR = '/image/firefly-dark-avatar.svg';
-const LIGHT_FALLBACK_AVATAR = '/image/firefly-light-avatar.svg';
 
 function resolveImgurUrl(url: string) {
     const u = parseUrl(url);
@@ -28,7 +27,7 @@ function resolveImgurUrl(url: string) {
 
 function resolveAvatarFallbackUrl(url: string, isDarkMode = false) {
     if (!url?.startsWith('https://cdn.stamp.fyi/avatar/eth:')) return;
-    return isDarkMode ? DARK_FALLBACK_AVATAR : LIGHT_FALLBACK_AVATAR;
+    return isDarkMode ? FALLBACK_AVATAR_DARK : FALLBACK_AVATAR_LIGHT;
 }
 
 export interface AvatarProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'width' | 'height'> {
@@ -48,7 +47,7 @@ export const Avatar = memo(function Avatar({
     // reachable from @dimensiondev/ui, so a viewer who forces a theme against
     // their OS may see the other-themed *fallback* avatar. Matches TraderAvatar.
     const isDarkMode = useMediaQuery(PREFERS_DARK_QUERY);
-    const defaultFallbackUrl = isDarkMode ? DARK_FALLBACK_AVATAR : LIGHT_FALLBACK_AVATAR;
+    const defaultFallbackUrl = isDarkMode ? FALLBACK_AVATAR_DARK : FALLBACK_AVATAR_LIGHT;
 
     const url = [resolveAvatarFallbackUrl, resolveImgurUrl].reduce((acc, fn) => (acc ? fn(acc, isDarkMode) : acc), src);
 

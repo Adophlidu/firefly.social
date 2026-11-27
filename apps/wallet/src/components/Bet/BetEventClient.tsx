@@ -1,4 +1,3 @@
-import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import RandomIcon from '@dimensiondev/assets/random-firefly.svg';
 import type { Locale } from '@dimensiondev/enums';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
@@ -807,7 +806,6 @@ function BetEventContent({ id, proxyAddress }: { id: string; proxyAddress: Addre
                         {pageConfig?.image || data?.resolvedImage ? (
                             <Image
                                 src={pageConfig?.image || data?.resolvedImage || ''}
-                                fallback={betImageFallback}
                                 alt={id}
                                 className="size-10 rounded-lg object-cover"
                                 width={40}

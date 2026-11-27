@@ -40,7 +40,6 @@ vi.mock('#/components/Bet/BetEventLoading.js', () => ({
     BetEventLoading: () => <div data-testid="loading" />,
 }));
 vi.mock('#/components/Image.js', () => ({ Image: () => null }));
-vi.mock('@dimensiondev/assets/bet-image-fallback.svg?url', () => ({ default: '' }));
 vi.mock('@dimensiondev/assets/random-firefly.svg', () => ({ default: () => null }));
 vi.mock('@tanstack/react-router', () => ({
     useNavigate: () => mocks.navigate,

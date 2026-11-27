@@ -1,5 +1,6 @@
 'use client';
 
+import GhostAnonymousIcon from '@dimensiondev/assets/ghost-anonymous.svg';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
@@ -25,7 +26,6 @@ import { isImageFileType, isMediaFileType, isVideoFileType } from '#/helpers/isM
 import { isTakeCompose } from '#/helpers/isTakeCompose.js';
 import { isValidPostImage } from '#/helpers/validatePostFile.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
@@ -51,7 +51,6 @@ export function Title() {
 
 export const ComposeUI = memo(function ComposeUI() {
     const isMedium = useIsMedium();
-    const isDark = useIsDarkMode();
     const { type, posts, isFailedSchedulePost, showMediaAlert, setShowMediaAlert, updateIsFailedSchedulePost } =
         useComposeStateStore();
     const { scheduleTime, disableSchedule } = useComposeScheduleStateStore();
@@ -135,26 +134,26 @@ export const ComposeUI = memo(function ComposeUI() {
                     </div>
                 ) : null}
                 <UploadDropArea
-                    className="flex h-full flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-lg bg-bg p-[14px]"
+                    className="flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-lg bg-bg"
                     loading={loading}
                     onDropFiles={handleDropFiles}
-                    style={
-                        compositePost.isAnonymous
-                            ? {
-                                  backgroundImage: isDark
-                                      ? "url('/image/ghost-dark.png')"
-                                      : "url('/image/ghost-light.png')",
-                                  backgroundRepeat: 'no-repeat',
-                                  backgroundPosition: 'center center',
-                                  backgroundSize: '80px 80px',
-                              }
-                            : undefined
-                    }
                 >
-                    {scheduleTime && !disableSchedule && envs.external.NEXT_PUBLIC_SCHEDULE_POST === STATUS.Enabled ? (
-                        <SchedulePostEntryButton showText />
+                    {compositePost.isAnonymous ? (
+                        <GhostAnonymousIcon
+                            width={80}
+                            height={80}
+                            className="pointer-events-none absolute inset-0 m-auto text-third"
+                            aria-hidden
+                        />
                     ) : null}
-                    {posts.length === 1 ? <ComposeContent post={compositePost} /> : <ComposeThreadContent />}
+                    <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden p-[14px]">
+                        {scheduleTime &&
+                        !disableSchedule &&
+                        envs.external.NEXT_PUBLIC_SCHEDULE_POST === STATUS.Enabled ? (
+                            <SchedulePostEntryButton showText />
+                        ) : null}
+                        {posts.length === 1 ? <ComposeContent post={compositePost} /> : <ComposeThreadContent />}
+                    </div>
                 </UploadDropArea>
             </div>
 

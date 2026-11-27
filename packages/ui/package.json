@@ -48,6 +48,10 @@
             "types": "./src/formatLocalTime.ts",
             "import": "./src/formatLocalTime.ts"
         },
+        "./fallbackImages": {
+            "types": "./src/fallbackImages.ts",
+            "import": "./src/fallbackImages.ts"
+        },
         "./chatFilePreview": {
             "types": "./src/chatFilePreview.ts",
             "import": "./src/chatFilePreview.ts"

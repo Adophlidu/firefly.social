@@ -1,4 +1,3 @@
-import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import ClaimWinningsSuccessIcon from '@dimensiondev/assets/claim-winnings-success.svg';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
 import { ShareIcon } from '@dimensiondev/icons/ShareIcon';
@@ -215,7 +214,6 @@ export function SettleResolvedMarketsModal({
                                         alt={x.conditionId}
                                         width={44}
                                         height={44}
-                                        fallback={betImageFallback}
                                         className="size-full object-cover"
                                     />
                                 </div>
