@@ -105,7 +105,7 @@ export const TransactionCard = memo(function TransactionCard({
         return (
             <CardSurface {...rest} className={shellClass}>
                 <ClientCardError
-                    message={<Trans>Couldn’t load this transaction</Trans>}
+                    message={<Trans>Failed to load this transaction</Trans>}
                     onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
                 />
             </CardSurface>

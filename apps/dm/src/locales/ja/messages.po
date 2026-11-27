@@ -108,6 +108,9 @@ msgstr "{0} メンバー"
 msgid "30-day average"
 msgstr "30日平均"
 
+msgid "Failed to load this wallet"
+msgstr "このウォレットを読み込めませんでした"
+
 msgid "Expand"
 msgstr "展開"
 
@@ -120,9 +123,6 @@ msgstr "未更新"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
 
-msgid "Couldn’t load this trader"
-msgstr "このトレーダーを読み込めませんでした"
-
 msgid "Save Skill"
 msgstr "スキルを保存"
 
@@ -134,6 +134,9 @@ msgstr "手を抜いている"
 
 msgid "Open"
 msgstr "開く"
+
+msgid "No bookmarks yet"
+msgstr "ブックマークはまだありません"
 
 msgid "Previous month"
 msgstr "前の月"
@@ -231,9 +234,6 @@ msgstr "ツイートを取得"
 
 msgid "Next date"
 msgstr "次の日付"
-
-msgid "Couldn’t load this market"
-msgstr "このマーケットを読み込めませんでした"
 
 msgid "{formatted} raw units"
 msgstr "{formatted}（最小単位）"
@@ -417,6 +417,9 @@ msgstr "送信中"
 msgid "{0} reposts"
 msgstr "{0} リポスト"
 
+msgid "Failed to load messages"
+msgstr "メッセージを読み込めませんでした"
+
 msgid "Retry Stream"
 msgstr "ストリームを再試行"
 
@@ -432,6 +435,9 @@ msgstr "回復できないプレーヤーエラーです。"
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who} が {formatted} {0} を使用することを承認"
+
+msgid "Say hello."
+msgstr "あいさつしてみましょう。"
 
 msgid "Scroll tabs left"
 msgstr "タブを左にスクロール"
@@ -461,6 +467,9 @@ msgstr "プロフィールを取得"
 msgid "Payment requested"
 msgstr "支払いをリクエスト済み"
 
+msgid "Failed to load GIFs"
+msgstr "GIF を読み込めませんでした"
+
 msgid "Host"
 msgstr "ホスト"
 
@@ -487,6 +496,9 @@ msgstr "ユーザー名は使用できません"
 
 msgid "Ask anything"
 msgstr "何でも聞いてください"
+
+msgid "Failed to load people"
+msgstr "ユーザーを読み込めませんでした"
 
 msgid "Files must be under 50 MB."
 msgstr "ファイルは 50 MB 未満である必要があります。"
@@ -576,8 +588,8 @@ msgstr "異議申し立て中"
 msgid "Empty list"
 msgstr "リストは空です"
 
-msgid "Couldn’t load this token"
-msgstr "このトークンを読み込めませんでした"
+msgid "Failed to load this market"
+msgstr "このマーケットを読み込めませんでした"
 
 msgid "Editing 1 file"
 msgstr "1 件のファイルを編集中"
@@ -621,6 +633,9 @@ msgstr "削除"
 msgid "ETH Staked"
 msgstr "ETH ステーキング量"
 
+msgid "Failed to load this token"
+msgstr "このトークンを読み込めませんでした"
+
 msgid "Processing…"
 msgstr "処理中…"
 
@@ -657,9 +672,6 @@ msgstr "終了"
 msgid "Sun"
 msgstr "日"
 
-msgid "There is no data available for display."
-msgstr "表示できるデータがありません。"
-
 msgid "Feed"
 msgstr "フィード"
 
@@ -668,6 +680,9 @@ msgstr "Fireflyにログインまたは登録"
 
 msgid "Net assets"
 msgstr "純資産"
+
+msgid "No Telegram chats yet"
+msgstr "Telegram チャットはまだありません"
 
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
@@ -706,13 +721,13 @@ msgstr "ポート {list} · {path}"
 msgid "Loading {count} skills"
 msgstr "スキルを {count} 件読み込み中"
 
-msgid "People could not be loaded"
-msgstr "ユーザーを読み込めませんでした"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# 件のアイデンティティ"
+
+msgid "Failed to load history"
+msgstr "履歴を読み込めませんでした"
 
 msgid "Today"
 msgstr "今日"
@@ -752,9 +767,6 @@ msgstr "純資産"
 
 msgid "Send Solana Transaction"
 msgstr "Solana トランザクションを送信"
-
-msgid "There is no data available to display"
-msgstr "表示できるデータがありません"
 
 msgid "Article"
 msgstr "記事"
@@ -845,9 +857,6 @@ msgstr "アップロード中…"
 
 msgid "Update File"
 msgstr "ファイルを更新"
-
-msgid "Failed to load history."
-msgstr "履歴の読み込みに失敗しました。"
 
 msgid "Bitcoin network"
 msgstr "ビットコインネットワーク"
@@ -1007,11 +1016,11 @@ msgstr "接続"
 msgid "Payment request sent"
 msgstr "支払いリクエストを送信しました"
 
-msgid "Couldn’t load this article"
-msgstr "この記事を読み込めませんでした"
-
 msgid "Select model"
 msgstr "モデルを選択"
+
+msgid "Failed to load price data"
+msgstr "価格データを読み込めませんでした"
 
 msgid "Media post"
 msgstr "メディア投稿"
@@ -1119,9 +1128,6 @@ msgstr "RootData プロジェクト"
 msgid "Contract"
 msgstr "コントラクト"
 
-msgid "GIFs could not be loaded"
-msgstr "GIF を読み込めませんでした"
-
 msgid "Unread"
 msgstr "未読"
 
@@ -1196,12 +1202,6 @@ msgstr[0] "# 件の投稿を表示"
 msgid "Created {name}"
 msgstr "{name} を作成しました"
 
-msgid "Couldn’t load this transaction"
-msgstr "このトランザクションを読み込めませんでした"
-
-msgid "Couldn’t load price data for this token"
-msgstr "このトークンの価格データを読み込めませんでした"
-
 msgid "Expired"
 msgstr "期限切れ"
 
@@ -1254,8 +1254,8 @@ msgstr "ポートフォリオ"
 msgid "Opening 1 site preview"
 msgstr "サイトプレビューを 1 件開いています"
 
-msgid "No messages yet. Say hello!"
-msgstr "まだメッセージはありません。あいさつしてみましょう！"
+msgid "Failed to load this article"
+msgstr "この記事を読み込めませんでした"
 
 msgid "New message"
 msgstr "新しいメッセージ"
@@ -1299,6 +1299,9 @@ msgstr "記憶一覧"
 msgid "About this chart"
 msgstr "このチャートについて"
 
+msgid "No chats yet"
+msgstr "チャットはまだありません"
+
 msgid "New messages"
 msgstr "新しいメッセージ"
 
@@ -1322,6 +1325,12 @@ msgstr "可決"
 
 msgid "Only people you follow"
 msgstr "フォローしている人のみ"
+
+msgid "Failed to load this transaction"
+msgstr "この取引を読み込めませんでした"
+
+msgid "Nothing here"
+msgstr "何もありません"
 
 msgid "Others"
 msgstr "その他"
@@ -1500,6 +1509,9 @@ msgstr "{count} 件のマーケットを確認中"
 
 msgid "Preview"
 msgstr "プレビュー"
+
+msgid "Failed to load this trader"
+msgstr "このトレーダーを読み込めませんでした"
 
 msgid "Edit 1 file"
 msgstr "1 件のファイルを編集"
@@ -1718,9 +1730,6 @@ msgstr "サインインプロセスが中断されました。もう一度お試
 msgid "Sentiment"
 msgstr "センチメント"
 
-msgid "Messages could not be loaded"
-msgstr "メッセージを読み込めませんでした"
-
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
@@ -1841,9 +1850,6 @@ msgstr "スキルを読み取り"
 
 msgid "BTC Block Reward"
 msgstr "BTC ブロック報酬"
-
-msgid "Couldn’t load this wallet"
-msgstr "このウォレットを読み込めませんでした"
 
 msgid "Fear and Greed Index"
 msgstr "恐怖と貪欲指数"

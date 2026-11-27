@@ -131,7 +131,7 @@ export const TokenCard = memo(function TokenCard({
         return (
             <CardSurface {...rest} className={shellClass}>
                 <ClientCardError
-                    message={<Trans>Couldn’t load this token</Trans>}
+                    message={<Trans>Failed to load this token</Trans>}
                     onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
                 />
             </CardSurface>

@@ -132,6 +132,9 @@ msgstr "{0} メンバー"
 msgid "30-day average"
 msgstr "30日平均"
 
+msgid "Failed to load this wallet"
+msgstr "このウォレットを読み込めませんでした"
+
 msgid "Could not remove the bookmark."
 msgstr "ブックマークを解除できませんでした。"
 
@@ -149,9 +152,6 @@ msgstr "未更新"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
-
-msgid "Couldn’t load this trader"
-msgstr "このトレーダーを読み込めませんでした"
 
 msgid "Save Skill"
 msgstr "スキルを保存"
@@ -176,6 +176,9 @@ msgstr "今日の Web3 と暗号資産のトップニュースは何ですか？
 
 msgid "Open"
 msgstr "開く"
+
+msgid "No bookmarks yet"
+msgstr "ブックマークはまだありません"
 
 msgid "Previous month"
 msgstr "前の月"
@@ -294,9 +297,6 @@ msgstr "ツイートを取得"
 
 msgid "Next date"
 msgstr "次の日付"
-
-msgid "Couldn’t load this market"
-msgstr "このマーケットを読み込めませんでした"
 
 msgid "{formatted} raw units"
 msgstr "{formatted}（最小単位）"
@@ -572,6 +572,9 @@ msgstr "プロフィールを取得"
 msgid "Read Vitalik's latest writing"
 msgstr "Vitalik の最新記事を読む"
 
+msgid "Failed to load GIFs"
+msgstr "GIF を読み込めませんでした"
+
 msgid "Host"
 msgstr "ホスト"
 
@@ -702,8 +705,8 @@ msgstr "異議申し立て中"
 msgid "Empty list"
 msgstr "リストは空です"
 
-msgid "Couldn’t load this token"
-msgstr "このトークンを読み込めませんでした"
+msgid "Failed to load this market"
+msgstr "このマーケットを読み込めませんでした"
 
 msgid "Editing 1 file"
 msgstr "1 件のファイルを編集中"
@@ -739,6 +742,9 @@ msgstr "DeFiUnited サポーター"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "No shared files yet"
+msgstr "共有されたファイルはまだありません"
+
 msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
 
@@ -750,9 +756,6 @@ msgstr "ソーシャルネットワークを {networks} 件照会中"
 
 msgid "Largest stablecoins"
 msgstr "時価総額上位のステーブルコイン"
-
-msgid "No files match these filters."
-msgstr "この条件に一致するファイルはありません。"
 
 msgid "Bio should not exceed {extra} characters"
 msgstr "自己紹介は {extra} 文字以内にしてください"
@@ -768,6 +771,9 @@ msgstr "ETH ステーキング量"
 
 msgid "Recommended ways to earn on USDC on Arbitrum."
 msgstr "Arbitrum で USDC を運用するおすすめの方法。"
+
+msgid "Failed to load this token"
+msgstr "このトークンを読み込めませんでした"
 
 msgid "Processing…"
 msgstr "処理中…"
@@ -799,9 +805,6 @@ msgstr "終了"
 msgid "Sun"
 msgstr "日"
 
-msgid "There is no data available for display."
-msgstr "表示できるデータがありません。"
-
 msgid "Feed"
 msgstr "フィード"
 
@@ -817,6 +820,9 @@ msgstr "キャンセル"
 msgid "Net assets"
 msgstr "純資産"
 
+msgid "No Telegram chats yet"
+msgstr "Telegram チャットはまだありません"
+
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
 
@@ -828,6 +834,9 @@ msgstr "Bash"
 
 msgid "Traded"
 msgstr "取引数"
+
+msgid "No files match these filters"
+msgstr "このフィルターに一致するファイルはありません"
 
 msgid "Live site"
 msgstr "公開サイト"
@@ -869,6 +878,9 @@ msgstr "続けるにはサインインしてください。"
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# 件のアイデンティティ"
+
+msgid "Failed to load history"
+msgstr "履歴を読み込めませんでした"
 
 msgid "Today"
 msgstr "今日"
@@ -914,9 +926,6 @@ msgstr "この取引で何が起きた？0x0ec3f2488a93839524add10ea229e773f6bc8
 
 msgid "Send Solana Transaction"
 msgstr "Solana トランザクションを送信"
-
-msgid "There is no data available to display"
-msgstr "表示できるデータがありません"
 
 msgid "Article"
 msgstr "記事"
@@ -996,9 +1005,6 @@ msgstr "1 件のソースを探索中"
 msgid "Market Data"
 msgstr "マーケットデータ"
 
-msgid "Conversation not found."
-msgstr "会話が見つかりません。"
-
 msgid "You're out of AI credits. Redeem a code to keep chatting."
 msgstr "AI クレジットが不足しています。コードを引き換えてチャットを続けてください。"
 
@@ -1025,9 +1031,6 @@ msgstr "会話を消去しますか?"
 
 msgid "Earn yield on USDC"
 msgstr "USDC で利回りを得る"
-
-msgid "Failed to load history."
-msgstr "履歴の読み込みに失敗しました。"
 
 msgid "Bitcoin network"
 msgstr "ビットコインネットワーク"
@@ -1111,9 +1114,6 @@ msgstr "ポート {port} · {path}"
 
 msgid "Wrap"
 msgstr "折り返す"
-
-msgid "Could not load your files."
-msgstr "ファイルを読み込めませんでした。"
 
 msgid "Image"
 msgstr "画像"
@@ -1225,9 +1225,6 @@ msgstr "{0} でこのトランザクションに署名しますか？今はブ�
 msgid "Connect"
 msgstr "接続"
 
-msgid "Couldn’t load this article"
-msgstr "この記事を読み込めませんでした"
-
 msgid "Uniswap's funding"
 msgstr "Uniswap の資金調達"
 
@@ -1236,6 +1233,9 @@ msgstr "30 日平均 APY が最も高く安定した ETH ステーキングプ�
 
 msgid "Select model"
 msgstr "モデルを選択"
+
+msgid "Failed to load price data"
+msgstr "価格データを読み込めませんでした"
 
 msgid "Media post"
 msgstr "メディア投稿"
@@ -1409,9 +1409,6 @@ msgstr "RootData プロジェクト"
 msgid "Contract"
 msgstr "コントラクト"
 
-msgid "GIFs could not be loaded"
-msgstr "GIF を読み込めませんでした"
-
 msgid "Explored 1 source"
 msgstr "1 件のソースを探索しました"
 
@@ -1501,14 +1498,8 @@ msgstr "すべて"
 msgid "Sports prediction markets"
 msgstr "スポーツ予測マーケット"
 
-msgid "Couldn’t load this transaction"
-msgstr "このトランザクションを読み込めませんでした"
-
 msgid "Ask Firefly AI"
 msgstr "Firefly AI に聞く"
-
-msgid "Couldn’t load price data for this token"
-msgstr "このトークンの価格データを読み込めませんでした"
 
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
@@ -1562,6 +1553,9 @@ msgstr "ポートフォリオ"
 msgid "Opening 1 site preview"
 msgstr "サイトプレビューを 1 件開いています"
 
+msgid "Failed to load this article"
+msgstr "この記事を読み込めませんでした"
+
 msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
 msgstr "今日の暗号資産マーケットの概況を教えてください：BTC と ETH の値動き、そして過去 24 時間で最も上昇・下落した銘柄。"
 
@@ -1607,6 +1601,9 @@ msgstr "記憶一覧"
 msgid "About this chart"
 msgstr "このチャートについて"
 
+msgid "No chats yet"
+msgstr "チャットはまだありません"
+
 msgid "Unlimited"
 msgstr "無制限"
 
@@ -1630,6 +1627,12 @@ msgstr "Solana 上にあるステーブルコインとそれぞれの量。"
 
 msgid "Only people you follow"
 msgstr "フォローしている人のみ"
+
+msgid "Failed to load this transaction"
+msgstr "この取引を読み込めませんでした"
+
+msgid "Nothing here"
+msgstr "何もありません"
 
 msgid "Others"
 msgstr "その他"
@@ -1771,6 +1774,9 @@ msgstr "トークン検索"
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 と Compound の比較"
 
+msgid "Failed to load files"
+msgstr "ファイルを読み込めませんでした"
+
 msgid "EVM RPC"
 msgstr "EVM RPC"
 
@@ -1876,6 +1882,10 @@ msgstr "ファイルを読み取り"
 msgid "Unwrap"
 msgstr "折り返さない"
 
+#. placeholder {0}: query.trim()
+msgid "No files match “{0}”"
+msgstr "「{0}」に一致するファイルはありません"
+
 msgid "Get today's crypto market brief"
 msgstr "今日の暗号資産マーケット概況"
 
@@ -1887,6 +1897,9 @@ msgstr "{count} 件のマーケットを確認中"
 
 msgid "Preview"
 msgstr "プレビュー"
+
+msgid "Failed to load this trader"
+msgstr "このトレーダーを読み込めませんでした"
 
 msgid "File is too large. The limit is 25 MB."
 msgstr "ファイルが大きすぎます。上限は 25 MB です。"
@@ -2063,9 +2076,6 @@ msgstr "スキルを読み込み"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "Web3の最新動向をチェックして、会話に参加しよう"
 
-msgid "Nothing shared with you yet"
-msgstr "共有されたファイルはまだありません"
-
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "この取引を呼び出し過程と手数料つきでステップごとに説明して：0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -2202,9 +2212,6 @@ msgstr "今後は表示しない"
 msgid "Fear and Greed"
 msgstr "恐怖と貪欲指数"
 
-msgid "Failed to load AI usage."
-msgstr "AI 使用量を読み込めませんでした。"
-
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "パーペチュアル先物 DEX を建玉（OI）順にランキングしてください。"
 
@@ -2270,6 +2277,9 @@ msgstr "フロー"
 
 msgid "Get Feed"
 msgstr "フィードを取得"
+
+msgid "Failed to load AI usage"
+msgstr "AI 使用量を読み込めませんでした"
 
 msgid "Biggest hacks this year"
 msgstr "今年最大のハッキング事件"
@@ -2362,6 +2372,9 @@ msgstr "{files} 件のファイルを編集中"
 msgid "Uploading {0}"
 msgstr "{0} をアップロード中"
 
+msgid "Conversation not found"
+msgstr "会話が見つかりません"
+
 msgid "Decode the Ronin bridge hack"
 msgstr "Ronin ブリッジハックを解読"
 
@@ -2400,9 +2413,6 @@ msgstr "スキルを読み取り"
 
 msgid "BTC Block Reward"
 msgstr "BTC ブロック報酬"
-
-msgid "Couldn’t load this wallet"
-msgstr "このウォレットを読み込めませんでした"
 
 msgid "Fear and Greed Index"
 msgstr "恐怖と貪欲指数"
@@ -2499,10 +2509,6 @@ msgstr "結果を表示"
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} 返信"
-
-#. placeholder {0}: query.trim()
-msgid "No files match “{0}”."
-msgstr "“{0}” に一致するファイルはありません。"
 
 msgid "Smart"
 msgstr "スマート"

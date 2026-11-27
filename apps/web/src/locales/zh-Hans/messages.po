@@ -16,9 +16,6 @@ msgstr ""
 msgid "Period net"
 msgstr "区间净额"
 
-msgid "Group {id} could not be found."
-msgstr "未找到圈子 {id}。"
-
 msgid "Unmute successfully."
 msgstr "已取消隐藏。"
 
@@ -88,9 +85,6 @@ msgstr "无效的链接"
 msgid "Your post was sent to {0}."
 msgstr "你的帖子已发布至{0}。"
 
-msgid "There is no data available to select."
-msgstr "没有可选择的数据。"
-
 #. placeholder {0}: channel.id
 #. placeholder {0}: channel.name
 msgid "Mute /{0}"
@@ -132,6 +126,9 @@ msgstr "<0>完全摊薄估值 (FDV) = 当前价格 x 总供应量</0><1>完全�
 
 msgid "In progress"
 msgstr "进行中"
+
+msgid "No content for the last two weeks"
+msgstr "近两周暂无内容"
 
 msgid "Explored {count} sources"
 msgstr "已探索 {count} 个来源"
@@ -241,9 +238,6 @@ msgstr "请切换你要连接的钱包"
 
 msgid "ROI"
 msgstr "收益率"
-
-msgid "Be the first one to comment!"
-msgstr "还没有人评论哦～快来抢沙发！"
 
 msgid "Top 10"
 msgstr "前 10"
@@ -458,6 +452,9 @@ msgstr "合约所有者无权修改其他地址的代币余额。"
 msgid "Completed Match"
 msgstr "已结束比赛"
 
+msgid "Failed to load this wallet"
+msgstr "加载这个钱包失败"
+
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>市值 = 当前价格 x 流通供应量</0><1>指加密货币流通供应量的总市值。它类似于股票市场的衡量标准，即将每股价格乘以市场上流通的股票（未被内部人员、政府持有和锁定）</1>"
 
@@ -475,6 +472,9 @@ msgstr "加入"
 
 msgid "Both Teams Beat Roshan"
 msgstr "双方均击杀肉山"
+
+msgid "Failed to load the order book"
+msgstr "加载订单簿失败"
 
 msgid "Multi-device login sessions synced successfully."
 msgstr "多设备登录状态已同步完成。"
@@ -524,9 +524,6 @@ msgstr "{count}秒"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
 
-msgid "Couldn’t load this trader"
-msgstr "无法加载此交易者"
-
 msgid "Search settings"
 msgstr "搜索设置"
 
@@ -536,6 +533,9 @@ msgstr "排名 #{0}"
 
 msgid "{teamName} 2H Totals"
 msgstr "{teamName} 下半场总分"
+
+msgid "No redeemed codes yet"
+msgstr "暂无已兑换的兑换码"
 
 msgid "Save Skill"
 msgstr "保存技能"
@@ -567,6 +567,9 @@ msgstr "<0>加密货币生命周期存在的最大发行数量。它与股票市
 
 msgid "{teamName} Corners"
 msgstr "{teamName} 角球"
+
+msgid "No archived chats"
+msgstr "暂无已归档对话"
 
 msgid "Password Verification"
 msgstr "密码验证"
@@ -615,6 +618,9 @@ msgstr "打开"
 
 msgid "Failed to unlike trade."
 msgstr "取消点赞交易动态失败。"
+
+msgid "No bookmarks yet"
+msgstr "暂无收藏"
 
 msgid "No"
 msgstr "否"
@@ -688,6 +694,9 @@ msgstr "未涉及加密货币混合器。"
 
 msgid "Play animations."
 msgstr "播放动画。"
+
+msgid "No memories yet"
+msgstr "暂无记忆"
 
 msgid "Market removed from your favorites"
 msgstr "已将市场从收藏夹移除"
@@ -773,6 +782,9 @@ msgstr "🤑刚刚在领取了一个 #FireflyLuckyDrop 🧧💰✨ {postUrl}"
 
 msgid "Airdrop Scam"
 msgstr "空投骗局"
+
+msgid "Failed to load Firefly AI"
+msgstr "加载 Firefly AI 失败"
 
 msgid "Querying 1 social network"
 msgstr "正在查询 1 个社交网络"
@@ -950,9 +962,6 @@ msgstr "签名消息"
 msgid "The token can be bought."
 msgstr "该代币可购买。"
 
-msgid "Hyperliquid data is unavailable right now."
-msgstr "暂时无法获取 Hyperliquid 数据。"
-
 msgid "Failed to like swap."
 msgstr "点赞失败。"
 
@@ -987,9 +996,6 @@ msgstr "稳定币市值"
 msgid "View similar symbols"
 msgstr "查看名称相似的代币"
 
-msgid "Failed to load token usage."
-msgstr "无法加载 Token 用量。"
-
 msgid "DAOs"
 msgstr "DAOs"
 
@@ -1016,9 +1022,6 @@ msgstr "获取推文"
 
 msgid "Next date"
 msgstr "下一个日期"
-
-msgid "Couldn’t load this market"
-msgstr "无法加载此市场"
 
 msgid "Nickname"
 msgstr "昵称"
@@ -1167,6 +1170,9 @@ msgstr "取消点赞失败。"
 msgid "Sticker"
 msgstr "贴纸"
 
+msgid "No price data"
+msgstr "暂无价格数据"
+
 msgid "API keys"
 msgstr "API 密钥"
 
@@ -1192,9 +1198,6 @@ msgstr "搜索用户"
 msgid "${0} Vol."
 msgstr "${0} 交易量"
 
-msgid "No closed positions found in this wallet"
-msgstr "此钱包中未发现已平仓位"
-
 msgid "Signing in"
 msgstr "登录中"
 
@@ -1212,6 +1215,9 @@ msgstr "查看已平仓位"
 
 msgid "Anti whale can be modified."
 msgstr "反鲸鱼机制可以被修改。"
+
+msgid "Profile not found"
+msgstr "未找到个人资料"
 
 msgid "Insufficient margin."
 msgstr "保证金不足。"
@@ -1423,6 +1429,9 @@ msgstr "失败"
 
 msgid "Show password"
 msgstr "显示密码"
+
+msgid "No connected wallets"
+msgstr "暂无已连接钱包"
 
 msgid "These posts are protected"
 msgstr "这些帖子受保护"
@@ -1670,9 +1679,6 @@ msgstr "未选择选项。"
 msgid "Honeypot related address."
 msgstr "诈骗相关地址。"
 
-msgid "No skills found."
-msgstr "未找到技能。"
-
 msgid "Custom"
 msgstr "自定义"
 
@@ -1722,9 +1728,6 @@ msgstr "你的候补名单申请已通过。"
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[图片]} Video {[视频]} Audio {[音频]} Poll {[投票]} other {}}"
 
-msgid "Order book is unavailable."
-msgstr "订单簿暂不可用。"
-
 msgid "Sending"
 msgstr "发送中"
 
@@ -1760,9 +1763,6 @@ msgstr "正在处理你的技能"
 msgid "What is this token?"
 msgstr "这是什么代币？"
 
-msgid "Failed to load shared chats."
-msgstr "无法加载已分享的聊天。"
-
 msgid "No predictions found"
 msgstr "未找到预测结果"
 
@@ -1780,9 +1780,6 @@ msgstr "获胜"
 
 msgid "Redeem code"
 msgstr "兑换码"
-
-msgid "No chats match your search."
-msgstr "没有与搜索匹配的对话。"
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
@@ -1908,9 +1905,6 @@ msgstr "提现已提交。"
 msgid "Current Positions"
 msgstr "当前持仓"
 
-msgid "No redeemed codes yet."
-msgstr "暂无兑换记录。"
-
 msgid "Choose how Firefly looks to you."
 msgstr "选择 Firefly 的显示外观。"
 
@@ -1994,6 +1988,9 @@ msgstr "获取资料"
 
 msgid "Conversation with {panelTitle}"
 msgstr "与 {panelTitle} 的对话"
+
+msgid "Failed to load GIFs"
+msgstr "加载 GIF 失败"
 
 msgid "Failed to remove from favorites"
 msgstr "从收藏夹移除失败"
@@ -2115,8 +2112,8 @@ msgstr "全球排行榜"
 msgid "Sanctioned address."
 msgstr "黑名单地址。"
 
-msgid "Couldn't load Firefly AI"
-msgstr "无法加载 Firefly AI"
+msgid "No connections"
+msgstr "暂无连接"
 
 msgid "Coming soon"
 msgstr "即将推出"
@@ -2224,6 +2221,9 @@ msgstr "标记"
 
 msgid "Bullish"
 msgstr "看多"
+
+msgid "No skills found"
+msgstr "未找到技能"
 
 msgid "It is wallet retrieved from public verifiable data registries or our entity algorithm. Please add this wallet to set as primary wallet."
 msgstr "这是从公开数据库或我们的算法中检索到的钱包。请先添加此钱包再设置为主钱包。"
@@ -2405,6 +2405,9 @@ msgid "Recast or Quote"
 msgid_plural "Recasts or Quotes"
 msgstr[0] "转发或引用"
 
+msgid "Nothing to configure"
+msgstr "暂无可配置项"
+
 msgid "Mute {handleOrEnsOrAddress}"
 msgstr "隐藏 {handleOrEnsOrAddress}"
 
@@ -2471,8 +2474,8 @@ msgstr "争议中"
 msgid "Empty list"
 msgstr "列表为空"
 
-msgid "Couldn’t load this token"
-msgstr "无法加载此代币"
+msgid "Failed to load this market"
+msgstr "加载这个市场失败"
 
 msgid "No Airdrop Scam"
 msgstr "没有空投骗局"
@@ -2498,9 +2501,6 @@ msgstr "分享你的观点"
 
 msgid "or"
 msgstr "或"
-
-msgid "Channel {id} could not be found."
-msgstr "未找到圈子 {id} 。"
 
 msgid "Network cost"
 msgstr "手续费"
@@ -2604,9 +2604,6 @@ msgstr "未找到相关的 Polymarket 事件。"
 msgid "{payments} payments"
 msgstr "{payments} 笔"
 
-msgid "No order-book data."
-msgstr "暂无订单簿数据。"
-
 msgid "Wins"
 msgstr "胜利"
 
@@ -2700,6 +2697,9 @@ msgstr "删除"
 msgid "Mission: Back to Vice City"
 msgstr "任务：重返罪恶都市"
 
+msgid "No chats match your search"
+msgstr "没有符合搜索的对话"
+
 #. placeholder {0}: post.source
 msgid "Failed to submit report on {0}."
 msgstr "在 {0} 上举报失败。"
@@ -2716,6 +2716,9 @@ msgstr "金额不足"
 
 msgid "ETH Staked"
 msgstr "ETH 质押量"
+
+msgid "Failed to load this token"
+msgstr "加载这个代币失败"
 
 msgid "Drop type"
 msgstr "红包类型"
@@ -2857,14 +2860,14 @@ msgstr "点赞文章失败。"
 msgid "<0/> {0, select, Lens {reposted your} Farcaster {recasted your} Bsky {reposted your} other {reposted your}} <1>{1, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> {0, select, Lens {转发了你的} Farcaster {转发了你的} Bsky {转发了你的} other {转发了你的}} <1>{1, select, Post {帖子} Comment {评论} Quote {引用} Mirror {转发} other {内容}}</1>"
 
+msgid "No tokens used this month yet"
+msgstr "本月暂无代币用量"
+
 msgid "Making {count} wallet lookups"
 msgstr "正在查询 {count} 个钱包"
 
 msgid "Port {port}"
 msgstr "端口 {port}"
-
-msgid "No shared chats."
-msgstr "没有已分享的聊天。"
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "移动端二维码登录已中断。请重试。"
@@ -2903,9 +2906,6 @@ msgstr "只有圈子成员才能回复此帖子。"
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
 msgstr "已结束：<0>{0}</0> 胜出"
-
-msgid "There is no data available for display."
-msgstr "没有可显示的数据。"
 
 msgid "Feed"
 msgstr "帖子"
@@ -2968,6 +2968,9 @@ msgstr "上一个"
 msgid "Failed to upload. Image size exceeds {0}"
 msgstr "上传失败。图片超过最大限制 {0}"
 
+msgid "No Telegram chats yet"
+msgstr "暂无 Telegram 对话"
+
 msgid "User Name should not be blank"
 msgstr "名称不可以为空"
 
@@ -3017,9 +3020,6 @@ msgstr "你的 X 登录状态需要刷新，请在 8 月 15 日前<0>重新连�
 
 msgid "Explore and follow accounts to see the feed"
 msgstr "探索并关注账户，获取新鲜资讯"
-
-msgid "Profile could not be found."
-msgstr "未找到相关个人资料。"
 
 msgid "Muted contents"
 msgstr "已隐藏内容"
@@ -3104,9 +3104,6 @@ msgstr "已结束："
 msgid "User Name should not exceed {extra} characters"
 msgstr "用户名长度不能超过 {extra} 个字符"
 
-msgid "No archived chats."
-msgstr "没有已归档的聊天。"
-
 msgid "Open orders"
 msgstr "当前委托"
 
@@ -3171,12 +3168,11 @@ msgstr "个人简介"
 msgid "Failed to resume session for @{0} on {1}, you can refresh the page to try again."
 msgstr "无法恢复 {1} 上 @{0} 的会话，你可以刷新页面再试一次。"
 
-#. placeholder {0}: resolveSourceName(Source.Posts)
-msgid "Follow more friends to continue exploring on {0}."
-msgstr "去关注更多有趣的人来继续浏览你的 {0} 信息流吧。"
-
 msgid "Close Firefly Wallet"
 msgstr "关闭 Firefly 钱包"
+
+msgid "Failed to load Hyperliquid data"
+msgstr "加载 Hyperliquid 数据失败"
 
 msgid "Code font"
 msgstr "代码字体"
@@ -3232,6 +3228,9 @@ msgstr "跟随系统"
 msgid "Link up to three accounts"
 msgstr "最多连接 3 个账号"
 
+msgid "Failed to load history"
+msgstr "加载历史记录失败"
+
 msgid "Send a transaction"
 msgstr "发送交易"
 
@@ -3262,9 +3261,6 @@ msgstr[0] "次浏览"
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Replied on {0}."
 msgstr "🎭 已在 {0} 评论。"
-
-msgid "No tokens used this month yet."
-msgstr "本月尚未使用 Token。"
 
 msgid "Failed to reconnect X"
 msgstr "重新连接 X 失败"
@@ -3319,6 +3315,9 @@ msgstr "未发现任何在Firefly注册的账号，请更换钱包重试。"
 
 msgid "<0/><1> followed you</1>"
 msgstr "<0/><1> 关注了你</1>"
+
+msgid "Event not found"
+msgstr "未找到活动"
 
 msgid "The token can not be bought."
 msgstr "该代币无法购买。"
@@ -3451,9 +3450,6 @@ msgstr "发送 Solana 交易"
 msgid "Token removed from your Bookmarks."
 msgstr "已取消收藏。"
 
-msgid "There is no data available to display"
-msgstr "没有可显示的数据"
-
 msgid "The user rejected the request."
 msgstr "用户取消了请求。"
 
@@ -3532,9 +3528,6 @@ msgstr "平空"
 msgid "Saved {savedAt}"
 msgstr "保存于 {savedAt}"
 
-msgid "Failed to load archived chats."
-msgstr "无法加载已归档的聊天。"
-
 msgid "Theme"
 msgstr "主题"
 
@@ -3594,6 +3587,9 @@ msgstr "你分享的对话会显示在这里。"
 
 msgid "Zoom out"
 msgstr "缩小"
+
+msgid "Failed to load archived chats"
+msgstr "加载已归档对话失败"
 
 msgid "The code in this link is not valid."
 msgstr "此链接中的兑换码无效。"
@@ -3657,6 +3653,9 @@ msgstr "上传以修改"
 msgid "Sign in within Firefly App"
 msgstr "在 Firefly App 内登录"
 
+msgid "Article not found"
+msgstr "未找到文章"
+
 msgid "Mon"
 msgstr "一"
 
@@ -3707,6 +3706,9 @@ msgstr "无法展示更多内容。"
 
 msgid "The number of token transactions is limited. The number of scam token transactions may be limited (honeypot risk)."
 msgstr "代表的交易次数受限。可疑代币的交易次数可能会被限制（欺诈风险）。"
+
+msgid "Please try again."
+msgstr "请重试。"
 
 msgid "Time Limit"
 msgstr "时间限制"
@@ -3861,9 +3863,6 @@ msgstr "编辑价格"
 msgid "To post in this club you must be a member."
 msgstr "要在此圈子发帖，你必须是成员。"
 
-msgid "Post could not be found."
-msgstr "未找到相关帖子。"
-
 msgid "Update File"
 msgstr "更新文件"
 
@@ -3878,9 +3877,6 @@ msgstr "未发现疑似恶意行为。"
 
 msgid "24h PnL"
 msgstr "24 小时盈亏"
-
-msgid "Failed to load history."
-msgstr "加载历史记录失败。"
 
 msgid "Chains"
 msgstr "链"
@@ -3909,9 +3905,6 @@ msgstr "地图 {0}"
 
 msgid "Sets"
 msgstr "盘数"
-
-msgid "No content for the last two weeks."
-msgstr "最近两周没有内容。"
 
 msgid "Mobile App"
 msgstr "移动端应用"
@@ -4012,6 +4005,9 @@ msgstr "导出"
 msgid "Failed to verify address: {0}"
 msgstr "移除地址失败：{0}"
 
+msgid "No shared chats"
+msgstr "暂无已分享对话"
+
 msgid "Checked 1 market"
 msgstr "已查看 1 个市场"
 
@@ -4031,9 +4027,6 @@ msgstr "被 {0} 和 {1} 关注中"
 
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 截止"
-
-msgid "No connections available."
-msgstr "暂无可用连接。"
 
 msgid "Unlock Access"
 msgstr "解锁访问"
@@ -4120,9 +4113,6 @@ msgstr "回复通知"
 msgid "Collapse"
 msgstr "收起"
 
-msgid "No open orders found."
-msgstr "未发现挂单"
-
 msgid "Fiat-Backed Stablecoins"
 msgstr "法币抵押稳定币"
 
@@ -4175,9 +4165,6 @@ msgstr "端口 {port} · {path}"
 msgid "Wrap"
 msgstr "换行"
 
-msgid "Could not load your files."
-msgstr "无法加载你的文件。"
-
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth 点赞了你的交易"
 
@@ -4221,9 +4208,6 @@ msgstr "在 {sourceName} 上隐藏 @{0} 失败。"
 
 msgid "1H"
 msgstr "1小时"
-
-msgid "Nothing to configure here."
-msgstr "这里没有可配置的内容。"
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -4272,9 +4256,6 @@ msgstr "点赞失败。"
 
 msgid "Stream"
 msgstr "直播"
-
-msgid "No available wallet."
-msgstr "没有可用的钱包。"
 
 msgid "Current"
 msgstr "当前"
@@ -4491,6 +4472,9 @@ msgstr "回滚到 v{0}"
 msgid "Failed to prepare the share image."
 msgstr "分享图片准备失败。"
 
+msgid "Failed to load memories"
+msgstr "加载记忆失败"
+
 msgid "Voted"
 msgstr "已投票"
 
@@ -4590,6 +4574,9 @@ msgstr "24小时成交量"
 msgid "Article collected successfully!"
 msgstr "文章铸造收集成功！"
 
+msgid "No closed positions"
+msgstr "暂无已平仓"
+
 msgid "Up to 7 days can be set as the scheduled time. Please reset it"
 msgstr "发布时间最多可设置 7 天内。请重新设置"
 
@@ -4640,8 +4627,8 @@ msgstr "预估手续费"
 msgid "US Dollar (USD)"
 msgstr "美元 (USD)"
 
-msgid "Couldn’t load this article"
-msgstr "无法加载此文章"
+msgid "Failed to load account data"
+msgstr "加载账户数据失败"
 
 #. placeholder {0}: skill.argumentHint
 msgid "Use it with <0>/{name} {0}</0>"
@@ -4670,6 +4657,9 @@ msgstr "版本"
 msgid "Scroll categories left"
 msgstr "向左滚动分类"
 
+msgid "Failed to load price data"
+msgstr "加载价格数据失败"
+
 #. placeholder {0}: channel.name
 msgid "Confirm you want to mute /{0}?"
 msgstr "你确定要隐藏 /{0} 吗？"
@@ -4679,6 +4669,9 @@ msgstr "无法打开该 X 帖子，请重试。"
 
 msgid "Media post"
 msgstr "媒体帖子"
+
+msgid "Failed to load this skill"
+msgstr "加载这个技能失败"
 
 msgid "No profile found"
 msgstr "找不到任何账户"
@@ -4824,9 +4817,6 @@ msgstr "<0>你</0> 点赞了"
 msgid "You have joined the club."
 msgstr "你已加入圈子。"
 
-msgid "Failed to load API keys."
-msgstr "API 密钥加载失败。"
-
 msgid "The user canceled the operation."
 msgstr "用户已取消操作。"
 
@@ -4851,9 +4841,6 @@ msgstr "你已经滑到底部啦～"
 
 msgid "View"
 msgstr "查看"
-
-msgid "No matching token"
-msgstr "未匹配到代币"
 
 msgid "Sign typed data"
 msgstr "签名类型化数据"
@@ -4933,9 +4920,6 @@ msgstr "总击杀单双"
 msgid "Linked"
 msgstr "已关联"
 
-msgid "Club could not be found."
-msgstr "未找到圈子。"
-
 msgid "Hide small transactions(<$100)"
 msgstr "隐藏小额交易（<$100）"
 
@@ -4944,6 +4928,9 @@ msgstr "永不过期"
 
 msgid "No fake KYC found."
 msgstr "不涉及虚假 KYC。"
+
+msgid "Sign in and try again."
+msgstr "请登录后重试。"
 
 msgid "No whitelist"
 msgstr "没有白名单"
@@ -4989,6 +4976,9 @@ msgstr "未找到代币"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "对不起，我们未找到此代币"
+
+msgid "Failed to load connectors"
+msgstr "加载连接器失败"
 
 msgid "Large"
 msgstr "大"
@@ -5045,6 +5035,9 @@ msgstr "写入文件"
 msgid "Leverage"
 msgstr "杠杆"
 
+msgid "No wallets"
+msgstr "暂无钱包"
+
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -5059,9 +5052,6 @@ msgstr "连接 Firefly"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "提案已添加到收藏夹"
-
-msgid "No any positions found in this wallet"
-msgstr "当前钱包未找到任何持仓"
 
 msgid "Order C"
 msgstr "订单 C"
@@ -5156,9 +5146,6 @@ msgstr "所有钱包"
 msgid "Recovery phrase"
 msgstr "助记词"
 
-msgid "GIFs could not be loaded"
-msgstr "无法加载 GIF"
-
 msgid "Failed to remove bookmark."
 msgstr "移除收藏失败。"
 
@@ -5191,6 +5178,9 @@ msgstr "裁剪媒体"
 
 msgid "Market"
 msgstr "市场"
+
+msgid "Club not found"
+msgstr "未找到俱乐部"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 授权额度"
@@ -5240,6 +5230,9 @@ msgstr[0] "转发"
 
 msgid "Hide results"
 msgstr "收起结果"
+
+msgid "No skills yet"
+msgstr "暂无技能"
 
 msgid "Failed to connect on {source}"
 msgstr "在 {source} 上连接失败。"
@@ -5413,6 +5406,9 @@ msgstr "价格高于 {0}"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "多空双方之间当前支付的每小时资金费率。"
 
+msgid "Failed to load token usage"
+msgstr "加载代币用量失败"
+
 msgid "Vote"
 msgstr "投票"
 
@@ -5466,9 +5462,6 @@ msgstr "禁止！请检查你的权限。"
 msgid "1st Half"
 msgstr "上半场"
 
-msgid "Couldn’t load this transaction"
-msgstr "无法加载此交易"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Limits: <0>{0} posts/day</0> with {1}-minute intervals (applies to posts, replies, and quotes)."
@@ -5498,17 +5491,11 @@ msgstr "问问 Firefly AI"
 msgid "Select order book unit"
 msgstr "选择订单簿单位"
 
-msgid "No active positions found in this wallet"
-msgstr "此钱包中未发现持仓"
-
 msgid "Please switch to the wallet associated with your Lens account for signature."
 msgstr "请切换至 Lens 关联钱包以签名。"
 
 msgid "No mint function"
 msgstr "没有铸造功能"
-
-msgid "Couldn’t load price data for this token"
-msgstr "无法加载该代币的价格数据"
 
 msgid "Follow-up suggestions"
 msgstr "追问建议"
@@ -5654,11 +5641,17 @@ msgstr "Farcaster 上已验证地址"
 msgid "Collect for {0} {nativeSymbol}"
 msgstr "花费 {0} {nativeSymbol} 铸造收集"
 
+msgid "Failed to load skills"
+msgstr "加载技能失败"
+
 msgid "Remove attached card"
 msgstr "移除附加的卡片"
 
 msgid "Proxy contract"
 msgstr "代理合约"
+
+msgid "No comments yet"
+msgstr "暂无评论"
 
 msgid "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
 msgstr "抱歉，此钱包已绑定到另一个 Firefly 账户。请尝试使用其他钱包。"
@@ -5711,6 +5704,9 @@ msgstr "在 {0} 上回复失败。"
 
 msgid "Opening 1 site preview"
 msgstr "正在打开 1 个站点预览"
+
+msgid "Failed to load this article"
+msgstr "加载这篇文章失败"
 
 msgid "Account or App Password"
 msgstr "账号或应用软件密码"
@@ -5882,6 +5878,9 @@ msgstr "关于此图表"
 msgid "Hide token"
 msgstr "隐藏代币"
 
+msgid "No chats yet"
+msgstr "暂无对话"
+
 #. placeholder {0}: formatBalance(x.amount, x.decimals)
 msgid "no less than {0}"
 msgstr "不少于 {0}"
@@ -5984,8 +5983,14 @@ msgstr "已通过"
 msgid "Only people you follow"
 msgstr "只有你关注的人"
 
+msgid "Failed to load this transaction"
+msgstr "加载这笔交易失败"
+
 msgid "Manage the accounts, wallets, and clubs that you’ve muted."
 msgstr "管理您已隐藏的账号，钱包和圈子。"
+
+msgid "Nothing here"
+msgstr "这里什么都没有"
 
 msgid "Chart"
 msgstr "图表"
@@ -6017,17 +6022,11 @@ msgstr "不该拒绝时却拒绝了"
 msgid "Round Handicap"
 msgstr "回合让分"
 
-msgid "Failed to load connectors."
-msgstr "加载连接器失败。"
-
 msgid "The account you are trying to log in with is already linked to a different Firefly account."
 msgstr "你尝试登录的账户已绑定其他Firefly 账户。"
 
 msgid "Unpin"
 msgstr "取消置顶"
-
-msgid "Be the first to share your take!"
-msgstr "来第一个分享你的观点吧！"
 
 msgid "Something went wrong"
 msgstr "发生未知错误。"
@@ -6141,6 +6140,9 @@ msgid "# Attention item"
 msgid_plural "# Attention items"
 msgstr[0] "# 中风险项"
 
+msgid "Failed to load shared chats"
+msgstr "加载已分享对话失败"
+
 msgid "Open Firefly App"
 msgstr "打开 Firefly 应用"
 
@@ -6149,9 +6151,6 @@ msgstr "打开 Firefly 应用"
 msgid "# Mini App"
 msgid_plural "# Mini Apps"
 msgstr[0] "# 个小程序"
-
-msgid "No chart data available"
-msgstr "暂无图表数据"
 
 msgid "Hide more comments"
 msgstr "隐藏更多评论"
@@ -6275,9 +6274,6 @@ msgstr "刚刚"
 msgid "Game {0}"
 msgstr "第 {0} 局"
 
-msgid "Failed to load memories."
-msgstr "无法加载记忆。"
-
 msgid "After fees"
 msgstr "已扣手续费"
 
@@ -6328,9 +6324,6 @@ msgstr "全屏"
 msgid "Redeeming your code..."
 msgstr "正在兑换..."
 
-msgid "Failed to load redemption history."
-msgstr "加载兑换记录失败。"
-
 msgid "Map Handicap"
 msgstr "地图让分"
 
@@ -6380,9 +6373,6 @@ msgstr "🙌 刚刚投了 “{0}”"
 msgid "You can set one or multiple rules to be eligible to win a Lucky Drop."
 msgstr "你可以设置一个或多个规则，作为领取红包的条件。"
 
-msgid "No positions found."
-msgstr "未发现持仓"
-
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
 msgid "# chat deleted"
 msgid_plural "# chats deleted"
@@ -6417,9 +6407,6 @@ msgstr "字节码"
 
 msgid "Inhibitor Handicap"
 msgstr "抑制器让分"
-
-msgid "Failed to load skills."
-msgstr "无法加载技能。"
 
 msgid "No price history yet"
 msgstr "暂无价格历史"
@@ -6618,6 +6605,9 @@ msgstr "开启通知，重要动态不错过"
 msgid "Everyone"
 msgstr "任何人"
 
+msgid "Failed to load files"
+msgstr "加载文件失败"
+
 msgid "EVM RPC"
 msgstr "EVM RPC"
 
@@ -6644,6 +6634,9 @@ msgstr[0] "# 月"
 
 msgid "Hide password"
 msgstr "隐藏密码"
+
+msgid "Failed to load API keys"
+msgstr "加载 API 密钥失败"
 
 msgid "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "此代币由其宣称的团队发行。一些骗局会创建同名的知名代币来骗取用户的资产。"
@@ -6755,9 +6748,6 @@ msgstr "未发现个人地址的税务变更。"
 msgid "@Me"
 msgstr "@Me"
 
-msgid "No memories yet."
-msgstr "暂无记忆。"
-
 msgid "View Finished"
 msgstr "查看已结束赛事"
 
@@ -6804,9 +6794,6 @@ msgstr "投资组合账户价值"
 
 msgid "Connected"
 msgstr "已连接"
-
-msgid "No holders found."
-msgstr "未发现持有人"
 
 msgid "Buy"
 msgstr "买入"
@@ -6869,6 +6856,9 @@ msgstr "主账号"
 #. placeholder {0}: notification.post.type
 msgid "<0/> mentioned you in a <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/>在一个<1>{0, select, Post {帖子} Comment {评论} Quote {引用} Mirror {转发} other {帖子}}中提到了你</1>"
+
+msgid "No users found"
+msgstr "未找到用户"
 
 #. placeholder {0}: outcomeLabel || '-'
 msgid "Trade {0}"
@@ -6998,9 +6988,6 @@ msgstr "双方都击杀男爵"
 msgid "Unwrap"
 msgstr "不换行"
 
-msgid "No chats yet."
-msgstr "还没有对话。"
-
 msgid "Failed to unlike the comment."
 msgstr "评论取消点赞失败。"
 
@@ -7048,6 +7035,9 @@ msgstr "重置密码"
 
 msgid "Superfortune"
 msgstr "Superfortune"
+
+msgid "Failed to load this trader"
+msgstr "加载这位交易者失败"
 
 msgid "Post collected successfully!"
 msgstr "帖子铸造收集成功！"
@@ -7145,6 +7135,9 @@ msgstr "使用邮箱继续"
 msgid "Failed to download image. Please try again later."
 msgstr "图片下载失败，请重试。"
 
+msgid "Token ${symbol} not found"
+msgstr "未找到代币 ${symbol}"
+
 msgid "Lens"
 msgstr "Lens"
 
@@ -7227,9 +7220,6 @@ msgstr "连接 {name} 失败"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "该钱包已被标记为存在安全风险。请不要信任或与其进行任何交互。避免任何交易或分享敏感信息。请保持警惕！"
-
-msgid "Failed to load this skill."
-msgstr "无法加载此技能。"
 
 msgid "Sold"
 msgstr "已售出"
@@ -7401,6 +7391,9 @@ msgstr "庆祝"
 
 msgid "Create an API key on OKX"
 msgstr "在 OKX 创建 API 密钥"
+
+msgid "No wallet for tipping"
+msgstr "暂无可用于打赏的钱包"
 
 msgid "View on explorer"
 msgstr "在区块链浏览器查看"
@@ -7644,6 +7637,9 @@ msgstr "成功更新个人资料"
 msgid "Standard"
 msgstr "标准"
 
+msgid "Post not found"
+msgstr "未找到帖子"
+
 msgid "No posts in this club yet"
 msgstr "这个圈子暂无帖子"
 
@@ -7652,9 +7648,6 @@ msgstr "表情"
 
 msgid "What have they been focused on lately?"
 msgstr "TA 最近在关注什么？"
-
-msgid "Token ${symbol} could not be found."
-msgstr "未找到代币 ${symbol} 。"
 
 msgid "Polymarket"
 msgstr "Polymarket"
@@ -7667,6 +7660,9 @@ msgstr "账户连接"
 
 msgid "Updating memory"
 msgstr "正在更新记忆"
+
+msgid "Failed to load top traders"
+msgstr "加载顶尖交易者失败"
 
 msgid "Delete all chats"
 msgstr "删除全部聊天"
@@ -7739,17 +7735,11 @@ msgstr "请求错误。请检查你的请求。"
 msgid "Detailed"
 msgstr "详细"
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "对不起，未找到合适的地址用来打赏。"
-
 msgid "Cancel order"
 msgstr "取消订单"
 
 msgid "Follow me"
 msgstr "关注我"
-
-msgid "No matching users"
-msgstr "未找到匹配用户"
 
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ 开启浏览器通知，交易动态实时掌握。"
@@ -7857,6 +7847,9 @@ msgstr "未发布"
 
 msgid "Disconnected from your Firefly account"
 msgstr "已与你的 Firefly 账户断开绑定"
+
+msgid "Trader not found"
+msgstr "未找到交易者"
 
 msgid "No blackmail activities involved."
 msgstr "未发现勒索行为。"
@@ -8113,9 +8106,6 @@ msgstr "个人资料"
 msgid "Failed to create red packet"
 msgstr "创建红包失败"
 
-msgid "Failed to load AI usage."
-msgstr "AI 用量加载失败。"
-
 msgid "Check out my LuckyDrop 🧧💰✨ on Firefly mobile app or desktop!"
 msgstr "快来 Firefly 移动端应用或者网页版领取我的红包🧧💰✨ ！"
 
@@ -8131,9 +8121,6 @@ msgstr "在此输入兑换码"
 
 msgid "End Date"
 msgstr "结束日期"
-
-msgid "The page could not be found."
-msgstr "找不到该页面。"
 
 msgid "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."
 msgstr "仅当您刚刚在 Firefly 上选择了用 Telegram 登录时才继续。如果这个链接是别人发给您的，请取消。"
@@ -8167,6 +8154,9 @@ msgstr "正在回复"
 
 msgid "Switch outcome"
 msgstr "切换结果"
+
+msgid "Nothing to select"
+msgstr "暂无可选项"
 
 msgid "Hide"
 msgstr "隐藏"
@@ -8418,6 +8408,9 @@ msgstr "管理"
 msgid "Claim Now"
 msgstr "立即领取"
 
+msgid "Failed to load AI usage"
+msgstr "加载 AI 用量失败"
+
 msgid "No Draw"
 msgstr "无平局"
 
@@ -8427,6 +8420,9 @@ msgstr "最多{0}个接收方"
 
 msgid "General"
 msgstr "通用"
+
+msgid "Channel {id} not found"
+msgstr "未找到频道 {id}"
 
 msgid "Mark Price"
 msgstr "标记价格"
@@ -8451,6 +8447,9 @@ msgstr "7天"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "白名单功能未启用。如果存在白名单，某些地址可能无法正常交易（欺诈风险）。"
+
+msgid "Failed to load redemption history"
+msgstr "加载兑换记录失败"
 
 msgid "No traders on the leaderboard yet"
 msgstr "排行榜暂无交易者"
@@ -8526,6 +8525,9 @@ msgstr "断开绑定失败。"
 
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/> 和 <1/> 点赞了你的<2>交易</2>"
+
+msgid "No order book data"
+msgstr "暂无订单簿数据"
 
 msgid "Loading markets"
 msgstr "正在加载市场"
@@ -8663,8 +8665,8 @@ msgstr "搜索圈子"
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "此操作无法撤销，您将丢失您的草稿。"
 
-msgid "No Hyperliquid trader found."
-msgstr "未找到该 Hyperliquid 交易员。"
+msgid "No positions"
+msgstr "暂无仓位"
 
 msgid "Margin added."
 msgstr "保证金已添加。"
@@ -8707,9 +8709,6 @@ msgstr "世界杯"
 
 msgid "Text"
 msgstr "文本"
-
-msgid "Add your first skill"
-msgstr "添加你的第一个技能"
 
 msgid "Reauthorize connected account"
 msgstr "重新授权已链接账号"
@@ -8805,9 +8804,6 @@ msgstr "该钱包地址已绑定其他Firefly账户。"
 msgid "You are not eligible to claim this red packet"
 msgstr "你不符合领取此红包的条件"
 
-msgid "Article could not be found"
-msgstr "未找到相关文章"
-
 msgid "Contract address."
 msgstr "合约地址。"
 
@@ -8816,9 +8812,6 @@ msgstr "[引用]"
 
 msgid "Making {count} trade lookups"
 msgstr "正在查询 {count} 次交易数据"
-
-msgid "Account data is unavailable."
-msgstr "账户数据暂不可用。"
 
 msgid "<0>{userName}</0> copied your <1>transaction</1>"
 msgstr "<0>{userName}</0> 跟单了你的<1>交易</1>"
@@ -8831,9 +8824,6 @@ msgstr "在一行内滚动展示推理与工具调用，完成后折叠为“已
 
 msgid "Type filter"
 msgstr "类型筛选"
-
-msgid "No price data."
-msgstr "无价格数据。"
 
 msgid "Fri"
 msgstr "五"
@@ -8926,9 +8916,6 @@ msgstr "<0>Farcaster OG 徽章</0> - 授予在 Lens 上验证了 Farcaster 账�
 msgid "BTC Block Reward"
 msgstr "BTC 区块奖励"
 
-msgid "Couldn’t load this wallet"
-msgstr "无法加载此钱包"
-
 msgid "Fear and Greed Index"
 msgstr "恐惧贪婪指数"
 
@@ -8980,9 +8967,6 @@ msgstr "价值 {value} 的 {from} 为 {to}"
 
 msgid "This Lens account has expired, please log in again."
 msgstr "此 Lens 账号已过期，请重新登录。"
-
-msgid "Event could not be found."
-msgstr "未找到该活动。"
 
 msgid "Non-honeypot related address."
 msgstr "非诈骗相关地址。"
@@ -9065,9 +9049,6 @@ msgstr "市场视图"
 
 msgid "Enter your username and password to sign in instantly"
 msgstr "请输入用户名和密码以立即登录"
-
-msgid "No connected wallet."
-msgstr "没有连接任何钱包。"
 
 msgid "Failed to create schedule post."
 msgstr "创建定时帖失败。"
@@ -9183,9 +9164,6 @@ msgstr[0] "# 篇帖子"
 msgid "Running {count} commands"
 msgstr "正在运行 {count} 条命令"
 
-msgid "No files match “{trimmedQuery}”."
-msgstr "没有与“{trimmedQuery}”匹配的文件。"
-
 msgid "New Take"
 msgstr "新观点"
 
@@ -9248,6 +9226,9 @@ msgstr "欧元 (EUR)"
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "订单已成交：{side} {amount} {coin}"
 
+msgid "Group {id} not found"
+msgstr "未找到群组 {id}"
+
 msgid "Showing all"
 msgstr "已显示全部"
 
@@ -9292,6 +9273,9 @@ msgstr "交易"
 msgid "OK"
 msgstr "确定"
 
+msgid "No files match “{trimmedQuery}”"
+msgstr "没有与“{trimmedQuery}”匹配的文件"
+
 msgid "Final price"
 msgstr "最终价格"
 
@@ -9307,9 +9291,6 @@ msgstr "小组赛"
 
 msgid "Would you like to restore it?"
 msgstr "是否恢复？"
-
-msgid "Top traders are unavailable right now."
-msgstr "暂时无法获取顶级交易员。"
 
 msgid "Smart"
 msgstr "智能"
@@ -9331,6 +9312,9 @@ msgstr "剩余"
 
 msgid "Cancel recast successfully"
 msgstr "成功取消转发"
+
+msgid "No chart data"
+msgstr "暂无图表数据"
 
 msgid "Chat preferences are saved on this device."
 msgstr "对话偏好保存在此设备上。"

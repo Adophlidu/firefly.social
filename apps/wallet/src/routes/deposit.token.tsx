@@ -73,11 +73,7 @@ function DepositTokenPage() {
                         }}
                     />
                 ) : (
-                    <NoResultsFallback
-                        size="md"
-                        illustration={NoDataIllustration}
-                        message={<Trans>No tokens available</Trans>}
-                    />
+                    <NoResultsFallback size="md" illustration={NoDataIllustration} message={<Trans>No tokens</Trans>} />
                 )}
             </div>
         </>

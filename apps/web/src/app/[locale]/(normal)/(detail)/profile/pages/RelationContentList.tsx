@@ -18,7 +18,7 @@ interface RelationContentListProps {
 export function RelationContentList({ category }: RelationContentListProps) {
     const { profile } = ProfileRelationContext.useContainer();
     if (!profile) {
-        return <NoResultsFallback message={<Trans>There is no data available for display.</Trans>} />;
+        return <NoResultsFallback message={<Trans>Nothing here</Trans>} />;
     }
 
     const followCategory = category as FollowCategory;
@@ -31,6 +31,6 @@ export function RelationContentList({ category }: RelationContentListProps) {
             return <MutualFollowersList profileId={profile.profileId} source={profile.source} />;
         default:
             safeUnreachable(followCategory);
-            return <NoResultsFallback message={<Trans>There is no data available for display.</Trans>} />;
+            return <NoResultsFallback message={<Trans>Nothing here</Trans>} />;
     }
 }

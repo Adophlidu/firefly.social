@@ -50,7 +50,7 @@ const QuotaErrorState = memo(function QuotaErrorState({
     return (
         <div role="alert" className={CHAT_GATE_CARD_CLASS_NAME}>
             <h2 className="text-xl font-bold text-main">
-                <Trans>Couldn't load Firefly AI</Trans>
+                <Trans>Failed to load Firefly AI</Trans>
             </h2>
             <p className="mx-auto mt-2 max-w-[340px] text-sm font-medium leading-[22.75px] text-second">
                 <Trans>Check your connection and try again.</Trans>

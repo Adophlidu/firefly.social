@@ -52,7 +52,7 @@ export const listsCategory: CatalogCategory = {
             slug: 'grid-list-in-page',
             title: 'Grid List In Page',
             description:
-                'Live @dimensiondev/ui/GridListInPage — infinite-scroll grid page shell around VirtualGridList + VirtualListFooter, with a not-found state. noResultsMessage defaults to a <Trans>-built "There is no data available for display." when omitted (and NoResultsFallbackProps.message, if set, wins over both). Takes queryResult as a plain {data, hasNextPage, fetchNextPage, isFetchingNextPage, isFetching} shape (InfiniteQueryResultLike), not a hard @tanstack/react-query dependency. apps/web wraps this with the login-gate check (useIsLogin/NotLoginFallback) and scroll-position restoration (useGlobalState) — real app coupling, so those stay in components/GridListInPage.tsx as a thin wrapper passing loginFallback/VirtualGridListProps.initialTopMostItemIndex through.',
+                'Live @dimensiondev/ui/GridListInPage — infinite-scroll grid page shell around VirtualGridList + VirtualListFooter, with a not-found state. noResultsMessage defaults to "Nothing here" when omitted (and NoResultsFallbackProps.message, if set, wins over both). Takes queryResult as a plain {data, hasNextPage, fetchNextPage, isFetchingNextPage, isFetching} shape (InfiniteQueryResultLike), not a hard @tanstack/react-query dependency. apps/web wraps this with the login-gate check (useIsLogin/NotLoginFallback) and scroll-position restoration (useGlobalState) — real app coupling, so those stay in components/GridListInPage.tsx as a thin wrapper passing loginFallback/VirtualGridListProps.initialTopMostItemIndex through.',
             examples: [
                 {
                     render: <GridListInPageDemo />,

@@ -186,7 +186,7 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
     const hasAnyPositions = activePositions.length > 0 || closedPositions.length > 0;
 
     // Outside the p-4 list shell, so it lines up with other tabs' empty states.
-    if (!hasAnyPositions) return <PositionEmptyState message={<Trans>No any positions found in this wallet</Trans>} />;
+    if (!hasAnyPositions) return <PositionEmptyState message={<Trans>No positions</Trans>} />;
 
     return (
         <div className="p-4">
@@ -217,7 +217,7 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
                         }}
                     />
                 ) : (
-                    <PositionEmptyState message={<Trans>No active positions found in this wallet</Trans>} />
+                    <PositionEmptyState message={<Trans>No open positions</Trans>} />
                 )}
 
                 {hasAnyPositions ? (
@@ -253,7 +253,7 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
                                     )}
                                 </div>
                             ) : (
-                                <PositionEmptyState message={<Trans>No closed positions found in this wallet</Trans>} />
+                                <PositionEmptyState message={<Trans>No closed positions</Trans>} />
                             )
                         ) : null}
                     </div>

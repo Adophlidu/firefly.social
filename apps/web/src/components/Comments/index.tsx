@@ -98,7 +98,7 @@ export const CommentList = memo<CommentListProps>(function CommentList({
                 NoResultsFallbackProps={{
                     size: 'md',
                     icon: <MailIcon />,
-                    message: <Trans>Be the first one to comment!</Trans>,
+                    message: <Trans>No comments yet</Trans>,
                 }}
             />
             {queryResult.data.length <= 0 ? (

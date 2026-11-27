@@ -109,7 +109,7 @@ describe('ChatMemorySettings', () => {
 
     test('shows the empty state and the agent input', () => {
         renderSettings({ memories: [], count: 0, limit: 100, categories: [...categories] });
-        expect(screen.getByText('No memories yet.')).toBeTruthy();
+        expect(screen.getByText('No memories yet')).toBeTruthy();
         expect(screen.getByPlaceholderText('Tell Firefly what to remember')).toBeTruthy();
         expect((screen.getByRole('button', { name: 'Export memory' }) as HTMLButtonElement).disabled).toBe(true);
     });

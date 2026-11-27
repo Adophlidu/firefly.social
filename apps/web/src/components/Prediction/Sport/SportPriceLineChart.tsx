@@ -768,7 +768,7 @@ export const SportPriceLineChart = memo(function SportPriceLineChart({
     if (error || !data?.length) {
         return (
             <div style={{ height: chartHeight }} className="box-content flex w-full pb-2 pt-6">
-                <NoResultsFallback size="sm" fill message={<Trans>No chart data available</Trans>} />
+                <NoResultsFallback size="sm" fill message={<Trans>No chart data</Trans>} />
             </div>
         );
     }

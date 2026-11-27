@@ -18,9 +18,7 @@ export default function ChannelNotFound() {
     return (
         <NotFound
             backText={isLens ? <Trans>Group</Trans> : <Trans>Channel</Trans>}
-            text={
-                isLens ? <Trans>Group {id} could not be found.</Trans> : <Trans>Channel {id} could not be found.</Trans>
-            }
+            text={isLens ? <Trans>Group {id} not found</Trans> : <Trans>Channel {id} not found</Trans>}
             search={{
                 text: <Trans>Search {id}</Trans>,
                 searchText: id,

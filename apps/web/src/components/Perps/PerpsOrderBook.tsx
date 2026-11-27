@@ -278,7 +278,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                         role="alert"
                         size="sm"
                         fill
-                        message={<Trans>Order book is unavailable.</Trans>}
+                        message={<Trans>Failed to load the order book</Trans>}
                         onRetry={onRetry}
                     />
                 ) : null}
@@ -319,7 +319,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                     </>
                 ) : null}
                 {!isLoading && !error && asks.length === 0 && bids.length === 0 ? (
-                    <NoResultsFallback size="sm" fill message={<Trans>No order-book data.</Trans>} />
+                    <NoResultsFallback size="sm" fill message={<Trans>No order book data</Trans>} />
                 ) : null}
             </div>
         </section>

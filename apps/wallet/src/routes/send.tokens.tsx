@@ -106,11 +106,7 @@ function SelectTokenPage() {
                         <LoadingIcon />
                     </div>
                 ) : !data.length ? (
-                    <NoResultsFallback
-                        size="md"
-                        illustration={NoDataIllustration}
-                        message={<Trans>No tokens available</Trans>}
-                    />
+                    <NoResultsFallback size="md" illustration={NoDataIllustration} message={<Trans>No tokens</Trans>} />
                 ) : (
                     <SendTokenList
                         tokens={tokens}

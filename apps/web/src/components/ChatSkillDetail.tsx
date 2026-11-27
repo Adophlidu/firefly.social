@@ -93,7 +93,7 @@ export const ChatSkillDetail = memo(function ChatSkillDetail({ name, onBack }: {
                 {detail.error ? (
                     <LoadErrorFallback
                         size="md"
-                        message={<Trans>Failed to load this skill.</Trans>}
+                        message={<Trans>Failed to load this skill</Trans>}
                         description={detail.error.message}
                         onRetry={() => void detail.refetch()}
                     />

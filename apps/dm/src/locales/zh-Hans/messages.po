@@ -108,6 +108,9 @@ msgstr "{0} 位成员"
 msgid "30-day average"
 msgstr "30 日均值"
 
+msgid "Failed to load this wallet"
+msgstr "加载这个钱包失败"
+
 msgid "Expand"
 msgstr "展开"
 
@@ -120,9 +123,6 @@ msgstr "未更新"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
 
-msgid "Couldn’t load this trader"
-msgstr "无法加载此交易者"
-
 msgid "Save Skill"
 msgstr "保存技能"
 
@@ -134,6 +134,9 @@ msgstr "敷衍了事"
 
 msgid "Open"
 msgstr "打开"
+
+msgid "No bookmarks yet"
+msgstr "暂无收藏"
 
 msgid "Previous month"
 msgstr "上个月"
@@ -231,9 +234,6 @@ msgstr "获取推文"
 
 msgid "Next date"
 msgstr "下一个日期"
-
-msgid "Couldn’t load this market"
-msgstr "无法加载此市场"
 
 msgid "{formatted} raw units"
 msgstr "{formatted}（原始单位）"
@@ -417,6 +417,9 @@ msgstr "发送中"
 msgid "{0} reposts"
 msgstr "{0} 转发"
 
+msgid "Failed to load messages"
+msgstr "加载消息失败"
+
 msgid "Retry Stream"
 msgstr "重试"
 
@@ -432,6 +435,9 @@ msgstr "播放器发生无法恢复的错误。"
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "授权 {who} 支出 {formatted} {0}"
+
+msgid "Say hello."
+msgstr "打个招呼吧。"
 
 msgid "Scroll tabs left"
 msgstr "向左滚动标签"
@@ -461,6 +467,9 @@ msgstr "获取资料"
 msgid "Payment requested"
 msgstr "已请求支付"
 
+msgid "Failed to load GIFs"
+msgstr "加载 GIF 失败"
+
 msgid "Host"
 msgstr "主持人"
 
@@ -487,6 +496,9 @@ msgstr "用户名不可用"
 
 msgid "Ask anything"
 msgstr "问点什么"
+
+msgid "Failed to load people"
+msgstr "加载用户失败"
 
 msgid "Files must be under 50 MB."
 msgstr "文件大小必须小于 50 MB。"
@@ -576,8 +588,8 @@ msgstr "争议中"
 msgid "Empty list"
 msgstr "列表为空"
 
-msgid "Couldn’t load this token"
-msgstr "无法加载此代币"
+msgid "Failed to load this market"
+msgstr "加载这个市场失败"
 
 msgid "Editing 1 file"
 msgstr "正在编辑 1 个文件"
@@ -621,6 +633,9 @@ msgstr "删除"
 msgid "ETH Staked"
 msgstr "ETH 质押量"
 
+msgid "Failed to load this token"
+msgstr "加载这个代币失败"
+
 msgid "Processing…"
 msgstr "处理中…"
 
@@ -657,9 +672,6 @@ msgstr "已关闭"
 msgid "Sun"
 msgstr "日"
 
-msgid "There is no data available for display."
-msgstr "暂无可显示的数据。"
-
 msgid "Feed"
 msgstr "帖子"
 
@@ -668,6 +680,9 @@ msgstr "登录或注册 Firefly"
 
 msgid "Net assets"
 msgstr "净资产"
+
+msgid "No Telegram chats yet"
+msgstr "暂无 Telegram 对话"
 
 msgid "User Name should not be blank"
 msgstr "名称不可以为空"
@@ -706,13 +721,13 @@ msgstr "端口 {list} · {path}"
 msgid "Loading {count} skills"
 msgstr "正在加载 {count} 个技能"
 
-msgid "People could not be loaded"
-msgstr "无法加载用户"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# 个身份"
+
+msgid "Failed to load history"
+msgstr "加载历史记录失败"
 
 msgid "Today"
 msgstr "今天"
@@ -752,9 +767,6 @@ msgstr "净值"
 
 msgid "Send Solana Transaction"
 msgstr "发送 Solana 交易"
-
-msgid "There is no data available to display"
-msgstr "没有可显示的数据"
 
 msgid "Article"
 msgstr "文章"
@@ -845,9 +857,6 @@ msgstr "正在上传…"
 
 msgid "Update File"
 msgstr "更新文件"
-
-msgid "Failed to load history."
-msgstr "加载历史记录失败。"
 
 msgid "Bitcoin network"
 msgstr "比特币网络"
@@ -1007,11 +1016,11 @@ msgstr "连接"
 msgid "Payment request sent"
 msgstr "支付请求已发送"
 
-msgid "Couldn’t load this article"
-msgstr "无法加载此文章"
-
 msgid "Select model"
 msgstr "选择模型"
+
+msgid "Failed to load price data"
+msgstr "加载价格数据失败"
 
 msgid "Media post"
 msgstr "媒体帖子"
@@ -1119,9 +1128,6 @@ msgstr "RootData 项目"
 msgid "Contract"
 msgstr "合约"
 
-msgid "GIFs could not be loaded"
-msgstr "无法加载 GIF"
-
 msgid "Unread"
 msgstr "未读"
 
@@ -1196,12 +1202,6 @@ msgstr[0] "显示 # 条帖子"
 msgid "Created {name}"
 msgstr "已创建 {name}"
 
-msgid "Couldn’t load this transaction"
-msgstr "无法加载此交易"
-
-msgid "Couldn’t load price data for this token"
-msgstr "无法加载该代币的价格数据"
-
 msgid "Expired"
 msgstr "已过期"
 
@@ -1254,8 +1254,8 @@ msgstr "资产组合"
 msgid "Opening 1 site preview"
 msgstr "正在打开 1 个站点预览"
 
-msgid "No messages yet. Say hello!"
-msgstr "暂无消息，来打个招呼吧！"
+msgid "Failed to load this article"
+msgstr "加载这篇文章失败"
 
 msgid "New message"
 msgstr "新私信"
@@ -1299,6 +1299,9 @@ msgstr "列出记忆"
 msgid "About this chart"
 msgstr "关于此图表"
 
+msgid "No chats yet"
+msgstr "暂无对话"
+
 msgid "New messages"
 msgstr "新消息"
 
@@ -1322,6 +1325,12 @@ msgstr "已通过"
 
 msgid "Only people you follow"
 msgstr "只有你关注的人"
+
+msgid "Failed to load this transaction"
+msgstr "加载这笔交易失败"
+
+msgid "Nothing here"
+msgstr "这里什么都没有"
 
 msgid "Others"
 msgstr "其他"
@@ -1500,6 +1509,9 @@ msgstr "正在查看 {count} 个市场"
 
 msgid "Preview"
 msgstr "预览"
+
+msgid "Failed to load this trader"
+msgstr "加载这位交易者失败"
 
 msgid "Edit 1 file"
 msgstr "编辑了 1 个文件"
@@ -1718,9 +1730,6 @@ msgstr "您的登录流程已中断，请重试"
 msgid "Sentiment"
 msgstr "情绪"
 
-msgid "Messages could not be loaded"
-msgstr "无法加载消息"
-
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
@@ -1841,9 +1850,6 @@ msgstr "读取技能"
 
 msgid "BTC Block Reward"
 msgstr "BTC 区块奖励"
-
-msgid "Couldn’t load this wallet"
-msgstr "无法加载此钱包"
 
 msgid "Fear and Greed Index"
 msgstr "恐惧贪婪指数"

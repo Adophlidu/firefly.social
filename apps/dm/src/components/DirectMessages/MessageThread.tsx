@@ -439,7 +439,7 @@ export const MessageThread = memo(function MessageThread({
                         ) : messagesQuery.error ? (
                             <LoadErrorFallback
                                 size="md"
-                                message={<Trans>Messages could not be loaded</Trans>}
+                                message={<Trans>Failed to load messages</Trans>}
                                 onRetry={() => void messagesQuery.refetch()}
                             />
                         ) : messages.length ? (
@@ -506,7 +506,11 @@ export const MessageThread = memo(function MessageThread({
                                 })}
                             </div>
                         ) : (
-                            <NoResultsFallback size="md" message={<Trans>No messages yet. Say hello!</Trans>} />
+                            <NoResultsFallback
+                                size="md"
+                                message={<Trans>No messages yet</Trans>}
+                                description={<Trans>Say hello.</Trans>}
+                            />
                         )}
                     </div>
                 </div>

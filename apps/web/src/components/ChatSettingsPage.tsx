@@ -330,7 +330,7 @@ const MonthlyUsage = memo(function MonthlyUsage({ enabled }: { enabled: boolean 
 
     if (error || !data) {
         return (
-            <ChatSettingsRow label={<Trans>Failed to load token usage.</Trans>}>
+            <ChatSettingsRow label={<Trans>Failed to load token usage</Trans>}>
                 <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
                     <Trans>Retry</Trans>
                 </ActionButton>
@@ -371,7 +371,7 @@ const MonthlyUsage = memo(function MonthlyUsage({ enabled }: { enabled: boolean 
                     );
                 })
             ) : (
-                <NoResultsFallback size="sm" message={<Trans>No tokens used this month yet.</Trans>} />
+                <NoResultsFallback size="sm" message={<Trans>No tokens used this month yet</Trans>} />
             )}
         </>
     );
@@ -447,7 +447,7 @@ const UsageSettings = memo(function UsageSettings({
                         <LoadingIcon size="lg" className="text-second" />
                     </div>
                 ) : error ? (
-                    <ChatSettingsRow label={<Trans>Failed to load AI usage.</Trans>}>
+                    <ChatSettingsRow label={<Trans>Failed to load AI usage</Trans>}>
                         <ActionButton size="sm" variant="secondary" onClick={() => void refetch()}>
                             <Trans>Retry</Trans>
                         </ActionButton>

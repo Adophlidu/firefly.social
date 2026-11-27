@@ -214,7 +214,7 @@ export default function PlaceholdersPage() {
                     file="packages/assets/ghost.svg"
                     used="NoResultsFallback, sized by size: lg 160×128, md 120×96, none at sm unless passed (80×64). The same drawing is NotFound, NotFoundView and GhostError, at lg. illustration={false} drops it."
                 >
-                    <EmptySpot message="No available wallet." />
+                    <EmptySpot message="No wallets" />
                 </Card>
                 <Card
                     title="Missing space"

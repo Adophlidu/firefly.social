@@ -16,9 +16,6 @@ msgstr ""
 msgid "Period net"
 msgstr "기간 순유입"
 
-msgid "Group {id} could not be found."
-msgstr "그룹 {id}을(를) 찾을 수 없습니다."
-
 msgid "Unmute successfully."
 msgstr "숨김 해제되었습니다."
 
@@ -88,9 +85,6 @@ msgstr "유효하지 않은 링크입니다."
 msgid "Your post was sent to {0}."
 msgstr "게시물이 {0}에 게시되었습니다."
 
-msgid "There is no data available to select."
-msgstr "선택할 수 있는 데이터가 없습니다."
-
 #. placeholder {0}: channel.id
 #. placeholder {0}: channel.name
 msgid "Mute /{0}"
@@ -132,6 +126,9 @@ msgstr "<0>완전희석가치(FDV) = 현재 가격 x 총 공급량</0><1>완전�
 
 msgid "In progress"
 msgstr "진행 중"
+
+msgid "No content for the last two weeks"
+msgstr "최근 2주간 콘텐츠가 없어요"
 
 msgid "Explored {count} sources"
 msgstr "소스 {count}개를 탐색함"
@@ -241,9 +238,6 @@ msgstr "연결하려는 지갑으로 전환하세요"
 
 msgid "ROI"
 msgstr "수익률"
-
-msgid "Be the first one to comment!"
-msgstr "첫 번째 댓글을 남겨보세요!"
 
 msgid "Top 10"
 msgstr "상위 10"
@@ -458,6 +452,9 @@ msgstr "컨트랙트 소유자가 다른 주소의 토큰 잔액을 수정할 �
 msgid "Completed Match"
 msgstr "종료된 경기"
 
+msgid "Failed to load this wallet"
+msgstr "이 지갑을 불러오지 못했습니다"
+
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>시가총액 = 현재 가격 x 유통량</0><1>은 암호화폐 유통량의 총 시장 가치를 나타냅니다. 이는 주당 가격에 시장에 발행된 주식(내부자, 정부가 소유하고 보유하지 않은 주식)을 곱한 주식 시장 측정치와 유사합니다.</1>"
 
@@ -475,6 +472,9 @@ msgstr "참여"
 
 msgid "Both Teams Beat Roshan"
 msgstr "양 팀 로샨 처치"
+
+msgid "Failed to load the order book"
+msgstr "오더북을 불러오지 못했습니다"
 
 msgid "Multi-device login sessions synced successfully."
 msgstr "다중 기기 로그인 세션이 성공적으로 동기화되었습니다."
@@ -524,9 +524,6 @@ msgstr "{count}초"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입니다. 무엇을 승인하는지 알 수 없으며, 트랜잭션이거나 허용량일 수 있습니다. 출처를 정확히 아는 경우에만 서명하세요."
 
-msgid "Couldn’t load this trader"
-msgstr "이 트레이더를 불러올 수 없습니다"
-
 msgid "Search settings"
 msgstr "설정 검색"
 
@@ -536,6 +533,9 @@ msgstr "순위 #{0}"
 
 msgid "{teamName} 2H Totals"
 msgstr "{teamName} 후반 합계"
+
+msgid "No redeemed codes yet"
+msgstr "아직 사용한 코드가 없어요"
 
 msgid "Save Skill"
 msgstr "스킬 저장"
@@ -567,6 +567,9 @@ msgstr "<0>암호화폐 생애 동안 코드상 존재할 수 있는 최대 코�
 
 msgid "{teamName} Corners"
 msgstr "{teamName} 코너킥"
+
+msgid "No archived chats"
+msgstr "보관된 채팅이 없어요"
 
 msgid "Password Verification"
 msgstr "비밀번호 확인"
@@ -615,6 +618,9 @@ msgstr "열기"
 
 msgid "Failed to unlike trade."
 msgstr "거래 좋아요 취소에 실패했습니다."
+
+msgid "No bookmarks yet"
+msgstr "아직 북마크가 없어요"
 
 msgid "No"
 msgstr "아니요"
@@ -688,6 +694,9 @@ msgstr "암호화폐 믹서가 발견되지 않았습니다."
 
 msgid "Play animations."
 msgstr "애니메이션을 재생합니다."
+
+msgid "No memories yet"
+msgstr "아직 메모리가 없어요"
 
 msgid "Market removed from your favorites"
 msgstr "마켓이 북마크에서 삭제되었습니다"
@@ -773,6 +782,9 @@ msgstr "🤑 {postUrl}에서 #FireflyLuckyDrop 🧧💰✨을 받았습니다!"
 
 msgid "Airdrop Scam"
 msgstr "에어드롭 사기"
+
+msgid "Failed to load Firefly AI"
+msgstr "Firefly AI를 불러오지 못했습니다"
 
 msgid "Querying 1 social network"
 msgstr "소셜 네트워크 1개 조회 중"
@@ -950,9 +962,6 @@ msgstr "메시지 서명"
 msgid "The token can be bought."
 msgstr "이 토큰은 구매할 수 있습니다."
 
-msgid "Hyperliquid data is unavailable right now."
-msgstr "지금은 Hyperliquid 데이터를 불러올 수 없습니다."
-
 msgid "Failed to like swap."
 msgstr "스왑 좋아요에 실패했습니다."
 
@@ -987,9 +996,6 @@ msgstr "스테이블코인 시가총액"
 msgid "View similar symbols"
 msgstr "유사한 심볼 보기"
 
-msgid "Failed to load token usage."
-msgstr "토큰 사용량을 불러오지 못했습니다."
-
 msgid "DAOs"
 msgstr "DAOs"
 
@@ -1016,9 +1022,6 @@ msgstr "트윗 가져오기"
 
 msgid "Next date"
 msgstr "다음 날짜"
-
-msgid "Couldn’t load this market"
-msgstr "이 마켓을 불러올 수 없습니다"
 
 msgid "Nickname"
 msgstr "닉네임"
@@ -1167,6 +1170,9 @@ msgstr "스냅샷 좋아요에 실패했습니다."
 msgid "Sticker"
 msgstr "스티커"
 
+msgid "No price data"
+msgstr "가격 데이터가 없어요"
+
 msgid "API keys"
 msgstr "API 키"
 
@@ -1192,9 +1198,6 @@ msgstr "사용자 검색"
 msgid "${0} Vol."
 msgstr "${0} 거래량"
 
-msgid "No closed positions found in this wallet"
-msgstr "이 지갑에서 청산된 포지션이 없습니다"
-
 msgid "Signing in"
 msgstr "로그인 중"
 
@@ -1212,6 +1215,9 @@ msgstr "청산된 포지션 보기"
 
 msgid "Anti whale can be modified."
 msgstr "반고래 메커니즘을 수정할 수 있습니다."
+
+msgid "Profile not found"
+msgstr "프로필을 찾을 수 없습니다"
 
 msgid "Insufficient margin."
 msgstr "마진이 부족합니다."
@@ -1423,6 +1429,9 @@ msgstr "실패"
 
 msgid "Show password"
 msgstr "비밀번호 표시"
+
+msgid "No connected wallets"
+msgstr "연결된 지갑이 없어요"
 
 msgid "These posts are protected"
 msgstr "이 게시물은 보호되어 있습니다"
@@ -1670,9 +1679,6 @@ msgstr "선택된 항목이 없습니다."
 msgid "Honeypot related address."
 msgstr "허니팟 관련 주소."
 
-msgid "No skills found."
-msgstr "스킬을 찾을 수 없습니다."
-
 msgid "Custom"
 msgstr "커스텀"
 
@@ -1722,9 +1728,6 @@ msgstr "대기자 명단 신청이 승인되었습니다."
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[이미지]} Video {[동영상]} Audio {[오디오]} Poll {[투표]} other {}}"
 
-msgid "Order book is unavailable."
-msgstr "호가창을 사용할 수 없습니다."
-
 msgid "Sending"
 msgstr "전송 중"
 
@@ -1760,9 +1763,6 @@ msgstr "스킬 작업 중"
 msgid "What is this token?"
 msgstr "이 토큰은 무엇인가요?"
 
-msgid "Failed to load shared chats."
-msgstr "공유된 채팅을 불러오지 못했습니다."
-
 msgid "No predictions found"
 msgstr "예측 결과 없음"
 
@@ -1780,9 +1780,6 @@ msgstr "승리"
 
 msgid "Redeem code"
 msgstr "코드 사용"
-
-msgid "No chats match your search."
-msgstr "검색과 일치하는 채팅이 없습니다."
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
@@ -1908,9 +1905,6 @@ msgstr "출금이 제출되었습니다."
 msgid "Current Positions"
 msgstr "현재 포지션"
 
-msgid "No redeemed codes yet."
-msgstr "아직 사용한 코드가 없습니다."
-
 msgid "Choose how Firefly looks to you."
 msgstr "Firefly의 화면 모드를 선택하세요."
 
@@ -1994,6 +1988,9 @@ msgstr "프로필 가져오기"
 
 msgid "Conversation with {panelTitle}"
 msgstr "{panelTitle}님과의 대화"
+
+msgid "Failed to load GIFs"
+msgstr "GIF를 불러오지 못했습니다"
 
 msgid "Failed to remove from favorites"
 msgstr "북마크에서 삭제하지 못했습니다"
@@ -2115,8 +2112,8 @@ msgstr "글로벌 리더보드"
 msgid "Sanctioned address."
 msgstr "제재 대상 주소입니다."
 
-msgid "Couldn't load Firefly AI"
-msgstr "Firefly AI를 불러올 수 없습니다"
+msgid "No connections"
+msgstr "연결이 없어요"
 
 msgid "Coming soon"
 msgstr "곧 제공 예정"
@@ -2224,6 +2221,9 @@ msgstr "마크"
 
 msgid "Bullish"
 msgstr "강세"
+
+msgid "No skills found"
+msgstr "스킬을 찾을 수 없습니다"
 
 msgid "It is wallet retrieved from public verifiable data registries or our entity algorithm. Please add this wallet to set as primary wallet."
 msgstr "공개 검증 데이터 레지스트리 또는 당사 알고리즘에서 가져온 지갑입니다. 기본 지갑으로 설정하려면 이 지갑을 추가하세요."
@@ -2405,6 +2405,9 @@ msgid "Recast or Quote"
 msgid_plural "Recasts or Quotes"
 msgstr[0] "리캐스트 또는 인용"
 
+msgid "Nothing to configure"
+msgstr "설정할 항목이 없어요"
+
 msgid "Mute {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} 숨기기"
 
@@ -2471,8 +2474,8 @@ msgstr "분쟁 중"
 msgid "Empty list"
 msgstr "목록이 비어 있음"
 
-msgid "Couldn’t load this token"
-msgstr "이 토큰을 불러올 수 없습니다"
+msgid "Failed to load this market"
+msgstr "이 마켓을 불러오지 못했습니다"
 
 msgid "No Airdrop Scam"
 msgstr "에어드롭 사기 없음"
@@ -2498,9 +2501,6 @@ msgstr "테이크 공유하기"
 
 msgid "or"
 msgstr "또는"
-
-msgid "Channel {id} could not be found."
-msgstr "채널 {id}을(를) 찾을 수 없습니다."
 
 msgid "Network cost"
 msgstr "네트워크 비용"
@@ -2604,9 +2604,6 @@ msgstr "Polymarket 이벤트를 찾을 수 없습니다."
 msgid "{payments} payments"
 msgstr "{payments}건"
 
-msgid "No order-book data."
-msgstr "호가창 데이터가 없습니다."
-
 msgid "Wins"
 msgstr "승"
 
@@ -2700,6 +2697,9 @@ msgstr "삭제"
 msgid "Mission: Back to Vice City"
 msgstr "미션: 바이스 시티로의 귀환"
 
+msgid "No chats match your search"
+msgstr "검색과 일치하는 채팅이 없어요"
+
 #. placeholder {0}: post.source
 msgid "Failed to submit report on {0}."
 msgstr "{0}에 신고 제출에 실패했습니다."
@@ -2716,6 +2716,9 @@ msgstr "잔액 부족"
 
 msgid "ETH Staked"
 msgstr "ETH 스테이킹 수량"
+
+msgid "Failed to load this token"
+msgstr "이 토큰을 불러오지 못했습니다"
 
 msgid "Drop type"
 msgstr "드롭 유형"
@@ -2857,14 +2860,14 @@ msgstr "아티클 좋아요에 실패했습니다."
 msgid "<0/> {0, select, Lens {reposted your} Farcaster {recasted your} Bsky {reposted your} other {reposted your}} <1>{1, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> {0, select, Lens {회원님의} Farcaster {회원님의} Bsky {회원님의} other {회원님의}} <1>{1, select, Post {게시물} Comment {댓글} Quote {인용} Mirror {리포스트} other {게시물}}</1>을(를) 리포스트했습니다"
 
+msgid "No tokens used this month yet"
+msgstr "이번 달에는 아직 사용한 토큰이 없어요"
+
 msgid "Making {count} wallet lookups"
 msgstr "지갑 조회 {count}회 진행 중"
 
 msgid "Port {port}"
 msgstr "포트 {port}"
-
-msgid "No shared chats."
-msgstr "공유된 채팅이 없습니다."
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "모바일 QR 로그인이 중단되었습니다. 다시 시도해 주세요."
@@ -2903,9 +2906,6 @@ msgstr "클럽 회원만 이 게시물에 답글을 달 수 있습니다."
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
 msgstr "종료: <0>{0}</0> 승리"
-
-msgid "There is no data available for display."
-msgstr "표시할 데이터가 없습니다."
 
 msgid "Feed"
 msgstr "피드"
@@ -2968,6 +2968,9 @@ msgstr "이전"
 msgid "Failed to upload. Image size exceeds {0}"
 msgstr "업로드에 실패했습니다. 이미지 크기가 {0}을(를) 초과합니다"
 
+msgid "No Telegram chats yet"
+msgstr "아직 Telegram 채팅이 없어요"
+
 msgid "User Name should not be blank"
 msgstr "사용자 이름은 비워 둘 수 없습니다"
 
@@ -3017,9 +3020,6 @@ msgstr "X 세션을 새로고침해야 합니다. 8월 15일 전에 <0>다시 �
 
 msgid "Explore and follow accounts to see the feed"
 msgstr "피드를 보려면 계정을 탐색하고 팔로우하세요"
-
-msgid "Profile could not be found."
-msgstr "프로필을 찾을 수 없습니다."
 
 msgid "Muted contents"
 msgstr "숨긴 콘텐츠"
@@ -3104,9 +3104,6 @@ msgstr "종료: "
 msgid "User Name should not exceed {extra} characters"
 msgstr "사용자 이름은 {extra}자를 초과할 수 없습니다"
 
-msgid "No archived chats."
-msgstr "보관된 채팅이 없습니다."
-
 msgid "Open orders"
 msgstr "미체결 주문"
 
@@ -3171,12 +3168,11 @@ msgstr "소개"
 msgid "Failed to resume session for @{0} on {1}, you can refresh the page to try again."
 msgstr "{1}에서 @{0} 세션을 복구하지 못했습니다. 페이지를 새로고침하여 다시 시도할 수 있습니다."
 
-#. placeholder {0}: resolveSourceName(Source.Posts)
-msgid "Follow more friends to continue exploring on {0}."
-msgstr "{0}에서 계속 탐색하려면 더 많은 친구를 팔로우하세요."
-
 msgid "Close Firefly Wallet"
 msgstr "Firefly 지갑 닫기"
+
+msgid "Failed to load Hyperliquid data"
+msgstr "Hyperliquid 데이터를 불러오지 못했습니다"
 
 msgid "Code font"
 msgstr "코드 글꼴"
@@ -3232,6 +3228,9 @@ msgstr "시스템 설정 따르기"
 msgid "Link up to three accounts"
 msgstr "최대 3개 계정 연결"
 
+msgid "Failed to load history"
+msgstr "기록을 불러오지 못했습니다"
+
 msgid "Send a transaction"
 msgstr "트랜잭션 전송"
 
@@ -3262,9 +3261,6 @@ msgstr[0] "조회"
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Replied on {0}."
 msgstr "🎭 {0}에 답글을 남겼습니다."
-
-msgid "No tokens used this month yet."
-msgstr "이번 달에는 아직 토큰을 사용하지 않았습니다."
 
 msgid "Failed to reconnect X"
 msgstr "X 재연결에 실패했습니다"
@@ -3319,6 +3315,9 @@ msgstr "등록된 계정을 찾을 수 없습니다. 다른 지갑으로 전환�
 
 msgid "<0/><1> followed you</1>"
 msgstr "<0/><1>님이 회원님을 팔로우했습니다</1>"
+
+msgid "Event not found"
+msgstr "이벤트를 찾을 수 없습니다"
 
 msgid "The token can not be bought."
 msgstr "이 토큰은 매수할 수 없습니다."
@@ -3451,9 +3450,6 @@ msgstr "Solana 트랜잭션 전송"
 msgid "Token removed from your Bookmarks."
 msgstr "토큰이 북마크에서 제거되었습니다."
 
-msgid "There is no data available to display"
-msgstr "표시할 데이터가 없습니다"
-
 msgid "The user rejected the request."
 msgstr "사용자가 요청을 거부했습니다."
 
@@ -3532,9 +3528,6 @@ msgstr "숏 종료"
 msgid "Saved {savedAt}"
 msgstr "{savedAt}에 저장됨"
 
-msgid "Failed to load archived chats."
-msgstr "보관된 채팅을 불러오지 못했습니다."
-
 msgid "Theme"
 msgstr "테마"
 
@@ -3594,6 +3587,9 @@ msgstr "공유한 채팅이 여기에 표시됩니다."
 
 msgid "Zoom out"
 msgstr "축소"
+
+msgid "Failed to load archived chats"
+msgstr "보관된 채팅을 불러오지 못했습니다"
 
 msgid "The code in this link is not valid."
 msgstr "이 링크의 코드가 유효하지 않습니다."
@@ -3657,6 +3653,9 @@ msgstr "업로드하여 변경"
 msgid "Sign in within Firefly App"
 msgstr "Firefly 앱에서 로그인"
 
+msgid "Article not found"
+msgstr "글을 찾을 수 없습니다"
+
 msgid "Mon"
 msgstr "월"
 
@@ -3707,6 +3706,9 @@ msgstr "더 보기에 실패했습니다."
 
 msgid "The number of token transactions is limited. The number of scam token transactions may be limited (honeypot risk)."
 msgstr "토큰 거래 횟수가 제한되어 있습니다. 사기 토큰의 거래 횟수가 제한될 수 있습니다(허니팟 위험)."
+
+msgid "Please try again."
+msgstr "다시 시도해 주세요."
 
 msgid "Time Limit"
 msgstr "시간 제한"
@@ -3861,9 +3863,6 @@ msgstr "가격 수정"
 msgid "To post in this club you must be a member."
 msgstr "이 클럽에 게시하려면 멤버여야 합니다."
 
-msgid "Post could not be found."
-msgstr "게시물을 찾을 수 없습니다."
-
 msgid "Update File"
 msgstr "파일 업데이트"
 
@@ -3878,9 +3877,6 @@ msgstr "악성 행위가 의심되지 않습니다."
 
 msgid "24h PnL"
 msgstr "24시간 손익"
-
-msgid "Failed to load history."
-msgstr "기록을 불러오지 못했습니다."
 
 msgid "Chains"
 msgstr "체인"
@@ -3909,9 +3905,6 @@ msgstr "맵 {0}"
 
 msgid "Sets"
 msgstr "세트"
-
-msgid "No content for the last two weeks."
-msgstr "지난 2주간 콘텐츠가 없습니다."
 
 msgid "Mobile App"
 msgstr "모바일 앱"
@@ -4012,6 +4005,9 @@ msgstr "내보내기"
 msgid "Failed to verify address: {0}"
 msgstr "주소 인증에 실패했습니다: {0}"
 
+msgid "No shared chats"
+msgstr "공유된 채팅이 없어요"
+
 msgid "Checked 1 market"
 msgstr "마켓 1개를 확인함"
 
@@ -4031,9 +4027,6 @@ msgstr "{0} 및 {1}님이 팔로우함"
 
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 종료"
-
-msgid "No connections available."
-msgstr "사용 가능한 연결이 없습니다."
 
 msgid "Unlock Access"
 msgstr "액세스 잠금 해제"
@@ -4120,9 +4113,6 @@ msgstr "답변 알림"
 msgid "Collapse"
 msgstr "접기"
 
-msgid "No open orders found."
-msgstr "미체결 주문이 없습니다."
-
 msgid "Fiat-Backed Stablecoins"
 msgstr "법정화폐 담보 스테이블코인"
 
@@ -4175,9 +4165,6 @@ msgstr "포트 {port} · {path}"
 msgid "Wrap"
 msgstr "줄 바꿈"
 
-msgid "Could not load your files."
-msgstr "파일을 불러오지 못했습니다."
-
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth가 회원님의 거래에 좋아요를 눌렀습니다"
 
@@ -4221,9 +4208,6 @@ msgstr "{sourceName}에서 @{0} 숨기기에 실패했습니다."
 
 msgid "1H"
 msgstr "1시간"
-
-msgid "Nothing to configure here."
-msgstr "여기에는 설정할 항목이 없습니다."
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -4272,9 +4256,6 @@ msgstr "팁 좋아요에 실패했습니다."
 
 msgid "Stream"
 msgstr "스트림"
-
-msgid "No available wallet."
-msgstr "사용 가능한 지갑이 없습니다."
 
 msgid "Current"
 msgstr "현재"
@@ -4491,6 +4472,9 @@ msgstr "v{0}(으)로 되돌리기"
 msgid "Failed to prepare the share image."
 msgstr "공유 이미지 준비에 실패했습니다."
 
+msgid "Failed to load memories"
+msgstr "메모리를 불러오지 못했습니다"
+
 msgid "Voted"
 msgstr "투표함"
 
@@ -4590,6 +4574,9 @@ msgstr "24시간 거래량"
 msgid "Article collected successfully!"
 msgstr "아티클 수집에 성공했습니다!"
 
+msgid "No closed positions"
+msgstr "종료된 포지션이 없어요"
+
 msgid "Up to 7 days can be set as the scheduled time. Please reset it"
 msgstr "예약 시간은 최대 7일까지 설정할 수 있습니다. 다시 설정하세요"
 
@@ -4640,8 +4627,8 @@ msgstr "예상 네트워크 수수료"
 msgid "US Dollar (USD)"
 msgstr "미국 달러 (USD)"
 
-msgid "Couldn’t load this article"
-msgstr "이 글을 불러올 수 없습니다"
+msgid "Failed to load account data"
+msgstr "계정 데이터를 불러오지 못했습니다"
 
 #. placeholder {0}: skill.argumentHint
 msgid "Use it with <0>/{name} {0}</0>"
@@ -4670,6 +4657,9 @@ msgstr "버전"
 msgid "Scroll categories left"
 msgstr "카테고리 왼쪽으로 스크롤"
 
+msgid "Failed to load price data"
+msgstr "가격 데이터를 불러오지 못했습니다"
+
 #. placeholder {0}: channel.name
 msgid "Confirm you want to mute /{0}?"
 msgstr "/{0}을(를) 숨기시겠습니까?"
@@ -4679,6 +4669,9 @@ msgstr "X 게시물을 열지 못했습니다. 다시 시도해 주세요."
 
 msgid "Media post"
 msgstr "미디어 게시물"
+
+msgid "Failed to load this skill"
+msgstr "이 스킬을 불러오지 못했습니다"
 
 msgid "No profile found"
 msgstr "프로필을 찾을 수 없습니다"
@@ -4824,9 +4817,6 @@ msgstr "<0>회원님</0>이 좋아요함"
 msgid "You have joined the club."
 msgstr "클럽에 참여했습니다."
 
-msgid "Failed to load API keys."
-msgstr "API 키를 불러오지 못했습니다."
-
 msgid "The user canceled the operation."
 msgstr "사용자가 작업을 취소했습니다."
 
@@ -4851,9 +4841,6 @@ msgstr "더 이상 콘텐츠가 없습니다."
 
 msgid "View"
 msgstr "보기"
-
-msgid "No matching token"
-msgstr "일치하는 토큰이 없습니다"
 
 msgid "Sign typed data"
 msgstr "타입 데이터 서명"
@@ -4933,9 +4920,6 @@ msgstr "총 킬 홀짝"
 msgid "Linked"
 msgstr "연결됨"
 
-msgid "Club could not be found."
-msgstr "클럽을 찾을 수 없습니다."
-
 msgid "Hide small transactions(<$100)"
 msgstr "소액 거래(<$100) 숨기기"
 
@@ -4944,6 +4928,9 @@ msgstr "만료 없음"
 
 msgid "No fake KYC found."
 msgstr "가짜 KYC가 발견되지 않았습니다."
+
+msgid "Sign in and try again."
+msgstr "로그인한 뒤 다시 시도해 주세요."
 
 msgid "No whitelist"
 msgstr "화이트리스트 없음"
@@ -4989,6 +4976,9 @@ msgstr "토큰을 찾을 수 없습니다"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "죄송합니다. 이 토큰을 찾을 수 없습니다"
+
+msgid "Failed to load connectors"
+msgstr "커넥터를 불러오지 못했습니다"
 
 msgid "Large"
 msgstr "크게"
@@ -5045,6 +5035,9 @@ msgstr "파일 쓰기"
 msgid "Leverage"
 msgstr "레버리지"
 
+msgid "No wallets"
+msgstr "지갑이 없어요"
+
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -5059,9 +5052,6 @@ msgstr "Firefly에 연결"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "스냅샷이 북마크에 추가되었습니다"
-
-msgid "No any positions found in this wallet"
-msgstr "이 지갑에서 포지션을 찾을 수 없습니다"
 
 msgid "Order C"
 msgstr "주문 C"
@@ -5156,9 +5146,6 @@ msgstr "모든 지갑"
 msgid "Recovery phrase"
 msgstr "복구 문구"
 
-msgid "GIFs could not be loaded"
-msgstr "GIF를 불러올 수 없습니다"
-
 msgid "Failed to remove bookmark."
 msgstr "북마크 제거에 실패했습니다."
 
@@ -5191,6 +5178,9 @@ msgstr "미디어 자르기"
 
 msgid "Market"
 msgstr "마켓"
+
+msgid "Club not found"
+msgstr "클럽을 찾을 수 없습니다"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 허용량"
@@ -5240,6 +5230,9 @@ msgstr[0] "재게시"
 
 msgid "Hide results"
 msgstr "결과 숨기기"
+
+msgid "No skills yet"
+msgstr "아직 스킬이 없어요"
 
 msgid "Failed to connect on {source}"
 msgstr "{source}에서 연결에 실패했습니다"
@@ -5413,6 +5406,9 @@ msgstr "가격이 {0} 초과"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "롱과 숏 포지션 간에 지급되는 현재 시간당 펀딩비율입니다."
 
+msgid "Failed to load token usage"
+msgstr "토큰 사용량을 불러오지 못했습니다"
+
 msgid "Vote"
 msgstr "투표"
 
@@ -5466,9 +5462,6 @@ msgstr "금지되었습니다. 권한을 확인해 주세요."
 msgid "1st Half"
 msgstr "전반"
 
-msgid "Couldn’t load this transaction"
-msgstr "이 트랜잭션을 불러올 수 없습니다"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Limits: <0>{0} posts/day</0> with {1}-minute intervals (applies to posts, replies, and quotes)."
@@ -5498,17 +5491,11 @@ msgstr "Firefly AI에게 묻기"
 msgid "Select order book unit"
 msgstr "호가창 단위 선택"
 
-msgid "No active positions found in this wallet"
-msgstr "이 지갑에서 활성 포지션을 찾을 수 없습니다"
-
 msgid "Please switch to the wallet associated with your Lens account for signature."
 msgstr "서명을 위해 Lens 계정과 연결된 지갑으로 전환하세요."
 
 msgid "No mint function"
 msgstr "민팅 기능 없음"
-
-msgid "Couldn’t load price data for this token"
-msgstr "이 토큰의 가격 데이터를 불러오지 못했습니다"
 
 msgid "Follow-up suggestions"
 msgstr "후속 질문 제안"
@@ -5654,11 +5641,17 @@ msgstr "Farcaster에서 인증된 주소"
 msgid "Collect for {0} {nativeSymbol}"
 msgstr "{0} {nativeSymbol}로 수집"
 
+msgid "Failed to load skills"
+msgstr "스킬을 불러오지 못했습니다"
+
 msgid "Remove attached card"
 msgstr "첨부된 카드 삭제"
 
 msgid "Proxy contract"
 msgstr "프록시 컨트랙트"
+
+msgid "No comments yet"
+msgstr "아직 댓글이 없어요"
 
 msgid "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
 msgstr "죄송합니다. 이 지갑은 이미 다른 Firefly 계정에 연결되어 있습니다. 다른 지갑을 사용해 보세요."
@@ -5711,6 +5704,9 @@ msgstr "{0}에 답글에 실패했습니다."
 
 msgid "Opening 1 site preview"
 msgstr "사이트 미리보기 1개 여는 중"
+
+msgid "Failed to load this article"
+msgstr "이 글을 불러오지 못했습니다"
 
 msgid "Account or App Password"
 msgstr "계정 또는 앱 비밀번호"
@@ -5882,6 +5878,9 @@ msgstr "이 차트 정보"
 msgid "Hide token"
 msgstr "토큰 숨기기"
 
+msgid "No chats yet"
+msgstr "아직 채팅이 없어요"
+
 #. placeholder {0}: formatBalance(x.amount, x.decimals)
 msgid "no less than {0}"
 msgstr "{0} 이상"
@@ -5984,8 +5983,14 @@ msgstr "통과"
 msgid "Only people you follow"
 msgstr "팔로우한 사람만"
 
+msgid "Failed to load this transaction"
+msgstr "이 거래를 불러오지 못했습니다"
+
 msgid "Manage the accounts, wallets, and clubs that you’ve muted."
 msgstr "숨긴 계정, 지갑, 클럽을 관리하세요."
+
+msgid "Nothing here"
+msgstr "아무것도 없어요"
 
 msgid "Chart"
 msgstr "차트"
@@ -6017,17 +6022,11 @@ msgstr "거부하면 안 되는데도 거부함"
 msgid "Round Handicap"
 msgstr "라운드 핸디캡"
 
-msgid "Failed to load connectors."
-msgstr "커넥터를 불러오지 못했습니다."
-
 msgid "The account you are trying to log in with is already linked to a different Firefly account."
 msgstr "로그인하려는 계정은 이미 다른 Firefly 계정에 연결되어 있습니다."
 
 msgid "Unpin"
 msgstr "고정 해제"
-
-msgid "Be the first to share your take!"
-msgstr "가장 먼저 테이크를 공유해 보세요!"
 
 msgid "Something went wrong"
 msgstr "문제가 발생했습니다"
@@ -6141,6 +6140,9 @@ msgid "# Attention item"
 msgid_plural "# Attention items"
 msgstr[0] "# 주의 항목"
 
+msgid "Failed to load shared chats"
+msgstr "공유된 채팅을 불러오지 못했습니다"
+
 msgid "Open Firefly App"
 msgstr "Firefly 앱 열기"
 
@@ -6149,9 +6151,6 @@ msgstr "Firefly 앱 열기"
 msgid "# Mini App"
 msgid_plural "# Mini Apps"
 msgstr[0] "미니 앱 #개"
-
-msgid "No chart data available"
-msgstr "사용 가능한 차트 데이터가 없습니다"
 
 msgid "Hide more comments"
 msgstr "댓글 더 접기"
@@ -6275,9 +6274,6 @@ msgstr "방금"
 msgid "Game {0}"
 msgstr "{0} 게임"
 
-msgid "Failed to load memories."
-msgstr "메모리를 불러오지 못했습니다."
-
 msgid "After fees"
 msgstr "수수료 차감 후"
 
@@ -6328,9 +6324,6 @@ msgstr "전체 화면"
 msgid "Redeeming your code..."
 msgstr "코드를 사용하는 중..."
 
-msgid "Failed to load redemption history."
-msgstr "사용 기록을 불러오지 못했습니다."
-
 msgid "Map Handicap"
 msgstr "맵 핸디캡"
 
@@ -6380,9 +6373,6 @@ msgstr "🙌 “{0}”에 투표했습니다"
 msgid "You can set one or multiple rules to be eligible to win a Lucky Drop."
 msgstr "럭키 드롭 수령 자격을 위해 하나 이상의 규칙을 설정할 수 있습니다."
 
-msgid "No positions found."
-msgstr "포지션을 찾을 수 없습니다."
-
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
 msgid "# chat deleted"
 msgid_plural "# chats deleted"
@@ -6417,9 +6407,6 @@ msgstr "바이트코드"
 
 msgid "Inhibitor Handicap"
 msgstr "억제기 핸디캡"
-
-msgid "Failed to load skills."
-msgstr "스킬을 불러오지 못했습니다."
 
 msgid "No price history yet"
 msgstr "아직 가격 기록이 없어요"
@@ -6618,6 +6605,9 @@ msgstr "중요 알림을 놓치지 않으려면 알림을 켜세요."
 msgid "Everyone"
 msgstr "모든 사람"
 
+msgid "Failed to load files"
+msgstr "파일을 불러오지 못했습니다"
+
 msgid "EVM RPC"
 msgstr "EVM RPC"
 
@@ -6644,6 +6634,9 @@ msgstr[0] "# 개월"
 
 msgid "Hide password"
 msgstr "비밀번호 숨기기"
+
+msgid "Failed to load API keys"
+msgstr "API 키를 불러오지 못했습니다"
 
 msgid "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "이 토큰은 선언된 팀이 발행했습니다. 일부 사기는 동일한 이름의 유명 토큰을 만들어 사용자 자산을 사취합니다."
@@ -6755,9 +6748,6 @@ msgstr "개인 주소에 대한 세금 변경이 발견되지 않았습니다."
 msgid "@Me"
 msgstr "@Me"
 
-msgid "No memories yet."
-msgstr "아직 기억이 없습니다."
-
 msgid "View Finished"
 msgstr "종료된 항목 보기"
 
@@ -6804,9 +6794,6 @@ msgstr "포트폴리오 계정 가치"
 
 msgid "Connected"
 msgstr "연결됨"
-
-msgid "No holders found."
-msgstr "보유자를 찾을 수 없습니다."
 
 msgid "Buy"
 msgstr "매수"
@@ -6869,6 +6856,9 @@ msgstr "기본 계정"
 #. placeholder {0}: notification.post.type
 msgid "<0/> mentioned you in a <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/>님이 <1>{0, select, Post {게시물} Comment {댓글} Quote {인용} Mirror {리포스트} other {게시물}}</1>에서 회원님을 멘션했습니다"
+
+msgid "No users found"
+msgstr "사용자를 찾을 수 없습니다"
 
 #. placeholder {0}: outcomeLabel || '-'
 msgid "Trade {0}"
@@ -6998,9 +6988,6 @@ msgstr "양 팀 바론 처치"
 msgid "Unwrap"
 msgstr "줄 바꿈 해제"
 
-msgid "No chats yet."
-msgstr "아직 채팅이 없습니다."
-
 msgid "Failed to unlike the comment."
 msgstr "댓글 좋아요 취소에 실패했습니다."
 
@@ -7048,6 +7035,9 @@ msgstr "비밀번호 재설정"
 
 msgid "Superfortune"
 msgstr "Superfortune"
+
+msgid "Failed to load this trader"
+msgstr "이 트레이더를 불러오지 못했습니다"
 
 msgid "Post collected successfully!"
 msgstr "게시물 수집에 성공했습니다!"
@@ -7145,6 +7135,9 @@ msgstr "이메일로 계속하기"
 msgid "Failed to download image. Please try again later."
 msgstr "이미지 다운로드에 실패했습니다. 나중에 다시 시도해 주세요."
 
+msgid "Token ${symbol} not found"
+msgstr "토큰 ${symbol}을(를) 찾을 수 없습니다"
+
 msgid "Lens"
 msgstr "Lens"
 
@@ -7227,9 +7220,6 @@ msgstr "{name} 연결에 실패했습니다"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "이 지갑은 손상된 것으로 표시되었습니다. 신뢰하거나 상호작용하지 마세요. 거래나 민감한 정보 공유를 피하세요. 안전에 유의하세요!"
-
-msgid "Failed to load this skill."
-msgstr "이 스킬을 불러오지 못했습니다."
 
 msgid "Sold"
 msgstr "매도함"
@@ -7401,6 +7391,9 @@ msgstr "축하"
 
 msgid "Create an API key on OKX"
 msgstr "OKX에서 API 키 생성"
+
+msgid "No wallet for tipping"
+msgstr "팁을 보낼 지갑이 없어요"
 
 msgid "View on explorer"
 msgstr "익스플로러에서 보기"
@@ -7644,6 +7637,9 @@ msgstr "프로필이 업데이트되었습니다"
 msgid "Standard"
 msgstr "표준"
 
+msgid "Post not found"
+msgstr "게시물을 찾을 수 없습니다"
+
 msgid "No posts in this club yet"
 msgstr "아직 이 클럽에 게시물이 없어요"
 
@@ -7652,9 +7648,6 @@ msgstr "이모지"
 
 msgid "What have they been focused on lately?"
 msgstr "최근에 무엇에 집중하고 있나요?"
-
-msgid "Token ${symbol} could not be found."
-msgstr "토큰 ${symbol}을(를) 찾을 수 없습니다."
 
 msgid "Polymarket"
 msgstr "Polymarket"
@@ -7667,6 +7660,9 @@ msgstr "계정 연결"
 
 msgid "Updating memory"
 msgstr "메모리 업데이트 중"
+
+msgid "Failed to load top traders"
+msgstr "상위 트레이더를 불러오지 못했습니다"
 
 msgid "Delete all chats"
 msgstr "모든 채팅 삭제"
@@ -7739,17 +7735,11 @@ msgstr "잘못된 요청입니다. 요청을 확인해 주세요."
 msgid "Detailed"
 msgstr "자세히"
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "죄송합니다. 팁을 보낼 수 있는 지갑 주소가 없습니다."
-
 msgid "Cancel order"
 msgstr "주문 취소"
 
 msgid "Follow me"
 msgstr "팔로우하기"
-
-msgid "No matching users"
-msgstr "일치하는 사용자가 없습니다"
 
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ 브라우저 알림을 켜고 거래 업데이트를 놓치지 마세요."
@@ -7857,6 +7847,9 @@ msgstr "미전송 게시물"
 
 msgid "Disconnected from your Firefly account"
 msgstr "Firefly 계정에서 연결 해제되었습니다"
+
+msgid "Trader not found"
+msgstr "트레이더를 찾을 수 없습니다"
 
 msgid "No blackmail activities involved."
 msgstr "갈취 행위가 관련되어 있지 않습니다."
@@ -8113,9 +8106,6 @@ msgstr "프로필"
 msgid "Failed to create red packet"
 msgstr "럭키 드롭 생성에 실패했습니다"
 
-msgid "Failed to load AI usage."
-msgstr "AI 사용량을 불러오지 못했습니다."
-
 msgid "Check out my LuckyDrop 🧧💰✨ on Firefly mobile app or desktop!"
 msgstr "Firefly 모바일 앱 또는 데스크톱에서 내 LuckyDrop 🧧💰✨을(를) 확인하세요!"
 
@@ -8131,9 +8121,6 @@ msgstr "코드를 입력하세요"
 
 msgid "End Date"
 msgstr "종료일"
-
-msgid "The page could not be found."
-msgstr "페이지를 찾을 수 없습니다."
 
 msgid "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."
 msgstr "방금 Firefly에서 Telegram 로그인을 선택한 경우에만 계속하세요. 다른 사람이 보낸 링크라면 취소하세요."
@@ -8167,6 +8154,9 @@ msgstr "답글 대상"
 
 msgid "Switch outcome"
 msgstr "결과 전환"
+
+msgid "Nothing to select"
+msgstr "선택할 항목이 없어요"
 
 msgid "Hide"
 msgstr "숨기기"
@@ -8418,6 +8408,9 @@ msgstr "관리"
 msgid "Claim Now"
 msgstr "지금 받기"
 
+msgid "Failed to load AI usage"
+msgstr "AI 사용량을 불러오지 못했습니다"
+
 msgid "No Draw"
 msgstr "무승부 없음"
 
@@ -8427,6 +8420,9 @@ msgstr "최대 {0}명의 수신자"
 
 msgid "General"
 msgstr "일반"
+
+msgid "Channel {id} not found"
+msgstr "채널 {id}을(를) 찾을 수 없습니다"
 
 msgid "Mark Price"
 msgstr "마크 가격"
@@ -8451,6 +8447,9 @@ msgstr "7일"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "화이트리스트 기능이 포함되어 있지 않습니다. 화이트리스트가 있으면 일부 주소는 정상적으로 거래하지 못할 수 있습니다(허니팟 위험)."
+
+msgid "Failed to load redemption history"
+msgstr "교환 기록을 불러오지 못했습니다"
 
 msgid "No traders on the leaderboard yet"
 msgstr "아직 리더보드에 트레이더가 없어요"
@@ -8526,6 +8525,9 @@ msgstr "연결 해제에 실패했습니다."
 
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/>님과 <1/>님이 회원님의 <2>거래</2>에 좋아요를 눌렀습니다"
+
+msgid "No order book data"
+msgstr "오더북 데이터가 없어요"
 
 msgid "Loading markets"
 msgstr "마켓 로딩 중"
@@ -8663,8 +8665,8 @@ msgstr "채널 검색"
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "이 작업은 취소할 수 없으며 초안이 사라집니다."
 
-msgid "No Hyperliquid trader found."
-msgstr "Hyperliquid 트레이더를 찾을 수 없습니다."
+msgid "No positions"
+msgstr "포지션이 없어요"
 
 msgid "Margin added."
 msgstr "마진이 추가되었습니다."
@@ -8707,9 +8709,6 @@ msgstr "월드컵"
 
 msgid "Text"
 msgstr "텍스트"
-
-msgid "Add your first skill"
-msgstr "첫 스킬 추가"
 
 msgid "Reauthorize connected account"
 msgstr "연결된 계정 재인증"
@@ -8805,9 +8804,6 @@ msgstr "이 지갑은 이미 다른 Firefly 계정에 연결되어 있습니다.
 msgid "You are not eligible to claim this red packet"
 msgstr "이 홍바오를 받을 자격이 없습니다"
 
-msgid "Article could not be found"
-msgstr "아티클을 찾을 수 없습니다"
-
 msgid "Contract address."
 msgstr "컨트랙트 주소."
 
@@ -8816,9 +8812,6 @@ msgstr "[인용]"
 
 msgid "Making {count} trade lookups"
 msgstr "거래 조회 {count}회 진행 중"
-
-msgid "Account data is unavailable."
-msgstr "계정 데이터를 사용할 수 없습니다."
 
 msgid "<0>{userName}</0> copied your <1>transaction</1>"
 msgstr "<0>{userName}</0>님이 회원님의 <1>거래</1>를 따라 했습니다"
@@ -8831,9 +8824,6 @@ msgstr "추론과 도구 호출을 한 줄로 순환 표시하고 '작업함'으
 
 msgid "Type filter"
 msgstr "유형 필터"
-
-msgid "No price data."
-msgstr "가격 데이터가 없습니다."
 
 msgid "Fri"
 msgstr "금"
@@ -8926,9 +8916,6 @@ msgstr "<0>Farcaster OG 배지</0> - Lens에서 Farcaster 계정을 인증한 �
 msgid "BTC Block Reward"
 msgstr "BTC 블록 보상"
 
-msgid "Couldn’t load this wallet"
-msgstr "이 지갑을 불러올 수 없습니다"
-
 msgid "Fear and Greed Index"
 msgstr "공포와 탐욕 지수"
 
@@ -8980,9 +8967,6 @@ msgstr "{value} 상당의 {from} → {to}"
 
 msgid "This Lens account has expired, please log in again."
 msgstr "이 Lens 계정이 만료되었습니다. 다시 로그인해 주세요."
-
-msgid "Event could not be found."
-msgstr "이벤트를 찾을 수 없습니다."
 
 msgid "Non-honeypot related address."
 msgstr "허니팟 관련이 아닌 주소."
@@ -9065,9 +9049,6 @@ msgstr "마켓 보기"
 
 msgid "Enter your username and password to sign in instantly"
 msgstr "사용자 이름과 비밀번호를 입력하여 즉시 로그인"
-
-msgid "No connected wallet."
-msgstr "연결된 지갑이 없습니다."
 
 msgid "Failed to create schedule post."
 msgstr "예약 게시물 생성에 실패했습니다."
@@ -9183,9 +9164,6 @@ msgstr[0] "게시물 #개"
 msgid "Running {count} commands"
 msgstr "명령 {count}개 실행 중"
 
-msgid "No files match “{trimmedQuery}”."
-msgstr "“{trimmedQuery}”과(와) 일치하는 파일이 없습니다."
-
 msgid "New Take"
 msgstr "새 테이크"
 
@@ -9248,6 +9226,9 @@ msgstr "유로 (EUR)"
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "주문 체결: {side} {amount} {coin}"
 
+msgid "Group {id} not found"
+msgstr "그룹 {id}을(를) 찾을 수 없습니다"
+
 msgid "Showing all"
 msgstr "모두 표시 중"
 
@@ -9292,6 +9273,9 @@ msgstr "거래"
 msgid "OK"
 msgstr "확인"
 
+msgid "No files match “{trimmedQuery}”"
+msgstr "“{trimmedQuery}”와(과) 일치하는 파일이 없어요"
+
 msgid "Final price"
 msgstr "최종 가격"
 
@@ -9307,9 +9291,6 @@ msgstr "그룹"
 
 msgid "Would you like to restore it?"
 msgstr "복원하시겠습니까?"
-
-msgid "Top traders are unavailable right now."
-msgstr "지금은 톱 트레이더를 불러올 수 없습니다."
 
 msgid "Smart"
 msgstr "스마트"
@@ -9331,6 +9312,9 @@ msgstr "남음"
 
 msgid "Cancel recast successfully"
 msgstr "리캐스트가 성공적으로 취소되었습니다"
+
+msgid "No chart data"
+msgstr "차트 데이터가 없어요"
 
 msgid "Chat preferences are saved on this device."
 msgstr "채팅 설정은 이 기기에 저장됩니다."

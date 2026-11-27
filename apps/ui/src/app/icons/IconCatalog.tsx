@@ -220,7 +220,7 @@ export const IconCatalog = memo(function IconCatalog() {
                     </div>
                 </section>
             ))}
-            {total === 0 ? <NoResultsFallback size="sm" message={`No icon matches “${query}”.`} /> : null}
+            {total === 0 ? <NoResultsFallback size="sm" message={`No icon matches “${query}”`} /> : null}
         </div>
     );
 });

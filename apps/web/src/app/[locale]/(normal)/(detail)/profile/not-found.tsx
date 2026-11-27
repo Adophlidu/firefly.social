@@ -16,7 +16,7 @@ export default function ProfileNotFound() {
                     </span>
                 </div>
             </div>
-            <NoResultsFallback message={<Trans>Profile could not be found.</Trans>} />
+            <NoResultsFallback message={<Trans>Profile not found</Trans>} />
         </div>
     );
 }

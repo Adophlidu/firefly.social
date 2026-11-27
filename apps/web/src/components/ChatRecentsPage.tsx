@@ -53,7 +53,7 @@ const RecentsList = memo(function RecentsList({
     const { t, i18n } = useLingui();
 
     if (rows === undefined && error) {
-        return <LoadErrorFallback size="md" message={<Trans>Failed to load history.</Trans>} onRetry={onRetry} />;
+        return <LoadErrorFallback size="md" message={<Trans>Failed to load history</Trans>} onRetry={onRetry} />;
     }
 
     if (rows === undefined) {
@@ -77,7 +77,7 @@ const RecentsList = memo(function RecentsList({
                     <NoResultsFallback
                         size="md"
                         illustration={ChatHistoryEmptyIcon}
-                        message={t`No chats match your search.`}
+                        message={t`No chats match your search`}
                     />
                 ) : (
                     empty
@@ -216,7 +216,7 @@ export const ChatRecentsPage = memo(function ChatRecentsPage() {
                             error={Boolean(active.isError && active.data === undefined && !active.isFetching)}
                             onRetry={() => void active.refetch()}
                             query={query}
-                            empty={empty(t`No chats yet.`)}
+                            empty={empty(t`No chats yet`)}
                             hasMore={Boolean(active.hasNextPage)}
                             isLoadingMore={active.isFetchingNextPage}
                             onLoadMore={() => void active.fetchNextPage()}
@@ -233,7 +233,7 @@ export const ChatRecentsPage = memo(function ChatRecentsPage() {
                             error={Boolean(archived.isError && archived.data === undefined && !archived.isFetching)}
                             onRetry={() => void archived.refetch()}
                             query={query}
-                            empty={empty(t`No archived chats.`)}
+                            empty={empty(t`No archived chats`)}
                             hasMore={Boolean(archived.hasNextPage)}
                             isLoadingMore={archived.isFetchingNextPage}
                             onLoadMore={() => void archived.fetchNextPage()}

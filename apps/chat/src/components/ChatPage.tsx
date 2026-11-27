@@ -277,7 +277,7 @@ export function ChatPage({
             {notFound ? (
                 <NoResultsFallback
                     fill
-                    message={t`Conversation not found.`}
+                    message={t`Conversation not found`}
                     action={
                         <ActionButton size="sm" onClick={startNewChat}>
                             {t`Start a new chat`}

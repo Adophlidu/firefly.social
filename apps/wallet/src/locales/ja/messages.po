@@ -77,6 +77,9 @@ msgstr "最低注文金額は {minimumOrderValue} USDC です。"
 msgid "Type"
 msgstr "タイプ"
 
+msgid "No positions yet"
+msgstr "ポジションはまだありません"
+
 msgid "History"
 msgstr "履歴"
 
@@ -223,6 +226,9 @@ msgstr "最大"
 msgid "Solana"
 msgstr "Solana"
 
+msgid "No wallet found"
+msgstr "ウォレットが見つかりません"
+
 msgid "Failed to claim winnings"
 msgstr "賞金の受け取りに失敗しました"
 
@@ -316,6 +322,9 @@ msgstr "送付先アドレス"
 
 msgid "A 6-digit verification code has been sent to your email. Please enter the code to complete verification."
 msgstr "6桁の確認コードをメールに送信しました。コードを入力して確認を完了してください。"
+
+msgid "Failed to load the deposit address"
+msgstr "入金アドレスを読み込めませんでした"
 
 msgid "Approved"
 msgstr "承認済み"
@@ -581,9 +590,6 @@ msgstr "統合アカウントに切り替えています…"
 msgid "Recent"
 msgstr "最近"
 
-msgid "Oops! We couldn't find any tokens matching your search."
-msgstr "お探しのトークンは見つかりませんでした。"
-
 msgid "Cross"
 msgstr "クロス"
 
@@ -641,9 +647,6 @@ msgstr "成行決済"
 msgid "Transaction failed: minimum return amount not reached. Try increasing slippage."
 msgstr "トランザクション失敗：最小受取額に達しませんでした。スリッページを増やしてください。"
 
-msgid "There is no data available for display."
-msgstr "表示できるデータがありません。"
-
 msgid "Transaction was rejected."
 msgstr "トランザクションが拒否されました。"
 
@@ -692,9 +695,6 @@ msgstr "無期限契約履歴"
 msgid "Pay Wallet"
 msgstr "支払いウォレット"
 
-msgid "Unable to load tokenized stocks"
-msgstr "トークン化株式を読み込めませんでした"
-
 msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
 msgstr "Firefly は無期限契約の注文ごとに {feeRate} のサービス手数料をいただきます。一度承認すると取引を開始できます。"
 
@@ -730,9 +730,6 @@ msgstr "$0.1 未満の取引を除外"
 
 msgid "From"
 msgstr "差出人"
-
-msgid "No positions found"
-msgstr "ポジションが見つかりません"
 
 msgid "Order placed"
 msgstr "注文しました"
@@ -995,6 +992,9 @@ msgstr "出金アカウントを選択"
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "この操作を行うにはPINコードが必要です。セキュリティ設定で有効にしてください。"
 
+msgid "No tokens"
+msgstr "トークンはありません"
+
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 #. placeholder {0}: formatTokenUSD(availableAmount, { minDisplay: 0.01 })
 msgid "Available {0}"
@@ -1014,9 +1014,6 @@ msgstr "操作を送信しました。"
 
 msgid "Enter no more than 2 decimal places"
 msgstr "小数点以下2桁までで入力してください"
-
-msgid "No tokens available"
-msgstr "利用可能なトークンがありません"
 
 msgid "Failed to enable Auto Redeem"
 msgstr "自動清算を有効にできませんでした"
@@ -1232,9 +1229,6 @@ msgstr "ポジションは利用できなくなりました。"
 msgid "Price above {0}"
 msgstr "価格が{0}を上回る"
 
-msgid "The address could not be found."
-msgstr "アドレスが見つかりませんでした。"
-
 msgid "Deposit address"
 msgstr "入金アドレス"
 
@@ -1372,6 +1366,9 @@ msgstr "注文をキャンセルしますか？"
 
 msgid "Margin mode cannot be changed while a position is open."
 msgstr "ポジション保有中は証拠金モードを変更できません。"
+
+msgid "Nothing here"
+msgstr "何もありません"
 
 msgid "Failed to calculate expiration time. Please retry."
 msgstr "有効期限の計算に失敗しました。もう一度お試しください。"
@@ -1594,6 +1591,9 @@ msgstr "資産は Firefly トークン口座に安全に保管されています
 msgid "Execution fee"
 msgstr "実行手数料"
 
+msgid "Failed to load tokenized stocks"
+msgstr "トークン化株式を読み込めませんでした"
+
 msgid "Auto"
 msgstr "自動"
 
@@ -1721,9 +1721,6 @@ msgstr "価格インパクト"
 msgid "No history yet"
 msgstr "履歴はまだありません"
 
-msgid "Couldn't load the deposit address."
-msgstr "入金アドレスを読み込めませんでした。"
-
 msgid "Market Closed"
 msgstr "市場は閉場しています"
 
@@ -1741,6 +1738,9 @@ msgstr "出金に失敗しました。"
 
 msgid "Powered by Hyperliquid"
 msgstr "Powered by Hyperliquid"
+
+msgid "Address not found"
+msgstr "アドレスが見つかりません"
 
 msgid "Est. fee"
 msgstr "推定手数料"
@@ -1790,9 +1790,6 @@ msgstr "テイクプロフィット"
 
 msgid "Review transaction"
 msgstr "取引内容の確認"
-
-msgid "No wallet address found for this user."
-msgstr "このユーザーのウォレットアドレスが見つかりません。"
 
 msgid "Transaction failed"
 msgstr "トランザクションが失敗しました"
@@ -2002,6 +1999,9 @@ msgstr "現在の証拠金"
 
 msgid "Trading Activities"
 msgstr "取引履歴"
+
+msgid "No positions"
+msgstr "ポジションはありません"
 
 msgid "Lost"
 msgstr "損失"

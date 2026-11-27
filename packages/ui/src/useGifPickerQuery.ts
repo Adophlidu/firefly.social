@@ -88,7 +88,7 @@ export function useGifPickerQuery<TRaw, TPageParam>({
         onQueryChange: setQuery,
         keyword,
         result,
-        errorText: error ? t`GIFs could not be loaded` : null,
+        errorText: error ? t`Failed to load GIFs` : null,
         onRetry,
     };
 }

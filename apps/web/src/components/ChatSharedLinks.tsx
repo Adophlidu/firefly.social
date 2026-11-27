@@ -77,7 +77,7 @@ export const ChatSharedLinks = memo(function ChatSharedLinks({ enabled }: { enab
         return (
             <LoadErrorFallback
                 size="md"
-                message={<Trans>Failed to load shared chats.</Trans>}
+                message={<Trans>Failed to load shared chats</Trans>}
                 onRetry={() => void refetch()}
             />
         );
@@ -92,7 +92,7 @@ export const ChatSharedLinks = memo(function ChatSharedLinks({ enabled }: { enab
     }
 
     if (shares.length === 0) {
-        return <NoResultsFallback size="md" icon={<ShareIcon />} message={t`No shared chats.`} />;
+        return <NoResultsFallback size="md" icon={<ShareIcon />} message={t`No shared chats`} />;
     }
 
     return (

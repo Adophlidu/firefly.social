@@ -1037,7 +1037,7 @@ function AuthenticatedPanels({
             {activeQuery?.error ? (
                 <EmptyState>
                     <span role="alert">
-                        <Trans>Account data is unavailable.</Trans>
+                        <Trans>Failed to load account data</Trans>
                     </span>
                 </EmptyState>
             ) : null}

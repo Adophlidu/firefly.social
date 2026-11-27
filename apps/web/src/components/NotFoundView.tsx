@@ -12,7 +12,7 @@ export function NotFoundView() {
             <main className="flex min-h-screen w-full flex-[1_1_100%] flex-col md:border-r md:border-line min-[1024px]:max-lg:max-w-[calc(100%-288px)] lg:w-[599px] lg:max-w-[calc(100%-384px)]">
                 <NotFoundHeader />
                 <NoResultsFallback
-                    message={<Trans>The page could not be found.</Trans>}
+                    message={<Trans>Page not found</Trans>}
                     action={
                         <Link className="text-link underline md:hidden" href={PageRoute.Home}>
                             <Trans>Back to home</Trans>

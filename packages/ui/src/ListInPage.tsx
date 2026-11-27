@@ -163,10 +163,7 @@ export function ListInPage<T = unknown, C = unknown>({
             return (
                 <NoResultsFallback
                     {...NoResultsFallbackProps}
-                    message={
-                        NoResultsFallbackProps?.message ??
-                        noResultsMessage ?? <Trans>There is no data available for display.</Trans>
-                    }
+                    message={NoResultsFallbackProps?.message ?? noResultsMessage ?? <Trans>Nothing here</Trans>}
                 />
             );
         case 'list':

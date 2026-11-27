@@ -36,7 +36,7 @@ export const ChatUsageLine = memo(function ChatUsageLine({
         >
             {usageCommandNotice ? (
                 usageCommandNotice.kind === 'error' ? (
-                    <Trans>Failed to load AI usage.</Trans>
+                    <Trans>Failed to load AI usage</Trans>
                 ) : (
                     <ChatUsageSummaryText
                         usage={usageCommandNotice.usage}

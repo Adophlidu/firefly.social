@@ -125,7 +125,7 @@ export const PredictionTraderCard = memo(function PredictionTraderCard({
         return (
             <CardSurface {...rest} className={shellClass}>
                 <ClientCardError
-                    message={<Trans>Couldn’t load this trader</Trans>}
+                    message={<Trans>Failed to load this trader</Trans>}
                     onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
                 />
             </CardSurface>

@@ -110,6 +110,9 @@ msgstr "{0} miembros"
 msgid "30-day average"
 msgstr "Media de 30 días"
 
+msgid "Failed to load this wallet"
+msgstr "No se pudo cargar esta billetera"
+
 msgid "Expand"
 msgstr "Expandir"
 
@@ -122,9 +125,6 @@ msgstr "Desactualizado"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
 
-msgid "Couldn’t load this trader"
-msgstr "No se pudo cargar este trader"
-
 msgid "Save Skill"
 msgstr "Guardar habilidad"
 
@@ -136,6 +136,9 @@ msgstr "Es perezosa"
 
 msgid "Open"
 msgstr "Abrir"
+
+msgid "No bookmarks yet"
+msgstr "Aún no hay marcadores"
 
 msgid "Previous month"
 msgstr "Mes anterior"
@@ -235,9 +238,6 @@ msgstr "Obtener tweet"
 
 msgid "Next date"
 msgstr "Fecha siguiente"
-
-msgid "Couldn’t load this market"
-msgstr "No se pudo cargar este mercado"
 
 msgid "{formatted} raw units"
 msgstr "{formatted} unidades base"
@@ -421,6 +421,9 @@ msgstr "Enviando"
 msgid "{0} reposts"
 msgstr "{0} reposts"
 
+msgid "Failed to load messages"
+msgstr "No se pudieron cargar los mensajes"
+
 msgid "Retry Stream"
 msgstr "Reintentar Transmisión"
 
@@ -436,6 +439,9 @@ msgstr "Error irrecuperable del reproductor."
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "Aprobar que {who} gaste {formatted} {0}"
+
+msgid "Say hello."
+msgstr "Saluda."
 
 msgid "Scroll tabs left"
 msgstr "Desplazar pestañas a la izquierda"
@@ -465,6 +471,9 @@ msgstr "Obtener perfil"
 msgid "Payment requested"
 msgstr "Pago solicitado"
 
+msgid "Failed to load GIFs"
+msgstr "No se pudieron cargar los GIF"
+
 msgid "Host"
 msgstr "Anfitrión"
 
@@ -491,6 +500,9 @@ msgstr "Nombre de Usuario no está disponible"
 
 msgid "Ask anything"
 msgstr "Pregunta lo que quieras"
+
+msgid "Failed to load people"
+msgstr "No se pudieron cargar las personas"
 
 msgid "Files must be under 50 MB."
 msgstr "Los archivos deben pesar menos de 50 MB."
@@ -580,8 +592,8 @@ msgstr "En disputa"
 msgid "Empty list"
 msgstr "Lista vacía"
 
-msgid "Couldn’t load this token"
-msgstr "No se pudo cargar este token"
+msgid "Failed to load this market"
+msgstr "No se pudo cargar este mercado"
 
 msgid "Editing 1 file"
 msgstr "Editando 1 archivo"
@@ -625,6 +637,9 @@ msgstr "Eliminar"
 msgid "ETH Staked"
 msgstr "ETH en staking"
 
+msgid "Failed to load this token"
+msgstr "No se pudo cargar este token"
+
 msgid "Processing…"
 msgstr "Procesando…"
 
@@ -661,9 +676,6 @@ msgstr "Cerrado"
 msgid "Sun"
 msgstr "Dom"
 
-msgid "There is no data available for display."
-msgstr "No hay datos disponibles para mostrar."
-
 msgid "Feed"
 msgstr "Noticias"
 
@@ -672,6 +684,9 @@ msgstr "Inicia sesión o regístrate en Firefly"
 
 msgid "Net assets"
 msgstr "Activos netos"
+
+msgid "No Telegram chats yet"
+msgstr "Aún no hay chats de Telegram"
 
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
@@ -710,14 +725,14 @@ msgstr "Puertos {list} · {path}"
 msgid "Loading {count} skills"
 msgstr "Cargando {count} habilidades"
 
-msgid "People could not be loaded"
-msgstr "No se pudieron cargar las personas"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# identidad"
 msgstr[1] "# identidades"
+
+msgid "Failed to load history"
+msgstr "No se pudo cargar el historial"
 
 msgid "Today"
 msgstr "Hoy"
@@ -757,9 +772,6 @@ msgstr "Patrimonio"
 
 msgid "Send Solana Transaction"
 msgstr "Enviar transacción de Solana"
-
-msgid "There is no data available to display"
-msgstr "No hay datos disponibles para mostrar"
 
 msgid "Article"
 msgstr "Artículo"
@@ -850,9 +862,6 @@ msgstr "Subiendo…"
 
 msgid "Update File"
 msgstr "Actualizar archivo"
-
-msgid "Failed to load history."
-msgstr "No se pudo cargar el historial."
 
 msgid "Bitcoin network"
 msgstr "Red de Bitcoin"
@@ -1017,11 +1026,11 @@ msgstr "Conectar"
 msgid "Payment request sent"
 msgstr "Solicitud de pago enviada"
 
-msgid "Couldn’t load this article"
-msgstr "No se pudo cargar este artículo"
-
 msgid "Select model"
 msgstr "Seleccionar modelo"
+
+msgid "Failed to load price data"
+msgstr "No se pudieron cargar los datos de precio"
 
 msgid "Media post"
 msgstr "Publicación multimedia"
@@ -1129,9 +1138,6 @@ msgstr "Proyecto de RootData"
 msgid "Contract"
 msgstr "Contrato"
 
-msgid "GIFs could not be loaded"
-msgstr "No se pudieron cargar los GIF"
-
 msgid "Unread"
 msgstr "No leído"
 
@@ -1208,12 +1214,6 @@ msgstr[2] "Mostrar # publicaciones"
 msgid "Created {name}"
 msgstr "Se creó {name}"
 
-msgid "Couldn’t load this transaction"
-msgstr "No se pudo cargar esta transacción"
-
-msgid "Couldn’t load price data for this token"
-msgstr "No se pudieron cargar los datos de precio de este token"
-
 msgid "Expired"
 msgstr "Caducado"
 
@@ -1267,8 +1267,8 @@ msgstr "Portafolio"
 msgid "Opening 1 site preview"
 msgstr "Abriendo 1 vista previa"
 
-msgid "No messages yet. Say hello!"
-msgstr "Aún no hay mensajes. ¡Saluda!"
+msgid "Failed to load this article"
+msgstr "No se pudo cargar este artículo"
 
 msgid "New message"
 msgstr "Nuevo mensaje"
@@ -1312,6 +1312,9 @@ msgstr "Listar recuerdos"
 msgid "About this chart"
 msgstr "Acerca de este gráfico"
 
+msgid "No chats yet"
+msgstr "Aún no hay chats"
+
 msgid "New messages"
 msgstr "Nuevos mensajes"
 
@@ -1335,6 +1338,12 @@ msgstr "Aprobado"
 
 msgid "Only people you follow"
 msgstr "Solo las personas que sigues"
+
+msgid "Failed to load this transaction"
+msgstr "No se pudo cargar esta transacción"
+
+msgid "Nothing here"
+msgstr "Nada por aquí"
 
 msgid "Others"
 msgstr "Otros"
@@ -1516,6 +1525,9 @@ msgstr "Consultando {count} mercados"
 
 msgid "Preview"
 msgstr "Vista previa"
+
+msgid "Failed to load this trader"
+msgstr "No se pudo cargar a este trader"
 
 msgid "Edit 1 file"
 msgstr "Editar 1 archivo"
@@ -1735,9 +1747,6 @@ msgstr "Su proceso de inicio de sesión se interrumpió, por favor inténtelo de
 msgid "Sentiment"
 msgstr "Sentimiento"
 
-msgid "Messages could not be loaded"
-msgstr "No se pudieron cargar los mensajes"
-
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "Esta es una aprobación ilimitada. {0} puede retirar este token de la cartera en cualquier momento, sin más confirmación, hasta que se revoque la aprobación."
@@ -1859,9 +1868,6 @@ msgstr "Leer habilidad"
 
 msgid "BTC Block Reward"
 msgstr "Recompensa por bloque de BTC"
-
-msgid "Couldn’t load this wallet"
-msgstr "No se pudo cargar esta billetera"
 
 msgid "Fear and Greed Index"
 msgstr "Índice de miedo y avaricia"

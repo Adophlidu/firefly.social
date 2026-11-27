@@ -23,7 +23,6 @@ import { getProfileState } from '#/helpers/getProfileState.js';
 import { developerListFixturesEnabled } from '#/helpers/isProductionDeployment.js';
 import { mergeThreadPostsWithoutSource } from '#/helpers/mergeThreadPosts.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
-import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useListFixture } from '#/hooks/useForcedListQueryResult.js';
 import { useHomePostSourceParams } from '#/hooks/useHomeFeedParams.js';
@@ -58,7 +57,7 @@ function sourceRequiresFirefly(source: SocialDiscoverSource) {
 }
 
 function FollowingPostsEmptyMessage() {
-    return <Trans>Follow more friends to continue exploring on {resolveSourceName(Source.Posts)}.</Trans>;
+    return <Trans>No posts yet</Trans>;
 }
 
 function FollowingPostsFixtureView({ listFixture }: { listFixture: Exclude<ListFixture, 'live'> }) {

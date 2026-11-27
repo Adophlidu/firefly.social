@@ -107,7 +107,7 @@ describe('ChatArchivedSessions', () => {
         listChatSessions.mockResolvedValue({ sessions: [] });
         renderSessions();
 
-        expect(await screen.findByText('No archived chats.')).toBeTruthy();
+        expect(await screen.findByText('No archived chats')).toBeTruthy();
     });
 
     test('retries after a failed load', async () => {
@@ -115,6 +115,6 @@ describe('ChatArchivedSessions', () => {
         renderSessions();
 
         fireEvent.click(await screen.findByRole('button', { name: 'Retry' }));
-        expect(await screen.findByText('No archived chats.')).toBeTruthy();
+        expect(await screen.findByText('No archived chats')).toBeTruthy();
     });
 });

@@ -74,7 +74,7 @@ export const SuggestTokenList = memo<SuggestTokenListProps>(function SuggestToke
                     ))}
                 </div>
             ) : (
-                <NoResultsFallback size="sm" message={<Trans>No matching token</Trans>} />
+                <NoResultsFallback size="sm" message={<Trans>No tokens found</Trans>} />
             )}
             {visibleTokens.length > 5 ? (
                 <div className="px-3 pb-4 pt-2">

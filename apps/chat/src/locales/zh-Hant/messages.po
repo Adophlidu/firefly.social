@@ -132,6 +132,9 @@ msgstr "{0} 位成員"
 msgid "30-day average"
 msgstr "30 日均值"
 
+msgid "Failed to load this wallet"
+msgstr "載入這個錢包失敗"
+
 msgid "Could not remove the bookmark."
 msgstr "無法移除書籤。"
 
@@ -149,9 +152,6 @@ msgstr "未更新"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "這是一個無法閱讀的 32 位元組雜湊，不是可讀文字。無法判斷它授權的內容——可能是一筆交易或一筆授權額度。只有在你確切知道其來源時才應簽署。"
-
-msgid "Couldn’t load this trader"
-msgstr "無法載入此交易者"
 
 msgid "Save Skill"
 msgstr "儲存技能"
@@ -176,6 +176,9 @@ msgstr "今天有哪些重要的 Web3 和加密新聞？它們為什麼重要？
 
 msgid "Open"
 msgstr "開啟"
+
+msgid "No bookmarks yet"
+msgstr "暫無收藏"
 
 msgid "Previous month"
 msgstr "上個月"
@@ -294,9 +297,6 @@ msgstr "取得推文"
 
 msgid "Next date"
 msgstr "下一個日期"
-
-msgid "Couldn’t load this market"
-msgstr "無法載入此市場"
 
 msgid "{formatted} raw units"
 msgstr "{formatted}（原始單位）"
@@ -572,6 +572,9 @@ msgstr "取得資料"
 msgid "Read Vitalik's latest writing"
 msgstr "讀讀 Vitalik 的新文章"
 
+msgid "Failed to load GIFs"
+msgstr "載入 GIF 失敗"
+
 msgid "Host"
 msgstr "主持人"
 
@@ -702,8 +705,8 @@ msgstr "爭議中"
 msgid "Empty list"
 msgstr "清單為空"
 
-msgid "Couldn’t load this token"
-msgstr "無法載入此代幣"
+msgid "Failed to load this market"
+msgstr "載入這個市場失敗"
 
 msgid "Editing 1 file"
 msgstr "正在編輯 1 個檔案"
@@ -739,6 +742,9 @@ msgstr "DeFiUnited 支持者"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "No shared files yet"
+msgstr "暫無分享的檔案"
+
 msgid "Making 1 wallet lookup"
 msgstr "正在查詢 1 個錢包"
 
@@ -750,9 +756,6 @@ msgstr "正在查詢 {networks} 個社交網路"
 
 msgid "Largest stablecoins"
 msgstr "市值最大的穩定幣"
-
-msgid "No files match these filters."
-msgstr "沒有符合這些篩選條件的檔案。"
 
 msgid "Bio should not exceed {extra} characters"
 msgstr "個人簡介不能超過 {extra} 個字元"
@@ -768,6 +771,9 @@ msgstr "ETH 質押量"
 
 msgid "Recommended ways to earn on USDC on Arbitrum."
 msgstr "在 Arbitrum 上用 USDC 賺收益的推薦方案。"
+
+msgid "Failed to load this token"
+msgstr "載入這個代幣失敗"
 
 msgid "Processing…"
 msgstr "處理中…"
@@ -799,9 +805,6 @@ msgstr "已關閉"
 msgid "Sun"
 msgstr "日"
 
-msgid "There is no data available for display."
-msgstr "暫無可顯示的資料。"
-
 msgid "Feed"
 msgstr "貼文"
 
@@ -817,6 +820,9 @@ msgstr "取消"
 msgid "Net assets"
 msgstr "淨資產"
 
+msgid "No Telegram chats yet"
+msgstr "暫無 Telegram 對話"
+
 msgid "User Name should not be blank"
 msgstr "用戶名稱不能為空"
 
@@ -828,6 +834,9 @@ msgstr "Bash"
 
 msgid "Traded"
 msgstr "交易次數"
+
+msgid "No files match these filters"
+msgstr "沒有符合這些篩選條件的檔案"
 
 msgid "Live site"
 msgstr "線上網站"
@@ -869,6 +878,9 @@ msgstr "請登入後繼續。"
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# 個身分"
+
+msgid "Failed to load history"
+msgstr "載入歷史記錄失敗"
 
 msgid "Today"
 msgstr "今天"
@@ -914,9 +926,6 @@ msgstr "這筆交易發生了什麼？0x0ec3f2488a93839524add10ea229e773f6bc891b
 
 msgid "Send Solana Transaction"
 msgstr "發送 Solana 交易"
-
-msgid "There is no data available to display"
-msgstr "暫無可顯示資料"
 
 msgid "Article"
 msgstr "文章"
@@ -996,9 +1005,6 @@ msgstr "正在探索 1 個來源"
 msgid "Market Data"
 msgstr "市場數據"
 
-msgid "Conversation not found."
-msgstr "找不到該對話。"
-
 msgid "You're out of AI credits. Redeem a code to keep chatting."
 msgstr "AI Token 不足，請使用兌換碼後繼續聊天。"
 
@@ -1025,9 +1031,6 @@ msgstr "清除對話?"
 
 msgid "Earn yield on USDC"
 msgstr "用 USDC 賺收益"
-
-msgid "Failed to load history."
-msgstr "載入歷史記錄失敗。"
 
 msgid "Bitcoin network"
 msgstr "比特幣網路"
@@ -1111,9 +1114,6 @@ msgstr "連接埠 {port} · {path}"
 
 msgid "Wrap"
 msgstr "換行"
-
-msgid "Could not load your files."
-msgstr "無法載入你的檔案。"
 
 msgid "Image"
 msgstr "圖片"
@@ -1225,9 +1225,6 @@ msgstr "在 {0} 上簽署此交易？現在不會廣播，但持有該簽章的�
 msgid "Connect"
 msgstr "連接"
 
-msgid "Couldn’t load this article"
-msgstr "無法載入此文章"
-
 msgid "Uniswap's funding"
 msgstr "Uniswap 的融資"
 
@@ -1236,6 +1233,9 @@ msgstr "30 天平均 APY 最高、最穩定的 ETH 質押池。"
 
 msgid "Select model"
 msgstr "選擇模型"
+
+msgid "Failed to load price data"
+msgstr "載入價格資料失敗"
 
 msgid "Media post"
 msgstr "媒體貼文"
@@ -1409,9 +1409,6 @@ msgstr "RootData 項目"
 msgid "Contract"
 msgstr "合約"
 
-msgid "GIFs could not be loaded"
-msgstr "無法載入 GIF"
-
 msgid "Explored 1 source"
 msgstr "已探索 1 個來源"
 
@@ -1501,14 +1498,8 @@ msgstr "全部"
 msgid "Sports prediction markets"
 msgstr "體育預測市場"
 
-msgid "Couldn’t load this transaction"
-msgstr "無法載入此交易"
-
 msgid "Ask Firefly AI"
 msgstr "問問 Firefly AI"
-
-msgid "Couldn’t load price data for this token"
-msgstr "無法載入此代幣的價格資料"
 
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
@@ -1562,6 +1553,9 @@ msgstr "投資組合"
 msgid "Opening 1 site preview"
 msgstr "正在開啟 1 個網站預覽"
 
+msgid "Failed to load this article"
+msgstr "載入這篇文章失敗"
+
 msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
 msgstr "給我一份今日加密市場簡報：BTC 和 ETH 的走勢如何，以及過去 24 小時漲幅和跌幅最大的幣種。"
 
@@ -1607,6 +1601,9 @@ msgstr "列出記憶"
 msgid "About this chart"
 msgstr "關於此圖表"
 
+msgid "No chats yet"
+msgstr "暫無對話"
+
 msgid "Unlimited"
 msgstr "無限"
 
@@ -1630,6 +1627,12 @@ msgstr "Solana 上有哪些穩定幣，各有多少。"
 
 msgid "Only people you follow"
 msgstr "僅限你追蹤的人"
+
+msgid "Failed to load this transaction"
+msgstr "載入這筆交易失敗"
+
+msgid "Nothing here"
+msgstr "這裡什麼都沒有"
 
 msgid "Others"
 msgstr "其他"
@@ -1771,6 +1774,9 @@ msgstr "代幣搜尋"
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 對比 Compound"
 
+msgid "Failed to load files"
+msgstr "載入檔案失敗"
+
 msgid "EVM RPC"
 msgstr "EVM RPC"
 
@@ -1876,6 +1882,10 @@ msgstr "讀取檔案"
 msgid "Unwrap"
 msgstr "不換行"
 
+#. placeholder {0}: query.trim()
+msgid "No files match “{0}”"
+msgstr "沒有與「{0}」相符的檔案"
+
 msgid "Get today's crypto market brief"
 msgstr "取得今日加密市場簡報"
 
@@ -1887,6 +1897,9 @@ msgstr "正在查看 {count} 個市場"
 
 msgid "Preview"
 msgstr "預覽"
+
+msgid "Failed to load this trader"
+msgstr "載入這位交易者失敗"
 
 msgid "File is too large. The limit is 25 MB."
 msgstr "檔案過大，上限為 25 MB。"
@@ -2063,9 +2076,6 @@ msgstr "載入技能"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "看看 Web3 正在發生什麼，並加入討論"
 
-msgid "Nothing shared with you yet"
-msgstr "還沒有與你共享的內容"
-
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "一步步帶我看這筆交易，包括呼叫過程和手續費：0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -2202,9 +2212,6 @@ msgstr "不再顯示"
 msgid "Fear and Greed"
 msgstr "恐懼貪婪指數"
 
-msgid "Failed to load AI usage."
-msgstr "AI 用量載入失敗。"
-
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "永續合約 DEX 的持倉量（OI）排名"
 
@@ -2270,6 +2277,9 @@ msgstr "資金流"
 
 msgid "Get Feed"
 msgstr "取得動態"
+
+msgid "Failed to load AI usage"
+msgstr "載入 AI 用量失敗"
 
 msgid "Biggest hacks this year"
 msgstr "今年最大的駭客事件"
@@ -2362,6 +2372,9 @@ msgstr "正在編輯 {files} 個檔案"
 msgid "Uploading {0}"
 msgstr "正在上傳 {0}"
 
+msgid "Conversation not found"
+msgstr "未找到對話"
+
 msgid "Decode the Ronin bridge hack"
 msgstr "解讀 Ronin 跨鏈橋被盜"
 
@@ -2400,9 +2413,6 @@ msgstr "讀取技能"
 
 msgid "BTC Block Reward"
 msgstr "BTC 區塊獎勵"
-
-msgid "Couldn’t load this wallet"
-msgstr "無法載入此錢包"
 
 msgid "Fear and Greed Index"
 msgstr "恐懼貪婪指數"
@@ -2499,10 +2509,6 @@ msgstr "查看結果"
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} 回覆"
-
-#. placeholder {0}: query.trim()
-msgid "No files match “{0}”."
-msgstr "沒有與「{0}」相符的檔案。"
 
 msgid "Smart"
 msgstr "智慧"

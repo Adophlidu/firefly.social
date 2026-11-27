@@ -139,9 +139,9 @@ describe('GifPicker', () => {
 
     test('replaces the body with the error state and retries on demand when nothing loaded', () => {
         const onRetry = vi.fn();
-        renderPicker({ errorText: 'GIFs could not be loaded', result: createResult([]), onRetry });
+        renderPicker({ errorText: 'Failed to load GIFs', result: createResult([]), onRetry });
 
-        expect(screen.getByText('GIFs could not be loaded')).toBeTruthy();
+        expect(screen.getByText('Failed to load GIFs')).toBeTruthy();
         expect(screen.queryByTestId('gif-grid')).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
@@ -149,10 +149,10 @@ describe('GifPicker', () => {
     });
 
     test('keeps the loaded grid when a later page fails mid-scroll', () => {
-        renderPicker({ errorText: 'GIFs could not be loaded', onRetry: vi.fn() });
+        renderPicker({ errorText: 'Failed to load GIFs', onRetry: vi.fn() });
 
         expect(screen.getByTestId('gif-grid')).toBeTruthy();
-        expect(screen.queryByText('GIFs could not be loaded')).toBeNull();
+        expect(screen.queryByText('Failed to load GIFs')).toBeNull();
     });
 
     test('renders nothing while closed', () => {

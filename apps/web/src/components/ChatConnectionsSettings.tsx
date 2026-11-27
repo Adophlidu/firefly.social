@@ -456,19 +456,15 @@ export const ChatConnectionsSettings = memo(function ChatConnectionsSettings() {
                         </Section>
                     ) : null}
                     {!entries.length && !failures.length ? (
-                        <NoResultsFallback
-                            size="md"
-                            icon={<LinkIcon />}
-                            message={<Trans>No connections available.</Trans>}
-                        />
+                        <NoResultsFallback size="md" icon={<LinkIcon />} message={<Trans>No connections</Trans>} />
                     ) : null}
                     {failures.map((failure) => (
                         <div key={failure.key} className="flex items-center justify-between gap-4 pt-4">
                             <span className="text-sm text-second">
                                 {failure.key === 'credentials' ? (
-                                    <Trans>Failed to load API keys.</Trans>
+                                    <Trans>Failed to load API keys</Trans>
                                 ) : (
-                                    <Trans>Failed to load connectors.</Trans>
+                                    <Trans>Failed to load connectors</Trans>
                                 )}
                             </span>
                             <ActionButton size="sm" variant="secondary" onClick={failure.retry}>

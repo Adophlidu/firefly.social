@@ -464,13 +464,13 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
         if (tab === 'shared') {
             return (
                 <NoResultsFallback
-                    message={<Trans>Nothing shared with you yet</Trans>}
+                    message={<Trans>No shared files yet</Trans>}
                     description={<Trans>Files other people share with you will appear here.</Trans>}
                 />
             );
         }
         if (error) {
-            return <LoadErrorFallback message={<Trans>Could not load your files.</Trans>} onRetry={retry} />;
+            return <LoadErrorFallback message={<Trans>Failed to load files</Trans>} onRetry={retry} />;
         }
         if (!showLibrary || !sorted) {
             // Both shapes are in the SSR shell; CSS shows the saved one.
@@ -504,10 +504,10 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                 );
             }
             if (query.trim() && (items?.length ?? 0) === 0) {
-                return <NoResultsFallback message={<Trans>No files match “{query.trim()}”.</Trans>} />;
+                return <NoResultsFallback message={<Trans>No files match “{query.trim()}”</Trans>} />;
             }
             if (filtersActive) {
-                return <NoResultsFallback message={<Trans>No files match these filters.</Trans>} />;
+                return <NoResultsFallback message={<Trans>No files match these filters</Trans>} />;
             }
             return (
                 <NoResultsFallback
@@ -540,9 +540,9 @@ export function ArtifactsPage({ embedded }: { embedded: boolean }) {
                     )}
                 </ul>
                 {!sorted.length && !hasMore && query.trim() && (items?.length ?? 0) === 0 ? (
-                    <NoResultsFallback message={<Trans>No files match “{query.trim()}”.</Trans>} />
+                    <NoResultsFallback message={<Trans>No files match “{query.trim()}”</Trans>} />
                 ) : !sorted.length && !hasMore && filtersActive ? (
-                    <NoResultsFallback message={<Trans>No files match these filters.</Trans>} />
+                    <NoResultsFallback message={<Trans>No files match these filters</Trans>} />
                 ) : null}
                 {hasMore ? (
                     <div ref={sentinelRef} className="flex justify-center py-6">

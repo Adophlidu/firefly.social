@@ -226,7 +226,7 @@ function ClosedPositionsHistory() {
                     className: 'px-4',
                     size: 'md',
                     illustration: BetHistoryEmptyIcon,
-                    message: <Trans>No positions found</Trans>,
+                    message: <Trans>No positions yet</Trans>,
                     action: <BetExploreMarketsButton proxyAddress={proxyAddress} />,
                 }}
             />

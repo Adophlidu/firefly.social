@@ -108,6 +108,9 @@ msgstr "멤버 {0}명"
 msgid "30-day average"
 msgstr "30일 평균"
 
+msgid "Failed to load this wallet"
+msgstr "이 지갑을 불러오지 못했습니다"
+
 msgid "Expand"
 msgstr "펼치기"
 
@@ -120,9 +123,6 @@ msgstr "오래됨"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입니다. 무엇을 승인하는지 알 수 없으며, 트랜잭션이거나 허용량일 수 있습니다. 출처를 정확히 아는 경우에만 서명하세요."
 
-msgid "Couldn’t load this trader"
-msgstr "이 트레이더를 불러올 수 없습니다"
-
 msgid "Save Skill"
 msgstr "스킬 저장"
 
@@ -134,6 +134,9 @@ msgstr "성의 없음"
 
 msgid "Open"
 msgstr "열기"
+
+msgid "No bookmarks yet"
+msgstr "아직 북마크가 없어요"
 
 msgid "Previous month"
 msgstr "이전 달"
@@ -231,9 +234,6 @@ msgstr "트윗 가져오기"
 
 msgid "Next date"
 msgstr "다음 날짜"
-
-msgid "Couldn’t load this market"
-msgstr "이 마켓을 불러올 수 없습니다"
 
 msgid "{formatted} raw units"
 msgstr "{formatted} (최소 단위)"
@@ -417,6 +417,9 @@ msgstr "전송 중"
 msgid "{0} reposts"
 msgstr "리포스트 {0}"
 
+msgid "Failed to load messages"
+msgstr "메시지를 불러오지 못했습니다"
+
 msgid "Retry Stream"
 msgstr "스트림 재시도"
 
@@ -432,6 +435,9 @@ msgstr "복구할 수 없는 플레이어 오류입니다."
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
+
+msgid "Say hello."
+msgstr "인사를 건네 보세요."
 
 msgid "Scroll tabs left"
 msgstr "탭 왼쪽으로 스크롤"
@@ -461,6 +467,9 @@ msgstr "프로필 가져오기"
 msgid "Payment requested"
 msgstr "결제 요청됨"
 
+msgid "Failed to load GIFs"
+msgstr "GIF를 불러오지 못했습니다"
+
 msgid "Host"
 msgstr "호스트"
 
@@ -487,6 +496,9 @@ msgstr "사용자 이름을 사용할 수 없습니다"
 
 msgid "Ask anything"
 msgstr "무엇이든 물어보세요"
+
+msgid "Failed to load people"
+msgstr "사용자를 불러오지 못했습니다"
 
 msgid "Files must be under 50 MB."
 msgstr "파일은 50 MB 미만이어야 합니다."
@@ -576,8 +588,8 @@ msgstr "분쟁 중"
 msgid "Empty list"
 msgstr "목록이 비어 있음"
 
-msgid "Couldn’t load this token"
-msgstr "이 토큰을 불러올 수 없습니다"
+msgid "Failed to load this market"
+msgstr "이 마켓을 불러오지 못했습니다"
 
 msgid "Editing 1 file"
 msgstr "파일 1개 편집 중"
@@ -621,6 +633,9 @@ msgstr "삭제"
 msgid "ETH Staked"
 msgstr "ETH 스테이킹 수량"
 
+msgid "Failed to load this token"
+msgstr "이 토큰을 불러오지 못했습니다"
+
 msgid "Processing…"
 msgstr "처리 중…"
 
@@ -657,9 +672,6 @@ msgstr "종료됨"
 msgid "Sun"
 msgstr "일"
 
-msgid "There is no data available for display."
-msgstr "표시할 데이터가 없습니다."
-
 msgid "Feed"
 msgstr "피드"
 
@@ -668,6 +680,9 @@ msgstr "Firefly에 로그인 또는 가입하기"
 
 msgid "Net assets"
 msgstr "순자산"
+
+msgid "No Telegram chats yet"
+msgstr "아직 Telegram 채팅이 없어요"
 
 msgid "User Name should not be blank"
 msgstr "사용자 이름은 비워 둘 수 없습니다"
@@ -706,13 +721,13 @@ msgstr "포트 {list} · {path}"
 msgid "Loading {count} skills"
 msgstr "스킬 {count}개 불러오는 중"
 
-msgid "People could not be loaded"
-msgstr "사용자를 불러올 수 없습니다"
-
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "신원 #개"
+
+msgid "Failed to load history"
+msgstr "기록을 불러오지 못했습니다"
 
 msgid "Today"
 msgstr "오늘"
@@ -752,9 +767,6 @@ msgstr "순자산"
 
 msgid "Send Solana Transaction"
 msgstr "Solana 트랜잭션 전송"
-
-msgid "There is no data available to display"
-msgstr "표시할 데이터가 없습니다"
 
 msgid "Article"
 msgstr "아티클"
@@ -845,9 +857,6 @@ msgstr "업로드 중…"
 
 msgid "Update File"
 msgstr "파일 업데이트"
-
-msgid "Failed to load history."
-msgstr "기록을 불러오지 못했습니다."
 
 msgid "Bitcoin network"
 msgstr "비트코인 네트워크"
@@ -1007,11 +1016,11 @@ msgstr "연결"
 msgid "Payment request sent"
 msgstr "결제 요청이 전송되었습니다"
 
-msgid "Couldn’t load this article"
-msgstr "이 글을 불러올 수 없습니다"
-
 msgid "Select model"
 msgstr "모델 선택"
+
+msgid "Failed to load price data"
+msgstr "가격 데이터를 불러오지 못했습니다"
 
 msgid "Media post"
 msgstr "미디어 게시물"
@@ -1119,9 +1128,6 @@ msgstr "RootData 프로젝트"
 msgid "Contract"
 msgstr "컨트랙트"
 
-msgid "GIFs could not be loaded"
-msgstr "GIF를 불러올 수 없습니다"
-
 msgid "Unread"
 msgstr "읽지 않음"
 
@@ -1196,12 +1202,6 @@ msgstr[0] "게시물 #개 보기"
 msgid "Created {name}"
 msgstr "{name}을(를) 생성함"
 
-msgid "Couldn’t load this transaction"
-msgstr "이 트랜잭션을 불러올 수 없습니다"
-
-msgid "Couldn’t load price data for this token"
-msgstr "이 토큰의 가격 데이터를 불러오지 못했습니다"
-
 msgid "Expired"
 msgstr "만료됨"
 
@@ -1254,8 +1254,8 @@ msgstr "포트폴리오"
 msgid "Opening 1 site preview"
 msgstr "사이트 미리보기 1개 여는 중"
 
-msgid "No messages yet. Say hello!"
-msgstr "아직 메시지가 없습니다. 인사를 남겨 보세요!"
+msgid "Failed to load this article"
+msgstr "이 글을 불러오지 못했습니다"
 
 msgid "New message"
 msgstr "새 메시지"
@@ -1299,6 +1299,9 @@ msgstr "기억 목록"
 msgid "About this chart"
 msgstr "이 차트 정보"
 
+msgid "No chats yet"
+msgstr "아직 채팅이 없어요"
+
 msgid "New messages"
 msgstr "새 메시지"
 
@@ -1322,6 +1325,12 @@ msgstr "통과"
 
 msgid "Only people you follow"
 msgstr "팔로우한 사람만"
+
+msgid "Failed to load this transaction"
+msgstr "이 거래를 불러오지 못했습니다"
+
+msgid "Nothing here"
+msgstr "아무것도 없어요"
 
 msgid "Others"
 msgstr "기타"
@@ -1500,6 +1509,9 @@ msgstr "마켓 {count}개 확인 중"
 
 msgid "Preview"
 msgstr "미리보기"
+
+msgid "Failed to load this trader"
+msgstr "이 트레이더를 불러오지 못했습니다"
 
 msgid "Edit 1 file"
 msgstr "파일 1개 편집"
@@ -1718,9 +1730,6 @@ msgstr "로그인 과정이 중단되었습니다. 다시 시도해 주세요"
 msgid "Sentiment"
 msgstr "심리"
 
-msgid "Messages could not be loaded"
-msgstr "메시지를 불러올 수 없습니다"
-
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "무제한 승인입니다. 승인이 철회될 때까지 {0}은(는) 추가 확인 없이 언제든지 이 토큰을 지갑에서 이동할 수 있습니다."
@@ -1841,9 +1850,6 @@ msgstr "스킬 읽기"
 
 msgid "BTC Block Reward"
 msgstr "BTC 블록 보상"
-
-msgid "Couldn’t load this wallet"
-msgstr "이 지갑을 불러올 수 없습니다"
 
 msgid "Fear and Greed Index"
 msgstr "공포와 탐욕 지수"

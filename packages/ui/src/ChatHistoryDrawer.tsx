@@ -85,7 +85,7 @@ const ChatHistorySessionList = memo(function ChatHistorySessionList({
         onViewAll?: () => void;
     }) {
     if (sessions === undefined && error) {
-        return <LoadErrorFallback size="md" fill message={<Trans>Failed to load history.</Trans>} onRetry={onRetry} />;
+        return <LoadErrorFallback size="md" fill message={<Trans>Failed to load history</Trans>} onRetry={onRetry} />;
     }
 
     if (sessions === undefined) {
@@ -191,7 +191,7 @@ export interface ChatHistoryDrawerProps extends ChatHistorySessionsProps {
      */
     telegramTab?: boolean;
     /** Replaces the Telegram tab's empty placeholder text and adds an action, such as a connect prompt. */
-    telegramEmpty?: { message: ReactNode; action?: ReactNode };
+    telegramEmpty?: { message: ReactNode; description?: ReactNode; action?: ReactNode };
     /** Caps the Chats tab at CHAT_HISTORY_DRAWER_LIMIT rows and ends it with a View all link to the full list. */
     onViewAll?: () => void;
 }
@@ -337,7 +337,12 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                             <NoResultsFallback
                                                 size="md"
                                                 illustration={ChatHistoryEmptyIcon}
-                                                message={telegramEmpty?.message ?? t`Telegram chats will appear here.`}
+                                                message={telegramEmpty?.message ?? t`No Telegram chats yet`}
+                                                description={
+                                                    telegramEmpty
+                                                        ? telegramEmpty.description
+                                                        : t`Telegram chats will appear here.`
+                                                }
                                                 action={telegramEmpty?.action}
                                             />
                                         }
@@ -351,7 +356,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                             <NoResultsFallback
                                                 size="md"
                                                 illustration={ChatHistoryEmptyIcon}
-                                                message={t`Chats you bookmark will appear here.`}
+                                                message={t`No bookmarks yet`}
+                                                description={t`Chats you bookmark will appear here.`}
                                             />
                                         }
                                     />
@@ -370,7 +376,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                             <NoResultsFallback
                                                 size="md"
                                                 illustration={ChatHistoryEmptyIcon}
-                                                message={t`There is no data available for display.`}
+                                                message={t`No chats yet`}
                                             />
                                         }
                                     />

@@ -139,7 +139,7 @@ export const PerpsTopTraders = memo(function PerpsTopTraders() {
                     className="h-[120px]"
                     message={
                         <span role="alert">
-                            <Trans>Top traders are unavailable right now.</Trans>
+                            <Trans>Failed to load top traders</Trans>
                         </span>
                     }
                 />

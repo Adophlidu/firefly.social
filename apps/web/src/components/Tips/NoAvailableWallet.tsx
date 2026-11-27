@@ -6,11 +6,5 @@ import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 export const NoAvailableWallet = memo(function NoAvailableWallet() {
-    return (
-        <NoResultsFallback
-            size="md"
-            icon={<WalletIcon />}
-            message={<Trans>Sorry, there is no wallet address available for tipping.</Trans>}
-        />
-    );
+    return <NoResultsFallback size="md" icon={<WalletIcon />} message={<Trans>No wallet for tipping</Trans>} />;
 });

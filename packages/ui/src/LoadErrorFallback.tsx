@@ -11,7 +11,7 @@ export interface LoadErrorFallbackProps extends Omit<
     NoResultsFallbackProps,
     'message' | 'action' | 'illustration' | 'icon'
 > {
-    /** What failed to load. Defaults to "Failed to load". */
+    /** "Failed to load" or "Failed to load {thing}". No period. A hint or the server message goes in `description`. */
     message?: ReactNode;
     /** Shows a Retry button when set. */
     onRetry?: () => void;
@@ -19,7 +19,7 @@ export interface LoadErrorFallbackProps extends Omit<
     retrying?: boolean;
 }
 
-/** The placeholder for a list, panel or page whose request failed. Same sizes and spacing as NoResultsFallback. */
+/** A list, panel or page whose request failed. Same sizes and spacing as NoResultsFallback. Title is "Failed to load" or "Failed to load {thing}". */
 export function LoadErrorFallback({ message, onRetry, retrying, size = 'lg', ...rest }: LoadErrorFallbackProps) {
     return (
         <NoResultsFallback

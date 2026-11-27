@@ -248,7 +248,7 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
                 ) : skills.error ? (
                     <LoadErrorFallback
                         size="md"
-                        message={<Trans>Failed to load skills.</Trans>}
+                        message={<Trans>Failed to load skills</Trans>}
                         description={skills.error.message}
                         onRetry={() => void skills.refetch()}
                     />
@@ -256,7 +256,7 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
                     <NoResultsFallback
                         size="md"
                         icon={<DocumentTextIcon />}
-                        message={<Trans>Add your first skill</Trans>}
+                        message={<Trans>No skills yet</Trans>}
                         description={
                             <Trans>
                                 Write the steps you want Firefly AI to follow, or ask it in a chat to save what you just
@@ -288,7 +288,7 @@ export const ChatSkillsSettings = memo(function ChatSkillsSettings() {
                                 ))}
                             </ul>
                         ) : (
-                            <NoResultsFallback size="md" icon={<SearchIcon />} message={t`No skills found.`} />
+                            <NoResultsFallback size="md" icon={<SearchIcon />} message={t`No skills found`} />
                         )}
                     </>
                 )}

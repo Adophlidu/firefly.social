@@ -109,7 +109,7 @@ export const WalletCard = memo(function WalletCard({
         return (
             <CardSurface {...rest} className={shellClass}>
                 <ClientCardError
-                    message={<Trans>Couldn’t load this wallet</Trans>}
+                    message={<Trans>Failed to load this wallet</Trans>}
                     onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
                 />
             </CardSurface>

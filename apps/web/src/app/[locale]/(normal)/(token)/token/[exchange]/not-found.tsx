@@ -15,7 +15,7 @@ export default function NotFoundToken() {
 
     return (
         <NotFound
-            text={<Trans>Token ${symbol} could not be found.</Trans>}
+            text={<Trans>Token ${symbol} not found</Trans>}
             search={{ text: <Trans>Search ${symbol}</Trans>, searchText: `$${symbol}`, searchType: SearchType.Posts }}
         />
     );

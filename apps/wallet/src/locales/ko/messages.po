@@ -77,6 +77,9 @@ msgstr "최소 주문 금액은 {minimumOrderValue} USDC입니다."
 msgid "Type"
 msgstr "유형"
 
+msgid "No positions yet"
+msgstr "아직 포지션이 없어요"
+
 msgid "History"
 msgstr "기록"
 
@@ -223,6 +226,9 @@ msgstr "최대"
 msgid "Solana"
 msgstr "Solana"
 
+msgid "No wallet found"
+msgstr "지갑을 찾을 수 없습니다"
+
 msgid "Failed to claim winnings"
 msgstr "상금 수령 실패"
 
@@ -316,6 +322,9 @@ msgstr "받는 주소"
 
 msgid "A 6-digit verification code has been sent to your email. Please enter the code to complete verification."
 msgstr "6자리 인증 코드가 이메일로 전송되었습니다. 코드를 입력하여 인증을 완료해 주세요."
+
+msgid "Failed to load the deposit address"
+msgstr "입금 주소를 불러오지 못했습니다"
 
 msgid "Approved"
 msgstr "승인됨"
@@ -581,9 +590,6 @@ msgstr "통합 계정으로 전환 중…"
 msgid "Recent"
 msgstr "최근"
 
-msgid "Oops! We couldn't find any tokens matching your search."
-msgstr "검색어와 일치하는 토큰을 찾을 수 없습니다."
-
 msgid "Cross"
 msgstr "교차"
 
@@ -641,9 +647,6 @@ msgstr "시장가 청산"
 msgid "Transaction failed: minimum return amount not reached. Try increasing slippage."
 msgstr "트랜잭션 실패: 최소 수령 금액에 미달했습니다. 슬리피지를 높여 보세요."
 
-msgid "There is no data available for display."
-msgstr "표시할 데이터가 없습니다."
-
 msgid "Transaction was rejected."
 msgstr "트랜잭션이 거부되었습니다."
 
@@ -692,9 +695,6 @@ msgstr "무기한 계약 내역"
 msgid "Pay Wallet"
 msgstr "결제 지갑"
 
-msgid "Unable to load tokenized stocks"
-msgstr "토큰화된 주식을 불러올 수 없습니다"
-
 msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
 msgstr "Firefly는 무기한 계약 주문마다 {feeRate}의 서비스 수수료를 부과합니다. 한 번만 승인하면 거래를 시작할 수 있습니다."
 
@@ -730,9 +730,6 @@ msgstr "$0.1 미만 거래 필터링"
 
 msgid "From"
 msgstr "보내는 곳"
-
-msgid "No positions found"
-msgstr "포지션을 찾을 수 없습니다"
 
 msgid "Order placed"
 msgstr "주문 완료"
@@ -995,6 +992,9 @@ msgstr "출금 계정 선택"
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "이 작업을 수행하려면 PIN 코드가 필요합니다. 보안 설정에서 활성화해 주세요."
 
+msgid "No tokens"
+msgstr "토큰 없음"
+
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 #. placeholder {0}: formatTokenUSD(availableAmount, { minDisplay: 0.01 })
 msgid "Available {0}"
@@ -1014,9 +1014,6 @@ msgstr "작업이 제출되었습니다."
 
 msgid "Enter no more than 2 decimal places"
 msgstr "소수점 이하 2자리까지 입력하세요"
-
-msgid "No tokens available"
-msgstr "사용 가능한 토큰 없음"
 
 msgid "Failed to enable Auto Redeem"
 msgstr "자동 상환 활성화 실패"
@@ -1232,9 +1229,6 @@ msgstr "포지션을 더 이상 사용할 수 없습니다."
 msgid "Price above {0}"
 msgstr "가격이 {0} 초과"
 
-msgid "The address could not be found."
-msgstr "주소를 찾을 수 없습니다."
-
 msgid "Deposit address"
 msgstr "입금 주소"
 
@@ -1372,6 +1366,9 @@ msgstr "주문을 취소할까요?"
 
 msgid "Margin mode cannot be changed while a position is open."
 msgstr "포지션이 열려 있는 동안에는 마진 모드를 변경할 수 없습니다."
+
+msgid "Nothing here"
+msgstr "아무것도 없어요"
 
 msgid "Failed to calculate expiration time. Please retry."
 msgstr "만료 시간을 계산하지 못했습니다. 다시 시도해 주세요."
@@ -1594,6 +1591,9 @@ msgstr "자금은 Firefly 토큰 계정에 안전하게 보관되어 있습니�
 msgid "Execution fee"
 msgstr "실행 수수료"
 
+msgid "Failed to load tokenized stocks"
+msgstr "토큰화 주식을 불러오지 못했습니다"
+
 msgid "Auto"
 msgstr "자동"
 
@@ -1721,9 +1721,6 @@ msgstr "가격 영향"
 msgid "No history yet"
 msgstr "아직 내역이 없습니다"
 
-msgid "Couldn't load the deposit address."
-msgstr "입금 주소를 불러올 수 없습니다."
-
 msgid "Market Closed"
 msgstr "시장 마감"
 
@@ -1741,6 +1738,9 @@ msgstr "출금 실패."
 
 msgid "Powered by Hyperliquid"
 msgstr "Powered by Hyperliquid"
+
+msgid "Address not found"
+msgstr "주소를 찾을 수 없습니다"
 
 msgid "Est. fee"
 msgstr "예상 수수료"
@@ -1790,9 +1790,6 @@ msgstr "테이크 프로핏"
 
 msgid "Review transaction"
 msgstr "거래 검토"
-
-msgid "No wallet address found for this user."
-msgstr "이 사용자의 지갑 주소를 찾을 수 없습니다."
 
 msgid "Transaction failed"
 msgstr "트랜잭션 실패"
@@ -2002,6 +1999,9 @@ msgstr "현재 마진"
 
 msgid "Trading Activities"
 msgstr "거래 활동"
+
+msgid "No positions"
+msgstr "포지션이 없어요"
 
 msgid "Lost"
 msgstr "손실"

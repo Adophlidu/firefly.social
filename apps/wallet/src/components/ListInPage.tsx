@@ -97,7 +97,7 @@ export function ListInPage<T = unknown, C = unknown>({
             <NoResultsFallback
                 size="md"
                 illustration={NoDataIllustration}
-                message={<Trans>There is no data available for display.</Trans>}
+                message={<Trans>Nothing here</Trans>}
                 {...NoResultsFallbackProps}
             />
         );

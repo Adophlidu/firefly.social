@@ -5,8 +5,12 @@ import type { ComponentType, HTMLProps, ReactNode, SVGAttributes } from 'react';
 export type NoResultsFallbackSize = 'sm' | 'md' | 'lg';
 
 export interface NoResultsFallbackProps extends Omit<HTMLProps<HTMLDivElement>, 'size' | 'action' | 'message'> {
+    /**
+     * Short title, no period.
+     * Empty list: "No posts yet". Search: "No tokens found". Missing page: "Profile not found".
+     */
     message: ReactNode;
-    /** A hint under the message for the next step. Smaller and lighter than `message`. */
+    /** One sentence under the title, with a period. The next step, not a second title. */
     description?: ReactNode;
     /** One call to action under the text, such as an ActionButton. */
     action?: ReactNode;

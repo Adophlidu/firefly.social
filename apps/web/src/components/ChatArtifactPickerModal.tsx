@@ -118,7 +118,7 @@ const ArtifactPicker = memo(function ArtifactPicker({ onPick, onViewAll }: Artif
             return (
                 <LoadErrorFallback
                     size="md"
-                    message={<Trans>Could not load your files.</Trans>}
+                    message={<Trans>Failed to load files</Trans>}
                     onRetry={() => void refetch()}
                 />
             );
@@ -143,7 +143,7 @@ const ArtifactPicker = memo(function ArtifactPicker({ onPick, onViewAll }: Artif
                 <NoResultsFallback
                     size="md"
                     message={
-                        trimmedQuery ? <Trans>No files match “{trimmedQuery}”.</Trans> : <Trans>No files yet</Trans>
+                        trimmedQuery ? <Trans>No files match “{trimmedQuery}”</Trans> : <Trans>No files yet</Trans>
                     }
                 />
             );

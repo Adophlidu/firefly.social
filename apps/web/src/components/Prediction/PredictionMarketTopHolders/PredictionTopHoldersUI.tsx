@@ -32,7 +32,7 @@ export function PredictionTopHoldersUI({
             <span className="pl-4 text-xs font-medium text-second">
                 <Trans>{outcomeLabel} Holders</Trans>
             </span>
-            {!holders.length ? <NoResultsFallback size="sm" message={<Trans>No holders found.</Trans>} /> : null}
+            {!holders.length ? <NoResultsFallback size="sm" message={<Trans>No holders</Trans>} /> : null}
             {holders.map((holder) => (
                 <Link
                     href={RouteResolver.betsProfile(holder.wallet, { platform })}

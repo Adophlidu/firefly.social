@@ -17,9 +17,6 @@ msgstr ""
 msgid "Period net"
 msgstr "Neto del periodo"
 
-msgid "Group {id} could not be found."
-msgstr "Grupo {id} no encontrado."
-
 msgid "Unmute successfully."
 msgstr "Sonido activado con éxito."
 
@@ -91,9 +88,6 @@ msgstr "Enlace de transmisión inválido."
 msgid "Your post was sent to {0}."
 msgstr "Tu publicación fue enviada a {0}."
 
-msgid "There is no data available to select."
-msgstr "No hay datos disponibles para seleccionar."
-
 #. placeholder {0}: channel.id
 #. placeholder {0}: channel.name
 msgid "Mute /{0}"
@@ -135,6 +129,9 @@ msgstr "<0>Valoración totalmente diluida (FDV) = Precio actual x Oferta total</
 
 msgid "In progress"
 msgstr "En curso"
+
+msgid "No content for the last two weeks"
+msgstr "No hay contenido de las últimas dos semanas"
 
 msgid "Explored {count} sources"
 msgstr "Exploró {count} fuentes"
@@ -245,9 +242,6 @@ msgstr "Por favor, cambie la cartera que desea conectar"
 
 msgid "ROI"
 msgstr "ROI"
-
-msgid "Be the first one to comment!"
-msgstr "¡Sé el primero en comentar!"
 
 msgid "Top 10"
 msgstr "Top 10"
@@ -462,6 +456,9 @@ msgstr "No se ha encontrado que el propietario del contrato tenga la autoridad p
 msgid "Completed Match"
 msgstr "Partido Finalizado"
 
+msgid "Failed to load this wallet"
+msgstr "No se pudo cargar esta billetera"
+
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>Capitalización de mercado = Precio actual x Suministro en circulación</0><1>Se refiere al valor total de mercado del suministro en circulación de una criptomoneda. Es similar a la medida del mercado de valores de multiplicar el precio por acción por las acciones disponibles en el mercado (no retenidas ni bloqueadas por personas con información privilegiada o por gobiernos)</1>"
 
@@ -479,6 +476,9 @@ msgstr "Unirse"
 
 msgid "Both Teams Beat Roshan"
 msgstr "Ambos Equipos Derrotaron a Roshan"
+
+msgid "Failed to load the order book"
+msgstr "No se pudo cargar el libro de órdenes"
 
 msgid "Multi-device login sessions synced successfully."
 msgstr "Sesiones de inicio de sesión en varios dispositivos sincronizadas correctamente."
@@ -528,9 +528,6 @@ msgstr "{count}s"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
 
-msgid "Couldn’t load this trader"
-msgstr "No se pudo cargar este trader"
-
 msgid "Search settings"
 msgstr "Buscar ajustes"
 
@@ -540,6 +537,9 @@ msgstr "Puesto #{0}"
 
 msgid "{teamName} 2H Totals"
 msgstr "Totales 2H de {teamName}"
+
+msgid "No redeemed codes yet"
+msgstr "Aún no hay códigos canjeados"
 
 msgid "Save Skill"
 msgstr "Guardar habilidad"
@@ -571,6 +571,9 @@ msgstr "<0>El número máximo de monedas codificado para existir durante la vida
 
 msgid "{teamName} Corners"
 msgstr "{teamName} Rincones"
+
+msgid "No archived chats"
+msgstr "No hay chats archivados"
 
 msgid "Password Verification"
 msgstr "Verificación de contraseña"
@@ -619,6 +622,9 @@ msgstr "Abrir"
 
 msgid "Failed to unlike trade."
 msgstr "No se pudo quitar el me gusta de la operación."
+
+msgid "No bookmarks yet"
+msgstr "Aún no hay marcadores"
 
 msgid "No"
 msgstr "No"
@@ -693,6 +699,9 @@ msgstr "No se encontró ningún mezclador de criptomonedas."
 
 msgid "Play animations."
 msgstr "Reproducir animaciones."
+
+msgid "No memories yet"
+msgstr "Aún no hay recuerdos"
 
 msgid "Market removed from your favorites"
 msgstr "Mercado eliminado de tus marcadores"
@@ -778,6 +787,9 @@ msgstr "🤑 ¡Acabo de reclamar un #FireflyLuckyDrop 🧧💰✨ en {postUrl}!"
 
 msgid "Airdrop Scam"
 msgstr "Estafa de Airdrop"
+
+msgid "Failed to load Firefly AI"
+msgstr "No se pudo cargar Firefly AI"
 
 msgid "Querying 1 social network"
 msgstr "Consultando 1 red social"
@@ -957,9 +969,6 @@ msgstr "Firmar un mensaje"
 msgid "The token can be bought."
 msgstr "El token se puede comprar."
 
-msgid "Hyperliquid data is unavailable right now."
-msgstr "Los datos de Hyperliquid no están disponibles en este momento."
-
 msgid "Failed to like swap."
 msgstr "No se pudo dar Me gusta al intercambio."
 
@@ -994,9 +1003,6 @@ msgstr "Capitalización de stablecoins"
 msgid "View similar symbols"
 msgstr "Ver símbolos similares"
 
-msgid "Failed to load token usage."
-msgstr "No se pudo cargar el uso de tokens."
-
 msgid "DAOs"
 msgstr "DAOs"
 
@@ -1023,9 +1029,6 @@ msgstr "Obtener tweet"
 
 msgid "Next date"
 msgstr "Fecha siguiente"
-
-msgid "Couldn’t load this market"
-msgstr "No se pudo cargar este mercado"
 
 msgid "Nickname"
 msgstr "Apodo"
@@ -1174,6 +1177,9 @@ msgstr "No se pudo marcar la instantánea con Me gusta."
 msgid "Sticker"
 msgstr "Pegatina"
 
+msgid "No price data"
+msgstr "No hay datos de precio"
+
 msgid "API keys"
 msgstr "Claves de API"
 
@@ -1199,9 +1205,6 @@ msgstr "Buscar usuarios"
 msgid "${0} Vol."
 msgstr "Vol. ${0}"
 
-msgid "No closed positions found in this wallet"
-msgstr "No se encontraron posiciones cerradas en esta cartera"
-
 msgid "Signing in"
 msgstr "Iniciando sesión"
 
@@ -1219,6 +1222,9 @@ msgstr "Ver posiciones cerradas"
 
 msgid "Anti whale can be modified."
 msgstr "El Anti whale se puede modificar."
+
+msgid "Profile not found"
+msgstr "Perfil no encontrado"
 
 msgid "Insufficient margin."
 msgstr "Margen insuficiente."
@@ -1432,6 +1438,9 @@ msgstr "Fallido"
 
 msgid "Show password"
 msgstr "Mostrar contraseña"
+
+msgid "No connected wallets"
+msgstr "No hay billeteras conectadas"
 
 msgid "These posts are protected"
 msgstr "Estas publicaciones están protegidas"
@@ -1680,9 +1689,6 @@ msgstr "Ninguna opción seleccionada."
 msgid "Honeypot related address."
 msgstr "Dirección relacionada con honeypot."
 
-msgid "No skills found."
-msgstr "No se encontraron habilidades."
-
 msgid "Custom"
 msgstr "Personalizado"
 
@@ -1732,9 +1738,6 @@ msgstr "Tu solicitud a la lista de espera ha sido aprobada."
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[Imagen]} Video {[Vídeo]} Audio {[Audio]} Poll {[Encuesta]} other {}}"
 
-msgid "Order book is unavailable."
-msgstr "El libro de órdenes no está disponible."
-
 msgid "Sending"
 msgstr "Enviando"
 
@@ -1770,9 +1773,6 @@ msgstr "Trabajando en tu habilidad"
 msgid "What is this token?"
 msgstr "¿Qué es este token?"
 
-msgid "Failed to load shared chats."
-msgstr "No se pudieron cargar los chats compartidos."
-
 msgid "No predictions found"
 msgstr "No se encontraron predicciones"
 
@@ -1790,9 +1790,6 @@ msgstr "Ganado"
 
 msgid "Redeem code"
 msgstr "Código de canje"
-
-msgid "No chats match your search."
-msgstr "Ningún chat coincide con tu búsqueda."
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
@@ -1918,9 +1915,6 @@ msgstr "Retiro enviado."
 msgid "Current Positions"
 msgstr "Posiciones Actuales"
 
-msgid "No redeemed codes yet."
-msgstr "Aún no hay códigos canjeados."
-
 msgid "Choose how Firefly looks to you."
 msgstr "Elige cómo se ve Firefly."
 
@@ -2004,6 +1998,9 @@ msgstr "Obtener perfil"
 
 msgid "Conversation with {panelTitle}"
 msgstr "Conversación con {panelTitle}"
+
+msgid "Failed to load GIFs"
+msgstr "No se pudieron cargar los GIF"
 
 msgid "Failed to remove from favorites"
 msgstr "No se pudo eliminar de tus marcadores"
@@ -2126,8 +2123,8 @@ msgstr "Clasificación global"
 msgid "Sanctioned address."
 msgstr "Dirección sancionada."
 
-msgid "Couldn't load Firefly AI"
-msgstr "No se pudo cargar Firefly AI"
+msgid "No connections"
+msgstr "No hay conexiones"
 
 msgid "Coming soon"
 msgstr "Próximamente"
@@ -2235,6 +2232,9 @@ msgstr "Marca"
 
 msgid "Bullish"
 msgstr "Alcista"
+
+msgid "No skills found"
+msgstr "No se encontraron habilidades"
 
 msgid "It is wallet retrieved from public verifiable data registries or our entity algorithm. Please add this wallet to set as primary wallet."
 msgstr "Es una billetera recuperada de registros públicos de datos verificables o de nuestro algoritmo de entidad. Por favor añade esta billetera para establecerla como billetera principal."
@@ -2417,6 +2417,9 @@ msgid_plural "Recasts or Quotes"
 msgstr[0] "Reenvío o Cita"
 msgstr[1] "Reenvíos o Citas"
 
+msgid "Nothing to configure"
+msgstr "Nada para configurar"
+
 msgid "Mute {handleOrEnsOrAddress}"
 msgstr "Silenciar a {handleOrEnsOrAddress}"
 
@@ -2483,8 +2486,8 @@ msgstr "En disputa"
 msgid "Empty list"
 msgstr "Lista vacía"
 
-msgid "Couldn’t load this token"
-msgstr "No se pudo cargar este token"
+msgid "Failed to load this market"
+msgstr "No se pudo cargar este mercado"
 
 msgid "No Airdrop Scam"
 msgstr "No Estafa de Airdrop"
@@ -2510,9 +2513,6 @@ msgstr "Comparte tu opinión"
 
 msgid "or"
 msgstr "o"
-
-msgid "Channel {id} could not be found."
-msgstr "Canal {id} no encontrado."
 
 msgid "Network cost"
 msgstr "Coste de red"
@@ -2616,9 +2616,6 @@ msgstr "No se encontró evento de polymarket."
 msgid "{payments} payments"
 msgstr "{payments} pagos"
 
-msgid "No order-book data."
-msgstr "Sin datos del libro de órdenes."
-
 msgid "Wins"
 msgstr "Victorias"
 
@@ -2712,6 +2709,9 @@ msgstr "Eliminar"
 msgid "Mission: Back to Vice City"
 msgstr "Misión: regreso a Vice City"
 
+msgid "No chats match your search"
+msgstr "Ningún chat coincide con tu búsqueda"
+
 #. placeholder {0}: post.source
 msgid "Failed to submit report on {0}."
 msgstr "No se pudo enviar la denuncia sobre {0}."
@@ -2728,6 +2728,9 @@ msgstr "Fondos insuficientes"
 
 msgid "ETH Staked"
 msgstr "ETH en staking"
+
+msgid "Failed to load this token"
+msgstr "No se pudo cargar este token"
 
 msgid "Drop type"
 msgstr "Tipo de caída"
@@ -2870,14 +2873,14 @@ msgstr "No se pudo marcar el artículo como Me gusta."
 msgid "<0/> {0, select, Lens {reposted your} Farcaster {recasted your} Bsky {reposted your} other {reposted your}} <1>{1, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> {0, select, Lens {republicó tu} Farcaster {republicó tu} Bsky {republicó tu} other {republicó tu}} <1>{1, select, Post {publicación {post}} Comment {comentario {comment}} Quote {cita {quote}} Mirror {republicación {repost}} other {publicación {post}}}</1>"
 
+msgid "No tokens used this month yet"
+msgstr "Aún no se usaron tokens este mes"
+
 msgid "Making {count} wallet lookups"
 msgstr "Consultando {count} wallets"
 
 msgid "Port {port}"
 msgstr "Puerto {port}"
-
-msgid "No shared chats."
-msgstr "No hay chats compartidos."
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "El inicio de sesión con QR móvil se ha interrumpido. Por favor inténtelo de nuevo."
@@ -2916,9 +2919,6 @@ msgstr "Solo los miembros del club pueden responder a esta publicación."
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
 msgstr "Finalizado: ganó <0>{0}</0>"
-
-msgid "There is no data available for display."
-msgstr "No hay datos disponibles para mostrar."
 
 msgid "Feed"
 msgstr "Noticias"
@@ -2981,6 +2981,9 @@ msgstr "Anterior"
 msgid "Failed to upload. Image size exceeds {0}"
 msgstr "No se pudo subir. El tamaño de la imagen supera {0}"
 
+msgid "No Telegram chats yet"
+msgstr "Aún no hay chats de Telegram"
+
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
 
@@ -3030,9 +3033,6 @@ msgstr "Tu sesión de X debe actualizarse. Por favor, <0>reconecta</0> antes del
 
 msgid "Explore and follow accounts to see the feed"
 msgstr "Explora y sigue cuentas para ver el feed"
-
-msgid "Profile could not be found."
-msgstr "Perfil no encontrado."
 
 msgid "Muted contents"
 msgstr "Contenidos silenciados"
@@ -3117,9 +3117,6 @@ msgstr "Finalizado: "
 msgid "User Name should not exceed {extra} characters"
 msgstr "El nombre de usuario no debe exceder {extra} caracteres"
 
-msgid "No archived chats."
-msgstr "No hay chats archivados."
-
 msgid "Open orders"
 msgstr "Órdenes abiertas"
 
@@ -3185,12 +3182,11 @@ msgstr "Biografía"
 msgid "Failed to resume session for @{0} on {1}, you can refresh the page to try again."
 msgstr "No se pudo reanudar la sesión para @{0} en {1}, puedes actualizar la página para intentarlo de nuevo."
 
-#. placeholder {0}: resolveSourceName(Source.Posts)
-msgid "Follow more friends to continue exploring on {0}."
-msgstr "Sigue a más amigos para continuar explorando en {0}."
-
 msgid "Close Firefly Wallet"
 msgstr "Cerrar Cartera Firefly"
+
+msgid "Failed to load Hyperliquid data"
+msgstr "No se pudieron cargar los datos de Hyperliquid"
 
 msgid "Code font"
 msgstr "Fuente del código"
@@ -3247,6 +3243,9 @@ msgstr "Usar la configuración del sistema"
 msgid "Link up to three accounts"
 msgstr "Vincular hasta tres cuentas"
 
+msgid "Failed to load history"
+msgstr "No se pudo cargar el historial"
+
 msgid "Send a transaction"
 msgstr "Enviar una transacción"
 
@@ -3278,9 +3277,6 @@ msgstr[1] "vistas"
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Replied on {0}."
 msgstr "🎭 Respondió en {0}."
-
-msgid "No tokens used this month yet."
-msgstr "Aún no has usado tokens este mes."
 
 msgid "Failed to reconnect X"
 msgstr "No se pudo reconectar X"
@@ -3335,6 +3331,9 @@ msgstr "Cuenta registrada no encontrada. Cambia a otra billetera e inténtalo de
 
 msgid "<0/><1> followed you</1>"
 msgstr "<0/><1> te siguió</1>"
+
+msgid "Event not found"
+msgstr "Evento no encontrado"
 
 msgid "The token can not be bought."
 msgstr "El token no se puede comprar."
@@ -3467,9 +3466,6 @@ msgstr "Enviar transacción de Solana"
 msgid "Token removed from your Bookmarks."
 msgstr "Token eliminado de tus Marcadores."
 
-msgid "There is no data available to display"
-msgstr "No hay datos disponibles para mostrar"
-
 msgid "The user rejected the request."
 msgstr "El usuario rechazó la solicitud."
 
@@ -3548,9 +3544,6 @@ msgstr "Cerrar Short"
 msgid "Saved {savedAt}"
 msgstr "Guardada el {savedAt}"
 
-msgid "Failed to load archived chats."
-msgstr "No se pudieron cargar los chats archivados."
-
 msgid "Theme"
 msgstr "Tema"
 
@@ -3610,6 +3603,9 @@ msgstr "Los chats que compartas aparecerán aquí."
 
 msgid "Zoom out"
 msgstr "Alejar"
+
+msgid "Failed to load archived chats"
+msgstr "No se pudieron cargar los chats archivados"
 
 msgid "The code in this link is not valid."
 msgstr "El código de este enlace no es válido."
@@ -3674,6 +3670,9 @@ msgstr "Subir para cambiar"
 msgid "Sign in within Firefly App"
 msgstr "Iniciar sesión en Firefly App"
 
+msgid "Article not found"
+msgstr "Artículo no encontrado"
+
 msgid "Mon"
 msgstr "Lun"
 
@@ -3724,6 +3723,9 @@ msgstr "No se pudo mostrar más."
 
 msgid "The number of token transactions is limited. The number of scam token transactions may be limited (honeypot risk)."
 msgstr "El número de transacciones de tokens está limitado. El número de transacciones de tokens fraudulentos puede estar limitado (riesgo de honeypot)."
+
+msgid "Please try again."
+msgstr "Inténtalo de nuevo."
 
 msgid "Time Limit"
 msgstr "Límite de Tiempo"
@@ -3879,9 +3881,6 @@ msgstr "Editar precio"
 msgid "To post in this club you must be a member."
 msgstr "Para publicar en este club debes ser miembro."
 
-msgid "Post could not be found."
-msgstr "Publicación no encontrada."
-
 msgid "Update File"
 msgstr "Actualizar archivo"
 
@@ -3896,9 +3895,6 @@ msgstr "No se ha detectado comportamiento posiblemente malicioso."
 
 msgid "24h PnL"
 msgstr "PnL 24 h"
-
-msgid "Failed to load history."
-msgstr "No se pudo cargar el historial."
 
 msgid "Chains"
 msgstr "Cadenas"
@@ -3927,9 +3923,6 @@ msgstr "Mapa {0}"
 
 msgid "Sets"
 msgstr "Sets"
-
-msgid "No content for the last two weeks."
-msgstr "No hay contenido en las últimas dos semanas."
 
 msgid "Mobile App"
 msgstr "Aplicación Móvil"
@@ -4031,6 +4024,9 @@ msgstr "Exportar"
 msgid "Failed to verify address: {0}"
 msgstr "No se pudo verificar la dirección: {0}"
 
+msgid "No shared chats"
+msgstr "No hay chats compartidos"
+
 msgid "Checked 1 market"
 msgstr "Consultó 1 mercado"
 
@@ -4050,9 +4046,6 @@ msgstr "Seguido por {0} y {1}"
 
 msgid "Ends {endLabel}"
 msgstr "Finaliza {endLabel}"
-
-msgid "No connections available."
-msgstr "No hay conexiones disponibles."
 
 msgid "Unlock Access"
 msgstr "Desbloquear acceso"
@@ -4141,9 +4134,6 @@ msgstr "Notificaciones de respuesta"
 msgid "Collapse"
 msgstr "Contraer"
 
-msgid "No open orders found."
-msgstr "No se encontraron órdenes abiertas."
-
 msgid "Fiat-Backed Stablecoins"
 msgstr "Stablecoins respaldadas por fiat"
 
@@ -4196,9 +4186,6 @@ msgstr "Puerto {port} · {path}"
 msgid "Wrap"
 msgstr "Ajustar"
 
-msgid "Could not load your files."
-msgstr "No se pudieron cargar tus archivos."
-
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth le gustó tu transacción"
 
@@ -4242,9 +4229,6 @@ msgstr "No se pudo silenciar a @{0} en {sourceName}."
 
 msgid "1H"
 msgstr "1H"
-
-msgid "Nothing to configure here."
-msgstr "No hay nada que configurar aquí."
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -4294,9 +4278,6 @@ msgstr "No se pudo dar Me gusta."
 
 msgid "Stream"
 msgstr "Transmisión"
-
-msgid "No available wallet."
-msgstr "No hay billetera disponible."
 
 msgid "Current"
 msgstr "Actual"
@@ -4515,6 +4496,9 @@ msgstr "Volver a v{0}"
 msgid "Failed to prepare the share image."
 msgstr "No se pudo preparar la imagen para compartir."
 
+msgid "Failed to load memories"
+msgstr "No se pudieron cargar los recuerdos"
+
 msgid "Voted"
 msgstr "Votado"
 
@@ -4615,6 +4599,9 @@ msgstr "Volumen 24h"
 msgid "Article collected successfully!"
 msgstr "¡Artículo recogido con éxito!"
 
+msgid "No closed positions"
+msgstr "No hay posiciones cerradas"
+
 msgid "Up to 7 days can be set as the scheduled time. Please reset it"
 msgstr "Se pueden establecer hasta 7 días como hora programada. Por favor, restablézcalo"
 
@@ -4665,8 +4652,8 @@ msgstr "Tarifa de red estimada"
 msgid "US Dollar (USD)"
 msgstr "Dólar estadounidense (USD)"
 
-msgid "Couldn’t load this article"
-msgstr "No se pudo cargar este artículo"
+msgid "Failed to load account data"
+msgstr "No se pudieron cargar los datos de la cuenta"
 
 #. placeholder {0}: skill.argumentHint
 msgid "Use it with <0>/{name} {0}</0>"
@@ -4695,6 +4682,9 @@ msgstr "Versiones"
 msgid "Scroll categories left"
 msgstr "Desplazar categorías a la izquierda"
 
+msgid "Failed to load price data"
+msgstr "No se pudieron cargar los datos de precio"
+
 #. placeholder {0}: channel.name
 msgid "Confirm you want to mute /{0}?"
 msgstr "¿Confirmas que quieres silenciar /{0}?"
@@ -4704,6 +4694,9 @@ msgstr "No se pudo abrir la publicación de X. Inténtalo de nuevo."
 
 msgid "Media post"
 msgstr "Publicación multimedia"
+
+msgid "Failed to load this skill"
+msgstr "No se pudo cargar esta habilidad"
 
 msgid "No profile found"
 msgstr "No se encontró perfil"
@@ -4850,9 +4843,6 @@ msgstr "<0>Te</0> gustó"
 msgid "You have joined the club."
 msgstr "Te has unido al club."
 
-msgid "Failed to load API keys."
-msgstr "No se pudieron cargar las claves API."
-
 msgid "The user canceled the operation."
 msgstr "El usuario canceló la operación."
 
@@ -4877,9 +4867,6 @@ msgstr "Has tocado fondo."
 
 msgid "View"
 msgstr "Ver"
-
-msgid "No matching token"
-msgstr "No hay token coincidente"
 
 msgid "Sign typed data"
 msgstr "Firmar datos tipados"
@@ -4960,9 +4947,6 @@ msgstr "Total de muertes par/impar"
 msgid "Linked"
 msgstr "Vinculado"
 
-msgid "Club could not be found."
-msgstr "Club no encontrado."
-
 msgid "Hide small transactions(<$100)"
 msgstr "Ocultar transacciones pequeñas(<$100)"
 
@@ -4971,6 +4955,9 @@ msgstr "Sin caducidad"
 
 msgid "No fake KYC found."
 msgstr "No se encontró KYC falso."
+
+msgid "Sign in and try again."
+msgstr "Inicia sesión e inténtalo de nuevo."
 
 msgid "No whitelist"
 msgstr "Sin lista blanca"
@@ -5016,6 +5003,9 @@ msgstr "No se encontraron tokens"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "Lo sentimos, no podemos encontrar este token"
+
+msgid "Failed to load connectors"
+msgstr "No se pudieron cargar los conectores"
 
 msgid "Large"
 msgstr "Grande"
@@ -5072,6 +5062,9 @@ msgstr "Escribir archivo"
 msgid "Leverage"
 msgstr "Apalancamiento"
 
+msgid "No wallets"
+msgstr "No hay billeteras"
+
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -5087,9 +5080,6 @@ msgstr "Conéctate a Firefly"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "Instantánea añadida a tus Marcadores"
-
-msgid "No any positions found in this wallet"
-msgstr "No se encontraron posiciones en esta cartera"
 
 msgid "Order C"
 msgstr "Orden C"
@@ -5185,9 +5175,6 @@ msgstr "Todas las billeteras"
 msgid "Recovery phrase"
 msgstr "Frase de recuperación"
 
-msgid "GIFs could not be loaded"
-msgstr "No se pudieron cargar los GIF"
-
 msgid "Failed to remove bookmark."
 msgstr "No se pudo eliminar el marcador."
 
@@ -5220,6 +5207,9 @@ msgstr "Recortar medios"
 
 msgid "Market"
 msgstr "Mercado"
+
+msgid "Club not found"
+msgstr "Club no encontrado"
 
 msgid "ERC-20 Allowance"
 msgstr "Allowance ERC-20"
@@ -5270,6 +5260,9 @@ msgstr[1] "reenvíos"
 
 msgid "Hide results"
 msgstr "Ocultar resultados"
+
+msgid "No skills yet"
+msgstr "Aún no hay habilidades"
 
 msgid "Failed to connect on {source}"
 msgstr "No se pudo conectar en {source}"
@@ -5443,6 +5436,9 @@ msgstr "Precio superior a {0}"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "La tasa de financiación horaria actual pagada entre las posiciones long y short."
 
+msgid "Failed to load token usage"
+msgstr "No se pudo cargar el uso de tokens"
+
 msgid "Vote"
 msgstr "Votar"
 
@@ -5497,9 +5493,6 @@ msgstr "Prohibido. Por favor comprueba tus permisos."
 msgid "1st Half"
 msgstr "1.ª parte"
 
-msgid "Couldn’t load this transaction"
-msgstr "No se pudo cargar esta transacción"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Limits: <0>{0} posts/day</0> with {1}-minute intervals (applies to posts, replies, and quotes)."
@@ -5529,17 +5522,11 @@ msgstr "Preguntar a Firefly AI"
 msgid "Select order book unit"
 msgstr "Seleccionar unidad del libro de órdenes"
 
-msgid "No active positions found in this wallet"
-msgstr "No se encontraron posiciones activas en esta cartera"
-
 msgid "Please switch to the wallet associated with your Lens account for signature."
 msgstr "Por favor, cambia a la cartera asociada a tu cuenta de Lens para firmar."
 
 msgid "No mint function"
 msgstr "Sin función de acuñación"
-
-msgid "Couldn’t load price data for this token"
-msgstr "No se pudieron cargar los datos de precio de este token"
 
 msgid "Follow-up suggestions"
 msgstr "Sugerencias de seguimiento"
@@ -5687,11 +5674,17 @@ msgstr "Dirección verificada en Farcaster"
 msgid "Collect for {0} {nativeSymbol}"
 msgstr "Comprar por {0} {nativeSymbol}"
 
+msgid "Failed to load skills"
+msgstr "No se pudieron cargar las habilidades"
+
 msgid "Remove attached card"
 msgstr "Quitar la tarjeta adjunta"
 
 msgid "Proxy contract"
 msgstr "Contrato proxy"
+
+msgid "No comments yet"
+msgstr "Aún no hay comentarios"
 
 msgid "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
 msgstr "Lo sentimos, esta cartera ya está vinculada a otra cuenta de Firefly. Por favor, prueba con otra."
@@ -5744,6 +5737,9 @@ msgstr "No se pudo responder en {0}."
 
 msgid "Opening 1 site preview"
 msgstr "Abriendo 1 vista previa"
+
+msgid "Failed to load this article"
+msgstr "No se pudo cargar este artículo"
 
 msgid "Account or App Password"
 msgstr "Contraseña de la cuenta o de la aplicación"
@@ -5915,6 +5911,9 @@ msgstr "Acerca de este gráfico"
 msgid "Hide token"
 msgstr "Ocultar token"
 
+msgid "No chats yet"
+msgstr "Aún no hay chats"
+
 #. placeholder {0}: formatBalance(x.amount, x.decimals)
 msgid "no less than {0}"
 msgstr "no menos de {0}"
@@ -6017,8 +6016,14 @@ msgstr "Aprobado"
 msgid "Only people you follow"
 msgstr "Solo las personas que sigues"
 
+msgid "Failed to load this transaction"
+msgstr "No se pudo cargar esta transacción"
+
 msgid "Manage the accounts, wallets, and clubs that you’ve muted."
 msgstr "Gestiona las cuentas, carteras y clubes que has silenciado."
+
+msgid "Nothing here"
+msgstr "Nada por aquí"
 
 msgid "Chart"
 msgstr "Gráfico"
@@ -6050,17 +6055,11 @@ msgstr "Se negó cuando no debía"
 msgid "Round Handicap"
 msgstr "Hándicap de rondas"
 
-msgid "Failed to load connectors."
-msgstr "No se pudieron cargar los conectores."
-
 msgid "The account you are trying to log in with is already linked to a different Firefly account."
 msgstr "La cuenta con la que intentas iniciar sesión ya está vinculada a otra cuenta de Firefly."
 
 msgid "Unpin"
 msgstr "Desanclar"
-
-msgid "Be the first to share your take!"
-msgstr "¡Sé el primero en compartir tu opinión!"
 
 msgid "Something went wrong"
 msgstr "Algo salió mal"
@@ -6176,6 +6175,9 @@ msgid_plural "# Attention items"
 msgstr[0] "# Elemento de atención"
 msgstr[1] "# Elementos de atención"
 
+msgid "Failed to load shared chats"
+msgstr "No se pudieron cargar los chats compartidos"
+
 msgid "Open Firefly App"
 msgstr "Abrir la app de Firefly"
 
@@ -6185,9 +6187,6 @@ msgid "# Mini App"
 msgid_plural "# Mini Apps"
 msgstr[0] "# Mini App"
 msgstr[1] "# Mini Apps"
-
-msgid "No chart data available"
-msgstr "No hay datos disponibles para el gráfico"
 
 msgid "Hide more comments"
 msgstr "Ocultar más comentarios"
@@ -6312,9 +6311,6 @@ msgstr "Ahora mismo"
 msgid "Game {0}"
 msgstr "Juego {0}"
 
-msgid "Failed to load memories."
-msgstr "No se pudieron cargar los recuerdos."
-
 msgid "After fees"
 msgstr "Después de comisiones"
 
@@ -6365,9 +6361,6 @@ msgstr "Pantalla completa"
 msgid "Redeeming your code..."
 msgstr "Canjeando tu código..."
 
-msgid "Failed to load redemption history."
-msgstr "No se pudo cargar el historial de canjes."
-
 msgid "Map Handicap"
 msgstr "Hándicap de mapas"
 
@@ -6417,9 +6410,6 @@ msgstr "🙌 Acabo de votar en “{0}”"
 msgid "You can set one or multiple rules to be eligible to win a Lucky Drop."
 msgstr "Puedes establecer una o varias reglas para ser elegible para ganar un Lucky Drop."
 
-msgid "No positions found."
-msgstr "No se encontraron posiciones."
-
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
 msgid "# chat deleted"
 msgid_plural "# chats deleted"
@@ -6455,9 +6445,6 @@ msgstr "Bytecode"
 
 msgid "Inhibitor Handicap"
 msgstr "Hándicap de inhibidores"
-
-msgid "Failed to load skills."
-msgstr "No se pudieron cargar las habilidades."
 
 msgid "No price history yet"
 msgstr "Aún no hay historial de precios"
@@ -6658,6 +6645,9 @@ msgstr "Activa las notificaciones para no perderte alertas importantes."
 msgid "Everyone"
 msgstr "Todos"
 
+msgid "Failed to load files"
+msgstr "No se pudieron cargar los archivos"
+
 msgid "EVM RPC"
 msgstr "EVM RPC"
 
@@ -6685,6 +6675,9 @@ msgstr[1] "# meses"
 
 msgid "Hide password"
 msgstr "Ocultar contraseña"
+
+msgid "Failed to load API keys"
+msgstr "No se pudieron cargar las claves de API"
 
 msgid "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "Este token es emitido por su equipo declarado. Algunas estafas crearán un token conocido con el mismo nombre para defraudar a sus usuarios de sus activos."
@@ -6796,9 +6789,6 @@ msgstr "No se encontraron cambios de impuestos para direcciones personales."
 msgid "@Me"
 msgstr "@Me"
 
-msgid "No memories yet."
-msgstr "Aún no hay recuerdos."
-
 msgid "View Finished"
 msgstr "Ver finalizado"
 
@@ -6845,9 +6835,6 @@ msgstr "Valor de la cuenta de la cartera"
 
 msgid "Connected"
 msgstr "Conectado"
-
-msgid "No holders found."
-msgstr "No se encontraron titulares."
 
 msgid "Buy"
 msgstr "Comprar"
@@ -6910,6 +6897,9 @@ msgstr "Cuenta principal"
 #. placeholder {0}: notification.post.type
 msgid "<0/> mentioned you in a <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> te mencionó en <1>{0, select, Post {una publicación {post}} Comment {un comentario {comment}} Quote {una cita {quote}} Mirror {una republicación {repost}} other {una publicación {post}}}</1>"
+
+msgid "No users found"
+msgstr "No se encontraron usuarios"
 
 #. placeholder {0}: outcomeLabel || '-'
 msgid "Trade {0}"
@@ -7040,9 +7030,6 @@ msgstr "Ambos equipos matan a Barón"
 msgid "Unwrap"
 msgstr "No ajustar"
 
-msgid "No chats yet."
-msgstr "Aún no hay chats."
-
 msgid "Failed to unlike the comment."
 msgstr "No se pudo quitar el me gusta del comentario."
 
@@ -7090,6 +7077,9 @@ msgstr "Restablecer contraseña"
 
 msgid "Superfortune"
 msgstr "Superfortune"
+
+msgid "Failed to load this trader"
+msgstr "No se pudo cargar a este trader"
 
 msgid "Post collected successfully!"
 msgstr "¡Publicación recogida con éxito!"
@@ -7187,6 +7177,9 @@ msgstr "Continuar con correo electrónico"
 msgid "Failed to download image. Please try again later."
 msgstr "No se pudo descargar la imagen. Vuelva a intentarlo más tarde."
 
+msgid "Token ${symbol} not found"
+msgstr "Token ${symbol} no encontrado"
+
 msgid "Lens"
 msgstr "Lens"
 
@@ -7269,9 +7262,6 @@ msgstr "No se pudo conectar con {name}"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "Esta cartera ha sido marcada como comprometida. Por favor, no confíes ni interactúes con ella. Evita realizar cualquier transacción o compartir información sensible. ¡Mantente a salvo!"
-
-msgid "Failed to load this skill."
-msgstr "No se pudo cargar esta habilidad."
 
 msgid "Sold"
 msgstr "Vendido"
@@ -7444,6 +7434,9 @@ msgstr "Fiesta"
 
 msgid "Create an API key on OKX"
 msgstr "Crea una clave de API en OKX"
+
+msgid "No wallet for tipping"
+msgstr "No hay una billetera para enviar propinas"
 
 msgid "View on explorer"
 msgstr "Ver en el explorador"
@@ -7687,6 +7680,9 @@ msgstr "Perfil actualizado correctamente"
 msgid "Standard"
 msgstr "Estándar"
 
+msgid "Post not found"
+msgstr "Publicación no encontrada"
+
 msgid "No posts in this club yet"
 msgstr "Aún no hay publicaciones en este club"
 
@@ -7695,9 +7691,6 @@ msgstr "Emoji"
 
 msgid "What have they been focused on lately?"
 msgstr "¿En qué se ha centrado últimamente?"
-
-msgid "Token ${symbol} could not be found."
-msgstr "Token ${symbol} no encontrado."
 
 msgid "Polymarket"
 msgstr "Polymarket"
@@ -7710,6 +7703,9 @@ msgstr "Conexión de cuenta"
 
 msgid "Updating memory"
 msgstr "Actualizando memoria"
+
+msgid "Failed to load top traders"
+msgstr "No se pudieron cargar los mejores traders"
 
 msgid "Delete all chats"
 msgstr "Eliminar todos los chats"
@@ -7782,17 +7778,11 @@ msgstr "Solicitud incorrecta. Por favor, compruebe su solicitud."
 msgid "Detailed"
 msgstr "Detallado"
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "Lo sentimos, no hay ninguna dirección de billetera disponible para propinas."
-
 msgid "Cancel order"
 msgstr "Cancelar orden"
 
 msgid "Follow me"
 msgstr "Sígueme"
-
-msgid "No matching users"
-msgstr "No hay usuarios coincidentes"
 
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ Activa las notificaciones del navegador para no perderte ninguna actualización de operaciones."
@@ -7900,6 +7890,9 @@ msgstr "Publicaciones no enviadas"
 
 msgid "Disconnected from your Firefly account"
 msgstr "Cuenta de Firefly desconectada"
+
+msgid "Trader not found"
+msgstr "Trader no encontrado"
 
 msgid "No blackmail activities involved."
 msgstr "No hay actividades de chantaje involucradas."
@@ -8156,9 +8149,6 @@ msgstr "Perfil"
 msgid "Failed to create red packet"
 msgstr "Error al crear el sobre rojo"
 
-msgid "Failed to load AI usage."
-msgstr "No se pudo cargar el uso de IA."
-
 msgid "Check out my LuckyDrop 🧧💰✨ on Firefly mobile app or desktop!"
 msgstr "¡Mira mi LuckyDrop 🧧💰✨ en la app móvil o de escritorio de Firefly!"
 
@@ -8174,9 +8164,6 @@ msgstr "Introduce aquí el código"
 
 msgid "End Date"
 msgstr "Fecha de finalización"
-
-msgid "The page could not be found."
-msgstr "Página no encontrada."
 
 msgid "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."
 msgstr "Continúa solo si acabas de elegir Telegram en Firefly para iniciar sesión. Si alguien te envió este enlace, cancela."
@@ -8210,6 +8197,9 @@ msgstr "Respondiendo a"
 
 msgid "Switch outcome"
 msgstr "Cambiar resultado"
+
+msgid "Nothing to select"
+msgstr "Nada para seleccionar"
 
 msgid "Hide"
 msgstr "Ocultar"
@@ -8462,6 +8452,9 @@ msgstr "Gestionar"
 msgid "Claim Now"
 msgstr "Reclamar Ahora"
 
+msgid "Failed to load AI usage"
+msgstr "No se pudo cargar el uso de IA"
+
 msgid "No Draw"
 msgstr "Sin Empate"
 
@@ -8471,6 +8464,9 @@ msgstr "Como máximo {0} destinatarios"
 
 msgid "General"
 msgstr "General"
+
+msgid "Channel {id} not found"
+msgstr "Canal {id} no encontrado"
 
 msgid "Mark Price"
 msgstr "Precio de Marca"
@@ -8495,6 +8491,9 @@ msgstr "7d"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "La función de lista blanca no está incluida. Si existe una lista blanca, algunas direcciones pueden no poder operar con normalidad (riesgo de honeypot)."
+
+msgid "Failed to load redemption history"
+msgstr "No se pudo cargar el historial de canjes"
 
 msgid "No traders on the leaderboard yet"
 msgstr "Aún no hay traders en la clasificación"
@@ -8571,6 +8570,9 @@ msgstr "Error al desconectar."
 
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "A <0/> y <1/> les gustó tu <2>transacción</2>"
+
+msgid "No order book data"
+msgstr "No hay datos del libro de órdenes"
 
 msgid "Loading markets"
 msgstr "Cargando mercados"
@@ -8709,8 +8711,8 @@ msgstr "Buscar canal"
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "Esto no se puede deshacer y perderás tu borrador."
 
-msgid "No Hyperliquid trader found."
-msgstr "No se encontró el trader de Hyperliquid."
+msgid "No positions"
+msgstr "No hay posiciones"
 
 msgid "Margin added."
 msgstr "Margen añadido."
@@ -8753,9 +8755,6 @@ msgstr "Copa del Mundo"
 
 msgid "Text"
 msgstr "Texto"
-
-msgid "Add your first skill"
-msgstr "Añade tu primera habilidad"
 
 msgid "Reauthorize connected account"
 msgstr "Reautorizar cuenta conectada"
@@ -8851,9 +8850,6 @@ msgstr "Esta cartera ya está vinculada a otra cuenta de Firefly."
 msgid "You are not eligible to claim this red packet"
 msgstr "No eres elegible para reclamar este sobre rojo"
 
-msgid "Article could not be found"
-msgstr "Artículo no encontrado"
-
 msgid "Contract address."
 msgstr "Dirección del contrato."
 
@@ -8862,9 +8858,6 @@ msgstr "Cotización"
 
 msgid "Making {count} trade lookups"
 msgstr "Consultando {count} datos de trading"
-
-msgid "Account data is unavailable."
-msgstr "Los datos de la cuenta no están disponibles."
 
 msgid "<0>{userName}</0> copied your <1>transaction</1>"
 msgstr "<0>{userName}</0> copió tu <1>transacción</1>"
@@ -8877,9 +8870,6 @@ msgstr "Muestra el razonamiento y las llamadas a herramientas en una sola línea
 
 msgid "Type filter"
 msgstr "Filtro de tipo"
-
-msgid "No price data."
-msgstr "No hay datos de precios."
 
 msgid "Fri"
 msgstr "Vie"
@@ -8972,9 +8962,6 @@ msgstr "<0>Insignia Farcaster OG</0>: otorgada a los usuarios que verificaron su
 msgid "BTC Block Reward"
 msgstr "Recompensa por bloque de BTC"
 
-msgid "Couldn’t load this wallet"
-msgstr "No se pudo cargar esta billetera"
-
 msgid "Fear and Greed Index"
 msgstr "Índice de miedo y avaricia"
 
@@ -9026,9 +9013,6 @@ msgstr "{value} de {from} por {to}"
 
 msgid "This Lens account has expired, please log in again."
 msgstr "Esta cuenta de Lens ha caducado, por favor vuelva a iniciar sesión."
-
-msgid "Event could not be found."
-msgstr "No se pudo encontrar el evento."
 
 msgid "Non-honeypot related address."
 msgstr "Dirección no relacionada con honeypot."
@@ -9111,9 +9095,6 @@ msgstr "Vista del mercado"
 
 msgid "Enter your username and password to sign in instantly"
 msgstr "Introduce tu nombre de usuario y contraseña para iniciar sesión al instante"
-
-msgid "No connected wallet."
-msgstr "Ninguna billetera conectada."
 
 msgid "Failed to create schedule post."
 msgstr "No se pudo crear la publicación programada."
@@ -9230,9 +9211,6 @@ msgstr[1] "# publicaciones"
 msgid "Running {count} commands"
 msgstr "Ejecutando {count} comandos"
 
-msgid "No files match “{trimmedQuery}”."
-msgstr "Ningún archivo coincide con “{trimmedQuery}”."
-
 msgid "New Take"
 msgstr "Nueva opinión"
 
@@ -9295,6 +9273,9 @@ msgstr "Euro (EUR)"
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "Orden ejecutada: {side} {amount} {coin}"
 
+msgid "Group {id} not found"
+msgstr "Grupo {id} no encontrado"
+
 msgid "Showing all"
 msgstr "Mostrando todo"
 
@@ -9339,6 +9320,9 @@ msgstr "Operaciones"
 msgid "OK"
 msgstr "Aceptar"
 
+msgid "No files match “{trimmedQuery}”"
+msgstr "Ningún archivo coincide con “{trimmedQuery}”"
+
 msgid "Final price"
 msgstr "Precio final"
 
@@ -9354,9 +9338,6 @@ msgstr "Grupos"
 
 msgid "Would you like to restore it?"
 msgstr "¿Desea restaurarlo?"
-
-msgid "Top traders are unavailable right now."
-msgstr "Los mejores traders no están disponibles en este momento."
 
 msgid "Smart"
 msgstr "Inteligente"
@@ -9378,6 +9359,9 @@ msgstr "Restante"
 
 msgid "Cancel recast successfully"
 msgstr "Recast cancelado correctamente"
+
+msgid "No chart data"
+msgstr "No hay datos del gráfico"
 
 msgid "Chat preferences are saved on this device."
 msgstr "Las preferencias del chat se guardan en este dispositivo."

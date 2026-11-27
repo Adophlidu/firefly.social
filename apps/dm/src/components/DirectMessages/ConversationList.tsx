@@ -168,7 +168,7 @@ export const ConversationList = memo(function ConversationList({
                     <LoadErrorFallback
                         size="md"
                         className="px-3"
-                        message={<Trans>Messages could not be loaded</Trans>}
+                        message={<Trans>Failed to load messages</Trans>}
                         description={<Trans>Check your connection and try again.</Trans>}
                         onRetry={onRetry}
                     />

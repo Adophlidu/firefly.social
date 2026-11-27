@@ -96,14 +96,14 @@ const RedemptionHistory = memo(function RedemptionHistory() {
         return (
             <LoadErrorFallback
                 size="sm"
-                message={<Trans>Failed to load redemption history.</Trans>}
+                message={<Trans>Failed to load redemption history</Trans>}
                 onRetry={() => void refetch()}
             />
         );
     }
 
     if (!data?.length) {
-        return <NoResultsFallback size="md" icon={<GiftIcon />} message={t`No redeemed codes yet.`} />;
+        return <NoResultsFallback size="md" icon={<GiftIcon />} message={t`No redeemed codes yet`} />;
     }
 
     return (

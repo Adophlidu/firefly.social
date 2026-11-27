@@ -421,7 +421,7 @@ function RecipientList({
     // the direct card instead (FW-8253) — so an empty page here is a genuine
     // "not found" for a handle or domain search.
     if (visibleRecipients.length === 0) {
-        return <NoResultsFallback size="md" message={<Trans>The address could not be found.</Trans>} />;
+        return <NoResultsFallback size="md" message={<Trans>Address not found</Trans>} />;
     }
 
     return (
@@ -495,7 +495,7 @@ function ENSLookupResult({
     );
 
     if (recipients.length === 0) {
-        return <NoResultsFallback size="md" message={<Trans>The address could not be found.</Trans>} />;
+        return <NoResultsFallback size="md" message={<Trans>Address not found</Trans>} />;
     }
 
     return (

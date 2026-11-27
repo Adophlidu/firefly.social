@@ -145,7 +145,8 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
             telegramEmpty={
                 connections.isFetched && !telegramConnected
                     ? {
-                          message: <Trans>Connect Telegram to chat with Firefly AI there.</Trans>,
+                          message: <Trans>No Telegram chats yet</Trans>,
+                          description: <Trans>Connect Telegram to chat with Firefly AI there.</Trans>,
                           action: <TelegramConnectButton />,
                       }
                     : undefined

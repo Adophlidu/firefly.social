@@ -73,7 +73,7 @@ export function Positions() {
                     className: 'px-4',
                     size: 'md',
                     illustration: BetHistoryEmptyIcon,
-                    message: <Trans>No positions found</Trans>,
+                    message: <Trans>No positions</Trans>,
                     action: <BetExploreMarketsButton proxyAddress={account.proxyAddress} />,
                 }}
             />

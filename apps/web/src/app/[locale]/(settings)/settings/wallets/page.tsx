@@ -104,7 +104,7 @@ export default function Wallets() {
                         totalCount={totalCount}
                     />
 
-                    {!groups.length ? <NoResultsFallback message={<Trans>No available wallet.</Trans>} /> : null}
+                    {!groups.length ? <NoResultsFallback message={<Trans>No wallets</Trans>} /> : null}
 
                     {visibleGroups.length ? (
                         visibleGroups.map(({ key, items, total }) => {

@@ -77,6 +77,9 @@ msgstr "最低訂單價值為 {minimumOrderValue} USDC。"
 msgid "Type"
 msgstr "類型"
 
+msgid "No positions yet"
+msgstr "暫無倉位"
+
 msgid "History"
 msgstr "歷史紀錄"
 
@@ -223,6 +226,9 @@ msgstr "最大"
 msgid "Solana"
 msgstr "Solana"
 
+msgid "No wallet found"
+msgstr "未找到錢包"
+
 msgid "Failed to claim winnings"
 msgstr "領取獎金失敗"
 
@@ -316,6 +322,9 @@ msgstr "接收方地址"
 
 msgid "A 6-digit verification code has been sent to your email. Please enter the code to complete verification."
 msgstr "已向您的信箱發送 6 位數驗證碼。請輸入驗證碼以完成驗證。"
+
+msgid "Failed to load the deposit address"
+msgstr "載入儲值地址失敗"
 
 msgid "Approved"
 msgstr "已授權"
@@ -581,9 +590,6 @@ msgstr "正在切換至統一帳戶…"
 msgid "Recent"
 msgstr "最近"
 
-msgid "Oops! We couldn't find any tokens matching your search."
-msgstr "哎呀！沒有找到匹配的代幣。"
-
 msgid "Cross"
 msgstr "全倉"
 
@@ -641,9 +647,6 @@ msgstr "市價平倉"
 msgid "Transaction failed: minimum return amount not reached. Try increasing slippage."
 msgstr "交易失敗：未達到預期最小數額。請嘗試提高滑點。"
 
-msgid "There is no data available for display."
-msgstr "暫無數據可顯示。"
-
 msgid "Transaction was rejected."
 msgstr "交易被拒絕。"
 
@@ -692,9 +695,6 @@ msgstr "永續合約記錄"
 msgid "Pay Wallet"
 msgstr "支付錢包"
 
-msgid "Unable to load tokenized stocks"
-msgstr "無法載入代幣化股票"
-
 msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
 msgstr "Firefly 對每筆永續合約訂單收取 {feeRate} 的服務費。只需授權一次即可開始交易。"
 
@@ -730,9 +730,6 @@ msgstr "過濾小於 $0.1 的交易"
 
 msgid "From"
 msgstr "從"
-
-msgid "No positions found"
-msgstr "未找到倉位"
 
 msgid "Order placed"
 msgstr "下單成功"
@@ -995,6 +992,9 @@ msgstr "選擇出金帳戶"
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "執行此操作需要 PIN 碼。請在安全性設定中將其啟用。"
 
+msgid "No tokens"
+msgstr "暫無代幣"
+
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 #. placeholder {0}: formatTokenUSD(availableAmount, { minDisplay: 0.01 })
 msgid "Available {0}"
@@ -1014,9 +1014,6 @@ msgstr "操作已提交。"
 
 msgid "Enter no more than 2 decimal places"
 msgstr "最多輸入2位小數"
-
-msgid "No tokens available"
-msgstr "沒有可用代幣"
 
 msgid "Failed to enable Auto Redeem"
 msgstr "開啟自動兌付失敗"
@@ -1232,9 +1229,6 @@ msgstr "該倉位已不存在。"
 msgid "Price above {0}"
 msgstr "價格高於 {0}"
 
-msgid "The address could not be found."
-msgstr "找不到該地址。"
-
 msgid "Deposit address"
 msgstr "儲值地址"
 
@@ -1372,6 +1366,9 @@ msgstr "取消訂單？"
 
 msgid "Margin mode cannot be changed while a position is open."
 msgstr "持倉期間無法變更保證金模式。"
+
+msgid "Nothing here"
+msgstr "這裡什麼都沒有"
 
 msgid "Failed to calculate expiration time. Please retry."
 msgstr "計算到期時間失敗，請重試。"
@@ -1594,6 +1591,9 @@ msgstr "您的資金安全地存放在 Firefly 代幣帳戶中。"
 msgid "Execution fee"
 msgstr "執行費用"
 
+msgid "Failed to load tokenized stocks"
+msgstr "載入代幣化股票失敗"
+
 msgid "Auto"
 msgstr "自動"
 
@@ -1721,9 +1721,6 @@ msgstr "價格影響"
 msgid "No history yet"
 msgstr "暫無記錄"
 
-msgid "Couldn't load the deposit address."
-msgstr "無法載入儲值地址。"
-
 msgid "Market Closed"
 msgstr "市場已休市"
 
@@ -1741,6 +1738,9 @@ msgstr "提現失敗。"
 
 msgid "Powered by Hyperliquid"
 msgstr "由 Hyperliquid 提供支援"
+
+msgid "Address not found"
+msgstr "未找到地址"
 
 msgid "Est. fee"
 msgstr "預估費用"
@@ -1790,9 +1790,6 @@ msgstr "止盈"
 
 msgid "Review transaction"
 msgstr "確認交易"
-
-msgid "No wallet address found for this user."
-msgstr "未找到該用戶的錢包地址。"
 
 msgid "Transaction failed"
 msgstr "交易失敗"
@@ -2002,6 +1999,9 @@ msgstr "目前保證金"
 
 msgid "Trading Activities"
 msgstr "交易活動"
+
+msgid "No positions"
+msgstr "暫無倉位"
 
 msgid "Lost"
 msgstr "虧損"

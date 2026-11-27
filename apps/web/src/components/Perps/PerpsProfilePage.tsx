@@ -527,7 +527,7 @@ const PerpsProfileContent = memo(function PerpsProfileContent({ address }: { add
                 size="md"
                 message={
                     <span role="alert">
-                        <Trans>Hyperliquid data is unavailable right now.</Trans>
+                        <Trans>Failed to load Hyperliquid data</Trans>
                     </span>
                 }
             />

@@ -125,7 +125,7 @@ export const ChatCredentialsPanel = memo(function ChatCredentialsPanel({
                             </li>
                         ))}
                         {providers.length === 0 ? (
-                            <NoResultsFallback size="sm" message={<Trans>Nothing to configure here.</Trans>} />
+                            <NoResultsFallback size="sm" message={<Trans>Nothing to configure</Trans>} />
                         ) : null}
                     </ul>
                 )}

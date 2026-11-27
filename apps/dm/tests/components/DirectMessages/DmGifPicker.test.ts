@@ -113,7 +113,7 @@ describe('DmGifPicker', () => {
         vi.mocked(fetchDmGifs).mockRejectedValue(new Error('nope'));
         renderPicker();
 
-        await waitFor(() => expect(pickerProps.current?.errorText).toBe('GIFs could not be loaded'));
+        await waitFor(() => expect(pickerProps.current?.errorText).toBe('Failed to load GIFs'));
         expect(pickerProps.current?.onRetry).toBeTypeOf('function');
     });
 });

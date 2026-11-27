@@ -298,11 +298,11 @@ export const PriceChartCard = memo(function PriceChartCard({
                     <ChartPlaceholder />
                 ) : error ? (
                     <ClientCardError
-                        message={<Trans>Couldn’t load price data for this token</Trans>}
+                        message={<Trans>Failed to load price data</Trans>}
                         onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
                     />
                 ) : empty ? (
-                    <NoResultsFallback size="sm" fill message={<Trans>There is no data available to display</Trans>} />
+                    <NoResultsFallback size="sm" fill message={<Trans>Nothing here</Trans>} />
                 ) : (
                     <Suspense fallback={<ChartPlaceholder />}>
                         <LazyPriceChart

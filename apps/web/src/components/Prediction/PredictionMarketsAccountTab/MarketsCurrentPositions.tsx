@@ -163,7 +163,7 @@ export const MarketsCurrentPositions = memo<Props>(function MarketsCurrentPositi
                     )}
                 </div>
             ) : (
-                <NoResultsFallback message={<Trans>No positions found.</Trans>} />
+                <NoResultsFallback message={<Trans>No positions</Trans>} />
             )}
         </div>
     );

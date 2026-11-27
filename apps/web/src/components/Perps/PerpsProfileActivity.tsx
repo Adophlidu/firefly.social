@@ -198,7 +198,7 @@ export const PerpsFundingList = memo(function PerpsFundingList({ address }: { ad
     const total = byCoin.reduce((sum, [, { usdc }]) => sum + usdc, 0);
 
     if (isLoading) return <Loading />;
-    if (isError) return <EmptyList>{<Trans>Hyperliquid data is unavailable right now.</Trans>}</EmptyList>;
+    if (isError) return <EmptyList>{<Trans>Failed to load Hyperliquid data</Trans>}</EmptyList>;
     if (!byCoin.length) return <EmptyList>{<Trans>No funding in the last 24 hours</Trans>}</EmptyList>;
 
     return (
@@ -287,7 +287,7 @@ export const PerpsTransfersList = memo(function PerpsTransfersList({ address }: 
     );
 
     if (isLoading) return <Loading />;
-    if (isError) return <EmptyList>{<Trans>Hyperliquid data is unavailable right now.</Trans>}</EmptyList>;
+    if (isError) return <EmptyList>{<Trans>Failed to load Hyperliquid data</Trans>}</EmptyList>;
     if (!entries.length) return <EmptyList>{<Trans>No transfers in the last 90 days</Trans>}</EmptyList>;
 
     return (

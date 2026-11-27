@@ -71,7 +71,7 @@ export const TakesSurface = memo(function TakesSurface({
         [filterSurface, queryScopeKey, target, acceptItem],
     );
     const queryKey = useMemo(() => takeQueryKeys.surface(queryScopeKey), [queryScopeKey]);
-    const emptyMessage = useMemo(() => <Trans>Be the first to share your take!</Trans>, []);
+    const emptyMessage = useMemo(() => <Trans>No Takes yet</Trans>, []);
 
     return (
         <div className="px-4 pt-4">

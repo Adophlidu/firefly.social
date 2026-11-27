@@ -134,6 +134,9 @@ msgstr "{0} members"
 msgid "30-day average"
 msgstr "30-day average"
 
+msgid "Failed to load this wallet"
+msgstr "Failed to load this wallet"
+
 msgid "Could not remove the bookmark."
 msgstr "Could not remove the bookmark."
 
@@ -151,9 +154,6 @@ msgstr "Stale"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
-
-msgid "Couldn’t load this trader"
-msgstr "Couldn’t load this trader"
 
 msgid "Save Skill"
 msgstr "Save Skill"
@@ -178,6 +178,9 @@ msgstr "What are today's top Web3 and crypto news stories, and why do they matte
 
 msgid "Open"
 msgstr "Open"
+
+msgid "No bookmarks yet"
+msgstr "No bookmarks yet"
 
 msgid "Previous month"
 msgstr "Previous month"
@@ -298,9 +301,6 @@ msgstr "Get Tweet"
 
 msgid "Next date"
 msgstr "Next date"
-
-msgid "Couldn’t load this market"
-msgstr "Couldn’t load this market"
 
 msgid "{formatted} raw units"
 msgstr "{formatted} raw units"
@@ -576,6 +576,9 @@ msgstr "Get Profile"
 msgid "Read Vitalik's latest writing"
 msgstr "Read Vitalik's latest writing"
 
+msgid "Failed to load GIFs"
+msgstr "Failed to load GIFs"
+
 msgid "Host"
 msgstr "Host"
 
@@ -706,8 +709,8 @@ msgstr "Disputed"
 msgid "Empty list"
 msgstr "Empty list"
 
-msgid "Couldn’t load this token"
-msgstr "Couldn’t load this token"
+msgid "Failed to load this market"
+msgstr "Failed to load this market"
 
 msgid "Editing 1 file"
 msgstr "Editing 1 file"
@@ -743,6 +746,9 @@ msgstr "DeFiUnited Supporter"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "No shared files yet"
+msgstr "No shared files yet"
+
 msgid "Making 1 wallet lookup"
 msgstr "Making 1 wallet lookup"
 
@@ -754,9 +760,6 @@ msgstr "Querying {networks} social networks"
 
 msgid "Largest stablecoins"
 msgstr "Largest stablecoins"
-
-msgid "No files match these filters."
-msgstr "No files match these filters."
 
 msgid "Bio should not exceed {extra} characters"
 msgstr "Bio should not exceed {extra} characters"
@@ -772,6 +775,9 @@ msgstr "ETH Staked"
 
 msgid "Recommended ways to earn on USDC on Arbitrum."
 msgstr "Recommended ways to earn on USDC on Arbitrum."
+
+msgid "Failed to load this token"
+msgstr "Failed to load this token"
 
 msgid "Processing…"
 msgstr "Processing…"
@@ -803,9 +809,6 @@ msgstr "Closed"
 msgid "Sun"
 msgstr "Sun"
 
-msgid "There is no data available for display."
-msgstr "There is no data available for display."
-
 msgid "Feed"
 msgstr "Feed"
 
@@ -821,6 +824,9 @@ msgstr "Cancel"
 msgid "Net assets"
 msgstr "Net assets"
 
+msgid "No Telegram chats yet"
+msgstr "No Telegram chats yet"
+
 msgid "User Name should not be blank"
 msgstr "User Name should not be blank"
 
@@ -832,6 +838,9 @@ msgstr "Bash"
 
 msgid "Traded"
 msgstr "Traded"
+
+msgid "No files match these filters"
+msgstr "No files match these filters"
 
 msgid "Live site"
 msgstr "Live site"
@@ -874,6 +883,9 @@ msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "# identity"
 msgstr[1] "# identities"
+
+msgid "Failed to load history"
+msgstr "Failed to load history"
 
 msgid "Today"
 msgstr "Today"
@@ -919,9 +931,6 @@ msgstr "What happened in this transaction? 0x0ec3f2488a93839524add10ea229e773f6b
 
 msgid "Send Solana Transaction"
 msgstr "Send Solana Transaction"
-
-msgid "There is no data available to display"
-msgstr "There is no data available to display"
 
 msgid "Article"
 msgstr "Article"
@@ -1001,9 +1010,6 @@ msgstr "Exploring 1 source"
 msgid "Market Data"
 msgstr "Market Data"
 
-msgid "Conversation not found."
-msgstr "Conversation not found."
-
 msgid "You're out of AI credits. Redeem a code to keep chatting."
 msgstr "You're out of AI credits. Redeem a code to keep chatting."
 
@@ -1030,9 +1036,6 @@ msgstr "Clear conversation?"
 
 msgid "Earn yield on USDC"
 msgstr "Earn yield on USDC"
-
-msgid "Failed to load history."
-msgstr "Failed to load history."
 
 msgid "Bitcoin network"
 msgstr "Bitcoin network"
@@ -1118,9 +1121,6 @@ msgstr "Port {port} · {path}"
 
 msgid "Wrap"
 msgstr "Wrap"
-
-msgid "Could not load your files."
-msgstr "Could not load your files."
 
 msgid "Image"
 msgstr "Image"
@@ -1235,9 +1235,6 @@ msgstr "Sign this transaction on {0}? It is not broadcast now, but anyone holdin
 msgid "Connect"
 msgstr "Connect"
 
-msgid "Couldn’t load this article"
-msgstr "Couldn’t load this article"
-
 msgid "Uniswap's funding"
 msgstr "Uniswap's funding"
 
@@ -1246,6 +1243,9 @@ msgstr "ETH staking pools with the highest, steadiest 30-day average APY."
 
 msgid "Select model"
 msgstr "Select model"
+
+msgid "Failed to load price data"
+msgstr "Failed to load price data"
 
 msgid "Media post"
 msgstr "Media post"
@@ -1419,9 +1419,6 @@ msgstr "RootData Project"
 msgid "Contract"
 msgstr "Contract"
 
-msgid "GIFs could not be loaded"
-msgstr "GIFs could not be loaded"
-
 msgid "Explored 1 source"
 msgstr "Explored 1 source"
 
@@ -1512,14 +1509,8 @@ msgstr "Any"
 msgid "Sports prediction markets"
 msgstr "Sports prediction markets"
 
-msgid "Couldn’t load this transaction"
-msgstr "Couldn’t load this transaction"
-
 msgid "Ask Firefly AI"
 msgstr "Ask Firefly AI"
-
-msgid "Couldn’t load price data for this token"
-msgstr "Couldn’t load price data for this token"
 
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
@@ -1574,6 +1565,9 @@ msgstr "Portfolio"
 msgid "Opening 1 site preview"
 msgstr "Opening 1 site preview"
 
+msgid "Failed to load this article"
+msgstr "Failed to load this article"
+
 msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
 msgstr "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
 
@@ -1619,6 +1613,9 @@ msgstr "List Memories"
 msgid "About this chart"
 msgstr "About this chart"
 
+msgid "No chats yet"
+msgstr "No chats yet"
+
 msgid "Unlimited"
 msgstr "Unlimited"
 
@@ -1642,6 +1639,12 @@ msgstr "Which stablecoins are on Solana and how much of each."
 
 msgid "Only people you follow"
 msgstr "Only people you follow"
+
+msgid "Failed to load this transaction"
+msgstr "Failed to load this transaction"
+
+msgid "Nothing here"
+msgstr "Nothing here"
 
 msgid "Others"
 msgstr "Others"
@@ -1786,6 +1789,9 @@ msgstr "Token Search"
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 vs Compound"
 
+msgid "Failed to load files"
+msgstr "Failed to load files"
+
 msgid "EVM RPC"
 msgstr "EVM RPC"
 
@@ -1891,6 +1897,10 @@ msgstr "Read File"
 msgid "Unwrap"
 msgstr "Unwrap"
 
+#. placeholder {0}: query.trim()
+msgid "No files match “{0}”"
+msgstr "No files match “{0}”"
+
 msgid "Get today's crypto market brief"
 msgstr "Get today's crypto market brief"
 
@@ -1902,6 +1912,9 @@ msgstr "Checking {count} markets"
 
 msgid "Preview"
 msgstr "Preview"
+
+msgid "Failed to load this trader"
+msgstr "Failed to load this trader"
 
 msgid "File is too large. The limit is 25 MB."
 msgstr "File is too large. The limit is 25 MB."
@@ -2078,9 +2091,6 @@ msgstr "Load Skill"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "See what's happening in Web3 and join the conversation"
 
-msgid "Nothing shared with you yet"
-msgstr "Nothing shared with you yet"
-
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -2218,9 +2228,6 @@ msgstr "Don't show again"
 msgid "Fear and Greed"
 msgstr "Fear and Greed"
 
-msgid "Failed to load AI usage."
-msgstr "Failed to load AI usage."
-
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "Rank perpetual futures DEXs by open interest (OI)."
 
@@ -2286,6 +2293,9 @@ msgstr "Flows"
 
 msgid "Get Feed"
 msgstr "Get Feed"
+
+msgid "Failed to load AI usage"
+msgstr "Failed to load AI usage"
 
 msgid "Biggest hacks this year"
 msgstr "Biggest hacks this year"
@@ -2379,6 +2389,9 @@ msgstr "Editing {files} files"
 msgid "Uploading {0}"
 msgstr "Uploading {0}"
 
+msgid "Conversation not found"
+msgstr "Conversation not found"
+
 msgid "Decode the Ronin bridge hack"
 msgstr "Decode the Ronin bridge hack"
 
@@ -2417,9 +2430,6 @@ msgstr "Read Skill"
 
 msgid "BTC Block Reward"
 msgstr "BTC Block Reward"
-
-msgid "Couldn’t load this wallet"
-msgstr "Couldn’t load this wallet"
 
 msgid "Fear and Greed Index"
 msgstr "Fear and Greed Index"
@@ -2517,10 +2527,6 @@ msgstr "Show results"
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "{0} replies"
-
-#. placeholder {0}: query.trim()
-msgid "No files match “{0}”."
-msgstr "No files match “{0}”."
 
 msgid "Smart"
 msgstr "Smart"

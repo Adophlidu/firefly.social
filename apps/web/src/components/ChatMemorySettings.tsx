@@ -235,7 +235,7 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                 <LoadErrorFallback
                     size="md"
                     fill
-                    message={<Trans>Failed to load memories.</Trans>}
+                    message={<Trans>Failed to load memories</Trans>}
                     onRetry={() => void refetch()}
                 />
             ) : (
@@ -262,7 +262,7 @@ export const ChatMemorySettings = memo(function ChatMemorySettings() {
                             <NoResultsFallback
                                 size="md"
                                 icon={<BrainIcon />}
-                                message={<Trans>No memories yet.</Trans>}
+                                message={<Trans>No memories yet</Trans>}
                             />
                         ) : (
                             <div className="flex flex-col pt-2">

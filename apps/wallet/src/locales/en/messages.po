@@ -77,6 +77,9 @@ msgstr "Minimum order value is {minimumOrderValue} USDC."
 msgid "Type"
 msgstr "Type"
 
+msgid "No positions yet"
+msgstr "No positions yet"
+
 msgid "History"
 msgstr "History"
 
@@ -223,6 +226,9 @@ msgstr "MAX"
 msgid "Solana"
 msgstr "Solana"
 
+msgid "No wallet found"
+msgstr "No wallet found"
+
 msgid "Failed to claim winnings"
 msgstr "Failed to claim winnings"
 
@@ -316,6 +322,9 @@ msgstr "To Address"
 
 msgid "A 6-digit verification code has been sent to your email. Please enter the code to complete verification."
 msgstr "A 6-digit verification code has been sent to your email. Please enter the code to complete verification."
+
+msgid "Failed to load the deposit address"
+msgstr "Failed to load the deposit address"
 
 msgid "Approved"
 msgstr "Approved"
@@ -581,9 +590,6 @@ msgstr "Switching to Unified Account…"
 msgid "Recent"
 msgstr "Recent"
 
-msgid "Oops! We couldn't find any tokens matching your search."
-msgstr "Oops! We couldn't find any tokens matching your search."
-
 msgid "Cross"
 msgstr "Cross"
 
@@ -641,9 +647,6 @@ msgstr "Market Close"
 msgid "Transaction failed: minimum return amount not reached. Try increasing slippage."
 msgstr "Transaction failed: minimum return amount not reached. Try increasing slippage."
 
-msgid "There is no data available for display."
-msgstr "There is no data available for display."
-
 msgid "Transaction was rejected."
 msgstr "Transaction was rejected."
 
@@ -692,9 +695,6 @@ msgstr "Perpetuals history"
 msgid "Pay Wallet"
 msgstr "Pay Wallet"
 
-msgid "Unable to load tokenized stocks"
-msgstr "Unable to load tokenized stocks"
-
 msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
 msgstr "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
 
@@ -730,9 +730,6 @@ msgstr "Filter out transactions less than $0.1"
 
 msgid "From"
 msgstr "From"
-
-msgid "No positions found"
-msgstr "No positions found"
 
 msgid "Order placed"
 msgstr "Order placed"
@@ -996,6 +993,9 @@ msgstr "Select Withdraw Account"
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "A pin code is required to perform this action. Please enable it in your security settings."
 
+msgid "No tokens"
+msgstr "No tokens"
+
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 #. placeholder {0}: formatTokenUSD(availableAmount, { minDisplay: 0.01 })
 msgid "Available {0}"
@@ -1015,9 +1015,6 @@ msgstr "Action submitted."
 
 msgid "Enter no more than 2 decimal places"
 msgstr "Enter no more than 2 decimal places"
-
-msgid "No tokens available"
-msgstr "No tokens available"
 
 msgid "Failed to enable Auto Redeem"
 msgstr "Failed to enable Auto Redeem"
@@ -1233,9 +1230,6 @@ msgstr "The position is no longer available."
 msgid "Price above {0}"
 msgstr "Price above {0}"
 
-msgid "The address could not be found."
-msgstr "The address could not be found."
-
 msgid "Deposit address"
 msgstr "Deposit address"
 
@@ -1373,6 +1367,9 @@ msgstr "Cancel order?"
 
 msgid "Margin mode cannot be changed while a position is open."
 msgstr "Margin mode cannot be changed while a position is open."
+
+msgid "Nothing here"
+msgstr "Nothing here"
 
 msgid "Failed to calculate expiration time. Please retry."
 msgstr "Failed to calculate expiration time. Please retry."
@@ -1595,6 +1592,9 @@ msgstr "Your funds are safe in your Firefly Token account."
 msgid "Execution fee"
 msgstr "Execution fee"
 
+msgid "Failed to load tokenized stocks"
+msgstr "Failed to load tokenized stocks"
+
 msgid "Auto"
 msgstr "Auto"
 
@@ -1722,9 +1722,6 @@ msgstr "Price Impact"
 msgid "No history yet"
 msgstr "No history yet"
 
-msgid "Couldn't load the deposit address."
-msgstr "Couldn't load the deposit address."
-
 msgid "Market Closed"
 msgstr "Market Closed"
 
@@ -1742,6 +1739,9 @@ msgstr "Failed to withdraw."
 
 msgid "Powered by Hyperliquid"
 msgstr "Powered by Hyperliquid"
+
+msgid "Address not found"
+msgstr "Address not found"
 
 msgid "Est. fee"
 msgstr "Est. fee"
@@ -1791,9 +1791,6 @@ msgstr "Take Profit"
 
 msgid "Review transaction"
 msgstr "Review transaction"
-
-msgid "No wallet address found for this user."
-msgstr "No wallet address found for this user."
 
 msgid "Transaction failed"
 msgstr "Transaction failed"
@@ -2003,6 +2000,9 @@ msgstr "Current Margin"
 
 msgid "Trading Activities"
 msgstr "Trading Activities"
+
+msgid "No positions"
+msgstr "No positions"
 
 msgid "Lost"
 msgstr "Lost"

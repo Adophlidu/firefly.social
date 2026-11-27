@@ -9,7 +9,7 @@ export default function ArticleNotFound() {
     return (
         <NotFound
             backText={<Trans>Article</Trans>}
-            text={<Trans>Article could not be found</Trans>}
+            text={<Trans>Article not found</Trans>}
             search={{ text: <Trans>Search article</Trans>, searchText: '', searchType: SearchType.Posts }}
         />
     );

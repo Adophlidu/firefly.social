@@ -87,7 +87,7 @@ export const ChatArchivedSessions = memo(function ChatArchivedSessions({
         return (
             <LoadErrorFallback
                 size="md"
-                message={<Trans>Failed to load archived chats.</Trans>}
+                message={<Trans>Failed to load archived chats</Trans>}
                 onRetry={() => void refetch()}
             />
         );
@@ -102,7 +102,7 @@ export const ChatArchivedSessions = memo(function ChatArchivedSessions({
     }
 
     if (sessions.length === 0) {
-        return <NoResultsFallback size="md" icon={<ArchiveIcon />} message={t`No archived chats.`} />;
+        return <NoResultsFallback size="md" icon={<ArchiveIcon />} message={t`No archived chats`} />;
     }
 
     return (

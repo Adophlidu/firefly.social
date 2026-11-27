@@ -735,11 +735,7 @@ export function SelectTokenPage() {
                     <NoResultsFallback
                         size="md"
                         illustration={NoDataIllustration}
-                        message={
-                            isSearchMode
-                                ? t`Oops! We couldn't find any tokens matching your search.`
-                                : t`No tokens available`
-                        }
+                        message={isSearchMode ? t`No tokens found` : t`No tokens`}
                     />
                 ) : isTokenizedStockCategory ? (
                     <div className="flex flex-col">
@@ -865,7 +861,7 @@ function StockTokenLoadError({ onRetry }: StockTokenErrorProps) {
         <LoadErrorFallback
             role="alert"
             size="md"
-            message={<Trans>Unable to load tokenized stocks</Trans>}
+            message={<Trans>Failed to load tokenized stocks</Trans>}
             description={<Trans>Check your connection and try again.</Trans>}
             onRetry={onRetry}
         />

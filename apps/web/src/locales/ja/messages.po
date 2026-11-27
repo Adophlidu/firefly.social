@@ -16,9 +16,6 @@ msgstr ""
 msgid "Period net"
 msgstr "期間累計"
 
-msgid "Group {id} could not be found."
-msgstr "グループ {id} が見つかりませんでした。"
-
 msgid "Unmute successfully."
 msgstr "ミュート解除しました。"
 
@@ -88,9 +85,6 @@ msgstr "無効なリンクです。"
 msgid "Your post was sent to {0}."
 msgstr "あなたの投稿が {0} に送信されました。"
 
-msgid "There is no data available to select."
-msgstr "選択できるデータがありません。"
-
 #. placeholder {0}: channel.id
 #. placeholder {0}: channel.name
 msgid "Mute /{0}"
@@ -132,6 +126,9 @@ msgstr "<0>完全希薄化時価総額 (FDV) = 現在価格 × 総供給量</0><
 
 msgid "In progress"
 msgstr "進行中"
+
+msgid "No content for the last two weeks"
+msgstr "過去2週間のコンテンツはありません"
 
 msgid "Explored {count} sources"
 msgstr "{count} 件のソースを探索しました"
@@ -241,9 +238,6 @@ msgstr "接続するウォレットを切り替えてください"
 
 msgid "ROI"
 msgstr "ROI"
-
-msgid "Be the first one to comment!"
-msgstr "最初のコメントを投稿しましょう！"
 
 msgid "Top 10"
 msgstr "トップ 10"
@@ -458,6 +452,9 @@ msgstr "コントラクトオーナーは他のアドレスのトークン残高
 msgid "Completed Match"
 msgstr "終了した試合"
 
+msgid "Failed to load this wallet"
+msgstr "このウォレットを読み込めませんでした"
+
 msgid "<0>Market Cap = Current Price x Circulating Supply</0><1>Refers to the total market value of a cryptocurrency’s circulating supply. It is similar to the stock market’s measurement of multiplying price per share by shares readily available in the market (not held & locked by insiders, governments)</1>"
 msgstr "<0>時価総額 = 現在価格 x 流通供給量</0><1>とは、暗号通貨の流通供給量の合計市場価値を指します。これは株式市場の指標に似ており、1 株あたりの価格に市場の発行済株式数 (内部関係者や政府によって所有および拘束されていない) を乗じたものです。</1>"
 
@@ -475,6 +472,9 @@ msgstr "参加"
 
 msgid "Both Teams Beat Roshan"
 msgstr "両チームがロシャンを討伐"
+
+msgid "Failed to load the order book"
+msgstr "オーダーブックを読み込めませんでした"
 
 msgid "Multi-device login sessions synced successfully."
 msgstr "マルチデバイスログインセッションの同期が完了しました。"
@@ -524,9 +524,6 @@ msgstr "{count}秒"
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
 
-msgid "Couldn’t load this trader"
-msgstr "このトレーダーを読み込めませんでした"
-
 msgid "Search settings"
 msgstr "設定を検索"
 
@@ -536,6 +533,9 @@ msgstr "ランキング #{0}"
 
 msgid "{teamName} 2H Totals"
 msgstr "{teamName} 後半合計"
+
+msgid "No redeemed codes yet"
+msgstr "引き換え済みのコードはまだありません"
 
 msgid "Save Skill"
 msgstr "スキルを保存"
@@ -567,6 +567,9 @@ msgstr "<0>暗号資産の生涯に存在するようにコーディングされ
 
 msgid "{teamName} Corners"
 msgstr "{teamName} コーナーキック"
+
+msgid "No archived chats"
+msgstr "アーカイブしたチャットはありません"
 
 msgid "Password Verification"
 msgstr "パスワード確認"
@@ -615,6 +618,9 @@ msgstr "開く"
 
 msgid "Failed to unlike trade."
 msgstr "取引のいいね取り消しに失敗しました。"
+
+msgid "No bookmarks yet"
+msgstr "ブックマークはまだありません"
 
 msgid "No"
 msgstr "いいえ"
@@ -688,6 +694,9 @@ msgstr "暗号資産ミキサーは検出されませんでした。"
 
 msgid "Play animations."
 msgstr "アニメーションを再生します。"
+
+msgid "No memories yet"
+msgstr "メモリはまだありません"
 
 msgid "Market removed from your favorites"
 msgstr "マーケットをブックマークから削除しました"
@@ -773,6 +782,9 @@ msgstr "🤑 {postUrl} で #FireflyLuckyDrop 🧧💰✨ を受け取りまし�
 
 msgid "Airdrop Scam"
 msgstr "エアドロップ詐欺"
+
+msgid "Failed to load Firefly AI"
+msgstr "Firefly AI を読み込めませんでした"
 
 msgid "Querying 1 social network"
 msgstr "ソーシャルネットワークを 1 件照会中"
@@ -950,9 +962,6 @@ msgstr "メッセージに署名"
 msgid "The token can be bought."
 msgstr "このトークンは購入可能です。"
 
-msgid "Hyperliquid data is unavailable right now."
-msgstr "Hyperliquid のデータを現在取得できません。"
-
 msgid "Failed to like swap."
 msgstr "スワップへのいいねに失敗しました。"
 
@@ -987,9 +996,6 @@ msgstr "ステーブルコインの時価総額"
 msgid "View similar symbols"
 msgstr "類似した名前のトークンを見る"
 
-msgid "Failed to load token usage."
-msgstr "トークン使用量を読み込めませんでした。"
-
 msgid "DAOs"
 msgstr "DAO"
 
@@ -1016,9 +1022,6 @@ msgstr "ツイートを取得"
 
 msgid "Next date"
 msgstr "次の日付"
-
-msgid "Couldn’t load this market"
-msgstr "このマーケットを読み込めませんでした"
 
 msgid "Nickname"
 msgstr "ニックネーム"
@@ -1167,6 +1170,9 @@ msgstr "スナップショットへのいいねに失敗しました。"
 msgid "Sticker"
 msgstr "ステッカー"
 
+msgid "No price data"
+msgstr "価格データはありません"
+
 msgid "API keys"
 msgstr "APIキー"
 
@@ -1192,9 +1198,6 @@ msgstr "ユーザーを検索"
 msgid "${0} Vol."
 msgstr "${0} 取引量"
 
-msgid "No closed positions found in this wallet"
-msgstr "このウォレットにはクローズドポジションが見つかりません"
-
 msgid "Signing in"
 msgstr "ログイン中"
 
@@ -1212,6 +1215,9 @@ msgstr "クローズドポジションを見る"
 
 msgid "Anti whale can be modified."
 msgstr "反クジラ機能は変更可能です。"
+
+msgid "Profile not found"
+msgstr "プロフィールが見つかりません"
 
 msgid "Insufficient margin."
 msgstr "証拠金が不足しています。"
@@ -1423,6 +1429,9 @@ msgstr "失敗"
 
 msgid "Show password"
 msgstr "パスワードを表示"
+
+msgid "No connected wallets"
+msgstr "接続済みウォレットはありません"
 
 msgid "These posts are protected"
 msgstr "これらの投稿は保護されています"
@@ -1670,9 +1679,6 @@ msgstr "選択肢が選ばれていません。"
 msgid "Honeypot related address."
 msgstr "ハニーポット関連のアドレス。"
 
-msgid "No skills found."
-msgstr "スキルが見つかりません。"
-
 msgid "Custom"
 msgstr "カスタム"
 
@@ -1722,9 +1728,6 @@ msgstr "ウェイトリストへの申請が承認されました。"
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[画像]} Video {[動画]} Audio {[音声]} Poll {[アンケート]} other {}}"
 
-msgid "Order book is unavailable."
-msgstr "板情報を利用できません。"
-
 msgid "Sending"
 msgstr "送信中"
 
@@ -1760,9 +1763,6 @@ msgstr "スキルを作成中"
 msgid "What is this token?"
 msgstr "このトークンは何ですか？"
 
-msgid "Failed to load shared chats."
-msgstr "共有されたチャットを読み込めませんでした。"
-
 msgid "No predictions found"
 msgstr "予測が見つかりません"
 
@@ -1780,9 +1780,6 @@ msgstr "勝利"
 
 msgid "Redeem code"
 msgstr "引き換えコード"
-
-msgid "No chats match your search."
-msgstr "検索に一致するチャットはありません。"
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
@@ -1908,9 +1905,6 @@ msgstr "出金を送信しました。"
 msgid "Current Positions"
 msgstr "現在のポジション"
 
-msgid "No redeemed codes yet."
-msgstr "まだ引き換え済みのコードはありません。"
-
 msgid "Choose how Firefly looks to you."
 msgstr "Fireflyの表示方法を選択します。"
 
@@ -1994,6 +1988,9 @@ msgstr "プロフィールを取得"
 
 msgid "Conversation with {panelTitle}"
 msgstr "{panelTitle}との会話"
+
+msgid "Failed to load GIFs"
+msgstr "GIF を読み込めませんでした"
 
 msgid "Failed to remove from favorites"
 msgstr "ブックマークから削除できませんでした"
@@ -2115,8 +2112,8 @@ msgstr "グローバルリーダーボード"
 msgid "Sanctioned address."
 msgstr "制裁対象のアドレスです。"
 
-msgid "Couldn't load Firefly AI"
-msgstr "Firefly AI を読み込めませんでした"
+msgid "No connections"
+msgstr "接続はありません"
 
 msgid "Coming soon"
 msgstr "近日公開"
@@ -2224,6 +2221,9 @@ msgstr "マーク"
 
 msgid "Bullish"
 msgstr "強気"
+
+msgid "No skills found"
+msgstr "スキルが見つかりません"
 
 msgid "It is wallet retrieved from public verifiable data registries or our entity algorithm. Please add this wallet to set as primary wallet."
 msgstr "公開されている検証可能なデータレジストリまたは当社のアルゴリズムから取得したウォレットです。プライマリウォレットとして設定するには、このウォレットを追加してください。"
@@ -2405,6 +2405,9 @@ msgid "Recast or Quote"
 msgid_plural "Recasts or Quotes"
 msgstr[0] "リキャストまたは引用"
 
+msgid "Nothing to configure"
+msgstr "設定項目はありません"
+
 msgid "Mute {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} をミュート"
 
@@ -2471,8 +2474,8 @@ msgstr "異議申し立て中"
 msgid "Empty list"
 msgstr "リストは空です"
 
-msgid "Couldn’t load this token"
-msgstr "このトークンを読み込めませんでした"
+msgid "Failed to load this market"
+msgstr "このマーケットを読み込めませんでした"
 
 msgid "No Airdrop Scam"
 msgstr "エアドロップ詐欺なし"
@@ -2498,9 +2501,6 @@ msgstr "あなたのテイクをシェア"
 
 msgid "or"
 msgstr "または"
-
-msgid "Channel {id} could not be found."
-msgstr "チャンネル {id} が見つかりませんでした。"
 
 msgid "Network cost"
 msgstr "ネットワーク手数料"
@@ -2604,9 +2604,6 @@ msgstr "Polymarket イベントが見つかりません。"
 msgid "{payments} payments"
 msgstr "{payments} 件"
 
-msgid "No order-book data."
-msgstr "板情報のデータがありません。"
-
 msgid "Wins"
 msgstr "勝利"
 
@@ -2700,6 +2697,9 @@ msgstr "削除"
 msgid "Mission: Back to Vice City"
 msgstr "ミッション：バイスシティへ帰還"
 
+msgid "No chats match your search"
+msgstr "検索に一致するチャットはありません"
+
 #. placeholder {0}: post.source
 msgid "Failed to submit report on {0}."
 msgstr "{0} への報告の送信に失敗しました。"
@@ -2716,6 +2716,9 @@ msgstr "残高不足"
 
 msgid "ETH Staked"
 msgstr "ETH ステーキング量"
+
+msgid "Failed to load this token"
+msgstr "このトークンを読み込めませんでした"
 
 msgid "Drop type"
 msgstr "ドロップタイプ"
@@ -2857,14 +2860,14 @@ msgstr "記事へのいいねに失敗しました。"
 msgid "<0/> {0, select, Lens {reposted your} Farcaster {recasted your} Bsky {reposted your} other {reposted your}} <1>{1, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> {0, select, Lens {があなたの} Farcaster {があなたの} Bsky {があなたの} other {があなたの}} <1>{1, select, Post {投稿} Comment {コメント} Quote {引用} Mirror {リポスト} other {投稿}}</1> をリポストしました"
 
+msgid "No tokens used this month yet"
+msgstr "今月のトークン使用はまだありません"
+
 msgid "Making {count} wallet lookups"
 msgstr "ウォレット照会を {count} 件実行中"
 
 msgid "Port {port}"
 msgstr "ポート {port}"
-
-msgid "No shared chats."
-msgstr "共有されたチャットはありません。"
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "モバイル QR ログインが中断されました。もう一度お試しください。"
@@ -2903,9 +2906,6 @@ msgstr "クラブメンバーのみがこの投稿に返信できます。"
 #. placeholder {0}: ended.outcome
 msgid "Ended: <0>{0}</0> won"
 msgstr "終了: <0>{0}</0> の勝利"
-
-msgid "There is no data available for display."
-msgstr "表示できるデータがありません。"
 
 msgid "Feed"
 msgstr "フィード"
@@ -2968,6 +2968,9 @@ msgstr "前へ"
 msgid "Failed to upload. Image size exceeds {0}"
 msgstr "アップロードに失敗しました。画像のサイズが {0} を超えています"
 
+msgid "No Telegram chats yet"
+msgstr "Telegram チャットはまだありません"
+
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
 
@@ -3017,9 +3020,6 @@ msgstr "X のセッションを更新する必要があります。8月15日ま�
 
 msgid "Explore and follow accounts to see the feed"
 msgstr "アカウントを探索してフォローし、フィードを表示"
-
-msgid "Profile could not be found."
-msgstr "プロフィールが見つかりませんでした。"
 
 msgid "Muted contents"
 msgstr "ミュートしたコンテンツ"
@@ -3104,9 +3104,6 @@ msgstr "終了: "
 msgid "User Name should not exceed {extra} characters"
 msgstr "ユーザー名は {extra} 文字以内にしてください"
 
-msgid "No archived chats."
-msgstr "アーカイブされたチャットはありません。"
-
 msgid "Open orders"
 msgstr "未約定注文"
 
@@ -3171,12 +3168,11 @@ msgstr "自己紹介"
 msgid "Failed to resume session for @{0} on {1}, you can refresh the page to try again."
 msgstr "{1} で @{0} のセッション再開に失敗しました。ページを更新してもう一度お試しください。"
 
-#. placeholder {0}: resolveSourceName(Source.Posts)
-msgid "Follow more friends to continue exploring on {0}."
-msgstr "{0} で探索を続けるには、もっと友達をフォローしてください。"
-
 msgid "Close Firefly Wallet"
 msgstr "Firefly ウォレットを閉じる"
+
+msgid "Failed to load Hyperliquid data"
+msgstr "Hyperliquid のデータを読み込めませんでした"
 
 msgid "Code font"
 msgstr "コードのフォント"
@@ -3232,6 +3228,9 @@ msgstr "システムに従う"
 msgid "Link up to three accounts"
 msgstr "最大 3 つのアカウントをリンク"
 
+msgid "Failed to load history"
+msgstr "履歴を読み込めませんでした"
+
 msgid "Send a transaction"
 msgstr "トランザクションを送信"
 
@@ -3262,9 +3261,6 @@ msgstr[0] "ビュー"
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Replied on {0}."
 msgstr "🎭 {0} で返信しました。"
-
-msgid "No tokens used this month yet."
-msgstr "今月はまだトークンを使用していません。"
 
 msgid "Failed to reconnect X"
 msgstr "X の再接続に失敗しました"
@@ -3319,6 +3315,9 @@ msgstr "登録済みアカウントが見つかりません。別のウォレッ
 
 msgid "<0/><1> followed you</1>"
 msgstr "<0/><1> があなたをフォローしました</1>"
+
+msgid "Event not found"
+msgstr "イベントが見つかりません"
 
 msgid "The token can not be bought."
 msgstr "このトークンは購入できません。"
@@ -3451,9 +3450,6 @@ msgstr "Solana トランザクションを送信"
 msgid "Token removed from your Bookmarks."
 msgstr "トークンがブックマークから削除されました。"
 
-msgid "There is no data available to display"
-msgstr "表示できるデータがありません"
-
 msgid "The user rejected the request."
 msgstr "ユーザーがリクエストを拒否しました。"
 
@@ -3532,9 +3528,6 @@ msgstr "ショートを決済"
 msgid "Saved {savedAt}"
 msgstr "{savedAt} に保存"
 
-msgid "Failed to load archived chats."
-msgstr "アーカイブされたチャットの読み込みに失敗しました。"
-
 msgid "Theme"
 msgstr "テーマ"
 
@@ -3594,6 +3587,9 @@ msgstr "共有したチャットがここに表示されます。"
 
 msgid "Zoom out"
 msgstr "ズームアウト"
+
+msgid "Failed to load archived chats"
+msgstr "アーカイブしたチャットを読み込めませんでした"
 
 msgid "The code in this link is not valid."
 msgstr "このリンクのコードは無効です。"
@@ -3657,6 +3653,9 @@ msgstr "アップロードして変更"
 msgid "Sign in within Firefly App"
 msgstr "Firefly アプリ内でログイン"
 
+msgid "Article not found"
+msgstr "記事が見つかりません"
+
 msgid "Mon"
 msgstr "月"
 
@@ -3707,6 +3706,9 @@ msgstr "さらに表示できませんでした。"
 
 msgid "The number of token transactions is limited. The number of scam token transactions may be limited (honeypot risk)."
 msgstr "トークン取引の回数に制限があります。詐欺トークンの取引回数が制限されている可能性があります（ハニーポットのリスク）。"
+
+msgid "Please try again."
+msgstr "もう一度お試しください。"
 
 msgid "Time Limit"
 msgstr "時間制限"
@@ -3861,9 +3863,6 @@ msgstr "価格を編集"
 msgid "To post in this club you must be a member."
 msgstr "このクラブに投稿するにはメンバーである必要があります。"
 
-msgid "Post could not be found."
-msgstr "投稿が見つかりませんでした。"
-
 msgid "Update File"
 msgstr "ファイルを更新"
 
@@ -3878,9 +3877,6 @@ msgstr "疑わしい悪意のある行為は検出されませんでした。"
 
 msgid "24h PnL"
 msgstr "24時間損益"
-
-msgid "Failed to load history."
-msgstr "履歴の読み込みに失敗しました。"
 
 msgid "Chains"
 msgstr "チェーン"
@@ -3909,9 +3905,6 @@ msgstr "マップ {0}"
 
 msgid "Sets"
 msgstr "セット"
-
-msgid "No content for the last two weeks."
-msgstr "過去 2 週間のコンテンツはありません。"
 
 msgid "Mobile App"
 msgstr "モバイルアプリ"
@@ -4012,6 +4005,9 @@ msgstr "エクスポート"
 msgid "Failed to verify address: {0}"
 msgstr "アドレスの検証に失敗しました: {0}"
 
+msgid "No shared chats"
+msgstr "共有チャットはありません"
+
 msgid "Checked 1 market"
 msgstr "1 件のマーケットを確認しました"
 
@@ -4031,9 +4027,6 @@ msgstr "{0} と {1} にフォローされています"
 
 msgid "Ends {endLabel}"
 msgstr "{endLabel} 終了"
-
-msgid "No connections available."
-msgstr "利用できる接続はありません。"
 
 msgid "Unlock Access"
 msgstr "アクセスを解除"
@@ -4120,9 +4113,6 @@ msgstr "返信の通知"
 msgid "Collapse"
 msgstr "折りたたむ"
 
-msgid "No open orders found."
-msgstr "未約定注文が見つかりません。"
-
 msgid "Fiat-Backed Stablecoins"
 msgstr "法定通貨担保型ステーブルコイン"
 
@@ -4175,9 +4165,6 @@ msgstr "ポート {port} · {path}"
 msgid "Wrap"
 msgstr "折り返す"
 
-msgid "Could not load your files."
-msgstr "ファイルを読み込めませんでした。"
-
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth があなたの取引にいいねしました"
 
@@ -4221,9 +4208,6 @@ msgstr "{sourceName} で @{0} のミュートに失敗しました。"
 
 msgid "1H"
 msgstr "1時間"
-
-msgid "Nothing to configure here."
-msgstr "ここには設定する項目がありません。"
 
 msgid "Google Play"
 msgstr "Google Play"
@@ -4272,9 +4256,6 @@ msgstr "チップへのいいねに失敗しました。"
 
 msgid "Stream"
 msgstr "配信"
-
-msgid "No available wallet."
-msgstr "利用可能なウォレットがありません。"
 
 msgid "Current"
 msgstr "現在"
@@ -4491,6 +4472,9 @@ msgstr "v{0} に戻す"
 msgid "Failed to prepare the share image."
 msgstr "共有画像の準備に失敗しました。"
 
+msgid "Failed to load memories"
+msgstr "メモリを読み込めませんでした"
+
 msgid "Voted"
 msgstr "投票済み"
 
@@ -4590,6 +4574,9 @@ msgstr "24時間出来高"
 msgid "Article collected successfully!"
 msgstr "記事のコレクトに成功しました！"
 
+msgid "No closed positions"
+msgstr "決済済みポジションはありません"
+
 msgid "Up to 7 days can be set as the scheduled time. Please reset it"
 msgstr "予約時刻は最大 7 日まで設定できます。再設定してください"
 
@@ -4640,8 +4627,8 @@ msgstr "推定ネットワーク手数料"
 msgid "US Dollar (USD)"
 msgstr "米ドル (USD)"
 
-msgid "Couldn’t load this article"
-msgstr "この記事を読み込めませんでした"
+msgid "Failed to load account data"
+msgstr "口座データを読み込めませんでした"
 
 #. placeholder {0}: skill.argumentHint
 msgid "Use it with <0>/{name} {0}</0>"
@@ -4670,6 +4657,9 @@ msgstr "バージョン"
 msgid "Scroll categories left"
 msgstr "カテゴリを左にスクロール"
 
+msgid "Failed to load price data"
+msgstr "価格データを読み込めませんでした"
+
 #. placeholder {0}: channel.name
 msgid "Confirm you want to mute /{0}?"
 msgstr "/{0} をミュートしてもよろしいですか？"
@@ -4679,6 +4669,9 @@ msgstr "X の投稿を開けませんでした。もう一度お試しくださ�
 
 msgid "Media post"
 msgstr "メディア投稿"
+
+msgid "Failed to load this skill"
+msgstr "このスキルを読み込めませんでした"
 
 msgid "No profile found"
 msgstr "プロフィールが見つかりません"
@@ -4824,9 +4817,6 @@ msgstr "<0>あなた</0> がいいねしました"
 msgid "You have joined the club."
 msgstr "クラブに参加しました。"
 
-msgid "Failed to load API keys."
-msgstr "APIキーを読み込めませんでした。"
-
 msgid "The user canceled the operation."
 msgstr "ユーザーが操作をキャンセルしました。"
 
@@ -4851,9 +4841,6 @@ msgstr "最下部に到達しました。"
 
 msgid "View"
 msgstr "表示"
-
-msgid "No matching token"
-msgstr "一致するトークンがありません"
 
 msgid "Sign typed data"
 msgstr "型付きデータに署名"
@@ -4933,9 +4920,6 @@ msgstr "合計キル 奇数/偶数"
 msgid "Linked"
 msgstr "連携済み"
 
-msgid "Club could not be found."
-msgstr "クラブが見つかりませんでした。"
-
 msgid "Hide small transactions(<$100)"
 msgstr "少額取引（<$100）を非表示"
 
@@ -4944,6 +4928,9 @@ msgstr "有効期限なし"
 
 msgid "No fake KYC found."
 msgstr "偽の KYC は検出されませんでした。"
+
+msgid "Sign in and try again."
+msgstr "ログインしてからもう一度お試しください。"
 
 msgid "No whitelist"
 msgstr "ホワイトリストなし"
@@ -4989,6 +4976,9 @@ msgstr "トークンが見つかりません"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "申し訳ありません。このトークンが見つかりません"
+
+msgid "Failed to load connectors"
+msgstr "コネクタを読み込めませんでした"
 
 msgid "Large"
 msgstr "大"
@@ -5045,6 +5035,9 @@ msgstr "ファイルを書き込み"
 msgid "Leverage"
 msgstr "レバレッジ"
 
+msgid "No wallets"
+msgstr "ウォレットはありません"
+
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
 msgid "comment"
@@ -5059,9 +5052,6 @@ msgstr "Firefly に接続"
 
 msgid "Snapshot added to your Bookmarks"
 msgstr "Snapshot がブックマークに追加されました"
-
-msgid "No any positions found in this wallet"
-msgstr "このウォレットにポジションは見つかりません"
 
 msgid "Order C"
 msgstr "注文 C"
@@ -5156,9 +5146,6 @@ msgstr "全ウォレット"
 msgid "Recovery phrase"
 msgstr "リカバリーフレーズ"
 
-msgid "GIFs could not be loaded"
-msgstr "GIF を読み込めませんでした"
-
 msgid "Failed to remove bookmark."
 msgstr "ブックマークの削除に失敗しました。"
 
@@ -5191,6 +5178,9 @@ msgstr "メディアを切り抜く"
 
 msgid "Market"
 msgstr "マーケット"
+
+msgid "Club not found"
+msgstr "クラブが見つかりません"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 許可額"
@@ -5240,6 +5230,9 @@ msgstr[0] "リキャスト"
 
 msgid "Hide results"
 msgstr "結果を隠す"
+
+msgid "No skills yet"
+msgstr "スキルはまだありません"
 
 msgid "Failed to connect on {source}"
 msgstr "{source} での接続に失敗しました。"
@@ -5413,6 +5406,9 @@ msgstr "価格が{0}を上回る"
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "ロングとショートのポジション間で支払われる現在の1時間あたりのファンディングレートです。"
 
+msgid "Failed to load token usage"
+msgstr "トークン使用量を読み込めませんでした"
+
 msgid "Vote"
 msgstr "投票"
 
@@ -5466,9 +5462,6 @@ msgstr "禁止されています。権限を確認してください。"
 msgid "1st Half"
 msgstr "前半"
 
-msgid "Couldn’t load this transaction"
-msgstr "このトランザクションを読み込めませんでした"
-
 #. placeholder {0}: data.daily_limit
 #. placeholder {1}: data.wait_minutes
 msgid "Limits: <0>{0} posts/day</0> with {1}-minute intervals (applies to posts, replies, and quotes)."
@@ -5498,17 +5491,11 @@ msgstr "Firefly AI に聞く"
 msgid "Select order book unit"
 msgstr "板情報の単位を選択"
 
-msgid "No active positions found in this wallet"
-msgstr "このウォレットにアクティブなポジションは見つかりません"
-
 msgid "Please switch to the wallet associated with your Lens account for signature."
 msgstr "署名のため、Lens アカウントに関連付けられたウォレットに切り替えてください。"
 
 msgid "No mint function"
 msgstr "ミント機能なし"
-
-msgid "Couldn’t load price data for this token"
-msgstr "このトークンの価格データを読み込めませんでした"
 
 msgid "Follow-up suggestions"
 msgstr "フォローアップの提案"
@@ -5654,11 +5641,17 @@ msgstr "Farcaster で認証済みアドレス"
 msgid "Collect for {0} {nativeSymbol}"
 msgstr "{0} {nativeSymbol} でコレクト"
 
+msgid "Failed to load skills"
+msgstr "スキルを読み込めませんでした"
+
 msgid "Remove attached card"
 msgstr "添付カードを削除"
 
 msgid "Proxy contract"
 msgstr "プロキシコントラクト"
+
+msgid "No comments yet"
+msgstr "コメントはまだありません"
 
 msgid "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
 msgstr "申し訳ありません。このウォレットは既に別の Firefly アカウントにリンクされています。別のウォレットをお試しください。"
@@ -5711,6 +5704,9 @@ msgstr "{0} への返信に失敗しました。"
 
 msgid "Opening 1 site preview"
 msgstr "サイトプレビューを 1 件開いています"
+
+msgid "Failed to load this article"
+msgstr "この記事を読み込めませんでした"
 
 msgid "Account or App Password"
 msgstr "アカウントまたはアプリパスワード"
@@ -5882,6 +5878,9 @@ msgstr "このチャートについて"
 msgid "Hide token"
 msgstr "トークンを非表示"
 
+msgid "No chats yet"
+msgstr "チャットはまだありません"
+
 #. placeholder {0}: formatBalance(x.amount, x.decimals)
 msgid "no less than {0}"
 msgstr "{0} 以上"
@@ -5984,8 +5983,14 @@ msgstr "可決"
 msgid "Only people you follow"
 msgstr "フォローしている人のみ"
 
+msgid "Failed to load this transaction"
+msgstr "この取引を読み込めませんでした"
+
 msgid "Manage the accounts, wallets, and clubs that you’ve muted."
 msgstr "ミュートしたアカウント、ウォレット、クラブを管理します。"
+
+msgid "Nothing here"
+msgstr "何もありません"
 
 msgid "Chart"
 msgstr "チャート"
@@ -6017,17 +6022,11 @@ msgstr "拒否すべきでないのに拒否した"
 msgid "Round Handicap"
 msgstr "ラウンドハンディキャップ"
 
-msgid "Failed to load connectors."
-msgstr "コネクタを読み込めませんでした。"
-
 msgid "The account you are trying to log in with is already linked to a different Firefly account."
 msgstr "ログインしようとしているアカウントは既に別の Firefly アカウントにリンクされています。"
 
 msgid "Unpin"
 msgstr "ピン留め解除"
-
-msgid "Be the first to share your take!"
-msgstr "最初にテイクをシェアしよう！"
 
 msgid "Something went wrong"
 msgstr "問題が発生しました"
@@ -6141,6 +6140,9 @@ msgid "# Attention item"
 msgid_plural "# Attention items"
 msgstr[0] "# 注意項目"
 
+msgid "Failed to load shared chats"
+msgstr "共有チャットを読み込めませんでした"
+
 msgid "Open Firefly App"
 msgstr "Fireflyアプリを開く"
 
@@ -6149,9 +6151,6 @@ msgstr "Fireflyアプリを開く"
 msgid "# Mini App"
 msgid_plural "# Mini Apps"
 msgstr[0] "# 個のミニアプリ"
-
-msgid "No chart data available"
-msgstr "利用可能なチャートデータがありません"
 
 msgid "Hide more comments"
 msgstr "コメントを折りたたむ"
@@ -6275,9 +6274,6 @@ msgstr "たった今"
 msgid "Game {0}"
 msgstr "ゲーム {0}"
 
-msgid "Failed to load memories."
-msgstr "メモリを読み込めませんでした。"
-
 msgid "After fees"
 msgstr "手数料控除後"
 
@@ -6328,9 +6324,6 @@ msgstr "全画面表示"
 msgid "Redeeming your code..."
 msgstr "コードを引き換えています..."
 
-msgid "Failed to load redemption history."
-msgstr "引き換え履歴の読み込みに失敗しました。"
-
 msgid "Map Handicap"
 msgstr "マップハンディキャップ"
 
@@ -6380,9 +6373,6 @@ msgstr "🙌 「{0}」に投票しました"
 msgid "You can set one or multiple rules to be eligible to win a Lucky Drop."
 msgstr "ラッキードロップの受け取り資格となるルールを 1 つまたは複数設定できます。"
 
-msgid "No positions found."
-msgstr "ポジションが見つかりません。"
-
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+chat+deleted%7D+other+%7B%23+chats+deleted%7D%7D&pluralize_on=count
 msgid "# chat deleted"
 msgid_plural "# chats deleted"
@@ -6417,9 +6407,6 @@ msgstr "バイトコード"
 
 msgid "Inhibitor Handicap"
 msgstr "インヒビターハンディキャップ"
-
-msgid "Failed to load skills."
-msgstr "スキルを読み込めませんでした。"
 
 msgid "No price history yet"
 msgstr "価格履歴はまだありません"
@@ -6618,6 +6605,9 @@ msgstr "重要なアラートを見逃さないよう、通知をオンにして
 msgid "Everyone"
 msgstr "全員"
 
+msgid "Failed to load files"
+msgstr "ファイルを読み込めませんでした"
+
 msgid "EVM RPC"
 msgstr "EVM RPC"
 
@@ -6644,6 +6634,9 @@ msgstr[0] "# ヶ月"
 
 msgid "Hide password"
 msgstr "パスワードを隠す"
+
+msgid "Failed to load API keys"
+msgstr "API キーを読み込めませんでした"
 
 msgid "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "このトークンは宣言されたチームによって発行されています。詐欺では同名の有名トークンを作成してユーザーの資産を詐取することがあります。"
@@ -6755,9 +6748,6 @@ msgstr "個人アドレスの税変更は見つかりませんでした。"
 msgid "@Me"
 msgstr "@Me"
 
-msgid "No memories yet."
-msgstr "まだメモリーはありません。"
-
 msgid "View Finished"
 msgstr "終了済みを表示"
 
@@ -6804,9 +6794,6 @@ msgstr "ポートフォリオ口座価値"
 
 msgid "Connected"
 msgstr "接続済み"
-
-msgid "No holders found."
-msgstr "ホルダーが見つかりません。"
 
 msgid "Buy"
 msgstr "購入"
@@ -6869,6 +6856,9 @@ msgstr "プライマリアカウント"
 #. placeholder {0}: notification.post.type
 msgid "<0/> mentioned you in a <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> が <1>{0, select, Post {投稿} Comment {コメント} Quote {引用} Mirror {リポスト} other {投稿}}</1> であなたにメンションしました"
+
+msgid "No users found"
+msgstr "ユーザーが見つかりません"
 
 #. placeholder {0}: outcomeLabel || '-'
 msgid "Trade {0}"
@@ -6998,9 +6988,6 @@ msgstr "両チームがバロンを討伐"
 msgid "Unwrap"
 msgstr "折り返さない"
 
-msgid "No chats yet."
-msgstr "まだチャットはありません。"
-
 msgid "Failed to unlike the comment."
 msgstr "コメントのいいね取り消しに失敗しました。"
 
@@ -7048,6 +7035,9 @@ msgstr "パスワードをリセット"
 
 msgid "Superfortune"
 msgstr "Superfortune"
+
+msgid "Failed to load this trader"
+msgstr "このトレーダーを読み込めませんでした"
 
 msgid "Post collected successfully!"
 msgstr "投稿のコレクトに成功しました！"
@@ -7145,6 +7135,9 @@ msgstr "メールで続ける"
 msgid "Failed to download image. Please try again later."
 msgstr "画像のダウンロードに失敗しました。後でもう一度お試しください。"
 
+msgid "Token ${symbol} not found"
+msgstr "トークン ${symbol} が見つかりません"
+
 msgid "Lens"
 msgstr "Lens"
 
@@ -7227,9 +7220,6 @@ msgstr "{name}への接続に失敗しました"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "このウォレットは侵害されたとフラグが付けられています。信頼したり操作したりしないでください。取引や機密情報の共有を避けてください。安全に！"
-
-msgid "Failed to load this skill."
-msgstr "このスキルを読み込めませんでした。"
 
 msgid "Sold"
 msgstr "売却済み"
@@ -7401,6 +7391,9 @@ msgstr "お祝い"
 
 msgid "Create an API key on OKX"
 msgstr "OKXでAPIキーを作成"
+
+msgid "No wallet for tipping"
+msgstr "チップに使えるウォレットはありません"
 
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
@@ -7644,6 +7637,9 @@ msgstr "プロフィールを正常に更新しました"
 msgid "Standard"
 msgstr "標準"
 
+msgid "Post not found"
+msgstr "投稿が見つかりません"
+
 msgid "No posts in this club yet"
 msgstr "このクラブにはまだ投稿がありません"
 
@@ -7652,9 +7648,6 @@ msgstr "絵文字"
 
 msgid "What have they been focused on lately?"
 msgstr "最近は何に注目していますか？"
-
-msgid "Token ${symbol} could not be found."
-msgstr "トークン ${symbol} が見つかりませんでした。"
 
 msgid "Polymarket"
 msgstr "Polymarket"
@@ -7667,6 +7660,9 @@ msgstr "アカウント接続"
 
 msgid "Updating memory"
 msgstr "メモリを更新中"
+
+msgid "Failed to load top traders"
+msgstr "トップトレーダーを読み込めませんでした"
 
 msgid "Delete all chats"
 msgstr "すべてのチャットを削除"
@@ -7739,17 +7735,11 @@ msgstr "不正なリクエストです。リクエストを確認してくださ
 msgid "Detailed"
 msgstr "詳細"
 
-msgid "Sorry, there is no wallet address available for tipping."
-msgstr "申し訳ありません。チップ用のウォレットアドレスがありません。"
-
 msgid "Cancel order"
 msgstr "注文をキャンセル"
 
 msgid "Follow me"
 msgstr "フォローしてください"
-
-msgid "No matching users"
-msgstr "一致するユーザーがありません"
 
 msgid "✨ Turn on browser notifications to never miss a trade update."
 msgstr "✨ 取引の更新を見逃さないよう、ブラウザ通知をオンにしてください。"
@@ -7857,6 +7847,9 @@ msgstr "未送信の投稿"
 
 msgid "Disconnected from your Firefly account"
 msgstr "Firefly アカウントから切断されました"
+
+msgid "Trader not found"
+msgstr "トレーダーが見つかりません"
 
 msgid "No blackmail activities involved."
 msgstr "脅迫行為は関与していません。"
@@ -8113,9 +8106,6 @@ msgstr "プロフィール"
 msgid "Failed to create red packet"
 msgstr "お年玉の作成に失敗しました"
 
-msgid "Failed to load AI usage."
-msgstr "AI 使用量を読み込めませんでした。"
-
 msgid "Check out my LuckyDrop 🧧💰✨ on Firefly mobile app or desktop!"
 msgstr "Firefly モバイルアプリまたはデスクトップで私のラッキードロップ 🧧💰✨ をチェック！"
 
@@ -8131,9 +8121,6 @@ msgstr "コードを入力してください"
 
 msgid "End Date"
 msgstr "終了日"
-
-msgid "The page could not be found."
-msgstr "ページが見つかりませんでした。"
 
 msgid "Continue only if you just chose Telegram on Firefly to sign in. If someone sent you this link, cancel."
 msgstr "Firefly で Telegram ログインを選択した直後の場合のみ続行してください。このリンクが誰かから送られてきたものであれば、キャンセルしてください。"
@@ -8167,6 +8154,9 @@ msgstr "返信先"
 
 msgid "Switch outcome"
 msgstr "結果を切り替える"
+
+msgid "Nothing to select"
+msgstr "選択できる項目はありません"
 
 msgid "Hide"
 msgstr "非表示"
@@ -8418,6 +8408,9 @@ msgstr "管理"
 msgid "Claim Now"
 msgstr "今すぐ受け取る"
 
+msgid "Failed to load AI usage"
+msgstr "AI 使用量を読み込めませんでした"
+
 msgid "No Draw"
 msgstr "引き分けなし"
 
@@ -8427,6 +8420,9 @@ msgstr "受取人は最大 {0} 人"
 
 msgid "General"
 msgstr "一般"
+
+msgid "Channel {id} not found"
+msgstr "チャンネル {id} が見つかりません"
 
 msgid "Mark Price"
 msgstr "マーク価格"
@@ -8451,6 +8447,9 @@ msgstr "7日"
 
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "ホワイトリスト機能は含まれていません。ホワイトリストがある場合、一部のアドレスは正常に取引できない可能性があります（ハニーポットリスク）。"
+
+msgid "Failed to load redemption history"
+msgstr "引き換え履歴を読み込めませんでした"
 
 msgid "No traders on the leaderboard yet"
 msgstr "ランキングにはまだトレーダーがいません"
@@ -8526,6 +8525,9 @@ msgstr "切断に失敗しました。"
 
 msgid "<0/> and <1/> liked your <2>transaction</2>"
 msgstr "<0/> と <1/> があなたの<2>取引</2>にいいねしました"
+
+msgid "No order book data"
+msgstr "オーダーブックのデータはありません"
 
 msgid "Loading markets"
 msgstr "マーケットを読み込み中"
@@ -8663,8 +8665,8 @@ msgstr "チャンネルを検索"
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "この操作は元に戻せず、下書きが失われます。"
 
-msgid "No Hyperliquid trader found."
-msgstr "Hyperliquid トレーダーが見つかりません。"
+msgid "No positions"
+msgstr "ポジションはありません"
 
 msgid "Margin added."
 msgstr "証拠金を追加しました。"
@@ -8707,9 +8709,6 @@ msgstr "ワールドカップ"
 
 msgid "Text"
 msgstr "テキスト"
-
-msgid "Add your first skill"
-msgstr "最初のスキルを追加"
 
 msgid "Reauthorize connected account"
 msgstr "接続済みアカウントを再認証"
@@ -8805,9 +8804,6 @@ msgstr "このウォレットは別の Firefly アカウントに既にリンク
 msgid "You are not eligible to claim this red packet"
 msgstr "このレッドパケットを受け取る資格がありません"
 
-msgid "Article could not be found"
-msgstr "記事が見つかりませんでした"
-
 msgid "Contract address."
 msgstr "コントラクトアドレス。"
 
@@ -8816,9 +8812,6 @@ msgstr "[引用]"
 
 msgid "Making {count} trade lookups"
 msgstr "取引照会を {count} 件実行中"
-
-msgid "Account data is unavailable."
-msgstr "アカウントデータを利用できません。"
 
 msgid "<0>{userName}</0> copied your <1>transaction</1>"
 msgstr "<0>{userName}</0> があなたの<1>取引</1>をコピーしました"
@@ -8831,9 +8824,6 @@ msgstr "推論とツール呼び出しを1行でスクロール表示し、「�
 
 msgid "Type filter"
 msgstr "タイプフィルター"
-
-msgid "No price data."
-msgstr "価格データがありません。"
 
 msgid "Fri"
 msgstr "金"
@@ -8926,9 +8916,6 @@ msgstr "<0>Farcaster OG バッジ</0> - Lens で Farcaster アカウントを認
 msgid "BTC Block Reward"
 msgstr "BTC ブロック報酬"
 
-msgid "Couldn’t load this wallet"
-msgstr "このウォレットを読み込めませんでした"
-
 msgid "Fear and Greed Index"
 msgstr "恐怖と貪欲指数"
 
@@ -8980,9 +8967,6 @@ msgstr "{value} 相当の {from} を {to} に"
 
 msgid "This Lens account has expired, please log in again."
 msgstr "この Lens アカウントは期限切れです。再度ログインしてください。"
-
-msgid "Event could not be found."
-msgstr "イベントが見つかりませんでした。"
 
 msgid "Non-honeypot related address."
 msgstr "ハニーポット関連ではないアドレス。"
@@ -9065,9 +9049,6 @@ msgstr "マーケットビュー"
 
 msgid "Enter your username and password to sign in instantly"
 msgstr "ユーザー名とパスワードを入力してすぐにサインイン"
-
-msgid "No connected wallet."
-msgstr "接続されたウォレットがありません。"
 
 msgid "Failed to create schedule post."
 msgstr "予約投稿の作成に失敗しました。"
@@ -9183,9 +9164,6 @@ msgstr[0] "# 件の投稿"
 msgid "Running {count} commands"
 msgstr "{count} 件のコマンドを実行中"
 
-msgid "No files match “{trimmedQuery}”."
-msgstr "“{trimmedQuery}” に一致するファイルはありません。"
-
 msgid "New Take"
 msgstr "新しいテイク"
 
@@ -9248,6 +9226,9 @@ msgstr "ユーロ (EUR)"
 msgid "Order Filled: {side} {amount} {coin}"
 msgstr "注文約定：{side} {amount} {coin}"
 
+msgid "Group {id} not found"
+msgstr "グループ {id} が見つかりません"
+
 msgid "Showing all"
 msgstr "すべて表示中"
 
@@ -9292,6 +9273,9 @@ msgstr "取引"
 msgid "OK"
 msgstr "OK"
 
+msgid "No files match “{trimmedQuery}”"
+msgstr "「{trimmedQuery}」に一致するファイルはありません"
+
 msgid "Final price"
 msgstr "最終価格"
 
@@ -9307,9 +9291,6 @@ msgstr "グループ"
 
 msgid "Would you like to restore it?"
 msgstr "復元しますか？"
-
-msgid "Top traders are unavailable right now."
-msgstr "トップトレーダーを現在取得できません。"
 
 msgid "Smart"
 msgstr "スマート"
@@ -9331,6 +9312,9 @@ msgstr "残り"
 
 msgid "Cancel recast successfully"
 msgstr "リキャストを正常にキャンセルしました"
+
+msgid "No chart data"
+msgstr "チャートデータはありません"
 
 msgid "Chat preferences are saved on this device."
 msgstr "チャットの設定はこのデバイスに保存されます。"

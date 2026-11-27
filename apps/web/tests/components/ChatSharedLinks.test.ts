@@ -91,7 +91,7 @@ describe('ChatSharedLinks', () => {
         listChatShares.mockResolvedValue({ shares: [] });
         renderLinks();
 
-        expect(await screen.findByText('No shared chats.')).toBeTruthy();
+        expect(await screen.findByText('No shared chats')).toBeTruthy();
     });
 
     test('retries after a failed load', async () => {
@@ -99,6 +99,6 @@ describe('ChatSharedLinks', () => {
         renderLinks();
 
         fireEvent.click(await screen.findByRole('button', { name: 'Retry' }));
-        expect(await screen.findByText('No shared chats.')).toBeTruthy();
+        expect(await screen.findByText('No shared chats')).toBeTruthy();
     });
 });

@@ -67,7 +67,7 @@ export const SuggestProfileList = memo<SuggestProfileListProps>(function Suggest
                     ))}
                 </div>
             ) : (
-                <NoResultsFallback size="sm" message={<Trans>No matching users</Trans>} />
+                <NoResultsFallback size="sm" message={<Trans>No users found</Trans>} />
             )}
             {profiles.length ? (
                 <div className="px-3 pb-4 pt-2">

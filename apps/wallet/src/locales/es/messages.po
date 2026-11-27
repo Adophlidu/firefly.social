@@ -77,6 +77,9 @@ msgstr "El valor mínimo de la orden es de {minimumOrderValue} USDC."
 msgid "Type"
 msgstr "Tipo"
 
+msgid "No positions yet"
+msgstr "Aún no hay posiciones"
+
 msgid "History"
 msgstr "Historial"
 
@@ -223,6 +226,9 @@ msgstr "MÁX"
 msgid "Solana"
 msgstr "Solana"
 
+msgid "No wallet found"
+msgstr "No se encontró la billetera"
+
 msgid "Failed to claim winnings"
 msgstr "Error al reclamar las ganancias"
 
@@ -316,6 +322,9 @@ msgstr "Dirección de destino"
 
 msgid "A 6-digit verification code has been sent to your email. Please enter the code to complete verification."
 msgstr "Se ha enviado un código de verificación de 6 dígitos a su correo. Ingrese el código para completar la verificación."
+
+msgid "Failed to load the deposit address"
+msgstr "No se pudo cargar la dirección de depósito"
 
 msgid "Approved"
 msgstr "Aprobado"
@@ -581,9 +590,6 @@ msgstr "Cambiando a Cuenta unificada…"
 msgid "Recent"
 msgstr "Recientes"
 
-msgid "Oops! We couldn't find any tokens matching your search."
-msgstr "¡Vaya! No encontramos ningún token que coincida con su búsqueda."
-
 msgid "Cross"
 msgstr "Cruzado"
 
@@ -641,9 +647,6 @@ msgstr "Cierre a mercado"
 msgid "Transaction failed: minimum return amount not reached. Try increasing slippage."
 msgstr "Transacción fallida: no se alcanzó el monto mínimo de retorno. Intente aumentar el deslizamiento."
 
-msgid "There is no data available for display."
-msgstr "No hay datos disponibles para mostrar."
-
 msgid "Transaction was rejected."
 msgstr "La transacción fue rechazada."
 
@@ -692,9 +695,6 @@ msgstr "Historial de perpetuos"
 msgid "Pay Wallet"
 msgstr "Billetera de pago"
 
-msgid "Unable to load tokenized stocks"
-msgstr "No se pudieron cargar las acciones tokenizadas"
-
 msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
 msgstr "Firefly cobra una comisión de servicio del {feeRate} en cada orden de Perpetuos. Apruébala una vez para empezar a operar."
 
@@ -730,9 +730,6 @@ msgstr "Filtrar transacciones inferiores a $0.1"
 
 msgid "From"
 msgstr "Desde"
-
-msgid "No positions found"
-msgstr "No se encontraron posiciones"
 
 msgid "Order placed"
 msgstr "Orden colocada"
@@ -996,6 +993,9 @@ msgstr "Selecciona la cuenta de retiro"
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "Se requiere un código PIN para realizar esta acción. Actívalo en tu configuración de seguridad."
 
+msgid "No tokens"
+msgstr "Sin tokens"
+
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 #. placeholder {0}: formatTokenUSD(availableAmount, { minDisplay: 0.01 })
 msgid "Available {0}"
@@ -1015,9 +1015,6 @@ msgstr "Acción enviada."
 
 msgid "Enter no more than 2 decimal places"
 msgstr "Introduce como máximo 2 decimales"
-
-msgid "No tokens available"
-msgstr "No hay tokens disponibles"
 
 msgid "Failed to enable Auto Redeem"
 msgstr "No se pudo activar el canje automático"
@@ -1233,9 +1230,6 @@ msgstr "La posición ya no está disponible."
 msgid "Price above {0}"
 msgstr "Precio superior a {0}"
 
-msgid "The address could not be found."
-msgstr "No se pudo encontrar la dirección."
-
 msgid "Deposit address"
 msgstr "Dirección de depósito"
 
@@ -1373,6 +1367,9 @@ msgstr "¿Cancelar orden?"
 
 msgid "Margin mode cannot be changed while a position is open."
 msgstr "El modo de margen no se puede cambiar mientras haya una posición abierta."
+
+msgid "Nothing here"
+msgstr "Nada por aquí"
 
 msgid "Failed to calculate expiration time. Please retry."
 msgstr "No se pudo calcular la hora de vencimiento. Inténtalo de nuevo."
@@ -1595,6 +1592,9 @@ msgstr "Tus fondos están seguros en tu cuenta de Tokens de Firefly."
 msgid "Execution fee"
 msgstr "Tarifa de ejecución"
 
+msgid "Failed to load tokenized stocks"
+msgstr "No se pudieron cargar las acciones tokenizadas"
+
 msgid "Auto"
 msgstr "Automático"
 
@@ -1722,9 +1722,6 @@ msgstr "Impacto en el precio"
 msgid "No history yet"
 msgstr "Aún no hay historial"
 
-msgid "Couldn't load the deposit address."
-msgstr "No se pudo cargar la dirección de depósito."
-
 msgid "Market Closed"
 msgstr "Mercado cerrado"
 
@@ -1742,6 +1739,9 @@ msgstr "Error al retirar."
 
 msgid "Powered by Hyperliquid"
 msgstr "Powered by Hyperliquid"
+
+msgid "Address not found"
+msgstr "Dirección no encontrada"
 
 msgid "Est. fee"
 msgstr "Comisión est."
@@ -1791,9 +1791,6 @@ msgstr "Take Profit"
 
 msgid "Review transaction"
 msgstr "Revisar transacción"
-
-msgid "No wallet address found for this user."
-msgstr "No se encontró dirección de billetera para este usuario."
 
 msgid "Transaction failed"
 msgstr "Transacción fallida"
@@ -2003,6 +2000,9 @@ msgstr "Margen actual"
 
 msgid "Trading Activities"
 msgstr "Actividades de trading"
+
+msgid "No positions"
+msgstr "No hay posiciones"
 
 msgid "Lost"
 msgstr "Perdido"

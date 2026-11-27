@@ -418,10 +418,10 @@ test('the filtered Takes tab keeps loading past its auto-fetch budget from Load 
 
     const loadMore = page.getByRole('button', { name: 'Load more' });
     await expect(loadMore).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByText('Be the first to share your take!')).toBeHidden();
+    await expect(page.getByText('No Takes yet')).toBeHidden();
     await loadMore.click();
     await expect(cell(page, 'Take by a holder.')).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByText('Be the first to share your take!')).toBeHidden();
+    await expect(page.getByText('No Takes yet')).toBeHidden();
 });
 
 test('a reply carrying LTP-1 tags does not list its parent Take twice', async ({ page }) => {

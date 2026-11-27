@@ -224,7 +224,7 @@ export const NewMessageModal = memo(function NewMessageModal({
                     <LoadErrorFallback
                         size="md"
                         className="px-6"
-                        message={<Trans>People could not be loaded</Trans>}
+                        message={<Trans>Failed to load people</Trans>}
                         description={<Trans>Check your connection and try again.</Trans>}
                         onRetry={() => void profileSearch.refetch()}
                     />

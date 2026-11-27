@@ -118,7 +118,7 @@ export const ArticleClientCard = memo(function ArticleClientCard({
         return (
             <CardSurface {...rest} className={shellClass}>
                 <ClientCardError
-                    message={<Trans>Couldn’t load this article</Trans>}
+                    message={<Trans>Failed to load this article</Trans>}
                     onRetry={shouldFetch ? () => setReloadKey((key) => key + 1) : undefined}
                 />
             </CardSurface>

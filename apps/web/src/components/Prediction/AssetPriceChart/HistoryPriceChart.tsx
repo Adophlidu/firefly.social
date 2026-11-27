@@ -260,7 +260,7 @@ export const HistoryPriceChart = memo<HistoryPriceChartProps>(function HistoryPr
     if (!data?.length)
         return (
             <div className="flex w-full items-center justify-center" style={{ height: CRYPTO_PRICE_CHART_HEIGHT }}>
-                <NoResultsFallback size="sm" fill message={<Trans>No price data.</Trans>} />
+                <NoResultsFallback size="sm" fill message={<Trans>No price data</Trans>} />
             </div>
         );
 

@@ -17,13 +17,13 @@ export function ErrorHandler({ error, reset, className }: ErrorHandlerProps) {
     return (
         <LoadErrorFallback
             className={className}
-            message={
+            description={
                 error instanceof FetchError ? (
                     getErrorMessageFromFetchError(error)
                 ) : error instanceof AuthenticationError ? (
-                    <Trans>Unauthorized. Please check your login.</Trans>
+                    <Trans>Sign in and try again.</Trans>
                 ) : (
-                    <Trans>Something went wrong. Please try again.</Trans>
+                    <Trans>Please try again.</Trans>
                 )
             }
             onRetry={reset}

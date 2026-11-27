@@ -170,10 +170,7 @@ export function SearchContentPanel<T, F = void>({
                         ))
                     ) : null
                 ) : (
-                    <NoResultsFallback
-                        message={<Trans>There is no data available to select.</Trans>}
-                        {...fallbackProps}
-                    />
+                    <NoResultsFallback message={<Trans>Nothing to select</Trans>} {...fallbackProps} />
                 )}
                 {children}
             </div>

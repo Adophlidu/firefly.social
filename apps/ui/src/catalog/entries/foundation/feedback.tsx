@@ -245,10 +245,10 @@ import { Link } from '#/components/Link.js';
                     examples: [
                         {
                             label: 'Default',
-                            render: <NoResultsFallback message="There is no data available for display." />,
+                            render: <NoResultsFallback message="Nothing here" />,
                             usage: `import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 
-<NoResultsFallback message="There is no data available for display." />`,
+<NoResultsFallback message="Nothing here" />`,
                         },
                         {
                             label: 'Medium',
@@ -259,16 +259,16 @@ import { Link } from '#/components/Link.js';
                         {
                             label: 'Icon',
                             description: 'icon puts a glyph in a round badge instead of the illustration.',
-                            render: <NoResultsFallback size="md" icon={<ArchiveIcon />} message="No archived chats." />,
+                            render: <NoResultsFallback size="md" icon={<ArchiveIcon />} message="No archived chats" />,
                             usage: `import { ArchiveIcon } from '@dimensiondev/icons/ArchiveIcon';
 
-<NoResultsFallback size="md" icon={<ArchiveIcon />} message="No archived chats." />`,
+<NoResultsFallback size="md" icon={<ArchiveIcon />} message="No archived chats" />`,
                         },
                         {
                             label: 'Text only',
                             description: 'size="sm" has no illustration by default, for small cards and inline panels.',
-                            render: <NoResultsFallback size="sm" message="No closed positions found in this wallet" />,
-                            usage: `<NoResultsFallback size="sm" message="No closed positions found in this wallet" />`,
+                            render: <NoResultsFallback size="sm" message="No closed positions" />,
+                            usage: `<NoResultsFallback size="sm" message="No closed positions" />`,
                         },
                         {
                             label: 'With description and action',
@@ -311,13 +311,13 @@ import { Link } from '#/components/Link.js';
                             render: (
                                 <LoadErrorFallbackDemo
                                     size="md"
-                                    message="Failed to load memories."
+                                    message="Failed to load memories"
                                     description="Check your connection and try again."
                                 />
                             ),
                             usage: `<LoadErrorFallback
   size="md"
-  message={<Trans>Failed to load memories.</Trans>}
+  message={<Trans>Failed to load memories</Trans>}
   description={<Trans>Check your connection and try again.</Trans>}
   onRetry={() => void memories.refetch()}
 />`,

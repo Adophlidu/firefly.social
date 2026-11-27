@@ -63,7 +63,7 @@ const FireflyWalletPanel = memo<Props>(function FireflyWalletPanel({ onOpenWalle
                 ) : null}
             </button>
             {!privyAccounts?.length ? (
-                <NoResultsFallback size="sm" message={<Trans>No connected wallet.</Trans>} />
+                <NoResultsFallback size="sm" message={<Trans>No connected wallets</Trans>} />
             ) : (
                 privyAccounts.map((appkitAccount) => {
                     return (
@@ -177,7 +177,7 @@ export const ConnectedWallets = memo(function ConnectedWallets({ onOpenWallets }
                     {loading || isLoading ? <LoadingIcon size="md" /> : <AddIcon width={20} height={20} />}
                 </ClickableButton>
                 {!allAccountsWithEns.length ? (
-                    <NoResultsFallback size="sm" message={<Trans>No connected wallet.</Trans>} />
+                    <NoResultsFallback size="sm" message={<Trans>No connected wallets</Trans>} />
                 ) : (
                     allAccountsWithEns.map((walletAccount) => {
                         return (

@@ -132,6 +132,9 @@ msgstr "멤버 {0}명"
 msgid "30-day average"
 msgstr "30일 평균"
 
+msgid "Failed to load this wallet"
+msgstr "이 지갑을 불러오지 못했습니다"
+
 msgid "Could not remove the bookmark."
 msgstr "북마크를 해제하지 못했습니다."
 
@@ -149,9 +152,6 @@ msgstr "오래됨"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입니다. 무엇을 승인하는지 알 수 없으며, 트랜잭션이거나 허용량일 수 있습니다. 출처를 정확히 아는 경우에만 서명하세요."
-
-msgid "Couldn’t load this trader"
-msgstr "이 트레이더를 불러올 수 없습니다"
 
 msgid "Save Skill"
 msgstr "스킬 저장"
@@ -176,6 +176,9 @@ msgstr "오늘의 주요 Web3 및 암호화폐 뉴스는 무엇이며, 왜 중�
 
 msgid "Open"
 msgstr "열기"
+
+msgid "No bookmarks yet"
+msgstr "아직 북마크가 없어요"
 
 msgid "Previous month"
 msgstr "이전 달"
@@ -294,9 +297,6 @@ msgstr "트윗 가져오기"
 
 msgid "Next date"
 msgstr "다음 날짜"
-
-msgid "Couldn’t load this market"
-msgstr "이 마켓을 불러올 수 없습니다"
 
 msgid "{formatted} raw units"
 msgstr "{formatted} (최소 단위)"
@@ -572,6 +572,9 @@ msgstr "프로필 가져오기"
 msgid "Read Vitalik's latest writing"
 msgstr "Vitalik의 최신 글 읽기"
 
+msgid "Failed to load GIFs"
+msgstr "GIF를 불러오지 못했습니다"
+
 msgid "Host"
 msgstr "호스트"
 
@@ -702,8 +705,8 @@ msgstr "분쟁 중"
 msgid "Empty list"
 msgstr "목록이 비어 있음"
 
-msgid "Couldn’t load this token"
-msgstr "이 토큰을 불러올 수 없습니다"
+msgid "Failed to load this market"
+msgstr "이 마켓을 불러오지 못했습니다"
 
 msgid "Editing 1 file"
 msgstr "파일 1개 편집 중"
@@ -739,6 +742,9 @@ msgstr "DeFiUnited 서포터"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "No shared files yet"
+msgstr "아직 공유된 파일이 없어요"
+
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
 
@@ -750,9 +756,6 @@ msgstr "소셜 네트워크 {networks}개 조회 중"
 
 msgid "Largest stablecoins"
 msgstr "최대 스테이블코인"
-
-msgid "No files match these filters."
-msgstr "이 필터와 일치하는 파일이 없습니다."
 
 msgid "Bio should not exceed {extra} characters"
 msgstr "소개는 {extra}자를 초과할 수 없습니다"
@@ -768,6 +771,9 @@ msgstr "ETH 스테이킹 수량"
 
 msgid "Recommended ways to earn on USDC on Arbitrum."
 msgstr "Arbitrum에서 USDC로 수익을 내는 추천 방법."
+
+msgid "Failed to load this token"
+msgstr "이 토큰을 불러오지 못했습니다"
 
 msgid "Processing…"
 msgstr "처리 중…"
@@ -799,9 +805,6 @@ msgstr "종료됨"
 msgid "Sun"
 msgstr "일"
 
-msgid "There is no data available for display."
-msgstr "표시할 데이터가 없습니다."
-
 msgid "Feed"
 msgstr "피드"
 
@@ -817,6 +820,9 @@ msgstr "취소"
 msgid "Net assets"
 msgstr "순자산"
 
+msgid "No Telegram chats yet"
+msgstr "아직 Telegram 채팅이 없어요"
+
 msgid "User Name should not be blank"
 msgstr "사용자 이름은 비워 둘 수 없습니다"
 
@@ -828,6 +834,9 @@ msgstr "Bash"
 
 msgid "Traded"
 msgstr "거래 횟수"
+
+msgid "No files match these filters"
+msgstr "이 필터와 일치하는 파일이 없어요"
 
 msgid "Live site"
 msgstr "라이브 사이트"
@@ -869,6 +878,9 @@ msgstr "계속하려면 로그인하세요."
 msgid "# identity"
 msgid_plural "# identities"
 msgstr[0] "신원 #개"
+
+msgid "Failed to load history"
+msgstr "기록을 불러오지 못했습니다"
 
 msgid "Today"
 msgstr "오늘"
@@ -914,9 +926,6 @@ msgstr "이 트랜잭션에서 무슨 일이 있었나요? 0x0ec3f2488a93839524a
 
 msgid "Send Solana Transaction"
 msgstr "Solana 트랜잭션 전송"
-
-msgid "There is no data available to display"
-msgstr "표시할 데이터가 없습니다"
 
 msgid "Article"
 msgstr "아티클"
@@ -996,9 +1005,6 @@ msgstr "소스 1개 탐색 중"
 msgid "Market Data"
 msgstr "시장 데이터"
 
-msgid "Conversation not found."
-msgstr "대화를 찾을 수 없습니다."
-
 msgid "You're out of AI credits. Redeem a code to keep chatting."
 msgstr "AI 크레딧이 부족합니다. 코드를 사용해 대화를 계속하세요."
 
@@ -1025,9 +1031,6 @@ msgstr "대화를 지울까요?"
 
 msgid "Earn yield on USDC"
 msgstr "USDC로 수익 얻기"
-
-msgid "Failed to load history."
-msgstr "기록을 불러오지 못했습니다."
 
 msgid "Bitcoin network"
 msgstr "비트코인 네트워크"
@@ -1111,9 +1114,6 @@ msgstr "포트 {port} · {path}"
 
 msgid "Wrap"
 msgstr "줄 바꿈"
-
-msgid "Could not load your files."
-msgstr "파일을 불러오지 못했습니다."
 
 msgid "Image"
 msgstr "이미지"
@@ -1225,9 +1225,6 @@ msgstr "{0}에서 이 트랜잭션에 서명할까요? 지금은 브로드캐스
 msgid "Connect"
 msgstr "연결"
 
-msgid "Couldn’t load this article"
-msgstr "이 글을 불러올 수 없습니다"
-
 msgid "Uniswap's funding"
 msgstr "Uniswap의 투자 유치"
 
@@ -1236,6 +1233,9 @@ msgstr "30일 평균 APY가 가장 높고 안정적인 ETH 스테이킹 풀."
 
 msgid "Select model"
 msgstr "모델 선택"
+
+msgid "Failed to load price data"
+msgstr "가격 데이터를 불러오지 못했습니다"
 
 msgid "Media post"
 msgstr "미디어 게시물"
@@ -1409,9 +1409,6 @@ msgstr "RootData 프로젝트"
 msgid "Contract"
 msgstr "컨트랙트"
 
-msgid "GIFs could not be loaded"
-msgstr "GIF를 불러올 수 없습니다"
-
 msgid "Explored 1 source"
 msgstr "소스 1개를 탐색함"
 
@@ -1501,14 +1498,8 @@ msgstr "전체"
 msgid "Sports prediction markets"
 msgstr "스포츠 예측 마켓"
 
-msgid "Couldn’t load this transaction"
-msgstr "이 트랜잭션을 불러올 수 없습니다"
-
 msgid "Ask Firefly AI"
 msgstr "Firefly AI에게 묻기"
-
-msgid "Couldn’t load price data for this token"
-msgstr "이 토큰의 가격 데이터를 불러오지 못했습니다"
 
 #. placeholder {0}: nFormatter(data.followerCount)
 msgid "{0} followers"
@@ -1562,6 +1553,9 @@ msgstr "포트폴리오"
 msgid "Opening 1 site preview"
 msgstr "사이트 미리보기 1개 여는 중"
 
+msgid "Failed to load this article"
+msgstr "이 글을 불러오지 못했습니다"
+
 msgid "Give me a brief of today's crypto market: how BTC and ETH are moving, and the biggest gainers and losers of the last 24 hours."
 msgstr "오늘의 암호화폐 시장을 브리핑해 주세요: BTC와 ETH의 움직임, 그리고 지난 24시간 동안 가장 많이 오르고 내린 코인."
 
@@ -1607,6 +1601,9 @@ msgstr "기억 목록"
 msgid "About this chart"
 msgstr "이 차트 정보"
 
+msgid "No chats yet"
+msgstr "아직 채팅이 없어요"
+
 msgid "Unlimited"
 msgstr "무제한"
 
@@ -1630,6 +1627,12 @@ msgstr "Solana에 있는 스테이블코인과 각각의 규모."
 
 msgid "Only people you follow"
 msgstr "팔로우한 사람만"
+
+msgid "Failed to load this transaction"
+msgstr "이 거래를 불러오지 못했습니다"
+
+msgid "Nothing here"
+msgstr "아무것도 없어요"
 
 msgid "Others"
 msgstr "기타"
@@ -1771,6 +1774,9 @@ msgstr "토큰 검색"
 msgid "Aave V3 vs Compound"
 msgstr "Aave V3 vs Compound"
 
+msgid "Failed to load files"
+msgstr "파일을 불러오지 못했습니다"
+
 msgid "EVM RPC"
 msgstr "EVM RPC"
 
@@ -1876,6 +1882,10 @@ msgstr "파일 읽기"
 msgid "Unwrap"
 msgstr "줄 바꿈 해제"
 
+#. placeholder {0}: query.trim()
+msgid "No files match “{0}”"
+msgstr "“{0}”와(과) 일치하는 파일이 없어요"
+
 msgid "Get today's crypto market brief"
 msgstr "오늘의 암호화폐 시장 브리핑"
 
@@ -1887,6 +1897,9 @@ msgstr "마켓 {count}개 확인 중"
 
 msgid "Preview"
 msgstr "미리보기"
+
+msgid "Failed to load this trader"
+msgstr "이 트레이더를 불러오지 못했습니다"
 
 msgid "File is too large. The limit is 25 MB."
 msgstr "파일이 너무 큽니다. 최대 25MB까지 가능합니다."
@@ -2063,9 +2076,6 @@ msgstr "스킬 불러오기"
 msgid "See what's happening in Web3 and join the conversation"
 msgstr "Web3에서 무슨 일이 일어나고 있는지 확인하고 대화에 참여하세요"
 
-msgid "Nothing shared with you yet"
-msgstr "아직 공유된 파일이 없습니다"
-
 msgid "Walk me through this transaction step by step, with the call trace and fees: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 msgstr "이 트랜잭션을 호출 과정과 수수료까지 단계별로 설명해 주세요: 0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d"
 
@@ -2202,9 +2212,6 @@ msgstr "다시 표시하지 않기"
 msgid "Fear and Greed"
 msgstr "공포와 탐욕 지수"
 
-msgid "Failed to load AI usage."
-msgstr "AI 사용량을 불러오지 못했습니다."
-
 msgid "Rank perpetual futures DEXs by open interest (OI)."
 msgstr "무기한 선물 DEX를 미결제약정(OI) 기준으로 순위를 매겨주세요."
 
@@ -2270,6 +2277,9 @@ msgstr "자금 흐름"
 
 msgid "Get Feed"
 msgstr "피드 가져오기"
+
+msgid "Failed to load AI usage"
+msgstr "AI 사용량을 불러오지 못했습니다"
 
 msgid "Biggest hacks this year"
 msgstr "올해 최대 해킹 사건"
@@ -2362,6 +2372,9 @@ msgstr "파일 {files}개 편집 중"
 msgid "Uploading {0}"
 msgstr "{0} 업로드 중"
 
+msgid "Conversation not found"
+msgstr "대화를 찾을 수 없습니다"
+
 msgid "Decode the Ronin bridge hack"
 msgstr "Ronin 브리지 해킹 해석"
 
@@ -2400,9 +2413,6 @@ msgstr "스킬 읽기"
 
 msgid "BTC Block Reward"
 msgstr "BTC 블록 보상"
-
-msgid "Couldn’t load this wallet"
-msgstr "이 지갑을 불러올 수 없습니다"
 
 msgid "Fear and Greed Index"
 msgstr "공포와 탐욕 지수"
@@ -2499,10 +2509,6 @@ msgstr "결과 보기"
 #. placeholder {0}: nFormatter(stats.replies)
 msgid "{0} replies"
 msgstr "답글 {0}"
-
-#. placeholder {0}: query.trim()
-msgid "No files match “{0}”."
-msgstr "“{0}”과(와) 일치하는 파일이 없습니다."
 
 msgid "Smart"
 msgstr "스마트"

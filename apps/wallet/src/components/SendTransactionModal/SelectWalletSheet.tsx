@@ -100,7 +100,7 @@ export const SelectWalletSheet = memo(function SelectWalletSheet({
                 {isLoading ? (
                     <Loading minHeight={230} />
                 ) : !rows?.length ? (
-                    <NoResultsFallback size="md" message={<Trans>No wallet address found for this user.</Trans>} />
+                    <NoResultsFallback size="md" message={<Trans>No wallet found</Trans>} />
                 ) : (
                     <div className="space-y-2">
                         {rows.map((row) => (
