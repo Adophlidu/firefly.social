@@ -6,6 +6,7 @@ import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { useQuery } from '@tanstack/react-query';
 
 import { AdvertisementItem } from '#/components/Advertisement/AdvertisementItem.js';
+import { FALLBACK_ADVERTISEMENT } from '#/components/Advertisement/fallbackAdvertisement.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
@@ -20,21 +21,26 @@ const AdvertisementSwiper = dynamic(
 );
 
 export function HomeAdvertisement() {
-    const { data: ads, isLoading } = useQuery({
+    const {
+        data: ads,
+        isLoading,
+        isError,
+    } = useQuery({
         queryKey: ['home-advertisements'],
         queryFn: ({ signal }) => fetchJson<Advertisement[]>('/api/advertisements', { signal }),
         staleTime: STALE_TIMES.HOUR_1,
     });
     const origin = parseUrl(envs.external.NEXT_PUBLIC_SITE_URL)?.origin ?? '';
+    const items = isError ? [FALLBACK_ADVERTISEMENT] : ads;
 
     if (isLoading) return <AdvertisementSkeleton />;
-    if (!ads?.length) return null;
-    if (ads.length === 1)
+    if (!items?.length) return null;
+    if (items.length === 1)
         return (
             <div className="ff-advertisement">
-                <AdvertisementItem ad={ads[0]} origin={origin} />
+                <AdvertisementItem ad={items[0]} origin={origin} />
             </div>
         );
 
-    return <AdvertisementSwiper items={ads} origin={origin} />;
+    return <AdvertisementSwiper items={items} origin={origin} />;
 }
