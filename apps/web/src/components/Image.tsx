@@ -11,7 +11,7 @@ import type { LiteralOrString } from '#/types/utility.js';
 
 const resolveFallbackImageUrl = (fallback: LiteralOrString<'avatar' | 'square' | 'rectangle'>, isDarkMode: boolean) => {
     if (fallback === 'avatar') {
-        return isDarkMode ? '/image/firefly-dark-avatar.png' : '/image/firefly-light-avatar.png';
+        return isDarkMode ? '/image/firefly-dark-avatar.svg' : '/image/firefly-light-avatar.svg';
     }
     if (fallback === 'square') {
         return isDarkMode ? '/image/img-fallback-dark.png' : '/image/img-fallback-light.png';

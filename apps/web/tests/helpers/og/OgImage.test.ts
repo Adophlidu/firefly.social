@@ -34,6 +34,6 @@ describe('OgImage', () => {
 
 describe('OG_FALLBACK_AVATAR', () => {
     test('points at the fallback avatar image', () => {
-        expect(OG_FALLBACK_AVATAR).toContain('/image/firefly-light-avatar.png');
+        expect(OG_FALLBACK_AVATAR).toContain('/image/firefly-light-avatar.svg');
     });
 });

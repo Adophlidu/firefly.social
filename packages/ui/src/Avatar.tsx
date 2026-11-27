@@ -13,8 +13,8 @@ import { type ImgHTMLAttributes, memo, useMemo } from 'react';
 // that partially mock @dimensiondev/enums and transitively load this component.
 const PREFERS_DARK_QUERY = '(prefers-color-scheme: dark)';
 
-const DARK_FALLBACK_AVATAR = '/image/firefly-dark-avatar.png';
-const LIGHT_FALLBACK_AVATAR = '/image/firefly-light-avatar.png';
+const DARK_FALLBACK_AVATAR = '/image/firefly-dark-avatar.svg';
+const LIGHT_FALLBACK_AVATAR = '/image/firefly-light-avatar.svg';
 
 function resolveImgurUrl(url: string) {
     const u = parseUrl(url);

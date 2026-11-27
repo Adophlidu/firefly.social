@@ -12,7 +12,7 @@ import { fetchImageAsBase64FromUrls } from '#/helpers/fetchAvatarAsBase64.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
-const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.png');
+const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.svg');
 const OG_BACKGROUND = getPublicUrl('/image/profile-og-background.png');
 const OG_AVATAR_SIZE = 284;
 const BASE_FONT_FAMILY = ['Bedstead'];

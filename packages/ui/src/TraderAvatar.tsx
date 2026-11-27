@@ -8,7 +8,7 @@ import { memo, type SVGAttributes, useState } from 'react';
 export const TraderAvatar = memo(function TraderAvatar(props: SVGAttributes<SVGImageElement>) {
     const [failed, setFailed] = useState(false);
     const isDarkMode = useMediaQuery(PREFERS_DARK_QUERY);
-    const fallbackUrl = isDarkMode ? '/image/firefly-dark-avatar.png' : '/image/firefly-light-avatar.png';
+    const fallbackUrl = isDarkMode ? '/image/firefly-dark-avatar.svg' : '/image/firefly-light-avatar.svg';
     const avatar = failed ? fallbackUrl : props.href || fallbackUrl;
 
     useUpdateEffect(() => {

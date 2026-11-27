@@ -20,7 +20,7 @@ import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 const OG_FONT_FAMILY = ['Inter', 'Noto Sans Symbols 2'];
 const CJK_FONT_FAMILY = ['NotoSansSC'];
 const CJK_CHARACTER_REGEX = /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Hangul}/u;
-const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.png');
+const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.svg');
 const OGBackgroundSVG = getPublicUrl('/svg/og-background.svg');
 const WalletSVG = getPublicUrl('/svg/eth-circle.svg');
 

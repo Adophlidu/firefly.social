@@ -171,16 +171,18 @@ export default function PlaceholdersPage() {
             >
                 <Card
                     title="Profile avatar"
-                    file="apps/web/public/image/firefly-light-avatar.png, firefly-dark-avatar.png"
+                    file="apps/web/public/image/firefly-light-avatar.svg, firefly-dark-avatar.svg"
                     used={
                         'Avatar, TraderAvatar, Image fallback="avatar", and the Open Graph fallback. AppKit uses the app icon, not this file.'
                     }
                 >
-                    <ThemePair
-                        light="/ui/placeholders/firefly-light-avatar.png"
-                        dark="/ui/placeholders/firefly-dark-avatar.png"
-                        alt="Firefly avatar placeholder"
-                    />
+                    <span className="inline-flex overflow-hidden rounded-full">
+                        <ThemePair
+                            light="/ui/placeholders/firefly-light-avatar.svg"
+                            dark="/ui/placeholders/firefly-dark-avatar.svg"
+                            alt="Firefly avatar placeholder"
+                        />
+                    </span>
                 </Card>
                 <Card
                     title="Edit-profile stamp"
