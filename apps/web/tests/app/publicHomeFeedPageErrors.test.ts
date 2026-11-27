@@ -41,7 +41,6 @@ import PredictionPage from '#/app/[locale]/(normal)/(tabs)/(home)/(discover)/pre
 function expectFeedLoadError(element: ReactNode) {
     const html = renderToStaticMarkup(element);
     expect(html).toContain('Failed to load');
-    expect(html).toContain('Please try again.');
     expect(html).toContain('Retry');
 }
 

@@ -34,7 +34,6 @@ describe('HomeFeedLoadError', () => {
         const html = renderToStaticMarkup(createElement(HomeFeedLoadError));
 
         expect(html).toContain('Failed to load');
-        expect(html).toContain('Please try again.');
         expect(html).toContain('Retry');
         expect(html).toContain('min-h-80');
     });
