@@ -16,19 +16,18 @@ interface ErrorHandlerProps {
 
 export function ErrorHandler({ error, reset, className }: ErrorHandlerProps) {
     const queryErrorResetBoundary = useQueryErrorResetBoundary();
+    // Retry already covers a generic failure. A description is only for a specific reason.
+    const description =
+        error instanceof FetchError ? (
+            getErrorMessageFromFetchError(error)
+        ) : error instanceof AuthenticationError ? (
+            <Trans>Sign in and try again.</Trans>
+        ) : undefined;
 
     return (
         <LoadErrorFallback
             className={className}
-            description={
-                error instanceof FetchError ? (
-                    getErrorMessageFromFetchError(error)
-                ) : error instanceof AuthenticationError ? (
-                    <Trans>Sign in and try again.</Trans>
-                ) : (
-                    <Trans>Please try again.</Trans>
-                )
-            }
+            description={description}
             onRetry={() => {
                 // A suspense query keeps its error in the cache and rethrows it on remount without refetching,
                 // so a bare reset() shows this fallback again with no request. Resetting the query boundary

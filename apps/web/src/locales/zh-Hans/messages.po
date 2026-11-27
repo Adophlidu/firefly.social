@@ -3707,9 +3707,6 @@ msgstr "无法展示更多内容。"
 msgid "The number of token transactions is limited. The number of scam token transactions may be limited (honeypot risk)."
 msgstr "代表的交易次数受限。可疑代币的交易次数可能会被限制（欺诈风险）。"
 
-msgid "Please try again."
-msgstr "请重试。"
-
 msgid "Time Limit"
 msgstr "时间限制"
 

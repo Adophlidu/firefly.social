@@ -38,6 +38,8 @@ export interface TakesListProps extends Pick<UseTakesOptions, 'queryKey' | 'quer
      * profile): Takes only, replies stay on the post page.
      */
     surface?: TakesListSurface;
+    /** A failed fetch renders the empty message instead of the load-error fallback. */
+    emptyOnError?: boolean;
 }
 
 function renderItem(
@@ -95,6 +97,7 @@ export const TakesList = memo(function TakesList({
     emptyMessage,
     replyComposeOptions = TAKE_REPLY_COMPOSE_OPTIONS,
     surface,
+    emptyOnError = false,
 }: TakesListProps) {
     const badgeTarget = useMemo(() => resolvePageBadgeTarget(surface?.target), [surface?.target]);
     const queryResult = useTakes({
@@ -109,7 +112,7 @@ export const TakesList = memo(function TakesList({
     return (
         <ListInPage
             source={Source.Lens}
-            queryResult={queryResult}
+            queryResult={emptyOnError ? { ...queryResult, isError: false } : queryResult}
             // A Takes feed (Home, profile) first loads behind the same spinner as the other Home
             // tabs, not ListInPage's post-shaped skeleton. Surfaces suspend before this renders.
             loadingFallback={<FeedLoadingIndicator />}

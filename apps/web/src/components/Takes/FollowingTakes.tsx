@@ -1,7 +1,7 @@
 'use client';
 
 import { AsyncStatus, ScrollListKey, Source } from '@dimensiondev/enums';
-import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
@@ -17,20 +17,17 @@ import { getFollowingLensAccounts } from '#/providers/firefly/endpoint/getFollow
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 const FollowingTakesContent = memo(function FollowingTakesContent({ scope }: { scope: string }) {
-    const {
-        data: authors,
-        isError,
-        isRefetching,
-        refetch,
-    } = useQuery({
+    const { data: authors, isError } = useQuery({
         queryKey: followingQueryKeys.takesAuthors(scope),
         queryFn: ({ signal }) => getFollowingLensAccounts(signal),
         staleTime: STALE_TIMES.MINUTE_5,
     });
     const query = useMemo(() => (authors ? ({ kind: 'authors', authors } as const) : null), [authors]);
+    const emptyMessage = <Trans>No Takes from people you follow yet</Trans>;
 
     if (!query) {
-        if (isError) return <LoadErrorFallback onRetry={() => void refetch()} retrying={isRefetching} />;
+        // A failed author lookup reads as an empty feed, same as a failed Takes query.
+        if (isError) return <NoResultsFallback message={emptyMessage} />;
         return <FeedLoadingIndicator />;
     }
 
@@ -40,7 +37,8 @@ const FollowingTakesContent = memo(function FollowingTakesContent({ scope }: { s
             query={query}
             listKey={`${ScrollListKey.Takes}:following:${scope}`}
             viewerScoped
-            emptyMessage={<Trans>No Takes from people you follow yet</Trans>}
+            emptyMessage={emptyMessage}
+            emptyOnError
         />
     );
 });

@@ -3707,9 +3707,6 @@ msgstr "더 보기에 실패했습니다."
 msgid "The number of token transactions is limited. The number of scam token transactions may be limited (honeypot risk)."
 msgstr "토큰 거래 횟수가 제한되어 있습니다. 사기 토큰의 거래 횟수가 제한될 수 있습니다(허니팟 위험)."
 
-msgid "Please try again."
-msgstr "다시 시도해 주세요."
-
 msgid "Time Limit"
 msgstr "시간 제한"
 

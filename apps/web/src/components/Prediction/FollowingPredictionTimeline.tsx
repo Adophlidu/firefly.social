@@ -4,7 +4,7 @@ import { AsyncStatus, PredictionPlatform, ScrollListKey, Source } from '@dimensi
 import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 
 import { FeedLoadingIndicator } from '#/components/FeedLoadingIndicator.js';
 import { ListInPage } from '#/components/ListInPage.js';
@@ -29,7 +29,7 @@ function getPredictionActivityItem(index: number, activity: BetsActivity, onClic
 function FollowingPredictionTimelineContent({ scope }: { scope: string }) {
     const locale = useLocale();
 
-    const queryResult = useSuspenseInfiniteQuery({
+    const query = useInfiniteQuery({
         queryKey: followingQueryKeys.prediction(scope, locale),
         queryFn: async ({ pageParam, signal: parentSignal }) => {
             const indicator = createIndicator(undefined, pageParam);
@@ -52,9 +52,11 @@ function FollowingPredictionTimelineContent({ scope }: { scope: string }) {
         select: (data) => data.pages.flatMap((x) => x.data),
     });
 
-    if (!queryResult.isFetchingNextPage && queryResult.isFetching) {
-        return <Loading />;
-    }
+    if (!query.data && query.isFetching) return <FeedLoadingIndicator />;
+    if (query.data && !query.isFetchingNextPage && query.isFetching) return <Loading />;
+
+    // A failed or timed-out feed reads as an empty list, same as the other Following tabs.
+    const queryResult = { ...query, data: query.data ?? [], isError: false };
 
     return (
         <ListInPage

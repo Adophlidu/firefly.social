@@ -7,18 +7,18 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { NullComponent } from '@tests/fixtures/components.js';
 
-const { state, useSuspenseInfiniteQuery, withDeadline } = vi.hoisted(() => ({
+const { state, useInfiniteQuery, withDeadline } = vi.hoisted(() => ({
     state: {
         hydrated: false,
         session: null as null | { profileId: string },
         status: 'idle' as AsyncStatus,
     },
-    useSuspenseInfiniteQuery: vi.fn(() => ({ isFetching: false, isFetchingNextPage: false })),
+    useInfiniteQuery: vi.fn(() => ({ data: [], isFetching: false, isFetchingNextPage: false })),
     withDeadline: vi.fn(),
 }));
 
 vi.mock('@dimensiondev/ui/Loading', () => ({ Loading: () => null }));
-vi.mock('@tanstack/react-query', () => ({ useSuspenseInfiniteQuery }));
+vi.mock('@tanstack/react-query', () => ({ useInfiniteQuery }));
 vi.mock('#/components/FeedLoadingIndicator.js', () => ({ FeedLoadingIndicator: NullComponent }));
 vi.mock('#/components/ListInPage.js', () => ({ ListInPage: NullComponent }));
 vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: NullComponent }));
@@ -46,7 +46,7 @@ describe('FollowingPredictionTimeline', () => {
         state.hydrated = false;
         state.session = null;
         state.status = AsyncStatus.Idle;
-        useSuspenseInfiniteQuery.mockClear();
+        useInfiniteQuery.mockClear();
         withDeadline.mockReset();
     });
 
@@ -54,24 +54,24 @@ describe('FollowingPredictionTimeline', () => {
 
     test('does not mount the private query until the Firefly session is ready', () => {
         const view = render(createElement(FollowingPredictionTimeline));
-        expect(useSuspenseInfiniteQuery).not.toHaveBeenCalled();
+        expect(useInfiniteQuery).not.toHaveBeenCalled();
 
         state.hydrated = true;
         view.rerender(createElement(FollowingPredictionTimeline));
-        expect(useSuspenseInfiniteQuery).not.toHaveBeenCalled();
+        expect(useInfiniteQuery).not.toHaveBeenCalled();
 
         state.session = { profileId: 'private-id' };
         view.rerender(createElement(FollowingPredictionTimeline));
-        expect(useSuspenseInfiniteQuery).toHaveBeenCalledOnce();
+        expect(useInfiniteQuery).toHaveBeenCalledOnce();
     });
 
-    test('surfaces a single-provider timeout to the route error boundary', async () => {
+    test('rejects a timed-out feed so the list can settle empty', async () => {
         state.hydrated = true;
         state.session = { profileId: 'private-id' };
         withDeadline.mockResolvedValue({ done: false });
         render(createElement(FollowingPredictionTimeline));
 
-        const calls = useSuspenseInfiniteQuery.mock.calls as unknown as Array<
+        const calls = useInfiniteQuery.mock.calls as unknown as Array<
             [
                 {
                     queryFn: (options: { pageParam: string; signal: AbortSignal }) => Promise<unknown>;
@@ -91,7 +91,7 @@ describe('FollowingPredictionTimeline', () => {
         state.status = AsyncStatus.Pending;
         render(createElement(FollowingPredictionTimeline));
 
-        expect(useSuspenseInfiniteQuery).not.toHaveBeenCalled();
+        expect(useInfiniteQuery).not.toHaveBeenCalled();
         expect(withDeadline).not.toHaveBeenCalled();
     });
 });

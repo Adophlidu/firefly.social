@@ -63,7 +63,7 @@ function FollowingTransactionsTimeline({ scope }: { scope: string }) {
     return (
         <ListInPage
             source={Source.Wallet}
-            queryResult={queryResult}
+            queryResult={{ ...queryResult, isError: false }}
             NoResultsFallbackProps={{ message: <Trans>No trades from people you follow yet</Trans> }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Transactions}:following:${scope}`,

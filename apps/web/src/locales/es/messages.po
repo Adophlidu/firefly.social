@@ -3724,9 +3724,6 @@ msgstr "No se pudo mostrar más."
 msgid "The number of token transactions is limited. The number of scam token transactions may be limited (honeypot risk)."
 msgstr "El número de transacciones de tokens está limitado. El número de transacciones de tokens fraudulentos puede estar limitado (riesgo de honeypot)."
 
-msgid "Please try again."
-msgstr "Inténtalo de nuevo."
-
 msgid "Time Limit"
 msgstr "Límite de Tiempo"
 
