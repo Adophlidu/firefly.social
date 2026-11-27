@@ -1,9 +1,10 @@
 'use client';
 
 import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 
 import { ListInPage } from '#/components/ListInPage.js';
@@ -38,7 +39,7 @@ export function TokenBookmarkList() {
     const isLogin = useIsLogin();
     const profileIds = useCurrentProfileIds();
 
-    const query = useSuspenseInfiniteQuery({
+    const query = useInfiniteQuery({
         queryKey: ['bookmarks', Source.Tokens, profileIds],
         queryFn: async ({ pageParam }) => {
             if (!isLogin) return;
@@ -53,12 +54,14 @@ export function TokenBookmarkList() {
         select: (data) => compact(data.pages.flatMap((x) => x?.data)),
     });
 
+    if (!query.data && query.isFetching) return <Loading />;
+
     return (
         <ListInPage
             source={Source.Tokens}
             loginRequired
             key="tokens"
-            queryResult={query}
+            queryResult={{ ...query, data: query.data ?? [], isError: false }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Bookmark}:${Source.Tokens}`,
                 computeItemKey: (_, token) => `${token.id}-${token.contract_address}`,

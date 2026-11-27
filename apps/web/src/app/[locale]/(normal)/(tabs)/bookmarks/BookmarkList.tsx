@@ -2,9 +2,10 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
-import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
@@ -21,7 +22,7 @@ interface Props {
 export function BookmarkList({ source }: Props) {
     const isLogin = useIsLogin(source);
     const profile = useCurrentProfile(source);
-    const query = useSuspenseInfiniteQuery({
+    const query = useInfiniteQuery({
         queryKey: ['posts', source, 'bookmark', profile?.profileId],
         queryFn: async ({ pageParam }) => {
             if (!isLogin) return;
@@ -40,12 +41,14 @@ export function BookmarkList({ source }: Props) {
         select: getPostsSelector(source),
     });
 
+    if (!query.data && query.isFetching) return <Loading />;
+
     return (
         <ListInPage
             source={source}
             loginRequired
             key={source}
-            queryResult={query}
+            queryResult={{ ...query, data: query.data ?? [], isError: false }}
             NoResultsFallbackProps={{ message: <Trans>No bookmarked posts yet</Trans> }}
             VirtualListProps={{
                 listKey: `${ScrollListKey.Bookmark}:${source}`,
