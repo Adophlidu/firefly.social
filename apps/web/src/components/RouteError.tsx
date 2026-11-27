@@ -15,11 +15,11 @@ import { usePathname } from '#/esm/navigation.js';
 
 interface Props {
     error: Error;
-    reset: () => void;
+    retry: () => void;
 }
 
 /** The segment error boundary shared by the (normal), (wide) and (perps) shells. */
-export function RouteError({ error, reset }: Props) {
+export function RouteError({ error, retry }: Props) {
     const pathname = usePathname();
     const isChunk = isChunkLoadError(error);
     const isFlight = isFlightStreamError(error);
@@ -54,5 +54,5 @@ export function RouteError({ error, reset }: Props) {
     // Either a non-chunk crash, or a chunk error whose one-shot reload already
     // ran and didn't fix it — give the user a real recovery action instead of
     // leaving them stuck on the placeholder above forever.
-    return <ErrorHandler error={error} reset={reset} />;
+    return <ErrorHandler error={error} reset={retry} />;
 }

@@ -2,6 +2,6 @@
 
 import { ErrorHandler } from '#/components/ErrorHandler.js';
 
-export default function Error({ error, reset }: { error: Error; reset: () => void }) {
-    return <ErrorHandler error={error} reset={reset} className="h-auto flex-1" />;
+export default function Error({ error, retry }: { error: Error; retry: () => void }) {
+    return <ErrorHandler error={error} reset={retry} className="h-auto flex-1" />;
 }

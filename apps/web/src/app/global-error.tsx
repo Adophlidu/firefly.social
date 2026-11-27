@@ -43,7 +43,7 @@ const bodyStyle = {
  * Strings here are intentionally hardcoded English: this boundary renders outside
  * the i18n providers, so <Trans>/t`` are unavailable (matches the generic copy below).
  */
-export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function GlobalError({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
     // Detect by name rather than instanceof: a duplicated module across the boundary
     // would break the prototype chain, but the name survives serialization.
     const isUnauthorized = FireflyUnauthorizedError.is(error);
@@ -110,7 +110,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
             <body style={bodyStyle}>
                 <h2>Something went wrong</h2>
                 <p>We&apos;ve been notified and are looking into it.</p>
-                <button type="button" onClick={() => reset()} style={buttonStyle}>
+                <button type="button" onClick={() => retry()} style={buttonStyle}>
                     Try again
                 </button>
             </body>

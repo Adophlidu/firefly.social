@@ -2,6 +2,6 @@
 
 import { ErrorHandler } from '#/components/ErrorHandler.js';
 
-export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
-    return <ErrorHandler error={error} reset={reset} />;
+export default function Error({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
+    return <ErrorHandler error={error} reset={retry} />;
 }
