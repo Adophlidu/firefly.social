@@ -1,10 +1,10 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
-import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { BottomSheet } from '@dimensiondev/ui/BottomSheet';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
@@ -221,17 +221,13 @@ export const NewMessageModal = memo(function NewMessageModal({
                         ))}
                     </div>
                 ) : hasProfileSearchError ? (
-                    <div className="flex flex-col items-center px-6 py-10 text-center">
-                        <p className="text-sm font-bold text-main">
-                            <Trans>People could not be loaded</Trans>
-                        </p>
-                        <p className="mt-1 text-xs leading-5 text-second">
-                            <Trans>Check your connection and try again.</Trans>
-                        </p>
-                        <ActionButton size="sm" className="mt-4" onClick={() => void profileSearch.refetch()}>
-                            <Trans>Retry</Trans>
-                        </ActionButton>
-                    </div>
+                    <LoadErrorFallback
+                        size="md"
+                        className="px-6"
+                        message={<Trans>People could not be loaded</Trans>}
+                        description={<Trans>Check your connection and try again.</Trans>}
+                        onRetry={() => void profileSearch.refetch()}
+                    />
                 ) : filteredContacts.length ? (
                     <VirtualList
                         data={filteredContacts}

@@ -3,6 +3,7 @@ import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import type { ErrorPageProps } from '@dimensiondev/types';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils/isValidAddress';
 import { isValidDomainEthereum } from '@dimensiondev/web3/utils/isValidDomain';
@@ -17,7 +18,6 @@ import { Suspense, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import type { Address } from 'viem';
 
-import { BaseNotFound } from '#/components/BaseNotFound.js';
 import { ErrorBoundary } from '#/components/ErrorBoundary.js';
 import { TabEmptyState } from '#/components/FireflyWallet/TabEmptyState.js';
 import { ListInPage } from '#/components/ListInPage.js';
@@ -421,13 +421,7 @@ function RecipientList({
     // the direct card instead (FW-8253) — so an empty page here is a genuine
     // "not found" for a handle or domain search.
     if (visibleRecipients.length === 0) {
-        return (
-            <BaseNotFound className="!border-0">
-                <div className="mt-11 text-sm font-bold">
-                    <Trans>The address could not be found.</Trans>
-                </div>
-            </BaseNotFound>
-        );
+        return <NoResultsFallback size="md" message={<Trans>The address could not be found.</Trans>} />;
     }
 
     return (
@@ -501,13 +495,7 @@ function ENSLookupResult({
     );
 
     if (recipients.length === 0) {
-        return (
-            <BaseNotFound className="!border-0">
-                <div className="mt-11 text-sm font-bold">
-                    <Trans>The address could not be found.</Trans>
-                </div>
-            </BaseNotFound>
-        );
+        return <NoResultsFallback size="md" message={<Trans>The address could not be found.</Trans>} />;
     }
 
     return (

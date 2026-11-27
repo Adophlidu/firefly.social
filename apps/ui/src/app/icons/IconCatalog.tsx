@@ -3,6 +3,7 @@
 import type { IconVariant } from '@dimensiondev/icons/createIcon';
 import { ICON_MANIFEST, type IconManifestEntry } from '@dimensiondev/icons/manifest';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { memo, useMemo, useState } from 'react';
 
@@ -219,7 +220,7 @@ export const IconCatalog = memo(function IconCatalog() {
                     </div>
                 </section>
             ))}
-            {total === 0 ? <p className="py-16 text-center text-sm text-third">No icon matches “{query}”.</p> : null}
+            {total === 0 ? <NoResultsFallback size="sm" message={`No icon matches “${query}”.`} /> : null}
         </div>
     );
 });

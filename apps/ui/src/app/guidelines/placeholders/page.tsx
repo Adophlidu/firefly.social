@@ -1,5 +1,11 @@
+import BetHistoryEmptyIcon from '@dimensiondev/assets/bet-history-empty.svg';
+import ChatHistoryEmptyIcon from '@dimensiondev/assets/chat-history-empty.svg';
+import EmptyStatusIcon from '@dimensiondev/assets/empty-status.svg';
+import PageErrorIcon from '@dimensiondev/assets/radar.svg';
+import SwapEmptyIcon from '@dimensiondev/assets/swap-empty.svg';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { TokenIcon } from '@dimensiondev/ui/TokenIcon';
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode, SVGAttributes } from 'react';
 
 import { PageHeading } from '#/components/chrome/PageHeading.js';
 import { Link } from '#/esm/Link.js';
@@ -28,6 +34,31 @@ function ThemePair({ light, dark, alt }: { light: string; dark: string; alt: str
             <img src={dark} alt={alt} className="hidden max-h-28 max-w-44 object-contain dark:block" />
         </>
     );
+}
+
+/** The wallet drawing lives in apps/wallet, so the catalog uses its public copy. */
+function WalletNoData({ width, height, className }: SVGAttributes<SVGElement>) {
+    return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+            src="/ui/placeholders/wallet-no-data.svg"
+            alt=""
+            width={typeof width === 'number' ? width : undefined}
+            height={typeof height === 'number' ? height : undefined}
+            className={className}
+        />
+    );
+}
+
+/** Picture plus the message under it, the way an empty list renders. md so the cards can be compared. */
+function EmptySpot({
+    illustration,
+    message,
+}: {
+    illustration?: ComponentType<SVGAttributes<SVGElement>>;
+    message: string;
+}) {
+    return <NoResultsFallback size="md" illustration={illustration} message={message} />;
 }
 
 function Still({ src, alt, className }: { src: string; alt: string; className?: string }) {
@@ -176,21 +207,21 @@ export default function PlaceholdersPage() {
 
             <Group
                 title="Empty, missing, and broken screens"
-                description="Lists with nothing to show use the empty inbox (ghost.svg), unless the caller passes its own icon. A few screens use a different drawing for the same kind of moment. Every card shows its spot at md (120×96) so they can be compared."
+                description="An empty list or panel is NoResultsFallback: the drawing, then one message under it. The ghost is the default; a screen passes its own drawing when the moment is specific. These cards are that component at md (120×96). The anonymous composer is a background image, not this component."
             >
                 <Card
                     title="Empty list"
                     file="packages/assets/ghost.svg"
                     used="NoResultsFallback, sized by size: lg 160×128, md 120×96, none at sm unless passed (80×64). The same drawing is NotFound, NotFoundView and GhostError, at lg. illustration={false} drops it."
                 >
-                    <Still src="/ui/placeholders/ghost.svg" alt="Empty inbox" className="h-24 w-[120px]" />
+                    <EmptySpot message="No available wallet." />
                 </Card>
                 <Card
                     title="Missing space"
                     file="packages/assets/empty-status.svg"
                     used="TweetSpace, when the space cannot be loaded. sm (80×64)."
                 >
-                    <Still src="/ui/placeholders/empty-status.svg" alt="Missing space" className="h-24 w-[120px]" />
+                    <EmptySpot illustration={EmptyStatusIcon} message="This space does not exist." />
                 </Card>
                 <Card
                     title="Anonymous composer"
@@ -208,43 +239,35 @@ export default function PlaceholdersPage() {
                     file="apps/wallet/src/assets/firefly-wallet/no-data.svg"
                     used="Passed as the NoResultsFallback icon for wallet send, deposit, and token lists. md (120×96), text-third."
                 >
-                    <Still src="/ui/placeholders/wallet-no-data.svg" alt="Wallet empty" className="h-24 w-[120px]" />
+                    <EmptySpot illustration={WalletNoData} message="No data" />
                 </Card>
                 <Card
                     title="Swap history"
                     file="packages/assets/swap-empty.svg"
                     used="SwapTimeline, as the NoResultsFallback icon when the signed-in history is empty. lg (160×128), text-third."
                 >
-                    <Still src="/ui/placeholders/swap-empty.svg" alt="Swap empty" className="h-24 w-[120px]" />
+                    <EmptySpot illustration={SwapEmptyIcon} message="No swap history" />
                 </Card>
                 <Card
                     title="Bet history"
                     file="packages/assets/bet-history-empty.svg"
                     used="Bet positions, open orders, and history. lg (160×128), or sm (80×64) on the compact history row."
                 >
-                    <Still
-                        src="/ui/placeholders/bet-history-empty.svg"
-                        alt="Bet history empty"
-                        className="h-24 w-[120px]"
-                    />
+                    <EmptySpot illustration={BetHistoryEmptyIcon} message="No bet history" />
                 </Card>
                 <Card
                     title="Chat history"
                     file="packages/assets/chat-history-empty.svg"
                     used="ChatHistoryDrawer Chats, Bookmarks and Telegram tabs, when the list is empty (Telegram shows the optional connect action under it). A conversation with the reply still dashed. md (120×96), text-third."
                 >
-                    <Still
-                        src="/ui/placeholders/chat-history-empty.svg"
-                        alt="Chat history empty"
-                        className="h-24 w-[120px]"
-                    />
+                    <EmptySpot illustration={ChatHistoryEmptyIcon} message="No chats yet" />
                 </Card>
                 <Card
                     title="Page error"
                     file="packages/assets/radar.svg"
-                    used="LoadErrorFallback for a failed page or panel (lg 160×128, md 120×96; sm stays text only) and apps/wallet BaseNotFound at lg. apps/web not-found pages keep the empty inbox. A blank browser window under a magnifier. currentColor, text-third, same tones as the other spots."
+                    used="LoadErrorFallback for a failed page or panel (lg 160×128, md 120×96; sm stays text only). apps/web not-found pages keep the empty inbox. A blank browser window under a magnifier. currentColor, text-third, same tones as the other spots."
                 >
-                    <Still src="/ui/placeholders/radar.svg" alt="Page error" className="h-24 w-[120px]" />
+                    <EmptySpot illustration={PageErrorIcon} message="Failed to load" />
                 </Card>
             </Group>
 

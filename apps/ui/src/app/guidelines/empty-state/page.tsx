@@ -103,8 +103,8 @@ export default function EmptyStateGuidelinePage() {
             />
             <RuleList rules={RULES} />
             <Section title="Do and don't" contentClassName="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
-                <Specimen verdict="do" caption="The default: illustration and one message.">
-                    <NoResultsFallback size="sm" message="No open orders" />
+                <Specimen verdict="do" caption="The default: the picture, then one message under it.">
+                    <NoResultsFallback message="No available wallet." />
                 </Specimen>
                 <Specimen verdict="dont" caption="A hand-rolled block with its own type and spacing.">
                     <div className="flex flex-col items-center gap-1 py-4">

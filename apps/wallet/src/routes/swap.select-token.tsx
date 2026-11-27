@@ -7,6 +7,7 @@ import { GlobeIcon } from '@dimensiondev/icons/GlobeIcon';
 import { QrcodeIcon } from '@dimensiondev/icons/QrcodeIcon';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -861,23 +862,13 @@ interface StockTokenErrorProps {
 
 function StockTokenLoadError({ onRetry }: StockTokenErrorProps) {
     return (
-        <div role="alert" className="flex flex-col items-center gap-3 px-4 py-10 text-center">
-            <div className="flex flex-col gap-1">
-                <span className="text-sm font-semibold text-ui-v2-text-primary">
-                    <Trans>Unable to load tokenized stocks</Trans>
-                </span>
-                <span className="text-xs font-medium text-ui-v2-text-tertiary">
-                    <Trans>Check your connection and try again.</Trans>
-                </span>
-            </div>
-            <button
-                type="button"
-                onClick={onRetry}
-                className="h-8 rounded-full bg-ui-v2-surface-neutral px-4 text-sm font-semibold text-ui-v2-text-inverse outline-none focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ui-v2-surface-background"
-            >
-                <Trans>Try again</Trans>
-            </button>
-        </div>
+        <LoadErrorFallback
+            role="alert"
+            size="md"
+            message={<Trans>Unable to load tokenized stocks</Trans>}
+            description={<Trans>Check your connection and try again.</Trans>}
+            onRetry={onRetry}
+        />
     );
 }
 
