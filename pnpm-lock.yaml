@@ -2444,10 +2444,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -2528,8 +2528,8 @@ importers:
         specifier: workspace:*
         version: link:../x
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
     devDependencies:
       '@cloudflare/workers-types':
         specifier: ^4.20251011.0
@@ -2548,10 +2548,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -2582,7 +2582,7 @@ importers:
         version: 0.18.11(bufferutil@4.1.0)(typescript@6.0.3)(utf-8-validate@6.0.6)(zod@4.6.6)
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       '@noble/ed25519':
         specifier: ^1.7.5
         version: 1.7.5
@@ -2590,8 +2590,8 @@ importers:
         specifier: ^1.7.2
         version: 1.8.0
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       viem:
         specifier: ^2.56.9
         version: 2.56.9(bufferutil@4.1.0)(typescript@6.0.3)(utf-8-validate@6.0.6)(zod@4.6.6)
@@ -2628,10 +2628,10 @@ importers:
         version: link:../sizeof
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       viem:
         specifier: ^2.56.9
         version: 2.56.9(bufferutil@4.1.0)(typescript@6.0.3)(utf-8-validate@6.0.6)(zod@4.6.6)
@@ -2656,10 +2656,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -2684,10 +2684,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -2709,10 +2709,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -2734,10 +2734,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -2765,10 +2765,10 @@ importers:
         version: link:../sizeof
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -2826,10 +2826,10 @@ importers:
         version: link:../snapshot
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -2851,10 +2851,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -2882,10 +2882,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -2912,8 +2912,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       viem:
         specifier: ^2.56.9
         version: 2.56.9(bufferutil@4.1.0)(typescript@6.0.3)(utf-8-validate@6.0.6)(zod@4.6.6)
@@ -2941,10 +2941,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       image-size:
         specifier: ^2.0.4
         version: 2.0.4
@@ -2975,10 +2975,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -3003,10 +3003,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -3028,10 +3028,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -3059,10 +3059,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       viem:
         specifier: ^2.56.9
         version: 2.56.9(bufferutil@4.1.0)(typescript@6.0.3)(utf-8-validate@6.0.6)(zod@4.6.6)
@@ -3096,10 +3096,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -3127,10 +3127,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -3155,10 +3155,10 @@ importers:
         version: link:../shared
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.13.18)(zod@4.6.6)
+        version: 0.7.6(hono@4.13.19)(zod@4.6.6)
       hono:
-        specifier: ^4.13.18
-        version: 4.13.18
+        specifier: ^4.13.19
+        version: 4.13.19
       zod:
         specifier: '>=4.6.6 <5.0.0'
         version: 4.6.6
@@ -11769,6 +11769,10 @@ packages:
     resolution: {integrity: sha512-H9q/E1XizaWstJxUW881dmLxEj+t/TrGGnyxINkm4+sK0qUwsMtFdo2BWI9Vs3cIS19MU6b6iCijoUoEf4f3DA==}
     engines: {node: '>=16.9.0'}
 
+  hono@4.13.19:
+    resolution: {integrity: sha512-KmXvQAXwcAHV+muzbIwoJ23niEB5nMoDVr9WcRkU8mvjUECm/1+7v4Jgp7P7a+H6MLFrh+vXrGonGrGS+RQfkA==}
+    engines: {node: '>=16.9.0'}
+
   hookable@6.1.1:
     resolution: {integrity: sha512-U9LYDy1CwhMCnprUfeAZWZGByVbhd54hwepegYTK7Pi5NvqEj63ifz5z+xukznehT7i6NIZRu89Ay1AZmRsLEQ==}
 
@@ -18069,9 +18073,9 @@ snapshots:
       react-dom: 19.2.9(react@19.2.9)
       use-sync-external-store: 1.5.0(react@19.2.9)
 
-  '@hono/zod-validator@0.7.6(hono@4.13.18)(zod@4.6.6)':
+  '@hono/zod-validator@0.7.6(hono@4.13.19)(zod@4.6.6)':
     dependencies:
-      hono: 4.13.18
+      hono: 4.13.19
       zod: 4.6.6
 
   '@humanfs/core@0.19.2':
@@ -27612,6 +27616,8 @@ snapshots:
 
   hono@4.13.18: {}
 
+  hono@4.13.19: {}
+
   hookable@6.1.1: {}
 
   html-encoding-sniffer@6.0.0(@noble/hashes@2.2.0):
@@ -32271,7 +32277,7 @@ time:
   franc-min@6.2.0: '2024-01-11T13:33:46.729Z'
   highlight.js@11.11.2: '2026-08-11T07:12:57.753Z'
   hls.js@1.6.19: '2026-08-19T00:51:17.226Z'
-  hono@4.13.18: '2026-11-11T08:54:02.195Z'
+  hono@4.13.19: '2026-11-16T12:57:55.953Z'
   idb@8.0.4: '2026-10-06T08:20:40.245Z'
   image-size@2.0.4: '2026-09-14T16:38:44.378Z'
   immer@10.2.0: '2025-10-25T11:31:04.713Z'
