@@ -5845,9 +5845,6 @@ msgstr "就這段內容提問"
 msgid "Comment"
 msgstr "留言"
 
-msgid "You haven't traded this token"
-msgstr "你尚未交易此代幣"
-
 msgid "Non-sanctioned address."
 msgstr "未受制裁地址。"
 
@@ -7209,6 +7206,9 @@ msgstr "輸入兌換碼以增加 AI 用量。"
 msgid "Updating todos {count} times"
 msgstr "正在更新待辦 {count} 次"
 
+msgid "You haven't traded this token"
+msgstr "你尚未交易此代幣"
+
 msgid "Failed to connect on {name}"
 msgstr "連結 {name} 失敗"
 
@@ -7912,9 +7912,6 @@ msgstr "取消隱藏"
 
 msgid "Search token"
 msgstr "搜尋代幣"
-
-msgid "No one you follow has traded this token"
-msgstr "你追蹤的人中沒有人交易過此代幣"
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "探索 - 來自 Farcaster、Lens 和 Bluesky 的熱門群組 - Firefly"
@@ -9043,6 +9040,9 @@ msgstr "市場檢視"
 
 msgid "Enter your username and password to sign in instantly"
 msgstr "請輸入使用者名稱與密碼以立即登入"
+
+msgid "No one you follow has traded this token"
+msgstr "你追蹤的人中沒有人交易過此代幣"
 
 msgid "Failed to create schedule post."
 msgstr "創建預約貼文失敗。"

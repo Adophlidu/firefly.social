@@ -1827,9 +1827,6 @@ msgstr "Añadir a marcadores"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} vol."
 
-msgid "Shared conversation not found"
-msgstr "Conversación compartida no encontrada"
-
 msgid "Publish Skill"
 msgstr "Publicar habilidad"
 
@@ -2299,6 +2296,9 @@ msgstr "No se pudo cargar el uso de IA"
 
 msgid "Biggest hacks this year"
 msgstr "Los mayores hackeos del año"
+
+msgid "Shared conversation not found"
+msgstr "Conversación compartida no encontrada"
 
 msgid "{displayName} authorization timed out."
 msgstr "La autorización de {displayName} expiró."

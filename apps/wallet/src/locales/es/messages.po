@@ -679,9 +679,6 @@ msgstr "Comprar / Long"
 msgid "Bought"
 msgstr "Comprado"
 
-msgid "Failed to look up ENS"
-msgstr "Error al consultar ENS"
-
 msgid "List Skills"
 msgstr "Listar habilidades"
 
@@ -3229,6 +3226,9 @@ msgstr "Comisión de retiro:"
 msgid "Swap"
 msgstr "Intercambiar"
 
+msgid "Failed to look up ENS"
+msgstr "Error al consultar ENS"
+
 msgid "Connect wallet"
 msgstr "Conectar billetera"
 
@@ -3338,6 +3338,9 @@ msgstr "Precio de Marca"
 
 msgid "{displayName} authorization timed out."
 msgstr "La autorización de {displayName} expiró."
+
+msgid "Failed to search"
+msgstr "Error al buscar"
 
 msgid "Select Token"
 msgstr "Seleccionar token"
@@ -3600,9 +3603,6 @@ msgstr "Buscar..."
 
 msgid "Function"
 msgstr "Función"
-
-msgid "Failed to search"
-msgstr "Error al buscar"
 
 msgid "Decrease limit price"
 msgstr "Reducir precio límite"

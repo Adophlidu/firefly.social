@@ -5845,9 +5845,6 @@ msgstr "この抜粋について質問"
 msgid "Comment"
 msgstr "コメント"
 
-msgid "You haven't traded this token"
-msgstr "このトークンはまだ取引していません"
-
 msgid "Non-sanctioned address."
 msgstr "制裁対象外のアドレスです。"
 
@@ -7209,6 +7206,9 @@ msgstr "コードを入力して AI の使用量を追加します。"
 msgid "Updating todos {count} times"
 msgstr "To-do を {count} 回更新中"
 
+msgid "You haven't traded this token"
+msgstr "このトークンはまだ取引していません"
+
 msgid "Failed to connect on {name}"
 msgstr "{name}への接続に失敗しました"
 
@@ -7912,9 +7912,6 @@ msgstr "ミュート解除"
 
 msgid "Search token"
 msgstr "トークンを検索"
-
-msgid "No one you follow has traded this token"
-msgstr "フォローしている人はこのトークンを取引していません"
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "探索 - Farcaster、Lens、Bluesky のトレンドクラブ - Firefly"
@@ -9043,6 +9040,9 @@ msgstr "マーケットビュー"
 
 msgid "Enter your username and password to sign in instantly"
 msgstr "ユーザー名とパスワードを入力してすぐにサインイン"
+
+msgid "No one you follow has traded this token"
+msgstr "フォローしている人はこのトークンを取引していません"
 
 msgid "Failed to create schedule post."
 msgstr "予約投稿の作成に失敗しました。"

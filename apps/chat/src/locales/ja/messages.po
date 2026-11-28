@@ -1810,9 +1810,6 @@ msgstr "ブックマーク"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 取引量"
 
-msgid "Shared conversation not found"
-msgstr "共有された会話が見つかりません"
-
 msgid "Publish Skill"
 msgstr "スキルを公開"
 
@@ -2280,6 +2277,9 @@ msgstr "AI 使用量を読み込めませんでした"
 
 msgid "Biggest hacks this year"
 msgstr "今年最大のハッキング事件"
+
+msgid "Shared conversation not found"
+msgstr "共有された会話が見つかりません"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} の認証がタイムアウトしました。"

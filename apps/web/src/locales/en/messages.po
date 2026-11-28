@@ -5877,9 +5877,6 @@ msgstr "Ask about this excerpt"
 msgid "Comment"
 msgstr "Comment"
 
-msgid "You haven't traded this token"
-msgstr "You haven't traded this token"
-
 msgid "Non-sanctioned address."
 msgstr "Non-sanctioned address."
 
@@ -7250,6 +7247,9 @@ msgstr "Enter a code to add more AI usage."
 msgid "Updating todos {count} times"
 msgstr "Updating todos {count} times"
 
+msgid "You haven't traded this token"
+msgstr "You haven't traded this token"
+
 msgid "Failed to connect on {name}"
 msgstr "Failed to connect on {name}"
 
@@ -7954,9 +7954,6 @@ msgstr "Unmute"
 
 msgid "Search token"
 msgstr "Search token"
-
-msgid "No one you follow has traded this token"
-msgstr "No one you follow has traded this token"
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
@@ -9088,6 +9085,9 @@ msgstr "Market view"
 
 msgid "Enter your username and password to sign in instantly"
 msgstr "Enter your username and password to sign in instantly"
+
+msgid "No one you follow has traded this token"
+msgstr "No one you follow has traded this token"
 
 msgid "Failed to create schedule post."
 msgstr "Failed to create schedule post."

@@ -675,9 +675,6 @@ msgstr "買い / ロング"
 msgid "Bought"
 msgstr "購入済み"
 
-msgid "Failed to look up ENS"
-msgstr "ENS の検索に失敗しました"
-
 msgid "List Skills"
 msgstr "スキル一覧"
 
@@ -3213,6 +3210,9 @@ msgstr "出金手数料:"
 msgid "Swap"
 msgstr "スワップ"
 
+msgid "Failed to look up ENS"
+msgstr "ENS の検索に失敗しました"
+
 msgid "Connect wallet"
 msgstr "ウォレット接続"
 
@@ -3322,6 +3322,9 @@ msgstr "マーク価格"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} の認証がタイムアウトしました。"
+
+msgid "Failed to search"
+msgstr "検索に失敗しました"
 
 msgid "Select Token"
 msgstr "トークンを選択"
@@ -3583,9 +3586,6 @@ msgstr "検索..."
 
 msgid "Function"
 msgstr "関数"
-
-msgid "Failed to search"
-msgstr "検索に失敗しました"
 
 msgid "Decrease limit price"
 msgstr "指値価格を下げる"

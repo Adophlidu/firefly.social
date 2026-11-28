@@ -1810,9 +1810,6 @@ msgstr "收藏"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 交易量"
 
-msgid "Shared conversation not found"
-msgstr "未找到分享的对话"
-
 msgid "Publish Skill"
 msgstr "发布技能"
 
@@ -2280,6 +2277,9 @@ msgstr "加载 AI 用量失败"
 
 msgid "Biggest hacks this year"
 msgstr "今年最大的黑客事件"
+
+msgid "Shared conversation not found"
+msgstr "未找到分享的对话"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 授权已超时。"

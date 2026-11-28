@@ -675,9 +675,6 @@ msgstr "매수 / 롱"
 msgid "Bought"
 msgstr "구매됨"
 
-msgid "Failed to look up ENS"
-msgstr "ENS 조회에 실패했습니다"
-
 msgid "List Skills"
 msgstr "스킬 목록"
 
@@ -3213,6 +3210,9 @@ msgstr "출금 수수료:"
 msgid "Swap"
 msgstr "스왑"
 
+msgid "Failed to look up ENS"
+msgstr "ENS 조회에 실패했습니다"
+
 msgid "Connect wallet"
 msgstr "지갑 연결"
 
@@ -3322,6 +3322,9 @@ msgstr "마크 가격"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 인증 시간이 초과되었습니다."
+
+msgid "Failed to search"
+msgstr "검색에 실패했습니다"
 
 msgid "Select Token"
 msgstr "토큰 선택"
@@ -3583,9 +3586,6 @@ msgstr "검색..."
 
 msgid "Function"
 msgstr "함수"
-
-msgid "Failed to search"
-msgstr "검색에 실패했습니다"
 
 msgid "Decrease limit price"
 msgstr "지정가 내리기"

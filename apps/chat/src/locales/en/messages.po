@@ -1825,9 +1825,6 @@ msgstr "Bookmark"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
 
-msgid "Shared conversation not found"
-msgstr "Shared conversation not found"
-
 msgid "Publish Skill"
 msgstr "Publish Skill"
 
@@ -2296,6 +2293,9 @@ msgstr "Failed to load AI usage"
 
 msgid "Biggest hacks this year"
 msgstr "Biggest hacks this year"
+
+msgid "Shared conversation not found"
+msgstr "Shared conversation not found"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} authorization timed out."

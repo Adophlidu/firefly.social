@@ -675,9 +675,6 @@ msgstr "買入 / 做多"
 msgid "Bought"
 msgstr "已購入"
 
-msgid "Failed to look up ENS"
-msgstr "ENS 查詢失敗"
-
 msgid "List Skills"
 msgstr "技能列表"
 
@@ -3213,6 +3210,9 @@ msgstr "提現手續費："
 msgid "Swap"
 msgstr "兌換"
 
+msgid "Failed to look up ENS"
+msgstr "ENS 查詢失敗"
+
 msgid "Connect wallet"
 msgstr "連接錢包"
 
@@ -3322,6 +3322,9 @@ msgstr "標記價格"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 授權已逾時。"
+
+msgid "Failed to search"
+msgstr "搜尋失敗"
 
 msgid "Select Token"
 msgstr "選擇代幣"
@@ -3583,9 +3586,6 @@ msgstr "搜尋中..."
 
 msgid "Function"
 msgstr "函式"
-
-msgid "Failed to search"
-msgstr "搜尋失敗"
 
 msgid "Decrease limit price"
 msgstr "降低限價"

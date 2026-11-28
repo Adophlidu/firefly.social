@@ -60,11 +60,7 @@ export const DepositAddressBlock = memo(function DepositAddressBlock({ address }
 /** The deposit address could not be loaded: an error and a retry instead of an eternal spinner (FW-8270). */
 export const DepositAddressError = memo(function DepositAddressError({ onRetry }: { onRetry: () => void }) {
     return (
-        <LoadErrorFallback
-            size="md"
-            message={<Trans>Failed to load the deposit address</Trans>}
-            onRetry={onRetry}
-        />
+        <LoadErrorFallback size="md" message={<Trans>Failed to load the deposit address</Trans>} onRetry={onRetry} />
     );
 });
 

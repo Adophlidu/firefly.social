@@ -5878,9 +5878,6 @@ msgstr "Pregunta sobre este fragmento"
 msgid "Comment"
 msgstr "Comentario"
 
-msgid "You haven't traded this token"
-msgstr "No has comerciado con este token"
-
 msgid "Non-sanctioned address."
 msgstr "Dirección no sancionada."
 
@@ -7251,6 +7248,9 @@ msgstr "Introduce un código para añadir más uso de IA."
 msgid "Updating todos {count} times"
 msgstr "Actualizando tareas {count} veces"
 
+msgid "You haven't traded this token"
+msgstr "No has comerciado con este token"
+
 msgid "Failed to connect on {name}"
 msgstr "No se pudo conectar con {name}"
 
@@ -7955,9 +7955,6 @@ msgstr "Dejar de silenciar"
 
 msgid "Search token"
 msgstr "Buscar token"
-
-msgid "No one you follow has traded this token"
-msgstr "Nadie a quien sigues ha comerciado con este token"
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "Explorar - clubes en tendencia de Farcaster, Lens y Bluesky - Firefly"
@@ -9089,6 +9086,9 @@ msgstr "Vista del mercado"
 
 msgid "Enter your username and password to sign in instantly"
 msgstr "Introduce tu nombre de usuario y contraseña para iniciar sesión al instante"
+
+msgid "No one you follow has traded this token"
+msgstr "Nadie a quien sigues ha comerciado con este token"
 
 msgid "Failed to create schedule post."
 msgstr "No se pudo crear la publicación programada."

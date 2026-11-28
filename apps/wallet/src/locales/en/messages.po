@@ -679,9 +679,6 @@ msgstr "Buy / Long"
 msgid "Bought"
 msgstr "Bought"
 
-msgid "Failed to look up ENS"
-msgstr "Failed to look up ENS"
-
 msgid "List Skills"
 msgstr "List Skills"
 
@@ -3229,6 +3226,9 @@ msgstr "Withdrawal fee:"
 msgid "Swap"
 msgstr "Swap"
 
+msgid "Failed to look up ENS"
+msgstr "Failed to look up ENS"
+
 msgid "Connect wallet"
 msgstr "Connect wallet"
 
@@ -3338,6 +3338,9 @@ msgstr "Mark Price"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} authorization timed out."
+
+msgid "Failed to search"
+msgstr "Failed to search"
 
 msgid "Select Token"
 msgstr "Select Token"
@@ -3600,9 +3603,6 @@ msgstr "Search..."
 
 msgid "Function"
 msgstr "Function"
-
-msgid "Failed to search"
-msgstr "Failed to search"
 
 msgid "Decrease limit price"
 msgstr "Decrease limit price"

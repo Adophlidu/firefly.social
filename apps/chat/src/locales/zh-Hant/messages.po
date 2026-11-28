@@ -1810,9 +1810,6 @@ msgstr "加入書籤"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 交易量"
 
-msgid "Shared conversation not found"
-msgstr "找不到分享的對話"
-
 msgid "Publish Skill"
 msgstr "發佈技能"
 
@@ -2280,6 +2277,9 @@ msgstr "載入 AI 用量失敗"
 
 msgid "Biggest hacks this year"
 msgstr "今年最大的駭客事件"
+
+msgid "Shared conversation not found"
+msgstr "找不到分享的對話"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 授權已逾時。"
