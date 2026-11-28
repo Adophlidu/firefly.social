@@ -38,3 +38,17 @@ export function writeChatLauncherAccess(uid: string, hasAccess: boolean) {
         // Storage unavailable (private mode, quota, SSR): the launcher waits for the quota instead.
     }
 }
+
+/** Forget this account's remembered access, leaving any other account's record untouched. */
+export function clearChatLauncherAccess(uid: string) {
+    try {
+        const raw = window.localStorage.getItem(CHAT_LAUNCHER_ACCESS_STORAGE_KEY);
+        if (!raw) return;
+        const value: unknown = JSON.parse(raw);
+        if (isStoredChatLauncherAccess(value) && value.uid === uid) {
+            window.localStorage.removeItem(CHAT_LAUNCHER_ACCESS_STORAGE_KEY);
+        }
+    } catch {
+        // Storage unavailable (private mode, SSR): nothing to clear.
+    }
+}

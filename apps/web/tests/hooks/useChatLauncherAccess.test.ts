@@ -247,7 +247,32 @@ describe('useChatLauncherAccess', () => {
         expect(idleTasks).toHaveLength(0);
     });
 
-    test('keeps the remembered value when the refresh fails', async () => {
+    test('hides and forgets the remembered value when the refresh fails', async () => {
+        writeChatLauncherAccess('uid-1', true);
+        quotaClient.getQuota.mockImplementationOnce(() => Promise.reject(new Error('offline')));
+        const { result } = renderHook(() => useChatLauncherAccess());
+        expect(result.current).toBe(true);
+
+        runIdle();
+        await act(async () => {
+            quotaClient.publish({ error: new Error('offline') });
+        });
+
+        expect(result.current).toBe(false);
+        expect(readChatLauncherAccess('uid-1')).toBeUndefined();
+    });
+
+    test('hides right away when the quota client already holds an error for this account', () => {
+        writeChatLauncherAccess('uid-1', true);
+        quotaClient.snapshot = { ...quotaClient.empty, error: new Error('offline') };
+
+        const { result } = renderHook(() => useChatLauncherAccess());
+
+        expect(result.current).toBe(false);
+        expect(readChatLauncherAccess('uid-1')).toBeUndefined();
+    });
+
+    test('recovers after a failed check once a fresh quota grants access', async () => {
         writeChatLauncherAccess('uid-1', true);
         quotaClient.getQuota.mockImplementationOnce(() => Promise.reject(new Error('offline')));
         const { result } = renderHook(() => useChatLauncherAccess());
@@ -256,7 +281,34 @@ describe('useChatLauncherAccess', () => {
         await act(async () => {
             quotaClient.publish({ error: new Error('offline') });
         });
+        expect(result.current).toBe(false);
+
+        act(() => {
+            clock += 1000;
+            quotaClient.publish({ quota: quota('10'), quotaUpdatedAt: clock, error: null });
+        });
 
         expect(result.current).toBe(true);
+        expect(readChatLauncherAccess('uid-1')).toBe(true);
+    });
+
+    test("does not let another account inherit a previous account's error and forces a refresh", async () => {
+        writeChatLauncherAccess('uid-2', true);
+        quotaClient.getQuota.mockImplementationOnce(() => Promise.reject(new Error('offline')));
+        const { result, rerender } = renderHook(() => useChatLauncherAccess());
+
+        runIdle();
+        await act(async () => {
+            quotaClient.publish({ error: new Error('offline') });
+        });
+        expect(result.current).toBe(false);
+        quotaClient.getQuota.mockClear();
+
+        sessionState.uid = 'uid-2';
+        rerender();
+        expect(result.current).toBe(true);
+
+        runIdle();
+        expect(quotaClient.getQuota).toHaveBeenCalledWith({ force: true });
     });
 });

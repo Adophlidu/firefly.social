@@ -4,6 +4,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import {
     CHAT_LAUNCHER_ACCESS_STORAGE_KEY,
+    clearChatLauncherAccess,
     readChatLauncherAccess,
     writeChatLauncherAccess,
 } from '#/helpers/chatLauncherAccessStorage.js';
@@ -56,6 +57,17 @@ describe('chatLauncherAccessStorage', () => {
         expect(readChatLauncherAccess('uid-1')).toBeUndefined();
     });
 
+    test('clears the stored value only for the matching account', () => {
+        writeChatLauncherAccess('uid-1', true);
+
+        clearChatLauncherAccess('uid-2');
+        expect(readChatLauncherAccess('uid-1')).toBe(true);
+
+        clearChatLauncherAccess('uid-1');
+        expect(readChatLauncherAccess('uid-1')).toBeUndefined();
+        expect(window.localStorage.getItem(CHAT_LAUNCHER_ACCESS_STORAGE_KEY)).toBeNull();
+    });
+
     test('swallows storage that throws', () => {
         vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
             throw new Error('denied');
@@ -63,8 +75,12 @@ describe('chatLauncherAccessStorage', () => {
         vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
             throw new Error('quota');
         });
+        vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
+            throw new Error('denied');
+        });
 
         expect(() => writeChatLauncherAccess('uid-1', true)).not.toThrow();
+        expect(() => clearChatLauncherAccess('uid-1')).not.toThrow();
         expect(readChatLauncherAccess('uid-1')).toBeUndefined();
     });
 });
