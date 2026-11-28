@@ -33,7 +33,7 @@
         "@dimensiondev/iframe-bridge": "workspace:^",
         "@dimensiondev/ui": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
-        "eve": "1.0.0",
+        "eve": "1.0.2",
         "idb": "^8.0.4",
         "next": "16.4.6",
         "react": "19.2.9",
