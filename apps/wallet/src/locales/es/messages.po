@@ -2204,7 +2204,6 @@ msgid "Show # post"
 msgid_plural "Show # posts"
 msgstr[0] "Mostrar # publicación"
 msgstr[1] "Mostrar # publicaciones"
-msgstr[2] "Mostrar # publicaciones"
 
 msgid "Created {name}"
 msgstr "Se creó {name}"
