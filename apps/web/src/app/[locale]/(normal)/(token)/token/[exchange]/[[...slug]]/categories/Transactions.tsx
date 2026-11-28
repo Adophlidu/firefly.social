@@ -152,7 +152,7 @@ export const Transactions = memo<Props>(function Transactions({
                                 listSubScope={`${chainId}-${tokenAddress}-following`}
                                 NoResultsFallbackProps={{
                                     illustration: false,
-                                    message: <Trans>No one you follow has traded this token.</Trans>,
+                                    message: <Trans>No one you follow has traded this token</Trans>,
                                 }}
                             />
                         ) : subcategory === 'mine' || isMyOwnWallet ? (
@@ -163,7 +163,7 @@ export const Transactions = memo<Props>(function Transactions({
                                     listSubScope={`${chainId}-${tokenAddress}-${account}`}
                                     NoResultsFallbackProps={{
                                         illustration: false,
-                                        message: <Trans>You haven&apos;t traded this token.</Trans>,
+                                        message: <Trans>You haven&apos;t traded this token</Trans>,
                                     }}
                                 />
                             ) : (

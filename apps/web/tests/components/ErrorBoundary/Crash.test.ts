@@ -53,7 +53,8 @@ describe('CrashUI', () => {
         const html = render(false);
 
         expect(errorHandler).not.toHaveBeenCalled();
-        expect(html).toContain('Something went wrong. Please try again.');
+        expect(html).toContain('Failed to load');
+        expect(html).toContain('Retry');
         expect(html).not.toContain(crash.message);
     });
 

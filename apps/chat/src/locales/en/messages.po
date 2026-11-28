@@ -194,9 +194,6 @@ msgstr "Crypto Quotes"
 msgid "Ended"
 msgstr "Ended"
 
-msgid "Could not load this shared conversation."
-msgstr "Could not load this shared conversation."
-
 msgid "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
 msgstr "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
 
@@ -1828,8 +1825,8 @@ msgstr "Bookmark"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
 
-msgid "Shared conversation not found."
-msgstr "Shared conversation not found."
+msgid "Shared conversation not found"
+msgstr "Shared conversation not found"
 
 msgid "Publish Skill"
 msgstr "Publish Skill"

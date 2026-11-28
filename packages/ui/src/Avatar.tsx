@@ -1,6 +1,5 @@
 'use client';
 
-import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { matchDomainSuffix } from '@dimensiondev/utils/matchDomainSuffix';
@@ -9,11 +8,7 @@ import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { type ImgHTMLAttributes, memo, useMemo } from 'react';
 
 import { FALLBACK_AVATAR_DARK, FALLBACK_AVATAR_LIGHT } from '#/fallbackImages.js';
-
-// Inlined rather than imported from @dimensiondev/utils/resolveIsDarkMode: that
-// module reads an enum at module scope, which crashes in apps/web unit tests
-// that partially mock @dimensiondev/enums and transitively load this component.
-const PREFERS_DARK_QUERY = '(prefers-color-scheme: dark)';
+import { useDocumentDarkMode } from '#/useDocumentDarkMode.js';
 
 function resolveImgurUrl(url: string) {
     const u = parseUrl(url);
@@ -43,10 +38,7 @@ export const Avatar = memo(function Avatar({
     fallbackUrl: propsFallbackUrl,
     ...rest
 }: AvatarProps) {
-    // OS colour scheme only — the app-level manual light/dark override is not
-    // reachable from @dimensiondev/ui, so a viewer who forces a theme against
-    // their OS may see the other-themed *fallback* avatar. Matches TraderAvatar.
-    const isDarkMode = useMediaQuery(PREFERS_DARK_QUERY);
+    const isDarkMode = useDocumentDarkMode();
     const defaultFallbackUrl = isDarkMode ? FALLBACK_AVATAR_DARK : FALLBACK_AVATAR_LIGHT;
 
     const url = [resolveAvatarFallbackUrl, resolveImgurUrl].reduce((acc, fn) => (acc ? fn(acc, isDarkMode) : acc), src);

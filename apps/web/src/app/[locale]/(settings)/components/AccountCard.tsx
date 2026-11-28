@@ -195,13 +195,7 @@ export function AccountCards() {
 
     if (!data) {
         if (error) {
-            return (
-                <div className="relative w-full">
-                    {!isLoading && error ? (
-                        <ErrorHandler reset={refetch} error={error} className="absolute left-0 top-0 size-full" />
-                    ) : null}
-                </div>
-            );
+            return <ErrorHandler reset={refetch} error={error} />;
         }
         return null;
     }

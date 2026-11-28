@@ -100,7 +100,11 @@ export const EmojiPicker = memo(function EmojiPicker({
             >
                 {children}
             </ClickableButton>
-            <BottomSheet open={open} onClose={() => setOpen(false)} dialogPanelClassName="!bg-[#222222]">
+            <BottomSheet
+                open={open}
+                onClose={() => setOpen(false)}
+                dialogPanelClassName={theme === 'dark' ? '!bg-[#222222]' : '!bg-primaryBottom'}
+            >
                 {picker}
             </BottomSheet>
         </>

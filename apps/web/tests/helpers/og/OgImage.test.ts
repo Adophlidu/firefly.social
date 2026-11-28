@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { OG_FALLBACK_AVATAR, OgImage } from '#/helpers/og/OgImage.js';
+import { OG_FALLBACK_AVATAR, OG_FALLBACK_IMAGE, OgImage } from '#/helpers/og/OgImage.js';
 
 describe('OgImage', () => {
     test('renders an img element with the given src and a default alt', () => {
@@ -35,5 +35,11 @@ describe('OgImage', () => {
 describe('OG_FALLBACK_AVATAR', () => {
     test('points at the fallback avatar image', () => {
         expect(OG_FALLBACK_AVATAR).toContain('/image/firefly-light-avatar.svg');
+    });
+});
+
+describe('OG_FALLBACK_IMAGE', () => {
+    test('points at the non-person fallback square image', () => {
+        expect(OG_FALLBACK_IMAGE).toContain('/image/fallback-square-light.svg');
     });
 });

@@ -1,7 +1,10 @@
 import BetHistoryEmptyIcon from '@dimensiondev/assets/bet-history-empty.svg';
+import ChatHistoryEmptyIcon from '@dimensiondev/assets/chat-history-empty.svg';
 import EmptyStatusIcon from '@dimensiondev/assets/empty-status.svg';
 import GhostIcon from '@dimensiondev/assets/ghost.svg';
+import ProtectedIcon from '@dimensiondev/assets/protected.svg';
 import PageErrorIcon from '@dimensiondev/assets/radar.svg';
+import SuspendedIcon from '@dimensiondev/assets/suspended.svg';
 import SwapEmptyIcon from '@dimensiondev/assets/swap-empty.svg';
 import WalletEmptyIcon from '@dimensiondev/assets/wallet-empty.svg';
 import type { ComponentType, ReactNode, SVGAttributes } from 'react';
@@ -25,6 +28,9 @@ const SPOTS: ReadonlyArray<{ Icon: SpotComponent; label: string }> = [
     { Icon: WalletEmptyIcon, label: 'Wallet empty · landscape' },
     { Icon: SwapEmptyIcon, label: 'Swap history · square' },
     { Icon: BetHistoryEmptyIcon, label: 'Bet history · portrait' },
+    { Icon: ChatHistoryEmptyIcon, label: 'Chat history · landscape' },
+    { Icon: ProtectedIcon, label: 'Protected · portrait' },
+    { Icon: SuspendedIcon, label: 'Suspended · circle' },
     { Icon: PageErrorIcon, label: 'Page error · landscape' },
 ];
 

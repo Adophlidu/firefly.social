@@ -160,9 +160,6 @@ msgstr "三"
 msgid "{0} members"
 msgstr "{0} 位成员"
 
-msgid "Load failed"
-msgstr "加载失败"
-
 msgid "30-day average"
 msgstr "30 日均值"
 
@@ -678,8 +675,8 @@ msgstr "买入 / 做多"
 msgid "Bought"
 msgstr "已购入"
 
-msgid "ENS lookup failed. Please try again."
-msgstr "ENS 查询失败，请重试。"
+msgid "Failed to look up ENS"
+msgstr "ENS 查询失败"
 
 msgid "List Skills"
 msgstr "技能列表"
@@ -2446,9 +2443,6 @@ msgstr "正在取消订单..."
 msgid "Unpin"
 msgstr "取消置顶"
 
-msgid "Something went wrong"
-msgstr "出错了"
-
 msgid "Telegram chats will appear here."
 msgstr "Telegram 对话会显示在这里。"
 
@@ -3590,8 +3584,8 @@ msgstr "搜索…"
 msgid "Function"
 msgstr "函数"
 
-msgid "Failed to search. Please try again."
-msgstr "搜索失败，请重试。"
+msgid "Failed to search"
+msgstr "搜索失败"
 
 msgid "Decrease limit price"
 msgstr "降低限价"

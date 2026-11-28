@@ -5845,8 +5845,8 @@ msgstr "就這段內容提問"
 msgid "Comment"
 msgstr "留言"
 
-msgid "You haven't traded this token."
-msgstr "你尚未交易此代幣。"
+msgid "You haven't traded this token"
+msgstr "你尚未交易此代幣"
 
 msgid "Non-sanctioned address."
 msgstr "未受制裁地址。"
@@ -7913,8 +7913,8 @@ msgstr "取消隱藏"
 msgid "Search token"
 msgstr "搜尋代幣"
 
-msgid "No one you follow has traded this token."
-msgstr "你追蹤的人中沒有人交易過此代幣。"
+msgid "No one you follow has traded this token"
+msgstr "你追蹤的人中沒有人交易過此代幣"
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "探索 - 來自 Farcaster、Lens 和 Bluesky 的熱門群組 - Firefly"

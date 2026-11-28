@@ -5878,8 +5878,8 @@ msgstr "Pregunta sobre este fragmento"
 msgid "Comment"
 msgstr "Comentario"
 
-msgid "You haven't traded this token."
-msgstr "No has comerciado con este token."
+msgid "You haven't traded this token"
+msgstr "No has comerciado con este token"
 
 msgid "Non-sanctioned address."
 msgstr "Dirección no sancionada."
@@ -7956,8 +7956,8 @@ msgstr "Dejar de silenciar"
 msgid "Search token"
 msgstr "Buscar token"
 
-msgid "No one you follow has traded this token."
-msgstr "Nadie a quien sigues ha comerciado con este token."
+msgid "No one you follow has traded this token"
+msgstr "Nadie a quien sigues ha comerciado con este token"
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "Explorar - clubes en tendencia de Farcaster, Lens y Bluesky - Firefly"

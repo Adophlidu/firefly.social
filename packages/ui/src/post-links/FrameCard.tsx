@@ -4,7 +4,7 @@ import { ExternalLinkIcon } from '@dimensiondev/icons/ExternalLinkIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import type { FrameButton, FrameInput, FrameV1 } from '@dimensiondev/workers-frame';
 import { t } from '@lingui/core/macro';
-import { type ComponentType, memo, type MouseEvent, type ReactNode, useRef } from 'react';
+import { type ComponentType, memo, type MouseEvent, type ReactNode, type SyntheticEvent, useRef } from 'react';
 
 import { ClickableButton } from '#/ClickableButton.js';
 import { FootnoteLink, type FootnoteLinkLinkProps } from '#/FootnoteLink.js';
@@ -15,6 +15,8 @@ export interface FrameCardProps {
     readonly?: boolean;
     /** A frame action is in flight — dims the hero and disables the buttons. */
     loading?: boolean;
+    /** Swapped in when the hero image is missing or fails to load. */
+    fallbackSrc?: string;
     onButtonClick?: (button: FrameButton, input?: string) => void | Promise<void>;
     className?: string;
     LinkComponent: ComponentType<FootnoteLinkLinkProps>;
@@ -81,6 +83,7 @@ export const FrameCard = memo<FrameCardProps>(function FrameCard({
     frame,
     readonly = false,
     loading = false,
+    fallbackSrc,
     onButtonClick,
     className,
     LinkComponent,
@@ -88,6 +91,12 @@ export const FrameCard = memo<FrameCardProps>(function FrameCard({
     const inputRef = useRef<HTMLInputElement>(null);
 
     const stop = (event: MouseEvent) => event.stopPropagation();
+    const src = frame.image.url || fallbackSrc;
+
+    const handleError = (event: SyntheticEvent<HTMLImageElement>) => {
+        if (!fallbackSrc || event.currentTarget.src.endsWith(fallbackSrc)) return;
+        event.currentTarget.src = fallbackSrc;
+    };
 
     let footnote: ReactNode = null;
     if (frame.url) footnote = <FootnoteLink href={frame.url} LinkComponent={LinkComponent} />;
@@ -103,11 +112,12 @@ export const FrameCard = memo<FrameCardProps>(function FrameCard({
                     <img
                         className="w-full rounded-xl object-cover"
                         style={{ aspectRatio: frame.aspectRatio ? frame.aspectRatio.replace(':', ' / ') : '2 / 1' }}
-                        src={frame.image.url}
+                        src={src}
                         alt={frame.image.alt ?? frame.title}
                         width={frame.image.width}
                         height={frame.image.height}
                         loading="lazy"
+                        onError={handleError}
                     />
                 </div>
                 {frame.input ? (

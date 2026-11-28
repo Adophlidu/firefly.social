@@ -1,8 +1,10 @@
 'use client';
 
+import PageErrorIcon from '@dimensiondev/assets/radar.svg';
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { envs } from '@dimensiondev/envs/web';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { LinguiContext } from '@lingui/react';
 import { useContext } from 'react';
 
@@ -78,14 +80,18 @@ export function CrashUI({ onRetry, ...error }: CrashProps) {
     return (
         <div className="flex w-full flex-1 flex-col">
             {hasI18n ? (
-                <ErrorHandler error={crashError} reset={onRetry} className="h-auto min-h-80 py-10" />
+                <ErrorHandler error={crashError} reset={onRetry} className="h-auto min-h-80" />
             ) : (
-                <div className="flex min-h-80 flex-col items-center justify-center gap-6 py-10">
-                    <div className="px-4 text-sm font-bold">Something went wrong. Please try again.</div>
-                    <ActionButton className="w-auto flex-none whitespace-nowrap" onClick={onRetry}>
-                        Refresh
-                    </ActionButton>
-                </div>
+                <NoResultsFallback
+                    illustration={PageErrorIcon}
+                    message="Failed to load"
+                    action={
+                        <ActionButton className="w-auto flex-none whitespace-nowrap" onClick={onRetry}>
+                            Retry
+                        </ActionButton>
+                    }
+                    className="min-h-80"
+                />
             )}
             {/* Raw message and stack help on dev, Preview and staging; production users never see them. */}
             {IS_PRODUCTION ? null : <CrashDetails {...error} />}

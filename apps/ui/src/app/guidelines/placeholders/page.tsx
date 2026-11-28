@@ -1,10 +1,10 @@
 import BetHistoryEmptyIcon from '@dimensiondev/assets/bet-history-empty.svg';
 import ChatHistoryEmptyIcon from '@dimensiondev/assets/chat-history-empty.svg';
 import EmptyStatusIcon from '@dimensiondev/assets/empty-status.svg';
-import FireflyAvatarFallbackIcon from '@dimensiondev/assets/firefly-avatar-fallback.svg';
-import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import GhostAnonymousIcon from '@dimensiondev/assets/ghost-anonymous.svg';
+import ProtectedIcon from '@dimensiondev/assets/protected.svg';
 import PageErrorIcon from '@dimensiondev/assets/radar.svg';
+import SuspendedIcon from '@dimensiondev/assets/suspended.svg';
 import SwapEmptyIcon from '@dimensiondev/assets/swap-empty.svg';
 import WalletEmptyIcon from '@dimensiondev/assets/wallet-empty.svg';
 import { Source } from '@dimensiondev/enums';
@@ -98,12 +98,12 @@ export default function PlaceholdersPage() {
 
             <Group
                 title="Failed pictures"
-                description="apps/web Image picks one of three data URIs from @dimensiondev/ui/fallbackImages after a URL fails. The default is the wide rectangle. Square is requested explicitly in apps/web and is the default in apps/wallet Image (including bet position, history, and settle images)."
+                description="apps/web Image picks one of three data URIs from @dimensiondev/ui/fallbackImages after a URL fails. The default is the wide rectangle. Square is requested explicitly in apps/web (including prediction events) and is the default in apps/wallet Image."
             >
                 <Card
                     title="Wide rectangle"
                     file="@dimensiondev/ui/fallbackImages (FALLBACK_RECTANGLE_LIGHT / DARK)"
-                    used="Default for apps/web Image: post grids, article images, compose uploads, banners, video thumbnails. The framed picture stays small so it reads as a gap, not as content."
+                    used="Default for apps/web Image: post grids, article images, compose uploads, banners, video thumbnails, and Frame V1 cards. The framed picture stays small so it reads as a gap, not as content."
                 >
                     <ThemePair
                         light={FALLBACK_RECTANGLE_LIGHT}
@@ -113,8 +113,8 @@ export default function PlaceholdersPage() {
                 </Card>
                 <Card
                     title="Square"
-                    file="@dimensiondev/ui/fallbackImages (FALLBACK_SQUARE_LIGHT / DARK)"
-                    used='apps/web Image fallback="square" (a sport logo URL that fails). Also the default failed image in apps/wallet Image, including bet event, position, history, and settle thumbnails.'
+                    file="@dimensiondev/ui/fallbackImages (FALLBACK_SQUARE_LIGHT / DARK); apps/web/public/image/fallback-square-light.svg for OG"
+                    used='apps/web Image fallback="square" (PredictionEventImage, sport logos), non-person OG fallbacks (tokens, coins, channels, prediction events), and the default failed image in apps/wallet Image.'
                 >
                     <ThemePair light={FALLBACK_SQUARE_LIGHT} dark={FALLBACK_SQUARE_DARK} alt="Square placeholder" />
                 </Card>
@@ -129,15 +129,6 @@ export default function PlaceholdersPage() {
                         alt="Mini app cover placeholder"
                     />
                 </Card>
-                <Card
-                    title="Prediction event"
-                    file="Drawn in PredictionEventImage from packages/assets/firefly-monochrome.svg"
-                    used="Replaces the event image on error, on a #f2f2f2 ground in both themes. The same glyph at 15px is the product mark in the post header and next to notification times; those are not placeholders."
-                >
-                    <span className="flex size-16 items-center justify-center rounded-lg bg-[#f2f2f2]">
-                        <FireflyMonochromeIcon className="size-8 text-[#bdbdbd]" aria-hidden />
-                    </span>
-                </Card>
             </Group>
 
             <Group
@@ -148,7 +139,7 @@ export default function PlaceholdersPage() {
                     title="Profile avatar"
                     file="@dimensiondev/ui/fallbackImages (FALLBACK_AVATAR_LIGHT / DARK); apps/web/public/image/firefly-light-avatar.svg for OG"
                     used={
-                        'Avatar, TraderAvatar, Image fallback="avatar", and the Open Graph fallback. AppKit uses the app icon, not this file.'
+                        'Avatar, EditProfileAvatar (when the saved picture is a stamp identicon), TraderAvatar, Image fallback="avatar", and person Open Graph fallbacks. AppKit uses the app icon, not this file.'
                     }
                 >
                     <span className="inline-flex overflow-hidden rounded-full">
@@ -158,13 +149,6 @@ export default function PlaceholdersPage() {
                             alt="Firefly avatar placeholder"
                         />
                     </span>
-                </Card>
-                <Card
-                    title="Edit-profile stamp"
-                    file="packages/assets/firefly-avatar-fallback.svg"
-                    used="EditProfileAvatar, when the saved picture is a stamp.fyi identicon. The same person as the profile avatar, painted with --color-third on --color-light-bg."
-                >
-                    <FireflyAvatarFallbackIcon className="size-24" aria-hidden />
                 </Card>
                 <Card
                     title="Token letter"
@@ -206,21 +190,21 @@ export default function PlaceholdersPage() {
                 <Card
                     title="Wallet empty list"
                     file="packages/assets/wallet-empty.svg"
-                    used="Passed as the NoResultsFallback icon for wallet send, deposit, and token lists. md (120×96), text-third."
+                    used="Passed as the NoResultsFallback illustration for wallet send, deposit, and token lists. md (120×96), text-third."
                 >
                     <EmptySpot illustration={WalletEmptyIcon} message="No data" />
                 </Card>
                 <Card
                     title="Swap history"
                     file="packages/assets/swap-empty.svg"
-                    used="SwapTimeline, as the NoResultsFallback icon when the signed-in history is empty. lg (160×128), text-third."
+                    used="SwapTimeline, as the NoResultsFallback illustration when the signed-in history is empty. lg (160×128), text-third."
                 >
                     <EmptySpot illustration={SwapEmptyIcon} message="No swap history" />
                 </Card>
                 <Card
                     title="Bet history"
                     file="packages/assets/bet-history-empty.svg"
-                    used="Bet positions, open orders, and history. lg (160×128), or sm (80×64) on the compact history row."
+                    used="Bet positions, open orders, and history. md (120×96), text-third."
                 >
                     <EmptySpot illustration={BetHistoryEmptyIcon} message="No bet history" />
                 </Card>
@@ -232,9 +216,23 @@ export default function PlaceholdersPage() {
                     <EmptySpot illustration={ChatHistoryEmptyIcon} message="No chats yet" />
                 </Card>
                 <Card
+                    title="Protected account"
+                    file="packages/assets/protected.svg"
+                    used="Profile feed, replies, and media lists when the account's posts are protected. lg (160×128), text-third."
+                >
+                    <EmptySpot illustration={ProtectedIcon} message="These posts are protected" />
+                </Card>
+                <Card
+                    title="Suspended account"
+                    file="packages/assets/suspended.svg"
+                    used="SuspendedAccountFallback when a profile is suspended. lg (160×128), text-third."
+                >
+                    <EmptySpot illustration={SuspendedIcon} message="Suspended" />
+                </Card>
+                <Card
                     title="Page error"
                     file="packages/assets/radar.svg"
-                    used="LoadErrorFallback for a failed page or panel (lg 160×128, md 120×96; sm stays text only). apps/web not-found pages keep the empty inbox. A blank browser window under a magnifier. currentColor, text-third, same tones as the other spots."
+                    used="LoadErrorFallback for a failed page or panel across web, wallet, and chat (lg 160×128, md 120×96; sm stays text only). apps/web not-found pages keep the empty inbox. A blank browser window under a magnifier. currentColor, text-third, same tones as the other spots."
                 >
                     <EmptySpot illustration={PageErrorIcon} message="Failed to load" />
                 </Card>

@@ -20,7 +20,7 @@ import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getSharerHandle } from '#/helpers/getSharerHandle.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isCrossChainSwap } from '#/helpers/isCrossChainSwap.js';
-import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
+import { OG_FALLBACK_AVATAR, OG_FALLBACK_IMAGE, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getSwapActivityByHash } from '#/providers/firefly/endpoint/getSwapActivityByHash.js';
 import type { SwapActivity } from '#/providers/types/Firefly.js';
@@ -33,8 +33,8 @@ const COPY_TRADE_BUTTON_SVG = getPublicUrl('/svg/copy-trade-button.svg');
 const SWAP_OG_BACKGROUND_SVG = getPublicUrl('/svg/swap-og-background.svg');
 
 async function SwapOpenGraphImage({ swap, sharerHandle }: { swap: SwapActivity; sharerHandle?: string | null }) {
-    const fromToken = await fetchImageAsBase64(swap.from_token?.logo, OG_FALLBACK_AVATAR);
-    const toToken = await fetchImageAsBase64(swap.to_token?.logo, OG_FALLBACK_AVATAR);
+    const fromToken = await fetchImageAsBase64(swap.from_token?.logo, OG_FALLBACK_IMAGE);
+    const toToken = await fetchImageAsBase64(swap.to_token?.logo, OG_FALLBACK_IMAGE);
 
     const chainIconUrl = getChainIcon(swap.chain_id);
     const chainIcon = await fetchImageAsBase64(chainIconUrl);

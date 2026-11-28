@@ -160,9 +160,6 @@ msgstr "水"
 msgid "{0} members"
 msgstr "{0} メンバー"
 
-msgid "Load failed"
-msgstr "読み込みに失敗しました"
-
 msgid "30-day average"
 msgstr "30日平均"
 
@@ -678,8 +675,8 @@ msgstr "買い / ロング"
 msgid "Bought"
 msgstr "購入済み"
 
-msgid "ENS lookup failed. Please try again."
-msgstr "ENS の検索に失敗しました。再試行してください。"
+msgid "Failed to look up ENS"
+msgstr "ENS の検索に失敗しました"
 
 msgid "List Skills"
 msgstr "スキル一覧"
@@ -2446,9 +2443,6 @@ msgstr "注文をキャンセル中..."
 msgid "Unpin"
 msgstr "ピン留め解除"
 
-msgid "Something went wrong"
-msgstr "エラーが発生しました"
-
 msgid "Telegram chats will appear here."
 msgstr "Telegram のチャットがここに表示されます。"
 
@@ -3590,8 +3584,8 @@ msgstr "検索..."
 msgid "Function"
 msgstr "関数"
 
-msgid "Failed to search. Please try again."
-msgstr "検索に失敗しました。再試行してください。"
+msgid "Failed to search"
+msgstr "検索に失敗しました"
 
 msgid "Decrease limit price"
 msgstr "指値価格を下げる"

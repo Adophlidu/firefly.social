@@ -2,6 +2,7 @@ import { NetworkType, Source } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { SearchIcon } from '@dimensiondev/icons/SearchIcon';
 import type { ErrorPageProps } from '@dimensiondev/types';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils/pageable';
@@ -48,29 +49,11 @@ import { fireflyWorkerEndpoint } from '#/providers/firefly/worker.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 function SearchRecipientQueryErrorFallback({ reset }: ErrorPageProps) {
-    return (
-        <div className="flex w-full flex-1 flex-col items-center justify-center gap-3">
-            <p className="text-sm text-secondary">
-                <Trans>Failed to search. Please try again.</Trans>
-            </p>
-            <button className="rounded-lg bg-highlight px-4 py-2 text-sm font-semibold text-white" onClick={reset}>
-                <Trans>Retry</Trans>
-            </button>
-        </div>
-    );
+    return <LoadErrorFallback size="md" fill message={<Trans>Failed to search</Trans>} onRetry={reset} />;
 }
 
 function EnsLookupErrorFallback({ reset }: ErrorPageProps) {
-    return (
-        <div className="flex w-full flex-1 flex-col items-center justify-center gap-3">
-            <p className="text-sm text-secondary">
-                <Trans>ENS lookup failed. Please try again.</Trans>
-            </p>
-            <button className="rounded-lg bg-highlight px-4 py-2 text-sm font-semibold text-white" onClick={reset}>
-                <Trans>Retry</Trans>
-            </button>
-        </div>
-    );
+    return <LoadErrorFallback size="md" fill message={<Trans>Failed to look up ENS</Trans>} onRetry={reset} />;
 }
 
 /** The typed value itself was an address or ENS domain — the pick renders address-first (FW-8232). */

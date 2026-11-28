@@ -1,9 +1,8 @@
 'use client';
 
-import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
-import { PredictionPlatform } from '@dimensiondev/enums';
+import type { PredictionPlatform } from '@dimensiondev/enums';
 import { cn } from '@dimensiondev/utils/cn';
-import { memo, type SyntheticEvent, useCallback, useState } from 'react';
+import { memo } from 'react';
 
 import { Image, type ImageProps } from '#/components/Image.js';
 
@@ -13,46 +12,13 @@ interface PredictionEventImageProps extends ImageProps {
     height: number;
 }
 
-const platformDefaultImages: Record<PredictionPlatform, string | null> = {
-    [PredictionPlatform.Polymarket]: null,
-    [PredictionPlatform.Opinion]: null,
-};
-
 export const PredictionEventImage = memo<PredictionEventImageProps>(function PredictionEventImage({
-    platform,
+    platform: _platform,
     className,
     width,
     height,
-    onError,
     ...rest
 }) {
-    const [useFireflyFallback, setUseFireflyFallback] = useState(false);
-
-    const fallbackImageUrl = platformDefaultImages[platform];
-    const handleError = useCallback(
-        (e: SyntheticEvent<HTMLImageElement>) => {
-            onError?.(e);
-            if (!fallbackImageUrl) {
-                setUseFireflyFallback(true);
-            }
-        },
-        [fallbackImageUrl, onError],
-    );
-
-    if (useFireflyFallback) {
-        return (
-            <div
-                className={cn('flex items-center justify-center rounded-lg bg-[#f2f2f2]', className)}
-                style={{
-                    width,
-                    height,
-                }}
-            >
-                <FireflyMonochromeIcon className="text-[#bdbdbd]" width={width / 2} height={height / 2} />
-            </div>
-        );
-    }
-
     return (
         <div
             className={cn('relative overflow-hidden rounded-lg', className)}
@@ -67,9 +33,8 @@ export const PredictionEventImage = memo<PredictionEventImageProps>(function Pre
                 fill
                 quality={75}
                 className="object-cover"
-                fallback={fallbackImageUrl}
+                fallback="square"
                 sizes="(max-width: 768px) 15vw, (max-width: 1400px) 10vw, 90px"
-                onError={handleError}
             />
         </div>
     );

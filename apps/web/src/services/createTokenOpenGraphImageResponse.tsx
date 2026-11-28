@@ -1,27 +1,20 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { resolveTokenLogoURL } from '@dimensiondev/utils/resolveTokenLogoURL';
 import { getChainIcon } from '@dimensiondev/web3/chains/getChainIcon';
 import type { CoinGeckoToken } from '@dimensiondev/workers-token';
 import { ImageResponse } from 'next/og.js';
-import type { HTMLProps } from 'react';
 
 import { fetchImageAsBase64FromUrls } from '#/helpers/fetchAvatarAsBase64.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
+import { OG_FALLBACK_IMAGE, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
-const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.svg');
 const OG_BACKGROUND = getPublicUrl('/image/profile-og-background.png');
 const OG_AVATAR_SIZE = 284;
 const BASE_FONT_FAMILY = ['Bedstead'];
 const CJK_FONT_FAMILY = ['NotoSansSC'];
 const CJK_CHARACTER_REGEX = /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Hangul}/u;
-
-function Image({ src, ...props }: Pick<HTMLProps<'img'>, 'src' | 'alt' | 'width' | 'height' | 'style'>) {
-    return <img alt="img" {...props} src={src} />;
-}
 
 function getFontPreferences(text: string): string[] {
     return CJK_CHARACTER_REGEX.test(text) ? [...CJK_FONT_FAMILY, ...BASE_FONT_FAMILY] : BASE_FONT_FAMILY;
@@ -63,10 +56,10 @@ async function TokenOpenGraphImage({ token, chainId }: TokenOpenGraphImageProps)
     const subtitle = formatTokenSubtitle(token);
     const avatarBase64 = await fetchImageAsBase64FromUrls(
         resolveTokenLogoCandidates(token, chainId),
-        OG_FALLBACK_AVATAR,
+        OG_FALLBACK_IMAGE,
     );
     const chainIconUrl = resolveChainIconUrl(chainId ?? token.chainId);
-    const chainIconBase64 = chainIconUrl ? await fetchImageAsBase64FromUrls([chainIconUrl], OG_FALLBACK_AVATAR) : null;
+    const chainIconBase64 = chainIconUrl ? await fetchImageAsBase64FromUrls([chainIconUrl]) : null;
     const displayNameFontFamily = getFontPreferences(displayName);
     const subtitleFontFamily = getFontPreferences(subtitle);
 
@@ -108,7 +101,7 @@ async function TokenOpenGraphImage({ token, chainId }: TokenOpenGraphImageProps)
                     }}
                 >
                     <Image
-                        src={avatarBase64 ?? OG_FALLBACK_AVATAR}
+                        src={avatarBase64 ?? OG_FALLBACK_IMAGE}
                         alt="og-token"
                         style={{
                             width: `${OG_AVATAR_SIZE}px`,

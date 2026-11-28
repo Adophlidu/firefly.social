@@ -192,9 +192,6 @@ msgstr "暗号資産相場"
 msgid "Ended"
 msgstr "終了"
 
-msgid "Could not load this shared conversation."
-msgstr "この共有会話を読み込めませんでした。"
-
 msgid "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
 msgstr "USDC を持っていて、Arbitrum で利回りを得たいです。おすすめは何ですか？"
 
@@ -1813,8 +1810,8 @@ msgstr "ブックマーク"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 取引量"
 
-msgid "Shared conversation not found."
-msgstr "共有された会話が見つかりません。"
+msgid "Shared conversation not found"
+msgstr "共有された会話が見つかりません"
 
 msgid "Publish Skill"
 msgstr "スキルを公開"

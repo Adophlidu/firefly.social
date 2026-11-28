@@ -21,7 +21,7 @@ import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getSharerHandle } from '#/helpers/getSharerHandle.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
+import { OG_FALLBACK_AVATAR, OG_FALLBACK_IMAGE, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getPerpsDetail } from '#/providers/firefly/perps/getPerpsDetail.js';
 import type { PerpsActivity } from '#/providers/types/Firefly.js';
@@ -58,7 +58,7 @@ async function PerpsOpenGraphImage({
     const walletAddress = activity.wallet || activity.owner;
     const coinName = toPerpsCoinDisplayName(activity.coin);
     const logoUrl = activity.coin_info?.logo ?? resolvePerpsMarketIconUrl(activity.coin);
-    const coinLogo = await fetchImageAsBase64(logoUrl, OG_FALLBACK_AVATAR);
+    const coinLogo = await fetchImageAsBase64(logoUrl, OG_FALLBACK_IMAGE);
 
     const avatarUrl = activity.displayInfo?.avatar || getStampAvatarByProfileId(Source.Wallet, walletAddress);
     const avatar = await fetchImageAsBase64(avatarUrl, OG_FALLBACK_AVATAR);

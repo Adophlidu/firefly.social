@@ -195,9 +195,6 @@ msgstr "Cotizaciones cripto"
 msgid "Ended"
 msgstr "Finalizado"
 
-msgid "Could not load this shared conversation."
-msgstr "No se pudo cargar esta conversación compartida."
-
 msgid "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
 msgstr "Tengo USDC y quiero obtener algo de rendimiento en Arbitrum. ¿Qué me recomiendas?"
 
@@ -1830,8 +1827,8 @@ msgstr "Añadir a marcadores"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} vol."
 
-msgid "Shared conversation not found."
-msgstr "Conversación compartida no encontrada."
+msgid "Shared conversation not found"
+msgstr "Conversación compartida no encontrada"
 
 msgid "Publish Skill"
 msgstr "Publicar habilidad"

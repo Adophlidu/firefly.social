@@ -2,6 +2,7 @@ import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { AlertCircleIcon } from '@dimensiondev/icons/AlertCircleIcon';
 import { CheckIcon } from '@dimensiondev/icons/CheckIcon';
 import { CopyIcon } from '@dimensiondev/icons/CopyIcon';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { cn } from '@dimensiondev/utils/cn';
 import { formatTokenAddress } from '@dimensiondev/web3/utils/formatAddress';
@@ -10,7 +11,6 @@ import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { portfolioAccountLabel } from '#/components/AccountSelectorCard.js';
-import { Button } from '#/components/Button.js';
 import type { PortfolioAccount } from '#/components/FireflyWallet/accountActions.js';
 
 /**
@@ -60,15 +60,11 @@ export const DepositAddressBlock = memo(function DepositAddressBlock({ address }
 /** The deposit address could not be loaded: an error and a retry instead of an eternal spinner (FW-8270). */
 export const DepositAddressError = memo(function DepositAddressError({ onRetry }: { onRetry: () => void }) {
     return (
-        <div className="flex w-full flex-col items-center gap-3 py-10 text-center">
-            <AlertCircleIcon width={32} height={32} className="text-ui-v2-text-tertiary" aria-hidden />
-            <p className="text-sm leading-5 text-ui-v2-text-secondary">
-                <Trans>Failed to load the deposit address</Trans>
-            </p>
-            <Button variant="secondary" size="sm" onClick={onRetry}>
-                <Trans>Retry</Trans>
-            </Button>
-        </div>
+        <LoadErrorFallback
+            size="md"
+            message={<Trans>Failed to load the deposit address</Trans>}
+            onRetry={onRetry}
+        />
     );
 });
 

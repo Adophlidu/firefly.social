@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 export const EmojiPickerPlaceholder = memo(function EmojiPickerPlaceholder() {
     return (
-        <div className="flex h-[300px] w-[350px] max-w-full items-center justify-center rounded-lg bg-[#222222] md:max-w-none">
+        <div className="bg-primaryBottom flex h-[300px] w-[350px] max-w-full items-center justify-center rounded-lg md:max-w-none dark:bg-[#222222]">
             <LoadingIcon />
         </div>
     );

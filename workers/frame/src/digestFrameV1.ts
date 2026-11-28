@@ -197,7 +197,7 @@ export async function digestFrameV1(url: string, html: string, c: Context): Prom
         title: metadata.title ?? 'Untitled Frame',
         version: 'vNext',
         image: {
-            url: imageUrl ?? '/image/frame-fallback.png',
+            url: imageUrl ?? '',
             alt: imageAlt ? imageAlt : undefined,
             width: image.width,
             height: image.height,

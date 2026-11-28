@@ -1,6 +1,7 @@
 'use client';
 
 import { ChatReadOnlyTip } from '@dimensiondev/ui/ChatReadOnlyTip';
+import { LoadErrorFallback } from '@dimensiondev/ui/LoadErrorFallback';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NotFound, type NotFoundLinkProps } from '@dimensiondev/ui/NotFound';
 import { t } from '@lingui/core/macro';
@@ -65,6 +66,7 @@ function HostChatLink({ href, className, children }: NotFoundLinkProps) {
  */
 export function SharePage({ shareId }: SharePageProps) {
     const [state, setState] = useState<ShareLoadState>({ status: 'loading' });
+    const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
         let cancelled = false;
@@ -84,14 +86,14 @@ export function SharePage({ shareId }: SharePageProps) {
         return () => {
             cancelled = true;
         };
-    }, [shareId]);
+    }, [shareId, attempt]);
 
     let body: ReactNode;
     if (state.status === 'missing') {
         body = (
             <div className="flex size-full flex-col">
                 <NotFound
-                    text={t`Shared conversation not found.`}
+                    text={t`Shared conversation not found`}
                     search={{ text: t`Start a new chat`, href: '/' }}
                     LinkComponent={HostChatLink}
                 />
@@ -100,7 +102,7 @@ export function SharePage({ shareId }: SharePageProps) {
     } else if (state.status === 'error') {
         body = (
             <div className="flex size-full flex-col">
-                <NotFound text={t`Could not load this shared conversation.`} LinkComponent={HostChatLink} />
+                <LoadErrorFallback fill message={t`Failed to load`} onRetry={() => setAttempt((count) => count + 1)} />
             </div>
         );
     } else if (state.status === 'ready') {

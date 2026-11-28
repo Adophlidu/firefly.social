@@ -5877,8 +5877,8 @@ msgstr "Ask about this excerpt"
 msgid "Comment"
 msgstr "Comment"
 
-msgid "You haven't traded this token."
-msgstr "You haven't traded this token."
+msgid "You haven't traded this token"
+msgstr "You haven't traded this token"
 
 msgid "Non-sanctioned address."
 msgstr "Non-sanctioned address."
@@ -7955,8 +7955,8 @@ msgstr "Unmute"
 msgid "Search token"
 msgstr "Search token"
 
-msgid "No one you follow has traded this token."
-msgstr "No one you follow has traded this token."
+msgid "No one you follow has traded this token"
+msgstr "No one you follow has traded this token"
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"

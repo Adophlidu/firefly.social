@@ -162,9 +162,6 @@ msgstr "Wed"
 msgid "{0} members"
 msgstr "{0} members"
 
-msgid "Load failed"
-msgstr "Load failed"
-
 msgid "30-day average"
 msgstr "30-day average"
 
@@ -682,8 +679,8 @@ msgstr "Buy / Long"
 msgid "Bought"
 msgstr "Bought"
 
-msgid "ENS lookup failed. Please try again."
-msgstr "ENS lookup failed. Please try again."
+msgid "Failed to look up ENS"
+msgstr "Failed to look up ENS"
 
 msgid "List Skills"
 msgstr "List Skills"
@@ -2459,9 +2456,6 @@ msgstr "Cancelling order..."
 msgid "Unpin"
 msgstr "Unpin"
 
-msgid "Something went wrong"
-msgstr "Something went wrong"
-
 msgid "Telegram chats will appear here."
 msgstr "Telegram chats will appear here."
 
@@ -3607,8 +3601,8 @@ msgstr "Search..."
 msgid "Function"
 msgstr "Function"
 
-msgid "Failed to search. Please try again."
-msgstr "Failed to search. Please try again."
+msgid "Failed to search"
+msgstr "Failed to search"
 
 msgid "Decrease limit price"
 msgstr "Decrease limit price"

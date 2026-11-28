@@ -160,9 +160,6 @@ msgstr "수"
 msgid "{0} members"
 msgstr "멤버 {0}명"
 
-msgid "Load failed"
-msgstr "불러오기 실패"
-
 msgid "30-day average"
 msgstr "30일 평균"
 
@@ -678,8 +675,8 @@ msgstr "매수 / 롱"
 msgid "Bought"
 msgstr "구매됨"
 
-msgid "ENS lookup failed. Please try again."
-msgstr "ENS 조회에 실패했습니다. 다시 시도해 주세요."
+msgid "Failed to look up ENS"
+msgstr "ENS 조회에 실패했습니다"
 
 msgid "List Skills"
 msgstr "스킬 목록"
@@ -2446,9 +2443,6 @@ msgstr "주문 취소 중..."
 msgid "Unpin"
 msgstr "고정 해제"
 
-msgid "Something went wrong"
-msgstr "오류가 발생했습니다"
-
 msgid "Telegram chats will appear here."
 msgstr "Telegram 채팅이 여기에 표시됩니다."
 
@@ -3590,8 +3584,8 @@ msgstr "검색..."
 msgid "Function"
 msgstr "함수"
 
-msgid "Failed to search. Please try again."
-msgstr "검색 실패. 다시 시도해 주세요."
+msgid "Failed to search"
+msgstr "검색에 실패했습니다"
 
 msgid "Decrease limit price"
 msgstr "지정가 내리기"

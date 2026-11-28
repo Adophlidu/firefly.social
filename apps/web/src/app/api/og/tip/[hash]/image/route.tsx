@@ -16,7 +16,7 @@ import { getMaintainAccountInfo } from '#/helpers/getMaintainAccountInfo.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
+import { OG_FALLBACK_AVATAR, OG_FALLBACK_IMAGE, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getTipsTransactionDetail } from '#/providers/firefly/endpoint/getTipsTransactionDetail.js';
 import type { TipsDetail } from '#/providers/types/Firefly.js';
@@ -54,7 +54,7 @@ async function fetchAvatarImageAsBase64(info: { avatar?: string; fireflyUid?: st
 }
 
 async function TipOpenGraphImage({ tip }: { tip: TipsDetail }) {
-    const tokenIcon = await fetchImageAsBase64(tip.token_icon, OG_FALLBACK_AVATAR);
+    const tokenIcon = await fetchImageAsBase64(tip.token_icon, OG_FALLBACK_IMAGE);
     const tokenAmount = Number(tip.amount);
     const tokenSymbol = tip.token_symbol;
     const tokenUSDValue = multipliedBy(tip.token_price, tip.amount);

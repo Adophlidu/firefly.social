@@ -1,4 +1,3 @@
-import FallbackAvatarSVG from '@dimensiondev/assets/firefly-avatar-fallback.svg';
 import { FIREFLY_STAMP_URL } from '@dimensiondev/constants/static';
 import { Avatar } from '@dimensiondev/ui/Avatar';
 import { useFormContext, useWatch } from 'react-hook-form';
@@ -9,8 +8,6 @@ export function EditProfileAvatar({ pfp, name, size = 108 }: { pfp: string; name
     const { control } = useFormContext();
     const value = useWatch({ control, name }) as File;
     const data = useObjectUrl(value);
-    if (pfp?.startsWith(FIREFLY_STAMP_URL)) {
-        return <FallbackAvatarSVG width={size} height={size} className="rounded-full border border-secondaryLine" />;
-    }
-    return <Avatar src={data || pfp} size={size} alt="avatar" />;
+    const src = data || (pfp?.startsWith(FIREFLY_STAMP_URL) ? '' : pfp);
+    return <Avatar src={src} size={size} alt="avatar" className="border border-secondaryLine" />;
 }

@@ -5845,8 +5845,8 @@ msgstr "이 발췌문에 대해 질문하기"
 msgid "Comment"
 msgstr "댓글"
 
-msgid "You haven't traded this token."
-msgstr "이 토큰을 거래한 적이 없습니다."
+msgid "You haven't traded this token"
+msgstr "이 토큰을 거래한 적이 없습니다"
 
 msgid "Non-sanctioned address."
 msgstr "제재 대상이 아닌 주소입니다."
@@ -7913,8 +7913,8 @@ msgstr "숨김 해제"
 msgid "Search token"
 msgstr "토큰 검색"
 
-msgid "No one you follow has traded this token."
-msgstr "팔로우한 사람 중 이 토큰을 거래한 사람이 없습니다."
+msgid "No one you follow has traded this token"
+msgstr "팔로우한 사람 중 이 토큰을 거래한 사람이 없습니다"
 
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "탐색 - Farcaster, Lens, Bluesky 인기 클럽 - Firefly"

@@ -1,5 +1,7 @@
+'use client';
+
 import { cn } from '@dimensiondev/utils/cn';
-import { memo } from 'react';
+import { memo, useState } from 'react';
 
 interface ContactAvatarProps {
     name: string;
@@ -25,6 +27,9 @@ export const ContactAvatar = memo(function ContactAvatar({
     isOnline = false,
     size = 'md',
 }: ContactAvatarProps) {
+    const [failedUrl, setFailedUrl] = useState<string | null>(null);
+    const showImage = Boolean(avatarUrl) && failedUrl !== avatarUrl;
+
     return (
         <span className="relative inline-flex shrink-0" aria-label={name}>
             <span
@@ -34,18 +39,23 @@ export const ContactAvatar = memo(function ContactAvatar({
                     avatarClassName,
                 )}
             >
-                {avatarUrl ? (
+                {showImage ? (
                     <>
                         {/* Orb avatars can use user-defined hosts that are not compatible with Next Image's allowlist. */}
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={avatarUrl} alt="" className="size-full object-cover" />
+                        <img
+                            src={avatarUrl}
+                            alt=""
+                            className="size-full object-cover"
+                            onError={() => setFailedUrl(avatarUrl ?? null)}
+                        />
                     </>
                 ) : (
                     initials
                 )}
             </span>
             {isOnline ? (
-                <span className="border-primaryBottom absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 bg-[#42C776]" />
+                <span className="border-primaryBottom absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 bg-[#42C776]" />
             ) : null}
         </span>
     );

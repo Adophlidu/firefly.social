@@ -192,9 +192,6 @@ msgstr "加密行情"
 msgid "Ended"
 msgstr "已结束"
 
-msgid "Could not load this shared conversation."
-msgstr "无法加载此分享对话。"
-
 msgid "I have USDC and want to earn some yield on Arbitrum. What do you recommend?"
 msgstr "我有 USDC，想在 Arbitrum 上赚点收益，有什么推荐？"
 
@@ -1813,8 +1810,8 @@ msgstr "收藏"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 交易量"
 
-msgid "Shared conversation not found."
-msgstr "未找到分享的对话。"
+msgid "Shared conversation not found"
+msgstr "未找到分享的对话"
 
 msgid "Publish Skill"
 msgstr "发布技能"

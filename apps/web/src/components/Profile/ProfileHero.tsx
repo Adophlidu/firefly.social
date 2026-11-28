@@ -73,6 +73,7 @@ export function ProfileHero({
                         alt=""
                         fill
                         sizes="160px"
+                        fallback={false}
                         className="scale-125 transform-gpu object-cover blur-md"
                     />
                 ) : null}

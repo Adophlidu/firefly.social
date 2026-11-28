@@ -15,7 +15,7 @@ import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 import { getSharerHandle } from '#/helpers/getSharerHandle.js';
-import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
+import { OG_FALLBACK_IMAGE, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { type GameMarketOgData, resolveGameMarketOgData } from '#/helpers/prediction/resolveGameMarketOgData.js';
 import {
     compareScorePair,
@@ -460,7 +460,7 @@ async function PredictionEventOgImage({
     const gameData = resolveGameMarketOgData(event);
     if (gameData) return GameMarketOgImage({ gameData });
 
-    const eventImage = await fetchImageAsBase64(event.image, OG_FALLBACK_AVATAR);
+    const eventImage = await fetchImageAsBase64(event.image, OG_FALLBACK_IMAGE);
     const isSingleMarket = event.markets.length === 1;
 
     let priceHistory: Array<Record<string, string | number>> | null = null;

@@ -13,7 +13,7 @@ import { fetchImageAsBase64 } from '#/helpers/fetchAvatarAsBase64.js';
 import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
-import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
+import { OG_FALLBACK_IMAGE, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { resolveChannelName } from '#/helpers/resolveChannelName.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
@@ -82,7 +82,7 @@ interface ChannelOpenGraphImageProps {
 async function ChannelOpenGraphImage({ channel }: ChannelOpenGraphImageProps) {
     const displayName = resolveChannelName(channel);
     const subtitle = formatChannelSubtitle(channel);
-    const avatarBase64 = await fetchImageAsBase64(channel.imageUrl, OG_FALLBACK_AVATAR);
+    const avatarBase64 = await fetchImageAsBase64(channel.imageUrl, OG_FALLBACK_IMAGE);
     const displayNameFontFamily = getFontPreferences(displayName);
     const subtitleFontFamily = getFontPreferences(subtitle);
 
