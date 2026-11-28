@@ -13,17 +13,38 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 
+msgid "Period net"
+msgstr "Neto del periodo"
+
 msgid "Interacted Failed"
 msgstr "Interacción fallida"
 
 msgid "Copy to clipboard"
 msgstr "Copiar al portapapeles"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# voto"
+msgstr[1] "# votos"
+
+msgid "Checking 1 market"
+msgstr "Consultando 1 mercado"
+
 msgid "Waiting for the transaction to confirm..."
 msgstr "Esperando la confirmación de la transacción..."
 
 msgid "Close all positions"
 msgstr "Cerrar todas las posiciones"
+
+msgid "Volume"
+msgstr "Volumen"
+
+msgid "Updated todos"
+msgstr "Tareas actualizadas"
+
+msgid "Older"
+msgstr "Anteriores"
 
 msgid "To"
 msgstr "Para"
@@ -37,6 +58,15 @@ msgstr "Tarifa de servicio"
 msgid "Market order prices cannot be modified."
 msgstr "No se pueden modificar los precios de las órdenes de mercado."
 
+msgid "In progress"
+msgstr "En curso"
+
+msgid "Explored {count} sources"
+msgstr "Exploró {count} fuentes"
+
+msgid "BTC Funding Rate"
+msgstr "Tasa de financiación de BTC"
+
 msgid "Failed to connect wallet."
 msgstr "Error al conectar la billetera."
 
@@ -49,30 +79,69 @@ msgstr "Ver órdenes"
 msgid "Trading crypto and stock assets"
 msgstr "Opera con cripto y acciones"
 
+msgid "AHR999 Indicator"
+msgstr "Indicador AHR999"
+
+msgid "Get the app"
+msgstr "Descargar la app"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
+msgid "Follower"
+msgid_plural "Followers"
+msgstr[0] "Seguidor"
+msgstr[1] "Seguidores"
+
 msgid "Review typed data request"
 msgstr "Revisar solicitud de datos tipados"
+
+msgid "News Headlines"
+msgstr "Titulares de noticias"
 
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid cobra una comisión fija de retiro de {EXECUTION_FEE} USDC para cubrir los costes de gas de Arbitrum."
 
+msgid "{displayName} authorization failed."
+msgstr "La autorización de {displayName} falló."
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "Flujos de ETF spot de ETH en Hong Kong"
+
 msgid "Programs"
 msgstr "Programas"
 
+msgid "Making 1 Etherscan request"
+msgstr "Haciendo 1 solicitud a Etherscan"
+
+msgid "Thu"
+msgstr "Jue"
+
 msgid "Open Orders"
 msgstr "Órdenes abiertas"
+
+msgid "New conversation"
+msgstr "Nueva conversación"
 
 #. placeholder {0}: pusdTokenFallback.symbol
 msgid "Available: {availableText} {0}"
 msgstr "Disponible: {availableText} {0}"
 
+msgid "Made {count} wallet lookups"
+msgstr "Consultó {count} wallets"
+
 msgid "Show assets < 1 USD"
 msgstr "Mostrar activos menores a 1 USD"
+
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "¿Permitir que el sandbox acceda a <0>{sandboxHost}</0>?"
 
 msgid "Updating your balance..."
 msgstr "Actualizando su saldo..."
 
 msgid "Minimum order value is {minimumOrderValue} USDC."
 msgstr "El valor mínimo de la orden es de {minimumOrderValue} USDC."
+
+msgid "Thinking…"
+msgstr "Pensando…"
 
 msgid "Type"
 msgstr "Tipo"
@@ -86,8 +155,21 @@ msgstr "Historial"
 msgid "Funding"
 msgstr "Financiación"
 
+msgid "Wed"
+msgstr "Mié"
+
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "{0} miembros"
+
 msgid "Load failed"
 msgstr "Error al cargar"
+
+msgid "30-day average"
+msgstr "Media de 30 días"
+
+msgid "Failed to load this wallet"
+msgstr "No se pudo cargar esta billetera"
 
 msgid "Failed to disable authentication"
 msgstr "Error al deshabilitar la autenticación"
@@ -107,11 +189,23 @@ msgstr "Actividades de la cuenta"
 msgid "Positions"
 msgstr "Posiciones"
 
+msgid "Expand"
+msgstr "Expandir"
+
+msgid "Fear"
+msgstr "Miedo"
+
+msgid "Stale"
+msgstr "Desactualizado"
+
 msgid "Alphabetically"
 msgstr "Alfabéticamente"
 
 msgid "Automatically claim your winnings and close resolved markets. Once enabled, resolved positions will be settled into your balance without manual actions."
 msgstr "Reclama automáticamente tus ganancias y cierra los mercados resueltos. Una vez activado, las posiciones resueltas se liquidarán en tu saldo sin acciones manuales."
+
+msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
+msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
 
 msgid "in your Firefly wallet"
 msgstr "en su billetera Firefly"
@@ -119,17 +213,29 @@ msgstr "en su billetera Firefly"
 msgid "This action will be submitted to Hyperliquid. Please confirm to continue."
 msgstr "Esta acción se enviará a Hyperliquid. Confirma para continuar."
 
+msgid "Save Skill"
+msgstr "Guardar habilidad"
+
 msgid "Skip reviews"
 msgstr "Omitir revisión"
 
 msgid "Est. Liq. Price(USDC)"
 msgstr "Precio Liq. est.(USDC)"
 
+msgid "Previous 7 Days"
+msgstr "Últimos 7 días"
+
+msgid "Being lazy"
+msgstr "Es perezosa"
+
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "Su frase de recuperación es como una contraseña, manténgala en secreto."
 
 msgid "Available to Trade"
 msgstr "Disponible para operar"
+
+msgid "Open"
+msgstr "Abrir"
 
 msgid "Enter a valid limit price."
 msgstr "Introduce un precio límite válido."
@@ -138,11 +244,26 @@ msgstr "Introduce un precio límite válido."
 msgid "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
 msgstr "Firefly nunca custodia tus fondos. Tu cuenta en Hyperliquid: <0>{0}<1/></0>"
 
+msgid "No bookmarks yet"
+msgstr "Aún no hay marcadores"
+
 msgid "EVM & Solana"
 msgstr "EVM y Solana"
 
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "Mínimo {MINIMUM_WITHDRAWAL} USDC"
+
+msgid "Previous month"
+msgstr "Mes anterior"
+
+msgid "FDV"
+msgstr "FDV"
+
+msgid "Crypto Quotes"
+msgstr "Cotizaciones cripto"
+
+msgid "Ended"
+msgstr "Finalizado"
 
 msgid "Enter a valid order price."
 msgstr "Introduce un precio de orden válido."
@@ -156,27 +277,63 @@ msgstr "Caduca el {dayEtDateText} ET"
 msgid "Failed to create predict wallet. {message}"
 msgstr "No se pudo crear la billetera de predicciones. {message}"
 
+msgid "More"
+msgstr "Más"
+
 msgid "Sell / Short"
 msgstr "Vender / Short"
 
+msgid "Made {count} on-chain lookups"
+msgstr "Consultó {count} datos on-chain"
+
+msgid "View votes"
+msgstr "Ver votos"
+
 msgid "Free"
 msgstr "Gratis"
+
+msgid "Opinion"
+msgstr "Opinión"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {Exitoso} fail {Fallido} other {Fallido}}"
 
+msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
+msgstr "Nombre de usuario solo puede contener letras minúsculas, números y -, y no debe empezar con -"
+
 msgid "Missed this round, but the next prediction is waiting for you!"
 msgstr "¡Se perdió esta ronda, pero la próxima predicción lo está esperando!"
+
+msgid "Rename"
+msgstr "Cambiar nombre"
+
+msgid "Querying 1 social network"
+msgstr "Consultando 1 red social"
 
 msgid "Upgrade Now"
 msgstr "Actualizar ahora"
 
+msgid "{head} among {total} identities"
+msgstr "{head} entre {total} identidades"
+
 msgid "Firefly wallets"
 msgstr "Billeteras Firefly"
 
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
+msgid "Member"
+msgid_plural "Members"
+msgstr[0] "Miembro"
+msgstr[1] "Miembros"
+
+msgid "Scroll tabs right"
+msgstr "Desplazar pestañas a la derecha"
+
 msgid "Activities"
 msgstr "Actividades"
+
+msgid "{displayName} authorization completed."
+msgstr "Autorización de {displayName} completada."
 
 msgid "SL Price"
 msgstr "Precio de SL"
@@ -184,8 +341,23 @@ msgstr "Precio de SL"
 msgid "Stop Limit"
 msgstr "Stop Limit"
 
+msgid "Ran {count} commands"
+msgstr "Ejecutó {count} comandos"
+
+msgid "Search Casts"
+msgstr "Buscar Casts"
+
+msgid "Stream unavailable."
+msgstr "Transmisión no disponible."
+
+msgid "native token"
+msgstr "token nativo"
+
 msgid "Quote Updated — Review Again"
 msgstr "Cotización actualizada — Revisar de nuevo"
+
+msgid "Extreme fear"
+msgstr "Miedo extremo"
 
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
@@ -194,14 +366,26 @@ msgstr "Su dirección de {0}"
 msgid "Avg"
 msgstr "Prom."
 
+msgid "Allowance spender"
+msgstr "Gastador de la autorización"
+
 msgid "Claim winnings"
 msgstr "Reclamar ganancias"
 
 msgid "Transaction nonce error. Please try again."
 msgstr "Error de nonce en la transacción. Inténtelo nuevamente."
 
+msgid "User Name must start with a letter/number, only _ allowed in between"
+msgstr "Nombre de Usuario debe comenzar con una letra/número, solo se permite _ entre caracteres"
+
 msgid "Trading perpetuals on Hyperliquid"
 msgstr "Opera perpetuos en Hyperliquid"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
+msgid "# cast"
+msgid_plural "# casts"
+msgstr[0] "# Cast"
+msgstr[1] "# Casts"
 
 msgid "Multichain"
 msgstr "Multicadena"
@@ -211,17 +395,38 @@ msgstr "Multicadena"
 msgid "{0} {1} in your Firefly wallet"
 msgstr "{0} {1} en su billetera Firefly"
 
+msgid "BTC New Addresses"
+msgstr "Direcciones nuevas de BTC"
+
 msgid "Failed to deposit."
 msgstr "No se pudo depositar."
 
+msgid "Commands"
+msgstr "Comandos"
+
+msgid "Stablecoin Market Cap"
+msgstr "Capitalización de stablecoins"
+
+msgid "Bottom zone"
+msgstr "Zona de suelo"
+
+msgid "Get Tweet"
+msgstr "Obtener tweet"
+
 msgid "Pay"
 msgstr "Pagar"
+
+msgid "Next date"
+msgstr "Fecha siguiente"
 
 msgid "Turn On"
 msgstr "Activar"
 
 msgid "MAX"
 msgstr "MÁX"
+
+msgid "{formatted} raw units"
+msgstr "{formatted} unidades base"
 
 msgid "Solana"
 msgstr "Solana"
@@ -232,6 +437,9 @@ msgstr "No se encontró la billetera"
 msgid "Failed to claim winnings"
 msgstr "Error al reclamar las ganancias"
 
+msgid "{displayName} authorization declined."
+msgstr "Autorización de {displayName} rechazada."
+
 msgid "Enter a valid TP/SL price."
 msgstr "Introduce un precio de TP/SL válido."
 
@@ -241,6 +449,12 @@ msgstr "Añadir margen"
 msgid "Claim requested"
 msgstr "Reclamo solicitado"
 
+msgid "Jump to question"
+msgstr "Ir a la pregunta"
+
+msgid "Sticker"
+msgstr "Pegatina"
+
 msgid "This action will be submitted to Hyperliquid."
 msgstr "Esta acción se enviará a Hyperliquid."
 
@@ -249,6 +463,18 @@ msgstr "Revisar"
 
 msgid "Token Contract"
 msgstr "Contrato del token"
+
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+msgid "Tell us more"
+msgstr "Cuéntanos más"
+
+msgid "Market Cap"
+msgstr "Capitalización de mercado"
+
+msgid "Search Users"
+msgstr "Buscar usuarios"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "¿Confirmar el restablecimiento del PIN? Por su seguridad, esta acción requiere enviar un código de verificación a su correo de recuperación para confirmar su identidad."
@@ -277,6 +503,9 @@ msgstr "Entiendo"
 msgid "Deposit submitted. Funds will appear on Hyperliquid shortly."
 msgstr "Depósito enviado. Los fondos aparecerán en Hyperliquid en breve."
 
+msgid "Made with AI"
+msgstr "Hecho con IA"
+
 msgid "Stocks"
 msgstr "Acciones"
 
@@ -286,20 +515,58 @@ msgstr "Su clave privada"
 msgid "Choose Account"
 msgstr "Elegir cuenta"
 
+msgid "Approve first"
+msgstr "Aprobar primero"
+
 msgid "Retry"
 msgstr "Reintentar"
+
+msgid "Get Post"
+msgstr "Obtener publicación"
 
 msgid "Show less"
 msgstr "Mostrar menos"
 
+msgid "Remove quote"
+msgstr "Quitar cita"
+
+msgid "raw units"
+msgstr "unidades base"
+
+msgid "RootData Hot People"
+msgstr "Personas destacadas de RootData"
+
+msgid "DefiLlama Request"
+msgstr "Solicitud de DefiLlama"
+
+msgid "Mini App"
+msgstr "Mini App"
+
 msgid "Tokens"
 msgstr "Tokens"
+
+msgid "The connection closed before the agent finished."
+msgstr "La conexión se cerró antes de que el agente terminara."
+
+#. placeholder {0}: formatUnits(value.toString(), 18)
+#. placeholder {1}: shortAddress(transaction.to ?? '')
+msgid "Send {0} {symbol} to {1}"
+msgstr "Enviar {0} {symbol} a {1}"
 
 msgid "Skip"
 msgstr "Omitir"
 
+msgid "Wait zone"
+msgstr "Zona de espera"
+
 msgid "Copied"
 msgstr "Copiado"
+
+msgid "Scroll right"
+msgstr "Desplazar a la derecha"
+
+msgid "Sign this structured data with your Firefly wallet?"
+msgstr "¿Firmar estos datos estructurados con tu cartera Firefly?"
 
 msgid "Action failed."
 msgstr "La acción ha fallado."
@@ -310,6 +577,9 @@ msgstr "Una comisión de servicio del {feeRate} por orden, más las comisiones d
 msgid "Close order form"
 msgstr "Cerrar formulario de orden"
 
+msgid "Checking risk"
+msgstr "Comprobando riesgo"
+
 msgid "Total"
 msgstr "Total"
 
@@ -317,8 +587,24 @@ msgstr "Total"
 msgid "via {0}"
 msgstr "a través de {0}"
 
+#. placeholder {0}: classified.chainName
+msgid "Send this transaction from your Firefly wallet on {0}?"
+msgstr "¿Enviar esta transacción desde tu cartera Firefly en {0}?"
+
+msgid "Failed"
+msgstr "Fallido"
+
 msgid "To Address"
 msgstr "Dirección de destino"
+
+msgid "These posts are protected"
+msgstr "Estas publicaciones están protegidas"
+
+msgid "The author is muted by you."
+msgstr "El autor está silenciado por ti."
+
+msgid "Bookmarks"
+msgstr "Marcadores"
 
 msgid "A 6-digit verification code has been sent to your email. Please enter the code to complete verification."
 msgstr "Se ha enviado un código de verificación de 6 dígitos a su correo. Ingrese el código para completar la verificación."
@@ -326,8 +612,17 @@ msgstr "Se ha enviado un código de verificación de 6 dígitos a su correo. Ing
 msgid "Failed to load the deposit address"
 msgstr "No se pudo cargar la dirección de depósito"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Ratio long/short de BTC en Binance (4 h)"
+
+msgid "Search Identity"
+msgstr "Buscar identidad"
+
 msgid "Approved"
 msgstr "Aprobado"
+
+msgid "Only people who follow you"
+msgstr "Solo las personas que te siguen"
 
 msgid "Margin Mode"
 msgstr "Modo de margen"
@@ -341,6 +636,9 @@ msgstr "El nuevo correo electrónico ingresado es igual al actual. Ingrese una d
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
 msgstr "Todas tus posiciones se cerrarán a precio de mercado. Las órdenes abiertas independientes no se verán afectadas. Las órdenes TP/SL relacionadas son procesadas automáticamente por Hyperliquid. Las opciones no se verán afectadas."
 
+msgid "{platform} post"
+msgstr "Publicación de {platform}"
+
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "La cantidad mínima de margen es de 0,01 USDC."
 
@@ -350,17 +648,33 @@ msgstr "Reclamar ganancias"
 msgid "Confirm"
 msgstr "Confirmar"
 
+msgid "Search Tweets"
+msgstr "Buscar tweets"
+
 msgid "Domain chain ID"
 msgstr "ID de cadena del dominio"
 
 msgid "Assets to Release"
 msgstr "Activos a liberar"
 
+msgid "Loading token details"
+msgstr "Cargando detalles del token"
+
 msgid "Predict on Polymarket"
 msgstr "Predecir en Polymarket"
 
+msgid "Outcome proposed: {outcomeLabel}"
+msgstr "Resultado propuesto: {outcomeLabel}"
+
 msgid "Keep Your Recovery Phrase Safe"
 msgstr "Mantenga su frase de recuperación segura"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend {formatted} of the token at {0}"
+msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
+
+msgid "Forget"
+msgstr "Olvidar"
 
 msgid "Buy / Long"
 msgstr "Comprar / Long"
@@ -371,6 +685,9 @@ msgstr "Comprado"
 msgid "ENS lookup failed. Please try again."
 msgstr "Error al consultar ENS. Inténtelo nuevamente."
 
+msgid "List Skills"
+msgstr "Listar habilidades"
+
 msgid "From Address"
 msgstr "Dirección de origen"
 
@@ -380,8 +697,17 @@ msgstr "Posición cerrada"
 msgid "No Route Found"
 msgstr "No se encontró ruta"
 
+msgid "Type something here..."
+msgstr "Escribe algo aquí..."
+
+msgid "Made 1 Etherscan request"
+msgstr "Hizo 1 solicitud a Etherscan"
+
 msgid "Symbol"
 msgstr "Símbolo"
+
+msgid "Chats"
+msgstr "Chats"
 
 msgid "Failed to enable authentication"
 msgstr "Error al habilitar la autenticación"
@@ -404,6 +730,25 @@ msgstr "Colocando orden..."
 msgid "Orders are matched on Hyperliquid"
 msgstr "Las órdenes se ejecutan en Hyperliquid"
 
+msgid "Remember"
+msgstr "Recordar"
+
+msgid "Making {count} on-chain lookups"
+msgstr "Consultando {count} datos on-chain"
+
+msgid "OKX Market"
+msgstr "Mercado de OKX"
+
+msgid "Made 1 wallet lookup"
+msgstr "Consultó 1 wallet"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "{0} reposts"
+
+msgid "Retry Stream"
+msgstr "Reintentar Transmisión"
+
 msgid "Set Recovery Email"
 msgstr "Establecer correo de recuperación"
 
@@ -415,6 +760,12 @@ msgstr "Más billeteras"
 
 msgid "Enable Auto Redeem"
 msgstr "Activar el canje automático"
+
+msgid "Made {count} trade lookups"
+msgstr "Consultó {count} datos de trading"
+
+msgid "Unrecoverable player error."
+msgstr "Error irrecuperable del reproductor."
 
 msgid "Market not found"
 msgstr "Mercado no encontrado"
@@ -428,11 +779,31 @@ msgstr "Tu depósito se ha acreditado en tu cuenta."
 msgid "Won"
 msgstr "Ganado"
 
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend {formatted} {0}"
+msgstr "Aprobar que {who} gaste {formatted} {0}"
+
 msgid "Fiat deposit via bank, Apple Pay or card"
 msgstr "Depósito fiduciario vía banco, Apple Pay o tarjeta"
 
+msgid "Scroll tabs left"
+msgstr "Desplazar pestañas a la izquierda"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr "¿Aprobar la autorización del token y enviar esta transacción desde tu cartera Firefly en {0}?"
+
+msgid "US Spot BTC ETF Flows"
+msgstr "Flujos de ETF spot de BTC en EE. UU."
+
 msgid "Failed to load image."
 msgstr "No se pudo cargar la imagen."
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "Solo los seguidores aprobados pueden ver estas publicaciones. Para solicitar acceso, haz clic en Seguir."
+
+msgid "ETFs"
+msgstr "ETF"
 
 msgid "Failed to update position settings."
 msgstr "No se pudo actualizar la configuración de la posición."
@@ -469,8 +840,14 @@ msgstr "Esperando a que los fondos lleguen a su billetera Firefly..."
 msgid "Price"
 msgstr "Precio"
 
+msgid "Grep"
+msgstr "Grep"
+
 msgid "Take profit"
 msgstr "take profit"
+
+msgid "Get Profile"
+msgstr "Obtener perfil"
 
 msgid "Withdrawing and sending..."
 msgstr "Retirando y enviando..."
@@ -484,11 +861,26 @@ msgstr "Habilitar omisión de revisión"
 msgid "Manage your risk on individual positions by restricting the amount of margin allocated to each. If the margin ratio of an isolated position reaches 100%, the position will be liquidated. Margin can be added or removed to individual positions in this mode."
 msgstr "Gestiona el riesgo de cada posición individual limitando la cantidad de margen asignada a cada una. Si el ratio de margen de una posición aislada alcanza el 100%, la posición será liquidada. En este modo, el margen se puede añadir o retirar de posiciones individuales."
 
+msgid "Failed to load GIFs"
+msgstr "No se pudieron cargar los GIF"
+
+msgid "Host"
+msgstr "Anfitrión"
+
+msgid "ETH Staking Ratio"
+msgstr "Ratio de staking de ETH"
+
 msgid "This feature is currently unavailable in your region."
 msgstr "Esta función no está disponible actualmente en tu región."
 
+msgid "Open in new tab"
+msgstr "Abrir en una pestaña nueva"
+
 msgid "Connection taking longer than expected"
 msgstr "La conexión está tardando más de lo esperado"
+
+msgid "Extreme greed"
+msgstr "Codicia extrema"
 
 msgid "Order failed."
 msgstr "La orden ha fallado."
@@ -496,11 +888,26 @@ msgstr "La orden ha fallado."
 msgid "Predict Wallet Pay"
 msgstr "Pago con billetera de predicciones"
 
+msgid "Recents"
+msgstr "Recientes"
+
+msgid "Used {count} tools"
+msgstr "Usó {count} herramientas"
+
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "La orden caduca a la próxima medianoche ET ({dayEtDateText} ET)."
 
+msgid "Derivatives"
+msgstr "Derivados"
+
+msgid "User Name is not available"
+msgstr "Nombre de Usuario no está disponible"
+
 msgid "with"
 msgstr "con"
+
+msgid "Ask anything"
+msgstr "Pregunta lo que quieras"
 
 msgid "Submitting your withdrawal..."
 msgstr "Enviando su retiro..."
@@ -509,8 +916,20 @@ msgstr "Enviando su retiro..."
 msgid "{receiveTokenText} {0}"
 msgstr "{receiveTokenText} {0}"
 
+msgid "JSON"
+msgstr "JSON"
+
 msgid "shares"
 msgstr "acciones"
+
+msgid "Upload failed"
+msgstr "Error al subir"
+
+msgid "Archive"
+msgstr "Archivar"
+
+msgid "Get Cast"
+msgstr "Obtener Cast"
 
 msgid "Position Size"
 msgstr "Tamaño de la posición"
@@ -521,6 +940,15 @@ msgstr "Acciones"
 msgid "Market metadata is unavailable."
 msgstr "Los metadatos del mercado no están disponibles."
 
+msgid "Queried 1 social network"
+msgstr "Consultó 1 red social"
+
+msgid "Win rate"
+msgstr "Tasa de acierto"
+
+msgid "Save File"
+msgstr "Guardar archivo"
+
 msgid "Your prediction account will be ready shortly."
 msgstr "Su cuenta de predicciones estará lista en breve."
 
@@ -530,26 +958,60 @@ msgstr "La cantidad supera el margen disponible."
 msgid "Change Recovery Email"
 msgstr "Cambiar correo de recuperación"
 
+msgid "FINAL"
+msgstr "FINAL"
+
 msgid "Approving…"
 msgstr "Aprobando…"
 
 msgid "Select Account"
 msgstr "Selecciona la cuenta"
 
+msgid "7D"
+msgstr "7D"
+
+msgid "Wallet Transactions"
+msgstr "Transacciones de wallet"
+
+msgid "Unsupported message"
+msgstr "Mensaje no compatible"
+
 msgid "Transaction Hash"
 msgstr "Hash de transacción"
+
+msgid "Suggested answers"
+msgstr "Respuestas sugeridas"
 
 msgid "Not enough gas to pay the network fee."
 msgstr "Gas insuficiente para pagar la comisión de red."
 
+msgid "Continue with Apple"
+msgstr "Continuar con Apple"
+
+msgid "Connect to {sourceName}"
+msgstr "Conectar con {sourceName}"
+
 msgid "Are you sure you want to cancel this order?<0/>Once cancelled, it cannot be restored."
 msgstr "¿Está seguro de que desea cancelar esta orden?<0/>Una vez cancelada, no podrá restaurarse."
+
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} pp"
+
+msgid "{completed} of {total} done"
+msgstr "{completed} de {total} hechas"
 
 msgid "Avg. Price"
 msgstr "Precio prom."
 
+msgid "Show details"
+msgstr "Mostrar detalles"
+
 msgid "Failed to disable Auto Redeem"
 msgstr "No se pudo desactivar el canje automático"
+
+msgid "Tomorrow"
+msgstr "Mañana"
 
 msgid "Margin Required"
 msgstr "Margen requerido"
@@ -557,17 +1019,47 @@ msgstr "Margen requerido"
 msgid "TP/SL"
 msgstr "Beneficio/Pérdida"
 
+msgid "Allow Domain"
+msgstr "Permitir dominio"
+
+msgid "Top traders (positions)"
+msgstr "Top traders (posiciones)"
+
 msgid "The position or order is no longer available. Refresh the web page and try again."
 msgstr "La posición o la orden ya no está disponible. Actualiza la página web e inténtalo de nuevo."
+
+msgid "Preview Site"
+msgstr "Vista previa del sitio"
 
 msgid "You won"
 msgstr "Ganó"
 
+msgid "Disputed"
+msgstr "En disputa"
+
+msgid "Empty list"
+msgstr "Lista vacía"
+
+msgid "Failed to load this market"
+msgstr "No se pudo cargar este mercado"
+
 msgid "Action"
 msgstr "Acción"
 
+msgid "Editing 1 file"
+msgstr "Editando 1 archivo"
+
 msgid "Fund via Firefly Wallet"
 msgstr "Fondear con Firefly Wallet"
+
+msgid "or"
+msgstr "o"
+
+msgid "Making {etherscanCount} Etherscan requests"
+msgstr "Haciendo {etherscanCount} solicitudes a Etherscan"
+
+msgid "Polymarket Traders"
+msgstr "Traders de Polymarket"
 
 msgid "No open positions"
 msgstr "Sin posiciones abiertas"
@@ -587,8 +1079,17 @@ msgstr "Cancelar todas las órdenes"
 msgid "Switching to Unified Account…"
 msgstr "Cambiando a Cuenta unificada…"
 
+msgid "DeFiUnited Supporter"
+msgstr "DeFiUnited Colaborador"
+
+msgid "PDF"
+msgstr "PDF"
+
 msgid "Recent"
 msgstr "Recientes"
+
+msgid "Making 1 wallet lookup"
+msgstr "Consultando 1 wallet"
 
 msgid "Cross"
 msgstr "Cruzado"
@@ -605,17 +1106,41 @@ msgstr "Máx."
 msgid "Transaction Detail"
 msgstr "Detalle de la transacción"
 
+msgid "Querying {networks} social networks"
+msgstr "Consultando {networks} redes sociales"
+
 msgid "Wallet or market is unavailable."
 msgstr "La cartera o el mercado no están disponibles."
 
+msgid "Bio should not exceed {extra} characters"
+msgstr "La biografía no debe exceder {extra} caracteres"
+
+msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
+msgstr "\"{primaryType}\" es una autorización de gasto, no un mensaje simple. Firmarla permite al titular mover tus tokens sin más confirmación. Asegúrate de saber qué token, quién gasta y cuánto."
+
 msgid "Slippage"
 msgstr "Deslizamiento"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "ETH Staked"
+msgstr "ETH en staking"
+
+msgid "Failed to load this token"
+msgstr "No se pudo cargar este token"
 
 msgid "Select Recipient"
 msgstr "Seleccionar destinatario"
 
 msgid "Token categories"
 msgstr "Categorías de tokens"
+
+msgid "Processing…"
+msgstr "Procesando…"
+
+msgid "Final Outcome"
+msgstr "Resultado Final"
 
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
@@ -638,11 +1163,26 @@ msgstr "No hay más historial"
 msgid "Recovery Email"
 msgstr "Correo de recuperación"
 
+msgid "Making {count} wallet lookups"
+msgstr "Consultando {count} wallets"
+
+msgid "Port {port}"
+msgstr "Puerto {port}"
+
 msgid "Account Creating"
 msgstr "Creando cuenta"
 
 msgid "Market Close"
 msgstr "Cierre a mercado"
+
+msgid "Send Transaction"
+msgstr "Enviar transacción"
+
+msgid "Closed"
+msgstr "Cerrado"
+
+msgid "Sun"
+msgstr "Dom"
 
 msgid "Transaction failed: minimum return amount not reached. Try increasing slippage."
 msgstr "Transacción fallida: no se alcanzó el monto mínimo de retorno. Intente aumentar el deslizamiento."
@@ -650,8 +1190,14 @@ msgstr "Transacción fallida: no se alcanzó el monto mínimo de retorno. Intent
 msgid "Transaction was rejected."
 msgstr "La transacción fue rechazada."
 
+msgid "Feed"
+msgstr "Noticias"
+
 msgid "Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC required"
 msgstr "Se requiere un mínimo de {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Inicia sesión o regístrate en Firefly"
 
 msgid "Est. Closed PnL"
 msgstr "PnL cerrado est."
@@ -668,11 +1214,29 @@ msgstr "Los contratos perpetuos no están disponibles en tu región."
 msgid "Place Order"
 msgstr "Realizar orden"
 
+msgid "Net assets"
+msgstr "Activos netos"
+
 msgid "available"
 msgstr "disponible"
 
+msgid "No Telegram chats yet"
+msgstr "Aún no hay chats de Telegram"
+
 msgid "Waiting for funds…"
 msgstr "Esperando los fondos…"
+
+msgid "User Name should not be blank"
+msgstr "Nombre de usuario no debe estar vacío"
+
+msgid "View sources"
+msgstr "Ver fuentes"
+
+msgid "Bash"
+msgstr "Bash"
+
+msgid "Traded"
+msgstr "Operaciones"
 
 msgid "The withdrawn funds have not arrived in your wallet yet."
 msgstr "Los fondos retirados aún no han llegado a su cartera."
@@ -689,6 +1253,9 @@ msgstr "Error en el puente"
 msgid "Enter new PIN"
 msgstr "Ingresar nuevo PIN"
 
+msgid "Live site"
+msgstr "Sitio en vivo"
+
 msgid "Perpetuals history"
 msgstr "Historial de perpetuos"
 
@@ -697,6 +1264,9 @@ msgstr "Billetera de pago"
 
 msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
 msgstr "Firefly cobra una comisión de servicio del {feeRate} en cada orden de Perpetuos. Apruébala una vez para empezar a operar."
+
+msgid "Don't like the style"
+msgstr "No me gusta el estilo"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "Controla el apalancamiento utilizado para las posiciones de {coin}. El apalancamiento máximo es {max}x."
@@ -707,8 +1277,18 @@ msgstr "No se encontró ninguna ruta con liquidez"
 msgid "Margin can only be added to isolated positions."
 msgstr "Solo se puede añadir margen a posiciones aisladas."
 
+msgid "User Name should not exceed {extra} characters"
+msgstr "El nombre de usuario no debe exceder {extra} caracteres"
+
 msgid "Open orders"
 msgstr "Órdenes abiertas"
+
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend UNLIMITED {0}"
+msgstr "Aprobar que {who} gaste una cantidad ILIMITADA de {0}"
+
+msgid "Ports {list} · {path}"
+msgstr "Puertos {list} · {path}"
 
 msgid "Copy address"
 msgstr "Copiar dirección"
@@ -716,8 +1296,23 @@ msgstr "Copiar dirección"
 msgid "Remove from Position"
 msgstr "Quitar de la posición"
 
+msgid "Loading {count} skills"
+msgstr "Cargando {count} habilidades"
+
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>para liberar</1>"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
+msgid "# identity"
+msgid_plural "# identities"
+msgstr[0] "# identidad"
+msgstr[1] "# identidades"
+
+msgid "Failed to load history"
+msgstr "No se pudo cargar el historial"
+
+msgid "Today"
+msgstr "Hoy"
 
 msgid "None"
 msgstr "Ninguno"
@@ -728,8 +1323,14 @@ msgstr "Sus fondos ya están en su billetera de predicciones."
 msgid "Filter out transactions less than $0.1"
 msgstr "Filtrar transacciones inferiores a $0.1"
 
+msgid "Index"
+msgstr "Índice"
+
 msgid "From"
 msgstr "Desde"
+
+msgid "Rejected"
+msgstr "Rechazado"
 
 msgid "Order placed"
 msgstr "Orden colocada"
@@ -737,11 +1338,26 @@ msgstr "Orden colocada"
 msgid "Failed to place buy order. "
 msgstr "Error al colocar la orden de compra. "
 
+msgid "Sign Transaction"
+msgstr "Firmar transacción"
+
 msgid "Domain"
 msgstr "Dominio"
 
 msgid "PIN is acceptable, but consider adding more unique digits."
 msgstr "El PIN es aceptable, pero considere agregar más dígitos únicos."
+
+msgid "Using {count} tools"
+msgstr "Usando {count} herramientas"
+
+msgid "Making 1 on-chain lookup"
+msgstr "Consultando 1 dato on-chain"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Connect OKX"
+msgstr "Conectar OKX"
 
 msgid "Installed"
 msgstr "Instalado"
@@ -758,8 +1374,14 @@ msgstr "Resultado"
 msgid "Enter a take-profit or stop-loss price."
 msgstr "Introduce un precio de toma de ganancias o de límite de pérdidas."
 
+msgid "Net worth"
+msgstr "Patrimonio"
+
 msgid "Send Amount"
 msgstr "Importe a enviar"
+
+msgid "Send Solana Transaction"
+msgstr "Enviar transacción de Solana"
 
 msgid "Failed to upgrade"
 msgstr "Error al actualizar"
@@ -777,14 +1399,32 @@ msgstr "No se pueden agregar fondos a la cuenta de predicciones."
 msgid "Available: {0} {symbol}"
 msgstr "Disponible: {0} {symbol}"
 
+msgid "Article"
+msgstr "Artículo"
+
+msgid "Active"
+msgstr "Activo"
+
 msgid "Back to Bets"
 msgstr "Volver a las apuestas"
+
+msgid "Needs your approval"
+msgstr "Requiere tu aprobación"
+
+msgid "Thought"
+msgstr "Pensamiento"
 
 msgid "Please login to view security settings."
 msgstr "Inicie sesión para ver la configuración de seguridad."
 
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "Se desconocen los decimales del token, así que la cantidad se muestra en unidades base (la unidad más pequeña que cuenta el contrato). No la leas como una cantidad de tokens enteros."
+
 msgid "Post with image"
 msgstr "Publicar con imagen"
+
+msgid "Total Crypto Market Cap"
+msgstr "Capitalización total cripto"
 
 msgid "Close Short"
 msgstr "Cerrar Short"
@@ -795,6 +1435,9 @@ msgstr "en"
 msgid "Domain name"
 msgstr "Nombre del dominio"
 
+msgid "Preview sticker"
+msgstr "Vista previa de la pegatina"
+
 msgid "Receive at least"
 msgstr "Recibir al menos"
 
@@ -804,14 +1447,35 @@ msgstr "No se puede abrir este mercado."
 msgid "Unified Account required"
 msgstr "Se requiere una Cuenta unificada"
 
+msgid "Show more"
+msgstr "Mostrar más"
+
+msgid "Funding (1h)"
+msgstr "Financiación (1h)"
+
+msgid "Sign Typed Data"
+msgstr "Firmar datos tipados"
+
 msgid "Approved Failed"
 msgstr "Error al aprobar"
+
+msgid "Mon"
+msgstr "Lun"
+
+msgid "LIVE"
+msgstr "EN VIVO"
 
 msgid "Address, domain, or social handle"
 msgstr "Dirección, dominio o usuario de red social"
 
+msgid "RootData Top Projects"
+msgstr "Proyectos destacados de RootData"
+
 msgid "Rate"
 msgstr "Tasa"
+
+msgid "View {title}"
+msgstr "Ver {title}"
 
 msgid "No more orders"
 msgstr "No hay más órdenes"
@@ -825,14 +1489,47 @@ msgstr "Buscar token o contrato"
 msgid "No more positions"
 msgstr "No hay más posiciones"
 
+msgid "User Name should be at least {extra} characters"
+msgstr "El nombre de usuario debe tener al menos {extra} caracteres"
+
 msgid "Received"
 msgstr "Recibido"
+
+msgid "Scroll left"
+msgstr "Desplazar a la izquierda"
+
+msgid "Web Fetch"
+msgstr "Obtener página"
+
+msgid "DCA zone"
+msgstr "Zona DCA"
 
 msgid "Enter a valid take-profit or stop-loss price."
 msgstr "Introduce un precio válido de toma de ganancias o de límite de pérdidas."
 
+msgid "Streaming…"
+msgstr "Generando…"
+
+msgid "Exploring 1 source"
+msgstr "Explorando 1 fuente"
+
+msgid "Market Data"
+msgstr "Datos de mercado"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr "Aprobar esta tarjeta también aprueba la autorización del token indicada primero. Se envía como una transacción independiente, con su propio gas, antes de esta, salvo que la autorización ya exista."
+
 msgid "Perpetuals account"
 msgstr "Cuenta de perpetuos"
+
+msgid "Next month"
+msgstr "Mes siguiente"
+
+msgid "Worked"
+msgstr "Trabajó"
+
+msgid "Uploading…"
+msgstr "Subiendo…"
 
 msgid "The margin amount is outside the supported range."
 msgstr "La cantidad de margen está fuera del rango admitido."
@@ -843,14 +1540,32 @@ msgstr "Su USDC se depositará directamente desde Arbitrum en su cuenta de Hyper
 msgid "Custom (0.5-100%)"
 msgstr "Personalizado (0.5-100%)"
 
+msgid "Update File"
+msgstr "Actualizar archivo"
+
 msgid "Switch to Unified Account"
 msgstr "Cambiar a Cuenta unificada"
 
 msgid "Upgrade your Firefly prediction account NOW to ensure your predictions continue seamlessly."
 msgstr "Actualice su cuenta de predicciones de Firefly AHORA para asegurar que sus predicciones continúen sin interrupciones."
 
+msgid "Bitcoin network"
+msgstr "Red de Bitcoin"
+
+msgid "Failed to load"
+msgstr "Error al cargar"
+
 msgid "Available to add"
 msgstr "Disponible para añadir"
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
+msgid "# file for {pattern}"
+msgid_plural "# files for {pattern}"
+msgstr[0] "# archivo para {pattern}"
+msgstr[1] "# archivos para {pattern}"
+
+msgid "Search Posts"
+msgstr "Buscar publicaciones"
 
 msgid "Winners"
 msgstr "Ganadores"
@@ -858,14 +1573,26 @@ msgstr "Ganadores"
 msgid "All cross positions share the same cross margin as collateral. In the event of liquidation, your cross margin balance and any remaining open positions under assets in this mode may be forfeited."
 msgstr "Todas las posiciones cruzadas comparten el mismo margen cruzado como garantía. En caso de liquidación, tu saldo de margen cruzado y cualquier posición abierta restante en los activos de este modo podrían perderse."
 
+msgid "Checked 1 market"
+msgstr "Consultó 1 mercado"
+
 msgid "from"
 msgstr "de"
+
+msgid "Ends {endLabel}"
+msgstr "Finaliza {endLabel}"
 
 msgid "Set PIN Code"
 msgstr "Establecer PIN"
 
 msgid "Failed to copy image. Please try again later."
 msgstr "No se pudo copiar la imagen. Inténtalo de nuevo más tarde."
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# cast for {label}"
+msgid_plural "# casts for {label}"
+msgstr[0] "# Cast de {label}"
+msgstr[1] "# Casts de {label}"
 
 msgid "Show balances"
 msgstr "Mostrar saldos"
@@ -876,20 +1603,56 @@ msgstr "Orden cancelada"
 msgid "Sent"
 msgstr "Enviado"
 
+msgid "Collapse"
+msgstr "Contraer"
+
+msgid "Fiat-Backed Stablecoins"
+msgstr "Stablecoins respaldadas por fiat"
+
+msgid "Ran command"
+msgstr "Ejecutó un comando"
+
+msgid "Didn't follow instructions"
+msgstr "No siguió las instrucciones"
+
+msgid "Previous date"
+msgstr "Fecha anterior"
+
 msgid "Copy"
 msgstr "Copiar"
 
 msgid "Amount"
 msgstr "Monto"
 
+msgid "Port {port} · {path}"
+msgstr "Puerto {port} · {path}"
+
+msgid "Wrap"
+msgstr "Ajustar"
+
 msgid "Same prices and liquidity as the official app."
 msgstr "Los mismos precios y liquidez que la app oficial."
+
+msgid "New chat"
+msgstr "Nuevo chat"
 
 msgid "Data"
 msgstr "Datos"
 
+msgid "BTC Transactions"
+msgstr "Transacciones de BTC"
+
+#. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
+msgid "# result for {query}"
+msgid_plural "# results for {query}"
+msgstr[0] "# resultado de {query}"
+msgstr[1] "# resultados de {query}"
+
 msgid "Checking the amount that arrived..."
 msgstr "Comprobando el importe recibido..."
+
+msgid "High effort"
+msgstr "Alto esfuerzo"
 
 msgid "Claim"
 msgstr "Reclamar"
@@ -905,6 +1668,9 @@ msgstr "Enviando su orden..."
 
 msgid "Reload"
 msgstr "Recargar"
+
+msgid "Not staked"
+msgstr "Sin stakear"
 
 msgid "Deposit detected and processing..."
 msgstr "Depósito detectado y procesándose..."
@@ -929,11 +1695,17 @@ msgstr "Ilimitado {0}"
 msgid "Order expires at {dayEtDateText} ET."
 msgstr "La orden caduca el {dayEtDateText} ET."
 
+msgid "Skill Mode"
+msgstr "Modo de la habilidad"
+
 msgid "Next"
 msgstr "Siguiente"
 
 msgid "Tokens Account"
 msgstr "Cuenta de tokens"
+
+msgid "Output truncated"
+msgstr "Salida truncada"
 
 msgid "Show low value assets"
 msgstr "Mostrar activos de bajo valor"
@@ -941,14 +1713,47 @@ msgstr "Mostrar activos de bajo valor"
 msgid "Paste"
 msgstr "Pegar"
 
+msgid "Opinion Markets"
+msgstr "Mercados de Opinion"
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "Explora lo que está pasando on-chain. Conecta, colabora y haz crecer tu influencia."
+
+msgid "Used 1 tool"
+msgstr "Usó 1 herramienta"
+
 msgid "Est. Receive"
 msgstr "Recepción estimada"
 
 msgid "Recipient"
 msgstr "Destinatario"
 
+msgid "Upcoming"
+msgstr "Próximos"
+
+#. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
+msgid "# match for {pattern}"
+msgid_plural "# matches for {pattern}"
+msgstr[0] "# coincidencia de {pattern}"
+msgstr[1] "# coincidencias de {pattern}"
+
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "El modelo no pudo terminar esta respuesta. Inténtalo de nuevo."
+
 msgid "Insufficient Gas"
 msgstr "Gas insuficiente"
+
+msgid "Bad response"
+msgstr "Mala respuesta"
+
+msgid "Blockscout Transaction"
+msgstr "Transacción de Blockscout"
+
+msgid "Thought briefly"
+msgstr "Pensó brevemente"
+
+msgid "Attach"
+msgstr "Adjuntar"
 
 msgid "Back"
 msgstr "Atrás"
@@ -959,18 +1764,40 @@ msgstr "No se puede retirar margen de este mercado."
 msgid "Replaces the current stop loss at {price}"
 msgstr "Reemplaza el stop loss actual en {price}"
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# result for {label}"
+msgid_plural "# results for {label}"
+msgstr[0] "# resultado de {label}"
+msgstr[1] "# resultados de {label}"
+
+msgid "Reply"
+msgstr "Responder"
+
 msgid "Enter an amount"
 msgstr "Ingrese un monto"
+
+#. placeholder {0}: classified.chainName
+msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
+msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquiera que tenga la firma podrá transmitirla más adelante."
 
 #. placeholder {0}: formatPnlUSD(getPositionLoss(position))
 msgid "Lost {0}"
 msgstr "Pérdida de {0}"
 
+msgid "Connect"
+msgstr "Conectar"
+
 msgid "Take Profit Market"
 msgstr "Take Profit Market"
 
+msgid "Select model"
+msgstr "Seleccionar modelo"
+
 msgid "Raw data"
 msgstr "Datos sin procesar"
+
+msgid "Failed to load price data"
+msgstr "No se pudieron cargar los datos de precio"
 
 msgid "Login In Firefly"
 msgstr "Iniciar sesión en Firefly"
@@ -978,11 +1805,20 @@ msgstr "Iniciar sesión en Firefly"
 msgid "There are no open orders."
 msgstr "No hay órdenes abiertas."
 
+msgid "Media post"
+msgstr "Publicación multimedia"
+
 msgid "Order Value"
 msgstr "Valor de la orden"
 
 msgid "Bridge"
 msgstr "Puente"
+
+msgid "Connecting..."
+msgstr "Conectando..."
+
+msgid "Asset-Backed Stablecoins"
+msgstr "Stablecoins respaldadas por activos"
 
 msgid "Failed to switch wallet."
 msgstr "No se pudo cambiar de billetera."
@@ -990,11 +1826,17 @@ msgstr "No se pudo cambiar de billetera."
 msgid "Select Withdraw Account"
 msgstr "Selecciona la cuenta de retiro"
 
+msgid "Hide votes"
+msgstr "Ocultar votos"
+
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "Se requiere un código PIN para realizar esta acción. Actívalo en tu configuración de seguridad."
 
 msgid "No tokens"
 msgstr "Sin tokens"
+
+msgid "Stablecoins"
+msgstr "Stablecoins"
 
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 #. placeholder {0}: formatTokenUSD(availableAmount, { minDisplay: 0.01 })
@@ -1007,8 +1849,14 @@ msgstr "Esta orden se enviará a Hyperliquid. Confirma para continuar."
 msgid "This order cannot be modified."
 msgstr "Esta orden no se puede modificar."
 
+msgid "Etherscan Request"
+msgstr "Solicitud de Etherscan"
+
 msgid "Trade"
 msgstr "Operar"
+
+msgid "Everyone can reply"
+msgstr "Todos pueden responder"
 
 msgid "Action submitted."
 msgstr "Acción enviada."
@@ -1037,11 +1885,20 @@ msgstr "Ver"
 msgid "Review signature request"
 msgstr "Revisar solicitud de firma"
 
+msgid "US Spot ETH ETF Flows"
+msgstr "Flujos de ETF spot de ETH en EE. UU."
+
 msgid "Deposit to trade"
 msgstr "Deposita para operar"
 
 msgid "Same-stock tokens"
 msgstr "Tokens de la misma acción"
+
+msgid "No GIFs found"
+msgstr "No se encontraron GIF"
+
+msgid "Denied"
+msgstr "Denegado"
 
 msgid "Trading History"
 msgstr "Historial de operaciones"
@@ -1049,8 +1906,17 @@ msgstr "Historial de operaciones"
 msgid "Release Now"
 msgstr "Liberar ahora"
 
+msgid "30D"
+msgstr "30D"
+
 msgid "Order failed: {message}"
 msgstr "Orden fallida: {message}"
+
+msgid "Updated todos {count} times"
+msgstr "Actualizó las tareas {count} veces"
+
+msgid "Crypto Metadata"
+msgstr "Metadatos cripto"
 
 msgid "Migrate to Polymarket V2"
 msgstr "Migrar a Polymarket V2"
@@ -1067,11 +1933,27 @@ msgstr "Error de red. Inténtelo nuevamente."
 msgid "Better luck on the next prediction."
 msgstr "Mejor suerte en la próxima predicción."
 
+#. placeholder {0}: transaction.chain_id
+msgid "chain {0}"
+msgstr "cadena {0}"
+
+msgid "Linked"
+msgstr "Vinculado"
+
+msgid "Queried {networks} social networks"
+msgstr "Consultó {networks} redes sociales"
+
 msgid "No tokens found"
 msgstr "No se encontraron tokens"
 
 msgid "Report issue"
 msgstr "Reportar problema"
+
+msgid "Add API key"
+msgstr "Añadir clave de API"
+
+msgid "Updated {name}"
+msgstr "Se actualizó {name}"
 
 msgid "Withdrawing funds to your Firefly wallet..."
 msgstr "Retirando fondos a su billetera Firefly..."
@@ -1085,8 +1967,14 @@ msgstr "Error al establecer el PIN. Inténtelo nuevamente más tarde."
 msgid "Confirming…"
 msgstr "Confirmando…"
 
+msgid "Exchange Info"
+msgstr "Info de exchange"
+
 msgid "Transparent fees"
 msgstr "Comisiones transparentes"
+
+msgid "BTC Futures Volume and Open Interest"
+msgstr "Volumen e interés abierto de futuros de BTC"
 
 msgid "To win"
 msgstr "Para ganar"
@@ -1094,8 +1982,14 @@ msgstr "Para ganar"
 msgid "Add funds to your predict wallet to buy Yes or No on real-world events."
 msgstr "Añade fondos a tu billetera de predicciones para comprar Sí o No en eventos del mundo real."
 
+msgid "Nonce"
+msgstr "Nonce"
+
 msgid "Try again"
 msgstr "Intentar nuevamente"
+
+msgid "Write File"
+msgstr "Escribir archivo"
 
 msgid "Could not verify your PIN settings. Please try again."
 msgstr "No se pudo verificar la configuración de tu PIN. Inténtalo de nuevo."
@@ -1103,8 +1997,17 @@ msgstr "No se pudo verificar la configuración de tu PIN. Inténtalo de nuevo."
 msgid "Something went wrong."
 msgstr "Algo salió mal."
 
+msgid "Connect to Firefly"
+msgstr "Conéctate a Firefly"
+
 msgid "Your funds are on the way..."
 msgstr "Sus fondos están en camino..."
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Ratio long/short de BTC en Binance (1 d)"
+
+msgid "Get Followers"
+msgstr "Obtener seguidores"
 
 msgid "Deposit"
 msgstr "Depositar"
@@ -1120,6 +2023,9 @@ msgstr "{0} disponible"
 msgid "Current Price"
 msgstr "Precio actual"
 
+msgid "Pinned"
+msgstr "Fijados"
+
 msgid "Order expires at the next 12:00 AM ET."
 msgstr "La orden caduca a la próxima medianoche ET."
 
@@ -1128,6 +2034,15 @@ msgstr "La cartera no está disponible."
 
 msgid "Hide microtransactions"
 msgstr "Ocultar microtransacciones"
+
+msgid "OKX Request"
+msgstr "Solicitud de OKX"
+
+msgid "More sign-in options"
+msgstr "Más opciones de inicio de sesión"
+
+msgid "RootData Project"
+msgstr "Proyecto de RootData"
 
 msgid "Contract"
 msgstr "Contrato"
@@ -1140,6 +2055,12 @@ msgstr "Precio de la orden"
 
 msgid "Limit Price"
 msgstr "Precio límite"
+
+msgid "Explored 1 source"
+msgstr "Exploró 1 fuente"
+
+msgid "Wallet List"
+msgstr "Lista de wallets"
 
 msgid "Close position"
 msgstr "Cerrar posición"
@@ -1162,6 +2083,12 @@ msgstr "Vuelva a ingresar el PIN que acaba de establecer para confirmar."
 msgid "Market"
 msgstr "Mercado"
 
+msgid "ERC-20 Allowance"
+msgstr "Allowance ERC-20"
+
+msgid "Executed"
+msgstr "Ejecutado"
+
 msgid "EVM"
 msgstr "EVM"
 
@@ -1171,15 +2098,24 @@ msgstr "Tokens de {sameStockSymbol}"
 msgid "Confirming your transaction..."
 msgstr "Confirmando su transacción..."
 
+msgid "exit {exitCode}"
+msgstr "salida {exitCode}"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "Precio inferior a {0}"
+
+msgid "Hide results"
+msgstr "Ocultar resultados"
 
 msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
 msgstr "Añade USDC a tu billetera de perpetuos para operar en largo o en corto en BTC, ETH y más."
 
 msgid "Failed to cancel TP/SL."
 msgstr "No se pudo cancelar el TP/SL."
+
+msgid "Scan to get the app"
+msgstr "Escanea para descargar la app"
 
 msgid "Refresh"
 msgstr "Actualizar"
@@ -1190,6 +2126,14 @@ msgstr "Cuenta de perpetuos"
 msgid "Receive"
 msgstr "Recibir"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Transfer {formatted} of the token at {0} to {who}"
+msgstr "Transferir {formatted} del token en {0} a {who}"
+
+#. placeholder {0}: classified.bytecodeBytes
+msgid "{0} bytes"
+msgstr "{0} bytes"
+
 msgid "Failed to generate the share image. Please try again."
 msgstr "No se pudo generar la imagen para compartir. Inténtalo de nuevo."
 
@@ -1198,6 +2142,9 @@ msgstr "Hora"
 
 msgid "Explore markets"
 msgstr "Explorar mercados"
+
+msgid "Relevant people"
+msgstr "Personas relevantes"
 
 msgid "Select Network"
 msgstr "Seleccionar red"
@@ -1208,6 +2155,9 @@ msgstr "Margen"
 msgid "Interacted"
 msgstr "Interactuado"
 
+msgid "Deploy contract"
+msgstr "Implementar contrato"
+
 msgid "Mark price is unavailable."
 msgstr "El precio de marca no está disponible."
 
@@ -1217,11 +2167,17 @@ msgstr "Selecciona una billetera EVM y una billetera Solana para las funciones o
 msgid "TP Price"
 msgstr "Precio de TP"
 
+msgid "Session options"
+msgstr "Opciones de la conversación"
+
 msgid "Enter an order size."
 msgstr "Introduce una cantidad de orden."
 
 msgid "Polymarket auto redeem"
 msgstr "Canje automático de Polymarket"
+
+msgid "Web Search"
+msgstr "Búsqueda web"
 
 msgid "The position is no longer available."
 msgstr "La posición ya no está disponible."
@@ -1232,6 +2188,26 @@ msgstr "Precio superior a {0}"
 
 msgid "Deposit address"
 msgstr "Dirección de depósito"
+
+msgid "EVM Transaction Rescue"
+msgstr "Rescate de transacción EVM"
+
+msgid "Sign this message with your Firefly {chain} wallet?"
+msgstr "¿Firmar este mensaje con tu cartera Firefly de {chain}?"
+
+#. placeholder {0}: classified.chainName
+msgid "{0} (testnet — no real value)"
+msgstr "{0} (testnet — sin valor real)"
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7BShow+%23+post%7D+other+%7BShow+%23+posts%7D%7D&pluralize_on=count
+msgid "Show # post"
+msgid_plural "Show # posts"
+msgstr[0] "Mostrar # publicación"
+msgstr[1] "Mostrar # publicaciones"
+msgstr[2] "Mostrar # publicaciones"
+
+msgid "Created {name}"
+msgstr "Se creó {name}"
 
 msgid "Failed to load the wallet. Please refresh the page."
 msgstr "No se pudo cargar la billetera. Actualiza la página."
@@ -1257,8 +2233,21 @@ msgstr "Agregar"
 msgid "Expired"
 msgstr "Caducado"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "{0} seguidores"
+
 msgid "Approve and start trading"
 msgstr "Aprobar y empezar a operar"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# post for {label}"
+msgid_plural "# posts for {label}"
+msgstr[0] "# publicación de {label}"
+msgstr[1] "# publicaciones de {label}"
+
+msgid "Sign Message"
+msgstr "Firmar mensaje"
 
 msgid "Choose a network"
 msgstr "Elegir una red"
@@ -1272,11 +2261,21 @@ msgstr "Recompensas por actividad"
 msgid "Submitting…"
 msgstr "Enviando…"
 
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "{0} me gusta"
+
+msgid "Exploring {count} sources"
+msgstr "Explorando {count} fuentes"
+
 msgid "Check your connection and try again."
 msgstr "Comprueba tu conexión e inténtalo de nuevo."
 
 msgid "Fee payer"
 msgstr "Pagador de la comisión"
+
+msgid "Follow"
+msgstr "Seguir"
 
 msgid "A {firstOrderFeeRate} service fee charged by Firefly"
 msgstr "Comisión de servicio del {firstOrderFeeRate} cobrada por Firefly"
@@ -1284,11 +2283,20 @@ msgstr "Comisión de servicio del {firstOrderFeeRate} cobrada por Firefly"
 msgid "Deposit via Crypto"
 msgstr "Depositar con cripto"
 
+msgid "Remove attached card"
+msgstr "Quitar la tarjeta adjunta"
+
+msgid "The reply was interrupted."
+msgstr "La respuesta se interrumpió."
+
 msgid "Sort closed positions"
 msgstr "Ordenar posiciones cerradas"
 
 msgid "Share image"
 msgstr "Compartir imagen"
+
+msgid "7-day average"
+msgstr "Media de 7 días"
 
 msgid "Portfolio"
 msgstr "Portafolio"
@@ -1296,9 +2304,15 @@ msgstr "Portafolio"
 msgid "{betText} • Won <0>{wonText}({pctText})</0>"
 msgstr "{betText} • Ganó <0>{wonText}({pctText})</0>"
 
+msgid "Opening 1 site preview"
+msgstr "Abriendo 1 vista previa"
+
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "With <0>{0}</0>"
 msgstr "Con <0>{0}</0>"
+
+msgid "Failed to load this article"
+msgstr "No se pudo cargar este artículo"
 
 #. placeholder {0}: formatPerpsUsdValue(marginShortfall)
 #. placeholder {0}: formatTokenUSD(shortfall.toString(), { minDisplay: 0.01 })
@@ -1310,6 +2324,12 @@ msgstr "¿Seguro que quieres desactivar el canje automático? Tendrás que recla
 
 msgid "Some token data could not be loaded."
 msgstr "No se pudieron cargar algunos datos del token."
+
+msgid "This preview has expired"
+msgstr "Esta vista previa ha caducado"
+
+msgid "All accounts"
+msgstr "Todas las cuentas"
 
 msgid "Max position size decreases the higher your leverage."
 msgstr "El tamaño máximo de posición disminuye cuanto mayor es tu apalancamiento."
@@ -1323,20 +2343,50 @@ msgstr "Reenviar"
 msgid "Download"
 msgstr "Descargar"
 
+msgid "Sign In"
+msgstr "Iniciar sesión"
+
 msgid "Insufficient Balance"
 msgstr "Saldo insuficiente"
 
 msgid "All"
 msgstr "Todos"
 
+msgid "Open {title}"
+msgstr "Abrir {title}"
+
+msgid "View all"
+msgstr "Ver todo"
+
+msgid "Attach files"
+msgstr "Adjuntar archivos"
+
 msgid "Search symbol or contract"
 msgstr "Buscar símbolo o contrato"
+
+msgid "Ask about this excerpt"
+msgstr "Pregunta sobre este fragmento"
 
 msgid "Confirm the signature request to continue..."
 msgstr "Confirme la solicitud de firma para continuar..."
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "No se pudieron actualizar estos datos y es posible que estén desactualizados."
+
 msgid "Not supported for Tokenized Stocks"
 msgstr "No compatible con acciones tokenizadas"
+
+msgid "Chain ID"
+msgstr "ID de cadena"
+
+msgid "List Memories"
+msgstr "Listar recuerdos"
+
+msgid "About this chart"
+msgstr "Acerca de este gráfico"
+
+msgid "No chats yet"
+msgstr "Aún no hay chats"
 
 msgid "Custom Allowance"
 msgstr "Límite personalizado"
@@ -1350,6 +2400,15 @@ msgstr "Transferencia completada."
 msgid "Unlimited"
 msgstr "Ilimitado"
 
+msgid "Only people you mention"
+msgstr "Solo las personas que mencionas"
+
+msgid "Opened 1 site preview"
+msgstr "Abrió 1 vista previa"
+
+msgid "Wallet Balance"
+msgstr "Saldo de wallet"
+
 msgid "Send from any wallet or exchange"
 msgstr "Envía desde cualquier wallet o exchange"
 
@@ -1359,14 +2418,23 @@ msgstr "Error al depositar."
 msgid "Perps"
 msgstr "Perpetuos"
 
+msgid "Passed"
+msgstr "Aprobado"
+
 msgid "Swapped Failed"
 msgstr "Error al intercambiar"
 
 msgid "Cancel order?"
 msgstr "¿Cancelar orden?"
 
+msgid "Only people you follow"
+msgstr "Solo las personas que sigues"
+
 msgid "Margin mode cannot be changed while a position is open."
 msgstr "El modo de margen no se puede cambiar mientras haya una posición abierta."
+
+msgid "Failed to load this transaction"
+msgstr "No se pudo cargar esta transacción"
 
 msgid "Nothing here"
 msgstr "Nada por aquí"
@@ -1374,14 +2442,29 @@ msgstr "Nada por aquí"
 msgid "Failed to calculate expiration time. Please retry."
 msgstr "No se pudo calcular la hora de vencimiento. Inténtalo de nuevo."
 
+msgid "Others"
+msgstr "Otros"
+
+msgid "BTC Active Addresses"
+msgstr "Direcciones activas de BTC"
+
 msgid "Order submitted."
 msgstr "Orden enviada."
+
+msgid "Refused when it shouldn't have"
+msgstr "Se negó cuando no debía"
 
 msgid "Cancelling order..."
 msgstr "Cancelando orden..."
 
+msgid "Unpin"
+msgstr "Desfijar"
+
 msgid "Something went wrong"
 msgstr "Algo salió mal"
+
+msgid "Telegram chats will appear here."
+msgstr "Los chats de Telegram aparecerán aquí."
 
 msgid "Instructions"
 msgstr "Instrucciones"
@@ -1398,14 +2481,27 @@ msgstr "Take Profit Limit"
 msgid "Hide low value assets"
 msgstr "Ocultar activos de bajo valor"
 
+msgid "Everything app for Web3 natives"
+msgstr "Aplicación todo en uno para nativos de Web3"
+
+#. placeholder {0}: token.symbol
+msgid "Transfer {formatted} {0} to {who}"
+msgstr "Transferir {formatted} {0} a {who}"
+
 msgid "Email"
 msgstr "Correo electrónico"
 
 msgid "Stop Market"
 msgstr "Stop Market"
 
+msgid "Resolved"
+msgstr "Resueltos"
+
 msgid "Issue reported."
 msgstr "Problema reportado."
+
+msgid "24H"
+msgstr "24H"
 
 msgid "Funds stay in your own wallet"
 msgstr "Los fondos permanecen en tu wallet"
@@ -1416,6 +2512,16 @@ msgstr "Pérdida"
 msgid "PnL"
 msgstr "P/G"
 
+msgid "Image Context"
+msgstr "Contexto de imagen"
+
+#. placeholder {0}: apps.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
+msgid "# Mini App"
+msgid_plural "# Mini Apps"
+msgstr[0] "# Mini App"
+msgstr[1] "# Mini Apps"
+
 msgid "Avg Price"
 msgstr "Precio prom."
 
@@ -1425,6 +2531,15 @@ msgstr "Despliegue de contrato"
 msgid "Deposit Account"
 msgstr "Cuenta de depósito"
 
+msgid "Not factually correct"
+msgstr "No es factualmente correcto"
+
+msgid "ETH staking"
+msgstr "Staking de ETH"
+
+msgid "BTC Hashrate"
+msgstr "Tasa de hash de BTC"
+
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "Posición máxima con el apalancamiento actual: {maxPosition} USDC."
 
@@ -1433,6 +2548,12 @@ msgstr "Comisión de la plataforma"
 
 msgid "Total traded"
 msgstr "Total operado"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
+msgid "# result"
+msgid_plural "# results"
+msgstr[0] "# resultado"
+msgstr[1] "# resultados"
 
 msgid "Failed to close position"
 msgstr "Error al cerrar posición"
@@ -1474,6 +2595,15 @@ msgstr "Disponible: {balanceUsd} (aprox. {balanceTokenText} {0})"
 msgid "Transaction failed during execution."
 msgstr "La transacción falló durante la ejecución."
 
+msgid "BTC Futures Open Interest"
+msgstr "Interés abierto de futuros de BTC"
+
+msgid "Continue with Google"
+msgstr "Continuar con Google"
+
+msgid "No one can reply"
+msgstr "Nadie puede responder"
+
 msgid "Close All Positions"
 msgstr "Cerrar todas las posiciones"
 
@@ -1483,8 +2613,17 @@ msgstr "Se perdió esta ronda"
 msgid "Authentication"
 msgstr "Autenticación"
 
+msgid "Media error. Attempting recovery..."
+msgstr "Error de contenido multimedia. Intentando recuperar..."
+
 msgid "Failed to read clipboard."
 msgstr "No se pudo leer el portapapeles."
+
+msgid "Edit {files} files"
+msgstr "Editar {files} archivos"
+
+msgid "Bytecode"
+msgstr "Bytecode"
 
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0} ({receiveUsd})"
@@ -1493,8 +2632,17 @@ msgstr "{receiveTokenText} {0} ({receiveUsd})"
 msgid "Deposit first to change leverage or margin mode."
 msgstr "Deposita primero para cambiar el apalancamiento o el modo de margen."
 
+msgid "Install Skill"
+msgstr "Instalar habilidad"
+
 msgid "Sent Failed"
 msgstr "Error al enviar"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
+msgid "# transaction"
+msgid_plural "# transactions"
+msgstr[0] "# transacción"
+msgstr[1] "# transacciones"
 
 msgid "Close-position TP/SL size cannot be modified."
 msgstr "La cantidad de TP/SL de una posición de cierre no se puede modificar."
@@ -1511,11 +2659,17 @@ msgstr "Mínimo ${0}"
 msgid "This deposit may be swapped or bridged to USDC before it reaches Hyperliquid. The final amount received may update with the latest route and fees."
 msgstr "Este depósito puede convertirse o transferirse entre cadenas a USDC antes de llegar a Hyperliquid. El importe final recibido puede actualizarse según la ruta y las comisiones más recientes."
 
+msgid "Sat"
+msgstr "Sáb"
+
 msgid "Unable to switch account mode. Please try again."
 msgstr "No se pudo cambiar el modo de cuenta. Inténtalo de nuevo."
 
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "Ingrese su nueva dirección de correo. Le enviaremos un código de verificación para confirmar el cambio. Una vez actualizado, los códigos de restablecimiento de PIN y las verificaciones de seguridad se enviarán a este nuevo correo."
+
+msgid "↑↓ to choose · Enter to confirm"
+msgstr "↑↓ para elegir · Enter para confirmar"
 
 msgid "No data"
 msgstr "Sin datos"
@@ -1523,11 +2677,38 @@ msgstr "Sin datos"
 msgid "Please avoid direct deposit from <0>exchanges</0>. For a safer deposit, transfer from your personal wallet instead."
 msgstr "Evita los depósitos directos desde <0>exchanges</0>. Para un depósito más seguro, transfiere primero desde tu billetera personal."
 
+msgid "{head} among {total} wallets"
+msgstr "{head} entre {total} wallets"
+
+msgid "Post has been deleted"
+msgstr "La publicación ha sido eliminada"
+
 msgid "The order is no longer available."
 msgstr "La orden ya no está disponible."
 
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "Flujos de ETF spot de BTC y ETH en EE. UU."
+
 msgid "Received Failed"
 msgstr "Error al recibir"
+
+msgid "Neutral"
+msgstr "Neutral"
+
+msgid "Token Search"
+msgstr "Búsqueda de tokens"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
+
+msgid "Open Interest"
+msgstr "Interés Abierto"
+
+msgid "Making 1 trade lookup"
+msgstr "Consultando 1 dato de trading"
+
+msgid "Gas at most"
+msgstr "Gas máximo"
 
 msgid "Loading…"
 msgstr "Cargando…"
@@ -1535,8 +2716,34 @@ msgstr "Cargando…"
 msgid "Confirming..."
 msgstr "Confirmando..."
 
+msgid "Deploy a new contract"
+msgstr "Implementar un contrato nuevo"
+
+msgid "{formattedVol} Vol."
+msgstr "{formattedVol} vol."
+
 msgid "No networks found"
 msgstr "No se encontraron redes"
+
+msgid "Publish Skill"
+msgstr "Publicar habilidad"
+
+msgid "Uploading {filename}"
+msgstr "Subiendo {filename}"
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+msgid "Send a zero-value transaction to {0}"
+msgstr "Enviar una transacción de valor cero a {0}"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "{0} siguiendo"
+
+msgid "Staked"
+msgstr "En staking"
+
+msgid "Previous 30 Days"
+msgstr "Últimos 30 días"
 
 msgid "Margin Ratio"
 msgstr "Ratio de margen"
@@ -1568,11 +2775,20 @@ msgstr "Región restringida"
 msgid "Never"
 msgstr "Nunca"
 
+msgid "Loading 1 skill"
+msgstr "Cargando 1 habilidad"
+
+msgid "Completed"
+msgstr "Completado"
+
 msgid "Swapped"
 msgstr "Intercambiado"
 
 msgid "PIN is too weak. Avoid sequential digits."
 msgstr "El PIN es demasiado débil. Evite dígitos secuenciales."
+
+msgid "24h Vol"
+msgstr "Vol 24h"
 
 msgid "Selected expiration rule is no longer available. Please select again."
 msgstr "La regla de vencimiento seleccionada ya no está disponible. Selecciónala de nuevo."
@@ -1583,14 +2799,23 @@ msgstr "Esperando a que lleguen los fondos..."
 msgid "Amount exceeds the available margin"
 msgstr "El importe supera el margen disponible"
 
+msgid "Pin"
+msgstr "Fijar"
+
 msgid "Market price is unavailable."
 msgstr "El precio de mercado no está disponible."
 
 msgid "Your funds are safe in your Firefly Token account."
 msgstr "Tus fondos están seguros en tu cuenta de Tokens de Firefly."
 
+msgid "Read File"
+msgstr "Leer archivo"
+
 msgid "Execution fee"
 msgstr "Tarifa de ejecución"
+
+msgid "Unwrap"
+msgstr "No ajustar"
 
 msgid "Failed to load tokenized stocks"
 msgstr "No se pudieron cargar las acciones tokenizadas"
@@ -1601,11 +2826,20 @@ msgstr "Automático"
 msgid "Liq. Price"
 msgstr "Precio Liq."
 
+msgid "Checking {count} markets"
+msgstr "Consultando {count} mercados"
+
+msgid "Preview"
+msgstr "Vista previa"
+
 msgid "Show Polymarket private key"
 msgstr "Mostrar la clave privada de Polymarket"
 
 msgid "Select"
 msgstr "Seleccionar"
+
+msgid "Failed to load this trader"
+msgstr "No se pudo cargar a este trader"
 
 msgid "Failed to place sell order. "
 msgstr "Error al colocar la orden de venta. "
@@ -1613,8 +2847,23 @@ msgstr "Error al colocar la orden de venta. "
 msgid "User rejected"
 msgstr "Usuario rechazó"
 
+msgid "Edit 1 file"
+msgstr "Editar 1 archivo"
+
+msgid "OKX Account"
+msgstr "Cuenta de OKX"
+
+msgid "Final outcome: {outcomeLabel}"
+msgstr "Resultado final: {outcomeLabel}"
+
 msgid "Reduce Only"
 msgstr "Solo reducir"
+
+msgid "{bytecodeBytes} bytes"
+msgstr "{bytecodeBytes} bytes"
+
+msgid "Todo"
+msgstr "Tareas"
 
 msgid "Minimum $2 required"
 msgstr "Se requiere un mínimo de $2"
@@ -1628,18 +2877,42 @@ msgstr "Cerrar Long"
 msgid "Short"
 msgstr "Short"
 
+msgid "Final review"
+msgstr "Revisión final"
+
 msgid "Polymarket V2 is now live. Release your available balance of {releaseAmountText} USDC.e as pUSD to keep your predictions going."
 msgstr "Polymarket V2 ya está activo. Libere su saldo disponible de {releaseAmountText} USDC.e como pUSD para continuar con sus predicciones."
+
+msgid "unknown"
+msgstr "desconocido"
+
+msgid "Line wrap"
+msgstr "Ajuste de línea"
 
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "From <0>{0}</0>"
 msgstr "De <0>{0}</0>"
 
+msgid "Display Name should not be blank"
+msgstr "Nombre para mostrar no debe estar vacío"
+
+msgid "Delete Skill"
+msgstr "Eliminar habilidad"
+
 msgid "No execution fee"
 msgstr "Sin tarifa de ejecución"
 
+msgid "Get Following"
+msgstr "Obtener seguidos"
+
+msgid "Continue with Email"
+msgstr "Continuar con correo electrónico"
+
 msgid "Failed to download image. Please try again later."
 msgstr "No se pudo descargar la imagen. Inténtalo de nuevo más tarde."
+
+msgid "Skill Files"
+msgstr "Archivos de la habilidad"
 
 msgid "into your predict wallet"
 msgstr "en su billetera de predicciones"
@@ -1666,6 +2939,9 @@ msgstr "Mercado favorito"
 msgid "To <0>{0}</0>"
 msgstr "Para <0>{0}</0>"
 
+msgid "Updating todos {count} times"
+msgstr "Actualizando tareas {count} veces"
+
 msgid "Enable authentication"
 msgstr "Habilitar autenticación"
 
@@ -1675,8 +2951,17 @@ msgstr "Vendido"
 msgid "Wallet"
 msgstr "Billetera"
 
+msgid "Sources"
+msgstr "Fuentes"
+
+msgid "Price History"
+msgstr "Historial de precios"
+
 msgid "Review transfer"
 msgstr "Revisar transferencia"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "No recomendamos compartirla con ninguna aplicación ni persona."
@@ -1684,6 +2969,9 @@ msgstr "No recomendamos compartirla con ninguna aplicación ni persona."
 #. js-lingui-explicit-id
 msgid "second"
 msgstr "{time} s"
+
+msgid "Glob"
+msgstr "Glob"
 
 msgid "Entry Price"
 msgstr "Precio de entrada"
@@ -1694,12 +2982,21 @@ msgstr "Ver en el explorador"
 msgid "Turn Off"
 msgstr "Desactivar"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "Necesitas conectar tu cuenta de {sourceName} para usar esta función."
+
+msgid "View on explorer"
+msgstr "Ver en el explorador"
+
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
 msgstr "Para proteger sus activos, ingrese el código de verificación enviado a su correo de recuperación {0} para verificar su identidad."
 
 msgid "Close losses"
 msgstr "Cerrar posiciones con pérdida"
+
+msgid "Perps Markets"
+msgstr "Mercados de perpetuos"
 
 msgid "Switch tokens"
 msgstr "Intercambiar tokens"
@@ -1710,6 +3007,13 @@ msgstr "Filtrar transferencias inusuales a la billetera"
 msgid "Tokenized stock"
 msgstr "Acción tokenizada"
 
+msgid "Using 1 tool"
+msgstr "Usando 1 herramienta"
+
+#. placeholder {0}: data.slice(0, 10)
+msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
+msgstr "Los calldata no son una transferencia o aprobación simple, por lo que no se puede leer qué hace esta llamada en la transacción. Envíala solo si sabes qué la produjo ({0}…)."
+
 msgid "Primary"
 msgstr "Principal"
 
@@ -1719,8 +3023,29 @@ msgstr "Quitar"
 msgid "Price Impact"
 msgstr "Impacto en el precio"
 
+msgid "Ports {list}"
+msgstr "Puertos {list}"
+
 msgid "No history yet"
 msgstr "Aún no hay historial"
+
+msgid "Updating todos"
+msgstr "Actualizando tareas"
+
+msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
+msgstr "Esto implementa un contrato en lugar de llamar a uno. Nada aquí indica qué hace el contrato."
+
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "Flujos de ETF spot de BTC en Hong Kong"
+
+msgid "Search Markets"
+msgstr "Buscar mercados"
+
+msgid "Load Skill"
+msgstr "Cargar habilidad"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "Descubre lo que pasa en Web3 y únete a la conversación"
 
 msgid "Market Closed"
 msgstr "Mercado cerrado"
@@ -1736,6 +3061,12 @@ msgstr "Clasificación"
 
 msgid "Failed to withdraw."
 msgstr "Error al retirar."
+
+msgid "Polymarket"
+msgstr "Polymarket"
+
+msgid "Account Connection"
+msgstr "Conexión de cuenta"
 
 msgid "Powered by Hyperliquid"
 msgstr "Powered by Hyperliquid"
@@ -1759,11 +3090,17 @@ msgstr "Saldo {formattedBalance} {0}; valor {formattedUsdValue}"
 msgid "Trade Value"
 msgstr "Valor de la operación"
 
+msgid "Articles"
+msgstr "Artículos"
+
 msgid "Cancel order"
 msgstr "Cancelar orden"
 
 msgid "Deposit via QR code"
 msgstr "Depositar mediante código QR"
+
+msgid "Prediction Categories"
+msgstr "Categorías de predicción"
 
 msgid "Settings"
 msgstr "Configuración"
@@ -1795,8 +3132,23 @@ msgstr "Revisar transacción"
 msgid "Transaction failed"
 msgstr "Transacción fallida"
 
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Ratio long/short de BTC en Binance (1 h)"
+
+msgid "Greed"
+msgstr "Codicia"
+
+msgid "Made 1 trade lookup"
+msgstr "Consultó 1 dato de trading"
+
 msgid "Status"
 msgstr "Estado"
+
+msgid "Pending"
+msgstr "Pendiente"
 
 msgid "PIN is too weak. Avoid repeated digits."
 msgstr "El PIN es demasiado débil. Evite dígitos repetidos."
@@ -1817,11 +3169,17 @@ msgstr "Importe estimado a recibir"
 msgid "Signing In"
 msgstr "Iniciando sesión"
 
+msgid "Remove attachment"
+msgstr "Eliminar adjunto"
+
 msgid "No open orders"
 msgstr "No hay órdenes abiertas"
 
 msgid "Your transaction has been completed."
 msgstr "Su transacción ha sido completada."
+
+msgid "Made 1 on-chain lookup"
+msgstr "Consultó 1 dato on-chain"
 
 msgid "Unified Account Ratio"
 msgstr "Ratio de cuenta unificada"
@@ -1835,17 +3193,33 @@ msgstr "Predicciones"
 msgid "Address copied"
 msgstr "Dirección copiada"
 
+msgid "Ask Question"
+msgstr "Hacer una pregunta"
+
 msgid "Your transaction failed."
 msgstr "Su transacción falló."
 
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
 msgstr "Capitalización de mercado {formattedMarketCap}; variación de 24 horas {formattedPriceChange}"
 
+msgid "Top traders (accounts)"
+msgstr "Top traders (cuentas)"
+
 msgid "Take Profit / Stop Loss"
 msgstr "Take Profit / Stop Loss"
 
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+msgid "Call the contract at {0}"
+msgstr "Llamar al contrato en {0}"
+
 msgid "Change Email"
 msgstr "Cambiar correo"
+
+msgid "Bio should be at least {extra} characters"
+msgstr "La biografía debe tener al menos {extra} caracteres"
+
+msgid "Fear and Greed"
+msgstr "Miedo y avaricia"
 
 msgid "Buy {outcome}"
 msgstr "Comprar {outcome}"
@@ -1865,6 +3239,12 @@ msgstr "Intercambiar"
 msgid "Connect wallet"
 msgstr "Conectar billetera"
 
+msgid "Good response"
+msgstr "Buena respuesta"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Ratio long/short de BTC en Binance (12 h)"
+
 msgid "Approve service fee"
 msgstr "Aprobar comisión de servicio"
 
@@ -1873,6 +3253,9 @@ msgstr "Guárdelo en un lugar seguro y no lo comparta"
 
 msgid "Limit Close"
 msgstr "Cierre límite"
+
+msgid "Tue"
+msgstr "Mar"
 
 msgid "This request does not come from Firefly. Only continue if you trust this site and understand what you are signing."
 msgstr "Esta solicitud no proviene de Firefly. Continúa solo si confías en este sitio y entiendes lo que vas a firmar."
@@ -1883,9 +3266,28 @@ msgstr "Introduce una cantidad de cierre válida."
 msgid "Enter a valid margin amount with no more than 2 decimal places."
 msgstr "Introduce una cantidad de margen válida con un máximo de 2 decimales."
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "Su proceso de inicio de sesión se interrumpió, por favor inténtelo de nuevo"
+
+msgid "Sentiment"
+msgstr "Sentimiento"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
+msgstr "Esta es una aprobación ilimitada. {0} puede retirar este token de la cartera en cualquier momento, sin más confirmación, hasta que se revoque la aprobación."
+
 #. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
 msgid "Balance: {0}"
 msgstr "Saldo: {0}"
+
+msgid "Return"
+msgstr "Retorno"
+
+msgid "Cancelled"
+msgstr "Cancelado"
+
+msgid "Streaming Error"
+msgstr "Error de Transmisión"
 
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "Sus fondos han sido retirados a su billetera Firefly."
@@ -1899,6 +3301,9 @@ msgstr "Perpetuos"
 msgid "Contract call"
 msgstr "Llamada a contrato"
 
+msgid "24h"
+msgstr "24h"
+
 msgid "New Total"
 msgstr "Nuevo total"
 
@@ -1908,8 +3313,14 @@ msgstr "Ingrese al menos {minimumAmount}"
 msgid "Good Till Canceled"
 msgstr "Válido hasta cancelar"
 
+msgid "Flows"
+msgstr "Flujos"
+
 msgid "Order remains open until filled or canceled."
 msgstr "La orden permanece abierta hasta ejecutarse o cancelarse."
+
+msgid "Get Feed"
+msgstr "Obtener feed"
 
 msgid "Connecting Wallets"
 msgstr "Conexión de billeteras"
@@ -1932,6 +3343,9 @@ msgstr "Transferencia enviada. Los fondos aparecerán en Hyperliquid en breve."
 msgid "Mark Price"
 msgstr "Precio de Marca"
 
+msgid "{displayName} authorization timed out."
+msgstr "La autorización de {displayName} expiró."
+
 msgid "Select Token"
 msgstr "Seleccionar token"
 
@@ -1942,6 +3356,9 @@ msgstr "{0} acciones"
 msgid "Will receive"
 msgstr "Recibirá"
 
+msgid "Members"
+msgstr "Miembros"
+
 msgid "Value"
 msgstr "Valor"
 
@@ -1950,6 +3367,9 @@ msgstr "Compra rápida"
 
 msgid "Auto Redeem disabled."
 msgstr "Canje automático desactivado."
+
+msgid "tokens"
+msgstr "tokens"
 
 msgid "Your tokens"
 msgstr "Sus tokens"
@@ -1965,8 +3385,20 @@ msgstr "Condición de activación"
 msgid "Please enter a valid email address."
 msgstr "Ingrese una dirección de correo electrónico válida."
 
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "Una sola cuenta para publicaciones, tokens, DAOs y predicciones"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
+msgid "Like"
+msgid_plural "Likes"
+msgstr[0] "Me gusta"
+msgstr[1] "Me gusta"
+
 msgid "Sell {outcome}"
 msgstr "Vender {outcome}"
+
+msgid "GIF"
+msgstr "GIF"
 
 msgid "Add to Position"
 msgstr "Añadir a la posición"
@@ -1974,11 +3406,20 @@ msgstr "Añadir a la posición"
 msgid "Unable to verify account mode"
 msgstr "No se pudo verificar el modo de cuenta"
 
+msgid "Failed to load video source. Format may be unsupported."
+msgstr "No se pudo cargar la fuente de vídeo. Es posible que el formato no sea compatible."
+
+msgid "Polymarket Trader"
+msgstr "Trader de Polymarket"
+
 msgid "Predictions Account"
 msgstr "Cuenta de predicciones"
 
 msgid "Reset PIN Code"
 msgstr "Restablecer PIN"
+
+msgid "Press Tab to select the highlighted command"
+msgstr "Pulsa Tab para seleccionar el comando resaltado"
 
 msgid "Hide unusual activities"
 msgstr "Ocultar actividades inusuales"
@@ -1995,8 +3436,15 @@ msgstr "Cerrar todo"
 msgid "This market may have been removed or the link is invalid."
 msgstr "Es posible que este mercado haya sido eliminado o que el enlace no sea válido."
 
+msgid "Followers"
+msgstr "Seguidores"
+
 msgid "Current Margin"
 msgstr "Margen actual"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
+msgstr "Esto otorga a {0} el derecho de retirar este token de la cartera sin otra confirmación. Permanece vigente hasta que se gaste o se revoque."
 
 msgid "Trading Activities"
 msgstr "Actividades de trading"
@@ -2007,8 +3455,14 @@ msgstr "No hay posiciones"
 msgid "Lost"
 msgstr "Perdido"
 
+msgid "Clear"
+msgstr "Borrar"
+
 msgid "Message"
 msgstr "Mensaje"
+
+msgid "Running command"
+msgstr "Ejecutando comando"
 
 msgid "Text"
 msgstr "Texto"
@@ -2022,8 +3476,14 @@ msgstr "Continuar"
 msgid "Chain"
 msgstr "Cadena"
 
+msgid "Working…"
+msgstr "Trabajando…"
+
 msgid "We will find the lowest slippage for a successful swap"
 msgstr "Encontraremos el menor deslizamiento para un intercambio exitoso"
+
+msgid "Editing {files} files"
+msgstr "Editando {files} archivos"
 
 msgid "Sell"
 msgstr "Vender"
@@ -2037,14 +3497,35 @@ msgstr "No se aceptan transferencias directas desde <0>CEX</0>; mínimo <1>${min
 msgid "The market is marked as closed."
 msgstr "El mercado está marcado como cerrado."
 
+msgid "Making {count} trade lookups"
+msgstr "Consultando {count} datos de trading"
+
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "Establezca un PIN para proteger sus activos. Este código se usará para confirmar las transacciones."
+
+msgid "Type filter"
+msgstr "Filtro de tipo"
+
+msgid "Fri"
+msgstr "Vie"
 
 msgid "Unable to enable trading. Please try again."
 msgstr "No se pudo activar el trading. Inténtalo de nuevo."
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
+msgstr "Aprobar que {who} gaste una cantidad ILIMITADA del token en {0}"
+
 msgid "PIN is extremely strong."
 msgstr "El PIN es extremadamente seguro."
+
+msgid "No dispute"
+msgstr "Sin disputa"
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+#. placeholder {1}: formatUnits(value.toString(), 18)
+msgid "Call the contract at {0} with {1} {symbol}"
+msgstr "Llamar al contrato en {0} con {1} {symbol}"
 
 msgid "Add Funds"
 msgstr "Agregar fondos"
@@ -2052,8 +3533,20 @@ msgstr "Agregar fondos"
 msgid "Expand chart"
 msgstr "Expandir gráfico"
 
+msgid "Checked {count} markets"
+msgstr "Consultó {count} mercados"
+
 msgid "Collapse position"
 msgstr "Contraer posición"
+
+msgid "Yesterday"
+msgstr "Ayer"
+
+msgid "Opening {count} site previews"
+msgstr "Abriendo {count} vistas previas"
+
+msgid "Read Skill"
+msgstr "Leer habilidad"
 
 msgid "Post"
 msgstr "Publicar"
@@ -2061,8 +3554,20 @@ msgstr "Publicar"
 msgid "Increase limit price"
 msgstr "Aumentar precio límite"
 
+msgid "BTC Block Reward"
+msgstr "Recompensa por bloque de BTC"
+
+msgid "Fear and Greed Index"
+msgstr "Índice de miedo y avaricia"
+
 msgid "Trading on Firefly"
 msgstr "Trading en Firefly"
+
+msgid "Following"
+msgstr "Siguiendo"
+
+msgid "{displayName} connected."
+msgstr "{displayName} conectado."
 
 msgid "Switch between USD and token amount"
 msgstr "Alternar entre USD y tokens"
@@ -2073,11 +3578,32 @@ msgstr "Preparando su retiro..."
 msgid "Fiat On-Ramp"
 msgstr "Depósito fiduciario"
 
+msgid "Loaded {count} skills"
+msgstr "Cargó {count} habilidades"
+
 msgid "Available:"
 msgstr "Disponible:"
 
+msgid "Display Name should not exceed {extra} characters"
+msgstr "El nombre para mostrar no debe exceder {extra} caracteres"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "Capitalización y volumen de altcoins"
+
+msgid "Stop"
+msgstr "Detener"
+
+msgid "Opened {count} site previews"
+msgstr "Abrió {count} vistas previas"
+
+msgid "Loaded 1 skill"
+msgstr "Cargó 1 habilidad"
+
 msgid "Enter Amount"
 msgstr "Introducir el importe"
+
+msgid "Search..."
+msgstr "Buscar..."
 
 msgid "Function"
 msgstr "Función"
@@ -2088,8 +3614,14 @@ msgstr "Error al buscar. Inténtelo nuevamente."
 msgid "Decrease limit price"
 msgstr "Reducir precio límite"
 
+msgid "Loading"
+msgstr "Cargando"
+
 msgid "Reduce Only order is too large."
 msgstr "La orden «Solo reducir» es demasiado grande."
+
+msgid "Uniswap V3 Liquidity"
+msgstr "Liquidez Uniswap V3"
 
 msgid "Transaction completed!"
 msgstr "¡Transacción completada!"
@@ -2099,6 +3631,9 @@ msgstr "Límite"
 
 msgid "Position settings updated."
 msgstr "Configuración de la posición actualizada."
+
+msgid "GIFs"
+msgstr "GIFs"
 
 msgid "Swap faster by skipping the review step"
 msgstr "Intercambie más rápido omitiendo el paso de revisión"
@@ -2129,14 +3664,32 @@ msgstr "Cerrar"
 msgid "{0} of {1} positions will be closed"
 msgstr "{0} de {1} posiciones serán cerradas"
 
+msgid "Chats you bookmark will appear here."
+msgstr "Los chats que guardes en marcadores aparecerán aquí."
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
+msgid "# post"
+msgid_plural "# posts"
+msgstr[0] "# publicación"
+msgstr[1] "# publicaciones"
+
+msgid "Running {count} commands"
+msgstr "Ejecutando {count} comandos"
+
 msgid "Security & Privacy"
 msgstr "Seguridad y privacidad"
 
 msgid "Checking account mode…"
 msgstr "Comprobando el modo de cuenta…"
 
+msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
+msgstr "Donaste {formattedAmount} {symbol} a DeFiUnited"
+
 msgid "Approve"
 msgstr "Aprobar"
+
+msgid "Share"
+msgstr "Compartir"
 
 #. placeholder {0}: formatPriceToCents(position.avg_price, 1)
 msgid "Avg {0}"
@@ -2147,6 +3700,13 @@ msgstr "Seleccionar método"
 
 msgid "Current settings"
 msgstr "Configuración actual"
+
+msgid "Show results"
+msgstr "Ver resultados"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "{0} respuestas"
 
 msgid "Maint. Margin"
 msgstr "Margen de mantenimiento"
@@ -2160,6 +3720,9 @@ msgstr "Transferir"
 msgid "Failed to cancel order"
 msgstr "Error al cancelar la orden"
 
+msgid "Made {etherscanCount} Etherscan requests"
+msgstr "Hizo {etherscanCount} solicitudes a Etherscan"
+
 msgid "Expand position"
 msgstr "Expandir posición"
 
@@ -2169,8 +3732,20 @@ msgstr "Esta dirección de billetera no es válida"
 msgid "Show QR code"
 msgstr "Mostrar código QR"
 
+msgid "BTC Mining Difficulty"
+msgstr "Dificultad de minería de BTC"
+
+msgid "Allowance token"
+msgstr "Token de la autorización"
+
 msgid "Search network"
 msgstr "Buscar red"
 
 msgid "Trading Suspended"
 msgstr "Negociación suspendida"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
+msgid "# wallet"
+msgid_plural "# wallets"
+msgstr[0] "# wallet"
+msgstr[1] "# wallets"

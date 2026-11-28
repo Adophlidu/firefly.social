@@ -13,17 +13,37 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 
+msgid "Period net"
+msgstr "区间净额"
+
 msgid "Interacted Failed"
 msgstr "交互失败"
 
 msgid "Copy to clipboard"
 msgstr "复制到剪贴板"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# 票"
+
+msgid "Checking 1 market"
+msgstr "正在查看 1 个市场"
+
 msgid "Waiting for the transaction to confirm..."
 msgstr "正在等待交易确认..."
 
 msgid "Close all positions"
 msgstr "平掉所有仓位"
+
+msgid "Volume"
+msgstr "交易量"
+
+msgid "Updated todos"
+msgstr "已更新待办"
+
+msgid "Older"
+msgstr "更早"
 
 msgid "To"
 msgstr "至"
@@ -37,6 +57,15 @@ msgstr "服务费"
 msgid "Market order prices cannot be modified."
 msgstr "市价单价格无法修改。"
 
+msgid "In progress"
+msgstr "进行中"
+
+msgid "Explored {count} sources"
+msgstr "已探索 {count} 个来源"
+
+msgid "BTC Funding Rate"
+msgstr "BTC 资金费率"
+
 msgid "Failed to connect wallet."
 msgstr "连接钱包失败。"
 
@@ -49,30 +78,68 @@ msgstr "查看订单"
 msgid "Trading crypto and stock assets"
 msgstr "交易加密与股票资产"
 
+msgid "AHR999 Indicator"
+msgstr "AHR999 指标"
+
+msgid "Get the app"
+msgstr "下载 App"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
+msgid "Follower"
+msgid_plural "Followers"
+msgstr[0] "关注者"
+
 msgid "Review typed data request"
 msgstr "审核类型化数据请求"
+
+msgid "News Headlines"
+msgstr "新闻头条"
 
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid 收取固定的 {EXECUTION_FEE} USDC 提现手续费，用于支付 Arbitrum 网络的 Gas 费用。"
 
+msgid "{displayName} authorization failed."
+msgstr "{displayName} 授权失败。"
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "香港现货 ETH ETF 资金流"
+
 msgid "Programs"
 msgstr "程序"
 
+msgid "Making 1 Etherscan request"
+msgstr "正在发起 1 次 Etherscan 请求"
+
+msgid "Thu"
+msgstr "四"
+
 msgid "Open Orders"
 msgstr "当前委托"
+
+msgid "New conversation"
+msgstr "新对话"
 
 #. placeholder {0}: pusdTokenFallback.symbol
 msgid "Available: {availableText} {0}"
 msgstr "可用余额：{availableText} {0}"
 
+msgid "Made {count} wallet lookups"
+msgstr "已查询 {count} 个钱包"
+
 msgid "Show assets < 1 USD"
 msgstr "显示小于 1 美元的资产"
+
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "允许沙箱访问 <0>{sandboxHost}</0> 吗？"
 
 msgid "Updating your balance..."
 msgstr "正在更新余额..."
 
 msgid "Minimum order value is {minimumOrderValue} USDC."
 msgstr "最低订单价值为 {minimumOrderValue} USDC。"
+
+msgid "Thinking…"
+msgstr "思考中…"
 
 msgid "Type"
 msgstr "类型"
@@ -86,8 +153,21 @@ msgstr "历史记录"
 msgid "Funding"
 msgstr "资金费"
 
+msgid "Wed"
+msgstr "三"
+
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "{0} 位成员"
+
 msgid "Load failed"
 msgstr "加载失败"
+
+msgid "30-day average"
+msgstr "30 日均值"
+
+msgid "Failed to load this wallet"
+msgstr "加载这个钱包失败"
 
 msgid "Failed to disable authentication"
 msgstr "禁用身份验证失败"
@@ -107,11 +187,23 @@ msgstr "账户动态"
 msgid "Positions"
 msgstr "仓位"
 
+msgid "Expand"
+msgstr "展开"
+
+msgid "Fear"
+msgstr "恐惧"
+
+msgid "Stale"
+msgstr "未更新"
+
 msgid "Alphabetically"
 msgstr "按字母顺序"
 
 msgid "Automatically claim your winnings and close resolved markets. Once enabled, resolved positions will be settled into your balance without manual actions."
 msgstr "自动领取中奖收益并关闭已结算市场。开启后，已结束的市场将自动结算至账户余额，无需手动操作。"
+
+msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
+msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
 
 msgid "in your Firefly wallet"
 msgstr "在您的 Firefly 钱包中"
@@ -119,17 +211,29 @@ msgstr "在您的 Firefly 钱包中"
 msgid "This action will be submitted to Hyperliquid. Please confirm to continue."
 msgstr "此操作将提交至 Hyperliquid，请确认后继续。"
 
+msgid "Save Skill"
+msgstr "保存技能"
+
 msgid "Skip reviews"
 msgstr "跳过预览"
 
 msgid "Est. Liq. Price(USDC)"
 msgstr "预计强平价格(USDC)"
 
+msgid "Previous 7 Days"
+msgstr "过去 7 天"
+
+msgid "Being lazy"
+msgstr "敷衍了事"
+
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "助记词等同于最高控制权限，请严格保密。"
 
 msgid "Available to Trade"
 msgstr "可用于交易"
+
+msgid "Open"
+msgstr "打开"
 
 msgid "Enter a valid limit price."
 msgstr "请输入有效的限价。"
@@ -138,11 +242,26 @@ msgstr "请输入有效的限价。"
 msgid "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
 msgstr "Firefly 不托管你的资金。你在 Hyperliquid 的账户：<0>{0}<1/></0>"
 
+msgid "No bookmarks yet"
+msgstr "暂无收藏"
+
 msgid "EVM & Solana"
 msgstr "EVM 和 Solana"
 
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "最低 {MINIMUM_WITHDRAWAL} USDC"
+
+msgid "Previous month"
+msgstr "上个月"
+
+msgid "FDV"
+msgstr "FDV"
+
+msgid "Crypto Quotes"
+msgstr "加密行情"
+
+msgid "Ended"
+msgstr "已结束"
 
 msgid "Enter a valid order price."
 msgstr "请输入有效的委托价格。"
@@ -156,27 +275,62 @@ msgstr "将于美东时间 {dayEtDateText} 到期"
 msgid "Failed to create predict wallet. {message}"
 msgstr "创建预测钱包失败。{message}"
 
+msgid "More"
+msgstr "更多"
+
 msgid "Sell / Short"
 msgstr "卖出 / 做空"
 
+msgid "Made {count} on-chain lookups"
+msgstr "已查询 {count} 次链上数据"
+
+msgid "View votes"
+msgstr "查看投票"
+
 msgid "Free"
 msgstr "免费"
+
+msgid "Opinion"
+msgstr "Opinion"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {成功} fail {失败} other {失败}}"
 
+msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
+msgstr "用户名只能包含小写字母、数字和短横线（-），且不能以短横线（-）开头"
+
 msgid "Missed this round, but the next prediction is waiting for you!"
 msgstr "错过了这一轮？下一场预测在等你！"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "Querying 1 social network"
+msgstr "正在查询 1 个社交网络"
 
 msgid "Upgrade Now"
 msgstr "立即升级"
 
+msgid "{head} among {total} identities"
+msgstr "{head} 等 {total} 个身份"
+
 msgid "Firefly wallets"
 msgstr "Firefly 钱包"
 
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
+msgid "Member"
+msgid_plural "Members"
+msgstr[0] "成员"
+
+msgid "Scroll tabs right"
+msgstr "向右滚动标签"
+
 msgid "Activities"
 msgstr "活动"
+
+msgid "{displayName} authorization completed."
+msgstr "{displayName} 授权已完成。"
 
 msgid "SL Price"
 msgstr "止损价格"
@@ -184,8 +338,23 @@ msgstr "止损价格"
 msgid "Stop Limit"
 msgstr "止损限价"
 
+msgid "Ran {count} commands"
+msgstr "运行了 {count} 条命令"
+
+msgid "Search Casts"
+msgstr "搜索 Cast"
+
+msgid "Stream unavailable."
+msgstr "视频流不可用。"
+
+msgid "native token"
+msgstr "原生代币"
+
 msgid "Quote Updated — Review Again"
 msgstr "报价已更新 — 请重新确认"
+
+msgid "Extreme fear"
+msgstr "极度恐惧"
 
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
@@ -194,14 +363,25 @@ msgstr "您的 {0} 地址"
 msgid "Avg"
 msgstr "均价"
 
+msgid "Allowance spender"
+msgstr "授权对象"
+
 msgid "Claim winnings"
 msgstr "领取奖金"
 
 msgid "Transaction nonce error. Please try again."
 msgstr "交易随机数 (Nonce) 错误，请重试。"
 
+msgid "User Name must start with a letter/number, only _ allowed in between"
+msgstr "用户名必须以字母或数字开头，中间只能包含下划线 (_)"
+
 msgid "Trading perpetuals on Hyperliquid"
 msgstr "在 Hyperliquid 交易永续合约"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
+msgid "# cast"
+msgid_plural "# casts"
+msgstr[0] "# 条 Cast"
 
 msgid "Multichain"
 msgstr "多链"
@@ -211,17 +391,38 @@ msgstr "多链"
 msgid "{0} {1} in your Firefly wallet"
 msgstr "您的 Firefly 钱包中有 {0} {1}"
 
+msgid "BTC New Addresses"
+msgstr "BTC 新增地址"
+
 msgid "Failed to deposit."
 msgstr "充值失败。"
 
+msgid "Commands"
+msgstr "命令"
+
+msgid "Stablecoin Market Cap"
+msgstr "稳定币市值"
+
+msgid "Bottom zone"
+msgstr "抄底区间"
+
+msgid "Get Tweet"
+msgstr "获取推文"
+
 msgid "Pay"
 msgstr "支付"
+
+msgid "Next date"
+msgstr "下一个日期"
 
 msgid "Turn On"
 msgstr "开启"
 
 msgid "MAX"
 msgstr "最大"
+
+msgid "{formatted} raw units"
+msgstr "{formatted}（原始单位）"
 
 msgid "Solana"
 msgstr "Solana"
@@ -232,6 +433,9 @@ msgstr "未找到钱包"
 msgid "Failed to claim winnings"
 msgstr "领取奖金失败"
 
+msgid "{displayName} authorization declined."
+msgstr "{displayName} 授权已被拒绝。"
+
 msgid "Enter a valid TP/SL price."
 msgstr "请输入有效的止盈/止损价格。"
 
@@ -241,6 +445,12 @@ msgstr "追加保证金"
 msgid "Claim requested"
 msgstr "领取请求已提交"
 
+msgid "Jump to question"
+msgstr "跳转到问题"
+
+msgid "Sticker"
+msgstr "贴纸"
+
 msgid "This action will be submitted to Hyperliquid."
 msgstr "此操作将提交至 Hyperliquid。"
 
@@ -249,6 +459,18 @@ msgstr "预览/检查"
 
 msgid "Token Contract"
 msgstr "代币合约"
+
+msgid "Sign in"
+msgstr "登录"
+
+msgid "Tell us more"
+msgstr "告诉我们更多"
+
+msgid "Market Cap"
+msgstr "市值"
+
+msgid "Search Users"
+msgstr "搜索用户"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "确认重置 PIN 码？为了您的安全，此操作需要向您的恢复邮箱发送验证码以确认您的身份。"
@@ -277,6 +499,9 @@ msgstr "我已知晓并理解"
 msgid "Deposit submitted. Funds will appear on Hyperliquid shortly."
 msgstr "充值已提交。资金将很快显示在 Hyperliquid 账户上。"
 
+msgid "Made with AI"
+msgstr "AI 创作"
+
 msgid "Stocks"
 msgstr "股票"
 
@@ -286,20 +511,58 @@ msgstr "您的私钥"
 msgid "Choose Account"
 msgstr "选择账户"
 
+msgid "Approve first"
+msgstr "先授权"
+
 msgid "Retry"
 msgstr "重试"
+
+msgid "Get Post"
+msgstr "获取帖子"
 
 msgid "Show less"
 msgstr "收起"
 
+msgid "Remove quote"
+msgstr "移除引用"
+
+msgid "raw units"
+msgstr "原始单位"
+
+msgid "RootData Hot People"
+msgstr "RootData 热门人物"
+
+msgid "DefiLlama Request"
+msgstr "DefiLlama 请求"
+
+msgid "Mini App"
+msgstr "小程序"
+
 msgid "Tokens"
 msgstr "代币"
+
+msgid "The connection closed before the agent finished."
+msgstr "连接在助手完成之前已断开。"
+
+#. placeholder {0}: formatUnits(value.toString(), 18)
+#. placeholder {1}: shortAddress(transaction.to ?? '')
+msgid "Send {0} {symbol} to {1}"
+msgstr "向 {1} 发送 {0} {symbol}"
 
 msgid "Skip"
 msgstr "跳过"
 
+msgid "Wait zone"
+msgstr "观望区间"
+
 msgid "Copied"
 msgstr "已复制"
+
+msgid "Scroll right"
+msgstr "向右滚动"
+
+msgid "Sign this structured data with your Firefly wallet?"
+msgstr "使用你的 Firefly 钱包签署此结构化数据？"
 
 msgid "Action failed."
 msgstr "操作失败。"
@@ -310,6 +573,9 @@ msgstr "每笔订单收取 {feeRate} 服务费，另加 Hyperliquid 自身的交
 msgid "Close order form"
 msgstr "关闭下单面板"
 
+msgid "Checking risk"
+msgstr "正在检查风险"
+
 msgid "Total"
 msgstr "总计"
 
@@ -317,8 +583,24 @@ msgstr "总计"
 msgid "via {0}"
 msgstr "通过 {0}"
 
+#. placeholder {0}: classified.chainName
+msgid "Send this transaction from your Firefly wallet on {0}?"
+msgstr "通过 {0} 上的 Firefly 钱包发送此交易？"
+
+msgid "Failed"
+msgstr "失败"
+
 msgid "To Address"
 msgstr "接收方地址"
+
+msgid "These posts are protected"
+msgstr "这些帖子受保护"
+
+msgid "The author is muted by you."
+msgstr "您已隐藏此作者。"
+
+msgid "Bookmarks"
+msgstr "收藏"
 
 msgid "A 6-digit verification code has been sent to your email. Please enter the code to complete verification."
 msgstr "已向您的邮箱发送 6 位数验证码。请输入验证码以完成验证。"
@@ -326,8 +608,17 @@ msgstr "已向您的邮箱发送 6 位数验证码。请输入验证码以完成
 msgid "Failed to load the deposit address"
 msgstr "加载充值地址失败"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC 多空比（4 小时）"
+
+msgid "Search Identity"
+msgstr "搜索身份"
+
 msgid "Approved"
 msgstr "已授权"
+
+msgid "Only people who follow you"
+msgstr "仅限关注您的人"
 
 msgid "Margin Mode"
 msgstr "保证金模式"
@@ -341,6 +632,9 @@ msgstr "您输入的新邮箱地址与当前邮箱相同。请输入一个不同
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
 msgstr "您的所有仓位将按市价平仓。独立的当前委托不受影响；相关 TP/SL 订单由 Hyperliquid 自动处理。期权不受影响。"
 
+msgid "{platform} post"
+msgstr "{platform} 帖子"
+
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "最低保证金金额为 0.01 USDC。"
 
@@ -350,17 +644,33 @@ msgstr "领取收益"
 msgid "Confirm"
 msgstr "确认"
 
+msgid "Search Tweets"
+msgstr "搜索推文"
+
 msgid "Domain chain ID"
 msgstr "域链 ID"
 
 msgid "Assets to Release"
 msgstr "待释放资产"
 
+msgid "Loading token details"
+msgstr "正在加载代币详情"
+
 msgid "Predict on Polymarket"
 msgstr "在 Polymarket 上预测"
 
+msgid "Outcome proposed: {outcomeLabel}"
+msgstr "已提议结果：{outcomeLabel}"
+
 msgid "Keep Your Recovery Phrase Safe"
 msgstr "请安全备份您的助记词"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend {formatted} of the token at {0}"
+msgstr "授权 {who} 支出位于 {0} 的代币 {formatted}"
+
+msgid "Forget"
+msgstr "忘记"
 
 msgid "Buy / Long"
 msgstr "买入 / 做多"
@@ -371,6 +681,9 @@ msgstr "已购入"
 msgid "ENS lookup failed. Please try again."
 msgstr "ENS 查询失败，请重试。"
 
+msgid "List Skills"
+msgstr "技能列表"
+
 msgid "From Address"
 msgstr "发送方地址"
 
@@ -380,8 +693,17 @@ msgstr "仓位已平"
 msgid "No Route Found"
 msgstr "未找到交易路径"
 
+msgid "Type something here..."
+msgstr "从这里开始..."
+
+msgid "Made 1 Etherscan request"
+msgstr "已发起 1 次 Etherscan 请求"
+
 msgid "Symbol"
 msgstr "币种"
+
+msgid "Chats"
+msgstr "对话"
 
 msgid "Failed to enable authentication"
 msgstr "启用身份验证失败"
@@ -404,6 +726,25 @@ msgstr "正在下单..."
 msgid "Orders are matched on Hyperliquid"
 msgstr "订单在 Hyperliquid 上撮合"
 
+msgid "Remember"
+msgstr "记住"
+
+msgid "Making {count} on-chain lookups"
+msgstr "正在查询 {count} 次链上数据"
+
+msgid "OKX Market"
+msgstr "OKX 行情"
+
+msgid "Made 1 wallet lookup"
+msgstr "已查询 1 个钱包"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "{0} 转发"
+
+msgid "Retry Stream"
+msgstr "重试"
+
 msgid "Set Recovery Email"
 msgstr "设置恢复邮箱"
 
@@ -415,6 +756,12 @@ msgstr "更多钱包"
 
 msgid "Enable Auto Redeem"
 msgstr "开启自动兑付"
+
+msgid "Made {count} trade lookups"
+msgstr "已查询 {count} 次交易数据"
+
+msgid "Unrecoverable player error."
+msgstr "播放器发生无法恢复的错误。"
 
 msgid "Market not found"
 msgstr "未找到相关市场"
@@ -428,11 +775,31 @@ msgstr "你的充值已到账。"
 msgid "Won"
 msgstr "盈利"
 
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend {formatted} {0}"
+msgstr "授权 {who} 支出 {formatted} {0}"
+
 msgid "Fiat deposit via bank, Apple Pay or card"
 msgstr "通过银行、Apple Pay 或银行卡入金"
 
+msgid "Scroll tabs left"
+msgstr "向左滚动标签"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr "通过 {0} 上的 Firefly 钱包授权代币额度并发送此交易？"
+
+msgid "US Spot BTC ETF Flows"
+msgstr "美国现货 BTC ETF 资金流"
+
 msgid "Failed to load image."
 msgstr "加载图片失败。"
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "只有获得批准的关注者才能看到这些动态。如需申请访问权限，请点击关注。"
+
+msgid "ETFs"
+msgstr "ETF"
 
 msgid "Failed to update position settings."
 msgstr "更新持仓设置失败。"
@@ -469,8 +836,14 @@ msgstr "正在等待资金到达您的 Firefly 钱包..."
 msgid "Price"
 msgstr "价格"
 
+msgid "Grep"
+msgstr "Grep"
+
 msgid "Take profit"
 msgstr "止盈"
+
+msgid "Get Profile"
+msgstr "获取资料"
 
 msgid "Withdrawing and sending..."
 msgstr "正在提现并发送..."
@@ -484,11 +857,26 @@ msgstr "开启跳过预览"
 msgid "Manage your risk on individual positions by restricting the amount of margin allocated to each. If the margin ratio of an isolated position reaches 100%, the position will be liquidated. Margin can be added or removed to individual positions in this mode."
 msgstr "通过限制分配给每个仓位的保证金数量来管理单个仓位的风险。若逐仓仓位的保证金率达到100%，该仓位将被强制平仓。在此模式下，可以为单个仓位追加或移除保证金。"
 
+msgid "Failed to load GIFs"
+msgstr "加载 GIF 失败"
+
+msgid "Host"
+msgstr "主持人"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH 质押率"
+
 msgid "This feature is currently unavailable in your region."
 msgstr "此功能目前在您所在的地区不可用。"
 
+msgid "Open in new tab"
+msgstr "在新标签页中打开"
+
 msgid "Connection taking longer than expected"
 msgstr "连接时间较长，请稍候"
+
+msgid "Extreme greed"
+msgstr "极度贪婪"
 
 msgid "Order failed."
 msgstr "下单失败。"
@@ -496,11 +884,26 @@ msgstr "下单失败。"
 msgid "Predict Wallet Pay"
 msgstr "预测钱包支付"
 
+msgid "Recents"
+msgstr "最近使用"
+
+msgid "Used {count} tools"
+msgstr "已使用 {count} 个工具"
+
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "订单将在下一个美东时间午夜 12 点到期({dayEtDateText})。"
 
+msgid "Derivatives"
+msgstr "衍生品"
+
+msgid "User Name is not available"
+msgstr "用户名不可用"
+
 msgid "with"
 msgstr "与"
+
+msgid "Ask anything"
+msgstr "问点什么"
 
 msgid "Submitting your withdrawal..."
 msgstr "正在提交提现请求..."
@@ -509,8 +912,20 @@ msgstr "正在提交提现请求..."
 msgid "{receiveTokenText} {0}"
 msgstr "{receiveTokenText} {0}"
 
+msgid "JSON"
+msgstr "JSON"
+
 msgid "shares"
 msgstr "份"
+
+msgid "Upload failed"
+msgstr "上传失败"
+
+msgid "Archive"
+msgstr "归档"
+
+msgid "Get Cast"
+msgstr "获取 Cast"
 
 msgid "Position Size"
 msgstr "持仓数量"
@@ -521,6 +936,15 @@ msgstr "份额"
 msgid "Market metadata is unavailable."
 msgstr "市场元数据不可用。"
 
+msgid "Queried 1 social network"
+msgstr "已查询 1 个社交网络"
+
+msgid "Win rate"
+msgstr "胜率"
+
+msgid "Save File"
+msgstr "保存文件"
+
 msgid "Your prediction account will be ready shortly."
 msgstr "您的预测账户即将准备就绪。"
 
@@ -530,26 +954,60 @@ msgstr "该金额超过可用保证金。"
 msgid "Change Recovery Email"
 msgstr "更改恢复邮箱"
 
+msgid "FINAL"
+msgstr "已结束"
+
 msgid "Approving…"
 msgstr "正在授权…"
 
 msgid "Select Account"
 msgstr "选择账户"
 
+msgid "7D"
+msgstr "7天"
+
+msgid "Wallet Transactions"
+msgstr "钱包交易"
+
+msgid "Unsupported message"
+msgstr "不支持的消息"
+
 msgid "Transaction Hash"
 msgstr "交易哈希 (TxHash)"
+
+msgid "Suggested answers"
+msgstr "建议回答"
 
 msgid "Not enough gas to pay the network fee."
 msgstr "Gas 费不足，无法支付网络费用。"
 
+msgid "Continue with Apple"
+msgstr "使用 Apple 继续"
+
+msgid "Connect to {sourceName}"
+msgstr "连接到 {sourceName}"
+
 msgid "Are you sure you want to cancel this order?<0/>Once cancelled, it cannot be restored."
 msgstr "确定要取消此订单吗？<0/>一旦取消将无法恢复。"
+
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} 个百分点"
+
+msgid "{completed} of {total} done"
+msgstr "{completed}/{total} 已完成"
 
 msgid "Avg. Price"
 msgstr "平均成交价"
 
+msgid "Show details"
+msgstr "显示详情"
+
 msgid "Failed to disable Auto Redeem"
 msgstr "关闭自动兑付失败"
+
+msgid "Tomorrow"
+msgstr "明天"
 
 msgid "Margin Required"
 msgstr "所需保证金"
@@ -557,17 +1015,47 @@ msgstr "所需保证金"
 msgid "TP/SL"
 msgstr "止盈/止损"
 
+msgid "Allow Domain"
+msgstr "允许域名"
+
+msgid "Top traders (positions)"
+msgstr "大户（持仓）"
+
 msgid "The position or order is no longer available. Refresh the web page and try again."
 msgstr "该持仓或订单已不可用。请刷新网页后重试。"
+
+msgid "Preview Site"
+msgstr "预览站点"
 
 msgid "You won"
 msgstr "盈利"
 
+msgid "Disputed"
+msgstr "争议中"
+
+msgid "Empty list"
+msgstr "列表为空"
+
+msgid "Failed to load this market"
+msgstr "加载这个市场失败"
+
 msgid "Action"
 msgstr "操作"
 
+msgid "Editing 1 file"
+msgstr "正在编辑 1 个文件"
+
 msgid "Fund via Firefly Wallet"
 msgstr "通过 Firefly 钱包充值"
+
+msgid "or"
+msgstr "或"
+
+msgid "Making {etherscanCount} Etherscan requests"
+msgstr "正在发起 {etherscanCount} 次 Etherscan 请求"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket 交易者"
 
 msgid "No open positions"
 msgstr "暂无持仓"
@@ -587,8 +1075,17 @@ msgstr "取消所有订单"
 msgid "Switching to Unified Account…"
 msgstr "正在切换至统一账户…"
 
+msgid "DeFiUnited Supporter"
+msgstr "DeFiUnited 支持者"
+
+msgid "PDF"
+msgstr "PDF"
+
 msgid "Recent"
 msgstr "最近"
+
+msgid "Making 1 wallet lookup"
+msgstr "正在查询 1 个钱包"
 
 msgid "Cross"
 msgstr "全仓"
@@ -605,17 +1102,41 @@ msgstr "最大"
 msgid "Transaction Detail"
 msgstr "交易详情"
 
+msgid "Querying {networks} social networks"
+msgstr "正在查询 {networks} 个社交网络"
+
 msgid "Wallet or market is unavailable."
 msgstr "钱包或市场不可用。"
 
+msgid "Bio should not exceed {extra} characters"
+msgstr "个人简介不可以超过 {extra} 个字符"
+
+msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
+msgstr "「{primaryType}」是一项支出授权，不是普通消息。签名后，持有者可以在无需进一步确认的情况下转移你的代币。请确认代币、授权对象和额度。"
+
 msgid "Slippage"
 msgstr "滑点"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "ETH Staked"
+msgstr "ETH 质押量"
+
+msgid "Failed to load this token"
+msgstr "加载这个代币失败"
 
 msgid "Select Recipient"
 msgstr "选择收款方"
 
 msgid "Token categories"
 msgstr "代币类别"
+
+msgid "Processing…"
+msgstr "处理中…"
+
+msgid "Final Outcome"
+msgstr "最终结果"
 
 msgid "Connect Wallet"
 msgstr "连接钱包"
@@ -638,11 +1159,26 @@ msgstr "没有更多历史记录"
 msgid "Recovery Email"
 msgstr "恢复邮箱"
 
+msgid "Making {count} wallet lookups"
+msgstr "正在查询 {count} 个钱包"
+
+msgid "Port {port}"
+msgstr "端口 {port}"
+
 msgid "Account Creating"
 msgstr "账户创建中"
 
 msgid "Market Close"
 msgstr "市价平仓"
+
+msgid "Send Transaction"
+msgstr "发送交易"
+
+msgid "Closed"
+msgstr "已关闭"
+
+msgid "Sun"
+msgstr "日"
 
 msgid "Transaction failed: minimum return amount not reached. Try increasing slippage."
 msgstr "交易失败：未达到预期最小数额。请尝试提高滑点。"
@@ -650,8 +1186,14 @@ msgstr "交易失败：未达到预期最小数额。请尝试提高滑点。"
 msgid "Transaction was rejected."
 msgstr "交易被拒绝。"
 
+msgid "Feed"
+msgstr "帖子"
+
 msgid "Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC required"
 msgstr "最低需要 {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC"
+
+msgid "Log in or sign up for Firefly"
+msgstr "登录或注册 Firefly"
 
 msgid "Est. Closed PnL"
 msgstr "预计已实现盈亏"
@@ -668,11 +1210,29 @@ msgstr "您所在地区暂不支持永续合约。"
 msgid "Place Order"
 msgstr "下单"
 
+msgid "Net assets"
+msgstr "净资产"
+
 msgid "available"
 msgstr "可用"
 
+msgid "No Telegram chats yet"
+msgstr "暂无 Telegram 对话"
+
 msgid "Waiting for funds…"
 msgstr "正在等待资金到账…"
+
+msgid "User Name should not be blank"
+msgstr "名称不可以为空"
+
+msgid "View sources"
+msgstr "查看来源"
+
+msgid "Bash"
+msgstr "Bash"
+
+msgid "Traded"
+msgstr "交易次数"
 
 msgid "The withdrawn funds have not arrived in your wallet yet."
 msgstr "提现的资金尚未到达您的钱包。"
@@ -689,6 +1249,9 @@ msgstr "跨链失败"
 msgid "Enter new PIN"
 msgstr "输入新 PIN 码"
 
+msgid "Live site"
+msgstr "线上站点"
+
 msgid "Perpetuals history"
 msgstr "永续合约记录"
 
@@ -697,6 +1260,9 @@ msgstr "支付钱包"
 
 msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
 msgstr "Firefly 对每笔永续合约订单收取 {feeRate} 的服务费。只需授权一次即可开始交易。"
+
+msgid "Don't like the style"
+msgstr "不喜欢这种风格"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "控制用于 {coin} 仓位的杠杆。最大杠杆为 {max} 倍。"
@@ -707,8 +1273,18 @@ msgstr "未找到可用的流动性路由"
 msgid "Margin can only be added to isolated positions."
 msgstr "只有逐仓仓位可以追加保证金。"
 
+msgid "User Name should not exceed {extra} characters"
+msgstr "用户名长度不能超过 {extra} 个字符"
+
 msgid "Open orders"
 msgstr "当前订单"
+
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend UNLIMITED {0}"
+msgstr "授权 {who} 支出无限量的 {0}"
+
+msgid "Ports {list} · {path}"
+msgstr "端口 {list} · {path}"
 
 msgid "Copy address"
 msgstr "复制地址"
@@ -716,8 +1292,22 @@ msgstr "复制地址"
 msgid "Remove from Position"
 msgstr "减仓"
 
+msgid "Loading {count} skills"
+msgstr "正在加载 {count} 个技能"
+
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>待释放</1>"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
+msgid "# identity"
+msgid_plural "# identities"
+msgstr[0] "# 个身份"
+
+msgid "Failed to load history"
+msgstr "加载历史记录失败"
+
+msgid "Today"
+msgstr "今天"
 
 msgid "None"
 msgstr "无"
@@ -728,8 +1318,14 @@ msgstr "资金已到达您的预测钱包。"
 msgid "Filter out transactions less than $0.1"
 msgstr "过滤小于 $0.1 的交易"
 
+msgid "Index"
+msgstr "索引"
+
 msgid "From"
 msgstr "从"
+
+msgid "Rejected"
+msgstr "已拒绝"
 
 msgid "Order placed"
 msgstr "下单成功"
@@ -737,11 +1333,26 @@ msgstr "下单成功"
 msgid "Failed to place buy order. "
 msgstr "下单买入失败。"
 
+msgid "Sign Transaction"
+msgstr "签名交易"
+
 msgid "Domain"
 msgstr "域名"
 
 msgid "PIN is acceptable, but consider adding more unique digits."
 msgstr "PIN 码可用，但建议添加更多不重复的数字以提高安全性。"
+
+msgid "Using {count} tools"
+msgstr "正在使用 {count} 个工具"
+
+msgid "Making 1 on-chain lookup"
+msgstr "正在查询 1 次链上数据"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Connect OKX"
+msgstr "连接 OKX"
 
 msgid "Installed"
 msgstr "已安装"
@@ -758,8 +1369,14 @@ msgstr "预测结果"
 msgid "Enter a take-profit or stop-loss price."
 msgstr "请输入止盈或止损价格。"
 
+msgid "Net worth"
+msgstr "净值"
+
 msgid "Send Amount"
 msgstr "发送金额"
+
+msgid "Send Solana Transaction"
+msgstr "发送 Solana 交易"
 
 msgid "Failed to upgrade"
 msgstr "升级失败"
@@ -777,14 +1394,32 @@ msgstr "无法向预测账户充值。"
 msgid "Available: {0} {symbol}"
 msgstr "可用：{0} {symbol}"
 
+msgid "Article"
+msgstr "文章"
+
+msgid "Active"
+msgstr "进行中"
+
 msgid "Back to Bets"
 msgstr "返回投注"
+
+msgid "Needs your approval"
+msgstr "需要你的批准"
+
+msgid "Thought"
+msgstr "思考过程"
 
 msgid "Please login to view security settings."
 msgstr "请登录以查看安全设置。"
 
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "无法确定该代币的小数位数，因此金额以原始单位（合约计数的最小单位）显示。请勿将其当作整枚代币的数量。"
+
 msgid "Post with image"
 msgstr "带图片发布"
+
+msgid "Total Crypto Market Cap"
+msgstr "加密货币总市值"
 
 msgid "Close Short"
 msgstr "平空"
@@ -795,6 +1430,9 @@ msgstr "在"
 msgid "Domain name"
 msgstr "域名称"
 
+msgid "Preview sticker"
+msgstr "预览贴纸"
+
 msgid "Receive at least"
 msgstr "至少收到"
 
@@ -804,14 +1442,35 @@ msgstr "无法打开该市场。"
 msgid "Unified Account required"
 msgstr "需要使用统一账户"
 
+msgid "Show more"
+msgstr "显示更多"
+
+msgid "Funding (1h)"
+msgstr "资金费率 (1h)"
+
+msgid "Sign Typed Data"
+msgstr "签名类型化数据"
+
 msgid "Approved Failed"
 msgstr "授权失败"
+
+msgid "Mon"
+msgstr "一"
+
+msgid "LIVE"
+msgstr "进行中"
 
 msgid "Address, domain, or social handle"
 msgstr "地址、域名或社交账号"
 
+msgid "RootData Top Projects"
+msgstr "RootData 热门项目"
+
 msgid "Rate"
 msgstr "汇率"
+
+msgid "View {title}"
+msgstr "查看 {title}"
 
 msgid "No more orders"
 msgstr "没有更多订单"
@@ -825,14 +1484,47 @@ msgstr "搜索代币或合约"
 msgid "No more positions"
 msgstr "没有更多仓位"
 
+msgid "User Name should be at least {extra} characters"
+msgstr "用户名长度至少需要 {extra} 个字符"
+
 msgid "Received"
 msgstr "已收到"
+
+msgid "Scroll left"
+msgstr "向左滚动"
+
+msgid "Web Fetch"
+msgstr "抓取网页"
+
+msgid "DCA zone"
+msgstr "定投区间"
 
 msgid "Enter a valid take-profit or stop-loss price."
 msgstr "请输入有效的止盈或止损价格。"
 
+msgid "Streaming…"
+msgstr "正在回复…"
+
+msgid "Exploring 1 source"
+msgstr "正在探索 1 个来源"
+
+msgid "Market Data"
+msgstr "市场数据"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr "批准此卡片也会批准最先列出的代币授权额度。除非该授权已存在，否则它会在此交易之前作为一笔单独的交易发送，并单独支付 Gas。"
+
 msgid "Perpetuals account"
 msgstr "永续合约账户"
+
+msgid "Next month"
+msgstr "下个月"
+
+msgid "Worked"
+msgstr "已完成工作"
+
+msgid "Uploading…"
+msgstr "正在上传…"
 
 msgid "The margin amount is outside the supported range."
 msgstr "保证金金额超出支持范围。"
@@ -843,14 +1535,31 @@ msgstr "您的 USDC 将从 Arbitrum 直接充值到 Hyperliquid 账户。"
 msgid "Custom (0.5-100%)"
 msgstr "自定义 (0.5-100%)"
 
+msgid "Update File"
+msgstr "更新文件"
+
 msgid "Switch to Unified Account"
 msgstr "切换至统一账户"
 
 msgid "Upgrade your Firefly prediction account NOW to ensure your predictions continue seamlessly."
 msgstr "立即升级您的 Firefly 预测账户，确保您的预测活动无缝延续。"
 
+msgid "Bitcoin network"
+msgstr "比特币网络"
+
+msgid "Failed to load"
+msgstr "加载失败"
+
 msgid "Available to add"
 msgstr "可追加"
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
+msgid "# file for {pattern}"
+msgid_plural "# files for {pattern}"
+msgstr[0] "# 个文件匹配 {pattern}"
+
+msgid "Search Posts"
+msgstr "搜索帖子"
 
 msgid "Winners"
 msgstr "中奖人数"
@@ -858,14 +1567,25 @@ msgstr "中奖人数"
 msgid "All cross positions share the same cross margin as collateral. In the event of liquidation, your cross margin balance and any remaining open positions under assets in this mode may be forfeited."
 msgstr "所有全仓仓位共享同一份全仓保证金作为抵押品。一旦发生强制平仓，您的全仓保证金余额及该模式下剩余的持仓可能会被没收。"
 
+msgid "Checked 1 market"
+msgstr "已查看 1 个市场"
+
 msgid "from"
 msgstr "从"
+
+msgid "Ends {endLabel}"
+msgstr "{endLabel} 截止"
 
 msgid "Set PIN Code"
 msgstr "设置 PIN 码"
 
 msgid "Failed to copy image. Please try again later."
 msgstr "复制图片失败。请稍后重试。"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# cast for {label}"
+msgid_plural "# casts for {label}"
+msgstr[0] "# 条 Cast：{label}"
 
 msgid "Show balances"
 msgstr "显示余额"
@@ -876,20 +1596,55 @@ msgstr "订单已取消"
 msgid "Sent"
 msgstr "已发送"
 
+msgid "Collapse"
+msgstr "收起"
+
+msgid "Fiat-Backed Stablecoins"
+msgstr "法币抵押稳定币"
+
+msgid "Ran command"
+msgstr "已运行命令"
+
+msgid "Didn't follow instructions"
+msgstr "未按说明执行"
+
+msgid "Previous date"
+msgstr "上一个日期"
+
 msgid "Copy"
 msgstr "复制"
 
 msgid "Amount"
 msgstr "数额"
 
+msgid "Port {port} · {path}"
+msgstr "端口 {port} · {path}"
+
+msgid "Wrap"
+msgstr "换行"
+
 msgid "Same prices and liquidity as the official app."
 msgstr "价格和深度与官方应用一致。"
+
+msgid "New chat"
+msgstr "新对话"
 
 msgid "Data"
 msgstr "数据"
 
+msgid "BTC Transactions"
+msgstr "BTC 交易数"
+
+#. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
+msgid "# result for {query}"
+msgid_plural "# results for {query}"
+msgstr[0] "# 条结果：{query}"
+
 msgid "Checking the amount that arrived..."
 msgstr "正在核对到账金额..."
+
+msgid "High effort"
+msgstr "深度思考"
 
 msgid "Claim"
 msgstr "领取"
@@ -905,6 +1660,9 @@ msgstr "正在提交您的订单..."
 
 msgid "Reload"
 msgstr "重新加载"
+
+msgid "Not staked"
+msgstr "未质押"
 
 msgid "Deposit detected and processing..."
 msgstr "已检测到充值，处理中..."
@@ -928,11 +1686,17 @@ msgstr "无限 {0}"
 msgid "Order expires at {dayEtDateText} ET."
 msgstr "订单将于美东时间 {dayEtDateText} 到期。"
 
+msgid "Skill Mode"
+msgstr "技能模式"
+
 msgid "Next"
 msgstr "下一步"
 
 msgid "Tokens Account"
 msgstr "代币账户"
+
+msgid "Output truncated"
+msgstr "输出已截断"
 
 msgid "Show low value assets"
 msgstr "显示低价值资产"
@@ -940,14 +1704,46 @@ msgstr "显示低价值资产"
 msgid "Paste"
 msgstr "粘贴"
 
+msgid "Opinion Markets"
+msgstr "Opinion 市场"
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "探索链上正在发生的事。连接、协作，扩大影响力。"
+
+msgid "Used 1 tool"
+msgstr "已使用 1 个工具"
+
 msgid "Est. Receive"
 msgstr "预计到账"
 
 msgid "Recipient"
 msgstr "收款方"
 
+msgid "Upcoming"
+msgstr "即将推出"
+
+#. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
+msgid "# match for {pattern}"
+msgid_plural "# matches for {pattern}"
+msgstr[0] "# 处匹配 {pattern}"
+
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "模型未能完成这条回复，请重试。"
+
 msgid "Insufficient Gas"
 msgstr "Gas 费不足"
+
+msgid "Bad response"
+msgstr "回答不佳"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout 交易"
+
+msgid "Thought briefly"
+msgstr "短暂思考"
+
+msgid "Attach"
+msgstr "添加附件"
 
 msgid "Back"
 msgstr "返回"
@@ -958,18 +1754,39 @@ msgstr "无法从该市场移除保证金。"
 msgid "Replaces the current stop loss at {price}"
 msgstr "将替换当前止损价 {price}"
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# result for {label}"
+msgid_plural "# results for {label}"
+msgstr[0] "# 条结果：{label}"
+
+msgid "Reply"
+msgstr "回复"
+
 msgid "Enter an amount"
 msgstr "输入金额"
+
+#. placeholder {0}: classified.chainName
+msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
+msgstr "在 {0} 上签署此交易？现在不会广播，但持有该签名的任何人之后都可以广播。"
 
 #. placeholder {0}: formatPnlUSD(getPositionLoss(position))
 msgid "Lost {0}"
 msgstr "亏损 {0}"
 
+msgid "Connect"
+msgstr "连接"
+
 msgid "Take Profit Market"
 msgstr "止盈市价"
 
+msgid "Select model"
+msgstr "选择模型"
+
 msgid "Raw data"
 msgstr "原始数据"
+
+msgid "Failed to load price data"
+msgstr "加载价格数据失败"
 
 msgid "Login In Firefly"
 msgstr "登录 Firefly"
@@ -977,11 +1794,20 @@ msgstr "登录 Firefly"
 msgid "There are no open orders."
 msgstr "当前没有未成交订单。"
 
+msgid "Media post"
+msgstr "媒体帖子"
+
 msgid "Order Value"
 msgstr "委托价值"
 
 msgid "Bridge"
 msgstr "跨链桥"
+
+msgid "Connecting..."
+msgstr "正在连接…"
+
+msgid "Asset-Backed Stablecoins"
+msgstr "资产抵押稳定币"
 
 msgid "Failed to switch wallet."
 msgstr "切换钱包失败。"
@@ -989,11 +1815,17 @@ msgstr "切换钱包失败。"
 msgid "Select Withdraw Account"
 msgstr "选择出金账户"
 
+msgid "Hide votes"
+msgstr "收起投票"
+
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "执行此操作需要 PIN 码。请在安全设置中将其启用。"
 
 msgid "No tokens"
 msgstr "暂无代币"
+
+msgid "Stablecoins"
+msgstr "稳定币"
 
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 #. placeholder {0}: formatTokenUSD(availableAmount, { minDisplay: 0.01 })
@@ -1006,8 +1838,14 @@ msgstr "此订单将提交至 Hyperliquid，请确认后继续。"
 msgid "This order cannot be modified."
 msgstr "此订单无法修改。"
 
+msgid "Etherscan Request"
+msgstr "Etherscan 请求"
+
 msgid "Trade"
 msgstr "交易"
+
+msgid "Everyone can reply"
+msgstr "所有人可评论"
 
 msgid "Action submitted."
 msgstr "操作已提交。"
@@ -1036,11 +1874,20 @@ msgstr "查看"
 msgid "Review signature request"
 msgstr "审核签名请求"
 
+msgid "US Spot ETH ETF Flows"
+msgstr "美国现货 ETH ETF 资金流"
+
 msgid "Deposit to trade"
 msgstr "充值后交易"
 
 msgid "Same-stock tokens"
 msgstr "同一股票的代币"
+
+msgid "No GIFs found"
+msgstr "未找到 GIF"
+
+msgid "Denied"
+msgstr "已拒绝"
 
 msgid "Trading History"
 msgstr "交易记录"
@@ -1048,8 +1895,17 @@ msgstr "交易记录"
 msgid "Release Now"
 msgstr "立即释放"
 
+msgid "30D"
+msgstr "30天"
+
 msgid "Order failed: {message}"
 msgstr "下单失败：{message}"
+
+msgid "Updated todos {count} times"
+msgstr "已更新待办 {count} 次"
+
+msgid "Crypto Metadata"
+msgstr "加密元数据"
 
 msgid "Migrate to Polymarket V2"
 msgstr "迁移至 Polymarket V2"
@@ -1066,11 +1922,27 @@ msgstr "网络错误，请重试。"
 msgid "Better luck on the next prediction."
 msgstr "祝您下一次预测好运。"
 
+#. placeholder {0}: transaction.chain_id
+msgid "chain {0}"
+msgstr "链 {0}"
+
+msgid "Linked"
+msgstr "已关联"
+
+msgid "Queried {networks} social networks"
+msgstr "已查询 {networks} 个社交网络"
+
 msgid "No tokens found"
 msgstr "未找到代币"
 
 msgid "Report issue"
 msgstr "报告问题"
+
+msgid "Add API key"
+msgstr "添加 API 密钥"
+
+msgid "Updated {name}"
+msgstr "已更新 {name}"
 
 msgid "Withdrawing funds to your Firefly wallet..."
 msgstr "正在提现至您的 Firefly 钱包..."
@@ -1084,8 +1956,14 @@ msgstr "设置 PIN 码失败。请稍后再试。"
 msgid "Confirming…"
 msgstr "确认中…"
 
+msgid "Exchange Info"
+msgstr "交易所信息"
+
 msgid "Transparent fees"
 msgstr "费用透明"
+
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC 期货成交量与持仓量"
 
 msgid "To win"
 msgstr "预期盈利"
@@ -1093,8 +1971,14 @@ msgstr "预期盈利"
 msgid "Add funds to your predict wallet to buy Yes or No on real-world events."
 msgstr "向预测钱包充值，即可对现实世界事件买入「是」或「否」。"
 
+msgid "Nonce"
+msgstr "Nonce"
+
 msgid "Try again"
 msgstr "重试"
+
+msgid "Write File"
+msgstr "写入文件"
 
 msgid "Could not verify your PIN settings. Please try again."
 msgstr "无法验证您的 PIN 设置，请重试。"
@@ -1102,8 +1986,17 @@ msgstr "无法验证您的 PIN 设置，请重试。"
 msgid "Something went wrong."
 msgstr "出错了。"
 
+msgid "Connect to Firefly"
+msgstr "连接 Firefly"
+
 msgid "Your funds are on the way..."
 msgstr "资金正在到账途中..."
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC 多空比（1 天）"
+
+msgid "Get Followers"
+msgstr "获取关注者"
 
 msgid "Deposit"
 msgstr "充值"
@@ -1119,6 +2012,9 @@ msgstr "{0} 可用"
 msgid "Current Price"
 msgstr "当前价格"
 
+msgid "Pinned"
+msgstr "已置顶"
+
 msgid "Order expires at the next 12:00 AM ET."
 msgstr "订单将在下一个美东时间午夜 12 点到期。"
 
@@ -1127,6 +2023,15 @@ msgstr "钱包不可用。"
 
 msgid "Hide microtransactions"
 msgstr "隐藏微额交易"
+
+msgid "OKX Request"
+msgstr "OKX 请求"
+
+msgid "More sign-in options"
+msgstr "更多登录方式"
+
+msgid "RootData Project"
+msgstr "RootData 项目"
 
 msgid "Contract"
 msgstr "合约"
@@ -1139,6 +2044,12 @@ msgstr "委托价格"
 
 msgid "Limit Price"
 msgstr "限价"
+
+msgid "Explored 1 source"
+msgstr "已探索 1 个来源"
+
+msgid "Wallet List"
+msgstr "钱包列表"
 
 msgid "Close position"
 msgstr "平仓"
@@ -1161,6 +2072,12 @@ msgstr "请重新输入您刚刚设置的 PIN 码以确认。"
 msgid "Market"
 msgstr "市场"
 
+msgid "ERC-20 Allowance"
+msgstr "ERC-20 授权额度"
+
+msgid "Executed"
+msgstr "已执行"
+
 msgid "EVM"
 msgstr "EVM"
 
@@ -1170,15 +2087,24 @@ msgstr "{sameStockSymbol} 代币"
 msgid "Confirming your transaction..."
 msgstr "正在确认交易..."
 
+msgid "exit {exitCode}"
+msgstr "退出 {exitCode}"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "价格低于 {0}"
+
+msgid "Hide results"
+msgstr "收起结果"
 
 msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
 msgstr "向永续合约钱包充值 USDC，即可做多或做空 BTC、ETH 等资产。"
 
 msgid "Failed to cancel TP/SL."
 msgstr "取消止盈/止损失败。"
+
+msgid "Scan to get the app"
+msgstr "扫码下载 App"
 
 msgid "Refresh"
 msgstr "刷新"
@@ -1189,6 +2115,14 @@ msgstr "永续账户"
 msgid "Receive"
 msgstr "接收"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Transfer {formatted} of the token at {0} to {who}"
+msgstr "将位于 {0} 的代币 {formatted} 转给 {who}"
+
+#. placeholder {0}: classified.bytecodeBytes
+msgid "{0} bytes"
+msgstr "{0} 字节"
+
 msgid "Failed to generate the share image. Please try again."
 msgstr "生成分享图片失败。请重试。"
 
@@ -1197,6 +2131,9 @@ msgstr "时间"
 
 msgid "Explore markets"
 msgstr "探索市场"
+
+msgid "Relevant people"
+msgstr "相关用户"
 
 msgid "Select Network"
 msgstr "选择网络"
@@ -1207,6 +2144,9 @@ msgstr "保证金"
 msgid "Interacted"
 msgstr "已交互"
 
+msgid "Deploy contract"
+msgstr "部署合约"
+
 msgid "Mark price is unavailable."
 msgstr "标记价格不可用。"
 
@@ -1216,11 +2156,17 @@ msgstr "请选择一个 EVM 钱包和一个 Solana 钱包，以使用 Firefly �
 msgid "TP Price"
 msgstr "止盈价格"
 
+msgid "Session options"
+msgstr "对话选项"
+
 msgid "Enter an order size."
 msgstr "请输入委托数量。"
 
 msgid "Polymarket auto redeem"
 msgstr "Polymarket 自动兑付"
+
+msgid "Web Search"
+msgstr "网页搜索"
 
 msgid "The position is no longer available."
 msgstr "该仓位已不存在。"
@@ -1231,6 +2177,24 @@ msgstr "价格高于 {0}"
 
 msgid "Deposit address"
 msgstr "充值地址"
+
+msgid "EVM Transaction Rescue"
+msgstr "EVM 交易救援"
+
+msgid "Sign this message with your Firefly {chain} wallet?"
+msgstr "使用你的 Firefly {chain} 钱包签署此消息？"
+
+#. placeholder {0}: classified.chainName
+msgid "{0} (testnet — no real value)"
+msgstr "{0}（测试网 — 无实际价值）"
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7BShow+%23+post%7D+other+%7BShow+%23+posts%7D%7D&pluralize_on=count
+msgid "Show # post"
+msgid_plural "Show # posts"
+msgstr[0] "显示 # 条帖子"
+
+msgid "Created {name}"
+msgstr "已创建 {name}"
 
 msgid "Failed to load the wallet. Please refresh the page."
 msgstr "钱包加载失败，请刷新页面。"
@@ -1256,8 +2220,20 @@ msgstr "添加"
 msgid "Expired"
 msgstr "已过期"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "{0} 粉丝"
+
 msgid "Approve and start trading"
 msgstr "授权并开始交易"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# post for {label}"
+msgid_plural "# posts for {label}"
+msgstr[0] "# 篇帖子：{label}"
+
+msgid "Sign Message"
+msgstr "签名消息"
 
 msgid "Choose a network"
 msgstr "选择网络"
@@ -1271,11 +2247,21 @@ msgstr "活动奖励"
 msgid "Submitting…"
 msgstr "提交中…"
 
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "{0} 点赞"
+
+msgid "Exploring {count} sources"
+msgstr "正在探索 {count} 个来源"
+
 msgid "Check your connection and try again."
 msgstr "请检查网络连接后重试。"
 
 msgid "Fee payer"
 msgstr "手续费支付方"
+
+msgid "Follow"
+msgstr "关注"
 
 msgid "A {firstOrderFeeRate} service fee charged by Firefly"
 msgstr "Firefly 收取 {firstOrderFeeRate} 服务费"
@@ -1283,11 +2269,20 @@ msgstr "Firefly 收取 {firstOrderFeeRate} 服务费"
 msgid "Deposit via Crypto"
 msgstr "通过加密货币充值"
 
+msgid "Remove attached card"
+msgstr "移除附加的卡片"
+
+msgid "The reply was interrupted."
+msgstr "回复已中断。"
+
 msgid "Sort closed positions"
 msgstr "排序已平仓位"
 
 msgid "Share image"
 msgstr "分享图片"
+
+msgid "7-day average"
+msgstr "7 日均值"
 
 msgid "Portfolio"
 msgstr "投资组合"
@@ -1295,9 +2290,15 @@ msgstr "投资组合"
 msgid "{betText} • Won <0>{wonText}({pctText})</0>"
 msgstr "{betText} • 盈利 <0>{wonText}({pctText})</0>"
 
+msgid "Opening 1 site preview"
+msgstr "正在打开 1 个站点预览"
+
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "With <0>{0}</0>"
 msgstr "使用 <0>{0}</0>"
+
+msgid "Failed to load this article"
+msgstr "加载这篇文章失败"
 
 #. placeholder {0}: formatPerpsUsdValue(marginShortfall)
 #. placeholder {0}: formatTokenUSD(shortfall.toString(), { minDisplay: 0.01 })
@@ -1309,6 +2310,12 @@ msgstr "确定要关闭自动兑付吗？关闭后，您需要手动领取中奖
 
 msgid "Some token data could not be loaded."
 msgstr "部分代币数据无法加载。"
+
+msgid "This preview has expired"
+msgstr "此预览已过期"
+
+msgid "All accounts"
+msgstr "全部账户"
 
 msgid "Max position size decreases the higher your leverage."
 msgstr "杠杆越高，最大持仓规模越小。"
@@ -1322,20 +2329,50 @@ msgstr "重新发送"
 msgid "Download"
 msgstr "下载"
 
+msgid "Sign In"
+msgstr "登录"
+
 msgid "Insufficient Balance"
 msgstr "余额不足"
 
 msgid "All"
 msgstr "全部"
 
+msgid "Open {title}"
+msgstr "打开 {title}"
+
+msgid "View all"
+msgstr "查看全部"
+
+msgid "Attach files"
+msgstr "添加文件"
+
 msgid "Search symbol or contract"
 msgstr "搜索代号或合约地址"
+
+msgid "Ask about this excerpt"
+msgstr "就这段内容提问"
 
 msgid "Confirm the signature request to continue..."
 msgstr "请确认签名请求以继续..."
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "这份数据未能刷新，可能已过时。"
+
 msgid "Not supported for Tokenized Stocks"
 msgstr "不支持代币化股票"
+
+msgid "Chain ID"
+msgstr "链 ID"
+
+msgid "List Memories"
+msgstr "列出记忆"
+
+msgid "About this chart"
+msgstr "关于此图表"
+
+msgid "No chats yet"
+msgstr "暂无对话"
 
 msgid "Custom Allowance"
 msgstr "自定义额度"
@@ -1349,6 +2386,15 @@ msgstr "转账已完成。"
 msgid "Unlimited"
 msgstr "无限量"
 
+msgid "Only people you mention"
+msgstr "只有你提及的人"
+
+msgid "Opened 1 site preview"
+msgstr "已打开 1 个站点预览"
+
+msgid "Wallet Balance"
+msgstr "钱包余额"
+
 msgid "Send from any wallet or exchange"
 msgstr "从任意钱包或交易所发送"
 
@@ -1358,14 +2404,23 @@ msgstr "充值失败。"
 msgid "Perps"
 msgstr "永续"
 
+msgid "Passed"
+msgstr "已通过"
+
 msgid "Swapped Failed"
 msgstr "兑换失败"
 
 msgid "Cancel order?"
 msgstr "取消订单？"
 
+msgid "Only people you follow"
+msgstr "只有你关注的人"
+
 msgid "Margin mode cannot be changed while a position is open."
 msgstr "持仓期间无法更改保证金模式。"
+
+msgid "Failed to load this transaction"
+msgstr "加载这笔交易失败"
 
 msgid "Nothing here"
 msgstr "这里什么都没有"
@@ -1373,14 +2428,29 @@ msgstr "这里什么都没有"
 msgid "Failed to calculate expiration time. Please retry."
 msgstr "计算到期时间失败，请重试。"
 
+msgid "Others"
+msgstr "其他"
+
+msgid "BTC Active Addresses"
+msgstr "BTC 活跃地址"
+
 msgid "Order submitted."
 msgstr "订单已提交。"
+
+msgid "Refused when it shouldn't have"
+msgstr "不该拒绝时却拒绝了"
 
 msgid "Cancelling order..."
 msgstr "正在取消订单..."
 
+msgid "Unpin"
+msgstr "取消置顶"
+
 msgid "Something went wrong"
 msgstr "出错了"
+
+msgid "Telegram chats will appear here."
+msgstr "Telegram 对话会显示在这里。"
 
 msgid "Instructions"
 msgstr "指令"
@@ -1397,14 +2467,27 @@ msgstr "止盈限价"
 msgid "Hide low value assets"
 msgstr "隐藏低价值资产"
 
+msgid "Everything app for Web3 natives"
+msgstr "Web3 原住民的万能应用"
+
+#. placeholder {0}: token.symbol
+msgid "Transfer {formatted} {0} to {who}"
+msgstr "将 {formatted} {0} 转给 {who}"
+
 msgid "Email"
 msgstr "邮箱"
 
 msgid "Stop Market"
 msgstr "止损市价"
 
+msgid "Resolved"
+msgstr "已结算"
+
 msgid "Issue reported."
 msgstr "问题已上报。"
+
+msgid "24H"
+msgstr "24小时"
 
 msgid "Funds stay in your own wallet"
 msgstr "资金由你的钱包自托管"
@@ -1415,6 +2498,15 @@ msgstr "亏损"
 msgid "PnL"
 msgstr "盈亏"
 
+msgid "Image Context"
+msgstr "图像上下文"
+
+#. placeholder {0}: apps.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
+msgid "# Mini App"
+msgid_plural "# Mini Apps"
+msgstr[0] "# 个小程序"
+
 msgid "Avg Price"
 msgstr "均价"
 
@@ -1424,6 +2516,15 @@ msgstr "合约部署"
 msgid "Deposit Account"
 msgstr "充值账户"
 
+msgid "Not factually correct"
+msgstr "事实不正确"
+
+msgid "ETH staking"
+msgstr "ETH 质押"
+
+msgid "BTC Hashrate"
+msgstr "BTC 算力"
+
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "当前杠杆下的最大持仓：{maxPosition} USDC。"
 
@@ -1432,6 +2533,11 @@ msgstr "平台费"
 
 msgid "Total traded"
 msgstr "总交易量"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
+msgid "# result"
+msgid_plural "# results"
+msgstr[0] "# 条结果"
 
 msgid "Failed to close position"
 msgstr "平仓失败"
@@ -1473,6 +2579,15 @@ msgstr "可用余额：{balanceUsd}（预计 {balanceTokenText} {0}）"
 msgid "Transaction failed during execution."
 msgstr "交易在执行过程中失败。"
 
+msgid "BTC Futures Open Interest"
+msgstr "BTC 期货持仓量"
+
+msgid "Continue with Google"
+msgstr "使用 Google 继续"
+
+msgid "No one can reply"
+msgstr "禁止评论"
+
 msgid "Close All Positions"
 msgstr "平掉所有仓位"
 
@@ -1482,8 +2597,17 @@ msgstr "错过了这一轮"
 msgid "Authentication"
 msgstr "身份验证"
 
+msgid "Media error. Attempting recovery..."
+msgstr "媒体出错，正在尝试恢复…"
+
 msgid "Failed to read clipboard."
 msgstr "读取剪贴板失败。"
+
+msgid "Edit {files} files"
+msgstr "编辑了 {files} 个文件"
+
+msgid "Bytecode"
+msgstr "字节码"
 
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0} ({receiveUsd})"
@@ -1492,8 +2616,16 @@ msgstr "{receiveTokenText} {0}（{receiveUsd}）"
 msgid "Deposit first to change leverage or margin mode."
 msgstr "请先充值，再修改杠杆或保证金模式。"
 
+msgid "Install Skill"
+msgstr "安装技能"
+
 msgid "Sent Failed"
 msgstr "发送失败"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
+msgid "# transaction"
+msgid_plural "# transactions"
+msgstr[0] "# 笔交易"
 
 msgid "Close-position TP/SL size cannot be modified."
 msgstr "平仓止盈/止损的数量无法修改。"
@@ -1510,11 +2642,17 @@ msgstr "最低 ${0}"
 msgid "This deposit may be swapped or bridged to USDC before it reaches Hyperliquid. The final amount received may update with the latest route and fees."
 msgstr "这笔充值在到账 Hyperliquid 之前，可能会先兑换或跨链为 USDC。最终到账金额可能会随最新路由和手续费而刷新。"
 
+msgid "Sat"
+msgstr "六"
+
 msgid "Unable to switch account mode. Please try again."
 msgstr "无法切换账户模式，请重试。"
 
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "请输入您的新邮箱地址。我们将发送验证码以确认更改。更新后，PIN 码重置代码和安全验证将发送到这个新邮箱。"
+
+msgid "↑↓ to choose · Enter to confirm"
+msgstr "↑↓ 选择 · Enter 确认"
 
 msgid "No data"
 msgstr "暂无数据"
@@ -1522,11 +2660,38 @@ msgstr "暂无数据"
 msgid "Please avoid direct deposit from <0>exchanges</0>. For a safer deposit, transfer from your personal wallet instead."
 msgstr "请避免从<0>交易所</0>直接充值。如需更安全地充值，请先将资产转入您的个人钱包。"
 
+msgid "{head} among {total} wallets"
+msgstr "{head} 等 {total} 个钱包"
+
+msgid "Post has been deleted"
+msgstr "帖子已被删除"
+
 msgid "The order is no longer available."
 msgstr "该订单已不存在。"
 
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "美国现货 BTC 与 ETH ETF 资金流"
+
 msgid "Received Failed"
 msgstr "接收失败"
+
+msgid "Neutral"
+msgstr "中性"
+
+msgid "Token Search"
+msgstr "代币搜索"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
+
+msgid "Open Interest"
+msgstr "未平仓权益"
+
+msgid "Making 1 trade lookup"
+msgstr "正在查询 1 次交易数据"
+
+msgid "Gas at most"
+msgstr "最高 Gas"
 
 msgid "Loading…"
 msgstr "加载中…"
@@ -1534,8 +2699,34 @@ msgstr "加载中…"
 msgid "Confirming..."
 msgstr "确认中..."
 
+msgid "Deploy a new contract"
+msgstr "部署新合约"
+
+msgid "{formattedVol} Vol."
+msgstr "{formattedVol} 交易量"
+
 msgid "No networks found"
 msgstr "未找到网络"
+
+msgid "Publish Skill"
+msgstr "发布技能"
+
+msgid "Uploading {filename}"
+msgstr "正在上传 {filename}"
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+msgid "Send a zero-value transaction to {0}"
+msgstr "向 {0} 发送一笔金额为零的交易"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "{0} 关注"
+
+msgid "Staked"
+msgstr "已质押"
+
+msgid "Previous 30 Days"
+msgstr "过去 30 天"
 
 msgid "Margin Ratio"
 msgstr "保证金比率"
@@ -1567,11 +2758,20 @@ msgstr "受限地区"
 msgid "Never"
 msgstr "永不过期"
 
+msgid "Loading 1 skill"
+msgstr "正在加载 1 个技能"
+
+msgid "Completed"
+msgstr "已完成"
+
 msgid "Swapped"
 msgstr "已兑换"
 
 msgid "PIN is too weak. Avoid sequential digits."
 msgstr "PIN 码太弱。请避免使用连续数字。"
+
+msgid "24h Vol"
+msgstr "24 小时交易量"
 
 msgid "Selected expiration rule is no longer available. Please select again."
 msgstr "所选有效期规则已不可用，请重新选择。"
@@ -1582,14 +2782,23 @@ msgstr "正在等待资金到账..."
 msgid "Amount exceeds the available margin"
 msgstr "金额超出可用保证金"
 
+msgid "Pin"
+msgstr "置顶"
+
 msgid "Market price is unavailable."
 msgstr "市场价格不可用。"
 
 msgid "Your funds are safe in your Firefly Token account."
 msgstr "您的资金安全地存放在 Firefly 代币账户中。"
 
+msgid "Read File"
+msgstr "读取文件"
+
 msgid "Execution fee"
 msgstr "执行费用"
+
+msgid "Unwrap"
+msgstr "不换行"
 
 msgid "Failed to load tokenized stocks"
 msgstr "加载代币化股票失败"
@@ -1600,11 +2809,20 @@ msgstr "自动"
 msgid "Liq. Price"
 msgstr "强平价格"
 
+msgid "Checking {count} markets"
+msgstr "正在查看 {count} 个市场"
+
+msgid "Preview"
+msgstr "预览"
+
 msgid "Show Polymarket private key"
 msgstr "查看 Polymarket 私钥"
 
 msgid "Select"
 msgstr "选择"
+
+msgid "Failed to load this trader"
+msgstr "加载这位交易者失败"
 
 msgid "Failed to place sell order. "
 msgstr "下单卖出失败。"
@@ -1612,8 +2830,23 @@ msgstr "下单卖出失败。"
 msgid "User rejected"
 msgstr "用户已拒绝交易"
 
+msgid "Edit 1 file"
+msgstr "编辑了 1 个文件"
+
+msgid "OKX Account"
+msgstr "OKX 账户"
+
+msgid "Final outcome: {outcomeLabel}"
+msgstr "最终结果：{outcomeLabel}"
+
 msgid "Reduce Only"
 msgstr "只减仓"
+
+msgid "{bytecodeBytes} bytes"
+msgstr "{bytecodeBytes} 字节"
+
+msgid "Todo"
+msgstr "待办"
 
 msgid "Minimum $2 required"
 msgstr "最低需要 $2"
@@ -1627,18 +2860,42 @@ msgstr "平多"
 msgid "Short"
 msgstr "做空"
 
+msgid "Final review"
+msgstr "最终审核"
+
 msgid "Polymarket V2 is now live. Release your available balance of {releaseAmountText} USDC.e as pUSD to keep your predictions going."
 msgstr "Polymarket V2 现已上线。将您可用的 {releaseAmountText} USDC.e 释放为 pUSD，以继续进行预测。"
+
+msgid "unknown"
+msgstr "未知"
+
+msgid "Line wrap"
+msgstr "自动换行"
 
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "From <0>{0}</0>"
 msgstr "来自 <0>{0}</0>"
 
+msgid "Display Name should not be blank"
+msgstr "全名不可以为空"
+
+msgid "Delete Skill"
+msgstr "删除技能"
+
 msgid "No execution fee"
 msgstr "无执行费用"
 
+msgid "Get Following"
+msgstr "获取关注中"
+
+msgid "Continue with Email"
+msgstr "使用邮箱继续"
+
 msgid "Failed to download image. Please try again later."
 msgstr "下载图片失败。请稍后重试。"
+
+msgid "Skill Files"
+msgstr "技能文件"
 
 msgid "into your predict wallet"
 msgstr "进入您的预测钱包"
@@ -1665,6 +2922,9 @@ msgstr "收藏交易对"
 msgid "To <0>{0}</0>"
 msgstr "至 <0>{0}</0>"
 
+msgid "Updating todos {count} times"
+msgstr "正在更新待办 {count} 次"
+
 msgid "Enable authentication"
 msgstr "启用身份验证"
 
@@ -1674,8 +2934,17 @@ msgstr "已卖出"
 msgid "Wallet"
 msgstr "钱包"
 
+msgid "Sources"
+msgstr "来源"
+
+msgid "Price History"
+msgstr "价格走势"
+
 msgid "Review transfer"
 msgstr "确认转账"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "我们建议您永远不要将其泄露给任何应用或个人。"
@@ -1683,6 +2952,9 @@ msgstr "我们建议您永远不要将其泄露给任何应用或个人。"
 #. js-lingui-explicit-id
 msgid "second"
 msgstr "{time}秒"
+
+msgid "Glob"
+msgstr "Glob"
 
 msgid "Entry Price"
 msgstr "开仓价格"
@@ -1693,12 +2965,21 @@ msgstr "在区块浏览器上查看"
 msgid "Turn Off"
 msgstr "关闭"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "您需要连接您的 {sourceName} 账号才可使用此功能。"
+
+msgid "View on explorer"
+msgstr "在区块链浏览器查看"
+
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
 msgstr "为了保护您的资产安全，请输入发送到您的恢复邮箱 {0} 的验证码以验证您的身份。"
 
 msgid "Close losses"
 msgstr "平掉亏损"
+
+msgid "Perps Markets"
+msgstr "永续合约市场"
 
 msgid "Switch tokens"
 msgstr "切换代币"
@@ -1709,6 +2990,13 @@ msgstr "过滤向钱包的异常转账"
 msgid "Tokenized stock"
 msgstr "代币化股票"
 
+msgid "Using 1 tool"
+msgstr "正在使用 1 个工具"
+
+#. placeholder {0}: data.slice(0, 10)
+msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
+msgstr "该调用数据不是普通的转账或授权，因此无法从交易中直接读出其作用。只有在你知道其来源时才应发送（{0}…）。"
+
 msgid "Primary"
 msgstr "主要"
 
@@ -1718,8 +3006,29 @@ msgstr "移除"
 msgid "Price Impact"
 msgstr "价格影响"
 
+msgid "Ports {list}"
+msgstr "端口 {list}"
+
 msgid "No history yet"
 msgstr "暂无记录"
+
+msgid "Updating todos"
+msgstr "正在更新待办"
+
+msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
+msgstr "这会部署一个合约，而不是调用现有合约。此处无法看出该合约的功能。"
+
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "香港现货 BTC ETF 资金流"
+
+msgid "Search Markets"
+msgstr "搜索市场"
+
+msgid "Load Skill"
+msgstr "加载技能"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "看看 Web3 正在发生什么，并加入讨论"
 
 msgid "Market Closed"
 msgstr "市场已休市"
@@ -1735,6 +3044,12 @@ msgstr "排行榜"
 
 msgid "Failed to withdraw."
 msgstr "提现失败。"
+
+msgid "Polymarket"
+msgstr "Polymarket"
+
+msgid "Account Connection"
+msgstr "账户连接"
 
 msgid "Powered by Hyperliquid"
 msgstr "由 Hyperliquid 提供支持"
@@ -1758,11 +3073,17 @@ msgstr "余额 {formattedBalance} {0}；价值 {formattedUsdValue}"
 msgid "Trade Value"
 msgstr "成交额"
 
+msgid "Articles"
+msgstr "文章"
+
 msgid "Cancel order"
 msgstr "取消订单"
 
 msgid "Deposit via QR code"
 msgstr "通过二维码充值"
+
+msgid "Prediction Categories"
+msgstr "预测分类"
 
 msgid "Settings"
 msgstr "设置"
@@ -1794,8 +3115,23 @@ msgstr "确认交易"
 msgid "Transaction failed"
 msgstr "交易失败"
 
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC 多空比（1 小时）"
+
+msgid "Greed"
+msgstr "贪婪"
+
+msgid "Made 1 trade lookup"
+msgstr "已查询 1 次交易数据"
+
 msgid "Status"
 msgstr "状态"
+
+msgid "Pending"
+msgstr "确认中"
 
 msgid "PIN is too weak. Avoid repeated digits."
 msgstr "PIN 码太弱。请避免使用重复数字。"
@@ -1816,11 +3152,17 @@ msgstr "预计收到"
 msgid "Signing In"
 msgstr "登录中"
 
+msgid "Remove attachment"
+msgstr "移除附件"
+
 msgid "No open orders"
 msgstr "暂无未成交订单"
 
 msgid "Your transaction has been completed."
 msgstr "您的交易已完成。"
+
+msgid "Made 1 on-chain lookup"
+msgstr "已查询 1 次链上数据"
 
 msgid "Unified Account Ratio"
 msgstr "统一账户比率"
@@ -1834,17 +3176,33 @@ msgstr "预测市场"
 msgid "Address copied"
 msgstr "地址已复制"
 
+msgid "Ask Question"
+msgstr "提问"
+
 msgid "Your transaction failed."
 msgstr "您的交易失败。"
 
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
 msgstr "市值 {formattedMarketCap}；24 小时涨跌 {formattedPriceChange}"
 
+msgid "Top traders (accounts)"
+msgstr "大户（账户数）"
+
 msgid "Take Profit / Stop Loss"
 msgstr "止盈 / 止损"
 
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+msgid "Call the contract at {0}"
+msgstr "调用 {0} 处的合约"
+
 msgid "Change Email"
 msgstr "更改邮箱"
+
+msgid "Bio should be at least {extra} characters"
+msgstr "个人简介应至少包含 {extra} 个字符"
+
+msgid "Fear and Greed"
+msgstr "恐惧贪婪指数"
 
 msgid "Buy {outcome}"
 msgstr "买入 {outcome}"
@@ -1864,6 +3222,12 @@ msgstr "兑换"
 msgid "Connect wallet"
 msgstr "连接钱包"
 
+msgid "Good response"
+msgstr "回答很好"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC 多空比（12 小时）"
+
 msgid "Approve service fee"
 msgstr "授权服务费"
 
@@ -1872,6 +3236,9 @@ msgstr "请妥善保管，切勿泄露"
 
 msgid "Limit Close"
 msgstr "限价平仓"
+
+msgid "Tue"
+msgstr "二"
 
 msgid "This request does not come from Firefly. Only continue if you trust this site and understand what you are signing."
 msgstr "此请求并非来自 Firefly。仅在您信任此网站并了解所签署内容时才继续。"
@@ -1882,9 +3249,28 @@ msgstr "请输入有效的平仓数量。"
 msgid "Enter a valid margin amount with no more than 2 decimal places."
 msgstr "请输入有效的保证金金额，且小数位数不超过 2 位。"
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "您的登录流程已中断，请重试"
+
+msgid "Sentiment"
+msgstr "情绪"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
+msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
+
 #. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
 msgid "Balance: {0}"
 msgstr "余额：{0}"
+
+msgid "Return"
+msgstr "回报率"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Streaming Error"
+msgstr "推流错误"
 
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "资金已成功提现至您的 Firefly 钱包。"
@@ -1898,6 +3284,9 @@ msgstr "永续合约"
 msgid "Contract call"
 msgstr "合约调用"
 
+msgid "24h"
+msgstr "24 小时"
+
 msgid "New Total"
 msgstr "新总额"
 
@@ -1907,8 +3296,14 @@ msgstr "至少输入 {minimumAmount}"
 msgid "Good Till Canceled"
 msgstr "取消前有效"
 
+msgid "Flows"
+msgstr "资金流"
+
 msgid "Order remains open until filled or canceled."
 msgstr "订单将持续有效，直至完全成交或取消。"
+
+msgid "Get Feed"
+msgstr "获取动态"
 
 msgid "Connecting Wallets"
 msgstr "连接钱包"
@@ -1931,6 +3326,9 @@ msgstr "转账已提交。资金稍后将显示在 Hyperliquid 上。"
 msgid "Mark Price"
 msgstr "标记价格"
 
+msgid "{displayName} authorization timed out."
+msgstr "{displayName} 授权已超时。"
+
 msgid "Select Token"
 msgstr "选择代币"
 
@@ -1941,6 +3339,9 @@ msgstr "{0} 份"
 msgid "Will receive"
 msgstr "预计收到"
 
+msgid "Members"
+msgstr "成员"
+
 msgid "Value"
 msgstr "金额"
 
@@ -1949,6 +3350,9 @@ msgstr "快捷买入"
 
 msgid "Auto Redeem disabled."
 msgstr "自动兑付已关闭。"
+
+msgid "tokens"
+msgstr "代币"
 
 msgid "Your tokens"
 msgstr "您的代币资产"
@@ -1964,8 +3368,19 @@ msgstr "触发条件"
 msgid "Please enter a valid email address."
 msgstr "请输入有效的邮箱地址。"
 
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "一个账户畅享帖子、代币、DAO 和预测"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
+msgid "Like"
+msgid_plural "Likes"
+msgstr[0] "点赞"
+
 msgid "Sell {outcome}"
 msgstr "卖出 {outcome}"
+
+msgid "GIF"
+msgstr "GIF"
 
 msgid "Add to Position"
 msgstr "加仓"
@@ -1973,11 +3388,20 @@ msgstr "加仓"
 msgid "Unable to verify account mode"
 msgstr "无法验证账户模式"
 
+msgid "Failed to load video source. Format may be unsupported."
+msgstr "无法加载视频源。可能不支持该格式。"
+
+msgid "Polymarket Trader"
+msgstr "Polymarket 交易者详情"
+
 msgid "Predictions Account"
 msgstr "预测市场账户"
 
 msgid "Reset PIN Code"
 msgstr "重置 PIN 码"
+
+msgid "Press Tab to select the highlighted command"
+msgstr "按 Tab 键选择高亮的命令"
 
 msgid "Hide unusual activities"
 msgstr "隐藏异常活动"
@@ -1994,8 +3418,15 @@ msgstr "全部平仓"
 msgid "This market may have been removed or the link is invalid."
 msgstr "该市场可能已被移除或链接失效。"
 
+msgid "Followers"
+msgstr "关注者"
+
 msgid "Current Margin"
 msgstr "当前保证金"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
+msgstr "这将授予 {0} 在无需再次确认的情况下将此代币转出钱包的权限。该授权在使用完毕或被撤销前一直有效。"
 
 msgid "Trading Activities"
 msgstr "交易活动"
@@ -2006,8 +3437,14 @@ msgstr "暂无仓位"
 msgid "Lost"
 msgstr "亏损"
 
+msgid "Clear"
+msgstr "清空"
+
 msgid "Message"
 msgstr "信息"
+
+msgid "Running command"
+msgstr "正在运行命令"
 
 msgid "Text"
 msgstr "文本"
@@ -2021,8 +3458,14 @@ msgstr "继续"
 msgid "Chain"
 msgstr "链"
 
+msgid "Working…"
+msgstr "工作中…"
+
 msgid "We will find the lowest slippage for a successful swap"
 msgstr "我们将寻找最优路径以确保兑换成功"
+
+msgid "Editing {files} files"
+msgstr "正在编辑 {files} 个文件"
 
 msgid "Sell"
 msgstr "卖出"
@@ -2036,14 +3479,35 @@ msgstr "不支持从 <0>CEX</0> 直接转入，最低需 <1>${minDepositUsd}</1>
 msgid "The market is marked as closed."
 msgstr "该市场已关闭。"
 
+msgid "Making {count} trade lookups"
+msgstr "正在查询 {count} 次交易数据"
+
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "设置 PIN 码以保护您的资产安全。此代码将用于确认交易。"
+
+msgid "Type filter"
+msgstr "类型筛选"
+
+msgid "Fri"
+msgstr "五"
 
 msgid "Unable to enable trading. Please try again."
 msgstr "无法开启交易，请重试。"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
+msgstr "授权 {who} 支出位于 {0} 的代币的无限额度"
+
 msgid "PIN is extremely strong."
 msgstr "PIN 码非常强。"
+
+msgid "No dispute"
+msgstr "无争议"
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+#. placeholder {1}: formatUnits(value.toString(), 18)
+msgid "Call the contract at {0} with {1} {symbol}"
+msgstr "使用 {1} {symbol} 调用 {0} 处的合约"
 
 msgid "Add Funds"
 msgstr "充值"
@@ -2051,8 +3515,20 @@ msgstr "充值"
 msgid "Expand chart"
 msgstr "展开图表"
 
+msgid "Checked {count} markets"
+msgstr "已查看 {count} 个市场"
+
 msgid "Collapse position"
 msgstr "收起仓位"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "Opening {count} site previews"
+msgstr "正在打开 {count} 个站点预览"
+
+msgid "Read Skill"
+msgstr "读取技能"
 
 msgid "Post"
 msgstr "发布"
@@ -2060,8 +3536,20 @@ msgstr "发布"
 msgid "Increase limit price"
 msgstr "提高限价"
 
+msgid "BTC Block Reward"
+msgstr "BTC 区块奖励"
+
+msgid "Fear and Greed Index"
+msgstr "恐惧贪婪指数"
+
 msgid "Trading on Firefly"
 msgstr "在 Firefly 交易"
+
+msgid "Following"
+msgstr "正在关注"
+
+msgid "{displayName} connected."
+msgstr "{displayName} 已连接。"
 
 msgid "Switch between USD and token amount"
 msgstr "在美元和代币金额之间切换"
@@ -2072,11 +3560,32 @@ msgstr "正在准备提现..."
 msgid "Fiat On-Ramp"
 msgstr "法币入金"
 
+msgid "Loaded {count} skills"
+msgstr "已加载 {count} 个技能"
+
 msgid "Available:"
 msgstr "可用："
 
+msgid "Display Name should not exceed {extra} characters"
+msgstr "全名不可以超过 {extra} 个字"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "山寨币市值与成交量"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Opened {count} site previews"
+msgstr "已打开 {count} 个站点预览"
+
+msgid "Loaded 1 skill"
+msgstr "已加载 1 个技能"
+
 msgid "Enter Amount"
 msgstr "输入金额"
+
+msgid "Search..."
+msgstr "搜索…"
 
 msgid "Function"
 msgstr "函数"
@@ -2087,8 +3596,14 @@ msgstr "搜索失败，请重试。"
 msgid "Decrease limit price"
 msgstr "降低限价"
 
+msgid "Loading"
+msgstr "正在加载"
+
 msgid "Reduce Only order is too large."
 msgstr "仅减仓订单数量过大。"
+
+msgid "Uniswap V3 Liquidity"
+msgstr "Uniswap V3 流动性"
 
 msgid "Transaction completed!"
 msgstr "交易已完成！"
@@ -2098,6 +3613,9 @@ msgstr "限价"
 
 msgid "Position settings updated."
 msgstr "持仓设置已更新。"
+
+msgid "GIFs"
+msgstr "动图"
 
 msgid "Swap faster by skipping the review step"
 msgstr "跳过预览步骤以实现极速兑换"
@@ -2128,14 +3646,31 @@ msgstr "关闭"
 msgid "{0} of {1} positions will be closed"
 msgstr "将平仓 {0}/{1} 个仓位"
 
+msgid "Chats you bookmark will appear here."
+msgstr "你收藏的对话会显示在这里。"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
+msgid "# post"
+msgid_plural "# posts"
+msgstr[0] "# 篇帖子"
+
+msgid "Running {count} commands"
+msgstr "正在运行 {count} 条命令"
+
 msgid "Security & Privacy"
 msgstr "安全与隐私"
 
 msgid "Checking account mode…"
 msgstr "正在检查账户模式…"
 
+msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
+msgstr "向 DeFiUnited 捐赠了 {formattedAmount} {symbol}"
+
 msgid "Approve"
 msgstr "授权"
+
+msgid "Share"
+msgstr "分享"
 
 #. placeholder {0}: formatPriceToCents(position.avg_price, 1)
 msgid "Avg {0}"
@@ -2146,6 +3681,13 @@ msgstr "选择方式"
 
 msgid "Current settings"
 msgstr "当前设置"
+
+msgid "Show results"
+msgstr "查看结果"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "{0} 回复"
 
 msgid "Maint. Margin"
 msgstr "维持保证金"
@@ -2159,6 +3701,9 @@ msgstr "转账"
 msgid "Failed to cancel order"
 msgstr "取消订单失败"
 
+msgid "Made {etherscanCount} Etherscan requests"
+msgstr "已发起 {etherscanCount} 次 Etherscan 请求"
+
 msgid "Expand position"
 msgstr "展开仓位"
 
@@ -2168,8 +3713,19 @@ msgstr "钱包地址无效"
 msgid "Show QR code"
 msgstr "显示二维码"
 
+msgid "BTC Mining Difficulty"
+msgstr "BTC 挖矿难度"
+
+msgid "Allowance token"
+msgstr "授权代币"
+
 msgid "Search network"
 msgstr "搜索网络"
 
 msgid "Trading Suspended"
 msgstr "交易已暂停"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
+msgid "# wallet"
+msgid_plural "# wallets"
+msgstr[0] "# 个钱包"

@@ -22,9 +22,15 @@ export default {
                 'src/store/**',
                 'src/services/**',
                 'src/routes/**',
+                '../../packages/ui/src/**',
             ],
         },
     ],
     orderBy: 'messageId',
-    format: formatter({ origins: false }),
+    format: formatter({
+        origins: false,
+        lineNumbers: false,
+        disableSelectWarning: true,
+        mergePlurals: false,
+    }),
 };

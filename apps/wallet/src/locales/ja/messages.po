@@ -13,17 +13,37 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 
+msgid "Period net"
+msgstr "期間累計"
+
 msgid "Interacted Failed"
 msgstr "操作に失敗しました"
 
 msgid "Copy to clipboard"
 msgstr "クリップボードにコピー"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# 票"
+
+msgid "Checking 1 market"
+msgstr "1 件のマーケットを確認中"
+
 msgid "Waiting for the transaction to confirm..."
 msgstr "トランザクションの承認を待っています..."
 
 msgid "Close all positions"
 msgstr "すべてのポジションを決済"
+
+msgid "Volume"
+msgstr "取引量"
+
+msgid "Updated todos"
+msgstr "To-do を更新しました"
+
+msgid "Older"
+msgstr "それ以前"
 
 msgid "To"
 msgstr "宛先"
@@ -37,6 +57,15 @@ msgstr "サービス手数料"
 msgid "Market order prices cannot be modified."
 msgstr "成行注文の価格は変更できません。"
 
+msgid "In progress"
+msgstr "進行中"
+
+msgid "Explored {count} sources"
+msgstr "{count} 件のソースを探索しました"
+
+msgid "BTC Funding Rate"
+msgstr "BTC 資金調達率"
+
 msgid "Failed to connect wallet."
 msgstr "ウォレットの接続に失敗しました。"
 
@@ -49,30 +78,68 @@ msgstr "注文を表示"
 msgid "Trading crypto and stock assets"
 msgstr "暗号資産と株式を取引"
 
+msgid "AHR999 Indicator"
+msgstr "AHR999 指標"
+
+msgid "Get the app"
+msgstr "アプリを入手"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
+msgid "Follower"
+msgid_plural "Followers"
+msgstr[0] "フォロワー"
+
 msgid "Review typed data request"
 msgstr "型付きデータのリクエストを確認"
+
+msgid "News Headlines"
+msgstr "ニュース見出し"
 
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid は Arbitrum のガス代を賄うため、{EXECUTION_FEE} USDC の固定出金手数料を請求します。"
 
+msgid "{displayName} authorization failed."
+msgstr "{displayName} の認証に失敗しました。"
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "香港現物 ETH ETF の資金フロー"
+
 msgid "Programs"
 msgstr "プログラム"
 
+msgid "Making 1 Etherscan request"
+msgstr "Etherscan リクエストを 1 件実行中"
+
+msgid "Thu"
+msgstr "木"
+
 msgid "Open Orders"
 msgstr "未約定注文"
+
+msgid "New conversation"
+msgstr "新しい会話"
 
 #. placeholder {0}: pusdTokenFallback.symbol
 msgid "Available: {availableText} {0}"
 msgstr "利用可能：{availableText} {0}"
 
+msgid "Made {count} wallet lookups"
+msgstr "ウォレット照会を {count} 件実行しました"
+
 msgid "Show assets < 1 USD"
 msgstr "1ドル未満の資産を表示"
+
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "サンドボックスから <0>{sandboxHost}</0> へのアクセスを許可しますか？"
 
 msgid "Updating your balance..."
 msgstr "残高を更新中..."
 
 msgid "Minimum order value is {minimumOrderValue} USDC."
 msgstr "最低注文金額は {minimumOrderValue} USDC です。"
+
+msgid "Thinking…"
+msgstr "考え中…"
 
 msgid "Type"
 msgstr "タイプ"
@@ -86,8 +153,21 @@ msgstr "履歴"
 msgid "Funding"
 msgstr "ファンディング"
 
+msgid "Wed"
+msgstr "水"
+
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "{0} メンバー"
+
 msgid "Load failed"
 msgstr "読み込みに失敗しました"
+
+msgid "30-day average"
+msgstr "30日平均"
+
+msgid "Failed to load this wallet"
+msgstr "このウォレットを読み込めませんでした"
 
 msgid "Failed to disable authentication"
 msgstr "認証の無効化に失敗しました"
@@ -107,11 +187,23 @@ msgstr "アカウントアクティビティ"
 msgid "Positions"
 msgstr "ポジション"
 
+msgid "Expand"
+msgstr "展開"
+
+msgid "Fear"
+msgstr "恐怖"
+
+msgid "Stale"
+msgstr "未更新"
+
 msgid "Alphabetically"
 msgstr "アルファベット順"
 
 msgid "Automatically claim your winnings and close resolved markets. Once enabled, resolved positions will be settled into your balance without manual actions."
 msgstr "当選賞金を自動的に受け取り、決済済みマーケットを清算します。有効にすると、決済済みポジションは手動操作なしで残高に清算されます。"
+
+msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
+msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
 
 msgid "in your Firefly wallet"
 msgstr "Firefly ウォレット内"
@@ -119,17 +211,29 @@ msgstr "Firefly ウォレット内"
 msgid "This action will be submitted to Hyperliquid. Please confirm to continue."
 msgstr "この操作はHyperliquidに送信されます。続行するには確認してください。"
 
+msgid "Save Skill"
+msgstr "スキルを保存"
+
 msgid "Skip reviews"
 msgstr "確認をスキップ"
 
 msgid "Est. Liq. Price(USDC)"
 msgstr "推定強制決済価格(USDC)"
 
+msgid "Previous 7 Days"
+msgstr "過去7日間"
+
+msgid "Being lazy"
+msgstr "手を抜いている"
+
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "リカバリーフレーズはパスワードと同じです。絶対に秘密にしてください。"
 
 msgid "Available to Trade"
 msgstr "取引可能額"
+
+msgid "Open"
+msgstr "開く"
 
 msgid "Enter a valid limit price."
 msgstr "有効な指値価格を入力してください。"
@@ -138,11 +242,26 @@ msgstr "有効な指値価格を入力してください。"
 msgid "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
 msgstr "Firefly が資金を預かることはありません。Hyperliquid 上のあなたのアカウント：<0>{0}<1/></0>"
 
+msgid "No bookmarks yet"
+msgstr "ブックマークはまだありません"
+
 msgid "EVM & Solana"
 msgstr "EVM と Solana"
 
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "最低{MINIMUM_WITHDRAWAL} USDC"
+
+msgid "Previous month"
+msgstr "前の月"
+
+msgid "FDV"
+msgstr "FDV"
+
+msgid "Crypto Quotes"
+msgstr "暗号資産相場"
+
+msgid "Ended"
+msgstr "終了"
 
 msgid "Enter a valid order price."
 msgstr "有効な注文価格を入力してください。"
@@ -156,27 +275,62 @@ msgstr "東部時間 {dayEtDateText} に期限切れ"
 msgid "Failed to create predict wallet. {message}"
 msgstr "予測ウォレットの作成に失敗しました。{message}"
 
+msgid "More"
+msgstr "もっと見る"
+
 msgid "Sell / Short"
 msgstr "売り / ショート"
 
+msgid "Made {count} on-chain lookups"
+msgstr "オンチェーン照会を {count} 件実行しました"
+
+msgid "View votes"
+msgstr "投票を表示"
+
 msgid "Free"
 msgstr "無料"
+
+msgid "Opinion"
+msgstr "意見"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {成功} fail {失敗} other {失敗}}"
 
+msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
+msgstr "ユーザー名は小文字、数字、ハイフン（-）のみ使用できます。ハイフンで始めることはできません"
+
 msgid "Missed this round, but the next prediction is waiting for you!"
 msgstr "今回は逃しましたが、次の予測があなたを待っています！"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Querying 1 social network"
+msgstr "ソーシャルネットワークを 1 件照会中"
 
 msgid "Upgrade Now"
 msgstr "今すぐアップグレード"
 
+msgid "{head} among {total} identities"
+msgstr "{head} ほか全 {total} 件のアイデンティティ"
+
 msgid "Firefly wallets"
 msgstr "Firefly ウォレット"
 
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
+msgid "Member"
+msgid_plural "Members"
+msgstr[0] "メンバー"
+
+msgid "Scroll tabs right"
+msgstr "タブを右にスクロール"
+
 msgid "Activities"
 msgstr "アクティビティ"
+
+msgid "{displayName} authorization completed."
+msgstr "{displayName} の認証が完了しました。"
 
 msgid "SL Price"
 msgstr "SL 価格"
@@ -184,8 +338,23 @@ msgstr "SL 価格"
 msgid "Stop Limit"
 msgstr "ストップリミット"
 
+msgid "Ran {count} commands"
+msgstr "{count} 件のコマンドを実行しました"
+
+msgid "Search Casts"
+msgstr "Cast を検索"
+
+msgid "Stream unavailable."
+msgstr "ストリームを再生できません。"
+
+msgid "native token"
+msgstr "ネイティブトークン"
+
 msgid "Quote Updated — Review Again"
 msgstr "見積もりが更新されました — 再確認"
+
+msgid "Extreme fear"
+msgstr "極度の恐怖"
 
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
@@ -194,14 +363,25 @@ msgstr "あなたの {0} アドレス"
 msgid "Avg"
 msgstr "平均"
 
+msgid "Allowance spender"
+msgstr "アローワンスの支出者"
+
 msgid "Claim winnings"
 msgstr "賞金を受け取る"
 
 msgid "Transaction nonce error. Please try again."
 msgstr "トランザクション Nonce エラーです。再試行してください。"
 
+msgid "User Name must start with a letter/number, only _ allowed in between"
+msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
+
 msgid "Trading perpetuals on Hyperliquid"
 msgstr "Hyperliquidで無期限契約を取引"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
+msgid "# cast"
+msgid_plural "# casts"
+msgstr[0] "# 件の Cast"
 
 msgid "Multichain"
 msgstr "マルチチェーン"
@@ -211,17 +391,38 @@ msgstr "マルチチェーン"
 msgid "{0} {1} in your Firefly wallet"
 msgstr "Firefly ウォレット内に {0} {1}"
 
+msgid "BTC New Addresses"
+msgstr "BTC 新規アドレス"
+
 msgid "Failed to deposit."
 msgstr "入金できませんでした。"
 
+msgid "Commands"
+msgstr "コマンド"
+
+msgid "Stablecoin Market Cap"
+msgstr "ステーブルコインの時価総額"
+
+msgid "Bottom zone"
+msgstr "底値圏"
+
+msgid "Get Tweet"
+msgstr "ツイートを取得"
+
 msgid "Pay"
 msgstr "支払い"
+
+msgid "Next date"
+msgstr "次の日付"
 
 msgid "Turn On"
 msgstr "オンにする"
 
 msgid "MAX"
 msgstr "最大"
+
+msgid "{formatted} raw units"
+msgstr "{formatted}（最小単位）"
 
 msgid "Solana"
 msgstr "Solana"
@@ -232,6 +433,9 @@ msgstr "ウォレットが見つかりません"
 msgid "Failed to claim winnings"
 msgstr "賞金の受け取りに失敗しました"
 
+msgid "{displayName} authorization declined."
+msgstr "{displayName} の認証が拒否されました。"
+
 msgid "Enter a valid TP/SL price."
 msgstr "有効な TP/SL 価格を入力してください。"
 
@@ -241,6 +445,12 @@ msgstr "証拠金を追加"
 msgid "Claim requested"
 msgstr "受け取りリクエスト済み"
 
+msgid "Jump to question"
+msgstr "質問へ移動"
+
+msgid "Sticker"
+msgstr "ステッカー"
+
 msgid "This action will be submitted to Hyperliquid."
 msgstr "この操作はHyperliquidに送信されます。"
 
@@ -249,6 +459,18 @@ msgstr "確認"
 
 msgid "Token Contract"
 msgstr "トークンコントラクト"
+
+msgid "Sign in"
+msgstr "ログイン"
+
+msgid "Tell us more"
+msgstr "詳しく教えてください"
+
+msgid "Market Cap"
+msgstr "時価総額"
+
+msgid "Search Users"
+msgstr "ユーザーを検索"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "PIN コードをリセットしますか？セキュリティのため、本人確認のためにリカバリーメールに確認コードを送信する必要があります。"
@@ -277,6 +499,9 @@ msgstr "理解しました"
 msgid "Deposit submitted. Funds will appear on Hyperliquid shortly."
 msgstr "入金が送信されました。まもなく Hyperliquid に反映されます。"
 
+msgid "Made with AI"
+msgstr "AIで作成"
+
 msgid "Stocks"
 msgstr "株式"
 
@@ -286,20 +511,58 @@ msgstr "秘密鍵"
 msgid "Choose Account"
 msgstr "アカウントを選択"
 
+msgid "Approve first"
+msgstr "先に承認"
+
 msgid "Retry"
 msgstr "再試行"
+
+msgid "Get Post"
+msgstr "投稿を取得"
 
 msgid "Show less"
 msgstr "折りたたむ"
 
+msgid "Remove quote"
+msgstr "引用を削除"
+
+msgid "raw units"
+msgstr "最小単位"
+
+msgid "RootData Hot People"
+msgstr "RootData 注目人物"
+
+msgid "DefiLlama Request"
+msgstr "DefiLlama リクエスト"
+
+msgid "Mini App"
+msgstr "ミニアプリ"
+
 msgid "Tokens"
 msgstr "トークン"
+
+msgid "The connection closed before the agent finished."
+msgstr "エージェントが完了する前に接続が切断されました。"
+
+#. placeholder {0}: formatUnits(value.toString(), 18)
+#. placeholder {1}: shortAddress(transaction.to ?? '')
+msgid "Send {0} {symbol} to {1}"
+msgstr "{1} に {0} {symbol} を送信"
 
 msgid "Skip"
 msgstr "スキップ"
 
+msgid "Wait zone"
+msgstr "様子見圏"
+
 msgid "Copied"
 msgstr "コピーしました"
+
+msgid "Scroll right"
+msgstr "右にスクロール"
+
+msgid "Sign this structured data with your Firefly wallet?"
+msgstr "Firefly ウォレットでこの構造化データに署名しますか？"
 
 msgid "Action failed."
 msgstr "操作に失敗しました。"
@@ -310,6 +573,9 @@ msgstr "注文ごとに {feeRate} のサービス手数料と、Hyperliquid の�
 msgid "Close order form"
 msgstr "注文フォームを閉じる"
 
+msgid "Checking risk"
+msgstr "リスクを確認中"
+
 msgid "Total"
 msgstr "合計"
 
@@ -317,8 +583,24 @@ msgstr "合計"
 msgid "via {0}"
 msgstr "{0} 経由"
 
+#. placeholder {0}: classified.chainName
+msgid "Send this transaction from your Firefly wallet on {0}?"
+msgstr "{0} 上の Firefly ウォレットからこのトランザクションを送信しますか？"
+
+msgid "Failed"
+msgstr "失敗"
+
 msgid "To Address"
 msgstr "送付先アドレス"
+
+msgid "These posts are protected"
+msgstr "これらの投稿は保護されています"
+
+msgid "The author is muted by you."
+msgstr "この投稿者をミュートしています。"
+
+msgid "Bookmarks"
+msgstr "ブックマーク"
 
 msgid "A 6-digit verification code has been sent to your email. Please enter the code to complete verification."
 msgstr "6桁の確認コードをメールに送信しました。コードを入力して確認を完了してください。"
@@ -326,8 +608,17 @@ msgstr "6桁の確認コードをメールに送信しました。コードを�
 msgid "Failed to load the deposit address"
 msgstr "入金アドレスを読み込めませんでした"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC ロング/ショート比率（4時間）"
+
+msgid "Search Identity"
+msgstr "アイデンティティ検索"
+
 msgid "Approved"
 msgstr "承認済み"
+
+msgid "Only people who follow you"
+msgstr "あなたをフォローしている人のみ"
 
 msgid "Margin Mode"
 msgstr "証拠金モード"
@@ -341,6 +632,9 @@ msgstr "入力した新しいメールアドレスは現在のものと同じで
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
 msgstr "すべてのポジションが成行価格で決済されます。独立した未約定注文は影響を受けません。関連するTP/SL注文はHyperliquidによって自動的に処理されます。オプションは影響を受けません。"
 
+msgid "{platform} post"
+msgstr "{platform} の投稿"
+
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "最低証拠金額は 0.01 USDC です。"
 
@@ -350,17 +644,33 @@ msgstr "配当を受け取る"
 msgid "Confirm"
 msgstr "確認"
 
+msgid "Search Tweets"
+msgstr "ツイートを検索"
+
 msgid "Domain chain ID"
 msgstr "ドメインのチェーンID"
 
 msgid "Assets to Release"
 msgstr "解放する資産"
 
+msgid "Loading token details"
+msgstr "トークンの詳細を読み込み中"
+
 msgid "Predict on Polymarket"
 msgstr "Polymarket で予測する"
 
+msgid "Outcome proposed: {outcomeLabel}"
+msgstr "提案された結果: {outcomeLabel}"
+
 msgid "Keep Your Recovery Phrase Safe"
 msgstr "リカバリーフレーズを安全に保管してください"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend {formatted} of the token at {0}"
+msgstr "{who} が {0} のトークンを {formatted} 使用することを承認"
+
+msgid "Forget"
+msgstr "忘れる"
 
 msgid "Buy / Long"
 msgstr "買い / ロング"
@@ -371,6 +681,9 @@ msgstr "購入済み"
 msgid "ENS lookup failed. Please try again."
 msgstr "ENS の検索に失敗しました。再試行してください。"
 
+msgid "List Skills"
+msgstr "スキル一覧"
+
 msgid "From Address"
 msgstr "送付元アドレス"
 
@@ -380,8 +693,17 @@ msgstr "ポジションをクローズしました"
 msgid "No Route Found"
 msgstr "ルートが見つかりません"
 
+msgid "Type something here..."
+msgstr "ここに入力してください..."
+
+msgid "Made 1 Etherscan request"
+msgstr "Etherscan リクエストを 1 件実行しました"
+
 msgid "Symbol"
 msgstr "銘柄"
+
+msgid "Chats"
+msgstr "チャット"
 
 msgid "Failed to enable authentication"
 msgstr "認証の有効化に失敗しました"
@@ -404,6 +726,25 @@ msgstr "注文中..."
 msgid "Orders are matched on Hyperliquid"
 msgstr "注文は Hyperliquid で約定します"
 
+msgid "Remember"
+msgstr "記憶"
+
+msgid "Making {count} on-chain lookups"
+msgstr "オンチェーン照会を {count} 件実行中"
+
+msgid "OKX Market"
+msgstr "OKX 相場"
+
+msgid "Made 1 wallet lookup"
+msgstr "ウォレット照会を 1 件実行しました"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "{0} リポスト"
+
+msgid "Retry Stream"
+msgstr "ストリームを再試行"
+
 msgid "Set Recovery Email"
 msgstr "リカバリーメールを設定"
 
@@ -415,6 +756,12 @@ msgstr "その他のウォレット"
 
 msgid "Enable Auto Redeem"
 msgstr "自動清算を有効にする"
+
+msgid "Made {count} trade lookups"
+msgstr "取引照会を {count} 件実行しました"
+
+msgid "Unrecoverable player error."
+msgstr "回復できないプレーヤーエラーです。"
 
 msgid "Market not found"
 msgstr "マーケットが見つかりません"
@@ -428,11 +775,31 @@ msgstr "入金がアカウントに反映されました。"
 msgid "Won"
 msgstr "勝利"
 
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend {formatted} {0}"
+msgstr "{who} が {formatted} {0} を使用することを承認"
+
 msgid "Fiat deposit via bank, Apple Pay or card"
 msgstr "銀行、Apple Pay、カードでの入金"
 
+msgid "Scroll tabs left"
+msgstr "タブを左にスクロール"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr "{0} 上の Firefly ウォレットでトークンのアローワンスを承認し、このトランザクションを送信しますか？"
+
+msgid "US Spot BTC ETF Flows"
+msgstr "米国現物 BTC ETF の資金フロー"
+
 msgid "Failed to load image."
 msgstr "画像を読み込めませんでした。"
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。アクセスをリクエストするには、フォローをクリックしてください。"
+
+msgid "ETFs"
+msgstr "ETF"
 
 msgid "Failed to update position settings."
 msgstr "ポジション設定の更新に失敗しました。"
@@ -469,8 +836,14 @@ msgstr "Firefly ウォレットへの着金を待っています..."
 msgid "Price"
 msgstr "価格"
 
+msgid "Grep"
+msgstr "Grep"
+
 msgid "Take profit"
 msgstr "テイクプロフィット"
+
+msgid "Get Profile"
+msgstr "プロフィールを取得"
 
 msgid "Withdrawing and sending..."
 msgstr "出金して送信しています..."
@@ -484,11 +857,26 @@ msgstr "確認スキップを有効にする"
 msgid "Manage your risk on individual positions by restricting the amount of margin allocated to each. If the margin ratio of an isolated position reaches 100%, the position will be liquidated. Margin can be added or removed to individual positions in this mode."
 msgstr "各ポジションに割り当てる証拠金額を制限することで、個別のリスクを管理します。分離ポジションの証拠金率が100%に達すると、そのポジションは強制決済されます。このモードでは、個別のポジションに証拠金を追加または削除できます。"
 
+msgid "Failed to load GIFs"
+msgstr "GIF を読み込めませんでした"
+
+msgid "Host"
+msgstr "ホスト"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH ステーキング率"
+
 msgid "This feature is currently unavailable in your region."
 msgstr "この機能は現在、お住まいの地域ではご利用いただけません。"
 
+msgid "Open in new tab"
+msgstr "新しいタブで開く"
+
 msgid "Connection taking longer than expected"
 msgstr "接続に予想以上の時間がかかっています"
+
+msgid "Extreme greed"
+msgstr "極度の強欲"
 
 msgid "Order failed."
 msgstr "注文に失敗しました。"
@@ -496,11 +884,26 @@ msgstr "注文に失敗しました。"
 msgid "Predict Wallet Pay"
 msgstr "予測ウォレット支払い"
 
+msgid "Recents"
+msgstr "最近使用"
+
+msgid "Used {count} tools"
+msgstr "ツールを {count} 件使用しました"
+
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "次の東部時間午前 0 時に期限切れになります({dayEtDateText})。"
 
+msgid "Derivatives"
+msgstr "デリバティブ"
+
+msgid "User Name is not available"
+msgstr "ユーザー名は使用できません"
+
 msgid "with"
 msgstr "で"
+
+msgid "Ask anything"
+msgstr "何でも聞いてください"
 
 msgid "Submitting your withdrawal..."
 msgstr "出金リクエストを送信中..."
@@ -509,8 +912,20 @@ msgstr "出金リクエストを送信中..."
 msgid "{receiveTokenText} {0}"
 msgstr "{receiveTokenText} {0}"
 
+msgid "JSON"
+msgstr "JSON"
+
 msgid "shares"
 msgstr "口"
+
+msgid "Upload failed"
+msgstr "アップロードに失敗しました"
+
+msgid "Archive"
+msgstr "アーカイブ"
+
+msgid "Get Cast"
+msgstr "Cast を取得"
 
 msgid "Position Size"
 msgstr "ポジション数量"
@@ -521,6 +936,15 @@ msgstr "口数"
 msgid "Market metadata is unavailable."
 msgstr "市場メタデータを利用できません。"
 
+msgid "Queried 1 social network"
+msgstr "ソーシャルネットワークを 1 件照会しました"
+
+msgid "Win rate"
+msgstr "勝率"
+
+msgid "Save File"
+msgstr "ファイルを保存"
+
 msgid "Your prediction account will be ready shortly."
 msgstr "予測アカウントはまもなく準備完了します。"
 
@@ -530,26 +954,60 @@ msgstr "金額が利用可能な証拠金を超えています。"
 msgid "Change Recovery Email"
 msgstr "リカバリーメールを変更"
 
+msgid "FINAL"
+msgstr "FINAL"
+
 msgid "Approving…"
 msgstr "承認中…"
 
 msgid "Select Account"
 msgstr "アカウントを選択"
 
+msgid "7D"
+msgstr "7日"
+
+msgid "Wallet Transactions"
+msgstr "ウォレット取引"
+
+msgid "Unsupported message"
+msgstr "サポートされていないメッセージ"
+
 msgid "Transaction Hash"
 msgstr "トランザクションハッシュ"
+
+msgid "Suggested answers"
+msgstr "おすすめの回答"
 
 msgid "Not enough gas to pay the network fee."
 msgstr "ネットワーク手数料を支払うための Gas が不足しています。"
 
+msgid "Continue with Apple"
+msgstr "Appleで続ける"
+
+msgid "Connect to {sourceName}"
+msgstr "{sourceName} に接続"
+
 msgid "Are you sure you want to cancel this order?<0/>Once cancelled, it cannot be restored."
 msgstr "この注文をキャンセルしてよろしいですか？<0/>キャンセル後は元に戻せません。"
+
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0} pt"
+
+msgid "{completed} of {total} done"
+msgstr "{completed}/{total} 完了"
 
 msgid "Avg. Price"
 msgstr "平均約定価格"
 
+msgid "Show details"
+msgstr "詳細を表示"
+
 msgid "Failed to disable Auto Redeem"
 msgstr "自動清算を無効にできませんでした"
+
+msgid "Tomorrow"
+msgstr "明日"
 
 msgid "Margin Required"
 msgstr "必要証拠金"
@@ -557,17 +1015,47 @@ msgstr "必要証拠金"
 msgid "TP/SL"
 msgstr "利確/損切"
 
+msgid "Allow Domain"
+msgstr "ドメインを許可"
+
+msgid "Top traders (positions)"
+msgstr "トップトレーダー（ポジション）"
+
 msgid "The position or order is no longer available. Refresh the web page and try again."
 msgstr "このポジションまたは注文はすでに利用できません。ウェブページを更新して、もう一度お試しください。"
+
+msgid "Preview Site"
+msgstr "サイトをプレビュー"
 
 msgid "You won"
 msgstr "勝利"
 
+msgid "Disputed"
+msgstr "異議申し立て中"
+
+msgid "Empty list"
+msgstr "リストは空です"
+
+msgid "Failed to load this market"
+msgstr "このマーケットを読み込めませんでした"
+
 msgid "Action"
 msgstr "操作"
 
+msgid "Editing 1 file"
+msgstr "1 件のファイルを編集中"
+
 msgid "Fund via Firefly Wallet"
 msgstr "Fireflyウォレットで入金"
+
+msgid "or"
+msgstr "または"
+
+msgid "Making {etherscanCount} Etherscan requests"
+msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket トレーダー一覧"
 
 msgid "No open positions"
 msgstr "保有ポジションはありません"
@@ -587,8 +1075,17 @@ msgstr "すべての注文をキャンセル"
 msgid "Switching to Unified Account…"
 msgstr "統合アカウントに切り替えています…"
 
+msgid "DeFiUnited Supporter"
+msgstr "DeFiUnited サポーター"
+
+msgid "PDF"
+msgstr "PDF"
+
 msgid "Recent"
 msgstr "最近"
+
+msgid "Making 1 wallet lookup"
+msgstr "ウォレット照会を 1 件実行中"
 
 msgid "Cross"
 msgstr "クロス"
@@ -605,17 +1102,41 @@ msgstr "最大"
 msgid "Transaction Detail"
 msgstr "トランザクション詳細"
 
+msgid "Querying {networks} social networks"
+msgstr "ソーシャルネットワークを {networks} 件照会中"
+
 msgid "Wallet or market is unavailable."
 msgstr "ウォレットまたは市場を利用できません。"
 
+msgid "Bio should not exceed {extra} characters"
+msgstr "自己紹介は {extra} 文字以内にしてください"
+
+msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
+msgstr "「{primaryType}」は通常のメッセージではなく、支出の承認です。署名すると、保有者は追加の確認なしにあなたのトークンを移動できます。トークン、支出者、金額を必ず確認してください。"
+
 msgid "Slippage"
 msgstr "スリッページ"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "ETH Staked"
+msgstr "ETH ステーキング量"
+
+msgid "Failed to load this token"
+msgstr "このトークンを読み込めませんでした"
 
 msgid "Select Recipient"
 msgstr "受取人を選択"
 
 msgid "Token categories"
 msgstr "トークンカテゴリー"
+
+msgid "Processing…"
+msgstr "処理中…"
+
+msgid "Final Outcome"
+msgstr "最終結果"
 
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
@@ -638,11 +1159,26 @@ msgstr "これ以上の履歴はありません"
 msgid "Recovery Email"
 msgstr "リカバリーメール"
 
+msgid "Making {count} wallet lookups"
+msgstr "ウォレット照会を {count} 件実行中"
+
+msgid "Port {port}"
+msgstr "ポート {port}"
+
 msgid "Account Creating"
 msgstr "アカウント作成中"
 
 msgid "Market Close"
 msgstr "成行決済"
+
+msgid "Send Transaction"
+msgstr "トランザクションを送信"
+
+msgid "Closed"
+msgstr "終了"
+
+msgid "Sun"
+msgstr "日"
 
 msgid "Transaction failed: minimum return amount not reached. Try increasing slippage."
 msgstr "トランザクション失敗：最小受取額に達しませんでした。スリッページを増やしてください。"
@@ -650,8 +1186,14 @@ msgstr "トランザクション失敗：最小受取額に達しませんでし
 msgid "Transaction was rejected."
 msgstr "トランザクションが拒否されました。"
 
+msgid "Feed"
+msgstr "フィード"
+
 msgid "Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC required"
 msgstr "最低 {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC が必要です"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Fireflyにログインまたは登録"
 
 msgid "Est. Closed PnL"
 msgstr "推定確定損益"
@@ -668,11 +1210,29 @@ msgstr "お住まいの地域では無期限先物を利用できません。"
 msgid "Place Order"
 msgstr "注文する"
 
+msgid "Net assets"
+msgstr "純資産"
+
 msgid "available"
 msgstr "利用可能"
 
+msgid "No Telegram chats yet"
+msgstr "Telegram チャットはまだありません"
+
 msgid "Waiting for funds…"
 msgstr "入金を待っています…"
+
+msgid "User Name should not be blank"
+msgstr "ユーザー名を空にすることはできません"
+
+msgid "View sources"
+msgstr "ソースを表示"
+
+msgid "Bash"
+msgstr "Bash"
+
+msgid "Traded"
+msgstr "取引数"
 
 msgid "The withdrawn funds have not arrived in your wallet yet."
 msgstr "出金した資金はまだウォレットに到着していません。"
@@ -689,6 +1249,9 @@ msgstr "ブリッジに失敗しました"
 msgid "Enter new PIN"
 msgstr "新しい PIN を入力"
 
+msgid "Live site"
+msgstr "公開サイト"
+
 msgid "Perpetuals history"
 msgstr "無期限契約履歴"
 
@@ -697,6 +1260,9 @@ msgstr "支払いウォレット"
 
 msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
 msgstr "Firefly は無期限契約の注文ごとに {feeRate} のサービス手数料をいただきます。一度承認すると取引を開始できます。"
+
+msgid "Don't like the style"
+msgstr "スタイルが気に入らない"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "{coin}ポジションに使用するレバレッジを設定します。最大レバレッジは{max}倍です。"
@@ -707,8 +1273,18 @@ msgstr "流動性のあるルートが見つかりません"
 msgid "Margin can only be added to isolated positions."
 msgstr "証拠金は分離マージンポジションにのみ追加できます。"
 
+msgid "User Name should not exceed {extra} characters"
+msgstr "ユーザー名は {extra} 文字以内にしてください"
+
 msgid "Open orders"
 msgstr "未決注文"
+
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend UNLIMITED {0}"
+msgstr "{who} が無制限の {0} を使用することを承認"
+
+msgid "Ports {list} · {path}"
+msgstr "ポート {list} · {path}"
 
 msgid "Copy address"
 msgstr "アドレスをコピー"
@@ -716,8 +1292,22 @@ msgstr "アドレスをコピー"
 msgid "Remove from Position"
 msgstr "ポジションから削除"
 
+msgid "Loading {count} skills"
+msgstr "スキルを {count} 件読み込み中"
+
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>解放予定</1>"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
+msgid "# identity"
+msgid_plural "# identities"
+msgstr[0] "# 件のアイデンティティ"
+
+msgid "Failed to load history"
+msgstr "履歴を読み込めませんでした"
+
+msgid "Today"
+msgstr "今日"
 
 msgid "None"
 msgstr "なし"
@@ -728,8 +1318,14 @@ msgstr "資金が予測ウォレットに入金されました。"
 msgid "Filter out transactions less than $0.1"
 msgstr "$0.1 未満の取引を除外"
 
+msgid "Index"
+msgstr "インデックス"
+
 msgid "From"
 msgstr "差出人"
+
+msgid "Rejected"
+msgstr "拒否済み"
 
 msgid "Order placed"
 msgstr "注文しました"
@@ -737,11 +1333,26 @@ msgstr "注文しました"
 msgid "Failed to place buy order. "
 msgstr "買い注文の発注に失敗しました。"
 
+msgid "Sign Transaction"
+msgstr "トランザクションに署名"
+
 msgid "Domain"
 msgstr "ドメイン"
 
 msgid "PIN is acceptable, but consider adding more unique digits."
 msgstr "PIN は使用可能ですが、より多くの異なる数字を使用することをお勧めします。"
+
+msgid "Using {count} tools"
+msgstr "ツールを {count} 件使用中"
+
+msgid "Making 1 on-chain lookup"
+msgstr "オンチェーン照会を 1 件実行中"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Connect OKX"
+msgstr "OKX を接続"
 
 msgid "Installed"
 msgstr "インストール済み"
@@ -758,8 +1369,14 @@ msgstr "結果"
 msgid "Enter a take-profit or stop-loss price."
 msgstr "利確または損切り価格を入力してください。"
 
+msgid "Net worth"
+msgstr "純資産"
+
 msgid "Send Amount"
 msgstr "送金額"
+
+msgid "Send Solana Transaction"
+msgstr "Solana トランザクションを送信"
 
 msgid "Failed to upgrade"
 msgstr "アップグレードに失敗しました"
@@ -777,14 +1394,32 @@ msgstr "予測アカウントへの入金ができません。"
 msgid "Available: {0} {symbol}"
 msgstr "利用可能：{0} {symbol}"
 
+msgid "Article"
+msgstr "記事"
+
+msgid "Active"
+msgstr "アクティブ"
+
 msgid "Back to Bets"
 msgstr "ベットに戻る"
+
+msgid "Needs your approval"
+msgstr "承認が必要です"
+
+msgid "Thought"
+msgstr "思考"
 
 msgid "Please login to view security settings."
 msgstr "セキュリティ設定を表示するにはログインしてください。"
 
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "このトークンの小数点以下の桁数が不明なため、金額は最小単位（コントラクトが数える最小の単位）で表示しています。トークン単位の金額として読まないでください。"
+
 msgid "Post with image"
 msgstr "画像付きで投稿"
+
+msgid "Total Crypto Market Cap"
+msgstr "暗号資産の総時価総額"
 
 msgid "Close Short"
 msgstr "ショートを決済"
@@ -795,6 +1430,9 @@ msgstr "で"
 msgid "Domain name"
 msgstr "ドメイン名"
 
+msgid "Preview sticker"
+msgstr "ステッカーをプレビュー"
+
 msgid "Receive at least"
 msgstr "最低受取額"
 
@@ -804,14 +1442,35 @@ msgstr "このマーケットを開けません。"
 msgid "Unified Account required"
 msgstr "統合アカウントが必要です"
 
+msgid "Show more"
+msgstr "もっと見る"
+
+msgid "Funding (1h)"
+msgstr "資金調達率 (1h)"
+
+msgid "Sign Typed Data"
+msgstr "型付きデータに署名"
+
 msgid "Approved Failed"
 msgstr "承認に失敗しました"
+
+msgid "Mon"
+msgstr "月"
+
+msgid "LIVE"
+msgstr "LIVE"
 
 msgid "Address, domain, or social handle"
 msgstr "アドレス、ドメイン、またはソーシャルハンドル"
 
+msgid "RootData Top Projects"
+msgstr "RootData 注目プロジェクト"
+
 msgid "Rate"
 msgstr "レート"
+
+msgid "View {title}"
+msgstr "{title} を表示"
 
 msgid "No more orders"
 msgstr "これ以上の注文はありません"
@@ -825,14 +1484,47 @@ msgstr "トークンまたはコントラクトを検索"
 msgid "No more positions"
 msgstr "これ以上のポジションはありません"
 
+msgid "User Name should be at least {extra} characters"
+msgstr "ユーザー名は {extra} 文字以上にしてください"
+
 msgid "Received"
 msgstr "受取済み"
+
+msgid "Scroll left"
+msgstr "左にスクロール"
+
+msgid "Web Fetch"
+msgstr "ページを取得"
+
+msgid "DCA zone"
+msgstr "積立圏"
 
 msgid "Enter a valid take-profit or stop-loss price."
 msgstr "有効な利確または損切り価格を入力してください。"
 
+msgid "Streaming…"
+msgstr "応答中…"
+
+msgid "Exploring 1 source"
+msgstr "1 件のソースを探索中"
+
+msgid "Market Data"
+msgstr "マーケットデータ"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr "このカードを承認すると、最初に記載されたトークンのアローワンスも承認されます。アローワンスがすでに設定されている場合を除き、このトランザクションの前に、独自のガス代がかかる別のトランザクションとして送信されます。"
+
 msgid "Perpetuals account"
 msgstr "無期限契約アカウント"
+
+msgid "Next month"
+msgstr "次の月"
+
+msgid "Worked"
+msgstr "作業済み"
+
+msgid "Uploading…"
+msgstr "アップロード中…"
 
 msgid "The margin amount is outside the supported range."
 msgstr "証拠金額が対応範囲外です。"
@@ -843,14 +1535,31 @@ msgstr "USDC は Arbitrum から Hyperliquid アカウントへ直接入金さ�
 msgid "Custom (0.5-100%)"
 msgstr "カスタム (0.5-100%)"
 
+msgid "Update File"
+msgstr "ファイルを更新"
+
 msgid "Switch to Unified Account"
 msgstr "統合アカウントに切り替える"
 
 msgid "Upgrade your Firefly prediction account NOW to ensure your predictions continue seamlessly."
 msgstr "今すぐ Firefly 予測アカウントをアップグレードして、予測を途切れなく継続できるようにしてください。"
 
+msgid "Bitcoin network"
+msgstr "ビットコインネットワーク"
+
+msgid "Failed to load"
+msgstr "読み込みに失敗しました"
+
 msgid "Available to add"
 msgstr "追加可能額"
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
+msgid "# file for {pattern}"
+msgid_plural "# files for {pattern}"
+msgstr[0] "{pattern} に # 件のファイル"
+
+msgid "Search Posts"
+msgstr "投稿を検索"
 
 msgid "Winners"
 msgstr "当選者数"
@@ -858,14 +1567,25 @@ msgstr "当選者数"
 msgid "All cross positions share the same cross margin as collateral. In the event of liquidation, your cross margin balance and any remaining open positions under assets in this mode may be forfeited."
 msgstr "すべてのクロスポジションは、担保として同じクロス証拠金を共有します。強制決済が発生した場合、クロス証拠金残高およびこのモードの資産に残っている保有ポジションが没収されることがあります。"
 
+msgid "Checked 1 market"
+msgstr "1 件のマーケットを確認しました"
+
 msgid "from"
 msgstr "送付元"
+
+msgid "Ends {endLabel}"
+msgstr "{endLabel} 終了"
 
 msgid "Set PIN Code"
 msgstr "PIN コードを設定"
 
 msgid "Failed to copy image. Please try again later."
 msgstr "画像をコピーできませんでした。後でもう一度お試しください。"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# cast for {label}"
+msgid_plural "# casts for {label}"
+msgstr[0] "{label} の Cast # 件"
 
 msgid "Show balances"
 msgstr "残高を表示"
@@ -876,20 +1596,55 @@ msgstr "注文をキャンセルしました"
 msgid "Sent"
 msgstr "送信済み"
 
+msgid "Collapse"
+msgstr "折りたたむ"
+
+msgid "Fiat-Backed Stablecoins"
+msgstr "法定通貨担保型ステーブルコイン"
+
+msgid "Ran command"
+msgstr "コマンドを実行しました"
+
+msgid "Didn't follow instructions"
+msgstr "指示に従っていない"
+
+msgid "Previous date"
+msgstr "前の日付"
+
 msgid "Copy"
 msgstr "コピー"
 
 msgid "Amount"
 msgstr "金額"
 
+msgid "Port {port} · {path}"
+msgstr "ポート {port} · {path}"
+
+msgid "Wrap"
+msgstr "折り返す"
+
 msgid "Same prices and liquidity as the official app."
 msgstr "価格と流動性は公式アプリと同じです。"
+
+msgid "New chat"
+msgstr "新規チャット"
 
 msgid "Data"
 msgstr "データ"
 
+msgid "BTC Transactions"
+msgstr "BTC トランザクション数"
+
+#. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
+msgid "# result for {query}"
+msgid_plural "# results for {query}"
+msgstr[0] "{query} の結果 # 件"
+
 msgid "Checking the amount that arrived..."
 msgstr "着金額を確認中..."
+
+msgid "High effort"
+msgstr "じっくり思考"
 
 msgid "Claim"
 msgstr "受け取る"
@@ -905,6 +1660,9 @@ msgstr "注文を送信中..."
 
 msgid "Reload"
 msgstr "再読み込み"
+
+msgid "Not staked"
+msgstr "未ステーキング"
 
 msgid "Deposit detected and processing..."
 msgstr "入金を検出し、処理中..."
@@ -928,11 +1686,17 @@ msgstr "無制限 {0}"
 msgid "Order expires at {dayEtDateText} ET."
 msgstr "注文は東部時間 {dayEtDateText} に期限切れになります。"
 
+msgid "Skill Mode"
+msgstr "スキルのモード"
+
 msgid "Next"
 msgstr "次へ"
 
 msgid "Tokens Account"
 msgstr "トークンアカウント"
+
+msgid "Output truncated"
+msgstr "出力が切り詰められました"
 
 msgid "Show low value assets"
 msgstr "低額資産を表示"
@@ -940,14 +1704,46 @@ msgstr "低額資産を表示"
 msgid "Paste"
 msgstr "貼り付け"
 
+msgid "Opinion Markets"
+msgstr "Opinion マーケット"
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "オンチェーンで起きていることを探そう。つながり、協力し、影響力を広げよう。"
+
+msgid "Used 1 tool"
+msgstr "ツールを 1 件使用しました"
+
 msgid "Est. Receive"
 msgstr "受取予定額"
 
 msgid "Recipient"
 msgstr "受取人"
 
+msgid "Upcoming"
+msgstr "近日公開"
+
+#. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
+msgid "# match for {pattern}"
+msgid_plural "# matches for {pattern}"
+msgstr[0] "{pattern} に # 件の一致"
+
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "モデルがこの返信を完了できませんでした。もう一度お試しください。"
+
 msgid "Insufficient Gas"
 msgstr "Gas 不足"
+
+msgid "Bad response"
+msgstr "良くない回答"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout トランザクション"
+
+msgid "Thought briefly"
+msgstr "短く思考"
+
+msgid "Attach"
+msgstr "添付"
 
 msgid "Back"
 msgstr "戻る"
@@ -958,18 +1754,39 @@ msgstr "この市場から証拠金を引き出せません。"
 msgid "Replaces the current stop loss at {price}"
 msgstr "現在の損切り価格 {price} を置き換えます"
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# result for {label}"
+msgid_plural "# results for {label}"
+msgstr[0] "{label} の結果 # 件"
+
+msgid "Reply"
+msgstr "返信"
+
 msgid "Enter an amount"
 msgstr "金額を入力"
+
+#. placeholder {0}: classified.chainName
+msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
+msgstr "{0} でこのトランザクションに署名しますか？今はブロードキャストされませんが、署名を持つ人は後でブロードキャストできます。"
 
 #. placeholder {0}: formatPnlUSD(getPositionLoss(position))
 msgid "Lost {0}"
 msgstr "損失 {0}"
 
+msgid "Connect"
+msgstr "接続"
+
 msgid "Take Profit Market"
 msgstr "テイクプロフィットマーケット"
 
+msgid "Select model"
+msgstr "モデルを選択"
+
 msgid "Raw data"
 msgstr "生データ"
+
+msgid "Failed to load price data"
+msgstr "価格データを読み込めませんでした"
 
 msgid "Login In Firefly"
 msgstr "Firefly にログイン"
@@ -977,11 +1794,20 @@ msgstr "Firefly にログイン"
 msgid "There are no open orders."
 msgstr "未約定注文はありません。"
 
+msgid "Media post"
+msgstr "メディア投稿"
+
 msgid "Order Value"
 msgstr "注文金額"
 
 msgid "Bridge"
 msgstr "ブリッジ"
+
+msgid "Connecting..."
+msgstr "接続中..."
+
+msgid "Asset-Backed Stablecoins"
+msgstr "資産担保型ステーブルコイン"
 
 msgid "Failed to switch wallet."
 msgstr "ウォレットの切り替えに失敗しました。"
@@ -989,11 +1815,17 @@ msgstr "ウォレットの切り替えに失敗しました。"
 msgid "Select Withdraw Account"
 msgstr "出金アカウントを選択"
 
+msgid "Hide votes"
+msgstr "投票を隠す"
+
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "この操作を行うにはPINコードが必要です。セキュリティ設定で有効にしてください。"
 
 msgid "No tokens"
 msgstr "トークンはありません"
+
+msgid "Stablecoins"
+msgstr "ステーブルコイン"
 
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 #. placeholder {0}: formatTokenUSD(availableAmount, { minDisplay: 0.01 })
@@ -1006,8 +1838,14 @@ msgstr "この注文はHyperliquidに送信されます。続行するには確�
 msgid "This order cannot be modified."
 msgstr "この注文は変更できません。"
 
+msgid "Etherscan Request"
+msgstr "Etherscan リクエスト"
+
 msgid "Trade"
 msgstr "取引"
+
+msgid "Everyone can reply"
+msgstr "全員が返信可能"
 
 msgid "Action submitted."
 msgstr "操作を送信しました。"
@@ -1036,11 +1874,20 @@ msgstr "表示"
 msgid "Review signature request"
 msgstr "署名リクエストを確認"
 
+msgid "US Spot ETH ETF Flows"
+msgstr "米国現物 ETH ETF の資金フロー"
+
 msgid "Deposit to trade"
 msgstr "入金して取引"
 
 msgid "Same-stock tokens"
 msgstr "同一銘柄のトークン"
+
+msgid "No GIFs found"
+msgstr "GIF が見つかりません"
+
+msgid "Denied"
+msgstr "拒否されました"
 
 msgid "Trading History"
 msgstr "取引履歴"
@@ -1048,8 +1895,17 @@ msgstr "取引履歴"
 msgid "Release Now"
 msgstr "今すぐ解放"
 
+msgid "30D"
+msgstr "30日"
+
 msgid "Order failed: {message}"
 msgstr "注文失敗：{message}"
+
+msgid "Updated todos {count} times"
+msgstr "To-do を {count} 回更新しました"
+
+msgid "Crypto Metadata"
+msgstr "暗号資産メタデータ"
 
 msgid "Migrate to Polymarket V2"
 msgstr "Polymarket V2 に移行"
@@ -1066,11 +1922,27 @@ msgstr "ネットワークエラーです。再試行してください。"
 msgid "Better luck on the next prediction."
 msgstr "次の予測ではよい結果を。"
 
+#. placeholder {0}: transaction.chain_id
+msgid "chain {0}"
+msgstr "チェーン {0}"
+
+msgid "Linked"
+msgstr "連携済み"
+
+msgid "Queried {networks} social networks"
+msgstr "ソーシャルネットワークを {networks} 件照会しました"
+
 msgid "No tokens found"
 msgstr "トークンが見つかりません"
 
 msgid "Report issue"
 msgstr "問題を報告"
+
+msgid "Add API key"
+msgstr "API キーを追加"
+
+msgid "Updated {name}"
+msgstr "{name} を更新しました"
 
 msgid "Withdrawing funds to your Firefly wallet..."
 msgstr "Firefly ウォレットへ出金中..."
@@ -1084,8 +1956,14 @@ msgstr "PIN の設定に失敗しました。後でもう一度お試しくだ�
 msgid "Confirming…"
 msgstr "確認中…"
 
+msgid "Exchange Info"
+msgstr "取引所情報"
+
 msgid "Transparent fees"
 msgstr "手数料は明確"
+
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC 先物の出来高と建玉"
 
 msgid "To win"
 msgstr "獲得予定"
@@ -1093,8 +1971,14 @@ msgstr "獲得予定"
 msgid "Add funds to your predict wallet to buy Yes or No on real-world events."
 msgstr "予測ウォレットに入金すると、現実世界の出来事に「はい」または「いいえ」で参加できます。"
 
+msgid "Nonce"
+msgstr "ノンス"
+
 msgid "Try again"
 msgstr "再試行"
+
+msgid "Write File"
+msgstr "ファイルを書き込み"
 
 msgid "Could not verify your PIN settings. Please try again."
 msgstr "PIN設定を確認できませんでした。もう一度お試しください。"
@@ -1102,8 +1986,17 @@ msgstr "PIN設定を確認できませんでした。もう一度お試しくだ
 msgid "Something went wrong."
 msgstr "エラーが発生しました。"
 
+msgid "Connect to Firefly"
+msgstr "Firefly に接続"
+
 msgid "Your funds are on the way..."
 msgstr "資金が送金中です..."
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC ロング/ショート比率（1日）"
+
+msgid "Get Followers"
+msgstr "フォロワーを取得"
 
 msgid "Deposit"
 msgstr "入金"
@@ -1119,6 +2012,9 @@ msgstr "{0} 利用可能"
 msgid "Current Price"
 msgstr "現在価格"
 
+msgid "Pinned"
+msgstr "ピン留め"
+
 msgid "Order expires at the next 12:00 AM ET."
 msgstr "次の東部時間午前 0 時に期限切れになります。"
 
@@ -1127,6 +2023,15 @@ msgstr "ウォレットを利用できません。"
 
 msgid "Hide microtransactions"
 msgstr "少額取引を非表示"
+
+msgid "OKX Request"
+msgstr "OKX リクエスト"
+
+msgid "More sign-in options"
+msgstr "その他のログイン方法"
+
+msgid "RootData Project"
+msgstr "RootData プロジェクト"
 
 msgid "Contract"
 msgstr "コントラクト"
@@ -1139,6 +2044,12 @@ msgstr "注文価格"
 
 msgid "Limit Price"
 msgstr "指値"
+
+msgid "Explored 1 source"
+msgstr "1 件のソースを探索しました"
+
+msgid "Wallet List"
+msgstr "ウォレット一覧"
 
 msgid "Close position"
 msgstr "ポジションをクローズ"
@@ -1161,6 +2072,12 @@ msgstr "確認のため、設定した PIN を再入力してください。"
 msgid "Market"
 msgstr "マーケット"
 
+msgid "ERC-20 Allowance"
+msgstr "ERC-20 許可額"
+
+msgid "Executed"
+msgstr "実行済み"
+
 msgid "EVM"
 msgstr "EVM"
 
@@ -1170,15 +2087,24 @@ msgstr "{sameStockSymbol}トークン"
 msgid "Confirming your transaction..."
 msgstr "トランザクションを確認中..."
 
+msgid "exit {exitCode}"
+msgstr "終了 {exitCode}"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "価格が{0}を下回る"
+
+msgid "Hide results"
+msgstr "結果を隠す"
 
 msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
 msgstr "無期限契約ウォレットに USDC を入金すると、BTC、ETH などをロングまたはショートで取引できます。"
 
 msgid "Failed to cancel TP/SL."
 msgstr "TP/SL のキャンセルに失敗しました。"
+
+msgid "Scan to get the app"
+msgstr "スキャンしてアプリを入手"
 
 msgid "Refresh"
 msgstr "更新"
@@ -1189,6 +2115,14 @@ msgstr "無期限契約アカウント"
 msgid "Receive"
 msgstr "受け取る"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Transfer {formatted} of the token at {0} to {who}"
+msgstr "{0} のトークンを {formatted} {who} に送金"
+
+#. placeholder {0}: classified.bytecodeBytes
+msgid "{0} bytes"
+msgstr "{0} バイト"
+
 msgid "Failed to generate the share image. Please try again."
 msgstr "シェア画像を生成できませんでした。もう一度お試しください。"
 
@@ -1197,6 +2131,9 @@ msgstr "時間"
 
 msgid "Explore markets"
 msgstr "マーケットを探す"
+
+msgid "Relevant people"
+msgstr "関連するユーザー"
 
 msgid "Select Network"
 msgstr "ネットワークを選択"
@@ -1207,6 +2144,9 @@ msgstr "証拠金"
 msgid "Interacted"
 msgstr "操作済み"
 
+msgid "Deploy contract"
+msgstr "コントラクトをデプロイ"
+
 msgid "Mark price is unavailable."
 msgstr "マーク価格を利用できません。"
 
@@ -1216,11 +2156,17 @@ msgstr "Firefly のオンチェーン機能を使用するには、EVM ウォレ
 msgid "TP Price"
 msgstr "TP 価格"
 
+msgid "Session options"
+msgstr "会話のオプション"
+
 msgid "Enter an order size."
 msgstr "注文数量を入力してください。"
 
 msgid "Polymarket auto redeem"
 msgstr "Polymarket 自動清算"
+
+msgid "Web Search"
+msgstr "ウェブ検索"
 
 msgid "The position is no longer available."
 msgstr "ポジションは利用できなくなりました。"
@@ -1231,6 +2177,24 @@ msgstr "価格が{0}を上回る"
 
 msgid "Deposit address"
 msgstr "入金アドレス"
+
+msgid "EVM Transaction Rescue"
+msgstr "EVM トランザクション救援"
+
+msgid "Sign this message with your Firefly {chain} wallet?"
+msgstr "Firefly の {chain} ウォレットでこのメッセージに署名しますか？"
+
+#. placeholder {0}: classified.chainName
+msgid "{0} (testnet — no real value)"
+msgstr "{0}（テストネット — 実価値なし）"
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7BShow+%23+post%7D+other+%7BShow+%23+posts%7D%7D&pluralize_on=count
+msgid "Show # post"
+msgid_plural "Show # posts"
+msgstr[0] "# 件の投稿を表示"
+
+msgid "Created {name}"
+msgstr "{name} を作成しました"
 
 msgid "Failed to load the wallet. Please refresh the page."
 msgstr "ウォレットを読み込めませんでした。ページを更新してください。"
@@ -1256,8 +2220,20 @@ msgstr "追加"
 msgid "Expired"
 msgstr "期限切れ"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "{0} フォロワー"
+
 msgid "Approve and start trading"
 msgstr "承認して取引を開始"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# post for {label}"
+msgid_plural "# posts for {label}"
+msgstr[0] "{label} の投稿 # 件"
+
+msgid "Sign Message"
+msgstr "メッセージに署名"
 
 msgid "Choose a network"
 msgstr "ネットワークを選択"
@@ -1271,11 +2247,21 @@ msgstr "アクティビティ報酬"
 msgid "Submitting…"
 msgstr "送信中…"
 
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "{0} いいね"
+
+msgid "Exploring {count} sources"
+msgstr "{count} 件のソースを探索中"
+
 msgid "Check your connection and try again."
 msgstr "接続を確認して、もう一度お試しください。"
 
 msgid "Fee payer"
 msgstr "手数料の支払者"
+
+msgid "Follow"
+msgstr "フォロー"
 
 msgid "A {firstOrderFeeRate} service fee charged by Firefly"
 msgstr "Firefly のサービス手数料 {firstOrderFeeRate}"
@@ -1283,11 +2269,20 @@ msgstr "Firefly のサービス手数料 {firstOrderFeeRate}"
 msgid "Deposit via Crypto"
 msgstr "暗号資産で入金"
 
+msgid "Remove attached card"
+msgstr "添付カードを削除"
+
+msgid "The reply was interrupted."
+msgstr "返信が中断されました。"
+
 msgid "Sort closed positions"
 msgstr "クローズドポジションを並び替え"
 
 msgid "Share image"
 msgstr "画像をシェア"
+
+msgid "7-day average"
+msgstr "7日平均"
 
 msgid "Portfolio"
 msgstr "ポートフォリオ"
@@ -1295,9 +2290,15 @@ msgstr "ポートフォリオ"
 msgid "{betText} • Won <0>{wonText}({pctText})</0>"
 msgstr "{betText} • 勝利 <0>{wonText}({pctText})</0>"
 
+msgid "Opening 1 site preview"
+msgstr "サイトプレビューを 1 件開いています"
+
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "With <0>{0}</0>"
 msgstr "<0>{0}</0> で"
+
+msgid "Failed to load this article"
+msgstr "この記事を読み込めませんでした"
 
 #. placeholder {0}: formatPerpsUsdValue(marginShortfall)
 #. placeholder {0}: formatTokenUSD(shortfall.toString(), { minDisplay: 0.01 })
@@ -1309,6 +2310,12 @@ msgstr "自動清算を無効にしてもよろしいですか？無効にする
 
 msgid "Some token data could not be loaded."
 msgstr "一部のトークンデータを読み込めませんでした。"
+
+msgid "This preview has expired"
+msgstr "このプレビューは期限切れです"
+
+msgid "All accounts"
+msgstr "全アカウント"
 
 msgid "Max position size decreases the higher your leverage."
 msgstr "レバレッジが高いほど、最大ポジションサイズは小さくなります。"
@@ -1322,20 +2329,50 @@ msgstr "再送信"
 msgid "Download"
 msgstr "ダウンロード"
 
+msgid "Sign In"
+msgstr "ログイン"
+
 msgid "Insufficient Balance"
 msgstr "残高不足"
 
 msgid "All"
 msgstr "すべて"
 
+msgid "Open {title}"
+msgstr "{title} を開く"
+
+msgid "View all"
+msgstr "すべて表示"
+
+msgid "Attach files"
+msgstr "ファイルを添付"
+
 msgid "Search symbol or contract"
 msgstr "シンボルまたはコントラクトで検索"
+
+msgid "Ask about this excerpt"
+msgstr "この抜粋について質問"
 
 msgid "Confirm the signature request to continue..."
 msgstr "続行するには署名リクエストを確認してください..."
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "このデータは更新できなかったため、古い可能性があります。"
+
 msgid "Not supported for Tokenized Stocks"
 msgstr "トークン化株式には対応していません"
+
+msgid "Chain ID"
+msgstr "チェーン ID"
+
+msgid "List Memories"
+msgstr "記憶一覧"
+
+msgid "About this chart"
+msgstr "このチャートについて"
+
+msgid "No chats yet"
+msgstr "チャットはまだありません"
 
 msgid "Custom Allowance"
 msgstr "カスタム承認額"
@@ -1349,6 +2386,15 @@ msgstr "送金が完了しました。"
 msgid "Unlimited"
 msgstr "無制限"
 
+msgid "Only people you mention"
+msgstr "メンションした人のみ"
+
+msgid "Opened 1 site preview"
+msgstr "サイトプレビューを 1 件開きました"
+
+msgid "Wallet Balance"
+msgstr "ウォレット残高"
+
 msgid "Send from any wallet or exchange"
 msgstr "任意のウォレットや取引所から送信"
 
@@ -1358,14 +2404,23 @@ msgstr "入金に失敗しました。"
 msgid "Perps"
 msgstr "無期限契約"
 
+msgid "Passed"
+msgstr "可決"
+
 msgid "Swapped Failed"
 msgstr "スワップに失敗しました"
 
 msgid "Cancel order?"
 msgstr "注文をキャンセルしますか？"
 
+msgid "Only people you follow"
+msgstr "フォローしている人のみ"
+
 msgid "Margin mode cannot be changed while a position is open."
 msgstr "ポジション保有中は証拠金モードを変更できません。"
+
+msgid "Failed to load this transaction"
+msgstr "この取引を読み込めませんでした"
 
 msgid "Nothing here"
 msgstr "何もありません"
@@ -1373,14 +2428,29 @@ msgstr "何もありません"
 msgid "Failed to calculate expiration time. Please retry."
 msgstr "有効期限の計算に失敗しました。もう一度お試しください。"
 
+msgid "Others"
+msgstr "その他"
+
+msgid "BTC Active Addresses"
+msgstr "BTC アクティブアドレス"
+
 msgid "Order submitted."
 msgstr "注文を送信しました。"
+
+msgid "Refused when it shouldn't have"
+msgstr "拒否すべきでないのに拒否した"
 
 msgid "Cancelling order..."
 msgstr "注文をキャンセル中..."
 
+msgid "Unpin"
+msgstr "ピン留め解除"
+
 msgid "Something went wrong"
 msgstr "エラーが発生しました"
+
+msgid "Telegram chats will appear here."
+msgstr "Telegram のチャットがここに表示されます。"
 
 msgid "Instructions"
 msgstr "インストラクション"
@@ -1397,14 +2467,27 @@ msgstr "テイクプロフィットリミット"
 msgid "Hide low value assets"
 msgstr "低額資産を非表示"
 
+msgid "Everything app for Web3 natives"
+msgstr "Web3 ネイティブ向けのオールインワンアプリ"
+
+#. placeholder {0}: token.symbol
+msgid "Transfer {formatted} {0} to {who}"
+msgstr "{formatted} {0} を {who} に送金"
+
 msgid "Email"
 msgstr "メール"
 
 msgid "Stop Market"
 msgstr "ストップマーケット"
 
+msgid "Resolved"
+msgstr "決議済み"
+
 msgid "Issue reported."
 msgstr "問題を報告しました。"
+
+msgid "24H"
+msgstr "24時間"
 
 msgid "Funds stay in your own wallet"
 msgstr "資金は自分のウォレットに"
@@ -1415,6 +2498,15 @@ msgstr "損失"
 msgid "PnL"
 msgstr "損益"
 
+msgid "Image Context"
+msgstr "画像コンテキスト"
+
+#. placeholder {0}: apps.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
+msgid "# Mini App"
+msgid_plural "# Mini Apps"
+msgstr[0] "# 個のミニアプリ"
+
 msgid "Avg Price"
 msgstr "平均価格"
 
@@ -1424,6 +2516,15 @@ msgstr "コントラクトのデプロイ"
 msgid "Deposit Account"
 msgstr "入金アカウント"
 
+msgid "Not factually correct"
+msgstr "事実と異なる"
+
+msgid "ETH staking"
+msgstr "ETHステーキング"
+
+msgid "BTC Hashrate"
+msgstr "BTC ハッシュレート"
+
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "現在のレバレッジでの最大ポジション: {maxPosition} USDC。"
 
@@ -1432,6 +2533,11 @@ msgstr "プラットフォーム手数料"
 
 msgid "Total traded"
 msgstr "合計取引量"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
+msgid "# result"
+msgid_plural "# results"
+msgstr[0] "# 件の結果"
 
 msgid "Failed to close position"
 msgstr "ポジションのクローズに失敗しました"
@@ -1473,6 +2579,15 @@ msgstr "利用可能：{balanceUsd}（推定 {balanceTokenText} {0}）"
 msgid "Transaction failed during execution."
 msgstr "実行中にトランザクションが失敗しました。"
 
+msgid "BTC Futures Open Interest"
+msgstr "BTC 先物の建玉"
+
+msgid "Continue with Google"
+msgstr "Googleで続ける"
+
+msgid "No one can reply"
+msgstr "誰も返信できません"
+
 msgid "Close All Positions"
 msgstr "すべてのポジションを決済"
 
@@ -1482,8 +2597,17 @@ msgstr "今回は逃しました"
 msgid "Authentication"
 msgstr "認証"
 
+msgid "Media error. Attempting recovery..."
+msgstr "メディアエラー。復旧を試みています..."
+
 msgid "Failed to read clipboard."
 msgstr "クリップボードの読み取りに失敗しました。"
+
+msgid "Edit {files} files"
+msgstr "{files} 件のファイルを編集"
+
+msgid "Bytecode"
+msgstr "バイトコード"
 
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0} ({receiveUsd})"
@@ -1492,8 +2616,16 @@ msgstr "{receiveTokenText} {0}（{receiveUsd}）"
 msgid "Deposit first to change leverage or margin mode."
 msgstr "レバレッジまたは証拠金モードを変更するには、先に入金してください。"
 
+msgid "Install Skill"
+msgstr "スキルをインストール"
+
 msgid "Sent Failed"
 msgstr "送信に失敗しました"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
+msgid "# transaction"
+msgid_plural "# transactions"
+msgstr[0] "# 件のトランザクション"
 
 msgid "Close-position TP/SL size cannot be modified."
 msgstr "決済ポジションの TP/SL 数量は変更できません。"
@@ -1510,11 +2642,17 @@ msgstr "最低 ${0}"
 msgid "This deposit may be swapped or bridged to USDC before it reaches Hyperliquid. The final amount received may update with the latest route and fees."
 msgstr "この入金は Hyperliquid に到着する前に、USDC へのスワップまたはブリッジが行われる場合があります。最終受取額は最新のルートと手数料に応じて更新される場合があります。"
 
+msgid "Sat"
+msgstr "土"
+
 msgid "Unable to switch account mode. Please try again."
 msgstr "アカウントモードを切り替えられませんでした。もう一度お試しください。"
 
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "新しいメールアドレスを入力してください。変更確認のために確認コードを送信します。更新後は、PIN リセットコードとセキュリティ確認がこの新しいメールに送信されます。"
+
+msgid "↑↓ to choose · Enter to confirm"
+msgstr "↑↓ で選択 · Enter で確定"
 
 msgid "No data"
 msgstr "データがありません"
@@ -1522,11 +2660,38 @@ msgstr "データがありません"
 msgid "Please avoid direct deposit from <0>exchanges</0>. For a safer deposit, transfer from your personal wallet instead."
 msgstr "<0>取引所</0>からの直接入金は避けてください。より安全に入金するには、個人ウォレットから送金してください。"
 
+msgid "{head} among {total} wallets"
+msgstr "{head} ほか全 {total} 件のウォレット"
+
+msgid "Post has been deleted"
+msgstr "投稿は削除されました"
+
 msgid "The order is no longer available."
 msgstr "注文は利用できなくなりました。"
 
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "米国現物 BTC・ETH ETF の資金フロー"
+
 msgid "Received Failed"
 msgstr "受取に失敗しました"
+
+msgid "Neutral"
+msgstr "中立"
+
+msgid "Token Search"
+msgstr "トークン検索"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
+
+msgid "Open Interest"
+msgstr "建玉"
+
+msgid "Making 1 trade lookup"
+msgstr "取引照会を 1 件実行中"
+
+msgid "Gas at most"
+msgstr "ガス上限"
 
 msgid "Loading…"
 msgstr "読み込み中…"
@@ -1534,8 +2699,34 @@ msgstr "読み込み中…"
 msgid "Confirming..."
 msgstr "確認中..."
 
+msgid "Deploy a new contract"
+msgstr "新しいコントラクトをデプロイ"
+
+msgid "{formattedVol} Vol."
+msgstr "{formattedVol} 取引量"
+
 msgid "No networks found"
 msgstr "ネットワークが見つかりません"
+
+msgid "Publish Skill"
+msgstr "スキルを公開"
+
+msgid "Uploading {filename}"
+msgstr "{filename} をアップロード中"
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+msgid "Send a zero-value transaction to {0}"
+msgstr "{0} に金額 0 のトランザクションを送信"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "{0} フォロー中"
+
+msgid "Staked"
+msgstr "ステーキング中"
+
+msgid "Previous 30 Days"
+msgstr "過去30日間"
 
 msgid "Margin Ratio"
 msgstr "証拠金比率"
@@ -1567,11 +2758,20 @@ msgstr "制限地域"
 msgid "Never"
 msgstr "なし"
 
+msgid "Loading 1 skill"
+msgstr "スキルを 1 件読み込み中"
+
+msgid "Completed"
+msgstr "完了"
+
 msgid "Swapped"
 msgstr "スワップ済み"
 
 msgid "PIN is too weak. Avoid sequential digits."
 msgstr "PIN が弱すぎます。連続した数字は避けてください。"
+
+msgid "24h Vol"
+msgstr "24時間取引量"
 
 msgid "Selected expiration rule is no longer available. Please select again."
 msgstr "選択した有効期限ルールは利用できなくなりました。もう一度選択してください。"
@@ -1582,14 +2782,23 @@ msgstr "着金を待っています..."
 msgid "Amount exceeds the available margin"
 msgstr "金額が利用可能な証拠金を超えています"
 
+msgid "Pin"
+msgstr "ピン留め"
+
 msgid "Market price is unavailable."
 msgstr "市場価格を利用できません。"
 
 msgid "Your funds are safe in your Firefly Token account."
 msgstr "資産は Firefly トークン口座に安全に保管されています。"
 
+msgid "Read File"
+msgstr "ファイルを読み取り"
+
 msgid "Execution fee"
 msgstr "実行手数料"
+
+msgid "Unwrap"
+msgstr "折り返さない"
 
 msgid "Failed to load tokenized stocks"
 msgstr "トークン化株式を読み込めませんでした"
@@ -1600,11 +2809,20 @@ msgstr "自動"
 msgid "Liq. Price"
 msgstr "強制決済価格"
 
+msgid "Checking {count} markets"
+msgstr "{count} 件のマーケットを確認中"
+
+msgid "Preview"
+msgstr "プレビュー"
+
 msgid "Show Polymarket private key"
 msgstr "Polymarketの秘密鍵を表示"
 
 msgid "Select"
 msgstr "選択"
+
+msgid "Failed to load this trader"
+msgstr "このトレーダーを読み込めませんでした"
 
 msgid "Failed to place sell order. "
 msgstr "売り注文の発注に失敗しました。"
@@ -1612,8 +2830,23 @@ msgstr "売り注文の発注に失敗しました。"
 msgid "User rejected"
 msgstr "ユーザーが拒否しました"
 
+msgid "Edit 1 file"
+msgstr "1 件のファイルを編集"
+
+msgid "OKX Account"
+msgstr "OKX アカウント"
+
+msgid "Final outcome: {outcomeLabel}"
+msgstr "最終結果: {outcomeLabel}"
+
 msgid "Reduce Only"
 msgstr "ポジション縮小のみ"
+
+msgid "{bytecodeBytes} bytes"
+msgstr "{bytecodeBytes} バイト"
+
+msgid "Todo"
+msgstr "To-do"
 
 msgid "Minimum $2 required"
 msgstr "最低 $2 が必要です"
@@ -1627,18 +2860,42 @@ msgstr "ロングを決済"
 msgid "Short"
 msgstr "ショート"
 
+msgid "Final review"
+msgstr "最終レビュー"
+
 msgid "Polymarket V2 is now live. Release your available balance of {releaseAmountText} USDC.e as pUSD to keep your predictions going."
 msgstr "Polymarket V2 が公開されました。予測を継続するために、利用可能残高 {releaseAmountText} USDC.e を pUSD として解放してください。"
+
+msgid "unknown"
+msgstr "不明"
+
+msgid "Line wrap"
+msgstr "折り返し"
 
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "From <0>{0}</0>"
 msgstr "<0>{0}</0> から"
 
+msgid "Display Name should not be blank"
+msgstr "表示名を空にすることはできません"
+
+msgid "Delete Skill"
+msgstr "スキルを削除"
+
 msgid "No execution fee"
 msgstr "実行手数料なし"
 
+msgid "Get Following"
+msgstr "フォロー中を取得"
+
+msgid "Continue with Email"
+msgstr "メールで続ける"
+
 msgid "Failed to download image. Please try again later."
 msgstr "画像をダウンロードできませんでした。後でもう一度お試しください。"
+
+msgid "Skill Files"
+msgstr "スキルのファイル"
 
 msgid "into your predict wallet"
 msgstr "予測ウォレットへ"
@@ -1665,6 +2922,9 @@ msgstr "お気に入りのマーケット"
 msgid "To <0>{0}</0>"
 msgstr "<0>{0}</0> へ"
 
+msgid "Updating todos {count} times"
+msgstr "To-do を {count} 回更新中"
+
 msgid "Enable authentication"
 msgstr "認証を有効にする"
 
@@ -1674,8 +2934,17 @@ msgstr "売却済み"
 msgid "Wallet"
 msgstr "ウォレット"
 
+msgid "Sources"
+msgstr "出典"
+
+msgid "Price History"
+msgstr "価格履歴"
+
 msgid "Review transfer"
 msgstr "送金内容の確認"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "いかなるアプリや人物にも共有しないことを強くお勧めします。"
@@ -1683,6 +2952,9 @@ msgstr "いかなるアプリや人物にも共有しないことを強くお勧
 #. js-lingui-explicit-id
 msgid "second"
 msgstr "{time}秒"
+
+msgid "Glob"
+msgstr "Glob"
 
 msgid "Entry Price"
 msgstr "建値"
@@ -1693,12 +2965,21 @@ msgstr "エクスプローラーで表示"
 msgid "Turn Off"
 msgstr "オフにする"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "この機能を使用するには {sourceName} アカウントを接続する必要があります。"
+
+msgid "View on explorer"
+msgstr "エクスプローラーで表示"
+
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
 msgstr "資産を保護するため、リカバリーメール {0} に送信された確認コードを入力して本人確認を完了してください。"
 
 msgid "Close losses"
 msgstr "損失をクローズ"
+
+msgid "Perps Markets"
+msgstr "無期限先物マーケット"
 
 msgid "Switch tokens"
 msgstr "トークンを入れ替える"
@@ -1709,6 +2990,13 @@ msgstr "ウォレットへの不正な送金を除外"
 msgid "Tokenized stock"
 msgstr "トークン化株式"
 
+msgid "Using 1 tool"
+msgstr "ツールを 1 件使用中"
+
+#. placeholder {0}: data.slice(0, 10)
+msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
+msgstr "このコールデータは単純な送金や承認ではないため、トランザクションから内容を読み取れません。出所を把握している場合にのみ送信してください（{0}…）。"
+
 msgid "Primary"
 msgstr "プライマリ"
 
@@ -1718,8 +3006,29 @@ msgstr "削除"
 msgid "Price Impact"
 msgstr "価格インパクト"
 
+msgid "Ports {list}"
+msgstr "ポート {list}"
+
 msgid "No history yet"
 msgstr "履歴はまだありません"
+
+msgid "Updating todos"
+msgstr "To-do を更新中"
+
+msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
+msgstr "これは既存のコントラクトを呼び出すのではなく、新しいコントラクトをデプロイします。コントラクトの機能はここに示されていません。"
+
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "香港現物 BTC ETF の資金フロー"
+
+msgid "Search Markets"
+msgstr "マーケットを検索"
+
+msgid "Load Skill"
+msgstr "スキルを読み込み"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "Web3の最新動向をチェックして、会話に参加しよう"
 
 msgid "Market Closed"
 msgstr "市場は閉場しています"
@@ -1735,6 +3044,12 @@ msgstr "リーダーボード"
 
 msgid "Failed to withdraw."
 msgstr "出金に失敗しました。"
+
+msgid "Polymarket"
+msgstr "Polymarket"
+
+msgid "Account Connection"
+msgstr "アカウント接続"
 
 msgid "Powered by Hyperliquid"
 msgstr "Powered by Hyperliquid"
@@ -1758,11 +3073,17 @@ msgstr "残高 {formattedBalance} {0}、評価額 {formattedUsdValue}"
 msgid "Trade Value"
 msgstr "取引金額"
 
+msgid "Articles"
+msgstr "記事"
+
 msgid "Cancel order"
 msgstr "注文をキャンセル"
 
 msgid "Deposit via QR code"
 msgstr "QR コードで入金"
+
+msgid "Prediction Categories"
+msgstr "予測カテゴリ"
 
 msgid "Settings"
 msgstr "設定"
@@ -1794,8 +3115,23 @@ msgstr "取引内容の確認"
 msgid "Transaction failed"
 msgstr "トランザクションが失敗しました"
 
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC ロング/ショート比率（1時間）"
+
+msgid "Greed"
+msgstr "強欲"
+
+msgid "Made 1 trade lookup"
+msgstr "取引照会を 1 件実行しました"
+
 msgid "Status"
 msgstr "ステータス"
+
+msgid "Pending"
+msgstr "保留中"
 
 msgid "PIN is too weak. Avoid repeated digits."
 msgstr "PIN が弱すぎます。同じ数字の繰り返しは避けてください。"
@@ -1816,11 +3152,17 @@ msgstr "受取予定"
 msgid "Signing In"
 msgstr "サインイン中"
 
+msgid "Remove attachment"
+msgstr "添付ファイルを削除"
+
 msgid "No open orders"
 msgstr "未約定の注文はありません"
 
 msgid "Your transaction has been completed."
 msgstr "トランザクションが完了しました。"
+
+msgid "Made 1 on-chain lookup"
+msgstr "オンチェーン照会を 1 件実行しました"
 
 msgid "Unified Account Ratio"
 msgstr "統合アカウント比率"
@@ -1834,17 +3176,33 @@ msgstr "予測市場"
 msgid "Address copied"
 msgstr "アドレスをコピーしました"
 
+msgid "Ask Question"
+msgstr "質問する"
+
 msgid "Your transaction failed."
 msgstr "トランザクションが失敗しました。"
 
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
 msgstr "時価総額 {formattedMarketCap}、24 時間の変動 {formattedPriceChange}"
 
+msgid "Top traders (accounts)"
+msgstr "トップトレーダー（口座数）"
+
 msgid "Take Profit / Stop Loss"
 msgstr "テイクプロフィット / ストップロス"
 
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+msgid "Call the contract at {0}"
+msgstr "{0} のコントラクトを呼び出し"
+
 msgid "Change Email"
 msgstr "メールを変更"
+
+msgid "Bio should be at least {extra} characters"
+msgstr "自己紹介は {extra} 文字以上にしてください"
+
+msgid "Fear and Greed"
+msgstr "恐怖と貪欲指数"
 
 msgid "Buy {outcome}"
 msgstr "{outcome} を購入"
@@ -1864,6 +3222,12 @@ msgstr "スワップ"
 msgid "Connect wallet"
 msgstr "ウォレット接続"
 
+msgid "Good response"
+msgstr "良い回答"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC ロング/ショート比率（12時間）"
+
 msgid "Approve service fee"
 msgstr "サービス手数料を承認"
 
@@ -1872,6 +3236,9 @@ msgstr "安全に保管し、共有しないでください"
 
 msgid "Limit Close"
 msgstr "指値決済"
+
+msgid "Tue"
+msgstr "火"
 
 msgid "This request does not come from Firefly. Only continue if you trust this site and understand what you are signing."
 msgstr "このリクエストはFireflyからのものではありません。このサイトを信頼し、署名する内容を理解している場合にのみ続行してください。"
@@ -1882,9 +3249,28 @@ msgstr "有効な決済数量を入力してください。"
 msgid "Enter a valid margin amount with no more than 2 decimal places."
 msgstr "小数点以下 2 桁以内の有効な証拠金額を入力してください。"
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "サインインプロセスが中断されました。もう一度お試しください"
+
+msgid "Sentiment"
+msgstr "センチメント"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
+msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
+
 #. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
 msgid "Balance: {0}"
 msgstr "残高：{0}"
+
+msgid "Return"
+msgstr "リターン"
+
+msgid "Cancelled"
+msgstr "キャンセル済み"
+
+msgid "Streaming Error"
+msgstr "ストリーミングエラー"
 
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "Firefly ウォレットへの出金が完了しました。"
@@ -1898,6 +3284,9 @@ msgstr "無期限契約"
 msgid "Contract call"
 msgstr "コントラクト呼び出し"
 
+msgid "24h"
+msgstr "24時間"
+
 msgid "New Total"
 msgstr "新しい合計"
 
@@ -1907,8 +3296,14 @@ msgstr "最低 {minimumAmount} を入力"
 msgid "Good Till Canceled"
 msgstr "キャンセルまで有効"
 
+msgid "Flows"
+msgstr "フロー"
+
 msgid "Order remains open until filled or canceled."
 msgstr "約定またはキャンセルまで注文は有効です。"
+
+msgid "Get Feed"
+msgstr "フィードを取得"
 
 msgid "Connecting Wallets"
 msgstr "ウォレット連携"
@@ -1931,6 +3326,9 @@ msgstr "送金を送信しました。まもなく Hyperliquid に反映され�
 msgid "Mark Price"
 msgstr "マーク価格"
 
+msgid "{displayName} authorization timed out."
+msgstr "{displayName} の認証がタイムアウトしました。"
+
 msgid "Select Token"
 msgstr "トークンを選択"
 
@@ -1941,6 +3339,9 @@ msgstr "{0} 口"
 msgid "Will receive"
 msgstr "受取予定"
 
+msgid "Members"
+msgstr "メンバー"
+
 msgid "Value"
 msgstr "金額"
 
@@ -1949,6 +3350,9 @@ msgstr "クイック購入"
 
 msgid "Auto Redeem disabled."
 msgstr "自動清算が無効になりました。"
+
+msgid "tokens"
+msgstr "トークン"
 
 msgid "Your tokens"
 msgstr "保有トークン"
@@ -1964,8 +3368,19 @@ msgstr "トリガー条件"
 msgid "Please enter a valid email address."
 msgstr "有効なメールアドレスを入力してください。"
 
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "投稿・トークン・DAO・予測をひとつのアカウントで"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
+msgid "Like"
+msgid_plural "Likes"
+msgstr[0] "いいね"
+
 msgid "Sell {outcome}"
 msgstr "{outcome} を売却"
+
+msgid "GIF"
+msgstr "GIF"
 
 msgid "Add to Position"
 msgstr "ポジションに追加"
@@ -1973,11 +3388,20 @@ msgstr "ポジションに追加"
 msgid "Unable to verify account mode"
 msgstr "アカウントモードを確認できませんでした"
 
+msgid "Failed to load video source. Format may be unsupported."
+msgstr "動画ソースを読み込めませんでした。形式がサポートされていない可能性があります。"
+
+msgid "Polymarket Trader"
+msgstr "Polymarket トレーダー"
+
 msgid "Predictions Account"
 msgstr "予測市場アカウント"
 
 msgid "Reset PIN Code"
 msgstr "PIN コードをリセット"
+
+msgid "Press Tab to select the highlighted command"
+msgstr "Tab キーでハイライト中のコマンドを選択"
 
 msgid "Hide unusual activities"
 msgstr "不審なアクティビティを非表示"
@@ -1994,8 +3418,15 @@ msgstr "すべて決済"
 msgid "This market may have been removed or the link is invalid."
 msgstr "このマーケットは削除されたか、リンクが無効です。"
 
+msgid "Followers"
+msgstr "フォロワー"
+
 msgid "Current Margin"
 msgstr "現在の証拠金"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
+msgstr "これにより {0} は追加の確認なしにこのトークンをウォレットから移動できます。使用または取り消しまで有効です。"
 
 msgid "Trading Activities"
 msgstr "取引履歴"
@@ -2006,8 +3437,14 @@ msgstr "ポジションはありません"
 msgid "Lost"
 msgstr "損失"
 
+msgid "Clear"
+msgstr "クリア"
+
 msgid "Message"
 msgstr "メッセージ"
+
+msgid "Running command"
+msgstr "コマンドを実行中"
 
 msgid "Text"
 msgstr "テキスト"
@@ -2021,8 +3458,14 @@ msgstr "続ける"
 msgid "Chain"
 msgstr "チェーン"
 
+msgid "Working…"
+msgstr "作業中…"
+
 msgid "We will find the lowest slippage for a successful swap"
 msgstr "スワップを成功させるための最適なルートを見つけます"
+
+msgid "Editing {files} files"
+msgstr "{files} 件のファイルを編集中"
 
 msgid "Sell"
 msgstr "売り"
@@ -2036,14 +3479,35 @@ msgstr "<0>CEX</0>からの直接送金には対応しておらず、最低 <1>$
 msgid "The market is marked as closed."
 msgstr "このマーケットはクローズ済みとしてマークされています。"
 
+msgid "Making {count} trade lookups"
+msgstr "取引照会を {count} 件実行中"
+
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "資産を保護するために PIN を設定してください。このコードはトランザクションの確認に使用されます。"
+
+msgid "Type filter"
+msgstr "タイプフィルター"
+
+msgid "Fri"
+msgstr "金"
 
 msgid "Unable to enable trading. Please try again."
 msgstr "取引を有効にできませんでした。もう一度お試しください。"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
+msgstr "{who} が {0} のトークンを無制限に使用することを承認"
+
 msgid "PIN is extremely strong."
 msgstr "PIN は非常に強固です。"
+
+msgid "No dispute"
+msgstr "異議なし"
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+#. placeholder {1}: formatUnits(value.toString(), 18)
+msgid "Call the contract at {0} with {1} {symbol}"
+msgstr "{1} {symbol} で {0} のコントラクトを呼び出し"
 
 msgid "Add Funds"
 msgstr "入金"
@@ -2051,8 +3515,20 @@ msgstr "入金"
 msgid "Expand chart"
 msgstr "チャートを展開"
 
+msgid "Checked {count} markets"
+msgstr "{count} 件のマーケットを確認しました"
+
 msgid "Collapse position"
 msgstr "ポジションを折りたたむ"
+
+msgid "Yesterday"
+msgstr "昨日"
+
+msgid "Opening {count} site previews"
+msgstr "サイトプレビューを {count} 件開いています"
+
+msgid "Read Skill"
+msgstr "スキルを読み取り"
 
 msgid "Post"
 msgstr "投稿"
@@ -2060,8 +3536,20 @@ msgstr "投稿"
 msgid "Increase limit price"
 msgstr "指値価格を上げる"
 
+msgid "BTC Block Reward"
+msgstr "BTC ブロック報酬"
+
+msgid "Fear and Greed Index"
+msgstr "恐怖と貪欲指数"
+
 msgid "Trading on Firefly"
 msgstr "Firefly での取引"
+
+msgid "Following"
+msgstr "フォロー中"
+
+msgid "{displayName} connected."
+msgstr "{displayName} を接続しました。"
 
 msgid "Switch between USD and token amount"
 msgstr "USDとトークン金額を切り替える"
@@ -2072,11 +3560,32 @@ msgstr "出金を準備中..."
 msgid "Fiat On-Ramp"
 msgstr "フィアット入金"
 
+msgid "Loaded {count} skills"
+msgstr "スキルを {count} 件読み込みました"
+
 msgid "Available:"
 msgstr "利用可能："
 
+msgid "Display Name should not exceed {extra} characters"
+msgstr "表示名は {extra} 文字を超えてはいけません"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "アルトコインの時価総額と出来高"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Opened {count} site previews"
+msgstr "サイトプレビューを {count} 件開きました"
+
+msgid "Loaded 1 skill"
+msgstr "スキルを 1 件読み込みました"
+
 msgid "Enter Amount"
 msgstr "金額を入力"
+
+msgid "Search..."
+msgstr "検索..."
 
 msgid "Function"
 msgstr "関数"
@@ -2087,8 +3596,14 @@ msgstr "検索に失敗しました。再試行してください。"
 msgid "Decrease limit price"
 msgstr "指値価格を下げる"
 
+msgid "Loading"
+msgstr "読み込み中"
+
 msgid "Reduce Only order is too large."
 msgstr "ポジション縮小のみの注文数量が大きすぎます。"
+
+msgid "Uniswap V3 Liquidity"
+msgstr "Uniswap V3 流動性"
 
 msgid "Transaction completed!"
 msgstr "トランザクションが完了しました！"
@@ -2098,6 +3613,9 @@ msgstr "指値"
 
 msgid "Position settings updated."
 msgstr "ポジション設定を更新しました。"
+
+msgid "GIFs"
+msgstr "GIF"
 
 msgid "Swap faster by skipping the review step"
 msgstr "確認ステップをスキップしてスワップを高速化"
@@ -2128,14 +3646,31 @@ msgstr "閉じる"
 msgid "{0} of {1} positions will be closed"
 msgstr "{1} 件中 {0} 件のポジションがクローズされます"
 
+msgid "Chats you bookmark will appear here."
+msgstr "ブックマークしたチャットがここに表示されます。"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
+msgid "# post"
+msgid_plural "# posts"
+msgstr[0] "# 件の投稿"
+
+msgid "Running {count} commands"
+msgstr "{count} 件のコマンドを実行中"
+
 msgid "Security & Privacy"
 msgstr "セキュリティとプライバシー"
 
 msgid "Checking account mode…"
 msgstr "アカウントモードを確認しています…"
 
+msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
+msgstr "DeFiUnitedに{formattedAmount} {symbol}を寄付しました"
+
 msgid "Approve"
 msgstr "承認"
+
+msgid "Share"
+msgstr "共有"
 
 #. placeholder {0}: formatPriceToCents(position.avg_price, 1)
 msgid "Avg {0}"
@@ -2146,6 +3681,13 @@ msgstr "方法を選択"
 
 msgid "Current settings"
 msgstr "現在の設定"
+
+msgid "Show results"
+msgstr "結果を表示"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "{0} 返信"
 
 msgid "Maint. Margin"
 msgstr "維持証拠金"
@@ -2159,6 +3701,9 @@ msgstr "移動"
 msgid "Failed to cancel order"
 msgstr "注文のキャンセルに失敗しました"
 
+msgid "Made {etherscanCount} Etherscan requests"
+msgstr "Etherscan リクエストを {etherscanCount} 件実行しました"
+
 msgid "Expand position"
 msgstr "ポジションを展開する"
 
@@ -2168,8 +3713,19 @@ msgstr "このウォレットアドレスは無効です"
 msgid "Show QR code"
 msgstr "QRコードを表示"
 
+msgid "BTC Mining Difficulty"
+msgstr "BTC マイニング難易度"
+
+msgid "Allowance token"
+msgstr "アローワンスのトークン"
+
 msgid "Search network"
 msgstr "ネットワークを検索"
 
 msgid "Trading Suspended"
 msgstr "取引停止中"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
+msgid "# wallet"
+msgid_plural "# wallets"
+msgstr[0] "# 件のウォレット"

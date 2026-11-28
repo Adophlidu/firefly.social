@@ -13,17 +13,37 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: \n"
 
+msgid "Period net"
+msgstr "기간 순유입"
+
 msgid "Interacted Failed"
 msgstr "상호작용 실패"
 
 msgid "Copy to clipboard"
 msgstr "클립보드에 복사"
 
+#. js-lingui:icu=%7Bvotes%2C+plural%2C+one+%7B%23+vote%7D+other+%7B%23+votes%7D%7D&pluralize_on=votes
+msgid "# vote"
+msgid_plural "# votes"
+msgstr[0] "# 표"
+
+msgid "Checking 1 market"
+msgstr "마켓 1개 확인 중"
+
 msgid "Waiting for the transaction to confirm..."
 msgstr "트랜잭션 확인을 기다리는 중..."
 
 msgid "Close all positions"
 msgstr "모든 포지션 종료"
+
+msgid "Volume"
+msgstr "거래량"
+
+msgid "Updated todos"
+msgstr "할 일을 업데이트함"
+
+msgid "Older"
+msgstr "이전"
 
 msgid "To"
 msgstr "받는 주소"
@@ -37,6 +57,15 @@ msgstr "서비스 수수료"
 msgid "Market order prices cannot be modified."
 msgstr "시장가 주문 가격은 수정할 수 없습니다."
 
+msgid "In progress"
+msgstr "진행 중"
+
+msgid "Explored {count} sources"
+msgstr "소스 {count}개를 탐색함"
+
+msgid "BTC Funding Rate"
+msgstr "BTC 펀딩 비율"
+
 msgid "Failed to connect wallet."
 msgstr "지갑 연결에 실패했습니다."
 
@@ -49,30 +78,68 @@ msgstr "주문 보기"
 msgid "Trading crypto and stock assets"
 msgstr "암호화폐와 주식 자산 거래"
 
+msgid "AHR999 Indicator"
+msgstr "AHR999 지표"
+
+msgid "Get the app"
+msgstr "앱 받기"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BFollower%7D+other+%7BFollowers%7D%7D&pluralize_on=followerCount
+msgid "Follower"
+msgid_plural "Followers"
+msgstr[0] "팔로워"
+
 msgid "Review typed data request"
 msgstr "타입 데이터 요청 검토"
+
+msgid "News Headlines"
+msgstr "뉴스 헤드라인"
 
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid는 Arbitrum 가스 비용을 충당하기 위해 {EXECUTION_FEE} USDC의 고정 출금 수수료를 부과합니다."
 
+msgid "{displayName} authorization failed."
+msgstr "{displayName} 인증에 실패했습니다."
+
+msgid "Hong Kong Spot ETH ETF Flows"
+msgstr "홍콩 현물 ETH ETF 자금 흐름"
+
 msgid "Programs"
 msgstr "프로그램"
 
+msgid "Making 1 Etherscan request"
+msgstr "Etherscan 요청 1회 진행 중"
+
+msgid "Thu"
+msgstr "목"
+
 msgid "Open Orders"
 msgstr "미체결 주문"
+
+msgid "New conversation"
+msgstr "새 대화"
 
 #. placeholder {0}: pusdTokenFallback.symbol
 msgid "Available: {availableText} {0}"
 msgstr "사용 가능: {availableText} {0}"
 
+msgid "Made {count} wallet lookups"
+msgstr "지갑 조회 {count}회를 완료함"
+
 msgid "Show assets < 1 USD"
 msgstr "1 USD 미만 자산 표시"
+
+msgid "Allow the sandbox to reach <0>{sandboxHost}</0>?"
+msgstr "샌드박스가 <0>{sandboxHost}</0>에 접속하도록 허용할까요?"
 
 msgid "Updating your balance..."
 msgstr "잔액 업데이트 중..."
 
 msgid "Minimum order value is {minimumOrderValue} USDC."
 msgstr "최소 주문 금액은 {minimumOrderValue} USDC입니다."
+
+msgid "Thinking…"
+msgstr "생각 중…"
 
 msgid "Type"
 msgstr "유형"
@@ -86,8 +153,21 @@ msgstr "기록"
 msgid "Funding"
 msgstr "펀딩비"
 
+msgid "Wed"
+msgstr "수"
+
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} members"
+msgstr "멤버 {0}명"
+
 msgid "Load failed"
 msgstr "불러오기 실패"
+
+msgid "30-day average"
+msgstr "30일 평균"
+
+msgid "Failed to load this wallet"
+msgstr "이 지갑을 불러오지 못했습니다"
 
 msgid "Failed to disable authentication"
 msgstr "인증 비활성화 실패"
@@ -107,11 +187,23 @@ msgstr "계정 활동"
 msgid "Positions"
 msgstr "포지션"
 
+msgid "Expand"
+msgstr "펼치기"
+
+msgid "Fear"
+msgstr "공포"
+
+msgid "Stale"
+msgstr "오래됨"
+
 msgid "Alphabetically"
 msgstr "알파벳순"
 
 msgid "Automatically claim your winnings and close resolved markets. Once enabled, resolved positions will be settled into your balance without manual actions."
 msgstr "당첨 상금을 자동으로 수령하고 정산된 마켓을 정리합니다. 활성화하면 정산된 포지션이 수동 작업 없이 잔액에 자동 정산됩니다."
+
+msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
+msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입니다. 무엇을 승인하는지 알 수 없으며, 트랜잭션이거나 허용량일 수 있습니다. 출처를 정확히 아는 경우에만 서명하세요."
 
 msgid "in your Firefly wallet"
 msgstr "Firefly 지갑에서"
@@ -119,17 +211,29 @@ msgstr "Firefly 지갑에서"
 msgid "This action will be submitted to Hyperliquid. Please confirm to continue."
 msgstr "이 작업은 Hyperliquid에 제출됩니다. 계속하려면 확인해 주세요."
 
+msgid "Save Skill"
+msgstr "스킬 저장"
+
 msgid "Skip reviews"
 msgstr "검토 건너뛰기"
 
 msgid "Est. Liq. Price(USDC)"
 msgstr "예상 청산가(USDC)"
 
+msgid "Previous 7 Days"
+msgstr "지난 7일"
+
+msgid "Being lazy"
+msgstr "성의 없음"
+
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "복구 구문은 비밀번호와 같으니 절대 공유하지 마세요."
 
 msgid "Available to Trade"
 msgstr "거래 가능"
+
+msgid "Open"
+msgstr "열기"
 
 msgid "Enter a valid limit price."
 msgstr "유효한 지정가를 입력하세요."
@@ -138,11 +242,26 @@ msgstr "유효한 지정가를 입력하세요."
 msgid "Firefly never holds your funds. Your account on Hyperliquid: <0>{0}<1/></0>"
 msgstr "Firefly는 자금을 보관하지 않습니다. Hyperliquid의 내 계정: <0>{0}<1/></0>"
 
+msgid "No bookmarks yet"
+msgstr "아직 북마크가 없어요"
+
 msgid "EVM & Solana"
 msgstr "EVM 및 Solana"
 
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "최소 {MINIMUM_WITHDRAWAL} USDC"
+
+msgid "Previous month"
+msgstr "이전 달"
+
+msgid "FDV"
+msgstr "FDV"
+
+msgid "Crypto Quotes"
+msgstr "암호화폐 시세"
+
+msgid "Ended"
+msgstr "종료됨"
 
 msgid "Enter a valid order price."
 msgstr "유효한 주문 가격을 입력하세요."
@@ -156,27 +275,62 @@ msgstr "동부시간 {dayEtDateText}에 만료"
 msgid "Failed to create predict wallet. {message}"
 msgstr "예측 지갑 생성에 실패했습니다. {message}"
 
+msgid "More"
+msgstr "더 보기"
+
 msgid "Sell / Short"
 msgstr "매도 / 숏"
 
+msgid "Made {count} on-chain lookups"
+msgstr "온체인 조회 {count}회를 완료함"
+
+msgid "View votes"
+msgstr "투표 보기"
+
 msgid "Free"
 msgstr "무료"
+
+msgid "Opinion"
+msgstr "의견"
 
 #. placeholder {0}: transaction.tx_status
 msgid "{0, select, success {Success} fail {Failed} other {Failed}}"
 msgstr "{0, select, success {성공} fail {실패} other {실패}}"
 
+msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
+msgstr "사용자 이름은 소문자, 숫자, 하이픈(-)만 포함할 수 있으며 하이픈(-)으로 시작할 수 없습니다"
+
 msgid "Missed this round, but the next prediction is waiting for you!"
 msgstr "이번 라운드를 놓쳤지만, 다음 예측이 기다리고 있어요!"
+
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+msgid "Querying 1 social network"
+msgstr "소셜 네트워크 1개 조회 중"
 
 msgid "Upgrade Now"
 msgstr "지금 업그레이드"
 
+msgid "{head} among {total} identities"
+msgstr "{head} 외 신원 {total}개"
+
 msgid "Firefly wallets"
 msgstr "Firefly 지갑"
 
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BMember%7D+other+%7BMembers%7D%7D&pluralize_on=followerCount
+msgid "Member"
+msgid_plural "Members"
+msgstr[0] "멤버"
+
+msgid "Scroll tabs right"
+msgstr "탭 오른쪽으로 스크롤"
+
 msgid "Activities"
 msgstr "활동"
+
+msgid "{displayName} authorization completed."
+msgstr "{displayName} 인증이 완료되었습니다."
 
 msgid "SL Price"
 msgstr "손절 가격"
@@ -184,8 +338,23 @@ msgstr "손절 가격"
 msgid "Stop Limit"
 msgstr "스탑 리밋"
 
+msgid "Ran {count} commands"
+msgstr "명령 {count}개를 실행함"
+
+msgid "Search Casts"
+msgstr "Cast 검색"
+
+msgid "Stream unavailable."
+msgstr "스트림을 재생할 수 없습니다."
+
+msgid "native token"
+msgstr "네이티브 토큰"
+
 msgid "Quote Updated — Review Again"
 msgstr "견적 업데이트됨 — 다시 확인"
+
+msgid "Extreme fear"
+msgstr "극단적 공포"
 
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
@@ -194,14 +363,25 @@ msgstr "내 {0} 주소"
 msgid "Avg"
 msgstr "평균"
 
+msgid "Allowance spender"
+msgstr "허용량 지출자"
+
 msgid "Claim winnings"
 msgstr "상금 수령"
 
 msgid "Transaction nonce error. Please try again."
 msgstr "트랜잭션 Nonce 오류입니다. 다시 시도해 주세요."
 
+msgid "User Name must start with a letter/number, only _ allowed in between"
+msgstr "사용자 이름은 문자 또는 숫자로 시작해야 하며 중간에는 밑줄(_)만 사용할 수 있습니다"
+
 msgid "Trading perpetuals on Hyperliquid"
 msgstr "Hyperliquid에서 무기한 계약 거래"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
+msgid "# cast"
+msgid_plural "# casts"
+msgstr[0] "Cast #개"
 
 msgid "Multichain"
 msgstr "멀티체인"
@@ -211,17 +391,38 @@ msgstr "멀티체인"
 msgid "{0} {1} in your Firefly wallet"
 msgstr "Firefly 지갑에 {0} {1} 있음"
 
+msgid "BTC New Addresses"
+msgstr "BTC 신규 주소"
+
 msgid "Failed to deposit."
 msgstr "입금하지 못했습니다."
 
+msgid "Commands"
+msgstr "명령어"
+
+msgid "Stablecoin Market Cap"
+msgstr "스테이블코인 시가총액"
+
+msgid "Bottom zone"
+msgstr "바닥 구간"
+
+msgid "Get Tweet"
+msgstr "트윗 가져오기"
+
 msgid "Pay"
 msgstr "결제"
+
+msgid "Next date"
+msgstr "다음 날짜"
 
 msgid "Turn On"
 msgstr "켜기"
 
 msgid "MAX"
 msgstr "최대"
+
+msgid "{formatted} raw units"
+msgstr "{formatted} (최소 단위)"
 
 msgid "Solana"
 msgstr "Solana"
@@ -232,6 +433,9 @@ msgstr "지갑을 찾을 수 없습니다"
 msgid "Failed to claim winnings"
 msgstr "상금 수령 실패"
 
+msgid "{displayName} authorization declined."
+msgstr "{displayName} 인증이 거부되었습니다."
+
 msgid "Enter a valid TP/SL price."
 msgstr "유효한 TP/SL 가격을 입력하세요."
 
@@ -241,6 +445,12 @@ msgstr "마진 추가"
 msgid "Claim requested"
 msgstr "수령 요청됨"
 
+msgid "Jump to question"
+msgstr "질문으로 이동"
+
+msgid "Sticker"
+msgstr "스티커"
+
 msgid "This action will be submitted to Hyperliquid."
 msgstr "이 작업은 Hyperliquid에 제출됩니다."
 
@@ -249,6 +459,18 @@ msgstr "검토"
 
 msgid "Token Contract"
 msgstr "토큰 컨트랙트"
+
+msgid "Sign in"
+msgstr "로그인"
+
+msgid "Tell us more"
+msgstr "자세히 알려주세요"
+
+msgid "Market Cap"
+msgstr "시가총액"
+
+msgid "Search Users"
+msgstr "사용자 검색"
 
 msgid "Confirm to reset PIN code? For your security, this action requires sending a verification code to your recovery email to confirm your identity."
 msgstr "PIN 코드를 재설정하시겠습니까? 보안을 위해 신원 확인을 위한 인증 코드가 복구 이메일로 전송됩니다."
@@ -277,6 +499,9 @@ msgstr "이해했습니다"
 msgid "Deposit submitted. Funds will appear on Hyperliquid shortly."
 msgstr "입금이 제출되었습니다. 곧 Hyperliquid에 자금이 표시됩니다."
 
+msgid "Made with AI"
+msgstr "AI로 제작됨"
+
 msgid "Stocks"
 msgstr "주식"
 
@@ -286,20 +511,58 @@ msgstr "개인 키"
 msgid "Choose Account"
 msgstr "계정 선택"
 
+msgid "Approve first"
+msgstr "먼저 승인"
+
 msgid "Retry"
 msgstr "다시 시도"
+
+msgid "Get Post"
+msgstr "게시물 가져오기"
 
 msgid "Show less"
 msgstr "간략히 보기"
 
+msgid "Remove quote"
+msgstr "인용 삭제"
+
+msgid "raw units"
+msgstr "최소 단위"
+
+msgid "RootData Hot People"
+msgstr "RootData 인기 인물"
+
+msgid "DefiLlama Request"
+msgstr "DefiLlama 요청"
+
+msgid "Mini App"
+msgstr "미니 앱"
+
 msgid "Tokens"
 msgstr "토큰"
+
+msgid "The connection closed before the agent finished."
+msgstr "에이전트가 완료되기 전에 연결이 끊어졌습니다."
+
+#. placeholder {0}: formatUnits(value.toString(), 18)
+#. placeholder {1}: shortAddress(transaction.to ?? '')
+msgid "Send {0} {symbol} to {1}"
+msgstr "{1}에게 {0} {symbol} 보내기"
 
 msgid "Skip"
 msgstr "건너뛰기"
 
+msgid "Wait zone"
+msgstr "관망 구간"
+
 msgid "Copied"
 msgstr "복사됨"
+
+msgid "Scroll right"
+msgstr "오른쪽으로 스크롤"
+
+msgid "Sign this structured data with your Firefly wallet?"
+msgstr "Firefly 지갑으로 이 구조화된 데이터에 서명할까요?"
 
 msgid "Action failed."
 msgstr "작업이 실패했습니다."
@@ -310,6 +573,9 @@ msgstr "주문마다 {feeRate}의 서비스 수수료와 Hyperliquid 자체 거�
 msgid "Close order form"
 msgstr "주문 양식 닫기"
 
+msgid "Checking risk"
+msgstr "위험 확인 중"
+
 msgid "Total"
 msgstr "합계"
 
@@ -317,8 +583,24 @@ msgstr "합계"
 msgid "via {0}"
 msgstr "{0} 통해"
 
+#. placeholder {0}: classified.chainName
+msgid "Send this transaction from your Firefly wallet on {0}?"
+msgstr "{0}의 Firefly 지갑에서 이 트랜잭션을 보낼까요?"
+
+msgid "Failed"
+msgstr "실패"
+
 msgid "To Address"
 msgstr "받는 주소"
+
+msgid "These posts are protected"
+msgstr "이 게시물은 보호되어 있습니다"
+
+msgid "The author is muted by you."
+msgstr "이 작성자를 숨겼습니다."
+
+msgid "Bookmarks"
+msgstr "북마크"
 
 msgid "A 6-digit verification code has been sent to your email. Please enter the code to complete verification."
 msgstr "6자리 인증 코드가 이메일로 전송되었습니다. 코드를 입력하여 인증을 완료해 주세요."
@@ -326,8 +608,17 @@ msgstr "6자리 인증 코드가 이메일로 전송되었습니다. 코드를 �
 msgid "Failed to load the deposit address"
 msgstr "입금 주소를 불러오지 못했습니다"
 
+msgid "Binance BTC Long/Short Ratio (4h)"
+msgstr "Binance BTC 롱/숏 비율 (4시간)"
+
+msgid "Search Identity"
+msgstr "신원 검색"
+
 msgid "Approved"
 msgstr "승인됨"
+
+msgid "Only people who follow you"
+msgstr "나를 팔로우하는 사람만"
 
 msgid "Margin Mode"
 msgstr "마진 모드"
@@ -341,6 +632,9 @@ msgstr "입력한 새 이메일 주소가 현재 이메일과 동일합니다. �
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
 msgstr "모든 포지션이 시장가로 청산됩니다. 독립적인 미체결 주문은 영향을 받지 않습니다. 관련 TP/SL 주문은 Hyperliquid에서 자동으로 처리됩니다. 옵션은 영향을 받지 않습니다."
 
+msgid "{platform} post"
+msgstr "{platform} 게시물"
+
 msgid "The minimum margin amount is 0.01 USDC."
 msgstr "최소 증거금 금액은 0.01 USDC입니다."
 
@@ -350,17 +644,33 @@ msgstr "수익 정산"
 msgid "Confirm"
 msgstr "확인"
 
+msgid "Search Tweets"
+msgstr "트윗 검색"
+
 msgid "Domain chain ID"
 msgstr "도메인 체인 ID"
 
 msgid "Assets to Release"
 msgstr "해제할 자산"
 
+msgid "Loading token details"
+msgstr "토큰 정보 불러오는 중"
+
 msgid "Predict on Polymarket"
 msgstr "Polymarket에서 예측"
 
+msgid "Outcome proposed: {outcomeLabel}"
+msgstr "제안된 결과: {outcomeLabel}"
+
 msgid "Keep Your Recovery Phrase Safe"
 msgstr "복구 구문을 안전하게 보관하세요"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend {formatted} of the token at {0}"
+msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도록 승인"
+
+msgid "Forget"
+msgstr "잊기"
 
 msgid "Buy / Long"
 msgstr "매수 / 롱"
@@ -371,6 +681,9 @@ msgstr "구매됨"
 msgid "ENS lookup failed. Please try again."
 msgstr "ENS 조회에 실패했습니다. 다시 시도해 주세요."
 
+msgid "List Skills"
+msgstr "스킬 목록"
+
 msgid "From Address"
 msgstr "보내는 주소"
 
@@ -380,8 +693,17 @@ msgstr "포지션 종료됨"
 msgid "No Route Found"
 msgstr "경로를 찾을 수 없음"
 
+msgid "Type something here..."
+msgstr "여기에 입력하세요..."
+
+msgid "Made 1 Etherscan request"
+msgstr "Etherscan 요청 1회를 완료함"
+
 msgid "Symbol"
 msgstr "심볼"
+
+msgid "Chats"
+msgstr "채팅"
 
 msgid "Failed to enable authentication"
 msgstr "인증 활성화 실패"
@@ -404,6 +726,25 @@ msgstr "주문 중..."
 msgid "Orders are matched on Hyperliquid"
 msgstr "주문은 Hyperliquid에서 체결됩니다"
 
+msgid "Remember"
+msgstr "기억"
+
+msgid "Making {count} on-chain lookups"
+msgstr "온체인 조회 {count}회 진행 중"
+
+msgid "OKX Market"
+msgstr "OKX 시세"
+
+msgid "Made 1 wallet lookup"
+msgstr "지갑 조회 1회를 완료함"
+
+#. placeholder {0}: nFormatter(stats.reposts)
+msgid "{0} reposts"
+msgstr "리포스트 {0}"
+
+msgid "Retry Stream"
+msgstr "스트림 재시도"
+
 msgid "Set Recovery Email"
 msgstr "복구 이메일 설정"
 
@@ -415,6 +756,12 @@ msgstr "더 많은 지갑"
 
 msgid "Enable Auto Redeem"
 msgstr "자동 상환 활성화"
+
+msgid "Made {count} trade lookups"
+msgstr "거래 조회 {count}회를 완료함"
+
+msgid "Unrecoverable player error."
+msgstr "복구할 수 없는 플레이어 오류입니다."
 
 msgid "Market not found"
 msgstr "마켓을 찾을 수 없음"
@@ -428,11 +775,31 @@ msgstr "입금액이 계정에 적립되었습니다."
 msgid "Won"
 msgstr "수익"
 
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend {formatted} {0}"
+msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
+
 msgid "Fiat deposit via bank, Apple Pay or card"
 msgstr "은행, Apple Pay 또는 카드로 입금"
 
+msgid "Scroll tabs left"
+msgstr "탭 왼쪽으로 스크롤"
+
+#. placeholder {0}: classified.chainName
+msgid "Approve the token allowance and send this transaction from your Firefly wallet on {0}?"
+msgstr "{0}의 Firefly 지갑에서 토큰 허용량을 승인하고 이 트랜잭션을 보낼까요?"
+
+msgid "US Spot BTC ETF Flows"
+msgstr "미국 현물 BTC ETF 자금 흐름"
+
 msgid "Failed to load image."
 msgstr "이미지를 불러오지 못했습니다."
+
+msgid "Only approved followers can see these posts. To request access, click Follow."
+msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다. 접근을 요청하려면 팔로우를 클릭하세요."
+
+msgid "ETFs"
+msgstr "ETF"
 
 msgid "Failed to update position settings."
 msgstr "포지션 설정을 업데이트하지 못했습니다."
@@ -469,8 +836,14 @@ msgstr "자금이 Firefly 지갑에 도착하기를 기다리는 중..."
 msgid "Price"
 msgstr "가격"
 
+msgid "Grep"
+msgstr "Grep"
+
 msgid "Take profit"
 msgstr "테이크 프로핏"
+
+msgid "Get Profile"
+msgstr "프로필 가져오기"
 
 msgid "Withdrawing and sending..."
 msgstr "출금 후 전송 중..."
@@ -484,11 +857,26 @@ msgstr "검토 건너뛰기 활성화"
 msgid "Manage your risk on individual positions by restricting the amount of margin allocated to each. If the margin ratio of an isolated position reaches 100%, the position will be liquidated. Margin can be added or removed to individual positions in this mode."
 msgstr "각 포지션에 할당되는 마진의 양을 제한하여 개별 포지션의 리스크를 관리합니다. 격리 포지션의 마진 비율이 100%에 도달하면 해당 포지션은 청산됩니다. 이 모드에서는 개별 포지션에 마진을 추가하거나 제거할 수 있습니다."
 
+msgid "Failed to load GIFs"
+msgstr "GIF를 불러오지 못했습니다"
+
+msgid "Host"
+msgstr "호스트"
+
+msgid "ETH Staking Ratio"
+msgstr "ETH 스테이킹 비율"
+
 msgid "This feature is currently unavailable in your region."
 msgstr "이 기능은 현재 해당 지역에서 사용할 수 없습니다."
 
+msgid "Open in new tab"
+msgstr "새 탭에서 열기"
+
 msgid "Connection taking longer than expected"
 msgstr "연결이 예상보다 오래 걸리고 있습니다"
+
+msgid "Extreme greed"
+msgstr "극단적 탐욕"
 
 msgid "Order failed."
 msgstr "주문이 실패했습니다."
@@ -496,11 +884,26 @@ msgstr "주문이 실패했습니다."
 msgid "Predict Wallet Pay"
 msgstr "예측 지갑 결제"
 
+msgid "Recents"
+msgstr "최근 사용"
+
+msgid "Used {count} tools"
+msgstr "도구 {count}개를 사용함"
+
 msgid "Order expires at the next 12:00 AM ET ({dayEtDateText} ET)."
 msgstr "다음 동부시간 오전 12시에 만료됩니다({dayEtDateText})."
 
+msgid "Derivatives"
+msgstr "파생상품"
+
+msgid "User Name is not available"
+msgstr "사용자 이름을 사용할 수 없습니다"
+
 msgid "with"
 msgstr "사용"
+
+msgid "Ask anything"
+msgstr "무엇이든 물어보세요"
 
 msgid "Submitting your withdrawal..."
 msgstr "출금 요청 제출 중..."
@@ -509,8 +912,20 @@ msgstr "출금 요청 제출 중..."
 msgid "{receiveTokenText} {0}"
 msgstr "{receiveTokenText} {0}"
 
+msgid "JSON"
+msgstr "JSON"
+
 msgid "shares"
 msgstr "주"
+
+msgid "Upload failed"
+msgstr "업로드 실패"
+
+msgid "Archive"
+msgstr "보관"
+
+msgid "Get Cast"
+msgstr "Cast 가져오기"
 
 msgid "Position Size"
 msgstr "포지션 수량"
@@ -521,6 +936,15 @@ msgstr "주식 수"
 msgid "Market metadata is unavailable."
 msgstr "시장 메타데이터를 사용할 수 없습니다."
 
+msgid "Queried 1 social network"
+msgstr "소셜 네트워크 1개를 조회함"
+
+msgid "Win rate"
+msgstr "승률"
+
+msgid "Save File"
+msgstr "파일 저장"
+
 msgid "Your prediction account will be ready shortly."
 msgstr "예측 계정이 곧 준비됩니다."
 
@@ -530,26 +954,60 @@ msgstr "금액이 사용 가능한 증거금을 초과합니다."
 msgid "Change Recovery Email"
 msgstr "복구 이메일 변경"
 
+msgid "FINAL"
+msgstr "FINAL"
+
 msgid "Approving…"
 msgstr "승인 중…"
 
 msgid "Select Account"
 msgstr "계정 선택"
 
+msgid "7D"
+msgstr "7일"
+
+msgid "Wallet Transactions"
+msgstr "지갑 거래"
+
+msgid "Unsupported message"
+msgstr "지원되지 않는 메시지"
+
 msgid "Transaction Hash"
 msgstr "트랜잭션 해시"
+
+msgid "Suggested answers"
+msgstr "추천 답변"
 
 msgid "Not enough gas to pay the network fee."
 msgstr "네트워크 수수료를 지불할 가스가 부족합니다."
 
+msgid "Continue with Apple"
+msgstr "Apple로 계속하기"
+
+msgid "Connect to {sourceName}"
+msgstr "{sourceName}에 연결"
+
 msgid "Are you sure you want to cancel this order?<0/>Once cancelled, it cannot be restored."
 msgstr "이 주문을 취소하시겠습니까?<0/>취소하면 복구할 수 없습니다."
+
+#. placeholder {0}: formatMarketDelta(change.delta * 100, locale)
+msgid "{0} pp"
+msgstr "{0}%p"
+
+msgid "{completed} of {total} done"
+msgstr "{completed}/{total} 완료"
 
 msgid "Avg. Price"
 msgstr "평균 체결가"
 
+msgid "Show details"
+msgstr "세부 정보 표시"
+
 msgid "Failed to disable Auto Redeem"
 msgstr "자동 상환 비활성화 실패"
+
+msgid "Tomorrow"
+msgstr "내일"
 
 msgid "Margin Required"
 msgstr "필요 마진"
@@ -557,17 +1015,47 @@ msgstr "필요 마진"
 msgid "TP/SL"
 msgstr "익절/손절"
 
+msgid "Allow Domain"
+msgstr "도메인 허용"
+
+msgid "Top traders (positions)"
+msgstr "상위 트레이더 (포지션)"
+
 msgid "The position or order is no longer available. Refresh the web page and try again."
 msgstr "포지션 또는 주문을 더 이상 사용할 수 없습니다. 웹페이지를 새로고침한 후 다시 시도하세요."
+
+msgid "Preview Site"
+msgstr "사이트 미리보기"
 
 msgid "You won"
 msgstr "수익"
 
+msgid "Disputed"
+msgstr "분쟁 중"
+
+msgid "Empty list"
+msgstr "목록이 비어 있음"
+
+msgid "Failed to load this market"
+msgstr "이 마켓을 불러오지 못했습니다"
+
 msgid "Action"
 msgstr "작업"
 
+msgid "Editing 1 file"
+msgstr "파일 1개 편집 중"
+
 msgid "Fund via Firefly Wallet"
 msgstr "Firefly 지갑으로 입금"
+
+msgid "or"
+msgstr "또는"
+
+msgid "Making {etherscanCount} Etherscan requests"
+msgstr "Etherscan 요청 {etherscanCount}회 진행 중"
+
+msgid "Polymarket Traders"
+msgstr "Polymarket 트레이더 목록"
 
 msgid "No open positions"
 msgstr "보유 중인 포지션이 없습니다"
@@ -587,8 +1075,17 @@ msgstr "모든 주문 취소"
 msgid "Switching to Unified Account…"
 msgstr "통합 계정으로 전환 중…"
 
+msgid "DeFiUnited Supporter"
+msgstr "DeFiUnited 서포터"
+
+msgid "PDF"
+msgstr "PDF"
+
 msgid "Recent"
 msgstr "최근"
+
+msgid "Making 1 wallet lookup"
+msgstr "지갑 조회 1회 진행 중"
 
 msgid "Cross"
 msgstr "교차"
@@ -605,17 +1102,41 @@ msgstr "최대"
 msgid "Transaction Detail"
 msgstr "트랜잭션 상세"
 
+msgid "Querying {networks} social networks"
+msgstr "소셜 네트워크 {networks}개 조회 중"
+
 msgid "Wallet or market is unavailable."
 msgstr "지갑 또는 시장을 사용할 수 없습니다."
 
+msgid "Bio should not exceed {extra} characters"
+msgstr "소개는 {extra}자를 초과할 수 없습니다"
+
+msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
+msgstr "\"{primaryType}\"은 일반 메시지가 아니라 지출 승인입니다. 서명하면 보유자가 추가 확인 없이 토큰을 이동할 수 있습니다. 어떤 토큰인지, 누가 사용할지, 얼마인지 확인하세요."
+
 msgid "Slippage"
 msgstr "슬리피지"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "ETH Staked"
+msgstr "ETH 스테이킹 수량"
+
+msgid "Failed to load this token"
+msgstr "이 토큰을 불러오지 못했습니다"
 
 msgid "Select Recipient"
 msgstr "수신자 선택"
 
 msgid "Token categories"
 msgstr "토큰 카테고리"
+
+msgid "Processing…"
+msgstr "처리 중…"
+
+msgid "Final Outcome"
+msgstr "최종 결과"
 
 msgid "Connect Wallet"
 msgstr "지갑 연결"
@@ -638,11 +1159,26 @@ msgstr "더 이상 기록이 없습니다"
 msgid "Recovery Email"
 msgstr "복구 이메일"
 
+msgid "Making {count} wallet lookups"
+msgstr "지갑 조회 {count}회 진행 중"
+
+msgid "Port {port}"
+msgstr "포트 {port}"
+
 msgid "Account Creating"
 msgstr "계정 생성 중"
 
 msgid "Market Close"
 msgstr "시장가 청산"
+
+msgid "Send Transaction"
+msgstr "트랜잭션 전송"
+
+msgid "Closed"
+msgstr "종료됨"
+
+msgid "Sun"
+msgstr "일"
 
 msgid "Transaction failed: minimum return amount not reached. Try increasing slippage."
 msgstr "트랜잭션 실패: 최소 수령 금액에 미달했습니다. 슬리피지를 높여 보세요."
@@ -650,8 +1186,14 @@ msgstr "트랜잭션 실패: 최소 수령 금액에 미달했습니다. 슬리�
 msgid "Transaction was rejected."
 msgstr "트랜잭션이 거부되었습니다."
 
+msgid "Feed"
+msgstr "피드"
+
 msgid "Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC required"
 msgstr "최소 {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC 필요"
+
+msgid "Log in or sign up for Firefly"
+msgstr "Firefly에 로그인 또는 가입하기"
 
 msgid "Est. Closed PnL"
 msgstr "예상 실현 손익"
@@ -668,11 +1210,29 @@ msgstr "이 지역에서는 무기한 선물을 이용할 수 없습니다."
 msgid "Place Order"
 msgstr "주문하기"
 
+msgid "Net assets"
+msgstr "순자산"
+
 msgid "available"
 msgstr "사용 가능"
 
+msgid "No Telegram chats yet"
+msgstr "아직 Telegram 채팅이 없어요"
+
 msgid "Waiting for funds…"
 msgstr "입금 대기 중…"
+
+msgid "User Name should not be blank"
+msgstr "사용자 이름은 비워 둘 수 없습니다"
+
+msgid "View sources"
+msgstr "출처 보기"
+
+msgid "Bash"
+msgstr "Bash"
+
+msgid "Traded"
+msgstr "거래 횟수"
 
 msgid "The withdrawn funds have not arrived in your wallet yet."
 msgstr "인출한 자금이 아직 지갑에 도착하지 않았습니다."
@@ -689,6 +1249,9 @@ msgstr "브릿지 실패"
 msgid "Enter new PIN"
 msgstr "새 PIN 입력"
 
+msgid "Live site"
+msgstr "라이브 사이트"
+
 msgid "Perpetuals history"
 msgstr "무기한 계약 내역"
 
@@ -697,6 +1260,9 @@ msgstr "결제 지갑"
 
 msgid "Firefly charges a {feeRate} service fee on each Perpetuals order. Approve it once to start trading."
 msgstr "Firefly는 무기한 계약 주문마다 {feeRate}의 서비스 수수료를 부과합니다. 한 번만 승인하면 거래를 시작할 수 있습니다."
+
+msgid "Don't like the style"
+msgstr "스타일이 마음에 들지 않음"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "{coin} 포지션에 사용되는 레버리지를 조정합니다. 최대 레버리지는 {max}x입니다."
@@ -707,8 +1273,18 @@ msgstr "유동성 경로를 찾을 수 없습니다"
 msgid "Margin can only be added to isolated positions."
 msgstr "격리 포지션에만 증거금을 추가할 수 있습니다."
 
+msgid "User Name should not exceed {extra} characters"
+msgstr "사용자 이름은 {extra}자를 초과할 수 없습니다"
+
 msgid "Open orders"
 msgstr "미체결 주문"
+
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend UNLIMITED {0}"
+msgstr "{who}이(가) {0}을(를) 무제한으로 사용하도록 승인"
+
+msgid "Ports {list} · {path}"
+msgstr "포트 {list} · {path}"
 
 msgid "Copy address"
 msgstr "주소 복사"
@@ -716,8 +1292,22 @@ msgstr "주소 복사"
 msgid "Remove from Position"
 msgstr "포지션에서 제거"
 
+msgid "Loading {count} skills"
+msgstr "스킬 {count}개 불러오는 중"
+
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>해제 예정</1>"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
+msgid "# identity"
+msgid_plural "# identities"
+msgstr[0] "신원 #개"
+
+msgid "Failed to load history"
+msgstr "기록을 불러오지 못했습니다"
+
+msgid "Today"
+msgstr "오늘"
 
 msgid "None"
 msgstr "없음"
@@ -728,8 +1318,14 @@ msgstr "자금이 예측 지갑에 입금되었습니다."
 msgid "Filter out transactions less than $0.1"
 msgstr "$0.1 미만 거래 필터링"
 
+msgid "Index"
+msgstr "인덱스"
+
 msgid "From"
 msgstr "보내는 곳"
+
+msgid "Rejected"
+msgstr "거부됨"
 
 msgid "Order placed"
 msgstr "주문 완료"
@@ -737,11 +1333,26 @@ msgstr "주문 완료"
 msgid "Failed to place buy order. "
 msgstr "매수 주문 실패. "
 
+msgid "Sign Transaction"
+msgstr "트랜잭션 서명"
+
 msgid "Domain"
 msgstr "도메인"
 
 msgid "PIN is acceptable, but consider adding more unique digits."
 msgstr "PIN은 사용 가능하지만, 더 다양한 숫자를 추가하는 것이 좋습니다."
+
+msgid "Using {count} tools"
+msgstr "도구 {count}개 사용 중"
+
+msgid "Making 1 on-chain lookup"
+msgstr "온체인 조회 1회 진행 중"
+
+msgid "Edit"
+msgstr "편집"
+
+msgid "Connect OKX"
+msgstr "OKX 연결"
 
 msgid "Installed"
 msgstr "설치됨"
@@ -758,8 +1369,14 @@ msgstr "결과"
 msgid "Enter a take-profit or stop-loss price."
 msgstr "익절 또는 손절 가격을 입력하세요."
 
+msgid "Net worth"
+msgstr "순자산"
+
 msgid "Send Amount"
 msgstr "보낼 금액"
+
+msgid "Send Solana Transaction"
+msgstr "Solana 트랜잭션 전송"
 
 msgid "Failed to upgrade"
 msgstr "업그레이드 실패"
@@ -777,14 +1394,32 @@ msgstr "예측 계정에 자금을 추가할 수 없습니다."
 msgid "Available: {0} {symbol}"
 msgstr "사용 가능: {0} {symbol}"
 
+msgid "Article"
+msgstr "아티클"
+
+msgid "Active"
+msgstr "활성"
+
 msgid "Back to Bets"
 msgstr "베팅으로 돌아가기"
+
+msgid "Needs your approval"
+msgstr "승인이 필요합니다"
+
+msgid "Thought"
+msgstr "생각"
 
 msgid "Please login to view security settings."
 msgstr "보안 설정을 보려면 로그인해 주세요."
 
+msgid "The token's decimals are unknown, so the amount is shown in raw units (the smallest unit the contract counts). Do not read it as a whole-token amount."
+msgstr "이 토큰의 소수 자릿수를 알 수 없어 금액을 최소 단위(컨트랙트가 세는 가장 작은 단위)로 표시합니다. 토큰 단위 금액으로 읽지 마세요."
+
 msgid "Post with image"
 msgstr "이미지와 함께 게시"
+
+msgid "Total Crypto Market Cap"
+msgstr "암호화폐 총 시가총액"
 
 msgid "Close Short"
 msgstr "숏 종료"
@@ -795,6 +1430,9 @@ msgstr "에서"
 msgid "Domain name"
 msgstr "도메인 이름"
 
+msgid "Preview sticker"
+msgstr "스티커 미리보기"
+
 msgid "Receive at least"
 msgstr "최소 수령"
 
@@ -804,14 +1442,35 @@ msgstr "이 마켓을 열 수 없습니다."
 msgid "Unified Account required"
 msgstr "통합 계정 필요"
 
+msgid "Show more"
+msgstr "더 보기"
+
+msgid "Funding (1h)"
+msgstr "펀딩 비율 (1h)"
+
+msgid "Sign Typed Data"
+msgstr "타입 데이터 서명"
+
 msgid "Approved Failed"
 msgstr "승인 실패"
+
+msgid "Mon"
+msgstr "월"
+
+msgid "LIVE"
+msgstr "LIVE"
 
 msgid "Address, domain, or social handle"
 msgstr "주소, 도메인 또는 소셜 계정"
 
+msgid "RootData Top Projects"
+msgstr "RootData 인기 프로젝트"
+
 msgid "Rate"
 msgstr "환율"
+
+msgid "View {title}"
+msgstr "{title} 보기"
 
 msgid "No more orders"
 msgstr "더 이상 주문이 없습니다"
@@ -825,14 +1484,47 @@ msgstr "토큰 또는 컨트랙트 검색"
 msgid "No more positions"
 msgstr "더 이상 포지션이 없습니다"
 
+msgid "User Name should be at least {extra} characters"
+msgstr "사용자 이름은 최소 {extra}자 이상이어야 합니다"
+
 msgid "Received"
 msgstr "수신됨"
+
+msgid "Scroll left"
+msgstr "왼쪽으로 스크롤"
+
+msgid "Web Fetch"
+msgstr "웹 페이지 가져오기"
+
+msgid "DCA zone"
+msgstr "분할 매수 구간"
 
 msgid "Enter a valid take-profit or stop-loss price."
 msgstr "유효한 익절 또는 손절 가격을 입력하세요."
 
+msgid "Streaming…"
+msgstr "응답 중…"
+
+msgid "Exploring 1 source"
+msgstr "소스 1개 탐색 중"
+
+msgid "Market Data"
+msgstr "시장 데이터"
+
+msgid "Approving this card also approves the token allowance listed first. It is sent as its own transaction, with its own gas, before this one — unless the allowance is already in place."
+msgstr "이 카드를 승인하면 처음에 표시된 토큰 허용량도 함께 승인됩니다. 허용량이 이미 설정되어 있지 않다면, 이 트랜잭션보다 먼저 별도의 가스비가 드는 별도 트랜잭션으로 전송됩니다."
+
 msgid "Perpetuals account"
 msgstr "무기한 계약 계정"
+
+msgid "Next month"
+msgstr "다음 달"
+
+msgid "Worked"
+msgstr "작업함"
+
+msgid "Uploading…"
+msgstr "업로드 중…"
 
 msgid "The margin amount is outside the supported range."
 msgstr "증거금 금액이 지원 범위를 벗어났습니다."
@@ -843,14 +1535,31 @@ msgstr "USDC가 Arbitrum에서 Hyperliquid 계정으로 직접 입금됩니다."
 msgid "Custom (0.5-100%)"
 msgstr "사용자 지정 (0.5-100%)"
 
+msgid "Update File"
+msgstr "파일 업데이트"
+
 msgid "Switch to Unified Account"
 msgstr "통합 계정으로 전환"
 
 msgid "Upgrade your Firefly prediction account NOW to ensure your predictions continue seamlessly."
 msgstr "지금 Firefly 예측 계정을 업그레이드하여 예측이 원활하게 계속되도록 하세요."
 
+msgid "Bitcoin network"
+msgstr "비트코인 네트워크"
+
+msgid "Failed to load"
+msgstr "불러오지 못했습니다"
+
 msgid "Available to add"
 msgstr "추가 가능"
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
+msgid "# file for {pattern}"
+msgid_plural "# files for {pattern}"
+msgstr[0] "{pattern}에 파일 #개"
+
+msgid "Search Posts"
+msgstr "게시물 검색"
 
 msgid "Winners"
 msgstr "당첨자 수"
@@ -858,14 +1567,25 @@ msgstr "당첨자 수"
 msgid "All cross positions share the same cross margin as collateral. In the event of liquidation, your cross margin balance and any remaining open positions under assets in this mode may be forfeited."
 msgstr "모든 교차 포지션은 동일한 교차 마진을 담보로 공유합니다. 청산이 발생하면 교차 마진 잔액과 이 모드의 자산에 남아 있는 미결제 포지션이 몰수될 수 있습니다."
 
+msgid "Checked 1 market"
+msgstr "마켓 1개를 확인함"
+
 msgid "from"
 msgstr "에서"
+
+msgid "Ends {endLabel}"
+msgstr "{endLabel} 종료"
 
 msgid "Set PIN Code"
 msgstr "PIN 코드 설정"
 
 msgid "Failed to copy image. Please try again later."
 msgstr "이미지를 복사하지 못했습니다. 나중에 다시 시도해 주세요."
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# cast for {label}"
+msgid_plural "# casts for {label}"
+msgstr[0] "{label}의 Cast #개"
 
 msgid "Show balances"
 msgstr "잔액 표시"
@@ -876,20 +1596,55 @@ msgstr "주문 취소됨"
 msgid "Sent"
 msgstr "전송됨"
 
+msgid "Collapse"
+msgstr "접기"
+
+msgid "Fiat-Backed Stablecoins"
+msgstr "법정화폐 담보 스테이블코인"
+
+msgid "Ran command"
+msgstr "명령을 실행함"
+
+msgid "Didn't follow instructions"
+msgstr "지시를 따르지 않음"
+
+msgid "Previous date"
+msgstr "이전 날짜"
+
 msgid "Copy"
 msgstr "복사"
 
 msgid "Amount"
 msgstr "금액"
 
+msgid "Port {port} · {path}"
+msgstr "포트 {port} · {path}"
+
+msgid "Wrap"
+msgstr "줄 바꿈"
+
 msgid "Same prices and liquidity as the official app."
 msgstr "가격과 유동성은 공식 앱과 동일합니다."
+
+msgid "New chat"
+msgstr "새 채팅"
 
 msgid "Data"
 msgstr "데이터"
 
+msgid "BTC Transactions"
+msgstr "BTC 트랜잭션 수"
+
+#. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
+msgid "# result for {query}"
+msgid_plural "# results for {query}"
+msgstr[0] "{query}의 결과 #개"
+
 msgid "Checking the amount that arrived..."
 msgstr "도착한 금액 확인 중..."
+
+msgid "High effort"
+msgstr "깊이 생각함"
 
 msgid "Claim"
 msgstr "수령"
@@ -905,6 +1660,9 @@ msgstr "주문 제출 중..."
 
 msgid "Reload"
 msgstr "새로고침"
+
+msgid "Not staked"
+msgstr "미스테이킹"
 
 msgid "Deposit detected and processing..."
 msgstr "입금이 감지되어 처리 중..."
@@ -928,11 +1686,17 @@ msgstr "무제한 {0}"
 msgid "Order expires at {dayEtDateText} ET."
 msgstr "주문은 동부시간 {dayEtDateText}에 만료됩니다."
 
+msgid "Skill Mode"
+msgstr "스킬 모드"
+
 msgid "Next"
 msgstr "다음"
 
 msgid "Tokens Account"
 msgstr "토큰 계정"
+
+msgid "Output truncated"
+msgstr "출력이 잘림"
 
 msgid "Show low value assets"
 msgstr "저가치 자산 표시"
@@ -940,14 +1704,46 @@ msgstr "저가치 자산 표시"
 msgid "Paste"
 msgstr "붙여넣기"
 
+msgid "Opinion Markets"
+msgstr "Opinion 마켓"
+
+msgid "Explore what's happening onchain. Connect, collaborate, and grow influence."
+msgstr "온체인에서 일어나는 일을 살펴보세요. 연결하고, 협업하고, 영향력을 키우세요."
+
+msgid "Used 1 tool"
+msgstr "도구 1개를 사용함"
+
 msgid "Est. Receive"
 msgstr "예상 수령액"
 
 msgid "Recipient"
 msgstr "수신자"
 
+msgid "Upcoming"
+msgstr "예정"
+
+#. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
+msgid "# match for {pattern}"
+msgid_plural "# matches for {pattern}"
+msgstr[0] "{pattern}에 일치 #개"
+
+msgid "The model couldn't finish this reply. Please try again."
+msgstr "모델이 이 답변을 완료하지 못했습니다. 다시 시도해 주세요."
+
 msgid "Insufficient Gas"
 msgstr "가스 부족"
+
+msgid "Bad response"
+msgstr "좋지 않은 응답"
+
+msgid "Blockscout Transaction"
+msgstr "Blockscout 트랜잭션"
+
+msgid "Thought briefly"
+msgstr "짧게 생각함"
+
+msgid "Attach"
+msgstr "첨부"
 
 msgid "Back"
 msgstr "뒤로"
@@ -958,18 +1754,39 @@ msgstr "이 시장에서는 증거금을 제거할 수 없습니다."
 msgid "Replaces the current stop loss at {price}"
 msgstr "현재 손절가 {price}을(를) 대체합니다"
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# result for {label}"
+msgid_plural "# results for {label}"
+msgstr[0] "{label}의 결과 #개"
+
+msgid "Reply"
+msgstr "답장"
+
 msgid "Enter an amount"
 msgstr "금액을 입력하세요"
+
+#. placeholder {0}: classified.chainName
+msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
+msgstr "{0}에서 이 트랜잭션에 서명할까요? 지금은 브로드캐스트되지 않지만, 서명을 가진 누구나 나중에 브로드캐스트할 수 있습니다."
 
 #. placeholder {0}: formatPnlUSD(getPositionLoss(position))
 msgid "Lost {0}"
 msgstr "손실 {0}"
 
+msgid "Connect"
+msgstr "연결"
+
 msgid "Take Profit Market"
 msgstr "테이크 프로핏 마켓"
 
+msgid "Select model"
+msgstr "모델 선택"
+
 msgid "Raw data"
 msgstr "원본 데이터"
+
+msgid "Failed to load price data"
+msgstr "가격 데이터를 불러오지 못했습니다"
 
 msgid "Login In Firefly"
 msgstr "Firefly 로그인"
@@ -977,11 +1794,20 @@ msgstr "Firefly 로그인"
 msgid "There are no open orders."
 msgstr "미체결 주문이 없습니다."
 
+msgid "Media post"
+msgstr "미디어 게시물"
+
 msgid "Order Value"
 msgstr "주문 금액"
 
 msgid "Bridge"
 msgstr "브릿지"
+
+msgid "Connecting..."
+msgstr "연결 중..."
+
+msgid "Asset-Backed Stablecoins"
+msgstr "자산 담보 스테이블코인"
 
 msgid "Failed to switch wallet."
 msgstr "지갑 전환에 실패했습니다."
@@ -989,11 +1815,17 @@ msgstr "지갑 전환에 실패했습니다."
 msgid "Select Withdraw Account"
 msgstr "출금 계정 선택"
 
+msgid "Hide votes"
+msgstr "투표 숨기기"
+
 msgid "A pin code is required to perform this action. Please enable it in your security settings."
 msgstr "이 작업을 수행하려면 PIN 코드가 필요합니다. 보안 설정에서 활성화해 주세요."
 
 msgid "No tokens"
 msgstr "토큰 없음"
+
+msgid "Stablecoins"
+msgstr "스테이블코인"
 
 #. placeholder {0}: formatTokenItemAmount(availableSharesBN, 2)
 #. placeholder {0}: formatTokenUSD(availableAmount, { minDisplay: 0.01 })
@@ -1006,8 +1838,14 @@ msgstr "이 주문은 Hyperliquid에 제출됩니다. 계속하려면 확인해 
 msgid "This order cannot be modified."
 msgstr "이 주문은 수정할 수 없습니다."
 
+msgid "Etherscan Request"
+msgstr "Etherscan 요청"
+
 msgid "Trade"
 msgstr "거래"
+
+msgid "Everyone can reply"
+msgstr "모든 사람이 답글 가능"
 
 msgid "Action submitted."
 msgstr "작업이 제출되었습니다."
@@ -1036,11 +1874,20 @@ msgstr "보기"
 msgid "Review signature request"
 msgstr "서명 요청 검토"
 
+msgid "US Spot ETH ETF Flows"
+msgstr "미국 현물 ETH ETF 자금 흐름"
+
 msgid "Deposit to trade"
 msgstr "입금하고 거래하기"
 
 msgid "Same-stock tokens"
 msgstr "동일 종목 토큰"
+
+msgid "No GIFs found"
+msgstr "GIF를 찾을 수 없습니다"
+
+msgid "Denied"
+msgstr "거부됨"
 
 msgid "Trading History"
 msgstr "거래 내역"
@@ -1048,8 +1895,17 @@ msgstr "거래 내역"
 msgid "Release Now"
 msgstr "지금 해제"
 
+msgid "30D"
+msgstr "30일"
+
 msgid "Order failed: {message}"
 msgstr "주문 실패: {message}"
+
+msgid "Updated todos {count} times"
+msgstr "할 일을 {count}회 업데이트함"
+
+msgid "Crypto Metadata"
+msgstr "암호화폐 메타데이터"
 
 msgid "Migrate to Polymarket V2"
 msgstr "Polymarket V2로 이전"
@@ -1066,11 +1922,27 @@ msgstr "네트워크 오류입니다. 다시 시도해 주세요."
 msgid "Better luck on the next prediction."
 msgstr "다음 예측에서 행운을 빌어요."
 
+#. placeholder {0}: transaction.chain_id
+msgid "chain {0}"
+msgstr "체인 {0}"
+
+msgid "Linked"
+msgstr "연결됨"
+
+msgid "Queried {networks} social networks"
+msgstr "소셜 네트워크 {networks}개를 조회함"
+
 msgid "No tokens found"
 msgstr "토큰을 찾을 수 없습니다"
 
 msgid "Report issue"
 msgstr "문제 신고"
+
+msgid "Add API key"
+msgstr "API 키 추가"
+
+msgid "Updated {name}"
+msgstr "{name}을(를) 업데이트함"
 
 msgid "Withdrawing funds to your Firefly wallet..."
 msgstr "Firefly 지갑으로 출금 중..."
@@ -1084,8 +1956,14 @@ msgstr "PIN 설정에 실패했습니다. 나중에 다시 시도해 주세요."
 msgid "Confirming…"
 msgstr "확인 중…"
 
+msgid "Exchange Info"
+msgstr "거래소 정보"
+
 msgid "Transparent fees"
 msgstr "투명한 수수료"
+
+msgid "BTC Futures Volume and Open Interest"
+msgstr "BTC 선물 거래량 및 미결제약정"
 
 msgid "To win"
 msgstr "예상 수익"
@@ -1093,8 +1971,14 @@ msgstr "예상 수익"
 msgid "Add funds to your predict wallet to buy Yes or No on real-world events."
 msgstr "예측 지갑에 자금을 추가하고 실제 사건에 예 또는 아니요를 구매하세요."
 
+msgid "Nonce"
+msgstr "논스"
+
 msgid "Try again"
 msgstr "다시 시도"
+
+msgid "Write File"
+msgstr "파일 쓰기"
 
 msgid "Could not verify your PIN settings. Please try again."
 msgstr "PIN 설정을 확인할 수 없습니다. 다시 시도해 주세요."
@@ -1102,8 +1986,17 @@ msgstr "PIN 설정을 확인할 수 없습니다. 다시 시도해 주세요."
 msgid "Something went wrong."
 msgstr "오류가 발생했습니다."
 
+msgid "Connect to Firefly"
+msgstr "Firefly에 연결"
+
 msgid "Your funds are on the way..."
 msgstr "자금이 전송 중입니다..."
+
+msgid "Binance BTC Long/Short Ratio (1d)"
+msgstr "Binance BTC 롱/숏 비율 (1일)"
+
+msgid "Get Followers"
+msgstr "팔로워 가져오기"
 
 msgid "Deposit"
 msgstr "입금"
@@ -1119,6 +2012,9 @@ msgstr "{0} 사용 가능"
 msgid "Current Price"
 msgstr "현재가"
 
+msgid "Pinned"
+msgstr "고정됨"
+
 msgid "Order expires at the next 12:00 AM ET."
 msgstr "다음 동부시간 오전 12시에 만료됩니다."
 
@@ -1127,6 +2023,15 @@ msgstr "지갑을 사용할 수 없습니다."
 
 msgid "Hide microtransactions"
 msgstr "소액 거래 숨기기"
+
+msgid "OKX Request"
+msgstr "OKX 요청"
+
+msgid "More sign-in options"
+msgstr "다른 로그인 방법"
+
+msgid "RootData Project"
+msgstr "RootData 프로젝트"
 
 msgid "Contract"
 msgstr "컨트랙트"
@@ -1139,6 +2044,12 @@ msgstr "주문 가격"
 
 msgid "Limit Price"
 msgstr "지정가"
+
+msgid "Explored 1 source"
+msgstr "소스 1개를 탐색함"
+
+msgid "Wallet List"
+msgstr "지갑 목록"
 
 msgid "Close position"
 msgstr "포지션 종료"
@@ -1161,6 +2072,12 @@ msgstr "방금 설정한 PIN을 다시 입력하여 확인해 주세요."
 msgid "Market"
 msgstr "마켓"
 
+msgid "ERC-20 Allowance"
+msgstr "ERC-20 허용량"
+
+msgid "Executed"
+msgstr "실행됨"
+
 msgid "EVM"
 msgstr "EVM"
 
@@ -1170,15 +2087,24 @@ msgstr "{sameStockSymbol} 토큰"
 msgid "Confirming your transaction..."
 msgstr "트랜잭션 확인 중..."
 
+msgid "exit {exitCode}"
+msgstr "종료 {exitCode}"
+
 #. placeholder {0}: priceBelow[1]
 msgid "Price below {0}"
 msgstr "가격이 {0} 미만"
+
+msgid "Hide results"
+msgstr "결과 숨기기"
 
 msgid "Add USDC to your perps wallet to go long or short on BTC, ETH and more."
 msgstr "무기한 계약 지갑에 USDC를 추가하고 BTC, ETH 등을 롱 또는 숏으로 거래하세요."
 
 msgid "Failed to cancel TP/SL."
 msgstr "TP/SL 취소에 실패했습니다."
+
+msgid "Scan to get the app"
+msgstr "스캔하여 앱 받기"
 
 msgid "Refresh"
 msgstr "새로고침"
@@ -1189,6 +2115,14 @@ msgstr "무기한 계약 계정"
 msgid "Receive"
 msgstr "수신"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Transfer {formatted} of the token at {0} to {who}"
+msgstr "{0} 주소의 토큰 중 {formatted}을(를) {who}에게 전송"
+
+#. placeholder {0}: classified.bytecodeBytes
+msgid "{0} bytes"
+msgstr "{0}바이트"
+
 msgid "Failed to generate the share image. Please try again."
 msgstr "공유 이미지를 생성하지 못했습니다. 다시 시도해 주세요."
 
@@ -1197,6 +2131,9 @@ msgstr "시간"
 
 msgid "Explore markets"
 msgstr "마켓 탐색"
+
+msgid "Relevant people"
+msgstr "관련 사용자"
 
 msgid "Select Network"
 msgstr "네트워크 선택"
@@ -1207,6 +2144,9 @@ msgstr "마진"
 msgid "Interacted"
 msgstr "상호작용됨"
 
+msgid "Deploy contract"
+msgstr "컨트랙트 배포"
+
 msgid "Mark price is unavailable."
 msgstr "표시 가격을 사용할 수 없습니다."
 
@@ -1216,11 +2156,17 @@ msgstr "Firefly의 온체인 기능을 사용하려면 EVM 지갑 1개와 Solana
 msgid "TP Price"
 msgstr "익절 가격"
 
+msgid "Session options"
+msgstr "대화 옵션"
+
 msgid "Enter an order size."
 msgstr "주문 수량을 입력하세요."
 
 msgid "Polymarket auto redeem"
 msgstr "Polymarket 자동 상환"
+
+msgid "Web Search"
+msgstr "웹 검색"
 
 msgid "The position is no longer available."
 msgstr "포지션을 더 이상 사용할 수 없습니다."
@@ -1231,6 +2177,24 @@ msgstr "가격이 {0} 초과"
 
 msgid "Deposit address"
 msgstr "입금 주소"
+
+msgid "EVM Transaction Rescue"
+msgstr "EVM 트랜잭션 복구"
+
+msgid "Sign this message with your Firefly {chain} wallet?"
+msgstr "Firefly {chain} 지갑으로 이 메시지에 서명할까요?"
+
+#. placeholder {0}: classified.chainName
+msgid "{0} (testnet — no real value)"
+msgstr "{0} (테스트넷 — 실제 가치 없음)"
+
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7BShow+%23+post%7D+other+%7BShow+%23+posts%7D%7D&pluralize_on=count
+msgid "Show # post"
+msgid_plural "Show # posts"
+msgstr[0] "게시물 #개 보기"
+
+msgid "Created {name}"
+msgstr "{name}을(를) 생성함"
 
 msgid "Failed to load the wallet. Please refresh the page."
 msgstr "지갑을 불러오지 못했습니다. 페이지를 새로고침해 주세요."
@@ -1256,8 +2220,20 @@ msgstr "추가"
 msgid "Expired"
 msgstr "만료됨"
 
+#. placeholder {0}: nFormatter(data.followerCount)
+msgid "{0} followers"
+msgstr "팔로워 {0}"
+
 msgid "Approve and start trading"
 msgstr "승인하고 거래 시작"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# post for {label}"
+msgid_plural "# posts for {label}"
+msgstr[0] "{label}의 게시물 #개"
+
+msgid "Sign Message"
+msgstr "메시지 서명"
 
 msgid "Choose a network"
 msgstr "네트워크 선택"
@@ -1271,11 +2247,21 @@ msgstr "활동 보상"
 msgid "Submitting…"
 msgstr "제출 중…"
 
+#. placeholder {0}: nFormatter(stats.likes)
+msgid "{0} likes"
+msgstr "좋아요 {0}"
+
+msgid "Exploring {count} sources"
+msgstr "소스 {count}개 탐색 중"
+
 msgid "Check your connection and try again."
 msgstr "연결 상태를 확인하고 다시 시도하세요."
 
 msgid "Fee payer"
 msgstr "수수료 지불자"
+
+msgid "Follow"
+msgstr "팔로우"
 
 msgid "A {firstOrderFeeRate} service fee charged by Firefly"
 msgstr "Firefly 서비스 수수료 {firstOrderFeeRate}"
@@ -1283,11 +2269,20 @@ msgstr "Firefly 서비스 수수료 {firstOrderFeeRate}"
 msgid "Deposit via Crypto"
 msgstr "암호화폐로 입금"
 
+msgid "Remove attached card"
+msgstr "첨부된 카드 삭제"
+
+msgid "The reply was interrupted."
+msgstr "답변이 중단되었습니다."
+
 msgid "Sort closed positions"
 msgstr "종료 포지션 정렬"
 
 msgid "Share image"
 msgstr "이미지 공유"
+
+msgid "7-day average"
+msgstr "7일 평균"
 
 msgid "Portfolio"
 msgstr "포트폴리오"
@@ -1295,9 +2290,15 @@ msgstr "포트폴리오"
 msgid "{betText} • Won <0>{wonText}({pctText})</0>"
 msgstr "{betText} • 수익 <0>{wonText}({pctText})</0>"
 
+msgid "Opening 1 site preview"
+msgstr "사이트 미리보기 1개 여는 중"
+
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "With <0>{0}</0>"
 msgstr "<0>{0}</0> 사용"
+
+msgid "Failed to load this article"
+msgstr "이 글을 불러오지 못했습니다"
 
 #. placeholder {0}: formatPerpsUsdValue(marginShortfall)
 #. placeholder {0}: formatTokenUSD(shortfall.toString(), { minDisplay: 0.01 })
@@ -1309,6 +2310,12 @@ msgstr "자동 상환을 비활성화하시겠습니까? 비활성화하면 당�
 
 msgid "Some token data could not be loaded."
 msgstr "일부 토큰 데이터를 불러오지 못했습니다."
+
+msgid "This preview has expired"
+msgstr "이 미리보기는 만료되었습니다"
+
+msgid "All accounts"
+msgstr "전체 계정"
 
 msgid "Max position size decreases the higher your leverage."
 msgstr "레버리지가 높을수록 최대 포지션 규모가 줄어듭니다."
@@ -1322,20 +2329,50 @@ msgstr "재전송"
 msgid "Download"
 msgstr "다운로드"
 
+msgid "Sign In"
+msgstr "로그인"
+
 msgid "Insufficient Balance"
 msgstr "잔액 부족"
 
 msgid "All"
 msgstr "전체"
 
+msgid "Open {title}"
+msgstr "{title} 열기"
+
+msgid "View all"
+msgstr "전체 보기"
+
+msgid "Attach files"
+msgstr "파일 첨부"
+
 msgid "Search symbol or contract"
 msgstr "심볼 또는 컨트랙트 검색"
+
+msgid "Ask about this excerpt"
+msgstr "이 발췌문에 대해 질문하기"
 
 msgid "Confirm the signature request to continue..."
 msgstr "계속하려면 서명 요청을 확인하세요..."
 
+msgid "This data could not be refreshed and may be out of date."
+msgstr "이 데이터를 새로 고치지 못해 최신이 아닐 수 있습니다."
+
 msgid "Not supported for Tokenized Stocks"
 msgstr "토큰화 주식은 지원되지 않습니다"
+
+msgid "Chain ID"
+msgstr "체인 ID"
+
+msgid "List Memories"
+msgstr "기억 목록"
+
+msgid "About this chart"
+msgstr "이 차트 정보"
+
+msgid "No chats yet"
+msgstr "아직 채팅이 없어요"
 
 msgid "Custom Allowance"
 msgstr "사용자 지정 한도"
@@ -1349,6 +2386,15 @@ msgstr "이체가 완료되었습니다."
 msgid "Unlimited"
 msgstr "무제한"
 
+msgid "Only people you mention"
+msgstr "멘션한 사람만"
+
+msgid "Opened 1 site preview"
+msgstr "사이트 미리보기 1개를 염"
+
+msgid "Wallet Balance"
+msgstr "지갑 잔액"
+
 msgid "Send from any wallet or exchange"
 msgstr "어떤 지갑이나 거래소에서든 보내기"
 
@@ -1358,14 +2404,23 @@ msgstr "입금 실패."
 msgid "Perps"
 msgstr "무기한 계약"
 
+msgid "Passed"
+msgstr "통과"
+
 msgid "Swapped Failed"
 msgstr "스왑 실패"
 
 msgid "Cancel order?"
 msgstr "주문을 취소할까요?"
 
+msgid "Only people you follow"
+msgstr "팔로우한 사람만"
+
 msgid "Margin mode cannot be changed while a position is open."
 msgstr "포지션이 열려 있는 동안에는 마진 모드를 변경할 수 없습니다."
+
+msgid "Failed to load this transaction"
+msgstr "이 거래를 불러오지 못했습니다"
 
 msgid "Nothing here"
 msgstr "아무것도 없어요"
@@ -1373,14 +2428,29 @@ msgstr "아무것도 없어요"
 msgid "Failed to calculate expiration time. Please retry."
 msgstr "만료 시간을 계산하지 못했습니다. 다시 시도해 주세요."
 
+msgid "Others"
+msgstr "기타"
+
+msgid "BTC Active Addresses"
+msgstr "BTC 활성 주소"
+
 msgid "Order submitted."
 msgstr "주문이 제출되었습니다."
+
+msgid "Refused when it shouldn't have"
+msgstr "거부하면 안 되는데도 거부함"
 
 msgid "Cancelling order..."
 msgstr "주문 취소 중..."
 
+msgid "Unpin"
+msgstr "고정 해제"
+
 msgid "Something went wrong"
 msgstr "오류가 발생했습니다"
+
+msgid "Telegram chats will appear here."
+msgstr "Telegram 채팅이 여기에 표시됩니다."
 
 msgid "Instructions"
 msgstr "명령어"
@@ -1397,14 +2467,27 @@ msgstr "테이크 프로핏 리밋"
 msgid "Hide low value assets"
 msgstr "저가치 자산 숨기기"
 
+msgid "Everything app for Web3 natives"
+msgstr "Web3 네이티브를 위한 올인원 앱"
+
+#. placeholder {0}: token.symbol
+msgid "Transfer {formatted} {0} to {who}"
+msgstr "{formatted} {0}을(를) {who}에게 전송"
+
 msgid "Email"
 msgstr "이메일"
 
 msgid "Stop Market"
 msgstr "스탑 마켓"
 
+msgid "Resolved"
+msgstr "결산됨"
+
 msgid "Issue reported."
 msgstr "문제가 신고되었습니다."
+
+msgid "24H"
+msgstr "24시간"
 
 msgid "Funds stay in your own wallet"
 msgstr "자금은 내 지갑에 보관"
@@ -1415,6 +2498,15 @@ msgstr "손실"
 msgid "PnL"
 msgstr "손익"
 
+msgid "Image Context"
+msgstr "이미지 컨텍스트"
+
+#. placeholder {0}: apps.length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
+msgid "# Mini App"
+msgid_plural "# Mini Apps"
+msgstr[0] "미니 앱 #개"
+
 msgid "Avg Price"
 msgstr "평균가"
 
@@ -1424,6 +2516,15 @@ msgstr "컨트랙트 배포"
 msgid "Deposit Account"
 msgstr "입금 계정"
 
+msgid "Not factually correct"
+msgstr "사실과 다름"
+
+msgid "ETH staking"
+msgstr "ETH 스테이킹"
+
+msgid "BTC Hashrate"
+msgstr "BTC 해시레이트"
+
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "현재 레버리지에서 최대 포지션: {maxPosition} USDC."
 
@@ -1432,6 +2533,11 @@ msgstr "플랫폼 수수료"
 
 msgid "Total traded"
 msgstr "총 거래량"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
+msgid "# result"
+msgid_plural "# results"
+msgstr[0] "결과 #개"
 
 msgid "Failed to close position"
 msgstr "포지션 종료 실패"
@@ -1473,6 +2579,15 @@ msgstr "사용 가능: {balanceUsd} (예상 {balanceTokenText} {0})"
 msgid "Transaction failed during execution."
 msgstr "트랜잭션 실행 중 실패했습니다."
 
+msgid "BTC Futures Open Interest"
+msgstr "BTC 선물 미결제약정"
+
+msgid "Continue with Google"
+msgstr "Google로 계속하기"
+
+msgid "No one can reply"
+msgstr "답글 불가"
+
 msgid "Close All Positions"
 msgstr "모든 포지션 종료"
 
@@ -1482,8 +2597,17 @@ msgstr "이번 라운드 놓침"
 msgid "Authentication"
 msgstr "인증"
 
+msgid "Media error. Attempting recovery..."
+msgstr "미디어 오류. 복구를 시도하는 중..."
+
 msgid "Failed to read clipboard."
 msgstr "클립보드를 읽지 못했습니다."
+
+msgid "Edit {files} files"
+msgstr "파일 {files}개 편집"
+
+msgid "Bytecode"
+msgstr "바이트코드"
 
 #. placeholder {0}: token.symbol
 msgid "{receiveTokenText} {0} ({receiveUsd})"
@@ -1492,8 +2616,16 @@ msgstr "{receiveTokenText} {0} ({receiveUsd})"
 msgid "Deposit first to change leverage or margin mode."
 msgstr "레버리지나 마진 모드를 변경하려면 먼저 입금하세요."
 
+msgid "Install Skill"
+msgstr "스킬 설치"
+
 msgid "Sent Failed"
 msgstr "전송 실패"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
+msgid "# transaction"
+msgid_plural "# transactions"
+msgstr[0] "트랜잭션 #개"
 
 msgid "Close-position TP/SL size cannot be modified."
 msgstr "청산 포지션의 TP/SL 수량은 수정할 수 없습니다."
@@ -1510,11 +2642,17 @@ msgstr "최소 ${0}"
 msgid "This deposit may be swapped or bridged to USDC before it reaches Hyperliquid. The final amount received may update with the latest route and fees."
 msgstr "이 입금은 Hyperliquid에 도착하기 전에 USDC로 스왑되거나 브리지될 수 있습니다. 최종 수령 금액은 최신 경로와 수수료에 따라 업데이트될 수 있습니다."
 
+msgid "Sat"
+msgstr "토"
+
 msgid "Unable to switch account mode. Please try again."
 msgstr "계정 모드를 전환할 수 없습니다. 다시 시도하세요."
 
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "새 이메일 주소를 입력해 주세요. 변경 확인을 위해 인증 코드가 전송됩니다. 업데이트 후 PIN 재설정 코드와 보안 인증은 새 이메일로 발송됩니다."
+
+msgid "↑↓ to choose · Enter to confirm"
+msgstr "↑↓로 선택 · Enter로 확인"
 
 msgid "No data"
 msgstr "데이터 없음"
@@ -1522,11 +2660,38 @@ msgstr "데이터 없음"
 msgid "Please avoid direct deposit from <0>exchanges</0>. For a safer deposit, transfer from your personal wallet instead."
 msgstr "<0>거래소</0>에서 직접 입금하는 것은 피하세요. 더 안전한 입금을 위해 개인 지갑에서 전송하세요."
 
+msgid "{head} among {total} wallets"
+msgstr "{head} 외 지갑 {total}개"
+
+msgid "Post has been deleted"
+msgstr "게시물이 삭제되었습니다"
+
 msgid "The order is no longer available."
 msgstr "주문을 더 이상 사용할 수 없습니다."
 
+msgid "US Spot BTC and ETH ETF Flows"
+msgstr "미국 현물 BTC·ETH ETF 자금 흐름"
+
 msgid "Received Failed"
 msgstr "수신 실패"
+
+msgid "Neutral"
+msgstr "중립"
+
+msgid "Token Search"
+msgstr "토큰 검색"
+
+msgid "EVM RPC"
+msgstr "EVM RPC"
+
+msgid "Open Interest"
+msgstr "미결제약정"
+
+msgid "Making 1 trade lookup"
+msgstr "거래 조회 1회 진행 중"
+
+msgid "Gas at most"
+msgstr "최대 가스"
 
 msgid "Loading…"
 msgstr "불러오는 중…"
@@ -1534,8 +2699,34 @@ msgstr "불러오는 중…"
 msgid "Confirming..."
 msgstr "확인 중..."
 
+msgid "Deploy a new contract"
+msgstr "새 컨트랙트 배포"
+
+msgid "{formattedVol} Vol."
+msgstr "{formattedVol} 거래량"
+
 msgid "No networks found"
 msgstr "네트워크를 찾을 수 없습니다"
+
+msgid "Publish Skill"
+msgstr "스킬 게시"
+
+msgid "Uploading {filename}"
+msgstr "{filename} 업로드 중"
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+msgid "Send a zero-value transaction to {0}"
+msgstr "{0}에게 금액이 0인 트랜잭션 보내기"
+
+#. placeholder {0}: nFormatter(data.followingCount)
+msgid "{0} following"
+msgstr "팔로잉 {0}"
+
+msgid "Staked"
+msgstr "스테이킹됨"
+
+msgid "Previous 30 Days"
+msgstr "지난 30일"
 
 msgid "Margin Ratio"
 msgstr "마진 비율"
@@ -1567,11 +2758,20 @@ msgstr "제한 지역"
 msgid "Never"
 msgstr "없음"
 
+msgid "Loading 1 skill"
+msgstr "스킬 1개 불러오는 중"
+
+msgid "Completed"
+msgstr "완료됨"
+
 msgid "Swapped"
 msgstr "스왑됨"
 
 msgid "PIN is too weak. Avoid sequential digits."
 msgstr "PIN이 너무 약합니다. 연속된 숫자를 사용하지 마세요."
+
+msgid "24h Vol"
+msgstr "24시간 거래량"
 
 msgid "Selected expiration rule is no longer available. Please select again."
 msgstr "선택한 만료 규칙은 더 이상 사용할 수 없습니다. 다시 선택해 주세요."
@@ -1582,14 +2782,23 @@ msgstr "자금이 도착하기를 기다리는 중..."
 msgid "Amount exceeds the available margin"
 msgstr "금액이 사용 가능한 마진을 초과합니다"
 
+msgid "Pin"
+msgstr "고정"
+
 msgid "Market price is unavailable."
 msgstr "시장 가격을 사용할 수 없습니다."
 
 msgid "Your funds are safe in your Firefly Token account."
 msgstr "자금은 Firefly 토큰 계정에 안전하게 보관되어 있습니다."
 
+msgid "Read File"
+msgstr "파일 읽기"
+
 msgid "Execution fee"
 msgstr "실행 수수료"
+
+msgid "Unwrap"
+msgstr "줄 바꿈 해제"
 
 msgid "Failed to load tokenized stocks"
 msgstr "토큰화 주식을 불러오지 못했습니다"
@@ -1600,11 +2809,20 @@ msgstr "자동"
 msgid "Liq. Price"
 msgstr "청산가"
 
+msgid "Checking {count} markets"
+msgstr "마켓 {count}개 확인 중"
+
+msgid "Preview"
+msgstr "미리보기"
+
 msgid "Show Polymarket private key"
 msgstr "Polymarket 개인 키 보기"
 
 msgid "Select"
 msgstr "선택"
+
+msgid "Failed to load this trader"
+msgstr "이 트레이더를 불러오지 못했습니다"
 
 msgid "Failed to place sell order. "
 msgstr "매도 주문 실패. "
@@ -1612,8 +2830,23 @@ msgstr "매도 주문 실패. "
 msgid "User rejected"
 msgstr "사용자가 거부함"
 
+msgid "Edit 1 file"
+msgstr "파일 1개 편집"
+
+msgid "OKX Account"
+msgstr "OKX 계정"
+
+msgid "Final outcome: {outcomeLabel}"
+msgstr "최종 결과: {outcomeLabel}"
+
 msgid "Reduce Only"
 msgstr "축소 전용"
+
+msgid "{bytecodeBytes} bytes"
+msgstr "{bytecodeBytes}바이트"
+
+msgid "Todo"
+msgstr "할 일"
 
 msgid "Minimum $2 required"
 msgstr "최소 $2 필요"
@@ -1627,18 +2860,42 @@ msgstr "롱 종료"
 msgid "Short"
 msgstr "숏"
 
+msgid "Final review"
+msgstr "최종 검토"
+
 msgid "Polymarket V2 is now live. Release your available balance of {releaseAmountText} USDC.e as pUSD to keep your predictions going."
 msgstr "Polymarket V2가 출시되었습니다. 예측을 계속하려면 {releaseAmountText} USDC.e를 pUSD로 해제하세요."
+
+msgid "unknown"
+msgstr "알 수 없음"
+
+msgid "Line wrap"
+msgstr "줄 바꿈"
 
 #. placeholder {0}: subtitle.text ?? '--'
 msgid "From <0>{0}</0>"
 msgstr "<0>{0}</0>에서"
 
+msgid "Display Name should not be blank"
+msgstr "표시 이름은 비워 둘 수 없습니다"
+
+msgid "Delete Skill"
+msgstr "스킬 삭제"
+
 msgid "No execution fee"
 msgstr "실행 수수료 없음"
 
+msgid "Get Following"
+msgstr "팔로잉 가져오기"
+
+msgid "Continue with Email"
+msgstr "이메일로 계속하기"
+
 msgid "Failed to download image. Please try again later."
 msgstr "이미지를 다운로드하지 못했습니다. 나중에 다시 시도해 주세요."
+
+msgid "Skill Files"
+msgstr "스킬 파일"
 
 msgid "into your predict wallet"
 msgstr "예측 지갑으로"
@@ -1665,6 +2922,9 @@ msgstr "즐겨찾는 마켓"
 msgid "To <0>{0}</0>"
 msgstr "<0>{0}</0>에게"
 
+msgid "Updating todos {count} times"
+msgstr "할 일을 {count}회 업데이트 중"
+
 msgid "Enable authentication"
 msgstr "인증 활성화"
 
@@ -1674,8 +2934,17 @@ msgstr "매도됨"
 msgid "Wallet"
 msgstr "지갑"
 
+msgid "Sources"
+msgstr "출처"
+
+msgid "Price History"
+msgstr "가격 기록"
+
 msgid "Review transfer"
 msgstr "전송 검토"
+
+msgid "Telegram"
+msgstr "Telegram"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "어떤 앱이나 사람에게도 공유하지 않을 것을 권장합니다."
@@ -1683,6 +2952,9 @@ msgstr "어떤 앱이나 사람에게도 공유하지 않을 것을 권장합니
 #. js-lingui-explicit-id
 msgid "second"
 msgstr "{time}초"
+
+msgid "Glob"
+msgstr "Glob"
 
 msgid "Entry Price"
 msgstr "진입 가격"
@@ -1693,12 +2965,21 @@ msgstr "블록 탐색기에서 보기"
 msgid "Turn Off"
 msgstr "끄기"
 
+msgid "You need to connect your {sourceName} account to use this feature."
+msgstr "이 기능을 사용하려면 {sourceName} 계정을 연결해야 합니다."
+
+msgid "View on explorer"
+msgstr "익스플로러에서 보기"
+
 #. placeholder {0}: desensitizeEmail(emailAddress)
 msgid "To secure your assets, please enter the verification code sent to your recovery email {0} to verify your identity."
 msgstr "자산 보호를 위해 복구 이메일 {0}로 전송된 인증 코드를 입력하여 신원을 확인해 주세요."
 
 msgid "Close losses"
 msgstr "손실 포지션 종료"
+
+msgid "Perps Markets"
+msgstr "무기한 선물 마켓"
 
 msgid "Switch tokens"
 msgstr "토큰 전환"
@@ -1709,6 +2990,13 @@ msgstr "지갑으로의 비정상 전송 필터링"
 msgid "Tokenized stock"
 msgstr "토큰화 주식"
 
+msgid "Using 1 tool"
+msgstr "도구 1개 사용 중"
+
+#. placeholder {0}: data.slice(0, 10)
+msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
+msgstr "이 콜데이터는 단순 전송이나 승인이 아니므로 트랜잭션에서 호출 내용을 확인할 수 없습니다. 출처를 아는 경우에만 보내세요 ({0}…)."
+
 msgid "Primary"
 msgstr "기본"
 
@@ -1718,8 +3006,29 @@ msgstr "제거"
 msgid "Price Impact"
 msgstr "가격 영향"
 
+msgid "Ports {list}"
+msgstr "포트 {list}"
+
 msgid "No history yet"
 msgstr "아직 내역이 없습니다"
+
+msgid "Updating todos"
+msgstr "할 일 업데이트 중"
+
+msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
+msgstr "기존 컨트랙트를 호출하는 것이 아니라 새 컨트랙트를 배포합니다. 컨트랙트가 무엇을 하는지는 여기에 나와 있지 않습니다."
+
+msgid "Hong Kong Spot BTC ETF Flows"
+msgstr "홍콩 현물 BTC ETF 자금 흐름"
+
+msgid "Search Markets"
+msgstr "마켓 검색"
+
+msgid "Load Skill"
+msgstr "스킬 불러오기"
+
+msgid "See what's happening in Web3 and join the conversation"
+msgstr "Web3에서 무슨 일이 일어나고 있는지 확인하고 대화에 참여하세요"
 
 msgid "Market Closed"
 msgstr "시장 마감"
@@ -1735,6 +3044,12 @@ msgstr "리더보드"
 
 msgid "Failed to withdraw."
 msgstr "출금 실패."
+
+msgid "Polymarket"
+msgstr "Polymarket"
+
+msgid "Account Connection"
+msgstr "계정 연결"
 
 msgid "Powered by Hyperliquid"
 msgstr "Powered by Hyperliquid"
@@ -1758,11 +3073,17 @@ msgstr "잔액 {formattedBalance} {0}; 가치 {formattedUsdValue}"
 msgid "Trade Value"
 msgstr "거래 금액"
 
+msgid "Articles"
+msgstr "아티클"
+
 msgid "Cancel order"
 msgstr "주문 취소"
 
 msgid "Deposit via QR code"
 msgstr "QR 코드로 입금"
+
+msgid "Prediction Categories"
+msgstr "예측 카테고리"
 
 msgid "Settings"
 msgstr "설정"
@@ -1794,8 +3115,23 @@ msgstr "거래 검토"
 msgid "Transaction failed"
 msgstr "트랜잭션 실패"
 
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Binance BTC Long/Short Ratio (1h)"
+msgstr "Binance BTC 롱/숏 비율 (1시간)"
+
+msgid "Greed"
+msgstr "탐욕"
+
+msgid "Made 1 trade lookup"
+msgstr "거래 조회 1회를 완료함"
+
 msgid "Status"
 msgstr "상태"
+
+msgid "Pending"
+msgstr "대기 중"
 
 msgid "PIN is too weak. Avoid repeated digits."
 msgstr "PIN이 너무 약합니다. 반복된 숫자를 사용하지 마세요."
@@ -1816,11 +3152,17 @@ msgstr "예상 수령액"
 msgid "Signing In"
 msgstr "로그인 중"
 
+msgid "Remove attachment"
+msgstr "첨부파일 제거"
+
 msgid "No open orders"
 msgstr "미체결 주문 없음"
 
 msgid "Your transaction has been completed."
 msgstr "트랜잭션이 완료되었습니다."
+
+msgid "Made 1 on-chain lookup"
+msgstr "온체인 조회 1회를 완료함"
 
 msgid "Unified Account Ratio"
 msgstr "통합 계정 비율"
@@ -1834,17 +3176,33 @@ msgstr "예측 마켓"
 msgid "Address copied"
 msgstr "주소가 복사되었습니다"
 
+msgid "Ask Question"
+msgstr "질문하기"
+
 msgid "Your transaction failed."
 msgstr "트랜잭션이 실패했습니다."
 
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
 msgstr "시가총액 {formattedMarketCap}; 24시간 변동 {formattedPriceChange}"
 
+msgid "Top traders (accounts)"
+msgstr "상위 트레이더 (계정)"
+
 msgid "Take Profit / Stop Loss"
 msgstr "테이크 프로핏 / 스탑 로스"
 
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+msgid "Call the contract at {0}"
+msgstr "{0}의 컨트랙트 호출"
+
 msgid "Change Email"
 msgstr "이메일 변경"
+
+msgid "Bio should be at least {extra} characters"
+msgstr "소개는 최소 {extra}자 이상이어야 합니다"
+
+msgid "Fear and Greed"
+msgstr "공포와 탐욕 지수"
 
 msgid "Buy {outcome}"
 msgstr "{outcome} 매수"
@@ -1864,6 +3222,12 @@ msgstr "스왑"
 msgid "Connect wallet"
 msgstr "지갑 연결"
 
+msgid "Good response"
+msgstr "좋은 응답"
+
+msgid "Binance BTC Long/Short Ratio (12h)"
+msgstr "Binance BTC 롱/숏 비율 (12시간)"
+
 msgid "Approve service fee"
 msgstr "서비스 수수료 승인"
 
@@ -1872,6 +3236,9 @@ msgstr "안전하게 보관하고 공유하지 마세요"
 
 msgid "Limit Close"
 msgstr "지정가 청산"
+
+msgid "Tue"
+msgstr "화"
 
 msgid "This request does not come from Firefly. Only continue if you trust this site and understand what you are signing."
 msgstr "이 요청은 Firefly에서 보낸 것이 아닙니다. 이 사이트를 신뢰하고 서명하는 내용을 이해하는 경우에만 계속하세요."
@@ -1882,9 +3249,28 @@ msgstr "유효한 청산 수량을 입력하세요."
 msgid "Enter a valid margin amount with no more than 2 decimal places."
 msgstr "소수점 이하 2자리 이내의 유효한 증거금 금액을 입력하세요."
 
+msgid "Your sign-in process was interrupted, please try again"
+msgstr "로그인 과정이 중단되었습니다. 다시 시도해 주세요"
+
+msgid "Sentiment"
+msgstr "심리"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
+msgstr "무제한 승인입니다. 승인이 철회될 때까지 {0}은(는) 추가 확인 없이 언제든지 이 토큰을 지갑에서 이동할 수 있습니다."
+
 #. placeholder {0}: flow.to ? formatPortfolioUSD(perAccount[flow.to] ?? 0) : '-'
 msgid "Balance: {0}"
 msgstr "잔액: {0}"
+
+msgid "Return"
+msgstr "수익률"
+
+msgid "Cancelled"
+msgstr "취소됨"
+
+msgid "Streaming Error"
+msgstr "스트리밍 오류"
 
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "자금이 Firefly 지갑으로 출금되었습니다."
@@ -1898,6 +3284,9 @@ msgstr "무기한 계약"
 msgid "Contract call"
 msgstr "컨트랙트 호출"
 
+msgid "24h"
+msgstr "24시간"
+
 msgid "New Total"
 msgstr "새 총액"
 
@@ -1907,8 +3296,14 @@ msgstr "최소 {minimumAmount} 입력"
 msgid "Good Till Canceled"
 msgstr "취소 시까지 유효"
 
+msgid "Flows"
+msgstr "자금 흐름"
+
 msgid "Order remains open until filled or canceled."
 msgstr "체결되거나 취소될 때까지 주문이 유지됩니다."
+
+msgid "Get Feed"
+msgstr "피드 가져오기"
 
 msgid "Connecting Wallets"
 msgstr "지갑 연결하기"
@@ -1931,6 +3326,9 @@ msgstr "이체가 제출되었습니다. 곧 Hyperliquid에 표시됩니다."
 msgid "Mark Price"
 msgstr "마크 가격"
 
+msgid "{displayName} authorization timed out."
+msgstr "{displayName} 인증 시간이 초과되었습니다."
+
 msgid "Select Token"
 msgstr "토큰 선택"
 
@@ -1941,6 +3339,9 @@ msgstr "{0}주"
 msgid "Will receive"
 msgstr "받을 금액"
 
+msgid "Members"
+msgstr "멤버"
+
 msgid "Value"
 msgstr "금액"
 
@@ -1949,6 +3350,9 @@ msgstr "빠른 매수"
 
 msgid "Auto Redeem disabled."
 msgstr "자동 상환이 비활성화되었습니다."
+
+msgid "tokens"
+msgstr "토큰"
 
 msgid "Your tokens"
 msgstr "내 토큰"
@@ -1964,8 +3368,19 @@ msgstr "트리거 조건"
 msgid "Please enter a valid email address."
 msgstr "유효한 이메일 주소를 입력해 주세요."
 
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "게시물, 토큰, DAO, 예측을 하나의 계정으로"
+
+#. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
+msgid "Like"
+msgid_plural "Likes"
+msgstr[0] "좋아요"
+
 msgid "Sell {outcome}"
 msgstr "{outcome} 매도"
+
+msgid "GIF"
+msgstr "GIF"
 
 msgid "Add to Position"
 msgstr "포지션에 추가"
@@ -1973,11 +3388,20 @@ msgstr "포지션에 추가"
 msgid "Unable to verify account mode"
 msgstr "계정 모드를 확인할 수 없습니다"
 
+msgid "Failed to load video source. Format may be unsupported."
+msgstr "동영상 소스를 불러오지 못했습니다. 지원되지 않는 형식일 수 있습니다."
+
+msgid "Polymarket Trader"
+msgstr "Polymarket 트레이더"
+
 msgid "Predictions Account"
 msgstr "예측 마켓 계정"
 
 msgid "Reset PIN Code"
 msgstr "PIN 코드 재설정"
+
+msgid "Press Tab to select the highlighted command"
+msgstr "Tab 키를 눌러 강조된 명령어 선택"
 
 msgid "Hide unusual activities"
 msgstr "비정상 활동 숨기기"
@@ -1994,8 +3418,15 @@ msgstr "전체 종료"
 msgid "This market may have been removed or the link is invalid."
 msgstr "이 마켓이 삭제되었거나 링크가 유효하지 않을 수 있습니다."
 
+msgid "Followers"
+msgstr "팔로워"
+
 msgid "Current Margin"
 msgstr "현재 마진"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
+msgstr "이렇게 하면 {0}이(가) 추가 확인 없이 이 토큰을 지갑에서 이동할 수 있습니다. 사용되거나 철회될 때까지 유효합니다."
 
 msgid "Trading Activities"
 msgstr "거래 활동"
@@ -2006,8 +3437,14 @@ msgstr "포지션이 없어요"
 msgid "Lost"
 msgstr "손실"
 
+msgid "Clear"
+msgstr "지우기"
+
 msgid "Message"
 msgstr "메시지"
+
+msgid "Running command"
+msgstr "명령 실행 중"
 
 msgid "Text"
 msgstr "텍스트"
@@ -2021,8 +3458,14 @@ msgstr "계속"
 msgid "Chain"
 msgstr "체인"
 
+msgid "Working…"
+msgstr "작업 중…"
+
 msgid "We will find the lowest slippage for a successful swap"
 msgstr "스왑 성공을 위한 최저 슬리피지를 찾아드립니다"
+
+msgid "Editing {files} files"
+msgstr "파일 {files}개 편집 중"
 
 msgid "Sell"
 msgstr "매도"
@@ -2036,14 +3479,35 @@ msgstr "<0>CEX</0>에서 직접 전송할 수 없으며 최소 <1>${minDepositUs
 msgid "The market is marked as closed."
 msgstr "이 마켓은 종료된 것으로 표시되어 있습니다."
 
+msgid "Making {count} trade lookups"
+msgstr "거래 조회 {count}회 진행 중"
+
 msgid "Set a PIN to secure your assets. This code will be used to confirm transactions."
 msgstr "자산 보호를 위해 PIN을 설정하세요. 이 코드는 트랜잭션 확인에 사용됩니다."
+
+msgid "Type filter"
+msgstr "유형 필터"
+
+msgid "Fri"
+msgstr "금"
 
 msgid "Unable to enable trading. Please try again."
 msgstr "거래를 활성화할 수 없습니다. 다시 시도하세요."
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
+msgstr "{who}이(가) {0} 주소의 토큰을 무제한으로 사용하도록 승인"
+
 msgid "PIN is extremely strong."
 msgstr "PIN이 매우 강력합니다."
+
+msgid "No dispute"
+msgstr "분쟁 없음"
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+#. placeholder {1}: formatUnits(value.toString(), 18)
+msgid "Call the contract at {0} with {1} {symbol}"
+msgstr "{1} {symbol}(으)로 {0}의 컨트랙트 호출"
 
 msgid "Add Funds"
 msgstr "자금 추가"
@@ -2051,8 +3515,20 @@ msgstr "자금 추가"
 msgid "Expand chart"
 msgstr "차트 펼치기"
 
+msgid "Checked {count} markets"
+msgstr "마켓 {count}개를 확인함"
+
 msgid "Collapse position"
 msgstr "포지션 접기"
+
+msgid "Yesterday"
+msgstr "어제"
+
+msgid "Opening {count} site previews"
+msgstr "사이트 미리보기 {count}개 여는 중"
+
+msgid "Read Skill"
+msgstr "스킬 읽기"
 
 msgid "Post"
 msgstr "게시"
@@ -2060,8 +3536,20 @@ msgstr "게시"
 msgid "Increase limit price"
 msgstr "지정가 올리기"
 
+msgid "BTC Block Reward"
+msgstr "BTC 블록 보상"
+
+msgid "Fear and Greed Index"
+msgstr "공포와 탐욕 지수"
+
 msgid "Trading on Firefly"
 msgstr "Firefly에서 거래하기"
+
+msgid "Following"
+msgstr "팔로잉"
+
+msgid "{displayName} connected."
+msgstr "{displayName}이(가) 연결되었습니다."
 
 msgid "Switch between USD and token amount"
 msgstr "USD와 토큰 금액 전환"
@@ -2072,11 +3560,32 @@ msgstr "출금 준비 중..."
 msgid "Fiat On-Ramp"
 msgstr "법정화폐 입금"
 
+msgid "Loaded {count} skills"
+msgstr "스킬 {count}개를 불러옴"
+
 msgid "Available:"
 msgstr "사용 가능:"
 
+msgid "Display Name should not exceed {extra} characters"
+msgstr "표시 이름은 {extra}자를 초과할 수 없습니다"
+
+msgid "Altcoin Market Cap and Volume"
+msgstr "알트코인 시가총액 및 거래량"
+
+msgid "Stop"
+msgstr "중지"
+
+msgid "Opened {count} site previews"
+msgstr "사이트 미리보기 {count}개를 염"
+
+msgid "Loaded 1 skill"
+msgstr "스킬 1개를 불러옴"
+
 msgid "Enter Amount"
 msgstr "금액 입력"
+
+msgid "Search..."
+msgstr "검색..."
 
 msgid "Function"
 msgstr "함수"
@@ -2087,8 +3596,14 @@ msgstr "검색 실패. 다시 시도해 주세요."
 msgid "Decrease limit price"
 msgstr "지정가 내리기"
 
+msgid "Loading"
+msgstr "불러오는 중"
+
 msgid "Reduce Only order is too large."
 msgstr "축소 전용 주문 수량이 너무 큽니다."
+
+msgid "Uniswap V3 Liquidity"
+msgstr "Uniswap V3 유동성"
 
 msgid "Transaction completed!"
 msgstr "트랜잭션 완료!"
@@ -2098,6 +3613,9 @@ msgstr "지정가"
 
 msgid "Position settings updated."
 msgstr "포지션 설정이 업데이트되었습니다."
+
+msgid "GIFs"
+msgstr "GIF"
 
 msgid "Swap faster by skipping the review step"
 msgstr "검토 단계를 건너뛰어 더 빠르게 스왑"
@@ -2128,14 +3646,31 @@ msgstr "닫기"
 msgid "{0} of {1} positions will be closed"
 msgstr "{1}개 중 {0}개 포지션이 종료됩니다"
 
+msgid "Chats you bookmark will appear here."
+msgstr "북마크한 채팅이 여기에 표시됩니다."
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
+msgid "# post"
+msgid_plural "# posts"
+msgstr[0] "게시물 #개"
+
+msgid "Running {count} commands"
+msgstr "명령 {count}개 실행 중"
+
 msgid "Security & Privacy"
 msgstr "보안 및 개인정보"
 
 msgid "Checking account mode…"
 msgstr "계정 모드 확인 중…"
 
+msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
+msgstr "DeFiUnited에 {formattedAmount} {symbol} 기부함"
+
 msgid "Approve"
 msgstr "승인"
+
+msgid "Share"
+msgstr "공유"
 
 #. placeholder {0}: formatPriceToCents(position.avg_price, 1)
 msgid "Avg {0}"
@@ -2146,6 +3681,13 @@ msgstr "방법 선택"
 
 msgid "Current settings"
 msgstr "현재 설정"
+
+msgid "Show results"
+msgstr "결과 보기"
+
+#. placeholder {0}: nFormatter(stats.replies)
+msgid "{0} replies"
+msgstr "답글 {0}"
 
 msgid "Maint. Margin"
 msgstr "유지 마진"
@@ -2159,6 +3701,9 @@ msgstr "이체"
 msgid "Failed to cancel order"
 msgstr "주문 취소 실패"
 
+msgid "Made {etherscanCount} Etherscan requests"
+msgstr "Etherscan 요청 {etherscanCount}회를 완료함"
+
 msgid "Expand position"
 msgstr "포지션 펼치기"
 
@@ -2168,8 +3713,19 @@ msgstr "유효하지 않은 지갑 주소입니다"
 msgid "Show QR code"
 msgstr "QR 코드 표시"
 
+msgid "BTC Mining Difficulty"
+msgstr "BTC 채굴 난이도"
+
+msgid "Allowance token"
+msgstr "허용량 토큰"
+
 msgid "Search network"
 msgstr "네트워크 검색"
 
 msgid "Trading Suspended"
 msgstr "거래 중단"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
+msgid "# wallet"
+msgid_plural "# wallets"
+msgstr[0] "지갑 #개"
