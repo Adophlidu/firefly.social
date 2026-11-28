@@ -732,25 +732,25 @@ Packages with Single Version
  @oxc-resolver/binding-wasm32-wasi@11.24.2
  @oxc-resolver/binding-win32-arm64-msvc@11.24.2
  @oxc-resolver/binding-win32-x64-msvc@11.24.2
- @pandacss/config@1.12.2
- @pandacss/core@1.12.2
- @pandacss/dev@1.12.2
- @pandacss/extractor@1.12.2
- @pandacss/generator@1.12.2
- @pandacss/is-valid-prop@1.12.2
- @pandacss/logger@1.12.2
- @pandacss/node@1.12.2
- @pandacss/parser@1.12.2
- @pandacss/plugin-lightningcss@1.12.2
- @pandacss/plugin-svelte@1.12.2
- @pandacss/plugin-vue@1.12.2
- @pandacss/postcss@1.12.2
- @pandacss/preset-base@1.12.2
- @pandacss/preset-panda@1.12.2
- @pandacss/reporter@1.12.2
- @pandacss/shared@1.12.2
- @pandacss/token-dictionary@1.12.2
- @pandacss/types@1.12.2
+ @pandacss/config@1.12.3
+ @pandacss/core@1.12.3
+ @pandacss/dev@1.12.3
+ @pandacss/extractor@1.12.3
+ @pandacss/generator@1.12.3
+ @pandacss/is-valid-prop@1.12.3
+ @pandacss/logger@1.12.3
+ @pandacss/node@1.12.3
+ @pandacss/parser@1.12.3
+ @pandacss/plugin-lightningcss@1.12.3
+ @pandacss/plugin-svelte@1.12.3
+ @pandacss/plugin-vue@1.12.3
+ @pandacss/postcss@1.12.3
+ @pandacss/preset-base@1.12.3
+ @pandacss/preset-panda@1.12.3
+ @pandacss/reporter@1.12.3
+ @pandacss/shared@1.12.3
+ @pandacss/token-dictionary@1.12.3
+ @pandacss/types@1.12.3
  @panva/hkdf@1.2.1
  @parcel/watcher@2.6.0
  @parcel/watcher-android-arm64@2.6.0
@@ -1031,16 +1031,16 @@ Packages with Single Version
  @tanstack/react-query-next-experimental@5.85.9
  @tanstack/react-ranger@0.0.5
 *@tanstack/react-router@1.170.46
-*@tanstack/react-start@1.169.5
+*@tanstack/react-start@1.169.7
  @tanstack/react-start-client@1.168.45
- @tanstack/react-start-rsc@0.1.66
+ @tanstack/react-start-rsc@0.1.68
  @tanstack/react-start-server@1.167.52
  @tanstack/react-store@0.11.2
  @tanstack/react-virtual@3.14.2
  @tanstack/router-core@1.171.39
  @tanstack/start-client-core@1.170.39
  @tanstack/start-fn-stubs@1.162.0
- @tanstack/start-plugin-core@1.171.56
+ @tanstack/start-plugin-core@1.172.0
  @tanstack/start-server-core@1.169.45
  @tanstack/start-storage-context@1.167.41
  @tanstack/store@0.11.2
