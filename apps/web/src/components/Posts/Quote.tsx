@@ -37,10 +37,7 @@ export const Quote = memo<QuoteProps>(function Quote({
             initial={!disableAnimate ? { opacity: 0 } : false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className={cn(
-                'mt-3 cursor-pointer rounded-2xl border border-line p-3 transition-colors hover:border-secondaryLine',
-                className,
-            )}
+            className={cn('mt-3 cursor-pointer rounded-2xl border border-line p-3', className)}
             onClick={(event) => {
                 event.stopPropagation();
 
