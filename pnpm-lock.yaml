@@ -293,8 +293,8 @@ importers:
         version: 3.49.0
     devDependencies:
       '@masknet/eslint-plugin':
-        specifier: 0.5.5
-        version: 0.5.5(eslint@9.39.5(jiti@1.21.7)(supports-color@10.2.2))
+        specifier: 0.5.6
+        version: 0.5.6(eslint@9.39.5(jiti@1.21.7)(supports-color@10.2.2))
       '@next/eslint-plugin-next':
         specifier: ^16.2.12
         version: 16.2.12
@@ -5440,8 +5440,8 @@ packages:
   '@lit/reactive-element@2.1.2':
     resolution: {integrity: sha512-pbCDiVMnne1lYUIaYNN5wrwQXDtHaYtg7YEFPeW+hws6U47WeFvISGUWekPGKWOP1ygrs0ef0o1VJMk1exos5A==}
 
-  '@masknet/eslint-plugin@0.5.5':
-    resolution: {integrity: sha512-GR8IruiohY85K460DPhDlUVk0iGzgvQB1P0gQ3c13TcS76XdJZz/dBEgKgTr1fbq0+sfA/UWfrYjRMMqYAYuEg==}
+  '@masknet/eslint-plugin@0.5.6':
+    resolution: {integrity: sha512-D1MM5eSIk3q4bwjM5b91axyGKTYqoZZqwnwMTX/5i87/Ut1yWZOQdTSSTj+izV6JoCrcslHR4aosYyZrcAIWbg==}
     engines: {node: '>= 22'}
     peerDependencies:
       eslint: '>= 10'
@@ -18637,7 +18637,7 @@ snapshots:
     dependencies:
       '@lit-labs/ssr-dom-shim': 1.6.0
 
-  '@masknet/eslint-plugin@0.5.5(eslint@9.39.5(jiti@1.21.7)(supports-color@10.2.2))':
+  '@masknet/eslint-plugin@0.5.6(eslint@9.39.5(jiti@1.21.7)(supports-color@10.2.2))':
     dependencies:
       eslint: 9.39.5(jiti@1.21.7)(supports-color@10.2.2)
 
@@ -32175,7 +32175,7 @@ time:
   '@lingui/react@6.9.1': '2026-10-09T12:46:11.244Z'
   '@lingui/swc-plugin@6.7.1': '2026-10-08T14:53:02.933Z'
   '@lingui/vite-plugin@6.9.1': '2026-10-09T12:44:47.896Z'
-  '@masknet/eslint-plugin@0.5.5': '2026-08-12T08:38:36.983Z'
+  '@masknet/eslint-plugin@0.5.6': '2026-11-17T15:36:27.390Z'
   '@napi-rs/image@1.7.0': '2023-09-27T03:49:48.940Z'
   '@next/eslint-plugin-next@16.2.12': '2026-07-25T20:44:15.537Z'
   '@next/third-parties@16.4.6': '2026-11-09T20:27:34.054Z'
