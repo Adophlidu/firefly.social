@@ -2,6 +2,7 @@
 
 import {
     captureException,
+    classifyError,
     ExceptionId,
     isChunkErrorReloadExhausted,
     isChunkLoadError,
@@ -55,7 +56,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         const isChunk = isChunkLoadError(error);
 
         // Report the error with component stack information
-        captureException(isChunk ? ExceptionId.CHUNK_LOAD_ERROR : ExceptionId.UI_CRASH, error, {
+        captureException(classifyError(error, ExceptionId.UI_CRASH), error, {
             handler: 'ErrorBoundary.tsx',
             componentStack: errorInfo.componentStack?.substring(0, 1000) ?? 'unavailable',
         });

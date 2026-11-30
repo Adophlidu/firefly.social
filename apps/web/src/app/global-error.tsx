@@ -2,6 +2,7 @@
 
 import { PageRoute } from '@dimensiondev/enums';
 import {
+    classifyError,
     ExceptionId,
     isChunkErrorReloadExhausted,
     isChunkLoadError,
@@ -51,11 +52,7 @@ export default function GlobalError({ error, retry }: { error: Error & { digest?
     const isFlight = isFlightStreamError(error);
 
     useReportErrorOnce(error, {
-        exceptionId: isChunk
-            ? ExceptionId.CHUNK_LOAD_ERROR
-            : isFlight
-              ? ExceptionId.FLIGHT_STREAM_ERROR
-              : ExceptionId.UI_CRASH,
+        exceptionId: classifyError(error, ExceptionId.UI_CRASH),
         tags: {
             handler: 'global-error.tsx',
             digest: error?.digest ?? 'none',

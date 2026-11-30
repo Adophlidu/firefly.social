@@ -1,6 +1,7 @@
 'use client';
 
 import {
+    classifyError,
     ExceptionId,
     isChunkErrorReloadExhausted,
     isChunkLoadError,
@@ -25,11 +26,7 @@ export function RouteError({ error, retry }: Props) {
     const isFlight = isFlightStreamError(error);
 
     useReportErrorOnce(error, {
-        exceptionId: isChunk
-            ? ExceptionId.CHUNK_LOAD_ERROR
-            : isFlight
-              ? ExceptionId.FLIGHT_STREAM_ERROR
-              : ExceptionId.UI_CRASH,
+        exceptionId: classifyError(error, ExceptionId.UI_CRASH),
         tags: { handler: 'error.tsx', pathname: pathname ?? '' },
     });
 
