@@ -10,7 +10,7 @@ const { errorHandler, reportError } = vi.hoisted(() => ({
 
 vi.mock('@dimensiondev/exception-tracker', () => ({
     ExceptionId: { CHUNK_LOAD_ERROR: 'chunk-load-error', UI_CRASH: 'ui-crash' },
-    isChunkLoadError: vi.fn(() => false),
+    classifyError: vi.fn((_error: Error, defaultId: string) => defaultId),
 }));
 vi.mock('@dimensiondev/exception-tracker/client', () => ({ useReportErrorOnce: reportError }));
 vi.mock('#/components/ErrorHandler.js', () => ({ ErrorHandler: errorHandler }));
