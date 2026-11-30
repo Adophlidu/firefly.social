@@ -22,14 +22,15 @@ export async function bindOrRestoreFireflySession(session: Session, signal?: Abo
             '[bindOrRestoreFireflySession] Failed to bind farcaster session with firefly.',
         );
     } catch (error) {
+        // skip if the error is due to the session being aborted (a cancel, not a failure)
+        if (AbortError.is(error)) throw error;
+
         captureException(ExceptionId.CUSTOM_ERROR, error, {
             type: 'bind_or_restore_firefly_session',
             profileId: session.profileId,
             sessionType: session.type,
         });
 
-        // skip if the error is due to the session being aborted
-        if (AbortError.is(error)) throw error;
         if (error instanceof FarcasterPatchSignerError) throw error;
         if (error instanceof FireflyBindTimeoutError) throw error;
 

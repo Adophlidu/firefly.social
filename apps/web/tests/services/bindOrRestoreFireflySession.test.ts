@@ -64,4 +64,15 @@ describe('bindOrRestoreFireflySession', () => {
         expect(result).toEqual({ token: 'restored' });
         expect(mocks.captureException).toHaveBeenCalledOnce();
     });
+
+    // Safari rejects an aborted fetch with a DOMException named AbortError, message "Fetch is aborted".
+    it('rethrows an abort without reporting it', async () => {
+        mocks.session = { token: 'existing' };
+        const abort = new DOMException('Fetch is aborted', 'AbortError');
+        mocks.bind.mockRejectedValueOnce(abort);
+
+        await expect(bindOrRestoreFireflySession(socialSession)).rejects.toBe(abort);
+        expect(mocks.captureException).not.toHaveBeenCalled();
+        expect(mocks.restore).not.toHaveBeenCalled();
+    });
 });
