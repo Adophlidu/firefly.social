@@ -237,6 +237,14 @@ export class SessionExpiredError extends Error {
 }
 
 /**
+ * Thrown after a cross-post when some platforms failed. The failure has already
+ * been shown to the user with a retry prompt, so the caller can stop here.
+ */
+export class PostFailedError extends Error {
+    override name = 'PostFailedError';
+}
+
+/**
  * Thrown when a Lens post/reply/quote fails to publish because the author
  * hasn't joined the club (Lens group) it's gated behind.
  */

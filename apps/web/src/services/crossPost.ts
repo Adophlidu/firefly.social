@@ -8,7 +8,7 @@ import { produce } from 'immer';
 import { compact, difference, first } from 'lodash-es';
 
 import { queryClient } from '#/configs/queryClient.js';
-import { LensClubGatedError, SessionExpiredError } from '#/constants/error.js';
+import { LensClubGatedError, PostFailedError, SessionExpiredError } from '#/constants/error.js';
 import { closeSnackbar } from '#/controllers/openSnackbar.js';
 import { canQuotePost } from '#/helpers/canQuotePost.js';
 import { readChars } from '#/helpers/chars.js';
@@ -389,7 +389,7 @@ export async function crossPost(
         }
 
         if (failedAt.length) {
-            throw new Error(
+            throw new PostFailedError(
                 [
                     `Failed to post on: ${resolveSourcesName(failedAt)}`,
                     ...compact(allErrors).map(getDetailedErrorMessage),

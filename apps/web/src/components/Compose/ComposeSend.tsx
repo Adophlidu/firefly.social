@@ -18,6 +18,7 @@ import { type HTMLProps, useMemo, useState } from 'react';
 
 import { AddThread } from '#/components/Compose/ComposeActions/AddThread.js';
 import { queryClient } from '#/configs/queryClient.js';
+import { PostFailedError } from '#/constants/error.js';
 import { closeComposeModal } from '#/controllers/openComposeModal.js';
 import { openPostRestrictionModal } from '#/controllers/openPostRestrictionModal.js';
 import { getLensPostRestrictionChannel } from '#/helpers/getLensPostRestrictionChannel.js';
@@ -113,6 +114,8 @@ export function ComposeSend(_props: ComposeSendProps) {
                 });
             } catch (error) {
                 if (error instanceof ConnectorNotConnectedError) return;
+                // Already shown as a retry snackbar; rethrowing only produced an unhandled rejection.
+                if (error instanceof PostFailedError) return;
                 throw error;
             }
         },

@@ -6,7 +6,7 @@ import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { plural, t } from '@lingui/core/macro';
 import { compact, difference, first } from 'lodash-es';
 
-import { LensClubGatedError } from '#/constants/error.js';
+import { LensClubGatedError, PostFailedError } from '#/constants/error.js';
 import { closeSnackbar } from '#/controllers/openSnackbar.js';
 import {
     enqueueErrorsMessage,
@@ -200,5 +200,5 @@ export async function crossPostThread({ progressCallback, isRetry = false, signa
         });
     }
 
-    if (failedAt.length) throw new Error(`Failed to post on: ${resolveSourcesName(failedAt)}.`);
+    if (failedAt.length) throw new PostFailedError(`Failed to post on: ${resolveSourcesName(failedAt)}.`);
 }
