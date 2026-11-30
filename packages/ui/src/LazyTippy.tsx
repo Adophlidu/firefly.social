@@ -8,6 +8,7 @@ import {
     type Ref,
     useCallback,
     useEffect,
+    useRef,
     useState,
 } from 'react';
 
@@ -34,6 +35,7 @@ export function LazyTippy({ children, onCreate, ...props }: TippyProps) {
     const lazy = canArmLazily(props);
     const [armed, setArmed] = useState(false);
     const [node, setNode] = useState<Element | null>(null);
+    const armEventRef = useRef<MouseEvent | null>(null);
     const childRef = isValidElement<{ ref?: Ref<Element> }>(children) ? children.props.ref : undefined;
     const setReference = useCallback(
         (element: Element | null) => {
@@ -46,7 +48,10 @@ export function LazyTippy({ children, onCreate, ...props }: TippyProps) {
     useEffect(() => {
         if (!lazy || armed || !node) return;
 
-        const arm = () => setArmed(true);
+        const arm = (event: Event) => {
+            if (event instanceof MouseEvent) armEventRef.current = event;
+            setArmed(true);
+        };
         node.addEventListener('mouseenter', arm);
         node.addEventListener('focusin', arm);
         return () => {
@@ -82,9 +87,17 @@ export function LazyTippy({ children, onCreate, ...props }: TippyProps) {
                             focused: reference.contains(document.activeElement),
                         });
                         if (!type) return;
+                        // Tippy feeds a mouse trigger to every open interactive tippy's border check, so the
+                        // replay needs the real pointer position; at (0, 0) it would close an enclosing hover card.
+                        const armEvent = armEventRef.current;
                         reference.dispatchEvent(
                             type === 'mouseenter'
-                                ? new MouseEvent(type)
+                                ? new MouseEvent(type, {
+                                      clientX: armEvent?.clientX,
+                                      clientY: armEvent?.clientY,
+                                      screenX: armEvent?.screenX,
+                                      screenY: armEvent?.screenY,
+                                  })
                                 : new FocusEvent(type, { bubbles: type === 'focusin' }),
                         );
                     }}
