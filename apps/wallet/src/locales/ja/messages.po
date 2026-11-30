@@ -229,9 +229,6 @@ msgstr "リカバリーフレーズはパスワードと同じです。絶対に
 msgid "Available to Trade"
 msgstr "取引可能額"
 
-msgid "Open"
-msgstr "開く"
-
 msgid "Enter a valid limit price."
 msgstr "有効な指値価格を入力してください。"
 
@@ -531,9 +528,6 @@ msgstr "RootData 注目人物"
 
 msgid "DefiLlama Request"
 msgstr "DefiLlama リクエスト"
-
-msgid "Mini App"
-msgstr "ミニアプリ"
 
 msgid "Tokens"
 msgstr "トークン"
@@ -2491,12 +2485,6 @@ msgstr "損益"
 
 msgid "Image Context"
 msgstr "画像コンテキスト"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "# 個のミニアプリ"
 
 msgid "Avg Price"
 msgstr "平均価格"

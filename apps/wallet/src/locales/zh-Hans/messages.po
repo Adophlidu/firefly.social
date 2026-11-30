@@ -229,9 +229,6 @@ msgstr "助记词等同于最高控制权限，请严格保密。"
 msgid "Available to Trade"
 msgstr "可用于交易"
 
-msgid "Open"
-msgstr "打开"
-
 msgid "Enter a valid limit price."
 msgstr "请输入有效的限价。"
 
@@ -531,9 +528,6 @@ msgstr "RootData 热门人物"
 
 msgid "DefiLlama Request"
 msgstr "DefiLlama 请求"
-
-msgid "Mini App"
-msgstr "小程序"
 
 msgid "Tokens"
 msgstr "代币"
@@ -2491,12 +2485,6 @@ msgstr "盈亏"
 
 msgid "Image Context"
 msgstr "图像上下文"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "# 个小程序"
 
 msgid "Avg Price"
 msgstr "均价"

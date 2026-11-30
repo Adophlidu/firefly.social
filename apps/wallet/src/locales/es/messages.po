@@ -231,9 +231,6 @@ msgstr "Su frase de recuperación es como una contraseña, manténgala en secret
 msgid "Available to Trade"
 msgstr "Disponible para operar"
 
-msgid "Open"
-msgstr "Abrir"
-
 msgid "Enter a valid limit price."
 msgstr "Introduce un precio límite válido."
 
@@ -535,9 +532,6 @@ msgstr "Personas destacadas de RootData"
 
 msgid "DefiLlama Request"
 msgstr "Solicitud de DefiLlama"
-
-msgid "Mini App"
-msgstr "Mini App"
 
 msgid "Tokens"
 msgstr "Tokens"
@@ -2504,13 +2498,6 @@ msgstr "P/G"
 
 msgid "Image Context"
 msgstr "Contexto de imagen"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "# Mini App"
-msgstr[1] "# Mini Apps"
 
 msgid "Avg Price"
 msgstr "Precio prom."

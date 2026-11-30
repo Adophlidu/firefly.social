@@ -229,7 +229,7 @@ function Spot({ Icon, width, height }: { Icon: SpotComponent; width: number; hei
         <Icon
             width={width}
             height={height}
-            className="text-illustration opacity-illustration absolute inset-0"
+            className="absolute inset-0 text-illustration opacity-illustration"
             aria-hidden
         />
     );

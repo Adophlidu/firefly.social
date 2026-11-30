@@ -229,9 +229,6 @@ msgstr "복구 구문은 비밀번호와 같으니 절대 공유하지 마세요
 msgid "Available to Trade"
 msgstr "거래 가능"
 
-msgid "Open"
-msgstr "열기"
-
 msgid "Enter a valid limit price."
 msgstr "유효한 지정가를 입력하세요."
 
@@ -531,9 +528,6 @@ msgstr "RootData 인기 인물"
 
 msgid "DefiLlama Request"
 msgstr "DefiLlama 요청"
-
-msgid "Mini App"
-msgstr "미니 앱"
 
 msgid "Tokens"
 msgstr "토큰"
@@ -2491,12 +2485,6 @@ msgstr "손익"
 
 msgid "Image Context"
 msgstr "이미지 컨텍스트"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "미니 앱 #개"
 
 msgid "Avg Price"
 msgstr "평균가"
