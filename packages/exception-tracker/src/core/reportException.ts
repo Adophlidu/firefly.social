@@ -1,7 +1,7 @@
 import { getExceptionTrackerConfig, isExceptionTrackerEnabled } from '#/config.js';
 import { getBreadcrumbsForReport } from '#/core/breadcrumbs.js';
 import { resolveTraceContextSync } from '#/core/traceContext.js';
-import { sanitizeText, scrubUrl } from '#/helpers/scrub.js';
+import { sanitizeTags, sanitizeText, scrubUrl } from '#/helpers/scrub.js';
 import type { ExceptionPayload, ExceptionTags } from '#/types.js';
 
 /**
@@ -64,7 +64,7 @@ export function reportException(payload: ExceptionPayload): boolean {
 
         // tags
         ...(tags && {
-            tags: Object.fromEntries(Object.entries(tags as ExceptionTags).map(([k, v]) => [k, String(v)])),
+            tags: sanitizeTags(tags as ExceptionTags),
         }),
     };
 

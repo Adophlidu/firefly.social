@@ -1,4 +1,4 @@
-import { truncateValue } from '#/helpers/scrub.js';
+import { redactAndTruncate, truncateValue } from '#/helpers/scrub.js';
 
 export type BreadcrumbType =
     | 'navigation'
@@ -46,7 +46,7 @@ function scrubData(data: Record<string, unknown>): Record<string, unknown> {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(data)) {
         const key = truncateValue(k, 100);
-        out[key] = SENSITIVE_DATA_KEY.test(k) ? '[REDACTED]' : truncateValue(v, 500);
+        out[key] = SENSITIVE_DATA_KEY.test(k) ? '[REDACTED]' : redactAndTruncate(v, 500);
     }
 
     return out;
@@ -77,7 +77,7 @@ export function addBreadcrumb(crumb: Omit<Breadcrumb, 'timestamp'> & { timestamp
         timestamp: crumb.timestamp ?? nowIso(),
     };
     if (crumb.category) entry.category = truncateValue(crumb.category, 100);
-    if (crumb.message) entry.message = truncateValue(crumb.message, 500);
+    if (crumb.message) entry.message = redactAndTruncate(crumb.message, 500);
     if (crumb.level) entry.level = crumb.level;
     if (crumb.data) entry.data = scrubData(crumb.data);
 

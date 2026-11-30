@@ -54,16 +54,35 @@ const ABSOLUTE_URL = /https?:\/\/[^\s"'<>)\]]+/g;
 /** Long hex values (0x + ≥40 hex chars): wallet addresses, seeds, signatures, raw transactions. */
 const LONG_HEX = /0x[0-9a-fA-F]{40,}/g;
 
+/** JWTs (base64url `{"alg"…` header, payload and optional signature), e.g. an access token in a query key. */
+const JWT = /eyJ[\w-]+\.[\w-]+(?:\.[\w-]*)?/g;
+
+/** Replace JWTs with a placeholder. Used for free-form tags and breadcrumbs, where URLs and hex stay intact. */
+export function redactTokens(text: string): string {
+    return text.replace(JWT, '[REDACTED_JWT]');
+}
+
+/** `truncateValue` after redacting tokens, so truncation cannot leave half a token behind. */
+export function redactAndTruncate(value: unknown, max = 500): string {
+    return truncateValue(redactTokens(coerceToString(value)), max);
+}
+
 /**
  * Redact sensitive data from free-form error text (message / stack trace):
  * - strips query strings and fragments from embedded URLs (drops token=…, query=…)
  * - truncates long hex values to a 10-char prefix + [REDACTED] (keeps enough for correlation)
+ * - replaces JWTs with [REDACTED_JWT]
  */
 export function sanitizeText(text: string | undefined | null): string {
     if (!text) return '';
-    return text
+    return redactTokens(text)
         .replace(ABSOLUTE_URL, (url) => scrubUrl(url))
         .replace(LONG_HEX, (hex) => `${hex.slice(0, 10)}…[REDACTED]`);
+}
+
+/** Stringify tag values and redact tokens in them. */
+export function sanitizeTags(tags: Record<string, unknown>): Record<string, string> {
+    return Object.fromEntries(Object.entries(tags).map(([k, v]) => [k, redactTokens(String(v))]));
 }
 
 /** Redact sensitive headers; returns a shallow copy of the safe header values. */

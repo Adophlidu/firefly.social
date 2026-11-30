@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { sanitizeText, scrubHeaders, scrubUrl, truncateValue } from '#/helpers/scrub.js';
+import {
+    redactAndTruncate,
+    redactTokens,
+    sanitizeTags,
+    sanitizeText,
+    scrubHeaders,
+    scrubUrl,
+    truncateValue,
+} from '#/helpers/scrub.js';
+
+const JWT = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50X2lkIjoiZTY1ZCJ9.c2lnbmF0dXJlLXZhbHVl_-x';
 
 describe('truncateValue', () => {
     it('passes strings through unchanged when under the limit', () => {
@@ -120,5 +130,36 @@ describe('scrubHeaders', () => {
 
     it('returns {} for nullish input', () => {
         expect(scrubHeaders(null)).toEqual({});
+    });
+});
+
+describe('redactTokens', () => {
+    it('replaces a JWT inside a serialized query key', () => {
+        expect(redactTokens(`["cs2-major","state","${JWT}"]`)).toBe('["cs2-major","state","[REDACTED_JWT]"]');
+    });
+
+    it('leaves text without tokens untouched', () => {
+        expect(redactTokens('["hidden-tokens"]')).toBe('["hidden-tokens"]');
+    });
+});
+
+describe('redactAndTruncate', () => {
+    it('redacts before truncating so no token prefix survives', () => {
+        expect(redactAndTruncate(['state', JWT], 30)).toBe('["state","[REDACTED_JWT]"]');
+    });
+});
+
+describe('sanitizeTags', () => {
+    it('stringifies values and redacts tokens', () => {
+        expect(sanitizeTags({ queryKey: `["state","${JWT}"]`, count: 2 })).toEqual({
+            queryKey: '["state","[REDACTED_JWT]"]',
+            count: '2',
+        });
+    });
+});
+
+describe('sanitizeText tokens', () => {
+    it('redacts JWTs in error text', () => {
+        expect(sanitizeText(`Bearer ${JWT} rejected`)).toBe('Bearer [REDACTED_JWT] rejected');
     });
 });
