@@ -15,11 +15,11 @@ import type { TwitterSession } from '#/providers/twitter/Session.js';
 import { removeAccountsByProfiles } from '#/services/account.js';
 import { useTwitterProfileStore } from '#/store/useProfileStore/useTwitterProfileStore.js';
 
-// The X (Twitter) developer-account app key that was rotated out; sessions still carrying it need to reconnect.
-const LEGACY_TWITTER_CONSUMER_KEY = 'cG1iCHvWUr8nwiqN43kY1QFXw'; // new: SQHSTmHDUZ3TkOiEAIzEbJsJC
+// X (Twitter) developer-account app keys that were rotated out; sessions still carrying one need to reconnect.
+const LEGACY_TWITTER_CONSUMER_KEYS = new Set(['cG1iCHvWUr8nwiqN43kY1QFXw', 'SQHSTmHDUZ3TkOiEAIzEbJsJC']);
 
 function hasStaleTwitterConsumerKey(consumerKey: string | undefined) {
-    return consumerKey === LEGACY_TWITTER_CONSUMER_KEY;
+    return !!consumerKey && LEGACY_TWITTER_CONSUMER_KEYS.has(consumerKey);
 }
 
 interface TwitterDeveloperAccountBannerProps {
