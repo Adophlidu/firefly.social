@@ -41,6 +41,7 @@ import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { usePathname } from '#/esm/navigation.js';
 import { getEncryptedPayloadFromText } from '#/helpers/getEncryptedPayloadFromText.js';
 import { getPollIdFromLink } from '#/helpers/getPollIdFromLink.js';
+import { getPostMediaLinks } from '#/helpers/getPostMediaLinks.js';
 import { getPostUrl } from '#/helpers/getPostUrl.js';
 import { setPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { resolveOembedUrl } from '#/helpers/resolveOembedUrl.js';
@@ -164,15 +165,27 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
         return attachments.filter((x) => x.uri !== payloadImage);
     }, [attachments, payloadImage]);
 
+    const oembedUrl = resolveOembedUrl(post);
+    const pollId = oembedUrl ? getPollIdFromLink(oembedUrl, post.source) : undefined;
+    const hasEncryptedPayload = !!redPacketMetadata;
+
+    const mediaLinks = useMemo(
+        () =>
+            isParsingRedPacket || hideAttachments
+                ? undefined
+                : getPostMediaLinks(post, availableAttachments, {
+                      hasRpPayload: hasEncryptedPayload,
+                      hasPoll: !!pollId,
+                  }),
+        [post, availableAttachments, hasEncryptedPayload, pollId, isParsingRedPacket, hideAttachments],
+    );
+
     const showAttachments =
-        (availableAttachments.length > 0 || !!metadata.content?.asset) && (!hasRedpacket || !isParsingRedPacket);
+        (availableAttachments.length > 0 || !!metadata.content?.asset || !!mediaLinks?.mediaUrls.length) &&
+        (!hasRedpacket || !isParsingRedPacket);
 
     const noLeftPadding = (isDetail && !indentDetailBody) || isMedium || disablePadding;
 
-    const oembedUrl = resolveOembedUrl(post);
-    const pollId = oembedUrl ? getPollIdFromLink(oembedUrl, post.source) : undefined;
-
-    const hasEncryptedPayload = !!redPacketMetadata;
     const EncryptedContent = useMemo(() => {
         if (!seen || isInCompose || !redPacketMetadata) return null;
 
@@ -204,6 +217,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
                 hasRpPayload={!!hasEncryptedPayload}
                 hasPoll={!!pollId}
                 isDetail={isDetail}
+                excludeUrls={mediaLinks?.mediaUrls}
                 post={post}
             />
         ) : null;
@@ -225,6 +239,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
                         post={post}
                         attachments={availableAttachments}
                         isQuote={!!metadata.content?.content?.length}
+                        mediaLinks={mediaLinks}
                     />
                 ) : null}
                 {LinksContent}
@@ -320,7 +335,12 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
             ) : null}
 
             {showAttachments && !hideAttachments ? (
-                <Attachments post={post} attachments={availableAttachments} isDetail={isDetail} />
+                <Attachments
+                    post={post}
+                    attachments={availableAttachments}
+                    isDetail={isDetail}
+                    mediaLinks={mediaLinks}
+                />
             ) : null}
 
             {post.isAI ? <MadeWithAITag /> : null}

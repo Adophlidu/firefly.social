@@ -1,5 +1,6 @@
 'use client';
 
+import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SUPPORTED_MULTIPLE_EMBED_SOURCES, SUPPORTED_PREVIEW_MEDIA_TYPES } from '@dimensiondev/constants/computed';
 import { IMAGE_KIT_ATTACHMENT } from '@dimensiondev/constants/static';
 import { AttachmentType } from '@dimensiondev/enums';
@@ -14,12 +15,15 @@ import { memo, type SyntheticEvent, useCallback, useMemo } from 'react';
 
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
+import { MediaLinkTile } from '#/components/Posts/MediaLinkTile.js';
 import { SingleImage } from '#/components/Posts/SingleImage.js';
 import { VideoAsset } from '#/components/Posts/VideoAsset.js';
 import { VideoSwiper } from '#/components/Posts/VideoSwiper.js';
 import { WithPreviewLink } from '#/components/Posts/WithPreviewLink.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { formatImageUrl } from '#/helpers/formatImageUrl.js';
+import type { PostMediaLinks } from '#/helpers/getPostMediaLinks.js';
+import { GALLERY_MEDIA_TYPES } from '#/helpers/getPostPreviewAttachments.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import type { Attachment, Post } from '#/providers/types/SocialMedia.js';
 
@@ -27,6 +31,10 @@ const Audio = dynamic(() => import('#/components/Posts/Audio.js').then((module) 
 
 // Above this many images a post scrolls them horizontally in one row
 const MAX_GRID_IMAGES = 4;
+
+type MediaItem =
+    | { type: 'attachment'; attachment: Attachment; /** Index in the preview modal. */ index: number }
+    | { type: 'link'; url: string };
 
 const getClass = (size: number) => {
     if (size === 1) {
@@ -62,6 +70,8 @@ interface AttachmentsProps {
     isQuote?: boolean;
     isDetail?: boolean;
     minimal?: boolean;
+    /** Video-player links laid out with the media, counted like images. */
+    mediaLinks?: PostMediaLinks;
 }
 
 interface AttachmentGridItemProps {
@@ -107,7 +117,7 @@ const AttachmentGridItem = memo<AttachmentGridItemProps>(function AttachmentGrid
                     alt={attachment.alt ?? ''}
                 />
             ) : (
-                <div className="flex size-full flex-col overflow-hidden rounded-lg">
+                <div className="flex size-full overflow-hidden rounded-lg bg-black [&>div]:!size-full">
                     <VideoAsset
                         videoClassName="mini-video flex-1"
                         asset={attachment}
@@ -136,6 +146,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
     isQuote = false,
     isDetail = false,
     minimal = false,
+    mediaLinks,
 }) {
     const videos = attachments.filter((a) => a.type === AttachmentType.Video);
     const video: Attachment | undefined = first(videos);
@@ -146,14 +157,31 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
     });
     const asset = imageAttachments[0];
 
-    const showCarousel =
+    // Videos, GIFs and video links count as images: up to MAX_GRID_IMAGES share the grid, more scroll in a row
+    const galleryAttachments = attachments.filter((x) => GALLERY_MEDIA_TYPES.includes(x.type));
+    const linkUrls = minimal ? EMPTY_LIST : (mediaLinks?.mediaUrls ?? EMPTY_LIST);
+    const isMixedMedia =
         !minimal &&
-        imageAttachments.length > MAX_GRID_IMAGES &&
-        imageAttachments.every((x) => x.type === AttachmentType.Image);
+        galleryAttachments.length + linkUrls.length > 1 &&
+        (linkUrls.length > 0 || galleryAttachments.some((x) => x.type !== AttachmentType.Image));
+
+    const showCarousel = isMixedMedia
+        ? galleryAttachments.length + linkUrls.length > MAX_GRID_IMAGES
+        : !minimal &&
+          imageAttachments.length > MAX_GRID_IMAGES &&
+          imageAttachments.every((x) => x.type === AttachmentType.Image);
 
     const attachmentsSnapshot =
         isDetail || showCarousel ? imageAttachments : imageAttachments.slice(0, minimal ? 4 : 9);
-    const moreImageCount = imageAttachments.length - attachmentsSnapshot.length; // If it is 0 or below, there are no more images
+    const moreImageCount = isMixedMedia ? 0 : imageAttachments.length - attachmentsSnapshot.length; // If it is 0 or below, there are no more images
+
+    const mediaItems: MediaItem[] = isMixedMedia
+        ? [
+              ...galleryAttachments.map((attachment, index) => ({ type: 'attachment' as const, attachment, index })),
+              ...linkUrls.map((url) => ({ type: 'link' as const, url })),
+          ]
+        : attachmentsSnapshot.map((attachment, index) => ({ type: 'attachment' as const, attachment, index }));
+    const queryUrls = mediaLinks?.queryUrls ?? EMPTY_LIST;
 
     const handleImageError = useCallback(
         (event: SyntheticEvent<HTMLImageElement>) => {
@@ -166,6 +194,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
     );
 
     const isSoloImage =
+        !isMixedMedia &&
         !post?.metadata.content?.content &&
         attachmentsSnapshot.length === 1 &&
         attachmentsSnapshot[0].type === AttachmentType.Image;
@@ -241,7 +270,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                 'mt-2': isQuote,
             })}
         >
-            {attachmentsSnapshot.length === 1 && asset ? (
+            {!isMixedMedia && attachmentsSnapshot.length === 1 && asset ? (
                 <WithPreviewLink
                     post={post}
                     index={0}
@@ -255,49 +284,68 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                 <ImageCarousel
                     onClick={stopPropagation}
                     tileClassName="h-[288px] w-[230px]"
-                    images={attachmentsSnapshot.map((attachment, index) => ({
-                        id: `${index}-${attachment.uri}`,
-                        src: formatImageUrl(attachment.uri, IMAGE_KIT_ATTACHMENT),
-                    }))}
-                    renderImage={(img, _, index) => (
-                        <WithPreviewLink post={post} index={index}>
-                            {img}
-                        </WithPreviewLink>
+                    images={mediaItems.map((item, index) =>
+                        item.type === 'link'
+                            ? { id: `${index}-${item.url}`, src: '' }
+                            : {
+                                  id: `${index}-${item.attachment.uri}`,
+                                  src:
+                                      item.attachment.type === AttachmentType.Image
+                                          ? formatImageUrl(item.attachment.uri, IMAGE_KIT_ATTACHMENT)
+                                          : '',
+                              },
                     )}
+                    renderImage={(img, _, index) => {
+                        const item = mediaItems[index];
+                        if (item.type === 'link') return <MediaLinkTile url={item.url} queryUrls={queryUrls} />;
+                        if (item.attachment.type !== AttachmentType.Image) {
+                            return (
+                                <AttachmentGridItem
+                                    post={post}
+                                    attachment={item.attachment}
+                                    index={item.index}
+                                    minimal={minimal}
+                                    isSoloImage={false}
+                                />
+                            );
+                        }
+                        return (
+                            <WithPreviewLink post={post} index={item.index}>
+                                {img}
+                            </WithPreviewLink>
+                        );
+                    }}
                 />
-            ) : attachmentsSnapshot.length > 1 ? (
+            ) : mediaItems.length > 1 ? (
                 <div
-                    className={cn(
-                        getClass(attachmentsSnapshot.length)?.row ?? '',
-                        'grid',
-                        minimal ? 'gap-1' : 'gap-2',
-                        {
-                            'grid-flow-col': attachmentsSnapshot.length === 3,
-                            'size-[120px]': minimal && !isSoloImage,
-                        },
-                    )}
+                    className={cn(getClass(mediaItems.length)?.row ?? '', 'grid', minimal ? 'gap-1' : 'gap-2', {
+                        'grid-flow-col': mediaItems.length === 3,
+                        'size-[120px]': minimal && !isSoloImage,
+                    })}
                 >
-                    {attachmentsSnapshot.map((attachment, index) => {
-                        const isLast = attachmentsSnapshot.length === index + 1;
+                    {mediaItems.map((item, index) => {
+                        const isLast = mediaItems.length === index + 1;
                         return (
                             <div
                                 key={index}
-                                className={cn(getClass(attachmentsSnapshot.length).aspect, {
-                                    'max-h-[288px]':
-                                        (attachmentsSnapshot.length === 2 || attachmentsSnapshot.length === 4) &&
-                                        !minimal,
-                                    'row-span-2 max-h-[288px]': attachmentsSnapshot.length === 3 && index === 2,
-                                    'max-h-[138px]': attachmentsSnapshot.length === 3 && index !== 2 && !minimal,
+                                className={cn(getClass(mediaItems.length).aspect, {
+                                    'max-h-[288px]': (mediaItems.length === 2 || mediaItems.length === 4) && !minimal,
+                                    'row-span-2 max-h-[288px]': mediaItems.length === 3 && index === 2,
+                                    'max-h-[138px]': mediaItems.length === 3 && index !== 2 && !minimal,
                                     relative: isLast && moreImageCount > 0,
                                 })}
                             >
-                                <AttachmentGridItem
-                                    post={post}
-                                    attachment={attachment}
-                                    index={index}
-                                    minimal={minimal}
-                                    isSoloImage={isSoloImage}
-                                />
+                                {item.type === 'link' ? (
+                                    <MediaLinkTile url={item.url} queryUrls={queryUrls} />
+                                ) : (
+                                    <AttachmentGridItem
+                                        post={post}
+                                        attachment={item.attachment}
+                                        index={item.index}
+                                        minimal={minimal}
+                                        isSoloImage={isSoloImage}
+                                    />
+                                )}
                                 {isLast && moreImageCount > 0 ? (
                                     <div className="absolute right-0 top-0 flex size-full items-center justify-center rounded-lg bg-mainLight/50 text-white">
                                         <div className={cn('font-bold', minimal ? 'text-medium' : 'text-2xl')}>
@@ -337,7 +385,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                     </div>
                 </div>
             ) : null}
-            {video && !minimal ? (
+            {video && !minimal && !isMixedMedia ? (
                 videos.length > 1 && SUPPORTED_MULTIPLE_EMBED_SOURCES.includes(post.source) ? (
                     <VideoSwiper videos={videos} source={post.source} />
                 ) : (
@@ -346,7 +394,7 @@ export const Attachments = memo<AttachmentsProps>(function Attachments({
                     </div>
                 )
             ) : null}
-            {!video && gifAttachments.length === 1 && !minimal ? (
+            {!video && gifAttachments.length === 1 && !minimal && !isMixedMedia ? (
                 <div className="w-full overflow-hidden rounded-lg">
                     <VideoAsset asset={gifAttachments[0]} minimal={minimal} source={post.source} />
                 </div>

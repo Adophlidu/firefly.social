@@ -2,6 +2,7 @@
 
 import { SUPPORTED_MULTIPLE_EMBED_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
+import { isSameUrl } from '@dimensiondev/utils/isSameUrl';
 import { removeAtEnd } from '@dimensiondev/utils/removeAtEnd';
 import { compact, last, uniq } from 'lodash-es';
 import { memo, useEffect, useMemo } from 'react';
@@ -58,9 +59,15 @@ interface Props {
     hasPoll?: boolean;
     /** Post detail page: frames render as full cards instead of the action-bar entry. */
     isDetail?: boolean;
+    /** Links already laid out with the post's media (see getPostMediaLinks). */
+    excludeUrls?: string[];
 }
 
-function PostLinksSingle({ post, isInCompose = false, disableAnimate = false, isDetail = false }: Props) {
+function isExcludedUrl(url: string, excludeUrls?: string[]) {
+    return !!excludeUrls?.some((x) => isSameUrl(x, url));
+}
+
+function PostLinksSingle({ post, isInCompose = false, disableAnimate = false, isDetail = false, excludeUrls }: Props) {
     const url = resolveOembedUrl(post);
     const { isLoading, error, data = null } = useClassifyPostLink(url);
 
@@ -91,7 +98,8 @@ function PostLinksSingle({ post, isInCompose = false, disableAnimate = false, is
         });
     }, [data, url, content, post.source, post.postId, isLoading, hasImages]);
 
-    if (!url || isLoading || error) return null;
+    // An excluded link still runs the effect above, so it leaves the text like a rendered card.
+    if (!url || isLoading || error || isExcludedUrl(url, excludeUrls)) return null;
 
     return (
         <PostLinkContent
@@ -111,6 +119,7 @@ function PostLinksMultiple({
     disableAnimate = false,
     hasRpPayload = false,
     isDetail = false,
+    excludeUrls,
 }: Props) {
     // Stabilize the URL array so it doesn't thrash memo dependencies on every render.
     const urls = useMemo(() => resolveAllOembedUrls(post), [post]);
@@ -129,6 +138,7 @@ function PostLinksMultiple({
         const dataByUrl = new Map<string, (typeof rawData)[number]>();
 
         for (const item of rawData) {
+            if (isExcludedUrl(item.url, excludeUrls)) continue;
             const key = getResultDedupeKey(item.result);
             if (key && seenKeys.has(key)) continue;
             if (key) seenKeys.add(key);
@@ -166,6 +176,7 @@ function PostLinksMultiple({
         // O(1) lookup via Map instead of O(n) Array.find per URL.
         const openGraphs = compact(
             urls.map((url) => {
+                if (isExcludedUrl(url, excludeUrls)) return null;
                 const matched = dataByUrl.get(url);
                 if (matched?.result.oembed) return { url, result: matched.result };
                 return !matched ? { url, result: null } : null;
@@ -192,7 +203,7 @@ function PostLinksMultiple({
         const minimizeLastOpenGraph = !!lastOpenGraph && (frames.length >= 1 || otherLinks.length >= 1);
 
         return { data, frames, otherLinks, lastOpenGraph, minimizeLastOpenGraph };
-    }, [rawData, urls, hasRpPayload, hasImages]);
+    }, [rawData, urls, hasRpPayload, hasImages, excludeUrls]);
 
     // Stabilize the mapped frame list so FrameSwiper's memo() isn't defeated by a
     // freshly-mapped array on every render when `processed` hasn't changed.
@@ -238,6 +249,7 @@ export const PostLinks = memo(function PostLinks({
     hasRpPayload,
     hasPoll,
     isDetail,
+    excludeUrls,
 }: Props) {
     const urls = resolveAllOembedUrls(post);
     if (urls.length > 1 && SUPPORTED_MULTIPLE_EMBED_SOURCES.includes(post.source)) {
@@ -248,12 +260,19 @@ export const PostLinks = memo(function PostLinks({
                 disableAnimate={disableAnimate}
                 hasRpPayload={hasRpPayload}
                 isDetail={isDetail}
+                excludeUrls={excludeUrls}
             />
         );
     }
 
     return hasRpPayload || hasPoll ? null : (
-        <PostLinksSingle post={post} isInCompose={isInCompose} disableAnimate={disableAnimate} isDetail={isDetail} />
+        <PostLinksSingle
+            post={post}
+            isInCompose={isInCompose}
+            disableAnimate={disableAnimate}
+            isDetail={isDetail}
+            excludeUrls={excludeUrls}
+        />
     );
 });
 
