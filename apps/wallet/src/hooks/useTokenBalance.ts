@@ -1,3 +1,4 @@
+import { fingerprintToken } from '@dimensiondev/utils/fingerprintToken';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils/isZeroAddress';
 import { useQuery } from '@tanstack/react-query';
 import { useAtomValue } from 'jotai';
@@ -18,7 +19,7 @@ export function useTokenBalance({ address, chainId, walletAddress, refetchInterv
     const authToken = useAtomValue(fireflySessionTokenAtom);
 
     return useQuery({
-        queryKey: ['token-balance', walletAddress, chainId, address, authToken],
+        queryKey: ['token-balance', walletAddress, chainId, address, fingerprintToken(authToken)],
         queryFn: async () => {
             if (!address || !chainId || !authToken || !walletAddress) return null;
 

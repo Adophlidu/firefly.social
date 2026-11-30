@@ -1,6 +1,7 @@
 'use client';
 
 import { useNow } from '@dimensiondev/campaign/time/useNow';
+import { fingerprintToken } from '@dimensiondev/utils/fingerprintToken';
 import { useQuery } from '@tanstack/react-query';
 import type { PropsWithChildren } from 'react';
 import { useMemo } from 'react';
@@ -23,7 +24,7 @@ export function GlobalDataProvider({ children }: PropsWithChildren) {
     useAccountQuerySync(token, resetTelemetryAccountId);
 
     const stateQuery = useQuery({
-        queryKey: [...CS2_STATE_QUERY_KEY, token ?? null],
+        queryKey: [...CS2_STATE_QUERY_KEY, fingerprintToken(token ?? null)],
         // undefined = the first token read is still in flight.
         enabled: token !== undefined,
         queryFn: ({ signal }) => fetchCs2State(signal),

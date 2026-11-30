@@ -1,3 +1,4 @@
+import { fingerprintToken } from '@dimensiondev/utils/fingerprintToken';
 import { useQuery } from '@tanstack/react-query';
 
 import { useCurrentProfileFirstAvailable } from '#/hooks/useCurrentProfile.js';
@@ -10,7 +11,7 @@ export function useActivityConnections() {
     const { data: authToken } = useFireflyBridgeAuthorization();
     const { data: supported } = useFireflyBridgeSupported();
     return useQuery({
-        queryKey: ['allConnections', supported, currentProfileFirstAvailable, authToken],
+        queryKey: ['allConnections', supported, currentProfileFirstAvailable, fingerprintToken(authToken)],
         async queryFn() {
             if (supported) {
                 if (!authToken) return; // Not logged in on the mobile

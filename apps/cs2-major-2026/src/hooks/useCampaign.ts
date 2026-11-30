@@ -1,5 +1,6 @@
 'use client';
 
+import { fingerprintToken } from '@dimensiondev/utils/fingerprintToken';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { ACCOUNT_QUERY_KEY, ensurePolymarketProxyAddress } from '#/configs/campaign.js';
@@ -34,7 +35,7 @@ export function useBracket() {
 export function useLeaderboardPage(page: number) {
     const { data: token } = useLoginState();
     return useQuery({
-        queryKey: [...LEADERBOARD_QUERY_KEY, page, token ?? null],
+        queryKey: [...LEADERBOARD_QUERY_KEY, page, fingerprintToken(token ?? null)],
         enabled: token !== undefined,
         queryFn: ({ signal }) => fetchLeaderboardPage(page, LEADERBOARD_PAGE_SIZE, signal),
         placeholderData: keepPreviousData,
