@@ -1,4 +1,5 @@
 import { useCallbackRef } from '@dimensiondev/hooks/useCallbackRef';
+import { fingerprintToken } from '@dimensiondev/utils/fingerprintToken';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -29,7 +30,7 @@ export function usePollingSyncChannelStatus(options: UsePollingSyncChannelStatus
     const onExpiredRef = useCallbackRef(onExpired);
 
     const { data } = useQuery<SyncChannelStatusData | null>({
-        queryKey: ['sync-channel-status', session],
+        queryKey: ['sync-channel-status', fingerprintToken(session)],
         queryFn() {
             if (!session) return null;
             return getSyncChannelStatus(session);

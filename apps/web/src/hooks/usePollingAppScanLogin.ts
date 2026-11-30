@@ -2,6 +2,7 @@ import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useCallbackRef } from '@dimensiondev/hooks/useCallbackRef';
+import { fingerprintToken } from '@dimensiondev/utils/fingerprintToken';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -35,7 +36,8 @@ export function usePollingAppScanLogin(
     const { setAsyncStatus } = useGlobalState();
 
     const { data } = useQuery({
-        queryKey: ['desktop-session-status', session],
+        // The session alone polls the login result, so only its fingerprint goes in the key.
+        queryKey: ['desktop-session-status', fingerprintToken(session)],
         queryFn() {
             if (!session) return;
             return getDesktopStatus(session);

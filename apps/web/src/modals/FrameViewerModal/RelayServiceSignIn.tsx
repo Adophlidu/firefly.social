@@ -6,6 +6,7 @@ import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { cn } from '@dimensiondev/utils/cn';
+import { fingerprintToken } from '@dimensiondev/utils/fingerprintToken';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -59,7 +60,8 @@ export function RelayServiceSignIn() {
     });
 
     useQuery({
-        queryKey: ['farcaster-relay-sign', data?.channelToken],
+        // The channel token is sent as a Bearer token; keep it out of the key.
+        queryKey: ['farcaster-relay-sign', fingerprintToken(data?.channelToken)],
         queryFn: async () => {
             if (!data?.channelToken) return;
 
