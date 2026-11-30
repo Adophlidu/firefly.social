@@ -128,7 +128,8 @@ function handleUnhandledRejection(event: PromiseRejectionEvent): void {
         error = new Error(message);
     }
 
-    if (shouldIgnoreError(message)) {
+    // An aborted fetch rejects with name AbortError and a message like "signal is aborted without reason".
+    if (shouldIgnoreError(message) || (reason instanceof Error && reason.name === 'AbortError')) {
         return;
     }
 

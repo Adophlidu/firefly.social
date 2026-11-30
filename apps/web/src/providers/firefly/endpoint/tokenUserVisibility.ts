@@ -63,7 +63,8 @@ async function getHiddenTokenPage(size: number, cursor?: string) {
  * failures degrade to an empty list (nothing hidden) but are reported.
  */
 export async function getHiddenTokens() {
-    return runInSafeAsync(
+    // React Query rejects an undefined result, so a swallowed failure must still yield a list.
+    const list = await runInSafeAsync(
         async () => {
             const maxPages = 50;
             const pageSize = 100;
@@ -88,4 +89,5 @@ export async function getHiddenTokens() {
                 }),
         },
     );
+    return list ?? [];
 }

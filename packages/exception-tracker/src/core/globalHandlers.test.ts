@@ -298,3 +298,12 @@ describe('app errors are still reported', () => {
         expect(vi.mocked(captureException).mock.calls.map(([id]) => id)).toEqual([ExceptionId.CHUNK_LOAD_ERROR]);
     });
 });
+
+describe('aborted requests are dropped', () => {
+    it('drops an AbortError rejection whose message does not name the error', () => {
+        rejectWith(
+            makeError('AbortError', 'signal is aborted without reason', 'AbortError: signal is aborted without reason'),
+        );
+        expect(reportedMessages()).toEqual([]);
+    });
+});

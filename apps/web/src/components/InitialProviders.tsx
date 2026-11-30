@@ -72,7 +72,8 @@ export const InitialProviders = memo(function Providers(props: { children: React
     useEffect(() => {
         if (!viewerId) setViewerId(crypto.randomUUID());
 
-        if ('serviceWorker' in navigator) {
+        // Some in-app WebViews expose navigator.serviceWorker without register(); calling it throws synchronously.
+        if (typeof navigator.serviceWorker?.register === 'function') {
             navigator.serviceWorker
                 .register('/sw.js', { scope: '/' })
                 .catch((error) => logger.error('Failed to register service worker', error));
