@@ -60,7 +60,7 @@ export function SuggestedFollowsCard() {
         queryKey: [
             'suggested-follows-lite',
             ...CARD_SOURCES.map((x) => profileAll[x]?.profileId),
-            bskySession?.did ?? null,
+            bskySession?.profileId ?? null,
         ],
         staleTime: STALE_TIMES.MINUTE_30,
         queryFn: async () => {
