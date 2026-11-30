@@ -1355,9 +1355,6 @@ msgstr "Predicción"
 msgid "DefiLlama Request"
 msgstr "Solicitud de DefiLlama"
 
-msgid "Mini App"
-msgstr "Mini App"
-
 msgid "Tokens"
 msgstr "Tokens"
 
@@ -3008,6 +3005,9 @@ msgstr "No se pudo desmarcar la instantánea como favorita."
 msgid "Whitelist function"
 msgstr "Función de lista blanca"
 
+msgid "Mini Apps"
+msgstr "Mini Apps"
+
 msgid "Traded"
 msgstr "Operaciones"
 
@@ -4351,6 +4351,11 @@ msgstr "Días"
 
 msgid "Skill Mode"
 msgstr "Modo de la habilidad"
+
+#. placeholder {0}: app.name
+#. placeholder {0}: icons[0].name
+msgid "Open {0}"
+msgstr "Abrir {0}"
 
 msgid "TBD"
 msgstr "Por definir"
@@ -6174,13 +6179,6 @@ msgstr "No se pudieron cargar los chats compartidos"
 
 msgid "Open Firefly App"
 msgstr "Abrir la app de Firefly"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "# Mini App"
-msgstr[1] "# Mini Apps"
 
 msgid "Hide more comments"
 msgstr "Ocultar más comentarios"

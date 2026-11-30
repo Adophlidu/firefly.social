@@ -148,6 +148,7 @@ export const ThreadBody = memo(
                                     isDetail && isLast ? null : (
                                         <PostActions
                                             hideDate={!!isDetail && !isLast}
+                                            hideMiniApp={!!isDetail}
                                             post={post}
                                             disabled={post.isHidden}
                                             disablePadding

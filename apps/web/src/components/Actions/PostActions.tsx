@@ -10,6 +10,7 @@ import { type HTMLProps, memo } from 'react';
 import { Collect } from '#/components/Actions/Collect.js';
 import { Comment } from '#/components/Actions/Comment.js';
 import { Like } from '#/components/Actions/Like.js';
+import { MiniApp } from '#/components/Actions/MiniApp.js';
 import { Mirror } from '#/components/Actions/Mirror.js';
 import { PostBookmark } from '#/components/Actions/PostBookmark.js';
 import { PostStatistics } from '#/components/Actions/PostStatistics.js';
@@ -44,6 +45,8 @@ interface PostActionsProps extends HTMLProps<HTMLDivElement> {
     commentComposeOptions?: CommentComposeOptions;
     /** Indent 40px for a 32px header avatar (`PostPresentation.compact`). */
     compact?: boolean;
+    /** Drop the Mini App entry where the body already renders frames as full cards. */
+    hideMiniApp?: boolean;
 }
 
 export const PostActions = memo<PostActionsProps>(function PostActions({
@@ -58,6 +61,7 @@ export const PostActions = memo<PostActionsProps>(function PostActions({
     showLikeCount = false,
     commentComposeOptions,
     compact = false,
+    hideMiniApp = false,
     ...rest
 }) {
     const isMedium = useIsMedium('max');
@@ -124,6 +128,7 @@ export const PostActions = memo<PostActionsProps>(function PostActions({
                     {identity.id ? (
                         <Tips post={post} identity={identity} disabled={disabled} handle={post.author.handle} />
                     ) : null}
+                    {hideMiniApp ? null : <MiniApp post={post} disabled={disabled} />}
                     <Share key="share" disabled={disabled} post={post} />
                 </div>
             </ClickableArea>

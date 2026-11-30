@@ -34,7 +34,7 @@ interface PostLinkContentProps {
     /** Forces a large OG card into the minimized layout; set by PostLinksMultiple
      *  when frames or other rich embeds share the post. */
     forceMinimizedOembed?: boolean;
-    /** Shows frames / mini apps as a one-line chip instead of the full card. */
+    /** Feed: frames / mini apps launch from the action bar; the full card shows only once expanded. */
     collapseFrames?: boolean;
 }
 

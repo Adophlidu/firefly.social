@@ -134,9 +134,6 @@ msgstr "Últimos 7 días"
 msgid "Being lazy"
 msgstr "Es perezosa"
 
-msgid "Open"
-msgstr "Abrir"
-
 msgid "No bookmarks yet"
 msgstr "Aún no hay marcadores"
 
@@ -301,9 +298,6 @@ msgstr "Ocultar conversaciones"
 
 msgid "DefiLlama Request"
 msgstr "Solicitud de DefiLlama"
-
-msgid "Mini App"
-msgstr "Mini App"
 
 msgid "The connection closed before the agent finished."
 msgstr "La conexión se cerró antes de que el agente terminara."
@@ -1062,9 +1056,6 @@ msgstr "Enviar"
 msgid "You've hit rock bottom."
 msgstr "Has tocado fondo."
 
-msgid "View"
-msgstr "Ver"
-
 msgid "US Spot ETH ETF Flows"
 msgstr "Flujos de ETF spot de ETH en EE. UU."
 
@@ -1378,13 +1369,6 @@ msgstr "PyG"
 
 msgid "Image Context"
 msgstr "Contexto de imagen"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "# Mini App"
-msgstr[1] "# Mini Apps"
 
 msgid "Not factually correct"
 msgstr "No es factualmente correcto"

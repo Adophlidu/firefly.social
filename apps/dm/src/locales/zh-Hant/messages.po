@@ -132,9 +132,6 @@ msgstr "過去 7 天"
 msgid "Being lazy"
 msgstr "敷衍了事"
 
-msgid "Open"
-msgstr "開啟"
-
 msgid "No bookmarks yet"
 msgstr "暫無收藏"
 
@@ -297,9 +294,6 @@ msgstr "隱藏對話列表"
 
 msgid "DefiLlama Request"
 msgstr "DefiLlama 請求"
-
-msgid "Mini App"
-msgstr "小程式"
 
 msgid "The connection closed before the agent finished."
 msgstr "連線在助手完成之前已中斷。"
@@ -1052,9 +1046,6 @@ msgstr "傳送"
 msgid "You've hit rock bottom."
 msgstr "你已經滾到底部啦～"
 
-msgid "View"
-msgstr "查看"
-
 msgid "US Spot ETH ETF Flows"
 msgstr "美國現貨 ETH ETF 資金流"
 
@@ -1365,12 +1356,6 @@ msgstr "盈虧"
 
 msgid "Image Context"
 msgstr "圖像上下文"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "# 個小程式"
 
 msgid "Not factually correct"
 msgstr "事實不正確"

@@ -1354,9 +1354,6 @@ msgstr "Prediction"
 msgid "DefiLlama Request"
 msgstr "DefiLlama Request"
 
-msgid "Mini App"
-msgstr "Mini App"
-
 msgid "Tokens"
 msgstr "Tokens"
 
@@ -3007,6 +3004,9 @@ msgstr "Failed to un-bookmark snapshot."
 msgid "Whitelist function"
 msgstr "Whitelist function"
 
+msgid "Mini Apps"
+msgstr "Mini Apps"
+
 msgid "Traded"
 msgstr "Traded"
 
@@ -4350,6 +4350,11 @@ msgstr "Days"
 
 msgid "Skill Mode"
 msgstr "Skill Mode"
+
+#. placeholder {0}: app.name
+#. placeholder {0}: icons[0].name
+msgid "Open {0}"
+msgstr "Open {0}"
 
 msgid "TBD"
 msgstr "TBD"
@@ -6173,13 +6178,6 @@ msgstr "Failed to load shared chats"
 
 msgid "Open Firefly App"
 msgstr "Open Firefly App"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "# Mini App"
-msgstr[1] "# Mini Apps"
 
 msgid "Hide more comments"
 msgstr "Hide more comments"

@@ -176,9 +176,6 @@ msgstr "Being lazy"
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "What are today's top Web3 and crypto news stories, and why do they matter?"
 
-msgid "Open"
-msgstr "Open"
-
 msgid "No bookmarks yet"
 msgstr "No bookmarks yet"
 
@@ -373,9 +370,6 @@ msgstr "RootData Hot People"
 
 msgid "DefiLlama Request"
 msgstr "DefiLlama Request"
-
-msgid "Mini App"
-msgstr "Mini App"
 
 msgid "The connection closed before the agent finished."
 msgstr "The connection closed before the agent finished."
@@ -1292,9 +1286,6 @@ msgstr "Most capable"
 msgid "You've hit rock bottom."
 msgstr "You've hit rock bottom."
 
-msgid "View"
-msgstr "View"
-
 msgid "Show credit usage"
 msgstr "Show credit usage"
 
@@ -1679,13 +1670,6 @@ msgstr "PnL"
 
 msgid "Image Context"
 msgstr "Image Context"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "# Mini App"
-msgstr[1] "# Mini Apps"
 
 msgid "Not factually correct"
 msgstr "Not factually correct"

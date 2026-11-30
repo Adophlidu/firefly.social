@@ -1347,9 +1347,6 @@ msgstr "預測"
 msgid "DefiLlama Request"
 msgstr "DefiLlama 請求"
 
-msgid "Mini App"
-msgstr "小程式"
-
 msgid "Tokens"
 msgstr "代幣"
 
@@ -2995,6 +2992,9 @@ msgstr "取消收藏投票失敗。"
 msgid "Whitelist function"
 msgstr "白名單功能"
 
+msgid "Mini Apps"
+msgstr "小程式"
+
 msgid "Traded"
 msgstr "交易次數"
 
@@ -4328,6 +4328,11 @@ msgstr "日"
 
 msgid "Skill Mode"
 msgstr "技能模式"
+
+#. placeholder {0}: app.name
+#. placeholder {0}: icons[0].name
+msgid "Open {0}"
+msgstr "開啟 {0}"
 
 msgid "TBD"
 msgstr "待定"
@@ -6139,12 +6144,6 @@ msgstr "載入已分享對話失敗"
 
 msgid "Open Firefly App"
 msgstr "開啟 Firefly 應用程式"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "# 個小程式"
 
 msgid "Hide more comments"
 msgstr "隱藏更多留言"

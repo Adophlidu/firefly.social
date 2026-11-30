@@ -56,7 +56,7 @@ interface Props {
     disableAnimate?: boolean;
     hasRpPayload?: boolean;
     hasPoll?: boolean;
-    /** Post detail page: frames render as full cards instead of collapsed chips. */
+    /** Post detail page: frames render as full cards instead of the action-bar entry. */
     isDetail?: boolean;
 }
 

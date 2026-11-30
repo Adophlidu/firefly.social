@@ -174,9 +174,6 @@ msgstr "敷衍了事"
 msgid "What are today's top Web3 and crypto news stories, and why do they matter?"
 msgstr "今天有哪些重要的 Web3 和加密新闻？它们为什么重要？"
 
-msgid "Open"
-msgstr "打开"
-
 msgid "No bookmarks yet"
 msgstr "暂无收藏"
 
@@ -369,9 +366,6 @@ msgstr "RootData 热门人物"
 
 msgid "DefiLlama Request"
 msgstr "DefiLlama 请求"
-
-msgid "Mini App"
-msgstr "小程序"
 
 msgid "The connection closed before the agent finished."
 msgstr "连接在助手完成之前已断开。"
@@ -1282,9 +1276,6 @@ msgstr "能力最强"
 msgid "You've hit rock bottom."
 msgstr "你已经滑到底部啦～"
 
-msgid "View"
-msgstr "查看"
-
 msgid "Show credit usage"
 msgstr "显示 Token 用量"
 
@@ -1667,12 +1658,6 @@ msgstr "盈亏"
 
 msgid "Image Context"
 msgstr "图像上下文"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "# 个小程序"
 
 msgid "Not factually correct"
 msgstr "事实不正确"

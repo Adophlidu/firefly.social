@@ -1347,9 +1347,6 @@ msgstr "예측"
 msgid "DefiLlama Request"
 msgstr "DefiLlama 요청"
 
-msgid "Mini App"
-msgstr "미니 앱"
-
 msgid "Tokens"
 msgstr "토큰"
 
@@ -2995,6 +2992,9 @@ msgstr "스냅샷 북마크 해제에 실패했습니다."
 msgid "Whitelist function"
 msgstr "화이트리스트 기능"
 
+msgid "Mini Apps"
+msgstr "미니 앱"
+
 msgid "Traded"
 msgstr "거래 횟수"
 
@@ -4328,6 +4328,11 @@ msgstr "일"
 
 msgid "Skill Mode"
 msgstr "스킬 모드"
+
+#. placeholder {0}: app.name
+#. placeholder {0}: icons[0].name
+msgid "Open {0}"
+msgstr "{0} 열기"
 
 msgid "TBD"
 msgstr "미정"
@@ -6139,12 +6144,6 @@ msgstr "공유된 채팅을 불러오지 못했습니다"
 
 msgid "Open Firefly App"
 msgstr "Firefly 앱 열기"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "미니 앱 #개"
 
 msgid "Hide more comments"
 msgstr "댓글 더 접기"

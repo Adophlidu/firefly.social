@@ -1347,9 +1347,6 @@ msgstr "予測"
 msgid "DefiLlama Request"
 msgstr "DefiLlama リクエスト"
 
-msgid "Mini App"
-msgstr "ミニアプリ"
-
 msgid "Tokens"
 msgstr "トークン"
 
@@ -2995,6 +2992,9 @@ msgstr "Snapshot のブックマーク解除に失敗しました。"
 msgid "Whitelist function"
 msgstr "ホワイトリスト機能"
 
+msgid "Mini Apps"
+msgstr "ミニアプリ"
+
 msgid "Traded"
 msgstr "取引数"
 
@@ -4328,6 +4328,11 @@ msgstr "日"
 
 msgid "Skill Mode"
 msgstr "スキルのモード"
+
+#. placeholder {0}: app.name
+#. placeholder {0}: icons[0].name
+msgid "Open {0}"
+msgstr "{0} を開く"
 
 msgid "TBD"
 msgstr "未定"
@@ -6139,12 +6144,6 @@ msgstr "共有チャットを読み込めませんでした"
 
 msgid "Open Firefly App"
 msgstr "Fireflyアプリを開く"
-
-#. placeholder {0}: apps.length
-#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+Mini+App%7D+other+%7B%23+Mini+Apps%7D%7D&pluralize_on=0
-msgid "# Mini App"
-msgid_plural "# Mini Apps"
-msgstr[0] "# 個のミニアプリ"
 
 msgid "Hide more comments"
 msgstr "コメントを折りたたむ"
