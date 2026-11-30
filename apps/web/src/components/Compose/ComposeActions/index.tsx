@@ -1,6 +1,7 @@
 import { type SocialSource, Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { cn } from '@dimensiondev/utils/cn';
 import { compact, values } from 'lodash-es';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -29,6 +30,7 @@ import {
 } from '#/helpers/getCurrentPostImageLimits.js';
 import { isTakeCompose } from '#/helpers/isTakeCompose.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useComposeModalContext } from '#/modals/ComposeModal/context.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
@@ -39,8 +41,14 @@ function resolvePanelWidth(key: ComposeActionKey) {
     return 350;
 }
 
-export function ComposeActions() {
+interface ComposeActionsProps {
+    className?: string;
+}
+
+export function ComposeActions({ className }: ComposeActionsProps) {
     const isMedium = useIsMedium();
+    // Inline there is no title bar, so the send button stays in this row on every width.
+    const inline = useComposeModalContext().variant === 'inline';
     const { type, posts, lockThread, updateRestriction } = useComposeStateStore();
     const { scheduleTime, disableSchedule } = useComposeScheduleStateStore();
     const compositePost = useCompositePost();
@@ -106,7 +114,7 @@ export function ComposeActions() {
     }, [anchor, panel, closePopover]);
 
     return (
-        <div className="px-4 pb-4">
+        <div className={cn('px-4 pb-4', className)}>
             <div ref={rowRef} className="relative mb-2 flex flex-wrap gap-2">
                 <PlatformAction
                     hasError={hasError}
@@ -171,7 +179,7 @@ export function ComposeActions() {
                     ) : null}
                 </div>
 
-                {isMedium ? <ComposeSend /> : <AddThread />}
+                {isMedium || inline ? <ComposeSend /> : <AddThread />}
             </div>
         </div>
     );

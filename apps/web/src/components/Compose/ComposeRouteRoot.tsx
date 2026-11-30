@@ -16,6 +16,7 @@ import { useSaveDraftInCompose } from '#/hooks/useSaveDraftInCompose.js';
 import { useComposeModalContext } from '#/modals/ComposeModal/context.js';
 import { captureDraftClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useComposeDraftState } from '#/store/useComposeDraftStore.js';
+import { COMPOSE_MODAL_OWNER, useComposeSessionStore } from '#/store/useComposeSessionStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export function ComposeRouteRoot() {
@@ -54,6 +55,8 @@ export function ComposeRouteRoot() {
         () =>
             useComposeStateStore.subscribe((state, prevState) => {
                 if (isEqual(state.posts, prevState.posts)) return;
+                // Closing hands the stores back to an inline composer, whose content is not a modal draft.
+                if (useComposeSessionStore.getState().owner !== COMPOSE_MODAL_OWNER) return;
 
                 if (state.posts.some((x) => !isEmptyPost(x))) {
                     saveDraftInCompose();

@@ -1,0 +1,58 @@
+'use client';
+
+import GhostAnonymousIcon from '@dimensiondev/assets/ghost-anonymous.svg';
+import { STATUS } from '@dimensiondev/enums';
+import { envs } from '@dimensiondev/envs/web';
+import { memo } from 'react';
+
+import { ComposeActions } from '#/components/Compose/ComposeActions/index.js';
+import { ComposeContent } from '#/components/Compose/ComposeContent.js';
+import { ComposeThreadContent } from '#/components/Compose/ComposeThreadContent.js';
+import { useDropComposeFiles } from '#/components/Compose/hooks/useDropComposeFiles.js';
+import { InlineComposeAvatar } from '#/components/Compose/InlineComposeAvatar.js';
+import { SchedulePostEntryButton } from '#/components/Compose/SchedulePostEntryButton.js';
+import { UploadDropArea } from '#/components/Compose/UploadDropArea.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+
+/** The inline composer's editing view: the compose modal's editor and actions without its title bar. */
+export const InlineComposeBody = memo(function InlineComposeBody() {
+    const posts = useComposeStateStore.use.posts();
+    const { scheduleTime, disableSchedule } = useComposeScheduleStateStore();
+    const compositePost = useCompositePost();
+    const [{ loading }, handleDropFiles] = useDropComposeFiles();
+    const isThread = posts.length > 1;
+
+    return (
+        <div className="flex gap-3">
+            {/* A thread draws an avatar on every post of its own. */}
+            {isThread ? null : <InlineComposeAvatar />}
+            <div className="min-w-0 flex-1">
+                <UploadDropArea
+                    className="relative flex min-h-[52px] flex-col"
+                    loading={loading}
+                    onDropFiles={handleDropFiles}
+                >
+                    {compositePost.isAnonymous ? (
+                        <GhostAnonymousIcon
+                            width={64}
+                            height={64}
+                            className="pointer-events-none absolute inset-0 m-auto text-illustration opacity-illustration"
+                            aria-hidden
+                        />
+                    ) : null}
+                    <div className="relative flex min-h-0 flex-1 flex-col pt-2">
+                        {scheduleTime &&
+                        !disableSchedule &&
+                        envs.external.NEXT_PUBLIC_SCHEDULE_POST === STATUS.Enabled ? (
+                            <SchedulePostEntryButton showText />
+                        ) : null}
+                        {isThread ? <ComposeThreadContent /> : <ComposeContent post={compositePost} />}
+                    </div>
+                </UploadDropArea>
+                <ComposeActions className="px-0 pb-0 pt-3" />
+            </div>
+        </div>
+    );
+});

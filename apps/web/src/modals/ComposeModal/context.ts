@@ -1,11 +1,20 @@
 import { createContext, useContext } from 'react';
 
+import { closeComposeModal } from '#/controllers/openComposeModal.js';
+import type { ComposeModalCloseProps } from '#/modals/ComposeModal/types.js';
+
 interface ComposeModalContextValue {
+    /** Where the composer is rendered: the compose modal or inline in a timeline. */
+    variant: 'modal' | 'inline';
     onClose: () => void | Promise<unknown>;
+    /** Called after a successful send. */
+    onSent: (props?: ComposeModalCloseProps) => void;
 }
 
 export const ComposeModalContext = createContext<ComposeModalContextValue>({
+    variant: 'modal',
     onClose: () => {},
+    onSent: closeComposeModal,
 });
 
 // Why we need this context:

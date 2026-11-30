@@ -48,7 +48,7 @@ vi.mock('#/services/createPostTo.js', () => ({
             options[type]([], []),
 }));
 
-const { openTakeCompose, openPolymarketEventTakeCompose } = await import('#/controllers/openTakeCompose.js');
+const { openTakeCompose, buildPolymarketEventTakeComposeProps } = await import('#/controllers/openTakeCompose.js');
 const { buildTakeReplyOptions, TAKE_REPLY_COMPOSE_OPTIONS } = await import('#/components/Takes/takeActions.js');
 const { buildOrbComposePayload } = await import('#/helpers/lpt1.js');
 const { buildLtp1PerpsTakePayload, buildLtp1TokenTakePayload } = await import('#/helpers/takes/takePayloads.js');
@@ -107,7 +107,7 @@ describe('the Lens metadata a Take publishes', () => {
     });
 
     test('a prediction-event Take (LTP-1 + legacy lpt1 tags)', async () => {
-        await openPolymarketEventTakeCompose({
+        const props = buildPolymarketEventTakeComposeProps({
             eventSlug: 'fifwc-arg-egy-2026-07-07',
             event: {
                 eventId: '12345',
@@ -119,9 +119,7 @@ describe('the Lens metadata a Take publishes', () => {
             },
             position: { ...PREDICTION_POSITION, marketId: '0xmarket' },
         });
-        await expect(await publish('compose', lastOpened())).toMatchFileSnapshot(
-            './__fixtures__/take-prediction-event.json',
-        );
+        await expect(await publish('compose', props)).toMatchFileSnapshot('./__fixtures__/take-prediction-event.json');
     });
 
     test('a perps-market Take', async () => {

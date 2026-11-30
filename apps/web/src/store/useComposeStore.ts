@@ -29,7 +29,7 @@ import type { RedPacketPayload } from '#/types/rp.js';
 // post id for tracking the current editable post
 type Cursor = string;
 
-interface ComposeBaseState {
+export interface ComposeBaseState {
     type: ComposeType;
     sealedSource: SocialSource | null;
     posts: CompositePost[];

@@ -8,7 +8,7 @@ import { memo, Suspense, useMemo } from 'react';
 import { usePerpsReplyPosition } from '#/components/Perps/hooks/usePerpsReplyPosition.js';
 import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { TakesSurface } from '#/components/Takes/TakesSurface.js';
-import { openTakeCompose } from '#/controllers/openTakeCompose.js';
+import { buildTakeComposeProps } from '#/controllers/openTakeCompose.js';
 import { ltp1PerpsEntityTag } from '#/helpers/ltp1/producers/perps.js';
 import { ltp1PerpsQueryFilter } from '#/helpers/ltp1/queries.js';
 import type { Ltp1PerpsPosition } from '#/helpers/takes/fireflyPosition.js';
@@ -65,12 +65,12 @@ const PerpsTakesSection = memo(function PerpsTakesSection({
         <TakesSurface
             queryFilter={queryFilter}
             queryScopeKey={`perps:${coin}`}
-            openCompose={() => {
-                openTakeCompose({
+            resolveComposeProps={() =>
+                buildTakeComposeProps({
                     ...buildLtp1PerpsTakePayload({ coin, assetIndex, position, entityTag }),
                     channel: null,
-                });
-            }}
+                })
+            }
             target={target}
             filterSurface="perps"
             replyComposeOptions={replyComposeOptions}

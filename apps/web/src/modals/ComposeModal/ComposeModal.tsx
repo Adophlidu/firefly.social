@@ -10,8 +10,6 @@ import type { SingletonModalRefCreator } from '@dimensiondev/singleton-modal/Sin
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { delay } from '@dimensiondev/utils/delay';
-import { HashtagNode } from '@lexical/hashtag';
-import { AutoLinkNode, LinkNode } from '@lexical/link';
 import { LexicalComposer } from '@lexical/react/LexicalComposer.js';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext.js';
 import { Trans } from '@lingui/react/macro';
@@ -21,16 +19,16 @@ import { compact } from 'lodash-es';
 import { type Ref, useCallback, useRef, useState } from 'react';
 import urlcat from 'urlcat';
 
+import { applyComposeOpenProps } from '#/components/Compose/applyComposeOpenProps.js';
+import { composerConfig } from '#/components/Compose/composerConfig.js';
 import { router } from '#/components/Compose/ComposeRouter.js';
 import { useApplyTempDraftPost } from '#/components/Compose/hooks/useApplyDraftPost.js';
 import { useSetEditorContent } from '#/components/Compose/hooks/useSetEditorContent.js';
-import { MentionNode } from '#/components/Lexical/nodes/MentionsNode.js';
 import { activateAppModalsOnIdle } from '#/controllers/activateAppModals.js';
 import { closeComposeModal } from '#/controllers/openComposeModal.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { getCompositePost } from '#/helpers/getCompositePost.js';
-import { getCurrentAvailableSources } from '#/helpers/getCurrentAvailableSources.js';
 import { isEmptyPost } from '#/helpers/isEmptyPost.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
 import { useSaveDraftInCompose } from '#/hooks/useSaveDraftInCompose.js';
@@ -42,21 +40,15 @@ import { captureComposeDraftPostEvent } from '#/providers/telemetry/captureCompo
 import { EventId } from '#/providers/types/Telemetry.js';
 import { useComposeDraftState } from '#/store/useComposeDraftStore.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
+import {
+    COMPOSE_MODAL_OWNER,
+    releaseComposeSession,
+    takeOverComposeSession,
+    useComposeSessionStore,
+} from '#/store/useComposeSessionStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import type { Chars } from '#/types/chars.js';
-
-const initialConfig = {
-    namespace: 'composer',
-    theme: {
-        link: 'text-highlight',
-        hashtag: 'text-highlight',
-        mention: 'text-highlight',
-    },
-    nodes: [MentionNode, HashtagNode, AutoLinkNode, LinkNode],
-    editorState: null,
-    onError: () => {},
-};
 
 interface Props {
     ref: Ref<SingletonModalRefCreator<ComposeModalOpenProps, ComposeModalCloseProps>>;
@@ -66,30 +58,8 @@ function ComposeModalUI({ ref }: Props) {
     const contentRef = useRef<HTMLDivElement>(null);
     const controller = useAbortController();
 
-    const {
-        posts,
-        isBusy,
-        cursor,
-        type,
-        addUrl,
-        addImage,
-        updateType,
-        updateAvailableSources,
-        updateParentPost,
-        updateChars,
-        updateChannel,
-        toggleAnonymous,
-        updateSealedSource,
-        clear,
-        updateIsFailedSchedulePost,
-        updateDisabledSources,
-        updateUseFireflyLensAccount,
-        updateComposeKind,
-        updateTakeTags,
-        updateTakeAttributes,
-        updateLockThread,
-    } = useComposeStateStore();
-    const { clearScheduleTime, resetScheduleState, updateDisableSchedule } = useComposeScheduleStateStore();
+    const { posts, isBusy, cursor, type, updateChars, clear } = useComposeStateStore();
+    const { resetScheduleState } = useComposeScheduleStateStore();
     const [, applyTempDraftPost] = useApplyTempDraftPost();
     const { removeTempDrafts } = useComposeDraftState();
     const { updateFireflyWalletIsOpen } = useGlobalState();
@@ -100,25 +70,7 @@ function ComposeModalUI({ ref }: Props) {
     const setEditorContent = useSetEditorContent();
     const [open, dispatch] = useSingletonModal(ref, {
         name: 'compose-modal',
-        onOpen: ({
-            type,
-            source,
-            post,
-            chars,
-            channel,
-            embeds,
-            images,
-            initialPath,
-            isFailedSchedulePost,
-            isAnonymous,
-            disabledSources,
-            disableSchedule,
-            useFireflyLensAccount,
-            composeKind,
-            takeTags,
-            takeAttributes,
-            lockThread,
-        }) => {
+        onOpen: (props) => {
             setHideWhileConfirming(false);
 
             // Close firefly wallet when compose modal opens
@@ -130,38 +82,17 @@ function ComposeModalUI({ ref }: Props) {
             activateAppModalsOnIdle();
 
             controller.current.abort();
-            const newType = type || 'compose';
-
-            updateType(newType);
-            updateAvailableSources(source ? (Array.isArray(source) ? source : [source]) : getCurrentAvailableSources());
-            if (post) updateParentPost(post.source, post);
-            if (post && newType !== 'compose') updateSealedSource(post.source);
-            if (chars) {
-                updateChars(chars);
-                setEditorContent(chars);
-            }
-            if (disabledSources && disabledSources.length > 0) updateDisabledSources(disabledSources);
-            if (channel) updateChannel(channel);
-            if (isAnonymous) toggleAnonymous(true);
-            updateUseFireflyLensAccount(useFireflyLensAccount ?? false);
-            updateComposeKind(composeKind);
-            if (takeTags) updateTakeTags(takeTags);
-            if (takeAttributes) updateTakeAttributes(takeAttributes);
-            if (lockThread) updateLockThread(true);
-            if (initialPath) router.navigate({ to: initialPath });
-            embeds?.forEach((embedUrl) => addUrl(embedUrl));
-            images?.forEach((image, index) => addImage(image, index));
-            if (isFailedSchedulePost) updateIsFailedSchedulePost(true);
-            if (disableSchedule) {
-                clearScheduleTime();
-                updateDisableSchedule(true);
-            }
+            // An inline composer may hold the stores: park its content until the modal closes.
+            takeOverComposeSession(COMPOSE_MODAL_OWNER);
+            const newType = applyComposeOpenProps(props);
+            if (props.chars) setEditorContent(props.chars);
+            if (props.initialPath) router.navigate({ to: props.initialPath });
 
             // Takes and Take replies (lockThread) are ephemeral — skip the "Unsaved draft
             // found?" restore prompt. Auto-save + save-on-close are preserved (FW-7894).
-            if (!lockThread) {
+            if (!props.lockThread) {
                 setTimeout(() => {
-                    applyTempDraftPost(newType, post || undefined);
+                    applyTempDraftPost(newType, props.post || undefined);
                 }, 500); // wait for modal animation
             }
         },
@@ -171,6 +102,7 @@ function ComposeModalUI({ ref }: Props) {
 
             clear();
             resetScheduleState();
+            releaseComposeSession(COMPOSE_MODAL_OWNER);
             // The page is unlocked by now; the router's default scroll reset would jump it to the top.
             router.navigate({ to: '/', resetScroll: false });
 
@@ -256,7 +188,9 @@ function ComposeModalUI({ ref }: Props) {
                 // editor onChange later writes back empty chars — the auto-save subscription
                 // then sees "empty text + images", treats the post as non-empty, and
                 // resurrects the temp draft we just removed. See FW-7809.
-                clear();
+                // Skip it when the close already handed the stores back to an inline composer.
+                const { owner } = useComposeSessionStore.getState();
+                if (owner === null || owner === COMPOSE_MODAL_OWNER) clear();
                 editor.update(() => $getRoot().clear());
                 removeTempDrafts();
             }
@@ -307,7 +241,7 @@ function ComposeModalUI({ ref }: Props) {
                     </div>
                 ) : null}
 
-                <ComposeModalContext.Provider value={{ onClose }}>
+                <ComposeModalContext.Provider value={{ variant: 'modal', onClose, onSent: closeComposeModal }}>
                     <RouterProvider router={router} context={{ onClose }} />
                 </ComposeModalContext.Provider>
             </div>
@@ -317,7 +251,7 @@ function ComposeModalUI({ ref }: Props) {
 
 export function ComposeModal({ ref, ...props }: Props) {
     return (
-        <LexicalComposer initialConfig={initialConfig}>
+        <LexicalComposer initialConfig={composerConfig}>
             <ComposeModalUI {...props} ref={ref} />
         </LexicalComposer>
     );

@@ -19,7 +19,6 @@ import { type HTMLProps, useMemo, useState } from 'react';
 import { AddThread } from '#/components/Compose/ComposeActions/AddThread.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { PostFailedError } from '#/constants/error.js';
-import { closeComposeModal } from '#/controllers/openComposeModal.js';
 import { openPostRestrictionModal } from '#/controllers/openPostRestrictionModal.js';
 import { getLensPostRestrictionChannel } from '#/helpers/getLensPostRestrictionChannel.js';
 import { isValidPost } from '#/helpers/isValidPost.js';
@@ -28,6 +27,7 @@ import { useCheckPostMedias } from '#/hooks/useCheckPostMedias.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { logger } from '#/libs/Logger.js';
+import { useComposeModalContext } from '#/modals/ComposeModal/context.js';
 import { deleteCloudDraft } from '#/providers/firefly/cloud-draft/deleteCloudDraft.js';
 import { createAnonymousPost } from '#/services/createAnonymousPost.js';
 import { crossPost } from '#/services/crossPost.js';
@@ -50,7 +50,9 @@ export function ComposeSend(_props: ComposeSendProps) {
     const { removeDraft, removeTempDrafts } = useComposeDraftState();
     const lensProfile = useCurrentProfile(Source.Lens);
 
-    const isMedium = useIsMedium();
+    const { variant, onSent } = useComposeModalContext();
+    // Inline there is no title bar to hold the icon-only send, so it always uses the full button.
+    const isMedium = useIsMedium() || variant === 'inline';
 
     const checkPostMedias = useCheckPostMedias();
 
@@ -109,7 +111,7 @@ export function ComposeSend(_props: ComposeSendProps) {
                     queryClient.invalidateQueries({ queryKey: ['cloud-drafts'] });
                 }
                 removeTempDrafts();
-                closeComposeModal({
+                onSent({
                     post: postResult,
                 });
             } catch (error) {
@@ -131,6 +133,7 @@ export function ComposeSend(_props: ComposeSendProps) {
             removeTempDrafts,
             posts,
             lensProfile?.profileId,
+            onSent,
         ],
     );
 

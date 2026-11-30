@@ -3,7 +3,6 @@
 import GhostAnonymousIcon from '@dimensiondev/assets/ghost-anonymous.svg';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useKeyboardHeight } from '@dimensiondev/hooks/useKeyboardHeight';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { CloseIcon } from '@dimensiondev/icons/CloseIcon';
@@ -17,14 +16,10 @@ import { memo } from 'react';
 import { ComposeActions } from '#/components/Compose/ComposeActions/index.js';
 import { ComposeContent } from '#/components/Compose/ComposeContent.js';
 import { ComposeThreadContent } from '#/components/Compose/ComposeThreadContent.js';
+import { useDropComposeFiles } from '#/components/Compose/hooks/useDropComposeFiles.js';
 import { SchedulePostEntryButton } from '#/components/Compose/SchedulePostEntryButton.js';
 import { UploadDropArea } from '#/components/Compose/UploadDropArea.js';
-import { useUpdateImages } from '#/components/Compose/useUpdateImages.js';
-import { useUpdateVideos } from '#/components/Compose/useUpdateVideos.js';
-import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import { isImageFileType, isMediaFileType, isVideoFileType } from '#/helpers/isMediaFileType.js';
 import { isTakeCompose } from '#/helpers/isTakeCompose.js';
-import { isValidPostImage } from '#/helpers/validatePostFile.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
@@ -51,40 +46,15 @@ export function Title() {
 
 export const ComposeUI = memo(function ComposeUI() {
     const isMedium = useIsMedium();
-    const { type, posts, isFailedSchedulePost, showMediaAlert, setShowMediaAlert, updateIsFailedSchedulePost } =
+    const { posts, isFailedSchedulePost, showMediaAlert, setShowMediaAlert, updateIsFailedSchedulePost } =
         useComposeStateStore();
     const { scheduleTime, disableSchedule } = useComposeScheduleStateStore();
 
     const compositePost = useCompositePost();
 
-    const availableSources = compositePost.availableSources;
-
     const { available, keyboardHeight } = useKeyboardHeight();
 
-    const updateImages = useUpdateImages();
-    const updateVideos = useUpdateVideos();
-    const [{ loading }, handleDropFiles] = useAsyncFn(
-        async (files: File[]) => {
-            const validFiles = files.filter((file) => isMediaFileType(file.type));
-            if (!validFiles.length) return;
-            const validImages = validFiles.filter((file) => {
-                if (!isImageFileType(file.type)) return false;
-                const message = isValidPostImage(availableSources, file);
-                if (message) {
-                    enqueueErrorMessage(message, { noReport: true });
-                    return false;
-                }
-                return true;
-            });
-            updateImages(validImages, availableSources, type);
-
-            const videos = validFiles.filter((file) => isVideoFileType(file.type));
-            if (videos.length) {
-                await updateVideos(videos, availableSources);
-            }
-        },
-        [availableSources, type, updateImages, updateVideos],
-    );
+    const [{ loading }, handleDropFiles] = useDropComposeFiles();
 
     return (
         <>

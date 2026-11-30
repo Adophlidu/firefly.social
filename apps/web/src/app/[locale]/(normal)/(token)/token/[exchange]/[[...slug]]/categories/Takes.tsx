@@ -6,7 +6,7 @@ import { memo, Suspense, useCallback, useMemo } from 'react';
 
 import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { TakesSurface } from '#/components/Takes/TakesSurface.js';
-import { openTakeCompose } from '#/controllers/openTakeCompose.js';
+import { buildTakeComposeProps } from '#/controllers/openTakeCompose.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import type { Ltp1TokenPageAssets } from '#/helpers/ltp1/assets.js';
 import { ltp1AssetDigestTag } from '#/helpers/ltp1/protocol.js';
@@ -85,15 +85,16 @@ const TakesSection = memo(function TakesSection({
             <TakesSurface
                 queryFilter={queryFilter}
                 queryScopeKey={isMultiAsset ? `token:${token.id}:all` : `token:${asset.assetId}`}
-                openCompose={() => {
+                resolveComposeProps={() => {
                     // The builder throws on tag sets the protocol would reject.
                     try {
-                        openTakeCompose({
+                        return buildTakeComposeProps({
                             ...buildLtp1TokenTakePayload({ asset, position, digestTag }),
                             channel: null,
                         });
                     } catch (error) {
                         enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });
+                        return null;
                     }
                 }}
                 target={target}

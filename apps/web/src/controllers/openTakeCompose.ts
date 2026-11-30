@@ -1,6 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 
 import { openComposeModal } from '#/controllers/openComposeModal.js';
+import type { ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 import type { Lpt1PositionInput } from '#/helpers/lpt1.js';
 import type { Ltp1PolymarketEventInput } from '#/helpers/ltp1/producers/polymarket.js';
 import { buildPolymarketEventTakePayload } from '#/helpers/takes/takePayloads.js';
@@ -16,14 +17,8 @@ export interface OpenPolymarketEventTakeComposeOptions {
     event?: Ltp1PolymarketEventInput | null;
 }
 
-/**
- * Open the compose modal for a Take — perps, token, a trade, or any future
- * family. The Take ALWAYS publishes as the Firefly Social
- * Account (`postToFireflyLens`, dispatched from crossPost.ts on
- * `useFireflyLensAccount`); Lens is the preselected share source. No channel
- * by default: a plain public root post discoverable via its metadata tags.
- */
-export function openTakeCompose({
+/** The compose payload of a Take; see `openTakeCompose`. */
+export function buildTakeComposeProps({
     takeTags,
     takeAttributes,
     channel,
@@ -31,8 +26,8 @@ export function openTakeCompose({
     takeTags: string[];
     takeAttributes?: MetadataAttribute[];
     channel?: Channel | null;
-}) {
-    return openComposeModal({
+}): ComposeModalOpenProps {
+    return {
         source: [Source.Lens],
         channel: channel ?? null,
         lockThread: true,
@@ -40,11 +35,22 @@ export function openTakeCompose({
         composeKind: 'take',
         takeTags,
         takeAttributes,
-    });
+    };
 }
 
 /**
- * Open the compose modal pre-filled to publish a Polymarket event Take: an
+ * Open the compose modal for a Take — perps, token, a trade, or any future
+ * family. The Take ALWAYS publishes as the Firefly Social
+ * Account (`postToFireflyLens`, dispatched from crossPost.ts on
+ * `useFireflyLensAccount`); Lens is the preselected share source. No channel
+ * by default: a plain public root post discoverable via its metadata tags.
+ */
+export function openTakeCompose(payload: Parameters<typeof buildTakeComposeProps>[0]) {
+    return openComposeModal(buildTakeComposeProps(payload));
+}
+
+/**
+ * The compose payload of a Polymarket event Take: an
  * LTP-1 `polymarket-market` post that also carries the legacy `lpt1/*` tags
  * (`buildPolymarketEventTakePayload`; the legacy half is shared with the
  * reply payload in `PredictionEventTakes` so a Take and a reply can't drift). No
@@ -53,6 +59,10 @@ export function openTakeCompose({
  * the same as perps/token Takes; the World Cup interop tags stay FIFA-only
  * (`fifwc*`).
  */
-export function openPolymarketEventTakeCompose({ eventSlug, position, event }: OpenPolymarketEventTakeComposeOptions) {
-    return openTakeCompose(buildPolymarketEventTakePayload({ eventSlug, event, position }));
+export function buildPolymarketEventTakeComposeProps({
+    eventSlug,
+    position,
+    event,
+}: OpenPolymarketEventTakeComposeOptions) {
+    return buildTakeComposeProps(buildPolymarketEventTakePayload({ eventSlug, event, position }));
 }

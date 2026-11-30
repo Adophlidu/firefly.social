@@ -1,7 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import type { PropsWithChildren } from 'react';
 
-import { MobileInlineComposer } from '#/components/Compose/MobileInlineComposer.js';
+import { TimelineInlineCompose } from '#/components/Compose/TimelineInlineCompose.js';
 import { HomeTabs } from '#/components/HomeTab/index.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
@@ -19,7 +19,7 @@ export default async function Layout({ children }: PropsWithChildren) {
     return (
         <div className="flex w-full flex-col">
             <HomeTabs />
-            <MobileInlineComposer />
+            <TimelineInlineCompose />
             {children}
         </div>
     );

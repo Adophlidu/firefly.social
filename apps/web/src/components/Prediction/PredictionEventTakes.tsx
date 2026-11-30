@@ -9,7 +9,7 @@ import { memo, useContext, useMemo } from 'react';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { buildTakeReplyOptions } from '#/components/Takes/takeActions.js';
 import { TakesSurface } from '#/components/Takes/TakesSurface.js';
-import { openPolymarketEventTakeCompose } from '#/controllers/openTakeCompose.js';
+import { buildPolymarketEventTakeComposeProps } from '#/controllers/openTakeCompose.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { buildOrbComposePayload } from '#/helpers/lpt1.js';
 import {
@@ -30,7 +30,7 @@ interface PredictionEventTakesProps {
  * The Polymarket event Takes surface — the Polymarket flavour of
  * `TakesSurface`: one query for the event's LTP-1 entity tag or its legacy
  * `lpt1` item tag, the Polymarket badge family (whose pills read the event from
- * PredictionContext), and the FIFA-only World Cup interop tags (via `openPolymarketEventTakeCompose`).
+ * PredictionContext), and the FIFA-only World Cup interop tags (via `buildPolymarketEventTakeComposeProps`).
  */
 export const PredictionEventTakes = memo<PredictionEventTakesProps>(function PredictionEventTakes({ eventSlug }) {
     const { event } = useContext(PredictionContext);
@@ -88,12 +88,12 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
         <TakesSurface
             queryFilter={queryFilter}
             queryScopeKey={eventSlug}
-            openCompose={() => {
+            resolveComposeProps={() =>
                 // Always publishes as the Firefly Social Account (postToFireflyLens,
                 // dispatched from crossPost.ts on useFireflyLensAccount) — no account setup needed here.
                 resolvePublishedEvent()
                     .then((publishedEvent) =>
-                        openPolymarketEventTakeCompose({
+                        buildPolymarketEventTakeComposeProps({
                             eventSlug,
                             event: publishedEvent,
                             position: lpt1Position ?? undefined,
@@ -101,12 +101,13 @@ export const PredictionEventTakes = memo<PredictionEventTakesProps>(function Pre
                     )
                     .catch((error) => {
                         captureException(ExceptionId.RUNTIME_ERROR, error, {
-                            handler: 'PredictionEventTakes.openCompose',
+                            handler: 'PredictionEventTakes.resolveComposeProps',
                             eventSlug,
                         });
                         enqueueErrorMessage(t`Something went wrong. Please try again.`, { error });
-                    });
-            }}
+                        return null;
+                    })
+            }
             replyComposeOptions={replyComposeOptions}
             target={target}
             filterSurface="prediction"

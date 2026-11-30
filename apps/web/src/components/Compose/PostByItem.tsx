@@ -28,6 +28,7 @@ import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useAccounts } from '#/hooks/useAccounts.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { useComposeModalContext } from '#/modals/ComposeModal/context.js';
 import { CloseAction } from '#/modals/ComposeModal/refs.js';
 import { captureShareToChangeClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import type { Account } from '#/providers/types/Account.js';
@@ -44,6 +45,7 @@ interface PostByItemProps {
 
 export function PostByItem({ source, disabled = false, reason }: PostByItemProps) {
     const routeContext = useRouteContext({ from: rootRouteId });
+    const { variant } = useComposeModalContext();
     const accounts = useAccounts(source);
     const currentProfile = useCurrentProfile(source);
 
@@ -121,13 +123,16 @@ export function PostByItem({ source, disabled = false, reason }: PostByItemProps
                         return;
                     }
 
-                    if (routeContext.onClose && typeof routeContext.onClose === 'function') {
-                        const closeAction = await routeContext.onClose();
-                        if (closeAction === CloseAction.None) return;
-                    } else {
-                        closeComposeModal();
+                    // The inline composer stays put; only the modal makes way for the login modal.
+                    if (variant === 'modal') {
+                        if (routeContext.onClose && typeof routeContext.onClose === 'function') {
+                            const closeAction = await routeContext.onClose();
+                            if (closeAction === CloseAction.None) return;
+                        } else {
+                            closeComposeModal();
+                        }
+                        await delay(300);
                     }
-                    await delay(300);
                     openLoginModalWithGuard({
                         source,
                     });
