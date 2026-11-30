@@ -120,6 +120,8 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
 
     const showPostAction = !isDetail && (isProfilePage || !post.isHidden || !muted);
     const href = post.isTruthSocial ? post.permalink : postLink;
+    // The detail page's own post has nowhere to navigate on click
+    const isClickable = post.isTruthSocial || !isPostPage || isComment || isEngagementPage;
     const onClick: (fromMore: boolean) => React.MouseEventHandler<HTMLElement> = (fromMore) => (event) => {
         const selection = window.getSelection();
         if (selection && selection.toString().length !== 0) return;
@@ -130,7 +132,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
             return;
         }
 
-        if (!isPostPage || isComment || isEngagementPage) {
+        if (isClickable) {
             setPostNavigationSnapshot(post);
 
             // Clear cache before navigation to ensure fresh data in detail page
@@ -164,7 +166,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className={cn(
-                'cursor-pointer',
+                { 'cursor-pointer': isClickable },
                 compact ? 'p-0' : 'border-b border-line bg-bottom px-3 py-2 md:px-4 md:py-3',
                 {
                     'hover:bg-bg': !isDetail && !compact,
