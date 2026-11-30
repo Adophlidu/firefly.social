@@ -92,7 +92,8 @@ export const Avatar = memo(function Avatar({
             {...rest}
             loading={isLoaded ? 'eager' : 'lazy'}
             decoding={isLoaded ? 'sync' : 'async'}
-            className={cn('bg-secondary max-w-none rounded-full object-cover', className)}
+            // Placeholder fill only; behind a loaded image it bleeds through the rounded edge.
+            className={cn('max-w-none rounded-full object-cover', !isLoaded && 'bg-secondary', className)}
             style={{
                 height: size,
                 width: size,
