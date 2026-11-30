@@ -95,3 +95,45 @@ describe('formatBskyPost image embeds', () => {
         expect(post.metadata.content?.attachments?.[0]?.alt).toBeUndefined();
     });
 });
+
+describe('formatBskyPost quoted post media', () => {
+    const quotedRecord = {
+        $type: 'app.bsky.embed.record#viewRecord',
+        uri: 'at://did:plc:quoted/app.bsky.feed.post/3lquoted',
+        cid: 'bafyquoted',
+        author: { $type: 'app.bsky.actor.defs#profileViewBasic', did: 'did:plc:quoted', handle: 'quoted.bsky.social' },
+        value: { $type: 'app.bsky.feed.post', text: '', createdAt: '2026-09-01T00:00:00.000Z' },
+        indexedAt: '2026-09-01T00:00:00.000Z',
+        embeds: [
+            {
+                $type: 'app.bsky.embed.images#view',
+                images: [{ $type: 'app.bsky.embed.images#viewImage', thumb: THUMB, fullsize: THUMB, alt: '' }],
+            },
+        ],
+    };
+
+    test('keeps the image of a post quoted with media', () => {
+        const post = formatBskyPost({
+            ...createPostView('https://en.wikipedia.org/wiki/Clock'),
+            embed: {
+                $type: 'app.bsky.embed.recordWithMedia#view',
+                record: { $type: 'app.bsky.embed.record#view', record: quotedRecord },
+                media: {
+                    $type: 'app.bsky.embed.external#view',
+                    external: { uri: 'https://en.wikipedia.org/wiki/Clock', title: 'Clock', description: '' },
+                },
+            },
+        } as unknown as AppBskyFeedDefs.PostView);
+
+        expect(post.quoteOn?.metadata.content?.attachments).toEqual([{ type: AttachmentType.Image, uri: THUMB }]);
+    });
+
+    test('keeps the image of a plain quoted post', () => {
+        const post = formatBskyPost({
+            ...createPostView(''),
+            embed: { $type: 'app.bsky.embed.record#view', record: quotedRecord },
+        } as unknown as AppBskyFeedDefs.PostView);
+
+        expect(post.quoteOn?.metadata.content?.attachments).toEqual([{ type: AttachmentType.Image, uri: THUMB }]);
+    });
+});

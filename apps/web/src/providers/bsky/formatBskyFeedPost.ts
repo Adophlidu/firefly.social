@@ -213,21 +213,20 @@ function formatBskyPostView(original: AppBskyFeedDefs.PostView): Post {
     return post;
 }
 
+// A quoted record keeps its media in `embeds`, not `embed` like a PostView.
 function formatBskyViewRecord(original: AppBskyEmbedRecord.ViewRecord) {
     return formatBskyPostView({
         ...original,
         record: original.value,
+        embed: first(original.embeds),
+        $type: BskyType.FeedPostView,
     } as AppBskyFeedDefs.PostView);
 }
 
 function formatBskyViewRecordWithMedia(post: Post, original: AppBskyEmbedRecordWithMedia.View) {
     return produce(post, (draft) => {
         if (AppBskyRecord.isEmbedRecord(original.record.record)) {
-            draft.quoteOn = formatBskyPostView({
-                ...original.record.record,
-                record: original.record.record.value,
-                $type: BskyType.FeedPostView,
-            });
+            draft.quoteOn = formatBskyViewRecord(original.record.record);
             draft.parentPostId = draft.quoteOn.postId;
             draft.parentContentURI = draft.quoteOn.metadata.contentURI;
             draft.rootPostId = draft.quoteOn.postId;
