@@ -34,6 +34,8 @@ module.exports = {
     thirdMain: 'var(--color-main3)',
     fourMain: 'var(--color-main4)',
     third: 'var(--color-third)',
+    // Opaque ink for inline illustrations; pair with opacity-illustration.
+    illustration: 'var(--color-illustration)',
     input: 'var(--color-input)',
     line: 'var(--color-line)',
     line1: 'var(--color-line1, #e4e8f1)',

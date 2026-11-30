@@ -79,7 +79,7 @@ export function NoResultsFallback({
             {icon ? (
                 <div className="bg-lightBg grid size-12 place-items-center rounded-full [&>svg]:size-6">{icon}</div>
             ) : Illustration ? (
-                <Illustration {...spec.illustration} className="text-third shrink-0" />
+                <Illustration {...spec.illustration} className="text-illustration opacity-illustration shrink-0" />
             ) : null}
             <div className={cn('text-second break-words', spec.message, hasGraphic ? spec.gap : null)}>{message}</div>
             {description ? (

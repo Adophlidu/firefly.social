@@ -23,6 +23,9 @@ module.exports = {
             fontSize: {
                 ...sharedTheme.fontSize,
             },
+            opacity: {
+                ...sharedTheme.opacity,
+            },
             zIndex: {
                 ...sharedTheme.zIndex,
                 // MenuGroup uses z-menu. Without this key the class is never generated, so a

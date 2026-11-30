@@ -16,6 +16,9 @@ module.exports = {
             fontSize: {
                 ...sharedTheme.fontSize,
             },
+            opacity: {
+                ...sharedTheme.opacity,
+            },
             zIndex: {
                 ...sharedTheme.zIndex,
                 modal: '40',

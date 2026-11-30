@@ -185,7 +185,12 @@ export default function PlaceholdersPage() {
                     file="packages/assets/ghost-anonymous.svg"
                     used="ComposeUI watermark, centered at 80px in text-third while the draft is anonymous. An incognito hat and glasses, outlined in the same ink as the other spots."
                 >
-                    <GhostAnonymousIcon width={80} height={80} className="text-third" aria-hidden />
+                    <GhostAnonymousIcon
+                        width={80}
+                        height={80}
+                        className="text-illustration opacity-illustration"
+                        aria-hidden
+                    />
                 </Card>
                 <Card
                     title="Wallet empty list"

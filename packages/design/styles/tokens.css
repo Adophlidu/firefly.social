@@ -54,6 +54,9 @@
     --color-main4: rgba(24, 24, 24, 1); /* #181818 */
     --color-tooltip-bg: rgba(24, 24, 24, 0.9); /* #181818e6 */
     --color-third: rgba(177, 177, 177, 1); /* #b1b1b1 */
+    /* Illustration ink is opaque and faded once by --illustration-opacity, so overlapping strokes don't stack alpha. */
+    --color-illustration: #b1b1b1;
+    --illustration-opacity: 1;
     --color-input: rgba(245, 245, 245, 1); /* #f5f5f5 */
     --color-line: #f4f4f4;
     --color-line1: #e4e8f1;
@@ -144,6 +147,9 @@
         --color-main4: rgba(245, 245, 245, 1); /* #f5f5f5 */
         --color-tooltip-bg: rgba(255, 255, 255, 0.9); /* #ffffffe6 */
         --color-third: rgba(255, 255, 255, 0.44); /* #ffffff70 */
+        /* Illustration ink is opaque and faded once by --illustration-opacity, so overlapping strokes don't stack alpha. */
+        --color-illustration: #fff;
+        --illustration-opacity: 0.44;
         --color-secondary: rgba(255, 255, 255, 0.78); /* #ffffffc7 */
         --color-bg: rgba(255, 255, 255, 0.08); /* #ffffff14 */
         /* Skeleton placeholder fill: visible on both primaryBottom and bg surfaces. */
@@ -240,6 +246,9 @@
     --color-main4: rgba(24, 24, 24, 1); /* #181818 */
     --color-tooltip-bg: rgba(24, 24, 24, 0.9); /* #181818e6 */
     --color-third: rgba(177, 177, 177, 1); /* #b1b1b1 */
+    /* Illustration ink is opaque and faded once by --illustration-opacity, so overlapping strokes don't stack alpha. */
+    --color-illustration: #b1b1b1;
+    --illustration-opacity: 1;
     --color-input: rgba(245, 245, 245, 1); /* #f5f5f5 */
     --color-line: #f4f4f4;
     --color-line1: #e4e8f1;
@@ -318,6 +327,9 @@
     --color-main4: rgba(245, 245, 245, 1); /* #f5f5f5 */
     --color-tooltip-bg: rgba(255, 255, 255, 0.9); /* #ffffffe6 */
     --color-third: rgba(255, 255, 255, 0.44); /* #ffffff70 */
+    /* Illustration ink is opaque and faded once by --illustration-opacity, so overlapping strokes don't stack alpha. */
+    --color-illustration: #fff;
+    --illustration-opacity: 0.44;
     --color-secondary: rgba(255, 255, 255, 0.78); /* #ffffffc7 */
     --color-bg: rgba(255, 255, 255, 0.08); /* #ffffff14 */
     /* Skeleton placeholder fill: visible on both primaryBottom and bg surfaces. */

@@ -142,7 +142,7 @@ export const ComposeUI = memo(function ComposeUI() {
                         <GhostAnonymousIcon
                             width={80}
                             height={80}
-                            className="pointer-events-none absolute inset-0 m-auto text-third"
+                            className="text-illustration opacity-illustration pointer-events-none absolute inset-0 m-auto"
                             aria-hidden
                         />
                     ) : null}

@@ -139,34 +139,38 @@ export const NotLoginIllustration = memo<NotLoginIllustrationProps>(function Not
             </defs>
             {wide ? (
                 <>
-                    <rect
-                        x={14}
-                        y={69}
-                        width={68}
-                        height={98}
-                        rx={12}
-                        fill={color}
-                        fillOpacity={0.06}
-                        stroke={color}
-                        strokeOpacity={0.4}
-                        strokeWidth={2}
-                    />
+                    {/* Group opacity keeps the border one tone over the fill (0.15 × 0.4 = 0.06). */}
+                    <g opacity={0.4}>
+                        <rect
+                            x={14}
+                            y={69}
+                            width={68}
+                            height={98}
+                            rx={12}
+                            fill={color}
+                            fillOpacity={0.15}
+                            stroke={color}
+                            strokeWidth={2}
+                        />
+                    </g>
                     <circle cx={31} cy={86} r={7} fill={color} fillOpacity={0.25} />
                     <rect x={43} y={82} width={26} height={6} rx={3} fill={color} fillOpacity={0.25} />
                     <rect x={25} y={102} width={46} height={34} rx={6} fill={color} fillOpacity={0.16} />
                     <rect x={25} y={144} width={40} height={6} rx={3} fill={color} fillOpacity={0.2} />
-                    <rect
-                        x={220}
-                        y={69}
-                        width={68}
-                        height={98}
-                        rx={12}
-                        fill={color}
-                        fillOpacity={0.06}
-                        stroke={color}
-                        strokeOpacity={0.4}
-                        strokeWidth={2}
-                    />
+                    {/* Group opacity keeps the border one tone over the fill (0.15 × 0.4 = 0.06). */}
+                    <g opacity={0.4}>
+                        <rect
+                            x={220}
+                            y={69}
+                            width={68}
+                            height={98}
+                            rx={12}
+                            fill={color}
+                            fillOpacity={0.15}
+                            stroke={color}
+                            strokeWidth={2}
+                        />
+                    </g>
                     <rect x={231} y={82} width={30} height={6} rx={3} fill={color} fillOpacity={0.25} />
                     <path
                         d="M231 138l12-12 9 6 22-20"
@@ -282,10 +286,10 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
     return (
         <div
             {...rest}
-            className={cn('flex grow flex-col items-center justify-start space-y-9 pb-12 pt-[12vh]', className)}
+            className={cn('flex grow flex-col items-center justify-start space-y-9 pt-[12vh] pb-12', className)}
         >
             <NotLoginIllustration source={source} label={`${sourceName} login`} />
-            <span className="text-secondary leading-3.5 px-6 text-center text-base">
+            <span className="text-secondary px-6 text-center text-base leading-3.5">
                 {message ??
                     (isNotSocialSource ? (
                         <span className="block leading-tight">

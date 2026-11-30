@@ -108,7 +108,7 @@ const RULES = [
     },
     {
         title: 'Gray, from currentColor',
-        body: 'Inline SVGs use currentColor only, and callers set text-third. One file then works in both themes. No baked hex in an inline SVG.',
+        body: 'Inline SVGs use currentColor only, and callers set text-illustration opacity-illustration. The ink is opaque and the whole drawing fades once, so strokes and fills that meet keep one tone. text-third is translucent in dark mode and stacks where shapes overlap. No baked hex in an inline SVG.',
     },
     {
         title: 'Data-URI SVGs when the caller needs an img src',
@@ -145,9 +145,9 @@ const PROPORTIONS = [
 
 const USAGE = `import GhostIcon from '@dimensiondev/assets/ghost.svg';
 
-<GhostIcon width={160} height={128} className="text-third" />   // lg
-<GhostIcon width={120} height={96} className="text-third" />    // md
-<GhostIcon width={80} height={64} className="text-third" />     // sm
+<GhostIcon width={160} height={128} className="text-illustration opacity-illustration" />   // lg
+<GhostIcon width={120} height={96} className="text-illustration opacity-illustration" />    // md
+<GhostIcon width={80} height={64} className="text-illustration opacity-illustration" />     // sm
 
 <NoResultsFallback illustration={BetHistoryEmptyIcon} message="..." />`;
 
@@ -225,7 +225,14 @@ function SpotFrame({
 }
 
 function Spot({ Icon, width, height }: { Icon: SpotComponent; width: number; height: number }) {
-    return <Icon width={width} height={height} className="absolute inset-0 text-third" aria-hidden />;
+    return (
+        <Icon
+            width={width}
+            height={height}
+            className="text-illustration opacity-illustration absolute inset-0"
+            aria-hidden
+        />
+    );
 }
 
 function RuleRows({ rules }: { rules: ReadonlyArray<{ title: string; body: string }> }) {
@@ -333,14 +340,17 @@ export default function IllustrationPage() {
 
             <Section
                 title="Tones"
-                description="Four shares of one ink. In the product the ink is text-third."
+                description="Four shares of one ink. In the product the ink is text-illustration, faded by opacity-illustration."
                 contentClassName="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
             >
                 {TONES.map((tone) => (
                     <div key={tone.name} className="flex items-start gap-3">
                         <span
                             className="mt-0.5 size-10 shrink-0 rounded-lg border border-secondaryLine"
-                            style={{ backgroundColor: 'var(--color-third)', opacity: tone.opacity }}
+                            style={{
+                                backgroundColor: 'var(--color-illustration)',
+                                opacity: `calc(var(--illustration-opacity) * ${tone.opacity})`,
+                            }}
                         />
                         <div>
                             <p className="text-sm font-semibold text-main">

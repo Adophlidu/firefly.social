@@ -33,6 +33,9 @@ module.exports = {
                 // Same value as apps/web; the shared hover cards use it in dark mode.
                 primaryDark: '0px 0px 20px rgba(255, 255, 255, 0.12)',
             },
+            opacity: {
+                ...sharedTheme.opacity,
+            },
             zIndex: {
                 ...sharedTheme.zIndex,
                 modal: '40',

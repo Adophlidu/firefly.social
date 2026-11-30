@@ -75,6 +75,9 @@ module.exports = {
             fontSize: {
                 ...sharedTheme.fontSize,
             },
+            opacity: {
+                ...sharedTheme.opacity,
+            },
             zIndex: {
                 ...sharedTheme.zIndex,
                 1: '1',

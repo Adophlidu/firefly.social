@@ -22,6 +22,10 @@ module.exports = {
         // 15px, between text-sm (14px) and text-base (16px)
         medium: '0.9375rem',
     },
+    opacity: {
+        // Fades an illustration as one layer, so overlapping strokes keep one tone.
+        illustration: 'var(--illustration-opacity, 1)',
+    },
     zIndex: {
         dropdown: 'var(--z-dropdown, 1000)',
         toast: 'var(--z-toast, 999999)',
