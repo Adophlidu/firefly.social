@@ -39,7 +39,7 @@ const bodyStyle = {
 
 /**
  * Root-level error boundary. Replaces the root layout when triggered.
- * Reports all errors to firefly-exception-tracker.
+ * Reports every error except a Firefly sign-out to firefly-exception-tracker.
  *
  * Strings here are intentionally hardcoded English: this boundary renders outside
  * the i18n providers, so <Trans>/t`` are unavailable (matches the generic copy below).
@@ -51,19 +51,13 @@ export default function GlobalError({ error, retry }: { error: Error & { digest?
     const isChunk = isChunkLoadError(error);
     const isFlight = isFlightStreamError(error);
 
-    useReportErrorOnce(error, {
+    // A sign-out is thrown on purpose (SessionUnauthorizedBoundaryTrigger) to show the screen below; not a crash.
+    useReportErrorOnce(isUnauthorized ? null : error, {
         exceptionId: classifyError(error, ExceptionId.UI_CRASH),
         tags: {
             handler: 'global-error.tsx',
             digest: error?.digest ?? 'none',
-            // Auth sign-outs aren't crashes; tag them so they're filterable.
-            kind: isUnauthorized
-                ? 'session-unauthorized'
-                : isChunk
-                  ? 'chunk-load'
-                  : isFlight
-                    ? 'flight-stream'
-                    : 'crash',
+            kind: isChunk ? 'chunk-load' : isFlight ? 'flight-stream' : 'crash',
         },
     });
 
