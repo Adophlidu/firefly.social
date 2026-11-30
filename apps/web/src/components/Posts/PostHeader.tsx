@@ -146,6 +146,7 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
                         target={{ type: 'profile', profile: author }}
                         className="shrink-0 sm:mr-2"
                     />
+                    {isQuote && !hideHeaderHandle ? renderHandle('min-w-0 shrink') : null}
                     {!isQuote && !hideHeaderHandle
                         ? renderHandle(shouldAlwaysBreakHandleLine ? 'hidden' : 'hidden min-[620px]:block')
                         : null}
