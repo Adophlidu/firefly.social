@@ -8,10 +8,10 @@ import { AbortError, AuthenticationError, ForbiddenError } from '@dimensiondev/u
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
-import { getSession } from 'next-auth/react';
 
 import { FetchError, FireflyAlreadyBoundError } from '#/constants/error.js';
 import { createSelectors } from '#/helpers/createSelector.js';
+import { getBootSession } from '#/helpers/getBootSession.js';
 import { enqueueForbiddenMessage, enqueueMessageFromError, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { addTwitterAccount, fetchTwitterAccountProfile } from '#/providers/twitter/addTwitterAccount.js';
 import { TwitterAuthProvider } from '#/providers/twitter/Auth.js';
@@ -48,6 +48,31 @@ interface TwitterNextSession {
     };
 }
 
+// A returning X session is re-checked against X (login, profile, badges) at most this
+// often; a revoked one still fails on the first X call and is dropped by its handler.
+const REVALIDATE_INTERVAL = 6 * 60 * 60 * 1000;
+const REVALIDATED_AT_KEY = 'twitter-revalidated-at';
+
+function getRevalidatedAt(profileId: string) {
+    try {
+        const stored = JSON.parse(localStorage.getItem(REVALIDATED_AT_KEY) ?? 'null') as {
+            profileId: string;
+            at: number;
+        } | null;
+        return stored?.profileId === profileId ? stored.at : 0;
+    } catch {
+        return 0;
+    }
+}
+
+function setRevalidatedAt(profileId: string) {
+    try {
+        localStorage.setItem(REVALIDATED_AT_KEY, JSON.stringify({ profileId, at: Date.now() }));
+    } catch {
+        // Storage unavailable: revalidate on every load as before.
+    }
+}
+
 const state = createProfileState(
     {},
     {
@@ -79,7 +104,7 @@ const state = createProfileState(
                 // the store.
                 if (session) await twitterSessionHolder.resumeSession(session);
 
-                const nextSession = (await runInSafeAsync(() => getSession(), {
+                const nextSession = (await runInSafeAsync(() => getBootSession(), {
                     onError: (error) =>
                         captureException(ExceptionId.RUNTIME_ERROR, error, {
                             handler: 'useTwitterProfileStore',
@@ -99,6 +124,17 @@ const state = createProfileState(
                     twitterSessionHolder.clearSession();
                     return;
                 }
+
+                // Same account as the cookie, recently checked and fully signed in: the session
+                // resumed above is enough, skip the X round trips.
+                const isFreshlyRevalidated =
+                    !!session &&
+                    !isNewLogin &&
+                    idFromSession === session.profileId &&
+                    state.accounts.some((x) => x.session.profileId === session.profileId) &&
+                    !!useFireflyProfileStore.getState().currentProfileSession &&
+                    Date.now() - getRevalidatedAt(session.profileId) < REVALIDATE_INTERVAL;
+                if (isFreshlyRevalidated) return;
 
                 // The cookie-setting login and the first X call (the profile fetch, where a
                 // stale session stalls) run in the bounded mutation. Publishing the account
@@ -125,6 +161,7 @@ const state = createProfileState(
                     await twitterSessionHolder.resumeSession(
                         TwitterSession.from(sessionPayload.clientId, sessionPayload),
                     );
+                    setRevalidatedAt(profile.profileId);
                 });
             } catch (error) {
                 if (error instanceof TwitterAuthTransitionSupersededError) return;

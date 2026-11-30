@@ -3,6 +3,7 @@ import { beforeEach, expect, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     captureException: vi.fn(),
+    fireflySession: null as unknown,
     getSession: vi.fn(),
     rehydrate: undefined as undefined | ((state: unknown) => Promise<void>),
     runInSafeAsync: vi.fn(),
@@ -29,7 +30,7 @@ vi.mock('@dimensiondev/exception-tracker', () => ({
 }));
 vi.mock('@dimensiondev/utils/bom', () => ({ bom: { window: {} } }));
 vi.mock('@dimensiondev/utils/runInSafe', () => ({ runInSafeAsync: mocks.runInSafeAsync }));
-vi.mock('next-auth/react', () => ({ getSession: mocks.getSession }));
+vi.mock('#/helpers/getBootSession.js', () => ({ getBootSession: mocks.getSession }));
 vi.mock('#/constants/error.js', () => {
     class FetchError extends Error {}
     class FireflyAlreadyBoundError extends Error {}
@@ -70,7 +71,7 @@ vi.mock('#/providers/twitter/SessionHolder.js', () => ({
     twitterSessionHolder: mocks.twitterSessionHolder,
 }));
 vi.mock('#/store/useProfileStore/useFireflyProfileStore.js', () => ({
-    useFireflyProfileStore: { getState: () => ({ currentProfileSession: null }) },
+    useFireflyProfileStore: { getState: () => ({ currentProfileSession: mocks.fireflySession }) },
 }));
 vi.mock('#/store/useProfileStore/createProfileState.js', () => ({
     createProfileState: (
@@ -82,6 +83,13 @@ vi.mock('#/store/useProfileStore/createProfileState.js', () => ({
     },
     customSelectors: {},
 }));
+
+const storage = new Map<string, string>();
+vi.stubGlobal('localStorage', {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => storage.set(key, value),
+    clear: () => storage.clear(),
+});
 
 import '#/store/useProfileStore/useTwitterProfileStore.js';
 
@@ -123,6 +131,8 @@ function trackStatusTransitions(state: ReturnType<typeof createState>) {
 
 beforeEach(() => {
     vi.clearAllMocks();
+    mocks.fireflySession = null;
+    localStorage.clear();
     mocks.runInSafeAsync.mockImplementation(async (fn: () => unknown) => fn());
     mocks.twitterAuthProvider.login.mockResolvedValue({ clientId: 'client-id' });
     mocks.fetchTwitterAccountProfile.mockResolvedValue({ profileId: '37168426' });
@@ -213,4 +223,62 @@ test('toasts when a fresh X sign-in fails', async () => {
 
     expect(mocks.enqueueMessageFromError).toHaveBeenCalledWith(error, expect.any(String));
     expect(state.clear).toHaveBeenCalledOnce();
+});
+
+function createSignedInState() {
+    const session = createSession();
+    const state = createState(session);
+    state.accounts = [{ profile: { profileId: session.profileId }, session }];
+    mocks.fireflySession = {};
+    mocks.getSession.mockResolvedValue(createServerSession(0));
+    return state;
+}
+
+test('skips the X round trips for a session revalidated within 6 hours', async () => {
+    const state = createSignedInState();
+    localStorage.setItem('twitter-revalidated-at', JSON.stringify({ profileId: '37168426', at: Date.now() - 60_000 }));
+
+    await mocks.rehydrate!(state);
+
+    expect(mocks.twitterSessionHolder.resumeSession).toHaveBeenCalledOnce();
+    expect(mocks.twitterAuthProvider.login).not.toHaveBeenCalled();
+    expect(mocks.fetchTwitterAccountProfile).not.toHaveBeenCalled();
+    expect(mocks.addTwitterAccount).not.toHaveBeenCalled();
+    expect(state.clear).not.toHaveBeenCalled();
+});
+
+test('revalidates a stale session and records when', async () => {
+    const state = createSignedInState();
+    localStorage.setItem(
+        'twitter-revalidated-at',
+        JSON.stringify({ profileId: '37168426', at: Date.now() - 7 * 60 * 60 * 1000 }),
+    );
+
+    await mocks.rehydrate!(state);
+
+    expect(mocks.twitterAuthProvider.login).toHaveBeenCalledOnce();
+    expect(mocks.fetchTwitterAccountProfile).toHaveBeenCalledOnce();
+    const stored = JSON.parse(localStorage.getItem('twitter-revalidated-at')!) as { profileId: string; at: number };
+    expect(stored.profileId).toBe('37168426');
+    expect(Date.now() - stored.at).toBeLessThan(5_000);
+});
+
+test('revalidates when the cookie belongs to another account', async () => {
+    const state = createSignedInState();
+    localStorage.setItem('twitter-revalidated-at', JSON.stringify({ profileId: '37168426', at: Date.now() }));
+    mocks.getSession.mockResolvedValue({ ...createServerSession(0), user: { id: '999' } });
+
+    await mocks.rehydrate!(state);
+
+    expect(mocks.twitterAuthProvider.login).toHaveBeenCalledOnce();
+});
+
+test('revalidates without a Firefly session so a half-login is restored', async () => {
+    const state = createSignedInState();
+    mocks.fireflySession = null;
+    localStorage.setItem('twitter-revalidated-at', JSON.stringify({ profileId: '37168426', at: Date.now() }));
+
+    await mocks.rehydrate!(state);
+
+    expect(mocks.twitterAuthProvider.login).toHaveBeenCalledOnce();
 });

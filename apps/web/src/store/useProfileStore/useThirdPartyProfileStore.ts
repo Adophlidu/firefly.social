@@ -3,9 +3,10 @@
 import { AsyncStatus, SessionType } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
 import dayjs from 'dayjs';
-import { getSession, signOut } from 'next-auth/react';
+import { signOut } from 'next-auth/react';
 
 import { createSelectors } from '#/helpers/createSelector.js';
+import { getBootSession } from '#/helpers/getBootSession.js';
 import { isSameSession } from '#/helpers/isSameSession.js';
 import { logger } from '#/libs/Logger.js';
 import { ThirdPartySession } from '#/providers/third-party/Session.js';
@@ -26,7 +27,7 @@ const state = createProfileState(
 
             let session: ThirdPartySessionType | null = null;
             try {
-                session = (await getSession()) as unknown as ThirdPartySessionType;
+                session = (await getBootSession()) as unknown as ThirdPartySessionType;
                 if (
                     !session?.user ||
                     !session.token ||
