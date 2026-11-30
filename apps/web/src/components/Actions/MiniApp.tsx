@@ -8,7 +8,7 @@ import { cn } from '@dimensiondev/utils/cn';
 import { MenuItem } from '@headlessui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
-import { memo, useMemo } from 'react';
+import { memo, useMemo, useState } from 'react';
 
 import { getMiniAppInfo, type MiniAppEntry, usePostMiniApps } from '#/components/Frame/hooks/usePostMiniApps.js';
 import { useOpenMiniApp } from '#/components/Frame/V2/Card.js';
@@ -20,6 +20,33 @@ import type { FrameV2 } from '#/types/frame.js';
 
 const BUTTON_CLASS =
     'inline-flex h-7 min-w-7 items-center justify-center rounded-full px-1 hover:bg-link/[0.2] disabled:opacity-60';
+
+type MiniAppInfo = ReturnType<typeof getMiniAppInfo>;
+
+/** Hover card for a Mini App: its embed image, name and hostname. */
+const MiniAppPreview = memo(function MiniAppPreview({ app }: { app: MiniAppInfo }) {
+    const [failed, setFailed] = useState(false);
+
+    return (
+        <span className="flex w-60 flex-col gap-1 py-1.5 text-left">
+            {app.previewUrl && !failed ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                    className="w-full rounded-md bg-white/10 object-cover"
+                    style={{ aspectRatio: app.previewAspectRatio }}
+                    src={app.previewUrl}
+                    alt={app.name}
+                    onError={() => setFailed(true)}
+                />
+            ) : null}
+            <span className="flex min-w-0 items-center gap-1.5 leading-5">
+                <MiniAppIcon app={app} className="size-4 rounded" />
+                <span className="truncate font-bold">{app.name}</span>
+            </span>
+            <span className="truncate leading-4 opacity-60">{app.hostname}</span>
+        </span>
+    );
+});
 
 interface MiniAppProps {
     post: Post;
@@ -36,7 +63,7 @@ const MiniAppLaunchButton = memo(function MiniAppLaunchButton({
     const app = useMemo(() => getMiniAppInfo(entry), [entry]);
 
     return (
-        <Tooltip placement="top" disabled={disabled} content={<Trans>Open {app.name}</Trans>}>
+        <Tooltip placement="top" disabled={disabled} content={<MiniAppPreview app={app} />}>
             <motion.button
                 type="button"
                 whileTap={{ scale: 0.9 }}
@@ -61,14 +88,18 @@ interface MenuRowProps {
 function MiniAppMenuRow({ entry, onSelect }: { entry: MiniAppEntry; onSelect: () => void }) {
     const app = useMemo(() => getMiniAppInfo(entry), [entry]);
     return (
-        <MenuItem>
-            <MenuListItem
-                icon={<MiniAppIcon app={app} className="size-4 rounded" />}
-                title={app.name}
-                description={app.hostname}
-                onClick={onSelect}
-            />
-        </MenuItem>
+        <Tooltip placement="left" content={<MiniAppPreview app={app} />}>
+            <div>
+                <MenuItem>
+                    <MenuListItem
+                        icon={<MiniAppIcon app={app} className="size-4 rounded" />}
+                        title={app.name}
+                        description={app.hostname}
+                        onClick={onSelect}
+                    />
+                </MenuItem>
+            </div>
+        </Tooltip>
     );
 }
 
@@ -110,7 +141,7 @@ const MiniAppMenu = memo(function MiniAppMenu({ apps, post, disabled }: MiniAppP
             disabled={disabled}
             buttonClassName="!text-second"
             buttonProps={{ 'aria-label': t`Mini Apps` }}
-            tooltip={apps.length > 1 ? <Trans>Mini Apps</Trans> : <Trans>Open {icons[0].name}</Trans>}
+            tooltip={apps.length > 1 ? <Trans>Mini Apps</Trans> : <MiniAppPreview app={icons[0]} />}
             tooltipProps={{ disabled }}
             button={
                 <motion.div whileTap={{ scale: 0.9 }} className={BUTTON_CLASS}>

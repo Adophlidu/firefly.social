@@ -23,9 +23,17 @@ export function getMiniAppInfo({ frame, url }: MiniAppEntry) {
             hostname,
             name: frame.x_manifest?.frame.name || frame.button.action.name || hostname,
             iconUrl: frame.x_manifest?.frame.iconUrl || frame.button.action.splashImageUrl,
+            previewUrl: frame.imageUrl,
+            previewAspectRatio: '3 / 2',
         };
     }
-    return { hostname, name: frame.title || hostname, iconUrl: frame.image.url };
+    return {
+        hostname,
+        name: frame.title || hostname,
+        iconUrl: frame.image.url,
+        previewUrl: frame.image.url,
+        previewAspectRatio: frame.aspectRatio === '1:1' ? '1 / 1' : '1.91 / 1',
+    };
 }
 
 /**
