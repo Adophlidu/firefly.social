@@ -8453,6 +8453,9 @@ msgstr "Sin Empate"
 msgid "At most {0} recipients"
 msgstr "Como máximo {0} destinatarios"
 
+msgid "Skip to main content"
+msgstr "Saltar al contenido principal"
+
 msgid "General"
 msgstr "General"
 

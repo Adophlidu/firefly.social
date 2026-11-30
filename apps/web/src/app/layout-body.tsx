@@ -15,6 +15,7 @@ import { HomeSessionCoordinator } from '#/components/HomeSessionCoordinator.js';
 import { Providers } from '#/components/Providers.js';
 import { RouteProgressBar } from '#/components/RouteProgressBar.js';
 import { SessionUnauthorizedBoundaryTrigger } from '#/components/SessionUnauthorizedBoundaryTrigger.js';
+import { SkipToContent } from '#/components/SkipToContent.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { settings } from '#/settings/index.js';
 
@@ -61,6 +62,7 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                 disableDifferentOrigin
             >
                 <Providers locale={locale}>
+                    <SkipToContent />
                     <HomeSessionCoordinator>
                         <div className="relative z-10">
                             <AppShell>{children}</AppShell>

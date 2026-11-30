@@ -8409,6 +8409,9 @@ msgstr "무승부 없음"
 msgid "At most {0} recipients"
 msgstr "최대 {0}명의 수신자"
 
+msgid "Skip to main content"
+msgstr "본문으로 건너뛰기"
+
 msgid "General"
 msgstr "일반"
 

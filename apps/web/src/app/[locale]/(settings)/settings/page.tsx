@@ -19,8 +19,8 @@ export default function Settings() {
 
     // mobile
     return (
-        <main className="flex w-full">
+        <div className="flex w-full">
             <SettingsList />
-        </main>
+        </div>
     );
 }

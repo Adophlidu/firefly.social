@@ -85,6 +85,8 @@ export function SnackbarProvider({ autoHideDuration, children, containerClassNam
     const [items, setItems] = useState<SnackbarItem[]>([]);
     const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
     const pausedTimers = useRef<Record<string, { remainingTime: number; startTime: number }>>({});
+    // Hover and keyboard focus each hold the timer (WCAG 2.2.1); it resumes once both let go.
+    const holds = useRef<Record<string, Set<'hover' | 'focus'>>>({});
 
     // Keep a ref in sync with items so callbacks don't need items in their dependency arrays.
     // Assigning directly in the render body (not in useEffect) ensures the ref is always
@@ -119,6 +121,8 @@ export function SnackbarProvider({ autoHideDuration, children, containerClassNam
             clearTimeout(timers.current[id]);
             delete timers.current[id];
         }
+        delete holds.current[id];
+        delete pausedTimers.current[id];
     }, []);
 
     const handleSlideAnimationEnd = useCallback(() => {
@@ -155,6 +159,25 @@ export function SnackbarProvider({ autoHideDuration, children, containerClassNam
             }
         },
         [closeSnackbar],
+    );
+
+    const holdTimer = useCallback(
+        (id: string, reason: 'hover' | 'focus') => {
+            const set = (holds.current[id] ??= new Set());
+            if (set.has(reason)) return;
+            set.add(reason);
+            if (set.size === 1) pauseTimer(id);
+        },
+        [pauseTimer],
+    );
+
+    const releaseTimer = useCallback(
+        (id: string, reason: 'hover' | 'focus') => {
+            const set = holds.current[id];
+            if (!set?.delete(reason)) return;
+            if (set.size === 0) resumeTimer(id);
+        },
+        [resumeTimer],
     );
 
     const enqueueSnackbar = useCallback(
@@ -229,8 +252,11 @@ export function SnackbarProvider({ autoHideDuration, children, containerClassNam
     return (
         <SnackbarContext.Provider value={snackbarContent}>
             {children}
+            {/* Mounted before any toast so screen readers announce each one as it is added (WCAG 4.1.3). */}
             <div
                 data-snackbar-container
+                role="status"
+                aria-live="polite"
                 className={cn('fixed right-4 top-4 z-50 flex flex-col gap-2', containerClassName)}
             >
                 {items.map((snack, index) => (
@@ -256,21 +282,19 @@ export function SnackbarProvider({ autoHideDuration, children, containerClassNam
                                     handleSlideAnimationEnd();
                                 }
                             }}
+                            onMouseEnter={() => holdTimer(snack.id, 'hover')}
+                            onMouseLeave={() => releaseTimer(snack.id, 'hover')}
+                            onFocus={() => holdTimer(snack.id, 'focus')}
+                            onBlur={(e) => {
+                                // Moving focus between the toast's own buttons keeps it held.
+                                if (e.currentTarget.contains(e.relatedTarget)) return;
+                                releaseTimer(snack.id, 'focus');
+                            }}
                         >
                             {snack.isCustom ? (
-                                <div
-                                    onMouseEnter={() => pauseTimer(snack.id)}
-                                    onMouseLeave={() => resumeTimer(snack.id)}
-                                >
-                                    {snack.message}
-                                </div>
+                                snack.message
                             ) : (
-                                <SnackbarContent
-                                    variant={snack.variant}
-                                    onClose={() => closeSnackbar(snack.id)}
-                                    onMouseEnter={() => pauseTimer(snack.id)}
-                                    onMouseLeave={() => resumeTimer(snack.id)}
-                                >
+                                <SnackbarContent variant={snack.variant} onClose={() => closeSnackbar(snack.id)}>
                                     {snack.message}
                                 </SnackbarContent>
                             )}

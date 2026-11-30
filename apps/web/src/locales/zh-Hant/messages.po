@@ -8409,6 +8409,9 @@ msgstr "無平局"
 msgid "At most {0} recipients"
 msgstr "最多{0}個接收方"
 
+msgid "Skip to main content"
+msgstr "跳到主要內容"
+
 msgid "General"
 msgstr "通用"
 

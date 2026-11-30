@@ -8452,6 +8452,9 @@ msgstr "No Draw"
 msgid "At most {0} recipients"
 msgstr "At most {0} recipients"
 
+msgid "Skip to main content"
+msgstr "Skip to main content"
+
 msgid "General"
 msgstr "General"
 
