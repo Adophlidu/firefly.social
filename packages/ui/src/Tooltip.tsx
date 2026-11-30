@@ -8,6 +8,7 @@ import type { TippyProps } from '@tippyjs/react';
 import { memo, type ReactElement, type ReactNode } from 'react';
 
 import { LazyTippy } from '#/LazyTippy.js';
+import { tooltipFocusPlugin } from '#/tooltipFocusPlugin.js';
 
 const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
 
@@ -58,6 +59,7 @@ export const Tooltip = memo<TooltipProps>(function Tooltip({
             content={<span>{content}</span>}
             trigger="mouseenter"
             {...props}
+            plugins={[...(props.plugins ?? []), tooltipFocusPlugin]}
             className={cn(alwaysVisible ? undefined : DEFAULT_BOX_CLASS, props.className)}
         >
             {children}
