@@ -17,14 +17,14 @@ describe('buildReportOnlyCsp', () => {
     });
 
     it('does not allow arbitrary hosts for images or fetches', () => {
-        const csp = buildReportOnlyCsp('https://dev-agent.firefly.land');
+        const csp = buildReportOnlyCsp('https://staging-agent.firefly.land');
         expect(directive(csp, 'img-src')).not.toContain('*');
         expect(directive(csp, 'connect-src')).not.toContain('*');
         expect(directive(csp, 'img-src')).toContain('https://*.firefly.land');
     });
 
     it('does not send violation reports', () => {
-        const csp = buildReportOnlyCsp('https://dev-agent.firefly.land');
+        const csp = buildReportOnlyCsp('https://staging-agent.firefly.land');
         expect(directive(csp, 'report-uri')).toEqual([]);
         expect(directive(csp, 'report-to')).toEqual([]);
     });
