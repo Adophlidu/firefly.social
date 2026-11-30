@@ -76,7 +76,8 @@ export function useAvailabilityComputed(payload: RedPacketJSONPayload, post: Pos
     ) => Promise<QueryObserverResult<typeof availability>>;
 
     const { data: password } = useQuery({
-        queryKey: ['red-packet', 'signed-message', account?.toLowerCase(), post.source, payload],
+        // rpid, not the payload: it carries the claim privateKey/password.
+        queryKey: ['red-packet', 'signed-message', account?.toLowerCase(), post.source, payload.rpid],
         queryFn: async () => {
             const signed = await signClaimMessage({
                 account,

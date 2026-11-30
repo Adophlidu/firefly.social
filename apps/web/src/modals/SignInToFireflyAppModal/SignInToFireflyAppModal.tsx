@@ -54,7 +54,12 @@ export const SignInToFireflyAppModal = memo(function SignInToFireflyAppModal({ r
 
 function Content({ enabled, onClose }: { enabled: boolean; onClose?: () => void }) {
     const [cryptoKey, setCryptoKey] = useState(generateCryptoKey);
-    const regenerateCryptoKey = () => setCryptoKey(generateCryptoKey);
+    // Bumped with each new key; the key itself encrypts the synced accounts and stays out of the query key.
+    const [keyGeneration, setKeyGeneration] = useState(0);
+    const regenerateCryptoKey = () => {
+        setCryptoKey(generateCryptoKey);
+        setKeyGeneration((x) => x + 1);
+    };
     const [invalidMap, setInvalidMap] = useState<Record<string, boolean>>({});
 
     const {
@@ -63,7 +68,7 @@ function Content({ enabled, onClose }: { enabled: boolean; onClose?: () => void 
         data: linkInfoData,
         refetch: refetchDesktopLinkInfo,
     } = useQuery({
-        queryKey: ['desktop-sync-link-info-session', cryptoKey],
+        queryKey: ['desktop-sync-link-info-session', keyGeneration],
         queryFn() {
             return getDesktopSyncLinkInfo();
         },

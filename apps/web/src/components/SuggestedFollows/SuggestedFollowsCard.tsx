@@ -56,7 +56,12 @@ export function SuggestedFollowsCard() {
         isError,
         refetch: refetchSuggestedFollows,
     } = useQuery({
-        queryKey: ['suggested-follows-lite', ...CARD_SOURCES.map((x) => profileAll[x]?.profileId), bskySession],
+        // Never the session object itself: it serializes the Bluesky access and refresh JWTs.
+        queryKey: [
+            'suggested-follows-lite',
+            ...CARD_SOURCES.map((x) => profileAll[x]?.profileId),
+            bskySession?.did ?? null,
+        ],
         staleTime: STALE_TIMES.MINUTE_30,
         queryFn: async () => {
             const suggestedProfiles = await Promise.allSettled(
