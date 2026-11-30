@@ -4325,7 +4325,6 @@ msgid "Skill Mode"
 msgstr "スキルのモード"
 
 #. placeholder {0}: app.name
-#. placeholder {0}: icons[0].name
 msgid "Open {0}"
 msgstr "{0} を開く"
 

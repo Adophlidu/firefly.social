@@ -4348,7 +4348,6 @@ msgid "Skill Mode"
 msgstr "Modo de la habilidad"
 
 #. placeholder {0}: app.name
-#. placeholder {0}: icons[0].name
 msgid "Open {0}"
 msgstr "Abrir {0}"
 

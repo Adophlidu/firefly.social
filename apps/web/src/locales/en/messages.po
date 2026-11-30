@@ -4347,7 +4347,6 @@ msgid "Skill Mode"
 msgstr "Skill Mode"
 
 #. placeholder {0}: app.name
-#. placeholder {0}: icons[0].name
 msgid "Open {0}"
 msgstr "Open {0}"
 
