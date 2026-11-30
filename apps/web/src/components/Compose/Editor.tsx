@@ -8,7 +8,7 @@ import { HistoryPlugin } from '@lexical/react/LexicalHistoryPlugin.js';
 import { OnChangePlugin } from '@lexical/react/LexicalOnChangePlugin.js';
 import { PlainTextPlugin } from '@lexical/react/LexicalPlainTextPlugin.js';
 import { $dfs } from '@lexical/utils';
-import { Select, Trans } from '@lingui/react/macro';
+import { useLingui } from '@lingui/react/macro';
 import { $getRoot, $isElementNode, $isLineBreakNode, $isTextNode, type EditorState, type LexicalNode } from 'lexical';
 import { compact, debounce } from 'lodash-es';
 import { memo, type PropsWithChildren, useEffect, useMemo, useTransition } from 'react';
@@ -84,6 +84,21 @@ export const Editor = memo(function Editor({ post, replying }: EditorProps) {
     const { chars } = post;
     const index = posts.findIndex((x) => x.id === post.id);
 
+    const { t } = useLingui();
+    // One string serves as the visible placeholder and the editor's accessible name (WCAG 4.1.2).
+    const prompt =
+        type === 'quote'
+            ? t`Add a comment`
+            : type === 'reply'
+              ? t`Post your reply`
+              : post.poll
+                ? t`Ask a question`
+                : isTakeCompose(post)
+                  ? t`Share your take…`
+                  : index === 0
+                    ? t`What's happening...`
+                    : t`Add another post...`;
+
     useEffect(() => {
         const timer = setTimeout(() => {
             loadComponentsFromChars(post.id);
@@ -144,6 +159,8 @@ export const Editor = memo(function Editor({ post, replying }: EditorProps) {
                         key="editable"
                         onFocus={() => updateFocused(true)}
                         onBlur={() => updateFocused(false)}
+                        ariaLabel={prompt}
+                        ariaMultiline
                         className="flex-1 shrink-0 cursor-text resize-none appearance-none border-none bg-transparent p-0 pb-2 text-left text-[16px] leading-6 text-main outline-none outline-0 focus:ring-0"
                     />
                 }
@@ -154,29 +171,7 @@ export const Editor = memo(function Editor({ post, replying }: EditorProps) {
                             { 'top-2.5 pl-[52px]': replying },
                         )}
                     >
-                        <Select
-                            value={type}
-                            _compose={
-                                post.poll ? (
-                                    <Trans>Ask a question</Trans>
-                                ) : isTakeCompose(post) ? (
-                                    <Trans>Share your take…</Trans>
-                                ) : index === 0 ? (
-                                    <Trans>What&apos;s happening...</Trans>
-                                ) : (
-                                    <Trans>Add another post...</Trans>
-                                )
-                            }
-                            _quote="Add a comment"
-                            _reply={<Trans>Post your reply</Trans>}
-                            other={
-                                index === 0 ? (
-                                    <Trans>What&apos;s happening...</Trans>
-                                ) : (
-                                    <Trans>Add another post...</Trans>
-                                )
-                            }
-                        />
+                        {prompt}
                     </div>
                 }
                 ErrorBoundary={ErrorBoundaryComponent}

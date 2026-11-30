@@ -2417,11 +2417,6 @@ msgstr "알 수 없는 거래 방법: {method}."
 msgid "Connect Ethereum Wallet"
 msgstr "이더리움 지갑 연결"
 
-#. placeholder {0}: post.poll ? ( <Trans>Ask a question</Trans> ) : isTakeCompose(post) ? ( <Trans>Share your take…</Trans> ) : index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
-#. placeholder {1}: index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
-msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
-msgstr "{type, select, compose {{0}} quote {댓글 추가} reply {답글 게시} other {{1}}}"
-
 msgid "Accounts"
 msgstr "계정"
 
@@ -8302,6 +8297,9 @@ msgstr "무기한 계약"
 
 msgid "Please confirm the login with X."
 msgstr "X에서 로그인을 확인해 주세요."
+
+msgid "Add a comment"
+msgstr "댓글 추가"
 
 #. placeholder {0}: expiredAccounts.map((x) => `@${x.profile.handle}`).join(', ')
 #. placeholder {1}: resolveSourceName(source)

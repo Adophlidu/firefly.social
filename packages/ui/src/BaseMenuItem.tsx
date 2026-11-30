@@ -65,7 +65,7 @@ export function BaseMenuItem({
         >
             {/* min-h keeps the row at the label's 40px once the label has left the layout, so the menu
                 does not shift while the sidebar collapses; the box is then the compact rail's 52x40 hover target. */}
-            <span className="flex min-h-10 items-center gap-x-3 rounded-lg p-2 md:px-4">
+            <span className="group-focus-visible:ring-highlight flex min-h-10 items-center gap-x-3 rounded-lg p-2 group-focus-visible:ring-2 md:px-4">
                 <Tooltip content={menuName} placement="right" disabled={!collapsed}>
                     {icon}
                 </Tooltip>

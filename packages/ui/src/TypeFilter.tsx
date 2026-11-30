@@ -71,7 +71,7 @@ function TypeFilter<T extends string = string>({
                             aria-checked={option.signInAction ? undefined : selected}
                             className={cn(
                                 'flex h-9 w-full items-center gap-2.5 rounded-lg px-2 text-left text-sm outline-none transition-colors',
-                                'hover:bg-bg active:bg-line focus-visible:ring-highlight/40 focus-visible:ring-2',
+                                'hover:bg-bg active:bg-line focus-visible:ring-highlight focus-visible:ring-2',
                             )}
                             onClick={(event) => {
                                 if (option.signInAction) {

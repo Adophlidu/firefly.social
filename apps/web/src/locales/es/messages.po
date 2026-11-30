@@ -2429,11 +2429,6 @@ msgstr "Método de transacción desconocido: {method}."
 msgid "Connect Ethereum Wallet"
 msgstr "Conectar cartera de Ethereum"
 
-#. placeholder {0}: post.poll ? ( <Trans>Ask a question</Trans> ) : isTakeCompose(post) ? ( <Trans>Share your take…</Trans> ) : index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
-#. placeholder {1}: index === 0 ? ( <Trans>What&apos;s happening...</Trans> ) : ( <Trans>Add another post...</Trans> )
-msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
-msgstr "{type, select, compose {{0}} quote {Añadir un comentario} reply {Publicar tu respuesta} other {{1}}}"
-
 msgid "Accounts"
 msgstr "Cuentas"
 
@@ -8345,6 +8340,9 @@ msgstr "Perpetuos"
 
 msgid "Please confirm the login with X."
 msgstr "Por favor confirma el inicio de sesión con X."
+
+msgid "Add a comment"
+msgstr "Añadir un comentario"
 
 #. placeholder {0}: expiredAccounts.map((x) => `@${x.profile.handle}`).join(', ')
 #. placeholder {1}: resolveSourceName(source)

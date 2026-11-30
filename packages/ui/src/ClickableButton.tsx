@@ -36,7 +36,8 @@ export const ClickableButton = memo(function ClickableButton({
             className={cn(
                 {
                     // Keyboard focus shows a ring instead of the browser outline; a caller's ring classes win.
-                    'focus-visible:ring-highlight/40 outline-none focus-visible:ring-2': !enableOutline,
+                    // Full-strength highlight keeps the ring above 3:1 in both themes (WCAG 1.4.11).
+                    'focus-visible:ring-highlight outline-none focus-visible:ring-2': !enableOutline,
                     'disabled:cursor-not-allowed disabled:opacity-50': !!props.disabled || loading,
                     'flex items-center justify-center gap-1': loading,
                 },
