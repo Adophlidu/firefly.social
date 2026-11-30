@@ -1,4 +1,4 @@
-import { AsyncStatus } from '@dimensiondev/enums';
+import { AsyncStatus, SessionType } from '@dimensiondev/enums';
 import { beforeEach, expect, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -175,4 +175,42 @@ test('stays Pending while restoring from the server cookie without a persisted s
     expect(statuses).toContain(AsyncStatus.Pending);
     expect(state.clear).toHaveBeenCalledOnce();
     expect(state.status).toBe(AsyncStatus.Idle);
+});
+
+function createServerSession(createdAtSeconds: number) {
+    return {
+        type: SessionType.Twitter,
+        user: { id: '37168426' },
+        token: { createdAt: createdAtSeconds },
+    };
+}
+
+test('drops a stale server session quietly when the profile fetch fails', async () => {
+    const state = createState(null);
+    const error = new Error('Internal Server Error');
+    mocks.getSession.mockResolvedValue(createServerSession(0));
+    mocks.fetchTwitterAccountProfile.mockRejectedValueOnce(error);
+
+    await mocks.rehydrate!(state);
+
+    // The visitor did nothing on this page, so a failed background restore is reported, not toasted.
+    expect(mocks.enqueueMessageFromError).not.toHaveBeenCalled();
+    expect(mocks.captureException).toHaveBeenCalledWith('runtime-error', error, {
+        handler: 'useTwitterProfileStore',
+        op: 'restoreSession',
+    });
+    expect(state.clear).toHaveBeenCalledOnce();
+    expect(mocks.twitterSessionHolder.removeSession).toHaveBeenCalledOnce();
+});
+
+test('toasts when a fresh X sign-in fails', async () => {
+    const state = createState(null);
+    const error = new Error('Internal Server Error');
+    mocks.getSession.mockResolvedValue(createServerSession(Math.floor(Date.now() / 1000)));
+    mocks.fetchTwitterAccountProfile.mockRejectedValueOnce(error);
+
+    await mocks.rehydrate!(state);
+
+    expect(mocks.enqueueMessageFromError).toHaveBeenCalledWith(error, expect.any(String));
+    expect(state.clear).toHaveBeenCalledOnce();
 });

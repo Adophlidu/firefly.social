@@ -57,6 +57,8 @@ const state = createProfileState(
 
             state.upgrade();
             const transition = beginTwitterAuthTransition();
+            // Set once the cookie turns out to be a fresh X sign-in; until then this is a background restore.
+            let isNewLogin = false;
 
             try {
                 const session = state.currentProfileSession as TwitterSession | null;
@@ -86,7 +88,7 @@ const state = createProfileState(
                 })) as TwitterNextSession | null;
                 const idFromSession = nextSession?.type === SessionType.Twitter ? nextSession?.user?.id : undefined;
                 const createdAt = dayjs((nextSession?.token.createdAt || 0) * 1000);
-                const isNewLogin =
+                isNewLogin =
                     !!idFromSession &&
                     !state.accounts.some((x) => x.session.profileId === idFromSession) &&
                     dayjs().diff(createdAt, 'minute') < 5;
@@ -212,7 +214,16 @@ const state = createProfileState(
                 // in-flight login POST; a plain abort is not worth toasting or reporting.
                 if (AbortError.is(error)) return;
 
-                enqueueMessageFromError(error, t`Oops... Something went wrong. Please try again`);
+                // Only a sign-in the user just made is worth a toast; a background restore of
+                // a stale session fails on a page they did not act on, so drop it quietly.
+                if (isNewLogin) {
+                    enqueueMessageFromError(error, t`Oops... Something went wrong. Please try again`);
+                } else {
+                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                        handler: 'useTwitterProfileStore',
+                        op: 'restoreSession',
+                    });
+                }
                 state.clear();
                 twitterSessionHolder.removeSession();
             } finally {
