@@ -3,10 +3,7 @@ import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { cn } from '@dimensiondev/utils/cn';
 import { computeSize } from '@dimensiondev/utils/computeSize';
 import { optimizeCDNImageSize } from '@dimensiondev/utils/optimizeCDNImageSize';
-import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo } from 'react';
-
-import { STALE_TIMES } from '#/constants/query.js';
 
 interface SingleImageProps extends HTMLProps<HTMLImageElement> {
     minWidth?: number;
@@ -18,6 +15,19 @@ interface SingleImageProps extends HTMLProps<HTMLImageElement> {
     /** Real intrinsic dimensions from the source API, when available — skips client-side remeasurement so the box is sized correctly on first paint instead of shifting once the image loads. */
     knownWidth?: number;
     knownHeight?: number;
+}
+
+const MAX_MEASURED_SIZES = 500;
+// Natural sizes seen on load, so a remount (e.g. scrolling back in a list) reserves the box up front.
+const measuredSizes = new Map<string, { width: number; height: number }>();
+
+function rememberSize(src: string, width: number, height: number) {
+    if (!width || !height) return;
+    measuredSizes.delete(src);
+    measuredSizes.set(src, { width, height });
+    if (measuredSizes.size <= MAX_MEASURED_SIZES) return;
+    const oldest = measuredSizes.keys().next().value;
+    if (oldest) measuredSizes.delete(oldest);
 }
 
 export const SingleImage = memo<SingleImageProps>(function SingleImage({
@@ -37,34 +47,49 @@ export const SingleImage = memo<SingleImageProps>(function SingleImage({
     // Try the optimized URL, then the raw src; skips flooding/known-bad hosts.
     const resource = useResourceFallback([optimizedSrc, src]);
     const finalSrc = resource.src;
-    const hasKnownSize = !!knownWidth && !!knownHeight && knownWidth > 0 && knownHeight > 0;
-
-    const { data } = useQuery({
-        queryKey: ['single-image', finalSrc],
-        staleTime: STALE_TIMES.INFINITY,
-        enabled: !!finalSrc && !hasKnownSize,
-        retry: false,
-        queryFn: () =>
-            new Promise<{ width: number; height: number }>((resolve, reject) => {
-                const image = new Image();
-
-                image.onload = () =>
-                    resolve({
-                        width: image.naturalWidth || image.width,
-                        height: image.naturalHeight || image.height,
-                    });
-                image.onerror = () => reject(new Error('Failed to load image'));
-                image.onabort = () => reject(new Error('Image load aborted'));
-
-                image.src = finalSrc!;
-            }),
-    });
 
     if (resource.failed) return null;
 
-    const imageWidth = (hasKnownSize ? knownWidth : undefined) || data?.width || width;
-    const imageHeight = (hasKnownSize ? knownHeight : undefined) || data?.height || height;
-    const [renderWidth] = computeSize(imageWidth || width, imageHeight || height, {
+    const hasKnownSize = !!knownWidth && !!knownHeight && knownWidth > 0 && knownHeight > 0;
+    const size = hasKnownSize
+        ? { width: knownWidth, height: knownHeight }
+        : finalSrc
+          ? measuredSizes.get(finalSrc)
+          : undefined;
+
+    const image = (
+        <img
+            {...props}
+            src={finalSrc}
+            onLoad={(event) => {
+                if (finalSrc) {
+                    rememberSize(finalSrc, event.currentTarget.naturalWidth, event.currentTarget.naturalHeight);
+                }
+                props.onLoad?.(event);
+                resource.onLoad();
+            }}
+            onError={(event) => {
+                props.onError?.(event);
+                resource.onError();
+            }}
+            className={cn(size ? 'size-full' : 'block h-auto w-auto max-w-full', props.className)}
+            style={size ? props.style : { maxWidth, maxHeight, ...props.style }}
+            alt={props.alt || ''}
+        />
+    );
+
+    // Unknown size: let the image lay itself out at its natural ratio instead of
+    // reserving a guessed box that jumps to the real ratio once it loads.
+    if (!size) {
+        return (
+            <div className="relative w-fit max-w-full rounded-lg bg-bg">
+                {children}
+                {image}
+            </div>
+        );
+    }
+
+    const [renderWidth] = computeSize(size.width || width, size.height || height, {
         minWidth,
         minHeight,
         maxWidth,
@@ -75,27 +100,12 @@ export const SingleImage = memo<SingleImageProps>(function SingleImage({
         <div
             className="relative max-w-full rounded-lg bg-bg"
             style={{
-                aspectRatio: `${imageWidth}/${imageHeight}`,
+                aspectRatio: `${size.width}/${size.height}`,
                 width: renderWidth,
             }}
         >
             {children}
-            <div className="absolute inset-0">
-                <img
-                    {...props}
-                    src={finalSrc}
-                    onLoad={(event) => {
-                        props.onLoad?.(event);
-                        resource.onLoad();
-                    }}
-                    onError={(event) => {
-                        props.onError?.(event);
-                        resource.onError();
-                    }}
-                    className={cn('size-full', props.className)}
-                    alt={props.alt || ''}
-                />
-            </div>
+            <div className="absolute inset-0">{image}</div>
         </div>
     );
 });
